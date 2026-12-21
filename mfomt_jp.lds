@@ -51,8 +51,8 @@ SECTIONS
         src/world_ambient_sprites.o(.rodata);
         src/world_weather.o(.rodata);
         text/scene_text_variables.o(.rodata);
-        asm/after_scene_text_variables.o(.rodata);
-        text/main_menu_data.o(.rodata);
+        src/farming_tutorial_script.o(.rodata);
+        src/main_menu_data.o(.rodata);
         asm/after_main_menu_data.o(.rodata);
         data/scripts/script_table.o(.rodata);
         asm/rom3.o(.rodata);

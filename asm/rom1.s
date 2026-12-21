@@ -336,7 +336,11 @@ _start:
     .word gText_EmptyUiLabel
     .incbin "baserom_jp.gba", 0x3B71C, 0x3B794 - 0x3B71C
     .word gText_UnnamedSetting
-    .incbin "baserom_jp.gba", 0x3B798, 0x3C92C - 0x3B798
+    .incbin "baserom_jp.gba", 0x3B798, 0x3C234 - 0x3B798
+    .word gMenuEntryLabels
+    .incbin "baserom_jp.gba", 0x3C238, 0x3C644 - 0x3C238
+    .word gMenuEntryLabels
+    .incbin "baserom_jp.gba", 0x3C648, 0x3C92C - 0x3C648
     .word gMapClockStatusHudSpriteArchive
     .incbin "baserom_jp.gba", 0x3C930, 0x3C93C - 0x3C930
     .word gMapClockStatusGlyphTiles
@@ -1858,7 +1862,81 @@ _start:
     .word gEntityEventScrollingSpeeds
     .incbin "baserom_jp.gba", 0xE4CD4, 0xE4D5C - 0xE4CD4
     .word gEntityEventScrollingSpriteTypes
-    .incbin "baserom_jp.gba", 0xE4D60, 0xE95B8 - 0xE4D60
+    .incbin "baserom_jp.gba", 0xE4D60, 0xE6960 - 0xE4D60
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6964, 0xE69B8 - 0xE6964
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE69BC, 0xE6A10 - 0xE69BC
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6A14, 0xE6A84 - 0xE6A14
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6A88, 0xE6AA0 - 0xE6A88
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6AA4, 0xE6AE0 - 0xE6AA4
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6AE4, 0xE6B68 - 0xE6AE4
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6B6C, 0xE6B84 - 0xE6B6C
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6B88, 0xE6BA0 - 0xE6B88
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6BA4, 0xE6BDC - 0xE6BA4
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6BE0, 0xE6C90 - 0xE6BE0
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6C94, 0xE6CAC - 0xE6C94
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6CB0, 0xE6CC8 - 0xE6CB0
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6CCC, 0xE6CE4 - 0xE6CCC
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6CE8, 0xE6D18 - 0xE6CE8
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6D1C, 0xE6DAC - 0xE6D1C
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6DB0, 0xE6DF0 - 0xE6DB0
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6DF4, 0xE6E64 - 0xE6DF4
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6E68, 0xE6E80 - 0xE6E68
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6E84, 0xE6EC0 - 0xE6E84
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6EC4, 0xE6F64 - 0xE6EC4
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6F68, 0xE6F80 - 0xE6F68
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6F84, 0xE6F9C - 0xE6F84
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6FA0, 0xE6FDC - 0xE6FA0
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE6FE0, 0xE70A8 - 0xE6FE0
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE70AC, 0xE70C4 - 0xE70AC
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE70C8, 0xE70E0 - 0xE70C8
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE70E4, 0xE70FC - 0xE70E4
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE7100, 0xE713C - 0xE7100
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE7140, 0xE7224 - 0xE7140
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE7228, 0xE7240 - 0xE7228
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE7244, 0xE725C - 0xE7244
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE7260, 0xE7278 - 0xE7260
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE727C, 0xE7298 - 0xE727C
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE729C, 0xE72D8 - 0xE729C
+    .word gText_Fallback_Error
+    .incbin "baserom_jp.gba", 0xE72DC, 0xE857C - 0xE72DC
+    .word gFarmingTutorialScriptIds
+    .incbin "baserom_jp.gba", 0xE8580, 0xE8C78 - 0xE8580
+    .word gMenuEntryIds
+    .incbin "baserom_jp.gba", 0xE8C7C, 0xE95B8 - 0xE8C7C
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
     .word gHorseRacePrizeCatalog
@@ -2230,7 +2308,11 @@ _start:
     .word gText_EmptyUiLabel
     .incbin "baserom_us.gba", 0x3B8A8, 0x3B920 - 0x3B8A8
     .word gText_UnnamedSetting
-    .incbin "baserom_us.gba", 0x3B924, 0x3CA80 - 0x3B924
+    .incbin "baserom_us.gba", 0x3B924, 0x3C3B8 - 0x3B924
+    .word gMenuEntryLabels
+    .incbin "baserom_us.gba", 0x3C3BC, 0x3C7C8 - 0x3C3BC
+    .word gMenuEntryLabels
+    .incbin "baserom_us.gba", 0x3C7CC, 0x3CA80 - 0x3C7CC
     .word gMapClockStatusHudSpriteArchive
     .incbin "baserom_us.gba", 0x3CA84, 0x3CA90 - 0x3CA84
     .word gMapClockStatusGlyphTiles
@@ -3755,7 +3837,81 @@ _start:
     .word gEntityEventScrollingSpeeds
     .incbin "baserom_us.gba", 0xE51C4, 0xE524C - 0xE51C4
     .word gEntityEventScrollingSpriteTypes
-    .incbin "baserom_us.gba", 0xE5250, 0xE9AA8 - 0xE5250
+    .incbin "baserom_us.gba", 0xE5250, 0xE6E50 - 0xE5250
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE6E54, 0xE6EA8 - 0xE6E54
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE6EAC, 0xE6F00 - 0xE6EAC
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE6F04, 0xE6F74 - 0xE6F04
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE6F78, 0xE6F90 - 0xE6F78
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE6F94, 0xE6FD0 - 0xE6F94
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE6FD4, 0xE7058 - 0xE6FD4
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE705C, 0xE7074 - 0xE705C
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7078, 0xE7090 - 0xE7078
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7094, 0xE70CC - 0xE7094
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE70D0, 0xE7180 - 0xE70D0
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7184, 0xE719C - 0xE7184
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE71A0, 0xE71B8 - 0xE71A0
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE71BC, 0xE71D4 - 0xE71BC
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE71D8, 0xE7208 - 0xE71D8
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE720C, 0xE729C - 0xE720C
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE72A0, 0xE72E0 - 0xE72A0
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE72E4, 0xE7354 - 0xE72E4
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7358, 0xE7370 - 0xE7358
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7374, 0xE73B0 - 0xE7374
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE73B4, 0xE7454 - 0xE73B4
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7458, 0xE7470 - 0xE7458
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7474, 0xE748C - 0xE7474
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7490, 0xE74CC - 0xE7490
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE74D0, 0xE7598 - 0xE74D0
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE759C, 0xE75B4 - 0xE759C
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE75B8, 0xE75D0 - 0xE75B8
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE75D4, 0xE75EC - 0xE75D4
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE75F0, 0xE762C - 0xE75F0
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7630, 0xE7714 - 0xE7630
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7718, 0xE7730 - 0xE7718
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7734, 0xE774C - 0xE7734
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE7750, 0xE7768 - 0xE7750
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE776C, 0xE7788 - 0xE776C
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE778C, 0xE77C8 - 0xE778C
+    .word gText_Fallback_Error
+    .incbin "baserom_us.gba", 0xE77CC, 0xE8A6C - 0xE77CC
+    .word gFarmingTutorialScriptIds
+    .incbin "baserom_us.gba", 0xE8A70, 0xE9168 - 0xE8A70
+    .word gMenuEntryIds
+    .incbin "baserom_us.gba", 0xE916C, 0xE9AA8 - 0xE916C
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
     .word gHorseRacePrizeCatalog
