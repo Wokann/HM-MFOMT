@@ -28,10 +28,10 @@ extern char const gText_NewGameMenu_ControlOption2[] =
 extern char const gText_NewGameMenu_ClockDisplay[] =
     "Clock";
 
-extern char const gText_NewGameMenu1_On[] =
+extern char const gText_NewGameMenu_Yes[] =
     "ON";
 
-extern char const gText_NewGameMenu1_Off[] =
+extern char const gText_NewGameMenu_No[] =
     "OFF";
 
 extern char const gText_NewGameMenu_FaceDisplay[] =

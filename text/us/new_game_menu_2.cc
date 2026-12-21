@@ -1,4 +1,4 @@
-extern char const gText_NewGameMenu2_Year[] =
+extern char const gText_NewGameStatus_YearSuffix[] =
     "Year";
 
 extern char const gText_NewGameStatus_SeasonSeparator[] =
@@ -34,20 +34,20 @@ extern char const gText_NewGameHelp_ClockDisplay[] =
     "Show or hide the Clock \r\n"
     "in the Map Window";
 
-extern char const gText_NewGameMenu2_FaceHelp[] =
+extern char const gText_NewGameHelp_FaceDisplay[] =
     "Show or hide the face of \r\n"
     "the person you're talking\r\n"
     "to in the Message Window{Press}";
 
-extern char const gText_NewGameMenu2_NameHelp[] =
+extern char const gText_NewGameHelp_NameDisplay[] =
     "Show or hide the name of \r\n"
     "the person you're talking\r\n"
     "to in the Message Window{Press}";
 
-extern char const gText_NewGameMenu2_SaveFailed[] =
+extern char const gText_NewGameSave_SaveFailed[] =
     "Save failed.{Press}";
 
-extern char const gText_NewGameMenu2_LoadFailed[] =
+extern char const gText_NewGameSave_LoadFailed[] =
     "Load failed.\r\n"
     "The saved data may\r\n"
     "be corrupted.{Press}";

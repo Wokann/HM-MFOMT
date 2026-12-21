@@ -44,10 +44,10 @@ extern char const gText_NewGameHelp_NameDisplay[] =
     "しゃべっている人の名前を表示\r\n"
     "するのかどうかを決める。";
 
-extern char const gText_NewGameMenu2_SaveFailed[] =
+extern char const gText_NewGameSave_SaveFailed[] =
     "セーブに失敗しました。{Press}";
 
-extern char const gText_NewGameMenu2_LoadFailed[] =
+extern char const gText_NewGameSave_LoadFailed[] =
     "ロードに失敗しました\r\n"
     "セーブデータが壊れてるっぽい{Press}";
 

@@ -34,7 +34,9 @@ _start:
     .word gText_NewGameStatus_OpenParen
     .word gText_NewGameStatus_CloseParen
     .word gText_NewGameStatus_FarmSuffix
-    .incbin "baserom_jp.gba", 0x3B68, 0x3F5C - 0x3B68
+    .incbin "baserom_jp.gba", 0x3B68, 0x3E14 - 0x3B68
+    .word gNewGameMenuLabels
+    .incbin "baserom_jp.gba", 0x3E18, 0x3F5C - 0x3E18
     .word gText_NewGameStatus_WriteDiary
     .word gText_NewGameStatus_ReadDiary
     .incbin "baserom_jp.gba", 0x3F64, 0x3F8C - 0x3F64
@@ -49,9 +51,9 @@ _start:
     .word gText_NewGameHelp_NameDisplay
     .word gText_NewGameMenu_Blank
     .incbin "baserom_jp.gba", 0x3FC8, 0x40C8 - 0x3FC8
-    .word gText_NewGameMenu2_SaveFailed
+    .word gText_NewGameSave_SaveFailed
     .incbin "baserom_jp.gba", 0x40CC, 0x4204 - 0x40CC
-    .word gText_NewGameMenu2_LoadFailed
+    .word gText_NewGameSave_LoadFailed
     .incbin "baserom_jp.gba", 0x4208, 0x43E0 - 0x4208
     .word gUiHandCursorArchive
     .incbin "baserom_jp.gba", 0x43E4, 0x4860 - 0x43E4
@@ -4323,13 +4325,15 @@ ply_xswee:
     .incbin "baserom_us.gba", 0x1DE0, 0x1E30 - 0x1DE0
     .word gIntroSceneStartupBgTilemaps
     .incbin "baserom_us.gba", 0x1E34, 0x3B38 - 0x1E34
-    .word gText_NewGameMenu2_Year
+    .word gText_NewGameStatus_YearSuffix
     .word gText_NewGameStatus_SeasonSeparator
     .word gText_NewGameStatus_DaySuffix
     .word gText_NewGameStatus_OpenParen
     .word gText_NewGameStatus_CloseParen
     .word gText_NewGameStatus_FarmSuffix
-    .incbin "baserom_us.gba", 0x3B50, 0x3F44 - 0x3B50
+    .incbin "baserom_us.gba", 0x3B50, 0x3DFC - 0x3B50
+    .word gNewGameMenuLabels
+    .incbin "baserom_us.gba", 0x3E00, 0x3F44 - 0x3E00
     .word gText_NewGameStatus_WriteDiary
     .word gText_NewGameStatus_ReadDiary
     .incbin "baserom_us.gba", 0x3F4C, 0x3F74 - 0x3F4C
@@ -4339,14 +4343,14 @@ ply_xswee:
     .incbin "baserom_us.gba", 0x3F80, 0x3F84 - 0x3F80
     .word gText_NewGameHelp_ClockDisplay
     .incbin "baserom_us.gba", 0x3F88, 0x3F8C - 0x3F88
-    .word gText_NewGameMenu2_FaceHelp
+    .word gText_NewGameHelp_FaceDisplay
     .incbin "baserom_us.gba", 0x3F90, 0x3FA8 - 0x3F90
-    .word gText_NewGameMenu2_NameHelp
+    .word gText_NewGameHelp_NameDisplay
     .word gText_NewGameMenu_Blank
     .incbin "baserom_us.gba", 0x3FB0, 0x40B0 - 0x3FB0
-    .word gText_NewGameMenu2_SaveFailed
+    .word gText_NewGameSave_SaveFailed
     .incbin "baserom_us.gba", 0x40B4, 0x41EC - 0x40B4
-    .word gText_NewGameMenu2_LoadFailed
+    .word gText_NewGameSave_LoadFailed
     .incbin "baserom_us.gba", 0x41F0, 0x43C8 - 0x41F0
     .word gUiHandCursorArchive
     .incbin "baserom_us.gba", 0x43CC, 0x4848 - 0x43CC
