@@ -1,5 +1,49 @@
 #include "types.h"
 
+const u8 gIntroStoryFrame00Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_00_bg3.map.lz");
+
+const u8 gIntroStoryFrame00Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_00_bg2.map.lz");
+
+const u8 gIntroStoryFrame01Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_01_bg3.map.lz");
+
+const u8 gIntroStoryFrame01Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_01_bg2.map.lz");
+
+const u8 gIntroStoryFrame02Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_02_bg3.map.lz");
+
+const u8 gIntroStoryFrame02Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_02_bg2.map.lz");
+
+const u8 gIntroStoryFrame03Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_03_bg3.map.lz");
+
+const u8 gIntroStoryFrame03Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_03_bg2.map.lz");
+
+const u8 gIntroStoryFrame04Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_04_bg3.map.lz");
+
+const u8 gIntroStoryFrame04Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_04_bg2.map.lz");
+
+const u8 gIntroStoryFrame05Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_05_bg3.map.lz");
+
+const u8 gIntroStoryFrame05Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_05_bg2.map.lz");
+
+const u8 gIntroStoryFrame06Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_06_bg3.map.lz");
+
+const u8 gIntroStoryFrame06Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_06_bg2.map.lz");
+
+const u8 gIntroStoryFrame07Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_07_bg3.map.lz");
+
+const u8 gIntroStoryFrame07Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_07_bg2.map.lz");
+
+const u8 gIntroStoryFrame08Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_08_bg3.map.lz");
+
+const u8 gIntroStoryFrame08Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_08_bg2.map.lz");
+
+const u8 gIntroStoryFrame09Bg3Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_09_bg3.map.lz");
+
+const u8 gIntroStoryFrame09Bg2Tilemap[] = INCBIN_U8("graphics/others/intro_story/frame_09_bg2.map.lz");
+
+const u8 gIntroStoryBackgroundTiles[] = INCBIN_U8("graphics/others/intro_story/background_tiles.4bpp.lz");
+
+const u16 gIntroStoryBackgroundPalettes[] = INCBIN_U16("graphics/others/intro_story/background_palettes.gbapal");
+
 const u8 gIntroSceneIndexedArchiveCompressed[] = INCBIN_U8(INTRO_TITLE_ARCHIVE);
 
 const u8 gIntroSceneStartupBg0Tilemap[] = INCBIN_U8("graphics/others/intro_startup/bg0.map.lz");

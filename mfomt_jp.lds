@@ -96,8 +96,7 @@ SECTIONS
         src/frisbee_core.o(.rodata);
         src/horse_race.o(.rodata);
         src/horse_race_medal_exchange.o(.rodata);
-        asm/after_horse_race_medal_exchange_2.o(.rodata);
-        text/intro_story_scene.o(.rodata);
+        src/intro_story_scene.o(.rodata);
         asm/after_intro_story_scene.o(.rodata);
         text/farm_status_screen.o(.rodata);
         asm/after_farm_status_screen.o(.rodata);

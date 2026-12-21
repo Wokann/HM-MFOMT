@@ -817,7 +817,12 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x62578, 0x625A0 - 0x62578
     .word gText_IntroScene_OldManName
     .word gText_IntroScene_OldManWaitsForLetter
-    .incbin "baserom_jp.gba", 0x625A8, 0x62AA0 - 0x625A8
+    .incbin "baserom_jp.gba", 0x625A8, 0x626A8 - 0x625A8
+    .word gIntroStoryBackgroundTiles
+    .word gIntroStoryBackgroundPalettes
+    .incbin "baserom_jp.gba", 0x626B0, 0x626C0 - 0x626B0
+    .word gIntroStoryTilemapSources
+    .incbin "baserom_jp.gba", 0x626C4, 0x62AA0 - 0x626C4
     .word gText_FarmStatus_OverviewTitle
     .incbin "baserom_jp.gba", 0x62AA4, 0x62AAC - 0x62AA4
     .word gText_FarmStatus_CounterBirds
@@ -3057,7 +3062,12 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x62900, 0x62928 - 0x62900
     .word gText_IntroScene_OldManName
     .word gText_IntroScene_OldManWaitsForLetter
-    .incbin "baserom_us.gba", 0x62930, 0x62E28 - 0x62930
+    .incbin "baserom_us.gba", 0x62930, 0x62A30 - 0x62930
+    .word gIntroStoryBackgroundTiles
+    .word gIntroStoryBackgroundPalettes
+    .incbin "baserom_us.gba", 0x62A38, 0x62A48 - 0x62A38
+    .word gIntroStoryTilemapSources
+    .incbin "baserom_us.gba", 0x62A4C, 0x62E28 - 0x62A4C
     .word gText_FarmStatus_OverviewTitle
     .incbin "baserom_us.gba", 0x62E2C, 0x62E34 - 0x62E2C
     .word gText_FarmStatus_CounterBirds

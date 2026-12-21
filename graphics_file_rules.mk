@@ -88,6 +88,29 @@ endif
 $(TITLE_ARCHIVE).lz: $(TITLE_ARCHIVE) $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	$(FOMT_LZ_TOOL) $(TITLE_ENCODER) $< $@ $(TITLE_OPTIONS)
 
+INTRO_TILEMAPS_SOURCE_DIR := graphics/others/intro_story
+INTRO_STORY_GRAPHICS := $(addsuffix .lz,$(wildcard $(INTRO_TILEMAPS_SOURCE_DIR)/frame_*.map)) \
+    $(INTRO_TILEMAPS_SOURCE_DIR)/background_tiles.4bpp.lz $(INTRO_TILEMAPS_SOURCE_DIR)/background_palettes.gbapal
+
+graphics/others/intro_story/background_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 2,5,8,10,12,13,15 --literal-tail
+$(addsuffix .lz,$(wildcard $(INTRO_TILEMAPS_SOURCE_DIR)/frame_0[0123458]_bg2.map)): FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_04_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,7
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_06_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz3 5,8,10
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_07_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz3 5,8,10
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_09_bg2.map.lz: FOMT_LZ_ENCODE := encode-lz3 5,8,10
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_01_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,4,6,7,8,9
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_02_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,4,5,6,7,8,9
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_03_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,4,6,7,8,10
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_05_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,4,6,7,8,9
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_06_bg2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,10
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_07_bg2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,6,8,10
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_00_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz1 2,6,8,10
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_08_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz1 4,6,8,10
+$(INTRO_TILEMAPS_SOURCE_DIR)/frame_09_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz1 4,6,9,11
+
+%.lz: % $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
+	@$(if $(FOMT_LZ_ENCODE),$(FOMT_LZ_TOOL) $(firstword $(FOMT_LZ_ENCODE)) $< $@ $(wordlist 2,99,$(FOMT_LZ_ENCODE)),$(error Missing FoMT codec parameters for $@))
+
 INTRO_STARTUP := graphics/others/intro_startup
 INTRO_MAPS := $(patsubst %.map,%.map.lz,$(wildcard $(INTRO_STARTUP)/*.map))
 
@@ -100,4 +123,4 @@ $(INTRO_MAPS): %.map.lz: %.map $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	$(FOMT_LZ_TOOL) encode-huff4-lz3 $< $@ $(OPTIONS)
 
 $(BUILD)/src/intro_graphics.o: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(TITLE_ARCHIVE).lz"'
-$(BUILD)/src/intro_graphics.o: $(TITLE_ARCHIVE).lz $(INTRO_MAPS)
+$(BUILD)/src/intro_graphics.o: $(TITLE_ARCHIVE).lz $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS)

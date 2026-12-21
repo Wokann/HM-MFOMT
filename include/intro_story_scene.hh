@@ -1,6 +1,36 @@
 #ifndef INTRO_STORY_SCENE_HH
 #define INTRO_STORY_SCENE_HH
 
+#include "prelude.h"
+
+EXTERN_C
+
+extern u8 const gIntroStoryFrame00Bg3Tilemap[];
+extern u8 const gIntroStoryFrame00Bg2Tilemap[];
+extern u8 const gIntroStoryFrame01Bg3Tilemap[];
+extern u8 const gIntroStoryFrame01Bg2Tilemap[];
+extern u8 const gIntroStoryFrame02Bg3Tilemap[];
+extern u8 const gIntroStoryFrame02Bg2Tilemap[];
+extern u8 const gIntroStoryFrame03Bg3Tilemap[];
+extern u8 const gIntroStoryFrame03Bg2Tilemap[];
+extern u8 const gIntroStoryFrame04Bg3Tilemap[];
+extern u8 const gIntroStoryFrame04Bg2Tilemap[];
+extern u8 const gIntroStoryFrame05Bg3Tilemap[];
+extern u8 const gIntroStoryFrame05Bg2Tilemap[];
+extern u8 const gIntroStoryFrame06Bg3Tilemap[];
+extern u8 const gIntroStoryFrame06Bg2Tilemap[];
+extern u8 const gIntroStoryFrame07Bg3Tilemap[];
+extern u8 const gIntroStoryFrame07Bg2Tilemap[];
+extern u8 const gIntroStoryFrame08Bg3Tilemap[];
+extern u8 const gIntroStoryFrame08Bg2Tilemap[];
+extern u8 const gIntroStoryFrame09Bg3Tilemap[];
+extern u8 const gIntroStoryFrame09Bg2Tilemap[];
+
+// Physical order is BG3 then BG2 for each of the ten background frames.
+extern u8 const * const gIntroStoryTilemapSources[20];
+
+EXTERN_C_END
+
 extern char const gText_IntroScene_MotherName[];
 extern char const gText_IntroScene_MotherTravelGreeting[];
 extern char const gText_IntroScene_FatherName[];
