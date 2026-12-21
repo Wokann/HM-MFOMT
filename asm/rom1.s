@@ -278,7 +278,59 @@ _start:
     .word gPlayerToolSpiralRanks
     .incbin "baserom_jp.gba", 0x3004C, 0x30444 - 0x3004C
     .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_jp.gba", 0x30448, 0x3B6CC - 0x30448
+    .incbin "baserom_jp.gba", 0x30448, 0x32994 - 0x30448
+    .word gEntitySpriteEffectOffsets
+    .incbin "baserom_jp.gba", 0x32998, 0x33BE4 - 0x32998
+    .word gHarvestSpriteCharacterIds
+    .word gHarvestSpriteInitialAnimations
+    .incbin "baserom_jp.gba", 0x33BEC, 0x33D4C - 0x33BEC
+    .word gHarvestSpriteDialogueScripts
+    .incbin "baserom_jp.gba", 0x33D50, 0x33F50 - 0x33D50
+    .word gHarvestSpriteWanderTimings
+    .incbin "baserom_jp.gba", 0x33F54, 0x3449C - 0x33F54
+    .word gEntityUiAnimationLookupTable
+    .incbin "baserom_jp.gba", 0x344A0, 0x34B84 - 0x344A0
+    .word gHarvestSpriteWorkExperienceChances
+    .incbin "baserom_jp.gba", 0x34B88, 0x34CDC - 0x34B88
+    .word gHarvestSpritePaletteKinds
+    .incbin "baserom_jp.gba", 0x34CE0, 0x34CE4 - 0x34CE0
+    .word gHarvestSpriteEffectAnimations
+    .incbin "baserom_jp.gba", 0x34CE8, 0x34E84 - 0x34CE8
+    .word gHarvestSpriteEffectAnimations
+    .incbin "baserom_jp.gba", 0x34E88, 0x37104 - 0x34E88
+    .word gChildIdleAnimationChoices
+    .incbin "baserom_jp.gba", 0x37108, 0x37674 - 0x37108
+    .word gSouthTownRoamingNpc1BehaviorTimings
+    .incbin "baserom_jp.gba", 0x37678, 0x37760 - 0x37678
+    .word gSouthTownRoamingNpc1BehaviorAnimations
+    .incbin "baserom_jp.gba", 0x37764, 0x3781C - 0x37764
+    .word gSouthTownRoamingNpc2BehaviorTimings
+    .incbin "baserom_jp.gba", 0x37820, 0x3790C - 0x37820
+    .word gSouthTownRoamingNpc2BehaviorAnimations
+    .incbin "baserom_jp.gba", 0x37910, 0x379C4 - 0x37910
+    .word gYodelRanchHouseRoamingNpcBehaviorTimings
+    .incbin "baserom_jp.gba", 0x379C8, 0x37A34 - 0x379C8
+    .word gYodelRanchHouseRoamingNpcBehaviorAnimations
+    .incbin "baserom_jp.gba", 0x37A38, 0x37B10 - 0x37A38
+    .word gInnSecondFloorRoamingNpcBehaviorTimings
+    .incbin "baserom_jp.gba", 0x37B14, 0x37B80 - 0x37B14
+    .word gInnSecondFloorRoamingNpcBehaviorAnimations
+    .incbin "baserom_jp.gba", 0x37B84, 0x38EA4 - 0x37B84
+    .word gEntityEventSparklePositions
+    .incbin "baserom_jp.gba", 0x38EA8, 0x39E9C - 0x38EA8
+    .word gWildDogMotionAnimations
+    .incbin "baserom_jp.gba", 0x39EA0, 0x3A2C0 - 0x39EA0
+    .word gWorldAmbientSpawnPositions
+    .incbin "baserom_jp.gba", 0x3A2C4, 0x3A474 - 0x3A2C4
+    .word gWorldAmbientSineTable
+    .incbin "baserom_jp.gba", 0x3A478, 0x3A490 - 0x3A478
+    .word gWorldAmbientSineTable
+    .incbin "baserom_jp.gba", 0x3A494, 0x3A528 - 0x3A494
+    .word gWorldAmbientNightSpawnWeights
+    .word gWorldAmbientDaySpawnWeights
+    .incbin "baserom_jp.gba", 0x3A530, 0x3B44C - 0x3A530
+    .word gWorldWeatherParticleMotion
+    .incbin "baserom_jp.gba", 0x3B450, 0x3B6CC - 0x3B450
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_jp.gba", 0x3B6D0, 0x3B718 - 0x3B6D0
     .word gText_EmptyUiLabel
@@ -1797,7 +1849,16 @@ _start:
     .word gText_HelpMenu_Exit
     .incbin "baserom_jp.gba", 0xE19E8, 0xE2A80 - 0xE19E8
     .word gScreenFlashBlendStrengths
-    .incbin "baserom_jp.gba", 0xE2A84, 0xE95B8 - 0xE2A84
+    .incbin "baserom_jp.gba", 0xE2A84, 0xE4BE8 - 0xE2A84
+    .word gEntityEventScrollingSpriteTypes
+    .incbin "baserom_jp.gba", 0xE4BEC, 0xE4CC4 - 0xE4BEC
+    .word gEntityEventScrollingSpriteTypes
+    .incbin "baserom_jp.gba", 0xE4CC8, 0xE4CCC - 0xE4CC8
+    .word gEntityEventScrollingHeights
+    .word gEntityEventScrollingSpeeds
+    .incbin "baserom_jp.gba", 0xE4CD4, 0xE4D5C - 0xE4CD4
+    .word gEntityEventScrollingSpriteTypes
+    .incbin "baserom_jp.gba", 0xE4D60, 0xE95B8 - 0xE4D60
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
     .word gHorseRacePrizeCatalog
@@ -2111,7 +2172,59 @@ _start:
     .word gPlayerToolSpiralRanks
     .incbin "baserom_us.gba", 0x301D8, 0x305D0 - 0x301D8
     .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_us.gba", 0x305D4, 0x3B858 - 0x305D4
+    .incbin "baserom_us.gba", 0x305D4, 0x32B20 - 0x305D4
+    .word gEntitySpriteEffectOffsets
+    .incbin "baserom_us.gba", 0x32B24, 0x33D70 - 0x32B24
+    .word gHarvestSpriteCharacterIds
+    .word gHarvestSpriteInitialAnimations
+    .incbin "baserom_us.gba", 0x33D78, 0x33ED8 - 0x33D78
+    .word gHarvestSpriteDialogueScripts
+    .incbin "baserom_us.gba", 0x33EDC, 0x340DC - 0x33EDC
+    .word gHarvestSpriteWanderTimings
+    .incbin "baserom_us.gba", 0x340E0, 0x34628 - 0x340E0
+    .word gEntityUiAnimationLookupTable
+    .incbin "baserom_us.gba", 0x3462C, 0x34D10 - 0x3462C
+    .word gHarvestSpriteWorkExperienceChances
+    .incbin "baserom_us.gba", 0x34D14, 0x34E68 - 0x34D14
+    .word gHarvestSpritePaletteKinds
+    .incbin "baserom_us.gba", 0x34E6C, 0x34E70 - 0x34E6C
+    .word gHarvestSpriteEffectAnimations
+    .incbin "baserom_us.gba", 0x34E74, 0x35010 - 0x34E74
+    .word gHarvestSpriteEffectAnimations
+    .incbin "baserom_us.gba", 0x35014, 0x37290 - 0x35014
+    .word gChildIdleAnimationChoices
+    .incbin "baserom_us.gba", 0x37294, 0x37800 - 0x37294
+    .word gSouthTownRoamingNpc1BehaviorTimings
+    .incbin "baserom_us.gba", 0x37804, 0x378EC - 0x37804
+    .word gSouthTownRoamingNpc1BehaviorAnimations
+    .incbin "baserom_us.gba", 0x378F0, 0x379A8 - 0x378F0
+    .word gSouthTownRoamingNpc2BehaviorTimings
+    .incbin "baserom_us.gba", 0x379AC, 0x37A98 - 0x379AC
+    .word gSouthTownRoamingNpc2BehaviorAnimations
+    .incbin "baserom_us.gba", 0x37A9C, 0x37B50 - 0x37A9C
+    .word gYodelRanchHouseRoamingNpcBehaviorTimings
+    .incbin "baserom_us.gba", 0x37B54, 0x37BC0 - 0x37B54
+    .word gYodelRanchHouseRoamingNpcBehaviorAnimations
+    .incbin "baserom_us.gba", 0x37BC4, 0x37C9C - 0x37BC4
+    .word gInnSecondFloorRoamingNpcBehaviorTimings
+    .incbin "baserom_us.gba", 0x37CA0, 0x37D0C - 0x37CA0
+    .word gInnSecondFloorRoamingNpcBehaviorAnimations
+    .incbin "baserom_us.gba", 0x37D10, 0x39030 - 0x37D10
+    .word gEntityEventSparklePositions
+    .incbin "baserom_us.gba", 0x39034, 0x3A028 - 0x39034
+    .word gWildDogMotionAnimations
+    .incbin "baserom_us.gba", 0x3A02C, 0x3A44C - 0x3A02C
+    .word gWorldAmbientSpawnPositions
+    .incbin "baserom_us.gba", 0x3A450, 0x3A600 - 0x3A450
+    .word gWorldAmbientSineTable
+    .incbin "baserom_us.gba", 0x3A604, 0x3A61C - 0x3A604
+    .word gWorldAmbientSineTable
+    .incbin "baserom_us.gba", 0x3A620, 0x3A6B4 - 0x3A620
+    .word gWorldAmbientNightSpawnWeights
+    .word gWorldAmbientDaySpawnWeights
+    .incbin "baserom_us.gba", 0x3A6BC, 0x3B5D8 - 0x3A6BC
+    .word gWorldWeatherParticleMotion
+    .incbin "baserom_us.gba", 0x3B5DC, 0x3B858 - 0x3B5DC
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_us.gba", 0x3B85C, 0x3B8A4 - 0x3B85C
     .word gText_EmptyUiLabel
@@ -3633,7 +3746,16 @@ _start:
     .word gText_HelpMenu_Exit
     .incbin "baserom_us.gba", 0xE1ED8, 0xE2F70 - 0xE1ED8
     .word gScreenFlashBlendStrengths
-    .incbin "baserom_us.gba", 0xE2F74, 0xE9AA8 - 0xE2F74
+    .incbin "baserom_us.gba", 0xE2F74, 0xE50D8 - 0xE2F74
+    .word gEntityEventScrollingSpriteTypes
+    .incbin "baserom_us.gba", 0xE50DC, 0xE51B4 - 0xE50DC
+    .word gEntityEventScrollingSpriteTypes
+    .incbin "baserom_us.gba", 0xE51B8, 0xE51BC - 0xE51B8
+    .word gEntityEventScrollingHeights
+    .word gEntityEventScrollingSpeeds
+    .incbin "baserom_us.gba", 0xE51C4, 0xE524C - 0xE51C4
+    .word gEntityEventScrollingSpriteTypes
+    .incbin "baserom_us.gba", 0xE5250, 0xE9AA8 - 0xE5250
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
     .word gHorseRacePrizeCatalog

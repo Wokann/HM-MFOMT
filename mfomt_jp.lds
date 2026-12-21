@@ -42,7 +42,14 @@ SECTIONS
         src/animal_data.o(.rodata);
         src/animal_actor.o(.rodata);
         src/player_actor.o(.rodata);
-        asm/after_game_scene.o(.rodata);
+        src/entity_actor.o(.rodata);
+        src/harvest_sprite_actor.o(.rodata);
+        src/npc_entity.o(.rodata);
+        src/roaming_npc_actor.o(.rodata);
+        src/world_prop_entities.o(.rodata);
+        src/wild_dog_actor.o(.rodata);
+        src/world_ambient_sprites.o(.rodata);
+        src/world_weather.o(.rodata);
         text/scene_text_variables.o(.rodata);
         asm/after_scene_text_variables.o(.rodata);
         text/main_menu_data.o(.rodata);

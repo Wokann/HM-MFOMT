@@ -1,7 +1,21 @@
+#ifndef MFOMT_SCRIPTS_H
+#define MFOMT_SCRIPTS_H
+
+/* One ordered list supplies the FoMTScript script table and C/C++ script IDs.
+ * FoMTScript keeps its null table entry; C/C++ gives that index a valid name.
+ *
+ * 同一有序清单同时提供 FoMTScript 脚本表和 C/C++ 脚本编号。
+ * FoMTScript 保留空指针首项，C/C++ 为该编号提供合法名称。
+ */
 #if defined(FOMTSCRIPT)
 script_table
 {
     /* 0x0000 */ NULL,
+#else
+enum
+{
+    /* 0x0000 */ EventScript_None = 0,
+#endif
     /* 0x0001 */ EventScript_0001_FarmEvent_Livestock_PregnancyNotice,
     /* 0x0002 */ EventScript_0002_FarmEvent_Livestock_SicknessRecoveryNotice,
     /* 0x0003 */ EventScript_0003_LocationInteraction_ShowNothingHappenedMessage,
@@ -1418,4 +1432,5 @@ script_table
     /* 0x0586 */ EventScript_1414,
     /* 0x0587 */ EventScript_1415,
 };
+
 #endif
