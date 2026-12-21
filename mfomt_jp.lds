@@ -38,6 +38,7 @@ SECTIONS
         src/intro_scene.o(.text);
         src/new_game_menu.o(.text);
         src/new_game_name_entry.o(.text);
+        src/new_game_identity.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -56,6 +57,7 @@ SECTIONS
         src/resource_archive_provider.o(.rodata);
         src/new_game_menu_lifetimes.o(.rodata);
         src/new_game_name_entry_lifetimes.o(.rodata);
+        src/new_game_identity_lifetimes.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);
@@ -65,8 +67,7 @@ SECTIONS
         src/intro_scene.o(.rodata);
         src/new_game_menu.o(.rodata);
         src/new_game_name_entry.o(.rodata);
-        asm/after_new_game_name_entry.o(.rodata);
-        text/new_game_identity.o(.rodata);
+        src/new_game_identity.o(.rodata);
         text/new_game_name_input.o(.rodata);
         asm/after_new_game_name_input.o(.rodata);
         src/field_data.o(.rodata);

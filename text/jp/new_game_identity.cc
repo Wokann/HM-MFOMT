@@ -1,26 +1,26 @@
-extern char const gText_NewGameIdentity_BirthMonthSuffix[] =
+char const gText_NewGameIdentity_BirthMonthSuffix[] ALIGN(4) =
     "の月";
 
-extern char const gText_NewGameIdentity_BirthDaySuffix[] =
+char const gText_NewGameIdentity_BirthDaySuffix[] ALIGN(4) =
     "日";
 
-extern char const gText_NewGameIdentity_PlayerName[] =
+char const gText_NewGameIdentity_PlayerName[] ALIGN(4) =
     "キミのなまえ";
 
-extern char const gText_NewGameIdentity_PlayerBirthday[] =
+char const gText_NewGameIdentity_PlayerBirthday[] ALIGN(4) =
     "キミの誕生日";
 
-extern char const gText_NewGameIdentity_FarmName[] =
+char const gText_NewGameIdentity_FarmName[] ALIGN(4) =
     "牧場のなまえ";
 
-extern char const gText_NewGameIdentity_DogName[] =
+char const gText_NewGameIdentity_DogName[] ALIGN(4) =
     "犬　のなまえ";
 
-extern char const gText_NewGameIdentity_Confirm[] =
+char const gText_NewGameIdentity_Confirm[] ALIGN(4) =
     "これでいい？";
 
-extern char const gText_NewGameIdentity_Yes[] =
+char const gText_NewGameIdentity_Yes[] ALIGN(4) =
     "はい";
 
-extern char const gText_NewGameIdentity_No[] =
+char const gText_NewGameIdentity_No[] ALIGN(4) =
     "いいえ";

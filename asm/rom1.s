@@ -1,40 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x4F28, 0x513C - 0x4F28
-    .word gText_NewGameIdentity_BirthMonthSuffix
-    .word gText_NewGameIdentity_BirthDaySuffix
-    .incbin "baserom_jp.gba", 0x5144, 0x54C4 - 0x5144
-    .word gUiSharedTiles
-    .incbin "baserom_jp.gba", 0x54C8, 0x54CC - 0x54C8
-    .word gUiSharedTileByteCount
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x54D4, 0x54F4 - 0x54D4
-    .word gText_NewGameIdentity_PlayerName
-    .word gText_NewGameIdentity_PlayerBirthday
-    .word gText_NewGameIdentity_FarmName
-    .word gText_NewGameIdentity_DogName
-    .incbin "baserom_jp.gba", 0x5504, 0x57EC - 0x5504
-    .word gText_NewGameIdentity_Confirm
-    .word gText_NewGameIdentity_Yes
-    .word gText_NewGameIdentity_No
-    .incbin "baserom_jp.gba", 0x57F8, 0x5874 - 0x57F8
-    .global __20NewGameIdentityScenePCcG8GameDateT1T1
-    .thumb_func
-__20NewGameIdentityScenePCcG8GameDateT1T1:
-    .incbin "baserom_jp.gba", 0x5874, 0x58B8 - 0x5874
-    .global _._20NewGameIdentityScene
-    .thumb_func
-_._20NewGameIdentityScene:
-    .incbin "baserom_jp.gba", 0x58B8, 0x58E8 - 0x58B8
-    .global Run__20NewGameIdentityScene
-    .thumb_func
-Run__20NewGameIdentityScene:
-    .incbin "baserom_jp.gba", 0x58E8, 0x5924 - 0x58E8
-    .global GetConfirmed__C20NewGameIdentityScene
-    .thumb_func
-GetConfirmed__C20NewGameIdentityScene:
-    .incbin "baserom_jp.gba", 0x5924, 0x5A1C - 0x5924
+    .incbin "baserom_jp.gba", 0x5940, 0x5A1C - 0x5940
     .word gText_NewGameNameEntry_Placeholder
     .incbin "baserom_jp.gba", 0x5A20, 0x5DB0 - 0x5A20
     .word gUiSharedTiles
@@ -225,7 +192,11 @@ StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs:
     .global FadeOut__23HardwareMusicPlayerSlotUs
     .thumb_func
 FadeOut__23HardwareMusicPlayerSlotUs:
-    .incbin "baserom_jp.gba", 0x8C14, 0x8D74 - 0x8C14
+    .incbin "baserom_jp.gba", 0x8C14, 0x8D58 - 0x8C14
+    .global GetHardwareSongPlayerSlot__FUs
+    .thumb_func
+GetHardwareSongPlayerSlot__FUs:
+    .incbin "baserom_jp.gba", 0x8D58, 0x8D74 - 0x8D58
     .word gSongTable
     .incbin "baserom_jp.gba", 0x8D78, 0x8D88 - 0x8D78
     .word gSongTable
@@ -1007,11 +978,19 @@ GetState__C12UiStateOwner:
     .global Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot
     .thumb_func
 Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot:
-    .incbin "baserom_jp.gba", 0x52FB4, 0x52FE0 - 0x52FB4
+    .incbin "baserom_jp.gba", 0x52FB4, 0x52FD4 - 0x52FB4
+    .global OpenUiWindow
+    .thumb_func
+OpenUiWindow:
+    .incbin "baserom_jp.gba", 0x52FD4, 0x52FE0 - 0x52FD4
     .global OpenUiWindowImmediately
     .thumb_func
 OpenUiWindowImmediately:
-    .incbin "baserom_jp.gba", 0x52FE0, 0x53040 - 0x52FE0
+    .incbin "baserom_jp.gba", 0x52FE0, 0x52FEC - 0x52FE0
+    .global CloseUiWindow
+    .thumb_func
+CloseUiWindow:
+    .incbin "baserom_jp.gba", 0x52FEC, 0x53040 - 0x52FEC
     .global SetUiWindowTextAtSpeedWithVariables
     .thumb_func
 SetUiWindowTextAtSpeedWithVariables:
@@ -4686,39 +4665,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x4F10, 0x510C - 0x4F10
-    .word gText_NewGameIdentity_BirthdaySeparator
-    .incbin "baserom_us.gba", 0x5110, 0x54D8 - 0x5110
-    .word gUiSharedTiles
-    .incbin "baserom_us.gba", 0x54DC, 0x54E0 - 0x54DC
-    .word gUiSharedTileByteCount
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x54E8, 0x5508 - 0x54E8
-    .word gText_NewGameIdentity_PlayerName
-    .word gText_NewGameIdentity_PlayerBirthday
-    .word gText_NewGameIdentity_FarmName
-    .word gText_NewGameIdentity_DogName
-    .incbin "baserom_us.gba", 0x5518, 0x5954 - 0x5518
-    .word gText_NewGameIdentity_Confirm
-    .word gText_NewGameIdentity_Yes
-    .word gText_NewGameIdentity_No
-    .incbin "baserom_us.gba", 0x5960, 0x59DC - 0x5960
-    .global __20NewGameIdentityScenePCcG8GameDateT1T1
-    .thumb_func
-__20NewGameIdentityScenePCcG8GameDateT1T1:
-    .incbin "baserom_us.gba", 0x59DC, 0x5A20 - 0x59DC
-    .global _._20NewGameIdentityScene
-    .thumb_func
-_._20NewGameIdentityScene:
-    .incbin "baserom_us.gba", 0x5A20, 0x5A50 - 0x5A20
-    .global Run__20NewGameIdentityScene
-    .thumb_func
-Run__20NewGameIdentityScene:
-    .incbin "baserom_us.gba", 0x5A50, 0x5A8C - 0x5A50
-    .global GetConfirmed__C20NewGameIdentityScene
-    .thumb_func
-GetConfirmed__C20NewGameIdentityScene:
-    .incbin "baserom_us.gba", 0x5A8C, 0x5B84 - 0x5A8C
+    .incbin "baserom_us.gba", 0x5AA8, 0x5B84 - 0x5AA8
     .word gText_NewGameNameEntry_Placeholder
     .incbin "baserom_us.gba", 0x5B88, 0x5F18 - 0x5B88
     .word gUiSharedTiles
@@ -4909,7 +4856,11 @@ StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs:
     .global FadeOut__23HardwareMusicPlayerSlotUs
     .thumb_func
 FadeOut__23HardwareMusicPlayerSlotUs:
-    .incbin "baserom_us.gba", 0x8C60, 0x8DC0 - 0x8C60
+    .incbin "baserom_us.gba", 0x8C60, 0x8DA4 - 0x8C60
+    .global GetHardwareSongPlayerSlot__FUs
+    .thumb_func
+GetHardwareSongPlayerSlot__FUs:
+    .incbin "baserom_us.gba", 0x8DA4, 0x8DC0 - 0x8DA4
     .word gSongTable
     .incbin "baserom_us.gba", 0x8DC4, 0x8DD4 - 0x8DC4
     .word gSongTable
@@ -5695,11 +5646,19 @@ GetState__C12UiStateOwner:
     .global Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot
     .thumb_func
 Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot:
-    .incbin "baserom_us.gba", 0x532F4, 0x53320 - 0x532F4
+    .incbin "baserom_us.gba", 0x532F4, 0x53314 - 0x532F4
+    .global OpenUiWindow
+    .thumb_func
+OpenUiWindow:
+    .incbin "baserom_us.gba", 0x53314, 0x53320 - 0x53314
     .global OpenUiWindowImmediately
     .thumb_func
 OpenUiWindowImmediately:
-    .incbin "baserom_us.gba", 0x53320, 0x53380 - 0x53320
+    .incbin "baserom_us.gba", 0x53320, 0x5332C - 0x53320
+    .global CloseUiWindow
+    .thumb_func
+CloseUiWindow:
+    .incbin "baserom_us.gba", 0x5332C, 0x53380 - 0x5332C
     .global SetUiWindowTextAtSpeedWithVariables
     .thumb_func
 SetUiWindowTextAtSpeedWithVariables:
