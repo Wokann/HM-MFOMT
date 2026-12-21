@@ -237,7 +237,346 @@ _start:
     .word gText_HorseRace_JewelOfTruth
     .incbin "baserom_jp.gba", 0x60814, 0x608B0 - 0x60814
     .word gText_HorseRace_JewelOfTruth
-    .incbin "baserom_jp.gba", 0x608B4, 0x7E844 - 0x608B4
+    .incbin "baserom_jp.gba", 0x608B4, 0x6217C - 0x608B4
+    .word gText_IntroScene_MotherName
+    .word gText_IntroScene_MotherTravelGreeting
+    .incbin "baserom_jp.gba", 0x62184, 0x621B8 - 0x62184
+    .word gText_IntroScene_FatherName
+    .word gText_IntroScene_FatherFishingInvitation
+    .incbin "baserom_jp.gba", 0x621C0, 0x621F4 - 0x621C0
+    .word gText_IntroScene_MotherName
+    .word gText_IntroScene_MotherCannotFindPlayer
+    .incbin "baserom_jp.gba", 0x621FC, 0x62218 - 0x621FC
+    .word gText_IntroScene_FatherName
+    .word gText_IntroScene_PlayerResponseWhat
+    .incbin "baserom_jp.gba", 0x62220, 0x62230 - 0x62220
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManFindsPlayer
+    .incbin "baserom_jp.gba", 0x62238, 0x6225C - 0x62238
+    .word gText_IntroScene_MotherName
+    .word gText_IntroScene_MotherThanksOldMan
+    .incbin "baserom_jp.gba", 0x62264, 0x62298 - 0x62264
+    .word gText_IntroScene_FatherName
+    .word gText_IntroScene_FatherExplainsVacation
+    .incbin "baserom_jp.gba", 0x622A0, 0x622D4 - 0x622A0
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManOffersStay
+    .incbin "baserom_jp.gba", 0x622DC, 0x62310 - 0x622DC
+    .word gText_IntroScene_FatherName
+    .word gText_IntroScene_FatherAsksAboutStay
+    .incbin "baserom_jp.gba", 0x62318, 0x6234C - 0x62318
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManWelcomesFamily
+    .incbin "baserom_jp.gba", 0x62354, 0x62370 - 0x62354
+    .word gText_IntroScene_MotherName
+    .word gText_IntroScene_MotherTellsPlayerToPlay
+    .incbin "baserom_jp.gba", 0x62378, 0x623A0 - 0x62378
+    .word gText_IntroScene_UnknownName
+    .word gText_IntroScene_UnknownCallsPlayer
+    .incbin "baserom_jp.gba", 0x623A8, 0x623BC - 0x623A8
+    .word gText_IntroScene_UnknownFindsPlayer
+    .incbin "baserom_jp.gba", 0x623C0, 0x623E8 - 0x623C0
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlThinksPlayerDead
+    .incbin "baserom_jp.gba", 0x623F0, 0x62424 - 0x623F0
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlInvitesPlayerToPlay
+    .incbin "baserom_jp.gba", 0x6242C, 0x62448 - 0x6242C
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlAsksPlayerStory
+    .incbin "baserom_jp.gba", 0x62450, 0x62478 - 0x62450
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManFarewell
+    .incbin "baserom_jp.gba", 0x62480, 0x624B4 - 0x62480
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManRequestsLetter
+    .incbin "baserom_jp.gba", 0x624BC, 0x624D8 - 0x624BC
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManGivesAddress
+    .incbin "baserom_jp.gba", 0x624E0, 0x62508 - 0x624E0
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlSaysGoodbye
+    .incbin "baserom_jp.gba", 0x62510, 0x62544 - 0x62510
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlAsksPlayerToReturn
+    .incbin "baserom_jp.gba", 0x6254C, 0x62570 - 0x6254C
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManNotesFriend
+    .incbin "baserom_jp.gba", 0x62578, 0x625A0 - 0x62578
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManWaitsForLetter
+    .incbin "baserom_jp.gba", 0x625A8, 0x62AA0 - 0x625A8
+    .word gText_FarmStatus_OverviewTitle
+    .incbin "baserom_jp.gba", 0x62AA4, 0x62AAC - 0x62AA4
+    .word gText_FarmStatus_CounterBirds
+    .incbin "baserom_jp.gba", 0x62AB0, 0x62C94 - 0x62AB0
+    .word gText_FarmStatus_CounterHeads
+    .incbin "baserom_jp.gba", 0x62C98, 0x62DB4 - 0x62C98
+    .word gText_FarmStatus_CounterAnimals
+    .incbin "baserom_jp.gba", 0x62DB8, 0x62EE4 - 0x62DB8
+    .word gText_FarmStatus_CounterSheets
+    .incbin "baserom_jp.gba", 0x62EE8, 0x63014 - 0x62EE8
+    .word gText_FarmStatus_CounterPieces
+    .incbin "baserom_jp.gba", 0x63018, 0x63144 - 0x63018
+    .word gText_FarmStatus_CounterLongObjects
+    .incbin "baserom_jp.gba", 0x63148, 0x63274 - 0x63148
+    .word gText_FarmStatus_GoldUnit
+    .incbin "baserom_jp.gba", 0x63278, 0x669D0 - 0x63278
+    .word gText_FarmStatus_Healthy
+    .incbin "baserom_jp.gba", 0x669D4, 0x66B5C - 0x669D4
+    .word gText_FarmStatus_Unhappy
+    .incbin "baserom_jp.gba", 0x66B60, 0x66C8C - 0x66B60
+    .word gText_FarmStatus_Sick
+    .incbin "baserom_jp.gba", 0x66C90, 0x66DA4 - 0x66C90
+    .word gText_FarmStatus_Spring
+    .incbin "baserom_jp.gba", 0x66DA8, 0x66EBC - 0x66DA8
+    .word gText_FarmStatus_Summer
+    .incbin "baserom_jp.gba", 0x66EC0, 0x66FD4 - 0x66EC0
+    .word gText_FarmStatus_Autumn
+    .incbin "baserom_jp.gba", 0x66FD8, 0x670EC - 0x66FD8
+    .word gText_FarmStatus_Winter
+    .incbin "baserom_jp.gba", 0x670F0, 0x67204 - 0x670F0
+    .word gText_FarmStatus_AgeUnit
+    .incbin "baserom_jp.gba", 0x67208, 0x6731C - 0x67208
+    .word gText_FarmStatus_DayUnit
+    .incbin "baserom_jp.gba", 0x67320, 0x67D90 - 0x67320
+    .word gText_FarmStatus_ChickenList
+    .incbin "baserom_jp.gba", 0x67D94, 0x67E64 - 0x67D94
+    .word gText_FarmStatus_CattleList
+    .incbin "baserom_jp.gba", 0x67E68, 0x67F74 - 0x67E68
+    .word gText_FarmStatus_SheepList
+    .incbin "baserom_jp.gba", 0x67F78, 0x680C8 - 0x67F78
+    .word gText_FarmStatus_HarvestSpriteList
+    .incbin "baserom_jp.gba", 0x680CC, 0x680D8 - 0x680CC
+    .word gText_FarmStatus_DayUnit
+    .incbin "baserom_jp.gba", 0x680DC, 0x68230 - 0x680DC
+    .word gText_FarmStatus_DaysRemaining
+    .incbin "baserom_jp.gba", 0x68234, 0x68354 - 0x68234
+    .word gText_FarmStatus_WorkAssignment
+    .incbin "baserom_jp.gba", 0x68358, 0x68478 - 0x68358
+    .word gText_FarmStatus_NotAssigned
+    .incbin "baserom_jp.gba", 0x6847C, 0x69F90 - 0x6847C
+    .word gText_FarmStatus_EarningsReport
+    .incbin "baserom_jp.gba", 0x69F94, 0x69FA4 - 0x69F94
+    .word gText_FarmStatus_DayUnit
+    .incbin "baserom_jp.gba", 0x69FA8, 0x6A19C - 0x69FA8
+    .word gText_FarmStatus_GoldUnit
+    .incbin "baserom_jp.gba", 0x6A1A0, 0x6A2CC - 0x6A1A0
+    .word gText_FarmStatus_PlusSign
+    .incbin "baserom_jp.gba", 0x6A2D0, 0x6A404 - 0x6A2D0
+    .word gText_FarmStatus_MinusSign
+    .incbin "baserom_jp.gba", 0x6A408, 0x6A530 - 0x6A408
+    .word gText_FarmStatus_Spring
+    .incbin "baserom_jp.gba", 0x6A534, 0x6A648 - 0x6A534
+    .word gText_FarmStatus_Summer
+    .incbin "baserom_jp.gba", 0x6A64C, 0x6A764 - 0x6A64C
+    .word gText_FarmStatus_Autumn
+    .incbin "baserom_jp.gba", 0x6A768, 0x6A880 - 0x6A768
+    .word gText_FarmStatus_Winter
+    .incbin "baserom_jp.gba", 0x6A884, 0x6A9B4 - 0x6A884
+    .word gText_FarmStatus_MonthSuffix
+    .incbin "baserom_jp.gba", 0x6A9B8, 0x6AAF0 - 0x6A9B8
+    .word gText_FarmStatus_YearLabel
+    .incbin "baserom_jp.gba", 0x6AAF4, 0x6AC28 - 0x6AAF4
+    .word gText_FarmStatus_Income
+    .incbin "baserom_jp.gba", 0x6AC2C, 0x6AD60 - 0x6AC2C
+    .word gText_FarmStatus_Expenses
+    .incbin "baserom_jp.gba", 0x6AD64, 0x6BF64 - 0x6AD64
+    .word gText_FarmStatus_ToolLevelList
+    .incbin "baserom_jp.gba", 0x6BF68, 0x6BF78 - 0x6BF68
+    .word gText_FarmStatus_ToolUpgradeInProgress
+    .incbin "baserom_jp.gba", 0x6BF7C, 0x6C0D0 - 0x6BF7C
+    .word gText_FarmStatus_ToolUpgradeAvailable
+    .incbin "baserom_jp.gba", 0x6C0D4, 0x6C1F0 - 0x6C0D4
+    .word gText_FarmStatus_PercentSign
+    .incbin "baserom_jp.gba", 0x6C1F4, 0x6DFF0 - 0x6C1F4
+    .word gAnimalStatusScreenDigitGlyphs
+    .word gText_AnimalStatusScreen_Healthy
+    .incbin "baserom_jp.gba", 0x6DFF8, 0x6E1CC - 0x6DFF8
+    .word gText_AnimalStatusScreen_Unhappy
+    .incbin "baserom_jp.gba", 0x6E1D0, 0x6E338 - 0x6E1D0
+    .word gText_AnimalStatusScreen_Sick
+    .incbin "baserom_jp.gba", 0x6E33C, 0x6E488 - 0x6E33C
+    .word gText_AnimalStatusScreen_Spring
+    .incbin "baserom_jp.gba", 0x6E48C, 0x6E5D0 - 0x6E48C
+    .word gText_AnimalStatusScreen_Summer
+    .incbin "baserom_jp.gba", 0x6E5D4, 0x6E718 - 0x6E5D4
+    .word gText_AnimalStatusScreen_Autumn
+    .incbin "baserom_jp.gba", 0x6E71C, 0x6E860 - 0x6E71C
+    .word gText_AnimalStatusScreen_Winter
+    .incbin "baserom_jp.gba", 0x6E864, 0x6E9A8 - 0x6E864
+    .word gText_AnimalStatusScreen_Age
+    .incbin "baserom_jp.gba", 0x6E9AC, 0x6EAF0 - 0x6E9AC
+    .word gText_AnimalStatusScreen_Day
+    .incbin "baserom_jp.gba", 0x6EAF4, 0x70430 - 0x6EAF4
+    .word gText_AnimalContest_ChickenConfirmation
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_jp.gba", 0x7043C, 0x70458 - 0x7043C
+    .word gText_AnimalContest_CowConfirmation
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_jp.gba", 0x70464, 0x70484 - 0x70464
+    .word gText_AnimalContest_SheepConfirmation
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_jp.gba", 0x70490, 0x704B8 - 0x70490
+    .word gText_AnimalContest_BabyChickIneligible
+    .incbin "baserom_jp.gba", 0x704BC, 0x704CC - 0x704BC
+    .word gText_AnimalContest_AdultCowIneligible
+    .incbin "baserom_jp.gba", 0x704D0, 0x704E4 - 0x704D0
+    .word gText_AnimalContest_AdultSheepIneligible
+    .incbin "baserom_jp.gba", 0x704E8, 0x70510 - 0x704E8
+    .word gText_AnimalContest_SickChickenIneligible
+    .incbin "baserom_jp.gba", 0x70514, 0x70524 - 0x70514
+    .word gText_AnimalContest_SickCowIneligible
+    .incbin "baserom_jp.gba", 0x70528, 0x7053C - 0x70528
+    .word gText_AnimalContest_SickSheepIneligible
+    .incbin "baserom_jp.gba", 0x70540, 0x70560 - 0x70540
+    .word gText_AnimalContest_PregnantCowIneligible
+    .incbin "baserom_jp.gba", 0x70564, 0x70578 - 0x70564
+    .word gText_AnimalContest_PregnantSheepIneligible
+    .incbin "baserom_jp.gba", 0x7057C, 0x70594 - 0x7057C
+    .word gText_AnimalContest_ShornSheepIneligible
+    .incbin "baserom_jp.gba", 0x70598, 0x70608 - 0x70598
+    .word gText_AnimalContest_ChickenEntryAccepted
+    .incbin "baserom_jp.gba", 0x7060C, 0x70620 - 0x7060C
+    .word gText_AnimalContest_ChickenSelectionPrompt
+    .incbin "baserom_jp.gba", 0x70624, 0x70650 - 0x70624
+    .word gText_AnimalContest_CowEntryAccepted
+    .incbin "baserom_jp.gba", 0x70654, 0x70668 - 0x70654
+    .word gText_AnimalContest_CowSelectionPrompt
+    .incbin "baserom_jp.gba", 0x7066C, 0x70698 - 0x7066C
+    .word gText_AnimalContest_SheepEntryAccepted
+    .incbin "baserom_jp.gba", 0x7069C, 0x706B0 - 0x7069C
+    .word gText_AnimalContest_SheepSelectionPrompt
+    .incbin "baserom_jp.gba", 0x706B4, 0x706F4 - 0x706B4
+    .word gText_AnimalContest_ChickenEntryDeclinedQuestion
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_jp.gba", 0x70700, 0x70724 - 0x70700
+    .word gText_AnimalContest_LivestockEntryDeclinedQuestion
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_jp.gba", 0x70730, 0x70754 - 0x70730
+    .word gText_AnimalContest_LivestockEntryDeclinedQuestion
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_jp.gba", 0x70760, 0x707A8 - 0x70760
+    .word gText_AnimalContest_ChickenEntryDeclinedResponse
+    .incbin "baserom_jp.gba", 0x707AC, 0x707C0 - 0x707AC
+    .word gText_AnimalContest_ChickenSelectionPrompt
+    .incbin "baserom_jp.gba", 0x707C4, 0x707F0 - 0x707C4
+    .word gText_AnimalContest_LivestockEntryDeclinedResponse
+    .incbin "baserom_jp.gba", 0x707F4, 0x70808 - 0x707F4
+    .word gText_AnimalContest_CowSelectionPrompt
+    .incbin "baserom_jp.gba", 0x7080C, 0x70838 - 0x7080C
+    .word gText_AnimalContest_LivestockEntryDeclinedResponse
+    .incbin "baserom_jp.gba", 0x7083C, 0x70850 - 0x7083C
+    .word gText_AnimalContest_SheepSelectionPrompt
+    .incbin "baserom_jp.gba", 0x70854, 0x719DC - 0x70854
+    .word gText_NewGameBirthdayInput_Confirmation
+    .word gText_NewGameBirthdayInput_Yes
+    .word gText_NewGameBirthdayInput_No
+    .incbin "baserom_jp.gba", 0x719E8, 0x71ED8 - 0x719E8
+    .word gNewGameBirthdayInputGlyphs
+    .incbin "baserom_jp.gba", 0x71EDC, 0x74840 - 0x71EDC
+    .word gText_Records_FarmDegree
+    .incbin "baserom_jp.gba", 0x74844, 0x7484C - 0x74844
+    .word gText_Records_Girl
+    .incbin "baserom_jp.gba", 0x74850, 0x7588C - 0x74850
+    .word gText_Records_NumberShipped
+    .incbin "baserom_jp.gba", 0x75890, 0x75898 - 0x75890
+    .word gText_Records_ShippedCountSuffix
+    .incbin "baserom_jp.gba", 0x7589C, 0x75EB4 - 0x7589C
+    .word gText_Records_Fishing
+    .incbin "baserom_jp.gba", 0x75EB8, 0x75EC0 - 0x75EB8
+    .word gText_Records_Name
+    .incbin "baserom_jp.gba", 0x75EC4, 0x76064 - 0x75EC4
+    .word gText_Records_MaximumSize
+    .incbin "baserom_jp.gba", 0x76068, 0x76190 - 0x76068
+    .word gText_Records_Results
+    .incbin "baserom_jp.gba", 0x76194, 0x762B8 - 0x76194
+    .word gText_Records_FishUnit
+    .incbin "baserom_jp.gba", 0x762BC, 0x763E0 - 0x762BC
+    .word gText_Records_MeterUnit
+    .incbin "baserom_jp.gba", 0x763E4, 0x7650C - 0x763E4
+    .word gText_Records_CentimeterUnit
+    .incbin "baserom_jp.gba", 0x76510, 0x76634 - 0x76510
+    .word gText_Records_ShippedCountSuffix
+    .incbin "baserom_jp.gba", 0x76638, 0x76AB4 - 0x76638
+    .word gText_Records_Separator
+    .incbin "baserom_jp.gba", 0x76AB8, 0x76EE0 - 0x76AB8
+    .word gText_Records_Other
+    .incbin "baserom_jp.gba", 0x76EE4, 0x76EEC - 0x76EE4
+    .word gText_Records_MiniGameRecords
+    .incbin "baserom_jp.gba", 0x76EF0, 0x77230 - 0x76EF0
+    .word gText_Records_Harvest
+    .incbin "baserom_jp.gba", 0x77234, 0x77358 - 0x77234
+    .word gText_Records_AnimalHusbandry
+    .incbin "baserom_jp.gba", 0x7735C, 0x77480 - 0x7735C
+    .word gText_Records_Watering
+    .incbin "baserom_jp.gba", 0x77484, 0x775A8 - 0x77484
+    .word gText_Records_Frisbee
+    .incbin "baserom_jp.gba", 0x775AC, 0x776CC - 0x775AC
+    .word gText_Records_Points
+    .incbin "baserom_jp.gba", 0x776D0, 0x777F0 - 0x776D0
+    .word gText_Records_MeterUnit
+    .incbin "baserom_jp.gba", 0x777F4, 0x77918 - 0x777F4
+    .word gText_Records_CentimeterUnit
+    .incbin "baserom_jp.gba", 0x7791C, 0x77A3C - 0x7791C
+    .word gText_Records_SecondsUnit
+    .incbin "baserom_jp.gba", 0x77A40, 0x77E24 - 0x77A40
+    .word gText_Records_IncomeExpenses
+    .incbin "baserom_jp.gba", 0x77E28, 0x77F60 - 0x77E28
+    .word gText_Records_HighestAmount
+    .incbin "baserom_jp.gba", 0x77F64, 0x78090 - 0x77F64
+    .word gText_Records_Earned
+    .incbin "baserom_jp.gba", 0x78094, 0x781C0 - 0x78094
+    .word gText_Records_Used
+    .incbin "baserom_jp.gba", 0x781C4, 0x782EC - 0x781C4
+    .word gText_Records_GoldUnit
+    .incbin "baserom_jp.gba", 0x782F0, 0x786C0 - 0x782F0
+    .word gText_Records_LongestLivingAnimal
+    .incbin "baserom_jp.gba", 0x786C4, 0x787EC - 0x786C4
+    .word gText_Records_Chicken
+    .incbin "baserom_jp.gba", 0x787F0, 0x78918 - 0x787F0
+    .word gText_Records_Cow
+    .incbin "baserom_jp.gba", 0x7891C, 0x78A44 - 0x7891C
+    .word gText_Records_Sheep
+    .incbin "baserom_jp.gba", 0x78A48, 0x78B70 - 0x78A48
+    .word gText_Records_YearsUnit
+    .incbin "baserom_jp.gba", 0x78B74, 0x78CA0 - 0x78B74
+    .word gText_Records_MonthsUnit
+    .incbin "baserom_jp.gba", 0x78CA4, 0x78DCC - 0x78CA4
+    .word gText_Records_DaysUnit
+    .incbin "baserom_jp.gba", 0x78DD0, 0x79540 - 0x78DD0
+    .word gText_Records_MineDepth
+    .incbin "baserom_jp.gba", 0x79544, 0x79670 - 0x79544
+    .word gText_Records_BelowGround
+    .incbin "baserom_jp.gba", 0x79674, 0x7979C - 0x79674
+    .word gText_Records_FloorUnit
+    .incbin "baserom_jp.gba", 0x797A0, 0x7995C - 0x797A0
+    .word gText_Records_MolesWhacked
+    .incbin "baserom_jp.gba", 0x79960, 0x79A88 - 0x79960
+    .word gText_Records_FishUnit
+    .incbin "baserom_jp.gba", 0x79A8C, 0x7BEB0 - 0x79A8C
+    .word gStaffCreditRows
+    .incbin "baserom_jp.gba", 0x7BEB4, 0x7CC18 - 0x7BEB4
+    .word gText_TownMap_Empty
+    .incbin "baserom_jp.gba", 0x7CC1C, 0x7CC4C - 0x7CC1C
+    .word gText_TownMap_LibraryOpeningHours
+    .incbin "baserom_jp.gba", 0x7CC50, 0x7CC88 - 0x7CC50
+    .word gText_TownMap_SeasideLodge
+    .incbin "baserom_jp.gba", 0x7CC8C, 0x7CCC0 - 0x7CC8C
+    .word gText_TownMap_MineralBeach_2
+    .incbin "baserom_jp.gba", 0x7CCC4, 0x7CD38 - 0x7CCC4
+    .word gText_TownMap_Empty
+    .incbin "baserom_jp.gba", 0x7CD3C, 0x7D484 - 0x7CD3C
+    .word gText_TownMap_PlayerFarmNameSuffix
+    .word gText_TownMap_PlayerFarmDescription
+    .word gText_TownMap_PlayerFarmLabel
+    .incbin "baserom_jp.gba", 0x7D490, 0x7E844 - 0x7D490
     .word gText_ReferencePage_Menu
     .incbin "baserom_jp.gba", 0x7E848, 0x7FC30 - 0x7E848
     .word gText_PoultryShop_PageBreak
@@ -1202,7 +1541,344 @@ _start:
     .word gText_HorseRace_JewelOfTruth
     .incbin "baserom_us.gba", 0x60B9C, 0x60C38 - 0x60B9C
     .word gText_HorseRace_JewelOfTruth
-    .incbin "baserom_us.gba", 0x60C3C, 0x7EC74 - 0x60C3C
+    .incbin "baserom_us.gba", 0x60C3C, 0x62504 - 0x60C3C
+    .word gText_IntroScene_MotherName
+    .word gText_IntroScene_MotherTravelGreeting
+    .incbin "baserom_us.gba", 0x6250C, 0x62540 - 0x6250C
+    .word gText_IntroScene_FatherName
+    .word gText_IntroScene_FatherFishingInvitation
+    .incbin "baserom_us.gba", 0x62548, 0x6257C - 0x62548
+    .word gText_IntroScene_MotherName
+    .word gText_IntroScene_MotherCannotFindPlayer
+    .incbin "baserom_us.gba", 0x62584, 0x625A0 - 0x62584
+    .word gText_IntroScene_FatherName
+    .word gText_IntroScene_PlayerResponseWhat
+    .incbin "baserom_us.gba", 0x625A8, 0x625B8 - 0x625A8
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManFindsPlayer
+    .incbin "baserom_us.gba", 0x625C0, 0x625E4 - 0x625C0
+    .word gText_IntroScene_MotherName
+    .word gText_IntroScene_MotherThanksOldMan
+    .incbin "baserom_us.gba", 0x625EC, 0x62620 - 0x625EC
+    .word gText_IntroScene_FatherName
+    .word gText_IntroScene_FatherExplainsVacation
+    .incbin "baserom_us.gba", 0x62628, 0x6265C - 0x62628
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManOffersStay
+    .incbin "baserom_us.gba", 0x62664, 0x62698 - 0x62664
+    .word gText_IntroScene_FatherName
+    .word gText_IntroScene_FatherAsksAboutStay
+    .incbin "baserom_us.gba", 0x626A0, 0x626D4 - 0x626A0
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManWelcomesFamily
+    .incbin "baserom_us.gba", 0x626DC, 0x626F8 - 0x626DC
+    .word gText_IntroScene_MotherName
+    .word gText_IntroScene_MotherTellsPlayerToPlay
+    .incbin "baserom_us.gba", 0x62700, 0x62728 - 0x62700
+    .word gText_IntroScene_UnknownName
+    .word gText_IntroScene_UnknownCallsPlayer
+    .incbin "baserom_us.gba", 0x62730, 0x62744 - 0x62730
+    .word gText_IntroScene_UnknownFindsPlayer
+    .incbin "baserom_us.gba", 0x62748, 0x62770 - 0x62748
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlThinksPlayerDead
+    .incbin "baserom_us.gba", 0x62778, 0x627AC - 0x62778
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlInvitesPlayerToPlay
+    .incbin "baserom_us.gba", 0x627B4, 0x627D0 - 0x627B4
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlAsksPlayerStory
+    .incbin "baserom_us.gba", 0x627D8, 0x62800 - 0x627D8
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManFarewell
+    .incbin "baserom_us.gba", 0x62808, 0x6283C - 0x62808
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManRequestsLetter
+    .incbin "baserom_us.gba", 0x62844, 0x62860 - 0x62844
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManGivesAddress
+    .incbin "baserom_us.gba", 0x62868, 0x62890 - 0x62868
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlSaysGoodbye
+    .incbin "baserom_us.gba", 0x62898, 0x628CC - 0x62898
+    .word gText_IntroScene_GirlName
+    .word gText_IntroScene_GirlAsksPlayerToReturn
+    .incbin "baserom_us.gba", 0x628D4, 0x628F8 - 0x628D4
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManNotesFriend
+    .incbin "baserom_us.gba", 0x62900, 0x62928 - 0x62900
+    .word gText_IntroScene_OldManName
+    .word gText_IntroScene_OldManWaitsForLetter
+    .incbin "baserom_us.gba", 0x62930, 0x62E28 - 0x62930
+    .word gText_FarmStatus_OverviewTitle
+    .incbin "baserom_us.gba", 0x62E2C, 0x62E34 - 0x62E2C
+    .word gText_FarmStatus_CounterBirds
+    .incbin "baserom_us.gba", 0x62E38, 0x6301C - 0x62E38
+    .word gText_FarmStatus_CounterBirds
+    .incbin "baserom_us.gba", 0x63020, 0x6313C - 0x63020
+    .word gText_FarmStatus_CounterBirds
+    .incbin "baserom_us.gba", 0x63140, 0x6326C - 0x63140
+    .word gText_FarmStatus_CounterBirds
+    .incbin "baserom_us.gba", 0x63270, 0x6339C - 0x63270
+    .word gText_FarmStatus_CounterBirds
+    .incbin "baserom_us.gba", 0x633A0, 0x634CC - 0x633A0
+    .word gText_FarmStatus_CounterBirds
+    .incbin "baserom_us.gba", 0x634D0, 0x635FC - 0x634D0
+    .word gText_FarmStatus_GoldUnit
+    .incbin "baserom_us.gba", 0x63600, 0x66D58 - 0x63600
+    .word gText_FarmStatus_Healthy
+    .incbin "baserom_us.gba", 0x66D5C, 0x66EE4 - 0x66D5C
+    .word gText_FarmStatus_Unhappy
+    .incbin "baserom_us.gba", 0x66EE8, 0x67014 - 0x66EE8
+    .word gText_FarmStatus_Sick
+    .incbin "baserom_us.gba", 0x67018, 0x67130 - 0x67018
+    .word gText_FarmStatus_Spring
+    .incbin "baserom_us.gba", 0x67134, 0x6724C - 0x67134
+    .word gText_FarmStatus_Summer
+    .incbin "baserom_us.gba", 0x67250, 0x67368 - 0x67250
+    .word gText_FarmStatus_Autumn
+    .incbin "baserom_us.gba", 0x6736C, 0x67484 - 0x6736C
+    .word gText_FarmStatus_Winter
+    .incbin "baserom_us.gba", 0x67488, 0x6759C - 0x67488
+    .word gText_FarmStatus_AgeUnit
+    .incbin "baserom_us.gba", 0x675A0, 0x676B4 - 0x675A0
+    .word gText_FarmStatus_CounterBirds
+    .incbin "baserom_us.gba", 0x676B8, 0x6812C - 0x676B8
+    .word gText_FarmStatus_ChickenList
+    .incbin "baserom_us.gba", 0x68130, 0x68200 - 0x68130
+    .word gText_FarmStatus_CattleList
+    .incbin "baserom_us.gba", 0x68204, 0x68310 - 0x68204
+    .word gText_FarmStatus_SheepList
+    .incbin "baserom_us.gba", 0x68314, 0x68464 - 0x68314
+    .word gText_FarmStatus_HarvestSpriteList
+    .incbin "baserom_us.gba", 0x68468, 0x68474 - 0x68468
+    .word gText_FarmStatus_DayUnit
+    .incbin "baserom_us.gba", 0x68478, 0x685CC - 0x68478
+    .word gText_FarmStatus_DaysRemaining
+    .incbin "baserom_us.gba", 0x685D0, 0x686F0 - 0x685D0
+    .word gText_FarmStatus_WorkAssignment
+    .incbin "baserom_us.gba", 0x686F4, 0x68814 - 0x686F4
+    .word gText_FarmStatus_Padding
+    .incbin "baserom_us.gba", 0x68818, 0x6A320 - 0x68818
+    .word gText_FarmStatus_BalanceSheet
+    .incbin "baserom_us.gba", 0x6A324, 0x6A334 - 0x6A324
+    .word gText_FarmStatus_DayUnit
+    .incbin "baserom_us.gba", 0x6A338, 0x6A51C - 0x6A338
+    .word gText_FarmStatus_GoldUnit
+    .incbin "baserom_us.gba", 0x6A520, 0x6A64C - 0x6A520
+    .word gText_FarmStatus_PlusSign
+    .incbin "baserom_us.gba", 0x6A650, 0x6A784 - 0x6A650
+    .word gText_FarmStatus_MinusSign
+    .incbin "baserom_us.gba", 0x6A788, 0x6A8B4 - 0x6A788
+    .word gText_FarmStatus_Spring
+    .incbin "baserom_us.gba", 0x6A8B8, 0x6A9D0 - 0x6A8B8
+    .word gText_FarmStatus_Summer
+    .incbin "baserom_us.gba", 0x6A9D4, 0x6AAF0 - 0x6A9D4
+    .word gText_FarmStatus_Autumn
+    .incbin "baserom_us.gba", 0x6AAF4, 0x6AC10 - 0x6AAF4
+    .word gText_FarmStatus_Winter
+    .incbin "baserom_us.gba", 0x6AC14, 0x6AD44 - 0x6AC14
+    .word gText_FarmStatus_YearLabel
+    .incbin "baserom_us.gba", 0x6AD48, 0x6AE80 - 0x6AD48
+    .word gText_FarmStatus_Income
+    .incbin "baserom_us.gba", 0x6AE84, 0x6AFB8 - 0x6AE84
+    .word gText_FarmStatus_Expenses
+    .incbin "baserom_us.gba", 0x6AFBC, 0x6C1A4 - 0x6AFBC
+    .word gText_FarmStatus_ToolLevelList
+    .incbin "baserom_us.gba", 0x6C1A8, 0x6C1B8 - 0x6C1A8
+    .word gText_FarmStatus_ToolUpgradeInProgress
+    .incbin "baserom_us.gba", 0x6C1BC, 0x6C310 - 0x6C1BC
+    .word gText_FarmStatus_ToolUpgradeAvailable
+    .incbin "baserom_us.gba", 0x6C314, 0x6C430 - 0x6C314
+    .word gText_FarmStatus_PercentSign
+    .incbin "baserom_us.gba", 0x6C434, 0x6E228 - 0x6C434
+    .word gAnimalStatusScreenDigitGlyphs
+    .word gText_AnimalStatusScreen_Healthy
+    .incbin "baserom_us.gba", 0x6E230, 0x6E404 - 0x6E230
+    .word gText_AnimalStatusScreen_Unhappy
+    .incbin "baserom_us.gba", 0x6E408, 0x6E570 - 0x6E408
+    .word gText_AnimalStatusScreen_Sick
+    .incbin "baserom_us.gba", 0x6E574, 0x6E6C8 - 0x6E574
+    .word gText_AnimalStatusScreen_Spring
+    .incbin "baserom_us.gba", 0x6E6CC, 0x6E81C - 0x6E6CC
+    .word gText_AnimalStatusScreen_Summer
+    .incbin "baserom_us.gba", 0x6E820, 0x6E970 - 0x6E820
+    .word gText_AnimalStatusScreen_Autumn
+    .incbin "baserom_us.gba", 0x6E974, 0x6EAC8 - 0x6E974
+    .word gText_AnimalStatusScreen_Winter
+    .incbin "baserom_us.gba", 0x6EACC, 0x6EC18 - 0x6EACC
+    .word gText_AnimalStatusScreen_Age
+    .incbin "baserom_us.gba", 0x6EC1C, 0x6ED60 - 0x6EC1C
+    .word gText_AnimalStatusScreen_Day
+    .incbin "baserom_us.gba", 0x6ED64, 0x706B4 - 0x6ED64
+    .word gText_AnimalContest_ChickenConfirmation
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_us.gba", 0x706C0, 0x706DC - 0x706C0
+    .word gText_AnimalContest_CowConfirmation
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_us.gba", 0x706E8, 0x70708 - 0x706E8
+    .word gText_AnimalContest_SheepConfirmation
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_us.gba", 0x70714, 0x7073C - 0x70714
+    .word gText_AnimalContest_BabyChickIneligible
+    .incbin "baserom_us.gba", 0x70740, 0x70750 - 0x70740
+    .word gText_AnimalContest_AdultCowIneligible
+    .incbin "baserom_us.gba", 0x70754, 0x70768 - 0x70754
+    .word gText_AnimalContest_AdultSheepIneligible
+    .incbin "baserom_us.gba", 0x7076C, 0x70794 - 0x7076C
+    .word gText_AnimalContest_SickChickenIneligible
+    .incbin "baserom_us.gba", 0x70798, 0x707A8 - 0x70798
+    .word gText_AnimalContest_SickCowIneligible
+    .incbin "baserom_us.gba", 0x707AC, 0x707C0 - 0x707AC
+    .word gText_AnimalContest_SickSheepIneligible
+    .incbin "baserom_us.gba", 0x707C4, 0x707E4 - 0x707C4
+    .word gText_AnimalContest_PregnantCowIneligible
+    .incbin "baserom_us.gba", 0x707E8, 0x707FC - 0x707E8
+    .word gText_AnimalContest_PregnantSheepIneligible
+    .incbin "baserom_us.gba", 0x70800, 0x70818 - 0x70800
+    .word gText_AnimalContest_ShornSheepIneligible
+    .incbin "baserom_us.gba", 0x7081C, 0x7088C - 0x7081C
+    .word gText_AnimalFestivalSelection_AcceptEntry
+    .incbin "baserom_us.gba", 0x70890, 0x708A4 - 0x70890
+    .word gText_AnimalContest_ChickenSelectionPrompt
+    .incbin "baserom_us.gba", 0x708A8, 0x708D4 - 0x708A8
+    .word gText_AnimalFestivalSelection_AcceptEntry
+    .incbin "baserom_us.gba", 0x708D8, 0x708EC - 0x708D8
+    .word gText_AnimalContest_CowSelectionPrompt
+    .incbin "baserom_us.gba", 0x708F0, 0x7091C - 0x708F0
+    .word gText_AnimalFestivalSelection_AcceptEntry
+    .incbin "baserom_us.gba", 0x70920, 0x70934 - 0x70920
+    .word gText_AnimalContest_SheepSelectionPrompt
+    .incbin "baserom_us.gba", 0x70938, 0x70978 - 0x70938
+    .word gText_AnimalContest_ChickenEntryDeclinedQuestion
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_us.gba", 0x70984, 0x709A8 - 0x70984
+    .word gText_AnimalContest_ChickenEntryDeclinedQuestion
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_us.gba", 0x709B4, 0x709D8 - 0x709B4
+    .word gText_AnimalContest_ChickenEntryDeclinedQuestion
+    .word gText_AnimalContest_Yes
+    .word gText_AnimalContest_No
+    .incbin "baserom_us.gba", 0x709E4, 0x70A2C - 0x709E4
+    .word gText_AnimalContest_ChickenEntryDeclinedResponse
+    .incbin "baserom_us.gba", 0x70A30, 0x70A44 - 0x70A30
+    .word gText_AnimalContest_ChickenSelectionPrompt
+    .incbin "baserom_us.gba", 0x70A48, 0x70A74 - 0x70A48
+    .word gText_AnimalContest_LivestockEntryDeclinedResponse
+    .incbin "baserom_us.gba", 0x70A78, 0x70A8C - 0x70A78
+    .word gText_AnimalContest_CowSelectionPrompt
+    .incbin "baserom_us.gba", 0x70A90, 0x70ABC - 0x70A90
+    .word gText_AnimalContest_LivestockEntryDeclinedResponse
+    .incbin "baserom_us.gba", 0x70AC0, 0x70AD4 - 0x70AC0
+    .word gText_AnimalContest_SheepSelectionPrompt
+    .incbin "baserom_us.gba", 0x70AD8, 0x71C58 - 0x70AD8
+    .word gText_NewGameBirthdayInput_Confirmation
+    .word gText_NewGameBirthdayInput_Yes
+    .word gText_NewGameBirthdayInput_No
+    .incbin "baserom_us.gba", 0x71C64, 0x721D8 - 0x71C64
+    .word gNewGameBirthdayInputGlyphs
+    .incbin "baserom_us.gba", 0x721DC, 0x74C58 - 0x721DC
+    .word gText_Records_FarmDegree
+    .incbin "baserom_us.gba", 0x74C5C, 0x74C64 - 0x74C5C
+    .word gText_Records_Points
+    .incbin "baserom_us.gba", 0x74C68, 0x75CA4 - 0x74C68
+    .word gText_Records_NumberShipped
+    .incbin "baserom_us.gba", 0x75CA8, 0x75CB0 - 0x75CA8
+    .word gText_Records_ShippedCountSuffix
+    .incbin "baserom_us.gba", 0x75CB4, 0x762CC - 0x75CB4
+    .word gText_Records_Fishing
+    .incbin "baserom_us.gba", 0x762D0, 0x762D8 - 0x762D0
+    .word gText_Records_Name
+    .incbin "baserom_us.gba", 0x762DC, 0x7647C - 0x762DC
+    .word gText_Records_MaximumSize
+    .incbin "baserom_us.gba", 0x76480, 0x765A8 - 0x76480
+    .word gText_Records_Results
+    .incbin "baserom_us.gba", 0x765AC, 0x766D4 - 0x765AC
+    .word gText_Records_FishUnit
+    .incbin "baserom_us.gba", 0x766D8, 0x767FC - 0x766D8
+    .word gText_Records_MeterUnit
+    .incbin "baserom_us.gba", 0x76800, 0x76928 - 0x76800
+    .word gText_Records_CentimeterUnit
+    .incbin "baserom_us.gba", 0x7692C, 0x76A50 - 0x7692C
+    .word gText_Records_ShippedCountSuffix
+    .incbin "baserom_us.gba", 0x76A54, 0x76ED0 - 0x76A54
+    .word gText_Records_Separator
+    .incbin "baserom_us.gba", 0x76ED4, 0x772FC - 0x76ED4
+    .word gText_Records_Other
+    .incbin "baserom_us.gba", 0x77300, 0x77308 - 0x77300
+    .word gText_Records_MinigameRecords
+    .incbin "baserom_us.gba", 0x7730C, 0x7764C - 0x7730C
+    .word gText_Records_Harvest
+    .incbin "baserom_us.gba", 0x77650, 0x77774 - 0x77650
+    .word gText_Records_AnimalHusbandry
+    .incbin "baserom_us.gba", 0x77778, 0x7789C - 0x77778
+    .word gText_Records_Watering
+    .incbin "baserom_us.gba", 0x778A0, 0x779C4 - 0x778A0
+    .word gText_Records_DogDisk
+    .incbin "baserom_us.gba", 0x779C8, 0x77AE8 - 0x779C8
+    .word gText_Records_ShippedCountSuffix
+    .incbin "baserom_us.gba", 0x77AEC, 0x77C0C - 0x77AEC
+    .word gText_Records_MeterUnit
+    .incbin "baserom_us.gba", 0x77C10, 0x77D34 - 0x77C10
+    .word gText_Records_CentimeterUnit
+    .incbin "baserom_us.gba", 0x77D38, 0x77E5C - 0x77D38
+    .word gText_Records_SecondsUnit
+    .incbin "baserom_us.gba", 0x77E60, 0x78244 - 0x77E60
+    .word gText_Records_IncomeExpenses
+    .incbin "baserom_us.gba", 0x78248, 0x78380 - 0x78248
+    .word gText_Records_HighestAmount
+    .incbin "baserom_us.gba", 0x78384, 0x784B0 - 0x78384
+    .word gText_Records_Earned
+    .incbin "baserom_us.gba", 0x784B4, 0x785E0 - 0x784B4
+    .word gText_Records_Used
+    .incbin "baserom_us.gba", 0x785E4, 0x7870C - 0x785E4
+    .word gText_Records_GoldUnit
+    .incbin "baserom_us.gba", 0x78710, 0x78AE0 - 0x78710
+    .word gText_Records_LongestLivingAnimal
+    .incbin "baserom_us.gba", 0x78AE4, 0x78C10 - 0x78AE4
+    .word gText_Records_Chicken
+    .incbin "baserom_us.gba", 0x78C14, 0x78D40 - 0x78C14
+    .word gText_Records_Cow
+    .incbin "baserom_us.gba", 0x78D44, 0x78E70 - 0x78D44
+    .word gText_Records_Sheep
+    .incbin "baserom_us.gba", 0x78E74, 0x78FA0 - 0x78E74
+    .word gText_Records_YearsUnit
+    .incbin "baserom_us.gba", 0x78FA4, 0x790CC - 0x78FA4
+    .word gText_Records_MonthsUnit
+    .incbin "baserom_us.gba", 0x790D0, 0x791F8 - 0x790D0
+    .word gText_Records_DaysUnit
+    .incbin "baserom_us.gba", 0x791FC, 0x7996C - 0x791FC
+    .word gText_Records_DeepestMineFloor
+    .incbin "baserom_us.gba", 0x79970, 0x79A9C - 0x79970
+    .word gText_Records_Padding
+    .incbin "baserom_us.gba", 0x79AA0, 0x79BCC - 0x79AA0
+    .word gText_Records_FloorUnit
+    .incbin "baserom_us.gba", 0x79BD0, 0x79D74 - 0x79BD0
+    .word gText_Records_MolesWhacked
+    .incbin "baserom_us.gba", 0x79D78, 0x79EA0 - 0x79D78
+    .word gText_Records_ShippedCountSuffix
+    .incbin "baserom_us.gba", 0x79EA4, 0x7C2EC - 0x79EA4
+    .word gStaffCreditRows
+    .incbin "baserom_us.gba", 0x7C2F0, 0x7D058 - 0x7C2F0
+    .word gText_TownMap_Empty
+    .incbin "baserom_us.gba", 0x7D05C, 0x7D08C - 0x7D05C
+    .word gText_TownMap_LibraryOpeningHours
+    .incbin "baserom_us.gba", 0x7D090, 0x7D0C8 - 0x7D090
+    .word gText_TownMap_SeasideLodge
+    .incbin "baserom_us.gba", 0x7D0CC, 0x7D100 - 0x7D0CC
+    .word gText_TownMap_MineralBeach
+    .incbin "baserom_us.gba", 0x7D104, 0x7D178 - 0x7D104
+    .word gText_TownMap_Empty
+    .incbin "baserom_us.gba", 0x7D17C, 0x7D8C4 - 0x7D17C
+    .word gText_TownMap_PlayerFarmNameSuffix
+    .word gText_TownMap_PlayerFarmDescription
+    .word gText_TownMap_PlayerFarmLabel
+    .incbin "baserom_us.gba", 0x7D8D0, 0x7EC74 - 0x7D8D0
     .word gText_ReferencePage_Menu
     .incbin "baserom_us.gba", 0x7EC78, 0x80054 - 0x7EC78
     .word gText_PoultryShop_PageBreak
