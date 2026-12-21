@@ -6,13 +6,7 @@ REGIONS := jp us
 BUILD := build/$(REGION)
 ROM := mfomt_$(REGION)
 BASE := baserom_$(REGION).gba
-ifeq ($(REGION),jp)
-LANGUAGE := JP
-else ifeq ($(REGION),us)
-LANGUAGE := US
-else
-$(error Unsupported REGION=$(REGION))
-endif
+include config.mk
 
 ifneq ($(DEVKITARM),)
 export PATH := $(DEVKITARM)/bin:$(PATH)
@@ -58,7 +52,7 @@ clean:
 
 SCRIPT_DIR := $(BUILD)/data/scripts
 SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
-ASM_SOURCES := $(filter-out $(addprefix %.,$(addsuffix .s,$(REGIONS))),$(wildcard asm/*.s))
+ASM_SOURCES := $(filter-out $(addprefix %.,$(addsuffix .s,$(REGIONS))),$(wildcard asm/*.s src/*.s))
 ASM_SOURCES += $(wildcard asm/*.$(REGION).s)
 OBJECTS := $(ASM_SOURCES:.s=.o) data/scripts/script_table.o data/scripts/scripts.o
 MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
@@ -146,6 +140,10 @@ $(BUILD)/data/%.o: data/%.s $(BASE) Makefile
 	@mkdir -p $(@D)
 	$(AS) $(ASFLAGS) $< -o $@
 
+$(BUILD)/src/%.o: src/%.s asm/macro.inc asm/gba.inc
+	@mkdir -p $(@D)
+	$(AS) $(ASFLAGS) $< -o $@
+
 $(BUILD)/asm/%.o: asm/%.s $(BASE) Makefile
 	@mkdir -p $(@D)
 	$(AS) $(ASFLAGS) $< -o $@
@@ -153,5 +151,6 @@ $(BUILD)/asm/%.o: asm/%.s $(BASE) Makefile
 $(ROM).elf: $(ROM).lds $(addprefix $(BUILD)/,$(OBJECTS))
 	cd $(BUILD) && $(LD) -T ../../$< -Map ../../$(ROM).map -o ../../$@ $(OBJECTS)
 
-$(ROM).gba: $(ROM).elf
+$(ROM).gba: $(ROM).elf $(GBAFIX) config.mk
 	$(OBJCOPY) -O binary --gap-fill 0xff --pad-to 0x09000000 $< $@
+	@$(GBAFIX) $@ -p -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent

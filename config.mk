@@ -1,0 +1,15 @@
+GAME_REVISION := 0
+
+ifeq ($(REGION),jp)
+LANGUAGE := JP
+TITLE := BOKUMONOGBA
+GAME_CODE := BFGJ
+MAKER_CODE := 99
+else ifeq ($(REGION),us)
+LANGUAGE := US
+TITLE := HM MFOM USA
+GAME_CODE := BFGE
+MAKER_CODE := E9
+else
+$(error Unsupported REGION=$(REGION))
+endif

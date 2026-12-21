@@ -20,6 +20,7 @@ SECTIONS
 
     .text :
     {
+        src/crt0.o(.text);
         asm/rom1.o(.text);
     } > ROM
 

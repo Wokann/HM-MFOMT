@@ -1,14 +1,10 @@
     .text
-    .global _start
-_start:
+    .thumb
+    .global AgbMain
+    .thumb_func
+AgbMain:
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x0, 0x15C
-    .word __iwram_vma
-    .word __iwram_vma_end
-    .word __iwram_lma
-    .incbin "baserom_jp.gba", 0x168, 0x174 - 0x168
-    .word init_array
-    .incbin "baserom_jp.gba", 0x178, 0x368 - 0x178
+    .incbin "baserom_jp.gba", 0x18C, 0x368 - 0x18C
     .word gSramImageSignature
     .incbin "baserom_jp.gba", 0x36C, 0x3AC - 0x36C
     .word gSramImageSignature
@@ -4113,7 +4109,11 @@ SelectBarleySchedule:
     .word gFarmNonWinterFieldBaseTiles
     .incbin "baserom_jp.gba", 0xD74B8, 0xD75B4 - 0xD74B8
     .word gFarmSpringFieldDetailTiles
-    .incbin "baserom_jp.gba", 0xD75B8, 0xD8554 - 0xD75B8
+    .incbin "baserom_jp.gba", 0xD75B8, 0xD79CC - 0xD75B8
+    .global InitializeGameHeap
+    .thumb_func
+InitializeGameHeap:
+    .incbin "baserom_jp.gba", 0xD79CC, 0xD8554 - 0xD79CC
     .word gFontSpecialGlyph81CD
     .incbin "baserom_jp.gba", 0xD8558, 0xD8574 - 0xD8558
     .word gFontSingleByteGlyphIndices
@@ -4487,13 +4487,7 @@ ply_xswee:
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .incbin "baserom_us.gba", 0x0, 0x15C
-    .word __iwram_vma
-    .word __iwram_vma_end
-    .word __iwram_lma
-    .incbin "baserom_us.gba", 0x168, 0x174 - 0x168
-    .word init_array
-    .incbin "baserom_us.gba", 0x178, 0x368 - 0x178
+    .incbin "baserom_us.gba", 0x18C, 0x368 - 0x18C
     .word gSramImageSignature
     .incbin "baserom_us.gba", 0x36C, 0x3AC - 0x36C
     .word gSramImageSignature
@@ -8598,7 +8592,11 @@ SelectBarleySchedule:
     .word gFarmNonWinterFieldBaseTiles
     .incbin "baserom_us.gba", 0xD78D8, 0xD79D4 - 0xD78D8
     .word gFarmSpringFieldDetailTiles
-    .incbin "baserom_us.gba", 0xD79D8, 0xD89C4 - 0xD79D8
+    .incbin "baserom_us.gba", 0xD79D8, 0xD7DEC - 0xD79D8
+    .global InitializeGameHeap
+    .thumb_func
+InitializeGameHeap:
+    .incbin "baserom_us.gba", 0xD7DEC, 0xD89C4 - 0xD7DEC
     .word gFontSpecialGlyphBlocks
     .incbin "baserom_us.gba", 0xD89C8, 0xD8A40 - 0xD89C8
     .word gFontSpecialGlyphC3
