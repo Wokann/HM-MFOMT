@@ -1,8 +1,5 @@
 #include "horse_race.hh"
 
-extern char const gText_HorseRace1_BadAlloc[] =
-    "bad_alloc";
-
 char const gText_AnimalFestival_LivestockContestantNames[ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_COUNT][ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_WIDTH] = {
     "Midnight    ",
     "Harmony     ",

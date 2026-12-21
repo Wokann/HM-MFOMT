@@ -3,10 +3,10 @@
 char const gText_HorseRace_BuyTicketDeclined[] =
     "You're not gonna bet?";
 
-extern char const gText_HorseRace_DeclineBet[] =
+char const gText_HorseRace_DeclineBet[] =
     "Nope";
 
-extern char const gText_HorseRace_AcceptBet[] =
+char const gText_HorseRace_AcceptBet[] =
     "Yes, I will.";
 
 char const gText_HorseRace_ComeAgain[] =
@@ -120,45 +120,45 @@ char const gText_HorseRace_MedalExchangeExplanation[] =
 
 typedef unsigned short u16;
 
-extern u16 const gHorseRaceTicketCharacterCodes[24] = {
+u16 const gHorseRaceTicketCharacterCodes[] = {
     "0123456789 xGYour medals"
 };
 
-extern char const gText_HorseRace_TicketTitle[] =
+char const gText_HorseRace_TicketPurchaseTitle[] =
     "Race  Winning Ticket    ";
 
-extern char const gText_HorseRace_TicketConfirm[] =
+char const gText_HorseRace_TicketPurchaseConfirm[] =
     "    Enter";
 
-extern char const gText_HorseRace_TicketMedalsToWin[] =
+char const gText_HorseRace_TicketPurchaseMedalsToWin[] =
     "  Medals to Win     ";
 
-extern char const gText_HorseRace_TicketDPadUpDown[] =
+char const gText_HorseRace_TicketControls_DPadUpDown[] =
     "Control Pad Up/Down:";
 
-extern char const gText_HorseRace_TicketSelectHorse[] =
+char const gText_HorseRace_TicketControls_SelectHorse[] =
     "  Select a horse to bet on.";
 
-extern char const gText_HorseRace_TicketDPadLeftRight[] =
+char const gText_HorseRace_TicketControls_DPadLeftRight[] =
     "Control Pad Left/Right:";
 
-extern char const gText_HorseRace_TicketChangeQuantity[] =
+char const gText_HorseRace_TicketControls_ChangeQuantity[] =
     "  Change number of tickets.";
 
-extern char const gText_HorseRace_TicketLRButtons[] =
+char const gText_HorseRace_TicketControls_LRButtons[] =
     "L/R Buttons:";
 
-extern char const gText_HorseRace_TicketChangeQuantityByTen[] =
+char const gText_HorseRace_TicketControls_ChangeQuantityByTen[] =
     "  Change number of tickets";
 
-extern char const gText_HorseRace_TicketChangeQuantityByTen_2[] =
+char const gText_HorseRace_TicketControls_ChangeQuantityByTen_2[] =
     "  by ten.";
 
-extern char const gText_HorseRace_TicketMoveCursorToConfirm[] =
+char const gText_HorseRace_TicketControls_MoveCursorToConfirm[] =
     "Move the cursor to Enter.";
 
-extern char const gText_HorseRace_TicketBuy[] =
+char const gText_HorseRace_TicketControls_Buy[] =
     "Buy with the A Button.";
 
-extern char const gText_HorseRace_TicketCancel[] =
+char const gText_HorseRace_TicketControls_Cancel[] =
     "Cancel with the B Button.";

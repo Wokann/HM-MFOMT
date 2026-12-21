@@ -1,6 +1,8 @@
 #ifndef HORSE_RACE_MEDAL_EXCHANGE_HH
 #define HORSE_RACE_MEDAL_EXCHANGE_HH
 
+#include "prelude.h"
+
 enum HorseRacePrizeId {
     HORSE_RACE_PRIZE_JEWEL_OF_TRUTH = 0,
     HORSE_RACE_PRIZE_POWER_BERRY = 1,
@@ -19,9 +21,14 @@ enum HorseRacePrizeId {
 
 struct HorseRacePrize {
     char name[16];
-    short medal_cost;
+    i16 medal_cost;
 };
 
 extern HorseRacePrize const gHorseRacePrizeCatalog[HORSE_RACE_PRIZE_COUNT];
 
-#endif
+// One entry per gHorseRacePrizeCatalog entry. The native path distinguishes
+// Article and Food values itself; the Power Berry slot retains its unused
+// ITEM_ARTICLE_FLOWER_MOON_DROP placeholder because it has a dedicated branch.
+extern u16 const gHorseRacePrizeItemIds[HORSE_RACE_PRIZE_COUNT];
+
+#endif // HORSE_RACE_MEDAL_EXCHANGE_HH

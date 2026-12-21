@@ -606,7 +606,9 @@ SelectBarleySchedule:
     .word gFrisbeeScoreboardCharacterCodes
     .incbin "baserom_jp.gba", 0x53C9C, 0x53F7C - 0x53C9C
     .word gText_Frisbee_TournamentScoreboard
-    .incbin "baserom_jp.gba", 0x53F80, 0x549B4 - 0x53F80
+    .incbin "baserom_jp.gba", 0x53F80, 0x54550 - 0x53F80
+    .word gAnimalFestivalRankingScoreTable
+    .incbin "baserom_jp.gba", 0x54554, 0x549B4 - 0x54554
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0x549B8, 0x55A9C - 0x549B8
     .word gText_Frisbee_ExplanationQuestion
@@ -638,7 +640,26 @@ SelectBarleySchedule:
     .word gText_Frisbee_FoundItem
     .incbin "baserom_jp.gba", 0x55BBC, 0x55BD8 - 0x55BBC
     .word gText_Frisbee_FoundNothing
-    .incbin "baserom_jp.gba", 0x55BDC, 0x5C40C - 0x55BDC
+    .incbin "baserom_jp.gba", 0x55BDC, 0x56B74 - 0x55BDC
+    .word gAnimalFestivalRewardChanceWeights
+    .incbin "baserom_jp.gba", 0x56B78, 0x56C44 - 0x56B78
+    .word gAnimalFestivalRewardChanceWeights
+    .word gAnimalFestivalRewardArticleIds
+    .incbin "baserom_jp.gba", 0x56C4C, 0x57028 - 0x56C4C
+    .word gFrisbeePracticeRefusalChance
+    .incbin "baserom_jp.gba", 0x5702C, 0x570E0 - 0x5702C
+    .word gFrisbeeThrowPassedRollOutcomes
+    .incbin "baserom_jp.gba", 0x570E4, 0x57188 - 0x570E4
+    .word gFrisbeeThrowFailedRollOutcomes
+    .incbin "baserom_jp.gba", 0x5718C, 0x57A24 - 0x5718C
+    .word gFrisbeeContestantPaletteResourceIds
+    .incbin "baserom_jp.gba", 0x57A28, 0x58A70 - 0x57A28
+    .word gFrisbeeContestantPaletteResourceIds
+    .incbin "baserom_jp.gba", 0x58A74, 0x5A924 - 0x58A74
+    .word gAnimalFestivalRandomRangePairs
+    .incbin "baserom_jp.gba", 0x5A928, 0x5A9DC - 0x5A928
+    .word gAnimalFestivalRandomRangePairs + 12
+    .incbin "baserom_jp.gba", 0x5A9E0, 0x5C40C - 0x5A9E0
     .word gText_HorseRace_BuyTicketDeclined
     .word gText_HorseRace_Yes
     .word gText_HorseRace_No
@@ -689,14 +710,22 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x5C950, 0x5CB3C - 0x5C950
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0x5CB40, 0x5CC34 - 0x5CB40
-    .word gText_HorseRace_TicketTitle
+    .word gText_HorseRace_TicketPurchaseTitle
     .incbin "baserom_jp.gba", 0x5CC38, 0x5CC50 - 0x5CC38
-    .word gText_HorseRace_TicketConfirm
+    .word gText_HorseRace_TicketPurchaseConfirm
     .incbin "baserom_jp.gba", 0x5CC54, 0x5CD48 - 0x5CC54
-    .word gText_HorseRace_TicketMedalsToWin
-    .incbin "baserom_jp.gba", 0x5CD4C, 0x5FE38 - 0x5CD4C
+    .word gText_HorseRace_TicketPurchaseMedalsToWin
+    .incbin "baserom_jp.gba", 0x5CD4C, 0x5CE40 - 0x5CD4C
+    .word gHorseRaceTicketControls
+    .incbin "baserom_jp.gba", 0x5CE44, 0x5F364 - 0x5CE44
+    .word gHorseRaceContestantBoostProbabilities
+    .incbin "baserom_jp.gba", 0x5F368, 0x5FE38 - 0x5F368
     .word gHorseRacePrizeCatalog
-    .incbin "baserom_jp.gba", 0x5FE3C, 0x6007C - 0x5FE3C
+    .incbin "baserom_jp.gba", 0x5FE3C, 0x5FFBC - 0x5FE3C
+    .word gHorseRacePrizeItemIds
+    .incbin "baserom_jp.gba", 0x5FFC0, 0x60070 - 0x5FFC0
+    .word gHorseRacePrizeItemIds
+    .incbin "baserom_jp.gba", 0x60074, 0x6007C - 0x60074
     .word gHorseRacePrizeCatalog
     .incbin "baserom_jp.gba", 0x60080, 0x6030C - 0x60080
     .word gText_HorseRace_PrizeExchangePrompt
@@ -2817,7 +2846,9 @@ SelectBarleySchedule:
     .word gFrisbeeScoreboardCharacterCodes
     .incbin "baserom_us.gba", 0x53FE0, 0x542C8 - 0x53FE0
     .word gText_Frisbee_TournamentScoreboard
-    .incbin "baserom_us.gba", 0x542CC, 0x54CF0 - 0x542CC
+    .incbin "baserom_us.gba", 0x542CC, 0x5488C - 0x542CC
+    .word gAnimalFestivalRankingScoreTable
+    .incbin "baserom_us.gba", 0x54890, 0x54CF0 - 0x54890
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0x54CF4, 0x55DD8 - 0x54CF4
     .word gText_Frisbee_ExplanationQuestion
@@ -2849,7 +2880,26 @@ SelectBarleySchedule:
     .word gText_Frisbee_FoundItem
     .incbin "baserom_us.gba", 0x55EF8, 0x55F14 - 0x55EF8
     .word gText_Frisbee_FoundNothing
-    .incbin "baserom_us.gba", 0x55F18, 0x5C748 - 0x55F18
+    .incbin "baserom_us.gba", 0x55F18, 0x56EB0 - 0x55F18
+    .word gAnimalFestivalRewardChanceWeights
+    .incbin "baserom_us.gba", 0x56EB4, 0x56F80 - 0x56EB4
+    .word gAnimalFestivalRewardChanceWeights
+    .word gAnimalFestivalRewardArticleIds
+    .incbin "baserom_us.gba", 0x56F88, 0x57364 - 0x56F88
+    .word gFrisbeePracticeRefusalChance
+    .incbin "baserom_us.gba", 0x57368, 0x5741C - 0x57368
+    .word gFrisbeeThrowPassedRollOutcomes
+    .incbin "baserom_us.gba", 0x57420, 0x574C4 - 0x57420
+    .word gFrisbeeThrowFailedRollOutcomes
+    .incbin "baserom_us.gba", 0x574C8, 0x57D60 - 0x574C8
+    .word gFrisbeeContestantPaletteResourceIds
+    .incbin "baserom_us.gba", 0x57D64, 0x58DAC - 0x57D64
+    .word gFrisbeeContestantPaletteResourceIds
+    .incbin "baserom_us.gba", 0x58DB0, 0x5AC60 - 0x58DB0
+    .word gAnimalFestivalRandomRangePairs
+    .incbin "baserom_us.gba", 0x5AC64, 0x5AD18 - 0x5AC64
+    .word gAnimalFestivalRandomRangePairs + 12
+    .incbin "baserom_us.gba", 0x5AD1C, 0x5C748 - 0x5AD1C
     .word gText_HorseRace_BuyTicketDeclined
     .word gText_HorseRace_DeclineBet
     .word gText_HorseRace_AcceptBet
@@ -2900,14 +2950,22 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x5CC90, 0x5CE7C - 0x5CC90
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0x5CE80, 0x5CF74 - 0x5CE80
-    .word gText_HorseRace_TicketTitle
+    .word gText_HorseRace_TicketPurchaseTitle
     .incbin "baserom_us.gba", 0x5CF78, 0x5CF90 - 0x5CF78
-    .word gText_HorseRace_TicketConfirm
+    .word gText_HorseRace_TicketPurchaseConfirm
     .incbin "baserom_us.gba", 0x5CF94, 0x5D088 - 0x5CF94
-    .word gText_HorseRace_TicketMedalsToWin
-    .incbin "baserom_us.gba", 0x5D08C, 0x601BC - 0x5D08C
+    .word gText_HorseRace_TicketPurchaseMedalsToWin
+    .incbin "baserom_us.gba", 0x5D08C, 0x5D180 - 0x5D08C
+    .word gHorseRaceTicketControls
+    .incbin "baserom_us.gba", 0x5D184, 0x5F6E8 - 0x5D184
+    .word gHorseRaceContestantBoostProbabilities
+    .incbin "baserom_us.gba", 0x5F6EC, 0x601BC - 0x5F6EC
     .word gHorseRacePrizeCatalog
-    .incbin "baserom_us.gba", 0x601C0, 0x60400 - 0x601C0
+    .incbin "baserom_us.gba", 0x601C0, 0x60340 - 0x601C0
+    .word gHorseRacePrizeItemIds
+    .incbin "baserom_us.gba", 0x60344, 0x603F4 - 0x60344
+    .word gHorseRacePrizeItemIds
+    .incbin "baserom_us.gba", 0x603F8, 0x60400 - 0x603F8
     .word gHorseRacePrizeCatalog
     .incbin "baserom_us.gba", 0x60404, 0x60690 - 0x60404
     .word gText_HorseRace_PrizeExchangePrompt

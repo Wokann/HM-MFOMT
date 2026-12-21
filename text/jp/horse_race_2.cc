@@ -117,45 +117,45 @@ char const gText_HorseRace_MedalExchangeExplanation[] =
 
 typedef unsigned short u16;
 
-extern u16 const gHorseRaceTicketCharacterCodes[20] = {
+u16 const gHorseRaceTicketCharacterCodes[] = {
     "０１２３４５６７８９枚倍Ｇ現在のメダル数"
 };
 
-extern char const gText_HorseRace_TicketTitle[] =
+char const gText_HorseRace_TicketPurchaseTitle[] =
     "第　レース　勝ち馬投票券";
 
-extern char const gText_HorseRace_TicketConfirm[] =
+char const gText_HorseRace_TicketPurchaseConfirm[] =
     "　　決定";
 
-extern char const gText_HorseRace_TicketMedalsToWin[] =
+char const gText_HorseRace_TicketPurchaseMedalsToWin[] =
     "　もらえるメダル数　";
 
-extern char const gText_HorseRace_TicketDPadUpDown[] =
+char const gText_HorseRace_TicketControls_DPadUpDown[] =
     " 十字ボタン上下";
 
-extern char const gText_HorseRace_TicketSelectHorse[] =
+char const gText_HorseRace_TicketControls_SelectHorse[] =
     " 　…チケットを買う馬を選ぶ";
 
-extern char const gText_HorseRace_TicketDPadLeftRight[] =
+char const gText_HorseRace_TicketControls_DPadLeftRight[] =
     " 十字ボタン左右";
 
-extern char const gText_HorseRace_TicketChangeQuantity[] =
+char const gText_HorseRace_TicketControls_ChangeQuantity[] =
     " 　…チケットの数を変える";
 
-extern char const gText_HorseRace_TicketLRButtons[] =
+char const gText_HorseRace_TicketControls_LRButtons[] =
     " Ｌボタン·Ｒボタン";
 
-extern char const gText_HorseRace_TicketChangeQuantityByTen[] =
+char const gText_HorseRace_TicketControls_ChangeQuantityByTen[] =
     " 　…チケット１０枚ずつ変える";
 
-extern char const gText_HorseRace_TicketChangeQuantityByTen_2[] =
+char const gText_HorseRace_TicketControls_ChangeQuantityByTen_2[] =
     " ";
 
-extern char const gText_HorseRace_TicketMoveCursorToConfirm[] =
+char const gText_HorseRace_TicketControls_MoveCursorToConfirm[] =
     " カーソルを決定にあわせて";
 
-extern char const gText_HorseRace_TicketBuy[] =
+char const gText_HorseRace_TicketControls_Buy[] =
     " Ａボタンで購入。買わない時は";
 
-extern char const gText_HorseRace_TicketCancel[] =
+char const gText_HorseRace_TicketControls_Cancel[] =
     " Ｂボタンでキャンセル。";

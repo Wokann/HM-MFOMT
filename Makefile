@@ -63,7 +63,8 @@ SHOP_TEXT_FRAGMENTS := scene_beach_cafe_shop_1.cc scene_blacksmith_shop_1.cc sce
     scene_shelf.cc scene_tool_chest.cc scene_yodel_ranch_shop_1.cc
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
 INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
-    farming_tutorial_script.cc main_menu_data.cc \
+    farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc \
+    horse_race_1.cc horse_race_2.cc horse_race_medal_exchange_1.cc horse_race_medal_exchange_2.cc \
     entity_actor.cc harvest_sprite_actor.cc npc_entity.cc \
     roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc item_%.cc scene_%_minigame_2.cc
 TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(SHOP_TEXT_FRAGMENTS)) \
