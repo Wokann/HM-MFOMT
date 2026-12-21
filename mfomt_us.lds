@@ -23,6 +23,8 @@ SECTIONS
     {
         src/m4a.o(.bss);
         src/sram_access.o(.bss);
+        src/obj_palette_pool.o(.bss COMMON);
+        src/obj_tile_pool.o(.bss COMMON);
     } > IWRAM
 
     .text :
@@ -40,6 +42,11 @@ SECTIONS
         src/new_game_name_entry.o(.text);
         src/new_game_identity.o(.text);
         src/new_game_name_input.o(.text);
+        src/obj_palette_pool.o(.text);
+        src/obj_palette_collection.o(.text);
+        src/obj_tile_bitmap.o(.text);
+        src/obj_tile_pool.o(.text);
+        src/obj_tile_collection.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -48,6 +55,10 @@ SECTIONS
         src/new_game_menu_lifetimes.o(.text);
         asm/rom1_transitions.o(.text);
         src/new_game_name_entry_lifetimes.o(.text);
+        src/obj_palette_pool_storage.o(.text);
+        src/obj_palette_collection_storage.o(.text);
+        src/obj_tile_pool_storage.o(.text);
+        src/obj_tile_collection_storage.o(.text);
         asm/rom1_end.o(.text);
     } > ROM
 
@@ -71,6 +82,12 @@ SECTIONS
         src/new_game_name_entry.o(.rodata);
         src/new_game_identity.o(.rodata);
         src/new_game_name_input.o(.rodata);
+        src/obj_palette_pool.o(.rodata);
+        src/obj_palette_collection.o(.rodata);
+        src/obj_palette_collection_storage.o(.rodata);
+        src/obj_tile_pool.o(.rodata);
+        src/obj_tile_pool_storage.o(.rodata);
+        src/obj_tile_collection_storage.o(.rodata);
         asm/after_new_game_name_input.o(.rodata);
         src/field_data.o(.rodata);
         src/shipping_bin.o(.rodata);

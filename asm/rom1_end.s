@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xDECE4, 0xE0DC4 - 0xDECE4
+    .incbin "baserom_jp.gba", 0xDF758, 0xE0DC4 - 0xDF758
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -139,7 +139,7 @@
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .incbin "baserom_us.gba", 0xDF1D0, 0xE12B4 - 0xDF1D0
+    .incbin "baserom_us.gba", 0xDFC44, 0xE12B4 - 0xDFC44
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
