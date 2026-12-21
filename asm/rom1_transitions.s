@@ -1,7 +1,14 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xDB808, 0xDB8B8 - 0xDB808
+    .global __30GameSceneControllerActorRecord
+    .thumb_func
+__30GameSceneControllerActorRecord:
+    .incbin "baserom_jp.gba", 0xDB808, 0xDB870 - 0xDB808
+    .global __24GameSceneEventIconRecord
+    .thumb_func
+__24GameSceneEventIconRecord:
+    .incbin "baserom_jp.gba", 0xDB870, 0xDB8B8 - 0xDB870
     .global __18GameStateSaveImageRC18GameStateSaveImage
     .thumb_func
 __18GameStateSaveImageRC18GameStateSaveImage:
@@ -19,7 +26,14 @@ __6AnimalRC6Animal:
 CreateScene__26NewGameFreshSaveTransition:
     .incbin "baserom_jp.gba", 0xDEBA4, 0xDECD8 - 0xDEBA4
 .else
-    .incbin "baserom_us.gba", 0xDBCF4, 0xDBDA4 - 0xDBCF4
+    .global __30GameSceneControllerActorRecord
+    .thumb_func
+__30GameSceneControllerActorRecord:
+    .incbin "baserom_us.gba", 0xDBCF4, 0xDBD5C - 0xDBCF4
+    .global __24GameSceneEventIconRecord
+    .thumb_func
+__24GameSceneEventIconRecord:
+    .incbin "baserom_us.gba", 0xDBD5C, 0xDBDA4 - 0xDBD5C
     .global __18GameStateSaveImageRC18GameStateSaveImage
     .thumb_func
 __18GameStateSaveImageRC18GameStateSaveImage:

@@ -28,7 +28,11 @@ push_back__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
     .global push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack
     .thumb_func
 push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
-    .incbin "baserom_jp.gba", 0xDFD40, 0xE0DC4 - 0xDFD40
+    .incbin "baserom_jp.gba", 0xDFD40, 0xDFDB0 - 0xDFD40
+    .global _._21GameSceneScriptQueues
+    .thumb_func
+_._21GameSceneScriptQueues:
+    .incbin "baserom_jp.gba", 0xDFDB0, 0xE0DC4 - 0xDFDB0
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -193,7 +197,11 @@ push_back__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
     .global push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack
     .thumb_func
 push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
-    .incbin "baserom_us.gba", 0xE022C, 0xE12B4 - 0xE022C
+    .incbin "baserom_us.gba", 0xE022C, 0xE029C - 0xE022C
+    .global _._21GameSceneScriptQueues
+    .thumb_func
+_._21GameSceneScriptQueues:
+    .incbin "baserom_us.gba", 0xE029C, 0xE12B4 - 0xE029C
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips

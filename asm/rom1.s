@@ -1,7 +1,11 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x100DC, 0x11180 - 0x100DC
+    .incbin "baserom_jp.gba", 0x103D8, 0x103E8 - 0x103D8
+    .global __18GameStateSaveImagePCcT1G8GameDateT1
+    .thumb_func
+__18GameStateSaveImagePCcT1G8GameDateT1:
+    .incbin "baserom_jp.gba", 0x103E8, 0x11180 - 0x103E8
     .word gMandatorySunnyCalendarDates
     .incbin "baserom_jp.gba", 0x11184, 0x1158C - 0x11184
     .global InitializeGameDisplayOptions
@@ -32,7 +36,11 @@ __18GameStateSaveImageR10SramAccessUiRUi:
     .word gText_AnimalMemorial_LineBreak
     .incbin "baserom_jp.gba", 0x11D6C, 0x11D70 - 0x11D6C
     .word gText_AnimalMemorial_Continue
-    .incbin "baserom_jp.gba", 0x11D74, 0x15148 - 0x11D74
+    .incbin "baserom_jp.gba", 0x11D74, 0x11E60 - 0x11D74
+    .global __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest
+    .thumb_func
+__9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest:
+    .incbin "baserom_jp.gba", 0x11E60, 0x15148 - 0x11E60
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -543,9 +551,17 @@ SelectMaySchedule:
     .global SelectBarleySchedule
     .thumb_func
 SelectBarleySchedule:
-    .incbin "baserom_jp.gba", 0x3ED98, 0x3F738 - 0x3ED98
+    .incbin "baserom_jp.gba", 0x3ED98, 0x3EE10 - 0x3ED98
+    .global _._13AScriptEngine
+    .thumb_func
+_._13AScriptEngine:
+    .incbin "baserom_jp.gba", 0x3EE10, 0x3F738 - 0x3EE10
     .word gScriptVmError
-    .incbin "baserom_jp.gba", 0x3F73C, 0x40510 - 0x3F73C
+    .incbin "baserom_jp.gba", 0x3F73C, 0x3F74C - 0x3F73C
+    .global __12ScriptEngineP18GameStateSaveImage
+    .thumb_func
+__12ScriptEngineP18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x3F74C, 0x40510 - 0x3F74C
     .word gText_ScriptEngineUi_Error
     .incbin "baserom_jp.gba", 0x40514, 0x40560 - 0x40514
     .word gText_ScriptEngineUi_Error
@@ -4579,7 +4595,11 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x10128, 0x111CC - 0x10128
+    .incbin "baserom_us.gba", 0x10424, 0x10434 - 0x10424
+    .global __18GameStateSaveImagePCcT1G8GameDateT1
+    .thumb_func
+__18GameStateSaveImagePCcT1G8GameDateT1:
+    .incbin "baserom_us.gba", 0x10434, 0x111CC - 0x10434
     .word gMandatorySunnyCalendarDates
     .incbin "baserom_us.gba", 0x111D0, 0x115D8 - 0x111D0
     .global InitializeGameDisplayOptions
@@ -4610,7 +4630,11 @@ __18GameStateSaveImageR10SramAccessUiRUi:
     .word gText_AnimalMemorial_LineBreak
     .incbin "baserom_us.gba", 0x11DB8, 0x11DBC - 0x11DB8
     .word gText_AnimalMemorial_Continue
-    .incbin "baserom_us.gba", 0x11DC0, 0x1529C - 0x11DC0
+    .incbin "baserom_us.gba", 0x11DC0, 0x11EAC - 0x11DC0
+    .global __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest
+    .thumb_func
+__9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest:
+    .incbin "baserom_us.gba", 0x11EAC, 0x1529C - 0x11EAC
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -5125,9 +5149,17 @@ SelectMaySchedule:
     .global SelectBarleySchedule
     .thumb_func
 SelectBarleySchedule:
-    .incbin "baserom_us.gba", 0x3F03C, 0x3F9DC - 0x3F03C
+    .incbin "baserom_us.gba", 0x3F03C, 0x3F0B4 - 0x3F03C
+    .global _._13AScriptEngine
+    .thumb_func
+_._13AScriptEngine:
+    .incbin "baserom_us.gba", 0x3F0B4, 0x3F9DC - 0x3F0B4
     .word gScriptVmError
-    .incbin "baserom_us.gba", 0x3F9E0, 0x407B4 - 0x3F9E0
+    .incbin "baserom_us.gba", 0x3F9E0, 0x3F9F0 - 0x3F9E0
+    .global __12ScriptEngineP18GameStateSaveImage
+    .thumb_func
+__12ScriptEngineP18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x3F9F0, 0x407B4 - 0x3F9F0
     .word gText_ScriptEngineUi_Error
     .incbin "baserom_us.gba", 0x407B8, 0x40804 - 0x407B8
     .word gText_ScriptEngineUi_Error
