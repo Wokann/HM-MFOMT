@@ -1,0 +1,48 @@
+#ifndef FIELD_RENDER_RECT_DESCRIPTORS_HH
+#define FIELD_RENDER_RECT_DESCRIPTORS_HH
+
+#include "prelude.h"
+
+union FieldRenderTileAttributes;
+
+struct FieldRenderRectDescriptor
+{
+    u8 width;
+    u8 height;
+    u16 const * tilemap_layers[3];
+    FieldRenderTileAttributes const * terrain_attributes;
+    u8 const * terrain_indices;
+};
+
+extern FieldRenderRectDescriptor const gFarmHouseBathroomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gFarmHouseBathroomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gAjaWineryMannaRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gAjaWineryMannaRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInnBackRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInnBackRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInnDougRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInnDougRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInnAnnRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInnAnnRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInn2FEastDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInn2FEastDoorOpenPatch;
+extern FieldRenderRectDescriptor const gInn2FWestDoorClosedPatch;
+extern FieldRenderRectDescriptor const gInn2FWestDoorOpenPatch;
+extern FieldRenderRectDescriptor const gClinicElliRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gClinicElliRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gClinicDoctorRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gClinicDoctorRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gChurchBackDoorClosedPatch;
+extern FieldRenderRectDescriptor const gChurchBackDoorOpenPatch;
+extern FieldRenderRectDescriptor const gChurchConfessionalDoorClosedPatch;
+extern FieldRenderRectDescriptor const gChurchConfessionalDoorOpenPatch;
+extern FieldRenderRectDescriptor const gSaibaraPrivateRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gSaibaraPrivateRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gSupermarketBackRoomDoorClosedPatch;
+extern FieldRenderRectDescriptor const gSupermarketBackRoomDoorOpenPatch;
+extern FieldRenderRectDescriptor const gHotSpringEntranceDoorClosedPatch;
+extern FieldRenderRectDescriptor const gHotSpringEntranceDoorOpenPatch;
+extern FieldRenderRectDescriptor const gHotSpringEntranceDoorWinterClosedPatch;
+extern FieldRenderRectDescriptor const gHotSpringEntranceDoorWinterOpenPatch;
+
+#endif // FIELD_RENDER_RECT_DESCRIPTORS_HH

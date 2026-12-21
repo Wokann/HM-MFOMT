@@ -131,8 +131,10 @@ SECTIONS
         src/gamecube_link_save.o(.rodata);
         src/scene_cooking.o(.rodata);
         src/cooking_recipe.o(.rodata);
-        text/animal.o(.rodata);
-        asm/after_animal.o(.rodata);
+        src/animal.o(.rodata);
+        src/livestock_day_update_data.o(.rodata);
+        src/cursed_tool.o(.rodata);
+        src/map_patch_flags.o(.rodata);
         text/fishing_results_data.o(.rodata);
         asm/after_fishing_results_data.o(.rodata);
         text/npc_collection.o(.rodata);

@@ -2167,7 +2167,25 @@ SelectBarleySchedule:
     .word gCookingRecipeDefinitions
     .incbin "baserom_jp.gba", 0x9F290, 0x9FBB8 - 0x9F290
     .word gText_Animal_Unnamed
-    .incbin "baserom_jp.gba", 0x9FBBC, 0xA70AC - 0x9FBBC
+    .incbin "baserom_jp.gba", 0x9FBBC, 0xA06F0 - 0x9FBBC
+    .word gChickenDayUpdateInfo
+    .incbin "baserom_jp.gba", 0xA06F4, 0xA083C - 0xA06F4
+    .word gCowDayUpdateInfo
+    .incbin "baserom_jp.gba", 0xA0840, 0xA0990 - 0xA0840
+    .word gSheepDayUpdateInfo
+    .incbin "baserom_jp.gba", 0xA0994, 0xA0DB8 - 0xA0994
+    .word gCursedToolProgressLimits
+    .incbin "baserom_jp.gba", 0xA0DBC, 0xA0EFC - 0xA0DBC
+    .word gMapDoorPatches
+    .word gHotSpringEntranceDoorWinterOpenPatch
+    .incbin "baserom_jp.gba", 0xA0F04, 0xA0F20 - 0xA0F04
+    .word gMapDoorPatches
+    .incbin "baserom_jp.gba", 0xA0F24, 0xA0F38 - 0xA0F24
+    .word gMapDoorPatches
+    .word gHotSpringEntranceDoorWinterClosedPatch
+    .incbin "baserom_jp.gba", 0xA0F40, 0xA0F60 - 0xA0F40
+    .word gMapDoorPatches
+    .incbin "baserom_jp.gba", 0xA0F64, 0xA70AC - 0xA0F64
     .word gCalendarUiIndexedResourceArchive
     .incbin "baserom_jp.gba", 0xA70B0, 0xA76C4 - 0xA70B0
     .word gText_Calendar_Festival_NewYearFestival
@@ -4751,7 +4769,25 @@ SelectBarleySchedule:
     .word gCookingRecipeDefinitions
     .incbin "baserom_us.gba", 0x9F850, 0xA0178 - 0x9F850
     .word gText_Animal_Unnamed
-    .incbin "baserom_us.gba", 0xA017C, 0xA766C - 0xA017C
+    .incbin "baserom_us.gba", 0xA017C, 0xA0CB0 - 0xA017C
+    .word gChickenDayUpdateInfo
+    .incbin "baserom_us.gba", 0xA0CB4, 0xA0DFC - 0xA0CB4
+    .word gCowDayUpdateInfo
+    .incbin "baserom_us.gba", 0xA0E00, 0xA0F50 - 0xA0E00
+    .word gSheepDayUpdateInfo
+    .incbin "baserom_us.gba", 0xA0F54, 0xA1378 - 0xA0F54
+    .word gCursedToolProgressLimits
+    .incbin "baserom_us.gba", 0xA137C, 0xA14BC - 0xA137C
+    .word gMapDoorPatches
+    .word gHotSpringEntranceDoorWinterOpenPatch
+    .incbin "baserom_us.gba", 0xA14C4, 0xA14E0 - 0xA14C4
+    .word gMapDoorPatches
+    .incbin "baserom_us.gba", 0xA14E4, 0xA14F8 - 0xA14E4
+    .word gMapDoorPatches
+    .word gHotSpringEntranceDoorWinterClosedPatch
+    .incbin "baserom_us.gba", 0xA1500, 0xA1520 - 0xA1500
+    .word gMapDoorPatches
+    .incbin "baserom_us.gba", 0xA1524, 0xA766C - 0xA1524
     .word gCalendarUiIndexedResourceArchive
     .incbin "baserom_us.gba", 0xA7670, 0xA7C84 - 0xA7670
     .word gText_Calendar_Festival_NewYearFestival
