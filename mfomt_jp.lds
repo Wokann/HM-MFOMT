@@ -26,8 +26,11 @@ SECTIONS
     .rodata :
     {
         asm/rom2.o(.rodata);
-        text/sram_image.o(.rodata);
+        src/crt0_data.o(.rodata);
+        src/sram_image.o(.rodata);
+        src/new.o(.rodata);
         asm/after_sram_image.o(.rodata);
+        src/intro_scene.o(.rodata);
         src/new_game_menu.o(.rodata);
         asm/after_new_game_menu_2.o(.rodata);
         text/new_game_name_entry.o(.rodata);
