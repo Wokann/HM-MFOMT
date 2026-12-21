@@ -2855,7 +2855,9 @@ SelectBarleySchedule:
     .word gWateringSpriteMotionResourceIndices
     .incbin "baserom_jp.gba", 0xCD4D8, 0xCD4EC - 0xCD4D8
     .word gWateringInstructionPortraits
-    .incbin "baserom_jp.gba", 0xCD4F0, 0xCFAA0 - 0xCD4F0
+    .incbin "baserom_jp.gba", 0xCD4F0, 0xCD978 - 0xCD4F0
+    .word gFarmDegreeLabels
+    .incbin "baserom_jp.gba", 0xCD97C, 0xCFAA0 - 0xCD97C
     .word gUiNavigationArrowArchive
     .incbin "baserom_jp.gba", 0xCFAA4, 0xCFF50 - 0xCFAA4
     .word gShopDigitGlyphs
@@ -5910,7 +5912,9 @@ SelectBarleySchedule:
     .word gWateringSpriteMotionResourceIndices
     .incbin "baserom_us.gba", 0xCDA58, 0xCDA6C - 0xCDA58
     .word gWateringInstructionPortraits
-    .incbin "baserom_us.gba", 0xCDA70, 0xD0020 - 0xCDA70
+    .incbin "baserom_us.gba", 0xCDA70, 0xCDEF8 - 0xCDA70
+    .word gFarmDegreeLabels
+    .incbin "baserom_us.gba", 0xCDEFC, 0xD0020 - 0xCDEFC
     .word gUiNavigationArrowArchive
     .incbin "baserom_us.gba", 0xD0024, 0xD04CC - 0xD0024
     .word gShopDigitGlyphs

@@ -1,32 +1,34 @@
-extern char const gText_FarmDegree_Shipment[] =
+#include "farm_degree.hh"
+
+char const gText_FarmDegree_Shipment[] =
     "Shipment";
 
-extern char const gText_FarmDegree_Fishing[] =
+char const gText_FarmDegree_Fishing[] =
     "Fishing";
 
-extern char const gText_FarmDegree_Animals[] =
+char const gText_FarmDegree_Animals[] =
     "Animals";
 
-extern char const gText_FarmDegree_People[] =
+char const gText_FarmDegree_People[] =
     "People";
 
-extern char const gText_FarmDegree_Cooking[] =
+char const gText_FarmDegree_Cooking[] =
     "Cooking";
 
-extern char const gText_FarmDegree_Building[] =
+char const gText_FarmDegree_Building[] =
     "Building";
 
-extern char const gText_FarmDegree_Tools[] =
+char const gText_FarmDegree_Tools[] =
     "Tools";
 
-extern char const gText_FarmDegree_Letters[] =
+char const gText_FarmDegree_Letters[] =
     "Letters";
 
-extern char const gText_FarmDegree_Events[] =
+char const gText_FarmDegree_Events[] =
     "Events";
 
-extern char const gText_FarmDegree_Heroine[] =
+char const gText_FarmDegree_Heroine[] =
     "Heroine";
 
-extern char const gText_FarmDegree_Total[] =
+char const gText_FarmDegree_Total[] =
     "Total";

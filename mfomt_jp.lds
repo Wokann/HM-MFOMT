@@ -167,9 +167,7 @@ SECTIONS
         src/scene_harvesting_minigame.o(.rodata);
         asm/after_scene_harvesting_minigame_2.o(.rodata);
         src/scene_watering_minigame.o(.rodata);
-        asm/after_scene_watering_minigame_2.o(.rodata);
-        text/farm_degree.o(.rodata);
-        asm/after_farm_degree.o(.rodata);
+        src/farm_degree.o(.rodata);
         src/reference_guide.o(.rodata);
         src/shop_common.o(.rodata);
         asm/after_shop_common.o(.rodata);
