@@ -148,6 +148,7 @@ SECTIONS
         src/fishing.o(.rodata);
         src/fishing_area.o(.rodata);
         src/time_of_day.o(.rodata);
+        src/map_data.o(.rodata);
         asm/after_name_entry.o(.rodata);
         src/scene_animal_care_minigame.o(.rodata);
         asm/after_scene_animal_care_minigame_2.o(.rodata);

@@ -2322,7 +2322,9 @@ SelectBarleySchedule:
     .word gFishingAreaBoundaries
     .incbin "baserom_jp.gba", 0xA92AC, 0xA92FC - 0xA92AC
     .word gTimeOfDayTransitionTables
-    .incbin "baserom_jp.gba", 0xA9300, 0xB14C0 - 0xA9300
+    .incbin "baserom_jp.gba", 0xA9300, 0xA931C - 0xA9300
+    .word gMapData
+    .incbin "baserom_jp.gba", 0xA9320, 0xB14C0 - 0xA9320
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xB14C4, 0xB2FF0 - 0xB14C4
     .word gCharacterEmotionBubbleArchive
@@ -2383,7 +2385,12 @@ SelectBarleySchedule:
     .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart
     .incbin "baserom_jp.gba", 0xB9A60, 0xB9BEC - 0xB9A60
     .word gText_HarvestSpriteMiniGame_ChickenFestival_Start
-    .incbin "baserom_jp.gba", 0xB9BF0, 0xBC2D8 - 0xB9BF0
+    .incbin "baserom_jp.gba", 0xB9BF0, 0xBA3D0 - 0xB9BF0
+    .word gMapRoseSquareTilemapLayer0Lz
+    .incbin "baserom_jp.gba", 0xBA3D4, 0xBA3E0 - 0xBA3D4
+    .word gMapRoseSquareTilesLz
+    .word gMapRoseSquareDayPaletteLz
+    .incbin "baserom_jp.gba", 0xBA3E8, 0xBC2D8 - 0xBA3E8
     .word gText_ChickenFestival_ContestantNames
     .incbin "baserom_jp.gba", 0xBC2DC, 0xBD840 - 0xBC2DC
     .word gText_HarvestSpriteMiniGame_ChickenFestival_Stop
@@ -5007,7 +5014,9 @@ SelectBarleySchedule:
     .word gFishingAreaBoundaries
     .incbin "baserom_us.gba", 0xA986C, 0xA98BC - 0xA986C
     .word gTimeOfDayTransitionTables
-    .incbin "baserom_us.gba", 0xA98C0, 0xB1A80 - 0xA98C0
+    .incbin "baserom_us.gba", 0xA98C0, 0xA98DC - 0xA98C0
+    .word gMapData
+    .incbin "baserom_us.gba", 0xA98E0, 0xB1A80 - 0xA98E0
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xB1A84, 0xB35B0 - 0xB1A84
     .word gCharacterEmotionBubbleArchive
@@ -5068,7 +5077,12 @@ SelectBarleySchedule:
     .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart
     .incbin "baserom_us.gba", 0xBA008, 0xBA194 - 0xBA008
     .word gText_HarvestSpriteMiniGame_ChickenFestival_Start
-    .incbin "baserom_us.gba", 0xBA198, 0xBC880 - 0xBA198
+    .incbin "baserom_us.gba", 0xBA198, 0xBA978 - 0xBA198
+    .word gMapRoseSquareTilemapLayer0Lz
+    .incbin "baserom_us.gba", 0xBA97C, 0xBA988 - 0xBA97C
+    .word gMapRoseSquareTilesLz
+    .word gMapRoseSquareDayPaletteLz
+    .incbin "baserom_us.gba", 0xBA990, 0xBC880 - 0xBA990
     .word gText_ChickenFestival_ContestantNames
     .incbin "baserom_us.gba", 0xBC884, 0xBDDE8 - 0xBC884
     .word gText_HarvestSpriteMiniGame_ChickenFestival_Stop

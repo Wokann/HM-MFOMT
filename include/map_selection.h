@@ -1,0 +1,90 @@
+#ifndef MAP_SELECTION_H
+#define MAP_SELECTION_H
+
+#include "prelude.h"
+
+EXTERN_C
+
+// Logical map IDs select one of the regional MapData records.
+enum {
+    MAP_DATA_FARM                         = 0,
+    MAP_DATA_FARM_WINTER                  = 1,
+    MAP_DATA_ROSE_SQUARE                  = 2,
+    MAP_DATA_ROSE_SQUARE_WINTER           = 3,
+    MAP_DATA_NORTH_SIDE_TOWN              = 4,
+    MAP_DATA_NORTH_SIDE_TOWN_WINTER       = 5,
+    MAP_DATA_SOUTH_SIDE_TOWN              = 6,
+    MAP_DATA_SOUTH_SIDE_TOWN_WINTER       = 7,
+    MAP_DATA_MINERAL_BEACH                = 8,
+    MAP_DATA_MINERAL_BEACH_WINTER         = 9,
+    MAP_DATA_BEHIND_CHURCH                = 10,
+    MAP_DATA_BEHIND_CHURCH_WINTER         = 11,
+    MAP_DATA_FOREST                       = 12,
+    MAP_DATA_FOREST_WINTER                = 13,
+    MAP_DATA_MOTHERS_HILL_MIDDLE          = 14,
+    MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER   = 15,
+    MAP_DATA_MOTHERS_HILL_SUMMIT          = 16,
+    MAP_DATA_MOTHERS_HILL_SUMMIT_WINTER   = 17,
+    MAP_DATA_AJA_WINERY_1F                = 18,
+    MAP_DATA_AJA_WINERY_2F                = 19,
+    MAP_DATA_AJA_WINERY_STORAGE_1F        = 20,
+    MAP_DATA_AJA_WINERY_STORAGE_B1F       = 21,
+    MAP_DATA_INN_1F                       = 22,
+    MAP_DATA_INN_BACK_ROOM                = 23,
+    MAP_DATA_INN_2F                       = 24,
+    MAP_DATA_SUPERMARKET                  = 25,
+    MAP_DATA_SUPERMARKET_BACK_ROOM        = 26,
+    MAP_DATA_KAI_RESTAURANT               = 27,
+    MAP_DATA_ZACK_HOUSE                   = 28,
+    MAP_DATA_MINERAL_CLINIC_1F            = 29,
+    MAP_DATA_MINERAL_CLINIC_2F            = 30,
+    MAP_DATA_CHURCH                       = 31,
+    MAP_DATA_LIBRARY_1F                   = 32,
+    MAP_DATA_LIBRARY_2F                   = 33,
+    MAP_DATA_BASIL_HOUSE_1F               = 34,
+    MAP_DATA_BASIL_HOUSE_2F               = 35,
+    MAP_DATA_CHICKEN_COOP                 = 36,
+    MAP_DATA_CHICKEN_COOP_UPGRADE_1       = 37,
+    MAP_DATA_BARN                         = 38,
+    MAP_DATA_BARN_UPGRADE_1               = 39,
+    MAP_DATA_HORSE_STABLE                 = 40,
+    MAP_DATA_FARMHOUSE                    = 41,
+    MAP_DATA_FARMHOUSE_UPGRADE_1          = 42,
+    MAP_DATA_FARMHOUSE_UPGRADE_2          = 43,
+    MAP_DATA_POULTRY_FARM_HOUSE_1F        = 44,
+    MAP_DATA_POULTRY_FARM_HOUSE_2F        = 45,
+    MAP_DATA_YODEL_RANCH_HOUSE_1F         = 46,
+    MAP_DATA_YODEL_RANCH_HOUSE_2F         = 47,
+    MAP_DATA_BLACKSMITH                   = 48,
+    MAP_DATA_GOTZ_HOUSE                   = 49,
+    MAP_DATA_MAYOR_HOUSE                  = 50,
+    MAP_DATA_ELLEN_HOUSE                  = 51,
+    MAP_DATA_HARVEST_SPRITES_HUT          = 52,
+    MAP_DATA_MOUNTAIN_COTTAGE             = 53,
+    MAP_DATA_BEACH_HOUSE                  = 54,
+    MAP_DATA_TOWN_COTTAGE                 = 55,
+    MAP_DATA_MINE_STARTING_FLOOR          = 56,
+    MAP_DATA_MINE_FLOOR_MULTIPLE_OF_FIVE  = 57,
+    MAP_DATA_MINE_FLOOR_MULTIPLE_OF_THREE = 58,
+    MAP_DATA_MINE_STANDARD_FLOOR          = 59,
+    MAP_DATA_LAKE_MINE_ENTRANCE           = 60,
+    MAP_DATA_LAKE_MINE_UNDERGROUND_LAKE   = 61,
+    MAP_DATA_TUTORIAL_CROP_FIELD          = 62,
+    MAP_DATA_TUTORIAL_PASTURE             = 63,
+    MAP_DATA_TUTORIAL_CHICKEN_COOP        = 64,
+    MAP_DATA_TUTORIAL_BARN                = 65,
+
+    MAP_DATA_OPENING_PLAYER_HOME             = 66,
+    MAP_DATA_OPENING_ADVERTISEMENT_MONTAGE_1 = 67,
+    MAP_DATA_OPENING_ADVERTISEMENT_MONTAGE_2 = 68,
+    MAP_DATA_OPENING_ADVERTISEMENT_MONTAGE_3 = 69,
+    MAP_DATA_OPENING_ADVERTISEMENT_MONTAGE_4 = 70,
+    MAP_DATA_OPENING_PHONE_CALL_SCENE        = 71,
+    MAP_DATA_COUNT,
+};
+
+u32 SelectMapDataId(i32 map, u32 season, u32 house, u32 coop, u32 barn);
+
+EXTERN_C_END
+
+#endif // MAP_SELECTION_H
