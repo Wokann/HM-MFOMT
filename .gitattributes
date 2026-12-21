@@ -1,2 +1,16 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# A raw trailing space is the byte mapping for U+0020 in this table.
+charmap.txt whitespace=-trailing-space
+
+# Native GBA tile payloads are opaque binary source resources.
+*.4bpp binary
+graphics/**/*.map binary
+*.bin binary
+*.mid binary
+*.pcm binary
+*.wav binary
+sound/songs/midi/midi.cfg text eol=lf
+*.pal text eol=crlf
+
+# Compiler patches retain verbatim upstream whitespace and LF context lines.
+*.patch text eol=lf -whitespace
+tools/install_agbcp.sh text eol=lf
