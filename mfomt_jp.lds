@@ -149,7 +149,10 @@ SECTIONS
         src/fishing_area.o(.rodata);
         src/time_of_day.o(.rodata);
         src/map_data.o(.rodata);
-        asm/after_name_entry.o(.rodata);
+        src/field_render_rect_descriptors.o(.rodata);
+        src/field_render_farm_house_data.o(.rodata);
+        src/field_render_resource_data.o(.rodata);
+        asm/after_field_render_resource_data.o(.rodata);
         src/scene_animal_care_minigame.o(.rodata);
         asm/after_scene_animal_care_minigame_2.o(.rodata);
         text/scene_chicken_festival_1.o(.rodata);

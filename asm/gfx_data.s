@@ -685,7 +685,562 @@ gMapLakeMineUndergroundLakeTilemapLayer1Lz:
     .incbin "baserom_jp.gba", 0x67E858, 0x67E864 - 0x67E858
     .global gMapLakeMineUndergroundLakeTilemapLayer2Lz
 gMapLakeMineUndergroundLakeTilemapLayer2Lz:
-    .incbin "baserom_jp.gba", 0x67E864, 0x69D398 - 0x67E864
+    .incbin "baserom_jp.gba", 0x67E864, 0x67E918 - 0x67E864
+    .global gMountainCottageExteriorTilemapLayer0
+gMountainCottageExteriorTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x67E918, 0x67EB18 - 0x67E918
+    .global gMountainCottageExteriorTilemapLayer1
+gMountainCottageExteriorTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x67EB18, 0x67ED18 - 0x67EB18
+    .global gMountainCottageExteriorTilemapLayer2
+gMountainCottageExteriorTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x67ED18, 0x67EF18 - 0x67ED18
+    .global gMothersHillHotSpringAnimationFrames
+gMothersHillHotSpringAnimationFrames:
+    .incbin "baserom_jp.gba", 0x67EF18, 0x67EFDC - 0x67EF18
+    .global gMapHotSpringEntranceDoorClosedTilemap
+gMapHotSpringEntranceDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x67EFDC, 0x67EFFC - 0x67EFDC
+    .global gMapHotSpringEntranceDoorOpenTilemap
+gMapHotSpringEntranceDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x67EFFC, 0x67F03C - 0x67EFFC
+    .global gMothersHillWaterSurfaceAnimationFrames
+gMothersHillWaterSurfaceAnimationFrames:
+    .incbin "baserom_jp.gba", 0x67F03C, 0x67F240 - 0x67F03C
+    .global gMothersHillWaterfallAnimationFrames
+gMothersHillWaterfallAnimationFrames:
+    .incbin "baserom_jp.gba", 0x67F240, 0x67FA7C - 0x67F240
+    .global gMountainCottageExteriorWinterTilemapLayer0
+gMountainCottageExteriorWinterTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x67FA7C, 0x67FC7C - 0x67FA7C
+    .global gMountainCottageExteriorWinterTilemapLayer1
+gMountainCottageExteriorWinterTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x67FC7C, 0x67FE7C - 0x67FC7C
+    .global gMountainCottageExteriorWinterTilemapLayer2
+gMountainCottageExteriorWinterTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x67FE7C, 0x68007C - 0x67FE7C
+    .global gMothersHillHotSpringWinterAnimationFrames
+gMothersHillHotSpringWinterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x68007C, 0x680140 - 0x68007C
+    .global gMapHotSpringEntranceDoorWinterClosedTilemap
+gMapHotSpringEntranceDoorWinterClosedTilemap:
+    .incbin "baserom_jp.gba", 0x680140, 0x680160 - 0x680140
+    .global gMapHotSpringEntranceDoorWinterOpenTilemap
+gMapHotSpringEntranceDoorWinterOpenTilemap:
+    .incbin "baserom_jp.gba", 0x680160, 0x6801A0 - 0x680160
+    .global gMothersHillWaterSurfaceWinterAnimationFrames
+gMothersHillWaterSurfaceWinterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x6801A0, 0x6803A4 - 0x6801A0
+    .global gMothersHillWaterfallWinterAnimationFrames
+gMothersHillWaterfallWinterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x6803A4, 0x680BA8 - 0x6803A4
+    .global gMineralBeachParasolsTilemapLayer0
+gMineralBeachParasolsTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x680BA8, 0x6811D8 - 0x680BA8
+    .global gMineralBeachParasolsTilemapLayer1
+gMineralBeachParasolsTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x6811D8, 0x681808 - 0x6811D8
+    .global gMineralBeachParasolsTilemapLayer2
+gMineralBeachParasolsTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x681808, 0x681E38 - 0x681808
+    .global gBeachCottageExteriorTilemapLayer0
+gBeachCottageExteriorTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x681E38, 0x6820E0 - 0x681E38
+    .global gBeachCottageExteriorTilemapLayer1
+gBeachCottageExteriorTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x6820E0, 0x682388 - 0x6820E0
+    .global gMineralBeachFrisbeeCounterTilemapLayer0
+gMineralBeachFrisbeeCounterTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x682388, 0x6823B8 - 0x682388
+    .global gMineralBeachFrisbeeCounterTilemapLayer1
+gMineralBeachFrisbeeCounterTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x6823B8, 0x6823E8 - 0x6823B8
+    .global gMineralBeachSurfAnimationFrames
+gMineralBeachSurfAnimationFrames:
+    .incbin "baserom_jp.gba", 0x6823E8, 0x68376C - 0x6823E8
+    .global gBeachCottageExteriorWinterTilemapLayer0
+gBeachCottageExteriorWinterTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68376C, 0x683A14 - 0x68376C
+    .global gBeachCottageExteriorWinterTilemapLayer1
+gBeachCottageExteriorWinterTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x683A14, 0x683CBC - 0x683A14
+    .global gMineralBeachSurfWinterAnimationFrames
+gMineralBeachSurfWinterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x683CBC, 0x685040 - 0x683CBC
+    .global gIndoorShipmentBoxDepositFrames
+gIndoorShipmentBoxDepositFrames:
+    .incbin "baserom_jp.gba", 0x685040, 0x685284 - 0x685040
+    .global gChurchSideWallAnimationFrames
+gChurchSideWallAnimationFrames:
+    .incbin "baserom_jp.gba", 0x685284, 0x685388 - 0x685284
+    .global gMapChurchConfessionalDoorClosedTilemap
+gMapChurchConfessionalDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x685388, 0x6853A8 - 0x685388
+    .global gMapChurchConfessionalDoorOpenTilemap
+gMapChurchConfessionalDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x6853A8, 0x6853C8 - 0x6853A8
+    .global gMapChurchBackDoorClosedTilemap
+gMapChurchBackDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x6853C8, 0x6853E8 - 0x6853C8
+    .global gMapChurchBackDoorOpenTilemap
+gMapChurchBackDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x6853E8, 0x685408 - 0x6853E8
+    .global gFarmDoghouseStyleFrames
+gFarmDoghouseStyleFrames:
+    .incbin "baserom_jp.gba", 0x685408, 0x68588C - 0x685408
+    .global gCoopLevel1PatchTilemapLayer0
+gCoopLevel1PatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68588C, 0x685A68 - 0x68588C
+    .global gCoopLevel1PatchTilemapLayer1
+gCoopLevel1PatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x685A68, 0x685C44 - 0x685A68
+    .global gCoopLevel1PatchTilemapLayer2
+gCoopLevel1PatchTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x685C44, 0x685E20 - 0x685C44
+    .global gCoopLevel0PatchTilemapLayer0
+gCoopLevel0PatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x685E20, 0x685F1C - 0x685E20
+    .global gCoopLevel0PatchTilemapLayer1
+gCoopLevel0PatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x685F1C, 0x686018 - 0x685F1C
+    .global gCoopLevel0PatchTilemapLayer2
+gCoopLevel0PatchTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x686018, 0x686114 - 0x686018
+    .global gFarmHouseLevel2PatchTilemapLayer0
+gFarmHouseLevel2PatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x686114, 0x686384 - 0x686114
+    .global gFarmHouseLevel2PatchTilemapLayer1
+gFarmHouseLevel2PatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x686384, 0x6865F4 - 0x686384
+    .global gFarmHouseLevel1PatchTilemapLayer0
+gFarmHouseLevel1PatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x6865F4, 0x686794 - 0x6865F4
+    .global gFarmHouseLevel1PatchTilemapLayer1
+gFarmHouseLevel1PatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x686794, 0x686934 - 0x686794
+    .global gFarmHouseLevel0PatchTilemapLayer0
+gFarmHouseLevel0PatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x686934, 0x686A04 - 0x686934
+    .global gFarmHouseLevel0PatchTilemapLayer1
+gFarmHouseLevel0PatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x686A04, 0x686AD4 - 0x686A04
+    .global gFarmMailboxStyleFrames
+gFarmMailboxStyleFrames:
+    .incbin "baserom_jp.gba", 0x686AD4, 0x686D18 - 0x686AD4
+    .global gFarmRiverAnimationFrames
+gFarmRiverAnimationFrames:
+    .incbin "baserom_jp.gba", 0x686D18, 0x687B1C - 0x686D18
+    .global gBarnLevel1PatchTilemapLayer0
+gBarnLevel1PatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x687B1C, 0x687D84 - 0x687B1C
+    .global gBarnLevel1PatchTilemapLayer1
+gBarnLevel1PatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x687D84, 0x687FEC - 0x687D84
+    .global gBarnLevel0PatchTilemapLayer0
+gBarnLevel0PatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x687FEC, 0x68813C - 0x687FEC
+    .global gBarnLevel0PatchTilemapLayer1
+gBarnLevel0PatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68813C, 0x68828C - 0x68813C
+    .global gFarmShipmentBoxDepositFrames
+gFarmShipmentBoxDepositFrames:
+    .incbin "baserom_jp.gba", 0x68828C, 0x6884D0 - 0x68828C
+    .global gFarmWestRiverbankAnimationFrames
+gFarmWestRiverbankAnimationFrames:
+    .incbin "baserom_jp.gba", 0x6884D0, 0x688BD4 - 0x6884D0
+    .global gFarmHouseWindowStyleFrames
+gFarmHouseWindowStyleFrames:
+    .incbin "baserom_jp.gba", 0x688BD4, 0x6892F8 - 0x688BD4
+    .global gFarmWinterDoghouseStyleFrames
+gFarmWinterDoghouseStyleFrames:
+    .incbin "baserom_jp.gba", 0x6892F8, 0x68977C - 0x6892F8
+    .global gCoopLevel1WinterPatchTilemapLayer0
+gCoopLevel1WinterPatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68977C, 0x689938 - 0x68977C
+    .global gCoopLevel1WinterPatchTilemapLayer1
+gCoopLevel1WinterPatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x689938, 0x689AF4 - 0x689938
+    .global gCoopLevel1WinterPatchTilemapLayer2
+gCoopLevel1WinterPatchTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x689AF4, 0x689CB0 - 0x689AF4
+    .global gCoopLevel0WinterPatchTilemapLayer0
+gCoopLevel0WinterPatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x689CB0, 0x689D9C - 0x689CB0
+    .global gCoopLevel0WinterPatchTilemapLayer1
+gCoopLevel0WinterPatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x689D9C, 0x689E88 - 0x689D9C
+    .global gCoopLevel0WinterPatchTilemapLayer2
+gCoopLevel0WinterPatchTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x689E88, 0x689F74 - 0x689E88
+    .global gFarmHouseLevel2WinterPatchTilemapLayer0
+gFarmHouseLevel2WinterPatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x689F74, 0x68A1E4 - 0x689F74
+    .global gFarmHouseLevel2WinterPatchTilemapLayer1
+gFarmHouseLevel2WinterPatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68A1E4, 0x68A454 - 0x68A1E4
+    .global gFarmHouseLevel1WinterPatchTilemapLayer0
+gFarmHouseLevel1WinterPatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68A454, 0x68A5D4 - 0x68A454
+    .global gFarmHouseLevel1WinterPatchTilemapLayer1
+gFarmHouseLevel1WinterPatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68A5D4, 0x68A754 - 0x68A5D4
+    .global gFarmHouseLevel0WinterPatchTilemapLayer0
+gFarmHouseLevel0WinterPatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68A754, 0x68A814 - 0x68A754
+    .global gFarmHouseLevel0WinterPatchTilemapLayer1
+gFarmHouseLevel0WinterPatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68A814, 0x68A8D4 - 0x68A814
+    .global gFarmWinterMailboxStyleFrames
+gFarmWinterMailboxStyleFrames:
+    .incbin "baserom_jp.gba", 0x68A8D4, 0x68AB18 - 0x68A8D4
+    .global gFarmRiverWinterAnimationFrames
+gFarmRiverWinterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x68AB18, 0x68B91C - 0x68AB18
+    .global gBarnLevel1WinterPatchTilemapLayer0
+gBarnLevel1WinterPatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68B91C, 0x68BB58 - 0x68B91C
+    .global gBarnLevel1WinterPatchTilemapLayer1
+gBarnLevel1WinterPatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68BB58, 0x68BD94 - 0x68BB58
+    .global gBarnLevel0WinterPatchTilemapLayer0
+gBarnLevel0WinterPatchTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68BD94, 0x68BECC - 0x68BD94
+    .global gBarnLevel0WinterPatchTilemapLayer1
+gBarnLevel0WinterPatchTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68BECC, 0x68C004 - 0x68BECC
+    .global gFarmShipmentBoxDepositWinterFrames
+gFarmShipmentBoxDepositWinterFrames:
+    .incbin "baserom_jp.gba", 0x68C004, 0x68C248 - 0x68C004
+    .global gFarmWestRiverbankWinterAnimationFrames
+gFarmWestRiverbankWinterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x68C248, 0x68C94C - 0x68C248
+    .global gFarmWinterHouseWindowStyleFrames
+gFarmWinterHouseWindowStyleFrames:
+    .incbin "baserom_jp.gba", 0x68C94C, 0x68D140 - 0x68C94C
+    .global gSupermarketBlueFeatherDisplayTilemapLayer1
+gSupermarketBlueFeatherDisplayTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D140, 0x68D14C - 0x68D140
+    .global gMapSupermarketBackRoomDoorClosedTilemap
+gMapSupermarketBackRoomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D14C, 0x68D16C - 0x68D14C
+    .global gMapSupermarketBackRoomDoorOpenTilemap
+gMapSupermarketBackRoomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D16C, 0x68D18C - 0x68D16C
+    .global gSupermarketEmptyItemDisplayTilemap
+gSupermarketEmptyItemDisplayTilemap:
+    .incbin "baserom_jp.gba", 0x68D18C, 0x68D198 - 0x68D18C
+    .global gSupermarketRucksackDisplayTilemapLayer1
+gSupermarketRucksackDisplayTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D198, 0x68D1A4 - 0x68D198
+    .global gSupermarketFallDisplayTilemapLayer1
+gSupermarketFallDisplayTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D1A4, 0x68D200 - 0x68D1A4
+    .global gSupermarketSpringDisplayTilemapLayer1
+gSupermarketSpringDisplayTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D200, 0x68D25C - 0x68D200
+    .global gSupermarketSummerDisplayTilemapLayer1
+gSupermarketSummerDisplayTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D25C, 0x68D2B8 - 0x68D25C
+    .global gCoopIncubatorTilemapLayer1
+gCoopIncubatorTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D2B8, 0x68D2C0 - 0x68D2B8
+    .global gCoopFeedTroughTilemapLayer1
+gCoopFeedTroughTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D2C0, 0x68D2C8 - 0x68D2C0
+    .global gCoopMayonnaiseMakerTilemapLayer0
+gCoopMayonnaiseMakerTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68D2C8, 0x68D2E8 - 0x68D2C8
+    .global gCoopMayonnaiseMakerTilemapLayer1
+gCoopMayonnaiseMakerTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D2E8, 0x68D308 - 0x68D2E8
+    .global gMapClinicDoctorRoomDoorClosedTilemap
+gMapClinicDoctorRoomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D308, 0x68D328 - 0x68D308
+    .global gMapClinicDoctorRoomDoorOpenTilemap
+gMapClinicDoctorRoomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D328, 0x68D348 - 0x68D328
+    .global gMapClinicElliRoomDoorClosedTilemap
+gMapClinicElliRoomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D348, 0x68D368 - 0x68D348
+    .global gMapClinicElliRoomDoorOpenTilemap
+gMapClinicElliRoomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D368, 0x68D388 - 0x68D368
+    .global gMapInnBackRoomDoorClosedTilemap
+gMapInnBackRoomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D388, 0x68D3A8 - 0x68D388
+    .global gMapInnBackRoomDoorOpenTilemap
+gMapInnBackRoomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D3A8, 0x68D3C8 - 0x68D3A8
+    .global gMapInnAnnRoomDoorClosedTilemap
+gMapInnAnnRoomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D3C8, 0x68D3E8 - 0x68D3C8
+    .global gMapInnAnnRoomDoorOpenTilemap
+gMapInnAnnRoomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D3E8, 0x68D408 - 0x68D3E8
+    .global gMapInnDougRoomDoorClosedTilemap
+gMapInnDougRoomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D408, 0x68D428 - 0x68D408
+    .global gMapInnDougRoomDoorOpenTilemap
+gMapInnDougRoomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D428, 0x68D448 - 0x68D428
+    .global gInn2FVanCounterTilemapLayer0
+gInn2FVanCounterTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68D448, 0x68D460 - 0x68D448
+    .global gInn2FVanCounterTilemapLayer1
+gInn2FVanCounterTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D460, 0x68D478 - 0x68D460
+    .global gMapInn2FWestDoorClosedTilemap
+gMapInn2FWestDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D478, 0x68D498 - 0x68D478
+    .global gMapInn2FWestDoorOpenTilemap
+gMapInn2FWestDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D498, 0x68D4B8 - 0x68D498
+    .global gMapInn2FEastDoorClosedTilemap
+gMapInn2FEastDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D4B8, 0x68D4D8 - 0x68D4B8
+    .global gMapInn2FEastDoorOpenTilemap
+gMapInn2FEastDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D4D8, 0x68D4F8 - 0x68D4D8
+    .global gMapFarmhouseBathroomDoorClosedTilemap
+gMapFarmhouseBathroomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68D4F8, 0x68D518 - 0x68D4F8
+    .global gMapFarmhouseBathroomDoorOpenTilemap
+gMapFarmhouseBathroomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68D518, 0x68D538 - 0x68D518
+    .global gFarmhouseLargeBedTilemapLayer1
+gFarmhouseLargeBedTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D538, 0x68D598 - 0x68D538
+    .global gFarmhouseClockTilemapLayer1
+gFarmhouseClockTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D598, 0x68D5BC - 0x68D598
+    .global gFarmhouseKitchenTilemapLayer0
+gFarmhouseKitchenTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68D5BC, 0x68D6E8 - 0x68D5BC
+    .global gFarmhouseKitchenTilemapLayer1
+gFarmhouseKitchenTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D6E8, 0x68D814 - 0x68D6E8
+    .global gFarmhouseMirrorTilemapLayer0
+gFarmhouseMirrorTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68D814, 0x68D82C - 0x68D814
+    .global gFarmhouseRecordPlayerAbsentTilemapLayer1
+gFarmhouseRecordPlayerAbsentTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D82C, 0x68D844 - 0x68D82C
+    .global gFarmhouseRecordPlayerAbsentTilemapLayer2
+gFarmhouseRecordPlayerAbsentTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x68D844, 0x68D85C - 0x68D844
+    .global gFarmhouseRecordPlayerEmptyTilemapLayer1
+gFarmhouseRecordPlayerEmptyTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D85C, 0x68D874 - 0x68D85C
+    .global gFarmhouseRecordPlayerEmptyTilemapLayer2
+gFarmhouseRecordPlayerEmptyTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x68D874, 0x68D88C - 0x68D874
+    .global gFarmhouseRecordPlayerWithAlbumTilemapLayer1
+gFarmhouseRecordPlayerWithAlbumTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D88C, 0x68D8A4 - 0x68D88C
+    .global gFarmhouseRecordPlayerWithAlbumTilemapLayer2
+gFarmhouseRecordPlayerWithAlbumTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x68D8A4, 0x68D8BC - 0x68D8A4
+    .global gFarmhouseCookingRestoreTilemapLayer0
+gFarmhouseCookingRestoreTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68D8BC, 0x68D8EC - 0x68D8BC
+    .global gFarmhouseCookingRestoreTilemapLayer1
+gFarmhouseCookingRestoreTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D8EC, 0x68D91C - 0x68D8EC
+    .global gFarmhouseCookingMenuTilemapLayer0
+gFarmhouseCookingMenuTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68D91C, 0x68D94C - 0x68D91C
+    .global gFarmhouseCookingMenuTilemapLayer1
+gFarmhouseCookingMenuTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68D94C, 0x68D97C - 0x68D94C
+    .global gFarmhouseCarpetTilemapLayer0
+gFarmhouseCarpetTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68D97C, 0x68DA6C - 0x68D97C
+    .global gFarmhouseRecipeRestoreTilemapLayer0
+gFarmhouseRecipeRestoreTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68DA6C, 0x68DAA4 - 0x68DA6C
+    .global gFarmhouseRecipeRestoreTilemapLayer1
+gFarmhouseRecipeRestoreTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68DAA4, 0x68DADC - 0x68DAA4
+    .global gFarmhouseRecipeMenuTilemapLayer0
+gFarmhouseRecipeMenuTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68DADC, 0x68DB14 - 0x68DADC
+    .global gFarmhouseRecipeMenuTilemapLayer1
+gFarmhouseRecipeMenuTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68DB14, 0x68DB4C - 0x68DB14
+    .global gFarmhouseStockingFrames
+gFarmhouseStockingFrames:
+    .incbin "baserom_jp.gba", 0x68DB4C, 0x68DCD0 - 0x68DB4C
+    .global gFarmhouseFireplaceTilemapLayer1
+gFarmhouseFireplaceTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68DCD0, 0x68DD30 - 0x68DCD0
+    .global gFarmhouseClockRestoreTilemapLayer1
+gFarmhouseClockRestoreTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68DD30, 0x68DD60 - 0x68DD30
+    .global gFarmhouseClockRestoreTilemapLayer2
+gFarmhouseClockRestoreTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x68DD60, 0x68DD90 - 0x68DD60
+    .global gFarmhouseClockMenuTilemapLayer1
+gFarmhouseClockMenuTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68DD90, 0x68DDC0 - 0x68DD90
+    .global gFarmhouseClockMenuTilemapLayer2
+gFarmhouseClockMenuTilemapLayer2:
+    .incbin "baserom_jp.gba", 0x68DDC0, 0x68DDF0 - 0x68DDC0
+    .global gFarmhouseVaseTilemapLayer1
+gFarmhouseVaseTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68DDF0, 0x68DDFC - 0x68DDF0
+    .global gMapAjaWineryMannaRoomDoorClosedTilemap
+gMapAjaWineryMannaRoomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x68DDFC, 0x68DE1C - 0x68DDFC
+    .global gMapAjaWineryMannaRoomDoorOpenTilemap
+gMapAjaWineryMannaRoomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x68DE1C, 0x68DE3C - 0x68DE1C
+    .global gLakeMineEntranceWaterAnimationFrames
+gLakeMineEntranceWaterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x68DE3C, 0x68EE40 - 0x68DE3C
+    .global gRoseSquareContestReceptionTilesLz
+gRoseSquareContestReceptionTilesLz:
+    .incbin "baserom_jp.gba", 0x68EE40, 0x68F204 - 0x68EE40
+    .global gRoseSquareContestReceptionPalette0
+gRoseSquareContestReceptionPalette0:
+    .incbin "baserom_jp.gba", 0x68F204, 0x68F224 - 0x68F204
+    .global gRoseSquareContestReceptionTilemapLayer0
+gRoseSquareContestReceptionTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68F224, 0x68F254 - 0x68F224
+    .global gRoseSquareContestReceptionTilemapLayer1
+gRoseSquareContestReceptionTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68F254, 0x68F284 - 0x68F254
+    .global gRoseSquareCookingFestivalTilesLz
+gRoseSquareCookingFestivalTilesLz:
+    .incbin "baserom_jp.gba", 0x68F284, 0x68F6A8 - 0x68F284
+    .global gRoseSquareCookingFestivalPalette0
+gRoseSquareCookingFestivalPalette0:
+    .incbin "baserom_jp.gba", 0x68F6A8, 0x68F708 - 0x68F6A8
+    .global gRoseSquareCookingFestivalTilemapLayer0
+gRoseSquareCookingFestivalTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68F708, 0x68F7DC - 0x68F708
+    .global gRoseSquareCookingFestivalTilemapLayer1
+gRoseSquareCookingFestivalTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68F7DC, 0x68F8B0 - 0x68F7DC
+    .global gRoseSquareCookingFestivalPalette1
+gRoseSquareCookingFestivalPalette1:
+    .incbin "baserom_jp.gba", 0x68F8B0, 0x68F910 - 0x68F8B0
+    .global gRoseSquareRiceCakeFestivalTilesLz
+gRoseSquareRiceCakeFestivalTilesLz:
+    .incbin "baserom_jp.gba", 0x68F910, 0x68FC74 - 0x68F910
+    .global gRoseSquareRiceCakeFestivalPalette0
+gRoseSquareRiceCakeFestivalPalette0:
+    .incbin "baserom_jp.gba", 0x68FC74, 0x68FCD4 - 0x68FC74
+    .global gRoseSquareRiceCakeFestivalTilemapLayer0
+gRoseSquareRiceCakeFestivalTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x68FCD4, 0x68FCFC - 0x68FCD4
+    .global gRoseSquareRiceCakeFestivalTilemapLayer1
+gRoseSquareRiceCakeFestivalTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x68FCFC, 0x68FD24 - 0x68FCFC
+    .global gRoseSquareRiceCakeFestivalPalette1
+gRoseSquareRiceCakeFestivalPalette1:
+    .incbin "baserom_jp.gba", 0x68FD24, 0x68FD84 - 0x68FD24
+    .global gRoseSquareHarvestFestivalTilesLz
+gRoseSquareHarvestFestivalTilesLz:
+    .incbin "baserom_jp.gba", 0x68FD84, 0x690E60 - 0x68FD84
+    .global gRoseSquareHarvestFestivalPalette0
+gRoseSquareHarvestFestivalPalette0:
+    .incbin "baserom_jp.gba", 0x690E60, 0x690EE0 - 0x690E60
+    .global gRoseSquareHarvestFestivalTilemapLayer0
+gRoseSquareHarvestFestivalTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x690EE0, 0x691000 - 0x690EE0
+    .global gRoseSquareHarvestFestivalTilemapLayer1
+gRoseSquareHarvestFestivalTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x691000, 0x691120 - 0x691000
+    .global gRoseSquareHarvestFestivalFireFrames
+gRoseSquareHarvestFestivalFireFrames:
+    .incbin "baserom_jp.gba", 0x691120, 0x691424 - 0x691120
+    .global gRoseSquareHarvestFestivalSoupFrames
+gRoseSquareHarvestFestivalSoupFrames:
+    .incbin "baserom_jp.gba", 0x691424, 0x691D28 - 0x691424
+    .global gRoseSquareChickenFestivalTilesLz
+gRoseSquareChickenFestivalTilesLz:
+    .incbin "baserom_jp.gba", 0x691D28, 0x6928C4 - 0x691D28
+    .global gRoseSquareChickenFestivalPalette0
+gRoseSquareChickenFestivalPalette0:
+    .incbin "baserom_jp.gba", 0x6928C4, 0x6928E4 - 0x6928C4
+    .global gRoseSquareChickenFestivalTilemapLayer0
+gRoseSquareChickenFestivalTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x6928E4, 0x692A1C - 0x6928E4
+    .global gRoseSquareChickenFestivalTilemapLayer1
+gRoseSquareChickenFestivalTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x692A1C, 0x692B54 - 0x692A1C
+    .global gRoseSquareHorseRaceTilesLz
+gRoseSquareHorseRaceTilesLz:
+    .incbin "baserom_jp.gba", 0x692B54, 0x694240 - 0x692B54
+    .global gRoseSquareHorseRacePalette0
+gRoseSquareHorseRacePalette0:
+    .incbin "baserom_jp.gba", 0x694240, 0x6942A0 - 0x694240
+    .global gRoseSquareHorseRaceTilemapLayer0
+gRoseSquareHorseRaceTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x6942A0, 0x6947B0 - 0x6942A0
+    .global gRoseSquareHorseRaceTilemapLayer1
+gRoseSquareHorseRaceTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x6947B0, 0x694CC0 - 0x6947B0
+    .global gRoseSquareNewYearsEveNoodlesTilesLz
+gRoseSquareNewYearsEveNoodlesTilesLz:
+    .incbin "baserom_jp.gba", 0x694CC0, 0x6950D8 - 0x694CC0
+    .global gRoseSquareNewYearsEveNoodlesPalette0
+gRoseSquareNewYearsEveNoodlesPalette0:
+    .incbin "baserom_jp.gba", 0x6950D8, 0x695138 - 0x6950D8
+    .global gRoseSquareNewYearsEveNoodlesTilemapLayer0
+gRoseSquareNewYearsEveNoodlesTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x695138, 0x69520C - 0x695138
+    .global gRoseSquareNewYearsEveNoodlesTilemapLayer1
+gRoseSquareNewYearsEveNoodlesTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x69520C, 0x6952E0 - 0x69520C
+    .global gRoseSquareNewYearsEveNoodlesPalette1
+gRoseSquareNewYearsEveNoodlesPalette1:
+    .incbin "baserom_jp.gba", 0x6952E0, 0x69853C - 0x6952E0
+    .global gBarnCheeseMakerTilemapLayer0
+gBarnCheeseMakerTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x69853C, 0x69855C - 0x69853C
+    .global gBarnCheeseMakerTilemapLayer1
+gBarnCheeseMakerTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x69855C, 0x69857C - 0x69855C
+    .global gBarnFeedTroughTilemapLayer1
+gBarnFeedTroughTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x69857C, 0x698584 - 0x69857C
+    .global gBarnYarnMakerTilemapLayer0
+gBarnYarnMakerTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x698584, 0x6985A4 - 0x698584
+    .global gBarnYarnMakerTilemapLayer1
+gBarnYarnMakerTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x6985A4, 0x6985C4 - 0x6985A4
+    .global gMapSaibaraPrivateRoomDoorClosedTilemap
+gMapSaibaraPrivateRoomDoorClosedTilemap:
+    .incbin "baserom_jp.gba", 0x6985C4, 0x6985E4 - 0x6985C4
+    .global gMapSaibaraPrivateRoomDoorOpenTilemap
+gMapSaibaraPrivateRoomDoorOpenTilemap:
+    .incbin "baserom_jp.gba", 0x6985E4, 0x698604 - 0x6985E4
+    .global gSouthTownRiverAnimationFrames
+gSouthTownRiverAnimationFrames:
+    .incbin "baserom_jp.gba", 0x698604, 0x698E08 - 0x698604
+    .global gTownCottageExteriorTilemapLayer0
+gTownCottageExteriorTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x698E08, 0x698FC8 - 0x698E08
+    .global gTownCottageExteriorTilemapLayer1
+gTownCottageExteriorTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x698FC8, 0x699188 - 0x698FC8
+    .global gSouthTownRiversidePlatformAnimationFrames
+gSouthTownRiversidePlatformAnimationFrames:
+    .incbin "baserom_jp.gba", 0x699188, 0x69AA0C - 0x699188
+    .global gSouthTownRiverWinterAnimationFrames
+gSouthTownRiverWinterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x69AA0C, 0x69B210 - 0x69AA0C
+    .global gTownCottageExteriorWinterTilemapLayer0
+gTownCottageExteriorWinterTilemapLayer0:
+    .incbin "baserom_jp.gba", 0x69B210, 0x69B3D0 - 0x69B210
+    .global gTownCottageExteriorWinterTilemapLayer1
+gTownCottageExteriorWinterTilemapLayer1:
+    .incbin "baserom_jp.gba", 0x69B3D0, 0x69B590 - 0x69B3D0
+    .global gSouthTownRiversidePlatformWinterAnimationFrames
+gSouthTownRiversidePlatformWinterAnimationFrames:
+    .incbin "baserom_jp.gba", 0x69B590, 0x69D398 - 0x69B590
     .global gMapRoseSquareTilesLz
 gMapRoseSquareTilesLz:
     .incbin "baserom_jp.gba", 0x69D398, 0x69F530 - 0x69D398
@@ -1662,7 +2217,562 @@ gMapLakeMineUndergroundLakeTilemapLayer1Lz:
     .incbin "baserom_us.gba", 0x681EE0, 0x681EEC - 0x681EE0
     .global gMapLakeMineUndergroundLakeTilemapLayer2Lz
 gMapLakeMineUndergroundLakeTilemapLayer2Lz:
-    .incbin "baserom_us.gba", 0x681EEC, 0x6A0A20 - 0x681EEC
+    .incbin "baserom_us.gba", 0x681EEC, 0x681FA0 - 0x681EEC
+    .global gMountainCottageExteriorTilemapLayer0
+gMountainCottageExteriorTilemapLayer0:
+    .incbin "baserom_us.gba", 0x681FA0, 0x6821A0 - 0x681FA0
+    .global gMountainCottageExteriorTilemapLayer1
+gMountainCottageExteriorTilemapLayer1:
+    .incbin "baserom_us.gba", 0x6821A0, 0x6823A0 - 0x6821A0
+    .global gMountainCottageExteriorTilemapLayer2
+gMountainCottageExteriorTilemapLayer2:
+    .incbin "baserom_us.gba", 0x6823A0, 0x6825A0 - 0x6823A0
+    .global gMothersHillHotSpringAnimationFrames
+gMothersHillHotSpringAnimationFrames:
+    .incbin "baserom_us.gba", 0x6825A0, 0x682664 - 0x6825A0
+    .global gMapHotSpringEntranceDoorClosedTilemap
+gMapHotSpringEntranceDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x682664, 0x682684 - 0x682664
+    .global gMapHotSpringEntranceDoorOpenTilemap
+gMapHotSpringEntranceDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x682684, 0x6826C4 - 0x682684
+    .global gMothersHillWaterSurfaceAnimationFrames
+gMothersHillWaterSurfaceAnimationFrames:
+    .incbin "baserom_us.gba", 0x6826C4, 0x6828C8 - 0x6826C4
+    .global gMothersHillWaterfallAnimationFrames
+gMothersHillWaterfallAnimationFrames:
+    .incbin "baserom_us.gba", 0x6828C8, 0x683104 - 0x6828C8
+    .global gMountainCottageExteriorWinterTilemapLayer0
+gMountainCottageExteriorWinterTilemapLayer0:
+    .incbin "baserom_us.gba", 0x683104, 0x683304 - 0x683104
+    .global gMountainCottageExteriorWinterTilemapLayer1
+gMountainCottageExteriorWinterTilemapLayer1:
+    .incbin "baserom_us.gba", 0x683304, 0x683504 - 0x683304
+    .global gMountainCottageExteriorWinterTilemapLayer2
+gMountainCottageExteriorWinterTilemapLayer2:
+    .incbin "baserom_us.gba", 0x683504, 0x683704 - 0x683504
+    .global gMothersHillHotSpringWinterAnimationFrames
+gMothersHillHotSpringWinterAnimationFrames:
+    .incbin "baserom_us.gba", 0x683704, 0x6837C8 - 0x683704
+    .global gMapHotSpringEntranceDoorWinterClosedTilemap
+gMapHotSpringEntranceDoorWinterClosedTilemap:
+    .incbin "baserom_us.gba", 0x6837C8, 0x6837E8 - 0x6837C8
+    .global gMapHotSpringEntranceDoorWinterOpenTilemap
+gMapHotSpringEntranceDoorWinterOpenTilemap:
+    .incbin "baserom_us.gba", 0x6837E8, 0x683828 - 0x6837E8
+    .global gMothersHillWaterSurfaceWinterAnimationFrames
+gMothersHillWaterSurfaceWinterAnimationFrames:
+    .incbin "baserom_us.gba", 0x683828, 0x683A2C - 0x683828
+    .global gMothersHillWaterfallWinterAnimationFrames
+gMothersHillWaterfallWinterAnimationFrames:
+    .incbin "baserom_us.gba", 0x683A2C, 0x684230 - 0x683A2C
+    .global gMineralBeachParasolsTilemapLayer0
+gMineralBeachParasolsTilemapLayer0:
+    .incbin "baserom_us.gba", 0x684230, 0x684860 - 0x684230
+    .global gMineralBeachParasolsTilemapLayer1
+gMineralBeachParasolsTilemapLayer1:
+    .incbin "baserom_us.gba", 0x684860, 0x684E90 - 0x684860
+    .global gMineralBeachParasolsTilemapLayer2
+gMineralBeachParasolsTilemapLayer2:
+    .incbin "baserom_us.gba", 0x684E90, 0x6854C0 - 0x684E90
+    .global gBeachCottageExteriorTilemapLayer0
+gBeachCottageExteriorTilemapLayer0:
+    .incbin "baserom_us.gba", 0x6854C0, 0x685768 - 0x6854C0
+    .global gBeachCottageExteriorTilemapLayer1
+gBeachCottageExteriorTilemapLayer1:
+    .incbin "baserom_us.gba", 0x685768, 0x685A10 - 0x685768
+    .global gMineralBeachFrisbeeCounterTilemapLayer0
+gMineralBeachFrisbeeCounterTilemapLayer0:
+    .incbin "baserom_us.gba", 0x685A10, 0x685A40 - 0x685A10
+    .global gMineralBeachFrisbeeCounterTilemapLayer1
+gMineralBeachFrisbeeCounterTilemapLayer1:
+    .incbin "baserom_us.gba", 0x685A40, 0x685A70 - 0x685A40
+    .global gMineralBeachSurfAnimationFrames
+gMineralBeachSurfAnimationFrames:
+    .incbin "baserom_us.gba", 0x685A70, 0x686DF4 - 0x685A70
+    .global gBeachCottageExteriorWinterTilemapLayer0
+gBeachCottageExteriorWinterTilemapLayer0:
+    .incbin "baserom_us.gba", 0x686DF4, 0x68709C - 0x686DF4
+    .global gBeachCottageExteriorWinterTilemapLayer1
+gBeachCottageExteriorWinterTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68709C, 0x687344 - 0x68709C
+    .global gMineralBeachSurfWinterAnimationFrames
+gMineralBeachSurfWinterAnimationFrames:
+    .incbin "baserom_us.gba", 0x687344, 0x6886C8 - 0x687344
+    .global gIndoorShipmentBoxDepositFrames
+gIndoorShipmentBoxDepositFrames:
+    .incbin "baserom_us.gba", 0x6886C8, 0x68890C - 0x6886C8
+    .global gChurchSideWallAnimationFrames
+gChurchSideWallAnimationFrames:
+    .incbin "baserom_us.gba", 0x68890C, 0x688A10 - 0x68890C
+    .global gMapChurchConfessionalDoorClosedTilemap
+gMapChurchConfessionalDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x688A10, 0x688A30 - 0x688A10
+    .global gMapChurchConfessionalDoorOpenTilemap
+gMapChurchConfessionalDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x688A30, 0x688A50 - 0x688A30
+    .global gMapChurchBackDoorClosedTilemap
+gMapChurchBackDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x688A50, 0x688A70 - 0x688A50
+    .global gMapChurchBackDoorOpenTilemap
+gMapChurchBackDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x688A70, 0x688A90 - 0x688A70
+    .global gFarmDoghouseStyleFrames
+gFarmDoghouseStyleFrames:
+    .incbin "baserom_us.gba", 0x688A90, 0x688F14 - 0x688A90
+    .global gCoopLevel1PatchTilemapLayer0
+gCoopLevel1PatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x688F14, 0x6890F0 - 0x688F14
+    .global gCoopLevel1PatchTilemapLayer1
+gCoopLevel1PatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x6890F0, 0x6892CC - 0x6890F0
+    .global gCoopLevel1PatchTilemapLayer2
+gCoopLevel1PatchTilemapLayer2:
+    .incbin "baserom_us.gba", 0x6892CC, 0x6894A8 - 0x6892CC
+    .global gCoopLevel0PatchTilemapLayer0
+gCoopLevel0PatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x6894A8, 0x6895A4 - 0x6894A8
+    .global gCoopLevel0PatchTilemapLayer1
+gCoopLevel0PatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x6895A4, 0x6896A0 - 0x6895A4
+    .global gCoopLevel0PatchTilemapLayer2
+gCoopLevel0PatchTilemapLayer2:
+    .incbin "baserom_us.gba", 0x6896A0, 0x68979C - 0x6896A0
+    .global gFarmHouseLevel2PatchTilemapLayer0
+gFarmHouseLevel2PatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68979C, 0x689A0C - 0x68979C
+    .global gFarmHouseLevel2PatchTilemapLayer1
+gFarmHouseLevel2PatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x689A0C, 0x689C7C - 0x689A0C
+    .global gFarmHouseLevel1PatchTilemapLayer0
+gFarmHouseLevel1PatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x689C7C, 0x689E1C - 0x689C7C
+    .global gFarmHouseLevel1PatchTilemapLayer1
+gFarmHouseLevel1PatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x689E1C, 0x689FBC - 0x689E1C
+    .global gFarmHouseLevel0PatchTilemapLayer0
+gFarmHouseLevel0PatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x689FBC, 0x68A08C - 0x689FBC
+    .global gFarmHouseLevel0PatchTilemapLayer1
+gFarmHouseLevel0PatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68A08C, 0x68A15C - 0x68A08C
+    .global gFarmMailboxStyleFrames
+gFarmMailboxStyleFrames:
+    .incbin "baserom_us.gba", 0x68A15C, 0x68A3A0 - 0x68A15C
+    .global gFarmRiverAnimationFrames
+gFarmRiverAnimationFrames:
+    .incbin "baserom_us.gba", 0x68A3A0, 0x68B1A4 - 0x68A3A0
+    .global gBarnLevel1PatchTilemapLayer0
+gBarnLevel1PatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68B1A4, 0x68B40C - 0x68B1A4
+    .global gBarnLevel1PatchTilemapLayer1
+gBarnLevel1PatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68B40C, 0x68B674 - 0x68B40C
+    .global gBarnLevel0PatchTilemapLayer0
+gBarnLevel0PatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68B674, 0x68B7C4 - 0x68B674
+    .global gBarnLevel0PatchTilemapLayer1
+gBarnLevel0PatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68B7C4, 0x68B914 - 0x68B7C4
+    .global gFarmShipmentBoxDepositFrames
+gFarmShipmentBoxDepositFrames:
+    .incbin "baserom_us.gba", 0x68B914, 0x68BB58 - 0x68B914
+    .global gFarmWestRiverbankAnimationFrames
+gFarmWestRiverbankAnimationFrames:
+    .incbin "baserom_us.gba", 0x68BB58, 0x68C25C - 0x68BB58
+    .global gFarmHouseWindowStyleFrames
+gFarmHouseWindowStyleFrames:
+    .incbin "baserom_us.gba", 0x68C25C, 0x68C980 - 0x68C25C
+    .global gFarmWinterDoghouseStyleFrames
+gFarmWinterDoghouseStyleFrames:
+    .incbin "baserom_us.gba", 0x68C980, 0x68CE04 - 0x68C980
+    .global gCoopLevel1WinterPatchTilemapLayer0
+gCoopLevel1WinterPatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68CE04, 0x68CFC0 - 0x68CE04
+    .global gCoopLevel1WinterPatchTilemapLayer1
+gCoopLevel1WinterPatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68CFC0, 0x68D17C - 0x68CFC0
+    .global gCoopLevel1WinterPatchTilemapLayer2
+gCoopLevel1WinterPatchTilemapLayer2:
+    .incbin "baserom_us.gba", 0x68D17C, 0x68D338 - 0x68D17C
+    .global gCoopLevel0WinterPatchTilemapLayer0
+gCoopLevel0WinterPatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68D338, 0x68D424 - 0x68D338
+    .global gCoopLevel0WinterPatchTilemapLayer1
+gCoopLevel0WinterPatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68D424, 0x68D510 - 0x68D424
+    .global gCoopLevel0WinterPatchTilemapLayer2
+gCoopLevel0WinterPatchTilemapLayer2:
+    .incbin "baserom_us.gba", 0x68D510, 0x68D5FC - 0x68D510
+    .global gFarmHouseLevel2WinterPatchTilemapLayer0
+gFarmHouseLevel2WinterPatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68D5FC, 0x68D86C - 0x68D5FC
+    .global gFarmHouseLevel2WinterPatchTilemapLayer1
+gFarmHouseLevel2WinterPatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68D86C, 0x68DADC - 0x68D86C
+    .global gFarmHouseLevel1WinterPatchTilemapLayer0
+gFarmHouseLevel1WinterPatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68DADC, 0x68DC5C - 0x68DADC
+    .global gFarmHouseLevel1WinterPatchTilemapLayer1
+gFarmHouseLevel1WinterPatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68DC5C, 0x68DDDC - 0x68DC5C
+    .global gFarmHouseLevel0WinterPatchTilemapLayer0
+gFarmHouseLevel0WinterPatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68DDDC, 0x68DE9C - 0x68DDDC
+    .global gFarmHouseLevel0WinterPatchTilemapLayer1
+gFarmHouseLevel0WinterPatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68DE9C, 0x68DF5C - 0x68DE9C
+    .global gFarmWinterMailboxStyleFrames
+gFarmWinterMailboxStyleFrames:
+    .incbin "baserom_us.gba", 0x68DF5C, 0x68E1A0 - 0x68DF5C
+    .global gFarmRiverWinterAnimationFrames
+gFarmRiverWinterAnimationFrames:
+    .incbin "baserom_us.gba", 0x68E1A0, 0x68EFA4 - 0x68E1A0
+    .global gBarnLevel1WinterPatchTilemapLayer0
+gBarnLevel1WinterPatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68EFA4, 0x68F1E0 - 0x68EFA4
+    .global gBarnLevel1WinterPatchTilemapLayer1
+gBarnLevel1WinterPatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68F1E0, 0x68F41C - 0x68F1E0
+    .global gBarnLevel0WinterPatchTilemapLayer0
+gBarnLevel0WinterPatchTilemapLayer0:
+    .incbin "baserom_us.gba", 0x68F41C, 0x68F554 - 0x68F41C
+    .global gBarnLevel0WinterPatchTilemapLayer1
+gBarnLevel0WinterPatchTilemapLayer1:
+    .incbin "baserom_us.gba", 0x68F554, 0x68F68C - 0x68F554
+    .global gFarmShipmentBoxDepositWinterFrames
+gFarmShipmentBoxDepositWinterFrames:
+    .incbin "baserom_us.gba", 0x68F68C, 0x68F8D0 - 0x68F68C
+    .global gFarmWestRiverbankWinterAnimationFrames
+gFarmWestRiverbankWinterAnimationFrames:
+    .incbin "baserom_us.gba", 0x68F8D0, 0x68FFD4 - 0x68F8D0
+    .global gFarmWinterHouseWindowStyleFrames
+gFarmWinterHouseWindowStyleFrames:
+    .incbin "baserom_us.gba", 0x68FFD4, 0x6907C8 - 0x68FFD4
+    .global gSupermarketBlueFeatherDisplayTilemapLayer1
+gSupermarketBlueFeatherDisplayTilemapLayer1:
+    .incbin "baserom_us.gba", 0x6907C8, 0x6907D4 - 0x6907C8
+    .global gMapSupermarketBackRoomDoorClosedTilemap
+gMapSupermarketBackRoomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x6907D4, 0x6907F4 - 0x6907D4
+    .global gMapSupermarketBackRoomDoorOpenTilemap
+gMapSupermarketBackRoomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x6907F4, 0x690814 - 0x6907F4
+    .global gSupermarketEmptyItemDisplayTilemap
+gSupermarketEmptyItemDisplayTilemap:
+    .incbin "baserom_us.gba", 0x690814, 0x690820 - 0x690814
+    .global gSupermarketRucksackDisplayTilemapLayer1
+gSupermarketRucksackDisplayTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690820, 0x69082C - 0x690820
+    .global gSupermarketFallDisplayTilemapLayer1
+gSupermarketFallDisplayTilemapLayer1:
+    .incbin "baserom_us.gba", 0x69082C, 0x690888 - 0x69082C
+    .global gSupermarketSpringDisplayTilemapLayer1
+gSupermarketSpringDisplayTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690888, 0x6908E4 - 0x690888
+    .global gSupermarketSummerDisplayTilemapLayer1
+gSupermarketSummerDisplayTilemapLayer1:
+    .incbin "baserom_us.gba", 0x6908E4, 0x690940 - 0x6908E4
+    .global gCoopIncubatorTilemapLayer1
+gCoopIncubatorTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690940, 0x690948 - 0x690940
+    .global gCoopFeedTroughTilemapLayer1
+gCoopFeedTroughTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690948, 0x690950 - 0x690948
+    .global gCoopMayonnaiseMakerTilemapLayer0
+gCoopMayonnaiseMakerTilemapLayer0:
+    .incbin "baserom_us.gba", 0x690950, 0x690970 - 0x690950
+    .global gCoopMayonnaiseMakerTilemapLayer1
+gCoopMayonnaiseMakerTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690970, 0x690990 - 0x690970
+    .global gMapClinicDoctorRoomDoorClosedTilemap
+gMapClinicDoctorRoomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x690990, 0x6909B0 - 0x690990
+    .global gMapClinicDoctorRoomDoorOpenTilemap
+gMapClinicDoctorRoomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x6909B0, 0x6909D0 - 0x6909B0
+    .global gMapClinicElliRoomDoorClosedTilemap
+gMapClinicElliRoomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x6909D0, 0x6909F0 - 0x6909D0
+    .global gMapClinicElliRoomDoorOpenTilemap
+gMapClinicElliRoomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x6909F0, 0x690A10 - 0x6909F0
+    .global gMapInnBackRoomDoorClosedTilemap
+gMapInnBackRoomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x690A10, 0x690A30 - 0x690A10
+    .global gMapInnBackRoomDoorOpenTilemap
+gMapInnBackRoomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x690A30, 0x690A50 - 0x690A30
+    .global gMapInnAnnRoomDoorClosedTilemap
+gMapInnAnnRoomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x690A50, 0x690A70 - 0x690A50
+    .global gMapInnAnnRoomDoorOpenTilemap
+gMapInnAnnRoomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x690A70, 0x690A90 - 0x690A70
+    .global gMapInnDougRoomDoorClosedTilemap
+gMapInnDougRoomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x690A90, 0x690AB0 - 0x690A90
+    .global gMapInnDougRoomDoorOpenTilemap
+gMapInnDougRoomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x690AB0, 0x690AD0 - 0x690AB0
+    .global gInn2FVanCounterTilemapLayer0
+gInn2FVanCounterTilemapLayer0:
+    .incbin "baserom_us.gba", 0x690AD0, 0x690AE8 - 0x690AD0
+    .global gInn2FVanCounterTilemapLayer1
+gInn2FVanCounterTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690AE8, 0x690B00 - 0x690AE8
+    .global gMapInn2FWestDoorClosedTilemap
+gMapInn2FWestDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x690B00, 0x690B20 - 0x690B00
+    .global gMapInn2FWestDoorOpenTilemap
+gMapInn2FWestDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x690B20, 0x690B40 - 0x690B20
+    .global gMapInn2FEastDoorClosedTilemap
+gMapInn2FEastDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x690B40, 0x690B60 - 0x690B40
+    .global gMapInn2FEastDoorOpenTilemap
+gMapInn2FEastDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x690B60, 0x690B80 - 0x690B60
+    .global gMapFarmhouseBathroomDoorClosedTilemap
+gMapFarmhouseBathroomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x690B80, 0x690BA0 - 0x690B80
+    .global gMapFarmhouseBathroomDoorOpenTilemap
+gMapFarmhouseBathroomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x690BA0, 0x690BC0 - 0x690BA0
+    .global gFarmhouseLargeBedTilemapLayer1
+gFarmhouseLargeBedTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690BC0, 0x690C20 - 0x690BC0
+    .global gFarmhouseClockTilemapLayer1
+gFarmhouseClockTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690C20, 0x690C44 - 0x690C20
+    .global gFarmhouseKitchenTilemapLayer0
+gFarmhouseKitchenTilemapLayer0:
+    .incbin "baserom_us.gba", 0x690C44, 0x690D70 - 0x690C44
+    .global gFarmhouseKitchenTilemapLayer1
+gFarmhouseKitchenTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690D70, 0x690E9C - 0x690D70
+    .global gFarmhouseMirrorTilemapLayer0
+gFarmhouseMirrorTilemapLayer0:
+    .incbin "baserom_us.gba", 0x690E9C, 0x690EB4 - 0x690E9C
+    .global gFarmhouseRecordPlayerAbsentTilemapLayer1
+gFarmhouseRecordPlayerAbsentTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690EB4, 0x690ECC - 0x690EB4
+    .global gFarmhouseRecordPlayerAbsentTilemapLayer2
+gFarmhouseRecordPlayerAbsentTilemapLayer2:
+    .incbin "baserom_us.gba", 0x690ECC, 0x690EE4 - 0x690ECC
+    .global gFarmhouseRecordPlayerEmptyTilemapLayer1
+gFarmhouseRecordPlayerEmptyTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690EE4, 0x690EFC - 0x690EE4
+    .global gFarmhouseRecordPlayerEmptyTilemapLayer2
+gFarmhouseRecordPlayerEmptyTilemapLayer2:
+    .incbin "baserom_us.gba", 0x690EFC, 0x690F14 - 0x690EFC
+    .global gFarmhouseRecordPlayerWithAlbumTilemapLayer1
+gFarmhouseRecordPlayerWithAlbumTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690F14, 0x690F2C - 0x690F14
+    .global gFarmhouseRecordPlayerWithAlbumTilemapLayer2
+gFarmhouseRecordPlayerWithAlbumTilemapLayer2:
+    .incbin "baserom_us.gba", 0x690F2C, 0x690F44 - 0x690F2C
+    .global gFarmhouseCookingRestoreTilemapLayer0
+gFarmhouseCookingRestoreTilemapLayer0:
+    .incbin "baserom_us.gba", 0x690F44, 0x690F74 - 0x690F44
+    .global gFarmhouseCookingRestoreTilemapLayer1
+gFarmhouseCookingRestoreTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690F74, 0x690FA4 - 0x690F74
+    .global gFarmhouseCookingMenuTilemapLayer0
+gFarmhouseCookingMenuTilemapLayer0:
+    .incbin "baserom_us.gba", 0x690FA4, 0x690FD4 - 0x690FA4
+    .global gFarmhouseCookingMenuTilemapLayer1
+gFarmhouseCookingMenuTilemapLayer1:
+    .incbin "baserom_us.gba", 0x690FD4, 0x691004 - 0x690FD4
+    .global gFarmhouseCarpetTilemapLayer0
+gFarmhouseCarpetTilemapLayer0:
+    .incbin "baserom_us.gba", 0x691004, 0x6910F4 - 0x691004
+    .global gFarmhouseRecipeRestoreTilemapLayer0
+gFarmhouseRecipeRestoreTilemapLayer0:
+    .incbin "baserom_us.gba", 0x6910F4, 0x69112C - 0x6910F4
+    .global gFarmhouseRecipeRestoreTilemapLayer1
+gFarmhouseRecipeRestoreTilemapLayer1:
+    .incbin "baserom_us.gba", 0x69112C, 0x691164 - 0x69112C
+    .global gFarmhouseRecipeMenuTilemapLayer0
+gFarmhouseRecipeMenuTilemapLayer0:
+    .incbin "baserom_us.gba", 0x691164, 0x69119C - 0x691164
+    .global gFarmhouseRecipeMenuTilemapLayer1
+gFarmhouseRecipeMenuTilemapLayer1:
+    .incbin "baserom_us.gba", 0x69119C, 0x6911D4 - 0x69119C
+    .global gFarmhouseStockingFrames
+gFarmhouseStockingFrames:
+    .incbin "baserom_us.gba", 0x6911D4, 0x691358 - 0x6911D4
+    .global gFarmhouseFireplaceTilemapLayer1
+gFarmhouseFireplaceTilemapLayer1:
+    .incbin "baserom_us.gba", 0x691358, 0x6913B8 - 0x691358
+    .global gFarmhouseClockRestoreTilemapLayer1
+gFarmhouseClockRestoreTilemapLayer1:
+    .incbin "baserom_us.gba", 0x6913B8, 0x6913E8 - 0x6913B8
+    .global gFarmhouseClockRestoreTilemapLayer2
+gFarmhouseClockRestoreTilemapLayer2:
+    .incbin "baserom_us.gba", 0x6913E8, 0x691418 - 0x6913E8
+    .global gFarmhouseClockMenuTilemapLayer1
+gFarmhouseClockMenuTilemapLayer1:
+    .incbin "baserom_us.gba", 0x691418, 0x691448 - 0x691418
+    .global gFarmhouseClockMenuTilemapLayer2
+gFarmhouseClockMenuTilemapLayer2:
+    .incbin "baserom_us.gba", 0x691448, 0x691478 - 0x691448
+    .global gFarmhouseVaseTilemapLayer1
+gFarmhouseVaseTilemapLayer1:
+    .incbin "baserom_us.gba", 0x691478, 0x691484 - 0x691478
+    .global gMapAjaWineryMannaRoomDoorClosedTilemap
+gMapAjaWineryMannaRoomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x691484, 0x6914A4 - 0x691484
+    .global gMapAjaWineryMannaRoomDoorOpenTilemap
+gMapAjaWineryMannaRoomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x6914A4, 0x6914C4 - 0x6914A4
+    .global gLakeMineEntranceWaterAnimationFrames
+gLakeMineEntranceWaterAnimationFrames:
+    .incbin "baserom_us.gba", 0x6914C4, 0x6924C8 - 0x6914C4
+    .global gRoseSquareContestReceptionTilesLz
+gRoseSquareContestReceptionTilesLz:
+    .incbin "baserom_us.gba", 0x6924C8, 0x69288C - 0x6924C8
+    .global gRoseSquareContestReceptionPalette0
+gRoseSquareContestReceptionPalette0:
+    .incbin "baserom_us.gba", 0x69288C, 0x6928AC - 0x69288C
+    .global gRoseSquareContestReceptionTilemapLayer0
+gRoseSquareContestReceptionTilemapLayer0:
+    .incbin "baserom_us.gba", 0x6928AC, 0x6928DC - 0x6928AC
+    .global gRoseSquareContestReceptionTilemapLayer1
+gRoseSquareContestReceptionTilemapLayer1:
+    .incbin "baserom_us.gba", 0x6928DC, 0x69290C - 0x6928DC
+    .global gRoseSquareCookingFestivalTilesLz
+gRoseSquareCookingFestivalTilesLz:
+    .incbin "baserom_us.gba", 0x69290C, 0x692D30 - 0x69290C
+    .global gRoseSquareCookingFestivalPalette0
+gRoseSquareCookingFestivalPalette0:
+    .incbin "baserom_us.gba", 0x692D30, 0x692D90 - 0x692D30
+    .global gRoseSquareCookingFestivalTilemapLayer0
+gRoseSquareCookingFestivalTilemapLayer0:
+    .incbin "baserom_us.gba", 0x692D90, 0x692E64 - 0x692D90
+    .global gRoseSquareCookingFestivalTilemapLayer1
+gRoseSquareCookingFestivalTilemapLayer1:
+    .incbin "baserom_us.gba", 0x692E64, 0x692F38 - 0x692E64
+    .global gRoseSquareCookingFestivalPalette1
+gRoseSquareCookingFestivalPalette1:
+    .incbin "baserom_us.gba", 0x692F38, 0x692F98 - 0x692F38
+    .global gRoseSquareRiceCakeFestivalTilesLz
+gRoseSquareRiceCakeFestivalTilesLz:
+    .incbin "baserom_us.gba", 0x692F98, 0x6932FC - 0x692F98
+    .global gRoseSquareRiceCakeFestivalPalette0
+gRoseSquareRiceCakeFestivalPalette0:
+    .incbin "baserom_us.gba", 0x6932FC, 0x69335C - 0x6932FC
+    .global gRoseSquareRiceCakeFestivalTilemapLayer0
+gRoseSquareRiceCakeFestivalTilemapLayer0:
+    .incbin "baserom_us.gba", 0x69335C, 0x693384 - 0x69335C
+    .global gRoseSquareRiceCakeFestivalTilemapLayer1
+gRoseSquareRiceCakeFestivalTilemapLayer1:
+    .incbin "baserom_us.gba", 0x693384, 0x6933AC - 0x693384
+    .global gRoseSquareRiceCakeFestivalPalette1
+gRoseSquareRiceCakeFestivalPalette1:
+    .incbin "baserom_us.gba", 0x6933AC, 0x69340C - 0x6933AC
+    .global gRoseSquareHarvestFestivalTilesLz
+gRoseSquareHarvestFestivalTilesLz:
+    .incbin "baserom_us.gba", 0x69340C, 0x6944E8 - 0x69340C
+    .global gRoseSquareHarvestFestivalPalette0
+gRoseSquareHarvestFestivalPalette0:
+    .incbin "baserom_us.gba", 0x6944E8, 0x694568 - 0x6944E8
+    .global gRoseSquareHarvestFestivalTilemapLayer0
+gRoseSquareHarvestFestivalTilemapLayer0:
+    .incbin "baserom_us.gba", 0x694568, 0x694688 - 0x694568
+    .global gRoseSquareHarvestFestivalTilemapLayer1
+gRoseSquareHarvestFestivalTilemapLayer1:
+    .incbin "baserom_us.gba", 0x694688, 0x6947A8 - 0x694688
+    .global gRoseSquareHarvestFestivalFireFrames
+gRoseSquareHarvestFestivalFireFrames:
+    .incbin "baserom_us.gba", 0x6947A8, 0x694AAC - 0x6947A8
+    .global gRoseSquareHarvestFestivalSoupFrames
+gRoseSquareHarvestFestivalSoupFrames:
+    .incbin "baserom_us.gba", 0x694AAC, 0x6953B0 - 0x694AAC
+    .global gRoseSquareChickenFestivalTilesLz
+gRoseSquareChickenFestivalTilesLz:
+    .incbin "baserom_us.gba", 0x6953B0, 0x695F4C - 0x6953B0
+    .global gRoseSquareChickenFestivalPalette0
+gRoseSquareChickenFestivalPalette0:
+    .incbin "baserom_us.gba", 0x695F4C, 0x695F6C - 0x695F4C
+    .global gRoseSquareChickenFestivalTilemapLayer0
+gRoseSquareChickenFestivalTilemapLayer0:
+    .incbin "baserom_us.gba", 0x695F6C, 0x6960A4 - 0x695F6C
+    .global gRoseSquareChickenFestivalTilemapLayer1
+gRoseSquareChickenFestivalTilemapLayer1:
+    .incbin "baserom_us.gba", 0x6960A4, 0x6961DC - 0x6960A4
+    .global gRoseSquareHorseRaceTilesLz
+gRoseSquareHorseRaceTilesLz:
+    .incbin "baserom_us.gba", 0x6961DC, 0x6978C8 - 0x6961DC
+    .global gRoseSquareHorseRacePalette0
+gRoseSquareHorseRacePalette0:
+    .incbin "baserom_us.gba", 0x6978C8, 0x697928 - 0x6978C8
+    .global gRoseSquareHorseRaceTilemapLayer0
+gRoseSquareHorseRaceTilemapLayer0:
+    .incbin "baserom_us.gba", 0x697928, 0x697E38 - 0x697928
+    .global gRoseSquareHorseRaceTilemapLayer1
+gRoseSquareHorseRaceTilemapLayer1:
+    .incbin "baserom_us.gba", 0x697E38, 0x698348 - 0x697E38
+    .global gRoseSquareNewYearsEveNoodlesTilesLz
+gRoseSquareNewYearsEveNoodlesTilesLz:
+    .incbin "baserom_us.gba", 0x698348, 0x698760 - 0x698348
+    .global gRoseSquareNewYearsEveNoodlesPalette0
+gRoseSquareNewYearsEveNoodlesPalette0:
+    .incbin "baserom_us.gba", 0x698760, 0x6987C0 - 0x698760
+    .global gRoseSquareNewYearsEveNoodlesTilemapLayer0
+gRoseSquareNewYearsEveNoodlesTilemapLayer0:
+    .incbin "baserom_us.gba", 0x6987C0, 0x698894 - 0x6987C0
+    .global gRoseSquareNewYearsEveNoodlesTilemapLayer1
+gRoseSquareNewYearsEveNoodlesTilemapLayer1:
+    .incbin "baserom_us.gba", 0x698894, 0x698968 - 0x698894
+    .global gRoseSquareNewYearsEveNoodlesPalette1
+gRoseSquareNewYearsEveNoodlesPalette1:
+    .incbin "baserom_us.gba", 0x698968, 0x69BBC4 - 0x698968
+    .global gBarnCheeseMakerTilemapLayer0
+gBarnCheeseMakerTilemapLayer0:
+    .incbin "baserom_us.gba", 0x69BBC4, 0x69BBE4 - 0x69BBC4
+    .global gBarnCheeseMakerTilemapLayer1
+gBarnCheeseMakerTilemapLayer1:
+    .incbin "baserom_us.gba", 0x69BBE4, 0x69BC04 - 0x69BBE4
+    .global gBarnFeedTroughTilemapLayer1
+gBarnFeedTroughTilemapLayer1:
+    .incbin "baserom_us.gba", 0x69BC04, 0x69BC0C - 0x69BC04
+    .global gBarnYarnMakerTilemapLayer0
+gBarnYarnMakerTilemapLayer0:
+    .incbin "baserom_us.gba", 0x69BC0C, 0x69BC2C - 0x69BC0C
+    .global gBarnYarnMakerTilemapLayer1
+gBarnYarnMakerTilemapLayer1:
+    .incbin "baserom_us.gba", 0x69BC2C, 0x69BC4C - 0x69BC2C
+    .global gMapSaibaraPrivateRoomDoorClosedTilemap
+gMapSaibaraPrivateRoomDoorClosedTilemap:
+    .incbin "baserom_us.gba", 0x69BC4C, 0x69BC6C - 0x69BC4C
+    .global gMapSaibaraPrivateRoomDoorOpenTilemap
+gMapSaibaraPrivateRoomDoorOpenTilemap:
+    .incbin "baserom_us.gba", 0x69BC6C, 0x69BC8C - 0x69BC6C
+    .global gSouthTownRiverAnimationFrames
+gSouthTownRiverAnimationFrames:
+    .incbin "baserom_us.gba", 0x69BC8C, 0x69C490 - 0x69BC8C
+    .global gTownCottageExteriorTilemapLayer0
+gTownCottageExteriorTilemapLayer0:
+    .incbin "baserom_us.gba", 0x69C490, 0x69C650 - 0x69C490
+    .global gTownCottageExteriorTilemapLayer1
+gTownCottageExteriorTilemapLayer1:
+    .incbin "baserom_us.gba", 0x69C650, 0x69C810 - 0x69C650
+    .global gSouthTownRiversidePlatformAnimationFrames
+gSouthTownRiversidePlatformAnimationFrames:
+    .incbin "baserom_us.gba", 0x69C810, 0x69E094 - 0x69C810
+    .global gSouthTownRiverWinterAnimationFrames
+gSouthTownRiverWinterAnimationFrames:
+    .incbin "baserom_us.gba", 0x69E094, 0x69E898 - 0x69E094
+    .global gTownCottageExteriorWinterTilemapLayer0
+gTownCottageExteriorWinterTilemapLayer0:
+    .incbin "baserom_us.gba", 0x69E898, 0x69EA58 - 0x69E898
+    .global gTownCottageExteriorWinterTilemapLayer1
+gTownCottageExteriorWinterTilemapLayer1:
+    .incbin "baserom_us.gba", 0x69EA58, 0x69EC18 - 0x69EA58
+    .global gSouthTownRiversidePlatformWinterAnimationFrames
+gSouthTownRiversidePlatformWinterAnimationFrames:
+    .incbin "baserom_us.gba", 0x69EC18, 0x6A0A20 - 0x69EC18
     .global gMapRoseSquareTilesLz
 gMapRoseSquareTilesLz:
     .incbin "baserom_us.gba", 0x6A0A20, 0x6A2BB8 - 0x6A0A20
