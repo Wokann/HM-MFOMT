@@ -26,13 +26,13 @@ void EventScript_0501_FarmEvent_Dog_BeachFrisbeePracticeChoice(void)
         if (var_1 != SEASON_WINTER && var_3 >= 6 && var_3 < 17 && var_4 == WEATHER_SUNNY && VarGet(VAR_DOG_GROWTH_STAGE) == ANIMAL_PET_GROWTH_STAGE_ADULT && VarGet(VAR_FIREWORKS_FESTIVAL_ACTIVE) != FESTIVAL_PHASE_INITIAL && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) != EVENT_LIFECYCLE_IN_PROGRESS)
         {
             var_6 = FALSE;
-            if (FindArticleInRucksack(ITEM_ARTICLE_DOG_DISK) != NEG(-RUCKSACK_SLOT_NOT_FOUND))
+            if (FindArticleInRucksack(ITEM_ARTICLE_FRISBEE) != NEG(-RUCKSACK_SLOT_NOT_FOUND))
             {
                 var_6 = TRUE;
             }
             else
             {
-                if (!IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_DOG_DISK)
+                if (!IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_FRISBEE)
                 {
                     var_6 = TRUE;
                 }

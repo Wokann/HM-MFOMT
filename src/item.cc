@@ -1,10 +1,528 @@
 #include "constants/articles.h"
 #include "constants/food.h"
+#include "constants/products.h"
+#include "constants/tools.h"
 #include "item.hh"
 
-extern char const gBadAllocBeforeItemNames[] = "bad_alloc";
+static inline bool IsValidFoodId(u8 id)
+{
+    return id < ITEM_FOOD_NONE;
+}
 
+static inline bool IsValidArticleId(u8 id)
+{
+    return id < ITEM_ARTICLE_NONE;
+}
+
+static inline bool IsValidProductId(u8 id)
+{
+    return id < NUM_PRODUCTS;
+}
+
+static inline bool IsValidToolId(u8 id)
+{
+    return id < ITEM_TOOL_NONE;
+}
+
+Tool::Tool(u32 a_id)
+{
+    id = a_id;
+}
+
+int Tool::GetId() const
+{
+    return id;
+}
+
+#include <algorithm>
+
+// The leading invalid-item labels and tool text are physically contiguous.
+// Select their regional source here so all item text stays under its region.
 #include FOMT_TEXT_INCLUDE(item_1.cc)
+
+char const * Tool::GetName() const
+{
+    if (IsValidToolId(id))
+        return gToolInfo[id].name;
+
+    return gBrokenToolName;
+}
+
+u16 Tool::GetIconId() const
+{
+    if (IsValidToolId(id))
+        return gToolInfo[id].icon_id;
+
+    // TODO: icon id constants
+    return 468; // Turnip
+}
+
+char const * Tool::GetDesc() const
+{
+    if (IsValidToolId(id)) {
+        char const * description = gToolInfo[id].desc;
+        return description != nullptr ? description : gNoExplanation;
+    }
+
+    return gNoExplanation;
+}
+
+ToolStack::ToolStack()
+    : Tool(ITEM_TOOL_NONE)
+{
+    amount = 0;
+}
+
+ToolStack::ToolStack(Tool kind, u32 a_amount)
+    : Tool(kind)
+{
+    if (a_amount != 0)
+    {
+        // ugh
+        amount = *(u8 *)&std::min(u32(MAX_AMOUNT), a_amount);
+    }
+    else
+    {
+        amount = 1;
+    }
+}
+
+Tool ToolStack::GetTool() const
+{
+    if (amount != 0)
+        return *this;
+
+    return Tool(ITEM_TOOL_NONE);
+}
+
+bool ToolStack::IsEmpty() const
+{
+    return amount == 0;
+}
+
+u32 ToolStack::GetAmount() const
+{
+    if (amount != 0)
+        return amount;
+
+    return 0;
+}
+
+void ToolStack::AddAmount(u32 a_amount)
+{
+    if (amount != 0)
+    {
+        amount = std::min(u32(MAX_AMOUNT), amount + a_amount);
+    }
+}
+
+void ToolStack::SubtractAmount(u32 a_amount)
+{
+    if (amount != 0)
+    {
+        if (amount <= a_amount)
+            amount = 0;
+        else
+            amount -= a_amount;
+    }
+}
+
+Food::Food(u32 a_id)
+{
+    id = a_id;
+    stamina_bonus = 0;
+    fatigue_bonus = 0;
+}
+
+int Food::GetId() const
+{
+    return id;
+}
+
+char const * Food::GetName() const
+{
+    if (IsValidFoodId(id))
+        return gFoodInfo[id].name;
+
+    return gBrokenFoodName;
+}
+
+u16 Food::GetIconId() const
+{
+    if (IsValidFoodId(id))
+        return gFoodInfo[id].icon_id;
+
+    // TODO: icon id constants
+    return 439; // Stones
+}
+
+int Food::GetStaminaGain() const
+{
+    if (IsValidFoodId(id))
+        return gFoodInfo[id].stamina + stamina_bonus;
+
+    return -100;
+}
+
+int Food::GetFatigueGain() const
+{
+    if (IsValidFoodId(id))
+        return gFoodInfo[id].fatigue + fatigue_bonus;
+
+    return +100;
+}
+
+int Food::GetStaminaBonus() const
+{
+    if (IsValidFoodId(id))
+        return stamina_bonus;
+
+    return -100;
+}
+
+int Food::GetFatigueBonus() const
+{
+    if (IsValidFoodId(id))
+        return fatigue_bonus;
+
+    return +100;
+}
+
+u32 Food::IsDrink() const
+{
+    if (IsValidFoodId(id))
+        return gFoodInfo[id].is_drink;
+
+    return false;
+}
+
+char const * Food::GetDesc() const
+{
+    if (IsValidFoodId(id)) {
+        char const * description = gFoodInfo[id].desc;
+        return description != nullptr ? description : gNoExplanation;
+    }
+
+    return gNoExplanation;
+}
+
+void Food::AddBonuses(i8 stamina_amount, i8 fatigue_amount)
+{
+    int total;
+
+    if (IsValidFoodId(id))
+    {
+        total = stamina_bonus + stamina_amount;
+
+        if (total < -128)
+            total = -128;
+        else if (total > 127)
+            total = 127;
+
+        stamina_bonus = total;
+
+        total = fatigue_bonus + fatigue_amount;
+
+        if (total < -128)
+            total = -128;
+        else if (total > 127)
+            total = 127;
+
+        fatigue_bonus = total;
+    }
+}
+
+FoodStack::FoodStack()
+    : Food(ITEM_FOOD_NONE)
+{
+    amount = 0;
+}
+
+FoodStack::FoodStack(Food food, u32 a_amount)
+    : Food(food)
+{
+    if (a_amount != 0)
+    {
+        // ugh
+        amount = *(u8 *)&std::min(u32(MAX_AMOUNT), a_amount);
+    }
+    else
+    {
+        amount = 1;
+    }
+}
+
+Food FoodStack::GetFood() const
+{
+    if (amount > 0)
+        return *this;
+
+    return Food(ITEM_FOOD_NONE);
+}
+
+bool FoodStack::IsEmpty() const
+{
+    return amount == 0;
+}
+
+u32 FoodStack::GetAmount() const
+{
+    if (amount > 0)
+        return amount;
+
+    return 0;
+}
+
+void FoodStack::AddAmount(u32 a_amount)
+{
+    if (amount != 0)
+    {
+        amount = std::min(u32(MAX_AMOUNT), amount + a_amount);
+    }
+}
+
+void FoodStack::SubtractAmount(u32 a_amount)
+{
+    if (amount != 0)
+    {
+        if (amount <= a_amount)
+            amount = 0;
+        else
+            amount -= a_amount;
+    }
+}
+
+Article::Article(u32 a_id)
+{
+    id = a_id;
+}
+
+int Article::GetId() const
+{
+    return id;
+}
+
+char const * Article::GetName() const
+{
+    if (IsValidArticleId(id))
+        return gArticleInfo[id].name;
+
+    return gBrokenArticleName;
+}
+
+u16 Article::GetIconId() const
+{
+    if (IsValidArticleId(id))
+        return gArticleInfo[id].icon_id;
+
+    return 468; // Turnip
+}
+
+bool Article::CanBeDiscarded() const
+{
+    switch (id)
+    {
+        default:
+            return true;
+
+        case ITEM_ARTICLE_HARVEST_GODDESS_JEWEL:
+        case ITEM_ARTICLE_KAPPA_JEWEL:
+        case ITEM_ARTICLE_JEWEL_OF_TRUTH:
+        case ITEM_ARTICLE_FRISBEE:
+        case ITEM_ARTICLE_RICKS_WATCH:
+        case ITEM_ARTICLE_KAIS_LUCKY_CHARM:
+        case ITEM_ARTICLE_CLIFFS_NECKLACE:
+        case ITEM_ARTICLE_GRAYS_BROOCH:
+        case ITEM_ARTICLE_DOCTORS_GOODIES:
+            return false;
+    }
+}
+
+char const * Article::GetDesc() const
+{
+    if (IsValidArticleId(id)) {
+        char const * description = gArticleInfo[id].desc;
+        return description != nullptr ? description : gNoExplanation;
+    }
+
+    return gNoExplanation;
+}
+
+ArticleStack::ArticleStack()
+    : Article(ITEM_ARTICLE_NONE)
+{
+    amount = 0;
+}
+
+ArticleStack::ArticleStack(Article article, u32 a_amount)
+    : Article(article)
+{
+    if (a_amount != 0)
+    {
+        // ugh
+        amount = *(u8 *)&std::min(u32(MAX_AMOUNT), a_amount);
+    }
+    else
+    {
+        amount = 1;
+    }
+}
+
+Article ArticleStack::GetArticle() const
+{
+    if (amount != 0)
+        return *this;
+
+    return Article(ITEM_ARTICLE_NONE);
+}
+
+bool ArticleStack::IsEmpty() const
+{
+    return amount == 0;
+}
+
+u32 ArticleStack::GetAmount() const
+{
+    if (amount != 0)
+        return amount;
+
+    return 0;
+}
+
+void ArticleStack::AddAmount(u32 a_amount)
+{
+    if (amount != 0)
+    {
+        amount = std::min(u32(MAX_AMOUNT), amount + a_amount);
+    }
+}
+
+void ArticleStack::SubtractAmount(u32 a_amount)
+{
+    if (amount != 0)
+    {
+        if (amount <= a_amount)
+            amount = 0;
+        else
+            amount -= a_amount;
+    }
+}
+
+Product::Product()
+{
+    id = PRODUCT_NONE;
+}
+
+Product::Product(u32 a_id)
+{
+    id = a_id;
+}
+
+Product::Product(Food food)
+{
+    id = PRODUCT_NONE;
+
+    u32 food_id = food.GetId();
+
+    for (int i = 0; i < PRODUCT_NONE; i++)
+    {
+        ProductInfo const * info = gProductInfo + i;
+
+        if (info->kind == ProductInfo::KIND_FOOD && info->item == food_id)
+        {
+            id = i;
+            break;
+        }
+    }
+}
+
+Product::Product(Article article)
+{
+    id = PRODUCT_NONE;
+
+    u32 article_id = article.GetId();
+
+    for (int i = 0; i < PRODUCT_NONE; ++i)
+    {
+        ProductInfo const * info = gProductInfo + i;
+
+        if (info->kind == ProductInfo::KIND_ARTICLE && info->item == article_id)
+        {
+            id = i;
+            break;
+        }
+    }
+}
+
+int Product::GetId() const
+{
+    return id;
+}
+
+u32 Product::GetPrice() const
+{
+    if (IsValidProductId(id))
+        return gProductInfo[id].price;
+
+    return 0;
+}
+
+char const * Product::GetName() const
+{
+    if (IsValidProductId(id))
+    {
+        ProductInfo const * info = gProductInfo + id;
+
+        if (info->kind == ProductInfo::KIND_FOOD)
+        {
+            return Food(info->item).GetName();
+        }
+        else
+        {
+            return Article(info->item).GetName();
+        }
+    }
+
+    return gBrokenShipmentName;
+}
+
+u16 Product::GetIconId() const
+{
+    if (IsValidProductId(id))
+    {
+        ProductInfo const * info = gProductInfo + id;
+
+        if (info->kind == ProductInfo::KIND_FOOD)
+        {
+            return Food(info->item).GetIconId();
+        }
+        else
+        {
+            return Article(info->item).GetIconId();
+        }
+    }
+
+    return 0;
+}
+
+Tool ItemVariant::AsTool() const
+{
+    return (kind == KIND_TOOL) ? Tool(id) : Tool(ITEM_TOOL_NONE);
+}
+
+Food ItemVariant::AsFood() const
+{
+    return (kind == KIND_FOOD) ? Food(id) : Food(ITEM_FOOD_NONE);
+}
+
+Article ItemVariant::AsArticle() const
+{
+    return (kind == KIND_ARTICLE) ? Article(id) : Article(ITEM_ARTICLE_NONE);
+}
+
+// Item Info tables
+
+// The first selected text run above is immediately before this catalog.
 
 ToolInfo const gToolInfo[] = {
     /* 0x00 */ { gText_Item_Tool_IronSickle_Name          , 413 , gText_Item_Tool_IronSickle_Description },

@@ -71,7 +71,7 @@ void EventScript_1063_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_WILD_GRAPE_JUICE:
                         case ITEM_FOOD_STRAWBERRY_MILK:
                         case ITEM_FOOD_TOMATO_JUICE:
-                        case ITEM_FOOD_APPLE_SOUFFLE:
+                        case ITEM_FOOD_BAKED_APPLE:
                         case ITEM_FOOD_RELAXATION_TEA:
                         case ITEM_FOOD_ELLI_LEAVES:
                         case ITEM_FOOD_LARGE_FISH:
@@ -270,8 +270,8 @@ void EventScript_1063_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                         case ITEM_ARTICLE_PERIDOT:
                         case ITEM_ARTICLE_FLUORITE:
                         case ITEM_ARTICLE_AGATE:
-                        case ITEM_ARTICLE_RECIPE_FRENCH_FRIES:
-                        case ITEM_ARTICLE_RECIPE_KETCHUP:
+                        case ITEM_ARTICLE_LITHOGRAPH:
+                        case ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE:
                         case ITEM_ARTICLE_BALL:
                         case ITEM_ARTICLE_ANIMAL_FODDER:
                         case ITEM_ARTICLE_CHICKEN_FEED:
@@ -318,11 +318,11 @@ void EventScript_1063_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                         case ITEM_ARTICLE_NEW_RECORD_5:
                         case ITEM_ARTICLE_NEXT_NUMBER:
                         case ITEM_ARTICLE_ALL_ABOUT_LETTERS:
-                        case ITEM_ARTICLE_PICTURE:
+                        case ITEM_ARTICLE_PHOTO:
                         case ITEM_ARTICLE_ALL_ABOUT_BOOKS:
-                        case ITEM_ARTICLE_HARVEST_SPRITE_INVITATION:
+                        case ITEM_ARTICLE_INVITATION:
                         case ITEM_ARTICLE_RPS_MASTER_QUALIFICATION:
-                        case ITEM_ARTICLE_DOG_DISK:
+                        case ITEM_ARTICLE_FRISBEE:
                         case ITEM_ARTICLE_RICKS_WATCH:
                         case ITEM_ARTICLE_KAIS_LUCKY_CHARM:
                         case ITEM_ARTICLE_CLIFFS_NECKLACE:

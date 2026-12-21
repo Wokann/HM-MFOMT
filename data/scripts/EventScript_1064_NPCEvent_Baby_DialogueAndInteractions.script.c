@@ -79,7 +79,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                         case ITEM_FOOD_PUMPKIN_PUDDING:
                         case ITEM_FOOD_SWEET_POTATOES:
                         case ITEM_FOOD_OMELET:
-                        case ITEM_FOOD_APPLE_SOUFFLE:
+                        case ITEM_FOOD_BAKED_APPLE:
                         case ITEM_FOOD_CHOCOLATE_CAKE:
                         case ITEM_FOOD_CANDIED_POTATO:
                             var_0 = NPC_INTERACTION_LIKED_GIFT;
@@ -274,8 +274,8 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                         case ITEM_ARTICLE_FLUORITE:
                         case ITEM_ARTICLE_AGATE:
                         case ITEM_ARTICLE_AMETHYST:
-                        case ITEM_ARTICLE_RECIPE_FRENCH_FRIES:
-                        case ITEM_ARTICLE_RECIPE_KETCHUP:
+                        case ITEM_ARTICLE_LITHOGRAPH:
+                        case ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE:
                         case ITEM_ARTICLE_PIRATE_TREASURE:
                         case ITEM_ARTICLE_FOSSIL_OF_FISH:
                         case ITEM_ARTICLE_EMPTY_CAN:
@@ -316,11 +316,11 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                         case ITEM_ARTICLE_NEW_RECORD_5:
                         case ITEM_ARTICLE_NEXT_NUMBER:
                         case ITEM_ARTICLE_ALL_ABOUT_LETTERS:
-                        case ITEM_ARTICLE_PICTURE:
+                        case ITEM_ARTICLE_PHOTO:
                         case ITEM_ARTICLE_ALL_ABOUT_BOOKS:
-                        case ITEM_ARTICLE_HARVEST_SPRITE_INVITATION:
+                        case ITEM_ARTICLE_INVITATION:
                         case ITEM_ARTICLE_RPS_MASTER_QUALIFICATION:
-                        case ITEM_ARTICLE_DOG_DISK:
+                        case ITEM_ARTICLE_FRISBEE:
                         case ITEM_ARTICLE_RICKS_WATCH:
                         case ITEM_ARTICLE_KAIS_LUCKY_CHARM:
                         case ITEM_ARTICLE_CLIFFS_NECKLACE:
@@ -420,7 +420,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                             case ITEM_FOOD_PUMPKIN_PUDDING:
                             case ITEM_FOOD_SWEET_POTATOES:
                             case ITEM_FOOD_APPLE_JAM:
-                            case ITEM_FOOD_APPLE_SOUFFLE:
+                            case ITEM_FOOD_BAKED_APPLE:
                             case ITEM_FOOD_JAM_BUN:
                             case ITEM_FOOD_GRAPE_JAM:
                             case ITEM_FOOD_CANDIED_POTATO:
@@ -575,7 +575,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                             case ITEM_ARTICLE_YARN_X:
                             case ITEM_ARTICLE_STONES:
                             case ITEM_ARTICLE_BRANCHES:
-                            case ITEM_ARTICLE_RECIPE_KETCHUP:
+                            case ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE:
                             case ITEM_ARTICLE_BALL:
                             case ITEM_ARTICLE_EMPTY_CAN:
                                 var_0 = NPC_INTERACTION_LIKED_GIFT;
@@ -608,7 +608,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                             case ITEM_ARTICLE_AGATE:
                             case ITEM_ARTICLE_AMETHYST:
                             case ITEM_ARTICLE_WEEDS:
-                            case ITEM_ARTICLE_RECIPE_FRENCH_FRIES:
+                            case ITEM_ARTICLE_LITHOGRAPH:
                             case ITEM_ARTICLE_FISH_BONES:
                                 var_0 = NPC_INTERACTION_DISLIKED_GIFT;
                                 break;
@@ -645,11 +645,11 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                             case ITEM_ARTICLE_ALL_ABOUT_BGM:
                             case ITEM_ARTICLE_NEXT_NUMBER:
                             case ITEM_ARTICLE_ALL_ABOUT_LETTERS:
-                            case ITEM_ARTICLE_PICTURE:
+                            case ITEM_ARTICLE_PHOTO:
                             case ITEM_ARTICLE_ALL_ABOUT_BOOKS:
-                            case ITEM_ARTICLE_HARVEST_SPRITE_INVITATION:
+                            case ITEM_ARTICLE_INVITATION:
                             case ITEM_ARTICLE_RPS_MASTER_QUALIFICATION:
-                            case ITEM_ARTICLE_DOG_DISK:
+                            case ITEM_ARTICLE_FRISBEE:
                                 var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
                                 break;
                             case ITEM_ARTICLE_BRACELET:

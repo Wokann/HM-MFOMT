@@ -170,7 +170,7 @@ void EventScript_1087_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                     case ITEM_FOOD_BUTTER:
                     case ITEM_FOOD_CHEESE_CAKE:
                     case ITEM_FOOD_APPLE_JAM:
-                    case ITEM_FOOD_APPLE_SOUFFLE:
+                    case ITEM_FOOD_BAKED_APPLE:
                     case ITEM_FOOD_MUSHROOM_RICE:
                     case ITEM_FOOD_BAMBOO_RICE:
                     case ITEM_FOOD_TRUFFLE_RICE:
@@ -288,8 +288,8 @@ void EventScript_1087_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                     case ITEM_ARTICLE_FLUORITE:
                     case ITEM_ARTICLE_AGATE:
                     case ITEM_ARTICLE_AMETHYST:
-                    case ITEM_ARTICLE_RECIPE_FRENCH_FRIES:
-                    case ITEM_ARTICLE_RECIPE_KETCHUP:
+                    case ITEM_ARTICLE_LITHOGRAPH:
+                    case ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE:
                     case ITEM_ARTICLE_LUMBER:
                         var_0 = NPC_INTERACTION_DISLIKED_GIFT;
                         break;
@@ -336,11 +336,11 @@ void EventScript_1087_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                     case ITEM_ARTICLE_NEW_RECORD_5:
                     case ITEM_ARTICLE_NEXT_NUMBER:
                     case ITEM_ARTICLE_ALL_ABOUT_LETTERS:
-                    case ITEM_ARTICLE_PICTURE:
+                    case ITEM_ARTICLE_PHOTO:
                     case ITEM_ARTICLE_ALL_ABOUT_BOOKS:
-                    case ITEM_ARTICLE_HARVEST_SPRITE_INVITATION:
+                    case ITEM_ARTICLE_INVITATION:
                     case ITEM_ARTICLE_RPS_MASTER_QUALIFICATION:
-                    case ITEM_ARTICLE_DOG_DISK:
+                    case ITEM_ARTICLE_FRISBEE:
                     case ITEM_ARTICLE_RICKS_WATCH:
                     case ITEM_ARTICLE_KAIS_LUCKY_CHARM:
                     case ITEM_ARTICLE_CLIFFS_NECKLACE:

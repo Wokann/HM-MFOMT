@@ -1622,7 +1622,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_FOOD_CHEESE_FONDUE:
                     case ITEM_FOOD_APPLE_PIE:
                     case ITEM_FOOD_APPLE_JAM:
-                    case ITEM_FOOD_APPLE_SOUFFLE:
+                    case ITEM_FOOD_BAKED_APPLE:
                     case ITEM_FOOD_MUSHROOM_RICE:
                     case ITEM_FOOD_BAMBOO_RICE:
                     case ITEM_FOOD_TRUFFLE_RICE:
@@ -1728,8 +1728,8 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_ARTICLE_WEEDS:
                     case ITEM_ARTICLE_STONES:
                     case ITEM_ARTICLE_BRANCHES:
-                    case ITEM_ARTICLE_RECIPE_FRENCH_FRIES:
-                    case ITEM_ARTICLE_RECIPE_KETCHUP:
+                    case ITEM_ARTICLE_LITHOGRAPH:
+                    case ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE:
                     case ITEM_ARTICLE_BALL:
                     case ITEM_ARTICLE_LUMBER:
                     case ITEM_ARTICLE_ANIMAL_FODDER:
@@ -1769,9 +1769,9 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_ARTICLE_ALL_ABOUT_BGM:
                     case ITEM_ARTICLE_NEXT_NUMBER:
                     case ITEM_ARTICLE_ALL_ABOUT_LETTERS:
-                    case ITEM_ARTICLE_PICTURE:
+                    case ITEM_ARTICLE_PHOTO:
                     case ITEM_ARTICLE_ALL_ABOUT_BOOKS:
-                    case ITEM_ARTICLE_HARVEST_SPRITE_INVITATION:
+                    case ITEM_ARTICLE_INVITATION:
                     case ITEM_ARTICLE_RPS_MASTER_QUALIFICATION:
                     case ITEM_ARTICLE_RICKS_WATCH:
                     case ITEM_ARTICLE_KAIS_LUCKY_CHARM:

@@ -584,7 +584,7 @@ void EventScript_1112_TV_HarvestGoddessNumberGuessing(void)
                         if (var_3 >= 90)
                         {
                             PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
-                            SetPlayerHeldArticle(ITEM_ARTICLE_RECIPE_FRENCH_FRIES);
+                            SetPlayerHeldArticle(ITEM_ARTICLE_LITHOGRAPH);
                             WaitFrames(240);
                         }
                         else
@@ -592,7 +592,7 @@ void EventScript_1112_TV_HarvestGoddessNumberGuessing(void)
                             if (var_3 >= 80)
                             {
                                 PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
-                                SetPlayerHeldArticle(ITEM_ARTICLE_RECIPE_KETCHUP);
+                                SetPlayerHeldArticle(ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE);
                                 WaitFrames(240);
                             }
                             else

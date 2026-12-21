@@ -71,6 +71,7 @@ SECTIONS
         src/farm_house.o(.text);
         src/coop.o(.text);
         src/barn.o(.text);
+        src/item.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

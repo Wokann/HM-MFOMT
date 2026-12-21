@@ -559,7 +559,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_AppleJam);
                         var_1 = 90;
                         break;
-                    case ITEM_FOOD_APPLE_SOUFFLE:
+                    case ITEM_FOOD_BAKED_APPLE:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_AppleSouffle);
                         var_1 = 80;
                         break;
@@ -1008,12 +1008,12 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_Branches);
                         var_1 = 0;
                         break;
-                    case ITEM_ARTICLE_RECIPE_FRENCH_FRIES:
+                    case ITEM_ARTICLE_LITHOGRAPH:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_RecipeFrenchFries);
                         SetTextVariableToString(TEXT_VARIABLE_3, gText_ShopEvent_Won_ItemDescriptor_RecipeFrenchFries);
                         var_1 = 70000;
                         break;
-                    case ITEM_ARTICLE_RECIPE_KETCHUP:
+                    case ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_RecipeKetchup);
                         var_1 = 60000;
                         break;
@@ -1155,7 +1155,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_Perfume);
                         var_1 = 6000;
                         break;
-                    case ITEM_ARTICLE_PICTURE:
+                    case ITEM_ARTICLE_PHOTO:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_Picture);
                         var_4 = TRUE;
                         break;
@@ -1163,7 +1163,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_AllAboutBooks);
                         var_1 = 50000000;
                         break;
-                    case ITEM_ARTICLE_HARVEST_SPRITE_INVITATION:
+                    case ITEM_ARTICLE_INVITATION:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_HarvestSpriteInvitation);
                         var_1 = 7000;
                         break;
@@ -1204,7 +1204,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_3, gText_ShopEvent_Won_ItemDescriptor_RPSMasterQualification);
                         var_1 = 1000000;
                         break;
-                    case ITEM_ARTICLE_DOG_DISK:
+                    case ITEM_ARTICLE_FRISBEE:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_DogDisk);
                         var_4 = TRUE;
                         break;
@@ -1455,7 +1455,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
-            if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_RECIPE_FRENCH_FRIES || GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_TV_CHANGER || GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_GIFT_FROM_HARVEST_GODDESS || GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_RPS_MASTER_QUALIFICATION)
+            if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_LITHOGRAPH || GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_TV_CHANGER || GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_GIFT_FROM_HARVEST_GODDESS || GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE && GetPlayerHeldArticleId() == ITEM_ARTICLE_RPS_MASTER_QUALIFICATION)
             {
                 ShowTalkMessage(gText_ShopEvent_Won_OfferPriceWithItemDescriptor);
             }

@@ -53,7 +53,7 @@ void EventScript_0790_NPCEvent_Cliff_CollapsesInSnow(void)
     CloseTalkWindow();
     WaitFrames(30);
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-    SetPlayerHeldArticle(ITEM_ARTICLE_PICTURE);
+    SetPlayerHeldArticle(ITEM_ARTICLE_PHOTO);
     ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

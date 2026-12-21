@@ -102,7 +102,7 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_OMELET:
                         case ITEM_FOOD_BUTTER:
                         case ITEM_FOOD_APPLE_JAM:
-                        case ITEM_FOOD_APPLE_SOUFFLE:
+                        case ITEM_FOOD_BAKED_APPLE:
                         case ITEM_FOOD_JAM_BUN:
                         case ITEM_FOOD_CURRY_BREAD:
                         case ITEM_FOOD_CURRY_NOODLES:
@@ -243,7 +243,7 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         case ITEM_ARTICLE_YARN_G:
                         case ITEM_ARTICLE_YARN_P:
                         case ITEM_ARTICLE_YARN_X:
-                        case ITEM_ARTICLE_RECIPE_FRENCH_FRIES:
+                        case ITEM_ARTICLE_LITHOGRAPH:
                         case ITEM_ARTICLE_BALL:
                             var_0 = NPC_INTERACTION_FAVORITE_GIFT;
                             break;
@@ -292,7 +292,7 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                             break;
                         case ITEM_ARTICLE_WEEDS:
                         case ITEM_ARTICLE_STONES:
-                        case ITEM_ARTICLE_RECIPE_KETCHUP:
+                        case ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE:
                         case ITEM_ARTICLE_PIRATE_TREASURE:
                         case ITEM_ARTICLE_FOSSIL_OF_FISH:
                         case ITEM_ARTICLE_EMPTY_CAN:
@@ -333,11 +333,11 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         case ITEM_ARTICLE_NEW_RECORD_5:
                         case ITEM_ARTICLE_NEXT_NUMBER:
                         case ITEM_ARTICLE_ALL_ABOUT_LETTERS:
-                        case ITEM_ARTICLE_PICTURE:
+                        case ITEM_ARTICLE_PHOTO:
                         case ITEM_ARTICLE_ALL_ABOUT_BOOKS:
-                        case ITEM_ARTICLE_HARVEST_SPRITE_INVITATION:
+                        case ITEM_ARTICLE_INVITATION:
                         case ITEM_ARTICLE_RPS_MASTER_QUALIFICATION:
-                        case ITEM_ARTICLE_DOG_DISK:
+                        case ITEM_ARTICLE_FRISBEE:
                         case ITEM_ARTICLE_RICKS_WATCH:
                         case ITEM_ARTICLE_KAIS_LUCKY_CHARM:
                         case ITEM_ARTICLE_CLIFFS_NECKLACE:

@@ -236,7 +236,7 @@ void EventScript_1111_TV_HarvestGoddessRockPaperScissors(void)
                                         if (var_3 >= 50)
                                         {
                                             PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
-                                            SetPlayerHeldArticle(ITEM_ARTICLE_HARVEST_SPRITE_INVITATION);
+                                            SetPlayerHeldArticle(ITEM_ARTICLE_INVITATION);
                                             WaitFrames(240);
                                         }
                                         else

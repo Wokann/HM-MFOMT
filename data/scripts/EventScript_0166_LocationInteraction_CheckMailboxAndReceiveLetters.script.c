@@ -79,7 +79,7 @@ void EventScript_0166_LocationInteraction_CheckMailboxAndReceiveLetters(void)
                 ShowReferencePage(REFERENCE_PAGE_HARVEST_SPRITE_TEA_PARTY_INVITATION);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 MarkLetterRead(LETTER_HARVEST_SPRITE_TEA_PARTY_INVITATION);
-                SetPlayerHeldArticle(ITEM_ARTICLE_HARVEST_SPRITE_INVITATION);
+                SetPlayerHeldArticle(ITEM_ARTICLE_INVITATION);
             }
         }
         if (IsPlayerHoldingNothing() == TRUE)

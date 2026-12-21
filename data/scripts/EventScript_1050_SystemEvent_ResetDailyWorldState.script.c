@@ -629,7 +629,7 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
     {
         VarSet(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
-    if (!PlayerOwnsArticle(ITEM_ARTICLE_HARVEST_SPRITE_INVITATION) && VarGet(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SPRING && (var_2 == DAY_30 || RandomIntInclusive(0, 99) < 30) && GetNpcFriendship(ENTITY_STAID) >= 75 && GetNpcFriendship(ENTITY_NAPPY) >= 75 && GetNpcFriendship(ENTITY_BOLD) >= 75 && GetNpcFriendship(ENTITY_CHEF) >= 75 && GetNpcFriendship(ENTITY_AQUA) >= 75 && GetNpcFriendship(ENTITY_HOGGY) >= 75 && GetNpcFriendship(ENTITY_TIMID) >= 75)
+    if (!PlayerOwnsArticle(ITEM_ARTICLE_INVITATION) && VarGet(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SPRING && (var_2 == DAY_30 || RandomIntInclusive(0, 99) < 30) && GetNpcFriendship(ENTITY_STAID) >= 75 && GetNpcFriendship(ENTITY_NAPPY) >= 75 && GetNpcFriendship(ENTITY_BOLD) >= 75 && GetNpcFriendship(ENTITY_CHEF) >= 75 && GetNpcFriendship(ENTITY_AQUA) >= 75 && GetNpcFriendship(ENTITY_HOGGY) >= 75 && GetNpcFriendship(ENTITY_TIMID) >= 75)
     {
         DeliverLetter(LETTER_HARVEST_SPRITE_TEA_PARTY_INVITATION);
     }

@@ -6,7 +6,7 @@ extern char const gWonShopBadAlloc[] = "bad_alloc";
 
 WonShopCatalogEntry const gWonShopCatalog[] = {
     { ITEM_ARTICLE_BALL           , 100   },
-    { ITEM_ARTICLE_DOG_DISK       , 5000  },
+    { ITEM_ARTICLE_FRISBEE        , 5000  },
     { ITEM_ARTICLE_JEWEL_OF_TRUTH , 50000 },
     { ITEM_TOOL_SEEDS_CABBAGE     , 500   },
     { ITEM_TOOL_SEEDS_PINEAPPLE   , 1000  },
