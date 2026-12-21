@@ -297,7 +297,75 @@ _start:
     .word gHarvestSpriteEffectAnimations
     .incbin "baserom_jp.gba", 0x34CE8, 0x34E84 - 0x34CE8
     .word gHarvestSpriteEffectAnimations
-    .incbin "baserom_jp.gba", 0x34E88, 0x37104 - 0x34E88
+    .incbin "baserom_jp.gba", 0x34E88, 0x34F24 - 0x34E88
+    .word gChildScheduleData
+    .incbin "baserom_jp.gba", 0x34F28, 0x35D74 - 0x34F28
+    .word gLilliaScheduleData
+    .incbin "baserom_jp.gba", 0x35D78, 0x35DDC - 0x35D78
+    .word gRickScheduleData
+    .incbin "baserom_jp.gba", 0x35DE0, 0x35EC4 - 0x35DE0
+    .word gPopuriScheduleData
+    .incbin "baserom_jp.gba", 0x35EC8, 0x35F2C - 0x35EC8
+    .word gBarleyScheduleData
+    .incbin "baserom_jp.gba", 0x35F30, 0x35F98 - 0x35F30
+    .word gMayScheduleData
+    .incbin "baserom_jp.gba", 0x35F9C, 0x36000 - 0x35F9C
+    .word gSaibaraScheduleData
+    .incbin "baserom_jp.gba", 0x36004, 0x36068 - 0x36004
+    .word gGrayScheduleData
+    .incbin "baserom_jp.gba", 0x3606C, 0x36150 - 0x3606C
+    .word gDukeScheduleData
+    .incbin "baserom_jp.gba", 0x36154, 0x361B8 - 0x36154
+    .word gMannaScheduleData
+    .incbin "baserom_jp.gba", 0x361BC, 0x36220 - 0x361BC
+    .word gBasilScheduleData
+    .incbin "baserom_jp.gba", 0x36224, 0x3628C - 0x36224
+    .word gAnnaScheduleData
+    .incbin "baserom_jp.gba", 0x36290, 0x362F4 - 0x36290
+    .word gMaryScheduleData
+    .incbin "baserom_jp.gba", 0x362F8, 0x3635C - 0x362F8
+    .word gThomasScheduleData
+    .incbin "baserom_jp.gba", 0x36360, 0x363C4 - 0x36360
+    .word gHarrisScheduleData
+    .incbin "baserom_jp.gba", 0x363C8, 0x36428 - 0x363C8
+    .word gEllenScheduleData
+    .incbin "baserom_jp.gba", 0x3642C, 0x36494 - 0x3642C
+    .word gStuScheduleData
+    .incbin "baserom_jp.gba", 0x36498, 0x364FC - 0x36498
+    .word gJeffScheduleData
+    .incbin "baserom_jp.gba", 0x36500, 0x36564 - 0x36500
+    .word gSashaScheduleData
+    .incbin "baserom_jp.gba", 0x36568, 0x365CC - 0x36568
+    .word gKarenScheduleData
+    .incbin "baserom_jp.gba", 0x365D0, 0x36634 - 0x365D0
+    .word gDoctorScheduleData
+    .incbin "baserom_jp.gba", 0x36638, 0x36714 - 0x36638
+    .word gElliScheduleData
+    .incbin "baserom_jp.gba", 0x36718, 0x36774 - 0x36718
+    .word gCarterScheduleData
+    .incbin "baserom_jp.gba", 0x36778, 0x367DC - 0x36778
+    .word gCliffScheduleData
+    .incbin "baserom_jp.gba", 0x367E0, 0x368E0 - 0x367E0
+    .word gDougScheduleData
+    .incbin "baserom_jp.gba", 0x368E4, 0x36944 - 0x368E4
+    .word gLouScheduleData
+    .incbin "baserom_jp.gba", 0x36948, 0x369AC - 0x36948
+    .word gAnnScheduleData
+    .incbin "baserom_jp.gba", 0x369B0, 0x36A14 - 0x369B0
+    .word gKaiScheduleData
+    .incbin "baserom_jp.gba", 0x36A18, 0x36AFC - 0x36A18
+    .word gGotzScheduleData
+    .incbin "baserom_jp.gba", 0x36B00, 0x36BD0 - 0x36B00
+    .word gZackScheduleData
+    .incbin "baserom_jp.gba", 0x36BD4, 0x36CCC - 0x36BD4
+    .word gWonScheduleData
+    .incbin "baserom_jp.gba", 0x36CD0, 0x36DA0 - 0x36CD0
+    .word gGourmetScheduleData
+    .incbin "baserom_jp.gba", 0x36DA4, 0x36F30 - 0x36DA4
+    .word gVanScheduleData
+    .incbin "baserom_jp.gba", 0x36F34, 0x36FA0 - 0x36F34
+    .word gChildScheduleData
+    .incbin "baserom_jp.gba", 0x36FA4, 0x37104 - 0x36FA4
     .word gChildIdleAnimationChoices
     .incbin "baserom_jp.gba", 0x37108, 0x37674 - 0x37108
     .word gSouthTownRoamingNpc1BehaviorTimings
@@ -364,7 +432,174 @@ _start:
     .word gMapClockStatusGlyphTiles
     .incbin "baserom_jp.gba", 0x3D364, 0x3D3EC - 0x3D364
     .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D3F0, 0x50F40 - 0x3D3F0
+    .incbin "baserom_jp.gba", 0x3D3F0, 0x3D6D4 - 0x3D3F0
+    .word gNpcFestivalScheduleDates
+    .incbin "baserom_jp.gba", 0x3D6D8, 0x3DA04 - 0x3D6D8
+    .word gLilliaScheduleData
+    .word gRickScheduleData
+    .word gPopuriScheduleData
+    .word gBarleyScheduleData
+    .word gMayScheduleData
+    .word gSaibaraScheduleData
+    .word gGrayScheduleData
+    .word gDukeScheduleData
+    .word gMannaScheduleData
+    .word gBasilScheduleData
+    .word gAnnaScheduleData
+    .word gMaryScheduleData
+    .word gThomasScheduleData
+    .word gHarrisScheduleData
+    .word gEllenScheduleData
+    .word gStuScheduleData
+    .word gJeffScheduleData
+    .word gSashaScheduleData
+    .word gKarenScheduleData
+    .word gDoctorScheduleData
+    .word gElliScheduleData
+    .word gCarterScheduleData
+    .word gCliffScheduleData
+    .word gDougScheduleData
+    .word gAnnScheduleData
+    .word gKaiScheduleData
+    .word gGotzScheduleData
+    .word gZackScheduleData
+    .word gWonScheduleData
+    .word gGourmetScheduleData
+    .word gVanScheduleData
+    .word gLouScheduleData
+    .word gChildScheduleData
+    .global SelectRickSchedule
+    .thumb_func
+SelectRickSchedule:
+    .incbin "baserom_jp.gba", 0x3DA88, 0x3DBEC - 0x3DA88
+    .global SelectPopuriSchedule
+    .thumb_func
+SelectPopuriSchedule:
+    .incbin "baserom_jp.gba", 0x3DBEC, 0x3DCB8 - 0x3DBEC
+    .global SelectLilliaSchedule
+    .thumb_func
+SelectLilliaSchedule:
+    .incbin "baserom_jp.gba", 0x3DCB8, 0x3DD08 - 0x3DCB8
+    .global SelectChildSchedule
+    .thumb_func
+SelectChildSchedule:
+    .incbin "baserom_jp.gba", 0x3DD08, 0x3DD60 - 0x3DD08
+    .global SelectCliffSchedule
+    .thumb_func
+SelectCliffSchedule:
+    .incbin "baserom_jp.gba", 0x3DD60, 0x3DF94 - 0x3DD60
+    .global SelectZackSchedule
+    .thumb_func
+SelectZackSchedule:
+    .incbin "baserom_jp.gba", 0x3DF94, 0x3DFC0 - 0x3DF94
+    .global SelectDoctorSchedule
+    .thumb_func
+SelectDoctorSchedule:
+    .incbin "baserom_jp.gba", 0x3DFC0, 0x3E13C - 0x3DFC0
+    .global SelectGourmetSchedule
+    .thumb_func
+SelectGourmetSchedule:
+    .incbin "baserom_jp.gba", 0x3E13C, 0x3E18C - 0x3E13C
+    .global SelectEllenSchedule
+    .thumb_func
+SelectEllenSchedule:
+    .incbin "baserom_jp.gba", 0x3E18C, 0x3E1D0 - 0x3E18C
+    .global SelectJeffSchedule
+    .thumb_func
+SelectJeffSchedule:
+    .incbin "baserom_jp.gba", 0x3E1D0, 0x3E224 - 0x3E1D0
+    .global SelectKarenSchedule
+    .thumb_func
+SelectKarenSchedule:
+    .incbin "baserom_jp.gba", 0x3E224, 0x3E2D0 - 0x3E224
+    .global SelectSashaSchedule
+    .thumb_func
+SelectSashaSchedule:
+    .incbin "baserom_jp.gba", 0x3E2D0, 0x3E328 - 0x3E2D0
+    .global SelectDougSchedule
+    .thumb_func
+SelectDougSchedule:
+    .incbin "baserom_jp.gba", 0x3E328, 0x3E390 - 0x3E328
+    .global SelectAnnSchedule
+    .thumb_func
+SelectAnnSchedule:
+    .incbin "baserom_jp.gba", 0x3E390, 0x3E3F4 - 0x3E390
+    .global IsLouSundayScheduleActive
+    .thumb_func
+IsLouSundayScheduleActive:
+    .incbin "baserom_jp.gba", 0x3E3F4, 0x3E430 - 0x3E3F4
+    .global SelectBasilSchedule
+    .thumb_func
+SelectBasilSchedule:
+    .incbin "baserom_jp.gba", 0x3E430, 0x3E488 - 0x3E430
+    .global SelectMarySchedule
+    .thumb_func
+SelectMarySchedule:
+    .incbin "baserom_jp.gba", 0x3E488, 0x3E52C - 0x3E488
+    .global SelectAnnaSchedule
+    .thumb_func
+SelectAnnaSchedule:
+    .incbin "baserom_jp.gba", 0x3E52C, 0x3E590 - 0x3E52C
+    .global SelectWonSchedule
+    .thumb_func
+SelectWonSchedule:
+    .incbin "baserom_jp.gba", 0x3E590, 0x3E5F4 - 0x3E590
+    .global SelectThomasSchedule
+    .thumb_func
+SelectThomasSchedule:
+    .incbin "baserom_jp.gba", 0x3E5F4, 0x3E684 - 0x3E5F4
+    .global SelectElliSchedule
+    .thumb_func
+SelectElliSchedule:
+    .incbin "baserom_jp.gba", 0x3E684, 0x3E6D4 - 0x3E684
+    .global SelectStuSchedule
+    .thumb_func
+SelectStuSchedule:
+    .incbin "baserom_jp.gba", 0x3E6D4, 0x3E760 - 0x3E6D4
+    .global SelectDukeSchedule
+    .thumb_func
+SelectDukeSchedule:
+    .incbin "baserom_jp.gba", 0x3E760, 0x3E7D4 - 0x3E760
+    .global SelectMannaSchedule
+    .thumb_func
+SelectMannaSchedule:
+    .incbin "baserom_jp.gba", 0x3E7D4, 0x3E84C - 0x3E7D4
+    .global IsVanWednesdayScheduleActive
+    .thumb_func
+IsVanWednesdayScheduleActive:
+    .incbin "baserom_jp.gba", 0x3E84C, 0x3E888 - 0x3E84C
+    .global SelectHarrisSchedule
+    .thumb_func
+SelectHarrisSchedule:
+    .incbin "baserom_jp.gba", 0x3E888, 0x3E8CC - 0x3E888
+    .global SelectCarterSchedule
+    .thumb_func
+SelectCarterSchedule:
+    .incbin "baserom_jp.gba", 0x3E8CC, 0x3E940 - 0x3E8CC
+    .global SelectKaiSchedule
+    .thumb_func
+SelectKaiSchedule:
+    .incbin "baserom_jp.gba", 0x3E940, 0x3EA18 - 0x3E940
+    .global SelectGraySchedule
+    .thumb_func
+SelectGraySchedule:
+    .incbin "baserom_jp.gba", 0x3EA18, 0x3EB8C - 0x3EA18
+    .global SelectSaibaraSchedule
+    .thumb_func
+SelectSaibaraSchedule:
+    .incbin "baserom_jp.gba", 0x3EB8C, 0x3EC08 - 0x3EB8C
+    .global SelectGotzSchedule
+    .thumb_func
+SelectGotzSchedule:
+    .incbin "baserom_jp.gba", 0x3EC08, 0x3ED14 - 0x3EC08
+    .global SelectMaySchedule
+    .thumb_func
+SelectMaySchedule:
+    .incbin "baserom_jp.gba", 0x3ED14, 0x3ED98 - 0x3ED14
+    .global SelectBarleySchedule
+    .thumb_func
+SelectBarleySchedule:
+    .incbin "baserom_jp.gba", 0x3ED98, 0x50F40 - 0x3ED98
     .word gText_DecimalText_Space
     .word gText_DecimalText_Minus
     .incbin "baserom_jp.gba", 0x50F48, 0x53C98 - 0x50F48
@@ -2269,7 +2504,75 @@ _start:
     .word gHarvestSpriteEffectAnimations
     .incbin "baserom_us.gba", 0x34E74, 0x35010 - 0x34E74
     .word gHarvestSpriteEffectAnimations
-    .incbin "baserom_us.gba", 0x35014, 0x37290 - 0x35014
+    .incbin "baserom_us.gba", 0x35014, 0x350B0 - 0x35014
+    .word gChildScheduleData
+    .incbin "baserom_us.gba", 0x350B4, 0x35F00 - 0x350B4
+    .word gLilliaScheduleData
+    .incbin "baserom_us.gba", 0x35F04, 0x35F68 - 0x35F04
+    .word gRickScheduleData
+    .incbin "baserom_us.gba", 0x35F6C, 0x36050 - 0x35F6C
+    .word gPopuriScheduleData
+    .incbin "baserom_us.gba", 0x36054, 0x360B8 - 0x36054
+    .word gBarleyScheduleData
+    .incbin "baserom_us.gba", 0x360BC, 0x36124 - 0x360BC
+    .word gMayScheduleData
+    .incbin "baserom_us.gba", 0x36128, 0x3618C - 0x36128
+    .word gSaibaraScheduleData
+    .incbin "baserom_us.gba", 0x36190, 0x361F4 - 0x36190
+    .word gGrayScheduleData
+    .incbin "baserom_us.gba", 0x361F8, 0x362DC - 0x361F8
+    .word gDukeScheduleData
+    .incbin "baserom_us.gba", 0x362E0, 0x36344 - 0x362E0
+    .word gMannaScheduleData
+    .incbin "baserom_us.gba", 0x36348, 0x363AC - 0x36348
+    .word gBasilScheduleData
+    .incbin "baserom_us.gba", 0x363B0, 0x36418 - 0x363B0
+    .word gAnnaScheduleData
+    .incbin "baserom_us.gba", 0x3641C, 0x36480 - 0x3641C
+    .word gMaryScheduleData
+    .incbin "baserom_us.gba", 0x36484, 0x364E8 - 0x36484
+    .word gThomasScheduleData
+    .incbin "baserom_us.gba", 0x364EC, 0x36550 - 0x364EC
+    .word gHarrisScheduleData
+    .incbin "baserom_us.gba", 0x36554, 0x365B4 - 0x36554
+    .word gEllenScheduleData
+    .incbin "baserom_us.gba", 0x365B8, 0x36620 - 0x365B8
+    .word gStuScheduleData
+    .incbin "baserom_us.gba", 0x36624, 0x36688 - 0x36624
+    .word gJeffScheduleData
+    .incbin "baserom_us.gba", 0x3668C, 0x366F0 - 0x3668C
+    .word gSashaScheduleData
+    .incbin "baserom_us.gba", 0x366F4, 0x36758 - 0x366F4
+    .word gKarenScheduleData
+    .incbin "baserom_us.gba", 0x3675C, 0x367C0 - 0x3675C
+    .word gDoctorScheduleData
+    .incbin "baserom_us.gba", 0x367C4, 0x368A0 - 0x367C4
+    .word gElliScheduleData
+    .incbin "baserom_us.gba", 0x368A4, 0x36900 - 0x368A4
+    .word gCarterScheduleData
+    .incbin "baserom_us.gba", 0x36904, 0x36968 - 0x36904
+    .word gCliffScheduleData
+    .incbin "baserom_us.gba", 0x3696C, 0x36A6C - 0x3696C
+    .word gDougScheduleData
+    .incbin "baserom_us.gba", 0x36A70, 0x36AD0 - 0x36A70
+    .word gLouScheduleData
+    .incbin "baserom_us.gba", 0x36AD4, 0x36B38 - 0x36AD4
+    .word gAnnScheduleData
+    .incbin "baserom_us.gba", 0x36B3C, 0x36BA0 - 0x36B3C
+    .word gKaiScheduleData
+    .incbin "baserom_us.gba", 0x36BA4, 0x36C88 - 0x36BA4
+    .word gGotzScheduleData
+    .incbin "baserom_us.gba", 0x36C8C, 0x36D5C - 0x36C8C
+    .word gZackScheduleData
+    .incbin "baserom_us.gba", 0x36D60, 0x36E58 - 0x36D60
+    .word gWonScheduleData
+    .incbin "baserom_us.gba", 0x36E5C, 0x36F2C - 0x36E5C
+    .word gGourmetScheduleData
+    .incbin "baserom_us.gba", 0x36F30, 0x370BC - 0x36F30
+    .word gVanScheduleData
+    .incbin "baserom_us.gba", 0x370C0, 0x3712C - 0x370C0
+    .word gChildScheduleData
+    .incbin "baserom_us.gba", 0x37130, 0x37290 - 0x37130
     .word gChildIdleAnimationChoices
     .incbin "baserom_us.gba", 0x37294, 0x37800 - 0x37294
     .word gSouthTownRoamingNpc1BehaviorTimings
@@ -2340,7 +2643,174 @@ _start:
     .word gMapClockStatusGlyphTiles
     .incbin "baserom_us.gba", 0x3D608, 0x3D690 - 0x3D608
     .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D694, 0x511E4 - 0x3D694
+    .incbin "baserom_us.gba", 0x3D694, 0x3D978 - 0x3D694
+    .word gNpcFestivalScheduleDates
+    .incbin "baserom_us.gba", 0x3D97C, 0x3DCA8 - 0x3D97C
+    .word gLilliaScheduleData
+    .word gRickScheduleData
+    .word gPopuriScheduleData
+    .word gBarleyScheduleData
+    .word gMayScheduleData
+    .word gSaibaraScheduleData
+    .word gGrayScheduleData
+    .word gDukeScheduleData
+    .word gMannaScheduleData
+    .word gBasilScheduleData
+    .word gAnnaScheduleData
+    .word gMaryScheduleData
+    .word gThomasScheduleData
+    .word gHarrisScheduleData
+    .word gEllenScheduleData
+    .word gStuScheduleData
+    .word gJeffScheduleData
+    .word gSashaScheduleData
+    .word gKarenScheduleData
+    .word gDoctorScheduleData
+    .word gElliScheduleData
+    .word gCarterScheduleData
+    .word gCliffScheduleData
+    .word gDougScheduleData
+    .word gAnnScheduleData
+    .word gKaiScheduleData
+    .word gGotzScheduleData
+    .word gZackScheduleData
+    .word gWonScheduleData
+    .word gGourmetScheduleData
+    .word gVanScheduleData
+    .word gLouScheduleData
+    .word gChildScheduleData
+    .global SelectRickSchedule
+    .thumb_func
+SelectRickSchedule:
+    .incbin "baserom_us.gba", 0x3DD2C, 0x3DE90 - 0x3DD2C
+    .global SelectPopuriSchedule
+    .thumb_func
+SelectPopuriSchedule:
+    .incbin "baserom_us.gba", 0x3DE90, 0x3DF5C - 0x3DE90
+    .global SelectLilliaSchedule
+    .thumb_func
+SelectLilliaSchedule:
+    .incbin "baserom_us.gba", 0x3DF5C, 0x3DFAC - 0x3DF5C
+    .global SelectChildSchedule
+    .thumb_func
+SelectChildSchedule:
+    .incbin "baserom_us.gba", 0x3DFAC, 0x3E004 - 0x3DFAC
+    .global SelectCliffSchedule
+    .thumb_func
+SelectCliffSchedule:
+    .incbin "baserom_us.gba", 0x3E004, 0x3E238 - 0x3E004
+    .global SelectZackSchedule
+    .thumb_func
+SelectZackSchedule:
+    .incbin "baserom_us.gba", 0x3E238, 0x3E264 - 0x3E238
+    .global SelectDoctorSchedule
+    .thumb_func
+SelectDoctorSchedule:
+    .incbin "baserom_us.gba", 0x3E264, 0x3E3E0 - 0x3E264
+    .global SelectGourmetSchedule
+    .thumb_func
+SelectGourmetSchedule:
+    .incbin "baserom_us.gba", 0x3E3E0, 0x3E430 - 0x3E3E0
+    .global SelectEllenSchedule
+    .thumb_func
+SelectEllenSchedule:
+    .incbin "baserom_us.gba", 0x3E430, 0x3E474 - 0x3E430
+    .global SelectJeffSchedule
+    .thumb_func
+SelectJeffSchedule:
+    .incbin "baserom_us.gba", 0x3E474, 0x3E4C8 - 0x3E474
+    .global SelectKarenSchedule
+    .thumb_func
+SelectKarenSchedule:
+    .incbin "baserom_us.gba", 0x3E4C8, 0x3E574 - 0x3E4C8
+    .global SelectSashaSchedule
+    .thumb_func
+SelectSashaSchedule:
+    .incbin "baserom_us.gba", 0x3E574, 0x3E5CC - 0x3E574
+    .global SelectDougSchedule
+    .thumb_func
+SelectDougSchedule:
+    .incbin "baserom_us.gba", 0x3E5CC, 0x3E634 - 0x3E5CC
+    .global SelectAnnSchedule
+    .thumb_func
+SelectAnnSchedule:
+    .incbin "baserom_us.gba", 0x3E634, 0x3E698 - 0x3E634
+    .global IsLouSundayScheduleActive
+    .thumb_func
+IsLouSundayScheduleActive:
+    .incbin "baserom_us.gba", 0x3E698, 0x3E6D4 - 0x3E698
+    .global SelectBasilSchedule
+    .thumb_func
+SelectBasilSchedule:
+    .incbin "baserom_us.gba", 0x3E6D4, 0x3E72C - 0x3E6D4
+    .global SelectMarySchedule
+    .thumb_func
+SelectMarySchedule:
+    .incbin "baserom_us.gba", 0x3E72C, 0x3E7D0 - 0x3E72C
+    .global SelectAnnaSchedule
+    .thumb_func
+SelectAnnaSchedule:
+    .incbin "baserom_us.gba", 0x3E7D0, 0x3E834 - 0x3E7D0
+    .global SelectWonSchedule
+    .thumb_func
+SelectWonSchedule:
+    .incbin "baserom_us.gba", 0x3E834, 0x3E898 - 0x3E834
+    .global SelectThomasSchedule
+    .thumb_func
+SelectThomasSchedule:
+    .incbin "baserom_us.gba", 0x3E898, 0x3E928 - 0x3E898
+    .global SelectElliSchedule
+    .thumb_func
+SelectElliSchedule:
+    .incbin "baserom_us.gba", 0x3E928, 0x3E978 - 0x3E928
+    .global SelectStuSchedule
+    .thumb_func
+SelectStuSchedule:
+    .incbin "baserom_us.gba", 0x3E978, 0x3EA04 - 0x3E978
+    .global SelectDukeSchedule
+    .thumb_func
+SelectDukeSchedule:
+    .incbin "baserom_us.gba", 0x3EA04, 0x3EA78 - 0x3EA04
+    .global SelectMannaSchedule
+    .thumb_func
+SelectMannaSchedule:
+    .incbin "baserom_us.gba", 0x3EA78, 0x3EAF0 - 0x3EA78
+    .global IsVanWednesdayScheduleActive
+    .thumb_func
+IsVanWednesdayScheduleActive:
+    .incbin "baserom_us.gba", 0x3EAF0, 0x3EB2C - 0x3EAF0
+    .global SelectHarrisSchedule
+    .thumb_func
+SelectHarrisSchedule:
+    .incbin "baserom_us.gba", 0x3EB2C, 0x3EB70 - 0x3EB2C
+    .global SelectCarterSchedule
+    .thumb_func
+SelectCarterSchedule:
+    .incbin "baserom_us.gba", 0x3EB70, 0x3EBE4 - 0x3EB70
+    .global SelectKaiSchedule
+    .thumb_func
+SelectKaiSchedule:
+    .incbin "baserom_us.gba", 0x3EBE4, 0x3ECBC - 0x3EBE4
+    .global SelectGraySchedule
+    .thumb_func
+SelectGraySchedule:
+    .incbin "baserom_us.gba", 0x3ECBC, 0x3EE30 - 0x3ECBC
+    .global SelectSaibaraSchedule
+    .thumb_func
+SelectSaibaraSchedule:
+    .incbin "baserom_us.gba", 0x3EE30, 0x3EEAC - 0x3EE30
+    .global SelectGotzSchedule
+    .thumb_func
+SelectGotzSchedule:
+    .incbin "baserom_us.gba", 0x3EEAC, 0x3EFB8 - 0x3EEAC
+    .global SelectMaySchedule
+    .thumb_func
+SelectMaySchedule:
+    .incbin "baserom_us.gba", 0x3EFB8, 0x3F03C - 0x3EFB8
+    .global SelectBarleySchedule
+    .thumb_func
+SelectBarleySchedule:
+    .incbin "baserom_us.gba", 0x3F03C, 0x511E4 - 0x3F03C
     .word gText_DecimalText_Space
     .word gText_DecimalText_Minus
     .incbin "baserom_us.gba", 0x511EC, 0x53FDC - 0x511EC
