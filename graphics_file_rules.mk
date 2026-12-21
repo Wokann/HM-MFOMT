@@ -46,3 +46,7 @@ $(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
 
 %.gbapal: %.pal $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@
+
+SPRITE_ARCHIVES := emotion_bubbles festival_chicken_round_label calendar_interface
+ARCHIVE_SOURCES := $(foreach name,$(SPRITE_ARCHIVES),graphics/archives/$(name)/$(name).c)
+$(addprefix $(BUILD)/,$(ARCHIVE_SOURCES:.c=.o)): $(BUILD)/%.o: %_tiles.$(REGION).4bpp %_palettes.gbapal

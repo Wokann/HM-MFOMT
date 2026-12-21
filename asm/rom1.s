@@ -153,7 +153,9 @@ _start:
     .word gFrisbeeScoreboardCharacterCodes
     .incbin "baserom_jp.gba", 0x53C9C, 0x53F7C - 0x53C9C
     .word gText_Frisbee_TournamentScoreboard
-    .incbin "baserom_jp.gba", 0x53F80, 0x55A9C - 0x53F80
+    .incbin "baserom_jp.gba", 0x53F80, 0x549B4 - 0x53F80
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_jp.gba", 0x549B8, 0x55A9C - 0x549B8
     .word gText_Frisbee_ExplanationQuestion
     .incbin "baserom_jp.gba", 0x55AA0, 0x55AAC - 0x55AA0
     .word gText_Frisbee_ExplanationCursorTiming
@@ -1350,7 +1352,9 @@ _start:
     .word gText_Cooking_Recipe_StorageHeader
     .incbin "baserom_jp.gba", 0x9E4B0, 0x9FBB8 - 0x9E4B0
     .word gText_Animal_Unnamed
-    .incbin "baserom_jp.gba", 0x9FBBC, 0xA76C4 - 0x9FBBC
+    .incbin "baserom_jp.gba", 0x9FBBC, 0xA70AC - 0x9FBBC
+    .word gCalendarUiIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xA70B0, 0xA76C4 - 0xA70B0
     .word gText_Calendar_Festival_NewYearFestival
     .incbin "baserom_jp.gba", 0xA76C8, 0xA76D0 - 0xA76C8
     .word gText_Calendar_Festival_SpringThanksgiving
@@ -1402,7 +1406,11 @@ _start:
     .word gText_Possessive_Child
     .incbin "baserom_jp.gba", 0xA89AC, 0xA89B0 - 0xA89AC
     .word gText_Possessive_Player
-    .incbin "baserom_jp.gba", 0xA89B4, 0xB5C3C - 0xA89B4
+    .incbin "baserom_jp.gba", 0xA89B4, 0xB14C0 - 0xA89B4
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_jp.gba", 0xB14C4, 0xB2FF0 - 0xB14C4
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_jp.gba", 0xB2FF4, 0xB5C3C - 0xB2FF4
     .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion
     .word gText_HarvestSpriteMiniGame_AnimalHusbandry_Yes
     .word gText_HarvestSpriteMiniGame_AnimalHusbandry_No
@@ -1439,7 +1447,11 @@ _start:
     .word gAnimalCareInstructionPortraits
     .incbin "baserom_jp.gba", 0xB86AC, 0xB894C - 0xB86AC
     .word gText_ChickenFestival_EmptyEntrantName
-    .incbin "baserom_jp.gba", 0xB8950, 0xB999C - 0xB8950
+    .incbin "baserom_jp.gba", 0xB8950, 0xB8D9C - 0xB8950
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_jp.gba", 0xB8DA0, 0xB8DA4 - 0xB8DA0
+    .word gChickenFestivalRoundLabelArchive
+    .incbin "baserom_jp.gba", 0xB8DA8, 0xB999C - 0xB8DA8
     .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement
     .incbin "baserom_jp.gba", 0xB99A0, 0xB99B4 - 0xB99A0
     .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalRoundAnnouncement
@@ -1483,7 +1495,9 @@ _start:
     .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge
     .incbin "baserom_jp.gba", 0xBF284, 0xBF298 - 0xBF284
     .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing
-    .incbin "baserom_jp.gba", 0xBF29C, 0xC46CC - 0xBF29C
+    .incbin "baserom_jp.gba", 0xBF29C, 0xC262C - 0xBF29C
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_jp.gba", 0xC2630, 0xC46CC - 0xC2630
     .word gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion
     .word gText_HarvestSpriteMiniGame_Harvest_Yes
     .word gText_HarvestSpriteMiniGame_Harvest_No
@@ -1526,7 +1540,9 @@ _start:
     .word gHarvestingSpriteAnimationOffsets
     .incbin "baserom_jp.gba", 0xC64D8, 0xC64F0 - 0xC64D8
     .word gHarvestingInstructionPortraits
-    .incbin "baserom_jp.gba", 0xC64F4, 0xC99A0 - 0xC64F4
+    .incbin "baserom_jp.gba", 0xC64F4, 0xC6B70 - 0xC64F4
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_jp.gba", 0xC6B74, 0xC99A0 - 0xC6B74
     .word gText_HarvestSpriteMiniGame_Watering_ExplanationQuestion
     .word gText_HarvestSpriteMiniGame_Watering_Yes
     .word gText_HarvestSpriteMiniGame_Watering_No
@@ -1808,7 +1824,9 @@ _start:
     .word gFrisbeeScoreboardCharacterCodes
     .incbin "baserom_us.gba", 0x53FE0, 0x542C8 - 0x53FE0
     .word gText_Frisbee_TournamentScoreboard
-    .incbin "baserom_us.gba", 0x542CC, 0x55DD8 - 0x542CC
+    .incbin "baserom_us.gba", 0x542CC, 0x54CF0 - 0x542CC
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_us.gba", 0x54CF4, 0x55DD8 - 0x54CF4
     .word gText_Frisbee_ExplanationQuestion
     .incbin "baserom_us.gba", 0x55DDC, 0x55DE8 - 0x55DDC
     .word gText_Frisbee_ExplanationCursorTiming
@@ -3008,7 +3026,9 @@ _start:
     .word gText_Cooking_Recipe_StorageFridge
     .incbin "baserom_us.gba", 0x9E9C4, 0xA0178 - 0x9E9C4
     .word gText_Animal_Unnamed
-    .incbin "baserom_us.gba", 0xA017C, 0xA7C84 - 0xA017C
+    .incbin "baserom_us.gba", 0xA017C, 0xA766C - 0xA017C
+    .word gCalendarUiIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xA7670, 0xA7C84 - 0xA7670
     .word gText_Calendar_Festival_NewYearFestival
     .incbin "baserom_us.gba", 0xA7C88, 0xA7C90 - 0xA7C88
     .word gText_Calendar_Festival_SpringThanksgiving
@@ -3060,7 +3080,11 @@ _start:
     .word gText_Possessive_Child
     .incbin "baserom_us.gba", 0xA8F6C, 0xA8F70 - 0xA8F6C
     .word gText_Possessive_Player
-    .incbin "baserom_us.gba", 0xA8F74, 0xB61F0 - 0xA8F74
+    .incbin "baserom_us.gba", 0xA8F74, 0xB1A80 - 0xA8F74
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_us.gba", 0xB1A84, 0xB35B0 - 0xB1A84
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_us.gba", 0xB35B4, 0xB61F0 - 0xB35B4
     .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion
     .word gText_HarvestSpriteMiniGame_AnimalHusbandry_Yes
     .word gText_HarvestSpriteMiniGame_AnimalHusbandry_No
@@ -3097,7 +3121,11 @@ _start:
     .word gAnimalCareInstructionPortraits
     .incbin "baserom_us.gba", 0xB8C54, 0xB8EF4 - 0xB8C54
     .word gText_ChickenFestival_EmptyEntrantName
-    .incbin "baserom_us.gba", 0xB8EF8, 0xB9F44 - 0xB8EF8
+    .incbin "baserom_us.gba", 0xB8EF8, 0xB9344 - 0xB8EF8
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_us.gba", 0xB9348, 0xB934C - 0xB9348
+    .word gChickenFestivalRoundLabelArchive
+    .incbin "baserom_us.gba", 0xB9350, 0xB9F44 - 0xB9350
     .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement
     .incbin "baserom_us.gba", 0xB9F48, 0xB9F5C - 0xB9F48
     .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalRoundAnnouncement
@@ -3141,7 +3169,9 @@ _start:
     .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge
     .incbin "baserom_us.gba", 0xBF82C, 0xBF840 - 0xBF82C
     .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing
-    .incbin "baserom_us.gba", 0xBF844, 0xC4C6C - 0xBF844
+    .incbin "baserom_us.gba", 0xBF844, 0xC2BD4 - 0xBF844
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_us.gba", 0xC2BD8, 0xC4C6C - 0xC2BD8
     .word gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion
     .word gText_HarvestSpriteMiniGame_Harvest_Yes
     .word gText_HarvestSpriteMiniGame_Harvest_No
@@ -3184,7 +3214,9 @@ _start:
     .word gHarvestingSpriteAnimationOffsets
     .incbin "baserom_us.gba", 0xC6A6C, 0xC6A84 - 0xC6A6C
     .word gHarvestingInstructionPortraits
-    .incbin "baserom_us.gba", 0xC6A88, 0xC9F2C - 0xC6A88
+    .incbin "baserom_us.gba", 0xC6A88, 0xC7104 - 0xC6A88
+    .word gCharacterEmotionBubbleArchive
+    .incbin "baserom_us.gba", 0xC7108, 0xC9F2C - 0xC7108
     .word gText_HarvestSpriteMiniGame_Watering_ExplanationQuestion
     .word gText_HarvestSpriteMiniGame_Watering_Yes
     .word gText_HarvestSpriteMiniGame_Watering_No
