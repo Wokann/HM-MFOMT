@@ -9,35 +9,35 @@ char const gText_AnimalMemorial_Continue[] =
 char const gText_AnimalMemorial_PageBreak[] =
     "\p";
 
-extern char const gText_AnimalMemorial_Header[] =
+char const gText_AnimalMemorial_Header[] =
     "Today ";
 
-extern char const gText_AnimalMemorial_FarmLost[] =
+char const gText_AnimalMemorial_FarmSuffix[] =
     " Farm lost";
 
-extern char const gText_AnimalMemorial_AnimalLoss[] =
+char const gText_AnimalMemorial_PassedAway[] =
     "their animal(s).";
 
 char const gText_AnimalMemorial_PrayerIntro[] =
     "We pray for";
 
-extern char const gText_AnimalMemorial_PrayerSubject[] =
+char const gText_AnimalMemorial_PrayerSubject[] =
     "May the soul rest in";
 
 char const gText_AnimalMemorial_PrayerEnding[] =
     "peace...";
 
-extern char const gText_AnimalMemorial_NaturalDeathToday[] =
+char const gText_AnimalMemorial_Header_2[] =
     "Today,";
 
-extern char const gText_AnimalMemorial_NaturalDeathLost[] =
+char const gText_AnimalMemorial_FarmSuffix_2[] =
     "Farm lost";
 
-extern char const gText_AnimalMemorial_NaturalDeathPrayer[] =
+char const gText_AnimalMemorial_PrayerIntro_2[] =
     "We pray for:";
 
-extern char const gText_AnimalMemorial_HappyLife[] =
+char const gText_AnimalMemorial_HappyLife[] =
     "It was a happy ending.";
 
-extern char const gText_AnimalMemorial_NaturalDeathBlessing[] =
+char const gText_AnimalMemorial_NaturalDeathBlessing[] =
     "May the soul rest in peace.";

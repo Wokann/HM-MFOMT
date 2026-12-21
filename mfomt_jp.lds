@@ -80,6 +80,7 @@ SECTIONS
         src/shipping_basket_contents.o(.text);
         src/game_scene_controller.o(.text);
         src/game_state.o(.text);
+        src/game_scene.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -122,6 +123,9 @@ SECTIONS
         src/hardware_interrupt_guard.o(.rodata);
         src/hardware_linked_list_lifetimes.o(.rodata);
         src/game_scene_controller_tables.o(.rodata);
+        src/game_scene_state_tables.o(.rodata);
+        asm/rom2_transitions.o(.rodata);
+        src/game_scene_tables.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);

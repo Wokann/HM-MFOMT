@@ -126,6 +126,7 @@ $(addprefix $(BUILD)/src/, \
     hardware_blend.o hardware_interrupt_guard.o hardware_blend_tables.o \
     hardware_context_commands.o): CXXFLAGS += -fno-weak
 $(addprefix $(BUILD)/src/, \
+    game_scene.o game_scene_tables.o game_scene_state_tables.o \
     game_scene_controller_tables.o hardware_manager_tables.o hardware_context.o hardware_context_tables.o \
     hardware_sound.o): CXXFLAGS += -fno-weak -fno-implement-inlines
 

@@ -3,16 +3,30 @@
 
 #include "scene.hh"
 
+// Memorial pieces are assembled by this scene and its save-image helper.
 extern char const gText_AnimalMemorial_LineBreak[];
 extern char const gText_AnimalMemorial_Continue[];
 extern char const gText_AnimalMemorial_PageBreak[];
 extern char const gText_AnimalMemorial_Header[];
 extern char const gText_AnimalMemorial_FarmSuffix[];
 extern char const gText_AnimalMemorial_PassedAway[];
+#if defined(REGION_JP)
 extern char const gText_AnimalMemorial_NamesIntro[];
+#endif
 extern char const gText_AnimalMemorial_PrayerIntro[];
+#if defined(REGION_US)
+extern char const gText_AnimalMemorial_PrayerSubject[];
+#endif
 extern char const gText_AnimalMemorial_PrayerEnding[];
+#if defined(REGION_JP)
 extern char const gText_AnimalMemorial_PassedNaturalLife[];
+#elif defined(REGION_US)
+extern char const gText_AnimalMemorial_Header_2[];
+extern char const gText_AnimalMemorial_FarmSuffix_2[];
+extern char const gText_AnimalMemorial_PrayerIntro_2[];
+extern char const gText_AnimalMemorial_HappyLife[];
+extern char const gText_AnimalMemorial_NaturalDeathBlessing[];
+#endif
 
 struct GameSceneState;
 struct GameStateSaveImage;
@@ -60,10 +74,19 @@ struct HardwareSpriteBufferState;
 
 struct GameScene : AScene {
     GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & request);
+#if defined(REGION_US)
+    explicit GameScene(GameStateSaveImage * image);
+#endif
     virtual ~GameScene();
     virtual SceneTransitionOwner Run();
 
     GameSceneState * state;
 };
+
+EXTERN_C
+
+void UpdateGameSceneHardwareFrame(GameSceneState * state, HardwareSpriteBufferState * buffer);
+
+EXTERN_C_END
 
 #endif // GAME_SCENE_HH

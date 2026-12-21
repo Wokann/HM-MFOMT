@@ -32,7 +32,11 @@ push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
     .global _._21GameSceneScriptQueues
     .thumb_func
 _._21GameSceneScriptQueues:
-    .incbin "baserom_jp.gba", 0xDFDB0, 0xE0DC4 - 0xDFDB0
+    .incbin "baserom_jp.gba", 0xDFDB0, 0xE01B8 - 0xDFDB0
+    .global RunGameSceneState
+    .thumb_func
+RunGameSceneState:
+    .incbin "baserom_jp.gba", 0xE01B8, 0xE0DC4 - 0xE01B8
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -44,7 +48,11 @@ _._21GameSceneScriptQueues:
     .word gText_HelpMenu_Exit
     .incbin "baserom_jp.gba", 0xE19E8, 0xE2A80 - 0xE19E8
     .word gScreenFlashBlendStrengths
-    .incbin "baserom_jp.gba", 0xE2A84, 0xE4BE8 - 0xE2A84
+    .incbin "baserom_jp.gba", 0xE2A84, 0xE3120 - 0xE2A84
+    .global _._14GameSceneState
+    .thumb_func
+_._14GameSceneState:
+    .incbin "baserom_jp.gba", 0xE3120, 0xE4BE8 - 0xE3120
     .word gEntityEventScrollingSpriteTypes
     .incbin "baserom_jp.gba", 0xE4BEC, 0xE4CC4 - 0xE4BEC
     .word gEntityEventScrollingSpriteTypes
@@ -201,7 +209,11 @@ push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
     .global _._21GameSceneScriptQueues
     .thumb_func
 _._21GameSceneScriptQueues:
-    .incbin "baserom_us.gba", 0xE029C, 0xE12B4 - 0xE029C
+    .incbin "baserom_us.gba", 0xE029C, 0xE06A4 - 0xE029C
+    .global RunGameSceneState
+    .thumb_func
+RunGameSceneState:
+    .incbin "baserom_us.gba", 0xE06A4, 0xE12B4 - 0xE06A4
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -213,7 +225,11 @@ _._21GameSceneScriptQueues:
     .word gText_HelpMenu_Exit
     .incbin "baserom_us.gba", 0xE1ED8, 0xE2F70 - 0xE1ED8
     .word gScreenFlashBlendStrengths
-    .incbin "baserom_us.gba", 0xE2F74, 0xE50D8 - 0xE2F74
+    .incbin "baserom_us.gba", 0xE2F74, 0xE3610 - 0xE2F74
+    .global _._14GameSceneState
+    .thumb_func
+_._14GameSceneState:
+    .incbin "baserom_us.gba", 0xE3610, 0xE50D8 - 0xE3610
     .word gEntityEventScrollingSpriteTypes
     .incbin "baserom_us.gba", 0xE50DC, 0xE51B4 - 0xE50DC
     .word gEntityEventScrollingSpriteTypes

@@ -1,11 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x11D74, 0x11E60 - 0x11D74
-    .global __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest
-    .thumb_func
-__9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest:
-    .incbin "baserom_jp.gba", 0x11E60, 0x15148 - 0x11E60
+    .incbin "baserom_jp.gba", 0x11FF0, 0x15148 - 0x11FF0
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -530,7 +526,15 @@ _._13AScriptEngine:
     .global __12ScriptEngineP18GameStateSaveImage
     .thumb_func
 __12ScriptEngineP18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0x3F74C, 0x40510 - 0x3F74C
+    .incbin "baserom_jp.gba", 0x3F74C, 0x3F7E8 - 0x3F74C
+    .global SetScene__12ScriptEngineP9GameScene
+    .thumb_func
+SetScene__12ScriptEngineP9GameScene:
+    .incbin "baserom_jp.gba", 0x3F7E8, 0x3F7F4 - 0x3F7E8
+    .global ClearScene__12ScriptEngine
+    .thumb_func
+ClearScene__12ScriptEngine:
+    .incbin "baserom_jp.gba", 0x3F7F4, 0x40510 - 0x3F7F4
     .word gText_ScriptEngineUi_Error
     .incbin "baserom_jp.gba", 0x40514, 0x40560 - 0x40514
     .word gText_ScriptEngineUi_Error
@@ -4678,18 +4682,14 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x11DC0, 0x11EAC - 0x11DC0
-    .global __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest
-    .thumb_func
-__9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest:
-    .incbin "baserom_us.gba", 0x11EAC, 0x1529C - 0x11EAC
+    .incbin "baserom_us.gba", 0x1214C, 0x1529C - 0x1214C
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
     .word gText_AnimalMemorial_Header
     .incbin "baserom_us.gba", 0x152AC, 0x152B0 - 0x152AC
-    .word gText_AnimalMemorial_FarmLost
-    .word gText_AnimalMemorial_AnimalLoss
+    .word gText_AnimalMemorial_FarmSuffix
+    .word gText_AnimalMemorial_PassedAway
     .word gText_AnimalMemorial_PrayerIntro
     .word gText_AnimalMemorial_PrayerSubject
     .word gText_AnimalMemorial_PrayerEnding
@@ -4697,11 +4697,11 @@ __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest:
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
-    .word gText_AnimalMemorial_NaturalDeathToday
+    .word gText_AnimalMemorial_Header_2
     .incbin "baserom_us.gba", 0x157C4, 0x157C8 - 0x157C4
-    .word gText_AnimalMemorial_NaturalDeathLost
-    .word gText_AnimalMemorial_AnimalLoss
-    .word gText_AnimalMemorial_NaturalDeathPrayer
+    .word gText_AnimalMemorial_FarmSuffix_2
+    .word gText_AnimalMemorial_PassedAway
+    .word gText_AnimalMemorial_PrayerIntro_2
     .word gText_AnimalMemorial_HappyLife
     .word gText_AnimalMemorial_NaturalDeathBlessing
     .incbin "baserom_us.gba", 0x157DC, 0x17484 - 0x157DC
@@ -5211,7 +5211,15 @@ _._13AScriptEngine:
     .global __12ScriptEngineP18GameStateSaveImage
     .thumb_func
 __12ScriptEngineP18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0x3F9F0, 0x407B4 - 0x3F9F0
+    .incbin "baserom_us.gba", 0x3F9F0, 0x3FA8C - 0x3F9F0
+    .global SetScene__12ScriptEngineP9GameScene
+    .thumb_func
+SetScene__12ScriptEngineP9GameScene:
+    .incbin "baserom_us.gba", 0x3FA8C, 0x3FA98 - 0x3FA8C
+    .global ClearScene__12ScriptEngine
+    .thumb_func
+ClearScene__12ScriptEngine:
+    .incbin "baserom_us.gba", 0x3FA98, 0x407B4 - 0x3FA98
     .word gText_ScriptEngineUi_Error
     .incbin "baserom_us.gba", 0x407B8, 0x40804 - 0x407B8
     .word gText_ScriptEngineUi_Error
