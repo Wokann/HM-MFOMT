@@ -95,7 +95,12 @@ SECTIONS
         src/npc_schedule_barley.o(.rodata);
         data/scripts/script_table.o(.rodata);
         asm/rom3.o(.rodata);
-        text/decimal_text.o(.rodata);
+        text/script_engine.o(.rodata);
+        src/cooking_festival.o(.rodata);
+        src/thomas_stocking.o(.rodata);
+        src/spouse_gift.o(.rodata);
+        src/farm_house.o(.rodata);
+        src/decimal_text.o(.rodata);
         asm/after_decimal_text.o(.rodata);
         src/ui_state.o(.rodata);
         text/frisbee_scoreboard.o(.rodata);

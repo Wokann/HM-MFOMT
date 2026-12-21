@@ -705,7 +705,95 @@ SelectMaySchedule:
     .global SelectBarleySchedule
     .thumb_func
 SelectBarleySchedule:
-    .incbin "baserom_jp.gba", 0x3ED98, 0x50F3C - 0x3ED98
+    .incbin "baserom_jp.gba", 0x3ED98, 0x3F738 - 0x3ED98
+    .word gScriptVmError
+    .incbin "baserom_jp.gba", 0x3F73C, 0x40510 - 0x3F73C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40514, 0x40560 - 0x40514
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40564, 0x405B0 - 0x40564
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x405B4, 0x4062C - 0x405B4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40630, 0x406C4 - 0x40630
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x406C8, 0x406E0 - 0x406C8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x406E4, 0x40700 - 0x406E4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40704, 0x40794 - 0x40704
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40798, 0x407B0 - 0x40798
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x407B4, 0x407CC - 0x407B4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x407D0, 0x407EC - 0x407D0
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x407F0, 0x40894 - 0x407F0
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40898, 0x408B0 - 0x40898
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x408B4, 0x408CC - 0x408B4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x408D0, 0x408E8 - 0x408D0
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x408EC, 0x40904 - 0x408EC
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40908, 0x40970 - 0x40908
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40974, 0x40994 - 0x40974
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40998, 0x40A14 - 0x40998
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40A18, 0x40A30 - 0x40A18
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40A34, 0x40A50 - 0x40A34
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40A54, 0x40AE4 - 0x40A54
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40AE8, 0x40B00 - 0x40AE8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40B04, 0x40B1C - 0x40B04
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40B20, 0x40B3C - 0x40B20
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40B40, 0x40BE4 - 0x40B40
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40BE8, 0x40C00 - 0x40BE8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40C04, 0x40C1C - 0x40C04
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40C20, 0x40C38 - 0x40C20
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40C3C, 0x40C58 - 0x40C3C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40C5C, 0x40D14 - 0x40C5C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40D18, 0x40D2C - 0x40D18
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40D30, 0x40D48 - 0x40D30
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40D4C, 0x40D64 - 0x40D4C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40D68, 0x40D80 - 0x40D68
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40D84, 0x40DA0 - 0x40D84
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x40DA4, 0x41074 - 0x40DA4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x41078, 0x433B0 - 0x41078
+    .word gCookingFestivalDishCategoryRatingThresholds
+    .incbin "baserom_jp.gba", 0x433B4, 0x43428 - 0x433B4
+    .word gThomasStockingGiftSelectionWeights
+    .incbin "baserom_jp.gba", 0x4342C, 0x43454 - 0x4342C
+    .word gSpouseGiftArticleSelectionEntries
+    .incbin "baserom_jp.gba", 0x43458, 0x435A8 - 0x43458
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x435AC, 0x43F3C - 0x435AC
+    .word gFarmHouseBedXPositions
+    .incbin "baserom_jp.gba", 0x43F40, 0x44DF0 - 0x43F40
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_jp.gba", 0x44DF4, 0x50F3C - 0x44DF4
     .word gUnk_PreUiTextLayoutDigitRows - 3 * 0x30
     .word gUnk_PreUiTextLayoutFullWidthSpace
     .word gUnk_PreUiTextLayoutFullWidthHyphen
@@ -5105,7 +5193,95 @@ SelectMaySchedule:
     .global SelectBarleySchedule
     .thumb_func
 SelectBarleySchedule:
-    .incbin "baserom_us.gba", 0x3F03C, 0x511E0 - 0x3F03C
+    .incbin "baserom_us.gba", 0x3F03C, 0x3F9DC - 0x3F03C
+    .word gScriptVmError
+    .incbin "baserom_us.gba", 0x3F9E0, 0x407B4 - 0x3F9E0
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x407B8, 0x40804 - 0x407B8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40808, 0x40854 - 0x40808
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40858, 0x408D0 - 0x40858
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x408D4, 0x40968 - 0x408D4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x4096C, 0x40984 - 0x4096C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40988, 0x409A4 - 0x40988
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x409A8, 0x40A38 - 0x409A8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40A3C, 0x40A54 - 0x40A3C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40A58, 0x40A70 - 0x40A58
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40A74, 0x40A90 - 0x40A74
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40A94, 0x40B38 - 0x40A94
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40B3C, 0x40B54 - 0x40B3C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40B58, 0x40B70 - 0x40B58
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40B74, 0x40B8C - 0x40B74
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40B90, 0x40BA8 - 0x40B90
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40BAC, 0x40C14 - 0x40BAC
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40C18, 0x40C38 - 0x40C18
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40C3C, 0x40CB8 - 0x40C3C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40CBC, 0x40CD4 - 0x40CBC
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40CD8, 0x40CF4 - 0x40CD8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40CF8, 0x40D88 - 0x40CF8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40D8C, 0x40DA4 - 0x40D8C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40DA8, 0x40DC0 - 0x40DA8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40DC4, 0x40DE0 - 0x40DC4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40DE4, 0x40E88 - 0x40DE4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40E8C, 0x40EA4 - 0x40E8C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40EA8, 0x40EC0 - 0x40EA8
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40EC4, 0x40EDC - 0x40EC4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40EE0, 0x40EFC - 0x40EE0
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40F00, 0x40FB8 - 0x40F00
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40FBC, 0x40FD0 - 0x40FBC
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40FD4, 0x40FEC - 0x40FD4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x40FF0, 0x41008 - 0x40FF0
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x4100C, 0x41024 - 0x4100C
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x41028, 0x41044 - 0x41028
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x41048, 0x41318 - 0x41048
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x4131C, 0x43654 - 0x4131C
+    .word gCookingFestivalDishCategoryRatingThresholds
+    .incbin "baserom_us.gba", 0x43658, 0x436CC - 0x43658
+    .word gThomasStockingGiftSelectionWeights
+    .incbin "baserom_us.gba", 0x436D0, 0x436F8 - 0x436D0
+    .word gSpouseGiftArticleSelectionEntries
+    .incbin "baserom_us.gba", 0x436FC, 0x4384C - 0x436FC
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x43850, 0x441E0 - 0x43850
+    .word gFarmHouseBedXPositions
+    .incbin "baserom_us.gba", 0x441E4, 0x45094 - 0x441E4
+    .word gText_ScriptEngineUi_Error
+    .incbin "baserom_us.gba", 0x45098, 0x511E0 - 0x45098
     .word gUnk_PreUiTextLayoutDigitRows - 3 * 0x30
     .word gUnk_PreUiTextLayoutFullWidthSpace
     .word gUnk_PreUiTextLayoutFullWidthHyphen

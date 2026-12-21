@@ -69,7 +69,7 @@ OBJECTS += data/sound_samples_extend.jp.o
 endif
 
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
-INCLUDED_TEXT := new_game_menu_1.cc new_game_menu_2.cc animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
+INCLUDED_TEXT := decimal_text.cc new_game_menu_1.cc new_game_menu_2.cc animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
     farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
     staff_credits.cc town_map_1.cc town_map_2.cc scene_reference_page.cc \
     scene_poultry_farm_shop_1.cc scene_poultry_farm_shop_2.cc scene_supermarket_1.cc \
