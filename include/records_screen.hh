@@ -1,6 +1,36 @@
 #ifndef RECORDS_SCREEN_HH
 #define RECORDS_SCREEN_HH
 
+#include "prelude.h"
+
+struct RecordsScreenTaskResourcePair
+{
+    u8 const *tiles;
+    u16 const *palette;
+};
+
+extern u8 const gRecordsMinigameTask00Tiles[];
+extern u16 const gRecordsMinigameTask00Palette[];
+extern u8 const gRecordsMinigameTask01Tiles[];
+extern u16 const gRecordsMinigameTask01Palette[];
+extern u8 const gRecordsMinigameTask02Tiles[];
+extern u16 const gRecordsMinigameTask02Palette[];
+extern u8 const gRecordsMinigameTask03Tiles[];
+extern u16 const gRecordsMinigameTask03Palette[];
+extern u8 const gRecordsMinigameTask04Tiles[];
+extern u16 const gRecordsMinigameTask04Palette[];
+extern u8 const gRecordsMinigameTask05Tiles[];
+extern u16 const gRecordsMinigameTask05Palette[];
+extern u8 const gRecordsMinigameTask06Tiles[];
+extern u16 const gRecordsMinigameTask06Palette[];
+
+extern RecordsScreenTaskResourcePair const gRecordsScreenMinigameTaskResources[];
+
+extern char const gText_Records_FarmDegree[];
+#if defined(REGION_JP)
+extern char const gText_Records_Girl[];
+#endif
+extern char const gText_Records_Points[];
 extern char const gText_Records_NumberShipped[];
 extern char const gText_Records_ShippedCountSuffix[];
 extern char const gText_Records_Fishing[];

@@ -1,9 +1,9 @@
 #include "records_screen.hh"
 
-extern char const gText_Records_FarmDegree[] =
+char const gText_Records_FarmDegree[] =
     "牧場度";
 
-extern char const gText_Records_Girl[] =
+char const gText_Records_Girl[] =
     "Girl";
 
 char const gText_Records_NumberShipped[] =
@@ -54,7 +54,7 @@ char const gText_Records_Watering[] =
 char const gText_Records_Frisbee[] =
     "フリスビー";
 
-extern char const gText_Records_Points[] =
+char const gText_Records_Points[] =
     "点";
 
 char const gText_Records_SecondsUnit[] =

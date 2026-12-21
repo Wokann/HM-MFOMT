@@ -1,9 +1,9 @@
 #include "records_screen.hh"
 
-extern char const gText_Records_FarmDegree[] =
+char const gText_Records_FarmDegree[] =
     "Farm Degree";
 
-extern char const gText_Records_Points[] =
+char const gText_Records_Points[] =
     "Pts ";
 
 char const gText_Records_NumberShipped[] =
@@ -39,7 +39,7 @@ char const gText_Records_Separator[] =
 char const gText_Records_Other[] =
     "Other ";
 
-extern char const gText_Records_MinigameRecords[] =
+char const gText_Records_MiniGameRecords[] =
     "Mini-Game Records         ";
 
 char const gText_Records_Harvest[] =
@@ -51,7 +51,7 @@ char const gText_Records_AnimalHusbandry[] =
 char const gText_Records_Watering[] =
     "Watering";
 
-extern char const gText_Records_DogDisk[] =
+char const gText_Records_Frisbee[] =
     "Dog Disk ";
 
 char const gText_Records_SecondsUnit[] =
@@ -93,10 +93,10 @@ char const gText_Records_MonthsUnit[] =
 char const gText_Records_DaysUnit[] =
     "D ";
 
-extern char const gText_Records_DeepestMineFloor[] =
+char const gText_Records_MineDepth[] =
     "Lowest Level in Mine      ";
 
-extern char const gText_Records_Padding[] =
+char const gText_Records_BelowGround[] =
     "    ";
 
 char const gText_Records_FloorUnit[] =

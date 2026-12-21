@@ -104,8 +104,9 @@ SECTIONS
         asm/after_animal_festival_selection.o(.rodata);
         text/new_game_birthday_input.o(.rodata);
         src/farm_map_screen.o(.rodata);
-        text/records_screen.o(.rodata);
-        asm/after_records_screen.o(.rodata);
+        src/records_screen.o(.rodata);
+        src/resource_sprite_renderer.o(.rodata);
+        src/scroll_menu.o(.rodata);
         text/staff_credits.o(.rodata);
         asm/after_staff_credits.o(.rodata);
         text/town_map_1.o(.rodata);
@@ -210,6 +211,8 @@ SECTIONS
         asm/after_intro_startup.o(.rodata);
         graphics/archives/calendar_interface/calendar_interface.o(.rodata);
         asm/after_calendar_interface.o(.rodata);
+        src/records_graphics.o(.rodata);
+        asm/after_records_graphics.o(.rodata);
         src/graphics.o(.rodata);
     } > ROM = 0x00
 

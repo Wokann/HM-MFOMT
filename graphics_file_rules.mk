@@ -143,3 +143,9 @@ $(INTRO_MAPS): %.map.lz: %.map $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 
 $(BUILD)/src/intro_graphics.o: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(TITLE_ARCHIVE).lz"'
 $(BUILD)/src/intro_graphics.o: $(TITLE_ARCHIVE).lz $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS)
+
+RECORDS_ICON_DIR := graphics/others/records_minigame_icons
+RECORDS_ICONS := $(patsubst %.bmp,%.4bpp,$(wildcard $(RECORDS_ICON_DIR)/*.bmp)) \
+    $(patsubst %.pal,%.gbapal,$(wildcard $(RECORDS_ICON_DIR)/*.pal))
+
+$(BUILD)/src/records_graphics.o: $(RECORDS_ICONS)

@@ -41,7 +41,7 @@ include graphics_file_rules.mk
 .PHONY: all $(REGIONS) compare clean tools
 all: $(ROM).gba
 
-$(REGIONS): | $(FARM_MAP_GRAPHICS) $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
+$(REGIONS): | $(RECORDS_ICONS) $(FARM_MAP_GRAPHICS) $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
 	@$(MAKE) REGION=$@ all
 
 compare: all
@@ -63,7 +63,7 @@ SHOP_TEXT_FRAGMENTS := scene_beach_cafe_shop_1.cc scene_blacksmith_shop_1.cc sce
     scene_shelf.cc scene_tool_chest.cc scene_yodel_ranch_shop_1.cc
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
 INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
-    farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc intro_story_scene.cc \
+    farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
     horse_race_1.cc horse_race_2.cc horse_race_medal_exchange_1.cc horse_race_medal_exchange_2.cc \
     entity_actor.cc harvest_sprite_actor.cc npc_entity.cc \
     roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc item_%.cc scene_%_minigame_2.cc
@@ -71,7 +71,7 @@ TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(SHOP_TEXT_FRAGMENTS))
     $(addprefix text/$(REGION)/,$(INCLUDED_TEXT)),$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
 SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
-GRAPHICS_OBJECTS := src/farm_map_graphics.o src/intro_graphics.o src/graphics.o $(patsubst %.c,%.o,$(wildcard graphics/others/font/*.c) $(ARCHIVE_SOURCES))
+GRAPHICS_OBJECTS := src/farm_map_graphics.o src/intro_graphics.o src/records_graphics.o src/graphics.o $(patsubst %.c,%.o,$(wildcard graphics/others/font/*.c) $(ARCHIVE_SOURCES))
 OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(GRAPHICS_OBJECTS)
 -include $(TITLE_OBJECT:.o=.d) $(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS:.o=.d))
 -include $(addprefix $(BUILD)/,$(SOURCE_OBJECTS:.o=.d))

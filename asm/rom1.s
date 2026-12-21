@@ -876,7 +876,28 @@ SelectBarleySchedule:
     .word gText_FarmStatus_WorkAssignment
     .incbin "baserom_jp.gba", 0x68358, 0x68478 - 0x68358
     .word gText_FarmStatus_NotAssigned
-    .incbin "baserom_jp.gba", 0x6847C, 0x69F90 - 0x6847C
+    .incbin "baserom_jp.gba", 0x6847C, 0x6959C - 0x6847C
+    .word gRecordsMinigameTask04Tiles
+    .word gRecordsMinigameTask04Palette
+    .incbin "baserom_jp.gba", 0x695A4, 0x695B4 - 0x695A4
+    .word gRecordsMinigameTask02Tiles
+    .word gRecordsMinigameTask02Palette
+    .incbin "baserom_jp.gba", 0x695BC, 0x695CC - 0x695BC
+    .word gRecordsMinigameTask01Tiles
+    .word gRecordsMinigameTask01Palette
+    .incbin "baserom_jp.gba", 0x695D4, 0x695E4 - 0x695D4
+    .word gRecordsMinigameTask06Tiles
+    .word gRecordsMinigameTask06Palette
+    .incbin "baserom_jp.gba", 0x695EC, 0x695FC - 0x695EC
+    .word gRecordsMinigameTask00Tiles
+    .word gRecordsMinigameTask00Palette
+    .incbin "baserom_jp.gba", 0x69604, 0x69614 - 0x69604
+    .word gRecordsMinigameTask03Tiles
+    .word gRecordsMinigameTask03Palette
+    .incbin "baserom_jp.gba", 0x6961C, 0x696B8 - 0x6961C
+    .word gRecordsMinigameTask05Tiles
+    .word gRecordsMinigameTask05Palette
+    .incbin "baserom_jp.gba", 0x696C0, 0x69F90 - 0x696C0
     .word gText_FarmStatus_EarningsReport
     .incbin "baserom_jp.gba", 0x69F94, 0x69FA4 - 0x69F94
     .word gText_FarmStatus_DayUnit
@@ -1079,7 +1100,9 @@ SelectBarleySchedule:
     .word gText_Records_CentimeterUnit
     .incbin "baserom_jp.gba", 0x7791C, 0x77A3C - 0x7791C
     .word gText_Records_SecondsUnit
-    .incbin "baserom_jp.gba", 0x77A40, 0x77E24 - 0x77A40
+    .incbin "baserom_jp.gba", 0x77A40, 0x77E10 - 0x77A40
+    .word gRecordsScreenMinigameTaskResources
+    .incbin "baserom_jp.gba", 0x77E14, 0x77E24 - 0x77E14
     .word gText_Records_IncomeExpenses
     .incbin "baserom_jp.gba", 0x77E28, 0x77F60 - 0x77E28
     .word gText_Records_HighestAmount
@@ -1113,9 +1136,13 @@ SelectBarleySchedule:
     .word gText_Records_MolesWhacked
     .incbin "baserom_jp.gba", 0x79960, 0x79A88 - 0x79960
     .word gText_Records_FishUnit
-    .incbin "baserom_jp.gba", 0x79A8C, 0x7ABAC - 0x79A8C
+    .incbin "baserom_jp.gba", 0x79A8C, 0x7A0F4 - 0x79A8C
+    .word gRecordsScreenMinigameTaskResources
+    .incbin "baserom_jp.gba", 0x7A0F8, 0x7ABAC - 0x7A0F8
     .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0x7ABB0, 0x7BEB0 - 0x7ABB0
+    .incbin "baserom_jp.gba", 0x7ABB0, 0x7ABF0 - 0x7ABB0
+    .word gScrollMenuDigitGlyphs
+    .incbin "baserom_jp.gba", 0x7ABF4, 0x7BEB0 - 0x7ABF4
     .word gStaffCreditRows
     .incbin "baserom_jp.gba", 0x7BEB4, 0x7CC18 - 0x7BEB4
     .word gText_TownMap_Empty
@@ -2255,7 +2282,9 @@ SelectBarleySchedule:
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
     .word gHorseRacePrizeCatalog
-    .incbin "baserom_jp.gba", 0xE98D0, 0xEB65C - 0xE98D0
+    .incbin "baserom_jp.gba", 0xE98D0, 0xEACD4 - 0xE98D0
+    .word gResourceSpritePackedCellSizes
+    .incbin "baserom_jp.gba", 0xEACD8, 0xEB65C - 0xEACD8
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_jp.gba", 0xEB660, 0xEB69C - 0xEB660
     .word gText_LinkCommunication_SendingGameData
@@ -3167,7 +3196,28 @@ SelectBarleySchedule:
     .word gText_FarmStatus_WorkAssignment
     .incbin "baserom_us.gba", 0x686F4, 0x68814 - 0x686F4
     .word gText_FarmStatus_Padding
-    .incbin "baserom_us.gba", 0x68818, 0x6A320 - 0x68818
+    .incbin "baserom_us.gba", 0x68818, 0x69938 - 0x68818
+    .word gRecordsMinigameTask04Tiles
+    .word gRecordsMinigameTask04Palette
+    .incbin "baserom_us.gba", 0x69940, 0x69950 - 0x69940
+    .word gRecordsMinigameTask02Tiles
+    .word gRecordsMinigameTask02Palette
+    .incbin "baserom_us.gba", 0x69958, 0x69968 - 0x69958
+    .word gRecordsMinigameTask01Tiles
+    .word gRecordsMinigameTask01Palette
+    .incbin "baserom_us.gba", 0x69970, 0x69980 - 0x69970
+    .word gRecordsMinigameTask06Tiles
+    .word gRecordsMinigameTask06Palette
+    .incbin "baserom_us.gba", 0x69988, 0x69998 - 0x69988
+    .word gRecordsMinigameTask00Tiles
+    .word gRecordsMinigameTask00Palette
+    .incbin "baserom_us.gba", 0x699A0, 0x699B0 - 0x699A0
+    .word gRecordsMinigameTask03Tiles
+    .word gRecordsMinigameTask03Palette
+    .incbin "baserom_us.gba", 0x699B8, 0x69A54 - 0x699B8
+    .word gRecordsMinigameTask05Tiles
+    .word gRecordsMinigameTask05Palette
+    .incbin "baserom_us.gba", 0x69A5C, 0x6A320 - 0x69A5C
     .word gText_FarmStatus_BalanceSheet
     .incbin "baserom_us.gba", 0x6A324, 0x6A334 - 0x6A324
     .word gText_FarmStatus_DayUnit
@@ -3351,7 +3401,7 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x76ED4, 0x772FC - 0x76ED4
     .word gText_Records_Other
     .incbin "baserom_us.gba", 0x77300, 0x77308 - 0x77300
-    .word gText_Records_MinigameRecords
+    .word gText_Records_MiniGameRecords
     .incbin "baserom_us.gba", 0x7730C, 0x7764C - 0x7730C
     .word gText_Records_Harvest
     .incbin "baserom_us.gba", 0x77650, 0x77774 - 0x77650
@@ -3359,7 +3409,7 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x77778, 0x7789C - 0x77778
     .word gText_Records_Watering
     .incbin "baserom_us.gba", 0x778A0, 0x779C4 - 0x778A0
-    .word gText_Records_DogDisk
+    .word gText_Records_Frisbee
     .incbin "baserom_us.gba", 0x779C8, 0x77AE8 - 0x779C8
     .word gText_Records_ShippedCountSuffix
     .incbin "baserom_us.gba", 0x77AEC, 0x77C0C - 0x77AEC
@@ -3368,7 +3418,9 @@ SelectBarleySchedule:
     .word gText_Records_CentimeterUnit
     .incbin "baserom_us.gba", 0x77D38, 0x77E5C - 0x77D38
     .word gText_Records_SecondsUnit
-    .incbin "baserom_us.gba", 0x77E60, 0x78244 - 0x77E60
+    .incbin "baserom_us.gba", 0x77E60, 0x78230 - 0x77E60
+    .word gRecordsScreenMinigameTaskResources
+    .incbin "baserom_us.gba", 0x78234, 0x78244 - 0x78234
     .word gText_Records_IncomeExpenses
     .incbin "baserom_us.gba", 0x78248, 0x78380 - 0x78248
     .word gText_Records_HighestAmount
@@ -3393,18 +3445,22 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x790D0, 0x791F8 - 0x790D0
     .word gText_Records_DaysUnit
     .incbin "baserom_us.gba", 0x791FC, 0x7996C - 0x791FC
-    .word gText_Records_DeepestMineFloor
+    .word gText_Records_MineDepth
     .incbin "baserom_us.gba", 0x79970, 0x79A9C - 0x79970
-    .word gText_Records_Padding
+    .word gText_Records_BelowGround
     .incbin "baserom_us.gba", 0x79AA0, 0x79BCC - 0x79AA0
     .word gText_Records_FloorUnit
     .incbin "baserom_us.gba", 0x79BD0, 0x79D74 - 0x79BD0
     .word gText_Records_MolesWhacked
     .incbin "baserom_us.gba", 0x79D78, 0x79EA0 - 0x79D78
     .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_us.gba", 0x79EA4, 0x7AFC0 - 0x79EA4
+    .incbin "baserom_us.gba", 0x79EA4, 0x7A50C - 0x79EA4
+    .word gRecordsScreenMinigameTaskResources
+    .incbin "baserom_us.gba", 0x7A510, 0x7AFC0 - 0x7A510
     .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0x7AFC4, 0x7C2EC - 0x7AFC4
+    .incbin "baserom_us.gba", 0x7AFC4, 0x7B004 - 0x7AFC4
+    .word gScrollMenuDigitGlyphs
+    .incbin "baserom_us.gba", 0x7B008, 0x7C2EC - 0x7B008
     .word gStaffCreditRows
     .incbin "baserom_us.gba", 0x7C2F0, 0x7D058 - 0x7C2F0
     .word gText_TownMap_Empty
@@ -4545,7 +4601,9 @@ SelectBarleySchedule:
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
     .word gHorseRacePrizeCatalog
-    .incbin "baserom_us.gba", 0xE9DC0, 0xEBB4C - 0xE9DC0
+    .incbin "baserom_us.gba", 0xE9DC0, 0xEB1C4 - 0xE9DC0
+    .word gResourceSpritePackedCellSizes
+    .incbin "baserom_us.gba", 0xEB1C8, 0xEBB4C - 0xEB1C8
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_us.gba", 0xEBB50, 0xEBB8C - 0xEBB50
     .word gText_LinkCommunication_SendingGameData
