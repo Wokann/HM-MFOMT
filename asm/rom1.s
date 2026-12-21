@@ -122,7 +122,31 @@ _start:
     .word gText_EmptyUiLabel
     .incbin "baserom_jp.gba", 0x3B71C, 0x3B794 - 0x3B71C
     .word gText_UnnamedSetting
-    .incbin "baserom_jp.gba", 0x3B798, 0x50F40 - 0x3B798
+    .incbin "baserom_jp.gba", 0x3B798, 0x3C92C - 0x3B798
+    .word gMapClockStatusHudSpriteArchive
+    .incbin "baserom_jp.gba", 0x3C930, 0x3C93C - 0x3C930
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3C940, 0x3CFCC - 0x3C940
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3CFD0, 0x3D080 - 0x3CFD0
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D084, 0x3D13C - 0x3D084
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D140, 0x3D1D8 - 0x3D140
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D1DC, 0x3D218 - 0x3D1DC
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D21C, 0x3D27C - 0x3D21C
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D280, 0x3D2F0 - 0x3D280
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D2F4, 0x3D334 - 0x3D2F4
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D338, 0x3D360 - 0x3D338
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D364, 0x3D3EC - 0x3D364
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_jp.gba", 0x3D3F0, 0x50F40 - 0x3D3F0
     .word gText_DecimalText_Space
     .word gText_DecimalText_Minus
     .incbin "baserom_jp.gba", 0x50F48, 0x53C98 - 0x50F48
@@ -1749,7 +1773,35 @@ _start:
     .word gText_EmptyUiLabel
     .incbin "baserom_us.gba", 0x3B8A8, 0x3B920 - 0x3B8A8
     .word gText_UnnamedSetting
-    .incbin "baserom_us.gba", 0x3B924, 0x511E4 - 0x3B924
+    .incbin "baserom_us.gba", 0x3B924, 0x3CA80 - 0x3B924
+    .word gMapClockStatusHudSpriteArchive
+    .incbin "baserom_us.gba", 0x3CA84, 0x3CA90 - 0x3CA84
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3CA94, 0x3D124 - 0x3CA94
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D128, 0x3D168 - 0x3D128
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D16C, 0x3D284 - 0x3D16C
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D288, 0x3D344 - 0x3D288
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D348, 0x3D3E0 - 0x3D348
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D3E4, 0x3D420 - 0x3D3E4
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D424, 0x3D46C - 0x3D424
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D470, 0x3D530 - 0x3D470
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D534, 0x3D598 - 0x3D534
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D59C, 0x3D5D8 - 0x3D59C
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D5DC, 0x3D604 - 0x3D5DC
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D608, 0x3D690 - 0x3D608
+    .word gMapClockStatusGlyphTiles
+    .incbin "baserom_us.gba", 0x3D694, 0x511E4 - 0x3D694
     .word gText_DecimalText_Space
     .word gText_DecimalText_Minus
     .incbin "baserom_us.gba", 0x511EC, 0x53FDC - 0x511EC

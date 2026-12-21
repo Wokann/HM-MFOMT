@@ -22,3 +22,27 @@ $(filter $(FONT_DIR)/special_single_width_c3% $(FONT_DIR)/special_double_width_8
 
 $(FONT_FILES): $(FONT_DIR)/%.1bpp: $(FONT_DIR)/%.padded.1bpp $(FONT_PAD) $(GRAPHICS_RULES)
 	@$(FONT_PAD) $(FONT_TRIM) $< $@ $(FONT_GRID)
+
+CLOCK_DIR := graphics/archives/clock_indicators
+CLOCK_TILES := $(patsubst %.bmp,%.4bpp,$(wildcard $(CLOCK_DIR)/*.$(REGION).bmp))
+CLOCK_PALETTES := $(CLOCK_DIR)/clock_indicators_000.$(REGION).gbapal
+UI_BORDER := graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal
+
+$(BUILD)/src/graphics.o: $(CLOCK_TILES) $(CLOCK_PALETTES) $(UI_BORDER) \
+    graphics/others/clock_font/clock_status_glyphs.$(REGION).4bpp
+ifeq ($(REGION),us)
+$(BUILD)/src/graphics.o: graphics/others/clock_font/tail.bin
+endif
+
+# Resolve regional files in the preprocessed INCBIN paths.
+REGIONAL_IMAGES := $(wildcard graphics/*/*/*.$(REGION).bmp graphics/*/*/*.$(REGION).pal)
+GFX_SELECTION := $(BUILD)/graphics.sed
+$(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
+	@mkdir -p $(@D)
+	@printf '%s\n' $(foreach f,$(sort $(basename $(REGIONAL_IMAGES))),'s@"$(basename $(f))\.\([148]bpp\|gbapal\)"@"$(f).\1"@g') > $@
+
+%.4bpp: %.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
+	@$(GFX_TOOL) $< $@
+
+%.gbapal: %.pal $(GFX_TOOL) $(GRAPHICS_RULES)
+	@$(GFX_TOOL) $< $@

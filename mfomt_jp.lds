@@ -160,6 +160,7 @@ SECTIONS
     ALIGN(4)
     {
         asm/gfx_data.o(.rodata);
+        src/graphics.o(.rodata);
     } > ROM = 0x00
 
     script_data :
