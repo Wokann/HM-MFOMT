@@ -18,6 +18,8 @@ SECTIONS
     .rodata :
     {
         asm/rom2.o(.rodata);
+        src/item.o(.rodata);
+        asm/after_items.o(.rodata);
         data/scripts/script_table.o(.rodata);
         asm/rom3.o(.rodata);
         data/scripts/scripts.o(.rodata);

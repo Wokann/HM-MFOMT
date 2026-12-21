@@ -1,3 +1,6 @@
+.DEFAULT_GOAL := all
+.DELETE_ON_ERROR:
+
 REGION ?= jp
 REGIONS := jp us
 BUILD := build/$(REGION)
@@ -18,15 +21,26 @@ ifeq ($(OS),Windows_NT)
 EXE := .exe
 endif
 HOSTCC ?= gcc
+CPP := arm-none-eabi-cpp
+ifeq ($(MSYSTEM),CLANGARM64)
+CPP := clang --target=arm-none-eabi -mcpu=arm7tdmi -E
+endif
+CC1 := tools/agbcc/bin/agbcc$(EXE)
+CC1PLUS := tools/agbcc/bin/agbcp$(EXE)
+CPPFLAGS := -Itools/agbcc/include -Itools/libagbc++ -Iinclude -Itext/$(REGION) -I. -DREGION_$(LANGUAGE)=1 -Wno-trigraphs -fno-exceptions
+CFLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
+CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
 AS := arm-none-eabi-as
 LD := arm-none-eabi-ld
 OBJCOPY := arm-none-eabi-objcopy
 ASFLAGS := -mcpu=arm7tdmi --defsym REGION_$(LANGUAGE)=1
 
+include make_tools.mk
+
 .PHONY: all $(REGIONS) compare clean tools
 all: $(ROM).gba
 
-$(REGIONS): | $(FOMTSCRIPT)
+$(REGIONS): | $(FOMTSCRIPT) $(TEXT_TOOLS)
 	@$(MAKE) REGION=$@ all
 
 compare: all
@@ -36,11 +50,34 @@ compare: all
 clean:
 	$(RM) -r $(BUILD) $(ROM).gba $(ROM).elf $(ROM).map
 
-include make_tools.mk
-
 SCRIPT_DIR := $(BUILD)/data/scripts
 SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
-OBJECTS := asm/rom1.o asm/rom2.o data/scripts/script_table.o asm/rom3.o data/scripts/scripts.o asm/rom4.o
+OBJECTS := asm/rom1.o asm/rom2.o asm/after_items.o data/scripts/script_table.o asm/rom3.o data/scripts/scripts.o asm/rom4.o
+
+TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
+TEXT_SOURCES := $(filter-out text/$(REGION)/item_%.cc,$(TEXT_SOURCES))
+TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
+OBJECTS += $(TEXT_OBJECTS) src/item.o
+-include $(BUILD)/src/item.d
+-include $(addprefix $(BUILD)/,$(TEXT_OBJECTS:.o=.d))
+
+define COMPILE_SOURCE
+	@mkdir -p $(@D)
+	$(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.o=.d) -MT $@ $< -o $(@:.o=.i)
+	$(TEXT_TOOL) source charmap.txt $(LANGUAGE) $(@:.o=.i) $(@:.o=.text.i)
+	$(1) $(2) -o $(@:.o=.s) $(@:.o=.text.i)
+	$(TEXT_PREPROC) asm $(@:.o=.text.i) $(@:.o=.s)
+	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
+endef
+
+$(BUILD)/text/%.o: text/$(REGION)/%.c charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
+	$(call COMPILE_SOURCE,$(CC1),$(CFLAGS))
+
+$(BUILD)/text/%.o: text/$(REGION)/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
+	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
+
+$(BUILD)/src/%.o: src/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
+	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
 
 -include $(SCRIPT_DIR)/scripts.d
 
