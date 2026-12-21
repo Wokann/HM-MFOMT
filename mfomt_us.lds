@@ -107,13 +107,9 @@ SECTIONS
         src/records_screen.o(.rodata);
         src/resource_sprite_renderer.o(.rodata);
         src/scroll_menu.o(.rodata);
-        text/staff_credits.o(.rodata);
-        asm/after_staff_credits.o(.rodata);
-        text/town_map_1.o(.rodata);
-        asm/after_town_map_1.o(.rodata);
-        text/town_map_2.o(.rodata);
-        asm/after_town_map_2.o(.rodata);
-        text/scene_reference_page.o(.rodata);
+        src/staff_credits.o(.rodata);
+        src/town_map.o(.rodata);
+        src/scene_reference_page.o(.rodata);
         asm/after_scene_reference_page.o(.rodata);
         text/scene_poultry_farm_shop_1.o(.rodata);
         asm/after_scene_poultry_farm_shop_1.o(.rodata);

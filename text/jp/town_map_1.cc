@@ -119,7 +119,7 @@ char const gText_TownMap_HarvestSpritesHomeHours[] =
     "コロボックルの家\r\n"
     "時間…午前　９時～午後　６時";
 
-extern char const gText_TownMap_ZackHouse[] =
+char const gText_TownMap_ZackHouseDescription[] =
     "ザクさんの家\r\n"
     "行商人のホアンさんもここで\r\n"
     "お店を出している。";
@@ -219,7 +219,7 @@ char const gText_TownMap_RoseSquareDescription[] =
 char const gText_TownMap_RoseSquareLabel[] =
     "ローズ広場";
 
-extern char const gText_TownMap_MineralBeach[] =
+char const gText_TownMap_MineralBeachDescription[] =
     "ミネラルビーチ\r\n"
     "カイの海の家が開いている。\r\n"
     "ザクさんの家もここにある。";

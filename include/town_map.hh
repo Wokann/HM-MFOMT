@@ -1,7 +1,88 @@
 #ifndef TOWN_MAP_HH
 #define TOWN_MAP_HH
 
+#include "prelude.h"
+
+// Both lookup records and tree keys store a four-byte-aligned pair of
+// screen coordinates. The final two bytes are padding, not another field.
+struct ALIGN(4) TownMapMarkerPosition {
+    u8 x;
+    u8 y;
+
+    bool operator<(TownMapMarkerPosition const & other) const
+    {
+        return x < other.x || (!(other.x < x) && y < other.y);
+    }
+};
+
+EXTERN_C
+
+struct TownMapHotspot
+{
+    char const * primary_text;
+    char const * alternate_text;
+    u32 map_id;
+    u16 map_x;
+    u16 map_y;
+    u8 min_cursor_x;
+    u8 min_cursor_y;
+    u8 max_cursor_x;
+    u8 max_cursor_y;
+};
+
+// Native Town Map selection scans each subtable until its all-zero record.
+struct TownMapAreaBounds
+{
+    u16 min_x;
+    u16 min_y;
+    u16 max_x;
+    u16 max_y;
+    TownMapMarkerPosition marker_position;
+};
+
+enum
+{
+    TOWN_MAP_AREA_BOUNDS_000_COUNT = 18,
+    TOWN_MAP_AREA_BOUNDS_003_COUNT = 11,
+    TOWN_MAP_AREA_BOUNDS_005_COUNT = 27,
+    TOWN_MAP_AREA_BOUNDS_007_COUNT = 17,
+    TOWN_MAP_AREA_BOUNDS_001_COUNT = 3,
+};
+
+struct TownMapAreaBoundsTables
+{
+    TownMapAreaBounds map_000[TOWN_MAP_AREA_BOUNDS_000_COUNT];
+    TownMapAreaBounds map_003[TOWN_MAP_AREA_BOUNDS_003_COUNT];
+    TownMapAreaBounds map_005[TOWN_MAP_AREA_BOUNDS_005_COUNT];
+    TownMapAreaBounds map_007[TOWN_MAP_AREA_BOUNDS_007_COUNT];
+    TownMapAreaBounds map_001[TOWN_MAP_AREA_BOUNDS_001_COUNT];
+};
+
+extern TownMapAreaBoundsTables const gTownMapAreaBounds;
+
+enum
+{
+    TOWN_MAP_HOTSPOT_COUNT = 40,
+    TOWN_MAP_AREA_LOOKUP_COUNT = 0x3A,
+};
+
+struct TownMapAreaLookup
+{
+    TownMapMarkerPosition marker_position;
+    TownMapAreaBounds const * bounds;
+};
+
+extern TownMapHotspot const gTownMapHotspots[TOWN_MAP_HOTSPOT_COUNT];
+extern u16 const gTownMapResourceIds[];
+extern TownMapAreaLookup const gTownMapAreaLookup[TOWN_MAP_AREA_LOOKUP_COUNT];
+extern TownMapAreaLookup const gTownMapAreaLookupFallback_03ATo139;
+extern TownMapAreaLookup const gTownMapAreaLookupFallback_13ATo239;
+
+EXTERN_C_END
+
 extern char const gText_TownMap_LibraryOpeningHours[];
+extern char const gText_TownMap_KaiSeasideLodgeDescription_2[];
+extern char const gText_TownMap_MineralBeachDescription_2[];
 extern char const gText_TownMap_PlayerFarmNameSuffix[];
 extern char const gText_TownMap_PlayerFarmDescription[];
 extern char const gText_TownMap_PlayerFarmLabel[];
@@ -57,6 +138,7 @@ extern char const gText_TownMap_RearChurchDescription[];
 extern char const gText_TownMap_RearChurchLabel[];
 extern char const gText_TownMap_RoseSquareDescription[];
 extern char const gText_TownMap_RoseSquareLabel[];
+extern char const gText_TownMap_MineralBeachDescription[];
 extern char const gText_TownMap_MineralBeachLabel[];
 extern char const gText_TownMap_SouthMineralTownDescription[];
 extern char const gText_TownMap_SouthMineralTownLabel[];

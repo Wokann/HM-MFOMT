@@ -59,7 +59,7 @@ char const gText_TownMap_EllenHouseLabel[] =
 char const gText_TownMap_MayorHouseLabel[] =
     "Mayor's House";
 
-extern char const gText_TownMap_Supermarket[] =
+char const gText_TownMap_SupermarketDescription[] =
     "Supermarket\r\n"
     "Has many things, including \r\n"
     "seeds and ingredients.";
@@ -69,7 +69,7 @@ char const gText_TownMap_SupermarketHours[] =
     "Hours: 9AM-5PM\r\n"
     "Closed: Tuesdays, Sundays";
 
-extern char const gText_TownMap_MineralClinic[] =
+char const gText_TownMap_MineralClinicDescription[] =
     "Mineral Clinic\r\n"
     "Get examined or buy\r\n"
     "medicine.";
@@ -224,7 +224,7 @@ char const gText_TownMap_RoseSquareDescription[] =
 char const gText_TownMap_RoseSquareLabel[] =
     "Rose Square";
 
-extern char const gText_TownMap_Dock[] =
+char const gText_TownMap_MineralBeachDescription[] =
     "Dock";
 
 char const gText_TownMap_MineralBeachLabel[] =

@@ -1143,24 +1143,54 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x7ABB0, 0x7ABF0 - 0x7ABB0
     .word gScrollMenuDigitGlyphs
     .incbin "baserom_jp.gba", 0x7ABF4, 0x7BEB0 - 0x7ABF4
-    .word gStaffCreditRows
-    .incbin "baserom_jp.gba", 0x7BEB4, 0x7CC18 - 0x7BEB4
+    .word gStaffCreditsLines
+    .incbin "baserom_jp.gba", 0x7BEB4, 0x7CAE4 - 0x7BEB4
+    .word gTownMapHotspots
+    .incbin "baserom_jp.gba", 0x7CAE8, 0x7CB0C - 0x7CAE8
+    .word gTownMapHotspots + 40
+    .incbin "baserom_jp.gba", 0x7CB10, 0x7CB34 - 0x7CB10
+    .word gTownMapHotspots + 20
+    .incbin "baserom_jp.gba", 0x7CB38, 0x7CB90 - 0x7CB38
+    .word gTownMapHotspots
+    .incbin "baserom_jp.gba", 0x7CB94, 0x7CC18 - 0x7CB94
     .word gText_TownMap_Empty
     .incbin "baserom_jp.gba", 0x7CC1C, 0x7CC4C - 0x7CC1C
     .word gText_TownMap_LibraryOpeningHours
-    .incbin "baserom_jp.gba", 0x7CC50, 0x7CC88 - 0x7CC50
-    .word gText_TownMap_SeasideLodge
-    .incbin "baserom_jp.gba", 0x7CC8C, 0x7CCC0 - 0x7CC8C
-    .word gText_TownMap_MineralBeach_2
-    .incbin "baserom_jp.gba", 0x7CCC4, 0x7CD38 - 0x7CCC4
+    .incbin "baserom_jp.gba", 0x7CC50, 0x7CC5C - 0x7CC50
+    .word gTownMapHotspots
+    .incbin "baserom_jp.gba", 0x7CC60, 0x7CC68 - 0x7CC60
+    .word gTownMapHotspots
+    .incbin "baserom_jp.gba", 0x7CC6C, 0x7CC88 - 0x7CC6C
+    .word gText_TownMap_KaiSeasideLodgeDescription_2
+    .incbin "baserom_jp.gba", 0x7CC8C, 0x7CCA0 - 0x7CC8C
+    .word gTownMapHotspots
+    .incbin "baserom_jp.gba", 0x7CCA4, 0x7CCC0 - 0x7CCA4
+    .word gText_TownMap_MineralBeachDescription_2
+    .incbin "baserom_jp.gba", 0x7CCC4, 0x7CCD8 - 0x7CCC4
+    .word gTownMapHotspots
+    .incbin "baserom_jp.gba", 0x7CCDC, 0x7CCF0 - 0x7CCDC
+    .word gTownMapHotspots
+    .incbin "baserom_jp.gba", 0x7CCF4, 0x7CD34 - 0x7CCF4
+    .word gTownMapHotspots
     .word gText_TownMap_Empty
-    .incbin "baserom_jp.gba", 0x7CD3C, 0x7D484 - 0x7CD3C
+    .incbin "baserom_jp.gba", 0x7CD3C, 0x7CE04 - 0x7CD3C
+    .word gTownMapAreaLookup
+    .incbin "baserom_jp.gba", 0x7CE08, 0x7CE20 - 0x7CE08
+    .word gTownMapAreaLookupFallback_03ATo139
+    .incbin "baserom_jp.gba", 0x7CE24, 0x7CE74 - 0x7CE24
+    .word gTownMapAreaLookupFallback_13ATo239
+    .incbin "baserom_jp.gba", 0x7CE78, 0x7D480 - 0x7CE78
+    .word gTownMapResourceIds
     .word gText_TownMap_PlayerFarmNameSuffix
     .word gText_TownMap_PlayerFarmDescription
     .word gText_TownMap_PlayerFarmLabel
-    .incbin "baserom_jp.gba", 0x7D490, 0x7DA8C - 0x7D490
+    .incbin "baserom_jp.gba", 0x7D490, 0x7D774 - 0x7D490
+    .word gTownMapHotspots
+    .incbin "baserom_jp.gba", 0x7D778, 0x7DA8C - 0x7D778
     .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0x7DA90, 0x7E844 - 0x7DA90
+    .incbin "baserom_jp.gba", 0x7DA90, 0x7E634 - 0x7DA90
+    .word gReferencePageInitialEntryIds
+    .incbin "baserom_jp.gba", 0x7E638, 0x7E844 - 0x7E638
     .word gText_ReferencePage_Menu
     .incbin "baserom_jp.gba", 0x7E848, 0x7FC30 - 0x7E848
     .word gText_PoultryShop_PageBreak
@@ -3461,24 +3491,54 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x7AFC4, 0x7B004 - 0x7AFC4
     .word gScrollMenuDigitGlyphs
     .incbin "baserom_us.gba", 0x7B008, 0x7C2EC - 0x7B008
-    .word gStaffCreditRows
-    .incbin "baserom_us.gba", 0x7C2F0, 0x7D058 - 0x7C2F0
+    .word gStaffCreditsLines
+    .incbin "baserom_us.gba", 0x7C2F0, 0x7CF24 - 0x7C2F0
+    .word gTownMapHotspots
+    .incbin "baserom_us.gba", 0x7CF28, 0x7CF4C - 0x7CF28
+    .word gTownMapHotspots + 40
+    .incbin "baserom_us.gba", 0x7CF50, 0x7CF74 - 0x7CF50
+    .word gTownMapHotspots + 20
+    .incbin "baserom_us.gba", 0x7CF78, 0x7CFD0 - 0x7CF78
+    .word gTownMapHotspots
+    .incbin "baserom_us.gba", 0x7CFD4, 0x7D058 - 0x7CFD4
     .word gText_TownMap_Empty
     .incbin "baserom_us.gba", 0x7D05C, 0x7D08C - 0x7D05C
     .word gText_TownMap_LibraryOpeningHours
-    .incbin "baserom_us.gba", 0x7D090, 0x7D0C8 - 0x7D090
-    .word gText_TownMap_SeasideLodge
-    .incbin "baserom_us.gba", 0x7D0CC, 0x7D100 - 0x7D0CC
-    .word gText_TownMap_MineralBeach
-    .incbin "baserom_us.gba", 0x7D104, 0x7D178 - 0x7D104
+    .incbin "baserom_us.gba", 0x7D090, 0x7D09C - 0x7D090
+    .word gTownMapHotspots
+    .incbin "baserom_us.gba", 0x7D0A0, 0x7D0A8 - 0x7D0A0
+    .word gTownMapHotspots
+    .incbin "baserom_us.gba", 0x7D0AC, 0x7D0C8 - 0x7D0AC
+    .word gText_TownMap_KaiSeasideLodgeDescription_2
+    .incbin "baserom_us.gba", 0x7D0CC, 0x7D0E0 - 0x7D0CC
+    .word gTownMapHotspots
+    .incbin "baserom_us.gba", 0x7D0E4, 0x7D100 - 0x7D0E4
+    .word gText_TownMap_MineralBeachDescription_2
+    .incbin "baserom_us.gba", 0x7D104, 0x7D118 - 0x7D104
+    .word gTownMapHotspots
+    .incbin "baserom_us.gba", 0x7D11C, 0x7D130 - 0x7D11C
+    .word gTownMapHotspots
+    .incbin "baserom_us.gba", 0x7D134, 0x7D174 - 0x7D134
+    .word gTownMapHotspots
     .word gText_TownMap_Empty
-    .incbin "baserom_us.gba", 0x7D17C, 0x7D8C4 - 0x7D17C
+    .incbin "baserom_us.gba", 0x7D17C, 0x7D244 - 0x7D17C
+    .word gTownMapAreaLookup
+    .incbin "baserom_us.gba", 0x7D248, 0x7D260 - 0x7D248
+    .word gTownMapAreaLookupFallback_03ATo139
+    .incbin "baserom_us.gba", 0x7D264, 0x7D2B4 - 0x7D264
+    .word gTownMapAreaLookupFallback_13ATo239
+    .incbin "baserom_us.gba", 0x7D2B8, 0x7D8C0 - 0x7D2B8
+    .word gTownMapResourceIds
     .word gText_TownMap_PlayerFarmNameSuffix
     .word gText_TownMap_PlayerFarmDescription
     .word gText_TownMap_PlayerFarmLabel
-    .incbin "baserom_us.gba", 0x7D8D0, 0x7DECC - 0x7D8D0
+    .incbin "baserom_us.gba", 0x7D8D0, 0x7DBB4 - 0x7D8D0
+    .word gTownMapHotspots
+    .incbin "baserom_us.gba", 0x7DBB8, 0x7DECC - 0x7DBB8
     .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0x7DED0, 0x7EC74 - 0x7DED0
+    .incbin "baserom_us.gba", 0x7DED0, 0x7EA74 - 0x7DED0
+    .word gReferencePageInitialEntryIds
+    .incbin "baserom_us.gba", 0x7EA78, 0x7EC74 - 0x7EA78
     .word gText_ReferencePage_Menu
     .incbin "baserom_us.gba", 0x7EC78, 0x80054 - 0x7EC78
     .word gText_PoultryShop_PageBreak

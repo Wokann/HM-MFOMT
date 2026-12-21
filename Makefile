@@ -64,6 +64,7 @@ SHOP_TEXT_FRAGMENTS := scene_beach_cafe_shop_1.cc scene_blacksmith_shop_1.cc sce
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
 INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
     farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
+    staff_credits.cc town_map_1.cc town_map_2.cc scene_reference_page.cc \
     horse_race_1.cc horse_race_2.cc horse_race_medal_exchange_1.cc horse_race_medal_exchange_2.cc \
     entity_actor.cc harvest_sprite_actor.cc npc_entity.cc \
     roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc item_%.cc scene_%_minigame_2.cc
@@ -81,7 +82,7 @@ define COMPILE_SOURCE
 	@mkdir -p $(@D)
 	$(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.o=.d) -MT $@ $< -o $(@:.o=.i)
 	$(if $(filter %.c,$<),sed -i -f $(GFX_SELECTION) $(@:.o=.i) && $(TEXT_PREPROC) incbin $(@:.o=.i))
-	$(TEXT_TOOL) source charmap.txt $(LANGUAGE) $(@:.o=.i) $(@:.o=.text.i)
+	$(TEXT_TOOL) source charmap.txt $(LANGUAGE) $(@:.o=.i) $(@:.o=.text.i) $(FOMT_TEXT_SOURCE_ARGS)
 	$(1) $(2) -o $(@:.o=.s) $(@:.o=.text.i)
 	$(TEXT_PREPROC) asm $(@:.o=.text.i) $(@:.o=.s)
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
@@ -95,6 +96,10 @@ $(BUILD)/text/%.o: text/$(REGION)/%.c charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
 
 $(BUILD)/text/%.o: text/$(REGION)/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
 	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
+
+STAFF_CREDITS_SOURCE := text/$(REGION)/staff_credits.cc
+$(BUILD)/src/staff_credits.o: FOMT_TEXT_SOURCE_ARGS := $(STAFF_CREDITS_SOURCE)
+$(BUILD)/src/staff_credits.o: $(STAFF_CREDITS_SOURCE)
 
 $(BUILD)/src/%.o: src/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
 	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
