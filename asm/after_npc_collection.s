@@ -1,7 +1,8 @@
     .section .rodata
     .balign 4
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x10D280, 0x10D288 - 0x10D280
+    .word gText_CharacterName_Empty
+    .incbin "baserom_jp.gba", 0x10D284, 0x10D288 - 0x10D284
     .word gText_CharacterName_Lillia
     .incbin "baserom_jp.gba", 0x10D28C, 0x10D290 - 0x10D28C
     .word gText_CharacterName_Rick
@@ -69,7 +70,9 @@
     .word gText_CharacterName_Van
     .incbin "baserom_jp.gba", 0x10D38C, 0x10D390 - 0x10D38C
     .word gText_CharacterName_LouOrRuby
-    .incbin "baserom_jp.gba", 0x10D394, 0x10D3A0 - 0x10D394
+    .incbin "baserom_jp.gba", 0x10D394, 0x10D398 - 0x10D394
+    .word gText_CharacterName_Empty
+    .incbin "baserom_jp.gba", 0x10D39C, 0x10D3A0 - 0x10D39C
     .word gText_CharacterName_Staid
     .incbin "baserom_jp.gba", 0x10D3A4, 0x10D3A8 - 0x10D3A4
     .word gText_CharacterName_Nappy
@@ -85,7 +88,8 @@
     .word gText_CharacterName_Timid
     .incbin "baserom_jp.gba", 0x10D3D4, 0x10D960 - 0x10D3D4
 .else
-    .incbin "baserom_us.gba", 0x10CF34, 0x10CF3C - 0x10CF34
+    .word gText_CharacterName_Empty
+    .incbin "baserom_us.gba", 0x10CF38, 0x10CF3C - 0x10CF38
     .word gText_CharacterName_Lillia
     .incbin "baserom_us.gba", 0x10CF40, 0x10CF44 - 0x10CF40
     .word gText_CharacterName_Rick
@@ -153,7 +157,9 @@
     .word gText_NpcName_Van
     .incbin "baserom_us.gba", 0x10D040, 0x10D044 - 0x10D040
     .word gText_NpcName_Ruby
-    .incbin "baserom_us.gba", 0x10D048, 0x10D054 - 0x10D048
+    .incbin "baserom_us.gba", 0x10D048, 0x10D04C - 0x10D048
+    .word gText_CharacterName_Empty
+    .incbin "baserom_us.gba", 0x10D050, 0x10D054 - 0x10D050
     .word gText_CharacterName_Staid
     .incbin "baserom_us.gba", 0x10D058, 0x10D05C - 0x10D058
     .word gText_CharacterName_Nappy

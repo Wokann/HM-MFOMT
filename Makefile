@@ -68,16 +68,17 @@ INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
     scene_carpenter_shop_1.cc scene_carpenter_shop_2.cc scene_yodel_ranch_shop_1.cc scene_yodel_ranch_shop_2.cc \
     scene_refrigerator.cc scene_rucksack.cc scene_shelf.cc scene_tool_chest.cc scene_blacksmith_upgrade.cc \
     scene_gift_wrapping.cc scene_gamecube_link.cc gamecube_link_save.cc scene_cooking_1.cc scene_cooking_2.cc \
-    animal.cc shop_common_1.cc shop_common_2.cc \
+    animal.cc fishing_results_data.cc character_names_empty.cc shop_common_1.cc shop_common_2.cc \
     horse_race_1.cc horse_race_2.cc horse_race_medal_exchange_1.cc horse_race_medal_exchange_2.cc \
     entity_actor.cc harvest_sprite_actor.cc npc_entity.cc \
     roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc item_%.cc scene_%_minigame_2.cc
 TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(INCLUDED_TEXT)),$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
 SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
-GRAPHICS_OBJECTS := src/farm_map_graphics.o src/intro_graphics.o src/records_graphics.o src/graphics.o $(patsubst %.c,%.o,$(wildcard graphics/others/font/*.c) $(ARCHIVE_SOURCES))
-OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(GRAPHICS_OBJECTS)
--include $(TITLE_OBJECT:.o=.d) $(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS:.o=.d))
+C_SRCS := $(wildcard src/*.c graphics/others/font/*.c) $(ARCHIVE_SOURCES)
+C_OBJS := $(C_SRCS:%.c=%.o)
+OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(C_OBJS)
+-include $(TITLE_OBJECT:.o=.d) $(addprefix $(BUILD)/,$(C_OBJS:.o=.d))
 -include $(addprefix $(BUILD)/,$(SOURCE_OBJECTS:.o=.d))
 -include $(addprefix $(BUILD)/,$(TEXT_OBJECTS:.o=.d))
 
@@ -91,7 +92,7 @@ define COMPILE_SOURCE
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 endef
 
-$(TITLE_OBJECT) $(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS)): $(BUILD)/%.o: %.c $(GFX_SELECTION) $(GRAPHICS_RULES) charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
+$(TITLE_OBJECT) $(addprefix $(BUILD)/,$(C_OBJS)): $(BUILD)/%.o: %.c $(GFX_SELECTION) $(GRAPHICS_RULES) charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
 	$(call COMPILE_SOURCE,$(CC1),$(CFLAGS))
 
 $(BUILD)/text/%.o: text/$(REGION)/%.c charmap.txt $(TEXT_TOOLS) $(CC1) Makefile

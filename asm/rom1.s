@@ -2185,7 +2185,41 @@ SelectBarleySchedule:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_jp.gba", 0xA0F40, 0xA0F60 - 0xA0F40
     .word gMapDoorPatches
-    .incbin "baserom_jp.gba", 0xA0F64, 0xA70AC - 0xA0F64
+    .incbin "baserom_jp.gba", 0xA0F64, 0xA1A50 - 0xA0F64
+    .word gFishingRecordNames
+    .incbin "baserom_jp.gba", 0xA1A54, 0xA1E30 - 0xA1A54
+    .word gSpringMineBuriedItemWeights
+    .word gSpringMineBuriedItemCodes
+    .incbin "baserom_jp.gba", 0xA1E38, 0xA1F30 - 0xA1E38
+    .word gSpringMineRockItemCodes
+    .incbin "baserom_jp.gba", 0xA1F34, 0xA1FDC - 0xA1F34
+    .word gSpringMineRockItemWeights
+    .incbin "baserom_jp.gba", 0xA1FE0, 0xA21C0 - 0xA1FE0
+    .word gLakeMineBuriedItemWeights
+    .word gLakeMineBuriedItemCodes
+    .incbin "baserom_jp.gba", 0xA21C8, 0xA22C0 - 0xA21C8
+    .word gLakeMineRockItemCodes
+    .incbin "baserom_jp.gba", 0xA22C4, 0xA2360 - 0xA22C4
+    .word gLakeMineRockItemWeights
+    .incbin "baserom_jp.gba", 0xA2364, 0xA2E1C - 0xA2364
+    .word gLakeMineBuriedItemWeights
+    .word gLakeMineBuriedItemCodes
+    .word gLakeMineRockItemWeights
+    .word gLakeMineRockItemCodes
+    .incbin "baserom_jp.gba", 0xA2E2C, 0xA2E98 - 0xA2E2C
+    .word gSpringMineBuriedItemWeights
+    .word gSpringMineBuriedItemCodes
+    .word gSpringMineRockItemWeights
+    .word gSpringMineRockItemCodes
+    .incbin "baserom_jp.gba", 0xA2EA8, 0xA3460 - 0xA2EA8
+    .word gHarvestSpriteHutPositions
+    .incbin "baserom_jp.gba", 0xA3464, 0xA363C - 0xA3464
+    .word gText_CharacterName_Empty
+    .incbin "baserom_jp.gba", 0xA3640, 0xA369C - 0xA3640
+    .word gText_CharacterName_Empty
+    .incbin "baserom_jp.gba", 0xA36A0, 0xA49F0 - 0xA36A0
+    .word gText_CharacterName_Empty
+    .incbin "baserom_jp.gba", 0xA49F4, 0xA70AC - 0xA49F4
     .word gCalendarUiIndexedResourceArchive
     .incbin "baserom_jp.gba", 0xA70B0, 0xA76C4 - 0xA70B0
     .word gText_Calendar_Festival_NewYearFestival
@@ -4787,7 +4821,41 @@ SelectBarleySchedule:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_us.gba", 0xA1500, 0xA1520 - 0xA1500
     .word gMapDoorPatches
-    .incbin "baserom_us.gba", 0xA1524, 0xA766C - 0xA1524
+    .incbin "baserom_us.gba", 0xA1524, 0xA2010 - 0xA1524
+    .word gFishingRecordNames
+    .incbin "baserom_us.gba", 0xA2014, 0xA23F0 - 0xA2014
+    .word gSpringMineBuriedItemWeights
+    .word gSpringMineBuriedItemCodes
+    .incbin "baserom_us.gba", 0xA23F8, 0xA24F0 - 0xA23F8
+    .word gSpringMineRockItemCodes
+    .incbin "baserom_us.gba", 0xA24F4, 0xA259C - 0xA24F4
+    .word gSpringMineRockItemWeights
+    .incbin "baserom_us.gba", 0xA25A0, 0xA2780 - 0xA25A0
+    .word gLakeMineBuriedItemWeights
+    .word gLakeMineBuriedItemCodes
+    .incbin "baserom_us.gba", 0xA2788, 0xA2880 - 0xA2788
+    .word gLakeMineRockItemCodes
+    .incbin "baserom_us.gba", 0xA2884, 0xA2920 - 0xA2884
+    .word gLakeMineRockItemWeights
+    .incbin "baserom_us.gba", 0xA2924, 0xA33DC - 0xA2924
+    .word gLakeMineBuriedItemWeights
+    .word gLakeMineBuriedItemCodes
+    .word gLakeMineRockItemWeights
+    .word gLakeMineRockItemCodes
+    .incbin "baserom_us.gba", 0xA33EC, 0xA3458 - 0xA33EC
+    .word gSpringMineBuriedItemWeights
+    .word gSpringMineBuriedItemCodes
+    .word gSpringMineRockItemWeights
+    .word gSpringMineRockItemCodes
+    .incbin "baserom_us.gba", 0xA3468, 0xA3A20 - 0xA3468
+    .word gHarvestSpriteHutPositions
+    .incbin "baserom_us.gba", 0xA3A24, 0xA3BFC - 0xA3A24
+    .word gText_CharacterName_Empty
+    .incbin "baserom_us.gba", 0xA3C00, 0xA3C5C - 0xA3C00
+    .word gText_CharacterName_Empty
+    .incbin "baserom_us.gba", 0xA3C60, 0xA4FB0 - 0xA3C60
+    .word gText_CharacterName_Empty
+    .incbin "baserom_us.gba", 0xA4FB4, 0xA766C - 0xA4FB4
     .word gCalendarUiIndexedResourceArchive
     .incbin "baserom_us.gba", 0xA7670, 0xA7C84 - 0xA7670
     .word gText_Calendar_Festival_NewYearFestival

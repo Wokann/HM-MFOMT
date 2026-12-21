@@ -30,7 +30,7 @@ char const gText_FishingRecord_RockTrout[] =
 char const gText_FishingRecord_Scad[] =
     "Scad";
 
-extern char const gText_Fish_FatMinnow[] =
+char const gText_FishingRecord_Fatminnow[] =
     "Fat Minnow";
 
 char const gText_FishingRecord_CherrySalmon[] =
@@ -153,7 +153,7 @@ char const gText_FishingRecord_LargeSalmon[] =
 char const gText_FishingRecord_Snakehead[] =
     "Snakehead";
 
-extern char const gText_Fish_LakeSmelt[] =
+char const gText_FishingRecord_LakeSmelt[] =
     "Lake Smelt";
 
 char const gText_FishingRecord_JapaneseHuchen[] =

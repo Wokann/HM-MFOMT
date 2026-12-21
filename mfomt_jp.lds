@@ -135,8 +135,11 @@ SECTIONS
         src/livestock_day_update_data.o(.rodata);
         src/cursed_tool.o(.rodata);
         src/map_patch_flags.o(.rodata);
-        text/fishing_results_data.o(.rodata);
-        asm/after_fishing_results_data.o(.rodata);
+        src/fishing_results_data.o(.rodata);
+        src/mine_floor_items.o(.rodata);
+        src/harvest_sprite.o(.rodata);
+        src/character_names_empty.o(.rodata);
+        asm/after_character_names_empty.o(.rodata);
         text/npc_collection.o(.rodata);
         asm/after_npc_collection.o(.rodata);
         text/scene_calendar_core_1.o(.rodata);

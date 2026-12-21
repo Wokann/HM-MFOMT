@@ -1,6 +1,10 @@
 #ifndef FISHING_RESULTS_DATA_HH
 #define FISHING_RESULTS_DATA_HH
 
+#include "prelude.h"
+
+#include "constants/fishing.h"
+
 extern char const gText_FishingRecord_PirateFortune[];
 extern char const gText_FishingRecord_FossilOfFish[];
 extern char const gText_FishingRecord_PowerBerry[];
@@ -60,5 +64,7 @@ extern char const gText_FishingRecord_Catfish[];
 extern char const gText_FishingRecord_Carp[];
 extern char const gText_FishingRecord_Coelacanth[];
 extern char const gText_FishingRecord_Squid[];
+
+extern char const * const gFishingRecordNames[FISHING_RECORD_COUNT];
 
 #endif // FISHING_RESULTS_DATA_HH
