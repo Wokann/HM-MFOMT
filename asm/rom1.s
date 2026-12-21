@@ -1,16 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __11ShippingBin
-    .thumb_func
-__11ShippingBin:
-    .incbin "baserom_jp.gba", 0xB100, 0xB140 - 0xB100
-    .word gStartingDisplayedProductList
-    .incbin "baserom_jp.gba", 0xB144, 0xB1DC - 0xB144
-    .word gCropProductList
-    .incbin "baserom_jp.gba", 0xB1E0, 0xB21C - 0xB1E0
-    .word gMineralProductList
-    .incbin "baserom_jp.gba", 0xB220, 0xBBBC - 0xB220
+    .incbin "baserom_jp.gba", 0xB310, 0xBBBC - 0xB310
     .word gRecordPlayerAlbumAudioSequenceIds
     .incbin "baserom_jp.gba", 0xBBC0, 0xBE94 - 0xBBC0
     .global __9FarmHouse
@@ -56,7 +47,14 @@ GetId__C7Article:
     .word gProductInfo
     .incbin "baserom_jp.gba", 0xE18C, 0xE1B4 - 0xE18C
     .word gProductInfo
-    .incbin "baserom_jp.gba", 0xE1B8, 0xE1E0 - 0xE1B8
+    .global GetId__C7Product
+    .thumb_func
+GetId__C7Product:
+    .incbin "baserom_jp.gba", 0xE1B8, 0xE1BC - 0xE1B8
+    .global GetPrice__C7Product
+    .thumb_func
+GetPrice__C7Product:
+    .incbin "baserom_jp.gba", 0xE1BC, 0xE1E0 - 0xE1BC
     .word gProductInfo
     .incbin "baserom_jp.gba", 0xE1E4, 0xE214 - 0xE1E4
     .word gProductInfo
@@ -4575,16 +4573,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __11ShippingBin
-    .thumb_func
-__11ShippingBin:
-    .incbin "baserom_us.gba", 0xB14C, 0xB18C - 0xB14C
-    .word gStartingDisplayedProductList
-    .incbin "baserom_us.gba", 0xB190, 0xB228 - 0xB190
-    .word gCropProductList
-    .incbin "baserom_us.gba", 0xB22C, 0xB268 - 0xB22C
-    .word gMineralProductList
-    .incbin "baserom_us.gba", 0xB26C, 0xBC08 - 0xB26C
+    .incbin "baserom_us.gba", 0xB35C, 0xBC08 - 0xB35C
     .word gRecordPlayerAlbumAudioSequenceIds
     .incbin "baserom_us.gba", 0xBC0C, 0xBEE0 - 0xBC0C
     .global __9FarmHouse
@@ -4630,7 +4619,14 @@ GetId__C7Article:
     .word gProductInfo
     .incbin "baserom_us.gba", 0xE1D8, 0xE200 - 0xE1D8
     .word gProductInfo
-    .incbin "baserom_us.gba", 0xE204, 0xE22C - 0xE204
+    .global GetId__C7Product
+    .thumb_func
+GetId__C7Product:
+    .incbin "baserom_us.gba", 0xE204, 0xE208 - 0xE204
+    .global GetPrice__C7Product
+    .thumb_func
+GetPrice__C7Product:
+    .incbin "baserom_us.gba", 0xE208, 0xE22C - 0xE208
     .word gProductInfo
     .incbin "baserom_us.gba", 0xE230, 0xE260 - 0xE230
     .word gProductInfo

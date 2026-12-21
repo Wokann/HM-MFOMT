@@ -1,7 +1,11 @@
 #include "constants/products.h"
-#include "types.h"
+#include "shipping_bin.hh"
 
-extern u8 const gStartingDisplayedProductList[] =
+#include "utility/algorithm.hh"
+
+// clang-format off
+
+static u8 const sStartingDisplayedProductList[] =
 {
     PRODUCT_TURNIP,
     PRODUCT_POTATO,
@@ -27,7 +31,7 @@ extern u8 const gStartingDisplayedProductList[] =
     PRODUCT_CHOCOLATE,
 };
 
-extern u8 const gCropProductList[] =
+static u8 const sCropProductList[] =
 {
     PRODUCT_TURNIP,
     PRODUCT_POTATO,
@@ -46,7 +50,7 @@ extern u8 const gCropProductList[] =
     PRODUCT_SPINACH,
 };
 
-extern u8 const gMineralProductList[] =
+static u8 const sMineralProductList[] =
 {
     PRODUCT_JUNK_ORE,
     PRODUCT_COPPER,
@@ -69,3 +73,128 @@ extern u8 const gMineralProductList[] =
     PRODUCT_AGATE,
     PRODUCT_AMETHYST,
 };
+
+// clang-format on
+
+ShippingBin::ShippingBin()
+    : value_shipped(0)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sStartingDisplayedProductList); ++i)
+        product_stats[sStartingDisplayedProductList[i]].ForceEnableDisplay();
+}
+
+u32 ShippingBin::GetValueShipped() const
+{
+    return value_shipped;
+}
+
+bool ShippingBin::IsDisplayEnabled(int product_id) const
+{
+    if (product_id < NUM_PRODUCTS)
+        return product_stats[product_id].IsDisplayEnabled();
+
+    return false;
+}
+
+u32 ShippingBin::GetAmountShipped(int product_id) const
+{
+    if (product_id < NUM_PRODUCTS)
+        return product_stats[product_id].GetAmountShipped();
+
+    return 0;
+}
+
+bool ShippingBin::HasShippedOneOfEachProduct() const
+{
+    for (u32 i = 0; i < NUM_PRODUCTS; ++i)
+    {
+        if (!product_stats[i].IsDisplayEnabled() || product_stats[i].GetAmountShipped() == 0)
+            return false;
+    }
+
+    return true;
+}
+
+bool ShippingBin::HasShippedOneOfEachCrop() const
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sCropProductList); ++i)
+    {
+        u32 product_id = sCropProductList[i];
+
+        if (!product_stats[product_id].IsDisplayEnabled() || product_stats[product_id].GetAmountShipped() == 0)
+            return false;
+    }
+
+    return true;
+}
+
+bool ShippingBin::HasShippedOneOfEachMineral() const
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sMineralProductList); ++i)
+    {
+        u32 product_id = sMineralProductList[i];
+
+        if (!product_stats[product_id].IsDisplayEnabled() || product_stats[product_id].GetAmountShipped() == 0)
+            return false;
+    }
+
+    return true;
+}
+
+void ShippingBin::Ship(Product const & slot)
+{
+    u32 price = slot.GetPrice();
+
+    if (price > 0)
+    {
+        product_stats[slot.GetId()].ShipOne();
+
+        u32 const old_value_shipped = value_shipped;
+        value_shipped = old_value_shipped + Min<u32>(MAX_VALUE_TRACKED - old_value_shipped, price);
+    }
+}
+
+void ShippingBin::ResetValueShipped()
+{
+    value_shipped = 0;
+}
+
+void ShippingBin::ForceEnableDisplay(int product_id)
+{
+    if (product_id < NUM_PRODUCTS)
+        product_stats[product_id].ForceEnableDisplay();
+}
+
+ShippingBin::StatEnt::StatEnt()
+{
+    amount_shipped = 0;
+    display_enabled = false;
+}
+
+bool ShippingBin::StatEnt::IsDisplayEnabled() const
+{
+    return display_enabled;
+}
+
+u32 ShippingBin::StatEnt::GetAmountShipped() const
+{
+    if (display_enabled)
+        return amount_shipped;
+
+    return 0;
+}
+
+void ShippingBin::StatEnt::ShipOne()
+{
+    if (!display_enabled)
+        display_enabled = true;
+
+    if (amount_shipped < MAX_AMOUNT_TRACKED)
+        amount_shipped++;
+}
+
+void ShippingBin::StatEnt::ForceEnableDisplay()
+{
+    if (!display_enabled)
+        display_enabled = true;
+}
