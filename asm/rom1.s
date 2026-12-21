@@ -294,7 +294,29 @@ _start:
     .word gPlayerSpritePaletteKinds
     .incbin "baserom_jp.gba", 0x2B418, 0x2B8AC - 0x2B418
     .word gPortraitArchivePaletteTrailer
-    .incbin "baserom_jp.gba", 0x2B8B0, 0x2C0DC - 0x2B8B0
+    .incbin "baserom_jp.gba", 0x2B8B0, 0x2B8B8 - 0x2B8B0
+    .word gPlayerOutfitPinkFatiguePalette
+    .incbin "baserom_jp.gba", 0x2B8BC, 0x2B8C4 - 0x2B8BC
+    .word gPlayerOutfitGreenFatiguePalette
+    .incbin "baserom_jp.gba", 0x2B8C8, 0x2B8D0 - 0x2B8C8
+    .word gPlayerOutfitOrangeFatiguePalette
+    .incbin "baserom_jp.gba", 0x2B8D4, 0x2B8DC - 0x2B8D4
+    .word gPlayerOutfitWhiteFatiguePalette
+    .incbin "baserom_jp.gba", 0x2B8E0, 0x2B8F4 - 0x2B8E0
+    .word gPlayerOutfitRedFatiguePalette
+    .incbin "baserom_jp.gba", 0x2B8F8, 0x2B95C - 0x2B8F8
+    .word gPlayerOutfitBluePalette
+    .incbin "baserom_jp.gba", 0x2B960, 0x2B968 - 0x2B960
+    .word gPlayerOutfitPinkPalette
+    .incbin "baserom_jp.gba", 0x2B96C, 0x2B974 - 0x2B96C
+    .word gPlayerOutfitGreenPalette
+    .incbin "baserom_jp.gba", 0x2B978, 0x2B980 - 0x2B978
+    .word gPlayerOutfitOrangePalette
+    .incbin "baserom_jp.gba", 0x2B984, 0x2B998 - 0x2B984
+    .word gPlayerOutfitWhitePalette
+    .incbin "baserom_jp.gba", 0x2B99C, 0x2BA24 - 0x2B99C
+    .word gPlayerOutfitRedPalette
+    .incbin "baserom_jp.gba", 0x2BA28, 0x2C0DC - 0x2BA28
     .word gFarmingTutorialPlayerSpritePaletteKinds
     .incbin "baserom_jp.gba", 0x2C0E0, 0x2C580 - 0x2C0E0
     .word gPlayerToolActionParameters
@@ -710,7 +732,21 @@ SelectBarleySchedule:
     .word gFrisbeeContestantPaletteResourceIds
     .incbin "baserom_jp.gba", 0x57A28, 0x58A70 - 0x57A28
     .word gFrisbeeContestantPaletteResourceIds
-    .incbin "baserom_jp.gba", 0x58A74, 0x5A924 - 0x58A74
+    .incbin "baserom_jp.gba", 0x58A74, 0x58C08 - 0x58A74
+    .word gPlayerOutfitBluePalette
+    .incbin "baserom_jp.gba", 0x58C0C, 0x58D14 - 0x58C0C
+    .word gPlayerOutfitPinkPalette
+    .incbin "baserom_jp.gba", 0x58D18, 0x58E20 - 0x58D18
+    .word gPlayerOutfitGreenPalette
+    .incbin "baserom_jp.gba", 0x58E24, 0x58F2C - 0x58E24
+    .word gPlayerOutfitOrangePalette
+    .incbin "baserom_jp.gba", 0x58F30, 0x59038 - 0x58F30
+    .word gPlayerOutfitWhitePalette
+    .incbin "baserom_jp.gba", 0x5903C, 0x59144 - 0x5903C
+    .word gPlayerOutfitRedPalette
+    .incbin "baserom_jp.gba", 0x59148, 0x5922C - 0x59148
+    .word gPlayerOutfitBluePalette
+    .incbin "baserom_jp.gba", 0x59230, 0x5A924 - 0x59230
     .word gAnimalFestivalRandomRangePairs
     .incbin "baserom_jp.gba", 0x5A928, 0x5A9DC - 0x5A928
     .word gAnimalFestivalRandomRangePairs + 12
@@ -774,7 +810,19 @@ SelectBarleySchedule:
     .word gText_HorseRace_TicketPurchaseMedalsToWin
     .incbin "baserom_jp.gba", 0x5CD4C, 0x5CE40 - 0x5CD4C
     .word gHorseRaceTicketControls
-    .incbin "baserom_jp.gba", 0x5CE44, 0x5F364 - 0x5CE44
+    .incbin "baserom_jp.gba", 0x5CE44, 0x5E0AC - 0x5CE44
+    .word gPlayerOutfitBluePalette
+    .incbin "baserom_jp.gba", 0x5E0B0, 0x5E0C0 - 0x5E0B0
+    .word gPlayerOutfitPinkPalette
+    .incbin "baserom_jp.gba", 0x5E0C4, 0x5E0C8 - 0x5E0C4
+    .word gPlayerOutfitGreenPalette
+    .incbin "baserom_jp.gba", 0x5E0CC, 0x5E0F0 - 0x5E0CC
+    .word gPlayerOutfitOrangePalette
+    .incbin "baserom_jp.gba", 0x5E0F4, 0x5E124 - 0x5E0F4
+    .word gPlayerOutfitWhitePalette
+    .incbin "baserom_jp.gba", 0x5E128, 0x5E4C8 - 0x5E128
+    .word gPlayerOutfitRedPalette
+    .incbin "baserom_jp.gba", 0x5E4CC, 0x5F364 - 0x5E4CC
     .word gHorseRaceContestantBoostProbabilities
     .incbin "baserom_jp.gba", 0x5F368, 0x5FB54 - 0x5F368
     .word gUiNavigationArrowArchive
@@ -3127,13 +3175,37 @@ SelectBarleySchedule:
     .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing
     .incbin "baserom_jp.gba", 0xBF29C, 0xBFCD0 - 0xBF29C
     .word gChickenFestivalArenaDecorationPositions
-    .incbin "baserom_jp.gba", 0xBFCD4, 0xC0BE8 - 0xBFCD4
+    .incbin "baserom_jp.gba", 0xBFCD4, 0xC02F4 - 0xBFCD4
+    .word gPlayerOutfitBluePalette
+    .incbin "baserom_jp.gba", 0xC02F8, 0xC0438 - 0xC02F8
+    .word gPlayerOutfitPinkPalette
+    .incbin "baserom_jp.gba", 0xC043C, 0xC0540 - 0xC043C
+    .word gPlayerOutfitGreenPalette
+    .incbin "baserom_jp.gba", 0xC0544, 0xC0648 - 0xC0544
+    .word gPlayerOutfitOrangePalette
+    .incbin "baserom_jp.gba", 0xC064C, 0xC0750 - 0xC064C
+    .word gPlayerOutfitWhitePalette
+    .incbin "baserom_jp.gba", 0xC0754, 0xC0834 - 0xC0754
+    .word gPlayerOutfitRedPalette
+    .incbin "baserom_jp.gba", 0xC0838, 0xC0BE8 - 0xC0838
     .word gUnk_080BB890FirstValues
     .incbin "baserom_jp.gba", 0xC0BEC, 0xC0C0C - 0xC0BEC
     .word gUnk_080BB890TableValues
     .incbin "baserom_jp.gba", 0xC0C10, 0xC0C20 - 0xC0C10
     .word gUnk_080BB890LastValues
-    .incbin "baserom_jp.gba", 0xC0C24, 0xC1D58 - 0xC0C24
+    .incbin "baserom_jp.gba", 0xC0C24, 0xC11D0 - 0xC0C24
+    .word gPlayerOutfitBluePalette
+    .incbin "baserom_jp.gba", 0xC11D4, 0xC12D4 - 0xC11D4
+    .word gPlayerOutfitPinkPalette
+    .incbin "baserom_jp.gba", 0xC12D8, 0xC13D8 - 0xC12D8
+    .word gPlayerOutfitGreenPalette
+    .incbin "baserom_jp.gba", 0xC13DC, 0xC14DC - 0xC13DC
+    .word gPlayerOutfitOrangePalette
+    .incbin "baserom_jp.gba", 0xC14E0, 0xC15E0 - 0xC14E0
+    .word gPlayerOutfitWhitePalette
+    .incbin "baserom_jp.gba", 0xC15E4, 0xC16E4 - 0xC15E4
+    .word gPlayerOutfitRedPalette
+    .incbin "baserom_jp.gba", 0xC16E8, 0xC1D58 - 0xC16E8
     .word gChickenFestivalResultDecorationPositions
     .incbin "baserom_jp.gba", 0xC1D5C, 0xC2618 - 0xC1D5C
     .word gCommonIndexedResourceArchive
@@ -4018,29 +4090,29 @@ ply_xswee:
     .incbin "baserom_us.gba", 0x2B3DC, 0x2B5A0 - 0x2B3DC
     .word gPlayerSpritePaletteKinds
     .incbin "baserom_us.gba", 0x2B5A4, 0x2BA38 - 0x2B5A4
-    .word gPortraitArchivePaletteTrailer + 0x160
-    .incbin "baserom_us.gba", 0x2BA3C, 0x2BA44 - 0x2BA3C
-    .word gPortraitArchivePaletteTrailer + 0x20
-    .incbin "baserom_us.gba", 0x2BA48, 0x2BA50 - 0x2BA48
-    .word gPortraitArchivePaletteTrailer + 0x60
-    .incbin "baserom_us.gba", 0x2BA54, 0x2BA5C - 0x2BA54
-    .word gPortraitArchivePaletteTrailer + 0xA0
-    .incbin "baserom_us.gba", 0x2BA60, 0x2BA68 - 0x2BA60
-    .word gPortraitArchivePaletteTrailer + 0xE0
-    .incbin "baserom_us.gba", 0x2BA6C, 0x2BA80 - 0x2BA6C
-    .word gPortraitArchivePaletteTrailer + 0x120
-    .incbin "baserom_us.gba", 0x2BA84, 0x2BAE8 - 0x2BA84
-    .word gPortraitArchivePaletteTrailer + 0x140
-    .incbin "baserom_us.gba", 0x2BAEC, 0x2BAF4 - 0x2BAEC
     .word gPortraitArchivePaletteTrailer
+    .incbin "baserom_us.gba", 0x2BA3C, 0x2BA44 - 0x2BA3C
+    .word gPlayerOutfitPinkFatiguePalette
+    .incbin "baserom_us.gba", 0x2BA48, 0x2BA50 - 0x2BA48
+    .word gPlayerOutfitGreenFatiguePalette
+    .incbin "baserom_us.gba", 0x2BA54, 0x2BA5C - 0x2BA54
+    .word gPlayerOutfitOrangeFatiguePalette
+    .incbin "baserom_us.gba", 0x2BA60, 0x2BA68 - 0x2BA60
+    .word gPlayerOutfitWhiteFatiguePalette
+    .incbin "baserom_us.gba", 0x2BA6C, 0x2BA80 - 0x2BA6C
+    .word gPlayerOutfitRedFatiguePalette
+    .incbin "baserom_us.gba", 0x2BA84, 0x2BAE8 - 0x2BA84
+    .word gPlayerOutfitBluePalette
+    .incbin "baserom_us.gba", 0x2BAEC, 0x2BAF4 - 0x2BAEC
+    .word gPlayerOutfitPinkPalette
     .incbin "baserom_us.gba", 0x2BAF8, 0x2BB00 - 0x2BAF8
-    .word gPortraitArchivePaletteTrailer + 0x40
+    .word gPlayerOutfitGreenPalette
     .incbin "baserom_us.gba", 0x2BB04, 0x2BB0C - 0x2BB04
-    .word gPortraitArchivePaletteTrailer + 0x80
+    .word gPlayerOutfitOrangePalette
     .incbin "baserom_us.gba", 0x2BB10, 0x2BB24 - 0x2BB10
-    .word gPortraitArchivePaletteTrailer + 0xC0
+    .word gPlayerOutfitWhitePalette
     .incbin "baserom_us.gba", 0x2BB28, 0x2BBB0 - 0x2BB28
-    .word gPortraitArchivePaletteTrailer + 0x100
+    .word gPlayerOutfitRedPalette
     .incbin "baserom_us.gba", 0x2BBB4, 0x2C268 - 0x2BBB4
     .word gFarmingTutorialPlayerSpritePaletteKinds
     .incbin "baserom_us.gba", 0x2C26C, 0x2C70C - 0x2C26C
@@ -4462,19 +4534,19 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x57D64, 0x58DAC - 0x57D64
     .word gFrisbeeContestantPaletteResourceIds
     .incbin "baserom_us.gba", 0x58DB0, 0x58F44 - 0x58DB0
-    .word gPortraitArchivePaletteTrailer + 0x140
+    .word gPlayerOutfitBluePalette
     .incbin "baserom_us.gba", 0x58F48, 0x59050 - 0x58F48
-    .word gPortraitArchivePaletteTrailer
+    .word gPlayerOutfitPinkPalette
     .incbin "baserom_us.gba", 0x59054, 0x5915C - 0x59054
-    .word gPortraitArchivePaletteTrailer + 0x40
+    .word gPlayerOutfitGreenPalette
     .incbin "baserom_us.gba", 0x59160, 0x59268 - 0x59160
-    .word gPortraitArchivePaletteTrailer + 0x80
+    .word gPlayerOutfitOrangePalette
     .incbin "baserom_us.gba", 0x5926C, 0x59374 - 0x5926C
-    .word gPortraitArchivePaletteTrailer + 0xC0
+    .word gPlayerOutfitWhitePalette
     .incbin "baserom_us.gba", 0x59378, 0x59480 - 0x59378
-    .word gPortraitArchivePaletteTrailer + 0x100
+    .word gPlayerOutfitRedPalette
     .incbin "baserom_us.gba", 0x59484, 0x59568 - 0x59484
-    .word gPortraitArchivePaletteTrailer + 0x140
+    .word gPlayerOutfitBluePalette
     .incbin "baserom_us.gba", 0x5956C, 0x5AC60 - 0x5956C
     .word gAnimalFestivalRandomRangePairs
     .incbin "baserom_us.gba", 0x5AC64, 0x5AD18 - 0x5AC64
@@ -4540,17 +4612,17 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x5D08C, 0x5D180 - 0x5D08C
     .word gHorseRaceTicketControls
     .incbin "baserom_us.gba", 0x5D184, 0x5E430 - 0x5D184
-    .word gPortraitArchivePaletteTrailer + 0x140
+    .word gPlayerOutfitBluePalette
     .incbin "baserom_us.gba", 0x5E434, 0x5E444 - 0x5E434
-    .word gPortraitArchivePaletteTrailer
+    .word gPlayerOutfitPinkPalette
     .incbin "baserom_us.gba", 0x5E448, 0x5E44C - 0x5E448
-    .word gPortraitArchivePaletteTrailer + 0x40
+    .word gPlayerOutfitGreenPalette
     .incbin "baserom_us.gba", 0x5E450, 0x5E474 - 0x5E450
-    .word gPortraitArchivePaletteTrailer + 0x80
+    .word gPlayerOutfitOrangePalette
     .incbin "baserom_us.gba", 0x5E478, 0x5E4A8 - 0x5E478
-    .word gPortraitArchivePaletteTrailer + 0xC0
+    .word gPlayerOutfitWhitePalette
     .incbin "baserom_us.gba", 0x5E4AC, 0x5E84C - 0x5E4AC
-    .word gPortraitArchivePaletteTrailer + 0x100
+    .word gPlayerOutfitRedPalette
     .incbin "baserom_us.gba", 0x5E850, 0x5F6E8 - 0x5E850
     .word gHorseRaceContestantBoostProbabilities
     .incbin "baserom_us.gba", 0x5F6EC, 0x5FED8 - 0x5F6EC
@@ -6908,17 +6980,17 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0xBF844, 0xC0278 - 0xBF844
     .word gChickenFestivalArenaDecorationPositions
     .incbin "baserom_us.gba", 0xC027C, 0xC089C - 0xC027C
-    .word gPortraitArchivePaletteTrailer + 0x140
+    .word gPlayerOutfitBluePalette
     .incbin "baserom_us.gba", 0xC08A0, 0xC09E0 - 0xC08A0
-    .word gPortraitArchivePaletteTrailer
+    .word gPlayerOutfitPinkPalette
     .incbin "baserom_us.gba", 0xC09E4, 0xC0AE8 - 0xC09E4
-    .word gPortraitArchivePaletteTrailer + 0x40
+    .word gPlayerOutfitGreenPalette
     .incbin "baserom_us.gba", 0xC0AEC, 0xC0BF0 - 0xC0AEC
-    .word gPortraitArchivePaletteTrailer + 0x80
+    .word gPlayerOutfitOrangePalette
     .incbin "baserom_us.gba", 0xC0BF4, 0xC0CF8 - 0xC0BF4
-    .word gPortraitArchivePaletteTrailer + 0xC0
+    .word gPlayerOutfitWhitePalette
     .incbin "baserom_us.gba", 0xC0CFC, 0xC0DDC - 0xC0CFC
-    .word gPortraitArchivePaletteTrailer + 0x100
+    .word gPlayerOutfitRedPalette
     .incbin "baserom_us.gba", 0xC0DE0, 0xC1190 - 0xC0DE0
     .word gUnk_080BB890FirstValues
     .incbin "baserom_us.gba", 0xC1194, 0xC11B4 - 0xC1194
@@ -6926,17 +6998,17 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0xC11B8, 0xC11C8 - 0xC11B8
     .word gUnk_080BB890LastValues
     .incbin "baserom_us.gba", 0xC11CC, 0xC1778 - 0xC11CC
-    .word gPortraitArchivePaletteTrailer + 0x140
+    .word gPlayerOutfitBluePalette
     .incbin "baserom_us.gba", 0xC177C, 0xC187C - 0xC177C
-    .word gPortraitArchivePaletteTrailer
+    .word gPlayerOutfitPinkPalette
     .incbin "baserom_us.gba", 0xC1880, 0xC1980 - 0xC1880
-    .word gPortraitArchivePaletteTrailer + 0x40
+    .word gPlayerOutfitGreenPalette
     .incbin "baserom_us.gba", 0xC1984, 0xC1A84 - 0xC1984
-    .word gPortraitArchivePaletteTrailer + 0x80
+    .word gPlayerOutfitOrangePalette
     .incbin "baserom_us.gba", 0xC1A88, 0xC1B88 - 0xC1A88
-    .word gPortraitArchivePaletteTrailer + 0xC0
+    .word gPlayerOutfitWhitePalette
     .incbin "baserom_us.gba", 0xC1B8C, 0xC1C8C - 0xC1B8C
-    .word gPortraitArchivePaletteTrailer + 0x100
+    .word gPlayerOutfitRedPalette
     .incbin "baserom_us.gba", 0xC1C90, 0xC2300 - 0xC1C90
     .word gChickenFestivalResultDecorationPositions
     .incbin "baserom_us.gba", 0xC2304, 0xC2BC0 - 0xC2304

@@ -357,7 +357,7 @@ SECTIONS
     ALIGN(4)
     {
         src/farm_map_graphics.o(.rodata);
-        asm/opening_maps.o(.rodata);
+        src/opening_map_graphics.o(.rodata);
         src/map_graphics.o(.rodata);
         graphics/archives/emotion_bubbles/emotion_bubbles.o(.rodata);
         asm/after_emotion_bubbles.o(.rodata);

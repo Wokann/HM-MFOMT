@@ -175,7 +175,10 @@ graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp \
 $(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
 
 MAP_DATA_SOURCE_DIR := graphics/maps
-MAP_GRAPHICS_OBJECTS := $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/map_graphics.o
+MAP_GRAPHICS_OBJECTS := $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/opening_map_graphics.o $(BUILD)/src/map_graphics.o
+ifeq ($(REGION),jp)
+MAP_GRAPHICS_OBJECTS += $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
+endif
 MAP_GRAPHICS_DEPS := $(MAP_GRAPHICS_OBJECTS:.o=.assets.mk)
 
 # Scan the expanded frame lists and archive includes for generated assets.
@@ -483,3 +486,18 @@ $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_1.map.lz:
 $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,8 --filter=3
 $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
 $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,6 --filter=3
+
+$(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_player_home_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
+$(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_player_home_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_1/opening_advertisement_montage_1_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange --filter=4
+$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_1/opening_advertisement_montage_1_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,9 --filter=3
+$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_2/opening_advertisement_montage_2_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8 --tie=exchange --filter=4
+$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_2/opening_advertisement_montage_2_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_3/opening_advertisement_montage_3_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,9 --tie=reverse
+$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_3/opening_advertisement_montage_3_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_4/opening_advertisement_montage_4_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,9 --tie=quick --filter=3
+$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_4/opening_advertisement_montage_4_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(MAP_DATA_SOURCE_DIR)/opening_phone_call_scene/opening_phone_call_scene_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,7 --filter=3
+$(MAP_DATA_SOURCE_DIR)/opening_phone_call_scene/opening_phone_call_scene_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,11,14 --greedy --tie=exchange --filter=1
+$(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8

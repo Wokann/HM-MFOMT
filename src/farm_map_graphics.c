@@ -123,6 +123,41 @@ const u16 gFarmMapBarnLevel0AlternateTilemap[] ALIGN(4) = INCBIN_U16("graphics/o
 
 #include "graphics/archives/dialogue_portraits/dialogue_portraits.c"
 
+#if defined(REGION_US)
+const u16 gPlayerOutfitPinkPalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_pink.gbapal");
+
+const u16 gPlayerOutfitPinkFatiguePalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_pink_fatigue.gbapal");
+
+const u16 gPlayerOutfitGreenPalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_green.gbapal");
+
+const u16 gPlayerOutfitGreenFatiguePalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_green_fatigue.gbapal");
+
+const u16 gPlayerOutfitOrangePalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_orange.gbapal");
+
+const u16 gPlayerOutfitOrangeFatiguePalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_orange_fatigue.gbapal");
+
+const u16 gPlayerOutfitWhitePalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_white.gbapal");
+
+const u16 gPlayerOutfitWhiteFatiguePalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_white_fatigue.gbapal");
+
+const u16 gPlayerOutfitRedPalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_red.gbapal");
+
+const u16 gPlayerOutfitRedFatiguePalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_red_fatigue.gbapal");
+
+const u16 gPlayerOutfitBluePalette[] =
+    INCBIN_U16("graphics/archives/actors/player_outfit_blue.gbapal");
+#endif
+
 const u16 gPortraitArchivePaletteTrailer[] =
     INCBIN_U16("graphics/archives/dialogue_portraits/palette_trailer.gbapal");
 

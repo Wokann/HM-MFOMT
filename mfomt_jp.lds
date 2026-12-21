@@ -388,7 +388,9 @@ SECTIONS
     ALIGN(4)
     {
         asm/gfx_data_extend.jp.o(.rodata);
-        asm/opening_maps.o(.rodata);
+        src/player_outfit_palettes.jp.o(.rodata);
+        src/opening_map_graphics.o(.rodata);
+        src/player_fatigue_palettes.jp.o(.rodata);
     } > ROM = 0x00
 
     lib_rodata :

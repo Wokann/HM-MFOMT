@@ -44,7 +44,7 @@ include audio_rules.mk
 .PHONY: all $(REGIONS) compare clean tools
 all: $(ROM).gba
 
-$(REGIONS): | $(filter-out %.jp.gbapal %.us.gbapal,$(MAP_GRAPHICS)) \
+$(REGIONS): | $(MAP_GRAPHICS) \
     $(ALL_MID_ASM) $(DIRECT_SOUND_BINS) $(RECORDS_ICONS) $(INTRO_MAPS) \
     $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
 	@$(MAKE) REGION=$@ all
@@ -89,7 +89,8 @@ INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
 TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(INCLUDED_TEXT)),$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
 SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
-C_SRCS := $(wildcard src/*.c graphics/others/font/*.c) $(ARCHIVE_SOURCES)
+C_SRCS := $(filter-out $(addprefix %.,$(addsuffix .c,$(REGIONS))),$(wildcard src/*.c))
+C_SRCS += $(wildcard src/*.$(REGION).c graphics/others/font/*.c) $(ARCHIVE_SOURCES)
 C_OBJS := $(C_SRCS:%.c=%.o)
 OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(C_OBJS)
 -include $(TITLE_OBJECT:.o=.d) $(addprefix $(BUILD)/,$(C_OBJS:.o=.d))
