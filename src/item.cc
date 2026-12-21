@@ -1,5 +1,7 @@
 #include "item.hh"
 
+extern char const gBadAllocBeforeItemNames[] = "bad_alloc";
+
 #include FOMT_TEXT_INCLUDE(item_1.cc)
 
 ToolInfo const gToolInfo[] = {

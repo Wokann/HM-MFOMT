@@ -96,7 +96,15 @@ _start:
     .word gFieldPlotSnowstormRules
     .incbin "baserom_jp.gba", 0xAA58, 0xAFAC - 0xAA58
     .word gFieldPlotTypeDefinitions
-    .incbin "baserom_jp.gba", 0xAFB0, 0xE324 - 0xAFB0
+    .incbin "baserom_jp.gba", 0xAFB0, 0xB140 - 0xAFB0
+    .word gStartingDisplayedProductList
+    .incbin "baserom_jp.gba", 0xB144, 0xB1DC - 0xB144
+    .word gCropProductList
+    .incbin "baserom_jp.gba", 0xB1E0, 0xB21C - 0xB1E0
+    .word gMineralProductList
+    .incbin "baserom_jp.gba", 0xB220, 0xBBBC - 0xB220
+    .word gRecordPlayerAlbumAudioSequenceIds
+    .incbin "baserom_jp.gba", 0xBBC0, 0xE324 - 0xBBC0
     .word gText_Calendar_SeasonNames
     .incbin "baserom_jp.gba", 0xE328, 0xE344 - 0xE328
     .word gText_Calendar_WeekdayNames
@@ -1786,7 +1794,15 @@ _start:
     .word gFieldPlotSnowstormRules
     .incbin "baserom_us.gba", 0xAAA4, 0xAFF8 - 0xAAA4
     .word gFieldPlotTypeDefinitions
-    .incbin "baserom_us.gba", 0xAFFC, 0xE370 - 0xAFFC
+    .incbin "baserom_us.gba", 0xAFFC, 0xB18C - 0xAFFC
+    .word gStartingDisplayedProductList
+    .incbin "baserom_us.gba", 0xB190, 0xB228 - 0xB190
+    .word gCropProductList
+    .incbin "baserom_us.gba", 0xB22C, 0xB268 - 0xB22C
+    .word gMineralProductList
+    .incbin "baserom_us.gba", 0xB26C, 0xBC08 - 0xB26C
+    .word gRecordPlayerAlbumAudioSequenceIds
+    .incbin "baserom_us.gba", 0xBC0C, 0xE370 - 0xBC0C
     .word gText_Calendar_SeasonNames
     .incbin "baserom_us.gba", 0xE374, 0xE390 - 0xE374
     .word gText_Calendar_WeekdayNames

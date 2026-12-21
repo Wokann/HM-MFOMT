@@ -30,7 +30,8 @@ SECTIONS
         text/new_game_name_input.o(.rodata);
         asm/after_new_game_name_input.o(.rodata);
         src/field_data.o(.rodata);
-        asm/after_field_data.o(.rodata);
+        src/shipping_bin.o(.rodata);
+        src/record_player.o(.rodata);
         src/item.o(.rodata);
         asm/after_items.o(.rodata);
         text/calendar.o(.rodata);
