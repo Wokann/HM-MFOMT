@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_MessageWindowControls = {
+    "Message Window Controls",
+    "Control Pad",
+    "A Button",
+    "B Button",
+    "Start",
+    "",
+    "Select",
+    "Fast forward messages.",
+    "",
+    "When there is a choice,",
+    "use the Control Pad to",
+    "move cursor.",
+    nullptr,
+};

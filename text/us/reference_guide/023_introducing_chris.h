@@ -1,0 +1,17 @@
+ReferenceGuide gReferenceGuide_IntroducingChris = {
+    "Introducing Chris",
+    "Before marrying Wally, ",
+    "she worked as a sports ",
+    "announcer. ",
+    "<051>",
+    "",
+    "She has a tendency to ",
+    "daydream, and loves ",
+    "fortune-telling.",
+    "<052>",
+    "",
+    "Her dream is to work as an",
+    "announcer at a competition",
+    "where Hugh is running.",
+    nullptr,
+};

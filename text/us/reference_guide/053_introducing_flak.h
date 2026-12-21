@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_IntroducingFlak = {
+    "Introducing Flak",
+    "One of the Harvest Sprites",
+    "<351>",
+    "",
+    "He sends information about",
+    "Forget-me-not Valley to his",
+    "friends in Mineral Town.",
+    "<352>",
+    "",
+    "He likes wearing red.",
+    "He is a leader of the ",
+    "Harvest Sprites.",
+    nullptr,
+};

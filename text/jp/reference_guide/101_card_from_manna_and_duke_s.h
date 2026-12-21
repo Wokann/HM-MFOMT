@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_CardFromMannaAndDukeS = {
+    "マナとデュークからの年賀状　",
+    "",
+    "おめでとう！",
+    "今年もよろしくね。",
+    "",
+    "　　　　　　　　　　　　マナ",
+    "",
+    "また、",
+    "機会があったら一緒に飲もう。",
+    "",
+    "　　　　　アージュワイナリー",
+    "　　　　　　　　　　デューク",
+    nullptr,
+};

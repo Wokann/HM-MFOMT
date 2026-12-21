@@ -1,0 +1,16 @@
+ReferenceGuide gReferenceGuide_IntroducingLumina = {
+    "Introducing Lumina",
+    "Romana's spoiled but shy",
+    "granddaughter. ",
+    "<021>",
+    "",
+    "She often practices ",
+    "piano in the mansion.",
+    "<022>",
+    "",
+    "Her parents were killed in",
+    "a train wreck when she was",
+    "still very young, so her",
+    "grandmother raised her.",
+    nullptr,
+};

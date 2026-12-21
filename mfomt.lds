@@ -22,6 +22,8 @@ SECTIONS
         asm/after_items.o(.rodata);
         data/scripts/script_table.o(.rodata);
         asm/rom3.o(.rodata);
+        src/reference_guide.o(.rodata);
+        asm/after_guides.o(.rodata);
         data/scripts/scripts.o(.rodata);
         asm/rom4.o(.rodata);
     } > ROM

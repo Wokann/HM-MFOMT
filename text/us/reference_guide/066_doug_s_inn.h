@@ -1,0 +1,16 @@
+ReferenceGuide gReferenceGuide_DougSInn = {
+    "Doug's Inn",
+    "·This restaurant has very ",
+    " good food. They don't ",
+    " offer takeout, though.",
+    "",
+    "·Morning and night menus",
+    " are different.",
+    "",
+    "·Store Hours:",
+    " 8AM-9PM",
+    "",
+    "·Closed:",
+    " Open all week",
+    nullptr,
+};

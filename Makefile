@@ -57,8 +57,8 @@ OBJECTS := asm/rom1.o asm/rom2.o asm/after_items.o data/scripts/script_table.o a
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
 TEXT_SOURCES := $(filter-out text/$(REGION)/item_%.cc,$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
-OBJECTS += $(TEXT_OBJECTS) src/item.o
--include $(BUILD)/src/item.d
+OBJECTS += $(TEXT_OBJECTS) src/item.o src/reference_guide.o asm/after_guides.o
+-include $(BUILD)/src/reference_guide.d $(BUILD)/src/item.d
 -include $(addprefix $(BUILD)/,$(TEXT_OBJECTS:.o=.d))
 
 define COMPILE_SOURCE

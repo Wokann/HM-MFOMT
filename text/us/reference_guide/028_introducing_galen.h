@@ -1,0 +1,16 @@
+ReferenceGuide gReferenceGuide_IntroducingGalen = {
+    "Introducing Galen",
+    "He moved to Forget-me-not",
+    "Valley to spend his ",
+    "retirement with his wife",
+    "Nina. ",
+    "He can be quite stubborn",
+    "but is usually happy. ",
+    "<101>",
+    "",
+    "When Nina died, he built a",
+    "cottage near her grave ",
+    "on a hill, where he spends",
+    "all day watching the ocean.",
+    nullptr,
+};
