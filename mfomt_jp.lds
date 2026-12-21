@@ -358,7 +358,7 @@ SECTIONS
     ALIGN(4)
     {
         src/farm_map_graphics.o(.rodata);
-        asm/gfx_data.o(.rodata);
+        src/map_graphics.o(.rodata);
         graphics/archives/emotion_bubbles/emotion_bubbles.o(.rodata);
         asm/after_emotion_bubbles.o(.rodata);
         graphics/archives/festival_chicken_round_label/festival_chicken_round_label.o(.rodata);
@@ -388,6 +388,7 @@ SECTIONS
     ALIGN(4)
     {
         asm/gfx_data_extend.jp.o(.rodata);
+        asm/opening_maps.o(.rodata);
     } > ROM = 0x00
 
     lib_rodata :

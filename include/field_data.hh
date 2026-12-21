@@ -34,7 +34,7 @@ extern FieldPlotRenderData const gFieldPlotWeedRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotStoneRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotBranchRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotLumberRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotDecayedLumberRenderVariants[];
+extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_025[];
 extern FieldPlotRenderData const gFieldPlotGoldenLumberRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotStumpTopLeftRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotStumpTopRightRenderVariants[];

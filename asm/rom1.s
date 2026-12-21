@@ -110,9 +110,18 @@ _start:
     .word gFieldPlotTyphoonRules
     .incbin "baserom_jp.gba", 0xAA28, 0xAA54 - 0xAA28
     .word gFieldPlotSnowstormRules
-    .incbin "baserom_jp.gba", 0xAA58, 0xAFAC - 0xAA58
+    .incbin "baserom_jp.gba", 0xAA58, 0xAF64 - 0xAA58
+    .word gFieldPlotUntilledGroundTiles
+    .incbin "baserom_jp.gba", 0xAF68, 0xAF6C - 0xAF68
+    .word gFieldPlotTilledGroundTiles
+    .incbin "baserom_jp.gba", 0xAF70, 0xAF74 - 0xAF70
+    .word gFieldPlotWateredGroundTiles
+    .incbin "baserom_jp.gba", 0xAF78, 0xAFAC - 0xAF78
     .word gFieldPlotTypeDefinitions
-    .incbin "baserom_jp.gba", 0xAFB0, 0xB140 - 0xAFB0
+    .word gFieldPlotEmptyOverlayTiles
+    .incbin "baserom_jp.gba", 0xAFB4, 0xAFBC - 0xAFB4
+    .word gFieldPlotSeededOverlayTiles
+    .incbin "baserom_jp.gba", 0xAFC0, 0xB140 - 0xAFC0
     .word gStartingDisplayedProductList
     .incbin "baserom_jp.gba", 0xB144, 0xB1DC - 0xB144
     .word gCropProductList
@@ -2484,7 +2493,17 @@ SelectBarleySchedule:
     .word gLakeMineRockItemCodes
     .incbin "baserom_jp.gba", 0xA22C4, 0xA2360 - 0xA22C4
     .word gLakeMineRockItemWeights
-    .incbin "baserom_jp.gba", 0xA2364, 0xA2E1C - 0xA2364
+    .incbin "baserom_jp.gba", 0xA2364, 0xA2CC0 - 0xA2364
+    .word gMineFloorSoilTilemap
+    .incbin "baserom_jp.gba", 0xA2CC4, 0xA2CC8 - 0xA2CC4
+    .word gMineFloorDugSoilTilemap
+    .incbin "baserom_jp.gba", 0xA2CCC, 0xA2CD0 - 0xA2CCC
+    .word gMineFloorDownLadderTilemap
+    .incbin "baserom_jp.gba", 0xA2CD4, 0xA2CD8 - 0xA2CD4
+    .word gMineFloorUpLadderTilemap
+    .incbin "baserom_jp.gba", 0xA2CDC, 0xA2CE0 - 0xA2CDC
+    .word gMineFloorRockTilemap
+    .incbin "baserom_jp.gba", 0xA2CE4, 0xA2E1C - 0xA2CE4
     .word gLakeMineBuriedItemWeights
     .word gLakeMineBuriedItemCodes
     .word gLakeMineRockItemWeights
@@ -2874,14 +2893,24 @@ SelectBarleySchedule:
     .word gMountainCottageExteriorWinterPatch
     .incbin "baserom_jp.gba", 0xAC110, 0xAC154 - 0xAC110
     .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xAC158, 0xAD2A4 - 0xAC158
+    .incbin "baserom_jp.gba", 0xAC158, 0xACD54 - 0xAC158
+    .word gFarmNonWinterFieldBaseTiles
+    .incbin "baserom_jp.gba", 0xACD58, 0xACE7C - 0xACD58
+    .word gFarmSpringFieldDetailTiles
+    .incbin "baserom_jp.gba", 0xACE80, 0xACF68 - 0xACE80
+    .word gFarmSummerFieldDetailTiles
+    .incbin "baserom_jp.gba", 0xACF6C, 0xAD070 - 0xACF6C
+    .word gFarmFallFieldDetailTiles
+    .incbin "baserom_jp.gba", 0xAD074, 0xAD2A4 - 0xAD074
     .word gFarmShipmentBoxDepositTilePatch
     .word gFarmMailboxStyleTilePatch
     .word gFarmMailboxStylePaletteBanks
     .word gFarmDoghouseStyleTilePatch
     .word gFarmDoghouseStylePaletteBanks
     .word gFarmHouseWindowStyleTilePatch
-    .incbin "baserom_jp.gba", 0xAD2BC, 0xAD558 - 0xAD2BC
+    .incbin "baserom_jp.gba", 0xAD2BC, 0xAD2FC - 0xAD2BC
+    .word gFarmWinterFieldBaseTiles
+    .incbin "baserom_jp.gba", 0xAD300, 0xAD558 - 0xAD300
     .word gFarmShipmentBoxDepositWinterTilePatch
     .word gFarmWinterMailboxStyleTilePatch
     .word gFarmWinterMailboxStylePaletteBanks
@@ -2900,7 +2929,37 @@ SelectBarleySchedule:
     .word gRoseSquareRiceCakeFestivalVisual
     .incbin "baserom_jp.gba", 0xAE12C, 0xAE278 - 0xAE12C
     .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xAE27C, 0xAED5C - 0xAE27C
+    .incbin "baserom_jp.gba", 0xAE27C, 0xAE2D0 - 0xAE27C
+    .word gSummitBadWeatherDayPaletteLz
+    .incbin "baserom_jp.gba", 0xAE2D4, 0xAE2E8 - 0xAE2D4
+    .word gSummitBadWeatherNightPaletteLz
+    .incbin "baserom_jp.gba", 0xAE2EC, 0xAE300 - 0xAE2EC
+    .word gSummitNewYearSunrisePaletteLz
+    .incbin "baserom_jp.gba", 0xAE304, 0xAE324 - 0xAE304
+    .word gSummitWinterBadWeatherDayPaletteLz
+    .incbin "baserom_jp.gba", 0xAE328, 0xAE33C - 0xAE328
+    .word gSummitWinterBadWeatherNightPaletteLz
+    .incbin "baserom_jp.gba", 0xAE340, 0xAE478 - 0xAE340
+    .word gFarmDayPalette
+    .incbin "baserom_jp.gba", 0xAE47C, 0xAE4A4 - 0xAE47C
+    .word gFarmNightPalette
+    .incbin "baserom_jp.gba", 0xAE4A8, 0xAE4BC - 0xAE4A8
+    .word gFarmSpringPalette
+    .incbin "baserom_jp.gba", 0xAE4C0, 0xAE4D4 - 0xAE4C0
+    .word gFarmSummerPalette
+    .incbin "baserom_jp.gba", 0xAE4D8, 0xAE554 - 0xAE4D8
+    .word gFarmFallPalette
+    .incbin "baserom_jp.gba", 0xAE558, 0xAE5E4 - 0xAE558
+    .word gFarmWinterPalette
+    .incbin "baserom_jp.gba", 0xAE5E8, 0xAE608 - 0xAE5E8
+    .word gForestSpringDayPalette
+    .incbin "baserom_jp.gba", 0xAE60C, 0xAE624 - 0xAE60C
+    .word gForestFallDayPalette
+    .incbin "baserom_jp.gba", 0xAE628, 0xAE650 - 0xAE628
+    .word gForestSpringNightPalette
+    .incbin "baserom_jp.gba", 0xAE654, 0xAE66C - 0xAE654
+    .word gForestFallNightPalette
+    .incbin "baserom_jp.gba", 0xAE670, 0xAED5C - 0xAE670
     .word gRoseSquareNewYearsEveNoodlesVisual
     .word gRoseSquareHarvestFestivalVisual
     .word gRoseSquareCookingFestivalVisual
@@ -2916,7 +2975,31 @@ SelectBarleySchedule:
     .word gSupermarketEmptyItemDisplayPatch
     .incbin "baserom_jp.gba", 0xAF564, 0xAF64C - 0xAF564
     .word gMarriageCandidateCharacterIds
-    .incbin "baserom_jp.gba", 0xAF650, 0xAFA9C - 0xAF650
+    .incbin "baserom_jp.gba", 0xAF650, 0xAF720 - 0xAF650
+    .word gMothersHillMiddleLargeStoneTilemap
+    .incbin "baserom_jp.gba", 0xAF724, 0xAF734 - 0xAF724
+    .word gMothersHillMiddleWinterLargeStoneTilemap
+    .incbin "baserom_jp.gba", 0xAF738, 0xAF760 - 0xAF738
+    .word gMothersHillMiddleBranchesTilemap
+    .incbin "baserom_jp.gba", 0xAF764, 0xAF768 - 0xAF764
+    .word gMothersHillMiddleWinterBranchesTilemap
+    .incbin "baserom_jp.gba", 0xAF76C, 0xAF774 - 0xAF76C
+    .word gForestBranchesTilemap
+    .incbin "baserom_jp.gba", 0xAF778, 0xAF788 - 0xAF778
+    .word gForestWinterBranchesTilemap
+    .incbin "baserom_jp.gba", 0xAF78C, 0xAF7B0 - 0xAF78C
+    .word gMothersHillMiddleStumpTilemap
+    .incbin "baserom_jp.gba", 0xAF7B4, 0xAF7B8 - 0xAF7B4
+    .word gMothersHillMiddleWinterStumpTilemap
+    .incbin "baserom_jp.gba", 0xAF7BC, 0xAF7C4 - 0xAF7BC
+    .word gForestStumpTilemap
+    .incbin "baserom_jp.gba", 0xAF7C8, 0xAF7DC - 0xAF7C8
+    .word gForestWinterStumpTilemap
+    .incbin "baserom_jp.gba", 0xAF7E0, 0xAF7F4 - 0xAF7E0
+    .word gMothersHillMiddleHugeStoneTilemap
+    .incbin "baserom_jp.gba", 0xAF7F8, 0xAF8B4 - 0xAF7F8
+    .word gMothersHillMiddleWinterHugeStoneTilemap
+    .incbin "baserom_jp.gba", 0xAF8B8, 0xAFA9C - 0xAF8B8
     .word gFieldRenderSeasonalRecordRanges
     .incbin "baserom_jp.gba", 0xAFAA0, 0xAFBC4 - 0xAFAA0
     .word gSavedMapFieldItemArchiveSelections
@@ -3266,7 +3349,14 @@ SelectBarleySchedule:
     .word gText_ItemStatus_BasketHoldingSuffix
     .incbin "baserom_jp.gba", 0xD7224, 0xD72EC - 0xD7224
     .word gItemStatusWrappedAsPresentTextRef
-    .incbin "baserom_jp.gba", 0xD72F0, 0xD8554 - 0xD72F0
+    .incbin "baserom_jp.gba", 0xD72F0, 0xD7390 - 0xD72F0
+    .word gFarmDayPalette
+    .word gFarmSpringPalette
+    .incbin "baserom_jp.gba", 0xD7398, 0xD74B4 - 0xD7398
+    .word gFarmNonWinterFieldBaseTiles
+    .incbin "baserom_jp.gba", 0xD74B8, 0xD75B4 - 0xD74B8
+    .word gFarmSpringFieldDetailTiles
+    .incbin "baserom_jp.gba", 0xD75B8, 0xD8554 - 0xD75B8
     .word gFontSpecialGlyph81CD
     .incbin "baserom_jp.gba", 0xD8558, 0xD8574 - 0xD8558
     .word gFontSingleByteGlyphIndices
@@ -3745,9 +3835,18 @@ ply_xswee:
     .word gFieldPlotTyphoonRules
     .incbin "baserom_us.gba", 0xAA74, 0xAAA0 - 0xAA74
     .word gFieldPlotSnowstormRules
-    .incbin "baserom_us.gba", 0xAAA4, 0xAFF8 - 0xAAA4
+    .incbin "baserom_us.gba", 0xAAA4, 0xAFB0 - 0xAAA4
+    .word gFieldPlotUntilledGroundTiles
+    .incbin "baserom_us.gba", 0xAFB4, 0xAFB8 - 0xAFB4
+    .word gFieldPlotTilledGroundTiles
+    .incbin "baserom_us.gba", 0xAFBC, 0xAFC0 - 0xAFBC
+    .word gFieldPlotWateredGroundTiles
+    .incbin "baserom_us.gba", 0xAFC4, 0xAFF8 - 0xAFC4
     .word gFieldPlotTypeDefinitions
-    .incbin "baserom_us.gba", 0xAFFC, 0xB18C - 0xAFFC
+    .word gFieldPlotEmptyOverlayTiles
+    .incbin "baserom_us.gba", 0xB000, 0xB008 - 0xB000
+    .word gFieldPlotSeededOverlayTiles
+    .incbin "baserom_us.gba", 0xB00C, 0xB18C - 0xB00C
     .word gStartingDisplayedProductList
     .incbin "baserom_us.gba", 0xB190, 0xB228 - 0xB190
     .word gCropProductList
@@ -6174,7 +6273,17 @@ SelectBarleySchedule:
     .word gLakeMineRockItemCodes
     .incbin "baserom_us.gba", 0xA2884, 0xA2920 - 0xA2884
     .word gLakeMineRockItemWeights
-    .incbin "baserom_us.gba", 0xA2924, 0xA33DC - 0xA2924
+    .incbin "baserom_us.gba", 0xA2924, 0xA3280 - 0xA2924
+    .word gMineFloorSoilTilemap
+    .incbin "baserom_us.gba", 0xA3284, 0xA3288 - 0xA3284
+    .word gMineFloorDugSoilTilemap
+    .incbin "baserom_us.gba", 0xA328C, 0xA3290 - 0xA328C
+    .word gMineFloorDownLadderTilemap
+    .incbin "baserom_us.gba", 0xA3294, 0xA3298 - 0xA3294
+    .word gMineFloorUpLadderTilemap
+    .incbin "baserom_us.gba", 0xA329C, 0xA32A0 - 0xA329C
+    .word gMineFloorRockTilemap
+    .incbin "baserom_us.gba", 0xA32A4, 0xA33DC - 0xA32A4
     .word gLakeMineBuriedItemWeights
     .word gLakeMineBuriedItemCodes
     .word gLakeMineRockItemWeights
@@ -6564,14 +6673,24 @@ SelectBarleySchedule:
     .word gMountainCottageExteriorWinterPatch
     .incbin "baserom_us.gba", 0xAC6D0, 0xAC714 - 0xAC6D0
     .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xAC718, 0xAD864 - 0xAC718
+    .incbin "baserom_us.gba", 0xAC718, 0xAD314 - 0xAC718
+    .word gFarmNonWinterFieldBaseTiles
+    .incbin "baserom_us.gba", 0xAD318, 0xAD43C - 0xAD318
+    .word gFarmSpringFieldDetailTiles
+    .incbin "baserom_us.gba", 0xAD440, 0xAD528 - 0xAD440
+    .word gFarmSummerFieldDetailTiles
+    .incbin "baserom_us.gba", 0xAD52C, 0xAD630 - 0xAD52C
+    .word gFarmFallFieldDetailTiles
+    .incbin "baserom_us.gba", 0xAD634, 0xAD864 - 0xAD634
     .word gFarmShipmentBoxDepositTilePatch
     .word gFarmMailboxStyleTilePatch
     .word gFarmMailboxStylePaletteBanks
     .word gFarmDoghouseStyleTilePatch
     .word gFarmDoghouseStylePaletteBanks
     .word gFarmHouseWindowStyleTilePatch
-    .incbin "baserom_us.gba", 0xAD87C, 0xADB18 - 0xAD87C
+    .incbin "baserom_us.gba", 0xAD87C, 0xAD8BC - 0xAD87C
+    .word gFarmWinterFieldBaseTiles
+    .incbin "baserom_us.gba", 0xAD8C0, 0xADB18 - 0xAD8C0
     .word gFarmShipmentBoxDepositWinterTilePatch
     .word gFarmWinterMailboxStyleTilePatch
     .word gFarmWinterMailboxStylePaletteBanks
@@ -6590,7 +6709,37 @@ SelectBarleySchedule:
     .word gRoseSquareRiceCakeFestivalVisual
     .incbin "baserom_us.gba", 0xAE6EC, 0xAE838 - 0xAE6EC
     .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xAE83C, 0xAF31C - 0xAE83C
+    .incbin "baserom_us.gba", 0xAE83C, 0xAE890 - 0xAE83C
+    .word gSummitBadWeatherDayPaletteLz
+    .incbin "baserom_us.gba", 0xAE894, 0xAE8A8 - 0xAE894
+    .word gSummitBadWeatherNightPaletteLz
+    .incbin "baserom_us.gba", 0xAE8AC, 0xAE8C0 - 0xAE8AC
+    .word gSummitNewYearSunrisePaletteLz
+    .incbin "baserom_us.gba", 0xAE8C4, 0xAE8E4 - 0xAE8C4
+    .word gSummitWinterBadWeatherDayPaletteLz
+    .incbin "baserom_us.gba", 0xAE8E8, 0xAE8FC - 0xAE8E8
+    .word gSummitWinterBadWeatherNightPaletteLz
+    .incbin "baserom_us.gba", 0xAE900, 0xAEA38 - 0xAE900
+    .word gFarmDayPalette
+    .incbin "baserom_us.gba", 0xAEA3C, 0xAEA64 - 0xAEA3C
+    .word gFarmNightPalette
+    .incbin "baserom_us.gba", 0xAEA68, 0xAEA7C - 0xAEA68
+    .word gFarmSpringPalette
+    .incbin "baserom_us.gba", 0xAEA80, 0xAEA94 - 0xAEA80
+    .word gFarmSummerPalette
+    .incbin "baserom_us.gba", 0xAEA98, 0xAEB14 - 0xAEA98
+    .word gFarmFallPalette
+    .incbin "baserom_us.gba", 0xAEB18, 0xAEBA4 - 0xAEB18
+    .word gFarmWinterPalette
+    .incbin "baserom_us.gba", 0xAEBA8, 0xAEBC8 - 0xAEBA8
+    .word gForestSpringDayPalette
+    .incbin "baserom_us.gba", 0xAEBCC, 0xAEBE4 - 0xAEBCC
+    .word gForestFallDayPalette
+    .incbin "baserom_us.gba", 0xAEBE8, 0xAEC10 - 0xAEBE8
+    .word gForestSpringNightPalette
+    .incbin "baserom_us.gba", 0xAEC14, 0xAEC2C - 0xAEC14
+    .word gForestFallNightPalette
+    .incbin "baserom_us.gba", 0xAEC30, 0xAF31C - 0xAEC30
     .word gRoseSquareNewYearsEveNoodlesVisual
     .word gRoseSquareHarvestFestivalVisual
     .word gRoseSquareCookingFestivalVisual
@@ -6606,7 +6755,31 @@ SelectBarleySchedule:
     .word gSupermarketEmptyItemDisplayPatch
     .incbin "baserom_us.gba", 0xAFB24, 0xAFC0C - 0xAFB24
     .word gMarriageCandidateCharacterIds
-    .incbin "baserom_us.gba", 0xAFC10, 0xB005C - 0xAFC10
+    .incbin "baserom_us.gba", 0xAFC10, 0xAFCE0 - 0xAFC10
+    .word gMothersHillMiddleLargeStoneTilemap
+    .incbin "baserom_us.gba", 0xAFCE4, 0xAFCF4 - 0xAFCE4
+    .word gMothersHillMiddleWinterLargeStoneTilemap
+    .incbin "baserom_us.gba", 0xAFCF8, 0xAFD20 - 0xAFCF8
+    .word gMothersHillMiddleBranchesTilemap
+    .incbin "baserom_us.gba", 0xAFD24, 0xAFD28 - 0xAFD24
+    .word gMothersHillMiddleWinterBranchesTilemap
+    .incbin "baserom_us.gba", 0xAFD2C, 0xAFD34 - 0xAFD2C
+    .word gForestBranchesTilemap
+    .incbin "baserom_us.gba", 0xAFD38, 0xAFD48 - 0xAFD38
+    .word gForestWinterBranchesTilemap
+    .incbin "baserom_us.gba", 0xAFD4C, 0xAFD70 - 0xAFD4C
+    .word gMothersHillMiddleStumpTilemap
+    .incbin "baserom_us.gba", 0xAFD74, 0xAFD78 - 0xAFD74
+    .word gMothersHillMiddleWinterStumpTilemap
+    .incbin "baserom_us.gba", 0xAFD7C, 0xAFD84 - 0xAFD7C
+    .word gForestStumpTilemap
+    .incbin "baserom_us.gba", 0xAFD88, 0xAFD9C - 0xAFD88
+    .word gForestWinterStumpTilemap
+    .incbin "baserom_us.gba", 0xAFDA0, 0xAFDB4 - 0xAFDA0
+    .word gMothersHillMiddleHugeStoneTilemap
+    .incbin "baserom_us.gba", 0xAFDB8, 0xAFE74 - 0xAFDB8
+    .word gMothersHillMiddleWinterHugeStoneTilemap
+    .incbin "baserom_us.gba", 0xAFE78, 0xB005C - 0xAFE78
     .word gFieldRenderSeasonalRecordRanges
     .incbin "baserom_us.gba", 0xB0060, 0xB0184 - 0xB0060
     .word gSavedMapFieldItemArchiveSelections
@@ -6974,7 +7147,14 @@ SelectBarleySchedule:
     .word gText_ItemStatus_BasketHoldingSuffix
     .incbin "baserom_us.gba", 0xD7644, 0xD770C - 0xD7644
     .word gItemStatusWrappedAsPresentTextRef
-    .incbin "baserom_us.gba", 0xD7710, 0xD89C4 - 0xD7710
+    .incbin "baserom_us.gba", 0xD7710, 0xD77B0 - 0xD7710
+    .word gFarmDayPalette
+    .word gFarmSpringPalette
+    .incbin "baserom_us.gba", 0xD77B8, 0xD78D4 - 0xD77B8
+    .word gFarmNonWinterFieldBaseTiles
+    .incbin "baserom_us.gba", 0xD78D8, 0xD79D4 - 0xD78D8
+    .word gFarmSpringFieldDetailTiles
+    .incbin "baserom_us.gba", 0xD79D8, 0xD89C4 - 0xD79D8
     .word gFontSpecialGlyphBlocks
     .incbin "baserom_us.gba", 0xD89C8, 0xD8A40 - 0xD89C8
     .word gFontSpecialGlyphC3
