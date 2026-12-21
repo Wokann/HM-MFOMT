@@ -1,14 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __9FarmHouse
-    .thumb_func
-__9FarmHouse:
-    .incbin "baserom_jp.gba", 0xBE94, 0xC3B8 - 0xBE94
-    .global DayUpdate__9FarmHouse6Season
-    .thumb_func
-DayUpdate__9FarmHouse6Season:
-    .incbin "baserom_jp.gba", 0xC3B8, 0xC478 - 0xC3B8
     .global __4Coop
     .thumb_func
 __4Coop:
@@ -4654,14 +4646,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __9FarmHouse
-    .thumb_func
-__9FarmHouse:
-    .incbin "baserom_us.gba", 0xBEE0, 0xC404 - 0xBEE0
-    .global DayUpdate__9FarmHouse6Season
-    .thumb_func
-DayUpdate__9FarmHouse6Season:
-    .incbin "baserom_us.gba", 0xC404, 0xC4C4 - 0xC404
     .global __4Coop
     .thumb_func
 __4Coop:
