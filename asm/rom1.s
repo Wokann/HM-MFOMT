@@ -83,7 +83,20 @@ _start:
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_jp.gba", 0x7050, 0xE324 - 0x7050
+    .incbin "baserom_jp.gba", 0x7050, 0xA664 - 0x7050
+    .word gFieldPlotTypeDefinitions
+    .incbin "baserom_jp.gba", 0xA668, 0xA6A4 - 0xA668
+    .word gFieldPlotTypeDefinitions
+    .incbin "baserom_jp.gba", 0xA6A8, 0xAA18 - 0xA6A8
+    .word gFieldPlotGrowthStageTransitions
+    .word gFieldPlotOrdinaryWeatherRules
+    .incbin "baserom_jp.gba", 0xAA20, 0xAA24 - 0xAA20
+    .word gFieldPlotTyphoonRules
+    .incbin "baserom_jp.gba", 0xAA28, 0xAA54 - 0xAA28
+    .word gFieldPlotSnowstormRules
+    .incbin "baserom_jp.gba", 0xAA58, 0xAFAC - 0xAA58
+    .word gFieldPlotTypeDefinitions
+    .incbin "baserom_jp.gba", 0xAFB0, 0xE324 - 0xAFB0
     .word gText_Calendar_SeasonNames
     .incbin "baserom_jp.gba", 0xE328, 0xE344 - 0xE328
     .word gText_Calendar_WeekdayNames
@@ -1760,7 +1773,20 @@ _start:
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_us.gba", 0x709C, 0xE370 - 0x709C
+    .incbin "baserom_us.gba", 0x709C, 0xA6B0 - 0x709C
+    .word gFieldPlotTypeDefinitions
+    .incbin "baserom_us.gba", 0xA6B4, 0xA6F0 - 0xA6B4
+    .word gFieldPlotTypeDefinitions
+    .incbin "baserom_us.gba", 0xA6F4, 0xAA64 - 0xA6F4
+    .word gFieldPlotGrowthStageTransitions
+    .word gFieldPlotOrdinaryWeatherRules
+    .incbin "baserom_us.gba", 0xAA6C, 0xAA70 - 0xAA6C
+    .word gFieldPlotTyphoonRules
+    .incbin "baserom_us.gba", 0xAA74, 0xAAA0 - 0xAA74
+    .word gFieldPlotSnowstormRules
+    .incbin "baserom_us.gba", 0xAAA4, 0xAFF8 - 0xAAA4
+    .word gFieldPlotTypeDefinitions
+    .incbin "baserom_us.gba", 0xAFFC, 0xE370 - 0xAFFC
     .word gText_Calendar_SeasonNames
     .incbin "baserom_us.gba", 0xE374, 0xE390 - 0xE374
     .word gText_Calendar_WeekdayNames
