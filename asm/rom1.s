@@ -122,7 +122,9 @@ _start:
     .word gText_Calendar_SeasonNames
     .incbin "baserom_jp.gba", 0xE328, 0xE344 - 0xE328
     .word gText_Calendar_WeekdayNames
-    .incbin "baserom_jp.gba", 0xE348, 0x11904 - 0xE348
+    .incbin "baserom_jp.gba", 0xE348, 0x11180 - 0xE348
+    .word gMandatorySunnyCalendarDates
+    .incbin "baserom_jp.gba", 0x11184, 0x11904 - 0x11184
     .word gText_LoadError
     .incbin "baserom_jp.gba", 0x11908, 0x11A48 - 0x11908
     .word gText_AnimalMemorial_LineBreak
@@ -1672,11 +1674,15 @@ _start:
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
-    .incbin "baserom_jp.gba", 0xE0DD0, 0xE19D8 - 0xE0DD0
+    .word gText_HelpMenu_Exit
+    .incbin "baserom_jp.gba", 0xE0DD4, 0xE19D8 - 0xE0DD4
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
-    .incbin "baserom_jp.gba", 0xE19E4, 0xE95B8 - 0xE19E4
+    .word gText_HelpMenu_Exit
+    .incbin "baserom_jp.gba", 0xE19E8, 0xE2A80 - 0xE19E8
+    .word gScreenFlashBlendStrengths
+    .incbin "baserom_jp.gba", 0xE2A84, 0xE95B8 - 0xE2A84
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
     .word gHorseRacePrizeCatalog
@@ -1834,7 +1840,9 @@ _start:
     .word gText_Calendar_SeasonNames
     .incbin "baserom_us.gba", 0xE374, 0xE390 - 0xE374
     .word gText_Calendar_WeekdayNames
-    .incbin "baserom_us.gba", 0xE394, 0x11950 - 0xE394
+    .incbin "baserom_us.gba", 0xE394, 0x111CC - 0xE394
+    .word gMandatorySunnyCalendarDates
+    .incbin "baserom_us.gba", 0x111D0, 0x11950 - 0x111D0
     .word gText_LoadError
     .incbin "baserom_us.gba", 0x11954, 0x11A94 - 0x11954
     .word gText_AnimalMemorial_LineBreak
@@ -3387,11 +3395,15 @@ _start:
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
-    .incbin "baserom_us.gba", 0xE12C0, 0xE1EC8 - 0xE12C0
+    .word gText_HelpMenu_Exit
+    .incbin "baserom_us.gba", 0xE12C4, 0xE1EC8 - 0xE12C4
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
-    .incbin "baserom_us.gba", 0xE1ED4, 0xE9AA8 - 0xE1ED4
+    .word gText_HelpMenu_Exit
+    .incbin "baserom_us.gba", 0xE1ED8, 0xE2F70 - 0xE1ED8
+    .word gScreenFlashBlendStrengths
+    .incbin "baserom_us.gba", 0xE2F74, 0xE9AA8 - 0xE2F74
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
     .word gHorseRacePrizeCatalog

@@ -20,3 +20,6 @@ char const gText_HelpMenu_Animals[] =
 
 char const gText_HelpMenu_UsefulTips[] =
     "便利な操作";
+
+char const gText_HelpMenu_Exit[] =
+    "やめる";

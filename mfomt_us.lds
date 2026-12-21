@@ -35,8 +35,9 @@ SECTIONS
         src/item.o(.rodata);
         text/calendar.o(.rodata);
         asm/after_calendar.o(.rodata);
+        src/game_state.o(.rodata);
         text/game_scene_state.o(.rodata);
-        asm/after_game_scene_state.o(.rodata);
+        src/screen_flash.o(.rodata);
         text/game_scene.o(.rodata);
         asm/after_game_scene.o(.rodata);
         text/scene_text_variables.o(.rodata);

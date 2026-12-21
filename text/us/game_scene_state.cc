@@ -20,3 +20,6 @@ char const gText_HelpMenu_Animals[] =
 
 char const gText_HelpMenu_UsefulTips[] =
     "Useful Tips";
+
+char const gText_HelpMenu_Exit[] =
+    "Exit";
