@@ -2287,7 +2287,9 @@ SelectBarleySchedule:
     .word gText_Calendar_Festival_WeddingAnniversary
     .incbin "baserom_jp.gba", 0xA77CC, 0xA77EC - 0xA77CC
     .word gText_Calendar_Festival_NoPlans
-    .incbin "baserom_jp.gba", 0xA77F0, 0xA8988 - 0xA77F0
+    .incbin "baserom_jp.gba", 0xA77F0, 0xA7E54 - 0xA77F0
+    .word gCalendarFestivalDates
+    .incbin "baserom_jp.gba", 0xA7E58, 0xA8988 - 0xA7E58
     .word gText_Possessive_Horse
     .incbin "baserom_jp.gba", 0xA898C, 0xA8990 - 0xA898C
     .word gText_Possessive_Cow
@@ -4949,7 +4951,9 @@ SelectBarleySchedule:
     .word gText_Calendar_Festival_WeddingAnniversary
     .incbin "baserom_us.gba", 0xA7D8C, 0xA7DAC - 0xA7D8C
     .word gText_Calendar_Festival_NoPlans
-    .incbin "baserom_us.gba", 0xA7DB0, 0xA8F48 - 0xA7DB0
+    .incbin "baserom_us.gba", 0xA7DB0, 0xA8414 - 0xA7DB0
+    .word gCalendarFestivalDates
+    .incbin "baserom_us.gba", 0xA8418, 0xA8F48 - 0xA8418
     .word gText_Possessive_Horse
     .incbin "baserom_us.gba", 0xA8F4C, 0xA8F50 - 0xA8F4C
     .word gText_Possessive_Cow

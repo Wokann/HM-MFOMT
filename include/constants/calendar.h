@@ -86,6 +86,11 @@ enum DayOfWeek
 #define DATE_BIRTHDAY(season, day)    ((season) | ((day) << 2))
 #define DATE_SPECIALDAY(season, day)  ((season) | ((day) << 2))
 
+/* These reverse macros accept only festival-style annual indices.
+ * 以下反向宏只接收节日格式的年内索引，不接收生日打包码。 */
+#define SEASON_OF(date)  ((date) / 30)
+#define DAY_OF(date)     ((date) % 30 + 1)
+
 #define DATE_NEW_YEAR_FESTIVAL      DATE_FESTIVAL(SEASON_SPRING, DAY_01)
 #define DATE_SPRING_THANKSGIVING    DATE_FESTIVAL(SEASON_SPRING, DAY_14)
 #define DATE_SPRING_HORSE_RACE      DATE_FESTIVAL(SEASON_SPRING, DAY_18)

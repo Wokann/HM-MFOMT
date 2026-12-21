@@ -1,17 +1,17 @@
-extern char const gText_Possessive_Horse[] =
+char const gText_Possessive_Horse[] =
     "Horse's";
 
-extern char const gText_Possessive_Cow[] =
+char const gText_Possessive_Cow[] =
     "Cow's";
 
-extern char const gText_Possessive_Sheep[] =
+char const gText_Possessive_Sheep[] =
     "Sheep's";
 
-extern char const gText_Possessive_Chicken[] =
+char const gText_Possessive_Chicken[] =
     "Chicken's";
 
-extern char const gText_Possessive_Child[] =
+char const gText_Possessive_Child[] =
     "Child's";
 
-extern char const gText_Possessive_Player[] =
+char const gText_Possessive_Player[] =
     "Your";

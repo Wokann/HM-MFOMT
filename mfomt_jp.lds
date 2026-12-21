@@ -142,11 +142,9 @@ SECTIONS
         src/bachelor.o(.rodata);
         src/npc_collection.o(.rodata);
         src/field_item_records.o(.rodata);
-        text/scene_calendar_core_1.o(.rodata);
-        asm/after_scene_calendar_core_1.o(.rodata);
-        text/scene_calendar_core_2.o(.rodata);
-        asm/after_scene_calendar_core_2.o(.rodata);
-        text/name_entry.o(.rodata);
+        src/scene_calendar_core.o(.rodata);
+        src/scene_calendar.o(.rodata);
+        src/name_entry.o(.rodata);
         asm/after_name_entry.o(.rodata);
         src/scene_animal_care_minigame.o(.rodata);
         asm/after_scene_animal_care_minigame_2.o(.rodata);

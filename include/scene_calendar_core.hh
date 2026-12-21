@@ -1,6 +1,17 @@
 #ifndef SCENE_CALENDAR_CORE_HH
 #define SCENE_CALENDAR_CORE_HH
 
+#include "prelude.h"
+
+struct PACKED CalendarFestivalDate
+{
+    u8 season;
+    u8 day;
+};
+
+
+extern CalendarFestivalDate const gCalendarFestivalDates[];
+
 extern char const gText_Calendar_Spring[];
 extern char const gText_Calendar_Summer[];
 extern char const gText_Calendar_Autumn[];

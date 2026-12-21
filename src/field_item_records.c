@@ -135,5 +135,3 @@ FieldItemRecord const gFieldItemRecords[] = {
 
 #undef Y
 #undef X
-
-char const gSceneCalendarCoreBadAlloc[] = "bad_alloc";

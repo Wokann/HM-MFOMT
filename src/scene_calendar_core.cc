@@ -1,0 +1,29 @@
+#include "constants/calendar.h"
+#include "scene_calendar_core.hh"
+
+extern char const gSceneCalendarCoreBadAlloc[] = "bad_alloc";
+
+#include FOMT_TEXT_INCLUDE(scene_calendar_core_1.cc)
+
+// The native calendar scans 17 season/day pairs at this byte-aligned boundary.
+CalendarFestivalDate const gCalendarFestivalDates[] ALIGN(1) = {
+    { SEASON_OF(DATE_NEW_YEAR_FESTIVAL),     DAY_OF(DATE_NEW_YEAR_FESTIVAL)     },
+    { SEASON_OF(DATE_SPRING_THANKSGIVING),   DAY_OF(DATE_SPRING_THANKSGIVING)   },
+    { SEASON_OF(DATE_SPRING_HORSE_RACE),     DAY_OF(DATE_SPRING_HORSE_RACE)     },
+    { SEASON_OF(DATE_COOKING_FESTIVAL),      DAY_OF(DATE_COOKING_FESTIVAL)      },
+    { SEASON_OF(DATE_BEACH_DAY),             DAY_OF(DATE_BEACH_DAY)             },
+    { SEASON_OF(DATE_CHICKEN_FESTIVAL),      DAY_OF(DATE_CHICKEN_FESTIVAL)      },
+    { SEASON_OF(DATE_COW_FESTIVAL),          DAY_OF(DATE_COW_FESTIVAL)          },
+    { SEASON_OF(DATE_FIREWORKS_FESTIVAL),    DAY_OF(DATE_FIREWORKS_FESTIVAL)    },
+    { SEASON_OF(DATE_MUSIC_FESTIVAL),        DAY_OF(DATE_MUSIC_FESTIVAL)        },
+    { SEASON_OF(DATE_HARVEST_FESTIVAL),      DAY_OF(DATE_HARVEST_FESTIVAL)      },
+    { SEASON_OF(DATE_FULL_MOON_FESTIVAL),    DAY_OF(DATE_FULL_MOON_FESTIVAL)    },
+    { SEASON_OF(DATE_FALL_HORSE_RACE),       DAY_OF(DATE_FALL_HORSE_RACE)       },
+    { SEASON_OF(DATE_SHEEP_FESTIVAL),        DAY_OF(DATE_SHEEP_FESTIVAL)        },
+    { SEASON_OF(DATE_PUMPKIN_FESTIVAL),      DAY_OF(DATE_PUMPKIN_FESTIVAL)      },
+    { SEASON_OF(DATE_WINTER_THANKSGIVING),   DAY_OF(DATE_WINTER_THANKSGIVING)   },
+    { SEASON_OF(DATE_STARRY_NIGHT_FESTIVAL), DAY_OF(DATE_STARRY_NIGHT_FESTIVAL) },
+    { SEASON_OF(DATE_YEAR_END_GATHERING),    DAY_OF(DATE_YEAR_END_GATHERING)    },
+};
+
+#include FOMT_TEXT_INCLUDE(scene_calendar_core_2.cc)
