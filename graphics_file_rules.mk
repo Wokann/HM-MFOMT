@@ -37,8 +37,8 @@ $(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/oth
 	while [ $$capacity -lt $$units ]; do capacity=$$(($$capacity * 2)); shift=$$(($$shift + 1)); done; \
 	printf '#define UI_SHARED_TILE_BYTES %s\n#define UI_SHARED_PALETTE_BYTES %s\n#define UI_HAND_CURSOR_TILE_BYTES %s\n#define UI_HAND_CURSOR_TILE_SIZE_SHIFT %s\n' "$$shared_tiles" "$$shared_palettes" "$$bytes" "$$shift" > $@
 
-$(BUILD)/src/ui_state.o $(BUILD)/src/new_game_menu.o: private CPPFLAGS += -I$(BUILD)
-$(BUILD)/src/ui_state.o $(BUILD)/src/new_game_menu.o: $(UI_GRAPHICS_SIZE_HEADER)
+$(BUILD)/src/ui_state.o $(BUILD)/src/new_game_menu.o $(BUILD)/src/new_game_name_input.o: private CPPFLAGS += -I$(BUILD)
+$(BUILD)/src/ui_state.o $(BUILD)/src/new_game_menu.o $(BUILD)/src/new_game_name_input.o: $(UI_GRAPHICS_SIZE_HEADER)
 
 $(BUILD)/src/graphics.o: $(CLOCK_TILES) $(CLOCK_PALETTES) $(UI_BORDER) \
     graphics/others/clock_font/clock_status_glyphs.$(REGION).4bpp

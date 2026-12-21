@@ -1,44 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x5940, 0x5A1C - 0x5940
-    .word gText_NewGameNameEntry_Placeholder
-    .incbin "baserom_jp.gba", 0x5A20, 0x5DB0 - 0x5A20
-    .word gUiSharedTiles
-    .incbin "baserom_jp.gba", 0x5DB4, 0x5DB8 - 0x5DB4
-    .word gUiSharedTileByteCount
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x5DC0, 0x5E00 - 0x5DC0
-    .word gText_NewGameNameEntry_NameLabel
-    .incbin "baserom_jp.gba", 0x5E04, 0x65E4 - 0x5E04
-    .word gText_NewGameNameEntry_Page1Buttons
-    .incbin "baserom_jp.gba", 0x65E8, 0x6600 - 0x65E8
-    .word gText_NewGameNameEntry_Page2Buttons
-    .incbin "baserom_jp.gba", 0x6604, 0x6660 - 0x6604
-    .word gText_NewGameNameEntry_Page3Buttons
-    .incbin "baserom_jp.gba", 0x6664, 0x6B54 - 0x6664
-    .word gNewGameNameEntryCharacterRows
-    .incbin "baserom_jp.gba", 0x6B58, 0x7044 - 0x6B58
-    .word gText_NewGameNameEntry_Confirm
-    .word gText_NewGameNameEntry_Yes
-    .word gText_NewGameNameEntry_No
-    .incbin "baserom_jp.gba", 0x7050, 0x7094 - 0x7050
-    .global __21NewGameNameInputScenePCcT1
-    .thumb_func
-__21NewGameNameInputScenePCcT1:
-    .incbin "baserom_jp.gba", 0x7094, 0x70C0 - 0x7094
-    .global _._21NewGameNameInputScene
-    .thumb_func
-_._21NewGameNameInputScene:
-    .incbin "baserom_jp.gba", 0x70C0, 0x70F0 - 0x70C0
-    .global Run__21NewGameNameInputScene
-    .thumb_func
-Run__21NewGameNameInputScene:
-    .incbin "baserom_jp.gba", 0x70F0, 0x712C - 0x70F0
-    .global GetName__C21NewGameNameInputScene
-    .thumb_func
-GetName__C21NewGameNameInputScene:
-    .incbin "baserom_jp.gba", 0x712C, 0x7144 - 0x712C
     .global __19ObjPalettePoolOwner
     .thumb_func
 __19ObjPalettePoolOwner:
@@ -931,7 +893,11 @@ SelectBarleySchedule:
     .global Clear2DGfxBuffer
     .thumb_func
 Clear2DGfxBuffer:
-    .incbin "baserom_jp.gba", 0x50AB4, 0x50C04 - 0x50AB4
+    .incbin "baserom_jp.gba", 0x50AB4, 0x50AF0 - 0x50AB4
+    .global Clear2DGfxBufferRect
+    .thumb_func
+Clear2DGfxBufferRect:
+    .incbin "baserom_jp.gba", 0x50AF0, 0x50C04 - 0x50AF0
     .global DrawStringTo2DGfxBuffer
     .thumb_func
 DrawStringTo2DGfxBuffer:
@@ -4655,7 +4621,11 @@ memcmp:
     .global memcpy
     .thumb_func
 memcpy:
-    .incbin "baserom_jp.gba", 0xDB0D0, 0xDB2B4 - 0xDB0D0
+    .incbin "baserom_jp.gba", 0xDB0D0, 0xDB264 - 0xDB0D0
+    .global strcpy
+    .thumb_func
+strcpy:
+    .incbin "baserom_jp.gba", 0xDB264, 0xDB2B4 - 0xDB264
     .global strlen
     .thumb_func
 strlen:
@@ -4665,44 +4635,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x5AA8, 0x5B84 - 0x5AA8
-    .word gText_NewGameNameEntry_Placeholder
-    .incbin "baserom_us.gba", 0x5B88, 0x5F18 - 0x5B88
-    .word gUiSharedTiles
-    .incbin "baserom_us.gba", 0x5F1C, 0x5F20 - 0x5F1C
-    .word gUiSharedTileByteCount
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x5F28, 0x5F68 - 0x5F28
-    .word gText_NewGameNameEntry_NameLabel
-    .incbin "baserom_us.gba", 0x5F6C, 0x6744 - 0x5F6C
-    .word gText_NewGameNameEntry_Page1Buttons
-    .incbin "baserom_us.gba", 0x6748, 0x6760 - 0x6748
-    .word gText_NewGameNameEntry_Page2Buttons
-    .incbin "baserom_us.gba", 0x6764, 0x67C0 - 0x6764
-    .word gText_NewGameNameEntry_Page2Buttons
-    .incbin "baserom_us.gba", 0x67C4, 0x6C2C - 0x67C4
-    .word gNewGameNameEntryCharacterRows
-    .incbin "baserom_us.gba", 0x6C30, 0x7090 - 0x6C30
-    .word gText_NewGameNameEntry_Confirm
-    .word gText_NewGameNameEntry_Yes
-    .word gText_NewGameNameEntry_No
-    .incbin "baserom_us.gba", 0x709C, 0x70E0 - 0x709C
-    .global __21NewGameNameInputScenePCcT1
-    .thumb_func
-__21NewGameNameInputScenePCcT1:
-    .incbin "baserom_us.gba", 0x70E0, 0x710C - 0x70E0
-    .global _._21NewGameNameInputScene
-    .thumb_func
-_._21NewGameNameInputScene:
-    .incbin "baserom_us.gba", 0x710C, 0x713C - 0x710C
-    .global Run__21NewGameNameInputScene
-    .thumb_func
-Run__21NewGameNameInputScene:
-    .incbin "baserom_us.gba", 0x713C, 0x7178 - 0x713C
-    .global GetName__C21NewGameNameInputScene
-    .thumb_func
-GetName__C21NewGameNameInputScene:
-    .incbin "baserom_us.gba", 0x7178, 0x7190 - 0x7178
     .global __19ObjPalettePoolOwner
     .thumb_func
 __19ObjPalettePoolOwner:
@@ -5599,7 +5531,11 @@ SelectBarleySchedule:
     .global Clear2DGfxBuffer
     .thumb_func
 Clear2DGfxBuffer:
-    .incbin "baserom_us.gba", 0x50D58, 0x50EA8 - 0x50D58
+    .incbin "baserom_us.gba", 0x50D58, 0x50D94 - 0x50D58
+    .global Clear2DGfxBufferRect
+    .thumb_func
+Clear2DGfxBufferRect:
+    .incbin "baserom_us.gba", 0x50D94, 0x50EA8 - 0x50D94
     .global DrawStringTo2DGfxBuffer
     .thumb_func
 DrawStringTo2DGfxBuffer:
@@ -9322,7 +9258,11 @@ memcmp:
     .global memcpy
     .thumb_func
 memcpy:
-    .incbin "baserom_us.gba", 0xDB5BC, 0xDB7A0 - 0xDB5BC
+    .incbin "baserom_us.gba", 0xDB5BC, 0xDB750 - 0xDB5BC
+    .global strcpy
+    .thumb_func
+strcpy:
+    .incbin "baserom_us.gba", 0xDB750, 0xDB7A0 - 0xDB750
     .global strlen
     .thumb_func
 strlen:

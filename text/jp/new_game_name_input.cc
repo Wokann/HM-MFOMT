@@ -1,47 +1,20 @@
-extern char const gText_NewGameNameInput_BadAlloc[] =
-    "bad_alloc";
-
-extern char const gNewGameNameEntryCharacterRows[18][31] __attribute__((aligned(1))) = {
-    "あいうえおまみむめもがぎぐげご",
-    "かきくけこや　ゆ　よざじずぜぞ",
-    "さしすせそらりるれろだぢづでど",
-    "たちつてとわ　を　んばびぶべぼ",
-    "なにぬねのゃゅょっーぱぴぷぺぽ",
-    "はひふへほぁぃぅぇぉ　　　　　",
-    "アイウエオマミムメモガギグゲゴ",
-    "カキクケコヤ　ユ　ヨザジズゼゾ",
-    "サシスセソラリルレロダヂヅデド",
-    "タチツテトワ　ヲ　ンバビブベボ",
-    "ナニヌネノャュョッーパピプペポ",
-    "ハヒフヘホァィゥェォ　　　　　",
-    "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯ",
-    "ＰＱＲＳＴＵＶＷＸＹＺ○☆★％",
-    "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏ",
-    "ｐｑｒｓｔｕｖｗｘｙｚ’．·＊",
-    "０１２３４５６７８９＋－×～／",
-    "＜＞（）「」＆！？♀♂♪♡　　",
-};
-
-extern char const gText_NewGameNameEntry_Placeholder[] =
-    "＿＿＿＿＿＿";
-
-extern char const gText_NewGameNameEntry_NameLabel[] =
+char const gText_NewGameNameEntry_NameLabel[] ALIGN(4) =
     "なまえ";
 
-extern char const gText_NewGameNameEntry_Page1Buttons[] =
+char const gText_NewGameNameEntry_Page1Buttons[] ALIGN(4) =
     "カナ　　　記号　　　終了";
 
-extern char const gText_NewGameNameEntry_Page2Buttons[] =
+char const gText_NewGameNameEntry_Page2Buttons[] ALIGN(4) =
     "記号　　　かな　　　終了";
 
-extern char const gText_NewGameNameEntry_Page3Buttons[] =
+char const gText_NewGameNameEntry_Page3Buttons[] ALIGN(4) =
     "かな　　　カナ　　　終了";
 
-extern char const gText_NewGameNameEntry_Confirm[] =
+char const gText_NewGameNameEntry_Confirm[] ALIGN(4) =
     "この名前でいい？";
 
-extern char const gText_NewGameNameEntry_Yes[] =
+char const gText_NewGameNameEntry_Yes[] ALIGN(4) =
     "はい";
 
-extern char const gText_NewGameNameEntry_No[] =
+char const gText_NewGameNameEntry_No[] ALIGN(4) =
     "いいえ";
