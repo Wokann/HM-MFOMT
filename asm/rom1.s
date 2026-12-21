@@ -212,9 +212,9 @@ _start:
     .incbin "baserom_jp.gba", 0x5CC54, 0x5CD48 - 0x5CC54
     .word gText_HorseRace_TicketMedalsToWin
     .incbin "baserom_jp.gba", 0x5CD4C, 0x5FE38 - 0x5CD4C
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_jp.gba", 0x5FE3C, 0x6007C - 0x5FE3C
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_jp.gba", 0x60080, 0x6030C - 0x60080
     .word gText_HorseRace_PrizeExchangePrompt
     .word gText_HorseRace_PrizeExchangeYes
@@ -234,9 +234,9 @@ _start:
     .incbin "baserom_jp.gba", 0x603B4, 0x60610 - 0x603B4
     .word gHorseRacePrizeExchangeCharacterCodes
     .incbin "baserom_jp.gba", 0x60614, 0x60810 - 0x60614
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_jp.gba", 0x60814, 0x608B0 - 0x60814
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_jp.gba", 0x608B4, 0x6217C - 0x608B4
     .word gText_IntroScene_MotherName
     .word gText_IntroScene_MotherTravelGreeting
@@ -1581,7 +1581,7 @@ _start:
     .incbin "baserom_jp.gba", 0xE19E4, 0xE95B8 - 0xE19E4
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_jp.gba", 0xE98D0, 0xEB65C - 0xE98D0
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_jp.gba", 0xEB660, 0xEB69C - 0xEB660
@@ -1826,9 +1826,9 @@ _start:
     .incbin "baserom_us.gba", 0x5CF94, 0x5D088 - 0x5CF94
     .word gText_HorseRace_TicketMedalsToWin
     .incbin "baserom_us.gba", 0x5D08C, 0x601BC - 0x5D08C
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_us.gba", 0x601C0, 0x60400 - 0x601C0
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_us.gba", 0x60404, 0x60690 - 0x60404
     .word gText_HorseRace_PrizeExchangePrompt
     .word gText_HorseRace_PrizeExchangeYes
@@ -1848,9 +1848,9 @@ _start:
     .incbin "baserom_us.gba", 0x60738, 0x60998 - 0x60738
     .word gHorseRacePrizeExchangeCharacterCodes
     .incbin "baserom_us.gba", 0x6099C, 0x60B98 - 0x6099C
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_us.gba", 0x60B9C, 0x60C38 - 0x60B9C
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_us.gba", 0x60C3C, 0x62504 - 0x60C3C
     .word gText_IntroScene_MotherName
     .word gText_IntroScene_MotherTravelGreeting
@@ -3192,7 +3192,7 @@ _start:
     .incbin "baserom_us.gba", 0xE1ED4, 0xE9AA8 - 0xE1ED4
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
-    .word gText_HorseRace_JewelOfTruth
+    .word gHorseRacePrizeCatalog
     .incbin "baserom_us.gba", 0xE9DC0, 0xEBB4C - 0xE9DC0
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_us.gba", 0xEBB50, 0xEBB8C - 0xEBB50

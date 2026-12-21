@@ -1,13 +1,27 @@
 #ifndef HORSE_RACE_MEDAL_EXCHANGE_HH
 #define HORSE_RACE_MEDAL_EXCHANGE_HH
 
-extern char const gText_HorseRace_PrizeExchangePrompt[];
-extern char const gText_HorseRace_PrizeExchangeYes[];
-extern char const gText_HorseRace_PrizeExchangeNo[];
-extern char const gText_HorseRace_PrizeExchangeComeAgain[];
-extern char const gText_HorseRace_PrizeExchangeTakeYourTime[];
-extern char const gText_HorseRace_PrizeSelectionConfirmation[];
-extern char const gText_HorseRace_PrizeExchangeLeaveConfirmation[];
-extern char const gText_HorseRace_PrizeExchangeInsufficientMedals[];
+enum HorseRacePrizeId {
+    HORSE_RACE_PRIZE_JEWEL_OF_TRUTH = 0,
+    HORSE_RACE_PRIZE_POWER_BERRY = 1,
+    HORSE_RACE_PRIZE_FACIAL_PACK = 2,
+    HORSE_RACE_PRIZE_SKIN_LOTION = 3,
+    HORSE_RACE_PRIZE_SUNBLOCK = 4,
+    HORSE_RACE_PRIZE_NECKLACE = 5,
+    HORSE_RACE_PRIZE_BROOCH = 6,
+    HORSE_RACE_PRIZE_DIAMOND = 7,
+    HORSE_RACE_PRIZE_TRUFFLE = 8,
+    HORSE_RACE_PRIZE_ADAMANTITE = 9,
+    HORSE_RACE_PRIZE_DRESS = 10,
+    HORSE_RACE_PRIZE_PERFUME = 11,
+    HORSE_RACE_PRIZE_COUNT
+};
 
-#endif // HORSE_RACE_MEDAL_EXCHANGE_HH
+struct HorseRacePrize {
+    char name[16];
+    short medal_cost;
+};
+
+extern HorseRacePrize const gHorseRacePrizeCatalog[HORSE_RACE_PRIZE_COUNT];
+
+#endif
