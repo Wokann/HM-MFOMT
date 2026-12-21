@@ -60,10 +60,11 @@ SHOP_TEXT_FRAGMENTS := scene_beach_cafe_shop_1.cc scene_blacksmith_shop_1.cc sce
     scene_shelf.cc scene_tool_chest.cc scene_yodel_ranch_shop_1.cc
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
 TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(SHOP_TEXT_FRAGMENTS)) \
-    text/$(REGION)/item_%.cc,$(TEXT_SOURCES))
+    text/$(REGION)/item_%.cc text/$(REGION)/scene_%_minigame_2.cc,$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
-OBJECTS += $(TEXT_OBJECTS) src/item.o src/reference_guide.o
--include $(BUILD)/src/reference_guide.d $(BUILD)/src/item.d
+SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
+OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS)
+-include $(addprefix $(BUILD)/,$(SOURCE_OBJECTS:.o=.d))
 -include $(addprefix $(BUILD)/,$(TEXT_OBJECTS:.o=.d))
 
 define COMPILE_SOURCE

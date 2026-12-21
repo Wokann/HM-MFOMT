@@ -1,0 +1,25 @@
+#ifndef SCENE_CHICKEN_FESTIVAL_HH
+#define SCENE_CHICKEN_FESTIVAL_HH
+
+extern char const gText_ChickenFestival_EmptyEntrantName[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalRoundAnnouncement[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationQuestion[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationNo[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Start[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Stop[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Introduction[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Rules[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Encouragement[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge[];
+extern char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing[];
+
+#endif // SCENE_CHICKEN_FESTIVAL_HH
