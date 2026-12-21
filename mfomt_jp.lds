@@ -139,9 +139,9 @@ SECTIONS
         src/mine_floor_items.o(.rodata);
         src/harvest_sprite.o(.rodata);
         src/character_names_empty.o(.rodata);
-        asm/after_character_names_empty.o(.rodata);
-        text/npc_collection.o(.rodata);
-        asm/after_npc_collection.o(.rodata);
+        src/bachelor.o(.rodata);
+        src/npc_collection.o(.rodata);
+        src/field_item_records.o(.rodata);
         text/scene_calendar_core_1.o(.rodata);
         asm/after_scene_calendar_core_1.o(.rodata);
         text/scene_calendar_core_2.o(.rodata);

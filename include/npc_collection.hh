@@ -1,6 +1,29 @@
 #ifndef NPC_COLLECTION_HH
 #define NPC_COLLECTION_HH
 
+#include "prelude.h"
+#include "constants/calendar.h"
+
+// ROM birthday bytes use season in bits 0-1 and a one-based day in bits 2-6.
+// The two bytes after the alternate date are natural record alignment.
+// Table dates store days 1-30; GameDate stores days 0-29. The encoded
+// member allows the shared birthday constants to initialize ROM data.
+union PACKED CharacterBirthdayDate {
+    u8 encoded;
+    struct PACKED {
+        Season season : 2;
+        u8 day : 5;
+    } fields;
+};
+
+struct CharacterNameEntry
+{
+    char const * text;
+    CharacterBirthdayDate birthday_code;
+    CharacterBirthdayDate alternate_birthday_code;
+};
+
+
 extern char const gText_CharacterName_Lillia[];
 extern char const gText_CharacterName_Rick[];
 extern char const gText_CharacterName_Popuri[];
@@ -42,5 +65,6 @@ extern char const gText_CharacterName_Chef[];
 extern char const gText_CharacterName_Aqua[];
 extern char const gText_CharacterName_Hoggy[];
 extern char const gText_CharacterName_Timid[];
+extern CharacterNameEntry const gCharacterNameEntries[];
 
 #endif // NPC_COLLECTION_HH

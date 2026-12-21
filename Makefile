@@ -68,7 +68,7 @@ INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
     scene_carpenter_shop_1.cc scene_carpenter_shop_2.cc scene_yodel_ranch_shop_1.cc scene_yodel_ranch_shop_2.cc \
     scene_refrigerator.cc scene_rucksack.cc scene_shelf.cc scene_tool_chest.cc scene_blacksmith_upgrade.cc \
     scene_gift_wrapping.cc scene_gamecube_link.cc gamecube_link_save.cc scene_cooking_1.cc scene_cooking_2.cc \
-    animal.cc fishing_results_data.cc character_names_empty.cc shop_common_1.cc shop_common_2.cc \
+    animal.cc fishing_results_data.cc character_names_empty.cc npc_collection.cc shop_common_1.cc shop_common_2.cc \
     horse_race_1.cc horse_race_2.cc horse_race_medal_exchange_1.cc horse_race_medal_exchange_2.cc \
     entity_actor.cc harvest_sprite_actor.cc npc_entity.cc \
     roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc item_%.cc scene_%_minigame_2.cc

@@ -96,10 +96,10 @@ char const gText_CharacterName_HarvestGoddess[] =
 char const gText_CharacterName_Kappa[] =
     "Kappa";
 
-extern char const gText_NpcName_Van[] =
+char const gText_CharacterName_Van[] =
     "Van";
 
-extern char const gText_NpcName_Ruby[] =
+char const gText_CharacterName_LouOrRuby[] =
     "Ruby";
 
 char const gText_CharacterName_Staid[] =

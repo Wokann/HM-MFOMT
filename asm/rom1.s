@@ -2219,7 +2219,33 @@ SelectBarleySchedule:
     .word gText_CharacterName_Empty
     .incbin "baserom_jp.gba", 0xA36A0, 0xA49F0 - 0xA36A0
     .word gText_CharacterName_Empty
-    .incbin "baserom_jp.gba", 0xA49F4, 0xA70AC - 0xA49F4
+    .incbin "baserom_jp.gba", 0xA49F4, 0xA4A10 - 0xA49F4
+    .word gCharacterNameEntries
+    .incbin "baserom_jp.gba", 0xA4A14, 0xA4B78 - 0xA4A14
+    .word gCharacterNameEntries
+    .incbin "baserom_jp.gba", 0xA4B7C, 0xA4BCC - 0xA4B7C
+    .word gCharacterNameEntries
+    .incbin "baserom_jp.gba", 0xA4BD0, 0xA5D54 - 0xA4BD0
+    .word gRickLoveThresholds
+    .incbin "baserom_jp.gba", 0xA5D58, 0xA5DAC - 0xA5D58
+    .word gCliffLoveThresholds
+    .incbin "baserom_jp.gba", 0xA5DB0, 0xA5E04 - 0xA5DB0
+    .word gKaiLoveThresholds
+    .incbin "baserom_jp.gba", 0xA5E08, 0xA5E60 - 0xA5E08
+    .word gDoctorLoveThresholds
+    .incbin "baserom_jp.gba", 0xA5E64, 0xA5EB0 - 0xA5E64
+    .word gGrayLoveThresholds
+    .incbin "baserom_jp.gba", 0xA5EB4, 0xA5F24 - 0xA5EB4
+    .word gUnk_BachelorLoveThresholds05
+    .incbin "baserom_jp.gba", 0xA5F28, 0xA609C - 0xA5F28
+    .word gUnk_BachelorLoveThresholds05
+    .incbin "baserom_jp.gba", 0xA60A0, 0xA67D4 - 0xA60A0
+    .word gFieldItemRecords
+    .incbin "baserom_jp.gba", 0xA67D8, 0xA6940 - 0xA67D8
+    .word gFieldItemRecords
+    .incbin "baserom_jp.gba", 0xA6944, 0xA6AEC - 0xA6944
+    .word gFieldItemRecords
+    .incbin "baserom_jp.gba", 0xA6AF0, 0xA70AC - 0xA6AF0
     .word gCalendarUiIndexedResourceArchive
     .incbin "baserom_jp.gba", 0xA70B0, 0xA76C4 - 0xA70B0
     .word gText_Calendar_Festival_NewYearFestival
@@ -4855,7 +4881,33 @@ SelectBarleySchedule:
     .word gText_CharacterName_Empty
     .incbin "baserom_us.gba", 0xA3C60, 0xA4FB0 - 0xA3C60
     .word gText_CharacterName_Empty
-    .incbin "baserom_us.gba", 0xA4FB4, 0xA766C - 0xA4FB4
+    .incbin "baserom_us.gba", 0xA4FB4, 0xA4FD0 - 0xA4FB4
+    .word gCharacterNameEntries
+    .incbin "baserom_us.gba", 0xA4FD4, 0xA5138 - 0xA4FD4
+    .word gCharacterNameEntries
+    .incbin "baserom_us.gba", 0xA513C, 0xA518C - 0xA513C
+    .word gCharacterNameEntries
+    .incbin "baserom_us.gba", 0xA5190, 0xA6314 - 0xA5190
+    .word gRickLoveThresholds
+    .incbin "baserom_us.gba", 0xA6318, 0xA636C - 0xA6318
+    .word gCliffLoveThresholds
+    .incbin "baserom_us.gba", 0xA6370, 0xA63C4 - 0xA6370
+    .word gKaiLoveThresholds
+    .incbin "baserom_us.gba", 0xA63C8, 0xA6420 - 0xA63C8
+    .word gDoctorLoveThresholds
+    .incbin "baserom_us.gba", 0xA6424, 0xA6470 - 0xA6424
+    .word gGrayLoveThresholds
+    .incbin "baserom_us.gba", 0xA6474, 0xA64E4 - 0xA6474
+    .word gUnk_BachelorLoveThresholds05
+    .incbin "baserom_us.gba", 0xA64E8, 0xA665C - 0xA64E8
+    .word gUnk_BachelorLoveThresholds05
+    .incbin "baserom_us.gba", 0xA6660, 0xA6D94 - 0xA6660
+    .word gFieldItemRecords
+    .incbin "baserom_us.gba", 0xA6D98, 0xA6F00 - 0xA6D98
+    .word gFieldItemRecords
+    .incbin "baserom_us.gba", 0xA6F04, 0xA70AC - 0xA6F04
+    .word gFieldItemRecords
+    .incbin "baserom_us.gba", 0xA70B0, 0xA766C - 0xA70B0
     .word gCalendarUiIndexedResourceArchive
     .incbin "baserom_us.gba", 0xA7670, 0xA7C84 - 0xA7670
     .word gText_Calendar_Festival_NewYearFestival
