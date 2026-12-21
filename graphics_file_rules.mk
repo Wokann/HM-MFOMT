@@ -47,10 +47,6 @@ $(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
 %.gbapal: %.pal $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_PALETTE_COLORS),-num_colors $(GFX_PALETTE_COLORS))
 
-SPRITE_ARCHIVES := calendar_interface
-ARCHIVE_SOURCES := $(foreach name,$(SPRITE_ARCHIVES),graphics/archives/$(name)/$(name).c)
-$(addprefix $(BUILD)/,$(ARCHIVE_SOURCES:.c=.o)): $(BUILD)/%.o: %_tiles.$(REGION).4bpp %_palettes.gbapal
-
 TITLE_DIR := graphics/archives/intro_title_screen
 TITLE_OBJECT := $(BUILD)/$(TITLE_DIR)/intro_title_screen.o
 TITLE_ARCHIVE := $(BUILD)/$(TITLE_DIR)/archive.bin
@@ -148,14 +144,8 @@ $(INTRO_STARTUP)/bg3.map.lz: OPTIONS := 3,7,10 --tie=quick
 $(INTRO_MAPS): %.map.lz: %.map $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	$(FOMT_LZ_TOOL) encode-huff4-lz3 $< $@ $(OPTIONS)
 
-$(BUILD)/src/intro_graphics.o $(BUILD)/src/intro_graphics.assets.mk: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(TITLE_ARCHIVE).lz"'
-$(BUILD)/src/intro_graphics.o: $(TITLE_ARCHIVE).lz $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS)
-
-RECORDS_ICON_DIR := graphics/others/records_minigame_icons
-RECORDS_ICONS := $(patsubst %.bmp,%.4bpp,$(wildcard $(RECORDS_ICON_DIR)/*.bmp)) \
-    $(patsubst %.pal,%.gbapal,$(wildcard $(RECORDS_ICON_DIR)/*.pal))
-
-$(BUILD)/src/records_graphics.o: $(RECORDS_ICONS)
+$(BUILD)/src/graphics.o $(BUILD)/src/graphics.assets.mk: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(TITLE_ARCHIVE).lz"'
+$(BUILD)/src/graphics.o: $(TITLE_ARCHIVE).lz $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS)
 
 graphics/archives/dialogue_portraits/dialogue_portrait_tiles_00.4bpp: GFX_TILE_COUNT := 4046
 graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp: GFX_TILE_COUNT := 3804
@@ -191,9 +181,9 @@ graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp \
 $(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
 
 MAP_DATA_SOURCE_DIR := graphics/maps
-MAP_GRAPHICS_OBJECTS := $(BUILD)/src/intro_graphics.o $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/opening_map_graphics.o $(BUILD)/src/map_graphics.o
+MAP_GRAPHICS_OBJECTS := $(BUILD)/src/graphics.o $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/opening_map_graphics.o
 ifeq ($(REGION),jp)
-MAP_GRAPHICS_OBJECTS += $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
+MAP_GRAPHICS_OBJECTS += $(BUILD)/src/graphics_extend.jp.o $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
 endif
 MAP_GRAPHICS_DEPS := $(MAP_GRAPHICS_OBJECTS:.o=.assets.mk)
 
@@ -535,10 +525,12 @@ graphics/archives/television/television_program_tiles_00.4bpp: GFX_TILE_COUNT :=
 graphics/archives/television/television_program_tiles_01.4bpp: GFX_TILE_COUNT := 256
 
 graphics/archives/minigame_frisbee_direction_arrow/minigame_frisbee_direction_arrow_tiles.4bpp: GFX_METATILE := -mwidth 1 -mheight 2
-graphics/archives/festival_horse_race_boost/festival_horse_race_boost_tiles.4bpp \
+graphics/archives/calendar_markers/calendar_markers_tiles.4bpp \
+    graphics/archives/festival_horse_race_boost/festival_horse_race_boost_tiles.4bpp \
     graphics/archives/festival_horse_race_stamina_indicator/festival_horse_race_stamina_indicator_tiles.4bpp \
     graphics/archives/festival_horse_race_track_dust/festival_horse_race_track_dust_tiles.4bpp: GFX_METATILE := -mwidth 2 -mheight 2
-graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge_tiles.4bpp \
+graphics/archives/cooking_seasoning_mark/cooking_seasoning_mark_tiles.4bpp \
+    graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge_tiles.4bpp \
     $(patsubst %.bmp,%.4bpp,$(wildcard graphics/archives/television/television_program_tiles_*.bmp)): GFX_METATILE := -mwidth 4 -mheight 2
 graphics/archives/festival_moon_viewing/festival_moon_viewing_tiles.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
 
@@ -573,3 +565,6 @@ $(HORSE_RACE_BG_DIR)/layout_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,5
 $(HORSE_RACE_BG_DIR)/layout_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7
 $(HORSE_RACE_BG_DIR)/layout_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,4,7
 $(HORSE_RACE_BG_DIR)/layout_3.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,3,5
+
+graphics/others/town_map_winter/winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,13 --greedy --tie=exchange
+graphics/others/town_map/nonwinter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,8,10,11,12,14 --tie=exchange

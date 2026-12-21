@@ -358,12 +358,6 @@ SECTIONS
     {
         src/farm_map_graphics.o(.rodata);
         src/opening_map_graphics.o(.rodata);
-        src/map_graphics.o(.rodata);
-        src/intro_graphics.o(.rodata);
-        graphics/archives/calendar_interface/calendar_interface.o(.rodata);
-        asm/after_calendar_interface.o(.rodata);
-        src/records_graphics.o(.rodata);
-        asm/after_records_graphics.o(.rodata);
         src/graphics.o(.rodata);
     } > ROM = 0x00
 
