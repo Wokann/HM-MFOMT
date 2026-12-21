@@ -1,15 +1,26 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x9A64, 0x9B14 - 0x9A64
-    .global GetName__C4Farm
+    .global __9FieldPlot
     .thumb_func
-GetName__C4Farm:
-    .incbin "baserom_jp.gba", 0x9B14, 0xA664 - 0x9B14
+__9FieldPlot:
+    .incbin "baserom_jp.gba", 0x9FB0, 0xA158 - 0x9FB0
+    .global SetContents__9FieldPlotii
+    .thumb_func
+SetContents__9FieldPlotii:
+    .incbin "baserom_jp.gba", 0xA158, 0xA664 - 0xA158
     .word gFieldPlotTypeDefinitions
     .incbin "baserom_jp.gba", 0xA668, 0xA6A4 - 0xA668
     .word gFieldPlotTypeDefinitions
-    .incbin "baserom_jp.gba", 0xA6A8, 0xAA18 - 0xA6A8
+    .incbin "baserom_jp.gba", 0xA6A8, 0xA7B0 - 0xA6A8
+    .global HasLargeObstacle__C9FieldPlot
+    .thumb_func
+HasLargeObstacle__C9FieldPlot:
+    .incbin "baserom_jp.gba", 0xA7B0, 0xA7D4 - 0xA7B0
+    .global DayUpdate__9FieldPlotiRC8GameDate
+    .thumb_func
+DayUpdate__9FieldPlotiRC8GameDate:
+    .incbin "baserom_jp.gba", 0xA7D4, 0xAA18 - 0xA7D4
     .word gFieldPlotGrowthStageTransitions
     .word gFieldPlotOrdinaryWeatherRules
     .incbin "baserom_jp.gba", 0xAA20, 0xAA24 - 0xAA20
@@ -27,7 +38,11 @@ GetName__C4Farm:
     .word gFieldPlotEmptyOverlayTiles
     .incbin "baserom_jp.gba", 0xAFB4, 0xAFBC - 0xAFB4
     .word gFieldPlotSeededOverlayTiles
-    .incbin "baserom_jp.gba", 0xAFC0, 0xB140 - 0xAFC0
+    .incbin "baserom_jp.gba", 0xAFC0, 0xB100 - 0xAFC0
+    .global __11ShippingBin
+    .thumb_func
+__11ShippingBin:
+    .incbin "baserom_jp.gba", 0xB100, 0xB140 - 0xB100
     .word gStartingDisplayedProductList
     .incbin "baserom_jp.gba", 0xB144, 0xB1DC - 0xB144
     .word gCropProductList
@@ -35,7 +50,31 @@ GetName__C4Farm:
     .word gMineralProductList
     .incbin "baserom_jp.gba", 0xB220, 0xBBBC - 0xB220
     .word gRecordPlayerAlbumAudioSequenceIds
-    .incbin "baserom_jp.gba", 0xBBC0, 0xE13C - 0xBBC0
+    .incbin "baserom_jp.gba", 0xBBC0, 0xBE94 - 0xBBC0
+    .global __9FarmHouse
+    .thumb_func
+__9FarmHouse:
+    .incbin "baserom_jp.gba", 0xBE94, 0xC3B8 - 0xBE94
+    .global DayUpdate__9FarmHouse6Season
+    .thumb_func
+DayUpdate__9FarmHouse6Season:
+    .incbin "baserom_jp.gba", 0xC3B8, 0xC478 - 0xC3B8
+    .global __4Coop
+    .thumb_func
+__4Coop:
+    .incbin "baserom_jp.gba", 0xC478, 0xCA14 - 0xC478
+    .global DayUpdate__4Coop
+    .thumb_func
+DayUpdate__4Coop:
+    .incbin "baserom_jp.gba", 0xCA14, 0xCDE4 - 0xCA14
+    .global __4Barn
+    .thumb_func
+__4Barn:
+    .incbin "baserom_jp.gba", 0xCDE4, 0xD5D8 - 0xCDE4
+    .global DayUpdate__4Barn
+    .thumb_func
+DayUpdate__4Barn:
+    .incbin "baserom_jp.gba", 0xD5D8, 0xE13C - 0xD5D8
     .word gProductInfo
     .incbin "baserom_jp.gba", 0xE140, 0xE168 - 0xE140
     .word gProductInfo
@@ -3087,7 +3126,11 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gCookingRecipeDefinitions
     .incbin "baserom_jp.gba", 0x9F290, 0x9FBB8 - 0x9F290
     .word gText_Animal_Unnamed
-    .incbin "baserom_jp.gba", 0x9FBBC, 0xA06F0 - 0x9FBBC
+    .incbin "baserom_jp.gba", 0x9FBBC, 0xA05F4 - 0x9FBBC
+    .global DayUpdate__5Horse
+    .thumb_func
+DayUpdate__5Horse:
+    .incbin "baserom_jp.gba", 0xA05F4, 0xA06F0 - 0xA05F4
     .word gChickenDayUpdateInfo
     .incbin "baserom_jp.gba", 0xA06F4, 0xA083C - 0xA06F4
     .word gCowDayUpdateInfo
@@ -4546,15 +4589,26 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x9AB0, 0x9B60 - 0x9AB0
-    .global GetName__C4Farm
+    .global __9FieldPlot
     .thumb_func
-GetName__C4Farm:
-    .incbin "baserom_us.gba", 0x9B60, 0xA6B0 - 0x9B60
+__9FieldPlot:
+    .incbin "baserom_us.gba", 0x9FFC, 0xA1A4 - 0x9FFC
+    .global SetContents__9FieldPlotii
+    .thumb_func
+SetContents__9FieldPlotii:
+    .incbin "baserom_us.gba", 0xA1A4, 0xA6B0 - 0xA1A4
     .word gFieldPlotTypeDefinitions
     .incbin "baserom_us.gba", 0xA6B4, 0xA6F0 - 0xA6B4
     .word gFieldPlotTypeDefinitions
-    .incbin "baserom_us.gba", 0xA6F4, 0xAA64 - 0xA6F4
+    .incbin "baserom_us.gba", 0xA6F4, 0xA7FC - 0xA6F4
+    .global HasLargeObstacle__C9FieldPlot
+    .thumb_func
+HasLargeObstacle__C9FieldPlot:
+    .incbin "baserom_us.gba", 0xA7FC, 0xA820 - 0xA7FC
+    .global DayUpdate__9FieldPlotiRC8GameDate
+    .thumb_func
+DayUpdate__9FieldPlotiRC8GameDate:
+    .incbin "baserom_us.gba", 0xA820, 0xAA64 - 0xA820
     .word gFieldPlotGrowthStageTransitions
     .word gFieldPlotOrdinaryWeatherRules
     .incbin "baserom_us.gba", 0xAA6C, 0xAA70 - 0xAA6C
@@ -4572,7 +4626,11 @@ GetName__C4Farm:
     .word gFieldPlotEmptyOverlayTiles
     .incbin "baserom_us.gba", 0xB000, 0xB008 - 0xB000
     .word gFieldPlotSeededOverlayTiles
-    .incbin "baserom_us.gba", 0xB00C, 0xB18C - 0xB00C
+    .incbin "baserom_us.gba", 0xB00C, 0xB14C - 0xB00C
+    .global __11ShippingBin
+    .thumb_func
+__11ShippingBin:
+    .incbin "baserom_us.gba", 0xB14C, 0xB18C - 0xB14C
     .word gStartingDisplayedProductList
     .incbin "baserom_us.gba", 0xB190, 0xB228 - 0xB190
     .word gCropProductList
@@ -4580,7 +4638,31 @@ GetName__C4Farm:
     .word gMineralProductList
     .incbin "baserom_us.gba", 0xB26C, 0xBC08 - 0xB26C
     .word gRecordPlayerAlbumAudioSequenceIds
-    .incbin "baserom_us.gba", 0xBC0C, 0xE188 - 0xBC0C
+    .incbin "baserom_us.gba", 0xBC0C, 0xBEE0 - 0xBC0C
+    .global __9FarmHouse
+    .thumb_func
+__9FarmHouse:
+    .incbin "baserom_us.gba", 0xBEE0, 0xC404 - 0xBEE0
+    .global DayUpdate__9FarmHouse6Season
+    .thumb_func
+DayUpdate__9FarmHouse6Season:
+    .incbin "baserom_us.gba", 0xC404, 0xC4C4 - 0xC404
+    .global __4Coop
+    .thumb_func
+__4Coop:
+    .incbin "baserom_us.gba", 0xC4C4, 0xCA60 - 0xC4C4
+    .global DayUpdate__4Coop
+    .thumb_func
+DayUpdate__4Coop:
+    .incbin "baserom_us.gba", 0xCA60, 0xCE30 - 0xCA60
+    .global __4Barn
+    .thumb_func
+__4Barn:
+    .incbin "baserom_us.gba", 0xCE30, 0xD624 - 0xCE30
+    .global DayUpdate__4Barn
+    .thumb_func
+DayUpdate__4Barn:
+    .incbin "baserom_us.gba", 0xD624, 0xE188 - 0xD624
     .word gProductInfo
     .incbin "baserom_us.gba", 0xE18C, 0xE1B4 - 0xE18C
     .word gProductInfo
@@ -7639,7 +7721,11 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gCookingRecipeDefinitions
     .incbin "baserom_us.gba", 0x9F850, 0xA0178 - 0x9F850
     .word gText_Animal_Unnamed
-    .incbin "baserom_us.gba", 0xA017C, 0xA0CB0 - 0xA017C
+    .incbin "baserom_us.gba", 0xA017C, 0xA0BB4 - 0xA017C
+    .global DayUpdate__5Horse
+    .thumb_func
+DayUpdate__5Horse:
+    .incbin "baserom_us.gba", 0xA0BB4, 0xA0CB0 - 0xA0BB4
     .word gChickenDayUpdateInfo
     .incbin "baserom_us.gba", 0xA0CB4, 0xA0DFC - 0xA0CB4
     .word gCowDayUpdateInfo

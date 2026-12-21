@@ -9,7 +9,11 @@ __18GameStateSaveImageRC18GameStateSaveImage:
     .global _._18GameStateSaveImage
     .thumb_func
 _._18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xDBBC4, 0xDEBA4 - 0xDBBC4
+    .incbin "baserom_jp.gba", 0xDBBC4, 0xDE750 - 0xDBBC4
+    .global __6AnimalRC6Animal
+    .thumb_func
+__6AnimalRC6Animal:
+    .incbin "baserom_jp.gba", 0xDE750, 0xDEBA4 - 0xDE750
     .global CreateScene__26NewGameFreshSaveTransition
     .thumb_func
 CreateScene__26NewGameFreshSaveTransition:
@@ -23,7 +27,11 @@ __18GameStateSaveImageRC18GameStateSaveImage:
     .global _._18GameStateSaveImage
     .thumb_func
 _._18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xDC0B0, 0xDF090 - 0xDC0B0
+    .incbin "baserom_us.gba", 0xDC0B0, 0xDEC3C - 0xDC0B0
+    .global __6AnimalRC6Animal
+    .thumb_func
+__6AnimalRC6Animal:
+    .incbin "baserom_us.gba", 0xDEC3C, 0xDF090 - 0xDEC3C
     .global CreateScene__26NewGameFreshSaveTransition
     .thumb_func
 CreateScene__26NewGameFreshSaveTransition:

@@ -60,6 +60,7 @@ SECTIONS
         src/hardware_display_state.o(.text);
         src/hardware_sprite_buffer.o(.text);
         src/hardware_linked_list.o(.text);
+        src/farm.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -121,7 +122,7 @@ SECTIONS
         src/hardware_context.o(.rodata);
         src/hardware_manager.o(.rodata);
         src/hardware_blend.o(.rodata);
-        asm/after_new_game_name_input.o(.rodata);
+        src/farm.o(.rodata);
         src/field_data.o(.rodata);
         src/shipping_bin.o(.rodata);
         src/record_player.o(.rodata);

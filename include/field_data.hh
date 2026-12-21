@@ -1,12 +1,7 @@
 #ifndef FIELD_DATA_HH
 #define FIELD_DATA_HH
 
-#include "types.h"
-
-struct FieldPlotRenderData
-{
-    u16 tiles[3][2];
-};
+#include "field.hh"
 
 // Native variant arrays contain three rows of two tiles per record.
 extern FieldPlotRenderData const gFieldPlotTurnipRenderVariants[];

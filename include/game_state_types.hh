@@ -28,11 +28,11 @@ struct GameStateSaveImage {
     GameStateSaveImage(GameStateSaveImage const & other);
     ~GameStateSaveImage();
 
-    // Unidentified ranges include the rest of the farm and farmer records.
+    // The farmer record currently exposes only the name.
     u8 unk_0000[8];
     /* 0x0008 */ GameStateClock clock;
     /* 0x0014 */ Farm farm;
-    u8 unk_after_farm_name[0x1BE8 - 0x14 - sizeof(Farm)];
+    u8 unk_1AB8[0x130];
     /* 0x1BE8 */ Farmer farmer;
     u8 unk_after_farmer_name[0x224C - 0x1BE8 - sizeof(Farmer)];
     /* 0x224C */ GameDisplayOptions display_options;
