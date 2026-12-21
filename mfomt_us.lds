@@ -34,11 +34,13 @@ SECTIONS
         src/new.o(.text);
         src/pure_virtual.o(.text);
         src/sram_access.o(.text);
+        src/scene.o(.text);
         asm/rom1.o(.text);
     } > ROM
 
     .rodata :
     {
+        src/scene.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);

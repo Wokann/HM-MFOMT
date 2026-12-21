@@ -1,11 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x800, 0x840 - 0x800
-    .global SceneMain
-    .thumb_func
-SceneMain:
-    .incbin "baserom_jp.gba", 0x840, 0xCC8 - 0x840
+    .incbin "baserom_jp.gba", 0x928, 0xCC8 - 0x928
     .word gIntroSceneIndexedArchiveCompressed
     .incbin "baserom_jp.gba", 0xCCC, 0xCD4 - 0xCCC
     .word gIntroSceneSmallIndexedArchive
@@ -513,7 +509,9 @@ InitializeHardwareSound:
     .word gText_EmptyUiLabel
     .incbin "baserom_jp.gba", 0x3B71C, 0x3B794 - 0x3B71C
     .word gText_UnnamedSetting
-    .incbin "baserom_jp.gba", 0x3B798, 0x3BA38 - 0x3B798
+    .incbin "baserom_jp.gba", 0x3B798, 0x3B998 - 0x3B798
+    .word __vt_6AScene
+    .incbin "baserom_jp.gba", 0x3B99C, 0x3BA38 - 0x3B99C
     .word gUiSharedPalette
     .incbin "baserom_jp.gba", 0x3BA3C, 0x3BC04 - 0x3BA3C
     .word gUiSharedTileByteCount
@@ -4548,11 +4546,7 @@ memcmp:
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .incbin "baserom_us.gba", 0x800, 0x840 - 0x800
-    .global SceneMain
-    .thumb_func
-SceneMain:
-    .incbin "baserom_us.gba", 0x840, 0xCC8 - 0x840
+    .incbin "baserom_us.gba", 0x928, 0xCC8 - 0x928
     .word gIntroSceneIndexedArchiveCompressed
     .incbin "baserom_us.gba", 0xCCC, 0xCD4 - 0xCCC
     .word gIntroSceneSmallIndexedArchive
@@ -5059,7 +5053,9 @@ InitializeHardwareSound:
     .word gText_EmptyUiLabel
     .incbin "baserom_us.gba", 0x3B8A8, 0x3B920 - 0x3B8A8
     .word gText_UnnamedSetting
-    .incbin "baserom_us.gba", 0x3B924, 0x3BBBC - 0x3B924
+    .incbin "baserom_us.gba", 0x3B924, 0x3BB1C - 0x3B924
+    .word __vt_6AScene
+    .incbin "baserom_us.gba", 0x3BB20, 0x3BBBC - 0x3BB20
     .word gUiSharedPalette
     .incbin "baserom_us.gba", 0x3BBC0, 0x3BD88 - 0x3BBC0
     .word gUiSharedTileByteCount
