@@ -1,0 +1,22 @@
+OUTPUT_ARCH(arm)
+ENTRY(_start)
+
+MEMORY
+{
+    EWRAM (w!x) : ORIGIN = 0x02000000, LENGTH = 256K
+    IWRAM (w!x) : ORIGIN = 0x03000000, LENGTH = 32K
+    ROM   (rx)  : ORIGIN = 0x08000000, LENGTH = 32M
+}
+
+SECTIONS
+{
+    .text :
+    {
+        asm/rom1.o(.text);
+    } > ROM
+
+    .rodata :
+    {
+        asm/rom2.o(.rodata);
+    } > ROM
+}
