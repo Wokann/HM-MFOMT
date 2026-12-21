@@ -170,8 +170,8 @@ SECTIONS
         src/farm_degree.o(.rodata);
         src/reference_guide.o(.rodata);
         src/shop_common.o(.rodata);
-        asm/after_shop_common.o(.rodata);
-        text/game_menu.o(.rodata);
+        src/game_menu_panels.o(.rodata);
+        src/game_menu.o(.rodata);
         asm/after_game_menu.o(.rodata);
     } > ROM = 0x00
 

@@ -1776,25 +1776,25 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x8DF90, 0x8E0E0 - 0x8DF90
     .word gText_Fridge_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x8E0E4, 0x8EDA4 - 0x8E0E4
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_jp.gba", 0x8EDB0, 0x8EDE0 - 0x8EDB0
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_jp.gba", 0x8EDEC, 0x8EE88 - 0x8EDEC
-    .word gText_ItemDiscard_CannotDiscardPtr
+    .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_jp.gba", 0x8EE8C, 0x8EEA0 - 0x8EE8C
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_jp.gba", 0x8EEAC, 0x8EEC0 - 0x8EEAC
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_jp.gba", 0x8EECC, 0x8EF20 - 0x8EECC
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_jp.gba", 0x8EF2C, 0x8F234 - 0x8EF2C
@@ -1804,21 +1804,21 @@ SelectBarleySchedule:
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_jp.gba", 0x8F4F4, 0x8F7BC - 0x8F4F4
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_jp.gba", 0x8F7C0, 0x8FD08 - 0x8F7C0
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_jp.gba", 0x8FD0C, 0x90578 - 0x8FD0C
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
     .incbin "baserom_jp.gba", 0x90584, 0x9061C - 0x90584
-    .word gText_ItemDiscard_CannotDiscardPtr
+    .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_jp.gba", 0x90620, 0x90640 - 0x90620
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
     .incbin "baserom_jp.gba", 0x9064C, 0x90674 - 0x9064C
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
     .incbin "baserom_jp.gba", 0x90680, 0x90B20 - 0x90680
@@ -1847,25 +1847,25 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x92210, 0x92358 - 0x92210
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x9235C, 0x92EEC - 0x9235C
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_jp.gba", 0x92EF8, 0x92F28 - 0x92EF8
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_jp.gba", 0x92F34, 0x92FC0 - 0x92F34
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_jp.gba", 0x92FCC, 0x92FE0 - 0x92FCC
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_jp.gba", 0x92FEC, 0x93088 - 0x92FEC
-    .word gText_ItemDiscard_CannotDiscardPtr
+    .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_jp.gba", 0x9308C, 0x930B4 - 0x9308C
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_jp.gba", 0x930C0, 0x933CC - 0x930C0
@@ -1877,13 +1877,13 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x9368C, 0x93AE0 - 0x9368C
     .word gText_ToolChest_EmptyDescription
     .incbin "baserom_jp.gba", 0x93AE4, 0x93C08 - 0x93AE4
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_jp.gba", 0x93C0C, 0x93F34 - 0x93C0C
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_jp.gba", 0x93F38, 0x942F8 - 0x93F38
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_jp.gba", 0x942FC, 0x953C0 - 0x942FC
-    .word gText_ItemDiscard_CannotDiscardPtr
+    .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_jp.gba", 0x953C4, 0x9562C - 0x953C4
     .word gText_ToolChest_HeaderTools
     .word gText_ToolChest_Title
@@ -2104,7 +2104,9 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_jp.gba", 0x9A5E8, 0x9A70C - 0x9A5E8
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9A710, 0x9A9BC - 0x9A710
+    .incbin "baserom_jp.gba", 0x9A710, 0x9A994 - 0x9A710
+    .word gMenuGridPositions
+    .incbin "baserom_jp.gba", 0x9A998, 0x9A9BC - 0x9A998
     .word gText_Cooking_SeasoningSet
     .incbin "baserom_jp.gba", 0x9A9C0, 0x9AA10 - 0x9A9C0
     .word gText_Cooking_Recipe_PageBreak
@@ -2114,7 +2116,9 @@ SelectBarleySchedule:
     .word gText_Cooking_CompleteUtensilSelection
     .incbin "baserom_jp.gba", 0x9AC0C, 0x9AC50 - 0x9AC0C
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9AC54, 0x9B160 - 0x9AC54
+    .incbin "baserom_jp.gba", 0x9AC54, 0x9B0A0 - 0x9AC54
+    .word gMenuGridPositions
+    .incbin "baserom_jp.gba", 0x9B0A4, 0x9B160 - 0x9B0A4
     .word gText_Cooking_WrappedGiftDescription
     .incbin "baserom_jp.gba", 0x9B164, 0x9B228 - 0x9B164
     .word gText_Cooking_Recipe_PageBreak
@@ -2124,7 +2128,9 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_jp.gba", 0x9B3A0, 0x9B480 - 0x9B3A0
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9B484, 0x9BE00 - 0x9B484
+    .incbin "baserom_jp.gba", 0x9B484, 0x9B768 - 0x9B484
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0x9B76C, 0x9BE00 - 0x9B76C
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_jp.gba", 0x9BE04, 0x9BF38 - 0x9BE04
     .word gText_Cooking_Recipe_PageBreak
@@ -2176,13 +2182,19 @@ SelectBarleySchedule:
     .word gCookingRecipeUtensilIconIds
     .incbin "baserom_jp.gba", 0x9D9DC, 0x9D9E8 - 0x9D9DC
     .word gText_Cooking_Recipe_SelectionNames
-    .incbin "baserom_jp.gba", 0x9D9EC, 0x9E134 - 0x9D9EC
+    .incbin "baserom_jp.gba", 0x9D9EC, 0x9DF24 - 0x9D9EC
+    .word gMenuGridPositions
+    .incbin "baserom_jp.gba", 0x9DF28, 0x9E134 - 0x9DF28
     .word gText_Cooking_Recipe_UseIngredients
     .incbin "baserom_jp.gba", 0x9E138, 0x9E49C - 0x9E138
     .word gText_Cooking_Recipe_Empty
     .incbin "baserom_jp.gba", 0x9E4A0, 0x9E4AC - 0x9E4A0
     .word gText_Cooking_Recipe_StorageHeader
-    .incbin "baserom_jp.gba", 0x9E4B0, 0x9EF70 - 0x9E4B0
+    .incbin "baserom_jp.gba", 0x9E4B0, 0x9E4C4 - 0x9E4B0
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0x9E4C8, 0x9EA3C - 0x9E4C8
+    .word gMenuGridPositions
+    .incbin "baserom_jp.gba", 0x9EA40, 0x9EF70 - 0x9EA40
     .word gCookingRecipeDefinitions
     .incbin "baserom_jp.gba", 0x9EF74, 0x9F28C - 0x9EF74
     .word gCookingRecipeDefinitions
@@ -2863,7 +2875,78 @@ SelectBarleySchedule:
     .word gShopDigitGlyphs
     .incbin "baserom_jp.gba", 0xCFF54, 0xCFF58 - 0xCFF54
     .word gText_ShopCommon_GoldUnit
-    .incbin "baserom_jp.gba", 0xCFF5C, 0xD5B4C - 0xCFF5C
+    .incbin "baserom_jp.gba", 0xCFF5C, 0xD295C - 0xCFF5C
+    .word gMenuGridTilePositions
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD2964, 0xD2DA0 - 0xD2964
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD2DA4, 0xD30AC - 0xD2DA4
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD30B0, 0xD3144 - 0xD30B0
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD3148, 0xD31C8 - 0xD3148
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD31CC, 0xD3258 - 0xD31CC
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD325C, 0xD3538 - 0xD325C
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD353C, 0xD3818 - 0xD353C
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD381C, 0xD389C - 0xD381C
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD38A0, 0xD38B4 - 0xD38A0
+    .word gMenuGridPositions + 4
+    .incbin "baserom_jp.gba", 0xD38B8, 0xD38C0 - 0xD38B8
+    .word gMenuGridPositions
+    .incbin "baserom_jp.gba", 0xD38C4, 0xD3BF8 - 0xD38C4
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD3BFC, 0xD3C04 - 0xD3BFC
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD3C08, 0xD3E74 - 0xD3C08
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD3E78, 0xD3E7C - 0xD3E78
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD3E80, 0xD3F60 - 0xD3E80
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD3F64, 0xD4268 - 0xD3F64
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD426C, 0xD4550 - 0xD426C
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD4554, 0xD45C0 - 0xD4554
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD45C4, 0xD48B0 - 0xD45C4
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD48B4, 0xD4BA0 - 0xD48B4
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD4BA4, 0xD4C38 - 0xD4BA4
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD4C3C, 0xD4C9C - 0xD4C3C
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD4CA0, 0xD4CC4 - 0xD4CA0
+    .word gMenuGridPositions + 4
+    .incbin "baserom_jp.gba", 0xD4CC8, 0xD4CE4 - 0xD4CC8
+    .word gMenuGridPositions
+    .incbin "baserom_jp.gba", 0xD4CE8, 0xD5110 - 0xD4CE8
+    .word gMenuGridTilePositions
+    .incbin "baserom_jp.gba", 0xD5114, 0xD5120 - 0xD5114
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_jp.gba", 0xD5124, 0xD51EC - 0xD5124
+    .word gMenuGridNavigation
+    .incbin "baserom_jp.gba", 0xD51F0, 0xD5238 - 0xD51F0
+    .word gMenuGridNavigation
+    .incbin "baserom_jp.gba", 0xD523C, 0xD5278 - 0xD523C
+    .word gMenuGridNavigation
+    .incbin "baserom_jp.gba", 0xD527C, 0xD52B4 - 0xD527C
+    .word gMenuGridNavigation
+    .incbin "baserom_jp.gba", 0xD52B8, 0xD5318 - 0xD52B8
+    .word gMenuGridNavigation + 4
+    .incbin "baserom_jp.gba", 0xD531C, 0xD5370 - 0xD531C
+    .word gMenuGridNavigation + 4
+    .incbin "baserom_jp.gba", 0xD5374, 0xD53C0 - 0xD5374
+    .word gMenuGridNavigation
+    .incbin "baserom_jp.gba", 0xD53C4, 0xD548C - 0xD53C4
+    .word gMenuGridNavigation
+    .incbin "baserom_jp.gba", 0xD5490, 0xD5B4C - 0xD5490
     .word gUiNavigationArrowArchive
     .incbin "baserom_jp.gba", 0xD5B50, 0xD69F0 - 0xD5B50
     .word gText_ToolStatus_GemOfTruth
@@ -2887,7 +2970,7 @@ SelectBarleySchedule:
     .word gText_ToolStatus_RemainingSquaresPrefix
     .word gText_ToolStatus_RemainingSquaresSuffix
     .incbin "baserom_jp.gba", 0xD6E58, 0xD6F60 - 0xD6E58
-    .word gText_ItemStatus_WrappedAsPresentPtr
+    .word gItemStatusWrappedAsPresentTextRef
     .incbin "baserom_jp.gba", 0xD6F64, 0xD6F90 - 0xD6F64
     .word gText_AnimalStatus_Dog
     .incbin "baserom_jp.gba", 0xD6F94, 0xD6FEC - 0xD6F94
@@ -2905,9 +2988,9 @@ SelectBarleySchedule:
     .word gText_ItemStatus_BasketName
     .incbin "baserom_jp.gba", 0xD7218, 0xD721C - 0xD7218
     .word gText_ItemStatus_BasketDescription
-    .word gText_ItemStatus_BasketHoldingSingularSuffix
+    .word gText_ItemStatus_BasketHoldingSuffix
     .incbin "baserom_jp.gba", 0xD7224, 0xD72EC - 0xD7224
-    .word gText_ItemStatus_WrappedAsPresentPtr
+    .word gItemStatusWrappedAsPresentTextRef
     .incbin "baserom_jp.gba", 0xD72F0, 0xD8554 - 0xD72F0
     .word gFontSpecialGlyph81CD
     .incbin "baserom_jp.gba", 0xD8558, 0xD8574 - 0xD8558
@@ -4829,25 +4912,25 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x8E414, 0x8E564 - 0x8E414
     .word gText_Fridge_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x8E568, 0x8F228 - 0x8E568
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_us.gba", 0x8F234, 0x8F264 - 0x8F234
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_us.gba", 0x8F270, 0x8F30C - 0x8F270
-    .word gText_ItemDiscard_CannotDiscardPtr
+    .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_us.gba", 0x8F310, 0x8F324 - 0x8F310
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_us.gba", 0x8F330, 0x8F344 - 0x8F330
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_us.gba", 0x8F350, 0x8F3A4 - 0x8F350
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_us.gba", 0x8F3B0, 0x8F6B8 - 0x8F3B0
@@ -4857,21 +4940,21 @@ SelectBarleySchedule:
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_us.gba", 0x8F978, 0x8FC40 - 0x8F978
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_us.gba", 0x8FC44, 0x9018C - 0x8FC44
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_us.gba", 0x90190, 0x909FC - 0x90190
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
     .incbin "baserom_us.gba", 0x90A08, 0x90AA0 - 0x90A08
-    .word gText_ItemDiscard_CannotDiscardPtr
+    .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_us.gba", 0x90AA4, 0x90AC4 - 0x90AA4
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
     .incbin "baserom_us.gba", 0x90AD0, 0x90AF8 - 0x90AD0
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
     .incbin "baserom_us.gba", 0x90B04, 0x90FA4 - 0x90B04
@@ -4900,25 +4983,25 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x92694, 0x927DC - 0x92694
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x927E0, 0x93370 - 0x927E0
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_us.gba", 0x9337C, 0x933AC - 0x9337C
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_us.gba", 0x933B8, 0x93444 - 0x933B8
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_us.gba", 0x93450, 0x93464 - 0x93450
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_us.gba", 0x93470, 0x9350C - 0x93470
-    .word gText_ItemDiscard_CannotDiscardPtr
+    .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_us.gba", 0x93510, 0x93538 - 0x93510
-    .word gText_ItemDiscard_ConfirmPtr
+    .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_us.gba", 0x93544, 0x93850 - 0x93544
@@ -4930,13 +5013,13 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x93B10, 0x93F64 - 0x93B10
     .word gText_ToolChest_EmptyDescription
     .incbin "baserom_us.gba", 0x93F68, 0x9408C - 0x93F68
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_us.gba", 0x94090, 0x943B8 - 0x94090
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_us.gba", 0x943BC, 0x9477C - 0x943BC
-    .word gText_ItemDiscard_CursedPtr
+    .word gItemDiscardCursedTextRef
     .incbin "baserom_us.gba", 0x94780, 0x95844 - 0x94780
-    .word gText_ItemDiscard_CannotDiscardPtr
+    .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_us.gba", 0x95848, 0x95AB0 - 0x95848
     .word gText_ToolChest_HeaderTools
     .word gText_ToolChest_Title
@@ -5159,7 +5242,9 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_us.gba", 0x9AAC0, 0x9ABE4 - 0x9AAC0
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9ABE8, 0x9AE94 - 0x9ABE8
+    .incbin "baserom_us.gba", 0x9ABE8, 0x9AE6C - 0x9ABE8
+    .word gMenuGridPositions
+    .incbin "baserom_us.gba", 0x9AE70, 0x9AE94 - 0x9AE70
     .word gText_Cooking_SeasoningSet
     .incbin "baserom_us.gba", 0x9AE98, 0x9AEE8 - 0x9AE98
     .word gText_Cooking_Recipe_PageBreak
@@ -5169,7 +5254,9 @@ SelectBarleySchedule:
     .word gText_Cooking_CompleteUtensilSelection
     .incbin "baserom_us.gba", 0x9B0E4, 0x9B128 - 0x9B0E4
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B12C, 0x9B5F8 - 0x9B12C
+    .incbin "baserom_us.gba", 0x9B12C, 0x9B580 - 0x9B12C
+    .word gMenuGridPositions
+    .incbin "baserom_us.gba", 0x9B584, 0x9B5F8 - 0x9B584
     .word gText_Cooking_WrappedGiftDescription
     .incbin "baserom_us.gba", 0x9B5FC, 0x9B698 - 0x9B5FC
     .word gText_Cooking_WrappedGiftDescription_2
@@ -5181,7 +5268,9 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_us.gba", 0x9B8D8, 0x9B9B8 - 0x9B8D8
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B9BC, 0x9C338 - 0x9B9BC
+    .incbin "baserom_us.gba", 0x9B9BC, 0x9BCA0 - 0x9B9BC
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0x9BCA4, 0x9C338 - 0x9BCA4
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_us.gba", 0x9C33C, 0x9C470 - 0x9C33C
     .word gText_Cooking_Recipe_PageBreak
@@ -5233,13 +5322,19 @@ SelectBarleySchedule:
     .word gCookingRecipeUtensilIconIds
     .incbin "baserom_us.gba", 0x9DEFC, 0x9DF08 - 0x9DEFC
     .word gText_Cooking_Recipe_SelectionNames
-    .incbin "baserom_us.gba", 0x9DF0C, 0x9E658 - 0x9DF0C
+    .incbin "baserom_us.gba", 0x9DF0C, 0x9E448 - 0x9DF0C
+    .word gMenuGridPositions
+    .incbin "baserom_us.gba", 0x9E44C, 0x9E658 - 0x9E44C
     .word gText_Cooking_Recipe_Ingredients
     .incbin "baserom_us.gba", 0x9E65C, 0x9E9B0 - 0x9E65C
     .word gText_Cooking_Recipe_Empty
     .incbin "baserom_us.gba", 0x9E9B4, 0x9E9C0 - 0x9E9B4
     .word gText_Cooking_Recipe_StorageFridge
-    .incbin "baserom_us.gba", 0x9E9C4, 0x9F530 - 0x9E9C4
+    .incbin "baserom_us.gba", 0x9E9C4, 0x9E9D8 - 0x9E9C4
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0x9E9DC, 0x9EFFC - 0x9E9DC
+    .word gMenuGridPositions
+    .incbin "baserom_us.gba", 0x9F000, 0x9F530 - 0x9F000
     .word gCookingRecipeDefinitions
     .incbin "baserom_us.gba", 0x9F534, 0x9F84C - 0x9F534
     .word gCookingRecipeDefinitions
@@ -5920,7 +6015,78 @@ SelectBarleySchedule:
     .word gShopDigitGlyphs
     .incbin "baserom_us.gba", 0xD04D0, 0xD04D4 - 0xD04D0
     .word gText_ShopCommon_GoldUnit
-    .incbin "baserom_us.gba", 0xD04D8, 0xD60C4 - 0xD04D8
+    .incbin "baserom_us.gba", 0xD04D8, 0xD2ED4 - 0xD04D8
+    .word gMenuGridTilePositions
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD2EDC, 0xD3318 - 0xD2EDC
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD331C, 0xD3624 - 0xD331C
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD3628, 0xD36BC - 0xD3628
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD36C0, 0xD3740 - 0xD36C0
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD3744, 0xD37D0 - 0xD3744
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD37D4, 0xD3AB0 - 0xD37D4
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD3AB4, 0xD3D90 - 0xD3AB4
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD3D94, 0xD3E14 - 0xD3D94
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD3E18, 0xD3E2C - 0xD3E18
+    .word gMenuGridPositions + 4
+    .incbin "baserom_us.gba", 0xD3E30, 0xD3E38 - 0xD3E30
+    .word gMenuGridPositions
+    .incbin "baserom_us.gba", 0xD3E3C, 0xD4170 - 0xD3E3C
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD4174, 0xD417C - 0xD4174
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD4180, 0xD43EC - 0xD4180
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD43F0, 0xD43F4 - 0xD43F0
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD43F8, 0xD44D8 - 0xD43F8
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD44DC, 0xD47E0 - 0xD44DC
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD47E4, 0xD4AC8 - 0xD47E4
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD4ACC, 0xD4B38 - 0xD4ACC
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD4B3C, 0xD4E28 - 0xD4B3C
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD4E2C, 0xD5118 - 0xD4E2C
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD511C, 0xD51B0 - 0xD511C
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD51B4, 0xD5214 - 0xD51B4
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD5218, 0xD523C - 0xD5218
+    .word gMenuGridPositions + 4
+    .incbin "baserom_us.gba", 0xD5240, 0xD525C - 0xD5240
+    .word gMenuGridPositions
+    .incbin "baserom_us.gba", 0xD5260, 0xD5688 - 0xD5260
+    .word gMenuGridTilePositions
+    .incbin "baserom_us.gba", 0xD568C, 0xD5698 - 0xD568C
+    .word gMenuGridTilePositions + 4
+    .incbin "baserom_us.gba", 0xD569C, 0xD5764 - 0xD569C
+    .word gMenuGridNavigation
+    .incbin "baserom_us.gba", 0xD5768, 0xD57B0 - 0xD5768
+    .word gMenuGridNavigation
+    .incbin "baserom_us.gba", 0xD57B4, 0xD57F0 - 0xD57B4
+    .word gMenuGridNavigation
+    .incbin "baserom_us.gba", 0xD57F4, 0xD582C - 0xD57F4
+    .word gMenuGridNavigation
+    .incbin "baserom_us.gba", 0xD5830, 0xD5890 - 0xD5830
+    .word gMenuGridNavigation + 4
+    .incbin "baserom_us.gba", 0xD5894, 0xD58E8 - 0xD5894
+    .word gMenuGridNavigation + 4
+    .incbin "baserom_us.gba", 0xD58EC, 0xD5938 - 0xD58EC
+    .word gMenuGridNavigation
+    .incbin "baserom_us.gba", 0xD593C, 0xD5A04 - 0xD593C
+    .word gMenuGridNavigation
+    .incbin "baserom_us.gba", 0xD5A08, 0xD60C4 - 0xD5A08
     .word gUiNavigationArrowArchive
     .incbin "baserom_us.gba", 0xD60C8, 0xD6F8C - 0xD60C8
     .word gText_ToolStatus_GemOfTruth
@@ -5933,11 +6099,11 @@ SelectBarleySchedule:
     .word gText_ToolStatus_PedometerLabel
     .word gText_ToolStatus_PedometerStepsSuffix
     .incbin "baserom_us.gba", 0xD7030, 0xD71A0 - 0xD7030
-    .word gText_ItemStatus_SquaresLeft
+    .word gText_ToolStatus_RemainingSquaresSuffix
     .incbin "baserom_us.gba", 0xD71A4, 0xD726C - 0xD71A4
-    .word gText_ItemStatus_SquaresLeft
+    .word gText_ToolStatus_RemainingSquaresSuffix
     .incbin "baserom_us.gba", 0xD7270, 0xD7374 - 0xD7270
-    .word gText_ItemStatus_WrappedAsPresentPtr
+    .word gItemStatusWrappedAsPresentTextRef
     .incbin "baserom_us.gba", 0xD7378, 0xD73A4 - 0xD7378
     .word gText_AnimalStatus_Dog
     .incbin "baserom_us.gba", 0xD73A8, 0xD73F0 - 0xD73A8
@@ -5958,7 +6124,7 @@ SelectBarleySchedule:
     .word gText_ItemStatus_BasketHoldingPrefix
     .word gText_ItemStatus_BasketHoldingSuffix
     .incbin "baserom_us.gba", 0xD7644, 0xD770C - 0xD7644
-    .word gText_ItemStatus_WrappedAsPresentPtr
+    .word gItemStatusWrappedAsPresentTextRef
     .incbin "baserom_us.gba", 0xD7710, 0xD89C4 - 0xD7710
     .word gFontSpecialGlyphBlocks
     .incbin "baserom_us.gba", 0xD89C8, 0xD8A40 - 0xD89C8

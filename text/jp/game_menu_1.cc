@@ -66,27 +66,10 @@ char const gText_ItemStatus_BasketName[] =
 char const gText_ItemStatus_BasketDescription[] =
     "出荷物をためておける。\r\n";
 
-char const gText_ItemStatus_BasketHoldingSingularSuffix[] =
+char const gText_ItemStatus_BasketHoldingSuffix[] =
     "個入ってる。";
 
 char const gText_ItemStatus_WrappedAsPresent[] =
     "を\r\n"
     "プレゼント用に包んでもらった\r\n"
     "もの。";
-
-extern char const * const gText_ItemStatus_WrappedAsPresentPtr = gText_ItemStatus_WrappedAsPresent;
-
-char const gText_ItemDiscard_Confirm[] =
-    "これを捨ててもいい？";
-
-extern char const * const gText_ItemDiscard_ConfirmPtr = gText_ItemDiscard_Confirm;
-
-char const gText_ItemDiscard_CannotDiscard[] =
-    "これは捨てられない。{Press}";
-
-extern char const * const gText_ItemDiscard_CannotDiscardPtr = gText_ItemDiscard_CannotDiscard;
-
-char const gText_ItemDiscard_Cursed[] =
-    "呪われているのではずせない！{Press}";
-
-extern char const * const gText_ItemDiscard_CursedPtr = gText_ItemDiscard_Cursed;

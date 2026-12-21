@@ -24,7 +24,7 @@ char const gText_ToolStatus_PedometerLabel[] =
 char const gText_ToolStatus_PedometerStepsSuffix[] =
     " steps";
 
-extern char const gText_ItemStatus_SquaresLeft[] =
+char const gText_ToolStatus_RemainingSquaresSuffix[] =
     " Squares left";
 
 char const gText_AnimalStatus_Dog[] =
@@ -65,21 +65,3 @@ char const gText_ItemStatus_BasketHoldingSuffix[] =
 
 char const gText_ItemStatus_WrappedAsPresent[] =
     "\r\nwrapped as a present.";
-
-extern char const * const gText_ItemStatus_WrappedAsPresentPtr = gText_ItemStatus_WrappedAsPresent;
-
-char const gText_ItemDiscard_Confirm[] =
-    "Throw away?";
-
-extern char const * const gText_ItemDiscard_ConfirmPtr = gText_ItemDiscard_Confirm;
-
-char const gText_ItemDiscard_CannotDiscard[] =
-    "You can't throw this away.{Press}";
-
-extern char const * const gText_ItemDiscard_CannotDiscardPtr = gText_ItemDiscard_CannotDiscard;
-
-char const gText_ItemDiscard_Cursed[] =
-    "You can't let go of it\r\n"
-    "because it's cursed!{Press}";
-
-extern char const * const gText_ItemDiscard_CursedPtr = gText_ItemDiscard_Cursed;
