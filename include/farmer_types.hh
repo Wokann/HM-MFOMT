@@ -1,14 +1,130 @@
 #ifndef FARMER_TYPES_HH
 #define FARMER_TYPES_HH
 
+#include "prelude.h"
+
 #include "utility/fixed_str.hh"
+#include "unknown_types.hh" // GameDate
+#include "actor.hh"
+#include "item.hh"
+#include "held_item.hh"
+#include "rucksack_types.hh"
 
 struct Farmer
 {
-    char const * GetName() const;
+    struct ToolLevel
+    {
+        enum
+        {
+            LEVEL_0,
+            LEVEL_1,
+            LEVEL_2,
+            LEVEL_3,
+            LEVEL_4,
+            LEVEL_5,
+        };
 
-    // Only the name prefix has been identified here.
+        ToolLevel();
+
+        u32 unk_000 : 16;
+        u32 unk_010 : 3;
+        u32 unk_013 : 3;
+    };
+
+    enum
+    {
+        MAX_COUNT_STEPS = 1000000000
+    };
+
+    Farmer(char const * player_name, GameDate const & birth_date);
+    Farmer(Farmer const & other);
+
+    char const * GetName() const;
+    ActorLocation GetLocation() const;
+    char const * GetSpouseNickname() const;
+    GameDate GetBirthday() const;
+    Tool GetUpgradedTool(Tool tool) const;
+    bool HasShippingBasket() const;
+    bool HasDogBall() const;
+    void MarkShippingBasketOwned();
+    void MarkDogBallOwned();
+    void ClearDogBallOwnership();
+    u32 GetStepCount() const;
+    void RecordPedometerStep();
+    // The limit is twelve encoded bytes, not twelve Unicode characters.
+    void SetSpouseNickname(char const * value);
+
     FixedStr<12> name;
+    FixedStr<12> spouse_nickname;
+    GameDate birthday;
+    ActorLocation location;
+    ToolLevel unk_2C[6]; /* tool level */
+    u32 num_power_berries : 4;
+    bool unk_44_04 : 1; /* ate_mysterious_berry? */
+    bool owns_shipping_basket : 1;
+    bool owns_dog_ball : 1;
+    u32 stamina : 8;
+    u32 unk_44_0F : 8; /* fatigue? */
+    u32 unk_44_17 : 8;
+    u32 step_count : 30;
+    u32 unk_48_1D : 3;
+    u32 consecutive_zero_fatigue_days : 7; // Raw fatigue is zero at the daily update.
+    u32 deepest_mine_floor : 8;
+    u32 unk_4C_0F : 30;
+    u32 days_since_first_rucksack_upgrade : 3; // The supermarket restocks at seven.
+    u32 outfit_color : 3;
+    bool outfit_refresh_pending : 1;
+    HeldItem held_item;
+    ToolStack held_tool;
+    Rucksack rucksack;
 };
 
-#endif
+
+
+/* Farmer methods */
+EC unsigned int GetFarmerStamina(Farmer const & self);
+EC unsigned int GetFarmerFatigue(Farmer const & self);
+EC bool IsFarmerFatigueMaxed(Farmer const & self);
+EC unsigned int GetFarmerMaxStamina(Farmer const & self);
+EC unsigned int GetFarmerPowerBerryCount(Farmer const & self);
+EC bool HasFarmerMysticBerry(Farmer const & self);
+EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx);
+EC unsigned int func_0800E94C(Farmer const & self);
+EC unsigned int GetFarmerConsecutiveZeroFatigueDays(Farmer const & self);
+EC unsigned int GetDeepestMineFloor(Farmer const & self);
+EC unsigned int func_0800E988(Farmer const & self);
+EC unsigned int GetDaysSinceFirstRucksackUpgrade(Farmer const & self);
+EC unsigned int GetFarmerOutfitColor(Farmer const & self);
+EC bool IsFarmerOutfitRefreshPending(Farmer const & self);
+EC void AdjustFarmerStamina(Farmer & self, int increase);
+EC void ReduceFarmerStamina(Farmer & self, int decrease);
+EC void RestoreFarmerStamina(Farmer & self);
+EC void AdjustFarmerFatigue(Farmer & self, int arg_1);
+EC void ReduceFarmerFatigue(Farmer & self, int decrease);
+EC void ClearFarmerFatigue(Farmer & self);
+EC void MarkFarmerMysticBerryObtained(Farmer & self);
+EC void AddFarmerPowerBerry(Farmer & self);
+EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int idx);
+EC void SetFarmerLocation(Farmer & self, ActorLocation const & location);
+EC unsigned int CycleFarmerItemBackward(Farmer & self);
+EC unsigned int CycleFarmerItemForward(Farmer & self);
+EC unsigned int CycleFarmerToolBackward(Farmer & self);
+EC unsigned int CycleFarmerToolForward(Farmer & self);
+EC void func_0800ED3C(Farmer & self, unsigned int arg_1);
+EC void func_0800ED54(Farmer & self, int arg_1);
+EC bool func_0800EE2C(Farmer & self);
+EC void UpdateFarmerDailyCounters(Farmer & self);
+EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor);
+EC void func_0800EEF8(Farmer & self);
+EC void SetFarmerOutfitColor(Farmer & self, unsigned int color);
+EC void ClearFarmerOutfitRefresh(Farmer & self);
+
+/* Farmer::ToolLevel methods */
+EC unsigned int GetToolUpgradeExperience(Farmer::ToolLevel const & self);
+EC unsigned int GetToolUpgradeLevel(Farmer::ToolLevel const & self);
+EC bool HasPendingToolUpgrade(Farmer::ToolLevel const & self);
+EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int arg_1);
+EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int arg_1);
+EC void ApplyPendingToolUpgrade(Farmer::ToolLevel & self);
+
+#endif // FARMER_TYPES_HH

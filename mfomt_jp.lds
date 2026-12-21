@@ -73,6 +73,7 @@ SECTIONS
         src/barn.o(.text);
         src/item.o(.text);
         src/calendar.o(.text);
+        src/farmer.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -140,6 +141,7 @@ SECTIONS
         src/record_player.o(.rodata);
         src/item.o(.rodata);
         src/calendar.o(.rodata);
+        src/farmer.o(.rodata);
         asm/after_calendar.o(.rodata);
         src/game_state.o(.rodata);
         text/game_scene_state.o(.rodata);

@@ -1,0 +1,576 @@
+#include "constants/characters.h"
+#include "constants/tools.h"
+#include "farmer.hh"
+#include "utility/algorithm.hh"
+
+Farmer::Farmer(char const * player_name, GameDate const & birth_date)
+    : name(player_name),
+      birthday(birth_date),
+      location(Location(2, 0, 0), 0),
+      num_power_berries(0),
+      unk_44_04(0),
+      owns_shipping_basket(0),
+      owns_dog_ball(0),
+      stamina(150),
+      unk_44_0F(0),
+      unk_44_17(0),
+      step_count(0),
+      unk_48_1D(0),
+      consecutive_zero_fatigue_days(0),
+      deepest_mine_floor(0),
+      unk_4C_0F(0),
+      days_since_first_rucksack_upgrade(0),
+      outfit_color(OUTFIT_COLOR_BLUE),
+      outfit_refresh_pending(false)
+{
+}
+
+char const * Farmer::GetName() const
+{
+    return name;
+}
+
+char const * Farmer::GetSpouseNickname() const
+{
+    return spouse_nickname;
+}
+
+GameDate Farmer::GetBirthday() const
+{
+    return birthday;
+}
+
+EC unsigned int GetFarmerStamina(Farmer const & self)
+{
+    return self.stamina;
+}
+
+EC unsigned int GetFarmerFatigue(Farmer const & self)
+{
+    return self.unk_44_0F / 2;
+}
+
+EC bool IsFarmerFatigueMaxed(Farmer const & self)
+{
+    return self.unk_44_0F >= 200;
+}
+
+EC unsigned int GetFarmerMaxStamina(Farmer const & self)
+{
+    return self.num_power_berries * 10 + 150;
+}
+
+EC unsigned int GetFarmerPowerBerryCount(Farmer const & self)
+{
+    return self.num_power_berries;
+}
+
+EC bool HasFarmerMysticBerry(Farmer const & self)
+{
+    return self.unk_44_04;
+}
+
+EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx)
+{
+    return self.unk_2C[idx];
+}
+
+Tool Farmer::GetUpgradedTool(Tool tool) const
+{
+    Tool result(tool);
+
+    switch (result.GetId())
+    {
+        case ITEM_TOOL_SICKLE_IRON:
+            switch (GetToolUpgradeLevel(unk_2C[1]))
+            {
+                case Farmer::ToolLevel::LEVEL_1:
+                    return Tool(ITEM_TOOL_SICKLE_COPPER);
+                case Farmer::ToolLevel::LEVEL_2:
+                    return Tool(ITEM_TOOL_SICKLE_SILVER);
+                case Farmer::ToolLevel::LEVEL_3:
+                    return Tool(ITEM_TOOL_SICKLE_GOLD);
+                case Farmer::ToolLevel::LEVEL_4:
+                    return Tool(ITEM_TOOL_SICKLE_MYSTRILE);
+                case Farmer::ToolLevel::LEVEL_5:
+                    return Tool(ITEM_TOOL_SICKLE_MYTHIC);
+            }
+
+            break;
+
+        case ITEM_TOOL_HOE_IRON:
+            switch (GetToolUpgradeLevel(unk_2C[0]))
+            {
+                case Farmer::ToolLevel::LEVEL_1:
+                    return Tool(ITEM_TOOL_HOE_COPPER);
+                case Farmer::ToolLevel::LEVEL_2:
+                    return Tool(ITEM_TOOL_HOE_SILVER);
+                case Farmer::ToolLevel::LEVEL_3:
+                    return Tool(ITEM_TOOL_HOE_GOLD);
+                case Farmer::ToolLevel::LEVEL_4:
+                    return Tool(ITEM_TOOL_HOE_MYSTRILE);
+                case Farmer::ToolLevel::LEVEL_5:
+                    return Tool(ITEM_TOOL_HOE_MYTHIC);
+            }
+
+            break;
+
+        case ITEM_TOOL_AXE_IRON:
+            switch (GetToolUpgradeLevel(unk_2C[2]))
+            {
+                case Farmer::ToolLevel::LEVEL_1:
+                    return Tool(ITEM_TOOL_AXE_COPPER);
+                case Farmer::ToolLevel::LEVEL_2:
+                    return Tool(ITEM_TOOL_AXE_SILVER);
+                case Farmer::ToolLevel::LEVEL_3:
+                    return Tool(ITEM_TOOL_AXE_GOLD);
+                case Farmer::ToolLevel::LEVEL_4:
+                    return Tool(ITEM_TOOL_AXE_MYSTRILE);
+                case Farmer::ToolLevel::LEVEL_5:
+                    return Tool(ITEM_TOOL_AXE_MYTHIC);
+            }
+
+            break;
+
+        case ITEM_TOOL_HAMMER_IRON:
+            switch (GetToolUpgradeLevel(unk_2C[3]))
+            {
+                case Farmer::ToolLevel::LEVEL_1:
+                    return Tool(ITEM_TOOL_HAMMER_COPPER);
+                case Farmer::ToolLevel::LEVEL_2:
+                    return Tool(ITEM_TOOL_HAMMER_SILVER);
+                case Farmer::ToolLevel::LEVEL_3:
+                    return Tool(ITEM_TOOL_HAMMER_GOLD);
+                case Farmer::ToolLevel::LEVEL_4:
+                    return Tool(ITEM_TOOL_HAMMER_MYSTRILE);
+                case Farmer::ToolLevel::LEVEL_5:
+                    return Tool(ITEM_TOOL_HAMMER_MYTHIC);
+            }
+
+            break;
+
+        case ITEM_TOOL_WATERING_CAN_IRON:
+            switch (GetToolUpgradeLevel(unk_2C[4]))
+            {
+                case Farmer::ToolLevel::LEVEL_1:
+                    return Tool(ITEM_TOOL_WATERING_CAN_COPPER);
+                case Farmer::ToolLevel::LEVEL_2:
+                    return Tool(ITEM_TOOL_WATERING_CAN_SILVER);
+                case Farmer::ToolLevel::LEVEL_3:
+                    return Tool(ITEM_TOOL_WATERING_CAN_GOLD);
+                case Farmer::ToolLevel::LEVEL_4:
+                    return Tool(ITEM_TOOL_WATERING_CAN_MYSTRILE);
+                case Farmer::ToolLevel::LEVEL_5:
+                    return Tool(ITEM_TOOL_WATERING_CAN_MYTHIC);
+            }
+
+            break;
+
+        case ITEM_TOOL_FISHING_ROD_IRON:
+            switch (GetToolUpgradeLevel(unk_2C[5]))
+            {
+                case Farmer::ToolLevel::LEVEL_1:
+                    return Tool(ITEM_TOOL_FISHING_ROD_COPPER);
+                case Farmer::ToolLevel::LEVEL_2:
+                    return Tool(ITEM_TOOL_FISHING_ROD_SILVER);
+                case Farmer::ToolLevel::LEVEL_3:
+                    return Tool(ITEM_TOOL_FISHING_ROD_GOLD);
+                case Farmer::ToolLevel::LEVEL_4:
+                    return Tool(ITEM_TOOL_FISHING_ROD_MYSTRILE);
+                case Farmer::ToolLevel::LEVEL_5:
+                    return Tool(ITEM_TOOL_FISHING_ROD_MYTHIC);
+            }
+
+            break;
+    }
+
+    return result;
+}
+
+ActorLocation Farmer::GetLocation() const
+{
+    return location;
+}
+
+bool Farmer::HasShippingBasket() const
+{
+    return owns_shipping_basket;
+}
+
+bool Farmer::HasDogBall() const
+{
+    return owns_dog_ball;
+}
+
+EC unsigned int func_0800E94C(Farmer const & self)
+{
+    return self.unk_44_17;
+}
+
+u32 Farmer::GetStepCount() const
+{
+    return step_count;
+}
+
+EC unsigned int GetFarmerConsecutiveZeroFatigueDays(Farmer const & self)
+{
+    return self.consecutive_zero_fatigue_days;
+}
+
+EC unsigned int GetDeepestMineFloor(Farmer const & self)
+{
+    return self.deepest_mine_floor;
+}
+
+EC unsigned int func_0800E988(Farmer const & self)
+{
+    return self.unk_4C_0F;
+}
+
+EC unsigned int GetDaysSinceFirstRucksackUpgrade(Farmer const & self)
+{
+    return self.days_since_first_rucksack_upgrade;
+}
+
+EC unsigned int GetFarmerOutfitColor(Farmer const & self)
+{
+    return self.outfit_color;
+}
+
+EC bool IsFarmerOutfitRefreshPending(Farmer const & self)
+{
+    return self.outfit_refresh_pending;
+}
+
+void Farmer::SetSpouseNickname(char const * value)
+{
+    spouse_nickname = FixedStr<12>(value);
+}
+
+EC void AdjustFarmerStamina(Farmer & self, int increase)
+{
+    if ((int)self.stamina + increase > 0)
+    {
+        self.stamina = Min<u32 const &>(self.stamina + increase, GetFarmerMaxStamina(self));
+    }
+    else
+    {
+        self.stamina = 0;
+    }
+}
+
+EC void ReduceFarmerStamina(Farmer & self, int decrease)
+{
+    return AdjustFarmerStamina(self, -decrease);
+}
+
+EC void RestoreFarmerStamina(Farmer & self)
+{
+    self.stamina = GetFarmerMaxStamina(self);
+}
+
+EC void AdjustFarmerFatigue(Farmer & self, int arg_1)
+{
+    if (arg_1 > 0)
+    {
+        if (!self.unk_44_04)
+        {
+            arg_1 = arg_1 * 2;
+        }
+
+        self.unk_44_0F = (fu8)Min<u32 const &>(self.unk_44_0F + arg_1, 200);
+    }
+    else if (arg_1 < 0)
+    {
+        arg_1 = arg_1 * 2;
+
+        /* - -arg_1? */
+        self.unk_44_0F = self.unk_44_0F > -arg_1 ? self.unk_44_0F - -arg_1 : 0;
+    }
+}
+
+EC void ReduceFarmerFatigue(Farmer & self, int decrease)
+{
+    return AdjustFarmerFatigue(self, -decrease);
+}
+
+EC void ClearFarmerFatigue(Farmer & self)
+{
+    self.unk_44_0F = 0;
+}
+
+EC void MarkFarmerMysticBerryObtained(Farmer & self)
+{
+    self.unk_44_04 = true;
+}
+
+EC void AddFarmerPowerBerry(Farmer & self)
+{
+    if (self.num_power_berries < 10)
+    {
+        self.num_power_berries++;
+        AdjustFarmerStamina(self, 10);
+    }
+}
+
+EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int idx)
+{
+    return self.unk_2C[idx];
+}
+
+EC void SetFarmerLocation(Farmer & self, ActorLocation const & location)
+{
+    self.location = location;
+}
+
+EC unsigned int CycleFarmerItemBackward(Farmer & self)
+{
+    if (self.rucksack.HasNoItems())
+        return 0;
+
+    RucksackItem item;
+
+    if (!IsHeldItemEmpty(&self.held_item))
+    {
+        switch (self.held_item.GetKind())
+        {
+            default:
+                return 0;
+
+            case HELD_ITEM_KIND_FOOD:
+            case HELD_ITEM_KIND_ARTICLE:
+                item = MakeRucksackItemFromHeldItem(&self.held_item);
+                ClearHeldItem(&self.held_item);
+                break;
+        }
+    }
+
+    unsigned int num_cycles = 0;
+
+    do
+    {
+        item = self.rucksack.CycleItemBack(item);
+        num_cycles++;
+    } while (item.IsEmpty());
+
+    SetHeldItemFromRucksack(&self.held_item, item);
+
+    return num_cycles;
+}
+
+EC unsigned int CycleFarmerItemForward(Farmer & self)
+{
+    if (self.rucksack.HasNoItems())
+        return 0;
+
+    RucksackItem item;
+
+    if (!IsHeldItemEmpty(&self.held_item))
+    {
+        switch (self.held_item.GetKind())
+        {
+            default:
+                return 0;
+
+            case HELD_ITEM_KIND_FOOD:
+            case HELD_ITEM_KIND_ARTICLE:
+                item = MakeRucksackItemFromHeldItem(&self.held_item);
+                ClearHeldItem(&self.held_item);
+                break;
+        }
+    }
+
+    unsigned int num_cycles = 0;
+
+    do
+    {
+        item = self.rucksack.CycleItemFront(item);
+        num_cycles++;
+    } while (item.IsEmpty());
+
+    SetHeldItemFromRucksack(&self.held_item, item);
+
+    return num_cycles;
+}
+
+EC unsigned int CycleFarmerToolBackward(Farmer & self)
+{
+    if (self.rucksack.HasNoTools())
+        return 0;
+
+    unsigned int num_cycles = 0;
+
+    do
+    {
+        self.held_tool = self.rucksack.CycleToolBack(self.held_tool);
+        num_cycles++;
+    } while (self.held_tool.IsEmpty());
+
+    return num_cycles;
+}
+
+EC unsigned int CycleFarmerToolForward(Farmer & self)
+{
+    if (self.rucksack.HasNoTools())
+        return 0;
+
+    unsigned int num_cycles = 0;
+
+    do
+    {
+        self.held_tool = self.rucksack.CycleToolFront(self.held_tool);
+        num_cycles++;
+    } while (self.held_tool.IsEmpty());
+
+    return num_cycles;
+}
+
+void Farmer::MarkShippingBasketOwned()
+{
+    owns_shipping_basket = true;
+}
+
+void Farmer::MarkDogBallOwned()
+{
+    owns_dog_ball = true;
+}
+
+void Farmer::ClearDogBallOwnership()
+{
+    owns_dog_ball = false;
+}
+
+EC void func_0800ED3C(Farmer & self, unsigned int arg_1)
+{
+    self.unk_44_17 = arg_1;
+}
+
+EC void func_0800ED54(Farmer & self, int arg_1)
+{
+    int r2 = self.unk_44_17 - arg_1;
+
+    if (r2 < 0)
+        r2 = 0;
+    else if (r2 >= 0xFF)
+        r2 = 0xFF;
+
+    self.unk_44_17 = r2;
+}
+
+void Farmer::RecordPedometerStep()
+{
+    if (step_count < Farmer::MAX_COUNT_STEPS)
+    {
+        bool has_pedometer =
+            (!held_tool.IsEmpty() && held_tool.GetTool().GetId() == ITEM_TOOL_PEDOMETER) || rucksack.GetFirstSlotWithTool(ITEM_TOOL_PEDOMETER) != -1;
+
+        if (has_pedometer)
+        {
+            step_count++;
+        }
+    }
+}
+
+EC bool func_0800EE2C(Farmer & self)
+{
+    bool wrap_around = (++self.unk_48_1D) > 4;
+
+    if (wrap_around)
+        self.unk_48_1D = 0;
+
+    return wrap_around;
+}
+
+EC void UpdateFarmerDailyCounters(Farmer & self)
+{
+    if (self.unk_44_0F == 0)
+    {
+        if (self.consecutive_zero_fatigue_days < 0x7F)
+        {
+            self.consecutive_zero_fatigue_days++;
+        }
+    }
+    else
+    {
+        self.consecutive_zero_fatigue_days = 0;
+    }
+
+    if (self.days_since_first_rucksack_upgrade <= 6)
+    {
+        if (self.rucksack.GetUpgradeLevel() != Rucksack::LEVEL_0)
+        {
+            self.days_since_first_rucksack_upgrade++;
+        }
+    }
+}
+
+EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor)
+{
+    if (self.deepest_mine_floor < floor)
+    {
+        self.deepest_mine_floor = floor;
+        return true;
+    }
+
+    return false;
+}
+
+EC void func_0800EEF8(Farmer & self)
+{
+    if (self.unk_4C_0F < 1000000000)
+    {
+        self.unk_4C_0F++;
+    }
+}
+
+EC void SetFarmerOutfitColor(Farmer & self, unsigned int color)
+{
+    if (color <= OUTFIT_COLOR_RED && self.outfit_color != color)
+    {
+        self.outfit_color = color;
+        self.outfit_refresh_pending = true;
+    }
+}
+
+EC void ClearFarmerOutfitRefresh(Farmer & self)
+{
+    self.outfit_refresh_pending = false;
+}
+
+Farmer::ToolLevel::ToolLevel()
+    : unk_000(0), unk_010(0), unk_013(unk_010)
+{
+}
+
+EC unsigned int GetToolUpgradeExperience(Farmer::ToolLevel const & self)
+{
+    return self.unk_000;
+}
+
+EC unsigned int GetToolUpgradeLevel(Farmer::ToolLevel const & self)
+{
+    return self.unk_010;
+}
+
+EC bool HasPendingToolUpgrade(Farmer::ToolLevel const & self)
+{
+    return self.unk_013 != self.unk_010;
+}
+
+EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int arg_1)
+{
+    self.unk_000 = Min<u32 const &>(self.unk_000 + arg_1, 0xFFFF);
+}
+
+EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int arg_1)
+{
+    if (self.unk_010 != arg_1)
+    {
+        self.unk_013 = arg_1;
+    }
+}
+
+EC void ApplyPendingToolUpgrade(Farmer::ToolLevel & self)
+{
+    self.unk_010 = self.unk_013;
+}
