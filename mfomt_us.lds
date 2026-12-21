@@ -69,6 +69,8 @@ SECTIONS
         src/record_player.o(.text);
         src/furniture.o(.text);
         src/farm_house.o(.text);
+        src/coop.o(.text);
+        src/barn.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

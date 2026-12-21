@@ -1,22 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __4Coop
-    .thumb_func
-__4Coop:
-    .incbin "baserom_jp.gba", 0xC478, 0xCA14 - 0xC478
-    .global DayUpdate__4Coop
-    .thumb_func
-DayUpdate__4Coop:
-    .incbin "baserom_jp.gba", 0xCA14, 0xCDE4 - 0xCA14
-    .global __4Barn
-    .thumb_func
-__4Barn:
-    .incbin "baserom_jp.gba", 0xCDE4, 0xD5D8 - 0xCDE4
-    .global DayUpdate__4Barn
-    .thumb_func
-DayUpdate__4Barn:
-    .incbin "baserom_jp.gba", 0xD5D8, 0xDB54 - 0xD5D8
     .global __4ToolUi
     .thumb_func
 __4ToolUi:
@@ -3181,17 +3165,105 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gCookingRecipeDefinitions
     .incbin "baserom_jp.gba", 0x9EF74, 0x9F28C - 0x9EF74
     .word gCookingRecipeDefinitions
-    .incbin "baserom_jp.gba", 0x9F290, 0x9FBB8 - 0x9F290
+    .incbin "baserom_jp.gba", 0x9F290, 0x9FAC0 - 0x9F290
+    .global GetLocation__C5Actor
+    .thumb_func
+GetLocation__C5Actor:
+    .incbin "baserom_jp.gba", 0x9FAC0, 0x9FAD0 - 0x9FAC0
+    .global SetLocation__5ActorRC13ActorLocation
+    .thumb_func
+SetLocation__5ActorRC13ActorLocation:
+    .incbin "baserom_jp.gba", 0x9FAD0, 0x9FBA0 - 0x9FAD0
+    .global GetName__C6Animal
+    .thumb_func
+GetName__C6Animal:
+    .incbin "baserom_jp.gba", 0x9FBA0, 0x9FBB8 - 0x9FBA0
     .word gText_Animal_Unnamed
-    .incbin "baserom_jp.gba", 0x9FBBC, 0xA05F4 - 0x9FBBC
+    .incbin "baserom_jp.gba", 0x9FBBC, 0x9FBCC - 0x9FBBC
+    .global GetAge__C6Animal
+    .thumb_func
+GetAge__C6Animal:
+    .incbin "baserom_jp.gba", 0x9FBCC, 0x9FBD4 - 0x9FBCC
+    .global GetAffection__C6Animal
+    .thumb_func
+GetAffection__C6Animal:
+    .incbin "baserom_jp.gba", 0x9FBD4, 0x9FC54 - 0x9FBD4
+    .global AddAffection__6Animali
+    .thumb_func
+AddAffection__6Animali:
+    .incbin "baserom_jp.gba", 0x9FC54, 0x9FEA8 - 0x9FC54
+    .global HasBeenFed__C9Livestock
+    .thumb_func
+HasBeenFed__C9Livestock:
+    .incbin "baserom_jp.gba", 0x9FEA8, 0xA025C - 0x9FEA8
+    .global IsPregnant__C10BarnAnimal
+    .thumb_func
+IsPregnant__C10BarnAnimal:
+    .incbin "baserom_jp.gba", 0xA025C, 0xA0268 - 0xA025C
+    .global GetDaysPregnant__C10BarnAnimal
+    .thumb_func
+GetDaysPregnant__C10BarnAnimal:
+    .incbin "baserom_jp.gba", 0xA0268, 0xA0280 - 0xA0268
+    .global GetDaysPregnantHealthy__C10BarnAnimal
+    .thumb_func
+GetDaysPregnantHealthy__C10BarnAnimal:
+    .incbin "baserom_jp.gba", 0xA0280, 0xA029C - 0xA0280
+    .global SetFed__10BarnAnimal
+    .thumb_func
+SetFed__10BarnAnimal:
+    .incbin "baserom_jp.gba", 0xA029C, 0xA02C8 - 0xA029C
+    .global ResetPregnancy__10BarnAnimal
+    .thumb_func
+ResetPregnancy__10BarnAnimal:
+    .incbin "baserom_jp.gba", 0xA02C8, 0xA05F4 - 0xA02C8
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
-    .incbin "baserom_jp.gba", 0xA05F4, 0xA06F0 - 0xA05F4
+    .incbin "baserom_jp.gba", 0xA05F4, 0xA0638 - 0xA05F4
+    .global __7ChickenRC13ActorLocationUiUi
+    .thumb_func
+__7ChickenRC13ActorLocationUiUi:
+    .incbin "baserom_jp.gba", 0xA0638, 0xA0658 - 0xA0638
+    .global GetGrowthStage__C7Chicken
+    .thumb_func
+GetGrowthStage__C7Chicken:
+    .incbin "baserom_jp.gba", 0xA0658, 0xA066C - 0xA0658
+    .global method_0809BCC0__C7Chicken
+    .thumb_func
+method_0809BCC0__C7Chicken:
+    .incbin "baserom_jp.gba", 0xA066C, 0xA069C - 0xA066C
+    .global SetFed__7Chicken
+    .thumb_func
+SetFed__7Chicken:
+    .incbin "baserom_jp.gba", 0xA069C, 0xA06A8 - 0xA069C
+    .global ConsumeProduct__7Chicken
+    .thumb_func
+ConsumeProduct__7Chicken:
+    .incbin "baserom_jp.gba", 0xA06A8, 0xA06E4 - 0xA06A8
+    .global DayUpdate__7Chicken
+    .thumb_func
+DayUpdate__7Chicken:
+    .incbin "baserom_jp.gba", 0xA06E4, 0xA06F0 - 0xA06E4
     .word gChickenDayUpdateInfo
-    .incbin "baserom_jp.gba", 0xA06F4, 0xA083C - 0xA06F4
+    .incbin "baserom_jp.gba", 0xA06F4, 0xA071C - 0xA06F4
+    .global __3CowRC13ActorLocationUiUi
+    .thumb_func
+__3CowRC13ActorLocationUiUi:
+    .incbin "baserom_jp.gba", 0xA071C, 0xA0820 - 0xA071C
+    .global DayUpdate__3Cow
+    .thumb_func
+DayUpdate__3Cow:
+    .incbin "baserom_jp.gba", 0xA0820, 0xA083C - 0xA0820
     .word gCowDayUpdateInfo
-    .incbin "baserom_jp.gba", 0xA0840, 0xA0990 - 0xA0840
+    .incbin "baserom_jp.gba", 0xA0840, 0xA0868 - 0xA0840
+    .global __5SheepRC13ActorLocationUiUi
+    .thumb_func
+__5SheepRC13ActorLocationUiUi:
+    .incbin "baserom_jp.gba", 0xA0868, 0xA0960 - 0xA0868
+    .global DayUpdate__5Sheep
+    .thumb_func
+DayUpdate__5Sheep:
+    .incbin "baserom_jp.gba", 0xA0960, 0xA0990 - 0xA0960
     .word gSheepDayUpdateInfo
     .incbin "baserom_jp.gba", 0xA0994, 0xA0DB8 - 0xA0994
     .word gCursedToolProgressLimits
@@ -4243,7 +4315,11 @@ free:
     .global WriteHardwareDmaRegisters
     .thumb_func
 WriteHardwareDmaRegisters:
-    .incbin "baserom_jp.gba", 0xD85F8, 0xD868A - 0xD85F8
+    .incbin "baserom_jp.gba", 0xD85F8, 0xD860C - 0xD85F8
+    .global __modsi3
+    .thumb_func
+__modsi3:
+    .incbin "baserom_jp.gba", 0xD860C, 0xD868A - 0xD860C
     .global __umodsi3
     .thumb_func
 __umodsi3:
@@ -4646,22 +4722,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __4Coop
-    .thumb_func
-__4Coop:
-    .incbin "baserom_us.gba", 0xC4C4, 0xCA60 - 0xC4C4
-    .global DayUpdate__4Coop
-    .thumb_func
-DayUpdate__4Coop:
-    .incbin "baserom_us.gba", 0xCA60, 0xCE30 - 0xCA60
-    .global __4Barn
-    .thumb_func
-__4Barn:
-    .incbin "baserom_us.gba", 0xCE30, 0xD624 - 0xCE30
-    .global DayUpdate__4Barn
-    .thumb_func
-DayUpdate__4Barn:
-    .incbin "baserom_us.gba", 0xD624, 0xDBA0 - 0xD624
     .global __4ToolUi
     .thumb_func
 __4ToolUi:
@@ -7833,17 +7893,105 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gCookingRecipeDefinitions
     .incbin "baserom_us.gba", 0x9F534, 0x9F84C - 0x9F534
     .word gCookingRecipeDefinitions
-    .incbin "baserom_us.gba", 0x9F850, 0xA0178 - 0x9F850
+    .incbin "baserom_us.gba", 0x9F850, 0xA0080 - 0x9F850
+    .global GetLocation__C5Actor
+    .thumb_func
+GetLocation__C5Actor:
+    .incbin "baserom_us.gba", 0xA0080, 0xA0090 - 0xA0080
+    .global SetLocation__5ActorRC13ActorLocation
+    .thumb_func
+SetLocation__5ActorRC13ActorLocation:
+    .incbin "baserom_us.gba", 0xA0090, 0xA0160 - 0xA0090
+    .global GetName__C6Animal
+    .thumb_func
+GetName__C6Animal:
+    .incbin "baserom_us.gba", 0xA0160, 0xA0178 - 0xA0160
     .word gText_Animal_Unnamed
-    .incbin "baserom_us.gba", 0xA017C, 0xA0BB4 - 0xA017C
+    .incbin "baserom_us.gba", 0xA017C, 0xA018C - 0xA017C
+    .global GetAge__C6Animal
+    .thumb_func
+GetAge__C6Animal:
+    .incbin "baserom_us.gba", 0xA018C, 0xA0194 - 0xA018C
+    .global GetAffection__C6Animal
+    .thumb_func
+GetAffection__C6Animal:
+    .incbin "baserom_us.gba", 0xA0194, 0xA0214 - 0xA0194
+    .global AddAffection__6Animali
+    .thumb_func
+AddAffection__6Animali:
+    .incbin "baserom_us.gba", 0xA0214, 0xA0468 - 0xA0214
+    .global HasBeenFed__C9Livestock
+    .thumb_func
+HasBeenFed__C9Livestock:
+    .incbin "baserom_us.gba", 0xA0468, 0xA081C - 0xA0468
+    .global IsPregnant__C10BarnAnimal
+    .thumb_func
+IsPregnant__C10BarnAnimal:
+    .incbin "baserom_us.gba", 0xA081C, 0xA0828 - 0xA081C
+    .global GetDaysPregnant__C10BarnAnimal
+    .thumb_func
+GetDaysPregnant__C10BarnAnimal:
+    .incbin "baserom_us.gba", 0xA0828, 0xA0840 - 0xA0828
+    .global GetDaysPregnantHealthy__C10BarnAnimal
+    .thumb_func
+GetDaysPregnantHealthy__C10BarnAnimal:
+    .incbin "baserom_us.gba", 0xA0840, 0xA085C - 0xA0840
+    .global SetFed__10BarnAnimal
+    .thumb_func
+SetFed__10BarnAnimal:
+    .incbin "baserom_us.gba", 0xA085C, 0xA0888 - 0xA085C
+    .global ResetPregnancy__10BarnAnimal
+    .thumb_func
+ResetPregnancy__10BarnAnimal:
+    .incbin "baserom_us.gba", 0xA0888, 0xA0BB4 - 0xA0888
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
-    .incbin "baserom_us.gba", 0xA0BB4, 0xA0CB0 - 0xA0BB4
+    .incbin "baserom_us.gba", 0xA0BB4, 0xA0BF8 - 0xA0BB4
+    .global __7ChickenRC13ActorLocationUiUi
+    .thumb_func
+__7ChickenRC13ActorLocationUiUi:
+    .incbin "baserom_us.gba", 0xA0BF8, 0xA0C18 - 0xA0BF8
+    .global GetGrowthStage__C7Chicken
+    .thumb_func
+GetGrowthStage__C7Chicken:
+    .incbin "baserom_us.gba", 0xA0C18, 0xA0C2C - 0xA0C18
+    .global method_0809BCC0__C7Chicken
+    .thumb_func
+method_0809BCC0__C7Chicken:
+    .incbin "baserom_us.gba", 0xA0C2C, 0xA0C5C - 0xA0C2C
+    .global SetFed__7Chicken
+    .thumb_func
+SetFed__7Chicken:
+    .incbin "baserom_us.gba", 0xA0C5C, 0xA0C68 - 0xA0C5C
+    .global ConsumeProduct__7Chicken
+    .thumb_func
+ConsumeProduct__7Chicken:
+    .incbin "baserom_us.gba", 0xA0C68, 0xA0CA4 - 0xA0C68
+    .global DayUpdate__7Chicken
+    .thumb_func
+DayUpdate__7Chicken:
+    .incbin "baserom_us.gba", 0xA0CA4, 0xA0CB0 - 0xA0CA4
     .word gChickenDayUpdateInfo
-    .incbin "baserom_us.gba", 0xA0CB4, 0xA0DFC - 0xA0CB4
+    .incbin "baserom_us.gba", 0xA0CB4, 0xA0CDC - 0xA0CB4
+    .global __3CowRC13ActorLocationUiUi
+    .thumb_func
+__3CowRC13ActorLocationUiUi:
+    .incbin "baserom_us.gba", 0xA0CDC, 0xA0DE0 - 0xA0CDC
+    .global DayUpdate__3Cow
+    .thumb_func
+DayUpdate__3Cow:
+    .incbin "baserom_us.gba", 0xA0DE0, 0xA0DFC - 0xA0DE0
     .word gCowDayUpdateInfo
-    .incbin "baserom_us.gba", 0xA0E00, 0xA0F50 - 0xA0E00
+    .incbin "baserom_us.gba", 0xA0E00, 0xA0E28 - 0xA0E00
+    .global __5SheepRC13ActorLocationUiUi
+    .thumb_func
+__5SheepRC13ActorLocationUiUi:
+    .incbin "baserom_us.gba", 0xA0E28, 0xA0F20 - 0xA0E28
+    .global DayUpdate__5Sheep
+    .thumb_func
+DayUpdate__5Sheep:
+    .incbin "baserom_us.gba", 0xA0F20, 0xA0F50 - 0xA0F20
     .word gSheepDayUpdateInfo
     .incbin "baserom_us.gba", 0xA0F54, 0xA1378 - 0xA0F54
     .word gCursedToolProgressLimits
@@ -8891,7 +9039,11 @@ free:
     .global WriteHardwareDmaRegisters
     .thumb_func
 WriteHardwareDmaRegisters:
-    .incbin "baserom_us.gba", 0xD8AE4, 0xD8B76 - 0xD8AE4
+    .incbin "baserom_us.gba", 0xD8AE4, 0xD8AF8 - 0xD8AE4
+    .global __modsi3
+    .thumb_func
+__modsi3:
+    .incbin "baserom_us.gba", 0xD8AF8, 0xD8B76 - 0xD8AF8
     .global __umodsi3
     .thumb_func
 __umodsi3:

@@ -1,7 +1,18 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xDFA9C, 0xE0DC4 - 0xDFA9C
+    .global __5SheepRC5Sheep
+    .thumb_func
+__5SheepRC5Sheep:
+    .incbin "baserom_jp.gba", 0xDFA9C, 0xDFB10 - 0xDFA9C
+    .global __3CowRC3Cow
+    .thumb_func
+__3CowRC3Cow:
+    .incbin "baserom_jp.gba", 0xDFB10, 0xDFB8C - 0xDFB10
+    .global __9LivestockRC9Livestock
+    .thumb_func
+__9LivestockRC9Livestock:
+    .incbin "baserom_jp.gba", 0xDFB8C, 0xE0DC4 - 0xDFB8C
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -139,7 +150,18 @@
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .incbin "baserom_us.gba", 0xDFF88, 0xE12B4 - 0xDFF88
+    .global __5SheepRC5Sheep
+    .thumb_func
+__5SheepRC5Sheep:
+    .incbin "baserom_us.gba", 0xDFF88, 0xDFFFC - 0xDFF88
+    .global __3CowRC3Cow
+    .thumb_func
+__3CowRC3Cow:
+    .incbin "baserom_us.gba", 0xDFFFC, 0xE0078 - 0xDFFFC
+    .global __9LivestockRC9Livestock
+    .thumb_func
+__9LivestockRC9Livestock:
+    .incbin "baserom_us.gba", 0xE0078, 0xE12B4 - 0xE0078
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
