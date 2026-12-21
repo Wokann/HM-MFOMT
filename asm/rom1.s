@@ -3114,9 +3114,13 @@ ply_mod:
     .incbin "baserom_jp.gba", 0xD98D8, 0xD9948 - 0xD98D8
     .word gScaleTable
     .word gFreqTable
-    .incbin "baserom_jp.gba", 0xD9950, 0xD9A00 - 0xD9950
+    .incbin "baserom_jp.gba", 0xD9950, 0xD99F0 - 0xD9950
+    .word gSoundInfo
+    .word gCgbChans
+    .incbin "baserom_jp.gba", 0xD99F8, 0xD9A00 - 0xD99F8
     .word gMusicPlayerTable
-    .incbin "baserom_jp.gba", 0xD9A04, 0xD9A38 - 0xD9A04
+    .word gMPlayMemAccArea
+    .incbin "baserom_jp.gba", 0xD9A08, 0xD9A38 - 0xD9A08
     .word gMusicPlayerTable
     .word gSongTable
     .incbin "baserom_jp.gba", 0xD9A40, 0xD9A6C - 0xD9A40
@@ -3135,7 +3139,8 @@ ply_mod:
     .word gMusicPlayerTable
     .incbin "baserom_jp.gba", 0xD9B74, 0xD9BA8 - 0xD9B74
     .word gMusicPlayerTable
-    .incbin "baserom_jp.gba", 0xD9BAC, 0xD9D2C - 0xD9BAC
+    .incbin "baserom_jp.gba", 0xD9BAC, 0xD9D28 - 0xD9BAC
+    .word gMPlayJumpTable
     .word ply_memacc
     .word ply_lfos
     .word ply_mod
@@ -3148,7 +3153,9 @@ ply_mod:
     .word CgbSound
     .word CgbOscOff
     .word MidiKeyToCgbFreq
-    .incbin "baserom_jp.gba", 0xD9D5C, 0xD9E88 - 0xD9D5C
+    .incbin "baserom_jp.gba", 0xD9D5C, 0xD9E80 - 0xD9D5C
+    .word gMPlayJumpTable
+    .incbin "baserom_jp.gba", 0xD9E84, 0xD9E88 - 0xD9E84
     .global SampleFreqSet
     .thumb_func
 SampleFreqSet:
@@ -3193,7 +3200,8 @@ ply_xcmd:
     .global ply_xxx
     .thumb_func
 ply_xxx:
-    .incbin "baserom_jp.gba", 0xDAD80, 0xDAD94 - 0xDAD80
+    .incbin "baserom_jp.gba", 0xDAD80, 0xDAD90 - 0xDAD80
+    .word gMPlayJumpTable
     .global ply_xwave
     .thumb_func
 ply_xwave:
@@ -6483,9 +6491,13 @@ ply_mod:
     .incbin "baserom_us.gba", 0xD9DC4, 0xD9E34 - 0xD9DC4
     .word gScaleTable
     .word gFreqTable
-    .incbin "baserom_us.gba", 0xD9E3C, 0xD9EEC - 0xD9E3C
+    .incbin "baserom_us.gba", 0xD9E3C, 0xD9EDC - 0xD9E3C
+    .word gSoundInfo
+    .word gCgbChans
+    .incbin "baserom_us.gba", 0xD9EE4, 0xD9EEC - 0xD9EE4
     .word gMusicPlayerTable
-    .incbin "baserom_us.gba", 0xD9EF0, 0xD9F24 - 0xD9EF0
+    .word gMPlayMemAccArea
+    .incbin "baserom_us.gba", 0xD9EF4, 0xD9F24 - 0xD9EF4
     .word gMusicPlayerTable
     .word gSongTable
     .incbin "baserom_us.gba", 0xD9F2C, 0xD9F58 - 0xD9F2C
@@ -6504,7 +6516,8 @@ ply_mod:
     .word gMusicPlayerTable
     .incbin "baserom_us.gba", 0xDA060, 0xDA094 - 0xDA060
     .word gMusicPlayerTable
-    .incbin "baserom_us.gba", 0xDA098, 0xDA218 - 0xDA098
+    .incbin "baserom_us.gba", 0xDA098, 0xDA214 - 0xDA098
+    .word gMPlayJumpTable
     .word ply_memacc
     .word ply_lfos
     .word ply_mod
@@ -6517,7 +6530,9 @@ ply_mod:
     .word CgbSound
     .word CgbOscOff
     .word MidiKeyToCgbFreq
-    .incbin "baserom_us.gba", 0xDA248, 0xDA374 - 0xDA248
+    .incbin "baserom_us.gba", 0xDA248, 0xDA36C - 0xDA248
+    .word gMPlayJumpTable
+    .incbin "baserom_us.gba", 0xDA370, 0xDA374 - 0xDA370
     .global SampleFreqSet
     .thumb_func
 SampleFreqSet:
@@ -6562,7 +6577,8 @@ ply_xcmd:
     .global ply_xxx
     .thumb_func
 ply_xxx:
-    .incbin "baserom_us.gba", 0xDB26C, 0xDB280 - 0xDB26C
+    .incbin "baserom_us.gba", 0xDB26C, 0xDB27C - 0xDB26C
+    .word gMPlayJumpTable
     .global ply_xwave
     .thumb_func
 ply_xwave:

@@ -129,7 +129,8 @@ $(SCRIPT_STAMP): Makefile $(FOMTSCRIPT) charmap.txt $(wildcard data/scripts/*.sc
 $(SCRIPT_DIR)/script_table.o $(SCRIPT_DIR)/scripts.o: $(SCRIPT_STAMP)
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 
-$(BUILD)/data/sound_data.o: asm/music_voice.inc sound/voice_groups.inc sound/voicegroups/bgm.inc \
+$(BUILD)/data/sound_data.o: asm/m4a.inc asm/music_voice.inc sound/music_player_table.inc \
+    sound/voice_groups.inc sound/voicegroups/bgm.inc \
     sound/voicegroups/sfx.inc sound/programmable_wave_data.inc sound/direct_sound_data.inc \
     $(wildcard sound/programmable_wave_samples/*.pcm) $(DIRECT_SOUND_BINS)
 $(BUILD)/data/sound_samples_extend.jp.o: $(DIRECT_SOUND_BINS)

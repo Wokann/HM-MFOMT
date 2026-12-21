@@ -10,6 +10,14 @@ MEMORY
 
 SECTIONS
 {
+    .ewram_bss 0x02000000 (NOLOAD) :
+    ALIGN(4)
+    {
+        data/sound_data.o(ewram_data);
+        src/m4a.o(ewram_data);
+        __ewram_bss_end = .;
+    } > EWRAM
+
     .text :
     {
         asm/rom1.o(.text);
@@ -192,6 +200,7 @@ SECTIONS
     {
         src/m4a.o(.rodata);
         data/sound_data.o(.rodata);
+        _M4aNumMusicPlayers = ABSOLUTE((gMusicPlayerTableEnd - gMusicPlayerTable) / 12);
         asm/song_data.o(.rodata);
     } > ROM = 0x00
 

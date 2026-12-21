@@ -1,18 +1,11 @@
+    .include "asm/m4a.inc"
     .include "asm/music_voice.inc"
 
     .section .rodata
 
     .include "sound/voice_groups.inc"
     .include "sound/programmable_wave_data.inc"
-
-    .align 2, 0
-    .global gMusicPlayerTable
-gMusicPlayerTable:
-.ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x146A28, 0x146A64 - 0x146A28
-.else
-    .incbin "baserom_us.gba", 0x144FB8, 0x144FF4 - 0x144FB8
-.endif
+    .include "sound/music_player_table.inc"
 
     .align 2, 0
     .global gSongTable

@@ -45,6 +45,16 @@ extern void ply_xiecl(struct MusicPlayer *, struct MusicPlayerTrack *);
 extern void ply_xleng(struct MusicPlayer *, struct MusicPlayerTrack *);
 extern void ply_xswee(struct MusicPlayer *, struct MusicPlayerTrack *);
 
+EWRAM_DATA struct SoundInfo gSoundInfo = { 0 };
+EWRAM_DATA MPlayFunc gMPlayJumpTable[36] = { 0 };
+EWRAM_DATA struct CgbChannel gCgbChans[4] = { 0 };
+EWRAM_DATA struct MusicPlayer gMusicPlayerA = { 0 };
+EWRAM_DATA struct MusicPlayer gMusicPlayerB = { 0 };
+EWRAM_DATA struct MusicPlayer gMusicPlayerC = { 0 };
+EWRAM_DATA struct MusicPlayer gMusicPlayerE = { 0 };
+EWRAM_DATA u8 gMPlayMemAccArea[0x10] = { 0 };
+EWRAM_DATA struct MusicPlayer gMusicPlayerD = { 0 };
+
 // The driver copies this ROM template into gMPlayJumpTable during sound
 // initialization.  These are deliberately ordinary C function pointers so
 // the linker retains the original per-region Thumb relocations.
