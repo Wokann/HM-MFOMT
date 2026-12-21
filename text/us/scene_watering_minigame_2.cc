@@ -51,7 +51,7 @@ char const gText_HarvestSpriteMiniGame_Watering_Start[] =
     "\p"
     "OK, let's start!{Press}";
 
-extern char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[] =
+char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[] =
     "\p"
     "\r\n"
     " ";

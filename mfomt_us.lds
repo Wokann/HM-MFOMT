@@ -162,9 +162,7 @@ SECTIONS
         asm/after_wedding_date.o(.rodata);
         src/scene_animal_care_minigame.o(.rodata);
         asm/after_scene_animal_care_minigame_2.o(.rodata);
-        text/scene_chicken_festival_1.o(.rodata);
-        asm/after_scene_chicken_festival_1.o(.rodata);
-        text/scene_chicken_festival_2.o(.rodata);
+        src/scene_chicken_festival.o(.rodata);
         asm/after_scene_chicken_festival_2.o(.rodata);
         src/scene_harvesting_minigame.o(.rodata);
         asm/after_scene_harvesting_minigame_2.o(.rodata);

@@ -1,10 +1,9 @@
-#include "prelude.h"
 #include "scene_chicken_festival.hh"
 
 char const gText_ChickenFestival_EmptyEntrantName[] ALIGN(4) =
     "";
 
-extern char const gText_ChickenFestival_ContestantNames[20][13] __attribute__((aligned(1))) = {
+char const gText_ChickenFestival_ContestantNames[CHICKEN_FESTIVAL_CONTESTANT_NAME_COUNT][CHICKEN_FESTIVAL_CONTESTANT_NAME_WIDTH] ALIGN(1) = {
     "ここりターン",
     "こじろー",
     "だーく",

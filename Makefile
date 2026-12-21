@@ -72,7 +72,8 @@ INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
     scene_calendar_core_1.cc scene_calendar_core_2.cc scene_calendar.cc name_entry.cc fishing.cc field_render_runtime_data.cc \
     horse_race_1.cc horse_race_2.cc horse_race_medal_exchange_1.cc horse_race_medal_exchange_2.cc \
     entity_actor.cc harvest_sprite_actor.cc npc_entity.cc \
-    roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc item_%.cc scene_%_minigame_2.cc
+    roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc item_%.cc scene_%_minigame_2.cc \
+    scene_chicken_festival_1.cc scene_chicken_festival_2.cc
 TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(INCLUDED_TEXT)),$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
 SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))

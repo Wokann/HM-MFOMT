@@ -54,7 +54,7 @@ char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Start[] =
     "\p"
     "OK, let's start!{Press}";
 
-extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[] =
+char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[] =
     "\p"
     "\r\n"
     "　";

@@ -3,7 +3,7 @@
 char const gText_ChickenFestival_EmptyEntrantName[] =
     "";
 
-extern char const gText_ChickenFestival_ContestantNames[20][13] __attribute__((aligned(1))) = {
+char const gText_ChickenFestival_ContestantNames[CHICKEN_FESTIVAL_CONTESTANT_NAME_COUNT][CHICKEN_FESTIVAL_CONTESTANT_NAME_WIDTH] ALIGN(1) = {
     "Saber",
     "Homer",
     "Beowolf",
