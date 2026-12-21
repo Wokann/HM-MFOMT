@@ -37,12 +37,14 @@ ASFLAGS := -mcpu=arm7tdmi --defsym REGION_$(LANGUAGE)=1
 
 include make_tools.mk
 include graphics_file_rules.mk
+MID_SUBDIR := sound/songs/midi
+MID_BUILDDIR := $(BUILD)/$(MID_SUBDIR)
 include audio_rules.mk
 
 .PHONY: all $(REGIONS) compare clean tools
 all: $(ROM).gba
 
-$(REGIONS): | $(DIRECT_SOUND_BINS) $(RECORDS_ICONS) $(FARM_MAP_GRAPHICS) $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
+$(REGIONS): | $(ALL_MID_ASM) $(DIRECT_SOUND_BINS) $(RECORDS_ICONS) $(FARM_MAP_GRAPHICS) $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
 	@$(MAKE) REGION=$@ all
 
 compare: all
@@ -57,7 +59,9 @@ SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
 ASM_SOURCES := $(filter-out $(addprefix %.,$(addsuffix .s,$(REGIONS))),$(wildcard asm/*.s))
 ASM_SOURCES += $(wildcard asm/*.$(REGION).s)
 OBJECTS := $(ASM_SOURCES:.s=.o) data/scripts/script_table.o data/scripts/scripts.o
-OBJECTS += data/sound_data.o
+MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
+MID_OBJS := $(MID_SRCS:.mid=.o)
+OBJECTS += data/sound_data.o $(MID_OBJS)
 ifeq ($(REGION),jp)
 OBJECTS += data/sound_samples_extend.jp.o
 endif
@@ -129,7 +133,7 @@ $(SCRIPT_STAMP): Makefile $(FOMTSCRIPT) charmap.txt $(wildcard data/scripts/*.sc
 $(SCRIPT_DIR)/script_table.o $(SCRIPT_DIR)/scripts.o: $(SCRIPT_STAMP)
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 
-$(BUILD)/data/sound_data.o: asm/m4a.inc asm/music_voice.inc sound/music_player_table.inc \
+$(BUILD)/data/sound_data.o: asm/m4a.inc asm/music_voice.inc sound/music_player_table.inc sound/song_table.inc \
     sound/voice_groups.inc sound/voicegroups/bgm.inc \
     sound/voicegroups/sfx.inc sound/programmable_wave_data.inc sound/direct_sound_data.inc \
     $(wildcard sound/programmable_wave_samples/*.pcm) $(DIRECT_SOUND_BINS)
