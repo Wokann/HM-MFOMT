@@ -6,7 +6,13 @@ _start:
     .word __iwram_vma
     .word __iwram_vma_end
     .word __iwram_lma
-    .incbin "baserom_jp.gba", 0x168, 0xCC8 - 0x168
+    .incbin "baserom_jp.gba", 0x168, 0x174 - 0x168
+    .word init_array
+    .incbin "baserom_jp.gba", 0x178, 0x368 - 0x178
+    .word gSramImageSignature
+    .incbin "baserom_jp.gba", 0x36C, 0x3AC - 0x36C
+    .word gSramImageSignature
+    .incbin "baserom_jp.gba", 0x3B0, 0xCC8 - 0x3B0
     .word gIntroSceneIndexedArchiveCompressed
     .incbin "baserom_jp.gba", 0xCCC, 0x1E30 - 0xCCC
     .word gIntroSceneStartupBgTilemaps
@@ -1678,7 +1684,13 @@ _start:
     .word __iwram_vma
     .word __iwram_vma_end
     .word __iwram_lma
-    .incbin "baserom_us.gba", 0x168, 0xCC8 - 0x168
+    .incbin "baserom_us.gba", 0x168, 0x174 - 0x168
+    .word init_array
+    .incbin "baserom_us.gba", 0x178, 0x368 - 0x178
+    .word gSramImageSignature
+    .incbin "baserom_us.gba", 0x36C, 0x3AC - 0x36C
+    .word gSramImageSignature
+    .incbin "baserom_us.gba", 0x3B0, 0xCC8 - 0x3B0
     .word gIntroSceneIndexedArchiveCompressed
     .incbin "baserom_us.gba", 0xCCC, 0x1E30 - 0xCCC
     .word gIntroSceneStartupBgTilemaps

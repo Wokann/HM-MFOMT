@@ -18,6 +18,8 @@ SECTIONS
     .rodata :
     {
         asm/rom2.o(.rodata);
+        text/sram_image.o(.rodata);
+        asm/after_sram_image.o(.rodata);
         text/new_game_menu_1.o(.rodata);
         asm/after_new_game_menu_1.o(.rodata);
         text/new_game_menu_2.o(.rodata);

@@ -1,20 +1,14 @@
     .section .rodata
     .balign 4
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xEDA1C, 0xF06C4 - 0xEDA1C
+    .incbin "baserom_jp.gba", 0xEDA1C, 0xF0660 - 0xEDA1C
 .else
-    .incbin "baserom_us.gba", 0xEDF0C, 0xF0BC4 - 0xEDF0C
+    .incbin "baserom_us.gba", 0xEDF0C, 0xF0B60 - 0xEDF0C
 .endif
 
-    .global gIntroSceneStartupBgTilemaps
-gIntroSceneStartupBgTilemaps:
-    .word gIntroSceneStartupBg0Tilemap
-    .word gIntroSceneStartupBg1Tilemap
-    .word gIntroSceneStartupBg2Tilemap
-    .word gIntroSceneStartupBg3Tilemap
+    .global init_array
+init_array:
+    .word 0, 0, 0, 0
 
-.ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xF06D4, 0xF06E8 - 0xF06D4
-.else
-    .incbin "baserom_us.gba", 0xF0BD4, 0xF0BE8 - 0xF0BD4
-.endif
+    .asciz "bad_alloc"
+    .balign 4
