@@ -68,7 +68,7 @@ TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOUR
 SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
 GRAPHICS_OBJECTS := src/graphics.o $(patsubst %.c,%.o,$(wildcard graphics/others/font/*.c) $(ARCHIVE_SOURCES))
 OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(GRAPHICS_OBJECTS)
--include $(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS:.o=.d))
+-include $(TITLE_OBJECT:.o=.d) $(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS:.o=.d))
 -include $(addprefix $(BUILD)/,$(SOURCE_OBJECTS:.o=.d))
 -include $(addprefix $(BUILD)/,$(TEXT_OBJECTS:.o=.d))
 
@@ -82,7 +82,7 @@ define COMPILE_SOURCE
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 endef
 
-$(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS)): $(BUILD)/%.o: %.c $(GFX_SELECTION) $(GRAPHICS_RULES) charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
+$(TITLE_OBJECT) $(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS)): $(BUILD)/%.o: %.c $(GFX_SELECTION) $(GRAPHICS_RULES) charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
 	$(call COMPILE_SOURCE,$(CC1),$(CFLAGS))
 
 $(BUILD)/text/%.o: text/$(REGION)/%.c charmap.txt $(TEXT_TOOLS) $(CC1) Makefile

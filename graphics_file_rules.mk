@@ -50,3 +50,43 @@ $(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
 SPRITE_ARCHIVES := emotion_bubbles festival_chicken_round_label calendar_interface
 ARCHIVE_SOURCES := $(foreach name,$(SPRITE_ARCHIVES),graphics/archives/$(name)/$(name).c)
 $(addprefix $(BUILD)/,$(ARCHIVE_SOURCES:.c=.o)): $(BUILD)/%.o: %_tiles.$(REGION).4bpp %_palettes.gbapal
+
+TITLE_DIR := graphics/archives/intro_title_screen
+TITLE_OBJECT := $(BUILD)/$(TITLE_DIR)/intro_title_screen.o
+TITLE_ARCHIVE := $(BUILD)/$(TITLE_DIR)/archive.bin
+TITLE_TILES := $(TITLE_DIR)/title_tiles.$(REGION).8bpp \
+    $(TITLE_DIR)/title_frame_tiles.$(REGION).4bpp $(TITLE_DIR)/title_copyright.$(REGION).4bpp
+TITLE_PALETTES := $(patsubst %.pal,%.gbapal,$(wildcard $(TITLE_DIR)/*.$(REGION).pal))
+
+$(TITLE_OBJECT): $(TITLE_TILES) $(TITLE_PALETTES)
+
+$(TITLE_DIR)/title_tiles.jp.8bpp: GFX_TILE_COUNT := 364
+$(TITLE_DIR)/title_tiles.us.8bpp: GFX_TILE_COUNT := 237
+$(TITLE_DIR)/title_frame_tiles.jp.4bpp: GFX_METATILE := -mwidth 4 -mheight 2
+$(TITLE_DIR)/title_frame_tiles.us.4bpp: GFX_TILE_COUNT := 35
+
+$(TITLE_DIR)/title_tiles.%.8bpp: $(TITLE_DIR)/title_tiles.%.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
+	@$(GFX_TOOL) $< $@ -num_tiles $(GFX_TILE_COUNT) -Werror=num_tiles
+
+$(TITLE_DIR)/title_frame_tiles.%.4bpp: $(TITLE_DIR)/title_frame_tiles.%.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
+	@$(GFX_TOOL) $< $@ $(GFX_METATILE) $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT) -Werror=num_tiles)
+
+$(TITLE_DIR)/title_copyright.%.4bpp: $(TITLE_DIR)/title_copyright.%.bmp $(TITLE_DIR)/title_copyright.%.map $(GFX_TOOL) $(GRAPHICS_RULES)
+	@$(GFX_TOOL) $< $@ -tile_order $(word 2,$^)
+
+$(TITLE_ARCHIVE): $(TITLE_OBJECT)
+	$(OBJCOPY) -O binary -j .rodata $< $@
+
+ifeq ($(REGION),jp)
+TITLE_ENCODER := encode-huff4-lz2
+TITLE_OPTIONS := 3,6,8,10,12,13,15
+else
+TITLE_ENCODER := encode-huff8-lz2
+TITLE_OPTIONS := 3,5,7,9,11,13,15 --tie=exchange
+endif
+
+$(TITLE_ARCHIVE).lz: $(TITLE_ARCHIVE) $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
+	$(FOMT_LZ_TOOL) $(TITLE_ENCODER) $< $@ $(TITLE_OPTIONS)
+
+$(BUILD)/asm/after_festival_chicken_round_label.o: ASFLAGS += -I$(BUILD)
+$(BUILD)/asm/after_festival_chicken_round_label.o: $(TITLE_ARCHIVE).lz

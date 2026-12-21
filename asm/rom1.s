@@ -6,7 +6,9 @@ _start:
     .word __iwram_vma
     .word __iwram_vma_end
     .word __iwram_lma
-    .incbin "baserom_jp.gba", 0x168, 0x3B50 - 0x168
+    .incbin "baserom_jp.gba", 0x168, 0xCC8 - 0x168
+    .word gIntroSceneIndexedArchiveCompressed
+    .incbin "baserom_jp.gba", 0xCCC, 0x3B50 - 0xCCC
     .word gText_NewGameStatus_YearSuffix
     .word gText_NewGameStatus_SeasonSeparator
     .word gText_NewGameStatus_DaySuffix
@@ -1674,7 +1676,9 @@ _start:
     .word __iwram_vma
     .word __iwram_vma_end
     .word __iwram_lma
-    .incbin "baserom_us.gba", 0x168, 0x3B38 - 0x168
+    .incbin "baserom_us.gba", 0x168, 0xCC8 - 0x168
+    .word gIntroSceneIndexedArchiveCompressed
+    .incbin "baserom_us.gba", 0xCCC, 0x3B38 - 0xCCC
     .word gText_NewGameMenu2_Year
     .word gText_NewGameStatus_SeasonSeparator
     .word gText_NewGameStatus_DaySuffix
