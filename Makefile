@@ -44,7 +44,7 @@ include audio_rules.mk
 .PHONY: all $(REGIONS) compare clean tools
 all: $(ROM).gba
 
-$(REGIONS): | $(MAP_GRAPHICS) \
+$(REGIONS): | $(filter-out %.jp.4bpp %.us.4bpp,$(MAP_GRAPHICS)) \
     $(ALL_MID_ASM) $(DIRECT_SOUND_BINS) $(RECORDS_ICONS) $(INTRO_MAPS) \
     $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
 	@$(MAKE) REGION=$@ all

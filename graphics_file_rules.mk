@@ -45,9 +45,9 @@ $(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
 	@$(GFX_TOOL) $< $@ $(GFX_METATILE) $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
 
 %.gbapal: %.pal $(GFX_TOOL) $(GRAPHICS_RULES)
-	@$(GFX_TOOL) $< $@
+	@$(GFX_TOOL) $< $@ $(if $(GFX_PALETTE_COLORS),-num_colors $(GFX_PALETTE_COLORS))
 
-SPRITE_ARCHIVES := emotion_bubbles festival_chicken_round_label calendar_interface
+SPRITE_ARCHIVES := calendar_interface
 ARCHIVE_SOURCES := $(foreach name,$(SPRITE_ARCHIVES),graphics/archives/$(name)/$(name).c)
 $(addprefix $(BUILD)/,$(ARCHIVE_SOURCES:.c=.o)): $(BUILD)/%.o: %_tiles.$(REGION).4bpp %_palettes.gbapal
 
@@ -501,3 +501,59 @@ $(MAP_DATA_SOURCE_DIR)/opening_phone_call_scene/opening_phone_call_scene_layer_0
 $(MAP_DATA_SOURCE_DIR)/opening_phone_call_scene/opening_phone_call_scene_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
 $(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,11,14 --greedy --tie=exchange --filter=1
 $(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
+
+ANIMAL_CARE_BG_SOURCE_DIR := graphics/others/minigame_animal_care_background
+CHICKEN_NAME_ENTRY_BG_SOURCE_DIR := graphics/others/festival_chicken_name_entry_background
+WATERING_BG_SOURCE_DIR := graphics/others/minigame_watering_background
+HARVESTING_BG_SOURCE_DIR := graphics/others/minigame_harvesting_background
+HARVESTING_BG_TILES_SOURCE := $(HARVESTING_BG_SOURCE_DIR)/minigame_harvesting_background_tiles.4bpp
+CHICKEN_OVERLAY_SOURCE_DIR := graphics/others/festival_chicken_overlay
+FRISBEE_BG_TILES_SOURCE_DIR := graphics/others/minigame_frisbee_background
+
+# Export the authored BMP sheets using the tile and palette counts of each native asset.
+HORSE_RACE_BG_DIR := graphics/others/festival_horse_race_background
+$(HORSE_RACE_BG_DIR)/festival_horse_race_background_tiles.4bpp: GFX_TILE_COUNT := 358
+$(HORSE_RACE_BG_DIR)/festival_horse_race_background_palettes.gbapal: GFX_PALETTE_COLORS := 176
+
+graphics/archives/television/television_program_tiles_00.4bpp: GFX_TILE_COUNT := 224
+graphics/archives/television/television_program_tiles_01.4bpp: GFX_TILE_COUNT := 256
+
+graphics/archives/minigame_frisbee_direction_arrow/minigame_frisbee_direction_arrow_tiles.4bpp: GFX_METATILE := -mwidth 1 -mheight 2
+graphics/archives/festival_horse_race_boost/festival_horse_race_boost_tiles.4bpp \
+    graphics/archives/festival_horse_race_stamina_indicator/festival_horse_race_stamina_indicator_tiles.4bpp \
+    graphics/archives/festival_horse_race_track_dust/festival_horse_race_track_dust_tiles.4bpp: GFX_METATILE := -mwidth 2 -mheight 2
+graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge_tiles.4bpp \
+    $(patsubst %.bmp,%.4bpp,$(wildcard graphics/archives/television/television_program_tiles_*.bmp)): GFX_METATILE := -mwidth 4 -mheight 2
+graphics/archives/festival_moon_viewing/festival_moon_viewing_tiles.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
+
+$(ANIMAL_CARE_BG_SOURCE_DIR)/minigame_animal_care_background_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 3,5,6,7,8,9,10
+$(ANIMAL_CARE_BG_SOURCE_DIR)/minigame_animal_care_background_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,5,10
+$(ANIMAL_CARE_BG_SOURCE_DIR)/minigame_animal_care_background_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 2,5,7,10,11,13,15
+$(CHICKEN_NAME_ENTRY_BG_SOURCE_DIR)/festival_chicken_name_entry_background_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 3,5,7
+$(CHICKEN_NAME_ENTRY_BG_SOURCE_DIR)/festival_chicken_name_entry_background_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(CHICKEN_NAME_ENTRY_BG_SOURCE_DIR)/festival_chicken_name_entry_background_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 2,5,7,8,10,11,12
+$(WATERING_BG_SOURCE_DIR)/minigame_watering_background_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,6,7,9,10,11
+$(WATERING_BG_SOURCE_DIR)/minigame_watering_background_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 3,7,9
+$(WATERING_BG_SOURCE_DIR)/minigame_watering_background_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 2,4,6,7,8,10,12 --literal-tail
+$(HARVESTING_BG_SOURCE_DIR)/minigame_harvesting_background_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,6,10
+$(HARVESTING_BG_SOURCE_DIR)/minigame_harvesting_background_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,6,9
+$(HARVESTING_BG_TILES_SOURCE): GFX_TILE_COUNT := 991
+HARVESTING_BG_TILES_TAIL := $(HARVESTING_BG_SOURCE_DIR)/minigame_harvesting_background_tiles_trailer.bin
+$(HARVESTING_BG_TILES_SOURCE).lz: FOMT_LZ_ENCODE := encode-lz2 2,5,6,7,9,11,13 --tail=$(HARVESTING_BG_TILES_TAIL)
+$(HARVESTING_BG_TILES_SOURCE).lz: $(HARVESTING_BG_TILES_TAIL)
+$(CHICKEN_OVERLAY_SOURCE_DIR)/festival_chicken_overlay_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,5
+$(CHICKEN_OVERLAY_SOURCE_DIR)/festival_chicken_overlay_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(CHICKEN_OVERLAY_SOURCE_DIR)/festival_chicken_overlay_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 2,5,8,9,10,11,12
+$(FRISBEE_BG_TILES_SOURCE_DIR)/frisbee_beach_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 2,5,7,8,10,13,14
+
+# Frisbee BG maps and four-frame tile animation use the same native suffix rules.
+$(FRISBEE_BG_TILES_SOURCE_DIR)/background.map.lz: FOMT_LZ_ENCODE := encode-lz0 4,6
+$(FRISBEE_BG_TILES_SOURCE_DIR)/overlay.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+$(FRISBEE_BG_TILES_SOURCE_DIR)/overlay_top.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,5
+$(FRISBEE_BG_TILES_SOURCE_DIR)/animation.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 3,6,7,8,11,12,13
+$(FRISBEE_BG_TILES_SOURCE_DIR)/frisbee_beach_palettes.gbapal: GFX_PALETTE_COLORS := 80
+$(HORSE_RACE_BG_DIR)/festival_horse_race_background_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 3,5,7,10,11,12,14
+$(HORSE_RACE_BG_DIR)/layout_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,5
+$(HORSE_RACE_BG_DIR)/layout_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7
+$(HORSE_RACE_BG_DIR)/layout_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,4,7
+$(HORSE_RACE_BG_DIR)/layout_3.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,3,5

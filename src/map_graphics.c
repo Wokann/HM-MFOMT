@@ -2020,3 +2020,137 @@ const u8 gMapYodelRanchHouse2FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/yodel
 const u8 gMapYodelRanchHouseTilesLz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_1f/yodel_ranch_house_tiles.4bpp.lz");
 
 const u8 gMapYodelRanchHousePaletteLz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz");
+
+#include "graphics/archives/emotion_bubbles/emotion_bubbles.c"
+
+#include "graphics/archives/main_menu/main_menu.c"
+
+#include "graphics/archives/weather_rain/weather_rain.c"
+
+#include "graphics/archives/weather_snow/weather_snow.c"
+
+#include "graphics/archives/television/television.c"
+
+#include "graphics/archives/event_scrolling_sprites/event_scrolling_sprites.c"
+
+#include "graphics/archives/festival_moon_viewing/festival_moon_viewing.c"
+
+#include "graphics/archives/event_star_sparkle/event_star_sparkle.c"
+
+#include "graphics/archives/festival_new_year_sunrise/festival_new_year_sunrise.c"
+
+#include "graphics/archives/hand_cursor/hand_cursor.c"
+
+#include "graphics/archives/heart_indicator/heart_indicator.c"
+
+#include "graphics/archives/dialogue_choice_cursor/dialogue_choice_cursor.c"
+
+#include "graphics/archives/festival_chicken_match_backdrop/festival_chicken_match_backdrop.c"
+
+#include "graphics/archives/minigame_clear_banner/minigame_clear_banner.c"
+
+const u8 gUiLayeredSceneAuxMap0[] = INCBIN_U8("graphics/others/festival_chicken_overlay/festival_chicken_overlay_layer_0.map.lz");
+
+const u8 gUiLayeredSceneAuxMap1[] = INCBIN_U8("graphics/others/festival_chicken_overlay/festival_chicken_overlay_layer_1.map.lz");
+
+const u8 gUiLayeredSceneAuxTiles[] = INCBIN_U8("graphics/others/festival_chicken_overlay/festival_chicken_overlay_tiles.4bpp.lz");
+
+const u16 gChickenFestivalArenaPaletteBank7[] = INCBIN_U16("graphics/others/festival_chicken/chicken_arena_bank_7.gbapal");
+
+const u8 gUiTwoLayerBackgroundMap0[] = INCBIN_U8("graphics/others/festival_chicken_name_entry_background/festival_chicken_name_entry_background_layer_0.map.lz");
+
+const u8 gUiTwoLayerBackgroundMap1[] = INCBIN_U8("graphics/others/festival_chicken_name_entry_background/festival_chicken_name_entry_background_layer_1.map.lz");
+
+const u8 gUiTwoLayerBackgroundTiles[] = INCBIN_U8("graphics/others/festival_chicken_name_entry_background/festival_chicken_name_entry_background_tiles.4bpp.lz");
+
+const u16 gChickenFestivalNameEntryBackgroundPalette[] = INCBIN_U16("graphics/others/festival_chicken_name_entry_background/festival_chicken_name_entry_background_palettes.gbapal");
+
+#include "graphics/archives/minigame_frisbee_interface/minigame_frisbee_interface.c"
+
+#include "graphics/archives/festival_horse_race_lane_marker/festival_horse_race_lane_marker.c"
+
+const u8 gUiThreeLayerBackgroundTilemap0[] = INCBIN_U8("graphics/others/festival_horse_race_background/layout_0.map.lz");
+
+const u8 gUiThreeLayerBackgroundTilemap1[] = INCBIN_U8("graphics/others/festival_horse_race_background/layout_1.map.lz");
+
+const u8 gUiThreeLayerBackgroundTilemap2[] = INCBIN_U8("graphics/others/festival_horse_race_background/layout_2.map.lz");
+
+const u8 gUiThreeLayerBackgroundTiles[] = INCBIN_U8("graphics/others/festival_horse_race_background/festival_horse_race_background_tiles.4bpp.lz");
+
+const u16 gUiThreeLayerBackgroundPalette[] = INCBIN_U16("graphics/others/festival_horse_race_background/festival_horse_race_background_palettes.gbapal");
+
+const u8 gUiThreeLayerBackgroundTilemap3[] = INCBIN_U8("graphics/others/festival_horse_race_background/layout_3.map.lz");
+
+const u8 gUiResourcePageMap0[] = INCBIN_U8("graphics/others/minigame_animal_care_background/minigame_animal_care_background_layer_0.map.lz");
+
+const u8 gUiResourcePageMap1[] = INCBIN_U8("graphics/others/minigame_animal_care_background/minigame_animal_care_background_layer_1.map.lz");
+
+const u8 gUiResourcePageTiles[] = INCBIN_U8("graphics/others/minigame_animal_care_background/minigame_animal_care_background_tiles.4bpp.lz");
+
+const u16 gUiResourcePagePalette[] = INCBIN_U16("graphics/others/minigame_animal_care_background/palette_banks.gbapal");
+
+#include "graphics/archives/festival_chicken_left_portraits/festival_chicken_left_portraits.c"
+
+#include "graphics/archives/festival_chicken_round_label/festival_chicken_round_label.c"
+
+const u8 gFrisbeeBackgroundTilemap[] = INCBIN_U8("graphics/others/minigame_frisbee_background/background.map.lz");
+
+const u8 gFrisbeeOverlayTilemap[] = INCBIN_U8("graphics/others/minigame_frisbee_background/overlay.map.lz");
+
+const u8 gFrisbeeOverlayTopTilemap[] = INCBIN_U8("graphics/others/minigame_frisbee_background/overlay_top.map.lz");
+
+const u8 gBeachBackgroundTiles[] = INCBIN_U8("graphics/others/minigame_frisbee_background/frisbee_beach_tiles.4bpp.lz");
+
+const u16 gFrisbeeBackgroundPalettes[] = INCBIN_U16("graphics/others/minigame_frisbee_background/frisbee_beach_palettes.gbapal");
+
+const u8 gFrisbeeBackgroundAnimationTiles[] = INCBIN_U8("graphics/others/minigame_frisbee_background/animation.4bpp.lz");
+
+#include "graphics/archives/minigame_frisbee_good_banner/minigame_frisbee_good_banner.c"
+
+#include "graphics/archives/minigame_animal_care_feed/minigame_animal_care_feed.c"
+
+#include "graphics/archives/festival_chicken_right_portraits/festival_chicken_right_portraits.c"
+
+const u8 gHarvestingMinigameBg2TilemapLz[] = INCBIN_U8("graphics/others/minigame_harvesting_background/minigame_harvesting_background_layer_0.map.lz");
+
+const u8 gHarvestingMinigameBg1TilemapLz[] = INCBIN_U8("graphics/others/minigame_harvesting_background/minigame_harvesting_background_layer_1.map.lz");
+
+const u8 gHarvestingMinigameBgTilesLz[] = INCBIN_U8("graphics/others/minigame_harvesting_background/minigame_harvesting_background_tiles.4bpp.lz");
+
+const u16 gHarvestingMinigameBgPalettes[] = INCBIN_U16("graphics/others/minigame_harvesting_background/minigame_harvesting_background_palettes.gbapal");
+
+#include "graphics/archives/festival_horse_race_track_dust/festival_horse_race_track_dust.c"
+
+#include "graphics/archives/festival_chicken_chicken_icon/festival_chicken_chicken_icon.c"
+
+#include "graphics/archives/festival_horse_race_ticket_marker/festival_horse_race_ticket_marker.c"
+
+#include "graphics/archives/festival_horse_race_stamina_indicator/festival_horse_race_stamina_indicator.c"
+
+#include "graphics/archives/minigame_watering_soil/minigame_watering_soil.c"
+
+#include "graphics/archives/minigame_miss_banner/minigame_miss_banner.c"
+
+#include "graphics/archives/minigame_pause_banner/minigame_pause_banner.c"
+
+#include "graphics/archives/minigame_start_banner/minigame_start_banner.c"
+
+#include "graphics/archives/dust_puff/dust_puff.c"
+
+const u8 gWateringMinigameBg2TilemapLz[] = INCBIN_U8("graphics/others/minigame_watering_background/minigame_watering_background_layer_0.map.lz");
+
+const u8 gWateringMinigameBg1TilemapLz[] = INCBIN_U8("graphics/others/minigame_watering_background/minigame_watering_background_layer_1.map.lz");
+
+const u8 gWateringMinigameBgTilesLz[] = INCBIN_U8("graphics/others/minigame_watering_background/minigame_watering_background_tiles.4bpp.lz");
+
+const u16 gWateringMinigameBgPalettes[] = INCBIN_U16("graphics/others/minigame_watering_background/minigame_watering_background_palettes.gbapal");
+
+#include "graphics/archives/festival_horse_race_boost/festival_horse_race_boost.c"
+
+#include "graphics/archives/minigame_frisbee_direction_arrow/minigame_frisbee_direction_arrow.c"
+
+#include "graphics/archives/golden_swirl/golden_swirl.c"
+
+#include "graphics/archives/minigame_watering_seedling/minigame_watering_seedling.c"
+
+#include "graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge.c"
