@@ -184,7 +184,7 @@ SECTIONS
     map_data :
     ALIGN(4)
     {
-        asm/map_terrain.o(.rodata);
+        src/map_terrain.o(.rodata);
     } > ROM = 0x00
 
     sound_data :

@@ -22,6 +22,9 @@ union FieldRenderTileAttributes
 
 extern "C" {
 
+// Terrain dictionaries and row-major index grids in physical ROM order.
+// Descriptor widths/heights remain format constraints; some seasonal patches
+// intentionally read one fewer row from a shared grid.
 extern FieldRenderTileAttributes const gMountainCottageExteriorTerrainAttributes[];
 extern u8 const gMountainCottageExteriorTerrainGrid[][17];
 extern FieldRenderTileAttributes const gMapMothersHillMiddleTerrainAttributes[];
