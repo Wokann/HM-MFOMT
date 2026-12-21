@@ -5,12 +5,10 @@
 #include "constants/weather.h"
 #include "prelude.h"
 
+#include "rucksack_item.hh" // note: fwdable
 #include "unknown_types.hh"
 
 #include <stdlib.h> // rand
-
-struct RucksackItem;
-struct Article;
 
 // Two tiles per row: upper overlay, plot top, and plot bottom.
 struct FieldPlotRenderData

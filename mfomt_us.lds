@@ -61,6 +61,7 @@ SECTIONS
         src/hardware_sprite_buffer.o(.text);
         src/hardware_linked_list.o(.text);
         src/farm.o(.text);
+        src/field.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

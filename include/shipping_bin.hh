@@ -2,8 +2,7 @@
 #define SHIPPING_BIN_HH
 
 #include "constants/products.h"
-
-struct Product;
+#include "item.hh"
 
 struct ShippingBin
 {

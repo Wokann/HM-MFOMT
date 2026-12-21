@@ -3,6 +3,24 @@
 
 #include "prelude.h"
 
+
+struct FoodInfo
+{
+    /* +00 */ char const * name;
+    /* +04 */ bool is_drink : 1;
+    /* +05 */ i8 stamina;
+    /* +06 */ i8 fatigue;
+    /* +08 */ u16 icon_id;
+    /* +0C */ char const * desc;
+};
+
+struct ArticleInfo
+{
+    /* +00 */ char const * name;
+    /* +04 */ u16 icon_id;
+    /* +08 */ char const * desc;
+};
+
 struct ProductInfo
 {
     enum Kind
@@ -23,27 +41,147 @@ struct ToolInfo
     /* +08 */ char const * desc;
 };
 
-struct FoodInfo
-{
-    /* +00 */ char const * name;
-    /* +04 */ bool is_drink : 1;
-    /* +05 */ i8 stamina;
-    /* +06 */ i8 fatigue;
-    /* +08 */ u16 icon_id;
-    /* +0C */ char const * desc;
-};
-
-struct ArticleInfo
-{
-    /* +00 */ char const * name;
-    /* +04 */ u16 icon_id;
-    /* +08 */ char const * desc;
-};
-
-extern ProductInfo const gProductInfo[];
-extern ToolInfo const gToolInfo[];
 extern FoodInfo const gFoodInfo[];
 extern ArticleInfo const gArticleInfo[];
+extern ProductInfo const gProductInfo[];
+extern ToolInfo const gToolInfo[];
+
+struct PACKED Tool
+{
+    Tool(u32 id);
+
+    int GetId() const;
+    char const * GetName() const;
+    u16 GetIconId() const;
+    char const * GetDesc() const;
+
+    /* +00 */ u8 id;
+};
+
+struct PACKED ToolStack : public Tool
+{
+    enum
+    {
+        MAX_AMOUNT = 99
+    };
+
+    ToolStack();
+    ToolStack(Tool kind, u32 amount);
+
+    Tool GetTool() const;
+    bool IsEmpty() const;
+    u32 GetAmount() const;
+    void AddAmount(u32 amount);
+    void SubtractAmount(u32 amount);
+
+    /* +01 */ u8 amount;
+};
+
+struct PACKED Food
+{
+    Food(u32 id);
+
+    int GetId() const;
+    char const * GetName() const;
+    u16 GetIconId() const;
+    int GetStaminaGain() const;
+    int GetFatigueGain() const;
+    int GetStaminaBonus() const;
+    int GetFatigueBonus() const;
+    u32 IsDrink() const;
+    char const * GetDesc() const;
+    void AddBonuses(i8 stamina_amount, i8 fatigue_amount);
+
+    /* +00 */ u8 id;
+    /* +01 */ i8 stamina_bonus;
+    /* +02 */ i8 fatigue_bonus;
+};
+
+struct FoodStack : public Food
+{
+    enum
+    {
+        MAX_AMOUNT = 99
+    };
+
+    FoodStack();
+    FoodStack(Food food, u32 a_amount);
+
+    Food GetFood() const;
+    bool IsEmpty() const;
+    u32 GetAmount() const;
+    void AddAmount(u32 amount);
+    void SubtractAmount(u32 amount);
+
+    /* +03 */ u8 amount;
+};
+
+struct PACKED Article
+{
+    Article(u32 id);
+
+    int GetId() const;
+    char const * GetName() const;
+    u16 GetIconId() const;
+    bool CanBeDiscarded() const;
+    char const * GetDesc() const;
+
+    /* +00 */ u8 id;
+};
+
+struct PACKED ArticleStack : public Article
+{
+    enum
+    {
+        MAX_AMOUNT = 99
+    };
+
+    ArticleStack();
+    ArticleStack(Article article, u32 a_amount);
+
+    Article GetArticle() const;
+    bool IsEmpty() const;
+    u32 GetAmount() const;
+    void AddAmount(u32 amount);
+    void SubtractAmount(u32 amount);
+
+    /* +01 */ u8 amount;
+};
+
+struct PACKED Product
+{
+    Product();
+    Product(u32 id);
+    Product(Food food);
+    Product(Article article);
+
+    int GetId() const;
+    u32 GetPrice() const;
+    char const * GetName() const;
+    u16 GetIconId() const;
+
+    /* +00 */ u8 id;
+};
+
+struct PACKED ALIGN(2) ItemVariant
+{
+    enum Kind
+    {
+        KIND_TOOL,
+        KIND_FOOD,
+        KIND_ARTICLE,
+    };
+
+    Tool AsTool() const;
+    Food AsFood() const;
+    Article AsArticle() const;
+
+    /* +00 */ u32 kind : 2;
+    /* +00 */ u32 id : 14;
+};
+
+// Item text declarations.
+
 
 extern char const gText_Item_Tool_IronSickle_Name[];
 extern char const gText_Item_Tool_IronSickle_Description[];
@@ -704,4 +842,4 @@ extern char const gText_Item_Article_ChickenFeed_Description[];
 extern char const gText_Item_Article_Frisbee_Name[];
 extern char const gText_Item_Article_Frisbee_Description[];
 
-#endif
+#endif // ITEM_HH

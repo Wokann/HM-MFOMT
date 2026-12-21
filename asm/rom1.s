@@ -1,44 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __9FieldPlot
-    .thumb_func
-__9FieldPlot:
-    .incbin "baserom_jp.gba", 0x9FB0, 0xA158 - 0x9FB0
-    .global SetContents__9FieldPlotii
-    .thumb_func
-SetContents__9FieldPlotii:
-    .incbin "baserom_jp.gba", 0xA158, 0xA664 - 0xA158
-    .word gFieldPlotTypeDefinitions
-    .incbin "baserom_jp.gba", 0xA668, 0xA6A4 - 0xA668
-    .word gFieldPlotTypeDefinitions
-    .incbin "baserom_jp.gba", 0xA6A8, 0xA7B0 - 0xA6A8
-    .global HasLargeObstacle__C9FieldPlot
-    .thumb_func
-HasLargeObstacle__C9FieldPlot:
-    .incbin "baserom_jp.gba", 0xA7B0, 0xA7D4 - 0xA7B0
-    .global DayUpdate__9FieldPlotiRC8GameDate
-    .thumb_func
-DayUpdate__9FieldPlotiRC8GameDate:
-    .incbin "baserom_jp.gba", 0xA7D4, 0xAA18 - 0xA7D4
-    .word gFieldPlotGrowthStageTransitions
-    .word gFieldPlotOrdinaryWeatherRules
-    .incbin "baserom_jp.gba", 0xAA20, 0xAA24 - 0xAA20
-    .word gFieldPlotTyphoonRules
-    .incbin "baserom_jp.gba", 0xAA28, 0xAA54 - 0xAA28
-    .word gFieldPlotSnowstormRules
-    .incbin "baserom_jp.gba", 0xAA58, 0xAF64 - 0xAA58
-    .word gFieldPlotUntilledGroundTiles
-    .incbin "baserom_jp.gba", 0xAF68, 0xAF6C - 0xAF68
-    .word gFieldPlotTilledGroundTiles
-    .incbin "baserom_jp.gba", 0xAF70, 0xAF74 - 0xAF70
-    .word gFieldPlotWateredGroundTiles
-    .incbin "baserom_jp.gba", 0xAF78, 0xAFAC - 0xAF78
-    .word gFieldPlotTypeDefinitions
-    .word gFieldPlotEmptyOverlayTiles
-    .incbin "baserom_jp.gba", 0xAFB4, 0xAFBC - 0xAFB4
-    .word gFieldPlotSeededOverlayTiles
-    .incbin "baserom_jp.gba", 0xAFC0, 0xB100 - 0xAFC0
     .global __11ShippingBin
     .thumb_func
 __11ShippingBin:
@@ -74,7 +36,19 @@ __4Barn:
     .global DayUpdate__4Barn
     .thumb_func
 DayUpdate__4Barn:
-    .incbin "baserom_jp.gba", 0xD5D8, 0xE13C - 0xD5D8
+    .incbin "baserom_jp.gba", 0xD5D8, 0xDCD0 - 0xD5D8
+    .global __4FoodUi
+    .thumb_func
+__4FoodUi:
+    .incbin "baserom_jp.gba", 0xDCD0, 0xDF78 - 0xDCD0
+    .global __7ArticleUi
+    .thumb_func
+__7ArticleUi:
+    .incbin "baserom_jp.gba", 0xDF78, 0xDF7C - 0xDF78
+    .global GetId__C7Article
+    .thumb_func
+GetId__C7Article:
+    .incbin "baserom_jp.gba", 0xDF7C, 0xE13C - 0xDF7C
     .word gProductInfo
     .incbin "baserom_jp.gba", 0xE140, 0xE168 - 0xE140
     .word gProductInfo
@@ -103,7 +77,19 @@ GetCalendarWeekdayLabel:
     .global GetName__C6Farmer
     .thumb_func
 GetName__C6Farmer:
-    .incbin "baserom_jp.gba", 0xE51C, 0x11180 - 0xE51C
+    .incbin "baserom_jp.gba", 0xE51C, 0xF07C - 0xE51C
+    .global __12RucksackItem
+    .thumb_func
+__12RucksackItem:
+    .incbin "baserom_jp.gba", 0xF07C, 0xF094 - 0xF07C
+    .global __12RucksackItemG4Food
+    .thumb_func
+__12RucksackItemG4Food:
+    .incbin "baserom_jp.gba", 0xF094, 0xF0D0 - 0xF094
+    .global __12RucksackItemG7Article
+    .thumb_func
+__12RucksackItemG7Article:
+    .incbin "baserom_jp.gba", 0xF0D0, 0x11180 - 0xF0D0
     .word gMandatorySunnyCalendarDates
     .incbin "baserom_jp.gba", 0x11184, 0x1158C - 0x11184
     .global InitializeGameDisplayOptions
@@ -4589,44 +4575,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __9FieldPlot
-    .thumb_func
-__9FieldPlot:
-    .incbin "baserom_us.gba", 0x9FFC, 0xA1A4 - 0x9FFC
-    .global SetContents__9FieldPlotii
-    .thumb_func
-SetContents__9FieldPlotii:
-    .incbin "baserom_us.gba", 0xA1A4, 0xA6B0 - 0xA1A4
-    .word gFieldPlotTypeDefinitions
-    .incbin "baserom_us.gba", 0xA6B4, 0xA6F0 - 0xA6B4
-    .word gFieldPlotTypeDefinitions
-    .incbin "baserom_us.gba", 0xA6F4, 0xA7FC - 0xA6F4
-    .global HasLargeObstacle__C9FieldPlot
-    .thumb_func
-HasLargeObstacle__C9FieldPlot:
-    .incbin "baserom_us.gba", 0xA7FC, 0xA820 - 0xA7FC
-    .global DayUpdate__9FieldPlotiRC8GameDate
-    .thumb_func
-DayUpdate__9FieldPlotiRC8GameDate:
-    .incbin "baserom_us.gba", 0xA820, 0xAA64 - 0xA820
-    .word gFieldPlotGrowthStageTransitions
-    .word gFieldPlotOrdinaryWeatherRules
-    .incbin "baserom_us.gba", 0xAA6C, 0xAA70 - 0xAA6C
-    .word gFieldPlotTyphoonRules
-    .incbin "baserom_us.gba", 0xAA74, 0xAAA0 - 0xAA74
-    .word gFieldPlotSnowstormRules
-    .incbin "baserom_us.gba", 0xAAA4, 0xAFB0 - 0xAAA4
-    .word gFieldPlotUntilledGroundTiles
-    .incbin "baserom_us.gba", 0xAFB4, 0xAFB8 - 0xAFB4
-    .word gFieldPlotTilledGroundTiles
-    .incbin "baserom_us.gba", 0xAFBC, 0xAFC0 - 0xAFBC
-    .word gFieldPlotWateredGroundTiles
-    .incbin "baserom_us.gba", 0xAFC4, 0xAFF8 - 0xAFC4
-    .word gFieldPlotTypeDefinitions
-    .word gFieldPlotEmptyOverlayTiles
-    .incbin "baserom_us.gba", 0xB000, 0xB008 - 0xB000
-    .word gFieldPlotSeededOverlayTiles
-    .incbin "baserom_us.gba", 0xB00C, 0xB14C - 0xB00C
     .global __11ShippingBin
     .thumb_func
 __11ShippingBin:
@@ -4662,7 +4610,19 @@ __4Barn:
     .global DayUpdate__4Barn
     .thumb_func
 DayUpdate__4Barn:
-    .incbin "baserom_us.gba", 0xD624, 0xE188 - 0xD624
+    .incbin "baserom_us.gba", 0xD624, 0xDD1C - 0xD624
+    .global __4FoodUi
+    .thumb_func
+__4FoodUi:
+    .incbin "baserom_us.gba", 0xDD1C, 0xDFC4 - 0xDD1C
+    .global __7ArticleUi
+    .thumb_func
+__7ArticleUi:
+    .incbin "baserom_us.gba", 0xDFC4, 0xDFC8 - 0xDFC4
+    .global GetId__C7Article
+    .thumb_func
+GetId__C7Article:
+    .incbin "baserom_us.gba", 0xDFC8, 0xE188 - 0xDFC8
     .word gProductInfo
     .incbin "baserom_us.gba", 0xE18C, 0xE1B4 - 0xE18C
     .word gProductInfo
@@ -4691,7 +4651,19 @@ GetCalendarWeekdayLabel:
     .global GetName__C6Farmer
     .thumb_func
 GetName__C6Farmer:
-    .incbin "baserom_us.gba", 0xE568, 0x111CC - 0xE568
+    .incbin "baserom_us.gba", 0xE568, 0xF0C8 - 0xE568
+    .global __12RucksackItem
+    .thumb_func
+__12RucksackItem:
+    .incbin "baserom_us.gba", 0xF0C8, 0xF0E0 - 0xF0C8
+    .global __12RucksackItemG4Food
+    .thumb_func
+__12RucksackItemG4Food:
+    .incbin "baserom_us.gba", 0xF0E0, 0xF11C - 0xF0E0
+    .global __12RucksackItemG7Article
+    .thumb_func
+__12RucksackItemG7Article:
+    .incbin "baserom_us.gba", 0xF11C, 0x111CC - 0xF11C
     .word gMandatorySunnyCalendarDates
     .incbin "baserom_us.gba", 0x111D0, 0x115D8 - 0x111D0
     .global InitializeGameDisplayOptions
