@@ -63,7 +63,7 @@ OBJECTS += data/sound_samples_extend.jp.o
 endif
 
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
-INCLUDED_TEXT := sram_image.cc decimal_text.cc new_game_menu_1.cc new_game_menu_2.cc animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
+INCLUDED_TEXT := sram_image.cc decimal_text.cc new_game_menu_1.cc new_game_menu_2.cc new_game_name_entry.cc animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
     farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
     staff_credits.cc town_map_1.cc town_map_2.cc scene_reference_page.cc \
     scene_poultry_farm_shop_1.cc scene_poultry_farm_shop_2.cc scene_supermarket_1.cc \
@@ -116,7 +116,8 @@ $(BUILD)/src/staff_credits.o: $(STAFF_CREDITS_SOURCE)
 
 # These translation units own their class tables and out-of-line definitions.
 $(addprefix $(BUILD)/src/, \
-    scene.o intro_scene_lifetimes.o resource_archive_provider.o new_game_menu_lifetimes.o): CXXFLAGS += -fno-weak
+    scene.o intro_scene_factory.o intro_scene_lifetimes.o resource_archive_provider.o \
+    new_game_menu_lifetimes.o new_game_name_entry_lifetimes.o): CXXFLAGS += -fno-weak
 
 $(BUILD)/src/%.o: src/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
 	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))

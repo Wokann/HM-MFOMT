@@ -1,11 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x4C74, 0x4F14 - 0x4C74
-    .word gText_NewGameIdentity_PlayerPrefix
-    .word gText_NewGameIdentity_FarmPrefix
-    .word gText_NewGameIdentity_DogPrefix
-    .incbin "baserom_jp.gba", 0x4F20, 0x513C - 0x4F20
+    .incbin "baserom_jp.gba", 0x4F28, 0x513C - 0x4F28
     .word gText_NewGameIdentity_BirthMonthSuffix
     .word gText_NewGameIdentity_BirthDaySuffix
     .incbin "baserom_jp.gba", 0x5144, 0x54C4 - 0x5144
@@ -22,7 +18,23 @@
     .word gText_NewGameIdentity_Confirm
     .word gText_NewGameIdentity_Yes
     .word gText_NewGameIdentity_No
-    .incbin "baserom_jp.gba", 0x57F8, 0x5A1C - 0x57F8
+    .incbin "baserom_jp.gba", 0x57F8, 0x5874 - 0x57F8
+    .global __20NewGameIdentityScenePCcG8GameDateT1T1
+    .thumb_func
+__20NewGameIdentityScenePCcG8GameDateT1T1:
+    .incbin "baserom_jp.gba", 0x5874, 0x58B8 - 0x5874
+    .global _._20NewGameIdentityScene
+    .thumb_func
+_._20NewGameIdentityScene:
+    .incbin "baserom_jp.gba", 0x58B8, 0x58E8 - 0x58B8
+    .global Run__20NewGameIdentityScene
+    .thumb_func
+Run__20NewGameIdentityScene:
+    .incbin "baserom_jp.gba", 0x58E8, 0x5924 - 0x58E8
+    .global GetConfirmed__C20NewGameIdentityScene
+    .thumb_func
+GetConfirmed__C20NewGameIdentityScene:
+    .incbin "baserom_jp.gba", 0x5924, 0x5A1C - 0x5924
     .word gText_NewGameNameEntry_Placeholder
     .incbin "baserom_jp.gba", 0x5A20, 0x5DB0 - 0x5A20
     .word gUiSharedTiles
@@ -43,7 +55,23 @@
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_jp.gba", 0x7050, 0x7144 - 0x7050
+    .incbin "baserom_jp.gba", 0x7050, 0x7094 - 0x7050
+    .global __21NewGameNameInputScenePCcT1
+    .thumb_func
+__21NewGameNameInputScenePCcT1:
+    .incbin "baserom_jp.gba", 0x7094, 0x70C0 - 0x7094
+    .global _._21NewGameNameInputScene
+    .thumb_func
+_._21NewGameNameInputScene:
+    .incbin "baserom_jp.gba", 0x70C0, 0x70F0 - 0x70C0
+    .global Run__21NewGameNameInputScene
+    .thumb_func
+Run__21NewGameNameInputScene:
+    .incbin "baserom_jp.gba", 0x70F0, 0x712C - 0x70F0
+    .global GetName__C21NewGameNameInputScene
+    .thumb_func
+GetName__C21NewGameNameInputScene:
+    .incbin "baserom_jp.gba", 0x712C, 0x7144 - 0x712C
     .global __19ObjPalettePoolOwner
     .thumb_func
 __19ObjPalettePoolOwner:
@@ -203,7 +231,11 @@ FadeOut__23HardwareMusicPlayerSlotUs:
     .word gSongTable
     .incbin "baserom_jp.gba", 0x8D8C, 0x8D9C - 0x8D8C
     .word gSongTable
-    .incbin "baserom_jp.gba", 0x8DA0, 0x8E80 - 0x8DA0
+    .incbin "baserom_jp.gba", 0x8DA0, 0x8DD4 - 0x8DA0
+    .global StartOrChangeHardwareSong
+    .thumb_func
+StartOrChangeHardwareSong:
+    .incbin "baserom_jp.gba", 0x8DD4, 0x8E80 - 0x8DD4
     .global CopyHardwareDma3
     .thumb_func
 CopyHardwareDma3:
@@ -1794,7 +1826,23 @@ DrawIndexedResourceSprites:
     .word gNewGameBirthdayInputGlyphs
     .incbin "baserom_jp.gba", 0x71EDC, 0x71FFC - 0x71EDC
     .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x72000, 0x726F8 - 0x72000
+    .incbin "baserom_jp.gba", 0x72000, 0x72364 - 0x72000
+    .global __25NewGameBirthdayInputSceneG8GameDate
+    .thumb_func
+__25NewGameBirthdayInputSceneG8GameDate:
+    .incbin "baserom_jp.gba", 0x72364, 0x7238C - 0x72364
+    .global _._25NewGameBirthdayInputScene
+    .thumb_func
+_._25NewGameBirthdayInputScene:
+    .incbin "baserom_jp.gba", 0x7238C, 0x723BC - 0x7238C
+    .global Run__25NewGameBirthdayInputScene
+    .thumb_func
+Run__25NewGameBirthdayInputScene:
+    .incbin "baserom_jp.gba", 0x723BC, 0x723F8 - 0x723BC
+    .global GetDate__C25NewGameBirthdayInputScene
+    .thumb_func
+GetDate__C25NewGameBirthdayInputScene:
+    .incbin "baserom_jp.gba", 0x723F8, 0x726F8 - 0x723F8
     .word gFarmMapBackgroundTilesLz
     .word gFarmMapWinterBackgroundTilesLz
     .word gFarmMapBackgroundPalette
@@ -4637,20 +4685,8 @@ strlen:
     .thumb_func
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
-    .global CreateScene__24IntroNameEntryTransition
-    .thumb_func
-CreateScene__24IntroNameEntryTransition:
-    .incbin "baserom_jp.gba", 0xDB324, 0xDB360 - 0xDB324
-    .global CreateScene__19IntroMenuTransition
-    .thumb_func
-CreateScene__19IntroMenuTransition:
-    .incbin "baserom_jp.gba", 0xDB360, 0xDB39C - 0xDB360
 .else
-    .incbin "baserom_us.gba", 0x4C5C, 0x4EFC - 0x4C5C
-    .word gText_NewGameIdentity_PlayerPrefix
-    .word gText_NewGameIdentity_FarmPrefix
-    .word gText_NewGameIdentity_DogPrefix
-    .incbin "baserom_us.gba", 0x4F08, 0x510C - 0x4F08
+    .incbin "baserom_us.gba", 0x4F10, 0x510C - 0x4F10
     .word gText_NewGameIdentity_BirthdaySeparator
     .incbin "baserom_us.gba", 0x5110, 0x54D8 - 0x5110
     .word gUiSharedTiles
@@ -4666,7 +4702,23 @@ CreateScene__19IntroMenuTransition:
     .word gText_NewGameIdentity_Confirm
     .word gText_NewGameIdentity_Yes
     .word gText_NewGameIdentity_No
-    .incbin "baserom_us.gba", 0x5960, 0x5B84 - 0x5960
+    .incbin "baserom_us.gba", 0x5960, 0x59DC - 0x5960
+    .global __20NewGameIdentityScenePCcG8GameDateT1T1
+    .thumb_func
+__20NewGameIdentityScenePCcG8GameDateT1T1:
+    .incbin "baserom_us.gba", 0x59DC, 0x5A20 - 0x59DC
+    .global _._20NewGameIdentityScene
+    .thumb_func
+_._20NewGameIdentityScene:
+    .incbin "baserom_us.gba", 0x5A20, 0x5A50 - 0x5A20
+    .global Run__20NewGameIdentityScene
+    .thumb_func
+Run__20NewGameIdentityScene:
+    .incbin "baserom_us.gba", 0x5A50, 0x5A8C - 0x5A50
+    .global GetConfirmed__C20NewGameIdentityScene
+    .thumb_func
+GetConfirmed__C20NewGameIdentityScene:
+    .incbin "baserom_us.gba", 0x5A8C, 0x5B84 - 0x5A8C
     .word gText_NewGameNameEntry_Placeholder
     .incbin "baserom_us.gba", 0x5B88, 0x5F18 - 0x5B88
     .word gUiSharedTiles
@@ -4687,7 +4739,23 @@ CreateScene__19IntroMenuTransition:
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_us.gba", 0x709C, 0x7190 - 0x709C
+    .incbin "baserom_us.gba", 0x709C, 0x70E0 - 0x709C
+    .global __21NewGameNameInputScenePCcT1
+    .thumb_func
+__21NewGameNameInputScenePCcT1:
+    .incbin "baserom_us.gba", 0x70E0, 0x710C - 0x70E0
+    .global _._21NewGameNameInputScene
+    .thumb_func
+_._21NewGameNameInputScene:
+    .incbin "baserom_us.gba", 0x710C, 0x713C - 0x710C
+    .global Run__21NewGameNameInputScene
+    .thumb_func
+Run__21NewGameNameInputScene:
+    .incbin "baserom_us.gba", 0x713C, 0x7178 - 0x713C
+    .global GetName__C21NewGameNameInputScene
+    .thumb_func
+GetName__C21NewGameNameInputScene:
+    .incbin "baserom_us.gba", 0x7178, 0x7190 - 0x7178
     .global __19ObjPalettePoolOwner
     .thumb_func
 __19ObjPalettePoolOwner:
@@ -4847,7 +4915,11 @@ FadeOut__23HardwareMusicPlayerSlotUs:
     .word gSongTable
     .incbin "baserom_us.gba", 0x8DD8, 0x8DE8 - 0x8DD8
     .word gSongTable
-    .incbin "baserom_us.gba", 0x8DEC, 0x8ECC - 0x8DEC
+    .incbin "baserom_us.gba", 0x8DEC, 0x8E20 - 0x8DEC
+    .global StartOrChangeHardwareSong
+    .thumb_func
+StartOrChangeHardwareSong:
+    .incbin "baserom_us.gba", 0x8E20, 0x8ECC - 0x8E20
     .global CopyHardwareDma3
     .thumb_func
 CopyHardwareDma3:
@@ -6440,7 +6512,23 @@ DrawIndexedResourceSprites:
     .word gNewGameBirthdayInputGlyphs
     .incbin "baserom_us.gba", 0x721DC, 0x722F4 - 0x721DC
     .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x722F8, 0x72B10 - 0x722F8
+    .incbin "baserom_us.gba", 0x722F8, 0x7277C - 0x722F8
+    .global __25NewGameBirthdayInputSceneG8GameDate
+    .thumb_func
+__25NewGameBirthdayInputSceneG8GameDate:
+    .incbin "baserom_us.gba", 0x7277C, 0x727A4 - 0x7277C
+    .global _._25NewGameBirthdayInputScene
+    .thumb_func
+_._25NewGameBirthdayInputScene:
+    .incbin "baserom_us.gba", 0x727A4, 0x727D4 - 0x727A4
+    .global Run__25NewGameBirthdayInputScene
+    .thumb_func
+Run__25NewGameBirthdayInputScene:
+    .incbin "baserom_us.gba", 0x727D4, 0x72810 - 0x727D4
+    .global GetDate__C25NewGameBirthdayInputScene
+    .thumb_func
+GetDate__C25NewGameBirthdayInputScene:
+    .incbin "baserom_us.gba", 0x72810, 0x72B10 - 0x72810
     .word gFarmMapBackgroundTilesLz
     .word gFarmMapWinterBackgroundTilesLz
     .word gFarmMapBackgroundPalette
@@ -9284,12 +9372,4 @@ strlen:
     .thumb_func
 RetryMemoryAllocation:
     .incbin "baserom_us.gba", 0xDB7E8, 0xDB810 - 0xDB7E8
-    .global CreateScene__24IntroNameEntryTransition
-    .thumb_func
-CreateScene__24IntroNameEntryTransition:
-    .incbin "baserom_us.gba", 0xDB810, 0xDB84C - 0xDB810
-    .global CreateScene__19IntroMenuTransition
-    .thumb_func
-CreateScene__19IntroMenuTransition:
-    .incbin "baserom_us.gba", 0xDB84C, 0xDB888 - 0xDB84C
 .endif

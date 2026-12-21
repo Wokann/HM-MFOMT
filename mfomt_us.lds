@@ -37,11 +37,15 @@ SECTIONS
         src/scene.o(.text);
         src/intro_scene.o(.text);
         src/new_game_menu.o(.text);
+        src/new_game_name_entry.o(.text);
         asm/rom1.o(.text);
+        src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
         src/resource_archive_provider.o(.text);
         asm/new_game_menu_factory.o(.text);
         src/new_game_menu_lifetimes.o(.text);
+        asm/rom1_transitions.o(.text);
+        src/new_game_name_entry_lifetimes.o(.text);
         asm/rom1_end.o(.text);
     } > ROM
 
@@ -51,6 +55,7 @@ SECTIONS
         src/intro_scene_lifetimes.o(.rodata);
         src/resource_archive_provider.o(.rodata);
         src/new_game_menu_lifetimes.o(.rodata);
+        src/new_game_name_entry_lifetimes.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);
@@ -59,7 +64,7 @@ SECTIONS
         asm/after_sram_image.o(.rodata);
         src/intro_scene.o(.rodata);
         src/new_game_menu.o(.rodata);
-        text/new_game_name_entry.o(.rodata);
+        src/new_game_name_entry.o(.rodata);
         asm/after_new_game_name_entry.o(.rodata);
         text/new_game_identity.o(.rodata);
         text/new_game_name_input.o(.rodata);

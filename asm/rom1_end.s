@@ -1,15 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xDB808, 0xDB8B8 - 0xDB808
-    .global __18GameStateSaveImageRC18GameStateSaveImage
-    .thumb_func
-__18GameStateSaveImageRC18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xDB8B8, 0xDBBC4 - 0xDB8B8
-    .global _._18GameStateSaveImage
-    .thumb_func
-_._18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xDBBC4, 0xE0DC4 - 0xDBBC4
+    .incbin "baserom_jp.gba", 0xDECE4, 0xE0DC4 - 0xDECE4
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -147,15 +139,7 @@ _._18GameStateSaveImage:
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .incbin "baserom_us.gba", 0xDBCF4, 0xDBDA4 - 0xDBCF4
-    .global __18GameStateSaveImageRC18GameStateSaveImage
-    .thumb_func
-__18GameStateSaveImageRC18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xDBDA4, 0xDC0B0 - 0xDBDA4
-    .global _._18GameStateSaveImage
-    .thumb_func
-_._18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xDC0B0, 0xE12B4 - 0xDC0B0
+    .incbin "baserom_us.gba", 0xDF1D0, 0xE12B4 - 0xDF1D0
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
