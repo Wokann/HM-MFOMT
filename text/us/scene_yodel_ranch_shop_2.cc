@@ -15,7 +15,7 @@ char const gText_LivestockShop_StatusHealthy[] =
 char const gText_LivestockShop_StatusSpacer[] =
     " ";
 
-extern char const gText_SceneYodelRanchShop_Age[] =
+char const gText_LivestockShop_Age[] =
     "years old\r\n"
     "　　　　　    ";
 
@@ -68,11 +68,11 @@ char const gText_LivestockShop_NameAnimalPrompt[] =
     "Will you do the naming\r\n"
     "for me?{Press}";
 
-extern char const gText_SceneYodelRanchShop_NoCows[] =
+char const gText_LivestockShop_NoCowsToSell[] =
     "There are no cows to sell\r\n"
     "right now...{Press}";
 
-extern char const gText_SceneYodelRanchShop_NoSheep[] =
+char const gText_LivestockShop_NoSheepToSell[] =
     "There are no sheep to sell\r\n"
     "right now...{Press}";
 
@@ -86,7 +86,7 @@ char const gText_LivestockShop_PurchaseConfirmation[] =
 char const gText_LivestockShop_PricePromptPrefix[] =
     "How about ";
 
-extern char const gText_SceneYodelRanchShop_GoldSuffix[] =
+char const gText_LivestockShop_PricePromptSuffix[] =
     "G?";
 
 char const gText_LivestockShop_Yes[] =
@@ -95,7 +95,7 @@ char const gText_LivestockShop_Yes[] =
 char const gText_LivestockShop_No[] =
     "No";
 
-extern char const gText_SceneYodelRanchShop_DeliverFodder[] =
+char const gText_LivestockShop_FeedPurchaseComplete[] =
     "I'll put this Fodder\r\n"
     "in the Silo, now.{Press}";
 
@@ -122,14 +122,14 @@ char const gText_LivestockShop_PurchaseMorePrompt[] =
     "Not interested in anything\r\n"
     "else?{Press}";
 
-extern char const gText_SceneYodelRanchShop_SaleAccepted[] =
+char const gText_LivestockShop_AnimalSalePrefix[] =
     "Alright...{Press}\p"
     "I'll bring this one with\r\n";
 
-extern char const gText_SceneYodelRanchShop_SaleReminder[] =
+char const gText_LivestockShop_AnimalDelivery[] =
     "me now,then. Don't forget\r\n";
 
-extern char const gText_SceneYodelRanchShop_SaleReminderEnd[] =
+char const gText_LivestockShop_AnimalDelivery_2[] =
     " to come tomorrow{Press}";
 
 extern char const gText_SceneYodelRanchShop2_BadAlloc[] =

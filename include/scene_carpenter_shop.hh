@@ -1,6 +1,20 @@
 #ifndef SCENE_CARPENTER_SHOP_HH
 #define SCENE_CARPENTER_SHOP_HH
 
+#include "prelude.h"
+#include "gotz.hh"
+
+struct CarpenterCatalogEntry
+{
+    char const * menu_text;
+    u32 gold_cost;
+    u32 lumber_cost;
+    Gotz::Construction construction;
+    char const * detail_text;
+};
+
+extern CarpenterCatalogEntry const gCarpenterCatalog[];
+
 extern char const gText_Carpenter_Lumber[];
 extern char const gText_Carpenter_GoldenLumber[];
 extern char const gText_Carpenter_HouseExtension[];

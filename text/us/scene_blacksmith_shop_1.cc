@@ -39,6 +39,3 @@ char const gText_Blacksmith_MakeBracelet[] =
 
 char const gText_Blacksmith_MakeBroach[] =
     "Make Broach";
-
-extern char const gText_SceneBlacksmithShop1_Empty[] =
-    "";

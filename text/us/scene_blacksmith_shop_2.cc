@@ -61,7 +61,7 @@ char const gText_Blacksmith_NothingElse[] =
 char const gText_Blacksmith_PurchaseComplete[] =
     "Thanks a lot!{Press}";
 
-extern char const gText_SceneBlacksmithShop_Delivery[] =
+char const gText_Blacksmith_Delivery[] =
     "Thanks a lot.You can't carry\r\n"
     "anything else, though, so\r\n"
     "I'll have Gray deliver it.{Press}";
@@ -80,7 +80,7 @@ char const gText_Blacksmith_StartWork[] =
     "OK, I have to get to work!\r\n"
     "Quit bothering me!{Press}";
 
-extern char const gText_SceneBlacksmithShop_Decline[] =
+char const gText_Blacksmith_CannotChangeMind[] =
     "A woman doesn't change\r\n"
     "her mind, you know.{Press}";
 
@@ -94,8 +94,3 @@ char const gText_Blacksmith_NoOreToUpgrade[] =
     "me to use! You can find \r\n"
     "some in the mine by the {Press}\r\n"
     "spring, you know.{Press}";
-
-extern char const gText_SceneBlacksmithShop2_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_carpenter_shop_1.cc"

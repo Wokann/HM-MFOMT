@@ -1481,7 +1481,7 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x86B30, 0x86B38 - 0x86B30
     .word gText_BeachCafeShop_OrderComplete
     .incbin "baserom_jp.gba", 0x86B3C, 0x871D8 - 0x86B3C
-    .word gText_SceneBlacksmithShop1_Empty
+    .word gBlacksmithCatalog
     .incbin "baserom_jp.gba", 0x871DC, 0x875C0 - 0x871DC
     .word gText_Blacksmith_InsufficientGoldAdamantite
     .incbin "baserom_jp.gba", 0x875C4, 0x875E0 - 0x875C4
@@ -1495,9 +1495,9 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x8766C, 0x87694 - 0x8766C
     .word gText_Blacksmith_InsufficientOreOrichalc
     .incbin "baserom_jp.gba", 0x87698, 0x876C8 - 0x87698
-    .word gText_SceneBlacksmithShop1_Empty
+    .word gBlacksmithCatalog
     .incbin "baserom_jp.gba", 0x876CC, 0x87AC4 - 0x876CC
-    .word gText_SceneBlacksmithShop1_Empty
+    .word gBlacksmithCatalog
     .incbin "baserom_jp.gba", 0x87AC8, 0x87B14 - 0x87AC8
     .word gText_Blacksmith_SelectToolAndOre
     .incbin "baserom_jp.gba", 0x87B18, 0x87B54 - 0x87B18
@@ -1509,7 +1509,7 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x87C08, 0x87C3C - 0x87C08
     .word gText_Blacksmith_NothingElse
     .incbin "baserom_jp.gba", 0x87C40, 0x87CBC - 0x87C40
-    .word gText_SceneBlacksmithShop1_Empty
+    .word gBlacksmithCatalog
     .incbin "baserom_jp.gba", 0x87CC0, 0x87CF8 - 0x87CC0
     .word gText_Blacksmith_PurchaseComplete
     .incbin "baserom_jp.gba", 0x87CFC, 0x87D78 - 0x87CFC
@@ -1524,7 +1524,7 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x87E44, 0x87EA0 - 0x87E44
     .word gText_Blacksmith_StartWork
     .incbin "baserom_jp.gba", 0x87EA4, 0x87FB8 - 0x87EA4
-    .word gText_SceneBlacksmithShop2_18
+    .word gText_Blacksmith_CannotChangeMind
     .incbin "baserom_jp.gba", 0x87FBC, 0x88078 - 0x87FBC
     .word gText_Blacksmith_NoToolToUpgrade
     .incbin "baserom_jp.gba", 0x8807C, 0x88208 - 0x8807C
@@ -1533,9 +1533,16 @@ SelectBarleySchedule:
     .word gText_Blacksmith_StartWork
     .incbin "baserom_jp.gba", 0x88490, 0x886F0 - 0x88490
     .word gText_Carpenter_InitialPageBreak
-    .incbin "baserom_jp.gba", 0x886F4, 0x88BF8 - 0x886F4
+    .incbin "baserom_jp.gba", 0x886F4, 0x88A18 - 0x886F4
+    .word gCarpenterCatalog
+    .incbin "baserom_jp.gba", 0x88A1C, 0x88BF8 - 0x88A1C
     .word gText_Carpenter_RebuildRequirements
-    .incbin "baserom_jp.gba", 0x88BFC, 0x890A4 - 0x88BFC
+    .word gCarpenterCatalog
+    .incbin "baserom_jp.gba", 0x88C00, 0x88DBC - 0x88C00
+    .word gCarpenterCatalog
+    .incbin "baserom_jp.gba", 0x88DC0, 0x89034 - 0x88DC0
+    .word gCarpenterCatalog
+    .incbin "baserom_jp.gba", 0x89038, 0x890A4 - 0x89038
     .word gText_Carpenter_InsufficientGold
     .incbin "baserom_jp.gba", 0x890A8, 0x890C4 - 0x890A8
     .word gText_Carpenter_LumberBinFull
@@ -1569,13 +1576,17 @@ SelectBarleySchedule:
     .word gText_Carpenter_AreYouSureNow
     .incbin "baserom_jp.gba", 0x8978C, 0x898C0 - 0x8978C
     .word gText_Carpenter_SameCurrentShape
-    .incbin "baserom_jp.gba", 0x898C4, 0x89924 - 0x898C4
+    .incbin "baserom_jp.gba", 0x898C4, 0x8991C - 0x898C4
+    .word gCarpenterCatalog
+    .incbin "baserom_jp.gba", 0x89920, 0x89924 - 0x89920
     .word gText_Carpenter_InsufficientGold
     .incbin "baserom_jp.gba", 0x89928, 0x89958 - 0x89928
     .word gText_Carpenter_InsufficientLumber
     .incbin "baserom_jp.gba", 0x8995C, 0x8997C - 0x8995C
     .word gText_Carpenter_ThreeDayConfirmation
-    .incbin "baserom_jp.gba", 0x89980, 0x89A5C - 0x89980
+    .incbin "baserom_jp.gba", 0x89980, 0x89A44 - 0x89980
+    .word gCarpenterCatalog
+    .incbin "baserom_jp.gba", 0x89A48, 0x89A5C - 0x89A48
     .word gText_Carpenter_StoreLumber
     .incbin "baserom_jp.gba", 0x89A60, 0x89AD0 - 0x89A60
     .word gText_Carpenter_DeliveryAll
@@ -1589,14 +1600,18 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x89C8C, 0x89CB0 - 0x89C8C
     .word gText_Carpenter_Upgrade
     .word gText_Carpenter_DontUpgrade
-    .incbin "baserom_jp.gba", 0x89CB8, 0x89DB0 - 0x89CB8
+    .incbin "baserom_jp.gba", 0x89CB8, 0x89DA0 - 0x89CB8
+    .word gCarpenterCatalog
+    .incbin "baserom_jp.gba", 0x89DA4, 0x89DB0 - 0x89DA4
     .word gText_Carpenter_StartUpgradeTomorrow
     .incbin "baserom_jp.gba", 0x89DB4, 0x89DD4 - 0x89DB4
     .word gText_Carpenter_AreYouSureNow
     .incbin "baserom_jp.gba", 0x89DD8, 0x89E14 - 0x89DD8
     .word gText_Carpenter_Upgrade
     .word gText_Carpenter_DontUpgrade
-    .incbin "baserom_jp.gba", 0x89E1C, 0x89ED4 - 0x89E1C
+    .incbin "baserom_jp.gba", 0x89E1C, 0x89EC4 - 0x89E1C
+    .word gCarpenterCatalog
+    .incbin "baserom_jp.gba", 0x89EC8, 0x89ED4 - 0x89EC8
     .word gText_Carpenter_StartUpgradeTomorrow
     .incbin "baserom_jp.gba", 0x89ED8, 0x89EF8 - 0x89ED8
     .word gText_Carpenter_AreYouSureNow
@@ -1604,7 +1619,11 @@ SelectBarleySchedule:
     .word gText_Carpenter_NeedAnythingMore
     .incbin "baserom_jp.gba", 0x89F2C, 0x8A0C4 - 0x89F2C
     .word gText_LivestockShop_PageBreak
-    .incbin "baserom_jp.gba", 0x8A0C8, 0x8AB00 - 0x8A0C8
+    .incbin "baserom_jp.gba", 0x8A0C8, 0x8A1F4 - 0x8A0C8
+    .word gLivestockShopCatalog
+    .incbin "baserom_jp.gba", 0x8A1F8, 0x8A9E8 - 0x8A1F8
+    .word gLivestockShopCatalog
+    .incbin "baserom_jp.gba", 0x8A9EC, 0x8AB00 - 0x8A9EC
     .word gText_LivestockShop_Empty
     .word gText_LivestockShop_StatusSick
     .incbin "baserom_jp.gba", 0x8AB08, 0x8AB48 - 0x8AB08
@@ -1613,7 +1632,7 @@ SelectBarleySchedule:
     .word gText_LivestockShop_StatusHealthy
     .incbin "baserom_jp.gba", 0x8AC6C, 0x8AC70 - 0x8AC6C
     .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_AgeSingular
+    .word gText_LivestockShop_Age
     .incbin "baserom_jp.gba", 0x8AC78, 0x8AD24 - 0x8AC78
     .word gText_LivestockShop_Spring
     .incbin "baserom_jp.gba", 0x8AD28, 0x8AD3C - 0x8AD28
@@ -1632,7 +1651,7 @@ SelectBarleySchedule:
     .word gText_LivestockShop_StatusHealthy
     .incbin "baserom_jp.gba", 0x8B098, 0x8B09C - 0x8B098
     .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_AgeSingular
+    .word gText_LivestockShop_Age
     .incbin "baserom_jp.gba", 0x8B0A4, 0x8B150 - 0x8B0A4
     .word gText_LivestockShop_Spring
     .incbin "baserom_jp.gba", 0x8B154, 0x8B168 - 0x8B154
@@ -1644,7 +1663,11 @@ SelectBarleySchedule:
     .word gText_LivestockShop_StatusSpacer
     .word gText_LivestockShop_SecondaryDailySellingPrice
     .word gText_LivestockShop_Currency
-    .incbin "baserom_jp.gba", 0x8B388, 0x8B9F8 - 0x8B388
+    .incbin "baserom_jp.gba", 0x8B388, 0x8B728 - 0x8B388
+    .word gLivestockShopCatalog
+    .incbin "baserom_jp.gba", 0x8B72C, 0x8B9AC - 0x8B72C
+    .word gLivestockShopCatalog
+    .incbin "baserom_jp.gba", 0x8B9B0, 0x8B9F8 - 0x8B9B0
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x8B9FC, 0x8BA24 - 0x8B9FC
     .word gText_LivestockShop_FeedBinFull
@@ -1677,7 +1700,9 @@ SelectBarleySchedule:
     .word gText_LivestockShop_PricePromptSuffix
     .word gText_LivestockShop_Yes
     .word gText_LivestockShop_No
-    .incbin "baserom_jp.gba", 0x8C314, 0x8C400 - 0x8C314
+    .incbin "baserom_jp.gba", 0x8C314, 0x8C3F4 - 0x8C314
+    .word gLivestockShopCatalog
+    .incbin "baserom_jp.gba", 0x8C3F8, 0x8C400 - 0x8C3F8
     .word gText_LivestockShop_FeedPurchaseComplete
     .incbin "baserom_jp.gba", 0x8C404, 0x8C4F0 - 0x8C404
     .word gText_LivestockShop_PurchaseDeliveryPartial
@@ -1685,13 +1710,17 @@ SelectBarleySchedule:
     .word gText_LivestockShop_PurchaseDeliveryAll
     .incbin "baserom_jp.gba", 0x8C504, 0x8C524 - 0x8C504
     .word gText_LivestockShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x8C528, 0x8C5FC - 0x8C528
+    .incbin "baserom_jp.gba", 0x8C528, 0x8C5C8 - 0x8C528
+    .word gLivestockShopCatalog
+    .incbin "baserom_jp.gba", 0x8C5CC, 0x8C5FC - 0x8C5CC
     .word gText_LivestockShop_PurchaseComplete
     .incbin "baserom_jp.gba", 0x8C600, 0x8C62C - 0x8C600
     .word gText_LivestockShop_InventoryFull
     .incbin "baserom_jp.gba", 0x8C630, 0x8C714 - 0x8C630
     .word gText_LivestockShop_PurchaseDeliveryAll
-    .incbin "baserom_jp.gba", 0x8C718, 0x8C7EC - 0x8C718
+    .incbin "baserom_jp.gba", 0x8C718, 0x8C7E0 - 0x8C718
+    .word gLivestockShopCatalog
+    .incbin "baserom_jp.gba", 0x8C7E4, 0x8C7EC - 0x8C7E4
     .word gText_LivestockShop_Empty
     .incbin "baserom_jp.gba", 0x8C7F0, 0x8C880 - 0x8C7F0
     .word gText_LivestockShop_Empty
@@ -3904,7 +3933,7 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x86F80, 0x86F88 - 0x86F80
     .word gText_BeachCafeShop_OrderComplete
     .incbin "baserom_us.gba", 0x86F8C, 0x87628 - 0x86F8C
-    .word gText_SceneBlacksmithShop1_Empty
+    .word gBlacksmithCatalog
     .incbin "baserom_us.gba", 0x8762C, 0x87A10 - 0x8762C
     .word gText_Blacksmith_InsufficientGoldAdamantite
     .incbin "baserom_us.gba", 0x87A14, 0x87A30 - 0x87A14
@@ -3918,9 +3947,9 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x87ABC, 0x87AE4 - 0x87ABC
     .word gText_Blacksmith_InsufficientOreOrichalc
     .incbin "baserom_us.gba", 0x87AE8, 0x87B18 - 0x87AE8
-    .word gText_SceneBlacksmithShop1_Empty
+    .word gBlacksmithCatalog
     .incbin "baserom_us.gba", 0x87B1C, 0x87F14 - 0x87B1C
-    .word gText_SceneBlacksmithShop1_Empty
+    .word gBlacksmithCatalog
     .incbin "baserom_us.gba", 0x87F18, 0x87F64 - 0x87F18
     .word gText_Blacksmith_SelectToolAndOre
     .incbin "baserom_us.gba", 0x87F68, 0x87FA4 - 0x87F68
@@ -3932,11 +3961,11 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x88058, 0x8808C - 0x88058
     .word gText_Blacksmith_NothingElse
     .incbin "baserom_us.gba", 0x88090, 0x8810C - 0x88090
-    .word gText_SceneBlacksmithShop1_Empty
+    .word gBlacksmithCatalog
     .incbin "baserom_us.gba", 0x88110, 0x88148 - 0x88110
     .word gText_Blacksmith_PurchaseComplete
     .incbin "baserom_us.gba", 0x8814C, 0x881C8 - 0x8814C
-    .word gText_SceneBlacksmithShop_Delivery
+    .word gText_Blacksmith_Delivery
     .incbin "baserom_us.gba", 0x881CC, 0x881F8 - 0x881CC
     .word gText_Blacksmith_PurchaseMore
     .incbin "baserom_us.gba", 0x881FC, 0x8821C - 0x881FC
@@ -3947,7 +3976,7 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x88294, 0x882F0 - 0x88294
     .word gText_Blacksmith_StartWork
     .incbin "baserom_us.gba", 0x882F4, 0x88408 - 0x882F4
-    .word gText_SceneBlacksmithShop_Decline
+    .word gText_Blacksmith_CannotChangeMind
     .incbin "baserom_us.gba", 0x8840C, 0x884C8 - 0x8840C
     .word gText_Blacksmith_NoToolToUpgrade
     .incbin "baserom_us.gba", 0x884CC, 0x88658 - 0x884CC
@@ -3956,9 +3985,16 @@ SelectBarleySchedule:
     .word gText_Blacksmith_StartWork
     .incbin "baserom_us.gba", 0x888E0, 0x88B40 - 0x888E0
     .word gText_Carpenter_InitialPageBreak
-    .incbin "baserom_us.gba", 0x88B44, 0x89048 - 0x88B44
+    .incbin "baserom_us.gba", 0x88B44, 0x88E68 - 0x88B44
+    .word gCarpenterCatalog
+    .incbin "baserom_us.gba", 0x88E6C, 0x89048 - 0x88E6C
     .word gText_Carpenter_RebuildRequirements
-    .incbin "baserom_us.gba", 0x8904C, 0x894F4 - 0x8904C
+    .word gCarpenterCatalog
+    .incbin "baserom_us.gba", 0x89050, 0x8920C - 0x89050
+    .word gCarpenterCatalog
+    .incbin "baserom_us.gba", 0x89210, 0x89484 - 0x89210
+    .word gCarpenterCatalog
+    .incbin "baserom_us.gba", 0x89488, 0x894F4 - 0x89488
     .word gText_Carpenter_InsufficientGold
     .incbin "baserom_us.gba", 0x894F8, 0x89514 - 0x894F8
     .word gText_Carpenter_LumberBinFull
@@ -3992,13 +4028,17 @@ SelectBarleySchedule:
     .word gText_Carpenter_AreYouSureNow
     .incbin "baserom_us.gba", 0x89BDC, 0x89D10 - 0x89BDC
     .word gText_Carpenter_SameCurrentShape
-    .incbin "baserom_us.gba", 0x89D14, 0x89D74 - 0x89D14
+    .incbin "baserom_us.gba", 0x89D14, 0x89D6C - 0x89D14
+    .word gCarpenterCatalog
+    .incbin "baserom_us.gba", 0x89D70, 0x89D74 - 0x89D70
     .word gText_Carpenter_InsufficientGold
     .incbin "baserom_us.gba", 0x89D78, 0x89DA8 - 0x89D78
     .word gText_Carpenter_InsufficientLumber
     .incbin "baserom_us.gba", 0x89DAC, 0x89DCC - 0x89DAC
     .word gText_Carpenter_ThreeDayConfirmation
-    .incbin "baserom_us.gba", 0x89DD0, 0x89EAC - 0x89DD0
+    .incbin "baserom_us.gba", 0x89DD0, 0x89E94 - 0x89DD0
+    .word gCarpenterCatalog
+    .incbin "baserom_us.gba", 0x89E98, 0x89EAC - 0x89E98
     .word gText_Carpenter_StoreLumber
     .incbin "baserom_us.gba", 0x89EB0, 0x89F20 - 0x89EB0
     .word gText_Carpenter_DeliveryAll
@@ -4012,14 +4052,18 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x8A0DC, 0x8A100 - 0x8A0DC
     .word gText_Carpenter_Upgrade
     .word gText_Carpenter_DontUpgrade
-    .incbin "baserom_us.gba", 0x8A108, 0x8A200 - 0x8A108
+    .incbin "baserom_us.gba", 0x8A108, 0x8A1F0 - 0x8A108
+    .word gCarpenterCatalog
+    .incbin "baserom_us.gba", 0x8A1F4, 0x8A200 - 0x8A1F4
     .word gText_Carpenter_StartUpgradeTomorrow
     .incbin "baserom_us.gba", 0x8A204, 0x8A224 - 0x8A204
     .word gText_Carpenter_AreYouSureNow_2
     .incbin "baserom_us.gba", 0x8A228, 0x8A264 - 0x8A228
     .word gText_Carpenter_Upgrade
     .word gText_Carpenter_DontUpgrade
-    .incbin "baserom_us.gba", 0x8A26C, 0x8A324 - 0x8A26C
+    .incbin "baserom_us.gba", 0x8A26C, 0x8A314 - 0x8A26C
+    .word gCarpenterCatalog
+    .incbin "baserom_us.gba", 0x8A318, 0x8A324 - 0x8A318
     .word gText_Carpenter_StartUpgradeTomorrow
     .incbin "baserom_us.gba", 0x8A328, 0x8A348 - 0x8A328
     .word gText_Carpenter_AreYouSureNow_2
@@ -4027,7 +4071,11 @@ SelectBarleySchedule:
     .word gText_Carpenter_NeedAnythingMore
     .incbin "baserom_us.gba", 0x8A37C, 0x8A514 - 0x8A37C
     .word gText_LivestockShop_PageBreak
-    .incbin "baserom_us.gba", 0x8A518, 0x8AF50 - 0x8A518
+    .incbin "baserom_us.gba", 0x8A518, 0x8A644 - 0x8A518
+    .word gLivestockShopCatalog
+    .incbin "baserom_us.gba", 0x8A648, 0x8AE38 - 0x8A648
+    .word gLivestockShopCatalog
+    .incbin "baserom_us.gba", 0x8AE3C, 0x8AF50 - 0x8AE3C
     .word gText_LivestockShop_Empty
     .word gText_LivestockShop_StatusSick
     .incbin "baserom_us.gba", 0x8AF58, 0x8AF98 - 0x8AF58
@@ -4036,7 +4084,7 @@ SelectBarleySchedule:
     .word gText_LivestockShop_StatusHealthy
     .incbin "baserom_us.gba", 0x8B0BC, 0x8B0C0 - 0x8B0BC
     .word gText_LivestockShop_StatusSpacer
-    .word gText_SceneYodelRanchShop_Age
+    .word gText_LivestockShop_Age
     .incbin "baserom_us.gba", 0x8B0C8, 0x8B174 - 0x8B0C8
     .word gText_LivestockShop_Spring
     .incbin "baserom_us.gba", 0x8B178, 0x8B18C - 0x8B178
@@ -4067,7 +4115,11 @@ SelectBarleySchedule:
     .word gText_LivestockShop_StatusSpacer
     .word gText_LivestockShop_SecondaryDailySellingPrice
     .word gText_LivestockShop_Currency
-    .incbin "baserom_us.gba", 0x8B7D8, 0x8BE48 - 0x8B7D8
+    .incbin "baserom_us.gba", 0x8B7D8, 0x8BB78 - 0x8B7D8
+    .word gLivestockShopCatalog
+    .incbin "baserom_us.gba", 0x8BB7C, 0x8BDFC - 0x8BB7C
+    .word gLivestockShopCatalog
+    .incbin "baserom_us.gba", 0x8BE00, 0x8BE48 - 0x8BE00
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_us.gba", 0x8BE4C, 0x8BE74 - 0x8BE4C
     .word gText_LivestockShop_FeedBinFull
@@ -4089,33 +4141,39 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x8C2F4, 0x8C318 - 0x8C2F4
     .word gText_LivestockShop_NameAnimalPrompt
     .incbin "baserom_us.gba", 0x8C31C, 0x8C3B4 - 0x8C31C
-    .word gText_SceneYodelRanchShop_NoCows
+    .word gText_LivestockShop_NoCowsToSell
     .incbin "baserom_us.gba", 0x8C3B8, 0x8C4EC - 0x8C3B8
-    .word gText_SceneYodelRanchShop_NoSheep
+    .word gText_LivestockShop_NoSheepToSell
     .incbin "baserom_us.gba", 0x8C4F0, 0x8C630 - 0x8C4F0
     .word gText_LivestockShop_ComeAgain
     .incbin "baserom_us.gba", 0x8C634, 0x8C654 - 0x8C634
     .word gText_LivestockShop_PurchaseConfirmation
     .incbin "baserom_us.gba", 0x8C658, 0x8C78C - 0x8C658
     .word gText_LivestockShop_PricePromptPrefix
-    .word gText_SceneYodelRanchShop_GoldSuffix
+    .word gText_LivestockShop_PricePromptSuffix
     .word gText_LivestockShop_Yes
     .word gText_LivestockShop_No
-    .incbin "baserom_us.gba", 0x8C79C, 0x8C888 - 0x8C79C
-    .word gText_SceneYodelRanchShop_DeliverFodder
+    .incbin "baserom_us.gba", 0x8C79C, 0x8C87C - 0x8C79C
+    .word gLivestockShopCatalog
+    .incbin "baserom_us.gba", 0x8C880, 0x8C888 - 0x8C880
+    .word gText_LivestockShop_FeedPurchaseComplete
     .incbin "baserom_us.gba", 0x8C88C, 0x8C978 - 0x8C88C
     .word gText_LivestockShop_PurchaseDeliveryPartial
     .incbin "baserom_us.gba", 0x8C97C, 0x8C988 - 0x8C97C
     .word gText_LivestockShop_PurchaseDeliveryAll
     .incbin "baserom_us.gba", 0x8C98C, 0x8C9AC - 0x8C98C
     .word gText_LivestockShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x8C9B0, 0x8CA84 - 0x8C9B0
+    .incbin "baserom_us.gba", 0x8C9B0, 0x8CA50 - 0x8C9B0
+    .word gLivestockShopCatalog
+    .incbin "baserom_us.gba", 0x8CA54, 0x8CA84 - 0x8CA54
     .word gText_LivestockShop_PurchaseComplete
     .incbin "baserom_us.gba", 0x8CA88, 0x8CAB4 - 0x8CA88
     .word gText_LivestockShop_InventoryFull
     .incbin "baserom_us.gba", 0x8CAB8, 0x8CB9C - 0x8CAB8
     .word gText_LivestockShop_PurchaseDeliveryAll
-    .incbin "baserom_us.gba", 0x8CBA0, 0x8CC74 - 0x8CBA0
+    .incbin "baserom_us.gba", 0x8CBA0, 0x8CC68 - 0x8CBA0
+    .word gLivestockShopCatalog
+    .incbin "baserom_us.gba", 0x8CC6C, 0x8CC74 - 0x8CC6C
     .word gText_LivestockShop_Empty
     .incbin "baserom_us.gba", 0x8CC78, 0x8CD08 - 0x8CC78
     .word gText_LivestockShop_Empty
@@ -4127,9 +4185,9 @@ SelectBarleySchedule:
     .word gText_LivestockShop_PurchaseMorePrompt
     .incbin "baserom_us.gba", 0x8CE50, 0x8CFA8 - 0x8CE50
     .word gText_LivestockShop_Empty
-    .word gText_SceneYodelRanchShop_SaleAccepted
-    .word gText_SceneYodelRanchShop_SaleReminder
-    .word gText_SceneYodelRanchShop_SaleReminderEnd
+    .word gText_LivestockShop_AnimalSalePrefix
+    .word gText_LivestockShop_AnimalDelivery
+    .word gText_LivestockShop_AnimalDelivery_2
     .incbin "baserom_us.gba", 0x8CFB8, 0x8D574 - 0x8CFB8
     .word gText_Fridge_EmptyDescription
     .incbin "baserom_us.gba", 0x8D578, 0x8D9BC - 0x8D578

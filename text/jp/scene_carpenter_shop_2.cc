@@ -84,8 +84,3 @@ char const gText_Carpenter_StartUpgradeTomorrow[] =
 
 char const gText_Carpenter_NeedAnythingMore[] =
     "他に何かいるか？{Press}";
-
-extern char const gText_SceneCarpenterShop2_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_yodel_ranch_shop_1.cc"

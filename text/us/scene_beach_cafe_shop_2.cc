@@ -11,8 +11,3 @@ char const gText_BeachCafeShop_NoOrder[] =
 char const gText_BeachCafeShop_OrderComplete[] =
     "Wait one second....\r\n"
     "There you are. Enjoy!{Press}";
-
-extern char const gText_SceneBeachCafeShop2_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_blacksmith_shop_1.cc"

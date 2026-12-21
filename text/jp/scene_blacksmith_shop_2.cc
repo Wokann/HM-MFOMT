@@ -79,7 +79,7 @@ char const gText_Blacksmith_StartWork[] =
     "これから作業に入るのだ。\r\n"
     "出ていってもらいたい。{Press}";
 
-extern char const gText_SceneBlacksmithShop2_18[] =
+char const gText_Blacksmith_CannotChangeMind[] =
     "女が一度決めたことは、\r\n"
     "そう変えるものではないぞ。{Press}";
 
@@ -92,8 +92,3 @@ char const gText_Blacksmith_NoOreToUpgrade[] =
     "道具を改造するのに使える鉱石\r\n"
     "を持っていないようだな。鉱石\r\n"
     "は泉の鉱石場で見つかるぞ。{Press}";
-
-extern char const gText_SceneBlacksmithShop2_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_carpenter_shop_1.cc"

@@ -46,7 +46,7 @@ char const gText_Carpenter_BarnCost[] =
 char const gText_Carpenter_BuildVacationHouse[] =
     "別荘を建てる";
 
-extern char const gText_SceneCarpenterShop1_13[] =
+char const gText_Carpenter_VacationHouseCost[] =
     "別荘を建てるのに必要な物\r\n"
     "お金　　　１０００００００Ｇ\r\n"
     "資材　　　　　　　　９９９本";

@@ -15,7 +15,7 @@ char const gText_LivestockShop_StatusHealthy[] =
 char const gText_LivestockShop_StatusSpacer[] =
     "　";
 
-char const gText_LivestockShop_AgeSingular[] =
+char const gText_LivestockShop_Age[] =
     "才\r\n　　　　　　　　　";
 
 char const gText_LivestockShop_Spring[] =

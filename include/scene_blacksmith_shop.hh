@@ -1,6 +1,19 @@
 #ifndef SCENE_BLACKSMITH_SHOP_HH
 #define SCENE_BLACKSMITH_SHOP_HH
 
+#include "prelude.h"
+
+struct BlacksmithCatalogEntry
+{
+    u32 selection_id;
+    char const * menu_text;
+    u32 price;
+    i32 entry_kind;
+    char const * detail_text;
+};
+
+extern BlacksmithCatalogEntry const gBlacksmithCatalog[];
+
 extern char const gText_Blacksmith_ToolUpgradeMenuLabel[];
 extern char const gText_Blacksmith_ToolUpgradeTitle[];
 extern char const gText_Blacksmith_Empty[];
@@ -32,5 +45,6 @@ extern char const gText_Blacksmith_DontMakeIt[];
 extern char const gText_Blacksmith_StartWork[];
 extern char const gText_Blacksmith_NoToolToUpgrade[];
 extern char const gText_Blacksmith_NoOreToUpgrade[];
+extern char const gText_Blacksmith_CannotChangeMind[];
 
 #endif // SCENE_BLACKSMITH_SHOP_HH

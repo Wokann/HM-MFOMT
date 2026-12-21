@@ -118,12 +118,9 @@ SECTIONS
         src/scene_winery_shop.o(.rodata);
         src/scene_special_merchant_shop.o(.rodata);
         src/scene_beach_cafe_shop.o(.rodata);
-        asm/after_scene_beach_cafe_shop_2.o(.rodata);
-        text/scene_blacksmith_shop_2.o(.rodata);
-        asm/after_scene_blacksmith_shop_2.o(.rodata);
-        text/scene_carpenter_shop_2.o(.rodata);
-        asm/after_scene_carpenter_shop_2.o(.rodata);
-        text/scene_yodel_ranch_shop_2.o(.rodata);
+        src/scene_blacksmith_shop.o(.rodata);
+        src/scene_carpenter_shop.o(.rodata);
+        src/scene_yodel_ranch_shop.o(.rodata);
         asm/after_scene_yodel_ranch_shop_2.o(.rodata);
         text/cooking_recovery.o(.rodata);
         text/scene_cooking_2.o(.rodata);

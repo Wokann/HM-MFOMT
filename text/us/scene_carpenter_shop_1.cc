@@ -30,7 +30,7 @@ char const gText_Carpenter_BathtubCost[] =
 char const gText_Carpenter_ExpandChickenCoop[] =
     "Chicken Coop";
 
-extern char const gText_SceneCarpenterShop_ChickenCoopDescription[] =
+char const gText_Carpenter_ChickenCoopCost[] =
     "Chicken Coop\r\n"
     "Gold    5,000G\r\n"
     "Lumber  420 pieces";
