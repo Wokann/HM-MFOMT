@@ -56,7 +56,14 @@ _start:
     .word gText_NewGameSave_LoadFailed
     .incbin "baserom_jp.gba", 0x4208, 0x43E0 - 0x4208
     .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0x43E4, 0x4860 - 0x43E4
+    .incbin "baserom_jp.gba", 0x43E4, 0x46D0 - 0x43E4
+    .word gUiSharedPalette
+    .word gUiSharedPaletteByteCount
+    .incbin "baserom_jp.gba", 0x46D8, 0x46DC - 0x46D8
+    .word gUiSharedTiles
+    .incbin "baserom_jp.gba", 0x46E0, 0x46E4 - 0x46E0
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x46E8, 0x4860 - 0x46E8
     .word gText_NewGameSave_LoadPrompt
     .word gText_NewGameMenu_Yes_2
     .word gText_NewGameMenu_No_2
@@ -73,7 +80,12 @@ _start:
     .incbin "baserom_jp.gba", 0x4F20, 0x513C - 0x4F20
     .word gText_NewGameIdentity_BirthMonthSuffix
     .word gText_NewGameIdentity_BirthDaySuffix
-    .incbin "baserom_jp.gba", 0x5144, 0x54F4 - 0x5144
+    .incbin "baserom_jp.gba", 0x5144, 0x54C4 - 0x5144
+    .word gUiSharedTiles
+    .incbin "baserom_jp.gba", 0x54C8, 0x54CC - 0x54C8
+    .word gUiSharedTileByteCount
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x54D4, 0x54F4 - 0x54D4
     .word gText_NewGameIdentity_PlayerName
     .word gText_NewGameIdentity_PlayerBirthday
     .word gText_NewGameIdentity_FarmName
@@ -84,7 +96,12 @@ _start:
     .word gText_NewGameIdentity_No
     .incbin "baserom_jp.gba", 0x57F8, 0x5A1C - 0x57F8
     .word gText_NewGameNameEntry_Placeholder
-    .incbin "baserom_jp.gba", 0x5A20, 0x5E00 - 0x5A20
+    .incbin "baserom_jp.gba", 0x5A20, 0x5DB0 - 0x5A20
+    .word gUiSharedTiles
+    .incbin "baserom_jp.gba", 0x5DB4, 0x5DB8 - 0x5DB4
+    .word gUiSharedTileByteCount
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x5DC0, 0x5E00 - 0x5DC0
     .word gText_NewGameNameEntry_NameLabel
     .incbin "baserom_jp.gba", 0x5E04, 0x65E4 - 0x5E04
     .word gText_NewGameNameEntry_Page1Buttons
@@ -487,7 +504,12 @@ _start:
     .word gText_EmptyUiLabel
     .incbin "baserom_jp.gba", 0x3B71C, 0x3B794 - 0x3B71C
     .word gText_UnnamedSetting
-    .incbin "baserom_jp.gba", 0x3B798, 0x3C234 - 0x3B798
+    .incbin "baserom_jp.gba", 0x3B798, 0x3BA38 - 0x3B798
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x3BA3C, 0x3BC04 - 0x3BA3C
+    .word gUiSharedTileByteCount
+    .word gUiSharedTiles
+    .incbin "baserom_jp.gba", 0x3BC0C, 0x3C234 - 0x3BC0C
     .word gMenuEntryLabels
     .incbin "baserom_jp.gba", 0x3C238, 0x3C644 - 0x3C238
     .word gMenuEntryLabels
@@ -683,21 +705,41 @@ SelectMaySchedule:
     .global SelectBarleySchedule
     .thumb_func
 SelectBarleySchedule:
-    .incbin "baserom_jp.gba", 0x3ED98, 0x50F40 - 0x3ED98
-    .word gText_DecimalText_Space
-    .word gText_DecimalText_Minus
-    .incbin "baserom_jp.gba", 0x50F48, 0x514F4 - 0x50F48
+    .incbin "baserom_jp.gba", 0x3ED98, 0x50F3C - 0x3ED98
+    .word gUnk_PreUiTextLayoutDigitRows - 3 * 0x30
+    .word gUnk_PreUiTextLayoutFullWidthSpace
+    .word gUnk_PreUiTextLayoutFullWidthHyphen
+    .incbin "baserom_jp.gba", 0x50F48, 0x514F0 - 0x50F48
+    .word gUiSharedPalette
     .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0x514F8, 0x51900 - 0x514F8
+    .incbin "baserom_jp.gba", 0x514F8, 0x518E0 - 0x514F8
+    .word gUiSharedTileByteCount
+    .word gUiSharedTiles
+    .incbin "baserom_jp.gba", 0x518E8, 0x51900 - 0x518E8
     .word gUiHandCursorArchive
     .word gDialogueChoiceCursorArchive
     .incbin "baserom_jp.gba", 0x51908, 0x5190C - 0x51908
     .word gUiHeartIndicatorArchive
-    .incbin "baserom_jp.gba", 0x51910, 0x53774 - 0x51910
+    .incbin "baserom_jp.gba", 0x51910, 0x527F8 - 0x51910
+    .word gUiTextLayoutPositionTable
+    .incbin "baserom_jp.gba", 0x527FC, 0x5292C - 0x527FC
+    .word gUiTextLayoutPositionTable
+    .incbin "baserom_jp.gba", 0x52930, 0x529A8 - 0x52930
+    .word gUiTextLayoutPositionTable
+    .incbin "baserom_jp.gba", 0x529AC, 0x52A6C - 0x529AC
+    .word gUiTextLayoutPositionTable
+    .incbin "baserom_jp.gba", 0x52A70, 0x53774 - 0x52A70
     .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0x53778, 0x53C98 - 0x53778
+    .incbin "baserom_jp.gba", 0x53778, 0x53C54 - 0x53778
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x53C5C, 0x53C60 - 0x53C5C
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x53C64, 0x53C98 - 0x53C64
     .word gFrisbeeScoreboardCharacterCodes
-    .incbin "baserom_jp.gba", 0x53C9C, 0x53F7C - 0x53C9C
+    .incbin "baserom_jp.gba", 0x53C9C, 0x53F58 - 0x53C9C
+    .word gText_FrisbeeScoreboard_ContestantNames - 13
+    .incbin "baserom_jp.gba", 0x53F5C, 0x53F7C - 0x53F5C
     .word gText_Frisbee_TournamentScoreboard
     .incbin "baserom_jp.gba", 0x53F80, 0x54550 - 0x53F80
     .word gAnimalFestivalRankingScoreTable
@@ -839,7 +881,12 @@ SelectBarleySchedule:
     .word gText_HorseRace_RacePayouts
     .incbin "baserom_jp.gba", 0x5C5E8, 0x5C604 - 0x5C5E8
     .word gText_HorseRace_MedalExchangeExplanation
-    .incbin "baserom_jp.gba", 0x5C608, 0x5C94C - 0x5C608
+    .incbin "baserom_jp.gba", 0x5C608, 0x5C92C - 0x5C608
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x5C934, 0x5C938 - 0x5C934
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x5C93C, 0x5C94C - 0x5C93C
     .word gHorseRaceTicketCharacterCodes
     .incbin "baserom_jp.gba", 0x5C950, 0x5CA10 - 0x5C950
     .word gFarmStatusCreatureIcon11Tiles
@@ -911,7 +958,12 @@ SelectBarleySchedule:
     .word gText_HorseRace_PrizeExchangeLeaveConfirmation
     .incbin "baserom_jp.gba", 0x60390, 0x603B0 - 0x60390
     .word gText_HorseRace_PrizeExchangeInsufficientMedals
-    .incbin "baserom_jp.gba", 0x603B4, 0x60610 - 0x603B4
+    .incbin "baserom_jp.gba", 0x603B4, 0x605EC - 0x603B4
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x605F4, 0x605F8 - 0x605F4
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x605FC, 0x60610 - 0x605FC
     .word gHorseRacePrizeExchangeCharacterCodes
     .incbin "baserom_jp.gba", 0x60614, 0x60810 - 0x60614
     .word gHorseRacePrizeCatalog
@@ -1311,7 +1363,10 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x6CC98, 0x6DC8C - 0x6CC98
     .word gUiNavigationArrowArchive
     .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0x6DC94, 0x6DFF0 - 0x6DC94
+    .incbin "baserom_jp.gba", 0x6DC94, 0x6DFDC - 0x6DC94
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x6DFE4, 0x6DFF0 - 0x6DFE4
     .word gAnimalStatusScreenDigitGlyphs
     .word gText_AnimalStatusScreen_Healthy
     .incbin "baserom_jp.gba", 0x6DFF8, 0x6E1CC - 0x6DFF8
@@ -1435,9 +1490,16 @@ SelectBarleySchedule:
     .word gText_NewGameBirthdayInput_Confirmation
     .word gText_NewGameBirthdayInput_Yes
     .word gText_NewGameBirthdayInput_No
-    .incbin "baserom_jp.gba", 0x719E8, 0x71ED8 - 0x719E8
+    .incbin "baserom_jp.gba", 0x719E8, 0x71EB4 - 0x719E8
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x71EBC, 0x71EC0 - 0x71EBC
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x71EC4, 0x71ED8 - 0x71EC4
     .word gNewGameBirthdayInputGlyphs
-    .incbin "baserom_jp.gba", 0x71EDC, 0x726F8 - 0x71EDC
+    .incbin "baserom_jp.gba", 0x71EDC, 0x71FFC - 0x71EDC
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x72000, 0x726F8 - 0x72000
     .word gFarmMapBackgroundTilesLz
     .word gFarmMapWinterBackgroundTilesLz
     .word gFarmMapBackgroundPalette
@@ -1586,7 +1648,12 @@ SelectBarleySchedule:
     .word gRecordsScreenMinigameTaskResources
     .incbin "baserom_jp.gba", 0x7A0F8, 0x7ABAC - 0x7A0F8
     .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0x7ABB0, 0x7ABF0 - 0x7ABB0
+    .incbin "baserom_jp.gba", 0x7ABB0, 0x7ABC4 - 0x7ABB0
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x7ABCC, 0x7ABE4 - 0x7ABCC
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x7ABE8, 0x7ABF0 - 0x7ABE8
     .word gScrollMenuDigitGlyphs
     .incbin "baserom_jp.gba", 0x7ABF4, 0x7BEB0 - 0x7ABF4
     .word gStaffCreditsLines
@@ -1660,13 +1727,21 @@ SelectBarleySchedule:
     .word gText_TownMap_PlayerFarmNameSuffix
     .word gText_TownMap_PlayerFarmDescription
     .word gText_TownMap_PlayerFarmLabel
-    .incbin "baserom_jp.gba", 0x7D490, 0x7D774 - 0x7D490
+    .incbin "baserom_jp.gba", 0x7D490, 0x7D684 - 0x7D490
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x7D68C, 0x7D774 - 0x7D68C
     .word gTownMapHotspots
     .incbin "baserom_jp.gba", 0x7D778, 0x7DA8C - 0x7D778
     .word gUiNavigationArrowArchive
     .incbin "baserom_jp.gba", 0x7DA90, 0x7DA94 - 0x7DA90
     .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0x7DA98, 0x7E634 - 0x7DA98
+    .incbin "baserom_jp.gba", 0x7DA98, 0x7E4B0 - 0x7DA98
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x7E4B8, 0x7E4BC - 0x7E4B8
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x7E4C0, 0x7E634 - 0x7E4C0
     .word gReferencePageInitialEntryIds
     .incbin "baserom_jp.gba", 0x7E638, 0x7E844 - 0x7E638
     .word gText_ReferencePage_Menu
@@ -2656,7 +2731,12 @@ SelectBarleySchedule:
     .word gText_GiftWrap_Complete
     .incbin "baserom_jp.gba", 0x97AFC, 0x97B18 - 0x97AFC
     .word gText_GiftWrap_SelectItem
-    .incbin "baserom_jp.gba", 0x97B1C, 0x97FE4 - 0x97B1C
+    .incbin "baserom_jp.gba", 0x97B1C, 0x97F64 - 0x97B1C
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x97F6C, 0x97F70 - 0x97F6C
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x97F74, 0x97FE4 - 0x97F74
     .word gText_LinkCommunication_QuitCommunication
     .incbin "baserom_jp.gba", 0x97FE8, 0x98000 - 0x97FE8
     .word gText_LinkCommunication_OtherPlayerCanceled
@@ -2872,7 +2952,12 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_ViewNew
     .incbin "baserom_jp.gba", 0x9C9BC, 0x9C9E4 - 0x9C9BC
     .word gText_Cooking_Recipe_IngredientsRequired
-    .incbin "baserom_jp.gba", 0x9C9E8, 0x9CDBC - 0x9C9E8
+    .incbin "baserom_jp.gba", 0x9C9E8, 0x9CD98 - 0x9C9E8
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0x9CDA0, 0x9CDA4 - 0x9CDA0
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0x9CDA8, 0x9CDBC - 0x9CDA8
     .word gUiNumberGlyphTiles
     .incbin "baserom_jp.gba", 0x9CDC0, 0x9CDC8 - 0x9CDC0
     .word gText_Cooking_Recipe_ListTitle
@@ -3500,7 +3585,9 @@ SelectBarleySchedule:
     .word gUiResourcePageMap1
     .word gUiResourcePageTiles
     .word gUiResourcePagePalette
-    .incbin "baserom_jp.gba", 0xB3518, 0xB447C - 0xB3518
+    .incbin "baserom_jp.gba", 0xB3518, 0xB3644 - 0xB3518
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0xB3648, 0xB447C - 0xB3648
     .word gAnimalCareInitialSpriteXPositions
     .word gAnimalCareInitialFeedPositions
     .incbin "baserom_jp.gba", 0xB4484, 0xB5684 - 0xB4484
@@ -3677,7 +3764,9 @@ SelectBarleySchedule:
     .word gHarvestingMinigameBg1TilemapLz
     .word gHarvestingMinigameBgTilesLz
     .word gHarvestingMinigameBgPalettes
-    .incbin "baserom_jp.gba", 0xC29EC, 0xC432C - 0xC29EC
+    .incbin "baserom_jp.gba", 0xC29EC, 0xC2B0C - 0xC29EC
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0xC2B10, 0xC432C - 0xC2B10
     .word gHarvestingInstructionPortraitOrder
     .incbin "baserom_jp.gba", 0xC4330, 0xC46CC - 0xC4330
     .word gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion
@@ -3741,7 +3830,9 @@ SelectBarleySchedule:
     .word gWateringMinigameBg1TilemapLz
     .word gWateringMinigameBgTilesLz
     .word gWateringMinigameBgPalettes
-    .incbin "baserom_jp.gba", 0xC704C, 0xC94E0 - 0xC704C
+    .incbin "baserom_jp.gba", 0xC704C, 0xC7170 - 0xC704C
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0xC7174, 0xC94E0 - 0xC7174
     .word gWateringInstructionPortraitOrder
     .incbin "baserom_jp.gba", 0xC94E4, 0xC9598 - 0xC94E4
     .word gWateringMinigameDifficulties
@@ -3784,7 +3875,12 @@ SelectBarleySchedule:
     .word gUiHandCursorArchive
     .incbin "baserom_jp.gba", 0xCFAAC, 0xCFAB0 - 0xCFAAC
     .word gShopQuantityArrowArchive
-    .incbin "baserom_jp.gba", 0xCFAB4, 0xCFF50 - 0xCFAB4
+    .incbin "baserom_jp.gba", 0xCFAB4, 0xCFF34 - 0xCFAB4
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0xCFF3C, 0xCFF40 - 0xCFF3C
+    .word gUiSharedPalette
+    .incbin "baserom_jp.gba", 0xCFF44, 0xCFF50 - 0xCFF44
     .word gShopDigitGlyphs
     .incbin "baserom_jp.gba", 0xCFF54, 0xCFF58 - 0xCFF54
     .word gText_ShopCommon_GoldUnit
@@ -3847,7 +3943,11 @@ SelectBarleySchedule:
     .word gMenuGridPositions
     .incbin "baserom_jp.gba", 0xD4CE8, 0xD4D90 - 0xD4CE8
     .word gMenuSelectionHighlightArchive
-    .incbin "baserom_jp.gba", 0xD4D94, 0xD4ED8 - 0xD4D94
+    .incbin "baserom_jp.gba", 0xD4D94, 0xD4EC0 - 0xD4D94
+    .word gUiSharedPalette
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_jp.gba", 0xD4ECC, 0xD4ED8 - 0xD4ECC
     .word gUiNumberGlyphTiles
     .incbin "baserom_jp.gba", 0xD4EDC, 0xD5110 - 0xD4EDC
     .word gMenuGridTilePositions
@@ -4353,7 +4453,14 @@ ply_xswee:
     .word gText_NewGameSave_LoadFailed
     .incbin "baserom_us.gba", 0x41F0, 0x43C8 - 0x41F0
     .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0x43CC, 0x4848 - 0x43CC
+    .incbin "baserom_us.gba", 0x43CC, 0x46B8 - 0x43CC
+    .word gUiSharedPalette
+    .word gUiSharedPaletteByteCount
+    .incbin "baserom_us.gba", 0x46C0, 0x46C4 - 0x46C0
+    .word gUiSharedTiles
+    .incbin "baserom_us.gba", 0x46C8, 0x46CC - 0x46C8
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x46D0, 0x4848 - 0x46D0
     .word gText_NewGameSave_LoadPrompt
     .word gText_NewGameMenu_Yes_2
     .word gText_NewGameMenu_No_2
@@ -4369,7 +4476,12 @@ ply_xswee:
     .word gText_NewGameIdentity_DogPrefix
     .incbin "baserom_us.gba", 0x4F08, 0x510C - 0x4F08
     .word gText_NewGameIdentity_BirthdaySeparator
-    .incbin "baserom_us.gba", 0x5110, 0x5508 - 0x5110
+    .incbin "baserom_us.gba", 0x5110, 0x54D8 - 0x5110
+    .word gUiSharedTiles
+    .incbin "baserom_us.gba", 0x54DC, 0x54E0 - 0x54DC
+    .word gUiSharedTileByteCount
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x54E8, 0x5508 - 0x54E8
     .word gText_NewGameIdentity_PlayerName
     .word gText_NewGameIdentity_PlayerBirthday
     .word gText_NewGameIdentity_FarmName
@@ -4380,7 +4492,12 @@ ply_xswee:
     .word gText_NewGameIdentity_No
     .incbin "baserom_us.gba", 0x5960, 0x5B84 - 0x5960
     .word gText_NewGameNameEntry_Placeholder
-    .incbin "baserom_us.gba", 0x5B88, 0x5F68 - 0x5B88
+    .incbin "baserom_us.gba", 0x5B88, 0x5F18 - 0x5B88
+    .word gUiSharedTiles
+    .incbin "baserom_us.gba", 0x5F1C, 0x5F20 - 0x5F1C
+    .word gUiSharedTileByteCount
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x5F28, 0x5F68 - 0x5F28
     .word gText_NewGameNameEntry_NameLabel
     .incbin "baserom_us.gba", 0x5F6C, 0x6744 - 0x5F6C
     .word gText_NewGameNameEntry_Page1Buttons
@@ -4783,7 +4900,12 @@ ply_xswee:
     .word gText_EmptyUiLabel
     .incbin "baserom_us.gba", 0x3B8A8, 0x3B920 - 0x3B8A8
     .word gText_UnnamedSetting
-    .incbin "baserom_us.gba", 0x3B924, 0x3C3B8 - 0x3B924
+    .incbin "baserom_us.gba", 0x3B924, 0x3BBBC - 0x3B924
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x3BBC0, 0x3BD88 - 0x3BBC0
+    .word gUiSharedTileByteCount
+    .word gUiSharedTiles
+    .incbin "baserom_us.gba", 0x3BD90, 0x3C3B8 - 0x3BD90
     .word gMenuEntryLabels
     .incbin "baserom_us.gba", 0x3C3BC, 0x3C7C8 - 0x3C3BC
     .word gMenuEntryLabels
@@ -4983,21 +5105,41 @@ SelectMaySchedule:
     .global SelectBarleySchedule
     .thumb_func
 SelectBarleySchedule:
-    .incbin "baserom_us.gba", 0x3F03C, 0x511E4 - 0x3F03C
-    .word gText_DecimalText_Space
-    .word gText_DecimalText_Minus
-    .incbin "baserom_us.gba", 0x511EC, 0x51834 - 0x511EC
+    .incbin "baserom_us.gba", 0x3F03C, 0x511E0 - 0x3F03C
+    .word gUnk_PreUiTextLayoutDigitRows - 3 * 0x30
+    .word gUnk_PreUiTextLayoutFullWidthSpace
+    .word gUnk_PreUiTextLayoutFullWidthHyphen
+    .incbin "baserom_us.gba", 0x511EC, 0x51830 - 0x511EC
+    .word gUiSharedPalette
     .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0x51838, 0x51C40 - 0x51838
+    .incbin "baserom_us.gba", 0x51838, 0x51C20 - 0x51838
+    .word gUiSharedTileByteCount
+    .word gUiSharedTiles
+    .incbin "baserom_us.gba", 0x51C28, 0x51C40 - 0x51C28
     .word gUiHandCursorArchive
     .word gDialogueChoiceCursorArchive
     .incbin "baserom_us.gba", 0x51C48, 0x51C4C - 0x51C48
     .word gUiHeartIndicatorArchive
-    .incbin "baserom_us.gba", 0x51C50, 0x53AB4 - 0x51C50
+    .incbin "baserom_us.gba", 0x51C50, 0x52B38 - 0x51C50
+    .word gUiTextLayoutPositionTable
+    .incbin "baserom_us.gba", 0x52B3C, 0x52C6C - 0x52B3C
+    .word gUiTextLayoutPositionTable
+    .incbin "baserom_us.gba", 0x52C70, 0x52CE8 - 0x52C70
+    .word gUiTextLayoutPositionTable
+    .incbin "baserom_us.gba", 0x52CEC, 0x52DAC - 0x52CEC
+    .word gUiTextLayoutPositionTable
+    .incbin "baserom_us.gba", 0x52DB0, 0x53AB4 - 0x52DB0
     .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0x53AB8, 0x53FDC - 0x53AB8
+    .incbin "baserom_us.gba", 0x53AB8, 0x53F98 - 0x53AB8
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x53FA0, 0x53FA4 - 0x53FA0
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x53FA8, 0x53FDC - 0x53FA8
     .word gFrisbeeScoreboardCharacterCodes
-    .incbin "baserom_us.gba", 0x53FE0, 0x542C8 - 0x53FE0
+    .incbin "baserom_us.gba", 0x53FE0, 0x54298 - 0x53FE0
+    .word gText_FrisbeeScoreboard_ContestantNames - 14
+    .incbin "baserom_us.gba", 0x5429C, 0x542C8 - 0x5429C
     .word gText_Frisbee_TournamentScoreboard
     .incbin "baserom_us.gba", 0x542CC, 0x5488C - 0x542CC
     .word gAnimalFestivalRankingScoreTable
@@ -5139,7 +5281,12 @@ SelectBarleySchedule:
     .word gText_HorseRace_RacePayouts
     .incbin "baserom_us.gba", 0x5C924, 0x5C940 - 0x5C924
     .word gText_HorseRace_MedalExchangeExplanation
-    .incbin "baserom_us.gba", 0x5C944, 0x5CC8C - 0x5C944
+    .incbin "baserom_us.gba", 0x5C944, 0x5CC6C - 0x5C944
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x5CC74, 0x5CC78 - 0x5CC74
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x5CC7C, 0x5CC8C - 0x5CC7C
     .word gHorseRaceTicketCharacterCodes
     .incbin "baserom_us.gba", 0x5CC90, 0x5CD50 - 0x5CC90
     .word gFarmStatusCreatureIcon11Tiles
@@ -5211,7 +5358,12 @@ SelectBarleySchedule:
     .word gText_HorseRace_PrizeExchangeLeaveConfirmation
     .incbin "baserom_us.gba", 0x60714, 0x60734 - 0x60714
     .word gText_HorseRace_PrizeExchangeInsufficientMedals
-    .incbin "baserom_us.gba", 0x60738, 0x60998 - 0x60738
+    .incbin "baserom_us.gba", 0x60738, 0x60974 - 0x60738
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x6097C, 0x60980 - 0x6097C
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x60984, 0x60998 - 0x60984
     .word gHorseRacePrizeExchangeCharacterCodes
     .incbin "baserom_us.gba", 0x6099C, 0x60B98 - 0x6099C
     .word gHorseRacePrizeCatalog
@@ -5609,7 +5761,10 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x6CED8, 0x6DEC8 - 0x6CED8
     .word gUiNavigationArrowArchive
     .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0x6DED0, 0x6E228 - 0x6DED0
+    .incbin "baserom_us.gba", 0x6DED0, 0x6E214 - 0x6DED0
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x6E21C, 0x6E228 - 0x6E21C
     .word gAnimalStatusScreenDigitGlyphs
     .word gText_AnimalStatusScreen_Healthy
     .incbin "baserom_us.gba", 0x6E230, 0x6E404 - 0x6E230
@@ -5733,9 +5888,16 @@ SelectBarleySchedule:
     .word gText_NewGameBirthdayInput_Confirmation
     .word gText_NewGameBirthdayInput_Yes
     .word gText_NewGameBirthdayInput_No
-    .incbin "baserom_us.gba", 0x71C64, 0x721D8 - 0x71C64
+    .incbin "baserom_us.gba", 0x71C64, 0x721B4 - 0x71C64
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x721BC, 0x721C0 - 0x721BC
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x721C4, 0x721D8 - 0x721C4
     .word gNewGameBirthdayInputGlyphs
-    .incbin "baserom_us.gba", 0x721DC, 0x72B10 - 0x721DC
+    .incbin "baserom_us.gba", 0x721DC, 0x722F4 - 0x721DC
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x722F8, 0x72B10 - 0x722F8
     .word gFarmMapBackgroundTilesLz
     .word gFarmMapWinterBackgroundTilesLz
     .word gFarmMapBackgroundPalette
@@ -5884,7 +6046,12 @@ SelectBarleySchedule:
     .word gRecordsScreenMinigameTaskResources
     .incbin "baserom_us.gba", 0x7A510, 0x7AFC0 - 0x7A510
     .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0x7AFC4, 0x7B004 - 0x7AFC4
+    .incbin "baserom_us.gba", 0x7AFC4, 0x7AFD8 - 0x7AFC4
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x7AFE0, 0x7AFF8 - 0x7AFE0
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x7AFFC, 0x7B004 - 0x7AFFC
     .word gScrollMenuDigitGlyphs
     .incbin "baserom_us.gba", 0x7B008, 0x7C2EC - 0x7B008
     .word gStaffCreditsLines
@@ -5958,13 +6125,21 @@ SelectBarleySchedule:
     .word gText_TownMap_PlayerFarmNameSuffix
     .word gText_TownMap_PlayerFarmDescription
     .word gText_TownMap_PlayerFarmLabel
-    .incbin "baserom_us.gba", 0x7D8D0, 0x7DBB4 - 0x7D8D0
+    .incbin "baserom_us.gba", 0x7D8D0, 0x7DAC4 - 0x7D8D0
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x7DACC, 0x7DBB4 - 0x7DACC
     .word gTownMapHotspots
     .incbin "baserom_us.gba", 0x7DBB8, 0x7DECC - 0x7DBB8
     .word gUiNavigationArrowArchive
     .incbin "baserom_us.gba", 0x7DED0, 0x7DED4 - 0x7DED0
     .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0x7DED8, 0x7EA74 - 0x7DED8
+    .incbin "baserom_us.gba", 0x7DED8, 0x7E8F0 - 0x7DED8
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x7E8F8, 0x7E8FC - 0x7E8F8
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x7E900, 0x7EA74 - 0x7E900
     .word gReferencePageInitialEntryIds
     .incbin "baserom_us.gba", 0x7EA78, 0x7EC74 - 0x7EA78
     .word gText_ReferencePage_Menu
@@ -6957,7 +7132,12 @@ SelectBarleySchedule:
     .word gText_GiftWrap_Complete
     .incbin "baserom_us.gba", 0x97FE4, 0x98000 - 0x97FE4
     .word gText_GiftWrap_SelectItem
-    .incbin "baserom_us.gba", 0x98004, 0x984CC - 0x98004
+    .incbin "baserom_us.gba", 0x98004, 0x9844C - 0x98004
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x98454, 0x98458 - 0x98454
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x9845C, 0x984CC - 0x9845C
     .word gText_LinkCommunication_QuitCommunication
     .incbin "baserom_us.gba", 0x984D0, 0x984E8 - 0x984D0
     .word gText_LinkCommunication_OtherPlayerCanceled
@@ -7175,7 +7355,12 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_ViewCurrent
     .incbin "baserom_us.gba", 0x9CEF4, 0x9CF1C - 0x9CEF4
     .word gText_Cooking_Recipe_IngredientsRequired
-    .incbin "baserom_us.gba", 0x9CF20, 0x9D2E4 - 0x9CF20
+    .incbin "baserom_us.gba", 0x9CF20, 0x9D2C0 - 0x9CF20
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0x9D2C8, 0x9D2CC - 0x9D2C8
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0x9D2D0, 0x9D2E4 - 0x9D2D0
     .word gUiNumberGlyphTiles
     .incbin "baserom_us.gba", 0x9D2E8, 0x9D2F0 - 0x9D2E8
     .word gText_Cooking_Recipe_ListTitle
@@ -7803,7 +7988,9 @@ SelectBarleySchedule:
     .word gUiResourcePageMap1
     .word gUiResourcePageTiles
     .word gUiResourcePagePalette
-    .incbin "baserom_us.gba", 0xB3AD8, 0xB4A3C - 0xB3AD8
+    .incbin "baserom_us.gba", 0xB3AD8, 0xB3C04 - 0xB3AD8
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0xB3C08, 0xB4A3C - 0xB3C08
     .word gAnimalCareInitialSpriteXPositions
     .word gAnimalCareInitialFeedPositions
     .incbin "baserom_us.gba", 0xB4A44, 0xB5C38 - 0xB4A44
@@ -7980,7 +8167,9 @@ SelectBarleySchedule:
     .word gHarvestingMinigameBg1TilemapLz
     .word gHarvestingMinigameBgTilesLz
     .word gHarvestingMinigameBgPalettes
-    .incbin "baserom_us.gba", 0xC2F94, 0xC48CC - 0xC2F94
+    .incbin "baserom_us.gba", 0xC2F94, 0xC30B4 - 0xC2F94
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0xC30B8, 0xC48CC - 0xC30B8
     .word gHarvestingInstructionPortraitOrder
     .incbin "baserom_us.gba", 0xC48D0, 0xC4C6C - 0xC48D0
     .word gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion
@@ -8044,7 +8233,9 @@ SelectBarleySchedule:
     .word gWateringMinigameBg1TilemapLz
     .word gWateringMinigameBgTilesLz
     .word gWateringMinigameBgPalettes
-    .incbin "baserom_us.gba", 0xC75E0, 0xC9A6C - 0xC75E0
+    .incbin "baserom_us.gba", 0xC75E0, 0xC7704 - 0xC75E0
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0xC7708, 0xC9A6C - 0xC7708
     .word gWateringInstructionPortraitOrder
     .incbin "baserom_us.gba", 0xC9A70, 0xC9B24 - 0xC9A70
     .word gWateringMinigameDifficulties
@@ -8087,7 +8278,12 @@ SelectBarleySchedule:
     .word gUiHandCursorArchive
     .incbin "baserom_us.gba", 0xD002C, 0xD0030 - 0xD002C
     .word gShopQuantityArrowArchive
-    .incbin "baserom_us.gba", 0xD0034, 0xD04CC - 0xD0034
+    .incbin "baserom_us.gba", 0xD0034, 0xD04B0 - 0xD0034
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0xD04B8, 0xD04BC - 0xD04B8
+    .word gUiSharedPalette
+    .incbin "baserom_us.gba", 0xD04C0, 0xD04CC - 0xD04C0
     .word gShopDigitGlyphs
     .incbin "baserom_us.gba", 0xD04D0, 0xD04D4 - 0xD04D0
     .word gText_ShopCommon_GoldUnit
@@ -8150,7 +8346,11 @@ SelectBarleySchedule:
     .word gMenuGridPositions
     .incbin "baserom_us.gba", 0xD5260, 0xD5308 - 0xD5260
     .word gMenuSelectionHighlightArchive
-    .incbin "baserom_us.gba", 0xD530C, 0xD5450 - 0xD530C
+    .incbin "baserom_us.gba", 0xD530C, 0xD5438 - 0xD530C
+    .word gUiSharedPalette
+    .word gUiSharedTiles
+    .word gUiSharedTileByteCount
+    .incbin "baserom_us.gba", 0xD5444, 0xD5450 - 0xD5444
     .word gUiNumberGlyphTiles
     .incbin "baserom_us.gba", 0xD5454, 0xD5688 - 0xD5454
     .word gMenuGridTilePositions

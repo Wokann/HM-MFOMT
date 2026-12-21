@@ -97,6 +97,7 @@ SECTIONS
         asm/rom3.o(.rodata);
         text/decimal_text.o(.rodata);
         asm/after_decimal_text.o(.rodata);
+        src/ui_state.o(.rodata);
         text/frisbee_scoreboard.o(.rodata);
         src/animal_festival_ranking.o(.rodata);
         src/frisbee_core.o(.rodata);

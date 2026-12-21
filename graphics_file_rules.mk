@@ -28,6 +28,15 @@ CLOCK_TILES := $(patsubst %.bmp,%.4bpp,$(wildcard $(CLOCK_DIR)/*.$(REGION).bmp))
 CLOCK_PALETTES := $(CLOCK_DIR)/clock_indicators_000.$(REGION).gbapal
 UI_BORDER := graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal
 
+UI_GRAPHICS_SIZE_HEADER := $(BUILD)/ui_graphics_sizes.hh
+$(UI_GRAPHICS_SIZE_HEADER): $(UI_BORDER) $(GRAPHICS_RULES)
+	@mkdir -p $(dir $@)
+	@printf '#define UI_SHARED_TILE_BYTES %s\n#define UI_SHARED_PALETTE_BYTES %s\n' \
+	    "$$(wc -c < graphics/others/text_window/border.4bpp)" "$$(wc -c < graphics/others/text_window/border.gbapal)" > $@
+
+$(BUILD)/src/ui_state.o: private CPPFLAGS += -I$(BUILD)
+$(BUILD)/src/ui_state.o: $(UI_GRAPHICS_SIZE_HEADER)
+
 $(BUILD)/src/graphics.o: $(CLOCK_TILES) $(CLOCK_PALETTES) $(UI_BORDER) \
     graphics/others/clock_font/clock_status_glyphs.$(REGION).4bpp
 ifeq ($(REGION),us)
