@@ -128,6 +128,10 @@ SECTIONS
         asm/after_farm_degree.o(.rodata);
         src/reference_guide.o(.rodata);
         asm/after_guides.o(.rodata);
+        text/shop_common.o(.rodata);
+        asm/after_shop_common.o(.rodata);
+        text/game_menu.o(.rodata);
+        asm/after_game_menu.o(.rodata);
         data/scripts/scripts.o(.rodata);
         asm/rom4.o(.rodata);
     } > ROM

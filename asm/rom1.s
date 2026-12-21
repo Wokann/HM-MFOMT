@@ -608,13 +608,17 @@ _start:
     .word gText_PoultryShop_FeedBinFull
     .incbin "baserom_jp.gba", 0x80DCC, 0x80F40 - 0x80DCC
     .word gText_PoultryShop_BlankLinePair
-    .incbin "baserom_jp.gba", 0x80F44, 0x80F84 - 0x80F44
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x80F4C, 0x80F84 - 0x80F4C
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x80F88, 0x81024 - 0x80F88
     .word gText_PoultryShop_InventoryFull
     .incbin "baserom_jp.gba", 0x81028, 0x811F0 - 0x81028
     .word gText_PoultryShop_BlankLinePair
-    .incbin "baserom_jp.gba", 0x811F4, 0x81238 - 0x811F4
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x811FC, 0x81238 - 0x811FC
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x8123C, 0x81298 - 0x8123C
     .word gText_PoultryShop_CoopFull
@@ -652,7 +656,9 @@ _start:
     .word gText_Supermarket_EquipmentCapacityFull
     .incbin "baserom_jp.gba", 0x82334, 0x8248C - 0x82334
     .word gText_Supermarket_BlankLinePair
-    .incbin "baserom_jp.gba", 0x82490, 0x824B8 - 0x82490
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x82498, 0x824B8 - 0x82498
     .word gText_Supermarket_InsufficientGold
     .incbin "baserom_jp.gba", 0x824BC, 0x824F0 - 0x824BC
     .word gText_Supermarket_ThankYou
@@ -668,7 +674,9 @@ _start:
     .word gText_Supermarket_ThankYou
     .incbin "baserom_jp.gba", 0x82710, 0x82C9C - 0x82710
     .word gText_Supermarket_BlankLinePair
-    .incbin "baserom_jp.gba", 0x82CA0, 0x82DB0 - 0x82CA0
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x82CA8, 0x82DB0 - 0x82CA8
     .word gText_Supermarket_ThankYou
     .incbin "baserom_jp.gba", 0x82DB4, 0x82DD8 - 0x82DB4
     .word gText_Supermarket_FoodDelivery
@@ -680,7 +688,9 @@ _start:
     .word gText_Clinic_InventoryFull
     .incbin "baserom_jp.gba", 0x83454, 0x835A8 - 0x83454
     .word gText_Clinic_BlankLinePair
-    .incbin "baserom_jp.gba", 0x835AC, 0x835D4 - 0x835AC
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x835B4, 0x835D4 - 0x835B4
     .word gText_Clinic_InsufficientGold
     .incbin "baserom_jp.gba", 0x835D8, 0x83600 - 0x835D8
     .word gText_Clinic_NoAdditionalPurchase
@@ -706,7 +716,9 @@ _start:
     .word gText_WonShop_ItemCapacityFull
     .incbin "baserom_jp.gba", 0x849FC, 0x84A08 - 0x849FC
     .word gText_WonShop_BlankLinePair
-    .incbin "baserom_jp.gba", 0x84A0C, 0x84AA8 - 0x84A0C
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x84A14, 0x84AA8 - 0x84A14
     .word gText_WonShop_Delivery
     .incbin "baserom_jp.gba", 0x84AAC, 0x84AB8 - 0x84AAC
     .word gText_WonShop_DeliveryMultiple
@@ -730,7 +742,9 @@ _start:
     .word gText_WineryShop_InventoryFull
     .incbin "baserom_jp.gba", 0x8536C, 0x85540 - 0x8536C
     .word gText_WineryShop_BlankLinePair
-    .incbin "baserom_jp.gba", 0x85544, 0x85570 - 0x85544
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x8554C, 0x85570 - 0x8554C
     .word gText_WineryShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x85574, 0x8559C - 0x85574
     .word gText_WineryShop_ReturnCustomer
@@ -752,7 +766,9 @@ _start:
     .word gText_SpecialMerchantShop_InventoryFull
     .incbin "baserom_jp.gba", 0x85EC0, 0x8608C - 0x85EC0
     .word gText_SpecialMerchantShop_BlankLinePair
-    .incbin "baserom_jp.gba", 0x86090, 0x86110 - 0x86090
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x86098, 0x86110 - 0x86098
     .word gText_SpecialMerchantShop_InventoryFull
     .incbin "baserom_jp.gba", 0x86114, 0x86148 - 0x86114
     .word gText_SpecialMerchantShop_PurchaseComplete
@@ -843,7 +859,9 @@ _start:
     .word gText_Carpenter_EquipmentFull
     .incbin "baserom_jp.gba", 0x891F0, 0x89378 - 0x891F0
     .word gText_Carpenter_GoldenLumberHeader
-    .incbin "baserom_jp.gba", 0x8937C, 0x893B4 - 0x8937C
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x89384, 0x893B4 - 0x89384
     .word gText_Carpenter_CannotAcceptAnotherJob
     .incbin "baserom_jp.gba", 0x893B8, 0x893F0 - 0x893B8
     .word gText_Carpenter_InsufficientGold
@@ -944,13 +962,16 @@ _start:
     .word gText_LivestockShop_FeedBinFull
     .incbin "baserom_jp.gba", 0x8BA28, 0x8BB40 - 0x8BA28
     .word gText_LivestockShop_BlankLinePair
-    .incbin "baserom_jp.gba", 0x8BB44, 0x8BB80 - 0x8BB44
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .incbin "baserom_jp.gba", 0x8BB48, 0x8BB80 - 0x8BB48
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x8BB84, 0x8BC3C - 0x8BB84
     .word gText_LivestockShop_InventoryFull
     .incbin "baserom_jp.gba", 0x8BC40, 0x8BE08 - 0x8BC40
     .word gText_LivestockShop_BlankLinePair
-    .incbin "baserom_jp.gba", 0x8BE0C, 0x8BE64 - 0x8BE0C
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_jp.gba", 0x8BE14, 0x8BE64 - 0x8BE14
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x8BE68, 0x8BEA0 - 0x8BE68
     .word gText_LivestockShop_BarnFull
@@ -1016,19 +1037,26 @@ _start:
     .word gText_Fridge_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x8DF90, 0x8E0E0 - 0x8DF90
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8E0E4, 0x8EDA8 - 0x8E0E4
+    .incbin "baserom_jp.gba", 0x8E0E4, 0x8EDA4 - 0x8E0E4
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EDB0, 0x8EDE4 - 0x8EDB0
+    .incbin "baserom_jp.gba", 0x8EDB0, 0x8EDE0 - 0x8EDB0
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EDEC, 0x8EEA4 - 0x8EDEC
+    .incbin "baserom_jp.gba", 0x8EDEC, 0x8EE88 - 0x8EDEC
+    .word gText_ItemDiscard_CannotDiscardPtr
+    .incbin "baserom_jp.gba", 0x8EE8C, 0x8EEA0 - 0x8EE8C
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EEAC, 0x8EEC4 - 0x8EEAC
+    .incbin "baserom_jp.gba", 0x8EEAC, 0x8EEC0 - 0x8EEAC
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EECC, 0x8EF24 - 0x8EECC
+    .incbin "baserom_jp.gba", 0x8EECC, 0x8EF20 - 0x8EECC
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_jp.gba", 0x8EF2C, 0x8F234 - 0x8EF2C
@@ -1037,13 +1065,22 @@ _start:
     .incbin "baserom_jp.gba", 0x8F23C, 0x8F4EC - 0x8F23C
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8F4F4, 0x9057C - 0x8F4F4
+    .incbin "baserom_jp.gba", 0x8F4F4, 0x8F7BC - 0x8F4F4
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_jp.gba", 0x8F7C0, 0x8FD08 - 0x8F7C0
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_jp.gba", 0x8FD0C, 0x90578 - 0x8FD0C
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
-    .incbin "baserom_jp.gba", 0x90584, 0x90644 - 0x90584
+    .incbin "baserom_jp.gba", 0x90584, 0x9061C - 0x90584
+    .word gText_ItemDiscard_CannotDiscardPtr
+    .incbin "baserom_jp.gba", 0x90620, 0x90640 - 0x90620
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
-    .incbin "baserom_jp.gba", 0x9064C, 0x90678 - 0x9064C
+    .incbin "baserom_jp.gba", 0x9064C, 0x90674 - 0x9064C
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
     .incbin "baserom_jp.gba", 0x90680, 0x90B20 - 0x90680
@@ -1071,19 +1108,26 @@ _start:
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x92210, 0x92358 - 0x92210
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x9235C, 0x92EF0 - 0x9235C
+    .incbin "baserom_jp.gba", 0x9235C, 0x92EEC - 0x9235C
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_jp.gba", 0x92EF8, 0x92F2C - 0x92EF8
+    .incbin "baserom_jp.gba", 0x92EF8, 0x92F28 - 0x92EF8
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_jp.gba", 0x92F34, 0x92FC4 - 0x92F34
+    .incbin "baserom_jp.gba", 0x92F34, 0x92FC0 - 0x92F34
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_jp.gba", 0x92FCC, 0x92FE4 - 0x92FCC
+    .incbin "baserom_jp.gba", 0x92FCC, 0x92FE0 - 0x92FCC
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_jp.gba", 0x92FEC, 0x930B8 - 0x92FEC
+    .incbin "baserom_jp.gba", 0x92FEC, 0x93088 - 0x92FEC
+    .word gText_ItemDiscard_CannotDiscardPtr
+    .incbin "baserom_jp.gba", 0x9308C, 0x930B4 - 0x9308C
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_jp.gba", 0x930C0, 0x933CC - 0x930C0
@@ -1094,7 +1138,15 @@ _start:
     .word gText_Shelf_No
     .incbin "baserom_jp.gba", 0x9368C, 0x93AE0 - 0x9368C
     .word gText_ToolChest_EmptyDescription
-    .incbin "baserom_jp.gba", 0x93AE4, 0x9562C - 0x93AE4
+    .incbin "baserom_jp.gba", 0x93AE4, 0x93C08 - 0x93AE4
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_jp.gba", 0x93C0C, 0x93F34 - 0x93C0C
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_jp.gba", 0x93F38, 0x942F8 - 0x93F38
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_jp.gba", 0x942FC, 0x953C0 - 0x942FC
+    .word gText_ItemDiscard_CannotDiscardPtr
+    .incbin "baserom_jp.gba", 0x953C4, 0x9562C - 0x953C4
     .word gText_ToolChest_HeaderTools
     .word gText_ToolChest_Title
     .incbin "baserom_jp.gba", 0x95634, 0x95E0C - 0x95634
@@ -1473,7 +1525,52 @@ _start:
     .word gWateringSpriteMotionResourceIndices
     .incbin "baserom_jp.gba", 0xCD4D8, 0xCD4EC - 0xCD4D8
     .word gWateringInstructionPortraits
-    .incbin "baserom_jp.gba", 0xCD4F0, 0xE0DC4 - 0xCD4F0
+    .incbin "baserom_jp.gba", 0xCD4F0, 0xCFF58 - 0xCD4F0
+    .word gText_ShopCommon_GoldUnit
+    .incbin "baserom_jp.gba", 0xCFF5C, 0xD69F0 - 0xCFF5C
+    .word gText_ToolStatus_GemOfTruth
+    .word gText_ToolStatus_EnergyLabel
+    .word gText_ToolStatus_ValueSeparator
+    .word gText_ToolStatus_EnergyFatigueLineBreak
+    .word gText_ToolStatus_FatigueLabel
+    .word gText_ToolStatus_FatigueMaximum
+    .incbin "baserom_jp.gba", 0xD6A08, 0xD6AB4 - 0xD6A08
+    .word gText_ToolStatus_PedometerLabel
+    .word gText_ToolStatus_PedometerStepsSuffix
+    .incbin "baserom_jp.gba", 0xD6ABC, 0xD6BB4 - 0xD6ABC
+    .word gText_ToolStatus_DescriptionQuoteOpen
+    .word gText_ToolStatus_DescriptionQuoteClose
+    .incbin "baserom_jp.gba", 0xD6BBC, 0xD6D40 - 0xD6BBC
+    .word gText_ToolStatus_DescriptionQuoteOpen
+    .word gText_ToolStatus_DescriptionQuoteClose
+    .word gText_ToolStatus_RemainingSquaresPrefix
+    .word gText_ToolStatus_RemainingSquaresSuffix
+    .incbin "baserom_jp.gba", 0xD6D50, 0xD6E50 - 0xD6D50
+    .word gText_ToolStatus_RemainingSquaresPrefix
+    .word gText_ToolStatus_RemainingSquaresSuffix
+    .incbin "baserom_jp.gba", 0xD6E58, 0xD6F60 - 0xD6E58
+    .word gText_ItemStatus_WrappedAsPresentPtr
+    .incbin "baserom_jp.gba", 0xD6F64, 0xD6F90 - 0xD6F64
+    .word gText_AnimalStatus_Dog
+    .incbin "baserom_jp.gba", 0xD6F94, 0xD6FEC - 0xD6F94
+    .word gText_AnimalStatus_Puppy
+    .incbin "baserom_jp.gba", 0xD6FF0, 0xD7014 - 0xD6FF0
+    .word gText_AnimalStatus_Chicken
+    .incbin "baserom_jp.gba", 0xD7018, 0xD70AC - 0xD7018
+    .word gText_AnimalStatus_Chick
+    .word gText_AnimalStatus_Sick
+    .incbin "baserom_jp.gba", 0xD70B4, 0xD70F8 - 0xD70B4
+    .word gText_AnimalStatus_Unhappy
+    .incbin "baserom_jp.gba", 0xD70FC, 0xD7130 - 0xD70FC
+    .word gText_AnimalStatus_Healthy
+    .incbin "baserom_jp.gba", 0xD7134, 0xD7214 - 0xD7134
+    .word gText_ItemStatus_BasketName
+    .incbin "baserom_jp.gba", 0xD7218, 0xD721C - 0xD7218
+    .word gText_ItemStatus_BasketDescription
+    .word gText_ItemStatus_BasketHoldingSingularSuffix
+    .incbin "baserom_jp.gba", 0xD7224, 0xD72EC - 0xD7224
+    .word gText_ItemStatus_WrappedAsPresentPtr
+    .incbin "baserom_jp.gba", 0xD72F0, 0xE0DC4 - 0xD72F0
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -2123,13 +2220,17 @@ _start:
     .word gText_PoultryShop_FeedBinFull
     .incbin "baserom_us.gba", 0x811F0, 0x81364 - 0x811F0
     .word gText_PoultryShop_BlankLinePair
-    .incbin "baserom_us.gba", 0x81368, 0x813A8 - 0x81368
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x81370, 0x813A8 - 0x81370
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_us.gba", 0x813AC, 0x81448 - 0x813AC
     .word gText_PoultryShop_InventoryFull
     .incbin "baserom_us.gba", 0x8144C, 0x81614 - 0x8144C
     .word gText_PoultryShop_BlankLinePair
-    .incbin "baserom_us.gba", 0x81618, 0x81660 - 0x81618
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x81620, 0x81660 - 0x81620
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_us.gba", 0x81664, 0x816C0 - 0x81664
     .word gText_PoultryShop_CoopFull
@@ -2168,7 +2269,9 @@ _start:
     .word gText_Supermarket_EquipmentCapacityFull
     .incbin "baserom_us.gba", 0x82794, 0x828EC - 0x82794
     .word gText_Supermarket_BlankLinePair
-    .incbin "baserom_us.gba", 0x828F0, 0x82918 - 0x828F0
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x828F8, 0x82918 - 0x828F8
     .word gText_Supermarket_InsufficientGold
     .incbin "baserom_us.gba", 0x8291C, 0x82950 - 0x8291C
     .word gText_Supermarket_ThankYou
@@ -2184,7 +2287,9 @@ _start:
     .word gText_Supermarket_ThankYou
     .incbin "baserom_us.gba", 0x82B70, 0x830FC - 0x82B70
     .word gText_Supermarket_BlankLinePair
-    .incbin "baserom_us.gba", 0x83100, 0x83210 - 0x83100
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x83108, 0x83210 - 0x83108
     .word gText_Supermarket_ThankYou
     .incbin "baserom_us.gba", 0x83214, 0x83238 - 0x83214
     .word gText_SceneSupermarket_Delivery
@@ -2196,7 +2301,9 @@ _start:
     .word gText_Clinic_InventoryFull
     .incbin "baserom_us.gba", 0x838B4, 0x83A08 - 0x838B4
     .word gText_Clinic_BlankLinePair
-    .incbin "baserom_us.gba", 0x83A0C, 0x83A34 - 0x83A0C
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x83A14, 0x83A34 - 0x83A14
     .word gText_Clinic_InsufficientGold
     .incbin "baserom_us.gba", 0x83A38, 0x83A60 - 0x83A38
     .word gText_Clinic_NoAdditionalPurchase
@@ -2222,7 +2329,9 @@ _start:
     .word gText_WonShop_ItemCapacityFull
     .incbin "baserom_us.gba", 0x84E5C, 0x84E68 - 0x84E5C
     .word gText_WonShop_BlankLinePair
-    .incbin "baserom_us.gba", 0x84E6C, 0x84F08 - 0x84E6C
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x84E74, 0x84F08 - 0x84E74
     .word gText_WonShop_Delivery
     .incbin "baserom_us.gba", 0x84F0C, 0x84F18 - 0x84F0C
     .word gText_WonShop_DeliveryMultiple
@@ -2246,7 +2355,9 @@ _start:
     .word gText_WineryShop_InventoryFull
     .incbin "baserom_us.gba", 0x857CC, 0x859A0 - 0x857CC
     .word gText_WineryShop_BlankLinePair
-    .incbin "baserom_us.gba", 0x859A4, 0x859D0 - 0x859A4
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x859AC, 0x859D0 - 0x859AC
     .word gText_WineryShop_InsufficientGold
     .incbin "baserom_us.gba", 0x859D4, 0x859FC - 0x859D4
     .word gText_WineryShop_ReturnCustomer
@@ -2266,7 +2377,9 @@ _start:
     .word gText_SpecialMerchantShop_InventoryFull
     .incbin "baserom_us.gba", 0x86310, 0x864DC - 0x86310
     .word gText_SpecialMerchantShop_BlankLinePair
-    .incbin "baserom_us.gba", 0x864E0, 0x86560 - 0x864E0
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x864E8, 0x86560 - 0x864E8
     .word gText_SpecialMerchantShop_InventoryFull
     .incbin "baserom_us.gba", 0x86564, 0x86598 - 0x86564
     .word gText_SpecialMerchantShop_PurchaseComplete
@@ -2357,7 +2470,9 @@ _start:
     .word gText_Carpenter_EquipmentFull
     .incbin "baserom_us.gba", 0x89640, 0x897C8 - 0x89640
     .word gText_Carpenter_GoldenLumberHeader
-    .incbin "baserom_us.gba", 0x897CC, 0x89804 - 0x897CC
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x897D4, 0x89804 - 0x897D4
     .word gText_Carpenter_CannotAcceptAnotherJob
     .incbin "baserom_us.gba", 0x89808, 0x89840 - 0x89808
     .word gText_Carpenter_InsufficientGold
@@ -2458,13 +2573,16 @@ _start:
     .word gText_LivestockShop_FeedBinFull
     .incbin "baserom_us.gba", 0x8BE78, 0x8BF90 - 0x8BE78
     .word gText_LivestockShop_BlankLinePair
-    .incbin "baserom_us.gba", 0x8BF94, 0x8BFD0 - 0x8BF94
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .incbin "baserom_us.gba", 0x8BF98, 0x8BFD0 - 0x8BF98
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_us.gba", 0x8BFD4, 0x8C08C - 0x8BFD4
     .word gText_LivestockShop_InventoryFull
     .incbin "baserom_us.gba", 0x8C090, 0x8C258 - 0x8C090
     .word gText_LivestockShop_BlankLinePair
-    .incbin "baserom_us.gba", 0x8C25C, 0x8C2B4 - 0x8C25C
+    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gText_ShopCommon_QuantitySuffixPtr
+    .incbin "baserom_us.gba", 0x8C264, 0x8C2B4 - 0x8C264
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_us.gba", 0x8C2B8, 0x8C2F0 - 0x8C2B8
     .word gText_LivestockShop_BarnFull
@@ -2532,19 +2650,26 @@ _start:
     .word gText_Fridge_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x8E414, 0x8E564 - 0x8E414
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E568, 0x8F22C - 0x8E568
+    .incbin "baserom_us.gba", 0x8E568, 0x8F228 - 0x8E568
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F234, 0x8F268 - 0x8F234
+    .incbin "baserom_us.gba", 0x8F234, 0x8F264 - 0x8F234
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F270, 0x8F328 - 0x8F270
+    .incbin "baserom_us.gba", 0x8F270, 0x8F30C - 0x8F270
+    .word gText_ItemDiscard_CannotDiscardPtr
+    .incbin "baserom_us.gba", 0x8F310, 0x8F324 - 0x8F310
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F330, 0x8F348 - 0x8F330
+    .incbin "baserom_us.gba", 0x8F330, 0x8F344 - 0x8F330
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F350, 0x8F3A8 - 0x8F350
+    .incbin "baserom_us.gba", 0x8F350, 0x8F3A4 - 0x8F350
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Fridge_Yes
     .word gText_Fridge_No
     .incbin "baserom_us.gba", 0x8F3B0, 0x8F6B8 - 0x8F3B0
@@ -2553,13 +2678,22 @@ _start:
     .incbin "baserom_us.gba", 0x8F6C0, 0x8F970 - 0x8F6C0
     .word gText_Fridge_Yes
     .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F978, 0x90A00 - 0x8F978
+    .incbin "baserom_us.gba", 0x8F978, 0x8FC40 - 0x8F978
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_us.gba", 0x8FC44, 0x9018C - 0x8FC44
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_us.gba", 0x90190, 0x909FC - 0x90190
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
-    .incbin "baserom_us.gba", 0x90A08, 0x90AC8 - 0x90A08
+    .incbin "baserom_us.gba", 0x90A08, 0x90AA0 - 0x90A08
+    .word gText_ItemDiscard_CannotDiscardPtr
+    .incbin "baserom_us.gba", 0x90AA4, 0x90AC4 - 0x90AA4
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
-    .incbin "baserom_us.gba", 0x90AD0, 0x90AFC - 0x90AD0
+    .incbin "baserom_us.gba", 0x90AD0, 0x90AF8 - 0x90AD0
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
     .incbin "baserom_us.gba", 0x90B04, 0x90FA4 - 0x90B04
@@ -2587,19 +2721,26 @@ _start:
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x92694, 0x927DC - 0x92694
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x927E0, 0x93374 - 0x927E0
+    .incbin "baserom_us.gba", 0x927E0, 0x93370 - 0x927E0
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_us.gba", 0x9337C, 0x933B0 - 0x9337C
+    .incbin "baserom_us.gba", 0x9337C, 0x933AC - 0x9337C
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_us.gba", 0x933B8, 0x93448 - 0x933B8
+    .incbin "baserom_us.gba", 0x933B8, 0x93444 - 0x933B8
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_us.gba", 0x93450, 0x93468 - 0x93450
+    .incbin "baserom_us.gba", 0x93450, 0x93464 - 0x93450
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_us.gba", 0x93470, 0x9353C - 0x93470
+    .incbin "baserom_us.gba", 0x93470, 0x9350C - 0x93470
+    .word gText_ItemDiscard_CannotDiscardPtr
+    .incbin "baserom_us.gba", 0x93510, 0x93538 - 0x93510
+    .word gText_ItemDiscard_ConfirmPtr
     .word gText_Shelf_Yes
     .word gText_Shelf_No
     .incbin "baserom_us.gba", 0x93544, 0x93850 - 0x93544
@@ -2610,7 +2751,15 @@ _start:
     .word gText_Shelf_No
     .incbin "baserom_us.gba", 0x93B10, 0x93F64 - 0x93B10
     .word gText_ToolChest_EmptyDescription
-    .incbin "baserom_us.gba", 0x93F68, 0x95AB0 - 0x93F68
+    .incbin "baserom_us.gba", 0x93F68, 0x9408C - 0x93F68
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_us.gba", 0x94090, 0x943B8 - 0x94090
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_us.gba", 0x943BC, 0x9477C - 0x943BC
+    .word gText_ItemDiscard_CursedPtr
+    .incbin "baserom_us.gba", 0x94780, 0x95844 - 0x94780
+    .word gText_ItemDiscard_CannotDiscardPtr
+    .incbin "baserom_us.gba", 0x95848, 0x95AB0 - 0x95848
     .word gText_ToolChest_HeaderTools
     .word gText_ToolChest_Title
     .incbin "baserom_us.gba", 0x95AB8, 0x96290 - 0x95AB8
@@ -2993,7 +3142,46 @@ _start:
     .word gWateringSpriteMotionResourceIndices
     .incbin "baserom_us.gba", 0xCDA58, 0xCDA6C - 0xCDA58
     .word gWateringInstructionPortraits
-    .incbin "baserom_us.gba", 0xCDA70, 0xE12B4 - 0xCDA70
+    .incbin "baserom_us.gba", 0xCDA70, 0xD04D4 - 0xCDA70
+    .word gText_ShopCommon_GoldUnit
+    .incbin "baserom_us.gba", 0xD04D8, 0xD6F8C - 0xD04D8
+    .word gText_ToolStatus_GemOfTruth
+    .word gText_ToolStatus_EnergyLabel
+    .word gText_ToolStatus_ValueSeparator
+    .word gText_ToolStatus_EnergyFatigueLineBreak
+    .word gText_ToolStatus_FatigueLabel
+    .word gText_ToolStatus_FatigueMaximum
+    .incbin "baserom_us.gba", 0xD6FA4, 0xD7028 - 0xD6FA4
+    .word gText_ToolStatus_PedometerLabel
+    .word gText_ToolStatus_PedometerStepsSuffix
+    .incbin "baserom_us.gba", 0xD7030, 0xD71A0 - 0xD7030
+    .word gText_ItemStatus_SquaresLeft
+    .incbin "baserom_us.gba", 0xD71A4, 0xD726C - 0xD71A4
+    .word gText_ItemStatus_SquaresLeft
+    .incbin "baserom_us.gba", 0xD7270, 0xD7374 - 0xD7270
+    .word gText_ItemStatus_WrappedAsPresentPtr
+    .incbin "baserom_us.gba", 0xD7378, 0xD73A4 - 0xD7378
+    .word gText_AnimalStatus_Dog
+    .incbin "baserom_us.gba", 0xD73A8, 0xD73F0 - 0xD73A8
+    .word gText_AnimalStatus_Puppy
+    .incbin "baserom_us.gba", 0xD73F4, 0xD7418 - 0xD73F4
+    .word gText_AnimalStatus_Chicken
+    .incbin "baserom_us.gba", 0xD741C, 0xD7494 - 0xD741C
+    .word gText_AnimalStatus_Chick
+    .word gText_AnimalStatus_Sick
+    .incbin "baserom_us.gba", 0xD749C, 0xD74E0 - 0xD749C
+    .word gText_AnimalStatus_Unhappy
+    .incbin "baserom_us.gba", 0xD74E4, 0xD7518 - 0xD74E4
+    .word gText_AnimalStatus_Healthy
+    .incbin "baserom_us.gba", 0xD751C, 0xD7630 - 0xD751C
+    .word gText_ItemStatus_BasketName
+    .incbin "baserom_us.gba", 0xD7634, 0xD7638 - 0xD7634
+    .word gText_ItemStatus_BasketDescription
+    .word gText_ItemStatus_BasketHoldingPrefix
+    .word gText_ItemStatus_BasketHoldingSuffix
+    .incbin "baserom_us.gba", 0xD7644, 0xD770C - 0xD7644
+    .word gText_ItemStatus_WrappedAsPresentPtr
+    .incbin "baserom_us.gba", 0xD7710, 0xE12B4 - 0xD7710
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
