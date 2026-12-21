@@ -19,6 +19,3 @@ char const gText_Fridge_Items[] =
 
 char const gText_Fridge_Title[] =
     "冷蔵庫";
-
-extern char const gText_SceneRefrigerator_BadAlloc[] =
-    "bad_alloc";

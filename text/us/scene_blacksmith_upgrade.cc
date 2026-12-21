@@ -29,7 +29,7 @@ char const gText_BlacksmithUpgrade_InvalidUpgradeOre[] =
     "upgrade Tools. You need\r\n"
     "a better Ore instead.{Press}";
 
-extern char const gText_SceneBlacksmithUpgrade_Cancel[] =
+char const gText_BlacksmithUpgrade_CannotChangeMind[] =
     "A real woman doesn't change\r\n"
     "her mind, you know.{Press}";
 
@@ -50,13 +50,13 @@ char const gText_BlacksmithUpgrade_DowngradeConfirmation[] =
 char const gText_BlacksmithUpgrade_WorkOrderPrefix[] =
     "That Tool is ";
 
-extern char const gText_SceneBlacksmithUpgrade_WorkOrderGoldSuffix[] =
+char const gText_BlacksmithUpgrade_WorkOrderGoldSuffix[] =
     "G.\r\n";
 
-extern char const gText_SceneBlacksmithUpgrade_WorkOrderDaysPrefix[] =
+char const gText_BlacksmithUpgrade_WorkOrderDaysPrefix[] =
     "and it will take ";
 
-extern char const gText_SceneBlacksmithUpgrade_WorkOrderDaysSuffix[] =
+char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix[] =
     " day(s).\r\n";
 
 char const gText_BlacksmithUpgrade_WorkOrderConfirmation[] =
@@ -75,6 +75,3 @@ char const gText_BlacksmithUpgrade_ResultYes[] =
 
 char const gText_BlacksmithUpgrade_ResultNo[] =
     "No";
-
-extern char const gText_SceneBlacksmithUpgrade_BadAlloc[] =
-    "bad_alloc";

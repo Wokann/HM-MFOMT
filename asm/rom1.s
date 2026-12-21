@@ -1892,7 +1892,7 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x967F0, 0x968E4 - 0x967F0
     .word gText_BlacksmithUpgrade_InvalidUpgradeOre
     .incbin "baserom_jp.gba", 0x968E8, 0x9695C - 0x968E8
-    .word gText_SceneBlacksmithUpgrade_09
+    .word gText_BlacksmithUpgrade_CannotChangeMind
     .incbin "baserom_jp.gba", 0x96960, 0x96A4C - 0x96960
     .word gText_BlacksmithUpgrade_InsufficientExperience
     .incbin "baserom_jp.gba", 0x96A50, 0x96A7C - 0x96A50
@@ -1910,7 +1910,7 @@ SelectBarleySchedule:
     .word gText_BlacksmithUpgrade_ResultYes
     .word gText_BlacksmithUpgrade_ResultNo
     .incbin "baserom_jp.gba", 0x96D84, 0x96E6C - 0x96D84
-    .word gText_SceneBlacksmithUpgrade_09
+    .word gText_BlacksmithUpgrade_CannotChangeMind
     .incbin "baserom_jp.gba", 0x96E70, 0x97470 - 0x96E70
     .word gText_GiftWrap_EmptyDescription
     .incbin "baserom_jp.gba", 0x97474, 0x97528 - 0x97474
@@ -1983,15 +1983,133 @@ SelectBarleySchedule:
     .word gText_LinkCommunication_SendingGameData
     .incbin "baserom_jp.gba", 0x98744, 0x98780 - 0x98744
     .word gText_LinkCommunication_Waiting
-    .incbin "baserom_jp.gba", 0x98784, 0x998A8 - 0x98784
+    .incbin "baserom_jp.gba", 0x98784, 0x987C0 - 0x98784
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_jp.gba", 0x987C4, 0x98814 - 0x987C4
+    .word gLinkWordProtocolConnect
+    .incbin "baserom_jp.gba", 0x98818, 0x98978 - 0x98818
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_jp.gba", 0x9897C, 0x98994 - 0x9897C
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_jp.gba", 0x98998, 0x989A4 - 0x98998
+    .word gLinkWordProtocolMetadata
+    .incbin "baserom_jp.gba", 0x989A8, 0x989E4 - 0x989A8
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_jp.gba", 0x989E8, 0x989F4 - 0x989E8
+    .word gLinkWordProtocolRecordCheck
+    .incbin "baserom_jp.gba", 0x989F8, 0x98A68 - 0x989F8
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_jp.gba", 0x98A6C, 0x98A90 - 0x98A6C
+    .word gLinkWordProtocolConfirmation
+    .incbin "baserom_jp.gba", 0x98A94, 0x98A9C - 0x98A94
+    .word gLinkWordProtocolDecision
+    .incbin "baserom_jp.gba", 0x98AA0, 0x98AB0 - 0x98AA0
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_jp.gba", 0x98AB4, 0x98AD8 - 0x98AB4
+    .word gLinkWordProtocolDecision
+    .incbin "baserom_jp.gba", 0x98ADC, 0x98B40 - 0x98ADC
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_jp.gba", 0x98B44, 0x98B5C - 0x98B44
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_jp.gba", 0x98B60, 0x98B70 - 0x98B60
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_jp.gba", 0x98B74, 0x98B8C - 0x98B74
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_jp.gba", 0x98B90, 0x98B9C - 0x98B90
+    .word gLinkWordProtocolPayload
+    .incbin "baserom_jp.gba", 0x98BA0, 0x98BEC - 0x98BA0
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_jp.gba", 0x98BF0, 0x98BFC - 0x98BF0
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_jp.gba", 0x98C00, 0x98C30 - 0x98C00
+    .word gLinkWordProtocolConnect
+    .incbin "baserom_jp.gba", 0x98C34, 0x98C40 - 0x98C34
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_jp.gba", 0x98C44, 0x98C5C - 0x98C44
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_jp.gba", 0x98C60, 0x98CB0 - 0x98C60
+    .word gLinkBlockProtocolConnect
+    .incbin "baserom_jp.gba", 0x98CB4, 0x98E14 - 0x98CB4
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_jp.gba", 0x98E18, 0x98E30 - 0x98E18
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_jp.gba", 0x98E34, 0x98E40 - 0x98E34
+    .word gLinkBlockProtocolMetadata
+    .incbin "baserom_jp.gba", 0x98E44, 0x98E8C - 0x98E44
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_jp.gba", 0x98E90, 0x98E9C - 0x98E90
+    .word gLinkBlockProtocolRecordCheck
+    .incbin "baserom_jp.gba", 0x98EA0, 0x98F08 - 0x98EA0
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_jp.gba", 0x98F0C, 0x98F30 - 0x98F0C
+    .word gLinkBlockProtocolConfirmation
+    .incbin "baserom_jp.gba", 0x98F34, 0x98F3C - 0x98F34
+    .word gLinkBlockProtocolDecision
+    .incbin "baserom_jp.gba", 0x98F40, 0x98F50 - 0x98F40
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_jp.gba", 0x98F54, 0x98F78 - 0x98F54
+    .word gLinkBlockProtocolDecision
+    .incbin "baserom_jp.gba", 0x98F7C, 0x98FE0 - 0x98F7C
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_jp.gba", 0x98FE4, 0x98FFC - 0x98FE4
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_jp.gba", 0x99000, 0x99010 - 0x99000
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_jp.gba", 0x99014, 0x9902C - 0x99014
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_jp.gba", 0x99030, 0x9903C - 0x99030
+    .word gLinkBlockProtocolPayload
+    .incbin "baserom_jp.gba", 0x99040, 0x9908C - 0x99040
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_jp.gba", 0x99090, 0x9909C - 0x99090
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_jp.gba", 0x990A0, 0x990D0 - 0x990A0
+    .word gLinkBlockProtocolConnect
+    .incbin "baserom_jp.gba", 0x990D4, 0x990E0 - 0x990D4
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_jp.gba", 0x990E4, 0x992E0 - 0x990E4
+    .word gLinkCommunicationGameCodeBFG
+    .incbin "baserom_jp.gba", 0x992E4, 0x992EC - 0x992E4
+    .word gLinkCommunicationGameCodeG4G
+    .incbin "baserom_jp.gba", 0x992F0, 0x993D0 - 0x992F0
+    .word gLinkCommunicationCharacterCodeTable
+    .incbin "baserom_jp.gba", 0x993D4, 0x99440 - 0x993D4
+    .word gLinkCommunicationCharacterCodeTable
+    .incbin "baserom_jp.gba", 0x99444, 0x998A8 - 0x99444
     .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0x998AC, 0x9A9BC - 0x998AC
+    .incbin "baserom_jp.gba", 0x998AC, 0x9A4A0 - 0x998AC
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9A4A4, 0x9A5E4 - 0x9A4A4
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9A5E8, 0x9A70C - 0x9A5E8
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9A710, 0x9A9BC - 0x9A710
     .word gText_Cooking_SeasoningSet
-    .incbin "baserom_jp.gba", 0x9A9C0, 0x9AC08 - 0x9A9C0
+    .incbin "baserom_jp.gba", 0x9A9C0, 0x9AA10 - 0x9A9C0
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9AA14, 0x9AAB8 - 0x9AA14
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9AABC, 0x9AC08 - 0x9AABC
     .word gText_Cooking_CompleteUtensilSelection
-    .incbin "baserom_jp.gba", 0x9AC0C, 0x9B160 - 0x9AC0C
+    .incbin "baserom_jp.gba", 0x9AC0C, 0x9AC50 - 0x9AC0C
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9AC54, 0x9B160 - 0x9AC54
     .word gText_Cooking_WrappedGiftDescription
-    .incbin "baserom_jp.gba", 0x9B164, 0x9C858 - 0x9B164
+    .incbin "baserom_jp.gba", 0x9B164, 0x9B228 - 0x9B164
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9B22C, 0x9B360 - 0x9B22C
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9B364, 0x9B39C - 0x9B364
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9B3A0, 0x9B480 - 0x9B3A0
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9B484, 0x9BE00 - 0x9B484
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9BE04, 0x9BF38 - 0x9BE04
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9BF3C, 0x9C670 - 0x9BF3C
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_jp.gba", 0x9C674, 0x9C858 - 0x9C674
     .word gText_Cooking_FollowRecipe
     .word gText_Cooking_ImproviseRecipe
     .word gText_Cooking_MakeAnotherRecipe
@@ -2027,11 +2145,13 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_ListTitle
     .incbin "baserom_jp.gba", 0x9CDCC, 0x9D598 - 0x9CDCC
     .word gText_Cooking_Recipe_Utensils
-    .incbin "baserom_jp.gba", 0x9D59C, 0x9D5A4 - 0x9D59C
+    .word gCookingRecipeUtensilIconIds
+    .incbin "baserom_jp.gba", 0x9D5A0, 0x9D5A4 - 0x9D5A0
     .word gText_Cooking_Recipe_Ingredients
     .incbin "baserom_jp.gba", 0x9D5A8, 0x9D9D4 - 0x9D5A8
     .word gText_Cooking_Recipe_Utensils
-    .incbin "baserom_jp.gba", 0x9D9D8, 0x9D9E8 - 0x9D9D8
+    .word gCookingRecipeUtensilIconIds
+    .incbin "baserom_jp.gba", 0x9D9DC, 0x9D9E8 - 0x9D9DC
     .word gText_Cooking_Recipe_SelectionNames
     .incbin "baserom_jp.gba", 0x9D9EC, 0x9E134 - 0x9D9EC
     .word gText_Cooking_Recipe_UseIngredients
@@ -4346,7 +4466,7 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x96C70, 0x96D64 - 0x96C70
     .word gText_BlacksmithUpgrade_InvalidUpgradeOre
     .incbin "baserom_us.gba", 0x96D68, 0x96DDC - 0x96D68
-    .word gText_SceneBlacksmithUpgrade_Cancel
+    .word gText_BlacksmithUpgrade_CannotChangeMind
     .incbin "baserom_us.gba", 0x96DE0, 0x96ECC - 0x96DE0
     .word gText_BlacksmithUpgrade_InsufficientExperience
     .incbin "baserom_us.gba", 0x96ED0, 0x96EFC - 0x96ED0
@@ -4355,9 +4475,9 @@ SelectBarleySchedule:
     .word gText_BlacksmithUpgrade_DowngradeConfirmation
     .incbin "baserom_us.gba", 0x96F2C, 0x971E0 - 0x96F2C
     .word gText_BlacksmithUpgrade_WorkOrderPrefix
-    .word gText_SceneBlacksmithUpgrade_WorkOrderGoldSuffix
-    .word gText_SceneBlacksmithUpgrade_WorkOrderDaysPrefix
-    .word gText_SceneBlacksmithUpgrade_WorkOrderDaysSuffix
+    .word gText_BlacksmithUpgrade_WorkOrderGoldSuffix
+    .word gText_BlacksmithUpgrade_WorkOrderDaysPrefix
+    .word gText_BlacksmithUpgrade_WorkOrderDaysSuffix
     .word gText_BlacksmithUpgrade_WorkOrderConfirmation
     .incbin "baserom_us.gba", 0x971F4, 0x971F8 - 0x971F4
     .word gText_BlacksmithUpgrade_InsufficientGoldPageBreak
@@ -4366,7 +4486,7 @@ SelectBarleySchedule:
     .word gText_BlacksmithUpgrade_ResultYes
     .word gText_BlacksmithUpgrade_ResultNo
     .incbin "baserom_us.gba", 0x9726C, 0x97354 - 0x9726C
-    .word gText_SceneBlacksmithUpgrade_Cancel
+    .word gText_BlacksmithUpgrade_CannotChangeMind
     .incbin "baserom_us.gba", 0x97358, 0x97958 - 0x97358
     .word gText_GiftWrap_EmptyDescription
     .incbin "baserom_us.gba", 0x9795C, 0x97A10 - 0x9795C
@@ -4405,9 +4525,9 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x984EC, 0x9851C - 0x984EC
     .word gText_LinkCommunication_IncompatibleGameData
     .incbin "baserom_us.gba", 0x98520, 0x98570 - 0x98520
-    .word gText_SceneGamecubeLink_ExchangeLimit
+    .word gText_LinkCommunication_ExchangeRestriction
     .incbin "baserom_us.gba", 0x98574, 0x985C8 - 0x98574
-    .word gText_SceneGamecubeLink_StartCommunication
+    .word gText_LinkCommunication_ActionQuestion
     .word gText_LinkCommunication_Yes
     .word gText_LinkCommunication_No
     .incbin "baserom_us.gba", 0x985D4, 0x98630 - 0x985D4
@@ -4424,11 +4544,11 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x98A44, 0x98AB0 - 0x98A44
     .word gText_LinkCommunication_DataExchangeFailed
     .incbin "baserom_us.gba", 0x98AB4, 0x98AD8 - 0x98AB4
-    .word gText_SceneGamecubeLink_SendingData
+    .word gText_LinkCommunication_NowSendingData
     .incbin "baserom_us.gba", 0x98ADC, 0x98B18 - 0x98ADC
     .word gText_LinkCommunication_WaitingForOtherPlayer
     .incbin "baserom_us.gba", 0x98B1C, 0x98B64 - 0x98B1C
-    .word gText_SceneGamecubeLink_Confirm
+    .word gText_LinkCommunication_ProceedQuestion
     .word gText_LinkCommunication_Yes
     .word gText_LinkCommunication_No
     .incbin "baserom_us.gba", 0x98B70, 0x98BD8 - 0x98B70
@@ -4439,17 +4559,135 @@ SelectBarleySchedule:
     .word gText_LinkCommunication_SendingGameData
     .incbin "baserom_us.gba", 0x98C2C, 0x98C68 - 0x98C2C
     .word gText_LinkCommunication_Waiting
-    .incbin "baserom_us.gba", 0x98C6C, 0x99D8C - 0x98C6C
+    .incbin "baserom_us.gba", 0x98C6C, 0x98CA8 - 0x98C6C
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_us.gba", 0x98CAC, 0x98CFC - 0x98CAC
+    .word gLinkWordProtocolConnect
+    .incbin "baserom_us.gba", 0x98D00, 0x98E60 - 0x98D00
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_us.gba", 0x98E64, 0x98E7C - 0x98E64
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_us.gba", 0x98E80, 0x98E8C - 0x98E80
+    .word gLinkWordProtocolMetadata
+    .incbin "baserom_us.gba", 0x98E90, 0x98ECC - 0x98E90
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_us.gba", 0x98ED0, 0x98EDC - 0x98ED0
+    .word gLinkWordProtocolRecordCheck
+    .incbin "baserom_us.gba", 0x98EE0, 0x98F50 - 0x98EE0
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_us.gba", 0x98F54, 0x98F78 - 0x98F54
+    .word gLinkWordProtocolConfirmation
+    .incbin "baserom_us.gba", 0x98F7C, 0x98F84 - 0x98F7C
+    .word gLinkWordProtocolDecision
+    .incbin "baserom_us.gba", 0x98F88, 0x98F98 - 0x98F88
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_us.gba", 0x98F9C, 0x98FC0 - 0x98F9C
+    .word gLinkWordProtocolDecision
+    .incbin "baserom_us.gba", 0x98FC4, 0x99028 - 0x98FC4
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_us.gba", 0x9902C, 0x99044 - 0x9902C
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_us.gba", 0x99048, 0x99058 - 0x99048
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_us.gba", 0x9905C, 0x99074 - 0x9905C
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_us.gba", 0x99078, 0x99084 - 0x99078
+    .word gLinkWordProtocolPayload
+    .incbin "baserom_us.gba", 0x99088, 0x990D4 - 0x99088
+    .word gLinkWordProtocolRetry
+    .incbin "baserom_us.gba", 0x990D8, 0x990E4 - 0x990D8
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_us.gba", 0x990E8, 0x99118 - 0x990E8
+    .word gLinkWordProtocolConnect
+    .incbin "baserom_us.gba", 0x9911C, 0x99128 - 0x9911C
+    .word gLinkWordProtocolFinished
+    .incbin "baserom_us.gba", 0x9912C, 0x99144 - 0x9912C
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_us.gba", 0x99148, 0x99198 - 0x99148
+    .word gLinkBlockProtocolConnect
+    .incbin "baserom_us.gba", 0x9919C, 0x992FC - 0x9919C
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_us.gba", 0x99300, 0x99318 - 0x99300
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_us.gba", 0x9931C, 0x99328 - 0x9931C
+    .word gLinkBlockProtocolMetadata
+    .incbin "baserom_us.gba", 0x9932C, 0x99374 - 0x9932C
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_us.gba", 0x99378, 0x99384 - 0x99378
+    .word gLinkBlockProtocolRecordCheck
+    .incbin "baserom_us.gba", 0x99388, 0x993F0 - 0x99388
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_us.gba", 0x993F4, 0x99418 - 0x993F4
+    .word gLinkBlockProtocolConfirmation
+    .incbin "baserom_us.gba", 0x9941C, 0x99424 - 0x9941C
+    .word gLinkBlockProtocolDecision
+    .incbin "baserom_us.gba", 0x99428, 0x99438 - 0x99428
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_us.gba", 0x9943C, 0x99460 - 0x9943C
+    .word gLinkBlockProtocolDecision
+    .incbin "baserom_us.gba", 0x99464, 0x994C8 - 0x99464
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_us.gba", 0x994CC, 0x994E4 - 0x994CC
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_us.gba", 0x994E8, 0x994F8 - 0x994E8
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_us.gba", 0x994FC, 0x99514 - 0x994FC
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_us.gba", 0x99518, 0x99524 - 0x99518
+    .word gLinkBlockProtocolPayload
+    .incbin "baserom_us.gba", 0x99528, 0x99574 - 0x99528
+    .word gLinkBlockProtocolRetry
+    .incbin "baserom_us.gba", 0x99578, 0x99584 - 0x99578
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_us.gba", 0x99588, 0x995B8 - 0x99588
+    .word gLinkBlockProtocolConnect
+    .incbin "baserom_us.gba", 0x995BC, 0x995C8 - 0x995BC
+    .word gLinkBlockProtocolFinished
+    .incbin "baserom_us.gba", 0x995CC, 0x997C8 - 0x995CC
+    .word gLinkCommunicationGameCodeBFG
+    .incbin "baserom_us.gba", 0x997CC, 0x997D4 - 0x997CC
+    .word gLinkCommunicationGameCodeG4G
+    .incbin "baserom_us.gba", 0x997D8, 0x998B8 - 0x997D8
+    .word gLinkCommunicationCharacterCodeTable
+    .incbin "baserom_us.gba", 0x998BC, 0x99924 - 0x998BC
+    .word gLinkCommunicationCharacterCodeTable
+    .incbin "baserom_us.gba", 0x99928, 0x99D8C - 0x99928
     .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0x99D90, 0x9AE94 - 0x99D90
+    .incbin "baserom_us.gba", 0x99D90, 0x9A978 - 0x99D90
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9A97C, 0x9AABC - 0x9A97C
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9AAC0, 0x9ABE4 - 0x9AAC0
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9ABE8, 0x9AE94 - 0x9ABE8
     .word gText_Cooking_SeasoningSet
-    .incbin "baserom_us.gba", 0x9AE98, 0x9B0E0 - 0x9AE98
+    .incbin "baserom_us.gba", 0x9AE98, 0x9AEE8 - 0x9AE98
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9AEEC, 0x9AF90 - 0x9AEEC
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9AF94, 0x9B0E0 - 0x9AF94
     .word gText_Cooking_CompleteUtensilSelection
-    .incbin "baserom_us.gba", 0x9B0E4, 0x9B5F8 - 0x9B0E4
+    .incbin "baserom_us.gba", 0x9B0E4, 0x9B128 - 0x9B0E4
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9B12C, 0x9B5F8 - 0x9B12C
     .word gText_Cooking_WrappedGiftDescription
     .incbin "baserom_us.gba", 0x9B5FC, 0x9B698 - 0x9B5FC
     .word gText_Cooking_WrappedGiftDescription_2
-    .incbin "baserom_us.gba", 0x9B69C, 0x9CD90 - 0x9B69C
+    .incbin "baserom_us.gba", 0x9B69C, 0x9B760 - 0x9B69C
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9B764, 0x9B898 - 0x9B764
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9B89C, 0x9B8D4 - 0x9B89C
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9B8D8, 0x9B9B8 - 0x9B8D8
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9B9BC, 0x9C338 - 0x9B9BC
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9C33C, 0x9C470 - 0x9C33C
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9C474, 0x9CBA8 - 0x9C474
+    .word gText_Cooking_Recipe_PageBreak
+    .incbin "baserom_us.gba", 0x9CBAC, 0x9CD90 - 0x9CBAC
     .word gText_Cooking_FollowRecipe
     .word gText_Cooking_ImproviseRecipe
     .word gText_Cooking_MakeAnotherRecipe
@@ -4485,11 +4723,13 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_ListTitle
     .incbin "baserom_us.gba", 0x9D2F4, 0x9DAC4 - 0x9D2F4
     .word gText_Cooking_Recipe_Utensils
-    .incbin "baserom_us.gba", 0x9DAC8, 0x9DAD0 - 0x9DAC8
+    .word gCookingRecipeUtensilIconIds
+    .incbin "baserom_us.gba", 0x9DACC, 0x9DAD0 - 0x9DACC
     .word gText_Cooking_Recipe_Ingredients
     .incbin "baserom_us.gba", 0x9DAD4, 0x9DEF4 - 0x9DAD4
     .word gText_Cooking_Recipe_Utensils
-    .incbin "baserom_us.gba", 0x9DEF8, 0x9DF08 - 0x9DEF8
+    .word gCookingRecipeUtensilIconIds
+    .incbin "baserom_us.gba", 0x9DEFC, 0x9DF08 - 0x9DEFC
     .word gText_Cooking_Recipe_SelectionNames
     .incbin "baserom_us.gba", 0x9DF0C, 0x9E658 - 0x9DF0C
     .word gText_Cooking_Recipe_Ingredients
@@ -4882,13 +5122,13 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0xEBBB8, 0xEBBF0 - 0xEBBB8
     .word gText_LinkCommunication_CannotResendPreviousData
     .incbin "baserom_us.gba", 0xEBBF4, 0xEBC34 - 0xEBBF4
-    .word gText_SceneGamecubeLink_Confirm
+    .word gText_LinkCommunication_ProceedQuestion
     .word gText_LinkCommunication_Yes
     .word gText_LinkCommunication_No
     .incbin "baserom_us.gba", 0xEBC40, 0xEBC98 - 0xEBC40
     .word gText_LinkCommunication_WaitingForOtherPlayer
     .incbin "baserom_us.gba", 0xEBC9C, 0xEBCD4 - 0xEBC9C
-    .word gText_SceneGamecubeLink_SendingData
+    .word gText_LinkCommunication_NowSendingData
     .incbin "baserom_us.gba", 0xEBCD8, 0xEBD18 - 0xEBCD8
     .word gText_LinkCommunication_DataExchangeFailed
     .incbin "baserom_us.gba", 0xEBD1C, 0xEBD60 - 0xEBD1C

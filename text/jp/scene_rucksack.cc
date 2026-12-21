@@ -14,6 +14,3 @@ char const gText_HomeStorage_CategoryTools[] =
 
 char const gText_HomeStorage_CategoryItems[] =
     "持ち物";
-
-extern char const gText_SceneRucksack_BadAlloc[] =
-    "bad_alloc";

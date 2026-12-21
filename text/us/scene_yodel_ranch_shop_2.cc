@@ -131,20 +131,3 @@ char const gText_LivestockShop_AnimalDelivery[] =
 
 char const gText_LivestockShop_AnimalDelivery_2[] =
     " to come tomorrow{Press}";
-
-extern char const gText_SceneYodelRanchShop2_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_refrigerator.cc"
-
-#include "scene_rucksack.cc"
-
-#include "scene_shelf.cc"
-
-#include "scene_tool_chest.cc"
-
-#include "scene_blacksmith_upgrade.cc"
-
-#include "scene_gift_wrapping.cc"
-
-#include "scene_gamecube_link.cc"

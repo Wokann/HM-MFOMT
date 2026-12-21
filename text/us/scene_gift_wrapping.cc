@@ -35,6 +35,3 @@ char const gText_GiftWrap_Complete[] =
 
 char const gText_GiftWrap_SelectItem[] =
     "So which will it be?{Press}";
-
-extern char const gText_SceneGiftWrapping_BadAlloc[] =
-    "bad_alloc";

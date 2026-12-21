@@ -8,6 +8,3 @@ char const gText_ToolChest_HeaderTools[] =
 
 char const gText_ToolChest_Title[] =
     "道具箱";
-
-extern char const gText_SceneToolChest_BadAlloc[] =
-    "bad_alloc";

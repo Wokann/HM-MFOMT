@@ -29,7 +29,7 @@ char const gText_BlacksmithUpgrade_InvalidUpgradeOre[] =
     "のだ。道具を改造するにはそれ\r\n"
     "なりの鉱石が必要なのだ。{Press}";
 
-extern char const gText_SceneBlacksmithUpgrade_09[] =
+char const gText_BlacksmithUpgrade_CannotChangeMind[] =
     "女が一度決めたことは、\r\n"
     "そう変えるものではないぞ。{Press}";
 
@@ -69,6 +69,3 @@ char const gText_BlacksmithUpgrade_ResultYes[] =
 
 char const gText_BlacksmithUpgrade_ResultNo[] =
     "いいえ";
-
-extern char const gText_SceneBlacksmithUpgrade_BadAlloc[] =
-    "bad_alloc";

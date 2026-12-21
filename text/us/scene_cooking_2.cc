@@ -1,5 +1,38 @@
 #include "scene_cooking.hh"
 
+char const gText_StaminaRecoveryStatus[9][29] = {
+    "SR: Greatly down",
+    "SR: Fairly down",
+    "SR: Somewhat down",
+    "SR: Slightly down",
+    "SR: No change",
+    "SR: Slightly up",
+    "SR: Somewhat up",
+    "SR: Fairly up",
+    "SR: Greatly up",
+};
+
+char const gText_FatigueRecoveryStatus[18][29] = {
+    "FR: Also greatly down",
+    "FR: Greatly down",
+    "FR: Also fairly down",
+    "FR: Fairly down",
+    "FR: Also somewhat down",
+    "FR: Somewhat down",
+    "FR: Also slightly down",
+    "FR: Slightly down",
+    "FR: Also no change",
+    "FR: No change",
+    "FR: Also slightly up",
+    "FR: Slightly up",
+    "FR: Also somewhat up",
+    "FR: Somewhat up",
+    "FR: Also fairly up",
+    "FR: Fairly up",
+    "FR: Also greatly up",
+    "FR: Greatly up",
+};
+
 char const gText_Cooking_SeasoningSet[] =
     "Seasoning Set";
 
@@ -10,7 +43,7 @@ char const gText_Cooking_CompleteUtensilSelection[] =
 char const gText_Cooking_WrappedGiftDescription[] =
     "A wrapped";
 
-extern char const gText_Cooking_WrappedGiftDescription_2[] =
+char const gText_Cooking_WrappedGiftDescription_2[] =
     "\r\n"
     "wrapped for a gift.r\n";
 
@@ -65,7 +98,8 @@ char const gText_Cooking_Recipe_IngredientsRequired[] =
     "Select ingredients to\r\n"
     "start cooking.{Press}";
 
-extern char const gText_Cooking_Recipe_ListTitle[23] = "Recipe List";
+char const gText_Cooking_Recipe_ListTitle[23] =
+    "Recipe List";
 
 char const gText_Cooking_Recipe_Utensils[] =
     "Tools";
@@ -76,10 +110,10 @@ char const gText_Cooking_Recipe_Ingredients[] =
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
-extern char const gText_Cooking_Recipe_StorageFridge[13] =
+char const gText_Cooking_Recipe_StorageFridge[13] =
     "Fridge";
 
-extern char const gText_Cooking_Recipe_SelectionNames[13][12] __attribute__((aligned(1))) = {
+char const gText_Cooking_Recipe_SelectionNames[13][12] = {
     "　　　　　",
     "Knife     ",
     "Frying Pan",

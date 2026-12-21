@@ -117,20 +117,3 @@ char const gText_LivestockShop_AnimalDelivery[] =
     "牧場さん\r\n"
     "の動物小屋から連れて行くから\r\n"
     "の。{Press}";
-
-extern char const gText_SceneYodelRanchShop2_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_refrigerator.cc"
-
-#include "scene_rucksack.cc"
-
-#include "scene_shelf.cc"
-
-#include "scene_tool_chest.cc"
-
-#include "scene_blacksmith_upgrade.cc"
-
-#include "scene_gift_wrapping.cc"
-
-#include "scene_gamecube_link.cc"

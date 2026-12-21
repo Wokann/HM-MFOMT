@@ -19,6 +19,3 @@ char const gText_Shelf_Items[] =
 
 char const gText_Shelf_Title[] =
     "整理棚";
-
-extern char const gText_SceneShelf_BadAlloc[] =
-    "bad_alloc";

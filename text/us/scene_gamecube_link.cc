@@ -15,7 +15,7 @@ char const gText_LinkCommunication_CannotResendPreviousData[] =
     "You won't be able to send\r\n"
     "previous game data.{Press}";
 
-extern char const gText_SceneGamecubeLink_Confirm[] =
+char const gText_LinkCommunication_ProceedQuestion[] =
     "Okay?";
 
 char const gText_LinkCommunication_Yes[] =
@@ -29,7 +29,7 @@ char const gText_LinkCommunication_WaitingForOtherPlayer[] =
     "to respond.\r\n"
     "Press B Button to cancel.{Press}";
 
-extern char const gText_SceneGamecubeLink_SendingData[] =
+char const gText_LinkCommunication_NowSendingData[] =
     "Now sending data.";
 
 char const gText_LinkCommunication_DataExchangeFailed[] =
@@ -51,14 +51,14 @@ char const gText_LinkCommunication_IncompatibleGameData[] =
     "Life's data didn't{Press}\r\n"
     "go well together.{Press}";
 
-extern char const gText_SceneGamecubeLink_ExchangeLimit[] =
+char const gText_LinkCommunication_ExchangeRestriction[] =
     "You can only exchange data\r\n"
     "with Harvest Moon: Another\r\n"
     "Wonderful Life, and only if{Press}\r\n"
     "you haven't shared data\r\n"
     "with other games. {Press}";
 
-extern char const gText_SceneGamecubeLink_StartCommunication[] =
+char const gText_LinkCommunication_ActionQuestion[] =
     "Shall I start communication?";
 
 char const gText_LinkCommunication_Declined[] =

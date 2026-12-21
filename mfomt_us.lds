@@ -121,9 +121,15 @@ SECTIONS
         src/scene_blacksmith_shop.o(.rodata);
         src/scene_carpenter_shop.o(.rodata);
         src/scene_yodel_ranch_shop.o(.rodata);
-        asm/after_scene_yodel_ranch_shop_2.o(.rodata);
-        text/cooking_recovery.o(.rodata);
-        text/scene_cooking_2.o(.rodata);
+        src/scene_refrigerator.o(.rodata);
+        src/scene_rucksack.o(.rodata);
+        src/scene_shelf.o(.rodata);
+        src/scene_tool_chest.o(.rodata);
+        src/scene_blacksmith_upgrade.o(.rodata);
+        src/scene_gift_wrapping.o(.rodata);
+        src/scene_gamecube_link.o(.rodata);
+        src/gamecube_link_save.o(.rodata);
+        src/scene_cooking.o(.rodata);
         asm/after_scene_cooking_2.o(.rodata);
         text/animal.o(.rodata);
         asm/after_animal.o(.rodata);
