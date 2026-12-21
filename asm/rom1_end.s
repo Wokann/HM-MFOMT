@@ -12,7 +12,23 @@ __3CowRC3Cow:
     .global __9LivestockRC9Livestock
     .thumb_func
 __9LivestockRC9Livestock:
-    .incbin "baserom_jp.gba", 0xDFB8C, 0xE0DC4 - 0xDFB8C
+    .incbin "baserom_jp.gba", 0xDFB8C, 0xDFC48 - 0xDFB8C
+    .global push_back__Q28Rucksackt5Slots1Z12RucksackItemG12RucksackItem
+    .thumb_func
+push_back__Q28Rucksackt5Slots1Z12RucksackItemG12RucksackItem:
+    .incbin "baserom_jp.gba", 0xDFC48, 0xDFC8C - 0xDFC48
+    .global push_front__Q28Rucksackt5Slots1Z12RucksackItemG12RucksackItem
+    .thumb_func
+push_front__Q28Rucksackt5Slots1Z12RucksackItemG12RucksackItem:
+    .incbin "baserom_jp.gba", 0xDFC8C, 0xDFCD4 - 0xDFC8C
+    .global push_back__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack
+    .thumb_func
+push_back__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
+    .incbin "baserom_jp.gba", 0xDFCD4, 0xDFD40 - 0xDFCD4
+    .global push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack
+    .thumb_func
+push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
+    .incbin "baserom_jp.gba", 0xDFD40, 0xE0DC4 - 0xDFD40
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -161,7 +177,23 @@ __3CowRC3Cow:
     .global __9LivestockRC9Livestock
     .thumb_func
 __9LivestockRC9Livestock:
-    .incbin "baserom_us.gba", 0xE0078, 0xE12B4 - 0xE0078
+    .incbin "baserom_us.gba", 0xE0078, 0xE0134 - 0xE0078
+    .global push_back__Q28Rucksackt5Slots1Z12RucksackItemG12RucksackItem
+    .thumb_func
+push_back__Q28Rucksackt5Slots1Z12RucksackItemG12RucksackItem:
+    .incbin "baserom_us.gba", 0xE0134, 0xE0178 - 0xE0134
+    .global push_front__Q28Rucksackt5Slots1Z12RucksackItemG12RucksackItem
+    .thumb_func
+push_front__Q28Rucksackt5Slots1Z12RucksackItemG12RucksackItem:
+    .incbin "baserom_us.gba", 0xE0178, 0xE01C0 - 0xE0178
+    .global push_back__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack
+    .thumb_func
+push_back__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
+    .incbin "baserom_us.gba", 0xE01C0, 0xE022C - 0xE01C0
+    .global push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack
+    .thumb_func
+push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
+    .incbin "baserom_us.gba", 0xE022C, 0xE12B4 - 0xE022C
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips

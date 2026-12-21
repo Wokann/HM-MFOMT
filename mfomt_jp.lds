@@ -74,6 +74,10 @@ SECTIONS
         src/item.o(.text);
         src/calendar.o(.text);
         src/farmer.o(.text);
+        src/rucksack_item.o(.text);
+        src/held_item.o(.text);
+        src/rucksack.o(.text);
+        src/shipping_basket_contents.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
