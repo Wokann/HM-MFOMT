@@ -163,7 +163,56 @@ _start:
     .word gText_AnimalMemorial_NamesIntro
     .word gText_AnimalMemorial_PrayerIntro
     .word gText_AnimalMemorial_PrayerEnding
-    .incbin "baserom_jp.gba", 0x15650, 0x3B6CC - 0x15650
+    .incbin "baserom_jp.gba", 0x15650, 0x18F68 - 0x15650
+    .word gFarmHouseUpgradeDrawPositions
+    .incbin "baserom_jp.gba", 0x18F6C, 0x19054 - 0x18F6C
+    .word gFarmHouseUpgradeDrawPositions
+    .incbin "baserom_jp.gba", 0x19058, 0x1CA54 - 0x19058
+    .word gHammerPowerByChargeLevel
+    .incbin "baserom_jp.gba", 0x1CA58, 0x1CA88 - 0x1CA58
+    .word gHammerPowerByChargeLevel
+    .incbin "baserom_jp.gba", 0x1CA8C, 0x1CC0C - 0x1CA8C
+    .word gHammerPowerByChargeLevel
+    .incbin "baserom_jp.gba", 0x1CC10, 0x1CCD4 - 0x1CC10
+    .word gHammerPowerByChargeLevel
+    .incbin "baserom_jp.gba", 0x1CCD8, 0x1CF34 - 0x1CCD8
+    .word gAxePowerByChargeLevel
+    .incbin "baserom_jp.gba", 0x1CF38, 0x1CF68 - 0x1CF38
+    .word gAxePowerByChargeLevel
+    .incbin "baserom_jp.gba", 0x1CF6C, 0x1D030 - 0x1CF6C
+    .word gAxePowerByChargeLevel
+    .incbin "baserom_jp.gba", 0x1D034, 0x1D0F4 - 0x1D034
+    .word gAxePowerByChargeLevel
+    .incbin "baserom_jp.gba", 0x1D0F8, 0x1E6A8 - 0x1D0F8
+    .word gFarmHouseOriginalRelocationPositions
+    .incbin "baserom_jp.gba", 0x1E6AC, 0x1E6B0 - 0x1E6AC
+    .word gFarmHouseFirstExtensionRelocationPositions
+    .incbin "baserom_jp.gba", 0x1E6B4, 0x1E708 - 0x1E6B4
+    .word gFarmHouseSecondExtensionRelocationPositions
+    .incbin "baserom_jp.gba", 0x1E70C, 0x1EBB8 - 0x1E70C
+    .word gWorldSubminuteTickEntitySlots
+    .word gWorldMinuteTickEntitySlots
+    .incbin "baserom_jp.gba", 0x1EBC0, 0x20A4C - 0x1EBC0
+    .word gDogBehaviorTimings
+    .incbin "baserom_jp.gba", 0x20A50, 0x21128 - 0x20A50
+    .word gDogBehaviorAnimations
+    .incbin "baserom_jp.gba", 0x2112C, 0x21C80 - 0x2112C
+    .word gHorseBehaviorTimings
+    .incbin "baserom_jp.gba", 0x21C84, 0x21FA4 - 0x21C84
+    .word gHorseBehaviorAnimations
+    .incbin "baserom_jp.gba", 0x21FA8, 0x227AC - 0x21FA8
+    .word gChickenBehaviorTimings
+    .incbin "baserom_jp.gba", 0x227B0, 0x2299C - 0x227B0
+    .word gChickenBehaviorAnimations
+    .incbin "baserom_jp.gba", 0x229A0, 0x22FA4 - 0x229A0
+    .word gCowBehaviorTimings
+    .incbin "baserom_jp.gba", 0x22FA8, 0x233E0 - 0x22FA8
+    .word gCowBehaviorAnimations
+    .incbin "baserom_jp.gba", 0x233E4, 0x23C38 - 0x233E4
+    .word gSheepBehaviorTimings
+    .incbin "baserom_jp.gba", 0x23C3C, 0x24088 - 0x23C3C
+    .word gSheepBehaviorAnimations
+    .incbin "baserom_jp.gba", 0x2408C, 0x3B6CC - 0x2408C
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_jp.gba", 0x3B6D0, 0x3B718 - 0x3B6D0
     .word gText_EmptyUiLabel
@@ -1881,7 +1930,56 @@ _start:
     .word gText_AnimalMemorial_NaturalDeathPrayer
     .word gText_AnimalMemorial_HappyLife
     .word gText_AnimalMemorial_NaturalDeathBlessing
-    .incbin "baserom_us.gba", 0x157DC, 0x3B858 - 0x157DC
+    .incbin "baserom_us.gba", 0x157DC, 0x190F4 - 0x157DC
+    .word gFarmHouseUpgradeDrawPositions
+    .incbin "baserom_us.gba", 0x190F8, 0x191E0 - 0x190F8
+    .word gFarmHouseUpgradeDrawPositions
+    .incbin "baserom_us.gba", 0x191E4, 0x1CBE0 - 0x191E4
+    .word gHammerPowerByChargeLevel
+    .incbin "baserom_us.gba", 0x1CBE4, 0x1CC14 - 0x1CBE4
+    .word gHammerPowerByChargeLevel
+    .incbin "baserom_us.gba", 0x1CC18, 0x1CD98 - 0x1CC18
+    .word gHammerPowerByChargeLevel
+    .incbin "baserom_us.gba", 0x1CD9C, 0x1CE60 - 0x1CD9C
+    .word gHammerPowerByChargeLevel
+    .incbin "baserom_us.gba", 0x1CE64, 0x1D0C0 - 0x1CE64
+    .word gAxePowerByChargeLevel
+    .incbin "baserom_us.gba", 0x1D0C4, 0x1D0F4 - 0x1D0C4
+    .word gAxePowerByChargeLevel
+    .incbin "baserom_us.gba", 0x1D0F8, 0x1D1BC - 0x1D0F8
+    .word gAxePowerByChargeLevel
+    .incbin "baserom_us.gba", 0x1D1C0, 0x1D280 - 0x1D1C0
+    .word gAxePowerByChargeLevel
+    .incbin "baserom_us.gba", 0x1D284, 0x1E834 - 0x1D284
+    .word gFarmHouseOriginalRelocationPositions
+    .incbin "baserom_us.gba", 0x1E838, 0x1E83C - 0x1E838
+    .word gFarmHouseFirstExtensionRelocationPositions
+    .incbin "baserom_us.gba", 0x1E840, 0x1E894 - 0x1E840
+    .word gFarmHouseSecondExtensionRelocationPositions
+    .incbin "baserom_us.gba", 0x1E898, 0x1ED44 - 0x1E898
+    .word gWorldSubminuteTickEntitySlots
+    .word gWorldMinuteTickEntitySlots
+    .incbin "baserom_us.gba", 0x1ED4C, 0x20BD8 - 0x1ED4C
+    .word gDogBehaviorTimings
+    .incbin "baserom_us.gba", 0x20BDC, 0x212B4 - 0x20BDC
+    .word gDogBehaviorAnimations
+    .incbin "baserom_us.gba", 0x212B8, 0x21E0C - 0x212B8
+    .word gHorseBehaviorTimings
+    .incbin "baserom_us.gba", 0x21E10, 0x22130 - 0x21E10
+    .word gHorseBehaviorAnimations
+    .incbin "baserom_us.gba", 0x22134, 0x22938 - 0x22134
+    .word gChickenBehaviorTimings
+    .incbin "baserom_us.gba", 0x2293C, 0x22B28 - 0x2293C
+    .word gChickenBehaviorAnimations
+    .incbin "baserom_us.gba", 0x22B2C, 0x23130 - 0x22B2C
+    .word gCowBehaviorTimings
+    .incbin "baserom_us.gba", 0x23134, 0x2356C - 0x23134
+    .word gCowBehaviorAnimations
+    .incbin "baserom_us.gba", 0x23570, 0x23DC4 - 0x23570
+    .word gSheepBehaviorTimings
+    .incbin "baserom_us.gba", 0x23DC8, 0x24214 - 0x23DC8
+    .word gSheepBehaviorAnimations
+    .incbin "baserom_us.gba", 0x24218, 0x3B858 - 0x24218
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_us.gba", 0x3B85C, 0x3B8A4 - 0x3B85C
     .word gText_EmptyUiLabel

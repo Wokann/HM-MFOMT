@@ -62,8 +62,9 @@ SHOP_TEXT_FRAGMENTS := scene_beach_cafe_shop_1.cc scene_blacksmith_shop_1.cc sce
     scene_inn_shop_1.cc scene_refrigerator.cc scene_rucksack.cc \
     scene_shelf.cc scene_tool_chest.cc scene_yodel_ranch_shop_1.cc
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
+INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc item_%.cc scene_%_minigame_2.cc
 TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(SHOP_TEXT_FRAGMENTS)) \
-    text/$(REGION)/game_state.cc text/$(REGION)/item_%.cc text/$(REGION)/scene_%_minigame_2.cc,$(TEXT_SOURCES))
+    $(addprefix text/$(REGION)/,$(INCLUDED_TEXT)),$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
 SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
 GRAPHICS_OBJECTS := src/intro_graphics.o src/graphics.o $(patsubst %.c,%.o,$(wildcard graphics/others/font/*.c) $(ARCHIVE_SOURCES))
