@@ -1,9 +1,11 @@
+#include "decimal_text.hh"
 #include "obj_tile_collection.hh"
 #include "game_scene.hh"
 #include FOMT_TEXT_INCLUDE(game_scene.cc)
 #include "obj_palette_collection.hh"
 #include "game_state.hh"
 #include "constants/characters.h"
+#include "constants/display.h"
 #include "constants/entities.h"
 #include "hardware_manager.hh"
 #include "hardware_context.hh"
@@ -13,6 +15,15 @@
 
 #include "game_scene_state.hh"
 #include "game_scene_controller.hh"
+
+template <u32 Capacity>
+inline void GameSceneScriptQueue<Capacity>::Push(GameSceneScriptRequest const & request)
+{
+    if (count < Capacity) {
+        new (End()) GameSceneScriptRequest(request);
+        ++count;
+    }
+}
 
 static inline void ApplySceneBgmSettings(GameSceneBgmSettings const & settings, HardwareMusicPlayerSlot * player)
 {
@@ -472,4 +483,103 @@ void GameScene::ShowTalkChoices(char const * first, char const * second, char co
         }
         current->script_state = 0x14;
     }
+}
+
+void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_hook)
+{
+    GameSceneState * current = state;
+    u32 mode, mosaic;
+    switch (style) {
+    case SCREEN_FADE_STYLE_BLACK: mode = 2; mosaic = 0; break;
+    case SCREEN_FADE_STYLE_WHITE: mode = 1; mosaic = 0; break;
+    case SCREEN_FADE_STYLE_BLACK_MOSAIC: mode = 2; mosaic = 1; break;
+    case SCREEN_FADE_STYLE_WHITE_MOSAIC: mode = 1; mosaic = 1; break;
+    case SCREEN_FADE_STYLE_MOSAIC: mode = 0; mosaic = 1; break;
+    default: return;
+    }
+    i16 step;
+    switch (speed) {
+    case SCREEN_FADE_SPEED_FAST: step = 0x1112; break;
+    case SCREEN_FADE_SPEED_NORMAL: step = 0x0889; break;
+    case SCREEN_FADE_SPEED_SLOW: step = 0x0444; break;
+    default: return;
+    }
+    // Start the original direction-specific controller and wait state.
+    if (fade_out != 0) {
+        EndHardwareBlend(current->screen_blend.Get(), step, mode, mosaic);
+        current->script_state = 0x12;
+        current->world_display_hidden = 0;
+        current->fade_uses_black = mode == 2;
+    } else {
+        // The third callable uses this same path but suppresses the hook.
+        if (call_scene_hook != 0)
+            current->game_object->RefreshMapTimeOfDayPalette();
+        BeginHardwareBlend(current->screen_blend.Get(), step, mode, mosaic);
+        current->script_state = 0x13;
+        current->world_display_hidden = fade_out;
+        current->fade_uses_black = mode == 2;
+        // Keep native halfword writes: these are the DISPCNT and BLDCNT
+        // shadows, not an unrelated scene flag word or a 32-bit update.
+        WriteHardwareDisplayHalfword(current->display.registers.control.dispcnt,
+            ReadHardwareDisplayHalfword(current->display.registers.control.dispcnt)
+                | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
+        if (mode == 1)
+            WriteHardwareDisplayHalfword(current->display.registers.blend.control,
+                ReadHardwareDisplayHalfword(current->display.registers.blend.control) | BLDCNT_EFFECT_LIGHTEN);
+        else
+            WriteHardwareDisplayHalfword(current->display.registers.blend.control,
+                ReadHardwareDisplayHalfword(current->display.registers.blend.control) | BLDCNT_EFFECT_DARKEN);
+    }
+}
+
+void GameScene::TextVariableSetNumber(u32 slot, i32 value)
+{
+    GameSceneState * current = state;
+    // Preserve the native temporary and regional formatter, without a new clamp.
+    char text[52];
+    FormatMenuDecimal(value, text, 0);
+    current->text_variables->Set(slot, text);
+}
+
+void GameScene::TextVariableSetString(u32 slot, char const * text)
+{
+    state->text_variables->Set(slot, text);
+}
+
+void GameScene::TextVariableSetNumberFieldWidth(u32 slot, i32 value, u32 width)
+{
+    GameSceneState * current = state;
+    // Preserve the native temporary and regional formatter, without a new clamp.
+    char text[52];
+    FormatMenuDecimal(value, text, width);
+    current->text_variables->Set(slot, text);
+}
+
+void GameScene::JumpToScript(i32 script_id, i32 context_value)
+{
+    GameSceneState * current = state;
+    GameSceneScriptController * controller =
+        gCurrentGameSceneScriptController;
+    controller->script_engine.LoadById(script_id, context_value);
+    SuspendSceneWorldForScript(current);
+}
+
+void GameScene::QueueScript(GameSceneScriptRequest const & request, i32 queue_kind)
+{
+    GameSceneScriptController * controller =
+        gCurrentGameSceneScriptController;
+    GameSceneScriptQueue<2> & first = controller->queues.queue_0;
+    switch (queue_kind) {
+    case 0: first.Push(request); break;
+    case 1: controller->queues.queue_1.Push(request); break;
+    case 2: controller->queues.queue_2.Push(request); break;
+    }
+}
+
+void GameScene::WaitFrames(i32 frames)
+{
+    GameSceneState * current = state;
+    // Retain only the low halfword. Zero is not an immediate completion.
+    current->wait_frames = frames;
+    current->script_state = 0x15;
 }

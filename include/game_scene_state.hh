@@ -164,6 +164,8 @@ inline GameSceneState::GameSceneState(GameScene * owner, GameStateSaveImage * im
 EXTERN_C
 
 void RefreshSceneNpcSchedules(GameSceneState * state);
+// Pause the world while the controller runs its active event script.
+void SuspendSceneWorldForScript(GameSceneState * state);
 
 void HideSceneDialogueHeartIndicator(GameSceneState * state);
 void ClearSceneDialoguePortrait(GameSceneState * state);

@@ -36,7 +36,11 @@ _._21GameSceneScriptQueues:
     .global RefreshSceneNpcSchedules
     .thumb_func
 RefreshSceneNpcSchedules:
-    .incbin "baserom_jp.gba", 0xDFE54, 0xDFEAC - 0xDFE54
+    .incbin "baserom_jp.gba", 0xDFE54, 0xDFE88 - 0xDFE54
+    .global SuspendSceneWorldForScript
+    .thumb_func
+SuspendSceneWorldForScript:
+    .incbin "baserom_jp.gba", 0xDFE88, 0xDFEAC - 0xDFE88
     .global HideSceneDialogueHeartIndicator
     .thumb_func
 HideSceneDialogueHeartIndicator:
@@ -233,7 +237,11 @@ _._21GameSceneScriptQueues:
     .global RefreshSceneNpcSchedules
     .thumb_func
 RefreshSceneNpcSchedules:
-    .incbin "baserom_us.gba", 0xE0340, 0xE0398 - 0xE0340
+    .incbin "baserom_us.gba", 0xE0340, 0xE0374 - 0xE0340
+    .global SuspendSceneWorldForScript
+    .thumb_func
+SuspendSceneWorldForScript:
+    .incbin "baserom_us.gba", 0xE0374, 0xE0398 - 0xE0374
     .global HideSceneDialogueHeartIndicator
     .thumb_func
 HideSceneDialogueHeartIndicator:

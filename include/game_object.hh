@@ -91,6 +91,7 @@ struct GameObject : GameObjectBase
     virtual ~GameObject() {}
     virtual bool IsTimePaused() const = 0;
     virtual void ChangeMap(Location const & location, bool unk) = 0;
+    virtual void RefreshMapTimeOfDayPalette() = 0;
 };
 
 #endif // GAME_OBJECT_HH

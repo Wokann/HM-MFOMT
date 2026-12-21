@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x129AC, 0x15148 - 0x129AC
+    .incbin "baserom_jp.gba", 0x12BEC, 0x15148 - 0x12BEC
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -345,7 +345,11 @@ SetEntityUiResource:
     .word gText_EmptyUiLabel
     .incbin "baserom_jp.gba", 0x3B71C, 0x3B794 - 0x3B71C
     .word gText_UnnamedSetting
-    .incbin "baserom_jp.gba", 0x3B798, 0x3B998 - 0x3B798
+    .incbin "baserom_jp.gba", 0x3B798, 0x3B828 - 0x3B798
+    .global Set__22GameSceneTextVariablesUiPCc
+    .thumb_func
+Set__22GameSceneTextVariablesUiPCc:
+    .incbin "baserom_jp.gba", 0x3B828, 0x3B998 - 0x3B828
     .word __vt_6AScene
     .incbin "baserom_jp.gba", 0x3B99C, 0x3BA38 - 0x3B99C
     .word gUiSharedPalette
@@ -562,7 +566,11 @@ _._13AScriptEngine:
     .global __12ScriptEngineP18GameStateSaveImage
     .thumb_func
 __12ScriptEngineP18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0x3F74C, 0x3F7E8 - 0x3F74C
+    .incbin "baserom_jp.gba", 0x3F74C, 0x3F7C0 - 0x3F74C
+    .global LoadById__12ScriptEngineii
+    .thumb_func
+LoadById__12ScriptEngineii:
+    .incbin "baserom_jp.gba", 0x3F7C0, 0x3F7E8 - 0x3F7C0
     .global SetScene__12ScriptEngineP9GameScene
     .thumb_func
 SetScene__12ScriptEngineP9GameScene:
@@ -4762,7 +4770,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x12B08, 0x1529C - 0x12B08
+    .incbin "baserom_us.gba", 0x12D48, 0x1529C - 0x12D48
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -5106,7 +5114,11 @@ SetEntityUiResource:
     .word gText_EmptyUiLabel
     .incbin "baserom_us.gba", 0x3B8A8, 0x3B920 - 0x3B8A8
     .word gText_UnnamedSetting
-    .incbin "baserom_us.gba", 0x3B924, 0x3BB1C - 0x3B924
+    .incbin "baserom_us.gba", 0x3B924, 0x3B9B0 - 0x3B924
+    .global Set__22GameSceneTextVariablesUiPCc
+    .thumb_func
+Set__22GameSceneTextVariablesUiPCc:
+    .incbin "baserom_us.gba", 0x3B9B0, 0x3BB1C - 0x3B9B0
     .word __vt_6AScene
     .incbin "baserom_us.gba", 0x3BB20, 0x3BBBC - 0x3BB20
     .word gUiSharedPalette
@@ -5327,7 +5339,11 @@ _._13AScriptEngine:
     .global __12ScriptEngineP18GameStateSaveImage
     .thumb_func
 __12ScriptEngineP18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0x3F9F0, 0x3FA8C - 0x3F9F0
+    .incbin "baserom_us.gba", 0x3F9F0, 0x3FA64 - 0x3F9F0
+    .global LoadById__12ScriptEngineii
+    .thumb_func
+LoadById__12ScriptEngineii:
+    .incbin "baserom_us.gba", 0x3FA64, 0x3FA8C - 0x3FA64
     .global SetScene__12ScriptEngineP9GameScene
     .thumb_func
 SetScene__12ScriptEngineP9GameScene:

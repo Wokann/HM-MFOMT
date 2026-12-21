@@ -124,6 +124,13 @@ struct GameScene : AScene {
         char const * third, char const * fourth);
     void ShowTalkChoices(char const * first, char const * second, char const * third,
         char const * fourth, char const * fifth, char const * sixth);
+    void FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_hook);
+    void TextVariableSetNumber(u32 slot, i32 value);
+    void TextVariableSetString(u32 slot, char const * text);
+    void TextVariableSetNumberFieldWidth(u32 slot, i32 value, u32 width);
+    void JumpToScript(i32 script_id, i32 context_value);
+    void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind);
+    void WaitFrames(i32 frames);
 };
 
 EXTERN_C
