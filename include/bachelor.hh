@@ -3,11 +3,30 @@
 
 #include "prelude.h"
 
+#include "npc.hh"
+
 extern u8 const gRickLoveThresholds[];
 extern u8 const gCliffLoveThresholds[];
 extern u8 const gKaiLoveThresholds[];
 extern u8 const gDoctorLoveThresholds[];
 extern u8 const gGrayLoveThresholds[];
 extern u8 const gUnk_BachelorLoveThresholds05[];
+
+struct Bachelor : public Npc
+{
+    Bachelor(ActorLocation const & location);
+
+    u32 GetLove() const;
+    u32 GetPlayerEventCount() const;
+    u32 GetDaysSincePlayerEvent_bugged() const;
+    u32 GetRivalEventCount() const;
+    u32 GetDaysSinceRivalEvent() const;
+    /* +14 */ u32 love : 16;
+    /* +16 */ u32 player_events : 3;
+    /* +16 */ u32 days_since_player_event : 3;
+    /* +16 */ u32 rival_events : 3;
+    /* +17 */ u32 days_since_rival_event : 3;
+    /* +17 */ u32 unk_17_4 : 3;
+};
 
 #endif // BACHELOR_HH

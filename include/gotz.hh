@@ -1,7 +1,10 @@
 #ifndef GOTZ_HH
 #define GOTZ_HH
 
-struct Gotz
+#include "npc.hh"
+
+// Character 27 resolves to NPC-group +0x290, save-image +0x1F74.
+struct Gotz : public Npc
 {
     enum Construction
     {
@@ -20,6 +23,21 @@ struct Gotz
         CONSTRUCTION_BLUE_DOGHOUSE              = 12,
         CONSTRUCTION_STRANGE_DOGHOUSE           = 13,
     };
+
+    Gotz(ActorLocation const & location);
+    u32 GetConstruction() const;
+    bool IsConstructionComplete() const;
+    bool IsConstructionOrderedToday() const;
+    void OrderConstruction(u32 type);
+    void FinishConstruction();
+    void DayUpdate();
+    void UpdateConstructionWorksite();
+
+    /* +14 */ u32 construction : 4;
+    /* +14 */ u8 days_remaining : 3;
+    /* +14 */ bool ordered_today : 1;
+    /* +15 */ bool at_construction_worksite : 1;
 };
+
 
 #endif // GOTZ_HH

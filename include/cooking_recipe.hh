@@ -3,6 +3,9 @@
 
 #include "constants/food.h"
 #include "prelude.h"
+#ifdef __cplusplus
+#include "item.hh"
+#endif
 
 enum CookingUtensilMask
 {
@@ -28,6 +31,45 @@ enum CookingUtensilMask
 #define COOKING_INGREDIENT_ANY_MAYONNAISE 0x0203
 #define COOKING_INGREDIENT_ITEM_MASK      0x0FFF
 #define COOKING_INGREDIENT_OR_NEXT        0x8000
+
+// Saved at GameStateSaveImage +0x2250. The low twelve bits select utensils;
+// bit twelve records that this recipe has been learned. The remaining three
+// bits are unknown and must survive construction, copying and updates.
+typedef struct CookingRecipeRecord
+{
+#ifdef __cplusplus
+    CookingRecipeRecord();
+#endif
+
+    u16 recipe_id; // One-based food/article result ID, not an ItemFoodId.
+    u16 ingredients[8];
+    u32 utensil_mask : 12;
+    u32 learned : 1;
+    u32 unk_13_5 : 3;
+} CookingRecipeRecord;
+
+// The native evaluation result is copied as twenty bytes. It is not a saved
+// CookingRecipeRecord: only its first eight bytes have identified fields.
+typedef struct CookingRecipeEvaluation
+{
+    u16 recipe_id; // One-based food result; zero means no matching recipe.
+    i16 stamina_bonus;
+    i16 fatigue_bonus;
+    u16 utensil_mask;
+    u8 unk_08[12];
+
+#ifdef __cplusplus
+    Food ToFood() const
+    {
+        if (recipe_id != 0) {
+            Food food(recipe_id - 1);
+            food.AddBonuses(stamina_bonus, fatigue_bonus);
+            return food;
+        }
+        return Food(ITEM_FOOD_BREAD);
+    }
+#endif
+} CookingRecipeEvaluation;
 
 // Optional ingredients compare the key directly with the selected item code.
 // Optional utensils use a bit mask. Both lists end with a zero key.

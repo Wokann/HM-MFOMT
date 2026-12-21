@@ -1,41 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x103D8, 0x103E8 - 0x103D8
-    .global __18GameStateSaveImagePCcT1G8GameDateT1
-    .thumb_func
-__18GameStateSaveImagePCcT1G8GameDateT1:
-    .incbin "baserom_jp.gba", 0x103E8, 0x11180 - 0x103E8
-    .word gMandatorySunnyCalendarDates
-    .incbin "baserom_jp.gba", 0x11184, 0x1158C - 0x11184
-    .global InitializeGameDisplayOptions
-    .thumb_func
-InitializeGameDisplayOptions:
-    .incbin "baserom_jp.gba", 0x1158C, 0x11644 - 0x1158C
-    .global WriteGameStateSaveImage
-    .thumb_func
-WriteGameStateSaveImage:
-    .incbin "baserom_jp.gba", 0x11644, 0x116E4 - 0x11644
-    .global __18GameStateSaveImageR10SramAccessUiRUi
-    .thumb_func
-__18GameStateSaveImageR10SramAccessUiRUi:
-    .incbin "baserom_jp.gba", 0x116E4, 0x11904 - 0x116E4
-    .word gText_LoadError
-    .incbin "baserom_jp.gba", 0x11908, 0x11A48 - 0x11908
-    .word gText_AnimalMemorial_LineBreak
-    .word gText_AnimalMemorial_Continue
-    .incbin "baserom_jp.gba", 0x11A50, 0x11B58 - 0x11A50
-    .word gText_AnimalMemorial_LineBreak
-    .incbin "baserom_jp.gba", 0x11B5C, 0x11B60 - 0x11B5C
-    .word gText_AnimalMemorial_Continue
-    .incbin "baserom_jp.gba", 0x11B64, 0x11C58 - 0x11B64
-    .word gText_AnimalMemorial_LineBreak
-    .incbin "baserom_jp.gba", 0x11C5C, 0x11C60 - 0x11C5C
-    .word gText_AnimalMemorial_Continue
-    .incbin "baserom_jp.gba", 0x11C64, 0x11D68 - 0x11C64
-    .word gText_AnimalMemorial_LineBreak
-    .incbin "baserom_jp.gba", 0x11D6C, 0x11D70 - 0x11D6C
-    .word gText_AnimalMemorial_Continue
     .incbin "baserom_jp.gba", 0x11D74, 0x11E60 - 0x11D74
     .global __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest
     .thumb_func
@@ -386,7 +351,11 @@ __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest:
     .word gMapClockStatusGlyphTiles
     .incbin "baserom_jp.gba", 0x3D3F0, 0x3D6D4 - 0x3D3F0
     .word gNpcFestivalScheduleDates
-    .incbin "baserom_jp.gba", 0x3D6D8, 0x3DA04 - 0x3D6D8
+    .incbin "baserom_jp.gba", 0x3D6D8, 0x3D834 - 0x3D6D8
+    .global InitializeSchedules__13NpcCollectionRC18GameStateSaveImage
+    .thumb_func
+InitializeSchedules__13NpcCollectionRC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x3D834, 0x3DA04 - 0x3D834
     .word gLilliaScheduleData
     .word gRickScheduleData
     .word gPopuriScheduleData
@@ -3036,9 +3005,29 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gMenuGridPositions
     .incbin "baserom_jp.gba", 0x9EA40, 0x9EF70 - 0x9EA40
     .word gCookingRecipeDefinitions
-    .incbin "baserom_jp.gba", 0x9EF74, 0x9F28C - 0x9EF74
+    .incbin "baserom_jp.gba", 0x9EF74, 0x9F204 - 0x9EF74
+    .global __22CookingRecipeInventory
+    .thumb_func
+__22CookingRecipeInventory:
+    .incbin "baserom_jp.gba", 0x9F204, 0x9F28C - 0x9F204
     .word gCookingRecipeDefinitions
-    .incbin "baserom_jp.gba", 0x9F290, 0x9FAC0 - 0x9F290
+    .incbin "baserom_jp.gba", 0x9F290, 0x9F524 - 0x9F290
+    .global InitializeMoneyAccount
+    .thumb_func
+InitializeMoneyAccount:
+    .incbin "baserom_jp.gba", 0x9F524, 0x9F574 - 0x9F524
+    .global AddMoneyToAccount
+    .thumb_func
+AddMoneyToAccount:
+    .incbin "baserom_jp.gba", 0x9F574, 0x9F754 - 0x9F574
+    .global StartMoneyAccountDay
+    .thumb_func
+StartMoneyAccountDay:
+    .incbin "baserom_jp.gba", 0x9F754, 0x9F818 - 0x9F754
+    .global StartMoneyAccountSeason
+    .thumb_func
+StartMoneyAccountSeason:
+    .incbin "baserom_jp.gba", 0x9F818, 0x9FAC0 - 0x9F818
     .global GetLocation__C5Actor
     .thumb_func
 GetLocation__C5Actor:
@@ -3068,7 +3057,11 @@ AddAffection__6Animali:
     .global HasBeenFed__C9Livestock
     .thumb_func
 HasBeenFed__C9Livestock:
-    .incbin "baserom_jp.gba", 0x9FEA8, 0xA025C - 0x9FEA8
+    .incbin "baserom_jp.gba", 0x9FEA8, 0x9FEC0 - 0x9FEA8
+    .global GetLifeState__C9Livestock
+    .thumb_func
+GetLifeState__C9Livestock:
+    .incbin "baserom_jp.gba", 0x9FEC0, 0xA025C - 0x9FEC0
     .global IsPregnant__C10BarnAnimal
     .thumb_func
 IsPregnant__C10BarnAnimal:
@@ -3088,7 +3081,15 @@ SetFed__10BarnAnimal:
     .global ResetPregnancy__10BarnAnimal
     .thumb_func
 ResetPregnancy__10BarnAnimal:
-    .incbin "baserom_jp.gba", 0xA02C8, 0xA05F4 - 0xA02C8
+    .incbin "baserom_jp.gba", 0xA02C8, 0xA0380 - 0xA02C8
+    .global __3DogPCc
+    .thumb_func
+__3DogPCc:
+    .incbin "baserom_jp.gba", 0xA0380, 0xA0554 - 0xA0380
+    .global DayUpdate__3Dog
+    .thumb_func
+DayUpdate__3Dog:
+    .incbin "baserom_jp.gba", 0xA0554, 0xA05F4 - 0xA0554
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
@@ -3138,9 +3139,24 @@ __5SheepRC13ActorLocationUiUi:
 DayUpdate__5Sheep:
     .incbin "baserom_jp.gba", 0xA0960, 0xA0990 - 0xA0960
     .word gSheepDayUpdateInfo
-    .incbin "baserom_jp.gba", 0xA0994, 0xA0DB8 - 0xA0994
+    .global __18WildDogRuntimeData
+    .thumb_func
+__18WildDogRuntimeData:
+    .incbin "baserom_jp.gba", 0xA0994, 0xA0A84 - 0xA0994
+    .global ResetWildDogRuntimeState
+    .thumb_func
+ResetWildDogRuntimeState:
+    .incbin "baserom_jp.gba", 0xA0A84, 0xA0AF4 - 0xA0A84
+    .global __15CursedToolState
+    .thumb_func
+__15CursedToolState:
+    .incbin "baserom_jp.gba", 0xA0AF4, 0xA0DB8 - 0xA0AF4
     .word gCursedToolProgressLimits
-    .incbin "baserom_jp.gba", 0xA0DBC, 0xA0EFC - 0xA0DBC
+    .incbin "baserom_jp.gba", 0xA0DBC, 0xA0E94 - 0xA0DBC
+    .global __13MapPatchFlags
+    .thumb_func
+__13MapPatchFlags:
+    .incbin "baserom_jp.gba", 0xA0E94, 0xA0EFC - 0xA0E94
     .word gMapDoorPatches
     .word gHotSpringEntranceDoorWinterOpenPatch
     .incbin "baserom_jp.gba", 0xA0F04, 0xA0F20 - 0xA0F04
@@ -3150,8 +3166,19 @@ DayUpdate__5Sheep:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_jp.gba", 0xA0F40, 0xA0F60 - 0xA0F40
     .word gMapDoorPatches
-    .incbin "baserom_jp.gba", 0xA0F64, 0xA1A50 - 0xA0F64
+    .incbin "baserom_jp.gba", 0xA0F64, 0xA106C - 0xA0F64
+    .global __14GameEventState
+    .thumb_func
+__14GameEventState:
+    .incbin "baserom_jp.gba", 0xA106C, 0xA193C - 0xA106C
+    .global __14FishingRecords
+    .thumb_func
+__14FishingRecords:
+    .incbin "baserom_jp.gba", 0xA193C, 0xA1A50 - 0xA193C
     .word gFishingRecordNames
+    .global __14MineFloorState
+    .thumb_func
+__14MineFloorState:
     .incbin "baserom_jp.gba", 0xA1A54, 0xA1E30 - 0xA1A54
     .word gSpringMineBuriedItemWeights
     .word gSpringMineBuriedItemCodes
@@ -3186,13 +3213,49 @@ DayUpdate__5Sheep:
     .word gSpringMineBuriedItemCodes
     .word gSpringMineRockItemWeights
     .word gSpringMineRockItemCodes
-    .incbin "baserom_jp.gba", 0xA2EA8, 0xA3460 - 0xA2EA8
+    .incbin "baserom_jp.gba", 0xA2EA8, 0xA3080 - 0xA2EA8
+    .global GetRivalEventCount__C8Bachelor
+    .thumb_func
+GetRivalEventCount__C8Bachelor:
+    .incbin "baserom_jp.gba", 0xA3080, 0xA3088 - 0xA3080
+    .global GetDaysSinceRivalEvent__C8Bachelor
+    .thumb_func
+GetDaysSinceRivalEvent__C8Bachelor:
+    .incbin "baserom_jp.gba", 0xA3088, 0xA3460 - 0xA3088
     .word gHarvestSpriteHutPositions
     .incbin "baserom_jp.gba", 0xA3464, 0xA363C - 0xA3464
     .word gText_CharacterName_Empty
     .incbin "baserom_jp.gba", 0xA3640, 0xA369C - 0xA3640
     .word gText_CharacterName_Empty
-    .incbin "baserom_jp.gba", 0xA36A0, 0xA49F0 - 0xA36A0
+    .incbin "baserom_jp.gba", 0xA36A0, 0xA373C - 0xA36A0
+    .global GetConstruction__C4Gotz
+    .thumb_func
+GetConstruction__C4Gotz:
+    .incbin "baserom_jp.gba", 0xA373C, 0xA3744 - 0xA373C
+    .global IsConstructionComplete__C4Gotz
+    .thumb_func
+IsConstructionComplete__C4Gotz:
+    .incbin "baserom_jp.gba", 0xA3744, 0xA37A8 - 0xA3744
+    .global FinishConstruction__4Gotz
+    .thumb_func
+FinishConstruction__4Gotz:
+    .incbin "baserom_jp.gba", 0xA37A8, 0xA381C - 0xA37A8
+    .global UpdateConstructionWorksite__4Gotz
+    .thumb_func
+UpdateConstructionWorksite__4Gotz:
+    .incbin "baserom_jp.gba", 0xA381C, 0xA38AC - 0xA381C
+    .global GetOrder__C7Saibara
+    .thumb_func
+GetOrder__C7Saibara:
+    .incbin "baserom_jp.gba", 0xA38AC, 0xA38B4 - 0xA38AC
+    .global IsOrderComplete__C7Saibara
+    .thumb_func
+IsOrderComplete__C7Saibara:
+    .incbin "baserom_jp.gba", 0xA38B4, 0xA3ABC - 0xA38B4
+    .global __13NpcCollection
+    .thumb_func
+__13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA3ABC, 0xA49F0 - 0xA3ABC
     .word gText_CharacterName_Empty
     .incbin "baserom_jp.gba", 0xA49F4, 0xA4A10 - 0xA49F4
     .word gCharacterNameEntries
@@ -3200,7 +3263,15 @@ DayUpdate__5Sheep:
     .word gCharacterNameEntries
     .incbin "baserom_jp.gba", 0xA4B7C, 0xA4BCC - 0xA4B7C
     .word gCharacterNameEntries
-    .incbin "baserom_jp.gba", 0xA4BD0, 0xA5D54 - 0xA4BD0
+    .incbin "baserom_jp.gba", 0xA4BD0, 0xA4FD4 - 0xA4BD0
+    .global GetPartnerCharacterId__C13NpcCollection
+    .thumb_func
+GetPartnerCharacterId__C13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA4FD4, 0xA5728 - 0xA4FD4
+    .global DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm
+    .thumb_func
+DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
+    .incbin "baserom_jp.gba", 0xA5728, 0xA5D54 - 0xA5728
     .word gRickLoveThresholds
     .incbin "baserom_jp.gba", 0xA5D58, 0xA5DAC - 0xA5D58
     .word gCliffLoveThresholds
@@ -3214,7 +3285,19 @@ DayUpdate__5Sheep:
     .word gUnk_BachelorLoveThresholds05
     .incbin "baserom_jp.gba", 0xA5F28, 0xA609C - 0xA5F28
     .word gUnk_BachelorLoveThresholds05
-    .incbin "baserom_jp.gba", 0xA60A0, 0xA67D4 - 0xA60A0
+    .incbin "baserom_jp.gba", 0xA60A0, 0xA60A8 - 0xA60A0
+    .global GetWeddingDate__C13NpcCollection
+    .thumb_func
+GetWeddingDate__C13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA60A8, 0xA6694 - 0xA60A8
+    .global __14FieldItemState
+    .thumb_func
+__14FieldItemState:
+    .incbin "baserom_jp.gba", 0xA6694, 0xA6698 - 0xA6694
+    .global Reset__14FieldItemState
+    .thumb_func
+Reset__14FieldItemState:
+    .incbin "baserom_jp.gba", 0xA6698, 0xA67D4 - 0xA6698
     .word gFieldItemRecords
     .incbin "baserom_jp.gba", 0xA67D8, 0xA6940 - 0xA67D8
     .word gFieldItemRecords
@@ -4595,41 +4678,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x10424, 0x10434 - 0x10424
-    .global __18GameStateSaveImagePCcT1G8GameDateT1
-    .thumb_func
-__18GameStateSaveImagePCcT1G8GameDateT1:
-    .incbin "baserom_us.gba", 0x10434, 0x111CC - 0x10434
-    .word gMandatorySunnyCalendarDates
-    .incbin "baserom_us.gba", 0x111D0, 0x115D8 - 0x111D0
-    .global InitializeGameDisplayOptions
-    .thumb_func
-InitializeGameDisplayOptions:
-    .incbin "baserom_us.gba", 0x115D8, 0x11690 - 0x115D8
-    .global WriteGameStateSaveImage
-    .thumb_func
-WriteGameStateSaveImage:
-    .incbin "baserom_us.gba", 0x11690, 0x11730 - 0x11690
-    .global __18GameStateSaveImageR10SramAccessUiRUi
-    .thumb_func
-__18GameStateSaveImageR10SramAccessUiRUi:
-    .incbin "baserom_us.gba", 0x11730, 0x11950 - 0x11730
-    .word gText_LoadError
-    .incbin "baserom_us.gba", 0x11954, 0x11A94 - 0x11954
-    .word gText_AnimalMemorial_LineBreak
-    .word gText_AnimalMemorial_Continue
-    .incbin "baserom_us.gba", 0x11A9C, 0x11BA4 - 0x11A9C
-    .word gText_AnimalMemorial_LineBreak
-    .incbin "baserom_us.gba", 0x11BA8, 0x11BAC - 0x11BA8
-    .word gText_AnimalMemorial_Continue
-    .incbin "baserom_us.gba", 0x11BB0, 0x11CA4 - 0x11BB0
-    .word gText_AnimalMemorial_LineBreak
-    .incbin "baserom_us.gba", 0x11CA8, 0x11CAC - 0x11CA8
-    .word gText_AnimalMemorial_Continue
-    .incbin "baserom_us.gba", 0x11CB0, 0x11DB4 - 0x11CB0
-    .word gText_AnimalMemorial_LineBreak
-    .incbin "baserom_us.gba", 0x11DB8, 0x11DBC - 0x11DB8
-    .word gText_AnimalMemorial_Continue
     .incbin "baserom_us.gba", 0x11DC0, 0x11EAC - 0x11DC0
     .global __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest
     .thumb_func
@@ -4984,7 +5032,11 @@ __9GameSceneP18GameStateSaveImageRC22GameSceneResumeRequest:
     .word gMapClockStatusGlyphTiles
     .incbin "baserom_us.gba", 0x3D694, 0x3D978 - 0x3D694
     .word gNpcFestivalScheduleDates
-    .incbin "baserom_us.gba", 0x3D97C, 0x3DCA8 - 0x3D97C
+    .incbin "baserom_us.gba", 0x3D97C, 0x3DAD8 - 0x3D97C
+    .global InitializeSchedules__13NpcCollectionRC18GameStateSaveImage
+    .thumb_func
+InitializeSchedules__13NpcCollectionRC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x3DAD8, 0x3DCA8 - 0x3DAD8
     .word gLilliaScheduleData
     .word gRickScheduleData
     .word gPopuriScheduleData
@@ -7637,9 +7689,29 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gMenuGridPositions
     .incbin "baserom_us.gba", 0x9F000, 0x9F530 - 0x9F000
     .word gCookingRecipeDefinitions
-    .incbin "baserom_us.gba", 0x9F534, 0x9F84C - 0x9F534
+    .incbin "baserom_us.gba", 0x9F534, 0x9F7C4 - 0x9F534
+    .global __22CookingRecipeInventory
+    .thumb_func
+__22CookingRecipeInventory:
+    .incbin "baserom_us.gba", 0x9F7C4, 0x9F84C - 0x9F7C4
     .word gCookingRecipeDefinitions
-    .incbin "baserom_us.gba", 0x9F850, 0xA0080 - 0x9F850
+    .incbin "baserom_us.gba", 0x9F850, 0x9FAE4 - 0x9F850
+    .global InitializeMoneyAccount
+    .thumb_func
+InitializeMoneyAccount:
+    .incbin "baserom_us.gba", 0x9FAE4, 0x9FB34 - 0x9FAE4
+    .global AddMoneyToAccount
+    .thumb_func
+AddMoneyToAccount:
+    .incbin "baserom_us.gba", 0x9FB34, 0x9FD14 - 0x9FB34
+    .global StartMoneyAccountDay
+    .thumb_func
+StartMoneyAccountDay:
+    .incbin "baserom_us.gba", 0x9FD14, 0x9FDD8 - 0x9FD14
+    .global StartMoneyAccountSeason
+    .thumb_func
+StartMoneyAccountSeason:
+    .incbin "baserom_us.gba", 0x9FDD8, 0xA0080 - 0x9FDD8
     .global GetLocation__C5Actor
     .thumb_func
 GetLocation__C5Actor:
@@ -7669,7 +7741,11 @@ AddAffection__6Animali:
     .global HasBeenFed__C9Livestock
     .thumb_func
 HasBeenFed__C9Livestock:
-    .incbin "baserom_us.gba", 0xA0468, 0xA081C - 0xA0468
+    .incbin "baserom_us.gba", 0xA0468, 0xA0480 - 0xA0468
+    .global GetLifeState__C9Livestock
+    .thumb_func
+GetLifeState__C9Livestock:
+    .incbin "baserom_us.gba", 0xA0480, 0xA081C - 0xA0480
     .global IsPregnant__C10BarnAnimal
     .thumb_func
 IsPregnant__C10BarnAnimal:
@@ -7689,7 +7765,15 @@ SetFed__10BarnAnimal:
     .global ResetPregnancy__10BarnAnimal
     .thumb_func
 ResetPregnancy__10BarnAnimal:
-    .incbin "baserom_us.gba", 0xA0888, 0xA0BB4 - 0xA0888
+    .incbin "baserom_us.gba", 0xA0888, 0xA0940 - 0xA0888
+    .global __3DogPCc
+    .thumb_func
+__3DogPCc:
+    .incbin "baserom_us.gba", 0xA0940, 0xA0B14 - 0xA0940
+    .global DayUpdate__3Dog
+    .thumb_func
+DayUpdate__3Dog:
+    .incbin "baserom_us.gba", 0xA0B14, 0xA0BB4 - 0xA0B14
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
@@ -7739,9 +7823,24 @@ __5SheepRC13ActorLocationUiUi:
 DayUpdate__5Sheep:
     .incbin "baserom_us.gba", 0xA0F20, 0xA0F50 - 0xA0F20
     .word gSheepDayUpdateInfo
-    .incbin "baserom_us.gba", 0xA0F54, 0xA1378 - 0xA0F54
+    .global __18WildDogRuntimeData
+    .thumb_func
+__18WildDogRuntimeData:
+    .incbin "baserom_us.gba", 0xA0F54, 0xA1044 - 0xA0F54
+    .global ResetWildDogRuntimeState
+    .thumb_func
+ResetWildDogRuntimeState:
+    .incbin "baserom_us.gba", 0xA1044, 0xA10B4 - 0xA1044
+    .global __15CursedToolState
+    .thumb_func
+__15CursedToolState:
+    .incbin "baserom_us.gba", 0xA10B4, 0xA1378 - 0xA10B4
     .word gCursedToolProgressLimits
-    .incbin "baserom_us.gba", 0xA137C, 0xA14BC - 0xA137C
+    .incbin "baserom_us.gba", 0xA137C, 0xA1454 - 0xA137C
+    .global __13MapPatchFlags
+    .thumb_func
+__13MapPatchFlags:
+    .incbin "baserom_us.gba", 0xA1454, 0xA14BC - 0xA1454
     .word gMapDoorPatches
     .word gHotSpringEntranceDoorWinterOpenPatch
     .incbin "baserom_us.gba", 0xA14C4, 0xA14E0 - 0xA14C4
@@ -7751,8 +7850,19 @@ DayUpdate__5Sheep:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_us.gba", 0xA1500, 0xA1520 - 0xA1500
     .word gMapDoorPatches
-    .incbin "baserom_us.gba", 0xA1524, 0xA2010 - 0xA1524
+    .incbin "baserom_us.gba", 0xA1524, 0xA162C - 0xA1524
+    .global __14GameEventState
+    .thumb_func
+__14GameEventState:
+    .incbin "baserom_us.gba", 0xA162C, 0xA1EFC - 0xA162C
+    .global __14FishingRecords
+    .thumb_func
+__14FishingRecords:
+    .incbin "baserom_us.gba", 0xA1EFC, 0xA2010 - 0xA1EFC
     .word gFishingRecordNames
+    .global __14MineFloorState
+    .thumb_func
+__14MineFloorState:
     .incbin "baserom_us.gba", 0xA2014, 0xA23F0 - 0xA2014
     .word gSpringMineBuriedItemWeights
     .word gSpringMineBuriedItemCodes
@@ -7787,13 +7897,49 @@ DayUpdate__5Sheep:
     .word gSpringMineBuriedItemCodes
     .word gSpringMineRockItemWeights
     .word gSpringMineRockItemCodes
-    .incbin "baserom_us.gba", 0xA3468, 0xA3A20 - 0xA3468
+    .incbin "baserom_us.gba", 0xA3468, 0xA3640 - 0xA3468
+    .global GetRivalEventCount__C8Bachelor
+    .thumb_func
+GetRivalEventCount__C8Bachelor:
+    .incbin "baserom_us.gba", 0xA3640, 0xA3648 - 0xA3640
+    .global GetDaysSinceRivalEvent__C8Bachelor
+    .thumb_func
+GetDaysSinceRivalEvent__C8Bachelor:
+    .incbin "baserom_us.gba", 0xA3648, 0xA3A20 - 0xA3648
     .word gHarvestSpriteHutPositions
     .incbin "baserom_us.gba", 0xA3A24, 0xA3BFC - 0xA3A24
     .word gText_CharacterName_Empty
     .incbin "baserom_us.gba", 0xA3C00, 0xA3C5C - 0xA3C00
     .word gText_CharacterName_Empty
-    .incbin "baserom_us.gba", 0xA3C60, 0xA4FB0 - 0xA3C60
+    .incbin "baserom_us.gba", 0xA3C60, 0xA3CFC - 0xA3C60
+    .global GetConstruction__C4Gotz
+    .thumb_func
+GetConstruction__C4Gotz:
+    .incbin "baserom_us.gba", 0xA3CFC, 0xA3D04 - 0xA3CFC
+    .global IsConstructionComplete__C4Gotz
+    .thumb_func
+IsConstructionComplete__C4Gotz:
+    .incbin "baserom_us.gba", 0xA3D04, 0xA3D68 - 0xA3D04
+    .global FinishConstruction__4Gotz
+    .thumb_func
+FinishConstruction__4Gotz:
+    .incbin "baserom_us.gba", 0xA3D68, 0xA3DDC - 0xA3D68
+    .global UpdateConstructionWorksite__4Gotz
+    .thumb_func
+UpdateConstructionWorksite__4Gotz:
+    .incbin "baserom_us.gba", 0xA3DDC, 0xA3E6C - 0xA3DDC
+    .global GetOrder__C7Saibara
+    .thumb_func
+GetOrder__C7Saibara:
+    .incbin "baserom_us.gba", 0xA3E6C, 0xA3E74 - 0xA3E6C
+    .global IsOrderComplete__C7Saibara
+    .thumb_func
+IsOrderComplete__C7Saibara:
+    .incbin "baserom_us.gba", 0xA3E74, 0xA407C - 0xA3E74
+    .global __13NpcCollection
+    .thumb_func
+__13NpcCollection:
+    .incbin "baserom_us.gba", 0xA407C, 0xA4FB0 - 0xA407C
     .word gText_CharacterName_Empty
     .incbin "baserom_us.gba", 0xA4FB4, 0xA4FD0 - 0xA4FB4
     .word gCharacterNameEntries
@@ -7801,7 +7947,15 @@ DayUpdate__5Sheep:
     .word gCharacterNameEntries
     .incbin "baserom_us.gba", 0xA513C, 0xA518C - 0xA513C
     .word gCharacterNameEntries
-    .incbin "baserom_us.gba", 0xA5190, 0xA6314 - 0xA5190
+    .incbin "baserom_us.gba", 0xA5190, 0xA5594 - 0xA5190
+    .global GetPartnerCharacterId__C13NpcCollection
+    .thumb_func
+GetPartnerCharacterId__C13NpcCollection:
+    .incbin "baserom_us.gba", 0xA5594, 0xA5CE8 - 0xA5594
+    .global DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm
+    .thumb_func
+DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
+    .incbin "baserom_us.gba", 0xA5CE8, 0xA6314 - 0xA5CE8
     .word gRickLoveThresholds
     .incbin "baserom_us.gba", 0xA6318, 0xA636C - 0xA6318
     .word gCliffLoveThresholds
@@ -7815,7 +7969,19 @@ DayUpdate__5Sheep:
     .word gUnk_BachelorLoveThresholds05
     .incbin "baserom_us.gba", 0xA64E8, 0xA665C - 0xA64E8
     .word gUnk_BachelorLoveThresholds05
-    .incbin "baserom_us.gba", 0xA6660, 0xA6D94 - 0xA6660
+    .incbin "baserom_us.gba", 0xA6660, 0xA6668 - 0xA6660
+    .global GetWeddingDate__C13NpcCollection
+    .thumb_func
+GetWeddingDate__C13NpcCollection:
+    .incbin "baserom_us.gba", 0xA6668, 0xA6C54 - 0xA6668
+    .global __14FieldItemState
+    .thumb_func
+__14FieldItemState:
+    .incbin "baserom_us.gba", 0xA6C54, 0xA6C58 - 0xA6C54
+    .global Reset__14FieldItemState
+    .thumb_func
+Reset__14FieldItemState:
+    .incbin "baserom_us.gba", 0xA6C58, 0xA6D94 - 0xA6C58
     .word gFieldItemRecords
     .incbin "baserom_us.gba", 0xA6D98, 0xA6F00 - 0xA6D98
     .word gFieldItemRecords

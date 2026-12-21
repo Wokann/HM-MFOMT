@@ -1,8 +1,159 @@
 #ifndef NPC_COLLECTION_HH
 #define NPC_COLLECTION_HH
 
-#include "prelude.h"
 #include "constants/calendar.h"
+#include "bachelor.hh"
+#include "child.hh"
+#include "gotz.hh"
+#include "harvest_sprite.hh"
+#include "npc_locations.hh"
+#include "saibara.hh"
+#include "time_of_day_types.hh"
+#include "van.hh"
+
+// Eight saved preset positions, distinct from each character's own location.
+// Their character associations are not yet established.
+struct NpcCollectionLocations
+{
+    NpcCollectionLocations();
+    NpcCollectionLocations(NpcCollectionLocations const & other);
+
+    /* +00 */ ActorLocation south_town_1_0;
+    /* +08 */ ActorLocation south_town_1_1;
+    /* +10 */ ActorLocation south_town_1_2;
+    /* +18 */ ActorLocation south_town_2_0;
+    /* +20 */ ActorLocation south_town_2_1;
+    /* +28 */ ActorLocation south_town_2_2;
+    /* +30 */ ActorLocation yodel_ranch_house;
+    /* +38 */ ActorLocation inn_second_floor;
+};
+
+inline NpcCollectionLocations::NpcCollectionLocations()
+{
+    InitializeSouthTownNpcLocation1(&south_town_1_0, 0);
+    InitializeSouthTownNpcLocation1(&south_town_1_1, 1);
+    InitializeSouthTownNpcLocation1(&south_town_1_2, 2);
+    InitializeSouthTownNpcLocation2(&south_town_2_0, 0);
+    InitializeSouthTownNpcLocation2(&south_town_2_1, 1);
+    InitializeSouthTownNpcLocation2(&south_town_2_2, 2);
+    InitializeYodelRanchHouseNpcLocation(&yodel_ranch_house);
+    InitializeInnSecondFloorNpcLocation(&inn_second_floor);
+}
+
+// Preserve the eight distinct saved location records, in physical order.
+inline NpcCollectionLocations::NpcCollectionLocations(NpcCollectionLocations const & other)
+    : south_town_1_0(other.south_town_1_0),
+      south_town_1_1(other.south_town_1_1),
+      south_town_1_2(other.south_town_1_2),
+      south_town_2_0(other.south_town_2_0),
+      south_town_2_1(other.south_town_2_1),
+      south_town_2_2(other.south_town_2_2),
+      yodel_ranch_house(other.yodel_ranch_house),
+      inn_second_floor(other.inn_second_floor)
+{
+}
+
+// The wedding-date readers use the same year encoding as GameCalendar and
+// the zero-based packed date. The native setter copies one aligned word;
+// the final two bytes are padding, not a verified clock or another field.
+struct ALIGN(4) WeddingDate
+{
+    u8 encoded_year;
+    GameDate date;
+
+    WeddingDate() : encoded_year(0), date(SEASON_SPRING, 0) {}
+
+    WeddingDate(EncodedGameYear const & stored_year, GameDate const & packed_date)
+        : encoded_year(stored_year.encoded), date(packed_date) {}
+
+    u32 GetYear() const { return EncodedGameYear(encoded_year).GetYear(); }
+};
+
+
+// Saved at GameStateSaveImage +0x1CE4. The character-ID resolver independently
+// verifies these named members; construction order follows physical storage.
+struct GameStateSaveImage;
+struct GameStateClock;
+struct GameEventState;
+struct Farmer;
+struct Farm;
+
+struct NpcCollection
+{
+    // Seven saved assignments are copied as one value, including empty slots.
+    struct WorkTargets {
+        HarvestSpriteWorkTarget values[7];
+    };
+
+    NpcCollection();
+    NpcCollection(NpcCollection const & other);
+
+    // Preserve the native candidate priority and the two distinct event counts.
+    // A zero result means no matching candidate, not the player.
+    u32 GetPartnerCharacterId() const;
+    void InitializeSchedules(GameStateSaveImage const & state);
+
+    void DayUpdate(GameStateClock const & clock, GameEventState const & events,
+        Farmer const & farmer, Farm const & farm);
+
+    WeddingDate const & GetWeddingDate() const;
+
+    /* +000 */ u32 paid_inn_order_count : 6;
+    /* +000 */ u32 unk_00_6 : 7;
+    /* +001 */ u32 library_second_floor_visit_count : 8;
+    /* +002 */ bool library_second_floor_visited_today : 1;
+    /* +002 */ u32 unk_02_6 : 3;
+    /* +003 */ bool has_child : 1;
+    /* +003 */ u32 unk_03_2 : 3;
+    /* +003 */ u32 : 3;
+    /* +004 */ Child child;
+    /* +02C */ WeddingDate wedding_date;
+    /* +030 */ NpcCollectionLocations locations;
+    /* +070 */ Npc lillia;
+    /* +084 */ Bachelor rick;
+    /* +09C */ Npc popuri;
+    /* +0B0 */ Npc barley;
+    /* +0C4 */ Npc may;
+    /* +0D8 */ Saibara saibara;
+    /* +0F0 */ Bachelor gray;
+    /* +108 */ Npc duke;
+    /* +11C */ Npc manna;
+    /* +130 */ Npc basil;
+    /* +144 */ Npc anna;
+    /* +158 */ Npc mary;
+    /* +16C */ Npc thomas;
+    /* +180 */ Npc harris;
+    /* +194 */ Npc ellen;
+    /* +1A8 */ Npc stu;
+    /* +1BC */ Npc jeff;
+    /* +1D0 */ Npc sasha;
+    /* +1E4 */ Npc karen;
+    /* +1F8 */ Bachelor doctor;
+    /* +210 */ Npc elli;
+    /* +224 */ Npc carter;
+    /* +238 */ Bachelor cliff;
+    /* +250 */ Npc doug;
+    /* +264 */ Npc ann;
+    /* +278 */ Bachelor kai;
+    /* +290 */ Gotz gotz;
+    /* +2A8 */ Npc zack;
+    /* +2BC */ Bachelor won;
+    /* +2D4 */ Bachelor gourmet;
+    /* +2EC */ Npc harvest_goddess;
+    /* +300 */ Bachelor kappa;
+    /* +318 */ Van van;
+    /* +330 */ Npc lou;
+    /* +344 */ HarvestSprite staid;
+    /* +368 */ HarvestSprite nappy;
+    /* +38C */ HarvestSprite bold;
+    /* +3B0 */ HarvestSprite chef;
+    /* +3D4 */ HarvestSprite aqua;
+    /* +3F8 */ HarvestSprite hoggy;
+    /* +41C */ HarvestSprite timid;
+    /* +440 */ WorkTargets work_targets;
+    /* +478 */ u32 days_since_pregnancy_event;
+    /* +47C */ u8 spouse_continues_family_work;
+};
 
 // ROM birthday bytes use season in bits 0-1 and a one-based day in bits 2-6.
 // The two bytes after the alternate date are natural record alignment.
@@ -22,7 +173,6 @@ struct CharacterNameEntry
     CharacterBirthdayDate birthday_code;
     CharacterBirthdayDate alternate_birthday_code;
 };
-
 
 extern char const gText_CharacterName_Lillia[];
 extern char const gText_CharacterName_Rick[];

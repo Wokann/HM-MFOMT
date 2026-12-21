@@ -1,5 +1,3 @@
-#include "prelude.h"
-
 extern char const gCppRuntimeError_CalendarTrailer[] ALIGN(4) =
     "Error";
 

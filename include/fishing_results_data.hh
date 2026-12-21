@@ -5,6 +5,27 @@
 
 #include "constants/fishing.h"
 
+// Saved at GameStateSaveImage +0x2CBC. The first eight record IDs are
+// non-fish catches; the completion and total-count queries start at ID 8.
+struct FishingRecord {
+    u32 count;
+    u32 maximum_size; // Centimetres, as used by the fishing-record screen.
+};
+
+struct FishingRecords {
+    FishingRecords();
+    bool RegisterCatch(u32 index, u32 size);
+    bool HasCaughtEveryFishSpecies() const;
+    u32 GetTotalFishCaught() const;
+    u32 GetCatchCount(u32 index) const;
+    u32 GetMaximumSize(u32 index) const;
+    u32 GetKingFishIconId(u32 index) const;
+    char const * GetName(u32 index) const;
+
+    FishingRecord records[FISHING_RECORD_COUNT];
+};
+
+
 extern char const gText_FishingRecord_PirateFortune[];
 extern char const gText_FishingRecord_FossilOfFish[];
 extern char const gText_FishingRecord_PowerBerry[];
