@@ -2,7 +2,7 @@
 #define GAME_SCENE_CONTROLLER_LIFETIMES_HH
 
 #include "constants/food.h"
-#include "game_state_types.hh"
+#include "game_state.hh"
 #include "game_scene_controller.hh"
 
 #pragma interface "game_scene_controller_lifetimes.hh"

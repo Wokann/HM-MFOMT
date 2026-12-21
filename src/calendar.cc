@@ -1,10 +1,8 @@
 #include "constants/calendar.h"
 #include "calendar.hh"
 
-#include "game_state_types.hh"
+#include "game_state.hh"
 #include "time_of_day_types.hh"
-
-extern char const gText_Calendar_BadAlloc[] = "bad_alloc";
 
 #include FOMT_TEXT_INCLUDE(calendar.cc)
 
