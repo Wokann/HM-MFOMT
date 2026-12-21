@@ -63,11 +63,17 @@ _start:
     .word gText_NewGameNameEntry_Page2Buttons
     .incbin "baserom_jp.gba", 0x6604, 0x6660 - 0x6604
     .word gText_NewGameNameEntry_Page3Buttons
-    .incbin "baserom_jp.gba", 0x6664, 0x7044 - 0x6664
+    .incbin "baserom_jp.gba", 0x6664, 0x6B54 - 0x6664
+    .word gNewGameNameEntryCharacterRows
+    .incbin "baserom_jp.gba", 0x6B58, 0x7044 - 0x6B58
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_jp.gba", 0x7050, 0x11904 - 0x7050
+    .incbin "baserom_jp.gba", 0x7050, 0xE324 - 0x7050
+    .word gText_Calendar_SeasonNames
+    .incbin "baserom_jp.gba", 0xE328, 0xE344 - 0xE328
+    .word gText_Calendar_WeekdayNames
+    .incbin "baserom_jp.gba", 0xE348, 0x11904 - 0xE348
     .word gText_LoadError
     .incbin "baserom_jp.gba", 0x11908, 0x11A48 - 0x11908
     .word gText_AnimalMemorial_LineBreak
@@ -112,7 +118,699 @@ _start:
     .word gText_EmptyUiLabel
     .incbin "baserom_jp.gba", 0x3B71C, 0x3B794 - 0x3B71C
     .word gText_UnnamedSetting
-    .incbin "baserom_jp.gba", 0x3B798, 0xE0DC4 - 0x3B798
+    .incbin "baserom_jp.gba", 0x3B798, 0x7E844 - 0x3B798
+    .word gText_ReferencePage_Menu
+    .incbin "baserom_jp.gba", 0x7E848, 0x7FC30 - 0x7E848
+    .word gText_PoultryShop_PageBreak
+    .incbin "baserom_jp.gba", 0x7FC34, 0x80448 - 0x7FC34
+    .word gText_PoultryShop_Empty
+    .incbin "baserom_jp.gba", 0x8044C, 0x80500 - 0x8044C
+    .word gText_PoultryShop_StatusSick
+    .incbin "baserom_jp.gba", 0x80504, 0x8054C - 0x80504
+    .word gText_PoultryShop_StatusUnhappy
+    .incbin "baserom_jp.gba", 0x80550, 0x80660 - 0x80550
+    .word gText_PoultryShop_StatusHealthy
+    .word gText_PoultryShop_StatusSpacer
+    .word gText_PoultryShop_AgeSingular
+    .incbin "baserom_jp.gba", 0x8066C, 0x80714 - 0x8066C
+    .word gText_PoultryShop_Spring
+    .incbin "baserom_jp.gba", 0x80718, 0x80724 - 0x80718
+    .word gText_PoultryShop_Summer
+    .incbin "baserom_jp.gba", 0x80728, 0x80734 - 0x80728
+    .word gText_PoultryShop_Autumn
+    .incbin "baserom_jp.gba", 0x80738, 0x80928 - 0x80738
+    .word gText_PoultryShop_Winter
+    .word gText_PoultryShop_StatusSpacer
+    .word gText_PoultryShop_DailySellingPrice
+    .incbin "baserom_jp.gba", 0x80934, 0x80938 - 0x80934
+    .word gText_PoultryShop_Currency
+    .incbin "baserom_jp.gba", 0x8093C, 0x80D9C - 0x8093C
+    .word gText_PoultryShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x80DA0, 0x80DC8 - 0x80DA0
+    .word gText_PoultryShop_FeedBinFull
+    .incbin "baserom_jp.gba", 0x80DCC, 0x80F40 - 0x80DCC
+    .word gText_PoultryShop_BlankLinePair
+    .incbin "baserom_jp.gba", 0x80F44, 0x80F84 - 0x80F44
+    .word gText_PoultryShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x80F88, 0x81024 - 0x80F88
+    .word gText_PoultryShop_InventoryFull
+    .incbin "baserom_jp.gba", 0x81028, 0x811F0 - 0x81028
+    .word gText_PoultryShop_BlankLinePair
+    .incbin "baserom_jp.gba", 0x811F4, 0x81238 - 0x811F4
+    .word gText_PoultryShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x8123C, 0x81298 - 0x8123C
+    .word gText_PoultryShop_CoopFull
+    .incbin "baserom_jp.gba", 0x8129C, 0x812BC - 0x8129C
+    .word gText_PoultryShop_NameChickenPrompt
+    .incbin "baserom_jp.gba", 0x812C0, 0x81340 - 0x812C0
+    .word gText_PoultryShop_NoChickensToSell
+    .incbin "baserom_jp.gba", 0x81344, 0x81468 - 0x81344
+    .word gText_PoultryShop_NotInterested
+    .incbin "baserom_jp.gba", 0x8146C, 0x8148C - 0x8146C
+    .word gText_PoultryShop_PurchaseDeclined
+    .incbin "baserom_jp.gba", 0x81490, 0x8158C - 0x81490
+    .word gText_PoultryShop_PricePromptSuffix
+    .word gText_PoultryShop_Yes
+    .word gText_PoultryShop_No
+    .incbin "baserom_jp.gba", 0x81598, 0x8168C - 0x81598
+    .word gText_PoultryShop_FeedPurchaseComplete
+    .incbin "baserom_jp.gba", 0x81690, 0x8175C - 0x81690
+    .word gText_PoultryShop_PurchaseDeliveryPartial
+    .incbin "baserom_jp.gba", 0x81760, 0x8176C - 0x81760
+    .word gText_PoultryShop_MedicinePurchaseComplete
+    .incbin "baserom_jp.gba", 0x81770, 0x81794 - 0x81770
+    .word gText_PoultryShop_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x81798, 0x818C4 - 0x81798
+    .word gText_PoultryShop_Empty
+    .incbin "baserom_jp.gba", 0x818C8, 0x818FC - 0x818C8
+    .word gText_PoultryShop_ChickenPurchaseComplete
+    .incbin "baserom_jp.gba", 0x81900, 0x8192C - 0x81900
+    .word gText_PoultryShop_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x81930, 0x819C8 - 0x81930
+    .word gText_PoultryShop_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x819CC, 0x81A54 - 0x819CC
+    .word gText_PoultryShop_ChickenSold
+    .incbin "baserom_jp.gba", 0x81A58, 0x82330 - 0x81A58
+    .word gText_Supermarket_EquipmentCapacityFull
+    .incbin "baserom_jp.gba", 0x82334, 0x8248C - 0x82334
+    .word gText_Supermarket_BlankLinePair
+    .incbin "baserom_jp.gba", 0x82490, 0x824B8 - 0x82490
+    .word gText_Supermarket_InsufficientGold
+    .incbin "baserom_jp.gba", 0x824BC, 0x824F0 - 0x824BC
+    .word gText_Supermarket_ThankYou
+    .incbin "baserom_jp.gba", 0x824F4, 0x82528 - 0x824F4
+    .word gText_Supermarket_PurchaseConfirmation
+    .incbin "baserom_jp.gba", 0x8252C, 0x8255C - 0x8252C
+    .word gText_Supermarket_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x82560, 0x826D0 - 0x82560
+    .word gText_Supermarket_EquipmentDelivery
+    .incbin "baserom_jp.gba", 0x826D4, 0x826E0 - 0x826D4
+    .word gText_Supermarket_DeliveryPartial
+    .incbin "baserom_jp.gba", 0x826E4, 0x8270C - 0x826E4
+    .word gText_Supermarket_ThankYou
+    .incbin "baserom_jp.gba", 0x82710, 0x82C9C - 0x82710
+    .word gText_Supermarket_BlankLinePair
+    .incbin "baserom_jp.gba", 0x82CA0, 0x82DB0 - 0x82CA0
+    .word gText_Supermarket_ThankYou
+    .incbin "baserom_jp.gba", 0x82DB4, 0x82DD8 - 0x82DB4
+    .word gText_Supermarket_FoodDelivery
+    .incbin "baserom_jp.gba", 0x82DDC, 0x82DFC - 0x82DDC
+    .word gText_Supermarket_FoodDelivery_2
+    .incbin "baserom_jp.gba", 0x82E00, 0x82E30 - 0x82E00
+    .word gText_Supermarket_FoodPurchaseConfirmation
+    .incbin "baserom_jp.gba", 0x82E34, 0x83450 - 0x82E34
+    .word gText_Clinic_InventoryFull
+    .incbin "baserom_jp.gba", 0x83454, 0x835A8 - 0x83454
+    .word gText_Clinic_BlankLinePair
+    .incbin "baserom_jp.gba", 0x835AC, 0x835D4 - 0x835AC
+    .word gText_Clinic_InsufficientGold
+    .incbin "baserom_jp.gba", 0x835D8, 0x83600 - 0x835D8
+    .word gText_Clinic_NoAdditionalPurchase
+    .incbin "baserom_jp.gba", 0x83604, 0x83638 - 0x83604
+    .word gText_Clinic_NoPurchaseRestAdvice
+    .incbin "baserom_jp.gba", 0x8363C, 0x8366C - 0x8363C
+    .word gText_Clinic_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x83670, 0x83784 - 0x83670
+    .word gText_Clinic_Delivery
+    .incbin "baserom_jp.gba", 0x83788, 0x837A0 - 0x83788
+    .word gText_Clinic_DeliveryPartial
+    .incbin "baserom_jp.gba", 0x837A4, 0x837CC - 0x837A4
+    .word gText_Clinic_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x837D0, 0x83EB0 - 0x837D0
+    .word gText_InnShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x83EB4, 0x83EEC - 0x83EB4
+    .word gText_InnShop_NoOrder
+    .incbin "baserom_jp.gba", 0x83EF0, 0x83F88 - 0x83EF0
+    .word gText_InnShop_OrderComplete
+    .incbin "baserom_jp.gba", 0x83F8C, 0x847F8 - 0x83F8C
+    .word gText_WonShop_ToolCapacityFull
+    .incbin "baserom_jp.gba", 0x847FC, 0x849F8 - 0x847FC
+    .word gText_WonShop_ItemCapacityFull
+    .incbin "baserom_jp.gba", 0x849FC, 0x84A08 - 0x849FC
+    .word gText_WonShop_BlankLinePair
+    .incbin "baserom_jp.gba", 0x84A0C, 0x84AA8 - 0x84A0C
+    .word gText_WonShop_Delivery
+    .incbin "baserom_jp.gba", 0x84AAC, 0x84AB8 - 0x84AAC
+    .word gText_WonShop_DeliveryMultiple
+    .incbin "baserom_jp.gba", 0x84ABC, 0x84B90 - 0x84ABC
+    .word gText_WonShop_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x84B94, 0x84BC4 - 0x84B94
+    .word gText_WonShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x84BC8, 0x84BFC - 0x84BC8
+    .word gText_WonShop_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x84C00, 0x84C34 - 0x84C00
+    .word gText_WonShop_NoPurchase
+    .incbin "baserom_jp.gba", 0x84C38, 0x84C68 - 0x84C38
+    .word gText_WonShop_NoAdditionalPurchase
+    .incbin "baserom_jp.gba", 0x84C6C, 0x84DCC - 0x84C6C
+    .word gText_WonShop_Delivery_2
+    .incbin "baserom_jp.gba", 0x84DD0, 0x84DDC - 0x84DD0
+    .word gText_WonShop_DeliveryMultiple_2
+    .incbin "baserom_jp.gba", 0x84DE0, 0x84E08 - 0x84DE0
+    .word gText_WonShop_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x84E0C, 0x85368 - 0x84E0C
+    .word gText_WineryShop_InventoryFull
+    .incbin "baserom_jp.gba", 0x8536C, 0x85540 - 0x8536C
+    .word gText_WineryShop_BlankLinePair
+    .incbin "baserom_jp.gba", 0x85544, 0x85570 - 0x85544
+    .word gText_WineryShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x85574, 0x8559C - 0x85574
+    .word gText_WineryShop_ReturnCustomer
+    .incbin "baserom_jp.gba", 0x855A0, 0x855D0 - 0x855A0
+    .word gText_WineryShop_NoPurchase
+    .incbin "baserom_jp.gba", 0x855D4, 0x856E4 - 0x855D4
+    .word gText_WineryShop_Delivery
+    .incbin "baserom_jp.gba", 0x856E8, 0x856F4 - 0x856E8
+    .word gText_WineryShop_Delivery_2
+    .incbin "baserom_jp.gba", 0x856F8, 0x85720 - 0x856F8
+    .word gText_WineryShop_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x85724, 0x85798 - 0x85724
+    .word gText_WineryShop_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x8579C, 0x85BC0 - 0x8579C
+    .word gText_SpecialMerchantShop_RecordPlayerDescription
+    .incbin "baserom_jp.gba", 0x85BC4, 0x85E20 - 0x85BC4
+    .word gText_SpecialMerchantShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x85E24, 0x85EBC - 0x85E24
+    .word gText_SpecialMerchantShop_InventoryFull
+    .incbin "baserom_jp.gba", 0x85EC0, 0x8608C - 0x85EC0
+    .word gText_SpecialMerchantShop_BlankLinePair
+    .incbin "baserom_jp.gba", 0x86090, 0x86110 - 0x86090
+    .word gText_SpecialMerchantShop_InventoryFull
+    .incbin "baserom_jp.gba", 0x86114, 0x86148 - 0x86114
+    .word gText_SpecialMerchantShop_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x8614C, 0x8617C - 0x8614C
+    .word gText_SpecialMerchantShop_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x86180, 0x86214 - 0x86180
+    .word gText_SpecialMerchantShop_RecordPlayerDelivery
+    .incbin "baserom_jp.gba", 0x86218, 0x86278 - 0x86218
+    .word gText_SpecialMerchantShop_PurchaseCompleteShort
+    .incbin "baserom_jp.gba", 0x8627C, 0x862C0 - 0x8627C
+    .word gText_SpecialMerchantShop_ArticleDelivery
+    .incbin "baserom_jp.gba", 0x862C4, 0x862E8 - 0x862C4
+    .word gText_SpecialMerchantShop_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x862EC, 0x863DC - 0x862EC
+    .word gText_SpecialMerchantShop_ArticleDelivery
+    .incbin "baserom_jp.gba", 0x863E0, 0x86408 - 0x863E0
+    .word gText_SpecialMerchantShop_PurchaseCompleteShort
+    .incbin "baserom_jp.gba", 0x8640C, 0x86A50 - 0x8640C
+    .word gText_BeachCafeShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x86A54, 0x86A8C - 0x86A54
+    .word gText_BeachCafeShop_NoOrder
+    .incbin "baserom_jp.gba", 0x86A90, 0x86B38 - 0x86A90
+    .word gText_BeachCafeShop_OrderComplete
+    .incbin "baserom_jp.gba", 0x86B3C, 0x871D8 - 0x86B3C
+    .word gText_SceneBlacksmithShop1_Empty
+    .incbin "baserom_jp.gba", 0x871DC, 0x875C0 - 0x871DC
+    .word gText_Blacksmith_InsufficientGoldAdamantite
+    .incbin "baserom_jp.gba", 0x875C4, 0x875E0 - 0x875C4
+    .word gText_Blacksmith_InsufficientGoldOrichalc
+    .incbin "baserom_jp.gba", 0x875E4, 0x87618 - 0x875E4
+    .word gText_Blacksmith_MakerFiveDays
+    .incbin "baserom_jp.gba", 0x8761C, 0x87650 - 0x8761C
+    .word gText_Blacksmith_MakerOneDay
+    .incbin "baserom_jp.gba", 0x87654, 0x87668 - 0x87654
+    .word gText_Blacksmith_InsufficientOreAdamantite
+    .incbin "baserom_jp.gba", 0x8766C, 0x87694 - 0x8766C
+    .word gText_Blacksmith_InsufficientOreOrichalc
+    .incbin "baserom_jp.gba", 0x87698, 0x876C8 - 0x87698
+    .word gText_SceneBlacksmithShop1_Empty
+    .incbin "baserom_jp.gba", 0x876CC, 0x87AC4 - 0x876CC
+    .word gText_SceneBlacksmithShop1_Empty
+    .incbin "baserom_jp.gba", 0x87AC8, 0x87B14 - 0x87AC8
+    .word gText_Blacksmith_SelectToolAndOre
+    .incbin "baserom_jp.gba", 0x87B18, 0x87B54 - 0x87B18
+    .word gText_Blacksmith_InsufficientGold
+    .incbin "baserom_jp.gba", 0x87B58, 0x87BB4 - 0x87B58
+    .word gText_Blacksmith_EquipmentFull
+    .incbin "baserom_jp.gba", 0x87BB8, 0x87C04 - 0x87BB8
+    .word gText_Blacksmith_NeedAnythingElse
+    .incbin "baserom_jp.gba", 0x87C08, 0x87C3C - 0x87C08
+    .word gText_Blacksmith_NothingElse
+    .incbin "baserom_jp.gba", 0x87C40, 0x87CBC - 0x87C40
+    .word gText_SceneBlacksmithShop1_Empty
+    .incbin "baserom_jp.gba", 0x87CC0, 0x87CF8 - 0x87CC0
+    .word gText_Blacksmith_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x87CFC, 0x87D78 - 0x87CFC
+    .word gText_Blacksmith_Delivery
+    .incbin "baserom_jp.gba", 0x87D7C, 0x87DA8 - 0x87D7C
+    .word gText_Blacksmith_PurchaseMore
+    .incbin "baserom_jp.gba", 0x87DAC, 0x87DCC - 0x87DAC
+    .word gText_Blacksmith_PurchaseMore
+    .incbin "baserom_jp.gba", 0x87DD0, 0x87E3C - 0x87DD0
+    .word gText_Blacksmith_MakeIt
+    .word gText_Blacksmith_DontMakeIt
+    .incbin "baserom_jp.gba", 0x87E44, 0x87EA0 - 0x87E44
+    .word gText_Blacksmith_StartWork
+    .incbin "baserom_jp.gba", 0x87EA4, 0x87FB8 - 0x87EA4
+    .word gText_SceneBlacksmithShop2_18
+    .incbin "baserom_jp.gba", 0x87FBC, 0x88078 - 0x87FBC
+    .word gText_Blacksmith_NoToolToUpgrade
+    .incbin "baserom_jp.gba", 0x8807C, 0x88208 - 0x8807C
+    .word gText_Blacksmith_NoOreToUpgrade
+    .incbin "baserom_jp.gba", 0x8820C, 0x8848C - 0x8820C
+    .word gText_Blacksmith_StartWork
+    .incbin "baserom_jp.gba", 0x88490, 0x886F0 - 0x88490
+    .word gText_Carpenter_InitialPageBreak
+    .incbin "baserom_jp.gba", 0x886F4, 0x88BF8 - 0x886F4
+    .word gText_Carpenter_RebuildRequirements
+    .incbin "baserom_jp.gba", 0x88BFC, 0x890A4 - 0x88BFC
+    .word gText_Carpenter_InsufficientGold
+    .incbin "baserom_jp.gba", 0x890A8, 0x890C4 - 0x890A8
+    .word gText_Carpenter_LumberBinFull
+    .incbin "baserom_jp.gba", 0x890C8, 0x8914C - 0x890C8
+    .word gText_Carpenter_LumberHeader
+    .incbin "baserom_jp.gba", 0x89150, 0x89170 - 0x89150
+    .word gText_Carpenter_InsufficientGold
+    .incbin "baserom_jp.gba", 0x89174, 0x891EC - 0x89174
+    .word gText_Carpenter_EquipmentFull
+    .incbin "baserom_jp.gba", 0x891F0, 0x89378 - 0x891F0
+    .word gText_Carpenter_GoldenLumberHeader
+    .incbin "baserom_jp.gba", 0x8937C, 0x893B4 - 0x8937C
+    .word gText_Carpenter_CannotAcceptAnotherJob
+    .incbin "baserom_jp.gba", 0x893B8, 0x893F0 - 0x893B8
+    .word gText_Carpenter_InsufficientGold
+    .incbin "baserom_jp.gba", 0x893F4, 0x89420 - 0x893F4
+    .word gText_Carpenter_InsufficientLumber
+    .incbin "baserom_jp.gba", 0x89424, 0x89448 - 0x89424
+    .word gText_Carpenter_ThreeDayConfirmation
+    .incbin "baserom_jp.gba", 0x8944C, 0x8947C - 0x8944C
+    .word gText_Carpenter_CannotAcceptAnotherJob
+    .incbin "baserom_jp.gba", 0x89480, 0x89570 - 0x89480
+    .word gText_Carpenter_CannotAcceptAnotherJob
+    .incbin "baserom_jp.gba", 0x89574, 0x8966C - 0x89574
+    .word gText_Carpenter_CannotAcceptAnotherJob
+    .incbin "baserom_jp.gba", 0x89670, 0x89760 - 0x89670
+    .word gText_Carpenter_NeedAnythingElse
+    .incbin "baserom_jp.gba", 0x89764, 0x89788 - 0x89764
+    .word gText_Carpenter_AreYouSureNow
+    .incbin "baserom_jp.gba", 0x8978C, 0x898C0 - 0x8978C
+    .word gText_Carpenter_SameCurrentShape
+    .incbin "baserom_jp.gba", 0x898C4, 0x89924 - 0x898C4
+    .word gText_Carpenter_InsufficientGold
+    .incbin "baserom_jp.gba", 0x89928, 0x89958 - 0x89928
+    .word gText_Carpenter_InsufficientLumber
+    .incbin "baserom_jp.gba", 0x8995C, 0x8997C - 0x8995C
+    .word gText_Carpenter_ThreeDayConfirmation
+    .incbin "baserom_jp.gba", 0x89980, 0x89A5C - 0x89980
+    .word gText_Carpenter_StoreLumber
+    .incbin "baserom_jp.gba", 0x89A60, 0x89AD0 - 0x89A60
+    .word gText_Carpenter_DeliveryAll
+    .incbin "baserom_jp.gba", 0x89AD4, 0x89AE0 - 0x89AD4
+    .word gText_Carpenter_DeliverySome
+    .incbin "baserom_jp.gba", 0x89AE4, 0x89B30 - 0x89AE4
+    .word gText_Carpenter_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x89B34, 0x89C84 - 0x89B34
+    .word gText_Carpenter_Build
+    .word gText_Carpenter_DontBuild
+    .incbin "baserom_jp.gba", 0x89C8C, 0x89CB0 - 0x89C8C
+    .word gText_Carpenter_Upgrade
+    .word gText_Carpenter_DontUpgrade
+    .incbin "baserom_jp.gba", 0x89CB8, 0x89DB0 - 0x89CB8
+    .word gText_Carpenter_StartUpgradeTomorrow
+    .incbin "baserom_jp.gba", 0x89DB4, 0x89DD4 - 0x89DB4
+    .word gText_Carpenter_AreYouSureNow
+    .incbin "baserom_jp.gba", 0x89DD8, 0x89E14 - 0x89DD8
+    .word gText_Carpenter_Upgrade
+    .word gText_Carpenter_DontUpgrade
+    .incbin "baserom_jp.gba", 0x89E1C, 0x89ED4 - 0x89E1C
+    .word gText_Carpenter_StartUpgradeTomorrow
+    .incbin "baserom_jp.gba", 0x89ED8, 0x89EF8 - 0x89ED8
+    .word gText_Carpenter_AreYouSureNow
+    .incbin "baserom_jp.gba", 0x89EFC, 0x89F28 - 0x89EFC
+    .word gText_Carpenter_NeedAnythingMore
+    .incbin "baserom_jp.gba", 0x89F2C, 0x8A0C4 - 0x89F2C
+    .word gText_LivestockShop_PageBreak
+    .incbin "baserom_jp.gba", 0x8A0C8, 0x8AB00 - 0x8A0C8
+    .word gText_LivestockShop_Empty
+    .word gText_LivestockShop_StatusSick
+    .incbin "baserom_jp.gba", 0x8AB08, 0x8AB48 - 0x8AB08
+    .word gText_LivestockShop_StatusUnhappy
+    .incbin "baserom_jp.gba", 0x8AB4C, 0x8AC68 - 0x8AB4C
+    .word gText_LivestockShop_StatusHealthy
+    .incbin "baserom_jp.gba", 0x8AC6C, 0x8AC70 - 0x8AC6C
+    .word gText_LivestockShop_StatusSpacer
+    .word gText_LivestockShop_AgeSingular
+    .incbin "baserom_jp.gba", 0x8AC78, 0x8AD24 - 0x8AC78
+    .word gText_LivestockShop_Spring
+    .incbin "baserom_jp.gba", 0x8AD28, 0x8AD3C - 0x8AD28
+    .word gText_LivestockShop_Summer
+    .incbin "baserom_jp.gba", 0x8AD40, 0x8AD54 - 0x8AD40
+    .word gText_LivestockShop_Autumn
+    .incbin "baserom_jp.gba", 0x8AD58, 0x8AECC - 0x8AD58
+    .word gText_LivestockShop_Winter
+    .word gText_LivestockShop_StatusSpacer
+    .word gText_LivestockShop_DailySellingPrice
+    .incbin "baserom_jp.gba", 0x8AED8, 0x8AF30 - 0x8AED8
+    .word gText_LivestockShop_StatusSick
+    .incbin "baserom_jp.gba", 0x8AF34, 0x8AF74 - 0x8AF34
+    .word gText_LivestockShop_StatusUnhappy
+    .incbin "baserom_jp.gba", 0x8AF78, 0x8B094 - 0x8AF78
+    .word gText_LivestockShop_StatusHealthy
+    .incbin "baserom_jp.gba", 0x8B098, 0x8B09C - 0x8B098
+    .word gText_LivestockShop_StatusSpacer
+    .word gText_LivestockShop_AgeSingular
+    .incbin "baserom_jp.gba", 0x8B0A4, 0x8B150 - 0x8B0A4
+    .word gText_LivestockShop_Spring
+    .incbin "baserom_jp.gba", 0x8B154, 0x8B168 - 0x8B154
+    .word gText_LivestockShop_Summer
+    .incbin "baserom_jp.gba", 0x8B16C, 0x8B180 - 0x8B16C
+    .word gText_LivestockShop_Autumn
+    .incbin "baserom_jp.gba", 0x8B184, 0x8B378 - 0x8B184
+    .word gText_LivestockShop_Winter
+    .word gText_LivestockShop_StatusSpacer
+    .word gText_LivestockShop_SecondaryDailySellingPrice
+    .word gText_LivestockShop_Currency
+    .incbin "baserom_jp.gba", 0x8B388, 0x8B9F8 - 0x8B388
+    .word gText_LivestockShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x8B9FC, 0x8BA24 - 0x8B9FC
+    .word gText_LivestockShop_FeedBinFull
+    .incbin "baserom_jp.gba", 0x8BA28, 0x8BB40 - 0x8BA28
+    .word gText_LivestockShop_BlankLinePair
+    .incbin "baserom_jp.gba", 0x8BB44, 0x8BB80 - 0x8BB44
+    .word gText_LivestockShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x8BB84, 0x8BC3C - 0x8BB84
+    .word gText_LivestockShop_InventoryFull
+    .incbin "baserom_jp.gba", 0x8BC40, 0x8BE08 - 0x8BC40
+    .word gText_LivestockShop_BlankLinePair
+    .incbin "baserom_jp.gba", 0x8BE0C, 0x8BE64 - 0x8BE0C
+    .word gText_LivestockShop_InsufficientGold
+    .incbin "baserom_jp.gba", 0x8BE68, 0x8BEA0 - 0x8BE68
+    .word gText_LivestockShop_BarnFull
+    .incbin "baserom_jp.gba", 0x8BEA4, 0x8BEC8 - 0x8BEA4
+    .word gText_LivestockShop_NameAnimalPrompt
+    .incbin "baserom_jp.gba", 0x8BECC, 0x8BF64 - 0x8BECC
+    .word gText_LivestockShop_NoCowsToSell
+    .incbin "baserom_jp.gba", 0x8BF68, 0x8C09C - 0x8BF68
+    .word gText_LivestockShop_NoSheepToSell
+    .incbin "baserom_jp.gba", 0x8C0A0, 0x8C1E0 - 0x8C0A0
+    .word gText_LivestockShop_ComeAgain
+    .incbin "baserom_jp.gba", 0x8C1E4, 0x8C204 - 0x8C1E4
+    .word gText_LivestockShop_PurchaseConfirmation
+    .incbin "baserom_jp.gba", 0x8C208, 0x8C308 - 0x8C208
+    .word gText_LivestockShop_PricePromptSuffix
+    .word gText_LivestockShop_Yes
+    .word gText_LivestockShop_No
+    .incbin "baserom_jp.gba", 0x8C314, 0x8C400 - 0x8C314
+    .word gText_LivestockShop_FeedPurchaseComplete
+    .incbin "baserom_jp.gba", 0x8C404, 0x8C4F0 - 0x8C404
+    .word gText_LivestockShop_PurchaseDeliveryPartial
+    .incbin "baserom_jp.gba", 0x8C4F4, 0x8C500 - 0x8C4F4
+    .word gText_LivestockShop_PurchaseDeliveryAll
+    .incbin "baserom_jp.gba", 0x8C504, 0x8C524 - 0x8C504
+    .word gText_LivestockShop_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x8C528, 0x8C5FC - 0x8C528
+    .word gText_LivestockShop_PurchaseComplete
+    .incbin "baserom_jp.gba", 0x8C600, 0x8C62C - 0x8C600
+    .word gText_LivestockShop_InventoryFull
+    .incbin "baserom_jp.gba", 0x8C630, 0x8C714 - 0x8C630
+    .word gText_LivestockShop_PurchaseDeliveryAll
+    .incbin "baserom_jp.gba", 0x8C718, 0x8C7EC - 0x8C718
+    .word gText_LivestockShop_Empty
+    .incbin "baserom_jp.gba", 0x8C7F0, 0x8C880 - 0x8C7F0
+    .word gText_LivestockShop_Empty
+    .incbin "baserom_jp.gba", 0x8C884, 0x8C8F8 - 0x8C884
+    .word gText_LivestockShop_AnimalPurchaseComplete
+    .incbin "baserom_jp.gba", 0x8C8FC, 0x8C928 - 0x8C8FC
+    .word gText_LivestockShop_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x8C92C, 0x8C9C4 - 0x8C92C
+    .word gText_LivestockShop_PurchaseMorePrompt
+    .incbin "baserom_jp.gba", 0x8C9C8, 0x8CB28 - 0x8C9C8
+    .word gText_LivestockShop_Empty
+    .word gText_LivestockShop_AnimalSalePrefix
+    .word gText_LivestockShop_AnimalDelivery
+    .incbin "baserom_jp.gba", 0x8CB34, 0x8D0F0 - 0x8CB34
+    .word gText_Fridge_EmptyDescription
+    .incbin "baserom_jp.gba", 0x8D0F4, 0x8D538 - 0x8D0F4
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8D53C, 0x8D5F0 - 0x8D53C
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8D5F4, 0x8D760 - 0x8D5F4
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8D764, 0x8D81C - 0x8D764
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8D820, 0x8DB64 - 0x8D820
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8DB68, 0x8DC90 - 0x8DB68
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8DC94, 0x8DDA0 - 0x8DC94
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8DDA4, 0x8DF8C - 0x8DDA4
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8DF90, 0x8E0E0 - 0x8DF90
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x8E0E4, 0x8EDA8 - 0x8E0E4
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_jp.gba", 0x8EDB0, 0x8EDE4 - 0x8EDB0
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_jp.gba", 0x8EDEC, 0x8EEA4 - 0x8EDEC
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_jp.gba", 0x8EEAC, 0x8EEC4 - 0x8EEAC
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_jp.gba", 0x8EECC, 0x8EF24 - 0x8EECC
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_jp.gba", 0x8EF2C, 0x8F234 - 0x8EF2C
+    .word gText_Fridge_Items
+    .word gText_Fridge_Title
+    .incbin "baserom_jp.gba", 0x8F23C, 0x8F4EC - 0x8F23C
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_jp.gba", 0x8F4F4, 0x9057C - 0x8F4F4
+    .word gText_HomeStorage_ConfirmationYes
+    .word gText_HomeStorage_ConfirmationNo
+    .incbin "baserom_jp.gba", 0x90584, 0x90644 - 0x90584
+    .word gText_HomeStorage_ConfirmationYes
+    .word gText_HomeStorage_ConfirmationNo
+    .incbin "baserom_jp.gba", 0x9064C, 0x90678 - 0x9064C
+    .word gText_HomeStorage_ConfirmationYes
+    .word gText_HomeStorage_ConfirmationNo
+    .incbin "baserom_jp.gba", 0x90680, 0x90B20 - 0x90680
+    .word gText_HomeStorage_EmptyDescription
+    .incbin "baserom_jp.gba", 0x90B24, 0x90D58 - 0x90B24
+    .word gText_HomeStorage_CategoryTools
+    .word gText_HomeStorage_CategoryItems
+    .incbin "baserom_jp.gba", 0x90D60, 0x91430 - 0x90D60
+    .word gText_Shelf_EmptyDescription
+    .incbin "baserom_jp.gba", 0x91434, 0x91868 - 0x91434
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x9186C, 0x9190C - 0x9186C
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x91910, 0x91A64 - 0x91910
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x91A68, 0x91B20 - 0x91A68
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x91B24, 0x91E48 - 0x91B24
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x91E4C, 0x91F48 - 0x91E4C
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x91F4C, 0x92034 - 0x91F4C
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x92038, 0x9220C - 0x92038
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x92210, 0x92358 - 0x92210
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_jp.gba", 0x9235C, 0x92EF0 - 0x9235C
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_jp.gba", 0x92EF8, 0x92F2C - 0x92EF8
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_jp.gba", 0x92F34, 0x92FC4 - 0x92F34
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_jp.gba", 0x92FCC, 0x92FE4 - 0x92FCC
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_jp.gba", 0x92FEC, 0x930B8 - 0x92FEC
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_jp.gba", 0x930C0, 0x933CC - 0x930C0
+    .word gText_Shelf_Items
+    .word gText_Shelf_Title
+    .incbin "baserom_jp.gba", 0x933D4, 0x93684 - 0x933D4
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_jp.gba", 0x9368C, 0x93AE0 - 0x9368C
+    .word gText_ToolChest_EmptyDescription
+    .incbin "baserom_jp.gba", 0x93AE4, 0x9562C - 0x93AE4
+    .word gText_ToolChest_HeaderTools
+    .word gText_ToolChest_Title
+    .incbin "baserom_jp.gba", 0x95634, 0x95E0C - 0x95634
+    .word gText_BlacksmithUpgrade_EmptyDescription
+    .incbin "baserom_jp.gba", 0x95E10, 0x96244 - 0x95E10
+    .word gText_BlacksmithUpgrade_Tools
+    .word gText_BlacksmithUpgrade_Items
+    .incbin "baserom_jp.gba", 0x9624C, 0x963EC - 0x9624C
+    .word gText_BlacksmithUpgrade_SelectTool
+    .incbin "baserom_jp.gba", 0x963F0, 0x96458 - 0x963F0
+    .word gText_BlacksmithUpgrade_CursedTool
+    .incbin "baserom_jp.gba", 0x9645C, 0x964F0 - 0x9645C
+    .word gText_BlacksmithUpgrade_SelectOre
+    .incbin "baserom_jp.gba", 0x964F4, 0x9651C - 0x964F4
+    .word gText_BlacksmithUpgrade_CannotUpgradeTool
+    .incbin "baserom_jp.gba", 0x96520, 0x965C0 - 0x96520
+    .word gText_BlacksmithUpgrade_CursedTool
+    .incbin "baserom_jp.gba", 0x965C4, 0x96690 - 0x965C4
+    .word gText_BlacksmithUpgrade_SelectOre
+    .incbin "baserom_jp.gba", 0x96694, 0x966BC - 0x96694
+    .word gText_BlacksmithUpgrade_CannotUpgradeTool
+    .incbin "baserom_jp.gba", 0x966C0, 0x96748 - 0x966C0
+    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
+    .incbin "baserom_jp.gba", 0x9674C, 0x967EC - 0x9674C
+    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
+    .incbin "baserom_jp.gba", 0x967F0, 0x968E4 - 0x967F0
+    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
+    .incbin "baserom_jp.gba", 0x968E8, 0x9695C - 0x968E8
+    .word gText_SceneBlacksmithUpgrade_09
+    .incbin "baserom_jp.gba", 0x96960, 0x96A4C - 0x96960
+    .word gText_BlacksmithUpgrade_InsufficientExperience
+    .incbin "baserom_jp.gba", 0x96A50, 0x96A7C - 0x96A50
+    .word gText_BlacksmithUpgrade_AlreadyUpgradedWithOre
+    .incbin "baserom_jp.gba", 0x96A80, 0x96AA8 - 0x96A80
+    .word gText_BlacksmithUpgrade_DowngradeConfirmation
+    .incbin "baserom_jp.gba", 0x96AAC, 0x96D00 - 0x96AAC
+    .word gText_BlacksmithUpgrade_WorkOrderPrefix
+    .word gText_BlacksmithUpgrade_WorkOrderGoldSuffix
+    .word gText_BlacksmithUpgrade_WorkOrderDaySuffix
+    .incbin "baserom_jp.gba", 0x96D0C, 0x96D10 - 0x96D0C
+    .word gText_BlacksmithUpgrade_InsufficientGoldPageBreak
+    .word gText_BlacksmithUpgrade_InsufficientGold
+    .incbin "baserom_jp.gba", 0x96D18, 0x96D7C - 0x96D18
+    .word gText_BlacksmithUpgrade_ResultYes
+    .word gText_BlacksmithUpgrade_ResultNo
+    .incbin "baserom_jp.gba", 0x96D84, 0x96E6C - 0x96D84
+    .word gText_SceneBlacksmithUpgrade_09
+    .incbin "baserom_jp.gba", 0x96E70, 0x97470 - 0x96E70
+    .word gText_GiftWrap_EmptyDescription
+    .incbin "baserom_jp.gba", 0x97474, 0x97528 - 0x97474
+    .word gText_GiftWrap_CannotWrap
+    .incbin "baserom_jp.gba", 0x9752C, 0x97554 - 0x9752C
+    .word gText_GiftWrap_Confirm
+    .word gText_GiftWrap_Yes
+    .word gText_GiftWrap_No
+    .incbin "baserom_jp.gba", 0x97560, 0x9758C - 0x97560
+    .word gText_GiftWrap_CannotWrap
+    .incbin "baserom_jp.gba", 0x97590, 0x975D4 - 0x97590
+    .word gText_GiftWrap_Confirm
+    .word gText_GiftWrap_Yes
+    .word gText_GiftWrap_No
+    .incbin "baserom_jp.gba", 0x975E0, 0x97604 - 0x975E0
+    .word gText_GiftWrap_DogWarning
+    .incbin "baserom_jp.gba", 0x97608, 0x97694 - 0x97608
+    .word gText_GiftWrap_CannotWrap
+    .incbin "baserom_jp.gba", 0x97698, 0x976C8 - 0x97698
+    .word gText_GiftWrap_Confirm
+    .word gText_GiftWrap_Yes
+    .word gText_GiftWrap_No
+    .incbin "baserom_jp.gba", 0x976D4, 0x97994 - 0x976D4
+    .word gText_GiftWrap_Tools
+    .word gText_GiftWrap_Items
+    .incbin "baserom_jp.gba", 0x9799C, 0x97AA8 - 0x9799C
+    .word gText_GiftWrap_Recommendation
+    .incbin "baserom_jp.gba", 0x97AAC, 0x97AF8 - 0x97AAC
+    .word gText_GiftWrap_Complete
+    .incbin "baserom_jp.gba", 0x97AFC, 0x97B18 - 0x97AFC
+    .word gText_GiftWrap_SelectItem
+    .incbin "baserom_jp.gba", 0x97B1C, 0x97FE4 - 0x97B1C
+    .word gText_LinkCommunication_QuitCommunication
+    .incbin "baserom_jp.gba", 0x97FE8, 0x98000 - 0x97FE8
+    .word gText_LinkCommunication_OtherPlayerCanceled
+    .incbin "baserom_jp.gba", 0x98004, 0x98034 - 0x98004
+    .word gText_LinkCommunication_IncompatibleGameData
+    .incbin "baserom_jp.gba", 0x98038, 0x98088 - 0x98038
+    .word gText_LinkCommunication_ExchangeRestriction
+    .incbin "baserom_jp.gba", 0x9808C, 0x980E0 - 0x9808C
+    .word gText_LinkCommunication_ActionQuestion
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_jp.gba", 0x980EC, 0x98148 - 0x980EC
+    .word gText_LinkCommunication_Declined
+    .incbin "baserom_jp.gba", 0x9814C, 0x9830C - 0x9814C
+    .word gText_LinkCommunication_Complete
+    .incbin "baserom_jp.gba", 0x98310, 0x9838C - 0x98310
+    .word gText_LinkCommunication_QuitCommunication
+    .incbin "baserom_jp.gba", 0x98390, 0x983C0 - 0x98390
+    .word gText_LinkCommunication_QuitCommunication
+    .incbin "baserom_jp.gba", 0x983C4, 0x98554 - 0x983C4
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_jp.gba", 0x9855C, 0x985C8 - 0x9855C
+    .word gText_LinkCommunication_DataExchangeFailed
+    .incbin "baserom_jp.gba", 0x985CC, 0x985F0 - 0x985CC
+    .word gText_LinkCommunication_NowSendingData
+    .incbin "baserom_jp.gba", 0x985F4, 0x98630 - 0x985F4
+    .word gText_LinkCommunication_WaitingForOtherPlayer
+    .incbin "baserom_jp.gba", 0x98634, 0x9867C - 0x98634
+    .word gText_LinkCommunication_ProceedQuestion
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_jp.gba", 0x98688, 0x986F0 - 0x98688
+    .word gText_LinkCommunication_CannotResendPreviousData
+    .incbin "baserom_jp.gba", 0x986F4, 0x98718 - 0x986F4
+    .word gText_LinkCommunication_TestingConnection
+    .incbin "baserom_jp.gba", 0x9871C, 0x98740 - 0x9871C
+    .word gText_LinkCommunication_SendingGameData
+    .incbin "baserom_jp.gba", 0x98744, 0x98780 - 0x98744
+    .word gText_LinkCommunication_Waiting
+    .incbin "baserom_jp.gba", 0x98784, 0x9A9BC - 0x98784
+    .word gText_Cooking_SeasoningSet
+    .incbin "baserom_jp.gba", 0x9A9C0, 0x9AC08 - 0x9A9C0
+    .word gText_Cooking_CompleteUtensilSelection
+    .incbin "baserom_jp.gba", 0x9AC0C, 0x9B160 - 0x9AC0C
+    .word gText_Cooking_WrappedGiftDescription
+    .incbin "baserom_jp.gba", 0x9B164, 0x9C858 - 0x9B164
+    .word gText_Cooking_FollowRecipe
+    .word gText_Cooking_ImproviseRecipe
+    .word gText_Cooking_MakeAnotherRecipe
+    .incbin "baserom_jp.gba", 0x9C864, 0x9C880 - 0x9C864
+    .word gText_Cooking_NotEnoughIngredients
+    .word gText_Cooking_ImproviseRecipe
+    .word gText_Cooking_MakeAnotherRecipe
+    .incbin "baserom_jp.gba", 0x9C88C, 0x9C8AC - 0x9C88C
+    .word gText_Cooking_UseTheseIngredients
+    .word gText_Cooking_RestartIngredients
+    .word gText_Cooking_RestartUtensils
+    .incbin "baserom_jp.gba", 0x9C8B8, 0x9C8D0 - 0x9C8B8
+    .word gText_Cooking_ResultFailure
+    .incbin "baserom_jp.gba", 0x9C8D4, 0x9C8DC - 0x9C8D4
+    .word gText_Cooking_ResultSuccessNewRecipe
+    .incbin "baserom_jp.gba", 0x9C8E0, 0x9C8F4 - 0x9C8E0
+    .word gText_Cooking_ResultSuccess
+    .incbin "baserom_jp.gba", 0x9C8F8, 0x9C928 - 0x9C8F8
+    .word gText_Cooking_ResultSuccess
+    .incbin "baserom_jp.gba", 0x9C92C, 0x9C954 - 0x9C92C
+    .word gText_Cooking_ResultComparison
+    .incbin "baserom_jp.gba", 0x9C958, 0x9C97C - 0x9C958
+    .word gText_Cooking_Recipe_MakeThis
+    .word gText_Cooking_Recipe_LeaveAsIs
+    .word gText_Cooking_Recipe_ViewCurrent
+    .incbin "baserom_jp.gba", 0x9C988, 0x9C9B0 - 0x9C988
+    .word gText_Cooking_Recipe_Rewrite
+    .word gText_Cooking_Recipe_LeaveAsIs_2
+    .word gText_Cooking_Recipe_ViewNew
+    .incbin "baserom_jp.gba", 0x9C9BC, 0x9C9E4 - 0x9C9BC
+    .word gText_Cooking_Recipe_IngredientsRequired
+    .incbin "baserom_jp.gba", 0x9C9E8, 0x9CDC8 - 0x9C9E8
+    .word gText_Cooking_Recipe_ListTitle
+    .incbin "baserom_jp.gba", 0x9CDCC, 0x9D598 - 0x9CDCC
+    .word gText_Cooking_Recipe_Utensils
+    .incbin "baserom_jp.gba", 0x9D59C, 0x9D5A4 - 0x9D59C
+    .word gText_Cooking_Recipe_Ingredients
+    .incbin "baserom_jp.gba", 0x9D5A8, 0x9D9D4 - 0x9D5A8
+    .word gText_Cooking_Recipe_Utensils
+    .incbin "baserom_jp.gba", 0x9D9D8, 0x9D9E8 - 0x9D9D8
+    .word gText_Cooking_Recipe_SelectionNames
+    .incbin "baserom_jp.gba", 0x9D9EC, 0x9E134 - 0x9D9EC
+    .word gText_Cooking_Recipe_UseIngredients
+    .incbin "baserom_jp.gba", 0x9E138, 0x9E49C - 0x9E138
+    .word gText_Cooking_Recipe_Empty
+    .incbin "baserom_jp.gba", 0x9E4A0, 0x9E4AC - 0x9E4A0
+    .word gText_Cooking_Recipe_StorageHeader
+    .incbin "baserom_jp.gba", 0x9E4B0, 0xE0DC4 - 0x9E4B0
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -120,7 +818,32 @@ _start:
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
-    .incbin "baserom_jp.gba", 0xE19E4, 0xEDA1C - 0xE19E4
+    .incbin "baserom_jp.gba", 0xE19E4, 0xEB65C - 0xE19E4
+    .word gText_LinkCommunication_Waiting
+    .incbin "baserom_jp.gba", 0xEB660, 0xEB69C - 0xEB660
+    .word gText_LinkCommunication_SendingGameData
+    .incbin "baserom_jp.gba", 0xEB6A0, 0xEB6C4 - 0xEB6A0
+    .word gText_LinkCommunication_TestingConnection
+    .incbin "baserom_jp.gba", 0xEB6C8, 0xEB700 - 0xEB6C8
+    .word gText_LinkCommunication_CannotResendPreviousData
+    .incbin "baserom_jp.gba", 0xEB704, 0xEB744 - 0xEB704
+    .word gText_LinkCommunication_ProceedQuestion
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_jp.gba", 0xEB750, 0xEB7A8 - 0xEB750
+    .word gText_LinkCommunication_WaitingForOtherPlayer
+    .incbin "baserom_jp.gba", 0xEB7AC, 0xEB7E4 - 0xEB7AC
+    .word gText_LinkCommunication_NowSendingData
+    .incbin "baserom_jp.gba", 0xEB7E8, 0xEB828 - 0xEB7E8
+    .word gText_LinkCommunication_DataExchangeFailed
+    .incbin "baserom_jp.gba", 0xEB82C, 0xEB870 - 0xEB82C
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_jp.gba", 0xEB878, 0xEBBFC - 0xEB878
+    .word gText_StaminaRecoveryStatus
+    .incbin "baserom_jp.gba", 0xEBC00, 0xEBC14 - 0xEBC00
+    .word gText_FatigueRecoveryStatus
+    .incbin "baserom_jp.gba", 0xEBC18, 0xEDA1C - 0xEBC18
 .else
     .incbin "baserom_us.gba", 0x0, 0x3B38 - 0x0
     .word gText_NewGameMenu2_Year
@@ -182,11 +905,17 @@ _start:
     .word gText_NewGameNameEntry_Page2Buttons
     .incbin "baserom_us.gba", 0x6764, 0x67C0 - 0x6764
     .word gText_NewGameNameEntry_Page2Buttons
-    .incbin "baserom_us.gba", 0x67C4, 0x7090 - 0x67C4
+    .incbin "baserom_us.gba", 0x67C4, 0x6C2C - 0x67C4
+    .word gNewGameNameEntryCharacterRows
+    .incbin "baserom_us.gba", 0x6C30, 0x7090 - 0x6C30
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_us.gba", 0x709C, 0x11950 - 0x709C
+    .incbin "baserom_us.gba", 0x709C, 0xE370 - 0x709C
+    .word gText_Calendar_SeasonNames
+    .incbin "baserom_us.gba", 0xE374, 0xE390 - 0xE374
+    .word gText_Calendar_WeekdayNames
+    .incbin "baserom_us.gba", 0xE394, 0x11950 - 0xE394
     .word gText_LoadError
     .incbin "baserom_us.gba", 0x11954, 0x11A94 - 0x11954
     .word gText_AnimalMemorial_LineBreak
@@ -231,7 +960,704 @@ _start:
     .word gText_EmptyUiLabel
     .incbin "baserom_us.gba", 0x3B8A8, 0x3B920 - 0x3B8A8
     .word gText_UnnamedSetting
-    .incbin "baserom_us.gba", 0x3B924, 0xE12B4 - 0x3B924
+    .incbin "baserom_us.gba", 0x3B924, 0x7EC74 - 0x3B924
+    .word gText_ReferencePage_Menu
+    .incbin "baserom_us.gba", 0x7EC78, 0x80054 - 0x7EC78
+    .word gText_PoultryShop_PageBreak
+    .incbin "baserom_us.gba", 0x80058, 0x8086C - 0x80058
+    .word gText_PoultryShop_Empty
+    .incbin "baserom_us.gba", 0x80870, 0x80924 - 0x80870
+    .word gText_PoultryShop_StatusSick
+    .incbin "baserom_us.gba", 0x80928, 0x80970 - 0x80928
+    .word gText_ScenePoultryFarmShop_Unhealthy
+    .incbin "baserom_us.gba", 0x80974, 0x80A84 - 0x80974
+    .word gText_PoultryShop_StatusHealthy
+    .word gText_PoultryShop_StatusSpacer
+    .word gText_ScenePoultryFarmShop_Age
+    .incbin "baserom_us.gba", 0x80A90, 0x80B38 - 0x80A90
+    .word gText_PoultryShop_Spring
+    .incbin "baserom_us.gba", 0x80B3C, 0x80B48 - 0x80B3C
+    .word gText_PoultryShop_Summer
+    .incbin "baserom_us.gba", 0x80B4C, 0x80B58 - 0x80B4C
+    .word gText_PoultryShop_Autumn
+    .incbin "baserom_us.gba", 0x80B5C, 0x80D4C - 0x80B5C
+    .word gText_PoultryShop_Winter
+    .word gText_PoultryShop_StatusSpacer
+    .word gText_PoultryShop_DailySellingPrice
+    .incbin "baserom_us.gba", 0x80D58, 0x80D5C - 0x80D58
+    .word gText_PoultryShop_Currency
+    .incbin "baserom_us.gba", 0x80D60, 0x811C0 - 0x80D60
+    .word gText_PoultryShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x811C4, 0x811EC - 0x811C4
+    .word gText_PoultryShop_FeedBinFull
+    .incbin "baserom_us.gba", 0x811F0, 0x81364 - 0x811F0
+    .word gText_PoultryShop_BlankLinePair
+    .incbin "baserom_us.gba", 0x81368, 0x813A8 - 0x81368
+    .word gText_PoultryShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x813AC, 0x81448 - 0x813AC
+    .word gText_PoultryShop_InventoryFull
+    .incbin "baserom_us.gba", 0x8144C, 0x81614 - 0x8144C
+    .word gText_PoultryShop_BlankLinePair
+    .incbin "baserom_us.gba", 0x81618, 0x81660 - 0x81618
+    .word gText_PoultryShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x81664, 0x816C0 - 0x81664
+    .word gText_PoultryShop_CoopFull
+    .incbin "baserom_us.gba", 0x816C4, 0x816E4 - 0x816C4
+    .word gText_PoultryShop_NameChickenPrompt
+    .incbin "baserom_us.gba", 0x816E8, 0x81768 - 0x816E8
+    .word gText_PoultryShop_NoChickensToSell
+    .incbin "baserom_us.gba", 0x8176C, 0x81890 - 0x8176C
+    .word gText_PoultryShop_NotInterested
+    .incbin "baserom_us.gba", 0x81894, 0x818B4 - 0x81894
+    .word gText_PoultryShop_PurchaseDeclined
+    .incbin "baserom_us.gba", 0x818B8, 0x819E8 - 0x818B8
+    .word gText_ScenePoultryFarmShop_Offer
+    .word gText_PoultryShop_Currency
+    .word gText_PoultryShop_Yes
+    .word gText_PoultryShop_No
+    .incbin "baserom_us.gba", 0x819F8, 0x81AEC - 0x819F8
+    .word gText_PoultryShop_FeedPurchaseComplete
+    .incbin "baserom_us.gba", 0x81AF0, 0x81BBC - 0x81AF0
+    .word gText_ScenePoultryFarmShop_PurchaseThanks
+    .incbin "baserom_us.gba", 0x81BC0, 0x81BCC - 0x81BC0
+    .word gText_PoultryShop_MedicinePurchaseComplete
+    .incbin "baserom_us.gba", 0x81BD0, 0x81BF4 - 0x81BD0
+    .word gText_PoultryShop_PurchaseComplete
+    .incbin "baserom_us.gba", 0x81BF8, 0x81D24 - 0x81BF8
+    .word gText_PoultryShop_Empty
+    .incbin "baserom_us.gba", 0x81D28, 0x81D5C - 0x81D28
+    .word gText_PoultryShop_ChickenPurchaseComplete
+    .incbin "baserom_us.gba", 0x81D60, 0x81D8C - 0x81D60
+    .word gText_PoultryShop_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x81D90, 0x81E28 - 0x81D90
+    .word gText_PoultryShop_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x81E2C, 0x81EB4 - 0x81E2C
+    .word gText_PoultryShop_ChickenSold
+    .incbin "baserom_us.gba", 0x81EB8, 0x82790 - 0x81EB8
+    .word gText_Supermarket_EquipmentCapacityFull
+    .incbin "baserom_us.gba", 0x82794, 0x828EC - 0x82794
+    .word gText_Supermarket_BlankLinePair
+    .incbin "baserom_us.gba", 0x828F0, 0x82918 - 0x828F0
+    .word gText_Supermarket_InsufficientGold
+    .incbin "baserom_us.gba", 0x8291C, 0x82950 - 0x8291C
+    .word gText_Supermarket_ThankYou
+    .incbin "baserom_us.gba", 0x82954, 0x82988 - 0x82954
+    .word gText_Supermarket_PurchaseConfirmation
+    .incbin "baserom_us.gba", 0x8298C, 0x829BC - 0x8298C
+    .word gText_Supermarket_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x829C0, 0x82B30 - 0x829C0
+    .word gText_Supermarket_EquipmentDelivery
+    .incbin "baserom_us.gba", 0x82B34, 0x82B40 - 0x82B34
+    .word gText_SceneSupermarket_Delivery
+    .incbin "baserom_us.gba", 0x82B44, 0x82B6C - 0x82B44
+    .word gText_Supermarket_ThankYou
+    .incbin "baserom_us.gba", 0x82B70, 0x830FC - 0x82B70
+    .word gText_Supermarket_BlankLinePair
+    .incbin "baserom_us.gba", 0x83100, 0x83210 - 0x83100
+    .word gText_Supermarket_ThankYou
+    .incbin "baserom_us.gba", 0x83214, 0x83238 - 0x83214
+    .word gText_SceneSupermarket_Delivery
+    .incbin "baserom_us.gba", 0x8323C, 0x8325C - 0x8323C
+    .word gText_Supermarket_FoodDelivery
+    .incbin "baserom_us.gba", 0x83260, 0x83290 - 0x83260
+    .word gText_Supermarket_FoodPurchaseConfirmation
+    .incbin "baserom_us.gba", 0x83294, 0x838B0 - 0x83294
+    .word gText_Clinic_InventoryFull
+    .incbin "baserom_us.gba", 0x838B4, 0x83A08 - 0x838B4
+    .word gText_Clinic_BlankLinePair
+    .incbin "baserom_us.gba", 0x83A0C, 0x83A34 - 0x83A0C
+    .word gText_Clinic_InsufficientGold
+    .incbin "baserom_us.gba", 0x83A38, 0x83A60 - 0x83A38
+    .word gText_Clinic_NoAdditionalPurchase
+    .incbin "baserom_us.gba", 0x83A64, 0x83A98 - 0x83A64
+    .word gText_Clinic_NoPurchaseRestAdvice
+    .incbin "baserom_us.gba", 0x83A9C, 0x83ACC - 0x83A9C
+    .word gText_Clinic_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x83AD0, 0x83BE4 - 0x83AD0
+    .word gText_Clinic_Delivery
+    .incbin "baserom_us.gba", 0x83BE8, 0x83C00 - 0x83BE8
+    .word gText_Clinic_DeliveryPartial
+    .incbin "baserom_us.gba", 0x83C04, 0x83C2C - 0x83C04
+    .word gText_Clinic_PurchaseComplete
+    .incbin "baserom_us.gba", 0x83C30, 0x84310 - 0x83C30
+    .word gText_InnShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x84314, 0x8434C - 0x84314
+    .word gText_InnShop_NoOrder
+    .incbin "baserom_us.gba", 0x84350, 0x843E8 - 0x84350
+    .word gText_InnShop_OrderComplete
+    .incbin "baserom_us.gba", 0x843EC, 0x84C58 - 0x843EC
+    .word gText_WonShop_ToolCapacityFull
+    .incbin "baserom_us.gba", 0x84C5C, 0x84E58 - 0x84C5C
+    .word gText_WonShop_ItemCapacityFull
+    .incbin "baserom_us.gba", 0x84E5C, 0x84E68 - 0x84E5C
+    .word gText_WonShop_BlankLinePair
+    .incbin "baserom_us.gba", 0x84E6C, 0x84F08 - 0x84E6C
+    .word gText_WonShop_Delivery
+    .incbin "baserom_us.gba", 0x84F0C, 0x84F18 - 0x84F0C
+    .word gText_WonShop_DeliveryMultiple
+    .incbin "baserom_us.gba", 0x84F1C, 0x84FF0 - 0x84F1C
+    .word gText_WonShop_PurchaseComplete
+    .incbin "baserom_us.gba", 0x84FF4, 0x85024 - 0x84FF4
+    .word gText_WonShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x85028, 0x8505C - 0x85028
+    .word gText_WonShop_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x85060, 0x85094 - 0x85060
+    .word gText_WonShop_NoPurchase
+    .incbin "baserom_us.gba", 0x85098, 0x850C8 - 0x85098
+    .word gText_WonShop_NoAdditionalPurchase
+    .incbin "baserom_us.gba", 0x850CC, 0x8522C - 0x850CC
+    .word gText_WonShop_Delivery
+    .incbin "baserom_us.gba", 0x85230, 0x8523C - 0x85230
+    .word gText_WonShop_DeliveryMultiple
+    .incbin "baserom_us.gba", 0x85240, 0x85268 - 0x85240
+    .word gText_WonShop_PurchaseComplete
+    .incbin "baserom_us.gba", 0x8526C, 0x857C8 - 0x8526C
+    .word gText_WineryShop_InventoryFull
+    .incbin "baserom_us.gba", 0x857CC, 0x859A0 - 0x857CC
+    .word gText_WineryShop_BlankLinePair
+    .incbin "baserom_us.gba", 0x859A4, 0x859D0 - 0x859A4
+    .word gText_WineryShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x859D4, 0x859FC - 0x859D4
+    .word gText_WineryShop_ReturnCustomer
+    .incbin "baserom_us.gba", 0x85A00, 0x85A30 - 0x85A00
+    .word gText_WineryShop_NoPurchase
+    .incbin "baserom_us.gba", 0x85A34, 0x85B44 - 0x85A34
+    .word gText_WineryShop_Delivery_2
+    .incbin "baserom_us.gba", 0x85B48, 0x85B70 - 0x85B48
+    .word gText_WineryShop_PurchaseComplete
+    .incbin "baserom_us.gba", 0x85B74, 0x85BE8 - 0x85B74
+    .word gText_WineryShop_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x85BEC, 0x86010 - 0x85BEC
+    .word gText_SpecialMerchantShop_RecordPlayerDescription
+    .incbin "baserom_us.gba", 0x86014, 0x86270 - 0x86014
+    .word gText_SpecialMerchantShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x86274, 0x8630C - 0x86274
+    .word gText_SpecialMerchantShop_InventoryFull
+    .incbin "baserom_us.gba", 0x86310, 0x864DC - 0x86310
+    .word gText_SpecialMerchantShop_BlankLinePair
+    .incbin "baserom_us.gba", 0x864E0, 0x86560 - 0x864E0
+    .word gText_SpecialMerchantShop_InventoryFull
+    .incbin "baserom_us.gba", 0x86564, 0x86598 - 0x86564
+    .word gText_SpecialMerchantShop_PurchaseComplete
+    .incbin "baserom_us.gba", 0x8659C, 0x865CC - 0x8659C
+    .word gText_SpecialMerchantShop_PurchaseComplete
+    .incbin "baserom_us.gba", 0x865D0, 0x86664 - 0x865D0
+    .word gText_SpecialMerchantShop_RecordPlayerDelivery
+    .incbin "baserom_us.gba", 0x86668, 0x866C8 - 0x86668
+    .word gText_SpecialMerchantShop_PurchaseCompleteShort
+    .incbin "baserom_us.gba", 0x866CC, 0x86710 - 0x866CC
+    .word gText_SpecialMerchantShop_ArticleDelivery
+    .incbin "baserom_us.gba", 0x86714, 0x86738 - 0x86714
+    .word gText_SceneSpecialMerchantShop_ConfirmExit
+    .incbin "baserom_us.gba", 0x8673C, 0x8682C - 0x8673C
+    .word gText_SpecialMerchantShop_ArticleDelivery
+    .incbin "baserom_us.gba", 0x86830, 0x86858 - 0x86830
+    .word gText_SpecialMerchantShop_PurchaseCompleteShort
+    .incbin "baserom_us.gba", 0x8685C, 0x86EA0 - 0x8685C
+    .word gText_BeachCafeShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x86EA4, 0x86EDC - 0x86EA4
+    .word gText_BeachCafeShop_NoOrder
+    .incbin "baserom_us.gba", 0x86EE0, 0x86F88 - 0x86EE0
+    .word gText_BeachCafeShop_OrderComplete
+    .incbin "baserom_us.gba", 0x86F8C, 0x87628 - 0x86F8C
+    .word gText_SceneBlacksmithShop1_Empty
+    .incbin "baserom_us.gba", 0x8762C, 0x87A10 - 0x8762C
+    .word gText_Blacksmith_InsufficientGoldAdamantite
+    .incbin "baserom_us.gba", 0x87A14, 0x87A30 - 0x87A14
+    .word gText_Blacksmith_InsufficientGoldOrichalc
+    .incbin "baserom_us.gba", 0x87A34, 0x87A68 - 0x87A34
+    .word gText_Blacksmith_MakerFiveDays
+    .incbin "baserom_us.gba", 0x87A6C, 0x87AA0 - 0x87A6C
+    .word gText_Blacksmith_MakerOneDay
+    .incbin "baserom_us.gba", 0x87AA4, 0x87AB8 - 0x87AA4
+    .word gText_Blacksmith_InsufficientOreAdamantite
+    .incbin "baserom_us.gba", 0x87ABC, 0x87AE4 - 0x87ABC
+    .word gText_Blacksmith_InsufficientOreOrichalc
+    .incbin "baserom_us.gba", 0x87AE8, 0x87B18 - 0x87AE8
+    .word gText_SceneBlacksmithShop1_Empty
+    .incbin "baserom_us.gba", 0x87B1C, 0x87F14 - 0x87B1C
+    .word gText_SceneBlacksmithShop1_Empty
+    .incbin "baserom_us.gba", 0x87F18, 0x87F64 - 0x87F18
+    .word gText_Blacksmith_SelectToolAndOre
+    .incbin "baserom_us.gba", 0x87F68, 0x87FA4 - 0x87F68
+    .word gText_Blacksmith_InsufficientGold
+    .incbin "baserom_us.gba", 0x87FA8, 0x88004 - 0x87FA8
+    .word gText_Blacksmith_EquipmentFull
+    .incbin "baserom_us.gba", 0x88008, 0x88054 - 0x88008
+    .word gText_Blacksmith_NeedAnythingElse
+    .incbin "baserom_us.gba", 0x88058, 0x8808C - 0x88058
+    .word gText_Blacksmith_NothingElse
+    .incbin "baserom_us.gba", 0x88090, 0x8810C - 0x88090
+    .word gText_SceneBlacksmithShop1_Empty
+    .incbin "baserom_us.gba", 0x88110, 0x88148 - 0x88110
+    .word gText_Blacksmith_PurchaseComplete
+    .incbin "baserom_us.gba", 0x8814C, 0x881C8 - 0x8814C
+    .word gText_SceneBlacksmithShop_Delivery
+    .incbin "baserom_us.gba", 0x881CC, 0x881F8 - 0x881CC
+    .word gText_Blacksmith_PurchaseMore
+    .incbin "baserom_us.gba", 0x881FC, 0x8821C - 0x881FC
+    .word gText_Blacksmith_PurchaseMore
+    .incbin "baserom_us.gba", 0x88220, 0x8828C - 0x88220
+    .word gText_Blacksmith_MakeIt
+    .word gText_Blacksmith_DontMakeIt
+    .incbin "baserom_us.gba", 0x88294, 0x882F0 - 0x88294
+    .word gText_Blacksmith_StartWork
+    .incbin "baserom_us.gba", 0x882F4, 0x88408 - 0x882F4
+    .word gText_SceneBlacksmithShop_Decline
+    .incbin "baserom_us.gba", 0x8840C, 0x884C8 - 0x8840C
+    .word gText_Blacksmith_NoToolToUpgrade
+    .incbin "baserom_us.gba", 0x884CC, 0x88658 - 0x884CC
+    .word gText_Blacksmith_NoOreToUpgrade
+    .incbin "baserom_us.gba", 0x8865C, 0x888DC - 0x8865C
+    .word gText_Blacksmith_StartWork
+    .incbin "baserom_us.gba", 0x888E0, 0x88B40 - 0x888E0
+    .word gText_Carpenter_InitialPageBreak
+    .incbin "baserom_us.gba", 0x88B44, 0x89048 - 0x88B44
+    .word gText_Carpenter_RebuildRequirements
+    .incbin "baserom_us.gba", 0x8904C, 0x894F4 - 0x8904C
+    .word gText_Carpenter_InsufficientGold
+    .incbin "baserom_us.gba", 0x894F8, 0x89514 - 0x894F8
+    .word gText_Carpenter_LumberBinFull
+    .incbin "baserom_us.gba", 0x89518, 0x8959C - 0x89518
+    .word gText_Carpenter_LumberHeader
+    .incbin "baserom_us.gba", 0x895A0, 0x895C0 - 0x895A0
+    .word gText_Carpenter_InsufficientGold
+    .incbin "baserom_us.gba", 0x895C4, 0x8963C - 0x895C4
+    .word gText_Carpenter_EquipmentFull
+    .incbin "baserom_us.gba", 0x89640, 0x897C8 - 0x89640
+    .word gText_Carpenter_GoldenLumberHeader
+    .incbin "baserom_us.gba", 0x897CC, 0x89804 - 0x897CC
+    .word gText_Carpenter_CannotAcceptAnotherJob
+    .incbin "baserom_us.gba", 0x89808, 0x89840 - 0x89808
+    .word gText_Carpenter_InsufficientGold
+    .incbin "baserom_us.gba", 0x89844, 0x89870 - 0x89844
+    .word gText_Carpenter_InsufficientLumber
+    .incbin "baserom_us.gba", 0x89874, 0x89898 - 0x89874
+    .word gText_Carpenter_ThreeDayConfirmation
+    .incbin "baserom_us.gba", 0x8989C, 0x898CC - 0x8989C
+    .word gText_Carpenter_CannotAcceptAnotherJob
+    .incbin "baserom_us.gba", 0x898D0, 0x899C0 - 0x898D0
+    .word gText_Carpenter_CannotAcceptAnotherJob
+    .incbin "baserom_us.gba", 0x899C4, 0x89ABC - 0x899C4
+    .word gText_Carpenter_CannotAcceptAnotherJob
+    .incbin "baserom_us.gba", 0x89AC0, 0x89BB0 - 0x89AC0
+    .word gText_Carpenter_NeedAnythingElse
+    .incbin "baserom_us.gba", 0x89BB4, 0x89BD8 - 0x89BB4
+    .word gText_Carpenter_AreYouSureNow
+    .incbin "baserom_us.gba", 0x89BDC, 0x89D10 - 0x89BDC
+    .word gText_Carpenter_SameCurrentShape
+    .incbin "baserom_us.gba", 0x89D14, 0x89D74 - 0x89D14
+    .word gText_Carpenter_InsufficientGold
+    .incbin "baserom_us.gba", 0x89D78, 0x89DA8 - 0x89D78
+    .word gText_Carpenter_InsufficientLumber
+    .incbin "baserom_us.gba", 0x89DAC, 0x89DCC - 0x89DAC
+    .word gText_Carpenter_ThreeDayConfirmation
+    .incbin "baserom_us.gba", 0x89DD0, 0x89EAC - 0x89DD0
+    .word gText_Carpenter_StoreLumber
+    .incbin "baserom_us.gba", 0x89EB0, 0x89F20 - 0x89EB0
+    .word gText_Carpenter_DeliveryAll
+    .incbin "baserom_us.gba", 0x89F24, 0x89F30 - 0x89F24
+    .word gText_Carpenter_DeliverySome
+    .incbin "baserom_us.gba", 0x89F34, 0x89F80 - 0x89F34
+    .word gText_Carpenter_PurchaseComplete
+    .incbin "baserom_us.gba", 0x89F84, 0x8A0D4 - 0x89F84
+    .word gText_Carpenter_Build
+    .word gText_Carpenter_DontBuild
+    .incbin "baserom_us.gba", 0x8A0DC, 0x8A100 - 0x8A0DC
+    .word gText_Carpenter_Upgrade
+    .word gText_Carpenter_DontUpgrade
+    .incbin "baserom_us.gba", 0x8A108, 0x8A200 - 0x8A108
+    .word gText_Carpenter_StartUpgradeTomorrow
+    .incbin "baserom_us.gba", 0x8A204, 0x8A224 - 0x8A204
+    .word gText_Carpenter_AreYouSureNow_2
+    .incbin "baserom_us.gba", 0x8A228, 0x8A264 - 0x8A228
+    .word gText_Carpenter_Upgrade
+    .word gText_Carpenter_DontUpgrade
+    .incbin "baserom_us.gba", 0x8A26C, 0x8A324 - 0x8A26C
+    .word gText_Carpenter_StartUpgradeTomorrow
+    .incbin "baserom_us.gba", 0x8A328, 0x8A348 - 0x8A328
+    .word gText_Carpenter_AreYouSureNow_2
+    .incbin "baserom_us.gba", 0x8A34C, 0x8A378 - 0x8A34C
+    .word gText_Carpenter_NeedAnythingMore
+    .incbin "baserom_us.gba", 0x8A37C, 0x8A514 - 0x8A37C
+    .word gText_LivestockShop_PageBreak
+    .incbin "baserom_us.gba", 0x8A518, 0x8AF50 - 0x8A518
+    .word gText_LivestockShop_Empty
+    .word gText_LivestockShop_StatusSick
+    .incbin "baserom_us.gba", 0x8AF58, 0x8AF98 - 0x8AF58
+    .word gText_LivestockShop_StatusUnhappy
+    .incbin "baserom_us.gba", 0x8AF9C, 0x8B0B8 - 0x8AF9C
+    .word gText_LivestockShop_StatusHealthy
+    .incbin "baserom_us.gba", 0x8B0BC, 0x8B0C0 - 0x8B0BC
+    .word gText_LivestockShop_StatusSpacer
+    .word gText_SceneYodelRanchShop_Age
+    .incbin "baserom_us.gba", 0x8B0C8, 0x8B174 - 0x8B0C8
+    .word gText_LivestockShop_Spring
+    .incbin "baserom_us.gba", 0x8B178, 0x8B18C - 0x8B178
+    .word gText_LivestockShop_Summer
+    .incbin "baserom_us.gba", 0x8B190, 0x8B1A4 - 0x8B190
+    .word gText_LivestockShop_Autumn
+    .incbin "baserom_us.gba", 0x8B1A8, 0x8B31C - 0x8B1A8
+    .word gText_LivestockShop_Winter
+    .word gText_LivestockShop_StatusSpacer
+    .word gText_LivestockShop_DailySellingPrice
+    .incbin "baserom_us.gba", 0x8B328, 0x8B380 - 0x8B328
+    .word gText_LivestockShop_SecondaryStatusSick
+    .incbin "baserom_us.gba", 0x8B384, 0x8B3C4 - 0x8B384
+    .word gText_LivestockShop_StatusUnhappy
+    .incbin "baserom_us.gba", 0x8B3C8, 0x8B4E4 - 0x8B3C8
+    .word gText_LivestockShop_StatusHealthy
+    .incbin "baserom_us.gba", 0x8B4E8, 0x8B4EC - 0x8B4E8
+    .word gText_LivestockShop_StatusSpacer
+    .word gText_LivestockShop_SecondaryAge
+    .incbin "baserom_us.gba", 0x8B4F4, 0x8B5A0 - 0x8B4F4
+    .word gText_LivestockShop_Spring
+    .incbin "baserom_us.gba", 0x8B5A4, 0x8B5B8 - 0x8B5A4
+    .word gText_LivestockShop_Summer
+    .incbin "baserom_us.gba", 0x8B5BC, 0x8B5D0 - 0x8B5BC
+    .word gText_LivestockShop_Autumn
+    .incbin "baserom_us.gba", 0x8B5D4, 0x8B7C8 - 0x8B5D4
+    .word gText_LivestockShop_Winter
+    .word gText_LivestockShop_StatusSpacer
+    .word gText_LivestockShop_SecondaryDailySellingPrice
+    .word gText_LivestockShop_Currency
+    .incbin "baserom_us.gba", 0x8B7D8, 0x8BE48 - 0x8B7D8
+    .word gText_LivestockShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x8BE4C, 0x8BE74 - 0x8BE4C
+    .word gText_LivestockShop_FeedBinFull
+    .incbin "baserom_us.gba", 0x8BE78, 0x8BF90 - 0x8BE78
+    .word gText_LivestockShop_BlankLinePair
+    .incbin "baserom_us.gba", 0x8BF94, 0x8BFD0 - 0x8BF94
+    .word gText_LivestockShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x8BFD4, 0x8C08C - 0x8BFD4
+    .word gText_LivestockShop_InventoryFull
+    .incbin "baserom_us.gba", 0x8C090, 0x8C258 - 0x8C090
+    .word gText_LivestockShop_BlankLinePair
+    .incbin "baserom_us.gba", 0x8C25C, 0x8C2B4 - 0x8C25C
+    .word gText_LivestockShop_InsufficientGold
+    .incbin "baserom_us.gba", 0x8C2B8, 0x8C2F0 - 0x8C2B8
+    .word gText_LivestockShop_BarnFull
+    .incbin "baserom_us.gba", 0x8C2F4, 0x8C318 - 0x8C2F4
+    .word gText_LivestockShop_NameAnimalPrompt
+    .incbin "baserom_us.gba", 0x8C31C, 0x8C3B4 - 0x8C31C
+    .word gText_SceneYodelRanchShop_NoCows
+    .incbin "baserom_us.gba", 0x8C3B8, 0x8C4EC - 0x8C3B8
+    .word gText_SceneYodelRanchShop_NoSheep
+    .incbin "baserom_us.gba", 0x8C4F0, 0x8C630 - 0x8C4F0
+    .word gText_LivestockShop_ComeAgain
+    .incbin "baserom_us.gba", 0x8C634, 0x8C654 - 0x8C634
+    .word gText_LivestockShop_PurchaseConfirmation
+    .incbin "baserom_us.gba", 0x8C658, 0x8C78C - 0x8C658
+    .word gText_LivestockShop_PricePromptPrefix
+    .word gText_SceneYodelRanchShop_GoldSuffix
+    .word gText_LivestockShop_Yes
+    .word gText_LivestockShop_No
+    .incbin "baserom_us.gba", 0x8C79C, 0x8C888 - 0x8C79C
+    .word gText_SceneYodelRanchShop_DeliverFodder
+    .incbin "baserom_us.gba", 0x8C88C, 0x8C978 - 0x8C88C
+    .word gText_LivestockShop_PurchaseDeliveryPartial
+    .incbin "baserom_us.gba", 0x8C97C, 0x8C988 - 0x8C97C
+    .word gText_LivestockShop_PurchaseDeliveryAll
+    .incbin "baserom_us.gba", 0x8C98C, 0x8C9AC - 0x8C98C
+    .word gText_LivestockShop_PurchaseComplete
+    .incbin "baserom_us.gba", 0x8C9B0, 0x8CA84 - 0x8C9B0
+    .word gText_LivestockShop_PurchaseComplete
+    .incbin "baserom_us.gba", 0x8CA88, 0x8CAB4 - 0x8CA88
+    .word gText_LivestockShop_InventoryFull
+    .incbin "baserom_us.gba", 0x8CAB8, 0x8CB9C - 0x8CAB8
+    .word gText_LivestockShop_PurchaseDeliveryAll
+    .incbin "baserom_us.gba", 0x8CBA0, 0x8CC74 - 0x8CBA0
+    .word gText_LivestockShop_Empty
+    .incbin "baserom_us.gba", 0x8CC78, 0x8CD08 - 0x8CC78
+    .word gText_LivestockShop_Empty
+    .incbin "baserom_us.gba", 0x8CD0C, 0x8CD80 - 0x8CD0C
+    .word gText_LivestockShop_AnimalPurchaseComplete
+    .incbin "baserom_us.gba", 0x8CD84, 0x8CDB0 - 0x8CD84
+    .word gText_LivestockShop_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x8CDB4, 0x8CE4C - 0x8CDB4
+    .word gText_LivestockShop_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x8CE50, 0x8CFA8 - 0x8CE50
+    .word gText_LivestockShop_Empty
+    .word gText_SceneYodelRanchShop_SaleAccepted
+    .word gText_SceneYodelRanchShop_SaleReminder
+    .word gText_SceneYodelRanchShop_SaleReminderEnd
+    .incbin "baserom_us.gba", 0x8CFB8, 0x8D574 - 0x8CFB8
+    .word gText_Fridge_EmptyDescription
+    .incbin "baserom_us.gba", 0x8D578, 0x8D9BC - 0x8D578
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8D9C0, 0x8DA74 - 0x8D9C0
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8DA78, 0x8DBE4 - 0x8DA78
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8DBE8, 0x8DCA0 - 0x8DBE8
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8DCA4, 0x8DFE8 - 0x8DCA4
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8DFEC, 0x8E114 - 0x8DFEC
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8E118, 0x8E224 - 0x8E118
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8E228, 0x8E410 - 0x8E228
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8E414, 0x8E564 - 0x8E414
+    .word gText_Fridge_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x8E568, 0x8F22C - 0x8E568
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_us.gba", 0x8F234, 0x8F268 - 0x8F234
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_us.gba", 0x8F270, 0x8F328 - 0x8F270
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_us.gba", 0x8F330, 0x8F348 - 0x8F330
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_us.gba", 0x8F350, 0x8F3A8 - 0x8F350
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_us.gba", 0x8F3B0, 0x8F6B8 - 0x8F3B0
+    .word gText_Fridge_Items
+    .word gText_Fridge_Title
+    .incbin "baserom_us.gba", 0x8F6C0, 0x8F970 - 0x8F6C0
+    .word gText_Fridge_Yes
+    .word gText_Fridge_No
+    .incbin "baserom_us.gba", 0x8F978, 0x90A00 - 0x8F978
+    .word gText_HomeStorage_ConfirmationYes
+    .word gText_HomeStorage_ConfirmationNo
+    .incbin "baserom_us.gba", 0x90A08, 0x90AC8 - 0x90A08
+    .word gText_HomeStorage_ConfirmationYes
+    .word gText_HomeStorage_ConfirmationNo
+    .incbin "baserom_us.gba", 0x90AD0, 0x90AFC - 0x90AD0
+    .word gText_HomeStorage_ConfirmationYes
+    .word gText_HomeStorage_ConfirmationNo
+    .incbin "baserom_us.gba", 0x90B04, 0x90FA4 - 0x90B04
+    .word gText_HomeStorage_EmptyDescription
+    .incbin "baserom_us.gba", 0x90FA8, 0x911DC - 0x90FA8
+    .word gText_HomeStorage_CategoryTools
+    .word gText_HomeStorage_CategoryItems
+    .incbin "baserom_us.gba", 0x911E4, 0x918B4 - 0x911E4
+    .word gText_Shelf_EmptyDescription
+    .incbin "baserom_us.gba", 0x918B8, 0x91CEC - 0x918B8
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x91CF0, 0x91D90 - 0x91CF0
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x91D94, 0x91EE8 - 0x91D94
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x91EEC, 0x91FA4 - 0x91EEC
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x91FA8, 0x922CC - 0x91FA8
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x922D0, 0x923CC - 0x922D0
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x923D0, 0x924B8 - 0x923D0
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x924BC, 0x92690 - 0x924BC
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x92694, 0x927DC - 0x92694
+    .word gText_Shelf_WrappedGiftWarning
+    .incbin "baserom_us.gba", 0x927E0, 0x93374 - 0x927E0
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_us.gba", 0x9337C, 0x933B0 - 0x9337C
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_us.gba", 0x933B8, 0x93448 - 0x933B8
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_us.gba", 0x93450, 0x93468 - 0x93450
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_us.gba", 0x93470, 0x9353C - 0x93470
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_us.gba", 0x93544, 0x93850 - 0x93544
+    .word gText_Shelf_Items
+    .word gText_Shelf_Title
+    .incbin "baserom_us.gba", 0x93858, 0x93B08 - 0x93858
+    .word gText_Shelf_Yes
+    .word gText_Shelf_No
+    .incbin "baserom_us.gba", 0x93B10, 0x93F64 - 0x93B10
+    .word gText_ToolChest_EmptyDescription
+    .incbin "baserom_us.gba", 0x93F68, 0x95AB0 - 0x93F68
+    .word gText_ToolChest_HeaderTools
+    .word gText_ToolChest_Title
+    .incbin "baserom_us.gba", 0x95AB8, 0x96290 - 0x95AB8
+    .word gText_BlacksmithUpgrade_EmptyDescription
+    .incbin "baserom_us.gba", 0x96294, 0x966C4 - 0x96294
+    .word gText_BlacksmithUpgrade_Tools
+    .word gText_BlacksmithUpgrade_Items
+    .incbin "baserom_us.gba", 0x966CC, 0x9686C - 0x966CC
+    .word gText_BlacksmithUpgrade_SelectTool
+    .incbin "baserom_us.gba", 0x96870, 0x968D8 - 0x96870
+    .word gText_BlacksmithUpgrade_CursedTool
+    .incbin "baserom_us.gba", 0x968DC, 0x96970 - 0x968DC
+    .word gText_BlacksmithUpgrade_SelectOre
+    .incbin "baserom_us.gba", 0x96974, 0x9699C - 0x96974
+    .word gText_BlacksmithUpgrade_CannotUpgradeTool
+    .incbin "baserom_us.gba", 0x969A0, 0x96A40 - 0x969A0
+    .word gText_BlacksmithUpgrade_CursedTool
+    .incbin "baserom_us.gba", 0x96A44, 0x96B10 - 0x96A44
+    .word gText_BlacksmithUpgrade_SelectOre
+    .incbin "baserom_us.gba", 0x96B14, 0x96B3C - 0x96B14
+    .word gText_BlacksmithUpgrade_CannotUpgradeTool
+    .incbin "baserom_us.gba", 0x96B40, 0x96BC8 - 0x96B40
+    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
+    .incbin "baserom_us.gba", 0x96BCC, 0x96C6C - 0x96BCC
+    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
+    .incbin "baserom_us.gba", 0x96C70, 0x96D64 - 0x96C70
+    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
+    .incbin "baserom_us.gba", 0x96D68, 0x96DDC - 0x96D68
+    .word gText_SceneBlacksmithUpgrade_Cancel
+    .incbin "baserom_us.gba", 0x96DE0, 0x96ECC - 0x96DE0
+    .word gText_BlacksmithUpgrade_InsufficientExperience
+    .incbin "baserom_us.gba", 0x96ED0, 0x96EFC - 0x96ED0
+    .word gText_BlacksmithUpgrade_AlreadyUpgradedWithOre
+    .incbin "baserom_us.gba", 0x96F00, 0x96F28 - 0x96F00
+    .word gText_BlacksmithUpgrade_DowngradeConfirmation
+    .incbin "baserom_us.gba", 0x96F2C, 0x971E0 - 0x96F2C
+    .word gText_BlacksmithUpgrade_WorkOrderPrefix
+    .word gText_SceneBlacksmithUpgrade_WorkOrderGoldSuffix
+    .word gText_SceneBlacksmithUpgrade_WorkOrderDaysPrefix
+    .word gText_SceneBlacksmithUpgrade_WorkOrderDaysSuffix
+    .word gText_BlacksmithUpgrade_WorkOrderConfirmation
+    .incbin "baserom_us.gba", 0x971F4, 0x971F8 - 0x971F4
+    .word gText_BlacksmithUpgrade_InsufficientGoldPageBreak
+    .word gText_BlacksmithUpgrade_InsufficientGold
+    .incbin "baserom_us.gba", 0x97200, 0x97264 - 0x97200
+    .word gText_BlacksmithUpgrade_ResultYes
+    .word gText_BlacksmithUpgrade_ResultNo
+    .incbin "baserom_us.gba", 0x9726C, 0x97354 - 0x9726C
+    .word gText_SceneBlacksmithUpgrade_Cancel
+    .incbin "baserom_us.gba", 0x97358, 0x97958 - 0x97358
+    .word gText_GiftWrap_EmptyDescription
+    .incbin "baserom_us.gba", 0x9795C, 0x97A10 - 0x9795C
+    .word gText_GiftWrap_CannotWrap
+    .incbin "baserom_us.gba", 0x97A14, 0x97A3C - 0x97A14
+    .word gText_GiftWrap_Confirm
+    .word gText_GiftWrap_Yes
+    .word gText_GiftWrap_No
+    .incbin "baserom_us.gba", 0x97A48, 0x97A74 - 0x97A48
+    .word gText_GiftWrap_CannotWrap
+    .incbin "baserom_us.gba", 0x97A78, 0x97ABC - 0x97A78
+    .word gText_GiftWrap_Confirm
+    .word gText_GiftWrap_Yes
+    .word gText_GiftWrap_No
+    .incbin "baserom_us.gba", 0x97AC8, 0x97AEC - 0x97AC8
+    .word gText_GiftWrap_DogWarning
+    .incbin "baserom_us.gba", 0x97AF0, 0x97B7C - 0x97AF0
+    .word gText_GiftWrap_CannotWrap
+    .incbin "baserom_us.gba", 0x97B80, 0x97BB0 - 0x97B80
+    .word gText_GiftWrap_Confirm
+    .word gText_GiftWrap_Yes
+    .word gText_GiftWrap_No
+    .incbin "baserom_us.gba", 0x97BBC, 0x97E7C - 0x97BBC
+    .word gText_GiftWrap_Tools
+    .word gText_GiftWrap_Items
+    .incbin "baserom_us.gba", 0x97E84, 0x97F90 - 0x97E84
+    .word gText_GiftWrap_Recommendation
+    .incbin "baserom_us.gba", 0x97F94, 0x97FE0 - 0x97F94
+    .word gText_GiftWrap_Complete
+    .incbin "baserom_us.gba", 0x97FE4, 0x98000 - 0x97FE4
+    .word gText_GiftWrap_SelectItem
+    .incbin "baserom_us.gba", 0x98004, 0x984CC - 0x98004
+    .word gText_LinkCommunication_QuitCommunication
+    .incbin "baserom_us.gba", 0x984D0, 0x984E8 - 0x984D0
+    .word gText_LinkCommunication_OtherPlayerCanceled
+    .incbin "baserom_us.gba", 0x984EC, 0x9851C - 0x984EC
+    .word gText_LinkCommunication_IncompatibleGameData
+    .incbin "baserom_us.gba", 0x98520, 0x98570 - 0x98520
+    .word gText_SceneGamecubeLink_ExchangeLimit
+    .incbin "baserom_us.gba", 0x98574, 0x985C8 - 0x98574
+    .word gText_SceneGamecubeLink_StartCommunication
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_us.gba", 0x985D4, 0x98630 - 0x985D4
+    .word gText_LinkCommunication_Declined
+    .incbin "baserom_us.gba", 0x98634, 0x987F4 - 0x98634
+    .word gText_LinkCommunication_Complete
+    .incbin "baserom_us.gba", 0x987F8, 0x98874 - 0x987F8
+    .word gText_LinkCommunication_QuitCommunication
+    .incbin "baserom_us.gba", 0x98878, 0x988A8 - 0x98878
+    .word gText_LinkCommunication_QuitCommunication
+    .incbin "baserom_us.gba", 0x988AC, 0x98A3C - 0x988AC
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_us.gba", 0x98A44, 0x98AB0 - 0x98A44
+    .word gText_LinkCommunication_DataExchangeFailed
+    .incbin "baserom_us.gba", 0x98AB4, 0x98AD8 - 0x98AB4
+    .word gText_SceneGamecubeLink_SendingData
+    .incbin "baserom_us.gba", 0x98ADC, 0x98B18 - 0x98ADC
+    .word gText_LinkCommunication_WaitingForOtherPlayer
+    .incbin "baserom_us.gba", 0x98B1C, 0x98B64 - 0x98B1C
+    .word gText_SceneGamecubeLink_Confirm
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_us.gba", 0x98B70, 0x98BD8 - 0x98B70
+    .word gText_LinkCommunication_CannotResendPreviousData
+    .incbin "baserom_us.gba", 0x98BDC, 0x98C00 - 0x98BDC
+    .word gText_LinkCommunication_TestingConnection
+    .incbin "baserom_us.gba", 0x98C04, 0x98C28 - 0x98C04
+    .word gText_LinkCommunication_SendingGameData
+    .incbin "baserom_us.gba", 0x98C2C, 0x98C68 - 0x98C2C
+    .word gText_LinkCommunication_Waiting
+    .incbin "baserom_us.gba", 0x98C6C, 0x9AE94 - 0x98C6C
+    .word gText_Cooking_SeasoningSet
+    .incbin "baserom_us.gba", 0x9AE98, 0x9B0E0 - 0x9AE98
+    .word gText_Cooking_CompleteUtensilSelection
+    .incbin "baserom_us.gba", 0x9B0E4, 0x9B5F8 - 0x9B0E4
+    .word gText_Cooking_WrappedGiftDescription
+    .incbin "baserom_us.gba", 0x9B5FC, 0x9B698 - 0x9B5FC
+    .word gText_Cooking_WrappedGiftDescription_2
+    .incbin "baserom_us.gba", 0x9B69C, 0x9CD90 - 0x9B69C
+    .word gText_Cooking_FollowRecipe
+    .word gText_Cooking_ImproviseRecipe
+    .word gText_Cooking_MakeAnotherRecipe
+    .incbin "baserom_us.gba", 0x9CD9C, 0x9CDB8 - 0x9CD9C
+    .word gText_Cooking_NotEnoughIngredients
+    .word gText_Cooking_ImproviseRecipe
+    .word gText_Cooking_MakeAnotherRecipe
+    .incbin "baserom_us.gba", 0x9CDC4, 0x9CDE4 - 0x9CDC4
+    .word gText_Cooking_UseTheseIngredients
+    .word gText_Cooking_RestartIngredients
+    .word gText_Cooking_RestartUtensils
+    .incbin "baserom_us.gba", 0x9CDF0, 0x9CE08 - 0x9CDF0
+    .word gText_Cooking_ResultFailure
+    .incbin "baserom_us.gba", 0x9CE0C, 0x9CE14 - 0x9CE0C
+    .word gText_Cooking_ResultSuccessNewRecipe
+    .incbin "baserom_us.gba", 0x9CE18, 0x9CE2C - 0x9CE18
+    .word gText_Cooking_ResultSuccess
+    .incbin "baserom_us.gba", 0x9CE30, 0x9CE60 - 0x9CE30
+    .word gText_Cooking_ResultSuccess
+    .incbin "baserom_us.gba", 0x9CE64, 0x9CE8C - 0x9CE64
+    .word gText_Cooking_ResultComparison
+    .incbin "baserom_us.gba", 0x9CE90, 0x9CEB4 - 0x9CE90
+    .word gText_Cooking_Recipe_MakeThis
+    .word gText_Cooking_Recipe_LeaveAsIs
+    .word gText_Cooking_Recipe_ViewCurrent
+    .incbin "baserom_us.gba", 0x9CEC0, 0x9CEE8 - 0x9CEC0
+    .word gText_Cooking_Recipe_MakeThis
+    .word gText_Cooking_Recipe_LeaveAsIs
+    .word gText_Cooking_Recipe_ViewCurrent
+    .incbin "baserom_us.gba", 0x9CEF4, 0x9CF1C - 0x9CEF4
+    .word gText_Cooking_Recipe_IngredientsRequired
+    .incbin "baserom_us.gba", 0x9CF20, 0x9D2F0 - 0x9CF20
+    .word gText_Cooking_Recipe_ListTitle
+    .incbin "baserom_us.gba", 0x9D2F4, 0x9DAC4 - 0x9D2F4
+    .word gText_Cooking_Recipe_Utensils
+    .incbin "baserom_us.gba", 0x9DAC8, 0x9DAD0 - 0x9DAC8
+    .word gText_Cooking_Recipe_Ingredients
+    .incbin "baserom_us.gba", 0x9DAD4, 0x9DEF4 - 0x9DAD4
+    .word gText_Cooking_Recipe_Utensils
+    .incbin "baserom_us.gba", 0x9DEF8, 0x9DF08 - 0x9DEF8
+    .word gText_Cooking_Recipe_SelectionNames
+    .incbin "baserom_us.gba", 0x9DF0C, 0x9E658 - 0x9DF0C
+    .word gText_Cooking_Recipe_Ingredients
+    .incbin "baserom_us.gba", 0x9E65C, 0x9E9B0 - 0x9E65C
+    .word gText_Cooking_Recipe_Empty
+    .incbin "baserom_us.gba", 0x9E9B4, 0x9E9C0 - 0x9E9B4
+    .word gText_Cooking_Recipe_StorageFridge
+    .incbin "baserom_us.gba", 0x9E9C4, 0xE12B4 - 0x9E9C4
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -239,5 +1665,30 @@ _start:
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
-    .incbin "baserom_us.gba", 0xE1ED4, 0xEDF0C - 0xE1ED4
+    .incbin "baserom_us.gba", 0xE1ED4, 0xEBB4C - 0xE1ED4
+    .word gText_LinkCommunication_Waiting
+    .incbin "baserom_us.gba", 0xEBB50, 0xEBB8C - 0xEBB50
+    .word gText_LinkCommunication_SendingGameData
+    .incbin "baserom_us.gba", 0xEBB90, 0xEBBB4 - 0xEBB90
+    .word gText_LinkCommunication_TestingConnection
+    .incbin "baserom_us.gba", 0xEBBB8, 0xEBBF0 - 0xEBBB8
+    .word gText_LinkCommunication_CannotResendPreviousData
+    .incbin "baserom_us.gba", 0xEBBF4, 0xEBC34 - 0xEBBF4
+    .word gText_SceneGamecubeLink_Confirm
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_us.gba", 0xEBC40, 0xEBC98 - 0xEBC40
+    .word gText_LinkCommunication_WaitingForOtherPlayer
+    .incbin "baserom_us.gba", 0xEBC9C, 0xEBCD4 - 0xEBC9C
+    .word gText_SceneGamecubeLink_SendingData
+    .incbin "baserom_us.gba", 0xEBCD8, 0xEBD18 - 0xEBCD8
+    .word gText_LinkCommunication_DataExchangeFailed
+    .incbin "baserom_us.gba", 0xEBD1C, 0xEBD60 - 0xEBD1C
+    .word gText_LinkCommunication_Yes
+    .word gText_LinkCommunication_No
+    .incbin "baserom_us.gba", 0xEBD68, 0xEC0EC - 0xEBD68
+    .word gText_StaminaRecoveryStatus
+    .incbin "baserom_us.gba", 0xEC0F0, 0xEC104 - 0xEC0F0
+    .word gText_FatigueRecoveryStatus
+    .incbin "baserom_us.gba", 0xEC108, 0xEDF0C - 0xEC108
 .endif

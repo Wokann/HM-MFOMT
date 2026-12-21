@@ -1,0 +1,96 @@
+#include "scene_cooking.hh"
+
+char const gText_Cooking_SeasoningSet[] =
+    "Seasoning Set";
+
+char const gText_Cooking_CompleteUtensilSelection[] =
+    "Tool selection done.\r\n"
+    "Next ingredients.";
+
+char const gText_Cooking_WrappedGiftDescription[] =
+    "A wrapped";
+
+extern char const gText_Cooking_WrappedGiftDescription_2[] =
+    "\r\n"
+    "wrapped for a gift.r\n";
+
+char const gText_Cooking_FollowRecipe[] =
+    "Follow the recipe.";
+
+char const gText_Cooking_ImproviseRecipe[] =
+    "Improvise.";
+
+char const gText_Cooking_MakeAnotherRecipe[] =
+    "Make another recipe.";
+
+char const gText_Cooking_NotEnoughIngredients[] =
+    "Not enough ingredients.";
+
+char const gText_Cooking_UseTheseIngredients[] =
+    "Ready to cook.";
+
+char const gText_Cooking_RestartIngredients[] =
+    "Change ingredients.";
+
+char const gText_Cooking_RestartUtensils[] =
+    "Change tools.";
+
+char const gText_Cooking_ResultFailure[] =
+    "It didn't work...{Press}";
+
+char const gText_Cooking_ResultSuccessNewRecipe[] =
+    "The \xFF \r\n"
+    "is done!\r\n"
+    "Keep the recipe!{Press}";
+
+char const gText_Cooking_ResultSuccess[] =
+    "The \xFF is\r\n"
+    "done!{Press}";
+
+char const gText_Cooking_ResultComparison[] =
+    "Compare to the previous one:\r\n"
+    "\xF0\r\n"
+    "\xF1{Press}";
+
+char const gText_Cooking_Recipe_MakeThis[] =
+    "Make this the recipe.";
+
+char const gText_Cooking_Recipe_LeaveAsIs[] =
+    "Leave recipe as is.";
+
+char const gText_Cooking_Recipe_ViewCurrent[] =
+    "View current recipe.";
+
+char const gText_Cooking_Recipe_IngredientsRequired[] =
+    "Select ingredients to\r\n"
+    "start cooking.{Press}";
+
+extern char const gText_Cooking_Recipe_ListTitle[23] = "Recipe List";
+
+char const gText_Cooking_Recipe_Utensils[] =
+    "Tools";
+
+char const gText_Cooking_Recipe_Ingredients[] =
+    "Items";
+
+char const gText_Cooking_Recipe_Empty[] =
+    "";
+
+extern char const gText_Cooking_Recipe_StorageFridge[13] =
+    "Fridge";
+
+extern char const gText_Cooking_Recipe_SelectionNames[13][12] __attribute__((aligned(1))) = {
+    "　　　　　",
+    "Knife     ",
+    "Frying Pan",
+    "Pot       ",
+    "Mixer     ",
+    "Whisk     ",
+    "Rolling Pin",
+    "Oven      ",
+    "Sugar     ",
+    "Salt      ",
+    "Vinegar   ",
+    "Soy Sauce ",
+    "Miso      ",
+};

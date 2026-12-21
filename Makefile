@@ -54,8 +54,13 @@ SCRIPT_DIR := $(BUILD)/data/scripts
 SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
 OBJECTS := $(patsubst %.s,%.o,$(wildcard asm/*.s)) data/scripts/script_table.o data/scripts/scripts.o
 
+SHOP_TEXT_FRAGMENTS := scene_beach_cafe_shop_1.cc scene_blacksmith_shop_1.cc scene_blacksmith_upgrade.cc \
+    scene_carpenter_shop_1.cc scene_gamecube_link.cc scene_gift_wrapping.cc \
+    scene_inn_shop_1.cc scene_refrigerator.cc scene_rucksack.cc \
+    scene_shelf.cc scene_tool_chest.cc scene_yodel_ranch_shop_1.cc
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
-TEXT_SOURCES := $(filter-out text/$(REGION)/item_%.cc,$(TEXT_SOURCES))
+TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(SHOP_TEXT_FRAGMENTS)) \
+    text/$(REGION)/item_%.cc,$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
 OBJECTS += $(TEXT_OBJECTS) src/item.o src/reference_guide.o
 -include $(BUILD)/src/reference_guide.d $(BUILD)/src/item.d
