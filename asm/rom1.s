@@ -2107,7 +2107,9 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_jp.gba", 0x9BE04, 0x9BF38 - 0x9BE04
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9BF3C, 0x9C670 - 0x9BF3C
+    .incbin "baserom_jp.gba", 0x9BF3C, 0x9C1CC - 0x9BF3C
+    .word gCookingRecipeInventoryMaskEntries
+    .incbin "baserom_jp.gba", 0x9C1D0, 0x9C670 - 0x9C1D0
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_jp.gba", 0x9C674, 0x9C858 - 0x9C674
     .word gText_Cooking_FollowRecipe
@@ -2159,7 +2161,11 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_Empty
     .incbin "baserom_jp.gba", 0x9E4A0, 0x9E4AC - 0x9E4A0
     .word gText_Cooking_Recipe_StorageHeader
-    .incbin "baserom_jp.gba", 0x9E4B0, 0x9FBB8 - 0x9E4B0
+    .incbin "baserom_jp.gba", 0x9E4B0, 0x9EF70 - 0x9E4B0
+    .word gCookingRecipeDefinitions
+    .incbin "baserom_jp.gba", 0x9EF74, 0x9F28C - 0x9EF74
+    .word gCookingRecipeDefinitions
+    .incbin "baserom_jp.gba", 0x9F290, 0x9FBB8 - 0x9F290
     .word gText_Animal_Unnamed
     .incbin "baserom_jp.gba", 0x9FBBC, 0xA70AC - 0x9FBBC
     .word gCalendarUiIndexedResourceArchive
@@ -4685,7 +4691,9 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_us.gba", 0x9C33C, 0x9C470 - 0x9C33C
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9C474, 0x9CBA8 - 0x9C474
+    .incbin "baserom_us.gba", 0x9C474, 0x9C704 - 0x9C474
+    .word gCookingRecipeInventoryMaskEntries
+    .incbin "baserom_us.gba", 0x9C708, 0x9CBA8 - 0x9C708
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_us.gba", 0x9CBAC, 0x9CD90 - 0x9CBAC
     .word gText_Cooking_FollowRecipe
@@ -4737,7 +4745,11 @@ SelectBarleySchedule:
     .word gText_Cooking_Recipe_Empty
     .incbin "baserom_us.gba", 0x9E9B4, 0x9E9C0 - 0x9E9B4
     .word gText_Cooking_Recipe_StorageFridge
-    .incbin "baserom_us.gba", 0x9E9C4, 0xA0178 - 0x9E9C4
+    .incbin "baserom_us.gba", 0x9E9C4, 0x9F530 - 0x9E9C4
+    .word gCookingRecipeDefinitions
+    .incbin "baserom_us.gba", 0x9F534, 0x9F84C - 0x9F534
+    .word gCookingRecipeDefinitions
+    .incbin "baserom_us.gba", 0x9F850, 0xA0178 - 0x9F850
     .word gText_Animal_Unnamed
     .incbin "baserom_us.gba", 0xA017C, 0xA766C - 0xA017C
     .word gCalendarUiIndexedResourceArchive

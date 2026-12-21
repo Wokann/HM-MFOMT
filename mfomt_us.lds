@@ -130,7 +130,7 @@ SECTIONS
         src/scene_gamecube_link.o(.rodata);
         src/gamecube_link_save.o(.rodata);
         src/scene_cooking.o(.rodata);
-        asm/after_scene_cooking_2.o(.rodata);
+        src/cooking_recipe.o(.rodata);
         text/animal.o(.rodata);
         asm/after_animal.o(.rodata);
         text/fishing_results_data.o(.rodata);
