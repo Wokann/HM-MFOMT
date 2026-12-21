@@ -120,3 +120,8 @@ const struct FarmMapWindowStyleTiles gFarmMapWinterWindowStyleTiles = {
 const u16 gFarmMapBarnLevel1AlternateTilemap[] = INCBIN_U16("graphics/others/farm_status_tilemaps/barn_level_1_alternate.map");
 
 const u16 gFarmMapBarnLevel0AlternateTilemap[] ALIGN(4) = INCBIN_U16("graphics/others/farm_status_tilemaps/barn_level_0_alternate.map");
+
+#include "graphics/archives/dialogue_portraits/dialogue_portraits.c"
+
+const u16 gPortraitArchivePaletteTrailer[] =
+    INCBIN_U16("graphics/archives/dialogue_portraits/palette_trailer.gbapal");

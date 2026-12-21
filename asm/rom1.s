@@ -281,7 +281,9 @@ _start:
     .word gLakeMineCollectionProducts
     .incbin "baserom_jp.gba", 0x2B250, 0x2B414 - 0x2B250
     .word gPlayerSpritePaletteKinds
-    .incbin "baserom_jp.gba", 0x2B418, 0x2C0DC - 0x2B418
+    .incbin "baserom_jp.gba", 0x2B418, 0x2B8AC - 0x2B418
+    .word gPortraitArchivePaletteTrailer
+    .incbin "baserom_jp.gba", 0x2B8B0, 0x2C0DC - 0x2B8B0
     .word gFarmingTutorialPlayerSpritePaletteKinds
     .incbin "baserom_jp.gba", 0x2C0E0, 0x2C580 - 0x2C0E0
     .word gPlayerToolActionParameters
@@ -2684,7 +2686,13 @@ SelectBarleySchedule:
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xB14C4, 0xB2888 - 0xB14C4
     .word gWeddingUnavailableDates
-    .incbin "baserom_jp.gba", 0xB288C, 0xB2FF0 - 0xB288C
+    .incbin "baserom_jp.gba", 0xB288C, 0xB2908 - 0xB288C
+    .word gPortraitIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xB290C, 0xB298C - 0xB290C
+    .word gPortraitIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xB2990, 0xB29C8 - 0xB2990
+    .word gPortraitIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xB29CC, 0xB2FF0 - 0xB29CC
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xB2FF4, 0xB447C - 0xB2FF4
     .word gAnimalCareInitialSpriteXPositions
@@ -3655,7 +3663,31 @@ ply_xswee:
     .word gLakeMineCollectionProducts
     .incbin "baserom_us.gba", 0x2B3DC, 0x2B5A0 - 0x2B3DC
     .word gPlayerSpritePaletteKinds
-    .incbin "baserom_us.gba", 0x2B5A4, 0x2C268 - 0x2B5A4
+    .incbin "baserom_us.gba", 0x2B5A4, 0x2BA38 - 0x2B5A4
+    .word gPortraitArchivePaletteTrailer + 0x160
+    .incbin "baserom_us.gba", 0x2BA3C, 0x2BA44 - 0x2BA3C
+    .word gPortraitArchivePaletteTrailer + 0x20
+    .incbin "baserom_us.gba", 0x2BA48, 0x2BA50 - 0x2BA48
+    .word gPortraitArchivePaletteTrailer + 0x60
+    .incbin "baserom_us.gba", 0x2BA54, 0x2BA5C - 0x2BA54
+    .word gPortraitArchivePaletteTrailer + 0xA0
+    .incbin "baserom_us.gba", 0x2BA60, 0x2BA68 - 0x2BA60
+    .word gPortraitArchivePaletteTrailer + 0xE0
+    .incbin "baserom_us.gba", 0x2BA6C, 0x2BA80 - 0x2BA6C
+    .word gPortraitArchivePaletteTrailer + 0x120
+    .incbin "baserom_us.gba", 0x2BA84, 0x2BAE8 - 0x2BA84
+    .word gPortraitArchivePaletteTrailer + 0x140
+    .incbin "baserom_us.gba", 0x2BAEC, 0x2BAF4 - 0x2BAEC
+    .word gPortraitArchivePaletteTrailer
+    .incbin "baserom_us.gba", 0x2BAF8, 0x2BB00 - 0x2BAF8
+    .word gPortraitArchivePaletteTrailer + 0x40
+    .incbin "baserom_us.gba", 0x2BB04, 0x2BB0C - 0x2BB04
+    .word gPortraitArchivePaletteTrailer + 0x80
+    .incbin "baserom_us.gba", 0x2BB10, 0x2BB24 - 0x2BB10
+    .word gPortraitArchivePaletteTrailer + 0xC0
+    .incbin "baserom_us.gba", 0x2BB28, 0x2BBB0 - 0x2BB28
+    .word gPortraitArchivePaletteTrailer + 0x100
+    .incbin "baserom_us.gba", 0x2BBB4, 0x2C268 - 0x2BBB4
     .word gFarmingTutorialPlayerSpritePaletteKinds
     .incbin "baserom_us.gba", 0x2C26C, 0x2C70C - 0x2C26C
     .word gPlayerToolActionParameters
@@ -4070,7 +4102,21 @@ SelectBarleySchedule:
     .word gFrisbeeContestantPaletteResourceIds
     .incbin "baserom_us.gba", 0x57D64, 0x58DAC - 0x57D64
     .word gFrisbeeContestantPaletteResourceIds
-    .incbin "baserom_us.gba", 0x58DB0, 0x5AC60 - 0x58DB0
+    .incbin "baserom_us.gba", 0x58DB0, 0x58F44 - 0x58DB0
+    .word gPortraitArchivePaletteTrailer + 0x140
+    .incbin "baserom_us.gba", 0x58F48, 0x59050 - 0x58F48
+    .word gPortraitArchivePaletteTrailer
+    .incbin "baserom_us.gba", 0x59054, 0x5915C - 0x59054
+    .word gPortraitArchivePaletteTrailer + 0x40
+    .incbin "baserom_us.gba", 0x59160, 0x59268 - 0x59160
+    .word gPortraitArchivePaletteTrailer + 0x80
+    .incbin "baserom_us.gba", 0x5926C, 0x59374 - 0x5926C
+    .word gPortraitArchivePaletteTrailer + 0xC0
+    .incbin "baserom_us.gba", 0x59378, 0x59480 - 0x59378
+    .word gPortraitArchivePaletteTrailer + 0x100
+    .incbin "baserom_us.gba", 0x59484, 0x59568 - 0x59484
+    .word gPortraitArchivePaletteTrailer + 0x140
+    .incbin "baserom_us.gba", 0x5956C, 0x5AC60 - 0x5956C
     .word gAnimalFestivalRandomRangePairs
     .incbin "baserom_us.gba", 0x5AC64, 0x5AD18 - 0x5AC64
     .word gAnimalFestivalRandomRangePairs + 12
@@ -4132,7 +4178,19 @@ SelectBarleySchedule:
     .word gText_HorseRace_TicketPurchaseMedalsToWin
     .incbin "baserom_us.gba", 0x5D08C, 0x5D180 - 0x5D08C
     .word gHorseRaceTicketControls
-    .incbin "baserom_us.gba", 0x5D184, 0x5F6E8 - 0x5D184
+    .incbin "baserom_us.gba", 0x5D184, 0x5E430 - 0x5D184
+    .word gPortraitArchivePaletteTrailer + 0x140
+    .incbin "baserom_us.gba", 0x5E434, 0x5E444 - 0x5E434
+    .word gPortraitArchivePaletteTrailer
+    .incbin "baserom_us.gba", 0x5E448, 0x5E44C - 0x5E448
+    .word gPortraitArchivePaletteTrailer + 0x40
+    .incbin "baserom_us.gba", 0x5E450, 0x5E474 - 0x5E450
+    .word gPortraitArchivePaletteTrailer + 0x80
+    .incbin "baserom_us.gba", 0x5E478, 0x5E4A8 - 0x5E478
+    .word gPortraitArchivePaletteTrailer + 0xC0
+    .incbin "baserom_us.gba", 0x5E4AC, 0x5E84C - 0x5E4AC
+    .word gPortraitArchivePaletteTrailer + 0x100
+    .incbin "baserom_us.gba", 0x5E850, 0x5F6E8 - 0x5E850
     .word gHorseRaceContestantBoostProbabilities
     .incbin "baserom_us.gba", 0x5F6EC, 0x5FED8 - 0x5F6EC
     .word gUiNavigationArrowArchive
@@ -6065,7 +6123,13 @@ SelectBarleySchedule:
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xB1A84, 0xB2E48 - 0xB1A84
     .word gWeddingUnavailableDates
-    .incbin "baserom_us.gba", 0xB2E4C, 0xB35B0 - 0xB2E4C
+    .incbin "baserom_us.gba", 0xB2E4C, 0xB2EC8 - 0xB2E4C
+    .word gPortraitIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xB2ECC, 0xB2F4C - 0xB2ECC
+    .word gPortraitIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xB2F50, 0xB2F88 - 0xB2F50
+    .word gPortraitIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xB2F8C, 0xB35B0 - 0xB2F8C
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xB35B4, 0xB4A3C - 0xB35B4
     .word gAnimalCareInitialSpriteXPositions
@@ -6170,13 +6234,37 @@ SelectBarleySchedule:
     .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing
     .incbin "baserom_us.gba", 0xBF844, 0xC0278 - 0xBF844
     .word gChickenFestivalArenaDecorationPositions
-    .incbin "baserom_us.gba", 0xC027C, 0xC1190 - 0xC027C
+    .incbin "baserom_us.gba", 0xC027C, 0xC089C - 0xC027C
+    .word gPortraitArchivePaletteTrailer + 0x140
+    .incbin "baserom_us.gba", 0xC08A0, 0xC09E0 - 0xC08A0
+    .word gPortraitArchivePaletteTrailer
+    .incbin "baserom_us.gba", 0xC09E4, 0xC0AE8 - 0xC09E4
+    .word gPortraitArchivePaletteTrailer + 0x40
+    .incbin "baserom_us.gba", 0xC0AEC, 0xC0BF0 - 0xC0AEC
+    .word gPortraitArchivePaletteTrailer + 0x80
+    .incbin "baserom_us.gba", 0xC0BF4, 0xC0CF8 - 0xC0BF4
+    .word gPortraitArchivePaletteTrailer + 0xC0
+    .incbin "baserom_us.gba", 0xC0CFC, 0xC0DDC - 0xC0CFC
+    .word gPortraitArchivePaletteTrailer + 0x100
+    .incbin "baserom_us.gba", 0xC0DE0, 0xC1190 - 0xC0DE0
     .word gUnk_080BB890FirstValues
     .incbin "baserom_us.gba", 0xC1194, 0xC11B4 - 0xC1194
     .word gUnk_080BB890TableValues
     .incbin "baserom_us.gba", 0xC11B8, 0xC11C8 - 0xC11B8
     .word gUnk_080BB890LastValues
-    .incbin "baserom_us.gba", 0xC11CC, 0xC2300 - 0xC11CC
+    .incbin "baserom_us.gba", 0xC11CC, 0xC1778 - 0xC11CC
+    .word gPortraitArchivePaletteTrailer + 0x140
+    .incbin "baserom_us.gba", 0xC177C, 0xC187C - 0xC177C
+    .word gPortraitArchivePaletteTrailer
+    .incbin "baserom_us.gba", 0xC1880, 0xC1980 - 0xC1880
+    .word gPortraitArchivePaletteTrailer + 0x40
+    .incbin "baserom_us.gba", 0xC1984, 0xC1A84 - 0xC1984
+    .word gPortraitArchivePaletteTrailer + 0x80
+    .incbin "baserom_us.gba", 0xC1A88, 0xC1B88 - 0xC1A88
+    .word gPortraitArchivePaletteTrailer + 0xC0
+    .incbin "baserom_us.gba", 0xC1B8C, 0xC1C8C - 0xC1B8C
+    .word gPortraitArchivePaletteTrailer + 0x100
+    .incbin "baserom_us.gba", 0xC1C90, 0xC2300 - 0xC1C90
     .word gChickenFestivalResultDecorationPositions
     .incbin "baserom_us.gba", 0xC2304, 0xC2BD4 - 0xC2304
     .word gCharacterEmotionBubbleArchive

@@ -1,7 +1,7 @@
     .section .rodata
     .balign 4
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x4C64B4, 0x61C47C - 0x4C64B4
+    .incbin "baserom_jp.gba", 0x524558, 0x61C47C - 0x524558
     .global gMapMothersHillMiddleTilesLz
 gMapMothersHillMiddleTilesLz:
     .incbin "baserom_jp.gba", 0x61C47C, 0x620FB8 - 0x61C47C
@@ -1491,7 +1491,7 @@ gMapYodelRanchHouseTilesLz:
 gMapYodelRanchHousePaletteLz:
     .incbin "baserom_jp.gba", 0x6BF788, 0x6BF8B0 - 0x6BF788
 .else
-    .incbin "baserom_us.gba", 0x4C4A44, 0x61AB6C - 0x4C4A44
+    .incbin "baserom_us.gba", 0x522C48, 0x61AB6C - 0x522C48
     .global gMapMothersHillMiddleTilesLz
 gMapMothersHillMiddleTilesLz:
     .incbin "baserom_us.gba", 0x61AB6C, 0x61F6A8 - 0x61AB6C

@@ -42,7 +42,7 @@ $(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
 	@printf '%s\n' $(foreach f,$(sort $(basename $(REGIONAL_IMAGES))),'s@"$(basename $(f))\.\([148]bpp\|gbapal\)"@"$(f).\1"@g') > $@
 
 %.4bpp: %.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
-	@$(GFX_TOOL) $< $@
+	@$(GFX_TOOL) $< $@ $(GFX_METATILE) $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
 
 %.gbapal: %.pal $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@
@@ -149,3 +149,15 @@ RECORDS_ICONS := $(patsubst %.bmp,%.4bpp,$(wildcard $(RECORDS_ICON_DIR)/*.bmp)) 
     $(patsubst %.pal,%.gbapal,$(wildcard $(RECORDS_ICON_DIR)/*.pal))
 
 $(BUILD)/src/records_graphics.o: $(RECORDS_ICONS)
+
+PORTRAIT_DIR := graphics/archives/dialogue_portraits
+PORTRAIT_GRAPHICS := $(patsubst %.bmp,%.4bpp,$(wildcard $(PORTRAIT_DIR)/*.bmp)) \
+    $(patsubst %.pal,%.gbapal,$(wildcard $(PORTRAIT_DIR)/dialogue_portrait_palettes_*.pal))
+
+$(BUILD)/src/farm_map_graphics.o: $(PORTRAIT_GRAPHICS) $(PORTRAIT_DIR)/palette_trailer.$(REGION).gbapal
+
+graphics/archives/dialogue_portraits/dialogue_portrait_tiles_00.4bpp: GFX_TILE_COUNT := 4046
+graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp: GFX_TILE_COUNT := 3804
+graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp: GFX_TILE_COUNT := 3736
+graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp \
+    graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
