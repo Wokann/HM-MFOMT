@@ -88,5 +88,16 @@ endif
 $(TITLE_ARCHIVE).lz: $(TITLE_ARCHIVE) $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	$(FOMT_LZ_TOOL) $(TITLE_ENCODER) $< $@ $(TITLE_OPTIONS)
 
-$(BUILD)/asm/after_festival_chicken_round_label.o: ASFLAGS += -I$(BUILD)
-$(BUILD)/asm/after_festival_chicken_round_label.o: $(TITLE_ARCHIVE).lz
+INTRO_STARTUP := graphics/others/intro_startup
+INTRO_MAPS := $(patsubst %.map,%.map.lz,$(wildcard $(INTRO_STARTUP)/*.map))
+
+$(INTRO_STARTUP)/bg0.map.lz: OPTIONS := 4,7,9 --parent-first
+$(INTRO_STARTUP)/bg1.map.lz: OPTIONS := 4,7,9 --tie=first
+$(INTRO_STARTUP)/bg2.map.lz: OPTIONS := 3,8,11
+$(INTRO_STARTUP)/bg3.map.lz: OPTIONS := 3,7,10 --tie=quick
+
+$(INTRO_MAPS): %.map.lz: %.map $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
+	$(FOMT_LZ_TOOL) encode-huff4-lz3 $< $@ $(OPTIONS)
+
+$(BUILD)/src/intro_graphics.o: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(TITLE_ARCHIVE).lz"'
+$(BUILD)/src/intro_graphics.o: $(TITLE_ARCHIVE).lz $(INTRO_MAPS)
