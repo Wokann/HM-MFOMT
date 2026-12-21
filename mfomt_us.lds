@@ -63,6 +63,11 @@ SECTIONS
         src/farm.o(.text);
         src/field.o(.text);
         src/shipping_bin.o(.text);
+        src/tool_chest.o(.text);
+        src/fridge.o(.text);
+        src/shelf.o(.text);
+        src/record_player.o(.text);
+        src/furniture.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -490,4 +495,19 @@ SECTIONS
     {
         LONG(0);
     } > ROM = 0xFF
+
+    .debug_aranges  0 : { *(.debug_aranges) }
+    .debug_pubnames 0 : { *(.debug_pubnames) }
+    .debug_info     0 : { *(.debug_info) }
+    .debug_abbrev   0 : { *(.debug_abbrev) }
+    .debug_line     0 : { *(.debug_line) }
+    .debug_frame    0 : { *(.debug_frame) }
+    .debug_str      0 : { *(.debug_str) }
+    .debug_loc      0 : { *(.debug_loc) }
+    .debug_macinfo  0 : { *(.debug_macinfo) }
+
+    /DISCARD/ :
+    {
+        *(*);
+    }
 }

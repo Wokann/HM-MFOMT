@@ -1,7 +1,8 @@
+#include "constants/articles.h"
 #include "constants/songs.h"
-#include "types.h"
+#include "record_player.hh"
 
-extern u8 const gRecordPlayerAlbumAudioSequenceIds[] = {
+static u8 const sRecordPlayerAlbumAudioSequenceIds[] = {
     AUDIO_RECORD_SPRING_SONG,
     AUDIO_RECORD_TOWN_SPIRIT,
     AUDIO_RECORD_FLOWER_BUD_FALL,
@@ -23,3 +24,50 @@ extern u8 const gRecordPlayerAlbumAudioSequenceIds[] = {
     AUDIO_RECORD_NEW_RECORD_4,
     AUDIO_RECORD_NEW_RECORD_5,
 };
+
+RecordPlayer::RecordPlayer()
+{
+    has_album = false;
+    album_id = 0;
+}
+
+bool RecordPlayer::HasAlbum() const
+{
+    return has_album;
+}
+
+u32 RecordPlayer::GetAudioSequenceId() const
+{
+    if (!HasAlbum())
+        return 199;
+
+    return sRecordPlayerAlbumAudioSequenceIds[album_id];
+}
+
+ArticleStack RecordPlayer::RemoveAlbum()
+{
+    if (!HasAlbum())
+        return ArticleStack();
+
+    has_album = false;
+
+    return ArticleStack(Article(ITEM_ARTICLE_ALBUM_1 + album_id), 1);
+}
+
+ArticleStack RecordPlayer::SetAlbum(Article const & album_article)
+{
+    fu8 old_album_id;
+
+    switch (album_article.GetId())
+    {
+        case ITEM_ARTICLE_ALBUM_1 ... ITEM_ARTICLE_NEW_RECORD_5:
+            has_album = true;
+            old_album_id = album_id;
+            album_id = album_article.GetId() - ITEM_ARTICLE_ALBUM_1;
+
+            return ArticleStack(Article(old_album_id + ITEM_ARTICLE_ALBUM_1), 1);
+
+        default:
+            return ArticleStack();
+    }
+}
