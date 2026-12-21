@@ -1,0 +1,725 @@
+#include "mfomt_constants.h"
+#include "mfomt_callables.h"
+#include "mfomt_scripts.h"
+
+#include "EventScript_1136_TutorialEvent_CropFarmingInstructions.h"
+
+void EventScript_1136_TutorialEvent_CropFarmingInstructions(void)
+{
+    int var_0;
+    ChangeMap(MAP_TUTORIAL_ANIMAL_FIELD, X(0), Y(0));
+    SetEntityPosition(ENTITY_TUTORIAL_PLAYER, X(104), Y(32), FACING_DOWN);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_WEED, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_WEED, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_BRANCH, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_BRANCH, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_STONE, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_STONE, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(5, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_LARGE_STONE_TOP_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(6, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_LARGE_STONE_TOP_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(5, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(6, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(7, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_HUGE_STONE_TOP_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_HUGE_STONE_TOP_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(7, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(9, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_STUMP_TOP_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(10, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_STUMP_TOP_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(9, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_STUMP_BOTTOM_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(10, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_STUMP_BOTTOM_RIGHT, FIELD_STAGE_OBJECT);
+    FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    PlayBGM(AUDIO_START_WEAK, AUDIO_RECORD_GRIFFIN_BLUE);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_ToRaiseCropsFirstUseYour);
+    CloseTalkWindow();
+    WaitFrames(10);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_HOE_IRON);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HOE_TILL);
+    WaitFrames(24 - 1);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HOE_TILL);
+    WaitFrames(24);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HOE_TILL);
+    WaitFrames(24);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HOE_TILL);
+    WaitFrames(14);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_CannotTillOccupiedGround);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(10);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_SICKLE_IRON);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(10);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_SICKLE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_SICKLE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_SICKLE_CUT);
+    WaitFrames(28);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(7, 0, WORLD_SPRITE_EFFECT_CUT_VEGETATION);
+    WaitFrames(20);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+    SetPlayerHeldArticle(ITEM_ARTICLE_WEEDS);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_UseTheAButtonToPull);
+    CloseTalkWindow();
+    WaitFrames(20);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROW_ITEM);
+    ThrowPlayerHeldItem();
+    WaitFrames(20);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_UseTheAButtonToThrow);
+    CloseTalkWindow();
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_UseAHammerToSmashApart);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_HAMMER_IRON);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(10);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HAMMER_SMALL_STONE);
+    WaitFrames(24);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(7, 2, WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+    SetPlayerHeldArticle(ITEM_ARTICLE_STONES);
+    WaitFrames(40);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROW_ITEM);
+    UsePlayerHeldItem();
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_STONE, FIELD_STAGE_OBJECT);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_StonesCannotBeDiscarded);
+    CloseTalkWindow();
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+    SetPlayerHeldArticle(ITEM_ARTICLE_STONES);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_HOLDING_ITEM);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 72), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+    WaitFrames(20);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROW_ITEM);
+    ThrowPlayerHeldItem();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROWN_ITEM_LANDS);
+    WaitFrames(20);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 88), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HAMMER_SMALL_STONE);
+    WaitFrames(14);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_YouCannotLiftLargeOrHuge);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_HAMMER_MYSTRILE);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    var_0 = 0;
+    do
+    {
+        if (var_0 == 1)
+        {
+            WaitFrames(14);
+        }
+        else
+        {
+            WaitFrames(24);
+        }
+        if (var_0 == 1)
+        {
+            OpenTalkWindow();
+            ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_HoldDownTheBButtonTo);
+            CloseTalkWindow();
+        }
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        WaitFrames(10);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_1);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_SWING);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_HAMMER_LARGE_STONE);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 3);
+    WaitFrames(24);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetTutorialFieldPlot(5, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(6, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(5, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(6, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(5, 3, WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE);
+    WaitFrames(20);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    var_0 = 0;
+    do
+    {
+        WaitFrames(24);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        WaitFrames(10);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_1);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_2);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HAMMER_SWING);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_HAMMER_HUGE_STONE);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 6);
+    WaitFrames(24);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetTutorialFieldPlot(7, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(8, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(7, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(8, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(7, 3, WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
+    WaitFrames(20);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_UseYourAxeToClearAway);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_AXE_IRON);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(10);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_AXE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_AXE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_AXE_BRANCH_CHOP);
+    WaitFrames(24);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(8, 0, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+    SetPlayerHeldArticle(ITEM_ARTICLE_BRANCHES);
+    WaitFrames(20);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROW_ITEM);
+    UsePlayerHeldItem();
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_BRANCH, FIELD_STAGE_OBJECT);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_YouCannotThrowAwayBranchesOn);
+    CloseTalkWindow();
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+    SetPlayerHeldArticle(ITEM_ARTICLE_BRANCHES);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_HOLDING_ITEM);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 72), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+    WaitFrames(20);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROW_ITEM);
+    ThrowPlayerHeldItem();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROWN_ITEM_LANDS);
+    WaitFrames(20);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 24), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_AXE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_AXE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_AXE_BRANCH_CHOP);
+    WaitFrames(14);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_YouCannotLiftUpStumpsYou);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_AXE_MYSTRILE);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    var_0 = 0;
+    do
+    {
+        WaitFrames(24);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        WaitFrames(10);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_AXE_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_AXE_CHARGE_STAGE_1);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_AXE_SWING);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_AXE_STUMP_CHOP);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 6);
+    WaitFrames(24);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetTutorialFieldPlot(9, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(10, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(9, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(10, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(9, 3, WORLD_SPRITE_EFFECT_BREAK_STUMP);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 48), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(20);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_HOE_IRON);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(10);
+    var_0 = 0;
+    do
+    {
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_HOE_TILL);
+        WaitFrames(24);
+        switch (var_0)
+        {
+            case 0:
+                SetTutorialFieldPlot(7, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+                break;
+            case 1:
+                SetTutorialFieldPlot(7, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+                break;
+            case 2:
+                SetTutorialFieldPlot(7, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+                break;
+        }
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+        WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 3);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HOE_TILL);
+    WaitFrames(24);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HOE_TILL);
+    WaitFrames(24);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HOE_TILL);
+    WaitFrames(24);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(20);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_SEEDS_TURNIP);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_SOW_SEEDS);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_SOW_SEEDS);
+    WaitFrames(36);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_UseSeedsOnTilledSoilTo);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_YouCanPurchaseSeedsAtThe);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+    ShowPlayerHoldingTool(ITEM_TOOL_WATERING_CAN_IRON);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(10);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_UseAWateringCanToWater);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 72), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_REFILL_WATERING_CAN);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATER_SPLASH);
+    WaitFrames(36);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_EquipTheWateringCanThenThe);
+    CloseTalkWindow();
+    WaitFrames(10);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 40), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    var_0 = 0;
+    do
+    {
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+        WaitFrames(48);
+        switch (var_0)
+        {
+            case 0:
+                SetTutorialFieldPlot(8, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+                break;
+            case 1:
+                SetTutorialFieldPlot(7, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+                break;
+        }
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+        WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 2);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+    WaitFrames(48);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    var_0 = 0;
+    do
+    {
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+        WaitFrames(48);
+        switch (var_0)
+        {
+            case 0:
+                SetTutorialFieldPlot(8, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+                break;
+            case 1:
+                SetTutorialFieldPlot(7, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+                break;
+        }
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+        WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 2);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+    WaitFrames(48);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    var_0 = 0;
+    do
+    {
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+        WaitFrames(48);
+        switch (var_0)
+        {
+            case 0:
+                SetTutorialFieldPlot(8, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+                break;
+            case 1:
+                SetTutorialFieldPlot(7, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+                break;
+        }
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+        WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 2);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+    WaitFrames(48);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(60);
+    FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    StopBGM();
+    WaitFrames(30);
+    SetEntityPosition(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 32), FACING_LEFT);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_TIME_PASSES);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_YourCropsWillGrowOnlyIf);
+    CloseTalkWindow();
+    FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    PlayBGM(AUDIO_START_WEAK, AUDIO_RECORD_GRIFFIN_BLUE);
+    var_0 = 0;
+    do
+    {
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+        WaitFrames(48);
+        switch (var_0)
+        {
+            case 0:
+                SetTutorialFieldPlot(8, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
+                break;
+            case 1:
+                SetTutorialFieldPlot(8, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
+                break;
+            case 2:
+                SetTutorialFieldPlot(8, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
+                break;
+        }
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+        WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+        SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 3);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+    WaitFrames(48);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+    var_0 = 0;
+    do
+    {
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+        WaitFrames(20);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+        WaitFrames(48);
+        switch (var_0)
+        {
+            case 0:
+                SetTutorialFieldPlot(6, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
+                break;
+            case 1:
+                SetTutorialFieldPlot(6, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
+                break;
+            case 2:
+                SetTutorialFieldPlot(6, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
+                break;
+        }
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
+        SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+        WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+        SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
+        var_0 = var_0 + 1;
+    }
+    while (var_0 < 3);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_PREPARE);
+    WaitFrames(20);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+    WaitFrames(48);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    WaitFrames(60);
+    FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    StopBGM();
+    WaitFrames(30);
+    SetEntityPosition(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), FACING_LEFT);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_TIME_PASSES);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_ContinueWateringAndYourCropsWill);
+    CloseTalkWindow();
+    FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    PlayBGM(AUDIO_START_WEAK, AUDIO_RECORD_GRIFFIN_BLUE);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+    SetPlayerHeldFood(ITEM_FOOD_TURNIP);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_OnceCropsBloomTheAButton);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_HOLDING_ITEM);
+    MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 24), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
+    MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) - 120), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
+    WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
+    SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+    WaitFrames(20);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROW_ITEM);
+    UsePlayerHeldItem();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
+    StartShipmentBoxDepositAnimation();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_TutorialEvent_CropFarmingInstructions_ToShipHarvestedCropsTheA);
+    CloseTalkWindow();
+    WaitFrames(60);
+    FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    StopBGM();
+    return;
+}

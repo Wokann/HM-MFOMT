@@ -1,0 +1,14 @@
+const char gText_FamilyEvent_Gourmet_ChildFirstSteps_GourmetAsksPlayerToWatchChild[] =
+    "ちょっと見てほしいものがある\r\n"
+    "のですが…{Press}";
+
+const char gText_FamilyEvent_Gourmet_ChildFirstSteps_GourmetEncouragesChildToRepeatMovement[] =
+    "{Baby}さん。もういちど\r\n"
+    "やってくれますか？{Press}";
+
+const char gText_FamilyEvent_Gourmet_ChildFirstSteps_ChildCallsPlayerMama[] =
+    "だぁ。{Press}";
+
+const char gText_FamilyEvent_Gourmet_ChildFirstSteps_GourmetCelebratesChildFirstSteps[] =
+    "{Baby}さんはもう歩ける\r\n"
+    "ようになったんですね。{Press}";

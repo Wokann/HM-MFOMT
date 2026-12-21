@@ -1,0 +1,198 @@
+#include "mfomt_constants.h"
+#include "mfomt_callables.h"
+#include "mfomt_scripts.h"
+
+#include "EventScript_0994_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury.h"
+
+void EventScript_0994_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury(void)
+{
+    ChangeMap(MAP_BLACKSMITH, X(120), Y(80));
+    PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_RIVAL_EVENT);
+    SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
+    if (IsPlayerHoldingNothing())
+    {
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    }
+    else
+    {
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+    }
+    SetEntityPosition(ENTITY_MARY, X(120), Y(208), FACING_UP);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityPosition(ENTITY_GRAY, X(96), Y(99), FACING_DOWN);
+    SetEntityAnimation(ENTITY_GRAY, ANIMATION_GRAY_IDLE);
+    SetEntityPosition(ENTITY_SAIBARA, X(120), Y(76), FACING_DOWN);
+    SetEntityAnimation(ENTITY_SAIBARA, ANIMATION_SAIBARA_IDLE);
+    FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
+    MoveEntityYTo(ENTITY_MARY, Y(171), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MARY);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityFacing(ENTITY_MARY, FACING_LEFT);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
+    MoveEntityXTo(ENTITY_MARY, X(49), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MARY);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityFacing(ENTITY_MARY, FACING_UP);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
+    MoveEntityYTo(ENTITY_MARY, Y(76), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MARY);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityFacing(ENTITY_MARY, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
+    MoveEntityXTo(ENTITY_MARY, X(96), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MARY);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    WaitFrames(60);
+    SetEntityFacing(ENTITY_SAIBARA, FACING_LEFT);
+    WaitFrames(30);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraAsksWhyMaryVisited);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryThanksSaibaraForRepairingHerTool);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_SAIBARA, ENTITY_EMOTE_HAPPY, FALSE);
+    WaitFrames(60);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraIsGladRepairHelpedAndOffersFutureRepairs);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryThanksSaibaraAgain);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_GRAY_ANGRY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayCriesOutInPain);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_SAIBARA, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowEntityEmote(ENTITY_MARY, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    WaitFrames(60);
+    SetEntityFacing(ENTITY_SAIBARA, FACING_DOWN);
+    SetEntityFacing(ENTITY_MARY, FACING_DOWN);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraAsksWhatHappenedToGray);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_GRAY, FACING_UP);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayDismissesHisInjury);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_MARY, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    WaitFrames(60);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryNoticesGraysBleedingHand);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
+#if defined(REGION_JP)
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraScoldsGrayForNotPayingAttention);
+#elif defined(REGION_US)
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraLocalizationErrorClaimsGraysInjuryIsHisOwnFault);
+#endif
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayInsistsHeIsFine);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryOrdersGrayToStopWorking);
+    SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MarySearchesForBandage);
+    SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryAsksGrayToHoldOutHisHand);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_GRAY, ANIMATION_GRAY_GESTURE);
+    WaitFrames(60);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_GESTURE);
+    WaitFrames(60);
+    WaitFrames(60);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    WaitFrames(30);
+    SetEntityAnimation(ENTITY_GRAY, ANIMATION_GRAY_IDLE);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryFinishesBandagingGraysHand);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_GRAY_BLUSHING);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayThanksMaryWhileBlushing);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryTellsGrayNotToMentionIt);
+    SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryReturnsToLibraryAndInvitesGray);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_SAIBARA, FACING_LEFT);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraAcceptsMarysLibraryInvitation);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayPromisesToVisitLibrary);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MarySaysGoodbye);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_MARY, FACING_LEFT);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
+    SetEntityFacing(ENTITY_GRAY, FACING_LEFT);
+    MoveEntityXTo(ENTITY_MARY, X(49), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MARY);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityFacing(ENTITY_MARY, FACING_DOWN);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
+    MoveEntityYTo(ENTITY_MARY, Y(171), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MARY);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityFacing(ENTITY_MARY, FACING_RIGHT);
+    SetEntityFacing(ENTITY_GRAY, FACING_DOWN);
+    SetEntityFacing(ENTITY_SAIBARA, FACING_DOWN);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
+    MoveEntityXTo(ENTITY_MARY, X(120), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MARY);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityFacing(ENTITY_MARY, FACING_DOWN);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
+    MoveEntityYTo(ENTITY_MARY, Y(208), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MARY);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    MoveEntityOffMap(ENTITY_MARY);
+    WaitFrames(30);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+    PanCameraTo(X(120), Y(148), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
+    WaitForCameraMovement();
+    EnableScriptedNpcControl();
+    SetEntityEventScript(ENTITY_GRAY, EventScript_0995_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_FollowupGrayDialogue);
+    SetEntityEventScript(ENTITY_SAIBARA, EventScript_0996_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_FollowupSaibaraDialogue);
+    VarSet(VAR_MARY_GRAY_RIVAL_EVENT_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+}

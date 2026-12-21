@@ -1,0 +1,168 @@
+#include "mfomt_constants.h"
+#include "mfomt_callables.h"
+#include "mfomt_scripts.h"
+
+#include "EventScript_0720_NPCEvent_May_PhoneCallWithJoanna.h"
+
+void EventScript_0720_NPCEvent_May_PhoneCallWithJoanna(void)
+{
+    ChangeMap(MAP_INN_1F, X(293), Y(132));
+    if (IsPlayerHoldingNothing() == TRUE)
+    {
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    }
+    else
+    {
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+    }
+    SetEntityPosition(ENTITY_DOUG, X(315), Y(81), FACING_DOWN);
+    SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
+    SetEntityPosition(ENTITY_BARLEY, X(336), Y(254), FACING_UP);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+    SetEntityPosition(ENTITY_MAY, X(336), Y(276), FACING_UP);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
+    FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
+    MoveEntityYTo(ENTITY_BARLEY, Y(119), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    MoveEntityYTo(ENTITY_MAY, Y(141), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_BARLEY);
+    WaitForEntityMovement(ENTITY_MAY);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
+    WaitFrames(60);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_BarleyIntroducesMayOnPhone);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_BARLEY, ENTITY_EMOTE_THINKING, FALSE);
+    WaitFrames(60);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_BarleyHandsPhoneToMay);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
+    WaitFrames(30);
+    ShowEntityEmote(ENTITY_MAY, ENTITY_EMOTE_HAPPY, FALSE);
+    WaitFrames(60);
+    SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+    MoveEntityXTo(ENTITY_BARLEY, X(312), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_BARLEY);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+    SetEntityFacing(ENTITY_BARLEY, FACING_RIGHT);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
+    MoveEntityYTo(ENTITY_MAY, Y(116), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MAY);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
+    WaitFrames(30);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_MAY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_MayGreetsHerMother);
+    SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_MayReassuresJoannaAboutBarley);
+    SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_MayDescribesPlayerAndInvitesJoannaHome);
+    CloseTalkWindow();
+    WaitFrames(30);
+    ShowEntityEmote(ENTITY_MAY, ENTITY_EMOTE_THINKING, FALSE);
+    WaitFrames(60);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
+    SetTalkNameplateCharacter(ENTITY_MAY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_MayLearnsJoannaWillNotReturnAndReturnsPhone);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_MAY, FACING_DOWN);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
+    MoveEntityYTo(ENTITY_MAY, Y(141), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MAY);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
+    SetEntityFacing(ENTITY_MAY, FACING_UP);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+    MoveEntityXTo(ENTITY_BARLEY, X(336), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_BARLEY);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+    SetEntityFacing(ENTITY_BARLEY, FACING_UP);
+    WaitFrames(30);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_BarleyAcceptsAnswerAndPromisesWeeklyCall);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+    MoveEntityXTo(ENTITY_BARLEY, X(312), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_BARLEY);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+    SetEntityFacing(ENTITY_BARLEY, FACING_UP);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
+    MoveEntityYTo(ENTITY_MAY, Y(116), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_MAY);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
+    WaitFrames(30);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_DougAsksIfCallerWasJoanna);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_MAY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_MaySaysSheEnjoysTalkingToMother);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_DougRespondsWithRelief);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_MAY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_MayAffirmsHappiness);
+    CloseTalkWindow();
+    WaitFrames(30);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
+    SetTalkNameplateCharacter(ENTITY_MAY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_MayRevealsJoannaStillWillNotReturn);
+    CloseTalkWindow();
+    WaitFrames(30);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_DougSympathizesWithMay);
+    CloseTalkWindow();
+    WaitFrames(60);
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_BarleyApologizesAndPreparesToLeave);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
+    SetTalkNameplateCharacter(ENTITY_MAY);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_MaySaysGoodbyeToDoug);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
+    ShowTalkMessage(gText_NPCEvent_May_PhoneCallWithJoanna_DougSaysGoodbyeToMay);
+    CloseTalkWindow();
+    WaitFrames(30);
+    SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
+    SetEntityFacing(ENTITY_MAY, FACING_DOWN);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
+    MoveEntityYTo(ENTITY_BARLEY, Y(283), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    MoveEntityYTo(ENTITY_MAY, Y(283), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
+    WaitForEntityMovement(ENTITY_BARLEY);
+    WaitForEntityMovement(ENTITY_MAY);
+    MoveEntityOffMap(ENTITY_BARLEY);
+    MoveEntityOffMap(ENTITY_MAY);
+    VarSet(VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+    PanCameraTo(X(184), Y(320), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
+    WaitForCameraMovement();
+}

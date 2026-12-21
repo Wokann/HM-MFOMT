@@ -26,7 +26,7 @@ ASFLAGS := -mcpu=arm7tdmi --defsym REGION_$(LANGUAGE)=1
 .PHONY: all $(REGIONS) compare clean tools
 all: $(ROM).gba
 
-$(REGIONS):
+$(REGIONS): | $(FOMTSCRIPT)
 	@$(MAKE) REGION=$@ all
 
 compare: all
@@ -38,7 +38,22 @@ clean:
 
 include make_tools.mk
 
-OBJECTS := asm/rom1.o asm/rom2.o
+SCRIPT_DIR := $(BUILD)/data/scripts
+SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
+OBJECTS := asm/rom1.o asm/rom2.o data/scripts/script_table.o asm/rom3.o data/scripts/scripts.o asm/rom4.o
+
+-include $(SCRIPT_DIR)/scripts.d
+
+$(SCRIPT_STAMP): Makefile $(FOMTSCRIPT) charmap.txt $(wildcard data/scripts/*.script.c) include/mfomt_scripts.h
+	@mkdir -p $(@D)
+	$(FOMTSCRIPT) bundle data/scripts -o $(@D) --layout packed \
+		--library include/mfomt_callables.h --script-table include/mfomt_scripts.h \
+		--constants include/mfomt_constants.h -I include -I text/$(REGION)/script \
+		--charmap charmap.txt --dep-target $@ -D GAME_MFOMT -D REGION_$(LANGUAGE)
+	@touch $@
+
+$(SCRIPT_DIR)/script_table.o $(SCRIPT_DIR)/scripts.o: $(SCRIPT_STAMP)
+	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 
 $(BUILD)/asm/%.o: asm/%.s $(BASE) Makefile
 	@mkdir -p $(@D)
