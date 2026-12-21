@@ -1,7 +1,7 @@
     .section .rodata
     .balign 4
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x4BFBC4, 0x63AF14 - 0x4BFBC4
+    .incbin "baserom_jp.gba", 0x4C64B4, 0x63AF14 - 0x4C64B4
     .global gFieldPlotCabbageRenderVariants
 gFieldPlotCabbageRenderVariants:
     .incbin "baserom_jp.gba", 0x63AF14, 0x63AF44 - 0x63AF14
@@ -120,7 +120,7 @@ gFieldPlotStumpTopRightRenderVariants:
 gFieldPlotWeedRenderVariants:
     .incbin "baserom_jp.gba", 0x678A20, 0x6BF8B0 - 0x678A20
 .else
-    .incbin "baserom_us.gba", 0x4BE154, 0x639604 - 0x4BE154
+    .incbin "baserom_us.gba", 0x4C4A44, 0x639604 - 0x4C4A44
     .global gFieldPlotCabbageRenderVariants
 gFieldPlotCabbageRenderVariants:
     .incbin "baserom_us.gba", 0x639604, 0x639634 - 0x639604

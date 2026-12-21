@@ -88,6 +88,25 @@ endif
 $(TITLE_ARCHIVE).lz: $(TITLE_ARCHIVE) $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	$(FOMT_LZ_TOOL) $(TITLE_ENCODER) $< $@ $(TITLE_OPTIONS)
 
+FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR := graphics/others/farm_status_secondary_tilemaps
+FARM_MAP_GRAPHICS := $(addsuffix .lz,$(wildcard $(FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR)/*.map)) \
+    $(wildcard graphics/others/farm_status_tilemaps/*.map) \
+    $(patsubst %.bmp,%.4bpp,$(wildcard graphics/others/farm_status*_exterior_styles_*/*.bmp)) \
+    graphics/others/farm_status/base_tiles.4bpp.lz graphics/others/farm_status/base_palettes.gbapal \
+    graphics/others/farm_status_winter/farm_map_winter_tiles.4bpp.lz graphics/others/farm_status_winter/background.gbapal \
+    graphics/archives/navigation_arrow/navigation_arrow_tiles.4bpp graphics/archives/navigation_arrow/navigation_arrow_palettes.gbapal
+
+$(BUILD)/src/farm_map_graphics.o: $(FARM_MAP_GRAPHICS)
+
+graphics/others/farm_status/base_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,8,13 --greedy --tie=exchange
+graphics/others/farm_status_winter/farm_map_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 3,5,7,8,10,12,14 --tie=exchange
+$(FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR)/secondary_00.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,8,12 --tie=heap
+$(FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR)/secondary_01.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,11
+$(FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR)/secondary_02.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,10 --tie=exchange
+$(FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR)/secondary_03.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,8,12 --tie=heap-sort
+$(FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR)/secondary_04.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,8,11
+$(FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR)/secondary_05.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,10 --tie=exchange
+
 INTRO_TILEMAPS_SOURCE_DIR := graphics/others/intro_story
 INTRO_STORY_GRAPHICS := $(addsuffix .lz,$(wildcard $(INTRO_TILEMAPS_SOURCE_DIR)/frame_*.map)) \
     $(INTRO_TILEMAPS_SOURCE_DIR)/background_tiles.4bpp.lz $(INTRO_TILEMAPS_SOURCE_DIR)/background_palettes.gbapal

@@ -1,7 +1,7 @@
 #ifndef RESOURCE_ARCHIVE_RECORDS_H
 #define RESOURCE_ARCHIVE_RECORDS_H
 
-#include "types.h"
+#include "prelude.h"
 
 struct IndexedResourceArchiveEntry
 {
@@ -28,6 +28,5 @@ struct IndexedResourceEntry
     u16 metric;
 };
 
-#define ARRAY_COUNT(array) (sizeof(array) / sizeof((array)[0]))
 
 #endif

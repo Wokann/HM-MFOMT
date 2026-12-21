@@ -41,7 +41,7 @@ include graphics_file_rules.mk
 .PHONY: all $(REGIONS) compare clean tools
 all: $(ROM).gba
 
-$(REGIONS): | $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
+$(REGIONS): | $(FARM_MAP_GRAPHICS) $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
 	@$(MAKE) REGION=$@ all
 
 compare: all
@@ -71,7 +71,7 @@ TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(SHOP_TEXT_FRAGMENTS))
     $(addprefix text/$(REGION)/,$(INCLUDED_TEXT)),$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
 SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
-GRAPHICS_OBJECTS := src/intro_graphics.o src/graphics.o $(patsubst %.c,%.o,$(wildcard graphics/others/font/*.c) $(ARCHIVE_SOURCES))
+GRAPHICS_OBJECTS := src/farm_map_graphics.o src/intro_graphics.o src/graphics.o $(patsubst %.c,%.o,$(wildcard graphics/others/font/*.c) $(ARCHIVE_SOURCES))
 OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(GRAPHICS_OBJECTS)
 -include $(TITLE_OBJECT:.o=.d) $(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS:.o=.d))
 -include $(addprefix $(BUILD)/,$(SOURCE_OBJECTS:.o=.d))

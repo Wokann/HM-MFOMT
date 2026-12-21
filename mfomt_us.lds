@@ -103,7 +103,7 @@ SECTIONS
         text/animal_festival_selection.o(.rodata);
         asm/after_animal_festival_selection.o(.rodata);
         text/new_game_birthday_input.o(.rodata);
-        asm/after_new_game_birthday_input.o(.rodata);
+        src/farm_map_screen.o(.rodata);
         text/records_screen.o(.rodata);
         asm/after_records_screen.o(.rodata);
         text/staff_credits.o(.rodata);
@@ -198,6 +198,7 @@ SECTIONS
     gfx_data :
     ALIGN(4)
     {
+        src/farm_map_graphics.o(.rodata);
         asm/gfx_data.o(.rodata);
         graphics/archives/emotion_bubbles/emotion_bubbles.o(.rodata);
         asm/after_emotion_bubbles.o(.rodata);
