@@ -1,6 +1,10 @@
 #ifndef SCENE_BEACH_CAFE_SHOP_HH
 #define SCENE_BEACH_CAFE_SHOP_HH
 
+#include "shop_common.hh"
+
+extern ShopMealMenuEntry const gBeachCafeShopMenu[];
+
 extern char const gText_BeachCafeShop_WaterDescription[];
 extern char const gText_BeachCafeShop_EmptyDescription[];
 extern char const gText_BeachCafeShop_SpaghettiDescription[];

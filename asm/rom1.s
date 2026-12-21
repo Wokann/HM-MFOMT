@@ -1194,7 +1194,11 @@ SelectBarleySchedule:
     .word gText_ReferencePage_Menu
     .incbin "baserom_jp.gba", 0x7E848, 0x7FC30 - 0x7E848
     .word gText_PoultryShop_PageBreak
-    .incbin "baserom_jp.gba", 0x7FC34, 0x80448 - 0x7FC34
+    .incbin "baserom_jp.gba", 0x7FC34, 0x7FD58 - 0x7FC34
+    .word gPoultryShopCatalog
+    .incbin "baserom_jp.gba", 0x7FD5C, 0x80440 - 0x7FD5C
+    .word gPoultryShopCatalog
+    .incbin "baserom_jp.gba", 0x80444, 0x80448 - 0x80444
     .word gText_PoultryShop_Empty
     .incbin "baserom_jp.gba", 0x8044C, 0x80500 - 0x8044C
     .word gText_PoultryShop_StatusSick
@@ -1203,7 +1207,7 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x80550, 0x80660 - 0x80550
     .word gText_PoultryShop_StatusHealthy
     .word gText_PoultryShop_StatusSpacer
-    .word gText_PoultryShop_AgeSingular
+    .word gText_PoultryShop_Age
     .incbin "baserom_jp.gba", 0x8066C, 0x80714 - 0x8066C
     .word gText_PoultryShop_Spring
     .incbin "baserom_jp.gba", 0x80718, 0x80724 - 0x80718
@@ -1216,22 +1220,26 @@ SelectBarleySchedule:
     .word gText_PoultryShop_DailySellingPrice
     .incbin "baserom_jp.gba", 0x80934, 0x80938 - 0x80934
     .word gText_PoultryShop_Currency
-    .incbin "baserom_jp.gba", 0x8093C, 0x80D9C - 0x8093C
+    .incbin "baserom_jp.gba", 0x8093C, 0x80AF4 - 0x8093C
+    .word gPoultryShopCatalog
+    .incbin "baserom_jp.gba", 0x80AF8, 0x80D60 - 0x80AF8
+    .word gPoultryShopCatalog
+    .incbin "baserom_jp.gba", 0x80D64, 0x80D9C - 0x80D64
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x80DA0, 0x80DC8 - 0x80DA0
     .word gText_PoultryShop_FeedBinFull
     .incbin "baserom_jp.gba", 0x80DCC, 0x80F40 - 0x80DCC
     .word gText_PoultryShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x80F4C, 0x80F84 - 0x80F4C
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x80F88, 0x81024 - 0x80F88
     .word gText_PoultryShop_InventoryFull
     .incbin "baserom_jp.gba", 0x81028, 0x811F0 - 0x81028
     .word gText_PoultryShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x811FC, 0x81238 - 0x811FC
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x8123C, 0x81298 - 0x8123C
@@ -1248,7 +1256,9 @@ SelectBarleySchedule:
     .word gText_PoultryShop_PricePromptSuffix
     .word gText_PoultryShop_Yes
     .word gText_PoultryShop_No
-    .incbin "baserom_jp.gba", 0x81598, 0x8168C - 0x81598
+    .incbin "baserom_jp.gba", 0x81598, 0x81660 - 0x81598
+    .word gPoultryShopCatalog
+    .incbin "baserom_jp.gba", 0x81664, 0x8168C - 0x81664
     .word gText_PoultryShop_FeedPurchaseComplete
     .incbin "baserom_jp.gba", 0x81690, 0x8175C - 0x81690
     .word gText_PoultryShop_PurchaseDeliveryPartial
@@ -1256,7 +1266,9 @@ SelectBarleySchedule:
     .word gText_PoultryShop_MedicinePurchaseComplete
     .incbin "baserom_jp.gba", 0x81770, 0x81794 - 0x81770
     .word gText_PoultryShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x81798, 0x818C4 - 0x81798
+    .incbin "baserom_jp.gba", 0x81798, 0x818B8 - 0x81798
+    .word gPoultryShopCatalog
+    .incbin "baserom_jp.gba", 0x818BC, 0x818C4 - 0x818BC
     .word gText_PoultryShop_Empty
     .incbin "baserom_jp.gba", 0x818C8, 0x818FC - 0x818C8
     .word gText_PoultryShop_ChickenPurchaseComplete
@@ -1266,12 +1278,18 @@ SelectBarleySchedule:
     .word gText_PoultryShop_PurchaseMorePrompt
     .incbin "baserom_jp.gba", 0x819CC, 0x81A54 - 0x819CC
     .word gText_PoultryShop_ChickenSold
-    .incbin "baserom_jp.gba", 0x81A58, 0x82330 - 0x81A58
+    .incbin "baserom_jp.gba", 0x81A58, 0x81CA0 - 0x81A58
+    .word gSupermarketCropSeedCatalog
+    .incbin "baserom_jp.gba", 0x81CA4, 0x821AC - 0x81CA4
+    .word gSupermarketCropSeedCatalog
+    .incbin "baserom_jp.gba", 0x821B0, 0x82244 - 0x821B0
+    .word gSupermarketCropSeedCatalog
+    .incbin "baserom_jp.gba", 0x82248, 0x82330 - 0x82248
     .word gText_Supermarket_EquipmentCapacityFull
     .incbin "baserom_jp.gba", 0x82334, 0x8248C - 0x82334
     .word gText_Supermarket_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x82498, 0x824B8 - 0x82498
     .word gText_Supermarket_InsufficientGold
     .incbin "baserom_jp.gba", 0x824BC, 0x824F0 - 0x824BC
@@ -1280,16 +1298,22 @@ SelectBarleySchedule:
     .word gText_Supermarket_PurchaseConfirmation
     .incbin "baserom_jp.gba", 0x8252C, 0x8255C - 0x8252C
     .word gText_Supermarket_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x82560, 0x826D0 - 0x82560
+    .incbin "baserom_jp.gba", 0x82560, 0x82628 - 0x82560
+    .word gSupermarketCropSeedCatalog
+    .incbin "baserom_jp.gba", 0x8262C, 0x826D0 - 0x8262C
     .word gText_Supermarket_EquipmentDelivery
     .incbin "baserom_jp.gba", 0x826D4, 0x826E0 - 0x826D4
     .word gText_Supermarket_DeliveryPartial
     .incbin "baserom_jp.gba", 0x826E4, 0x8270C - 0x826E4
     .word gText_Supermarket_ThankYou
-    .incbin "baserom_jp.gba", 0x82710, 0x82C9C - 0x82710
+    .incbin "baserom_jp.gba", 0x82710, 0x828C4 - 0x82710
+    .word gSupermarketFoodCatalog
+    .incbin "baserom_jp.gba", 0x828C8, 0x82C84 - 0x828C8
+    .word gSupermarketFoodCatalog
+    .incbin "baserom_jp.gba", 0x82C88, 0x82C9C - 0x82C88
     .word gText_Supermarket_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x82CA8, 0x82DB0 - 0x82CA8
     .word gText_Supermarket_ThankYou
     .incbin "baserom_jp.gba", 0x82DB4, 0x82DD8 - 0x82DB4
@@ -1298,12 +1322,18 @@ SelectBarleySchedule:
     .word gText_Supermarket_FoodDelivery_2
     .incbin "baserom_jp.gba", 0x82E00, 0x82E30 - 0x82E00
     .word gText_Supermarket_FoodPurchaseConfirmation
-    .incbin "baserom_jp.gba", 0x82E34, 0x83450 - 0x82E34
+    .incbin "baserom_jp.gba", 0x82E34, 0x82FD0 - 0x82E34
+    .word gClinicCatalog
+    .incbin "baserom_jp.gba", 0x82FD4, 0x832C0 - 0x82FD4
+    .word gClinicCatalog
+    .incbin "baserom_jp.gba", 0x832C4, 0x83440 - 0x832C4
+    .word gClinicCatalog
+    .incbin "baserom_jp.gba", 0x83444, 0x83450 - 0x83444
     .word gText_Clinic_InventoryFull
     .incbin "baserom_jp.gba", 0x83454, 0x835A8 - 0x83454
     .word gText_Clinic_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x835B4, 0x835D4 - 0x835B4
     .word gText_Clinic_InsufficientGold
     .incbin "baserom_jp.gba", 0x835D8, 0x83600 - 0x835D8
@@ -1312,26 +1342,44 @@ SelectBarleySchedule:
     .word gText_Clinic_NoPurchaseRestAdvice
     .incbin "baserom_jp.gba", 0x8363C, 0x8366C - 0x8363C
     .word gText_Clinic_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x83670, 0x83784 - 0x83670
+    .incbin "baserom_jp.gba", 0x83670, 0x83774 - 0x83670
+    .word gClinicCatalog
+    .incbin "baserom_jp.gba", 0x83778, 0x83784 - 0x83778
     .word gText_Clinic_Delivery
     .incbin "baserom_jp.gba", 0x83788, 0x837A0 - 0x83788
     .word gText_Clinic_DeliveryPartial
     .incbin "baserom_jp.gba", 0x837A4, 0x837CC - 0x837A4
     .word gText_Clinic_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x837D0, 0x83EB0 - 0x837D0
+    .incbin "baserom_jp.gba", 0x837D0, 0x839E4 - 0x837D0
+    .word gInnShopMenu
+    .incbin "baserom_jp.gba", 0x839E8, 0x83C14 - 0x839E8
+    .word gInnShopMenu
+    .incbin "baserom_jp.gba", 0x83C18, 0x83E40 - 0x83C18
+    .word gInnShopMenu
+    .incbin "baserom_jp.gba", 0x83E44, 0x83EB0 - 0x83E44
     .word gText_InnShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x83EB4, 0x83EEC - 0x83EB4
     .word gText_InnShop_NoOrder
-    .incbin "baserom_jp.gba", 0x83EF0, 0x83F88 - 0x83EF0
+    .incbin "baserom_jp.gba", 0x83EF0, 0x83F80 - 0x83EF0
+    .word gInnShopMenu
+    .incbin "baserom_jp.gba", 0x83F84, 0x83F88 - 0x83F84
     .word gText_InnShop_OrderComplete
-    .incbin "baserom_jp.gba", 0x83F8C, 0x847F8 - 0x83F8C
+    .incbin "baserom_jp.gba", 0x83F8C, 0x84124 - 0x83F8C
+    .word gWonShopCatalog
+    .incbin "baserom_jp.gba", 0x84128, 0x84150 - 0x84128
+    .word gWonShopCatalog
+    .incbin "baserom_jp.gba", 0x84154, 0x84254 - 0x84154
+    .word gWonShopCatalog
+    .incbin "baserom_jp.gba", 0x84258, 0x84724 - 0x84258
+    .word gWonShopCatalog
+    .incbin "baserom_jp.gba", 0x84728, 0x847F8 - 0x84728
     .word gText_WonShop_ToolCapacityFull
     .incbin "baserom_jp.gba", 0x847FC, 0x849F8 - 0x847FC
     .word gText_WonShop_ItemCapacityFull
     .incbin "baserom_jp.gba", 0x849FC, 0x84A08 - 0x849FC
     .word gText_WonShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x84A14, 0x84AA8 - 0x84A14
     .word gText_WonShop_Delivery
     .incbin "baserom_jp.gba", 0x84AAC, 0x84AB8 - 0x84AAC
@@ -1346,25 +1394,33 @@ SelectBarleySchedule:
     .word gText_WonShop_NoPurchase
     .incbin "baserom_jp.gba", 0x84C38, 0x84C68 - 0x84C38
     .word gText_WonShop_NoAdditionalPurchase
-    .incbin "baserom_jp.gba", 0x84C6C, 0x84DCC - 0x84C6C
+    .incbin "baserom_jp.gba", 0x84C6C, 0x84D28 - 0x84C6C
+    .word gWonShopCatalog
+    .incbin "baserom_jp.gba", 0x84D2C, 0x84DCC - 0x84D2C
     .word gText_WonShop_Delivery_2
     .incbin "baserom_jp.gba", 0x84DD0, 0x84DDC - 0x84DD0
     .word gText_WonShop_DeliveryMultiple_2
     .incbin "baserom_jp.gba", 0x84DE0, 0x84E08 - 0x84DE0
     .word gText_WonShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x84E0C, 0x85368 - 0x84E0C
+    .incbin "baserom_jp.gba", 0x84E0C, 0x85238 - 0x84E0C
+    .word gWineryShopCatalog
+    .incbin "baserom_jp.gba", 0x8523C, 0x85354 - 0x8523C
+    .word gWineryShopCatalog
+    .incbin "baserom_jp.gba", 0x85358, 0x85368 - 0x85358
     .word gText_WineryShop_InventoryFull
     .incbin "baserom_jp.gba", 0x8536C, 0x85540 - 0x8536C
     .word gText_WineryShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x8554C, 0x85570 - 0x8554C
     .word gText_WineryShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x85574, 0x8559C - 0x85574
     .word gText_WineryShop_ReturnCustomer
     .incbin "baserom_jp.gba", 0x855A0, 0x855D0 - 0x855A0
     .word gText_WineryShop_NoPurchase
-    .incbin "baserom_jp.gba", 0x855D4, 0x856E4 - 0x855D4
+    .incbin "baserom_jp.gba", 0x855D4, 0x856D4 - 0x855D4
+    .word gWineryShopCatalog
+    .incbin "baserom_jp.gba", 0x856D8, 0x856E4 - 0x856D8
     .word gText_WineryShop_Delivery
     .incbin "baserom_jp.gba", 0x856E8, 0x856F4 - 0x856E8
     .word gText_WineryShop_Delivery_2
@@ -1372,23 +1428,31 @@ SelectBarleySchedule:
     .word gText_WineryShop_PurchaseComplete
     .incbin "baserom_jp.gba", 0x85724, 0x85798 - 0x85724
     .word gText_WineryShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x8579C, 0x85BC0 - 0x8579C
+    .incbin "baserom_jp.gba", 0x8579C, 0x85A44 - 0x8579C
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_jp.gba", 0x85A48, 0x85BAC - 0x85A48
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_jp.gba", 0x85BB0, 0x85BC0 - 0x85BB0
     .word gText_SpecialMerchantShop_RecordPlayerDescription
-    .incbin "baserom_jp.gba", 0x85BC4, 0x85E20 - 0x85BC4
+    .incbin "baserom_jp.gba", 0x85BC4, 0x85E18 - 0x85BC4
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_jp.gba", 0x85E1C, 0x85E20 - 0x85E1C
     .word gText_SpecialMerchantShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x85E24, 0x85EBC - 0x85E24
     .word gText_SpecialMerchantShop_InventoryFull
     .incbin "baserom_jp.gba", 0x85EC0, 0x8608C - 0x85EC0
     .word gText_SpecialMerchantShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x86098, 0x86110 - 0x86098
     .word gText_SpecialMerchantShop_InventoryFull
     .incbin "baserom_jp.gba", 0x86114, 0x86148 - 0x86114
     .word gText_SpecialMerchantShop_PurchaseComplete
     .incbin "baserom_jp.gba", 0x8614C, 0x8617C - 0x8614C
     .word gText_SpecialMerchantShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x86180, 0x86214 - 0x86180
+    .incbin "baserom_jp.gba", 0x86180, 0x8620C - 0x86180
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_jp.gba", 0x86210, 0x86214 - 0x86210
     .word gText_SpecialMerchantShop_RecordPlayerDelivery
     .incbin "baserom_jp.gba", 0x86218, 0x86278 - 0x86218
     .word gText_SpecialMerchantShop_PurchaseCompleteShort
@@ -1396,15 +1460,25 @@ SelectBarleySchedule:
     .word gText_SpecialMerchantShop_ArticleDelivery
     .incbin "baserom_jp.gba", 0x862C4, 0x862E8 - 0x862C4
     .word gText_SpecialMerchantShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x862EC, 0x863DC - 0x862EC
+    .incbin "baserom_jp.gba", 0x862EC, 0x863CC - 0x862EC
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_jp.gba", 0x863D0, 0x863DC - 0x863D0
     .word gText_SpecialMerchantShop_ArticleDelivery
     .incbin "baserom_jp.gba", 0x863E0, 0x86408 - 0x863E0
     .word gText_SpecialMerchantShop_PurchaseCompleteShort
-    .incbin "baserom_jp.gba", 0x8640C, 0x86A50 - 0x8640C
+    .incbin "baserom_jp.gba", 0x8640C, 0x8660C - 0x8640C
+    .word gBeachCafeShopMenu
+    .incbin "baserom_jp.gba", 0x86610, 0x867B4 - 0x86610
+    .word gBeachCafeShopMenu
+    .incbin "baserom_jp.gba", 0x867B8, 0x869E0 - 0x867B8
+    .word gBeachCafeShopMenu
+    .incbin "baserom_jp.gba", 0x869E4, 0x86A50 - 0x869E4
     .word gText_BeachCafeShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x86A54, 0x86A8C - 0x86A54
     .word gText_BeachCafeShop_NoOrder
-    .incbin "baserom_jp.gba", 0x86A90, 0x86B38 - 0x86A90
+    .incbin "baserom_jp.gba", 0x86A90, 0x86B2C - 0x86A90
+    .word gBeachCafeShopMenu
+    .incbin "baserom_jp.gba", 0x86B30, 0x86B38 - 0x86B30
     .word gText_BeachCafeShop_OrderComplete
     .incbin "baserom_jp.gba", 0x86B3C, 0x871D8 - 0x86B3C
     .word gText_SceneBlacksmithShop1_Empty
@@ -1473,8 +1547,8 @@ SelectBarleySchedule:
     .word gText_Carpenter_EquipmentFull
     .incbin "baserom_jp.gba", 0x891F0, 0x89378 - 0x891F0
     .word gText_Carpenter_GoldenLumberHeader
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x89384, 0x893B4 - 0x89384
     .word gText_Carpenter_CannotAcceptAnotherJob
     .incbin "baserom_jp.gba", 0x893B8, 0x893F0 - 0x893B8
@@ -1576,15 +1650,15 @@ SelectBarleySchedule:
     .word gText_LivestockShop_FeedBinFull
     .incbin "baserom_jp.gba", 0x8BA28, 0x8BB40 - 0x8BA28
     .word gText_LivestockShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
     .incbin "baserom_jp.gba", 0x8BB48, 0x8BB80 - 0x8BB48
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x8BB84, 0x8BC3C - 0x8BB84
     .word gText_LivestockShop_InventoryFull
     .incbin "baserom_jp.gba", 0x8BC40, 0x8BE08 - 0x8BC40
     .word gText_LivestockShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_jp.gba", 0x8BE14, 0x8BE64 - 0x8BE14
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_jp.gba", 0x8BE68, 0x8BEA0 - 0x8BE68
@@ -2157,7 +2231,9 @@ SelectBarleySchedule:
     .word gWateringInstructionPortraits
     .incbin "baserom_jp.gba", 0xCD4F0, 0xCFAA0 - 0xCD4F0
     .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0xCFAA4, 0xCFF58 - 0xCFAA4
+    .incbin "baserom_jp.gba", 0xCFAA4, 0xCFF50 - 0xCFAA4
+    .word gShopDigitGlyphs
+    .incbin "baserom_jp.gba", 0xCFF54, 0xCFF58 - 0xCFF54
     .word gText_ShopCommon_GoldUnit
     .incbin "baserom_jp.gba", 0xCFF5C, 0xD5B4C - 0xCFF5C
     .word gUiNavigationArrowArchive
@@ -3542,16 +3618,20 @@ SelectBarleySchedule:
     .word gText_ReferencePage_Menu
     .incbin "baserom_us.gba", 0x7EC78, 0x80054 - 0x7EC78
     .word gText_PoultryShop_PageBreak
-    .incbin "baserom_us.gba", 0x80058, 0x8086C - 0x80058
+    .incbin "baserom_us.gba", 0x80058, 0x8017C - 0x80058
+    .word gPoultryShopCatalog
+    .incbin "baserom_us.gba", 0x80180, 0x80864 - 0x80180
+    .word gPoultryShopCatalog
+    .incbin "baserom_us.gba", 0x80868, 0x8086C - 0x80868
     .word gText_PoultryShop_Empty
     .incbin "baserom_us.gba", 0x80870, 0x80924 - 0x80870
     .word gText_PoultryShop_StatusSick
     .incbin "baserom_us.gba", 0x80928, 0x80970 - 0x80928
-    .word gText_ScenePoultryFarmShop_Unhealthy
+    .word gText_PoultryShop_StatusUnhappy
     .incbin "baserom_us.gba", 0x80974, 0x80A84 - 0x80974
     .word gText_PoultryShop_StatusHealthy
     .word gText_PoultryShop_StatusSpacer
-    .word gText_ScenePoultryFarmShop_Age
+    .word gText_PoultryShop_Age
     .incbin "baserom_us.gba", 0x80A90, 0x80B38 - 0x80A90
     .word gText_PoultryShop_Spring
     .incbin "baserom_us.gba", 0x80B3C, 0x80B48 - 0x80B3C
@@ -3564,22 +3644,26 @@ SelectBarleySchedule:
     .word gText_PoultryShop_DailySellingPrice
     .incbin "baserom_us.gba", 0x80D58, 0x80D5C - 0x80D58
     .word gText_PoultryShop_Currency
-    .incbin "baserom_us.gba", 0x80D60, 0x811C0 - 0x80D60
+    .incbin "baserom_us.gba", 0x80D60, 0x80F18 - 0x80D60
+    .word gPoultryShopCatalog
+    .incbin "baserom_us.gba", 0x80F1C, 0x81184 - 0x80F1C
+    .word gPoultryShopCatalog
+    .incbin "baserom_us.gba", 0x81188, 0x811C0 - 0x81188
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_us.gba", 0x811C4, 0x811EC - 0x811C4
     .word gText_PoultryShop_FeedBinFull
     .incbin "baserom_us.gba", 0x811F0, 0x81364 - 0x811F0
     .word gText_PoultryShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x81370, 0x813A8 - 0x81370
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_us.gba", 0x813AC, 0x81448 - 0x813AC
     .word gText_PoultryShop_InventoryFull
     .incbin "baserom_us.gba", 0x8144C, 0x81614 - 0x8144C
     .word gText_PoultryShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x81620, 0x81660 - 0x81620
     .word gText_PoultryShop_InsufficientGold
     .incbin "baserom_us.gba", 0x81664, 0x816C0 - 0x81664
@@ -3593,19 +3677,23 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x81894, 0x818B4 - 0x81894
     .word gText_PoultryShop_PurchaseDeclined
     .incbin "baserom_us.gba", 0x818B8, 0x819E8 - 0x818B8
-    .word gText_ScenePoultryFarmShop_Offer
+    .word gText_PoultryShop_PricePromptPrefix
     .word gText_PoultryShop_Currency
     .word gText_PoultryShop_Yes
     .word gText_PoultryShop_No
-    .incbin "baserom_us.gba", 0x819F8, 0x81AEC - 0x819F8
+    .incbin "baserom_us.gba", 0x819F8, 0x81AC0 - 0x819F8
+    .word gPoultryShopCatalog
+    .incbin "baserom_us.gba", 0x81AC4, 0x81AEC - 0x81AC4
     .word gText_PoultryShop_FeedPurchaseComplete
     .incbin "baserom_us.gba", 0x81AF0, 0x81BBC - 0x81AF0
-    .word gText_ScenePoultryFarmShop_PurchaseThanks
+    .word gText_PoultryShop_PurchaseDeliveryPartial
     .incbin "baserom_us.gba", 0x81BC0, 0x81BCC - 0x81BC0
     .word gText_PoultryShop_MedicinePurchaseComplete
     .incbin "baserom_us.gba", 0x81BD0, 0x81BF4 - 0x81BD0
     .word gText_PoultryShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x81BF8, 0x81D24 - 0x81BF8
+    .incbin "baserom_us.gba", 0x81BF8, 0x81D18 - 0x81BF8
+    .word gPoultryShopCatalog
+    .incbin "baserom_us.gba", 0x81D1C, 0x81D24 - 0x81D1C
     .word gText_PoultryShop_Empty
     .incbin "baserom_us.gba", 0x81D28, 0x81D5C - 0x81D28
     .word gText_PoultryShop_ChickenPurchaseComplete
@@ -3615,12 +3703,18 @@ SelectBarleySchedule:
     .word gText_PoultryShop_PurchaseMorePrompt
     .incbin "baserom_us.gba", 0x81E2C, 0x81EB4 - 0x81E2C
     .word gText_PoultryShop_ChickenSold
-    .incbin "baserom_us.gba", 0x81EB8, 0x82790 - 0x81EB8
+    .incbin "baserom_us.gba", 0x81EB8, 0x82100 - 0x81EB8
+    .word gSupermarketCropSeedCatalog
+    .incbin "baserom_us.gba", 0x82104, 0x8260C - 0x82104
+    .word gSupermarketCropSeedCatalog
+    .incbin "baserom_us.gba", 0x82610, 0x826A4 - 0x82610
+    .word gSupermarketCropSeedCatalog
+    .incbin "baserom_us.gba", 0x826A8, 0x82790 - 0x826A8
     .word gText_Supermarket_EquipmentCapacityFull
     .incbin "baserom_us.gba", 0x82794, 0x828EC - 0x82794
     .word gText_Supermarket_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x828F8, 0x82918 - 0x828F8
     .word gText_Supermarket_InsufficientGold
     .incbin "baserom_us.gba", 0x8291C, 0x82950 - 0x8291C
@@ -3629,30 +3723,42 @@ SelectBarleySchedule:
     .word gText_Supermarket_PurchaseConfirmation
     .incbin "baserom_us.gba", 0x8298C, 0x829BC - 0x8298C
     .word gText_Supermarket_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x829C0, 0x82B30 - 0x829C0
+    .incbin "baserom_us.gba", 0x829C0, 0x82A88 - 0x829C0
+    .word gSupermarketCropSeedCatalog
+    .incbin "baserom_us.gba", 0x82A8C, 0x82B30 - 0x82A8C
     .word gText_Supermarket_EquipmentDelivery
     .incbin "baserom_us.gba", 0x82B34, 0x82B40 - 0x82B34
-    .word gText_SceneSupermarket_Delivery
+    .word gText_Supermarket_DeliveryPartial
     .incbin "baserom_us.gba", 0x82B44, 0x82B6C - 0x82B44
     .word gText_Supermarket_ThankYou
-    .incbin "baserom_us.gba", 0x82B70, 0x830FC - 0x82B70
+    .incbin "baserom_us.gba", 0x82B70, 0x82D24 - 0x82B70
+    .word gSupermarketFoodCatalog
+    .incbin "baserom_us.gba", 0x82D28, 0x830E4 - 0x82D28
+    .word gSupermarketFoodCatalog
+    .incbin "baserom_us.gba", 0x830E8, 0x830FC - 0x830E8
     .word gText_Supermarket_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x83108, 0x83210 - 0x83108
     .word gText_Supermarket_ThankYou
     .incbin "baserom_us.gba", 0x83214, 0x83238 - 0x83214
-    .word gText_SceneSupermarket_Delivery
+    .word gText_Supermarket_DeliveryPartial
     .incbin "baserom_us.gba", 0x8323C, 0x8325C - 0x8323C
     .word gText_Supermarket_FoodDelivery
     .incbin "baserom_us.gba", 0x83260, 0x83290 - 0x83260
     .word gText_Supermarket_FoodPurchaseConfirmation
-    .incbin "baserom_us.gba", 0x83294, 0x838B0 - 0x83294
+    .incbin "baserom_us.gba", 0x83294, 0x83430 - 0x83294
+    .word gClinicCatalog
+    .incbin "baserom_us.gba", 0x83434, 0x83720 - 0x83434
+    .word gClinicCatalog
+    .incbin "baserom_us.gba", 0x83724, 0x838A0 - 0x83724
+    .word gClinicCatalog
+    .incbin "baserom_us.gba", 0x838A4, 0x838B0 - 0x838A4
     .word gText_Clinic_InventoryFull
     .incbin "baserom_us.gba", 0x838B4, 0x83A08 - 0x838B4
     .word gText_Clinic_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x83A14, 0x83A34 - 0x83A14
     .word gText_Clinic_InsufficientGold
     .incbin "baserom_us.gba", 0x83A38, 0x83A60 - 0x83A38
@@ -3661,26 +3767,44 @@ SelectBarleySchedule:
     .word gText_Clinic_NoPurchaseRestAdvice
     .incbin "baserom_us.gba", 0x83A9C, 0x83ACC - 0x83A9C
     .word gText_Clinic_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x83AD0, 0x83BE4 - 0x83AD0
+    .incbin "baserom_us.gba", 0x83AD0, 0x83BD4 - 0x83AD0
+    .word gClinicCatalog
+    .incbin "baserom_us.gba", 0x83BD8, 0x83BE4 - 0x83BD8
     .word gText_Clinic_Delivery
     .incbin "baserom_us.gba", 0x83BE8, 0x83C00 - 0x83BE8
     .word gText_Clinic_DeliveryPartial
     .incbin "baserom_us.gba", 0x83C04, 0x83C2C - 0x83C04
     .word gText_Clinic_PurchaseComplete
-    .incbin "baserom_us.gba", 0x83C30, 0x84310 - 0x83C30
+    .incbin "baserom_us.gba", 0x83C30, 0x83E44 - 0x83C30
+    .word gInnShopMenu
+    .incbin "baserom_us.gba", 0x83E48, 0x84074 - 0x83E48
+    .word gInnShopMenu
+    .incbin "baserom_us.gba", 0x84078, 0x842A0 - 0x84078
+    .word gInnShopMenu
+    .incbin "baserom_us.gba", 0x842A4, 0x84310 - 0x842A4
     .word gText_InnShop_InsufficientGold
     .incbin "baserom_us.gba", 0x84314, 0x8434C - 0x84314
     .word gText_InnShop_NoOrder
-    .incbin "baserom_us.gba", 0x84350, 0x843E8 - 0x84350
+    .incbin "baserom_us.gba", 0x84350, 0x843E0 - 0x84350
+    .word gInnShopMenu
+    .incbin "baserom_us.gba", 0x843E4, 0x843E8 - 0x843E4
     .word gText_InnShop_OrderComplete
-    .incbin "baserom_us.gba", 0x843EC, 0x84C58 - 0x843EC
+    .incbin "baserom_us.gba", 0x843EC, 0x84584 - 0x843EC
+    .word gWonShopCatalog
+    .incbin "baserom_us.gba", 0x84588, 0x845B0 - 0x84588
+    .word gWonShopCatalog
+    .incbin "baserom_us.gba", 0x845B4, 0x846B4 - 0x845B4
+    .word gWonShopCatalog
+    .incbin "baserom_us.gba", 0x846B8, 0x84B84 - 0x846B8
+    .word gWonShopCatalog
+    .incbin "baserom_us.gba", 0x84B88, 0x84C58 - 0x84B88
     .word gText_WonShop_ToolCapacityFull
     .incbin "baserom_us.gba", 0x84C5C, 0x84E58 - 0x84C5C
     .word gText_WonShop_ItemCapacityFull
     .incbin "baserom_us.gba", 0x84E5C, 0x84E68 - 0x84E5C
     .word gText_WonShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x84E74, 0x84F08 - 0x84E74
     .word gText_WonShop_Delivery
     .incbin "baserom_us.gba", 0x84F0C, 0x84F18 - 0x84F0C
@@ -3695,63 +3819,89 @@ SelectBarleySchedule:
     .word gText_WonShop_NoPurchase
     .incbin "baserom_us.gba", 0x85098, 0x850C8 - 0x85098
     .word gText_WonShop_NoAdditionalPurchase
-    .incbin "baserom_us.gba", 0x850CC, 0x8522C - 0x850CC
+    .incbin "baserom_us.gba", 0x850CC, 0x85188 - 0x850CC
+    .word gWonShopCatalog
+    .incbin "baserom_us.gba", 0x8518C, 0x8522C - 0x8518C
     .word gText_WonShop_Delivery
     .incbin "baserom_us.gba", 0x85230, 0x8523C - 0x85230
     .word gText_WonShop_DeliveryMultiple
     .incbin "baserom_us.gba", 0x85240, 0x85268 - 0x85240
     .word gText_WonShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x8526C, 0x857C8 - 0x8526C
+    .incbin "baserom_us.gba", 0x8526C, 0x85698 - 0x8526C
+    .word gWineryShopCatalog
+    .incbin "baserom_us.gba", 0x8569C, 0x857B4 - 0x8569C
+    .word gWineryShopCatalog
+    .incbin "baserom_us.gba", 0x857B8, 0x857C8 - 0x857B8
     .word gText_WineryShop_InventoryFull
     .incbin "baserom_us.gba", 0x857CC, 0x859A0 - 0x857CC
     .word gText_WineryShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x859AC, 0x859D0 - 0x859AC
     .word gText_WineryShop_InsufficientGold
     .incbin "baserom_us.gba", 0x859D4, 0x859FC - 0x859D4
     .word gText_WineryShop_ReturnCustomer
     .incbin "baserom_us.gba", 0x85A00, 0x85A30 - 0x85A00
     .word gText_WineryShop_NoPurchase
-    .incbin "baserom_us.gba", 0x85A34, 0x85B44 - 0x85A34
+    .incbin "baserom_us.gba", 0x85A34, 0x85B34 - 0x85A34
+    .word gWineryShopCatalog
+    .incbin "baserom_us.gba", 0x85B38, 0x85B44 - 0x85B38
     .word gText_WineryShop_Delivery_2
     .incbin "baserom_us.gba", 0x85B48, 0x85B70 - 0x85B48
     .word gText_WineryShop_PurchaseComplete
     .incbin "baserom_us.gba", 0x85B74, 0x85BE8 - 0x85B74
     .word gText_WineryShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x85BEC, 0x86010 - 0x85BEC
+    .incbin "baserom_us.gba", 0x85BEC, 0x85E94 - 0x85BEC
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_us.gba", 0x85E98, 0x85FFC - 0x85E98
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_us.gba", 0x86000, 0x86010 - 0x86000
     .word gText_SpecialMerchantShop_RecordPlayerDescription
-    .incbin "baserom_us.gba", 0x86014, 0x86270 - 0x86014
+    .incbin "baserom_us.gba", 0x86014, 0x86268 - 0x86014
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_us.gba", 0x8626C, 0x86270 - 0x8626C
     .word gText_SpecialMerchantShop_InsufficientGold
     .incbin "baserom_us.gba", 0x86274, 0x8630C - 0x86274
     .word gText_SpecialMerchantShop_InventoryFull
     .incbin "baserom_us.gba", 0x86310, 0x864DC - 0x86310
     .word gText_SpecialMerchantShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x864E8, 0x86560 - 0x864E8
     .word gText_SpecialMerchantShop_InventoryFull
     .incbin "baserom_us.gba", 0x86564, 0x86598 - 0x86564
     .word gText_SpecialMerchantShop_PurchaseComplete
     .incbin "baserom_us.gba", 0x8659C, 0x865CC - 0x8659C
     .word gText_SpecialMerchantShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x865D0, 0x86664 - 0x865D0
+    .incbin "baserom_us.gba", 0x865D0, 0x8665C - 0x865D0
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_us.gba", 0x86660, 0x86664 - 0x86660
     .word gText_SpecialMerchantShop_RecordPlayerDelivery
     .incbin "baserom_us.gba", 0x86668, 0x866C8 - 0x86668
     .word gText_SpecialMerchantShop_PurchaseCompleteShort
     .incbin "baserom_us.gba", 0x866CC, 0x86710 - 0x866CC
     .word gText_SpecialMerchantShop_ArticleDelivery
     .incbin "baserom_us.gba", 0x86714, 0x86738 - 0x86714
-    .word gText_SceneSpecialMerchantShop_ConfirmExit
-    .incbin "baserom_us.gba", 0x8673C, 0x8682C - 0x8673C
+    .word gText_SpecialMerchantShop_PurchaseMorePrompt
+    .incbin "baserom_us.gba", 0x8673C, 0x8681C - 0x8673C
+    .word gSpecialMerchantShopCatalog
+    .incbin "baserom_us.gba", 0x86820, 0x8682C - 0x86820
     .word gText_SpecialMerchantShop_ArticleDelivery
     .incbin "baserom_us.gba", 0x86830, 0x86858 - 0x86830
     .word gText_SpecialMerchantShop_PurchaseCompleteShort
-    .incbin "baserom_us.gba", 0x8685C, 0x86EA0 - 0x8685C
+    .incbin "baserom_us.gba", 0x8685C, 0x86A5C - 0x8685C
+    .word gBeachCafeShopMenu
+    .incbin "baserom_us.gba", 0x86A60, 0x86C04 - 0x86A60
+    .word gBeachCafeShopMenu
+    .incbin "baserom_us.gba", 0x86C08, 0x86E30 - 0x86C08
+    .word gBeachCafeShopMenu
+    .incbin "baserom_us.gba", 0x86E34, 0x86EA0 - 0x86E34
     .word gText_BeachCafeShop_InsufficientGold
     .incbin "baserom_us.gba", 0x86EA4, 0x86EDC - 0x86EA4
     .word gText_BeachCafeShop_NoOrder
-    .incbin "baserom_us.gba", 0x86EE0, 0x86F88 - 0x86EE0
+    .incbin "baserom_us.gba", 0x86EE0, 0x86F7C - 0x86EE0
+    .word gBeachCafeShopMenu
+    .incbin "baserom_us.gba", 0x86F80, 0x86F88 - 0x86F80
     .word gText_BeachCafeShop_OrderComplete
     .incbin "baserom_us.gba", 0x86F8C, 0x87628 - 0x86F8C
     .word gText_SceneBlacksmithShop1_Empty
@@ -3820,8 +3970,8 @@ SelectBarleySchedule:
     .word gText_Carpenter_EquipmentFull
     .incbin "baserom_us.gba", 0x89640, 0x897C8 - 0x89640
     .word gText_Carpenter_GoldenLumberHeader
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x897D4, 0x89804 - 0x897D4
     .word gText_Carpenter_CannotAcceptAnotherJob
     .incbin "baserom_us.gba", 0x89808, 0x89840 - 0x89808
@@ -3923,15 +4073,15 @@ SelectBarleySchedule:
     .word gText_LivestockShop_FeedBinFull
     .incbin "baserom_us.gba", 0x8BE78, 0x8BF90 - 0x8BE78
     .word gText_LivestockShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
     .incbin "baserom_us.gba", 0x8BF98, 0x8BFD0 - 0x8BF98
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_us.gba", 0x8BFD4, 0x8C08C - 0x8BFD4
     .word gText_LivestockShop_InventoryFull
     .incbin "baserom_us.gba", 0x8C090, 0x8C258 - 0x8C090
     .word gText_LivestockShop_BlankLinePair
-    .word gText_ShopCommon_OwnedQuantityLabelPtr
-    .word gText_ShopCommon_QuantitySuffixPtr
+    .word gShopCommonOwnedQuantityLabelTextRef
+    .word gShopCommonQuantitySuffixTextRef
     .incbin "baserom_us.gba", 0x8C264, 0x8C2B4 - 0x8C264
     .word gText_LivestockShop_InsufficientGold
     .incbin "baserom_us.gba", 0x8C2B8, 0x8C2F0 - 0x8C2B8
@@ -4510,7 +4660,9 @@ SelectBarleySchedule:
     .word gWateringInstructionPortraits
     .incbin "baserom_us.gba", 0xCDA70, 0xD0020 - 0xCDA70
     .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0xD0024, 0xD04D4 - 0xD0024
+    .incbin "baserom_us.gba", 0xD0024, 0xD04CC - 0xD0024
+    .word gShopDigitGlyphs
+    .incbin "baserom_us.gba", 0xD04D0, 0xD04D4 - 0xD04D0
     .word gText_ShopCommon_GoldUnit
     .incbin "baserom_us.gba", 0xD04D8, 0xD60C4 - 0xD04D8
     .word gUiNavigationArrowArchive

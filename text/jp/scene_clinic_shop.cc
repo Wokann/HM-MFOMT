@@ -38,8 +38,3 @@ char const gText_Clinic_DeliveryPartial[] =
 char const gText_Clinic_PurchaseComplete[] =
     "はい、これね。\r\n"
     "おだいじに。{Press}";
-
-extern char const gText_SceneClinicShop_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_inn_shop_1.cc"

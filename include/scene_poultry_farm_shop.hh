@@ -1,6 +1,19 @@
 #ifndef SCENE_POULTRY_FARM_SHOP_HH
 #define SCENE_POULTRY_FARM_SHOP_HH
 
+#include "prelude.h"
+
+struct PoultryShopCatalogEntry
+{
+    u32 code;
+    char const * primary_text;
+    u32 price;
+    char const * secondary_text;
+    u32 mode;
+};
+
+extern PoultryShopCatalogEntry const gPoultryShopCatalog[];
+
 extern char const gText_PoultryShop_Empty[];
 extern char const gText_PoultryShop_BuyChicken[];
 extern char const gText_PoultryShop_SellChicken[];
@@ -9,7 +22,7 @@ extern char const gText_PoultryShop_StatusSick[];
 extern char const gText_PoultryShop_StatusUnhappy[];
 extern char const gText_PoultryShop_StatusHealthy[];
 extern char const gText_PoultryShop_StatusSpacer[];
-extern char const gText_PoultryShop_AgeSingular[];
+extern char const gText_PoultryShop_Age[];
 extern char const gText_PoultryShop_Spring[];
 extern char const gText_PoultryShop_Summer[];
 extern char const gText_PoultryShop_Autumn[];
@@ -34,6 +47,7 @@ extern char const gText_PoultryShop_PurchaseComplete[];
 extern char const gText_PoultryShop_ChickenPurchaseComplete[];
 extern char const gText_PoultryShop_PurchaseMorePrompt[];
 extern char const gText_PoultryShop_ChickenSold[];
+extern char const gText_PoultryShop_PricePromptPrefix[];
 extern char const gText_PoultryShop_PricePromptSuffix[];
 
 #endif // SCENE_POULTRY_FARM_SHOP_HH

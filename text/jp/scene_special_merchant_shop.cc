@@ -35,8 +35,3 @@ char const gText_SpecialMerchantShop_ArticleDelivery[] =
 
 char const gText_SpecialMerchantShop_PurchaseMorePrompt[] =
     "他に何か買われますか？{Press}";
-
-extern char const gText_SceneSpecialMerchantShop_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_beach_cafe_shop_1.cc"

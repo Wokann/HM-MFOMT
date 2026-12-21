@@ -65,6 +65,10 @@ TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
 INCLUDED_TEXT := animal_data.cc animal_actor.cc game_state.cc player_actor.cc \
     farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
     staff_credits.cc town_map_1.cc town_map_2.cc scene_reference_page.cc \
+    scene_poultry_farm_shop_1.cc scene_poultry_farm_shop_2.cc scene_supermarket_1.cc \
+    scene_supermarket_2.cc scene_clinic_shop.cc scene_inn_shop_2.cc \
+    scene_won_shop.cc scene_winery_shop.cc scene_special_merchant_shop.cc \
+    scene_beach_cafe_shop_2.cc shop_common_1.cc shop_common_2.cc \
     horse_race_1.cc horse_race_2.cc horse_race_medal_exchange_1.cc horse_race_medal_exchange_2.cc \
     entity_actor.cc harvest_sprite_actor.cc npc_entity.cc \
     roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc item_%.cc scene_%_minigame_2.cc

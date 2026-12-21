@@ -6,7 +6,7 @@ char const gText_PoultryShop_PageBreak[] =
 char const gText_PoultryShop_StatusSick[] =
     "　　　Sick ";
 
-extern char const gText_ScenePoultryFarmShop_Unhealthy[] =
+char const gText_PoultryShop_StatusUnhappy[] =
     "　　　Unhealthy ";
 
 char const gText_PoultryShop_StatusHealthy[] =
@@ -15,7 +15,7 @@ char const gText_PoultryShop_StatusHealthy[] =
 char const gText_PoultryShop_StatusSpacer[] =
     " ";
 
-extern char const gText_ScenePoultryFarmShop_Age[] =
+char const gText_PoultryShop_Age[] =
     "years old\r\n"
     "              ";
 
@@ -74,7 +74,7 @@ char const gText_PoultryShop_PurchaseDeclined[] =
     "So you're not going\r\n"
     "to buy...?{Press}";
 
-extern char const gText_ScenePoultryFarmShop_Offer[] =
+char const gText_PoultryShop_PricePromptPrefix[] =
     "I'll buy it for ";
 
 char const gText_PoultryShop_Yes[] =
@@ -89,7 +89,7 @@ char const gText_PoultryShop_FeedPurchaseComplete[] =
     "Feed you purchased in\r\n"
     "your Feed Bin.{Press}";
 
-extern char const gText_ScenePoultryFarmShop_PurchaseThanks[] =
+char const gText_PoultryShop_PurchaseDeliveryPartial[] =
     "Thanks! Come gain.{Press}\p"
     "Oh...it looks like you\r\n"
     "can't hold that many. I'll\r\n"

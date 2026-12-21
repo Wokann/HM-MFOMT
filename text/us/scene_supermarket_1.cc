@@ -28,7 +28,7 @@ char const gText_Supermarket_EquipmentDelivery[] =
     "Your Rucksack is full.\r\n"
     "I'll have it delivered.{Press}";
 
-extern char const gText_SceneSupermarket_Delivery[] =
+char const gText_Supermarket_DeliveryPartial[] =
     "Thank you very much.{Press}\p"
     "Wait.\r\n"
     "You can't carry any more.\r\n"

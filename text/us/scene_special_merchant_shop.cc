@@ -32,11 +32,6 @@ char const gText_SpecialMerchantShop_ArticleDelivery[] =
     "carry it! No worries, I'll \r\n"
     "have it delivered.{Press}";
 
-extern char const gText_SceneSpecialMerchantShop_ConfirmExit[] =
+char const gText_SpecialMerchantShop_PurchaseMorePrompt[] =
     "Sure you don't need \r\n"
     "anythign else?{Press}";
-
-extern char const gText_SceneSpecialMerchantShop_BadAlloc[] =
-    "bad_alloc";
-
-#include "scene_beach_cafe_shop_1.cc"

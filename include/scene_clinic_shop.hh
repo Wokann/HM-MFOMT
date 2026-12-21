@@ -1,6 +1,16 @@
 #ifndef SCENE_CLINIC_SHOP_HH
 #define SCENE_CLINIC_SHOP_HH
 
+#include "prelude.h"
+
+struct ClinicCatalogEntry
+{
+    u32 food_id;
+    u32 price;
+};
+
+extern ClinicCatalogEntry const gClinicCatalog[];
+
 extern char const gText_Clinic_InventoryFull[];
 extern char const gText_Clinic_BlankLinePair[];
 extern char const gText_Clinic_InsufficientGold[];

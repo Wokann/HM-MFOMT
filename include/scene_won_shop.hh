@@ -1,6 +1,16 @@
 #ifndef SCENE_WON_SHOP_HH
 #define SCENE_WON_SHOP_HH
 
+#include "prelude.h"
+
+struct WonShopCatalogEntry
+{
+    u32 item_id;
+    u32 price;
+};
+
+extern WonShopCatalogEntry const gWonShopCatalog[];
+
 extern char const gText_WonShop_ToolCapacityFull[];
 extern char const gText_WonShop_ItemCapacityFull[];
 extern char const gText_WonShop_BlankLinePair[];
