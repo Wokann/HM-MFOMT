@@ -1,4 +1,5 @@
     .section .rodata
+    .balign 4
 .ifdef REGION_JP
     .incbin "baserom_jp.gba", 0x102A7C, 0x111434 - 0x102A7C
 .else

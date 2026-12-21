@@ -18,8 +18,27 @@ SECTIONS
     .rodata :
     {
         asm/rom2.o(.rodata);
+        text/new_game_menu_1.o(.rodata);
+        asm/after_new_game_menu_1.o(.rodata);
+        text/new_game_menu_2.o(.rodata);
+        asm/after_new_game_menu_2.o(.rodata);
+        text/new_game_name_entry.o(.rodata);
+        asm/after_new_game_name_entry.o(.rodata);
+        text/new_game_identity.o(.rodata);
+        text/new_game_name_input.o(.rodata);
+        asm/after_new_game_name_input.o(.rodata);
         src/item.o(.rodata);
         asm/after_items.o(.rodata);
+        text/calendar.o(.rodata);
+        asm/after_calendar.o(.rodata);
+        text/game_scene_state.o(.rodata);
+        asm/after_game_scene_state.o(.rodata);
+        text/game_scene.o(.rodata);
+        asm/after_game_scene.o(.rodata);
+        text/scene_text_variables.o(.rodata);
+        asm/after_scene_text_variables.o(.rodata);
+        text/main_menu_data.o(.rodata);
+        asm/after_main_menu_data.o(.rodata);
         data/scripts/script_table.o(.rodata);
         asm/rom3.o(.rodata);
         src/reference_guide.o(.rodata);

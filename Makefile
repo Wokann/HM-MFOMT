@@ -52,12 +52,12 @@ clean:
 
 SCRIPT_DIR := $(BUILD)/data/scripts
 SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
-OBJECTS := asm/rom1.o asm/rom2.o asm/after_items.o data/scripts/script_table.o asm/rom3.o data/scripts/scripts.o asm/rom4.o
+OBJECTS := $(patsubst %.s,%.o,$(wildcard asm/*.s)) data/scripts/script_table.o data/scripts/scripts.o
 
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
 TEXT_SOURCES := $(filter-out text/$(REGION)/item_%.cc,$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
-OBJECTS += $(TEXT_OBJECTS) src/item.o src/reference_guide.o asm/after_guides.o
+OBJECTS += $(TEXT_OBJECTS) src/item.o src/reference_guide.o
 -include $(BUILD)/src/reference_guide.d $(BUILD)/src/item.d
 -include $(addprefix $(BUILD)/,$(TEXT_OBJECTS:.o=.d))
 
