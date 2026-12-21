@@ -104,7 +104,21 @@ _start:
     .word gMineralProductList
     .incbin "baserom_jp.gba", 0xB220, 0xBBBC - 0xB220
     .word gRecordPlayerAlbumAudioSequenceIds
-    .incbin "baserom_jp.gba", 0xBBC0, 0xE324 - 0xBBC0
+    .incbin "baserom_jp.gba", 0xBBC0, 0xE13C - 0xBBC0
+    .word gProductInfo
+    .incbin "baserom_jp.gba", 0xE140, 0xE168 - 0xE140
+    .word gProductInfo
+    .incbin "baserom_jp.gba", 0xE16C, 0xE188 - 0xE16C
+    .word gProductInfo
+    .incbin "baserom_jp.gba", 0xE18C, 0xE1B4 - 0xE18C
+    .word gProductInfo
+    .incbin "baserom_jp.gba", 0xE1B8, 0xE1E0 - 0xE1B8
+    .word gProductInfo
+    .incbin "baserom_jp.gba", 0xE1E4, 0xE214 - 0xE1E4
+    .word gProductInfo
+    .incbin "baserom_jp.gba", 0xE218, 0xE268 - 0xE218
+    .word gProductInfo
+    .incbin "baserom_jp.gba", 0xE26C, 0xE324 - 0xE26C
     .word gText_Calendar_SeasonNames
     .incbin "baserom_jp.gba", 0xE328, 0xE344 - 0xE328
     .word gText_Calendar_WeekdayNames
@@ -1802,7 +1816,21 @@ _start:
     .word gMineralProductList
     .incbin "baserom_us.gba", 0xB26C, 0xBC08 - 0xB26C
     .word gRecordPlayerAlbumAudioSequenceIds
-    .incbin "baserom_us.gba", 0xBC0C, 0xE370 - 0xBC0C
+    .incbin "baserom_us.gba", 0xBC0C, 0xE188 - 0xBC0C
+    .word gProductInfo
+    .incbin "baserom_us.gba", 0xE18C, 0xE1B4 - 0xE18C
+    .word gProductInfo
+    .incbin "baserom_us.gba", 0xE1B8, 0xE1D4 - 0xE1B8
+    .word gProductInfo
+    .incbin "baserom_us.gba", 0xE1D8, 0xE200 - 0xE1D8
+    .word gProductInfo
+    .incbin "baserom_us.gba", 0xE204, 0xE22C - 0xE204
+    .word gProductInfo
+    .incbin "baserom_us.gba", 0xE230, 0xE260 - 0xE230
+    .word gProductInfo
+    .incbin "baserom_us.gba", 0xE264, 0xE2B4 - 0xE264
+    .word gProductInfo
+    .incbin "baserom_us.gba", 0xE2B8, 0xE370 - 0xE2B8
     .word gText_Calendar_SeasonNames
     .incbin "baserom_us.gba", 0xE374, 0xE390 - 0xE374
     .word gText_Calendar_WeekdayNames

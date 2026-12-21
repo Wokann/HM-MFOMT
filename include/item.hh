@@ -3,6 +3,19 @@
 
 #include "prelude.h"
 
+struct ProductInfo
+{
+    enum Kind
+    {
+        KIND_FOOD,
+        KIND_ARTICLE,
+    };
+
+    /* +00 */ u32 price : 15;
+    /* +01 */ u32 kind : 1;
+    /* +02 */ u32 item : 8;
+};
+
 struct ToolInfo
 {
     /* +00 */ char const * name;
@@ -27,6 +40,7 @@ struct ArticleInfo
     /* +08 */ char const * desc;
 };
 
+extern ProductInfo const gProductInfo[];
 extern ToolInfo const gToolInfo[];
 extern FoodInfo const gFoodInfo[];
 extern ArticleInfo const gArticleInfo[];

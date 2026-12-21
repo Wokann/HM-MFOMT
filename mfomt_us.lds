@@ -33,7 +33,6 @@ SECTIONS
         src/shipping_bin.o(.rodata);
         src/record_player.o(.rodata);
         src/item.o(.rodata);
-        asm/after_items.o(.rodata);
         text/calendar.o(.rodata);
         asm/after_calendar.o(.rodata);
         text/game_scene_state.o(.rodata);
