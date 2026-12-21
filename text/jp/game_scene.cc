@@ -1,5 +1,3 @@
-#include "game_scene.hh"
-
 // The hard-coded animal memorial message is assembled from these pieces.
 char const gText_AnimalMemorial_LineBreak[] =
     "\r\n";

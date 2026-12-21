@@ -88,6 +88,9 @@ struct NpcCollection
     NpcCollection();
     NpcCollection(NpcCollection const & other);
 
+    char const * GetCharacterName(u32 character_id) const;
+    Bachelor * GetBachelor(u32 character_id);
+
     // Preserve the native candidate priority and the two distinct event counts.
     // A zero result means no matching candidate, not the player.
     u32 GetPartnerCharacterId() const;

@@ -107,6 +107,23 @@ struct GameScene : AScene {
     void StopBGM();
     void PlaySoundSequence(i32 mode, u32 sequence);
     void StopAllSoundSequences();
+    void OpenTalkWindow();
+    void OpenTalkWindowWithoutPortrait();
+    void ClearTalkWindowAndHud();
+    void CloseTalkWindow();
+    void ShowTalkMessage(char const * text, u32 rate);
+    void TalkTelevisionMessage(char const * text);
+    void TalkSetNameplateCharacter(u32 id);
+    void TalkSetNameplateText(char const * text);
+    void TalkClearNameplate();
+    void TalkSetPortrait(u32 id);
+    void TalkClearPortrait();
+    void TalkShowHeartIndicator(u32 id);
+    void TalkHideHeartIndicator();
+    void ShowTalkPromptChoices(char const * prompt, char const * first, char const * second,
+        char const * third, char const * fourth);
+    void ShowTalkChoices(char const * first, char const * second, char const * third,
+        char const * fourth, char const * fifth, char const * sixth);
 };
 
 EXTERN_C

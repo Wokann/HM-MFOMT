@@ -165,6 +165,10 @@ EXTERN_C
 
 void RefreshSceneNpcSchedules(GameSceneState * state);
 
+void HideSceneDialogueHeartIndicator(GameSceneState * state);
+void ClearSceneDialoguePortrait(GameSceneState * state);
+void ClearSceneDialogueNameplate(GameSceneState * state);
+
 EXTERN_C_END
 
 void RelocateEntityToMap(GameSceneState * current, i32 entity_id, u32 map,

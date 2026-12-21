@@ -1,8 +1,6 @@
 #include "animal_data.hh"
 #include "constants/entities.h"
 
-extern char const gGameSceneBadAlloc[] = "bad_alloc";
-
 #include FOMT_TEXT_INCLUDE(animal_data.cc)
 
 FarmHouseDrawTilePosition const gFarmHouseUpgradeDrawPositions[] ALIGN(1) = {

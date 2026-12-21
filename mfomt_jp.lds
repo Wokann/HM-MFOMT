@@ -157,7 +157,7 @@ SECTIONS
         src/game_state.o(.rodata);
         text/game_scene_state.o(.rodata);
         src/screen_flash.o(.rodata);
-        text/game_scene.o(.rodata);
+        src/game_scene.o(.rodata);
         src/animal_data.o(.rodata);
         src/animal_actor.o(.rodata);
         src/player_actor.o(.rodata);

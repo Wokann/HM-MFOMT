@@ -1,4 +1,10 @@
+#include "obj_tile_collection.hh"
 #include "game_scene.hh"
+#include FOMT_TEXT_INCLUDE(game_scene.cc)
+#include "obj_palette_collection.hh"
+#include "game_state.hh"
+#include "constants/characters.h"
+#include "constants/entities.h"
 #include "hardware_manager.hh"
 #include "hardware_context.hh"
 #include "entity_actor.hh"
@@ -252,4 +258,218 @@ void GameScene::PlaySoundSequence(i32 mode, u32 sequence)
 void GameScene::StopAllSoundSequences()
 {
     StopAllHardwareMusicPlayers();
+}
+
+static inline void InstallGameTalkWindow(GameSceneTalkWindowOwner & owner, UiStateOwner * next)
+{
+    GameSceneTalkWindowOwner * slot = &owner;
+    UiStateOwner * value = next;
+    *slot = value;
+}
+
+template<u32 Portrait> static inline void CreateGameTalkWindow(GameSceneTalkWindowOwner & owner)
+{
+    // Install the window before the temporary resource pools go out of scope.
+    InstallGameTalkWindow(owner,
+        new UiStateOwner(0, 31, 0, Portrait, ObjTileCollection(), ObjPaletteCollection()));
+}
+void GameScene::OpenTalkWindow()
+{
+    GameSceneState * current = state;
+    current->time_window = nullptr;
+    current->pause_menu_selector = nullptr;
+    if (current->talk_window.Get() == nullptr) {
+        if (current->world_display_hidden == 0)
+            CreateGameTalkWindow<1>(current->talk_window);
+        else
+            CreateGameTalkWindow<0>(current->talk_window);
+    }
+    if (current->talk_window->GetState() != 3) {
+        OpenUiWindow(current->talk_window.Get());
+        current->script_state = 0x0E;
+    }
+}
+
+static inline void CreatePlainTalkWindow(GameSceneState * current)
+{
+    current->talk_window = new UiStateOwner(0, 31, 0, 0, ObjTileCollection(), ObjPaletteCollection());
+}
+
+void GameScene::OpenTalkWindowWithoutPortrait()
+{
+    GameSceneState * current = state;
+    current->time_window = nullptr;
+    current->pause_menu_selector = nullptr;
+    CreatePlainTalkWindow(current);
+}
+
+void GameScene::ClearTalkWindowAndHud()
+{
+    GameSceneState * current = state;
+    current->time_window = nullptr;
+    current->pause_menu_selector = nullptr;
+    current->talk_window = nullptr;
+    current->display.registers.control.dispcnt &= ~DISPCNT_BG0_ON;
+}
+
+void GameScene::CloseTalkWindow()
+{
+    GameSceneState * current = state;
+    if (UiStateOwner * window = current->talk_window.Get()) {
+        CloseUiWindow(window);
+        ClearSceneDialogueNameplate(current);
+        ClearSceneDialoguePortrait(current);
+        HideSceneDialogueHeartIndicator(current);
+        current->script_state = 0x0F;
+    }
+}
+
+void GameScene::ShowTalkMessage(char const * text, u32 rate)
+{
+    GameSceneState * current = state;
+    if (UiStateOwner * window = current->talk_window.Get()) {
+        SetUiWindowTextAtSpeedWithVariables(window,
+            text, static_cast<u16>(rate), current->text_variables.Get());
+        current->script_state = 0x10;
+    }
+}
+
+void GameScene::TalkTelevisionMessage(char const * text)
+{
+    GameSceneState * current = state;
+    if (UiStateOwner * window = current->talk_window.Get()) {
+        SetUiWindowTextAtSpeedWithVariables(window,
+            text, 0x40, current->text_variables.Get());
+        // Television uses a separate completion state, not slow dialogue.
+        current->script_state = 0x11;
+    }
+}
+
+void GameScene::TalkSetNameplateCharacter(u32 id)
+{
+    GameSceneState * current = state;
+    UiStateOwner * window = current->talk_window.Get();
+    if (window != nullptr && current->save->display_options.show_nameplate) {
+        char const * name = current->save->npcs.GetCharacterName(id);
+        SetUiWindowNameplate(window, name);
+    }
+}
+
+void GameScene::TalkSetNameplateText(char const * text)
+{
+    GameSceneState * current = state;
+    UiStateOwner * window = current->talk_window.Get();
+    if (window != nullptr && current->save->display_options.show_nameplate)
+        SetUiWindowNameplate(window, text);
+}
+
+void GameScene::TalkClearNameplate()
+{
+    UiStateOwner * window = state->talk_window.Get();
+    if (window != nullptr)
+        HideUiWindowNameplate(window);
+}
+
+void GameScene::TalkSetPortrait(u32 id)
+{
+    GameSceneState * current = state;
+    UiStateOwner * window = current->talk_window.Get();
+    if (window != nullptr && current->save->display_options.show_portrait)
+        window->ShowPortrait(id);
+}
+
+void GameScene::TalkClearPortrait()
+{
+    UiStateOwner * window = state->talk_window.Get();
+    if (window != nullptr)
+        HideUiWindowPortrait(window);
+}
+
+void GameScene::TalkShowHeartIndicator(u32 id)
+{
+    GameSceneState * current = state;
+    if (current->talk_window.Get() != nullptr &&
+        current->save->display_options.show_portrait &&
+        id != ENTITY_HARVEST_GODDESS) {
+        Bachelor * boy = current->save->npcs.GetBachelor(id);
+        if (boy != nullptr) {
+            u32 love = boy->GetLove();
+            u32 heart;
+            if (love >= LOVE_HEART_RED_MIN) heart = 6;
+            else if (love >= LOVE_HEART_ORANGE_MIN) heart = 5;
+            else if (love >= LOVE_HEART_YELLOW_MIN) heart = 4;
+            else if (love >= LOVE_HEART_GREEN_MIN) heart = 3;
+            else if (love >= LOVE_HEART_BLUE_MIN) heart = 2;
+            else if (love >= LOVE_HEART_PURPLE_MIN) heart = 1;
+            else heart = 0;
+            current->talk_window->ShowHeartIndicator(heart);
+        }
+    }
+}
+
+void GameScene::TalkHideHeartIndicator()
+{
+    UiStateOwner * window = state->talk_window.Get();
+    if (window != nullptr)
+        window->HideHeartIndicator();
+}
+
+void GameScene::ShowTalkPromptChoices(char const * prompt, char const * first, char const * second,
+    char const * third, char const * fourth)
+{
+    GameSceneState * current = state;
+    // A missing optional row terminates the list, even if later rows exist.
+    if (current->talk_window.Get() != nullptr && first != nullptr && second != nullptr) {
+        if (third == nullptr) {
+            ScriptTextVariableStore * variables = current->text_variables.Get();
+            SetUiWindowPromptChoices(current->talk_window.Get(),
+                prompt, first, second,
+                0, 0, variables);
+        } else if (fourth == nullptr) {
+            ScriptTextVariableStore * variables = current->text_variables.Get();
+            SetUiWindowPromptChoices(current->talk_window.Get(),
+                prompt, first, second,
+                third, 0, variables);
+        } else {
+            ScriptTextVariableStore * variables = current->text_variables.Get();
+            SetUiWindowPromptChoices(current->talk_window.Get(),
+                prompt, first, second,
+                third, fourth, variables);
+        }
+        current->script_state = 0x14;
+    }
+}
+
+void GameScene::ShowTalkChoices(char const * first, char const * second, char const * third,
+    char const * fourth, char const * fifth, char const * sixth)
+{
+    GameSceneState * current = state;
+    // A missing optional row terminates the list, even if later rows exist.
+    if (current->talk_window.Get() != nullptr && first != nullptr && second != nullptr) {
+        if (third == nullptr) {
+            ScriptTextVariableStore * variables = current->text_variables.Get();
+            SetUiWindowChoices(current->talk_window.Get(), first,
+                second, 0, 0, 0, 0, variables);
+        } else if (fourth == nullptr) {
+            ScriptTextVariableStore * variables = current->text_variables.Get();
+            SetUiWindowChoices(current->talk_window.Get(), first,
+                second, third, 0, 0, 0, variables);
+        } else if (fifth == nullptr) {
+            ScriptTextVariableStore * variables = current->text_variables.Get();
+            SetUiWindowChoices(current->talk_window.Get(), first,
+                second, third, fourth,
+                0, 0, variables);
+        } else if (sixth == nullptr) {
+            ScriptTextVariableStore * variables = current->text_variables.Get();
+            SetUiWindowChoices(current->talk_window.Get(), first,
+                second, third, fourth,
+                fifth, 0, variables);
+        } else {
+            ScriptTextVariableStore * variables = current->text_variables.Get();
+            SetUiWindowChoices(current->talk_window.Get(), first,
+                second, third, fourth,
+                fifth, sixth, variables);
+        }
+        current->script_state = 0x14;
+    }
 }

@@ -1,5 +1,3 @@
-#include "game_scene.hh"
-
 char const gText_AnimalMemorial_LineBreak[] =
     "\r\n";
 

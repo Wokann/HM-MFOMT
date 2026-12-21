@@ -36,7 +36,19 @@ _._21GameSceneScriptQueues:
     .global RefreshSceneNpcSchedules
     .thumb_func
 RefreshSceneNpcSchedules:
-    .incbin "baserom_jp.gba", 0xDFE54, 0xDFEE8 - 0xDFE54
+    .incbin "baserom_jp.gba", 0xDFE54, 0xDFEAC - 0xDFE54
+    .global HideSceneDialogueHeartIndicator
+    .thumb_func
+HideSceneDialogueHeartIndicator:
+    .incbin "baserom_jp.gba", 0xDFEAC, 0xDFEC0 - 0xDFEAC
+    .global ClearSceneDialoguePortrait
+    .thumb_func
+ClearSceneDialoguePortrait:
+    .incbin "baserom_jp.gba", 0xDFEC0, 0xDFED4 - 0xDFEC0
+    .global ClearSceneDialogueNameplate
+    .thumb_func
+ClearSceneDialogueNameplate:
+    .incbin "baserom_jp.gba", 0xDFED4, 0xDFEE8 - 0xDFED4
     .global RelocateEntityToMap__FP14GameSceneStateiUiiiUi
     .thumb_func
 RelocateEntityToMap__FP14GameSceneStateiUiiiUi:
@@ -221,7 +233,19 @@ _._21GameSceneScriptQueues:
     .global RefreshSceneNpcSchedules
     .thumb_func
 RefreshSceneNpcSchedules:
-    .incbin "baserom_us.gba", 0xE0340, 0xE03D4 - 0xE0340
+    .incbin "baserom_us.gba", 0xE0340, 0xE0398 - 0xE0340
+    .global HideSceneDialogueHeartIndicator
+    .thumb_func
+HideSceneDialogueHeartIndicator:
+    .incbin "baserom_us.gba", 0xE0398, 0xE03AC - 0xE0398
+    .global ClearSceneDialoguePortrait
+    .thumb_func
+ClearSceneDialoguePortrait:
+    .incbin "baserom_us.gba", 0xE03AC, 0xE03C0 - 0xE03AC
+    .global ClearSceneDialogueNameplate
+    .thumb_func
+ClearSceneDialogueNameplate:
+    .incbin "baserom_us.gba", 0xE03C0, 0xE03D4 - 0xE03C0
     .global RelocateEntityToMap__FP14GameSceneStateiUiiiUi
     .thumb_func
 RelocateEntityToMap__FP14GameSceneStateiUiiiUi:

@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x12464, 0x15148 - 0x12464
+    .incbin "baserom_jp.gba", 0x129AC, 0x15148 - 0x129AC
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -731,11 +731,39 @@ SetUiWindowTextAtSpeedWithVariables:
     .global GetChoiceResult__C12UiStateOwner
     .thumb_func
 GetChoiceResult__C12UiStateOwner:
-    .incbin "baserom_jp.gba", 0x53068, 0x530A8 - 0x53068
+    .incbin "baserom_jp.gba", 0x53068, 0x53084 - 0x53068
+    .global SetUiWindowChoices
+    .thumb_func
+SetUiWindowChoices:
+    .incbin "baserom_jp.gba", 0x53084, 0x530A8 - 0x53084
     .global SetUiWindowPromptChoices
     .thumb_func
 SetUiWindowPromptChoices:
-    .incbin "baserom_jp.gba", 0x530A8, 0x53110 - 0x530A8
+    .incbin "baserom_jp.gba", 0x530A8, 0x530C8 - 0x530A8
+    .global ShowPortrait__C12UiStateOwnerUi
+    .thumb_func
+ShowPortrait__C12UiStateOwnerUi:
+    .incbin "baserom_jp.gba", 0x530C8, 0x530D4 - 0x530C8
+    .global HideUiWindowPortrait
+    .thumb_func
+HideUiWindowPortrait:
+    .incbin "baserom_jp.gba", 0x530D4, 0x530E0 - 0x530D4
+    .global SetUiWindowNameplate
+    .thumb_func
+SetUiWindowNameplate:
+    .incbin "baserom_jp.gba", 0x530E0, 0x530EC - 0x530E0
+    .global HideUiWindowNameplate
+    .thumb_func
+HideUiWindowNameplate:
+    .incbin "baserom_jp.gba", 0x530EC, 0x530F8 - 0x530EC
+    .global ShowHeartIndicator__C12UiStateOwnerUi
+    .thumb_func
+ShowHeartIndicator__C12UiStateOwnerUi:
+    .incbin "baserom_jp.gba", 0x530F8, 0x53104 - 0x530F8
+    .global HideHeartIndicator__C12UiStateOwner
+    .thumb_func
+HideHeartIndicator__C12UiStateOwner:
+    .incbin "baserom_jp.gba", 0x53104, 0x53110 - 0x53104
     .global ClearUiStateLowFlags
     .thumb_func
 ClearUiStateLowFlags:
@@ -3253,7 +3281,11 @@ __14MineFloorState:
     .word gSpringMineBuriedItemCodes
     .word gSpringMineRockItemWeights
     .word gSpringMineRockItemCodes
-    .incbin "baserom_jp.gba", 0xA2EA8, 0xA3080 - 0xA2EA8
+    .incbin "baserom_jp.gba", 0xA2EA8, 0xA306C - 0xA2EA8
+    .global GetLove__C8Bachelor
+    .thumb_func
+GetLove__C8Bachelor:
+    .incbin "baserom_jp.gba", 0xA306C, 0xA3080 - 0xA306C
     .global GetRivalEventCount__C8Bachelor
     .thumb_func
 GetRivalEventCount__C8Bachelor:
@@ -3295,7 +3327,11 @@ IsOrderComplete__C7Saibara:
     .global __13NpcCollection
     .thumb_func
 __13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA3ABC, 0xA49F0 - 0xA3ABC
+    .incbin "baserom_jp.gba", 0xA3ABC, 0xA49DC - 0xA3ABC
+    .global GetCharacterName__C13NpcCollectionUi
+    .thumb_func
+GetCharacterName__C13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA49DC, 0xA49F0 - 0xA49DC
     .word gText_CharacterName_Empty
     .incbin "baserom_jp.gba", 0xA49F4, 0xA4A10 - 0xA49F4
     .word gCharacterNameEntries
@@ -3307,7 +3343,11 @@ __13NpcCollection:
     .global GetPartnerCharacterId__C13NpcCollection
     .thumb_func
 GetPartnerCharacterId__C13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA4FD4, 0xA5728 - 0xA4FD4
+    .incbin "baserom_jp.gba", 0xA4FD4, 0xA5478 - 0xA4FD4
+    .global GetBachelor__13NpcCollectionUi
+    .thumb_func
+GetBachelor__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA5478, 0xA5728 - 0xA5478
     .global DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm
     .thumb_func
 DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
@@ -4722,7 +4762,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x125C0, 0x1529C - 0x125C0
+    .incbin "baserom_us.gba", 0x12B08, 0x1529C - 0x12B08
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -5456,11 +5496,39 @@ SetUiWindowTextAtSpeedWithVariables:
     .global GetChoiceResult__C12UiStateOwner
     .thumb_func
 GetChoiceResult__C12UiStateOwner:
-    .incbin "baserom_us.gba", 0x533A8, 0x533E8 - 0x533A8
+    .incbin "baserom_us.gba", 0x533A8, 0x533C4 - 0x533A8
+    .global SetUiWindowChoices
+    .thumb_func
+SetUiWindowChoices:
+    .incbin "baserom_us.gba", 0x533C4, 0x533E8 - 0x533C4
     .global SetUiWindowPromptChoices
     .thumb_func
 SetUiWindowPromptChoices:
-    .incbin "baserom_us.gba", 0x533E8, 0x53450 - 0x533E8
+    .incbin "baserom_us.gba", 0x533E8, 0x53408 - 0x533E8
+    .global ShowPortrait__C12UiStateOwnerUi
+    .thumb_func
+ShowPortrait__C12UiStateOwnerUi:
+    .incbin "baserom_us.gba", 0x53408, 0x53414 - 0x53408
+    .global HideUiWindowPortrait
+    .thumb_func
+HideUiWindowPortrait:
+    .incbin "baserom_us.gba", 0x53414, 0x53420 - 0x53414
+    .global SetUiWindowNameplate
+    .thumb_func
+SetUiWindowNameplate:
+    .incbin "baserom_us.gba", 0x53420, 0x5342C - 0x53420
+    .global HideUiWindowNameplate
+    .thumb_func
+HideUiWindowNameplate:
+    .incbin "baserom_us.gba", 0x5342C, 0x53438 - 0x5342C
+    .global ShowHeartIndicator__C12UiStateOwnerUi
+    .thumb_func
+ShowHeartIndicator__C12UiStateOwnerUi:
+    .incbin "baserom_us.gba", 0x53438, 0x53444 - 0x53438
+    .global HideHeartIndicator__C12UiStateOwner
+    .thumb_func
+HideHeartIndicator__C12UiStateOwner:
+    .incbin "baserom_us.gba", 0x53444, 0x53450 - 0x53444
     .global ClearUiStateLowFlags
     .thumb_func
 ClearUiStateLowFlags:
@@ -7981,7 +8049,11 @@ __14MineFloorState:
     .word gSpringMineBuriedItemCodes
     .word gSpringMineRockItemWeights
     .word gSpringMineRockItemCodes
-    .incbin "baserom_us.gba", 0xA3468, 0xA3640 - 0xA3468
+    .incbin "baserom_us.gba", 0xA3468, 0xA362C - 0xA3468
+    .global GetLove__C8Bachelor
+    .thumb_func
+GetLove__C8Bachelor:
+    .incbin "baserom_us.gba", 0xA362C, 0xA3640 - 0xA362C
     .global GetRivalEventCount__C8Bachelor
     .thumb_func
 GetRivalEventCount__C8Bachelor:
@@ -8023,7 +8095,11 @@ IsOrderComplete__C7Saibara:
     .global __13NpcCollection
     .thumb_func
 __13NpcCollection:
-    .incbin "baserom_us.gba", 0xA407C, 0xA4FB0 - 0xA407C
+    .incbin "baserom_us.gba", 0xA407C, 0xA4F9C - 0xA407C
+    .global GetCharacterName__C13NpcCollectionUi
+    .thumb_func
+GetCharacterName__C13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA4F9C, 0xA4FB0 - 0xA4F9C
     .word gText_CharacterName_Empty
     .incbin "baserom_us.gba", 0xA4FB4, 0xA4FD0 - 0xA4FB4
     .word gCharacterNameEntries
@@ -8035,7 +8111,11 @@ __13NpcCollection:
     .global GetPartnerCharacterId__C13NpcCollection
     .thumb_func
 GetPartnerCharacterId__C13NpcCollection:
-    .incbin "baserom_us.gba", 0xA5594, 0xA5CE8 - 0xA5594
+    .incbin "baserom_us.gba", 0xA5594, 0xA5A38 - 0xA5594
+    .global GetBachelor__13NpcCollectionUi
+    .thumb_func
+GetBachelor__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5A38, 0xA5CE8 - 0xA5A38
     .global DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm
     .thumb_func
 DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
