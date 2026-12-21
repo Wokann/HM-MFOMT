@@ -1,0 +1,33 @@
+#include "constants/calendar.h"
+#include "constants/maps.h"
+#include "saved_map_graphics.hh"
+
+FieldRenderSeasonalRecordRange const gFieldRenderSeasonalRecordRanges[NUM_SEASONS] = {
+        { FIELD_ITEM_RECORD_SPRING_BEGIN, FIELD_ITEM_RECORD_SPRING_END },
+        { FIELD_ITEM_RECORD_SUMMER_BEGIN, FIELD_ITEM_RECORD_SUMMER_END },
+        { FIELD_ITEM_RECORD_FALL_BEGIN, FIELD_ITEM_RECORD_FALL_END },
+        { FIELD_ITEM_RECORD_WINTER_BEGIN, FIELD_ITEM_RECORD_WINTER_END },
+    };
+
+// The tile loader and daytime palettes use the first selection.
+// The nighttime palette loader uses the second.
+u16 const gSavedMapFieldItemArchiveSelections[FIELD_ITEM_TOY + 1][2] = {
+    /* FIELD_ITEM_BAMBOO_SHOOT       */ { 0x0032, 0x0033 },
+    /* FIELD_ITEM_WILD_GRAPES        */ { 0x0139, 0x013A },
+    /* FIELD_ITEM_MUSHROOM           */ { 0x0136, 0x0137 },
+    /* FIELD_ITEM_POISONOUS_MUSHROOM */ { 0x00F8, 0x00F9 },
+    /* FIELD_ITEM_TRUFFLE            */ { 0x011D, 0x011E },
+    /* FIELD_ITEM_BLUE_GRASS         */ { 0x0041, 0x0042 },
+    /* FIELD_ITEM_GREEN_GRASS        */ { 0x00DB, 0x00DC },
+    /* FIELD_ITEM_RED_GRASS          */ { 0x0181, 0x0182 },
+    /* FIELD_ITEM_YELLOW_GRASS       */ { 0x01F5, 0x01F6 },
+    /* FIELD_ITEM_ORANGE_GRASS       */ { 0x0146, 0x0147 },
+    /* FIELD_ITEM_PURPLE_GRASS       */ { 0x0169, 0x016A },
+    /* FIELD_ITEM_INDIGO_GRASS       */ { 0x0103, 0x0104 },
+    /* FIELD_ITEM_WHITE_GRASS        */ { 0x01E4, 0x01E5 },
+    /* FIELD_ITEM_APPLE              */ { 0x0008, 0x0009 },
+    /* FIELD_ITEM_MOON_DROP          */ { 0x0133, 0x0134 },
+    /* FIELD_ITEM_PINK_CAT           */ { 0x0155, 0x0156 },
+    /* FIELD_ITEM_MAGIC_BLUE         */ { 0x0114, 0x0115 },
+    /* FIELD_ITEM_TOY                */ { 0x01CF, 0x01D0 },
+};

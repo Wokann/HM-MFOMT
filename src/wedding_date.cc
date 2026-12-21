@@ -1,0 +1,36 @@
+#include "constants/calendar.h"
+#include "prelude.h"
+#include "wedding_date.hh"
+
+extern char const gWeddingDateBadAlloc[] = "bad_alloc";
+
+// Days are one-based constants; the sorted lookup key counts from Spring 1 = 0.
+u8 const gWeddingUnavailableDates[] = {
+    DATE_NEW_YEAR_FESTIVAL,
+    DATE_SPRING_THANKSGIVING,
+    DATE_SPRING_HORSE_RACE - 1,
+    DATE_SPRING_HORSE_RACE,
+    DATE_COOKING_FESTIVAL - 1,
+    DATE_COOKING_FESTIVAL,
+    DATE_BEACH_DAY - 1,
+    DATE_BEACH_DAY,
+    DATE_CHICKEN_FESTIVAL - 1,
+    DATE_CHICKEN_FESTIVAL,
+    DATE_COW_FESTIVAL - 1,
+    DATE_COW_FESTIVAL,
+    DATE_FIREWORKS_FESTIVAL,
+    DATE_MUSIC_FESTIVAL - 1,
+    DATE_MUSIC_FESTIVAL,
+    DATE_HARVEST_FESTIVAL - 1,
+    DATE_HARVEST_FESTIVAL,
+    DATE_FULL_MOON_FESTIVAL,
+    DATE_FALL_HORSE_RACE - 1,
+    DATE_FALL_HORSE_RACE,
+    DATE_SHEEP_FESTIVAL - 1,
+    DATE_SHEEP_FESTIVAL,
+    DATE_PUMPKIN_FESTIVAL,
+    DATE_WINTER_THANKSGIVING,
+    DATE_STARRY_NIGHT_FESTIVAL,
+    DATE_THOMAS_STOCKING_GIFT,
+    DATE_YEAR_END_GATHERING,
+};

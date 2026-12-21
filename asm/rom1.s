@@ -2373,7 +2373,13 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0xA9B7C, 0xA9BBC - 0xA9B7C
     .word gFarmRiverWinterTileAnimation
     .word gFarmWestRiverbankWinterTileAnimation
-    .incbin "baserom_jp.gba", 0xA9BC4, 0xAA00C - 0xA9BC4
+    .incbin "baserom_jp.gba", 0xA9BC4, 0xA9CF0 - 0xA9BC4
+    .word gWorldMapViewportControlRegisters
+    .word gWorldMapViewportPriorities
+    .word gWorldMapViewportScreenBlocks
+    .word gWorldMapViewportHorizontalScrollRegisters
+    .word gWorldMapViewportVerticalScrollRegisters
+    .incbin "baserom_jp.gba", 0xA9D04, 0xAA00C - 0xA9D04
     .word gMothersHillWaterSurfaceTileAnimation
     .word gMothersHillWaterfallTileAnimation
     .word gMothersHillHotSpringTileAnimation
@@ -2413,19 +2419,26 @@ SelectBarleySchedule:
     .word gIndoorShipmentBoxDepositTilePatch
     .incbin "baserom_jp.gba", 0xAA2E4, 0xAACC0 - 0xAA2E4
     .word gCoopFeedTroughPatch
-    .incbin "baserom_jp.gba", 0xAACC4, 0xAACE8 - 0xAACC4
+    .word gFieldRenderPatchArgumentData
+    .incbin "baserom_jp.gba", 0xAACC8, 0xAACE8 - 0xAACC8
     .word gCoopFeedTroughPatch
-    .incbin "baserom_jp.gba", 0xAACEC, 0xAAD28 - 0xAACEC
+    .word gFieldRenderPatchArgumentData + 8
+    .incbin "baserom_jp.gba", 0xAACF0, 0xAAD28 - 0xAACF0
     .word gBarnFeedTroughPatch
-    .incbin "baserom_jp.gba", 0xAAD2C, 0xAAD38 - 0xAAD2C
+    .word gFieldRenderPatchArgumentData + 12
+    .incbin "baserom_jp.gba", 0xAAD30, 0xAAD38 - 0xAAD30
     .word gBarnFeedTroughPatch
-    .incbin "baserom_jp.gba", 0xAAD3C, 0xAAD5C - 0xAAD3C
+    .word gFieldRenderPatchArgumentData + 44
+    .incbin "baserom_jp.gba", 0xAAD40, 0xAAD5C - 0xAAD40
     .word gBarnFeedTroughPatch
-    .incbin "baserom_jp.gba", 0xAAD60, 0xAAD7C - 0xAAD60
+    .word gFieldRenderPatchArgumentData + 12
+    .incbin "baserom_jp.gba", 0xAAD64, 0xAAD7C - 0xAAD64
     .word gBarnFeedTroughPatch
-    .incbin "baserom_jp.gba", 0xAAD80, 0xAADA4 - 0xAAD80
+    .word gFieldRenderPatchArgumentData + 60
+    .incbin "baserom_jp.gba", 0xAAD84, 0xAADA4 - 0xAAD84
     .word gBarnFeedTroughPatch
-    .incbin "baserom_jp.gba", 0xAADA8, 0xAADD0 - 0xAADA8
+    .word gFieldRenderPatchArgumentData + 92
+    .incbin "baserom_jp.gba", 0xAADAC, 0xAADD0 - 0xAADAC
     .word gFarmHouseClockMenuPatch
     .incbin "baserom_jp.gba", 0xAADD4, 0xAADE4 - 0xAADD4
     .word gFarmHouseClockMenuPatch
@@ -2600,16 +2613,16 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0xAC110, 0xAD2A4 - 0xAC110
     .word gFarmShipmentBoxDepositTilePatch
     .word gFarmMailboxStyleTilePatch
-    .incbin "baserom_jp.gba", 0xAD2AC, 0xAD2B0 - 0xAD2AC
+    .word gFarmMailboxStylePaletteBanks
     .word gFarmDoghouseStyleTilePatch
-    .incbin "baserom_jp.gba", 0xAD2B4, 0xAD2B8 - 0xAD2B4
+    .word gFarmDoghouseStylePaletteBanks
     .word gFarmHouseWindowStyleTilePatch
     .incbin "baserom_jp.gba", 0xAD2BC, 0xAD558 - 0xAD2BC
     .word gFarmShipmentBoxDepositWinterTilePatch
     .word gFarmWinterMailboxStyleTilePatch
-    .incbin "baserom_jp.gba", 0xAD560, 0xAD564 - 0xAD560
+    .word gFarmWinterMailboxStylePaletteBanks
     .word gFarmWinterDoghouseStyleTilePatch
-    .incbin "baserom_jp.gba", 0xAD568, 0xAD56C - 0xAD568
+    .word gFarmDoghouseStylePaletteBanks
     .word gFarmWinterHouseWindowStyleTilePatch
     .incbin "baserom_jp.gba", 0xAD570, 0xADEB8 - 0xAD570
     .word gIndoorShipmentBoxDepositTilePatch
@@ -2635,9 +2648,17 @@ SelectBarleySchedule:
     .word gSupermarketEmptyItemDisplayPatch
     .incbin "baserom_jp.gba", 0xAF544, 0xAF560 - 0xAF544
     .word gSupermarketEmptyItemDisplayPatch
-    .incbin "baserom_jp.gba", 0xAF564, 0xB14C0 - 0xAF564
+    .incbin "baserom_jp.gba", 0xAF564, 0xAF64C - 0xAF564
+    .word gMarriageCandidateCharacterIds
+    .incbin "baserom_jp.gba", 0xAF650, 0xAFA9C - 0xAF650
+    .word gFieldRenderSeasonalRecordRanges
+    .incbin "baserom_jp.gba", 0xAFAA0, 0xAFBC4 - 0xAFAA0
+    .word gSavedMapFieldItemArchiveSelections
+    .incbin "baserom_jp.gba", 0xAFBC8, 0xB14C0 - 0xAFBC8
     .word gCharacterEmotionBubbleArchive
-    .incbin "baserom_jp.gba", 0xB14C4, 0xB2FF0 - 0xB14C4
+    .incbin "baserom_jp.gba", 0xB14C4, 0xB2888 - 0xB14C4
+    .word gWeddingUnavailableDates
+    .incbin "baserom_jp.gba", 0xB288C, 0xB2FF0 - 0xB288C
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xB2FF4, 0xB5C3C - 0xB2FF4
     .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion
@@ -5376,7 +5397,13 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0xAA13C, 0xAA17C - 0xAA13C
     .word gFarmRiverWinterTileAnimation
     .word gFarmWestRiverbankWinterTileAnimation
-    .incbin "baserom_us.gba", 0xAA184, 0xAA5CC - 0xAA184
+    .incbin "baserom_us.gba", 0xAA184, 0xAA2B0 - 0xAA184
+    .word gWorldMapViewportControlRegisters
+    .word gWorldMapViewportPriorities
+    .word gWorldMapViewportScreenBlocks
+    .word gWorldMapViewportHorizontalScrollRegisters
+    .word gWorldMapViewportVerticalScrollRegisters
+    .incbin "baserom_us.gba", 0xAA2C4, 0xAA5CC - 0xAA2C4
     .word gMothersHillWaterSurfaceTileAnimation
     .word gMothersHillWaterfallTileAnimation
     .word gMothersHillHotSpringTileAnimation
@@ -5416,19 +5443,26 @@ SelectBarleySchedule:
     .word gIndoorShipmentBoxDepositTilePatch
     .incbin "baserom_us.gba", 0xAA8A4, 0xAB280 - 0xAA8A4
     .word gCoopFeedTroughPatch
-    .incbin "baserom_us.gba", 0xAB284, 0xAB2A8 - 0xAB284
+    .word gFieldRenderPatchArgumentData
+    .incbin "baserom_us.gba", 0xAB288, 0xAB2A8 - 0xAB288
     .word gCoopFeedTroughPatch
-    .incbin "baserom_us.gba", 0xAB2AC, 0xAB2E8 - 0xAB2AC
+    .word gFieldRenderPatchArgumentData + 8
+    .incbin "baserom_us.gba", 0xAB2B0, 0xAB2E8 - 0xAB2B0
     .word gBarnFeedTroughPatch
-    .incbin "baserom_us.gba", 0xAB2EC, 0xAB2F8 - 0xAB2EC
+    .word gFieldRenderPatchArgumentData + 12
+    .incbin "baserom_us.gba", 0xAB2F0, 0xAB2F8 - 0xAB2F0
     .word gBarnFeedTroughPatch
-    .incbin "baserom_us.gba", 0xAB2FC, 0xAB31C - 0xAB2FC
+    .word gFieldRenderPatchArgumentData + 44
+    .incbin "baserom_us.gba", 0xAB300, 0xAB31C - 0xAB300
     .word gBarnFeedTroughPatch
-    .incbin "baserom_us.gba", 0xAB320, 0xAB33C - 0xAB320
+    .word gFieldRenderPatchArgumentData + 12
+    .incbin "baserom_us.gba", 0xAB324, 0xAB33C - 0xAB324
     .word gBarnFeedTroughPatch
-    .incbin "baserom_us.gba", 0xAB340, 0xAB364 - 0xAB340
+    .word gFieldRenderPatchArgumentData + 60
+    .incbin "baserom_us.gba", 0xAB344, 0xAB364 - 0xAB344
     .word gBarnFeedTroughPatch
-    .incbin "baserom_us.gba", 0xAB368, 0xAB390 - 0xAB368
+    .word gFieldRenderPatchArgumentData + 92
+    .incbin "baserom_us.gba", 0xAB36C, 0xAB390 - 0xAB36C
     .word gFarmHouseClockMenuPatch
     .incbin "baserom_us.gba", 0xAB394, 0xAB3A4 - 0xAB394
     .word gFarmHouseClockMenuPatch
@@ -5603,16 +5637,16 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0xAC6D0, 0xAD864 - 0xAC6D0
     .word gFarmShipmentBoxDepositTilePatch
     .word gFarmMailboxStyleTilePatch
-    .incbin "baserom_us.gba", 0xAD86C, 0xAD870 - 0xAD86C
+    .word gFarmMailboxStylePaletteBanks
     .word gFarmDoghouseStyleTilePatch
-    .incbin "baserom_us.gba", 0xAD874, 0xAD878 - 0xAD874
+    .word gFarmDoghouseStylePaletteBanks
     .word gFarmHouseWindowStyleTilePatch
     .incbin "baserom_us.gba", 0xAD87C, 0xADB18 - 0xAD87C
     .word gFarmShipmentBoxDepositWinterTilePatch
     .word gFarmWinterMailboxStyleTilePatch
-    .incbin "baserom_us.gba", 0xADB20, 0xADB24 - 0xADB20
+    .word gFarmWinterMailboxStylePaletteBanks
     .word gFarmWinterDoghouseStyleTilePatch
-    .incbin "baserom_us.gba", 0xADB28, 0xADB2C - 0xADB28
+    .word gFarmDoghouseStylePaletteBanks
     .word gFarmWinterHouseWindowStyleTilePatch
     .incbin "baserom_us.gba", 0xADB30, 0xAE478 - 0xADB30
     .word gIndoorShipmentBoxDepositTilePatch
@@ -5638,9 +5672,17 @@ SelectBarleySchedule:
     .word gSupermarketEmptyItemDisplayPatch
     .incbin "baserom_us.gba", 0xAFB04, 0xAFB20 - 0xAFB04
     .word gSupermarketEmptyItemDisplayPatch
-    .incbin "baserom_us.gba", 0xAFB24, 0xB1A80 - 0xAFB24
+    .incbin "baserom_us.gba", 0xAFB24, 0xAFC0C - 0xAFB24
+    .word gMarriageCandidateCharacterIds
+    .incbin "baserom_us.gba", 0xAFC10, 0xB005C - 0xAFC10
+    .word gFieldRenderSeasonalRecordRanges
+    .incbin "baserom_us.gba", 0xB0060, 0xB0184 - 0xB0060
+    .word gSavedMapFieldItemArchiveSelections
+    .incbin "baserom_us.gba", 0xB0188, 0xB1A80 - 0xB0188
     .word gCharacterEmotionBubbleArchive
-    .incbin "baserom_us.gba", 0xB1A84, 0xB35B0 - 0xB1A84
+    .incbin "baserom_us.gba", 0xB1A84, 0xB2E48 - 0xB1A84
+    .word gWeddingUnavailableDates
+    .incbin "baserom_us.gba", 0xB2E4C, 0xB35B0 - 0xB2E4C
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xB35B4, 0xB61F0 - 0xB35B4
     .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion

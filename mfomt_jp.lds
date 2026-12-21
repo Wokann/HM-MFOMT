@@ -152,7 +152,14 @@ SECTIONS
         src/field_render_rect_descriptors.o(.rodata);
         src/field_render_farm_house_data.o(.rodata);
         src/field_render_resource_data.o(.rodata);
-        asm/after_field_render_resource_data.o(.rodata);
+        src/world_map.o(.rodata);
+        src/world_saved_map.o(.rodata);
+        src/bachelor_marriage_candidate_data.o(.rodata);
+        src/saved_map_graphics.o(.rodata);
+        asm/after_saved_map_graphics.o(.rodata);
+        src/field_render_runtime_data.o(.rodata);
+        src/wedding_date.o(.rodata);
+        asm/after_wedding_date.o(.rodata);
         src/scene_animal_care_minigame.o(.rodata);
         asm/after_scene_animal_care_minigame_2.o(.rodata);
         text/scene_chicken_festival_1.o(.rodata);
