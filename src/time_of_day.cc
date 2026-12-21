@@ -1,8 +1,6 @@
 #include "constants/calendar.h"
 #include "time_of_day.hh"
 
-extern char const gTimeOfDayBadAlloc[] = "bad_alloc";
-
 TimeOfDayTransition const * const gTimeOfDayTransitionTables[NUM_SEASONS][TIME_OF_DAY_PERIOD_COUNT] = {
     {
         gTimeOfDayTransitionRecords_Spring_Morning,

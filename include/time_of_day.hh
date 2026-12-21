@@ -3,6 +3,15 @@
 
 #include "constants/calendar.h"
 #include "time_of_day_types.hh"
+#include <algorithm>
+
+// Some native readers apply an upper bound; raw saved-year readers do not.
+inline u32 GameCalendar::GetYear(u32 maximum) const
+{
+    return std::min<u32>(maximum, GetYear());
+}
+
+extern "C" u32 GetTimeOfDayTransitionValue(u8 hour, u8 minute, u32 season, TimeOfDayPeriod period);
 
 extern TimeOfDayTransition const gTimeOfDayTransitionRecords_Spring_Morning[];
 extern TimeOfDayTransition const gTimeOfDayTransitionRecords_Spring_Afternoon[];

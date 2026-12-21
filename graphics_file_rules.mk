@@ -29,13 +29,16 @@ CLOCK_PALETTES := $(CLOCK_DIR)/clock_indicators_000.$(REGION).gbapal
 UI_BORDER := graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal
 
 UI_GRAPHICS_SIZE_HEADER := $(BUILD)/ui_graphics_sizes.hh
-$(UI_GRAPHICS_SIZE_HEADER): $(UI_BORDER) $(GRAPHICS_RULES)
+UI_HAND_CURSOR_TILES := graphics/archives/hand_cursor/hand_cursor.4bpp
+$(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal $(UI_HAND_CURSOR_TILES) $(GRAPHICS_RULES)
 	@mkdir -p $(dir $@)
-	@printf '#define UI_SHARED_TILE_BYTES %s\n#define UI_SHARED_PALETTE_BYTES %s\n' \
-	    "$$(wc -c < graphics/others/text_window/border.4bpp)" "$$(wc -c < graphics/others/text_window/border.gbapal)" > $@
+	@shared_tiles=$$(wc -c < graphics/others/text_window/border.4bpp); shared_palettes=$$(wc -c < graphics/others/text_window/border.gbapal); \
+	bytes=$$(wc -c < $(UI_HAND_CURSOR_TILES)); units=$$((($$bytes + 31) / 32)); shift=0; capacity=1; \
+	while [ $$capacity -lt $$units ]; do capacity=$$(($$capacity * 2)); shift=$$(($$shift + 1)); done; \
+	printf '#define UI_SHARED_TILE_BYTES %s\n#define UI_SHARED_PALETTE_BYTES %s\n#define UI_HAND_CURSOR_TILE_BYTES %s\n#define UI_HAND_CURSOR_TILE_SIZE_SHIFT %s\n' "$$shared_tiles" "$$shared_palettes" "$$bytes" "$$shift" > $@
 
-$(BUILD)/src/ui_state.o: private CPPFLAGS += -I$(BUILD)
-$(BUILD)/src/ui_state.o: $(UI_GRAPHICS_SIZE_HEADER)
+$(BUILD)/src/ui_state.o $(BUILD)/src/new_game_menu.o: private CPPFLAGS += -I$(BUILD)
+$(BUILD)/src/ui_state.o $(BUILD)/src/new_game_menu.o: $(UI_GRAPHICS_SIZE_HEADER)
 
 $(BUILD)/src/graphics.o: $(CLOCK_TILES) $(CLOCK_PALETTES) $(UI_BORDER) \
     graphics/others/clock_font/clock_status_glyphs.$(REGION).4bpp

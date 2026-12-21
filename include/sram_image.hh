@@ -3,6 +3,7 @@
 
 #include "prelude.h"
 #include "gbaio.h"
+#include "game_state_types.hh"
 
 struct SramAccess;
 
@@ -17,6 +18,25 @@ struct SramImageHeader {
 enum {
     SRAM_SAVE_SLOT_COUNT = 2,
     SRAM_SAVE_SLOT_BYTES = (SRAM_SIZE - sizeof(SramImageHeader)) / SRAM_SAVE_SLOT_COUNT
+};
+
+// On-cartridge layout. The writer stores the raw image (including its
+// internal padding), then the unsigned sum of those image bytes.
+struct SramSaveRecord {
+    /* 0x0000 */ u32 image_bytes;
+    /* 0x0004 */ GameStateSaveImage image;
+    /* 0x3534 */ u32 checksum;
+};
+
+struct SramSaveSlot {
+    SramSaveRecord record;
+    // Outside the range read and written by the game-state serializer.
+    u8 remainder[SRAM_SAVE_SLOT_BYTES - sizeof(SramSaveRecord)];
+};
+
+struct SramImage {
+    /* 0x0000 */ SramImageHeader header;
+    /* 0x0028, 0x4014 */ SramSaveSlot slots[SRAM_SAVE_SLOT_COUNT];
 };
 
 EXTERN_C
