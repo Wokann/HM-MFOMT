@@ -191,7 +191,7 @@ SECTIONS
     ALIGN(4)
     {
         src/m4a.o(.rodata);
-        asm/sound_data.o(.rodata);
+        data/sound_data.o(.rodata);
         asm/song_data.o(.rodata);
     } > ROM = 0x00
 

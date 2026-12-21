@@ -83,7 +83,21 @@ _start:
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_jp.gba", 0x7050, 0xA664 - 0x7050
+    .incbin "baserom_jp.gba", 0x7050, 0x8B6C - 0x7050
+    .word gMusicPlayerTable
+    .incbin "baserom_jp.gba", 0x8B70, 0x8BA0 - 0x8B70
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0x8BA4, 0x8BC8 - 0x8BA4
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0x8BCC, 0x8BE8 - 0x8BCC
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0x8BEC, 0x8D74 - 0x8BEC
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0x8D78, 0x8D88 - 0x8D78
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0x8D8C, 0x8D9C - 0x8D8C
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0x8DA0, 0xA664 - 0x8DA0
     .word gFieldPlotTypeDefinitions
     .incbin "baserom_jp.gba", 0xA668, 0xA6A4 - 0xA668
     .word gFieldPlotTypeDefinitions
@@ -3100,7 +3114,28 @@ ply_mod:
     .incbin "baserom_jp.gba", 0xD98D8, 0xD9948 - 0xD98D8
     .word gScaleTable
     .word gFreqTable
-    .incbin "baserom_jp.gba", 0xD9950, 0xD9D2C - 0xD9950
+    .incbin "baserom_jp.gba", 0xD9950, 0xD9A00 - 0xD9950
+    .word gMusicPlayerTable
+    .incbin "baserom_jp.gba", 0xD9A04, 0xD9A38 - 0xD9A04
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0xD9A40, 0xD9A6C - 0xD9A40
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0xD9A74, 0xD9AB8 - 0xD9A74
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0xD9AC0, 0xD9B0C - 0xD9AC0
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0xD9B14, 0xD9B40 - 0xD9B14
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_jp.gba", 0xD9B48, 0xD9B70 - 0xD9B48
+    .word gMusicPlayerTable
+    .incbin "baserom_jp.gba", 0xD9B74, 0xD9BA8 - 0xD9B74
+    .word gMusicPlayerTable
+    .incbin "baserom_jp.gba", 0xD9BAC, 0xD9D2C - 0xD9BAC
     .word ply_memacc
     .word ply_lfos
     .word ply_mod
@@ -3414,7 +3449,21 @@ ply_xswee:
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_us.gba", 0x709C, 0xA6B0 - 0x709C
+    .incbin "baserom_us.gba", 0x709C, 0x8BB8 - 0x709C
+    .word gMusicPlayerTable
+    .incbin "baserom_us.gba", 0x8BBC, 0x8BEC - 0x8BBC
+    .word gSongTable
+    .incbin "baserom_us.gba", 0x8BF0, 0x8C14 - 0x8BF0
+    .word gSongTable
+    .incbin "baserom_us.gba", 0x8C18, 0x8C34 - 0x8C18
+    .word gSongTable
+    .incbin "baserom_us.gba", 0x8C38, 0x8DC0 - 0x8C38
+    .word gSongTable
+    .incbin "baserom_us.gba", 0x8DC4, 0x8DD4 - 0x8DC4
+    .word gSongTable
+    .incbin "baserom_us.gba", 0x8DD8, 0x8DE8 - 0x8DD8
+    .word gSongTable
+    .incbin "baserom_us.gba", 0x8DEC, 0xA6B0 - 0x8DEC
     .word gFieldPlotTypeDefinitions
     .incbin "baserom_us.gba", 0xA6B4, 0xA6F0 - 0xA6B4
     .word gFieldPlotTypeDefinitions
@@ -6434,7 +6483,28 @@ ply_mod:
     .incbin "baserom_us.gba", 0xD9DC4, 0xD9E34 - 0xD9DC4
     .word gScaleTable
     .word gFreqTable
-    .incbin "baserom_us.gba", 0xD9E3C, 0xDA218 - 0xD9E3C
+    .incbin "baserom_us.gba", 0xD9E3C, 0xD9EEC - 0xD9E3C
+    .word gMusicPlayerTable
+    .incbin "baserom_us.gba", 0xD9EF0, 0xD9F24 - 0xD9EF0
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_us.gba", 0xD9F2C, 0xD9F58 - 0xD9F2C
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_us.gba", 0xD9F60, 0xD9FA4 - 0xD9F60
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_us.gba", 0xD9FAC, 0xD9FF8 - 0xD9FAC
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_us.gba", 0xDA000, 0xDA02C - 0xDA000
+    .word gMusicPlayerTable
+    .word gSongTable
+    .incbin "baserom_us.gba", 0xDA034, 0xDA05C - 0xDA034
+    .word gMusicPlayerTable
+    .incbin "baserom_us.gba", 0xDA060, 0xDA094 - 0xDA060
+    .word gMusicPlayerTable
+    .incbin "baserom_us.gba", 0xDA098, 0xDA218 - 0xDA098
     .word ply_memacc
     .word ply_lfos
     .word ply_mod
