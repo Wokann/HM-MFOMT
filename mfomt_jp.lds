@@ -18,9 +18,18 @@ SECTIONS
         __ewram_bss_end = .;
     } > EWRAM
 
+    .bss 0x03000000 (NOLOAD) :
+    ALIGN(4)
+    {
+        src/m4a.o(.bss);
+        src/sram_access.o(.bss);
+    } > IWRAM
+
     .text :
     {
         src/crt0.o(.text);
+        src/main.o(.text);
+        src/sram_image.o(.text);
         asm/rom1.o(.text);
     } > ROM
 
@@ -28,6 +37,7 @@ SECTIONS
     {
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
+        src/main.o(.rodata);
         src/sram_image.o(.rodata);
         src/new.o(.rodata);
         asm/after_sram_image.o(.rodata);
@@ -398,6 +408,7 @@ SECTIONS
 
     .iwram 0x03000490 :
     {
+        src/main.o(.text.iwram);
         asm/iwram.o(.text);
     } > IWRAM AT> ROM = 0xFF
 

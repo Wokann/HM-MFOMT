@@ -1,14 +1,38 @@
     .text
     .thumb
-    .global AgbMain
-    .thumb_func
-AgbMain:
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x18C, 0x368 - 0x18C
-    .word gSramImageSignature
-    .incbin "baserom_jp.gba", 0x36C, 0x3AC - 0x36C
-    .word gSramImageSignature
-    .incbin "baserom_jp.gba", 0x3B0, 0xCC8 - 0x3B0
+    .global InitializeInterrupts
+    .thumb_func
+InitializeInterrupts:
+    .incbin "baserom_jp.gba", 0x4D8, 0x520 - 0x4D8
+    .global AcknowledgeAndEnableInterrupts
+    .thumb_func
+AcknowledgeAndEnableInterrupts:
+    .incbin "baserom_jp.gba", 0x520, 0x53C - 0x520
+    .global DisableInterrupts
+    .thumb_func
+DisableInterrupts:
+    .incbin "baserom_jp.gba", 0x53C, 0x5E8 - 0x53C
+    .global __builtin_new
+    .thumb_func
+__builtin_new:
+    .incbin "baserom_jp.gba", 0x5E8, 0x654 - 0x5E8
+    .global __10SramAccess
+    .thumb_func
+__10SramAccess:
+    .incbin "baserom_jp.gba", 0x654, 0x6B8 - 0x654
+    .global Write__10SramAccessUiPCvUi
+    .thumb_func
+Write__10SramAccessUiPCvUi:
+    .incbin "baserom_jp.gba", 0x6B8, 0x6F8 - 0x6B8
+    .global Read__10SramAccessPvUiUi
+    .thumb_func
+Read__10SramAccessPvUiUi:
+    .incbin "baserom_jp.gba", 0x6F8, 0x840 - 0x6F8
+    .global SceneMain
+    .thumb_func
+SceneMain:
+    .incbin "baserom_jp.gba", 0x840, 0xCC8 - 0x840
     .word gIntroSceneIndexedArchiveCompressed
     .incbin "baserom_jp.gba", 0xCCC, 0xCD4 - 0xCCC
     .word gIntroSceneSmallIndexedArchive
@@ -23,7 +47,11 @@ AgbMain:
     .word gIntroSceneStartupPaletteBanks
     .incbin "baserom_jp.gba", 0x1DE0, 0x1E30 - 0x1DE0
     .word gIntroSceneStartupBgTilemaps
-    .incbin "baserom_jp.gba", 0x1E34, 0x3B50 - 0x1E34
+    .incbin "baserom_jp.gba", 0x1E34, 0x372C - 0x1E34
+    .global __14GameIntroScene
+    .thumb_func
+__14GameIntroScene:
+    .incbin "baserom_jp.gba", 0x372C, 0x3B50 - 0x372C
     .word gText_NewGameStatus_YearSuffix
     .word gText_NewGameStatus_SeasonSeparator
     .word gText_NewGameStatus_DaySuffix
@@ -111,7 +139,19 @@ AgbMain:
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_jp.gba", 0x7050, 0x8B6C - 0x7050
+    .incbin "baserom_jp.gba", 0x7050, 0x899C - 0x7050
+    .global __20HardwareManagerOwner
+    .thumb_func
+__20HardwareManagerOwner:
+    .incbin "baserom_jp.gba", 0x899C, 0x8A84 - 0x899C
+    .global _._20HardwareManagerOwner
+    .thumb_func
+_._20HardwareManagerOwner:
+    .incbin "baserom_jp.gba", 0x8A84, 0x8B18 - 0x8A84
+    .global InitializeHardwareSound
+    .thumb_func
+InitializeHardwareSound:
+    .incbin "baserom_jp.gba", 0x8B18, 0x8B6C - 0x8B18
     .word gMusicPlayerTable
     .incbin "baserom_jp.gba", 0x8B70, 0x8BA0 - 0x8B70
     .word gSongTable
@@ -4122,7 +4162,11 @@ InitializeGameHeap:
     .word gFontDoubleWidthGlyphData
     .incbin "baserom_jp.gba", 0xD85C0, 0xD85D8 - 0xD85C0
     .word gFontSingleWidthGlyphData
-    .incbin "baserom_jp.gba", 0xD85DC, 0xD9108 - 0xD85DC
+    .incbin "baserom_jp.gba", 0xD85DC, 0xD8748 - 0xD85DC
+    .global ExchangeInterruptHandler
+    .thumb_func
+ExchangeInterruptHandler:
+    .incbin "baserom_jp.gba", 0xD8748, 0xD9108 - 0xD8748
     .global RealClear64byte
     .thumb_func
 RealClear64byte:
@@ -4349,7 +4393,19 @@ ply_xleng:
     .global ply_xswee
     .thumb_func
 ply_xswee:
-    .incbin "baserom_jp.gba", 0xDAE6C, 0xE0DC4 - 0xDAE6C
+    .incbin "baserom_jp.gba", 0xDAE6C, 0xDAE98 - 0xDAE6C
+    .global SoftReset
+    .thumb_func
+SoftReset:
+    .incbin "baserom_jp.gba", 0xDAE98, 0xDB050 - 0xDAE98
+    .global _call_via_r2
+    .thumb_func
+_call_via_r2:
+    .incbin "baserom_jp.gba", 0xDB050, 0xDB084 - 0xDB050
+    .global memcmp
+    .thumb_func
+memcmp:
+    .incbin "baserom_jp.gba", 0xDB084, 0xE0DC4 - 0xDB084
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -4487,11 +4543,38 @@ ply_xswee:
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .incbin "baserom_us.gba", 0x18C, 0x368 - 0x18C
-    .word gSramImageSignature
-    .incbin "baserom_us.gba", 0x36C, 0x3AC - 0x36C
-    .word gSramImageSignature
-    .incbin "baserom_us.gba", 0x3B0, 0xCC8 - 0x3B0
+    .global InitializeInterrupts
+    .thumb_func
+InitializeInterrupts:
+    .incbin "baserom_us.gba", 0x4D8, 0x520 - 0x4D8
+    .global AcknowledgeAndEnableInterrupts
+    .thumb_func
+AcknowledgeAndEnableInterrupts:
+    .incbin "baserom_us.gba", 0x520, 0x53C - 0x520
+    .global DisableInterrupts
+    .thumb_func
+DisableInterrupts:
+    .incbin "baserom_us.gba", 0x53C, 0x5E8 - 0x53C
+    .global __builtin_new
+    .thumb_func
+__builtin_new:
+    .incbin "baserom_us.gba", 0x5E8, 0x654 - 0x5E8
+    .global __10SramAccess
+    .thumb_func
+__10SramAccess:
+    .incbin "baserom_us.gba", 0x654, 0x6B8 - 0x654
+    .global Write__10SramAccessUiPCvUi
+    .thumb_func
+Write__10SramAccessUiPCvUi:
+    .incbin "baserom_us.gba", 0x6B8, 0x6F8 - 0x6B8
+    .global Read__10SramAccessPvUiUi
+    .thumb_func
+Read__10SramAccessPvUiUi:
+    .incbin "baserom_us.gba", 0x6F8, 0x840 - 0x6F8
+    .global SceneMain
+    .thumb_func
+SceneMain:
+    .incbin "baserom_us.gba", 0x840, 0xCC8 - 0x840
     .word gIntroSceneIndexedArchiveCompressed
     .incbin "baserom_us.gba", 0xCCC, 0xCD4 - 0xCCC
     .word gIntroSceneSmallIndexedArchive
@@ -4506,7 +4589,11 @@ ply_xswee:
     .word gIntroSceneStartupPaletteBanks
     .incbin "baserom_us.gba", 0x1DE0, 0x1E30 - 0x1DE0
     .word gIntroSceneStartupBgTilemaps
-    .incbin "baserom_us.gba", 0x1E34, 0x3B38 - 0x1E34
+    .incbin "baserom_us.gba", 0x1E34, 0x370C - 0x1E34
+    .global __14GameIntroScene
+    .thumb_func
+__14GameIntroScene:
+    .incbin "baserom_us.gba", 0x370C, 0x3B38 - 0x370C
     .word gText_NewGameStatus_YearSuffix
     .word gText_NewGameStatus_SeasonSeparator
     .word gText_NewGameStatus_DaySuffix
@@ -4593,7 +4680,19 @@ ply_xswee:
     .word gText_NewGameNameEntry_Confirm
     .word gText_NewGameNameEntry_Yes
     .word gText_NewGameNameEntry_No
-    .incbin "baserom_us.gba", 0x709C, 0x8BB8 - 0x709C
+    .incbin "baserom_us.gba", 0x709C, 0x89E8 - 0x709C
+    .global __20HardwareManagerOwner
+    .thumb_func
+__20HardwareManagerOwner:
+    .incbin "baserom_us.gba", 0x89E8, 0x8AD0 - 0x89E8
+    .global _._20HardwareManagerOwner
+    .thumb_func
+_._20HardwareManagerOwner:
+    .incbin "baserom_us.gba", 0x8AD0, 0x8B64 - 0x8AD0
+    .global InitializeHardwareSound
+    .thumb_func
+InitializeHardwareSound:
+    .incbin "baserom_us.gba", 0x8B64, 0x8BB8 - 0x8B64
     .word gMusicPlayerTable
     .incbin "baserom_us.gba", 0x8BBC, 0x8BEC - 0x8BBC
     .word gSongTable
@@ -8607,7 +8706,11 @@ InitializeGameHeap:
     .word gFontDoubleWidthGlyphData
     .incbin "baserom_us.gba", 0xD8AAC, 0xD8AC4 - 0xD8AAC
     .word gFontSingleWidthGlyphData
-    .incbin "baserom_us.gba", 0xD8AC8, 0xD95F4 - 0xD8AC8
+    .incbin "baserom_us.gba", 0xD8AC8, 0xD8C34 - 0xD8AC8
+    .global ExchangeInterruptHandler
+    .thumb_func
+ExchangeInterruptHandler:
+    .incbin "baserom_us.gba", 0xD8C34, 0xD95F4 - 0xD8C34
     .global RealClear64byte
     .thumb_func
 RealClear64byte:
@@ -8834,7 +8937,19 @@ ply_xleng:
     .global ply_xswee
     .thumb_func
 ply_xswee:
-    .incbin "baserom_us.gba", 0xDB358, 0xE12B4 - 0xDB358
+    .incbin "baserom_us.gba", 0xDB358, 0xDB384 - 0xDB358
+    .global SoftReset
+    .thumb_func
+SoftReset:
+    .incbin "baserom_us.gba", 0xDB384, 0xDB53C - 0xDB384
+    .global _call_via_r2
+    .thumb_func
+_call_via_r2:
+    .incbin "baserom_us.gba", 0xDB53C, 0xDB570 - 0xDB53C
+    .global memcmp
+    .thumb_func
+memcmp:
+    .incbin "baserom_us.gba", 0xDB570, 0xE12B4 - 0xDB570
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips

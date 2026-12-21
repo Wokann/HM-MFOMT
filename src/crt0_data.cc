@@ -11,5 +11,3 @@ u32 const init_array[] = {
 
 
 EXTERN_C_END
-
-extern char const gMainBadAlloc[] = "bad_alloc";

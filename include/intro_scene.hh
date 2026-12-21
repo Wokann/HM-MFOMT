@@ -3,6 +3,18 @@
 
 #include "prelude.h"
 
+#include "scene.hh"
+
+struct IntroSceneCore;
+
+struct GameIntroScene : AScene
+{
+    IntroSceneCore * core;
+    GameIntroScene();
+    virtual ~GameIntroScene();
+    virtual SceneTransitionOwner Run();
+};
+
 EXTERN_C
 
 extern u8 const gIntroSceneStartupBg0Tilemap[];

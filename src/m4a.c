@@ -45,6 +45,8 @@ extern void ply_xiecl(struct MusicPlayer *, struct MusicPlayerTrack *);
 extern void ply_xleng(struct MusicPlayer *, struct MusicPlayerTrack *);
 extern void ply_xswee(struct MusicPlayer *, struct MusicPlayerTrack *);
 
+SECTION(".bss") ALIGN(4) u8 SoundMainRam[0x400] = { 0 };
+
 EWRAM_DATA struct SoundInfo gSoundInfo = { 0 };
 EWRAM_DATA MPlayFunc gMPlayJumpTable[36] = { 0 };
 EWRAM_DATA struct CgbChannel gCgbChans[4] = { 0 };
