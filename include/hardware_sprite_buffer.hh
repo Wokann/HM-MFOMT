@@ -1,7 +1,8 @@
 #ifndef HARDWARE_SPRITE_BUFFER_HH
 #define HARDWARE_SPRITE_BUFFER_HH
 
-#include "types.h"
+#include "prelude.h"
+#include <string.h>
 
 // OAM field values, using the hardware names shared with pokeemerald.
 #define ST_OAM_OBJ_NORMAL 0
@@ -37,4 +38,91 @@ struct HardwareSpriteOamRecord {
     u16 affine_coefficient;
 };
 
+struct HardwareSpriteOamWords {
+    u32 position_and_mode;
+    u16 tile_palette;
+    u16 affine_coefficient;
+};
+
+// The UI emitter updates attr1 as a halfword, not as the complete attr0/1
+// word. Bits 9..13 select an affine matrix; their upper two bits are the
+// non-affine horizontal/vertical flip flags. This view preserves both forms.
+struct HardwareSpriteHorizontalAttribute {
+    i16 x : 9;
+    u16 affine_index : 5;
+    u16 size : 2;
+} __attribute__((packed, aligned(2)));
+
+struct HardwareSpriteOamAttributes {
+    u16 vertical;
+    struct HardwareSpriteHorizontalAttribute horizontal;
+    u16 tile_palette;
+    u16 affine_coefficient;
+};
+
+// Buffered hardware slots can also be written a word or halfword at a time.
+union HardwareSpriteOamSlot {
+    struct HardwareSpriteOamRecord bits;
+    struct HardwareSpriteOamWords words;
+    struct HardwareSpriteOamAttributes halfwords;
+};
+
+
+struct HardwareSpriteBufferState {
+    u8 sprite_count;
+    u8 reset_sprite_count;
+    u8 matrix_count;
+    u8 reset_matrix_count;
+    union HardwareSpriteOamSlot sprites[128];
+#ifdef __cplusplus
+    HardwareSpriteBufferState(u8 byte1, u8 byte3);
+
+    template<class Sprite>
+    void AppendSprite(Sprite const & sprite)
+    {
+        u32 index = sprite_count;
+        if (index < ARRAY_COUNT(sprites)) {
+            // Copy attributes 0-2 without overwriting the shared affine matrix.
+            HardwareSpriteOamSlot & slot = sprites[index];
+            memcpy(&slot, &sprite, offsetof(Sprite, affine_coefficient));
+            sprite_count = index + 1;
+        }
+    }
 #endif
+};
+
+
+struct HardwareSpriteBufferParameters {
+    u8 byte1;
+    u8 byte3;
+#ifdef __cplusplus
+    HardwareSpriteBufferParameters(u8 a_byte1, u8 a_byte3)
+        : byte1(a_byte1), byte3(a_byte3) {}
+#endif
+};
+// The IWRAM renderer loads each width/height pair as one little-endian
+// halfword. Keep the real two-byte layout in both C and old agbcp.
+struct HardwareSpriteDimensions {
+    u8 width;
+    u8 height;
+} PACKED ALIGN(2);
+
+
+EXTERN_C
+
+// Shape rows: square, horizontal, vertical. Columns are OAM size 0..3.
+extern struct HardwareSpriteDimensions const gHardwareSpriteDimensions[3][4];
+
+void ResetHardwareSpriteBuffer(struct HardwareSpriteBufferState * object);
+void WriteAndResetHardwareSpriteBuffer(struct HardwareSpriteBufferState * object);
+void WriteAndResetHardwareSpriteBufferWithBios(struct HardwareSpriteBufferState * object);
+void WriteAndResetPrioritizedHardwareSpriteBuffer(struct HardwareSpriteBufferState * object);
+
+
+void WriteHardwareSpriteBuffer(struct HardwareSpriteBufferState * buffer);
+void WriteHardwareSpriteBufferWithBios(struct HardwareSpriteBufferState * buffer);
+void WritePrioritizedHardwareSpriteBuffer(struct HardwareSpriteBufferState * buffer);
+
+EXTERN_C_END
+
+#endif // HARDWARE_SPRITE_BUFFER_HH

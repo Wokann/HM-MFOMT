@@ -35,12 +35,16 @@ SECTIONS
         src/pure_virtual.o(.text);
         src/sram_access.o(.text);
         src/scene.o(.text);
+        src/intro_scene.o(.text);
         asm/rom1.o(.text);
+        src/intro_scene_lifetimes.o(.text);
+        asm/rom1_end.o(.text);
     } > ROM
 
     .rodata :
     {
         src/scene.o(.rodata);
+        src/intro_scene_lifetimes.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);

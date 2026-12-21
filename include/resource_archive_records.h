@@ -28,5 +28,9 @@ struct IndexedResourceEntry
     u16 metric;
 };
 
+EXTERN_C
+extern struct ActorsArchive const gActorIndexedResourceArchive;
+extern struct IntroSpritesArchive const gIntroSceneSmallIndexedArchive;
+EXTERN_C_END
 
-#endif
+#endif // RESOURCE_ARCHIVE_RECORDS_H

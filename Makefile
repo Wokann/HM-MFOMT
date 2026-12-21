@@ -115,7 +115,7 @@ $(BUILD)/src/staff_credits.o: FOMT_TEXT_SOURCE_ARGS := $(STAFF_CREDITS_SOURCE)
 $(BUILD)/src/staff_credits.o: $(STAFF_CREDITS_SOURCE)
 
 # These translation units own their class tables and out-of-line definitions.
-$(BUILD)/src/scene.o: CXXFLAGS += -fno-weak
+$(addprefix $(BUILD)/src/, scene.o intro_scene_lifetimes.o): CXXFLAGS += -fno-weak
 
 $(BUILD)/src/%.o: src/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
 	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
