@@ -36,11 +36,12 @@ OBJCOPY := arm-none-eabi-objcopy
 ASFLAGS := -mcpu=arm7tdmi --defsym REGION_$(LANGUAGE)=1
 
 include make_tools.mk
+include graphics_file_rules.mk
 
 .PHONY: all $(REGIONS) compare clean tools
 all: $(ROM).gba
 
-$(REGIONS): | $(FOMTSCRIPT) $(TEXT_TOOLS)
+$(REGIONS): | $(FONT_COMMON) $(FOMTSCRIPT) $(TEXT_TOOLS)
 	@$(MAKE) REGION=$@ all
 
 compare: all
@@ -52,7 +53,9 @@ clean:
 
 SCRIPT_DIR := $(BUILD)/data/scripts
 SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
-OBJECTS := $(patsubst %.s,%.o,$(wildcard asm/*.s)) data/scripts/script_table.o data/scripts/scripts.o
+ASM_SOURCES := $(filter-out $(addprefix %.,$(addsuffix .s,$(REGIONS))),$(wildcard asm/*.s))
+ASM_SOURCES += $(wildcard asm/*.$(REGION).s)
+OBJECTS := $(ASM_SOURCES:.s=.o) data/scripts/script_table.o data/scripts/scripts.o
 
 SHOP_TEXT_FRAGMENTS := scene_beach_cafe_shop_1.cc scene_blacksmith_shop_1.cc scene_blacksmith_upgrade.cc \
     scene_carpenter_shop_1.cc scene_gamecube_link.cc scene_gift_wrapping.cc \
@@ -63,18 +66,24 @@ TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(SHOP_TEXT_FRAGMENTS))
     text/$(REGION)/item_%.cc text/$(REGION)/scene_%_minigame_2.cc,$(TEXT_SOURCES))
 TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
 SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
-OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS)
+GRAPHICS_OBJECTS := $(patsubst %.c,%.o,$(wildcard graphics/*/*/*.c))
+OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(GRAPHICS_OBJECTS)
+-include $(addprefix $(BUILD)/,$(GRAPHICS_OBJECTS:.o=.d))
 -include $(addprefix $(BUILD)/,$(SOURCE_OBJECTS:.o=.d))
 -include $(addprefix $(BUILD)/,$(TEXT_OBJECTS:.o=.d))
 
 define COMPILE_SOURCE
 	@mkdir -p $(@D)
 	$(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.o=.d) -MT $@ $< -o $(@:.o=.i)
+	$(if $(filter graphics/%,$<),$(TEXT_PREPROC) incbin $(@:.o=.i))
 	$(TEXT_TOOL) source charmap.txt $(LANGUAGE) $(@:.o=.i) $(@:.o=.text.i)
 	$(1) $(2) -o $(@:.o=.s) $(@:.o=.text.i)
 	$(TEXT_PREPROC) asm $(@:.o=.text.i) $(@:.o=.s)
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 endef
+
+$(BUILD)/graphics/%.o: graphics/%.c $(GRAPHICS_RULES) charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
+	$(call COMPILE_SOURCE,$(CC1),$(CFLAGS))
 
 $(BUILD)/text/%.o: text/$(REGION)/%.c charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
 	$(call COMPILE_SOURCE,$(CC1),$(CFLAGS))
@@ -102,8 +111,8 @@ $(BUILD)/asm/%.o: asm/%.s $(BASE) Makefile
 	@mkdir -p $(@D)
 	$(AS) $(ASFLAGS) $< -o $@
 
-$(ROM).elf: mfomt.lds $(addprefix $(BUILD)/,$(OBJECTS))
+$(ROM).elf: $(ROM).lds $(addprefix $(BUILD)/,$(OBJECTS))
 	cd $(BUILD) && $(LD) -T ../../$< -Map ../../$(ROM).map -o ../../$@ $(OBJECTS)
 
 $(ROM).gba: $(ROM).elf
-	$(OBJCOPY) -O binary $< $@
+	$(OBJCOPY) -O binary --gap-fill 0xff --pad-to 0x09000000 $< $@

@@ -132,7 +132,64 @@ SECTIONS
         asm/after_shop_common.o(.rodata);
         text/game_menu.o(.rodata);
         asm/after_game_menu.o(.rodata);
+    } > ROM = 0x00
+
+    font_data_extend :
+    ALIGN(4)
+    {
+        graphics/others/font/special_glyphs.o(.rodata);
+    } > ROM = 0x00
+
+    map_data :
+    ALIGN(4)
+    {
+        asm/map_terrain.o(.rodata);
+    } > ROM = 0x00
+
+    sound_data :
+    ALIGN(4)
+    {
+        asm/m4a.o(.rodata);
+        asm/sound_data.o(.rodata);
+        asm/song_data.o(.rodata);
+    } > ROM = 0x00
+
+    gfx_data :
+    ALIGN(4)
+    {
+        asm/gfx_data.o(.rodata);
+    } > ROM = 0x00
+
+    script_data :
+    ALIGN(4)
+    {
         data/scripts/scripts.o(.rodata);
-        asm/rom4.o(.rodata);
-    } > ROM
+    } > ROM = 0x00
+
+    font_data :
+    ALIGN(4)
+    {
+        graphics/others/font/font_data.o(.rodata);
+    } > ROM = 0x00
+
+    lib_rodata :
+    ALIGN(4)
+    {
+        asm/lib_rodata.o(.rodata);
+    } > ROM = 0x00
+
+    .iwram 0x03000490 :
+    {
+        asm/iwram.o(.text);
+    } > IWRAM AT> ROM = 0xFF
+
+    __iwram_vma     = ADDR(.iwram);
+    __iwram_vma_end = ADDR(.iwram) + SIZEOF(.iwram);
+    __iwram_lma     = LOADADDR(.iwram);
+
+    .pad :
+    ALIGN(4)
+    {
+        LONG(0);
+    } > ROM = 0xFF
 }

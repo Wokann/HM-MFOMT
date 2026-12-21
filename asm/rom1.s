@@ -2,7 +2,11 @@
     .global _start
 _start:
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x0, 0x3B50 - 0x0
+    .incbin "baserom_jp.gba", 0x0, 0x15C
+    .word __iwram_vma
+    .word __iwram_vma_end
+    .word __iwram_lma
+    .incbin "baserom_jp.gba", 0x168, 0x3B50 - 0x168
     .word gText_NewGameStatus_YearSuffix
     .word gText_NewGameStatus_SeasonSeparator
     .word gText_NewGameStatus_DaySuffix
@@ -1570,7 +1574,16 @@ _start:
     .word gText_ItemStatus_BasketHoldingSingularSuffix
     .incbin "baserom_jp.gba", 0xD7224, 0xD72EC - 0xD7224
     .word gText_ItemStatus_WrappedAsPresentPtr
-    .incbin "baserom_jp.gba", 0xD72F0, 0xE0DC4 - 0xD72F0
+    .incbin "baserom_jp.gba", 0xD72F0, 0xD8554 - 0xD72F0
+    .word gFontSpecialGlyph81CD
+    .incbin "baserom_jp.gba", 0xD8558, 0xD8574 - 0xD8558
+    .word gFontSingleByteGlyphIndices
+    .incbin "baserom_jp.gba", 0xD8578, 0xD85B8 - 0xD8578
+    .word gFontShiftJisGlyphIndices
+    .word gFontDoubleWidthGlyphData
+    .incbin "baserom_jp.gba", 0xD85C0, 0xD85D8 - 0xD85C0
+    .word gFontSingleWidthGlyphData
+    .incbin "baserom_jp.gba", 0xD85DC, 0xE0DC4 - 0xD85DC
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -1617,7 +1630,11 @@ _start:
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .incbin "baserom_us.gba", 0x0, 0x3B38 - 0x0
+    .incbin "baserom_us.gba", 0x0, 0x15C
+    .word __iwram_vma
+    .word __iwram_vma_end
+    .word __iwram_lma
+    .incbin "baserom_us.gba", 0x168, 0x3B38 - 0x168
     .word gText_NewGameMenu2_Year
     .word gText_NewGameStatus_SeasonSeparator
     .word gText_NewGameStatus_DaySuffix
@@ -3181,7 +3198,18 @@ _start:
     .word gText_ItemStatus_BasketHoldingSuffix
     .incbin "baserom_us.gba", 0xD7644, 0xD770C - 0xD7644
     .word gText_ItemStatus_WrappedAsPresentPtr
-    .incbin "baserom_us.gba", 0xD7710, 0xE12B4 - 0xD7710
+    .incbin "baserom_us.gba", 0xD7710, 0xD89C4 - 0xD7710
+    .word gFontSpecialGlyphBlocks
+    .incbin "baserom_us.gba", 0xD89C8, 0xD8A40 - 0xD89C8
+    .word gFontSpecialGlyphC3
+    .incbin "baserom_us.gba", 0xD8A44, 0xD8A60 - 0xD8A44
+    .word gFontSingleByteGlyphIndices
+    .incbin "baserom_us.gba", 0xD8A64, 0xD8AA4 - 0xD8A64
+    .word gFontShiftJisGlyphIndices
+    .word gFontDoubleWidthGlyphData
+    .incbin "baserom_us.gba", 0xD8AAC, 0xD8AC4 - 0xD8AAC
+    .word gFontSingleWidthGlyphData
+    .incbin "baserom_us.gba", 0xD8AC8, 0xE12B4 - 0xD8AC8
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
