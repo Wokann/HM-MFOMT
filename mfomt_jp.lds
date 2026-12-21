@@ -25,6 +25,8 @@ SECTIONS
         src/sram_access.o(.bss);
         src/obj_palette_pool.o(.bss COMMON);
         src/obj_tile_pool.o(.bss COMMON);
+        src/game_scene_controller.o(.bss COMMON);
+        src/hardware_vblank_binding.o(.bss COMMON);
     } > IWRAM
 
     .text :
@@ -47,6 +49,17 @@ SECTIONS
         src/obj_tile_bitmap.o(.text);
         src/obj_tile_pool.o(.text);
         src/obj_tile_collection.o(.text);
+        src/hardware_context.o(.text);
+        src/hardware_manager.o(.text);
+        src/hardware_sound.o(.text);
+        src/hardware_dma.o(.text);
+        src/hardware_input.o(.text);
+        src/hardware_blend.o(.text);
+        src/hardware_blend_tables.o(.text);
+        src/hardware_interrupt_guard.o(.text);
+        src/hardware_display_state.o(.text);
+        src/hardware_sprite_buffer.o(.text);
+        src/hardware_linked_list.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -59,6 +72,16 @@ SECTIONS
         src/obj_palette_collection_storage.o(.text);
         src/obj_tile_pool_storage.o(.text);
         src/obj_tile_collection_storage.o(.text);
+        src/hardware_context_commands.o(.text);
+        src/hardware_vblank_guard.o(.text);
+        src/hardware_vblank_cleanup.o(.text);
+        src/hardware_vblank_binding.o(.text);
+        src/hardware_manager_tables.o(.text);
+        src/hardware_vblank_list.o(.text);
+        src/hardware_manager_lifetimes.o(.text);
+        src/hardware_vblank_registration.o(.text);
+        src/hardware_sound_command_lifetimes.o(.text);
+        src/hardware_linked_list_lifetimes.o(.text);
         asm/rom1_end.o(.text);
     } > ROM
 
@@ -71,6 +94,13 @@ SECTIONS
         src/new_game_name_entry_lifetimes.o(.rodata);
         src/new_game_identity_lifetimes.o(.rodata);
         src/new_game_name_input_lifetimes.o(.rodata);
+        src/hardware_context_commands.o(.rodata);
+        src/hardware_context_tables.o(.rodata);
+        src/hardware_manager_tables.o(.rodata);
+        src/hardware_sound_command_lifetimes.o(.rodata);
+        src/hardware_blend_tables.o(.rodata);
+        src/hardware_interrupt_guard.o(.rodata);
+        src/hardware_linked_list_lifetimes.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);
@@ -88,6 +118,9 @@ SECTIONS
         src/obj_tile_pool.o(.rodata);
         src/obj_tile_pool_storage.o(.rodata);
         src/obj_tile_collection_storage.o(.rodata);
+        src/hardware_context.o(.rodata);
+        src/hardware_manager.o(.rodata);
+        src/hardware_blend.o(.rodata);
         asm/after_new_game_name_input.o(.rodata);
         src/field_data.o(.rodata);
         src/shipping_bin.o(.rodata);
@@ -450,6 +483,7 @@ SECTIONS
     {
         src/main.o(.text.iwram);
         src/new.o(.data.iwram);
+        src/hardware_sprite_buffer.o(.rodata.iwram);
         asm/iwram.o(.text);
     } > IWRAM AT> ROM = 0xFF
 

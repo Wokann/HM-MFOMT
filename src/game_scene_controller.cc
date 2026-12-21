@@ -1,0 +1,3 @@
+struct GameSceneScriptController;
+
+GameSceneScriptController * gCurrentGameSceneScriptController;

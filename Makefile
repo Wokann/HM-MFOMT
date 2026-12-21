@@ -121,6 +121,14 @@ $(addprefix $(BUILD)/src/, \
     new_game_menu_lifetimes.o new_game_name_entry_lifetimes.o new_game_identity.o \
     new_game_identity_lifetimes.o new_game_name_input.o new_game_name_input_lifetimes.o): CXXFLAGS += -fno-weak
 
+$(addprefix $(BUILD)/src/, \
+    hardware_linked_list.o hardware_linked_list_lifetimes.o hardware_sound_command_lifetimes.o \
+    hardware_blend.o hardware_interrupt_guard.o hardware_blend_tables.o \
+    hardware_context_commands.o): CXXFLAGS += -fno-weak
+$(addprefix $(BUILD)/src/, \
+    hardware_manager_tables.o hardware_context.o hardware_context_tables.o \
+    hardware_sound.o): CXXFLAGS += -fno-weak -fno-implement-inlines
+
 $(BUILD)/src/%.o: src/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
 	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
 

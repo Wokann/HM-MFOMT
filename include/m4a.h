@@ -378,6 +378,42 @@ struct SongEnt
 extern struct MusicPlayerEnt const gMusicPlayerTable[];
 extern struct SongEnt const gSongTable[];
 
+// Absolute linker symbol, not a byte stored at that address. This is the
+// same configured count used by the m4a engine and hardware player lookup.
+extern char _M4aNumMusicPlayers[];
+#define NUM_MUSIC_PLAYERS ((u16) _M4aNumMusicPlayers)
+
+// Absolute count derived from the linked SongEnt array, not an address to read.
+// Includes unused slots, just like the original hardware song-count query.
+extern char _M4aNumSongs[];
+
+void m4aSoundInit(void);
+void m4aSoundMode(u32 mode);
+void m4aSoundMain(void);
+void m4aSoundVSync(void);
+void m4aSoundVSyncOn(void);
+void m4aSoundVSyncOff(void);
+void m4aSongNumStart(u16 n);
+void m4aSongNumStartOrChange(u16 n);
+void m4aSongNumStartOrContinue(u16 n);
+void m4aSongNumStop(u16 n);
+void m4aSongNumContinue(u16 n);
+void m4aMPlayAllStop(void);
+void m4aMPlayAllContinue(void);
+void m4aMPlayStart(struct MusicPlayer * music_player, struct Song * song);
+void m4aMPlayStop(struct MusicPlayer * music_player);
+void m4aMPlayContinue(struct MusicPlayer * music_player);
+void m4aMPlayFadeOut(struct MusicPlayer * music_player, u16 speed);
+void m4aMPlayFadeOutTemporarily(struct MusicPlayer * music_player, u16 speed);
+void m4aMPlayFadeIn(struct MusicPlayer * music_player, u16 speed);
+void m4aMPlayImmInit(struct MusicPlayer * music_player);
+void m4aMPlayTempoControl(struct MusicPlayer * music_player, u16 tempo);
+void m4aMPlayVolumeControl(struct MusicPlayer * music_player, u16 track_bits, u16 volume);
+void m4aMPlayPitchControl(struct MusicPlayer * music_player, u16 track_bits, i16 pitch);
+void m4aMPlayPanpotControl(struct MusicPlayer * music_player, u16 track_bits, i8 pan);
+void m4aMPlayModDepthSet(struct MusicPlayer * music_player, u16 track_bits, u8 mod_depth);
+void m4aMPlayLFOSpeedSet(struct MusicPlayer * music_player, u16 track_bits, u8 lfo_speed);
+
 extern struct MusicPlayerTrack gMusicPlayerTrackA[];
 extern struct MusicPlayerTrack gMusicPlayerTrackB[];
 extern struct MusicPlayerTrack gMusicPlayerTrackC[];

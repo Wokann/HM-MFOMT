@@ -1,138 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __15HardwareContext
-    .thumb_func
-__15HardwareContext:
-    .incbin "baserom_jp.gba", 0x8460, 0x8590 - 0x8460
-    .global __15HardwareContextRC30HardwareSpriteBufferParameters
-    .thumb_func
-__15HardwareContextRC30HardwareSpriteBufferParameters:
-    .incbin "baserom_jp.gba", 0x8590, 0x86D8 - 0x8590
-    .global _._15HardwareContext
-    .thumb_func
-_._15HardwareContext:
-    .incbin "baserom_jp.gba", 0x86D8, 0x8740 - 0x86D8
-    .global EnableHardwareForcedBlank
-    .thumb_func
-EnableHardwareForcedBlank:
-    .incbin "baserom_jp.gba", 0x8740, 0x87E4 - 0x8740
-    .global UpdateHardwareFrame
-    .thumb_func
-UpdateHardwareFrame:
-    .incbin "baserom_jp.gba", 0x87E4, 0x88D4 - 0x87E4
-    .global UpdateHardwareInput
-    .thumb_func
-UpdateHardwareInput:
-    .incbin "baserom_jp.gba", 0x88D4, 0x88E8 - 0x88D4
-    .global GetHardwarePressedKeys
-    .thumb_func
-GetHardwarePressedKeys:
-    .incbin "baserom_jp.gba", 0x88E8, 0x88F0 - 0x88E8
-    .global GetHardwareRepeatedKeys
-    .thumb_func
-GetHardwareRepeatedKeys:
-    .incbin "baserom_jp.gba", 0x88F0, 0x88F8 - 0x88F0
-    .global GetHardwareCoreState
-    .thumb_func
-GetHardwareCoreState:
-    .incbin "baserom_jp.gba", 0x88F8, 0x892C - 0x88F8
-    .global GetHardwareDmaQueue
-    .thumb_func
-GetHardwareDmaQueue:
-    .incbin "baserom_jp.gba", 0x892C, 0x8934 - 0x892C
-    .global GetHardwareDisplayState
-    .thumb_func
-GetHardwareDisplayState:
-    .incbin "baserom_jp.gba", 0x8934, 0x893C - 0x8934
-    .global GetHardwareSpriteBuffer
-    .thumb_func
-GetHardwareSpriteBuffer:
-    .incbin "baserom_jp.gba", 0x893C, 0x895C - 0x893C
-    .global GetHardwareCommandList
-    .thumb_func
-GetHardwareCommandList:
-    .incbin "baserom_jp.gba", 0x895C, 0x8968 - 0x895C
-    .global GetHardwareInterruptList
-    .thumb_func
-GetHardwareInterruptList:
-    .incbin "baserom_jp.gba", 0x8968, 0x899C - 0x8968
-    .global __20HardwareManagerOwner
-    .thumb_func
-__20HardwareManagerOwner:
-    .incbin "baserom_jp.gba", 0x899C, 0x8A84 - 0x899C
-    .global _._20HardwareManagerOwner
-    .thumb_func
-_._20HardwareManagerOwner:
-    .incbin "baserom_jp.gba", 0x8A84, 0x8B18 - 0x8A84
-    .global InitializeHardwareSound
-    .thumb_func
-InitializeHardwareSound:
-    .incbin "baserom_jp.gba", 0x8B18, 0x8B6C - 0x8B18
-    .word gMusicPlayerTable
-    .global __23HardwareMusicPlayerSlotUc
-    .thumb_func
-__23HardwareMusicPlayerSlotUc:
-    .incbin "baserom_jp.gba", 0x8B70, 0x8B88 - 0x8B70
-    .global Start__23HardwareMusicPlayerSlotUs
-    .thumb_func
-Start__23HardwareMusicPlayerSlotUs:
-    .incbin "baserom_jp.gba", 0x8B88, 0x8BA0 - 0x8B88
-    .word gSongTable
-    .global StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs
-    .thumb_func
-StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs:
-    .incbin "baserom_jp.gba", 0x8BA4, 0x8BC8 - 0x8BA4
-    .word gSongTable
-    .incbin "baserom_jp.gba", 0x8BCC, 0x8BE8 - 0x8BCC
-    .word gSongTable
-    .incbin "baserom_jp.gba", 0x8BEC, 0x8C14 - 0x8BEC
-    .global FadeOut__23HardwareMusicPlayerSlotUs
-    .thumb_func
-FadeOut__23HardwareMusicPlayerSlotUs:
-    .incbin "baserom_jp.gba", 0x8C14, 0x8D58 - 0x8C14
-    .global GetHardwareSongPlayerSlot__FUs
-    .thumb_func
-GetHardwareSongPlayerSlot__FUs:
-    .incbin "baserom_jp.gba", 0x8D58, 0x8D74 - 0x8D58
-    .word gSongTable
-    .incbin "baserom_jp.gba", 0x8D78, 0x8D88 - 0x8D78
-    .word gSongTable
-    .incbin "baserom_jp.gba", 0x8D8C, 0x8D9C - 0x8D8C
-    .word gSongTable
-    .incbin "baserom_jp.gba", 0x8DA0, 0x8DD4 - 0x8DA0
-    .global StartOrChangeHardwareSong
-    .thumb_func
-StartOrChangeHardwareSong:
-    .incbin "baserom_jp.gba", 0x8DD4, 0x8E80 - 0x8DD4
-    .global CopyHardwareDma3
-    .thumb_func
-CopyHardwareDma3:
-    .incbin "baserom_jp.gba", 0x8E80, 0x8ED4 - 0x8E80
-    .global FillHardwareDma3
-    .thumb_func
-FillHardwareDma3:
-    .incbin "baserom_jp.gba", 0x8ED4, 0x8F28 - 0x8ED4
-    .global SetCopy__21DmaTransferDescriptorPCvPvUi
-    .thumb_func
-SetCopy__21DmaTransferDescriptorPCvPvUi:
-    .incbin "baserom_jp.gba", 0x8F28, 0x931C - 0x8F28
-    .global __23HardwareBlendControllerP20HardwareDisplayState
-    .thumb_func
-__23HardwareBlendControllerP20HardwareDisplayState:
-    .incbin "baserom_jp.gba", 0x931C, 0x9368 - 0x931C
-    .global BeginHardwareBlend
-    .thumb_func
-BeginHardwareBlend:
-    .incbin "baserom_jp.gba", 0x9368, 0x9394 - 0x9368
-    .global EndHardwareBlend
-    .thumb_func
-EndHardwareBlend:
-    .incbin "baserom_jp.gba", 0x9394, 0x94D4 - 0x9394
-    .global _._19HardwareBlendObject
-    .thumb_func
-_._19HardwareBlendObject:
-    .incbin "baserom_jp.gba", 0x94D4, 0x9B14 - 0x94D4
+    .incbin "baserom_jp.gba", 0x9A64, 0x9B14 - 0x9A64
     .global GetName__C4Farm
     .thumb_func
 GetName__C4Farm:
@@ -4270,7 +4139,11 @@ free:
     .word gFontDoubleWidthGlyphData
     .incbin "baserom_jp.gba", 0xD85C0, 0xD85D8 - 0xD85C0
     .word gFontSingleWidthGlyphData
-    .incbin "baserom_jp.gba", 0xD85DC, 0xD868A - 0xD85DC
+    .incbin "baserom_jp.gba", 0xD85DC, 0xD85F8 - 0xD85DC
+    .global WriteHardwareDmaRegisters
+    .thumb_func
+WriteHardwareDmaRegisters:
+    .incbin "baserom_jp.gba", 0xD85F8, 0xD868A - 0xD85F8
     .global __umodsi3
     .thumb_func
 __umodsi3:
@@ -4368,7 +4241,11 @@ ply_tune:
     .global ply_port
     .thumb_func
 ply_port:
-    .incbin "baserom_jp.gba", 0xD931C, 0xD95DC - 0xD931C
+    .incbin "baserom_jp.gba", 0xD931C, 0xD9334 - 0xD931C
+    .global m4aSoundVSync
+    .thumb_func
+m4aSoundVSync:
+    .incbin "baserom_jp.gba", 0xD9334, 0xD95DC - 0xD9334
     .word gClockTable
     .incbin "baserom_jp.gba", 0xD95E0, 0xD95E8 - 0xD95E0
     .global TrackStop
@@ -4390,32 +4267,82 @@ ply_mod:
     .incbin "baserom_jp.gba", 0xD98D8, 0xD9948 - 0xD98D8
     .word gScaleTable
     .word gFreqTable
-    .incbin "baserom_jp.gba", 0xD9950, 0xD99F0 - 0xD9950
+    .incbin "baserom_jp.gba", 0xD9950, 0xD9990 - 0xD9950
+    .global m4aSoundInit
+    .thumb_func
+m4aSoundInit:
+    .incbin "baserom_jp.gba", 0xD9990, 0xD99F0 - 0xD9990
     .word gSoundInfo
     .word gCgbChans
     .incbin "baserom_jp.gba", 0xD99F8, 0xD9A00 - 0xD99F8
     .word gMusicPlayerTable
     .word gMPlayMemAccArea
-    .incbin "baserom_jp.gba", 0xD9A08, 0xD9A38 - 0xD9A08
+    .global m4aSoundMain
+    .thumb_func
+m4aSoundMain:
+    .incbin "baserom_jp.gba", 0xD9A08, 0xD9A14 - 0xD9A08
+    .global m4aSongNumStart
+    .thumb_func
+m4aSongNumStart:
+    .incbin "baserom_jp.gba", 0xD9A14, 0xD9A38 - 0xD9A14
     .word gMusicPlayerTable
     .word gSongTable
+    .global m4aSongNumStartOrChange
+    .thumb_func
+m4aSongNumStartOrChange:
     .incbin "baserom_jp.gba", 0xD9A40, 0xD9A6C - 0xD9A40
     .word gMusicPlayerTable
     .word gSongTable
-    .incbin "baserom_jp.gba", 0xD9A74, 0xD9AB8 - 0xD9A74
+    .incbin "baserom_jp.gba", 0xD9A74, 0xD9A8C - 0xD9A74
+    .global m4aSongNumStartOrContinue
+    .thumb_func
+m4aSongNumStartOrContinue:
+    .incbin "baserom_jp.gba", 0xD9A8C, 0xD9AB8 - 0xD9A8C
     .word gMusicPlayerTable
     .word gSongTable
-    .incbin "baserom_jp.gba", 0xD9AC0, 0xD9B0C - 0xD9AC0
+    .incbin "baserom_jp.gba", 0xD9AC0, 0xD9AE0 - 0xD9AC0
+    .global m4aSongNumStop
+    .thumb_func
+m4aSongNumStop:
+    .incbin "baserom_jp.gba", 0xD9AE0, 0xD9B0C - 0xD9AE0
     .word gMusicPlayerTable
     .word gSongTable
+    .global m4aSongNumContinue
+    .thumb_func
+m4aSongNumContinue:
     .incbin "baserom_jp.gba", 0xD9B14, 0xD9B40 - 0xD9B14
     .word gMusicPlayerTable
     .word gSongTable
+    .global m4aMPlayAllStop
+    .thumb_func
+m4aMPlayAllStop:
     .incbin "baserom_jp.gba", 0xD9B48, 0xD9B70 - 0xD9B48
     .word gMusicPlayerTable
-    .incbin "baserom_jp.gba", 0xD9B74, 0xD9BA8 - 0xD9B74
+    .global m4aMPlayContinue
+    .thumb_func
+m4aMPlayContinue:
+    .incbin "baserom_jp.gba", 0xD9B74, 0xD9B80 - 0xD9B74
+    .global m4aMPlayAllContinue
+    .thumb_func
+m4aMPlayAllContinue:
+    .incbin "baserom_jp.gba", 0xD9B80, 0xD9BA8 - 0xD9B80
     .word gMusicPlayerTable
-    .incbin "baserom_jp.gba", 0xD9BAC, 0xD9D28 - 0xD9BAC
+    .global m4aMPlayFadeOut
+    .thumb_func
+m4aMPlayFadeOut:
+    .incbin "baserom_jp.gba", 0xD9BAC, 0xD9BBC - 0xD9BAC
+    .global m4aMPlayFadeOutTemporarily
+    .thumb_func
+m4aMPlayFadeOutTemporarily:
+    .incbin "baserom_jp.gba", 0xD9BBC, 0xD9BDC - 0xD9BBC
+    .global m4aMPlayFadeIn
+    .thumb_func
+m4aMPlayFadeIn:
+    .incbin "baserom_jp.gba", 0xD9BDC, 0xD9C04 - 0xD9BDC
+    .global m4aMPlayImmInit
+    .thumb_func
+m4aMPlayImmInit:
+    .incbin "baserom_jp.gba", 0xD9C04, 0xD9D28 - 0xD9C04
     .word gMPlayJumpTable
     .word ply_memacc
     .word ply_lfos
@@ -4437,7 +4364,23 @@ ply_mod:
 SampleFreqSet:
     .incbin "baserom_jp.gba", 0xD9E88, 0xD9F0C - 0xD9E88
     .word gPcmSamplesPerVBlankTable
-    .incbin "baserom_jp.gba", 0xD9F10, 0xDA26C - 0xD9F10
+    .incbin "baserom_jp.gba", 0xD9F10, 0xDA018 - 0xD9F10
+    .global m4aSoundVSyncOff
+    .thumb_func
+m4aSoundVSyncOff:
+    .incbin "baserom_jp.gba", 0xDA018, 0xDA094 - 0xDA018
+    .global m4aSoundVSyncOn
+    .thumb_func
+m4aSoundVSyncOn:
+    .incbin "baserom_jp.gba", 0xDA094, 0xDA148 - 0xDA094
+    .global m4aMPlayStart
+    .thumb_func
+m4aMPlayStart:
+    .incbin "baserom_jp.gba", 0xDA148, 0xDA22C - 0xDA148
+    .global m4aMPlayStop
+    .thumb_func
+m4aMPlayStop:
+    .incbin "baserom_jp.gba", 0xDA22C, 0xDA26C - 0xDA22C
     .global FadeOutBody
     .thumb_func
 FadeOutBody:
@@ -4463,7 +4406,31 @@ CgbOscOff:
 CgbSound:
     .incbin "baserom_jp.gba", 0xDA548, 0xDA93C - 0xDA548
     .word gCgb3Vol
-    .incbin "baserom_jp.gba", 0xDA940, 0xDAC08 - 0xDA940
+    .incbin "baserom_jp.gba", 0xDA940, 0xDA994 - 0xDA940
+    .global m4aMPlayTempoControl
+    .thumb_func
+m4aMPlayTempoControl:
+    .incbin "baserom_jp.gba", 0xDA994, 0xDA9BC - 0xDA994
+    .global m4aMPlayVolumeControl
+    .thumb_func
+m4aMPlayVolumeControl:
+    .incbin "baserom_jp.gba", 0xDA9BC, 0xDAA24 - 0xDA9BC
+    .global m4aMPlayPitchControl
+    .thumb_func
+m4aMPlayPitchControl:
+    .incbin "baserom_jp.gba", 0xDAA24, 0xDAA98 - 0xDAA24
+    .global m4aMPlayPanpotControl
+    .thumb_func
+m4aMPlayPanpotControl:
+    .incbin "baserom_jp.gba", 0xDAA98, 0xDAB20 - 0xDAA98
+    .global m4aMPlayModDepthSet
+    .thumb_func
+m4aMPlayModDepthSet:
+    .incbin "baserom_jp.gba", 0xDAB20, 0xDAB94 - 0xDAB20
+    .global m4aMPlayLFOSpeedSet
+    .thumb_func
+m4aMPlayLFOSpeedSet:
+    .incbin "baserom_jp.gba", 0xDAB94, 0xDAC08 - 0xDAB94
     .global ply_memacc
     .thumb_func
 ply_memacc:
@@ -4517,7 +4484,15 @@ ply_xleng:
     .global ply_xswee
     .thumb_func
 ply_xswee:
-    .incbin "baserom_jp.gba", 0xDAE6C, 0xDAE90 - 0xDAE6C
+    .incbin "baserom_jp.gba", 0xDAE6C, 0xDAE88 - 0xDAE6C
+    .global CpuFastSet
+    .thumb_func
+CpuFastSet:
+    .incbin "baserom_jp.gba", 0xDAE88, 0xDAE8C - 0xDAE88
+    .global CpuSet
+    .thumb_func
+CpuSet:
+    .incbin "baserom_jp.gba", 0xDAE8C, 0xDAE90 - 0xDAE8C
     .global IntrWait
     .thumb_func
 IntrWait:
@@ -4571,138 +4546,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __15HardwareContext
-    .thumb_func
-__15HardwareContext:
-    .incbin "baserom_us.gba", 0x84AC, 0x85DC - 0x84AC
-    .global __15HardwareContextRC30HardwareSpriteBufferParameters
-    .thumb_func
-__15HardwareContextRC30HardwareSpriteBufferParameters:
-    .incbin "baserom_us.gba", 0x85DC, 0x8724 - 0x85DC
-    .global _._15HardwareContext
-    .thumb_func
-_._15HardwareContext:
-    .incbin "baserom_us.gba", 0x8724, 0x878C - 0x8724
-    .global EnableHardwareForcedBlank
-    .thumb_func
-EnableHardwareForcedBlank:
-    .incbin "baserom_us.gba", 0x878C, 0x8830 - 0x878C
-    .global UpdateHardwareFrame
-    .thumb_func
-UpdateHardwareFrame:
-    .incbin "baserom_us.gba", 0x8830, 0x8920 - 0x8830
-    .global UpdateHardwareInput
-    .thumb_func
-UpdateHardwareInput:
-    .incbin "baserom_us.gba", 0x8920, 0x8934 - 0x8920
-    .global GetHardwarePressedKeys
-    .thumb_func
-GetHardwarePressedKeys:
-    .incbin "baserom_us.gba", 0x8934, 0x893C - 0x8934
-    .global GetHardwareRepeatedKeys
-    .thumb_func
-GetHardwareRepeatedKeys:
-    .incbin "baserom_us.gba", 0x893C, 0x8944 - 0x893C
-    .global GetHardwareCoreState
-    .thumb_func
-GetHardwareCoreState:
-    .incbin "baserom_us.gba", 0x8944, 0x8978 - 0x8944
-    .global GetHardwareDmaQueue
-    .thumb_func
-GetHardwareDmaQueue:
-    .incbin "baserom_us.gba", 0x8978, 0x8980 - 0x8978
-    .global GetHardwareDisplayState
-    .thumb_func
-GetHardwareDisplayState:
-    .incbin "baserom_us.gba", 0x8980, 0x8988 - 0x8980
-    .global GetHardwareSpriteBuffer
-    .thumb_func
-GetHardwareSpriteBuffer:
-    .incbin "baserom_us.gba", 0x8988, 0x89A8 - 0x8988
-    .global GetHardwareCommandList
-    .thumb_func
-GetHardwareCommandList:
-    .incbin "baserom_us.gba", 0x89A8, 0x89B4 - 0x89A8
-    .global GetHardwareInterruptList
-    .thumb_func
-GetHardwareInterruptList:
-    .incbin "baserom_us.gba", 0x89B4, 0x89E8 - 0x89B4
-    .global __20HardwareManagerOwner
-    .thumb_func
-__20HardwareManagerOwner:
-    .incbin "baserom_us.gba", 0x89E8, 0x8AD0 - 0x89E8
-    .global _._20HardwareManagerOwner
-    .thumb_func
-_._20HardwareManagerOwner:
-    .incbin "baserom_us.gba", 0x8AD0, 0x8B64 - 0x8AD0
-    .global InitializeHardwareSound
-    .thumb_func
-InitializeHardwareSound:
-    .incbin "baserom_us.gba", 0x8B64, 0x8BB8 - 0x8B64
-    .word gMusicPlayerTable
-    .global __23HardwareMusicPlayerSlotUc
-    .thumb_func
-__23HardwareMusicPlayerSlotUc:
-    .incbin "baserom_us.gba", 0x8BBC, 0x8BD4 - 0x8BBC
-    .global Start__23HardwareMusicPlayerSlotUs
-    .thumb_func
-Start__23HardwareMusicPlayerSlotUs:
-    .incbin "baserom_us.gba", 0x8BD4, 0x8BEC - 0x8BD4
-    .word gSongTable
-    .global StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs
-    .thumb_func
-StartIfChangedOrPaused__23HardwareMusicPlayerSlotUs:
-    .incbin "baserom_us.gba", 0x8BF0, 0x8C14 - 0x8BF0
-    .word gSongTable
-    .incbin "baserom_us.gba", 0x8C18, 0x8C34 - 0x8C18
-    .word gSongTable
-    .incbin "baserom_us.gba", 0x8C38, 0x8C60 - 0x8C38
-    .global FadeOut__23HardwareMusicPlayerSlotUs
-    .thumb_func
-FadeOut__23HardwareMusicPlayerSlotUs:
-    .incbin "baserom_us.gba", 0x8C60, 0x8DA4 - 0x8C60
-    .global GetHardwareSongPlayerSlot__FUs
-    .thumb_func
-GetHardwareSongPlayerSlot__FUs:
-    .incbin "baserom_us.gba", 0x8DA4, 0x8DC0 - 0x8DA4
-    .word gSongTable
-    .incbin "baserom_us.gba", 0x8DC4, 0x8DD4 - 0x8DC4
-    .word gSongTable
-    .incbin "baserom_us.gba", 0x8DD8, 0x8DE8 - 0x8DD8
-    .word gSongTable
-    .incbin "baserom_us.gba", 0x8DEC, 0x8E20 - 0x8DEC
-    .global StartOrChangeHardwareSong
-    .thumb_func
-StartOrChangeHardwareSong:
-    .incbin "baserom_us.gba", 0x8E20, 0x8ECC - 0x8E20
-    .global CopyHardwareDma3
-    .thumb_func
-CopyHardwareDma3:
-    .incbin "baserom_us.gba", 0x8ECC, 0x8F20 - 0x8ECC
-    .global FillHardwareDma3
-    .thumb_func
-FillHardwareDma3:
-    .incbin "baserom_us.gba", 0x8F20, 0x8F74 - 0x8F20
-    .global SetCopy__21DmaTransferDescriptorPCvPvUi
-    .thumb_func
-SetCopy__21DmaTransferDescriptorPCvPvUi:
-    .incbin "baserom_us.gba", 0x8F74, 0x9368 - 0x8F74
-    .global __23HardwareBlendControllerP20HardwareDisplayState
-    .thumb_func
-__23HardwareBlendControllerP20HardwareDisplayState:
-    .incbin "baserom_us.gba", 0x9368, 0x93B4 - 0x9368
-    .global BeginHardwareBlend
-    .thumb_func
-BeginHardwareBlend:
-    .incbin "baserom_us.gba", 0x93B4, 0x93E0 - 0x93B4
-    .global EndHardwareBlend
-    .thumb_func
-EndHardwareBlend:
-    .incbin "baserom_us.gba", 0x93E0, 0x9520 - 0x93E0
-    .global _._19HardwareBlendObject
-    .thumb_func
-_._19HardwareBlendObject:
-    .incbin "baserom_us.gba", 0x9520, 0x9B60 - 0x9520
+    .incbin "baserom_us.gba", 0x9AB0, 0x9B60 - 0x9AB0
     .global GetName__C4Farm
     .thumb_func
 GetName__C4Farm:
@@ -8843,7 +8687,11 @@ free:
     .word gFontDoubleWidthGlyphData
     .incbin "baserom_us.gba", 0xD8AAC, 0xD8AC4 - 0xD8AAC
     .word gFontSingleWidthGlyphData
-    .incbin "baserom_us.gba", 0xD8AC8, 0xD8B76 - 0xD8AC8
+    .incbin "baserom_us.gba", 0xD8AC8, 0xD8AE4 - 0xD8AC8
+    .global WriteHardwareDmaRegisters
+    .thumb_func
+WriteHardwareDmaRegisters:
+    .incbin "baserom_us.gba", 0xD8AE4, 0xD8B76 - 0xD8AE4
     .global __umodsi3
     .thumb_func
 __umodsi3:
@@ -8941,7 +8789,11 @@ ply_tune:
     .global ply_port
     .thumb_func
 ply_port:
-    .incbin "baserom_us.gba", 0xD9808, 0xD9AC8 - 0xD9808
+    .incbin "baserom_us.gba", 0xD9808, 0xD9820 - 0xD9808
+    .global m4aSoundVSync
+    .thumb_func
+m4aSoundVSync:
+    .incbin "baserom_us.gba", 0xD9820, 0xD9AC8 - 0xD9820
     .word gClockTable
     .incbin "baserom_us.gba", 0xD9ACC, 0xD9AD4 - 0xD9ACC
     .global TrackStop
@@ -8963,32 +8815,82 @@ ply_mod:
     .incbin "baserom_us.gba", 0xD9DC4, 0xD9E34 - 0xD9DC4
     .word gScaleTable
     .word gFreqTable
-    .incbin "baserom_us.gba", 0xD9E3C, 0xD9EDC - 0xD9E3C
+    .incbin "baserom_us.gba", 0xD9E3C, 0xD9E7C - 0xD9E3C
+    .global m4aSoundInit
+    .thumb_func
+m4aSoundInit:
+    .incbin "baserom_us.gba", 0xD9E7C, 0xD9EDC - 0xD9E7C
     .word gSoundInfo
     .word gCgbChans
     .incbin "baserom_us.gba", 0xD9EE4, 0xD9EEC - 0xD9EE4
     .word gMusicPlayerTable
     .word gMPlayMemAccArea
-    .incbin "baserom_us.gba", 0xD9EF4, 0xD9F24 - 0xD9EF4
+    .global m4aSoundMain
+    .thumb_func
+m4aSoundMain:
+    .incbin "baserom_us.gba", 0xD9EF4, 0xD9F00 - 0xD9EF4
+    .global m4aSongNumStart
+    .thumb_func
+m4aSongNumStart:
+    .incbin "baserom_us.gba", 0xD9F00, 0xD9F24 - 0xD9F00
     .word gMusicPlayerTable
     .word gSongTable
+    .global m4aSongNumStartOrChange
+    .thumb_func
+m4aSongNumStartOrChange:
     .incbin "baserom_us.gba", 0xD9F2C, 0xD9F58 - 0xD9F2C
     .word gMusicPlayerTable
     .word gSongTable
-    .incbin "baserom_us.gba", 0xD9F60, 0xD9FA4 - 0xD9F60
+    .incbin "baserom_us.gba", 0xD9F60, 0xD9F78 - 0xD9F60
+    .global m4aSongNumStartOrContinue
+    .thumb_func
+m4aSongNumStartOrContinue:
+    .incbin "baserom_us.gba", 0xD9F78, 0xD9FA4 - 0xD9F78
     .word gMusicPlayerTable
     .word gSongTable
-    .incbin "baserom_us.gba", 0xD9FAC, 0xD9FF8 - 0xD9FAC
+    .incbin "baserom_us.gba", 0xD9FAC, 0xD9FCC - 0xD9FAC
+    .global m4aSongNumStop
+    .thumb_func
+m4aSongNumStop:
+    .incbin "baserom_us.gba", 0xD9FCC, 0xD9FF8 - 0xD9FCC
     .word gMusicPlayerTable
     .word gSongTable
+    .global m4aSongNumContinue
+    .thumb_func
+m4aSongNumContinue:
     .incbin "baserom_us.gba", 0xDA000, 0xDA02C - 0xDA000
     .word gMusicPlayerTable
     .word gSongTable
+    .global m4aMPlayAllStop
+    .thumb_func
+m4aMPlayAllStop:
     .incbin "baserom_us.gba", 0xDA034, 0xDA05C - 0xDA034
     .word gMusicPlayerTable
-    .incbin "baserom_us.gba", 0xDA060, 0xDA094 - 0xDA060
+    .global m4aMPlayContinue
+    .thumb_func
+m4aMPlayContinue:
+    .incbin "baserom_us.gba", 0xDA060, 0xDA06C - 0xDA060
+    .global m4aMPlayAllContinue
+    .thumb_func
+m4aMPlayAllContinue:
+    .incbin "baserom_us.gba", 0xDA06C, 0xDA094 - 0xDA06C
     .word gMusicPlayerTable
-    .incbin "baserom_us.gba", 0xDA098, 0xDA214 - 0xDA098
+    .global m4aMPlayFadeOut
+    .thumb_func
+m4aMPlayFadeOut:
+    .incbin "baserom_us.gba", 0xDA098, 0xDA0A8 - 0xDA098
+    .global m4aMPlayFadeOutTemporarily
+    .thumb_func
+m4aMPlayFadeOutTemporarily:
+    .incbin "baserom_us.gba", 0xDA0A8, 0xDA0C8 - 0xDA0A8
+    .global m4aMPlayFadeIn
+    .thumb_func
+m4aMPlayFadeIn:
+    .incbin "baserom_us.gba", 0xDA0C8, 0xDA0F0 - 0xDA0C8
+    .global m4aMPlayImmInit
+    .thumb_func
+m4aMPlayImmInit:
+    .incbin "baserom_us.gba", 0xDA0F0, 0xDA214 - 0xDA0F0
     .word gMPlayJumpTable
     .word ply_memacc
     .word ply_lfos
@@ -9010,7 +8912,23 @@ ply_mod:
 SampleFreqSet:
     .incbin "baserom_us.gba", 0xDA374, 0xDA3F8 - 0xDA374
     .word gPcmSamplesPerVBlankTable
-    .incbin "baserom_us.gba", 0xDA3FC, 0xDA758 - 0xDA3FC
+    .incbin "baserom_us.gba", 0xDA3FC, 0xDA504 - 0xDA3FC
+    .global m4aSoundVSyncOff
+    .thumb_func
+m4aSoundVSyncOff:
+    .incbin "baserom_us.gba", 0xDA504, 0xDA580 - 0xDA504
+    .global m4aSoundVSyncOn
+    .thumb_func
+m4aSoundVSyncOn:
+    .incbin "baserom_us.gba", 0xDA580, 0xDA634 - 0xDA580
+    .global m4aMPlayStart
+    .thumb_func
+m4aMPlayStart:
+    .incbin "baserom_us.gba", 0xDA634, 0xDA718 - 0xDA634
+    .global m4aMPlayStop
+    .thumb_func
+m4aMPlayStop:
+    .incbin "baserom_us.gba", 0xDA718, 0xDA758 - 0xDA718
     .global FadeOutBody
     .thumb_func
 FadeOutBody:
@@ -9036,7 +8954,31 @@ CgbOscOff:
 CgbSound:
     .incbin "baserom_us.gba", 0xDAA34, 0xDAE28 - 0xDAA34
     .word gCgb3Vol
-    .incbin "baserom_us.gba", 0xDAE2C, 0xDB0F4 - 0xDAE2C
+    .incbin "baserom_us.gba", 0xDAE2C, 0xDAE80 - 0xDAE2C
+    .global m4aMPlayTempoControl
+    .thumb_func
+m4aMPlayTempoControl:
+    .incbin "baserom_us.gba", 0xDAE80, 0xDAEA8 - 0xDAE80
+    .global m4aMPlayVolumeControl
+    .thumb_func
+m4aMPlayVolumeControl:
+    .incbin "baserom_us.gba", 0xDAEA8, 0xDAF10 - 0xDAEA8
+    .global m4aMPlayPitchControl
+    .thumb_func
+m4aMPlayPitchControl:
+    .incbin "baserom_us.gba", 0xDAF10, 0xDAF84 - 0xDAF10
+    .global m4aMPlayPanpotControl
+    .thumb_func
+m4aMPlayPanpotControl:
+    .incbin "baserom_us.gba", 0xDAF84, 0xDB00C - 0xDAF84
+    .global m4aMPlayModDepthSet
+    .thumb_func
+m4aMPlayModDepthSet:
+    .incbin "baserom_us.gba", 0xDB00C, 0xDB080 - 0xDB00C
+    .global m4aMPlayLFOSpeedSet
+    .thumb_func
+m4aMPlayLFOSpeedSet:
+    .incbin "baserom_us.gba", 0xDB080, 0xDB0F4 - 0xDB080
     .global ply_memacc
     .thumb_func
 ply_memacc:
@@ -9090,7 +9032,15 @@ ply_xleng:
     .global ply_xswee
     .thumb_func
 ply_xswee:
-    .incbin "baserom_us.gba", 0xDB358, 0xDB37C - 0xDB358
+    .incbin "baserom_us.gba", 0xDB358, 0xDB374 - 0xDB358
+    .global CpuFastSet
+    .thumb_func
+CpuFastSet:
+    .incbin "baserom_us.gba", 0xDB374, 0xDB378 - 0xDB374
+    .global CpuSet
+    .thumb_func
+CpuSet:
+    .incbin "baserom_us.gba", 0xDB378, 0xDB37C - 0xDB378
     .global IntrWait
     .thumb_func
 IntrWait:
