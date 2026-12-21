@@ -3000,7 +3000,205 @@ SelectBarleySchedule:
     .word gFontDoubleWidthGlyphData
     .incbin "baserom_jp.gba", 0xD85C0, 0xD85D8 - 0xD85C0
     .word gFontSingleWidthGlyphData
-    .incbin "baserom_jp.gba", 0xD85DC, 0xE0DC4 - 0xD85DC
+    .incbin "baserom_jp.gba", 0xD85DC, 0xD9108 - 0xD85DC
+    .global RealClear64byte
+    .thumb_func
+RealClear64byte:
+    .incbin "baserom_jp.gba", 0xD9108, 0xD9120 - 0xD9108
+    .global RealClearChain
+    .thumb_func
+RealClearChain:
+    .incbin "baserom_jp.gba", 0xD9120, 0xD9140 - 0xD9120
+    .global ply_fine
+    .thumb_func
+ply_fine:
+    .incbin "baserom_jp.gba", 0xD9140, 0xD91A0 - 0xD9140
+    .word gMPlayJumpTableTemplate
+    .incbin "baserom_jp.gba", 0xD91A4, 0xD91B0 - 0xD91A4
+    .global ply_goto
+    .thumb_func
+ply_goto:
+    .incbin "baserom_jp.gba", 0xD91B0, 0xD91D0 - 0xD91B0
+    .global ply_patt
+    .thumb_func
+ply_patt:
+    .incbin "baserom_jp.gba", 0xD91D0, 0xD91EC - 0xD91D0
+    .global ply_pend
+    .thumb_func
+ply_pend:
+    .incbin "baserom_jp.gba", 0xD91EC, 0xD9200 - 0xD91EC
+    .global ply_rept
+    .thumb_func
+ply_rept:
+    .incbin "baserom_jp.gba", 0xD9200, 0xD9230 - 0xD9200
+    .global ply_prio
+    .thumb_func
+ply_prio:
+    .incbin "baserom_jp.gba", 0xD9230, 0xD923C - 0xD9230
+    .global ply_tempo
+    .thumb_func
+ply_tempo:
+    .incbin "baserom_jp.gba", 0xD923C, 0xD9250 - 0xD923C
+    .global ply_keysh
+    .thumb_func
+ply_keysh:
+    .incbin "baserom_jp.gba", 0xD9250, 0xD9264 - 0xD9250
+    .global ply_voice
+    .thumb_func
+ply_voice:
+    .incbin "baserom_jp.gba", 0xD9264, 0xD9294 - 0xD9264
+    .global ply_vol
+    .thumb_func
+ply_vol:
+    .incbin "baserom_jp.gba", 0xD9294, 0xD92A8 - 0xD9294
+    .global ply_pan
+    .thumb_func
+ply_pan:
+    .incbin "baserom_jp.gba", 0xD92A8, 0xD92BC - 0xD92A8
+    .global ply_bend
+    .thumb_func
+ply_bend:
+    .incbin "baserom_jp.gba", 0xD92BC, 0xD92D0 - 0xD92BC
+    .global ply_bendr
+    .thumb_func
+ply_bendr:
+    .incbin "baserom_jp.gba", 0xD92D0, 0xD92E4 - 0xD92D0
+    .global ply_lfodl
+    .thumb_func
+ply_lfodl:
+    .incbin "baserom_jp.gba", 0xD92E4, 0xD92F0 - 0xD92E4
+    .global ply_modt
+    .thumb_func
+ply_modt:
+    .incbin "baserom_jp.gba", 0xD92F0, 0xD9308 - 0xD92F0
+    .global ply_tune
+    .thumb_func
+ply_tune:
+    .incbin "baserom_jp.gba", 0xD9308, 0xD931C - 0xD9308
+    .global ply_port
+    .thumb_func
+ply_port:
+    .incbin "baserom_jp.gba", 0xD931C, 0xD95DC - 0xD931C
+    .word gClockTable
+    .incbin "baserom_jp.gba", 0xD95E0, 0xD95E8 - 0xD95E0
+    .global TrackStop
+    .thumb_func
+TrackStop:
+    .incbin "baserom_jp.gba", 0xD95E8, 0xD9858 - 0xD95E8
+    .word gClockTable
+    .global ply_endtie
+    .thumb_func
+ply_endtie:
+    .incbin "baserom_jp.gba", 0xD985C, 0xD98C4 - 0xD985C
+    .global ply_lfos
+    .thumb_func
+ply_lfos:
+    .incbin "baserom_jp.gba", 0xD98C4, 0xD98D8 - 0xD98C4
+    .global ply_mod
+    .thumb_func
+ply_mod:
+    .incbin "baserom_jp.gba", 0xD98D8, 0xD9948 - 0xD98D8
+    .word gScaleTable
+    .word gFreqTable
+    .incbin "baserom_jp.gba", 0xD9950, 0xD9D2C - 0xD9950
+    .word ply_memacc
+    .word ply_lfos
+    .word ply_mod
+    .word ply_xcmd
+    .word ply_endtie
+    .word SampleFreqSet
+    .word TrackStop
+    .word FadeOutBody
+    .word TrkVolPitSet
+    .word CgbSound
+    .word CgbOscOff
+    .word MidiKeyToCgbFreq
+    .incbin "baserom_jp.gba", 0xD9D5C, 0xD9E88 - 0xD9D5C
+    .global SampleFreqSet
+    .thumb_func
+SampleFreqSet:
+    .incbin "baserom_jp.gba", 0xD9E88, 0xD9F0C - 0xD9E88
+    .word gPcmSamplesPerVBlankTable
+    .incbin "baserom_jp.gba", 0xD9F10, 0xDA26C - 0xD9F10
+    .global FadeOutBody
+    .thumb_func
+FadeOutBody:
+    .incbin "baserom_jp.gba", 0xDA26C, 0xDA334 - 0xDA26C
+    .global TrkVolPitSet
+    .thumb_func
+TrkVolPitSet:
+    .incbin "baserom_jp.gba", 0xDA334, 0xDA3E8 - 0xDA334
+    .global MidiKeyToCgbFreq
+    .thumb_func
+MidiKeyToCgbFreq:
+    .incbin "baserom_jp.gba", 0xDA3E8, 0xDA41C - 0xDA3E8
+    .word gNoiseTable
+    .incbin "baserom_jp.gba", 0xDA420, 0xDA488 - 0xDA420
+    .word gCgbScaleTable
+    .word gCgbFreqTable
+    .global CgbOscOff
+    .thumb_func
+CgbOscOff:
+    .incbin "baserom_jp.gba", 0xDA490, 0xDA548 - 0xDA490
+    .global CgbSound
+    .thumb_func
+CgbSound:
+    .incbin "baserom_jp.gba", 0xDA548, 0xDA93C - 0xDA548
+    .word gCgb3Vol
+    .incbin "baserom_jp.gba", 0xDA940, 0xDAC08 - 0xDA940
+    .global ply_memacc
+    .thumb_func
+ply_memacc:
+    .incbin "baserom_jp.gba", 0xDAC08, 0xDAD60 - 0xDAC08
+    .global ply_xcmd
+    .thumb_func
+ply_xcmd:
+    .incbin "baserom_jp.gba", 0xDAD60, 0xDAD7C - 0xDAD60
+    .word gXcmdTable
+    .global ply_xxx
+    .thumb_func
+ply_xxx:
+    .incbin "baserom_jp.gba", 0xDAD80, 0xDAD94 - 0xDAD80
+    .global ply_xwave
+    .thumb_func
+ply_xwave:
+    .incbin "baserom_jp.gba", 0xDAD94, 0xDADDC - 0xDAD94
+    .global ply_xtype
+    .thumb_func
+ply_xtype:
+    .incbin "baserom_jp.gba", 0xDADDC, 0xDADF0 - 0xDADDC
+    .global ply_xatta
+    .thumb_func
+ply_xatta:
+    .incbin "baserom_jp.gba", 0xDADF0, 0xDAE04 - 0xDADF0
+    .global ply_xdeca
+    .thumb_func
+ply_xdeca:
+    .incbin "baserom_jp.gba", 0xDAE04, 0xDAE18 - 0xDAE04
+    .global ply_xsust
+    .thumb_func
+ply_xsust:
+    .incbin "baserom_jp.gba", 0xDAE18, 0xDAE2C - 0xDAE18
+    .global ply_xrele
+    .thumb_func
+ply_xrele:
+    .incbin "baserom_jp.gba", 0xDAE2C, 0xDAE40 - 0xDAE2C
+    .global ply_xiecv
+    .thumb_func
+ply_xiecv:
+    .incbin "baserom_jp.gba", 0xDAE40, 0xDAE4C - 0xDAE40
+    .global ply_xiecl
+    .thumb_func
+ply_xiecl:
+    .incbin "baserom_jp.gba", 0xDAE4C, 0xDAE58 - 0xDAE4C
+    .global ply_xleng
+    .thumb_func
+ply_xleng:
+    .incbin "baserom_jp.gba", 0xDAE58, 0xDAE6C - 0xDAE58
+    .global ply_xswee
+    .thumb_func
+ply_xswee:
+    .incbin "baserom_jp.gba", 0xDAE6C, 0xE0DC4 - 0xDAE6C
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips
@@ -6136,7 +6334,205 @@ SelectBarleySchedule:
     .word gFontDoubleWidthGlyphData
     .incbin "baserom_us.gba", 0xD8AAC, 0xD8AC4 - 0xD8AAC
     .word gFontSingleWidthGlyphData
-    .incbin "baserom_us.gba", 0xD8AC8, 0xE12B4 - 0xD8AC8
+    .incbin "baserom_us.gba", 0xD8AC8, 0xD95F4 - 0xD8AC8
+    .global RealClear64byte
+    .thumb_func
+RealClear64byte:
+    .incbin "baserom_us.gba", 0xD95F4, 0xD960C - 0xD95F4
+    .global RealClearChain
+    .thumb_func
+RealClearChain:
+    .incbin "baserom_us.gba", 0xD960C, 0xD962C - 0xD960C
+    .global ply_fine
+    .thumb_func
+ply_fine:
+    .incbin "baserom_us.gba", 0xD962C, 0xD968C - 0xD962C
+    .word gMPlayJumpTableTemplate
+    .incbin "baserom_us.gba", 0xD9690, 0xD969C - 0xD9690
+    .global ply_goto
+    .thumb_func
+ply_goto:
+    .incbin "baserom_us.gba", 0xD969C, 0xD96BC - 0xD969C
+    .global ply_patt
+    .thumb_func
+ply_patt:
+    .incbin "baserom_us.gba", 0xD96BC, 0xD96D8 - 0xD96BC
+    .global ply_pend
+    .thumb_func
+ply_pend:
+    .incbin "baserom_us.gba", 0xD96D8, 0xD96EC - 0xD96D8
+    .global ply_rept
+    .thumb_func
+ply_rept:
+    .incbin "baserom_us.gba", 0xD96EC, 0xD971C - 0xD96EC
+    .global ply_prio
+    .thumb_func
+ply_prio:
+    .incbin "baserom_us.gba", 0xD971C, 0xD9728 - 0xD971C
+    .global ply_tempo
+    .thumb_func
+ply_tempo:
+    .incbin "baserom_us.gba", 0xD9728, 0xD973C - 0xD9728
+    .global ply_keysh
+    .thumb_func
+ply_keysh:
+    .incbin "baserom_us.gba", 0xD973C, 0xD9750 - 0xD973C
+    .global ply_voice
+    .thumb_func
+ply_voice:
+    .incbin "baserom_us.gba", 0xD9750, 0xD9780 - 0xD9750
+    .global ply_vol
+    .thumb_func
+ply_vol:
+    .incbin "baserom_us.gba", 0xD9780, 0xD9794 - 0xD9780
+    .global ply_pan
+    .thumb_func
+ply_pan:
+    .incbin "baserom_us.gba", 0xD9794, 0xD97A8 - 0xD9794
+    .global ply_bend
+    .thumb_func
+ply_bend:
+    .incbin "baserom_us.gba", 0xD97A8, 0xD97BC - 0xD97A8
+    .global ply_bendr
+    .thumb_func
+ply_bendr:
+    .incbin "baserom_us.gba", 0xD97BC, 0xD97D0 - 0xD97BC
+    .global ply_lfodl
+    .thumb_func
+ply_lfodl:
+    .incbin "baserom_us.gba", 0xD97D0, 0xD97DC - 0xD97D0
+    .global ply_modt
+    .thumb_func
+ply_modt:
+    .incbin "baserom_us.gba", 0xD97DC, 0xD97F4 - 0xD97DC
+    .global ply_tune
+    .thumb_func
+ply_tune:
+    .incbin "baserom_us.gba", 0xD97F4, 0xD9808 - 0xD97F4
+    .global ply_port
+    .thumb_func
+ply_port:
+    .incbin "baserom_us.gba", 0xD9808, 0xD9AC8 - 0xD9808
+    .word gClockTable
+    .incbin "baserom_us.gba", 0xD9ACC, 0xD9AD4 - 0xD9ACC
+    .global TrackStop
+    .thumb_func
+TrackStop:
+    .incbin "baserom_us.gba", 0xD9AD4, 0xD9D44 - 0xD9AD4
+    .word gClockTable
+    .global ply_endtie
+    .thumb_func
+ply_endtie:
+    .incbin "baserom_us.gba", 0xD9D48, 0xD9DB0 - 0xD9D48
+    .global ply_lfos
+    .thumb_func
+ply_lfos:
+    .incbin "baserom_us.gba", 0xD9DB0, 0xD9DC4 - 0xD9DB0
+    .global ply_mod
+    .thumb_func
+ply_mod:
+    .incbin "baserom_us.gba", 0xD9DC4, 0xD9E34 - 0xD9DC4
+    .word gScaleTable
+    .word gFreqTable
+    .incbin "baserom_us.gba", 0xD9E3C, 0xDA218 - 0xD9E3C
+    .word ply_memacc
+    .word ply_lfos
+    .word ply_mod
+    .word ply_xcmd
+    .word ply_endtie
+    .word SampleFreqSet
+    .word TrackStop
+    .word FadeOutBody
+    .word TrkVolPitSet
+    .word CgbSound
+    .word CgbOscOff
+    .word MidiKeyToCgbFreq
+    .incbin "baserom_us.gba", 0xDA248, 0xDA374 - 0xDA248
+    .global SampleFreqSet
+    .thumb_func
+SampleFreqSet:
+    .incbin "baserom_us.gba", 0xDA374, 0xDA3F8 - 0xDA374
+    .word gPcmSamplesPerVBlankTable
+    .incbin "baserom_us.gba", 0xDA3FC, 0xDA758 - 0xDA3FC
+    .global FadeOutBody
+    .thumb_func
+FadeOutBody:
+    .incbin "baserom_us.gba", 0xDA758, 0xDA820 - 0xDA758
+    .global TrkVolPitSet
+    .thumb_func
+TrkVolPitSet:
+    .incbin "baserom_us.gba", 0xDA820, 0xDA8D4 - 0xDA820
+    .global MidiKeyToCgbFreq
+    .thumb_func
+MidiKeyToCgbFreq:
+    .incbin "baserom_us.gba", 0xDA8D4, 0xDA908 - 0xDA8D4
+    .word gNoiseTable
+    .incbin "baserom_us.gba", 0xDA90C, 0xDA974 - 0xDA90C
+    .word gCgbScaleTable
+    .word gCgbFreqTable
+    .global CgbOscOff
+    .thumb_func
+CgbOscOff:
+    .incbin "baserom_us.gba", 0xDA97C, 0xDAA34 - 0xDA97C
+    .global CgbSound
+    .thumb_func
+CgbSound:
+    .incbin "baserom_us.gba", 0xDAA34, 0xDAE28 - 0xDAA34
+    .word gCgb3Vol
+    .incbin "baserom_us.gba", 0xDAE2C, 0xDB0F4 - 0xDAE2C
+    .global ply_memacc
+    .thumb_func
+ply_memacc:
+    .incbin "baserom_us.gba", 0xDB0F4, 0xDB24C - 0xDB0F4
+    .global ply_xcmd
+    .thumb_func
+ply_xcmd:
+    .incbin "baserom_us.gba", 0xDB24C, 0xDB268 - 0xDB24C
+    .word gXcmdTable
+    .global ply_xxx
+    .thumb_func
+ply_xxx:
+    .incbin "baserom_us.gba", 0xDB26C, 0xDB280 - 0xDB26C
+    .global ply_xwave
+    .thumb_func
+ply_xwave:
+    .incbin "baserom_us.gba", 0xDB280, 0xDB2C8 - 0xDB280
+    .global ply_xtype
+    .thumb_func
+ply_xtype:
+    .incbin "baserom_us.gba", 0xDB2C8, 0xDB2DC - 0xDB2C8
+    .global ply_xatta
+    .thumb_func
+ply_xatta:
+    .incbin "baserom_us.gba", 0xDB2DC, 0xDB2F0 - 0xDB2DC
+    .global ply_xdeca
+    .thumb_func
+ply_xdeca:
+    .incbin "baserom_us.gba", 0xDB2F0, 0xDB304 - 0xDB2F0
+    .global ply_xsust
+    .thumb_func
+ply_xsust:
+    .incbin "baserom_us.gba", 0xDB304, 0xDB318 - 0xDB304
+    .global ply_xrele
+    .thumb_func
+ply_xrele:
+    .incbin "baserom_us.gba", 0xDB318, 0xDB32C - 0xDB318
+    .global ply_xiecv
+    .thumb_func
+ply_xiecv:
+    .incbin "baserom_us.gba", 0xDB32C, 0xDB338 - 0xDB32C
+    .global ply_xiecl
+    .thumb_func
+ply_xiecl:
+    .incbin "baserom_us.gba", 0xDB338, 0xDB344 - 0xDB338
+    .global ply_xleng
+    .thumb_func
+ply_xleng:
+    .incbin "baserom_us.gba", 0xDB344, 0xDB358 - 0xDB344
+    .global ply_xswee
+    .thumb_func
+ply_xswee:
+    .incbin "baserom_us.gba", 0xDB358, 0xE12B4 - 0xDB358
     .word gText_HelpMenu_Crops
     .word gText_HelpMenu_Animals
     .word gText_HelpMenu_UsefulTips

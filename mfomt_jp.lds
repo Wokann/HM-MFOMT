@@ -190,7 +190,7 @@ SECTIONS
     sound_data :
     ALIGN(4)
     {
-        asm/m4a.o(.rodata);
+        src/m4a.o(.rodata);
         asm/sound_data.o(.rodata);
         asm/song_data.o(.rodata);
         asm/sound_samples_extend.jp.o(.rodata);
