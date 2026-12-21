@@ -125,3 +125,9 @@ const u16 gFarmMapBarnLevel0AlternateTilemap[] ALIGN(4) = INCBIN_U16("graphics/o
 
 const u16 gPortraitArchivePaletteTrailer[] =
     INCBIN_U16("graphics/archives/dialogue_portraits/palette_trailer.gbapal");
+
+#include "graphics/archives/actors/actors.c"
+
+#include "graphics/archives/town_map_sprites/town_map_sprites.c"
+
+#include "graphics/archives/object_icons/object_icons.c"

@@ -14,7 +14,9 @@ _start:
     .word gSramImageSignature
     .incbin "baserom_jp.gba", 0x3B0, 0xCC8 - 0x3B0
     .word gIntroSceneIndexedArchiveCompressed
-    .incbin "baserom_jp.gba", 0xCCC, 0x1E30 - 0xCCC
+    .incbin "baserom_jp.gba", 0xCCC, 0xCDC - 0xCCC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xCE0, 0x1E30 - 0xCE0
     .word gIntroSceneStartupBgTilemaps
     .incbin "baserom_jp.gba", 0x1E34, 0x3B50 - 0x1E34
     .word gText_NewGameStatus_YearSuffix
@@ -447,7 +449,8 @@ _start:
     .word gMenuEntryLabels
     .incbin "baserom_jp.gba", 0x3C648, 0x3C92C - 0x3C648
     .word gMapClockStatusHudSpriteArchive
-    .incbin "baserom_jp.gba", 0x3C930, 0x3C93C - 0x3C930
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x3C934, 0x3C93C - 0x3C934
     .word gMapClockStatusGlyphTiles
     .incbin "baserom_jp.gba", 0x3C940, 0x3CFCC - 0x3C940
     .word gMapClockStatusGlyphTiles
@@ -647,7 +650,11 @@ SelectBarleySchedule:
     .word gText_Frisbee_TournamentScoreboard
     .incbin "baserom_jp.gba", 0x53F80, 0x54550 - 0x53F80
     .word gAnimalFestivalRankingScoreTable
-    .incbin "baserom_jp.gba", 0x54554, 0x549B4 - 0x54554
+    .incbin "baserom_jp.gba", 0x54554, 0x54990 - 0x54554
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x54994, 0x549A8 - 0x54994
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x549AC, 0x549B4 - 0x549AC
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0x549B8, 0x55A9C - 0x549B8
     .word gText_Frisbee_ExplanationQuestion
@@ -698,7 +705,9 @@ SelectBarleySchedule:
     .word gAnimalFestivalRandomRangePairs
     .incbin "baserom_jp.gba", 0x5A928, 0x5A9DC - 0x5A928
     .word gAnimalFestivalRandomRangePairs + 12
-    .incbin "baserom_jp.gba", 0x5A9E0, 0x5C40C - 0x5A9E0
+    .incbin "baserom_jp.gba", 0x5A9E0, 0x5AE18 - 0x5A9E0
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x5AE1C, 0x5C40C - 0x5AE1C
     .word gText_HorseRace_BuyTicketDeclined
     .word gText_HorseRace_Yes
     .word gText_HorseRace_No
@@ -962,7 +971,8 @@ SelectBarleySchedule:
     .word gText_FarmStatus_Expenses
     .incbin "baserom_jp.gba", 0x6AD64, 0x6BF64 - 0x6AD64
     .word gText_FarmStatus_ToolLevelList
-    .incbin "baserom_jp.gba", 0x6BF68, 0x6BF78 - 0x6BF68
+    .incbin "baserom_jp.gba", 0x6BF68, 0x6BF74 - 0x6BF68
+    .word gCommonIndexedResourceArchive
     .word gText_FarmStatus_ToolUpgradeInProgress
     .incbin "baserom_jp.gba", 0x6BF7C, 0x6C0D0 - 0x6BF7C
     .word gText_FarmStatus_ToolUpgradeAvailable
@@ -1095,11 +1105,15 @@ SelectBarleySchedule:
     .word gText_Records_FarmDegree
     .incbin "baserom_jp.gba", 0x74844, 0x7484C - 0x74844
     .word gText_Records_Girl
-    .incbin "baserom_jp.gba", 0x74850, 0x7588C - 0x74850
+    .incbin "baserom_jp.gba", 0x74850, 0x749B0 - 0x74850
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x749B4, 0x7588C - 0x749B4
     .word gText_Records_NumberShipped
     .incbin "baserom_jp.gba", 0x75890, 0x75898 - 0x75890
     .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_jp.gba", 0x7589C, 0x75EB4 - 0x7589C
+    .incbin "baserom_jp.gba", 0x7589C, 0x75A54 - 0x7589C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x75A58, 0x75EB4 - 0x75A58
     .word gText_Records_Fishing
     .incbin "baserom_jp.gba", 0x75EB8, 0x75EC0 - 0x75EB8
     .word gText_Records_Name
@@ -1115,7 +1129,9 @@ SelectBarleySchedule:
     .word gText_Records_CentimeterUnit
     .incbin "baserom_jp.gba", 0x76510, 0x76634 - 0x76510
     .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_jp.gba", 0x76638, 0x76AB4 - 0x76638
+    .incbin "baserom_jp.gba", 0x76638, 0x767C8 - 0x76638
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x767CC, 0x76AB4 - 0x767CC
     .word gText_Records_Separator
     .incbin "baserom_jp.gba", 0x76AB8, 0x76EE0 - 0x76AB8
     .word gText_Records_Other
@@ -1137,7 +1153,9 @@ SelectBarleySchedule:
     .word gText_Records_CentimeterUnit
     .incbin "baserom_jp.gba", 0x7791C, 0x77A3C - 0x7791C
     .word gText_Records_SecondsUnit
-    .incbin "baserom_jp.gba", 0x77A40, 0x77E10 - 0x77A40
+    .incbin "baserom_jp.gba", 0x77A40, 0x77E08 - 0x77A40
+    .word gActorIndexedResourceArchive
+    .word gCommonIndexedResourceArchive
     .word gRecordsScreenMinigameTaskResources
     .incbin "baserom_jp.gba", 0x77E14, 0x77E24 - 0x77E14
     .word gText_Records_IncomeExpenses
@@ -1233,7 +1251,8 @@ SelectBarleySchedule:
     .word gText_PoultryShop_PageBreak
     .incbin "baserom_jp.gba", 0x7FC34, 0x7FD58 - 0x7FC34
     .word gPoultryShopCatalog
-    .incbin "baserom_jp.gba", 0x7FD5C, 0x80440 - 0x7FD5C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x7FD60, 0x80440 - 0x7FD60
     .word gPoultryShopCatalog
     .incbin "baserom_jp.gba", 0x80444, 0x80448 - 0x80444
     .word gText_PoultryShop_Empty
@@ -1317,7 +1336,8 @@ SelectBarleySchedule:
     .word gText_PoultryShop_ChickenSold
     .incbin "baserom_jp.gba", 0x81A58, 0x81CA0 - 0x81A58
     .word gSupermarketCropSeedCatalog
-    .incbin "baserom_jp.gba", 0x81CA4, 0x821AC - 0x81CA4
+    .incbin "baserom_jp.gba", 0x81CA4, 0x821A8 - 0x81CA4
+    .word gCommonIndexedResourceArchive
     .word gSupermarketCropSeedCatalog
     .incbin "baserom_jp.gba", 0x821B0, 0x82244 - 0x821B0
     .word gSupermarketCropSeedCatalog
@@ -1345,7 +1365,9 @@ SelectBarleySchedule:
     .word gText_Supermarket_ThankYou
     .incbin "baserom_jp.gba", 0x82710, 0x828C4 - 0x82710
     .word gSupermarketFoodCatalog
-    .incbin "baserom_jp.gba", 0x828C8, 0x82C84 - 0x828C8
+    .incbin "baserom_jp.gba", 0x828C8, 0x82C7C - 0x828C8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x82C80, 0x82C84 - 0x82C80
     .word gSupermarketFoodCatalog
     .incbin "baserom_jp.gba", 0x82C88, 0x82C9C - 0x82C88
     .word gText_Supermarket_BlankLinePair
@@ -1361,7 +1383,8 @@ SelectBarleySchedule:
     .word gText_Supermarket_FoodPurchaseConfirmation
     .incbin "baserom_jp.gba", 0x82E34, 0x82FD0 - 0x82E34
     .word gClinicCatalog
-    .incbin "baserom_jp.gba", 0x82FD4, 0x832C0 - 0x82FD4
+    .incbin "baserom_jp.gba", 0x82FD4, 0x832BC - 0x82FD4
+    .word gCommonIndexedResourceArchive
     .word gClinicCatalog
     .incbin "baserom_jp.gba", 0x832C4, 0x83440 - 0x832C4
     .word gClinicCatalog
@@ -1389,7 +1412,8 @@ SelectBarleySchedule:
     .word gText_Clinic_PurchaseComplete
     .incbin "baserom_jp.gba", 0x837D0, 0x839E4 - 0x837D0
     .word gInnShopMenu
-    .incbin "baserom_jp.gba", 0x839E8, 0x83C14 - 0x839E8
+    .incbin "baserom_jp.gba", 0x839E8, 0x83C10 - 0x839E8
+    .word gCommonIndexedResourceArchive
     .word gInnShopMenu
     .incbin "baserom_jp.gba", 0x83C18, 0x83E40 - 0x83C18
     .word gInnShopMenu
@@ -1405,7 +1429,8 @@ SelectBarleySchedule:
     .word gWonShopCatalog
     .incbin "baserom_jp.gba", 0x84128, 0x84150 - 0x84128
     .word gWonShopCatalog
-    .incbin "baserom_jp.gba", 0x84154, 0x84254 - 0x84154
+    .incbin "baserom_jp.gba", 0x84154, 0x84250 - 0x84154
+    .word gCommonIndexedResourceArchive
     .word gWonShopCatalog
     .incbin "baserom_jp.gba", 0x84258, 0x84724 - 0x84258
     .word gWonShopCatalog
@@ -1439,7 +1464,8 @@ SelectBarleySchedule:
     .word gText_WonShop_DeliveryMultiple_2
     .incbin "baserom_jp.gba", 0x84DE0, 0x84E08 - 0x84DE0
     .word gText_WonShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x84E0C, 0x85238 - 0x84E0C
+    .incbin "baserom_jp.gba", 0x84E0C, 0x85234 - 0x84E0C
+    .word gCommonIndexedResourceArchive
     .word gWineryShopCatalog
     .incbin "baserom_jp.gba", 0x8523C, 0x85354 - 0x8523C
     .word gWineryShopCatalog
@@ -1465,7 +1491,8 @@ SelectBarleySchedule:
     .word gText_WineryShop_PurchaseComplete
     .incbin "baserom_jp.gba", 0x85724, 0x85798 - 0x85724
     .word gText_WineryShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x8579C, 0x85A44 - 0x8579C
+    .incbin "baserom_jp.gba", 0x8579C, 0x85A40 - 0x8579C
+    .word gCommonIndexedResourceArchive
     .word gSpecialMerchantShopCatalog
     .incbin "baserom_jp.gba", 0x85A48, 0x85BAC - 0x85A48
     .word gSpecialMerchantShopCatalog
@@ -1505,7 +1532,8 @@ SelectBarleySchedule:
     .word gText_SpecialMerchantShop_PurchaseCompleteShort
     .incbin "baserom_jp.gba", 0x8640C, 0x8660C - 0x8640C
     .word gBeachCafeShopMenu
-    .incbin "baserom_jp.gba", 0x86610, 0x867B4 - 0x86610
+    .incbin "baserom_jp.gba", 0x86610, 0x867B0 - 0x86610
+    .word gCommonIndexedResourceArchive
     .word gBeachCafeShopMenu
     .incbin "baserom_jp.gba", 0x867B8, 0x869E0 - 0x867B8
     .word gBeachCafeShopMenu
@@ -1517,9 +1545,15 @@ SelectBarleySchedule:
     .word gBeachCafeShopMenu
     .incbin "baserom_jp.gba", 0x86B30, 0x86B38 - 0x86B30
     .word gText_BeachCafeShop_OrderComplete
-    .incbin "baserom_jp.gba", 0x86B3C, 0x871D8 - 0x86B3C
+    .incbin "baserom_jp.gba", 0x86B3C, 0x86EE4 - 0x86B3C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x86EE8, 0x871D8 - 0x86EE8
     .word gBlacksmithCatalog
-    .incbin "baserom_jp.gba", 0x871DC, 0x875C0 - 0x871DC
+    .incbin "baserom_jp.gba", 0x871DC, 0x8740C - 0x871DC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x87410, 0x87434 - 0x87410
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x87438, 0x875C0 - 0x87438
     .word gText_Blacksmith_InsufficientGoldAdamantite
     .incbin "baserom_jp.gba", 0x875C4, 0x875E0 - 0x875C4
     .word gText_Blacksmith_InsufficientGoldOrichalc
@@ -1570,7 +1604,8 @@ SelectBarleySchedule:
     .word gText_Blacksmith_StartWork
     .incbin "baserom_jp.gba", 0x88490, 0x886F0 - 0x88490
     .word gText_Carpenter_InitialPageBreak
-    .incbin "baserom_jp.gba", 0x886F4, 0x88A18 - 0x886F4
+    .incbin "baserom_jp.gba", 0x886F4, 0x88A14 - 0x886F4
+    .word gCommonIndexedResourceArchive
     .word gCarpenterCatalog
     .incbin "baserom_jp.gba", 0x88A1C, 0x88BF8 - 0x88A1C
     .word gText_Carpenter_RebuildRequirements
@@ -1658,7 +1693,8 @@ SelectBarleySchedule:
     .word gText_LivestockShop_PageBreak
     .incbin "baserom_jp.gba", 0x8A0C8, 0x8A1F4 - 0x8A0C8
     .word gLivestockShopCatalog
-    .incbin "baserom_jp.gba", 0x8A1F8, 0x8A9E8 - 0x8A1F8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8A1FC, 0x8A9E8 - 0x8A1FC
     .word gLivestockShopCatalog
     .incbin "baserom_jp.gba", 0x8A9EC, 0x8AB00 - 0x8A9EC
     .word gText_LivestockShop_Empty
@@ -1771,27 +1807,83 @@ SelectBarleySchedule:
     .word gText_LivestockShop_Empty
     .word gText_LivestockShop_AnimalSalePrefix
     .word gText_LivestockShop_AnimalDelivery
-    .incbin "baserom_jp.gba", 0x8CB34, 0x8D0F0 - 0x8CB34
+    .incbin "baserom_jp.gba", 0x8CB34, 0x8CE3C - 0x8CB34
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CE40, 0x8CE90 - 0x8CE40
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CE94, 0x8CECC - 0x8CE94
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CED0, 0x8CEE8 - 0x8CED0
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CEEC, 0x8CEFC - 0x8CEEC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CF00, 0x8CF28 - 0x8CF00
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CF2C, 0x8CF40 - 0x8CF2C
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CF44, 0x8CF5C - 0x8CF44
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CF60, 0x8CFC0 - 0x8CF60
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8CFC4, 0x8D0F0 - 0x8CFC4
     .word gText_Fridge_EmptyDescription
-    .incbin "baserom_jp.gba", 0x8D0F4, 0x8D538 - 0x8D0F4
+    .incbin "baserom_jp.gba", 0x8D0F4, 0x8D3B8 - 0x8D0F4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8D3BC, 0x8D4F4 - 0x8D3BC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8D4F8, 0x8D538 - 0x8D4F8
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8D53C, 0x8D5F0 - 0x8D53C
+    .incbin "baserom_jp.gba", 0x8D53C, 0x8D5CC - 0x8D53C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8D5D0, 0x8D5F0 - 0x8D5D0
     .word gText_Fridge_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x8D5F4, 0x8D760 - 0x8D5F4
     .word gText_Fridge_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x8D764, 0x8D81C - 0x8D764
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8D820, 0x8DB64 - 0x8D820
+    .incbin "baserom_jp.gba", 0x8D820, 0x8DB0C - 0x8D820
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8DB10, 0x8DB64 - 0x8DB10
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8DB68, 0x8DC90 - 0x8DB68
+    .incbin "baserom_jp.gba", 0x8DB68, 0x8DC08 - 0x8DB68
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8DC0C, 0x8DC90 - 0x8DC0C
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8DC94, 0x8DDA0 - 0x8DC94
+    .incbin "baserom_jp.gba", 0x8DC94, 0x8DD64 - 0x8DC94
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8DD68, 0x8DDA0 - 0x8DD68
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8DDA4, 0x8DF8C - 0x8DDA4
+    .incbin "baserom_jp.gba", 0x8DDA4, 0x8DF4C - 0x8DDA4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8DF50, 0x8DF8C - 0x8DF50
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8DF90, 0x8E0E0 - 0x8DF90
+    .incbin "baserom_jp.gba", 0x8DF90, 0x8E048 - 0x8DF90
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8E04C, 0x8E0E0 - 0x8E04C
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8E0E4, 0x8EDA4 - 0x8E0E4
+    .incbin "baserom_jp.gba", 0x8E0E4, 0x8E1D4 - 0x8E0E4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8E1D8, 0x8E2BC - 0x8E1D8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8E2C0, 0x8E334 - 0x8E2C0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8E338, 0x8E540 - 0x8E338
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8E544, 0x8E6AC - 0x8E544
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8E6B0, 0x8E8B4 - 0x8E6B0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8E8B8, 0x8E958 - 0x8E8B8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8E95C, 0x8EAB0 - 0x8E95C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8EAB4, 0x8EB40 - 0x8EAB4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8EB44, 0x8EC90 - 0x8EB44
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8EC94, 0x8ED5C - 0x8EC94
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x8ED60, 0x8EDA4 - 0x8ED60
     .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
@@ -1837,32 +1929,104 @@ SelectBarleySchedule:
     .word gItemDiscardConfirmTextRef
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
-    .incbin "baserom_jp.gba", 0x90680, 0x90B20 - 0x90680
+    .incbin "baserom_jp.gba", 0x90680, 0x90808 - 0x90680
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9080C, 0x908C0 - 0x9080C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x908C4, 0x90918 - 0x908C4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9091C, 0x90958 - 0x9091C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9095C, 0x90974 - 0x9095C
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x90978, 0x90988 - 0x90978
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9098C, 0x909BC - 0x9098C
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x909C0, 0x909D4 - 0x909C0
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x909D8, 0x909F0 - 0x909D8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x909F4, 0x90B20 - 0x909F4
     .word gText_HomeStorage_EmptyDescription
     .incbin "baserom_jp.gba", 0x90B24, 0x90D58 - 0x90B24
     .word gText_HomeStorage_CategoryTools
     .word gText_HomeStorage_CategoryItems
-    .incbin "baserom_jp.gba", 0x90D60, 0x91430 - 0x90D60
+    .incbin "baserom_jp.gba", 0x90D60, 0x91180 - 0x90D60
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91184, 0x911D4 - 0x91184
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x911D8, 0x91210 - 0x911D8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91214, 0x9122C - 0x91214
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91230, 0x91240 - 0x91230
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91244, 0x9126C - 0x91244
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91270, 0x91284 - 0x91270
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91288, 0x912A0 - 0x91288
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x912A4, 0x91304 - 0x912A4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91308, 0x91430 - 0x91308
     .word gText_Shelf_EmptyDescription
-    .incbin "baserom_jp.gba", 0x91434, 0x91868 - 0x91434
+    .incbin "baserom_jp.gba", 0x91434, 0x916E4 - 0x91434
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x916E8, 0x91820 - 0x916E8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91824, 0x91868 - 0x91824
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x9186C, 0x9190C - 0x9186C
+    .incbin "baserom_jp.gba", 0x9186C, 0x918E8 - 0x9186C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x918EC, 0x9190C - 0x918EC
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x91910, 0x91A64 - 0x91910
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x91A68, 0x91B20 - 0x91A68
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x91B24, 0x91E48 - 0x91B24
+    .incbin "baserom_jp.gba", 0x91B24, 0x91DEC - 0x91B24
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91DF0, 0x91E48 - 0x91DF0
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_jp.gba", 0x91E4C, 0x91F48 - 0x91E4C
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x91F4C, 0x92034 - 0x91F4C
+    .incbin "baserom_jp.gba", 0x91F4C, 0x91FF8 - 0x91F4C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x91FFC, 0x92034 - 0x91FFC
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x92038, 0x9220C - 0x92038
+    .incbin "baserom_jp.gba", 0x92038, 0x921CC - 0x92038
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x921D0, 0x9220C - 0x921D0
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x92210, 0x92358 - 0x92210
+    .incbin "baserom_jp.gba", 0x92210, 0x922BC - 0x92210
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x922C0, 0x92358 - 0x922C0
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x9235C, 0x92EEC - 0x9235C
+    .incbin "baserom_jp.gba", 0x9235C, 0x92418 - 0x9235C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9241C, 0x92518 - 0x9241C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9251C, 0x92590 - 0x9251C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x92594, 0x927B4 - 0x92594
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x927B8, 0x928F4 - 0x927B8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x928F8, 0x92ABC - 0x928F8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x92AC0, 0x92B48 - 0x92AC0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x92B4C, 0x92C64 - 0x92B4C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x92C68, 0x92CDC - 0x92C68
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x92CE0, 0x92DF0 - 0x92CE0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x92DF4, 0x92EA4 - 0x92DF4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x92EA8, 0x92EEC - 0x92EA8
     .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
@@ -1890,20 +2054,58 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x933D4, 0x93684 - 0x933D4
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_jp.gba", 0x9368C, 0x93AE0 - 0x9368C
+    .incbin "baserom_jp.gba", 0x9368C, 0x938FC - 0x9368C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x93900, 0x93974 - 0x93900
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x93978, 0x93AE0 - 0x93978
     .word gText_ToolChest_EmptyDescription
     .incbin "baserom_jp.gba", 0x93AE4, 0x93C08 - 0x93AE4
     .word gItemDiscardCursedTextRef
-    .incbin "baserom_jp.gba", 0x93C0C, 0x93F34 - 0x93C0C
+    .incbin "baserom_jp.gba", 0x93C0C, 0x93EF8 - 0x93C0C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x93EFC, 0x93F34 - 0x93EFC
     .word gItemDiscardCursedTextRef
-    .incbin "baserom_jp.gba", 0x93F38, 0x942F8 - 0x93F38
+    .incbin "baserom_jp.gba", 0x93F38, 0x94134 - 0x93F38
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x94138, 0x941E4 - 0x94138
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x941E8, 0x942F8 - 0x941E8
     .word gItemDiscardCursedTextRef
-    .incbin "baserom_jp.gba", 0x942FC, 0x953C0 - 0x942FC
+    .incbin "baserom_jp.gba", 0x942FC, 0x94D2C - 0x942FC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x94D30, 0x94F60 - 0x94D30
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x94F64, 0x95070 - 0x94F64
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95074, 0x95104 - 0x95074
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95108, 0x9532C - 0x95108
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95330, 0x953C0 - 0x95330
     .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_jp.gba", 0x953C4, 0x9562C - 0x953C4
     .word gText_ToolChest_HeaderTools
     .word gText_ToolChest_Title
-    .incbin "baserom_jp.gba", 0x95634, 0x95E0C - 0x95634
+    .incbin "baserom_jp.gba", 0x95634, 0x95AF4 - 0x95634
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95AF8, 0x95BAC - 0x95AF8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95BB0, 0x95C04 - 0x95BB0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95C08, 0x95C44 - 0x95C08
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95C48, 0x95C60 - 0x95C48
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95C64, 0x95C74 - 0x95C64
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95C78, 0x95CA8 - 0x95C78
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95CAC, 0x95CC0 - 0x95CAC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95CC4, 0x95CDC - 0x95CC4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x95CE0, 0x95E0C - 0x95CE0
     .word gText_BlacksmithUpgrade_EmptyDescription
     .incbin "baserom_jp.gba", 0x95E10, 0x96244 - 0x95E10
     .word gText_BlacksmithUpgrade_Tools
@@ -1948,7 +2150,25 @@ SelectBarleySchedule:
     .word gText_BlacksmithUpgrade_ResultNo
     .incbin "baserom_jp.gba", 0x96D84, 0x96E6C - 0x96D84
     .word gText_BlacksmithUpgrade_CannotChangeMind
-    .incbin "baserom_jp.gba", 0x96E70, 0x97470 - 0x96E70
+    .incbin "baserom_jp.gba", 0x96E70, 0x97158 - 0x96E70
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9715C, 0x97210 - 0x9715C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x97214, 0x97268 - 0x97214
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9726C, 0x972A8 - 0x9726C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x972AC, 0x972C4 - 0x972AC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x972C8, 0x972D8 - 0x972C8
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x972DC, 0x9730C - 0x972DC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x97310, 0x97324 - 0x97310
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x97328, 0x97340 - 0x97328
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x97344, 0x97470 - 0x97344
     .word gText_GiftWrap_EmptyDescription
     .incbin "baserom_jp.gba", 0x97474, 0x97528 - 0x97474
     .word gText_GiftWrap_CannotWrap
@@ -1970,7 +2190,11 @@ SelectBarleySchedule:
     .word gText_GiftWrap_Confirm
     .word gText_GiftWrap_Yes
     .word gText_GiftWrap_No
-    .incbin "baserom_jp.gba", 0x976D4, 0x97994 - 0x976D4
+    .incbin "baserom_jp.gba", 0x976D4, 0x976FC - 0x976D4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x97700, 0x97750 - 0x97700
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x97754, 0x97994 - 0x97754
     .word gText_GiftWrap_Tools
     .word gText_GiftWrap_Items
     .incbin "baserom_jp.gba", 0x9799C, 0x97AA8 - 0x9799C
@@ -2138,13 +2362,19 @@ SelectBarleySchedule:
     .word gText_Cooking_WrappedGiftDescription
     .incbin "baserom_jp.gba", 0x9B164, 0x9B228 - 0x9B164
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9B22C, 0x9B360 - 0x9B22C
+    .incbin "baserom_jp.gba", 0x9B22C, 0x9B2B0 - 0x9B22C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9B2B4, 0x9B30C - 0x9B2B4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9B310, 0x9B360 - 0x9B310
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_jp.gba", 0x9B364, 0x9B39C - 0x9B364
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_jp.gba", 0x9B3A0, 0x9B480 - 0x9B3A0
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9B484, 0x9B768 - 0x9B484
+    .incbin "baserom_jp.gba", 0x9B484, 0x9B628 - 0x9B484
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9B62C, 0x9B768 - 0x9B62C
     .word gMenuGridTilePositions
     .incbin "baserom_jp.gba", 0x9B76C, 0x9BE00 - 0x9B76C
     .word gText_Cooking_Recipe_PageBreak
@@ -2191,18 +2421,22 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0x9CDCC, 0x9D598 - 0x9CDCC
     .word gText_Cooking_Recipe_Utensils
     .word gCookingRecipeUtensilIconIds
-    .incbin "baserom_jp.gba", 0x9D5A0, 0x9D5A4 - 0x9D5A0
+    .word gCommonIndexedResourceArchive
     .word gText_Cooking_Recipe_Ingredients
-    .incbin "baserom_jp.gba", 0x9D5A8, 0x9D9D4 - 0x9D5A8
+    .incbin "baserom_jp.gba", 0x9D5A8, 0x9D61C - 0x9D5A8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9D620, 0x9D9D4 - 0x9D620
     .word gText_Cooking_Recipe_Utensils
     .word gCookingRecipeUtensilIconIds
-    .incbin "baserom_jp.gba", 0x9D9DC, 0x9D9E8 - 0x9D9DC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0x9D9E0, 0x9D9E8 - 0x9D9E0
     .word gText_Cooking_Recipe_SelectionNames
     .incbin "baserom_jp.gba", 0x9D9EC, 0x9DF24 - 0x9D9EC
     .word gMenuGridPositions
     .incbin "baserom_jp.gba", 0x9DF28, 0x9E134 - 0x9DF28
     .word gText_Cooking_Recipe_UseIngredients
-    .incbin "baserom_jp.gba", 0x9E138, 0x9E49C - 0x9E138
+    .incbin "baserom_jp.gba", 0x9E138, 0x9E498 - 0x9E138
+    .word gCommonIndexedResourceArchive
     .word gText_Cooking_Recipe_Empty
     .incbin "baserom_jp.gba", 0x9E4A0, 0x9E4AC - 0x9E4A0
     .word gText_Cooking_Recipe_StorageHeader
@@ -2638,7 +2872,9 @@ SelectBarleySchedule:
     .incbin "baserom_jp.gba", 0xAC0CC, 0xAC108 - 0xAC0CC
     .word gMothersHillFrozenLakePatch
     .word gMountainCottageExteriorWinterPatch
-    .incbin "baserom_jp.gba", 0xAC110, 0xAD2A4 - 0xAC110
+    .incbin "baserom_jp.gba", 0xAC110, 0xAC154 - 0xAC110
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xAC158, 0xAD2A4 - 0xAC158
     .word gFarmShipmentBoxDepositTilePatch
     .word gFarmMailboxStyleTilePatch
     .word gFarmMailboxStylePaletteBanks
@@ -2662,7 +2898,9 @@ SelectBarleySchedule:
     .word gRoseSquareHorseRaceVisual
     .word gRoseSquareChickenFestivalVisual
     .word gRoseSquareRiceCakeFestivalVisual
-    .incbin "baserom_jp.gba", 0xAE12C, 0xAED5C - 0xAE12C
+    .incbin "baserom_jp.gba", 0xAE12C, 0xAE278 - 0xAE12C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xAE27C, 0xAED5C - 0xAE27C
     .word gRoseSquareNewYearsEveNoodlesVisual
     .word gRoseSquareHarvestFestivalVisual
     .word gRoseSquareCookingFestivalVisual
@@ -2682,9 +2920,14 @@ SelectBarleySchedule:
     .word gFieldRenderSeasonalRecordRanges
     .incbin "baserom_jp.gba", 0xAFAA0, 0xAFBC4 - 0xAFAA0
     .word gSavedMapFieldItemArchiveSelections
-    .incbin "baserom_jp.gba", 0xAFBC8, 0xB14C0 - 0xAFBC8
+    .incbin "baserom_jp.gba", 0xAFBC8, 0xB14B0 - 0xAFBC8
+    .word gActorIndexedResourceArchive
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xB14B8, 0xB14C0 - 0xB14B8
     .word gCharacterEmotionBubbleArchive
-    .incbin "baserom_jp.gba", 0xB14C4, 0xB2888 - 0xB14C4
+    .incbin "baserom_jp.gba", 0xB14C4, 0xB14CC - 0xB14C4
+    .word gWorldMapSpriteArchive
+    .incbin "baserom_jp.gba", 0xB14D0, 0xB2888 - 0xB14D0
     .word gWeddingUnavailableDates
     .incbin "baserom_jp.gba", 0xB288C, 0xB2908 - 0xB288C
     .word gPortraitIndexedResourceArchive
@@ -2692,7 +2935,9 @@ SelectBarleySchedule:
     .word gPortraitIndexedResourceArchive
     .incbin "baserom_jp.gba", 0xB2990, 0xB29C8 - 0xB2990
     .word gPortraitIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xB29CC, 0xB2FF0 - 0xB29CC
+    .incbin "baserom_jp.gba", 0xB29CC, 0xB2FE4 - 0xB29CC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xB2FE8, 0xB2FF0 - 0xB2FE8
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xB2FF4, 0xB447C - 0xB2FF4
     .word gAnimalCareInitialSpriteXPositions
@@ -2739,7 +2984,9 @@ SelectBarleySchedule:
     .word gAnimalCareInstructionPortraits
     .incbin "baserom_jp.gba", 0xB86AC, 0xB894C - 0xB86AC
     .word gText_ChickenFestival_EmptyEntrantName
-    .incbin "baserom_jp.gba", 0xB8950, 0xB8D9C - 0xB8950
+    .incbin "baserom_jp.gba", 0xB8950, 0xB8D90 - 0xB8950
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xB8D94, 0xB8D9C - 0xB8D94
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xB8DA0, 0xB8DA4 - 0xB8DA0
     .word gChickenFestivalRoundLabelArchive
@@ -2805,7 +3052,11 @@ SelectBarleySchedule:
     .word gUnk_080BB890LastValues
     .incbin "baserom_jp.gba", 0xC0C24, 0xC1D58 - 0xC0C24
     .word gChickenFestivalResultDecorationPositions
-    .incbin "baserom_jp.gba", 0xC1D5C, 0xC262C - 0xC1D5C
+    .incbin "baserom_jp.gba", 0xC1D5C, 0xC2618 - 0xC1D5C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xC261C, 0xC2624 - 0xC261C
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xC2628, 0xC262C - 0xC2628
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xC2630, 0xC432C - 0xC2630
     .word gHarvestingInstructionPortraitOrder
@@ -2852,7 +3103,9 @@ SelectBarleySchedule:
     .word gHarvestingSpriteAnimationOffsets
     .incbin "baserom_jp.gba", 0xC64D8, 0xC64F0 - 0xC64D8
     .word gHarvestingInstructionPortraits
-    .incbin "baserom_jp.gba", 0xC64F4, 0xC6B70 - 0xC64F4
+    .incbin "baserom_jp.gba", 0xC64F4, 0xC6B5C - 0xC64F4
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_jp.gba", 0xC6B60, 0xC6B70 - 0xC6B60
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xC6B74, 0xC94E0 - 0xC6B74
     .word gWateringInstructionPortraitOrder
@@ -3397,7 +3650,9 @@ ply_xswee:
     .word gSramImageSignature
     .incbin "baserom_us.gba", 0x3B0, 0xCC8 - 0x3B0
     .word gIntroSceneIndexedArchiveCompressed
-    .incbin "baserom_us.gba", 0xCCC, 0x1E30 - 0xCCC
+    .incbin "baserom_us.gba", 0xCCC, 0xCDC - 0xCCC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xCE0, 0x1E30 - 0xCE0
     .word gIntroSceneStartupBgTilemaps
     .incbin "baserom_us.gba", 0x1E34, 0x3B38 - 0x1E34
     .word gText_NewGameMenu2_Year
@@ -3851,7 +4106,8 @@ ply_xswee:
     .word gMenuEntryLabels
     .incbin "baserom_us.gba", 0x3C7CC, 0x3CA80 - 0x3C7CC
     .word gMapClockStatusHudSpriteArchive
-    .incbin "baserom_us.gba", 0x3CA84, 0x3CA90 - 0x3CA84
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x3CA88, 0x3CA90 - 0x3CA88
     .word gMapClockStatusGlyphTiles
     .incbin "baserom_us.gba", 0x3CA94, 0x3D124 - 0x3CA94
     .word gMapClockStatusGlyphTiles
@@ -4055,7 +4311,11 @@ SelectBarleySchedule:
     .word gText_Frisbee_TournamentScoreboard
     .incbin "baserom_us.gba", 0x542CC, 0x5488C - 0x542CC
     .word gAnimalFestivalRankingScoreTable
-    .incbin "baserom_us.gba", 0x54890, 0x54CF0 - 0x54890
+    .incbin "baserom_us.gba", 0x54890, 0x54CCC - 0x54890
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x54CD0, 0x54CE4 - 0x54CD0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x54CE8, 0x54CF0 - 0x54CE8
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0x54CF4, 0x55DD8 - 0x54CF4
     .word gText_Frisbee_ExplanationQuestion
@@ -4120,7 +4380,9 @@ SelectBarleySchedule:
     .word gAnimalFestivalRandomRangePairs
     .incbin "baserom_us.gba", 0x5AC64, 0x5AD18 - 0x5AC64
     .word gAnimalFestivalRandomRangePairs + 12
-    .incbin "baserom_us.gba", 0x5AD1C, 0x5C748 - 0x5AD1C
+    .incbin "baserom_us.gba", 0x5AD1C, 0x5B154 - 0x5AD1C
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x5B158, 0x5C748 - 0x5B158
     .word gText_HorseRace_BuyTicketDeclined
     .word gText_HorseRace_DeclineBet
     .word gText_HorseRace_AcceptBet
@@ -4394,7 +4656,8 @@ SelectBarleySchedule:
     .word gText_FarmStatus_Expenses
     .incbin "baserom_us.gba", 0x6AFBC, 0x6C1A4 - 0x6AFBC
     .word gText_FarmStatus_ToolLevelList
-    .incbin "baserom_us.gba", 0x6C1A8, 0x6C1B8 - 0x6C1A8
+    .incbin "baserom_us.gba", 0x6C1A8, 0x6C1B4 - 0x6C1A8
+    .word gCommonIndexedResourceArchive
     .word gText_FarmStatus_ToolUpgradeInProgress
     .incbin "baserom_us.gba", 0x6C1BC, 0x6C310 - 0x6C1BC
     .word gText_FarmStatus_ToolUpgradeAvailable
@@ -4527,11 +4790,15 @@ SelectBarleySchedule:
     .word gText_Records_FarmDegree
     .incbin "baserom_us.gba", 0x74C5C, 0x74C64 - 0x74C5C
     .word gText_Records_Points
-    .incbin "baserom_us.gba", 0x74C68, 0x75CA4 - 0x74C68
+    .incbin "baserom_us.gba", 0x74C68, 0x74DC8 - 0x74C68
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x74DCC, 0x75CA4 - 0x74DCC
     .word gText_Records_NumberShipped
     .incbin "baserom_us.gba", 0x75CA8, 0x75CB0 - 0x75CA8
     .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_us.gba", 0x75CB4, 0x762CC - 0x75CB4
+    .incbin "baserom_us.gba", 0x75CB4, 0x75E6C - 0x75CB4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x75E70, 0x762CC - 0x75E70
     .word gText_Records_Fishing
     .incbin "baserom_us.gba", 0x762D0, 0x762D8 - 0x762D0
     .word gText_Records_Name
@@ -4547,7 +4814,9 @@ SelectBarleySchedule:
     .word gText_Records_CentimeterUnit
     .incbin "baserom_us.gba", 0x7692C, 0x76A50 - 0x7692C
     .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_us.gba", 0x76A54, 0x76ED0 - 0x76A54
+    .incbin "baserom_us.gba", 0x76A54, 0x76BE4 - 0x76A54
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x76BE8, 0x76ED0 - 0x76BE8
     .word gText_Records_Separator
     .incbin "baserom_us.gba", 0x76ED4, 0x772FC - 0x76ED4
     .word gText_Records_Other
@@ -4569,7 +4838,9 @@ SelectBarleySchedule:
     .word gText_Records_CentimeterUnit
     .incbin "baserom_us.gba", 0x77D38, 0x77E5C - 0x77D38
     .word gText_Records_SecondsUnit
-    .incbin "baserom_us.gba", 0x77E60, 0x78230 - 0x77E60
+    .incbin "baserom_us.gba", 0x77E60, 0x78228 - 0x77E60
+    .word gActorIndexedResourceArchive
+    .word gCommonIndexedResourceArchive
     .word gRecordsScreenMinigameTaskResources
     .incbin "baserom_us.gba", 0x78234, 0x78244 - 0x78234
     .word gText_Records_IncomeExpenses
@@ -4665,7 +4936,8 @@ SelectBarleySchedule:
     .word gText_PoultryShop_PageBreak
     .incbin "baserom_us.gba", 0x80058, 0x8017C - 0x80058
     .word gPoultryShopCatalog
-    .incbin "baserom_us.gba", 0x80180, 0x80864 - 0x80180
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x80184, 0x80864 - 0x80184
     .word gPoultryShopCatalog
     .incbin "baserom_us.gba", 0x80868, 0x8086C - 0x80868
     .word gText_PoultryShop_Empty
@@ -4750,7 +5022,8 @@ SelectBarleySchedule:
     .word gText_PoultryShop_ChickenSold
     .incbin "baserom_us.gba", 0x81EB8, 0x82100 - 0x81EB8
     .word gSupermarketCropSeedCatalog
-    .incbin "baserom_us.gba", 0x82104, 0x8260C - 0x82104
+    .incbin "baserom_us.gba", 0x82104, 0x82608 - 0x82104
+    .word gCommonIndexedResourceArchive
     .word gSupermarketCropSeedCatalog
     .incbin "baserom_us.gba", 0x82610, 0x826A4 - 0x82610
     .word gSupermarketCropSeedCatalog
@@ -4778,7 +5051,9 @@ SelectBarleySchedule:
     .word gText_Supermarket_ThankYou
     .incbin "baserom_us.gba", 0x82B70, 0x82D24 - 0x82B70
     .word gSupermarketFoodCatalog
-    .incbin "baserom_us.gba", 0x82D28, 0x830E4 - 0x82D28
+    .incbin "baserom_us.gba", 0x82D28, 0x830DC - 0x82D28
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x830E0, 0x830E4 - 0x830E0
     .word gSupermarketFoodCatalog
     .incbin "baserom_us.gba", 0x830E8, 0x830FC - 0x830E8
     .word gText_Supermarket_BlankLinePair
@@ -4794,7 +5069,8 @@ SelectBarleySchedule:
     .word gText_Supermarket_FoodPurchaseConfirmation
     .incbin "baserom_us.gba", 0x83294, 0x83430 - 0x83294
     .word gClinicCatalog
-    .incbin "baserom_us.gba", 0x83434, 0x83720 - 0x83434
+    .incbin "baserom_us.gba", 0x83434, 0x8371C - 0x83434
+    .word gCommonIndexedResourceArchive
     .word gClinicCatalog
     .incbin "baserom_us.gba", 0x83724, 0x838A0 - 0x83724
     .word gClinicCatalog
@@ -4822,7 +5098,8 @@ SelectBarleySchedule:
     .word gText_Clinic_PurchaseComplete
     .incbin "baserom_us.gba", 0x83C30, 0x83E44 - 0x83C30
     .word gInnShopMenu
-    .incbin "baserom_us.gba", 0x83E48, 0x84074 - 0x83E48
+    .incbin "baserom_us.gba", 0x83E48, 0x84070 - 0x83E48
+    .word gCommonIndexedResourceArchive
     .word gInnShopMenu
     .incbin "baserom_us.gba", 0x84078, 0x842A0 - 0x84078
     .word gInnShopMenu
@@ -4838,7 +5115,8 @@ SelectBarleySchedule:
     .word gWonShopCatalog
     .incbin "baserom_us.gba", 0x84588, 0x845B0 - 0x84588
     .word gWonShopCatalog
-    .incbin "baserom_us.gba", 0x845B4, 0x846B4 - 0x845B4
+    .incbin "baserom_us.gba", 0x845B4, 0x846B0 - 0x845B4
+    .word gCommonIndexedResourceArchive
     .word gWonShopCatalog
     .incbin "baserom_us.gba", 0x846B8, 0x84B84 - 0x846B8
     .word gWonShopCatalog
@@ -4872,7 +5150,8 @@ SelectBarleySchedule:
     .word gText_WonShop_DeliveryMultiple
     .incbin "baserom_us.gba", 0x85240, 0x85268 - 0x85240
     .word gText_WonShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x8526C, 0x85698 - 0x8526C
+    .incbin "baserom_us.gba", 0x8526C, 0x85694 - 0x8526C
+    .word gCommonIndexedResourceArchive
     .word gWineryShopCatalog
     .incbin "baserom_us.gba", 0x8569C, 0x857B4 - 0x8569C
     .word gWineryShopCatalog
@@ -4896,7 +5175,8 @@ SelectBarleySchedule:
     .word gText_WineryShop_PurchaseComplete
     .incbin "baserom_us.gba", 0x85B74, 0x85BE8 - 0x85B74
     .word gText_WineryShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x85BEC, 0x85E94 - 0x85BEC
+    .incbin "baserom_us.gba", 0x85BEC, 0x85E90 - 0x85BEC
+    .word gCommonIndexedResourceArchive
     .word gSpecialMerchantShopCatalog
     .incbin "baserom_us.gba", 0x85E98, 0x85FFC - 0x85E98
     .word gSpecialMerchantShopCatalog
@@ -4936,7 +5216,8 @@ SelectBarleySchedule:
     .word gText_SpecialMerchantShop_PurchaseCompleteShort
     .incbin "baserom_us.gba", 0x8685C, 0x86A5C - 0x8685C
     .word gBeachCafeShopMenu
-    .incbin "baserom_us.gba", 0x86A60, 0x86C04 - 0x86A60
+    .incbin "baserom_us.gba", 0x86A60, 0x86C00 - 0x86A60
+    .word gCommonIndexedResourceArchive
     .word gBeachCafeShopMenu
     .incbin "baserom_us.gba", 0x86C08, 0x86E30 - 0x86C08
     .word gBeachCafeShopMenu
@@ -4948,9 +5229,15 @@ SelectBarleySchedule:
     .word gBeachCafeShopMenu
     .incbin "baserom_us.gba", 0x86F80, 0x86F88 - 0x86F80
     .word gText_BeachCafeShop_OrderComplete
-    .incbin "baserom_us.gba", 0x86F8C, 0x87628 - 0x86F8C
+    .incbin "baserom_us.gba", 0x86F8C, 0x87334 - 0x86F8C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x87338, 0x87628 - 0x87338
     .word gBlacksmithCatalog
-    .incbin "baserom_us.gba", 0x8762C, 0x87A10 - 0x8762C
+    .incbin "baserom_us.gba", 0x8762C, 0x8785C - 0x8762C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x87860, 0x87884 - 0x87860
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x87888, 0x87A10 - 0x87888
     .word gText_Blacksmith_InsufficientGoldAdamantite
     .incbin "baserom_us.gba", 0x87A14, 0x87A30 - 0x87A14
     .word gText_Blacksmith_InsufficientGoldOrichalc
@@ -5001,7 +5288,8 @@ SelectBarleySchedule:
     .word gText_Blacksmith_StartWork
     .incbin "baserom_us.gba", 0x888E0, 0x88B40 - 0x888E0
     .word gText_Carpenter_InitialPageBreak
-    .incbin "baserom_us.gba", 0x88B44, 0x88E68 - 0x88B44
+    .incbin "baserom_us.gba", 0x88B44, 0x88E64 - 0x88B44
+    .word gCommonIndexedResourceArchive
     .word gCarpenterCatalog
     .incbin "baserom_us.gba", 0x88E6C, 0x89048 - 0x88E6C
     .word gText_Carpenter_RebuildRequirements
@@ -5089,7 +5377,8 @@ SelectBarleySchedule:
     .word gText_LivestockShop_PageBreak
     .incbin "baserom_us.gba", 0x8A518, 0x8A644 - 0x8A518
     .word gLivestockShopCatalog
-    .incbin "baserom_us.gba", 0x8A648, 0x8AE38 - 0x8A648
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8A64C, 0x8AE38 - 0x8A64C
     .word gLivestockShopCatalog
     .incbin "baserom_us.gba", 0x8AE3C, 0x8AF50 - 0x8AE3C
     .word gText_LivestockShop_Empty
@@ -5204,27 +5493,83 @@ SelectBarleySchedule:
     .word gText_LivestockShop_AnimalSalePrefix
     .word gText_LivestockShop_AnimalDelivery
     .word gText_LivestockShop_AnimalDelivery_2
-    .incbin "baserom_us.gba", 0x8CFB8, 0x8D574 - 0x8CFB8
+    .incbin "baserom_us.gba", 0x8CFB8, 0x8D2C0 - 0x8CFB8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D2C4, 0x8D314 - 0x8D2C4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D318, 0x8D350 - 0x8D318
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D354, 0x8D36C - 0x8D354
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D370, 0x8D380 - 0x8D370
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D384, 0x8D3AC - 0x8D384
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D3B0, 0x8D3C4 - 0x8D3B0
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D3C8, 0x8D3E0 - 0x8D3C8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D3E4, 0x8D444 - 0x8D3E4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D448, 0x8D574 - 0x8D448
     .word gText_Fridge_EmptyDescription
-    .incbin "baserom_us.gba", 0x8D578, 0x8D9BC - 0x8D578
+    .incbin "baserom_us.gba", 0x8D578, 0x8D83C - 0x8D578
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D840, 0x8D978 - 0x8D840
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8D97C, 0x8D9BC - 0x8D97C
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8D9C0, 0x8DA74 - 0x8D9C0
+    .incbin "baserom_us.gba", 0x8D9C0, 0x8DA50 - 0x8D9C0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8DA54, 0x8DA74 - 0x8DA54
     .word gText_Fridge_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x8DA78, 0x8DBE4 - 0x8DA78
     .word gText_Fridge_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x8DBE8, 0x8DCA0 - 0x8DBE8
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8DCA4, 0x8DFE8 - 0x8DCA4
+    .incbin "baserom_us.gba", 0x8DCA4, 0x8DF90 - 0x8DCA4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8DF94, 0x8DFE8 - 0x8DF94
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8DFEC, 0x8E114 - 0x8DFEC
+    .incbin "baserom_us.gba", 0x8DFEC, 0x8E08C - 0x8DFEC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8E090, 0x8E114 - 0x8E090
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E118, 0x8E224 - 0x8E118
+    .incbin "baserom_us.gba", 0x8E118, 0x8E1E8 - 0x8E118
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8E1EC, 0x8E224 - 0x8E1EC
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E228, 0x8E410 - 0x8E228
+    .incbin "baserom_us.gba", 0x8E228, 0x8E3D0 - 0x8E228
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8E3D4, 0x8E410 - 0x8E3D4
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E414, 0x8E564 - 0x8E414
+    .incbin "baserom_us.gba", 0x8E414, 0x8E4CC - 0x8E414
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8E4D0, 0x8E564 - 0x8E4D0
     .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E568, 0x8F228 - 0x8E568
+    .incbin "baserom_us.gba", 0x8E568, 0x8E658 - 0x8E568
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8E65C, 0x8E740 - 0x8E65C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8E744, 0x8E7B8 - 0x8E744
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8E7BC, 0x8E9C4 - 0x8E7BC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8E9C8, 0x8EB30 - 0x8E9C8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8EB34, 0x8ED38 - 0x8EB34
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8ED3C, 0x8EDDC - 0x8ED3C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8EDE0, 0x8EF34 - 0x8EDE0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8EF38, 0x8EFC4 - 0x8EF38
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8EFC8, 0x8F114 - 0x8EFC8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8F118, 0x8F1E0 - 0x8F118
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x8F1E4, 0x8F228 - 0x8F1E4
     .word gItemDiscardConfirmTextRef
     .word gText_Fridge_Yes
     .word gText_Fridge_No
@@ -5270,32 +5615,104 @@ SelectBarleySchedule:
     .word gItemDiscardConfirmTextRef
     .word gText_HomeStorage_ConfirmationYes
     .word gText_HomeStorage_ConfirmationNo
-    .incbin "baserom_us.gba", 0x90B04, 0x90FA4 - 0x90B04
+    .incbin "baserom_us.gba", 0x90B04, 0x90C8C - 0x90B04
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90C90, 0x90D44 - 0x90C90
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90D48, 0x90D9C - 0x90D48
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90DA0, 0x90DDC - 0x90DA0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90DE0, 0x90DF8 - 0x90DE0
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90DFC, 0x90E0C - 0x90DFC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90E10, 0x90E40 - 0x90E10
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90E44, 0x90E58 - 0x90E44
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90E5C, 0x90E74 - 0x90E5C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x90E78, 0x90FA4 - 0x90E78
     .word gText_HomeStorage_EmptyDescription
     .incbin "baserom_us.gba", 0x90FA8, 0x911DC - 0x90FA8
     .word gText_HomeStorage_CategoryTools
     .word gText_HomeStorage_CategoryItems
-    .incbin "baserom_us.gba", 0x911E4, 0x918B4 - 0x911E4
+    .incbin "baserom_us.gba", 0x911E4, 0x91604 - 0x911E4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x91608, 0x91658 - 0x91608
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9165C, 0x91694 - 0x9165C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x91698, 0x916B0 - 0x91698
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x916B4, 0x916C4 - 0x916B4
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x916C8, 0x916F0 - 0x916C8
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x916F4, 0x91708 - 0x916F4
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9170C, 0x91724 - 0x9170C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x91728, 0x91788 - 0x91728
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9178C, 0x918B4 - 0x9178C
     .word gText_Shelf_EmptyDescription
-    .incbin "baserom_us.gba", 0x918B8, 0x91CEC - 0x918B8
+    .incbin "baserom_us.gba", 0x918B8, 0x91B68 - 0x918B8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x91B6C, 0x91CA4 - 0x91B6C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x91CA8, 0x91CEC - 0x91CA8
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x91CF0, 0x91D90 - 0x91CF0
+    .incbin "baserom_us.gba", 0x91CF0, 0x91D6C - 0x91CF0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x91D70, 0x91D90 - 0x91D70
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x91D94, 0x91EE8 - 0x91D94
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x91EEC, 0x91FA4 - 0x91EEC
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x91FA8, 0x922CC - 0x91FA8
+    .incbin "baserom_us.gba", 0x91FA8, 0x92270 - 0x91FA8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92274, 0x922CC - 0x92274
     .word gText_Shelf_WrappedGiftWarning
     .incbin "baserom_us.gba", 0x922D0, 0x923CC - 0x922D0
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x923D0, 0x924B8 - 0x923D0
+    .incbin "baserom_us.gba", 0x923D0, 0x9247C - 0x923D0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92480, 0x924B8 - 0x92480
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x924BC, 0x92690 - 0x924BC
+    .incbin "baserom_us.gba", 0x924BC, 0x92650 - 0x924BC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92654, 0x92690 - 0x92654
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x92694, 0x927DC - 0x92694
+    .incbin "baserom_us.gba", 0x92694, 0x92740 - 0x92694
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92744, 0x927DC - 0x92744
     .word gText_Shelf_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x927E0, 0x93370 - 0x927E0
+    .incbin "baserom_us.gba", 0x927E0, 0x9289C - 0x927E0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x928A0, 0x9299C - 0x928A0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x929A0, 0x92A14 - 0x929A0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92A18, 0x92C38 - 0x92A18
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92C3C, 0x92D78 - 0x92C3C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92D7C, 0x92F40 - 0x92D7C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92F44, 0x92FCC - 0x92F44
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x92FD0, 0x930E8 - 0x92FD0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x930EC, 0x93160 - 0x930EC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x93164, 0x93274 - 0x93164
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x93278, 0x93328 - 0x93278
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9332C, 0x93370 - 0x9332C
     .word gItemDiscardConfirmTextRef
     .word gText_Shelf_Yes
     .word gText_Shelf_No
@@ -5323,20 +5740,58 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x93858, 0x93B08 - 0x93858
     .word gText_Shelf_Yes
     .word gText_Shelf_No
-    .incbin "baserom_us.gba", 0x93B10, 0x93F64 - 0x93B10
+    .incbin "baserom_us.gba", 0x93B10, 0x93D80 - 0x93B10
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x93D84, 0x93DF8 - 0x93D84
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x93DFC, 0x93F64 - 0x93DFC
     .word gText_ToolChest_EmptyDescription
     .incbin "baserom_us.gba", 0x93F68, 0x9408C - 0x93F68
     .word gItemDiscardCursedTextRef
-    .incbin "baserom_us.gba", 0x94090, 0x943B8 - 0x94090
+    .incbin "baserom_us.gba", 0x94090, 0x9437C - 0x94090
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x94380, 0x943B8 - 0x94380
     .word gItemDiscardCursedTextRef
-    .incbin "baserom_us.gba", 0x943BC, 0x9477C - 0x943BC
+    .incbin "baserom_us.gba", 0x943BC, 0x945B8 - 0x943BC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x945BC, 0x94668 - 0x945BC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9466C, 0x9477C - 0x9466C
     .word gItemDiscardCursedTextRef
-    .incbin "baserom_us.gba", 0x94780, 0x95844 - 0x94780
+    .incbin "baserom_us.gba", 0x94780, 0x951B0 - 0x94780
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x951B4, 0x953E4 - 0x951B4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x953E8, 0x954F4 - 0x953E8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x954F8, 0x95588 - 0x954F8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9558C, 0x957B0 - 0x9558C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x957B4, 0x95844 - 0x957B4
     .word gItemDiscardCannotDiscardTextRef
     .incbin "baserom_us.gba", 0x95848, 0x95AB0 - 0x95848
     .word gText_ToolChest_HeaderTools
     .word gText_ToolChest_Title
-    .incbin "baserom_us.gba", 0x95AB8, 0x96290 - 0x95AB8
+    .incbin "baserom_us.gba", 0x95AB8, 0x95F78 - 0x95AB8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x95F7C, 0x96030 - 0x95F7C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x96034, 0x96088 - 0x96034
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9608C, 0x960C8 - 0x9608C
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x960CC, 0x960E4 - 0x960CC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x960E8, 0x960F8 - 0x960E8
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x960FC, 0x9612C - 0x960FC
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x96130, 0x96144 - 0x96130
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x96148, 0x96160 - 0x96148
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x96164, 0x96290 - 0x96164
     .word gText_BlacksmithUpgrade_EmptyDescription
     .incbin "baserom_us.gba", 0x96294, 0x966C4 - 0x96294
     .word gText_BlacksmithUpgrade_Tools
@@ -5383,7 +5838,25 @@ SelectBarleySchedule:
     .word gText_BlacksmithUpgrade_ResultNo
     .incbin "baserom_us.gba", 0x9726C, 0x97354 - 0x9726C
     .word gText_BlacksmithUpgrade_CannotChangeMind
-    .incbin "baserom_us.gba", 0x97358, 0x97958 - 0x97358
+    .incbin "baserom_us.gba", 0x97358, 0x97640 - 0x97358
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x97644, 0x976F8 - 0x97644
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x976FC, 0x97750 - 0x976FC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x97754, 0x97790 - 0x97754
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x97794, 0x977AC - 0x97794
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x977B0, 0x977C0 - 0x977B0
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x977C4, 0x977F4 - 0x977C4
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x977F8, 0x9780C - 0x977F8
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x97810, 0x97828 - 0x97810
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9782C, 0x97958 - 0x9782C
     .word gText_GiftWrap_EmptyDescription
     .incbin "baserom_us.gba", 0x9795C, 0x97A10 - 0x9795C
     .word gText_GiftWrap_CannotWrap
@@ -5405,7 +5878,11 @@ SelectBarleySchedule:
     .word gText_GiftWrap_Confirm
     .word gText_GiftWrap_Yes
     .word gText_GiftWrap_No
-    .incbin "baserom_us.gba", 0x97BBC, 0x97E7C - 0x97BBC
+    .incbin "baserom_us.gba", 0x97BBC, 0x97BE4 - 0x97BBC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x97BE8, 0x97C38 - 0x97BE8
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x97C3C, 0x97E7C - 0x97C3C
     .word gText_GiftWrap_Tools
     .word gText_GiftWrap_Items
     .incbin "baserom_us.gba", 0x97E84, 0x97F90 - 0x97E84
@@ -5575,13 +6052,19 @@ SelectBarleySchedule:
     .word gText_Cooking_WrappedGiftDescription_2
     .incbin "baserom_us.gba", 0x9B69C, 0x9B760 - 0x9B69C
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B764, 0x9B898 - 0x9B764
+    .incbin "baserom_us.gba", 0x9B764, 0x9B7E8 - 0x9B764
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9B7EC, 0x9B844 - 0x9B7EC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9B848, 0x9B898 - 0x9B848
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_us.gba", 0x9B89C, 0x9B8D4 - 0x9B89C
     .word gText_Cooking_Recipe_PageBreak
     .incbin "baserom_us.gba", 0x9B8D8, 0x9B9B8 - 0x9B8D8
     .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B9BC, 0x9BCA0 - 0x9B9BC
+    .incbin "baserom_us.gba", 0x9B9BC, 0x9BB60 - 0x9B9BC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9BB64, 0x9BCA0 - 0x9BB64
     .word gMenuGridTilePositions
     .incbin "baserom_us.gba", 0x9BCA4, 0x9C338 - 0x9BCA4
     .word gText_Cooking_Recipe_PageBreak
@@ -5628,18 +6111,22 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0x9D2F4, 0x9DAC4 - 0x9D2F4
     .word gText_Cooking_Recipe_Utensils
     .word gCookingRecipeUtensilIconIds
-    .incbin "baserom_us.gba", 0x9DACC, 0x9DAD0 - 0x9DACC
+    .word gCommonIndexedResourceArchive
     .word gText_Cooking_Recipe_Ingredients
-    .incbin "baserom_us.gba", 0x9DAD4, 0x9DEF4 - 0x9DAD4
+    .incbin "baserom_us.gba", 0x9DAD4, 0x9DB48 - 0x9DAD4
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9DB4C, 0x9DEF4 - 0x9DB4C
     .word gText_Cooking_Recipe_Utensils
     .word gCookingRecipeUtensilIconIds
-    .incbin "baserom_us.gba", 0x9DEFC, 0x9DF08 - 0x9DEFC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0x9DF00, 0x9DF08 - 0x9DF00
     .word gText_Cooking_Recipe_SelectionNames
     .incbin "baserom_us.gba", 0x9DF0C, 0x9E448 - 0x9DF0C
     .word gMenuGridPositions
     .incbin "baserom_us.gba", 0x9E44C, 0x9E658 - 0x9E44C
     .word gText_Cooking_Recipe_Ingredients
-    .incbin "baserom_us.gba", 0x9E65C, 0x9E9B0 - 0x9E65C
+    .incbin "baserom_us.gba", 0x9E65C, 0x9E9AC - 0x9E65C
+    .word gCommonIndexedResourceArchive
     .word gText_Cooking_Recipe_Empty
     .incbin "baserom_us.gba", 0x9E9B4, 0x9E9C0 - 0x9E9B4
     .word gText_Cooking_Recipe_StorageFridge
@@ -6075,7 +6562,9 @@ SelectBarleySchedule:
     .incbin "baserom_us.gba", 0xAC68C, 0xAC6C8 - 0xAC68C
     .word gMothersHillFrozenLakePatch
     .word gMountainCottageExteriorWinterPatch
-    .incbin "baserom_us.gba", 0xAC6D0, 0xAD864 - 0xAC6D0
+    .incbin "baserom_us.gba", 0xAC6D0, 0xAC714 - 0xAC6D0
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xAC718, 0xAD864 - 0xAC718
     .word gFarmShipmentBoxDepositTilePatch
     .word gFarmMailboxStyleTilePatch
     .word gFarmMailboxStylePaletteBanks
@@ -6099,7 +6588,9 @@ SelectBarleySchedule:
     .word gRoseSquareHorseRaceVisual
     .word gRoseSquareChickenFestivalVisual
     .word gRoseSquareRiceCakeFestivalVisual
-    .incbin "baserom_us.gba", 0xAE6EC, 0xAF31C - 0xAE6EC
+    .incbin "baserom_us.gba", 0xAE6EC, 0xAE838 - 0xAE6EC
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xAE83C, 0xAF31C - 0xAE83C
     .word gRoseSquareNewYearsEveNoodlesVisual
     .word gRoseSquareHarvestFestivalVisual
     .word gRoseSquareCookingFestivalVisual
@@ -6119,9 +6610,14 @@ SelectBarleySchedule:
     .word gFieldRenderSeasonalRecordRanges
     .incbin "baserom_us.gba", 0xB0060, 0xB0184 - 0xB0060
     .word gSavedMapFieldItemArchiveSelections
-    .incbin "baserom_us.gba", 0xB0188, 0xB1A80 - 0xB0188
+    .incbin "baserom_us.gba", 0xB0188, 0xB1A70 - 0xB0188
+    .word gActorIndexedResourceArchive
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xB1A78, 0xB1A80 - 0xB1A78
     .word gCharacterEmotionBubbleArchive
-    .incbin "baserom_us.gba", 0xB1A84, 0xB2E48 - 0xB1A84
+    .incbin "baserom_us.gba", 0xB1A84, 0xB1A8C - 0xB1A84
+    .word gWorldMapSpriteArchive
+    .incbin "baserom_us.gba", 0xB1A90, 0xB2E48 - 0xB1A90
     .word gWeddingUnavailableDates
     .incbin "baserom_us.gba", 0xB2E4C, 0xB2EC8 - 0xB2E4C
     .word gPortraitIndexedResourceArchive
@@ -6129,7 +6625,9 @@ SelectBarleySchedule:
     .word gPortraitIndexedResourceArchive
     .incbin "baserom_us.gba", 0xB2F50, 0xB2F88 - 0xB2F50
     .word gPortraitIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xB2F8C, 0xB35B0 - 0xB2F8C
+    .incbin "baserom_us.gba", 0xB2F8C, 0xB35A4 - 0xB2F8C
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xB35A8, 0xB35B0 - 0xB35A8
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xB35B4, 0xB4A3C - 0xB35B4
     .word gAnimalCareInitialSpriteXPositions
@@ -6176,7 +6674,9 @@ SelectBarleySchedule:
     .word gAnimalCareInstructionPortraits
     .incbin "baserom_us.gba", 0xB8C54, 0xB8EF4 - 0xB8C54
     .word gText_ChickenFestival_EmptyEntrantName
-    .incbin "baserom_us.gba", 0xB8EF8, 0xB9344 - 0xB8EF8
+    .incbin "baserom_us.gba", 0xB8EF8, 0xB9338 - 0xB8EF8
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xB933C, 0xB9344 - 0xB933C
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xB9348, 0xB934C - 0xB9348
     .word gChickenFestivalRoundLabelArchive
@@ -6266,7 +6766,11 @@ SelectBarleySchedule:
     .word gPortraitArchivePaletteTrailer + 0x100
     .incbin "baserom_us.gba", 0xC1C90, 0xC2300 - 0xC1C90
     .word gChickenFestivalResultDecorationPositions
-    .incbin "baserom_us.gba", 0xC2304, 0xC2BD4 - 0xC2304
+    .incbin "baserom_us.gba", 0xC2304, 0xC2BC0 - 0xC2304
+    .word gCommonIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xC2BC4, 0xC2BCC - 0xC2BC4
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xC2BD0, 0xC2BD4 - 0xC2BD0
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xC2BD8, 0xC48CC - 0xC2BD8
     .word gHarvestingInstructionPortraitOrder
@@ -6313,7 +6817,9 @@ SelectBarleySchedule:
     .word gHarvestingSpriteAnimationOffsets
     .incbin "baserom_us.gba", 0xC6A6C, 0xC6A84 - 0xC6A6C
     .word gHarvestingInstructionPortraits
-    .incbin "baserom_us.gba", 0xC6A88, 0xC7104 - 0xC6A88
+    .incbin "baserom_us.gba", 0xC6A88, 0xC70F0 - 0xC6A88
+    .word gActorIndexedResourceArchive
+    .incbin "baserom_us.gba", 0xC70F4, 0xC7104 - 0xC70F4
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xC7108, 0xC9A6C - 0xC7108
     .word gWateringInstructionPortraitOrder

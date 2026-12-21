@@ -161,3 +161,36 @@ graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp: GFX_TILE_C
 graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp: GFX_TILE_COUNT := 3736
 graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp \
     graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
+
+WORLD_SPRITE_DIRS := $(addprefix graphics/archives/,actors town_map_sprites object_icons)
+WORLD_SPRITE_GRAPHICS := $(patsubst %.bmp,%.4bpp,$(wildcard $(addsuffix /*.bmp,$(WORLD_SPRITE_DIRS)))) \
+    $(patsubst %.pal,%.gbapal,$(wildcard $(addsuffix /*.pal,$(WORLD_SPRITE_DIRS))))
+
+$(BUILD)/src/farm_map_graphics.o: $(WORLD_SPRITE_GRAPHICS)
+
+graphics/archives/actors/actor_animation_tiles_%.4bpp: graphics/archives/actors/actor_animation_tiles_%.bmp graphics/archives/actors/actor_animation_tiles_%.map $(GFX_TOOL) $(GRAPHICS_RULES)
+	@$(GFX_TOOL) $< $@ -tile_order $(word 2,$^)
+
+graphics/archives/object_icons/object_icon_tiles_00.4bpp: GFX_TILE_COUNT := 116
+graphics/archives/object_icons/object_icon_tiles_01.4bpp: GFX_TILE_COUNT := 181
+graphics/archives/object_icons/object_icon_tiles_02.4bpp: GFX_TILE_COUNT := 76
+graphics/archives/object_icons/object_icon_tiles_03.4bpp: GFX_TILE_COUNT := 68
+graphics/archives/object_icons/object_icon_tiles_04.4bpp: GFX_TILE_COUNT := 72
+graphics/archives/object_icons/object_icon_tiles_05.4bpp: GFX_TILE_COUNT := 92
+graphics/archives/object_icons/object_icon_tiles_06.4bpp: GFX_TILE_COUNT := 80
+graphics/archives/object_icons/object_icon_tiles_07.4bpp: GFX_TILE_COUNT := 84
+graphics/archives/object_icons/object_icon_tiles_08.4bpp: GFX_TILE_COUNT := 96
+graphics/archives/object_icons/object_icon_tiles_09.4bpp: GFX_TILE_COUNT := 68
+graphics/archives/object_icons/object_icon_tiles_10.4bpp: GFX_TILE_COUNT := 74
+graphics/archives/object_icons/object_icon_tiles_11.4bpp: GFX_TILE_COUNT := 64
+graphics/archives/object_icons/object_icon_tiles_12.4bpp: GFX_TILE_COUNT := 108
+graphics/archives/object_icons/object_icon_tiles_13.4bpp: GFX_TILE_COUNT := 303
+graphics/archives/object_icons/object_icon_tiles_14.4bpp: GFX_TILE_COUNT := 96
+graphics/archives/object_icons/object_icon_tiles_15.4bpp: GFX_TILE_COUNT := 74
+
+OBJ_ICON_TILES := $(patsubst %.bmp,%.4bpp,$(wildcard graphics/archives/object_icons/object_icon_tiles_*.bmp))
+OBJ_ICON_TALL_TILES := $(addprefix graphics/archives/object_icons/object_icon_tiles_,$(addsuffix .4bpp,01 10 13 15))
+
+graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp \
+    $(filter-out $(OBJ_ICON_TALL_TILES),$(OBJ_ICON_TILES)): GFX_METATILE := -mwidth 2 -mheight 2
+$(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
