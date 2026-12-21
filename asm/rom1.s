@@ -1,17 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global GetCalendarSeasonLabel__F6Season
-    .thumb_func
-GetCalendarSeasonLabel__F6Season:
-    .incbin "baserom_jp.gba", 0xE308, 0xE324 - 0xE308
-    .word gText_Calendar_SeasonNames
-    .global GetCalendarWeekdayLabel
-    .thumb_func
-GetCalendarWeekdayLabel:
-    .incbin "baserom_jp.gba", 0xE328, 0xE344 - 0xE328
-    .word gText_Calendar_WeekdayNames
-    .incbin "baserom_jp.gba", 0xE348, 0xE51C - 0xE348
+    .incbin "baserom_jp.gba", 0xE378, 0xE51C - 0xE378
     .global GetName__C6Farmer
     .thumb_func
 GetName__C6Farmer:
@@ -4605,17 +4595,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global GetCalendarSeasonLabel__F6Season
-    .thumb_func
-GetCalendarSeasonLabel__F6Season:
-    .incbin "baserom_us.gba", 0xE354, 0xE370 - 0xE354
-    .word gText_Calendar_SeasonNames
-    .global GetCalendarWeekdayLabel
-    .thumb_func
-GetCalendarWeekdayLabel:
-    .incbin "baserom_us.gba", 0xE374, 0xE390 - 0xE374
-    .word gText_Calendar_WeekdayNames
-    .incbin "baserom_us.gba", 0xE394, 0xE568 - 0xE394
+    .incbin "baserom_us.gba", 0xE3C4, 0xE568 - 0xE3C4
     .global GetName__C6Farmer
     .thumb_func
 GetName__C6Farmer:
