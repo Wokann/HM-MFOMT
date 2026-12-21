@@ -1,7 +1,7 @@
     .section .rodata
     .balign 4
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x10DE6C, 0x10FD18 - 0x10DE6C
+    .incbin "baserom_jp.gba", 0x10EF08, 0x10FD18 - 0x10EF08
     .global gFarmHouseBathroomDoorOpenPatch
 gFarmHouseBathroomDoorOpenPatch:
     .incbin "baserom_jp.gba", 0x10FD18, 0x10FD30 - 0x10FD18
@@ -93,7 +93,7 @@ gHotSpringEntranceDoorWinterClosedPatch:
 gHotSpringEntranceDoorWinterOpenPatch:
     .incbin "baserom_jp.gba", 0x1101C8, 0x1106D4 - 0x1101C8
 .else
-    .incbin "baserom_us.gba", 0x10DB1C, 0x10F9C8 - 0x10DB1C
+    .incbin "baserom_us.gba", 0x10EBB8, 0x10F9C8 - 0x10EBB8
     .global gFarmHouseBathroomDoorOpenPatch
 gFarmHouseBathroomDoorOpenPatch:
     .incbin "baserom_us.gba", 0x10F9C8, 0x10F9E0 - 0x10F9C8

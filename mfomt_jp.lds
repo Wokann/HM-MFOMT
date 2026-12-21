@@ -145,6 +145,9 @@ SECTIONS
         src/scene_calendar_core.o(.rodata);
         src/scene_calendar.o(.rodata);
         src/name_entry.o(.rodata);
+        src/fishing.o(.rodata);
+        src/fishing_area.o(.rodata);
+        src/time_of_day.o(.rodata);
         asm/after_name_entry.o(.rodata);
         src/scene_animal_care_minigame.o(.rodata);
         asm/after_scene_animal_care_minigame_2.o(.rodata);

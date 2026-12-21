@@ -2301,7 +2301,28 @@ SelectBarleySchedule:
     .word gText_Possessive_Child
     .incbin "baserom_jp.gba", 0xA89AC, 0xA89B0 - 0xA89AC
     .word gText_Possessive_Player
-    .incbin "baserom_jp.gba", 0xA89B4, 0xB14C0 - 0xA89B4
+    .incbin "baserom_jp.gba", 0xA89B4, 0xA8B98 - 0xA89B4
+    .word gFishingBiteDelaySeconds
+    .incbin "baserom_jp.gba", 0xA8B9C, 0xA8C30 - 0xA8B9C
+    .word gText_Fishing_NoCatch
+    .word gFishingCatchCategoryWeights
+    .incbin "baserom_jp.gba", 0xA8C38, 0xA8CC8 - 0xA8C38
+    .word gFishingCatchConfigurations + 2
+    .incbin "baserom_jp.gba", 0xA8CCC, 0xA8CD4 - 0xA8CCC
+    .word gFishingCatchConfigurations + 9
+    .incbin "baserom_jp.gba", 0xA8CD8, 0xA8CE0 - 0xA8CD8
+    .word gFishingCatchConfigurations + 16
+    .incbin "baserom_jp.gba", 0xA8CE4, 0xA8D40 - 0xA8CE4
+    .word gFishingCatchConfigurations + 23
+    .incbin "baserom_jp.gba", 0xA8D44, 0xA9114 - 0xA8D44
+    .word gFishingCatchArticleIds
+    .incbin "baserom_jp.gba", 0xA9118, 0xA9174 - 0xA9118
+    .word gFishingCatchConfigurations
+    .incbin "baserom_jp.gba", 0xA9178, 0xA92A8 - 0xA9178
+    .word gFishingAreaBoundaries
+    .incbin "baserom_jp.gba", 0xA92AC, 0xA92FC - 0xA92AC
+    .word gTimeOfDayTransitionTables
+    .incbin "baserom_jp.gba", 0xA9300, 0xB14C0 - 0xA9300
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_jp.gba", 0xB14C4, 0xB2FF0 - 0xB14C4
     .word gCharacterEmotionBubbleArchive
@@ -4965,7 +4986,28 @@ SelectBarleySchedule:
     .word gText_Possessive_Child
     .incbin "baserom_us.gba", 0xA8F6C, 0xA8F70 - 0xA8F6C
     .word gText_Possessive_Player
-    .incbin "baserom_us.gba", 0xA8F74, 0xB1A80 - 0xA8F74
+    .incbin "baserom_us.gba", 0xA8F74, 0xA9158 - 0xA8F74
+    .word gFishingBiteDelaySeconds
+    .incbin "baserom_us.gba", 0xA915C, 0xA91F0 - 0xA915C
+    .word gText_Fishing_NoCatch
+    .word gFishingCatchCategoryWeights
+    .incbin "baserom_us.gba", 0xA91F8, 0xA9288 - 0xA91F8
+    .word gFishingCatchConfigurations + 2
+    .incbin "baserom_us.gba", 0xA928C, 0xA9294 - 0xA928C
+    .word gFishingCatchConfigurations + 9
+    .incbin "baserom_us.gba", 0xA9298, 0xA92A0 - 0xA9298
+    .word gFishingCatchConfigurations + 16
+    .incbin "baserom_us.gba", 0xA92A4, 0xA9300 - 0xA92A4
+    .word gFishingCatchConfigurations + 23
+    .incbin "baserom_us.gba", 0xA9304, 0xA96D4 - 0xA9304
+    .word gFishingCatchArticleIds
+    .incbin "baserom_us.gba", 0xA96D8, 0xA9734 - 0xA96D8
+    .word gFishingCatchConfigurations
+    .incbin "baserom_us.gba", 0xA9738, 0xA9868 - 0xA9738
+    .word gFishingAreaBoundaries
+    .incbin "baserom_us.gba", 0xA986C, 0xA98BC - 0xA986C
+    .word gTimeOfDayTransitionTables
+    .incbin "baserom_us.gba", 0xA98C0, 0xB1A80 - 0xA98C0
     .word gCharacterEmotionBubbleArchive
     .incbin "baserom_us.gba", 0xB1A84, 0xB35B0 - 0xB1A84
     .word gCharacterEmotionBubbleArchive
