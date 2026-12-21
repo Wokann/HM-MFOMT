@@ -1,34 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global InitializeInterrupts
-    .thumb_func
-InitializeInterrupts:
-    .incbin "baserom_jp.gba", 0x4D8, 0x520 - 0x4D8
-    .global AcknowledgeAndEnableInterrupts
-    .thumb_func
-AcknowledgeAndEnableInterrupts:
-    .incbin "baserom_jp.gba", 0x520, 0x53C - 0x520
-    .global DisableInterrupts
-    .thumb_func
-DisableInterrupts:
-    .incbin "baserom_jp.gba", 0x53C, 0x5E8 - 0x53C
-    .global __builtin_new
-    .thumb_func
-__builtin_new:
-    .incbin "baserom_jp.gba", 0x5E8, 0x654 - 0x5E8
-    .global __10SramAccess
-    .thumb_func
-__10SramAccess:
-    .incbin "baserom_jp.gba", 0x654, 0x6B8 - 0x654
-    .global Write__10SramAccessUiPCvUi
-    .thumb_func
-Write__10SramAccessUiPCvUi:
-    .incbin "baserom_jp.gba", 0x6B8, 0x6F8 - 0x6B8
-    .global Read__10SramAccessPvUiUi
-    .thumb_func
-Read__10SramAccessPvUiUi:
-    .incbin "baserom_jp.gba", 0x6F8, 0x840 - 0x6F8
+    .incbin "baserom_jp.gba", 0x800, 0x840 - 0x800
     .global SceneMain
     .thumb_func
 SceneMain:
@@ -4153,7 +4126,15 @@ SelectBarleySchedule:
     .global InitializeGameHeap
     .thumb_func
 InitializeGameHeap:
-    .incbin "baserom_jp.gba", 0xD79CC, 0xD8554 - 0xD79CC
+    .incbin "baserom_jp.gba", 0xD79CC, 0xD79E4 - 0xD79CC
+    .global malloc
+    .thumb_func
+malloc:
+    .incbin "baserom_jp.gba", 0xD79E4, 0xD7A4C - 0xD79E4
+    .global free
+    .thumb_func
+free:
+    .incbin "baserom_jp.gba", 0xD7A4C, 0xD8554 - 0xD7A4C
     .word gFontSpecialGlyph81CD
     .incbin "baserom_jp.gba", 0xD8558, 0xD8574 - 0xD8558
     .word gFontSingleByteGlyphIndices
@@ -4166,7 +4147,11 @@ InitializeGameHeap:
     .global ExchangeInterruptHandler
     .thumb_func
 ExchangeInterruptHandler:
-    .incbin "baserom_jp.gba", 0xD8748, 0xD9108 - 0xD8748
+    .incbin "baserom_jp.gba", 0xD8748, 0xD8758 - 0xD8748
+    .global ExchangeInterruptNestingMask
+    .thumb_func
+ExchangeInterruptNestingMask:
+    .incbin "baserom_jp.gba", 0xD8758, 0xD9108 - 0xD8758
     .global RealClear64byte
     .thumb_func
 RealClear64byte:
@@ -4393,11 +4378,31 @@ ply_xleng:
     .global ply_xswee
     .thumb_func
 ply_xswee:
-    .incbin "baserom_jp.gba", 0xDAE6C, 0xDAE98 - 0xDAE6C
+    .incbin "baserom_jp.gba", 0xDAE6C, 0xDAE90 - 0xDAE6C
+    .global IntrWait
+    .thumb_func
+IntrWait:
+    .incbin "baserom_jp.gba", 0xDAE90, 0xDAE98 - 0xDAE90
     .global SoftReset
     .thumb_func
 SoftReset:
-    .incbin "baserom_jp.gba", 0xDAE98, 0xDB050 - 0xDAE98
+    .incbin "baserom_jp.gba", 0xDAE98, 0xDAED8 - 0xDAE98
+    .global ReadSramFast
+    .thumb_func
+ReadSramFast:
+    .incbin "baserom_jp.gba", 0xDAED8, 0xDB010 - 0xDAED8
+    .global WriteSramFastAndVerify
+    .thumb_func
+WriteSramFastAndVerify:
+    .incbin "baserom_jp.gba", 0xDB010, 0xDB048 - 0xDB010
+    .global _call_via_r0
+    .thumb_func
+_call_via_r0:
+    .incbin "baserom_jp.gba", 0xDB048, 0xDB04C - 0xDB048
+    .global _call_via_r1
+    .thumb_func
+_call_via_r1:
+    .incbin "baserom_jp.gba", 0xDB04C, 0xDB050 - 0xDB04C
     .global _call_via_r2
     .thumb_func
 _call_via_r2:
@@ -4543,34 +4548,7 @@ memcmp:
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .global InitializeInterrupts
-    .thumb_func
-InitializeInterrupts:
-    .incbin "baserom_us.gba", 0x4D8, 0x520 - 0x4D8
-    .global AcknowledgeAndEnableInterrupts
-    .thumb_func
-AcknowledgeAndEnableInterrupts:
-    .incbin "baserom_us.gba", 0x520, 0x53C - 0x520
-    .global DisableInterrupts
-    .thumb_func
-DisableInterrupts:
-    .incbin "baserom_us.gba", 0x53C, 0x5E8 - 0x53C
-    .global __builtin_new
-    .thumb_func
-__builtin_new:
-    .incbin "baserom_us.gba", 0x5E8, 0x654 - 0x5E8
-    .global __10SramAccess
-    .thumb_func
-__10SramAccess:
-    .incbin "baserom_us.gba", 0x654, 0x6B8 - 0x654
-    .global Write__10SramAccessUiPCvUi
-    .thumb_func
-Write__10SramAccessUiPCvUi:
-    .incbin "baserom_us.gba", 0x6B8, 0x6F8 - 0x6B8
-    .global Read__10SramAccessPvUiUi
-    .thumb_func
-Read__10SramAccessPvUiUi:
-    .incbin "baserom_us.gba", 0x6F8, 0x840 - 0x6F8
+    .incbin "baserom_us.gba", 0x800, 0x840 - 0x800
     .global SceneMain
     .thumb_func
 SceneMain:
@@ -8695,7 +8673,15 @@ SelectBarleySchedule:
     .global InitializeGameHeap
     .thumb_func
 InitializeGameHeap:
-    .incbin "baserom_us.gba", 0xD7DEC, 0xD89C4 - 0xD7DEC
+    .incbin "baserom_us.gba", 0xD7DEC, 0xD7E04 - 0xD7DEC
+    .global malloc
+    .thumb_func
+malloc:
+    .incbin "baserom_us.gba", 0xD7E04, 0xD7E6C - 0xD7E04
+    .global free
+    .thumb_func
+free:
+    .incbin "baserom_us.gba", 0xD7E6C, 0xD89C4 - 0xD7E6C
     .word gFontSpecialGlyphBlocks
     .incbin "baserom_us.gba", 0xD89C8, 0xD8A40 - 0xD89C8
     .word gFontSpecialGlyphC3
@@ -8710,7 +8696,11 @@ InitializeGameHeap:
     .global ExchangeInterruptHandler
     .thumb_func
 ExchangeInterruptHandler:
-    .incbin "baserom_us.gba", 0xD8C34, 0xD95F4 - 0xD8C34
+    .incbin "baserom_us.gba", 0xD8C34, 0xD8C44 - 0xD8C34
+    .global ExchangeInterruptNestingMask
+    .thumb_func
+ExchangeInterruptNestingMask:
+    .incbin "baserom_us.gba", 0xD8C44, 0xD95F4 - 0xD8C44
     .global RealClear64byte
     .thumb_func
 RealClear64byte:
@@ -8937,11 +8927,31 @@ ply_xleng:
     .global ply_xswee
     .thumb_func
 ply_xswee:
-    .incbin "baserom_us.gba", 0xDB358, 0xDB384 - 0xDB358
+    .incbin "baserom_us.gba", 0xDB358, 0xDB37C - 0xDB358
+    .global IntrWait
+    .thumb_func
+IntrWait:
+    .incbin "baserom_us.gba", 0xDB37C, 0xDB384 - 0xDB37C
     .global SoftReset
     .thumb_func
 SoftReset:
-    .incbin "baserom_us.gba", 0xDB384, 0xDB53C - 0xDB384
+    .incbin "baserom_us.gba", 0xDB384, 0xDB3C4 - 0xDB384
+    .global ReadSramFast
+    .thumb_func
+ReadSramFast:
+    .incbin "baserom_us.gba", 0xDB3C4, 0xDB4FC - 0xDB3C4
+    .global WriteSramFastAndVerify
+    .thumb_func
+WriteSramFastAndVerify:
+    .incbin "baserom_us.gba", 0xDB4FC, 0xDB534 - 0xDB4FC
+    .global _call_via_r0
+    .thumb_func
+_call_via_r0:
+    .incbin "baserom_us.gba", 0xDB534, 0xDB538 - 0xDB534
+    .global _call_via_r1
+    .thumb_func
+_call_via_r1:
+    .incbin "baserom_us.gba", 0xDB538, 0xDB53C - 0xDB538
     .global _call_via_r2
     .thumb_func
 _call_via_r2:

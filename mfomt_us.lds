@@ -30,6 +30,10 @@ SECTIONS
         src/crt0.o(.text);
         src/main.o(.text);
         src/sram_image.o(.text);
+        src/interrupt.o(.text);
+        src/new.o(.text);
+        src/pure_virtual.o(.text);
+        src/sram_access.o(.text);
         asm/rom1.o(.text);
     } > ROM
 
@@ -400,6 +404,7 @@ SECTIONS
     .iwram 0x03000490 :
     {
         src/main.o(.text.iwram);
+        src/new.o(.data.iwram);
         asm/iwram.o(.text);
     } > IWRAM AT> ROM = 0xFF
 
