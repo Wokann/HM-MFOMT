@@ -35,11 +35,11 @@ $(BUILD)/src/graphics.o: graphics/others/clock_font/tail.bin
 endif
 
 # Resolve regional files in the preprocessed INCBIN paths.
-REGIONAL_IMAGES := $(wildcard graphics/*/*/*.$(REGION).bmp graphics/*/*/*.$(REGION).pal)
+REGIONAL_IMAGES := $(wildcard graphics/*/*/*.$(REGION).bmp graphics/*/*/*.$(REGION).pal graphics/*/*/*.$(REGION).map)
 GFX_SELECTION := $(BUILD)/graphics.sed
 $(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
 	@mkdir -p $(@D)
-	@printf '%s\n' $(foreach f,$(sort $(basename $(REGIONAL_IMAGES))),'s@"$(basename $(f))\.\([148]bpp\|gbapal\)"@"$(f).\1"@g') > $@
+	@printf '%s\n' $(foreach f,$(sort $(basename $(REGIONAL_IMAGES))),'s@"$(basename $(f))\.\([148]bpp\|gbapal\|map\)\(\.lz\)\?"@"$(f).\1\2"@g') > $@
 
 %.4bpp: %.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(GFX_METATILE) $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
@@ -121,6 +121,22 @@ $(INTRO_TILEMAPS_SOURCE_DIR)/frame_09_bg3.map.lz: FOMT_LZ_ENCODE := encode-lz1 4
 %.lz: % $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	@$(if $(FOMT_LZ_ENCODE),$(FOMT_LZ_TOOL) $(firstword $(FOMT_LZ_ENCODE)) $< $@ $(wordlist 2,99,$(FOMT_LZ_ENCODE)),$(error Missing FoMT codec parameters for $@))
 
+CALENDAR_BG_DIR := graphics/others/calendar_background
+INTRO_CREDITS_BG_SOURCE_DIR := graphics/others/intro_credits_background
+INTRO_CREDITS_BG_CHARACTER_TILES := $(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_tiles.us.4bpp
+INTRO_CREDITS_BG_CHARACTER_TRAILER := $(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_tiles_trailer.bin
+$(CALENDAR_BG_DIR)/calendar_background_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 125
+$(CALENDAR_BG_DIR)/calendar_background_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1234679
+$(CALENDAR_BG_DIR)/calendar_background_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1234679
+$(CALENDAR_BG_DIR)/calendar_background_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,5,6,8,10,12
+graphics/others/intro_startup/startup_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,14 --greedy --tie=exchange
+$(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,9
+$(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_layer_1.us.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz0 1,10
+$(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_tiles.jp.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,9,11 --tie=last
+$(INTRO_CREDITS_BG_SOURCE_DIR)/credits_background_layer_1.jp.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,9 --tie=last
+$(INTRO_CREDITS_BG_CHARACTER_TILES).lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,10,12 --greedy --tie=exchange --tail=$(INTRO_CREDITS_BG_CHARACTER_TRAILER)
+$(INTRO_CREDITS_BG_CHARACTER_TILES).lz: $(INTRO_CREDITS_BG_CHARACTER_TRAILER)
+
 INTRO_STARTUP := graphics/others/intro_startup
 INTRO_MAPS := $(patsubst %.map,%.map.lz,$(wildcard $(INTRO_STARTUP)/*.map))
 
@@ -132,7 +148,7 @@ $(INTRO_STARTUP)/bg3.map.lz: OPTIONS := 3,7,10 --tie=quick
 $(INTRO_MAPS): %.map.lz: %.map $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	$(FOMT_LZ_TOOL) encode-huff4-lz3 $< $@ $(OPTIONS)
 
-$(BUILD)/src/intro_graphics.o: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(TITLE_ARCHIVE).lz"'
+$(BUILD)/src/intro_graphics.o $(BUILD)/src/intro_graphics.assets.mk: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(TITLE_ARCHIVE).lz"'
 $(BUILD)/src/intro_graphics.o: $(TITLE_ARCHIVE).lz $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS)
 
 RECORDS_ICON_DIR := graphics/others/records_minigame_icons
@@ -175,7 +191,7 @@ graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp \
 $(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
 
 MAP_DATA_SOURCE_DIR := graphics/maps
-MAP_GRAPHICS_OBJECTS := $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/opening_map_graphics.o $(BUILD)/src/map_graphics.o
+MAP_GRAPHICS_OBJECTS := $(BUILD)/src/intro_graphics.o $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/opening_map_graphics.o $(BUILD)/src/map_graphics.o
 ifeq ($(REGION),jp)
 MAP_GRAPHICS_OBJECTS += $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
 endif

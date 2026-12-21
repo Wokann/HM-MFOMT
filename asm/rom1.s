@@ -14,9 +14,18 @@ _start:
     .word gSramImageSignature
     .incbin "baserom_jp.gba", 0x3B0, 0xCC8 - 0x3B0
     .word gIntroSceneIndexedArchiveCompressed
-    .incbin "baserom_jp.gba", 0xCCC, 0xCDC - 0xCCC
+    .incbin "baserom_jp.gba", 0xCCC, 0xCD4 - 0xCCC
+    .word gIntroSceneSmallIndexedArchive
+    .incbin "baserom_jp.gba", 0xCD8, 0xCDC - 0xCD8
     .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xCE0, 0x1E30 - 0xCE0
+    .incbin "baserom_jp.gba", 0xCE0, 0xFFC - 0xCE0
+    .word gSharedSceneBackgroundTiles
+    .word gSharedSceneBackgroundPalette
+    .word gSharedSceneBackgroundLayer1Tilemap
+    .incbin "baserom_jp.gba", 0x1008, 0x1DD8 - 0x1008
+    .word gIntroSceneStartupTiles
+    .word gIntroSceneStartupPaletteBanks
+    .incbin "baserom_jp.gba", 0x1DE0, 0x1E30 - 0x1DE0
     .word gIntroSceneStartupBgTilemaps
     .incbin "baserom_jp.gba", 0x1E34, 0x3B50 - 0x1E34
     .word gText_NewGameStatus_YearSuffix
@@ -1299,7 +1308,12 @@ SelectBarleySchedule:
     .word gScrollMenuDigitGlyphs
     .incbin "baserom_jp.gba", 0x7ABF4, 0x7BEB0 - 0x7ABF4
     .word gStaffCreditsLines
-    .incbin "baserom_jp.gba", 0x7BEB4, 0x7CAE4 - 0x7BEB4
+    .incbin "baserom_jp.gba", 0x7BEB4, 0x7C310 - 0x7BEB4
+    .word gSharedSceneBackgroundTiles
+    .incbin "baserom_jp.gba", 0x7C314, 0x7C318 - 0x7C314
+    .word gSharedSceneBackgroundPalette
+    .word gSharedSceneBackgroundLayer1Tilemap
+    .incbin "baserom_jp.gba", 0x7C320, 0x7CAE4 - 0x7C320
     .word gTownMapHotspots
     .incbin "baserom_jp.gba", 0x7CAE8, 0x7CB0C - 0x7CAE8
     .word gTownMapHotspots + 40
@@ -1657,7 +1671,9 @@ SelectBarleySchedule:
     .word gCommonIndexedResourceArchive
     .incbin "baserom_jp.gba", 0x87410, 0x87434 - 0x87410
     .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x87438, 0x875C0 - 0x87438
+    .incbin "baserom_jp.gba", 0x87438, 0x87488 - 0x87438
+    .word gBlacksmithCheeseMakerArchive
+    .incbin "baserom_jp.gba", 0x8748C, 0x875C0 - 0x8748C
     .word gText_Blacksmith_InsufficientGoldAdamantite
     .incbin "baserom_jp.gba", 0x875C4, 0x875E0 - 0x875C4
     .word gText_Blacksmith_InsufficientGoldOrichalc
@@ -2687,7 +2703,13 @@ SelectBarleySchedule:
     .word gText_Calendar_Festival_WeddingAnniversary
     .incbin "baserom_jp.gba", 0xA77CC, 0xA77EC - 0xA77CC
     .word gText_Calendar_Festival_NoPlans
-    .incbin "baserom_jp.gba", 0xA77F0, 0xA7E54 - 0xA77F0
+    .incbin "baserom_jp.gba", 0xA77F0, 0xA7C1C - 0xA77F0
+    .word gUiSceneBackgroundLayer0Tilemap
+    .word gUiSceneBackgroundLayer1Tilemap
+    .word gUiSceneBackgroundLayer2Tilemap
+    .word gUiSceneBackgroundTiles
+    .word gCalendarBackgroundPalette
+    .incbin "baserom_jp.gba", 0xA7C30, 0xA7E54 - 0xA7C30
     .word gCalendarFestivalDates
     .incbin "baserom_jp.gba", 0xA7E58, 0xA8988 - 0xA7E58
     .word gText_Possessive_Horse
@@ -3937,9 +3959,18 @@ ply_xswee:
     .word gSramImageSignature
     .incbin "baserom_us.gba", 0x3B0, 0xCC8 - 0x3B0
     .word gIntroSceneIndexedArchiveCompressed
-    .incbin "baserom_us.gba", 0xCCC, 0xCDC - 0xCCC
+    .incbin "baserom_us.gba", 0xCCC, 0xCD4 - 0xCCC
+    .word gIntroSceneSmallIndexedArchive
+    .incbin "baserom_us.gba", 0xCD8, 0xCDC - 0xCD8
     .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xCE0, 0x1E30 - 0xCE0
+    .incbin "baserom_us.gba", 0xCE0, 0xFFC - 0xCE0
+    .word gSharedSceneBackgroundTiles
+    .word gSharedSceneBackgroundPalette
+    .word gSharedSceneBackgroundLayer1Tilemap
+    .incbin "baserom_us.gba", 0x1008, 0x1DD8 - 0x1008
+    .word gIntroSceneStartupTiles
+    .word gIntroSceneStartupPaletteBanks
+    .incbin "baserom_us.gba", 0x1DE0, 0x1E30 - 0x1DE0
     .word gIntroSceneStartupBgTilemaps
     .incbin "baserom_us.gba", 0x1E34, 0x3B38 - 0x1E34
     .word gText_NewGameMenu2_Year
@@ -5223,7 +5254,12 @@ SelectBarleySchedule:
     .word gScrollMenuDigitGlyphs
     .incbin "baserom_us.gba", 0x7B008, 0x7C2EC - 0x7B008
     .word gStaffCreditsLines
-    .incbin "baserom_us.gba", 0x7C2F0, 0x7CF24 - 0x7C2F0
+    .incbin "baserom_us.gba", 0x7C2F0, 0x7C750 - 0x7C2F0
+    .word gSharedSceneBackgroundTiles
+    .incbin "baserom_us.gba", 0x7C754, 0x7C758 - 0x7C754
+    .word gSharedSceneBackgroundPalette
+    .word gSharedSceneBackgroundLayer0Tilemap
+    .incbin "baserom_us.gba", 0x7C760, 0x7CF24 - 0x7C760
     .word gTownMapHotspots
     .incbin "baserom_us.gba", 0x7CF28, 0x7CF4C - 0x7CF28
     .word gTownMapHotspots + 40
@@ -5580,7 +5616,9 @@ SelectBarleySchedule:
     .word gCommonIndexedResourceArchive
     .incbin "baserom_us.gba", 0x87860, 0x87884 - 0x87860
     .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x87888, 0x87A10 - 0x87888
+    .incbin "baserom_us.gba", 0x87888, 0x878D8 - 0x87888
+    .word gBlacksmithCheeseMakerArchive
+    .incbin "baserom_us.gba", 0x878DC, 0x87A10 - 0x878DC
     .word gText_Blacksmith_InsufficientGoldAdamantite
     .incbin "baserom_us.gba", 0x87A14, 0x87A30 - 0x87A14
     .word gText_Blacksmith_InsufficientGoldOrichalc
@@ -6616,7 +6654,13 @@ SelectBarleySchedule:
     .word gText_Calendar_Festival_WeddingAnniversary
     .incbin "baserom_us.gba", 0xA7D8C, 0xA7DAC - 0xA7D8C
     .word gText_Calendar_Festival_NoPlans
-    .incbin "baserom_us.gba", 0xA7DB0, 0xA8414 - 0xA7DB0
+    .incbin "baserom_us.gba", 0xA7DB0, 0xA81DC - 0xA7DB0
+    .word gUiSceneBackgroundLayer0Tilemap
+    .word gUiSceneBackgroundLayer1Tilemap
+    .word gUiSceneBackgroundLayer2Tilemap
+    .word gUiSceneBackgroundTiles
+    .word gCalendarBackgroundPalette
+    .incbin "baserom_us.gba", 0xA81F0, 0xA8414 - 0xA81F0
     .word gCalendarFestivalDates
     .incbin "baserom_us.gba", 0xA8418, 0xA8F48 - 0xA8418
     .word gText_Possessive_Horse

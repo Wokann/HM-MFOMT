@@ -53,3 +53,28 @@ const u8 gIntroSceneStartupBg1Tilemap[] = INCBIN_U8("graphics/others/intro_start
 const u8 gIntroSceneStartupBg2Tilemap[] = INCBIN_U8("graphics/others/intro_startup/bg2.map.lz");
 
 const u8 gIntroSceneStartupBg3Tilemap[] = INCBIN_U8("graphics/others/intro_startup/bg3.map.lz");
+
+const u8 gIntroSceneStartupTiles[] = INCBIN_U8("graphics/others/intro_startup/startup_tiles.4bpp.lz");
+
+const u16 gIntroSceneStartupPaletteBanks[] = INCBIN_U16("graphics/others/intro_startup/startup_palette_banks.gbapal");
+
+#include "graphics/archives/intro_sprites/intro_sprites.c"
+
+const u8 gSharedSceneBackgroundTiles[] = INCBIN_U8("graphics/others/intro_credits_background/credits_background_tiles.4bpp.lz");
+const u16 gSharedSceneBackgroundPalette[] = INCBIN_U16("graphics/others/intro_credits_background/credits_background_tiles.gbapal");
+const u8 gSharedSceneBackgroundLayer1Tilemap[] = INCBIN_U8("graphics/others/intro_credits_background/credits_background_layer_1.map.lz");
+#if !defined(REGION_JP)
+const u8 gSharedSceneBackgroundLayer0Tilemap[] = INCBIN_U8("graphics/others/intro_credits_background/credits_background_layer_0.map.lz");
+#endif
+
+#include "graphics/archives/blacksmith_cheese_maker/blacksmith_cheese_maker.c"
+
+const u8 gUiSceneBackgroundLayer0Tilemap[] = INCBIN_U8("graphics/others/calendar_background/calendar_background_layer_0.map.lz");
+
+const u8 gUiSceneBackgroundLayer1Tilemap[] = INCBIN_U8("graphics/others/calendar_background/calendar_background_layer_1.map.lz");
+
+const u8 gUiSceneBackgroundLayer2Tilemap[] = INCBIN_U8("graphics/others/calendar_background/calendar_background_layer_2.map.lz");
+
+const u8 gUiSceneBackgroundTiles[] = INCBIN_U8("graphics/others/calendar_background/calendar_background_tiles.4bpp.lz");
+
+const u16 gCalendarBackgroundPalette[] = INCBIN_U16("graphics/others/calendar_background/calendar_background_palettes.gbapal");

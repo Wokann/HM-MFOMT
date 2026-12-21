@@ -360,7 +360,6 @@ SECTIONS
         src/opening_map_graphics.o(.rodata);
         src/map_graphics.o(.rodata);
         src/intro_graphics.o(.rodata);
-        asm/after_intro_startup.o(.rodata);
         graphics/archives/calendar_interface/calendar_interface.o(.rodata);
         asm/after_calendar_interface.o(.rodata);
         src/records_graphics.o(.rodata);
