@@ -1,20 +1,26 @@
 #ifndef ENTITY_HH
 #define ENTITY_HH
 
-#include "types.h"
+#include "constants/maps.h"
+#include "prelude.h"
+
+#include "actor.hh"
+#include "smart_ptr.hh"
 
 struct GameObjectBase;
 struct Location;
 struct Box;
 struct EntityUpdateContext;
 struct EntityDrawContext;
-struct EntityVisualController;
+struct AEntity;
+
+#include "entity_visual_controller.hh"
 
 struct AEntity
 {
     AEntity(GameObjectBase * game_object, Location const & location);
 
-    /* vt+08 */ virtual ~AEntity();
+    /* vt+08 */ virtual ~AEntity() {}
     /* vt+0C */ virtual Box GetBox() const;
     /* vt+10 */ virtual void vfunc_10();
     /* vt+14 */ virtual void vfunc_14();
@@ -26,12 +32,26 @@ struct AEntity
     /* vt+2C */ virtual void UpdateWhileSuspended(EntityUpdateContext const & context);
     /* vt+30 */ virtual EntityVisualController * CreateVisualController() = 0;
 
-    GameObjectBase * game_object;
-    u16 location_map;
-    bool normal_update_suspended;
-    i32 x_q16;
-    i32 y_q16;
-    EntityVisualController * visual_controller;
+    void SetLocation(u32 map, i32 x, i32 y);
+    Location GetLocation() const;
+    void SetMap(u32 map);
+
+    i32 GetQ16X() const { return x_q16; }
+    void SetQ16X(i32 x_q16) { this->x_q16 = x_q16; }
+    i32 GetQ16Y() const { return y_q16; }
+    void SetQ16Y(i32 y_q16) { this->y_q16 = y_q16; }
+    void SetLocation(Location const & location) { SetLocation(location.map, location.x, location.y); }
+    u32 GetMap() const { return location_map; }
+    void PutOutOfTown() { SetMap(MAP_NONE); }
+    GameObjectBase * GetGameObject() const { return game_object; }
+
+    /* +00 */ GameObjectBase * game_object;
+    /* +04 */ u16 location_map;
+    /* +06 */ bool normal_update_suspended;
+    /* +08 */ i32 x_q16;
+    /* +0C */ i32 y_q16;
+    /* +10 */ SmartPtr<EntityVisualController> unk_10;
+    /* +14 */ // vtable
 };
 
 #endif // ENTITY_HH

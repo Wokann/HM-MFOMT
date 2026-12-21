@@ -81,6 +81,32 @@ struct GameScene : AScene {
     virtual SceneTransitionOwner Run();
 
     GameSceneState * state;
+
+    void SetEntityPosition(u32 id, i32 x, i32 y, u32 facing);
+    void RelocateEntityToMap(i32 entity_id, u32 map, i32 x, i32 y, u32 facing);
+    i32 GetEntityX(u32 id);
+    i32 GetEntityY(u32 id);
+    void SetEntityFacing(u32 id, u32 facing);
+    u32 GetEntityFacing(u32 id);
+    u32 GetEntityMapId(u32 id);
+    void SetEntitySpritePriority(u32 id, u32 priority);
+    void MoveEntityXTo(u32 id, u32 target, i32 speed_q16);
+    void MoveEntityYTo(u32 id, u32 target, i32 speed_q16);
+    void WaitForEntityMovement(u32 id);
+    void SetEntityAnimation(u32 id, u32 animation);
+    void IgnoreScriptArgument(i32 unused_value);
+    void MoveEntityOffMap(u32 id);
+    void ShowHarvestSpriteEffectAtOffset(u32 id, i32 delta_x, i32 delta_y);
+    void ShowEntityEmote(u32 id, u32 effect, u32 persistent);
+    void HideEntityEmote(u32 id);
+    void SetEntityAuxRenderProfile(u32 id, u32 profile);
+    void ChangeMap(u32 map, i32 x, i32 y);
+    void PanCameraTo(i32 x, i32 y, u32 speed);
+    void WaitForCameraMovement();
+    void PlayBGM(i32 mode, u32 sequence, GameSceneBgmSettings const & settings);
+    void StopBGM();
+    void PlaySoundSequence(i32 mode, u32 sequence);
+    void StopAllSoundSequences();
 };
 
 EXTERN_C

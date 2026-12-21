@@ -32,7 +32,15 @@ push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
     .global _._21GameSceneScriptQueues
     .thumb_func
 _._21GameSceneScriptQueues:
-    .incbin "baserom_jp.gba", 0xDFDB0, 0xE01B8 - 0xDFDB0
+    .incbin "baserom_jp.gba", 0xDFDB0, 0xDFE54 - 0xDFDB0
+    .global RefreshSceneNpcSchedules
+    .thumb_func
+RefreshSceneNpcSchedules:
+    .incbin "baserom_jp.gba", 0xDFE54, 0xDFEE8 - 0xDFE54
+    .global RelocateEntityToMap__FP14GameSceneStateiUiiiUi
+    .thumb_func
+RelocateEntityToMap__FP14GameSceneStateiUiiiUi:
+    .incbin "baserom_jp.gba", 0xDFEE8, 0xE01B8 - 0xDFEE8
     .global RunGameSceneState
     .thumb_func
 RunGameSceneState:
@@ -209,7 +217,15 @@ push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
     .global _._21GameSceneScriptQueues
     .thumb_func
 _._21GameSceneScriptQueues:
-    .incbin "baserom_us.gba", 0xE029C, 0xE06A4 - 0xE029C
+    .incbin "baserom_us.gba", 0xE029C, 0xE0340 - 0xE029C
+    .global RefreshSceneNpcSchedules
+    .thumb_func
+RefreshSceneNpcSchedules:
+    .incbin "baserom_us.gba", 0xE0340, 0xE03D4 - 0xE0340
+    .global RelocateEntityToMap__FP14GameSceneStateiUiiiUi
+    .thumb_func
+RelocateEntityToMap__FP14GameSceneStateiUiiiUi:
+    .incbin "baserom_us.gba", 0xE03D4, 0xE06A4 - 0xE03D4
     .global RunGameSceneState
     .thumb_func
 RunGameSceneState:

@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x11FF0, 0x15148 - 0x11FF0
+    .incbin "baserom_jp.gba", 0x12464, 0x15148 - 0x12464
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -73,7 +73,11 @@
     .incbin "baserom_jp.gba", 0x1E70C, 0x1EBB8 - 0x1E70C
     .word gWorldSubminuteTickEntitySlots
     .word gWorldMinuteTickEntitySlots
-    .incbin "baserom_jp.gba", 0x1EBC0, 0x20A4C - 0x1EBC0
+    .incbin "baserom_jp.gba", 0x1EBC0, 0x1FF34 - 0x1EBC0
+    .global SetMap__7AEntityUi
+    .thumb_func
+SetMap__7AEntityUi:
+    .incbin "baserom_jp.gba", 0x1FF34, 0x20A4C - 0x1FF34
     .word gDogBehaviorTimings
     .incbin "baserom_jp.gba", 0x20A50, 0x21128 - 0x20A50
     .word gDogBehaviorAnimations
@@ -183,14 +187,46 @@
     .word gPlayerToolSpiralRanks
     .incbin "baserom_jp.gba", 0x3004C, 0x30444 - 0x3004C
     .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_jp.gba", 0x30448, 0x32994 - 0x30448
+    .incbin "baserom_jp.gba", 0x30448, 0x323C8 - 0x30448
+    .global SetAnimFacing__12AActorEntityUi
+    .thumb_func
+SetAnimFacing__12AActorEntityUi:
+    .incbin "baserom_jp.gba", 0x323C8, 0x323E0 - 0x323C8
+    .global SetAnim__12AActorEntityUi
+    .thumb_func
+SetAnim__12AActorEntityUi:
+    .incbin "baserom_jp.gba", 0x323E0, 0x32538 - 0x323E0
+    .global StartActorXMotion
+    .thumb_func
+StartActorXMotion:
+    .incbin "baserom_jp.gba", 0x32538, 0x3256C - 0x32538
+    .global StartActorYMotion
+    .thumb_func
+StartActorYMotion:
+    .incbin "baserom_jp.gba", 0x3256C, 0x325B4 - 0x3256C
+    .global StartActorSpriteEffect
+    .thumb_func
+StartActorSpriteEffect:
+    .incbin "baserom_jp.gba", 0x325B4, 0x325F8 - 0x325B4
+    .global StopActorSpriteEffect
+    .thumb_func
+StopActorSpriteEffect:
+    .incbin "baserom_jp.gba", 0x325F8, 0x32610 - 0x325F8
+    .global SetActorAuxRenderProfile
+    .thumb_func
+SetActorAuxRenderProfile:
+    .incbin "baserom_jp.gba", 0x32610, 0x32994 - 0x32610
     .word gEntitySpriteEffectOffsets
     .incbin "baserom_jp.gba", 0x32998, 0x33BE4 - 0x32998
     .word gHarvestSpriteCharacterIds
     .word gHarvestSpriteInitialAnimations
     .incbin "baserom_jp.gba", 0x33BEC, 0x33D4C - 0x33BEC
     .word gHarvestSpriteDialogueScripts
-    .incbin "baserom_jp.gba", 0x33D50, 0x33F50 - 0x33D50
+    .incbin "baserom_jp.gba", 0x33D50, 0x33DC4 - 0x33D50
+    .global SetEntityUiResource
+    .thumb_func
+SetEntityUiResource:
+    .incbin "baserom_jp.gba", 0x33DC4, 0x33F50 - 0x33DC4
     .word gHarvestSpriteWanderTimings
     .incbin "baserom_jp.gba", 0x33F54, 0x3449C - 0x33F54
     .word gEntityUiAnimationLookupTable
@@ -4660,7 +4696,11 @@ _call_via_r2:
     .global _call_via_r3
     .thumb_func
 _call_via_r3:
-    .incbin "baserom_jp.gba", 0xDB054, 0xDB084 - 0xDB054
+    .incbin "baserom_jp.gba", 0xDB054, 0xDB058 - 0xDB054
+    .global _call_via_r4
+    .thumb_func
+_call_via_r4:
+    .incbin "baserom_jp.gba", 0xDB058, 0xDB084 - 0xDB058
     .global memcmp
     .thumb_func
 memcmp:
@@ -4682,7 +4722,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1214C, 0x1529C - 0x1214C
+    .incbin "baserom_us.gba", 0x125C0, 0x1529C - 0x125C0
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -4754,7 +4794,11 @@ RetryMemoryAllocation:
     .incbin "baserom_us.gba", 0x1E898, 0x1ED44 - 0x1E898
     .word gWorldSubminuteTickEntitySlots
     .word gWorldMinuteTickEntitySlots
-    .incbin "baserom_us.gba", 0x1ED4C, 0x20BD8 - 0x1ED4C
+    .incbin "baserom_us.gba", 0x1ED4C, 0x200C0 - 0x1ED4C
+    .global SetMap__7AEntityUi
+    .thumb_func
+SetMap__7AEntityUi:
+    .incbin "baserom_us.gba", 0x200C0, 0x20BD8 - 0x200C0
     .word gDogBehaviorTimings
     .incbin "baserom_us.gba", 0x20BDC, 0x212B4 - 0x20BDC
     .word gDogBehaviorAnimations
@@ -4864,14 +4908,46 @@ RetryMemoryAllocation:
     .word gPlayerToolSpiralRanks
     .incbin "baserom_us.gba", 0x301D8, 0x305D0 - 0x301D8
     .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_us.gba", 0x305D4, 0x32B20 - 0x305D4
+    .incbin "baserom_us.gba", 0x305D4, 0x32554 - 0x305D4
+    .global SetAnimFacing__12AActorEntityUi
+    .thumb_func
+SetAnimFacing__12AActorEntityUi:
+    .incbin "baserom_us.gba", 0x32554, 0x3256C - 0x32554
+    .global SetAnim__12AActorEntityUi
+    .thumb_func
+SetAnim__12AActorEntityUi:
+    .incbin "baserom_us.gba", 0x3256C, 0x326C4 - 0x3256C
+    .global StartActorXMotion
+    .thumb_func
+StartActorXMotion:
+    .incbin "baserom_us.gba", 0x326C4, 0x326F8 - 0x326C4
+    .global StartActorYMotion
+    .thumb_func
+StartActorYMotion:
+    .incbin "baserom_us.gba", 0x326F8, 0x32740 - 0x326F8
+    .global StartActorSpriteEffect
+    .thumb_func
+StartActorSpriteEffect:
+    .incbin "baserom_us.gba", 0x32740, 0x32784 - 0x32740
+    .global StopActorSpriteEffect
+    .thumb_func
+StopActorSpriteEffect:
+    .incbin "baserom_us.gba", 0x32784, 0x3279C - 0x32784
+    .global SetActorAuxRenderProfile
+    .thumb_func
+SetActorAuxRenderProfile:
+    .incbin "baserom_us.gba", 0x3279C, 0x32B20 - 0x3279C
     .word gEntitySpriteEffectOffsets
     .incbin "baserom_us.gba", 0x32B24, 0x33D70 - 0x32B24
     .word gHarvestSpriteCharacterIds
     .word gHarvestSpriteInitialAnimations
     .incbin "baserom_us.gba", 0x33D78, 0x33ED8 - 0x33D78
     .word gHarvestSpriteDialogueScripts
-    .incbin "baserom_us.gba", 0x33EDC, 0x340DC - 0x33EDC
+    .incbin "baserom_us.gba", 0x33EDC, 0x33F50 - 0x33EDC
+    .global SetEntityUiResource
+    .thumb_func
+SetEntityUiResource:
+    .incbin "baserom_us.gba", 0x33F50, 0x340DC - 0x33F50
     .word gHarvestSpriteWanderTimings
     .incbin "baserom_us.gba", 0x340E0, 0x34628 - 0x340E0
     .word gEntityUiAnimationLookupTable
@@ -9344,7 +9420,11 @@ _call_via_r2:
     .global _call_via_r3
     .thumb_func
 _call_via_r3:
-    .incbin "baserom_us.gba", 0xDB540, 0xDB570 - 0xDB540
+    .incbin "baserom_us.gba", 0xDB540, 0xDB544 - 0xDB540
+    .global _call_via_r4
+    .thumb_func
+_call_via_r4:
+    .incbin "baserom_us.gba", 0xDB544, 0xDB570 - 0xDB544
     .global memcmp
     .thumb_func
 memcmp:

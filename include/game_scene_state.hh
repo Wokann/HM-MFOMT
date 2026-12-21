@@ -8,6 +8,7 @@
 
 #include "hardware_blend.hh"
 #include "hardware_sound.hh"
+#include "constants/songs.h"
 #include "smart_ptr.hh"
 #include "ui_state.hh"
 #include "utility/fixed_str.hh"
@@ -17,7 +18,7 @@
 #include "scene_text_variables.hh"
 #include "map_clock_status.hh"
 
-struct GameObject;
+#include "game_object.hh"
 struct AActorEntity;
 struct GameStateSaveImage;
 
@@ -70,13 +71,41 @@ struct GameSceneSongPlayerPool {
 
     GameSceneSongPlayerPool(Allocator const & input = Allocator())
         : begin(nullptr), end(nullptr), allocation(input) {}
+
+    HardwareMusicPlayerSlot * FindAvailable() const
+    {
+        HardwareMusicPlayerSlot ** current = begin;
+        HardwareMusicPlayerSlot ** last = end;
+        for (; current != last; ++current) {
+            if (!(*current)->IsUnpaused())
+                return *current;
+        }
+        // Scenes register players before playback. Reuse the last slot when all are busy.
+        return *(last - 1);
+    }
 };
+
+static inline void StartSceneSong(HardwareMusicPlayerSlot * player, i32 mode, u16 song_id)
+{
+    switch (mode) {
+    case AUDIO_START:
+        player->Start(song_id);
+        break;
+    case AUDIO_START_WEAK:
+        player->StartIfChangedOrPaused(song_id);
+        break;
+    case AUDIO_START_OR_CONTINUE:
+        player->StartOrContinue(song_id);
+        break;
+    }
+}
 
 struct GameSceneWorldOwner {
     GameObject * value;
 
     explicit GameSceneWorldOwner(GameObject * input = nullptr) : value(input) {}
     GameObject * operator->() const { return value; }
+    ~GameSceneWorldOwner() { delete value; }
 };
 
 // The native constructor allocates 0xF8 bytes and places its vptr at +0xF4.
@@ -131,5 +160,14 @@ inline GameSceneState::GameSceneState(GameScene * owner, GameStateSaveImage * im
     screen_flash_active = 0;
     memorial_text = nullptr;
 }
+
+EXTERN_C
+
+void RefreshSceneNpcSchedules(GameSceneState * state);
+
+EXTERN_C_END
+
+void RelocateEntityToMap(GameSceneState * current, i32 entity_id, u32 map,
+    i32 x, i32 y, u32 facing);
 
 #endif // GAME_SCENE_STATE_HH
