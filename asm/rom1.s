@@ -212,7 +212,73 @@ _start:
     .word gSheepBehaviorTimings
     .incbin "baserom_jp.gba", 0x23C3C, 0x24088 - 0x23C3C
     .word gSheepBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x2408C, 0x3B6CC - 0x2408C
+    .incbin "baserom_jp.gba", 0x2408C, 0x26570 - 0x2408C
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x26574, 0x26A5C - 0x26574
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x26A60, 0x26F8C - 0x26A60
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x26F90, 0x27468 - 0x26F90
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x2746C, 0x27954 - 0x2746C
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x27958, 0x27EC8 - 0x27958
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x27ECC, 0x28390 - 0x27ECC
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x28394, 0x288C4 - 0x28394
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x288C8, 0x28DF8 - 0x288C8
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x28DFC, 0x29314 - 0x28DFC
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x29318, 0x29794 - 0x29318
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x29798, 0x29CFC - 0x29798
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x29D00, 0x2A1D4 - 0x29D00
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x2A1D8, 0x2ABFC - 0x2A1D8
+    .word gWateringCanCapacityByTier
+    .incbin "baserom_jp.gba", 0x2AC00, 0x2B1B0 - 0x2AC00
+    .word gSpringMineCollectionProducts
+    .incbin "baserom_jp.gba", 0x2B1B4, 0x2B24C - 0x2B1B4
+    .word gLakeMineCollectionProducts
+    .incbin "baserom_jp.gba", 0x2B250, 0x2B414 - 0x2B250
+    .word gPlayerSpritePaletteKinds
+    .incbin "baserom_jp.gba", 0x2B418, 0x2C0DC - 0x2B418
+    .word gFarmingTutorialPlayerSpritePaletteKinds
+    .incbin "baserom_jp.gba", 0x2C0E0, 0x2C580 - 0x2C0E0
+    .word gPlayerToolActionParameters
+    .incbin "baserom_jp.gba", 0x2C584, 0x2C610 - 0x2C584
+    .word gPlayerToolActionParameters
+    .incbin "baserom_jp.gba", 0x2C614, 0x2C694 - 0x2C614
+    .word gCowMiraclePotionPredicate
+    .incbin "baserom_jp.gba", 0x2C698, 0x2C6E4 - 0x2C698
+    .word gSheepMiraclePotionPredicate
+    .incbin "baserom_jp.gba", 0x2C6E8, 0x2C7AC - 0x2C6E8
+    .word gAnimalBrushPredicate
+    .incbin "baserom_jp.gba", 0x2C7B0, 0x2C814 - 0x2C7B0
+    .word gAnimalMilkPredicate
+    .incbin "baserom_jp.gba", 0x2C818, 0x2C890 - 0x2C818
+    .word gAnimalShearPredicate
+    .incbin "baserom_jp.gba", 0x2C894, 0x2C96C - 0x2C894
+    .word gAnimalMedicinePredicate
+    .incbin "baserom_jp.gba", 0x2C970, 0x2D02C - 0x2C970
+    .word gPlayerCollisionEntitySlots
+    .incbin "baserom_jp.gba", 0x2D030, 0x2D158 - 0x2D030
+    .word gRunningPlayerCollisionEntitySlots
+    .incbin "baserom_jp.gba", 0x2D15C, 0x2D474 - 0x2D15C
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_jp.gba", 0x2D478, 0x2F18C - 0x2D478
+    .word gPlayerFootstepIntervalsByMovementMode
+    .incbin "baserom_jp.gba", 0x2F190, 0x2FEC8 - 0x2F190
+    .word gAnimalToolHitPredicate
+    .incbin "baserom_jp.gba", 0x2FECC, 0x30048 - 0x2FECC
+    .word gPlayerToolSpiralRanks
+    .incbin "baserom_jp.gba", 0x3004C, 0x30444 - 0x3004C
+    .word gPlayerToolEffectReachByChargeLevel
+    .incbin "baserom_jp.gba", 0x30448, 0x3B6CC - 0x30448
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_jp.gba", 0x3B6D0, 0x3B718 - 0x3B6D0
     .word gText_EmptyUiLabel
@@ -1979,7 +2045,73 @@ _start:
     .word gSheepBehaviorTimings
     .incbin "baserom_us.gba", 0x23DC8, 0x24214 - 0x23DC8
     .word gSheepBehaviorAnimations
-    .incbin "baserom_us.gba", 0x24218, 0x3B858 - 0x24218
+    .incbin "baserom_us.gba", 0x24218, 0x266FC - 0x24218
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x26700, 0x26BE8 - 0x26700
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x26BEC, 0x27118 - 0x26BEC
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x2711C, 0x275F4 - 0x2711C
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x275F8, 0x27AE0 - 0x275F8
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x27AE4, 0x28054 - 0x27AE4
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x28058, 0x2851C - 0x28058
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x28520, 0x28A50 - 0x28520
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x28A54, 0x28F84 - 0x28A54
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x28F88, 0x294A0 - 0x28F88
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x294A4, 0x29920 - 0x294A4
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x29924, 0x29E88 - 0x29924
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x29E8C, 0x2A360 - 0x29E8C
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x2A364, 0x2AD88 - 0x2A364
+    .word gWateringCanCapacityByTier
+    .incbin "baserom_us.gba", 0x2AD8C, 0x2B33C - 0x2AD8C
+    .word gSpringMineCollectionProducts
+    .incbin "baserom_us.gba", 0x2B340, 0x2B3D8 - 0x2B340
+    .word gLakeMineCollectionProducts
+    .incbin "baserom_us.gba", 0x2B3DC, 0x2B5A0 - 0x2B3DC
+    .word gPlayerSpritePaletteKinds
+    .incbin "baserom_us.gba", 0x2B5A4, 0x2C268 - 0x2B5A4
+    .word gFarmingTutorialPlayerSpritePaletteKinds
+    .incbin "baserom_us.gba", 0x2C26C, 0x2C70C - 0x2C26C
+    .word gPlayerToolActionParameters
+    .incbin "baserom_us.gba", 0x2C710, 0x2C79C - 0x2C710
+    .word gPlayerToolActionParameters
+    .incbin "baserom_us.gba", 0x2C7A0, 0x2C820 - 0x2C7A0
+    .word gCowMiraclePotionPredicate
+    .incbin "baserom_us.gba", 0x2C824, 0x2C870 - 0x2C824
+    .word gSheepMiraclePotionPredicate
+    .incbin "baserom_us.gba", 0x2C874, 0x2C938 - 0x2C874
+    .word gAnimalBrushPredicate
+    .incbin "baserom_us.gba", 0x2C93C, 0x2C9A0 - 0x2C93C
+    .word gAnimalMilkPredicate
+    .incbin "baserom_us.gba", 0x2C9A4, 0x2CA1C - 0x2C9A4
+    .word gAnimalShearPredicate
+    .incbin "baserom_us.gba", 0x2CA20, 0x2CAF8 - 0x2CA20
+    .word gAnimalMedicinePredicate
+    .incbin "baserom_us.gba", 0x2CAFC, 0x2D1B8 - 0x2CAFC
+    .word gPlayerCollisionEntitySlots
+    .incbin "baserom_us.gba", 0x2D1BC, 0x2D2E4 - 0x2D1BC
+    .word gRunningPlayerCollisionEntitySlots
+    .incbin "baserom_us.gba", 0x2D2E8, 0x2D600 - 0x2D2E8
+    .word gPlayerToolChargeAnimations
+    .incbin "baserom_us.gba", 0x2D604, 0x2F318 - 0x2D604
+    .word gPlayerFootstepIntervalsByMovementMode
+    .incbin "baserom_us.gba", 0x2F31C, 0x30054 - 0x2F31C
+    .word gAnimalToolHitPredicate
+    .incbin "baserom_us.gba", 0x30058, 0x301D4 - 0x30058
+    .word gPlayerToolSpiralRanks
+    .incbin "baserom_us.gba", 0x301D8, 0x305D0 - 0x301D8
+    .word gPlayerToolEffectReachByChargeLevel
+    .incbin "baserom_us.gba", 0x305D4, 0x3B858 - 0x305D4
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_us.gba", 0x3B85C, 0x3B8A4 - 0x3B85C
     .word gText_EmptyUiLabel

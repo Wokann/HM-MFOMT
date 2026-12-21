@@ -41,6 +41,7 @@ SECTIONS
         text/game_scene.o(.rodata);
         src/animal_data.o(.rodata);
         src/animal_actor.o(.rodata);
+        src/player_actor.o(.rodata);
         asm/after_game_scene.o(.rodata);
         text/scene_text_variables.o(.rodata);
         asm/after_scene_text_variables.o(.rodata);
