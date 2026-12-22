@@ -20,11 +20,14 @@ enum FarmDegreeCategory {
 };
 
 struct FarmDegree {
+    explicit FarmDegree(GameStateSaveImage const * image);
+
     GameStateSaveImage const * game;
+    // The original allocation is 44 bytes. Only the save image pointer is accessed.
+    u8 unused_04[40];
 };
 
 extern "C" {
-FarmDegree * InitializeFarmDegree(FarmDegree * degree, GameStateSaveImage const * game);
 u32 GetFarmDegreeScore(FarmDegree const * degree, u32 category);
 char const * GetFarmDegreeLabel(FarmDegree const * degree, u32 category);
 }

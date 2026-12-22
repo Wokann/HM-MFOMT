@@ -19,10 +19,9 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree);
 u32 GetFarmDegreeHeroineScore(FarmDegree const * degree);
 }
 
-FarmDegree * InitializeFarmDegree(FarmDegree * degree, GameStateSaveImage const * game)
+FarmDegree::FarmDegree(GameStateSaveImage const * image)
+    : game(image)
 {
-    degree->game = game;
-    return degree;
 }
 
 u32 GetFarmDegreeScore(FarmDegree const * degree, u32 category)
