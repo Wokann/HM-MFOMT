@@ -12,5 +12,5 @@ The default configuration builds the original ROMs with the following SHA-1 chec
 | Version | Output | SHA-1 |
 | --- | --- | --- |
 | [Japanese](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=1305) | `mfomt_jp.gba` | `8b624aeb36a0321c094dc3ee1f64f5573509b212` |
-| [US English](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=2041) | `mfomt_us.gba` | `	3aa4d46cbbf152e440942acd5f5d37ddc7b05e1d` |
+| [US English](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=2041) | `mfomt_us.gba` | `3aa4d46cbbf152e440942acd5f5d37ddc7b05e1d` |
 
