@@ -1,10 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectDoctorSchedule
-    .thumb_func
-SelectDoctorSchedule:
-    .incbin "baserom_jp.gba", 0x3DFC0, 0x3E13C - 0x3DFC0
     .global SelectGourmetSchedule
     .thumb_func
 SelectGourmetSchedule:
@@ -5075,10 +5071,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectDoctorSchedule
-    .thumb_func
-SelectDoctorSchedule:
-    .incbin "baserom_us.gba", 0x3E264, 0x3E3E0 - 0x3E264
     .global SelectGourmetSchedule
     .thumb_func
 SelectGourmetSchedule:

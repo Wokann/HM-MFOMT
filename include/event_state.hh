@@ -104,7 +104,8 @@ struct GameEventState {
     u32 : 15;
     /* +8B.4 */ u32 rick_and_karen_rival_wedding_routing_state : 1;
     /* +8B.5 */ u32 popuri_and_kai_rival_wedding_routing_state : 1;
-    u32 : 2;
+    u32 : 1;
+    /* +8B.7 */ u32 elli_and_doctor_rival_wedding_routing_state : 1;
     /* +8C.0 */ u32 ann_and_cliff_rival_wedding_routing_state : 1;
     u32 : 31;
     u8 unk_90[0xA0 - 0x90];

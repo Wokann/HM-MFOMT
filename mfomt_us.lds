@@ -111,6 +111,7 @@ SECTIONS
         src/npc_schedule_child.o(.text);
         src/npc_schedule_cliff.o(.text);
         src/npc_schedule_zack.o(.text);
+        src/npc_schedule_doctor.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
