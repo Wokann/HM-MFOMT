@@ -1,7 +1,5 @@
 #include "horse_race.hh"
 
-extern char const gHorseRaceBadAlloc[] = "bad_alloc";
-
 extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
     { 0  , 250, 0, 250 },
     { 0  , 90 , 0, 250 },

@@ -1,7 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x5A74C, 0x5A804 - 0x5A74C
     .global PrepareHorseRaceEntries
     .thumb_func
 PrepareHorseRaceEntries:
@@ -4901,7 +4900,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x5AA88, 0x5AB40 - 0x5AA88
     .global PrepareHorseRaceEntries
     .thumb_func
 PrepareHorseRaceEntries:

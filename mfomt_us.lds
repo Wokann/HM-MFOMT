@@ -150,6 +150,7 @@ SECTIONS
         src/frisbee_scoreboard.o(.text);
         src/animal_festival_ranking.o(.text);
         src/frisbee_core.o(.text);
+        src/frisbee.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -303,6 +304,7 @@ SECTIONS
         src/frisbee_scoreboard.o(.rodata);
         src/animal_festival_ranking.o(.rodata);
         src/frisbee_core.o(.rodata);
+        src/frisbee.o(.rodata);
         src/horse_race.o(.rodata);
         src/horse_race_medal_exchange.o(.rodata);
         src/intro_story_scene.o(.rodata);
