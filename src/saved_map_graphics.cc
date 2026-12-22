@@ -1,6 +1,7 @@
 #include "constants/calendar.h"
 #include "constants/maps.h"
 #include "saved_map_graphics.hh"
+#include "field_item_data.hh"
 
 FieldRenderSeasonalRecordRange const gFieldRenderSeasonalRecordRanges[NUM_SEASONS] = {
         { FIELD_ITEM_RECORD_SPRING_BEGIN, FIELD_ITEM_RECORD_SPRING_END },
@@ -31,3 +32,40 @@ u16 const gSavedMapFieldItemArchiveSelections[FIELD_ITEM_TOY + 1][2] = {
     /* FIELD_ITEM_MAGIC_BLUE         */ { 0x0114, 0x0115 },
     /* FIELD_ITEM_TOY                */ { 0x01CF, 0x01D0 },
 };
+
+// These native readers use the real saved-image and map-selection APIs.
+// Keep their implementation dependencies after the physically earlier tables.
+#include "calendar.hh"
+#include "world_saved_map.hh"
+#include "game_state.hh"
+#include "map_data.hh"
+#include "map_selection.h"
+#include "hardware_dma.hh"
+
+u16 GetSavedMapFieldItemArchiveSelection(FieldItemKind kind, u8 use_night_palette)
+{
+    return gSavedMapFieldItemArchiveSelections[kind][use_night_palette];
+}
+
+u32 GameSceneSavedMap::SelectMapData()
+{
+    u32 season = GetCalendarEffectiveSeason(this->save->clock.calendar);
+    u32 house = this->save->farm.farm_house.GetUpgradeLevel();
+    u32 coop = this->save->farm.coop.GetUpgradeLevel();
+    u32 barn = this->save->farm.barn.GetUpgradeLevel();
+    return SelectMapDataId(this->map, season, house, coop, barn);
+}
+
+void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination)
+{
+    if (destination == 0)
+        return;
+    if (map->map != MAP_FARM)
+        return;
+    CopyHardwareDma3(map->tile_attributes, (void *)destination, 0xB000);
+}
+
+u8 GetWorldMapEnvironment(GameSceneWorldMap * map)
+{
+    return GetMapData(map->map_data_id)->environment;
+}

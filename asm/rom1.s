@@ -1,12 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global GetSavedMapFieldItemArchiveSelection
-    .thumb_func
-GetSavedMapFieldItemArchiveSelection:
-    .incbin "baserom_jp.gba", 0xAFBB4, 0xAFBC4 - 0xAFBB4
-    .word gSavedMapFieldItemArchiveSelections
-    .incbin "baserom_jp.gba", 0xAFBC8, 0xAFC54 - 0xAFBC8
     .global __18WorldSpriteEffectsP14GameObjectBasei
     .thumb_func
 __18WorldSpriteEffectsP14GameObjectBasei:
@@ -1455,12 +1449,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global GetSavedMapFieldItemArchiveSelection
-    .thumb_func
-GetSavedMapFieldItemArchiveSelection:
-    .incbin "baserom_us.gba", 0xB0174, 0xB0184 - 0xB0174
-    .word gSavedMapFieldItemArchiveSelections
-    .incbin "baserom_us.gba", 0xB0188, 0xB0214 - 0xB0188
     .global __18WorldSpriteEffectsP14GameObjectBasei
     .thumb_func
 __18WorldSpriteEffectsP14GameObjectBasei:
