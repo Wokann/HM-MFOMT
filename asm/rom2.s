@@ -162,7 +162,16 @@ __vt_20CookingTextVariables:
     .incbin "baserom_jp.gba", 0xF028C, 0xF029C - 0xF028C
     .global __vt_12CookingScene
 __vt_12CookingScene:
-    .incbin "baserom_jp.gba", 0xF029C, 0xF0660 - 0xF029C
+    .incbin "baserom_jp.gba", 0xF029C, 0xF02AC - 0xF029C
+    .global __vt_17CalendarSceneCore
+__vt_17CalendarSceneCore:
+    .incbin "baserom_jp.gba", 0xF02AC, 0xF02B8 - 0xF02AC
+    .global __vt_21CalendarTextVariables
+__vt_21CalendarTextVariables:
+    .incbin "baserom_jp.gba", 0xF02B8, 0xF02C8 - 0xF02B8
+    .global __vt_13CalendarScene
+__vt_13CalendarScene:
+    .incbin "baserom_jp.gba", 0xF02C8, 0xF0660 - 0xF02C8
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -325,5 +334,14 @@ __vt_20CookingTextVariables:
     .incbin "baserom_us.gba", 0xF078C, 0xF079C - 0xF078C
     .global __vt_12CookingScene
 __vt_12CookingScene:
-    .incbin "baserom_us.gba", 0xF079C, 0xF0B60 - 0xF079C
+    .incbin "baserom_us.gba", 0xF079C, 0xF07AC - 0xF079C
+    .global __vt_17CalendarSceneCore
+__vt_17CalendarSceneCore:
+    .incbin "baserom_us.gba", 0xF07AC, 0xF07B8 - 0xF07AC
+    .global __vt_21CalendarTextVariables
+__vt_21CalendarTextVariables:
+    .incbin "baserom_us.gba", 0xF07B8, 0xF07C8 - 0xF07B8
+    .global __vt_13CalendarScene
+__vt_13CalendarScene:
+    .incbin "baserom_us.gba", 0xF07C8, 0xF0B60 - 0xF07C8
 .endif

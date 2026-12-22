@@ -217,6 +217,8 @@ SECTIONS
         src/npc_collection.o(.text);
         src/npc_locations.o(.text);
         src/field_item_data.o(.text);
+        src/scene_calendar_core.o(.text);
+        src/scene_calendar.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

@@ -33,6 +33,8 @@ extern struct ActorsArchive const gActorIndexedResourceArchive;
 extern struct BlacksmithCheeseMakerArchive const gBlacksmithCheeseMakerArchive;
 extern struct BlacksmithMayonnaiseMakerArchive const gBlacksmithMayonnaiseMakerArchive;
 extern struct BlacksmithYarnMakerArchive const gBlacksmithYarnMakerArchive;
+extern struct CalendarInterfaceArchive const gCalendarUiIndexedResourceArchive;
+extern struct CalendarMarkersArchive const gCalendarMarkerIndexedResourceArchive;
 extern struct ClockIndicatorsArchive const gMapClockStatusHudSpriteArchive;
 extern struct CookingSeasoningMarkArchive const gCookingSeasoningMarkArchive;
 extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;

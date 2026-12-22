@@ -1,62 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __17CalendarSceneCoreP18GameStateSaveImage
+    .global Run__27ChickenFestivalContestScene
     .thumb_func
-__17CalendarSceneCoreP18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xA6E58, 0xA70AC - 0xA6E58
-    .word gCalendarUiIndexedResourceArchive
-    .word gCalendarMarkerIndexedResourceArchive
-    .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0xA70B8, 0xA76C4 - 0xA70B8
-    .word gText_Calendar_Festival_NewYearFestival
-    .incbin "baserom_jp.gba", 0xA76C8, 0xA76D0 - 0xA76C8
-    .word gText_Calendar_Festival_SpringThanksgiving
-    .incbin "baserom_jp.gba", 0xA76D4, 0xA76DC - 0xA76D4
-    .word gText_Calendar_Festival_SpringHorseRace
-    .incbin "baserom_jp.gba", 0xA76E0, 0xA76E8 - 0xA76E0
-    .word gText_Calendar_Festival_CookingFestival
-    .incbin "baserom_jp.gba", 0xA76EC, 0xA76F4 - 0xA76EC
-    .word gText_Calendar_Festival_BeachDay
-    .incbin "baserom_jp.gba", 0xA76F8, 0xA7700 - 0xA76F8
-    .word gText_Calendar_Festival_ChickenFestival
-    .incbin "baserom_jp.gba", 0xA7704, 0xA770C - 0xA7704
-    .word gText_Calendar_Festival_CowFestival
-    .incbin "baserom_jp.gba", 0xA7710, 0xA7718 - 0xA7710
-    .word gText_Calendar_Festival_FireworksFestival
-    .incbin "baserom_jp.gba", 0xA771C, 0xA7724 - 0xA771C
-    .word gText_Calendar_Festival_MusicFestival
-    .incbin "baserom_jp.gba", 0xA7728, 0xA7730 - 0xA7728
-    .word gText_Calendar_Festival_HarvestFestival
-    .incbin "baserom_jp.gba", 0xA7734, 0xA773C - 0xA7734
-    .word gText_Calendar_Festival_FullMoonFestival
-    .incbin "baserom_jp.gba", 0xA7740, 0xA7748 - 0xA7740
-    .word gText_Calendar_Festival_FallHorseRace
-    .incbin "baserom_jp.gba", 0xA774C, 0xA7754 - 0xA774C
-    .word gText_Calendar_Festival_SheepFestival
-    .incbin "baserom_jp.gba", 0xA7758, 0xA7760 - 0xA7758
-    .word gText_Calendar_Festival_PumpkinFestival
-    .incbin "baserom_jp.gba", 0xA7764, 0xA776C - 0xA7764
-    .word gText_Calendar_Festival_WinterThanksgiving
-    .incbin "baserom_jp.gba", 0xA7770, 0xA7778 - 0xA7770
-    .word gText_Calendar_Festival_StarryNightFestival
-    .incbin "baserom_jp.gba", 0xA777C, 0xA7784 - 0xA777C
-    .word gText_Calendar_Festival_YearEndGathering
-    .incbin "baserom_jp.gba", 0xA7788, 0xA77B0 - 0xA7788
-    .word gText_Calendar_Festival_Marriage
-    .incbin "baserom_jp.gba", 0xA77B4, 0xA77C8 - 0xA77B4
-    .word gText_Calendar_Festival_WeddingAnniversary
-    .incbin "baserom_jp.gba", 0xA77CC, 0xA77EC - 0xA77CC
-    .word gText_Calendar_Festival_NoPlans
-    .incbin "baserom_jp.gba", 0xA77F0, 0xA7C1C - 0xA77F0
-    .word gUiSceneBackgroundLayer0Tilemap
-    .word gUiSceneBackgroundLayer1Tilemap
-    .word gUiSceneBackgroundLayer2Tilemap
-    .word gUiSceneBackgroundTiles
-    .word gCalendarBackgroundPalette
-    .incbin "baserom_jp.gba", 0xA7C30, 0xA7E54 - 0xA7C30
-    .word gCalendarFestivalDates
-    .incbin "baserom_jp.gba", 0xA7E58, 0xA8988 - 0xA7E58
+Run__27ChickenFestivalContestScene:
+    .incbin "baserom_jp.gba", 0xA83F4, 0xA8988 - 0xA83F4
     .word gText_Possessive_Horse
     .incbin "baserom_jp.gba", 0xA898C, 0xA8990 - 0xA898C
     .word gText_Possessive_Cow
@@ -1965,62 +1913,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __17CalendarSceneCoreP18GameStateSaveImage
+    .global Run__27ChickenFestivalContestScene
     .thumb_func
-__17CalendarSceneCoreP18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xA7418, 0xA766C - 0xA7418
-    .word gCalendarUiIndexedResourceArchive
-    .word gCalendarMarkerIndexedResourceArchive
-    .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0xA7678, 0xA7C84 - 0xA7678
-    .word gText_Calendar_Festival_NewYearFestival
-    .incbin "baserom_us.gba", 0xA7C88, 0xA7C90 - 0xA7C88
-    .word gText_Calendar_Festival_SpringThanksgiving
-    .incbin "baserom_us.gba", 0xA7C94, 0xA7C9C - 0xA7C94
-    .word gText_Calendar_Festival_SpringHorseRace
-    .incbin "baserom_us.gba", 0xA7CA0, 0xA7CA8 - 0xA7CA0
-    .word gText_Calendar_Festival_CookingFestival
-    .incbin "baserom_us.gba", 0xA7CAC, 0xA7CB4 - 0xA7CAC
-    .word gText_Calendar_Festival_BeachDay
-    .incbin "baserom_us.gba", 0xA7CB8, 0xA7CC0 - 0xA7CB8
-    .word gText_Calendar_Festival_ChickenFestival
-    .incbin "baserom_us.gba", 0xA7CC4, 0xA7CCC - 0xA7CC4
-    .word gText_Calendar_Festival_CowFestival
-    .incbin "baserom_us.gba", 0xA7CD0, 0xA7CD8 - 0xA7CD0
-    .word gText_Calendar_Festival_FireworksFestival
-    .incbin "baserom_us.gba", 0xA7CDC, 0xA7CE4 - 0xA7CDC
-    .word gText_Calendar_Festival_MusicFestival
-    .incbin "baserom_us.gba", 0xA7CE8, 0xA7CF0 - 0xA7CE8
-    .word gText_Calendar_Festival_HarvestFestival
-    .incbin "baserom_us.gba", 0xA7CF4, 0xA7CFC - 0xA7CF4
-    .word gText_Calendar_Festival_FullMoonFestival
-    .incbin "baserom_us.gba", 0xA7D00, 0xA7D08 - 0xA7D00
-    .word gText_Calendar_Festival_FallHorseRace
-    .incbin "baserom_us.gba", 0xA7D0C, 0xA7D14 - 0xA7D0C
-    .word gText_Calendar_Festival_SheepFestival
-    .incbin "baserom_us.gba", 0xA7D18, 0xA7D20 - 0xA7D18
-    .word gText_Calendar_Festival_PumpkinFestival
-    .incbin "baserom_us.gba", 0xA7D24, 0xA7D2C - 0xA7D24
-    .word gText_Calendar_Festival_WinterThanksgiving
-    .incbin "baserom_us.gba", 0xA7D30, 0xA7D38 - 0xA7D30
-    .word gText_Calendar_Festival_StarryNightFestival
-    .incbin "baserom_us.gba", 0xA7D3C, 0xA7D44 - 0xA7D3C
-    .word gText_Calendar_Festival_YearEndGathering
-    .incbin "baserom_us.gba", 0xA7D48, 0xA7D70 - 0xA7D48
-    .word gText_Calendar_Festival_Marriage
-    .incbin "baserom_us.gba", 0xA7D74, 0xA7D88 - 0xA7D74
-    .word gText_Calendar_Festival_WeddingAnniversary
-    .incbin "baserom_us.gba", 0xA7D8C, 0xA7DAC - 0xA7D8C
-    .word gText_Calendar_Festival_NoPlans
-    .incbin "baserom_us.gba", 0xA7DB0, 0xA81DC - 0xA7DB0
-    .word gUiSceneBackgroundLayer0Tilemap
-    .word gUiSceneBackgroundLayer1Tilemap
-    .word gUiSceneBackgroundLayer2Tilemap
-    .word gUiSceneBackgroundTiles
-    .word gCalendarBackgroundPalette
-    .incbin "baserom_us.gba", 0xA81F0, 0xA8414 - 0xA81F0
-    .word gCalendarFestivalDates
-    .incbin "baserom_us.gba", 0xA8418, 0xA8F48 - 0xA8418
+Run__27ChickenFestivalContestScene:
+    .incbin "baserom_us.gba", 0xA89B4, 0xA8F48 - 0xA89B4
     .word gText_Possessive_Horse
     .incbin "baserom_us.gba", 0xA8F4C, 0xA8F50 - 0xA8F4C
     .word gText_Possessive_Cow
