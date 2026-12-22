@@ -198,7 +198,16 @@ __vt_25MapViewportTilemapCommand:
     .incbin "baserom_jp.gba", 0xF035C, 0xF036C - 0xF035C
     .global __vt_17GameSceneSavedMap
 __vt_17GameSceneSavedMap:
-    .incbin "baserom_jp.gba", 0xF036C, 0xF0660 - 0xF036C
+    .incbin "baserom_jp.gba", 0xF036C, 0xF0394 - 0xF036C
+    .global __vt_20FarmingTutorialWorld
+__vt_20FarmingTutorialWorld:
+    .incbin "baserom_jp.gba", 0xF0394, 0xF0454 - 0xF0394
+    .global __vt_20FarmingTutorialActor
+__vt_20FarmingTutorialActor:
+    .incbin "baserom_jp.gba", 0xF0454, 0xF0490 - 0xF0454
+    .global __vt_24FarmingTutorialWorldBase
+__vt_24FarmingTutorialWorldBase:
+    .incbin "baserom_jp.gba", 0xF0490, 0xF0660 - 0xF0490
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -397,5 +406,14 @@ __vt_25MapViewportTilemapCommand:
     .incbin "baserom_us.gba", 0xF085C, 0xF086C - 0xF085C
     .global __vt_17GameSceneSavedMap
 __vt_17GameSceneSavedMap:
-    .incbin "baserom_us.gba", 0xF086C, 0xF0B60 - 0xF086C
+    .incbin "baserom_us.gba", 0xF086C, 0xF0894 - 0xF086C
+    .global __vt_20FarmingTutorialWorld
+__vt_20FarmingTutorialWorld:
+    .incbin "baserom_us.gba", 0xF0894, 0xF0954 - 0xF0894
+    .global __vt_20FarmingTutorialActor
+__vt_20FarmingTutorialActor:
+    .incbin "baserom_us.gba", 0xF0954, 0xF0990 - 0xF0954
+    .global __vt_24FarmingTutorialWorldBase
+__vt_24FarmingTutorialWorldBase:
+    .incbin "baserom_us.gba", 0xF0990, 0xF0B60 - 0xF0990
 .endif

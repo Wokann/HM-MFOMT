@@ -30,6 +30,7 @@ struct IndexedResourceEntry
 
 EXTERN_C
 extern struct ActorsArchive const gActorIndexedResourceArchive;
+extern struct BeachHouseSpritesArchive const gWorldBeachHouseSpriteArchive;
 extern struct BlacksmithCheeseMakerArchive const gBlacksmithCheeseMakerArchive;
 extern struct BlacksmithMayonnaiseMakerArchive const gBlacksmithMayonnaiseMakerArchive;
 extern struct BlacksmithYarnMakerArchive const gBlacksmithYarnMakerArchive;
@@ -40,12 +41,17 @@ extern struct CookingSeasoningMarkArchive const gCookingSeasoningMarkArchive;
 extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;
 extern struct DustPuffArchive const gMinigameDustPuffArchive;
 extern struct EmotionBubblesArchive const gCharacterEmotionBubbleArchive;
+extern struct EventScrollingSpritesArchive const gEventScrollingSpriteArchive;
+extern struct EventStarSparkleArchive const gEventStarSparkleSpriteArchive;
 extern struct FarmStatusResourceArchive const gFarmStatusMapIndexedResourceArchive;
 extern struct FestivalHorseRaceBoostArchive const gHorseRaceBoostOverlayArchive;
 extern struct FestivalHorseRaceLaneMarkerArchive const gHorseRaceLaneMarkerArchive;
 extern struct FestivalHorseRaceStaminaIndicatorArchive const gHorseRaceStaminaIndicatorArchive;
 extern struct FestivalHorseRaceTicketMarkerArchive const gHorseRaceTicketEntryMarkerArchive;
 extern struct FestivalHorseRaceTrackDustArchive const gHorseRaceTrackDustArchive;
+extern struct FestivalMoonViewingArchive const gMoonViewingSpriteArchive;
+extern struct FestivalNewYearSunriseArchive const gNewYearSunriseSpriteArchive;
+extern struct FireplaceArchive const gWorldFireplaceSpriteArchive;
 extern struct HandCursorArchive const gUiHandCursorArchive;
 extern struct HeartIndicatorArchive const gUiHeartIndicatorArchive;
 extern struct IntroSpritesArchive const gIntroSceneSmallIndexedArchive;
@@ -59,6 +65,10 @@ extern struct MinigameStartBannerArchive const gMinigameStartBannerArchive;
 extern struct NavigationArrowArchive const gUiNavigationArrowArchive;
 extern struct ObjectIconsArchive const gCommonIndexedResourceArchive;
 extern struct SpecialMerchantRecordPlayerArchive const gSpecialMerchantRecordPlayerArchive;
+extern struct TelevisionArchive const gWorldTelevisionProgramArchive;
+extern struct TownMapSpritesArchive const gWorldMapSpriteArchive;
+extern struct WeatherRainArchive const gWorldRainSpriteArchive;
+extern struct WeatherSnowArchive const gWorldSnowSpriteArchive;
 EXTERN_C_END
 
 #endif // RESOURCE_ARCHIVE_RECORDS_H

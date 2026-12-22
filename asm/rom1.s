@@ -1,31 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
-    .thumb_func
-__18GameSceneWorldDataG22GameSceneWorldMapOwner:
-    .incbin "baserom_jp.gba", 0xB1300, 0xB14B0 - 0xB1300
-    .word gActorIndexedResourceArchive
-    .word gCommonIndexedResourceArchive
-    .word gWorldTelevisionProgramArchive
-    .incbin "baserom_jp.gba", 0xB14BC, 0xB14C0 - 0xB14BC
-    .word gCharacterEmotionBubbleArchive
-    .word gWorldSnowSpriteArchive
-    .word gWorldRainSpriteArchive
-    .word gWorldMapSpriteArchive
-    .word gNewYearSunriseSpriteArchive
-    .word gMoonViewingSpriteArchive
-    .word gEventStarSparkleSpriteArchive
-    .word gEventScrollingSpriteArchive
-    .incbin "baserom_jp.gba", 0xB14E0, 0xB14E8 - 0xB14E0
-    .global _._18GameSceneWorldData
-    .thumb_func
-_._18GameSceneWorldData:
-    .incbin "baserom_jp.gba", 0xB14E8, 0xB15F8 - 0xB14E8
-    .global AcquirePaletteBank__21GameScenePaletteCacheUi
-    .thumb_func
-AcquirePaletteBank__21GameScenePaletteCacheUi:
-    .incbin "baserom_jp.gba", 0xB15F8, 0xB2840 - 0xB15F8
     .global IsWeddingDateUnavailable
     .thumb_func
 IsWeddingDateUnavailable:
@@ -862,14 +837,22 @@ FormatMenuHeldItemDescription:
 FormatMenuRucksackItemDescription:
     .incbin "baserom_jp.gba", 0xD7224, 0xD72EC - 0xD7224
     .word gItemStatusWrappedAsPresentTextRef
-    .incbin "baserom_jp.gba", 0xD72F0, 0xD7390 - 0xD72F0
+    .incbin "baserom_jp.gba", 0xD72F0, 0xD7314 - 0xD72F0
+    .global __18FarmingTutorialMap
+    .thumb_func
+__18FarmingTutorialMap:
+    .incbin "baserom_jp.gba", 0xD7314, 0xD7390 - 0xD7314
     .word gFarmDayPalette
     .word gFarmSpringPalette
     .incbin "baserom_jp.gba", 0xD7398, 0xD74B4 - 0xD7398
     .word gFarmNonWinterFieldBaseTiles
     .incbin "baserom_jp.gba", 0xD74B8, 0xD75B4 - 0xD74B8
     .word gFarmSpringFieldDetailTiles
-    .incbin "baserom_jp.gba", 0xD75B8, 0xD79CC - 0xD75B8
+    .incbin "baserom_jp.gba", 0xD75B8, 0xD77AC - 0xD75B8
+    .global SetPlot__18FarmingTutorialMapiiRC9FieldPlot
+    .thumb_func
+SetPlot__18FarmingTutorialMapiiRC9FieldPlot:
+    .incbin "baserom_jp.gba", 0xD77AC, 0xD79CC - 0xD77AC
     .global InitializeGameHeap
     .thumb_func
 InitializeGameHeap:
@@ -1357,31 +1340,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
-    .thumb_func
-__18GameSceneWorldDataG22GameSceneWorldMapOwner:
-    .incbin "baserom_us.gba", 0xB18C0, 0xB1A70 - 0xB18C0
-    .word gActorIndexedResourceArchive
-    .word gCommonIndexedResourceArchive
-    .word gWorldTelevisionProgramArchive
-    .incbin "baserom_us.gba", 0xB1A7C, 0xB1A80 - 0xB1A7C
-    .word gCharacterEmotionBubbleArchive
-    .word gWorldSnowSpriteArchive
-    .word gWorldRainSpriteArchive
-    .word gWorldMapSpriteArchive
-    .word gNewYearSunriseSpriteArchive
-    .word gMoonViewingSpriteArchive
-    .word gEventStarSparkleSpriteArchive
-    .word gEventScrollingSpriteArchive
-    .incbin "baserom_us.gba", 0xB1AA0, 0xB1AA8 - 0xB1AA0
-    .global _._18GameSceneWorldData
-    .thumb_func
-_._18GameSceneWorldData:
-    .incbin "baserom_us.gba", 0xB1AA8, 0xB1BB8 - 0xB1AA8
-    .global AcquirePaletteBank__21GameScenePaletteCacheUi
-    .thumb_func
-AcquirePaletteBank__21GameScenePaletteCacheUi:
-    .incbin "baserom_us.gba", 0xB1BB8, 0xB2E00 - 0xB1BB8
     .global IsWeddingDateUnavailable
     .thumb_func
 IsWeddingDateUnavailable:
@@ -2212,14 +2170,22 @@ FormatMenuHeldItemDescription:
 FormatMenuRucksackItemDescription:
     .incbin "baserom_us.gba", 0xD7644, 0xD770C - 0xD7644
     .word gItemStatusWrappedAsPresentTextRef
-    .incbin "baserom_us.gba", 0xD7710, 0xD77B0 - 0xD7710
+    .incbin "baserom_us.gba", 0xD7710, 0xD7734 - 0xD7710
+    .global __18FarmingTutorialMap
+    .thumb_func
+__18FarmingTutorialMap:
+    .incbin "baserom_us.gba", 0xD7734, 0xD77B0 - 0xD7734
     .word gFarmDayPalette
     .word gFarmSpringPalette
     .incbin "baserom_us.gba", 0xD77B8, 0xD78D4 - 0xD77B8
     .word gFarmNonWinterFieldBaseTiles
     .incbin "baserom_us.gba", 0xD78D8, 0xD79D4 - 0xD78D8
     .word gFarmSpringFieldDetailTiles
-    .incbin "baserom_us.gba", 0xD79D8, 0xD7DEC - 0xD79D8
+    .incbin "baserom_us.gba", 0xD79D8, 0xD7BCC - 0xD79D8
+    .global SetPlot__18FarmingTutorialMapiiRC9FieldPlot
+    .thumb_func
+SetPlot__18FarmingTutorialMapiiRC9FieldPlot:
+    .incbin "baserom_us.gba", 0xD7BCC, 0xD7DEC - 0xD7BCC
     .global InitializeGameHeap
     .thumb_func
 InitializeGameHeap:

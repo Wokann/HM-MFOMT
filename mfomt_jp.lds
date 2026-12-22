@@ -233,6 +233,8 @@ SECTIONS
         src/random.o(.text);
         src/actor_movement.o(.text);
         src/map_terrain.o(.text);
+        src/world_runtime.o(.text);
+        src/farming_tutorial_world.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -458,6 +460,8 @@ SECTIONS
         src/bachelor_marriage_candidate_data.o(.rodata);
         src/saved_map_graphics.o(.rodata);
         src/world_sprite_effects.o(.rodata);
+        src/world_runtime.o(.rodata);
+        src/farming_tutorial_world.o(.rodata);
         asm/after_saved_map_graphics.o(.rodata);
         src/field_render_runtime_data.o(.rodata);
         src/wedding_date.o(.rodata);
