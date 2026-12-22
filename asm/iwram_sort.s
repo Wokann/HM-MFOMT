@@ -12,7 +12,7 @@ SortUnsignedWords:
     .incbin "baserom_jp.gba", 0x9E09DC, 0x9E0A00 - 0x9E09DC
     .global BlendRgb5PaletteBank
 BlendRgb5PaletteBank:
-    .incbin "baserom_jp.gba", 0x9E0A00, 0x9E0AAC - 0x9E0A00
+    .incbin "baserom_jp.gba", 0x9E0A00, 0x9E0AA8 - 0x9E0A00
 .else
     .global MakeUnsignedWordHeap
 MakeUnsignedWordHeap:
@@ -25,5 +25,5 @@ SortUnsignedWords:
     .incbin "baserom_us.gba", 0x9D97F4, 0x9D9818 - 0x9D97F4
     .global BlendRgb5PaletteBank
 BlendRgb5PaletteBank:
-    .incbin "baserom_us.gba", 0x9D9818, 0x9D98C4 - 0x9D9818
+    .incbin "baserom_us.gba", 0x9D9818, 0x9D98C0 - 0x9D9818
 .endif

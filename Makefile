@@ -110,9 +110,11 @@ $(ARM_IWRAM_OBJS): CPPFLAGS += -DFOMT_ARM_CODE=1
 $(ARM_IWRAM_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
 $(ARM_IWRAM_OBJS): $(ARM_CC1PLUS)
 
-$(BUILD)/src/m4a.o: CC1 := $(OLD_CC1)
-$(BUILD)/src/m4a.o: $(OLD_CC1)
+$(addprefix $(BUILD)/src/,m4a.o libc_string.o): CC1 := $(OLD_CC1)
+$(addprefix $(BUILD)/src/,m4a.o libc_string.o): $(OLD_CC1)
 
+$(BUILD)/src/libc_string.o: CFLAGS += -fno-builtin
+$(BUILD)/src/libsram.o: CXXFLAGS := $(filter-out -O2,$(CXXFLAGS)) -O1
 $(BUILD)/src/joy_bus.o: CFLAGS += -fno-common
 
 $(TITLE_OBJECT) $(addprefix $(BUILD)/,$(C_OBJS)): $(BUILD)/%.o: %.c $(GFX_SELECTION) $(GRAPHICS_RULES) charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
@@ -180,8 +182,8 @@ $(BUILD)/asm/%.o: asm/%.s $(BASE) Makefile
 	@mkdir -p $(@D)
 	$(AS) $(ASFLAGS) $< -o $@
 
-$(ROM).elf: $(ROM).lds $(addprefix $(BUILD)/,$(OBJECTS))
-	cd $(BUILD) && $(LD) -T ../../$< -Map ../../$(ROM).map -o ../../$@ $(OBJECTS)
+$(ROM).elf: $(ROM).lds tools/agbcc/lib/libgcc.a $(addprefix $(BUILD)/,$(OBJECTS))
+	cd $(BUILD) && $(LD) -T ../../$< -Map ../../$(ROM).map -L../../tools/agbcc/lib -lgcc -lc $(OBJECTS) -o ../../$@
 
 $(ROM).gba: $(ROM).elf $(GBAFIX) config.mk
 	$(OBJCOPY) -O binary --gap-fill 0xff --pad-to 0x09000000 $< $@

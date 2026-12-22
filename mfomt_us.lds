@@ -268,7 +268,10 @@ SECTIONS
         src/m4a_1.o(.text);
         src/m4a.o(.text);
         src/gbasvc.o(.text);
-        asm/rom1.o(.text);
+        src/libsram.o(.text);
+        *libgcc.a:_call_via_rX.o(.text);
+        src/libc_string.o(.text);
+        src/allocation_failure.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
         src/resource_archive_provider.o(.text);
@@ -705,7 +708,8 @@ SECTIONS
     lib_rodata :
     ALIGN(4)
     {
-        asm/lib_rodata.o(.rodata);
+        src/libsram.o(.rodata);
+        . = 0xA0;
     } > ROM = 0x00
 
     .iwram 0x03000490 :
@@ -718,6 +722,7 @@ SECTIONS
         asm/iwram_interrupt_dispatch.o(.text);
         src/libc_random.o(.data.iwram);
         asm/iwram_sort.o(.text);
+        src/allocation_failure.o(.data.iwram);
     } > IWRAM AT> ROM = 0xFF
 
     __iwram_vma     = ADDR(.iwram);
