@@ -38,12 +38,21 @@ struct GameEventState {
     GameEventVariableList registered_variables;
     // Separate from the three-entry registration list; FFFF means none.
     u16 active_romance_event;
-    u8 unk_0E[0x24 - 0x0E];
+    u8 unk_0E[0x20 - 0x0E];
+    u32 : 3;
+    /* +20.3 */ u32 kai_spouse_collapse_event_state : 2;
+    /* +20.5 */ u32 cliff_spouse_collapse_event_state : 2;
+    /* +20.7 */ u32 doctor_spouse_collapse_event_state : 2;
+    /* +21.1 */ u32 rick_spouse_collapse_event_state : 2;
+    /* +21.3 */ u32 gray_spouse_collapse_event_state : 2;
+    u32 : 19;
     u32 : 17;
     /* +26.1 */ u32 player_collapse_recovery_event_state : 2;
     u32 : 13;
     u8 unk_28[0x34 - 0x28];
-    u32 : 29;
+    u32 : 14;
+    /* +35.6 */ u32 cliff_collapse_followup_event_state : 2;
+    u32 : 13;
     /* +37.5 */ u32 popuri_brings_customers_to_kais_beach_cafe_event_state : 2;
     u32 : 1;
     u8 unk_38[0x3C - 0x38];

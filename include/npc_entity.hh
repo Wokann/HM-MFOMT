@@ -47,12 +47,12 @@ struct LilliaNpcActor : ANpcEntity {
 struct RickNpcActor : ANpcEntity {
     RickNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
+    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct PopuriNpcActor : ANpcEntity {
     PopuriNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
-    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct BarleyNpcActor : ANpcEntity {
@@ -73,6 +73,7 @@ struct SaibaraNpcActor : ANpcEntity {
 struct GrayNpcActor : ANpcEntity {
     GrayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
+    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct DukeNpcActor : ANpcEntity {
@@ -98,7 +99,6 @@ struct AnnaNpcActor : ANpcEntity {
 struct MaryNpcActor : ANpcEntity {
     MaryNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
-    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct ThomasNpcActor : ANpcEntity {
@@ -134,18 +134,17 @@ struct SashaNpcActor : ANpcEntity {
 struct KarenNpcActor : ANpcEntity {
     KarenNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
-    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct DoctorNpcActor : ANpcEntity {
     DoctorNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
+    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct ElliNpcActor : ANpcEntity {
     ElliNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
-    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct CarterNpcActor : ANpcEntity {
@@ -172,12 +171,12 @@ struct LouOrRubyNpcActor : ANpcEntity {
 struct AnnNpcActor : ANpcEntity {
     AnnNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
-    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct KaiNpcActor : ANpcEntity {
     KaiNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
+    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct GotzNpcActor : ANpcEntity {
@@ -196,11 +195,13 @@ struct ZackNpcActor : ANpcEntity {
 struct WonNpcActor : ANpcEntity {
     WonNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
+    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct GourmetNpcActor : ANpcEntity {
     GourmetNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
+    virtual void UpdateSchedule(i32 refresh_kind);
 };
 
 struct HarvestGoddessNpcActor : ANpcEntity {

@@ -42,7 +42,112 @@ __vt_18HarvestSpriteActor:
     .incbin "baserom_jp.gba", 0xEE918, 0xEE954 - 0xEE918
     .global __vt_23HarvestSpriteController
 __vt_23HarvestSpriteController:
-    .incbin "baserom_jp.gba", 0xEE954, 0xEF228 - 0xEE954
+    .incbin "baserom_jp.gba", 0xEE954, 0xEE968 - 0xEE954
+    .global __vt_13ChildNpcActor
+__vt_13ChildNpcActor:
+    .incbin "baserom_jp.gba", 0xEE968, 0xEE9A8 - 0xEE968
+    .global __vt_11VanNpcActor
+__vt_11VanNpcActor:
+    .incbin "baserom_jp.gba", 0xEE9A8, 0xEE9E8 - 0xEE9A8
+    .global __vt_13KappaNpcActor
+__vt_13KappaNpcActor:
+    .incbin "baserom_jp.gba", 0xEE9E8, 0xEEA28 - 0xEE9E8
+    .global __vt_22HarvestGoddessNpcActor
+__vt_22HarvestGoddessNpcActor:
+    .incbin "baserom_jp.gba", 0xEEA28, 0xEEA68 - 0xEEA28
+    .global __vt_15GourmetNpcActor
+__vt_15GourmetNpcActor:
+    .incbin "baserom_jp.gba", 0xEEA68, 0xEEAA8 - 0xEEA68
+    .global __vt_11WonNpcActor
+__vt_11WonNpcActor:
+    .incbin "baserom_jp.gba", 0xEEAA8, 0xEEAE8 - 0xEEAA8
+    .global __vt_12ZackNpcActor
+__vt_12ZackNpcActor:
+    .incbin "baserom_jp.gba", 0xEEAE8, 0xEEB28 - 0xEEAE8
+    .global __vt_12GotzNpcActor
+__vt_12GotzNpcActor:
+    .incbin "baserom_jp.gba", 0xEEB28, 0xEEB68 - 0xEEB28
+    .global __vt_11KaiNpcActor
+__vt_11KaiNpcActor:
+    .incbin "baserom_jp.gba", 0xEEB68, 0xEEBA8 - 0xEEB68
+    .global __vt_11AnnNpcActor
+__vt_11AnnNpcActor:
+    .incbin "baserom_jp.gba", 0xEEBA8, 0xEEBE8 - 0xEEBA8
+    .global __vt_17LouOrRubyNpcActor
+__vt_17LouOrRubyNpcActor:
+    .incbin "baserom_jp.gba", 0xEEBE8, 0xEEC28 - 0xEEBE8
+    .global __vt_12DougNpcActor
+__vt_12DougNpcActor:
+    .incbin "baserom_jp.gba", 0xEEC28, 0xEEC68 - 0xEEC28
+    .global __vt_13CliffNpcActor
+__vt_13CliffNpcActor:
+    .incbin "baserom_jp.gba", 0xEEC68, 0xEECA8 - 0xEEC68
+    .global __vt_14CarterNpcActor
+__vt_14CarterNpcActor:
+    .incbin "baserom_jp.gba", 0xEECA8, 0xEECE8 - 0xEECA8
+    .global __vt_12ElliNpcActor
+__vt_12ElliNpcActor:
+    .incbin "baserom_jp.gba", 0xEECE8, 0xEED28 - 0xEECE8
+    .global __vt_14DoctorNpcActor
+__vt_14DoctorNpcActor:
+    .incbin "baserom_jp.gba", 0xEED28, 0xEED68 - 0xEED28
+    .global __vt_13KarenNpcActor
+__vt_13KarenNpcActor:
+    .incbin "baserom_jp.gba", 0xEED68, 0xEEDA8 - 0xEED68
+    .global __vt_13SashaNpcActor
+__vt_13SashaNpcActor:
+    .incbin "baserom_jp.gba", 0xEEDA8, 0xEEDE8 - 0xEEDA8
+    .global __vt_12JeffNpcActor
+__vt_12JeffNpcActor:
+    .incbin "baserom_jp.gba", 0xEEDE8, 0xEEE28 - 0xEEDE8
+    .global __vt_11StuNpcActor
+__vt_11StuNpcActor:
+    .incbin "baserom_jp.gba", 0xEEE28, 0xEEE68 - 0xEEE28
+    .global __vt_13EllenNpcActor
+__vt_13EllenNpcActor:
+    .incbin "baserom_jp.gba", 0xEEE68, 0xEEEA8 - 0xEEE68
+    .global __vt_14HarrisNpcActor
+__vt_14HarrisNpcActor:
+    .incbin "baserom_jp.gba", 0xEEEA8, 0xEEEE8 - 0xEEEA8
+    .global __vt_14ThomasNpcActor
+__vt_14ThomasNpcActor:
+    .incbin "baserom_jp.gba", 0xEEEE8, 0xEEF28 - 0xEEEE8
+    .global __vt_12MaryNpcActor
+__vt_12MaryNpcActor:
+    .incbin "baserom_jp.gba", 0xEEF28, 0xEEF68 - 0xEEF28
+    .global __vt_12AnnaNpcActor
+__vt_12AnnaNpcActor:
+    .incbin "baserom_jp.gba", 0xEEF68, 0xEEFA8 - 0xEEF68
+    .global __vt_13BasilNpcActor
+__vt_13BasilNpcActor:
+    .incbin "baserom_jp.gba", 0xEEFA8, 0xEEFE8 - 0xEEFA8
+    .global __vt_13MannaNpcActor
+__vt_13MannaNpcActor:
+    .incbin "baserom_jp.gba", 0xEEFE8, 0xEF028 - 0xEEFE8
+    .global __vt_12DukeNpcActor
+__vt_12DukeNpcActor:
+    .incbin "baserom_jp.gba", 0xEF028, 0xEF068 - 0xEF028
+    .global __vt_12GrayNpcActor
+__vt_12GrayNpcActor:
+    .incbin "baserom_jp.gba", 0xEF068, 0xEF0A8 - 0xEF068
+    .global __vt_15SaibaraNpcActor
+__vt_15SaibaraNpcActor:
+    .incbin "baserom_jp.gba", 0xEF0A8, 0xEF0E8 - 0xEF0A8
+    .global __vt_11MayNpcActor
+__vt_11MayNpcActor:
+    .incbin "baserom_jp.gba", 0xEF0E8, 0xEF128 - 0xEF0E8
+    .global __vt_14BarleyNpcActor
+__vt_14BarleyNpcActor:
+    .incbin "baserom_jp.gba", 0xEF128, 0xEF168 - 0xEF128
+    .global __vt_14PopuriNpcActor
+__vt_14PopuriNpcActor:
+    .incbin "baserom_jp.gba", 0xEF168, 0xEF1A8 - 0xEF168
+    .global __vt_12RickNpcActor
+__vt_12RickNpcActor:
+    .incbin "baserom_jp.gba", 0xEF1A8, 0xEF1E8 - 0xEF1A8
+    .global __vt_14LilliaNpcActor
+__vt_14LilliaNpcActor:
+    .incbin "baserom_jp.gba", 0xEF1E8, 0xEF228 - 0xEF1E8
     .global __vt_10ANpcEntity
 __vt_10ANpcEntity:
     .incbin "baserom_jp.gba", 0xEF228, 0xF0660 - 0xEF228
@@ -88,7 +193,112 @@ __vt_18HarvestSpriteActor:
     .incbin "baserom_us.gba", 0xEEE08, 0xEEE44 - 0xEEE08
     .global __vt_23HarvestSpriteController
 __vt_23HarvestSpriteController:
-    .incbin "baserom_us.gba", 0xEEE44, 0xEF718 - 0xEEE44
+    .incbin "baserom_us.gba", 0xEEE44, 0xEEE58 - 0xEEE44
+    .global __vt_13ChildNpcActor
+__vt_13ChildNpcActor:
+    .incbin "baserom_us.gba", 0xEEE58, 0xEEE98 - 0xEEE58
+    .global __vt_11VanNpcActor
+__vt_11VanNpcActor:
+    .incbin "baserom_us.gba", 0xEEE98, 0xEEED8 - 0xEEE98
+    .global __vt_13KappaNpcActor
+__vt_13KappaNpcActor:
+    .incbin "baserom_us.gba", 0xEEED8, 0xEEF18 - 0xEEED8
+    .global __vt_22HarvestGoddessNpcActor
+__vt_22HarvestGoddessNpcActor:
+    .incbin "baserom_us.gba", 0xEEF18, 0xEEF58 - 0xEEF18
+    .global __vt_15GourmetNpcActor
+__vt_15GourmetNpcActor:
+    .incbin "baserom_us.gba", 0xEEF58, 0xEEF98 - 0xEEF58
+    .global __vt_11WonNpcActor
+__vt_11WonNpcActor:
+    .incbin "baserom_us.gba", 0xEEF98, 0xEEFD8 - 0xEEF98
+    .global __vt_12ZackNpcActor
+__vt_12ZackNpcActor:
+    .incbin "baserom_us.gba", 0xEEFD8, 0xEF018 - 0xEEFD8
+    .global __vt_12GotzNpcActor
+__vt_12GotzNpcActor:
+    .incbin "baserom_us.gba", 0xEF018, 0xEF058 - 0xEF018
+    .global __vt_11KaiNpcActor
+__vt_11KaiNpcActor:
+    .incbin "baserom_us.gba", 0xEF058, 0xEF098 - 0xEF058
+    .global __vt_11AnnNpcActor
+__vt_11AnnNpcActor:
+    .incbin "baserom_us.gba", 0xEF098, 0xEF0D8 - 0xEF098
+    .global __vt_17LouOrRubyNpcActor
+__vt_17LouOrRubyNpcActor:
+    .incbin "baserom_us.gba", 0xEF0D8, 0xEF118 - 0xEF0D8
+    .global __vt_12DougNpcActor
+__vt_12DougNpcActor:
+    .incbin "baserom_us.gba", 0xEF118, 0xEF158 - 0xEF118
+    .global __vt_13CliffNpcActor
+__vt_13CliffNpcActor:
+    .incbin "baserom_us.gba", 0xEF158, 0xEF198 - 0xEF158
+    .global __vt_14CarterNpcActor
+__vt_14CarterNpcActor:
+    .incbin "baserom_us.gba", 0xEF198, 0xEF1D8 - 0xEF198
+    .global __vt_12ElliNpcActor
+__vt_12ElliNpcActor:
+    .incbin "baserom_us.gba", 0xEF1D8, 0xEF218 - 0xEF1D8
+    .global __vt_14DoctorNpcActor
+__vt_14DoctorNpcActor:
+    .incbin "baserom_us.gba", 0xEF218, 0xEF258 - 0xEF218
+    .global __vt_13KarenNpcActor
+__vt_13KarenNpcActor:
+    .incbin "baserom_us.gba", 0xEF258, 0xEF298 - 0xEF258
+    .global __vt_13SashaNpcActor
+__vt_13SashaNpcActor:
+    .incbin "baserom_us.gba", 0xEF298, 0xEF2D8 - 0xEF298
+    .global __vt_12JeffNpcActor
+__vt_12JeffNpcActor:
+    .incbin "baserom_us.gba", 0xEF2D8, 0xEF318 - 0xEF2D8
+    .global __vt_11StuNpcActor
+__vt_11StuNpcActor:
+    .incbin "baserom_us.gba", 0xEF318, 0xEF358 - 0xEF318
+    .global __vt_13EllenNpcActor
+__vt_13EllenNpcActor:
+    .incbin "baserom_us.gba", 0xEF358, 0xEF398 - 0xEF358
+    .global __vt_14HarrisNpcActor
+__vt_14HarrisNpcActor:
+    .incbin "baserom_us.gba", 0xEF398, 0xEF3D8 - 0xEF398
+    .global __vt_14ThomasNpcActor
+__vt_14ThomasNpcActor:
+    .incbin "baserom_us.gba", 0xEF3D8, 0xEF418 - 0xEF3D8
+    .global __vt_12MaryNpcActor
+__vt_12MaryNpcActor:
+    .incbin "baserom_us.gba", 0xEF418, 0xEF458 - 0xEF418
+    .global __vt_12AnnaNpcActor
+__vt_12AnnaNpcActor:
+    .incbin "baserom_us.gba", 0xEF458, 0xEF498 - 0xEF458
+    .global __vt_13BasilNpcActor
+__vt_13BasilNpcActor:
+    .incbin "baserom_us.gba", 0xEF498, 0xEF4D8 - 0xEF498
+    .global __vt_13MannaNpcActor
+__vt_13MannaNpcActor:
+    .incbin "baserom_us.gba", 0xEF4D8, 0xEF518 - 0xEF4D8
+    .global __vt_12DukeNpcActor
+__vt_12DukeNpcActor:
+    .incbin "baserom_us.gba", 0xEF518, 0xEF558 - 0xEF518
+    .global __vt_12GrayNpcActor
+__vt_12GrayNpcActor:
+    .incbin "baserom_us.gba", 0xEF558, 0xEF598 - 0xEF558
+    .global __vt_15SaibaraNpcActor
+__vt_15SaibaraNpcActor:
+    .incbin "baserom_us.gba", 0xEF598, 0xEF5D8 - 0xEF598
+    .global __vt_11MayNpcActor
+__vt_11MayNpcActor:
+    .incbin "baserom_us.gba", 0xEF5D8, 0xEF618 - 0xEF5D8
+    .global __vt_14BarleyNpcActor
+__vt_14BarleyNpcActor:
+    .incbin "baserom_us.gba", 0xEF618, 0xEF658 - 0xEF618
+    .global __vt_14PopuriNpcActor
+__vt_14PopuriNpcActor:
+    .incbin "baserom_us.gba", 0xEF658, 0xEF698 - 0xEF658
+    .global __vt_12RickNpcActor
+__vt_12RickNpcActor:
+    .incbin "baserom_us.gba", 0xEF698, 0xEF6D8 - 0xEF698
+    .global __vt_14LilliaNpcActor
+__vt_14LilliaNpcActor:
+    .incbin "baserom_us.gba", 0xEF6D8, 0xEF718 - 0xEF6D8
     .global __vt_10ANpcEntity
 __vt_10ANpcEntity:
     .incbin "baserom_us.gba", 0xEF718, 0xF0B60 - 0xEF718

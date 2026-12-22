@@ -96,6 +96,7 @@ struct NpcCollection
     // Preserve the native candidate priority and the two distinct event counts.
     // A zero result means no matching candidate, not the player.
     u32 GetPartnerCharacterId() const;
+    u32 GetSpouseCharacterId() const;
     void InitializeSchedules(GameStateSaveImage const & state);
 
     void DayUpdate(GameStateClock const & clock, GameEventState const & events,
