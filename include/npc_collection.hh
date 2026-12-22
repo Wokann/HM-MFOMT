@@ -99,6 +99,8 @@ struct NpcCollection
     void DayUpdate(GameStateClock const & clock, GameEventState const & events,
         Farmer const & farmer, Farm const & farm);
 
+    void CreateChild(GameDate const & date);
+
     WeddingDate const & GetWeddingDate() const;
 
     /* +000 */ u32 paid_inn_order_count : 6;

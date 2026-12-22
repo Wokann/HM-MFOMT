@@ -293,6 +293,20 @@ struct GameScene : AScene {
     i32 GetPresentedItemKind();
     i32 GetPresentedItemId();
     i32 IsPresentedItemGiftWrapped();
+    FishingCatchResult const * GetCaughtFish();
+    bool IsBackgroundMusicActive();
+    void StartWorldBackgroundMusic();
+    // Returns whether a fade was requested; it does not wait for completion.
+    bool FadeOutBackgroundMusic();
+    void CreatePlayerChildEntity();
+    void SetContestAnimal(i32 animal_kind, i32 animal_index);
+    void ClearContestAnimal(i32 animal_kind);
+    i32 GetContestAnimalIndex(i32 animal_kind);
+    void OpenDoor(i32 door_index);
+    void CloseDoor(i32 door_index);
+    void RedrawRucksackShelfAfterPurchase();
+    void RedrawBlueFeatherShelfAfterPurchase();
+    void func_08016C10();
 };
 
 EXTERN_C

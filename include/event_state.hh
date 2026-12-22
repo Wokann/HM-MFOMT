@@ -38,7 +38,17 @@ struct GameEventState {
     GameEventVariableList registered_variables;
     // Separate from the three-entry registration list; FFFF means none.
     u16 active_romance_event;
-    u8 unk_0E[0xA0 - 0x0E];
+    u8 unk_0E[0x54 - 0x0E];
+    u32 : 25;
+    /* +57.1 */ u32 festival_horse_race_player_entry_selected : 1;
+    u32 : 6;
+    u32 : 12;
+    /* +59.4 */ u32 frisbee_tournament_player_dog_entry_selected : 1;
+    u32 : 19;
+    u32 : 22;
+    /* +5E.6 */ u32 fall_festival_horse_race_player_entry_selected : 1;
+    u32 : 9;
+    u8 unk_60[0xA0 - 0x60];
 };
 
 #endif // EVENT_STATE_HH

@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x1664C, 0x172F8 - 0x1664C
+    .incbin "baserom_jp.gba", 0x16B20, 0x172F8 - 0x16B20
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_jp.gba", 0x17300, 0x1731C - 0x17300
@@ -55,7 +55,11 @@
     .global CreateGameWorld
     .thumb_func
 CreateGameWorld:
-    .incbin "baserom_jp.gba", 0x1FB78, 0x1FF34 - 0x1FB78
+    .incbin "baserom_jp.gba", 0x1FB78, 0x1FE74 - 0x1FB78
+    .global SetLocation__7AEntityUiii
+    .thumb_func
+SetLocation__7AEntityUiii:
+    .incbin "baserom_jp.gba", 0x1FE74, 0x1FF34 - 0x1FE74
     .global SetMap__7AEntityUi
     .thumb_func
 SetMap__7AEntityUi:
@@ -3357,7 +3361,11 @@ GetCharacterName__C13NpcCollectionUi:
     .global GetPartnerCharacterId__C13NpcCollection
     .thumb_func
 GetPartnerCharacterId__C13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA4FD4, 0xA5478 - 0xA4FD4
+    .incbin "baserom_jp.gba", 0xA4FD4, 0xA51E8 - 0xA4FD4
+    .global CreateChild__13NpcCollectionRC8GameDate
+    .thumb_func
+CreateChild__13NpcCollectionRC8GameDate:
+    .incbin "baserom_jp.gba", 0xA51E8, 0xA5478 - 0xA51E8
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
@@ -4776,7 +4784,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x167D8, 0x17484 - 0x167D8
+    .incbin "baserom_us.gba", 0x16CAC, 0x17484 - 0x16CAC
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_us.gba", 0x1748C, 0x174A8 - 0x1748C
@@ -4830,7 +4838,11 @@ RetryMemoryAllocation:
     .global CreateGameWorld
     .thumb_func
 CreateGameWorld:
-    .incbin "baserom_us.gba", 0x1FD04, 0x200C0 - 0x1FD04
+    .incbin "baserom_us.gba", 0x1FD04, 0x20000 - 0x1FD04
+    .global SetLocation__7AEntityUiii
+    .thumb_func
+SetLocation__7AEntityUiii:
+    .incbin "baserom_us.gba", 0x20000, 0x200C0 - 0x20000
     .global SetMap__7AEntityUi
     .thumb_func
 SetMap__7AEntityUi:
@@ -8139,7 +8151,11 @@ GetCharacterName__C13NpcCollectionUi:
     .global GetPartnerCharacterId__C13NpcCollection
     .thumb_func
 GetPartnerCharacterId__C13NpcCollection:
-    .incbin "baserom_us.gba", 0xA5594, 0xA5A38 - 0xA5594
+    .incbin "baserom_us.gba", 0xA5594, 0xA57A8 - 0xA5594
+    .global CreateChild__13NpcCollectionRC8GameDate
+    .thumb_func
+CreateChild__13NpcCollectionRC8GameDate:
+    .incbin "baserom_us.gba", 0xA57A8, 0xA5A38 - 0xA57A8
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:

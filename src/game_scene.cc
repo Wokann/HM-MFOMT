@@ -1717,3 +1717,194 @@ extern "C" void DescendMineFloor(GameScene * scene)
     u8 facing = FACING_DOWN;
     RelocateEntityToMap(state, ENTITY_PLAYER, state->game_object->vfunc_14(), x, y, facing);
 }
+
+void GameScene::StartWorldBackgroundMusic()
+{
+    GameSceneState * current = state;
+    HardwareMusicPlayerSlot & player = current->bgm_player;
+    u16 sequence = static_cast<GameSceneWorld *>(current->game_object.value)->GetDefaultAudioSequence();
+    player.StartIfChangedOrPaused(sequence);
+}
+
+bool GameScene::FadeOutBackgroundMusic()
+{
+    HardwareMusicPlayerSlot & player = state->bgm_player;
+    bool requested;
+    if (static_cast<u8>(player.IsUnpaused()) != 0) {
+        player.FadeOut(5);
+        requested = true;
+    } else {
+        requested = false;
+    }
+    return requested;
+}
+
+FishingCatchResult const * GameScene::GetCaughtFish()
+{
+    return static_cast<PlayerActor *>(state->game_object->GetEntity(
+        ENTITY_PLAYER))->GetCaughtFish();
+}
+
+bool GameScene::IsBackgroundMusicActive()
+{
+    return state->bgm_player.IsUnpaused();
+}
+
+void GameScene::CreatePlayerChildEntity()
+{
+    GameSceneState * current = state;
+    GameStateSaveImage * save = current->save;
+    save->npcs.CreateChild(save->clock.calendar.date);
+    // Refresh may replace the world; resolve the child from the current slot.
+    current->game_object->vfunc_38(ENTITY_CHILD);
+    AActorEntity * child = static_cast<AActorEntity *>(current->game_object->GetEntity(ENTITY_CHILD));
+    if (child != nullptr && !child->IsNormalUpdateSuspended())
+        child->SuspendNormalUpdates();
+}
+
+void GameScene::SetContestAnimal(i32 animal_kind, i32 animal_index)
+{
+    GameSceneState * current = state;
+    switch (animal_kind) {
+    case ANIMAL_KIND_HORSE:
+        current->game_object->RemoveEntity(ENTITY_FARM_HORSE);
+        break;
+    case ANIMAL_KIND_DOG:
+        current->game_object->RemoveEntity(ENTITY_FARM_DOG);
+        break;
+    case ANIMAL_KIND_COW:
+    case ANIMAL_KIND_SHEEP:
+        current->save->farm.barn.SetContestAnimalIndex(animal_index);
+        current->game_object->RemoveEntity(ENTITY_BARN_ANIMAL_SLOT_1 + static_cast<u32>(animal_index));
+        break;
+    case ANIMAL_KIND_CHICKEN:
+        current->save->farm.coop.SetContestAnimalIndex(animal_index);
+        current->game_object->RemoveEntity(ENTITY_ANIMAL_CHICKEN_SLOT_1 + static_cast<u32>(animal_index));
+        break;
+    }
+}
+
+static inline AEntity * SuspendRefreshedContestAnimal(AEntity * entity)
+{
+    if (entity != nullptr && !entity->IsNormalUpdateSuspended())
+        entity->SuspendNormalUpdates();
+    return entity;
+}
+
+static inline AEntity * RefreshMissingContestAnimal(GameSceneWorldOwner & world, u32 id)
+{
+    if (world->GetEntity(id) != nullptr)
+        return nullptr;
+    // Refresh can replace the world instance. Re-read the owner afterwards.
+    world->vfunc_38(id);
+    return SuspendRefreshedContestAnimal(world->GetEntity(id));
+}
+
+static inline void PlaceReturnedFarmAnimal(AEntity * animal, i32 x, i32 y)
+{
+    if (animal != nullptr)
+        animal->SetLocation(MAP_FARM, x, y);
+}
+
+void GameScene::ClearContestAnimal(i32 animal_kind)
+{
+    GameSceneState * current = state;
+    switch (animal_kind) {
+    case ANIMAL_KIND_HORSE: {
+        AEntity * horse = RefreshMissingContestAnimal(current->game_object, ENTITY_FARM_HORSE);
+        PlaceReturnedFarmAnimal(horse, 752, 132);
+        break;
+    }
+    case ANIMAL_KIND_COW:
+    case ANIMAL_KIND_SHEEP: {
+        i32 slot = current->GetSave()->farm.barn.GetContestAnimalIndex();
+        if (slot == ANIMAL_SLOT_NOT_SELECTED)
+            break;
+        current->GetSave()->farm.barn.ClearContestAnimalIndex();
+        u32 entity_id = ENTITY_BARN_ANIMAL_SLOT_1 + slot;
+        current->game_object->vfunc_38(entity_id);
+        AEntity * animal = SuspendRefreshedContestAnimal(current->game_object->GetEntity(entity_id));
+        Vec2 position = current->GetSave()->farm.barn.method_0800D074(slot);
+        if (animal != nullptr)
+            animal->SetLocation(MAP_BARN, position.x, position.y);
+        break;
+    }
+    case ANIMAL_KIND_CHICKEN: {
+        i32 slot = current->GetSave()->farm.coop.GetContestAnimalIndex();
+        if (slot == ANIMAL_SLOT_NOT_SELECTED)
+            break;
+        current->GetSave()->farm.coop.ClearContestAnimalIndex();
+        u32 entity_id = ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot;
+        current->game_object->vfunc_38(entity_id);
+        AEntity * chicken = SuspendRefreshedContestAnimal(current->game_object->GetEntity(entity_id));
+        Vec2 position = current->GetSave()->farm.coop.method_0800C6F0(slot);
+        if (chicken != nullptr)
+            chicken->SetLocation(MAP_CHICKEN_COOP, position.x, position.y);
+        break;
+    }
+    case ANIMAL_KIND_DOG: {
+        AEntity * dog = RefreshMissingContestAnimal(current->game_object, ENTITY_FARM_DOG);
+        PlaceReturnedFarmAnimal(dog, 382, 82);
+        break;
+    }
+    }
+}
+
+i32 GameScene::GetContestAnimalIndex(i32 animal_kind)
+{
+    GameSceneState * current = state;
+    i32 result;
+    switch (animal_kind) {
+    case ANIMAL_KIND_HORSE:
+        if (current->save->event_state.festival_horse_race_player_entry_selected
+            || current->save->event_state.fall_festival_horse_race_player_entry_selected)
+            result = ANIMAL_SLOT_1;
+        else
+            result = ANIMAL_SLOT_NOT_SELECTED;
+        break;
+    default:
+        result = ANIMAL_SLOT_NOT_SELECTED;
+        break;
+    case ANIMAL_KIND_DOG:
+        if (current->save->event_state.frisbee_tournament_player_dog_entry_selected)
+            result = ANIMAL_SLOT_1;
+        else
+            result = ANIMAL_SLOT_NOT_SELECTED;
+        break;
+    case ANIMAL_KIND_COW:
+    case ANIMAL_KIND_SHEEP:
+        result = current->save->farm.barn.GetContestAnimalIndex();
+        break;
+    case ANIMAL_KIND_CHICKEN:
+        result = current->save->farm.coop.GetContestAnimalIndex();
+        break;
+    }
+    return result;
+}
+
+
+
+void GameScene::OpenDoor(i32 door_index)
+{
+    state->game_object->OpenDoor(door_index);
+}
+
+void GameScene::CloseDoor(i32 door_index)
+{
+    state->game_object->CloseDoor(door_index);
+}
+
+void GameScene::RedrawRucksackShelfAfterPurchase()
+{
+    state->game_object->RedrawRucksackShelfAfterPurchase();
+}
+
+void GameScene::RedrawBlueFeatherShelfAfterPurchase()
+{
+    state->game_object->RedrawBlueFeatherShelfAfterPurchase();
+}
+
+void GameScene::func_08016C10()
+{
+    state->game_object->vfunc_104();
+}
