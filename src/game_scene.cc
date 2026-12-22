@@ -1480,3 +1480,59 @@ void RemoveNaturallyDeadLivestock(GameScene * scene)
 {
     RemoveDeadLivestock(scene->state, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
 }
+
+void GameScene::BeginHoldingActorGraphic(i32 animation_id)
+{
+    // The native player action consumes only the low 16 animation-ID bits.
+    u16 animation = animation_id;
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(
+        ENTITY_PLAYER))->BeginHoldingActorGraphic(animation);
+    current->script_state = 0x19;
+}
+
+void GameScene::ObtainPowerBerry()
+{
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(
+        ENTITY_PLAYER))->ObtainPowerBerry();
+    current->script_state = 0x19;
+}
+
+void GameScene::ObtainMysticBerry()
+{
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(
+        ENTITY_PLAYER))->ObtainMysticBerry();
+    current->script_state = 0x19;
+}
+
+bool GameScene::IsHarvestSpriteDailyWorkComplete(i32 sprite_id)
+{
+    GameSceneState * current = state;
+    // These seven character IDs are also their runtime entity IDs.
+    if (static_cast<u32>(sprite_id) - ENTITY_STAID <= ENTITY_TIMID - ENTITY_STAID) {
+        AEntity * entity = current->game_object->GetEntity(sprite_id);
+        if (entity != nullptr)
+            return HasNoAvailableHarvestSpriteWorkTarget(static_cast<HarvestSpriteActor *>(entity));
+    }
+    return false;
+}
+
+i32 GameScene::GetPresentedItemKind()
+{
+    return static_cast<PlayerActor *>(state->game_object->GetEntity(
+        ENTITY_PLAYER))->GetPresentedItemKind();
+}
+
+i32 GameScene::GetPresentedItemId()
+{
+    return static_cast<PlayerActor *>(state->game_object->GetEntity(
+        ENTITY_PLAYER))->GetPresentedItemId();
+}
+
+i32 GameScene::IsPresentedItemGiftWrapped()
+{
+    return static_cast<PlayerActor *>(state->game_object->GetEntity(
+        ENTITY_PLAYER))->IsPresentedItemGiftWrapped();
+}

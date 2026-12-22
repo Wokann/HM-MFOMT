@@ -27,6 +27,9 @@ struct HarvestSpriteActor : AActorEntity {
     u8 refresh_behavior_animation;
 };
 
+// Test the selected work entry before and after its shared result calculation.
+extern "C" bool HasNoAvailableHarvestSpriteWorkTarget(HarvestSpriteActor * state);
+
 // Ignore a missing visual; otherwise forward the table index and both values.
 extern "C" void SetEntityUiResource(HarvestSpriteActor * state,
     u32 table_index, u32 first_value, u32 second_value);

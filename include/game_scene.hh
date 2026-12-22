@@ -286,6 +286,13 @@ struct GameScene : AScene {
     void RemoveFarmHorse(i32 skip_removal, i32 unused_value);
     i32 GetInteractingAnimalIndex();
     bool IsPlayerHoldingTool();
+    void BeginHoldingActorGraphic(i32 animation_id);
+    void ObtainPowerBerry();
+    void ObtainMysticBerry();
+    bool IsHarvestSpriteDailyWorkComplete(i32 sprite_id);
+    i32 GetPresentedItemKind();
+    i32 GetPresentedItemId();
+    i32 IsPresentedItemGiftWrapped();
 };
 
 EXTERN_C

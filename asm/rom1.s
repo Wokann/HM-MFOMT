@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x15790, 0x172F8 - 0x15790
+    .incbin "baserom_jp.gba", 0x158A4, 0x172F8 - 0x158A4
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_jp.gba", 0x17300, 0x1731C - 0x17300
@@ -204,7 +204,11 @@ SetActorAuxRenderProfile:
     .word gHarvestSpriteInitialAnimations
     .incbin "baserom_jp.gba", 0x33BEC, 0x33D4C - 0x33BEC
     .word gHarvestSpriteDialogueScripts
-    .incbin "baserom_jp.gba", 0x33D50, 0x33DC4 - 0x33D50
+    .incbin "baserom_jp.gba", 0x33D50, 0x33D64 - 0x33D50
+    .global HasNoAvailableHarvestSpriteWorkTarget
+    .thumb_func
+HasNoAvailableHarvestSpriteWorkTarget:
+    .incbin "baserom_jp.gba", 0x33D64, 0x33DC4 - 0x33D64
     .global SetEntityUiResource
     .thumb_func
 SetEntityUiResource:
@@ -4764,7 +4768,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1591C, 0x17484 - 0x1591C
+    .incbin "baserom_us.gba", 0x15A30, 0x17484 - 0x15A30
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_us.gba", 0x1748C, 0x174A8 - 0x1748C
@@ -4967,7 +4971,11 @@ SetActorAuxRenderProfile:
     .word gHarvestSpriteInitialAnimations
     .incbin "baserom_us.gba", 0x33D78, 0x33ED8 - 0x33D78
     .word gHarvestSpriteDialogueScripts
-    .incbin "baserom_us.gba", 0x33EDC, 0x33F50 - 0x33EDC
+    .incbin "baserom_us.gba", 0x33EDC, 0x33EF0 - 0x33EDC
+    .global HasNoAvailableHarvestSpriteWorkTarget
+    .thumb_func
+HasNoAvailableHarvestSpriteWorkTarget:
+    .incbin "baserom_us.gba", 0x33EF0, 0x33F50 - 0x33EF0
     .global SetEntityUiResource
     .thumb_func
 SetEntityUiResource:
