@@ -1,23 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x1C6E4, 0x1CA54 - 0x1C6E4
-    .word gHammerPowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1CA58, 0x1CA88 - 0x1CA58
-    .word gHammerPowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1CA8C, 0x1CC0C - 0x1CA8C
-    .word gHammerPowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1CC10, 0x1CCD4 - 0x1CC10
-    .word gHammerPowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1CCD8, 0x1CF34 - 0x1CCD8
-    .word gAxePowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1CF38, 0x1CF68 - 0x1CF38
-    .word gAxePowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1CF6C, 0x1D030 - 0x1CF6C
-    .word gAxePowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1D034, 0x1D0F4 - 0x1D034
-    .word gAxePowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1D0F8, 0x1D8C4 - 0x1D0F8
     .global SuspendUpdates__14GameSceneWorld
     .thumb_func
 SuspendUpdates__14GameSceneWorld:
@@ -3601,7 +3584,11 @@ GetCellType__C14MineFloorStateUiUi:
     .global DigSoil__14MineFloorStateUiUiR18GameStateSaveImage
     .thumb_func
 DigSoil__14MineFloorStateUiUiR18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xA24B0, 0xA2C80 - 0xA24B0
+    .incbin "baserom_jp.gba", 0xA24B0, 0xA257C - 0xA24B0
+    .global BreakRock__14MineFloorStateUiUiR18GameStateSaveImage
+    .thumb_func
+BreakRock__14MineFloorStateUiUiR18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0xA257C, 0xA2C80 - 0xA257C
     .global GetCellTilemap__C14MineFloorStateUiUi
     .thumb_func
 GetCellTilemap__C14MineFloorStateUiUi:
@@ -3753,7 +3740,11 @@ __14FieldItemState:
     .global Reset__14FieldItemState
     .thumb_func
 Reset__14FieldItemState:
-    .incbin "baserom_jp.gba", 0xA6698, 0xA67D4 - 0xA6698
+    .incbin "baserom_jp.gba", 0xA6698, 0xA6784 - 0xA6698
+    .global PickUp__14FieldItemStateUiRC3Boxi
+    .thumb_func
+PickUp__14FieldItemStateUiRC3Boxi:
+    .incbin "baserom_jp.gba", 0xA6784, 0xA67D4 - 0xA6784
     .word gFieldItemRecords
     .incbin "baserom_jp.gba", 0xA67D8, 0xA68E0 - 0xA67D8
     .global ClearAvailability__14FieldItemStateUii
@@ -3765,9 +3756,17 @@ ClearAvailability__14FieldItemStateUii:
 GetRecord__C14FieldItemStateUi:
     .incbin "baserom_jp.gba", 0xA6908, 0xA6940 - 0xA6908
     .word gFieldItemRecords
-    .incbin "baserom_jp.gba", 0xA6944, 0xA6AEC - 0xA6944
+    .incbin "baserom_jp.gba", 0xA6944, 0xA696C - 0xA6944
+    .global Find__C14FieldItemStateUiRC3Boxi
+    .thumb_func
+Find__C14FieldItemStateUiRC3Boxi:
+    .incbin "baserom_jp.gba", 0xA696C, 0xA6AEC - 0xA696C
     .word gFieldItemRecords
-    .incbin "baserom_jp.gba", 0xA6AF0, 0xA6B40 - 0xA6AF0
+    .incbin "baserom_jp.gba", 0xA6AF0, 0xA6B20 - 0xA6AF0
+    .global IsAvailable__C14FieldItemStateUii
+    .thumb_func
+IsAvailable__C14FieldItemStateUii:
+    .incbin "baserom_jp.gba", 0xA6B20, 0xA6B40 - 0xA6B20
     .global GetResourceValue__C14FieldItemStateUi
     .thumb_func
 GetResourceValue__C14FieldItemStateUi:
@@ -3982,7 +3981,11 @@ BlendTimeOfDayPalettes__17GameSceneWorldMapUiUi:
     .global CanLeaveBeachFootprints
     .thumb_func
 CanLeaveBeachFootprints:
-    .incbin "baserom_jp.gba", 0xAAB2C, 0xAACC0 - 0xAAB2C
+    .incbin "baserom_jp.gba", 0xAAB2C, 0xAABEC - 0xAAB2C
+    .global ClearWorldMapTileRectangle
+    .thumb_func
+ClearWorldMapTileRectangle:
+    .incbin "baserom_jp.gba", 0xAABEC, 0xAACC0 - 0xAABEC
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_jp.gba", 0xAACC8, 0xAACE8 - 0xAACC8
@@ -4311,7 +4314,11 @@ Update__18WorldSpriteEffects:
     .global Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue
     .thumb_func
 Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
-    .incbin "baserom_jp.gba", 0xB009C, 0xB1300 - 0xB009C
+    .incbin "baserom_jp.gba", 0xB009C, 0xB0318 - 0xB009C
+    .global SpawnWorldSpriteEffect
+    .thumb_func
+SpawnWorldSpriteEffect:
+    .incbin "baserom_jp.gba", 0xB0318, 0xB1300 - 0xB0318
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:
@@ -5238,23 +5245,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1C870, 0x1CBE0 - 0x1C870
-    .word gHammerPowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1CBE4, 0x1CC14 - 0x1CBE4
-    .word gHammerPowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1CC18, 0x1CD98 - 0x1CC18
-    .word gHammerPowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1CD9C, 0x1CE60 - 0x1CD9C
-    .word gHammerPowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1CE64, 0x1D0C0 - 0x1CE64
-    .word gAxePowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1D0C4, 0x1D0F4 - 0x1D0C4
-    .word gAxePowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1D0F8, 0x1D1BC - 0x1D0F8
-    .word gAxePowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1D1C0, 0x1D280 - 0x1D1C0
-    .word gAxePowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1D284, 0x1DA50 - 0x1D284
     .global SuspendUpdates__14GameSceneWorld
     .thumb_func
 SuspendUpdates__14GameSceneWorld:
@@ -8845,7 +8835,11 @@ GetCellType__C14MineFloorStateUiUi:
     .global DigSoil__14MineFloorStateUiUiR18GameStateSaveImage
     .thumb_func
 DigSoil__14MineFloorStateUiUiR18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xA2A70, 0xA3240 - 0xA2A70
+    .incbin "baserom_us.gba", 0xA2A70, 0xA2B3C - 0xA2A70
+    .global BreakRock__14MineFloorStateUiUiR18GameStateSaveImage
+    .thumb_func
+BreakRock__14MineFloorStateUiUiR18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0xA2B3C, 0xA3240 - 0xA2B3C
     .global GetCellTilemap__C14MineFloorStateUiUi
     .thumb_func
 GetCellTilemap__C14MineFloorStateUiUi:
@@ -8997,7 +8991,11 @@ __14FieldItemState:
     .global Reset__14FieldItemState
     .thumb_func
 Reset__14FieldItemState:
-    .incbin "baserom_us.gba", 0xA6C58, 0xA6D94 - 0xA6C58
+    .incbin "baserom_us.gba", 0xA6C58, 0xA6D44 - 0xA6C58
+    .global PickUp__14FieldItemStateUiRC3Boxi
+    .thumb_func
+PickUp__14FieldItemStateUiRC3Boxi:
+    .incbin "baserom_us.gba", 0xA6D44, 0xA6D94 - 0xA6D44
     .word gFieldItemRecords
     .incbin "baserom_us.gba", 0xA6D98, 0xA6EA0 - 0xA6D98
     .global ClearAvailability__14FieldItemStateUii
@@ -9009,9 +9007,17 @@ ClearAvailability__14FieldItemStateUii:
 GetRecord__C14FieldItemStateUi:
     .incbin "baserom_us.gba", 0xA6EC8, 0xA6F00 - 0xA6EC8
     .word gFieldItemRecords
-    .incbin "baserom_us.gba", 0xA6F04, 0xA70AC - 0xA6F04
+    .incbin "baserom_us.gba", 0xA6F04, 0xA6F2C - 0xA6F04
+    .global Find__C14FieldItemStateUiRC3Boxi
+    .thumb_func
+Find__C14FieldItemStateUiRC3Boxi:
+    .incbin "baserom_us.gba", 0xA6F2C, 0xA70AC - 0xA6F2C
     .word gFieldItemRecords
-    .incbin "baserom_us.gba", 0xA70B0, 0xA7100 - 0xA70B0
+    .incbin "baserom_us.gba", 0xA70B0, 0xA70E0 - 0xA70B0
+    .global IsAvailable__C14FieldItemStateUii
+    .thumb_func
+IsAvailable__C14FieldItemStateUii:
+    .incbin "baserom_us.gba", 0xA70E0, 0xA7100 - 0xA70E0
     .global GetResourceValue__C14FieldItemStateUi
     .thumb_func
 GetResourceValue__C14FieldItemStateUi:
@@ -9226,7 +9232,11 @@ BlendTimeOfDayPalettes__17GameSceneWorldMapUiUi:
     .global CanLeaveBeachFootprints
     .thumb_func
 CanLeaveBeachFootprints:
-    .incbin "baserom_us.gba", 0xAB0EC, 0xAB280 - 0xAB0EC
+    .incbin "baserom_us.gba", 0xAB0EC, 0xAB1AC - 0xAB0EC
+    .global ClearWorldMapTileRectangle
+    .thumb_func
+ClearWorldMapTileRectangle:
+    .incbin "baserom_us.gba", 0xAB1AC, 0xAB280 - 0xAB1AC
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_us.gba", 0xAB288, 0xAB2A8 - 0xAB288
@@ -9555,7 +9565,11 @@ Update__18WorldSpriteEffects:
     .global Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue
     .thumb_func
 Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
-    .incbin "baserom_us.gba", 0xB065C, 0xB18C0 - 0xB065C
+    .incbin "baserom_us.gba", 0xB065C, 0xB08D8 - 0xB065C
+    .global SpawnWorldSpriteEffect
+    .thumb_func
+SpawnWorldSpriteEffect:
+    .incbin "baserom_us.gba", 0xB08D8, 0xB18C0 - 0xB08D8
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:

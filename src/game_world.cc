@@ -2179,3 +2179,484 @@ void GameSceneWorld::RemoveEventIcon(i32 slot)
     record.state = 0;
     event_icon_sprites[slot] = nullptr;
 }
+
+EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power)
+{
+    u32 result = 0;
+    if (world.vfunc_14() == MAP_FARM) {
+        u32 tile_x = column * 2 + 34;
+        u32 tile_y = row * 2 + 22;
+        bool handled = false;
+        for (u32 index = 0; index < ARRAY_COUNT(world.farm_moles); ++index) {
+            FarmMoleState & entry = world.farm_moles[index];
+            if (entry.State() == MOLE_ACTIVE && tile_x == entry.tile.x && tile_y == entry.tile.y) {
+                u8 const phase = entry.status.phase;
+                if (phase != MOLE_FINISHING) {
+                    world.scene->PlaySoundSequence(0, AUDIO_SFX_QUESTION_EMOTE);
+                    entry.status.phase = MOLE_FINISHING;
+                    entry.sprite->SetAnimation(ANIMATION_FARM_MOLE_HIT);
+                    func_0800EEF8(world.save->farmer);
+                }
+                handled = true;
+                break;
+            }
+        }
+        if (!handled) {
+            FieldPlot & plot = world.save->farm.field.PlotAt(column, row);
+            result = plot.HitWithHammer(power);
+            GameSceneWorldMap * map = world.data.map.value;
+            FieldPlotRenderData const * render_data =
+                world.save->farm.field.PlotRenderDataAt(column, row);
+            RefreshFieldPlotTiles(map, tile_x, tile_y, &plot, render_data);
+        }
+    }
+    return result;
+}
+
+static inline void GetLargeObstacleOrigin(FieldPlot const & plot, i32 & left, i32 & top)
+{
+    switch (GetLargeFieldPlotQuadrant(plot)) {
+    case OBSTACLE_TOP_RIGHT:
+        --left;
+        break;
+    case OBSTACLE_BOTTOM_LEFT:
+        --top;
+        break;
+    case OBSTACLE_BOTTOM_RIGHT:
+        --left;
+        --top;
+        break;
+    case OBSTACLE_TOP_LEFT:
+    default:
+        break;
+    }
+}
+
+EC bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 power)
+{
+    FieldPlot const & plot = world.save->farm.field.PlotAt(column, row);
+    i32 left = column;
+    i32 top = row;
+    i32 result;
+    if (plot.HasLargeObstacle()) {
+        GetLargeObstacleOrigin(plot, left, top);
+        result = ApplyHammerToFarmPlot(world, left, top, power);
+        ApplyHammerToFarmPlot(world, left + 1, top, power);
+        ApplyHammerToFarmPlot(world, left, top + 1, power);
+        ApplyHammerToFarmPlot(world, left + 1, top + 1, power);
+    } else {
+        result = ApplyHammerToFarmPlot(world, left, top, power);
+    }
+    if (world.vfunc_14() == MAP_FARM) {
+        switch (result) {
+        case 3:
+            SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
+                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE);
+            break;
+        case 4:
+            SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
+                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER);
+            break;
+        case 5:
+            SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
+                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_LUMBER);
+            break;
+        case 7:
+            SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
+                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE);
+            break;
+        case 8:
+            SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
+                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 6:
+        default:
+            break;
+        }
+    }
+    return false;
+}
+
+
+
+bool GameSceneWorld::UseHammerAtLocation(Location const & location, u32 level)
+{
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(*this, location, hit)) {
+        bool accepted = HitFarmPlotWithHammer(*this, hit.column, hit.row, gHammerPowerByChargeLevel[level]);
+        return accepted;
+    }
+
+    GameSceneFieldItemToolResult result;
+    ApplyFieldItemToolAtLocation(*this, location, gHammerPowerByChargeLevel[level], true, result);
+    if (result.removed) {
+        switch (result.kind) {
+        case GameSceneFieldItemToolResult::KIND_LARGE_STONE:
+            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 16, result.y + 32, WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
+            break;
+        case GameSceneFieldItemToolResult::KIND_HUGE_STONE:
+            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 24, result.y + 32, WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE);
+            break;
+        default:
+            return false;
+        }
+    }
+    return !result.rejected;
+}
+
+bool GameSceneWorld::BreakMineRock(Location const & location, u32 & item_code)
+{
+    item_code = 0;
+    GameSceneMineCellLocation hit;
+    if (TryGetMineCellAtLocation(*this, location, hit)) {
+        MineFloorState & mine = save->mine_floor;
+        bool was_rock = mine.GetCellType(hit.column, hit.row) == MINE_CELL_ROCK;
+        item_code = mine.BreakRock(hit.column, hit.row, *save);
+        if (vfunc_14() == location.GetMap()) {
+            GameSceneWorldMap * map = data.map.value;
+            u32 type = mine.GetCellType(hit.column, hit.row);
+            u16 const * tilemap = mine.GetCellTilemap(hit.column, hit.row);
+            RefreshMineCellTiles(map, hit.tile_x, hit.tile_y, type, tilemap);
+            if (was_rock)
+                SpawnWorldSpriteEffect(data.sprite_effects.Get(),
+                    hit.tile_x * 8 + 8, hit.tile_y * 8 + 16, WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK);
+        }
+        return was_rock;
+    }
+    return false;
+}
+
+bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
+{
+    bool hit = false;
+    if (map_id == MAP_FARM) {
+        u32 row = 0;
+        u8 const & power = gHammerPowerByChargeLevel[level];
+        for (; row < Farm::FIELD_HEIGHT; ++row) {
+            for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
+                u32 effect = save->farm.field.PlotAt(column, row).HitWithHammer(power);
+                hit |= effect != 0;
+            }
+        }
+    } else {
+        i32 season = GetCalendarEffectiveSeason(save->clock.calendar);
+        FieldItemState & items = save->field_items;
+        for (u32 index = FIELD_ITEM_RECORD_SHARED_BEGIN; index < FIELD_ITEM_RECORD_SHARED_END; ++index) {
+            if (items.IsAvailable(index, season)) {
+                FieldItemInstance item = items.GetRecord(index);
+                if (item.map == map_id) {
+                    GameSceneFieldItemToolResult result;
+                    ApplyToolHitToFieldItem(save->farm, save->field_items, index, season,
+                        gHammerPowerByChargeLevel[level], true, result);
+                    hit |= !result.rejected;
+                }
+            }
+        }
+    }
+    if (hit) {
+        GameSceneScriptRequest request;
+        QueueScript(
+            request.Assign(EventScript_1057_SystemEvent_PlayerAnimationAndScreenFlash_Entry02, 0), 0);
+    }
+    return hit;
+}
+
+EC u32 ApplyAxeToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power)
+{
+    FieldPlot & plot = world.save->farm.field.PlotAt(column, row);
+    u32 result = plot.HitWithAxe(power);
+    if (world.vfunc_14() == MAP_FARM) {
+        GameSceneWorldMap * map = world.data.map.value;
+        FieldPlotRenderData const * render_data =
+            world.save->farm.field.PlotRenderDataAt(column, row);
+        RefreshFieldPlotTiles(map, column * 2 + 34, row * 2 + 22, &plot, render_data);
+    }
+    return result;
+}
+
+EC bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 power)
+{
+    FieldPlot const & plot = world.save->farm.field.PlotAt(column, row);
+    i32 left = column;
+    i32 top = row;
+    i32 result;
+    if (plot.HasLargeObstacle()) {
+        GetLargeObstacleOrigin(plot, left, top);
+        result = ApplyAxeToFarmPlot(world, left, top, power);
+        ApplyAxeToFarmPlot(world, left + 1, top, power);
+        ApplyAxeToFarmPlot(world, left, top + 1, power);
+        ApplyAxeToFarmPlot(world, left + 1, top + 1, power);
+    } else {
+        result = ApplyAxeToFarmPlot(world, left, top, power);
+    }
+    if (world.vfunc_14() == MAP_FARM) {
+        switch (result) {
+        case 1:
+            world.save->farm.AddStoredLumber(1);
+            SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
+                left * 16 + 280, top * 16 + 187, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
+            break;
+        case 2:
+            world.save->farm.AddStoredLumber(6);
+            SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
+                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_STUMP);
+            break;
+        case 0:
+        default:
+            break;
+        }
+    }
+    return false;
+}
+
+
+bool GameSceneWorld::UseAxeAtLocation(Location const & location, u32 level)
+{
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(*this, location, hit)) {
+        bool accepted = HitFarmPlotWithAxe(*this, hit.column, hit.row, gAxePowerByChargeLevel[level]);
+        return accepted;
+    }
+
+    GameSceneFieldItemToolResult result;
+    ApplyFieldItemToolAtLocation(*this, location, gAxePowerByChargeLevel[level], false, result);
+    if (result.removed) {
+        switch (result.kind) {
+        default:
+            return false;
+        case GameSceneFieldItemToolResult::KIND_STUMP:
+            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 16, result.y + 32, WORLD_SPRITE_EFFECT_BREAK_STUMP);
+            break;
+        case GameSceneFieldItemToolResult::KIND_BRANCHES:
+            SpawnWorldSpriteEffect(data.sprite_effects.Get(), result.x + 8, result.y + 11, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
+            break;
+        }
+    }
+    return !result.rejected;
+}
+
+bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
+{
+    bool hit = false;
+    if (map_id == MAP_FARM) {
+        u32 row = 0;
+        GameStateSaveImage * const & saveData = save;
+        u8 const & power = gAxePowerByChargeLevel[level];
+        for (; row < Farm::FIELD_HEIGHT; ++row) {
+            for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
+                u32 effect = saveData->farm.field.PlotAt(column, row).HitWithAxe(power);
+                if (effect == 1 || effect == 2)
+                    saveData->farm.AddStoredLumber(1);
+                hit |= effect != 0;
+            }
+        }
+    } else {
+        i32 season = GetCalendarEffectiveSeason(save->clock.calendar);
+        FieldItemState & items = save->field_items;
+        for (u32 index = FIELD_ITEM_RECORD_SHARED_BEGIN; index < FIELD_ITEM_RECORD_SHARED_END; ++index) {
+            if (items.IsAvailable(index, season)) {
+                FieldItemInstance item = items.GetRecord(index);
+                if (item.map == map_id) {
+                    GameSceneFieldItemToolResult result;
+                    ApplyToolHitToFieldItem(save->farm, save->field_items, index, season,
+                        gAxePowerByChargeLevel[level], false, result);
+                    hit |= !result.rejected;
+                }
+            }
+        }
+    }
+    if (hit) {
+        GameSceneScriptRequest request;
+        QueueScript(
+            request.Assign(EventScript_1043_SystemEvent_PlayerAnimationAndScreenFlash_Entry01, 0), 0);
+    }
+    return hit;
+}
+
+extern "C" bool ApplyFieldItemToolAtLocation(GameSceneWorld & world, Location const & location,
+    i32 power, bool hammer, GameSceneFieldItemToolResult & result)
+{
+    FieldItemState & items = world.save->field_items;
+    i32 season = GetCalendarEffectiveSeason(world.save->clock.calendar);
+    Box area(location.GetX(), location.GetY(), 1, 1);
+    i32 index = items.Find(location.GetMap(), area, season);
+    if (index != -1) {
+        FieldItemInstance record = items.GetRecord(index);
+        FieldItemInstance * record_data = &record;
+        GameStateSaveImage * current = world.save;
+        ApplyToolHitToFieldItem(current->farm, current->field_items, index, season, power, hammer, result);
+
+        if (result.removed) {
+            u32 requested_map = location.GetMap();
+            GameSceneWorld * current_world = &world;
+            GameSceneWorldMap * current_map = current_world->data.map.value;
+            u32 actual_map = current_map->map;
+            GameSceneWorldMap * map = current_map;
+            if (requested_map == actual_map) {
+                i32 width, height;
+                switch (result.kind) {
+                case GameSceneFieldItemToolResult::KIND_BRANCHES:
+                    width = 2;
+                    height = 2;
+                    break;
+                case GameSceneFieldItemToolResult::KIND_STUMP:
+                    width = 4;
+                    height = 4;
+                    break;
+                case GameSceneFieldItemToolResult::KIND_LARGE_STONE:
+                    width = 4;
+                    height = 4;
+                    break;
+                case GameSceneFieldItemToolResult::KIND_HUGE_STONE:
+                    width = 6;
+                    height = 4;
+                    break;
+                default:
+                    goto failure;
+                }
+                Vec2 tile(record_data->x / 8, record_data->y / 8);
+                ClearWorldMapTileRectangle(map, 1, tile, width, height);
+            }
+        }
+        return true;
+    }
+failure:
+    return false;
+}
+
+
+bool GameSceneWorld::UseSickleAtLocation(Location const & location)
+{
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(*this, location, hit)) {
+        i32 result = hit.plot->CutWithSickle();
+        switch (result) {
+        case 1:
+            save->farm.barn.AddStoredBushels(1);
+        case 2:
+            if (vfunc_14() == MAP_FARM)
+                SpawnWorldSpriteEffect(data.sprite_effects.Get(), hit.tile_x * 8 + 8, hit.tile_y * 8 + 16, WORLD_SPRITE_EFFECT_CUT_VEGETATION);
+            if (vfunc_14() == location.GetMap()) {
+                Farm & farm = save->farm;
+                i32 column = hit.column;
+                i32 row = hit.row;
+                u32 tile_x = hit.tile_x;
+                u32 tile_y = hit.tile_y;
+                for (i32 offset = -1; offset <= 1; ++offset) {
+                    if (FieldPlot const * plot = farm.field.TryPlotAt(column, row + offset)) {
+                        GameSceneWorldMap * map = data.map.value;
+                        FieldPlotRenderData const * render_data = farm.field.PlotRenderDataAt(column, row + offset);
+                        RefreshFieldPlotTiles(map, tile_x, tile_y + offset * 2, plot, render_data);
+                    }
+                }
+            }
+            break;
+        case 0:
+        default:
+            break;
+        }
+        return result != 0;
+    }
+    return false;
+}
+
+
+
+u32 GameSceneWorld::vfunc_D8(Location const & location)
+{
+    GameSceneWorld & world = *this;
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(world, location, hit)) {
+        u32 result = hit.plot->WaterSoil();
+        if (world.vfunc_14() == location.GetMap()) {
+            GameSceneWorldMap * map = world.data.map.value;
+            FieldPlotRenderData const * render_data =
+                world.save->farm.field.PlotRenderDataAt(hit.column, hit.row);
+            RefreshFieldPlotTiles(map, hit.tile_x, hit.tile_y, hit.plot, render_data);
+        }
+        if (result == 1)
+            return 1;
+    }
+    return 0;
+}
+
+void GameSceneWorld::vfunc_DC(Location const & location, i32 id)
+{
+    GameSceneWorld & world = *this;
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(world, location, hit)) {
+        hit.plot->PlantSeeds(id);
+        if (world.vfunc_14() == location.GetMap()) {
+            GameSceneWorldMap * map = world.data.map.value;
+            FieldPlotRenderData const * render_data =
+                world.save->farm.field.PlotRenderDataAt(hit.column, hit.row);
+            RefreshFieldPlotTiles(map, hit.tile_x, hit.tile_y, hit.plot, render_data);
+        }
+    }
+}
+
+void GameSceneWorld::vfunc_E0(Location const & location, RucksackItem & output)
+{
+    GameSceneWorld & world = *this;
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(world, location, hit)) {
+        output = hit.plot->PickUpContents();
+        if (world.vfunc_14() == location.GetMap()) {
+            GameSceneWorldMap * map = world.data.map.value;
+            FieldPlotRenderData const * render_data =
+                world.save->farm.field.PlotRenderDataAt(hit.column, hit.row);
+            RefreshFieldPlotTiles(map, hit.tile_x, hit.tile_y, hit.plot, render_data);
+        }
+    } else {
+        output = PickUpFieldItemAtLocation(world, location);
+    }
+}
+
+EC RucksackItem PickUpFieldItemAtLocation(GameSceneWorld & world, Location const & location)
+{
+    FieldItemState & items = world.save->field_items;
+    i32 season = GetCalendarEffectiveSeason(world.save->clock.calendar);
+    Box area(location.GetX(), location.GetY(), 1, 1);
+    i32 index = items.Find(location.GetMap(), area, season);
+    RucksackItem item;
+    if (index != -1) {
+        item = items.PickUp(location.GetMap(), area, season);
+        if (!item.IsEmpty() && location.GetMap() == world.data.map.value->map) {
+            FieldItemInstance record = items.GetRecord(index);
+            GameSceneWorldMap * map = world.data.map.value;
+            Vec2 position(record.x / 8, record.y / 8);
+            ClearWorldMapTileRectangle(map, 1, position, 2, 2);
+        }
+    }
+    return item;
+}
+
+void GameSceneWorld::PlaceFarmPlotArticle(Location const & location, Article const & article)
+{
+    GameSceneWorld & world = *this;
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(world, location, hit)) {
+        hit.plot->PlaceArticle(article);
+        if (world.vfunc_14() == location.GetMap()) {
+            GameSceneWorldMap * map = world.data.map.value;
+            FieldPlotRenderData const * render_data =
+                world.save->farm.field.PlotRenderDataAt(hit.column, hit.row);
+            RefreshFieldPlotTiles(map, hit.tile_x, hit.tile_y, hit.plot, render_data);
+        }
+    }
+}
+
+FarmPlotArticlePlacement GameSceneWorld::CheckFarmPlotArticlePlacement(Location const & location, Article const & article)
+{
+    GameSceneWorld & world = *this;
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(world, location, hit)) {
+        if (hit.plot->CanPlaceArticle(article))
+            return FARM_PLOT_ARTICLE_CAN_PLACE;
+        return FARM_PLOT_ARTICLE_BLOCKED;
+    }
+    return FARM_PLOT_ARTICLE_OUTSIDE_PLOT;
+}

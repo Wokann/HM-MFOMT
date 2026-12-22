@@ -272,11 +272,33 @@ struct GameSceneFieldItemToolResult {
     bool rejected;
 };
 
+
+
+
+
+
+
+
+
 EXTERN_C
+
+u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power);
+u32 ApplyAxeToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power);
+bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 power);
+bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 power);
+bool ApplyFieldItemToolAtLocation(GameSceneWorld & world, Location const & location,
+    i32 power, bool hammer, GameSceneFieldItemToolResult & result);
+
+bool TryGetMineCellAtLocation(GameSceneWorld & world, Location const & location,
+    GameSceneMineCellLocation & output);
+
+bool TryGetFarmPlotAtLocation(GameSceneWorld & world, Location const & location,
+    GameSceneFarmPlotLocation & output);
 i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot);
 u32 GetLargeFieldPlotObstacleKind(FieldPlot const & plot);
 bool ApplyToolHitToFieldItem(Farm & farm, FieldItemState & items, u32 index, i32 season,
     i32 power, bool hammer, GameSceneFieldItemToolResult & result);
+RucksackItem PickUpFieldItemAtLocation(GameSceneWorld & world, Location const & location);
 // Native world sprite refresh implementations.
 void SetWorldWeatherEffect(GameSceneWorld & world, GameSceneWeatherEffect::Kind kind);
 void RefreshWorldFireplaceSprite(GameSceneWorld & world);
