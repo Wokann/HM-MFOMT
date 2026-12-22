@@ -1,13 +1,49 @@
 #include "npc_schedule_manna.hh"
+#include "game_state.hh"
 
-extern char const gMannaScheduleBadAlloc[] = "bad_alloc";
+extern "C" u32 SelectMannaSchedule(GameStateSaveImage const * context)
+{
+    GameStateSaveImage const & save = *context;
+    u8 season;
+    u8 day;
+    u8 weekday;
+    GameDayDate date(save.clock.calendar);
+    season = date.season;
+    day = date.day;
+    weekday = date.weekday;
+    if ((u8)IsNpcScheduleDateListed(season, day))
+        return 5;
+    if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
+        return 0;
+    if (save.clock.weather_today == 0)
+    {
+        if (weekday == 6)
+        {
+            if ((u32)save.event_state.told_cliff_about_grape_harvest_job == 1
+                && save.event_state.cliff_permanent_winery_job_event_state == 2)
+                return 4;
+            return 3;
+        }
+        return 1;
+    }
+    return 2;
+}
 
 extern "C" MannaScheduleData const gMannaScheduleData = {
     // descriptor
-    { SelectMannaSchedule, ARRAY_COUNT(gMannaScheduleData.table_choices), gMannaScheduleData.table_choices },
+    {
+        SelectMannaSchedule,
+        ARRAY_COUNT(gMannaScheduleData.table_choices),
+        gMannaScheduleData.table_choices,
+    },
     // table_choices
     {
-        nullptr, &gMannaScheduleData.table_storage[0], &gMannaScheduleData.table_storage[1], &gMannaScheduleData.table_storage[2], &gMannaScheduleData.table_storage[3], &gMannaScheduleData.table_storage[4],
+        nullptr,
+        &gMannaScheduleData.table_storage[0],
+        &gMannaScheduleData.table_storage[1],
+        &gMannaScheduleData.table_storage[2],
+        &gMannaScheduleData.table_storage[3],
+        &gMannaScheduleData.table_storage[4],
     },
     // table_storage
     {
@@ -19,57 +55,57 @@ extern "C" MannaScheduleData const gMannaScheduleData = {
     },
     // entries_0
     {
-        { 0, &gMannaScheduleData.payload_storage[0] },    /* 06:00 */
-        { 60, &gMannaScheduleData.payload_storage[1] },   /* 07:00 */
-        { 420, &gMannaScheduleData.payload_storage[2] },  /* 13:00 */
-        { 471, &gMannaScheduleData.payload_storage[3] },  /* 13:51 */
-        { 480, &gMannaScheduleData.payload_storage[4] },  /* 14:00 */
-        { 600, &gMannaScheduleData.payload_storage[5] },  /* 16:00 */
-        { 609, &gMannaScheduleData.payload_storage[6] },  /* 16:09 */
-        { 659, &gMannaScheduleData.payload_storage[18] }, /* 16:59 */
-        { 960, &gMannaScheduleData.payload_storage[0] },  /* 22:00 */
+        { 0x00000000, &gMannaScheduleData.payload_storage[0] },
+        { 0x0000003C, &gMannaScheduleData.payload_storage[1] },
+        { 0x000001A4, &gMannaScheduleData.payload_storage[2] },
+        { 0x000001D7, &gMannaScheduleData.payload_storage[3] },
+        { 0x000001E0, &gMannaScheduleData.payload_storage[4] },
+        { 0x00000258, &gMannaScheduleData.payload_storage[5] },
+        { 0x00000261, &gMannaScheduleData.payload_storage[6] },
+        { 0x00000293, &gMannaScheduleData.payload_storage[18] },
+        { 0x000003C0, &gMannaScheduleData.payload_storage[0] },
     },
     // entries_1
     {
-        { 0, &gMannaScheduleData.payload_storage[0] },    /* 06:00 */
-        { 60, &gMannaScheduleData.payload_storage[1] },   /* 07:00 */
-        { 423, &gMannaScheduleData.payload_storage[7] },  /* 13:03 */
-        { 468, &gMannaScheduleData.payload_storage[8] },  /* 13:48 */
-        { 613, &gMannaScheduleData.payload_storage[9] },  /* 16:13 */
-        { 659, &gMannaScheduleData.payload_storage[18] }, /* 16:59 */
-        { 960, &gMannaScheduleData.payload_storage[0] },  /* 22:00 */
+        { 0x00000000, &gMannaScheduleData.payload_storage[0] },
+        { 0x0000003C, &gMannaScheduleData.payload_storage[1] },
+        { 0x000001A7, &gMannaScheduleData.payload_storage[7] },
+        { 0x000001D4, &gMannaScheduleData.payload_storage[8] },
+        { 0x00000265, &gMannaScheduleData.payload_storage[9] },
+        { 0x00000293, &gMannaScheduleData.payload_storage[18] },
+        { 0x000003C0, &gMannaScheduleData.payload_storage[0] },
     },
     // entries_2
     {
-        { 0, &gMannaScheduleData.payload_storage[0] },    /* 06:00 */
-        { 60, &gMannaScheduleData.payload_storage[18] },  /* 07:00 */
-        { 240, &gMannaScheduleData.payload_storage[10] }, /* 10:00 */
-        { 266, &gMannaScheduleData.payload_storage[11] }, /* 10:26 */
-        { 423, &gMannaScheduleData.payload_storage[12] }, /* 13:03 */
-        { 488, &gMannaScheduleData.payload_storage[3] },  /* 14:08 */
-        { 497, &gMannaScheduleData.payload_storage[4] },  /* 14:17 */
-        { 600, &gMannaScheduleData.payload_storage[5] },  /* 16:00 */
-        { 609, &gMannaScheduleData.payload_storage[6] },  /* 16:09 */
-        { 659, &gMannaScheduleData.payload_storage[18] }, /* 16:59 */
-        { 960, &gMannaScheduleData.payload_storage[0] },  /* 22:00 */
+        { 0x00000000, &gMannaScheduleData.payload_storage[0] },
+        { 0x0000003C, &gMannaScheduleData.payload_storage[18] },
+        { 0x000000F0, &gMannaScheduleData.payload_storage[10] },
+        { 0x0000010A, &gMannaScheduleData.payload_storage[11] },
+        { 0x000001A7, &gMannaScheduleData.payload_storage[12] },
+        { 0x000001E8, &gMannaScheduleData.payload_storage[3] },
+        { 0x000001F1, &gMannaScheduleData.payload_storage[4] },
+        { 0x00000258, &gMannaScheduleData.payload_storage[5] },
+        { 0x00000261, &gMannaScheduleData.payload_storage[6] },
+        { 0x00000293, &gMannaScheduleData.payload_storage[18] },
+        { 0x000003C0, &gMannaScheduleData.payload_storage[0] },
     },
     // entries_3
     {
-        { 0, &gMannaScheduleData.payload_storage[0] },    /* 06:00 */
-        { 60, &gMannaScheduleData.payload_storage[18] },  /* 07:00 */
-        { 240, &gMannaScheduleData.payload_storage[10] }, /* 10:00 */
-        { 266, &gMannaScheduleData.payload_storage[11] }, /* 10:26 */
-        { 423, &gMannaScheduleData.payload_storage[13] }, /* 13:03 */
-        { 465, &gMannaScheduleData.payload_storage[14] }, /* 13:45 */
-        { 614, &gMannaScheduleData.payload_storage[15] }, /* 16:14 */
-        { 658, &gMannaScheduleData.payload_storage[16] }, /* 16:58 */
-        { 783, &gMannaScheduleData.payload_storage[17] }, /* 19:03 */
-        { 843, &gMannaScheduleData.payload_storage[18] }, /* 20:03 */
-        { 960, &gMannaScheduleData.payload_storage[0] },  /* 22:00 */
+        { 0x00000000, &gMannaScheduleData.payload_storage[0] },
+        { 0x0000003C, &gMannaScheduleData.payload_storage[18] },
+        { 0x000000F0, &gMannaScheduleData.payload_storage[10] },
+        { 0x0000010A, &gMannaScheduleData.payload_storage[11] },
+        { 0x000001A7, &gMannaScheduleData.payload_storage[13] },
+        { 0x000001D1, &gMannaScheduleData.payload_storage[14] },
+        { 0x00000266, &gMannaScheduleData.payload_storage[15] },
+        { 0x00000292, &gMannaScheduleData.payload_storage[16] },
+        { 0x0000030F, &gMannaScheduleData.payload_storage[17] },
+        { 0x0000034B, &gMannaScheduleData.payload_storage[18] },
+        { 0x000003C0, &gMannaScheduleData.payload_storage[0] },
     },
     // entries_4
     {
-        { 0, &gMannaScheduleData.payload_storage[0] }, /* 06:00 */
+        { 0x00000000, &gMannaScheduleData.payload_storage[0] },
     },
     // payload_storage
     {

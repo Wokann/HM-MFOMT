@@ -126,6 +126,11 @@ SECTIONS
         src/npc_schedule_won.o(.text);
         src/npc_schedule_thomas.o(.text);
         src/npc_schedule_elli.o(.text);
+        src/npc_schedule_stu.o(.text);
+        src/npc_schedule_duke.o(.text);
+        src/npc_schedule_manna.o(.text);
+        src/npc_schedule_van.o(.text);
+        src/npc_schedule_harris.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

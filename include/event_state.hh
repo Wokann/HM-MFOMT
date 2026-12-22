@@ -51,7 +51,9 @@ struct GameEventState {
     u32 : 13;
     u32 : 18;
     /* +2A.2 */ u32 told_cliff_about_grape_harvest_job : 1;
-    u32 : 13;
+    u32 : 4;
+    /* +2A.7 */ u32 cliff_permanent_winery_job_event_state : 2;
+    u32 : 7;
     u32 : 18;
     /* +2E.2 */ u32 thomas_random_item_request_event_state : 2;
     /* +2E.4 */ u32 thomas_random_item_requested_item_index : 4;
@@ -66,7 +68,9 @@ struct GameEventState {
     u32 : 9;
     /* +37.5 */ u32 popuri_brings_customers_to_kais_beach_cafe_event_state : 2;
     u32 : 1;
-    u8 unk_38[0x3C - 0x38];
+    u32 : 27;
+    /* +3B.3 */ u32 van_introduction_event_state : 2;
+    u32 : 3;
     u32 : 1;
     /* +3C.1 */ u32 lou_or_ruby_introduction_event_state : 2;
     u32 : 15;
@@ -99,7 +103,8 @@ struct GameEventState {
     u32 : 7;
     /* +5E.6 */ u32 fall_festival_horse_race_player_entry_selected : 1;
     u32 : 9;
-    u32 : 4;
+    u32 : 2;
+    /* +60.2 */ u32 pumpkin_festival_stu_treat_visit_state : 2;
     /* +60.4 */ u32 pumpkin_festival_popuri_treat_visit_state : 2;
     u32 : 26;
     u8 unk_64[0x68 - 0x64];

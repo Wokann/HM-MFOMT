@@ -1,26 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectStuSchedule
-    .thumb_func
-SelectStuSchedule:
-    .incbin "baserom_jp.gba", 0x3E6D4, 0x3E760 - 0x3E6D4
-    .global SelectDukeSchedule
-    .thumb_func
-SelectDukeSchedule:
-    .incbin "baserom_jp.gba", 0x3E760, 0x3E7D4 - 0x3E760
-    .global SelectMannaSchedule
-    .thumb_func
-SelectMannaSchedule:
-    .incbin "baserom_jp.gba", 0x3E7D4, 0x3E84C - 0x3E7D4
-    .global IsVanWednesdayScheduleActive
-    .thumb_func
-IsVanWednesdayScheduleActive:
-    .incbin "baserom_jp.gba", 0x3E84C, 0x3E888 - 0x3E84C
-    .global SelectHarrisSchedule
-    .thumb_func
-SelectHarrisSchedule:
-    .incbin "baserom_jp.gba", 0x3E888, 0x3E8CC - 0x3E888
     .global SelectCarterSchedule
     .thumb_func
 SelectCarterSchedule:
@@ -5015,26 +4995,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectStuSchedule
-    .thumb_func
-SelectStuSchedule:
-    .incbin "baserom_us.gba", 0x3E978, 0x3EA04 - 0x3E978
-    .global SelectDukeSchedule
-    .thumb_func
-SelectDukeSchedule:
-    .incbin "baserom_us.gba", 0x3EA04, 0x3EA78 - 0x3EA04
-    .global SelectMannaSchedule
-    .thumb_func
-SelectMannaSchedule:
-    .incbin "baserom_us.gba", 0x3EA78, 0x3EAF0 - 0x3EA78
-    .global IsVanWednesdayScheduleActive
-    .thumb_func
-IsVanWednesdayScheduleActive:
-    .incbin "baserom_us.gba", 0x3EAF0, 0x3EB2C - 0x3EAF0
-    .global SelectHarrisSchedule
-    .thumb_func
-SelectHarrisSchedule:
-    .incbin "baserom_us.gba", 0x3EB2C, 0x3EB70 - 0x3EB2C
     .global SelectCarterSchedule
     .thumb_func
 SelectCarterSchedule:
