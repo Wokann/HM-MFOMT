@@ -88,7 +88,11 @@ _._26GameSceneMenuSelectionCore:
     .incbin "baserom_jp.gba", 0xEB82C, 0xEB870 - 0xEB82C
     .word gText_LinkCommunication_Yes
     .word gText_LinkCommunication_No
-    .incbin "baserom_jp.gba", 0xEB878, 0xEBBFC - 0xEB878
+    .incbin "baserom_jp.gba", 0xEB878, 0xEBAEC - 0xEB878
+    .global SetMode__18JoyBusLinkProtocolUi
+    .thumb_func
+SetMode__18JoyBusLinkProtocolUi:
+    .incbin "baserom_jp.gba", 0xEBAEC, 0xEBBFC - 0xEBAEC
     .word gText_StaminaRecoveryStatus
     .incbin "baserom_jp.gba", 0xEBC00, 0xEBC14 - 0xEBC00
     .word gText_FatigueRecoveryStatus
@@ -189,7 +193,11 @@ _._26GameSceneMenuSelectionCore:
     .incbin "baserom_us.gba", 0xEBD1C, 0xEBD60 - 0xEBD1C
     .word gText_LinkCommunication_Yes
     .word gText_LinkCommunication_No
-    .incbin "baserom_us.gba", 0xEBD68, 0xEC0EC - 0xEBD68
+    .incbin "baserom_us.gba", 0xEBD68, 0xEBFDC - 0xEBD68
+    .global SetMode__18JoyBusLinkProtocolUi
+    .thumb_func
+SetMode__18JoyBusLinkProtocolUi:
+    .incbin "baserom_us.gba", 0xEBFDC, 0xEC0EC - 0xEBFDC
     .word gText_StaminaRecoveryStatus
     .incbin "baserom_us.gba", 0xEC0F0, 0xEC104 - 0xEC0F0
     .word gText_FatigueRecoveryStatus

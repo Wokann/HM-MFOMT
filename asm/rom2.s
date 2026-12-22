@@ -135,7 +135,25 @@ __vt_21GiftWrappingSceneCore:
     .incbin "baserom_jp.gba", 0xEFE28, 0xEFE34 - 0xEFE28
     .global __vt_17GiftWrappingScene
 __vt_17GiftWrappingScene:
-    .incbin "baserom_jp.gba", 0xEFE34, 0xF0660 - 0xEFE34
+    .incbin "baserom_jp.gba", 0xEFE34, 0xEFE44 - 0xEFE34
+    .global __vt_18GameCubeLinkUiCore.18JoyBusLinkProtocol
+__vt_18GameCubeLinkUiCore.18JoyBusLinkProtocol:
+    .incbin "baserom_jp.gba", 0xEFE44, 0xEFF50 - 0xEFE44
+    .global __vt_18GameCubeLinkUiCore
+__vt_18GameCubeLinkUiCore:
+    .incbin "baserom_jp.gba", 0xEFF50, 0xEFF5C - 0xEFF50
+    .global __vt_18JoyBusLinkProtocol
+__vt_18JoyBusLinkProtocol:
+    .incbin "baserom_jp.gba", 0xEFF5C, 0xF0068 - 0xEFF5C
+    .global __vt_19GameCubeLinkUiScene
+__vt_19GameCubeLinkUiScene:
+    .incbin "baserom_jp.gba", 0xF0068, 0xF0078 - 0xF0068
+    .global __vt_17LinkBlockProtocol
+__vt_17LinkBlockProtocol:
+    .incbin "baserom_jp.gba", 0xF0078, 0xF017C - 0xF0078
+    .global __vt_16LinkWordProtocol
+__vt_16LinkWordProtocol:
+    .incbin "baserom_jp.gba", 0xF017C, 0xF0660 - 0xF017C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -271,5 +289,23 @@ __vt_21GiftWrappingSceneCore:
     .incbin "baserom_us.gba", 0xF0328, 0xF0334 - 0xF0328
     .global __vt_17GiftWrappingScene
 __vt_17GiftWrappingScene:
-    .incbin "baserom_us.gba", 0xF0334, 0xF0B60 - 0xF0334
+    .incbin "baserom_us.gba", 0xF0334, 0xF0344 - 0xF0334
+    .global __vt_18GameCubeLinkUiCore.18JoyBusLinkProtocol
+__vt_18GameCubeLinkUiCore.18JoyBusLinkProtocol:
+    .incbin "baserom_us.gba", 0xF0344, 0xF0450 - 0xF0344
+    .global __vt_18GameCubeLinkUiCore
+__vt_18GameCubeLinkUiCore:
+    .incbin "baserom_us.gba", 0xF0450, 0xF045C - 0xF0450
+    .global __vt_18JoyBusLinkProtocol
+__vt_18JoyBusLinkProtocol:
+    .incbin "baserom_us.gba", 0xF045C, 0xF0568 - 0xF045C
+    .global __vt_19GameCubeLinkUiScene
+__vt_19GameCubeLinkUiScene:
+    .incbin "baserom_us.gba", 0xF0568, 0xF0578 - 0xF0568
+    .global __vt_17LinkBlockProtocol
+__vt_17LinkBlockProtocol:
+    .incbin "baserom_us.gba", 0xF0578, 0xF067C - 0xF0578
+    .global __vt_16LinkWordProtocol
+__vt_16LinkWordProtocol:
+    .incbin "baserom_us.gba", 0xF067C, 0xF0B60 - 0xF067C
 .endif

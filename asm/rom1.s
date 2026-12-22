@@ -1,141 +1,69 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x97C30, 0x97F64 - 0x97C30
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x97F6C, 0x97F70 - 0x97F6C
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x97F74, 0x97FE4 - 0x97F74
-    .word gText_LinkCommunication_QuitCommunication
-    .incbin "baserom_jp.gba", 0x97FE8, 0x98000 - 0x97FE8
-    .word gText_LinkCommunication_OtherPlayerCanceled
-    .incbin "baserom_jp.gba", 0x98004, 0x98034 - 0x98004
-    .word gText_LinkCommunication_IncompatibleGameData
-    .incbin "baserom_jp.gba", 0x98038, 0x98088 - 0x98038
-    .word gText_LinkCommunication_ExchangeRestriction
-    .incbin "baserom_jp.gba", 0x9808C, 0x980E0 - 0x9808C
-    .word gText_LinkCommunication_ActionQuestion
-    .word gText_LinkCommunication_Yes
-    .word gText_LinkCommunication_No
-    .incbin "baserom_jp.gba", 0x980EC, 0x98148 - 0x980EC
-    .word gText_LinkCommunication_Declined
-    .incbin "baserom_jp.gba", 0x9814C, 0x9830C - 0x9814C
-    .word gText_LinkCommunication_Complete
-    .incbin "baserom_jp.gba", 0x98310, 0x9838C - 0x98310
-    .word gText_LinkCommunication_QuitCommunication
-    .incbin "baserom_jp.gba", 0x98390, 0x983C0 - 0x98390
-    .word gText_LinkCommunication_QuitCommunication
-    .incbin "baserom_jp.gba", 0x983C4, 0x98554 - 0x983C4
-    .word gText_LinkCommunication_Yes
-    .word gText_LinkCommunication_No
-    .incbin "baserom_jp.gba", 0x9855C, 0x985C8 - 0x9855C
-    .word gText_LinkCommunication_DataExchangeFailed
-    .incbin "baserom_jp.gba", 0x985CC, 0x985F0 - 0x985CC
-    .word gText_LinkCommunication_NowSendingData
-    .incbin "baserom_jp.gba", 0x985F4, 0x98630 - 0x985F4
-    .word gText_LinkCommunication_WaitingForOtherPlayer
-    .incbin "baserom_jp.gba", 0x98634, 0x9867C - 0x98634
-    .word gText_LinkCommunication_ProceedQuestion
-    .word gText_LinkCommunication_Yes
-    .word gText_LinkCommunication_No
-    .incbin "baserom_jp.gba", 0x98688, 0x986F0 - 0x98688
-    .word gText_LinkCommunication_CannotResendPreviousData
-    .incbin "baserom_jp.gba", 0x986F4, 0x98718 - 0x986F4
-    .word gText_LinkCommunication_TestingConnection
-    .incbin "baserom_jp.gba", 0x9871C, 0x98740 - 0x9871C
-    .word gText_LinkCommunication_SendingGameData
-    .incbin "baserom_jp.gba", 0x98744, 0x98780 - 0x98744
-    .word gText_LinkCommunication_Waiting
-    .incbin "baserom_jp.gba", 0x98784, 0x987C0 - 0x98784
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_jp.gba", 0x987C4, 0x98814 - 0x987C4
-    .word gLinkWordProtocolConnect
-    .incbin "baserom_jp.gba", 0x98818, 0x98978 - 0x98818
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_jp.gba", 0x9897C, 0x98994 - 0x9897C
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_jp.gba", 0x98998, 0x989A4 - 0x98998
-    .word gLinkWordProtocolMetadata
-    .incbin "baserom_jp.gba", 0x989A8, 0x989E4 - 0x989A8
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_jp.gba", 0x989E8, 0x989F4 - 0x989E8
-    .word gLinkWordProtocolRecordCheck
-    .incbin "baserom_jp.gba", 0x989F8, 0x98A68 - 0x989F8
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_jp.gba", 0x98A6C, 0x98A90 - 0x98A6C
-    .word gLinkWordProtocolConfirmation
-    .incbin "baserom_jp.gba", 0x98A94, 0x98A9C - 0x98A94
-    .word gLinkWordProtocolDecision
-    .incbin "baserom_jp.gba", 0x98AA0, 0x98AB0 - 0x98AA0
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_jp.gba", 0x98AB4, 0x98AD8 - 0x98AB4
-    .word gLinkWordProtocolDecision
-    .incbin "baserom_jp.gba", 0x98ADC, 0x98B40 - 0x98ADC
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_jp.gba", 0x98B44, 0x98B5C - 0x98B44
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_jp.gba", 0x98B60, 0x98B70 - 0x98B60
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_jp.gba", 0x98B74, 0x98B8C - 0x98B74
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_jp.gba", 0x98B90, 0x98B9C - 0x98B90
-    .word gLinkWordProtocolPayload
-    .incbin "baserom_jp.gba", 0x98BA0, 0x98BEC - 0x98BA0
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_jp.gba", 0x98BF0, 0x98BFC - 0x98BF0
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_jp.gba", 0x98C00, 0x98C30 - 0x98C00
-    .word gLinkWordProtocolConnect
-    .incbin "baserom_jp.gba", 0x98C34, 0x98C40 - 0x98C34
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_jp.gba", 0x98C44, 0x98C5C - 0x98C44
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_jp.gba", 0x98C60, 0x98CB0 - 0x98C60
-    .word gLinkBlockProtocolConnect
-    .incbin "baserom_jp.gba", 0x98CB4, 0x98E14 - 0x98CB4
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_jp.gba", 0x98E18, 0x98E30 - 0x98E18
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_jp.gba", 0x98E34, 0x98E40 - 0x98E34
-    .word gLinkBlockProtocolMetadata
-    .incbin "baserom_jp.gba", 0x98E44, 0x98E8C - 0x98E44
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_jp.gba", 0x98E90, 0x98E9C - 0x98E90
-    .word gLinkBlockProtocolRecordCheck
-    .incbin "baserom_jp.gba", 0x98EA0, 0x98F08 - 0x98EA0
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_jp.gba", 0x98F0C, 0x98F30 - 0x98F0C
-    .word gLinkBlockProtocolConfirmation
-    .incbin "baserom_jp.gba", 0x98F34, 0x98F3C - 0x98F34
-    .word gLinkBlockProtocolDecision
-    .incbin "baserom_jp.gba", 0x98F40, 0x98F50 - 0x98F40
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_jp.gba", 0x98F54, 0x98F78 - 0x98F54
-    .word gLinkBlockProtocolDecision
-    .incbin "baserom_jp.gba", 0x98F7C, 0x98FE0 - 0x98F7C
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_jp.gba", 0x98FE4, 0x98FFC - 0x98FE4
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_jp.gba", 0x99000, 0x99010 - 0x99000
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_jp.gba", 0x99014, 0x9902C - 0x99014
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_jp.gba", 0x99030, 0x9903C - 0x99030
-    .word gLinkBlockProtocolPayload
-    .incbin "baserom_jp.gba", 0x99040, 0x9908C - 0x99040
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_jp.gba", 0x99090, 0x9909C - 0x99090
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_jp.gba", 0x990A0, 0x990D0 - 0x990A0
-    .word gLinkBlockProtocolConnect
-    .incbin "baserom_jp.gba", 0x990D4, 0x990E0 - 0x990D4
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_jp.gba", 0x990E4, 0x992E0 - 0x990E4
+    .global __20GameCubeLinkSaveDataP18GameStateSaveImage
+    .thumb_func
+__20GameCubeLinkSaveDataP18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x991B4, 0x9920C - 0x991B4
+    .global _._20GameCubeLinkSaveData
+    .thumb_func
+_._20GameCubeLinkSaveData:
+    .incbin "baserom_jp.gba", 0x9920C, 0x9923C - 0x9920C
+    .global PrepareGameCubeLinkOutgoingData
+    .thumb_func
+PrepareGameCubeLinkOutgoingData:
+    .incbin "baserom_jp.gba", 0x9923C, 0x992D8 - 0x9923C
+    .global GetGameCubeLinkLocalGameCode
+    .thumb_func
+GetGameCubeLinkLocalGameCode:
+    .incbin "baserom_jp.gba", 0x992D8, 0x992E0 - 0x992D8
     .word gLinkCommunicationGameCodeBFG
+    .global GetGameCubeLinkRemoteGameCode
+    .thumb_func
+GetGameCubeLinkRemoteGameCode:
     .incbin "baserom_jp.gba", 0x992E4, 0x992EC - 0x992E4
     .word gLinkCommunicationGameCodeG4G
-    .incbin "baserom_jp.gba", 0x992F0, 0x993D0 - 0x992F0
+    .incbin "baserom_jp.gba", 0x992F0, 0x992F4 - 0x992F0
+    .global GetGameCubeLinkSaveIds
+    .thumb_func
+GetGameCubeLinkSaveIds:
+    .incbin "baserom_jp.gba", 0x992F4, 0x992F8 - 0x992F4
+    .global GetGameCubeLinkOutgoingPacket
+    .thumb_func
+GetGameCubeLinkOutgoingPacket:
+    .incbin "baserom_jp.gba", 0x992F8, 0x992FC - 0x992F8
+    .global GetGameCubeLinkOutgoingSize
+    .thumb_func
+GetGameCubeLinkOutgoingSize:
+    .incbin "baserom_jp.gba", 0x992FC, 0x99300 - 0x992FC
+    .global GetGameCubeLinkIncomingPacket
+    .thumb_func
+GetGameCubeLinkIncomingPacket:
+    .incbin "baserom_jp.gba", 0x99300, 0x99304 - 0x99300
+    .global GetGameCubeLinkIncomingSize
+    .thumb_func
+GetGameCubeLinkIncomingSize:
+    .incbin "baserom_jp.gba", 0x99304, 0x99308 - 0x99304
+    .global GetGameCubeLinkReceivedSaveId
+    .thumb_func
+GetGameCubeLinkReceivedSaveId:
+    .incbin "baserom_jp.gba", 0x99308, 0x99338 - 0x99308
+    .global DecodeGameCubeLinkReceivedFarmName
+    .thumb_func
+DecodeGameCubeLinkReceivedFarmName:
+    .incbin "baserom_jp.gba", 0x99338, 0x99344 - 0x99338
+    .global DecodeGameCubeLinkReceivedPlayerName
+    .thumb_func
+DecodeGameCubeLinkReceivedPlayerName:
+    .incbin "baserom_jp.gba", 0x99344, 0x99354 - 0x99344
+    .global DecodeGameCubeLinkReceivedChildName
+    .thumb_func
+DecodeGameCubeLinkReceivedChildName:
+    .incbin "baserom_jp.gba", 0x99354, 0x99364 - 0x99354
+    .global GetGameCubeLinkReceivedMilestones
+    .thumb_func
+GetGameCubeLinkReceivedMilestones:
+    .incbin "baserom_jp.gba", 0x99364, 0x993D0 - 0x99364
     .word gLinkCommunicationCharacterCodeTable
     .incbin "baserom_jp.gba", 0x993D4, 0x99440 - 0x993D4
     .word gLinkCommunicationCharacterCodeTable
@@ -2813,7 +2741,19 @@ malloc:
     .global free
     .thumb_func
 free:
-    .incbin "baserom_jp.gba", 0xD7A4C, 0xD8530 - 0xD7A4C
+    .incbin "baserom_jp.gba", 0xD7A4C, 0xD7AB8 - 0xD7A4C
+    .global InitializeJoyBusContext
+    .thumb_func
+InitializeJoyBusContext:
+    .incbin "baserom_jp.gba", 0xD7AB8, 0xD7AD8 - 0xD7AB8
+    .global ResetJoyBusLinkRegisters
+    .thumb_func
+ResetJoyBusLinkRegisters:
+    .incbin "baserom_jp.gba", 0xD7AD8, 0xD7F04 - 0xD7AD8
+    .global HandleJoyBusInterrupt
+    .thumb_func
+HandleJoyBusInterrupt:
+    .incbin "baserom_jp.gba", 0xD7F04, 0xD8530 - 0xD7F04
     .global DrawCharacterGlyph
     .thumb_func
 DrawCharacterGlyph:
@@ -3265,141 +3205,69 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x98118, 0x9844C - 0x98118
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x98454, 0x98458 - 0x98454
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x9845C, 0x984CC - 0x9845C
-    .word gText_LinkCommunication_QuitCommunication
-    .incbin "baserom_us.gba", 0x984D0, 0x984E8 - 0x984D0
-    .word gText_LinkCommunication_OtherPlayerCanceled
-    .incbin "baserom_us.gba", 0x984EC, 0x9851C - 0x984EC
-    .word gText_LinkCommunication_IncompatibleGameData
-    .incbin "baserom_us.gba", 0x98520, 0x98570 - 0x98520
-    .word gText_LinkCommunication_ExchangeRestriction
-    .incbin "baserom_us.gba", 0x98574, 0x985C8 - 0x98574
-    .word gText_LinkCommunication_ActionQuestion
-    .word gText_LinkCommunication_Yes
-    .word gText_LinkCommunication_No
-    .incbin "baserom_us.gba", 0x985D4, 0x98630 - 0x985D4
-    .word gText_LinkCommunication_Declined
-    .incbin "baserom_us.gba", 0x98634, 0x987F4 - 0x98634
-    .word gText_LinkCommunication_Complete
-    .incbin "baserom_us.gba", 0x987F8, 0x98874 - 0x987F8
-    .word gText_LinkCommunication_QuitCommunication
-    .incbin "baserom_us.gba", 0x98878, 0x988A8 - 0x98878
-    .word gText_LinkCommunication_QuitCommunication
-    .incbin "baserom_us.gba", 0x988AC, 0x98A3C - 0x988AC
-    .word gText_LinkCommunication_Yes
-    .word gText_LinkCommunication_No
-    .incbin "baserom_us.gba", 0x98A44, 0x98AB0 - 0x98A44
-    .word gText_LinkCommunication_DataExchangeFailed
-    .incbin "baserom_us.gba", 0x98AB4, 0x98AD8 - 0x98AB4
-    .word gText_LinkCommunication_NowSendingData
-    .incbin "baserom_us.gba", 0x98ADC, 0x98B18 - 0x98ADC
-    .word gText_LinkCommunication_WaitingForOtherPlayer
-    .incbin "baserom_us.gba", 0x98B1C, 0x98B64 - 0x98B1C
-    .word gText_LinkCommunication_ProceedQuestion
-    .word gText_LinkCommunication_Yes
-    .word gText_LinkCommunication_No
-    .incbin "baserom_us.gba", 0x98B70, 0x98BD8 - 0x98B70
-    .word gText_LinkCommunication_CannotResendPreviousData
-    .incbin "baserom_us.gba", 0x98BDC, 0x98C00 - 0x98BDC
-    .word gText_LinkCommunication_TestingConnection
-    .incbin "baserom_us.gba", 0x98C04, 0x98C28 - 0x98C04
-    .word gText_LinkCommunication_SendingGameData
-    .incbin "baserom_us.gba", 0x98C2C, 0x98C68 - 0x98C2C
-    .word gText_LinkCommunication_Waiting
-    .incbin "baserom_us.gba", 0x98C6C, 0x98CA8 - 0x98C6C
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_us.gba", 0x98CAC, 0x98CFC - 0x98CAC
-    .word gLinkWordProtocolConnect
-    .incbin "baserom_us.gba", 0x98D00, 0x98E60 - 0x98D00
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_us.gba", 0x98E64, 0x98E7C - 0x98E64
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_us.gba", 0x98E80, 0x98E8C - 0x98E80
-    .word gLinkWordProtocolMetadata
-    .incbin "baserom_us.gba", 0x98E90, 0x98ECC - 0x98E90
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_us.gba", 0x98ED0, 0x98EDC - 0x98ED0
-    .word gLinkWordProtocolRecordCheck
-    .incbin "baserom_us.gba", 0x98EE0, 0x98F50 - 0x98EE0
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_us.gba", 0x98F54, 0x98F78 - 0x98F54
-    .word gLinkWordProtocolConfirmation
-    .incbin "baserom_us.gba", 0x98F7C, 0x98F84 - 0x98F7C
-    .word gLinkWordProtocolDecision
-    .incbin "baserom_us.gba", 0x98F88, 0x98F98 - 0x98F88
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_us.gba", 0x98F9C, 0x98FC0 - 0x98F9C
-    .word gLinkWordProtocolDecision
-    .incbin "baserom_us.gba", 0x98FC4, 0x99028 - 0x98FC4
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_us.gba", 0x9902C, 0x99044 - 0x9902C
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_us.gba", 0x99048, 0x99058 - 0x99048
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_us.gba", 0x9905C, 0x99074 - 0x9905C
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_us.gba", 0x99078, 0x99084 - 0x99078
-    .word gLinkWordProtocolPayload
-    .incbin "baserom_us.gba", 0x99088, 0x990D4 - 0x99088
-    .word gLinkWordProtocolRetry
-    .incbin "baserom_us.gba", 0x990D8, 0x990E4 - 0x990D8
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_us.gba", 0x990E8, 0x99118 - 0x990E8
-    .word gLinkWordProtocolConnect
-    .incbin "baserom_us.gba", 0x9911C, 0x99128 - 0x9911C
-    .word gLinkWordProtocolFinished
-    .incbin "baserom_us.gba", 0x9912C, 0x99144 - 0x9912C
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_us.gba", 0x99148, 0x99198 - 0x99148
-    .word gLinkBlockProtocolConnect
-    .incbin "baserom_us.gba", 0x9919C, 0x992FC - 0x9919C
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_us.gba", 0x99300, 0x99318 - 0x99300
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_us.gba", 0x9931C, 0x99328 - 0x9931C
-    .word gLinkBlockProtocolMetadata
-    .incbin "baserom_us.gba", 0x9932C, 0x99374 - 0x9932C
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_us.gba", 0x99378, 0x99384 - 0x99378
-    .word gLinkBlockProtocolRecordCheck
-    .incbin "baserom_us.gba", 0x99388, 0x993F0 - 0x99388
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_us.gba", 0x993F4, 0x99418 - 0x993F4
-    .word gLinkBlockProtocolConfirmation
-    .incbin "baserom_us.gba", 0x9941C, 0x99424 - 0x9941C
-    .word gLinkBlockProtocolDecision
-    .incbin "baserom_us.gba", 0x99428, 0x99438 - 0x99428
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_us.gba", 0x9943C, 0x99460 - 0x9943C
-    .word gLinkBlockProtocolDecision
-    .incbin "baserom_us.gba", 0x99464, 0x994C8 - 0x99464
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_us.gba", 0x994CC, 0x994E4 - 0x994CC
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_us.gba", 0x994E8, 0x994F8 - 0x994E8
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_us.gba", 0x994FC, 0x99514 - 0x994FC
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_us.gba", 0x99518, 0x99524 - 0x99518
-    .word gLinkBlockProtocolPayload
-    .incbin "baserom_us.gba", 0x99528, 0x99574 - 0x99528
-    .word gLinkBlockProtocolRetry
-    .incbin "baserom_us.gba", 0x99578, 0x99584 - 0x99578
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_us.gba", 0x99588, 0x995B8 - 0x99588
-    .word gLinkBlockProtocolConnect
-    .incbin "baserom_us.gba", 0x995BC, 0x995C8 - 0x995BC
-    .word gLinkBlockProtocolFinished
-    .incbin "baserom_us.gba", 0x995CC, 0x997C8 - 0x995CC
+    .global __20GameCubeLinkSaveDataP18GameStateSaveImage
+    .thumb_func
+__20GameCubeLinkSaveDataP18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x9969C, 0x996F4 - 0x9969C
+    .global _._20GameCubeLinkSaveData
+    .thumb_func
+_._20GameCubeLinkSaveData:
+    .incbin "baserom_us.gba", 0x996F4, 0x99724 - 0x996F4
+    .global PrepareGameCubeLinkOutgoingData
+    .thumb_func
+PrepareGameCubeLinkOutgoingData:
+    .incbin "baserom_us.gba", 0x99724, 0x997C0 - 0x99724
+    .global GetGameCubeLinkLocalGameCode
+    .thumb_func
+GetGameCubeLinkLocalGameCode:
+    .incbin "baserom_us.gba", 0x997C0, 0x997C8 - 0x997C0
     .word gLinkCommunicationGameCodeBFG
+    .global GetGameCubeLinkRemoteGameCode
+    .thumb_func
+GetGameCubeLinkRemoteGameCode:
     .incbin "baserom_us.gba", 0x997CC, 0x997D4 - 0x997CC
     .word gLinkCommunicationGameCodeG4G
-    .incbin "baserom_us.gba", 0x997D8, 0x998B8 - 0x997D8
+    .incbin "baserom_us.gba", 0x997D8, 0x997DC - 0x997D8
+    .global GetGameCubeLinkSaveIds
+    .thumb_func
+GetGameCubeLinkSaveIds:
+    .incbin "baserom_us.gba", 0x997DC, 0x997E0 - 0x997DC
+    .global GetGameCubeLinkOutgoingPacket
+    .thumb_func
+GetGameCubeLinkOutgoingPacket:
+    .incbin "baserom_us.gba", 0x997E0, 0x997E4 - 0x997E0
+    .global GetGameCubeLinkOutgoingSize
+    .thumb_func
+GetGameCubeLinkOutgoingSize:
+    .incbin "baserom_us.gba", 0x997E4, 0x997E8 - 0x997E4
+    .global GetGameCubeLinkIncomingPacket
+    .thumb_func
+GetGameCubeLinkIncomingPacket:
+    .incbin "baserom_us.gba", 0x997E8, 0x997EC - 0x997E8
+    .global GetGameCubeLinkIncomingSize
+    .thumb_func
+GetGameCubeLinkIncomingSize:
+    .incbin "baserom_us.gba", 0x997EC, 0x997F0 - 0x997EC
+    .global GetGameCubeLinkReceivedSaveId
+    .thumb_func
+GetGameCubeLinkReceivedSaveId:
+    .incbin "baserom_us.gba", 0x997F0, 0x99820 - 0x997F0
+    .global DecodeGameCubeLinkReceivedFarmName
+    .thumb_func
+DecodeGameCubeLinkReceivedFarmName:
+    .incbin "baserom_us.gba", 0x99820, 0x9982C - 0x99820
+    .global DecodeGameCubeLinkReceivedPlayerName
+    .thumb_func
+DecodeGameCubeLinkReceivedPlayerName:
+    .incbin "baserom_us.gba", 0x9982C, 0x9983C - 0x9982C
+    .global DecodeGameCubeLinkReceivedChildName
+    .thumb_func
+DecodeGameCubeLinkReceivedChildName:
+    .incbin "baserom_us.gba", 0x9983C, 0x9984C - 0x9983C
+    .global GetGameCubeLinkReceivedMilestones
+    .thumb_func
+GetGameCubeLinkReceivedMilestones:
+    .incbin "baserom_us.gba", 0x9984C, 0x998B8 - 0x9984C
     .word gLinkCommunicationCharacterCodeTable
     .incbin "baserom_us.gba", 0x998BC, 0x99924 - 0x998BC
     .word gLinkCommunicationCharacterCodeTable
@@ -6073,7 +5941,19 @@ malloc:
     .global free
     .thumb_func
 free:
-    .incbin "baserom_us.gba", 0xD7E6C, 0xD8950 - 0xD7E6C
+    .incbin "baserom_us.gba", 0xD7E6C, 0xD7ED8 - 0xD7E6C
+    .global InitializeJoyBusContext
+    .thumb_func
+InitializeJoyBusContext:
+    .incbin "baserom_us.gba", 0xD7ED8, 0xD7EF8 - 0xD7ED8
+    .global ResetJoyBusLinkRegisters
+    .thumb_func
+ResetJoyBusLinkRegisters:
+    .incbin "baserom_us.gba", 0xD7EF8, 0xD8324 - 0xD7EF8
+    .global HandleJoyBusInterrupt
+    .thumb_func
+HandleJoyBusInterrupt:
+    .incbin "baserom_us.gba", 0xD8324, 0xD8950 - 0xD8324
     .global DrawCharacterGlyph
     .thumb_func
 DrawCharacterGlyph:

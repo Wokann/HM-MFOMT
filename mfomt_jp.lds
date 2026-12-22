@@ -184,6 +184,7 @@ SECTIONS
         src/scene_tool_chest.o(.text);
         src/scene_blacksmith_upgrade.o(.text);
         src/scene_gift_wrapping.o(.text);
+        src/scene_gamecube_link.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

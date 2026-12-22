@@ -1,9 +1,15 @@
 #ifndef SCENE_GAMECUBE_LINK_HH
 #define SCENE_GAMECUBE_LINK_HH
 
-#include "prelude.h"
+#include "scene.hh"
+#include "smart_ptr.hh"
 
-struct GameCubeLinkSaveIds;
+struct GameStateSaveImage;
+#include "joy_bus.hh"
+#include "gamecube_link_save.hh"
+#include "ui_state.hh"
+#include "hardware_context.hh"
+#include "hardware_input.hh"
 
 // Both protocols use the same virtual interface before their state methods.
 // Its data-free base owns the vptr at +0; each protocol's state starts at +4.
@@ -31,6 +37,12 @@ struct LinkProtocol {
     virtual bool Unk_58() = 0;
     virtual bool Unk_5C() = 0;
 };
+
+struct GameCubeLinkUiCore;
+
+#include "gamecube_link_save.hh"
+
+#pragma interface "scene_gamecube_link.hh"
 
 // These two native protocols differ in how they exchange their initial
 // record: one word at a time, or an eight-byte block. Each state holds
@@ -229,6 +241,104 @@ struct LinkBlockProtocol : LinkProtocol {
     u32 incoming_size;
 };
 
+// Native JoyBus transport used by the GameCube link scene. The protocol
+// owns its SDK context; the four mode flags follow that exact context.
+#pragma interface "scene_gamecube_link.hh"
+
+struct GameCubeLinkUiScene : AScene {
+    GameCubeLinkUiScene(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual ~GameCubeLinkUiScene();
+    i32 GetResult();
+    virtual SceneTransitionOwner Run();
+
+    SmartPtr<GameCubeLinkUiCore> core;
+    SceneTransitionOwner continuation;
+};
+
+#pragma interface "scene_gamecube_link.hh"
+struct JoyBusLinkProtocol : LinkBlockProtocol {
+    JoyBusLinkProtocol();
+    virtual inline ~JoyBusLinkProtocol();
+    virtual inline void ConfigureGameCodes(u32 local_code, u32 remote_code);
+    virtual inline void UpdateTransport();
+    virtual inline void StartTransport();
+    virtual inline void StopTransport();
+    virtual inline void BeginHandshake();
+    virtual inline void ExchangeBuffers(void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
+    virtual inline void ExchangeWord(u32 value, u8 mode);
+    virtual inline void CancelTransfer();
+    virtual inline bool Unk_40();
+    virtual inline bool Unk_44();
+    virtual inline bool Unk_48();
+    virtual inline u32 GetReceivedWord();
+    virtual inline bool Unk_50();
+    virtual inline bool Unk_54();
+    virtual inline bool Unk_58();
+    virtual inline bool Unk_5C();
+    virtual u32 GetHeldKeys() = 0;
+    virtual u32 GetPressedKeys() = 0;
+    inline void SetMode(u32 mode);
+
+    JoyBusContext context;
+    bool mode_enabled;
+    bool unk_1B9;
+    bool unk_1BA;
+    bool unk_1BB;
+};
+
+#pragma interface "scene_gamecube_link.hh"
+
+#include "gamecube_link_save.hh"
+
+// HardwareContext is the primary base; the JoyBus interface starts at +8.
+// Its second vtable and adjusting entries come from real multiple inheritance.
+struct GameCubeLinkUiCore : HardwareContext, JoyBusLinkProtocol {
+    GameCubeLinkUiCore(GameStateSaveImage * image);
+    virtual ~GameCubeLinkUiCore();
+    void Run();
+    inline void SetPhase(u32 next);
+    virtual inline void ActRetry();
+    virtual inline u32 PollRetry();
+    virtual inline void EnterRetry();
+    virtual inline void ActPayload();
+    virtual inline void EnterPayload();
+    virtual inline u32 PollDecision();
+    virtual inline void EnterDecision();
+    virtual inline void ActConfirmation();
+    virtual inline u32 PollConfirmation();
+    virtual inline void EnterConfirmation();
+    virtual inline void EnterRecordCheck();
+    virtual inline void EnterMetadata();
+    virtual inline u32 PollConnect();
+    virtual inline void EnterConnect();
+    virtual inline u32 GetPressedKeys();
+    virtual inline u32 GetHeldKeys();
+    i32 GetUiResult() const;
+
+    i32 result;
+    SmartPtr<GameCubeLinkSaveData> data;
+    GameStateSaveImage * save; // Borrowed.
+    UiStateOwner ui;
+    HardwareMusicPlayerSlot music;
+    i32 previous_ui_state;
+    i32 ui_state;
+    u8 unk_1E0;
+    // Unclassified RAM, not ROM padding or a recovered text buffer.
+    u8 unk_1E1[0x1FF];
+    u32 unk_3E0;
+    u32 dialogue_phase;
+    u32 phase;
+    bool phase_changed;
+};
+
+#pragma interface "scene_gamecube_link.hh"
+
+#include "gamecube_link_scene.hh"
+
+#pragma interface "scene_gamecube_link.hh"
+
+#pragma interface "scene_gamecube_link.hh"
+
 extern "C" {
 
 extern LinkWordProtocolState const gLinkWordProtocolConnect;
@@ -267,5 +377,140 @@ extern char const gText_LinkCommunication_ExchangeRestriction[];
 extern char const gText_LinkCommunication_ActionQuestion[];
 extern char const gText_LinkCommunication_Declined[];
 extern char const gText_LinkCommunication_Complete[];
+
+#pragma interface "scene_gamecube_link.hh"
+
+#include "scene_gamecube_link_callbacks.hh"
+
+#pragma interface "scene_gamecube_link.hh"
+
+inline JoyBusLinkProtocol::~JoyBusLinkProtocol()
+{
+    ResetJoyBusLinkRegisters();
+}
+
+inline void JoyBusLinkProtocol::SetMode(u32 mode)
+{
+    switch (mode) {
+    case 0:
+        mode_enabled = false;
+        break;
+    case 1:
+        mode_enabled = true;
+        unk_1B9 = false;
+        break;
+    case 2:
+        mode_enabled = true;
+        unk_1B9 = true;
+        unk_1BA = true;
+        unk_1BB = false;
+        break;
+    case 3:
+        mode_enabled = true;
+        unk_1B9 = true;
+        unk_1BA = false;
+        unk_1BB = true;
+        break;
+    case 4:
+        mode_enabled = true;
+        unk_1B9 = true;
+        unk_1BA = false;
+        unk_1BB = false;
+        break;
+    }
+}
+
+inline void JoyBusLinkProtocol::ConfigureGameCodes(u32 local_code, u32 remote_code)
+{
+    func_080D0444(local_code, remote_code);
+}
+
+inline void JoyBusLinkProtocol::BeginHandshake() { func_080D0454(0); }
+
+inline void JoyBusLinkProtocol::ExchangeBuffers(void const * outgoing, u32 outgoing_size,
+    void * incoming, u32 incoming_size)
+{
+    QueueJoyBusTransfer(outgoing, outgoing_size, incoming, incoming_size);
+}
+
+inline void JoyBusLinkProtocol::ExchangeWord(u32 value, u8 mode)
+{
+    func_080D0644(value, mode);
+}
+
+inline u32 JoyBusLinkProtocol::GetReceivedWord() { return func_080D0678(); }
+
+inline void JoyBusLinkProtocol::CancelTransfer() { func_080D06A8(); }
+
+inline bool JoyBusLinkProtocol::Unk_40()
+{
+    if (mode_enabled && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
+        || HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), L_BUTTON)))
+        return true;
+    return func_080D06B4() != 0;
+}
+
+inline bool JoyBusLinkProtocol::Unk_44()
+{
+    if (mode_enabled && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
+        || HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), L_BUTTON)))
+        return false;
+    if (func_080D06D0() == 11)
+        return true;
+    return false;
+}
+
+inline bool JoyBusLinkProtocol::Unk_48()
+{
+    if (mode_enabled) {
+        if (HardwareKeySnapshot::ShoulderBits(GetHeldKeys(), R_BUTTON))
+            return false;
+        if (HardwareKeySnapshot::ShoulderBits(GetHeldKeys(), L_BUTTON))
+            return true;
+    }
+    u32 status = func_080D06D0();
+    if (status == 0 || status == 11)
+        return false;
+    return true;
+}
+
+inline void JoyBusLinkProtocol::UpdateTransport() { UpdateJoyBusCommunication(); }
+
+inline void JoyBusLinkProtocol::StartTransport() { StartJoyBusCommunication(); }
+
+inline void JoyBusLinkProtocol::StopTransport() { StopJoyBusCommunication(); }
+
+inline bool JoyBusLinkProtocol::Unk_50()
+{
+    return true;
+}
+
+inline bool JoyBusLinkProtocol::Unk_54()
+{
+    if (mode_enabled)
+        return unk_1B9;
+    if (GetReceivedWord() == 0)
+        return true;
+    return false;
+}
+
+inline bool JoyBusLinkProtocol::Unk_58()
+{
+    if (mode_enabled)
+        return unk_1BA;
+    if (save_ids->last_partner_save_id != 0 && save_ids->last_partner_save_id != received_record[0])
+        return true;
+    return false;
+}
+
+inline bool JoyBusLinkProtocol::Unk_5C()
+{
+    if (mode_enabled) {
+        if (unk_1BB)
+            return false;
+        return true;
+    }
+    return GetReceivedWord() == 0;
+}
 
 #endif // SCENE_GAMECUBE_LINK_HH
