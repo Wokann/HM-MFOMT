@@ -1,10 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState
-    .thumb_func
-WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState:
-    .incbin "baserom_jp.gba", 0x99444, 0x998A8 - 0x99444
+    .incbin "baserom_jp.gba", 0x994C8, 0x998A8 - 0x994C8
     .word gUiNavigationArrowArchive
     .word gUiHandCursorArchive
     .word gMenuSelectionHighlightArchive
@@ -3139,10 +3136,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState
-    .thumb_func
-WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState:
-    .incbin "baserom_us.gba", 0x99928, 0x99D8C - 0x99928
+    .incbin "baserom_us.gba", 0x999AC, 0x99D8C - 0x999AC
     .word gUiNavigationArrowArchive
     .word gUiHandCursorArchive
     .word gMenuSelectionHighlightArchive

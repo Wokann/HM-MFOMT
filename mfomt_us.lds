@@ -186,6 +186,7 @@ SECTIONS
         src/scene_gift_wrapping.o(.text);
         src/scene_gamecube_link.o(.text);
         src/gamecube_link_save.o(.text);
+        src/world_sprite_buffer.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -288,6 +289,7 @@ SECTIONS
         src/world_prop_entities.o(.rodata);
         src/wild_dog_actor.o(.rodata);
         src/world_ambient_sprites.o(.rodata);
+        src/world_sprite_buffer.o(.rodata);
         src/game_world_interface.o(.rodata);
         src/world_weather.o(.rodata);
         src/game_world.o(.rodata);

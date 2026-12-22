@@ -418,7 +418,4 @@ extern "C" WorldAmbientSpawnWeights const gWorldAmbientNightSpawnWeights[] ALIGN
     { { 0, 25, 0, 0 }, 3 },
 };
 
-// These independent trailing copies still need their original emitters.
 extern char const gWorldAmbientEntityLifetimesBadAlloc[] = "bad_alloc";
-
-extern char const gWorldSpriteBufferBadAlloc[] = "bad_alloc";
