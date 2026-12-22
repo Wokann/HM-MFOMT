@@ -55,5 +55,3 @@ extern "C" WorldAmbientSpawnWeights const gWorldAmbientNightSpawnWeights[] ALIGN
 extern char const gWorldAmbientEntityLifetimesBadAlloc[] = "bad_alloc";
 
 extern char const gWorldSpriteBufferBadAlloc[] = "bad_alloc";
-
-extern char const gGameWorldInterfaceBadAlloc[] = "bad_alloc";

@@ -1,10 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global CreateGameWorld
-    .thumb_func
-CreateGameWorld:
-    .incbin "baserom_jp.gba", 0x1FB78, 0x1FE74 - 0x1FB78
+    .incbin "baserom_jp.gba", 0x1FD74, 0x1FE74 - 0x1FD74
     .global SetLocation__7AEntityUiii
     .thumb_func
 SetLocation__7AEntityUiii:
@@ -3923,7 +3920,15 @@ SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
     .global SetWorldMapCameraPosition
     .thumb_func
 SetWorldMapCameraPosition:
-    .incbin "baserom_jp.gba", 0xAA5D4, 0xAA988 - 0xAA5D4
+    .incbin "baserom_jp.gba", 0xAA5D4, 0xAA630 - 0xAA5D4
+    .global PanWorldMapCameraTo
+    .thumb_func
+PanWorldMapCameraTo:
+    .incbin "baserom_jp.gba", 0xAA630, 0xAA710 - 0xAA630
+    .global IsWorldMapCameraMovementComplete
+    .thumb_func
+IsWorldMapCameraMovementComplete:
+    .incbin "baserom_jp.gba", 0xAA710, 0xAA988 - 0xAA710
     .global SetWorldMapTimeOfDayPalette
     .thumb_func
 SetWorldMapTimeOfDayPalette:
@@ -4044,7 +4049,11 @@ RefreshWorldMapCoopIncubator:
     .word gCoopIncubatorPatch
     .incbin "baserom_jp.gba", 0xAB06C, 0xAB090 - 0xAB06C
     .word gCoopIncubatorPatch
-    .incbin "baserom_jp.gba", 0xAB094, 0xAB190 - 0xAB094
+    .incbin "baserom_jp.gba", 0xAB094, 0xAB0E8 - 0xAB094
+    .global __17GameSceneSavedMapP18GameStateSaveImage
+    .thumb_func
+__17GameSceneSavedMapP18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0xAB0E8, 0xAB190 - 0xAB0E8
     .word gRoseSquareHarvestFestivalSoupAnimation
     .word gRoseSquareHarvestFestivalFireAnimation
     .incbin "baserom_jp.gba", 0xAB198, 0xAB1F0 - 0xAB198
@@ -4353,7 +4362,11 @@ __18GameSceneWorldDataG22GameSceneWorldMapOwner:
     .global _._18GameSceneWorldData
     .thumb_func
 _._18GameSceneWorldData:
-    .incbin "baserom_jp.gba", 0xB14E8, 0xB2888 - 0xB14E8
+    .incbin "baserom_jp.gba", 0xB14E8, 0xB15F8 - 0xB14E8
+    .global AcquirePaletteBank__21GameScenePaletteCacheUi
+    .thumb_func
+AcquirePaletteBank__21GameScenePaletteCacheUi:
+    .incbin "baserom_jp.gba", 0xB15F8, 0xB2888 - 0xB15F8
     .word gWeddingUnavailableDates
     .incbin "baserom_jp.gba", 0xB288C, 0xB2908 - 0xB288C
     .word gPortraitIndexedResourceArchive
@@ -5259,10 +5272,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global CreateGameWorld
-    .thumb_func
-CreateGameWorld:
-    .incbin "baserom_us.gba", 0x1FD04, 0x20000 - 0x1FD04
+    .incbin "baserom_us.gba", 0x1FF00, 0x20000 - 0x1FF00
     .global SetLocation__7AEntityUiii
     .thumb_func
 SetLocation__7AEntityUiii:
@@ -9188,7 +9198,15 @@ SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
     .global SetWorldMapCameraPosition
     .thumb_func
 SetWorldMapCameraPosition:
-    .incbin "baserom_us.gba", 0xAAB94, 0xAAF48 - 0xAAB94
+    .incbin "baserom_us.gba", 0xAAB94, 0xAABF0 - 0xAAB94
+    .global PanWorldMapCameraTo
+    .thumb_func
+PanWorldMapCameraTo:
+    .incbin "baserom_us.gba", 0xAABF0, 0xAACD0 - 0xAABF0
+    .global IsWorldMapCameraMovementComplete
+    .thumb_func
+IsWorldMapCameraMovementComplete:
+    .incbin "baserom_us.gba", 0xAACD0, 0xAAF48 - 0xAACD0
     .global SetWorldMapTimeOfDayPalette
     .thumb_func
 SetWorldMapTimeOfDayPalette:
@@ -9309,7 +9327,11 @@ RefreshWorldMapCoopIncubator:
     .word gCoopIncubatorPatch
     .incbin "baserom_us.gba", 0xAB62C, 0xAB650 - 0xAB62C
     .word gCoopIncubatorPatch
-    .incbin "baserom_us.gba", 0xAB654, 0xAB750 - 0xAB654
+    .incbin "baserom_us.gba", 0xAB654, 0xAB6A8 - 0xAB654
+    .global __17GameSceneSavedMapP18GameStateSaveImage
+    .thumb_func
+__17GameSceneSavedMapP18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0xAB6A8, 0xAB750 - 0xAB6A8
     .word gRoseSquareHarvestFestivalSoupAnimation
     .word gRoseSquareHarvestFestivalFireAnimation
     .incbin "baserom_us.gba", 0xAB758, 0xAB7B0 - 0xAB758
@@ -9618,7 +9640,11 @@ __18GameSceneWorldDataG22GameSceneWorldMapOwner:
     .global _._18GameSceneWorldData
     .thumb_func
 _._18GameSceneWorldData:
-    .incbin "baserom_us.gba", 0xB1AA8, 0xB2E48 - 0xB1AA8
+    .incbin "baserom_us.gba", 0xB1AA8, 0xB1BB8 - 0xB1AA8
+    .global AcquirePaletteBank__21GameScenePaletteCacheUi
+    .thumb_func
+AcquirePaletteBank__21GameScenePaletteCacheUi:
+    .incbin "baserom_us.gba", 0xB1BB8, 0xB2E48 - 0xB1BB8
     .word gWeddingUnavailableDates
     .incbin "baserom_us.gba", 0xB2E4C, 0xB2EC8 - 0xB2E4C
     .word gPortraitIndexedResourceArchive

@@ -83,6 +83,7 @@ SECTIONS
         src/game_scene.o(.text);
         src/farm_terrain.o(.text);
         src/game_world.o(.text);
+        src/game_world_interface.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -170,7 +171,9 @@ SECTIONS
         src/world_prop_entities.o(.rodata);
         src/wild_dog_actor.o(.rodata);
         src/world_ambient_sprites.o(.rodata);
+        src/game_world_interface.o(.rodata);
         src/world_weather.o(.rodata);
+        src/game_world.o(.rodata);
         text/scene_text_variables.o(.rodata);
         src/farming_tutorial_script.o(.rodata);
         src/main_menu_data.o(.rodata);
