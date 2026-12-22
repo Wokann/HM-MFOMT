@@ -57,1143 +57,593 @@ void GameEventState::ClearActiveRomanceEvent(u16)
     active_romance_event = 0xFFFF;
 }
 
-asm_unified(
-    "    .text\n"
-    "    .align 2\n"
-    "    .thumb\n"
-    "    .global __14GameEventState\n"
-    "    .type __14GameEventState, %function\n"
-    "    .thumb_func\n"
-    "__14GameEventState:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    adds r7, r0, #0\n"
-    "    movs r0, #0\n"
-    "    str r0, [r7]\n"
-    "    ldr r0, .L__14GameEventStateWord0\n"
-    "    strh r0, [r7, #0xc]\n"
-    "    movs r0, #2\n"
-    "    rsbs r0, r0, #0\n"
-    "    mov r8, r0\n"
-    "    movs r1, #3\n"
-    "    rsbs r1, r1, #0\n"
-    "    mov sb, r1\n"
-    "    movs r4, #0x19\n"
-    "    rsbs r4, r4, #0\n"
-    "    movs r5, #0x61\n"
-    "    rsbs r5, r5, #0\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r7, #0xe]\n"
-    "    movs r3, #7\n"
-    "    rsbs r3, r3, #0\n"
-    "    strb r0, [r7, #0xf]\n"
-    "    ldrb r1, [r7, #0x10]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    mov r2, sb\n"
-    "    ands r0, r2\n"
-    "    movs r1, #0xd\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    movs r2, #0x11\n"
-    "    rsbs r2, r2, #0\n"
-    "    ands r0, r2\n"
-    "    subs r1, #0x14\n"
-    "    ands r0, r1\n"
-    "    subs r2, #0x30\n"
-    "    ands r0, r2\n"
-    "    strb r0, [r7, #0x10]\n"
-    "    ldrh r1, [r7, #0x10]\n"
-    "    ldr r6, .L__14GameEventStateWord1\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x10]\n"
-    "    ldrb r1, [r7, #0x11]\n"
-    "    mov r0, sb\n"
-    "    ands r0, r1\n"
-    "    movs r1, #5\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    adds r2, #0x38\n"
-    "    ands r0, r2\n"
-    "    subs r1, #0xc\n"
-    "    ands r0, r1\n"
-    "    subs r2, #0x18\n"
-    "    ands r0, r2\n"
-    "    subs r1, #0x30\n"
-    "    ands r0, r1\n"
-    "    movs r2, #0x7f\n"
-    "    ands r0, r2\n"
-    "    strb r0, [r7, #0x11]\n"
-    "    ldrb r1, [r7, #0x12]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    mov r1, sb\n"
-    "    ands r0, r1\n"
-    "    subs r2, #0x84\n"
-    "    ands r0, r2\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x12]\n"
-    "    ldrh r1, [r7, #0x12]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x12]\n"
-    "    ldrb r1, [r7, #0x13]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r7, #0x13]\n"
-    "    ldrb r1, [r7, #0x14]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x14]\n"
-    "    ldrh r1, [r7, #0x14]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x14]\n"
-    "    ldrb r1, [r7, #0x15]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x15]\n"
-    "    ldr r0, [r7, #0x14]\n"
-    "    ldr r2, .L__14GameEventStateWord2\n"
-    "    ands r0, r2\n"
-    "    str r0, [r7, #0x14]\n"
-    "    ldrb r1, [r7, #0x16]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x16]\n"
-    "    ldrh r1, [r7, #0x16]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x16]\n"
-    "    ldrb r1, [r7, #0x17]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r7, #0x17]\n"
-    "    ldrb r1, [r7, #0x18]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x18]\n"
-    "    ldrh r1, [r7, #0x18]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x18]\n"
-    "    ldrb r1, [r7, #0x19]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x19]\n"
-    "    ldr r0, [r7, #0x18]\n"
-    "    ands r0, r2\n"
-    "    str r0, [r7, #0x18]\n"
-    "    ldrb r1, [r7, #0x1a]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x1a]\n"
-    "    ldrh r1, [r7, #0x1a]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x1a]\n"
-    "    ldrb r1, [r7, #0x1b]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    movs r2, #0x7f\n"
-    "    ands r0, r2\n"
-    "    strb r0, [r7, #0x1b]\n"
-    "    ldrb r1, [r7, #0x1c]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x1c]\n"
-    "    ldrh r1, [r7, #0x1c]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x1c]\n"
-    "    ldrb r1, [r7, #0x1d]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x1d]\n"
-    "    ldr r0, [r7, #0x1c]\n"
-    "    ldr r1, .L__14GameEventStateWord2\n"
-    "    ands r0, r1\n"
-    "    str r0, [r7, #0x1c]\n"
-    "    ldrb r1, [r7, #0x1e]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r7, #0x1e]\n"
-    "    ldrh r1, [r7, #0x1e]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x1e]\n"
-    "    ldrb r1, [r7, #0x1f]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    ands r0, r2\n"
-    "    strb r0, [r7, #0x1f]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x20\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r7, #0x20]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x20]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldr r0, [r7, #0x20]\n"
-    "    ldr r2, .L__14GameEventStateWord2\n"
-    "    ands r0, r2\n"
-    "    str r0, [r7, #0x20]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x22\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r7, #0x22]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x22]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #9\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #8\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r7, #0x24]\n"
-    "    ldr r0, .L__14GameEventStateWord3\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x24]\n"
-    "    adds r2, #2\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldr r0, [r7, #0x24]\n"
-    "    ldr r2, .L__14GameEventStateWord2\n"
-    "    ands r0, r2\n"
-    "    str r0, [r7, #0x24]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x26\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    movs r1, #0x21\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x3f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x27\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, #4\n"
-    "    ldrb r1, [r2]\n"
-    "    subs r0, #4\n"
-    "    ands r0, r1\n"
-    "    movs r1, #5\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #4\n"
-    "    ands r0, r1\n"
-    "    subs r1, #8\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r7, #0x2a]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x2a]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    mov r1, sb\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0xd\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x24\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r7, #0x2c]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x2c]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0xf\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x31\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x3f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x2e\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, #3\n"
-    "    ldrb r1, [r2]\n"
-    "    subs r0, #8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r7, #0x30]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x30]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    movs r1, #0x21\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x3f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x32\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, #0xb\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r7, #0x3c]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r7, #0x3c]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    movs r1, #0x1f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x3e\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, #3\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    movs r1, #0x79\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldr r0, [r7, #0x40]\n"
-    "    ldr r2, .L__14GameEventStateWord2\n"
-    "    ands r0, r2\n"
-    "    str r0, [r7, #0x40]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x42\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x79\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #9\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x28\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x3f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x44\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, #0x12\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldr r0, [r7, #0x54]\n"
-    "    ldr r2, .L__14GameEventStateWord2\n"
-    "    b .L__14GameEventState_1036\n"
-    "    movs r0, r0\n"
-    ".L__14GameEventStateWord0:\n"
-    "    .word 0xffff\n"
-    ".L__14GameEventStateWord1:\n"
-    "    .word 0xfffffe7f\n"
-    ".L__14GameEventStateWord2:\n"
-    "    .word 0xfffe7fff\n"
-    ".L__14GameEventStateWord3:\n"
-    "    .word 0xfffffe03\n"
-    ".L__14GameEventState_1036:\n"
-    "    ands r0, r2\n"
-    "    str r0, [r7, #0x54]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x56\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, sb\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0xd\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #4\n"
-    "    mov sl, r1\n"
-    "    ands r0, r1\n"
-    "    ands r0, r5\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0xf\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x22\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .L__14GameEventStateWord4\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0xd\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    mov r1, sl\n"
-    "    ands r0, r1\n"
-    "    ands r0, r5\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x5a\n"
-    "    movs r2, #4\n"
-    "    rsbs r2, r2, #0\n"
-    "    mov ip, r2\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x5e\n"
-    "    ldrb r1, [r2]\n"
-    "    subs r0, #0x10\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x31\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, sb\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0xd\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    mov r1, sl\n"
-    "    ands r0, r1\n"
-    "    ands r0, r5\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x60\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, #3\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    movs r1, #9\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x28\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x63\n"
-    "    ldrb r0, [r1]\n"
-    "    mov r2, sb\n"
-    "    ands r2, r0\n"
-    "    movs r0, #5\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r2, r0\n"
-    "    subs r0, #4\n"
-    "    ands r2, r0\n"
-    "    mov r0, sl\n"
-    "    ands r2, r0\n"
-    "    movs r0, #0x21\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r2, r0\n"
-    "    subs r0, #0x20\n"
-    "    ands r2, r0\n"
-    "    movs r0, #0x7f\n"
-    "    ands r2, r0\n"
-    "    strb r2, [r1]\n"
-    "    adds r1, #1\n"
-    "    ldrb r0, [r1]\n"
-    "    mov r2, ip\n"
-    "    ands r2, r0\n"
-    "    movs r0, #0x3d\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r2\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #2\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x6d\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    ands r0, r3\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldr r0, [r7, #0x6c]\n"
-    "    ldr r1, .L__14GameEventStateWord5\n"
-    "    ands r0, r1\n"
-    "    str r0, [r7, #0x6c]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r0, [r2]\n"
-    "    mov r1, r8\n"
-    "    ands r1, r0\n"
-    "    ands r1, r3\n"
-    "    ands r1, r4\n"
-    "    ands r1, r5\n"
-    "    strb r1, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldr r0, [r7, #0x70]\n"
-    "    ldr r2, .L__14GameEventStateWord5\n"
-    "    ands r0, r2\n"
-    "    str r0, [r7, #0x70]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x72\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    ands r0, r4\n"
-    "    ands r0, r5\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r0, [r2]\n"
-    "    ands r6, r0\n"
-    "    strh r6, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x73\n"
-    "    ldrb r0, [r1]\n"
-    "    ands r3, r0\n"
-    "    ands r3, r4\n"
-    "    ands r3, r5\n"
-    "    movs r0, #0x7f\n"
-    "    ands r3, r0\n"
-    "    strb r3, [r1]\n"
-    "    adds r2, #2\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r4, #0x17\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r1\n"
-    "    adds r5, #0x5a\n"
-    "    ands r0, r5\n"
-    "    movs r1, #0x19\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x48\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .L__14GameEventStateWord6\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x19\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x48\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldr r0, [r7, #0x74]\n"
-    "    ldr r2, .L__14GameEventStateWord5\n"
-    "    ands r0, r2\n"
-    "    str r0, [r7, #0x74]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x76\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r5, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x79\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r3, .L__14GameEventStateWord7\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x1f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x78\n"
-    "    ldrb r2, [r1]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    movs r6, #0x7f\n"
-    "    rsbs r6, r6, #0\n"
-    "    ands r0, r6\n"
-    "    strb r0, [r1]\n"
-    "    ldrh r0, [r1]\n"
-    "    ands r3, r0\n"
-    "    strh r3, [r1]\n"
-    "    ldr r0, [r7, #0x78]\n"
-    "    ldr r3, .L__14GameEventStateWord8\n"
-    "    ands r0, r3\n"
-    "    str r0, [r7, #0x78]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x7a\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .L__14GameEventStateWord9\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r6, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x7c\n"
-    "    ldrb r2, [r1]\n"
-    "    movs r0, #0x20\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r2\n"
-    "    strb r0, [r1]\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r0, .L__14GameEventStateWord10\n"
-    "    ands r0, r2\n"
-    "    strh r0, [r1]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x7d\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x1f\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldr r0, [r7, #0x7c]\n"
-    "    ands r0, r3\n"
-    "    str r0, [r7, #0x7c]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x39\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x3f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x7f\n"
-    "    movs r2, #5\n"
-    "    rsbs r2, r2, #0\n"
-    "    mov r8, r2\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x83\n"
-    "    movs r1, #0\n"
-    "    mov sb, r1\n"
-    "    mov r2, sb\n"
-    "    strb r2, [r0]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x84\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    strb r0, [r1]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x86\n"
-    "    ldrb r1, [r2]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #3\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    mov r1, r8\n"
-    "    ands r0, r1\n"
-    "    movs r1, #9\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #8\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x20\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    ldrh r1, [r2]\n"
-    "    ldr r0, .L__14GameEventStateWord11\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #7\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r2]\n"
-    "    adds r3, r7, #0\n"
-    "    adds r3, #0x89\n"
-    "    ldrb r1, [r3]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #3\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    mov r1, r8\n"
-    "    ands r0, r1\n"
-    "    movs r1, #9\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #8\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r3]\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, .L__14GameEventStateWord12\n"
-    "    ands r0, r1\n"
-    "    str r0, [r2]\n"
-    "    adds r2, #2\n"
-    "    ldrb r1, [r2]\n"
-    "    mov r0, r8\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x79\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x8b\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r1, #1\n"
-    "    ldrb r2, [r1]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r2\n"
-    "    ands r0, r6\n"
-    "    strb r0, [r1]\n"
-    "    ldrh r2, [r1]\n"
-    "    ldr r3, .L__14GameEventStateWord13\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r0, [r1]\n"
-    "    ldr r6, .L__14GameEventStateWord14\n"
-    "    ands r0, r6\n"
-    "    str r0, [r1]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x8e\n"
-    "    ldrh r1, [r2]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r1\n"
-    "    strh r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x90\n"
-    "    ldrb r2, [r1]\n"
-    "    movs r0, #0x80\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r2\n"
-    "    strb r0, [r1]\n"
-    "    ldrh r2, [r1]\n"
-    "    adds r0, r3, #0\n"
-    "    ands r0, r2\n"
-    "    strh r0, [r1]\n"
-    "    ldr r0, [r1]\n"
-    "    ands r0, r6\n"
-    "    str r0, [r1]\n"
-    "    adds r1, #2\n"
-    "    ldrh r0, [r1]\n"
-    "    ands r3, r0\n"
-    "    strh r3, [r1]\n"
-    "    adds r2, r7, #0\n"
-    "    adds r2, #0x93\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r2, #1\n"
-    "    mov r0, sb\n"
-    "    strb r0, [r2]\n"
-    "    adds r3, r7, #0\n"
-    "    adds r3, #0x95\n"
-    "    ldrb r1, [r3]\n"
-    "    adds r0, r4, #0\n"
-    "    ands r0, r1\n"
-    "    movs r1, #3\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    mov r1, r8\n"
-    "    ands r0, r1\n"
-    "    movs r1, #9\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #8\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x20\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r3]\n"
-    "    ldr r0, [r2]\n"
-    "    ldr r1, .L__14GameEventStateWord5\n"
-    "    ands r0, r1\n"
-    "    str r0, [r2]\n"
-    "    adds r2, #2\n"
-    "    ldrb r0, [r2]\n"
-    "    ands r5, r0\n"
-    "    movs r0, #0x19\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r5, r0\n"
-    "    movs r1, #0x61\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r5, r1\n"
-    "    strb r5, [r2]\n"
-    "    ldrh r0, [r2]\n"
-    "    ldr r1, .L__14GameEventStateWord6\n"
-    "    ands r1, r0\n"
-    "    strh r1, [r2]\n"
-    "    adds r2, #1\n"
-    "    ldrb r1, [r2]\n"
-    "    movs r0, #3\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r0, r1\n"
-    "    mov r1, r8\n"
-    "    ands r0, r1\n"
-    "    movs r1, #9\n"
-    "    rsbs r1, r1, #0\n"
-    "    ands r0, r1\n"
-    "    subs r1, #8\n"
-    "    b .L__14GameEventState_2164\n"
-    ".L__14GameEventStateWord4:\n"
-    "    .word 0xfffffc7f\n"
-    ".L__14GameEventStateWord5:\n"
-    "    .word 0xfffe7fff\n"
-    ".L__14GameEventStateWord6:\n"
-    "    .word 0xfffffe7f\n"
-    ".L__14GameEventStateWord7:\n"
-    "    .word 0xffffe07f\n"
-    ".L__14GameEventStateWord8:\n"
-    "    .word 0xfff81fff\n"
-    ".L__14GameEventStateWord9:\n"
-    "    .word 0xfffffe07\n"
-    ".L__14GameEventStateWord10:\n"
-    "    .word 0xfffffe1f\n"
-    ".L__14GameEventStateWord11:\n"
-    "    .word 0xfffff87f\n"
-    ".L__14GameEventStateWord12:\n"
-    "    .word 0xfffc3fff\n"
-    ".L__14GameEventStateWord13:\n"
-    "    .word 0xffff807f\n"
-    ".L__14GameEventStateWord14:\n"
-    "    .word 0xff807fff\n"
-    ".L__14GameEventState_2164:\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x10\n"
-    "    ands r0, r1\n"
-    "    subs r1, #0x20\n"
-    "    ands r0, r1\n"
-    "    movs r1, #0x7f\n"
-    "    ands r0, r1\n"
-    "    strb r0, [r2]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x98\n"
-    "    movs r0, #0\n"
-    "    strb r0, [r1]\n"
-    "    adds r0, r7, #0\n"
-    "    adds r0, #0x99\n"
-    "    mov r2, sb\n"
-    "    strb r2, [r0]\n"
-    "    adds r0, #1\n"
-    "    strb r2, [r0]\n"
-    "    adds r0, #1\n"
-    "    strb r2, [r0]\n"
-    "    adds r1, #4\n"
-    "    ldrb r0, [r1]\n"
-    "    ands r4, r0\n"
-    "    movs r0, #3\n"
-    "    rsbs r0, r0, #0\n"
-    "    ands r4, r0\n"
-    "    mov r2, r8\n"
-    "    ands r4, r2\n"
-    "    subs r0, #6\n"
-    "    ands r4, r0\n"
-    "    movs r2, #0x11\n"
-    "    rsbs r2, r2, #0\n"
-    "    ands r4, r2\n"
-    "    subs r0, #0x18\n"
-    "    ands r4, r0\n"
-    "    subs r2, #0x30\n"
-    "    ands r4, r2\n"
-    "    strb r4, [r1]\n"
-    "    adds r0, r7, #0\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .size __14GameEventState, . - __14GameEventState\n"
-);
+// Preserve the native omissions: inactive entry storage, list padding,
+// five padding bits, Carter job flag and ten Starry Night invitation flags.
+GameEventState::GameEventState()
+{
+    active_romance_event = 0xFFFF;
+    rick_black_heart_event_choice = 0;
+    rick_purple_heart_event_choice = 0;
+    rick_blue_heart_event_choice = 0;
+    rick_nickname_event_state = 0;
+    kai_purple_heart_event_choice = 0;
+    stu_and_may_schedules_disabled = 0;
+    kai_yellow_heart_event_choice = 0;
+    kai_nickname_event_state = 0;
+    unknown_slot_094 = 0;
+    unknown_slot_096 = 0;
+    cliff_yellow_heart_event_choice = 0;
+    cliff_nickname_event_state = 0;
+    gray_purple_heart_event_choice = 0;
+    gray_yellow_heart_event_choice = 0;
+    gray_nickname_event_state = 0;
+    doctor_black_heart_event_choice = 0;
+    unknown_slot_115 = 0;
+    doctor_yellow_heart_event_choice = 0;
+    doctor_nickname_event_state = 0;
+    rick_karen_wedding_attendance_deferred = 0;
+    rick_karen_wedding_missed = 0;
+    popuri_kai_wedding_attendance_deferred = 0;
+    popuri_kai_wedding_missed = 0;
+    ann_cliff_wedding_attendance_deferred = 0;
+    ann_cliff_wedding_missed = 0;
+    mary_gray_wedding_attendance_deferred = 0;
+    mary_gray_wedding_missed = 0;
+    elli_doctor_wedding_attendance_deferred = 0;
+    elli_doctor_wedding_missed = 0;
+    tv_shopping_refrigerator_delivery_state = 0;
+    tv_shopping_shelf_delivery_state = 0;
+    tv_shopping_kitchen_delivery_state = 0;
+    tv_shopping_carpet_delivery_state = 0;
+    tv_shopping_large_bed_delivery_state = 0;
+    tv_shopping_knife_delivery_state = 0;
+    tv_shopping_frying_pan_delivery_state = 0;
+    tv_shopping_pot_delivery_state = 0;
+    tv_shopping_mixer_delivery_state = 0;
+    tv_shopping_whisk_delivery_state = 0;
+    tv_shopping_rolling_pin_delivery_state = 0;
+    tv_shopping_oven_delivery_state = 0;
+    tv_shopping_seasoning_set_delivery_state = 0;
+    tv_shopping_power_berry_delivery_state = 0;
+    tv_shopping_mirror_delivery_state = 0;
+    tv_shopping_clock_delivery_state = 0;
+    kai_anniversary_event_state = 0;
+    kai_anniversary_morning_reminder_state = 0;
+    cliff_anniversary_event_state = 0;
+    cliff_anniversary_morning_reminder_state = 0;
+    doctor_anniversary_event_state = 0;
+    doctor_anniversary_morning_reminder_state = 0;
+    rick_anniversary_event_state = 0;
+    rick_anniversary_morning_reminder_state = 0;
+    gray_anniversary_event_state = 0;
+    gray_anniversary_morning_reminder_state = 0;
+    kai_child_birthday_event_state = 0;
+    cliff_child_birthday_event_state = 0;
+    doctor_child_birthday_event_state = 0;
+    rick_child_birthday_event_state = 0;
+    gray_child_birthday_event_state = 0;
+    kai_family_event_child_stage_1_state = 0;
+    cliff_family_event_child_stage_1_state = 0;
+    doctor_family_event_child_stage_1_state = 0;
+    rick_family_event_child_stage_1_state = 0;
+    gray_family_event_child_stage_1_state = 0;
+    kai_family_event_child_stage_2_state = 0;
+    cliff_family_event_child_stage_2_state = 0;
+    doctor_family_event_child_stage_2_state = 0;
+    rick_family_event_child_stage_2_state = 0;
+    gray_family_event_child_stage_2_state = 0;
+    kai_pregnancy_event_state = 0;
+    cliff_pregnancy_event_state = 0;
+    doctor_pregnancy_event_state = 0;
+    rick_pregnancy_event_state = 0;
+    gray_pregnancy_event_state = 0;
+    kai_childbirth_event_state = 0;
+    cliff_childbirth_event_state = 0;
+    doctor_childbirth_event_state = 0;
+    rick_childbirth_event_state = 0;
+    gray_childbirth_event_state = 0;
+    kai_child_first_steps_event_state = 0;
+    cliff_child_first_steps_event_state = 0;
+    doctor_child_first_steps_event_state = 0;
+    rick_child_first_steps_event_state = 0;
+    gray_child_first_steps_event_state = 0;
+    kai_spouse_collapse_event_state = 0;
+    cliff_spouse_collapse_event_state = 0;
+    doctor_spouse_collapse_event_state = 0;
+    rick_spouse_collapse_event_state = 0;
+    gray_spouse_collapse_event_state = 0;
+    kai_child_injury_event_state = 0;
+    cliff_child_injury_event_state = 0;
+    doctor_child_injury_event_state = 0;
+    rick_child_injury_event_state = 0;
+    gray_child_injury_event_state = 0;
+    barley_foal_offer_event_state = 0;
+    barley_horse_year_evaluation_event_state = 0;
+    festival_horse_race_power_berry_obtained = 0;
+    frisbee_tournament_power_berry_obtained = 0;
+    days_since_failed_horse_year_evaluation = 0;
+    barley_replacement_foal_event_state = 0;
+    unknown_001 = 0;
+    unknown_002 = 0;
+    festival_day_announcement_event_state = 0;
+    player_collapse_recovery_event_state = 0;
+    rick_and_popuri_rush_to_sick_lillia_event_state = 0;
+    rick_and_popuri_sick_lillia_followup_state = 0;
+    lillia_reads_rods_letter_event_state = 0;
+    rick_confronts_kai_about_popuri_event_state = 0;
+    karen_comforts_lonely_rick_event_state = 0;
+    popuri_asks_kai_for_necklace_event_state = 0;
+    popuri_plans_lillia_birthday_gift_event_state = 0;
+    barley_and_doug_discuss_joannas_phone_call_event_state = 0;
+    unknown_003 = 0;
+    unknown_004 = 0;
+    may_phone_call_with_joanna_event_state = 0;
+    saibara_visits_ellen_event_1_state = 0;
+    saibara_visits_ellen_event_2_state = 0;
+    gray_and_kai_friendship_event_state = 0;
+    unknown_005 = 0;
+    duke_grape_harvest_invitation_event_state = 0;
+    told_cliff_about_grape_harvest_job = 0;
+    told_gray_about_grape_harvest_job = 0;
+    told_basil_about_grape_harvest_job = 0;
+    told_jeff_about_grape_harvest_job = 0;
+    cliff_permanent_winery_job_event_state = 0;
+    cliff_winery_employment_status = 0;
+    duke_and_manna_missing_juice_argument_event_state = 0;
+    manna_flatters_jeff_event_state = 0;
+    basil_letter_advice_event_state = 0;
+    basil_letter_advice_choice = 0;
+    basil_publishing_award_event_state = 0;
+    anna_cooking_lessons_invitation_event_state = 0;
+    anna_cooking_lessons_accepted = 0;
+    anna_cooking_lesson_event_state = 0;
+    anna_cooking_lessons_completed_count = 0;
+    mary_and_gray_book_and_health_event_state = 0;
+    mary_married_life_and_writing_event_state = 0;
+    farm_introduction_and_shipping_tutorial_state = 0;
+    thomas_random_item_request_event_state = 0;
+    thomas_random_item_requested_item_index = 0;
+    thomas_random_item_request_choice = 0;
+    thomas_random_item_request_delivery_state = 0;
+    harris_aja_letter_advice_event_state = 0;
+    harris_aja_letter_advice_choice = 0;
+    days_since_harris_aja_letter_advice = 0;
+    harris_aja_letter_rejection_followup_state = 0;
+    ellen_white_flower_legend_event_state = 0;
+    ellen_white_flower_discovery_event_state = 0;
+    ellen_grandfathers_hidden_letter_event_state = 0;
+    ellen_knits_stocking_event_state = 0;
+    ellen_stocking_yarn_special_response_blocked = 0;
+    unknown_006 = 0;
+    elli_and_stu_play_together_event_state = 0;
+    won_offers_to_buy_jeffs_painting_event_state = 0;
+    jeff_and_sasha_store_credit_lesson_event_state = 0;
+    manna_ajas_departure_advice_from_friends_event_state = 0;
+    lillia_and_sasha_reminisce_about_jeffs_marriage_event_state = 0;
+    karen_and_duke_drinking_contest_event_state = 0;
+    won_and_karen_first_meeting_at_zacks_house_event_state = 0;
+    doctor_reflects_on_parents_and_medical_calling_event_state = 0;
+    jeff_blood_type_correction_event_state = 0;
+    elli_studies_medicine_for_ellens_legs_event_state = 0;
+    elli_treats_stus_cold_event_state = 0;
+    carter_confessional_dream_predicts_good_fortune_event_state = 0;
+    carter_church_back_door_mushroom_secret_event_state = 0;
+    player_sneaks_past_sleeping_carter_event_state = 0;
+    cliff_collapses_in_snow_event_state = 0;
+    cliff_collapse_followup_event_state = 0;
+    cliff_collapse_followup_delay_day_counter = 0;
+    cliff_leaves_mineral_town_event_state = 0;
+    ann_mothers_death_anniversary_event_state = 0;
+    doug_and_duke_argument_event_state = 0;
+    doug_and_duke_argument_choice = 0;
+    ann_gives_doug_birthday_present_event_state = 0;
+    ann_and_cliff_sibling_comparison_argument_event_state = 0;
+    popuri_brings_customers_to_kais_beach_cafe_event_state = 0;
+    kai_returns_for_summer_event_state = 0;
+    kai_return_greeting_event_state = 0;
+    kai_leaves_after_summer_event_state = 0;
+    gotz_loses_motivation_event_state = 0;
+    gotz_work_suspended = 0;
+    gotz_regains_motivation_event_state = 0;
+    gotz_and_harris_patrol_discussion_event_state = 0;
+    zack_visits_sick_lillia_event_state = 0;
+    zack_gives_fishing_rod_event_state = 0;
+    zack_congratulates_catching_every_fish_event_state = 0;
+    won_introduction_event_state = 0;
+    won_apple_challenge_event_state = 0;
+    won_vase_purchase_event_state = 0;
+    unknown_007 = 0;
+    van_introduction_event_state = 0;
+    unknown_008 = 0;
+    unknown_009 = 0;
+    lou_or_ruby_introduction_event_state = 0;
+    unknown_010 = 0;
+    unknown_011 = 0;
+    harvest_sprite_tea_party_event_state = 0;
+    harvest_goddess_first_offering_event_state = 0;
+    harvest_goddess_ten_offerings_matchmaking_event_state = 0;
+    harvest_goddess_chosen_as_favorite_value = 0;
+    harvest_goddess_ten_offerings_power_berry_state = 0;
+    harvest_goddess_jewel_exchange_state = 0;
+    unknown_012 = 0;
+    kappa_first_cucumber_offering_state = 0;
+    collect_power_berry_event_state = 0;
+    kappa_mystic_berry_reward_state = 0;
+    kappa_daily_appearance_event_state = 0;
+    unk_40_0 = 0;
+    kappa_jewel_exchange_state = 0;
+    unknown_013 = 0;
+    village_girls_cooking_request_event_state = 0;
+    unknown_014 = 0;
+    unknown_015 = 0;
+    golden_lumber_anger_dialogue_variant_state = 0;
+    golden_lumber_anger_event_today_state = 0;
+    jewels_of_truth_exchange_retry_state = 0;
+    jewels_of_truth_found_count = 0;
+    jewels_of_truth_reward_state = 0;
+    shooting_star_wish_event_state = 0;
+    unknown_016 = 0;
+    unknown_017 = 0;
+    achievement_walked_10000_steps_state = 0;
+    achievement_walked_100000_steps_state = 0;
+    achievement_walked_1000000_steps_state = 0;
+    achievement_walked_10000000_steps_state = 0;
+    achievement_walked_100000000_steps_state = 0;
+    achievement_walked_1000000000_steps_state = 0;
+    achievement_shipped_10000_items_state = 0;
+    achievement_shipped_100000_items_state = 0;
+    achievement_shipped_1000000_items_state = 0;
+    achievement_shipped_10000000_items_state = 0;
+    achievement_shipped_100000000_items_state = 0;
+    achievement_shipped_1000000000_items_state = 0;
+    achievement_shipped_every_item_kind_state = 0;
+    achievement_caught_10000_fish_state = 0;
+    achievement_caught_100000_fish_state = 0;
+    achievement_caught_1000000_fish_state = 0;
+    achievement_caught_10000000_fish_state = 0;
+    achievement_caught_100000000_fish_state = 0;
+    achievement_caught_1000000000_fish_state = 0;
+    achievement_caught_every_fish_species_state = 0;
+    achievement_reached_spring_mine_b100_state = 0;
+    achievement_reached_spring_mine_b200_state = 0;
+    achievement_reached_spring_mine_bottom_state = 0;
+    achievement_collected_every_spring_mine_item_state = 0;
+    achievement_collected_every_lake_mine_item_state = 0;
+    unk_4A_0 = 0;
+    unk_4A_2 = 0;
+    kappa_anniversary_and_birthday_event_state = 0;
+    kappa_fiftieth_anniversary_gift_event_state = 0;
+    kappa_family_event_child_stage_1_state = 0;
+    kappa_family_event_child_stage_2_state = 0;
+    kappa_family_event_child_stage_3_state = 0;
+    kappa_pregnancy_event_state = 0;
+    kappa_childbirth_event_state = 0;
+    kappa_child_first_steps_event_state = 0;
+    kappa_child_injury_event_state = 0;
+    unk_4C_6 = 0;
+    unk_4D_0 = 0;
+    won_anniversary_and_birthday_event_state = 0;
+    won_fiftieth_anniversary_gift_event_state = 0;
+    won_family_event_child_stage_1_state = 0;
+    won_family_event_child_stage_2_state = 0;
+    won_family_event_child_stage_3_state = 0;
+    won_pregnancy_event_state = 0;
+    won_childbirth_event_state = 0;
+    won_child_first_steps_event_state = 0;
+    won_child_injury_event_state = 0;
+    unk_4F_4 = 0;
+    unk_4F_6 = 0;
+    gourmet_anniversary_and_birthday_event_state = 0;
+    gourmet_fiftieth_anniversary_gift_event_state = 0;
+    gourmet_family_event_child_stage_1_state = 0;
+    gourmet_family_event_child_stage_2_state = 0;
+    gourmet_family_event_child_stage_3_state = 0;
+    gourmet_pregnancy_event_state = 0;
+    gourmet_childbirth_event_state = 0;
+    gourmet_child_first_steps_event_state = 0;
+    gourmet_child_injury_event_state = 0;
+    unknown_018 = 0;
+    unknown_019 = 0;
+    unknown_020 = 0;
+    new_year_rice_cake_festival_event_state = 0;
+    unknown_021 = 0;
+    spring_thanksgiving_gift_exchanged_with_karen = 0;
+    spring_thanksgiving_gift_exchanged_with_popuri = 0;
+    spring_thanksgiving_gift_exchanged_with_mary = 0;
+    spring_thanksgiving_gift_exchanged_with_elli = 0;
+    spring_thanksgiving_gift_exchanged_with_ann = 0;
+    thanksgiving_gift_exchanged_with_rick = 0;
+    thanksgiving_gift_exchanged_with_kai = 0;
+    thanksgiving_gift_exchanged_with_gray = 0;
+    thanksgiving_gift_exchanged_with_doctor = 0;
+    thanksgiving_gift_exchanged_with_cliff = 0;
+    thanksgiving_gift_exchanged_with_won = 0;
+    thanksgiving_gift_exchanged_with_gourmet = 0;
+    thanksgiving_gift_interaction_state_with_rick = 0;
+    thanksgiving_gift_interaction_state_with_kai = 0;
+    thanksgiving_gift_interaction_state_with_gray = 0;
+    thanksgiving_gift_interaction_state_with_doctor = 0;
+    thanksgiving_gift_interaction_state_with_cliff = 0;
+    thanksgiving_gift_interaction_state_with_won = 0;
+    thanksgiving_gift_interaction_state_with_gourmet = 0;
+    festival_horse_race_invitation_event_state = 0;
+    festival_horse_race_player_entry_selected = 0;
+    spring_festival_horse_race_festival_active = 0;
+    spring_festival_horse_race_result = 0;
+    cooking_festival_invitation_event_state = 0;
+    cooking_festival_active = 0;
+    cooking_festival_dish_category = 0;
+    cooking_festival_completed = 0;
+    cooking_festival_player_entered = 0;
+    cooking_festival_player_dish_rating = 0;
+    frisbee_tournament_invitation_event_state = 0;
+    frisbee_tournament_player_dog_entry_selected = 0;
+    beach_day_festival_active = 0;
+    frisbee_tournament_result = 0;
+    chicken_festival_invitation_event_state = 0;
+    chicken_festival_player_entry_selected = 0;
+    chicken_festival_active = 0;
+    chicken_festival_result = 0;
+    cow_festival_invitation_event_state = 0;
+    cow_festival_player_entry_selected = 0;
+    cow_festival_session_state = 0;
+    cow_festival_player_result = 0;
+    fireworks_festival_active = 0;
+    fireworks_festival_partner = 0;
+    music_festival_invitation_event_state = 0;
+    music_festival_player_performance_accepted = 0;
+    music_festival_active = 0;
+    harvest_festival_invitation_event_state = 0;
+    harvest_festival_active = FESTIVAL_PHASE_INACTIVE;
+    harvest_festival_contributed_ingredient_accepted = 0;
+    harvest_festival_session_phase = 0;
+    unknown_022 = 0;
+    moon_viewing_festival_event_state = 0;
+    unk_5D_7 = 0;
+    festival_moon_viewing_partner_index = 0;
+    fall_festival_horse_race_invitation_event_state = 0;
+    fall_festival_horse_race_player_entry_selected = 0;
+    fall_festival_horse_race_festival_active = 0;
+    fall_festival_horse_race_result = 0;
+    sheep_festival_invitation_event_state = 0;
+    sheep_festival_player_entry_selected = 0;
+    sheep_festival_active = 0;
+    sheep_festival_result = 0;
+    pumpkin_festival_may_treat_visit_state = 0;
+    pumpkin_festival_stu_treat_visit_state = 0;
+    pumpkin_festival_popuri_treat_visit_state = 0;
+    pumpkin_festival_farmhouse_spouse_event_state = 0;
+    unknown_slot_482 = 0;
+    winter_thanksgiving_gift_given_to_popuri = 0;
+    unknown_slot_484 = 0;
+    winter_thanksgiving_gift_given_to_ann = 0;
+    unknown_slot_486 = 0;
+    winter_thanksgiving_gift_given_to_elli = 0;
+    unknown_slot_488 = 0;
+    winter_thanksgiving_gift_given_to_karen = 0;
+    unknown_slot_490 = 0;
+    winter_thanksgiving_gift_given_to_mary = 0;
+    winter_thanksgiving_farmhouse_spouse_gift_event_state = 0;
+    winter_thanksgiving_gift_given_to_kai = 0;
+    winter_thanksgiving_gift_given_to_cliff = 0;
+    winter_thanksgiving_gift_given_to_doctor = 0;
+    winter_thanksgiving_gift_given_to_rick = 0;
+    winter_thanksgiving_gift_given_to_gray = 0;
+    winter_thanksgiving_gift_given_to_won = 0;
+    winter_thanksgiving_gift_given_to_gourmet = 0;
+    starry_night_invitation_mail_delivery_event_state = 0;
+    festival_starry_night_host_index = 0;
+    starry_night_popuri_household_event_state = 0;
+    starry_night_ann_household_event_state = 0;
+    starry_night_elli_household_event_state = 0;
+    starry_night_karen_household_event_state = 0;
+    starry_night_mary_household_event_state = 0;
+    starry_night_farmhouse_spouse_event_state = 0;
+    starry_night_kai_event_state = 0;
+    starry_night_cliff_event_state = 0;
+    starry_night_doctor_event_state = 0;
+    starry_night_rick_event_state = 0;
+    starry_night_gray_event_state = 0;
+    thomas_stocking_delivery_event_state = 0;
+    thomas_stocking_gift_selection = 0;
+    new_years_eve_noodle_festival_event_state = 0;
+    new_year_sunrise_event_state = 0;
+    new_year_sunrise_scene_write_marker = 0;
+    karen_introduction_event_state = 0;
+    popuri_introduction_event_state = 0;
+    ann_introduction_event_state = 0;
+    mary_introduction_event_state = 0;
+    elli_introduction_event_state = 0;
+    recipe_learned_from_lillia = 0;
+    recipe_learned_from_barley = 0;
+    recipe_learned_from_saibara = 0;
+    recipe_learned_from_manna = 0;
+    recipe_learned_from_basil = 0;
+    recipe_learned_from_harris = 0;
+    recipe_learned_from_ellen = 0;
+    recipe_learned_from_sasha = 0;
+    recipe_learned_from_doctor = 0;
+    recipe_learned_from_carter = 0;
+    recipe_learned_from_doug = 0;
+    recipe_learned_from_kai = 0;
+    recipe_learned_from_gotz = 0;
+    recipe_learned_from_zack = 0;
+    recipe_learned_from_chef = 0;
+    gamecube_link_awl_player_profile_level = 0;
+    gamecube_link_awl_child_profile_level = 0;
+    gamecube_link_awl_takakura_profile_level = 0;
+    gamecube_link_awl_romana_profile_level = 0;
+    gamecube_link_awl_lumina_profile_level = 0;
+    gamecube_link_awl_sebastian_profile_level = 0;
+    gamecube_link_awl_wally_profile_level = 0;
+    gamecube_link_awl_chris_profile_level = 0;
+    gamecube_link_awl_hugh_profile_level = 0;
+    gamecube_link_awl_grant_profile_level = 0;
+    gamecube_link_awl_samantha_profile_level = 0;
+    gamecube_link_awl_kate_profile_level = 0;
+    gamecube_link_awl_galen_profile_level = 0;
+    gamecube_link_awl_nina_profile_level = 0;
+    gamecube_link_awl_daryl_profile_level = 0;
+    gamecube_link_awl_gustafa_profile_level = 0;
+    gamecube_link_awl_cody_profile_level = 0;
+    gamecube_link_awl_kassey_profile_level = 0;
+    gamecube_link_awl_patrick_profile_level = 0;
+    gamecube_link_awl_murrey_profile_level = 0;
+    gamecube_link_awl_tim_profile_level = 0;
+    gamecube_link_awl_lou_or_ruby_profile_level = 0;
+    gamecube_link_awl_nami_profile_level = 0;
+    gamecube_link_awl_rock_profile_level = 0;
+    gamecube_link_awl_griffin_profile_level = 0;
+    gamecube_link_awl_muffy_profile_level = 0;
+    gamecube_link_awl_carter_profile_level = 0;
+    gamecube_link_awl_flora_profile_level = 0;
+    gamecube_link_awl_vesta_profile_level = 0;
+    gamecube_link_awl_marlin_profile_level = 0;
+    gamecube_link_awl_celia_profile_level = 0;
+    gamecube_link_awl_hardy_profile_level = 0;
+    gamecube_link_awl_van_profile_level = 0;
+    gamecube_link_awl_mooky_profile_level = 0;
+    gamecube_link_awl_nak_profile_level = 0;
+    gamecube_link_awl_nic_profile_level = 0;
+    gamecube_link_awl_flak_profile_level = 0;
+    tv_card_collector_chisato_episode_index = 0;
+    tv_my_dear_princess_episode_index = 0;
+    tv_dueling_chefs_episode_index = 0;
+    tv_fairy_and_me_his_story_episode_index = 0;
+    tv_fairy_and_me_her_story_episode_index = 0;
+    tv_aaron_changes_episode_index = 0;
+    tv_mechabot_ultror_episode_index = 0;
+    tv_mechabot_genesis_reminder_index = 0;
+    tv_star_lily_bandit_girl_episode_index = 0;
+    tv_st_emerald_academy_episode_index = 0;
+    tv_mine_research_group_episode_index = 0;
+    tv_mineral_town_friends_profile_index = 0;
+    tv_harvest_goddess_number_game_progress = 0;
+    tv_fishing_hour_segment_index = 0;
+    gamecube_link_van_dialogue_pending = 0;
+    gamecube_link_lou_or_ruby_dialogue_pending = 0;
+    gamecube_link_ellen_dialogue_pending = 0;
+    gamecube_link_barley_dialogue_pending = 0;
+    gamecube_link_rick_dialogue_pending = 0;
+    gamecube_link_thomas_dialogue_pending = 0;
+    gamecube_link_jeff_dialogue_pending = 0;
+    gamecube_link_carter_dialogue_pending = 0;
+    gamecube_link_gotz_dialogue_pending = 0;
+    gamecube_link_harvest_sprites_dialogue_pending = 0;
+    gamecube_link_thomas_cooking_record_dialogue_pending = 0;
+    gamecube_link_harris_murrey_dialogue_pending = 0;
+    gamecube_link_carter_strange_forest_creature_dialogue_pending = 0;
+    gamecube_link_stu_valley_lizard_dialogue_pending = 0;
+    gamecube_link_basil_tartan_dialogue_pending = 0;
+    gamecube_link_sasha_hugh_track_record_dialogue_pending = 0;
+    gamecube_link_zack_takakura_dialogue_pending = 0;
+    gamecube_link_jeff_cody_dialogue_pending = 0;
+    gamecube_link_barley_land_turtle_dialogue_pending = 0;
+    gamecube_link_lillia_chihuahua_dialogue_pending = 0;
+    gamecube_link_doug_griffin_dialogue_pending = 0;
+    gamecube_link_may_moving_teddy_bear_dialogue_pending = 0;
+    gamecube_link_reserved_dialogue_pending_61 = 0;
+    gamecube_link_reserved_dialogue_pending_62 = 0;
+    gamecube_link_reserved_dialogue_pending_63 = 0;
+    gamecube_link_reserved_dialogue_pending_64 = 0;
+    gamecube_link_reserved_dialogue_pending_65 = 0;
+    gamecube_link_reserved_dialogue_pending_66 = 0;
+    gamecube_link_reserved_dialogue_pending_67 = 0;
+    gamecube_link_reserved_dialogue_pending_68 = 0;
+    gamecube_link_van_album_unlock_dialogue_pending = 0;
+    gamecube_link_update_in_progress = 0;
+    gamecube_link_lou_or_ruby_recipes_learned = 0;
+    gamecube_link_lou_or_ruby_reward_dialogues_pending = 0;
+    gamecube_link_lou_or_ruby_recipe_unlocks_pending = 0;
+    gamecube_link_van_introduction_available = 0;
+    gamecube_link_lou_or_ruby_introduction_available = 0;
+    gamecube_link_vacation_villa_milestone_recorded = 0;
+    gamecube_link_all_villagers_max_friendship_milestone_recorded = 0;
+    gamecube_link_all_crops_shipped_milestone_recorded = 0;
+    gamecube_link_all_farm_animals_max_affection_milestone_recorded = 0;
+    gamecube_link_all_minerals_shipped_milestone_recorded = 0;
+    gamecube_link_all_fish_species_caught_milestone_recorded = 0;
+    gamecube_link_one_million_steps_milestone_recorded = 0;
+    gamecube_link_fifty_years_milestone_recorded = 0;
+    gamecube_link_ten_thousand_fish_caught_milestone_recorded = 0;
+    gamecube_link_golden_lumber_on_farm_milestone_recorded = 0;
+    gamecube_link_mountain_and_seaside_cottages_milestone_recorded = 0;
+    gamecube_link_mythic_tool_milestone_recorded = 0;
+    gamecube_link_ten_frisbee_wins_milestone_recorded = 0;
+    gamecube_link_ten_festival_horse_race_wins_milestone_recorded = 0;
+    gamecube_link_ten_chicken_festival_wins_milestone_recorded = 0;
+    gamecube_link_ten_cow_festival_wins_milestone_recorded = 0;
+    gamecube_link_ten_sheep_festival_wins_milestone_recorded = 0;
+    gamecube_link_thomas_cooking_record_dialogue_stage = 0;
+    gamecube_link_level = 0;
+    jewel_of_truth_from_refrigerator_collected = 0;
+    jewel_of_truth_from_festival_horse_race_prize_exchange_collected = 0;
+    jewel_of_truth_purchased_from_won = 0;
+    jewel_of_truth_from_calendar_collected = 0;
+    jewel_of_truth_from_bookshelf_collected = 0;
+    jewel_of_truth_from_harvest_goddess_math_quiz_collected = 0;
+    jewel_of_truth_from_dog_house_collected = 0;
+    jewel_of_truth_from_street_lamp_collected = 0;
+    jewel_of_truth_from_water_tank_collected = 0;
+    golden_lumber_was_on_farm_at_day_start = 0;
+    harvest_goddess_offering_made_today = 0;
+    harvest_goddess_offering_reward_cycle = 0;
+    kappa_cucumber_offering_made_today = 0;
+    kappa_cucumber_offering_reward_cycle = 0;
+    church_confession_used_today = 0;
+    entered_farmhouse_today = 0;
+    kappa_marriage_blessing_received = 0;
+    shared_called_script_argument = 0;
+    rick_and_karen_rival_wedding_routing_state = 0;
+    popuri_and_kai_rival_wedding_routing_state = 0;
+    mary_and_gray_rival_wedding_routing_state = 0;
+    elli_and_doctor_rival_wedding_routing_state = 0;
+    ann_and_cliff_rival_wedding_routing_state = 0;
+    wedding_anniversaries_elapsed = 0;
+    frisbee_tournament_wins = 0;
+    festival_horse_race_wins = 0;
+    chicken_festival_wins = 0;
+    cow_festival_wins = 0;
+    sheep_festival_wins = 0;
+    cooking_festival_wins = 0;
+    shop_purchase_count_cyclic = 0;
+    queen_of_the_night_offerings_toward_pressed_flower = 0;
+    unk_94_7 = 0;
+    unk_95_0 = 0;
+    harvest_goddess_rock_paper_scissors_100_win_achievement_recorded = 0;
+    harvest_goddess_number_guessing_100_win_achievement_recorded = 0;
+    gourmet_lunch_visit_occurred_this_month = 0;
+    gourmet_dinner_visit_occurred_this_month = 0;
+    girls_sleep_over_event_completed = 0;
+    unknown_slot_697 = 0;
+    popuri_cooking_request_state = 0;
+    ann_cooking_request_state = 0;
+    elli_cooking_request_state = 0;
+    karen_cooking_request_state = 0;
+    mary_cooking_request_state = 0;
+    won_purple_heart_apple_mixup_event_completed = 0;
+    won_apple_shuffle_game_introduced = 0;
+    unknown_slot_705 = 0;
+    won_item_selling_service_unlocked = 0;
+    hundred_question_quiz_score_reward_received = 0;
+    all_seven_rings_completion_state = 0;
+    tv_fairy_and_me_his_story_completed = 0;
+    tv_card_collector_chisato_completed = 0;
+    tv_my_dear_princess_completed = 0;
+    tv_aaron_changes_completed = 0;
+    tv_mechabot_ultror_completed = 0;
+    tv_mechabot_genesis_completed = 0;
+    tv_st_emerald_academy_completed = 0;
+    tv_star_lily_bandit_girl_completed = 0;
+    tv_fairy_and_me_her_story_completed = 0;
+    fish_pond_large_fish_count = 0;
+    fish_pond_medium_fish_count = 0;
+    fish_pond_small_fish_count = 0;
+    anniversary_ring_obtained = 0;
+    ten_million_steps_ring_obtained = 0;
+    birthday_ring_obtained = 0;
+    wedding_ring_obtained = 0;
+    mailbox_ring_obtained = 0;
+    starry_night_ring_obtained = 0;
+    winter_thanksgiving_ring_obtained = 0;
+}
