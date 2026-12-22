@@ -1,51 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __10ScrollMenuUc
-    .thumb_func
-__10ScrollMenuUc:
-    .incbin "baserom_jp.gba", 0x7A8C4, 0x7ABAC - 0x7A8C4
-    .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0x7ABB0, 0x7ABC4 - 0x7ABB0
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x7ABCC, 0x7ABE4 - 0x7ABCC
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x7ABE8, 0x7ABF0 - 0x7ABE8
-    .word gScrollMenuDigitGlyphs
-    .incbin "baserom_jp.gba", 0x7ABF4, 0x7B3EC - 0x7ABF4
-    .global RunScrollMenu
-    .thumb_func
-RunScrollMenu:
-    .incbin "baserom_jp.gba", 0x7B3EC, 0x7B5B0 - 0x7B3EC
-    .global ClearScrollMenuPage
-    .thumb_func
-ClearScrollMenuPage:
-    .incbin "baserom_jp.gba", 0x7B5B0, 0x7B5E0 - 0x7B5B0
-    .global SetScrollMenuPage
-    .thumb_func
-SetScrollMenuPage:
-    .incbin "baserom_jp.gba", 0x7B5E0, 0x7B62C - 0x7B5E0
-    .global SetScrollMenuPosition
-    .thumb_func
-SetScrollMenuPosition:
-    .incbin "baserom_jp.gba", 0x7B62C, 0x7B638 - 0x7B62C
-    .global GetScrollMenuPosition
-    .thumb_func
-GetScrollMenuPosition:
-    .incbin "baserom_jp.gba", 0x7B638, 0x7B648 - 0x7B638
-    .global __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc
-    .thumb_func
-__14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc:
-    .incbin "baserom_jp.gba", 0x7B648, 0x7B830 - 0x7B648
-    .global _._14ScrollMenuPage
-    .thumb_func
-_._14ScrollMenuPage:
-    .incbin "baserom_jp.gba", 0x7B830, 0x7B8CC - 0x7B830
-    .global Draw__14ScrollMenuPage
-    .thumb_func
-Draw__14ScrollMenuPage:
-    .incbin "baserom_jp.gba", 0x7B8CC, 0x7BEB0 - 0x7B8CC
+    .incbin "baserom_jp.gba", 0x7BE0C, 0x7BEB0 - 0x7BE0C
     .word gStaffCreditsLines
     .incbin "baserom_jp.gba", 0x7BEB4, 0x7C310 - 0x7BEB4
     .word gSharedSceneBackgroundTiles
@@ -4119,51 +4075,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __10ScrollMenuUc
-    .thumb_func
-__10ScrollMenuUc:
-    .incbin "baserom_us.gba", 0x7ACDC, 0x7AFC0 - 0x7ACDC
-    .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0x7AFC4, 0x7AFD8 - 0x7AFC4
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x7AFE0, 0x7AFF8 - 0x7AFE0
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x7AFFC, 0x7B004 - 0x7AFFC
-    .word gScrollMenuDigitGlyphs
-    .incbin "baserom_us.gba", 0x7B008, 0x7B800 - 0x7B008
-    .global RunScrollMenu
-    .thumb_func
-RunScrollMenu:
-    .incbin "baserom_us.gba", 0x7B800, 0x7B9C4 - 0x7B800
-    .global ClearScrollMenuPage
-    .thumb_func
-ClearScrollMenuPage:
-    .incbin "baserom_us.gba", 0x7B9C4, 0x7B9F4 - 0x7B9C4
-    .global SetScrollMenuPage
-    .thumb_func
-SetScrollMenuPage:
-    .incbin "baserom_us.gba", 0x7B9F4, 0x7BA40 - 0x7B9F4
-    .global SetScrollMenuPosition
-    .thumb_func
-SetScrollMenuPosition:
-    .incbin "baserom_us.gba", 0x7BA40, 0x7BA4C - 0x7BA40
-    .global GetScrollMenuPosition
-    .thumb_func
-GetScrollMenuPosition:
-    .incbin "baserom_us.gba", 0x7BA4C, 0x7BA5C - 0x7BA4C
-    .global __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc
-    .thumb_func
-__14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc:
-    .incbin "baserom_us.gba", 0x7BA5C, 0x7BC6C - 0x7BA5C
-    .global _._14ScrollMenuPage
-    .thumb_func
-_._14ScrollMenuPage:
-    .incbin "baserom_us.gba", 0x7BC6C, 0x7BD08 - 0x7BC6C
-    .global Draw__14ScrollMenuPage
-    .thumb_func
-Draw__14ScrollMenuPage:
-    .incbin "baserom_us.gba", 0x7BD08, 0x7C2EC - 0x7BD08
+    .incbin "baserom_us.gba", 0x7C248, 0x7C2EC - 0x7C248
     .word gStaffCreditsLines
     .incbin "baserom_us.gba", 0x7C2F0, 0x7C750 - 0x7C2F0
     .word gSharedSceneBackgroundTiles
