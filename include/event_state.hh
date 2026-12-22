@@ -86,14 +86,20 @@ struct GameEventState {
     u32 : 7;
     /* +5E.6 */ u32 fall_festival_horse_race_player_entry_selected : 1;
     u32 : 9;
-    u8 unk_60[0x68 - 0x60];
+    u32 : 4;
+    /* +60.4 */ u32 pumpkin_festival_popuri_treat_visit_state : 2;
+    u32 : 26;
+    u8 unk_64[0x68 - 0x64];
     u32 : 13;
     /* +69.5 */ u32 new_year_sunrise_event_state : 2;
     u32 : 17;
     u8 unk_6C[0x88 - 0x6C];
     u32 : 12;
     /* +89.4 */ u32 golden_lumber_was_on_farm_at_day_start : 1;
-    u32 : 19;
+    u32 : 15;
+    /* +8B.4 */ u32 rick_and_karen_rival_wedding_routing_state : 1;
+    /* +8B.5 */ u32 popuri_and_kai_rival_wedding_routing_state : 1;
+    u32 : 2;
     u8 unk_8C[0xA0 - 0x8C];
 };
 

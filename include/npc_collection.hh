@@ -90,6 +90,7 @@ struct NpcCollection
 
     char const * GetCharacterName(u32 character_id) const;
     ActorLocation GetNpcLocation(u32 character_id) const;
+    Bachelor const * GetBachelor(u32 character_id) const;
     Bachelor * GetBachelor(u32 character_id);
     HarvestSprite * GetHarvestSpriteByIndex(u32 index);
 

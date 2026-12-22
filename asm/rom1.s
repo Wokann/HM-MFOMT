@@ -1,18 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectRickSchedule
-    .thumb_func
-SelectRickSchedule:
-    .incbin "baserom_jp.gba", 0x3DA88, 0x3DBEC - 0x3DA88
-    .global SelectPopuriSchedule
-    .thumb_func
-SelectPopuriSchedule:
-    .incbin "baserom_jp.gba", 0x3DBEC, 0x3DCB8 - 0x3DBEC
-    .global SelectLilliaSchedule
-    .thumb_func
-SelectLilliaSchedule:
-    .incbin "baserom_jp.gba", 0x3DCB8, 0x3DD08 - 0x3DCB8
     .global SelectChildSchedule
     .thumb_func
 SelectChildSchedule:
@@ -3320,7 +3308,11 @@ GetCharacterName__C13NpcCollectionUi:
     .word gCharacterNameEntries
     .incbin "baserom_jp.gba", 0xA4B7C, 0xA4BCC - 0xA4B7C
     .word gCharacterNameEntries
-    .incbin "baserom_jp.gba", 0xA4BD0, 0xA4F38 - 0xA4BD0
+    .incbin "baserom_jp.gba", 0xA4BD0, 0xA4D98 - 0xA4BD0
+    .global GetBachelor__C13NpcCollectionUi
+    .thumb_func
+GetBachelor__C13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA4D98, 0xA4F38 - 0xA4D98
     .global GetChild__C13NpcCollection
     .thumb_func
 GetChild__C13NpcCollection:
@@ -5095,18 +5087,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectRickSchedule
-    .thumb_func
-SelectRickSchedule:
-    .incbin "baserom_us.gba", 0x3DD2C, 0x3DE90 - 0x3DD2C
-    .global SelectPopuriSchedule
-    .thumb_func
-SelectPopuriSchedule:
-    .incbin "baserom_us.gba", 0x3DE90, 0x3DF5C - 0x3DE90
-    .global SelectLilliaSchedule
-    .thumb_func
-SelectLilliaSchedule:
-    .incbin "baserom_us.gba", 0x3DF5C, 0x3DFAC - 0x3DF5C
     .global SelectChildSchedule
     .thumb_func
 SelectChildSchedule:
@@ -8417,7 +8397,11 @@ GetCharacterName__C13NpcCollectionUi:
     .word gCharacterNameEntries
     .incbin "baserom_us.gba", 0xA513C, 0xA518C - 0xA513C
     .word gCharacterNameEntries
-    .incbin "baserom_us.gba", 0xA5190, 0xA54F8 - 0xA5190
+    .incbin "baserom_us.gba", 0xA5190, 0xA5358 - 0xA5190
+    .global GetBachelor__C13NpcCollectionUi
+    .thumb_func
+GetBachelor__C13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5358, 0xA54F8 - 0xA5358
     .global GetChild__C13NpcCollection
     .thumb_func
 GetChild__C13NpcCollection:

@@ -105,6 +105,9 @@ SECTIONS
         src/main_menu_widget.o(.text);
         src/map_clock_status.o(.text);
         src/npc_schedule.o(.text);
+        src/npc_schedule_rick.o(.text);
+        src/npc_schedule_popuri.o(.text);
+        src/npc_schedule_lillia.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
