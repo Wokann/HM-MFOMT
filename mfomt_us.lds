@@ -205,6 +205,7 @@ SECTIONS
         src/cursed_tool.o(.text);
         src/map_patch_flags.o(.text);
         src/event_state.o(.text);
+        src/fishing_results_data.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

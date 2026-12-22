@@ -1,35 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __14FishingRecords
-    .thumb_func
-__14FishingRecords:
-    .incbin "baserom_jp.gba", 0xA193C, 0xA1990 - 0xA193C
-    .global HasCaughtEveryFishSpecies__C14FishingRecords
-    .thumb_func
-HasCaughtEveryFishSpecies__C14FishingRecords:
-    .incbin "baserom_jp.gba", 0xA1990, 0xA19B0 - 0xA1990
-    .global GetTotalFishCaught__C14FishingRecords
-    .thumb_func
-GetTotalFishCaught__C14FishingRecords:
-    .incbin "baserom_jp.gba", 0xA19B0, 0xA19E0 - 0xA19B0
-    .global GetCatchCount__C14FishingRecordsUi
-    .thumb_func
-GetCatchCount__C14FishingRecordsUi:
-    .incbin "baserom_jp.gba", 0xA19E0, 0xA19E8 - 0xA19E0
-    .global GetMaximumSize__C14FishingRecordsUi
-    .thumb_func
-GetMaximumSize__C14FishingRecordsUi:
-    .incbin "baserom_jp.gba", 0xA19E8, 0xA19F4 - 0xA19E8
-    .global GetKingFishIconId__C14FishingRecordsUi
-    .thumb_func
-GetKingFishIconId__C14FishingRecordsUi:
-    .incbin "baserom_jp.gba", 0xA19F4, 0xA1A44 - 0xA19F4
-    .global GetName__C14FishingRecordsUi
-    .thumb_func
-GetName__C14FishingRecordsUi:
-    .incbin "baserom_jp.gba", 0xA1A44, 0xA1A50 - 0xA1A44
-    .word gFishingRecordNames
     .global __14MineFloorState
     .thumb_func
 __14MineFloorState:
@@ -2519,35 +2490,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __14FishingRecords
-    .thumb_func
-__14FishingRecords:
-    .incbin "baserom_us.gba", 0xA1EFC, 0xA1F50 - 0xA1EFC
-    .global HasCaughtEveryFishSpecies__C14FishingRecords
-    .thumb_func
-HasCaughtEveryFishSpecies__C14FishingRecords:
-    .incbin "baserom_us.gba", 0xA1F50, 0xA1F70 - 0xA1F50
-    .global GetTotalFishCaught__C14FishingRecords
-    .thumb_func
-GetTotalFishCaught__C14FishingRecords:
-    .incbin "baserom_us.gba", 0xA1F70, 0xA1FA0 - 0xA1F70
-    .global GetCatchCount__C14FishingRecordsUi
-    .thumb_func
-GetCatchCount__C14FishingRecordsUi:
-    .incbin "baserom_us.gba", 0xA1FA0, 0xA1FA8 - 0xA1FA0
-    .global GetMaximumSize__C14FishingRecordsUi
-    .thumb_func
-GetMaximumSize__C14FishingRecordsUi:
-    .incbin "baserom_us.gba", 0xA1FA8, 0xA1FB4 - 0xA1FA8
-    .global GetKingFishIconId__C14FishingRecordsUi
-    .thumb_func
-GetKingFishIconId__C14FishingRecordsUi:
-    .incbin "baserom_us.gba", 0xA1FB4, 0xA2004 - 0xA1FB4
-    .global GetName__C14FishingRecordsUi
-    .thumb_func
-GetName__C14FishingRecordsUi:
-    .incbin "baserom_us.gba", 0xA2004, 0xA2010 - 0xA2004
-    .word gFishingRecordNames
     .global __14MineFloorState
     .thumb_func
 __14MineFloorState:

@@ -1,5 +1,75 @@
+#include <stddef.h>
 #include "constants/fishing.h"
 #include "fishing_results_data.hh"
+
+FishingRecords::FishingRecords() {
+    FishingRecord * record = records;
+    for (i32 remaining = FISHING_RECORD_COUNT - 1; remaining != -1; --remaining) {
+        record->count = 0;
+        record->maximum_size = 0;
+        ++record;
+    }
+}
+
+// A catch always updates its counter, including when it is not a new size
+// record. The return value reports only a change to the maximum size.
+bool FishingRecords::RegisterCatch(u32 index, u32 size) {
+    u32 new_maximum = size;
+    bool changed = false;
+    u32 * count = &records[index].count;
+    if (*count <= 999999999) ++*count;
+    // Index the size column from the full array to keep its address independent of count.
+    u8 * maximum_base = reinterpret_cast<u8 *>(&records) + offsetof(FishingRecord, maximum_size);
+    u32 * maximum = reinterpret_cast<u32 *>(maximum_base + index * sizeof(FishingRecord));
+    if (new_maximum > *maximum) {
+        *maximum = new_maximum;
+        changed = true;
+    }
+    return changed;
+}
+
+bool FishingRecords::HasCaughtEveryFishSpecies() const {
+    bool result = true;
+    for (u32 index = FISHING_RECORD_ROCK_TROUT; index <= FISHING_RECORD_SQUID; ++index)
+        if (records[index].count == 0) result = false;
+    return result;
+}
+
+u32 FishingRecords::GetTotalFishCaught() const {
+    u32 result = 0;
+    for (u32 index = FISHING_RECORD_ROCK_TROUT; index <= FISHING_RECORD_SQUID; ++index) {
+        // Preserve the native word-sized addition before applying its cap.
+        result += records[index].count;
+        if (result > 999999999) result = 1000000000;
+    }
+    return result;
+}
+
+u32 FishingRecords::GetCatchCount(u32 index) const {
+    FishingRecord const * record = records + index;
+    return record->count;
+}
+
+u32 FishingRecords::GetMaximumSize(u32 index) const {
+    return records[index].maximum_size;
+}
+
+// The fishing records page resolves these icons through the common object archive.
+u32 FishingRecords::GetKingFishIconId(u32 index) const {
+    switch (index) {
+    default: return 0xFF;
+    case FISHING_RECORD_JAPANESE_HUCHEN: return 0xFF;
+    case FISHING_RECORD_MONKFISH: return 0xFC;
+    case FISHING_RECORD_CATFISH: return 0x101;
+    case FISHING_RECORD_CARP: return 0x100;
+    case FISHING_RECORD_COELACANTH: return 0xFD;
+    case FISHING_RECORD_SQUID: return 0xFE;
+    }
+}
+
+char const * FishingRecords::GetName(u32 index) const {
+    return gFishingRecordNames[index];
+}
 
 #include FOMT_TEXT_INCLUDE(fishing_results_data.cc)
 
