@@ -360,6 +360,4 @@ ScrollMenu * ScrollMenuPage::GetMenu() const
 
 // Native digit glyphs follow the actual queue API standard-library dependency.
 
-extern char const gResourceSpriteCacheBadAlloc[] = "bad_alloc";
-
 #include FOMT_TEXT_INCLUDE(scroll_menu.cc)
