@@ -1,34 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global CanStoreScriptTool
-    .thumb_func
-CanStoreScriptTool:
-    .incbin "baserom_jp.gba", 0x50410, 0x50494 - 0x50410
-    .global CanStoreScriptFood
-    .thumb_func
-CanStoreScriptFood:
-    .incbin "baserom_jp.gba", 0x50494, 0x504EC - 0x50494
-    .global CanStoreScriptArticle
-    .thumb_func
-CanStoreScriptArticle:
-    .incbin "baserom_jp.gba", 0x504EC, 0x50544 - 0x504EC
-    .global HasScriptArticle
-    .thumb_func
-HasScriptArticle:
-    .incbin "baserom_jp.gba", 0x50544, 0x505D8 - 0x50544
-    .global HasScriptFood
-    .thumb_func
-HasScriptFood:
-    .incbin "baserom_jp.gba", 0x505D8, 0x5066C - 0x505D8
-    .global HasScriptTool
-    .thumb_func
-HasScriptTool:
-    .incbin "baserom_jp.gba", 0x5066C, 0x506F0 - 0x5066C
-    .global GetScriptAnimal
-    .thumb_func
-GetScriptAnimal:
-    .incbin "baserom_jp.gba", 0x506F0, 0x50AB4 - 0x506F0
+    .incbin "baserom_jp.gba", 0x507C0, 0x50AB4 - 0x507C0
     .global Clear2DGfxBuffer
     .thumb_func
 Clear2DGfxBuffer:
@@ -5097,34 +5070,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global CanStoreScriptTool
-    .thumb_func
-CanStoreScriptTool:
-    .incbin "baserom_us.gba", 0x506B4, 0x50738 - 0x506B4
-    .global CanStoreScriptFood
-    .thumb_func
-CanStoreScriptFood:
-    .incbin "baserom_us.gba", 0x50738, 0x50790 - 0x50738
-    .global CanStoreScriptArticle
-    .thumb_func
-CanStoreScriptArticle:
-    .incbin "baserom_us.gba", 0x50790, 0x507E8 - 0x50790
-    .global HasScriptArticle
-    .thumb_func
-HasScriptArticle:
-    .incbin "baserom_us.gba", 0x507E8, 0x5087C - 0x507E8
-    .global HasScriptFood
-    .thumb_func
-HasScriptFood:
-    .incbin "baserom_us.gba", 0x5087C, 0x50910 - 0x5087C
-    .global HasScriptTool
-    .thumb_func
-HasScriptTool:
-    .incbin "baserom_us.gba", 0x50910, 0x50994 - 0x50910
-    .global GetScriptAnimal
-    .thumb_func
-GetScriptAnimal:
-    .incbin "baserom_us.gba", 0x50994, 0x50D58 - 0x50994
+    .incbin "baserom_us.gba", 0x50A64, 0x50D58 - 0x50A64
     .global Clear2DGfxBuffer
     .thumb_func
 Clear2DGfxBuffer:

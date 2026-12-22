@@ -1,6 +1,15 @@
 #include "script_engine.hh"
 #include "game_state_types.hh"
 #include "wedding_date.hh"
+#include "constants/animals.h"
+
+extern "C" bool HasScriptTool(ScriptEngine * engine, u32 item_id);
+extern "C" bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id);
+extern "C" bool HasScriptFood(ScriptEngine * engine, u32 item_id);
+extern "C" bool CanStoreScriptFood(ScriptEngine * engine, u32 item_id);
+extern "C" bool HasScriptArticle(ScriptEngine * engine, u32 item_id);
+extern "C" bool CanStoreScriptArticle(ScriptEngine * engine, u32 item_id);
+extern "C" Animal * GetScriptAnimal(ScriptEngine * engine, i32 kind, i32 index);
 
 ScriptEngine::ScriptEngine(GameStateSaveImage * image)
 {
@@ -32335,5 +32344,131 @@ asm_unified(
     "    .word 0x2164\n"
     "    .size VarSet__12ScriptEngineUii, . - VarSet__12ScriptEngineUii\n"
 );
+
+bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id)
+{
+    ToolStack & stack =
+        engine->save->farmer.held_tool;
+
+    if (stack.IsEmpty())
+        return true;
+
+    if (stack.GetTool().GetId() == tool_id && stack.GetAmount() != 0x63)
+        return true;
+
+    if (engine->save->farmer.rucksack
+            .GetAvailableSpaceForTool(tool_id) != 0)
+        return true;
+
+    if (engine->save->farm.farm_house
+            .tool_chest.GetAvailableSpaceFor(tool_id) != 0)
+        return true;
+
+    return false;
+}
+
+EC bool CanStoreScriptFood(ScriptEngine * engine, u32 food_id)
+{
+    if (IsHeldItemEmpty(&engine->save->farmer.held_item))
+        return true;
+    if (engine->save->farmer.rucksack.GetEmptyItemSlotCount() != 0)
+        return true;
+    Fridge * fridge = engine->save->farm.farm_house.GetFridge();
+    if (fridge != nullptr && fridge->GetAvailableSpaceFor(food_id) != 0)
+        return true;
+    return false;
+}
+
+EC bool CanStoreScriptArticle(ScriptEngine * engine, u32 article_id)
+{
+    if (IsHeldItemEmpty(&engine->save->farmer.held_item))
+        return true;
+    if (engine->save->farmer.rucksack.GetEmptyItemSlotCount() != 0)
+        return true;
+    Shelf * shelf = engine->save->farm.farm_house.GetShelf();
+    if (shelf != nullptr && shelf->GetAvailableSpaceFor(article_id) != 0)
+        return true;
+    return false;
+}
+
+EC bool HasScriptArticle(ScriptEngine * engine, u32 article_id)
+{
+    HeldItem const & held = engine->save->farmer.held_item;
+    if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_ARTICLE) {
+        Article article = held.GetArticle();
+        bool matches = article.GetId() == article_id;
+        if (matches)
+            return true;
+    }
+    u32 slot = engine->save->farmer.rucksack.GetFirstSlotWithArticle(article_id);
+    if (slot != static_cast<u32>(-1))
+        return true;
+    Shelf * shelf = engine->save->farm.farm_house.GetShelf();
+    if (shelf != nullptr && shelf->GetFirstSlotWith(article_id) != slot)
+        return true;
+    return false;
+}
+
+EC bool HasScriptFood(ScriptEngine * engine, u32 food_id)
+{
+    HeldItem const & held = engine->save->farmer.held_item;
+    if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_FOOD) {
+        Food food = GetHeldFood(&held);
+        bool matches = food.GetId() == food_id;
+        if (matches)
+            return true;
+    }
+    u32 slot = engine->save->farmer.rucksack.GetFirstSlotWithFood(food_id);
+    if (slot != static_cast<u32>(-1))
+        return true;
+    Fridge * fridge = engine->save->farm.farm_house.GetFridge();
+    if (fridge != nullptr && fridge->GetFirstSlotWith(food_id) != slot)
+        return true;
+    return false;
+}
+
+EC bool HasScriptTool(ScriptEngine * engine, u32 tool_id)
+{
+    ToolStack const & stack = engine->save->farmer.held_tool;
+    if (!stack.IsEmpty()) {
+        Tool tool = stack.GetTool();
+        bool matches = tool.GetId() == tool_id;
+        if (matches)
+            return true;
+    }
+    GameStateSaveImage * const & saved_state = engine->save;
+    u32 slot = saved_state->farmer.rucksack.GetFirstSlotWithTool(tool_id);
+    if (slot != static_cast<u32>(-1))
+        return true;
+    if (saved_state->farm.farm_house.tool_chest.GetFirstSlotWith(tool_id) != slot)
+        return true;
+    return false;
+}
+
+EC Animal * GetScriptAnimal(ScriptEngine * engine, i32 kind, i32 index)
+{
+    Animal * animal = nullptr;
+    switch (kind) {
+    case ANIMAL_KIND_HORSE:
+        animal = engine->save->farm.GetHorse();
+        break;
+    case ANIMAL_KIND_COW:
+        if (index < static_cast<i32>(engine->save->farm.barn.GetCapacity()))
+            animal = engine->save->farm.barn.GetCow(index);
+        break;
+    case ANIMAL_KIND_SHEEP:
+        if (index < static_cast<i32>(engine->save->farm.barn.GetCapacity()))
+            animal = engine->save->farm.barn.GetSheep(index);
+        break;
+    case ANIMAL_KIND_CHICKEN:
+        if (index < static_cast<i32>(engine->save->farm.coop.GetCapacity()))
+            animal = engine->save->farm.coop.GetChicken(index);
+        break;
+    case ANIMAL_KIND_DOG:
+        animal = &engine->save->dog;
+        break;
+    }
+    return animal;
+}
 
 #include FOMT_TEXT_INCLUDE(script_engine.cc)
