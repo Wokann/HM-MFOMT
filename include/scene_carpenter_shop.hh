@@ -1,9 +1,50 @@
 #ifndef SCENE_CARPENTER_SHOP_HH
 #define SCENE_CARPENTER_SHOP_HH
 
-#include "prelude.h"
-#include "gotz.hh"
+#include "scene.hh"
+#include "smart_ptr.hh"
 
+#include "gotz.hh"
+#include "shop_common.hh"
+#include "ui_text_rows.hh"
+#include "utility/fixed_str.hh"
+
+#pragma interface "scene_carpenter_shop.hh"
+
+struct GameStateSaveImage;
+
+typedef UiTextTileBuffer<18> CarpenterShopLabelTiles;
+
+struct CarpenterShopSceneCore;
+
+struct CarpenterShopScene : AScene {
+    CarpenterShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual ~CarpenterShopScene();
+    virtual SceneTransitionOwner Run();
+
+    SmartPtr<CarpenterShopSceneCore> core;
+    SceneTransitionOwner continuation;
+};
+
+struct CarpenterShopSceneCore : ShopScreenCore {
+    CarpenterShopSceneCore(GameStateSaveImage * image);
+    virtual ~CarpenterShopSceneCore();
+    // The returned tile row becomes the scroll area's bottom limit.
+    i32 DrawCatalog();
+    i32 DrawRemodelChoices(i32 category);
+    void UpdateDescription(u32 selection);
+    void Run();
+
+    FixedStr<99> quantity_description;
+    i32 phase;
+    bool has_purchased;
+    ShopScreenList<u32, 3> remodel_catalog;
+    CarpenterShopLabelTiles label_tiles[20];
+    FixedStr<127> remodel_description;
+    bool lumber_bin_was_full;
+};
+
+// The catalog includes stock, construction jobs and remodel menu entries.
 struct CarpenterCatalogEntry
 {
     char const * menu_text;
@@ -12,8 +53,6 @@ struct CarpenterCatalogEntry
     Gotz::Construction construction;
     char const * detail_text;
 };
-
-extern CarpenterCatalogEntry const gCarpenterCatalog[];
 
 extern char const gText_Carpenter_Lumber[];
 extern char const gText_Carpenter_GoldenLumber[];
@@ -44,6 +83,7 @@ extern char const gText_Carpenter_RedMailbox[];
 extern char const gText_Carpenter_MailboxCost[];
 extern char const gText_Carpenter_BlueMailbox[];
 extern char const gText_Carpenter_StrangeMailbox[];
+
 extern char const gText_Carpenter_RebuildRequirements[];
 extern char const gText_Carpenter_InsufficientGold[];
 extern char const gText_Carpenter_LumberBinFull[];
@@ -65,8 +105,12 @@ extern char const gText_Carpenter_DontBuild[];
 extern char const gText_Carpenter_Upgrade[];
 extern char const gText_Carpenter_DontUpgrade[];
 extern char const gText_Carpenter_StartUpgradeTomorrow[];
+#if defined(REGION_US)
 extern char const gText_Carpenter_AreYouSureNow_2[];
+#endif
 extern char const gText_Carpenter_NeedAnythingMore[];
 extern char const gText_Carpenter_InitialPageBreak[];
+
+extern CarpenterCatalogEntry const gCarpenterCatalog[];
 
 #endif // SCENE_CARPENTER_SHOP_HH

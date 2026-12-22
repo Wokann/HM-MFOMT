@@ -87,7 +87,13 @@ __vt_30BlacksmithShopResultTransition:
     .incbin "baserom_jp.gba", 0xEFD44, 0xEFD54 - 0xEFD44
     .global __vt_19BlacksmithShopScene
 __vt_19BlacksmithShopScene:
-    .incbin "baserom_jp.gba", 0xEFD54, 0xF0660 - 0xEFD54
+    .incbin "baserom_jp.gba", 0xEFD54, 0xEFD64 - 0xEFD54
+    .global __vt_22CarpenterShopSceneCore
+__vt_22CarpenterShopSceneCore:
+    .incbin "baserom_jp.gba", 0xEFD64, 0xEFD70 - 0xEFD64
+    .global __vt_18CarpenterShopScene
+__vt_18CarpenterShopScene:
+    .incbin "baserom_jp.gba", 0xEFD70, 0xF0660 - 0xEFD70
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -175,5 +181,11 @@ __vt_30BlacksmithShopResultTransition:
     .incbin "baserom_us.gba", 0xF0244, 0xF0254 - 0xF0244
     .global __vt_19BlacksmithShopScene
 __vt_19BlacksmithShopScene:
-    .incbin "baserom_us.gba", 0xF0254, 0xF0B60 - 0xF0254
+    .incbin "baserom_us.gba", 0xF0254, 0xF0264 - 0xF0254
+    .global __vt_22CarpenterShopSceneCore
+__vt_22CarpenterShopSceneCore:
+    .incbin "baserom_us.gba", 0xF0264, 0xF0270 - 0xF0264
+    .global __vt_18CarpenterShopScene
+__vt_18CarpenterShopScene:
+    .incbin "baserom_us.gba", 0xF0270, 0xF0B60 - 0xF0270
 .endif

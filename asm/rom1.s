@@ -1,94 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x8867C, 0x886F0 - 0x8867C
-    .word gText_Carpenter_InitialPageBreak
-    .incbin "baserom_jp.gba", 0x886F4, 0x88A14 - 0x886F4
-    .word gCommonIndexedResourceArchive
-    .word gCarpenterCatalog
-    .incbin "baserom_jp.gba", 0x88A1C, 0x88BF8 - 0x88A1C
-    .word gText_Carpenter_RebuildRequirements
-    .word gCarpenterCatalog
-    .incbin "baserom_jp.gba", 0x88C00, 0x88DBC - 0x88C00
-    .word gCarpenterCatalog
-    .incbin "baserom_jp.gba", 0x88DC0, 0x89034 - 0x88DC0
-    .word gCarpenterCatalog
-    .incbin "baserom_jp.gba", 0x89038, 0x890A4 - 0x89038
-    .word gText_Carpenter_InsufficientGold
-    .incbin "baserom_jp.gba", 0x890A8, 0x890C4 - 0x890A8
-    .word gText_Carpenter_LumberBinFull
-    .incbin "baserom_jp.gba", 0x890C8, 0x8914C - 0x890C8
-    .word gText_Carpenter_LumberHeader
-    .incbin "baserom_jp.gba", 0x89150, 0x89170 - 0x89150
-    .word gText_Carpenter_InsufficientGold
-    .incbin "baserom_jp.gba", 0x89174, 0x891EC - 0x89174
-    .word gText_Carpenter_EquipmentFull
-    .incbin "baserom_jp.gba", 0x891F0, 0x89378 - 0x891F0
-    .word gText_Carpenter_GoldenLumberHeader
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x89384, 0x893B4 - 0x89384
-    .word gText_Carpenter_CannotAcceptAnotherJob
-    .incbin "baserom_jp.gba", 0x893B8, 0x893F0 - 0x893B8
-    .word gText_Carpenter_InsufficientGold
-    .incbin "baserom_jp.gba", 0x893F4, 0x89420 - 0x893F4
-    .word gText_Carpenter_InsufficientLumber
-    .incbin "baserom_jp.gba", 0x89424, 0x89448 - 0x89424
-    .word gText_Carpenter_ThreeDayConfirmation
-    .incbin "baserom_jp.gba", 0x8944C, 0x8947C - 0x8944C
-    .word gText_Carpenter_CannotAcceptAnotherJob
-    .incbin "baserom_jp.gba", 0x89480, 0x89570 - 0x89480
-    .word gText_Carpenter_CannotAcceptAnotherJob
-    .incbin "baserom_jp.gba", 0x89574, 0x8966C - 0x89574
-    .word gText_Carpenter_CannotAcceptAnotherJob
-    .incbin "baserom_jp.gba", 0x89670, 0x89760 - 0x89670
-    .word gText_Carpenter_NeedAnythingElse
-    .incbin "baserom_jp.gba", 0x89764, 0x89788 - 0x89764
-    .word gText_Carpenter_AreYouSureNow
-    .incbin "baserom_jp.gba", 0x8978C, 0x898C0 - 0x8978C
-    .word gText_Carpenter_SameCurrentShape
-    .incbin "baserom_jp.gba", 0x898C4, 0x8991C - 0x898C4
-    .word gCarpenterCatalog
-    .incbin "baserom_jp.gba", 0x89920, 0x89924 - 0x89920
-    .word gText_Carpenter_InsufficientGold
-    .incbin "baserom_jp.gba", 0x89928, 0x89958 - 0x89928
-    .word gText_Carpenter_InsufficientLumber
-    .incbin "baserom_jp.gba", 0x8995C, 0x8997C - 0x8995C
-    .word gText_Carpenter_ThreeDayConfirmation
-    .incbin "baserom_jp.gba", 0x89980, 0x89A44 - 0x89980
-    .word gCarpenterCatalog
-    .incbin "baserom_jp.gba", 0x89A48, 0x89A5C - 0x89A48
-    .word gText_Carpenter_StoreLumber
-    .incbin "baserom_jp.gba", 0x89A60, 0x89AD0 - 0x89A60
-    .word gText_Carpenter_DeliveryAll
-    .incbin "baserom_jp.gba", 0x89AD4, 0x89AE0 - 0x89AD4
-    .word gText_Carpenter_DeliverySome
-    .incbin "baserom_jp.gba", 0x89AE4, 0x89B30 - 0x89AE4
-    .word gText_Carpenter_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x89B34, 0x89C84 - 0x89B34
-    .word gText_Carpenter_Build
-    .word gText_Carpenter_DontBuild
-    .incbin "baserom_jp.gba", 0x89C8C, 0x89CB0 - 0x89C8C
-    .word gText_Carpenter_Upgrade
-    .word gText_Carpenter_DontUpgrade
-    .incbin "baserom_jp.gba", 0x89CB8, 0x89DA0 - 0x89CB8
-    .word gCarpenterCatalog
-    .incbin "baserom_jp.gba", 0x89DA4, 0x89DB0 - 0x89DA4
-    .word gText_Carpenter_StartUpgradeTomorrow
-    .incbin "baserom_jp.gba", 0x89DB4, 0x89DD4 - 0x89DB4
-    .word gText_Carpenter_AreYouSureNow
-    .incbin "baserom_jp.gba", 0x89DD8, 0x89E14 - 0x89DD8
-    .word gText_Carpenter_Upgrade
-    .word gText_Carpenter_DontUpgrade
-    .incbin "baserom_jp.gba", 0x89E1C, 0x89EC4 - 0x89E1C
-    .word gCarpenterCatalog
-    .incbin "baserom_jp.gba", 0x89EC8, 0x89ED4 - 0x89EC8
-    .word gText_Carpenter_StartUpgradeTomorrow
-    .incbin "baserom_jp.gba", 0x89ED8, 0x89EF8 - 0x89ED8
-    .word gText_Carpenter_AreYouSureNow
-    .incbin "baserom_jp.gba", 0x89EFC, 0x89F28 - 0x89EFC
-    .word gText_Carpenter_NeedAnythingMore
-    .incbin "baserom_jp.gba", 0x89F2C, 0x8A0C4 - 0x89F2C
+    .incbin "baserom_jp.gba", 0x8A02C, 0x8A0C4 - 0x8A02C
     .word gText_LivestockShop_PageBreak
     .incbin "baserom_jp.gba", 0x8A0C8, 0x8A1F4 - 0x8A0C8
     .word gLivestockShopCatalog
@@ -1703,7 +1616,11 @@ IsConstructionComplete__C4Gotz:
     .global IsConstructionOrderedToday__C4Gotz
     .thumb_func
 IsConstructionOrderedToday__C4Gotz:
-    .incbin "baserom_jp.gba", 0xA3760, 0xA37A8 - 0xA3760
+    .incbin "baserom_jp.gba", 0xA3760, 0xA377C - 0xA3760
+    .global OrderConstruction__4GotzUi
+    .thumb_func
+OrderConstruction__4GotzUi:
+    .incbin "baserom_jp.gba", 0xA377C, 0xA37A8 - 0xA377C
     .global FinishConstruction__4Gotz
     .thumb_func
 FinishConstruction__4Gotz:
@@ -3679,94 +3596,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x88ACC, 0x88B40 - 0x88ACC
-    .word gText_Carpenter_InitialPageBreak
-    .incbin "baserom_us.gba", 0x88B44, 0x88E64 - 0x88B44
-    .word gCommonIndexedResourceArchive
-    .word gCarpenterCatalog
-    .incbin "baserom_us.gba", 0x88E6C, 0x89048 - 0x88E6C
-    .word gText_Carpenter_RebuildRequirements
-    .word gCarpenterCatalog
-    .incbin "baserom_us.gba", 0x89050, 0x8920C - 0x89050
-    .word gCarpenterCatalog
-    .incbin "baserom_us.gba", 0x89210, 0x89484 - 0x89210
-    .word gCarpenterCatalog
-    .incbin "baserom_us.gba", 0x89488, 0x894F4 - 0x89488
-    .word gText_Carpenter_InsufficientGold
-    .incbin "baserom_us.gba", 0x894F8, 0x89514 - 0x894F8
-    .word gText_Carpenter_LumberBinFull
-    .incbin "baserom_us.gba", 0x89518, 0x8959C - 0x89518
-    .word gText_Carpenter_LumberHeader
-    .incbin "baserom_us.gba", 0x895A0, 0x895C0 - 0x895A0
-    .word gText_Carpenter_InsufficientGold
-    .incbin "baserom_us.gba", 0x895C4, 0x8963C - 0x895C4
-    .word gText_Carpenter_EquipmentFull
-    .incbin "baserom_us.gba", 0x89640, 0x897C8 - 0x89640
-    .word gText_Carpenter_GoldenLumberHeader
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x897D4, 0x89804 - 0x897D4
-    .word gText_Carpenter_CannotAcceptAnotherJob
-    .incbin "baserom_us.gba", 0x89808, 0x89840 - 0x89808
-    .word gText_Carpenter_InsufficientGold
-    .incbin "baserom_us.gba", 0x89844, 0x89870 - 0x89844
-    .word gText_Carpenter_InsufficientLumber
-    .incbin "baserom_us.gba", 0x89874, 0x89898 - 0x89874
-    .word gText_Carpenter_ThreeDayConfirmation
-    .incbin "baserom_us.gba", 0x8989C, 0x898CC - 0x8989C
-    .word gText_Carpenter_CannotAcceptAnotherJob
-    .incbin "baserom_us.gba", 0x898D0, 0x899C0 - 0x898D0
-    .word gText_Carpenter_CannotAcceptAnotherJob
-    .incbin "baserom_us.gba", 0x899C4, 0x89ABC - 0x899C4
-    .word gText_Carpenter_CannotAcceptAnotherJob
-    .incbin "baserom_us.gba", 0x89AC0, 0x89BB0 - 0x89AC0
-    .word gText_Carpenter_NeedAnythingElse
-    .incbin "baserom_us.gba", 0x89BB4, 0x89BD8 - 0x89BB4
-    .word gText_Carpenter_AreYouSureNow
-    .incbin "baserom_us.gba", 0x89BDC, 0x89D10 - 0x89BDC
-    .word gText_Carpenter_SameCurrentShape
-    .incbin "baserom_us.gba", 0x89D14, 0x89D6C - 0x89D14
-    .word gCarpenterCatalog
-    .incbin "baserom_us.gba", 0x89D70, 0x89D74 - 0x89D70
-    .word gText_Carpenter_InsufficientGold
-    .incbin "baserom_us.gba", 0x89D78, 0x89DA8 - 0x89D78
-    .word gText_Carpenter_InsufficientLumber
-    .incbin "baserom_us.gba", 0x89DAC, 0x89DCC - 0x89DAC
-    .word gText_Carpenter_ThreeDayConfirmation
-    .incbin "baserom_us.gba", 0x89DD0, 0x89E94 - 0x89DD0
-    .word gCarpenterCatalog
-    .incbin "baserom_us.gba", 0x89E98, 0x89EAC - 0x89E98
-    .word gText_Carpenter_StoreLumber
-    .incbin "baserom_us.gba", 0x89EB0, 0x89F20 - 0x89EB0
-    .word gText_Carpenter_DeliveryAll
-    .incbin "baserom_us.gba", 0x89F24, 0x89F30 - 0x89F24
-    .word gText_Carpenter_DeliverySome
-    .incbin "baserom_us.gba", 0x89F34, 0x89F80 - 0x89F34
-    .word gText_Carpenter_PurchaseComplete
-    .incbin "baserom_us.gba", 0x89F84, 0x8A0D4 - 0x89F84
-    .word gText_Carpenter_Build
-    .word gText_Carpenter_DontBuild
-    .incbin "baserom_us.gba", 0x8A0DC, 0x8A100 - 0x8A0DC
-    .word gText_Carpenter_Upgrade
-    .word gText_Carpenter_DontUpgrade
-    .incbin "baserom_us.gba", 0x8A108, 0x8A1F0 - 0x8A108
-    .word gCarpenterCatalog
-    .incbin "baserom_us.gba", 0x8A1F4, 0x8A200 - 0x8A1F4
-    .word gText_Carpenter_StartUpgradeTomorrow
-    .incbin "baserom_us.gba", 0x8A204, 0x8A224 - 0x8A204
-    .word gText_Carpenter_AreYouSureNow_2
-    .incbin "baserom_us.gba", 0x8A228, 0x8A264 - 0x8A228
-    .word gText_Carpenter_Upgrade
-    .word gText_Carpenter_DontUpgrade
-    .incbin "baserom_us.gba", 0x8A26C, 0x8A314 - 0x8A26C
-    .word gCarpenterCatalog
-    .incbin "baserom_us.gba", 0x8A318, 0x8A324 - 0x8A318
-    .word gText_Carpenter_StartUpgradeTomorrow
-    .incbin "baserom_us.gba", 0x8A328, 0x8A348 - 0x8A328
-    .word gText_Carpenter_AreYouSureNow_2
-    .incbin "baserom_us.gba", 0x8A34C, 0x8A378 - 0x8A34C
-    .word gText_Carpenter_NeedAnythingMore
-    .incbin "baserom_us.gba", 0x8A37C, 0x8A514 - 0x8A37C
+    .incbin "baserom_us.gba", 0x8A47C, 0x8A514 - 0x8A47C
     .word gText_LivestockShop_PageBreak
     .incbin "baserom_us.gba", 0x8A518, 0x8A644 - 0x8A518
     .word gLivestockShopCatalog
@@ -5387,7 +5217,11 @@ IsConstructionComplete__C4Gotz:
     .global IsConstructionOrderedToday__C4Gotz
     .thumb_func
 IsConstructionOrderedToday__C4Gotz:
-    .incbin "baserom_us.gba", 0xA3D20, 0xA3D68 - 0xA3D20
+    .incbin "baserom_us.gba", 0xA3D20, 0xA3D3C - 0xA3D20
+    .global OrderConstruction__4GotzUi
+    .thumb_func
+OrderConstruction__4GotzUi:
+    .incbin "baserom_us.gba", 0xA3D3C, 0xA3D68 - 0xA3D3C
     .global FinishConstruction__4Gotz
     .thumb_func
 FinishConstruction__4Gotz:
