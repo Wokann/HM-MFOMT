@@ -78,7 +78,16 @@ __vt_22BeachCafeShopSceneCore:
     .incbin "baserom_jp.gba", 0xEFD1C, 0xEFD28 - 0xEFD1C
     .global __vt_18BeachCafeShopScene
 __vt_18BeachCafeShopScene:
-    .incbin "baserom_jp.gba", 0xEFD28, 0xF0660 - 0xEFD28
+    .incbin "baserom_jp.gba", 0xEFD28, 0xEFD38 - 0xEFD28
+    .global __vt_23BlacksmithShopSceneCore
+__vt_23BlacksmithShopSceneCore:
+    .incbin "baserom_jp.gba", 0xEFD38, 0xEFD44 - 0xEFD38
+    .global __vt_30BlacksmithShopResultTransition
+__vt_30BlacksmithShopResultTransition:
+    .incbin "baserom_jp.gba", 0xEFD44, 0xEFD54 - 0xEFD44
+    .global __vt_19BlacksmithShopScene
+__vt_19BlacksmithShopScene:
+    .incbin "baserom_jp.gba", 0xEFD54, 0xF0660 - 0xEFD54
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -157,5 +166,14 @@ __vt_22BeachCafeShopSceneCore:
     .incbin "baserom_us.gba", 0xF021C, 0xF0228 - 0xF021C
     .global __vt_18BeachCafeShopScene
 __vt_18BeachCafeShopScene:
-    .incbin "baserom_us.gba", 0xF0228, 0xF0B60 - 0xF0228
+    .incbin "baserom_us.gba", 0xF0228, 0xF0238 - 0xF0228
+    .global __vt_23BlacksmithShopSceneCore
+__vt_23BlacksmithShopSceneCore:
+    .incbin "baserom_us.gba", 0xF0238, 0xF0244 - 0xF0238
+    .global __vt_30BlacksmithShopResultTransition
+__vt_30BlacksmithShopResultTransition:
+    .incbin "baserom_us.gba", 0xF0244, 0xF0254 - 0xF0244
+    .global __vt_19BlacksmithShopScene
+__vt_19BlacksmithShopScene:
+    .incbin "baserom_us.gba", 0xF0254, 0xF0B60 - 0xF0254
 .endif

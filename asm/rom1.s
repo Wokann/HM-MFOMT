@@ -1,68 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x86C58, 0x86EE4 - 0x86C58
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x86EE8, 0x871D8 - 0x86EE8
-    .word gBlacksmithCatalog
-    .incbin "baserom_jp.gba", 0x871DC, 0x8740C - 0x871DC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x87410, 0x87434 - 0x87410
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x87438, 0x87484 - 0x87438
-    .word gBlacksmithMayonnaiseMakerArchive
-    .word gBlacksmithCheeseMakerArchive
-    .word gBlacksmithYarnMakerArchive
-    .incbin "baserom_jp.gba", 0x87490, 0x875C0 - 0x87490
-    .word gText_Blacksmith_InsufficientGoldAdamantite
-    .incbin "baserom_jp.gba", 0x875C4, 0x875E0 - 0x875C4
-    .word gText_Blacksmith_InsufficientGoldOrichalc
-    .incbin "baserom_jp.gba", 0x875E4, 0x87618 - 0x875E4
-    .word gText_Blacksmith_MakerFiveDays
-    .incbin "baserom_jp.gba", 0x8761C, 0x87650 - 0x8761C
-    .word gText_Blacksmith_MakerOneDay
-    .incbin "baserom_jp.gba", 0x87654, 0x87668 - 0x87654
-    .word gText_Blacksmith_InsufficientOreAdamantite
-    .incbin "baserom_jp.gba", 0x8766C, 0x87694 - 0x8766C
-    .word gText_Blacksmith_InsufficientOreOrichalc
-    .incbin "baserom_jp.gba", 0x87698, 0x876C8 - 0x87698
-    .word gBlacksmithCatalog
-    .incbin "baserom_jp.gba", 0x876CC, 0x87AC4 - 0x876CC
-    .word gBlacksmithCatalog
-    .incbin "baserom_jp.gba", 0x87AC8, 0x87B14 - 0x87AC8
-    .word gText_Blacksmith_SelectToolAndOre
-    .incbin "baserom_jp.gba", 0x87B18, 0x87B54 - 0x87B18
-    .word gText_Blacksmith_InsufficientGold
-    .incbin "baserom_jp.gba", 0x87B58, 0x87BB4 - 0x87B58
-    .word gText_Blacksmith_EquipmentFull
-    .incbin "baserom_jp.gba", 0x87BB8, 0x87C04 - 0x87BB8
-    .word gText_Blacksmith_NeedAnythingElse
-    .incbin "baserom_jp.gba", 0x87C08, 0x87C3C - 0x87C08
-    .word gText_Blacksmith_NothingElse
-    .incbin "baserom_jp.gba", 0x87C40, 0x87CBC - 0x87C40
-    .word gBlacksmithCatalog
-    .incbin "baserom_jp.gba", 0x87CC0, 0x87CF8 - 0x87CC0
-    .word gText_Blacksmith_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x87CFC, 0x87D78 - 0x87CFC
-    .word gText_Blacksmith_Delivery
-    .incbin "baserom_jp.gba", 0x87D7C, 0x87DA8 - 0x87D7C
-    .word gText_Blacksmith_PurchaseMore
-    .incbin "baserom_jp.gba", 0x87DAC, 0x87DCC - 0x87DAC
-    .word gText_Blacksmith_PurchaseMore
-    .incbin "baserom_jp.gba", 0x87DD0, 0x87E3C - 0x87DD0
-    .word gText_Blacksmith_MakeIt
-    .word gText_Blacksmith_DontMakeIt
-    .incbin "baserom_jp.gba", 0x87E44, 0x87EA0 - 0x87E44
-    .word gText_Blacksmith_StartWork
-    .incbin "baserom_jp.gba", 0x87EA4, 0x87FB8 - 0x87EA4
-    .word gText_Blacksmith_CannotChangeMind
-    .incbin "baserom_jp.gba", 0x87FBC, 0x88078 - 0x87FBC
-    .word gText_Blacksmith_NoToolToUpgrade
-    .incbin "baserom_jp.gba", 0x8807C, 0x88208 - 0x8807C
-    .word gText_Blacksmith_NoOreToUpgrade
-    .incbin "baserom_jp.gba", 0x8820C, 0x8848C - 0x8820C
-    .word gText_Blacksmith_StartWork
-    .incbin "baserom_jp.gba", 0x88490, 0x886F0 - 0x88490
+    .incbin "baserom_jp.gba", 0x8867C, 0x886F0 - 0x8867C
     .word gText_Carpenter_InitialPageBreak
     .incbin "baserom_jp.gba", 0x886F4, 0x88A14 - 0x886F4
     .word gCommonIndexedResourceArchive
@@ -1784,7 +1723,11 @@ IsOrderComplete__C7Saibara:
     .global CollectOrder__7Saibara
     .thumb_func
 CollectOrder__7Saibara:
-    .incbin "baserom_jp.gba", 0xA3938, 0xA3A78 - 0xA3938
+    .incbin "baserom_jp.gba", 0xA3938, 0xA39F4 - 0xA3938
+    .global PlaceOrder__7SaibaraUiUi
+    .thumb_func
+PlaceOrder__7SaibaraUiUi:
+    .incbin "baserom_jp.gba", 0xA39F4, 0xA3A78 - 0xA39F4
     .global IsAlbumAvailable__C3VanUi
     .thumb_func
 IsAlbumAvailable__C3VanUi:
@@ -1883,7 +1826,11 @@ RecordChurchVisit__13NpcCollection:
     .global AddBeachCafeOrders__13NpcCollectionUi
     .thumb_func
 AddBeachCafeOrders__13NpcCollectionUi:
-    .incbin "baserom_jp.gba", 0xA5670, 0xA56E8 - 0xA5670
+    .incbin "baserom_jp.gba", 0xA5670, 0xA56AC - 0xA5670
+    .global AddBlacksmithPurchases__13NpcCollectionUi
+    .thumb_func
+AddBlacksmithPurchases__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA56AC, 0xA56E8 - 0xA56AC
     .global GetSouthTownNpcLocation1__13NpcCollectionUi
     .thumb_func
 GetSouthTownNpcLocation1__13NpcCollectionUi:
@@ -3732,68 +3679,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x870A8, 0x87334 - 0x870A8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x87338, 0x87628 - 0x87338
-    .word gBlacksmithCatalog
-    .incbin "baserom_us.gba", 0x8762C, 0x8785C - 0x8762C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x87860, 0x87884 - 0x87860
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x87888, 0x878D4 - 0x87888
-    .word gBlacksmithMayonnaiseMakerArchive
-    .word gBlacksmithCheeseMakerArchive
-    .word gBlacksmithYarnMakerArchive
-    .incbin "baserom_us.gba", 0x878E0, 0x87A10 - 0x878E0
-    .word gText_Blacksmith_InsufficientGoldAdamantite
-    .incbin "baserom_us.gba", 0x87A14, 0x87A30 - 0x87A14
-    .word gText_Blacksmith_InsufficientGoldOrichalc
-    .incbin "baserom_us.gba", 0x87A34, 0x87A68 - 0x87A34
-    .word gText_Blacksmith_MakerFiveDays
-    .incbin "baserom_us.gba", 0x87A6C, 0x87AA0 - 0x87A6C
-    .word gText_Blacksmith_MakerOneDay
-    .incbin "baserom_us.gba", 0x87AA4, 0x87AB8 - 0x87AA4
-    .word gText_Blacksmith_InsufficientOreAdamantite
-    .incbin "baserom_us.gba", 0x87ABC, 0x87AE4 - 0x87ABC
-    .word gText_Blacksmith_InsufficientOreOrichalc
-    .incbin "baserom_us.gba", 0x87AE8, 0x87B18 - 0x87AE8
-    .word gBlacksmithCatalog
-    .incbin "baserom_us.gba", 0x87B1C, 0x87F14 - 0x87B1C
-    .word gBlacksmithCatalog
-    .incbin "baserom_us.gba", 0x87F18, 0x87F64 - 0x87F18
-    .word gText_Blacksmith_SelectToolAndOre
-    .incbin "baserom_us.gba", 0x87F68, 0x87FA4 - 0x87F68
-    .word gText_Blacksmith_InsufficientGold
-    .incbin "baserom_us.gba", 0x87FA8, 0x88004 - 0x87FA8
-    .word gText_Blacksmith_EquipmentFull
-    .incbin "baserom_us.gba", 0x88008, 0x88054 - 0x88008
-    .word gText_Blacksmith_NeedAnythingElse
-    .incbin "baserom_us.gba", 0x88058, 0x8808C - 0x88058
-    .word gText_Blacksmith_NothingElse
-    .incbin "baserom_us.gba", 0x88090, 0x8810C - 0x88090
-    .word gBlacksmithCatalog
-    .incbin "baserom_us.gba", 0x88110, 0x88148 - 0x88110
-    .word gText_Blacksmith_PurchaseComplete
-    .incbin "baserom_us.gba", 0x8814C, 0x881C8 - 0x8814C
-    .word gText_Blacksmith_Delivery
-    .incbin "baserom_us.gba", 0x881CC, 0x881F8 - 0x881CC
-    .word gText_Blacksmith_PurchaseMore
-    .incbin "baserom_us.gba", 0x881FC, 0x8821C - 0x881FC
-    .word gText_Blacksmith_PurchaseMore
-    .incbin "baserom_us.gba", 0x88220, 0x8828C - 0x88220
-    .word gText_Blacksmith_MakeIt
-    .word gText_Blacksmith_DontMakeIt
-    .incbin "baserom_us.gba", 0x88294, 0x882F0 - 0x88294
-    .word gText_Blacksmith_StartWork
-    .incbin "baserom_us.gba", 0x882F4, 0x88408 - 0x882F4
-    .word gText_Blacksmith_CannotChangeMind
-    .incbin "baserom_us.gba", 0x8840C, 0x884C8 - 0x8840C
-    .word gText_Blacksmith_NoToolToUpgrade
-    .incbin "baserom_us.gba", 0x884CC, 0x88658 - 0x884CC
-    .word gText_Blacksmith_NoOreToUpgrade
-    .incbin "baserom_us.gba", 0x8865C, 0x888DC - 0x8865C
-    .word gText_Blacksmith_StartWork
-    .incbin "baserom_us.gba", 0x888E0, 0x88B40 - 0x888E0
+    .incbin "baserom_us.gba", 0x88ACC, 0x88B40 - 0x88ACC
     .word gText_Carpenter_InitialPageBreak
     .incbin "baserom_us.gba", 0x88B44, 0x88E64 - 0x88B44
     .word gCommonIndexedResourceArchive
@@ -5521,7 +5407,11 @@ IsOrderComplete__C7Saibara:
     .global CollectOrder__7Saibara
     .thumb_func
 CollectOrder__7Saibara:
-    .incbin "baserom_us.gba", 0xA3EF8, 0xA4038 - 0xA3EF8
+    .incbin "baserom_us.gba", 0xA3EF8, 0xA3FB4 - 0xA3EF8
+    .global PlaceOrder__7SaibaraUiUi
+    .thumb_func
+PlaceOrder__7SaibaraUiUi:
+    .incbin "baserom_us.gba", 0xA3FB4, 0xA4038 - 0xA3FB4
     .global IsAlbumAvailable__C3VanUi
     .thumb_func
 IsAlbumAvailable__C3VanUi:
@@ -5620,7 +5510,11 @@ RecordChurchVisit__13NpcCollection:
     .global AddBeachCafeOrders__13NpcCollectionUi
     .thumb_func
 AddBeachCafeOrders__13NpcCollectionUi:
-    .incbin "baserom_us.gba", 0xA5C30, 0xA5CA8 - 0xA5C30
+    .incbin "baserom_us.gba", 0xA5C30, 0xA5C6C - 0xA5C30
+    .global AddBlacksmithPurchases__13NpcCollectionUi
+    .thumb_func
+AddBlacksmithPurchases__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5C6C, 0xA5CA8 - 0xA5C6C
     .global GetSouthTownNpcLocation1__13NpcCollectionUi
     .thumb_func
 GetSouthTownNpcLocation1__13NpcCollectionUi:

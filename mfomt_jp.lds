@@ -175,6 +175,7 @@ SECTIONS
         src/scene_winery_shop.o(.text);
         src/scene_special_merchant_shop.o(.text);
         src/scene_beach_cafe_shop.o(.text);
+        src/scene_blacksmith_shop.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

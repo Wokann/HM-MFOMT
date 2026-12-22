@@ -30,6 +30,9 @@ struct IndexedResourceEntry
 
 EXTERN_C
 extern struct ActorsArchive const gActorIndexedResourceArchive;
+extern struct BlacksmithCheeseMakerArchive const gBlacksmithCheeseMakerArchive;
+extern struct BlacksmithMayonnaiseMakerArchive const gBlacksmithMayonnaiseMakerArchive;
+extern struct BlacksmithYarnMakerArchive const gBlacksmithYarnMakerArchive;
 extern struct ClockIndicatorsArchive const gMapClockStatusHudSpriteArchive;
 extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;
 extern struct DustPuffArchive const gMinigameDustPuffArchive;

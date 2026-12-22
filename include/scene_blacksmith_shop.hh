@@ -1,18 +1,64 @@
 #ifndef SCENE_BLACKSMITH_SHOP_HH
 #define SCENE_BLACKSMITH_SHOP_HH
 
-#include "prelude.h"
+#include "scene.hh"
+#include "smart_ptr.hh"
+#include "shop_common.hh"
+#include "ui_text_rows.hh"
 
-struct BlacksmithCatalogEntry
-{
-    u32 selection_id;
-    char const * menu_text;
-    u32 price;
-    i32 entry_kind;
-    char const * detail_text;
+struct GameStateSaveImage;
+
+#pragma interface "scene_blacksmith_shop.hh"
+
+typedef UiTextTileBuffer<24> BlacksmithShopLabelTiles;
+
+struct BlacksmithShopSceneCore;
+
+struct BlacksmithShopScene : AScene {
+    BlacksmithShopScene(SceneTransitionOwner next, GameStateSaveImage * image,
+        u8 input, u32 tool_id, u32 ore_id, u32 order_price, u32 work_days);
+    virtual ~BlacksmithShopScene();
+    virtual SceneTransitionOwner Run();
+    SmartPtr<BlacksmithShopSceneCore> core;
+    SceneTransitionOwner continuation;
+    u32 tool_id;
+    u32 ore_id;
+    u32 order_price;
+    u32 work_days;
+    GameStateSaveImage * save;
 };
 
-extern BlacksmithCatalogEntry const gBlacksmithCatalog[];
+// This transition preserves the shop purchase flag while selecting a tool and ore.
+struct BlacksmithShopResultTransition : SceneTransition {
+    inline BlacksmithShopResultTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 has_purchased);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    u8 has_purchased;
+};
+
+struct BlacksmithShopSceneCore : ShopScreenCore {
+    BlacksmithShopSceneCore(GameStateSaveImage * image, u8 input,
+        u32 tool_id, u32 ore_id, u32 order_price, u32 work_days);
+    virtual ~BlacksmithShopSceneCore();
+    void AppendResourceRow(u32 resource_id, i32 x, i32 y, void const * archive);
+    void DrawToolIcon(u32 tool_id, u32 tile_x, u32 tile_y);
+    void DrawCatalog();
+    void PrepareCraftOrder(u32 ore_id, u32 price);
+    void UpdateDescription(u32 selection);
+    bool IsToolUnowned(u32 tool_id) const;
+    u32 Run();
+
+    i32 phase;
+    bool has_purchased;
+    BlacksmithShopLabelTiles label_tiles[11];
+    u32 tool_id;
+    u32 ore_id;
+    u32 order_price;
+    u32 work_days;
+};
+
+#pragma interface "scene_blacksmith_shop.hh"
 
 extern char const gText_Blacksmith_ToolUpgradeMenuLabel[];
 extern char const gText_Blacksmith_ToolUpgradeTitle[];
@@ -26,6 +72,19 @@ extern char const gText_Blacksmith_CostOrichalc[];
 extern char const gText_Blacksmith_MakeEarrings[];
 extern char const gText_Blacksmith_MakeBracelet[];
 extern char const gText_Blacksmith_MakeBroach[];
+
+// The original directory is eleven contiguous 20-byte entries. Selection
+// identifiers are interpreted by entry_kind: only kind 1 is passed to ToolUi;
+// the maker codes 4–6 are intentionally retained as their original values.
+struct BlacksmithCatalogEntry
+{
+    u32 selection_id;
+    char const * menu_text;
+    u32 price;
+    i32 entry_kind;
+    char const * detail_text;
+};
+
 extern char const gText_Blacksmith_InsufficientGoldAdamantite[];
 extern char const gText_Blacksmith_InsufficientGoldOrichalc[];
 extern char const gText_Blacksmith_MakerFiveDays[];
@@ -43,8 +102,10 @@ extern char const gText_Blacksmith_PurchaseMore[];
 extern char const gText_Blacksmith_MakeIt[];
 extern char const gText_Blacksmith_DontMakeIt[];
 extern char const gText_Blacksmith_StartWork[];
+extern char const gText_Blacksmith_CannotChangeMind[];
 extern char const gText_Blacksmith_NoToolToUpgrade[];
 extern char const gText_Blacksmith_NoOreToUpgrade[];
-extern char const gText_Blacksmith_CannotChangeMind[];
+
+extern BlacksmithCatalogEntry const gBlacksmithCatalog[];
 
 #endif // SCENE_BLACKSMITH_SHOP_HH

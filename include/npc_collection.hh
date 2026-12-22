@@ -110,6 +110,7 @@ struct NpcCollection
 
     void RecordChurchVisit();
     void AddBeachCafeOrders(u32 count);
+    void AddBlacksmithPurchases(u32 count);
     void CreateChild(GameDate const & date);
     void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
 
@@ -128,7 +129,8 @@ struct NpcCollection
     /* +000 */ u32 church_visit_count : 6;
     /* +000 */ bool church_visited_today : 1;
     /* +000 */ u32 beach_cafe_orders : 5;
-    /* +001 */ u32 unk_01_4 : 13;
+    /* +001 */ u32 blacksmith_purchases : 6;
+    /* +002 */ u32 unk_02_2 : 7;
     /* +003 */ bool has_child : 1;
     /* +003 */ u32 unk_03_2 : 3;
     /* +003 */ u32 : 3;
