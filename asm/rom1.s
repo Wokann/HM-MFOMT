@@ -1,23 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x29A10, 0x29CFC - 0x29A10
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x29D00, 0x2A1D4 - 0x29D00
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x2A1D8, 0x2A564 - 0x2A1D8
-    .global ShowSelectedToolGraphic__11PlayerActor
-    .thumb_func
-ShowSelectedToolGraphic__11PlayerActor:
-    .incbin "baserom_jp.gba", 0x2A564, 0x2A5DC - 0x2A564
-    .global RefreshHeldItemGraphic__11PlayerActor
-    .thumb_func
-RefreshHeldItemGraphic__11PlayerActor:
-    .incbin "baserom_jp.gba", 0x2A5DC, 0x2A82C - 0x2A5DC
-    .global HideHeldGraphic__11PlayerActor
-    .thumb_func
-HideHeldGraphic__11PlayerActor:
-    .incbin "baserom_jp.gba", 0x2A82C, 0x2ABFC - 0x2A82C
+    .incbin "baserom_jp.gba", 0x2A834, 0x2ABFC - 0x2A834
     .word gWateringCanCapacityByTier
     .incbin "baserom_jp.gba", 0x2AC00, 0x2B1B0 - 0x2AC00
     .word gSpringMineCollectionProducts
@@ -5526,23 +5510,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x29B9C, 0x29E88 - 0x29B9C
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x29E8C, 0x2A360 - 0x29E8C
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x2A364, 0x2A6F0 - 0x2A364
-    .global ShowSelectedToolGraphic__11PlayerActor
-    .thumb_func
-ShowSelectedToolGraphic__11PlayerActor:
-    .incbin "baserom_us.gba", 0x2A6F0, 0x2A768 - 0x2A6F0
-    .global RefreshHeldItemGraphic__11PlayerActor
-    .thumb_func
-RefreshHeldItemGraphic__11PlayerActor:
-    .incbin "baserom_us.gba", 0x2A768, 0x2A9B8 - 0x2A768
-    .global HideHeldGraphic__11PlayerActor
-    .thumb_func
-HideHeldGraphic__11PlayerActor:
-    .incbin "baserom_us.gba", 0x2A9B8, 0x2AD88 - 0x2A9B8
+    .incbin "baserom_us.gba", 0x2A9C0, 0x2AD88 - 0x2A9C0
     .word gWateringCanCapacityByTier
     .incbin "baserom_us.gba", 0x2AD8C, 0x2B33C - 0x2AD8C
     .word gSpringMineCollectionProducts

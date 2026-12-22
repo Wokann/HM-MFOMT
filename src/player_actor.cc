@@ -1834,3 +1834,215 @@ bool PlayerActor::GiveBasket()
     SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
     return true;
 }
+
+void PlayerActor::PrepareForScriptedAnimation()
+{
+    unk_A4 = 0;
+    held_graphic.state = 0;
+    SetAnim(0x192);
+}
+
+void PlayerActor::RestoreAfterScriptedAnimation()
+{
+    unk_A4 = 1;
+    RefreshHeldItemGraphic();
+    if (!IsHeldItemEmpty(&farmer->held_item)) {
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
+        action_state = 17;
+        switch (facing) {
+        case FACING_LEFT:
+            held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+            break;
+        case FACING_RIGHT:
+            held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+            break;
+        case FACING_UP:
+            held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+            break;
+        case FACING_DOWN:
+            held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+            break;
+        }
+    } else {
+        action_state = 0;
+    }
+    SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+    // Keep the action flag address live across the animation update.
+    do {
+        action_active = 1;
+    } while (0);
+}
+
+void PlayerActor::ShowHoldingTool(i32 tool_id)
+{
+    unk_A4 = 1;
+    PlayerHeldGraphic & graphic = held_graphic;
+    graphic.state = 1;
+    graphic.shadow_visible = false;
+    graphic.SetPosition(-(8 << 16), 0, 17 << 16);
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    if (controller != 0) {
+        u16 icon = Tool(tool_id).GetIconId();
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->GetObjectIconArchive(), icon);
+    }
+    action_state = 52;
+    action_timer = 120;
+    SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+    action_active = 1;
+}
+
+void PlayerActor::EatFood(Food const & food)
+{
+    unk_A4 = 1;
+    PlayerHeldGraphic & graphic = held_graphic;
+    graphic.state = 1;
+    graphic.shadow_visible = false;
+    graphic.SetPosition(0, 0, 21 << 16);
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    if (controller != nullptr) {
+        u16 icon_index = food.GetIconId();
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
+    }
+    ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
+    if (!food.IsDrink())
+        action_state = 54;
+    else
+        action_state = 55;
+    action_active = 1;
+    SetAnim(ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+}
+
+void PlayerActor::SetHeldGraphic(u32 resource_index, i32 shadow)
+{
+    PlayerHeldGraphic * graphic = &held_graphic;
+    graphic->state = 1;
+    if (shadow == 1)
+        goto set_shadow;
+    if (shadow != 0)
+        goto update_sprite;
+
+set_shadow:
+    graphic->shadow_visible = shadow;
+
+update_sprite:
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    if (controller != nullptr)
+    {
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->GetObjectIconArchive(), resource_index);
+    }
+}
+
+void PlayerActor::ShowSelectedToolGraphic()
+{
+    PlayerHeldGraphic & graphic = held_graphic;
+    graphic.state = 1;
+    graphic.shadow_visible = false;
+    graphic.SetPosition(-(8 << 16), 0, 17 << 16);
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    if (controller != 0)
+    {
+        Farmer const * source = farmer;
+        u16 icon_index = source->GetUpgradedTool(source->held_tool.GetTool()).GetIconId();
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
+    }
+}
+
+void PlayerActor::RefreshHeldItemGraphic()
+{
+    enum
+    {
+        ICON_ALEXANDRITE_INSIDE = 3,
+        ICON_ALEXANDRITE_OUTSIDE = 4,
+        ICON_BASKET = 53,
+        ICON_WRAPPED_GIFT = 356,
+    };
+    HeldItem const & held = farmer->held_item;
+    if (!IsHeldItemEmpty(&held))
+    {
+        PlayerHeldGraphic & graphic = held_graphic;
+        graphic.state = 1;
+        graphic.shadow_visible = false;
+        graphic.SetPosition(0, 0, 21 << 16);
+        if (unk_10.Get() != 0)
+        {
+            PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+            if (IsHeldItemWrapped(&held))
+                controller->held_actor_sprite.SetResource(
+                    controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_WRAPPED_GIFT);
+            else
+            {
+                switch (held.GetKind())
+                {
+                case HELD_ITEM_KIND_FOOD:
+                {
+                    u16 icon_index = GetHeldFood(&held).GetIconId();
+                    controller->held_actor_sprite.SetResource(
+                        controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
+                    break;
+                }
+                case HELD_ITEM_KIND_ARTICLE:
+                    if (held.GetArticle().GetId() == ITEM_ARTICLE_ALEXANDRITE)
+                    {
+                        if (IsOnOverworld())
+                            controller->held_actor_sprite.SetResource(
+                                controller->entity->GetGameObject()->GetObjectIconArchive(),
+                                ICON_ALEXANDRITE_OUTSIDE);
+                        else
+                            controller->held_actor_sprite.SetResource(
+                                controller->entity->GetGameObject()->GetObjectIconArchive(),
+                                ICON_ALEXANDRITE_INSIDE);
+                    }
+                    else
+                    {
+                        u16 icon_index = held.GetArticle().GetIconId();
+                        controller->held_actor_sprite.SetResource(
+                            controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
+                    }
+                    break;
+                case HELD_ITEM_KIND_DOG:
+                    if (save_image->dog.GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_YOUNG)
+                        controller->held_actor_sprite.SetResource(
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_FARM_DOG_PUPPY_HELD);
+                    else
+                        controller->held_actor_sprite.SetResource(
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_FARM_DOG_HELD);
+                    break;
+                case HELD_ITEM_KIND_CHICKEN:
+                {
+                    int slot = GetHeldChickenSlot(&held);
+                    if (save_image->farm.coop.GetChicken(slot)->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
+                        controller->held_actor_sprite.SetResource(
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_CHICK_HELD);
+                    else
+                        controller->held_actor_sprite.SetResource(
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(),
+                            ANIMATION_CHICKEN_HELD);
+                    break;
+                }
+                case HELD_ITEM_KIND_BASKET:
+                    controller->held_actor_sprite.SetResource(
+                        controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_BASKET);
+                    break;
+                case HELD_ITEM_KIND_ACTOR_GRAPHIC:
+                {
+                    int icon_index = GetHeldActorGraphicIndex(&held);
+                    controller->held_actor_sprite.SetResource(
+                        controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
+                    break;
+                }
+                }
+            }
+        }
+    }
+    else
+        held_graphic.state = 0;
+}
+
+void PlayerActor::HideHeldGraphic()
+{
+    held_graphic.state = 0;
+}
