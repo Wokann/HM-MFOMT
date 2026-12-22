@@ -219,7 +219,9 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                 Clear2DGfxBuffer(WriteTileDimensions(clear_name_size, ScoreboardNameTiles::TileWidth, 2),
                     reinterpret_cast<u8 *>(&work) + clear_name_offset, 0);
                 {
-                    u8 animal_index = entry.animal_index;
+                    // A value copy keeps the player check independent of the NPC name lookup.
+                    AnimalFestivalRankingEntry const snapshot = entry;
+                    u8 animal_index = snapshot.animal_index;
                     if (animal_index == 0) {
                         char const * name = save->dog.GetName();
                         DrawStringTo2DGfxBufferExt(
@@ -227,8 +229,6 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                             reinterpret_cast<u8 *>(&work) + player_name_offset, 0, 0, name,
                             animal_index, foreground);
                     } else {
-                        // Keep the second index load separate from the player check.
-                        asm volatile("" : : : "memory");
                         char const * name =
                             gText_FrisbeeScoreboard_ContestantNames[entry.animal_index - 1];
                         DrawStringTo2DGfxBufferExt(
