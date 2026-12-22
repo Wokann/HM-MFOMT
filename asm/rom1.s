@@ -1,19 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x507C0, 0x50AB4 - 0x507C0
-    .global Clear2DGfxBuffer
-    .thumb_func
-Clear2DGfxBuffer:
-    .incbin "baserom_jp.gba", 0x50AB4, 0x50AF0 - 0x50AB4
-    .global Clear2DGfxBufferRect
-    .thumb_func
-Clear2DGfxBufferRect:
-    .incbin "baserom_jp.gba", 0x50AF0, 0x50C04 - 0x50AF0
-    .global DrawStringTo2DGfxBuffer
-    .thumb_func
-DrawStringTo2DGfxBuffer:
-    .incbin "baserom_jp.gba", 0x50C04, 0x50E78 - 0x50C04
+    .incbin "baserom_jp.gba", 0x50DA8, 0x50E78 - 0x50DA8
     .global FormatFullWidthDecimal
     .thumb_func
 FormatFullWidthDecimal:
@@ -21,7 +9,11 @@ FormatFullWidthDecimal:
     .word gUnk_PreUiTextLayoutDigitRows - 3 * 0x30
     .word gUnk_PreUiTextLayoutFullWidthSpace
     .word gUnk_PreUiTextLayoutFullWidthHyphen
-    .incbin "baserom_jp.gba", 0x50F48, 0x514F0 - 0x50F48
+    .incbin "baserom_jp.gba", 0x50F48, 0x51174 - 0x50F48
+    .global Run__22FontTilemapRectCommand
+    .thumb_func
+Run__22FontTilemapRectCommand:
+    .incbin "baserom_jp.gba", 0x51174, 0x514F0 - 0x51174
     .word gUiSharedPalette
     .word gUiHandCursorArchive
     .incbin "baserom_jp.gba", 0x514F8, 0x518E0 - 0x514F8
@@ -4630,7 +4622,11 @@ malloc:
     .global free
     .thumb_func
 free:
-    .incbin "baserom_jp.gba", 0xD7A4C, 0xD8554 - 0xD7A4C
+    .incbin "baserom_jp.gba", 0xD7A4C, 0xD8530 - 0xD7A4C
+    .global DrawCharacterGlyph
+    .thumb_func
+DrawCharacterGlyph:
+    .incbin "baserom_jp.gba", 0xD8530, 0xD8554 - 0xD8530
     .word gFontSpecialGlyph81CD
     .incbin "baserom_jp.gba", 0xD8558, 0xD8574 - 0xD8558
     .word gFontSingleByteGlyphIndices
@@ -5070,19 +5066,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x50A64, 0x50D58 - 0x50A64
-    .global Clear2DGfxBuffer
-    .thumb_func
-Clear2DGfxBuffer:
-    .incbin "baserom_us.gba", 0x50D58, 0x50D94 - 0x50D58
-    .global Clear2DGfxBufferRect
-    .thumb_func
-Clear2DGfxBufferRect:
-    .incbin "baserom_us.gba", 0x50D94, 0x50EA8 - 0x50D94
-    .global DrawStringTo2DGfxBuffer
-    .thumb_func
-DrawStringTo2DGfxBuffer:
-    .incbin "baserom_us.gba", 0x50EA8, 0x511E0 - 0x50EA8
+    .incbin "baserom_us.gba", 0x5104C, 0x511E0 - 0x5104C
     .word gUnk_PreUiTextLayoutDigitRows - 3 * 0x30
     .word gUnk_PreUiTextLayoutFullWidthSpace
     .word gUnk_PreUiTextLayoutFullWidthHyphen
@@ -5090,7 +5074,11 @@ DrawStringTo2DGfxBuffer:
     .global FormatSignedDecimal
     .thumb_func
 FormatSignedDecimal:
-    .incbin "baserom_us.gba", 0x5123C, 0x51830 - 0x5123C
+    .incbin "baserom_us.gba", 0x5123C, 0x514B4 - 0x5123C
+    .global Run__22FontTilemapRectCommand
+    .thumb_func
+Run__22FontTilemapRectCommand:
+    .incbin "baserom_us.gba", 0x514B4, 0x51830 - 0x514B4
     .word gUiSharedPalette
     .word gUiHandCursorArchive
     .incbin "baserom_us.gba", 0x51838, 0x51C20 - 0x51838
@@ -9696,7 +9684,11 @@ malloc:
     .global free
     .thumb_func
 free:
-    .incbin "baserom_us.gba", 0xD7E6C, 0xD89C4 - 0xD7E6C
+    .incbin "baserom_us.gba", 0xD7E6C, 0xD8950 - 0xD7E6C
+    .global DrawCharacterGlyph
+    .thumb_func
+DrawCharacterGlyph:
+    .incbin "baserom_us.gba", 0xD8950, 0xD89C4 - 0xD8950
     .word gFontSpecialGlyphBlocks
     .incbin "baserom_us.gba", 0xD89C8, 0xD8A40 - 0xD89C8
     .word gFontSpecialGlyphC3
