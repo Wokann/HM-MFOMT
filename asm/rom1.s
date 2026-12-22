@@ -1,13 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x39270, 0x399E4 - 0x39270
-    .global __12WildDogActorP10GameObjectP18WildDogRuntimeData
-    .thumb_func
-__12WildDogActorP10GameObjectP18WildDogRuntimeData:
-    .incbin "baserom_jp.gba", 0x399E4, 0x39E9C - 0x399E4
-    .word gWildDogMotionAnimations
-    .incbin "baserom_jp.gba", 0x39EA0, 0x3A2C0 - 0x39EA0
+    .incbin "baserom_jp.gba", 0x39FDC, 0x3A2C0 - 0x39FDC
     .word gWorldAmbientSpawnPositions
     .incbin "baserom_jp.gba", 0x3A2C4, 0x3A474 - 0x3A2C4
     .word gWorldAmbientSineTable
@@ -3148,7 +3142,35 @@ DayUpdate__5Sheep:
     .global __18WildDogRuntimeData
     .thumb_func
 __18WildDogRuntimeData:
-    .incbin "baserom_jp.gba", 0xA0994, 0xA0A84 - 0xA0994
+    .incbin "baserom_jp.gba", 0xA0994, 0xA0A10 - 0xA0994
+    .global GetWildDogAttackStamina
+    .thumb_func
+GetWildDogAttackStamina:
+    .incbin "baserom_jp.gba", 0xA0A10, 0xA0A18 - 0xA0A10
+    .global ReduceWildDogAttackStamina
+    .thumb_func
+ReduceWildDogAttackStamina:
+    .incbin "baserom_jp.gba", 0xA0A18, 0xA0A48 - 0xA0A18
+    .global SetWildDogInactiveState
+    .thumb_func
+SetWildDogInactiveState:
+    .incbin "baserom_jp.gba", 0xA0A48, 0xA0A50 - 0xA0A48
+    .global SetWildDogDepartureState
+    .thumb_func
+SetWildDogDepartureState:
+    .incbin "baserom_jp.gba", 0xA0A50, 0xA0A5C - 0xA0A50
+    .global SetWildDogChaseState
+    .thumb_func
+SetWildDogChaseState:
+    .incbin "baserom_jp.gba", 0xA0A5C, 0xA0A6C - 0xA0A5C
+    .global SetWildDogAttackState
+    .thumb_func
+SetWildDogAttackState:
+    .incbin "baserom_jp.gba", 0xA0A6C, 0xA0A78 - 0xA0A6C
+    .global SetWildDogReactionState
+    .thumb_func
+SetWildDogReactionState:
+    .incbin "baserom_jp.gba", 0xA0A78, 0xA0A84 - 0xA0A78
     .global ResetWildDogRuntimeState
     .thumb_func
 ResetWildDogRuntimeState:
@@ -5211,13 +5233,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x393FC, 0x39B70 - 0x393FC
-    .global __12WildDogActorP10GameObjectP18WildDogRuntimeData
-    .thumb_func
-__12WildDogActorP10GameObjectP18WildDogRuntimeData:
-    .incbin "baserom_us.gba", 0x39B70, 0x3A028 - 0x39B70
-    .word gWildDogMotionAnimations
-    .incbin "baserom_us.gba", 0x3A02C, 0x3A44C - 0x3A02C
+    .incbin "baserom_us.gba", 0x3A168, 0x3A44C - 0x3A168
     .word gWorldAmbientSpawnPositions
     .incbin "baserom_us.gba", 0x3A450, 0x3A600 - 0x3A450
     .word gWorldAmbientSineTable
@@ -8365,7 +8381,35 @@ DayUpdate__5Sheep:
     .global __18WildDogRuntimeData
     .thumb_func
 __18WildDogRuntimeData:
-    .incbin "baserom_us.gba", 0xA0F54, 0xA1044 - 0xA0F54
+    .incbin "baserom_us.gba", 0xA0F54, 0xA0FD0 - 0xA0F54
+    .global GetWildDogAttackStamina
+    .thumb_func
+GetWildDogAttackStamina:
+    .incbin "baserom_us.gba", 0xA0FD0, 0xA0FD8 - 0xA0FD0
+    .global ReduceWildDogAttackStamina
+    .thumb_func
+ReduceWildDogAttackStamina:
+    .incbin "baserom_us.gba", 0xA0FD8, 0xA1008 - 0xA0FD8
+    .global SetWildDogInactiveState
+    .thumb_func
+SetWildDogInactiveState:
+    .incbin "baserom_us.gba", 0xA1008, 0xA1010 - 0xA1008
+    .global SetWildDogDepartureState
+    .thumb_func
+SetWildDogDepartureState:
+    .incbin "baserom_us.gba", 0xA1010, 0xA101C - 0xA1010
+    .global SetWildDogChaseState
+    .thumb_func
+SetWildDogChaseState:
+    .incbin "baserom_us.gba", 0xA101C, 0xA102C - 0xA101C
+    .global SetWildDogAttackState
+    .thumb_func
+SetWildDogAttackState:
+    .incbin "baserom_us.gba", 0xA102C, 0xA1038 - 0xA102C
+    .global SetWildDogReactionState
+    .thumb_func
+SetWildDogReactionState:
+    .incbin "baserom_us.gba", 0xA1038, 0xA1044 - 0xA1038
     .global ResetWildDogRuntimeState
     .thumb_func
 ResetWildDogRuntimeState:

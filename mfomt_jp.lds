@@ -92,6 +92,7 @@ SECTIONS
         src/npc_entity.o(.text);
         src/roaming_npc_actor.o(.text);
         src/world_prop_entities.o(.text);
+        src/wild_dog_actor.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

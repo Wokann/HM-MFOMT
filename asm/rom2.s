@@ -189,7 +189,25 @@ __vt_13CoopEggEntity:
     .incbin "baserom_jp.gba", 0xEF494, 0xEF4C8 - 0xEF494
     .global __vt_23CoopEggVisualController
 __vt_23CoopEggVisualController:
-    .incbin "baserom_jp.gba", 0xEF4C8, 0xF0660 - 0xEF4C8
+    .incbin "baserom_jp.gba", 0xEF4C8, 0xEF4DC - 0xEF4C8
+    .global __vt_13WildDogState4
+__vt_13WildDogState4:
+    .incbin "baserom_jp.gba", 0xEF4DC, 0xEF4EC - 0xEF4DC
+    .global __vt_13WildDogState3
+__vt_13WildDogState3:
+    .incbin "baserom_jp.gba", 0xEF4EC, 0xEF4FC - 0xEF4EC
+    .global __vt_13WildDogState2
+__vt_13WildDogState2:
+    .incbin "baserom_jp.gba", 0xEF4FC, 0xEF50C - 0xEF4FC
+    .global __vt_13WildDogState1
+__vt_13WildDogState1:
+    .incbin "baserom_jp.gba", 0xEF50C, 0xEF51C - 0xEF50C
+    .global __vt_13WildDogState0
+__vt_13WildDogState0:
+    .incbin "baserom_jp.gba", 0xEF51C, 0xEF52C - 0xEF51C
+    .global __vt_12WildDogActor
+__vt_12WildDogActor:
+    .incbin "baserom_jp.gba", 0xEF52C, 0xF0660 - 0xEF52C
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -379,5 +397,23 @@ __vt_13CoopEggEntity:
     .incbin "baserom_us.gba", 0xEF984, 0xEF9B8 - 0xEF984
     .global __vt_23CoopEggVisualController
 __vt_23CoopEggVisualController:
-    .incbin "baserom_us.gba", 0xEF9B8, 0xF0B60 - 0xEF9B8
+    .incbin "baserom_us.gba", 0xEF9B8, 0xEF9CC - 0xEF9B8
+    .global __vt_13WildDogState4
+__vt_13WildDogState4:
+    .incbin "baserom_us.gba", 0xEF9CC, 0xEF9DC - 0xEF9CC
+    .global __vt_13WildDogState3
+__vt_13WildDogState3:
+    .incbin "baserom_us.gba", 0xEF9DC, 0xEF9EC - 0xEF9DC
+    .global __vt_13WildDogState2
+__vt_13WildDogState2:
+    .incbin "baserom_us.gba", 0xEF9EC, 0xEF9FC - 0xEF9EC
+    .global __vt_13WildDogState1
+__vt_13WildDogState1:
+    .incbin "baserom_us.gba", 0xEF9FC, 0xEFA0C - 0xEF9FC
+    .global __vt_13WildDogState0
+__vt_13WildDogState0:
+    .incbin "baserom_us.gba", 0xEFA0C, 0xEFA1C - 0xEFA0C
+    .global __vt_12WildDogActor
+__vt_12WildDogActor:
+    .incbin "baserom_us.gba", 0xEFA1C, 0xF0B60 - 0xEFA1C
 .endif
