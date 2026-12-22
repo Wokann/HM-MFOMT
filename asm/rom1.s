@@ -1,11 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x182C0, 0x18F68 - 0x182C0
-    .word gFarmHouseUpgradeDrawPositions
-    .incbin "baserom_jp.gba", 0x18F6C, 0x19054 - 0x18F6C
-    .word gFarmHouseUpgradeDrawPositions
-    .incbin "baserom_jp.gba", 0x19058, 0x1A134 - 0x19058
+    .incbin "baserom_jp.gba", 0x19B88, 0x1A134 - 0x19B88
     .global UpdateWorldTimeOfDayPalettes
     .thumb_func
 UpdateWorldTimeOfDayPalettes:
@@ -390,17 +386,29 @@ __22EntityAuxiliarySpritesP14GameObjectBase:
     .global _._22EntityAuxiliarySprites
     .thumb_func
 _._22EntityAuxiliarySprites:
-    .incbin "baserom_jp.gba", 0x3ADEC, 0x3B21C - 0x3ADEC
+    .incbin "baserom_jp.gba", 0x3ADEC, 0x3AE4C - 0x3ADEC
+    .global PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue
+    .thumb_func
+PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue:
+    .incbin "baserom_jp.gba", 0x3AE4C, 0x3B21C - 0x3AE4C
     .global _._22GameSceneWeatherEffect
     .thumb_func
 _._22GameSceneWeatherEffect:
-    .incbin "baserom_jp.gba", 0x3B21C, 0x3B41C - 0x3B21C
+    .incbin "baserom_jp.gba", 0x3B21C, 0x3B29C - 0x3B21C
+    .global PrepareResources__22GameSceneWeatherEffectR16HardwareDmaQueue
+    .thumb_func
+PrepareResources__22GameSceneWeatherEffectR16HardwareDmaQueue:
+    .incbin "baserom_jp.gba", 0x3B29C, 0x3B41C - 0x3B29C
     .global UpdateParticles__22GameSceneWeatherEffect
     .thumb_func
 UpdateParticles__22GameSceneWeatherEffect:
     .incbin "baserom_jp.gba", 0x3B41C, 0x3B44C - 0x3B41C
     .word gWorldWeatherParticleMotion
-    .incbin "baserom_jp.gba", 0x3B450, 0x3B6CC - 0x3B450
+    .incbin "baserom_jp.gba", 0x3B450, 0x3B4DC - 0x3B450
+    .global Draw__22GameSceneWeatherEffectP21WorldSpriteDrawBuffer
+    .thumb_func
+Draw__22GameSceneWeatherEffectP21WorldSpriteDrawBuffer:
+    .incbin "baserom_jp.gba", 0x3B4DC, 0x3B6CC - 0x3B4DC
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_jp.gba", 0x3B6D0, 0x3B718 - 0x3B6D0
     .word gText_EmptyUiLabel
@@ -3029,6 +3037,9 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gLinkCommunicationCharacterCodeTable
     .incbin "baserom_jp.gba", 0x993D4, 0x99440 - 0x993D4
     .word gLinkCommunicationCharacterCodeTable
+    .global WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState
+    .thumb_func
+WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState:
     .incbin "baserom_jp.gba", 0x99444, 0x998A8 - 0x99444
     .word gUiNavigationArrowArchive
     .word gUiHandCursorArchive
@@ -3619,7 +3630,15 @@ GetMapData:
     .global __19GameSceneSpriteBaseP14GameObjectBaseUii
     .thumb_func
 __19GameSceneSpriteBaseP14GameObjectBaseUii:
-    .incbin "baserom_jp.gba", 0xA93B4, 0xA9674 - 0xA93B4
+    .incbin "baserom_jp.gba", 0xA93B4, 0xA9480 - 0xA93B4
+    .global QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange
+    .thumb_func
+QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange:
+    .incbin "baserom_jp.gba", 0xA9480, 0xA95B8 - 0xA9480
+    .global UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc
+    .thumb_func
+UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc:
+    .incbin "baserom_jp.gba", 0xA95B8, 0xA9674 - 0xA95B8
     .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib
     .thumb_func
 __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib:
@@ -4020,7 +4039,11 @@ _._18WorldSpriteEffects:
     .global Update__18WorldSpriteEffects
     .thumb_func
 Update__18WorldSpriteEffects:
-    .incbin "baserom_jp.gba", 0xB000C, 0xB1300 - 0xB000C
+    .incbin "baserom_jp.gba", 0xB000C, 0xB009C - 0xB000C
+    .global Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue
+    .thumb_func
+Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
+    .incbin "baserom_jp.gba", 0xB009C, 0xB1300 - 0xB009C
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:
@@ -4943,11 +4966,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1844C, 0x190F4 - 0x1844C
-    .word gFarmHouseUpgradeDrawPositions
-    .incbin "baserom_us.gba", 0x190F8, 0x191E0 - 0x190F8
-    .word gFarmHouseUpgradeDrawPositions
-    .incbin "baserom_us.gba", 0x191E4, 0x1A2C0 - 0x191E4
+    .incbin "baserom_us.gba", 0x19D14, 0x1A2C0 - 0x19D14
     .global UpdateWorldTimeOfDayPalettes
     .thumb_func
 UpdateWorldTimeOfDayPalettes:
@@ -5332,17 +5351,29 @@ __22EntityAuxiliarySpritesP14GameObjectBase:
     .global _._22EntityAuxiliarySprites
     .thumb_func
 _._22EntityAuxiliarySprites:
-    .incbin "baserom_us.gba", 0x3AF78, 0x3B3A8 - 0x3AF78
+    .incbin "baserom_us.gba", 0x3AF78, 0x3AFD8 - 0x3AF78
+    .global PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue
+    .thumb_func
+PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue:
+    .incbin "baserom_us.gba", 0x3AFD8, 0x3B3A8 - 0x3AFD8
     .global _._22GameSceneWeatherEffect
     .thumb_func
 _._22GameSceneWeatherEffect:
-    .incbin "baserom_us.gba", 0x3B3A8, 0x3B5A8 - 0x3B3A8
+    .incbin "baserom_us.gba", 0x3B3A8, 0x3B428 - 0x3B3A8
+    .global PrepareResources__22GameSceneWeatherEffectR16HardwareDmaQueue
+    .thumb_func
+PrepareResources__22GameSceneWeatherEffectR16HardwareDmaQueue:
+    .incbin "baserom_us.gba", 0x3B428, 0x3B5A8 - 0x3B428
     .global UpdateParticles__22GameSceneWeatherEffect
     .thumb_func
 UpdateParticles__22GameSceneWeatherEffect:
     .incbin "baserom_us.gba", 0x3B5A8, 0x3B5D8 - 0x3B5A8
     .word gWorldWeatherParticleMotion
-    .incbin "baserom_us.gba", 0x3B5DC, 0x3B858 - 0x3B5DC
+    .incbin "baserom_us.gba", 0x3B5DC, 0x3B668 - 0x3B5DC
+    .global Draw__22GameSceneWeatherEffectP21WorldSpriteDrawBuffer
+    .thumb_func
+Draw__22GameSceneWeatherEffectP21WorldSpriteDrawBuffer:
+    .incbin "baserom_us.gba", 0x3B668, 0x3B858 - 0x3B668
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_us.gba", 0x3B85C, 0x3B8A4 - 0x3B85C
     .word gText_EmptyUiLabel
@@ -7976,6 +8007,9 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gLinkCommunicationCharacterCodeTable
     .incbin "baserom_us.gba", 0x998BC, 0x99924 - 0x998BC
     .word gLinkCommunicationCharacterCodeTable
+    .global WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState
+    .thumb_func
+WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState:
     .incbin "baserom_us.gba", 0x99928, 0x99D8C - 0x99928
     .word gUiNavigationArrowArchive
     .word gUiHandCursorArchive
@@ -8568,7 +8602,15 @@ GetMapData:
     .global __19GameSceneSpriteBaseP14GameObjectBaseUii
     .thumb_func
 __19GameSceneSpriteBaseP14GameObjectBaseUii:
-    .incbin "baserom_us.gba", 0xA9974, 0xA9C34 - 0xA9974
+    .incbin "baserom_us.gba", 0xA9974, 0xA9A40 - 0xA9974
+    .global QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange
+    .thumb_func
+QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange:
+    .incbin "baserom_us.gba", 0xA9A40, 0xA9B78 - 0xA9A40
+    .global UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc
+    .thumb_func
+UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc:
+    .incbin "baserom_us.gba", 0xA9B78, 0xA9C34 - 0xA9B78
     .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib
     .thumb_func
 __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib:
@@ -8969,7 +9011,11 @@ _._18WorldSpriteEffects:
     .global Update__18WorldSpriteEffects
     .thumb_func
 Update__18WorldSpriteEffects:
-    .incbin "baserom_us.gba", 0xB05CC, 0xB18C0 - 0xB05CC
+    .incbin "baserom_us.gba", 0xB05CC, 0xB065C - 0xB05CC
+    .global Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue
+    .thumb_func
+Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
+    .incbin "baserom_us.gba", 0xB065C, 0xB18C0 - 0xB065C
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:

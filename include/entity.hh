@@ -21,7 +21,28 @@ struct EntityUpdateContext {
         : input(state), minute_advanced(advanced) {}
 };
 
-struct EntityDrawContext;
+// The world supplies shared queues/buffer and two signed camera pixels.
+struct HardwareDmaQueue;
+struct HardwareDisplayState;
+struct WorldSpriteDrawBuffer;
+struct EntityDrawContext {
+    void Set(HardwareDmaQueue * queue, HardwareDisplayState * display,
+        WorldSpriteDrawBuffer * buffer, i32 camera_x, i32 camera_y)
+    {
+        this->queue = queue;
+        this->display = display;
+        this->buffer = buffer;
+        this->camera_x = camera_x;
+        this->camera_y = camera_y;
+    }
+
+    HardwareDmaQueue * queue;
+    HardwareDisplayState * display;
+    WorldSpriteDrawBuffer * buffer;
+    i16 camera_x;
+    i16 camera_y;
+};
+
 struct AEntity;
 
 #include "entity_visual_controller.hh"

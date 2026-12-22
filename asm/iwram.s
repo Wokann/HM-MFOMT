@@ -1,5 +1,7 @@
     .text
     .balign 4
+    .global SubmitWorldSpriteRecords
+SubmitWorldSpriteRecords:
 .ifdef REGION_JP
     .incbin "baserom_jp.gba", 0x9E02B0, 0x9E072C - 0x9E02B0
     .global DispatchInterrupt

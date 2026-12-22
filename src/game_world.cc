@@ -1,3 +1,4 @@
+#include "utility/algorithm.hh"
 #include "new.hh"
 #include "prelude.h"
 #include "thumb_register_scope.h"
@@ -6,8 +7,12 @@
 #include "calendar.hh"
 #include <new>
 #include <iterator>
+#include "hardware_dma.hh"
+#include "hardware_dma_queue.hh"
+#include "world_sprite_buffer.hh"
 #include "game_state.hh"
 #include "field_item_data.hh"
+#include "animal_data.hh"
 #include "constants/animations.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
@@ -17,6 +22,7 @@
 #include "constants/weather.h"
 #include "mfomt_scripts.h"
 #include "game_scene_script_queue.hh"
+#include "gbaio.h"
 #include "game_scene.hh"
 #include "game_scene_controller.hh"
 #include "game_scene_state.hh"
@@ -460,4 +466,296 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
     if (GetFarmerFatigue(save->farmer) != previous_condition && scene->IsBackgroundMusicActive()
         && !save->event_state.HasRegisteredEvents())
         UpdateWorldBackgroundAudio(*this);
+}
+
+static inline u32 WorldSpritePriority(u32 layer, u32 index)
+{
+    // Keep the four priority fields separate until agbcp allocates the draw buffer.
+    do {
+        layer = (layer & 3) << (index * 2);
+    } while (0);
+    return layer;
+}
+
+static inline u32 WorldSpritePriorities(u32 layer)
+{
+    return WorldSpritePriority(layer, 0) | WorldSpritePriority(layer, 1)
+        | WorldSpritePriority(layer, 2) | WorldSpritePriority(layer, 3);
+}
+
+// Keep the selected sprite separate from the slot while evaluating both camera coordinates.
+static inline GameSceneGroupSprite * WorldIconSprite(GameSceneGroupSprite * sprite)
+{
+    return sprite;
+}
+
+static inline void DrawWorldEventIcon(GameSceneGroupSprite * sprite,
+    GameSceneSpriteDrawContext const & context, i32 x, i32 y, u32 layer, i32 order)
+{
+    u32 priorities = (layer << 2) | layer | (layer << 4) | (layer << 6);
+    sprite->Draw(context, x, y, priorities, order, 1);
+}
+
+static inline void UploadWorldPalettes(GameScenePaletteCache & cache, HardwareDmaQueue * queue, u32 tinted)
+{
+    for (u32 i = 0, count = cache.used_slots; i < count; ++i) {
+        GameScenePaletteSlot * slots = cache.slot_pool.entries;
+        GameScenePaletteSlot & entry = slots[i];
+        if (static_cast<u8>(entry.resource_index) >> 7)
+            continue;
+        i32 const index = entry.resource_index;
+        GameScenePaletteResource * resources = cache.resources;
+        GameScenePaletteResource & palette = resources[index];
+        if (!palette.palette_dirty && entry.uploaded)
+            continue;
+        IndexedResourcePaletteBank * source = &palette.blended_palette;
+        if (!tinted)
+            source = &palette.base_palette;
+        QueueHardwareDmaTransfer(queue, source, OBJ_PLTT_BANKS[entry.palette_bank], PLTT_SIZE_4BPP);
+        palette.palette_dirty = false;
+        if (!entry.uploaded && !(static_cast<u8>(entry.resource_index) >> 7))
+            entry.uploaded = true;
+    }
+}
+
+static inline void DrawWorldLandingSprite(WorldItemLandingGraphic & item,
+    GameSceneSpriteDrawContext const & sprites, i32 x, i32 y)
+{
+    if (item.HasSprite()) {
+        if (item.timed) {
+            if (item.flicker_phase > 2)
+                item.sprite->Draw(sprites, item.position.x - x, item.position.y - y,
+                    WorldSpritePriorities(2), 0x8000 - item.position.y);
+        } else {
+            item.sprite->Draw(sprites, item.position.x - x, item.position.y - y,
+                WorldSpritePriorities(2), 0x8000 - item.position.y);
+        }
+    }
+}
+
+void GameSceneWorld::Draw(GameObjectDrawContext const & context)
+{
+    FillN(data.palette_cache.encoded_palette_banks,
+        static_cast<i32>(ARRAY_COUNT(data.palette_cache.encoded_palette_banks)), 0);
+
+    EntityAuxiliarySprites * auxiliary = data.entity_auxiliary_sprites.Get();
+    HardwareDmaQueue * queue = context.queue;
+    if (auxiliary->resources_pending) {
+        auxiliary->PrepareResources(*queue);
+        auxiliary->resources_pending = 0;
+    }
+
+    GameSceneWeatherEffect * weather = weather_effect.Get();
+    if (weather) {
+        queue = context.queue;
+        if (weather->resources_need_upload) {
+            weather->PrepareResources(*queue);
+            weather->resources_need_upload = 0;
+        }
+    }
+
+    data.map->Draw(*context.queue, *context.display, *context.commands);
+    data.palette_cache.BeginFrame();
+
+    u32 capacity = 124 - context.sprites->sprite_count;
+    if (capacity <= 128) {
+        WorldSpriteDrawBuffer batch;
+        EntityDrawContext draw;
+        draw.Set(context.queue, context.display, &batch, GetCameraX(), GetCameraY());
+        AEntity ** head = data.entities;
+        AEntity ** entities = head;
+        if (*entities)
+            (*entities)->Draw(draw);
+        if (weather_effect.Get())
+            weather_effect->Draw(&batch);
+        if (data.sprite_effects.Get())
+            data.sprite_effects->Draw(&batch, *draw.queue);
+
+        GameSceneSpriteDrawContext sprites(draw.queue, draw.buffer);
+        GameSceneIndexedSprite * fireplace = fireplace_sprite.Get();
+        if (fireplace) {
+            if (fireplace->UpdateAnimation().flags.wrapped && fireplace_animation_pending) {
+                fireplace_animation_pending = 0;
+                fireplace_sprite->SetAnimation(1);
+            }
+            switch (static_cast<i32>(vfunc_14()) - MAP_POULTRY_FARM_HOUSE_1F) {
+            case MAP_FARMHOUSE - MAP_POULTRY_FARM_HOUSE_1F:
+                fireplace_sprite->Draw(sprites, 48 - GetCameraX(), 48 - GetCameraY(),
+                    WorldSpritePriorities(3), 0x1FFFFFF);
+                break;
+            case MAP_MOUNTAIN_COTTAGE - MAP_POULTRY_FARM_HOUSE_1F:
+                fireplace_sprite->Draw(sprites, 104 - GetCameraX(), 48 - GetCameraY(),
+                    WorldSpritePriorities(3), 0x1FFFFFF);
+                break;
+            case MAP_TOWN_COTTAGE - MAP_POULTRY_FARM_HOUSE_1F:
+                fireplace_sprite->Draw(sprites, 24 - GetCameraX(), 48 - GetCameraY(),
+                    WorldSpritePriorities(3), 0x1FFFFFF);
+                break;
+            case MAP_POULTRY_FARM_HOUSE_1F - MAP_POULTRY_FARM_HOUSE_1F:
+                fireplace_sprite->Draw(sprites, 56 - GetCameraX(), 48 - GetCameraY(),
+                    WorldSpritePriorities(3), 0x1FFFFFF);
+                break;
+            case MAP_BASIL_HOUSE_2F - MAP_POULTRY_FARM_HOUSE_1F:
+                fireplace_sprite->Draw(sprites, 104 - GetCameraX(), 48 - GetCameraY(),
+                    WorldSpritePriorities(3), 0x1FFFFFF);
+                break;
+            }
+        }
+
+        GameSceneIndexedSprite * beach = beach_house_sprite.Get();
+        if (beach) {
+            beach->UpdateAnimation();
+            beach_house_sprite->Draw(sprites, 88 - GetCameraX(), 16 - GetCameraY(),
+                WorldSpritePriorities(2), 0x1FFFFFF);
+        }
+        for (u32 i = 0; i < ARRAY_COUNT(hill_seasonal_sprites); ++i) {
+            SmartPtr<GameSceneIndexedSprite> * slot = &hill_seasonal_sprites[i];
+            if (slot->Get()) {
+                i32 x = 888 + i * 40;
+                slot->Get()->Draw(sprites, x - GetCameraX(), 480 - GetCameraY(), 0x55, 0x1FFFFFF);
+            }
+        }
+        if (winter_and_fireplace_sprites[0].Get()) {
+            switch (static_cast<i32>(vfunc_14())) {
+            case MAP_SOUTH_SIDE_TOWN:
+                winter_and_fireplace_sprites[0]->Draw(sprites, 556 - GetCameraX(), 134 - GetCameraY(),
+                    WorldSpritePriorities(1), 0x1FFFFFF);
+                break;
+            case MAP_FOREST:
+                winter_and_fireplace_sprites[0]->Draw(sprites, 620 - GetCameraX(), 118 - GetCameraY(),
+                    WorldSpritePriorities(1), 0x1FFFFFF);
+                break;
+            case MAP_MOTHERS_HILL_MIDDLE:
+                winter_and_fireplace_sprites[0]->Draw(sprites, 352 - GetCameraX(), 35 - GetCameraY(),
+                    WorldSpritePriorities(1), 0x1FFFFFF);
+                break;
+            case MAP_FARM:
+                winter_and_fireplace_sprites[0]->Draw(sprites, 136 - GetCameraX(), 35 - GetCameraY(),
+                    WorldSpritePriorities(1), 0x1FFFFFF);
+                break;
+            }
+        }
+        if (winter_and_fireplace_sprites[1].Get())
+            winter_and_fireplace_sprites[1]->Draw(sprites, 565 - GetCameraX(), 19 - GetCameraY(),
+                WorldSpritePriorities(1), 0x1FFFFFF);
+
+        GameSceneIndexedSprite * television;
+        // Keep the television handle live across the animation and house-level calls.
+        THUMB_REGISTER_SCOPE(3, television = television_sprite.Get());
+        if (television) {
+            television->UpdateAnimation();
+            u32 level = save->farm.farm_house.GetUpgradeLevel();
+            switch (static_cast<i32>(vfunc_14())) {
+            case MAP_FARMHOUSE:
+                television_sprite->Draw(sprites, gFarmHouseUpgradeDrawPositions[level].x * 8 - GetCameraX(),
+                    gFarmHouseUpgradeDrawPositions[level].y * 8 - GetCameraY(),
+                    WorldSpritePriorities(2), 0x1FFFFFF);
+                break;
+            case MAP_TOWN_COTTAGE:
+                television_sprite->Draw(sprites, gFarmHouseUpgradeDrawPositions[0].x * 8 - GetCameraX(),
+                    gFarmHouseUpgradeDrawPositions[0].y * 8 - GetCameraY(),
+                    WorldSpritePriorities(2), 0x1FFFFFF);
+                break;
+            }
+        }
+
+        if (vase_sprite.Get() && vfunc_14() == MAP_FARMHOUSE) {
+            switch (save->farm.farm_house.GetUpgradeLevel()) {
+            case 0:
+                vase_sprite->Draw(sprites, 160 - GetCameraX(), 48 - GetCameraY(),
+                    WorldSpritePriorities(2), 0x1FFFFFF);
+                break;
+            case 1:
+                vase_sprite->Draw(sprites, 280 - GetCameraX(), 48 - GetCameraY(),
+                    WorldSpritePriorities(2), 0x1FFFFFF);
+                break;
+            case 2:
+                vase_sprite->Draw(sprites, 344 - GetCameraX(), 48 - GetCameraY(),
+                    WorldSpritePriorities(2), 0x1FFFFFF);
+                break;
+            }
+        }
+
+        if (data.item_landing_graphic.HasSprite()) {
+            WorldItemLandingGraphic & item = data.item_landing_graphic;
+            if (item.timed) {
+                if (--item.remaining_frames == 0)
+                    item.sprite = nullptr;
+                else
+                    item.sprite->UpdateAnimation();
+                item.flicker_phase = (item.flicker_phase + 1) & 7;
+            } else if (item.sprite->UpdateAnimation().flags.wrapped) {
+                item.sprite = nullptr;
+            }
+
+            i32 x = GetCameraX();
+            i32 y = GetCameraY();
+            DrawWorldLandingSprite(data.item_landing_graphic, sprites, x, y);
+        }
+
+        for (u32 i = 0; i < ARRAY_COUNT(farm_moles); ++i) {
+            if (farm_moles[i].status.state == MOLE_ACTIVE) {
+                i32 x = farm_moles[i].tile.x * 8 + 8;
+                i32 y = farm_moles[i].tile.y * 8 + 8;
+                GameSceneIndexedSprite * sprite = farm_moles[i].sprite.Get();
+                i32 draw_x = x - GetCameraX();
+                i32 draw_y = y - GetCameraY();
+                sprite->Draw(sprites, draw_x, draw_y, 0xAA, 0x8000 - y);
+            }
+        }
+
+        GameSceneScriptController * script = gCurrentGameSceneScriptController;
+        u32 icon_count = ARRAY_COUNT(event_icon_sprites.slots);
+        for (u32 i = 0; i < icon_count; ++i) {
+            GameSceneEventIconRecord & icon = script->event_icon_records[i];
+            if (icon.State() == 1 && icon.location.map == vfunc_14()) {
+                i32 x = icon.location.GetX();
+                i32 y = icon.location.y;
+                u32 layer = icon.layer;
+                GameSceneGroupSprite * sprite = event_icon_sprites[i].Get();
+                i32 draw_x = x - GetCameraX();
+                i32 draw_y = y - GetCameraY();
+                DrawWorldEventIcon(WorldIconSprite(sprite), sprites, draw_x, draw_y, layer, 0x8000 - y);
+            }
+        }
+
+        // Resume at the first deferred entity. The head has already drawn this frame.
+        u32 cursor = data.entity_draw_cursor;
+        u32 limit = ARRAY_COUNT(data.entities);
+        if (cursor >= limit)
+            cursor = 0;
+        AEntity ** const & base = entities;
+        AEntity ** start = base + cursor;
+        AEntity ** end = data.EntitiesEnd();
+        AEntity ** it = start;
+        if (batch.count >= capacity) {
+            cursor = it - entities;
+        } else {
+            do {
+                if (it != head) {
+                    AEntity * entity = *it;
+                    if (entity) {
+                        // Limit the context borrow to the virtual call so the loop cursor stays live.
+                        EntityDrawContext * current;
+                        entity->Draw(*(current = &draw));
+                        current = nullptr;
+                    }
+                }
+                if (++it == end)
+                    it = entities;
+                if (it == start)
+                    break;
+                if (batch.count >= capacity) {
+                    cursor = it - entities;
+                    break;
+                }
+            } while (true);
+        }
+        data.entity_draw_cursor = cursor;
+        batch.WriteSprites(*context.sprites);
+    }
+
+    MapData const * map = GetMapData(data.map->map_data_id);
+    UploadWorldPalettes(data.palette_cache, context.queue, map->environment ^ 1);
+    data.palette_cache.ReleaseUnusedSlots();
 }
