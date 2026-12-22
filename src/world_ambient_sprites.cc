@@ -417,5 +417,3 @@ extern "C" WorldAmbientSpawnWeights const gWorldAmbientNightSpawnWeights[] ALIGN
     { { 0, 0, 70, 0 }, 3 },
     { { 0, 25, 0, 0 }, 3 },
 };
-
-extern char const gWorldAmbientEntityLifetimesBadAlloc[] = "bad_alloc";

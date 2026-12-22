@@ -139,6 +139,10 @@ $(addprefix $(BUILD)/src/, \
     new_game_identity_lifetimes.o new_game_name_input.o new_game_name_input_lifetimes.o): CXXFLAGS += -fno-weak
 
 $(addprefix $(BUILD)/src/, \
+    animal_actor_lifetimes.o farming_tutorial_player_lifetimes.o player_actor_lifetimes.o scene_sprite_indexed.o \
+    entity_actor_lifetimes.o harvest_sprite_actor_lifetimes.o npc_actor_lifetimes.o world_prop_lifetimes.o \
+    world_ambient_behaviors.o scene_text_variable_lifetimes.o farming_tutorial_callbacks.o farming_tutorial.o \
+    ui_text_window_commands.o hardware_dma_copy_commands.o main_menu_widget_lifetimes.o script_engine_lifetimes.o \
     town_map_transition.o town_map_transition_lifetimes.o scene_menu_transitions.o town_map_selection.o \
     scene_clock_transition.o scene_clock_transition_lifetimes.o game_scene_return.o game_scene_return_lifetimes.o \
     gamecube_link_scene.o gamecube_link_scene_lifetimes.o status_screen_transitions.o scene_sprite_group.o game_object.o \
@@ -146,6 +150,7 @@ $(addprefix $(BUILD)/src/, \
     hardware_blend.o hardware_interrupt_guard.o hardware_blend_tables.o resource_archive.o \
     hardware_context_commands.o ui_state.o font_draw.o scroll_state.o font_decimal.o scene_minigames.o name_entry.o): CXXFLAGS += -fno-weak
 $(addprefix $(BUILD)/src/, \
+    map_clock_status_lifetimes.o entity_visual_controller.o script_engine_base_tables.o \
     game_scene.o game_scene_tables.o game_scene_state.o game_scene_state_tables.o game_world_tables.o \
     game_scene_controller_tables.o game_world.o game_world_interface.o \
     hardware_manager_tables.o hardware_context.o hardware_context_tables.o \

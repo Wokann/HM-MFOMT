@@ -29,6 +29,7 @@ struct IndexedResourceEntry
 };
 
 EXTERN_C
+// Each resource defines its own array sizes. Only the loader needs the byte layout.
 extern struct ActorsArchive const gActorIndexedResourceArchive;
 extern struct BeachHouseSpritesArchive const gWorldBeachHouseSpriteArchive;
 extern struct BlacksmithCheeseMakerArchive const gBlacksmithCheeseMakerArchive;
@@ -63,6 +64,7 @@ extern struct GoldenSwirlArchive const gMinigameGoldenSwirlArchive;
 extern struct HandCursorArchive const gUiHandCursorArchive;
 extern struct HeartIndicatorArchive const gUiHeartIndicatorArchive;
 extern struct IntroSpritesArchive const gIntroSceneSmallIndexedArchive;
+extern struct MainMenuArchive const gMainMenuSpriteResourceArchive;
 extern struct MenuSelectionHighlightArchive const gMenuSelectionHighlightArchive;
 extern struct MinigameAnimalCareFeedArchive const gAnimalCareFeedSpriteArchive;
 extern struct MinigameClearBannerArchive const gMinigameClearBannerArchive;

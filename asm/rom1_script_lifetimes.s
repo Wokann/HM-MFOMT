@@ -1,7 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xE8F34, 0xE8F40 - 0xE8F34
     .global FormatUnsignedDecimal
     .thumb_func
 FormatUnsignedDecimal:
@@ -154,7 +153,6 @@ InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResource
 ClearNodes__25GameSceneMenuCommandQueue:
     .incbin "baserom_jp.gba", 0xED8BC, 0xEDA1C - 0xED8BC
 .else
-    .incbin "baserom_us.gba", 0xE9424, 0xE9430 - 0xE9424
     .global FormatUnsignedDecimal
     .thumb_func
 FormatUnsignedDecimal:

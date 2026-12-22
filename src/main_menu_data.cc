@@ -22,4 +22,17 @@ char const * const gMenuEntryLabels[7] = {
     gText_Menu_Tutorial,
 };
 
-extern char const gMainMenuDataBadAlloc[] = "bad_alloc";
+// This implementation allocates the menu's actual sprite owners.
+#include <new>
+
+MainMenuData::MainMenuData()
+    : archive(&gMainMenuSpriteResourceArchive),
+      cursor(new MainMenuSpriteResource(&archive, 7, 256))
+{
+    for (u32 i = 0; i < 7; ++i)
+        icons[i] = new MainMenuSpriteResource(&archive, gMenuEntryIds[i], 256);
+}
+
+MainMenuData::~MainMenuData()
+{
+}

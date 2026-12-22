@@ -1,0 +1,5 @@
+#pragma implementation "wild_dog_actor.hh"
+#pragma implementation "animal_actor_lifetimes.hh"
+#include "animal_actor_lifetimes.hh"
+#include "animal_actor.hh"
+#include "wild_dog_actor.hh"
