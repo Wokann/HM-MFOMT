@@ -5,7 +5,11 @@
     .global FormatUnsignedDecimal
     .thumb_func
 FormatUnsignedDecimal:
-    .incbin "baserom_jp.gba", 0xE8F40, 0xE95B8 - 0xE8F40
+    .incbin "baserom_jp.gba", 0xE8F40, 0xE90A0 - 0xE8F40
+    .global _._15UiTextRowOutput
+    .thumb_func
+_._15UiTextRowOutput:
+    .incbin "baserom_jp.gba", 0xE90A0, 0xE95B8 - 0xE90A0
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
     .word gHorseRacePrizeCatalog
@@ -50,7 +54,11 @@ FormatUnsignedDecimal:
     .global FormatUnsignedDecimal
     .thumb_func
 FormatUnsignedDecimal:
-    .incbin "baserom_us.gba", 0xE9430, 0xE9AA8 - 0xE9430
+    .incbin "baserom_us.gba", 0xE9430, 0xE9590 - 0xE9430
+    .global _._15UiTextRowOutput
+    .thumb_func
+_._15UiTextRowOutput:
+    .incbin "baserom_us.gba", 0xE9590, 0xE9AA8 - 0xE9590
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
     .word gHorseRacePrizeCatalog

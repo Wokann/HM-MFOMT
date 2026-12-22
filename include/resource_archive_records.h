@@ -31,7 +31,9 @@ struct IndexedResourceEntry
 EXTERN_C
 extern struct ActorsArchive const gActorIndexedResourceArchive;
 extern struct ClockIndicatorsArchive const gMapClockStatusHudSpriteArchive;
+extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;
 extern struct HandCursorArchive const gUiHandCursorArchive;
+extern struct HeartIndicatorArchive const gUiHeartIndicatorArchive;
 extern struct IntroSpritesArchive const gIntroSceneSmallIndexedArchive;
 extern struct ObjectIconsArchive const gCommonIndexedResourceArchive;
 EXTERN_C_END

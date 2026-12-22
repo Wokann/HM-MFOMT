@@ -1,95 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x51500, 0x518E0 - 0x51500
-    .word gUiSharedTileByteCount
-    .word gUiSharedTiles
-    .incbin "baserom_jp.gba", 0x518E8, 0x51900 - 0x518E8
-    .word gUiHandCursorArchive
-    .word gDialogueChoiceCursorArchive
-    .incbin "baserom_jp.gba", 0x51908, 0x5190C - 0x51908
-    .word gUiHeartIndicatorArchive
-    .incbin "baserom_jp.gba", 0x51910, 0x527F8 - 0x51910
-    .word gUiTextLayoutPositionTable
-    .incbin "baserom_jp.gba", 0x527FC, 0x5292C - 0x527FC
-    .word gUiTextLayoutPositionTable
-    .incbin "baserom_jp.gba", 0x52930, 0x529A8 - 0x52930
-    .word gUiTextLayoutPositionTable
-    .incbin "baserom_jp.gba", 0x529AC, 0x52A6C - 0x529AC
-    .word gUiTextLayoutPositionTable
-    .incbin "baserom_jp.gba", 0x52A70, 0x52F38 - 0x52A70
-    .global __12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection
-    .thumb_func
-__12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection:
-    .incbin "baserom_jp.gba", 0x52F38, 0x52F84 - 0x52F38
-    .global _._12UiStateOwner
-    .thumb_func
-_._12UiStateOwner:
-    .incbin "baserom_jp.gba", 0x52F84, 0x52FAC - 0x52F84
-    .global GetState__C12UiStateOwner
-    .thumb_func
-GetState__C12UiStateOwner:
-    .incbin "baserom_jp.gba", 0x52FAC, 0x52FB4 - 0x52FAC
-    .global Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot
-    .thumb_func
-Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot:
-    .incbin "baserom_jp.gba", 0x52FB4, 0x52FD4 - 0x52FB4
-    .global OpenUiWindow
-    .thumb_func
-OpenUiWindow:
-    .incbin "baserom_jp.gba", 0x52FD4, 0x52FE0 - 0x52FD4
-    .global OpenUiWindowImmediately
-    .thumb_func
-OpenUiWindowImmediately:
-    .incbin "baserom_jp.gba", 0x52FE0, 0x52FEC - 0x52FE0
-    .global CloseUiWindow
-    .thumb_func
-CloseUiWindow:
-    .incbin "baserom_jp.gba", 0x52FEC, 0x53040 - 0x52FEC
-    .global SetUiWindowTextAtSpeedWithVariables
-    .thumb_func
-SetUiWindowTextAtSpeedWithVariables:
-    .incbin "baserom_jp.gba", 0x53040, 0x53068 - 0x53040
-    .global GetChoiceResult__C12UiStateOwner
-    .thumb_func
-GetChoiceResult__C12UiStateOwner:
-    .incbin "baserom_jp.gba", 0x53068, 0x53084 - 0x53068
-    .global SetUiWindowChoices
-    .thumb_func
-SetUiWindowChoices:
-    .incbin "baserom_jp.gba", 0x53084, 0x530A8 - 0x53084
-    .global SetUiWindowPromptChoices
-    .thumb_func
-SetUiWindowPromptChoices:
-    .incbin "baserom_jp.gba", 0x530A8, 0x530C8 - 0x530A8
-    .global ShowPortrait__C12UiStateOwnerUi
-    .thumb_func
-ShowPortrait__C12UiStateOwnerUi:
-    .incbin "baserom_jp.gba", 0x530C8, 0x530D4 - 0x530C8
-    .global HideUiWindowPortrait
-    .thumb_func
-HideUiWindowPortrait:
-    .incbin "baserom_jp.gba", 0x530D4, 0x530E0 - 0x530D4
-    .global SetUiWindowNameplate
-    .thumb_func
-SetUiWindowNameplate:
-    .incbin "baserom_jp.gba", 0x530E0, 0x530EC - 0x530E0
-    .global HideUiWindowNameplate
-    .thumb_func
-HideUiWindowNameplate:
-    .incbin "baserom_jp.gba", 0x530EC, 0x530F8 - 0x530EC
-    .global ShowHeartIndicator__C12UiStateOwnerUi
-    .thumb_func
-ShowHeartIndicator__C12UiStateOwnerUi:
-    .incbin "baserom_jp.gba", 0x530F8, 0x53104 - 0x530F8
-    .global HideHeartIndicator__C12UiStateOwner
-    .thumb_func
-HideHeartIndicator__C12UiStateOwner:
-    .incbin "baserom_jp.gba", 0x53104, 0x53110 - 0x53104
-    .global ClearUiStateLowFlags
-    .thumb_func
-ClearUiStateLowFlags:
-    .incbin "baserom_jp.gba", 0x53110, 0x53598 - 0x53110
     .global DrawUiTextWindowBorder
     .thumb_func
 DrawUiTextWindowBorder:
@@ -4131,13 +4042,48 @@ AcquirePaletteBank__21GameScenePaletteCacheUi:
 IsWeddingDateUnavailable:
     .incbin "baserom_jp.gba", 0xB2840, 0xB2888 - 0xB2840
     .word gWeddingUnavailableDates
+    .global __20UiPortraitGroupOwner
+    .thumb_func
+__20UiPortraitGroupOwner:
     .incbin "baserom_jp.gba", 0xB288C, 0xB2908 - 0xB288C
     .word gPortraitIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xB290C, 0xB298C - 0xB290C
+    .incbin "baserom_jp.gba", 0xB290C, 0xB2910 - 0xB290C
+    .global _._20UiPortraitGroupOwner
+    .thumb_func
+_._20UiPortraitGroupOwner:
+    .incbin "baserom_jp.gba", 0xB2910, 0xB2930 - 0xB2910
+    .global Set__20UiPortraitGroupOwnerUi
+    .thumb_func
+Set__20UiPortraitGroupOwnerUi:
+    .incbin "baserom_jp.gba", 0xB2930, 0xB298C - 0xB2930
     .word gPortraitIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xB2990, 0xB29C8 - 0xB2990
+    .incbin "baserom_jp.gba", 0xB2990, 0xB2994 - 0xB2990
+    .global Get__C20UiPortraitGroupOwner
+    .thumb_func
+Get__C20UiPortraitGroupOwner:
+    .incbin "baserom_jp.gba", 0xB2994, 0xB29AC - 0xB2994
+    .global GetUiPortraitCount
+    .thumb_func
+GetUiPortraitCount:
+    .incbin "baserom_jp.gba", 0xB29AC, 0xB29C8 - 0xB29AC
     .word gPortraitIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xB29CC, 0xB2FD0 - 0xB29CC
+    .incbin "baserom_jp.gba", 0xB29CC, 0xB29D0 - 0xB29CC
+    .global __12UiTextStream
+    .thumb_func
+__12UiTextStream:
+    .incbin "baserom_jp.gba", 0xB29D0, 0xB29E8 - 0xB29D0
+    .global SetUiTextStreamText
+    .thumb_func
+SetUiTextStreamText:
+    .incbin "baserom_jp.gba", 0xB29E8, 0xB2A00 - 0xB29E8
+    .global SetUiTextStreamSpeed
+    .thumb_func
+SetUiTextStreamSpeed:
+    .incbin "baserom_jp.gba", 0xB2A00, 0xB2A04 - 0xB2A00
+    .global UpdateUiTextStream
+    .thumb_func
+UpdateUiTextStream:
+    .incbin "baserom_jp.gba", 0xB2A04, 0xB2FD0 - 0xB2A04
     .word gMinigameStartBannerArchive
     .incbin "baserom_jp.gba", 0xB2FD4, 0xB2FD8 - 0xB2FD4
     .word gMinigamePauseBannerArchive
@@ -5051,95 +4997,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x51840, 0x51C20 - 0x51840
-    .word gUiSharedTileByteCount
-    .word gUiSharedTiles
-    .incbin "baserom_us.gba", 0x51C28, 0x51C40 - 0x51C28
-    .word gUiHandCursorArchive
-    .word gDialogueChoiceCursorArchive
-    .incbin "baserom_us.gba", 0x51C48, 0x51C4C - 0x51C48
-    .word gUiHeartIndicatorArchive
-    .incbin "baserom_us.gba", 0x51C50, 0x52B38 - 0x51C50
-    .word gUiTextLayoutPositionTable
-    .incbin "baserom_us.gba", 0x52B3C, 0x52C6C - 0x52B3C
-    .word gUiTextLayoutPositionTable
-    .incbin "baserom_us.gba", 0x52C70, 0x52CE8 - 0x52C70
-    .word gUiTextLayoutPositionTable
-    .incbin "baserom_us.gba", 0x52CEC, 0x52DAC - 0x52CEC
-    .word gUiTextLayoutPositionTable
-    .incbin "baserom_us.gba", 0x52DB0, 0x53278 - 0x52DB0
-    .global __12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection
-    .thumb_func
-__12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection:
-    .incbin "baserom_us.gba", 0x53278, 0x532C4 - 0x53278
-    .global _._12UiStateOwner
-    .thumb_func
-_._12UiStateOwner:
-    .incbin "baserom_us.gba", 0x532C4, 0x532EC - 0x532C4
-    .global GetState__C12UiStateOwner
-    .thumb_func
-GetState__C12UiStateOwner:
-    .incbin "baserom_us.gba", 0x532EC, 0x532F4 - 0x532EC
-    .global Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot
-    .thumb_func
-Update__C12UiStateOwnerP18HardwareInputStateP25HardwareSpriteBufferStateP20HardwareDisplayStateP18HardwareLinkedListP21HardwareInterruptListP23HardwareMusicPlayerSlot:
-    .incbin "baserom_us.gba", 0x532F4, 0x53314 - 0x532F4
-    .global OpenUiWindow
-    .thumb_func
-OpenUiWindow:
-    .incbin "baserom_us.gba", 0x53314, 0x53320 - 0x53314
-    .global OpenUiWindowImmediately
-    .thumb_func
-OpenUiWindowImmediately:
-    .incbin "baserom_us.gba", 0x53320, 0x5332C - 0x53320
-    .global CloseUiWindow
-    .thumb_func
-CloseUiWindow:
-    .incbin "baserom_us.gba", 0x5332C, 0x53380 - 0x5332C
-    .global SetUiWindowTextAtSpeedWithVariables
-    .thumb_func
-SetUiWindowTextAtSpeedWithVariables:
-    .incbin "baserom_us.gba", 0x53380, 0x533A8 - 0x53380
-    .global GetChoiceResult__C12UiStateOwner
-    .thumb_func
-GetChoiceResult__C12UiStateOwner:
-    .incbin "baserom_us.gba", 0x533A8, 0x533C4 - 0x533A8
-    .global SetUiWindowChoices
-    .thumb_func
-SetUiWindowChoices:
-    .incbin "baserom_us.gba", 0x533C4, 0x533E8 - 0x533C4
-    .global SetUiWindowPromptChoices
-    .thumb_func
-SetUiWindowPromptChoices:
-    .incbin "baserom_us.gba", 0x533E8, 0x53408 - 0x533E8
-    .global ShowPortrait__C12UiStateOwnerUi
-    .thumb_func
-ShowPortrait__C12UiStateOwnerUi:
-    .incbin "baserom_us.gba", 0x53408, 0x53414 - 0x53408
-    .global HideUiWindowPortrait
-    .thumb_func
-HideUiWindowPortrait:
-    .incbin "baserom_us.gba", 0x53414, 0x53420 - 0x53414
-    .global SetUiWindowNameplate
-    .thumb_func
-SetUiWindowNameplate:
-    .incbin "baserom_us.gba", 0x53420, 0x5342C - 0x53420
-    .global HideUiWindowNameplate
-    .thumb_func
-HideUiWindowNameplate:
-    .incbin "baserom_us.gba", 0x5342C, 0x53438 - 0x5342C
-    .global ShowHeartIndicator__C12UiStateOwnerUi
-    .thumb_func
-ShowHeartIndicator__C12UiStateOwnerUi:
-    .incbin "baserom_us.gba", 0x53438, 0x53444 - 0x53438
-    .global HideHeartIndicator__C12UiStateOwner
-    .thumb_func
-HideHeartIndicator__C12UiStateOwner:
-    .incbin "baserom_us.gba", 0x53444, 0x53450 - 0x53444
-    .global ClearUiStateLowFlags
-    .thumb_func
-ClearUiStateLowFlags:
-    .incbin "baserom_us.gba", 0x53450, 0x538D8 - 0x53450
     .global DrawUiTextWindowBorder
     .thumb_func
 DrawUiTextWindowBorder:
@@ -9184,13 +9041,48 @@ AcquirePaletteBank__21GameScenePaletteCacheUi:
 IsWeddingDateUnavailable:
     .incbin "baserom_us.gba", 0xB2E00, 0xB2E48 - 0xB2E00
     .word gWeddingUnavailableDates
+    .global __20UiPortraitGroupOwner
+    .thumb_func
+__20UiPortraitGroupOwner:
     .incbin "baserom_us.gba", 0xB2E4C, 0xB2EC8 - 0xB2E4C
     .word gPortraitIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xB2ECC, 0xB2F4C - 0xB2ECC
+    .incbin "baserom_us.gba", 0xB2ECC, 0xB2ED0 - 0xB2ECC
+    .global _._20UiPortraitGroupOwner
+    .thumb_func
+_._20UiPortraitGroupOwner:
+    .incbin "baserom_us.gba", 0xB2ED0, 0xB2EF0 - 0xB2ED0
+    .global Set__20UiPortraitGroupOwnerUi
+    .thumb_func
+Set__20UiPortraitGroupOwnerUi:
+    .incbin "baserom_us.gba", 0xB2EF0, 0xB2F4C - 0xB2EF0
     .word gPortraitIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xB2F50, 0xB2F88 - 0xB2F50
+    .incbin "baserom_us.gba", 0xB2F50, 0xB2F54 - 0xB2F50
+    .global Get__C20UiPortraitGroupOwner
+    .thumb_func
+Get__C20UiPortraitGroupOwner:
+    .incbin "baserom_us.gba", 0xB2F54, 0xB2F6C - 0xB2F54
+    .global GetUiPortraitCount
+    .thumb_func
+GetUiPortraitCount:
+    .incbin "baserom_us.gba", 0xB2F6C, 0xB2F88 - 0xB2F6C
     .word gPortraitIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xB2F8C, 0xB3590 - 0xB2F8C
+    .incbin "baserom_us.gba", 0xB2F8C, 0xB2F90 - 0xB2F8C
+    .global __12UiTextStream
+    .thumb_func
+__12UiTextStream:
+    .incbin "baserom_us.gba", 0xB2F90, 0xB2FA8 - 0xB2F90
+    .global SetUiTextStreamText
+    .thumb_func
+SetUiTextStreamText:
+    .incbin "baserom_us.gba", 0xB2FA8, 0xB2FC0 - 0xB2FA8
+    .global SetUiTextStreamSpeed
+    .thumb_func
+SetUiTextStreamSpeed:
+    .incbin "baserom_us.gba", 0xB2FC0, 0xB2FC4 - 0xB2FC0
+    .global UpdateUiTextStream
+    .thumb_func
+UpdateUiTextStream:
+    .incbin "baserom_us.gba", 0xB2FC4, 0xB3590 - 0xB2FC4
     .word gMinigameStartBannerArchive
     .incbin "baserom_us.gba", 0xB3594, 0xB3598 - 0xB3594
     .word gMinigamePauseBannerArchive

@@ -145,6 +145,7 @@ SECTIONS
         src/decimal_text.o(.text);
         src/font_decimal.o(.text);
         src/ui_text_rows.o(.text);
+        src/ui_state.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -294,7 +295,6 @@ SECTIONS
         src/farm_house.o(.rodata);
         src/ui_text_rows.o(.rodata);
         src/decimal_text.o(.rodata);
-        asm/after_decimal_text.o(.rodata);
         src/ui_state.o(.rodata);
         text/frisbee_scoreboard.o(.rodata);
         src/animal_festival_ranking.o(.rodata);

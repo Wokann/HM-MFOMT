@@ -1,7 +1,47 @@
     .section .rodata
     .balign 4
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xEF8B8, 0xF0660 - 0xEF8B8
+    .global __vt_24UiTextWindowSetupCommand
+__vt_24UiTextWindowSetupCommand:
+    .incbin "baserom_jp.gba", 0xEF8B8, 0xEF8C8 - 0xEF8B8
+    .global __vt_25UiTextOutputUploadCommand
+__vt_25UiTextOutputUploadCommand:
+    .incbin "baserom_jp.gba", 0xEF8C8, 0xEF8D8 - 0xEF8C8
+    .global __vt_20UiDmaTransferCommand
+__vt_20UiDmaTransferCommand:
+    .incbin "baserom_jp.gba", 0xEF8D8, 0xEF8E8 - 0xEF8D8
+    .global __vt_18UiTextInputAdapter
+__vt_18UiTextInputAdapter:
+    .incbin "baserom_jp.gba", 0xEF8E8, 0xEF900 - 0xEF8E8
+    .global __vt_15UiTextRowOutput
+__vt_15UiTextRowOutput:
+    .incbin "baserom_jp.gba", 0xEF900, 0xEF920 - 0xEF900
+    .global __vt_21UiTextTileCopyCommand
+__vt_21UiTextTileCopyCommand:
+    .incbin "baserom_jp.gba", 0xEF920, 0xEF930 - 0xEF920
+    .global __vt_11UiTextInput
+__vt_11UiTextInput:
+    .incbin "baserom_jp.gba", 0xEF930, 0xF0660 - 0xEF930
 .else
-    .incbin "baserom_us.gba", 0xEFDB8, 0xF0B60 - 0xEFDB8
+    .global __vt_24UiTextWindowSetupCommand
+__vt_24UiTextWindowSetupCommand:
+    .incbin "baserom_us.gba", 0xEFDB8, 0xEFDC8 - 0xEFDB8
+    .global __vt_25UiTextOutputUploadCommand
+__vt_25UiTextOutputUploadCommand:
+    .incbin "baserom_us.gba", 0xEFDC8, 0xEFDD8 - 0xEFDC8
+    .global __vt_20UiDmaTransferCommand
+__vt_20UiDmaTransferCommand:
+    .incbin "baserom_us.gba", 0xEFDD8, 0xEFDE8 - 0xEFDD8
+    .global __vt_18UiTextInputAdapter
+__vt_18UiTextInputAdapter:
+    .incbin "baserom_us.gba", 0xEFDE8, 0xEFE00 - 0xEFDE8
+    .global __vt_15UiTextRowOutput
+__vt_15UiTextRowOutput:
+    .incbin "baserom_us.gba", 0xEFE00, 0xEFE20 - 0xEFE00
+    .global __vt_21UiTextTileCopyCommand
+__vt_21UiTextTileCopyCommand:
+    .incbin "baserom_us.gba", 0xEFE20, 0xEFE30 - 0xEFE20
+    .global __vt_11UiTextInput
+__vt_11UiTextInput:
+    .incbin "baserom_us.gba", 0xEFE30, 0xF0B60 - 0xEFE30
 .endif
