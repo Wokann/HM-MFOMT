@@ -143,6 +143,7 @@ SECTIONS
         src/font_draw.o(.text);
         src/sprite_oam.o(.text);
         src/decimal_text.o(.text);
+        src/font_decimal.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -196,6 +197,7 @@ SECTIONS
         src/entity.o(.rodata);
         src/animal_actor_tables.o(.rodata);
         asm/rom2_actors.o(.rodata);
+        src/font_decimal.o(.rodata);
         src/font_draw.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);

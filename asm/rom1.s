@@ -1,11 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x5103C, 0x51174 - 0x5103C
-    .global Run__22FontTilemapRectCommand
-    .thumb_func
-Run__22FontTilemapRectCommand:
-    .incbin "baserom_jp.gba", 0x51174, 0x514F0 - 0x51174
+    .incbin "baserom_jp.gba", 0x51198, 0x514F0 - 0x51198
     .word gUiSharedPalette
     .word gUiHandCursorArchive
     .incbin "baserom_jp.gba", 0x514F8, 0x518E0 - 0x514F8
@@ -5058,11 +5054,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x512E0, 0x514B4 - 0x512E0
-    .global Run__22FontTilemapRectCommand
-    .thumb_func
-Run__22FontTilemapRectCommand:
-    .incbin "baserom_us.gba", 0x514B4, 0x51830 - 0x514B4
+    .incbin "baserom_us.gba", 0x514D8, 0x51830 - 0x514D8
     .word gUiSharedPalette
     .word gUiHandCursorArchive
     .incbin "baserom_us.gba", 0x51838, 0x51C20 - 0x51838
