@@ -189,7 +189,13 @@ __vt_19SavedNameEntryScene:
     .incbin "baserom_jp.gba", 0xF0318, 0xF0328 - 0xF0318
     .global __vt_19GameSceneSpriteBase
 __vt_19GameSceneSpriteBase:
-    .incbin "baserom_jp.gba", 0xF0328, 0xF0660 - 0xF0328
+    .incbin "baserom_jp.gba", 0xF0328, 0xF0334 - 0xF0328
+    .global __vt_17GameSceneWorldMap
+__vt_17GameSceneWorldMap:
+    .incbin "baserom_jp.gba", 0xF0334, 0xF035C - 0xF0334
+    .global __vt_25MapViewportTilemapCommand
+__vt_25MapViewportTilemapCommand:
+    .incbin "baserom_jp.gba", 0xF035C, 0xF0660 - 0xF035C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -379,5 +385,11 @@ __vt_19SavedNameEntryScene:
     .incbin "baserom_us.gba", 0xF0818, 0xF0828 - 0xF0818
     .global __vt_19GameSceneSpriteBase
 __vt_19GameSceneSpriteBase:
-    .incbin "baserom_us.gba", 0xF0828, 0xF0B60 - 0xF0828
+    .incbin "baserom_us.gba", 0xF0828, 0xF0834 - 0xF0828
+    .global __vt_17GameSceneWorldMap
+__vt_17GameSceneWorldMap:
+    .incbin "baserom_us.gba", 0xF0834, 0xF085C - 0xF0834
+    .global __vt_25MapViewportTilemapCommand
+__vt_25MapViewportTilemapCommand:
+    .incbin "baserom_us.gba", 0xF085C, 0xF0B60 - 0xF085C
 .endif
