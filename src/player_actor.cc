@@ -4541,3 +4541,1585 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         }
     }
 }
+
+namespace {
+static inline void OrientToolOffset(PlayerOffset & offset, u8 facing)
+{
+    i32 x;
+    switch (facing) {
+    case FACING_DOWN:
+        x = offset.x;
+        offset.x = offset.y;
+        offset.y = x;
+        break;
+    case FACING_UP:
+        x = offset.x;
+        offset.x = -offset.y;
+        offset.y = -x;
+        break;
+    case FACING_LEFT:
+        offset.x = -offset.x;
+        break;
+    }
+}
+
+static inline AnimalActor * GetToolTargetAnimal(PlayerActor & player)
+{
+    u32 id = player.selected_animal_entity_id;
+    if (IsAnimalEntitySlot(id))
+        return static_cast<AnimalActor *>(GetGameWorld(player)->GetEntity(id));
+    return 0;
+}
+
+static inline Tool GetCurrentPlayerTool(PlayerActor const & player)
+{
+    return player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool());
+}
+
+static inline void AwardPlayerToolExperience(PlayerActor & player, i32 category)
+{
+    if (!player.save_image->scripted_npc_control) {
+        Farmer::ToolLevel & level = ::GetMutableFarmerToolLevel(*player.farmer, category);
+        ::AddToolUpgradeExperience(level, player.action_had_effect ? 100 : 50);
+    }
+}
+
+// Keep the pool lookup inline here to preserve the action handler stack layout.
+static inline HardwareMusicPlayerSlot * FindPlayerActionSoundSlot(GameObject * game)
+{
+    return game->GetSongPlayerPool().FindAvailable();
+}
+
+static inline void PositionCaughtFish(PlayerActor * self, i32 zero)
+{
+    switch (self->facing) {
+    case FACING_LEFT:
+        self->held_graphic.SetPosition(-0xa0000, zero, 0xc0000);
+        break;
+    case FACING_RIGHT:
+        self->held_graphic.SetPosition(0xa0000, zero, 0xc0000);
+        break;
+    case FACING_UP:
+        self->held_graphic.SetPosition(zero, -0xa0000, 0xc0000);
+        break;
+    case FACING_DOWN:
+        self->held_graphic.SetPosition(zero, 0xa0000, 0xc0000);
+        break;
+    }
+}
+
+static inline void FinishPlayerJumpMotion(PlayerActor * self)
+{
+    switch (self->facing) {
+    case 2 ... 3: {
+        i32 p = self->x_q16;
+        self->x_speed_q16 = ((i32)self->field_jump_landing_pixel * 65536) - p;
+    } break;
+    case 0 ... 1: {
+        i32 p = self->y_q16;
+        self->y_speed_q16 = ((i32)self->field_jump_landing_pixel * 65536) - p;
+    } break;
+    }
+}
+
+static inline void AdvancePlayerJumpMotion(PlayerActor * self)
+{
+    switch (self->facing) {
+    case 2 ... 3:
+        self->x_speed_q16 = self->action_move_speed_q16;
+        break;
+    case 0 ... 1:
+        self->y_speed_q16 = self->action_move_speed_q16;
+        break;
+    }
+}
+
+static inline bool IsMiningMap(PlayerActor const * self)
+{
+    bool r = false;
+    i32 map = self->location_map;
+    if (map >= MAP_SPRING_MINE_FLOOR_0) {
+        if (map <= MAP_LAKE_MINE_FLOOR_255)
+            r = true;
+    }
+    return r;
+}
+
+static inline void GetToolTargetCoordinates(
+    PlayerActor const * self, i32 distance, i32 & x, i32 & y)
+{
+    x = (self->x_q16 >> 16);
+    y = (self->y_q16 >> 16);
+    u8 dir = self->facing;
+    switch (dir) {
+    case FACING_UP:
+        y -= distance;
+        break;
+    case FACING_DOWN:
+        y += distance;
+        break;
+    case FACING_LEFT:
+        x -= distance;
+        break;
+    case FACING_RIGHT:
+        x += distance;
+        break;
+    }
+}
+
+static inline bool HasPlayerCaughtFish(FishingCatchResult const & result)
+{
+    if (result.power_berry || !result.item.IsEmpty())
+        return true;
+    return false;
+}
+}
+
+void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
+{
+    u32 stopped = 0;
+    this->x_speed_q16 = stopped;
+    this->y_speed_q16 = stopped;
+    // Keep the zero offset live across fishing and jump actions for register allocation.
+    u32 position_byte_offset = 0;
+    if (this->item_landing_input_delay) {
+        --this->item_landing_input_delay;
+        input = 0;
+    }
+    this->unk_C1 = stopped;
+
+    switch (this->action_state) {
+    case 0:
+        ::UpdateIdlePlayerInput(this, input);
+        this->unk_C1 = this->action_state == 0;
+        break;
+    case 1:
+        ::UpdatePlayerPrimaryActionInput(this, input);
+        break;
+    case 2:
+        ::UpdatePlayerToolChargeInput(this, input);
+        break;
+    case 3:
+        ::UpdatePlayerItemShortcutInput(this, input);
+        this->unk_C1 = this->action_state == 3;
+        break;
+    case 4:
+        ::UpdatePlayerRucksackInput(this, input);
+        break;
+    case 5:
+        this->UpdateToolSelectionInput(input);
+        break;
+    case 6:
+        this->UpdateEmoteInput(input);
+        this->unk_C1 = this->action_state == 6;
+        break;
+    case 7:
+        ::UpdateMountedPlayerInput(this, input);
+        break;
+    case 8: {
+        if (this->condition_action) {
+            if (this->condition_action == PLAYER_CONDITION_FATIGUE_MAX) {
+                {
+                    GameSceneScriptRequest request;
+                    GetGameWorld(*this)->QueueScript(
+                        request.Assign(EventScript_0703_SystemEvent_PlayerCollapseClinicRecovery, 0),
+                        2);
+                }
+                this->condition_action = 0;
+                this->PrepareForScriptedAnimation();
+                break;
+            }
+            this->condition_action = 0;
+        }
+        if (input && ({
+                u32 k = input->repeated;
+                k & 1;
+            })) {
+            {
+                GameSceneScriptRequest request;
+                GetGameWorld(*this)->QueueScript(
+                    request.Assign(
+                        EventScript_0094_LocationTransition_ExitHotSpringBathingRoute, 0),
+                    0);
+            }
+            break;
+        }
+        if (this->action_timer)
+            --this->action_timer;
+        if (minute_advanced)
+            this->ChangeStaminaAndFatigue(1, -1);
+        break;
+    }
+    case 14: {
+        if (!this->IsAnimationCountdownZero())
+            break;
+        this->action_state = 0;
+        Farmer * farmer = this->farmer;
+        HeldItem * held = &farmer->held_item;
+        if (!::IsHeldItemEmpty(held)) {
+            if (held->GetKind() == 1) {
+                Article article = held->GetArticle();
+                if (article.GetId() == 0x35)
+                    this->farmer->ClearDogBallOwnership();
+            }
+            ::ClearHeldItem(&this->farmer->held_item);
+        }
+        this->HideHeldGraphic();
+        break;
+    }
+    case 12:
+        if (this->IsAnimationCountdownZero()) {
+            this->action_state = 0;
+            this->presented_item_kind = HELD_ITEM_KIND_ARTICLE;
+            this->presented_item_wrapped = 0;
+            this->presented_item_id = 0x35;
+        }
+        break;
+    case 13: {
+        if (!this->IsAnimationCountdownZero())
+            return;
+        this->action_state = 0;
+        HeldItem * held_item = &this->farmer->held_item;
+        i32 front_x, front_y;
+        GetToolTargetCoordinates(this, 16, front_x, front_y);
+        switch (held_item->GetKind()) {
+        case 0:
+        case 5:
+            break;
+        case 1: {
+            Article article = held_item->GetArticle();
+            ::ClearHeldItem(&this->farmer->held_item);
+            GetGameWorld(*this)->PlaceFarmPlotArticle(
+                Location(this->location_map, front_x, front_y), article);
+            break;
+        }
+        case 2: {
+            ::ClearHeldItem(&this->farmer->held_item);
+            Dog * animal = &this->save_image->dog;
+            Location target(this->location_map, front_x, front_y);
+            ActorLocation location(target, 0);
+            animal->SetLocation(location);
+            const bool first_interaction = !animal->HasBeenTalkedTo();
+            if (first_interaction) {
+                animal->SetTalkedTo();
+                animal->AddAffection(1);
+            }
+            GameObject * world = GetGameWorld(*this);
+            world->vfunc_38(ENTITY_FARM_DOG);
+            AnimalActor * actor = static_cast<AnimalActor *>(world->GetEntity(ENTITY_FARM_DOG));
+            if (actor) {
+                if (this->IsNormalUpdateSuspended())
+                    actor->SuspendNormalUpdates();
+                else {
+                    actor->PauseMovement(60);
+                    if (first_interaction)
+                        ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_HEART, false);
+                    FindPlayerActionSoundSlot(world)->Start(AUDIO_SFX_DOG_INTERACTION);
+                }
+            }
+            break;
+        }
+        case 3: {
+            Chicken * animal;
+            u32 chicken_slot = ::GetHeldChickenSlot(held_item);
+            animal = this->save_image->farm.coop.GetChicken(chicken_slot);
+            ::ClearHeldItem(&this->farmer->held_item);
+            ActorLocation location(Location(this->location_map, front_x, front_y), 0);
+            animal->SetLocation(location);
+            const bool first_interaction = !animal->HasBeenTalkedTo();
+            if (first_interaction) {
+                animal->SetTalkedTo();
+                animal->AddAffection(1);
+            }
+            GameObject * world = GetGameWorld(*this);
+            u32 entity_id = chicken_slot + ENTITY_ANIMAL_CHICKEN_SLOT_1;
+            world->vfunc_38(entity_id);
+            AnimalActor * actor = static_cast<AnimalActor *>(world->GetEntity(entity_id));
+            if (actor) {
+                if (this->IsNormalUpdateSuspended())
+                    actor->SuspendNormalUpdates();
+                else {
+                    actor->PauseMovement(60);
+                    if (animal->IsSick())
+                        ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_SKULL, false);
+                    else if (animal->IsUnhappy())
+                        ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_THINKING, false);
+                    else {
+                        if (first_interaction)
+                            ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_HEART, false);
+                        HardwareMusicPlayerSlot * sound = FindPlayerActionSoundSlot(world);
+                        i32 sequence = animal->GetGrowthStage() == 1
+                            ? AUDIO_SFX_CHICKEN_CLUCK : AUDIO_SFX_CHICK_CHIRP;
+                        sound->Start(sequence);
+                    }
+                }
+            }
+            break;
+        }
+        case 4: {
+            ::ClearHeldItem(&this->farmer->held_item);
+            ShippingBasketContents * target_index = &this->save_image->shipping_basket;
+            Location target(this->location_map, front_x, front_y);
+            target_index->SetLocation(target);
+            GameObject * world = GetGameWorld(*this);
+            world->vfunc_38(ENTITY_BASKET);
+            break;
+        }
+        }
+
+        this->HideHeldGraphic();
+        return;
+    }
+    case 11: {
+        PlayerHeldGraphic * graphic = &this->held_graphic;
+        graphic->x_offset += graphic->x_velocity;
+        graphic->y_offset += graphic->y_velocity;
+        graphic->vertical_velocity -= 0x4aaa;
+        i32 height = graphic->height + graphic->vertical_velocity;
+        if (height > 0)
+            graphic->height = height;
+        else {
+            graphic->height = 0;
+            graphic->vertical_velocity = 0;
+        }
+        if (!this->IsAnimationCountdownZero())
+            return;
+        this->action_state = 0;
+        RucksackItem item = ::MakeRucksackItemFromHeldItem(&this->farmer->held_item);
+        this->presented_item_kind = this->farmer->held_item.GetKind();
+        this->presented_item_wrapped = ::IsHeldItemWrapped(&this->farmer->held_item);
+        switch (this->presented_item_kind) {
+        case 0: {
+            HeldItem * held_food = &this->farmer->held_item;
+            Food food = ::GetHeldFood(held_food);
+            this->presented_item_id = food.GetId();
+            break;
+        }
+        case 1: {
+            Article article = this->farmer->held_item.GetArticle();
+            this->presented_item_id = article.GetId();
+            break;
+        }
+        }
+        ::ClearHeldItem(&this->farmer->held_item);
+        if (this->presented_item_kind == 1 && this->presented_item_id == 0x35)
+            this->farmer->ClearDogBallOwnership();
+        this->HideHeldGraphic();
+        enum { DROP_DISTANCE = 20 };
+        i32 front_x = x_q16 >> 16;
+        i32 front_y = y_q16 >> 16;
+        u8 dir = facing;
+        switch (dir) {
+        case FACING_DOWN:
+            front_y += DROP_DISTANCE;
+            break;
+        case FACING_UP:
+            front_y -= DROP_DISTANCE;
+            break;
+        case FACING_LEFT:
+            front_x -= DROP_DISTANCE;
+            break;
+        case FACING_RIGHT:
+            front_x += DROP_DISTANCE;
+            break;
+        }
+        Location target(this->location_map, front_x, front_y);
+        GameObject * world = GetGameWorld(*this);
+        this->item_landing_input_delay = world->ShowItemLanding(target, item);
+        return;
+    }
+    case 10: {
+        this->action_timer--;
+        if (this->action_timer != 0)
+            return;
+        this->action_state = 0;
+        this->holding_tool = 1;
+        this->HideHeldGraphic();
+        Farmer * owner = this->farmer;
+        Tool tool = owner->GetUpgradedTool(owner->held_tool.GetTool());
+        switch (tool.GetId()) {
+        case ITEM_TOOL_PEDOMETER:
+            ::UpdatePlayerPedometer(*this);
+            return;
+        case ITEM_TOOL_TELEPORT_STONE: {
+            if (::GetFarmerFatigue(*this->farmer) == 100)
+                return;
+            {
+                GameSceneScriptRequest request;
+                GetGameWorld(*this)->QueueScript(
+                    request.Assign(EventScript_1059_SystemEvent_UseTeleportStone, 0), 0);
+            }
+            return;
+        }
+        case ITEM_TOOL_BLUE_FEATHER: {
+            Location target = this->AEntity::GetLocation();
+            const Box & bounds = ::GetActorInteractionBounds(*this, this->facing);
+            i32 target_index
+                = GetGameWorld(*this)->FindNearestOverlappingEntitySlot(target, bounds);
+            if ((u32)(target_index - 1) <= 0x29) {
+
+                GameObject * world = GetGameWorld(*this);
+                AActorEntity * actor = static_cast<AActorEntity *>(
+                    world->vfunc_12C(target_index));
+                if (!actor)
+                    return;
+                i32 script = actor->vfunc_34();
+                if (script) {
+                    {
+                        GameSceneScriptRequest request;
+                        GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
+                    }
+                }
+                return;
+            }
+            bool lake_open = false;
+            GameCalendar const & calendar = save_image->clock.calendar;
+            u32 day = calendar.date.GetDay() + 1;
+            GameTime time = calendar.time;
+            Season season = calendar.date.GetSeason();
+            if (season == SEASON_WINTER) {
+                if (day == 1 && time.GetHour() < 6)
+                    lake_open = true;
+            } else if (season == SEASON_SPRING) {
+                if (day > 1 || time.GetHour() >= 6)
+                    lake_open = true;
+            } else {
+                lake_open = true;
+            }
+            if (!lake_open)
+                return;
+
+            u8 direction = this->facing;
+            if ((target.x >= 288 && target.x <= 336 && target.y >= 352 && target.y <= 392
+                    && direction != FACING_LEFT && direction != FACING_UP)
+                || (target.x >= 239 && target.x <= 423 && target.y >= 476 && target.y <= 562
+                    && direction != FACING_DOWN && direction != FACING_LEFT)
+                || (target.x >= 424 && target.x <= 533 && target.y >= 476 && target.y <= 562
+                    && direction != FACING_DOWN && direction != FACING_RIGHT)
+                || (target.x >= 380 && target.x <= 423 && target.y >= 440 && target.y <= 475
+                    && direction != FACING_UP && direction != FACING_RIGHT)
+                || (target.x >= 424 && target.x <= 478 && target.y >= 440 && target.y <= 475
+                    && direction != FACING_UP && direction != FACING_LEFT)) {
+                {
+                    GameSceneScriptRequest request;
+                    GetGameWorld(*this)->QueueScript(
+                        request.Assign(
+                            EventScript_0857_LoveEvent_Kappa_Proposal, 0),
+                        0);
+                }
+            }
+            return;
+        }
+        }
+        return;
+    }
+    case 9: {
+        bool in_mine;
+        if (!this->IsAnimationCountdownZero())
+            goto advance_cast_graphic;
+        this->action_had_effect = false;
+        in_mine = IsMiningMap(this);
+        switch (this->tool_action_kind) {
+        case 0 ... 1:
+        case 3 ... 4: {
+            this->SelectNearestAnimal(::gAnimalToolHitPredicate);
+            AnimalActor * animal = GetToolTargetAnimal(*this);
+            if (animal && animal->CanBeHit())
+                animal->ReactToToolHit();
+        }
+        }
+        {
+            Tool tool = GetCurrentPlayerTool(*this);
+            i32 entity_id = tool.GetId();
+            switch (entity_id) {
+            case ITEM_TOOL_AXE_CURSED:
+                if (this->save_image->cursed_tools.AdvanceToolUses(ITEM_TOOL_AXE_CURSED)) {
+                    Farmer * tool_owner = this->farmer;
+                    Tool blessed_tool(ITEM_TOOL_AXE_BLESSED);
+                    tool_owner->held_tool = ToolStack(blessed_tool, 1);
+                    {
+                        GameSceneScriptRequest request;
+                        GetGameWorld(*this)->QueueScript(
+                            request.Assign(
+                                EventScript_1058_SystemEvent_CursedToolPurificationMessage, 0),
+                            0);
+                    }
+                }
+                break;
+            case ITEM_TOOL_FISHING_ROD_CURSED:
+                if (this->save_image->cursed_tools.AdvanceToolUses(ITEM_TOOL_FISHING_ROD_CURSED)) {
+                    Farmer * tool_owner = this->farmer;
+                    Tool blessed_tool(ITEM_TOOL_FISHING_ROD_BLESSED);
+                    tool_owner->held_tool = ToolStack(blessed_tool, 1);
+                    {
+                        GameSceneScriptRequest request;
+                        GetGameWorld(*this)->QueueScript(
+                            request.Assign(
+                                EventScript_1058_SystemEvent_CursedToolPurificationMessage, 0),
+                            0);
+                    }
+                }
+                break;
+            }
+        }
+        switch (this->tool_action_kind) {
+        case PLAYER_TOOL_ACTION_SICKLE: {
+            this->tool_target.spiral.ranks = ::gPlayerToolSpiralRanks[0];
+            this->tool_target.spiral.swing_step = 1;
+            switch (this->tool_charge_level) {
+            case 0:
+                this->tool_target.spiral.rank = 3;
+                this->tool_target.spiral.last_rank = 3;
+                this->tool_target.spiral.swing_limit = 1;
+                break;
+            case 1:
+                this->tool_target.spiral.rank = 2;
+                this->tool_target.spiral.last_rank = 4;
+                this->tool_target.spiral.swing_limit = 1;
+                break;
+            case 2:
+                this->tool_target.spiral.rank = 0;
+                this->tool_target.spiral.last_rank = 5;
+                this->tool_target.spiral.swing_limit = 1;
+                break;
+            case 3:
+                this->tool_target.spiral.rank = 0;
+                this->tool_target.spiral.last_rank = 8;
+                this->tool_target.spiral.swing_limit = 1;
+                break;
+            case 4:
+                this->tool_target.spiral.rank = 0;
+                this->tool_target.spiral.last_rank = 0x18;
+                this->tool_target.spiral.swing_limit = 2;
+                break;
+            case 5:
+                this->tool_target.spiral.rank = 0;
+                this->tool_target.spiral.last_rank = 0x50;
+                this->tool_target.spiral.swing_limit = 3;
+                break;
+            case 6:
+                this->tool_target.spiral.rank = 0;
+                this->tool_target.spiral.last_rank = 0xe0;
+                this->tool_target.spiral.swing_limit = 4;
+                break;
+            }
+            this->action_state = 0x1c;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_AXE: {
+            if (this->tool_charge_level > 4)
+                this->action_had_effect = GetGameWorld(*this)->vfunc_F0(this->location_map, this->tool_charge_level);
+            else {
+                i32 front_x, front_y;
+                GetToolTargetCoordinates(this, 16, front_x, front_y);
+                this->action_had_effect = GetGameWorld(*this)->UseAxeAtLocation(
+                    Location(this->location_map, front_x, front_y), this->tool_charge_level);
+            }
+            AwardPlayerToolExperience(*this, 2);
+            this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_WATERING_CAN: {
+            this->tool_target.rectangle.column = 0;
+            this->tool_target.rectangle.row = 0;
+            u8 const charge = this->tool_charge_level;
+            switch (charge) {
+            case 0:
+                this->tool_target.rectangle.first_column = 1;
+                this->tool_target.rectangle.first_row = 0;
+                this->tool_target.rectangle.columns = 1;
+                this->tool_target.rectangle.rows = 1;
+                break;
+            case 1:
+                this->tool_target.rectangle.first_column = 1;
+                this->tool_target.rectangle.first_row = -1;
+                this->tool_target.rectangle.columns = 1;
+                this->tool_target.rectangle.rows = 3;
+                break;
+            case 2:
+                this->tool_target.rectangle.first_column = 1;
+                this->tool_target.rectangle.first_row = -1;
+                this->tool_target.rectangle.columns = 2;
+                this->tool_target.rectangle.rows = 3;
+                break;
+            case 3:
+                this->tool_target.rectangle.first_column = 1;
+                this->tool_target.rectangle.first_row = -1;
+                this->tool_target.rectangle.columns = 3;
+                this->tool_target.rectangle.rows = 3;
+                break;
+            case 4:
+                this->tool_target.rectangle.first_column = 1;
+                this->tool_target.rectangle.first_row = -2;
+                this->tool_target.rectangle.columns = 3;
+                this->tool_target.rectangle.rows = 5;
+                break;
+            case 5:
+                this->tool_target.rectangle.first_column = 1;
+                this->tool_target.rectangle.first_row = -6;
+                this->tool_target.rectangle.columns = 6;
+                this->tool_target.rectangle.rows = 13;
+                break;
+            case 6:
+                this->tool_target.rectangle.first_column = 1;
+                this->tool_target.rectangle.first_row = -10;
+                this->tool_target.rectangle.columns = 12;
+                this->tool_target.rectangle.rows = 21;
+                break;
+            }
+            this->action_state = 0x1a;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_HOE: {
+            if (in_mine) {
+                i32 front_x, front_y;
+                GetToolTargetCoordinates(this, 16, front_x, front_y);
+                u32 mined_item;
+                this->action_had_effect = GetGameWorld(*this)->DigMineSoil(
+                    Location(this->location_map, front_x, front_y), mined_item);
+                AwardPlayerToolExperience(*this, 0);
+                ::GivePlayerMineItem(this, mined_item);
+                return;
+            }
+            this->tool_target.hoe.column = 0;
+            this->hoe_coins = 0;
+            this->hoe_power_berry = false;
+            GetGameWorld(*this)->vfunc_F4();
+            this->tool_target.hoe.end_column =
+                ::gPlayerToolEffectReachByChargeLevel[this->tool_charge_level];
+            if (this->tool_charge_level <= 4) {
+                this->tool_target.hoe.active_rows[0] = 0;
+                this->tool_target.hoe.active_rows[1] = 0;
+                this->tool_target.hoe.active_rows[2] = 1;
+                this->tool_target.hoe.active_rows[3] = 0;
+                this->tool_target.hoe.active_rows[4] = 0;
+            } else if (this->tool_charge_level <= 5) {
+                this->tool_target.hoe.active_rows[0] = 0;
+                this->tool_target.hoe.active_rows[1] = 1;
+                this->tool_target.hoe.active_rows[2] = 1;
+                this->tool_target.hoe.active_rows[3] = 1;
+                this->tool_target.hoe.active_rows[4] = 0;
+            } else if (this->tool_charge_level <= 6) {
+                this->tool_target.hoe.active_rows[0] = 1;
+                this->tool_target.hoe.active_rows[1] = 1;
+                this->tool_target.hoe.active_rows[2] = 1;
+                this->tool_target.hoe.active_rows[3] = 1;
+                this->tool_target.hoe.active_rows[4] = 1;
+            }
+            this->action_state = 0x19;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_HAMMER: {
+            if (in_mine) {
+                i32 front_x, front_y;
+                GetToolTargetCoordinates(this, 16, front_x, front_y);
+                u32 mined_item;
+                this->action_had_effect = GetGameWorld(*this)->BreakMineRock(
+                    Location(this->location_map, front_x, front_y), mined_item);
+                AwardPlayerToolExperience(*this, 3);
+                ::GivePlayerMineItem(this, mined_item);
+                return;
+            }
+            if (this->tool_charge_level == 6)
+                this->action_had_effect = GetGameWorld(*this)->vfunc_EC(this->location_map, this->tool_charge_level);
+            else if (this->tool_charge_level == 5) {
+                for (i32 row = 0; row <= 8; row++)
+                    for (i32 column = 0; column <= 8; column++) {
+                        PlayerOffset target_offset;
+                        target_offset.x = column + 1;
+                        target_offset.y = row - 4;
+                        OrientToolOffset(target_offset, this->facing);
+                        this->action_had_effect
+                            = (this->action_had_effect != 0)
+                            | (GetGameWorld(*this)->UseHammerAtLocation(
+                                   Location(this->location_map,
+                                       (this->x_q16 >> 16) + target_offset.x * 16,
+                                       (this->y_q16 >> 16) + target_offset.y * 16),
+                                   this->tool_charge_level)
+                                != 0);
+                    }
+            } else {
+                i32 front_x, front_y;
+                GetToolTargetCoordinates(this, 16, front_x, front_y);
+                this->action_had_effect = GetGameWorld(*this)->UseHammerAtLocation(
+                    Location(this->location_map, front_x, front_y), this->tool_charge_level);
+            }
+            AwardPlayerToolExperience(*this, 3);
+            this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_FISHING_ROD: {
+            PlayerHeldGraphic & held_visual = this->held_graphic;
+            held_visual.x_offset += held_visual.x_velocity;
+            held_visual.y_offset += held_visual.y_velocity;
+            held_visual.vertical_velocity -= 0x3829;
+            i32 height = held_visual.height + held_visual.vertical_velocity;
+            if (height > 0)
+                held_visual.height = height;
+            else {
+                held_visual.height = 0;
+                held_visual.vertical_velocity = 0;
+            }
+            u16 map_id = this->location_map;
+            i32 front_x, front_y;
+            front_x = this->x_q16 >> 16;
+            front_y = this->y_q16 >> 16;
+            {
+                u8 direction = this->facing;
+                switch (direction) {
+                case FACING_DOWN:
+                    front_y += 48;
+                    break;
+                case FACING_UP:
+                    front_y -= 48;
+                    break;
+                case FACING_LEFT:
+                    front_x -= 48;
+                    break;
+                case FACING_RIGHT:
+                    front_x += 48;
+                    break;
+                }
+            }
+            GameObject * world = GetGameWorld(*this);
+            MapTerrainView const & terrain = world->GetMapTerrain(map_id);
+            FieldRenderTileAttributes const * tile
+                = ::GetTerrainTile(terrain, front_x >> 3, front_y >> 3);
+            if (tile && tile->fields.water) {
+                FindPlayerActionSoundSlot(world)->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
+                u32 idle = 0;
+                this->fishing_elapsed_frames = 0;
+                Location target(map_id, front_x, front_y);
+                GameStateClock const * clock = world->GetClock();
+                this->fishing_attempt = ::GetFishingAttemptParameters(target, clock->calendar.time);
+                FishingCatchResult no_catch(::gText_NotAvailable);
+                this->caught_fish = no_catch;
+                if (!this->fishing_attempt.area
+                    && !(this->save_image->event_state.kappa_daily_appearance_event_state)) {
+                    i32 kappa_roll = (::rand() >> 4) & 255;
+                    if (kappa_roll + static_cast<i32>(position_byte_offset >> 16 >> 16) <= 1) {
+                        {
+                            GameSceneScriptRequest request;
+                            world->QueueScript(
+                                request.Assign(
+                                    EventScript_0826_NPCEvent_Kappa_DailyOfferingAppearance, 0),
+                                0);
+                        }
+                        this->action_state = idle;
+                        this->HideHeldGraphic();
+                        return;
+                    }
+                }
+                this->action_state = 0x1e;
+                this->SetHeldGraphic(0xa3, 0);
+                return;
+            }
+            FishingCatchResult no_catch(::gText_NotAvailable);
+            this->caught_fish = no_catch;
+            this->action_state = 0x20;
+            this->SetHeldGraphic(0xa5, 1);
+            return;
+        }
+        case PLAYER_TOOL_ACTION_SEEDS: {
+            Tool tool = GetCurrentPlayerTool(*this);
+            if (tool.GetId() == 0x44) {
+                for (i32 row = 0; row <= 2; row++)
+                    for (i32 column = 0; column <= 2; column++) {
+                        Tool seed_tool = GetCurrentPlayerTool(*this);
+                        i32 crop = ::GetCropForSeed(seed_tool.GetId());
+                        GetGameWorld(*this)->vfunc_DC(
+                            Location(this->location_map, (this->x_q16 >> 16) + column * 16 - 16,
+                                (this->y_q16 >> 16) + row * 16 - 16),
+                            crop);
+                    }
+            } else {
+                Tool seed_tool = GetCurrentPlayerTool(*this);
+                i32 crop = ::GetCropForSeed(seed_tool.GetId());
+                for (i32 row = 0; row <= 2; row++)
+                    for (i32 column = 0; column <= 2; column++) {
+                        GetGameWorld(*this)->vfunc_DC(
+                            Location(this->location_map, (this->x_q16 >> 16) + column * 16 - 16,
+                                (this->y_q16 >> 16) + row * 16 - 16),
+                            crop);
+                    }
+            }
+            this->farmer->held_tool.SubtractAmount(1);
+            this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_COW_POTION: {
+            i32 script = 3;
+            AnimalActor * animal = GetToolTargetAnimal(*this);
+            if (animal && animal->CanReceiveCowMiraclePotion()) {
+                Barn & barn = this->save_image->farm.barn;
+                i32 pregnancy_stall = barn.GetFreePregnancyStall();
+                if (pregnancy_stall >= 0) {
+                    u32 animal_slot = (u32)this->selected_animal_entity_id - 0x36;
+                    if (animal_slot <= 15) {
+                        animal->StartCowPregnancy();
+                        this->save_image->farm.barn.MoveToPregnancyStall(
+                            pregnancy_stall, animal_slot);
+                        this->interacting_animal_index = animal_slot;
+                        script = 1;
+                    }
+                }
+            }
+            {
+                GameSceneScriptRequest request;
+                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
+            }
+            this->farmer->held_tool.SubtractAmount(1);
+            this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_SHEEP_POTION: {
+            i32 script = 3;
+            AnimalActor * animal = GetToolTargetAnimal(*this);
+            if (animal && animal->CanReceiveSheepMiraclePotion()) {
+                Barn & barn = this->save_image->farm.barn;
+                i32 pregnancy_stall = barn.GetFreePregnancyStall();
+                if (pregnancy_stall >= 0) {
+                    u32 animal_slot = (u32)this->selected_animal_entity_id - 0x36;
+                    if (animal_slot <= 15) {
+                        animal->StartSheepPregnancy();
+                        this->save_image->farm.barn.MoveToPregnancyStall(
+                            pregnancy_stall, animal_slot);
+                        this->interacting_animal_index = animal_slot;
+                        script = 1;
+                    }
+                }
+            }
+            {
+                GameSceneScriptRequest request;
+                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
+            }
+            this->farmer->held_tool.SubtractAmount(1);
+            this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_MEDICINE: {
+            i32 script = 3;
+            AnimalActor * animal = GetToolTargetAnimal(*this);
+            if (animal && animal->IsSick()) {
+                animal->CureSickness();
+                script = 2;
+            }
+            {
+                GameSceneScriptRequest request;
+                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
+            }
+            this->farmer->held_tool.SubtractAmount(1);
+            this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_BRUSH: {
+            AnimalActor * animal = GetToolTargetAnimal(*this);
+            if (animal && animal->CanBeBrushed())
+                animal->Brush();
+            this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_MILKER: {
+            AnimalActor * animal = GetToolTargetAnimal(*this);
+            if (animal && animal->CanBeMilked()) {
+                u32 milk = Livestock::GetMilkFoodId(animal->Milk());
+                this->SetHeldItem(RucksackItem(Food(milk)), 0);
+            }
+            if (::IsHeldItemEmpty(&this->save_image->farmer.held_item))
+                this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_CLIPPERS: {
+            AnimalActor * animal = GetToolTargetAnimal(*this);
+            if (animal && animal->CanBeSheared()) {
+                u32 wool = Livestock::GetWoolArticleId(animal->Shear());
+                this->SetHeldItem(RucksackItem(Article(wool)), 0);
+            }
+            if (::IsHeldItemEmpty(&this->save_image->farmer.held_item))
+                this->action_state = 0;
+            return;
+        }
+        case PLAYER_TOOL_ACTION_BELL: {
+            const Location & target = this->AEntity::GetLocation();
+            for (u32 entity_id = 0x2b; entity_id <= 0x45; entity_id++) {
+                GameObject * world = GetGameWorld(*this);
+                AnimalActor * animal = static_cast<AnimalActor *>(
+                    world->GetEntity(entity_id));
+                if (animal)
+                    animal->RespondToBell(target);
+            }
+            this->action_state = 0;
+            return;
+        }
+        default:
+            this->action_state = 0;
+            return;
+        }
+    advance_cast_graphic:
+        if (this->tool_action_kind == 5) {
+            PlayerHeldGraphic & held_visual = this->held_graphic;
+            held_visual.x_offset += held_visual.x_velocity;
+            held_visual.y_offset += held_visual.y_velocity;
+            held_visual.vertical_velocity -= 0x3829;
+            i32 height = held_visual.height + held_visual.vertical_velocity;
+            if (height > 0)
+                held_visual.height = height;
+            else {
+                held_visual.height = 0;
+                held_visual.vertical_velocity = 0;
+            }
+        }
+        return;
+    }
+    case 30: {
+        if (this->condition_action) {
+            this->action_state = 32;
+            this->SetHeldGraphic(0xa5, 1);
+            break;
+        }
+        if (input && ({
+                u32 k = input->pressed;
+                k & 2;
+            })) {
+            this->action_state = 32;
+            this->SetHeldGraphic(0xa5, 1);
+            break;
+        }
+        if (!this->fishing_attempt.bite_delay_frames)
+            break;
+        if (++this->fishing_elapsed_frames != this->fishing_attempt.bite_delay_frames)
+            break;
+        this->fishing_elapsed_frames = 0;
+        i32 chance = this->tool_charge_level == 6 ? 60 : 30;
+        if (((::rand() >> 2) % 100) > chance)
+            break;
+        this->action_state = 31;
+        this->SetHeldGraphic(0xa4, 0);
+        ::StartActorSpriteEffect(*this, 2, 0);
+        this->action_had_effect = true;
+        break;
+    }
+    case 31: {
+        if (++this->fishing_elapsed_frames == this->fishing_attempt.reaction_window_frames) {
+            this->fishing_elapsed_frames = 0;
+            this->action_state = 30;
+            this->SetHeldGraphic(0xa3, 0);
+        }
+        if (input && ({
+                u32 k = input->pressed;
+                k & 2;
+            })) {
+            FishingCatchResult event = ::SelectFishingCatch(
+                this->fishing_attempt.area, this->tool_charge_level, this->save_image);
+            this->caught_fish = event;
+            this->action_state = 32;
+            this->SetHeldGraphic(0xa5, 1);
+        }
+        break;
+    }
+    case 32: {
+        if (!this->IsAnimationCountdownZero())
+            return;
+        this->HideHeldGraphic();
+        AwardPlayerToolExperience(*this, 5);
+        if (HasPlayerCaughtFish(this->caught_fish)) {
+            if (this->caught_fish.power_berry) {
+                this->ObtainPowerBerry();
+                return;
+            }
+            if (this->caught_fish.king_fish) {
+                switch (this->caught_fish.king_fish_record) {
+                default:
+                case 0x35:
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x106);
+                    break;
+                case 0x36:
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 7);
+                    break;
+                case 0x37:
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x145);
+                    break;
+                case 0x38:
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x10d);
+                    break;
+                case 0x39:
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x6b);
+                    break;
+                case 0x3a:
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x102);
+                    break;
+                }
+                this->RefreshHeldItemGraphic();
+                {
+                    i32 horizontal_offset = 0;
+                    this->action_state = 0x21;
+                    PositionCaughtFish(this, horizontal_offset);
+                }
+                FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_PICK_UP_ITEM);
+                return;
+            }
+            if (!this->caught_fish.item.IsEmpty()) {
+                ::SetHeldItemFromRucksack(&this->farmer->held_item, this->caught_fish.item);
+
+                this->RefreshHeldItemGraphic();
+                this->action_state = 0x21;
+                PositionCaughtFish(this, 0);
+                FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_PICK_UP_ITEM);
+                return;
+            }
+            this->action_state = 0;
+            return;
+        }
+        this->action_state = 0;
+        return;
+    }
+    case 33: {
+        if (!this->IsAnimationCountdownZero())
+            break;
+        {
+            GameSceneScriptRequest request;
+            GetGameWorld(*this)->QueueScript(
+                request.Assign(EventScript_1044_AchievementEvent_Fishing_MilestoneReward, 0), 0);
+        }
+        this->action_state = 0;
+        held_graphic.SetPosition(0, 0, 21 << 16);
+        break;
+    }
+    case 25: {
+        GameObject * world = GetGameWorld(*this);
+        for (u32 lane = 0; lane <= 4; lane++) {
+            if (this->tool_target.hoe.active_rows[lane]) {
+                PlayerOffset tile_offset;
+                tile_offset.x = this->tool_target.hoe.column + 1;
+                tile_offset.y = (i32)lane - 2;
+                OrientToolOffset(tile_offset, this->facing);
+                u32 map_id = this->location_map;
+                Location target(map_id, (this->x_q16 >> 16) + tile_offset.x * 16,
+                    (this->y_q16 >> 16) + tile_offset.y * 16);
+                MapTerrainView const & terrain = world->GetMapTerrain(map_id);
+
+                FieldRenderTileAttributes const * tile
+                    = ::GetTerrainTile(terrain, target.x / 8, target.y / 8);
+                if (!tile)
+                    continue;
+                if (tile->fields.blocks_movement || tile->fields.water) {
+                    this->tool_target.hoe.active_rows[lane] = 0;
+                    continue;
+                }
+                u32 dig_result = world->DigFarmSoil(target);
+                if (dig_result == 4 && this->save_image->farm.GetUnkFlag12())
+                    dig_result = 1;
+                switch (dig_result) {
+                case 0:
+                case 1:
+                case 3:
+                    break;
+                case 2: {
+                    i32 random_value = ::rand();
+                    this->hoe_coins += random_value % 16 + 5;
+                    break;
+                }
+                case 4:
+                    this->save_image->farm.method_08009F80();
+                    this->hoe_power_berry = true;
+                    break;
+                }
+                this->action_had_effect |= (dig_result != 0);
+            }
+        }
+        ++this->tool_target.hoe.column;
+        if (this->tool_target.hoe.column != this->tool_target.hoe.end_column)
+            return;
+        AwardPlayerToolExperience(*this, 0);
+        if (this->hoe_power_berry)
+            this->ObtainPowerBerry();
+        else if (this->hoe_coins)
+            ::GivePlayerMoney(this, this->hoe_coins);
+        else
+            this->action_state = 0;
+        world->SpawnPendingFarmMoles();
+        return;
+    }
+    // Evaluate the countdown locally in these action cases to preserve the Thumb spill order.
+#define PLAYER_ANIMATION_FINISHED() \
+    ({ \
+        bool finished = false; \
+        if (this->animation_countdown == 0) \
+            finished = true; \
+        finished; \
+    })
+    case 28: {
+        if (this->tool_target.spiral.swing_step != this->tool_target.spiral.swing_limit
+            && PLAYER_ANIMATION_FINISHED())
+            ++this->tool_target.spiral.swing_step;
+        u8 const * ranks = this->tool_target.spiral.ranks;
+        u8 const * ranks_end = ranks + 15 * 15;
+        u8 const * rank_position
+            = std::find(ranks, ranks_end, this->tool_target.spiral.rank);
+        if (rank_position != ranks_end) {
+            u32 index = rank_position - ranks;
+            PlayerOffset tile_offset;
+            tile_offset.x = index % 15 - 7;
+            tile_offset.y = index / 15 - 7;
+            OrientToolOffset(tile_offset, this->facing);
+            Location target(this->location_map, (this->x_q16 >> 16) + tile_offset.x * 16,
+                (this->y_q16 >> 16) + tile_offset.y * 16);
+            this->action_had_effect
+                = (this->action_had_effect != 0)
+                | (GetGameWorld(*this)->UseSickleAtLocation(target) != 0);
+        }
+        if (this->tool_target.spiral.last_rank <= this->tool_target.spiral.rank) {
+            AwardPlayerToolExperience(*this, 1);
+            if (PLAYER_ANIMATION_FINISHED())
+                this->action_state = 0;
+            else
+                this->action_state = 0x1d;
+        } else
+            ++this->tool_target.spiral.rank;
+        return;
+    }
+    case 29:
+        if (PLAYER_ANIMATION_FINISHED())
+            this->action_state = 0;
+        break;
+    case 27:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            this->action_state = 0;
+            {
+                u32 capacity = this->GetMaxWateringCanCapacity();
+                ::func_0800ED3C(*this->farmer, capacity);
+            }
+        }
+        break;
+    case 26: {
+        if (::func_0800E94C(*this->farmer) == 0) {
+            AwardPlayerToolExperience(*this, 4);
+            this->action_state = 0;
+            return;
+        }
+        PlayerOffset water_offset;
+        water_offset.x = this->tool_target.rectangle.first_column
+            + this->tool_target.rectangle.column;
+        water_offset.y = this->tool_target.rectangle.first_row
+            + this->tool_target.rectangle.row;
+        OrientToolOffset(water_offset, this->facing);
+        this->action_had_effect
+            = (this->action_had_effect != 0)
+            | (static_cast<u8>(GetGameWorld(*this)->vfunc_D8(
+                   Location(this->location_map, (this->x_q16 >> 16) + water_offset.x * 16,
+                       (this->y_q16 >> 16) + water_offset.y * 16)))
+                != 0);
+
+        ::func_0800ED54(*this->farmer, 1);
+        if (++this->tool_target.rectangle.row != this->tool_target.rectangle.rows)
+            return;
+        if (++this->tool_target.rectangle.column == this->tool_target.rectangle.columns) {
+            AwardPlayerToolExperience(*this, 4);
+            this->action_state = 0;
+        } else
+            this->tool_target.rectangle.row = 0;
+        return;
+    }
+    case 21:
+        if (--this->action_timer == 0) {
+            this->action_state = 5;
+            this->HideHeldGraphic();
+        }
+        break;
+    case 22: {
+        if (!PLAYER_ANIMATION_FINISHED())
+            break;
+        GameObject * game = GetGameWorld(*this);
+        Location position = this->GetLocation();
+        if (this->whistle_targets & 1) {
+            DogActor * dog = static_cast<DogActor *>(game->GetEntity(ENTITY_FARM_DOG));
+            if (dog)
+                dog->RespondToCall(position);
+        }
+        if (this->whistle_targets & 2) {
+            HorseActor * horse = static_cast<HorseActor *>(game->GetEntity(ENTITY_FARM_HORSE));
+            if (horse)
+                horse->RespondToCall(position);
+        }
+        for (i32 i = ENTITY_LILLIA; i <= ENTITY_CHILD; ++i) {
+            ANpcEntity * npc = static_cast<ANpcEntity *>(game->GetEntity(i));
+            if (npc)
+                ::PauseNpcNearLocation(*npc, position);
+        }
+        this->action_state = 0;
+        break;
+    }
+    case 18:
+        if (PLAYER_ANIMATION_FINISHED())
+            this->action_state = 4;
+        break;
+    case 19:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            this->RefreshHeldItemGraphic();
+            this->action_state = 20;
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+        }
+        break;
+    case 20:
+        if (PLAYER_ANIMATION_FINISHED())
+            this->action_state = 4;
+        break;
+    case 23:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            this->action_state = 6;
+            ::StartActorSpriteEffect(*this, 8, 1);
+        }
+        break;
+    case 34: {
+        if (PLAYER_ANIMATION_FINISHED()) {
+            HorseActor * horse = static_cast<HorseActor *>(
+                GetGameWorld(*this)->GetEntity(ENTITY_FARM_HORSE));
+            this->x_q16 = horse->x_q16;
+            this->y_q16 = horse->y_q16;
+            this->x_speed_q16 = 0;
+            this->y_speed_q16 = 0;
+            u32 facing = horse->facing;
+            if (this->facing != facing)
+                this->SetAnimFacing(facing);
+            this->action_state = 7;
+        } else {
+            this->x_speed_q16 = this->mounting_velocity_x_q16;
+            this->y_speed_q16 = this->mounting_velocity_y_q16;
+        }
+        break;
+    }
+    case 35:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            HorseActor * horse = static_cast<HorseActor *>(
+                GetGameWorld(*this)->GetEntity(ENTITY_FARM_HORSE));
+            horse->EndRiding();
+            this->action_state = 0;
+        }
+        break;
+    case 17:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            i32 center;
+            this->action_state = (center = 0);
+            this->held_graphic.SetPosition(center, center, 0x150000);
+            ::CheckPlayerCollectionEvents(*this);
+        }
+        break;
+    case 15:
+    case 16:
+    case 24:
+        if (PLAYER_ANIMATION_FINISHED())
+            this->action_state = 0;
+        break;
+    case 36:
+    case 37:
+    case 38:
+    case 39:
+    case 40:
+    case 41:
+        if (PLAYER_ANIMATION_FINISHED())
+            this->RestoreAfterScriptedAnimation();
+        break;
+    case 42:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            i32 event_context = 0;
+            this->action_state = 43;
+            {
+                GameSceneScriptRequest request;
+                GetGameWorld(*this)->QueueScript(
+                    request.Assign(
+                        EventScript_0703_SystemEvent_PlayerCollapseClinicRecovery, event_context),
+                    2);
+            }
+        }
+        break;
+    case 45: {
+        if (PLAYER_ANIMATION_FINISHED()) {
+            u32 walk_mode = 0;
+            this->action_state = 7;
+            this->movement_mode = walk_mode;
+            FinishPlayerJumpMotion(this);
+            ::UpdatePlayerPedometer(*this);
+        }
+
+        else
+            AdvancePlayerJumpMotion(this);
+        break;
+    }
+    case 44: {
+        i32 next;
+        if (PLAYER_ANIMATION_FINISHED()) {
+            this->action_state = 0;
+            this->movement_mode = 0;
+            FinishPlayerJumpMotion(this);
+            {
+                PlayerHeldGraphic * held = &this->held_graphic;
+                bool holding_graphic;
+                // Keep the landing state in a separate register from the height.
+                do {
+                    holding_graphic = false;
+                } while (0);
+                if (held->state == 1)
+                    holding_graphic = true;
+                if (holding_graphic) {
+                    next = 0x150000;
+                    held->height = next;
+                }
+            }
+            ::UpdatePlayerPedometer(*this);
+            break;
+        }
+        u32 const time = static_cast<u16>(this->animation_countdown);
+        if (time <= 16)
+            AdvancePlayerJumpMotion(this);
+        {
+            // Keep the state read separate from the cursor used to write the jump height.
+            PlayerHeldGraphic & graphic = this->held_graphic;
+            PlayerHeldGraphic * held;
+            next = 0;
+            {
+                u8 state = graphic.state;
+                held = reinterpret_cast<PlayerHeldGraphic *>(
+                    position_byte_offset + reinterpret_cast<uptr>(&graphic));
+                next = (state == 1);
+            }
+            if (next) {
+                // Preserve the separate height and cursor registers in this animation.
+                next = held->height + (reinterpret_cast<uptr>(this) >> 16 >> 16);
+                i32 const old = next;
+                switch (time) {
+                case 16:
+                case 4:
+                    next = 0x1d0000;
+                    break;
+                case 12:
+                    next = 0x210000;
+                    break;
+                }
+                if (next != old)
+                    held->height = next;
+            }
+        }
+        break;
+    }
+    case 46:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            this->RefreshHeldItemGraphic();
+            this->action_state = 0;
+        }
+        break;
+    case 47:
+        if (--this->action_timer == 0) {
+            this->action_state = 48;
+            this->action_timer = 30;
+            held_graphic.SetPosition(0, 0, 21 << 16);
+        }
+        break;
+    case 48:
+        if (--this->action_timer == 0) {
+            this->action_state = 15;
+            this->HideHeldGraphic();
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_EAT);
+        }
+        break;
+    case 49:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            this->action_state = 50;
+            this->action_timer = 30;
+        }
+        break;
+    case 50:
+        if (--this->action_timer == 0) {
+            this->action_state = 51;
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+            this->HideHeldGraphic();
+            return;
+        }
+        break;
+    case 51:
+        if (PLAYER_ANIMATION_FINISHED())
+            this->action_state = 0;
+        break;
+    case 54:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            this->action_state = 56;
+            this->action_timer = 30;
+        }
+        break;
+    case 56:
+        if (--this->action_timer == 0) {
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_EAT);
+            this->held_graphic.state = 0;
+            this->action_state = 15;
+        }
+        break;
+    case 55:
+        if (PLAYER_ANIMATION_FINISHED()) {
+            this->action_state = 57;
+            this->action_timer = 30;
+        }
+        break;
+    case 57:
+        if (--this->action_timer == 0) {
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_DRINK);
+            this->held_graphic.state = 0;
+            this->action_state = 16;
+        }
+        break;
+    case 52:
+        if (--this->action_timer == 0) {
+            ::CheckPlayerCollectionEvents(*this);
+            this->RestoreAfterScriptedAnimation();
+        }
+        break;
+    case 53: {
+        if (::IsActorTerrainBlocked(*this)) {
+            u8 dir53 = this->facing;
+            switch (dir53) {
+            case 0:
+                this->y_speed_q16 = static_cast<u32>(-65536);
+                break;
+            case 1:
+                this->y_speed_q16 = 65536;
+                break;
+            case 3:
+                this->x_speed_q16 = static_cast<u32>(-65536);
+                break;
+            case 2:
+                this->x_speed_q16 = 65536;
+                break;
+            }
+            break;
+        }
+        this->action_state = 0;
+        break;
+    }
+#undef PLAYER_ANIMATION_FINISHED
+    case 43:
+        stopped = 0;
+        break;
+    }
+    return;
+}
+
+void PlayerSpriteController::RequestPaletteRefresh()
+{
+    palette_refresh_requested = 1;
+}
+
+void PlayerSpriteController::SetActorResource(u32 index)
+{
+    held_actor_sprite.SetResource(entity->GetGameObject()->GetActorAnimationArchive(), index);
+}
+
+void PlayerSpriteController::SetItemResource(u32 index)
+{
+    held_actor_sprite.SetResource(entity->GetGameObject()->GetObjectIconArchive(), index);
+}
+
+AnimalActor * PlayerActor::GetSelectedAnimal() const
+{
+    u32 entity_id = selected_animal_entity_id;
+    if (IsAnimalEntitySlot(entity_id))
+        return static_cast<AnimalActor *>(GetGameObject()->GetEntity(entity_id));
+    return nullptr;
+}
+
+u32 PlayerActor::IsActionTargetEntityId(u32 entity_id) const
+{
+    return IsAnimalEntitySlot(entity_id);
+}
+
+void PlayerActor::OrientOffset(PlayerOffset & offset, i32 facing) const
+{
+    i32 x;
+    switch (facing) {
+    case FACING_DOWN: {
+        x = offset.x;
+        offset.x = offset.y;
+        offset.y = x;
+        break;
+    }
+    case FACING_UP: {
+        x = offset.x;
+        offset.x = -offset.y;
+        offset.y = -x;
+        break;
+    }
+    case FACING_LEFT:
+        offset.x = -offset.x;
+        break;
+    }
+}
+
+PlayerHeldGraphic * PlayerActor::GetHeldGraphic()
+{
+    return &held_graphic;
+}
+
+u8 PlayerActor::GetUseOutfitPalette() const
+{
+    return use_outfit_palette;
+}
+
+u8 PlayerActor::GetUpdateSuspended() const
+{
+    return update_suspended;
+}
+
+void PlayerActor::SetUpdateSuspended(u8 suspended)
+{
+    update_suspended = suspended;
+}
+
+FishingCatchResult const * PlayerActor::GetCaughtFish()
+{
+    return &caught_fish;
+}
+
+u8 PlayerActor::vfunc_94() const
+{
+    return unk_C1;
+}
+
+i32 PlayerActor::IsPresentedItemGiftWrapped()
+{
+    return presented_item_wrapped;
+}
+
+i32 PlayerActor::GetPresentedItemId()
+{
+    return presented_item_id;
+}
+
+i32 PlayerActor::GetPresentedItemKind()
+{
+    return presented_item_kind;
+}
+
+i32 PlayerActor::GetInteractingAnimalIndex()
+{
+    return interacting_animal_index;
+}
+
+bool PlayerActor::IsHoldingTool()
+{
+    return holding_tool;
+}
+
+bool PlayerActor::IsRidingHorse() const
+{
+    bool riding = false;
+    if (action_state == 7 || action_state == 0x2D)
+        riding = true;
+    return riding;
+}
+
+u8 PlayerActor::vfunc_3C() const
+{
+    return action_active;
+}
+
+Box GetMountedPlayerBounds(i32 x, i32 y)
+{
+    return Box(-7, -9, 7, 5, x, y);
+}

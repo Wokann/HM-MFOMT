@@ -49,7 +49,8 @@ struct GameEventState {
     u8 unk_38[0x3C - 0x38];
     u32 : 18;
     /* +3E.2 */ u32 harvest_goddess_jewel_exchange_state : 2;
-    u32 : 12;
+    u32 : 10;
+    /* +3F.6 */ u32 kappa_daily_appearance_event_state : 2;
     u32 : 1;
     /* +40.1 */ u32 kappa_jewel_exchange_state : 2;
     u32 : 22;

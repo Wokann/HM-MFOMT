@@ -4,7 +4,11 @@
     .global _._11AnimalActor
     .thumb_func
 _._11AnimalActor:
-    .incbin "baserom_jp.gba", 0xE465C, 0xE4874 - 0xE465C
+    .incbin "baserom_jp.gba", 0xE465C, 0xE46B0 - 0xE465C
+    .global find__H2ZCUcZUc_PX01T0RCX11_PX01
+    .thumb_func
+find__H2ZCUcZUc_PX01T0RCX11_PX01:
+    .incbin "baserom_jp.gba", 0xE46B0, 0xE4874 - 0xE46B0
     .global __19GameSceneSpriteBaseRC19GameSceneSpriteBase
     .thumb_func
 __19GameSceneSpriteBaseRC19GameSceneSpriteBase:
@@ -137,7 +141,11 @@ __19GameSceneSpriteBaseRC19GameSceneSpriteBase:
     .global _._11AnimalActor
     .thumb_func
 _._11AnimalActor:
-    .incbin "baserom_us.gba", 0xE4B4C, 0xE4D64 - 0xE4B4C
+    .incbin "baserom_us.gba", 0xE4B4C, 0xE4BA0 - 0xE4B4C
+    .global find__H2ZCUcZUc_PX01T0RCX11_PX01
+    .thumb_func
+find__H2ZCUcZUc_PX01T0RCX11_PX01:
+    .incbin "baserom_us.gba", 0xE4BA0, 0xE4D64 - 0xE4BA0
     .global __19GameSceneSpriteBaseRC19GameSceneSpriteBase
     .thumb_func
 __19GameSceneSpriteBaseRC19GameSceneSpriteBase:

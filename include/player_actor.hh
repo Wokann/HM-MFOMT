@@ -120,6 +120,7 @@ struct PlayerActor : PlayerActorBase {
     void UpdateAction(HardwareInputState * input, bool minute_advanced);
     u32 SelectActionAnimation();
     PlayerHeldGraphic * GetHeldGraphic();
+    u8 GetUseOutfitPalette() const;
     u32 IsActionTargetEntityId(u32 entity_id) const;
     bool IsOnOverworld() const;
     /* vt+3C */ virtual u8 vfunc_3C() const;

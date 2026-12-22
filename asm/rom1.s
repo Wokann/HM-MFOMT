@@ -1,16 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global UpdateAction__11PlayerActorP18HardwareInputStateb
-    .thumb_func
-UpdateAction__11PlayerActorP18HardwareInputStateb:
-    .incbin "baserom_jp.gba", 0x2F240, 0x2FEC8 - 0x2F240
-    .word gAnimalToolHitPredicate
-    .incbin "baserom_jp.gba", 0x2FECC, 0x30048 - 0x2FECC
-    .word gPlayerToolSpiralRanks
-    .incbin "baserom_jp.gba", 0x3004C, 0x30444 - 0x3004C
-    .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_jp.gba", 0x30448, 0x3230C - 0x30448
+    .incbin "baserom_jp.gba", 0x322C0, 0x3230C - 0x322C0
     .global __12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi
     .thumb_func
 __12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi:
@@ -127,7 +118,11 @@ SetEntityUiResource:
     .word gHarvestSpriteEffectAnimations
     .incbin "baserom_jp.gba", 0x34E88, 0x34F24 - 0x34E88
     .word gChildScheduleData
-    .incbin "baserom_jp.gba", 0x34F28, 0x35D48 - 0x34F28
+    .incbin "baserom_jp.gba", 0x34F28, 0x35C94 - 0x34F28
+    .global PauseNpcNearLocation
+    .thumb_func
+PauseNpcNearLocation:
+    .incbin "baserom_jp.gba", 0x35C94, 0x35D48 - 0x35C94
     .global __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
     .thumb_func
 __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
@@ -3303,11 +3298,19 @@ GetAffection__C6Animal:
     .global HasBeenBrushedToday__C6Animal
     .thumb_func
 HasBeenBrushedToday__C6Animal:
-    .incbin "baserom_jp.gba", 0x9FBDC, 0x9FC24 - 0x9FBDC
+    .incbin "baserom_jp.gba", 0x9FBDC, 0x9FBE4 - 0x9FBDC
+    .global HasBeenTalkedTo__C6Animal
+    .thumb_func
+HasBeenTalkedTo__C6Animal:
+    .incbin "baserom_jp.gba", 0x9FBE4, 0x9FC24 - 0x9FBE4
     .global SetBrushed__6Animal
     .thumb_func
 SetBrushed__6Animal:
-    .incbin "baserom_jp.gba", 0x9FC24, 0x9FC54 - 0x9FC24
+    .incbin "baserom_jp.gba", 0x9FC24, 0x9FC3C - 0x9FC24
+    .global SetTalkedTo__6Animal
+    .thumb_func
+SetTalkedTo__6Animal:
+    .incbin "baserom_jp.gba", 0x9FC3C, 0x9FC54 - 0x9FC3C
     .global AddAffection__6Animali
     .thumb_func
 AddAffection__6Animali:
@@ -3578,7 +3581,11 @@ __15CursedToolState:
 HaveFoundAllTools__C15CursedToolState:
     .incbin "baserom_jp.gba", 0xA0CDC, 0xA0DB8 - 0xA0CDC
     .word gCursedToolProgressLimits
-    .incbin "baserom_jp.gba", 0xA0DBC, 0xA0E94 - 0xA0DBC
+    .incbin "baserom_jp.gba", 0xA0DBC, 0xA0E64 - 0xA0DBC
+    .global AdvanceToolUses__15CursedToolStateUi
+    .thumb_func
+AdvanceToolUses__15CursedToolStateUi:
+    .incbin "baserom_jp.gba", 0xA0E64, 0xA0E94 - 0xA0E64
     .global __13MapPatchFlags
     .thumb_func
 __13MapPatchFlags:
@@ -3936,9 +3943,17 @@ DecreaseResourceValue__14FieldItemStateUii:
     .word gText_Possessive_Child
     .incbin "baserom_jp.gba", 0xA89AC, 0xA89B0 - 0xA89AC
     .word gText_Possessive_Player
-    .incbin "baserom_jp.gba", 0xA89B4, 0xA8B98 - 0xA89B4
+    .incbin "baserom_jp.gba", 0xA89B4, 0xA8AE8 - 0xA89B4
+    .global GetFishingAttemptParameters
+    .thumb_func
+GetFishingAttemptParameters:
+    .incbin "baserom_jp.gba", 0xA8AE8, 0xA8B98 - 0xA8AE8
     .word gFishingBiteDelaySeconds
-    .incbin "baserom_jp.gba", 0xA8B9C, 0xA8C30 - 0xA8B9C
+    .incbin "baserom_jp.gba", 0xA8B9C, 0xA8BA4 - 0xA8B9C
+    .global SelectFishingCatch
+    .thumb_func
+SelectFishingCatch:
+    .incbin "baserom_jp.gba", 0xA8BA4, 0xA8C30 - 0xA8BA4
     .word gText_Fishing_NoCatch
     .word gFishingCatchCategoryWeights
     .incbin "baserom_jp.gba", 0xA8C38, 0xA8CC8 - 0xA8C38
@@ -5475,16 +5490,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global UpdateAction__11PlayerActorP18HardwareInputStateb
-    .thumb_func
-UpdateAction__11PlayerActorP18HardwareInputStateb:
-    .incbin "baserom_us.gba", 0x2F3CC, 0x30054 - 0x2F3CC
-    .word gAnimalToolHitPredicate
-    .incbin "baserom_us.gba", 0x30058, 0x301D4 - 0x30058
-    .word gPlayerToolSpiralRanks
-    .incbin "baserom_us.gba", 0x301D8, 0x305D0 - 0x301D8
-    .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_us.gba", 0x305D4, 0x32498 - 0x305D4
+    .incbin "baserom_us.gba", 0x3244C, 0x32498 - 0x3244C
     .global __12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi
     .thumb_func
 __12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi:
@@ -5601,7 +5607,11 @@ SetEntityUiResource:
     .word gHarvestSpriteEffectAnimations
     .incbin "baserom_us.gba", 0x35014, 0x350B0 - 0x35014
     .word gChildScheduleData
-    .incbin "baserom_us.gba", 0x350B4, 0x35ED4 - 0x350B4
+    .incbin "baserom_us.gba", 0x350B4, 0x35E20 - 0x350B4
+    .global PauseNpcNearLocation
+    .thumb_func
+PauseNpcNearLocation:
+    .incbin "baserom_us.gba", 0x35E20, 0x35ED4 - 0x35E20
     .global __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
     .thumb_func
 __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
@@ -8784,11 +8794,19 @@ GetAffection__C6Animal:
     .global HasBeenBrushedToday__C6Animal
     .thumb_func
 HasBeenBrushedToday__C6Animal:
-    .incbin "baserom_us.gba", 0xA019C, 0xA01E4 - 0xA019C
+    .incbin "baserom_us.gba", 0xA019C, 0xA01A4 - 0xA019C
+    .global HasBeenTalkedTo__C6Animal
+    .thumb_func
+HasBeenTalkedTo__C6Animal:
+    .incbin "baserom_us.gba", 0xA01A4, 0xA01E4 - 0xA01A4
     .global SetBrushed__6Animal
     .thumb_func
 SetBrushed__6Animal:
-    .incbin "baserom_us.gba", 0xA01E4, 0xA0214 - 0xA01E4
+    .incbin "baserom_us.gba", 0xA01E4, 0xA01FC - 0xA01E4
+    .global SetTalkedTo__6Animal
+    .thumb_func
+SetTalkedTo__6Animal:
+    .incbin "baserom_us.gba", 0xA01FC, 0xA0214 - 0xA01FC
     .global AddAffection__6Animali
     .thumb_func
 AddAffection__6Animali:
@@ -9059,7 +9077,11 @@ __15CursedToolState:
 HaveFoundAllTools__C15CursedToolState:
     .incbin "baserom_us.gba", 0xA129C, 0xA1378 - 0xA129C
     .word gCursedToolProgressLimits
-    .incbin "baserom_us.gba", 0xA137C, 0xA1454 - 0xA137C
+    .incbin "baserom_us.gba", 0xA137C, 0xA1424 - 0xA137C
+    .global AdvanceToolUses__15CursedToolStateUi
+    .thumb_func
+AdvanceToolUses__15CursedToolStateUi:
+    .incbin "baserom_us.gba", 0xA1424, 0xA1454 - 0xA1424
     .global __13MapPatchFlags
     .thumb_func
 __13MapPatchFlags:
@@ -9417,9 +9439,17 @@ DecreaseResourceValue__14FieldItemStateUii:
     .word gText_Possessive_Child
     .incbin "baserom_us.gba", 0xA8F6C, 0xA8F70 - 0xA8F6C
     .word gText_Possessive_Player
-    .incbin "baserom_us.gba", 0xA8F74, 0xA9158 - 0xA8F74
+    .incbin "baserom_us.gba", 0xA8F74, 0xA90A8 - 0xA8F74
+    .global GetFishingAttemptParameters
+    .thumb_func
+GetFishingAttemptParameters:
+    .incbin "baserom_us.gba", 0xA90A8, 0xA9158 - 0xA90A8
     .word gFishingBiteDelaySeconds
-    .incbin "baserom_us.gba", 0xA915C, 0xA91F0 - 0xA915C
+    .incbin "baserom_us.gba", 0xA915C, 0xA9164 - 0xA915C
+    .global SelectFishingCatch
+    .thumb_func
+SelectFishingCatch:
+    .incbin "baserom_us.gba", 0xA9164, 0xA91F0 - 0xA9164
     .word gText_Fishing_NoCatch
     .word gFishingCatchCategoryWeights
     .incbin "baserom_us.gba", 0xA91F8, 0xA9288 - 0xA91F8
