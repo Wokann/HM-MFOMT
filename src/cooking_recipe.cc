@@ -2430,5 +2430,5 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
 
 }
 
-extern char const gCookingRecipeBadAlloc[] = "bad_alloc";
-extern char const gCookingRecipeInventoryBadAlloc[] = "bad_alloc";
+// The inventory headers contribute the trailing allocation-failure text.
+#include "cooking_recipe_inventory.hh"

@@ -1,50 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global EvaluateCookingRecipe
-    .thumb_func
-EvaluateCookingRecipe:
-    .incbin "baserom_jp.gba", 0x9EEE4, 0x9EF70 - 0x9EEE4
-    .word gCookingRecipeDefinitions
-    .incbin "baserom_jp.gba", 0x9EF74, 0x9F204 - 0x9EF74
-    .global __22CookingRecipeInventory
-    .thumb_func
-__22CookingRecipeInventory:
-    .incbin "baserom_jp.gba", 0x9F204, 0x9F28C - 0x9F204
-    .word gCookingRecipeDefinitions
-    .incbin "baserom_jp.gba", 0x9F290, 0x9F2D0 - 0x9F290
-    .global CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi
-    .thumb_func
-CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi:
-    .incbin "baserom_jp.gba", 0x9F2D0, 0x9F320 - 0x9F2D0
-    .global LearnRecipe__22CookingRecipeInventoryPC19CookingRecipeRecord
-    .thumb_func
-LearnRecipe__22CookingRecipeInventoryPC19CookingRecipeRecord:
-    .incbin "baserom_jp.gba", 0x9F320, 0x9F3A4 - 0x9F320
-    .global CountLearnedRecipes__C22CookingRecipeInventory
-    .thumb_func
-CountLearnedRecipes__C22CookingRecipeInventory:
-    .incbin "baserom_jp.gba", 0x9F3A4, 0x9F3D4 - 0x9F3A4
-    .global RecordFailedDish__22CookingRecipeInventoryUs
-    .thumb_func
-RecordFailedDish__22CookingRecipeInventoryUs:
-    .incbin "baserom_jp.gba", 0x9F3D4, 0x9F450 - 0x9F3D4
-    .global CountLearnedFoodRecipes__C22CookingRecipeInventory
-    .thumb_func
-CountLearnedFoodRecipes__C22CookingRecipeInventory:
-    .incbin "baserom_jp.gba", 0x9F450, 0x9F484 - 0x9F450
-    .global GetLearnedFoodRecipe__C22CookingRecipeInventoryUi
-    .thumb_func
-GetLearnedFoodRecipe__C22CookingRecipeInventoryUi:
-    .incbin "baserom_jp.gba", 0x9F484, 0x9F508 - 0x9F484
-    .global RecordCookingAchievement__22CookingRecipeInventory
-    .thumb_func
-RecordCookingAchievement__22CookingRecipeInventory:
-    .incbin "baserom_jp.gba", 0x9F508, 0x9F518 - 0x9F508
-    .global IsCookingAchievementRecorded__C22CookingRecipeInventory
-    .thumb_func
-IsCookingAchievementRecorded__C22CookingRecipeInventory:
-    .incbin "baserom_jp.gba", 0x9F518, 0x9F524 - 0x9F518
     .global InitializeMoneyAccount
     .thumb_func
 InitializeMoneyAccount:
@@ -3039,50 +2995,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global EvaluateCookingRecipe
-    .thumb_func
-EvaluateCookingRecipe:
-    .incbin "baserom_us.gba", 0x9F4A4, 0x9F530 - 0x9F4A4
-    .word gCookingRecipeDefinitions
-    .incbin "baserom_us.gba", 0x9F534, 0x9F7C4 - 0x9F534
-    .global __22CookingRecipeInventory
-    .thumb_func
-__22CookingRecipeInventory:
-    .incbin "baserom_us.gba", 0x9F7C4, 0x9F84C - 0x9F7C4
-    .word gCookingRecipeDefinitions
-    .incbin "baserom_us.gba", 0x9F850, 0x9F890 - 0x9F850
-    .global CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi
-    .thumb_func
-CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi:
-    .incbin "baserom_us.gba", 0x9F890, 0x9F8E0 - 0x9F890
-    .global LearnRecipe__22CookingRecipeInventoryPC19CookingRecipeRecord
-    .thumb_func
-LearnRecipe__22CookingRecipeInventoryPC19CookingRecipeRecord:
-    .incbin "baserom_us.gba", 0x9F8E0, 0x9F964 - 0x9F8E0
-    .global CountLearnedRecipes__C22CookingRecipeInventory
-    .thumb_func
-CountLearnedRecipes__C22CookingRecipeInventory:
-    .incbin "baserom_us.gba", 0x9F964, 0x9F994 - 0x9F964
-    .global RecordFailedDish__22CookingRecipeInventoryUs
-    .thumb_func
-RecordFailedDish__22CookingRecipeInventoryUs:
-    .incbin "baserom_us.gba", 0x9F994, 0x9FA10 - 0x9F994
-    .global CountLearnedFoodRecipes__C22CookingRecipeInventory
-    .thumb_func
-CountLearnedFoodRecipes__C22CookingRecipeInventory:
-    .incbin "baserom_us.gba", 0x9FA10, 0x9FA44 - 0x9FA10
-    .global GetLearnedFoodRecipe__C22CookingRecipeInventoryUi
-    .thumb_func
-GetLearnedFoodRecipe__C22CookingRecipeInventoryUi:
-    .incbin "baserom_us.gba", 0x9FA44, 0x9FAC8 - 0x9FA44
-    .global RecordCookingAchievement__22CookingRecipeInventory
-    .thumb_func
-RecordCookingAchievement__22CookingRecipeInventory:
-    .incbin "baserom_us.gba", 0x9FAC8, 0x9FAD8 - 0x9FAC8
-    .global IsCookingAchievementRecorded__C22CookingRecipeInventory
-    .thumb_func
-IsCookingAchievementRecorded__C22CookingRecipeInventory:
-    .incbin "baserom_us.gba", 0x9FAD8, 0x9FAE4 - 0x9FAD8
     .global InitializeMoneyAccount
     .thumb_func
 InitializeMoneyAccount:

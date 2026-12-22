@@ -18,6 +18,8 @@ struct CookingRecipeInventory
     // One-based food results end at ITEM_FOOD_NONE; article results follow.
     u32 CountLearnedFoodRecipes() const;
     CookingRecipeEvaluation GetLearnedFoodRecipe(u32 ordinal) const;
+    void RecordCookingAchievement();
+    bool IsCookingAchievementRecorded() const;
 
     CookingRecipeRecord records[128];
     bool failed_dish;
@@ -26,7 +28,7 @@ struct CookingRecipeInventory
     bool failed_dessert;
     bool failed_bread;
     bool failed_noodles;
-    u8 unk_A06;
+    bool cooking_achievement_recorded;
     u8 record_count;
 };
 

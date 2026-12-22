@@ -188,6 +188,8 @@ SECTIONS
         src/gamecube_link_save.o(.text);
         src/world_sprite_buffer.o(.text);
         src/scene_cooking.o(.text);
+        src/cooking_recipe_evaluation.o(.text);
+        src/cooking_recipe_inventory.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -381,6 +383,7 @@ SECTIONS
         src/gamecube_link_save.o(.rodata);
         src/scene_cooking.o(.rodata);
         src/cooking_recipe.o(.rodata);
+        src/cooking_recipe_inventory.o(.rodata);
         src/animal.o(.rodata);
         src/livestock_day_update_data.o(.rodata);
         src/cursed_tool.o(.rodata);
