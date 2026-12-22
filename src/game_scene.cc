@@ -3,6 +3,7 @@
 #include "game_scene.hh"
 #include FOMT_TEXT_INCLUDE(game_scene.cc)
 #include "obj_palette_collection.hh"
+#include "scene_menu_transitions.hh"
 #include "game_state.hh"
 #include "constants/characters.h"
 #include "constants/display.h"
@@ -13,6 +14,7 @@
 #include "harvest_sprite_actor.hh"
 #include "gbaio.h"
 
+#include "game_scene_return.hh"
 #include "game_scene_state.hh"
 #include "game_scene_controller.hh"
 
@@ -582,4 +584,121 @@ void GameScene::WaitFrames(i32 frames)
     // Retain only the low halfword. Zero is not an immediate completion.
     current->wait_frames = frames;
     current->script_state = 0x15;
+}
+
+void GameScene::OpenSupermarketShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SUPERMARKET_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new SupermarketTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenSupermarketPurchase(i32 item)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SUPERMARKET_PURCHASE);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new SupermarketPurchaseTransition(continuation, current->save, item);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenWonShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_WON_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new WonShopTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenCarpenterShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CARPENTER_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new CarpenterShopTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenBlacksmithShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_BLACKSMITH_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new BlacksmithShopTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenClinicShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CLINIC_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new ClinicShopTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenBeachCafeShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_BEACH_CAFE_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new BeachCafeShopTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenYodelRanchShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_YODEL_RANCH_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new YodelRanchShopTransition(continuation, current->save, 0);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenWineryShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_WINERY_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new WineryShopTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenInnShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_INN_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new InnShopTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenPoultryFarmShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_POULTRY_FARM_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new PoultryFarmShopTransition(continuation, current->save, 0);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenVanShop()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SPECIAL_MERCHANT_SHOP);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new SpecialMerchantShopTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenGiftWrappingMenu()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_GIFT_WRAPPING);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new GiftWrappingTransition(continuation, current->save);
+    current->script_state = 0x18;
 }

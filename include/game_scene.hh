@@ -42,6 +42,37 @@ struct GameSceneTownMapSelection {
 // The return transition and the native GameScene constructor copy this whole
 // three-word record. Shop commands initialize only kind.
 struct GameSceneResumeRequest {
+    enum Kind {
+#if defined(REGION_JP)
+        AFTER_SUPERMARKET_SHOP = 9,
+        AFTER_SUPERMARKET_PURCHASE = 10,
+        AFTER_WON_SHOP = 11,
+        AFTER_CARPENTER_SHOP = 12,
+        AFTER_BLACKSMITH_SHOP = 13,
+        AFTER_CLINIC_SHOP = 14,
+        AFTER_BEACH_CAFE_SHOP = 15,
+        AFTER_YODEL_RANCH_SHOP = 0x10,
+        AFTER_WINERY_SHOP = 0x11,
+        AFTER_INN_SHOP = 0x12,
+        AFTER_POULTRY_FARM_SHOP = 0x13,
+        AFTER_SPECIAL_MERCHANT_SHOP = 0x15,
+        AFTER_GIFT_WRAPPING = 0x16,
+#elif defined(REGION_US)
+        AFTER_SUPERMARKET_SHOP = 10,
+        AFTER_SUPERMARKET_PURCHASE = 11,
+        AFTER_WON_SHOP = 12,
+        AFTER_CARPENTER_SHOP = 13,
+        AFTER_BLACKSMITH_SHOP = 14,
+        AFTER_CLINIC_SHOP = 15,
+        AFTER_BEACH_CAFE_SHOP = 16,
+        AFTER_YODEL_RANCH_SHOP = 0x11,
+        AFTER_WINERY_SHOP = 0x12,
+        AFTER_INN_SHOP = 0x13,
+        AFTER_POULTRY_FARM_SHOP = 0x14,
+        AFTER_SPECIAL_MERCHANT_SHOP = 0x16,
+        AFTER_GIFT_WRAPPING = 0x17,
+#endif
+    };
     i32 kind;
     union {
         u8 unk_04[8];
@@ -107,6 +138,19 @@ struct GameScene : AScene {
     void StopBGM();
     void PlaySoundSequence(i32 mode, u32 sequence);
     void StopAllSoundSequences();
+    void OpenSupermarketShop();
+    void OpenSupermarketPurchase(i32 item);
+    void OpenBeachCafeShop();
+    void OpenYodelRanchShop();
+    void OpenWineryShop();
+    void OpenInnShop();
+    void OpenPoultryFarmShop();
+    void OpenVanShop();
+    void OpenGiftWrappingMenu();
+    void OpenWonShop();
+    void OpenCarpenterShop();
+    void OpenBlacksmithShop();
+    void OpenClinicShop();
     void OpenTalkWindow();
     void OpenTalkWindowWithoutPortrait();
     void ClearTalkWindowAndHud();
