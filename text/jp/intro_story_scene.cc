@@ -1,5 +1,8 @@
 #include "intro_story_scene.hh"
 
+// The physical order is the original childhood-visit sequence.  Its callers
+// load these named strings directly from code literal pools.
+
 char const gText_IntroScene_MotherName[] =
     "母";
 

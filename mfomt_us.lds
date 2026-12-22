@@ -155,6 +155,7 @@ SECTIONS
         src/horse_race_medal_exchange.o(.text);
         src/resource_archive.o(.text);
         src/resource_handle.o(.text);
+        src/intro_story_scene.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

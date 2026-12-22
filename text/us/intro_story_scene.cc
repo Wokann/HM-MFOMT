@@ -20,9 +20,10 @@ char const gText_IntroScene_FatherFishingInvitation[] =
 
 char const gText_IntroScene_MotherCannotFindPlayer[] =
     "\p"
-    "\xFF?{Press}\p"
+    "\xFF?{Press}"
+    "\p"
     "Oh, dear! I can't find \r\n"
-    "\xFF!{Press}";
+    "{Player}{Press}";
 
 char const gText_IntroScene_PlayerResponseWhat[] =
     "\p"

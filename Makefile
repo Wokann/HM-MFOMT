@@ -131,7 +131,7 @@ $(addprefix $(BUILD)/src/, \
     game_scene.o game_scene_tables.o game_scene_state_tables.o \
     game_scene_controller_tables.o game_world.o game_world_interface.o \
     hardware_manager_tables.o hardware_context.o hardware_context_tables.o \
-    hardware_sound.o): CXXFLAGS += -fno-weak -fno-implement-inlines
+    hardware_sound.o intro_story_scene.o): CXXFLAGS += -fno-weak -fno-implement-inlines
 
 $(BUILD)/src/%.o: src/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
 	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
