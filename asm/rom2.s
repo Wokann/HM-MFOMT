@@ -72,7 +72,13 @@ __vt_28SpecialMerchantShopSceneCore:
     .incbin "baserom_jp.gba", 0xEFD00, 0xEFD0C - 0xEFD00
     .global __vt_24SpecialMerchantShopScene
 __vt_24SpecialMerchantShopScene:
-    .incbin "baserom_jp.gba", 0xEFD0C, 0xF0660 - 0xEFD0C
+    .incbin "baserom_jp.gba", 0xEFD0C, 0xEFD1C - 0xEFD0C
+    .global __vt_22BeachCafeShopSceneCore
+__vt_22BeachCafeShopSceneCore:
+    .incbin "baserom_jp.gba", 0xEFD1C, 0xEFD28 - 0xEFD1C
+    .global __vt_18BeachCafeShopScene
+__vt_18BeachCafeShopScene:
+    .incbin "baserom_jp.gba", 0xEFD28, 0xF0660 - 0xEFD28
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -145,5 +151,11 @@ __vt_28SpecialMerchantShopSceneCore:
     .incbin "baserom_us.gba", 0xF0200, 0xF020C - 0xF0200
     .global __vt_24SpecialMerchantShopScene
 __vt_24SpecialMerchantShopScene:
-    .incbin "baserom_us.gba", 0xF020C, 0xF0B60 - 0xF020C
+    .incbin "baserom_us.gba", 0xF020C, 0xF021C - 0xF020C
+    .global __vt_22BeachCafeShopSceneCore
+__vt_22BeachCafeShopSceneCore:
+    .incbin "baserom_us.gba", 0xF021C, 0xF0228 - 0xF021C
+    .global __vt_18BeachCafeShopScene
+__vt_18BeachCafeShopScene:
+    .incbin "baserom_us.gba", 0xF0228, 0xF0B60 - 0xF0228
 .endif

@@ -1,22 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x86544, 0x8660C - 0x86544
-    .word gBeachCafeShopMenu
-    .incbin "baserom_jp.gba", 0x86610, 0x867B0 - 0x86610
-    .word gCommonIndexedResourceArchive
-    .word gBeachCafeShopMenu
-    .incbin "baserom_jp.gba", 0x867B8, 0x869E0 - 0x867B8
-    .word gBeachCafeShopMenu
-    .incbin "baserom_jp.gba", 0x869E4, 0x86A50 - 0x869E4
-    .word gText_BeachCafeShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x86A54, 0x86A8C - 0x86A54
-    .word gText_BeachCafeShop_NoOrder
-    .incbin "baserom_jp.gba", 0x86A90, 0x86B2C - 0x86A90
-    .word gBeachCafeShopMenu
-    .incbin "baserom_jp.gba", 0x86B30, 0x86B38 - 0x86B30
-    .word gText_BeachCafeShop_OrderComplete
-    .incbin "baserom_jp.gba", 0x86B3C, 0x86EE4 - 0x86B3C
+    .incbin "baserom_jp.gba", 0x86C58, 0x86EE4 - 0x86C58
     .word gCommonIndexedResourceArchive
     .incbin "baserom_jp.gba", 0x86EE8, 0x871D8 - 0x86EE8
     .word gBlacksmithCatalog
@@ -1894,7 +1879,11 @@ GetChild__13NpcCollection:
     .global RecordChurchVisit__13NpcCollection
     .thumb_func
 RecordChurchVisit__13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA5630, 0xA56E8 - 0xA5630
+    .incbin "baserom_jp.gba", 0xA5630, 0xA5670 - 0xA5630
+    .global AddBeachCafeOrders__13NpcCollectionUi
+    .thumb_func
+AddBeachCafeOrders__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA5670, 0xA56E8 - 0xA5670
     .global GetSouthTownNpcLocation1__13NpcCollectionUi
     .thumb_func
 GetSouthTownNpcLocation1__13NpcCollectionUi:
@@ -3743,22 +3732,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x86994, 0x86A5C - 0x86994
-    .word gBeachCafeShopMenu
-    .incbin "baserom_us.gba", 0x86A60, 0x86C00 - 0x86A60
-    .word gCommonIndexedResourceArchive
-    .word gBeachCafeShopMenu
-    .incbin "baserom_us.gba", 0x86C08, 0x86E30 - 0x86C08
-    .word gBeachCafeShopMenu
-    .incbin "baserom_us.gba", 0x86E34, 0x86EA0 - 0x86E34
-    .word gText_BeachCafeShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x86EA4, 0x86EDC - 0x86EA4
-    .word gText_BeachCafeShop_NoOrder
-    .incbin "baserom_us.gba", 0x86EE0, 0x86F7C - 0x86EE0
-    .word gBeachCafeShopMenu
-    .incbin "baserom_us.gba", 0x86F80, 0x86F88 - 0x86F80
-    .word gText_BeachCafeShop_OrderComplete
-    .incbin "baserom_us.gba", 0x86F8C, 0x87334 - 0x86F8C
+    .incbin "baserom_us.gba", 0x870A8, 0x87334 - 0x870A8
     .word gCommonIndexedResourceArchive
     .incbin "baserom_us.gba", 0x87338, 0x87628 - 0x87338
     .word gBlacksmithCatalog
@@ -5642,7 +5616,11 @@ GetChild__13NpcCollection:
     .global RecordChurchVisit__13NpcCollection
     .thumb_func
 RecordChurchVisit__13NpcCollection:
-    .incbin "baserom_us.gba", 0xA5BF0, 0xA5CA8 - 0xA5BF0
+    .incbin "baserom_us.gba", 0xA5BF0, 0xA5C30 - 0xA5BF0
+    .global AddBeachCafeOrders__13NpcCollectionUi
+    .thumb_func
+AddBeachCafeOrders__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5C30, 0xA5CA8 - 0xA5C30
     .global GetSouthTownNpcLocation1__13NpcCollectionUi
     .thumb_func
 GetSouthTownNpcLocation1__13NpcCollectionUi:
