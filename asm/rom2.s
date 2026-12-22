@@ -267,7 +267,16 @@ __vt_24FarmingTutorialSceneBase:
     .incbin "baserom_jp.gba", 0xEF788, 0xEF798 - 0xEF788
     .global __vt_25FarmingTutorialTransition
 __vt_25FarmingTutorialTransition:
-    .incbin "baserom_jp.gba", 0xEF798, 0xF0660 - 0xEF798
+    .incbin "baserom_jp.gba", 0xEF798, 0xEF7A8 - 0xEF798
+    .global __vt_25UiTextWindowBorderCommand
+__vt_25UiTextWindowBorderCommand:
+    .incbin "baserom_jp.gba", 0xEF7A8, 0xEF7B8 - 0xEF7A8
+    .global __vt_29UiTextWindowTileUploadCommand
+__vt_29UiTextWindowTileUploadCommand:
+    .incbin "baserom_jp.gba", 0xEF7B8, 0xEF7C8 - 0xEF7B8
+    .global __vt_13ControlWidget
+__vt_13ControlWidget:
+    .incbin "baserom_jp.gba", 0xEF7C8, 0xF0660 - 0xEF7C8
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -535,5 +544,14 @@ __vt_24FarmingTutorialSceneBase:
     .incbin "baserom_us.gba", 0xEFC78, 0xEFC88 - 0xEFC78
     .global __vt_25FarmingTutorialTransition
 __vt_25FarmingTutorialTransition:
-    .incbin "baserom_us.gba", 0xEFC88, 0xF0B60 - 0xEFC88
+    .incbin "baserom_us.gba", 0xEFC88, 0xEFC98 - 0xEFC88
+    .global __vt_25UiTextWindowBorderCommand
+__vt_25UiTextWindowBorderCommand:
+    .incbin "baserom_us.gba", 0xEFC98, 0xEFCA8 - 0xEFC98
+    .global __vt_29UiTextWindowTileUploadCommand
+__vt_29UiTextWindowTileUploadCommand:
+    .incbin "baserom_us.gba", 0xEFCA8, 0xEFCB8 - 0xEFCA8
+    .global __vt_13ControlWidget
+__vt_13ControlWidget:
+    .incbin "baserom_us.gba", 0xEFCB8, 0xF0B60 - 0xEFCB8
 .endif

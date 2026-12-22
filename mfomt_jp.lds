@@ -101,6 +101,7 @@ SECTIONS
         src/world_weather.o(.text);
         src/scene_text_variables.o(.text);
         src/farming_tutorial_transition.o(.text);
+        src/ui_text_window.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

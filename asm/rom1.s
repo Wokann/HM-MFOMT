@@ -1,12 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x3B9B0, 0x3BA38 - 0x3B9B0
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x3BA3C, 0x3BC04 - 0x3BA3C
-    .word gUiSharedTileByteCount
-    .word gUiSharedTiles
-    .incbin "baserom_jp.gba", 0x3BC0C, 0x3C234 - 0x3BC0C
+    .incbin "baserom_jp.gba", 0x3C0E8, 0x3C234 - 0x3C0E8
     .word gMenuEntryLabels
     .incbin "baserom_jp.gba", 0x3C238, 0x3C644 - 0x3C238
     .word gMenuEntryLabels
@@ -5173,12 +5168,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x3BB34, 0x3BBBC - 0x3BB34
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x3BBC0, 0x3BD88 - 0x3BBC0
-    .word gUiSharedTileByteCount
-    .word gUiSharedTiles
-    .incbin "baserom_us.gba", 0x3BD90, 0x3C3B8 - 0x3BD90
+    .incbin "baserom_us.gba", 0x3C26C, 0x3C3B8 - 0x3C26C
     .word gMenuEntryLabels
     .incbin "baserom_us.gba", 0x3C3BC, 0x3C7C8 - 0x3C3BC
     .word gMenuEntryLabels
