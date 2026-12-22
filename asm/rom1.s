@@ -1,140 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x8A02C, 0x8A0C4 - 0x8A02C
-    .word gText_LivestockShop_PageBreak
-    .incbin "baserom_jp.gba", 0x8A0C8, 0x8A1F4 - 0x8A0C8
-    .word gLivestockShopCatalog
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8A1FC, 0x8A3A0 - 0x8A1FC
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .incbin "baserom_jp.gba", 0x8A3A8, 0x8A40C - 0x8A3A8
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .word gAnimalFestivalIcon01Tiles
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_jp.gba", 0x8A41C, 0x8A4B4 - 0x8A41C
-    .word gAnimalFestivalIcon01Tiles
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_jp.gba", 0x8A4BC, 0x8A6B0 - 0x8A4BC
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_jp.gba", 0x8A6B4, 0x8A7C0 - 0x8A6B4
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_jp.gba", 0x8A7C4, 0x8A9E8 - 0x8A7C4
-    .word gLivestockShopCatalog
-    .incbin "baserom_jp.gba", 0x8A9EC, 0x8AB00 - 0x8A9EC
-    .word gText_LivestockShop_Empty
-    .word gText_LivestockShop_StatusSick
-    .incbin "baserom_jp.gba", 0x8AB08, 0x8AB48 - 0x8AB08
-    .word gText_LivestockShop_StatusUnhappy
-    .incbin "baserom_jp.gba", 0x8AB4C, 0x8AC68 - 0x8AB4C
-    .word gText_LivestockShop_StatusHealthy
-    .incbin "baserom_jp.gba", 0x8AC6C, 0x8AC70 - 0x8AC6C
-    .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_Age
-    .incbin "baserom_jp.gba", 0x8AC78, 0x8AD24 - 0x8AC78
-    .word gText_LivestockShop_Spring
-    .incbin "baserom_jp.gba", 0x8AD28, 0x8AD3C - 0x8AD28
-    .word gText_LivestockShop_Summer
-    .incbin "baserom_jp.gba", 0x8AD40, 0x8AD54 - 0x8AD40
-    .word gText_LivestockShop_Autumn
-    .incbin "baserom_jp.gba", 0x8AD58, 0x8AECC - 0x8AD58
-    .word gText_LivestockShop_Winter
-    .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_DailySellingPrice
-    .incbin "baserom_jp.gba", 0x8AED8, 0x8AF30 - 0x8AED8
-    .word gText_LivestockShop_StatusSick
-    .incbin "baserom_jp.gba", 0x8AF34, 0x8AF74 - 0x8AF34
-    .word gText_LivestockShop_StatusUnhappy
-    .incbin "baserom_jp.gba", 0x8AF78, 0x8B094 - 0x8AF78
-    .word gText_LivestockShop_StatusHealthy
-    .incbin "baserom_jp.gba", 0x8B098, 0x8B09C - 0x8B098
-    .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_Age
-    .incbin "baserom_jp.gba", 0x8B0A4, 0x8B150 - 0x8B0A4
-    .word gText_LivestockShop_Spring
-    .incbin "baserom_jp.gba", 0x8B154, 0x8B168 - 0x8B154
-    .word gText_LivestockShop_Summer
-    .incbin "baserom_jp.gba", 0x8B16C, 0x8B180 - 0x8B16C
-    .word gText_LivestockShop_Autumn
-    .incbin "baserom_jp.gba", 0x8B184, 0x8B378 - 0x8B184
-    .word gText_LivestockShop_Winter
-    .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_SecondaryDailySellingPrice
-    .word gText_LivestockShop_Currency
-    .incbin "baserom_jp.gba", 0x8B388, 0x8B728 - 0x8B388
-    .word gLivestockShopCatalog
-    .incbin "baserom_jp.gba", 0x8B72C, 0x8B9AC - 0x8B72C
-    .word gLivestockShopCatalog
-    .incbin "baserom_jp.gba", 0x8B9B0, 0x8B9F8 - 0x8B9B0
-    .word gText_LivestockShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x8B9FC, 0x8BA24 - 0x8B9FC
-    .word gText_LivestockShop_FeedBinFull
-    .incbin "baserom_jp.gba", 0x8BA28, 0x8BB40 - 0x8BA28
-    .word gText_LivestockShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .incbin "baserom_jp.gba", 0x8BB48, 0x8BB80 - 0x8BB48
-    .word gText_LivestockShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x8BB84, 0x8BC3C - 0x8BB84
-    .word gText_LivestockShop_InventoryFull
-    .incbin "baserom_jp.gba", 0x8BC40, 0x8BE08 - 0x8BC40
-    .word gText_LivestockShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x8BE14, 0x8BE64 - 0x8BE14
-    .word gText_LivestockShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x8BE68, 0x8BEA0 - 0x8BE68
-    .word gText_LivestockShop_BarnFull
-    .incbin "baserom_jp.gba", 0x8BEA4, 0x8BEC8 - 0x8BEA4
-    .word gText_LivestockShop_NameAnimalPrompt
-    .incbin "baserom_jp.gba", 0x8BECC, 0x8BF64 - 0x8BECC
-    .word gText_LivestockShop_NoCowsToSell
-    .incbin "baserom_jp.gba", 0x8BF68, 0x8C09C - 0x8BF68
-    .word gText_LivestockShop_NoSheepToSell
-    .incbin "baserom_jp.gba", 0x8C0A0, 0x8C1E0 - 0x8C0A0
-    .word gText_LivestockShop_ComeAgain
-    .incbin "baserom_jp.gba", 0x8C1E4, 0x8C204 - 0x8C1E4
-    .word gText_LivestockShop_PurchaseConfirmation
-    .incbin "baserom_jp.gba", 0x8C208, 0x8C308 - 0x8C208
-    .word gText_LivestockShop_PricePromptSuffix
-    .word gText_LivestockShop_Yes
-    .word gText_LivestockShop_No
-    .incbin "baserom_jp.gba", 0x8C314, 0x8C3F4 - 0x8C314
-    .word gLivestockShopCatalog
-    .incbin "baserom_jp.gba", 0x8C3F8, 0x8C400 - 0x8C3F8
-    .word gText_LivestockShop_FeedPurchaseComplete
-    .incbin "baserom_jp.gba", 0x8C404, 0x8C4F0 - 0x8C404
-    .word gText_LivestockShop_PurchaseDeliveryPartial
-    .incbin "baserom_jp.gba", 0x8C4F4, 0x8C500 - 0x8C4F4
-    .word gText_LivestockShop_PurchaseDeliveryAll
-    .incbin "baserom_jp.gba", 0x8C504, 0x8C524 - 0x8C504
-    .word gText_LivestockShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x8C528, 0x8C5C8 - 0x8C528
-    .word gLivestockShopCatalog
-    .incbin "baserom_jp.gba", 0x8C5CC, 0x8C5FC - 0x8C5CC
-    .word gText_LivestockShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x8C600, 0x8C62C - 0x8C600
-    .word gText_LivestockShop_InventoryFull
-    .incbin "baserom_jp.gba", 0x8C630, 0x8C714 - 0x8C630
-    .word gText_LivestockShop_PurchaseDeliveryAll
-    .incbin "baserom_jp.gba", 0x8C718, 0x8C7E0 - 0x8C718
-    .word gLivestockShopCatalog
-    .incbin "baserom_jp.gba", 0x8C7E4, 0x8C7EC - 0x8C7E4
-    .word gText_LivestockShop_Empty
-    .incbin "baserom_jp.gba", 0x8C7F0, 0x8C880 - 0x8C7F0
-    .word gText_LivestockShop_Empty
-    .incbin "baserom_jp.gba", 0x8C884, 0x8C8F8 - 0x8C884
-    .word gText_LivestockShop_AnimalPurchaseComplete
-    .incbin "baserom_jp.gba", 0x8C8FC, 0x8C928 - 0x8C8FC
-    .word gText_LivestockShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x8C92C, 0x8C9C4 - 0x8C92C
-    .word gText_LivestockShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x8C9C8, 0x8CB28 - 0x8C9C8
-    .word gText_LivestockShop_Empty
-    .word gText_LivestockShop_AnimalSalePrefix
-    .word gText_LivestockShop_AnimalDelivery
-    .incbin "baserom_jp.gba", 0x8CB34, 0x8CE3C - 0x8CB34
+    .incbin "baserom_jp.gba", 0x8CD1C, 0x8CE3C - 0x8CD1C
     .word gCommonIndexedResourceArchive
     .incbin "baserom_jp.gba", 0x8CE40, 0x8CE90 - 0x8CE40
     .word gCommonIndexedResourceArchive
@@ -1118,6 +985,9 @@ SetReaction__7ChickenPC21AnimalReactionPayload:
 DayUpdate__7Chicken:
     .incbin "baserom_jp.gba", 0xA06E4, 0xA06F0 - 0xA06E4
     .word gChickenDayUpdateInfo
+    .global __3CowPCcRC13ActorLocationUiUi
+    .thumb_func
+__3CowPCcRC13ActorLocationUiUi:
     .incbin "baserom_jp.gba", 0xA06F4, 0xA071C - 0xA06F4
     .global __3CowRC13ActorLocationUiUi
     .thumb_func
@@ -1148,6 +1018,9 @@ ConsumeProduct__3Cow:
 DayUpdate__3Cow:
     .incbin "baserom_jp.gba", 0xA0820, 0xA083C - 0xA0820
     .word gCowDayUpdateInfo
+    .global __5SheepPCcRC13ActorLocationUiUi
+    .thumb_func
+__5SheepPCcRC13ActorLocationUiUi:
     .incbin "baserom_jp.gba", 0xA0840, 0xA0868 - 0xA0840
     .global __5SheepRC13ActorLocationUiUi
     .thumb_func
@@ -3596,142 +3469,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x8A47C, 0x8A514 - 0x8A47C
-    .word gText_LivestockShop_PageBreak
-    .incbin "baserom_us.gba", 0x8A518, 0x8A644 - 0x8A518
-    .word gLivestockShopCatalog
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8A64C, 0x8A7F0 - 0x8A64C
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .incbin "baserom_us.gba", 0x8A7F8, 0x8A85C - 0x8A7F8
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .word gAnimalFestivalIcon01Tiles
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_us.gba", 0x8A86C, 0x8A904 - 0x8A86C
-    .word gAnimalFestivalIcon01Tiles
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_us.gba", 0x8A90C, 0x8AB00 - 0x8A90C
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_us.gba", 0x8AB04, 0x8AC10 - 0x8AB04
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_us.gba", 0x8AC14, 0x8AE38 - 0x8AC14
-    .word gLivestockShopCatalog
-    .incbin "baserom_us.gba", 0x8AE3C, 0x8AF50 - 0x8AE3C
-    .word gText_LivestockShop_Empty
-    .word gText_LivestockShop_StatusSick
-    .incbin "baserom_us.gba", 0x8AF58, 0x8AF98 - 0x8AF58
-    .word gText_LivestockShop_StatusUnhappy
-    .incbin "baserom_us.gba", 0x8AF9C, 0x8B0B8 - 0x8AF9C
-    .word gText_LivestockShop_StatusHealthy
-    .incbin "baserom_us.gba", 0x8B0BC, 0x8B0C0 - 0x8B0BC
-    .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_Age
-    .incbin "baserom_us.gba", 0x8B0C8, 0x8B174 - 0x8B0C8
-    .word gText_LivestockShop_Spring
-    .incbin "baserom_us.gba", 0x8B178, 0x8B18C - 0x8B178
-    .word gText_LivestockShop_Summer
-    .incbin "baserom_us.gba", 0x8B190, 0x8B1A4 - 0x8B190
-    .word gText_LivestockShop_Autumn
-    .incbin "baserom_us.gba", 0x8B1A8, 0x8B31C - 0x8B1A8
-    .word gText_LivestockShop_Winter
-    .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_DailySellingPrice
-    .incbin "baserom_us.gba", 0x8B328, 0x8B380 - 0x8B328
-    .word gText_LivestockShop_SecondaryStatusSick
-    .incbin "baserom_us.gba", 0x8B384, 0x8B3C4 - 0x8B384
-    .word gText_LivestockShop_StatusUnhappy
-    .incbin "baserom_us.gba", 0x8B3C8, 0x8B4E4 - 0x8B3C8
-    .word gText_LivestockShop_StatusHealthy
-    .incbin "baserom_us.gba", 0x8B4E8, 0x8B4EC - 0x8B4E8
-    .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_SecondaryAge
-    .incbin "baserom_us.gba", 0x8B4F4, 0x8B5A0 - 0x8B4F4
-    .word gText_LivestockShop_Spring
-    .incbin "baserom_us.gba", 0x8B5A4, 0x8B5B8 - 0x8B5A4
-    .word gText_LivestockShop_Summer
-    .incbin "baserom_us.gba", 0x8B5BC, 0x8B5D0 - 0x8B5BC
-    .word gText_LivestockShop_Autumn
-    .incbin "baserom_us.gba", 0x8B5D4, 0x8B7C8 - 0x8B5D4
-    .word gText_LivestockShop_Winter
-    .word gText_LivestockShop_StatusSpacer
-    .word gText_LivestockShop_SecondaryDailySellingPrice
-    .word gText_LivestockShop_Currency
-    .incbin "baserom_us.gba", 0x8B7D8, 0x8BB78 - 0x8B7D8
-    .word gLivestockShopCatalog
-    .incbin "baserom_us.gba", 0x8BB7C, 0x8BDFC - 0x8BB7C
-    .word gLivestockShopCatalog
-    .incbin "baserom_us.gba", 0x8BE00, 0x8BE48 - 0x8BE00
-    .word gText_LivestockShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x8BE4C, 0x8BE74 - 0x8BE4C
-    .word gText_LivestockShop_FeedBinFull
-    .incbin "baserom_us.gba", 0x8BE78, 0x8BF90 - 0x8BE78
-    .word gText_LivestockShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .incbin "baserom_us.gba", 0x8BF98, 0x8BFD0 - 0x8BF98
-    .word gText_LivestockShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x8BFD4, 0x8C08C - 0x8BFD4
-    .word gText_LivestockShop_InventoryFull
-    .incbin "baserom_us.gba", 0x8C090, 0x8C258 - 0x8C090
-    .word gText_LivestockShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x8C264, 0x8C2B4 - 0x8C264
-    .word gText_LivestockShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x8C2B8, 0x8C2F0 - 0x8C2B8
-    .word gText_LivestockShop_BarnFull
-    .incbin "baserom_us.gba", 0x8C2F4, 0x8C318 - 0x8C2F4
-    .word gText_LivestockShop_NameAnimalPrompt
-    .incbin "baserom_us.gba", 0x8C31C, 0x8C3B4 - 0x8C31C
-    .word gText_LivestockShop_NoCowsToSell
-    .incbin "baserom_us.gba", 0x8C3B8, 0x8C4EC - 0x8C3B8
-    .word gText_LivestockShop_NoSheepToSell
-    .incbin "baserom_us.gba", 0x8C4F0, 0x8C630 - 0x8C4F0
-    .word gText_LivestockShop_ComeAgain
-    .incbin "baserom_us.gba", 0x8C634, 0x8C654 - 0x8C634
-    .word gText_LivestockShop_PurchaseConfirmation
-    .incbin "baserom_us.gba", 0x8C658, 0x8C78C - 0x8C658
-    .word gText_LivestockShop_PricePromptPrefix
-    .word gText_LivestockShop_PricePromptSuffix
-    .word gText_LivestockShop_Yes
-    .word gText_LivestockShop_No
-    .incbin "baserom_us.gba", 0x8C79C, 0x8C87C - 0x8C79C
-    .word gLivestockShopCatalog
-    .incbin "baserom_us.gba", 0x8C880, 0x8C888 - 0x8C880
-    .word gText_LivestockShop_FeedPurchaseComplete
-    .incbin "baserom_us.gba", 0x8C88C, 0x8C978 - 0x8C88C
-    .word gText_LivestockShop_PurchaseDeliveryPartial
-    .incbin "baserom_us.gba", 0x8C97C, 0x8C988 - 0x8C97C
-    .word gText_LivestockShop_PurchaseDeliveryAll
-    .incbin "baserom_us.gba", 0x8C98C, 0x8C9AC - 0x8C98C
-    .word gText_LivestockShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x8C9B0, 0x8CA50 - 0x8C9B0
-    .word gLivestockShopCatalog
-    .incbin "baserom_us.gba", 0x8CA54, 0x8CA84 - 0x8CA54
-    .word gText_LivestockShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x8CA88, 0x8CAB4 - 0x8CA88
-    .word gText_LivestockShop_InventoryFull
-    .incbin "baserom_us.gba", 0x8CAB8, 0x8CB9C - 0x8CAB8
-    .word gText_LivestockShop_PurchaseDeliveryAll
-    .incbin "baserom_us.gba", 0x8CBA0, 0x8CC68 - 0x8CBA0
-    .word gLivestockShopCatalog
-    .incbin "baserom_us.gba", 0x8CC6C, 0x8CC74 - 0x8CC6C
-    .word gText_LivestockShop_Empty
-    .incbin "baserom_us.gba", 0x8CC78, 0x8CD08 - 0x8CC78
-    .word gText_LivestockShop_Empty
-    .incbin "baserom_us.gba", 0x8CD0C, 0x8CD80 - 0x8CD0C
-    .word gText_LivestockShop_AnimalPurchaseComplete
-    .incbin "baserom_us.gba", 0x8CD84, 0x8CDB0 - 0x8CD84
-    .word gText_LivestockShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x8CDB4, 0x8CE4C - 0x8CDB4
-    .word gText_LivestockShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x8CE50, 0x8CFA8 - 0x8CE50
-    .word gText_LivestockShop_Empty
-    .word gText_LivestockShop_AnimalSalePrefix
-    .word gText_LivestockShop_AnimalDelivery
-    .word gText_LivestockShop_AnimalDelivery_2
-    .incbin "baserom_us.gba", 0x8CFB8, 0x8D2C0 - 0x8CFB8
+    .incbin "baserom_us.gba", 0x8D1A0, 0x8D2C0 - 0x8D1A0
     .word gCommonIndexedResourceArchive
     .incbin "baserom_us.gba", 0x8D2C4, 0x8D314 - 0x8D2C4
     .word gCommonIndexedResourceArchive
@@ -4719,6 +4457,9 @@ SetReaction__7ChickenPC21AnimalReactionPayload:
 DayUpdate__7Chicken:
     .incbin "baserom_us.gba", 0xA0CA4, 0xA0CB0 - 0xA0CA4
     .word gChickenDayUpdateInfo
+    .global __3CowPCcRC13ActorLocationUiUi
+    .thumb_func
+__3CowPCcRC13ActorLocationUiUi:
     .incbin "baserom_us.gba", 0xA0CB4, 0xA0CDC - 0xA0CB4
     .global __3CowRC13ActorLocationUiUi
     .thumb_func
@@ -4749,6 +4490,9 @@ ConsumeProduct__3Cow:
 DayUpdate__3Cow:
     .incbin "baserom_us.gba", 0xA0DE0, 0xA0DFC - 0xA0DE0
     .word gCowDayUpdateInfo
+    .global __5SheepPCcRC13ActorLocationUiUi
+    .thumb_func
+__5SheepPCcRC13ActorLocationUiUi:
     .incbin "baserom_us.gba", 0xA0E00, 0xA0E28 - 0xA0E00
     .global __5SheepRC13ActorLocationUiUi
     .thumb_func

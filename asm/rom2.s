@@ -93,7 +93,13 @@ __vt_22CarpenterShopSceneCore:
     .incbin "baserom_jp.gba", 0xEFD64, 0xEFD70 - 0xEFD64
     .global __vt_18CarpenterShopScene
 __vt_18CarpenterShopScene:
-    .incbin "baserom_jp.gba", 0xEFD70, 0xF0660 - 0xEFD70
+    .incbin "baserom_jp.gba", 0xEFD70, 0xEFD80 - 0xEFD70
+    .global __vt_23YodelRanchShopSceneCore
+__vt_23YodelRanchShopSceneCore:
+    .incbin "baserom_jp.gba", 0xEFD80, 0xEFD8C - 0xEFD80
+    .global __vt_19YodelRanchShopScene
+__vt_19YodelRanchShopScene:
+    .incbin "baserom_jp.gba", 0xEFD8C, 0xF0660 - 0xEFD8C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -187,5 +193,11 @@ __vt_22CarpenterShopSceneCore:
     .incbin "baserom_us.gba", 0xF0264, 0xF0270 - 0xF0264
     .global __vt_18CarpenterShopScene
 __vt_18CarpenterShopScene:
-    .incbin "baserom_us.gba", 0xF0270, 0xF0B60 - 0xF0270
+    .incbin "baserom_us.gba", 0xF0270, 0xF0280 - 0xF0270
+    .global __vt_23YodelRanchShopSceneCore
+__vt_23YodelRanchShopSceneCore:
+    .incbin "baserom_us.gba", 0xF0280, 0xF028C - 0xF0280
+    .global __vt_19YodelRanchShopScene
+__vt_19YodelRanchShopScene:
+    .incbin "baserom_us.gba", 0xF028C, 0xF0B60 - 0xF028C
 .endif
