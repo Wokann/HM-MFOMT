@@ -1,10 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global DrawUiTextWindowBorder
-    .thumb_func
-DrawUiTextWindowBorder:
-    .incbin "baserom_jp.gba", 0x53598, 0x53774 - 0x53598
+    .incbin "baserom_jp.gba", 0x536B4, 0x53774 - 0x536B4
     .word gUiNavigationArrowArchive
     .incbin "baserom_jp.gba", 0x53778, 0x53C54 - 0x53778
     .word gUiSharedTiles
@@ -4997,10 +4994,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global DrawUiTextWindowBorder
-    .thumb_func
-DrawUiTextWindowBorder:
-    .incbin "baserom_us.gba", 0x538D8, 0x53AB4 - 0x538D8
+    .incbin "baserom_us.gba", 0x539F4, 0x53AB4 - 0x539F4
     .word gUiNavigationArrowArchive
     .incbin "baserom_us.gba", 0x53AB8, 0x53F98 - 0x53AB8
     .word gUiSharedTiles

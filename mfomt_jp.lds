@@ -146,6 +146,7 @@ SECTIONS
         src/font_decimal.o(.text);
         src/ui_text_rows.o(.text);
         src/ui_state.o(.text);
+        src/ui_text_window_border.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
