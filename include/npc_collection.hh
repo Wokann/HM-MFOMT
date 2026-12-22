@@ -89,6 +89,7 @@ struct NpcCollection
     NpcCollection(NpcCollection const & other);
 
     char const * GetCharacterName(u32 character_id) const;
+    GameDate GetCharacterBirthday(u32 character_id, GameDate const & player_birthday) const;
     ActorLocation GetNpcLocation(u32 character_id) const;
     Bachelor const * GetBachelor(u32 character_id) const;
     Bachelor * GetBachelor(u32 character_id);
@@ -119,6 +120,7 @@ struct NpcCollection
     ActorLocation * GetYodelRanchHouseNpcLocation();
     ActorLocation * GetInnSecondFloorNpcLocation();
 
+    void SetWeddingDate(WeddingDate const & date);
     WeddingDate const & GetWeddingDate() const;
 
     /* +000 */ u32 church_visit_count : 6;

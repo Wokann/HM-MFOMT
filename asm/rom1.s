@@ -1,7 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x459F8, 0x45D80 - 0x459F8
     .global VarGet__12ScriptEngineUi
     .thumb_func
 VarGet__12ScriptEngineUi:
@@ -2905,7 +2904,15 @@ HasRegisteredEvents__C14GameEventState:
     .global IsActiveRomanceEvent__C14GameEventStateUs
     .thumb_func
 IsActiveRomanceEvent__C14GameEventStateUs:
-    .incbin "baserom_jp.gba", 0xA1044, 0xA106C - 0xA1044
+    .incbin "baserom_jp.gba", 0xA1044, 0xA105C - 0xA1044
+    .global SetActiveRomanceEvent__14GameEventStateUs
+    .thumb_func
+SetActiveRomanceEvent__14GameEventStateUs:
+    .incbin "baserom_jp.gba", 0xA105C, 0xA1060 - 0xA105C
+    .global ClearActiveRomanceEvent__14GameEventStateUs
+    .thumb_func
+ClearActiveRomanceEvent__14GameEventStateUs:
+    .incbin "baserom_jp.gba", 0xA1060, 0xA106C - 0xA1060
     .global __14GameEventState
     .thumb_func
 __14GameEventState:
@@ -3080,7 +3087,15 @@ SetChangedLocation__3Npc:
     .global GetLove__C8Bachelor
     .thumb_func
 GetLove__C8Bachelor:
-    .incbin "baserom_jp.gba", 0xA306C, 0xA3080 - 0xA306C
+    .incbin "baserom_jp.gba", 0xA306C, 0xA3070 - 0xA306C
+    .global GetPlayerEventCount__C8Bachelor
+    .thumb_func
+GetPlayerEventCount__C8Bachelor:
+    .incbin "baserom_jp.gba", 0xA3070, 0xA3078 - 0xA3070
+    .global GetDaysSincePlayerEvent_bugged__C8Bachelor
+    .thumb_func
+GetDaysSincePlayerEvent_bugged__C8Bachelor:
+    .incbin "baserom_jp.gba", 0xA3078, 0xA3080 - 0xA3078
     .global GetRivalEventCount__C8Bachelor
     .thumb_func
 GetRivalEventCount__C8Bachelor:
@@ -3096,7 +3111,15 @@ AddLove__8Bachelori:
     .global SetLove__8Bachelori
     .thumb_func
 SetLove__8Bachelori:
-    .incbin "baserom_jp.gba", 0xA30C8, 0xA3230 - 0xA30C8
+    .incbin "baserom_jp.gba", 0xA30C8, 0xA30CC - 0xA30C8
+    .global PlayerEventUpdate__8Bachelor
+    .thumb_func
+PlayerEventUpdate__8Bachelor:
+    .incbin "baserom_jp.gba", 0xA30CC, 0xA30F4 - 0xA30CC
+    .global RivalEventUpdate__8Bachelor
+    .thumb_func
+RivalEventUpdate__8Bachelor:
+    .incbin "baserom_jp.gba", 0xA30F4, 0xA3230 - 0xA30F4
     .global GetCurrentTask__C13HarvestSprite
     .thumb_func
 GetCurrentTask__C13HarvestSprite:
@@ -3334,6 +3357,9 @@ DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
     .word gUnk_BachelorLoveThresholds05
     .incbin "baserom_jp.gba", 0xA5F28, 0xA609C - 0xA5F28
     .word gUnk_BachelorLoveThresholds05
+    .global SetWeddingDate__13NpcCollectionRC11WeddingDate
+    .thumb_func
+SetWeddingDate__13NpcCollectionRC11WeddingDate:
     .incbin "baserom_jp.gba", 0xA60A0, 0xA60A8 - 0xA60A0
     .global GetWeddingDate__C13NpcCollection
     .thumb_func
@@ -4121,7 +4147,11 @@ _._18GameSceneWorldData:
     .global AcquirePaletteBank__21GameScenePaletteCacheUi
     .thumb_func
 AcquirePaletteBank__21GameScenePaletteCacheUi:
-    .incbin "baserom_jp.gba", 0xB15F8, 0xB2888 - 0xB15F8
+    .incbin "baserom_jp.gba", 0xB15F8, 0xB2840 - 0xB15F8
+    .global IsWeddingDateUnavailable
+    .thumb_func
+IsWeddingDateUnavailable:
+    .incbin "baserom_jp.gba", 0xB2840, 0xB2888 - 0xB2840
     .word gWeddingUnavailableDates
     .incbin "baserom_jp.gba", 0xB288C, 0xB2908 - 0xB288C
     .word gPortraitIndexedResourceArchive
@@ -5039,7 +5069,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x45C9C, 0x46024 - 0x45C9C
     .global VarGet__12ScriptEngineUi
     .thumb_func
 VarGet__12ScriptEngineUi:
@@ -7946,7 +7975,15 @@ HasRegisteredEvents__C14GameEventState:
     .global IsActiveRomanceEvent__C14GameEventStateUs
     .thumb_func
 IsActiveRomanceEvent__C14GameEventStateUs:
-    .incbin "baserom_us.gba", 0xA1604, 0xA162C - 0xA1604
+    .incbin "baserom_us.gba", 0xA1604, 0xA161C - 0xA1604
+    .global SetActiveRomanceEvent__14GameEventStateUs
+    .thumb_func
+SetActiveRomanceEvent__14GameEventStateUs:
+    .incbin "baserom_us.gba", 0xA161C, 0xA1620 - 0xA161C
+    .global ClearActiveRomanceEvent__14GameEventStateUs
+    .thumb_func
+ClearActiveRomanceEvent__14GameEventStateUs:
+    .incbin "baserom_us.gba", 0xA1620, 0xA162C - 0xA1620
     .global __14GameEventState
     .thumb_func
 __14GameEventState:
@@ -8121,7 +8158,15 @@ SetChangedLocation__3Npc:
     .global GetLove__C8Bachelor
     .thumb_func
 GetLove__C8Bachelor:
-    .incbin "baserom_us.gba", 0xA362C, 0xA3640 - 0xA362C
+    .incbin "baserom_us.gba", 0xA362C, 0xA3630 - 0xA362C
+    .global GetPlayerEventCount__C8Bachelor
+    .thumb_func
+GetPlayerEventCount__C8Bachelor:
+    .incbin "baserom_us.gba", 0xA3630, 0xA3638 - 0xA3630
+    .global GetDaysSincePlayerEvent_bugged__C8Bachelor
+    .thumb_func
+GetDaysSincePlayerEvent_bugged__C8Bachelor:
+    .incbin "baserom_us.gba", 0xA3638, 0xA3640 - 0xA3638
     .global GetRivalEventCount__C8Bachelor
     .thumb_func
 GetRivalEventCount__C8Bachelor:
@@ -8137,7 +8182,15 @@ AddLove__8Bachelori:
     .global SetLove__8Bachelori
     .thumb_func
 SetLove__8Bachelori:
-    .incbin "baserom_us.gba", 0xA3688, 0xA37F0 - 0xA3688
+    .incbin "baserom_us.gba", 0xA3688, 0xA368C - 0xA3688
+    .global PlayerEventUpdate__8Bachelor
+    .thumb_func
+PlayerEventUpdate__8Bachelor:
+    .incbin "baserom_us.gba", 0xA368C, 0xA36B4 - 0xA368C
+    .global RivalEventUpdate__8Bachelor
+    .thumb_func
+RivalEventUpdate__8Bachelor:
+    .incbin "baserom_us.gba", 0xA36B4, 0xA37F0 - 0xA36B4
     .global GetCurrentTask__C13HarvestSprite
     .thumb_func
 GetCurrentTask__C13HarvestSprite:
@@ -8375,6 +8428,9 @@ DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
     .word gUnk_BachelorLoveThresholds05
     .incbin "baserom_us.gba", 0xA64E8, 0xA665C - 0xA64E8
     .word gUnk_BachelorLoveThresholds05
+    .global SetWeddingDate__13NpcCollectionRC11WeddingDate
+    .thumb_func
+SetWeddingDate__13NpcCollectionRC11WeddingDate:
     .incbin "baserom_us.gba", 0xA6660, 0xA6668 - 0xA6660
     .global GetWeddingDate__C13NpcCollection
     .thumb_func
@@ -9162,7 +9218,11 @@ _._18GameSceneWorldData:
     .global AcquirePaletteBank__21GameScenePaletteCacheUi
     .thumb_func
 AcquirePaletteBank__21GameScenePaletteCacheUi:
-    .incbin "baserom_us.gba", 0xB1BB8, 0xB2E48 - 0xB1BB8
+    .incbin "baserom_us.gba", 0xB1BB8, 0xB2E00 - 0xB1BB8
+    .global IsWeddingDateUnavailable
+    .thumb_func
+IsWeddingDateUnavailable:
+    .incbin "baserom_us.gba", 0xB2E00, 0xB2E48 - 0xB2E00
     .word gWeddingUnavailableDates
     .incbin "baserom_us.gba", 0xB2E4C, 0xB2EC8 - 0xB2E4C
     .word gPortraitIndexedResourceArchive

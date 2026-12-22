@@ -21,6 +21,9 @@ struct Bachelor : public Npc
     u32 GetDaysSincePlayerEvent_bugged() const;
     u32 GetRivalEventCount() const;
     u32 GetDaysSinceRivalEvent() const;
+    void PlayerEventUpdate();
+    void RivalEventUpdate();
+
     /* +14 */ u32 love : 16;
     /* +16 */ u32 player_events : 3;
     /* +16 */ u32 days_since_player_event : 3;
