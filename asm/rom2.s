@@ -39,7 +39,13 @@ __vt_20FarmStatusScreenCore:
     .incbin "baserom_jp.gba", 0xEFAC8, 0xEFAD8 - 0xEFAC8
     .global __vt_21FarmStatusScreenScene
 __vt_21FarmStatusScreenScene:
-    .incbin "baserom_jp.gba", 0xEFAD8, 0xF0660 - 0xEFAD8
+    .incbin "baserom_jp.gba", 0xEFAD8, 0xEFAE8 - 0xEFAD8
+    .global __vt_27FestivalAnimalSelectionCore
+__vt_27FestivalAnimalSelectionCore:
+    .incbin "baserom_jp.gba", 0xEFAE8, 0xEFAF4 - 0xEFAE8
+    .global __vt_28FestivalAnimalSelectionScene
+__vt_28FestivalAnimalSelectionScene:
+    .incbin "baserom_jp.gba", 0xEFAF4, 0xF0660 - 0xEFAF4
 .else
     .global __vt_19IntroStorySceneCore
 __vt_19IntroStorySceneCore:
@@ -79,5 +85,11 @@ __vt_20FarmStatusScreenCore:
     .incbin "baserom_us.gba", 0xEFFC8, 0xEFFD8 - 0xEFFC8
     .global __vt_21FarmStatusScreenScene
 __vt_21FarmStatusScreenScene:
-    .incbin "baserom_us.gba", 0xEFFD8, 0xF0B60 - 0xEFFD8
+    .incbin "baserom_us.gba", 0xEFFD8, 0xEFFE8 - 0xEFFD8
+    .global __vt_27FestivalAnimalSelectionCore
+__vt_27FestivalAnimalSelectionCore:
+    .incbin "baserom_us.gba", 0xEFFE8, 0xEFFF4 - 0xEFFE8
+    .global __vt_28FestivalAnimalSelectionScene
+__vt_28FestivalAnimalSelectionScene:
+    .incbin "baserom_us.gba", 0xEFFF4, 0xF0B60 - 0xEFFF4
 .endif

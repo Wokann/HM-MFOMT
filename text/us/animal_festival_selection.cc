@@ -3,10 +3,9 @@
 char const gText_AnimalStatusScreen_Unavailable[] =
     "N/A ";
 
-typedef unsigned short u16;
-
-extern u16 const gAnimalStatusScreenDigitGlyphs[10] = {
-    "0123456789"
+// The renderer reads ten halfword glyph codes, without a string terminator.
+u16 const gAnimalStatusScreenDigitGlyphs[] ALIGN(2) = {
+    "0123456789",
 };
 
 char const gText_AnimalStatusScreen_Healthy[] =
@@ -87,7 +86,7 @@ char const gText_AnimalContest_ShornSheepIneligible[] =
     "Shorn Sheep can't enter.\r\n"
     "Please select another.{Press}";
 
-extern char const gText_AnimalFestivalSelection_AcceptEntry[] =
+char const gText_AnimalContest_EntryAccepted[] =
     "It's a deal, then. I'll\r\n"
     "take that one.{Press}";
 
@@ -103,7 +102,7 @@ char const gText_AnimalContest_SheepSelectionPrompt[] =
     "In that case, select a \r\n"
     "Sheep to enter.{Press}";
 
-char const gText_AnimalContest_ChickenEntryDeclinedQuestion[] =
+char const gText_AnimalContest_EntryDeclinedQuestion[] =
     "So you don't want to enter?";
 
 char const gText_AnimalContest_ChickenEntryDeclinedResponse[] =

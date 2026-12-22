@@ -3,10 +3,9 @@
 char const gText_AnimalStatusScreen_Unavailable[] =
     "なし";
 
-typedef unsigned short u16;
-
-extern u16 const gAnimalStatusScreenDigitGlyphs[10] = {
-    "０１２３４５６７８９"
+// The renderer reads ten halfword glyph codes, without a string terminator.
+u16 const gAnimalStatusScreenDigitGlyphs[] ALIGN(2) = {
+    "０１２３４５６７８９",
 };
 
 char const gText_AnimalStatusScreen_Healthy[] =

@@ -1,133 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x6DA78, 0x6DC8C - 0x6DA78
-    .word gUiNavigationArrowArchive
-    .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0x6DC94, 0x6DFDC - 0x6DC94
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x6DFE4, 0x6DFF0 - 0x6DFE4
-    .word gAnimalStatusScreenDigitGlyphs
-    .word gText_AnimalStatusScreen_Healthy
-    .incbin "baserom_jp.gba", 0x6DFF8, 0x6E1CC - 0x6DFF8
-    .word gText_AnimalStatusScreen_Unhappy
-    .incbin "baserom_jp.gba", 0x6E1D0, 0x6E338 - 0x6E1D0
-    .word gText_AnimalStatusScreen_Sick
-    .incbin "baserom_jp.gba", 0x6E33C, 0x6E488 - 0x6E33C
-    .word gText_AnimalStatusScreen_Spring
-    .incbin "baserom_jp.gba", 0x6E48C, 0x6E5D0 - 0x6E48C
-    .word gText_AnimalStatusScreen_Summer
-    .incbin "baserom_jp.gba", 0x6E5D4, 0x6E718 - 0x6E5D4
-    .word gText_AnimalStatusScreen_Autumn
-    .incbin "baserom_jp.gba", 0x6E71C, 0x6E860 - 0x6E71C
-    .word gText_AnimalStatusScreen_Winter
-    .incbin "baserom_jp.gba", 0x6E864, 0x6E9A8 - 0x6E864
-    .word gText_AnimalStatusScreen_Age
-    .incbin "baserom_jp.gba", 0x6E9AC, 0x6EAF0 - 0x6E9AC
-    .word gText_AnimalStatusScreen_Day
-    .incbin "baserom_jp.gba", 0x6EAF4, 0x6EC20 - 0x6EAF4
-    .word gAnimalFestivalIcon01Tiles
-    .incbin "baserom_jp.gba", 0x6EC24, 0x6ED40 - 0x6EC24
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_jp.gba", 0x6ED44, 0x6EE6C - 0x6ED44
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_jp.gba", 0x6EE70, 0x6EF84 - 0x6EE70
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_jp.gba", 0x6EF88, 0x6F190 - 0x6EF88
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .incbin "baserom_jp.gba", 0x6F198, 0x6F238 - 0x6F198
-    .word gChickIconTiles
-    .word gChickIconPalette
-    .incbin "baserom_jp.gba", 0x6F240, 0x6F558 - 0x6F240
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .word gPregnantCowIconTiles
-    .word gPregnantCowIconPalette
-    .incbin "baserom_jp.gba", 0x6F568, 0x6F574 - 0x6F568
-    .word gYoungCowIconTiles
-    .word gYoungCowIconPalette
-    .incbin "baserom_jp.gba", 0x6F57C, 0x6F61C - 0x6F57C
-    .word gCalfIconTiles
-    .word gCalfIconPalette
-    .incbin "baserom_jp.gba", 0x6F624, 0x6F94C - 0x6F624
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .word gPregnantSheepIconTiles
-    .word gPregnantSheepIconPalette
-    .word gShearedSheepIconTiles
-    .word gShearedSheepIconPalette
-    .incbin "baserom_jp.gba", 0x6F964, 0x6FA04 - 0x6F964
-    .word gLambIconTiles
-    .word gLambIconPalette
-    .incbin "baserom_jp.gba", 0x6FA0C, 0x70430 - 0x6FA0C
-    .word gText_AnimalContest_ChickenConfirmation
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_jp.gba", 0x7043C, 0x70458 - 0x7043C
-    .word gText_AnimalContest_CowConfirmation
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_jp.gba", 0x70464, 0x70484 - 0x70464
-    .word gText_AnimalContest_SheepConfirmation
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_jp.gba", 0x70490, 0x704B8 - 0x70490
-    .word gText_AnimalContest_BabyChickIneligible
-    .incbin "baserom_jp.gba", 0x704BC, 0x704CC - 0x704BC
-    .word gText_AnimalContest_AdultCowIneligible
-    .incbin "baserom_jp.gba", 0x704D0, 0x704E4 - 0x704D0
-    .word gText_AnimalContest_AdultSheepIneligible
-    .incbin "baserom_jp.gba", 0x704E8, 0x70510 - 0x704E8
-    .word gText_AnimalContest_SickChickenIneligible
-    .incbin "baserom_jp.gba", 0x70514, 0x70524 - 0x70514
-    .word gText_AnimalContest_SickCowIneligible
-    .incbin "baserom_jp.gba", 0x70528, 0x7053C - 0x70528
-    .word gText_AnimalContest_SickSheepIneligible
-    .incbin "baserom_jp.gba", 0x70540, 0x70560 - 0x70540
-    .word gText_AnimalContest_PregnantCowIneligible
-    .incbin "baserom_jp.gba", 0x70564, 0x70578 - 0x70564
-    .word gText_AnimalContest_PregnantSheepIneligible
-    .incbin "baserom_jp.gba", 0x7057C, 0x70594 - 0x7057C
-    .word gText_AnimalContest_ShornSheepIneligible
-    .incbin "baserom_jp.gba", 0x70598, 0x70608 - 0x70598
-    .word gText_AnimalContest_ChickenEntryAccepted
-    .incbin "baserom_jp.gba", 0x7060C, 0x70620 - 0x7060C
-    .word gText_AnimalContest_ChickenSelectionPrompt
-    .incbin "baserom_jp.gba", 0x70624, 0x70650 - 0x70624
-    .word gText_AnimalContest_CowEntryAccepted
-    .incbin "baserom_jp.gba", 0x70654, 0x70668 - 0x70654
-    .word gText_AnimalContest_CowSelectionPrompt
-    .incbin "baserom_jp.gba", 0x7066C, 0x70698 - 0x7066C
-    .word gText_AnimalContest_SheepEntryAccepted
-    .incbin "baserom_jp.gba", 0x7069C, 0x706B0 - 0x7069C
-    .word gText_AnimalContest_SheepSelectionPrompt
-    .incbin "baserom_jp.gba", 0x706B4, 0x706F4 - 0x706B4
-    .word gText_AnimalContest_ChickenEntryDeclinedQuestion
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_jp.gba", 0x70700, 0x70724 - 0x70700
-    .word gText_AnimalContest_LivestockEntryDeclinedQuestion
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_jp.gba", 0x70730, 0x70754 - 0x70730
-    .word gText_AnimalContest_LivestockEntryDeclinedQuestion
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_jp.gba", 0x70760, 0x707A8 - 0x70760
-    .word gText_AnimalContest_ChickenEntryDeclinedResponse
-    .incbin "baserom_jp.gba", 0x707AC, 0x707C0 - 0x707AC
-    .word gText_AnimalContest_ChickenSelectionPrompt
-    .incbin "baserom_jp.gba", 0x707C4, 0x707F0 - 0x707C4
-    .word gText_AnimalContest_LivestockEntryDeclinedResponse
-    .incbin "baserom_jp.gba", 0x707F4, 0x70808 - 0x707F4
-    .word gText_AnimalContest_CowSelectionPrompt
-    .incbin "baserom_jp.gba", 0x7080C, 0x70838 - 0x7080C
-    .word gText_AnimalContest_LivestockEntryDeclinedResponse
-    .incbin "baserom_jp.gba", 0x7083C, 0x70850 - 0x7083C
-    .word gText_AnimalContest_SheepSelectionPrompt
-    .incbin "baserom_jp.gba", 0x70854, 0x719DC - 0x70854
+    .incbin "baserom_jp.gba", 0x714B8, 0x719DC - 0x714B8
     .word gText_NewGameBirthdayInput_Confirmation
     .word gText_NewGameBirthdayInput_Yes
     .word gText_NewGameBirthdayInput_No
@@ -303,7 +177,19 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gText_Records_FishUnit
     .incbin "baserom_jp.gba", 0x79A8C, 0x7A0F4 - 0x79A8C
     .word gRecordsScreenMinigameTaskResources
-    .incbin "baserom_jp.gba", 0x7A0F8, 0x7A86C - 0x7A0F8
+    .incbin "baserom_jp.gba", 0x7A0F8, 0x7A548 - 0x7A0F8
+    .global __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs
+    .thumb_func
+__11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs:
+    .incbin "baserom_jp.gba", 0x7A548, 0x7A6D0 - 0x7A548
+    .global SetScrollPosition
+    .thumb_func
+SetScrollPosition:
+    .incbin "baserom_jp.gba", 0x7A6D0, 0x7A834 - 0x7A6D0
+    .global _._25ScrollBufferUploadCommand
+    .thumb_func
+_._25ScrollBufferUploadCommand:
+    .incbin "baserom_jp.gba", 0x7A834, 0x7A86C - 0x7A834
     .global SetScrollBottomLimit
     .thumb_func
 SetScrollBottomLimit:
@@ -4382,133 +4268,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x6DCB8, 0x6DEC8 - 0x6DCB8
-    .word gUiNavigationArrowArchive
-    .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0x6DED0, 0x6E214 - 0x6DED0
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x6E21C, 0x6E228 - 0x6E21C
-    .word gAnimalStatusScreenDigitGlyphs
-    .word gText_AnimalStatusScreen_Healthy
-    .incbin "baserom_us.gba", 0x6E230, 0x6E404 - 0x6E230
-    .word gText_AnimalStatusScreen_Unhappy
-    .incbin "baserom_us.gba", 0x6E408, 0x6E570 - 0x6E408
-    .word gText_AnimalStatusScreen_Sick
-    .incbin "baserom_us.gba", 0x6E574, 0x6E6C8 - 0x6E574
-    .word gText_AnimalStatusScreen_Spring
-    .incbin "baserom_us.gba", 0x6E6CC, 0x6E81C - 0x6E6CC
-    .word gText_AnimalStatusScreen_Summer
-    .incbin "baserom_us.gba", 0x6E820, 0x6E970 - 0x6E820
-    .word gText_AnimalStatusScreen_Autumn
-    .incbin "baserom_us.gba", 0x6E974, 0x6EAC8 - 0x6E974
-    .word gText_AnimalStatusScreen_Winter
-    .incbin "baserom_us.gba", 0x6EACC, 0x6EC18 - 0x6EACC
-    .word gText_AnimalStatusScreen_Age
-    .incbin "baserom_us.gba", 0x6EC1C, 0x6ED60 - 0x6EC1C
-    .word gText_AnimalStatusScreen_Day
-    .incbin "baserom_us.gba", 0x6ED64, 0x6EE90 - 0x6ED64
-    .word gAnimalFestivalIcon01Tiles
-    .incbin "baserom_us.gba", 0x6EE94, 0x6EFB0 - 0x6EE94
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_us.gba", 0x6EFB4, 0x6F0DC - 0x6EFB4
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_us.gba", 0x6F0E0, 0x6F1F4 - 0x6F0E0
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_us.gba", 0x6F1F8, 0x6F400 - 0x6F1F8
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .incbin "baserom_us.gba", 0x6F408, 0x6F4A8 - 0x6F408
-    .word gChickIconTiles
-    .word gChickIconPalette
-    .incbin "baserom_us.gba", 0x6F4B0, 0x6F7CC - 0x6F4B0
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .word gPregnantCowIconTiles
-    .word gPregnantCowIconPalette
-    .incbin "baserom_us.gba", 0x6F7DC, 0x6F7E8 - 0x6F7DC
-    .word gYoungCowIconTiles
-    .word gYoungCowIconPalette
-    .incbin "baserom_us.gba", 0x6F7F0, 0x6F890 - 0x6F7F0
-    .word gCalfIconTiles
-    .word gCalfIconPalette
-    .incbin "baserom_us.gba", 0x6F898, 0x6FBC8 - 0x6F898
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .word gPregnantSheepIconTiles
-    .word gPregnantSheepIconPalette
-    .word gShearedSheepIconTiles
-    .word gShearedSheepIconPalette
-    .incbin "baserom_us.gba", 0x6FBE0, 0x6FC80 - 0x6FBE0
-    .word gLambIconTiles
-    .word gLambIconPalette
-    .incbin "baserom_us.gba", 0x6FC88, 0x706B4 - 0x6FC88
-    .word gText_AnimalContest_ChickenConfirmation
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_us.gba", 0x706C0, 0x706DC - 0x706C0
-    .word gText_AnimalContest_CowConfirmation
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_us.gba", 0x706E8, 0x70708 - 0x706E8
-    .word gText_AnimalContest_SheepConfirmation
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_us.gba", 0x70714, 0x7073C - 0x70714
-    .word gText_AnimalContest_BabyChickIneligible
-    .incbin "baserom_us.gba", 0x70740, 0x70750 - 0x70740
-    .word gText_AnimalContest_AdultCowIneligible
-    .incbin "baserom_us.gba", 0x70754, 0x70768 - 0x70754
-    .word gText_AnimalContest_AdultSheepIneligible
-    .incbin "baserom_us.gba", 0x7076C, 0x70794 - 0x7076C
-    .word gText_AnimalContest_SickChickenIneligible
-    .incbin "baserom_us.gba", 0x70798, 0x707A8 - 0x70798
-    .word gText_AnimalContest_SickCowIneligible
-    .incbin "baserom_us.gba", 0x707AC, 0x707C0 - 0x707AC
-    .word gText_AnimalContest_SickSheepIneligible
-    .incbin "baserom_us.gba", 0x707C4, 0x707E4 - 0x707C4
-    .word gText_AnimalContest_PregnantCowIneligible
-    .incbin "baserom_us.gba", 0x707E8, 0x707FC - 0x707E8
-    .word gText_AnimalContest_PregnantSheepIneligible
-    .incbin "baserom_us.gba", 0x70800, 0x70818 - 0x70800
-    .word gText_AnimalContest_ShornSheepIneligible
-    .incbin "baserom_us.gba", 0x7081C, 0x7088C - 0x7081C
-    .word gText_AnimalFestivalSelection_AcceptEntry
-    .incbin "baserom_us.gba", 0x70890, 0x708A4 - 0x70890
-    .word gText_AnimalContest_ChickenSelectionPrompt
-    .incbin "baserom_us.gba", 0x708A8, 0x708D4 - 0x708A8
-    .word gText_AnimalFestivalSelection_AcceptEntry
-    .incbin "baserom_us.gba", 0x708D8, 0x708EC - 0x708D8
-    .word gText_AnimalContest_CowSelectionPrompt
-    .incbin "baserom_us.gba", 0x708F0, 0x7091C - 0x708F0
-    .word gText_AnimalFestivalSelection_AcceptEntry
-    .incbin "baserom_us.gba", 0x70920, 0x70934 - 0x70920
-    .word gText_AnimalContest_SheepSelectionPrompt
-    .incbin "baserom_us.gba", 0x70938, 0x70978 - 0x70938
-    .word gText_AnimalContest_ChickenEntryDeclinedQuestion
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_us.gba", 0x70984, 0x709A8 - 0x70984
-    .word gText_AnimalContest_ChickenEntryDeclinedQuestion
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_us.gba", 0x709B4, 0x709D8 - 0x709B4
-    .word gText_AnimalContest_ChickenEntryDeclinedQuestion
-    .word gText_AnimalContest_Yes
-    .word gText_AnimalContest_No
-    .incbin "baserom_us.gba", 0x709E4, 0x70A2C - 0x709E4
-    .word gText_AnimalContest_ChickenEntryDeclinedResponse
-    .incbin "baserom_us.gba", 0x70A30, 0x70A44 - 0x70A30
-    .word gText_AnimalContest_ChickenSelectionPrompt
-    .incbin "baserom_us.gba", 0x70A48, 0x70A74 - 0x70A48
-    .word gText_AnimalContest_LivestockEntryDeclinedResponse
-    .incbin "baserom_us.gba", 0x70A78, 0x70A8C - 0x70A78
-    .word gText_AnimalContest_CowSelectionPrompt
-    .incbin "baserom_us.gba", 0x70A90, 0x70ABC - 0x70A90
-    .word gText_AnimalContest_LivestockEntryDeclinedResponse
-    .incbin "baserom_us.gba", 0x70AC0, 0x70AD4 - 0x70AC0
-    .word gText_AnimalContest_SheepSelectionPrompt
-    .incbin "baserom_us.gba", 0x70AD8, 0x71C58 - 0x70AD8
+    .incbin "baserom_us.gba", 0x71734, 0x71C58 - 0x71734
     .word gText_NewGameBirthdayInput_Confirmation
     .word gText_NewGameBirthdayInput_Yes
     .word gText_NewGameBirthdayInput_No
@@ -4684,7 +4444,19 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gText_Records_ShippedCountSuffix
     .incbin "baserom_us.gba", 0x79EA4, 0x7A50C - 0x79EA4
     .word gRecordsScreenMinigameTaskResources
-    .incbin "baserom_us.gba", 0x7A510, 0x7AC84 - 0x7A510
+    .incbin "baserom_us.gba", 0x7A510, 0x7A960 - 0x7A510
+    .global __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs
+    .thumb_func
+__11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs:
+    .incbin "baserom_us.gba", 0x7A960, 0x7AAE8 - 0x7A960
+    .global SetScrollPosition
+    .thumb_func
+SetScrollPosition:
+    .incbin "baserom_us.gba", 0x7AAE8, 0x7AC4C - 0x7AAE8
+    .global _._25ScrollBufferUploadCommand
+    .thumb_func
+_._25ScrollBufferUploadCommand:
+    .incbin "baserom_us.gba", 0x7AC4C, 0x7AC84 - 0x7AC4C
     .global SetScrollBottomLimit
     .thumb_func
 SetScrollBottomLimit:
