@@ -11,13 +11,18 @@
 #include "constants/calendar.h"
 #include "constants/field.h"
 #include "constants/maps.h"
+#include "constants/songs.h"
 #include "constants/weather.h"
+#include "mfomt_scripts.h"
+#include "game_scene_script_queue.hh"
 #include "game_scene.hh"
 #include "game_scene_controller.hh"
 #include "game_scene_state.hh"
 #include "world_sprite_effects.hh"
 #include "entity_auxiliary_sprites.hh"
 #include "farm_terrain.hh"
+#include "fishing_area.hh"
+#include "npc_collection.hh"
 #include "map_data.hh"
 #include "world_runtime.hh"
 #include "scene_sprite.hh"
@@ -288,4 +293,32 @@ GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld * world, GameStateSaveIm
 
     map->~GameSceneWorldMapOwner();
     return world;
+}
+
+GameSceneWorld::~GameSceneWorld()
+{
+    if (dog_ball_removal_pending != 0) {
+        save->farmer.ClearDogBallOwnership();
+        Location const & location = save->ball_location;
+        if (dog_ball_removal_missing_terrain == 0) {
+            GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
+            if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
+                save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
+            } else {
+                GameSceneScriptRequest request;
+                GameSceneWorld::QueueScript(
+                    request.Assign(EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
+            }
+        }
+    }
+    delete[] farm_tile_attributes;
+}
+
+bool GameSceneWorld::IsTimePaused() const
+{
+    GameSceneWorld const & world = *this;
+    if (world.updates_suspended == 0
+        && GetMapData(world.data.map.value->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
+        return false;
+    return true;
 }

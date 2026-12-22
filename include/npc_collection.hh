@@ -101,6 +101,7 @@ struct NpcCollection
 
     void RecordChurchVisit();
     void CreateChild(GameDate const & date);
+    void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
 
     WeddingDate const & GetWeddingDate() const;
 

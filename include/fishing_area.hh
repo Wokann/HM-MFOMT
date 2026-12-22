@@ -3,6 +3,8 @@
 
 #include "prelude.h"
 
+struct Location;
+
 enum {
     FISHING_AREA_MOUNTAIN_LAKE,
     FISHING_AREA_UPSTREAM,
@@ -24,6 +26,7 @@ struct FishingAreaBoundary {
     u32 area;
 };
 
+extern "C" u32 GetFishingArea(Location const & location);
 extern FishingAreaBoundary const gFishingAreaBoundaries[];
 
 #endif // FISHING_AREA_HH

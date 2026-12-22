@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x179C8, 0x18F68 - 0x179C8
+    .incbin "baserom_jp.gba", 0x17C2C, 0x18F68 - 0x17C2C
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_jp.gba", 0x18F6C, 0x19054 - 0x18F6C
     .word gFarmHouseUpgradeDrawPositions
@@ -37,7 +37,15 @@ SuspendUpdates__14GameSceneWorld:
     .global ResumeUpdates__14GameSceneWorld
     .thumb_func
 ResumeUpdates__14GameSceneWorld:
-    .incbin "baserom_jp.gba", 0x1D93C, 0x1DB4C - 0x1D93C
+    .incbin "baserom_jp.gba", 0x1D93C, 0x1D99C - 0x1D93C
+    .global QueueScript__14GameSceneWorldRC22GameSceneScriptRequesti
+    .thumb_func
+QueueScript__14GameSceneWorldRC22GameSceneScriptRequesti:
+    .incbin "baserom_jp.gba", 0x1D99C, 0x1DB38 - 0x1D99C
+    .global GetSongPlayerPool__14GameSceneWorld
+    .thumb_func
+GetSongPlayerPool__14GameSceneWorld:
+    .incbin "baserom_jp.gba", 0x1DB38, 0x1DB4C - 0x1DB38
     .global UpdateWorldBackgroundAudio
     .thumb_func
 UpdateWorldBackgroundAudio:
@@ -3466,7 +3474,11 @@ DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
     .global GetWeddingDate__C13NpcCollection
     .thumb_func
 GetWeddingDate__C13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA60A8, 0xA6694 - 0xA60A8
+    .incbin "baserom_jp.gba", 0xA60A8, 0xA60AC - 0xA60A8
+    .global ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState
+    .thumb_func
+ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState:
+    .incbin "baserom_jp.gba", 0xA60AC, 0xA6694 - 0xA60AC
     .global __14FieldItemState
     .thumb_func
 __14FieldItemState:
@@ -3577,7 +3589,11 @@ DecreaseResourceValue__14FieldItemStateUii:
     .word gFishingCatchArticleIds
     .incbin "baserom_jp.gba", 0xA9118, 0xA9174 - 0xA9118
     .word gFishingCatchConfigurations
-    .incbin "baserom_jp.gba", 0xA9178, 0xA92A8 - 0xA9178
+    .incbin "baserom_jp.gba", 0xA9178, 0xA921C - 0xA9178
+    .global GetFishingArea
+    .thumb_func
+GetFishingArea:
+    .incbin "baserom_jp.gba", 0xA921C, 0xA92A8 - 0xA921C
     .word gFishingAreaBoundaries
     .incbin "baserom_jp.gba", 0xA92AC, 0xA92C4 - 0xA92AC
     .global GetTimeOfDayTransitionValue
@@ -4001,7 +4017,11 @@ __18GameSceneWorldDataG22GameSceneWorldMapOwner:
     .word gMoonViewingSpriteArchive
     .word gEventStarSparkleSpriteArchive
     .word gEventScrollingSpriteArchive
-    .incbin "baserom_jp.gba", 0xB14E0, 0xB2888 - 0xB14E0
+    .incbin "baserom_jp.gba", 0xB14E0, 0xB14E8 - 0xB14E0
+    .global _._18GameSceneWorldData
+    .thumb_func
+_._18GameSceneWorldData:
+    .incbin "baserom_jp.gba", 0xB14E8, 0xB2888 - 0xB14E8
     .word gWeddingUnavailableDates
     .incbin "baserom_jp.gba", 0xB288C, 0xB2908 - 0xB288C
     .word gPortraitIndexedResourceArchive
@@ -4903,7 +4923,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x17B54, 0x190F4 - 0x17B54
+    .incbin "baserom_us.gba", 0x17DB8, 0x190F4 - 0x17DB8
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_us.gba", 0x190F8, 0x191E0 - 0x190F8
     .word gFarmHouseUpgradeDrawPositions
@@ -4939,7 +4959,15 @@ SuspendUpdates__14GameSceneWorld:
     .global ResumeUpdates__14GameSceneWorld
     .thumb_func
 ResumeUpdates__14GameSceneWorld:
-    .incbin "baserom_us.gba", 0x1DAC8, 0x1DCD8 - 0x1DAC8
+    .incbin "baserom_us.gba", 0x1DAC8, 0x1DB28 - 0x1DAC8
+    .global QueueScript__14GameSceneWorldRC22GameSceneScriptRequesti
+    .thumb_func
+QueueScript__14GameSceneWorldRC22GameSceneScriptRequesti:
+    .incbin "baserom_us.gba", 0x1DB28, 0x1DCC4 - 0x1DB28
+    .global GetSongPlayerPool__14GameSceneWorld
+    .thumb_func
+GetSongPlayerPool__14GameSceneWorld:
+    .incbin "baserom_us.gba", 0x1DCC4, 0x1DCD8 - 0x1DCC4
     .global UpdateWorldBackgroundAudio
     .thumb_func
 UpdateWorldBackgroundAudio:
@@ -8375,7 +8403,11 @@ DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
     .global GetWeddingDate__C13NpcCollection
     .thumb_func
 GetWeddingDate__C13NpcCollection:
-    .incbin "baserom_us.gba", 0xA6668, 0xA6C54 - 0xA6668
+    .incbin "baserom_us.gba", 0xA6668, 0xA666C - 0xA6668
+    .global ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState
+    .thumb_func
+ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState:
+    .incbin "baserom_us.gba", 0xA666C, 0xA6C54 - 0xA666C
     .global __14FieldItemState
     .thumb_func
 __14FieldItemState:
@@ -8486,7 +8518,11 @@ DecreaseResourceValue__14FieldItemStateUii:
     .word gFishingCatchArticleIds
     .incbin "baserom_us.gba", 0xA96D8, 0xA9734 - 0xA96D8
     .word gFishingCatchConfigurations
-    .incbin "baserom_us.gba", 0xA9738, 0xA9868 - 0xA9738
+    .incbin "baserom_us.gba", 0xA9738, 0xA97DC - 0xA9738
+    .global GetFishingArea
+    .thumb_func
+GetFishingArea:
+    .incbin "baserom_us.gba", 0xA97DC, 0xA9868 - 0xA97DC
     .word gFishingAreaBoundaries
     .incbin "baserom_us.gba", 0xA986C, 0xA9884 - 0xA986C
     .global GetTimeOfDayTransitionValue
@@ -8910,7 +8946,11 @@ __18GameSceneWorldDataG22GameSceneWorldMapOwner:
     .word gMoonViewingSpriteArchive
     .word gEventStarSparkleSpriteArchive
     .word gEventScrollingSpriteArchive
-    .incbin "baserom_us.gba", 0xB1AA0, 0xB2E48 - 0xB1AA0
+    .incbin "baserom_us.gba", 0xB1AA0, 0xB1AA8 - 0xB1AA0
+    .global _._18GameSceneWorldData
+    .thumb_func
+_._18GameSceneWorldData:
+    .incbin "baserom_us.gba", 0xB1AA8, 0xB2E48 - 0xB1AA8
     .word gWeddingUnavailableDates
     .incbin "baserom_us.gba", 0xB2E4C, 0xB2EC8 - 0xB2E4C
     .word gPortraitIndexedResourceArchive
