@@ -1714,429 +1714,131 @@ WeddingDate const & NpcCollection::GetWeddingDate() const
     return wedding_date;
 }
 
-asm_unified(
-    "    .text\n"
-    "    .align 2\n"
-    "    .thumb\n"
-    "    .global ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState\n"
-    "    .type ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState, %function\n"
-    "    .thumb_func\n"
-    "ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState:\n"
-    "    push {r4, r5, r6, lr}\n"
-    "    adds r5, r0, #0\n"
-    "    adds r6, r2, #0\n"
-    "    ldrh r0, [r1]\n"
-    "    lsls r0, r0, #0x16\n"
-    "    lsrs r0, r0, #0x16\n"
-    "    cmp r0, #0x2a\n"
-    "    bls .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_18\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_18:\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateWord0\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateWord0:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateTable32\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateTable32:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase36:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase40:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase44:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase48:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase52:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase56:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase60:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase64:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase68:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase72:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_442\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase76:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_442\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase80:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_480\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase84:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_486\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase88:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_492\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase92:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_522\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase96:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_522\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase100:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase104:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase108:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_552\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase112:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_552\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase116:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_582\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase120:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_582\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase124:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_582\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase128:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_600\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase132:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_600\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase136:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_600\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase140:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_600\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase144:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_630\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase148:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase152:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_712\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase156:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_730\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase160:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_730\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase164:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_730\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase168:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_730\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase172:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase176:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_748\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase180:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase184:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_756\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase188:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase192:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_790\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase196:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_804\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase200:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_804\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_204:\n"
-    "    movs r4, #1\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_206:\n"
-    "    movs r1, #1\n"
-    "    cmp r4, #0x21\n"
-    "    beq .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_236\n"
-    "    cmp r4, #0x21\n"
-    "    bhi .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_222\n"
-    "    cmp r4, #0x20\n"
-    "    beq .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_252\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_254\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_222:\n"
-    "    cmp r4, #0x22\n"
-    "    bne .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_254\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x3c\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1d\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_244\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_236:\n"
-    "    adds r0, r6, #0\n"
-    "    adds r0, #0x3b\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1b\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_244:\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    cmp r0, #2\n"
-    "    beq .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_254\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_276\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_252:\n"
-    "    movs r1, #0\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_254:\n"
-    "    cmp r1, #0\n"
-    "    beq .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_276\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetNpc__13NpcCollectionUi\n"
-    "    cmp r0, #0\n"
-    "    beq .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_276\n"
-    "    movs r1, #1\n"
-    "    bl SubtractFriendship__3Npci\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_276:\n"
-    "    subs r0, r4, #2\n"
-    "    cmp r0, #0x1e\n"
-    "    bhi .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r1, .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateWord1\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r0, [r0]\n"
-    "    mov pc, r0\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateWord1:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateTable296\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateTable296:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase300:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase304:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase308:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase312:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase316:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase320:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase324:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase328:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase332:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase336:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase340:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase344:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase348:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase352:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase356:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase360:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase364:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase368:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase372:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase376:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase380:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase384:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase388:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase392:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase396:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase400:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase404:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase408:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase412:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateCase416:\n"
-    "    .word .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_420:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r4, #0\n"
-    "    bl GetBachelor__13NpcCollectionUi\n"
-    "    movs r1, #0xc8\n"
-    "    bl SubtractLove__8Bachelori\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_434:\n"
-    "    adds r4, #1\n"
-    "    cmp r4, #0x2a\n"
-    "    bls .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_206\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_442:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x70\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0x84\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r4, #0\n"
-    "    bl SubtractLove__8Bachelori\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0x9c\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_796\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_480:\n"
-    "    movs r1, #0x89\n"
-    "    lsls r1, r1, #2\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_486:\n"
-    "    movs r1, #0xaa\n"
-    "    lsls r1, r1, #2\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_492:\n"
-    "    movs r1, #0xca\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0x84\n"
-    "    lsls r1, r1, #2\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_522:\n"
-    "    movs r1, #0xde\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xe8\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xf2\n"
-    "    lsls r1, r1, #1\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_552:\n"
-    "    movs r0, #0xfc\n"
-    "    lsls r0, r0, #1\n"
-    "    adds r4, r5, r0\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r4, #0\n"
-    "    bl SubtractLove__8Bachelori\n"
-    "    movs r1, #0x84\n"
-    "    lsls r1, r1, #2\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_582:\n"
-    "    movs r1, #0x94\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0x99\n"
-    "    lsls r1, r1, #2\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_600:\n"
-    "    movs r1, #0x98\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xa2\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xac\n"
-    "    lsls r1, r1, #1\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_630:\n"
-    "    movs r1, #0xd1\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xda\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xe3\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xec\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xf5\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xfe\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    ldr r1, .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateWord2\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    "    movs r0, r0\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventStateWord2:\n"
-    "    .word 0x41c\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_712:\n"
-    "    movs r1, #0xb6\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xc0\n"
-    "    lsls r1, r1, #1\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_730:\n"
-    "    movs r1, #0x84\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r5, r1\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0x8e\n"
-    "    lsls r1, r1, #1\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_748:\n"
-    "    movs r0, #0x9e\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r4, r5, r0\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_770\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_756:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0xd8\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    adds r4, r5, #0\n"
-    "    adds r4, #0xf0\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_770:\n"
-    "    adds r0, r4, #0\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    movs r1, #0xfa\n"
-    "    lsls r1, r1, #1\n"
-    "    adds r0, r4, #0\n"
-    "    bl SubtractLove__8Bachelori\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_790:\n"
-    "    movs r1, #0xa4\n"
-    "    lsls r1, r1, #2\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_794:\n"
-    "    adds r0, r5, r1\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_796:\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    b .LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_804:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0xb0\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    "    adds r0, r5, #0\n"
-    "    adds r0, #0xc4\n"
-    "    movs r1, #5\n"
-    "    bl SubtractFriendship__3Npci\n"
-    ".LApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState_824:\n"
-    "    pop {r4, r5, r6}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    movs r0, r0\n"
-    "    .size ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState, . - ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState\n"
-);
+void NpcCollection::ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events)
+{
+    switch (location.GetMap()) {
+    case MAP_MOTHERS_HILL_MIDDLE:
+    case MAP_MINERAL_BEACH:
+    case MAP_FOREST:
+    case MAP_BEHIND_CHURCH:
+    case MAP_NORTH_SIDE_TOWN:
+    case MAP_ROSE_SQUARE:
+    case MAP_SOUTH_SIDE_TOWN:
+    case MAP_MOTHERS_HILL_SUMMIT:
+        for (u32 id = ENTITY_LILLIA; id <= ENTITY_TIMID; ++id) {
+            bool present = true;
+            switch (id) {
+            case ENTITY_LOU_OR_RUBY:
+                if (events.lou_or_ruby_introduction_event_state != 2)
+                    present = false;
+                break;
+            case ENTITY_VAN:
+                if (events.van_introduction_event_state != 2)
+                    present = false;
+                break;
+            case ENTITY_KAPPA:
+                present = false;
+                break;
+            }
+            if (present) {
+                Npc * npc = GetNpc(id);
+                if (npc != nullptr)
+                    npc->SubtractFriendship(1);
+            }
+            switch (id) {
+            case ENTITY_RICK:
+            case ENTITY_GRAY:
+            case ENTITY_DOCTOR:
+            case ENTITY_CLIFF:
+            case ENTITY_KAI:
+            case ENTITY_WON:
+            case ENTITY_GOURMET:
+            case ENTITY_KAPPA:
+                GetBachelor(id)->SubtractLove(200);
+                break;
+            }
+        }
+        break;
+    case MAP_POULTRY_FARM_HOUSE_1F:
+    case MAP_POULTRY_FARM_HOUSE_2F:
+        lillia.SubtractFriendship(5);
+        rick.SubtractFriendship(5);
+        rick.SubtractLove(500);
+        popuri.SubtractFriendship(5);
+        break;
+    case MAP_CHURCH:
+        carter.SubtractFriendship(5);
+        break;
+    case MAP_ZACK_HOUSE:
+        zack.SubtractFriendship(5);
+        break;
+    case MAP_ELLEN_HOUSE:
+        ellen.SubtractFriendship(5);
+        stu.SubtractFriendship(5);
+        elli.SubtractFriendship(5);
+        break;
+    case MAP_SUPERMARKET:
+    case MAP_SUPERMARKET_BACK_ROOM:
+        jeff.SubtractFriendship(5);
+        sasha.SubtractFriendship(5);
+        karen.SubtractFriendship(5);
+        break;
+    case MAP_MINERAL_CLINIC_1F:
+    case MAP_MINERAL_CLINIC_2F:
+        doctor.SubtractFriendship(5);
+        doctor.SubtractLove(500);
+        elli.SubtractFriendship(5);
+        break;
+    case MAP_INN_1F:
+    case MAP_INN_BACK_ROOM:
+    case MAP_INN_2F:
+        doug.SubtractFriendship(5);
+        ann.SubtractFriendship(5);
+        break;
+    case MAP_LIBRARY_1F:
+    case MAP_LIBRARY_2F:
+    case MAP_BASIL_HOUSE_1F:
+    case MAP_BASIL_HOUSE_2F:
+        basil.SubtractFriendship(5);
+        anna.SubtractFriendship(5);
+        mary.SubtractFriendship(5);
+        break;
+    case MAP_HARVEST_SPRITES_HUT:
+        staid.SubtractFriendship(5);
+        nappy.SubtractFriendship(5);
+        bold.SubtractFriendship(5);
+        chef.SubtractFriendship(5);
+        aqua.SubtractFriendship(5);
+        hoggy.SubtractFriendship(5);
+        timid.SubtractFriendship(5);
+        break;
+    case MAP_MAYOR_HOUSE:
+        thomas.SubtractFriendship(5);
+        harris.SubtractFriendship(5);
+        break;
+    case MAP_AJA_WINERY_1F:
+    case MAP_AJA_WINERY_2F:
+    case MAP_AJA_WINERY_STORAGE_1F:
+    case MAP_AJA_WINERY_STORAGE_B1F:
+        duke.SubtractFriendship(5);
+        manna.SubtractFriendship(5);
+        break;
+    case MAP_KAI_RESTAURANT:
+        kai.SubtractFriendship(5);
+        kai.SubtractLove(500);
+        break;
+    case MAP_BLACKSMITH:
+        saibara.SubtractFriendship(5);
+        gray.SubtractFriendship(5);
+        gray.SubtractLove(500);
+        break;
+    case MAP_GOTZ_HOUSE:
+        gotz.SubtractFriendship(5);
+        break;
+    case MAP_YODEL_RANCH_HOUSE_1F:
+    case MAP_YODEL_RANCH_HOUSE_2F:
+        barley.SubtractFriendship(5);
+        may.SubtractFriendship(5);
+        break;
+    }
+}
