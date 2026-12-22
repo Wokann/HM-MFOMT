@@ -9,6 +9,8 @@
 #include "animal_actor.hh"
 #include "npc_entity.hh"
 #include "hardware_input.hh"
+#include "farming_tutorial_player.hh"
+#include "farming_tutorial_world.hh"
 #include "entity_actor.hh"
 #include "constants/animations.h"
 #include "constants/articles.h"
@@ -2582,5 +2584,317 @@ extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject * world, GameStateSa
 
 PlayerActorBase::PlayerActorBase(GameObject * world, GameStateSaveImage * save)
     : AActorEntity(world, save->farmer.GetLocation(), 2, 0x192)
+{
+}
+
+FarmingTutorialPlayerBase::FarmingTutorialPlayerBase(FarmingTutorialWorldBase * world)
+    : AActorEntity(world, ActorLocation(Location(MAP_NONE, 0, 0), FACING_DOWN), 2, 0)
+{
+}
+
+FarmingTutorialPlayer::FarmingTutorialPlayer(FarmingTutorialWorldBase * world)
+    : FarmingTutorialPlayerBase(world), action(0), show_tool_countdown(0),
+      graphic(), action_active(false), held_graphic_id(0),
+      skip_action_update(false), holding_item(false)
+{
+    AEntity::vfunc_10();
+}
+
+EntityVisualController * FarmingTutorialPlayer::CreateVisualController()
+{
+    return new FarmingTutorialPlayerSpriteController(this);
+}
+
+void FarmingTutorialPlayer::UpdateWhileSuspended(
+    EntityUpdateContext const & context)
+{
+    if (!skip_action_update)
+    {
+        if (action_active)
+        {
+            UpdateAction();
+
+            u16 animation = (u16)GetActionAnimation();
+
+            if (anim_id != animation)
+                SetAnim(animation);
+        }
+    }
+    else
+    {
+        skip_action_update = false;
+    }
+
+    AActorEntity::UpdateWhileSuspended(context);
+}
+
+void FarmingTutorialPlayer::UpdateAction()
+{
+    switch (action) {
+    case 0:
+        action_active = false;
+        break;
+    case 1: {
+        graphic.UpdateMotion();
+        if (IsAnimationCountdownZero()) {
+            action = 0;
+            i32 x = GetQ16X() >> 16;
+            i32 y = GetQ16Y() >> 16;
+            switch (static_cast<i32>(GetFacing())) {
+            case FACING_DOWN:
+                y += 20;
+                break;
+            case FACING_UP:
+                y -= 20;
+                break;
+            case FACING_LEFT:
+                x -= 20;
+                break;
+            case FACING_RIGHT:
+                x += 20;
+                break;
+            }
+            Location location(GetMap(), x, y);
+            // Tutorial entities use the tutorial world's extended operations.
+            FarmingTutorialWorldBase * world = static_cast<FarmingTutorialWorldBase *>(game_object);
+            world->ShowItemLanding(location, held_graphic_id);
+            graphic.visible = 0;
+            holding_item = false;
+        }
+        break;
+    }
+    case 2:
+        if (IsAnimationCountdownZero()) {
+            action = 0;
+            graphic.visible = 0;
+            holding_item = false;
+        }
+        break;
+    case 3:
+        if (IsAnimationCountdownZero()) {
+            graphic.SetPosition(0, 0, 21 << 16);
+            action = 0;
+            holding_item = true;
+        }
+        break;
+    case 4:
+        if (--show_tool_countdown == 0) {
+            action = 0;
+            graphic.visible = 0;
+        }
+        break;
+    }
+}
+
+u32 FarmingTutorialPlayer::GetActionAnimation() const
+{
+    u32 animation = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
+
+    switch (action)
+    {
+    case 0:
+        animation = !holding_item ? ANIMATION_PLAYER_IDLE_EMPTY_HANDED
+                                  : ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
+        break;
+    case 1:
+    case 2:
+        animation = ANIMATION_PLAYER_PUT_AWAY_PRESENTED_ITEM;
+        break;
+    case 3:
+        animation = ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM;
+        break;
+    case 4:
+        animation = ANIMATION_PLAYER_RAISE_ARMS;
+        break;
+    }
+
+    return animation;
+}
+
+void FarmingTutorialPlayer::ShowHoldingTool(i32 tool_id)
+{
+    FarmingTutorialHeldGraphic & held = graphic;
+    held.visible = 1;
+    held.shadow_visible = 0;
+    held.SetPosition(-(8 << 16), 0, 17 << 16);
+    FarmingTutorialPlayerSpriteController * controller =
+        static_cast<FarmingTutorialPlayerSpriteController *>(unk_10.Get());
+    if (controller != 0) {
+        Tool tool(tool_id);
+        u16 index = tool.GetIconId();
+        controller->resource_sprite.SetResource(
+            controller->entity->GetGameObject()->GetObjectIconArchive(), index);
+        controller->resource_index = index;
+    }
+    action = 4;
+    show_tool_countdown = 20;
+    skip_action_update = true;
+    SetAnim((u16)GetActionAnimation());
+    action_active = true;
+}
+
+void FarmingTutorialPlayer::BeginHoldingGraphic(u16 resource_index, bool alternate_archive)
+{
+    held_graphic_id = resource_index;
+    {
+        FarmingTutorialHeldGraphic & held = graphic;
+        held.visible = 1;
+        held.shadow_visible = 0;
+        held.SetPosition(0, 0, 21 << 16);
+    }
+    FarmingTutorialPlayerSpriteController * controller =
+        static_cast<FarmingTutorialPlayerSpriteController *>(unk_10.Get());
+    if (controller != 0) {
+        if (!alternate_archive)
+            controller->resource_sprite.SetResource(
+                controller->entity->GetGameObject()->GetObjectIconArchive(), resource_index);
+        else
+            controller->resource_sprite.SetResource(
+                controller->entity->GetGameObject()->GetActorAnimationArchive(), resource_index);
+    }
+    action = 3;
+    switch (static_cast<i32>(GetFacing())) {
+    case FACING_LEFT:
+        graphic.SetPosition(-(10 << 16), 0, 12 << 16);
+        break;
+    case FACING_RIGHT:
+        graphic.SetPosition(10 << 16, 0, 12 << 16);
+        break;
+    case FACING_UP:
+        graphic.SetPosition(0, -(10 << 16), 12 << 16);
+        break;
+    case FACING_DOWN:
+        graphic.SetPosition(0, 10 << 16, 12 << 16);
+        break;
+    }
+    skip_action_update = true;
+    SetAnim((u16)GetActionAnimation());
+    action_active = true;
+}
+
+void FarmingTutorialPlayer::ThrowHeldItem()
+{
+    switch (static_cast<i32>(GetFacing())) {
+    case FACING_LEFT:
+        graphic.SetVelocity(-0x1AAAA, 0, 0);
+        break;
+    case FACING_RIGHT:
+        graphic.SetVelocity(0x1AAAA, 0, 0);
+        break;
+    case FACING_UP:
+        graphic.SetVelocity(0, -0x1AAAA, 0);
+        break;
+    case FACING_DOWN:
+        graphic.SetVelocity(0, 0x1AAAA, 0);
+        break;
+    }
+    action = 1;
+    skip_action_update = true;
+    SetAnim((u16)GetActionAnimation());
+    action_active = true;
+}
+
+void FarmingTutorialPlayer::UseHeldItem()
+{
+    action = 2;
+    skip_action_update = true;
+    SetAnim((u16)GetActionAnimation());
+    action_active = true;
+}
+
+FarmingTutorialPlayerSpriteController::FarmingTutorialPlayerSpriteController(AActorEntity * entity)
+    : EntitySpriteController(entity, 6, gFarmingTutorialPlayerSpritePaletteKinds,
+          3, ENTITY_AUX_RENDER_DEFAULT, 0, 0, true),
+      resource_sprite(entity->game_object->GetObjectIconArchive(), 0, entity->GetGameObject(),
+          2, 1, false),
+      resource_index(0xFFFF)
+{
+}
+
+void FarmingTutorialPlayerSpriteController::Update()
+{
+    EntitySpriteController::Update();
+    FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(entity);
+    if (player->graphic.IsVisible()) {
+        if (resource_sprite.first_frame_pending == 0) {
+            IndexedResourceUpdateResult result = UpdateIndexedResourceHandle(&resource_sprite.handle);
+            if (result.flags.group_changed)
+                resource_sprite.tiles_pending_upload = 1;
+        } else {
+            resource_sprite.first_frame_pending = 0;
+        }
+    }
+}
+
+void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & context)
+{
+    FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(entity);
+    i32 const map_id = player->GetMap();
+    GameObjectBase * const world = player->GetGameObject();
+    u8 const frame_changed = sprite.tiles_pending_upload;
+    i32 const x_q16 = player->GetQ16X();
+    i32 const actor_x = x_q16 >> 16;
+    i32 y_q16 = player->GetQ16Y();
+    i32 const actor_y = y_q16 >> 16;
+    GameSceneSpriteDrawContext sprites(context.queue, context.buffer);
+    u32 const ground_priority = GetActorSpritePriorityMode(map_id, actor_x, actor_y);
+    priority_mode = ground_priority;
+
+    FarmingTutorialHeldGraphic const & graphic = player->graphic;
+    if (graphic.IsVisible()) {
+        i32 x = ((x_q16 + graphic.x_offset) >> 16) - context.camera_x;
+        i32 held_y_q16 = y_q16 + graphic.y_offset;
+        i32 y = (held_y_q16 >> 16) - context.camera_y;
+        u32 sort_key = 0x8000 - (held_y_q16 >> 16);
+        bool const shadow_visible = (graphic.shadow_visible == 1);
+        if (shadow_visible)
+            world->GetEntityAuxiliarySprites()->Draw(context.buffer, x, y, 0);
+        i32 graphic_y = ((held_y_q16 - graphic.height) >> 16) - context.camera_y;
+        u32 priority;
+        if (map_id <= MAP_MOTHERS_HILL_SUMMIT) {
+            priority = 1;
+            if (ground_priority != 1)
+                priority = 2;
+        } else
+            priority = 1;
+        DrawWorldHeldSprite(resource_sprite, sprites, x, graphic_y, priority, sort_key);
+    }
+
+    EntitySpriteController::Draw(context);
+    if (frame_changed && !graphic.IsVisible() && resource_index != 0xFFFF) {
+        IndexedResourceArchive * archive = world->GetObjectIconArchive();
+        IndexedResourceGroupResult const & group = ResolveIndexedResourceGroup(archive, resource_index);
+        u32 palette = world->ClaimSpritePaletteResource(2);
+        world->SetSpritePaletteColors(group.palettes.data->colors, palette, 1);
+    }
+}
+
+extern "C" FarmingTutorialPlayer * CreateFarmingTutorialPlayer(FarmingTutorialWorldBase * world)
+{
+    return new FarmingTutorialPlayer(world);
+}
+
+void FarmingTutorialPlayerSpriteController::SetItemResourceAndIndex(u32 index)
+{
+    resource_sprite.SetResource(entity->GetGameObject()->GetObjectIconArchive(), index);
+    resource_index = index;
+}
+
+void FarmingTutorialPlayerSpriteController::SetActorResource(u32 index)
+{
+    resource_sprite.SetResource(entity->GetGameObject()->GetActorAnimationArchive(), index);
+}
+
+void FarmingTutorialPlayerSpriteController::SetItemResource(u32 index)
+{
+    resource_sprite.SetResource(entity->GetGameObject()->GetObjectIconArchive(), index);
+}
+
+bool FarmingTutorialPlayer::IsActionActive() const
+{
+    return action_active;
+}
+
+extern "C" void PlayerActorConstructionHook(PlayerActor * self)
 {
 }

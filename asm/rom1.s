@@ -1,13 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x2BA88, 0x2C0DC - 0x2BA88
-    .word gFarmingTutorialPlayerSpritePaletteKinds
-    .incbin "baserom_jp.gba", 0x2C0E0, 0x2C424 - 0x2C0E0
-    .global PlayerActorConstructionHook
-    .thumb_func
-PlayerActorConstructionHook:
-    .incbin "baserom_jp.gba", 0x2C424, 0x2C580 - 0x2C424
+    .incbin "baserom_jp.gba", 0x2C428, 0x2C580 - 0x2C428
     .word gPlayerToolActionParameters
     .incbin "baserom_jp.gba", 0x2C584, 0x2C610 - 0x2C584
     .word gPlayerToolActionParameters
@@ -5502,13 +5496,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x2BC14, 0x2C268 - 0x2BC14
-    .word gFarmingTutorialPlayerSpritePaletteKinds
-    .incbin "baserom_us.gba", 0x2C26C, 0x2C5B0 - 0x2C26C
-    .global PlayerActorConstructionHook
-    .thumb_func
-PlayerActorConstructionHook:
-    .incbin "baserom_us.gba", 0x2C5B0, 0x2C70C - 0x2C5B0
+    .incbin "baserom_us.gba", 0x2C5B4, 0x2C70C - 0x2C5B4
     .word gPlayerToolActionParameters
     .incbin "baserom_us.gba", 0x2C710, 0x2C79C - 0x2C710
     .word gPlayerToolActionParameters
