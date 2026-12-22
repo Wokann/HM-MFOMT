@@ -1,26 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectAnnSchedule
-    .thumb_func
-SelectAnnSchedule:
-    .incbin "baserom_jp.gba", 0x3E390, 0x3E3F4 - 0x3E390
-    .global IsLouSundayScheduleActive
-    .thumb_func
-IsLouSundayScheduleActive:
-    .incbin "baserom_jp.gba", 0x3E3F4, 0x3E430 - 0x3E3F4
-    .global SelectBasilSchedule
-    .thumb_func
-SelectBasilSchedule:
-    .incbin "baserom_jp.gba", 0x3E430, 0x3E488 - 0x3E430
-    .global SelectMarySchedule
-    .thumb_func
-SelectMarySchedule:
-    .incbin "baserom_jp.gba", 0x3E488, 0x3E52C - 0x3E488
-    .global SelectAnnaSchedule
-    .thumb_func
-SelectAnnaSchedule:
-    .incbin "baserom_jp.gba", 0x3E52C, 0x3E590 - 0x3E52C
     .global SelectWonSchedule
     .thumb_func
 SelectWonSchedule:
@@ -5047,26 +5027,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectAnnSchedule
-    .thumb_func
-SelectAnnSchedule:
-    .incbin "baserom_us.gba", 0x3E634, 0x3E698 - 0x3E634
-    .global IsLouSundayScheduleActive
-    .thumb_func
-IsLouSundayScheduleActive:
-    .incbin "baserom_us.gba", 0x3E698, 0x3E6D4 - 0x3E698
-    .global SelectBasilSchedule
-    .thumb_func
-SelectBasilSchedule:
-    .incbin "baserom_us.gba", 0x3E6D4, 0x3E72C - 0x3E6D4
-    .global SelectMarySchedule
-    .thumb_func
-SelectMarySchedule:
-    .incbin "baserom_us.gba", 0x3E72C, 0x3E7D0 - 0x3E72C
-    .global SelectAnnaSchedule
-    .thumb_func
-SelectAnnaSchedule:
-    .incbin "baserom_us.gba", 0x3E7D0, 0x3E834 - 0x3E7D0
     .global SelectWonSchedule
     .thumb_func
 SelectWonSchedule:

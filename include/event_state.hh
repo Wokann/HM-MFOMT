@@ -61,7 +61,9 @@ struct GameEventState {
     /* +37.5 */ u32 popuri_brings_customers_to_kais_beach_cafe_event_state : 2;
     u32 : 1;
     u8 unk_38[0x3C - 0x38];
-    u32 : 18;
+    u32 : 1;
+    /* +3C.1 */ u32 lou_or_ruby_introduction_event_state : 2;
+    u32 : 15;
     /* +3E.2 */ u32 harvest_goddess_jewel_exchange_state : 2;
     u32 : 10;
     /* +3F.6 */ u32 kappa_daily_appearance_event_state : 2;
@@ -104,7 +106,7 @@ struct GameEventState {
     u32 : 15;
     /* +8B.4 */ u32 rick_and_karen_rival_wedding_routing_state : 1;
     /* +8B.5 */ u32 popuri_and_kai_rival_wedding_routing_state : 1;
-    u32 : 1;
+    /* +8B.6 */ u32 mary_and_gray_rival_wedding_routing_state : 1;
     /* +8B.7 */ u32 elli_and_doctor_rival_wedding_routing_state : 1;
     /* +8C.0 */ u32 ann_and_cliff_rival_wedding_routing_state : 1;
     u32 : 31;

@@ -118,6 +118,11 @@ SECTIONS
         src/npc_schedule_karen.o(.text);
         src/npc_schedule_sasha.o(.text);
         src/npc_schedule_doug.o(.text);
+        src/npc_schedule_ann.o(.text);
+        src/npc_schedule_lou.o(.text);
+        src/npc_schedule_basil.o(.text);
+        src/npc_schedule_mary.o(.text);
+        src/npc_schedule_anna.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
