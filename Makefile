@@ -117,7 +117,7 @@ $(BUILD)/src/staff_credits.o: $(STAFF_CREDITS_SOURCE)
 
 # These translation units own their class tables and out-of-line definitions.
 $(addprefix $(BUILD)/src/, \
-    scene.o game_scene_controller.o intro_scene_factory.o intro_scene_lifetimes.o resource_archive_provider.o \
+    scene.o entity.o game_scene_controller.o intro_scene_factory.o intro_scene_lifetimes.o resource_archive_provider.o \
     new_game_menu_lifetimes.o new_game_name_entry_lifetimes.o new_game_identity.o \
     new_game_identity_lifetimes.o new_game_name_input.o new_game_name_input_lifetimes.o): CXXFLAGS += -fno-weak
 

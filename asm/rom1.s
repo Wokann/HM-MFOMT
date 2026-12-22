@@ -1,15 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x1FD74, 0x1FE74 - 0x1FD74
-    .global SetLocation__7AEntityUiii
-    .thumb_func
-SetLocation__7AEntityUiii:
-    .incbin "baserom_jp.gba", 0x1FE74, 0x1FF34 - 0x1FE74
-    .global SetMap__7AEntityUi
-    .thumb_func
-SetMap__7AEntityUi:
-    .incbin "baserom_jp.gba", 0x1FF34, 0x2030C - 0x1FF34
+    .incbin "baserom_jp.gba", 0x20014, 0x2030C - 0x20014
     .global __8DogActorP10GameObjectP3DogP8Location
     .thumb_func
 __8DogActorP10GameObjectP3DogP8Location:
@@ -5272,15 +5264,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1FF00, 0x20000 - 0x1FF00
-    .global SetLocation__7AEntityUiii
-    .thumb_func
-SetLocation__7AEntityUiii:
-    .incbin "baserom_us.gba", 0x20000, 0x200C0 - 0x20000
-    .global SetMap__7AEntityUi
-    .thumb_func
-SetMap__7AEntityUi:
-    .incbin "baserom_us.gba", 0x200C0, 0x20498 - 0x200C0
+    .incbin "baserom_us.gba", 0x201A0, 0x20498 - 0x201A0
     .global __8DogActorP10GameObjectP3DogP8Location
     .thumb_func
 __8DogActorP10GameObjectP3DogP8Location:

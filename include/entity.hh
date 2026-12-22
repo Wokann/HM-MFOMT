@@ -7,9 +7,8 @@
 #include "actor.hh" // TODO: move Location
 #include "smart_ptr.hh"
 #include "unknown_types.hh"
+#include "scene_sprite.hh"
 
-struct GameObjectBase;
-struct Location;
 // The scene supplies the input object; the world adds a zero-or-one minute tick.
 // Native world/entity callers copy this pointer word and read the flag at +4.
 struct HardwareInputState;
@@ -20,6 +19,7 @@ struct EntityUpdateContext {
     EntityUpdateContext(HardwareInputState * state, bool advanced)
         : input(state), minute_advanced(advanced) {}
 };
+
 
 // The world supplies shared queues/buffer and two signed camera pixels.
 struct HardwareDmaQueue;
@@ -84,5 +84,18 @@ struct AEntity
     /* +10 */ SmartPtr<EntityVisualController> unk_10;
     /* +14 */ // vtable
 };
+
+static inline i32 SquaredPixelDistance(AEntity const & entity, i32 x, i32 y)
+{
+    i32 dx = (entity.GetQ16X() >> 16) - x;
+    i32 dy = (entity.GetQ16Y() >> 16) - y;
+    return dx * dx + dy * dy;
+}
+
+// Persistent actors can use the additional world operations.
+static inline GameObject * GetGameWorld(AEntity const & entity)
+{
+    return static_cast<GameObject *>(entity.GetGameObject());
+}
 
 #endif // ENTITY_HH

@@ -84,6 +84,7 @@ SECTIONS
         src/farm_terrain.o(.text);
         src/game_world.o(.text);
         src/game_world_interface.o(.text);
+        src/entity.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -129,6 +130,8 @@ SECTIONS
         src/game_scene_state_tables.o(.rodata);
         asm/rom2_transitions.o(.rodata);
         src/game_scene_tables.o(.rodata);
+        asm/rom2_world.o(.rodata);
+        src/entity.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);
