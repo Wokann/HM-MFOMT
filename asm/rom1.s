@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x1740C, 0x18F68 - 0x1740C
+    .incbin "baserom_jp.gba", 0x175B4, 0x18F68 - 0x175B4
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_jp.gba", 0x18F6C, 0x19054 - 0x18F6C
     .word gFarmHouseUpgradeDrawPositions
@@ -3416,11 +3416,27 @@ __14FieldItemState:
 Reset__14FieldItemState:
     .incbin "baserom_jp.gba", 0xA6698, 0xA67D4 - 0xA6698
     .word gFieldItemRecords
-    .incbin "baserom_jp.gba", 0xA67D8, 0xA6940 - 0xA67D8
+    .incbin "baserom_jp.gba", 0xA67D8, 0xA68E0 - 0xA67D8
+    .global ClearAvailability__14FieldItemStateUii
+    .thumb_func
+ClearAvailability__14FieldItemStateUii:
+    .incbin "baserom_jp.gba", 0xA68E0, 0xA6908 - 0xA68E0
+    .global GetRecord__C14FieldItemStateUi
+    .thumb_func
+GetRecord__C14FieldItemStateUi:
+    .incbin "baserom_jp.gba", 0xA6908, 0xA6940 - 0xA6908
     .word gFieldItemRecords
     .incbin "baserom_jp.gba", 0xA6944, 0xA6AEC - 0xA6944
     .word gFieldItemRecords
-    .incbin "baserom_jp.gba", 0xA6AF0, 0xA70AC - 0xA6AF0
+    .incbin "baserom_jp.gba", 0xA6AF0, 0xA6B40 - 0xA6AF0
+    .global GetResourceValue__C14FieldItemStateUi
+    .thumb_func
+GetResourceValue__C14FieldItemStateUi:
+    .incbin "baserom_jp.gba", 0xA6B40, 0xA6C10 - 0xA6B40
+    .global DecreaseResourceValue__14FieldItemStateUii
+    .thumb_func
+DecreaseResourceValue__14FieldItemStateUii:
+    .incbin "baserom_jp.gba", 0xA6C10, 0xA70AC - 0xA6C10
     .word gCalendarUiIndexedResourceArchive
     .word gCalendarMarkerIndexedResourceArchive
     .word gUiHandCursorArchive
@@ -4803,7 +4819,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x17598, 0x190F4 - 0x17598
+    .incbin "baserom_us.gba", 0x17740, 0x190F4 - 0x17740
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_us.gba", 0x190F8, 0x191E0 - 0x190F8
     .word gFarmHouseUpgradeDrawPositions
@@ -8225,11 +8241,27 @@ __14FieldItemState:
 Reset__14FieldItemState:
     .incbin "baserom_us.gba", 0xA6C58, 0xA6D94 - 0xA6C58
     .word gFieldItemRecords
-    .incbin "baserom_us.gba", 0xA6D98, 0xA6F00 - 0xA6D98
+    .incbin "baserom_us.gba", 0xA6D98, 0xA6EA0 - 0xA6D98
+    .global ClearAvailability__14FieldItemStateUii
+    .thumb_func
+ClearAvailability__14FieldItemStateUii:
+    .incbin "baserom_us.gba", 0xA6EA0, 0xA6EC8 - 0xA6EA0
+    .global GetRecord__C14FieldItemStateUi
+    .thumb_func
+GetRecord__C14FieldItemStateUi:
+    .incbin "baserom_us.gba", 0xA6EC8, 0xA6F00 - 0xA6EC8
     .word gFieldItemRecords
     .incbin "baserom_us.gba", 0xA6F04, 0xA70AC - 0xA6F04
     .word gFieldItemRecords
-    .incbin "baserom_us.gba", 0xA70B0, 0xA766C - 0xA70B0
+    .incbin "baserom_us.gba", 0xA70B0, 0xA7100 - 0xA70B0
+    .global GetResourceValue__C14FieldItemStateUi
+    .thumb_func
+GetResourceValue__C14FieldItemStateUi:
+    .incbin "baserom_us.gba", 0xA7100, 0xA71D0 - 0xA7100
+    .global DecreaseResourceValue__14FieldItemStateUii
+    .thumb_func
+DecreaseResourceValue__14FieldItemStateUii:
+    .incbin "baserom_us.gba", 0xA71D0, 0xA766C - 0xA71D0
     .word gCalendarUiIndexedResourceArchive
     .word gCalendarMarkerIndexedResourceArchive
     .word gUiHandCursorArchive

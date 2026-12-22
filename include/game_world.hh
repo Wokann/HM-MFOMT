@@ -100,6 +100,33 @@ struct GameSceneWorld : GameObject {
     virtual void RemoveEventIcon(i32 slot);
 };
 
+struct FieldPlot;
+struct Farm;
+struct FieldItemState;
+struct GameSceneFieldItemToolResult {
+    enum Kind {
+        KIND_BRANCHES = 4,
+        KIND_LARGE_STONE = 6,
+        KIND_STUMP = 7,
+        KIND_HUGE_STONE = 9,
+    };
+
+    GameSceneFieldItemToolResult() : removed(false), rejected(true) {}
+
+    bool removed;
+    i32 kind;
+    i32 x;
+    i32 y;
+    bool rejected;
+};
+
+EXTERN_C
+i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot);
+u32 GetLargeFieldPlotObstacleKind(FieldPlot const & plot);
+bool ApplyToolHitToFieldItem(Farm & farm, FieldItemState & items, u32 index, i32 season,
+    i32 power, bool hammer, GameSceneFieldItemToolResult & result);
+EXTERN_C_END
+
 // Transfer from the factory's concrete world slot to the base-world owner.
 struct GameSceneWorldOwnerTransfer {
     GameSceneWorld *& source;
