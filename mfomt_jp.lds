@@ -166,6 +166,7 @@ SECTIONS
         src/scroll_menu.o(.text);
         src/staff_credits.o(.text);
         src/town_map.o(.text);
+        src/scene_reference_page.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

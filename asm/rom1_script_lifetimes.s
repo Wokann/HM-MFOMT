@@ -59,7 +59,11 @@ __29ResourceSpriteRendererStorage:
     .global InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerCountEntry
     .thumb_func
 InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerCountEntry:
-    .incbin "baserom_jp.gba", 0xEB0A4, 0xEB65C - 0xEB0A4
+    .incbin "baserom_jp.gba", 0xEB0A4, 0xEB3E8 - 0xEB0A4
+    .global __lower_bound__H4ZPUiZUiZt4less1ZUiZl_X01T0RCX11X21PX31_X01
+    .thumb_func
+__lower_bound__H4ZPUiZUiZt4less1ZUiZl_X01T0RCX11X21PX31_X01:
+    .incbin "baserom_jp.gba", 0xEB3E8, 0xEB65C - 0xEB3E8
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_jp.gba", 0xEB660, 0xEB69C - 0xEB660
     .word gText_LinkCommunication_SendingGameData
@@ -152,7 +156,11 @@ __29ResourceSpriteRendererStorage:
     .global InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerCountEntry
     .thumb_func
 InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerCountEntry:
-    .incbin "baserom_us.gba", 0xEB594, 0xEBB4C - 0xEB594
+    .incbin "baserom_us.gba", 0xEB594, 0xEB8D8 - 0xEB594
+    .global __lower_bound__H4ZPUiZUiZt4less1ZUiZl_X01T0RCX11X21PX31_X01
+    .thumb_func
+__lower_bound__H4ZPUiZUiZt4less1ZUiZl_X01T0RCX11X21PX31_X01:
+    .incbin "baserom_us.gba", 0xEB8D8, 0xEBB4C - 0xEB8D8
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_us.gba", 0xEBB50, 0xEBB8C - 0xEBB50
     .word gText_LinkCommunication_SendingGameData

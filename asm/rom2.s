@@ -18,7 +18,13 @@ __vt_13TownMapUiCore:
     .incbin "baserom_jp.gba", 0xEFC04, 0xEFC10 - 0xEFC04
     .global __vt_14TownMapUiScene
 __vt_14TownMapUiScene:
-    .incbin "baserom_jp.gba", 0xEFC10, 0xF0660 - 0xEFC10
+    .incbin "baserom_jp.gba", 0xEFC10, 0xEFC20 - 0xEFC10
+    .global __vt_22ReferencePageSceneCore
+__vt_22ReferencePageSceneCore:
+    .incbin "baserom_jp.gba", 0xEFC20, 0xEFC2C - 0xEFC20
+    .global __vt_18ReferencePageScene
+__vt_18ReferencePageScene:
+    .incbin "baserom_jp.gba", 0xEFC2C, 0xF0660 - 0xEFC2C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -37,5 +43,11 @@ __vt_13TownMapUiCore:
     .incbin "baserom_us.gba", 0xF0104, 0xF0110 - 0xF0104
     .global __vt_14TownMapUiScene
 __vt_14TownMapUiScene:
-    .incbin "baserom_us.gba", 0xF0110, 0xF0B60 - 0xF0110
+    .incbin "baserom_us.gba", 0xF0110, 0xF0120 - 0xF0110
+    .global __vt_22ReferencePageSceneCore
+__vt_22ReferencePageSceneCore:
+    .incbin "baserom_us.gba", 0xF0120, 0xF012C - 0xF0120
+    .global __vt_18ReferencePageScene
+__vt_18ReferencePageScene:
+    .incbin "baserom_us.gba", 0xF012C, 0xF0B60 - 0xF012C
 .endif

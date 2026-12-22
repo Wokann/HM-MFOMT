@@ -1,4 +1,4 @@
-#include "reference_guide.h"
+#include "reference_guide.hh"
 
 #include "reference_guide/000_harvest_sprite_minigames.h"
 #include "reference_guide/001_festival_hints.h"

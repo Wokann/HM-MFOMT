@@ -1,20 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x7D8B8, 0x7DA8C - 0x7D8B8
-    .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0x7DA90, 0x7DA94 - 0x7DA90
-    .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0x7DA98, 0x7E4B0 - 0x7DA98
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x7E4B8, 0x7E4BC - 0x7E4B8
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x7E4C0, 0x7E634 - 0x7E4C0
-    .word gReferencePageInitialEntryIds
-    .incbin "baserom_jp.gba", 0x7E638, 0x7E844 - 0x7E638
-    .word gText_ReferencePage_Menu
-    .incbin "baserom_jp.gba", 0x7E848, 0x7FC30 - 0x7E848
+    .incbin "baserom_jp.gba", 0x7FBB8, 0x7FC30 - 0x7FBB8
     .word gText_PoultryShop_PageBreak
     .incbin "baserom_jp.gba", 0x7FC34, 0x7FD58 - 0x7FC34
     .word gPoultryShopCatalog
@@ -3998,20 +3985,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x7DCF8, 0x7DECC - 0x7DCF8
-    .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0x7DED0, 0x7DED4 - 0x7DED0
-    .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0x7DED8, 0x7E8F0 - 0x7DED8
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x7E8F8, 0x7E8FC - 0x7E8F8
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x7E900, 0x7EA74 - 0x7E900
-    .word gReferencePageInitialEntryIds
-    .incbin "baserom_us.gba", 0x7EA78, 0x7EC74 - 0x7EA78
-    .word gText_ReferencePage_Menu
-    .incbin "baserom_us.gba", 0x7EC78, 0x80054 - 0x7EC78
+    .incbin "baserom_us.gba", 0x7FFDC, 0x80054 - 0x7FFDC
     .word gText_PoultryShop_PageBreak
     .incbin "baserom_us.gba", 0x80058, 0x8017C - 0x80058
     .word gPoultryShopCatalog
