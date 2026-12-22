@@ -1465,11 +1465,11 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         GameSceneTalkWindowOwner & window = core->ui_state;
         UiStateOwner * old = window.Get();
         UiStateOwner * empty = nullptr;
-        if (old != empty) {
-            // Keep the owner check separate from the destructor null check.
-            asm("" : "+r"(old));
+        // Bias both sides of the null test so agbcp keeps the owner check
+        // separate from the null check emitted by delete.
+        uptr const address = reinterpret_cast<uptr>(old);
+        if (address + 1u != 1u)
             delete old;
-        }
         window.value = empty;
     }
     core->ui_state = new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection());
