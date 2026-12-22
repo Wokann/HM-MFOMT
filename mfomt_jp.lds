@@ -179,6 +179,9 @@ SECTIONS
         src/scene_carpenter_shop.o(.text);
         src/scene_yodel_ranch_shop.o(.text);
         src/scene_refrigerator.o(.text);
+        src/scene_rucksack.o(.text);
+        src/scene_shelf.o(.text);
+        src/scene_tool_chest.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

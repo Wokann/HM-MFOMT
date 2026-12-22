@@ -105,7 +105,25 @@ __vt_21RefrigeratorSceneCore:
     .incbin "baserom_jp.gba", 0xEFD9C, 0xEFDA8 - 0xEFD9C
     .global __vt_17RefrigeratorScene
 __vt_17RefrigeratorScene:
-    .incbin "baserom_jp.gba", 0xEFDA8, 0xF0660 - 0xEFDA8
+    .incbin "baserom_jp.gba", 0xEFDA8, 0xEFDB8 - 0xEFDA8
+    .global __vt_16RucksackMenuCore
+__vt_16RucksackMenuCore:
+    .incbin "baserom_jp.gba", 0xEFDB8, 0xEFDC4 - 0xEFDB8
+    .global __vt_17RucksackMenuScene
+__vt_17RucksackMenuScene:
+    .incbin "baserom_jp.gba", 0xEFDC4, 0xEFDD4 - 0xEFDC4
+    .global __vt_14ShelfSceneCore
+__vt_14ShelfSceneCore:
+    .incbin "baserom_jp.gba", 0xEFDD4, 0xEFDE0 - 0xEFDD4
+    .global __vt_10ShelfScene
+__vt_10ShelfScene:
+    .incbin "baserom_jp.gba", 0xEFDE0, 0xEFDF0 - 0xEFDE0
+    .global __vt_18ToolChestSceneCore
+__vt_18ToolChestSceneCore:
+    .incbin "baserom_jp.gba", 0xEFDF0, 0xEFDFC - 0xEFDF0
+    .global __vt_14ToolChestScene
+__vt_14ToolChestScene:
+    .incbin "baserom_jp.gba", 0xEFDFC, 0xF0660 - 0xEFDFC
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -211,5 +229,23 @@ __vt_21RefrigeratorSceneCore:
     .incbin "baserom_us.gba", 0xF029C, 0xF02A8 - 0xF029C
     .global __vt_17RefrigeratorScene
 __vt_17RefrigeratorScene:
-    .incbin "baserom_us.gba", 0xF02A8, 0xF0B60 - 0xF02A8
+    .incbin "baserom_us.gba", 0xF02A8, 0xF02B8 - 0xF02A8
+    .global __vt_16RucksackMenuCore
+__vt_16RucksackMenuCore:
+    .incbin "baserom_us.gba", 0xF02B8, 0xF02C4 - 0xF02B8
+    .global __vt_17RucksackMenuScene
+__vt_17RucksackMenuScene:
+    .incbin "baserom_us.gba", 0xF02C4, 0xF02D4 - 0xF02C4
+    .global __vt_14ShelfSceneCore
+__vt_14ShelfSceneCore:
+    .incbin "baserom_us.gba", 0xF02D4, 0xF02E0 - 0xF02D4
+    .global __vt_10ShelfScene
+__vt_10ShelfScene:
+    .incbin "baserom_us.gba", 0xF02E0, 0xF02F0 - 0xF02E0
+    .global __vt_18ToolChestSceneCore
+__vt_18ToolChestSceneCore:
+    .incbin "baserom_us.gba", 0xF02F0, 0xF02FC - 0xF02F0
+    .global __vt_14ToolChestScene
+__vt_14ToolChestScene:
+    .incbin "baserom_us.gba", 0xF02FC, 0xF0B60 - 0xF02FC
 .endif
