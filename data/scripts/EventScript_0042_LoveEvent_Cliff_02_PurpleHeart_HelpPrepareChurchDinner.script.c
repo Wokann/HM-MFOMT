@@ -100,12 +100,12 @@ void EventScript_0042_LoveEvent_Cliff_02_PurpleHeart_HelpPrepareChurchDinner(voi
     WaitForEntityMovement(ENTITY_CARTER);
     SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-    OpenDoor(DOOR_SLOT_11);
+    OpenDoor(DOOR_CHURCH_CONFESSIONAL);
     WaitFrames(15);
     MoveEntityOffMap(ENTITY_CARTER);
     WaitFrames(15);
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-    CloseDoor(DOOR_SLOT_11);
+    CloseDoor(DOOR_CHURCH_CONFESSIONAL);
     ShowEntityEmote(ENTITY_CLIFF, ENTITY_EMOTE_AFRAID, FALSE);
     WaitFrames(60);
     OpenTalkWindow();

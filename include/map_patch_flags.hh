@@ -8,7 +8,7 @@
 // Saved open-door bits at +0x3514, indexed by DoorIndex.
 struct MapPatchFlags
 {
-    enum { DOOR_COUNT = DOOR_SLOT_13 + 1 };
+    enum { DOOR_COUNT = DOOR_HOT_SPRING_ENTRANCE + 1 };
 
     MapPatchFlags();
     bool IsClear(u32 index) const;

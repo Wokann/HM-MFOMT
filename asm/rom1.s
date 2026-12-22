@@ -1,31 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __13MapPatchFlags
-    .thumb_func
-__13MapPatchFlags:
-    .incbin "baserom_jp.gba", 0xA0E94, 0xA0EFC - 0xA0E94
-    .word gMapDoorPatches
-    .word gHotSpringEntranceDoorWinterOpenPatch
-    .incbin "baserom_jp.gba", 0xA0F04, 0xA0F20 - 0xA0F04
-    .word gMapDoorPatches
-    .incbin "baserom_jp.gba", 0xA0F24, 0xA0F38 - 0xA0F24
-    .word gMapDoorPatches
-    .word gHotSpringEntranceDoorWinterClosedPatch
-    .incbin "baserom_jp.gba", 0xA0F40, 0xA0F60 - 0xA0F40
-    .word gMapDoorPatches
-    .global Set__13MapPatchFlagsUi
-    .thumb_func
-Set__13MapPatchFlagsUi:
-    .incbin "baserom_jp.gba", 0xA0F64, 0xA0F80 - 0xA0F64
-    .global Clear__13MapPatchFlagsUi
-    .thumb_func
-Clear__13MapPatchFlagsUi:
-    .incbin "baserom_jp.gba", 0xA0F80, 0xA0F9C - 0xA0F80
-    .global ClearAll__13MapPatchFlags
-    .thumb_func
-ClearAll__13MapPatchFlags:
-    .incbin "baserom_jp.gba", 0xA0F9C, 0xA0FA4 - 0xA0F9C
     .global HasRegisteredEvents__C14GameEventState
     .thumb_func
 HasRegisteredEvents__C14GameEventState:
@@ -2572,31 +2547,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __13MapPatchFlags
-    .thumb_func
-__13MapPatchFlags:
-    .incbin "baserom_us.gba", 0xA1454, 0xA14BC - 0xA1454
-    .word gMapDoorPatches
-    .word gHotSpringEntranceDoorWinterOpenPatch
-    .incbin "baserom_us.gba", 0xA14C4, 0xA14E0 - 0xA14C4
-    .word gMapDoorPatches
-    .incbin "baserom_us.gba", 0xA14E4, 0xA14F8 - 0xA14E4
-    .word gMapDoorPatches
-    .word gHotSpringEntranceDoorWinterClosedPatch
-    .incbin "baserom_us.gba", 0xA1500, 0xA1520 - 0xA1500
-    .word gMapDoorPatches
-    .global Set__13MapPatchFlagsUi
-    .thumb_func
-Set__13MapPatchFlagsUi:
-    .incbin "baserom_us.gba", 0xA1524, 0xA1540 - 0xA1524
-    .global Clear__13MapPatchFlagsUi
-    .thumb_func
-Clear__13MapPatchFlagsUi:
-    .incbin "baserom_us.gba", 0xA1540, 0xA155C - 0xA1540
-    .global ClearAll__13MapPatchFlags
-    .thumb_func
-ClearAll__13MapPatchFlags:
-    .incbin "baserom_us.gba", 0xA155C, 0xA1564 - 0xA155C
     .global HasRegisteredEvents__C14GameEventState
     .thumb_func
 HasRegisteredEvents__C14GameEventState:

@@ -5,5 +5,5 @@
 void EventScript_0284_LocationInteraction_OpenInnDoorEntity04(void)
 {
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-    OpenDoor(DOOR_SLOT_4);
+    OpenDoor(DOOR_INN_2F_EAST);
 }

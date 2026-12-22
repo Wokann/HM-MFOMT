@@ -1,9 +1,8 @@
 #include "constants/doors.h"
+#include <bitset>
 #include "map_patch_flags.hh"
 #include "field_render_rect_descriptors.hh"
 
-
-extern char const gMapPatchFlagsBadAlloc[] = "bad_alloc";
 
 MapDoorPatch const gMapDoorPatches[MapPatchFlags::DOOR_COUNT] = {
     /* DOOR_AJA_WINERY_MANNA_ROOM */ {
@@ -63,5 +62,59 @@ MapDoorPatch const gMapDoorPatches[MapPatchFlags::DOOR_COUNT] = {
         &gHotSpringEntranceDoorOpenPatch, 0x69, 0x3E,
     },
 };
+
+
+MapPatchFlags::MapPatchFlags()
+{
+}
+
+static inline bool IsDoorOpen(MapPatchFlags const & flags, u32 index)
+{
+    return index < MapPatchFlags::DOOR_COUNT && flags.value.test(index);
+}
+
+bool MapPatchFlags::IsClear(u32 index) const
+{
+    return !IsDoorOpen(*this, index);
+}
+
+EC FieldRenderPatchPlacement SelectMapDoorPatch(MapPatchFlags const & flags, u32 index, bool winter)
+{
+    bool open = IsDoorOpen(flags, index);
+
+    if (open) {
+        if (index == DOOR_HOT_SPRING_ENTRANCE && winter) {
+            return FieldRenderPatchPlacement(
+                &gHotSpringEntranceDoorWinterOpenPatch,
+                gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
+        }
+        return FieldRenderPatchPlacement(gMapDoorPatches[index].open_patch,
+            gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
+    }
+    if (index == DOOR_HOT_SPRING_ENTRANCE && winter) {
+        return FieldRenderPatchPlacement(
+            &gHotSpringEntranceDoorWinterClosedPatch,
+            gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
+    }
+    return FieldRenderPatchPlacement(gMapDoorPatches[index].closed_patch,
+        gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
+}
+
+void MapPatchFlags::Set(u32 index)
+{
+    if (index < MapPatchFlags::DOOR_COUNT)
+        value.set(index);
+}
+
+void MapPatchFlags::Clear(u32 index)
+{
+    if (index < MapPatchFlags::DOOR_COUNT)
+        value.reset(index);
+}
+
+void MapPatchFlags::ClearAll()
+{
+    value.reset();
+}
 
 extern char const gEventStateBadAlloc[] = "bad_alloc";

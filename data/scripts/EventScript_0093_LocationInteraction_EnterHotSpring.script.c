@@ -15,11 +15,11 @@ void EventScript_0093_LocationInteraction_EnterHotSpring(void)
             WaitForEntityMovement(ENTITY_PLAYER);
             PanCameraTo(X(912), Y(472), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-            OpenDoor(DOOR_SLOT_13);
+            OpenDoor(DOOR_HOT_SPRING_ENTRANCE);
             MoveEntityYTo(ENTITY_PLAYER, Y(472), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-            CloseDoor(DOOR_SLOT_13);
+            CloseDoor(DOOR_HOT_SPRING_ENTRANCE);
             WaitFrames(30);
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_ENTER_HOT_SPRING);
             SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);

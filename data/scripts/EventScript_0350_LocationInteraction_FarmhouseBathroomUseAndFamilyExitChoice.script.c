@@ -260,7 +260,7 @@ void EventScript_0350_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
         return;
     }
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-    OpenDoor(DOOR_SLOT_12);
+    OpenDoor(DOOR_FARMHOUSE_BATHROOM);
     if (IsPlayerHoldingNothing() == TRUE)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -294,7 +294,7 @@ void EventScript_0350_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
     WaitFrames(60);
     if (VarGet(VAR_HOUR) == 5 && VarGet(VAR_MINUTE) >= 30)
     {
-        CloseDoor(DOOR_SLOT_12);
+        CloseDoor(DOOR_FARMHOUSE_BATHROOM);
         SetGameTime(6, 0);
         ClearPreservedPlayerLocation();
         ChangePlayerStaminaAndFatigue(0, 10);
@@ -331,5 +331,5 @@ void EventScript_0350_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(64), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
-    CloseDoor(DOOR_SLOT_12);
+    CloseDoor(DOOR_FARMHOUSE_BATHROOM);
 }

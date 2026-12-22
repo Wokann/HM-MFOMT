@@ -34,7 +34,7 @@ void EventScript_0214_LocationTransition_EnterSupermarketBackRoomWithAccessGuard
         if (var_0 == TRUE)
         {
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-            OpenDoor(DOOR_SLOT_9);
+            OpenDoor(DOOR_SUPERMARKET_BACK_ROOM);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_SUPERMARKET_BACK_ROOM, X(92), Y(320));
             SetEntityPosition(ENTITY_PLAYER, X(92), Y(320), FACING_UP);

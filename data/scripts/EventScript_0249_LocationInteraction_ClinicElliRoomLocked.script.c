@@ -26,7 +26,7 @@ void EventScript_0249_LocationInteraction_ClinicElliRoomLocked(void)
     if (var_0 == TRUE)
     {
         PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-        OpenDoor(DOOR_SLOT_6);
+        OpenDoor(DOOR_CLINIC_ELLI_ROOM);
     }
     else
     {

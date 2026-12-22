@@ -35,7 +35,7 @@ void EventScript_0052_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksm
     WaitForEntityMovement(ENTITY_PLAYER);
     SetEntityFacing(ENTITY_PLAYER, FACING_UP);
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-    OpenDoor(DOOR_SLOT_4);
+    OpenDoor(DOOR_INN_2F_EAST);
     MoveEntityYTo(ENTITY_PLAYER, Y(176), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);

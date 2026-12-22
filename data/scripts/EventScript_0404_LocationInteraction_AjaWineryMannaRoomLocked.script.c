@@ -18,7 +18,7 @@ void EventScript_0404_LocationInteraction_AjaWineryMannaRoomLocked(void)
     if (var_0 == TRUE)
     {
         PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-        OpenDoor(DOOR_SLOT_0);
+        OpenDoor(DOOR_AJA_WINERY_MANNA_ROOM);
     }
     else
     {

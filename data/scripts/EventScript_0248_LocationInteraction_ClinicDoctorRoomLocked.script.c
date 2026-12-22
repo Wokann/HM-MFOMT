@@ -47,7 +47,7 @@ void EventScript_0248_LocationInteraction_ClinicDoctorRoomLocked(void)
     if (var_0 == TRUE)
     {
         PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-        OpenDoor(DOOR_SLOT_7);
+        OpenDoor(DOOR_CLINIC_DOCTOR_ROOM);
     }
     else
     {

@@ -28,7 +28,7 @@ void EventScript_0267_LocationInteraction_InnAnnRoomLocked(void)
         if (var_0 == TRUE)
         {
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-            OpenDoor(DOOR_SLOT_3);
+            OpenDoor(DOOR_INN_ANN_ROOM);
         }
         else
         {

@@ -203,6 +203,7 @@ SECTIONS
         src/sheep.o(.text);
         src/actor_runtime_data.o(.text);
         src/cursed_tool.o(.text);
+        src/map_patch_flags.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

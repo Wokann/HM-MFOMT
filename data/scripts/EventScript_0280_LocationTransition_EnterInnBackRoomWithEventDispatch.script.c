@@ -59,7 +59,7 @@ void EventScript_0280_LocationTransition_EnterInnBackRoomWithEventDispatch(void)
         if (var_6 == TRUE)
         {
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-            OpenDoor(DOOR_SLOT_1);
+            OpenDoor(DOOR_INN_BACK_ROOM);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_INN_BACK_ROOM, X(92), Y(320));
             SetEntityPosition(ENTITY_PLAYER, X(92), Y(320), FACING_UP);

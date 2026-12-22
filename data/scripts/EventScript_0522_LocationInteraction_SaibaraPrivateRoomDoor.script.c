@@ -21,7 +21,7 @@ void EventScript_0522_LocationInteraction_SaibaraPrivateRoomDoor(void)
     if (var_0 == TRUE)
     {
         PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-        OpenDoor(DOOR_SLOT_8);
+        OpenDoor(DOOR_SAIBARA_PRIVATE_ROOM);
     }
     else
     {
