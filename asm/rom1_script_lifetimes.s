@@ -128,7 +128,11 @@ __12SavedMapTree:
     .global __as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames
     .thumb_func
 __as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames:
-    .incbin "baserom_jp.gba", 0xEC488, 0xEDA1C - 0xEC488
+    .incbin "baserom_jp.gba", 0xEC488, 0xED2F0 - 0xEC488
+    .global __27WateringMinigameTileHandles
+    .thumb_func
+__27WateringMinigameTileHandles:
+    .incbin "baserom_jp.gba", 0xED2F0, 0xEDA1C - 0xED2F0
 .else
     .incbin "baserom_us.gba", 0xE9424, 0xE9430 - 0xE9424
     .global FormatUnsignedDecimal
@@ -257,5 +261,9 @@ __12SavedMapTree:
     .global __as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames
     .thumb_func
 __as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames:
-    .incbin "baserom_us.gba", 0xEC978, 0xEDF0C - 0xEC978
+    .incbin "baserom_us.gba", 0xEC978, 0xED7E0 - 0xEC978
+    .global __27WateringMinigameTileHandles
+    .thumb_func
+__27WateringMinigameTileHandles:
+    .incbin "baserom_us.gba", 0xED7E0, 0xEDF0C - 0xED7E0
 .endif

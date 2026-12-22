@@ -218,9 +218,6 @@ extern char const gText_HarvestSpriteMiniGame_Watering_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_Watering_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_Watering_Start[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[];
-#if defined(REGION_US)
-extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix[];
-#endif
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[];
 extern u16 const gWateringSpriteMotionResourceIndices[10];
