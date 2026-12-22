@@ -144,6 +144,7 @@ SECTIONS
         src/sprite_oam.o(.text);
         src/decimal_text.o(.text);
         src/font_decimal.o(.text);
+        src/ui_text_rows.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -291,6 +292,7 @@ SECTIONS
         src/thomas_stocking.o(.rodata);
         src/spouse_gift.o(.rodata);
         src/farm_house.o(.rodata);
+        src/ui_text_rows.o(.rodata);
         src/decimal_text.o(.rodata);
         asm/after_decimal_text.o(.rodata);
         src/ui_state.o(.rodata);

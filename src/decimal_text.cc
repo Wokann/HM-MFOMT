@@ -1,8 +1,6 @@
 #include "decimal_text.hh"
 #include "decimal_format.h"
 
-extern char const gUiTextRowsBadAlloc[] = "bad_alloc";
-
 #include FOMT_TEXT_INCLUDE(decimal_text.cc)
 
 // Fixed-width formatting retains the original truncation and padding rules.
