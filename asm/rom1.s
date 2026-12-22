@@ -1,7 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x19B88, 0x1A134 - 0x19B88
     .global UpdateWorldTimeOfDayPalettes
     .thumb_func
 UpdateWorldTimeOfDayPalettes:
@@ -49,7 +48,11 @@ GetSongPlayerPool__14GameSceneWorld:
     .global UpdateWorldBackgroundAudio
     .thumb_func
 UpdateWorldBackgroundAudio:
-    .incbin "baserom_jp.gba", 0x1DB4C, 0x1E6A8 - 0x1DB4C
+    .incbin "baserom_jp.gba", 0x1DB4C, 0x1E678 - 0x1DB4C
+    .global RepositionBlockedFarmHouseEntities
+    .thumb_func
+RepositionBlockedFarmHouseEntities:
+    .incbin "baserom_jp.gba", 0x1E678, 0x1E6A8 - 0x1E678
     .word gFarmHouseOriginalRelocationPositions
     .incbin "baserom_jp.gba", 0x1E6AC, 0x1E6B0 - 0x1E6AC
     .word gFarmHouseFirstExtensionRelocationPositions
@@ -378,7 +381,11 @@ PlayEntityStarSparkleEffect:
     .incbin "baserom_jp.gba", 0x3A494, 0x3A528 - 0x3A494
     .word gWorldAmbientNightSpawnWeights
     .word gWorldAmbientDaySpawnWeights
-    .incbin "baserom_jp.gba", 0x3A530, 0x3ACA4 - 0x3A530
+    .incbin "baserom_jp.gba", 0x3A530, 0x3A9E4 - 0x3A530
+    .global SelectMapDataId
+    .thumb_func
+SelectMapDataId:
+    .incbin "baserom_jp.gba", 0x3A9E4, 0x3ACA4 - 0x3A9E4
     .global __22EntityAuxiliarySpritesP14GameObjectBase
     .thumb_func
 __22EntityAuxiliarySpritesP14GameObjectBase:
@@ -3722,7 +3729,11 @@ SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
     .global SetWorldMapCameraPosition
     .thumb_func
 SetWorldMapCameraPosition:
-    .incbin "baserom_jp.gba", 0xAA5D4, 0xAACC0 - 0xAA5D4
+    .incbin "baserom_jp.gba", 0xAA5D4, 0xAAB2C - 0xAA5D4
+    .global CanLeaveBeachFootprints
+    .thumb_func
+CanLeaveBeachFootprints:
+    .incbin "baserom_jp.gba", 0xAAB2C, 0xAACC0 - 0xAAB2C
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_jp.gba", 0xAACC8, 0xAACE8 - 0xAACC8
@@ -4966,7 +4977,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x19D14, 0x1A2C0 - 0x19D14
     .global UpdateWorldTimeOfDayPalettes
     .thumb_func
 UpdateWorldTimeOfDayPalettes:
@@ -5014,7 +5024,11 @@ GetSongPlayerPool__14GameSceneWorld:
     .global UpdateWorldBackgroundAudio
     .thumb_func
 UpdateWorldBackgroundAudio:
-    .incbin "baserom_us.gba", 0x1DCD8, 0x1E834 - 0x1DCD8
+    .incbin "baserom_us.gba", 0x1DCD8, 0x1E804 - 0x1DCD8
+    .global RepositionBlockedFarmHouseEntities
+    .thumb_func
+RepositionBlockedFarmHouseEntities:
+    .incbin "baserom_us.gba", 0x1E804, 0x1E834 - 0x1E804
     .word gFarmHouseOriginalRelocationPositions
     .incbin "baserom_us.gba", 0x1E838, 0x1E83C - 0x1E838
     .word gFarmHouseFirstExtensionRelocationPositions
@@ -5343,7 +5357,11 @@ PlayEntityStarSparkleEffect:
     .incbin "baserom_us.gba", 0x3A620, 0x3A6B4 - 0x3A620
     .word gWorldAmbientNightSpawnWeights
     .word gWorldAmbientDaySpawnWeights
-    .incbin "baserom_us.gba", 0x3A6BC, 0x3AE30 - 0x3A6BC
+    .incbin "baserom_us.gba", 0x3A6BC, 0x3AB70 - 0x3A6BC
+    .global SelectMapDataId
+    .thumb_func
+SelectMapDataId:
+    .incbin "baserom_us.gba", 0x3AB70, 0x3AE30 - 0x3AB70
     .global __22EntityAuxiliarySpritesP14GameObjectBase
     .thumb_func
 __22EntityAuxiliarySpritesP14GameObjectBase:
@@ -8694,7 +8712,11 @@ SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
     .global SetWorldMapCameraPosition
     .thumb_func
 SetWorldMapCameraPosition:
-    .incbin "baserom_us.gba", 0xAAB94, 0xAB280 - 0xAAB94
+    .incbin "baserom_us.gba", 0xAAB94, 0xAB0EC - 0xAAB94
+    .global CanLeaveBeachFootprints
+    .thumb_func
+CanLeaveBeachFootprints:
+    .incbin "baserom_us.gba", 0xAB0EC, 0xAB280 - 0xAB0EC
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_us.gba", 0xAB288, 0xAB2A8 - 0xAB288

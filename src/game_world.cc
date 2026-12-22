@@ -32,6 +32,7 @@
 #include "fishing_area.hh"
 #include "npc_collection.hh"
 #include "map_data.hh"
+#include "map_selection.h"
 #include "world_runtime.hh"
 #include "scene_sprite.hh"
 #include "player_actor.hh"
@@ -758,4 +759,226 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
     MapData const * map = GetMapData(data.map->map_data_id);
     UploadWorldPalettes(data.palette_cache, context.queue, map->environment ^ 1);
     data.palette_cache.ReleaseUnusedSlots();
+}
+
+void GameSceneWorld::RefreshMapTimeOfDayPalette()
+{
+    GameSceneWorld & world = *this;
+    world.data.map.value->RefreshAppearance(world.time_of_day_period,
+        world.time_palette_blend, 30 - world.time_palette_blend);
+    if (GetMapData(world.data.map.value->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES) {
+        GameCalendar const & calendar = *world.calendar;
+        UpdateWorldTimeOfDayPalettes(world, calendar.time.clock_hour,
+            calendar.time.clock_minute, 1);
+    }
+}
+
+extern "C" void RepositionBlockedFarmHouseEntities(GameSceneWorld & world);
+
+void GameSceneWorld::ChangeMap(Location const & location, bool update_audio)
+{
+    u32 icon_index;
+    u32 icon_state;
+    {
+        AEntity ** entity = data.entities;
+        AEntity ** entity_end = data.EntitiesEnd();
+        if (entity != entity_end)
+            do
+            {
+                AEntity * current_entity = *entity;
+                if (current_entity)
+                    current_entity->vfunc_14();
+                entity++;
+            } while (entity != entity_end);
+    }
+    GameSceneEventIconRecord const * icon_records = gCurrentGameSceneScriptController->event_icon_records;
+
+    SmartPtr<GameSceneWeatherEffect> * weather_slot;
+    AEntity ** first_entity;
+    AEntity ** end_entity;
+    {
+        u32 slot_index = 0;
+        first_entity = data.entities;
+        end_entity = data.EntitiesEnd();
+        weather_slot = &weather_effect;
+        u32 slot_count;
+        do
+        {
+            event_icon_sprites[slot_index] = nullptr;
+            slot_index++;
+            slot_count = ARRAY_COUNT(event_icon_sprites.slots);
+        } while (slot_index < slot_count);
+    }
+    if (location.map != MAP_FARM)
+    {
+        GameSceneWorldMap * map = data.map.value;
+        if (map->map == MAP_FARM)
+        {
+            FieldRenderTileAttributes * farm_tiles = farm_tile_attributes;
+            if (farm_tiles)
+                CopyHardwareDma3(map->tile_attributes, farm_tiles, 128 * 88 * sizeof(FieldRenderTileAttributes));
+        }
+    }
+    {
+        GameSceneWorldMap * map = data.map.value;
+        map->SetLocation(
+            location, time_of_day_period, time_palette_blend,
+            30 - time_palette_blend);
+    }
+    data.entity_auxiliary_sprites = nullptr;
+    {
+        SmartPtr<GameSceneWeatherEffect> & weather = *weather_slot;
+        weather = nullptr;
+    }
+    data.sprite_effects = nullptr;
+    icon_index = 0;
+    u32 icon_count;
+    do
+    {
+        GameSceneEventIconRecord const * entry = &icon_records[icon_index];
+        icon_state = entry->state;
+        if (icon_state == 1)
+        {
+            u32 icon_map = entry->location.map;
+            if (icon_map == vfunc_14())
+            {
+                SmartPtr<GameSceneGroupSprite> * slot = &event_icon_sprites[icon_index];
+                // Keep the destination live across construction of the new icon.
+                THUMB_REGISTER_SCOPE(2, ReplaceChangeMapIcon(slot, new GameSceneGroupSprite(
+                    GetObjectIconArchive(), entry->icon_id, this, 2, 0x1B)));
+            }
+        }
+
+        icon_index++;
+        icon_count = ARRAY_COUNT(event_icon_sprites.slots);
+    } while (icon_index < icon_count);
+    data.entity_auxiliary_sprites = new EntityAuxiliarySprites(this);
+    if (GetMapData(data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
+    {
+        MapId map_id = static_cast<MapId>(data.map->map);
+        u32 const * saved_weather = &save->clock.weather_today;
+        i32 weather;
+        switch (map_id)
+        {
+            case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+            case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+                weather = WEATHER_SUNNY;
+                break;
+            case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+                weather = WEATHER_RAIN;
+                break;
+            case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+                weather = WEATHER_SNOW;
+                break;
+            default:
+                weather = *saved_weather;
+                break;
+        }
+        switch (weather)
+        {
+            case WEATHER_RAIN:
+                SetWorldWeatherEffect(*this, GameSceneWeatherEffect::RAIN);
+                break;
+            case WEATHER_SNOW:
+                SetWorldWeatherEffect(*this, GameSceneWeatherEffect::SNOW);
+                break;
+        }
+    }
+    data.sprite_effects = new WorldSpriteEffects(this, data.map->map_data_id);
+    RefreshWorldFireplaceSprite(*this);
+    RefreshWorldVase(*this);
+    RefreshWorldBeachHouseSprite(*this);
+    RefreshWorldHillSeasonalSprites(*this);
+    RefreshWorldWinterAndFireplaceSprites(*this);
+    RepositionBlockedFarmHouseEntities(*this);
+    {
+        AEntity ** entity = first_entity;
+        AEntity ** entity_end = end_entity;
+        if (entity != entity_end)
+            do
+            {
+                AEntity * current_entity = *entity;
+                if (current_entity)
+                    current_entity->vfunc_10();
+                entity++;
+            } while (entity != entity_end);
+    }
+    if (update_audio &&
+        (!save->event_state.HasRegisteredEvents() ||
+         !scene->IsBackgroundMusicActive()))
+        UpdateWorldBackgroundAudio(*this);
+    if (GetMapData(data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
+    {
+        GameCalendar const & calendar = *this->calendar;
+        UpdateWorldTimeOfDayPalettes(*this, calendar.time.clock_hour, calendar.time.clock_minute, 1);
+    }
+}
+
+bool GameSceneWorld::CanLeaveFootprints(Location const & location)
+{
+    GameSceneWorld & world = *this;
+    if (GetMapData(world.data.map.value->map_data_id)->environment != MAP_ENVIRONMENT_OUTDOOR_RULES
+        || (GetCalendarEffectiveSeason(world.save->clock.calendar) != SEASON_WINTER
+            && !CanLeaveBeachFootprints(world.data.map.value, location)))
+        return false;
+    return true;
+}
+
+i32 GameSceneWorld::GetMapPixelWidth(u32 map)
+{
+    GameSceneWorld & world = *this;
+    u32 season = GetCalendarEffectiveSeason(world.save->clock.calendar);
+    u32 house = world.save->farm.farm_house.GetUpgradeLevel();
+    u32 coop = world.save->farm.coop.GetUpgradeLevel();
+    u32 barn = world.save->farm.barn.GetUpgradeLevel();
+    u32 data_id = SelectMapDataId(map, season, house, coop, barn);
+    return GetMapData(data_id)->width * 8;
+}
+
+i32 GameSceneWorld::GetMapPixelHeight(u32 map)
+{
+    GameSceneWorld & world = *this;
+    u32 season = GetCalendarEffectiveSeason(world.save->clock.calendar);
+    u32 house = world.save->farm.farm_house.GetUpgradeLevel();
+    u32 coop = world.save->farm.coop.GetUpgradeLevel();
+    u32 barn = world.save->farm.barn.GetUpgradeLevel();
+    u32 data_id = SelectMapDataId(map, season, house, coop, barn);
+    return GetMapData(data_id)->height * 8;
+}
+
+MapTerrainView GameSceneWorld::GetMapTerrain(u32 map_id)
+{
+    if (map_id > MAP_LAKE_MINE_FLOOR_255)
+        return MapTerrainView(nullptr, 0, 0);
+    GameSceneWorldMap * current = this->data.map.value;
+    u32 current_map = current->map;
+    if (map_id == MAP_FARM && current_map != MAP_FARM)
+        return MapTerrainView(this->farm_tile_attributes, 128, 88);
+
+    u32 data_id;
+    if (current_map == map_id) {
+        data_id = current->map_data_id;
+    } else {
+        u32 season = GetCalendarEffectiveSeason(this->save->clock.calendar);
+        u32 house = this->save->farm.farm_house.GetUpgradeLevel();
+        u32 coop = this->save->farm.coop.GetUpgradeLevel();
+        u32 barn = this->save->farm.barn.GetUpgradeLevel();
+        data_id = SelectMapDataId(map_id, season, house, coop, barn);
+    }
+    MapData const * data = GetMapData(data_id);
+    u32 width = data->width;
+    u32 height = data->height;
+    FieldRenderTileAttributes const * attributes;
+    u8 const * indices;
+    if (current_map == map_id) {
+        GameSceneWorldMap * active = this->data.map.value;
+        // The native branch performs this lookup even though its result is unused.
+        GetMapData(active->map_data_id);
+        indices = nullptr;
+        attributes = active->tile_attributes;
+    } else {
+        indices = data->GetTerrainIndices();
+        attributes = data->terrain_attributes;
+    }
+    return MapTerrainView(attributes, indices, width, height);
 }

@@ -20,7 +20,44 @@ union FieldRenderTileAttributes
     u32 bits;
 };
 
+
+// A direct tile grid or an indexed view of a table of tile attributes.
+// This is a borrowed view; it does not own either input buffer.
+struct MapTerrainView
+{
+    MapTerrainView() {}
+
+    MapTerrainView(FieldRenderTileAttributes const * attributes, u32 width, u32 height)
+        : attributes(attributes), indices(nullptr), width(width), height(height) {}
+
+    MapTerrainView(FieldRenderTileAttributes const * attributes, u8 const * indices,
+        u32 width, u32 height)
+        : attributes(attributes), indices(indices), width(width), height(height) {}
+
+    FieldRenderTileAttributes const * attributes;
+    u8 const * indices;
+    u16 width;
+    u16 height;
+};
+
+
+struct Box;
+
 extern "C" {
+
+// Clip only the requested pixel-distance limits; null directions are not scanned.
+// Stop at the first blocked tile or map edge before an existing limit.
+// As in the original, callers supply a valid terrain view and collision box.
+void ClipMapTerrainMovement(MapTerrainView const & map, Box const & box,
+    i32 * down, i32 * up, i32 * left, i32 * right);
+// The alternate scan ignores water and stops on solid terrain.
+void ClipMapTerrainMovementIgnoringWater(MapTerrainView const & map, Box const & box,
+    i32 * down, i32 * up, i32 * left, i32 * right);
+bool IsMapTerrainBoxBlocked(MapTerrainView const & map, Box const & box);
+// Require water on every tile intersecting the inclusive 12x12-pixel
+// footprint [x-6,x+5] by [y-8,y+3]. Invalid/null views return false.
+bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, i32 y);
+
 
 // Terrain dictionaries and row-major index grids in physical ROM order.
 // Descriptor widths/heights remain format constraints; some seasonal patches
