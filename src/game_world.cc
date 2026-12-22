@@ -2936,3 +2936,693 @@ i32 GameSceneWorld::SwapRecordPlayerAlbum(i32 article_id)
     UpdateWorldBackgroundAudio(world);
     return album.GetArticle().GetId();
 }
+
+static inline FieldPlot const * GetGrazingPlot(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> const & field,
+    i32 column, i32 row, i32 index)
+{
+    return field.Contains(column, row) ? &field.plots[index] : nullptr;
+}
+
+static inline FieldPlot const * GetGrazingNeighbor(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> const & field,
+    i32 column, i32 other_row, i32 width)
+{
+    // Keep the neighbor row separate from the redraw cursor until the bounds check.
+    i32 row = other_row;
+    return field.Contains(column, row) ? &field.plots[row * width + column] : nullptr;
+}
+
+static inline FieldPlotRenderData const * GetGrazingOverlay(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> const & field,
+    i32 column, i32 row, i32 index, i32 width)
+{
+    FieldPlot const & center = field.plots[index];
+    FieldPlot const * below = GetGrazingNeighbor(field, column, row + 1, width);
+    --row;
+    FieldPlot const * above = GetGrazingNeighbor(field, column, row, width);
+    return center.GetOverlayTiles(below, above);
+}
+
+bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
+{
+    enum {
+        MATURE_GRASS_STAGE = 5,
+        FIRST_PLOT_X = 280,
+        FIRST_PLOT_Y = 184,
+        PLOT_SIZE = 16,
+    };
+
+    i32 best_distance = 0;
+    i32 best_column = 0;
+    i32 best_row = 0;
+
+    // Reserve the redraw locals before the scan to keep the original spill order.
+    u32 tile_x;
+    GameSceneWorldMap * map;
+    i32 remaining;
+
+    bool found = false;
+    u32 row = 0;
+    FieldPlot const * plots = save->farm.field.plots;
+
+    do {
+        u32 column = 0;
+        u32 next_row = row + 1;
+        i32 x = FIRST_PLOT_X;
+        // Add the row stride first to preserve the Thumb operand order.
+        FieldPlot const * plot = reinterpret_cast<FieldPlot const *>(
+            row * sizeof(FieldPlot[Farm::FIELD_WIDTH]) + reinterpret_cast<uptr>(plots));
+        i32 y = row * PLOT_SIZE + FIRST_PLOT_Y;
+        do {
+            if (plot->GetContentsType() == FIELD_PLOT_PASTURE_GRASS
+                && plot->GetContentsStage() == MATURE_GRASS_STAGE) {
+                i32 const dx = x - position.x;
+                i32 const dy = y - position.y;
+                i32 const distance = static_cast<i32>(static_cast<u32>(dx) * dx + static_cast<u32>(dy) * dy);
+                // The comparison and the saved distance use separate registers.
+                i32 const candidate = distance;
+                if (!found || distance < best_distance) {
+                    found = true;
+                    best_column = column;
+                    // Preserve the scan row across the inner loop.
+                    do {
+                        best_row = row;
+                    } while (0);
+                    best_distance = candidate;
+                }
+            }
+            x += PLOT_SIZE;
+            ++plot;
+            ++column;
+        } while (column < Farm::FIELD_WIDTH);
+        row = next_row;
+    } while (row < Farm::FIELD_HEIGHT);
+
+    if (found) {
+        FieldPlot * field = save->farm.field.plots;
+        i32 const selected = best_column + Farm::FIELD_WIDTH * best_row;
+        field[selected].CutWithSickle();
+
+        if (vfunc_14() == MAP_FARM) {
+            i32 width = Farm::FIELD_WIDTH;
+            tile_x = best_column * 2 + 34;
+            u32 first_tile_y = best_row * 2 + 20;
+            map = data.map.value;
+            u32 tile_y = first_tile_y;
+
+            // Redraw the row above the cut grass, the plot itself and the row below.
+            i32 index = selected - Farm::FIELD_WIDTH;
+            i32 redraw_row = best_row - 1;
+            remaining = 2;
+            do {
+                FieldPlot const * plot = GetGrazingPlot(save->farm.field, best_column,
+                    redraw_row, index);
+                if (plot != nullptr) {
+                    RefreshFieldPlotTiles(map, tile_x, tile_y, plot,
+                        GetGrazingOverlay(save->farm.field, best_column, redraw_row, index, width));
+                }
+                tile_y += 2;
+                index += Farm::FIELD_WIDTH;
+                // Keep the row advance independent of the neighbor calculation.
+                i32 step;
+                do {
+                    step = 1;
+                } while (0);
+                redraw_row += step;
+            } while (--remaining >= 0);
+        }
+        return true;
+    }
+    return false;
+}
+
+extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world);
+
+static inline MapTerrainView * InitializeRecoveryTerrain(void * out, GameSceneWorld * world)
+{
+    MapData const * descriptor = GetMapData(world->data.map.value->map_data_id);
+    u16 width = descriptor->width;
+    u16 height = descriptor->height;
+    GameSceneWorldMap * map = world->data.map.value;
+    // The original refreshes the map lookup before borrowing its tile attributes.
+    GetMapData(map->map_data_id);
+    u8 const * indices = nullptr;
+    FieldRenderTileAttributes const * attributes = map->tile_attributes;
+    return new (InPlace, out) MapTerrainView(attributes, indices, width, height);
+}
+
+static inline void SetRecoveredActorLocation(AActorEntity * actor, void * storage,
+    Location const & destination, u8 facing)
+{
+    ActorLocation * position = new (InPlace, storage) ActorLocation;
+    // Keep the facing value in a word across the six-byte base assignment.
+    u32 const direction = facing;
+    Location & location = *position;
+    location = destination;
+    position->facing = direction;
+    actor->SetLocation(*position);
+}
+
+static inline Location & PackRecoveryLocation(void * storage, u32 map, u32 x, u32 y)
+{
+    return *new (InPlace, storage) Location(map, x, y);
+}
+
+void GameSceneWorld::RecoverWorldEntitiesForNewDay()
+{
+    // Terrain checks finish before the actor and its source location reuse this storage.
+    u8 recovery_storage[sizeof(MapTerrainView) + sizeof(Location)] ALIGN(4);
+    ClearWeedsUnderFarmEntities(*this);
+    bool map_changed = false;
+    for (i32 slot = 0; slot < static_cast<i32>(ARRAY_COUNT(data.entities)); slot++)
+    {
+        // Keep the relocation slot across the virtual entity lookup.
+        i32 slot_id = slot;
+        AEntity * entity = GetEntity(slot);
+        if (!entity)
+            continue;
+        bool needs_recovery = false;
+        switch (slot)
+        {
+            case ENTITY_BALL:
+                // Storms remove the ball without consulting the terrain.
+                if (save->clock.weather_today - WEATHER_TYPHOON <= WEATHER_SNOWSTORM - WEATHER_TYPHOON)
+                    goto RepositionEntity;
+                // Fall through to the same terrain test as the animals.
+            case ENTITY_FARM_DOG:
+            case ENTITY_FARM_HORSE:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+            case ENTITY_BARN_ANIMAL_SLOT_1:
+            case ENTITY_BARN_ANIMAL_SLOT_2:
+            case ENTITY_BARN_ANIMAL_SLOT_3:
+            case ENTITY_BARN_ANIMAL_SLOT_4:
+            case ENTITY_BARN_ANIMAL_SLOT_5:
+            case ENTITY_BARN_ANIMAL_SLOT_6:
+            case ENTITY_BARN_ANIMAL_SLOT_7:
+            case ENTITY_BARN_ANIMAL_SLOT_8:
+            case ENTITY_BARN_ANIMAL_SLOT_9:
+            case ENTITY_BARN_ANIMAL_SLOT_10:
+            case ENTITY_BARN_ANIMAL_SLOT_11:
+            case ENTITY_BARN_ANIMAL_SLOT_12:
+            case ENTITY_BARN_ANIMAL_SLOT_13:
+            case ENTITY_BARN_ANIMAL_SLOT_14:
+            case ENTITY_BARN_ANIMAL_SLOT_15:
+            case ENTITY_BARN_ANIMAL_SLOT_16:
+            case ENTITY_BASKET:
+            case COOP_EGG_ENTITY_SLOT_1:
+            case COOP_EGG_ENTITY_SLOT_2:
+            case COOP_EGG_ENTITY_SLOT_3:
+            case COOP_EGG_ENTITY_SLOT_4:
+            case COOP_EGG_ENTITY_SLOT_5:
+            case COOP_EGG_ENTITY_SLOT_6:
+            case COOP_EGG_ENTITY_SLOT_7:
+            case COOP_EGG_ENTITY_SLOT_8:
+            {
+                u32 entity_map = entity->location_map;
+                if (entity_map == MAP_NONE)
+                    goto RepositionEntity;
+                GameSceneWorldMap * current_map = data.map.value;
+                if (entity_map == current_map->map)
+                {
+                    MapTerrainView const * terrain = InitializeRecoveryTerrain(recovery_storage, this);
+                    Box const box = entity->GetBox();
+                    if (IsMapTerrainBoxBlocked(*terrain, box))
+                        needs_recovery = true;
+                }
+                else if (entity_map == MAP_FARM)
+                {
+                    MapTerrainView const * terrain = new (InPlace, recovery_storage)
+                        MapTerrainView(farm_tile_attributes, 128, 88);
+                    Box const box = entity->GetBox();
+                    if (IsMapTerrainBoxBlocked(*terrain, box))
+                        needs_recovery = true;
+                }
+                else
+                {
+                    // Temporarily open the entity map so its terrain can be tested.
+                    Location * origin = new (InPlace, recovery_storage) Location(entity_map, 0, 0);
+                    current_map->SetLocation(*origin, 3, 0, 30);
+                    map_changed = true;
+                    MapTerrainView const * terrain = InitializeRecoveryTerrain(recovery_storage, this);
+                    Box const box = entity->GetBox();
+                    if (IsMapTerrainBoxBlocked(*terrain, box))
+                        needs_recovery = true;
+                }
+                break;
+            }
+        }
+        if (!needs_recovery)
+            continue;
+        // Missing map assignments and blocked terrain share the relocation cases.
+    RepositionEntity:
+        switch (slot_id)
+        {
+            case ENTITY_FARM_DOG:
+                if (entity)
+                {
+                    // Only the dog uses the slot immediately after the full terrain view.
+                    Location const & destination = PackRecoveryLocation(recovery_storage + sizeof(MapTerrainView),
+                        MAP_FARM, 382, 82);
+                    SetRecoveredActorLocation(static_cast<AActorEntity *>(entity), recovery_storage, destination, 0);
+                }
+                break;
+            case ENTITY_FARM_HORSE:
+                if (entity)
+                {
+                    Location const & destination = PackRecoveryLocation(recovery_storage + sizeof(ActorLocation),
+                        MAP_FARM, 752, 132);
+                    SetRecoveredActorLocation(static_cast<AActorEntity *>(entity), recovery_storage, destination, 0);
+                }
+                break;
+            case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+            case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+                if (entity)
+                {
+                    if (entity->location_map == MAP_CHICKEN_COOP ||
+                        entity->location_map == MAP_NONE)
+                    {
+                        i32 stall_index = slot_id - ENTITY_ANIMAL_CHICKEN_SLOT_1;
+                        Vec2 stall_location;
+                        stall_location = save->farm.coop.method_0800C6F0(stall_index);
+                        Location const & destination = PackRecoveryLocation(recovery_storage + sizeof(ActorLocation),
+                            MAP_CHICKEN_COOP, stall_location.x, stall_location.y);
+                        SetRecoveredActorLocation(static_cast<AActorEntity *>(entity), recovery_storage, destination, 1);
+                    }
+                    else
+                    {
+                        Location const & destination = PackRecoveryLocation(recovery_storage + sizeof(ActorLocation),
+                            MAP_FARM, 143, 524);
+                        SetRecoveredActorLocation(static_cast<AActorEntity *>(entity), recovery_storage, destination, 0);
+                    }
+                }
+                break;
+            case COOP_EGG_ENTITY_SLOT_1:
+            case COOP_EGG_ENTITY_SLOT_2:
+            case COOP_EGG_ENTITY_SLOT_3:
+            case COOP_EGG_ENTITY_SLOT_4:
+            case COOP_EGG_ENTITY_SLOT_5:
+            case COOP_EGG_ENTITY_SLOT_6:
+            case COOP_EGG_ENTITY_SLOT_7:
+            case COOP_EGG_ENTITY_SLOT_8:
+                if (entity)
+                {
+                    RemoveEntity(slot_id);
+                    save->farm.coop.method_0800C9B8(slot_id - COOP_EGG_ENTITY_SLOT_1);
+                }
+                break;
+            case ENTITY_BARN_ANIMAL_SLOT_1:
+            case ENTITY_BARN_ANIMAL_SLOT_2:
+            case ENTITY_BARN_ANIMAL_SLOT_3:
+            case ENTITY_BARN_ANIMAL_SLOT_4:
+            case ENTITY_BARN_ANIMAL_SLOT_5:
+            case ENTITY_BARN_ANIMAL_SLOT_6:
+            case ENTITY_BARN_ANIMAL_SLOT_7:
+            case ENTITY_BARN_ANIMAL_SLOT_8:
+            case ENTITY_BARN_ANIMAL_SLOT_9:
+            case ENTITY_BARN_ANIMAL_SLOT_10:
+            case ENTITY_BARN_ANIMAL_SLOT_11:
+            case ENTITY_BARN_ANIMAL_SLOT_12:
+            case ENTITY_BARN_ANIMAL_SLOT_13:
+            case ENTITY_BARN_ANIMAL_SLOT_14:
+            case ENTITY_BARN_ANIMAL_SLOT_15:
+            case ENTITY_BARN_ANIMAL_SLOT_16:
+                if (entity)
+                {
+                    if (entity->location_map == MAP_BARN ||
+                        entity->location_map == MAP_NONE)
+                    {
+                        i32 stall_index = slot_id - ENTITY_BARN_ANIMAL_SLOT_1;
+                        Vec2 stall_location;
+                        stall_location = save->farm.barn.method_0800D074(stall_index);
+                        Location const & destination = PackRecoveryLocation(recovery_storage + sizeof(ActorLocation),
+                            MAP_BARN, stall_location.x, stall_location.y);
+                        u32 const facing = (static_cast<u32>(stall_index) >> 2) & 1;
+                        SetRecoveredActorLocation(static_cast<AActorEntity *>(entity), recovery_storage, destination, facing);
+                    }
+                    else
+                    {
+                        Location const & destination = PackRecoveryLocation(recovery_storage + sizeof(ActorLocation),
+                            MAP_FARM, 504, 132);
+                        SetRecoveredActorLocation(static_cast<AActorEntity *>(entity), recovery_storage, destination, 0);
+                    }
+                }
+                break;
+            case ENTITY_BASKET:
+                entity->SetLocation(MAP_FARM, 224, 168);
+                break;
+            case ENTITY_BALL:
+                RemoveEntity(slot_id);
+                save->farmer.ClearDogBallOwnership();
+                break;
+        }
+    }
+    if (map_changed)
+    {
+        // Reuse the terrain slot for the player location during the map change.
+        ChangeMap(*new (InPlace, recovery_storage) ActorLocation(save->farmer.GetLocation()), false);
+    }
+}
+
+
+EC void RepositionBlockedFarmHouseEntities(GameSceneWorld & world)
+{
+    FarmHouseEntityPosition const * positions;
+    u32 position_count;
+    i32 map_data_id = world.data.map.value->map_data_id;
+    switch (map_data_id) {
+    case MAP_DATA_FARMHOUSE:
+        positions = gFarmHouseOriginalRelocationPositions;
+        position_count = 5;
+        break;
+    case MAP_DATA_FARMHOUSE_UPGRADE_1:
+        positions = gFarmHouseFirstExtensionRelocationPositions;
+        position_count = 6;
+        break;
+    case MAP_DATA_FARMHOUSE_UPGRADE_2:
+        positions = gFarmHouseSecondExtensionRelocationPositions;
+        position_count = 6;
+        break;
+    default:
+        return;
+    }
+
+    MapData const * descriptor = GetMapData(map_data_id);
+    u32 width = descriptor->width;
+    u32 height = descriptor->height;
+    GameSceneWorldMap * active = world.data.map.value;
+    // The active-grid lookup is also performed during normal terrain retrieval.
+    GetMapData(active->map_data_id);
+    u8 const * indices = nullptr;
+    FieldRenderTileAttributes const * attributes = active->tile_attributes;
+    MapTerrainView terrain(attributes, indices, width, height);
+
+    for (i32 slot = 0; slot < static_cast<i32>(ARRAY_COUNT(world.data.entities)); ++slot) {
+        u32 entity_id = slot;
+        AEntity * entity = world.GetEntity(entity_id);
+        if (entity == nullptr)
+            continue;
+
+        bool blocked = false;
+        switch (slot) {
+        case ENTITY_FARM_DOG:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+        case ENTITY_BASKET:
+        case ENTITY_BALL:
+        case COOP_EGG_ENTITY_SLOT_1:
+        case COOP_EGG_ENTITY_SLOT_2:
+        case COOP_EGG_ENTITY_SLOT_3:
+        case COOP_EGG_ENTITY_SLOT_4:
+        case COOP_EGG_ENTITY_SLOT_5:
+        case COOP_EGG_ENTITY_SLOT_6:
+        case COOP_EGG_ENTITY_SLOT_7:
+        case COOP_EGG_ENTITY_SLOT_8:
+            if (entity->GetMap() == MAP_FARMHOUSE) {
+                Box bounds = entity->GetBox();
+                if (IsMapTerrainBoxBlocked(terrain, bounds))
+                    blocked = true;
+            }
+            break;
+        }
+        if (!blocked)
+            continue;
+
+        // The original jump table checks the entity again in both handlers.
+        switch (entity_id) {
+        case ENTITY_FARM_DOG:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+        case ENTITY_BASKET:
+        case ENTITY_BALL:
+        default:
+            if (entity != nullptr) {
+                u32 index = static_cast<u32>(rand()) % position_count;
+                FarmHouseEntityPosition const & position = positions[index];
+                entity->SetLocation(MAP_FARMHOUSE, position.x, position.y);
+            }
+            break;
+        case COOP_EGG_ENTITY_SLOT_1:
+        case COOP_EGG_ENTITY_SLOT_2:
+        case COOP_EGG_ENTITY_SLOT_3:
+        case COOP_EGG_ENTITY_SLOT_4:
+        case COOP_EGG_ENTITY_SLOT_5:
+        case COOP_EGG_ENTITY_SLOT_6:
+        case COOP_EGG_ENTITY_SLOT_7:
+        case COOP_EGG_ENTITY_SLOT_8:
+            if (entity != nullptr) {
+                world.RemoveEntity(entity_id);
+                world.save->farm.coop.method_0800C9B8(entity_id - COOP_EGG_ENTITY_SLOT_1);
+            }
+            break;
+        }
+    }
+}
+
+
+// Remove weeds from plots covered by farm entities, then refresh the terrain.
+extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world)
+{
+    bool changed = false;
+    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(world.data.entities)); ++index) {
+        AEntity * entity = world.GetEntity(index);
+        if (entity && entity->GetMap() == MAP_FARM) {
+            Box const & bounds = entity->GetBox();
+            i32 left = std::max(0, ((bounds.x1 >> 3) - 34) >> 1);
+            i32 right = std::min(Farm::FIELD_WIDTH - 1, (((bounds.x2 - 1) >> 3) - 34) >> 1);
+            i32 top = std::max(0, ((bounds.y1 >> 3) - 22) >> 1);
+            i32 bottom = std::min(Farm::FIELD_HEIGHT - 1, (((bounds.y2 - 1) >> 3) - 22) >> 1);
+            for (i32 y = top; y <= bottom; ++y) {
+                for (i32 x = left; x <= right; ++x) {
+                    FieldPlot & plot = world.save->farm.field.PlotAt(x, y);
+                    if (plot.GetContentsType() == FIELD_PLOT_WEED) {
+                        plot.PickUpContents();
+                        changed = true;
+                    }
+                }
+            }
+        }
+    }
+    if (changed) {
+        GameSceneWorldMap * map = world.data.map.value;
+        if (map->map == MAP_FARM) {
+            map->RefreshAppearance(world.time_of_day_period,
+                world.time_palette_blend, 30 - world.time_palette_blend);
+        } else {
+            FieldRenderTileAttributes * attributes = world.farm_tile_attributes;
+            Farm & farm = world.save->farm;
+            bool winter = GetCalendarEffectiveSeason(world.save->clock.calendar) == SEASON_WINTER;
+            InitializeFarmTerrain(attributes, farm, winter);
+        }
+    }
+}
+
+struct WorldClockEntityList
+{
+    u32 count;
+    AEntity * entities[100];
+};
+
+static inline void AppendClockCatchupEntity(WorldClockEntityList * list, AEntity * entity)
+{
+    if (list->count < ARRAY_COUNT(list->entities))
+    {
+        AEntity ** slot = &list->entities[list->count];
+        if (slot != nullptr)
+            *slot = entity;
+        ++list->count;
+    }
+}
+
+static inline AEntity ** ClockCatchupEntityEnd(WorldClockEntityList * list)
+{
+    return &list->entities[list->count];
+}
+
+static inline bool AdvanceCatchupClockTick(WorldCalendarSource * clock)
+{
+    // Keep the season and year-boundary date in separate native carry slots.
+    GameDate next_season;
+    u32 ticks_per_minute = 25;
+    {
+        u32 elapsed = clock->tick_count + 1;
+        if (elapsed < ticks_per_minute)
+        {
+            clock->tick_count = elapsed;
+            return false;
+        }
+    }
+
+    clock->tick_count = 0;
+    u32 updated_field;
+    {
+        u32 minute = clock->source->time.clock_minute + 1;
+        {
+            u32 minute_field_mask = 63;
+            minute_field_mask &= minute;
+            clock->source->time.clock_minute = minute_field_mask;
+        }
+        updated_field = minute;
+    }
+    if (static_cast<u8>(updated_field & 63u) > 59)
+    {
+        clock->source->time.clock_minute = 0;
+        {
+            u32 hour = clock->source->time.clock_hour + 1;
+            clock->source->time.clock_hour = hour;
+            updated_field = static_cast<u8>(hour) & 31;
+        }
+        if (updated_field > 23)
+        {
+            clock->source->time.clock_hour = 0;
+            {
+                GameDate * date = &clock->source->date;
+                u32 day = date->day + 1;
+                if (day == 30)
+                {
+                    next_season.season = date->season;
+                    next_season.season = static_cast<Season>(next_season.season + 1);
+                    date->season = next_season.season;
+                    day = 0;
+                }
+                date->day = day;
+            }
+            GameDate const first_day(SEASON_SPRING, 0);
+            GameCalendar * calendar = clock->source;
+            if (calendar->date == first_day)
+            {
+                EncodedGameYear * year = &calendar->year;
+                u32 remainder = year->digits.remainder + 1;
+                if (remainder > 6)
+                {
+                    remainder = 0;
+                    if ((year->encoded >> 3) <= 28)
+                        year->digits.quotient++;
+                }
+                year->digits.remainder = remainder;
+            }
+        }
+    }
+
+    return true;
+}
+
+void GameSceneWorld::AdvanceClockTo(GameTime const & time)
+{
+    struct
+    {
+        WorldClockEntityList subminute;
+        WorldClockEntityList minute;
+    } frame;
+
+    GameTime const & current = save->clock.calendar.time;
+    u32 restore_suspension = updates_suspended;
+    if (restore_suspension)
+        ResumeUpdates();
+
+    AEntity ** begin = data.entities;
+    AEntity ** end = data.EntitiesEnd();
+    AEntity ** cursor = begin;
+    AEntity * minute_entity = nullptr;
+    AEntity ** entity_slots = cursor;
+
+    // Keep the packed time live through entity preparation for Thumb register allocation.
+    u32 const target_time_bits = *reinterpret_cast<u16 const *>(&time);
+    for (; cursor != end; ++cursor)
+    {
+        AEntity * entity = *cursor;
+        if (entity)
+        {
+            // This zero step preserves the cursor register across the virtual call.
+            u32 const adjustment = static_cast<u16>(target_time_bits + (end - cursor)) >> 16;
+            entity->vfunc_14();
+            cursor += adjustment;
+        }
+    }
+
+    frame.subminute.count = 0;
+    {
+        u32 slot_index = 0;
+        AEntity ** entities = entity_slots;
+        u32 const * slots = gWorldSubminuteTickEntitySlots;
+        for (; slot_index <= 9; ++slots, ++slot_index)
+        {
+            AEntity * const * slot = entities + *slots;
+            AEntity * entity = *slot;
+            if (entity)
+                AppendClockCatchupEntity(&frame.subminute, entity);
+        }
+    }
+    AEntity ** subminute_end = ClockCatchupEntityEnd(&frame.subminute);
+
+    frame.minute.count = 0;
+    for (u32 slot_index = 0; slot_index <= 35; ++slot_index)
+    {
+        AEntity * const * slot = entity_slots + gWorldMinuteTickEntitySlots[slot_index];
+        minute_entity = *slot;
+        if (minute_entity)
+            AppendClockCatchupEntity(&frame.minute, minute_entity);
+    }
+    AEntity ** minute_end = ClockCatchupEntityEnd(&frame.minute);
+
+    EntityUpdateContext input(nullptr, false);
+    for (;;)
+    {
+        while (!AdvanceCatchupClockTick(&calendar))
+        {
+            for (cursor = frame.subminute.entities; cursor != subminute_end; ++cursor)
+                (*cursor)->Update(input);
+        }
+        input.minute_advanced = true;
+        for (cursor = frame.minute.entities; cursor != minute_end; ++cursor)
+            (*cursor)->Update(input);
+        if (time.clock_hour == current.clock_hour && time.clock_minute == current.clock_minute)
+            break;
+        input.minute_advanced = false;
+    }
+
+    for (cursor = begin; cursor != end; ++cursor)
+    {
+        AEntity * entity = *cursor;
+        if (entity)
+            entity->vfunc_10();
+    }
+
+    if (restore_suspension)
+        SuspendUpdates();
+    if (GetMapData(data.map.value->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
+    {
+        UpdateWorldTimeOfDayPalettes(
+            *this,
+            calendar.source->time.clock_hour,
+            calendar.source->time.clock_minute, 0);
+    }
+    static_cast<PlayerActor *>(data.entities[ENTITY_PLAYER])->vfunc_A4();
+    if (scene->IsBackgroundMusicActive() && !save->event_state.HasRegisteredEvents())
+        UpdateWorldBackgroundAudio(*this);
+
+    // Keep the first loop comparison on the saved cursor.
+    minute_entity = *entity_slots;
+}

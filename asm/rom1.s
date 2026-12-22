@@ -1,20 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x1DEA8, 0x1E678 - 0x1DEA8
-    .global RepositionBlockedFarmHouseEntities
-    .thumb_func
-RepositionBlockedFarmHouseEntities:
-    .incbin "baserom_jp.gba", 0x1E678, 0x1E6A8 - 0x1E678
-    .word gFarmHouseOriginalRelocationPositions
-    .incbin "baserom_jp.gba", 0x1E6AC, 0x1E6B0 - 0x1E6AC
-    .word gFarmHouseFirstExtensionRelocationPositions
-    .incbin "baserom_jp.gba", 0x1E6B4, 0x1E708 - 0x1E6B4
-    .word gFarmHouseSecondExtensionRelocationPositions
-    .incbin "baserom_jp.gba", 0x1E70C, 0x1EBB8 - 0x1E70C
-    .word gWorldSubminuteTickEntitySlots
-    .word gWorldMinuteTickEntitySlots
-    .incbin "baserom_jp.gba", 0x1EBC0, 0x1F144 - 0x1EBC0
+    .incbin "baserom_jp.gba", 0x1EDFC, 0x1F144 - 0x1EDFC
     .global RefreshWorldFireplaceSprite
     .thumb_func
 RefreshWorldFireplaceSprite:
@@ -4358,7 +4345,11 @@ Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
     .global SpawnWorldSpriteEffect
     .thumb_func
 SpawnWorldSpriteEffect:
-    .incbin "baserom_jp.gba", 0xB0318, 0xB1300 - 0xB0318
+    .incbin "baserom_jp.gba", 0xB0318, 0xB0CFC - 0xB0318
+    .global IsMapTerrainBoxBlocked
+    .thumb_func
+IsMapTerrainBoxBlocked:
+    .incbin "baserom_jp.gba", 0xB0CFC, 0xB1300 - 0xB0CFC
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:
@@ -5285,20 +5276,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1E034, 0x1E804 - 0x1E034
-    .global RepositionBlockedFarmHouseEntities
-    .thumb_func
-RepositionBlockedFarmHouseEntities:
-    .incbin "baserom_us.gba", 0x1E804, 0x1E834 - 0x1E804
-    .word gFarmHouseOriginalRelocationPositions
-    .incbin "baserom_us.gba", 0x1E838, 0x1E83C - 0x1E838
-    .word gFarmHouseFirstExtensionRelocationPositions
-    .incbin "baserom_us.gba", 0x1E840, 0x1E894 - 0x1E840
-    .word gFarmHouseSecondExtensionRelocationPositions
-    .incbin "baserom_us.gba", 0x1E898, 0x1ED44 - 0x1E898
-    .word gWorldSubminuteTickEntitySlots
-    .word gWorldMinuteTickEntitySlots
-    .incbin "baserom_us.gba", 0x1ED4C, 0x1F2D0 - 0x1ED4C
+    .incbin "baserom_us.gba", 0x1EF88, 0x1F2D0 - 0x1EF88
     .global RefreshWorldFireplaceSprite
     .thumb_func
 RefreshWorldFireplaceSprite:
@@ -9649,7 +9627,11 @@ Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
     .global SpawnWorldSpriteEffect
     .thumb_func
 SpawnWorldSpriteEffect:
-    .incbin "baserom_us.gba", 0xB08D8, 0xB18C0 - 0xB08D8
+    .incbin "baserom_us.gba", 0xB08D8, 0xB12BC - 0xB08D8
+    .global IsMapTerrainBoxBlocked
+    .thumb_func
+IsMapTerrainBoxBlocked:
+    .incbin "baserom_us.gba", 0xB12BC, 0xB18C0 - 0xB12BC
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:
