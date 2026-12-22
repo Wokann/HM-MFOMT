@@ -1052,23 +1052,20 @@ static inline void FillTransitionTint(u16 * first, u16 * last, u32 const & color
         BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, packed_weights); \
     } while (0)
 
-// One pass keeps the rain color in a low register for both banks.
-// Both constraints keep the first destination in the high register until the mixer call.
+// Keep the rain color in r6 across the fill. Its zero upper half delays
+// loading the weights address without moving the pointer.
 #define TINT_RAIN_BANK(SOURCE) \
     do { \
         Rgb5BlendWeights weights; \
         weights.Set(10, 20); \
         u16 * destination = (SOURCE)->transition_palettes[0].colors; \
-        Rgb5BlendWeights const & packed_weights = weights; \
+        Rgb5BlendWeights const * packed_weights = &weights; \
         u32 rain; \
-        do { \
-            rain = RGB(18, 17, 26); \
-        } while (0); \
+        THUMB_REGISTER_SCOPE(4, rain = RGB(18, 17, 26)); \
         u32 const color = rain; \
         std::fill(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), color); \
-        asm("" : : "r"(rain)); \
-        asm("" : : "l"(rain)); \
-        BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, packed_weights); \
+        packed_weights += (static_cast<u16>(rain) >> 16); \
+        BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, *packed_weights); \
     } while (0)
 
 EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minute, u8 force)
