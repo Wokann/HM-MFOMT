@@ -235,6 +235,9 @@ SECTIONS
         src/map_terrain.o(.text);
         src/world_runtime.o(.text);
         src/farming_tutorial_world.o(.text);
+        src/wedding_date.o(.text);
+        src/ui_portrait.o(.text);
+        src/ui_text_stream.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -462,7 +465,7 @@ SECTIONS
         src/world_sprite_effects.o(.rodata);
         src/world_runtime.o(.rodata);
         src/farming_tutorial_world.o(.rodata);
-        asm/after_saved_map_graphics.o(.rodata);
+        src/ui_portrait.o(.rodata);
         src/field_render_runtime_data.o(.rodata);
         src/wedding_date.o(.rodata);
         asm/after_wedding_date.o(.rodata);

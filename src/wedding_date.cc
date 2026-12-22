@@ -1,8 +1,8 @@
 #include "constants/calendar.h"
 #include "prelude.h"
+#include "byte_search.h"
 #include "wedding_date.hh"
-
-extern char const gWeddingDateBadAlloc[] = "bad_alloc";
+#include "unknown_types.hh"
 
 // Days are one-based constants; the sorted lookup key counts from Spring 1 = 0.
 u8 const gWeddingUnavailableDates[] = {
@@ -34,3 +34,15 @@ u8 const gWeddingUnavailableDates[] = {
     DATE_THOMAS_STOCKING_GIFT,
     DATE_YEAR_END_GATHERING,
 };
+
+bool IsWeddingDateUnavailable(GameDate const & date)
+{
+    u32 season = date.season;
+    u32 day = date.day;
+    u32 key = season * 30 + day;
+    u8 const * first = gWeddingUnavailableDates;
+    u8 const * end = first;
+    end += ARRAY_COUNT(gWeddingUnavailableDates);
+    u8 const * found = std::lower_bound(first, end, key, UnsignedByteLess());
+    return found != end && !(key < *found);
+}

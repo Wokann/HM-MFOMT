@@ -1,53 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global IsWeddingDateUnavailable
+    .global __27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup
     .thumb_func
-IsWeddingDateUnavailable:
-    .incbin "baserom_jp.gba", 0xB2840, 0xB2888 - 0xB2840
-    .word gWeddingUnavailableDates
-    .global __20UiPortraitGroupOwner
-    .thumb_func
-__20UiPortraitGroupOwner:
-    .incbin "baserom_jp.gba", 0xB288C, 0xB2908 - 0xB288C
-    .word gPortraitIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xB290C, 0xB2910 - 0xB290C
-    .global _._20UiPortraitGroupOwner
-    .thumb_func
-_._20UiPortraitGroupOwner:
-    .incbin "baserom_jp.gba", 0xB2910, 0xB2930 - 0xB2910
-    .global Set__20UiPortraitGroupOwnerUi
-    .thumb_func
-Set__20UiPortraitGroupOwnerUi:
-    .incbin "baserom_jp.gba", 0xB2930, 0xB298C - 0xB2930
-    .word gPortraitIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xB2990, 0xB2994 - 0xB2990
-    .global Get__C20UiPortraitGroupOwner
-    .thumb_func
-Get__C20UiPortraitGroupOwner:
-    .incbin "baserom_jp.gba", 0xB2994, 0xB29AC - 0xB2994
-    .global GetUiPortraitCount
-    .thumb_func
-GetUiPortraitCount:
-    .incbin "baserom_jp.gba", 0xB29AC, 0xB29C8 - 0xB29AC
-    .word gPortraitIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xB29CC, 0xB29D0 - 0xB29CC
-    .global __12UiTextStream
-    .thumb_func
-__12UiTextStream:
-    .incbin "baserom_jp.gba", 0xB29D0, 0xB29E8 - 0xB29D0
-    .global SetUiTextStreamText
-    .thumb_func
-SetUiTextStreamText:
-    .incbin "baserom_jp.gba", 0xB29E8, 0xB2A00 - 0xB29E8
-    .global SetUiTextStreamSpeed
-    .thumb_func
-SetUiTextStreamSpeed:
-    .incbin "baserom_jp.gba", 0xB2A00, 0xB2A04 - 0xB2A00
-    .global UpdateUiTextStream
-    .thumb_func
-UpdateUiTextStream:
-    .incbin "baserom_jp.gba", 0xB2A04, 0xB2FD0 - 0xB2A04
+__27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup:
+    .incbin "baserom_jp.gba", 0xB2BF8, 0xB2FD0 - 0xB2BF8
     .word gMinigameStartBannerArchive
     .incbin "baserom_jp.gba", 0xB2FD4, 0xB2FD8 - 0xB2FD4
     .word gMinigamePauseBannerArchive
@@ -1340,53 +1297,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global IsWeddingDateUnavailable
+    .global __27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup
     .thumb_func
-IsWeddingDateUnavailable:
-    .incbin "baserom_us.gba", 0xB2E00, 0xB2E48 - 0xB2E00
-    .word gWeddingUnavailableDates
-    .global __20UiPortraitGroupOwner
-    .thumb_func
-__20UiPortraitGroupOwner:
-    .incbin "baserom_us.gba", 0xB2E4C, 0xB2EC8 - 0xB2E4C
-    .word gPortraitIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xB2ECC, 0xB2ED0 - 0xB2ECC
-    .global _._20UiPortraitGroupOwner
-    .thumb_func
-_._20UiPortraitGroupOwner:
-    .incbin "baserom_us.gba", 0xB2ED0, 0xB2EF0 - 0xB2ED0
-    .global Set__20UiPortraitGroupOwnerUi
-    .thumb_func
-Set__20UiPortraitGroupOwnerUi:
-    .incbin "baserom_us.gba", 0xB2EF0, 0xB2F4C - 0xB2EF0
-    .word gPortraitIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xB2F50, 0xB2F54 - 0xB2F50
-    .global Get__C20UiPortraitGroupOwner
-    .thumb_func
-Get__C20UiPortraitGroupOwner:
-    .incbin "baserom_us.gba", 0xB2F54, 0xB2F6C - 0xB2F54
-    .global GetUiPortraitCount
-    .thumb_func
-GetUiPortraitCount:
-    .incbin "baserom_us.gba", 0xB2F6C, 0xB2F88 - 0xB2F6C
-    .word gPortraitIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xB2F8C, 0xB2F90 - 0xB2F8C
-    .global __12UiTextStream
-    .thumb_func
-__12UiTextStream:
-    .incbin "baserom_us.gba", 0xB2F90, 0xB2FA8 - 0xB2F90
-    .global SetUiTextStreamText
-    .thumb_func
-SetUiTextStreamText:
-    .incbin "baserom_us.gba", 0xB2FA8, 0xB2FC0 - 0xB2FA8
-    .global SetUiTextStreamSpeed
-    .thumb_func
-SetUiTextStreamSpeed:
-    .incbin "baserom_us.gba", 0xB2FC0, 0xB2FC4 - 0xB2FC0
-    .global UpdateUiTextStream
-    .thumb_func
-UpdateUiTextStream:
-    .incbin "baserom_us.gba", 0xB2FC4, 0xB3590 - 0xB2FC4
+__27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup:
+    .incbin "baserom_us.gba", 0xB31B8, 0xB3590 - 0xB31B8
     .word gMinigameStartBannerArchive
     .incbin "baserom_us.gba", 0xB3594, 0xB3598 - 0xB3594
     .word gMinigamePauseBannerArchive

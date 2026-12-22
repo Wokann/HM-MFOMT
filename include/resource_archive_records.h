@@ -39,6 +39,7 @@ extern struct CalendarMarkersArchive const gCalendarMarkerIndexedResourceArchive
 extern struct ClockIndicatorsArchive const gMapClockStatusHudSpriteArchive;
 extern struct CookingSeasoningMarkArchive const gCookingSeasoningMarkArchive;
 extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;
+extern struct DialoguePortraitsArchive const gPortraitIndexedResourceArchive;
 extern struct DustPuffArchive const gMinigameDustPuffArchive;
 extern struct EmotionBubblesArchive const gCharacterEmotionBubbleArchive;
 extern struct EventScrollingSpritesArchive const gEventScrollingSpriteArchive;
