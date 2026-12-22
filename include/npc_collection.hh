@@ -90,6 +90,10 @@ struct NpcCollection
 
     char const * GetCharacterName(u32 character_id) const;
     GameDate GetCharacterBirthday(u32 character_id, GameDate const & player_birthday) const;
+    Npc const * GetNpc(u32 character_id) const;
+    Npc * GetNpc(u32 character_id);
+    HarvestSprite const * GetHarvestSpriteByCharacterId(u32 character_id) const;
+    HarvestSprite * GetHarvestSpriteByCharacterId(u32 character_id);
     ActorLocation GetNpcLocation(u32 character_id) const;
     Bachelor const * GetBachelor(u32 character_id) const;
     Bachelor * GetBachelor(u32 character_id);
@@ -108,6 +112,13 @@ struct NpcCollection
     Child * GetChild();
     Child const * GetChild() const;
 
+    bool IsMarried() const;
+    bool HasRequiredVillagerFriendship() const;
+    u32 GetUnk03_2() const;
+    void SetUnk03_2(u32 value);
+    u32 GetChurchVisitCount() const;
+    u32 GetBeachCafeOrders() const;
+    u32 GetBlacksmithPurchases() const;
     void RecordChurchVisit();
     void AddBeachCafeOrders(u32 count);
     void AddBlacksmithPurchases(u32 count);
@@ -130,10 +141,10 @@ struct NpcCollection
     /* +000 */ bool church_visited_today : 1;
     /* +000 */ u32 beach_cafe_orders : 5;
     /* +001 */ u32 blacksmith_purchases : 6;
-    /* +002 */ u32 unk_02_2 : 7;
-    /* +003 */ bool has_child : 1;
-    /* +003 */ u32 unk_03_2 : 3;
-    /* +003 */ u32 : 3;
+    /* +002 */ u32 unk_02_2 : 3;
+    /* +002 */ bool has_child : 1;
+    /* +002 */ u32 unk_03_2 : 3;
+    /* +003 */ u32 : 7;
     /* +004 */ Child child;
     /* +02C */ WeddingDate wedding_date;
     /* +030 */ NpcCollectionLocations locations;

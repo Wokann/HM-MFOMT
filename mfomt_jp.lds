@@ -214,6 +214,7 @@ SECTIONS
         src/gotz.o(.text);
         src/saibara.o(.text);
         src/van.o(.text);
+        src/npc_collection.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
