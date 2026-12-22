@@ -115,6 +115,12 @@ struct GiftWrappingTransition : SceneTransition {
     GameStateSaveImage * save;
 };
 
+struct StaffCreditsTransition : SceneTransition {
+    StaffCreditsTransition(SceneTransitionOwner next);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+};
+
 struct SpecialMerchantShopTransition : SceneTransition {
     SpecialMerchantShopTransition(SceneTransitionOwner next, GameStateSaveImage * image);
     virtual SceneOwner CreateScene();
@@ -204,6 +210,25 @@ struct HarvestSpriteWateringTransition : SceneTransition {
     i32 sprite_id;
 };
 
+struct SavedNameEntryTransition : SceneTransition {
+    SavedNameEntryTransition(SceneTransitionOwner next, GameStateSaveImage * image,
+        i32 input_kind, u8 index);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    i32 kind;
+    u8 target_index;
+};
+
+struct FestivalAnimalSelectionTransition : SceneTransition {
+    FestivalAnimalSelectionTransition(SceneTransitionOwner next, GameStateSaveImage * image,
+        i32 input_kind);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    i32 kind;
+};
+
 struct IntroStoryTransition : SceneTransition
 {
     IntroStoryTransition(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -267,6 +292,9 @@ inline YodelRanchShopTransition::YodelRanchShopTransition(SceneTransitionOwner n
 inline GiftWrappingTransition::GiftWrappingTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}
 
+inline StaffCreditsTransition::StaffCreditsTransition(SceneTransitionOwner next)
+    : continuation(next) {}
+
 inline SpecialMerchantShopTransition::SpecialMerchantShopTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}
 
@@ -302,6 +330,14 @@ inline HarvestSpriteHarvestingTransition::HarvestSpriteHarvestingTransition(
 inline HarvestSpriteWateringTransition::HarvestSpriteWateringTransition(
     SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
     : continuation(next), save(image), sprite_id(id) {}
+
+inline SavedNameEntryTransition::SavedNameEntryTransition(SceneTransitionOwner next, GameStateSaveImage * image,
+        i32 input_kind, u8 index)
+    : continuation(next), save(image), kind(input_kind), target_index(index) {}
+
+inline FestivalAnimalSelectionTransition::FestivalAnimalSelectionTransition(SceneTransitionOwner next, GameStateSaveImage * image,
+        i32 input_kind)
+    : continuation(next), save(image), kind(input_kind) {}
 
 inline IntroStoryTransition::IntroStoryTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), saved(image) {}

@@ -1,13 +1,24 @@
     .section .rodata
     .balign 4
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xEDC64, 0xEDC84 - 0xEDC64
+    .global __vt_17TownMapTransition
+__vt_17TownMapTransition:
+    .incbin "baserom_jp.gba", 0xEDC64, 0xEDC74 - 0xEDC64
+    .global __vt_23TownMapReturnTransition
+__vt_23TownMapReturnTransition:
+    .incbin "baserom_jp.gba", 0xEDC74, 0xEDC84 - 0xEDC74
     .global __vt_22GameCubeLinkTransition
 __vt_22GameCubeLinkTransition:
     .incbin "baserom_jp.gba", 0xEDC84, 0xEDC94 - 0xEDC84
     .global __vt_20IntroStoryTransition
 __vt_20IntroStoryTransition:
-    .incbin "baserom_jp.gba", 0xEDC94, 0xEDCC4 - 0xEDC94
+    .incbin "baserom_jp.gba", 0xEDC94, 0xEDCA4 - 0xEDC94
+    .global __vt_33FestivalAnimalSelectionTransition
+__vt_33FestivalAnimalSelectionTransition:
+    .incbin "baserom_jp.gba", 0xEDCA4, 0xEDCB4 - 0xEDCA4
+    .global __vt_24SavedNameEntryTransition
+__vt_24SavedNameEntryTransition:
+    .incbin "baserom_jp.gba", 0xEDCB4, 0xEDCC4 - 0xEDCB4
     .global __vt_31HarvestSpriteWateringTransition
 __vt_31HarvestSpriteWateringTransition:
     .incbin "baserom_jp.gba", 0xEDCC4, 0xEDCD4 - 0xEDCC4
@@ -40,7 +51,10 @@ __vt_23ReferencePageTransition:
     .incbin "baserom_jp.gba", 0xEDDA4, 0xEDDB4 - 0xEDDA4
     .global __vt_29SpecialMerchantShopTransition
 __vt_29SpecialMerchantShopTransition:
-    .incbin "baserom_jp.gba", 0xEDDB4, 0xEDDD4 - 0xEDDB4
+    .incbin "baserom_jp.gba", 0xEDDB4, 0xEDDC4 - 0xEDDB4
+    .global __vt_22StaffCreditsTransition
+__vt_22StaffCreditsTransition:
+    .incbin "baserom_jp.gba", 0xEDDC4, 0xEDDD4 - 0xEDDC4
     .global __vt_22GiftWrappingTransition
 __vt_22GiftWrappingTransition:
     .incbin "baserom_jp.gba", 0xEDDD4, 0xEDDE4 - 0xEDDD4
@@ -76,18 +90,32 @@ __vt_29SupermarketPurchaseTransition:
     .incbin "baserom_jp.gba", 0xEDE74, 0xEDE84 - 0xEDE74
     .global __vt_21SupermarketTransition
 __vt_21SupermarketTransition:
-    .incbin "baserom_jp.gba", 0xEDE84, 0xEDEA4 - 0xEDE84
+    .incbin "baserom_jp.gba", 0xEDE84, 0xEDE94 - 0xEDE84
+    .global __vt_26TownMapSelectionTransition
+__vt_26TownMapSelectionTransition:
+    .incbin "baserom_jp.gba", 0xEDE94, 0xEDEA4 - 0xEDE94
     .global __vt_15ClockTransition
 __vt_15ClockTransition:
     .incbin "baserom_jp.gba", 0xEDEA4, 0xEDEB4 - 0xEDEA4
 .else
-    .incbin "baserom_us.gba", 0xEE154, 0xEE174 - 0xEE154
+    .global __vt_17TownMapTransition
+__vt_17TownMapTransition:
+    .incbin "baserom_us.gba", 0xEE154, 0xEE164 - 0xEE154
+    .global __vt_23TownMapReturnTransition
+__vt_23TownMapReturnTransition:
+    .incbin "baserom_us.gba", 0xEE164, 0xEE174 - 0xEE164
     .global __vt_22GameCubeLinkTransition
 __vt_22GameCubeLinkTransition:
     .incbin "baserom_us.gba", 0xEE174, 0xEE184 - 0xEE174
     .global __vt_20IntroStoryTransition
 __vt_20IntroStoryTransition:
-    .incbin "baserom_us.gba", 0xEE184, 0xEE1B4 - 0xEE184
+    .incbin "baserom_us.gba", 0xEE184, 0xEE194 - 0xEE184
+    .global __vt_33FestivalAnimalSelectionTransition
+__vt_33FestivalAnimalSelectionTransition:
+    .incbin "baserom_us.gba", 0xEE194, 0xEE1A4 - 0xEE194
+    .global __vt_24SavedNameEntryTransition
+__vt_24SavedNameEntryTransition:
+    .incbin "baserom_us.gba", 0xEE1A4, 0xEE1B4 - 0xEE1A4
     .global __vt_31HarvestSpriteWateringTransition
 __vt_31HarvestSpriteWateringTransition:
     .incbin "baserom_us.gba", 0xEE1B4, 0xEE1C4 - 0xEE1B4
@@ -120,7 +148,10 @@ __vt_23ReferencePageTransition:
     .incbin "baserom_us.gba", 0xEE294, 0xEE2A4 - 0xEE294
     .global __vt_29SpecialMerchantShopTransition
 __vt_29SpecialMerchantShopTransition:
-    .incbin "baserom_us.gba", 0xEE2A4, 0xEE2C4 - 0xEE2A4
+    .incbin "baserom_us.gba", 0xEE2A4, 0xEE2B4 - 0xEE2A4
+    .global __vt_22StaffCreditsTransition
+__vt_22StaffCreditsTransition:
+    .incbin "baserom_us.gba", 0xEE2B4, 0xEE2C4 - 0xEE2B4
     .global __vt_22GiftWrappingTransition
 __vt_22GiftWrappingTransition:
     .incbin "baserom_us.gba", 0xEE2C4, 0xEE2D4 - 0xEE2C4
@@ -156,7 +187,10 @@ __vt_29SupermarketPurchaseTransition:
     .incbin "baserom_us.gba", 0xEE364, 0xEE374 - 0xEE364
     .global __vt_21SupermarketTransition
 __vt_21SupermarketTransition:
-    .incbin "baserom_us.gba", 0xEE374, 0xEE394 - 0xEE374
+    .incbin "baserom_us.gba", 0xEE374, 0xEE384 - 0xEE374
+    .global __vt_26TownMapSelectionTransition
+__vt_26TownMapSelectionTransition:
+    .incbin "baserom_us.gba", 0xEE384, 0xEE394 - 0xEE384
     .global __vt_15ClockTransition
 __vt_15ClockTransition:
     .incbin "baserom_us.gba", 0xEE394, 0xEE3A4 - 0xEE394

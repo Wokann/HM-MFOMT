@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x13D38, 0x15148 - 0x13D38
+    .incbin "baserom_jp.gba", 0x14140, 0x15148 - 0x14140
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -349,7 +349,11 @@ SetEntityUiResource:
     .global Set__22GameSceneTextVariablesUiPCc
     .thumb_func
 Set__22GameSceneTextVariablesUiPCc:
-    .incbin "baserom_jp.gba", 0x3B828, 0x3B998 - 0x3B828
+    .incbin "baserom_jp.gba", 0x3B828, 0x3B86C - 0x3B828
+    .global __25FarmingTutorialTransitionG20SceneTransitionOwneri
+    .thumb_func
+__25FarmingTutorialTransitionG20SceneTransitionOwneri:
+    .incbin "baserom_jp.gba", 0x3B86C, 0x3B998 - 0x3B86C
     .word __vt_6AScene
     .incbin "baserom_jp.gba", 0x3B99C, 0x3BA38 - 0x3B99C
     .word gUiSharedPalette
@@ -4770,7 +4774,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x13E90, 0x1529C - 0x13E90
+    .incbin "baserom_us.gba", 0x14298, 0x1529C - 0x14298
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -5118,7 +5122,11 @@ SetEntityUiResource:
     .global Set__22GameSceneTextVariablesUiPCc
     .thumb_func
 Set__22GameSceneTextVariablesUiPCc:
-    .incbin "baserom_us.gba", 0x3B9B0, 0x3BB1C - 0x3B9B0
+    .incbin "baserom_us.gba", 0x3B9B0, 0x3B9F0 - 0x3B9B0
+    .global __25FarmingTutorialTransitionG20SceneTransitionOwneri
+    .thumb_func
+__25FarmingTutorialTransitionG20SceneTransitionOwneri:
+    .incbin "baserom_us.gba", 0x3B9F0, 0x3BB1C - 0x3B9F0
     .word __vt_6AScene
     .incbin "baserom_us.gba", 0x3BB20, 0x3BBBC - 0x3BB20
     .word gUiSharedPalette

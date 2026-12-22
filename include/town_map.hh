@@ -149,4 +149,6 @@ extern char const gText_TownMap_MothersHillPeakLabel[];
 extern char const gText_TownMap_MothersHillDescription[];
 extern char const gText_TownMap_MothersHillLabel[];
 
+#include "town_map_transition.hh"
+
 #endif // TOWN_MAP_HH

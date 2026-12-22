@@ -19,6 +19,8 @@
 #include "game_scene_controller.hh"
 #include "scene_reference_page.hh"
 #include "scene_clock_transition.hh"
+#include "town_map.hh"
+#include "farming_tutorial_transition.hh"
 
 template <u32 Capacity>
 inline void GameSceneScriptQueue<Capacity>::Push(GameSceneScriptRequest const & request)
@@ -849,4 +851,92 @@ void GameScene::OpenRucksackMenu()
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new RucksackMenuTransition(next, current->save);
     current->script_state = 0x18;
+}
+
+void GameScene::OpenTownMap(u8 allow_teleport)
+{
+    GameSceneState * current = state;
+    current->pending_transition = new TownMapTransition(allow_teleport ? 2 : 0, current->GetSave());
+    current->script_state = 0x18;
+}
+
+void GameScene::SelectFestivalAnimal(i32 kind)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FESTIVAL_ANIMAL_SELECTION);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new FestivalAnimalSelectionTransition(next, current->save, kind);
+    current->script_state = 0x18;
+}
+
+void GameScene::RunStaffCredits()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_STAFF_CREDITS);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new StaffCreditsTransition(next);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenFarmingTutorial(i32 kind)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FARMING_TUTORIAL);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new FarmingTutorialTransition(next, kind);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenNameEntry(i32 kind, i32 target_index)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_NAME_ENTRY);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new SavedNameEntryTransition(next, current->save, kind, target_index);
+    current->script_state = 0x18;
+}
+
+void GameScene::PrepareClockMenuTransition()
+{
+    state->game_object->PrepareClockMenuTransition();
+}
+
+void GameScene::RestoreAfterClockMenu()
+{
+    state->game_object->RestoreAfterClockMenu();
+}
+
+void GameScene::PrepareCookingMenuTransition()
+{
+    state->game_object->PrepareCookingMenuTransition();
+}
+
+void GameScene::RestoreAfterCookingMenu()
+{
+    state->game_object->RestoreAfterCookingMenu();
+}
+
+void GameScene::PrepareRecipeMenuTransition()
+{
+    state->game_object->PrepareRecipeMenuTransition();
+}
+
+void GameScene::RestoreAfterRecipeMenu()
+{
+    state->game_object->RestoreAfterRecipeMenu();
+}
+
+void GameScene::RefreshBarnFeedTrough(i32 trough)
+{
+    state->game_object->RefreshBarnFeedTrough(trough);
+}
+
+void GameScene::RefreshChickenFeedTrough(i32 trough)
+{
+    state->game_object->RefreshChickenFeedTrough(trough);
+}
+
+void GameScene::StartShipmentBoxDepositAnimation()
+{
+    state->game_object->StartShipmentBoxDepositAnimation();
 }

@@ -70,7 +70,12 @@ struct GameSceneResumeRequest {
         AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME = 0x21,
         AFTER_HARVEST_SPRITE_WATERING_MINIGAME = 0x22,
         AFTER_FARM_INHERITANCE_FLASHBACK = 0x28,
+        AFTER_TOWN_MAP = 0x29,
         AFTER_RUCKSACK_MENU = 0x2A,
+        AFTER_NAME_ENTRY = 0x2B,
+        AFTER_FESTIVAL_ANIMAL_SELECTION = 0x2C,
+        AFTER_STAFF_CREDITS = 0x2D,
+        AFTER_FARMING_TUTORIAL = 0x2E,
 #elif defined(REGION_US)
         AFTER_SUPERMARKET_SHOP = 10,
         AFTER_SUPERMARKET_PURCHASE = 11,
@@ -98,7 +103,12 @@ struct GameSceneResumeRequest {
         AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME = 0x22,
         AFTER_HARVEST_SPRITE_WATERING_MINIGAME = 0x23,
         AFTER_FARM_INHERITANCE_FLASHBACK = 0x29,
+        AFTER_TOWN_MAP = 0x2A,
         AFTER_RUCKSACK_MENU = 0x2B,
+        AFTER_NAME_ENTRY = 0x2C,
+        AFTER_FESTIVAL_ANIMAL_SELECTION = 0x2D,
+        AFTER_STAFF_CREDITS = 0x2E,
+        AFTER_FARMING_TUTORIAL = 0x2F,
 #endif
     };
     i32 kind;
@@ -188,6 +198,11 @@ struct GameScene : AScene {
     void RunGameCubeLink();
     void StartFarmInheritanceFlashback();
     void OpenRucksackMenu();
+    void OpenTownMap(u8 allow_teleport);
+    void SelectFestivalAnimal(i32 kind);
+    void RunStaffCredits();
+    void OpenFarmingTutorial(i32 kind);
+    void OpenNameEntry(i32 kind, i32 target_index);
     void RunHarvestSpriteAnimalCareMinigame(i32 sprite_id);
     void RunHarvestSpriteHarvestingMinigame(i32 sprite_id);
     void RunHarvestSpriteWateringMinigame(i32 sprite_id);
@@ -219,6 +234,15 @@ struct GameScene : AScene {
     void JumpToScript(i32 script_id, i32 context_value);
     void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind);
     void WaitFrames(i32 frames);
+    void PrepareClockMenuTransition();
+    void RestoreAfterClockMenu();
+    void PrepareCookingMenuTransition();
+    void RestoreAfterCookingMenu();
+    void PrepareRecipeMenuTransition();
+    void RestoreAfterRecipeMenu();
+    void RefreshBarnFeedTrough(i32 trough);
+    void RefreshChickenFeedTrough(i32 trough);
+    void StartShipmentBoxDepositAnimation();
 };
 
 EXTERN_C
