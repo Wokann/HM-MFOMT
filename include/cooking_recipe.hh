@@ -48,6 +48,15 @@ typedef struct CookingRecipeRecord
     u32 unk_13_5 : 3;
 } CookingRecipeRecord;
 
+#ifdef __cplusplus
+inline CookingRecipeRecord::CookingRecipeRecord()
+    : recipe_id(0), utensil_mask(0), learned(false)
+{
+    for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(ingredients)); ++i)
+        ingredients[i] = 0;
+}
+#endif
+
 // The native evaluation result is copied as twenty bytes. It is not a saved
 // CookingRecipeRecord: only its first eight bytes have identified fields.
 typedef struct CookingRecipeEvaluation
