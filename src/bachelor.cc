@@ -23,7 +23,7 @@ u8 const gGrayLoveThresholds[] = {
     0x0F, 0x19, 0x23, 0x2D, 0x37,
 };
 
-u8 const gUnk_BachelorLoveThresholds05[] = {
+u8 const gBachelorAverageFriendshipLoveThresholds[] = {
     0x5A, 0x82, 0xAA, 0xD2, 0xFA,
 };
 

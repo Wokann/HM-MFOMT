@@ -10,7 +10,7 @@ extern u8 const gCliffLoveThresholds[];
 extern u8 const gKaiLoveThresholds[];
 extern u8 const gDoctorLoveThresholds[];
 extern u8 const gGrayLoveThresholds[];
-extern u8 const gUnk_BachelorLoveThresholds05[];
+extern u8 const gBachelorAverageFriendshipLoveThresholds[];
 
 struct Bachelor : public Npc
 {

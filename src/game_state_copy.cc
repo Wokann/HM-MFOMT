@@ -4621,7 +4621,7 @@ NpcCollection::NpcCollection(NpcCollection const & other)
       church_visited_today(other.church_visited_today),
       beach_cafe_orders(other.beach_cafe_orders),
       blacksmith_purchases(other.blacksmith_purchases),
-      unk_02_2(other.unk_02_2),
+      average_friendship_bonus_stage(other.average_friendship_bonus_stage),
       has_child(other.has_child),
       unk_03_2(other.unk_03_2),
       child(other.child),

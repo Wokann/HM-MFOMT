@@ -141,7 +141,7 @@ struct NpcCollection
     /* +000 */ bool church_visited_today : 1;
     /* +000 */ u32 beach_cafe_orders : 5;
     /* +001 */ u32 blacksmith_purchases : 6;
-    /* +002 */ u32 unk_02_2 : 3;
+    /* +002 */ u32 average_friendship_bonus_stage : 3;
     /* +002 */ bool has_child : 1;
     /* +002 */ u32 unk_03_2 : 3;
     /* +003 */ u32 : 7;
