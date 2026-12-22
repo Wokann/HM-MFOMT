@@ -150,7 +150,22 @@ __vt_14LilliaNpcActor:
     .incbin "baserom_jp.gba", 0xEF1E8, 0xEF228 - 0xEF1E8
     .global __vt_10ANpcEntity
 __vt_10ANpcEntity:
-    .incbin "baserom_jp.gba", 0xEF228, 0xF0660 - 0xEF228
+    .incbin "baserom_jp.gba", 0xEF228, 0xEF268 - 0xEF228
+    .global __vt_24InnSecondFloorRoamingNpc
+__vt_24InnSecondFloorRoamingNpc:
+    .incbin "baserom_jp.gba", 0xEF268, 0xEF2AC - 0xEF268
+    .global __vt_25YodelRanchHouseRoamingNpc
+__vt_25YodelRanchHouseRoamingNpc:
+    .incbin "baserom_jp.gba", 0xEF2AC, 0xEF2F0 - 0xEF2AC
+    .global __vt_20SouthTownRoamingNpc2
+__vt_20SouthTownRoamingNpc2:
+    .incbin "baserom_jp.gba", 0xEF2F0, 0xEF334 - 0xEF2F0
+    .global __vt_20SouthTownRoamingNpc1
+__vt_20SouthTownRoamingNpc1:
+    .incbin "baserom_jp.gba", 0xEF334, 0xEF378 - 0xEF334
+    .global __vt_15RoamingNpcActor
+__vt_15RoamingNpcActor:
+    .incbin "baserom_jp.gba", 0xEF378, 0xF0660 - 0xEF378
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -301,5 +316,20 @@ __vt_14LilliaNpcActor:
     .incbin "baserom_us.gba", 0xEF6D8, 0xEF718 - 0xEF6D8
     .global __vt_10ANpcEntity
 __vt_10ANpcEntity:
-    .incbin "baserom_us.gba", 0xEF718, 0xF0B60 - 0xEF718
+    .incbin "baserom_us.gba", 0xEF718, 0xEF758 - 0xEF718
+    .global __vt_24InnSecondFloorRoamingNpc
+__vt_24InnSecondFloorRoamingNpc:
+    .incbin "baserom_us.gba", 0xEF758, 0xEF79C - 0xEF758
+    .global __vt_25YodelRanchHouseRoamingNpc
+__vt_25YodelRanchHouseRoamingNpc:
+    .incbin "baserom_us.gba", 0xEF79C, 0xEF7E0 - 0xEF79C
+    .global __vt_20SouthTownRoamingNpc2
+__vt_20SouthTownRoamingNpc2:
+    .incbin "baserom_us.gba", 0xEF7E0, 0xEF824 - 0xEF7E0
+    .global __vt_20SouthTownRoamingNpc1
+__vt_20SouthTownRoamingNpc1:
+    .incbin "baserom_us.gba", 0xEF824, 0xEF868 - 0xEF824
+    .global __vt_15RoamingNpcActor
+__vt_15RoamingNpcActor:
+    .incbin "baserom_us.gba", 0xEF868, 0xF0B60 - 0xEF868
 .endif

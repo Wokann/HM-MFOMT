@@ -1,39 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x37144, 0x37674 - 0x37144
-    .word gSouthTownRoamingNpc1BehaviorTimings
-    .incbin "baserom_jp.gba", 0x37678, 0x37760 - 0x37678
-    .word gSouthTownRoamingNpc1BehaviorAnimations
-    .incbin "baserom_jp.gba", 0x37764, 0x3781C - 0x37764
-    .word gSouthTownRoamingNpc2BehaviorTimings
-    .incbin "baserom_jp.gba", 0x37820, 0x3790C - 0x37820
-    .word gSouthTownRoamingNpc2BehaviorAnimations
-    .incbin "baserom_jp.gba", 0x37910, 0x379C4 - 0x37910
-    .word gYodelRanchHouseRoamingNpcBehaviorTimings
-    .incbin "baserom_jp.gba", 0x379C8, 0x37A34 - 0x379C8
-    .word gYodelRanchHouseRoamingNpcBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x37A38, 0x37B10 - 0x37A38
-    .word gInnSecondFloorRoamingNpcBehaviorTimings
-    .incbin "baserom_jp.gba", 0x37B14, 0x37B80 - 0x37B14
-    .word gInnSecondFloorRoamingNpcBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x37B84, 0x37B98 - 0x37B84
-    .global CreateSouthTownRoamingNpc1
-    .thumb_func
-CreateSouthTownRoamingNpc1:
-    .incbin "baserom_jp.gba", 0x37B98, 0x37C0C - 0x37B98
-    .global CreateSouthTownRoamingNpc2
-    .thumb_func
-CreateSouthTownRoamingNpc2:
-    .incbin "baserom_jp.gba", 0x37C0C, 0x37C84 - 0x37C0C
-    .global CreateYodelRanchHouseRoamingNpc
-    .thumb_func
-CreateYodelRanchHouseRoamingNpc:
-    .incbin "baserom_jp.gba", 0x37C84, 0x37CBC - 0x37C84
-    .global CreateInnSecondFloorRoamingNpc
-    .thumb_func
-CreateInnSecondFloorRoamingNpc:
-    .incbin "baserom_jp.gba", 0x37CBC, 0x37E00 - 0x37CBC
     .global __13CoopEggEntityP14GameObjectBaseRC8Location
     .thumb_func
 __13CoopEggEntityP14GameObjectBaseRC8Location:
@@ -3608,7 +3575,23 @@ GetWeddingDate__C13NpcCollection:
     .global ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState
     .thumb_func
 ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState:
-    .incbin "baserom_jp.gba", 0xA60AC, 0xA6694 - 0xA60AC
+    .incbin "baserom_jp.gba", 0xA60AC, 0xA63EC - 0xA60AC
+    .global InitializeSouthTownNpcLocation1__FP13ActorLocationUi
+    .thumb_func
+InitializeSouthTownNpcLocation1__FP13ActorLocationUi:
+    .incbin "baserom_jp.gba", 0xA63EC, 0xA64DC - 0xA63EC
+    .global InitializeSouthTownNpcLocation2__FP13ActorLocationUi
+    .thumb_func
+InitializeSouthTownNpcLocation2__FP13ActorLocationUi:
+    .incbin "baserom_jp.gba", 0xA64DC, 0xA65D8 - 0xA64DC
+    .global InitializeYodelRanchHouseNpcLocation__FP13ActorLocation
+    .thumb_func
+InitializeYodelRanchHouseNpcLocation__FP13ActorLocation:
+    .incbin "baserom_jp.gba", 0xA65D8, 0xA6638 - 0xA65D8
+    .global InitializeInnSecondFloorNpcLocation__FP13ActorLocation
+    .thumb_func
+InitializeInnSecondFloorNpcLocation__FP13ActorLocation:
+    .incbin "baserom_jp.gba", 0xA6638, 0xA6694 - 0xA6638
     .global __14FieldItemState
     .thumb_func
 __14FieldItemState:
@@ -5269,39 +5252,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x372D0, 0x37800 - 0x372D0
-    .word gSouthTownRoamingNpc1BehaviorTimings
-    .incbin "baserom_us.gba", 0x37804, 0x378EC - 0x37804
-    .word gSouthTownRoamingNpc1BehaviorAnimations
-    .incbin "baserom_us.gba", 0x378F0, 0x379A8 - 0x378F0
-    .word gSouthTownRoamingNpc2BehaviorTimings
-    .incbin "baserom_us.gba", 0x379AC, 0x37A98 - 0x379AC
-    .word gSouthTownRoamingNpc2BehaviorAnimations
-    .incbin "baserom_us.gba", 0x37A9C, 0x37B50 - 0x37A9C
-    .word gYodelRanchHouseRoamingNpcBehaviorTimings
-    .incbin "baserom_us.gba", 0x37B54, 0x37BC0 - 0x37B54
-    .word gYodelRanchHouseRoamingNpcBehaviorAnimations
-    .incbin "baserom_us.gba", 0x37BC4, 0x37C9C - 0x37BC4
-    .word gInnSecondFloorRoamingNpcBehaviorTimings
-    .incbin "baserom_us.gba", 0x37CA0, 0x37D0C - 0x37CA0
-    .word gInnSecondFloorRoamingNpcBehaviorAnimations
-    .incbin "baserom_us.gba", 0x37D10, 0x37D24 - 0x37D10
-    .global CreateSouthTownRoamingNpc1
-    .thumb_func
-CreateSouthTownRoamingNpc1:
-    .incbin "baserom_us.gba", 0x37D24, 0x37D98 - 0x37D24
-    .global CreateSouthTownRoamingNpc2
-    .thumb_func
-CreateSouthTownRoamingNpc2:
-    .incbin "baserom_us.gba", 0x37D98, 0x37E10 - 0x37D98
-    .global CreateYodelRanchHouseRoamingNpc
-    .thumb_func
-CreateYodelRanchHouseRoamingNpc:
-    .incbin "baserom_us.gba", 0x37E10, 0x37E48 - 0x37E10
-    .global CreateInnSecondFloorRoamingNpc
-    .thumb_func
-CreateInnSecondFloorRoamingNpc:
-    .incbin "baserom_us.gba", 0x37E48, 0x37F8C - 0x37E48
     .global __13CoopEggEntityP14GameObjectBaseRC8Location
     .thumb_func
 __13CoopEggEntityP14GameObjectBaseRC8Location:
@@ -8883,7 +8833,23 @@ GetWeddingDate__C13NpcCollection:
     .global ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState
     .thumb_func
 ApplyDroppedItemFriendshipPenalty__13NpcCollectionRC8LocationRC14GameEventState:
-    .incbin "baserom_us.gba", 0xA666C, 0xA6C54 - 0xA666C
+    .incbin "baserom_us.gba", 0xA666C, 0xA69AC - 0xA666C
+    .global InitializeSouthTownNpcLocation1__FP13ActorLocationUi
+    .thumb_func
+InitializeSouthTownNpcLocation1__FP13ActorLocationUi:
+    .incbin "baserom_us.gba", 0xA69AC, 0xA6A9C - 0xA69AC
+    .global InitializeSouthTownNpcLocation2__FP13ActorLocationUi
+    .thumb_func
+InitializeSouthTownNpcLocation2__FP13ActorLocationUi:
+    .incbin "baserom_us.gba", 0xA6A9C, 0xA6B98 - 0xA6A9C
+    .global InitializeYodelRanchHouseNpcLocation__FP13ActorLocation
+    .thumb_func
+InitializeYodelRanchHouseNpcLocation__FP13ActorLocation:
+    .incbin "baserom_us.gba", 0xA6B98, 0xA6BF8 - 0xA6B98
+    .global InitializeInnSecondFloorNpcLocation__FP13ActorLocation
+    .thumb_func
+InitializeInnSecondFloorNpcLocation__FP13ActorLocation:
+    .incbin "baserom_us.gba", 0xA6BF8, 0xA6C54 - 0xA6BF8
     .global __14FieldItemState
     .thumb_func
 __14FieldItemState:
