@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x1C0D8, 0x1CA54 - 0x1C0D8
+    .incbin "baserom_jp.gba", 0x1C6E4, 0x1CA54 - 0x1C6E4
     .word gHammerPowerByChargeLevel
     .incbin "baserom_jp.gba", 0x1CA58, 0x1CA88 - 0x1CA58
     .word gHammerPowerByChargeLevel
@@ -3585,7 +3585,27 @@ GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi:
     .global GetLayoutKind__C14MineFloorState
     .thumb_func
 GetLayoutKind__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2468, 0xA2CC0 - 0xA2468
+    .incbin "baserom_jp.gba", 0xA2468, 0xA246C - 0xA2468
+    .global GetWidth__C14MineFloorState
+    .thumb_func
+GetWidth__C14MineFloorState:
+    .incbin "baserom_jp.gba", 0xA246C, 0xA2480 - 0xA246C
+    .global GetHeight__C14MineFloorState
+    .thumb_func
+GetHeight__C14MineFloorState:
+    .incbin "baserom_jp.gba", 0xA2480, 0xA249C - 0xA2480
+    .global GetCellType__C14MineFloorStateUiUi
+    .thumb_func
+GetCellType__C14MineFloorStateUiUi:
+    .incbin "baserom_jp.gba", 0xA249C, 0xA24B0 - 0xA249C
+    .global DigSoil__14MineFloorStateUiUiR18GameStateSaveImage
+    .thumb_func
+DigSoil__14MineFloorStateUiUiR18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0xA24B0, 0xA2C80 - 0xA24B0
+    .global GetCellTilemap__C14MineFloorStateUiUi
+    .thumb_func
+GetCellTilemap__C14MineFloorStateUiUi:
+    .incbin "baserom_jp.gba", 0xA2C80, 0xA2CC0 - 0xA2C80
     .word gMineFloorSoilTilemap
     .incbin "baserom_jp.gba", 0xA2CC4, 0xA2CC8 - 0xA2CC4
     .word gMineFloorDugSoilTilemap
@@ -4233,7 +4253,15 @@ CanLeaveBeachFootprints:
     .incbin "baserom_jp.gba", 0xAED74, 0xAEEEC - 0xAED74
     .word gRoseSquareRiceCakeFestivalVisual
     .word gRoseSquareCookingFestivalVisual
-    .incbin "baserom_jp.gba", 0xAEEF4, 0xAF540 - 0xAEEF4
+    .incbin "baserom_jp.gba", 0xAEEF4, 0xAF1C8 - 0xAEEF4
+    .global RefreshMineCellTiles
+    .thumb_func
+RefreshMineCellTiles:
+    .incbin "baserom_jp.gba", 0xAF1C8, 0xAF358 - 0xAF1C8
+    .global RefreshFieldPlotTiles
+    .thumb_func
+RefreshFieldPlotTiles:
+    .incbin "baserom_jp.gba", 0xAF358, 0xAF540 - 0xAF358
     .word gSupermarketEmptyItemDisplayPatch
     .incbin "baserom_jp.gba", 0xAF544, 0xAF560 - 0xAF544
     .word gSupermarketEmptyItemDisplayPatch
@@ -5210,7 +5238,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1C264, 0x1CBE0 - 0x1C264
+    .incbin "baserom_us.gba", 0x1C870, 0x1CBE0 - 0x1C870
     .word gHammerPowerByChargeLevel
     .incbin "baserom_us.gba", 0x1CBE4, 0x1CC14 - 0x1CBE4
     .word gHammerPowerByChargeLevel
@@ -8801,7 +8829,27 @@ GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi:
     .global GetLayoutKind__C14MineFloorState
     .thumb_func
 GetLayoutKind__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA2A28, 0xA3280 - 0xA2A28
+    .incbin "baserom_us.gba", 0xA2A28, 0xA2A2C - 0xA2A28
+    .global GetWidth__C14MineFloorState
+    .thumb_func
+GetWidth__C14MineFloorState:
+    .incbin "baserom_us.gba", 0xA2A2C, 0xA2A40 - 0xA2A2C
+    .global GetHeight__C14MineFloorState
+    .thumb_func
+GetHeight__C14MineFloorState:
+    .incbin "baserom_us.gba", 0xA2A40, 0xA2A5C - 0xA2A40
+    .global GetCellType__C14MineFloorStateUiUi
+    .thumb_func
+GetCellType__C14MineFloorStateUiUi:
+    .incbin "baserom_us.gba", 0xA2A5C, 0xA2A70 - 0xA2A5C
+    .global DigSoil__14MineFloorStateUiUiR18GameStateSaveImage
+    .thumb_func
+DigSoil__14MineFloorStateUiUiR18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0xA2A70, 0xA3240 - 0xA2A70
+    .global GetCellTilemap__C14MineFloorStateUiUi
+    .thumb_func
+GetCellTilemap__C14MineFloorStateUiUi:
+    .incbin "baserom_us.gba", 0xA3240, 0xA3280 - 0xA3240
     .word gMineFloorSoilTilemap
     .incbin "baserom_us.gba", 0xA3284, 0xA3288 - 0xA3284
     .word gMineFloorDugSoilTilemap
@@ -9449,7 +9497,15 @@ CanLeaveBeachFootprints:
     .incbin "baserom_us.gba", 0xAF334, 0xAF4AC - 0xAF334
     .word gRoseSquareRiceCakeFestivalVisual
     .word gRoseSquareCookingFestivalVisual
-    .incbin "baserom_us.gba", 0xAF4B4, 0xAFB00 - 0xAF4B4
+    .incbin "baserom_us.gba", 0xAF4B4, 0xAF788 - 0xAF4B4
+    .global RefreshMineCellTiles
+    .thumb_func
+RefreshMineCellTiles:
+    .incbin "baserom_us.gba", 0xAF788, 0xAF918 - 0xAF788
+    .global RefreshFieldPlotTiles
+    .thumb_func
+RefreshFieldPlotTiles:
+    .incbin "baserom_us.gba", 0xAF918, 0xAFB00 - 0xAF918
     .word gSupermarketEmptyItemDisplayPatch
     .incbin "baserom_us.gba", 0xAFB04, 0xAFB20 - 0xAFB04
     .word gSupermarketEmptyItemDisplayPatch

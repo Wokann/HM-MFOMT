@@ -231,6 +231,28 @@ struct GameSceneWorld : GameObject {
 
 // A successful farm lookup returns the plot and both tile/grid coordinates.
 struct FieldPlot;
+struct FieldPlotRenderData;
+struct GameSceneFarmPlotLocation {
+    GameSceneFarmPlotLocation()
+        : plot(nullptr), tile_x(0), tile_y(0), column(0), row(0) {}
+
+    FieldPlot * plot;
+    u16 tile_x;
+    u16 tile_y;
+    u16 column;
+    u16 row;
+};
+
+// Tile anchor and logical mine-cell coordinates, written only on success.
+struct GameSceneMineCellLocation {
+    u16 tile_x;
+    u16 tile_y;
+    u16 column;
+    u16 row;
+};
+
+// Tool hits distinguish an unsupported target from a supported but unfinished
+// removal. Kind and coordinates are valid only when removed is true.
 struct Farm;
 struct FieldItemState;
 struct GameSceneFieldItemToolResult {

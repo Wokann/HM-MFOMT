@@ -3,6 +3,7 @@
 #include "prelude.h"
 #include "thumb_register_scope.h"
 #include "game_world.hh"
+#include "world_saved_map.hh"
 #include "time_of_day.hh"
 #include "calendar.hh"
 #include <algorithm>
@@ -2006,3 +2007,175 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
 }
 
 #undef TINT_WORLD_BANK
+
+void GameSceneWorld::QueueDogBallRemoval(u8 missing_terrain)
+{
+    GameSceneWorld & world = *this;
+    world.dog_ball_removal_pending = 1;
+    world.dog_ball_removal_missing_terrain = missing_terrain;
+}
+
+EC bool TryGetFarmPlotAtLocation(GameSceneWorld & world, Location const & location,
+    GameSceneFarmPlotLocation & output)
+{
+    // Each farm plot spans two 8-pixel tiles from the field origin.
+    u32 first_x = 34;
+    u32 first_y = 22;
+    bool found = false;
+    if (location.GetMap() == MAP_FARM) {
+        u32 x = location.GetX() / 8;
+        u32 y = location.GetY() / 8;
+        if (x >= first_x && y >= first_y &&
+            x <= first_x + Farm::FIELD_WIDTH * 2 - 1 &&
+            y <= first_y + Farm::FIELD_HEIGHT * 2 - 1) {
+            u32 column = (x - first_x) / 2;
+            u32 row = (y - first_y) / 2;
+            output.plot = &world.save->farm.field.PlotAt(column, row);
+            output.tile_x = column * 2 + first_x;
+            output.tile_y = row * 2 + first_y;
+            output.column = column;
+            output.row = row;
+            found = true;
+        }
+    }
+    return found;
+}
+
+EC bool TryGetMineCellAtLocation(GameSceneWorld & world, Location const & location,
+    GameSceneMineCellLocation & output)
+{
+    bool found = false;
+    if (location.GetMap() - MAP_SPRING_MINE_FLOOR_0 <= MAP_LAKE_MINE_FLOOR_255 - MAP_SPRING_MINE_FLOOR_0) {
+        MineFloorState & floor = world.save->mine_floor;
+        u32 x = location.GetX() / 8;
+        u32 y = location.GetY() / 8;
+        u32 first_x;
+        u32 first_y;
+        // Every native layout currently uses this same tile origin.
+        switch (floor.GetLayoutKind()) {
+        case 0:
+            first_x = 2;
+            first_y = 7;
+            break;
+        case 1:
+            first_x = 2;
+            first_y = 7;
+            break;
+        case 2:
+            first_x = 2;
+            first_y = 7;
+            break;
+        case 3:
+            first_x = 2;
+            first_y = 7;
+            break;
+        case 4:
+        default:
+            first_x = 2;
+            first_y = 7;
+            break;
+        }
+        if (x >= first_x && y >= first_y && floor.GetWidth() * 2 + first_x > x
+            && first_y + floor.GetHeight() * 2 > y) {
+            u32 column = (x - first_x) / 2;
+            u32 row = (y - first_y) / 2;
+            output.tile_x = column * 2 + first_x;
+            output.tile_y = first_y + row * 2;
+            output.column = column;
+            output.row = row;
+            found = true;
+        }
+    }
+    return found;
+}
+
+
+u32 GameSceneWorld::DigFarmSoil(Location const & location)
+{
+    u32 result = 0;
+    GameSceneFarmPlotLocation hit;
+    if (TryGetFarmPlotAtLocation(*this, location, hit)) {
+        result = hit.plot->TillSoil(this->save->clock.weather_today == WEATHER_SUNNY);
+        if (this->vfunc_14() == location.GetMap()) {
+            GameSceneWorldMap * map = this->data.map.value;
+            FieldPlotRenderData const * render_data =
+                this->save->farm.field.PlotRenderDataAt(hit.column, hit.row);
+            RefreshFieldPlotTiles(map, hit.tile_x, hit.tile_y, hit.plot, render_data);
+        }
+        if (result == 3) {
+            for (u32 index = 0; index < ARRAY_COUNT(this->farm_moles); ++index) {
+                if (this->farm_moles[index].status.state == MOLE_INACTIVE) {
+                    this->farm_moles[index].status.state = MOLE_PENDING;
+                    this->farm_moles[index].tile.x = hit.tile_x;
+                    this->farm_moles[index].tile.y = hit.tile_y;
+                    break;
+                }
+            }
+        }
+    }
+    return result;
+}
+
+void GameSceneWorld::vfunc_F4()
+{
+}
+
+void GameSceneWorld::SpawnPendingFarmMoles()
+{
+    bool created = false;
+    for (u32 index = 0; index < ARRAY_COUNT(farm_moles); ++index) {
+        FarmMoleState & entry = farm_moles[index];
+        if (entry.State() == MOLE_PENDING) {
+            entry.status.state = MOLE_ACTIVE;
+            entry.status.phase = MOLE_EMERGING;
+            entry.sprite = new GameSceneIndexedSprite(GetActorAnimationArchive(),
+                ANIMATION_FARM_MOLE_EMERGE, this, 3, 26, false);
+            created = true;
+        }
+    }
+    if (created)
+        StartActorSpriteEffect(*static_cast<AActorEntity *>(data.entities[ENTITY_PLAYER]), 2, false);
+}
+
+bool GameSceneWorld::DigMineSoil(Location const & location, u32 & item_code)
+{
+    item_code = 0;
+    GameSceneMineCellLocation hit;
+    if (TryGetMineCellAtLocation(*this, location, hit)) {
+        MineFloorState & mine = save->mine_floor;
+        u32 type = mine.GetCellType(hit.column, hit.row);
+        bool was_soil = false;
+        if (type == MINE_CELL_SOIL)
+            was_soil = true;
+        item_code = mine.DigSoil(hit.column, hit.row, *save);
+        if (vfunc_14() == location.GetMap()) {
+            GameSceneWorldMap * map = data.map.value;
+            u32 type = mine.GetCellType(hit.column, hit.row);
+            u16 const * tilemap = mine.GetCellTilemap(hit.column, hit.row);
+            RefreshMineCellTiles(map, hit.tile_x, hit.tile_y, type, tilemap);
+        }
+        return was_soil;
+    }
+    return false;
+}
+
+void GameSceneWorld::CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon_id)
+{
+    GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
+    GameSceneEventIconRecord & record = records[slot];
+    record.state = 1;
+    record.location.map = vfunc_14();
+    record.location.x = x;
+    record.location.y = y;
+    record.layer = layer;
+    record.icon_id = icon_id;
+    event_icon_sprites[slot] = new GameSceneGroupSprite(GetObjectIconArchive(), icon_id, this, 2, 0x1B);
+}
+
+void GameSceneWorld::RemoveEventIcon(i32 slot)
+{
+    GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
+    GameSceneEventIconRecord & record = records[slot];
+    record.state = 0;
+    event_icon_sprites[slot] = nullptr;
+}
