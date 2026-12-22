@@ -104,6 +104,7 @@ SECTIONS
         src/ui_text_window.o(.text);
         src/main_menu_widget.o(.text);
         src/map_clock_status.o(.text);
+        src/npc_schedule.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

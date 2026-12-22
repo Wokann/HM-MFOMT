@@ -1,46 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x3D57C, 0x3D6D4 - 0x3D57C
-    .word gNpcFestivalScheduleDates
-    .incbin "baserom_jp.gba", 0x3D6D8, 0x3D834 - 0x3D6D8
-    .global InitializeSchedules__13NpcCollectionRC18GameStateSaveImage
-    .thumb_func
-InitializeSchedules__13NpcCollectionRC18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0x3D834, 0x3DA04 - 0x3D834
-    .word gLilliaScheduleData
-    .word gRickScheduleData
-    .word gPopuriScheduleData
-    .word gBarleyScheduleData
-    .word gMayScheduleData
-    .word gSaibaraScheduleData
-    .word gGrayScheduleData
-    .word gDukeScheduleData
-    .word gMannaScheduleData
-    .word gBasilScheduleData
-    .word gAnnaScheduleData
-    .word gMaryScheduleData
-    .word gThomasScheduleData
-    .word gHarrisScheduleData
-    .word gEllenScheduleData
-    .word gStuScheduleData
-    .word gJeffScheduleData
-    .word gSashaScheduleData
-    .word gKarenScheduleData
-    .word gDoctorScheduleData
-    .word gElliScheduleData
-    .word gCarterScheduleData
-    .word gCliffScheduleData
-    .word gDougScheduleData
-    .word gAnnScheduleData
-    .word gKaiScheduleData
-    .word gGotzScheduleData
-    .word gZackScheduleData
-    .word gWonScheduleData
-    .word gGourmetScheduleData
-    .word gVanScheduleData
-    .word gLouScheduleData
-    .word gChildScheduleData
     .global SelectRickSchedule
     .thumb_func
 SelectRickSchedule:
@@ -5135,46 +5095,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x3D820, 0x3D978 - 0x3D820
-    .word gNpcFestivalScheduleDates
-    .incbin "baserom_us.gba", 0x3D97C, 0x3DAD8 - 0x3D97C
-    .global InitializeSchedules__13NpcCollectionRC18GameStateSaveImage
-    .thumb_func
-InitializeSchedules__13NpcCollectionRC18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0x3DAD8, 0x3DCA8 - 0x3DAD8
-    .word gLilliaScheduleData
-    .word gRickScheduleData
-    .word gPopuriScheduleData
-    .word gBarleyScheduleData
-    .word gMayScheduleData
-    .word gSaibaraScheduleData
-    .word gGrayScheduleData
-    .word gDukeScheduleData
-    .word gMannaScheduleData
-    .word gBasilScheduleData
-    .word gAnnaScheduleData
-    .word gMaryScheduleData
-    .word gThomasScheduleData
-    .word gHarrisScheduleData
-    .word gEllenScheduleData
-    .word gStuScheduleData
-    .word gJeffScheduleData
-    .word gSashaScheduleData
-    .word gKarenScheduleData
-    .word gDoctorScheduleData
-    .word gElliScheduleData
-    .word gCarterScheduleData
-    .word gCliffScheduleData
-    .word gDougScheduleData
-    .word gAnnScheduleData
-    .word gKaiScheduleData
-    .word gGotzScheduleData
-    .word gZackScheduleData
-    .word gWonScheduleData
-    .word gGourmetScheduleData
-    .word gVanScheduleData
-    .word gLouScheduleData
-    .word gChildScheduleData
     .global SelectRickSchedule
     .thumb_func
 SelectRickSchedule:

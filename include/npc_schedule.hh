@@ -73,4 +73,23 @@ struct NpcPathTimeCompare
     }
 };
 
+// Target ABI layout used by both the existing individual records and the
+// contiguous NPC schedule storage blocks. Path kind is the thirteenth flag bit.
+
+struct GameCalendar;
+
+// Calendar date used by daily NPC schedules. The day is one-based, and
+// times before 06:00 still belong to the preceding game day.
+struct GameDayDate
+{
+    explicit GameDayDate(GameCalendar const & calendar);
+    u8 year;
+    u8 season;
+    u8 day;
+    u8 weekday;
+};
+
+extern "C" u32 IsNpcScheduleDateListed(u32 season, u32 day);
+
+
 #endif // NPC_SCHEDULE_HH

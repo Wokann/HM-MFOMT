@@ -21,3 +21,5 @@ char const * const gMenuEntryLabels[7] = {
     gText_Menu_Memo,
     gText_Menu_Tutorial,
 };
+
+extern char const gMainMenuDataBadAlloc[] = "bad_alloc";
