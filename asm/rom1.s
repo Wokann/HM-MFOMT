@@ -1,68 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __18WildDogRuntimeData
-    .thumb_func
-__18WildDogRuntimeData:
-    .incbin "baserom_jp.gba", 0xA0994, 0xA0A10 - 0xA0994
-    .global GetWildDogAttackStamina
-    .thumb_func
-GetWildDogAttackStamina:
-    .incbin "baserom_jp.gba", 0xA0A10, 0xA0A18 - 0xA0A10
-    .global ReduceWildDogAttackStamina
-    .thumb_func
-ReduceWildDogAttackStamina:
-    .incbin "baserom_jp.gba", 0xA0A18, 0xA0A48 - 0xA0A18
-    .global SetWildDogInactiveState
-    .thumb_func
-SetWildDogInactiveState:
-    .incbin "baserom_jp.gba", 0xA0A48, 0xA0A50 - 0xA0A48
-    .global SetWildDogDepartureState
-    .thumb_func
-SetWildDogDepartureState:
-    .incbin "baserom_jp.gba", 0xA0A50, 0xA0A5C - 0xA0A50
-    .global SetWildDogChaseState
-    .thumb_func
-SetWildDogChaseState:
-    .incbin "baserom_jp.gba", 0xA0A5C, 0xA0A6C - 0xA0A5C
-    .global SetWildDogAttackState
-    .thumb_func
-SetWildDogAttackState:
-    .incbin "baserom_jp.gba", 0xA0A6C, 0xA0A78 - 0xA0A6C
-    .global SetWildDogReactionState
-    .thumb_func
-SetWildDogReactionState:
-    .incbin "baserom_jp.gba", 0xA0A78, 0xA0A84 - 0xA0A78
-    .global ResetWildDogRuntimeState
-    .thumb_func
-ResetWildDogRuntimeState:
-    .incbin "baserom_jp.gba", 0xA0A84, 0xA0AF4 - 0xA0A84
-    .global __15CursedToolState
-    .thumb_func
-__15CursedToolState:
-    .incbin "baserom_jp.gba", 0xA0AF4, 0xA0CB4 - 0xA0AF4
-    .global IsCursed__C15CursedToolStateUi
-    .thumb_func
-IsCursed__C15CursedToolStateUi:
-    .incbin "baserom_jp.gba", 0xA0CB4, 0xA0CDC - 0xA0CB4
-    .global HaveFoundAllTools__C15CursedToolState
-    .thumb_func
-HaveFoundAllTools__C15CursedToolState:
-    .incbin "baserom_jp.gba", 0xA0CDC, 0xA0DB8 - 0xA0CDC
-    .word gCursedToolProgressLimits
-    .incbin "baserom_jp.gba", 0xA0DBC, 0xA0DF4 - 0xA0DBC
-    .global AdvanceEquippedDays__15CursedToolStateUi
-    .thumb_func
-AdvanceEquippedDays__15CursedToolStateUi:
-    .incbin "baserom_jp.gba", 0xA0DF4, 0xA0E24 - 0xA0DF4
-    .global AttemptChurchRemoval__15CursedToolStateUi
-    .thumb_func
-AttemptChurchRemoval__15CursedToolStateUi:
-    .incbin "baserom_jp.gba", 0xA0E24, 0xA0E64 - 0xA0E24
-    .global AdvanceToolUses__15CursedToolStateUi
-    .thumb_func
-AdvanceToolUses__15CursedToolStateUi:
-    .incbin "baserom_jp.gba", 0xA0E64, 0xA0E94 - 0xA0E64
     .global __13MapPatchFlags
     .thumb_func
 __13MapPatchFlags:
@@ -2634,68 +2572,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __18WildDogRuntimeData
-    .thumb_func
-__18WildDogRuntimeData:
-    .incbin "baserom_us.gba", 0xA0F54, 0xA0FD0 - 0xA0F54
-    .global GetWildDogAttackStamina
-    .thumb_func
-GetWildDogAttackStamina:
-    .incbin "baserom_us.gba", 0xA0FD0, 0xA0FD8 - 0xA0FD0
-    .global ReduceWildDogAttackStamina
-    .thumb_func
-ReduceWildDogAttackStamina:
-    .incbin "baserom_us.gba", 0xA0FD8, 0xA1008 - 0xA0FD8
-    .global SetWildDogInactiveState
-    .thumb_func
-SetWildDogInactiveState:
-    .incbin "baserom_us.gba", 0xA1008, 0xA1010 - 0xA1008
-    .global SetWildDogDepartureState
-    .thumb_func
-SetWildDogDepartureState:
-    .incbin "baserom_us.gba", 0xA1010, 0xA101C - 0xA1010
-    .global SetWildDogChaseState
-    .thumb_func
-SetWildDogChaseState:
-    .incbin "baserom_us.gba", 0xA101C, 0xA102C - 0xA101C
-    .global SetWildDogAttackState
-    .thumb_func
-SetWildDogAttackState:
-    .incbin "baserom_us.gba", 0xA102C, 0xA1038 - 0xA102C
-    .global SetWildDogReactionState
-    .thumb_func
-SetWildDogReactionState:
-    .incbin "baserom_us.gba", 0xA1038, 0xA1044 - 0xA1038
-    .global ResetWildDogRuntimeState
-    .thumb_func
-ResetWildDogRuntimeState:
-    .incbin "baserom_us.gba", 0xA1044, 0xA10B4 - 0xA1044
-    .global __15CursedToolState
-    .thumb_func
-__15CursedToolState:
-    .incbin "baserom_us.gba", 0xA10B4, 0xA1274 - 0xA10B4
-    .global IsCursed__C15CursedToolStateUi
-    .thumb_func
-IsCursed__C15CursedToolStateUi:
-    .incbin "baserom_us.gba", 0xA1274, 0xA129C - 0xA1274
-    .global HaveFoundAllTools__C15CursedToolState
-    .thumb_func
-HaveFoundAllTools__C15CursedToolState:
-    .incbin "baserom_us.gba", 0xA129C, 0xA1378 - 0xA129C
-    .word gCursedToolProgressLimits
-    .incbin "baserom_us.gba", 0xA137C, 0xA13B4 - 0xA137C
-    .global AdvanceEquippedDays__15CursedToolStateUi
-    .thumb_func
-AdvanceEquippedDays__15CursedToolStateUi:
-    .incbin "baserom_us.gba", 0xA13B4, 0xA13E4 - 0xA13B4
-    .global AttemptChurchRemoval__15CursedToolStateUi
-    .thumb_func
-AttemptChurchRemoval__15CursedToolStateUi:
-    .incbin "baserom_us.gba", 0xA13E4, 0xA1424 - 0xA13E4
-    .global AdvanceToolUses__15CursedToolStateUi
-    .thumb_func
-AdvanceToolUses__15CursedToolStateUi:
-    .incbin "baserom_us.gba", 0xA1424, 0xA1454 - 0xA1424
     .global __13MapPatchFlags
     .thumb_func
 __13MapPatchFlags:
