@@ -215,6 +215,8 @@ SECTIONS
         src/saibara.o(.text);
         src/van.o(.text);
         src/npc_collection.o(.text);
+        src/npc_locations.o(.text);
+        src/field_item_data.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

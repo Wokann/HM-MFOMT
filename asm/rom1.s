@@ -1,64 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global InitializeSouthTownNpcLocation1__FP13ActorLocationUi
+    .global __17CalendarSceneCoreP18GameStateSaveImage
     .thumb_func
-InitializeSouthTownNpcLocation1__FP13ActorLocationUi:
-    .incbin "baserom_jp.gba", 0xA63EC, 0xA64DC - 0xA63EC
-    .global InitializeSouthTownNpcLocation2__FP13ActorLocationUi
-    .thumb_func
-InitializeSouthTownNpcLocation2__FP13ActorLocationUi:
-    .incbin "baserom_jp.gba", 0xA64DC, 0xA65D8 - 0xA64DC
-    .global InitializeYodelRanchHouseNpcLocation__FP13ActorLocation
-    .thumb_func
-InitializeYodelRanchHouseNpcLocation__FP13ActorLocation:
-    .incbin "baserom_jp.gba", 0xA65D8, 0xA6638 - 0xA65D8
-    .global InitializeInnSecondFloorNpcLocation__FP13ActorLocation
-    .thumb_func
-InitializeInnSecondFloorNpcLocation__FP13ActorLocation:
-    .incbin "baserom_jp.gba", 0xA6638, 0xA6694 - 0xA6638
-    .global __14FieldItemState
-    .thumb_func
-__14FieldItemState:
-    .incbin "baserom_jp.gba", 0xA6694, 0xA6698 - 0xA6694
-    .global Reset__14FieldItemState
-    .thumb_func
-Reset__14FieldItemState:
-    .incbin "baserom_jp.gba", 0xA6698, 0xA6784 - 0xA6698
-    .global PickUp__14FieldItemStateUiRC3Boxi
-    .thumb_func
-PickUp__14FieldItemStateUiRC3Boxi:
-    .incbin "baserom_jp.gba", 0xA6784, 0xA67D4 - 0xA6784
-    .word gFieldItemRecords
-    .incbin "baserom_jp.gba", 0xA67D8, 0xA68E0 - 0xA67D8
-    .global ClearAvailability__14FieldItemStateUii
-    .thumb_func
-ClearAvailability__14FieldItemStateUii:
-    .incbin "baserom_jp.gba", 0xA68E0, 0xA6908 - 0xA68E0
-    .global GetRecord__C14FieldItemStateUi
-    .thumb_func
-GetRecord__C14FieldItemStateUi:
-    .incbin "baserom_jp.gba", 0xA6908, 0xA6940 - 0xA6908
-    .word gFieldItemRecords
-    .incbin "baserom_jp.gba", 0xA6944, 0xA696C - 0xA6944
-    .global Find__C14FieldItemStateUiRC3Boxi
-    .thumb_func
-Find__C14FieldItemStateUiRC3Boxi:
-    .incbin "baserom_jp.gba", 0xA696C, 0xA6AEC - 0xA696C
-    .word gFieldItemRecords
-    .incbin "baserom_jp.gba", 0xA6AF0, 0xA6B20 - 0xA6AF0
-    .global IsAvailable__C14FieldItemStateUii
-    .thumb_func
-IsAvailable__C14FieldItemStateUii:
-    .incbin "baserom_jp.gba", 0xA6B20, 0xA6B40 - 0xA6B20
-    .global GetResourceValue__C14FieldItemStateUi
-    .thumb_func
-GetResourceValue__C14FieldItemStateUi:
-    .incbin "baserom_jp.gba", 0xA6B40, 0xA6C10 - 0xA6B40
-    .global DecreaseResourceValue__14FieldItemStateUii
-    .thumb_func
-DecreaseResourceValue__14FieldItemStateUii:
-    .incbin "baserom_jp.gba", 0xA6C10, 0xA70AC - 0xA6C10
+__17CalendarSceneCoreP18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0xA6E58, 0xA70AC - 0xA6E58
     .word gCalendarUiIndexedResourceArchive
     .word gCalendarMarkerIndexedResourceArchive
     .word gUiHandCursorArchive
@@ -2019,64 +1965,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global InitializeSouthTownNpcLocation1__FP13ActorLocationUi
+    .global __17CalendarSceneCoreP18GameStateSaveImage
     .thumb_func
-InitializeSouthTownNpcLocation1__FP13ActorLocationUi:
-    .incbin "baserom_us.gba", 0xA69AC, 0xA6A9C - 0xA69AC
-    .global InitializeSouthTownNpcLocation2__FP13ActorLocationUi
-    .thumb_func
-InitializeSouthTownNpcLocation2__FP13ActorLocationUi:
-    .incbin "baserom_us.gba", 0xA6A9C, 0xA6B98 - 0xA6A9C
-    .global InitializeYodelRanchHouseNpcLocation__FP13ActorLocation
-    .thumb_func
-InitializeYodelRanchHouseNpcLocation__FP13ActorLocation:
-    .incbin "baserom_us.gba", 0xA6B98, 0xA6BF8 - 0xA6B98
-    .global InitializeInnSecondFloorNpcLocation__FP13ActorLocation
-    .thumb_func
-InitializeInnSecondFloorNpcLocation__FP13ActorLocation:
-    .incbin "baserom_us.gba", 0xA6BF8, 0xA6C54 - 0xA6BF8
-    .global __14FieldItemState
-    .thumb_func
-__14FieldItemState:
-    .incbin "baserom_us.gba", 0xA6C54, 0xA6C58 - 0xA6C54
-    .global Reset__14FieldItemState
-    .thumb_func
-Reset__14FieldItemState:
-    .incbin "baserom_us.gba", 0xA6C58, 0xA6D44 - 0xA6C58
-    .global PickUp__14FieldItemStateUiRC3Boxi
-    .thumb_func
-PickUp__14FieldItemStateUiRC3Boxi:
-    .incbin "baserom_us.gba", 0xA6D44, 0xA6D94 - 0xA6D44
-    .word gFieldItemRecords
-    .incbin "baserom_us.gba", 0xA6D98, 0xA6EA0 - 0xA6D98
-    .global ClearAvailability__14FieldItemStateUii
-    .thumb_func
-ClearAvailability__14FieldItemStateUii:
-    .incbin "baserom_us.gba", 0xA6EA0, 0xA6EC8 - 0xA6EA0
-    .global GetRecord__C14FieldItemStateUi
-    .thumb_func
-GetRecord__C14FieldItemStateUi:
-    .incbin "baserom_us.gba", 0xA6EC8, 0xA6F00 - 0xA6EC8
-    .word gFieldItemRecords
-    .incbin "baserom_us.gba", 0xA6F04, 0xA6F2C - 0xA6F04
-    .global Find__C14FieldItemStateUiRC3Boxi
-    .thumb_func
-Find__C14FieldItemStateUiRC3Boxi:
-    .incbin "baserom_us.gba", 0xA6F2C, 0xA70AC - 0xA6F2C
-    .word gFieldItemRecords
-    .incbin "baserom_us.gba", 0xA70B0, 0xA70E0 - 0xA70B0
-    .global IsAvailable__C14FieldItemStateUii
-    .thumb_func
-IsAvailable__C14FieldItemStateUii:
-    .incbin "baserom_us.gba", 0xA70E0, 0xA7100 - 0xA70E0
-    .global GetResourceValue__C14FieldItemStateUi
-    .thumb_func
-GetResourceValue__C14FieldItemStateUi:
-    .incbin "baserom_us.gba", 0xA7100, 0xA71D0 - 0xA7100
-    .global DecreaseResourceValue__14FieldItemStateUii
-    .thumb_func
-DecreaseResourceValue__14FieldItemStateUii:
-    .incbin "baserom_us.gba", 0xA71D0, 0xA766C - 0xA71D0
+__17CalendarSceneCoreP18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0xA7418, 0xA766C - 0xA7418
     .word gCalendarUiIndexedResourceArchive
     .word gCalendarMarkerIndexedResourceArchive
     .word gUiHandCursorArchive
