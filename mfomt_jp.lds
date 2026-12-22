@@ -246,6 +246,7 @@ SECTIONS
         src/shop_common.o(.text);
         src/ui_quantity_selector.o(.text);
         src/shop_ui.o(.text);
+        src/game_menu_panels.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

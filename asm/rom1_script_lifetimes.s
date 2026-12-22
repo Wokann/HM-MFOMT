@@ -148,7 +148,11 @@ EraseShopResourceSlotNodes:
     .global InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResourceSlotEntry
     .thumb_func
 InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResourceSlotEntry:
-    .incbin "baserom_jp.gba", 0xED6B4, 0xEDA1C - 0xED6B4
+    .incbin "baserom_jp.gba", 0xED6B4, 0xED8BC - 0xED6B4
+    .global ClearNodes__25GameSceneMenuCommandQueue
+    .thumb_func
+ClearNodes__25GameSceneMenuCommandQueue:
+    .incbin "baserom_jp.gba", 0xED8BC, 0xEDA1C - 0xED8BC
 .else
     .incbin "baserom_us.gba", 0xE9424, 0xE9430 - 0xE9424
     .global FormatUnsignedDecimal
@@ -297,5 +301,9 @@ EraseShopResourceSlotNodes:
     .global InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResourceSlotEntry
     .thumb_func
 InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResourceSlotEntry:
-    .incbin "baserom_us.gba", 0xEDBA4, 0xEDF0C - 0xEDBA4
+    .incbin "baserom_us.gba", 0xEDBA4, 0xEDDAC - 0xEDBA4
+    .global ClearNodes__25GameSceneMenuCommandQueue
+    .thumb_func
+ClearNodes__25GameSceneMenuCommandQueue:
+    .incbin "baserom_us.gba", 0xEDDAC, 0xEDF0C - 0xEDDAC
 .endif

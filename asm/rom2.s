@@ -234,7 +234,16 @@ __vt_28HarvestSpriteWateringUiScene:
     .incbin "baserom_jp.gba", 0xF05B0, 0xF05C0 - 0xF05B0
     .global __vt_14ShopScreenCore
 __vt_14ShopScreenCore:
-    .incbin "baserom_jp.gba", 0xF05C0, 0xF0660 - 0xF05C0
+    .incbin "baserom_jp.gba", 0xF05C0, 0xF05FC - 0xF05C0
+    .global __vt_19GameMenuSpritePanel
+__vt_19GameMenuSpritePanel:
+    .incbin "baserom_jp.gba", 0xF05FC, 0xF060C - 0xF05FC
+    .global __vt_20GameMenuTilemapPanel
+__vt_20GameMenuTilemapPanel:
+    .incbin "baserom_jp.gba", 0xF060C, 0xF061C - 0xF060C
+    .global __vt_13GameMenuPanel
+__vt_13GameMenuPanel:
+    .incbin "baserom_jp.gba", 0xF061C, 0xF0660 - 0xF061C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -469,5 +478,14 @@ __vt_28HarvestSpriteWateringUiScene:
     .incbin "baserom_us.gba", 0xF0AB0, 0xF0AC0 - 0xF0AB0
     .global __vt_14ShopScreenCore
 __vt_14ShopScreenCore:
-    .incbin "baserom_us.gba", 0xF0AC0, 0xF0B60 - 0xF0AC0
+    .incbin "baserom_us.gba", 0xF0AC0, 0xF0AFC - 0xF0AC0
+    .global __vt_19GameMenuSpritePanel
+__vt_19GameMenuSpritePanel:
+    .incbin "baserom_us.gba", 0xF0AFC, 0xF0B0C - 0xF0AFC
+    .global __vt_20GameMenuTilemapPanel
+__vt_20GameMenuTilemapPanel:
+    .incbin "baserom_us.gba", 0xF0B0C, 0xF0B1C - 0xF0B0C
+    .global __vt_13GameMenuPanel
+__vt_13GameMenuPanel:
+    .incbin "baserom_us.gba", 0xF0B1C, 0xF0B60 - 0xF0B1C
 .endif
