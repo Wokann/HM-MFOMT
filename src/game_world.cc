@@ -8,7 +8,9 @@
 #include <iterator>
 #include "game_state.hh"
 #include "field_item_data.hh"
+#include "constants/animations.h"
 #include "constants/calendar.h"
+#include "constants/entities.h"
 #include "constants/field.h"
 #include "constants/maps.h"
 #include "constants/songs.h"
@@ -26,6 +28,7 @@
 #include "map_data.hh"
 #include "world_runtime.hh"
 #include "scene_sprite.hh"
+#include "player_actor.hh"
 
 enum LargeObstacleQuadrant {
     OBSTACLE_TOP_LEFT,
@@ -321,4 +324,140 @@ bool GameSceneWorld::IsTimePaused() const
         && GetMapData(world.data.map.value->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
         return false;
     return true;
+}
+
+inline void WorldItemLandingGraphic::Reset(IndexedResourceProvider * resource, u32 index,
+    GameObject * world, Vec2 const & position)
+{
+    this->position = position;
+    sprite = nullptr;
+    timed = 0;
+    sprite = new GameSceneIndexedSprite(resource, index, world, 2, 3, false);
+}
+
+enum FarmMoleSlotState {
+    MOLE_INACTIVE,
+    MOLE_ACTIVE,
+    MOLE_PENDING,
+};
+
+enum FarmMolePhase {
+    MOLE_EMERGING,
+    MOLE_WAITING,
+    MOLE_FINISHING,
+};
+
+void GameSceneWorld::Update(GameObjectUpdateContext const & input)
+{
+    u32 previous_condition = GetFarmerFatigue(save->farmer);
+    if (dog_ball_removal_pending != 0) {
+        dog_ball_removal_pending = 0;
+        RemoveEntity(ENTITY_BALL);
+        save->farmer.ClearDogBallOwnership();
+        Location const & location = save->ball_location;
+        if (dog_ball_removal_missing_terrain == 0) {
+            GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
+            if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
+                save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
+                Vec2 position(location.x, location.y);
+                data.item_landing_graphic.Reset(GetObjectIconArchive(), 0x1B4, this, position);
+            } else {
+                GameSceneScriptRequest request;
+                QueueScript(
+                    request.Assign(EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
+            }
+        }
+    }
+
+    PlayerActor * player = static_cast<PlayerActor *>(GetEntity(ENTITY_PLAYER));
+    data.map->Update();
+    u32 environment = GetMapData(data.map.value->map_data_id)->environment;
+    u32 current_map = data.map.value->map;
+    bool minute_advanced = false;
+    if (!updates_suspended && !save->scripted_npc_control && environment == MAP_ENVIRONMENT_OUTDOOR_RULES && !player->IsClockPausedByAction()) {
+        if (calendar.Tick(25)) {
+            GameCalendar current = calendar.Value();
+            u32 hour = current.time.clock_hour;
+            u32 minute = current.time.clock_minute;
+            if (hour == 6 && minute == 0) {
+                if (!player->ChangeStaminaAndFatigue(0, 10)) {
+                    GameSceneScriptRequest request;
+                    QueueScript(
+                        request.Assign(EventScript_1049_SystemEvent_ReturnHomeAndAdvanceToNextDay, 0), 2);
+                }
+            } else {
+                UpdateWorldTimeOfDayPalettes(*this, hour, minute, 0);
+                if (hour == 20 && minute == 0) {
+                    scene->PlaySoundSequence(0, AUDIO_SFX_BELL);
+                    UpdateWorldBackgroundAudio(*this);
+                } else if (hour == 0 && minute == 0) {
+                    player->ChangeStaminaAndFatigue(0, 3);
+                } else if (hour == 2 && minute == 0) {
+                    player->ChangeStaminaAndFatigue(0, 4);
+                } else if (hour == 4 && minute == 0) {
+                    player->ChangeStaminaAndFatigue(0, 5);
+                }
+            }
+            minute_advanced = true;
+        }
+    }
+    AEntity ** entity = data.entities;
+    AEntity ** entity_end = data.entities + ARRAY_COUNT(data.entities);
+    EntityUpdateContext context(input.input, minute_advanced);
+    for (; entity != entity_end; ++entity) {
+        AEntity * const value = *entity;
+        if (value != nullptr) {
+            if (value->IsNormalUpdateSuspended())
+                value->UpdateWhileSuspended(context);
+            else if (environment == MAP_ENVIRONMENT_OUTDOOR_RULES || current_map == value->GetMap())
+                value->Update(context);
+        }
+    }
+    if (weather_effect.Get() != nullptr)
+        weather_effect->UpdateParticles();
+    if (data.sprite_effects.Get() != nullptr)
+        data.sprite_effects->Update();
+    for (u32 index = 0; index < ARRAY_COUNT(hill_seasonal_sprites); ++index) {
+        if (hill_seasonal_sprites[index].Get() != nullptr)
+            hill_seasonal_sprites[index]->UpdateAnimation();
+    }
+    for (u32 index = 0; index < ARRAY_COUNT(winter_and_fireplace_sprites); ++index) {
+        if (winter_and_fireplace_sprites[index].Get() != nullptr)
+            winter_and_fireplace_sprites[index]->UpdateAnimation();
+    }
+    for (u32 index = 0; index < ARRAY_COUNT(farm_moles); ++index) {
+        FarmMoleState & entry = farm_moles[index];
+        if (entry.State() != MOLE_ACTIVE)
+            continue;
+        switch (entry.status.phase) {
+        case MOLE_EMERGING:
+            if (entry.sprite->UpdateAnimation().flags.wrapped) {
+                entry.status.phase = MOLE_WAITING;
+                GameSceneIndexedSprite * sprite = entry.sprite.Get();
+                sprite->SetAnimation(ANIMATION_ID_2215);
+                entry.remaining_frames = 120;
+            }
+            break;
+        case MOLE_WAITING:
+            if (--entry.remaining_frames == 0) {
+                entry.status.phase = MOLE_FINISHING;
+                GameSceneIndexedSprite * sprite = entry.sprite.Get();
+                sprite->SetAnimation(ANIMATION_FARM_MOLE_HIT);
+            }
+            break;
+        case MOLE_FINISHING:
+            if (entry.sprite->UpdateAnimation().flags.wrapped) {
+                entry.status.state = MOLE_INACTIVE;
+                entry.sprite = nullptr;
+            }
+            break;
+        }
+    }
+    if (!updates_suspended) {
+        AEntity * player = data.entities[ENTITY_PLAYER];
+        SetWorldMapCameraPosition(data.map.value, player->GetQ16X() >> 16, player->GetQ16Y() >> 16);
+    }
+    if (GetFarmerFatigue(save->farmer) != previous_condition && scene->IsBackgroundMusicActive()
+        && !save->event_state.HasRegisteredEvents())
+        UpdateWorldBackgroundAudio(*this);
 }

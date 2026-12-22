@@ -267,6 +267,9 @@ void UpdateWorldBackgroundAudio(GameSceneWorld & world);
 void RefreshWorldVase(GameSceneWorld & world);
 
 TimeOfDayPeriod GetWorldTimeOfDayPeriod(GameSceneWorld & world, u32 hour);
+// Native palette/cache rebuild; force is a byte, not a new boolean restriction.
+void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minute, u8 force);
+
 // Release the old two owners first, then create the map/season variants.
 void RefreshWorldHillSeasonalSprites(GameSceneWorld & world);
 // The supported maps combine winter state and the three actual fireplace bits.

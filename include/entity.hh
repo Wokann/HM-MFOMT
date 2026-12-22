@@ -10,7 +10,17 @@
 
 struct GameObjectBase;
 struct Location;
-struct EntityUpdateContext;
+// The scene supplies the input object; the world adds a zero-or-one minute tick.
+// Native world/entity callers copy this pointer word and read the flag at +4.
+struct HardwareInputState;
+struct EntityUpdateContext {
+    HardwareInputState * input;
+    bool minute_advanced;
+
+    EntityUpdateContext(HardwareInputState * state, bool advanced)
+        : input(state), minute_advanced(advanced) {}
+};
+
 struct EntityDrawContext;
 struct AEntity;
 

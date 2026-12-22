@@ -1,11 +1,15 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x17C2C, 0x18F68 - 0x17C2C
+    .incbin "baserom_jp.gba", 0x182C0, 0x18F68 - 0x182C0
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_jp.gba", 0x18F6C, 0x19054 - 0x18F6C
     .word gFarmHouseUpgradeDrawPositions
-    .incbin "baserom_jp.gba", 0x19058, 0x1A8B8 - 0x19058
+    .incbin "baserom_jp.gba", 0x19058, 0x1A134 - 0x19058
+    .global UpdateWorldTimeOfDayPalettes
+    .thumb_func
+UpdateWorldTimeOfDayPalettes:
+    .incbin "baserom_jp.gba", 0x1A134, 0x1A8B8 - 0x1A134
     .global GetWorldTimeOfDayPeriod
     .thumb_func
 GetWorldTimeOfDayPeriod:
@@ -390,7 +394,11 @@ _._22EntityAuxiliarySprites:
     .global _._22GameSceneWeatherEffect
     .thumb_func
 _._22GameSceneWeatherEffect:
-    .incbin "baserom_jp.gba", 0x3B21C, 0x3B44C - 0x3B21C
+    .incbin "baserom_jp.gba", 0x3B21C, 0x3B41C - 0x3B21C
+    .global UpdateParticles__22GameSceneWeatherEffect
+    .thumb_func
+UpdateParticles__22GameSceneWeatherEffect:
+    .incbin "baserom_jp.gba", 0x3B41C, 0x3B44C - 0x3B41C
     .word gWorldWeatherParticleMotion
     .incbin "baserom_jp.gba", 0x3B450, 0x3B6CC - 0x3B450
     .word gText_SceneTextVariables_GreedyWitch
@@ -3611,7 +3619,11 @@ GetMapData:
     .global __19GameSceneSpriteBaseP14GameObjectBaseUii
     .thumb_func
 __19GameSceneSpriteBaseP14GameObjectBaseUii:
-    .incbin "baserom_jp.gba", 0xA93B4, 0xA9A00 - 0xA93B4
+    .incbin "baserom_jp.gba", 0xA93B4, 0xA9674 - 0xA93B4
+    .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib
+    .thumb_func
+__22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib:
+    .incbin "baserom_jp.gba", 0xA9674, 0xA9A00 - 0xA9674
     .word gMothersHillWaterSurfaceTileAnimation
     .word gMothersHillWaterfallTileAnimation
     .word gMothersHillHotSpringTileAnimation
@@ -3687,7 +3699,11 @@ __19GameSceneSpriteBaseP14GameObjectBaseUii:
     .global SetLocation__17GameSceneWorldMapRC8LocationiUiUi
     .thumb_func
 SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
-    .incbin "baserom_jp.gba", 0xAA350, 0xAACC0 - 0xAA350
+    .incbin "baserom_jp.gba", 0xAA350, 0xAA5D4 - 0xAA350
+    .global SetWorldMapCameraPosition
+    .thumb_func
+SetWorldMapCameraPosition:
+    .incbin "baserom_jp.gba", 0xAA5D4, 0xAACC0 - 0xAA5D4
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_jp.gba", 0xAACC8, 0xAACE8 - 0xAACC8
@@ -4000,7 +4016,11 @@ __18WorldSpriteEffectsP14GameObjectBasei:
     .global _._18WorldSpriteEffects
     .thumb_func
 _._18WorldSpriteEffects:
-    .incbin "baserom_jp.gba", 0xAFF70, 0xB1300 - 0xAFF70
+    .incbin "baserom_jp.gba", 0xAFF70, 0xB000C - 0xAFF70
+    .global Update__18WorldSpriteEffects
+    .thumb_func
+Update__18WorldSpriteEffects:
+    .incbin "baserom_jp.gba", 0xB000C, 0xB1300 - 0xB000C
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:
@@ -4923,11 +4943,15 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x17DB8, 0x190F4 - 0x17DB8
+    .incbin "baserom_us.gba", 0x1844C, 0x190F4 - 0x1844C
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_us.gba", 0x190F8, 0x191E0 - 0x190F8
     .word gFarmHouseUpgradeDrawPositions
-    .incbin "baserom_us.gba", 0x191E4, 0x1AA44 - 0x191E4
+    .incbin "baserom_us.gba", 0x191E4, 0x1A2C0 - 0x191E4
+    .global UpdateWorldTimeOfDayPalettes
+    .thumb_func
+UpdateWorldTimeOfDayPalettes:
+    .incbin "baserom_us.gba", 0x1A2C0, 0x1AA44 - 0x1A2C0
     .global GetWorldTimeOfDayPeriod
     .thumb_func
 GetWorldTimeOfDayPeriod:
@@ -5312,7 +5336,11 @@ _._22EntityAuxiliarySprites:
     .global _._22GameSceneWeatherEffect
     .thumb_func
 _._22GameSceneWeatherEffect:
-    .incbin "baserom_us.gba", 0x3B3A8, 0x3B5D8 - 0x3B3A8
+    .incbin "baserom_us.gba", 0x3B3A8, 0x3B5A8 - 0x3B3A8
+    .global UpdateParticles__22GameSceneWeatherEffect
+    .thumb_func
+UpdateParticles__22GameSceneWeatherEffect:
+    .incbin "baserom_us.gba", 0x3B5A8, 0x3B5D8 - 0x3B5A8
     .word gWorldWeatherParticleMotion
     .incbin "baserom_us.gba", 0x3B5DC, 0x3B858 - 0x3B5DC
     .word gText_SceneTextVariables_GreedyWitch
@@ -8540,7 +8568,11 @@ GetMapData:
     .global __19GameSceneSpriteBaseP14GameObjectBaseUii
     .thumb_func
 __19GameSceneSpriteBaseP14GameObjectBaseUii:
-    .incbin "baserom_us.gba", 0xA9974, 0xA9FC0 - 0xA9974
+    .incbin "baserom_us.gba", 0xA9974, 0xA9C34 - 0xA9974
+    .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib
+    .thumb_func
+__22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib:
+    .incbin "baserom_us.gba", 0xA9C34, 0xA9FC0 - 0xA9C34
     .word gMothersHillWaterSurfaceTileAnimation
     .word gMothersHillWaterfallTileAnimation
     .word gMothersHillHotSpringTileAnimation
@@ -8616,7 +8648,11 @@ __19GameSceneSpriteBaseP14GameObjectBaseUii:
     .global SetLocation__17GameSceneWorldMapRC8LocationiUiUi
     .thumb_func
 SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
-    .incbin "baserom_us.gba", 0xAA910, 0xAB280 - 0xAA910
+    .incbin "baserom_us.gba", 0xAA910, 0xAAB94 - 0xAA910
+    .global SetWorldMapCameraPosition
+    .thumb_func
+SetWorldMapCameraPosition:
+    .incbin "baserom_us.gba", 0xAAB94, 0xAB280 - 0xAAB94
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_us.gba", 0xAB288, 0xAB2A8 - 0xAB288
@@ -8929,7 +8965,11 @@ __18WorldSpriteEffectsP14GameObjectBasei:
     .global _._18WorldSpriteEffects
     .thumb_func
 _._18WorldSpriteEffects:
-    .incbin "baserom_us.gba", 0xB0530, 0xB18C0 - 0xB0530
+    .incbin "baserom_us.gba", 0xB0530, 0xB05CC - 0xB0530
+    .global Update__18WorldSpriteEffects
+    .thumb_func
+Update__18WorldSpriteEffects:
+    .incbin "baserom_us.gba", 0xB05CC, 0xB18C0 - 0xB05CC
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:
