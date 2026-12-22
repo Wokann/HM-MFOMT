@@ -61,7 +61,10 @@ PoultryFarmShopSceneCore::~PoultryFarmShopSceneCore()
 u32 PoultryFarmShopSceneCore::DrawCatalog()
 {
     u32 tile_row = 4;
-    ClearShopCatalogRows(*this);
+    // Keep the shop pointer in its original register across the catalog loop.
+    do {
+        ClearShopCatalogRows(*this);
+    } while (0);
 
     u32 index = 0;
     if (index < catalog.Size()) {

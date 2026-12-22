@@ -7,12 +7,14 @@
 static inline void ClearShopCatalogRows(ShopScreenCore & shop)
 {
     u32 * count_address = &shop.rows.count;
+    // The zero high half of the narrowed catalog size keeps the row count
+    // reload independent of the end iterator in agbcp.
+    u32 const offset = static_cast<u16>(shop.catalog.Size()) >> 16;
     ShopScreenRow * first_row = shop.rows.Begin();
     ShopScreenRow * last_row = shop.rows.End();
     ShopScreenRow * const stop = last_row;
     ShopScreenRow * current = first_row;
-    // Load the count independently of the end iterator.
-    asm("" : "+r"(count_address));
+    std::advance(count_address, offset);
     u32 const size = *count_address;
     do {
         ShopScreenRow * const entry = current;
