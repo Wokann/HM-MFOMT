@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x16E98, 0x172F8 - 0x16E98
+    .incbin "baserom_jp.gba", 0x17180, 0x172F8 - 0x17180
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_jp.gba", 0x17300, 0x1731C - 0x17300
@@ -173,7 +173,11 @@ SetMap__7AEntityUi:
     .word gPlayerToolSpiralRanks
     .incbin "baserom_jp.gba", 0x3004C, 0x30444 - 0x3004C
     .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_jp.gba", 0x30448, 0x323C8 - 0x30448
+    .incbin "baserom_jp.gba", 0x30448, 0x3234C - 0x30448
+    .global SetLocation__12AActorEntityRC13ActorLocation
+    .thumb_func
+SetLocation__12AActorEntityRC13ActorLocation:
+    .incbin "baserom_jp.gba", 0x3234C, 0x323C8 - 0x3234C
     .global SetAnimFacing__12AActorEntityUi
     .thumb_func
 SetAnimFacing__12AActorEntityUi:
@@ -3268,7 +3272,11 @@ __13MapPatchFlags:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_jp.gba", 0xA0F40, 0xA0F60 - 0xA0F40
     .word gMapDoorPatches
-    .incbin "baserom_jp.gba", 0xA0F64, 0xA106C - 0xA0F64
+    .incbin "baserom_jp.gba", 0xA0F64, 0xA1044 - 0xA0F64
+    .global IsActiveRomanceEvent__C14GameEventStateUs
+    .thumb_func
+IsActiveRomanceEvent__C14GameEventStateUs:
+    .incbin "baserom_jp.gba", 0xA1044, 0xA106C - 0xA1044
     .global __14GameEventState
     .thumb_func
 __14GameEventState:
@@ -3393,7 +3401,11 @@ CreateChild__13NpcCollectionRC8GameDate:
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
-    .incbin "baserom_jp.gba", 0xA5478, 0xA5728 - 0xA5478
+    .incbin "baserom_jp.gba", 0xA5478, 0xA5630 - 0xA5478
+    .global RecordChurchVisit__13NpcCollection
+    .thumb_func
+RecordChurchVisit__13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA5630, 0xA5728 - 0xA5630
     .global DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm
     .thumb_func
 DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
@@ -4808,7 +4820,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x17024, 0x17484 - 0x17024
+    .incbin "baserom_us.gba", 0x1730C, 0x17484 - 0x1730C
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_us.gba", 0x1748C, 0x174A8 - 0x1748C
@@ -4980,7 +4992,11 @@ SetMap__7AEntityUi:
     .word gPlayerToolSpiralRanks
     .incbin "baserom_us.gba", 0x301D8, 0x305D0 - 0x301D8
     .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_us.gba", 0x305D4, 0x32554 - 0x305D4
+    .incbin "baserom_us.gba", 0x305D4, 0x324D8 - 0x305D4
+    .global SetLocation__12AActorEntityRC13ActorLocation
+    .thumb_func
+SetLocation__12AActorEntityRC13ActorLocation:
+    .incbin "baserom_us.gba", 0x324D8, 0x32554 - 0x324D8
     .global SetAnimFacing__12AActorEntityUi
     .thumb_func
 SetAnimFacing__12AActorEntityUi:
@@ -8082,7 +8098,11 @@ __13MapPatchFlags:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_us.gba", 0xA1500, 0xA1520 - 0xA1500
     .word gMapDoorPatches
-    .incbin "baserom_us.gba", 0xA1524, 0xA162C - 0xA1524
+    .incbin "baserom_us.gba", 0xA1524, 0xA1604 - 0xA1524
+    .global IsActiveRomanceEvent__C14GameEventStateUs
+    .thumb_func
+IsActiveRomanceEvent__C14GameEventStateUs:
+    .incbin "baserom_us.gba", 0xA1604, 0xA162C - 0xA1604
     .global __14GameEventState
     .thumb_func
 __14GameEventState:
@@ -8207,7 +8227,11 @@ CreateChild__13NpcCollectionRC8GameDate:
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
-    .incbin "baserom_us.gba", 0xA5A38, 0xA5CE8 - 0xA5A38
+    .incbin "baserom_us.gba", 0xA5A38, 0xA5BF0 - 0xA5A38
+    .global RecordChurchVisit__13NpcCollection
+    .thumb_func
+RecordChurchVisit__13NpcCollection:
+    .incbin "baserom_us.gba", 0xA5BF0, 0xA5CE8 - 0xA5BF0
     .global DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm
     .thumb_func
 DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:

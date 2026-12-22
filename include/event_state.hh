@@ -45,7 +45,9 @@ struct GameEventState {
     u32 : 12;
     /* +59.4 */ u32 frisbee_tournament_player_dog_entry_selected : 1;
     u32 : 19;
-    u32 : 22;
+    u32 : 4;
+    /* +5C.4 */ u32 music_festival_active : 2;
+    u32 : 16;
     /* +5E.6 */ u32 fall_festival_horse_race_player_entry_selected : 1;
     u32 : 9;
     u8 unk_60[0xA0 - 0x60];

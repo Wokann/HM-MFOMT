@@ -32,6 +32,7 @@ struct AActorEntity : public AEntity
     /* vt+34 */ virtual u32 vfunc_34();
     /* vt+38 */ virtual void SetEventScript(i32 script_id);
 
+    void SetLocation(ActorLocation const & location);
     void SetAnimFacing(u32 facing);
     void SetAnim(u32 anim);
     void SetObjPriority(u32 priority);

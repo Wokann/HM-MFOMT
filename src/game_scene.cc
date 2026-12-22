@@ -2075,3 +2075,12 @@ void GameScene::CureAllSickLivestock()
             actor->CureSickness();
     }
 }
+
+void GameScene::RelocateEntityToMap(i32 entity_id, u32 map,
+    i32 x, i32 y, u32 facing)
+{
+    i32 target_x = x;
+    GameSceneState * current = state;
+    u32 target_map = map;
+    ApplyEntityLocation(current, entity_id, target_map, target_x, y, facing);
+}

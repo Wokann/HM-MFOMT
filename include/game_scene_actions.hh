@@ -3,12 +3,62 @@
 
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/vars.h"
 #include "prelude.h"
 
 struct GameSceneState;
 
 #include "game_scene_state.hh"
 #include "game_state.hh"
+#include <memory>
+
+static inline void ApplyEntityLocation(GameSceneState * current, i32 entity_id,
+    u32 map, i32 x, i32 y, u32 facing)
+{
+    if (entity_id <= ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3) {
+        AActorEntity * entity = static_cast<AActorEntity *>(
+            current->game_object->GetEntity(entity_id));
+        if (entity != nullptr) {
+            entity->SetLocation(ActorLocation(Location(map, x, y), facing));
+            entity->SuspendNormalUpdates();
+        }
+    } else {
+        AEntity * entity = current->game_object->GetEntity(entity_id);
+        if (entity != nullptr) {
+            entity->SetLocation(Location(map, x, y));
+            entity->SuspendNormalUpdates();
+        }
+    }
+
+    // Missing actors do not suppress the original player-map side effects.
+    if (entity_id == ENTITY_PLAYER) {
+        if (map == MAP_CHURCH
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_RICK_MARRIAGE_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_KAI_MARRIAGE_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_MARRIAGE_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_GRAY_MARRIAGE_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_DOCTOR_MARRIAGE_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE)
+            && current->save->event_state.music_festival_active != 1
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_BLACK_HEART_EVENT_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_PURPLE_HEART_EVENT_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_BLUE_HEART_EVENT_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_YELLOW_HEART_EVENT_STATE)
+            && !current->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_PROPOSAL_EVENT_STATE))
+            current->save->npcs.RecordChurchVisit();
+
+        i32 floor = 0;
+        if (map >= MAP_SPRING_MINE_FLOOR_1 && map <= MAP_SPRING_MINE_FLOOR_255)
+            floor = map - MAP_SPRING_MINE_FLOOR_0;
+        else if (map >= MAP_LAKE_MINE_FLOOR_1 && map <= MAP_LAKE_MINE_FLOOR_255)
+            floor = map - MAP_LAKE_MINE_FLOOR_0;
+
+        if (floor > 0)
+            UpdateDeepestMineFloor(current->save->farmer, floor);
+    }
+}
 
 static inline void RefreshSceneClock(GameSceneState * state)
 {

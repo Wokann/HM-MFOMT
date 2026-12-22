@@ -99,15 +99,14 @@ struct NpcCollection
     void DayUpdate(GameStateClock const & clock, GameEventState const & events,
         Farmer const & farmer, Farm const & farm);
 
+    void RecordChurchVisit();
     void CreateChild(GameDate const & date);
 
     WeddingDate const & GetWeddingDate() const;
 
-    /* +000 */ u32 paid_inn_order_count : 6;
-    /* +000 */ u32 unk_00_6 : 7;
-    /* +001 */ u32 library_second_floor_visit_count : 8;
-    /* +002 */ bool library_second_floor_visited_today : 1;
-    /* +002 */ u32 unk_02_6 : 3;
+    /* +000 */ u32 church_visit_count : 6;
+    /* +000 */ bool church_visited_today : 1;
+    /* +000 */ u32 unk_00_7 : 18;
     /* +003 */ bool has_child : 1;
     /* +003 */ u32 unk_03_2 : 3;
     /* +003 */ u32 : 3;
