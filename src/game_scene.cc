@@ -12,6 +12,8 @@
 #include "constants/entities.h"
 #include "constants/festivals.h"
 #include "constants/global.h"
+#include "constants/maps.h"
+#include "constants/mines.h"
 #include <memory>
 #include <new>
 #include <stdlib.h>
@@ -1535,4 +1537,183 @@ i32 GameScene::IsPresentedItemGiftWrapped()
 {
     return static_cast<PlayerActor *>(state->game_object->GetEntity(
         ENTITY_PLAYER))->IsPresentedItemGiftWrapped();
+}
+
+struct OccupiedMineTiles {
+    OccupiedMineTiles() : count(0) {}
+
+    MineFloorPosition * End()
+    {
+        return slots + count;
+    }
+
+    ~OccupiedMineTiles()
+    {
+        std::destroy(slots, End());
+    }
+
+    void Append(i32 column, i32 row)
+    {
+        MineFloorPosition position;
+        position.Set(column, row);
+        if (count < ARRAY_COUNT(slots)) {
+            new (End()) MineFloorPosition(position);
+            ++count;
+        }
+    }
+
+    u32 count;
+    MineFloorPosition slots[MINE_EXCLUDED_POSITION_COUNT];
+};
+
+static inline bool IsEntityOnMineFloor(AEntity const * entity, i32 mine_kind, u32 floor)
+{
+    i32 map = entity->GetMap();
+    if (mine_kind == MINE_SPRING && map >= MAP_SPRING_MINE_FLOOR_0
+        && map <= MAP_SPRING_MINE_FLOOR_255) {
+        if (floor == map - MAP_SPRING_MINE_FLOOR_0)
+            return true;
+    } else if (mine_kind == MINE_LAKE && map >= MAP_LAKE_MINE_FLOOR_0
+        && map <= MAP_LAKE_MINE_FLOOR_255) {
+        if (floor == map - MAP_LAKE_MINE_FLOOR_0)
+            return true;
+    }
+    return false;
+}
+
+extern "C" void GenerateMineFloorLayout(GameScene * scene, i32 mine_kind, i32 depth)
+{
+    u32 floor = static_cast<u32>(depth);
+    GameSceneState * state = scene->state;
+    OccupiedMineTiles positions;
+
+    AEntity * basket = state->game_object->GetEntity(ENTITY_BASKET);
+    if (basket != nullptr && IsEntityOnMineFloor(basket, mine_kind, floor)) {
+        Box box = basket->GetBox();
+        positions.Append(box.x1 / 8, box.y1 / 8);
+        positions.Append(box.x2 / 8, box.y1 / 8);
+        positions.Append(box.x1 / 8, box.y2 / 8);
+        positions.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    AEntity * dog = state->game_object->GetEntity(ENTITY_FARM_DOG);
+    if (dog != nullptr && IsEntityOnMineFloor(dog, mine_kind, floor)) {
+        Box box = dog->GetBox();
+        positions.Append(box.x1 / 8, box.y1 / 8);
+        positions.Append(box.x2 / 8, box.y1 / 8);
+        positions.Append(box.x1 / 8, box.y2 / 8);
+        positions.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    AEntity * ball = state->game_object->GetEntity(ENTITY_BALL);
+    if (ball != nullptr && IsEntityOnMineFloor(ball, mine_kind, floor)) {
+        Box box = ball->GetBox();
+        positions.Append(box.x1 / 8, box.y1 / 8);
+        positions.Append(box.x2 / 8, box.y1 / 8);
+        positions.Append(box.x1 / 8, box.y2 / 8);
+        positions.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    MineFloorPosition const * input = positions.count == 0 ? nullptr : positions.slots;
+    state->save->mine_floor.GenerateLayout(mine_kind, floor, input, positions.count);
+}
+
+static inline i32 MineCellToPixels(u8 cell, i32 origin)
+{
+    return cell * (8 << MINE_TILES_PER_CELL_SHIFT) + origin * 8;
+}
+
+static inline MineFloorPosition GenerateMineLanding(GameSceneState * state, i32 mine_kind, u32 floor)
+{
+    OccupiedMineTiles occupied;
+
+    AEntity * basket = state->game_object->GetEntity(ENTITY_BASKET);
+    if (basket != nullptr && IsEntityOnMineFloor(basket, mine_kind, floor)) {
+        Box box = basket->GetBox();
+        occupied.Append(box.x1 / 8, box.y1 / 8);
+        occupied.Append(box.x2 / 8, box.y1 / 8);
+        occupied.Append(box.x1 / 8, box.y2 / 8);
+        occupied.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    AEntity * dog = state->game_object->GetEntity(ENTITY_FARM_DOG);
+    if (dog != nullptr && IsEntityOnMineFloor(dog, mine_kind, floor)) {
+        Box box = dog->GetBox();
+        occupied.Append(box.x1 / 8, box.y1 / 8);
+        occupied.Append(box.x2 / 8, box.y1 / 8);
+        occupied.Append(box.x1 / 8, box.y2 / 8);
+        occupied.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    AEntity * ball = state->game_object->GetEntity(ENTITY_BALL);
+    if (ball != nullptr && IsEntityOnMineFloor(ball, mine_kind, floor)) {
+        Box box = ball->GetBox();
+        occupied.Append(box.x1 / 8, box.y1 / 8);
+        occupied.Append(box.x2 / 8, box.y1 / 8);
+        occupied.Append(box.x1 / 8, box.y2 / 8);
+        occupied.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    MineFloorPosition const * input = nullptr;
+    u32 count = occupied.count;
+    if (count != 0)
+        input = occupied.slots;
+
+    return state->save->mine_floor.GenerateLayout(mine_kind, floor, input, count);
+}
+
+extern "C" void DescendMineFloor(GameScene * scene)
+{
+    GameSceneState * state = scene->state;
+    u32 map = state->game_object->vfunc_14();
+    MineFloorPosition entrance;
+    entrance.Set(0, 0);
+    u32 next_map;
+
+    if (map - MAP_SPRING_MINE_FLOOR_0 <= MAP_SPRING_MINE_FLOOR_255 - MAP_SPRING_MINE_FLOOR_0) {
+        next_map = map + 1;
+        u32 floor = next_map - MAP_SPRING_MINE_FLOOR_0;
+        entrance = GenerateMineLanding(state, MINE_SPRING, floor);
+    } else if (map - MAP_LAKE_MINE_FLOOR_0 <= MAP_LAKE_MINE_FLOOR_255 - MAP_LAKE_MINE_FLOOR_0) {
+        next_map = map + 1;
+        u32 floor = next_map - MAP_LAKE_MINE_FLOOR_0;
+        entrance = GenerateMineLanding(state, MINE_LAKE, floor);
+    } else {
+        return;
+    }
+
+    i32 x;
+    i32 y;
+    // The original dispatch keeps a jump table even though all layouts use the same grid.
+    switch (state->save->mine_floor.GetLayoutKind()) {
+    case MINE_LAYOUT_TOP_FLOOR:
+        x = MineCellToPixels(entrance.column, MINE_FIRST_TILE_COLUMN);
+        y = MineCellToPixels(entrance.row, MINE_FIRST_TILE_ROW);
+        break;
+    case MINE_LAYOUT_LARGE:
+        x = MineCellToPixels(entrance.column, MINE_FIRST_TILE_COLUMN);
+        y = MineCellToPixels(entrance.row, MINE_FIRST_TILE_ROW);
+        break;
+    case MINE_LAYOUT_MEDIUM:
+        x = MineCellToPixels(entrance.column, MINE_FIRST_TILE_COLUMN);
+        y = MineCellToPixels(entrance.row, MINE_FIRST_TILE_ROW);
+        break;
+    case MINE_LAYOUT_SMALL:
+        x = MineCellToPixels(entrance.column, MINE_FIRST_TILE_COLUMN);
+        y = MineCellToPixels(entrance.row, MINE_FIRST_TILE_ROW);
+        break;
+    case MINE_LAYOUT_LAKE_B9:
+        x = MineCellToPixels(entrance.column, MINE_FIRST_TILE_COLUMN);
+        y = MineCellToPixels(entrance.row, MINE_FIRST_TILE_ROW);
+        break;
+    default:
+        return;
+    }
+
+    x += 8;
+    y += 8;
+    state->game_object->ChangeMap(Location(next_map, x, y), true);
+    RefreshSceneNpcSchedules(state);
+    u8 facing = FACING_DOWN;
+    RelocateEntityToMap(state, ENTITY_PLAYER, state->game_object->vfunc_14(), x, y, facing);
 }

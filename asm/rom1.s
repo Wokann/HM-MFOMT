@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x158A4, 0x172F8 - 0x158A4
+    .incbin "baserom_jp.gba", 0x1664C, 0x172F8 - 0x1664C
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_jp.gba", 0x17300, 0x1731C - 0x17300
@@ -3253,7 +3253,11 @@ __14FishingRecords:
     .global __14MineFloorState
     .thumb_func
 __14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA1A54, 0xA1E30 - 0xA1A54
+    .incbin "baserom_jp.gba", 0xA1A54, 0xA1AFC - 0xA1A54
+    .global GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi
+    .thumb_func
+GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi:
+    .incbin "baserom_jp.gba", 0xA1AFC, 0xA1E30 - 0xA1AFC
     .word gSpringMineBuriedItemWeights
     .word gSpringMineBuriedItemCodes
     .incbin "baserom_jp.gba", 0xA1E38, 0xA1F30 - 0xA1E38
@@ -3267,7 +3271,11 @@ __14MineFloorState:
     .word gLakeMineRockItemCodes
     .incbin "baserom_jp.gba", 0xA22C4, 0xA2360 - 0xA22C4
     .word gLakeMineRockItemWeights
-    .incbin "baserom_jp.gba", 0xA2364, 0xA2CC0 - 0xA2364
+    .incbin "baserom_jp.gba", 0xA2364, 0xA2468 - 0xA2364
+    .global GetLayoutKind__C14MineFloorState
+    .thumb_func
+GetLayoutKind__C14MineFloorState:
+    .incbin "baserom_jp.gba", 0xA2468, 0xA2CC0 - 0xA2468
     .word gMineFloorSoilTilemap
     .incbin "baserom_jp.gba", 0xA2CC4, 0xA2CC8 - 0xA2CC4
     .word gMineFloorDugSoilTilemap
@@ -4768,7 +4776,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x15A30, 0x17484 - 0x15A30
+    .incbin "baserom_us.gba", 0x167D8, 0x17484 - 0x167D8
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_us.gba", 0x1748C, 0x174A8 - 0x1748C
@@ -8027,7 +8035,11 @@ __14FishingRecords:
     .global __14MineFloorState
     .thumb_func
 __14MineFloorState:
-    .incbin "baserom_us.gba", 0xA2014, 0xA23F0 - 0xA2014
+    .incbin "baserom_us.gba", 0xA2014, 0xA20BC - 0xA2014
+    .global GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi
+    .thumb_func
+GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi:
+    .incbin "baserom_us.gba", 0xA20BC, 0xA23F0 - 0xA20BC
     .word gSpringMineBuriedItemWeights
     .word gSpringMineBuriedItemCodes
     .incbin "baserom_us.gba", 0xA23F8, 0xA24F0 - 0xA23F8
@@ -8041,7 +8053,11 @@ __14MineFloorState:
     .word gLakeMineRockItemCodes
     .incbin "baserom_us.gba", 0xA2884, 0xA2920 - 0xA2884
     .word gLakeMineRockItemWeights
-    .incbin "baserom_us.gba", 0xA2924, 0xA3280 - 0xA2924
+    .incbin "baserom_us.gba", 0xA2924, 0xA2A28 - 0xA2924
+    .global GetLayoutKind__C14MineFloorState
+    .thumb_func
+GetLayoutKind__C14MineFloorState:
+    .incbin "baserom_us.gba", 0xA2A28, 0xA3280 - 0xA2A28
     .word gMineFloorSoilTilemap
     .incbin "baserom_us.gba", 0xA3284, 0xA3288 - 0xA3284
     .word gMineFloorDugSoilTilemap

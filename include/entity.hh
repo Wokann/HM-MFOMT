@@ -4,12 +4,12 @@
 #include "constants/maps.h"
 #include "prelude.h"
 
-#include "actor.hh"
+#include "actor.hh" // TODO: move Location
 #include "smart_ptr.hh"
+#include "unknown_types.hh"
 
 struct GameObjectBase;
 struct Location;
-struct Box;
 struct EntityUpdateContext;
 struct EntityDrawContext;
 struct AEntity;
