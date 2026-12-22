@@ -759,5 +759,3 @@ u8 const gFarmMapScreenMailboxStylePalettes[] ALIGN(1) = {
     0x05, 0x01, 0x01,
     0x00, 0x00, 0x00,
 };
-
-extern char const gRecordsScreenBadAlloc[] = "bad_alloc";

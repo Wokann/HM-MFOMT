@@ -160,6 +160,7 @@ SECTIONS
         src/animal_festival_selection.o(.text);
         src/new_game_birthday_input.o(.text);
         src/farm_map_screen.o(.text);
+        src/records_screen.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

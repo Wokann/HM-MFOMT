@@ -1,122 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x744F8, 0x74840 - 0x744F8
-    .word gText_Records_FarmDegree
-    .incbin "baserom_jp.gba", 0x74844, 0x7484C - 0x74844
-    .word gText_Records_Girl
-    .incbin "baserom_jp.gba", 0x74850, 0x749B0 - 0x74850
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x749B4, 0x74CA0 - 0x749B4
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .incbin "baserom_jp.gba", 0x74CA8, 0x74DAC - 0x74CA8
-    .word gFarmStatusHarvestGoddessPortraitTiles
-    .word gFarmStatusHarvestGoddessPortraitPalette
-    .incbin "baserom_jp.gba", 0x74DB4, 0x75354 - 0x74DB4
-    .word gFarmStatusRedRingIconTiles
-    .word gFarmStatusRedRingIconPalette
-    .incbin "baserom_jp.gba", 0x7535C, 0x75494 - 0x7535C
-    .word gFarmStatusFarmerPortraitTiles
-    .word gFarmStatusFarmerPortraitPalette
-    .incbin "baserom_jp.gba", 0x7549C, 0x7588C - 0x7549C
-    .word gText_Records_NumberShipped
-    .incbin "baserom_jp.gba", 0x75890, 0x75898 - 0x75890
-    .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_jp.gba", 0x7589C, 0x75A54 - 0x7589C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x75A58, 0x75EB4 - 0x75A58
-    .word gText_Records_Fishing
-    .incbin "baserom_jp.gba", 0x75EB8, 0x75EC0 - 0x75EB8
-    .word gText_Records_Name
-    .incbin "baserom_jp.gba", 0x75EC4, 0x76064 - 0x75EC4
-    .word gText_Records_MaximumSize
-    .incbin "baserom_jp.gba", 0x76068, 0x76190 - 0x76068
-    .word gText_Records_Results
-    .incbin "baserom_jp.gba", 0x76194, 0x762B8 - 0x76194
-    .word gText_Records_FishUnit
-    .incbin "baserom_jp.gba", 0x762BC, 0x763E0 - 0x762BC
-    .word gText_Records_MeterUnit
-    .incbin "baserom_jp.gba", 0x763E4, 0x7650C - 0x763E4
-    .word gText_Records_CentimeterUnit
-    .incbin "baserom_jp.gba", 0x76510, 0x76634 - 0x76510
-    .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_jp.gba", 0x76638, 0x767C8 - 0x76638
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x767CC, 0x76AB4 - 0x767CC
-    .word gText_Records_Separator
-    .incbin "baserom_jp.gba", 0x76AB8, 0x76EE0 - 0x76AB8
-    .word gText_Records_Other
-    .incbin "baserom_jp.gba", 0x76EE4, 0x76EEC - 0x76EE4
-    .word gText_Records_MiniGameRecords
-    .incbin "baserom_jp.gba", 0x76EF0, 0x77230 - 0x76EF0
-    .word gText_Records_Harvest
-    .incbin "baserom_jp.gba", 0x77234, 0x77358 - 0x77234
-    .word gText_Records_AnimalHusbandry
-    .incbin "baserom_jp.gba", 0x7735C, 0x77480 - 0x7735C
-    .word gText_Records_Watering
-    .incbin "baserom_jp.gba", 0x77484, 0x775A8 - 0x77484
-    .word gText_Records_Frisbee
-    .incbin "baserom_jp.gba", 0x775AC, 0x776CC - 0x775AC
-    .word gText_Records_Points
-    .incbin "baserom_jp.gba", 0x776D0, 0x777F0 - 0x776D0
-    .word gText_Records_MeterUnit
-    .incbin "baserom_jp.gba", 0x777F4, 0x77918 - 0x777F4
-    .word gText_Records_CentimeterUnit
-    .incbin "baserom_jp.gba", 0x7791C, 0x77A3C - 0x7791C
-    .word gText_Records_SecondsUnit
-    .incbin "baserom_jp.gba", 0x77A40, 0x77E08 - 0x77A40
-    .word gActorIndexedResourceArchive
-    .word gCommonIndexedResourceArchive
-    .word gRecordsScreenMinigameTaskResources
-    .incbin "baserom_jp.gba", 0x77E14, 0x77E18 - 0x77E14
-    .word gAnimalFestivalIcon09Tiles
-    .word gAnimalFestivalIcon09Palette
-    .incbin "baserom_jp.gba", 0x77E20, 0x77E24 - 0x77E20
-    .word gText_Records_IncomeExpenses
-    .incbin "baserom_jp.gba", 0x77E28, 0x77F60 - 0x77E28
-    .word gText_Records_HighestAmount
-    .incbin "baserom_jp.gba", 0x77F64, 0x78090 - 0x77F64
-    .word gText_Records_Earned
-    .incbin "baserom_jp.gba", 0x78094, 0x781C0 - 0x78094
-    .word gText_Records_Used
-    .incbin "baserom_jp.gba", 0x781C4, 0x782EC - 0x781C4
-    .word gText_Records_GoldUnit
-    .incbin "baserom_jp.gba", 0x782F0, 0x786C0 - 0x782F0
-    .word gText_Records_LongestLivingAnimal
-    .incbin "baserom_jp.gba", 0x786C4, 0x787EC - 0x786C4
-    .word gText_Records_Chicken
-    .incbin "baserom_jp.gba", 0x787F0, 0x78918 - 0x787F0
-    .word gText_Records_Cow
-    .incbin "baserom_jp.gba", 0x7891C, 0x78A44 - 0x7891C
-    .word gText_Records_Sheep
-    .incbin "baserom_jp.gba", 0x78A48, 0x78B70 - 0x78A48
-    .word gText_Records_YearsUnit
-    .incbin "baserom_jp.gba", 0x78B74, 0x78CA0 - 0x78B74
-    .word gText_Records_MonthsUnit
-    .incbin "baserom_jp.gba", 0x78CA4, 0x78DCC - 0x78CA4
-    .word gText_Records_DaysUnit
-    .incbin "baserom_jp.gba", 0x78DD0, 0x78FCC - 0x78DD0
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .incbin "baserom_jp.gba", 0x78FD4, 0x791C4 - 0x78FD4
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .incbin "baserom_jp.gba", 0x791CC, 0x793BC - 0x791CC
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .incbin "baserom_jp.gba", 0x793C4, 0x79540 - 0x793C4
-    .word gText_Records_MineDepth
-    .incbin "baserom_jp.gba", 0x79544, 0x79670 - 0x79544
-    .word gText_Records_BelowGround
-    .incbin "baserom_jp.gba", 0x79674, 0x7979C - 0x79674
-    .word gText_Records_FloorUnit
-    .incbin "baserom_jp.gba", 0x797A0, 0x7995C - 0x797A0
-    .word gText_Records_MolesWhacked
-    .incbin "baserom_jp.gba", 0x79960, 0x79A88 - 0x79960
-    .word gText_Records_FishUnit
-    .incbin "baserom_jp.gba", 0x79A8C, 0x7A0F4 - 0x79A8C
-    .word gRecordsScreenMinigameTaskResources
     .global __22ResourceSpriteRenderer
     .thumb_func
 __22ResourceSpriteRenderer:
@@ -181,7 +65,11 @@ GetScrollMenuPosition:
     .global __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc
     .thumb_func
 __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc:
-    .incbin "baserom_jp.gba", 0x7B648, 0x7B8CC - 0x7B648
+    .incbin "baserom_jp.gba", 0x7B648, 0x7B830 - 0x7B648
+    .global _._14ScrollMenuPage
+    .thumb_func
+_._14ScrollMenuPage:
+    .incbin "baserom_jp.gba", 0x7B830, 0x7B8CC - 0x7B830
     .global Draw__14ScrollMenuPage
     .thumb_func
 Draw__14ScrollMenuPage:
@@ -1581,7 +1469,23 @@ GetMoneyAccountDailyRecord:
     .global GetMoneyAccountSeasonalRecord
     .thumb_func
 GetMoneyAccountSeasonalRecord:
-    .incbin "baserom_jp.gba", 0x9F9E4, 0x9FAC0 - 0x9F9E4
+    .incbin "baserom_jp.gba", 0x9F9E4, 0x9FA08 - 0x9F9E4
+    .global GetMoneyAccountMaximumDailyIncome
+    .thumb_func
+GetMoneyAccountMaximumDailyIncome:
+    .incbin "baserom_jp.gba", 0x9FA08, 0x9FA30 - 0x9FA08
+    .global GetMoneyAccountMaximumDailyExpense
+    .thumb_func
+GetMoneyAccountMaximumDailyExpense:
+    .incbin "baserom_jp.gba", 0x9FA30, 0x9FA5C - 0x9FA30
+    .global GetMoneyAccountMaximumSeasonalIncome
+    .thumb_func
+GetMoneyAccountMaximumSeasonalIncome:
+    .incbin "baserom_jp.gba", 0x9FA5C, 0x9FA84 - 0x9FA5C
+    .global GetMoneyAccountMaximumSeasonalExpense
+    .thumb_func
+GetMoneyAccountMaximumSeasonalExpense:
+    .incbin "baserom_jp.gba", 0x9FA84, 0x9FAC0 - 0x9FA84
     .global GetLocation__C5Actor
     .thumb_func
 GetLocation__C5Actor:
@@ -2019,7 +1923,15 @@ GetCatchCount__C14FishingRecordsUi:
     .global GetMaximumSize__C14FishingRecordsUi
     .thumb_func
 GetMaximumSize__C14FishingRecordsUi:
-    .incbin "baserom_jp.gba", 0xA19E8, 0xA1A50 - 0xA19E8
+    .incbin "baserom_jp.gba", 0xA19E8, 0xA19F4 - 0xA19E8
+    .global GetKingFishIconId__C14FishingRecordsUi
+    .thumb_func
+GetKingFishIconId__C14FishingRecordsUi:
+    .incbin "baserom_jp.gba", 0xA19F4, 0xA1A44 - 0xA19F4
+    .global GetName__C14FishingRecordsUi
+    .thumb_func
+GetName__C14FishingRecordsUi:
+    .incbin "baserom_jp.gba", 0xA1A44, 0xA1A50 - 0xA1A44
     .word gFishingRecordNames
     .global __14MineFloorState
     .thumb_func
@@ -3601,7 +3513,19 @@ UpdateUiTextStream:
     .word gWateringSpriteMotionResourceIndices
     .incbin "baserom_jp.gba", 0xCD4D8, 0xCD4EC - 0xCD4D8
     .word gWateringInstructionPortraits
-    .incbin "baserom_jp.gba", 0xCD4F0, 0xCD978 - 0xCD4F0
+    .incbin "baserom_jp.gba", 0xCD4F0, 0xCD8D0 - 0xCD4F0
+    .global InitializeFarmDegree
+    .thumb_func
+InitializeFarmDegree:
+    .incbin "baserom_jp.gba", 0xCD8D0, 0xCD8D4 - 0xCD8D0
+    .global GetFarmDegreeScore
+    .thumb_func
+GetFarmDegreeScore:
+    .incbin "baserom_jp.gba", 0xCD8D4, 0xCD96C - 0xCD8D4
+    .global GetFarmDegreeLabel
+    .thumb_func
+GetFarmDegreeLabel:
+    .incbin "baserom_jp.gba", 0xCD96C, 0xCD978 - 0xCD96C
     .word gFarmDegreeLabels
     .incbin "baserom_jp.gba", 0xCD97C, 0xCFAA0 - 0xCD97C
     .word gUiNavigationArrowArchive
@@ -4223,122 +4147,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x74910, 0x74C58 - 0x74910
-    .word gText_Records_FarmDegree
-    .incbin "baserom_us.gba", 0x74C5C, 0x74C64 - 0x74C5C
-    .word gText_Records_Points
-    .incbin "baserom_us.gba", 0x74C68, 0x74DC8 - 0x74C68
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x74DCC, 0x750B8 - 0x74DCC
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .incbin "baserom_us.gba", 0x750C0, 0x751C4 - 0x750C0
-    .word gFarmStatusHarvestGoddessPortraitTiles
-    .word gFarmStatusHarvestGoddessPortraitPalette
-    .incbin "baserom_us.gba", 0x751CC, 0x7576C - 0x751CC
-    .word gFarmStatusRedRingIconTiles
-    .word gFarmStatusRedRingIconPalette
-    .incbin "baserom_us.gba", 0x75774, 0x758AC - 0x75774
-    .word gFarmStatusFarmerPortraitTiles
-    .word gFarmStatusFarmerPortraitPalette
-    .incbin "baserom_us.gba", 0x758B4, 0x75CA4 - 0x758B4
-    .word gText_Records_NumberShipped
-    .incbin "baserom_us.gba", 0x75CA8, 0x75CB0 - 0x75CA8
-    .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_us.gba", 0x75CB4, 0x75E6C - 0x75CB4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x75E70, 0x762CC - 0x75E70
-    .word gText_Records_Fishing
-    .incbin "baserom_us.gba", 0x762D0, 0x762D8 - 0x762D0
-    .word gText_Records_Name
-    .incbin "baserom_us.gba", 0x762DC, 0x7647C - 0x762DC
-    .word gText_Records_MaximumSize
-    .incbin "baserom_us.gba", 0x76480, 0x765A8 - 0x76480
-    .word gText_Records_Results
-    .incbin "baserom_us.gba", 0x765AC, 0x766D4 - 0x765AC
-    .word gText_Records_FishUnit
-    .incbin "baserom_us.gba", 0x766D8, 0x767FC - 0x766D8
-    .word gText_Records_MeterUnit
-    .incbin "baserom_us.gba", 0x76800, 0x76928 - 0x76800
-    .word gText_Records_CentimeterUnit
-    .incbin "baserom_us.gba", 0x7692C, 0x76A50 - 0x7692C
-    .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_us.gba", 0x76A54, 0x76BE4 - 0x76A54
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x76BE8, 0x76ED0 - 0x76BE8
-    .word gText_Records_Separator
-    .incbin "baserom_us.gba", 0x76ED4, 0x772FC - 0x76ED4
-    .word gText_Records_Other
-    .incbin "baserom_us.gba", 0x77300, 0x77308 - 0x77300
-    .word gText_Records_MiniGameRecords
-    .incbin "baserom_us.gba", 0x7730C, 0x7764C - 0x7730C
-    .word gText_Records_Harvest
-    .incbin "baserom_us.gba", 0x77650, 0x77774 - 0x77650
-    .word gText_Records_AnimalHusbandry
-    .incbin "baserom_us.gba", 0x77778, 0x7789C - 0x77778
-    .word gText_Records_Watering
-    .incbin "baserom_us.gba", 0x778A0, 0x779C4 - 0x778A0
-    .word gText_Records_Frisbee
-    .incbin "baserom_us.gba", 0x779C8, 0x77AE8 - 0x779C8
-    .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_us.gba", 0x77AEC, 0x77C0C - 0x77AEC
-    .word gText_Records_MeterUnit
-    .incbin "baserom_us.gba", 0x77C10, 0x77D34 - 0x77C10
-    .word gText_Records_CentimeterUnit
-    .incbin "baserom_us.gba", 0x77D38, 0x77E5C - 0x77D38
-    .word gText_Records_SecondsUnit
-    .incbin "baserom_us.gba", 0x77E60, 0x78228 - 0x77E60
-    .word gActorIndexedResourceArchive
-    .word gCommonIndexedResourceArchive
-    .word gRecordsScreenMinigameTaskResources
-    .incbin "baserom_us.gba", 0x78234, 0x78238 - 0x78234
-    .word gAnimalFestivalIcon09Tiles
-    .word gAnimalFestivalIcon09Palette
-    .incbin "baserom_us.gba", 0x78240, 0x78244 - 0x78240
-    .word gText_Records_IncomeExpenses
-    .incbin "baserom_us.gba", 0x78248, 0x78380 - 0x78248
-    .word gText_Records_HighestAmount
-    .incbin "baserom_us.gba", 0x78384, 0x784B0 - 0x78384
-    .word gText_Records_Earned
-    .incbin "baserom_us.gba", 0x784B4, 0x785E0 - 0x784B4
-    .word gText_Records_Used
-    .incbin "baserom_us.gba", 0x785E4, 0x7870C - 0x785E4
-    .word gText_Records_GoldUnit
-    .incbin "baserom_us.gba", 0x78710, 0x78AE0 - 0x78710
-    .word gText_Records_LongestLivingAnimal
-    .incbin "baserom_us.gba", 0x78AE4, 0x78C10 - 0x78AE4
-    .word gText_Records_Chicken
-    .incbin "baserom_us.gba", 0x78C14, 0x78D40 - 0x78C14
-    .word gText_Records_Cow
-    .incbin "baserom_us.gba", 0x78D44, 0x78E70 - 0x78D44
-    .word gText_Records_Sheep
-    .incbin "baserom_us.gba", 0x78E74, 0x78FA0 - 0x78E74
-    .word gText_Records_YearsUnit
-    .incbin "baserom_us.gba", 0x78FA4, 0x790CC - 0x78FA4
-    .word gText_Records_MonthsUnit
-    .incbin "baserom_us.gba", 0x790D0, 0x791F8 - 0x790D0
-    .word gText_Records_DaysUnit
-    .incbin "baserom_us.gba", 0x791FC, 0x793F8 - 0x791FC
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .incbin "baserom_us.gba", 0x79400, 0x795F0 - 0x79400
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .incbin "baserom_us.gba", 0x795F8, 0x797E8 - 0x795F8
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .incbin "baserom_us.gba", 0x797F0, 0x7996C - 0x797F0
-    .word gText_Records_MineDepth
-    .incbin "baserom_us.gba", 0x79970, 0x79A9C - 0x79970
-    .word gText_Records_BelowGround
-    .incbin "baserom_us.gba", 0x79AA0, 0x79BCC - 0x79AA0
-    .word gText_Records_FloorUnit
-    .incbin "baserom_us.gba", 0x79BD0, 0x79D74 - 0x79BD0
-    .word gText_Records_MolesWhacked
-    .incbin "baserom_us.gba", 0x79D78, 0x79EA0 - 0x79D78
-    .word gText_Records_ShippedCountSuffix
-    .incbin "baserom_us.gba", 0x79EA4, 0x7A50C - 0x79EA4
-    .word gRecordsScreenMinigameTaskResources
     .global __22ResourceSpriteRenderer
     .thumb_func
 __22ResourceSpriteRenderer:
@@ -4403,7 +4211,11 @@ GetScrollMenuPosition:
     .global __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc
     .thumb_func
 __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc:
-    .incbin "baserom_us.gba", 0x7BA5C, 0x7BD08 - 0x7BA5C
+    .incbin "baserom_us.gba", 0x7BA5C, 0x7BC6C - 0x7BA5C
+    .global _._14ScrollMenuPage
+    .thumb_func
+_._14ScrollMenuPage:
+    .incbin "baserom_us.gba", 0x7BC6C, 0x7BD08 - 0x7BC6C
     .global Draw__14ScrollMenuPage
     .thumb_func
 Draw__14ScrollMenuPage:
@@ -5808,7 +5620,23 @@ GetMoneyAccountDailyRecord:
     .global GetMoneyAccountSeasonalRecord
     .thumb_func
 GetMoneyAccountSeasonalRecord:
-    .incbin "baserom_us.gba", 0x9FFA4, 0xA0080 - 0x9FFA4
+    .incbin "baserom_us.gba", 0x9FFA4, 0x9FFC8 - 0x9FFA4
+    .global GetMoneyAccountMaximumDailyIncome
+    .thumb_func
+GetMoneyAccountMaximumDailyIncome:
+    .incbin "baserom_us.gba", 0x9FFC8, 0x9FFF0 - 0x9FFC8
+    .global GetMoneyAccountMaximumDailyExpense
+    .thumb_func
+GetMoneyAccountMaximumDailyExpense:
+    .incbin "baserom_us.gba", 0x9FFF0, 0xA001C - 0x9FFF0
+    .global GetMoneyAccountMaximumSeasonalIncome
+    .thumb_func
+GetMoneyAccountMaximumSeasonalIncome:
+    .incbin "baserom_us.gba", 0xA001C, 0xA0044 - 0xA001C
+    .global GetMoneyAccountMaximumSeasonalExpense
+    .thumb_func
+GetMoneyAccountMaximumSeasonalExpense:
+    .incbin "baserom_us.gba", 0xA0044, 0xA0080 - 0xA0044
     .global GetLocation__C5Actor
     .thumb_func
 GetLocation__C5Actor:
@@ -6246,7 +6074,15 @@ GetCatchCount__C14FishingRecordsUi:
     .global GetMaximumSize__C14FishingRecordsUi
     .thumb_func
 GetMaximumSize__C14FishingRecordsUi:
-    .incbin "baserom_us.gba", 0xA1FA8, 0xA2010 - 0xA1FA8
+    .incbin "baserom_us.gba", 0xA1FA8, 0xA1FB4 - 0xA1FA8
+    .global GetKingFishIconId__C14FishingRecordsUi
+    .thumb_func
+GetKingFishIconId__C14FishingRecordsUi:
+    .incbin "baserom_us.gba", 0xA1FB4, 0xA2004 - 0xA1FB4
+    .global GetName__C14FishingRecordsUi
+    .thumb_func
+GetName__C14FishingRecordsUi:
+    .incbin "baserom_us.gba", 0xA2004, 0xA2010 - 0xA2004
     .word gFishingRecordNames
     .global __14MineFloorState
     .thumb_func
@@ -7828,7 +7664,19 @@ UpdateUiTextStream:
     .word gWateringSpriteMotionResourceIndices
     .incbin "baserom_us.gba", 0xCDA58, 0xCDA6C - 0xCDA58
     .word gWateringInstructionPortraits
-    .incbin "baserom_us.gba", 0xCDA70, 0xCDEF8 - 0xCDA70
+    .incbin "baserom_us.gba", 0xCDA70, 0xCDE50 - 0xCDA70
+    .global InitializeFarmDegree
+    .thumb_func
+InitializeFarmDegree:
+    .incbin "baserom_us.gba", 0xCDE50, 0xCDE54 - 0xCDE50
+    .global GetFarmDegreeScore
+    .thumb_func
+GetFarmDegreeScore:
+    .incbin "baserom_us.gba", 0xCDE54, 0xCDEEC - 0xCDE54
+    .global GetFarmDegreeLabel
+    .thumb_func
+GetFarmDegreeLabel:
+    .incbin "baserom_us.gba", 0xCDEEC, 0xCDEF8 - 0xCDEEC
     .word gFarmDegreeLabels
     .incbin "baserom_us.gba", 0xCDEFC, 0xD0020 - 0xCDEFC
     .word gUiNavigationArrowArchive

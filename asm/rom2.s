@@ -57,7 +57,28 @@ __vt_17FarmMapScreenCore:
     .incbin "baserom_jp.gba", 0xEFB20, 0xEFB2C - 0xEFB20
     .global __vt_18FarmMapScreenScene
 __vt_18FarmMapScreenScene:
-    .incbin "baserom_jp.gba", 0xEFB2C, 0xF0660 - 0xEFB2C
+    .incbin "baserom_jp.gba", 0xEFB2C, 0xEFB3C - 0xEFB2C
+    .global __vt_16OtherRecordsPage
+__vt_16OtherRecordsPage:
+    .incbin "baserom_jp.gba", 0xEFB3C, 0xEFB4C - 0xEFB3C
+    .global __vt_18FishingRecordsPage
+__vt_18FishingRecordsPage:
+    .incbin "baserom_jp.gba", 0xEFB4C, 0xEFB5C - 0xEFB4C
+    .global __vt_19ShippingRecordsPage
+__vt_19ShippingRecordsPage:
+    .incbin "baserom_jp.gba", 0xEFB5C, 0xEFB6C - 0xEFB5C
+    .global __vt_21FarmDegreeRecordsPage
+__vt_21FarmDegreeRecordsPage:
+    .incbin "baserom_jp.gba", 0xEFB6C, 0xEFB7C - 0xEFB6C
+    .global __vt_17RecordsScreenPage
+__vt_17RecordsScreenPage:
+    .incbin "baserom_jp.gba", 0xEFB7C, 0xEFB8C - 0xEFB7C
+    .global __vt_17RecordsScreenCore
+__vt_17RecordsScreenCore:
+    .incbin "baserom_jp.gba", 0xEFB8C, 0xEFB9C - 0xEFB8C
+    .global __vt_18RecordsScreenScene
+__vt_18RecordsScreenScene:
+    .incbin "baserom_jp.gba", 0xEFB9C, 0xF0660 - 0xEFB9C
 .else
     .global __vt_19IntroStorySceneCore
 __vt_19IntroStorySceneCore:
@@ -115,5 +136,26 @@ __vt_17FarmMapScreenCore:
     .incbin "baserom_us.gba", 0xF0020, 0xF002C - 0xF0020
     .global __vt_18FarmMapScreenScene
 __vt_18FarmMapScreenScene:
-    .incbin "baserom_us.gba", 0xF002C, 0xF0B60 - 0xF002C
+    .incbin "baserom_us.gba", 0xF002C, 0xF003C - 0xF002C
+    .global __vt_16OtherRecordsPage
+__vt_16OtherRecordsPage:
+    .incbin "baserom_us.gba", 0xF003C, 0xF004C - 0xF003C
+    .global __vt_18FishingRecordsPage
+__vt_18FishingRecordsPage:
+    .incbin "baserom_us.gba", 0xF004C, 0xF005C - 0xF004C
+    .global __vt_19ShippingRecordsPage
+__vt_19ShippingRecordsPage:
+    .incbin "baserom_us.gba", 0xF005C, 0xF006C - 0xF005C
+    .global __vt_21FarmDegreeRecordsPage
+__vt_21FarmDegreeRecordsPage:
+    .incbin "baserom_us.gba", 0xF006C, 0xF007C - 0xF006C
+    .global __vt_17RecordsScreenPage
+__vt_17RecordsScreenPage:
+    .incbin "baserom_us.gba", 0xF007C, 0xF008C - 0xF007C
+    .global __vt_17RecordsScreenCore
+__vt_17RecordsScreenCore:
+    .incbin "baserom_us.gba", 0xF008C, 0xF009C - 0xF008C
+    .global __vt_18RecordsScreenScene
+__vt_18RecordsScreenScene:
+    .incbin "baserom_us.gba", 0xF009C, 0xF0B60 - 0xF009C
 .endif
