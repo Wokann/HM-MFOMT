@@ -1,22 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x8391C, 0x839E4 - 0x8391C
-    .word gInnShopMenu
-    .incbin "baserom_jp.gba", 0x839E8, 0x83C10 - 0x839E8
-    .word gCommonIndexedResourceArchive
-    .word gInnShopMenu
-    .incbin "baserom_jp.gba", 0x83C18, 0x83E40 - 0x83C18
-    .word gInnShopMenu
-    .incbin "baserom_jp.gba", 0x83E44, 0x83EB0 - 0x83E44
-    .word gText_InnShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x83EB4, 0x83EEC - 0x83EB4
-    .word gText_InnShop_NoOrder
-    .incbin "baserom_jp.gba", 0x83EF0, 0x83F80 - 0x83EF0
-    .word gInnShopMenu
-    .incbin "baserom_jp.gba", 0x83F84, 0x83F88 - 0x83F84
-    .word gText_InnShop_OrderComplete
-    .incbin "baserom_jp.gba", 0x83F8C, 0x84124 - 0x83F8C
+    .incbin "baserom_jp.gba", 0x840A8, 0x84124 - 0x840A8
     .word gWonShopCatalog
     .incbin "baserom_jp.gba", 0x84128, 0x84150 - 0x84128
     .word gWonShopCatalog
@@ -3865,22 +3850,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x83D7C, 0x83E44 - 0x83D7C
-    .word gInnShopMenu
-    .incbin "baserom_us.gba", 0x83E48, 0x84070 - 0x83E48
-    .word gCommonIndexedResourceArchive
-    .word gInnShopMenu
-    .incbin "baserom_us.gba", 0x84078, 0x842A0 - 0x84078
-    .word gInnShopMenu
-    .incbin "baserom_us.gba", 0x842A4, 0x84310 - 0x842A4
-    .word gText_InnShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x84314, 0x8434C - 0x84314
-    .word gText_InnShop_NoOrder
-    .incbin "baserom_us.gba", 0x84350, 0x843E0 - 0x84350
-    .word gInnShopMenu
-    .incbin "baserom_us.gba", 0x843E4, 0x843E8 - 0x843E4
-    .word gText_InnShop_OrderComplete
-    .incbin "baserom_us.gba", 0x843EC, 0x84584 - 0x843EC
+    .incbin "baserom_us.gba", 0x84508, 0x84584 - 0x84508
     .word gWonShopCatalog
     .incbin "baserom_us.gba", 0x84588, 0x845B0 - 0x84588
     .word gWonShopCatalog
