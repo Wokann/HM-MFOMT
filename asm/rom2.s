@@ -51,7 +51,13 @@ __vt_24NewGameBirthdayInputCore:
     .incbin "baserom_jp.gba", 0xEFB04, 0xEFB10 - 0xEFB04
     .global __vt_25NewGameBirthdayInputScene
 __vt_25NewGameBirthdayInputScene:
-    .incbin "baserom_jp.gba", 0xEFB10, 0xF0660 - 0xEFB10
+    .incbin "baserom_jp.gba", 0xEFB10, 0xEFB20 - 0xEFB10
+    .global __vt_17FarmMapScreenCore
+__vt_17FarmMapScreenCore:
+    .incbin "baserom_jp.gba", 0xEFB20, 0xEFB2C - 0xEFB20
+    .global __vt_18FarmMapScreenScene
+__vt_18FarmMapScreenScene:
+    .incbin "baserom_jp.gba", 0xEFB2C, 0xF0660 - 0xEFB2C
 .else
     .global __vt_19IntroStorySceneCore
 __vt_19IntroStorySceneCore:
@@ -103,5 +109,11 @@ __vt_24NewGameBirthdayInputCore:
     .incbin "baserom_us.gba", 0xF0004, 0xF0010 - 0xF0004
     .global __vt_25NewGameBirthdayInputScene
 __vt_25NewGameBirthdayInputScene:
-    .incbin "baserom_us.gba", 0xF0010, 0xF0B60 - 0xF0010
+    .incbin "baserom_us.gba", 0xF0010, 0xF0020 - 0xF0010
+    .global __vt_17FarmMapScreenCore
+__vt_17FarmMapScreenCore:
+    .incbin "baserom_us.gba", 0xF0020, 0xF002C - 0xF0020
+    .global __vt_18FarmMapScreenScene
+__vt_18FarmMapScreenScene:
+    .incbin "baserom_us.gba", 0xF002C, 0xF0B60 - 0xF002C
 .endif

@@ -34,6 +34,7 @@ extern struct ClockIndicatorsArchive const gMapClockStatusHudSpriteArchive;
 extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;
 extern struct DustPuffArchive const gMinigameDustPuffArchive;
 extern struct EmotionBubblesArchive const gCharacterEmotionBubbleArchive;
+extern struct FarmStatusResourceArchive const gFarmStatusMapIndexedResourceArchive;
 extern struct FestivalHorseRaceBoostArchive const gHorseRaceBoostOverlayArchive;
 extern struct FestivalHorseRaceLaneMarkerArchive const gHorseRaceLaneMarkerArchive;
 extern struct FestivalHorseRaceStaminaIndicatorArchive const gHorseRaceStaminaIndicatorArchive;

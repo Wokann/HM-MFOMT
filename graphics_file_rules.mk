@@ -197,12 +197,17 @@ MAP_GRAPHICS_OBJECTS := $(BUILD)/src/graphics.o $(BUILD)/src/farm_map_graphics.o
 ifeq ($(REGION),jp)
 MAP_GRAPHICS_OBJECTS += $(BUILD)/src/graphics_extend.jp.o $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
 endif
-MAP_GRAPHICS_DEPS := $(MAP_GRAPHICS_OBJECTS:.o=.assets.mk)
+GRAPHICS_CC_OBJECTS := $(BUILD)/src/farm_map_screen.o
+GRAPHICS_CC_DEPS := $(GRAPHICS_CC_OBJECTS:.o=.assets.mk)
+$(GRAPHICS_CC_OBJECTS): FOMT_C_INCBIN := 1
+MAP_GRAPHICS_DEPS := $(MAP_GRAPHICS_OBJECTS:.o=.assets.mk) $(GRAPHICS_CC_DEPS)
 
 # Scan the expanded frame lists and archive includes for generated assets.
-$(MAP_GRAPHICS_DEPS): $(BUILD)/%.assets.mk: %.c $(SCANINC) $(GFX_SELECTION) $(GRAPHICS_RULES) Makefile
+$(MAP_GRAPHICS_OBJECTS:.o=.assets.mk): $(BUILD)/%.assets.mk: %.c
+$(GRAPHICS_CC_DEPS): $(BUILD)/%.assets.mk: %.cc
+$(MAP_GRAPHICS_DEPS): $(SCANINC) $(GFX_SELECTION) $(GRAPHICS_RULES) Makefile
 	@mkdir -p $(@D)
-	@$(CPP) $(CPPFLAGS) -P -MMD -MP -MF $@ -MT $@ $< -o $(@:.assets.mk=.incbin.c)
+	@$(CPP) $(CPPFLAGS) -P -MMD -MP -MF $@ -MT $@ $(firstword $(filter %.c %.cc,$^)) -o $(@:.assets.mk=.incbin.c)
 	@sed -i -f $(GFX_SELECTION) $(@:.assets.mk=.incbin.c)
 	@assets=$$($(SCANINC) $(@:.assets.mk=.incbin.c)) && \
 	    deps=$$(printf '%s' "$$assets" | tr -d '\r' | tr '\n' ' ') && \

@@ -17,7 +17,11 @@ _._15UiTextRowOutput:
     .global _._22IndexedResourceArchive
     .thumb_func
 _._22IndexedResourceArchive:
-    .incbin "baserom_jp.gba", 0xE99C8, 0xEACD4 - 0xE99C8
+    .incbin "baserom_jp.gba", 0xE99C8, 0xEA0D8 - 0xE99C8
+    .global __26FarmMapScreenIndoorMarkers
+    .thumb_func
+__26FarmMapScreenIndoorMarkers:
+    .incbin "baserom_jp.gba", 0xEA0D8, 0xEACD4 - 0xEA0D8
     .word gResourceSpritePackedCellSizes
     .incbin "baserom_jp.gba", 0xEACD8, 0xEB65C - 0xEACD8
     .word gText_LinkCommunication_Waiting
@@ -70,7 +74,11 @@ _._15UiTextRowOutput:
     .global _._22IndexedResourceArchive
     .thumb_func
 _._22IndexedResourceArchive:
-    .incbin "baserom_us.gba", 0xE9EB8, 0xEB1C4 - 0xE9EB8
+    .incbin "baserom_us.gba", 0xE9EB8, 0xEA5C8 - 0xE9EB8
+    .global __26FarmMapScreenIndoorMarkers
+    .thumb_func
+__26FarmMapScreenIndoorMarkers:
+    .incbin "baserom_us.gba", 0xEA5C8, 0xEB1C4 - 0xEA5C8
     .word gResourceSpritePackedCellSizes
     .incbin "baserom_us.gba", 0xEB1C8, 0xEBB4C - 0xEB1C8
     .word gText_LinkCommunication_Waiting

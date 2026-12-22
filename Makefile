@@ -95,7 +95,7 @@ OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(C_OBJS)
 define COMPILE_SOURCE
 	@mkdir -p $(@D)
 	$(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.o=.d) -MT $@ $< -o $(@:.o=.i)
-	$(if $(filter %.c,$<),sed -i -f $(GFX_SELECTION) $(@:.o=.i) && $(TEXT_PREPROC) incbin $(@:.o=.i))
+	$(if $(or $(filter %.c,$<),$(FOMT_C_INCBIN)),sed -i -f $(GFX_SELECTION) $(@:.o=.i) && $(TEXT_PREPROC) incbin $(@:.o=.i))
 	$(TEXT_TOOL) source charmap.txt $(LANGUAGE) $(@:.o=.i) $(@:.o=.text.i) $(FOMT_TEXT_SOURCE_ARGS)
 	$(1) $(2) -o $(@:.o=.s) $(@:.o=.text.i)
 	$(TEXT_PREPROC) asm $(@:.o=.text.i) $(@:.o=.s)

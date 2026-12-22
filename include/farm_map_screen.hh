@@ -2,6 +2,104 @@
 #define FARM_MAP_SCREEN_HH
 
 #include "prelude.h"
+#include <stdlib.h>
+
+#include "scene.hh"
+#include "hardware_context.hh"
+#include "map_markers.hh"
+#include "resource_sprite_renderer.hh"
+
+struct GameStateSaveImage;
+
+// Each row owns a range; its stateless allocator and capacity form the final subobject.
+struct FarmMapScreenIndoorMarkerRow
+{
+    struct Allocator {
+        Allocator() {}
+        Allocator(Allocator const &) {}
+    };
+    struct Allocation {
+        Allocator allocator;
+        u32 * end;
+        Allocation(Allocator const & value) : allocator(value), end(nullptr) {}
+    };
+
+    FarmMapScreenIndoorMarkerRow(Allocator const & value = Allocator())
+        : first(nullptr), last(nullptr), allocation(value) {}
+    ~FarmMapScreenIndoorMarkerRow()
+    {
+        if (first != nullptr)
+            free(first);
+    }
+
+    u32 const * Begin() const { return first; }
+    u32 const * End() const { return last; }
+    bool Empty() const
+    {
+        bool empty = false;
+        if (Begin() == End())
+            empty = true;
+        return empty;
+    }
+
+    u32 * first;
+    u32 * last;
+    Allocation allocation;
+};
+
+#pragma interface "farm_map_screen.hh"
+struct FarmMapScreenIndoorMarkers
+{
+    FarmMapScreenIndoorMarkers();
+    ~FarmMapScreenIndoorMarkers();
+    // Three independently constructed rows; cleanup releases them in reverse order.
+    FarmMapScreenIndoorMarkerRow row_00;
+    FarmMapScreenIndoorMarkerRow row_10;
+    FarmMapScreenIndoorMarkerRow row_20;
+};
+#pragma interface "farm_map_screen.hh"
+
+struct FarmMapScreenCore;
+
+struct FarmMapScreenScene : AScene
+{
+    FarmMapScreenScene(GameStateSaveImage * image, SceneTransitionOwner next);
+    virtual ~FarmMapScreenScene();
+    virtual SceneTransitionOwner Run();
+    FarmMapScreenCore * core;
+};
+
+struct FarmMapScreenCore : HardwareContext
+{
+    inline FarmMapScreenCore(GameStateSaveImage * image, SceneTransitionOwner next);
+    void FadeIn();
+    void FadeOut();
+    void LoadTilemap(u32 screen_block, u8 const * compressed_tilemap);
+    void CopyTilemapRect(u32 screen_block, u32 x, u32 y,
+        u32 width, u32 height, u16 const * tilemap);
+    void LoadGraphics();
+    void ScrollAndDrawArrows(i32 dx, i32 dy);
+    void AddLocationMarker(u32 map, i32 x, i32 y, u32 resource_entry);
+    void AddIndoorMarkers(u32 building);
+    void SetTilemapPalette(u32 screen_block, u32 x, u32 y,
+        u32 width, u32 height, u32 palette);
+    void RenderMarkers();
+
+    GameStateSaveImage * save;
+    SceneTransitionOwner continuation;
+    i32 scroll_y;
+    i32 scroll_x;
+    ResourceSpriteRenderer renderer;
+    IndexedResourceArchive arrow_archive;
+    IndexedResourceHandle up_arrow;
+    IndexedResourceHandle down_arrow;
+    IndexedResourceHandle right_arrow;
+    IndexedResourceHandle left_arrow;
+    IndexedResourceArchive marker_archive;
+    MapMarkers markers;
+    // Farmhouse, chicken coop, barn, then horse stable; see AddLocationMarker.
+    FarmMapScreenIndoorMarkers indoor_markers[4];
+};
 
 struct FarmMapScreenIndoorMarkerOrigin
 {

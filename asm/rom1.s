@@ -1,38 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x72404, 0x726F8 - 0x72404
-    .word gFarmMapBackgroundTilesLz
-    .word gFarmMapWinterBackgroundTilesLz
-    .word gFarmMapBackgroundPalette
-    .word gFarmMapWinterBackgroundPalette
-    .word gFarmMapBg3TilemapLz
-    .word gFarmMapWinterBg3TilemapLz
-    .word gFarmMapBg2TilemapLz
-    .word gFarmMapWinterBg2TilemapLz
-    .word gFarmMapBg1TilemapLz
-    .word gFarmMapWinterBg1TilemapLz
-    .incbin "baserom_jp.gba", 0x72720, 0x72914 - 0x72720
-    .word gFarmMapScreenTileLookup
-    .word gFarmMapScreenFarmHousePreviews
-    .word gFarmMapScreenCoopPreviews
-    .word gFarmMapScreenBarnPreviews
-    .word gFarmMapDoghouseStyleTiles
-    .word gFarmMapWinterDoghouseStyleTiles
-    .incbin "baserom_jp.gba", 0x7292C, 0x72930 - 0x7292C
-    .word gFarmMapScreenDoghouseStylePalettes
-    .word gFarmMapMailboxStyleTiles
-    .word gFarmMapWinterMailboxStyleTiles
-    .incbin "baserom_jp.gba", 0x7293C, 0x72940 - 0x7293C
-    .word gFarmMapScreenMailboxStylePalettes
-    .word gFarmMapWindowStyleTiles
-    .word gFarmMapWinterWindowStyleTiles
-    .incbin "baserom_jp.gba", 0x7294C, 0x735F4 - 0x7294C
-    .word gFarmMapScreenIndoorMarkerOrigins
-    .incbin "baserom_jp.gba", 0x735F8, 0x73E80 - 0x735F8
-    .word gUiNavigationArrowArchive
-    .word gFarmStatusMapIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x73E88, 0x74840 - 0x73E88
+    .incbin "baserom_jp.gba", 0x744F8, 0x74840 - 0x744F8
     .word gText_Records_FarmDegree
     .incbin "baserom_jp.gba", 0x74844, 0x7484C - 0x74844
     .word gText_Records_Girl
@@ -148,7 +117,18 @@
     .word gText_Records_FishUnit
     .incbin "baserom_jp.gba", 0x79A8C, 0x7A0F4 - 0x79A8C
     .word gRecordsScreenMinigameTaskResources
-    .incbin "baserom_jp.gba", 0x7A0F8, 0x7A548 - 0x7A0F8
+    .global __22ResourceSpriteRenderer
+    .thumb_func
+__22ResourceSpriteRenderer:
+    .incbin "baserom_jp.gba", 0x7A0F8, 0x7A230 - 0x7A0F8
+    .global LoadResourceSprite
+    .thumb_func
+LoadResourceSprite:
+    .incbin "baserom_jp.gba", 0x7A230, 0x7A530 - 0x7A230
+    .global DrawResourceSprite
+    .thumb_func
+DrawResourceSprite:
+    .incbin "baserom_jp.gba", 0x7A530, 0x7A548 - 0x7A530
     .global __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs
     .thumb_func
 __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs:
@@ -4221,7 +4201,11 @@ memcmp:
     .global memcpy
     .thumb_func
 memcpy:
-    .incbin "baserom_jp.gba", 0xDB0D0, 0xDB1C0 - 0xDB0D0
+    .incbin "baserom_jp.gba", 0xDB0D0, 0xDB134 - 0xDB0D0
+    .global memmove
+    .thumb_func
+memmove:
+    .incbin "baserom_jp.gba", 0xDB134, 0xDB1C0 - 0xDB134
     .global memset
     .thumb_func
 memset:
@@ -4239,38 +4223,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x7281C, 0x72B10 - 0x7281C
-    .word gFarmMapBackgroundTilesLz
-    .word gFarmMapWinterBackgroundTilesLz
-    .word gFarmMapBackgroundPalette
-    .word gFarmMapWinterBackgroundPalette
-    .word gFarmMapBg3TilemapLz
-    .word gFarmMapWinterBg3TilemapLz
-    .word gFarmMapBg2TilemapLz
-    .word gFarmMapWinterBg2TilemapLz
-    .word gFarmMapBg1TilemapLz
-    .word gFarmMapWinterBg1TilemapLz
-    .incbin "baserom_us.gba", 0x72B38, 0x72D2C - 0x72B38
-    .word gFarmMapScreenTileLookup
-    .word gFarmMapScreenFarmHousePreviews
-    .word gFarmMapScreenCoopPreviews
-    .word gFarmMapScreenBarnPreviews
-    .word gFarmMapDoghouseStyleTiles
-    .word gFarmMapWinterDoghouseStyleTiles
-    .incbin "baserom_us.gba", 0x72D44, 0x72D48 - 0x72D44
-    .word gFarmMapScreenDoghouseStylePalettes
-    .word gFarmMapMailboxStyleTiles
-    .word gFarmMapWinterMailboxStyleTiles
-    .incbin "baserom_us.gba", 0x72D54, 0x72D58 - 0x72D54
-    .word gFarmMapScreenMailboxStylePalettes
-    .word gFarmMapWindowStyleTiles
-    .word gFarmMapWinterWindowStyleTiles
-    .incbin "baserom_us.gba", 0x72D64, 0x73A0C - 0x72D64
-    .word gFarmMapScreenIndoorMarkerOrigins
-    .incbin "baserom_us.gba", 0x73A10, 0x74298 - 0x73A10
-    .word gUiNavigationArrowArchive
-    .word gFarmStatusMapIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x742A0, 0x74C58 - 0x742A0
+    .incbin "baserom_us.gba", 0x74910, 0x74C58 - 0x74910
     .word gText_Records_FarmDegree
     .incbin "baserom_us.gba", 0x74C5C, 0x74C64 - 0x74C5C
     .word gText_Records_Points
@@ -4386,7 +4339,18 @@ RetryMemoryAllocation:
     .word gText_Records_ShippedCountSuffix
     .incbin "baserom_us.gba", 0x79EA4, 0x7A50C - 0x79EA4
     .word gRecordsScreenMinigameTaskResources
-    .incbin "baserom_us.gba", 0x7A510, 0x7A960 - 0x7A510
+    .global __22ResourceSpriteRenderer
+    .thumb_func
+__22ResourceSpriteRenderer:
+    .incbin "baserom_us.gba", 0x7A510, 0x7A648 - 0x7A510
+    .global LoadResourceSprite
+    .thumb_func
+LoadResourceSprite:
+    .incbin "baserom_us.gba", 0x7A648, 0x7A948 - 0x7A648
+    .global DrawResourceSprite
+    .thumb_func
+DrawResourceSprite:
+    .incbin "baserom_us.gba", 0x7A948, 0x7A960 - 0x7A948
     .global __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs
     .thumb_func
 __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs:
@@ -8460,7 +8424,11 @@ memcmp:
     .global memcpy
     .thumb_func
 memcpy:
-    .incbin "baserom_us.gba", 0xDB5BC, 0xDB6AC - 0xDB5BC
+    .incbin "baserom_us.gba", 0xDB5BC, 0xDB620 - 0xDB5BC
+    .global memmove
+    .thumb_func
+memmove:
+    .incbin "baserom_us.gba", 0xDB620, 0xDB6AC - 0xDB620
     .global memset
     .thumb_func
 memset:
