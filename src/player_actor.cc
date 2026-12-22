@@ -2046,3 +2046,336 @@ void PlayerActor::HideHeldGraphic()
 {
     held_graphic.state = 0;
 }
+
+enum HeldItemPlacement
+{
+    HELD_ITEM_PLACEMENT_THROW,
+    HELD_ITEM_PLACEMENT_SET_DOWN,
+    HELD_ITEM_PLACEMENT_KEEP_HELD,
+    HELD_ITEM_PLACEMENT_THROW_DOG_BALL,
+};
+
+extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
+{
+    HeldItem const * held_item = &player->farmer->held_item;
+    if (IsHeldItemEmpty(held_item))
+        return HELD_ITEM_PLACEMENT_KEEP_HELD;
+    if (IsHeldItemWrapped(held_item))
+        return HELD_ITEM_PLACEMENT_THROW;
+
+    i32 water_x = player->GetQ16X() >> 16;
+    // Convert Y in place to keep the two water coordinates in their original register order.
+    i32 water_y = player->GetQ16Y();
+    water_y >>= 16;
+    i32 x = water_x;
+    i32 y = water_y;
+
+    switch (player->facing) {
+    case FACING_UP:
+        water_y = y - 20;
+        y -= 16;
+        break;
+    case FACING_DOWN:
+        water_y = y + 20;
+        y += 16;
+        break;
+    case FACING_LEFT:
+        water_x = x - 20;
+        x -= 16;
+        break;
+    case FACING_RIGHT:
+        water_x = x + 20;
+        x += 16;
+        break;
+    }
+
+    GameObject * world = GetGameWorld(*player);
+    u32 map_id = player->location_map;
+    MapTerrainView const & terrain = world->GetMapTerrain(map_id);
+
+    Box dog_bounds;
+    Box chicken_bounds;
+    Box basket_bounds;
+    Box * bounds;
+    switch (held_item->GetKind()) {
+    case HELD_ITEM_KIND_FOOD:
+        return HELD_ITEM_PLACEMENT_THROW;
+    default:
+        break;
+    case HELD_ITEM_KIND_ARTICLE: {
+        Article const & article = held_item->GetArticle();
+        if (!article.CanBeDiscarded())
+            break;
+        switch (article.GetId()) {
+        case ITEM_ARTICLE_STONES:
+            if (!IsMapTerrainFootprintOnWater(terrain, water_x, water_y))
+                break;
+            goto throw_item;
+        case ITEM_ARTICLE_BALL:
+            return HELD_ITEM_PLACEMENT_THROW_DOG_BALL;
+        case ITEM_ARTICLE_BRANCHES:
+        case ITEM_ARTICLE_LUMBER:
+        case ITEM_ARTICLE_GOLDEN_LUMBER:
+            break;
+        default:
+            goto throw_item;
+        }
+
+        i32 result = world->CheckFarmPlotArticlePlacement(
+            Location(map_id, x, y), article);
+        switch (result) {
+        case FARM_PLOT_ARTICLE_BLOCKED:
+            break;
+        case FARM_PLOT_ARTICLE_CAN_PLACE:
+            return HELD_ITEM_PLACEMENT_SET_DOWN;
+        case FARM_PLOT_ARTICLE_OUTSIDE_PLOT:
+            if (article.GetId() != ITEM_ARTICLE_STONES)
+                goto throw_item;
+            break;
+        }
+        break;
+    }
+    throw_item:
+        // Keep the article paths on one throw exit for the original Thumb branch layout.
+        return HELD_ITEM_PLACEMENT_THROW;
+    case HELD_ITEM_KIND_DOG:
+        bounds = &dog_bounds;
+        goto check_bounds;
+    case HELD_ITEM_KIND_CHICKEN:
+        bounds = &chicken_bounds;
+        goto check_bounds;
+    case HELD_ITEM_KIND_BASKET:
+        bounds = &basket_bounds;
+    check_bounds:
+        // The three held-entity kinds share the collision test.
+        bounds->x1 = x - 7;
+        bounds->y1 = y - 4;
+        bounds->x2 = x + 7;
+        bounds->y2 = y + 5;
+        return IsMapTerrainBoxBlocked(terrain, *bounds)
+            ? HELD_ITEM_PLACEMENT_KEEP_HELD : HELD_ITEM_PLACEMENT_SET_DOWN;
+    case HELD_ITEM_KIND_ACTOR_GRAPHIC:
+        break;
+    }
+
+    return HELD_ITEM_PLACEMENT_KEEP_HELD;
+}
+
+u32 PlayerActor::GetMaxWateringCanCapacity() const
+{
+    u32 max_tier = 0;
+    ToolStack const & held = save_image->farmer.held_tool;
+    if (!held.IsEmpty()) {
+        Tool tool = save_image->farmer.GetUpgradedTool(held.GetTool());
+        max_tier = AccumulateMaxWateringCanTier(0, tool);
+    }
+
+    Rucksack const & rucksack = save_image->farmer.rucksack;
+    for (u32 index = 0; index < rucksack.GetSize(); ++index) {
+        ToolStack const & stack = rucksack.GetToolAt(index);
+        if (!stack.IsEmpty()) {
+            Tool tool = save_image->farmer.GetUpgradedTool(stack.GetTool());
+            max_tier = AccumulateMaxWateringCanTier(max_tier, tool);
+        }
+    }
+
+    ToolChest const & chest = save_image->farm.farm_house.tool_chest;
+    for (u32 index = 0; index < ToolChest::CAPACITY; ++index) {
+        ToolStack const & stack = *chest.GetToolStackAt(index);
+        if (!stack.IsEmpty()) {
+            Tool tool = save_image->farmer.GetUpgradedTool(stack.GetTool());
+            max_tier = AccumulateMaxWateringCanTier(max_tier, tool);
+        }
+    }
+
+    u8 capacities[7];
+    memcpy(capacities, gWateringCanCapacityByTier, sizeof(capacities));
+    return capacities[max_tier];
+}
+
+extern "C" Box GetActorInteractionBounds(AActorEntity const & actor, i32 facing)
+{
+    switch (facing) {
+    case FACING_UP:
+        return Box(-4, -20, 4, 2, actor.x_q16 >> 16, actor.y_q16 >> 16);
+    case FACING_DOWN:
+        return Box(-4, -6, 4, 18, actor.x_q16 >> 16, actor.y_q16 >> 16);
+    case FACING_LEFT:
+        return Box(-20, -14, 4, 2, actor.x_q16 >> 16, actor.y_q16 >> 16);
+    case FACING_RIGHT:
+        return Box(-4, -14, 20, 2, actor.x_q16 >> 16, actor.y_q16 >> 16);
+    default:
+        return Box(0, 0);
+    }
+}
+
+void PlayerActor::SelectNearestAnimal(AnimalInteractionPredicate predicate)
+{
+    GameObjectBase * world = game_object;
+    u32 map = location_map;
+    i32 x = x_q16 >> 16;
+    i32 y = y_q16 >> 16;
+    Box bounds_value = UnkMapBox(GetActorInteractionBounds(*this, facing));
+    Box & bounds = bounds_value;
+    u32 nearest = NO_SELECTED_ANIMAL;
+    i32 nearest_distance = 0;
+    for (u32 id = ENTITY_FARM_DOG; id <= ENTITY_BARN_ANIMAL_SLOT_16; ++id) {
+        u32 candidate_id = id;
+        AnimalActor * animal = static_cast<AnimalActor *>(world->GetEntity(id));
+        if (animal != nullptr && animal->location_map == map
+            && bounds.Overlaps(animal->GetBox())
+            && (predicate == nullptr || (animal->*predicate)())) {
+            i32 distance = SquaredPixelDistance(*animal, x, y);
+            if (nearest == NO_SELECTED_ANIMAL || nearest_distance > distance) {
+                nearest = candidate_id;
+                nearest_distance = distance;
+            }
+        }
+    }
+    selected_animal_entity_id = nearest;
+}
+
+void UpdatePlayerPedometer(PlayerActor const & player)
+{
+    u32 previous = player.farmer->GetStepCount();
+    player.farmer->RecordPedometerStep();
+    if (previous != player.farmer->GetStepCount()) {
+        switch (player.farmer->GetStepCount()) {
+        case 10000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0831_AchievementEvent_Pedometer_10000Steps, 0), 1);
+            break;
+        }
+        case 100000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0832_AchievementEvent_Pedometer_100000Steps, 0), 1);
+            break;
+        }
+        case 1000000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0833_AchievementEvent_Pedometer_1000000Steps, 0), 1);
+            break;
+        }
+        case 10000000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0834_AchievementEvent_Pedometer_10000000StepsRingReward, 0), 1);
+            break;
+        }
+        case 100000000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0835_AchievementEvent_Pedometer_100000000Steps, 0), 1);
+            break;
+        }
+        case 1000000000: {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0836_AchievementEvent_Pedometer_1000000000Steps, 0), 1);
+            break;
+        }
+        }
+    }
+}
+
+static inline FieldRenderTileAttributes const * GetTerrainTile(
+    MapTerrainView const & terrain, u32 x, u32 y)
+{
+    FieldRenderTileAttributes const * attributes = terrain.attributes;
+    u32 width = terrain.width;
+    if (attributes != nullptr && x <= width && y <= terrain.height) {
+        u8 const * indices = terrain.indices;
+        u32 index = y * width + x;
+        if (indices != nullptr)
+            return attributes + indices[index];
+        return attributes + index;
+    }
+    return nullptr;
+}
+
+bool IsActorTerrainBlocked(AActorEntity const & actor)
+{
+    GameObject * world = GetGameWorld(actor);
+    u32 map = actor.location_map;
+    MapTerrainView const & terrain = world->GetMapTerrain(map);
+    Box box_value = UnkMapBox(actor.GetBox());
+    Box & box = box_value;
+    if (IsMapTerrainBoxBlocked(terrain, box))
+        return true;
+    // Mine collision also rejects tiles with a step script.
+    if (map >= MAP_SPRING_MINE_FLOOR_0 && map <= MAP_LAKE_MINE_FLOOR_255) {
+        FieldRenderTileAttributes const * tile = GetTerrainTile(terrain, box.x1 / 8, box.y1 / 8);
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK) != 0)
+            return true;
+        tile = GetTerrainTile(terrain, box.x1 / 8, (box.y2 - 1) / 8);
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK) != 0)
+            return true;
+        tile = GetTerrainTile(terrain, (box.x2 - 1) / 8, box.y1 / 8);
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK) != 0)
+            return true;
+        tile = GetTerrainTile(terrain, (box.x2 - 1) / 8, (box.y2 - 1) / 8);
+        if (tile != nullptr && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK) != 0)
+            return true;
+    }
+    return false;
+}
+
+void CheckPlayerCollectionEvents(PlayerActor const & player)
+{
+    if (player.save_image->mine_floor.CountHarvestGoddessJewels() == 9
+        && player.save_image->event_state.harvest_goddess_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
+        && player.farmer->held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
+        && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_HARVEST_GODDESS_JEWEL) {
+        GameSceneScriptRequest request;
+        GetGameWorld(player)->QueueScript(
+            request.Assign(EventScript_0825_AchievementEvent_Collection_HarvestGoddessJewelsExchange, 0), 0);
+    }
+    if (player.save_image->mine_floor.CountKappaJewels() == 9
+        && player.save_image->event_state.kappa_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
+        && player.farmer->held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
+        && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_KAPPA_JEWEL) {
+        GameSceneScriptRequest request;
+        GetGameWorld(player)->QueueScript(
+            request.Assign(EventScript_0827_AchievementEvent_Collection_KappaJewelsExchange, 0), 0);
+    }
+    if (player.save_image->event_state.achievement_collected_every_spring_mine_item_state
+        == ACHIEVEMENT_EVENT_NOT_REACHED) {
+        bool all_shipped = true;
+        for (u32 i = 0; i < ARRAY_COUNT(gSpringMineCollectionProducts); ++i) {
+            if (!player.save_image->farm.shipping_bin.IsDisplayEnabled(gSpringMineCollectionProducts[i])) {
+                all_shipped = false;
+                break;
+            }
+        }
+        if (all_shipped
+            && player.save_image->mine_floor.HasFoundSpringMinePowerBerry()
+            && player.save_image->mine_floor.HasFoundLithograph()
+            && player.save_image->mine_floor.CountHarvestGoddessJewels()
+            && player.save_image->mine_floor.HasFoundTeleportStone()) {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0854_AchievementEvent_SpringMine_CollectedEveryItem, 0), 0);
+        }
+    }
+    if (player.save_image->event_state.achievement_collected_every_lake_mine_item_state
+        == ACHIEVEMENT_EVENT_NOT_REACHED) {
+        bool all_shipped = true;
+        for (u32 i = 0; i < ARRAY_COUNT(gLakeMineCollectionProducts); ++i) {
+            if (!player.save_image->farm.shipping_bin.IsDisplayEnabled(gLakeMineCollectionProducts[i])) {
+                all_shipped = false;
+                break;
+            }
+        }
+        if (all_shipped
+            && player.save_image->cursed_tools.HaveFoundAllTools()
+            && player.save_image->mine_floor.HasFoundLakeMinePowerBerry()
+            && player.save_image->mine_floor.CountKappaJewels()) {
+            GameSceneScriptRequest request;
+            GetGameWorld(player)->QueueScript(
+                request.Assign(EventScript_0855_AchievementEvent_LakeMine_CollectedEveryItem, 0), 0);
+        }
+    }
+}
