@@ -3424,3 +3424,1120 @@ u32 PlayerActor::SelectActionAnimation()
 {
     return SelectPlayerActionAnimation(*this);
 }
+
+enum { InteractionDistance = 16 };
+
+static inline FieldRenderTileAttributes const * FindInteractionTile(
+    MapTerrainView const & terrain, u32 x, u32 y)
+{
+    FieldRenderTileAttributes const * attributes = terrain.attributes;
+    u32 width = terrain.width;
+    if (attributes && x <= width && y <= terrain.height) {
+        u8 const * indices = terrain.indices;
+        u32 index = width * y + x;
+        FieldRenderTileAttributes const * tile;
+        if (indices)
+            tile = attributes + indices[index];
+        else
+            tile = attributes + index;
+        return tile;
+    }
+    return nullptr;
+}
+
+extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputState * input)
+{
+    HardwareKeySnapshot keys = {};
+    u16 pressed = 0;
+    if (input) {
+        keys.value = input->held;
+        pressed = input->pressed;
+    }
+
+    player->movement_mode = 0;
+    if (!player->condition_action && (pressed & A_BUTTON)) {
+        Location target = player->AEntity::GetLocation();
+        switch (player->facing) {
+        case FACING_UP:
+            target.y -= InteractionDistance;
+            break;
+        case FACING_DOWN:
+            target.y += InteractionDistance;
+            break;
+        case FACING_LEFT:
+            target.x -= InteractionDistance;
+            break;
+        case FACING_RIGHT:
+            target.x += InteractionDistance;
+            break;
+        }
+
+        u32 map_id = player->location_map;
+        GameObject * world = GetGameWorld(*player);
+        MapTerrainView const & terrain = world->GetMapTerrain(map_id);
+        u32 const x = target.x >> 3;
+        u32 const y = target.y >> 3;
+        FieldRenderTileAttributes const * tile = FindInteractionTile(terrain, x, y);
+        if (tile && tile->fields.interaction_script_id) {
+            GameSceneScriptRequest request;
+            GetGameWorld(*player)->QueueScript(
+                request.Assign(tile->fields.interaction_script_id, 0), 0);
+            return;
+        }
+    }
+
+    i8 dx = 0;
+    i8 dy = 0;
+    u8 direction = player->facing;
+    if (player->condition_action || (pressed & (A_BUTTON | B_BUTTON))) {
+        player->action_state = 0x23;
+    } else {
+        HardwareKeySnapshot const captured = keys;
+        u32 const vertical = captured.buttons.up | captured.buttons.down;
+        u32 const left_or_vertical = captured.buttons.left | vertical;
+        u32 const dpad = captured.buttons.right | left_or_vertical;
+        if (captured.buttons.r | dpad) {
+            if (keys.buttons.left)
+                direction = FACING_LEFT;
+            else if (keys.buttons.right)
+                direction = FACING_RIGHT;
+            else if (keys.buttons.up)
+                direction = FACING_UP;
+            else if (keys.buttons.down)
+                direction = FACING_DOWN;
+
+            switch (direction) {
+            case FACING_LEFT:
+                dx = -2;
+                break;
+            case FACING_RIGHT:
+                dx = 2;
+                break;
+            case FACING_UP:
+                dy = -2;
+                break;
+            case FACING_DOWN:
+                dy = 2;
+                break;
+            }
+
+            u32 const control_scheme = player->save_image->display_options.control_scheme;
+            if (control_scheme == 0) {
+                if (!keys.buttons.r) {
+                    player->movement_mode = 1;
+                } else {
+                    player->movement_mode = 2;
+                    dx *= 2;
+                    dy *= 2;
+                }
+            } else if (!keys.buttons.r) {
+                player->movement_mode = 2;
+                dx *= 2;
+                dy *= 2;
+            } else {
+                player->movement_mode = 1;
+            }
+        }
+    }
+
+    player->x_speed_q16 = dx * 0x10000;
+    player->y_speed_q16 = dy * 0x10000;
+    if (player->facing != direction)
+        player->SetAnimFacing(direction);
+
+    AActorEntity * horse = static_cast<AActorEntity *>(GetGameWorld(*player)->GetEntity(ENTITY_FARM_HORSE));
+    if (horse->facing != direction)
+        horse->SetAnimFacing(direction);
+}
+
+void PlayerActor::UpdateEmoteInput(HardwareInputState * input)
+{
+    u32 pressed = 0;
+    if (input != nullptr)
+        pressed = input->pressed;
+    if (condition_action || (pressed & (A_BUTTON | B_BUTTON | DPAD_RIGHT | DPAD_LEFT
+        | DPAD_UP | DPAD_DOWN | R_BUTTON | L_BUTTON))) {
+        StopActorSpriteEffect(*this);
+        action_state = 0x18;
+        if (pressed & DPAD_LEFT) {
+            if (facing != FACING_LEFT)
+                SetAnimFacing(FACING_LEFT);
+        } else if (pressed & DPAD_RIGHT) {
+            if (facing != FACING_RIGHT)
+                SetAnimFacing(FACING_RIGHT);
+        } else if (pressed & DPAD_UP) {
+            if (facing != FACING_UP)
+                SetAnimFacing(FACING_UP);
+        } else if (pressed & DPAD_DOWN) {
+            if (facing != FACING_DOWN)
+                SetAnimFacing(FACING_DOWN);
+        }
+    }
+}
+
+void PlayerActor::UpdateToolSelectionInput(HardwareInputState * input)
+{
+    GameSceneScriptRequest rucksack_request;
+    GameSceneScriptRequest & request = rucksack_request;
+    HardwareKeySnapshot held = { 0 };
+    HardwareKeySnapshot pressed;
+    pressed.value = 0;
+    HardwareKeySnapshot repeated = { 0 };
+    if (input) {
+        held.value = input->held;
+        pressed.value = input->pressed;
+        repeated.value = input->repeated;
+    }
+
+    if (condition_action) {
+        action_state = 0;
+    } else if (held.buttons.b | held.buttons.l) {
+        if (repeated.buttons.up | repeated.buttons.left) {
+            CycleSelectedTool(true);
+        } else {
+            bool reverse_direction = repeated.buttons.down | repeated.buttons.right;
+            bool reverse_request = pressed.buttons.b | reverse_direction;
+            if (pressed.buttons.l | reverse_request) {
+                CycleSelectedTool(false);
+                return;
+            }
+            u8 const * const pressed_bytes = pressed.bytes;
+            if (pressed_bytes[0] & A_BUTTON) {
+                GetGameWorld(*this)->QueueScript(
+                    request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+                action_state = 0;
+            } else if (pressed_bytes[1] & (R_BUTTON >> 8)) {
+                action_state = 0;
+            }
+        }
+    } else {
+        action_state = 0;
+    }
+}
+
+extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputState * input)
+{
+    GameSceneScriptRequest chord_request;
+    GameSceneScriptRequest rucksack_request;
+    HardwareKeySnapshot held = { 0 };
+    HardwareKeySnapshot pressed = { 0 };
+    HardwareKeySnapshot repeated = { 0 };
+
+    if (input != nullptr) {
+        // Copy the two hardware halfwords into the low halves of the saved key words.
+        memcpy(&held.value, &input->held, sizeof(input->held));
+        memcpy(&pressed.value, &input->pressed, sizeof(input->pressed));
+        repeated.value = input->repeated;
+    }
+    if (player->condition_action) {
+        player->action_state = 0;
+    } else if (held.buttons.a | held.buttons.l) {
+        if (repeated.buttons.up | repeated.buttons.left) {
+            if (!IsHeldItemEmpty(&player->farmer->held_item))
+                player->CycleRucksackWhileHolding(true);
+            else
+                player->CycleRucksackWhileEmptyHanded(true);
+        } else {
+            bool reverse_direction = (repeated.buttons.down | repeated.buttons.right);
+            bool reverse_request = (pressed.buttons.a | reverse_direction);
+            if (pressed.buttons.l | reverse_request) {
+                if (!IsHeldItemEmpty(&player->farmer->held_item))
+                    player->CycleRucksackWhileHolding(false);
+                else
+                    player->CycleRucksackWhileEmptyHanded(false);
+                return;
+            }
+            if (pressed.buttons.b) {
+                if (held.buttons.a && held.buttons.l) {
+                    GetGameWorld(*player)->QueueScript(
+                        chord_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+                    player->action_state = 0;
+                } else if (held.buttons.a) {
+                    GetGameWorld(*player)->QueueScript(
+                        rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+                    player->action_state = 0;
+                } else if (held.buttons.l) {
+                    if (!IsHeldItemEmpty(&player->farmer->held_item)) {
+                        if (!IsHeldItemWrapped(&player->farmer->held_item)
+                            && player->farmer->held_item.GetKind() == HELD_ITEM_KIND_FOOD) {
+                            Food food = GetHeldFood(&player->farmer->held_item);
+                            player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
+                            if (!food.IsDrink()) {
+                                player->action_state = 15;
+                                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()
+                                    ->Start(AUDIO_SFX_EAT);
+                            } else {
+                                player->action_state = 16;
+                                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()
+                                    ->Start(AUDIO_SFX_DRINK);
+                            }
+                            player->HideHeldGraphic();
+                            ::ClearHeldItem(&player->farmer->held_item);
+                        } else {
+                            player->action_state = 0;
+                        }
+                    } else {
+                        player->CycleSelectedTool(false);
+                    }
+                }
+            } else if (pressed.buttons.r) {
+                player->action_state = 0;
+            }
+        }
+    } else {
+        player->action_state = 0;
+    }
+}
+
+extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInputState * input)
+{
+    HardwareKeySnapshot held = { 0 };
+    HardwareKeySnapshot pressed = { 0 };
+    if (input != nullptr) {
+        held.value = input->held;
+        pressed.value = input->pressed;
+    }
+
+    if (player->condition_action) {
+        player->action_state = 0;
+        return;
+    }
+    u8 const * held_bytes = held.bytes;
+    if (held_bytes[1] & (L_BUTTON >> 8)) {
+        if (pressed.buttons.up | pressed.buttons.left) {
+            if (IsHeldItemEmpty(&player->farmer->held_item)) {
+                player->action_state = 0x16;
+                player->whistle_targets = 1;
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
+            } else {
+                player->action_state = 0;
+            }
+            return;
+        }
+        if (pressed.buttons.down | pressed.buttons.right) {
+            if (IsHeldItemEmpty(&player->farmer->held_item)) {
+                player->action_state = 0x16;
+                player->whistle_targets = 2;
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
+            } else {
+                player->action_state = 0;
+            }
+            return;
+        }
+        u8 const * pressed_bytes = pressed.bytes;
+        if (pressed_bytes[0] & A_BUTTON) {
+            if (IsHeldItemEmpty(&player->farmer->held_item))
+                player->CycleRucksackWhileEmptyHanded(true);
+            else
+                player->CycleRucksackWhileHolding(true);
+        } else if (pressed_bytes[0] & B_BUTTON) {
+            if (IsHeldItemEmpty(&player->farmer->held_item)) {
+                player->CycleSelectedTool(false);
+            } else if (!IsHeldItemWrapped(&player->farmer->held_item)
+                && player->farmer->held_item.GetKind() == HELD_ITEM_KIND_FOOD) {
+                Food food = GetHeldFood(&player->farmer->held_item);
+                player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
+                if (!food.IsDrink()) {
+                    player->action_state = 0x0F;
+                    GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_EAT);
+                } else {
+                    player->action_state = 0x10;
+                    GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_DRINK);
+                }
+                player->HideHeldGraphic();
+                ClearHeldItem(&player->farmer->held_item);
+            } else {
+                player->action_state = 0;
+            }
+        } else if (pressed_bytes[1] & (R_BUTTON >> 8)) {
+            player->action_state = 0;
+        }
+    } else if (IsHeldItemEmpty(&player->farmer->held_item)) {
+        player->action_state = 0x16;
+        player->whistle_targets = 3;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
+    } else {
+        player->action_state = 0;
+    }
+}
+
+extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputState * input)
+{
+    HardwareKeySnapshot held = { 0 };
+    HardwareKeySnapshot pressed = { 0 };
+    if (input != nullptr) {
+        held.value = input->held;
+        pressed.value = input->pressed;
+    }
+    if (player->condition_action) {
+        player->action_state = 0;
+        return;
+    }
+    // The held B key and the pressed L key occupy the same bit within
+    // their respective bytes in a GBA key snapshot.
+    u32 tool_key_bit = B_BUTTON;
+    if (static_cast<u8>(held.value & tool_key_bit)) {
+        if (IsHeldItemEmpty(&player->farmer->held_item))
+            player->AdvanceToolCharge();
+
+        u32 const vertical = pressed.buttons.up | pressed.buttons.down;
+        u32 const left_or_vertical = pressed.buttons.left | vertical;
+        u32 const direction_bits = pressed.buttons.right | left_or_vertical;
+        if (direction_bits) {
+            u8 const * direction_keys = pressed.bytes;
+            if (direction_keys[0] & DPAD_LEFT) {
+                if (player->facing != FACING_LEFT)
+                    player->SetAnimFacing(FACING_LEFT);
+            } else if (direction_keys[0] & DPAD_RIGHT) {
+                if (player->facing != FACING_RIGHT)
+                    player->SetAnimFacing(FACING_RIGHT);
+            } else if (direction_keys[0] & DPAD_UP) {
+                if (player->facing != FACING_UP)
+                    player->SetAnimFacing(FACING_UP);
+            } else if (direction_keys[0] & DPAD_DOWN) {
+                if (player->facing != FACING_DOWN)
+                    player->SetAnimFacing(FACING_DOWN);
+            }
+            return;
+        }
+        u32 const shoulder_keys = pressed.bytes[1];
+        // The repeated AND keeps the Thumb copy on the mask shared by R and A.
+        if ((shoulder_keys & (R_BUTTON >> 8)) & shoulder_keys) {
+            player->action_state = 0;
+        } else if (pressed.buttons.a) {
+            GameSceneScriptRequest rucksack_request;
+            GetGameWorld(*player)->QueueScript(
+                rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+            player->action_state = 0;
+        } else {
+            // Keep the L test in a separate register from the shared button mask.
+            u32 switch_selected;
+            do {
+                switch_selected = tool_key_bit & shoulder_keys;
+            } while (0);
+            if (switch_selected) {
+                if (IsHeldItemEmpty(&player->farmer->held_item)) {
+                    player->CycleSelectedTool(false);
+                } else if (!IsHeldItemWrapped(&player->farmer->held_item)
+                    && player->farmer->held_item.GetKind() == HELD_ITEM_KIND_FOOD) {
+                    Food food = GetHeldFood(&player->farmer->held_item);
+                    player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
+                    if (!food.IsDrink()) {
+                        player->action_state = 0x0F;
+                        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_EAT);
+                    } else {
+                        player->action_state = 0x10;
+                        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_DRINK);
+                    }
+                    player->HideHeldGraphic();
+                    ClearHeldItem(&player->farmer->held_item);
+                } else {
+                    player->action_state = 0;
+                }
+            }
+        }
+    } else {
+        if (!IsHeldItemEmpty(&player->farmer->held_item)) {
+            player->StoreHeldItemInRucksack();
+        } else if (player->tool_action_kind == PLAYER_TOOL_ACTION_NONE) {
+            player->action_state = 0;
+        } else if (player->tool_action_kind == PLAYER_TOOL_ACTION_SPECIAL) {
+            player->BeginToolUse();
+        } else {
+            ExecuteSelectedPlayerTool(player);
+        }
+        return;
+    }
+}
+
+struct PrimaryActionFieldPickup {
+    RucksackItem item;
+    Location location;
+};
+
+// The interaction target uses a word-aligned copy of the packed position.
+typedef Location PrimaryActionLocation ALIGN(4);
+
+struct PrimaryActionInputFrame {
+    MapTerrainView terrain;
+    GameSceneScriptRequest rucksack_request;
+    HardwareKeySnapshot pressed;
+    Box front;
+    Box front_query;
+    Box mount_bounds;
+    Box mount_query;
+    Vec2 escape;
+    Vec2 escape_step;
+    Box adjusted_mount_bounds;
+    u8 horse_product_storage[sizeof(Product)];
+    u8 basket_product_storage[sizeof(Product)];
+    u8 ball_article_storage[sizeof(Article)];
+    GameSceneScriptRequest interaction;
+};
+
+static inline void RemovePickedUpAnimal(GameObject & world, u32 slot)
+{
+    AnimalActor * animal = static_cast<AnimalActor *>(world.GetEntity(slot));
+    if (animal)
+        animal->PauseMovement(60);
+    world.RemoveEntity(slot);
+}
+
+extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInputState * input)
+{
+    enum {
+        FirstEggSlot = 76,
+        LastEggSlot = FirstEggSlot + Coop::MAX_CAPACITY - 1,
+        NoOverlappingEntity = 100,
+        MountingFrames = 24,
+    };
+    Location origin;
+
+    // Reserve a reusable stack slot for mutually exclusive terrain and pickup temporaries.
+    {
+        MapTerrainView terrain;
+    }
+
+    PrimaryActionInputFrame frame;
+    u32 held = 0;
+    // Address the key snapshot directly to keep the initial store SP-relative.
+    (&frame.pressed)->value = held;
+    if (input != nullptr) {
+        held = input->held;
+        frame.pressed.value = input->pressed;
+    }
+    if (player->condition_action) {
+        player->action_state = 0;
+        return;
+    }
+    if (held & A_BUTTON) {
+        u8 const * pressed = frame.pressed.bytes;
+        if (pressed[0] & B_BUTTON) {
+            GetGameWorld(*player)->QueueScript(
+                frame.rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+            player->action_state = 0;
+            return;
+        }
+        if (pressed[1] & (L_BUTTON >> 8)) {
+            if (!IsHeldItemEmpty(&player->farmer->held_item))
+                player->CycleRucksackWhileHolding(true);
+            else
+                player->CycleRucksackWhileEmptyHanded(false);
+            return;
+        }
+        if (pressed[1] & (R_BUTTON >> 8))
+            player->action_state = 0;
+        return;
+    }
+
+    player->action_state = 0;
+    GameObject * world = GetGameWorld(*player);
+    Location const & location = *new (&origin) Location(player->AEntity::GetLocation());
+    u32 facing = player->facing;
+    new (&frame.front) Box(GetActorInteractionBounds(*player, facing));
+    frame.front_query = frame.front;
+    // Prepare the bounds argument before resolving the virtual call.
+    Box const * front_query;
+    do {
+        front_query = &frame.front_query;
+    } while (0);
+    u32 slot = world->FindNearestOverlappingEntitySlot(location, *front_query);
+    i32 script_id = EventScript_None;
+    i32 handled = 0;
+    switch (slot) {
+    case ENTITY_FARM_HORSE:
+        if (player->save_image->farm.GetHorse()->GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_ADULT) {
+            if (IsHeldItemEmpty(&player->farmer->held_item)) {
+                u32 map_id = player->location_map;
+                MapTerrainView terrain(world->GetMapTerrain(map_id));
+                i32 x = player->x_q16 >> 16;
+                i32 y = player->y_q16 >> 16;
+                Box * bounds = &frame.mount_bounds;
+                bounds->x1 = x - 7;
+                bounds->y1 = y - 9;
+                bounds->x2 = x + 7;
+                bounds->y2 = y + 5;
+                frame.mount_query = frame.mount_bounds;
+                if (static_cast<u8>(IsMapTerrainBoxBlocked(terrain, frame.mount_query) ^ 1) == 0) {
+                    new (&frame.escape) Vec2(GetTerrainEscapeOffset(terrain, frame.mount_query));
+                    frame.escape_step = frame.escape;
+                    Vec2 const * step = &frame.escape_step;
+                    x += step->x;
+                    y += step->y;
+                    Box * bounds = &frame.adjusted_mount_bounds;
+                    bounds->x1 = x - 7;
+                    bounds->y1 = y - 9;
+                    bounds->x2 = x + 7;
+                    bounds->y2 = y + 5;
+                    if (static_cast<u8>(IsMapTerrainBoxBlocked(terrain, frame.adjusted_mount_bounds) ^ 1) == 0)
+                        break;
+                }
+
+                i32 horse_x = static_cast<u32>(x) << 16;
+                i32 horse_y = static_cast<u32>(y) << 16;
+                HorseActor * horse = static_cast<HorseActor *>(world->GetEntity(ENTITY_FARM_HORSE));
+                horse->BeginRiding();
+                horse->x_q16 = horse_x;
+                horse->y_q16 = horse_y;
+                horse->x_speed_q16 = 0;
+                horse->y_speed_q16 = 0;
+                switch (player->facing) {
+                case FACING_UP:
+                    if (horse->facing != FACING_RIGHT)
+                        horse->SetAnimFacing(FACING_RIGHT);
+                    break;
+                case FACING_DOWN:
+                    if (horse->facing != FACING_LEFT)
+                        horse->SetAnimFacing(FACING_LEFT);
+                    break;
+                case FACING_LEFT:
+                    if (horse->facing != FACING_UP)
+                        horse->SetAnimFacing(FACING_UP);
+                    break;
+                case FACING_RIGHT:
+                    if (horse->facing != FACING_DOWN)
+                        horse->SetAnimFacing(FACING_DOWN);
+                    break;
+                }
+                i32 player_x = player->x_q16;
+                player->mounting_velocity_x_q16 = (horse_x - player_x) / MountingFrames;
+                i32 player_y = player->y_q16;
+                player->mounting_velocity_y_q16 = (horse_y - player_y) / MountingFrames;
+                player->x_speed_q16 = player->mounting_velocity_x_q16;
+                player->y_speed_q16 = player->mounting_velocity_y_q16;
+                handled = 1;
+                player->action_state = 0x22;
+            } else {
+                Product value = player->GetHeldProduct();
+                Product * product = new (frame.horse_product_storage) Product(value);
+                if (!product->GetPrice())
+                    break;
+                GameObject * current_world = GetGameWorld(*player);
+                current_world->ShipProduct(*product);
+                player->action_state = 14;
+                handled = 1;
+                HorseActor * horse = static_cast<HorseActor *>(current_world->GetEntity(ENTITY_FARM_HORSE));
+                if (horse != nullptr) {
+                    horse->PauseMovement(60);
+                    StartActorSpriteEffect(*horse, 5, false);
+                }
+                current_world->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
+            }
+        } else {
+            script_id = EventScript_0009_FarmEvent_Foal_Talk;
+        }
+        break;
+
+    case ENTITY_FARM_DOG:
+        if (!IsHeldItemEmpty(&player->farmer->held_item))
+            break;
+        RemovePickedUpAnimal(*GetGameWorld(*player), slot);
+        player->PickUpDog();
+        return;
+
+    case ENTITY_BASKET:
+        if (IsHeldItemEmpty(&player->farmer->held_item)) {
+            GetGameWorld(*player)->RemoveEntity(slot);
+            player->PickUpBasket();
+            return;
+        } else {
+            Product value = player->GetHeldProduct();
+            Product * product = new (frame.basket_product_storage) Product(value);
+            if (!product->GetPrice())
+                break;
+            ShippingBasketEntity * basket = static_cast<ShippingBasketEntity *>(
+                GetGameWorld(*player)->GetEntity(ENTITY_BASKET));
+            u32 size = basket->contents->GetSize();
+            u32 full = 0;
+            if (size == ARRAY_COUNT(basket->contents->product_ids))
+                full = 1;
+            if (!full) {
+                basket->AppendItem(*product);
+                player->action_state = 14;
+                handled = 1;
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
+            } else {
+                script_id = EventScript_1041_SystemEvent_BasketFull;
+            }
+        }
+        break;
+
+    case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+    case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+        if (!IsHeldItemEmpty(&player->farmer->held_item))
+            break;
+        RemovePickedUpAnimal(*GetGameWorld(*player), slot);
+        player->PickUpChicken(static_cast<u8>(slot - ENTITY_ANIMAL_CHICKEN_SLOT_1));
+        return;
+
+    case ENTITY_BARN_ANIMAL_SLOT_1:
+    case ENTITY_BARN_ANIMAL_SLOT_2:
+    case ENTITY_BARN_ANIMAL_SLOT_3:
+    case ENTITY_BARN_ANIMAL_SLOT_4:
+    case ENTITY_BARN_ANIMAL_SLOT_5:
+    case ENTITY_BARN_ANIMAL_SLOT_6:
+    case ENTITY_BARN_ANIMAL_SLOT_7:
+    case ENTITY_BARN_ANIMAL_SLOT_8:
+    case ENTITY_BARN_ANIMAL_SLOT_9:
+    case ENTITY_BARN_ANIMAL_SLOT_10:
+    case ENTITY_BARN_ANIMAL_SLOT_11:
+    case ENTITY_BARN_ANIMAL_SLOT_12:
+    case ENTITY_BARN_ANIMAL_SLOT_13:
+    case ENTITY_BARN_ANIMAL_SLOT_14:
+    case ENTITY_BARN_ANIMAL_SLOT_15:
+    case ENTITY_BARN_ANIMAL_SLOT_16:
+    {
+        u32 barn_slot = slot - ENTITY_BARN_ANIMAL_SLOT_1;
+        player->interacting_animal_index = barn_slot;
+        Cow * cow = player->save_image->farm.barn.GetCow(barn_slot);
+        script_id = EventScript_0013_FarmEvent_Sheep_InteractionStatus;
+        if (cow != nullptr)
+            script_id = EventScript_0008_FarmEvent_Cow_InteractionStatus;
+        break;
+    }
+
+    case FirstEggSlot:
+    case FirstEggSlot + 1:
+    case FirstEggSlot + 2:
+    case FirstEggSlot + 3:
+    case FirstEggSlot + 4:
+    case FirstEggSlot + 5:
+    case FirstEggSlot + 6:
+    case LastEggSlot:
+    {
+        if (!IsHeldItemEmpty(&player->farmer->held_item))
+            break;
+        u32 egg_slot = slot - FirstEggSlot;
+        Coop::Egg const * egg = player->save_image->farm.coop.GetEgg(egg_slot);
+        if (egg == nullptr)
+            break;
+        u32 food_id = Livestock::GetEggFoodId(egg->quality);
+        GetGameWorld(*player)->RemoveEntity(slot);
+        player->save_image->farm.coop.method_0800C9B8(egg_slot);
+        RucksackItem item = Food(food_id);
+        player->PickUpRucksackItem(item, false);
+        return;
+    }
+
+    case ENTITY_BALL:
+    {
+        if (!IsHeldItemEmpty(&player->farmer->held_item))
+            break;
+        DogBallEntity * ball = static_cast<DogBallEntity *>(GetGameWorld(*player)->GetEntity(ENTITY_BALL));
+        if (ball->IsInFlight())
+            break;
+        GetGameWorld(*player)->RemoveEntity(slot);
+
+        // Take both addresses before constructing the ball to preserve the Thumb call sequence.
+        u8 storage[sizeof(RucksackItem)] ALIGN(4);
+        RucksackItem * item = reinterpret_cast<RucksackItem *>(storage);
+        Article * article = reinterpret_cast<Article *>(frame.ball_article_storage);
+        new (article) Article(ITEM_ARTICLE_BALL);
+        new (item) RucksackItem(*article);
+        player->PickUpRucksackItem(*item, false);
+        return;
+    }
+
+    case NoOverlappingEntity:
+        break;
+    default:
+    {
+        GameObject * current_world = GetGameWorld(*player);
+        AActorEntity * target = static_cast<AActorEntity *>(current_world->vfunc_12C(slot));
+        if (target != nullptr)
+            script_id = static_cast<u16>(target->vfunc_34());
+        break;
+    }
+    }
+
+    if (handled)
+        return;
+    if (!script_id) {
+        PrimaryActionLocation point(location);
+
+        // Keep separate branch targets so the coordinate updates share the original Thumb tail.
+        i32 const direction = player->facing;
+        if (direction == FACING_UP)
+            goto tile_up;
+        if (direction < FACING_LEFT) {
+            if (direction == FACING_DOWN)
+                goto tile_down;
+        } else if (direction == FACING_LEFT) {
+            goto tile_left;
+        } else if (direction == FACING_RIGHT) {
+            goto tile_right;
+        }
+        goto tile_ready;
+
+tile_up:
+        point.y -= InteractionDistance;
+        goto tile_ready;
+tile_down:
+        point.y += InteractionDistance;
+        goto tile_ready;
+tile_left:
+        point.x -= InteractionDistance;
+        goto tile_ready;
+tile_right:
+        point.x += InteractionDistance;
+tile_ready:
+        u32 map_id = player->location_map;
+        GameObject * current_world = GetGameWorld(*player);
+        MapTerrainView * terrain =
+            new (&frame.terrain) MapTerrainView(current_world->GetMapTerrain(map_id));
+
+        u32 const x = point.x >> 3;
+        u32 const y = point.y >> 3;
+        FieldRenderTileAttributes const * tile = FindInteractionTile(*terrain, x, y);
+        if (tile != nullptr)
+            script_id = tile->fields.interaction_script_id;
+    }
+    if (script_id) {
+        GetGameWorld(*player)->QueueScript(frame.interaction.Assign(script_id, 0), 0);
+        player->action_state = 0;
+        return;
+    }
+
+    if (!IsHeldItemEmpty(&player->farmer->held_item)) {
+        switch (CheckHeldItemPlacement(player)) {
+        case HELD_ITEM_PLACEMENT_THROW:
+            player->action_state = 11;
+            player->held_graphic.SetPosition(0, 0, 21 * 0x10000);
+            switch (player->facing) {
+            case FACING_LEFT:
+                player->held_graphic.SetVelocity(-0x1AAAA, 0, 0);
+                break;
+            case FACING_RIGHT:
+                player->held_graphic.SetVelocity(0x1AAAA, 0, 0);
+                break;
+            case FACING_UP:
+                player->held_graphic.SetVelocity(0, -0x1AAAA, 0);
+                break;
+            case FACING_DOWN:
+                player->held_graphic.SetVelocity(0, 0x1AAAA, 0);
+                break;
+            }
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
+            break;
+        case HELD_ITEM_PLACEMENT_SET_DOWN:
+            player->action_state = 13;
+            switch (player->facing) {
+            case FACING_LEFT:
+                player->held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+                break;
+            case FACING_RIGHT:
+                player->held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+                break;
+            case FACING_UP:
+                player->held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+                break;
+            case FACING_DOWN:
+                player->held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+                break;
+            }
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
+            break;
+        case HELD_ITEM_PLACEMENT_KEEP_HELD:
+            break;
+        case HELD_ITEM_PLACEMENT_THROW_DOG_BALL:
+        {
+            player->action_state = 12;
+            player->HideHeldGraphic();
+            ::ClearHeldItem(&player->farmer->held_item);
+            Location * saved = &player->save_image->ball_location;
+            Location position(player->AEntity::GetLocation());
+            *saved = position;
+            GetGameWorld(*player)->vfunc_38(ENTITY_BALL);
+            DogBallEntity * ball = static_cast<DogBallEntity *>(GetGameWorld(*player)->GetEntity(ENTITY_BALL));
+            if (ball == nullptr)
+                return;
+            ball->Throw(player->facing);
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
+            break;
+        }
+        }
+    } else {
+        i32 x = player->x_q16 >> 16;
+        i32 y = player->y_q16 >> 16;
+        switch (player->facing) {
+        case FACING_UP:
+            y -= InteractionDistance;
+            break;
+        case FACING_DOWN:
+            y += InteractionDistance;
+            break;
+        case FACING_LEFT:
+            x -= InteractionDistance;
+            break;
+        case FACING_RIGHT:
+            x += InteractionDistance;
+            break;
+        }
+        PrimaryActionFieldPickup pickup;
+        GameObject * current_world = GetGameWorld(*player);
+        current_world->vfunc_E0(*({
+            u32 const map_id = player->location_map;
+            // Keep the destination address live across the packed coordinate writes.
+            Location * position;
+            do {
+                position = &pickup.location;
+            } while (0);
+            new (position) Location(map_id, x, y);
+        }), pickup.item);
+        if (!pickup.item.IsEmpty())
+            player->PickUpRucksackItem(pickup.item, false);
+    }
+}
+
+extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState * input)
+{
+    u8 footstep_intervals[3];
+    HardwareKeySnapshot pressed;
+    HardwareKeySnapshot held;
+    HeldItem * held_item;
+    u16 * idle_frames;
+
+    u8 & active = player->action_active;
+    u32 reset = 0;
+    active = reset;
+    player->holding_tool = false;
+    if (player->condition_action) {
+        player->action_state = player->condition_action;
+        player->empty_handed_idle_frames = reset;
+        player->condition_action = reset;
+        player->PrepareForScriptedAnimation();
+        return;
+    }
+    if (IsActorTerrainBlocked(*player)) {
+        player->action_state = 0x35;
+        player->empty_handed_idle_frames = 0;
+        return;
+    }
+
+    // Keep the held-item address in the original Thumb register.
+    do {
+        held_item = &player->farmer->held_item;
+    } while (0);
+    if (!static_cast<u8>(IsHeldItemEmpty(held_item)) &&
+        held_item->GetKind() == HELD_ITEM_KIND_ACTOR_GRAPHIC) {
+        i32 graphic_index = GetHeldActorGraphicIndex(held_item);
+        switch (graphic_index) {
+        case 0x163: {
+            HardwareMusicPlayerSlot ** song_slot;
+            HardwareMusicPlayerSlot ** song_end;
+            {
+                GameSceneSongPlayerPool const & pool = GetGameWorld(*player)->GetSongPlayerPool();
+                song_slot = pool.begin;
+                song_end = pool.end;
+            }
+
+            u8 * action_state = &player->action_state;
+            idle_frames = &player->empty_handed_idle_frames;
+            PlayerHeldGraphic * graphic = &player->held_graphic;
+            u8 * action_timer = &player->action_timer;
+            HardwareMusicPlayerSlot * sound;
+            // Keep the first available slot and fallback on the same call path.
+            while (song_slot != song_end) {
+                if (!(*song_slot)->IsUnpaused()) {
+                    sound = *song_slot;
+                    goto play_item_sound;
+                }
+                song_slot++;
+            }
+            sound = song_end[-1];
+
+        play_item_sound:
+            sound->Start(AUDIO_SFX_ITEM_OBTAINED);
+            ClearHeldItem(&player->farmer->held_item);
+            graphic->SetPosition(-8 * 0x10000, 0, 17 * 0x10000);
+            *action_state = 0x2F;
+            *idle_frames = 0;
+            *action_timer = 120;
+            return;
+        }
+        case 0x00B:
+        case 0x062:
+        case 0x06D:
+        case 0x0FA:
+        case 0x159:
+        case 0x189:
+        case 0x195:
+        case 0x19B:
+        case 0x1B1: {
+            u8 * state_field = &player->action_state;
+            u32 reset_idle = 0;
+            *state_field = 0x38;
+            player->empty_handed_idle_frames = reset_idle;
+            player->action_timer = 30;
+            ClearHeldItem(&player->farmer->held_item);
+            return;
+        }
+        case 0x0D9:
+        case 0x126:
+        case 0x16B:
+        case 0x1D8: {
+            u8 * state_field = &player->action_state;
+            u32 reset_idle = 0;
+            *state_field = 0x39;
+            player->empty_handed_idle_frames = reset_idle;
+            player->action_timer = 30;
+            ClearHeldItem(&player->farmer->held_item);
+            return;
+        }
+        }
+    }
+
+    if (player->movement_mode == 0 && static_cast<u8>(IsHeldItemEmpty(held_item))) {
+        {
+            u16 elapsed = player->empty_handed_idle_frames;
+            u32 idle_limit = 600;
+            idle_frames = &player->empty_handed_idle_frames;
+            if (elapsed > idle_limit) {
+                player->action_state = 0x17;
+                *idle_frames = 0;
+                return;
+            }
+            ++*idle_frames;
+        }
+    } else {
+        player->empty_handed_idle_frames = 0;
+        idle_frames = &player->empty_handed_idle_frames;
+    }
+
+    u8 movement_or_interval = player->movement_mode;
+    switch (movement_or_interval) {
+    case 0:
+        player->footstep_frames = 0;
+        break;
+    case 1:
+    case 2:
+        player->footstep_frames++;
+        break;
+    }
+
+    held.value = 0;
+    pressed.value = 0;
+    if (input) {
+        held.value = input->held;
+        pressed.value = input->pressed;
+    }
+    player->movement_mode = 0;
+    u8 const * pressed_bytes = pressed.bytes;
+    if (pressed_bytes[0] & A_BUTTON) {
+        player->action_state = 1;
+        *idle_frames = 0;
+    } else if (pressed_bytes[0] & B_BUTTON) {
+        player->action_state = 2;
+        *idle_frames = 0;
+        if (static_cast<u8>(IsHeldItemEmpty(&player->farmer->held_item)))
+            player->InitializeToolCharge();
+    } else if (pressed_bytes[1] & (L_BUTTON >> 8)) {
+        player->action_state = 3;
+        *idle_frames = 0;
+    } else {
+        u32 const vertical = held.buttons.up | held.buttons.down;
+        u32 const left_or_vertical = held.buttons.left | vertical;
+        u32 const dpad = held.buttons.right | left_or_vertical;
+        if (held.buttons.r | dpad) {
+            u8 direction = player->facing;
+            u8 previous_direction = direction;
+            u8 const * held_bytes = held.bytes;
+            if (held_bytes[0] & DPAD_LEFT)
+                direction = FACING_LEFT;
+            else if (held_bytes[0] & DPAD_RIGHT)
+                direction = FACING_RIGHT;
+            else if (held_bytes[0] & DPAD_UP)
+                direction = FACING_UP;
+            else if (held_bytes[0] & DPAD_DOWN)
+                direction = FACING_DOWN;
+
+            if (direction != previous_direction) {
+                player->animal_push_timeout = 0;
+                for (u32 entity_id = ENTITY_FARM_DOG; entity_id <= ENTITY_BARN_ANIMAL_SLOT_16; entity_id++) {
+                    AnimalActor * animal = static_cast<AnimalActor *>(GetGameWorld(*player)->GetEntity(entity_id));
+                    if (animal)
+                        animal->vfunc_40();
+                }
+            }
+            if (player->facing != direction)
+                player->SetAnimFacing(direction);
+
+            i8 horizontal_step;
+            i8 vertical_step;
+            switch (player->facing) {
+            default:
+            case FACING_LEFT:
+                horizontal_step = -1;
+                vertical_step = 0;
+                break;
+            case FACING_RIGHT:
+                horizontal_step = 1;
+                vertical_step = 0;
+                break;
+            case FACING_UP:
+                horizontal_step = 0;
+                vertical_step = -1;
+                break;
+            case FACING_DOWN:
+                horizontal_step = 0;
+                vertical_step = 1;
+                break;
+            }
+
+            u32 const control_scheme = player->save_image->display_options.control_scheme;
+            if (control_scheme == 0) {
+                if (!held.buttons.r) {
+                    player->movement_mode = 1;
+                } else {
+                    player->movement_mode = 2;
+                    horizontal_step *= 2;
+                    vertical_step *= 2;
+                }
+            } else if (!held.buttons.r) {
+                player->movement_mode = 2;
+                horizontal_step *= 2;
+                vertical_step *= 2;
+            } else {
+                player->movement_mode = 1;
+            }
+
+            player->x_speed_q16 = horizontal_step * 0x10000;
+            player->y_speed_q16 = vertical_step * 0x10000;
+        }
+    }
+
+    memcpy(footstep_intervals, gPlayerFootstepIntervalsByMovementMode, 3);
+    // Reuse the movement byte local for its footstep interval, as in the Thumb code.
+    movement_or_interval = footstep_intervals[player->movement_mode];
+    if (movement_or_interval && player->footstep_frames >= movement_or_interval) {
+        player->footstep_frames = 0;
+        if (GetGameWorld(*player)->CanLeaveFootprints(player->AEntity::GetLocation())) {
+            if (player->unk_10.Get())
+                UpdatePlayerFootstepEffect(*static_cast<PlayerSpriteController *>(player->unk_10.Get()));
+
+            if (GetCalendarEffectiveSeason(player->save_image->clock.calendar) != SEASON_WINTER)
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_FOOTSTEP);
+            else
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_FOOTSTEP_SNOW);
+        } else {
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_FOOTSTEP);
+        }
+    }
+
+    bool const advance_pedometer = (player->animation_countdown == 0);
+    if (advance_pedometer) {
+        if (player->movement_mode == 1) {
+            UpdatePlayerPedometer(*player);
+            return;
+        } else if (player->movement_mode == 2) {
+            UpdatePlayerPedometer(*player);
+            UpdatePlayerPedometer(*player);
+        }
+    }
+}

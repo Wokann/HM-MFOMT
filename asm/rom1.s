@@ -1,9 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x2D6EC, 0x2F18C - 0x2D6EC
-    .word gPlayerFootstepIntervalsByMovementMode
-    .incbin "baserom_jp.gba", 0x2F190, 0x2F240 - 0x2F190
     .global UpdateAction__11PlayerActorP18HardwareInputStateb
     .thumb_func
 UpdateAction__11PlayerActorP18HardwareInputStateb:
@@ -378,11 +375,23 @@ __13CoopEggEntityP14GameObjectBaseRC8Location:
     .global __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents
     .thumb_func
 __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents:
-    .incbin "baserom_jp.gba", 0x37F54, 0x38164 - 0x37F54
+    .incbin "baserom_jp.gba", 0x37F54, 0x37FF0 - 0x37F54
+    .global AppendItem__20ShippingBasketEntityRC7Product
+    .thumb_func
+AppendItem__20ShippingBasketEntityRC7Product:
+    .incbin "baserom_jp.gba", 0x37FF0, 0x38164 - 0x37FF0
     .global __13DogBallEntityP10GameObjectP8Location
     .thumb_func
 __13DogBallEntityP10GameObjectP8Location:
-    .incbin "baserom_jp.gba", 0x38164, 0x384B0 - 0x38164
+    .incbin "baserom_jp.gba", 0x38164, 0x38228 - 0x38164
+    .global Throw__13DogBallEntityUi
+    .thumb_func
+Throw__13DogBallEntityUi:
+    .incbin "baserom_jp.gba", 0x38228, 0x38244 - 0x38228
+    .global IsInFlight__C13DogBallEntity
+    .thumb_func
+IsInFlight__C13DogBallEntity:
+    .incbin "baserom_jp.gba", 0x38244, 0x384B0 - 0x38244
     .global SetCarriedPosition__13DogBallEntityiiUiUi
     .thumb_func
 SetCarriedPosition__13DogBallEntityiiUiUi:
@@ -5466,9 +5475,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x2D878, 0x2F318 - 0x2D878
-    .word gPlayerFootstepIntervalsByMovementMode
-    .incbin "baserom_us.gba", 0x2F31C, 0x2F3CC - 0x2F31C
     .global UpdateAction__11PlayerActorP18HardwareInputStateb
     .thumb_func
 UpdateAction__11PlayerActorP18HardwareInputStateb:
@@ -5843,11 +5849,23 @@ __13CoopEggEntityP14GameObjectBaseRC8Location:
     .global __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents
     .thumb_func
 __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents:
-    .incbin "baserom_us.gba", 0x380E0, 0x382F0 - 0x380E0
+    .incbin "baserom_us.gba", 0x380E0, 0x3817C - 0x380E0
+    .global AppendItem__20ShippingBasketEntityRC7Product
+    .thumb_func
+AppendItem__20ShippingBasketEntityRC7Product:
+    .incbin "baserom_us.gba", 0x3817C, 0x382F0 - 0x3817C
     .global __13DogBallEntityP10GameObjectP8Location
     .thumb_func
 __13DogBallEntityP10GameObjectP8Location:
-    .incbin "baserom_us.gba", 0x382F0, 0x3863C - 0x382F0
+    .incbin "baserom_us.gba", 0x382F0, 0x383B4 - 0x382F0
+    .global Throw__13DogBallEntityUi
+    .thumb_func
+Throw__13DogBallEntityUi:
+    .incbin "baserom_us.gba", 0x383B4, 0x383D0 - 0x383B4
+    .global IsInFlight__C13DogBallEntity
+    .thumb_func
+IsInFlight__C13DogBallEntity:
+    .incbin "baserom_us.gba", 0x383D0, 0x3863C - 0x383D0
     .global SetCarriedPosition__13DogBallEntityiiUiUi
     .thumb_func
 SetCarriedPosition__13DogBallEntityiiUiUi:
