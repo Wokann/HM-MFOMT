@@ -1587,7 +1587,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 53: {
         bool const empty = IsHeldItemEmpty(&player.farmer->held_item);
         // Keep the animation index separate from the player pointer in the inlined selector.
-        THUMB_REGISTER_SCOPE(2, {
+        THUMB_REGISTER_SCOPE(5, {
             result = ANIMATION_PLAYER_WALK_EMPTY_HANDED;
             if (!empty)
                 result = ANIMATION_PLAYER_WALK_HOLDING_ITEM;
@@ -2897,4 +2897,530 @@ bool FarmingTutorialPlayer::IsActionActive() const
 
 extern "C" void PlayerActorConstructionHook(PlayerActor * self)
 {
+}
+
+static inline u8 IsAnimalEntitySlot(u32 entity_id)
+{
+    return entity_id - ENTITY_FARM_DOG <= ENTITY_BARN_ANIMAL_SLOT_16 - ENTITY_FARM_DOG;
+}
+
+static inline void SelectAndPauseToolTarget(PlayerActor & player, AnimalInteractionPredicate predicate)
+{
+    player.SelectNearestAnimal(predicate);
+    u32 entity_id = player.selected_animal_entity_id;
+    AnimalActor * target = IsAnimalEntitySlot(entity_id)
+        ? static_cast<AnimalActor *>(player.GetGameObject()->GetEntity(entity_id))
+        : nullptr;
+    if (target != nullptr)
+        target->PauseMovement(60);
+}
+
+extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
+{
+    player->action_state = 9;
+    i32 stamina_delta = 0;
+
+    switch (player->tool_action_kind) {
+    case PLAYER_TOOL_ACTION_FISHING_ROD: {
+        player->SetHeldGraphic(165, 1);
+        PlayerHeldGraphic & graphic = player->held_graphic;
+        graphic.SetPosition(0, 0, 16 << 16);
+        const i32 cast_speed = 0x1B6DB;
+        const i32 rise_speed = 0x28000;
+        switch (static_cast<i32>(player->GetFacing())) {
+        case FACING_LEFT:
+            graphic.SetVelocity(-cast_speed, 0, rise_speed);
+            break;
+        case FACING_RIGHT:
+            graphic.SetVelocity(cast_speed, 0, rise_speed);
+            break;
+        case FACING_UP:
+            graphic.SetVelocity(0, -cast_speed, rise_speed);
+            break;
+        case FACING_DOWN:
+            graphic.SetVelocity(0, cast_speed, rise_speed);
+            break;
+        }
+    }
+    // Casting also uses the charge table to select the animation and sound.
+    case PLAYER_TOOL_ACTION_SICKLE:
+    case PLAYER_TOOL_ACTION_AXE:
+    case PLAYER_TOOL_ACTION_HOE:
+    case PLAYER_TOOL_ACTION_HAMMER:
+        player->tool_action_animation =
+            gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].animation;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
+            gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].sound);
+        if (!player->IsSelectedToolCursed())
+            stamina_delta =
+                gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].stamina_delta;
+        else
+            stamina_delta =
+                gPlayerToolActionParameters[player->tool_action_kind]
+                    [player->tool_charge_level].cursed_stamina_delta;
+        break;
+
+    case PLAYER_TOOL_ACTION_WATERING_CAN:
+        player->tool_action_animation =
+            gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].animation;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
+            gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].sound);
+        if (!player->IsSelectedToolCursed())
+            stamina_delta =
+                gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].stamina_delta;
+        else
+            stamina_delta =
+                gPlayerToolActionParameters[player->tool_action_kind]
+                    [player->tool_charge_level].cursed_stamina_delta;
+        break;
+
+    case PLAYER_TOOL_ACTION_COW_POTION:
+        player->tool_action_animation = ANIMATION_PLAYER_USE_COW_MIRACLE_POTION;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_HEAL_OR_PURIFY);
+        SelectAndPauseToolTarget(*player, gCowMiraclePotionPredicate);
+        stamina_delta = -4;
+        break;
+    case PLAYER_TOOL_ACTION_SHEEP_POTION:
+        player->tool_action_animation = ANIMATION_PLAYER_USE_SHEEP_MIRACLE_POTION;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_HEAL_OR_PURIFY);
+        SelectAndPauseToolTarget(*player, gSheepMiraclePotionPredicate);
+        stamina_delta = -4;
+        break;
+    case PLAYER_TOOL_ACTION_SEEDS:
+        player->tool_action_animation = ANIMATION_PLAYER_SOW_SEEDS;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SOW_SEEDS);
+        stamina_delta = -2;
+        break;
+    case PLAYER_TOOL_ACTION_BRUSH:
+        player->tool_action_animation = ANIMATION_PLAYER_BRUSH_LIVESTOCK;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_BRUSH_LIVESTOCK);
+        SelectAndPauseToolTarget(*player, gAnimalBrushPredicate);
+        stamina_delta = -2;
+        break;
+    case PLAYER_TOOL_ACTION_MILKER:
+        player->tool_action_animation = ANIMATION_PLAYER_USE_MILKER;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_MILK_COW);
+        SelectAndPauseToolTarget(*player, gAnimalMilkPredicate);
+        stamina_delta = -4;
+        break;
+    case PLAYER_TOOL_ACTION_CLIPPERS:
+        player->tool_action_animation = ANIMATION_PLAYER_USE_CLIPPERS;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SHEAR_SHEEP);
+        SelectAndPauseToolTarget(*player, gAnimalShearPredicate);
+        stamina_delta = -8;
+        break;
+    case PLAYER_TOOL_ACTION_BELL:
+        player->tool_action_animation = ANIMATION_PLAYER_RING_BELL;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_BELL);
+        stamina_delta = -4;
+        break;
+    case PLAYER_TOOL_ACTION_MEDICINE:
+        player->tool_action_animation = ANIMATION_PLAYER_USE_ANIMAL_MEDICINE;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_HEAL_OR_PURIFY);
+        SelectAndPauseToolTarget(*player, gAnimalMedicinePredicate);
+        stamina_delta = -4;
+        break;
+    }
+
+    player->ChangeStaminaAndFatigue(stamina_delta, player->GetToolFatiguePenalty());
+}
+
+void PlayerActor::BeginToolUse()
+{
+    action_state = 0x0A;
+    action_timer = 20;
+    ShowSelectedToolGraphic();
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
+    Farmer & owner = *farmer;
+    Tool tool = owner.GetUpgradedTool(owner.held_tool.GetTool());
+    if (tool.GetId() == ITEM_TOOL_TELEPORT_STONE)
+        ChangeStaminaAndFatigue(-2, GetToolFatiguePenalty());
+    else
+        ChangeStaminaAndFatigue(0, GetToolFatiguePenalty());
+}
+
+void PlayerActor::AdvanceToolCharge()
+{
+    if (tool_charge_count != 0 && tool_charge_level < tool_charge_count - 1) {
+        ++tool_charge_frames;
+        if (tool_charge_frames == 20) {
+            tool_charge_frames = 0;
+            ++tool_charge_level;
+            if (tool_charge_level == 5)
+                GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ATTENTION_CHIME);
+        }
+    }
+}
+
+void PlayerActor::InitializeToolCharge()
+{
+    tool_charge_level = 0;
+    tool_charge_frames = 0;
+    if (farmer->held_tool.IsEmpty()) {
+        tool_action_kind = PLAYER_TOOL_ACTION_NONE;
+        return;
+    }
+    switch (farmer->GetUpgradedTool(farmer->held_tool.GetTool()).GetId()) {
+    case ITEM_TOOL_SICKLE_IRON:
+    case ITEM_TOOL_SICKLE_COPPER:
+    case ITEM_TOOL_SICKLE_SILVER:
+    case ITEM_TOOL_SICKLE_GOLD:
+    case ITEM_TOOL_SICKLE_MYSTRILE:
+    case ITEM_TOOL_SICKLE_CURSED:
+    case ITEM_TOOL_SICKLE_BLESSED:
+    case ITEM_TOOL_SICKLE_MYTHIC:
+        tool_action_kind = PLAYER_TOOL_ACTION_SICKLE;
+        break;
+    case ITEM_TOOL_HOE_IRON:
+    case ITEM_TOOL_HOE_COPPER:
+    case ITEM_TOOL_HOE_SILVER:
+    case ITEM_TOOL_HOE_GOLD:
+    case ITEM_TOOL_HOE_MYSTRILE:
+    case ITEM_TOOL_HOE_CURSED:
+    case ITEM_TOOL_HOE_BLESSED:
+    case ITEM_TOOL_HOE_MYTHIC:
+        tool_action_kind = PLAYER_TOOL_ACTION_HOE;
+        break;
+    case ITEM_TOOL_AXE_IRON:
+    case ITEM_TOOL_AXE_COPPER:
+    case ITEM_TOOL_AXE_SILVER:
+    case ITEM_TOOL_AXE_GOLD:
+    case ITEM_TOOL_AXE_MYSTRILE:
+    case ITEM_TOOL_AXE_CURSED:
+    case ITEM_TOOL_AXE_BLESSED:
+    case ITEM_TOOL_AXE_MYTHIC:
+        tool_action_kind = PLAYER_TOOL_ACTION_AXE;
+        break;
+    case ITEM_TOOL_HAMMER_IRON:
+    case ITEM_TOOL_HAMMER_COPPER:
+    case ITEM_TOOL_HAMMER_SILVER:
+    case ITEM_TOOL_HAMMER_GOLD:
+    case ITEM_TOOL_HAMMER_MYSTRILE:
+    case ITEM_TOOL_HAMMER_CURSED:
+    case ITEM_TOOL_HAMMER_BLESSED:
+    case ITEM_TOOL_HAMMER_MYTHIC:
+        tool_action_kind = PLAYER_TOOL_ACTION_HAMMER;
+        break;
+    case ITEM_TOOL_WATERING_CAN_IRON:
+    case ITEM_TOOL_WATERING_CAN_COPPER:
+    case ITEM_TOOL_WATERING_CAN_SILVER:
+    case ITEM_TOOL_WATERING_CAN_GOLD:
+    case ITEM_TOOL_WATERING_CAN_MYSTRILE:
+    case ITEM_TOOL_WATERING_CAN_CURSED:
+    case ITEM_TOOL_WATERING_CAN_BLESSED:
+    case ITEM_TOOL_WATERING_CAN_MYTHIC:
+    {
+        i32 x = GetQ16X() >> 16;
+        i32 y = GetQ16Y() >> 16;
+        fu8 direction = facing;
+        switch (direction) {
+        case FACING_UP:
+            y -= 16;
+            break;
+        case FACING_DOWN:
+            y += 16;
+            break;
+        case FACING_LEFT:
+            x -= 16;
+            break;
+        case FACING_RIGHT:
+            x += 16;
+            break;
+        }
+        u32 map = location_map;
+        GameObject * world = GetGameWorld(*this);
+        MapTerrainView const & terrain = world->GetMapTerrain(map);
+        FieldRenderTileAttributes const * tile = GetTerrainTile(terrain, x >> 3, y >> 3);
+        if (tile != nullptr && tile->fields.water) {
+            action_state = 0x1B;
+            tool_action_kind = PLAYER_TOOL_ACTION_NONE;
+            ChangeStaminaAndFatigue(-2, GetToolFatiguePenalty());
+            world->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_WATER_SPLASH);
+            return;
+        }
+        if (func_0800E94C(*farmer) != 0) {
+            tool_action_kind = PLAYER_TOOL_ACTION_WATERING_CAN;
+        } else {
+            tool_action_kind = PLAYER_TOOL_ACTION_NONE;
+            return;
+        }
+        break;
+    }
+    case ITEM_TOOL_FISHING_ROD_IRON:
+    case ITEM_TOOL_FISHING_ROD_COPPER:
+    case ITEM_TOOL_FISHING_ROD_SILVER:
+    case ITEM_TOOL_FISHING_ROD_GOLD:
+    case ITEM_TOOL_FISHING_ROD_MYSTRILE:
+    case ITEM_TOOL_FISHING_ROD_CURSED:
+    case ITEM_TOOL_FISHING_ROD_BLESSED:
+    case ITEM_TOOL_FISHING_ROD_MYTHIC:
+        tool_action_kind = PLAYER_TOOL_ACTION_FISHING_ROD;
+        break;
+    case ITEM_TOOL_MIRACLE_POTION_COW:
+        tool_action_kind = PLAYER_TOOL_ACTION_COW_POTION;
+        break;
+    case ITEM_TOOL_MIRACLE_POTION_SHEEP:
+        tool_action_kind = PLAYER_TOOL_ACTION_SHEEP_POTION;
+        break;
+    case ITEM_TOOL_SEEDS_TURNIP:
+    case ITEM_TOOL_SEEDS_POTATO:
+    case ITEM_TOOL_SEEDS_CUCUMBER:
+    case ITEM_TOOL_SEEDS_STRAWBERRY:
+    case ITEM_TOOL_SEEDS_CABBAGE:
+    case ITEM_TOOL_SEEDS_TOMATO:
+    case ITEM_TOOL_SEEDS_CORN:
+    case ITEM_TOOL_SEEDS_ONION:
+    case ITEM_TOOL_SEEDS_PUMPKIN:
+    case ITEM_TOOL_SEEDS_PINEAPPLE:
+    case ITEM_TOOL_SEEDS_EGGPLANT:
+    case ITEM_TOOL_SEEDS_CARROT:
+    case ITEM_TOOL_SEEDS_SWEET_POTATO:
+    case ITEM_TOOL_SEEDS_SPINACH:
+    case ITEM_TOOL_SEEDS_GREEN_PEPPER:
+    case ITEM_TOOL_SEEDS_GRASS:
+    case ITEM_TOOL_SEEDS_MOON_DROP:
+    case ITEM_TOOL_SEEDS_PINK_CAT:
+    case ITEM_TOOL_SEEDS_MAGIC:
+    case ITEM_TOOL_SEEDS_TOY_FLOWER:
+        tool_action_kind = PLAYER_TOOL_ACTION_SEEDS;
+        break;
+    case ITEM_TOOL_BRUSH:
+        tool_action_kind = PLAYER_TOOL_ACTION_BRUSH;
+        break;
+    case ITEM_TOOL_MILKER:
+        tool_action_kind = PLAYER_TOOL_ACTION_MILKER;
+        break;
+    case ITEM_TOOL_CLIPPER_OR_CLIPPERS:
+        tool_action_kind = PLAYER_TOOL_ACTION_CLIPPERS;
+        break;
+    case ITEM_TOOL_BELL:
+        tool_action_kind = PLAYER_TOOL_ACTION_BELL;
+        break;
+    case ITEM_TOOL_ANIMAL_MEDICINE:
+        tool_action_kind = PLAYER_TOOL_ACTION_MEDICINE;
+        break;
+    case ITEM_TOOL_BLUE_FEATHER:
+    case ITEM_TOOL_PEDOMETER:
+    case ITEM_TOOL_TELEPORT_STONE:
+    case ITEM_TOOL_GEM_GODDESS:
+    case ITEM_TOOL_GEM_KAPPA:
+    case ITEM_TOOL_GEM_TRUTH:
+        tool_action_kind = PLAYER_TOOL_ACTION_SPECIAL;
+        break;
+    default:
+        tool_action_kind = PLAYER_TOOL_ACTION_NONE;
+        break;
+    }
+    switch (farmer->GetUpgradedTool(farmer->held_tool.GetTool()).GetId()) {
+    case ITEM_TOOL_SICKLE_IRON:
+    case ITEM_TOOL_HOE_IRON:
+    case ITEM_TOOL_AXE_IRON:
+    case ITEM_TOOL_HAMMER_IRON:
+    case ITEM_TOOL_WATERING_CAN_IRON:
+    case ITEM_TOOL_FISHING_ROD_IRON:
+        tool_charge_count = 1;
+        break;
+    case ITEM_TOOL_SICKLE_COPPER:
+    case ITEM_TOOL_HOE_COPPER:
+    case ITEM_TOOL_AXE_COPPER:
+    case ITEM_TOOL_HAMMER_COPPER:
+    case ITEM_TOOL_WATERING_CAN_COPPER:
+    case ITEM_TOOL_FISHING_ROD_COPPER:
+        tool_charge_count = 2;
+        break;
+    case ITEM_TOOL_SICKLE_SILVER:
+    case ITEM_TOOL_HOE_SILVER:
+    case ITEM_TOOL_AXE_SILVER:
+    case ITEM_TOOL_HAMMER_SILVER:
+    case ITEM_TOOL_WATERING_CAN_SILVER:
+    case ITEM_TOOL_FISHING_ROD_SILVER:
+        tool_charge_count = 3;
+        break;
+    case ITEM_TOOL_SICKLE_GOLD:
+    case ITEM_TOOL_HOE_GOLD:
+    case ITEM_TOOL_AXE_GOLD:
+    case ITEM_TOOL_HAMMER_GOLD:
+    case ITEM_TOOL_WATERING_CAN_GOLD:
+    case ITEM_TOOL_FISHING_ROD_GOLD:
+        tool_charge_count = 4;
+        break;
+    case ITEM_TOOL_SICKLE_MYSTRILE:
+    case ITEM_TOOL_HOE_MYSTRILE:
+    case ITEM_TOOL_AXE_MYSTRILE:
+    case ITEM_TOOL_HAMMER_MYSTRILE:
+    case ITEM_TOOL_WATERING_CAN_MYSTRILE:
+    case ITEM_TOOL_FISHING_ROD_MYSTRILE:
+        tool_charge_count = 5;
+        break;
+    case ITEM_TOOL_SICKLE_CURSED:
+    case ITEM_TOOL_SICKLE_BLESSED:
+    case ITEM_TOOL_HOE_CURSED:
+    case ITEM_TOOL_HOE_BLESSED:
+    case ITEM_TOOL_AXE_CURSED:
+    case ITEM_TOOL_AXE_BLESSED:
+    case ITEM_TOOL_HAMMER_CURSED:
+    case ITEM_TOOL_HAMMER_BLESSED:
+    case ITEM_TOOL_WATERING_CAN_CURSED:
+    case ITEM_TOOL_WATERING_CAN_BLESSED:
+    case ITEM_TOOL_FISHING_ROD_CURSED:
+    case ITEM_TOOL_FISHING_ROD_BLESSED:
+        tool_charge_count = 6;
+        break;
+    case ITEM_TOOL_SICKLE_MYTHIC:
+    case ITEM_TOOL_HOE_MYTHIC:
+    case ITEM_TOOL_AXE_MYTHIC:
+    case ITEM_TOOL_HAMMER_MYTHIC:
+    case ITEM_TOOL_WATERING_CAN_MYTHIC:
+    case ITEM_TOOL_FISHING_ROD_MYTHIC:
+        tool_charge_count = 7;
+        break;
+    default:
+        tool_charge_count = 0;
+        break;
+    }
+}
+
+extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
+{
+    enum { MaxPushFrames = 90, PushTimeout = 8 };
+    GameObject * world;
+    u32 map_id, can_push, facing, push_duration, slot_count;
+    u32 const * collision_slots;
+    u32 index, slot;
+    // Keep the entity result and bounds in the collision loop's original stack slots.
+    AEntity * nearby[1];
+    Box current_bounds, moved_bounds, entity_bounds, terrain_bounds;
+    i32 y_speed;
+
+    if (player->animal_push_timeout) {
+        if (--player->animal_push_timeout == 0) {
+            for (u32 animal_slot = ENTITY_FARM_DOG; animal_slot <= ENTITY_BARN_ANIMAL_SLOT_16; animal_slot++) {
+                AnimalActor * animal = static_cast<AnimalActor *>(GetGameWorld(*player)->GetEntity(animal_slot));
+                if (animal)
+                    animal->vfunc_40();
+            }
+        } else if (player->animal_push_duration < MaxPushFrames) {
+            player->animal_push_duration++;
+        }
+    } else if (player->animal_push_duration) {
+        player->animal_push_duration--;
+    }
+
+    world = GetGameWorld(*player);
+    map_id = player->location_map;
+    if ((player->x_speed_q16 || (y_speed = player->y_speed_q16)) &&
+        player->action_state != 0x2C && player->action_state != 0x35) {
+        current_bounds = player->GetBox();
+        Box * bounds = &current_bounds;
+        can_push = static_cast<u8>(player->IsRidingHorse() ^ 1);
+        facing = player->facing;
+        push_duration = player->animal_push_duration;
+        moved_bounds = bounds->Moved(static_cast<i32>(player->x_speed_q16) >> 16,
+            static_cast<i32>(player->y_speed_q16) >> 16);
+        Box * next_bounds = &moved_bounds;
+
+        if (player->movement_mode != 2) {
+            slot_count = ARRAY_COUNT(gPlayerCollisionEntitySlots);
+            collision_slots = gPlayerCollisionEntitySlots;
+        } else {
+            slot_count = ARRAY_COUNT(gRunningPlayerCollisionEntitySlots);
+            collision_slots = gRunningPlayerCollisionEntitySlots;
+        }
+        for (index = 0; index < slot_count; index++) {
+            slot = collision_slots[index];
+            nearby[0] = world->GetEntity(slot);
+            if (nearby[0] && nearby[0]->location_map == map_id) {
+                entity_bounds = nearby[0]->GetBox();
+                Box * obstacle = &entity_bounds;
+                u32 already_overlaps = obstacle->Overlaps(*bounds);
+                if (!already_overlaps && obstacle->Overlaps(*next_bounds)) {
+                    player->x_speed_q16 = 0;
+                    player->y_speed_q16 = 0;
+                    if (can_push && IsAnimalEntitySlot(slot)) {
+                        static_cast<AnimalActor *>(nearby[0])->RespondToPush(facing, push_duration);
+                        player->animal_push_timeout = PushTimeout;
+                    }
+                }
+            }
+        }
+    }
+
+    i32 x_speed = player->x_speed_q16;
+    y_speed = player->y_speed_q16;
+    if (x_speed == 0 && y_speed == 0)
+        return;
+
+    i32 old_x = player->x_q16;
+    i32 old_y = player->y_q16;
+    i32 x = x_speed + old_x;
+    i32 y = y_speed + old_y;
+    if (x < 0) {
+        x = 0;
+    } else {
+        i32 limit = world->GetMapPixelWidth(map_id) << 16;
+        if (x > limit)
+            x = limit;
+    }
+    if (y < 0) {
+        y = 0;
+    } else {
+        i32 limit = world->GetMapPixelHeight(map_id) << 16;
+        if (y > limit)
+            y = limit;
+    }
+
+    if (static_cast<u8>(player->action_state - 0x2C) <= 1) {
+        player->x_q16 = x;
+        player->y_q16 = y;
+    } else {
+        MapTerrainView const & terrain = world->GetMapTerrain(map_id);
+        terrain_bounds = player->GetBox();
+        if (IsMapTerrainBoxBlocked(terrain, terrain_bounds)) {
+            player->x_q16 = x;
+            player->y_q16 = y;
+        } else {
+            // Preserve the evaluation order of the translated terrain bounds.
+            Box next;
+            i32 dx, dy;
+            dx = (x >> 16) - (old_x >> 16);
+            dy = (y >> 16) - (old_y >> 16);
+            {
+                i32 x1 = terrain_bounds.x1;
+                i32 y1 = terrain_bounds.y1;
+                i32 x2 = terrain_bounds.x2;
+                i32 y2 = terrain_bounds.y2;
+                Box * destination = &next;
+                destination->x1 = dx + x1;
+                destination->y1 = dy + y1;
+                destination->x2 = dx + x2;
+                destination->y2 = dy + y2;
+            }
+            {
+                bool can_move = !IsMapTerrainBoxBlocked(terrain, next);
+                if (can_move) {
+                    player->x_q16 = x;
+                    player->y_q16 = y;
+                } else if (dx > 0) {
+                    ResolvePlayerTerrainMovement(player, FACING_RIGHT, dx);
+                } else if (dx < 0) {
+                    ResolvePlayerTerrainMovement(player, FACING_LEFT, -dx);
+                } else if (dy > 0) {
+                    ResolvePlayerTerrainMovement(player, FACING_DOWN, dy);
+                } else if (dy < 0) {
+                    ResolvePlayerTerrainMovement(player, FACING_UP, -dy);
+                }
+            }
+        }
+    }
+
+    if (static_cast<u8>(player->IsRidingHorse())) {
+        AEntity * horse = world->GetEntity(ENTITY_FARM_HORSE);
+        horse->x_q16 = player->x_q16;
+        horse->y_q16 = player->y_q16;
+    }
+}
+
+u32 PlayerActor::SelectActionAnimation()
+{
+    return SelectPlayerActionAnimation(*this);
 }

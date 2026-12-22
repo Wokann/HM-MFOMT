@@ -1,37 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x2C428, 0x2C580 - 0x2C428
-    .word gPlayerToolActionParameters
-    .incbin "baserom_jp.gba", 0x2C584, 0x2C610 - 0x2C584
-    .word gPlayerToolActionParameters
-    .incbin "baserom_jp.gba", 0x2C614, 0x2C694 - 0x2C614
-    .word gCowMiraclePotionPredicate
-    .incbin "baserom_jp.gba", 0x2C698, 0x2C6E4 - 0x2C698
-    .word gSheepMiraclePotionPredicate
-    .incbin "baserom_jp.gba", 0x2C6E8, 0x2C7AC - 0x2C6E8
-    .word gAnimalBrushPredicate
-    .incbin "baserom_jp.gba", 0x2C7B0, 0x2C814 - 0x2C7B0
-    .word gAnimalMilkPredicate
-    .incbin "baserom_jp.gba", 0x2C818, 0x2C890 - 0x2C818
-    .word gAnimalShearPredicate
-    .incbin "baserom_jp.gba", 0x2C894, 0x2C96C - 0x2C894
-    .word gAnimalMedicinePredicate
-    .incbin "baserom_jp.gba", 0x2C970, 0x2CF14 - 0x2C970
-    .global UpdatePlayerMovementAndCollision
-    .thumb_func
-UpdatePlayerMovementAndCollision:
-    .incbin "baserom_jp.gba", 0x2CF14, 0x2D02C - 0x2CF14
-    .word gPlayerCollisionEntitySlots
-    .incbin "baserom_jp.gba", 0x2D030, 0x2D158 - 0x2D030
-    .word gRunningPlayerCollisionEntitySlots
-    .incbin "baserom_jp.gba", 0x2D15C, 0x2D2A0 - 0x2D15C
-    .global SelectActionAnimation__11PlayerActor
-    .thumb_func
-SelectActionAnimation__11PlayerActor:
-    .incbin "baserom_jp.gba", 0x2D2A0, 0x2D474 - 0x2D2A0
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x2D478, 0x2F18C - 0x2D478
+    .incbin "baserom_jp.gba", 0x2D6EC, 0x2F18C - 0x2D6EC
     .word gPlayerFootstepIntervalsByMovementMode
     .incbin "baserom_jp.gba", 0x2F190, 0x2F240 - 0x2F190
     .global UpdateAction__11PlayerActorP18HardwareInputStateb
@@ -5496,37 +5466,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x2C5B4, 0x2C70C - 0x2C5B4
-    .word gPlayerToolActionParameters
-    .incbin "baserom_us.gba", 0x2C710, 0x2C79C - 0x2C710
-    .word gPlayerToolActionParameters
-    .incbin "baserom_us.gba", 0x2C7A0, 0x2C820 - 0x2C7A0
-    .word gCowMiraclePotionPredicate
-    .incbin "baserom_us.gba", 0x2C824, 0x2C870 - 0x2C824
-    .word gSheepMiraclePotionPredicate
-    .incbin "baserom_us.gba", 0x2C874, 0x2C938 - 0x2C874
-    .word gAnimalBrushPredicate
-    .incbin "baserom_us.gba", 0x2C93C, 0x2C9A0 - 0x2C93C
-    .word gAnimalMilkPredicate
-    .incbin "baserom_us.gba", 0x2C9A4, 0x2CA1C - 0x2C9A4
-    .word gAnimalShearPredicate
-    .incbin "baserom_us.gba", 0x2CA20, 0x2CAF8 - 0x2CA20
-    .word gAnimalMedicinePredicate
-    .incbin "baserom_us.gba", 0x2CAFC, 0x2D0A0 - 0x2CAFC
-    .global UpdatePlayerMovementAndCollision
-    .thumb_func
-UpdatePlayerMovementAndCollision:
-    .incbin "baserom_us.gba", 0x2D0A0, 0x2D1B8 - 0x2D0A0
-    .word gPlayerCollisionEntitySlots
-    .incbin "baserom_us.gba", 0x2D1BC, 0x2D2E4 - 0x2D1BC
-    .word gRunningPlayerCollisionEntitySlots
-    .incbin "baserom_us.gba", 0x2D2E8, 0x2D42C - 0x2D2E8
-    .global SelectActionAnimation__11PlayerActor
-    .thumb_func
-SelectActionAnimation__11PlayerActor:
-    .incbin "baserom_us.gba", 0x2D42C, 0x2D600 - 0x2D42C
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x2D604, 0x2F318 - 0x2D604
+    .incbin "baserom_us.gba", 0x2D878, 0x2F318 - 0x2D878
     .word gPlayerFootstepIntervalsByMovementMode
     .incbin "baserom_us.gba", 0x2F31C, 0x2F3CC - 0x2F31C
     .global UpdateAction__11PlayerActorP18HardwareInputStateb
