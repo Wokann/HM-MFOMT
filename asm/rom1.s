@@ -1,15 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x50DA8, 0x50E78 - 0x50DA8
-    .global FormatFullWidthDecimal
-    .thumb_func
-FormatFullWidthDecimal:
-    .incbin "baserom_jp.gba", 0x50E78, 0x50F3C - 0x50E78
-    .word gUnk_PreUiTextLayoutDigitRows - 3 * 0x30
-    .word gUnk_PreUiTextLayoutFullWidthSpace
-    .word gUnk_PreUiTextLayoutFullWidthHyphen
-    .incbin "baserom_jp.gba", 0x50F48, 0x51174 - 0x50F48
+    .incbin "baserom_jp.gba", 0x5103C, 0x51174 - 0x5103C
     .global Run__22FontTilemapRectCommand
     .thumb_func
 Run__22FontTilemapRectCommand:
@@ -5066,15 +5058,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x5104C, 0x511E0 - 0x5104C
-    .word gUnk_PreUiTextLayoutDigitRows - 3 * 0x30
-    .word gUnk_PreUiTextLayoutFullWidthSpace
-    .word gUnk_PreUiTextLayoutFullWidthHyphen
-    .incbin "baserom_us.gba", 0x511EC, 0x5123C - 0x511EC
-    .global FormatSignedDecimal
-    .thumb_func
-FormatSignedDecimal:
-    .incbin "baserom_us.gba", 0x5123C, 0x514B4 - 0x5123C
+    .incbin "baserom_us.gba", 0x512E0, 0x514B4 - 0x512E0
     .global Run__22FontTilemapRectCommand
     .thumb_func
 Run__22FontTilemapRectCommand:

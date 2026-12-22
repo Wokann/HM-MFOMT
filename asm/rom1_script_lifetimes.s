@@ -1,7 +1,11 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xE8F34, 0xE95B8 - 0xE8F34
+    .incbin "baserom_jp.gba", 0xE8F34, 0xE8F40 - 0xE8F34
+    .global FormatUnsignedDecimal
+    .thumb_func
+FormatUnsignedDecimal:
+    .incbin "baserom_jp.gba", 0xE8F40, 0xE95B8 - 0xE8F40
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
     .word gHorseRacePrizeCatalog
@@ -42,7 +46,11 @@
     .word gText_Calendar_Winter
     .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
 .else
-    .incbin "baserom_us.gba", 0xE9424, 0xE9AA8 - 0xE9424
+    .incbin "baserom_us.gba", 0xE9424, 0xE9430 - 0xE9424
+    .global FormatUnsignedDecimal
+    .thumb_func
+FormatUnsignedDecimal:
+    .incbin "baserom_us.gba", 0xE9430, 0xE9AA8 - 0xE9430
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
     .word gHorseRacePrizeCatalog

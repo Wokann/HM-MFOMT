@@ -141,6 +141,8 @@ SECTIONS
         src/script_vm.o(.text);
         src/script_engine.o(.text);
         src/font_draw.o(.text);
+        src/sprite_oam.o(.text);
+        src/decimal_text.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
