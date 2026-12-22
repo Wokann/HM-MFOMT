@@ -1,59 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global GetShiftJisGlyphMapIndex
+    .global MultByQ32
     .thumb_func
-GetShiftJisGlyphMapIndex:
-    .incbin "baserom_jp.gba", 0xD84DC, 0xD8530 - 0xD84DC
-    .global DrawCharacterGlyph
-    .thumb_func
-DrawCharacterGlyph:
-    .incbin "baserom_jp.gba", 0xD8530, 0xD8554 - 0xD8530
-    .word gFontSpecialGlyph81CD
-    .incbin "baserom_jp.gba", 0xD8558, 0xD8574 - 0xD8558
-    .word gFontSingleByteGlyphIndices
-    .incbin "baserom_jp.gba", 0xD8578, 0xD85B8 - 0xD8578
-    .word gFontShiftJisGlyphIndices
-    .word gFontDoubleWidthGlyphData
-    .incbin "baserom_jp.gba", 0xD85C0, 0xD85D8 - 0xD85C0
-    .word gFontSingleWidthGlyphData
-    .incbin "baserom_jp.gba", 0xD85DC, 0xD85F8 - 0xD85DC
-    .global WriteHardwareDmaRegisters
-    .thumb_func
-WriteHardwareDmaRegisters:
-    .incbin "baserom_jp.gba", 0xD85F8, 0xD8604 - 0xD85F8
-    .global __divsi3
-    .thumb_func
-__divsi3:
-    .incbin "baserom_jp.gba", 0xD8604, 0xD860C - 0xD8604
-    .global __modsi3
-    .thumb_func
-__modsi3:
-    .incbin "baserom_jp.gba", 0xD860C, 0xD8616 - 0xD860C
-    .global __udivsi3
-    .thumb_func
-__udivsi3:
-    .incbin "baserom_jp.gba", 0xD8616, 0xD868A - 0xD8616
-    .global __umodsi3
-    .thumb_func
-__umodsi3:
-    .incbin "baserom_jp.gba", 0xD868A, 0xD8748 - 0xD868A
-    .global ExchangeInterruptHandler
-    .thumb_func
-ExchangeInterruptHandler:
-    .incbin "baserom_jp.gba", 0xD8748, 0xD8758 - 0xD8748
-    .global ExchangeInterruptNestingMask
-    .thumb_func
-ExchangeInterruptNestingMask:
-    .incbin "baserom_jp.gba", 0xD8758, 0xD8768 - 0xD8758
-    .global Unpack
-    .thumb_func
-Unpack:
-    .incbin "baserom_jp.gba", 0xD8768, 0xD8920 - 0xD8768
-    .global rand
-    .thumb_func
-rand:
-    .incbin "baserom_jp.gba", 0xD8920, 0xD9108 - 0xD8920
+MultByQ32:
+    .incbin "baserom_jp.gba", 0xD8CD0, 0xD9108 - 0xD8CD0
     .global RealClear64byte
     .thumb_func
 RealClear64byte:
@@ -476,61 +427,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global GetShiftJisGlyphMapIndex
+    .global MultByQ32
     .thumb_func
-GetShiftJisGlyphMapIndex:
-    .incbin "baserom_us.gba", 0xD88FC, 0xD8950 - 0xD88FC
-    .global DrawCharacterGlyph
-    .thumb_func
-DrawCharacterGlyph:
-    .incbin "baserom_us.gba", 0xD8950, 0xD89C4 - 0xD8950
-    .word gFontSpecialGlyphBlocks
-    .incbin "baserom_us.gba", 0xD89C8, 0xD8A40 - 0xD89C8
-    .word gFontSpecialGlyphC3
-    .incbin "baserom_us.gba", 0xD8A44, 0xD8A60 - 0xD8A44
-    .word gFontSingleByteGlyphIndices
-    .incbin "baserom_us.gba", 0xD8A64, 0xD8AA4 - 0xD8A64
-    .word gFontShiftJisGlyphIndices
-    .word gFontDoubleWidthGlyphData
-    .incbin "baserom_us.gba", 0xD8AAC, 0xD8AC4 - 0xD8AAC
-    .word gFontSingleWidthGlyphData
-    .incbin "baserom_us.gba", 0xD8AC8, 0xD8AE4 - 0xD8AC8
-    .global WriteHardwareDmaRegisters
-    .thumb_func
-WriteHardwareDmaRegisters:
-    .incbin "baserom_us.gba", 0xD8AE4, 0xD8AF0 - 0xD8AE4
-    .global __divsi3
-    .thumb_func
-__divsi3:
-    .incbin "baserom_us.gba", 0xD8AF0, 0xD8AF8 - 0xD8AF0
-    .global __modsi3
-    .thumb_func
-__modsi3:
-    .incbin "baserom_us.gba", 0xD8AF8, 0xD8B02 - 0xD8AF8
-    .global __udivsi3
-    .thumb_func
-__udivsi3:
-    .incbin "baserom_us.gba", 0xD8B02, 0xD8B76 - 0xD8B02
-    .global __umodsi3
-    .thumb_func
-__umodsi3:
-    .incbin "baserom_us.gba", 0xD8B76, 0xD8C34 - 0xD8B76
-    .global ExchangeInterruptHandler
-    .thumb_func
-ExchangeInterruptHandler:
-    .incbin "baserom_us.gba", 0xD8C34, 0xD8C44 - 0xD8C34
-    .global ExchangeInterruptNestingMask
-    .thumb_func
-ExchangeInterruptNestingMask:
-    .incbin "baserom_us.gba", 0xD8C44, 0xD8C54 - 0xD8C44
-    .global Unpack
-    .thumb_func
-Unpack:
-    .incbin "baserom_us.gba", 0xD8C54, 0xD8E0C - 0xD8C54
-    .global rand
-    .thumb_func
-rand:
-    .incbin "baserom_us.gba", 0xD8E0C, 0xD95F4 - 0xD8E0C
+MultByQ32:
+    .incbin "baserom_us.gba", 0xD91BC, 0xD95F4 - 0xD91BC
     .global RealClear64byte
     .thumb_func
 RealClear64byte:

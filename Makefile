@@ -21,6 +21,7 @@ CPP := clang --target=arm-none-eabi -mcpu=arm7tdmi -E
 endif
 CC1 := tools/agbcc/bin/agbcc$(EXE)
 CC1PLUS := tools/agbcc/bin/agbcp$(EXE)
+ARM_CC1PLUS := tools/agbcc/bin/agbcp_arm$(EXE)
 CPPFLAGS := -Itools/agbcc/include -Itools/libagbc++ -Iinclude -Itext/$(REGION) -I. -DREGION_$(LANGUAGE)=1 -Wno-trigraphs -fno-exceptions
 CFLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
 CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
@@ -101,6 +102,12 @@ define COMPILE_SOURCE
 	$(TEXT_PREPROC) asm $(@:.o=.text.i) $(@:.o=.s)
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 endef
+
+ARM_IWRAM_OBJS := $(addprefix $(BUILD)/src/, iwram_font.o)
+$(ARM_IWRAM_OBJS): CC1PLUS := $(ARM_CC1PLUS)
+$(ARM_IWRAM_OBJS): CPPFLAGS += -DFOMT_ARM_CODE=1
+$(ARM_IWRAM_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
+$(ARM_IWRAM_OBJS): $(ARM_CC1PLUS)
 
 $(BUILD)/src/joy_bus.o: CFLAGS += -fno-common
 

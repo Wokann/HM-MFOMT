@@ -30,6 +30,7 @@ SECTIONS
         src/ui_vcount.o(.bss COMMON);
         src/heap.o(.bss COMMON);
         src/joy_bus.o(.bss);
+        src/interrupt_table.o(.bss COMMON);
     } > IWRAM
 
     .text :
@@ -255,6 +256,13 @@ SECTIONS
         src/heap.o(.text);
         src/joy_bus.o(.text);
         src/link_communication_value.o(.text);
+        src/font.o(.text);
+        src/hardware_dma_registers.o(.text);
+        src/integer_division.o(.text);
+        src/interrupt_table.o(.text);
+        src/compression.o(.text);
+        src/libc_random.o(.text);
+        src/compression_packets.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -701,6 +709,10 @@ SECTIONS
         src/new.o(.data.iwram);
         src/hardware_sprite_buffer.o(.rodata.iwram);
         asm/iwram.o(.text);
+        src/iwram_font.o(.text.iwram);
+        asm/iwram_interrupt_dispatch.o(.text);
+        src/libc_random.o(.data.iwram);
+        asm/iwram_sort.o(.text);
     } > IWRAM AT> ROM = 0xFF
 
     __iwram_vma     = ADDR(.iwram);
