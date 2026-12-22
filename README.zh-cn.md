@@ -12,5 +12,5 @@
 | 版本 | 输出文件 | SHA-1 |
 | --- | --- | --- |
 | [日版](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=1305) | `mfomt_jp.gba` | `8b624aeb36a0321c094dc3ee1f64f5573509b212` |
-| [美版英文](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=2041) | `mfomt_us.gba` | `	3aa4d46cbbf152e440942acd5f5d37ddc7b05e1d` |
+| [美版英文](https://datomatic.no-intro.org/index.php?page=show_record&s=23&n=2041) | `mfomt_us.gba` | `3aa4d46cbbf152e440942acd5f5d37ddc7b05e1d` |
 
