@@ -115,6 +115,9 @@ SECTIONS
         src/npc_schedule_gourmet.o(.text);
         src/npc_schedule_ellen.o(.text);
         src/npc_schedule_jeff.o(.text);
+        src/npc_schedule_karen.o(.text);
+        src/npc_schedule_sasha.o(.text);
+        src/npc_schedule_doug.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
