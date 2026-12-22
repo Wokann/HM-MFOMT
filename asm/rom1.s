@@ -1,64 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __13CoopEggEntityP14GameObjectBaseRC8Location
-    .thumb_func
-__13CoopEggEntityP14GameObjectBaseRC8Location:
-    .incbin "baserom_jp.gba", 0x37E00, 0x37F54 - 0x37E00
-    .global __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents
-    .thumb_func
-__20ShippingBasketEntityP10GameObjectP22ShippingBasketContents:
-    .incbin "baserom_jp.gba", 0x37F54, 0x37FF0 - 0x37F54
-    .global AppendItem__20ShippingBasketEntityRC7Product
-    .thumb_func
-AppendItem__20ShippingBasketEntityRC7Product:
-    .incbin "baserom_jp.gba", 0x37FF0, 0x38164 - 0x37FF0
-    .global __13DogBallEntityP10GameObjectP8Location
-    .thumb_func
-__13DogBallEntityP10GameObjectP8Location:
-    .incbin "baserom_jp.gba", 0x38164, 0x38228 - 0x38164
-    .global Throw__13DogBallEntityUi
-    .thumb_func
-Throw__13DogBallEntityUi:
-    .incbin "baserom_jp.gba", 0x38228, 0x38244 - 0x38228
-    .global IsInFlight__C13DogBallEntity
-    .thumb_func
-IsInFlight__C13DogBallEntity:
-    .incbin "baserom_jp.gba", 0x38244, 0x384B0 - 0x38244
-    .global SetCarriedPosition__13DogBallEntityiiUiUi
-    .thumb_func
-SetCarriedPosition__13DogBallEntityiiUiUi:
-    .incbin "baserom_jp.gba", 0x384B0, 0x384D4 - 0x384B0
-    .global UpdateCarriedAnimation__13DogBallEntityUiUi
-    .thumb_func
-UpdateCarriedAnimation__13DogBallEntityUiUi:
-    .incbin "baserom_jp.gba", 0x384D4, 0x38638 - 0x384D4
-    .global StopBeingCarried__13DogBallEntity
-    .thumb_func
-StopBeingCarried__13DogBallEntity:
-    .incbin "baserom_jp.gba", 0x38638, 0x3887C - 0x38638
-    .global __21EntityEventEffectHostP10GameObjectP14GameEventState
-    .thumb_func
-__21EntityEventEffectHostP10GameObjectP14GameEventState:
-    .incbin "baserom_jp.gba", 0x3887C, 0x388F4 - 0x3887C
-    .global CreateEntityNewYearSunriseEffect
-    .thumb_func
-CreateEntityNewYearSunriseEffect:
-    .incbin "baserom_jp.gba", 0x388F4, 0x38904 - 0x388F4
-    .global PlayEntityNewYearSunriseEffect
-    .thumb_func
-PlayEntityNewYearSunriseEffect:
-    .incbin "baserom_jp.gba", 0x38904, 0x38928 - 0x38904
-    .global DestroyEntityNewYearSunriseEffect
-    .thumb_func
-DestroyEntityNewYearSunriseEffect:
-    .incbin "baserom_jp.gba", 0x38928, 0x38938 - 0x38928
-    .global PlayEntityStarSparkleEffect
-    .thumb_func
-PlayEntityStarSparkleEffect:
-    .incbin "baserom_jp.gba", 0x38938, 0x38EA4 - 0x38938
-    .word gEntityEventSparklePositions
-    .incbin "baserom_jp.gba", 0x38EA8, 0x399E4 - 0x38EA8
+    .incbin "baserom_jp.gba", 0x39270, 0x399E4 - 0x39270
     .global __12WildDogActorP10GameObjectP18WildDogRuntimeData
     .thumb_func
 __12WildDogActorP10GameObjectP18WildDogRuntimeData:
@@ -4293,7 +4236,23 @@ Empty__19ActorMovementBounds:
     .global ClipAgainstBox__19ActorMovementBoundsRC3BoxUi
     .thumb_func
 ClipAgainstBox__19ActorMovementBoundsRC3BoxUi:
-    .incbin "baserom_jp.gba", 0xB071C, 0xB08CC - 0xB071C
+    .incbin "baserom_jp.gba", 0xB071C, 0xB082C - 0xB071C
+    .global RefreshDown__21TerrainMovementBounds
+    .thumb_func
+RefreshDown__21TerrainMovementBounds:
+    .incbin "baserom_jp.gba", 0xB082C, 0xB0850 - 0xB082C
+    .global RefreshUp__21TerrainMovementBounds
+    .thumb_func
+RefreshUp__21TerrainMovementBounds:
+    .incbin "baserom_jp.gba", 0xB0850, 0xB0878 - 0xB0850
+    .global RefreshLeft__21TerrainMovementBounds
+    .thumb_func
+RefreshLeft__21TerrainMovementBounds:
+    .incbin "baserom_jp.gba", 0xB0878, 0xB08A0 - 0xB0878
+    .global RefreshRight__21TerrainMovementBounds
+    .thumb_func
+RefreshRight__21TerrainMovementBounds:
+    .incbin "baserom_jp.gba", 0xB08A0, 0xB08CC - 0xB08A0
     .global SelectApproachFacing
     .thumb_func
 SelectApproachFacing:
@@ -5252,64 +5211,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __13CoopEggEntityP14GameObjectBaseRC8Location
-    .thumb_func
-__13CoopEggEntityP14GameObjectBaseRC8Location:
-    .incbin "baserom_us.gba", 0x37F8C, 0x380E0 - 0x37F8C
-    .global __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents
-    .thumb_func
-__20ShippingBasketEntityP10GameObjectP22ShippingBasketContents:
-    .incbin "baserom_us.gba", 0x380E0, 0x3817C - 0x380E0
-    .global AppendItem__20ShippingBasketEntityRC7Product
-    .thumb_func
-AppendItem__20ShippingBasketEntityRC7Product:
-    .incbin "baserom_us.gba", 0x3817C, 0x382F0 - 0x3817C
-    .global __13DogBallEntityP10GameObjectP8Location
-    .thumb_func
-__13DogBallEntityP10GameObjectP8Location:
-    .incbin "baserom_us.gba", 0x382F0, 0x383B4 - 0x382F0
-    .global Throw__13DogBallEntityUi
-    .thumb_func
-Throw__13DogBallEntityUi:
-    .incbin "baserom_us.gba", 0x383B4, 0x383D0 - 0x383B4
-    .global IsInFlight__C13DogBallEntity
-    .thumb_func
-IsInFlight__C13DogBallEntity:
-    .incbin "baserom_us.gba", 0x383D0, 0x3863C - 0x383D0
-    .global SetCarriedPosition__13DogBallEntityiiUiUi
-    .thumb_func
-SetCarriedPosition__13DogBallEntityiiUiUi:
-    .incbin "baserom_us.gba", 0x3863C, 0x38660 - 0x3863C
-    .global UpdateCarriedAnimation__13DogBallEntityUiUi
-    .thumb_func
-UpdateCarriedAnimation__13DogBallEntityUiUi:
-    .incbin "baserom_us.gba", 0x38660, 0x387C4 - 0x38660
-    .global StopBeingCarried__13DogBallEntity
-    .thumb_func
-StopBeingCarried__13DogBallEntity:
-    .incbin "baserom_us.gba", 0x387C4, 0x38A08 - 0x387C4
-    .global __21EntityEventEffectHostP10GameObjectP14GameEventState
-    .thumb_func
-__21EntityEventEffectHostP10GameObjectP14GameEventState:
-    .incbin "baserom_us.gba", 0x38A08, 0x38A80 - 0x38A08
-    .global CreateEntityNewYearSunriseEffect
-    .thumb_func
-CreateEntityNewYearSunriseEffect:
-    .incbin "baserom_us.gba", 0x38A80, 0x38A90 - 0x38A80
-    .global PlayEntityNewYearSunriseEffect
-    .thumb_func
-PlayEntityNewYearSunriseEffect:
-    .incbin "baserom_us.gba", 0x38A90, 0x38AB4 - 0x38A90
-    .global DestroyEntityNewYearSunriseEffect
-    .thumb_func
-DestroyEntityNewYearSunriseEffect:
-    .incbin "baserom_us.gba", 0x38AB4, 0x38AC4 - 0x38AB4
-    .global PlayEntityStarSparkleEffect
-    .thumb_func
-PlayEntityStarSparkleEffect:
-    .incbin "baserom_us.gba", 0x38AC4, 0x39030 - 0x38AC4
-    .word gEntityEventSparklePositions
-    .incbin "baserom_us.gba", 0x39034, 0x39B70 - 0x39034
+    .incbin "baserom_us.gba", 0x393FC, 0x39B70 - 0x393FC
     .global __12WildDogActorP10GameObjectP18WildDogRuntimeData
     .thumb_func
 __12WildDogActorP10GameObjectP18WildDogRuntimeData:
@@ -9551,7 +9453,23 @@ Empty__19ActorMovementBounds:
     .global ClipAgainstBox__19ActorMovementBoundsRC3BoxUi
     .thumb_func
 ClipAgainstBox__19ActorMovementBoundsRC3BoxUi:
-    .incbin "baserom_us.gba", 0xB0CDC, 0xB0E8C - 0xB0CDC
+    .incbin "baserom_us.gba", 0xB0CDC, 0xB0DEC - 0xB0CDC
+    .global RefreshDown__21TerrainMovementBounds
+    .thumb_func
+RefreshDown__21TerrainMovementBounds:
+    .incbin "baserom_us.gba", 0xB0DEC, 0xB0E10 - 0xB0DEC
+    .global RefreshUp__21TerrainMovementBounds
+    .thumb_func
+RefreshUp__21TerrainMovementBounds:
+    .incbin "baserom_us.gba", 0xB0E10, 0xB0E38 - 0xB0E10
+    .global RefreshLeft__21TerrainMovementBounds
+    .thumb_func
+RefreshLeft__21TerrainMovementBounds:
+    .incbin "baserom_us.gba", 0xB0E38, 0xB0E60 - 0xB0E38
+    .global RefreshRight__21TerrainMovementBounds
+    .thumb_func
+RefreshRight__21TerrainMovementBounds:
+    .incbin "baserom_us.gba", 0xB0E60, 0xB0E8C - 0xB0E60
     .global SelectApproachFacing
     .thumb_func
 SelectApproachFacing:

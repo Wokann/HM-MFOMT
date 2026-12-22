@@ -16,7 +16,11 @@ __19GameSceneSpriteBaseRC19GameSceneSpriteBase:
     .global __upper_bound__H4ZPC10PathPointAZUiZ18NpcPathTimeCompareZl_X01T0RCX11X21PX31_X01
     .thumb_func
 __upper_bound__H4ZPC10PathPointAZUiZ18NpcPathTimeCompareZl_X01T0RCX11X21PX31_X01:
-    .incbin "baserom_jp.gba", 0xE49A0, 0xE4BE8 - 0xE49A0
+    .incbin "baserom_jp.gba", 0xE49A0, 0xE4BB0 - 0xE49A0
+    .global __21EventScrollingSpritesP10GameObjectb
+    .thumb_func
+__21EventScrollingSpritesP10GameObjectb:
+    .incbin "baserom_jp.gba", 0xE4BB0, 0xE4BE8 - 0xE4BB0
     .word gEntityEventScrollingSpriteTypes
     .incbin "baserom_jp.gba", 0xE4BEC, 0xE4CC4 - 0xE4BEC
     .word gEntityEventScrollingSpriteTypes
@@ -157,7 +161,11 @@ __19GameSceneSpriteBaseRC19GameSceneSpriteBase:
     .global __upper_bound__H4ZPC10PathPointAZUiZ18NpcPathTimeCompareZl_X01T0RCX11X21PX31_X01
     .thumb_func
 __upper_bound__H4ZPC10PathPointAZUiZ18NpcPathTimeCompareZl_X01T0RCX11X21PX31_X01:
-    .incbin "baserom_us.gba", 0xE4E90, 0xE50D8 - 0xE4E90
+    .incbin "baserom_us.gba", 0xE4E90, 0xE50A0 - 0xE4E90
+    .global __21EventScrollingSpritesP10GameObjectb
+    .thumb_func
+__21EventScrollingSpritesP10GameObjectb:
+    .incbin "baserom_us.gba", 0xE50A0, 0xE50D8 - 0xE50A0
     .word gEntityEventScrollingSpriteTypes
     .incbin "baserom_us.gba", 0xE50DC, 0xE51B4 - 0xE50DC
     .word gEntityEventScrollingSpriteTypes

@@ -81,10 +81,16 @@ struct GameEventState {
     u32 : 19;
     u32 : 4;
     /* +5C.4 */ u32 music_festival_active : 2;
-    u32 : 16;
+    u32 : 7;
+    /* +5D.5 */ u32 moon_viewing_festival_event_state : 2;
+    u32 : 7;
     /* +5E.6 */ u32 fall_festival_horse_race_player_entry_selected : 1;
     u32 : 9;
-    u8 unk_60[0xA0 - 0x60];
+    u8 unk_60[0x68 - 0x60];
+    u32 : 13;
+    /* +69.5 */ u32 new_year_sunrise_event_state : 2;
+    u32 : 17;
+    u8 unk_6C[0xA0 - 0x6C];
 };
 
 #endif // EVENT_STATE_HH

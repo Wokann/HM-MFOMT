@@ -165,7 +165,31 @@ __vt_20SouthTownRoamingNpc1:
     .incbin "baserom_jp.gba", 0xEF334, 0xEF378 - 0xEF334
     .global __vt_15RoamingNpcActor
 __vt_15RoamingNpcActor:
-    .incbin "baserom_jp.gba", 0xEF378, 0xF0660 - 0xEF378
+    .incbin "baserom_jp.gba", 0xEF378, 0xEF3BC - 0xEF378
+    .global __vt_27EntityEventEffectController
+__vt_27EntityEventEffectController:
+    .incbin "baserom_jp.gba", 0xEF3BC, 0xEF3D0 - 0xEF3BC
+    .global __vt_21EntityEventEffectHost
+__vt_21EntityEventEffectHost:
+    .incbin "baserom_jp.gba", 0xEF3D0, 0xEF404 - 0xEF3D0
+    .global __vt_13DogBallEntity
+__vt_13DogBallEntity:
+    .incbin "baserom_jp.gba", 0xEF404, 0xEF438 - 0xEF404
+    .global __vt_23DogBallVisualController
+__vt_23DogBallVisualController:
+    .incbin "baserom_jp.gba", 0xEF438, 0xEF44C - 0xEF438
+    .global __vt_20ShippingBasketEntity
+__vt_20ShippingBasketEntity:
+    .incbin "baserom_jp.gba", 0xEF44C, 0xEF480 - 0xEF44C
+    .global __vt_30ShippingBasketVisualController
+__vt_30ShippingBasketVisualController:
+    .incbin "baserom_jp.gba", 0xEF480, 0xEF494 - 0xEF480
+    .global __vt_13CoopEggEntity
+__vt_13CoopEggEntity:
+    .incbin "baserom_jp.gba", 0xEF494, 0xEF4C8 - 0xEF494
+    .global __vt_23CoopEggVisualController
+__vt_23CoopEggVisualController:
+    .incbin "baserom_jp.gba", 0xEF4C8, 0xF0660 - 0xEF4C8
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -331,5 +355,29 @@ __vt_20SouthTownRoamingNpc1:
     .incbin "baserom_us.gba", 0xEF824, 0xEF868 - 0xEF824
     .global __vt_15RoamingNpcActor
 __vt_15RoamingNpcActor:
-    .incbin "baserom_us.gba", 0xEF868, 0xF0B60 - 0xEF868
+    .incbin "baserom_us.gba", 0xEF868, 0xEF8AC - 0xEF868
+    .global __vt_27EntityEventEffectController
+__vt_27EntityEventEffectController:
+    .incbin "baserom_us.gba", 0xEF8AC, 0xEF8C0 - 0xEF8AC
+    .global __vt_21EntityEventEffectHost
+__vt_21EntityEventEffectHost:
+    .incbin "baserom_us.gba", 0xEF8C0, 0xEF8F4 - 0xEF8C0
+    .global __vt_13DogBallEntity
+__vt_13DogBallEntity:
+    .incbin "baserom_us.gba", 0xEF8F4, 0xEF928 - 0xEF8F4
+    .global __vt_23DogBallVisualController
+__vt_23DogBallVisualController:
+    .incbin "baserom_us.gba", 0xEF928, 0xEF93C - 0xEF928
+    .global __vt_20ShippingBasketEntity
+__vt_20ShippingBasketEntity:
+    .incbin "baserom_us.gba", 0xEF93C, 0xEF970 - 0xEF93C
+    .global __vt_30ShippingBasketVisualController
+__vt_30ShippingBasketVisualController:
+    .incbin "baserom_us.gba", 0xEF970, 0xEF984 - 0xEF970
+    .global __vt_13CoopEggEntity
+__vt_13CoopEggEntity:
+    .incbin "baserom_us.gba", 0xEF984, 0xEF9B8 - 0xEF984
+    .global __vt_23CoopEggVisualController
+__vt_23CoopEggVisualController:
+    .incbin "baserom_us.gba", 0xEF9B8, 0xF0B60 - 0xEF9B8
 .endif
