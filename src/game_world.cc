@@ -24,6 +24,7 @@
 #include "constants/field.h"
 #include "constants/maps.h"
 #include "constants/songs.h"
+#include "constants/vars.h"
 #include "constants/weather.h"
 #include "mfomt_scripts.h"
 #include "game_scene_script_queue.hh"
@@ -1532,3 +1533,476 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
     *finish = entity;
     entity->vfunc_10();
 }
+
+u32 GameSceneWorld::FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds)
+{
+    u32 nearest = ARRAY_COUNT(data.entities);
+    u32 id = 1;
+    AEntity ** entities = data.entities;
+    // Reuse the same return storage for every entity box.
+    Box result;
+    Box const & box = result;
+    AEntity ** slot = entities;
+    std::advance(slot, id);
+    do {
+        AEntity * entity = *slot;
+        if (entity == nullptr || location.GetMap() != entity->GetMap())
+            continue;
+        new (&result) Box(entity->GetBox());
+        if (((bounds.x1 - box.x2) & (box.x1 - bounds.x2)
+            & (bounds.y1 - box.y2) & (box.y1 - bounds.y2)) >= 0)
+            continue;
+        if (nearest != ARRAY_COUNT(data.entities)) {
+            AEntity ** previous_slot = entities;
+            std::advance(previous_slot, nearest);
+            AEntity * previous = *previous_slot;
+            i32 previous_x = previous->GetQ16X() >> 16;
+            i32 x = location.GetX();
+            i32 dx = abs(previous_x - x);
+            i32 previous_y = previous->GetQ16Y() >> 16;
+            i32 y = location.GetY();
+            i32 dy = abs(previous_y - y);
+            i32 previous_distance = dx * dx + dy * dy;
+            dx = abs((entity->GetQ16X() >> 16) - x);
+            dy = abs((entity->GetQ16Y() >> 16) - y);
+            if (previous_distance < dx * dx + dy * dy)
+                continue;
+        }
+        nearest = id;
+    } while (++slot, ++id < ARRAY_COUNT(data.entities));
+    return nearest;
+}
+
+
+u32 GameSceneWorld::ClaimSpritePaletteResource(i32 kind)
+{
+    switch (kind) {
+    case 0: return 0;
+    case 1:
+    case 2:
+    case 4: return 1;
+    case 3:
+    case 5: return 2;
+    case 14: return 3;
+    case 15:
+    case 16:
+    case 17:
+    case 18: return 4;
+    case 6:
+    case 7:
+    case 8:
+    case 26: return 5;
+    }
+
+    u32 first = 6;
+    switch (this->vfunc_14()) {
+    case MAP_FARM:
+        switch (kind) {
+        case 9:
+        case 10:
+        case 11: return 6;
+        case 12: return 10;
+        case 13: return 11;
+        case 19:
+        case 21:
+        case 22: return 7;
+        case 20:
+        case 23:
+        case 25: return 8;
+        case 24: return 9;
+        default: first = 12;
+        }
+        break;
+    case MAP_HARVEST_SPRITES_HUT:
+        switch (kind) {
+        case 19:
+        case 21:
+        case 22: return 6;
+        case 20:
+        case 23:
+        case 25: return 7;
+        case 24: return 8;
+        default: first = 9;
+        }
+        break;
+    case MAP_BARN:
+        switch (kind) {
+        case 9:
+        case 10:
+        case 11: return 6;
+        case 12: return 10;
+        case 19:
+        case 21:
+        case 22: return 7;
+        case 20:
+        case 23:
+        case 25: return 8;
+        case 24: return 9;
+        default: first = 11;
+        }
+        break;
+    case MAP_CHICKEN_COOP:
+        switch (kind) {
+        case 9:
+        case 10:
+        case 11: return 6;
+        case 19:
+        case 21:
+        case 22: return 7;
+        case 20:
+        case 23:
+        case 25: return 8;
+        case 24: return 9;
+        default: first = 10;
+        }
+        break;
+    case MAP_HORSE_STABLE:
+        switch (kind) {
+        case 9:
+        case 10:
+        case 11: return 6;
+        case 13: return 7;
+        default: first = 8;
+        }
+        break;
+    case MAP_FARMHOUSE:
+        switch (kind) {
+        case 9:
+        case 10:
+        case 11: return 6;
+        default: first = 7;
+        }
+        break;
+    case MAP_SOUTH_SIDE_TOWN:
+        switch (kind) {
+        case 9:
+        case 10:
+        case 11: return 6;
+        case 12: return 7;
+        case 31: return 8;
+        default: first = 9;
+        }
+        break;
+    case MAP_MOTHERS_HILL_SUMMIT: {
+        if (kind == 29)
+            return 6;
+        first = 7;
+        u32 wish_state = this->save->event_state.shooting_star_wish_event_state;
+        if (wish_state == 1) {
+            if (kind == 28)
+                return 7;
+            first = 8;
+        }
+        break;
+    }
+    case MAP_CHURCH:
+        if (this->save->event_state.IsActiveRomanceEvent(VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE)) {
+            switch (kind) {
+            case 19:
+            case 21:
+            case 22: return 6;
+            case 20:
+            case 23:
+            case 25: return 7;
+            case 24: return 8;
+            default: first = 9;
+            }
+        }
+        break;
+    case MAP_MOTHERS_HILL_MIDDLE:
+        if (kind == 30)
+            return 6;
+        first = 7;
+        break;
+    case MAP_KAI_RESTAURANT: {
+        GameEventState const & events = this->save->event_state;
+        u32 cafe_state = events.popuri_brings_customers_to_kais_beach_cafe_event_state;
+        if (cafe_state == 1) {
+            switch (kind) {
+            case 19:
+            case 21:
+            case 22: return 6;
+            case 20:
+            case 23:
+            case 25: return 7;
+            case 24: return 8;
+            default: first = 9;
+            }
+        }
+        break;
+    }
+    case MAP_ROSE_SQUARE:
+        if (kind == 32)
+            return 6;
+        first = 7;
+        break;
+    case MAP_MINERAL_BEACH:
+    case MAP_FOREST:
+    case MAP_BEHIND_CHURCH:
+    case MAP_NORTH_SIDE_TOWN:
+    case MAP_POULTRY_FARM_HOUSE_1F:
+    case MAP_POULTRY_FARM_HOUSE_2F:
+    case MAP_ZACK_HOUSE:
+    case MAP_ELLEN_HOUSE:
+    case MAP_SUPERMARKET:
+    case MAP_SUPERMARKET_BACK_ROOM:
+    case MAP_MOUNTAIN_COTTAGE:
+    case MAP_MINERAL_CLINIC_1F:
+    case MAP_MINERAL_CLINIC_2F:
+    case MAP_INN_1F:
+    case MAP_INN_BACK_ROOM:
+    case MAP_INN_2F:
+    case MAP_LIBRARY_1F:
+    case MAP_LIBRARY_2F:
+    case MAP_BASIL_HOUSE_1F:
+    case MAP_BASIL_HOUSE_2F:
+    case MAP_MAYOR_HOUSE:
+    case MAP_AJA_WINERY_1F:
+    case MAP_AJA_WINERY_2F:
+    case MAP_AJA_WINERY_STORAGE_1F:
+    case MAP_AJA_WINERY_STORAGE_B1F:
+    case MAP_BEACH_HOUSE:
+    case MAP_BLACKSMITH:
+    case MAP_TOWN_COTTAGE:
+    case MAP_GOTZ_HOUSE:
+    case MAP_YODEL_RANCH_HOUSE_1F:
+    case MAP_YODEL_RANCH_HOUSE_2F:
+    case MAP_LAKE_MINE_ENTRANCE:
+    case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+    case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+    case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+    case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+        break;
+    }
+    GameScenePaletteCache & cache = this->data.palette_cache;
+    for (u32 index = first; index < cache.ResourceCount(); ++index) {
+        GameScenePaletteResource & resource = cache.resources[index];
+        if (resource.claimed == 0) {
+            resource.claimed = 1;
+            return index;
+        }
+    }
+    return ARRAY_COUNT(cache.resources) - 1;
+}
+
+void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_resource, u8 apply_environment_tint)
+{
+    // Use byte buffers for the library copies of complete banks.
+    // Interior maps only receive the source bank.
+    if (GetMapData(data.map.value->map_data_id)->environment != MAP_ENVIRONMENT_OUTDOOR_RULES)
+    {
+        GameScenePaletteResource * resources = data.palette_cache.resources;
+        GameScenePaletteResource & resource = resources[palette_resource];
+        void * const destination = resource.base_palette.colors;
+        memcpy(destination, colors, sizeof(resource.base_palette.colors));
+        resource.palette_dirty = true;
+        resource.apply_environment_tint = apply_environment_tint;
+        return;
+    }
+
+    u32 weather;
+    {
+        MapId map = static_cast<MapId>(data.map.value->map);
+        u32 const * saved_weather = &save->clock.weather_today;
+        // The summit maps select their weather independently of the saved weather.
+        switch (map)
+        {
+            case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+            case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+                weather = WEATHER_SUNNY;
+                break;
+            case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+                weather = WEATHER_RAIN;
+                break;
+            case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+                weather = WEATHER_SNOW;
+                break;
+            default:
+                weather = *saved_weather;
+                break;
+        }
+    }
+
+    i32 period;
+    GameScenePaletteCache * transition_base;
+    u32 first_weight;
+    u32 second_weight;
+    {
+        u32 const blend_factor = time_palette_blend;
+        u32 transition_weight = 30;
+        // Keep the transition-bank base and period in separate registers.
+        THUMB_REGISTER_SCOPE(3, transition_base = &data.palette_cache);
+        THUMB_REGISTER_SCOPE(5, period = time_of_day_period);
+        first_weight = static_cast<u8>(blend_factor);
+        second_weight = transition_weight - blend_factor;
+    }
+
+    GameScenePaletteResource * palette;
+    {
+        GameScenePaletteResource * resources = data.palette_cache.resources;
+        GameScenePaletteResource & resource = resources[palette_resource];
+        void * const destination = resource.base_palette.colors;
+        memcpy(destination, colors, sizeof(resource.base_palette.colors));
+        resource.palette_dirty = true;
+        resource.apply_environment_tint = apply_environment_tint;
+        palette = &resource;
+    }
+
+    IndexedResourcePaletteBank tint;
+    if (apply_environment_tint == 0)
+    {
+        palette->transition_palettes[0] = palette->base_palette;
+        palette->transition_palettes[1] = palette->base_palette;
+        palette->palette_dirty = true;
+    }
+    else
+    {
+        // Scope the second bank separately to preserve the palette call registers.
+        switch (weather)
+        {
+            case WEATHER_SUNNY:
+            case WEATHER_TYPHOON:
+            case WEATHER_SNOWSTORM:
+            {
+                // The afternoon ends and the evening begins with RGB(0, 9, 8).
+                u32 tint_intensity;
+                u32 green_step;
+                switch (period)
+                {
+                    case TIME_OF_DAY_PERIOD_NIGHT:
+                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                                        10, 20, RGB(9, 9, 9), std::fill);
+                        do {
+                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                                9, 21, RGB(10, 29, 6), std::fill);
+                        } while (0);
+                        break;
+                    case TIME_OF_DAY_PERIOD_MORNING:
+                    {
+                        Rgb5BlendWeights weights;
+                        weights.Set(9, 21);
+                        u16 * destination = palette->transition_palettes[0].colors;
+                        {
+                            Rgb5BlendWeights const & packed_weights = weights;
+                            u32 color = RGB(10, 29, 6);
+                            std::fill(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), color);
+                            BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, packed_weights);
+                        }
+                        void const * const source = &palette->base_palette;
+                        memcpy(NextSpritePaletteBank(palette->transition_palettes),
+                            source, sizeof(palette->base_palette));
+                        break;
+                    }
+                    case TIME_OF_DAY_PERIOD_AFTERNOON:
+                    {
+                        Rgb5BlendWeights weights;
+                        void const * const source = &palette->base_palette;
+                        memcpy(&palette->transition_palettes[0], source, sizeof(palette->base_palette));
+                        weights.Set(3, 27);
+                        u16 * destination = NextSpritePaletteBank(palette->transition_palettes)->colors;
+                        Rgb5BlendWeights const & packed_weights = weights;
+                        tint_intensity = 8;
+                        u32 const green = RGB(0, tint_intensity, 0);
+                        green_step = RGB(0, 1, 0);
+                        u32 const color = green | green_step | RGB(0, 0, tint_intensity);
+                        std::fill(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), color);
+                        BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, packed_weights);
+                        break;
+                    }
+                    case TIME_OF_DAY_PERIOD_EVENING:
+                    {
+                        Rgb5BlendWeights weights;
+                        weights.Set(3, 27);
+                        u16 * destination = palette->transition_palettes[0].colors;
+                        Rgb5BlendWeights const & packed_weights = weights;
+                        tint_intensity = 8;
+                        u32 const green = RGB(0, tint_intensity, 0);
+                        green_step = RGB(0, 1, 0);
+                        u32 packed_tint = green | green_step;
+                        packed_tint |= RGB(0, 0, tint_intensity);
+                        u32 const color = packed_tint;
+                        u16 * first_color = tint.colors;
+                        u16 * const last_color = tint.colors + ARRAY_COUNT(tint.colors);
+                        u32 const & tint_value = color;
+                        for (; first_color != last_color; ++first_color)
+                            *first_color = tint_value;
+                        // agbcp sees these palette temporaries before folding the always-zero test.
+                        if (((reinterpret_cast<uptr>(destination) & (1u << 6)) >> 7))
+                        {
+                            asm (""
+                                : "=m"(destination[0]), "=m"(destination[2])
+                                : "g"(palette->base_palette.colors + 1), "g"(palette->base_palette.colors + 2));
+                            asm ("" : "=m"(tint.colors[4]) : "g"(last_color - first_color));
+                        }
+                        BlendRgb5PaletteBank(
+                            destination, tint.colors, palette->base_palette.colors, packed_weights);
+                        do {
+                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                                10, 20, RGB(9, 9, 9), std::fill);
+                        } while (0);
+                        break;
+                    }
+                }
+                break;
+            }
+            case WEATHER_RAIN:
+            case WEATHER_SNOW:
+                switch (period)
+                {
+                    case TIME_OF_DAY_PERIOD_NIGHT:
+                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                                        10, 20, RGB(9, 9, 9), std::fill);
+                        do {
+                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                                10, 20, RGB(18, 17, 26), std::fill);
+                        } while (0);
+                        break;
+                    case TIME_OF_DAY_PERIOD_MORNING:
+                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                                        10, 20, RGB(18, 17, 26), std::fill);
+                        do {
+                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                                10, 20, RGB(18, 17, 26), std::fill);
+                        } while (0);
+                        break;
+                    case TIME_OF_DAY_PERIOD_AFTERNOON:
+                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                                        10, 20, RGB(18, 17, 26), std::fill);
+                        do {
+                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                                10, 20, RGB(18, 17, 26), std::fill);
+                        } while (0);
+                        break;
+                    case TIME_OF_DAY_PERIOD_EVENING:
+                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                                        10, 20, RGB(18, 17, 26), std::fill);
+                        do {
+                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                                10, 20, RGB(9, 9, 9), std::fill);
+                        } while (0);
+                        break;
+                }
+                break;
+        }
+        palette->palette_dirty = true;
+    }
+
+    GameScenePaletteResource * output_resource;
+    {
+        GameScenePaletteResource * palette_base = transition_base->resources;
+        THUMB_REGISTER_SCOPE(7, output_resource = &palette_base[palette_resource]);
+        // Preserve the palette address assignment through the same late dead-code pass.
+        if (((reinterpret_cast<uptr>(output_resource) & (1u << 6)) >> 7))
+        {
+            THUMB_REGISTER_SCOPE(7, asm("" : "+g"(output_resource) : "g"(palette_base)));
+        }
+    }
+    BlendRgb5PaletteBank(
+        output_resource->blended_palette.colors,
+        output_resource->transition_palettes[0].colors,
+        output_resource->transition_palettes[1].colors,
+        MakeSpritePaletteBlendWeights(first_weight, second_weight));
+    output_resource->palette_dirty = true;
+}
+
+#undef TINT_WORLD_BANK

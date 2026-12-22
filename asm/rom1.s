@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x1B490, 0x1CA54 - 0x1B490
+    .incbin "baserom_jp.gba", 0x1C0D8, 0x1CA54 - 0x1C0D8
     .word gHammerPowerByChargeLevel
     .incbin "baserom_jp.gba", 0x1CA58, 0x1CA88 - 0x1CA58
     .word gHammerPowerByChargeLevel
@@ -5210,7 +5210,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1B61C, 0x1CBE0 - 0x1B61C
+    .incbin "baserom_us.gba", 0x1C264, 0x1CBE0 - 0x1C264
     .word gHammerPowerByChargeLevel
     .incbin "baserom_us.gba", 0x1CBE4, 0x1CC14 - 0x1CBE4
     .word gHammerPowerByChargeLevel
