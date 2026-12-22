@@ -148,6 +148,7 @@ SECTIONS
         src/ui_state.o(.text);
         src/ui_text_window_border.o(.text);
         src/frisbee_scoreboard.o(.text);
+        src/animal_festival_ranking.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

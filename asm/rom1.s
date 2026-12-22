@@ -1,15 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global Generate__23AnimalFestivalOpponentsUi
-    .thumb_func
-Generate__23AnimalFestivalOpponentsUi:
-    .incbin "baserom_jp.gba", 0x544AC, 0x54550 - 0x544AC
-    .word gAnimalFestivalRankingScoreTable
-    .global CopyAnimalFestivalRankingEntry
-    .thumb_func
-CopyAnimalFestivalRankingEntry:
-    .incbin "baserom_jp.gba", 0x54554, 0x54990 - 0x54554
+    .incbin "baserom_jp.gba", 0x54574, 0x54990 - 0x54574
     .word gActorIndexedResourceArchive
     .word gFrisbeeInterfaceSpriteArchive
     .word gFrisbeeDirectionArrowArchive
@@ -4983,15 +4975,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global Generate__23AnimalFestivalOpponentsUi
-    .thumb_func
-Generate__23AnimalFestivalOpponentsUi:
-    .incbin "baserom_us.gba", 0x547E8, 0x5488C - 0x547E8
-    .word gAnimalFestivalRankingScoreTable
-    .global CopyAnimalFestivalRankingEntry
-    .thumb_func
-CopyAnimalFestivalRankingEntry:
-    .incbin "baserom_us.gba", 0x54890, 0x54CCC - 0x54890
+    .incbin "baserom_us.gba", 0x548B0, 0x54CCC - 0x548B0
     .word gActorIndexedResourceArchive
     .word gFrisbeeInterfaceSpriteArchive
     .word gFrisbeeDirectionArrowArchive
