@@ -32,9 +32,17 @@ EXTERN_C
 extern struct ActorsArchive const gActorIndexedResourceArchive;
 extern struct ClockIndicatorsArchive const gMapClockStatusHudSpriteArchive;
 extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;
+extern struct DustPuffArchive const gMinigameDustPuffArchive;
+extern struct EmotionBubblesArchive const gCharacterEmotionBubbleArchive;
 extern struct HandCursorArchive const gUiHandCursorArchive;
 extern struct HeartIndicatorArchive const gUiHeartIndicatorArchive;
 extern struct IntroSpritesArchive const gIntroSceneSmallIndexedArchive;
+extern struct MinigameFrisbeeDirectionArrowArchive const gFrisbeeDirectionArrowArchive;
+extern struct MinigameFrisbeeGoodBannerArchive const gFrisbeeGoodBannerArchive;
+extern struct MinigameFrisbeeInterfaceArchive const gFrisbeeInterfaceSpriteArchive;
+extern struct MinigameMissBannerArchive const gMinigameMissBannerArchive;
+extern struct MinigamePauseBannerArchive const gMinigamePauseBannerArchive;
+extern struct MinigameStartBannerArchive const gMinigameStartBannerArchive;
 extern struct NavigationArrowArchive const gUiNavigationArrowArchive;
 extern struct ObjectIconsArchive const gCommonIndexedResourceArchive;
 EXTERN_C_END

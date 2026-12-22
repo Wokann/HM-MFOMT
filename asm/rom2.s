@@ -27,7 +27,13 @@ __vt_21FrisbeeScoreboardCore:
     .incbin "baserom_jp.gba", 0xEF968, 0xEF974 - 0xEF968
     .global __vt_22FrisbeeScoreboardScene
 __vt_22FrisbeeScoreboardScene:
-    .incbin "baserom_jp.gba", 0xEF974, 0xF0660 - 0xEF974
+    .incbin "baserom_jp.gba", 0xEF974, 0xEF984 - 0xEF974
+    .global __vt_11FrisbeeCore
+__vt_11FrisbeeCore:
+    .incbin "baserom_jp.gba", 0xEF984, 0xEF990 - 0xEF984
+    .global __vt_20FrisbeeTextVariables
+__vt_20FrisbeeTextVariables:
+    .incbin "baserom_jp.gba", 0xEF990, 0xF0660 - 0xEF990
 .else
     .global __vt_24UiTextWindowSetupCommand
 __vt_24UiTextWindowSetupCommand:
@@ -55,5 +61,11 @@ __vt_21FrisbeeScoreboardCore:
     .incbin "baserom_us.gba", 0xEFE68, 0xEFE74 - 0xEFE68
     .global __vt_22FrisbeeScoreboardScene
 __vt_22FrisbeeScoreboardScene:
-    .incbin "baserom_us.gba", 0xEFE74, 0xF0B60 - 0xEFE74
+    .incbin "baserom_us.gba", 0xEFE74, 0xEFE84 - 0xEFE74
+    .global __vt_11FrisbeeCore
+__vt_11FrisbeeCore:
+    .incbin "baserom_us.gba", 0xEFE84, 0xEFE90 - 0xEFE84
+    .global __vt_20FrisbeeTextVariables
+__vt_20FrisbeeTextVariables:
+    .incbin "baserom_us.gba", 0xEFE90, 0xF0B60 - 0xEFE90
 .endif

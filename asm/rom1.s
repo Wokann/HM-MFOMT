@@ -1,85 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x54574, 0x54990 - 0x54574
-    .word gActorIndexedResourceArchive
-    .word gFrisbeeInterfaceSpriteArchive
-    .word gFrisbeeDirectionArrowArchive
-    .word gMinigameStartBannerArchive
-    .word gMinigamePauseBannerArchive
-    .word gMinigameMissBannerArchive
-    .word gCommonIndexedResourceArchive
-    .word gFrisbeeGoodBannerArchive
-    .word gMinigameDustPuffArchive
-    .word gCharacterEmotionBubbleArchive
-    .incbin "baserom_jp.gba", 0x549B8, 0x55A9C - 0x549B8
-    .word gText_Frisbee_ExplanationQuestion
-    .incbin "baserom_jp.gba", 0x55AA0, 0x55AAC - 0x55AA0
-    .word gText_Frisbee_ExplanationCursorTiming
-    .incbin "baserom_jp.gba", 0x55AB0, 0x55ABC - 0x55AB0
-    .word gText_Frisbee_ExplanationGreenZone
-    .incbin "baserom_jp.gba", 0x55AC0, 0x55ACC - 0x55AC0
-    .word gText_Frisbee_ExplanationRedZone
-    .incbin "baserom_jp.gba", 0x55AD0, 0x55AE8 - 0x55AD0
-    .word gText_Frisbee_ExplanationPractice
-    .incbin "baserom_jp.gba", 0x55AEC, 0x55B10 - 0x55AEC
-    .word gText_Frisbee_ExplanationTournament
-    .incbin "baserom_jp.gba", 0x55B14, 0x55B38 - 0x55B14
-    .word gText_Frisbee_ExplainAgain
-    .word gText_Frisbee_No
-    .word gText_Frisbee_Yes
-    .incbin "baserom_jp.gba", 0x55B44, 0x55B54 - 0x55B44
-    .word gText_Frisbee_ThrowAgain
-    .incbin "baserom_jp.gba", 0x55B58, 0x55B64 - 0x55B58
-    .word gText_Frisbee_TournamentFinished
-    .incbin "baserom_jp.gba", 0x55B68, 0x55B88 - 0x55B68
-    .word gText_Frisbee_PlayAgain
-    .word gText_Frisbee_Yes
-    .word gText_Frisbee_No
-    .incbin "baserom_jp.gba", 0x55B94, 0x55BA4 - 0x55B94
-    .word gText_Frisbee_DogNoLongerWantsToPlay
-    .incbin "baserom_jp.gba", 0x55BA8, 0x55BB8 - 0x55BA8
-    .word gText_Frisbee_FoundItem
-    .incbin "baserom_jp.gba", 0x55BBC, 0x55BD8 - 0x55BBC
-    .word gText_Frisbee_FoundNothing
-    .incbin "baserom_jp.gba", 0x55BDC, 0x56B74 - 0x55BDC
-    .word gAnimalFestivalRewardChanceWeights
-    .incbin "baserom_jp.gba", 0x56B78, 0x56C44 - 0x56B78
-    .word gAnimalFestivalRewardChanceWeights
-    .word gAnimalFestivalRewardArticleIds
-    .incbin "baserom_jp.gba", 0x56C4C, 0x57028 - 0x56C4C
-    .word gFrisbeePracticeRefusalChance
-    .incbin "baserom_jp.gba", 0x5702C, 0x570E0 - 0x5702C
-    .word gFrisbeeThrowPassedRollOutcomes
-    .incbin "baserom_jp.gba", 0x570E4, 0x57188 - 0x570E4
-    .word gFrisbeeThrowFailedRollOutcomes
-    .incbin "baserom_jp.gba", 0x5718C, 0x57300 - 0x5718C
-    .word gFrisbeeBackgroundTilemap
-    .incbin "baserom_jp.gba", 0x57304, 0x57308 - 0x57304
-    .word gFrisbeeOverlayTilemap
-    .word gFrisbeeOverlayTopTilemap
-    .word gBeachBackgroundTiles
-    .word gFrisbeeBackgroundPalettes
-    .word gFrisbeeBackgroundAnimationTiles
-    .incbin "baserom_jp.gba", 0x5731C, 0x57A24 - 0x5731C
-    .word gFrisbeeContestantPaletteResourceIds
-    .incbin "baserom_jp.gba", 0x57A28, 0x58A70 - 0x57A28
-    .word gFrisbeeContestantPaletteResourceIds
-    .incbin "baserom_jp.gba", 0x58A74, 0x58C08 - 0x58A74
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_jp.gba", 0x58C0C, 0x58D14 - 0x58C0C
-    .word gPlayerOutfitPinkPalette
-    .incbin "baserom_jp.gba", 0x58D18, 0x58E20 - 0x58D18
-    .word gPlayerOutfitGreenPalette
-    .incbin "baserom_jp.gba", 0x58E24, 0x58F2C - 0x58E24
-    .word gPlayerOutfitOrangePalette
-    .incbin "baserom_jp.gba", 0x58F30, 0x59038 - 0x58F30
-    .word gPlayerOutfitWhitePalette
-    .incbin "baserom_jp.gba", 0x5903C, 0x59144 - 0x5903C
-    .word gPlayerOutfitRedPalette
-    .incbin "baserom_jp.gba", 0x59148, 0x5922C - 0x59148
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_jp.gba", 0x59230, 0x5A804 - 0x59230
+    .incbin "baserom_jp.gba", 0x5A74C, 0x5A804 - 0x5A74C
     .global PrepareHorseRaceEntries
     .thumb_func
 PrepareHorseRaceEntries:
@@ -4917,7 +4839,11 @@ IntrWait:
     .global SoftReset
     .thumb_func
 SoftReset:
-    .incbin "baserom_jp.gba", 0xDAE98, 0xDAED8 - 0xDAE98
+    .incbin "baserom_jp.gba", 0xDAE98, 0xDAEB0 - 0xDAE98
+    .global Sqrt
+    .thumb_func
+Sqrt:
+    .incbin "baserom_jp.gba", 0xDAEB0, 0xDAED8 - 0xDAEB0
     .global ReadSramFast
     .thumb_func
 ReadSramFast:
@@ -4975,85 +4901,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x548B0, 0x54CCC - 0x548B0
-    .word gActorIndexedResourceArchive
-    .word gFrisbeeInterfaceSpriteArchive
-    .word gFrisbeeDirectionArrowArchive
-    .word gMinigameStartBannerArchive
-    .word gMinigamePauseBannerArchive
-    .word gMinigameMissBannerArchive
-    .word gCommonIndexedResourceArchive
-    .word gFrisbeeGoodBannerArchive
-    .word gMinigameDustPuffArchive
-    .word gCharacterEmotionBubbleArchive
-    .incbin "baserom_us.gba", 0x54CF4, 0x55DD8 - 0x54CF4
-    .word gText_Frisbee_ExplanationQuestion
-    .incbin "baserom_us.gba", 0x55DDC, 0x55DE8 - 0x55DDC
-    .word gText_Frisbee_ExplanationCursorTiming
-    .incbin "baserom_us.gba", 0x55DEC, 0x55DF8 - 0x55DEC
-    .word gText_Frisbee_ExplanationGreenZone
-    .incbin "baserom_us.gba", 0x55DFC, 0x55E08 - 0x55DFC
-    .word gText_Frisbee_ExplanationRedZone
-    .incbin "baserom_us.gba", 0x55E0C, 0x55E24 - 0x55E0C
-    .word gText_Frisbee_ExplanationPractice
-    .incbin "baserom_us.gba", 0x55E28, 0x55E4C - 0x55E28
-    .word gText_Frisbee_ExplanationTournament
-    .incbin "baserom_us.gba", 0x55E50, 0x55E74 - 0x55E50
-    .word gText_Frisbee_ExplainAgain
-    .word gText_Frisbee_No
-    .word gText_Frisbee_Yes
-    .incbin "baserom_us.gba", 0x55E80, 0x55E90 - 0x55E80
-    .word gText_Frisbee_ThrowAgain
-    .incbin "baserom_us.gba", 0x55E94, 0x55EA0 - 0x55E94
-    .word gText_Frisbee_TournamentFinished
-    .incbin "baserom_us.gba", 0x55EA4, 0x55EC4 - 0x55EA4
-    .word gText_Frisbee_PlayAgain
-    .word gText_Frisbee_Yes
-    .word gText_Frisbee_No
-    .incbin "baserom_us.gba", 0x55ED0, 0x55EE0 - 0x55ED0
-    .word gText_Frisbee_DogNoLongerWantsToPlay
-    .incbin "baserom_us.gba", 0x55EE4, 0x55EF4 - 0x55EE4
-    .word gText_Frisbee_FoundItem
-    .incbin "baserom_us.gba", 0x55EF8, 0x55F14 - 0x55EF8
-    .word gText_Frisbee_FoundNothing
-    .incbin "baserom_us.gba", 0x55F18, 0x56EB0 - 0x55F18
-    .word gAnimalFestivalRewardChanceWeights
-    .incbin "baserom_us.gba", 0x56EB4, 0x56F80 - 0x56EB4
-    .word gAnimalFestivalRewardChanceWeights
-    .word gAnimalFestivalRewardArticleIds
-    .incbin "baserom_us.gba", 0x56F88, 0x57364 - 0x56F88
-    .word gFrisbeePracticeRefusalChance
-    .incbin "baserom_us.gba", 0x57368, 0x5741C - 0x57368
-    .word gFrisbeeThrowPassedRollOutcomes
-    .incbin "baserom_us.gba", 0x57420, 0x574C4 - 0x57420
-    .word gFrisbeeThrowFailedRollOutcomes
-    .incbin "baserom_us.gba", 0x574C8, 0x5763C - 0x574C8
-    .word gFrisbeeBackgroundTilemap
-    .incbin "baserom_us.gba", 0x57640, 0x57644 - 0x57640
-    .word gFrisbeeOverlayTilemap
-    .word gFrisbeeOverlayTopTilemap
-    .word gBeachBackgroundTiles
-    .word gFrisbeeBackgroundPalettes
-    .word gFrisbeeBackgroundAnimationTiles
-    .incbin "baserom_us.gba", 0x57658, 0x57D60 - 0x57658
-    .word gFrisbeeContestantPaletteResourceIds
-    .incbin "baserom_us.gba", 0x57D64, 0x58DAC - 0x57D64
-    .word gFrisbeeContestantPaletteResourceIds
-    .incbin "baserom_us.gba", 0x58DB0, 0x58F44 - 0x58DB0
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_us.gba", 0x58F48, 0x59050 - 0x58F48
-    .word gPlayerOutfitPinkPalette
-    .incbin "baserom_us.gba", 0x59054, 0x5915C - 0x59054
-    .word gPlayerOutfitGreenPalette
-    .incbin "baserom_us.gba", 0x59160, 0x59268 - 0x59160
-    .word gPlayerOutfitOrangePalette
-    .incbin "baserom_us.gba", 0x5926C, 0x59374 - 0x5926C
-    .word gPlayerOutfitWhitePalette
-    .incbin "baserom_us.gba", 0x59378, 0x59480 - 0x59378
-    .word gPlayerOutfitRedPalette
-    .incbin "baserom_us.gba", 0x59484, 0x59568 - 0x59484
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_us.gba", 0x5956C, 0x5AB40 - 0x5956C
+    .incbin "baserom_us.gba", 0x5AA88, 0x5AB40 - 0x5AA88
     .global PrepareHorseRaceEntries
     .thumb_func
 PrepareHorseRaceEntries:
@@ -9890,7 +9738,11 @@ IntrWait:
     .global SoftReset
     .thumb_func
 SoftReset:
-    .incbin "baserom_us.gba", 0xDB384, 0xDB3C4 - 0xDB384
+    .incbin "baserom_us.gba", 0xDB384, 0xDB39C - 0xDB384
+    .global Sqrt
+    .thumb_func
+Sqrt:
+    .incbin "baserom_us.gba", 0xDB39C, 0xDB3C4 - 0xDB39C
     .global ReadSramFast
     .thumb_func
 ReadSramFast:

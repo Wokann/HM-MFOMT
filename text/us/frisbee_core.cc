@@ -1,4 +1,3 @@
-#include "prelude.h"
 #include "frisbee_core.hh"
 
 char const gText_Frisbee_ExplanationQuestion[] =

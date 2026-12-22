@@ -1,5 +1,7 @@
-#include "prelude.h"
 #include "frisbee_core.hh"
+
+// Static Frisbee UI text.  The text processor converts these UTF-8 strings
+// and named controls into the exact regional ROM bytes during the build.
 
 char const gText_Frisbee_ExplanationQuestion[] =
     "遊び方の説明を見ますか？";
