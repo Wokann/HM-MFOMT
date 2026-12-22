@@ -249,7 +249,10 @@ __vt_13GameMenuPanel:
     .incbin "baserom_jp.gba", 0xF061C, 0xF062C - 0xF061C
     .global __vt_26GameSceneMenuSelectionCore
 __vt_26GameSceneMenuSelectionCore:
-    .incbin "baserom_jp.gba", 0xF062C, 0xF0660 - 0xF062C
+    .incbin "baserom_jp.gba", 0xF062C, 0xF0638 - 0xF062C
+    .global __vt_18FarmingTutorialMap
+__vt_18FarmingTutorialMap:
+    .incbin "baserom_jp.gba", 0xF0638, 0xF0660 - 0xF0638
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -499,5 +502,8 @@ __vt_13GameMenuPanel:
     .incbin "baserom_us.gba", 0xF0B1C, 0xF0B2C - 0xF0B1C
     .global __vt_26GameSceneMenuSelectionCore
 __vt_26GameSceneMenuSelectionCore:
-    .incbin "baserom_us.gba", 0xF0B2C, 0xF0B60 - 0xF0B2C
+    .incbin "baserom_us.gba", 0xF0B2C, 0xF0B38 - 0xF0B2C
+    .global __vt_18FarmingTutorialMap
+__vt_18FarmingTutorialMap:
+    .incbin "baserom_us.gba", 0xF0B38, 0xF0B60 - 0xF0B38
 .endif

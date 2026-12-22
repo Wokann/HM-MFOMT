@@ -1,21 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __18FarmingTutorialMap
-    .thumb_func
-__18FarmingTutorialMap:
-    .incbin "baserom_jp.gba", 0xD7314, 0xD7390 - 0xD7314
-    .word gFarmDayPalette
-    .word gFarmSpringPalette
-    .incbin "baserom_jp.gba", 0xD7398, 0xD74B4 - 0xD7398
-    .word gFarmNonWinterFieldBaseTiles
-    .incbin "baserom_jp.gba", 0xD74B8, 0xD75B4 - 0xD74B8
-    .word gFarmSpringFieldDetailTiles
-    .incbin "baserom_jp.gba", 0xD75B8, 0xD77AC - 0xD75B8
-    .global SetPlot__18FarmingTutorialMapiiRC9FieldPlot
-    .thumb_func
-SetPlot__18FarmingTutorialMapiiRC9FieldPlot:
-    .incbin "baserom_jp.gba", 0xD77AC, 0xD79CC - 0xD77AC
     .global InitializeGameHeap
     .thumb_func
 InitializeGameHeap:
@@ -511,21 +496,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __18FarmingTutorialMap
-    .thumb_func
-__18FarmingTutorialMap:
-    .incbin "baserom_us.gba", 0xD7734, 0xD77B0 - 0xD7734
-    .word gFarmDayPalette
-    .word gFarmSpringPalette
-    .incbin "baserom_us.gba", 0xD77B8, 0xD78D4 - 0xD77B8
-    .word gFarmNonWinterFieldBaseTiles
-    .incbin "baserom_us.gba", 0xD78D8, 0xD79D4 - 0xD78D8
-    .word gFarmSpringFieldDetailTiles
-    .incbin "baserom_us.gba", 0xD79D8, 0xD7BCC - 0xD79D8
-    .global SetPlot__18FarmingTutorialMapiiRC9FieldPlot
-    .thumb_func
-SetPlot__18FarmingTutorialMapiiRC9FieldPlot:
-    .incbin "baserom_us.gba", 0xD7BCC, 0xD7DEC - 0xD7BCC
     .global InitializeGameHeap
     .thumb_func
 InitializeGameHeap:
