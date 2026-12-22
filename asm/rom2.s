@@ -78,7 +78,10 @@ __vt_17RecordsScreenCore:
     .incbin "baserom_jp.gba", 0xEFB8C, 0xEFB9C - 0xEFB8C
     .global __vt_18RecordsScreenScene
 __vt_18RecordsScreenScene:
-    .incbin "baserom_jp.gba", 0xEFB9C, 0xF0660 - 0xEFB9C
+    .incbin "baserom_jp.gba", 0xEFB9C, 0xEFBAC - 0xEFB9C
+    .global __vt_22ResourceSpriteRenderer
+__vt_22ResourceSpriteRenderer:
+    .incbin "baserom_jp.gba", 0xEFBAC, 0xF0660 - 0xEFBAC
 .else
     .global __vt_19IntroStorySceneCore
 __vt_19IntroStorySceneCore:
@@ -157,5 +160,8 @@ __vt_17RecordsScreenCore:
     .incbin "baserom_us.gba", 0xF008C, 0xF009C - 0xF008C
     .global __vt_18RecordsScreenScene
 __vt_18RecordsScreenScene:
-    .incbin "baserom_us.gba", 0xF009C, 0xF0B60 - 0xF009C
+    .incbin "baserom_us.gba", 0xF009C, 0xF00AC - 0xF009C
+    .global __vt_22ResourceSpriteRenderer
+__vt_22ResourceSpriteRenderer:
+    .incbin "baserom_us.gba", 0xF00AC, 0xF0B60 - 0xF00AC
 .endif

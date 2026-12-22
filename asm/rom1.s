@@ -1,18 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __22ResourceSpriteRenderer
-    .thumb_func
-__22ResourceSpriteRenderer:
-    .incbin "baserom_jp.gba", 0x7A0F8, 0x7A230 - 0x7A0F8
-    .global LoadResourceSprite
-    .thumb_func
-LoadResourceSprite:
-    .incbin "baserom_jp.gba", 0x7A230, 0x7A530 - 0x7A230
-    .global DrawResourceSprite
-    .thumb_func
-DrawResourceSprite:
-    .incbin "baserom_jp.gba", 0x7A530, 0x7A548 - 0x7A530
     .global __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs
     .thumb_func
 __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs:
@@ -4147,18 +4135,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __22ResourceSpriteRenderer
-    .thumb_func
-__22ResourceSpriteRenderer:
-    .incbin "baserom_us.gba", 0x7A510, 0x7A648 - 0x7A510
-    .global LoadResourceSprite
-    .thumb_func
-LoadResourceSprite:
-    .incbin "baserom_us.gba", 0x7A648, 0x7A948 - 0x7A648
-    .global DrawResourceSprite
-    .thumb_func
-DrawResourceSprite:
-    .incbin "baserom_us.gba", 0x7A948, 0x7A960 - 0x7A948
     .global __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs
     .thumb_func
 __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs:

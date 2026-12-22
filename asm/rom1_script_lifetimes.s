@@ -21,9 +21,41 @@ _._22IndexedResourceArchive:
     .global __26FarmMapScreenIndoorMarkers
     .thumb_func
 __26FarmMapScreenIndoorMarkers:
-    .incbin "baserom_jp.gba", 0xEA0D8, 0xEACD4 - 0xEA0D8
+    .incbin "baserom_jp.gba", 0xEA0D8, 0xEA494 - 0xEA0D8
+    .global InsertWithHint__23ResourceSpriteTileCacheG27ResourceSpriteCacheIteratorRC23ResourceSpriteTileEntry
+    .thumb_func
+InsertWithHint__23ResourceSpriteTileCacheG27ResourceSpriteCacheIteratorRC23ResourceSpriteTileEntry:
+    .incbin "baserom_jp.gba", 0xEA494, 0xEA64C - 0xEA494
+    .global EraseRedBlackTreeNode
+    .thumb_func
+EraseRedBlackTreeNode:
+    .incbin "baserom_jp.gba", 0xEA64C, 0xEA9C0 - 0xEA64C
+    .global InsertWithHint__26ResourceSpritePaletteCacheG27ResourceSpriteCacheIteratorRC26ResourceSpritePaletteEntry
+    .thumb_func
+InsertWithHint__26ResourceSpritePaletteCacheG27ResourceSpriteCacheIteratorRC26ResourceSpritePaletteEntry:
+    .incbin "baserom_jp.gba", 0xEA9C0, 0xEAB78 - 0xEA9C0
+    .global NextRedBlackTreeNode
+    .thumb_func
+NextRedBlackTreeNode:
+    .incbin "baserom_jp.gba", 0xEAB78, 0xEABAC - 0xEAB78
+    .global EraseResourceSpriteTileNodes
+    .thumb_func
+EraseResourceSpriteTileNodes:
+    .incbin "baserom_jp.gba", 0xEABAC, 0xEABD8 - 0xEABAC
+    .global EraseResourceSpritePaletteNodes
+    .thumb_func
+EraseResourceSpritePaletteNodes:
+    .incbin "baserom_jp.gba", 0xEABD8, 0xEAC04 - 0xEABD8
+    .global DrawCachedResourceSprites
+    .thumb_func
+DrawCachedResourceSprites:
+    .incbin "baserom_jp.gba", 0xEAC04, 0xEACD4 - 0xEAC04
     .word gResourceSpritePackedCellSizes
-    .incbin "baserom_jp.gba", 0xEACD8, 0xEB65C - 0xEACD8
+    .incbin "baserom_jp.gba", 0xEACD8, 0xEAE18 - 0xEACD8
+    .global __29ResourceSpriteRendererStorage
+    .thumb_func
+__29ResourceSpriteRendererStorage:
+    .incbin "baserom_jp.gba", 0xEAE18, 0xEB65C - 0xEAE18
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_jp.gba", 0xEB660, 0xEB69C - 0xEB660
     .word gText_LinkCommunication_SendingGameData
@@ -78,9 +110,41 @@ _._22IndexedResourceArchive:
     .global __26FarmMapScreenIndoorMarkers
     .thumb_func
 __26FarmMapScreenIndoorMarkers:
-    .incbin "baserom_us.gba", 0xEA5C8, 0xEB1C4 - 0xEA5C8
+    .incbin "baserom_us.gba", 0xEA5C8, 0xEA984 - 0xEA5C8
+    .global InsertWithHint__23ResourceSpriteTileCacheG27ResourceSpriteCacheIteratorRC23ResourceSpriteTileEntry
+    .thumb_func
+InsertWithHint__23ResourceSpriteTileCacheG27ResourceSpriteCacheIteratorRC23ResourceSpriteTileEntry:
+    .incbin "baserom_us.gba", 0xEA984, 0xEAB3C - 0xEA984
+    .global EraseRedBlackTreeNode
+    .thumb_func
+EraseRedBlackTreeNode:
+    .incbin "baserom_us.gba", 0xEAB3C, 0xEAEB0 - 0xEAB3C
+    .global InsertWithHint__26ResourceSpritePaletteCacheG27ResourceSpriteCacheIteratorRC26ResourceSpritePaletteEntry
+    .thumb_func
+InsertWithHint__26ResourceSpritePaletteCacheG27ResourceSpriteCacheIteratorRC26ResourceSpritePaletteEntry:
+    .incbin "baserom_us.gba", 0xEAEB0, 0xEB068 - 0xEAEB0
+    .global NextRedBlackTreeNode
+    .thumb_func
+NextRedBlackTreeNode:
+    .incbin "baserom_us.gba", 0xEB068, 0xEB09C - 0xEB068
+    .global EraseResourceSpriteTileNodes
+    .thumb_func
+EraseResourceSpriteTileNodes:
+    .incbin "baserom_us.gba", 0xEB09C, 0xEB0C8 - 0xEB09C
+    .global EraseResourceSpritePaletteNodes
+    .thumb_func
+EraseResourceSpritePaletteNodes:
+    .incbin "baserom_us.gba", 0xEB0C8, 0xEB0F4 - 0xEB0C8
+    .global DrawCachedResourceSprites
+    .thumb_func
+DrawCachedResourceSprites:
+    .incbin "baserom_us.gba", 0xEB0F4, 0xEB1C4 - 0xEB0F4
     .word gResourceSpritePackedCellSizes
-    .incbin "baserom_us.gba", 0xEB1C8, 0xEBB4C - 0xEB1C8
+    .incbin "baserom_us.gba", 0xEB1C8, 0xEB308 - 0xEB1C8
+    .global __29ResourceSpriteRendererStorage
+    .thumb_func
+__29ResourceSpriteRendererStorage:
+    .incbin "baserom_us.gba", 0xEB308, 0xEBB4C - 0xEB308
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_us.gba", 0xEBB50, 0xEBB8C - 0xEBB50
     .word gText_LinkCommunication_SendingGameData
