@@ -1,132 +1,48 @@
+#include "constants/calendar.h"
+#include "constants/entities.h"
+#include "constants/weather.h"
 #include "npc_schedule_kai.hh"
 #include "game_state.hh"
 
-asm_unified(
-    "    .text\n"
-    "    .align 2\n"
-    "    .thumb\n"
-    "    .global SelectKaiSchedule\n"
-    "    .type SelectKaiSchedule, %function\n"
-    "    .thumb_func\n"
-    "SelectKaiSchedule:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sb\n"
-    "    mov r6, r8\n"
-    "    push {r6, r7}\n"
-    "    sub sp, #4\n"
-    "    adds r7, r0, #0\n"
-    "    mov r4, sp\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x10\n"
-    "    mov r0, sp\n"
-    "    bl __11GameDayDateRC12GameCalendar\n"
-    "    ldrb r5, [r4, #1]\n"
-    "    ldrb r6, [r4, #2]\n"
-    "    mov r8, r6\n"
-    "    ldrb r4, [r4, #3]\n"
-    "    mov sb, r4\n"
-    "    ldr r1, .LKaiNpcs\n"
-    "    adds r0, r7, r1\n"
-    "    bl GetSpouseCharacterId__C13NpcCollection\n"
-    "    cmp r0, #0x1a\n"
-    "    bne .LKaiCheckSummer\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r6, #0\n"
-    "    bl IsNpcScheduleDateListed\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LKaiCheckCollapse\n"
-    "    cmp r5, #2\n"
-    "    bne .LSelectKaiSchedule_76\n"
-    "    cmp r6, #0xd\n"
-    "    bne .LSelectKaiSchedule_76\n"
-    "    movs r0, #5\n"
-    "    b .LKaiReturn\n"
-    ".LKaiNpcs:\n"
-    "    .word 0x1ce4\n"
-    ".LSelectKaiSchedule_76:\n"
-    "    movs r0, #7\n"
-    "    b .LKaiReturn\n"
-    ".LKaiCheckCollapse:\n"
-    "    ldr r1, .LKaiCollapseFlags\n"
-    "    adds r0, r7, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1b\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    cmp r0, #1\n"
-    "    bne .LSelectKaiSchedule_104\n"
-    "    movs r0, #6\n"
-    "    b .LKaiReturn\n"
-    "    movs r0, r0\n"
-    ".LKaiCollapseFlags:\n"
-    "    .word 0x2184\n"
-    ".LSelectKaiSchedule_104:\n"
-    "    ldr r1, [r7, #8]\n"
-    "    subs r0, r1, #3\n"
-    "    cmp r0, #1\n"
-    "    bhi .LSelectKaiSchedule_116\n"
-    "    movs r0, #8\n"
-    "    b .LKaiReturn\n"
-    ".LSelectKaiSchedule_116:\n"
-    "    cmp r4, #0\n"
-    "    bne .LSelectKaiSchedule_132\n"
-    "    cmp r1, #0\n"
-    "    bne .LSelectKaiSchedule_128\n"
-    "    movs r0, #0xa\n"
-    "    b .LKaiReturn\n"
-    ".LSelectKaiSchedule_128:\n"
-    "    movs r0, #9\n"
-    "    b .LKaiReturn\n"
-    ".LSelectKaiSchedule_132:\n"
-    "    movs r0, #0xb\n"
-    "    b .LKaiReturn\n"
-    ".LKaiCheckSummer:\n"
-    "    cmp r5, #1\n"
-    "    bne .LKaiAbsent\n"
-    "    movs r0, #1\n"
-    "    mov r1, r8\n"
-    "    bl IsNpcScheduleDateListed\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LKaiCheckWedding\n"
-    "    movs r0, #4\n"
-    "    b .LKaiReturn\n"
-    ".LKaiCheckWedding:\n"
-    "    ldr r1, .LKaiWeddingFlags\n"
-    "    adds r0, r7, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1a\n"
-    "    cmp r0, #0\n"
-    "    blt .LKaiAbsent\n"
-    "    mov r0, sb\n"
-    "    cmp r0, #0\n"
-    "    bne .LSelectKaiSchedule_196\n"
-    "    ldr r0, [r7, #8]\n"
-    "    cmp r0, #0\n"
-    "    bne .LSelectKaiSchedule_192\n"
-    "    movs r0, #2\n"
-    "    b .LKaiReturn\n"
-    "    movs r0, r0\n"
-    ".LKaiWeddingFlags:\n"
-    "    .word 0x21ef\n"
-    ".LSelectKaiSchedule_192:\n"
-    "    movs r0, #3\n"
-    "    b .LKaiReturn\n"
-    ".LSelectKaiSchedule_196:\n"
-    "    movs r0, #1\n"
-    "    b .LKaiReturn\n"
-    ".LKaiAbsent:\n"
-    "    movs r0, #0\n"
-    ".LKaiReturn:\n"
-    "    add sp, #4\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .size SelectKaiSchedule, . - SelectKaiSchedule\n"
-);
+extern "C" u32 SelectKaiSchedule(GameStateSaveImage const * context)
+{
+    GameStateSaveImage const & save = *context;
+    GameDayDate date(save.clock.calendar);
+    u8 season = date.season;
+    u8 day = date.day;
+    u8 weekday = date.weekday;
+    u32 spouse = save.npcs.GetSpouseCharacterId();
+    if (spouse == ENTITY_KAI) {
+        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+            if (season == SEASON_FALL && day == DAY_13)
+                return 5;
+            return 7;
+        }
+        if (save.event_state.kai_spouse_collapse_event_state == 1)
+            return 6;
+        if (save.clock.weather_today == WEATHER_TYPHOON || save.clock.weather_today == WEATHER_SNOWSTORM)
+            return 8;
+        if (weekday == DAY_OF_WEEK_SUNDAY) {
+            if (save.clock.weather_today == WEATHER_SUNNY)
+                return 10;
+            return 9;
+        }
+        return 11;
+    }
+    if (season == SEASON_SUMMER) {
+        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+            return 4;
+        if (!save.event_state.popuri_and_kai_rival_wedding_routing_state) {
+            if (weekday == DAY_OF_WEEK_SUNDAY) {
+                if (save.clock.weather_today == WEATHER_SUNNY)
+                    return 2;
+                return 3;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
 
 extern "C" KaiScheduleData const gKaiScheduleData = {
     // descriptor

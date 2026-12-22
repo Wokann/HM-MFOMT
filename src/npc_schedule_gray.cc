@@ -1,214 +1,71 @@
+#include "constants/calendar.h"
+#include "constants/characters.h"
+#include "constants/entities.h"
+#include "constants/weather.h"
 #include "npc_schedule_gray.hh"
 #include "game_state.hh"
 
-asm_unified(
-    "    .text\n"
-    "    .align 2\n"
-    "    .thumb\n"
-    "    .global SelectGraySchedule\n"
-    "    .type SelectGraySchedule, %function\n"
-    "    .thumb_func\n"
-    "SelectGraySchedule:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0x10\n"
-    "    adds r6, r0, #0\n"
-    "    mov r4, sp\n"
-    "    adds r1, r6, #0\n"
-    "    adds r1, #0x10\n"
-    "    mov r0, sp\n"
-    "    bl __11GameDayDateRC12GameCalendar\n"
-    "    ldrb r5, [r4, #1]\n"
-    "    str r5, [sp, #4]\n"
-    "    ldrb r7, [r4, #2]\n"
-    "    str r7, [sp, #8]\n"
-    "    ldrb r4, [r4, #3]\n"
-    "    mov sb, r4\n"
-    "    ldr r0, .LGrayNpcs\n"
-    "    adds r0, r0, r6\n"
-    "    mov sl, r0\n"
-    "    bl GetSpouseCharacterId__C13NpcCollection\n"
-    "    mov r8, r0\n"
-    "    ldr r1, .LGrayBachelor\n"
-    "    adds r4, r6, r1\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetRivalEventCount__C8Bachelor\n"
-    "    str r0, [sp, #0xc]\n"
-    "    mov r0, r8\n"
-    "    cmp r0, #7\n"
-    "    bne .LGrayCheckRival\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r7, #0\n"
-    "    bl IsNpcScheduleDateListed\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LSelectGraySchedule_108\n"
-    "    cmp r5, #2\n"
-    "    bne .LSelectGraySchedule_104\n"
-    "    cmp r7, #0xd\n"
-    "    bne .LSelectGraySchedule_104\n"
-    "    movs r0, #0xb\n"
-    "    b .LGrayReturn\n"
-    "    movs r0, r0\n"
-    ".LGrayNpcs:\n"
-    "    .word 0x1ce4\n"
-    ".LGrayBachelor:\n"
-    "    .word 0x1dd4\n"
-    ".LSelectGraySchedule_104:\n"
-    "    movs r0, #0xe\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_108:\n"
-    "    ldr r1, .LGrayCollapseFlags\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1b\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    cmp r0, #1\n"
-    "    bne .LSelectGraySchedule_132\n"
-    "    movs r0, #0xd\n"
-    "    b .LGrayReturn\n"
-    "    movs r0, r0\n"
-    ".LGrayCollapseFlags:\n"
-    "    .word 0x2185\n"
-    ".LSelectGraySchedule_132:\n"
-    "    ldr r0, [r6, #8]\n"
-    "    subs r0, #3\n"
-    "    cmp r0, #1\n"
-    "    bhi .LSelectGraySchedule_144\n"
-    "    movs r0, #0xf\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_144:\n"
-    "    movs r0, #0x10\n"
-    "    b .LGrayReturn\n"
-    ".LGrayCheckRival:\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetRivalEventCount__C8Bachelor\n"
-    "    cmp r0, #4\n"
-    "    bls .LSelectGraySchedule_202\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r7, #0\n"
-    "    bl IsNpcScheduleDateListed\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LSelectGraySchedule_176\n"
-    "    movs r0, #9\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_176:\n"
-    "    mov r0, sb\n"
-    "    cmp r0, #4\n"
-    "    bne .LSelectGraySchedule_198\n"
-    "    ldr r0, [r6, #8]\n"
-    "    subs r0, #1\n"
-    "    cmp r0, #1\n"
-    "    bhi .LSelectGraySchedule_194\n"
-    "    movs r0, #7\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_194:\n"
-    "    movs r0, #6\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_198:\n"
-    "    movs r0, #5\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_202:\n"
-    "    adds r0, r5, #0\n"
-    "    adds r1, r7, #0\n"
-    "    bl IsNpcScheduleDateListed\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LGrayCheckSpringVisit\n"
-    "    mov r1, r8\n"
-    "    cmp r1, #0\n"
-    "    beq .LSelectGraySchedule_230\n"
-    "    cmp r1, #0x14\n"
-    "    beq .LSelectGraySchedule_230\n"
-    ".LSelectGraySchedule_226:\n"
-    "    movs r0, #8\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_230:\n"
-    "    ldr r0, [sp, #4]\n"
-    "    cmp r0, #2\n"
-    "    bne .LSelectGraySchedule_226\n"
-    "    ldr r1, [sp, #8]\n"
-    "    cmp r1, #0xd\n"
-    "    bne .LSelectGraySchedule_226\n"
-    "    movs r0, #0xc\n"
-    "    b .LGrayReturn\n"
-    ".LGrayCheckSpringVisit:\n"
-    "    ldr r0, [sp, #4]\n"
-    "    cmp r0, #0\n"
-    "    bne .LGrayCheckWedding\n"
-    "    ldr r1, [sp, #8]\n"
-    "    cmp r1, #0xe\n"
-    "    bne .LGrayCheckWedding\n"
-    "    mov r0, sl\n"
-    "    movs r1, #7\n"
-    "    bl GetBachelor__C13NpcCollectionUi\n"
-    "    bl GetLove__C8Bachelor\n"
-    "    ldr r1, .LGrayLoveThreshold\n"
-    "    cmp r0, r1\n"
-    "    bls .LSelectGraySchedule_284\n"
-    "    movs r0, #0xa\n"
-    "    b .LGrayReturn\n"
-    ".LGrayLoveThreshold:\n"
-    "    .word 0x270f\n"
-    ".LSelectGraySchedule_284:\n"
-    "    ldr r0, [sp, #0xc]\n"
-    "    cmp r0, #0\n"
-    "    beq .LGrayDefault\n"
-    "    mov r1, sb\n"
-    "    cmp r1, #1\n"
-    "    beq .LGrayMonday\n"
-    "    mov r0, sb\n"
-    "    cmp r0, #4\n"
-    "    beq .LGrayThursday\n"
-    "    b .LSelectGraySchedule_350\n"
-    ".LGrayCheckWedding:\n"
-    "    ldr r1, .LGrayWeddingFlags\n"
-    "    adds r0, r6, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x19\n"
-    "    cmp r0, #0\n"
-    "    bge .LSelectGraySchedule_324\n"
-    "    movs r0, #0\n"
-    "    b .LGrayReturn\n"
-    ".LGrayWeddingFlags:\n"
-    "    .word 0x21ef\n"
-    ".LSelectGraySchedule_324:\n"
-    "    ldr r0, [sp, #0xc]\n"
-    "    cmp r0, #0\n"
-    "    beq .LGrayDefault\n"
-    "    mov r1, sb\n"
-    "    cmp r1, #1\n"
-    "    bne .LSelectGraySchedule_340\n"
-    ".LGrayMonday:\n"
-    "    movs r0, #3\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_340:\n"
-    "    mov r0, sb\n"
-    "    cmp r0, #4\n"
-    "    bne .LSelectGraySchedule_350\n"
-    ".LGrayThursday:\n"
-    "    movs r0, #4\n"
-    "    b .LGrayReturn\n"
-    ".LSelectGraySchedule_350:\n"
-    "    movs r0, #2\n"
-    "    b .LGrayReturn\n"
-    ".LGrayDefault:\n"
-    "    movs r0, #1\n"
-    ".LGrayReturn:\n"
-    "    add sp, #0x10\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .size SelectGraySchedule, . - SelectGraySchedule\n"
-);
+extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
+{
+    GameStateSaveImage const & save = *context;
+    GameDayDate date(save.clock.calendar);
+    u8 season = date.season;
+    u8 day = date.day;
+    u8 weekday = date.weekday;
+    u32 spouse = save.npcs.GetSpouseCharacterId();
+    u32 count = save.npcs.gray.GetRivalEventCount();
+    if (spouse == ENTITY_GRAY) {
+        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+            if (season == SEASON_FALL && day == DAY_13)
+                return 11;
+            return 14;
+        }
+        if (save.event_state.gray_spouse_collapse_event_state == 1)
+            return 13;
+        if (save.clock.weather_today == WEATHER_TYPHOON || save.clock.weather_today == WEATHER_SNOWSTORM)
+            return 15;
+        return 16;
+    }
+    if (save.npcs.gray.GetRivalEventCount() > 4) {
+        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+            return 9;
+        if (weekday == DAY_OF_WEEK_THURSDAY) {
+            if (save.clock.weather_today == WEATHER_RAIN || save.clock.weather_today == WEATHER_SNOW)
+                return 7;
+            return 6;
+        }
+        return 5;
+    }
+    if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+        if (spouse != 0 && spouse != ENTITY_DOCTOR)
+            return 8;
+        if (season == SEASON_FALL && day == DAY_13)
+            return 12;
+        return 8;
+    }
+    if (season == SEASON_SPRING && day == DAY_14) {
+        if (save.npcs.GetBachelor(ENTITY_GRAY)->GetLove() >= LOVE_HEART_PURPLE_MIN)
+            return 10;
+        if (count != 0) {
+            if (weekday == DAY_OF_WEEK_MONDAY)
+                return 3;
+            if (weekday == DAY_OF_WEEK_THURSDAY)
+                return 4;
+            return 2;
+        }
+        return 1;
+    }
+    if (save.event_state.mary_and_gray_rival_wedding_routing_state)
+        return 0;
+    if (count != 0) {
+        if (weekday == DAY_OF_WEEK_MONDAY)
+            return 3;
+        if (weekday == DAY_OF_WEEK_THURSDAY)
+            return 4;
+        return 2;
+    }
+    return 1;
+}
 
 extern "C" GrayScheduleData const gGrayScheduleData = {
     // descriptor
