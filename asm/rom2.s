@@ -42,7 +42,13 @@ __vt_24SupermarketPurchaseScene:
     .incbin "baserom_jp.gba", 0xEFC70, 0xEFC80 - 0xEFC70
     .global __vt_16SupermarketScene
 __vt_16SupermarketScene:
-    .incbin "baserom_jp.gba", 0xEFC80, 0xF0660 - 0xEFC80
+    .incbin "baserom_jp.gba", 0xEFC80, 0xEFC90 - 0xEFC80
+    .global __vt_19ClinicShopSceneCore
+__vt_19ClinicShopSceneCore:
+    .incbin "baserom_jp.gba", 0xEFC90, 0xEFC9C - 0xEFC90
+    .global __vt_15ClinicShopScene
+__vt_15ClinicShopScene:
+    .incbin "baserom_jp.gba", 0xEFC9C, 0xF0660 - 0xEFC9C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -85,5 +91,11 @@ __vt_24SupermarketPurchaseScene:
     .incbin "baserom_us.gba", 0xF0170, 0xF0180 - 0xF0170
     .global __vt_16SupermarketScene
 __vt_16SupermarketScene:
-    .incbin "baserom_us.gba", 0xF0180, 0xF0B60 - 0xF0180
+    .incbin "baserom_us.gba", 0xF0180, 0xF0190 - 0xF0180
+    .global __vt_19ClinicShopSceneCore
+__vt_19ClinicShopSceneCore:
+    .incbin "baserom_us.gba", 0xF0190, 0xF019C - 0xF0190
+    .global __vt_15ClinicShopScene
+__vt_15ClinicShopScene:
+    .incbin "baserom_us.gba", 0xF019C, 0xF0B60 - 0xF019C
 .endif

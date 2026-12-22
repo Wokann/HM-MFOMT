@@ -1,7 +1,40 @@
 #ifndef SCENE_CLINIC_SHOP_HH
 #define SCENE_CLINIC_SHOP_HH
 
-#include "prelude.h"
+#include "scene.hh"
+#include "smart_ptr.hh"
+
+struct GameStateSaveImage;
+#include "shop_common.hh"
+#include "utility/fixed_str.hh"
+
+#pragma interface "scene_clinic_shop.hh"
+
+struct ClinicShopSceneCore;
+
+struct ClinicShopScene : AScene {
+    ClinicShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual ~ClinicShopScene();
+    virtual SceneTransitionOwner Run();
+
+    SmartPtr<ClinicShopSceneCore> core;
+    SceneTransitionOwner continuation;
+};
+
+struct ClinicShopSceneCore : ShopScreenCore {
+    ClinicShopSceneCore(GameStateSaveImage * image);
+    virtual ~ClinicShopSceneCore();
+    void UpdateDescription(u32 selection);
+    void Run();
+
+    // Native RAM capacity: 99 content bytes followed by the terminating NUL.
+    FixedStr<99> description;
+    i32 phase;
+    bool has_purchased;
+};
+
+// Member order releases the continuation before this owned core.
+#pragma interface "scene_clinic_shop.hh"
 
 struct ClinicCatalogEntry
 {

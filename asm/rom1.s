@@ -1,36 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x82F50, 0x82FD0 - 0x82F50
-    .word gClinicCatalog
-    .incbin "baserom_jp.gba", 0x82FD4, 0x832BC - 0x82FD4
-    .word gCommonIndexedResourceArchive
-    .word gClinicCatalog
-    .incbin "baserom_jp.gba", 0x832C4, 0x83440 - 0x832C4
-    .word gClinicCatalog
-    .incbin "baserom_jp.gba", 0x83444, 0x83450 - 0x83444
-    .word gText_Clinic_InventoryFull
-    .incbin "baserom_jp.gba", 0x83454, 0x835A8 - 0x83454
-    .word gText_Clinic_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x835B4, 0x835D4 - 0x835B4
-    .word gText_Clinic_InsufficientGold
-    .incbin "baserom_jp.gba", 0x835D8, 0x83600 - 0x835D8
-    .word gText_Clinic_NoAdditionalPurchase
-    .incbin "baserom_jp.gba", 0x83604, 0x83638 - 0x83604
-    .word gText_Clinic_NoPurchaseRestAdvice
-    .incbin "baserom_jp.gba", 0x8363C, 0x8366C - 0x8363C
-    .word gText_Clinic_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x83670, 0x83774 - 0x83670
-    .word gClinicCatalog
-    .incbin "baserom_jp.gba", 0x83778, 0x83784 - 0x83778
-    .word gText_Clinic_Delivery
-    .incbin "baserom_jp.gba", 0x83788, 0x837A0 - 0x83788
-    .word gText_Clinic_DeliveryPartial
-    .incbin "baserom_jp.gba", 0x837A4, 0x837CC - 0x837A4
-    .word gText_Clinic_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x837D0, 0x839E4 - 0x837D0
+    .incbin "baserom_jp.gba", 0x8391C, 0x839E4 - 0x8391C
     .word gInnShopMenu
     .incbin "baserom_jp.gba", 0x839E8, 0x83C10 - 0x839E8
     .word gCommonIndexedResourceArchive
@@ -3894,36 +3865,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x833B0, 0x83430 - 0x833B0
-    .word gClinicCatalog
-    .incbin "baserom_us.gba", 0x83434, 0x8371C - 0x83434
-    .word gCommonIndexedResourceArchive
-    .word gClinicCatalog
-    .incbin "baserom_us.gba", 0x83724, 0x838A0 - 0x83724
-    .word gClinicCatalog
-    .incbin "baserom_us.gba", 0x838A4, 0x838B0 - 0x838A4
-    .word gText_Clinic_InventoryFull
-    .incbin "baserom_us.gba", 0x838B4, 0x83A08 - 0x838B4
-    .word gText_Clinic_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x83A14, 0x83A34 - 0x83A14
-    .word gText_Clinic_InsufficientGold
-    .incbin "baserom_us.gba", 0x83A38, 0x83A60 - 0x83A38
-    .word gText_Clinic_NoAdditionalPurchase
-    .incbin "baserom_us.gba", 0x83A64, 0x83A98 - 0x83A64
-    .word gText_Clinic_NoPurchaseRestAdvice
-    .incbin "baserom_us.gba", 0x83A9C, 0x83ACC - 0x83A9C
-    .word gText_Clinic_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x83AD0, 0x83BD4 - 0x83AD0
-    .word gClinicCatalog
-    .incbin "baserom_us.gba", 0x83BD8, 0x83BE4 - 0x83BD8
-    .word gText_Clinic_Delivery
-    .incbin "baserom_us.gba", 0x83BE8, 0x83C00 - 0x83BE8
-    .word gText_Clinic_DeliveryPartial
-    .incbin "baserom_us.gba", 0x83C04, 0x83C2C - 0x83C04
-    .word gText_Clinic_PurchaseComplete
-    .incbin "baserom_us.gba", 0x83C30, 0x83E44 - 0x83C30
+    .incbin "baserom_us.gba", 0x83D7C, 0x83E44 - 0x83D7C
     .word gInnShopMenu
     .incbin "baserom_us.gba", 0x83E48, 0x84070 - 0x83E48
     .word gCommonIndexedResourceArchive
