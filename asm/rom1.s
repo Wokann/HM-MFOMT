@@ -1,29 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x25B50, 0x26570 - 0x25B50
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x26574, 0x26A5C - 0x26574
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x26A60, 0x26F8C - 0x26A60
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x26F90, 0x27468 - 0x26F90
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x2746C, 0x27954 - 0x2746C
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x27958, 0x27EC8 - 0x27958
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x27ECC, 0x28390 - 0x27ECC
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x28394, 0x288C4 - 0x28394
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x288C8, 0x28DF8 - 0x288C8
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x28DFC, 0x29314 - 0x28DFC
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x29318, 0x29794 - 0x29318
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x29798, 0x29CFC - 0x29798
+    .incbin "baserom_jp.gba", 0x29A10, 0x29CFC - 0x29A10
     .word gPlayerToolChargeAnimations
     .incbin "baserom_jp.gba", 0x29D00, 0x2A1D4 - 0x29D00
     .word gPlayerToolChargeAnimations
@@ -1288,7 +1266,11 @@ GetGroupData__C22IndexedResourceArchiveUi:
     .global __21IndexedResourceHandleP23IndexedResourceProviderUii
     .thumb_func
 __21IndexedResourceHandleP23IndexedResourceProviderUii:
-    .incbin "baserom_jp.gba", 0x61218, 0x61254 - 0x61218
+    .incbin "baserom_jp.gba", 0x61218, 0x61244 - 0x61218
+    .global InitializeIndexedResourceHandle
+    .thumb_func
+InitializeIndexedResourceHandle:
+    .incbin "baserom_jp.gba", 0x61244, 0x61254 - 0x61244
     .global ResolveIndexedResourceHandle
     .thumb_func
 ResolveIndexedResourceHandle:
@@ -5544,29 +5526,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x25CDC, 0x266FC - 0x25CDC
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x26700, 0x26BE8 - 0x26700
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x26BEC, 0x27118 - 0x26BEC
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x2711C, 0x275F4 - 0x2711C
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x275F8, 0x27AE0 - 0x275F8
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x27AE4, 0x28054 - 0x27AE4
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x28058, 0x2851C - 0x28058
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x28520, 0x28A50 - 0x28520
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x28A54, 0x28F84 - 0x28A54
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x28F88, 0x294A0 - 0x28F88
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x294A4, 0x29920 - 0x294A4
-    .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x29924, 0x29E88 - 0x29924
+    .incbin "baserom_us.gba", 0x29B9C, 0x29E88 - 0x29B9C
     .word gPlayerToolChargeAnimations
     .incbin "baserom_us.gba", 0x29E8C, 0x2A360 - 0x29E8C
     .word gPlayerToolChargeAnimations
@@ -6835,7 +6795,11 @@ GetGroupData__C22IndexedResourceArchiveUi:
     .global __21IndexedResourceHandleP23IndexedResourceProviderUii
     .thumb_func
 __21IndexedResourceHandleP23IndexedResourceProviderUii:
-    .incbin "baserom_us.gba", 0x615A0, 0x615DC - 0x615A0
+    .incbin "baserom_us.gba", 0x615A0, 0x615CC - 0x615A0
+    .global InitializeIndexedResourceHandle
+    .thumb_func
+InitializeIndexedResourceHandle:
+    .incbin "baserom_us.gba", 0x615CC, 0x615DC - 0x615CC
     .global ResolveIndexedResourceHandle
     .thumb_func
 ResolveIndexedResourceHandle:

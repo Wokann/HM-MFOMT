@@ -1091,3 +1091,746 @@ u32 PlayerActor::GetToolFatiguePenalty() const
 
 extern "C" bool GivePlayerTool(PlayerActor *, Tool const &);
 extern "C" void GivePlayerMoney(PlayerActor *, u32 amount);
+
+extern "C" void GivePlayerMineItem(PlayerActor * player, u32 item_code)
+{
+    switch (item_code) {
+    case MINE_ITEM_NONE:
+    case MINE_ITEM_DOWN_LADDER:
+    default:
+        player->action_state = 0;
+        break;
+    case MINE_ITEM_POWER_BERRY:
+        player->ObtainPowerBerry();
+        break;
+    case MINE_ITEM_SICKLE_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_SICKLE_CURSED));
+        break;
+    case MINE_ITEM_HOE_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_HOE_CURSED));
+        break;
+    case MINE_ITEM_AXE_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_AXE_CURSED));
+        break;
+    case MINE_ITEM_HAMMER_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_HAMMER_CURSED));
+        break;
+    case MINE_ITEM_WATERING_CAN_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_WATERING_CAN_CURSED));
+        break;
+    case MINE_ITEM_FISHING_ROD_CURSED:
+        GivePlayerTool(player, Tool(ITEM_TOOL_FISHING_ROD_CURSED));
+        break;
+    case MINE_ITEM_TELEPORT_STONE:
+        GivePlayerTool(player, Tool(ITEM_TOOL_TELEPORT_STONE));
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ITEM_OBTAINED);
+        break;
+    case MINE_ITEM_MONEY:
+        GivePlayerMoney(player, rand() % 16 + 5);
+        break;
+    case MINE_ITEM_BLACK_GRASS:
+        player->SetHeldItem(RucksackItem(Food(ITEM_FOOD_BLACK_GRASS)), false);
+        break;
+    case MINE_ITEM_JUNK_ORE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_JUNK_ORE)), false);
+        break;
+    case MINE_ITEM_COPPER:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_COPPER)), false);
+        break;
+    case MINE_ITEM_SILVER:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_SILVER)), false);
+        break;
+    case MINE_ITEM_GOLD:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_GOLD)), false);
+        break;
+    case MINE_ITEM_MYSTRILE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_MYSTRILE)), false);
+        break;
+    case MINE_ITEM_ORICHALC:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_ORICHALC)), false);
+        break;
+    case MINE_ITEM_ADAMANTITE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_ADAMANTITE)), false);
+        break;
+    case MINE_ITEM_MOON_STONE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_MOON_STONE)), false);
+        break;
+    case MINE_ITEM_SAND_ROSE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_SAND_ROSE)), false);
+        break;
+    case MINE_ITEM_PINK_DIAMOND:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_PINK_DIAMOND)), false);
+        break;
+    case MINE_ITEM_ALEXANDRITE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_ALEXANDRITE)), false);
+        break;
+    case MINE_ITEM_MYTHIC_STONE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_MYTHIC_STONE)), false);
+        break;
+    case MINE_ITEM_DIAMOND:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_DIAMOND)), false);
+        break;
+    case MINE_ITEM_EMERALD:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_EMERALD)), false);
+        break;
+    case MINE_ITEM_RUBY:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_RUBY)), false);
+        break;
+    case MINE_ITEM_TOPAZ:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_TOPAZ)), false);
+        break;
+    case MINE_ITEM_PERIDOT:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_PERIDOT)), false);
+        break;
+    case MINE_ITEM_FLUORITE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_FLUORITE)), false);
+        break;
+    case MINE_ITEM_AGATE:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_AGATE)), false);
+        break;
+    case MINE_ITEM_AMETHYST:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_AMETHYST)), false);
+        break;
+    case MINE_ITEM_HARVEST_GODDESS_JEWEL:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_HARVEST_GODDESS_JEWEL)), false);
+        break;
+    case MINE_ITEM_KAPPA_JEWEL:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_KAPPA_JEWEL)), false);
+        break;
+    case MINE_ITEM_LITHOGRAPH:
+        player->SetHeldItem(RucksackItem(Article(ITEM_ARTICLE_LITHOGRAPH)), false);
+        break;
+    }
+}
+
+void PlayerActor::PickUpDog()
+{
+    SetHeldDog(&farmer->held_item);
+    RefreshHeldItemGraphic();
+    action_state = 0x11;
+    switch (facing) {
+    case FACING_LEFT:
+        held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_RIGHT:
+        held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_UP:
+        held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+        break;
+    case FACING_DOWN:
+        held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+        break;
+    }
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
+}
+
+void PlayerActor::PickUpChicken(u8 slot)
+{
+    SetHeldChickenSlot(&farmer->held_item, slot);
+    RefreshHeldItemGraphic();
+    action_state = 0x11;
+    switch (facing) {
+    case FACING_LEFT:
+        held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_RIGHT:
+        held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_UP:
+        held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+        break;
+    case FACING_DOWN:
+        held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+        break;
+    }
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
+}
+
+void PlayerActor::PickUpBasket()
+{
+    SetHeldBasket(&farmer->held_item);
+    RefreshHeldItemGraphic();
+    action_state = 0x11;
+    switch (facing) {
+    case FACING_LEFT:
+        held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_RIGHT:
+        held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_UP:
+        held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+        break;
+    case FACING_DOWN:
+        held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+        break;
+    }
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
+}
+
+void PlayerActor::PickUpActorGraphic(u16 graphic_index)
+{
+    SetHeldActorGraphicIndex(&farmer->held_item, graphic_index);
+    RefreshHeldItemGraphic();
+    action_state = 0x11;
+    switch (facing) {
+    case FACING_LEFT:
+        held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_RIGHT:
+        held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_UP:
+        held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+        break;
+    case FACING_DOWN:
+        held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+        break;
+    }
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
+}
+
+void PlayerActor::PickUpRucksackItem(RucksackItem const & item, bool wrapped)
+{
+    Product product;
+    switch (item.GetKind()) {
+    case RucksackItem::KIND_FOOD:
+        product = Product(item.GetFood());
+        break;
+    case RucksackItem::KIND_ARTICLE:
+        product = Product(item.GetArticle());
+        break;
+    }
+    ShippingBin & shipping = save_image->farm.shipping_bin;
+    if (product.GetPrice() && !shipping.IsDisplayEnabled(product.GetId()))
+        shipping.ForceEnableDisplay(product.GetId());
+    SetHeldItemFromRucksack(&farmer->held_item, item);
+    if (wrapped)
+        TryWrapHeldItem(&farmer->held_item);
+    RefreshHeldItemGraphic();
+    action_state = 0x11;
+    switch (facing) {
+    case FACING_LEFT:
+        held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_RIGHT:
+        held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_UP:
+        held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+        break;
+    case FACING_DOWN:
+        held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+        break;
+    }
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
+}
+
+Product PlayerActor::GetHeldProduct() const
+{
+    HeldItem const & held = save_image->farmer.held_item;
+    if (!IsHeldItemEmpty(&held) && !IsHeldItemWrapped(&held)) {
+        switch (held.GetKind()) {
+        case HELD_ITEM_KIND_FOOD:
+            return Product(GetHeldFood(&held));
+        case HELD_ITEM_KIND_ARTICLE:
+            return Product(held.GetArticle());
+        }
+    }
+    return Product();
+}
+
+static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
+{
+    // Animation indices are group bases; actor facing is applied separately.
+    u32 result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
+    player.tool_icon_override = 0xFFFF;
+    switch (player.action_state) {
+    case 0:
+        if (!IsHeldItemEmpty(&player.farmer->held_item)) {
+            switch (player.movement_mode) {
+            case 0:
+                result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
+                break;
+            case 1:
+                result = ANIMATION_PLAYER_WALK_HOLDING_ITEM;
+                break;
+            case 2:
+                result = ANIMATION_PLAYER_RUN_HOLDING_ITEM;
+                break;
+            }
+        } else {
+            switch (player.movement_mode) {
+            case 0:
+                result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
+                break;
+            case 1: {
+                u8 pushing = player.animal_push_timeout;
+                i32 movement_animation = ANIMATION_PLAYER_MOVE_ANIMAL;
+                if (!pushing)
+                    movement_animation = ANIMATION_PLAYER_WALK_EMPTY_HANDED;
+                result = movement_animation;
+                break;
+            }
+            case 2: {
+                u8 pushing = player.animal_push_timeout;
+                i32 movement_animation = ANIMATION_PLAYER_MOVE_ANIMAL;
+                if (!pushing)
+                    movement_animation = ANIMATION_PLAYER_RUN_EMPTY_HANDED;
+                result = movement_animation;
+                break;
+            }
+            }
+        }
+        break;
+    case 2:
+        if (!IsHeldItemEmpty(&player.farmer->held_item)) {
+            goto holding;
+        } else {
+            i32 tool = player.tool_action_kind;
+            if (tool <= PLAYER_TOOL_ACTION_FISHING_ROD) {
+                if (tool < PLAYER_TOOL_ACTION_SICKLE)
+                    goto standing;
+                result = gPlayerToolChargeAnimations[tool][player.tool_charge_level];
+                player.tool_icon_override =
+                    player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
+            } else {
+                result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
+            }
+        }
+        break;
+    case 4: {
+        bool empty = IsHeldItemEmpty(&player.farmer->held_item);
+        result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
+        if (empty)
+            break;
+        goto holding;
+    }
+    case 1:
+    case 3:
+    case 5: {
+        bool empty = IsHeldItemEmpty(&player.farmer->held_item);
+        result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
+        if (!empty)
+            result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
+        break;
+    }
+    case 13:
+        result = 310;
+        break;
+    case 11:
+    case 12:
+    case 14:
+        result = ANIMATION_PLAYER_PUT_AWAY_PRESENTED_ITEM;
+        break;
+    case 15:
+        result = ANIMATION_PLAYER_EAT;
+        break;
+    case 16:
+        result = ANIMATION_PLAYER_DRINK;
+        break;
+    case 19:
+        result = 318;
+        break;
+    case 20:
+        result = 322;
+        break;
+    case 9: {
+        result = player.tool_action_animation;
+        player.tool_icon_override =
+            player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
+        break;
+    }
+    case 27: {
+        result = ANIMATION_PLAYER_REFILL_WATERING_CAN;
+        player.tool_icon_override =
+            player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
+        break;
+    }
+    case 28:
+    case 29:
+        if (player.tool_target.spiral.swing_step == player.tool_target.spiral.swing_limit) {
+        standing:
+            result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
+        } else {
+            i32 remaining = player.tool_target.spiral.swing_limit - player.tool_target.spiral.swing_step;
+            result = ANIMATION_PLAYER_SICKLE_CHARGED_SWING;
+            if (remaining == 1)
+                result += 4;
+            player.tool_icon_override =
+                player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
+        }
+        break;
+    case 25:
+    case 26:
+        goto standing;
+    case 30: {
+        result = ANIMATION_PLAYER_FISHING_ROD_WAITING;
+        player.tool_icon_override =
+            player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
+        break;
+    }
+    case 31: {
+        result = ANIMATION_PLAYER_FISHING_ROD_CATCH;
+        player.tool_icon_override =
+            player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
+        break;
+    }
+    case 32: {
+        result = ANIMATION_PLAYER_FISHING_ROD_COLLECT_FISH;
+        player.tool_icon_override =
+            player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
+        break;
+    }
+    case 22:
+        result = 506;
+        break;
+    case 23:
+        result = 406;
+        break;
+    case 6:
+        result = 274;
+        break;
+    case 24:
+        result = 278;
+        break;
+    case 7: {
+        AActorEntity * companion = static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE));
+        switch (player.movement_mode) {
+        case 0:
+            result = 234;
+            companion->SetAnimIfChanged(1962);
+            break;
+        case 1:
+            result = ANIMATION_PLAYER_RIDING_HORSE_WALK;
+            companion->SetAnimIfChanged(1966);
+            break;
+        case 2:
+            result = 230;
+            companion->SetAnimIfChanged(1970);
+            break;
+        }
+        break;
+    }
+    case 34:
+        result = 346;
+        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1962);
+        break;
+    case 35:
+        result = 154;
+        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1962);
+        break;
+    case PLAYER_CONDITION_STAMINA_HALF:
+        result = ANIMATION_PLAYER_SWEAT;
+        break;
+    case PLAYER_CONDITION_STAMINA_FIFTH:
+        result = ANIMATION_PLAYER_BACK_PAIN;
+        break;
+    case PLAYER_CONDITION_STAMINA_TWENTIETH:
+        result = 254;
+        break;
+    case PLAYER_CONDITION_STAMINA_EMPTY:
+        result = ANIMATION_PLAYER_COLLAPSE;
+        break;
+    case PLAYER_CONDITION_FATIGUE_HALF:
+        result = ANIMATION_PLAYER_HOLD_HEAD_IN_PAIN;
+        break;
+    case PLAYER_CONDITION_FATIGUE_HIGH:
+        result = ANIMATION_PLAYER_COLLAPSE_HOLDING_HEAD;
+        break;
+    case PLAYER_CONDITION_FATIGUE_MAX:
+    case 43:
+        result = ANIMATION_PLAYER_FAINT_FROM_EXHAUSTION;
+        break;
+    case 44: {
+        bool empty = IsHeldItemEmpty(&player.farmer->held_item);
+        result = 330;
+        if (empty)
+            result -= 64;
+        break;
+    }
+    case 45:
+        result = 226;
+        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1986);
+        break;
+    case 46:
+        result = 62;
+        break;
+    case 17:
+    case 33:
+    case 49:
+    case 54:
+    case 55:
+        result = ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM;
+        break;
+    case 48:
+    case 50:
+    case 56:
+    case 57:
+    holding:
+        result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
+        break;
+    case 18:
+    case 51:
+        result = ANIMATION_PLAYER_RUCKSACK_DEPOSIT;
+        break;
+    case 10:
+    case 21:
+    case 47:
+    case 52:
+        result = ANIMATION_PLAYER_RAISE_ARMS;
+        break;
+    case 53: {
+        bool const empty = IsHeldItemEmpty(&player.farmer->held_item);
+        // Keep the animation index separate from the player pointer in the inlined selector.
+        THUMB_REGISTER_SCOPE(2, {
+            result = ANIMATION_PLAYER_WALK_EMPTY_HANDED;
+            if (!empty)
+                result = ANIMATION_PLAYER_WALK_HOLDING_ITEM;
+        });
+        break;
+    }
+    case 8:
+        result = player.action_timer ? ANIMATION_PLAYER_BATHE_IN_HOT_SPRING : 246;
+        break;
+    }
+    player.unk_C6 = 1;
+    return result;
+}
+
+static inline void ShowObtainedBerry(PlayerActor & player, u32 resource_index)
+{
+    PlayerHeldGraphic & graphic = player.held_graphic;
+    graphic.state = 1;
+    graphic.shadow_visible = false;
+    graphic.SetPosition(-(8 << 16), 0, 17 << 16);
+
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player.unk_10.Get());
+    if (controller != 0) {
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->GetObjectIconArchive(), resource_index);
+    }
+
+    player.action_state = 47;
+    player.action_timer = 120;
+    player.SetAnim(static_cast<u16>(SelectPlayerActionAnimation(player)));
+    GetGameWorld(player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ITEM_OBTAINED);
+    player.action_active = 1;
+}
+
+void PlayerActor::ObtainMysticBerry()
+{
+    MarkFarmerMysticBerryObtained(*farmer);
+    ShowObtainedBerry(*this, ANIMATION_PLAYER_SHOW_MYSTIC_BERRY);
+}
+
+void PlayerActor::ObtainPowerBerry()
+{
+    AddFarmerPowerBerry(*farmer);
+    ShowObtainedBerry(*this, ANIMATION_PLAYER_SHOW_POWER_BERRY);
+}
+
+void PlayerActor::BeginHoldingActorGraphic(u16 animation_id)
+{
+    action_state = 17;
+    PlayerHeldGraphic & graphic = held_graphic;
+    graphic.state = 1;
+    graphic.shadow_visible = false;
+    switch (facing) {
+    case FACING_LEFT:
+        graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_RIGHT:
+        graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+        break;
+    case FACING_UP:
+        graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+        break;
+    case FACING_DOWN:
+        graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+        break;
+    }
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    if (controller != 0) {
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->GetActorAnimationArchive(), animation_id);
+    }
+    SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+    action_active = 1;
+}
+
+extern "C" bool GivePlayerTool(PlayerActor * player, Tool const & tool)
+{
+    PlayerHeldGraphic & graphic = player->held_graphic;
+    graphic.state = 1;
+    graphic.shadow_visible = false;
+    graphic.SetPosition(-(8 << 16), 0, 17 << 16);
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player->unk_10.Get());
+    if (controller != 0) {
+        u16 icon = tool.GetIconId();
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->GetObjectIconArchive(), icon);
+    }
+    Rucksack & rucksack = player->farmer->rucksack;
+    rucksack.AddAmountOfTool(tool.GetId(), 1);
+    player->action_state = 52;
+    player->action_timer = 120;
+    player->SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*player)));
+    GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
+    player->action_active = 1;
+    return true;
+}
+
+extern "C" void GivePlayerMoney(PlayerActor * player, u32 amount)
+{
+    AddMoneyToAccount(&player->save_image->money_account, amount);
+    PlayerHeldGraphic & graphic = player->held_graphic;
+    graphic.state = 1;
+    graphic.shadow_visible = false;
+    graphic.SetPosition(0, 0, 21 << 16);
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player->unk_10.Get());
+    if (controller != 0) {
+        controller->held_actor_sprite.SetResource(
+            controller->entity->GetGameObject()->GetObjectIconArchive(), 108);
+    }
+    player->action_state = 49;
+    player->SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*player)));
+    GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
+    player->action_active = 1;
+}
+
+bool PlayerActor::TryShipHeldItem()
+{
+    HardwareMusicPlayerSlot * sound;
+    u16 sequence;
+    HeldItem const & held = save_image->farmer.held_item;
+    if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_BASKET) {
+        if (save_image->shipping_basket.GetSize() == 0)
+            return false;
+        u8 * first = save_image->shipping_basket.Begin();
+        u8 * last = save_image->shipping_basket.End();
+        // The basket stores the native one-byte packed representation of Product.
+        for (; first != last; ++first)
+            GetGameWorld(*this)->ShipProduct(*reinterpret_cast<Product const *>(first));
+        save_image->shipping_basket.Clear();
+        held_graphic.SetPosition(0, 0, 0);
+        PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+        if (controller != 0) {
+            u32 sprite_index = facing + 54;
+            controller->held_actor_sprite.SetResource(
+                controller->entity->GetGameObject()->GetObjectIconArchive(), sprite_index);
+        }
+        action_state = 46;
+        action_active = 1;
+        SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+        sound = GetGameWorld(*this)->GetSongPlayerPool().FindAvailable();
+        sequence = AUDIO_SFX_SHIPMENT_DEPOSIT;
+    } else {
+        Product product = GetHeldProduct();
+        if (product.GetPrice() == 0)
+            return false;
+        GetGameWorld(*this)->ShipProduct(product);
+        action_active = 1;
+        action_state = 14;
+        SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+        sound = GetGameWorld(*this)->GetSongPlayerPool().FindAvailable();
+        sequence = AUDIO_SFX_THROW_ITEM;
+    }
+    sound->Start(sequence);
+    return true;
+}
+
+void PlayerActor::ThrowHeldItem()
+{
+    if (IsHeldItemEmpty(&save_image->farmer.held_item))
+        return;
+    action_active = 1;
+    action_state = 11;
+    PlayerHeldGraphic & graphic = held_graphic;
+    graphic.SetPosition(0, 0, 21 << 16);
+    const i32 speed = (5 << 16) / 3;
+    switch (facing) {
+    case FACING_LEFT:
+        graphic.SetVelocity(-speed, 0, 0);
+        break;
+    case FACING_RIGHT:
+        graphic.SetVelocity(speed, 0, 0);
+        break;
+    case FACING_UP:
+        graphic.SetVelocity(0, -speed, 0);
+        break;
+    case FACING_DOWN:
+        graphic.SetVelocity(0, speed, 0);
+        break;
+    }
+    SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
+}
+
+void PlayerActor::UseHeldItem()
+{
+    action_state = 14;
+    action_active = 1;
+    HeldItem const & held = save_image->farmer.held_item;
+    if (!IsHeldItemEmpty(&held)) {
+        switch (held.GetKind()) {
+        case HELD_ITEM_KIND_DOG:
+        case HELD_ITEM_KIND_CHICKEN:
+            action_state = 13;
+            switch (facing) {
+            case FACING_LEFT:
+                held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
+                break;
+            case FACING_RIGHT:
+                held_graphic.SetPosition(10 * 0x10000, 0, 12 * 0x10000);
+                break;
+            case FACING_UP:
+                held_graphic.SetPosition(0, -10 * 0x10000, 12 * 0x10000);
+                break;
+            case FACING_DOWN:
+                held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
+                break;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
+}
+
+void PlayerActor::ClearHeldItem()
+{
+    HeldItem & held = save_image->farmer.held_item;
+    if (!IsHeldItemEmpty(&held)) {
+        if (held.GetKind() == HELD_ITEM_KIND_ARTICLE
+            && held.GetArticle().GetId() == ITEM_ARTICLE_BALL)
+            farmer->ClearDogBallOwnership();
+        ::ClearHeldItem(&farmer->held_item);
+        HideHeldGraphic();
+    }
+}
+
+bool PlayerActor::SetHeldItem(RucksackItem const & item, bool wrapped)
+{
+    unk_A4 = 1;
+    if (!IsHeldItemEmpty(&save_image->farmer.held_item))
+        return false;
+    action_active = 1;
+    PickUpRucksackItem(item, wrapped);
+    SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+    return true;
+}
+
+bool PlayerActor::GiveBasket()
+{
+    unk_A4 = 1;
+    if (!IsHeldItemEmpty(&save_image->farmer.held_item))
+        return false;
+    action_active = 1;
+    PickUpBasket();
+    SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
+    return true;
+}
