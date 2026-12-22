@@ -1,103 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x7FBB8, 0x7FC30 - 0x7FBB8
-    .word gText_PoultryShop_PageBreak
-    .incbin "baserom_jp.gba", 0x7FC34, 0x7FD58 - 0x7FC34
-    .word gPoultryShopCatalog
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x7FD60, 0x8000C - 0x7FD60
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .word gAnimalFestivalIcon01Tiles
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_jp.gba", 0x8001C, 0x80160 - 0x8001C
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_jp.gba", 0x80164, 0x80268 - 0x80164
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_jp.gba", 0x8026C, 0x80440 - 0x8026C
-    .word gPoultryShopCatalog
-    .incbin "baserom_jp.gba", 0x80444, 0x80448 - 0x80444
-    .word gText_PoultryShop_Empty
-    .incbin "baserom_jp.gba", 0x8044C, 0x80500 - 0x8044C
-    .word gText_PoultryShop_StatusSick
-    .incbin "baserom_jp.gba", 0x80504, 0x8054C - 0x80504
-    .word gText_PoultryShop_StatusUnhappy
-    .incbin "baserom_jp.gba", 0x80550, 0x80660 - 0x80550
-    .word gText_PoultryShop_StatusHealthy
-    .word gText_PoultryShop_StatusSpacer
-    .word gText_PoultryShop_Age
-    .incbin "baserom_jp.gba", 0x8066C, 0x80714 - 0x8066C
-    .word gText_PoultryShop_Spring
-    .incbin "baserom_jp.gba", 0x80718, 0x80724 - 0x80718
-    .word gText_PoultryShop_Summer
-    .incbin "baserom_jp.gba", 0x80728, 0x80734 - 0x80728
-    .word gText_PoultryShop_Autumn
-    .incbin "baserom_jp.gba", 0x80738, 0x80928 - 0x80738
-    .word gText_PoultryShop_Winter
-    .word gText_PoultryShop_StatusSpacer
-    .word gText_PoultryShop_DailySellingPrice
-    .incbin "baserom_jp.gba", 0x80934, 0x80938 - 0x80934
-    .word gText_PoultryShop_Currency
-    .incbin "baserom_jp.gba", 0x8093C, 0x80AF4 - 0x8093C
-    .word gPoultryShopCatalog
-    .incbin "baserom_jp.gba", 0x80AF8, 0x80D60 - 0x80AF8
-    .word gPoultryShopCatalog
-    .incbin "baserom_jp.gba", 0x80D64, 0x80D9C - 0x80D64
-    .word gText_PoultryShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x80DA0, 0x80DC8 - 0x80DA0
-    .word gText_PoultryShop_FeedBinFull
-    .incbin "baserom_jp.gba", 0x80DCC, 0x80F40 - 0x80DCC
-    .word gText_PoultryShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x80F4C, 0x80F84 - 0x80F4C
-    .word gText_PoultryShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x80F88, 0x81024 - 0x80F88
-    .word gText_PoultryShop_InventoryFull
-    .incbin "baserom_jp.gba", 0x81028, 0x811F0 - 0x81028
-    .word gText_PoultryShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x811FC, 0x81238 - 0x811FC
-    .word gText_PoultryShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x8123C, 0x81298 - 0x8123C
-    .word gText_PoultryShop_CoopFull
-    .incbin "baserom_jp.gba", 0x8129C, 0x812BC - 0x8129C
-    .word gText_PoultryShop_NameChickenPrompt
-    .incbin "baserom_jp.gba", 0x812C0, 0x81340 - 0x812C0
-    .word gText_PoultryShop_NoChickensToSell
-    .incbin "baserom_jp.gba", 0x81344, 0x81468 - 0x81344
-    .word gText_PoultryShop_NotInterested
-    .incbin "baserom_jp.gba", 0x8146C, 0x8148C - 0x8146C
-    .word gText_PoultryShop_PurchaseDeclined
-    .incbin "baserom_jp.gba", 0x81490, 0x8158C - 0x81490
-    .word gText_PoultryShop_PricePromptSuffix
-    .word gText_PoultryShop_Yes
-    .word gText_PoultryShop_No
-    .incbin "baserom_jp.gba", 0x81598, 0x81660 - 0x81598
-    .word gPoultryShopCatalog
-    .incbin "baserom_jp.gba", 0x81664, 0x8168C - 0x81664
-    .word gText_PoultryShop_FeedPurchaseComplete
-    .incbin "baserom_jp.gba", 0x81690, 0x8175C - 0x81690
-    .word gText_PoultryShop_PurchaseDeliveryPartial
-    .incbin "baserom_jp.gba", 0x81760, 0x8176C - 0x81760
-    .word gText_PoultryShop_MedicinePurchaseComplete
-    .incbin "baserom_jp.gba", 0x81770, 0x81794 - 0x81770
-    .word gText_PoultryShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x81798, 0x818B8 - 0x81798
-    .word gPoultryShopCatalog
-    .incbin "baserom_jp.gba", 0x818BC, 0x818C4 - 0x818BC
-    .word gText_PoultryShop_Empty
-    .incbin "baserom_jp.gba", 0x818C8, 0x818FC - 0x818C8
-    .word gText_PoultryShop_ChickenPurchaseComplete
-    .incbin "baserom_jp.gba", 0x81900, 0x8192C - 0x81900
-    .word gText_PoultryShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x81930, 0x819C8 - 0x81930
-    .word gText_PoultryShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x819CC, 0x81A54 - 0x819CC
-    .word gText_PoultryShop_ChickenSold
-    .incbin "baserom_jp.gba", 0x81A58, 0x81CA0 - 0x81A58
+    .incbin "baserom_jp.gba", 0x81C20, 0x81CA0 - 0x81C20
     .word gSupermarketCropSeedCatalog
     .incbin "baserom_jp.gba", 0x81CA4, 0x821A8 - 0x81CA4
     .word gCommonIndexedResourceArchive
@@ -1409,7 +1313,11 @@ GetLifeState__C9Livestock:
     .global GetCurrentOutdoorMinutes__C9Livestock
     .thumb_func
 GetCurrentOutdoorMinutes__C9Livestock:
-    .incbin "baserom_jp.gba", 0x9FEC8, 0x9FF28 - 0x9FEC8
+    .incbin "baserom_jp.gba", 0x9FEC8, 0x9FEE4 - 0x9FEC8
+    .global GetProductRank__C9Livestock
+    .thumb_func
+GetProductRank__C9Livestock:
+    .incbin "baserom_jp.gba", 0x9FEE4, 0x9FF28 - 0x9FEE4
     .global AddOutdoorMinutes__9LivestockUi
     .thumb_func
 AddOutdoorMinutes__9LivestockUi:
@@ -1533,7 +1441,11 @@ SetPushedState__5HorsePC15UnkBarnAnimal2C:
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
-    .incbin "baserom_jp.gba", 0xA05F4, 0xA0638 - 0xA05F4
+    .incbin "baserom_jp.gba", 0xA05F4, 0xA0610 - 0xA05F4
+    .global __7ChickenPCcRC13ActorLocationUiUi
+    .thumb_func
+__7ChickenPCcRC13ActorLocationUiUi:
+    .incbin "baserom_jp.gba", 0xA0610, 0xA0638 - 0xA0610
     .global __7ChickenRC13ActorLocationUiUi
     .thumb_func
 __7ChickenRC13ActorLocationUiUi:
@@ -3365,13 +3277,29 @@ GetFarmDegreeScore:
 GetFarmDegreeLabel:
     .incbin "baserom_jp.gba", 0xCD96C, 0xCD978 - 0xCD96C
     .word gFarmDegreeLabels
-    .incbin "baserom_jp.gba", 0xCD97C, 0xCFAA0 - 0xCD97C
+    .incbin "baserom_jp.gba", 0xCD97C, 0xCF6C4 - 0xCD97C
+    .global __14ShopScreenCoreP18GameStateSaveImage
+    .thumb_func
+__14ShopScreenCoreP18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0xCF6C4, 0xCFAA0 - 0xCF6C4
     .word gUiNavigationArrowArchive
     .incbin "baserom_jp.gba", 0xCFAA4, 0xCFAA8 - 0xCFAA4
     .word gUiHandCursorArchive
     .incbin "baserom_jp.gba", 0xCFAAC, 0xCFAB0 - 0xCFAAC
     .word gShopQuantityArrowArchive
-    .incbin "baserom_jp.gba", 0xCFAB4, 0xCFF34 - 0xCFAB4
+    .incbin "baserom_jp.gba", 0xCFAB4, 0xCFACC - 0xCFAB4
+    .global _._14ShopScreenCore
+    .thumb_func
+_._14ShopScreenCore:
+    .incbin "baserom_jp.gba", 0xCFACC, 0xCFCBC - 0xCFACC
+    .global DrawShopMoney
+    .thumb_func
+DrawShopMoney:
+    .incbin "baserom_jp.gba", 0xCFCBC, 0xCFD0C - 0xCFCBC
+    .global InitializeShopScreenDisplay
+    .thumb_func
+InitializeShopScreenDisplay:
+    .incbin "baserom_jp.gba", 0xCFD0C, 0xCFF34 - 0xCFD0C
     .word gUiSharedTiles
     .word gUiSharedTileByteCount
     .incbin "baserom_jp.gba", 0xCFF3C, 0xCFF40 - 0xCFF3C
@@ -3384,9 +3312,37 @@ GetFarmDegreeLabel:
     .word gFarmStatusCreatureIcon11Tiles
     .incbin "baserom_jp.gba", 0xD00C8, 0xD01E8 - 0xD00C8
     .word gFarmStatusCreatureIcon11Palette
-    .incbin "baserom_jp.gba", 0xD01EC, 0xD1F24 - 0xD01EC
+    .incbin "baserom_jp.gba", 0xD01EC, 0xD0774 - 0xD01EC
+    .global UpdateShopInputState
+    .thumb_func
+UpdateShopInputState:
+    .incbin "baserom_jp.gba", 0xD0774, 0xD0E18 - 0xD0774
+    .global UpdateShopScreenDisplay
+    .thumb_func
+UpdateShopScreenDisplay:
+    .incbin "baserom_jp.gba", 0xD0E18, 0xD1F24 - 0xD0E18
     .word gUiNumberGlyphTiles
-    .incbin "baserom_jp.gba", 0xD1F28, 0xD295C - 0xD1F28
+    .incbin "baserom_jp.gba", 0xD1F28, 0xD2008 - 0xD1F28
+    .global Configure__26UiPurchaseQuantitySelectorUiUiUi
+    .thumb_func
+Configure__26UiPurchaseQuantitySelectorUiUiUi:
+    .incbin "baserom_jp.gba", 0xD2008, 0xD2100 - 0xD2008
+    .global Update__26UiPurchaseQuantitySelector
+    .thumb_func
+Update__26UiPurchaseQuantitySelector:
+    .incbin "baserom_jp.gba", 0xD2100, 0xD2268 - 0xD2100
+    .global Hide__26UiPurchaseQuantitySelector
+    .thumb_func
+Hide__26UiPurchaseQuantitySelector:
+    .incbin "baserom_jp.gba", 0xD2268, 0xD2314 - 0xD2268
+    .global SetShopMessageText
+    .thumb_func
+SetShopMessageText:
+    .incbin "baserom_jp.gba", 0xD2314, 0xD2360 - 0xD2314
+    .global SetShopDescriptionText
+    .thumb_func
+SetShopDescriptionText:
+    .incbin "baserom_jp.gba", 0xD2360, 0xD295C - 0xD2360
     .word gMenuGridTilePositions
     .word gMenuGridTilePositions + 4
     .incbin "baserom_jp.gba", 0xD2964, 0xD2DA0 - 0xD2964
@@ -3985,104 +3941,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x7FFDC, 0x80054 - 0x7FFDC
-    .word gText_PoultryShop_PageBreak
-    .incbin "baserom_us.gba", 0x80058, 0x8017C - 0x80058
-    .word gPoultryShopCatalog
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x80184, 0x80430 - 0x80184
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .word gAnimalFestivalIcon01Tiles
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_us.gba", 0x80440, 0x80584 - 0x80440
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_us.gba", 0x80588, 0x8068C - 0x80588
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_us.gba", 0x80690, 0x80864 - 0x80690
-    .word gPoultryShopCatalog
-    .incbin "baserom_us.gba", 0x80868, 0x8086C - 0x80868
-    .word gText_PoultryShop_Empty
-    .incbin "baserom_us.gba", 0x80870, 0x80924 - 0x80870
-    .word gText_PoultryShop_StatusSick
-    .incbin "baserom_us.gba", 0x80928, 0x80970 - 0x80928
-    .word gText_PoultryShop_StatusUnhappy
-    .incbin "baserom_us.gba", 0x80974, 0x80A84 - 0x80974
-    .word gText_PoultryShop_StatusHealthy
-    .word gText_PoultryShop_StatusSpacer
-    .word gText_PoultryShop_Age
-    .incbin "baserom_us.gba", 0x80A90, 0x80B38 - 0x80A90
-    .word gText_PoultryShop_Spring
-    .incbin "baserom_us.gba", 0x80B3C, 0x80B48 - 0x80B3C
-    .word gText_PoultryShop_Summer
-    .incbin "baserom_us.gba", 0x80B4C, 0x80B58 - 0x80B4C
-    .word gText_PoultryShop_Autumn
-    .incbin "baserom_us.gba", 0x80B5C, 0x80D4C - 0x80B5C
-    .word gText_PoultryShop_Winter
-    .word gText_PoultryShop_StatusSpacer
-    .word gText_PoultryShop_DailySellingPrice
-    .incbin "baserom_us.gba", 0x80D58, 0x80D5C - 0x80D58
-    .word gText_PoultryShop_Currency
-    .incbin "baserom_us.gba", 0x80D60, 0x80F18 - 0x80D60
-    .word gPoultryShopCatalog
-    .incbin "baserom_us.gba", 0x80F1C, 0x81184 - 0x80F1C
-    .word gPoultryShopCatalog
-    .incbin "baserom_us.gba", 0x81188, 0x811C0 - 0x81188
-    .word gText_PoultryShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x811C4, 0x811EC - 0x811C4
-    .word gText_PoultryShop_FeedBinFull
-    .incbin "baserom_us.gba", 0x811F0, 0x81364 - 0x811F0
-    .word gText_PoultryShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x81370, 0x813A8 - 0x81370
-    .word gText_PoultryShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x813AC, 0x81448 - 0x813AC
-    .word gText_PoultryShop_InventoryFull
-    .incbin "baserom_us.gba", 0x8144C, 0x81614 - 0x8144C
-    .word gText_PoultryShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x81620, 0x81660 - 0x81620
-    .word gText_PoultryShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x81664, 0x816C0 - 0x81664
-    .word gText_PoultryShop_CoopFull
-    .incbin "baserom_us.gba", 0x816C4, 0x816E4 - 0x816C4
-    .word gText_PoultryShop_NameChickenPrompt
-    .incbin "baserom_us.gba", 0x816E8, 0x81768 - 0x816E8
-    .word gText_PoultryShop_NoChickensToSell
-    .incbin "baserom_us.gba", 0x8176C, 0x81890 - 0x8176C
-    .word gText_PoultryShop_NotInterested
-    .incbin "baserom_us.gba", 0x81894, 0x818B4 - 0x81894
-    .word gText_PoultryShop_PurchaseDeclined
-    .incbin "baserom_us.gba", 0x818B8, 0x819E8 - 0x818B8
-    .word gText_PoultryShop_PricePromptPrefix
-    .word gText_PoultryShop_Currency
-    .word gText_PoultryShop_Yes
-    .word gText_PoultryShop_No
-    .incbin "baserom_us.gba", 0x819F8, 0x81AC0 - 0x819F8
-    .word gPoultryShopCatalog
-    .incbin "baserom_us.gba", 0x81AC4, 0x81AEC - 0x81AC4
-    .word gText_PoultryShop_FeedPurchaseComplete
-    .incbin "baserom_us.gba", 0x81AF0, 0x81BBC - 0x81AF0
-    .word gText_PoultryShop_PurchaseDeliveryPartial
-    .incbin "baserom_us.gba", 0x81BC0, 0x81BCC - 0x81BC0
-    .word gText_PoultryShop_MedicinePurchaseComplete
-    .incbin "baserom_us.gba", 0x81BD0, 0x81BF4 - 0x81BD0
-    .word gText_PoultryShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x81BF8, 0x81D18 - 0x81BF8
-    .word gPoultryShopCatalog
-    .incbin "baserom_us.gba", 0x81D1C, 0x81D24 - 0x81D1C
-    .word gText_PoultryShop_Empty
-    .incbin "baserom_us.gba", 0x81D28, 0x81D5C - 0x81D28
-    .word gText_PoultryShop_ChickenPurchaseComplete
-    .incbin "baserom_us.gba", 0x81D60, 0x81D8C - 0x81D60
-    .word gText_PoultryShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x81D90, 0x81E28 - 0x81D90
-    .word gText_PoultryShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x81E2C, 0x81EB4 - 0x81E2C
-    .word gText_PoultryShop_ChickenSold
-    .incbin "baserom_us.gba", 0x81EB8, 0x82100 - 0x81EB8
+    .incbin "baserom_us.gba", 0x82080, 0x82100 - 0x82080
     .word gSupermarketCropSeedCatalog
     .incbin "baserom_us.gba", 0x82104, 0x82608 - 0x82104
     .word gCommonIndexedResourceArchive
@@ -5398,7 +5257,11 @@ GetLifeState__C9Livestock:
     .global GetCurrentOutdoorMinutes__C9Livestock
     .thumb_func
 GetCurrentOutdoorMinutes__C9Livestock:
-    .incbin "baserom_us.gba", 0xA0488, 0xA04E8 - 0xA0488
+    .incbin "baserom_us.gba", 0xA0488, 0xA04A4 - 0xA0488
+    .global GetProductRank__C9Livestock
+    .thumb_func
+GetProductRank__C9Livestock:
+    .incbin "baserom_us.gba", 0xA04A4, 0xA04E8 - 0xA04A4
     .global AddOutdoorMinutes__9LivestockUi
     .thumb_func
 AddOutdoorMinutes__9LivestockUi:
@@ -5522,7 +5385,11 @@ SetPushedState__5HorsePC15UnkBarnAnimal2C:
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
-    .incbin "baserom_us.gba", 0xA0BB4, 0xA0BF8 - 0xA0BB4
+    .incbin "baserom_us.gba", 0xA0BB4, 0xA0BD0 - 0xA0BB4
+    .global __7ChickenPCcRC13ActorLocationUiUi
+    .thumb_func
+__7ChickenPCcRC13ActorLocationUiUi:
+    .incbin "baserom_us.gba", 0xA0BD0, 0xA0BF8 - 0xA0BD0
     .global __7ChickenRC13ActorLocationUiUi
     .thumb_func
 __7ChickenRC13ActorLocationUiUi:
@@ -7354,13 +7221,29 @@ GetFarmDegreeScore:
 GetFarmDegreeLabel:
     .incbin "baserom_us.gba", 0xCDEEC, 0xCDEF8 - 0xCDEEC
     .word gFarmDegreeLabels
-    .incbin "baserom_us.gba", 0xCDEFC, 0xD0020 - 0xCDEFC
+    .incbin "baserom_us.gba", 0xCDEFC, 0xCFC44 - 0xCDEFC
+    .global __14ShopScreenCoreP18GameStateSaveImage
+    .thumb_func
+__14ShopScreenCoreP18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0xCFC44, 0xD0020 - 0xCFC44
     .word gUiNavigationArrowArchive
     .incbin "baserom_us.gba", 0xD0024, 0xD0028 - 0xD0024
     .word gUiHandCursorArchive
     .incbin "baserom_us.gba", 0xD002C, 0xD0030 - 0xD002C
     .word gShopQuantityArrowArchive
-    .incbin "baserom_us.gba", 0xD0034, 0xD04B0 - 0xD0034
+    .incbin "baserom_us.gba", 0xD0034, 0xD004C - 0xD0034
+    .global _._14ShopScreenCore
+    .thumb_func
+_._14ShopScreenCore:
+    .incbin "baserom_us.gba", 0xD004C, 0xD023C - 0xD004C
+    .global DrawShopMoney
+    .thumb_func
+DrawShopMoney:
+    .incbin "baserom_us.gba", 0xD023C, 0xD028C - 0xD023C
+    .global InitializeShopScreenDisplay
+    .thumb_func
+InitializeShopScreenDisplay:
+    .incbin "baserom_us.gba", 0xD028C, 0xD04B0 - 0xD028C
     .word gUiSharedTiles
     .word gUiSharedTileByteCount
     .incbin "baserom_us.gba", 0xD04B8, 0xD04BC - 0xD04B8
@@ -7373,9 +7256,37 @@ GetFarmDegreeLabel:
     .word gFarmStatusCreatureIcon11Tiles
     .incbin "baserom_us.gba", 0xD0648, 0xD0770 - 0xD0648
     .word gFarmStatusCreatureIcon11Palette
-    .incbin "baserom_us.gba", 0xD0774, 0xD24BC - 0xD0774
+    .incbin "baserom_us.gba", 0xD0774, 0xD0D0C - 0xD0774
+    .global UpdateShopInputState
+    .thumb_func
+UpdateShopInputState:
+    .incbin "baserom_us.gba", 0xD0D0C, 0xD13B0 - 0xD0D0C
+    .global UpdateShopScreenDisplay
+    .thumb_func
+UpdateShopScreenDisplay:
+    .incbin "baserom_us.gba", 0xD13B0, 0xD24BC - 0xD13B0
     .word gUiNumberGlyphTiles
-    .incbin "baserom_us.gba", 0xD24C0, 0xD2ED4 - 0xD24C0
+    .incbin "baserom_us.gba", 0xD24C0, 0xD25A0 - 0xD24C0
+    .global Configure__26UiPurchaseQuantitySelectorUiUiUi
+    .thumb_func
+Configure__26UiPurchaseQuantitySelectorUiUiUi:
+    .incbin "baserom_us.gba", 0xD25A0, 0xD2678 - 0xD25A0
+    .global Update__26UiPurchaseQuantitySelector
+    .thumb_func
+Update__26UiPurchaseQuantitySelector:
+    .incbin "baserom_us.gba", 0xD2678, 0xD27E0 - 0xD2678
+    .global Hide__26UiPurchaseQuantitySelector
+    .thumb_func
+Hide__26UiPurchaseQuantitySelector:
+    .incbin "baserom_us.gba", 0xD27E0, 0xD288C - 0xD27E0
+    .global SetShopMessageText
+    .thumb_func
+SetShopMessageText:
+    .incbin "baserom_us.gba", 0xD288C, 0xD28D8 - 0xD288C
+    .global SetShopDescriptionText
+    .thumb_func
+SetShopDescriptionText:
+    .incbin "baserom_us.gba", 0xD28D8, 0xD2ED4 - 0xD28D8
     .word gMenuGridTilePositions
     .word gMenuGridTilePositions + 4
     .incbin "baserom_us.gba", 0xD2EDC, 0xD3318 - 0xD2EDC

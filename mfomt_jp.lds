@@ -167,6 +167,7 @@ SECTIONS
         src/staff_credits.o(.text);
         src/town_map.o(.text);
         src/scene_reference_page.o(.text);
+        src/scene_poultry_farm_shop.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

@@ -24,7 +24,13 @@ __vt_22ReferencePageSceneCore:
     .incbin "baserom_jp.gba", 0xEFC20, 0xEFC2C - 0xEFC20
     .global __vt_18ReferencePageScene
 __vt_18ReferencePageScene:
-    .incbin "baserom_jp.gba", 0xEFC2C, 0xF0660 - 0xEFC2C
+    .incbin "baserom_jp.gba", 0xEFC2C, 0xEFC3C - 0xEFC2C
+    .global __vt_24PoultryFarmShopSceneCore
+__vt_24PoultryFarmShopSceneCore:
+    .incbin "baserom_jp.gba", 0xEFC3C, 0xEFC48 - 0xEFC3C
+    .global __vt_20PoultryFarmShopScene
+__vt_20PoultryFarmShopScene:
+    .incbin "baserom_jp.gba", 0xEFC48, 0xF0660 - 0xEFC48
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -49,5 +55,11 @@ __vt_22ReferencePageSceneCore:
     .incbin "baserom_us.gba", 0xF0120, 0xF012C - 0xF0120
     .global __vt_18ReferencePageScene
 __vt_18ReferencePageScene:
-    .incbin "baserom_us.gba", 0xF012C, 0xF0B60 - 0xF012C
+    .incbin "baserom_us.gba", 0xF012C, 0xF013C - 0xF012C
+    .global __vt_24PoultryFarmShopSceneCore
+__vt_24PoultryFarmShopSceneCore:
+    .incbin "baserom_us.gba", 0xF013C, 0xF0148 - 0xF013C
+    .global __vt_20PoultryFarmShopScene
+__vt_20PoultryFarmShopScene:
+    .incbin "baserom_us.gba", 0xF0148, 0xF0B60 - 0xF0148
 .endif
