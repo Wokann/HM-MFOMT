@@ -99,9 +99,21 @@ struct NpcCollection
     void DayUpdate(GameStateClock const & clock, GameEventState const & events,
         Farmer const & farmer, Farm const & farm);
 
+    Child * GetChild();
+    Child const * GetChild() const;
+
     void RecordChurchVisit();
     void CreateChild(GameDate const & date);
     void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
+
+    ActorLocation const * GetSouthTownNpcLocation1(u32 slot) const;
+    ActorLocation const * GetSouthTownNpcLocation2(u32 slot) const;
+    ActorLocation const * GetYodelRanchHouseNpcLocation() const;
+    ActorLocation const * GetInnSecondFloorNpcLocation() const;
+    ActorLocation * GetSouthTownNpcLocation1(u32 slot);
+    ActorLocation * GetSouthTownNpcLocation2(u32 slot);
+    ActorLocation * GetYodelRanchHouseNpcLocation();
+    ActorLocation * GetInnSecondFloorNpcLocation();
 
     WeddingDate const & GetWeddingDate() const;
 

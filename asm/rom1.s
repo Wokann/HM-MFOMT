@@ -1,10 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global vfunc_38__14GameSceneWorldUi
-    .thumb_func
-vfunc_38__14GameSceneWorldUi:
-    .incbin "baserom_jp.gba", 0x1A8D8, 0x1CA54 - 0x1A8D8
+    .incbin "baserom_jp.gba", 0x1B490, 0x1CA54 - 0x1B490
     .word gHammerPowerByChargeLevel
     .incbin "baserom_jp.gba", 0x1CA58, 0x1CA88 - 0x1CA58
     .word gHammerPowerByChargeLevel
@@ -89,23 +86,43 @@ SetLocation__7AEntityUiii:
     .global SetMap__7AEntityUi
     .thumb_func
 SetMap__7AEntityUi:
-    .incbin "baserom_jp.gba", 0x1FF34, 0x20A4C - 0x1FF34
+    .incbin "baserom_jp.gba", 0x1FF34, 0x2030C - 0x1FF34
+    .global __8DogActorP10GameObjectP3DogP8Location
+    .thumb_func
+__8DogActorP10GameObjectP3DogP8Location:
+    .incbin "baserom_jp.gba", 0x2030C, 0x20A4C - 0x2030C
     .word gDogBehaviorTimings
     .incbin "baserom_jp.gba", 0x20A50, 0x21128 - 0x20A50
     .word gDogBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x2112C, 0x21C80 - 0x2112C
+    .incbin "baserom_jp.gba", 0x2112C, 0x216B8 - 0x2112C
+    .global __10HorseActorP10GameObjectP5Horse
+    .thumb_func
+__10HorseActorP10GameObjectP5Horse:
+    .incbin "baserom_jp.gba", 0x216B8, 0x21C80 - 0x216B8
     .word gHorseBehaviorTimings
     .incbin "baserom_jp.gba", 0x21C84, 0x21FA4 - 0x21C84
     .word gHorseBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x21FA8, 0x227AC - 0x21FA8
+    .incbin "baserom_jp.gba", 0x21FA8, 0x223A4 - 0x21FA8
+    .global __12ChickenActorP10GameObjectP7Chicken
+    .thumb_func
+__12ChickenActorP10GameObjectP7Chicken:
+    .incbin "baserom_jp.gba", 0x223A4, 0x227AC - 0x223A4
     .word gChickenBehaviorTimings
     .incbin "baserom_jp.gba", 0x227B0, 0x2299C - 0x227B0
     .word gChickenBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x229A0, 0x22FA4 - 0x229A0
+    .incbin "baserom_jp.gba", 0x229A0, 0x22C14 - 0x229A0
+    .global __8CowActorP10GameObjectP3Cow
+    .thumb_func
+__8CowActorP10GameObjectP3Cow:
+    .incbin "baserom_jp.gba", 0x22C14, 0x22FA4 - 0x22C14
     .word gCowBehaviorTimings
     .incbin "baserom_jp.gba", 0x22FA8, 0x233E0 - 0x22FA8
     .word gCowBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x233E4, 0x23C38 - 0x233E4
+    .incbin "baserom_jp.gba", 0x233E4, 0x238A4 - 0x233E4
+    .global __10SheepActorP10GameObjectP5Sheep
+    .thumb_func
+__10SheepActorP10GameObjectP5Sheep:
+    .incbin "baserom_jp.gba", 0x238A4, 0x23C38 - 0x238A4
     .word gSheepBehaviorTimings
     .incbin "baserom_jp.gba", 0x23C3C, 0x24088 - 0x23C3C
     .word gSheepBehaviorAnimations
@@ -167,7 +184,11 @@ SetMap__7AEntityUi:
     .word gPlayerOutfitWhitePalette
     .incbin "baserom_jp.gba", 0x2B99C, 0x2BA24 - 0x2B99C
     .word gPlayerOutfitRedPalette
-    .incbin "baserom_jp.gba", 0x2BA28, 0x2C0DC - 0x2BA28
+    .incbin "baserom_jp.gba", 0x2BA28, 0x2BA30 - 0x2BA28
+    .global CreateWorldPlayerEntity
+    .thumb_func
+CreateWorldPlayerEntity:
+    .incbin "baserom_jp.gba", 0x2BA30, 0x2C0DC - 0x2BA30
     .word gFarmingTutorialPlayerSpritePaletteKinds
     .incbin "baserom_jp.gba", 0x2C0E0, 0x2C580 - 0x2C0E0
     .word gPlayerToolActionParameters
@@ -233,7 +254,15 @@ StopActorSpriteEffect:
 SetActorAuxRenderProfile:
     .incbin "baserom_jp.gba", 0x32610, 0x32994 - 0x32610
     .word gEntitySpriteEffectOffsets
-    .incbin "baserom_jp.gba", 0x32998, 0x33BE4 - 0x32998
+    .incbin "baserom_jp.gba", 0x32998, 0x32B64 - 0x32998
+    .global __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord
+    .thumb_func
+__23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord:
+    .incbin "baserom_jp.gba", 0x32B64, 0x33B68 - 0x32B64
+    .global __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm
+    .thumb_func
+__18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm:
+    .incbin "baserom_jp.gba", 0x33B68, 0x33BE4 - 0x33B68
     .word gHarvestSpriteCharacterIds
     .word gHarvestSpriteInitialAnimations
     .incbin "baserom_jp.gba", 0x33BEC, 0x33D4C - 0x33BEC
@@ -260,71 +289,211 @@ SetEntityUiResource:
     .word gHarvestSpriteEffectAnimations
     .incbin "baserom_jp.gba", 0x34E88, 0x34F24 - 0x34E88
     .word gChildScheduleData
-    .incbin "baserom_jp.gba", 0x34F28, 0x35D74 - 0x34F28
+    .incbin "baserom_jp.gba", 0x34F28, 0x35D48 - 0x34F28
+    .global __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x35D48, 0x35D74 - 0x35D48
     .word gLilliaScheduleData
-    .incbin "baserom_jp.gba", 0x35D78, 0x35DDC - 0x35D78
+    .incbin "baserom_jp.gba", 0x35D78, 0x35DB0 - 0x35D78
+    .global __12RickNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12RickNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x35DB0, 0x35DDC - 0x35DB0
     .word gRickScheduleData
-    .incbin "baserom_jp.gba", 0x35DE0, 0x35EC4 - 0x35DE0
+    .incbin "baserom_jp.gba", 0x35DE0, 0x35E98 - 0x35DE0
+    .global __14PopuriNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14PopuriNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x35E98, 0x35EC4 - 0x35E98
     .word gPopuriScheduleData
-    .incbin "baserom_jp.gba", 0x35EC8, 0x35F2C - 0x35EC8
+    .incbin "baserom_jp.gba", 0x35EC8, 0x35F00 - 0x35EC8
+    .global __14BarleyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14BarleyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x35F00, 0x35F2C - 0x35F00
     .word gBarleyScheduleData
-    .incbin "baserom_jp.gba", 0x35F30, 0x35F98 - 0x35F30
+    .incbin "baserom_jp.gba", 0x35F30, 0x35F6C - 0x35F30
+    .global __11MayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11MayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x35F6C, 0x35F98 - 0x35F6C
     .word gMayScheduleData
-    .incbin "baserom_jp.gba", 0x35F9C, 0x36000 - 0x35F9C
+    .incbin "baserom_jp.gba", 0x35F9C, 0x35FD4 - 0x35F9C
+    .global __15SaibaraNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__15SaibaraNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x35FD4, 0x36000 - 0x35FD4
     .word gSaibaraScheduleData
-    .incbin "baserom_jp.gba", 0x36004, 0x36068 - 0x36004
+    .incbin "baserom_jp.gba", 0x36004, 0x3603C - 0x36004
+    .global __12GrayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12GrayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x3603C, 0x36068 - 0x3603C
     .word gGrayScheduleData
-    .incbin "baserom_jp.gba", 0x3606C, 0x36150 - 0x3606C
+    .incbin "baserom_jp.gba", 0x3606C, 0x36124 - 0x3606C
+    .global __12DukeNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12DukeNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36124, 0x36150 - 0x36124
     .word gDukeScheduleData
-    .incbin "baserom_jp.gba", 0x36154, 0x361B8 - 0x36154
+    .incbin "baserom_jp.gba", 0x36154, 0x3618C - 0x36154
+    .global __13MannaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13MannaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x3618C, 0x361B8 - 0x3618C
     .word gMannaScheduleData
-    .incbin "baserom_jp.gba", 0x361BC, 0x36220 - 0x361BC
+    .incbin "baserom_jp.gba", 0x361BC, 0x361F4 - 0x361BC
+    .global __13BasilNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13BasilNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x361F4, 0x36220 - 0x361F4
     .word gBasilScheduleData
-    .incbin "baserom_jp.gba", 0x36224, 0x3628C - 0x36224
+    .incbin "baserom_jp.gba", 0x36224, 0x36260 - 0x36224
+    .global __12AnnaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12AnnaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36260, 0x3628C - 0x36260
     .word gAnnaScheduleData
-    .incbin "baserom_jp.gba", 0x36290, 0x362F4 - 0x36290
+    .incbin "baserom_jp.gba", 0x36290, 0x362C8 - 0x36290
+    .global __12MaryNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12MaryNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x362C8, 0x362F4 - 0x362C8
     .word gMaryScheduleData
-    .incbin "baserom_jp.gba", 0x362F8, 0x3635C - 0x362F8
+    .incbin "baserom_jp.gba", 0x362F8, 0x36330 - 0x362F8
+    .global __14ThomasNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14ThomasNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36330, 0x3635C - 0x36330
     .word gThomasScheduleData
-    .incbin "baserom_jp.gba", 0x36360, 0x363C4 - 0x36360
+    .incbin "baserom_jp.gba", 0x36360, 0x36398 - 0x36360
+    .global __14HarrisNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14HarrisNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36398, 0x363C4 - 0x36398
     .word gHarrisScheduleData
-    .incbin "baserom_jp.gba", 0x363C8, 0x36428 - 0x363C8
+    .incbin "baserom_jp.gba", 0x363C8, 0x36400 - 0x363C8
+    .global __13EllenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13EllenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36400, 0x36428 - 0x36400
     .word gEllenScheduleData
-    .incbin "baserom_jp.gba", 0x3642C, 0x36494 - 0x3642C
+    .incbin "baserom_jp.gba", 0x3642C, 0x36468 - 0x3642C
+    .global __11StuNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11StuNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36468, 0x36494 - 0x36468
     .word gStuScheduleData
-    .incbin "baserom_jp.gba", 0x36498, 0x364FC - 0x36498
+    .incbin "baserom_jp.gba", 0x36498, 0x364D0 - 0x36498
+    .global __12JeffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12JeffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x364D0, 0x364FC - 0x364D0
     .word gJeffScheduleData
-    .incbin "baserom_jp.gba", 0x36500, 0x36564 - 0x36500
+    .incbin "baserom_jp.gba", 0x36500, 0x36538 - 0x36500
+    .global __13SashaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13SashaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36538, 0x36564 - 0x36538
     .word gSashaScheduleData
-    .incbin "baserom_jp.gba", 0x36568, 0x365CC - 0x36568
+    .incbin "baserom_jp.gba", 0x36568, 0x365A0 - 0x36568
+    .global __13KarenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13KarenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x365A0, 0x365CC - 0x365A0
     .word gKarenScheduleData
-    .incbin "baserom_jp.gba", 0x365D0, 0x36634 - 0x365D0
+    .incbin "baserom_jp.gba", 0x365D0, 0x36608 - 0x365D0
+    .global __14DoctorNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14DoctorNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36608, 0x36634 - 0x36608
     .word gDoctorScheduleData
-    .incbin "baserom_jp.gba", 0x36638, 0x36714 - 0x36638
+    .incbin "baserom_jp.gba", 0x36638, 0x366E4 - 0x36638
+    .global __12ElliNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12ElliNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x366E4, 0x36714 - 0x366E4
     .word gElliScheduleData
-    .incbin "baserom_jp.gba", 0x36718, 0x36774 - 0x36718
+    .incbin "baserom_jp.gba", 0x36718, 0x36748 - 0x36718
+    .global __14CarterNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14CarterNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36748, 0x36774 - 0x36748
     .word gCarterScheduleData
-    .incbin "baserom_jp.gba", 0x36778, 0x367DC - 0x36778
+    .incbin "baserom_jp.gba", 0x36778, 0x367B0 - 0x36778
+    .global __13CliffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13CliffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x367B0, 0x367DC - 0x367B0
     .word gCliffScheduleData
-    .incbin "baserom_jp.gba", 0x367E0, 0x368E0 - 0x367E0
+    .incbin "baserom_jp.gba", 0x367E0, 0x368B4 - 0x367E0
+    .global __12DougNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12DougNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x368B4, 0x368E0 - 0x368B4
     .word gDougScheduleData
-    .incbin "baserom_jp.gba", 0x368E4, 0x36944 - 0x368E4
+    .incbin "baserom_jp.gba", 0x368E4, 0x36918 - 0x368E4
+    .global __17LouOrRubyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__17LouOrRubyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36918, 0x36944 - 0x36918
     .word gLouScheduleData
-    .incbin "baserom_jp.gba", 0x36948, 0x369AC - 0x36948
+    .incbin "baserom_jp.gba", 0x36948, 0x36980 - 0x36948
+    .global __11AnnNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11AnnNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36980, 0x369AC - 0x36980
     .word gAnnScheduleData
-    .incbin "baserom_jp.gba", 0x369B0, 0x36A14 - 0x369B0
+    .incbin "baserom_jp.gba", 0x369B0, 0x369E8 - 0x369B0
+    .global __11KaiNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11KaiNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x369E8, 0x36A14 - 0x369E8
     .word gKaiScheduleData
-    .incbin "baserom_jp.gba", 0x36A18, 0x36AFC - 0x36A18
+    .incbin "baserom_jp.gba", 0x36A18, 0x36AD0 - 0x36A18
+    .global __12GotzNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12GotzNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36AD0, 0x36AFC - 0x36AD0
     .word gGotzScheduleData
-    .incbin "baserom_jp.gba", 0x36B00, 0x36BD0 - 0x36B00
+    .incbin "baserom_jp.gba", 0x36B00, 0x36BA4 - 0x36B00
+    .global __12ZackNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12ZackNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36BA4, 0x36BD0 - 0x36BA4
     .word gZackScheduleData
-    .incbin "baserom_jp.gba", 0x36BD4, 0x36CCC - 0x36BD4
+    .incbin "baserom_jp.gba", 0x36BD4, 0x36CA0 - 0x36BD4
+    .global __11WonNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11WonNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36CA0, 0x36CCC - 0x36CA0
     .word gWonScheduleData
-    .incbin "baserom_jp.gba", 0x36CD0, 0x36DA0 - 0x36CD0
+    .incbin "baserom_jp.gba", 0x36CD0, 0x36D74 - 0x36CD0
+    .global __15GourmetNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__15GourmetNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36D74, 0x36DA0 - 0x36D74
     .word gGourmetScheduleData
-    .incbin "baserom_jp.gba", 0x36DA4, 0x36F30 - 0x36DA4
+    .incbin "baserom_jp.gba", 0x36DA4, 0x36E4C - 0x36DA4
+    .global __22HarvestGoddessNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__22HarvestGoddessNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36E4C, 0x36EA8 - 0x36E4C
+    .global __13KappaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13KappaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36EA8, 0x36F04 - 0x36EA8
+    .global __11VanNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11VanNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36F04, 0x36F30 - 0x36F04
     .word gVanScheduleData
-    .incbin "baserom_jp.gba", 0x36F34, 0x36FA0 - 0x36F34
+    .incbin "baserom_jp.gba", 0x36F34, 0x36F6C - 0x36F34
+    .global __13ChildNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13ChildNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x36F6C, 0x36FA0 - 0x36F6C
     .word gChildScheduleData
     .incbin "baserom_jp.gba", 0x36FA4, 0x37104 - 0x36FA4
     .word gChildIdleAnimationChoices
@@ -344,7 +513,39 @@ SetEntityUiResource:
     .word gInnSecondFloorRoamingNpcBehaviorTimings
     .incbin "baserom_jp.gba", 0x37B14, 0x37B80 - 0x37B14
     .word gInnSecondFloorRoamingNpcBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x37B84, 0x388F4 - 0x37B84
+    .incbin "baserom_jp.gba", 0x37B84, 0x37B98 - 0x37B84
+    .global CreateSouthTownRoamingNpc1
+    .thumb_func
+CreateSouthTownRoamingNpc1:
+    .incbin "baserom_jp.gba", 0x37B98, 0x37C0C - 0x37B98
+    .global CreateSouthTownRoamingNpc2
+    .thumb_func
+CreateSouthTownRoamingNpc2:
+    .incbin "baserom_jp.gba", 0x37C0C, 0x37C84 - 0x37C0C
+    .global CreateYodelRanchHouseRoamingNpc
+    .thumb_func
+CreateYodelRanchHouseRoamingNpc:
+    .incbin "baserom_jp.gba", 0x37C84, 0x37CBC - 0x37C84
+    .global CreateInnSecondFloorRoamingNpc
+    .thumb_func
+CreateInnSecondFloorRoamingNpc:
+    .incbin "baserom_jp.gba", 0x37CBC, 0x37E00 - 0x37CBC
+    .global __13CoopEggEntityP14GameObjectBaseRC8Location
+    .thumb_func
+__13CoopEggEntityP14GameObjectBaseRC8Location:
+    .incbin "baserom_jp.gba", 0x37E00, 0x37F54 - 0x37E00
+    .global __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents
+    .thumb_func
+__20ShippingBasketEntityP10GameObjectP22ShippingBasketContents:
+    .incbin "baserom_jp.gba", 0x37F54, 0x38164 - 0x37F54
+    .global __13DogBallEntityP10GameObjectP8Location
+    .thumb_func
+__13DogBallEntityP10GameObjectP8Location:
+    .incbin "baserom_jp.gba", 0x38164, 0x3887C - 0x38164
+    .global __21EntityEventEffectHostP10GameObjectP14GameEventState
+    .thumb_func
+__21EntityEventEffectHostP10GameObjectP14GameEventState:
+    .incbin "baserom_jp.gba", 0x3887C, 0x388F4 - 0x3887C
     .global CreateEntityNewYearSunriseEffect
     .thumb_func
 CreateEntityNewYearSunriseEffect:
@@ -362,7 +563,11 @@ DestroyEntityNewYearSunriseEffect:
 PlayEntityStarSparkleEffect:
     .incbin "baserom_jp.gba", 0x38938, 0x38EA4 - 0x38938
     .word gEntityEventSparklePositions
-    .incbin "baserom_jp.gba", 0x38EA8, 0x39E9C - 0x38EA8
+    .incbin "baserom_jp.gba", 0x38EA8, 0x399E4 - 0x38EA8
+    .global __12WildDogActorP10GameObjectP18WildDogRuntimeData
+    .thumb_func
+__12WildDogActorP10GameObjectP18WildDogRuntimeData:
+    .incbin "baserom_jp.gba", 0x399E4, 0x39E9C - 0x399E4
     .word gWildDogMotionAnimations
     .incbin "baserom_jp.gba", 0x39EA0, 0x3A2C0 - 0x39EA0
     .word gWorldAmbientSpawnPositions
@@ -373,7 +578,11 @@ PlayEntityStarSparkleEffect:
     .incbin "baserom_jp.gba", 0x3A494, 0x3A528 - 0x3A494
     .word gWorldAmbientNightSpawnWeights
     .word gWorldAmbientDaySpawnWeights
-    .incbin "baserom_jp.gba", 0x3A530, 0x3A9E4 - 0x3A530
+    .incbin "baserom_jp.gba", 0x3A530, 0x3A8D8 - 0x3A530
+    .global CreateWorldAmbientEntity
+    .thumb_func
+CreateWorldAmbientEntity:
+    .incbin "baserom_jp.gba", 0x3A8D8, 0x3A9E4 - 0x3A8D8
     .global SelectMapDataId
     .thumb_func
 SelectMapDataId:
@@ -3466,11 +3675,31 @@ CreateChild__13NpcCollectionRC8GameDate:
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
-    .incbin "baserom_jp.gba", 0xA5478, 0xA5630 - 0xA5478
+    .incbin "baserom_jp.gba", 0xA5478, 0xA5618 - 0xA5478
+    .global GetChild__13NpcCollection
+    .thumb_func
+GetChild__13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA5618, 0xA5630 - 0xA5618
     .global RecordChurchVisit__13NpcCollection
     .thumb_func
 RecordChurchVisit__13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA5630, 0xA5728 - 0xA5630
+    .incbin "baserom_jp.gba", 0xA5630, 0xA56E8 - 0xA5630
+    .global GetSouthTownNpcLocation1__13NpcCollectionUi
+    .thumb_func
+GetSouthTownNpcLocation1__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA56E8, 0xA5704 - 0xA56E8
+    .global GetSouthTownNpcLocation2__13NpcCollectionUi
+    .thumb_func
+GetSouthTownNpcLocation2__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA5704, 0xA5720 - 0xA5704
+    .global GetYodelRanchHouseNpcLocation__13NpcCollection
+    .thumb_func
+GetYodelRanchHouseNpcLocation__13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA5720, 0xA5724 - 0xA5720
+    .global GetInnSecondFloorNpcLocation__13NpcCollection
+    .thumb_func
+GetInnSecondFloorNpcLocation__13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA5724, 0xA5728 - 0xA5724
     .global DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm
     .thumb_func
 DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:
@@ -4981,10 +5210,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global vfunc_38__14GameSceneWorldUi
-    .thumb_func
-vfunc_38__14GameSceneWorldUi:
-    .incbin "baserom_us.gba", 0x1AA64, 0x1CBE0 - 0x1AA64
+    .incbin "baserom_us.gba", 0x1B61C, 0x1CBE0 - 0x1B61C
     .word gHammerPowerByChargeLevel
     .incbin "baserom_us.gba", 0x1CBE4, 0x1CC14 - 0x1CBE4
     .word gHammerPowerByChargeLevel
@@ -5069,23 +5295,43 @@ SetLocation__7AEntityUiii:
     .global SetMap__7AEntityUi
     .thumb_func
 SetMap__7AEntityUi:
-    .incbin "baserom_us.gba", 0x200C0, 0x20BD8 - 0x200C0
+    .incbin "baserom_us.gba", 0x200C0, 0x20498 - 0x200C0
+    .global __8DogActorP10GameObjectP3DogP8Location
+    .thumb_func
+__8DogActorP10GameObjectP3DogP8Location:
+    .incbin "baserom_us.gba", 0x20498, 0x20BD8 - 0x20498
     .word gDogBehaviorTimings
     .incbin "baserom_us.gba", 0x20BDC, 0x212B4 - 0x20BDC
     .word gDogBehaviorAnimations
-    .incbin "baserom_us.gba", 0x212B8, 0x21E0C - 0x212B8
+    .incbin "baserom_us.gba", 0x212B8, 0x21844 - 0x212B8
+    .global __10HorseActorP10GameObjectP5Horse
+    .thumb_func
+__10HorseActorP10GameObjectP5Horse:
+    .incbin "baserom_us.gba", 0x21844, 0x21E0C - 0x21844
     .word gHorseBehaviorTimings
     .incbin "baserom_us.gba", 0x21E10, 0x22130 - 0x21E10
     .word gHorseBehaviorAnimations
-    .incbin "baserom_us.gba", 0x22134, 0x22938 - 0x22134
+    .incbin "baserom_us.gba", 0x22134, 0x22530 - 0x22134
+    .global __12ChickenActorP10GameObjectP7Chicken
+    .thumb_func
+__12ChickenActorP10GameObjectP7Chicken:
+    .incbin "baserom_us.gba", 0x22530, 0x22938 - 0x22530
     .word gChickenBehaviorTimings
     .incbin "baserom_us.gba", 0x2293C, 0x22B28 - 0x2293C
     .word gChickenBehaviorAnimations
-    .incbin "baserom_us.gba", 0x22B2C, 0x23130 - 0x22B2C
+    .incbin "baserom_us.gba", 0x22B2C, 0x22DA0 - 0x22B2C
+    .global __8CowActorP10GameObjectP3Cow
+    .thumb_func
+__8CowActorP10GameObjectP3Cow:
+    .incbin "baserom_us.gba", 0x22DA0, 0x23130 - 0x22DA0
     .word gCowBehaviorTimings
     .incbin "baserom_us.gba", 0x23134, 0x2356C - 0x23134
     .word gCowBehaviorAnimations
-    .incbin "baserom_us.gba", 0x23570, 0x23DC4 - 0x23570
+    .incbin "baserom_us.gba", 0x23570, 0x23A30 - 0x23570
+    .global __10SheepActorP10GameObjectP5Sheep
+    .thumb_func
+__10SheepActorP10GameObjectP5Sheep:
+    .incbin "baserom_us.gba", 0x23A30, 0x23DC4 - 0x23A30
     .word gSheepBehaviorTimings
     .incbin "baserom_us.gba", 0x23DC8, 0x24214 - 0x23DC8
     .word gSheepBehaviorAnimations
@@ -5147,7 +5393,11 @@ SetMap__7AEntityUi:
     .word gPlayerOutfitWhitePalette
     .incbin "baserom_us.gba", 0x2BB28, 0x2BBB0 - 0x2BB28
     .word gPlayerOutfitRedPalette
-    .incbin "baserom_us.gba", 0x2BBB4, 0x2C268 - 0x2BBB4
+    .incbin "baserom_us.gba", 0x2BBB4, 0x2BBBC - 0x2BBB4
+    .global CreateWorldPlayerEntity
+    .thumb_func
+CreateWorldPlayerEntity:
+    .incbin "baserom_us.gba", 0x2BBBC, 0x2C268 - 0x2BBBC
     .word gFarmingTutorialPlayerSpritePaletteKinds
     .incbin "baserom_us.gba", 0x2C26C, 0x2C70C - 0x2C26C
     .word gPlayerToolActionParameters
@@ -5213,7 +5463,15 @@ StopActorSpriteEffect:
 SetActorAuxRenderProfile:
     .incbin "baserom_us.gba", 0x3279C, 0x32B20 - 0x3279C
     .word gEntitySpriteEffectOffsets
-    .incbin "baserom_us.gba", 0x32B24, 0x33D70 - 0x32B24
+    .incbin "baserom_us.gba", 0x32B24, 0x32CF0 - 0x32B24
+    .global __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord
+    .thumb_func
+__23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord:
+    .incbin "baserom_us.gba", 0x32CF0, 0x33CF4 - 0x32CF0
+    .global __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm
+    .thumb_func
+__18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm:
+    .incbin "baserom_us.gba", 0x33CF4, 0x33D70 - 0x33CF4
     .word gHarvestSpriteCharacterIds
     .word gHarvestSpriteInitialAnimations
     .incbin "baserom_us.gba", 0x33D78, 0x33ED8 - 0x33D78
@@ -5240,71 +5498,211 @@ SetEntityUiResource:
     .word gHarvestSpriteEffectAnimations
     .incbin "baserom_us.gba", 0x35014, 0x350B0 - 0x35014
     .word gChildScheduleData
-    .incbin "baserom_us.gba", 0x350B4, 0x35F00 - 0x350B4
+    .incbin "baserom_us.gba", 0x350B4, 0x35ED4 - 0x350B4
+    .global __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x35ED4, 0x35F00 - 0x35ED4
     .word gLilliaScheduleData
-    .incbin "baserom_us.gba", 0x35F04, 0x35F68 - 0x35F04
+    .incbin "baserom_us.gba", 0x35F04, 0x35F3C - 0x35F04
+    .global __12RickNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12RickNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x35F3C, 0x35F68 - 0x35F3C
     .word gRickScheduleData
-    .incbin "baserom_us.gba", 0x35F6C, 0x36050 - 0x35F6C
+    .incbin "baserom_us.gba", 0x35F6C, 0x36024 - 0x35F6C
+    .global __14PopuriNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14PopuriNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36024, 0x36050 - 0x36024
     .word gPopuriScheduleData
-    .incbin "baserom_us.gba", 0x36054, 0x360B8 - 0x36054
+    .incbin "baserom_us.gba", 0x36054, 0x3608C - 0x36054
+    .global __14BarleyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14BarleyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x3608C, 0x360B8 - 0x3608C
     .word gBarleyScheduleData
-    .incbin "baserom_us.gba", 0x360BC, 0x36124 - 0x360BC
+    .incbin "baserom_us.gba", 0x360BC, 0x360F8 - 0x360BC
+    .global __11MayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11MayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x360F8, 0x36124 - 0x360F8
     .word gMayScheduleData
-    .incbin "baserom_us.gba", 0x36128, 0x3618C - 0x36128
+    .incbin "baserom_us.gba", 0x36128, 0x36160 - 0x36128
+    .global __15SaibaraNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__15SaibaraNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36160, 0x3618C - 0x36160
     .word gSaibaraScheduleData
-    .incbin "baserom_us.gba", 0x36190, 0x361F4 - 0x36190
+    .incbin "baserom_us.gba", 0x36190, 0x361C8 - 0x36190
+    .global __12GrayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12GrayNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x361C8, 0x361F4 - 0x361C8
     .word gGrayScheduleData
-    .incbin "baserom_us.gba", 0x361F8, 0x362DC - 0x361F8
+    .incbin "baserom_us.gba", 0x361F8, 0x362B0 - 0x361F8
+    .global __12DukeNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12DukeNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x362B0, 0x362DC - 0x362B0
     .word gDukeScheduleData
-    .incbin "baserom_us.gba", 0x362E0, 0x36344 - 0x362E0
+    .incbin "baserom_us.gba", 0x362E0, 0x36318 - 0x362E0
+    .global __13MannaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13MannaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36318, 0x36344 - 0x36318
     .word gMannaScheduleData
-    .incbin "baserom_us.gba", 0x36348, 0x363AC - 0x36348
+    .incbin "baserom_us.gba", 0x36348, 0x36380 - 0x36348
+    .global __13BasilNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13BasilNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36380, 0x363AC - 0x36380
     .word gBasilScheduleData
-    .incbin "baserom_us.gba", 0x363B0, 0x36418 - 0x363B0
+    .incbin "baserom_us.gba", 0x363B0, 0x363EC - 0x363B0
+    .global __12AnnaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12AnnaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x363EC, 0x36418 - 0x363EC
     .word gAnnaScheduleData
-    .incbin "baserom_us.gba", 0x3641C, 0x36480 - 0x3641C
+    .incbin "baserom_us.gba", 0x3641C, 0x36454 - 0x3641C
+    .global __12MaryNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12MaryNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36454, 0x36480 - 0x36454
     .word gMaryScheduleData
-    .incbin "baserom_us.gba", 0x36484, 0x364E8 - 0x36484
+    .incbin "baserom_us.gba", 0x36484, 0x364BC - 0x36484
+    .global __14ThomasNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14ThomasNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x364BC, 0x364E8 - 0x364BC
     .word gThomasScheduleData
-    .incbin "baserom_us.gba", 0x364EC, 0x36550 - 0x364EC
+    .incbin "baserom_us.gba", 0x364EC, 0x36524 - 0x364EC
+    .global __14HarrisNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14HarrisNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36524, 0x36550 - 0x36524
     .word gHarrisScheduleData
-    .incbin "baserom_us.gba", 0x36554, 0x365B4 - 0x36554
+    .incbin "baserom_us.gba", 0x36554, 0x3658C - 0x36554
+    .global __13EllenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13EllenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x3658C, 0x365B4 - 0x3658C
     .word gEllenScheduleData
-    .incbin "baserom_us.gba", 0x365B8, 0x36620 - 0x365B8
+    .incbin "baserom_us.gba", 0x365B8, 0x365F4 - 0x365B8
+    .global __11StuNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11StuNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x365F4, 0x36620 - 0x365F4
     .word gStuScheduleData
-    .incbin "baserom_us.gba", 0x36624, 0x36688 - 0x36624
+    .incbin "baserom_us.gba", 0x36624, 0x3665C - 0x36624
+    .global __12JeffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12JeffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x3665C, 0x36688 - 0x3665C
     .word gJeffScheduleData
-    .incbin "baserom_us.gba", 0x3668C, 0x366F0 - 0x3668C
+    .incbin "baserom_us.gba", 0x3668C, 0x366C4 - 0x3668C
+    .global __13SashaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13SashaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x366C4, 0x366F0 - 0x366C4
     .word gSashaScheduleData
-    .incbin "baserom_us.gba", 0x366F4, 0x36758 - 0x366F4
+    .incbin "baserom_us.gba", 0x366F4, 0x3672C - 0x366F4
+    .global __13KarenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13KarenNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x3672C, 0x36758 - 0x3672C
     .word gKarenScheduleData
-    .incbin "baserom_us.gba", 0x3675C, 0x367C0 - 0x3675C
+    .incbin "baserom_us.gba", 0x3675C, 0x36794 - 0x3675C
+    .global __14DoctorNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14DoctorNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36794, 0x367C0 - 0x36794
     .word gDoctorScheduleData
-    .incbin "baserom_us.gba", 0x367C4, 0x368A0 - 0x367C4
+    .incbin "baserom_us.gba", 0x367C4, 0x36870 - 0x367C4
+    .global __12ElliNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12ElliNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36870, 0x368A0 - 0x36870
     .word gElliScheduleData
-    .incbin "baserom_us.gba", 0x368A4, 0x36900 - 0x368A4
+    .incbin "baserom_us.gba", 0x368A4, 0x368D4 - 0x368A4
+    .global __14CarterNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__14CarterNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x368D4, 0x36900 - 0x368D4
     .word gCarterScheduleData
-    .incbin "baserom_us.gba", 0x36904, 0x36968 - 0x36904
+    .incbin "baserom_us.gba", 0x36904, 0x3693C - 0x36904
+    .global __13CliffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13CliffNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x3693C, 0x36968 - 0x3693C
     .word gCliffScheduleData
-    .incbin "baserom_us.gba", 0x3696C, 0x36A6C - 0x3696C
+    .incbin "baserom_us.gba", 0x3696C, 0x36A40 - 0x3696C
+    .global __12DougNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12DougNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36A40, 0x36A6C - 0x36A40
     .word gDougScheduleData
-    .incbin "baserom_us.gba", 0x36A70, 0x36AD0 - 0x36A70
+    .incbin "baserom_us.gba", 0x36A70, 0x36AA4 - 0x36A70
+    .global __17LouOrRubyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__17LouOrRubyNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36AA4, 0x36AD0 - 0x36AA4
     .word gLouScheduleData
-    .incbin "baserom_us.gba", 0x36AD4, 0x36B38 - 0x36AD4
+    .incbin "baserom_us.gba", 0x36AD4, 0x36B0C - 0x36AD4
+    .global __11AnnNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11AnnNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36B0C, 0x36B38 - 0x36B0C
     .word gAnnScheduleData
-    .incbin "baserom_us.gba", 0x36B3C, 0x36BA0 - 0x36B3C
+    .incbin "baserom_us.gba", 0x36B3C, 0x36B74 - 0x36B3C
+    .global __11KaiNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11KaiNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36B74, 0x36BA0 - 0x36B74
     .word gKaiScheduleData
-    .incbin "baserom_us.gba", 0x36BA4, 0x36C88 - 0x36BA4
+    .incbin "baserom_us.gba", 0x36BA4, 0x36C5C - 0x36BA4
+    .global __12GotzNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12GotzNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36C5C, 0x36C88 - 0x36C5C
     .word gGotzScheduleData
-    .incbin "baserom_us.gba", 0x36C8C, 0x36D5C - 0x36C8C
+    .incbin "baserom_us.gba", 0x36C8C, 0x36D30 - 0x36C8C
+    .global __12ZackNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__12ZackNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36D30, 0x36D5C - 0x36D30
     .word gZackScheduleData
-    .incbin "baserom_us.gba", 0x36D60, 0x36E58 - 0x36D60
+    .incbin "baserom_us.gba", 0x36D60, 0x36E2C - 0x36D60
+    .global __11WonNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11WonNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36E2C, 0x36E58 - 0x36E2C
     .word gWonScheduleData
-    .incbin "baserom_us.gba", 0x36E5C, 0x36F2C - 0x36E5C
+    .incbin "baserom_us.gba", 0x36E5C, 0x36F00 - 0x36E5C
+    .global __15GourmetNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__15GourmetNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36F00, 0x36F2C - 0x36F00
     .word gGourmetScheduleData
-    .incbin "baserom_us.gba", 0x36F30, 0x370BC - 0x36F30
+    .incbin "baserom_us.gba", 0x36F30, 0x36FD8 - 0x36F30
+    .global __22HarvestGoddessNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__22HarvestGoddessNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x36FD8, 0x37034 - 0x36FD8
+    .global __13KappaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13KappaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x37034, 0x37090 - 0x37034
+    .global __11VanNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__11VanNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x37090, 0x370BC - 0x37090
     .word gVanScheduleData
-    .incbin "baserom_us.gba", 0x370C0, 0x3712C - 0x370C0
+    .incbin "baserom_us.gba", 0x370C0, 0x370F8 - 0x370C0
+    .global __13ChildNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
+    .thumb_func
+__13ChildNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x370F8, 0x3712C - 0x370F8
     .word gChildScheduleData
     .incbin "baserom_us.gba", 0x37130, 0x37290 - 0x37130
     .word gChildIdleAnimationChoices
@@ -5324,7 +5722,39 @@ SetEntityUiResource:
     .word gInnSecondFloorRoamingNpcBehaviorTimings
     .incbin "baserom_us.gba", 0x37CA0, 0x37D0C - 0x37CA0
     .word gInnSecondFloorRoamingNpcBehaviorAnimations
-    .incbin "baserom_us.gba", 0x37D10, 0x38A80 - 0x37D10
+    .incbin "baserom_us.gba", 0x37D10, 0x37D24 - 0x37D10
+    .global CreateSouthTownRoamingNpc1
+    .thumb_func
+CreateSouthTownRoamingNpc1:
+    .incbin "baserom_us.gba", 0x37D24, 0x37D98 - 0x37D24
+    .global CreateSouthTownRoamingNpc2
+    .thumb_func
+CreateSouthTownRoamingNpc2:
+    .incbin "baserom_us.gba", 0x37D98, 0x37E10 - 0x37D98
+    .global CreateYodelRanchHouseRoamingNpc
+    .thumb_func
+CreateYodelRanchHouseRoamingNpc:
+    .incbin "baserom_us.gba", 0x37E10, 0x37E48 - 0x37E10
+    .global CreateInnSecondFloorRoamingNpc
+    .thumb_func
+CreateInnSecondFloorRoamingNpc:
+    .incbin "baserom_us.gba", 0x37E48, 0x37F8C - 0x37E48
+    .global __13CoopEggEntityP14GameObjectBaseRC8Location
+    .thumb_func
+__13CoopEggEntityP14GameObjectBaseRC8Location:
+    .incbin "baserom_us.gba", 0x37F8C, 0x380E0 - 0x37F8C
+    .global __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents
+    .thumb_func
+__20ShippingBasketEntityP10GameObjectP22ShippingBasketContents:
+    .incbin "baserom_us.gba", 0x380E0, 0x382F0 - 0x380E0
+    .global __13DogBallEntityP10GameObjectP8Location
+    .thumb_func
+__13DogBallEntityP10GameObjectP8Location:
+    .incbin "baserom_us.gba", 0x382F0, 0x38A08 - 0x382F0
+    .global __21EntityEventEffectHostP10GameObjectP14GameEventState
+    .thumb_func
+__21EntityEventEffectHostP10GameObjectP14GameEventState:
+    .incbin "baserom_us.gba", 0x38A08, 0x38A80 - 0x38A08
     .global CreateEntityNewYearSunriseEffect
     .thumb_func
 CreateEntityNewYearSunriseEffect:
@@ -5342,7 +5772,11 @@ DestroyEntityNewYearSunriseEffect:
 PlayEntityStarSparkleEffect:
     .incbin "baserom_us.gba", 0x38AC4, 0x39030 - 0x38AC4
     .word gEntityEventSparklePositions
-    .incbin "baserom_us.gba", 0x39034, 0x3A028 - 0x39034
+    .incbin "baserom_us.gba", 0x39034, 0x39B70 - 0x39034
+    .global __12WildDogActorP10GameObjectP18WildDogRuntimeData
+    .thumb_func
+__12WildDogActorP10GameObjectP18WildDogRuntimeData:
+    .incbin "baserom_us.gba", 0x39B70, 0x3A028 - 0x39B70
     .word gWildDogMotionAnimations
     .incbin "baserom_us.gba", 0x3A02C, 0x3A44C - 0x3A02C
     .word gWorldAmbientSpawnPositions
@@ -5353,7 +5787,11 @@ PlayEntityStarSparkleEffect:
     .incbin "baserom_us.gba", 0x3A620, 0x3A6B4 - 0x3A620
     .word gWorldAmbientNightSpawnWeights
     .word gWorldAmbientDaySpawnWeights
-    .incbin "baserom_us.gba", 0x3A6BC, 0x3AB70 - 0x3A6BC
+    .incbin "baserom_us.gba", 0x3A6BC, 0x3AA64 - 0x3A6BC
+    .global CreateWorldAmbientEntity
+    .thumb_func
+CreateWorldAmbientEntity:
+    .incbin "baserom_us.gba", 0x3AA64, 0x3AB70 - 0x3AA64
     .global SelectMapDataId
     .thumb_func
 SelectMapDataId:
@@ -8453,11 +8891,31 @@ CreateChild__13NpcCollectionRC8GameDate:
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
-    .incbin "baserom_us.gba", 0xA5A38, 0xA5BF0 - 0xA5A38
+    .incbin "baserom_us.gba", 0xA5A38, 0xA5BD8 - 0xA5A38
+    .global GetChild__13NpcCollection
+    .thumb_func
+GetChild__13NpcCollection:
+    .incbin "baserom_us.gba", 0xA5BD8, 0xA5BF0 - 0xA5BD8
     .global RecordChurchVisit__13NpcCollection
     .thumb_func
 RecordChurchVisit__13NpcCollection:
-    .incbin "baserom_us.gba", 0xA5BF0, 0xA5CE8 - 0xA5BF0
+    .incbin "baserom_us.gba", 0xA5BF0, 0xA5CA8 - 0xA5BF0
+    .global GetSouthTownNpcLocation1__13NpcCollectionUi
+    .thumb_func
+GetSouthTownNpcLocation1__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5CA8, 0xA5CC4 - 0xA5CA8
+    .global GetSouthTownNpcLocation2__13NpcCollectionUi
+    .thumb_func
+GetSouthTownNpcLocation2__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5CC4, 0xA5CE0 - 0xA5CC4
+    .global GetYodelRanchHouseNpcLocation__13NpcCollection
+    .thumb_func
+GetYodelRanchHouseNpcLocation__13NpcCollection:
+    .incbin "baserom_us.gba", 0xA5CE0, 0xA5CE4 - 0xA5CE0
+    .global GetInnSecondFloorNpcLocation__13NpcCollection
+    .thumb_func
+GetInnSecondFloorNpcLocation__13NpcCollection:
+    .incbin "baserom_us.gba", 0xA5CE4, 0xA5CE8 - 0xA5CE4
     .global DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm
     .thumb_func
 DayUpdate__13NpcCollectionRC14GameStateClockRC14GameEventStateRC6FarmerRC4Farm:

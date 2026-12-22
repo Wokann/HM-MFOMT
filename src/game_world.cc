@@ -15,7 +15,10 @@
 #include "game_state.hh"
 #include "field_item_data.hh"
 #include "animal_data.hh"
+#include "entity_actor.hh"
+#include "npc_entity.hh"
 #include "constants/animations.h"
+#include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/field.h"
@@ -38,6 +41,12 @@
 #include "world_runtime.hh"
 #include "scene_sprite.hh"
 #include "player_actor.hh"
+#include "world_prop_entities.hh"
+#include "world_ambient_entity_factory.hh"
+#include "roaming_npc_actor.hh"
+#include "harvest_sprite_actor.hh"
+#include "wild_dog_actor.hh"
+#include "animal_actor.hh"
 
 enum LargeObstacleQuadrant {
     OBSTACLE_TOP_LEFT,
@@ -1218,4 +1227,308 @@ EC TimeOfDayPeriod GetWorldTimeOfDayPeriod(GameSceneWorld &, u32 hour)
         return TIME_OF_DAY_PERIOD_EVENING;
     else
         return TIME_OF_DAY_PERIOD_AFTERNOON;
+}
+
+extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject *, GameStateSaveImage *);
+
+void GameSceneWorld::vfunc_38(u32 entity_id)
+{
+    AEntity ** const slots = data.entities;
+    AEntity ** const slot = slots + entity_id;
+    if (AEntity * old_entity = *slot) {
+        delete old_entity;
+        *slot = 0;
+    }
+
+    AEntity * entity = 0;
+
+    switch (entity_id) {
+        case ENTITY_PLAYER:
+            entity = CreateWorldPlayerEntity(this, save);
+            break;
+        case ENTITY_FARM_DOG:
+        {
+            if (save->event_state.frisbee_tournament_player_dog_entry_selected)
+                break;
+            HeldItem const & hand = save->farmer.held_item;
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HELD_ITEM_KIND_DOG)
+                break;
+            entity = new DogActor(this, &save->dog, &save->ball_location);
+            break;
+        }
+        case ENTITY_FARM_HORSE:
+            if (!save->event_state.festival_horse_race_player_entry_selected &&
+                !save->event_state.fall_festival_horse_race_player_entry_selected)
+                if (Horse * horse = save->farm.GetHorse())
+                    entity = new HorseActor(this, horse);
+            break;
+        case ENTITY_ANIMAL_CHICKEN_SLOT_1:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_2:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_3:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_4:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_5:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_6:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_7:
+        case ENTITY_ANIMAL_CHICKEN_SLOT_8:
+        {
+            u32 const index = entity_id - ENTITY_ANIMAL_CHICKEN_SLOT_1;
+            HeldItem const & hand = save->farmer.held_item;
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HELD_ITEM_KIND_CHICKEN &&
+                GetHeldChickenSlot(&hand) == index)
+                break;
+            if (index == static_cast<u32>(save->farm.coop.GetContestAnimalIndex()))
+                break;
+            if (index >= save->farm.coop.GetCapacity())
+                break;
+            Chicken * chicken = save->farm.coop.GetChicken(index);
+            if (chicken)
+                entity = new ChickenActor(this, chicken);
+        }
+            break;
+        case ENTITY_BARN_ANIMAL_SLOT_1:
+        case ENTITY_BARN_ANIMAL_SLOT_2:
+        case ENTITY_BARN_ANIMAL_SLOT_3:
+        case ENTITY_BARN_ANIMAL_SLOT_4:
+        case ENTITY_BARN_ANIMAL_SLOT_5:
+        case ENTITY_BARN_ANIMAL_SLOT_6:
+        case ENTITY_BARN_ANIMAL_SLOT_7:
+        case ENTITY_BARN_ANIMAL_SLOT_8:
+        case ENTITY_BARN_ANIMAL_SLOT_9:
+        case ENTITY_BARN_ANIMAL_SLOT_10:
+        case ENTITY_BARN_ANIMAL_SLOT_11:
+        case ENTITY_BARN_ANIMAL_SLOT_12:
+        case ENTITY_BARN_ANIMAL_SLOT_13:
+        case ENTITY_BARN_ANIMAL_SLOT_14:
+        case ENTITY_BARN_ANIMAL_SLOT_15:
+        case ENTITY_BARN_ANIMAL_SLOT_16:
+        {
+            u32 const index = entity_id - ENTITY_BARN_ANIMAL_SLOT_1;
+            if (index == static_cast<u32>(save->farm.barn.GetContestAnimalIndex()))
+                break;
+            if (index >= save->farm.barn.GetCapacity())
+                break;
+            if (Cow * cow = save->farm.barn.GetCow(index))
+                entity = new CowActor(this, cow);
+            else if (Sheep * sheep = save->farm.barn.GetSheep(index))
+                entity = new SheepActor(this, sheep);
+        }
+            break;
+        case ENTITY_COOP_EGG_SLOT_1:
+        case ENTITY_COOP_EGG_SLOT_2:
+        case ENTITY_COOP_EGG_SLOT_3:
+        case ENTITY_COOP_EGG_SLOT_4:
+        case ENTITY_COOP_EGG_SLOT_5:
+        case ENTITY_COOP_EGG_SLOT_6:
+        case ENTITY_COOP_EGG_SLOT_7:
+        case ENTITY_COOP_EGG_SLOT_8:
+        {
+            u32 const index = entity_id - ENTITY_COOP_EGG_SLOT_1;
+            if (index < save->farm.coop.GetCapacity())
+                if (Coop::Egg const * egg = save->farm.coop.GetEgg(index))
+                    entity = new CoopEggEntity(this, egg->location);
+        }
+            break;
+        case ENTITY_BALL:
+        {
+            if (!save->farmer.HasDogBall())
+                break;
+            HeldItem const & hand = save->farmer.held_item;
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HELD_ITEM_KIND_ARTICLE &&
+                hand.GetArticle().GetId() == ITEM_ARTICLE_BALL)
+                break;
+            i32 missing = save->farmer.rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_BALL);
+            if (missing != -1)
+                break;
+            if (Shelf * shelf = save->farm.farm_house.GetShelf())
+                if (shelf->GetFirstSlotWith(ITEM_ARTICLE_BALL) != missing)
+                    break;
+            entity = new DogBallEntity(this, &save->ball_location);
+            break;
+        }
+        case ENTITY_BASKET:
+        {
+            if (!save->farmer.HasShippingBasket())
+                break;
+            HeldItem const & hand = save->farmer.held_item;
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HELD_ITEM_KIND_BASKET)
+                break;
+            entity = new ShippingBasketEntity(this, &save->shipping_basket);
+            break;
+        }
+        case ENTITY_STAID:
+            entity = new HarvestSpriteActor(this, ENTITY_STAID - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_NAPPY:
+            entity = new HarvestSpriteActor(this, ENTITY_NAPPY - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_BOLD:
+            entity = new HarvestSpriteActor(this, ENTITY_BOLD - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_CHEF:
+            entity = new HarvestSpriteActor(this, ENTITY_CHEF - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_AQUA:
+            entity = new HarvestSpriteActor(this, ENTITY_AQUA - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_HOGGY:
+            entity = new HarvestSpriteActor(this, ENTITY_HOGGY - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_TIMID:
+            entity = new HarvestSpriteActor(this, ENTITY_TIMID - ENTITY_STAID, &save->npcs, &save->farm);
+            break;
+        case ENTITY_LILLIA:
+            entity = new LilliaNpcActor(this, &save->npcs.lillia, save);
+            break;
+        case ENTITY_RICK:
+            entity = new RickNpcActor(this, &save->npcs.rick, save);
+            break;
+        case ENTITY_POPURI:
+            entity = new PopuriNpcActor(this, &save->npcs.popuri, save);
+            break;
+        case ENTITY_BARLEY:
+            entity = new BarleyNpcActor(this, &save->npcs.barley, save);
+            break;
+        case ENTITY_MAY:
+            entity = new MayNpcActor(this, &save->npcs.may, save);
+            break;
+        case ENTITY_SAIBARA:
+            entity = new SaibaraNpcActor(this, &save->npcs.saibara, save);
+            break;
+        case ENTITY_GRAY:
+            entity = new GrayNpcActor(this, &save->npcs.gray, save);
+            break;
+        case ENTITY_DUKE:
+            entity = new DukeNpcActor(this, &save->npcs.duke, save);
+            break;
+        case ENTITY_MANNA:
+            entity = new MannaNpcActor(this, &save->npcs.manna, save);
+            break;
+        case ENTITY_BASIL:
+            entity = new BasilNpcActor(this, &save->npcs.basil, save);
+            break;
+        case ENTITY_ANNA:
+            entity = new AnnaNpcActor(this, &save->npcs.anna, save);
+            break;
+        case ENTITY_MARY:
+            entity = new MaryNpcActor(this, &save->npcs.mary, save);
+            break;
+        case ENTITY_THOMAS:
+            entity = new ThomasNpcActor(this, &save->npcs.thomas, save);
+            break;
+        case ENTITY_HARRIS:
+            entity = new HarrisNpcActor(this, &save->npcs.harris, save);
+            break;
+        case ENTITY_ELLEN:
+            entity = new EllenNpcActor(this, &save->npcs.ellen, save);
+            break;
+        case ENTITY_STU:
+            entity = new StuNpcActor(this, &save->npcs.stu, save);
+            break;
+        case ENTITY_JEFF:
+            entity = new JeffNpcActor(this, &save->npcs.jeff, save);
+            break;
+        case ENTITY_SASHA:
+            entity = new SashaNpcActor(this, &save->npcs.sasha, save);
+            break;
+        case ENTITY_KAREN:
+            entity = new KarenNpcActor(this, &save->npcs.karen, save);
+            break;
+        case ENTITY_DOCTOR:
+            entity = new DoctorNpcActor(this, &save->npcs.doctor, save);
+            break;
+        case ENTITY_ELLI:
+            entity = new ElliNpcActor(this, &save->npcs.elli, save);
+            break;
+        case ENTITY_CARTER:
+            entity = new CarterNpcActor(this, &save->npcs.carter, save);
+            break;
+        case ENTITY_CLIFF:
+            entity = new CliffNpcActor(this, &save->npcs.cliff, save);
+            break;
+        case ENTITY_DOUG:
+            entity = new DougNpcActor(this, &save->npcs.doug, save);
+            break;
+        case ENTITY_ANN:
+            entity = new AnnNpcActor(this, &save->npcs.ann, save);
+            break;
+        case ENTITY_KAI:
+            entity = new KaiNpcActor(this, &save->npcs.kai, save);
+            break;
+        case ENTITY_GOTZ:
+            entity = new GotzNpcActor(this, &save->npcs.gotz, save);
+            break;
+        case ENTITY_ZACK:
+            entity = new ZackNpcActor(this, &save->npcs.zack, save);
+            break;
+        case ENTITY_WON:
+            entity = new WonNpcActor(this, &save->npcs.won, save);
+            break;
+        case ENTITY_GOURMET:
+            entity = new GourmetNpcActor(this, &save->npcs.gourmet, save);
+            break;
+        case ENTITY_HARVEST_GODDESS:
+            entity = new HarvestGoddessNpcActor(this, &save->npcs.harvest_goddess, save);
+            break;
+        case ENTITY_KAPPA:
+            entity = new KappaNpcActor(this, &save->npcs.kappa, save);
+            break;
+        case ENTITY_VAN:
+            entity = new VanNpcActor(this, &save->npcs.van, save);
+            break;
+        case ENTITY_LOU_OR_RUBY:
+            entity = new LouOrRubyNpcActor(this, &save->npcs.lou, save);
+            break;
+        case ENTITY_CHILD:
+            if (Child * child = save->npcs.GetChild())
+                entity = new ChildNpcActor(this, child, save);
+            break;
+        case ENTITY_AMBIENT:
+            entity = CreateWorldAmbientEntity(this, &save->ambient_records);
+            break;
+        case ENTITY_WILD_DOG:
+            entity = new WildDogActor(this, &save->wild_dog);
+            break;
+        case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0:
+        case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1:
+        case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2:
+        case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3:
+        {
+            u32 const index = entity_id - ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0;
+            GameSceneControllerActorRecord * records = gCurrentGameSceneScriptController->actor_records;
+            entity = new ScriptVisualEffectActor(this, records + index);
+        }
+            break;
+        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_1:
+        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_2:
+        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_3:
+        {
+            u32 const index = entity_id - ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_1;
+            entity = CreateSouthTownRoamingNpc1(this, save->npcs.GetSouthTownNpcLocation1(index), index);
+        }
+            break;
+        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_1:
+        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_2:
+        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_3:
+        {
+            u32 const index = entity_id - ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_1;
+            entity = CreateSouthTownRoamingNpc2(this, save->npcs.GetSouthTownNpcLocation2(index), index);
+        }
+            break;
+        case ENTITY_YODEL_RANCH_HOUSE_VISITOR:
+            entity = CreateYodelRanchHouseRoamingNpc(this, save->npcs.GetYodelRanchHouseNpcLocation());
+            break;
+        case ENTITY_INN_SECOND_FLOOR_VISITOR:
+            entity = CreateInnSecondFloorRoamingNpc(this, save->npcs.GetInnSecondFloorNpcLocation());
+            break;
+        case ENTITY_EVENT_EFFECT_HOST:
+            entity = new EntityEventEffectHost(this, &save->event_state);
+            break;
+    }
+
+    if (!entity)
+        return;
+    AEntity ** finish = data.entities;
+    std::advance(finish, entity_id);
+    *finish = entity;
+    entity->vfunc_10();
 }

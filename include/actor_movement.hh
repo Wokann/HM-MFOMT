@@ -3,6 +3,8 @@
 
 #include "prelude.h"
 
+struct ActorMovementBounds;
+
 struct ActorBehaviorTiming
 {
     u8 weight;
