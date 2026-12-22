@@ -22,8 +22,10 @@ enum { MENU_MAX_DIGIT_WIDTH = 2 };
 
 // Japanese menu digits occupy two bytes and two tiles per character.
 #if defined(REGION_JP)
+#define MENU_DIGIT_WIDTH 2
 #define FormatMenuDecimal FormatFullWidthDecimal
 #elif defined(REGION_US)
+#define MENU_DIGIT_WIDTH 1
 #define FormatMenuDecimal FormatSignedDecimal
 #endif
 

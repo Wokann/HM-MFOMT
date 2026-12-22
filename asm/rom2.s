@@ -36,7 +36,16 @@ __vt_20FrisbeeTextVariables:
     .incbin "baserom_jp.gba", 0xEF990, 0xEF9A0 - 0xEF990
     .global __vt_12FrisbeeScene
 __vt_12FrisbeeScene:
-    .incbin "baserom_jp.gba", 0xEF9A0, 0xF0660 - 0xEF9A0
+    .incbin "baserom_jp.gba", 0xEF9A0, 0xEF9B0 - 0xEF9A0
+    .global __vt_13HorseRaceCore
+__vt_13HorseRaceCore:
+    .incbin "baserom_jp.gba", 0xEF9B0, 0xEF9BC - 0xEF9B0
+    .global __vt_22HorseRaceTextVariables
+__vt_22HorseRaceTextVariables:
+    .incbin "baserom_jp.gba", 0xEF9BC, 0xEF9CC - 0xEF9BC
+    .global __vt_14HorseRaceScene
+__vt_14HorseRaceScene:
+    .incbin "baserom_jp.gba", 0xEF9CC, 0xF0660 - 0xEF9CC
 .else
     .global __vt_24UiTextWindowSetupCommand
 __vt_24UiTextWindowSetupCommand:
@@ -73,5 +82,14 @@ __vt_20FrisbeeTextVariables:
     .incbin "baserom_us.gba", 0xEFE90, 0xEFEA0 - 0xEFE90
     .global __vt_12FrisbeeScene
 __vt_12FrisbeeScene:
-    .incbin "baserom_us.gba", 0xEFEA0, 0xF0B60 - 0xEFEA0
+    .incbin "baserom_us.gba", 0xEFEA0, 0xEFEB0 - 0xEFEA0
+    .global __vt_13HorseRaceCore
+__vt_13HorseRaceCore:
+    .incbin "baserom_us.gba", 0xEFEB0, 0xEFEBC - 0xEFEB0
+    .global __vt_22HorseRaceTextVariables
+__vt_22HorseRaceTextVariables:
+    .incbin "baserom_us.gba", 0xEFEBC, 0xEFECC - 0xEFEBC
+    .global __vt_14HorseRaceScene
+__vt_14HorseRaceScene:
+    .incbin "baserom_us.gba", 0xEFECC, 0xF0B60 - 0xEFECC
 .endif
