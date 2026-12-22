@@ -30,7 +30,19 @@ __vt_24PoultryFarmShopSceneCore:
     .incbin "baserom_jp.gba", 0xEFC3C, 0xEFC48 - 0xEFC3C
     .global __vt_20PoultryFarmShopScene
 __vt_20PoultryFarmShopScene:
-    .incbin "baserom_jp.gba", 0xEFC48, 0xF0660 - 0xEFC48
+    .incbin "baserom_jp.gba", 0xEFC48, 0xEFC58 - 0xEFC48
+    .global __vt_28SupermarketPurchaseSceneCore
+__vt_28SupermarketPurchaseSceneCore:
+    .incbin "baserom_jp.gba", 0xEFC58, 0xEFC64 - 0xEFC58
+    .global __vt_20SupermarketSceneCore
+__vt_20SupermarketSceneCore:
+    .incbin "baserom_jp.gba", 0xEFC64, 0xEFC70 - 0xEFC64
+    .global __vt_24SupermarketPurchaseScene
+__vt_24SupermarketPurchaseScene:
+    .incbin "baserom_jp.gba", 0xEFC70, 0xEFC80 - 0xEFC70
+    .global __vt_16SupermarketScene
+__vt_16SupermarketScene:
+    .incbin "baserom_jp.gba", 0xEFC80, 0xF0660 - 0xEFC80
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -61,5 +73,17 @@ __vt_24PoultryFarmShopSceneCore:
     .incbin "baserom_us.gba", 0xF013C, 0xF0148 - 0xF013C
     .global __vt_20PoultryFarmShopScene
 __vt_20PoultryFarmShopScene:
-    .incbin "baserom_us.gba", 0xF0148, 0xF0B60 - 0xF0148
+    .incbin "baserom_us.gba", 0xF0148, 0xF0158 - 0xF0148
+    .global __vt_28SupermarketPurchaseSceneCore
+__vt_28SupermarketPurchaseSceneCore:
+    .incbin "baserom_us.gba", 0xF0158, 0xF0164 - 0xF0158
+    .global __vt_20SupermarketSceneCore
+__vt_20SupermarketSceneCore:
+    .incbin "baserom_us.gba", 0xF0164, 0xF0170 - 0xF0164
+    .global __vt_24SupermarketPurchaseScene
+__vt_24SupermarketPurchaseScene:
+    .incbin "baserom_us.gba", 0xF0170, 0xF0180 - 0xF0170
+    .global __vt_16SupermarketScene
+__vt_16SupermarketScene:
+    .incbin "baserom_us.gba", 0xF0180, 0xF0B60 - 0xF0180
 .endif

@@ -1,54 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x81C20, 0x81CA0 - 0x81C20
-    .word gSupermarketCropSeedCatalog
-    .incbin "baserom_jp.gba", 0x81CA4, 0x821A8 - 0x81CA4
-    .word gCommonIndexedResourceArchive
-    .word gSupermarketCropSeedCatalog
-    .incbin "baserom_jp.gba", 0x821B0, 0x82244 - 0x821B0
-    .word gSupermarketCropSeedCatalog
-    .incbin "baserom_jp.gba", 0x82248, 0x82330 - 0x82248
-    .word gText_Supermarket_EquipmentCapacityFull
-    .incbin "baserom_jp.gba", 0x82334, 0x8248C - 0x82334
-    .word gText_Supermarket_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x82498, 0x824B8 - 0x82498
-    .word gText_Supermarket_InsufficientGold
-    .incbin "baserom_jp.gba", 0x824BC, 0x824F0 - 0x824BC
-    .word gText_Supermarket_ThankYou
-    .incbin "baserom_jp.gba", 0x824F4, 0x82528 - 0x824F4
-    .word gText_Supermarket_PurchaseConfirmation
-    .incbin "baserom_jp.gba", 0x8252C, 0x8255C - 0x8252C
-    .word gText_Supermarket_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x82560, 0x82628 - 0x82560
-    .word gSupermarketCropSeedCatalog
-    .incbin "baserom_jp.gba", 0x8262C, 0x826D0 - 0x8262C
-    .word gText_Supermarket_EquipmentDelivery
-    .incbin "baserom_jp.gba", 0x826D4, 0x826E0 - 0x826D4
-    .word gText_Supermarket_DeliveryPartial
-    .incbin "baserom_jp.gba", 0x826E4, 0x8270C - 0x826E4
-    .word gText_Supermarket_ThankYou
-    .incbin "baserom_jp.gba", 0x82710, 0x828C4 - 0x82710
-    .word gSupermarketFoodCatalog
-    .incbin "baserom_jp.gba", 0x828C8, 0x82C7C - 0x828C8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x82C80, 0x82C84 - 0x82C80
-    .word gSupermarketFoodCatalog
-    .incbin "baserom_jp.gba", 0x82C88, 0x82C9C - 0x82C88
-    .word gText_Supermarket_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x82CA8, 0x82DB0 - 0x82CA8
-    .word gText_Supermarket_ThankYou
-    .incbin "baserom_jp.gba", 0x82DB4, 0x82DD8 - 0x82DB4
-    .word gText_Supermarket_FoodDelivery
-    .incbin "baserom_jp.gba", 0x82DDC, 0x82DFC - 0x82DDC
-    .word gText_Supermarket_FoodDelivery_2
-    .incbin "baserom_jp.gba", 0x82E00, 0x82E30 - 0x82E00
-    .word gText_Supermarket_FoodPurchaseConfirmation
-    .incbin "baserom_jp.gba", 0x82E34, 0x82FD0 - 0x82E34
+    .incbin "baserom_jp.gba", 0x82F50, 0x82FD0 - 0x82F50
     .word gClinicCatalog
     .incbin "baserom_jp.gba", 0x82FD4, 0x832BC - 0x82FD4
     .word gCommonIndexedResourceArchive
@@ -3941,54 +3894,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x82080, 0x82100 - 0x82080
-    .word gSupermarketCropSeedCatalog
-    .incbin "baserom_us.gba", 0x82104, 0x82608 - 0x82104
-    .word gCommonIndexedResourceArchive
-    .word gSupermarketCropSeedCatalog
-    .incbin "baserom_us.gba", 0x82610, 0x826A4 - 0x82610
-    .word gSupermarketCropSeedCatalog
-    .incbin "baserom_us.gba", 0x826A8, 0x82790 - 0x826A8
-    .word gText_Supermarket_EquipmentCapacityFull
-    .incbin "baserom_us.gba", 0x82794, 0x828EC - 0x82794
-    .word gText_Supermarket_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x828F8, 0x82918 - 0x828F8
-    .word gText_Supermarket_InsufficientGold
-    .incbin "baserom_us.gba", 0x8291C, 0x82950 - 0x8291C
-    .word gText_Supermarket_ThankYou
-    .incbin "baserom_us.gba", 0x82954, 0x82988 - 0x82954
-    .word gText_Supermarket_PurchaseConfirmation
-    .incbin "baserom_us.gba", 0x8298C, 0x829BC - 0x8298C
-    .word gText_Supermarket_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x829C0, 0x82A88 - 0x829C0
-    .word gSupermarketCropSeedCatalog
-    .incbin "baserom_us.gba", 0x82A8C, 0x82B30 - 0x82A8C
-    .word gText_Supermarket_EquipmentDelivery
-    .incbin "baserom_us.gba", 0x82B34, 0x82B40 - 0x82B34
-    .word gText_Supermarket_DeliveryPartial
-    .incbin "baserom_us.gba", 0x82B44, 0x82B6C - 0x82B44
-    .word gText_Supermarket_ThankYou
-    .incbin "baserom_us.gba", 0x82B70, 0x82D24 - 0x82B70
-    .word gSupermarketFoodCatalog
-    .incbin "baserom_us.gba", 0x82D28, 0x830DC - 0x82D28
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x830E0, 0x830E4 - 0x830E0
-    .word gSupermarketFoodCatalog
-    .incbin "baserom_us.gba", 0x830E8, 0x830FC - 0x830E8
-    .word gText_Supermarket_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x83108, 0x83210 - 0x83108
-    .word gText_Supermarket_ThankYou
-    .incbin "baserom_us.gba", 0x83214, 0x83238 - 0x83214
-    .word gText_Supermarket_DeliveryPartial
-    .incbin "baserom_us.gba", 0x8323C, 0x8325C - 0x8323C
-    .word gText_Supermarket_FoodDelivery
-    .incbin "baserom_us.gba", 0x83260, 0x83290 - 0x83260
-    .word gText_Supermarket_FoodPurchaseConfirmation
-    .incbin "baserom_us.gba", 0x83294, 0x83430 - 0x83294
+    .incbin "baserom_us.gba", 0x833B0, 0x83430 - 0x833B0
     .word gClinicCatalog
     .incbin "baserom_us.gba", 0x83434, 0x8371C - 0x83434
     .word gCommonIndexedResourceArchive
