@@ -94,6 +94,7 @@ struct NpcCollection
     Bachelor const * GetBachelor(u32 character_id) const;
     Bachelor * GetBachelor(u32 character_id);
     HarvestSprite * GetHarvestSpriteByIndex(u32 index);
+    HarvestSprite const * GetHarvestSpriteByIndex(u32 index) const;
 
     // Preserve the native candidate priority and the two distinct event counts.
     // A zero result means no matching candidate, not the player.

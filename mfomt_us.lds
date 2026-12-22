@@ -156,6 +156,7 @@ SECTIONS
         src/resource_archive.o(.text);
         src/resource_handle.o(.text);
         src/intro_story_scene.o(.text);
+        src/farm_status_screen.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -315,8 +316,7 @@ SECTIONS
         src/horse_race.o(.rodata);
         src/horse_race_medal_exchange.o(.rodata);
         src/intro_story_scene.o(.rodata);
-        asm/after_intro_story_scene.o(.rodata);
-        text/farm_status_screen.o(.rodata);
+        src/farm_status_screen.o(.rodata);
         asm/after_farm_status_screen.o(.rodata);
         text/animal_festival_selection.o(.rodata);
         asm/after_animal_festival_selection.o(.rodata);

@@ -1,6 +1,322 @@
 #ifndef FARM_STATUS_SCREEN_HH
 #define FARM_STATUS_SCREEN_HH
 
+#include "prelude.h"
+
+#include "scene.hh"
+#include "smart_ptr.hh"
+
+struct GameStateSaveImage;
+struct Livestock;
+
+#include "scroll_menu.hh"
+#include "hardware_context.hh"
+#include "hardware_sprite_buffer.hh"
+#include "sprite_oam.h"
+#include "ui_text_rows.hh"
+
+
+// Insertion initializes entries as they are added to the active range.
+template <typename T, u32 Capacity>
+struct FarmStatusEntries {
+    FarmStatusEntries() : count(0) {}
+    T * Begin() { return storage; }
+    T * End()
+    {
+        return storage + count;
+    }
+    T & operator[](u32 index)
+    {
+        return storage[index];
+    }
+    ~FarmStatusEntries()
+    {
+        T * last = End();
+        T * first = Begin();
+        for (; first != last; ++first)
+            first->~T();
+    }
+    inline void PushBack(T const & value);
+    u32 count;
+    T storage[Capacity];
+};
+
+struct FarmStatusPageEntry {
+    void Clear()
+    {
+        page = 0;
+        scroll_position = 0;
+    }
+    u32 page;
+    i16 scroll_position;
+};
+
+// The overlay uses the signed Y and X fields. The final two words are copied
+// during insertion but their meaning is not yet established.
+struct FarmStatusEarningsMarkerRow {
+    i16 y;
+    i32 x;
+    u32 unk_08;
+    u32 unk_0C;
+};
+
+#pragma interface "farm_status_screen.hh"
+
+struct FarmStatusScreenCore;
+
+// The scene owns the separately allocated menu core.
+struct FarmStatusScreenScene : AScene
+{
+    FarmStatusScreenScene(SceneTransitionOwner next, GameStateSaveImage * image, u8 argument);
+    virtual ~FarmStatusScreenScene();
+    virtual SceneTransitionOwner Run();
+    SmartPtr<FarmStatusScreenCore> core;
+    SceneTransitionOwner continuation;
+};
+
+struct FarmStatusScreenCore : ScrollMenu {
+    enum Page {
+        PAGE_OVERVIEW,
+        PAGE_CHICKENS,
+        PAGE_COWS,
+        PAGE_SHEEP,
+        PAGE_HARVEST_SPRITES,
+        PAGE_EARNINGS,
+        PAGE_TOOLS,
+    };
+
+    FarmStatusScreenCore(GameStateSaveImage * image, u8 argument);
+    virtual void ChangePage(i32 direction);
+    void SelectPage(u32 page);
+    GameStateSaveImage * GetSave() const;
+    bool HasSheep() const;
+    bool HasCows() const;
+    bool HasChickens() const;
+
+    GameStateSaveImage * save;
+    FarmStatusEntries<FarmStatusPageEntry, 7> pages;
+    u32 selected_page;
+};
+
+struct FarmStatusOverviewPage : ScrollMenuPage {
+    FarmStatusOverviewPage(ScrollMenu * menu, GameStateSaveImage * image);
+    virtual inline u32 Draw()
+    {
+        ScrollMenuPage::Draw();
+        return 1;
+    }
+    UiTextTileBuffer<2> bird_count_label;
+    UiTextTileBuffer<2> head_count_label;
+    UiTextTileBuffer<2> animal_count_label;
+    UiTextTileBuffer<2> sheet_count_label;
+    UiTextTileBuffer<2> piece_count_label;
+    UiTextTileBuffer<2> lumber_count_label;
+    UiTextTileBuffer<2> gold_unit;
+    UiTextTileBuffer<12> farmer_name;
+    UiTextTileBuffer<12> spouse_name;
+    UiTextTileBuffer<12> child_name;
+    u8 unk_1260[0x1564 - 0x1260];
+    UiTextTileBuffer<12> dog_name;
+    UiTextTileBuffer<12> horse_name;
+};
+
+struct FarmStatusAnimalPage : ScrollMenuPage {
+    FarmStatusAnimalPage(ScrollMenu * menu, GameStateSaveImage * image,
+        u32 rows, char const * title);
+    virtual u32 Draw();
+    u32 const * DrawAnimalName(u32 index, char const * text);
+    void AddAnimalRow(u32 row, Livestock const & animal,
+        u8 const * tiles, u16 const * palette);
+#if defined(REGION_JP)
+    enum { CONDITION_LABEL_WIDTH = 6, SEASON_LABEL_WIDTH = 2, SEASON_COLUMN = 21 };
+#elif defined(REGION_US)
+    enum { CONDITION_LABEL_WIDTH = 8, SEASON_LABEL_WIDTH = 6, SEASON_COLUMN = 17 };
+#endif
+    enum {
+        CONDITION_TILE = 0x38,
+        SEASON_TILE = CONDITION_TILE + 3 * CONDITION_LABEL_WIDTH * 2,
+        YEAR_TILE = SEASON_TILE + 4 * SEASON_LABEL_WIDTH * 2,
+        DAY_TILE = YEAR_TILE + 4,
+        CHAMPION_TILE = DAY_TILE + 4,
+        HEART_TILE = CHAMPION_TILE + 4,
+    };
+
+    UiTextTileBuffer<CONDITION_LABEL_WIDTH> healthy_label;
+    UiTextTileBuffer<CONDITION_LABEL_WIDTH> unhappy_label;
+    UiTextTileBuffer<CONDITION_LABEL_WIDTH> sick_label;
+#if defined(REGION_US)
+    UiTextTileBuffer<2> age_label;
+    UiTextTileBuffer<2> count_label;
+#endif
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> spring_label;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> summer_label;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn_label;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> winter_label;
+#if defined(REGION_JP)
+    UiTextTileBuffer<2> age_label;
+    UiTextTileBuffer<2> count_label;
+#endif
+    UiTextTileBuffer<12> name_tiles[16];
+};
+
+struct FarmStatusChickenPage : FarmStatusAnimalPage {
+    FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveImage * image);
+};
+
+struct FarmStatusCowPage : FarmStatusAnimalPage {
+    FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * image);
+};
+
+struct FarmStatusSheepPage : FarmStatusAnimalPage {
+    FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage * image);
+};
+
+struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
+    FarmStatusHarvestSpritesPage(ScrollMenu * menu, GameStateSaveImage * image);
+    virtual inline u32 Draw()
+    {
+        ScrollMenuPage::Draw();
+        u32 index = 0;
+        while (task_markers[index].y + 48 < scroll_position)
+            ++index;
+
+        u32 const initial_count = task_markers.count;
+        if (index < initial_count) {
+            // Keep the loop count address separate from the initial check in agbcp.
+            u32 const & count = (&task_markers.count)[(index % 2u) / 2u];
+            i16 const & position = scroll_position;
+            size_t const row_offset = index * sizeof(ScrollMenuSpriteRow)
+                + offsetof(FarmStatusHarvestSpritesPage, task_markers.storage);
+            ScrollMenuSpriteRow const * marker = reinterpret_cast<ScrollMenuSpriteRow const *>(
+                row_offset + reinterpret_cast<uptr>(this));
+            do {
+                if (marker->y <= position + 160) {
+                    HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
+                        &menu->state);
+                    i32 y = marker->y - position;
+                    HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
+                        marker->x, y, 5, 1, 1, ST_OAM_SIZE_0, ST_OAM_SQUARE);
+                    buffer->AppendSprite(sprite);
+                }
+                ++marker;
+                ++index;
+            } while (index < count);
+        }
+        return 1;
+    }
+    enum { DAYS_REMAINING_WIDTH = 4, WORK_ASSIGNMENT_WIDTH = 8 };
+    UiTextTileBuffer<2> day_unit;
+    UiTextTileBuffer<DAYS_REMAINING_WIDTH> days_remaining;
+    UiTextTileBuffer<WORK_ASSIGNMENT_WIDTH> work_assignment;
+    UiTextTileBuffer<12> not_assigned;
+    UiTextTileBuffer<12> name_tiles[7];
+    FarmStatusEntries<ScrollMenuSpriteRow, 21> task_markers;
+};
+
+struct FarmStatusEarningsPage : ScrollMenuPage {
+    FarmStatusEarningsPage(ScrollMenu * menu, GameStateSaveImage * image);
+    virtual inline u32 Draw()
+    {
+        ScrollMenuPage::Draw();
+        FarmStatusEarningsMarkerRow const * first_expense_marker;
+        {
+            u32 index = 0;
+            while (income_markers[index].y + 48 < scroll_position)
+                ++index;
+            u32 const initial_count = income_markers.count;
+            first_expense_marker = expense_markers.Begin();
+            if (index < initial_count) {
+                // Keep the loop count address separate from the initial check in agbcp.
+                u32 const & count = (&income_markers.count)[(index % 2u) / 2u];
+                i16 const & scroll = scroll_position;
+                size_t const row_offset = index * sizeof(FarmStatusEarningsMarkerRow)
+                    + offsetof(FarmStatusEarningsPage, income_markers.storage);
+                FarmStatusEarningsMarkerRow const * row = reinterpret_cast<FarmStatusEarningsMarkerRow const *>(
+                    row_offset + reinterpret_cast<uptr>(this));
+                do {
+                    if (row->y <= scroll + 160) {
+                        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
+                            &menu->state);
+                        i32 y = row->y - scroll;
+                        HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
+                            row->x, y, 16, 2, 1,
+                            ST_OAM_SIZE_1, ST_OAM_SQUARE);
+                        buffer->AppendSprite(sprite);
+                    }
+                    ++row;
+                    ++index;
+                } while (index < count);
+            }
+        }
+        {
+            u32 index = 0;
+            if (first_expense_marker->y + 48 < scroll_position) {
+                do {
+                    ++index;
+                } while (expense_markers[index].y + 48 < scroll_position);
+            }
+            u32 const initial_count = expense_markers.count;
+            if (index < initial_count) {
+                u32 const & count = (&expense_markers.count)[(index % 2u) / 2u];
+                i16 const & scroll = scroll_position;
+                size_t const row_offset = index * sizeof(FarmStatusEarningsMarkerRow)
+                    + offsetof(FarmStatusEarningsPage, expense_markers.storage);
+                FarmStatusEarningsMarkerRow const * row = reinterpret_cast<FarmStatusEarningsMarkerRow const *>(
+                    row_offset + reinterpret_cast<uptr>(this));
+                do {
+                    if (row->y <= scroll + 160) {
+                        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
+                            &menu->state);
+                        i32 y = row->y - scroll;
+                        HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
+                            row->x, y, 5, 1, 1,
+                            ST_OAM_SIZE_0, ST_OAM_SQUARE);
+                        buffer->AppendSprite(sprite);
+                    }
+                    ++row;
+                    ++index;
+                } while (index < count);
+            }
+        }
+        return 1;
+    }
+    UiTextTileBuffer<2> gold_unit;
+    UiTextTileBuffer<2> plus_sign;
+    UiTextTileBuffer<2> minus_sign;
+    UiTextTileBuffer<2> day_unit;
+#if defined(REGION_JP)
+    enum { SEASON_LABEL_WIDTH = 2, INCOME_LABEL_WIDTH = 4, EXPENSE_LABEL_WIDTH = 4 };
+#elif defined(REGION_US)
+    enum { SEASON_LABEL_WIDTH = 6, INCOME_LABEL_WIDTH = 6, EXPENSE_LABEL_WIDTH = 8 };
+    UiTextTileBuffer<4> year;
+#endif
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> spring;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> summer;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> winter;
+#if defined(REGION_JP)
+    UiTextTileBuffer<4> month;
+    UiTextTileBuffer<4> year;
+#endif
+    UiTextTileBuffer<INCOME_LABEL_WIDTH> income;
+    UiTextTileBuffer<EXPENSE_LABEL_WIDTH> expenses;
+    FarmStatusEntries<FarmStatusEarningsMarkerRow, 61> income_markers;
+    FarmStatusEntries<FarmStatusEarningsMarkerRow, 60> expense_markers;
+};
+
+struct FarmStatusToolsPage : ScrollMenuPage {
+    FarmStatusToolsPage(ScrollMenu * menu, GameStateSaveImage * image);
+    virtual inline u32 Draw()
+    {
+        ScrollMenuPage::Draw();
+        return 1;
+    }
+    UiTextTileBuffer<2> percent_sign;
+    UiTextTileBuffer<6> upgrade_status_label;
+    UiTextTileBuffer<8> upgrade_offer_label;
+    IndexedResourceArchive archive;
+};
+
 extern char const gText_FarmStatus_OverviewTitle[];
 extern char const gText_FarmStatus_GoldUnit[];
 extern char const gText_FarmStatus_Healthy[];
@@ -27,6 +343,7 @@ extern char const gText_FarmStatus_Expenses[];
 extern char const gText_FarmStatus_ToolLevelList[];
 extern char const gText_FarmStatus_PercentSign[];
 extern char const gText_FarmStatus_DayUnit[];
+#if defined(REGION_JP)
 extern char const gText_FarmStatus_CounterBirds[];
 extern char const gText_FarmStatus_CounterHeads[];
 extern char const gText_FarmStatus_CounterAnimals[];
@@ -34,6 +351,9 @@ extern char const gText_FarmStatus_CounterSheets[];
 extern char const gText_FarmStatus_CounterPieces[];
 extern char const gText_FarmStatus_CounterLongObjects[];
 extern char const gText_FarmStatus_MonthSuffix[];
+#elif defined(REGION_US)
+extern char const gText_FarmStatus_CountFieldPadding[];
+#endif
 extern char const gText_FarmStatus_ToolUpgradeInProgress[];
 extern char const gText_FarmStatus_ToolUpgradeAvailable[];
 

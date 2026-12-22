@@ -68,7 +68,9 @@ struct GameEventState {
     u32 : 9;
     /* +37.5 */ u32 popuri_brings_customers_to_kais_beach_cafe_event_state : 2;
     u32 : 1;
-    u32 : 27;
+    u32 : 14;
+    /* +39.6 */ u32 zack_gives_fishing_rod_event_state : 2;
+    u32 : 11;
     /* +3B.3 */ u32 van_introduction_event_state : 2;
     u32 : 3;
     u32 : 1;

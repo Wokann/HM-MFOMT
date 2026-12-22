@@ -3,7 +3,7 @@
 char const gText_FarmStatus_OverviewTitle[] =
     " Property ";
 
-char const gText_FarmStatus_CounterBirds[] =
+char const gText_FarmStatus_CountFieldPadding[] =
     "  ";
 
 char const gText_FarmStatus_GoldUnit[] =
@@ -54,10 +54,10 @@ char const gText_FarmStatus_DaysRemaining[] =
 char const gText_FarmStatus_WorkAssignment[] =
     "work    ";
 
-extern char const gText_FarmStatus_Padding[] =
+char const gText_FarmStatus_NotAssigned[] =
     "            ";
 
-extern char const gText_FarmStatus_BalanceSheet[] =
+char const gText_FarmStatus_EarningsReport[] =
     "Balance Sheet";
 
 char const gText_FarmStatus_PlusSign[] =

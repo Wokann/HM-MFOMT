@@ -9,7 +9,37 @@ __vt_23IntroStoryTextVariables:
     .incbin "baserom_jp.gba", 0xEFA28, 0xEFA38 - 0xEFA28
     .global __vt_15IntroStoryScene
 __vt_15IntroStoryScene:
-    .incbin "baserom_jp.gba", 0xEFA38, 0xF0660 - 0xEFA38
+    .incbin "baserom_jp.gba", 0xEFA38, 0xEFA48 - 0xEFA38
+    .global __vt_19FarmStatusToolsPage
+__vt_19FarmStatusToolsPage:
+    .incbin "baserom_jp.gba", 0xEFA48, 0xEFA58 - 0xEFA48
+    .global __vt_22FarmStatusEarningsPage
+__vt_22FarmStatusEarningsPage:
+    .incbin "baserom_jp.gba", 0xEFA58, 0xEFA68 - 0xEFA58
+    .global __vt_28FarmStatusHarvestSpritesPage
+__vt_28FarmStatusHarvestSpritesPage:
+    .incbin "baserom_jp.gba", 0xEFA68, 0xEFA78 - 0xEFA68
+    .global __vt_19FarmStatusSheepPage
+__vt_19FarmStatusSheepPage:
+    .incbin "baserom_jp.gba", 0xEFA78, 0xEFA88 - 0xEFA78
+    .global __vt_17FarmStatusCowPage
+__vt_17FarmStatusCowPage:
+    .incbin "baserom_jp.gba", 0xEFA88, 0xEFA98 - 0xEFA88
+    .global __vt_21FarmStatusChickenPage
+__vt_21FarmStatusChickenPage:
+    .incbin "baserom_jp.gba", 0xEFA98, 0xEFAA8 - 0xEFA98
+    .global __vt_20FarmStatusAnimalPage
+__vt_20FarmStatusAnimalPage:
+    .incbin "baserom_jp.gba", 0xEFAA8, 0xEFAB8 - 0xEFAA8
+    .global __vt_22FarmStatusOverviewPage
+__vt_22FarmStatusOverviewPage:
+    .incbin "baserom_jp.gba", 0xEFAB8, 0xEFAC8 - 0xEFAB8
+    .global __vt_20FarmStatusScreenCore
+__vt_20FarmStatusScreenCore:
+    .incbin "baserom_jp.gba", 0xEFAC8, 0xEFAD8 - 0xEFAC8
+    .global __vt_21FarmStatusScreenScene
+__vt_21FarmStatusScreenScene:
+    .incbin "baserom_jp.gba", 0xEFAD8, 0xF0660 - 0xEFAD8
 .else
     .global __vt_19IntroStorySceneCore
 __vt_19IntroStorySceneCore:
@@ -19,5 +49,35 @@ __vt_23IntroStoryTextVariables:
     .incbin "baserom_us.gba", 0xEFF28, 0xEFF38 - 0xEFF28
     .global __vt_15IntroStoryScene
 __vt_15IntroStoryScene:
-    .incbin "baserom_us.gba", 0xEFF38, 0xF0B60 - 0xEFF38
+    .incbin "baserom_us.gba", 0xEFF38, 0xEFF48 - 0xEFF38
+    .global __vt_19FarmStatusToolsPage
+__vt_19FarmStatusToolsPage:
+    .incbin "baserom_us.gba", 0xEFF48, 0xEFF58 - 0xEFF48
+    .global __vt_22FarmStatusEarningsPage
+__vt_22FarmStatusEarningsPage:
+    .incbin "baserom_us.gba", 0xEFF58, 0xEFF68 - 0xEFF58
+    .global __vt_28FarmStatusHarvestSpritesPage
+__vt_28FarmStatusHarvestSpritesPage:
+    .incbin "baserom_us.gba", 0xEFF68, 0xEFF78 - 0xEFF68
+    .global __vt_19FarmStatusSheepPage
+__vt_19FarmStatusSheepPage:
+    .incbin "baserom_us.gba", 0xEFF78, 0xEFF88 - 0xEFF78
+    .global __vt_17FarmStatusCowPage
+__vt_17FarmStatusCowPage:
+    .incbin "baserom_us.gba", 0xEFF88, 0xEFF98 - 0xEFF88
+    .global __vt_21FarmStatusChickenPage
+__vt_21FarmStatusChickenPage:
+    .incbin "baserom_us.gba", 0xEFF98, 0xEFFA8 - 0xEFF98
+    .global __vt_20FarmStatusAnimalPage
+__vt_20FarmStatusAnimalPage:
+    .incbin "baserom_us.gba", 0xEFFA8, 0xEFFB8 - 0xEFFA8
+    .global __vt_22FarmStatusOverviewPage
+__vt_22FarmStatusOverviewPage:
+    .incbin "baserom_us.gba", 0xEFFB8, 0xEFFC8 - 0xEFFB8
+    .global __vt_20FarmStatusScreenCore
+__vt_20FarmStatusScreenCore:
+    .incbin "baserom_us.gba", 0xEFFC8, 0xEFFD8 - 0xEFFC8
+    .global __vt_21FarmStatusScreenScene
+__vt_21FarmStatusScreenScene:
+    .incbin "baserom_us.gba", 0xEFFD8, 0xF0B60 - 0xEFFD8
 .endif

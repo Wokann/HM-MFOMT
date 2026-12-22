@@ -1,325 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x6276C, 0x62AA0 - 0x6276C
-    .word gText_FarmStatus_OverviewTitle
-    .incbin "baserom_jp.gba", 0x62AA4, 0x62AAC - 0x62AA4
-    .word gText_FarmStatus_CounterBirds
-    .incbin "baserom_jp.gba", 0x62AB0, 0x62C94 - 0x62AB0
-    .word gText_FarmStatus_CounterHeads
-    .incbin "baserom_jp.gba", 0x62C98, 0x62DB4 - 0x62C98
-    .word gText_FarmStatus_CounterAnimals
-    .incbin "baserom_jp.gba", 0x62DB8, 0x62EE4 - 0x62DB8
-    .word gText_FarmStatus_CounterSheets
-    .incbin "baserom_jp.gba", 0x62EE8, 0x63014 - 0x62EE8
-    .word gText_FarmStatus_CounterPieces
-    .incbin "baserom_jp.gba", 0x63018, 0x63144 - 0x63018
-    .word gText_FarmStatus_CounterLongObjects
-    .incbin "baserom_jp.gba", 0x63148, 0x63274 - 0x63148
-    .word gText_FarmStatus_GoldUnit
-    .incbin "baserom_jp.gba", 0x63278, 0x63384 - 0x63278
-    .word gAnimalFestivalIcon01Tiles
-    .incbin "baserom_jp.gba", 0x63388, 0x63488 - 0x63388
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_jp.gba", 0x6348C, 0x63594 - 0x6348C
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_jp.gba", 0x63598, 0x63698 - 0x63598
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_jp.gba", 0x6369C, 0x637A4 - 0x6369C
-    .word gFarmStatusPowerBerryIconTiles
-    .incbin "baserom_jp.gba", 0x637A8, 0x638A8 - 0x637A8
-    .word gFarmStatusPowerBerryIconPalette
-    .incbin "baserom_jp.gba", 0x638AC, 0x639B4 - 0x638AC
-    .word gFarmStatusMysticBerryIconTiles
-    .incbin "baserom_jp.gba", 0x639B8, 0x63AB8 - 0x639B8
-    .word gFarmStatusMysticBerryIconPalette
-    .incbin "baserom_jp.gba", 0x63ABC, 0x63BC4 - 0x63ABC
-    .word gFarmStatusRedRingIconTiles
-    .incbin "baserom_jp.gba", 0x63BC8, 0x63CC8 - 0x63BC8
-    .word gFarmStatusRedRingIconPalette
-    .incbin "baserom_jp.gba", 0x63CCC, 0x63DD4 - 0x63CCC
-    .word gFarmStatusPearlRingIconTiles
-    .incbin "baserom_jp.gba", 0x63DD8, 0x63ED8 - 0x63DD8
-    .word gFarmStatusPearlRingIconPalette
-    .incbin "baserom_jp.gba", 0x63EDC, 0x63FE8 - 0x63EDC
-    .word gFarmStatusBlueRingIconTiles
-    .incbin "baserom_jp.gba", 0x63FEC, 0x640F4 - 0x63FEC
-    .word gFarmStatusBlueRingIconPalette
-    .incbin "baserom_jp.gba", 0x640F8, 0x64208 - 0x640F8
-    .word gFarmStatusOrangeRingIconTiles
-    .incbin "baserom_jp.gba", 0x6420C, 0x64314 - 0x6420C
-    .word gFarmStatusOrangeRingIconPalette
-    .incbin "baserom_jp.gba", 0x64318, 0x64428 - 0x64318
-    .word gFarmStatusGreenRingIconTiles
-    .incbin "baserom_jp.gba", 0x6442C, 0x64534 - 0x6442C
-    .word gFarmStatusGreenRingIconPalette
-    .incbin "baserom_jp.gba", 0x64538, 0x64648 - 0x64538
-    .word gFarmStatusPurpleRingIconTiles
-    .incbin "baserom_jp.gba", 0x6464C, 0x64754 - 0x6464C
-    .word gFarmStatusPurpleRingIconPalette
-    .incbin "baserom_jp.gba", 0x64758, 0x64868 - 0x64758
-    .word gFarmStatusBlackRingIconTiles
-    .incbin "baserom_jp.gba", 0x6486C, 0x64974 - 0x6486C
-    .word gFarmStatusBlackRingIconPalette
-    .incbin "baserom_jp.gba", 0x64978, 0x64A88 - 0x64978
-    .word gFarmStatusCreatureIcon11Tiles
-    .word gFarmStatusCreatureIcon11Palette
-    .incbin "baserom_jp.gba", 0x64A90, 0x64C00 - 0x64A90
-    .word gFarmStatusFarmerPortraitTiles
-    .word gFarmStatusFarmerPortraitPalette
-    .incbin "baserom_jp.gba", 0x64C08, 0x650D4 - 0x64C08
-    .word gFarmStatusKaiPortraitTiles
-    .word gFarmStatusKaiPortraitPalette
-    .incbin "baserom_jp.gba", 0x650DC, 0x650E8 - 0x650DC
-    .word gFarmStatusGrayPortraitTiles
-    .word gFarmStatusGrayPortraitPalette
-    .incbin "baserom_jp.gba", 0x650F0, 0x650FC - 0x650F0
-    .word gFarmStatusRickPortraitTiles
-    .word gFarmStatusRickPortraitPalette
-    .incbin "baserom_jp.gba", 0x65104, 0x65110 - 0x65104
-    .word gFarmStatusCliffPortraitTiles
-    .word gFarmStatusCliffPortraitPalette
-    .incbin "baserom_jp.gba", 0x65118, 0x65124 - 0x65118
-    .word gFarmStatusDoctorPortraitTiles
-    .word gFarmStatusDoctorPortraitPalette
-    .incbin "baserom_jp.gba", 0x6512C, 0x65138 - 0x6512C
-    .word gFarmStatusKappaPortraitTiles
-    .word gFarmStatusKappaPortraitPalette
-    .incbin "baserom_jp.gba", 0x65140, 0x6514C - 0x65140
-    .word gFarmStatusWonPortraitTiles
-    .word gFarmStatusWonPortraitPalette
-    .incbin "baserom_jp.gba", 0x65154, 0x65160 - 0x65154
-    .word gFarmStatusGourmetPortraitTiles
-    .word gFarmStatusGourmetPortraitPalette
-    .incbin "baserom_jp.gba", 0x65168, 0x6554C - 0x65168
-    .word gFarmStatusChildPortraitTiles
-    .word gFarmStatusChildPortraitPalette
-    .incbin "baserom_jp.gba", 0x65554, 0x65868 - 0x65554
-    .word gAnimalFestivalIcon09Tiles
-    .word gAnimalFestivalIcon09Palette
-    .incbin "baserom_jp.gba", 0x65870, 0x65BCC - 0x65870
-    .word gFarmStatusHorsePortraitTiles
-    .word gFarmStatusHorsePortraitPalette
-    .incbin "baserom_jp.gba", 0x65BD4, 0x65F04 - 0x65BD4
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .incbin "baserom_jp.gba", 0x65F0C, 0x66064 - 0x65F0C
-    .word gFarmStatusChickenCountIconTiles
-    .word gFarmStatusChickenCountIconPalette
-    .incbin "baserom_jp.gba", 0x6606C, 0x661CC - 0x6606C
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .incbin "baserom_jp.gba", 0x661D4, 0x6632C - 0x661D4
-    .word gFarmStatusCowCountIconTiles
-    .word gFarmStatusCowCountIconPalette
-    .incbin "baserom_jp.gba", 0x66334, 0x66490 - 0x66334
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .incbin "baserom_jp.gba", 0x66498, 0x66600 - 0x66498
-    .word gFarmStatusSheepCountIconTiles
-    .word gFarmStatusSheepCountIconPalette
-    .incbin "baserom_jp.gba", 0x66608, 0x66774 - 0x66608
-    .word gFarmStatusLearnedRecipeCountIconTiles
-    .word gFarmStatusLearnedRecipeCountIconPalette
-    .incbin "baserom_jp.gba", 0x6677C, 0x669D0 - 0x6677C
-    .word gText_FarmStatus_Healthy
-    .incbin "baserom_jp.gba", 0x669D4, 0x66B5C - 0x669D4
-    .word gText_FarmStatus_Unhappy
-    .incbin "baserom_jp.gba", 0x66B60, 0x66C8C - 0x66B60
-    .word gText_FarmStatus_Sick
-    .incbin "baserom_jp.gba", 0x66C90, 0x66DA4 - 0x66C90
-    .word gText_FarmStatus_Spring
-    .incbin "baserom_jp.gba", 0x66DA8, 0x66EBC - 0x66DA8
-    .word gText_FarmStatus_Summer
-    .incbin "baserom_jp.gba", 0x66EC0, 0x66FD4 - 0x66EC0
-    .word gText_FarmStatus_Autumn
-    .incbin "baserom_jp.gba", 0x66FD8, 0x670EC - 0x66FD8
-    .word gText_FarmStatus_Winter
-    .incbin "baserom_jp.gba", 0x670F0, 0x67204 - 0x670F0
-    .word gText_FarmStatus_AgeUnit
-    .incbin "baserom_jp.gba", 0x67208, 0x6731C - 0x67208
-    .word gText_FarmStatus_DayUnit
-    .incbin "baserom_jp.gba", 0x67320, 0x67424 - 0x67320
-    .word gAnimalFestivalIcon01Tiles
-    .incbin "baserom_jp.gba", 0x67428, 0x6752C - 0x67428
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_jp.gba", 0x67530, 0x67630 - 0x67530
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_jp.gba", 0x67634, 0x67734 - 0x67634
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_jp.gba", 0x67738, 0x67D90 - 0x67738
-    .word gText_FarmStatus_ChickenList
-    .incbin "baserom_jp.gba", 0x67D94, 0x67DA0 - 0x67D94
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .incbin "baserom_jp.gba", 0x67DA8, 0x67DE0 - 0x67DA8
-    .word gChickIconTiles
-    .word gChickIconPalette
-    .incbin "baserom_jp.gba", 0x67DE8, 0x67E64 - 0x67DE8
-    .word gText_FarmStatus_CattleList
-    .incbin "baserom_jp.gba", 0x67E68, 0x67E74 - 0x67E68
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .word gPregnantCowIconTiles
-    .word gPregnantCowIconPalette
-    .incbin "baserom_jp.gba", 0x67E84, 0x67E98 - 0x67E84
-    .word gMilkedCowIconTiles
-    .word gMilkedCowIconPalette
-    .incbin "baserom_jp.gba", 0x67EA0, 0x67EA8 - 0x67EA0
-    .word gYoungCowIconTiles
-    .word gYoungCowIconPalette
-    .incbin "baserom_jp.gba", 0x67EB0, 0x67EF4 - 0x67EB0
-    .word gCalfIconTiles
-    .word gCalfIconPalette
-    .incbin "baserom_jp.gba", 0x67EFC, 0x67F74 - 0x67EFC
-    .word gText_FarmStatus_SheepList
-    .incbin "baserom_jp.gba", 0x67F78, 0x67F84 - 0x67F78
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .word gPregnantSheepIconTiles
-    .word gPregnantSheepIconPalette
-    .incbin "baserom_jp.gba", 0x67F94, 0x67FA8 - 0x67F94
-    .word gShearedSheepIconTiles
-    .word gShearedSheepIconPalette
-    .incbin "baserom_jp.gba", 0x67FB0, 0x67FF4 - 0x67FB0
-    .word gLambIconTiles
-    .word gLambIconPalette
-    .incbin "baserom_jp.gba", 0x67FFC, 0x680C8 - 0x67FFC
-    .word gText_FarmStatus_HarvestSpriteList
-    .incbin "baserom_jp.gba", 0x680CC, 0x680D8 - 0x680CC
-    .word gText_FarmStatus_DayUnit
-    .incbin "baserom_jp.gba", 0x680DC, 0x68230 - 0x680DC
-    .word gText_FarmStatus_DaysRemaining
-    .incbin "baserom_jp.gba", 0x68234, 0x68354 - 0x68234
-    .word gText_FarmStatus_WorkAssignment
-    .incbin "baserom_jp.gba", 0x68358, 0x68478 - 0x68358
-    .word gText_FarmStatus_NotAssigned
-    .incbin "baserom_jp.gba", 0x6847C, 0x68580 - 0x6847C
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_jp.gba", 0x68584, 0x68684 - 0x68584
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_jp.gba", 0x68688, 0x68794 - 0x68688
-    .word gFarmStatusHarvestSpritesTile070
-    .incbin "baserom_jp.gba", 0x68798, 0x688A0 - 0x68798
-    .word gFarmStatusHarvestSpritesTile071
-    .incbin "baserom_jp.gba", 0x688A4, 0x689AC - 0x688A4
-    .word gFarmStatusHarvestSpritesTile072
-    .incbin "baserom_jp.gba", 0x689B0, 0x68AB8 - 0x689B0
-    .word gFarmStatusHarvestSpritesTiles073
-    .incbin "baserom_jp.gba", 0x68ABC, 0x68BC4 - 0x68ABC
-    .word gFarmStatusHarvestSpritesTiles077
-    .incbin "baserom_jp.gba", 0x68BC8, 0x68CD8 - 0x68BC8
-    .word gFarmStatusHarvestSpriteCakeIconTiles
-    .incbin "baserom_jp.gba", 0x68CDC, 0x68DE4 - 0x68CDC
-    .word gFarmStatusHarvestSpriteCakeIconPalette
-    .incbin "baserom_jp.gba", 0x68DE8, 0x68EF8 - 0x68DE8
-    .word gFarmStatusHarvestSpritesTiles09C
-    .incbin "baserom_jp.gba", 0x68EFC, 0x6900C - 0x68EFC
-    .word gFarmStatusHarvestSpritesTiles0A5
-    .incbin "baserom_jp.gba", 0x69010, 0x69120 - 0x69010
-    .word gFarmStatusHarvestSpritesTiles0AE
-    .incbin "baserom_jp.gba", 0x69124, 0x6922C - 0x69124
-    .word gFarmStatusHarvestSpritesPagePalette
-    .incbin "baserom_jp.gba", 0x69230, 0x69338 - 0x69230
-    .word gFarmStatusHarvestSpriteTaskIconTiles
-    .incbin "baserom_jp.gba", 0x6933C, 0x69448 - 0x6933C
-    .word gFarmStatusHarvestSpriteTaskIconPalette
-    .incbin "baserom_jp.gba", 0x6944C, 0x6959C - 0x6944C
-    .word gRecordsMinigameTask04Tiles
-    .word gRecordsMinigameTask04Palette
-    .incbin "baserom_jp.gba", 0x695A4, 0x695B4 - 0x695A4
-    .word gRecordsMinigameTask02Tiles
-    .word gRecordsMinigameTask02Palette
-    .incbin "baserom_jp.gba", 0x695BC, 0x695CC - 0x695BC
-    .word gRecordsMinigameTask01Tiles
-    .word gRecordsMinigameTask01Palette
-    .incbin "baserom_jp.gba", 0x695D4, 0x695E4 - 0x695D4
-    .word gRecordsMinigameTask06Tiles
-    .word gRecordsMinigameTask06Palette
-    .incbin "baserom_jp.gba", 0x695EC, 0x695FC - 0x695EC
-    .word gRecordsMinigameTask00Tiles
-    .word gRecordsMinigameTask00Palette
-    .incbin "baserom_jp.gba", 0x69604, 0x69614 - 0x69604
-    .word gRecordsMinigameTask03Tiles
-    .word gRecordsMinigameTask03Palette
-    .incbin "baserom_jp.gba", 0x6961C, 0x696B8 - 0x6961C
-    .word gRecordsMinigameTask05Tiles
-    .word gRecordsMinigameTask05Palette
-    .incbin "baserom_jp.gba", 0x696C0, 0x69A54 - 0x696C0
-    .word gFarmStatusHarvestSpriteTaskIconTiles
-    .word gFarmStatusHarvestSpriteTaskIconPalette
-    .incbin "baserom_jp.gba", 0x69A5C, 0x69F90 - 0x69A5C
-    .word gText_FarmStatus_EarningsReport
-    .incbin "baserom_jp.gba", 0x69F94, 0x69FA4 - 0x69F94
-    .word gText_FarmStatus_DayUnit
-    .incbin "baserom_jp.gba", 0x69FA8, 0x6A19C - 0x69FA8
-    .word gText_FarmStatus_GoldUnit
-    .incbin "baserom_jp.gba", 0x6A1A0, 0x6A2CC - 0x6A1A0
-    .word gText_FarmStatus_PlusSign
-    .incbin "baserom_jp.gba", 0x6A2D0, 0x6A404 - 0x6A2D0
-    .word gText_FarmStatus_MinusSign
-    .incbin "baserom_jp.gba", 0x6A408, 0x6A530 - 0x6A408
-    .word gText_FarmStatus_Spring
-    .incbin "baserom_jp.gba", 0x6A534, 0x6A648 - 0x6A534
-    .word gText_FarmStatus_Summer
-    .incbin "baserom_jp.gba", 0x6A64C, 0x6A764 - 0x6A64C
-    .word gText_FarmStatus_Autumn
-    .incbin "baserom_jp.gba", 0x6A768, 0x6A880 - 0x6A768
-    .word gText_FarmStatus_Winter
-    .incbin "baserom_jp.gba", 0x6A884, 0x6A9B4 - 0x6A884
-    .word gText_FarmStatus_MonthSuffix
-    .incbin "baserom_jp.gba", 0x6A9B8, 0x6AAF0 - 0x6A9B8
-    .word gText_FarmStatus_YearLabel
-    .incbin "baserom_jp.gba", 0x6AAF4, 0x6AC28 - 0x6AAF4
-    .word gText_FarmStatus_Income
-    .incbin "baserom_jp.gba", 0x6AC2C, 0x6AD60 - 0x6AC2C
-    .word gText_FarmStatus_Expenses
-    .incbin "baserom_jp.gba", 0x6AD64, 0x6AE68 - 0x6AD64
-    .word gFarmStatusCreatureIcon11Tiles
-    .incbin "baserom_jp.gba", 0x6AE6C, 0x6AF74 - 0x6AE6C
-    .word gFarmStatusCreatureIcon11Palette
-    .incbin "baserom_jp.gba", 0x6AF78, 0x6B084 - 0x6AF78
-    .word gUiNumberGlyphTiles
-    .incbin "baserom_jp.gba", 0x6B088, 0x6B190 - 0x6B088
-    .word gFarmStatusEarningsTiles09C
-    .incbin "baserom_jp.gba", 0x6B194, 0x6B2A0 - 0x6B194
-    .word gFarmStatusEarningsTiles0A5
-    .incbin "baserom_jp.gba", 0x6B2A4, 0x6B3AC - 0x6B2A4
-    .word gFarmStatusEarningsPagePalette
-    .incbin "baserom_jp.gba", 0x6B3B0, 0x6B4BC - 0x6B3B0
-    .word gFarmStatusHarvestSpriteTaskIconTiles
-    .incbin "baserom_jp.gba", 0x6B4C0, 0x6B5C8 - 0x6B4C0
-    .word gFarmStatusHarvestSpriteTaskIconPalette
-    .incbin "baserom_jp.gba", 0x6B5CC, 0x6BF64 - 0x6B5CC
-    .word gText_FarmStatus_ToolLevelList
-    .incbin "baserom_jp.gba", 0x6BF68, 0x6BF74 - 0x6BF68
-    .word gCommonIndexedResourceArchive
-    .word gText_FarmStatus_ToolUpgradeInProgress
-    .incbin "baserom_jp.gba", 0x6BF7C, 0x6C0D0 - 0x6BF7C
-    .word gText_FarmStatus_ToolUpgradeAvailable
-    .incbin "baserom_jp.gba", 0x6C0D4, 0x6C1F0 - 0x6C0D4
-    .word gText_FarmStatus_PercentSign
-    .incbin "baserom_jp.gba", 0x6C1F4, 0x6C2FC - 0x6C1F4
-    .word gFarmStatusToolsTile058
-    .incbin "baserom_jp.gba", 0x6C300, 0x6C40C - 0x6C300
-    .word gFarmStatusToolsPaletteBank1
-    .incbin "baserom_jp.gba", 0x6C410, 0x6C518 - 0x6C410
-    .word gFarmStatusToolsTile059
-    .incbin "baserom_jp.gba", 0x6C51C, 0x6C624 - 0x6C51C
-    .word gFarmStatusToolsTile05A
-    .incbin "baserom_jp.gba", 0x6C628, 0x6C730 - 0x6C628
-    .word gFarmStatusToolsTile05B
-    .incbin "baserom_jp.gba", 0x6C734, 0x6C840 - 0x6C734
-    .word gFarmStatusToolsTiles09C
-    .incbin "baserom_jp.gba", 0x6C844, 0x6C958 - 0x6C844
-    .word gFarmStatusToolsPagePalette
-    .incbin "baserom_jp.gba", 0x6C95C, 0x6CA6C - 0x6C95C
-    .word gFarmStatusToolsTiles0A5
-    .incbin "baserom_jp.gba", 0x6CA70, 0x6CB80 - 0x6CA70
-    .word gFarmStatusToolsTiles0AE
-    .incbin "baserom_jp.gba", 0x6CB84, 0x6CC94 - 0x6CB84
-    .word gFarmStatusToolsTiles0B7
-    .incbin "baserom_jp.gba", 0x6CC98, 0x6DC8C - 0x6CC98
+    .incbin "baserom_jp.gba", 0x6DA78, 0x6DC8C - 0x6DA78
     .word gUiNavigationArrowArchive
     .word gUiHandCursorArchive
     .incbin "baserom_jp.gba", 0x6DC94, 0x6DFDC - 0x6DC94
@@ -621,7 +303,15 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gText_Records_FishUnit
     .incbin "baserom_jp.gba", 0x79A8C, 0x7A0F4 - 0x79A8C
     .word gRecordsScreenMinigameTaskResources
-    .incbin "baserom_jp.gba", 0x7A0F8, 0x7ABAC - 0x7A0F8
+    .incbin "baserom_jp.gba", 0x7A0F8, 0x7A86C - 0x7A0F8
+    .global SetScrollBottomLimit
+    .thumb_func
+SetScrollBottomLimit:
+    .incbin "baserom_jp.gba", 0x7A86C, 0x7A8C4 - 0x7A86C
+    .global __10ScrollMenuUc
+    .thumb_func
+__10ScrollMenuUc:
+    .incbin "baserom_jp.gba", 0x7A8C4, 0x7ABAC - 0x7A8C4
     .word gUiNavigationArrowArchive
     .incbin "baserom_jp.gba", 0x7ABB0, 0x7ABC4 - 0x7ABB0
     .word gUiSharedTiles
@@ -630,7 +320,35 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gUiSharedPalette
     .incbin "baserom_jp.gba", 0x7ABE8, 0x7ABF0 - 0x7ABE8
     .word gScrollMenuDigitGlyphs
-    .incbin "baserom_jp.gba", 0x7ABF4, 0x7BEB0 - 0x7ABF4
+    .incbin "baserom_jp.gba", 0x7ABF4, 0x7B3EC - 0x7ABF4
+    .global RunScrollMenu
+    .thumb_func
+RunScrollMenu:
+    .incbin "baserom_jp.gba", 0x7B3EC, 0x7B5B0 - 0x7B3EC
+    .global ClearScrollMenuPage
+    .thumb_func
+ClearScrollMenuPage:
+    .incbin "baserom_jp.gba", 0x7B5B0, 0x7B5E0 - 0x7B5B0
+    .global SetScrollMenuPage
+    .thumb_func
+SetScrollMenuPage:
+    .incbin "baserom_jp.gba", 0x7B5E0, 0x7B62C - 0x7B5E0
+    .global SetScrollMenuPosition
+    .thumb_func
+SetScrollMenuPosition:
+    .incbin "baserom_jp.gba", 0x7B62C, 0x7B638 - 0x7B62C
+    .global GetScrollMenuPosition
+    .thumb_func
+GetScrollMenuPosition:
+    .incbin "baserom_jp.gba", 0x7B638, 0x7B648 - 0x7B638
+    .global __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc
+    .thumb_func
+__14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc:
+    .incbin "baserom_jp.gba", 0x7B648, 0x7B8CC - 0x7B648
+    .global Draw__14ScrollMenuPage
+    .thumb_func
+Draw__14ScrollMenuPage:
+    .incbin "baserom_jp.gba", 0x7B8CC, 0x7BEB0 - 0x7B8CC
     .word gStaffCreditsLines
     .incbin "baserom_jp.gba", 0x7BEB4, 0x7C310 - 0x7BEB4
     .word gSharedSceneBackgroundTiles
@@ -2018,7 +1736,15 @@ StartMoneyAccountDay:
     .global StartMoneyAccountSeason
     .thumb_func
 StartMoneyAccountSeason:
-    .incbin "baserom_jp.gba", 0x9F818, 0x9FAC0 - 0x9F818
+    .incbin "baserom_jp.gba", 0x9F818, 0x9F9C4 - 0x9F818
+    .global GetMoneyAccountDailyRecord
+    .thumb_func
+GetMoneyAccountDailyRecord:
+    .incbin "baserom_jp.gba", 0x9F9C4, 0x9F9E4 - 0x9F9C4
+    .global GetMoneyAccountSeasonalRecord
+    .thumb_func
+GetMoneyAccountSeasonalRecord:
+    .incbin "baserom_jp.gba", 0x9F9E4, 0x9FAC0 - 0x9F9E4
     .global GetLocation__C5Actor
     .thumb_func
 GetLocation__C5Actor:
@@ -2278,7 +2004,11 @@ CanBeMilked__C3Cow:
     .global CanBeMadePregnant__C3Cow
     .thumb_func
 CanBeMadePregnant__C3Cow:
-    .incbin "baserom_jp.gba", 0xA07B4, 0xA07F0 - 0xA07B4
+    .incbin "baserom_jp.gba", 0xA07B4, 0xA07E4 - 0xA07B4
+    .global HasBeenMilked__C3Cow
+    .thumb_func
+HasBeenMilked__C3Cow:
+    .incbin "baserom_jp.gba", 0xA07E4, 0xA07F0 - 0xA07E4
     .global ConsumeProduct__3Cow
     .thumb_func
 ConsumeProduct__3Cow:
@@ -2799,7 +2529,11 @@ GetCharacterBirthday__C13NpcCollectionUiRC8GameDate:
     .global GetBachelor__C13NpcCollectionUi
     .thumb_func
 GetBachelor__C13NpcCollectionUi:
-    .incbin "baserom_jp.gba", 0xA4D98, 0xA4F38 - 0xA4D98
+    .incbin "baserom_jp.gba", 0xA4D98, 0xA4ED0 - 0xA4D98
+    .global GetHarvestSpriteByIndex__C13NpcCollectionUi
+    .thumb_func
+GetHarvestSpriteByIndex__C13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA4ED0, 0xA4F38 - 0xA4ED0
     .global GetChild__C13NpcCollection
     .thumb_func
 GetChild__C13NpcCollection:
@@ -2823,7 +2557,11 @@ GetPartnerCharacterId__C13NpcCollection:
     .global GetSpouseCharacterId__C13NpcCollection
     .thumb_func
 GetSpouseCharacterId__C13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA506C, 0xA5118 - 0xA506C
+    .incbin "baserom_jp.gba", 0xA506C, 0xA5104 - 0xA506C
+    .global IsMarried__C13NpcCollection
+    .thumb_func
+IsMarried__C13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA5104, 0xA5118 - 0xA5104
     .global HasRequiredVillagerFriendship__C13NpcCollection
     .thumb_func
 HasRequiredVillagerFriendship__C13NpcCollection:
@@ -4644,323 +4382,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x62AF4, 0x62E28 - 0x62AF4
-    .word gText_FarmStatus_OverviewTitle
-    .incbin "baserom_us.gba", 0x62E2C, 0x62E34 - 0x62E2C
-    .word gText_FarmStatus_CounterBirds
-    .incbin "baserom_us.gba", 0x62E38, 0x6301C - 0x62E38
-    .word gText_FarmStatus_CounterBirds
-    .incbin "baserom_us.gba", 0x63020, 0x6313C - 0x63020
-    .word gText_FarmStatus_CounterBirds
-    .incbin "baserom_us.gba", 0x63140, 0x6326C - 0x63140
-    .word gText_FarmStatus_CounterBirds
-    .incbin "baserom_us.gba", 0x63270, 0x6339C - 0x63270
-    .word gText_FarmStatus_CounterBirds
-    .incbin "baserom_us.gba", 0x633A0, 0x634CC - 0x633A0
-    .word gText_FarmStatus_CounterBirds
-    .incbin "baserom_us.gba", 0x634D0, 0x635FC - 0x634D0
-    .word gText_FarmStatus_GoldUnit
-    .incbin "baserom_us.gba", 0x63600, 0x6370C - 0x63600
-    .word gAnimalFestivalIcon01Tiles
-    .incbin "baserom_us.gba", 0x63710, 0x63810 - 0x63710
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_us.gba", 0x63814, 0x6391C - 0x63814
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_us.gba", 0x63920, 0x63A20 - 0x63920
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_us.gba", 0x63A24, 0x63B2C - 0x63A24
-    .word gFarmStatusPowerBerryIconTiles
-    .incbin "baserom_us.gba", 0x63B30, 0x63C30 - 0x63B30
-    .word gFarmStatusPowerBerryIconPalette
-    .incbin "baserom_us.gba", 0x63C34, 0x63D3C - 0x63C34
-    .word gFarmStatusMysticBerryIconTiles
-    .incbin "baserom_us.gba", 0x63D40, 0x63E40 - 0x63D40
-    .word gFarmStatusMysticBerryIconPalette
-    .incbin "baserom_us.gba", 0x63E44, 0x63F4C - 0x63E44
-    .word gFarmStatusRedRingIconTiles
-    .incbin "baserom_us.gba", 0x63F50, 0x64050 - 0x63F50
-    .word gFarmStatusRedRingIconPalette
-    .incbin "baserom_us.gba", 0x64054, 0x6415C - 0x64054
-    .word gFarmStatusPearlRingIconTiles
-    .incbin "baserom_us.gba", 0x64160, 0x64260 - 0x64160
-    .word gFarmStatusPearlRingIconPalette
-    .incbin "baserom_us.gba", 0x64264, 0x64370 - 0x64264
-    .word gFarmStatusBlueRingIconTiles
-    .incbin "baserom_us.gba", 0x64374, 0x6447C - 0x64374
-    .word gFarmStatusBlueRingIconPalette
-    .incbin "baserom_us.gba", 0x64480, 0x64590 - 0x64480
-    .word gFarmStatusOrangeRingIconTiles
-    .incbin "baserom_us.gba", 0x64594, 0x6469C - 0x64594
-    .word gFarmStatusOrangeRingIconPalette
-    .incbin "baserom_us.gba", 0x646A0, 0x647B0 - 0x646A0
-    .word gFarmStatusGreenRingIconTiles
-    .incbin "baserom_us.gba", 0x647B4, 0x648BC - 0x647B4
-    .word gFarmStatusGreenRingIconPalette
-    .incbin "baserom_us.gba", 0x648C0, 0x649D0 - 0x648C0
-    .word gFarmStatusPurpleRingIconTiles
-    .incbin "baserom_us.gba", 0x649D4, 0x64ADC - 0x649D4
-    .word gFarmStatusPurpleRingIconPalette
-    .incbin "baserom_us.gba", 0x64AE0, 0x64BF0 - 0x64AE0
-    .word gFarmStatusBlackRingIconTiles
-    .incbin "baserom_us.gba", 0x64BF4, 0x64CFC - 0x64BF4
-    .word gFarmStatusBlackRingIconPalette
-    .incbin "baserom_us.gba", 0x64D00, 0x64E10 - 0x64D00
-    .word gFarmStatusCreatureIcon11Tiles
-    .word gFarmStatusCreatureIcon11Palette
-    .incbin "baserom_us.gba", 0x64E18, 0x64F88 - 0x64E18
-    .word gFarmStatusFarmerPortraitTiles
-    .word gFarmStatusFarmerPortraitPalette
-    .incbin "baserom_us.gba", 0x64F90, 0x6545C - 0x64F90
-    .word gFarmStatusKaiPortraitTiles
-    .word gFarmStatusKaiPortraitPalette
-    .incbin "baserom_us.gba", 0x65464, 0x65470 - 0x65464
-    .word gFarmStatusGrayPortraitTiles
-    .word gFarmStatusGrayPortraitPalette
-    .incbin "baserom_us.gba", 0x65478, 0x65484 - 0x65478
-    .word gFarmStatusRickPortraitTiles
-    .word gFarmStatusRickPortraitPalette
-    .incbin "baserom_us.gba", 0x6548C, 0x65498 - 0x6548C
-    .word gFarmStatusCliffPortraitTiles
-    .word gFarmStatusCliffPortraitPalette
-    .incbin "baserom_us.gba", 0x654A0, 0x654AC - 0x654A0
-    .word gFarmStatusDoctorPortraitTiles
-    .word gFarmStatusDoctorPortraitPalette
-    .incbin "baserom_us.gba", 0x654B4, 0x654C0 - 0x654B4
-    .word gFarmStatusKappaPortraitTiles
-    .word gFarmStatusKappaPortraitPalette
-    .incbin "baserom_us.gba", 0x654C8, 0x654D4 - 0x654C8
-    .word gFarmStatusWonPortraitTiles
-    .word gFarmStatusWonPortraitPalette
-    .incbin "baserom_us.gba", 0x654DC, 0x654E8 - 0x654DC
-    .word gFarmStatusGourmetPortraitTiles
-    .word gFarmStatusGourmetPortraitPalette
-    .incbin "baserom_us.gba", 0x654F0, 0x658D4 - 0x654F0
-    .word gFarmStatusChildPortraitTiles
-    .word gFarmStatusChildPortraitPalette
-    .incbin "baserom_us.gba", 0x658DC, 0x65BF0 - 0x658DC
-    .word gAnimalFestivalIcon09Tiles
-    .word gAnimalFestivalIcon09Palette
-    .incbin "baserom_us.gba", 0x65BF8, 0x65F54 - 0x65BF8
-    .word gFarmStatusHorsePortraitTiles
-    .word gFarmStatusHorsePortraitPalette
-    .incbin "baserom_us.gba", 0x65F5C, 0x6628C - 0x65F5C
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .incbin "baserom_us.gba", 0x66294, 0x663EC - 0x66294
-    .word gFarmStatusChickenCountIconTiles
-    .word gFarmStatusChickenCountIconPalette
-    .incbin "baserom_us.gba", 0x663F4, 0x66554 - 0x663F4
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .incbin "baserom_us.gba", 0x6655C, 0x666B4 - 0x6655C
-    .word gFarmStatusCowCountIconTiles
-    .word gFarmStatusCowCountIconPalette
-    .incbin "baserom_us.gba", 0x666BC, 0x66818 - 0x666BC
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .incbin "baserom_us.gba", 0x66820, 0x66988 - 0x66820
-    .word gFarmStatusSheepCountIconTiles
-    .word gFarmStatusSheepCountIconPalette
-    .incbin "baserom_us.gba", 0x66990, 0x66AFC - 0x66990
-    .word gFarmStatusLearnedRecipeCountIconTiles
-    .word gFarmStatusLearnedRecipeCountIconPalette
-    .incbin "baserom_us.gba", 0x66B04, 0x66D58 - 0x66B04
-    .word gText_FarmStatus_Healthy
-    .incbin "baserom_us.gba", 0x66D5C, 0x66EE4 - 0x66D5C
-    .word gText_FarmStatus_Unhappy
-    .incbin "baserom_us.gba", 0x66EE8, 0x67014 - 0x66EE8
-    .word gText_FarmStatus_Sick
-    .incbin "baserom_us.gba", 0x67018, 0x67130 - 0x67018
-    .word gText_FarmStatus_Spring
-    .incbin "baserom_us.gba", 0x67134, 0x6724C - 0x67134
-    .word gText_FarmStatus_Summer
-    .incbin "baserom_us.gba", 0x67250, 0x67368 - 0x67250
-    .word gText_FarmStatus_Autumn
-    .incbin "baserom_us.gba", 0x6736C, 0x67484 - 0x6736C
-    .word gText_FarmStatus_Winter
-    .incbin "baserom_us.gba", 0x67488, 0x6759C - 0x67488
-    .word gText_FarmStatus_AgeUnit
-    .incbin "baserom_us.gba", 0x675A0, 0x676B4 - 0x675A0
-    .word gText_FarmStatus_CounterBirds
-    .incbin "baserom_us.gba", 0x676B8, 0x677BC - 0x676B8
-    .word gAnimalFestivalIcon01Tiles
-    .incbin "baserom_us.gba", 0x677C0, 0x678C0 - 0x677C0
-    .word gAnimalFestivalIcon01Palette
-    .incbin "baserom_us.gba", 0x678C4, 0x679C4 - 0x678C4
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_us.gba", 0x679C8, 0x67AC8 - 0x679C8
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_us.gba", 0x67ACC, 0x6812C - 0x67ACC
-    .word gText_FarmStatus_ChickenList
-    .incbin "baserom_us.gba", 0x68130, 0x6813C - 0x68130
-    .word gAdultChickenIconTiles
-    .word gAdultChickenIconPalette
-    .incbin "baserom_us.gba", 0x68144, 0x6817C - 0x68144
-    .word gChickIconTiles
-    .word gChickIconPalette
-    .incbin "baserom_us.gba", 0x68184, 0x68200 - 0x68184
-    .word gText_FarmStatus_CattleList
-    .incbin "baserom_us.gba", 0x68204, 0x68210 - 0x68204
-    .word gAdultCowIconTiles
-    .word gAdultCowIconPalette
-    .word gPregnantCowIconTiles
-    .word gPregnantCowIconPalette
-    .incbin "baserom_us.gba", 0x68220, 0x68234 - 0x68220
-    .word gMilkedCowIconTiles
-    .word gMilkedCowIconPalette
-    .incbin "baserom_us.gba", 0x6823C, 0x68244 - 0x6823C
-    .word gYoungCowIconTiles
-    .word gYoungCowIconPalette
-    .incbin "baserom_us.gba", 0x6824C, 0x68290 - 0x6824C
-    .word gCalfIconTiles
-    .word gCalfIconPalette
-    .incbin "baserom_us.gba", 0x68298, 0x68310 - 0x68298
-    .word gText_FarmStatus_SheepList
-    .incbin "baserom_us.gba", 0x68314, 0x68320 - 0x68314
-    .word gAdultSheepIconTiles
-    .word gAdultSheepIconPalette
-    .word gPregnantSheepIconTiles
-    .word gPregnantSheepIconPalette
-    .incbin "baserom_us.gba", 0x68330, 0x68344 - 0x68330
-    .word gShearedSheepIconTiles
-    .word gShearedSheepIconPalette
-    .incbin "baserom_us.gba", 0x6834C, 0x68390 - 0x6834C
-    .word gLambIconTiles
-    .word gLambIconPalette
-    .incbin "baserom_us.gba", 0x68398, 0x68464 - 0x68398
-    .word gText_FarmStatus_HarvestSpriteList
-    .incbin "baserom_us.gba", 0x68468, 0x68474 - 0x68468
-    .word gText_FarmStatus_DayUnit
-    .incbin "baserom_us.gba", 0x68478, 0x685CC - 0x68478
-    .word gText_FarmStatus_DaysRemaining
-    .incbin "baserom_us.gba", 0x685D0, 0x686F0 - 0x685D0
-    .word gText_FarmStatus_WorkAssignment
-    .incbin "baserom_us.gba", 0x686F4, 0x68814 - 0x686F4
-    .word gText_FarmStatus_Padding
-    .incbin "baserom_us.gba", 0x68818, 0x6891C - 0x68818
-    .word gAnimalAffectionHeartIconTiles
-    .incbin "baserom_us.gba", 0x68920, 0x68A20 - 0x68920
-    .word gAnimalAffectionHeartIconPalette
-    .incbin "baserom_us.gba", 0x68A24, 0x68B30 - 0x68A24
-    .word gFarmStatusHarvestSpritesTile070
-    .incbin "baserom_us.gba", 0x68B34, 0x68C3C - 0x68B34
-    .word gFarmStatusHarvestSpritesTile071
-    .incbin "baserom_us.gba", 0x68C40, 0x68D48 - 0x68C40
-    .word gFarmStatusHarvestSpritesTile072
-    .incbin "baserom_us.gba", 0x68D4C, 0x68E54 - 0x68D4C
-    .word gFarmStatusHarvestSpritesTiles073
-    .incbin "baserom_us.gba", 0x68E58, 0x68F60 - 0x68E58
-    .word gFarmStatusHarvestSpritesTiles077
-    .incbin "baserom_us.gba", 0x68F64, 0x69074 - 0x68F64
-    .word gFarmStatusHarvestSpriteCakeIconTiles
-    .incbin "baserom_us.gba", 0x69078, 0x69180 - 0x69078
-    .word gFarmStatusHarvestSpriteCakeIconPalette
-    .incbin "baserom_us.gba", 0x69184, 0x69294 - 0x69184
-    .word gFarmStatusHarvestSpritesTiles09C
-    .incbin "baserom_us.gba", 0x69298, 0x693A8 - 0x69298
-    .word gFarmStatusHarvestSpritesTiles0A5
-    .incbin "baserom_us.gba", 0x693AC, 0x694BC - 0x693AC
-    .word gFarmStatusHarvestSpritesTiles0AE
-    .incbin "baserom_us.gba", 0x694C0, 0x695C8 - 0x694C0
-    .word gFarmStatusHarvestSpritesPagePalette
-    .incbin "baserom_us.gba", 0x695CC, 0x696D4 - 0x695CC
-    .word gFarmStatusHarvestSpriteTaskIconTiles
-    .incbin "baserom_us.gba", 0x696D8, 0x697E4 - 0x696D8
-    .word gFarmStatusHarvestSpriteTaskIconPalette
-    .incbin "baserom_us.gba", 0x697E8, 0x69938 - 0x697E8
-    .word gRecordsMinigameTask04Tiles
-    .word gRecordsMinigameTask04Palette
-    .incbin "baserom_us.gba", 0x69940, 0x69950 - 0x69940
-    .word gRecordsMinigameTask02Tiles
-    .word gRecordsMinigameTask02Palette
-    .incbin "baserom_us.gba", 0x69958, 0x69968 - 0x69958
-    .word gRecordsMinigameTask01Tiles
-    .word gRecordsMinigameTask01Palette
-    .incbin "baserom_us.gba", 0x69970, 0x69980 - 0x69970
-    .word gRecordsMinigameTask06Tiles
-    .word gRecordsMinigameTask06Palette
-    .incbin "baserom_us.gba", 0x69988, 0x69998 - 0x69988
-    .word gRecordsMinigameTask00Tiles
-    .word gRecordsMinigameTask00Palette
-    .incbin "baserom_us.gba", 0x699A0, 0x699B0 - 0x699A0
-    .word gRecordsMinigameTask03Tiles
-    .word gRecordsMinigameTask03Palette
-    .incbin "baserom_us.gba", 0x699B8, 0x69A54 - 0x699B8
-    .word gRecordsMinigameTask05Tiles
-    .word gRecordsMinigameTask05Palette
-    .incbin "baserom_us.gba", 0x69A5C, 0x69DF0 - 0x69A5C
-    .word gFarmStatusHarvestSpriteTaskIconTiles
-    .word gFarmStatusHarvestSpriteTaskIconPalette
-    .incbin "baserom_us.gba", 0x69DF8, 0x6A320 - 0x69DF8
-    .word gText_FarmStatus_BalanceSheet
-    .incbin "baserom_us.gba", 0x6A324, 0x6A334 - 0x6A324
-    .word gText_FarmStatus_DayUnit
-    .incbin "baserom_us.gba", 0x6A338, 0x6A51C - 0x6A338
-    .word gText_FarmStatus_GoldUnit
-    .incbin "baserom_us.gba", 0x6A520, 0x6A64C - 0x6A520
-    .word gText_FarmStatus_PlusSign
-    .incbin "baserom_us.gba", 0x6A650, 0x6A784 - 0x6A650
-    .word gText_FarmStatus_MinusSign
-    .incbin "baserom_us.gba", 0x6A788, 0x6A8B4 - 0x6A788
-    .word gText_FarmStatus_Spring
-    .incbin "baserom_us.gba", 0x6A8B8, 0x6A9D0 - 0x6A8B8
-    .word gText_FarmStatus_Summer
-    .incbin "baserom_us.gba", 0x6A9D4, 0x6AAF0 - 0x6A9D4
-    .word gText_FarmStatus_Autumn
-    .incbin "baserom_us.gba", 0x6AAF4, 0x6AC10 - 0x6AAF4
-    .word gText_FarmStatus_Winter
-    .incbin "baserom_us.gba", 0x6AC14, 0x6AD44 - 0x6AC14
-    .word gText_FarmStatus_YearLabel
-    .incbin "baserom_us.gba", 0x6AD48, 0x6AE80 - 0x6AD48
-    .word gText_FarmStatus_Income
-    .incbin "baserom_us.gba", 0x6AE84, 0x6AFB8 - 0x6AE84
-    .word gText_FarmStatus_Expenses
-    .incbin "baserom_us.gba", 0x6AFBC, 0x6B0C0 - 0x6AFBC
-    .word gFarmStatusCreatureIcon11Tiles
-    .incbin "baserom_us.gba", 0x6B0C4, 0x6B1CC - 0x6B0C4
-    .word gFarmStatusCreatureIcon11Palette
-    .incbin "baserom_us.gba", 0x6B1D0, 0x6B2DC - 0x6B1D0
-    .word gUiNumberGlyphTiles
-    .incbin "baserom_us.gba", 0x6B2E0, 0x6B3E8 - 0x6B2E0
-    .word gFarmStatusEarningsTiles09C
-    .incbin "baserom_us.gba", 0x6B3EC, 0x6B4F8 - 0x6B3EC
-    .word gFarmStatusEarningsTiles0A5
-    .incbin "baserom_us.gba", 0x6B4FC, 0x6B604 - 0x6B4FC
-    .word gFarmStatusEarningsPagePalette
-    .incbin "baserom_us.gba", 0x6B608, 0x6B714 - 0x6B608
-    .word gFarmStatusHarvestSpriteTaskIconTiles
-    .incbin "baserom_us.gba", 0x6B718, 0x6B820 - 0x6B718
-    .word gFarmStatusHarvestSpriteTaskIconPalette
-    .incbin "baserom_us.gba", 0x6B824, 0x6C1A4 - 0x6B824
-    .word gText_FarmStatus_ToolLevelList
-    .incbin "baserom_us.gba", 0x6C1A8, 0x6C1B4 - 0x6C1A8
-    .word gCommonIndexedResourceArchive
-    .word gText_FarmStatus_ToolUpgradeInProgress
-    .incbin "baserom_us.gba", 0x6C1BC, 0x6C310 - 0x6C1BC
-    .word gText_FarmStatus_ToolUpgradeAvailable
-    .incbin "baserom_us.gba", 0x6C314, 0x6C430 - 0x6C314
-    .word gText_FarmStatus_PercentSign
-    .incbin "baserom_us.gba", 0x6C434, 0x6C53C - 0x6C434
-    .word gFarmStatusToolsTile058
-    .incbin "baserom_us.gba", 0x6C540, 0x6C64C - 0x6C540
-    .word gFarmStatusToolsPaletteBank1
-    .incbin "baserom_us.gba", 0x6C650, 0x6C758 - 0x6C650
-    .word gFarmStatusToolsTile059
-    .incbin "baserom_us.gba", 0x6C75C, 0x6C864 - 0x6C75C
-    .word gFarmStatusToolsTile05A
-    .incbin "baserom_us.gba", 0x6C868, 0x6C970 - 0x6C868
-    .word gFarmStatusToolsTile05B
-    .incbin "baserom_us.gba", 0x6C974, 0x6CA80 - 0x6C974
-    .word gFarmStatusToolsTiles09C
-    .incbin "baserom_us.gba", 0x6CA84, 0x6CB98 - 0x6CA84
-    .word gFarmStatusToolsPagePalette
-    .incbin "baserom_us.gba", 0x6CB9C, 0x6CCAC - 0x6CB9C
-    .word gFarmStatusToolsTiles0A5
-    .incbin "baserom_us.gba", 0x6CCB0, 0x6CDC0 - 0x6CCB0
-    .word gFarmStatusToolsTiles0AE
-    .incbin "baserom_us.gba", 0x6CDC4, 0x6CED4 - 0x6CDC4
-    .word gFarmStatusToolsTiles0B7
-    .incbin "baserom_us.gba", 0x6CED8, 0x6DEC8 - 0x6CED8
+    .incbin "baserom_us.gba", 0x6DCB8, 0x6DEC8 - 0x6DCB8
     .word gUiNavigationArrowArchive
     .word gUiHandCursorArchive
     .incbin "baserom_us.gba", 0x6DED0, 0x6E214 - 0x6DED0
@@ -5262,7 +4684,15 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gText_Records_ShippedCountSuffix
     .incbin "baserom_us.gba", 0x79EA4, 0x7A50C - 0x79EA4
     .word gRecordsScreenMinigameTaskResources
-    .incbin "baserom_us.gba", 0x7A510, 0x7AFC0 - 0x7A510
+    .incbin "baserom_us.gba", 0x7A510, 0x7AC84 - 0x7A510
+    .global SetScrollBottomLimit
+    .thumb_func
+SetScrollBottomLimit:
+    .incbin "baserom_us.gba", 0x7AC84, 0x7ACDC - 0x7AC84
+    .global __10ScrollMenuUc
+    .thumb_func
+__10ScrollMenuUc:
+    .incbin "baserom_us.gba", 0x7ACDC, 0x7AFC0 - 0x7ACDC
     .word gUiNavigationArrowArchive
     .incbin "baserom_us.gba", 0x7AFC4, 0x7AFD8 - 0x7AFC4
     .word gUiSharedTiles
@@ -5271,7 +4701,35 @@ GetDate__C25NewGameBirthdayInputScene:
     .word gUiSharedPalette
     .incbin "baserom_us.gba", 0x7AFFC, 0x7B004 - 0x7AFFC
     .word gScrollMenuDigitGlyphs
-    .incbin "baserom_us.gba", 0x7B008, 0x7C2EC - 0x7B008
+    .incbin "baserom_us.gba", 0x7B008, 0x7B800 - 0x7B008
+    .global RunScrollMenu
+    .thumb_func
+RunScrollMenu:
+    .incbin "baserom_us.gba", 0x7B800, 0x7B9C4 - 0x7B800
+    .global ClearScrollMenuPage
+    .thumb_func
+ClearScrollMenuPage:
+    .incbin "baserom_us.gba", 0x7B9C4, 0x7B9F4 - 0x7B9C4
+    .global SetScrollMenuPage
+    .thumb_func
+SetScrollMenuPage:
+    .incbin "baserom_us.gba", 0x7B9F4, 0x7BA40 - 0x7B9F4
+    .global SetScrollMenuPosition
+    .thumb_func
+SetScrollMenuPosition:
+    .incbin "baserom_us.gba", 0x7BA40, 0x7BA4C - 0x7BA40
+    .global GetScrollMenuPosition
+    .thumb_func
+GetScrollMenuPosition:
+    .incbin "baserom_us.gba", 0x7BA4C, 0x7BA5C - 0x7BA4C
+    .global __14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc
+    .thumb_func
+__14ScrollMenuPageP10ScrollMenuPC18GameStateSaveImageUiPCc:
+    .incbin "baserom_us.gba", 0x7BA5C, 0x7BD08 - 0x7BA5C
+    .global Draw__14ScrollMenuPage
+    .thumb_func
+Draw__14ScrollMenuPage:
+    .incbin "baserom_us.gba", 0x7BD08, 0x7C2EC - 0x7BD08
     .word gStaffCreditsLines
     .incbin "baserom_us.gba", 0x7C2F0, 0x7C750 - 0x7C2F0
     .word gSharedSceneBackgroundTiles
@@ -6664,7 +6122,15 @@ StartMoneyAccountDay:
     .global StartMoneyAccountSeason
     .thumb_func
 StartMoneyAccountSeason:
-    .incbin "baserom_us.gba", 0x9FDD8, 0xA0080 - 0x9FDD8
+    .incbin "baserom_us.gba", 0x9FDD8, 0x9FF84 - 0x9FDD8
+    .global GetMoneyAccountDailyRecord
+    .thumb_func
+GetMoneyAccountDailyRecord:
+    .incbin "baserom_us.gba", 0x9FF84, 0x9FFA4 - 0x9FF84
+    .global GetMoneyAccountSeasonalRecord
+    .thumb_func
+GetMoneyAccountSeasonalRecord:
+    .incbin "baserom_us.gba", 0x9FFA4, 0xA0080 - 0x9FFA4
     .global GetLocation__C5Actor
     .thumb_func
 GetLocation__C5Actor:
@@ -6924,7 +6390,11 @@ CanBeMilked__C3Cow:
     .global CanBeMadePregnant__C3Cow
     .thumb_func
 CanBeMadePregnant__C3Cow:
-    .incbin "baserom_us.gba", 0xA0D74, 0xA0DB0 - 0xA0D74
+    .incbin "baserom_us.gba", 0xA0D74, 0xA0DA4 - 0xA0D74
+    .global HasBeenMilked__C3Cow
+    .thumb_func
+HasBeenMilked__C3Cow:
+    .incbin "baserom_us.gba", 0xA0DA4, 0xA0DB0 - 0xA0DA4
     .global ConsumeProduct__3Cow
     .thumb_func
 ConsumeProduct__3Cow:
@@ -7445,7 +6915,11 @@ GetCharacterBirthday__C13NpcCollectionUiRC8GameDate:
     .global GetBachelor__C13NpcCollectionUi
     .thumb_func
 GetBachelor__C13NpcCollectionUi:
-    .incbin "baserom_us.gba", 0xA5358, 0xA54F8 - 0xA5358
+    .incbin "baserom_us.gba", 0xA5358, 0xA5490 - 0xA5358
+    .global GetHarvestSpriteByIndex__C13NpcCollectionUi
+    .thumb_func
+GetHarvestSpriteByIndex__C13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5490, 0xA54F8 - 0xA5490
     .global GetChild__C13NpcCollection
     .thumb_func
 GetChild__C13NpcCollection:
@@ -7469,7 +6943,11 @@ GetPartnerCharacterId__C13NpcCollection:
     .global GetSpouseCharacterId__C13NpcCollection
     .thumb_func
 GetSpouseCharacterId__C13NpcCollection:
-    .incbin "baserom_us.gba", 0xA562C, 0xA56D8 - 0xA562C
+    .incbin "baserom_us.gba", 0xA562C, 0xA56C4 - 0xA562C
+    .global IsMarried__C13NpcCollection
+    .thumb_func
+IsMarried__C13NpcCollection:
+    .incbin "baserom_us.gba", 0xA56C4, 0xA56D8 - 0xA56C4
     .global HasRequiredVillagerFriendship__C13NpcCollection
     .thumb_func
 HasRequiredVillagerFriendship__C13NpcCollection:
