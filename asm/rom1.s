@@ -1,22 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __22EntityAuxiliarySpritesP14GameObjectBase
-    .thumb_func
-__22EntityAuxiliarySpritesP14GameObjectBase:
-    .incbin "baserom_jp.gba", 0x3ACA4, 0x3ADEC - 0x3ACA4
-    .global _._22EntityAuxiliarySprites
-    .thumb_func
-_._22EntityAuxiliarySprites:
-    .incbin "baserom_jp.gba", 0x3ADEC, 0x3AE4C - 0x3ADEC
-    .global PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue
-    .thumb_func
-PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue:
-    .incbin "baserom_jp.gba", 0x3AE4C, 0x3AFCC - 0x3AE4C
-    .global Draw__C22EntityAuxiliarySpritesP21WorldSpriteDrawBufferiiUi
-    .thumb_func
-Draw__C22EntityAuxiliarySpritesP21WorldSpriteDrawBufferiiUi:
-    .incbin "baserom_jp.gba", 0x3AFCC, 0x3B014 - 0x3AFCC
     .global __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi
     .thumb_func
 __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi:
@@ -5201,7 +5185,11 @@ memcmp:
     .global memcpy
     .thumb_func
 memcpy:
-    .incbin "baserom_jp.gba", 0xDB0D0, 0xDB264 - 0xDB0D0
+    .incbin "baserom_jp.gba", 0xDB0D0, 0xDB1C0 - 0xDB0D0
+    .global memset
+    .thumb_func
+memset:
+    .incbin "baserom_jp.gba", 0xDB1C0, 0xDB264 - 0xDB1C0
     .global strcpy
     .thumb_func
 strcpy:
@@ -5215,22 +5203,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __22EntityAuxiliarySpritesP14GameObjectBase
-    .thumb_func
-__22EntityAuxiliarySpritesP14GameObjectBase:
-    .incbin "baserom_us.gba", 0x3AE30, 0x3AF78 - 0x3AE30
-    .global _._22EntityAuxiliarySprites
-    .thumb_func
-_._22EntityAuxiliarySprites:
-    .incbin "baserom_us.gba", 0x3AF78, 0x3AFD8 - 0x3AF78
-    .global PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue
-    .thumb_func
-PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue:
-    .incbin "baserom_us.gba", 0x3AFD8, 0x3B158 - 0x3AFD8
-    .global Draw__C22EntityAuxiliarySpritesP21WorldSpriteDrawBufferiiUi
-    .thumb_func
-Draw__C22EntityAuxiliarySpritesP21WorldSpriteDrawBufferiiUi:
-    .incbin "baserom_us.gba", 0x3B158, 0x3B1A0 - 0x3B158
     .global __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi
     .thumb_func
 __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi:
@@ -10418,7 +10390,11 @@ memcmp:
     .global memcpy
     .thumb_func
 memcpy:
-    .incbin "baserom_us.gba", 0xDB5BC, 0xDB750 - 0xDB5BC
+    .incbin "baserom_us.gba", 0xDB5BC, 0xDB6AC - 0xDB5BC
+    .global memset
+    .thumb_func
+memset:
+    .incbin "baserom_us.gba", 0xDB6AC, 0xDB750 - 0xDB6AC
     .global strcpy
     .thumb_func
 strcpy:

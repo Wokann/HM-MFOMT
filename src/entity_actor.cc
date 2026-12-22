@@ -483,5 +483,3 @@ u16 AActorEntity::GetAnimationCountdown() const
 {
     return animation_countdown;
 }
-
-extern char const gEntityAuxiliarySpritesBadAlloc[] = "bad_alloc";

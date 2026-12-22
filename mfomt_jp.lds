@@ -97,6 +97,7 @@ SECTIONS
         src/world_ambient_entity_factory.o(.text);
         src/world_ambient_animation.o(.text);
         src/map_selection.o(.text);
+        src/entity_auxiliary_sprites.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -183,6 +184,7 @@ SECTIONS
         src/animal_actor.o(.rodata);
         src/player_actor.o(.rodata);
         src/entity_actor.o(.rodata);
+        src/entity_auxiliary_sprites.o(.rodata);
         src/harvest_sprite_actor.o(.rodata);
         src/npc_entity.o(.rodata);
         src/roaming_npc_actor.o(.rodata);
