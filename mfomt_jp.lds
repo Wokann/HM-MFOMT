@@ -178,6 +178,7 @@ SECTIONS
         src/scene_blacksmith_shop.o(.text);
         src/scene_carpenter_shop.o(.text);
         src/scene_yodel_ranch_shop.o(.text);
+        src/scene_refrigerator.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

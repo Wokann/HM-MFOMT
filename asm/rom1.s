@@ -1,111 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x8CD1C, 0x8CE3C - 0x8CD1C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CE40, 0x8CE90 - 0x8CE40
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CE94, 0x8CECC - 0x8CE94
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CED0, 0x8CEE8 - 0x8CED0
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CEEC, 0x8CEFC - 0x8CEEC
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CF00, 0x8CF28 - 0x8CF00
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CF2C, 0x8CF40 - 0x8CF2C
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CF44, 0x8CF5C - 0x8CF44
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CF60, 0x8CFC0 - 0x8CF60
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8CFC4, 0x8D0F0 - 0x8CFC4
-    .word gText_Fridge_EmptyDescription
-    .incbin "baserom_jp.gba", 0x8D0F4, 0x8D3B8 - 0x8D0F4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8D3BC, 0x8D4F4 - 0x8D3BC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8D4F8, 0x8D538 - 0x8D4F8
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8D53C, 0x8D5CC - 0x8D53C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8D5D0, 0x8D5F0 - 0x8D5D0
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8D5F4, 0x8D760 - 0x8D5F4
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8D764, 0x8D81C - 0x8D764
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8D820, 0x8DB0C - 0x8D820
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8DB10, 0x8DB64 - 0x8DB10
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8DB68, 0x8DC08 - 0x8DB68
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8DC0C, 0x8DC90 - 0x8DC0C
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8DC94, 0x8DD64 - 0x8DC94
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8DD68, 0x8DDA0 - 0x8DD68
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8DDA4, 0x8DF4C - 0x8DDA4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8DF50, 0x8DF8C - 0x8DF50
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8DF90, 0x8E048 - 0x8DF90
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8E04C, 0x8E0E0 - 0x8E04C
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_jp.gba", 0x8E0E4, 0x8E1D4 - 0x8E0E4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8E1D8, 0x8E2BC - 0x8E1D8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8E2C0, 0x8E334 - 0x8E2C0
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8E338, 0x8E540 - 0x8E338
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8E544, 0x8E6AC - 0x8E544
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8E6B0, 0x8E8B4 - 0x8E6B0
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8E8B8, 0x8E958 - 0x8E8B8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8E95C, 0x8EAB0 - 0x8E95C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8EAB4, 0x8EB40 - 0x8EAB4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8EB44, 0x8EC90 - 0x8EB44
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8EC94, 0x8ED5C - 0x8EC94
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x8ED60, 0x8EDA4 - 0x8ED60
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EDB0, 0x8EDE0 - 0x8EDB0
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EDEC, 0x8EE88 - 0x8EDEC
-    .word gItemDiscardCannotDiscardTextRef
-    .incbin "baserom_jp.gba", 0x8EE8C, 0x8EEA0 - 0x8EE8C
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EEAC, 0x8EEC0 - 0x8EEAC
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EECC, 0x8EF20 - 0x8EECC
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8EF2C, 0x8F234 - 0x8EF2C
-    .word gText_Fridge_Items
-    .word gText_Fridge_Title
-    .incbin "baserom_jp.gba", 0x8F23C, 0x8F4EC - 0x8F23C
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_jp.gba", 0x8F4F4, 0x8F7BC - 0x8F4F4
+    .incbin "baserom_jp.gba", 0x8F630, 0x8F7BC - 0x8F630
     .word gItemDiscardCursedTextRef
     .incbin "baserom_jp.gba", 0x8F7C0, 0x8FD08 - 0x8F7C0
     .word gItemDiscardCursedTextRef
@@ -2870,30 +2766,78 @@ SetShopMessageText:
     .global SetShopDescriptionText
     .thumb_func
 SetShopDescriptionText:
-    .incbin "baserom_jp.gba", 0xD2360, 0xD295C - 0xD2360
+    .incbin "baserom_jp.gba", 0xD2360, 0xD2738 - 0xD2360
+    .global __20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb
+    .thumb_func
+__20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb:
+    .incbin "baserom_jp.gba", 0xD2738, 0xD2804 - 0xD2738
+    .global DrawFrame__20GameMenuTilemapPanel
+    .thumb_func
+DrawFrame__20GameMenuTilemapPanel:
+    .incbin "baserom_jp.gba", 0xD2804, 0xD295C - 0xD2804
     .word gMenuGridTilePositions
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_jp.gba", 0xD2964, 0xD2DA0 - 0xD2964
+    .incbin "baserom_jp.gba", 0xD2964, 0xD2A5C - 0xD2964
+    .global GetCellIcon__20GameMenuTilemapPanelUi
+    .thumb_func
+GetCellIcon__20GameMenuTilemapPanelUi:
+    .incbin "baserom_jp.gba", 0xD2A5C, 0xD2A70 - 0xD2A5C
+    .global GetHeaderIcon__20GameMenuTilemapPanel
+    .thumb_func
+GetHeaderIcon__20GameMenuTilemapPanel:
+    .incbin "baserom_jp.gba", 0xD2A70, 0xD2A78 - 0xD2A70
+    .global SetCellIcon__20GameMenuTilemapPanelUiPCvUsUi
+    .thumb_func
+SetCellIcon__20GameMenuTilemapPanelUiPCvUsUi:
+    .incbin "baserom_jp.gba", 0xD2A78, 0xD2DA0 - 0xD2A78
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_jp.gba", 0xD2DA4, 0xD30AC - 0xD2DA4
+    .incbin "baserom_jp.gba", 0xD2DA4, 0xD2DB0 - 0xD2DA4
+    .global SetCellIcon__20GameMenuTilemapPanelUiPC23IndexedResourceTileUnitPC26IndexedResourcePaletteBankUi
+    .thumb_func
+SetCellIcon__20GameMenuTilemapPanelUiPC23IndexedResourceTileUnitPC26IndexedResourcePaletteBankUi:
+    .incbin "baserom_jp.gba", 0xD2DB0, 0xD30AC - 0xD2DB0
     .word gMenuGridTilePositions + 4
     .incbin "baserom_jp.gba", 0xD30B0, 0xD3144 - 0xD30B0
     .word gMenuGridTilePositions + 4
     .incbin "baserom_jp.gba", 0xD3148, 0xD31C8 - 0xD3148
     .word gMenuGridTilePositions
-    .incbin "baserom_jp.gba", 0xD31CC, 0xD3258 - 0xD31CC
+    .incbin "baserom_jp.gba", 0xD31CC, 0xD31D4 - 0xD31CC
+    .global ClearCellIcon__20GameMenuTilemapPanelUi
+    .thumb_func
+ClearCellIcon__20GameMenuTilemapPanelUi:
+    .incbin "baserom_jp.gba", 0xD31D4, 0xD3258 - 0xD31D4
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_jp.gba", 0xD325C, 0xD3538 - 0xD325C
+    .incbin "baserom_jp.gba", 0xD325C, 0xD3264 - 0xD325C
+    .global SetHeaderIcon__20GameMenuTilemapPanelPCvUsUi
+    .thumb_func
+SetHeaderIcon__20GameMenuTilemapPanelPCvUsUi:
+    .incbin "baserom_jp.gba", 0xD3264, 0xD3538 - 0xD3264
     .word gMenuGridTilePositions
-    .incbin "baserom_jp.gba", 0xD353C, 0xD3818 - 0xD353C
+    .incbin "baserom_jp.gba", 0xD353C, 0xD3548 - 0xD353C
+    .global SetHeaderIcon__20GameMenuTilemapPanelPC23IndexedResourceTileUnitPC26IndexedResourcePaletteBankUi
+    .thumb_func
+SetHeaderIcon__20GameMenuTilemapPanelPC23IndexedResourceTileUnitPC26IndexedResourcePaletteBankUi:
+    .incbin "baserom_jp.gba", 0xD3548, 0xD3818 - 0xD3548
     .word gMenuGridTilePositions
-    .incbin "baserom_jp.gba", 0xD381C, 0xD389C - 0xD381C
+    .incbin "baserom_jp.gba", 0xD381C, 0xD3828 - 0xD381C
+    .global ClearHeaderIcon__20GameMenuTilemapPanel
+    .thumb_func
+ClearHeaderIcon__20GameMenuTilemapPanel:
+    .incbin "baserom_jp.gba", 0xD3828, 0xD389C - 0xD3828
     .word gMenuGridTilePositions
     .incbin "baserom_jp.gba", 0xD38A0, 0xD38B4 - 0xD38A0
     .word gMenuGridPositions + 4
     .incbin "baserom_jp.gba", 0xD38B8, 0xD38C0 - 0xD38B8
     .word gMenuGridPositions
-    .incbin "baserom_jp.gba", 0xD38C4, 0xD3BF8 - 0xD38C4
+    .incbin "baserom_jp.gba", 0xD38C4, 0xD38D0 - 0xD38C4
+    .global __19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb
+    .thumb_func
+__19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb:
+    .incbin "baserom_jp.gba", 0xD38D0, 0xD3A84 - 0xD38D0
+    .global DrawFrame__19GameMenuSpritePanel
+    .thumb_func
+DrawFrame__19GameMenuSpritePanel:
+    .incbin "baserom_jp.gba", 0xD3A84, 0xD3BF8 - 0xD3A84
     .word gMenuGridTilePositions
     .incbin "baserom_jp.gba", 0xD3BFC, 0xD3C04 - 0xD3BFC
     .word gMenuGridTilePositions + 4
@@ -2901,13 +2845,28 @@ SetShopDescriptionText:
     .word gMenuGridTilePositions + 4
     .incbin "baserom_jp.gba", 0xD3E78, 0xD3E7C - 0xD3E78
     .word gMenuGridTilePositions
-    .incbin "baserom_jp.gba", 0xD3E80, 0xD3F60 - 0xD3E80
+    .global GetCellIcon__19GameMenuSpritePanelUi
+    .thumb_func
+GetCellIcon__19GameMenuSpritePanelUi:
+    .incbin "baserom_jp.gba", 0xD3E80, 0xD3E9C - 0xD3E80
+    .global SetCellIcon__19GameMenuSpritePanelUiPCvUsUi
+    .thumb_func
+SetCellIcon__19GameMenuSpritePanelUiPCvUsUi:
+    .incbin "baserom_jp.gba", 0xD3E9C, 0xD3F60 - 0xD3E9C
     .word gMenuGridTilePositions + 4
     .incbin "baserom_jp.gba", 0xD3F64, 0xD4268 - 0xD3F64
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_jp.gba", 0xD426C, 0xD4550 - 0xD426C
+    .incbin "baserom_jp.gba", 0xD426C, 0xD44BC - 0xD426C
+    .global SetCellQuantity__19GameMenuSpritePanelUiUi
+    .thumb_func
+SetCellQuantity__19GameMenuSpritePanelUiUi:
+    .incbin "baserom_jp.gba", 0xD44BC, 0xD4550 - 0xD44BC
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_jp.gba", 0xD4554, 0xD45C0 - 0xD4554
+    .incbin "baserom_jp.gba", 0xD4554, 0xD4560 - 0xD4554
+    .global ClearCellIcon__19GameMenuSpritePanelUi
+    .thumb_func
+ClearCellIcon__19GameMenuSpritePanelUi:
+    .incbin "baserom_jp.gba", 0xD4560, 0xD45C0 - 0xD4560
     .word gMenuGridTilePositions + 4
     .incbin "baserom_jp.gba", 0xD45C4, 0xD48B0 - 0xD45C4
     .word gMenuGridTilePositions
@@ -2933,29 +2892,103 @@ SetShopDescriptionText:
     .word gMenuGridTilePositions
     .incbin "baserom_jp.gba", 0xD5114, 0xD5120 - 0xD5114
     .word gMenuGridTilePositions + 4
+    .global __23GameSceneMenuCursorDataP23GameSceneMenuCorePrefixUi
+    .thumb_func
+__23GameSceneMenuCursorDataP23GameSceneMenuCorePrefixUi:
     .incbin "baserom_jp.gba", 0xD5124, 0xD51B4 - 0xD5124
     .word gUiHandCursorArchive
+    .global MoveUp__23GameSceneMenuCursorData
+    .thumb_func
+MoveUp__23GameSceneMenuCursorData:
     .incbin "baserom_jp.gba", 0xD51B8, 0xD51EC - 0xD51B8
     .word gMenuGridNavigation
     .incbin "baserom_jp.gba", 0xD51F0, 0xD5238 - 0xD51F0
     .word gMenuGridNavigation
     .incbin "baserom_jp.gba", 0xD523C, 0xD5278 - 0xD523C
     .word gMenuGridNavigation
+    .global MoveDown__23GameSceneMenuCursorData
+    .thumb_func
+MoveDown__23GameSceneMenuCursorData:
     .incbin "baserom_jp.gba", 0xD527C, 0xD52B4 - 0xD527C
     .word gMenuGridNavigation
     .incbin "baserom_jp.gba", 0xD52B8, 0xD5318 - 0xD52B8
     .word gMenuGridNavigation + 4
     .incbin "baserom_jp.gba", 0xD531C, 0xD5370 - 0xD531C
     .word gMenuGridNavigation + 4
+    .global MoveLeft__23GameSceneMenuCursorData
+    .thumb_func
+MoveLeft__23GameSceneMenuCursorData:
     .incbin "baserom_jp.gba", 0xD5374, 0xD53C0 - 0xD5374
     .word gMenuGridNavigation
-    .incbin "baserom_jp.gba", 0xD53C4, 0xD548C - 0xD53C4
+    .incbin "baserom_jp.gba", 0xD53C4, 0xD5444 - 0xD53C4
+    .global MoveRight__23GameSceneMenuCursorData
+    .thumb_func
+MoveRight__23GameSceneMenuCursorData:
+    .incbin "baserom_jp.gba", 0xD5444, 0xD548C - 0xD5444
     .word gMenuGridNavigation
-    .incbin "baserom_jp.gba", 0xD5490, 0xD5B4C - 0xD5490
+    .incbin "baserom_jp.gba", 0xD5490, 0xD54F0 - 0xD5490
+    .global SwitchPanel__23GameSceneMenuCursorData
+    .thumb_func
+SwitchPanel__23GameSceneMenuCursorData:
+    .incbin "baserom_jp.gba", 0xD54F0, 0xD58F8 - 0xD54F0
+    .global GetItemIndex__C23GameSceneMenuCorePrefixii
+    .thumb_func
+GetItemIndex__C23GameSceneMenuCorePrefixii:
+    .incbin "baserom_jp.gba", 0xD58F8, 0xD5910 - 0xD58F8
+    .global __26GameSceneMenuSelectionCoreP18GameStateSaveImage
+    .thumb_func
+__26GameSceneMenuSelectionCoreP18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0xD5910, 0xD5A08 - 0xD5910
+    .global InitializeItemSelectionMenuDisplay
+    .thumb_func
+InitializeItemSelectionMenuDisplay:
+    .incbin "baserom_jp.gba", 0xD5A08, 0xD5A38 - 0xD5A08
+    .global Update__26GameSceneMenuSelectionCore
+    .thumb_func
+Update__26GameSceneMenuSelectionCore:
+    .incbin "baserom_jp.gba", 0xD5A38, 0xD5A70 - 0xD5A38
+    .global __24GameSceneMenuTilemapDataP23GameSceneMenuCorePrefix
+    .thumb_func
+__24GameSceneMenuTilemapDataP23GameSceneMenuCorePrefix:
+    .incbin "baserom_jp.gba", 0xD5A70, 0xD5B4C - 0xD5A70
     .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0xD5B50, 0xD63F4 - 0xD5B50
+    .global _._24GameSceneMenuTilemapData
+    .thumb_func
+_._24GameSceneMenuTilemapData:
+    .incbin "baserom_jp.gba", 0xD5B50, 0xD5D0C - 0xD5B50
+    .global InitializeStorageMenuPageDisplay
+    .thumb_func
+InitializeStorageMenuPageDisplay:
+    .incbin "baserom_jp.gba", 0xD5D0C, 0xD62F4 - 0xD5D0C
+    .global AdvanceStorageMenuPage
+    .thumb_func
+AdvanceStorageMenuPage:
+    .incbin "baserom_jp.gba", 0xD62F4, 0xD6334 - 0xD62F4
+    .global RetreatStorageMenuPage
+    .thumb_func
+RetreatStorageMenuPage:
+    .incbin "baserom_jp.gba", 0xD6334, 0xD6374 - 0xD6334
+    .global __23GameSceneMenuSpriteDataP23GameSceneMenuCorePrefix
+    .thumb_func
+__23GameSceneMenuSpriteDataP23GameSceneMenuCorePrefix:
+    .incbin "baserom_jp.gba", 0xD6374, 0xD63F4 - 0xD6374
     .word gMenuSelectionHighlightArchive
-    .incbin "baserom_jp.gba", 0xD63F8, 0xD69F0 - 0xD63F8
+    .global Show__23GameSceneMenuSpriteDataiUi
+    .thumb_func
+Show__23GameSceneMenuSpriteDataiUi:
+    .incbin "baserom_jp.gba", 0xD63F8, 0xD6444 - 0xD63F8
+    .global Hide__23GameSceneMenuSpriteData
+    .thumb_func
+Hide__23GameSceneMenuSpriteData:
+    .incbin "baserom_jp.gba", 0xD6444, 0xD67C4 - 0xD6444
+    .global GetHighlightedSlot__C23GameSceneMenuSpriteData
+    .thumb_func
+GetHighlightedSlot__C23GameSceneMenuSpriteData:
+    .incbin "baserom_jp.gba", 0xD67C4, 0xD67C8 - 0xD67C4
+    .global GetHighlightedPage__C23GameSceneMenuSpriteData
+    .thumb_func
+GetHighlightedPage__C23GameSceneMenuSpriteData:
+    .incbin "baserom_jp.gba", 0xD67C8, 0xD69F0 - 0xD67C8
     .word gText_ToolStatus_GemOfTruth
     .word gText_ToolStatus_EnergyLabel
     .word gText_ToolStatus_ValueSeparator
@@ -2976,7 +3009,11 @@ SetShopDescriptionText:
     .incbin "baserom_jp.gba", 0xD6D50, 0xD6E50 - 0xD6D50
     .word gText_ToolStatus_RemainingSquaresPrefix
     .word gText_ToolStatus_RemainingSquaresSuffix
-    .incbin "baserom_jp.gba", 0xD6E58, 0xD6F60 - 0xD6E58
+    .incbin "baserom_jp.gba", 0xD6E58, 0xD6E74 - 0xD6E58
+    .global FormatMenuHeldItemDescription
+    .thumb_func
+FormatMenuHeldItemDescription:
+    .incbin "baserom_jp.gba", 0xD6E74, 0xD6F60 - 0xD6E74
     .word gItemStatusWrappedAsPresentTextRef
     .incbin "baserom_jp.gba", 0xD6F64, 0xD6F90 - 0xD6F64
     .word gText_AnimalStatus_Dog
@@ -2996,6 +3033,9 @@ SetShopDescriptionText:
     .incbin "baserom_jp.gba", 0xD7218, 0xD721C - 0xD7218
     .word gText_ItemStatus_BasketDescription
     .word gText_ItemStatus_BasketHoldingSuffix
+    .global FormatMenuRucksackItemDescription
+    .thumb_func
+FormatMenuRucksackItemDescription:
     .incbin "baserom_jp.gba", 0xD7224, 0xD72EC - 0xD7224
     .word gItemStatusWrappedAsPresentTextRef
     .incbin "baserom_jp.gba", 0xD72F0, 0xD7390 - 0xD72F0
@@ -3469,111 +3509,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x8D1A0, 0x8D2C0 - 0x8D1A0
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D2C4, 0x8D314 - 0x8D2C4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D318, 0x8D350 - 0x8D318
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D354, 0x8D36C - 0x8D354
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D370, 0x8D380 - 0x8D370
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D384, 0x8D3AC - 0x8D384
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D3B0, 0x8D3C4 - 0x8D3B0
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D3C8, 0x8D3E0 - 0x8D3C8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D3E4, 0x8D444 - 0x8D3E4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D448, 0x8D574 - 0x8D448
-    .word gText_Fridge_EmptyDescription
-    .incbin "baserom_us.gba", 0x8D578, 0x8D83C - 0x8D578
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D840, 0x8D978 - 0x8D840
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8D97C, 0x8D9BC - 0x8D97C
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8D9C0, 0x8DA50 - 0x8D9C0
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8DA54, 0x8DA74 - 0x8DA54
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8DA78, 0x8DBE4 - 0x8DA78
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8DBE8, 0x8DCA0 - 0x8DBE8
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8DCA4, 0x8DF90 - 0x8DCA4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8DF94, 0x8DFE8 - 0x8DF94
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8DFEC, 0x8E08C - 0x8DFEC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8E090, 0x8E114 - 0x8E090
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E118, 0x8E1E8 - 0x8E118
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8E1EC, 0x8E224 - 0x8E1EC
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E228, 0x8E3D0 - 0x8E228
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8E3D4, 0x8E410 - 0x8E3D4
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E414, 0x8E4CC - 0x8E414
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8E4D0, 0x8E564 - 0x8E4D0
-    .word gText_Fridge_WrappedGiftWarning
-    .incbin "baserom_us.gba", 0x8E568, 0x8E658 - 0x8E568
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8E65C, 0x8E740 - 0x8E65C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8E744, 0x8E7B8 - 0x8E744
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8E7BC, 0x8E9C4 - 0x8E7BC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8E9C8, 0x8EB30 - 0x8E9C8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8EB34, 0x8ED38 - 0x8EB34
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8ED3C, 0x8EDDC - 0x8ED3C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8EDE0, 0x8EF34 - 0x8EDE0
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8EF38, 0x8EFC4 - 0x8EF38
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8EFC8, 0x8F114 - 0x8EFC8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8F118, 0x8F1E0 - 0x8F118
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x8F1E4, 0x8F228 - 0x8F1E4
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F234, 0x8F264 - 0x8F234
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F270, 0x8F30C - 0x8F270
-    .word gItemDiscardCannotDiscardTextRef
-    .incbin "baserom_us.gba", 0x8F310, 0x8F324 - 0x8F310
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F330, 0x8F344 - 0x8F330
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F350, 0x8F3A4 - 0x8F350
-    .word gItemDiscardConfirmTextRef
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F3B0, 0x8F6B8 - 0x8F3B0
-    .word gText_Fridge_Items
-    .word gText_Fridge_Title
-    .incbin "baserom_us.gba", 0x8F6C0, 0x8F970 - 0x8F6C0
-    .word gText_Fridge_Yes
-    .word gText_Fridge_No
-    .incbin "baserom_us.gba", 0x8F978, 0x8FC40 - 0x8F978
+    .incbin "baserom_us.gba", 0x8FAB4, 0x8FC40 - 0x8FAB4
     .word gItemDiscardCursedTextRef
     .incbin "baserom_us.gba", 0x8FC44, 0x9018C - 0x8FC44
     .word gItemDiscardCursedTextRef
@@ -6342,30 +6278,78 @@ SetShopMessageText:
     .global SetShopDescriptionText
     .thumb_func
 SetShopDescriptionText:
-    .incbin "baserom_us.gba", 0xD28D8, 0xD2ED4 - 0xD28D8
+    .incbin "baserom_us.gba", 0xD28D8, 0xD2CB0 - 0xD28D8
+    .global __20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb
+    .thumb_func
+__20GameMenuTilemapPanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb:
+    .incbin "baserom_us.gba", 0xD2CB0, 0xD2D7C - 0xD2CB0
+    .global DrawFrame__20GameMenuTilemapPanel
+    .thumb_func
+DrawFrame__20GameMenuTilemapPanel:
+    .incbin "baserom_us.gba", 0xD2D7C, 0xD2ED4 - 0xD2D7C
     .word gMenuGridTilePositions
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_us.gba", 0xD2EDC, 0xD3318 - 0xD2EDC
+    .incbin "baserom_us.gba", 0xD2EDC, 0xD2FD4 - 0xD2EDC
+    .global GetCellIcon__20GameMenuTilemapPanelUi
+    .thumb_func
+GetCellIcon__20GameMenuTilemapPanelUi:
+    .incbin "baserom_us.gba", 0xD2FD4, 0xD2FE8 - 0xD2FD4
+    .global GetHeaderIcon__20GameMenuTilemapPanel
+    .thumb_func
+GetHeaderIcon__20GameMenuTilemapPanel:
+    .incbin "baserom_us.gba", 0xD2FE8, 0xD2FF0 - 0xD2FE8
+    .global SetCellIcon__20GameMenuTilemapPanelUiPCvUsUi
+    .thumb_func
+SetCellIcon__20GameMenuTilemapPanelUiPCvUsUi:
+    .incbin "baserom_us.gba", 0xD2FF0, 0xD3318 - 0xD2FF0
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_us.gba", 0xD331C, 0xD3624 - 0xD331C
+    .incbin "baserom_us.gba", 0xD331C, 0xD3328 - 0xD331C
+    .global SetCellIcon__20GameMenuTilemapPanelUiPC23IndexedResourceTileUnitPC26IndexedResourcePaletteBankUi
+    .thumb_func
+SetCellIcon__20GameMenuTilemapPanelUiPC23IndexedResourceTileUnitPC26IndexedResourcePaletteBankUi:
+    .incbin "baserom_us.gba", 0xD3328, 0xD3624 - 0xD3328
     .word gMenuGridTilePositions + 4
     .incbin "baserom_us.gba", 0xD3628, 0xD36BC - 0xD3628
     .word gMenuGridTilePositions + 4
     .incbin "baserom_us.gba", 0xD36C0, 0xD3740 - 0xD36C0
     .word gMenuGridTilePositions
-    .incbin "baserom_us.gba", 0xD3744, 0xD37D0 - 0xD3744
+    .incbin "baserom_us.gba", 0xD3744, 0xD374C - 0xD3744
+    .global ClearCellIcon__20GameMenuTilemapPanelUi
+    .thumb_func
+ClearCellIcon__20GameMenuTilemapPanelUi:
+    .incbin "baserom_us.gba", 0xD374C, 0xD37D0 - 0xD374C
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_us.gba", 0xD37D4, 0xD3AB0 - 0xD37D4
+    .incbin "baserom_us.gba", 0xD37D4, 0xD37DC - 0xD37D4
+    .global SetHeaderIcon__20GameMenuTilemapPanelPCvUsUi
+    .thumb_func
+SetHeaderIcon__20GameMenuTilemapPanelPCvUsUi:
+    .incbin "baserom_us.gba", 0xD37DC, 0xD3AB0 - 0xD37DC
     .word gMenuGridTilePositions
-    .incbin "baserom_us.gba", 0xD3AB4, 0xD3D90 - 0xD3AB4
+    .incbin "baserom_us.gba", 0xD3AB4, 0xD3AC0 - 0xD3AB4
+    .global SetHeaderIcon__20GameMenuTilemapPanelPC23IndexedResourceTileUnitPC26IndexedResourcePaletteBankUi
+    .thumb_func
+SetHeaderIcon__20GameMenuTilemapPanelPC23IndexedResourceTileUnitPC26IndexedResourcePaletteBankUi:
+    .incbin "baserom_us.gba", 0xD3AC0, 0xD3D90 - 0xD3AC0
     .word gMenuGridTilePositions
-    .incbin "baserom_us.gba", 0xD3D94, 0xD3E14 - 0xD3D94
+    .incbin "baserom_us.gba", 0xD3D94, 0xD3DA0 - 0xD3D94
+    .global ClearHeaderIcon__20GameMenuTilemapPanel
+    .thumb_func
+ClearHeaderIcon__20GameMenuTilemapPanel:
+    .incbin "baserom_us.gba", 0xD3DA0, 0xD3E14 - 0xD3DA0
     .word gMenuGridTilePositions
     .incbin "baserom_us.gba", 0xD3E18, 0xD3E2C - 0xD3E18
     .word gMenuGridPositions + 4
     .incbin "baserom_us.gba", 0xD3E30, 0xD3E38 - 0xD3E30
     .word gMenuGridPositions
-    .incbin "baserom_us.gba", 0xD3E3C, 0xD4170 - 0xD3E3C
+    .incbin "baserom_us.gba", 0xD3E3C, 0xD3E48 - 0xD3E3C
+    .global __19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb
+    .thumb_func
+__19GameMenuSpritePanelP16HardwareDmaQueueP18HardwareLinkedListUiPCcb:
+    .incbin "baserom_us.gba", 0xD3E48, 0xD3FFC - 0xD3E48
+    .global DrawFrame__19GameMenuSpritePanel
+    .thumb_func
+DrawFrame__19GameMenuSpritePanel:
+    .incbin "baserom_us.gba", 0xD3FFC, 0xD4170 - 0xD3FFC
     .word gMenuGridTilePositions
     .incbin "baserom_us.gba", 0xD4174, 0xD417C - 0xD4174
     .word gMenuGridTilePositions + 4
@@ -6373,13 +6357,28 @@ SetShopDescriptionText:
     .word gMenuGridTilePositions + 4
     .incbin "baserom_us.gba", 0xD43F0, 0xD43F4 - 0xD43F0
     .word gMenuGridTilePositions
-    .incbin "baserom_us.gba", 0xD43F8, 0xD44D8 - 0xD43F8
+    .global GetCellIcon__19GameMenuSpritePanelUi
+    .thumb_func
+GetCellIcon__19GameMenuSpritePanelUi:
+    .incbin "baserom_us.gba", 0xD43F8, 0xD4414 - 0xD43F8
+    .global SetCellIcon__19GameMenuSpritePanelUiPCvUsUi
+    .thumb_func
+SetCellIcon__19GameMenuSpritePanelUiPCvUsUi:
+    .incbin "baserom_us.gba", 0xD4414, 0xD44D8 - 0xD4414
     .word gMenuGridTilePositions + 4
     .incbin "baserom_us.gba", 0xD44DC, 0xD47E0 - 0xD44DC
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_us.gba", 0xD47E4, 0xD4AC8 - 0xD47E4
+    .incbin "baserom_us.gba", 0xD47E4, 0xD4A34 - 0xD47E4
+    .global SetCellQuantity__19GameMenuSpritePanelUiUi
+    .thumb_func
+SetCellQuantity__19GameMenuSpritePanelUiUi:
+    .incbin "baserom_us.gba", 0xD4A34, 0xD4AC8 - 0xD4A34
     .word gMenuGridTilePositions + 4
-    .incbin "baserom_us.gba", 0xD4ACC, 0xD4B38 - 0xD4ACC
+    .incbin "baserom_us.gba", 0xD4ACC, 0xD4AD8 - 0xD4ACC
+    .global ClearCellIcon__19GameMenuSpritePanelUi
+    .thumb_func
+ClearCellIcon__19GameMenuSpritePanelUi:
+    .incbin "baserom_us.gba", 0xD4AD8, 0xD4B38 - 0xD4AD8
     .word gMenuGridTilePositions + 4
     .incbin "baserom_us.gba", 0xD4B3C, 0xD4E28 - 0xD4B3C
     .word gMenuGridTilePositions
@@ -6405,29 +6404,103 @@ SetShopDescriptionText:
     .word gMenuGridTilePositions
     .incbin "baserom_us.gba", 0xD568C, 0xD5698 - 0xD568C
     .word gMenuGridTilePositions + 4
+    .global __23GameSceneMenuCursorDataP23GameSceneMenuCorePrefixUi
+    .thumb_func
+__23GameSceneMenuCursorDataP23GameSceneMenuCorePrefixUi:
     .incbin "baserom_us.gba", 0xD569C, 0xD572C - 0xD569C
     .word gUiHandCursorArchive
+    .global MoveUp__23GameSceneMenuCursorData
+    .thumb_func
+MoveUp__23GameSceneMenuCursorData:
     .incbin "baserom_us.gba", 0xD5730, 0xD5764 - 0xD5730
     .word gMenuGridNavigation
     .incbin "baserom_us.gba", 0xD5768, 0xD57B0 - 0xD5768
     .word gMenuGridNavigation
     .incbin "baserom_us.gba", 0xD57B4, 0xD57F0 - 0xD57B4
     .word gMenuGridNavigation
+    .global MoveDown__23GameSceneMenuCursorData
+    .thumb_func
+MoveDown__23GameSceneMenuCursorData:
     .incbin "baserom_us.gba", 0xD57F4, 0xD582C - 0xD57F4
     .word gMenuGridNavigation
     .incbin "baserom_us.gba", 0xD5830, 0xD5890 - 0xD5830
     .word gMenuGridNavigation + 4
     .incbin "baserom_us.gba", 0xD5894, 0xD58E8 - 0xD5894
     .word gMenuGridNavigation + 4
+    .global MoveLeft__23GameSceneMenuCursorData
+    .thumb_func
+MoveLeft__23GameSceneMenuCursorData:
     .incbin "baserom_us.gba", 0xD58EC, 0xD5938 - 0xD58EC
     .word gMenuGridNavigation
-    .incbin "baserom_us.gba", 0xD593C, 0xD5A04 - 0xD593C
+    .incbin "baserom_us.gba", 0xD593C, 0xD59BC - 0xD593C
+    .global MoveRight__23GameSceneMenuCursorData
+    .thumb_func
+MoveRight__23GameSceneMenuCursorData:
+    .incbin "baserom_us.gba", 0xD59BC, 0xD5A04 - 0xD59BC
     .word gMenuGridNavigation
-    .incbin "baserom_us.gba", 0xD5A08, 0xD60C4 - 0xD5A08
+    .incbin "baserom_us.gba", 0xD5A08, 0xD5A68 - 0xD5A08
+    .global SwitchPanel__23GameSceneMenuCursorData
+    .thumb_func
+SwitchPanel__23GameSceneMenuCursorData:
+    .incbin "baserom_us.gba", 0xD5A68, 0xD5E70 - 0xD5A68
+    .global GetItemIndex__C23GameSceneMenuCorePrefixii
+    .thumb_func
+GetItemIndex__C23GameSceneMenuCorePrefixii:
+    .incbin "baserom_us.gba", 0xD5E70, 0xD5E88 - 0xD5E70
+    .global __26GameSceneMenuSelectionCoreP18GameStateSaveImage
+    .thumb_func
+__26GameSceneMenuSelectionCoreP18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0xD5E88, 0xD5F80 - 0xD5E88
+    .global InitializeItemSelectionMenuDisplay
+    .thumb_func
+InitializeItemSelectionMenuDisplay:
+    .incbin "baserom_us.gba", 0xD5F80, 0xD5FB0 - 0xD5F80
+    .global Update__26GameSceneMenuSelectionCore
+    .thumb_func
+Update__26GameSceneMenuSelectionCore:
+    .incbin "baserom_us.gba", 0xD5FB0, 0xD5FE8 - 0xD5FB0
+    .global __24GameSceneMenuTilemapDataP23GameSceneMenuCorePrefix
+    .thumb_func
+__24GameSceneMenuTilemapDataP23GameSceneMenuCorePrefix:
+    .incbin "baserom_us.gba", 0xD5FE8, 0xD60C4 - 0xD5FE8
     .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0xD60C8, 0xD696C - 0xD60C8
+    .global _._24GameSceneMenuTilemapData
+    .thumb_func
+_._24GameSceneMenuTilemapData:
+    .incbin "baserom_us.gba", 0xD60C8, 0xD6284 - 0xD60C8
+    .global InitializeStorageMenuPageDisplay
+    .thumb_func
+InitializeStorageMenuPageDisplay:
+    .incbin "baserom_us.gba", 0xD6284, 0xD686C - 0xD6284
+    .global AdvanceStorageMenuPage
+    .thumb_func
+AdvanceStorageMenuPage:
+    .incbin "baserom_us.gba", 0xD686C, 0xD68AC - 0xD686C
+    .global RetreatStorageMenuPage
+    .thumb_func
+RetreatStorageMenuPage:
+    .incbin "baserom_us.gba", 0xD68AC, 0xD68EC - 0xD68AC
+    .global __23GameSceneMenuSpriteDataP23GameSceneMenuCorePrefix
+    .thumb_func
+__23GameSceneMenuSpriteDataP23GameSceneMenuCorePrefix:
+    .incbin "baserom_us.gba", 0xD68EC, 0xD696C - 0xD68EC
     .word gMenuSelectionHighlightArchive
-    .incbin "baserom_us.gba", 0xD6970, 0xD6F8C - 0xD6970
+    .global Show__23GameSceneMenuSpriteDataiUi
+    .thumb_func
+Show__23GameSceneMenuSpriteDataiUi:
+    .incbin "baserom_us.gba", 0xD6970, 0xD69BC - 0xD6970
+    .global Hide__23GameSceneMenuSpriteData
+    .thumb_func
+Hide__23GameSceneMenuSpriteData:
+    .incbin "baserom_us.gba", 0xD69BC, 0xD6D3C - 0xD69BC
+    .global GetHighlightedSlot__C23GameSceneMenuSpriteData
+    .thumb_func
+GetHighlightedSlot__C23GameSceneMenuSpriteData:
+    .incbin "baserom_us.gba", 0xD6D3C, 0xD6D40 - 0xD6D3C
+    .global GetHighlightedPage__C23GameSceneMenuSpriteData
+    .thumb_func
+GetHighlightedPage__C23GameSceneMenuSpriteData:
+    .incbin "baserom_us.gba", 0xD6D40, 0xD6F8C - 0xD6D40
     .word gText_ToolStatus_GemOfTruth
     .word gText_ToolStatus_EnergyLabel
     .word gText_ToolStatus_ValueSeparator
@@ -6441,7 +6514,11 @@ SetShopDescriptionText:
     .word gText_ToolStatus_RemainingSquaresSuffix
     .incbin "baserom_us.gba", 0xD71A4, 0xD726C - 0xD71A4
     .word gText_ToolStatus_RemainingSquaresSuffix
-    .incbin "baserom_us.gba", 0xD7270, 0xD7374 - 0xD7270
+    .incbin "baserom_us.gba", 0xD7270, 0xD7288 - 0xD7270
+    .global FormatMenuHeldItemDescription
+    .thumb_func
+FormatMenuHeldItemDescription:
+    .incbin "baserom_us.gba", 0xD7288, 0xD7374 - 0xD7288
     .word gItemStatusWrappedAsPresentTextRef
     .incbin "baserom_us.gba", 0xD7378, 0xD73A4 - 0xD7378
     .word gText_AnimalStatus_Dog
@@ -6462,6 +6539,9 @@ SetShopDescriptionText:
     .word gText_ItemStatus_BasketDescription
     .word gText_ItemStatus_BasketHoldingPrefix
     .word gText_ItemStatus_BasketHoldingSuffix
+    .global FormatMenuRucksackItemDescription
+    .thumb_func
+FormatMenuRucksackItemDescription:
     .incbin "baserom_us.gba", 0xD7644, 0xD770C - 0xD7644
     .word gItemStatusWrappedAsPresentTextRef
     .incbin "baserom_us.gba", 0xD7710, 0xD77B0 - 0xD7710

@@ -63,7 +63,11 @@ InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerC
     .global __lower_bound__H4ZPUiZUiZt4less1ZUiZl_X01T0RCX11X21PX31_X01
     .thumb_func
 __lower_bound__H4ZPUiZUiZt4less1ZUiZl_X01T0RCX11X21PX31_X01:
-    .incbin "baserom_jp.gba", 0xEB3E8, 0xEB65C - 0xEB3E8
+    .incbin "baserom_jp.gba", 0xEB3E8, 0xEB554 - 0xEB3E8
+    .global _._26GameSceneMenuSelectionCore
+    .thumb_func
+_._26GameSceneMenuSelectionCore:
+    .incbin "baserom_jp.gba", 0xEB554, 0xEB65C - 0xEB554
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_jp.gba", 0xEB660, 0xEB69C - 0xEB660
     .word gText_LinkCommunication_SendingGameData
@@ -160,7 +164,11 @@ InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerC
     .global __lower_bound__H4ZPUiZUiZt4less1ZUiZl_X01T0RCX11X21PX31_X01
     .thumb_func
 __lower_bound__H4ZPUiZUiZt4less1ZUiZl_X01T0RCX11X21PX31_X01:
-    .incbin "baserom_us.gba", 0xEB8D8, 0xEBB4C - 0xEB8D8
+    .incbin "baserom_us.gba", 0xEB8D8, 0xEBA44 - 0xEB8D8
+    .global _._26GameSceneMenuSelectionCore
+    .thumb_func
+_._26GameSceneMenuSelectionCore:
+    .incbin "baserom_us.gba", 0xEBA44, 0xEBB4C - 0xEBA44
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_us.gba", 0xEBB50, 0xEBB8C - 0xEBB50
     .word gText_LinkCommunication_SendingGameData

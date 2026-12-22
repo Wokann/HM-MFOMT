@@ -99,7 +99,13 @@ __vt_23YodelRanchShopSceneCore:
     .incbin "baserom_jp.gba", 0xEFD80, 0xEFD8C - 0xEFD80
     .global __vt_19YodelRanchShopScene
 __vt_19YodelRanchShopScene:
-    .incbin "baserom_jp.gba", 0xEFD8C, 0xF0660 - 0xEFD8C
+    .incbin "baserom_jp.gba", 0xEFD8C, 0xEFD9C - 0xEFD8C
+    .global __vt_21RefrigeratorSceneCore
+__vt_21RefrigeratorSceneCore:
+    .incbin "baserom_jp.gba", 0xEFD9C, 0xEFDA8 - 0xEFD9C
+    .global __vt_17RefrigeratorScene
+__vt_17RefrigeratorScene:
+    .incbin "baserom_jp.gba", 0xEFDA8, 0xF0660 - 0xEFDA8
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -199,5 +205,11 @@ __vt_23YodelRanchShopSceneCore:
     .incbin "baserom_us.gba", 0xF0280, 0xF028C - 0xF0280
     .global __vt_19YodelRanchShopScene
 __vt_19YodelRanchShopScene:
-    .incbin "baserom_us.gba", 0xF028C, 0xF0B60 - 0xF028C
+    .incbin "baserom_us.gba", 0xF028C, 0xF029C - 0xF028C
+    .global __vt_21RefrigeratorSceneCore
+__vt_21RefrigeratorSceneCore:
+    .incbin "baserom_us.gba", 0xF029C, 0xF02A8 - 0xF029C
+    .global __vt_17RefrigeratorScene
+__vt_17RefrigeratorScene:
+    .incbin "baserom_us.gba", 0xF02A8, 0xF0B60 - 0xF02A8
 .endif
