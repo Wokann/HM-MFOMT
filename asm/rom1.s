@@ -1,26 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __18WorldSpriteEffectsP14GameObjectBasei
-    .thumb_func
-__18WorldSpriteEffectsP14GameObjectBasei:
-    .incbin "baserom_jp.gba", 0xAFC54, 0xAFF70 - 0xAFC54
-    .global _._18WorldSpriteEffects
-    .thumb_func
-_._18WorldSpriteEffects:
-    .incbin "baserom_jp.gba", 0xAFF70, 0xB000C - 0xAFF70
-    .global Update__18WorldSpriteEffects
-    .thumb_func
-Update__18WorldSpriteEffects:
-    .incbin "baserom_jp.gba", 0xB000C, 0xB009C - 0xB000C
-    .global Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue
-    .thumb_func
-Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
-    .incbin "baserom_jp.gba", 0xB009C, 0xB0318 - 0xB009C
-    .global SpawnWorldSpriteEffect
-    .thumb_func
-SpawnWorldSpriteEffect:
-    .incbin "baserom_jp.gba", 0xB0318, 0xB0414 - 0xB0318
     .global RandomBelow
     .thumb_func
 RandomBelow:
@@ -1449,26 +1429,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __18WorldSpriteEffectsP14GameObjectBasei
-    .thumb_func
-__18WorldSpriteEffectsP14GameObjectBasei:
-    .incbin "baserom_us.gba", 0xB0214, 0xB0530 - 0xB0214
-    .global _._18WorldSpriteEffects
-    .thumb_func
-_._18WorldSpriteEffects:
-    .incbin "baserom_us.gba", 0xB0530, 0xB05CC - 0xB0530
-    .global Update__18WorldSpriteEffects
-    .thumb_func
-Update__18WorldSpriteEffects:
-    .incbin "baserom_us.gba", 0xB05CC, 0xB065C - 0xB05CC
-    .global Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue
-    .thumb_func
-Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
-    .incbin "baserom_us.gba", 0xB065C, 0xB08D8 - 0xB065C
-    .global SpawnWorldSpriteEffect
-    .thumb_func
-SpawnWorldSpriteEffect:
-    .incbin "baserom_us.gba", 0xB08D8, 0xB09D4 - 0xB08D8
     .global RandomBelow
     .thumb_func
 RandomBelow:

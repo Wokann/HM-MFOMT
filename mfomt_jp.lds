@@ -229,6 +229,7 @@ SECTIONS
         src/world_map.o(.text);
         src/world_saved_map.o(.text);
         src/saved_map_graphics.o(.text);
+        src/world_sprite_effects.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -453,6 +454,7 @@ SECTIONS
         src/world_saved_map.o(.rodata);
         src/bachelor_marriage_candidate_data.o(.rodata);
         src/saved_map_graphics.o(.rodata);
+        src/world_sprite_effects.o(.rodata);
         asm/after_saved_map_graphics.o(.rodata);
         src/field_render_runtime_data.o(.rodata);
         src/wedding_date.o(.rodata);

@@ -124,7 +124,11 @@ InsertSavedMapTreeEntry:
     .global __12SavedMapTree
     .thumb_func
 __12SavedMapTree:
-    .incbin "baserom_jp.gba", 0xEC44C, 0xEDA1C - 0xEC44C
+    .incbin "baserom_jp.gba", 0xEC44C, 0xEC488 - 0xEC44C
+    .global __as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames
+    .thumb_func
+__as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames:
+    .incbin "baserom_jp.gba", 0xEC488, 0xEDA1C - 0xEC488
 .else
     .incbin "baserom_us.gba", 0xE9424, 0xE9430 - 0xE9424
     .global FormatUnsignedDecimal
@@ -249,5 +253,9 @@ InsertSavedMapTreeEntry:
     .global __12SavedMapTree
     .thumb_func
 __12SavedMapTree:
-    .incbin "baserom_us.gba", 0xEC93C, 0xEDF0C - 0xEC93C
+    .incbin "baserom_us.gba", 0xEC93C, 0xEC978 - 0xEC93C
+    .global __as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames
+    .thumb_func
+__as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames:
+    .incbin "baserom_us.gba", 0xEC978, 0xEDF0C - 0xEC978
 .endif
