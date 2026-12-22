@@ -1,10 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectChildSchedule
-    .thumb_func
-SelectChildSchedule:
-    .incbin "baserom_jp.gba", 0x3DD08, 0x3DD60 - 0x3DD08
     .global SelectCliffSchedule
     .thumb_func
 SelectCliffSchedule:
@@ -5087,10 +5083,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectChildSchedule
-    .thumb_func
-SelectChildSchedule:
-    .incbin "baserom_us.gba", 0x3DFAC, 0x3E004 - 0x3DFAC
     .global SelectCliffSchedule
     .thumb_func
 SelectCliffSchedule:
