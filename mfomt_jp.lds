@@ -204,6 +204,7 @@ SECTIONS
         src/actor_runtime_data.o(.text);
         src/cursed_tool.o(.text);
         src/map_patch_flags.o(.text);
+        src/event_state.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -403,6 +404,7 @@ SECTIONS
         src/livestock_day_update_data.o(.rodata);
         src/cursed_tool.o(.rodata);
         src/map_patch_flags.o(.rodata);
+        src/event_state.o(.rodata);
         src/fishing_results_data.o(.rodata);
         src/mine_floor_items.o(.rodata);
         src/harvest_sprite.o(.rodata);

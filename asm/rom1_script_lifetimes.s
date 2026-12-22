@@ -96,7 +96,15 @@ SetMode__18JoyBusLinkProtocolUi:
     .word gText_StaminaRecoveryStatus
     .incbin "baserom_jp.gba", 0xEBC00, 0xEBC14 - 0xEBC00
     .word gText_FatigueRecoveryStatus
-    .incbin "baserom_jp.gba", 0xEBC18, 0xEBFF8 - 0xEBC18
+    .incbin "baserom_jp.gba", 0xEBC18, 0xEBE04 - 0xEBC18
+    .global find__H2ZCUsZUs_PX01T0RCX11_PX01
+    .thumb_func
+find__H2ZCUsZUs_PX01T0RCX11_PX01:
+    .incbin "baserom_jp.gba", 0xEBE04, 0xEBE78 - 0xEBE04
+    .global find__H2ZUsZUs_PX01T0RCX11_PX01
+    .thumb_func
+find__H2ZUsZUs_PX01T0RCX11_PX01:
+    .incbin "baserom_jp.gba", 0xEBE78, 0xEBFF8 - 0xEBE78
     .word gText_Calendar_Spring
     .incbin "baserom_jp.gba", 0xEBFFC, 0xEC024 - 0xEBFFC
     .word gText_Calendar_Summer
@@ -201,7 +209,15 @@ SetMode__18JoyBusLinkProtocolUi:
     .word gText_StaminaRecoveryStatus
     .incbin "baserom_us.gba", 0xEC0F0, 0xEC104 - 0xEC0F0
     .word gText_FatigueRecoveryStatus
-    .incbin "baserom_us.gba", 0xEC108, 0xEC4E8 - 0xEC108
+    .incbin "baserom_us.gba", 0xEC108, 0xEC2F4 - 0xEC108
+    .global find__H2ZCUsZUs_PX01T0RCX11_PX01
+    .thumb_func
+find__H2ZCUsZUs_PX01T0RCX11_PX01:
+    .incbin "baserom_us.gba", 0xEC2F4, 0xEC368 - 0xEC2F4
+    .global find__H2ZUsZUs_PX01T0RCX11_PX01
+    .thumb_func
+find__H2ZUsZUs_PX01T0RCX11_PX01:
+    .incbin "baserom_us.gba", 0xEC368, 0xEC4E8 - 0xEC368
     .word gText_Calendar_Spring
     .incbin "baserom_us.gba", 0xEC4EC, 0xEC514 - 0xEC4EC
     .word gText_Calendar_Summer

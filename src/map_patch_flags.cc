@@ -116,5 +116,3 @@ void MapPatchFlags::ClearAll()
 {
     value.reset();
 }
-
-extern char const gEventStateBadAlloc[] = "bad_alloc";

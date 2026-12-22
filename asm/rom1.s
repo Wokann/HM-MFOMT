@@ -1,34 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global HasRegisteredEvents__C14GameEventState
-    .thumb_func
-HasRegisteredEvents__C14GameEventState:
-    .incbin "baserom_jp.gba", 0xA0FA4, 0xA0FB0 - 0xA0FA4
-    .global RegisterEventVariable__14GameEventStateUs
-    .thumb_func
-RegisterEventVariable__14GameEventStateUs:
-    .incbin "baserom_jp.gba", 0xA0FB0, 0xA0FF4 - 0xA0FB0
-    .global RemoveEventVariable__14GameEventStateUs
-    .thumb_func
-RemoveEventVariable__14GameEventStateUs:
-    .incbin "baserom_jp.gba", 0xA0FF4, 0xA1044 - 0xA0FF4
-    .global IsActiveRomanceEvent__C14GameEventStateUs
-    .thumb_func
-IsActiveRomanceEvent__C14GameEventStateUs:
-    .incbin "baserom_jp.gba", 0xA1044, 0xA105C - 0xA1044
-    .global SetActiveRomanceEvent__14GameEventStateUs
-    .thumb_func
-SetActiveRomanceEvent__14GameEventStateUs:
-    .incbin "baserom_jp.gba", 0xA105C, 0xA1060 - 0xA105C
-    .global ClearActiveRomanceEvent__14GameEventStateUs
-    .thumb_func
-ClearActiveRomanceEvent__14GameEventStateUs:
-    .incbin "baserom_jp.gba", 0xA1060, 0xA106C - 0xA1060
-    .global __14GameEventState
-    .thumb_func
-__14GameEventState:
-    .incbin "baserom_jp.gba", 0xA106C, 0xA193C - 0xA106C
     .global __14FishingRecords
     .thumb_func
 __14FishingRecords:
@@ -2547,34 +2519,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global HasRegisteredEvents__C14GameEventState
-    .thumb_func
-HasRegisteredEvents__C14GameEventState:
-    .incbin "baserom_us.gba", 0xA1564, 0xA1570 - 0xA1564
-    .global RegisterEventVariable__14GameEventStateUs
-    .thumb_func
-RegisterEventVariable__14GameEventStateUs:
-    .incbin "baserom_us.gba", 0xA1570, 0xA15B4 - 0xA1570
-    .global RemoveEventVariable__14GameEventStateUs
-    .thumb_func
-RemoveEventVariable__14GameEventStateUs:
-    .incbin "baserom_us.gba", 0xA15B4, 0xA1604 - 0xA15B4
-    .global IsActiveRomanceEvent__C14GameEventStateUs
-    .thumb_func
-IsActiveRomanceEvent__C14GameEventStateUs:
-    .incbin "baserom_us.gba", 0xA1604, 0xA161C - 0xA1604
-    .global SetActiveRomanceEvent__14GameEventStateUs
-    .thumb_func
-SetActiveRomanceEvent__14GameEventStateUs:
-    .incbin "baserom_us.gba", 0xA161C, 0xA1620 - 0xA161C
-    .global ClearActiveRomanceEvent__14GameEventStateUs
-    .thumb_func
-ClearActiveRomanceEvent__14GameEventStateUs:
-    .incbin "baserom_us.gba", 0xA1620, 0xA162C - 0xA1620
-    .global __14GameEventState
-    .thumb_func
-__14GameEventState:
-    .incbin "baserom_us.gba", 0xA162C, 0xA1EFC - 0xA162C
     .global __14FishingRecords
     .thumb_func
 __14FishingRecords:
