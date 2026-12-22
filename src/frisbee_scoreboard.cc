@@ -287,19 +287,25 @@ void FrisbeeScoreboardCore::InitializeDisplay()
             i32 next_lower_tile = first_tile + HeadingWidth;
             u16 * lower = &tilemap[2][HeadingColumn];
             u16 * upper = &tilemap[1][0];
-            // Keep the row start separate so the column is added only after the row is reloaded.
-            asm("" : "+l"(upper));
-            upper += HeadingColumn;
+            // The upper half of a 16-bit tile is zero. Keep the row reload
+            // separate from the column adjustment in agbcp.
+            upper += HeadingColumn + (*upper >> 16);
 
             for (; heading_column < HeadingWidth; ++heading_column) {
                 *upper = first_tile + heading_column;
                 *lower++ = next_lower_tile++;
-                ++upper;
+                // Keep the two row cursors in their original registers.
+                do {
+                    ++upper;
+                } while (0);
             }
         }
         CopyHardwareDma3(tilemap, BG_SCREEN_BLOCKS[31], sizeof(tilemap));
     }
-    IndexedResourceGroupResult arrows = sprite_040.resource.GetGroupData();
+    // Use the frame's group index directly to avoid an extra halfword conversion.
+    IndexedResourceHandle const & handle = sprite_040.resource;
+    IndexedResourceGroupResult arrows =
+        handle.resource->GetGroupData(handle.resolved_resource[handle.current_entry_index].group_index);
     {
         IndexedResourcePaletteBank const * colors = arrows.palettes.data;
         CopyHardwareDma3(colors, OBJ_PLTT_BANKS[obj_palette_collection.GetIndex()], arrows.palettes.GetByteCount());
