@@ -1,43 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global GetFishingAttemptParameters
-    .thumb_func
-GetFishingAttemptParameters:
-    .incbin "baserom_jp.gba", 0xA8AE8, 0xA8B98 - 0xA8AE8
-    .word gFishingBiteDelaySeconds
-    .incbin "baserom_jp.gba", 0xA8B9C, 0xA8BA4 - 0xA8B9C
-    .global SelectFishingCatch
-    .thumb_func
-SelectFishingCatch:
-    .incbin "baserom_jp.gba", 0xA8BA4, 0xA8C30 - 0xA8BA4
-    .word gText_Fishing_NoCatch
-    .word gFishingCatchCategoryWeights
-    .incbin "baserom_jp.gba", 0xA8C38, 0xA8CC8 - 0xA8C38
-    .word gFishingCatchConfigurations + 2
-    .incbin "baserom_jp.gba", 0xA8CCC, 0xA8CD4 - 0xA8CCC
-    .word gFishingCatchConfigurations + 9
-    .incbin "baserom_jp.gba", 0xA8CD8, 0xA8CE0 - 0xA8CD8
-    .word gFishingCatchConfigurations + 16
-    .incbin "baserom_jp.gba", 0xA8CE4, 0xA8D40 - 0xA8CE4
-    .word gFishingCatchConfigurations + 23
-    .incbin "baserom_jp.gba", 0xA8D44, 0xA9114 - 0xA8D44
-    .word gFishingCatchArticleIds
-    .incbin "baserom_jp.gba", 0xA9118, 0xA9174 - 0xA9118
-    .word gFishingCatchConfigurations
-    .incbin "baserom_jp.gba", 0xA9178, 0xA921C - 0xA9178
-    .global GetFishingArea
-    .thumb_func
-GetFishingArea:
-    .incbin "baserom_jp.gba", 0xA921C, 0xA92A8 - 0xA921C
-    .word gFishingAreaBoundaries
-    .incbin "baserom_jp.gba", 0xA92AC, 0xA92C4 - 0xA92AC
-    .global GetTimeOfDayTransitionValue
-    .thumb_func
-GetTimeOfDayTransitionValue:
-    .incbin "baserom_jp.gba", 0xA92C4, 0xA92FC - 0xA92C4
-    .word gTimeOfDayTransitionTables
-    .incbin "baserom_jp.gba", 0xA9300, 0xA930C - 0xA9300
     .global GetMapData
     .thumb_func
 GetMapData:
@@ -1977,43 +1940,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global GetFishingAttemptParameters
-    .thumb_func
-GetFishingAttemptParameters:
-    .incbin "baserom_us.gba", 0xA90A8, 0xA9158 - 0xA90A8
-    .word gFishingBiteDelaySeconds
-    .incbin "baserom_us.gba", 0xA915C, 0xA9164 - 0xA915C
-    .global SelectFishingCatch
-    .thumb_func
-SelectFishingCatch:
-    .incbin "baserom_us.gba", 0xA9164, 0xA91F0 - 0xA9164
-    .word gText_Fishing_NoCatch
-    .word gFishingCatchCategoryWeights
-    .incbin "baserom_us.gba", 0xA91F8, 0xA9288 - 0xA91F8
-    .word gFishingCatchConfigurations + 2
-    .incbin "baserom_us.gba", 0xA928C, 0xA9294 - 0xA928C
-    .word gFishingCatchConfigurations + 9
-    .incbin "baserom_us.gba", 0xA9298, 0xA92A0 - 0xA9298
-    .word gFishingCatchConfigurations + 16
-    .incbin "baserom_us.gba", 0xA92A4, 0xA9300 - 0xA92A4
-    .word gFishingCatchConfigurations + 23
-    .incbin "baserom_us.gba", 0xA9304, 0xA96D4 - 0xA9304
-    .word gFishingCatchArticleIds
-    .incbin "baserom_us.gba", 0xA96D8, 0xA9734 - 0xA96D8
-    .word gFishingCatchConfigurations
-    .incbin "baserom_us.gba", 0xA9738, 0xA97DC - 0xA9738
-    .global GetFishingArea
-    .thumb_func
-GetFishingArea:
-    .incbin "baserom_us.gba", 0xA97DC, 0xA9868 - 0xA97DC
-    .word gFishingAreaBoundaries
-    .incbin "baserom_us.gba", 0xA986C, 0xA9884 - 0xA986C
-    .global GetTimeOfDayTransitionValue
-    .thumb_func
-GetTimeOfDayTransitionValue:
-    .incbin "baserom_us.gba", 0xA9884, 0xA98BC - 0xA9884
-    .word gTimeOfDayTransitionTables
-    .incbin "baserom_us.gba", 0xA98C0, 0xA98CC - 0xA98C0
     .global GetMapData
     .thumb_func
 GetMapData:

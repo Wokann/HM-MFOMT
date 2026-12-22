@@ -221,6 +221,9 @@ SECTIONS
         src/scene_calendar.o(.text);
         src/scene_minigames.o(.text);
         src/name_entry.o(.text);
+        src/fishing.o(.text);
+        src/fishing_area.o(.text);
+        src/time_of_day.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

@@ -1,7 +1,6 @@
 #include "constants/maps.h"
 #include "fishing_area.hh"
-
-extern char const gFishingAreaBadAlloc[] = "bad_alloc";
+#include "actor.hh"
 
 FishingAreaBoundary const gFishingAreaBoundaries[] = {
     { MAP_MOTHERS_HILL_MIDDLE,  33 , 42,  72, 68, FISHING_AREA_MOUNTAIN_LAKE      },
@@ -13,3 +12,22 @@ FishingAreaBoundary const gFishingAreaBoundaries[] = {
     { MAP_MOTHERS_HILL_MIDDLE,  110, 56, 117, 61, FISHING_AREA_HOT_SPRING         },
     { MAP_SOUTH_SIDE_TOWN    ,  32 , 58, 172, 63, FISHING_AREA_DOWNSTREAM         },
 };
+
+// Coordinates are signed pixels / 8; rectangles include both endpoints.
+extern "C" u32 GetFishingArea(Location const & location)
+{
+    u32 result = FISHING_AREA_NONE;
+    i32 x = location.x / 8;
+    i32 y = location.y / 8;
+    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gFishingAreaBoundaries)); ++index) {
+        if (location.map == gFishingAreaBoundaries[index].map_id
+            && x >= gFishingAreaBoundaries[index].minimum_x
+            && x <= gFishingAreaBoundaries[index].maximum_x
+            && y >= gFishingAreaBoundaries[index].minimum_y
+            && y <= gFishingAreaBoundaries[index].maximum_y) {
+            result = gFishingAreaBoundaries[index].area;
+            break;
+        }
+    }
+    return result;
+}

@@ -1,5 +1,11 @@
 #include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/fishing.h"
+#include "constants/food.h"
+#include "constants/products.h"
 #include "fishing.hh"
+
+#include <stddef.h>
 
 #include FOMT_TEXT_INCLUDE(fishing.cc)
 
@@ -392,3 +398,303 @@ FishingCatchConfiguration const gFishingCatchConfigurations[] = {
         { 0, 0, 0, 0, 6, 0, 0 },
     } },
 };
+
+#include "game_state.hh"
+
+#include <stdlib.h>
+
+extern "C" FishingAttemptParameters GetFishingAttemptParameters(Location const & location, GameTime const & time)
+{
+    FishingAttemptParameters result;
+    result.area = GetFishingArea(location);
+    if (result.area == FISHING_AREA_NONE) {
+        result.bite_delay_frames = 0;
+        result.reaction_window_frames = 0;
+    } else {
+        // Inclusive hour ranges: 06-08, 09-16, 17-19, then the remaining hours.
+        u32 period = 3;
+        if (static_cast<u8>(time.GetHour() - 6) <= 2)
+            period = 0;
+        else if (static_cast<u8>(time.GetHour() - 9) <= 7)
+            period = 1;
+        else if (static_cast<u8>(time.GetHour() - 17) <= 2)
+            period = 2;
+        result.bite_delay_frames = gFishingBiteDelaySeconds[result.area][period] * 60;
+        i32 reaction_units = 0;
+        i32 sample = rand() >> 8;
+        switch (result.area) {
+        case FISHING_AREA_MOUNTAIN_LAKE:
+        case FISHING_AREA_UPSTREAM:
+        case FISHING_AREA_GODDESS_POND:
+        case FISHING_AREA_DOWNSTREAM:
+        case FISHING_AREA_SEA:
+        case FISHING_AREA_LAKE_MINE_ENTRANCE:
+        case FISHING_AREA_HOT_SPRING:
+            reaction_units = sample % 6 + 5;
+            break;
+        }
+        result.reaction_window_frames = reaction_units * 6;
+    }
+    return result;
+}
+
+extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, GameStateSaveImage * save)
+{
+    i32 selected = 0;
+    FishingCatchResult result;
+    i8 category = FISHING_CATCH_NONE;
+    i8 roll = (rand() >> 8) % 100;
+    i8 cumulative = 0;
+    for (i32 index = 0; index < FISHING_CATCH_CATEGORY_COUNT; ++index) {
+        u8 weight = gFishingCatchCategoryWeights[area][index];
+        if (static_cast<i8>(weight) > 0) {
+            i32 sum = cumulative + weight;
+            cumulative = sum;
+            if (roll < static_cast<i8>(sum)) {
+                category = index;
+                break;
+            }
+        }
+    }
+
+    i32 first = 0;
+    i32 last = 0;
+    switch (category) {
+    case FISHING_CATCH_SPECIAL_ITEM:
+        last = FISHING_RECORD_MESSAGE_BOTTLE;
+        break;
+    case FISHING_CATCH_JUNK:
+        first = FISHING_RECORD_EMPTY_CAN;
+        last = FISHING_RECORD_BOOTS;
+        break;
+    case FISHING_CATCH_FISH:
+        first = FISHING_RECORD_ROCK_TROUT;
+        last = FISHING_RECORD_LAKE_SMELT;
+        break;
+    case FISHING_CATCH_KING_FISH:
+        first = FISHING_RECORD_JAPANESE_HUCHEN;
+        last = FISHING_RECORD_SQUID;
+        break;
+    default:
+        selected = -1;
+        break;
+    }
+
+    if (selected != -1) {
+        i8 secondary_count = 0;
+        i8 primary_count = 0;
+        i8 const * requirements = nullptr;
+        enum { POOL_SIZE = FISHING_RECORD_LAKE_SMELT - FISHING_RECORD_ROCK_TROUT + 1 };
+        i8 secondary[POOL_SIZE];
+        i8 primary[POOL_SIZE];
+        for (i32 index = 0; index < POOL_SIZE; ++index) {
+            secondary[index] = 0;
+            primary[index] = 0;
+        }
+
+        i32 index = first;
+        if (index < last + 1) {
+            // Each season starts at its own field in the first record.
+            i8 const * const table = reinterpret_cast<i8 const *>(&gFishingCatchConfigurations);
+            u8 season = save->clock.calendar.date.GetSeason();
+            for (; index < last + 1; ++index) {
+                switch (season) {
+                case SEASON_SPRING:
+                    requirements = table
+                        + offsetof(FishingCatchConfiguration, rod_level_by_season[SEASON_SPRING])
+                        + index * sizeof(FishingCatchConfiguration);
+                    break;
+                case SEASON_SUMMER:
+                    requirements = table
+                        + offsetof(FishingCatchConfiguration, rod_level_by_season[SEASON_SUMMER])
+                        + index * sizeof(FishingCatchConfiguration);
+                    break;
+                case SEASON_FALL:
+                    requirements = table
+                        + offsetof(FishingCatchConfiguration, rod_level_by_season[SEASON_FALL])
+                        + index * sizeof(FishingCatchConfiguration);
+                    break;
+                case SEASON_WINTER:
+                    requirements = table
+                        + offsetof(FishingCatchConfiguration, rod_level_by_season[SEASON_WINTER])
+                        + index * sizeof(FishingCatchConfiguration);
+                    break;
+                }
+
+                // The magnitude encodes charge plus one. The sign selects the pool.
+                u8 level = requirements[area];
+                i8 value = requirements[area];
+                if (!value)
+                    continue;
+                if (value < 0)
+                    level = -value;
+                // Subtract in the high byte to retain the unsigned wrap before the signed comparison.
+                level = ((static_cast<u32>(level) << 24) + (255u << 24)) >> 24;
+                if (charge_level == 6 || level == 7)
+                    level = charge_level;
+                if (charge_level != static_cast<i8>(level))
+                    continue;
+                if (requirements[area] > 0) {
+                    primary[primary_count] = index;
+                    ++primary_count;
+                } else if (requirements[area] < 0) {
+                    secondary[secondary_count] = index;
+                    ++secondary_count;
+                }
+            }
+        }
+
+        if (primary_count == 0 && secondary_count == 0) {
+            selected = -1;
+        } else {
+            // Draw 70:30 only when both pools contain a candidate.
+            if (primary_count > 0 && secondary_count > 0) {
+                if ((rand() >> 8) % 100 < 70)
+                    secondary_count = 0;
+                else
+                    primary_count = 0;
+            }
+            if (primary_count > secondary_count) {
+                selected = primary_count;
+                requirements = primary;
+            } else {
+                selected = secondary_count;
+                requirements = secondary;
+            }
+            if (selected > 1)
+                selected = (rand() >> 8) % selected;
+            else
+                selected = 0;
+            selected = requirements[selected];
+
+            switch (selected) {
+            case FISHING_RECORD_POWER_BERRY:
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_POWER_BERRY) != 0)
+                    selected = -1;
+                break;
+            case FISHING_RECORD_MESSAGE_BOTTLE:
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_MESSAGE_BOTTLE) != 0) {
+                    // Keep this rejection branch separate from the other one-time catches.
+                    asm("");
+                    selected = -1;
+                }
+                break;
+            case FISHING_RECORD_JAPANESE_HUCHEN:
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_JAPANESE_HUCHEN) != 0) {
+                    selected = -1;
+                } else {
+                    CookingRecipeRecord recipe;
+                    i32 learned = 0;
+                    for (i32 index = 0; index < save->cooking_recipes.record_count; ++index) {
+                        save->cooking_recipes.CopyRecipe(&recipe, index);
+                        switch (recipe.recipe_id) {
+                        case ITEM_FOOD_SUSHI + 1:
+                        case ITEM_FOOD_SASHIMI + 1:
+                        case ITEM_FOOD_GRILLED_FISH + 1:
+                            if (recipe.learned)
+                                ++learned;
+                            break;
+                        }
+                    }
+                    if (learned <= 2)
+                        selected = -1;
+                }
+                break;
+            case FISHING_RECORD_MONKFISH:
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_MONKFISH) != 0) {
+                    selected = -1;
+                } else {
+                    u8 const hour = save->clock.calendar.time.clock_hour;
+                    if (static_cast<u8>(hour - 8) <= 11)
+                        selected = -1;
+                }
+                break;
+            case FISHING_RECORD_CATFISH:
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_CATFISH) != 0) {
+                    // Keep this rejection branch separate from the other one-time catches.
+                    asm("");
+                    selected = -1;
+                }
+                break;
+            case FISHING_RECORD_CARP:
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_CARP) != 0) {
+                    selected = -1;
+                } else {
+                    u32 shipped = 0;
+                    if (save->farm.shipping_bin.IsDisplayEnabled(PRODUCT_SMALL_FISH))
+                        shipped = save->farm.shipping_bin.GetAmountShipped(PRODUCT_SMALL_FISH);
+                    if (save->farm.shipping_bin.IsDisplayEnabled(PRODUCT_MEDIUM_FISH))
+                        shipped += save->farm.shipping_bin.GetAmountShipped(PRODUCT_MEDIUM_FISH);
+                    if (save->farm.shipping_bin.IsDisplayEnabled(PRODUCT_LARGE_FISH))
+                        shipped += save->farm.shipping_bin.GetAmountShipped(PRODUCT_LARGE_FISH);
+                    if (shipped <= 199)
+                        selected = -1;
+                }
+                break;
+            case FISHING_RECORD_COELACANTH:
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_COELACANTH) != 0) {
+                    selected = -1;
+                } else {
+                    u8 other_kings = save->fishing_records.GetCatchCount(FISHING_RECORD_JAPANESE_HUCHEN) != 0;
+                    if (save->fishing_records.GetCatchCount(FISHING_RECORD_MONKFISH) != 0)
+                        ++other_kings;
+                    if (save->fishing_records.GetCatchCount(FISHING_RECORD_CATFISH) != 0)
+                        ++other_kings;
+                    if (save->fishing_records.GetCatchCount(FISHING_RECORD_CARP) != 0)
+                        ++other_kings;
+                    if (save->fishing_records.GetCatchCount(FISHING_RECORD_SQUID) != 0)
+                        ++other_kings;
+                    if (other_kings <= 4)
+                        selected = -1;
+                }
+                break;
+            case FISHING_RECORD_SQUID:
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_SQUID) != 0
+                    || !save->HasOfferedSmallFishAtBeach())
+                    selected = -1;
+                break;
+            }
+        }
+    }
+
+    if (selected == -1)
+        result.size = 0;
+    else if (selected <= FISHING_RECORD_BOOTS) {
+        if (selected != FISHING_RECORD_POWER_BERRY) {
+            // Materialize the article before reusing its ID for the displayed name.
+            u32 article;
+            Article item(article = gFishingCatchArticleIds[selected]);
+            result.item = RucksackItem(item);
+            result.name = Article(article).GetName();
+            result.size = 0;
+        } else {
+            result.power_berry = true;
+            result.name = save->fishing_records.GetName(FISHING_RECORD_POWER_BERRY);
+            result.size = 0;
+        }
+    } else {
+        result.size = gFishingCatchConfigurations[selected].minimum_size;
+        i32 range = gFishingCatchConfigurations[selected].maximum_size - result.size;
+        if (range > 0)
+            result.size += (rand() >> 8) % (range + 1);
+        u32 food = ITEM_FOOD_LARGE_FISH;
+        if (result.size <= 25)
+            food = ITEM_FOOD_SMALL_FISH;
+        else if (result.size <= 49)
+            food = ITEM_FOOD_MEDIUM_FISH;
+        result.item = RucksackItem(Food(food));
+        result.name = save->fishing_records.GetName(selected);
+        if (selected > FISHING_RECORD_LAKE_SMELT) {
+            result.king_fish = true;
+            result.king_fish_record = selected;
+        }
+    }
+
+    if (selected != -1) {
+        bool first_catch = save->fishing_records.GetMaximumSize(selected) == 0;
+        bool updated = save->fishing_records.RegisterCatch(selected, result.size);
+        if (!first_catch && updated)
+            result.new_size_record = true;
+    }
+    return result;
+}
