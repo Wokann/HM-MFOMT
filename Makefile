@@ -126,7 +126,7 @@ $(addprefix $(BUILD)/src/, \
 $(addprefix $(BUILD)/src/, \
     hardware_linked_list.o hardware_linked_list_lifetimes.o hardware_sound_command_lifetimes.o \
     hardware_blend.o hardware_interrupt_guard.o hardware_blend_tables.o resource_archive.o \
-    hardware_context_commands.o ui_state.o font_draw.o scroll_state.o font_decimal.o): CXXFLAGS += -fno-weak
+    hardware_context_commands.o ui_state.o font_draw.o scroll_state.o font_decimal.o scene_minigames.o): CXXFLAGS += -fno-weak
 $(addprefix $(BUILD)/src/, \
     game_scene.o game_scene_tables.o game_scene_state_tables.o \
     game_scene_controller_tables.o game_world.o game_world_interface.o \

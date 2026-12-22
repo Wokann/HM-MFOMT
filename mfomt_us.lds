@@ -219,6 +219,7 @@ SECTIONS
         src/field_item_data.o(.text);
         src/scene_calendar_core.o(.text);
         src/scene_calendar.o(.text);
+        src/scene_minigames.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -429,6 +430,7 @@ SECTIONS
         src/field_item_records.o(.rodata);
         src/scene_calendar_core.o(.rodata);
         src/scene_calendar.o(.rodata);
+        src/scene_minigames.o(.rodata);
         src/name_entry.o(.rodata);
         src/fishing.o(.rodata);
         src/fishing_area.o(.rodata);

@@ -1,8 +1,184 @@
 #ifndef SCENE_ANIMAL_CARE_MINIGAME_HH
 #define SCENE_ANIMAL_CARE_MINIGAME_HH
 
-#include "prelude.h"
+#include "hardware_blend_owner.hh"
+#include "scene.hh"
+#include "ui_state.hh"
+#include "hardware_context.hh"
+#include "hardware_sound.hh"
+#include "hardware_blend.hh"
+#include "resource_handle.hh"
+#include "smart_ptr.hh"
+#include "ui_text_rows.hh"
+#include "sprite_oam.h"
 
+struct HarvestSpriteAnimalCareSetup {
+    HarvestSpriteAnimalCareSetup() : sprite_variant(2), experience(18) {}
+    u32 sprite_variant;
+    u8 experience;
+};
+
+// Native construction and cleanup visit these eleven handles individually.
+struct AnimalCareMinigameTileHandles {
+    AnimalCareMinigameTileHandles() {}
+    ~AnimalCareMinigameTileHandles();
+    ObjTileCollectionEntry timer;
+    ObjTileCollectionEntry round_banner;
+    ObjTileCollectionEntry unk_10;
+    ObjTileCollectionEntry golden_swirl;
+    ObjTileCollectionEntry feed_marker;
+    ObjTileCollectionEntry feed_cursor;
+    ObjTileCollectionEntry feed;
+    ObjTileCollectionEntry chicken;
+    ObjTileCollectionEntry emotion_bubble;
+    ObjTileCollectionEntry result_score;
+    ObjTileCollectionEntry reaction;
+};
+
+#pragma interface "scene_animal_care_minigame.hh"
+struct HarvestSpriteAnimalCareCore;
+
+struct HarvestSpriteAnimalCareUiScene : AScene {
+    HarvestSpriteAnimalCareUiScene(HarvestSpriteAnimalCareSetup const & setup);
+    virtual ~HarvestSpriteAnimalCareUiScene();
+    virtual SceneTransitionOwner Run();
+    bool Succeeded();
+    u32 GetScore();
+    HarvestSpriteAnimalCareCore * core;
+};
+
+enum AnimalCareChickenPhase {
+    ANIMAL_CARE_CHICKEN_IDLE = 0,
+    ANIMAL_CARE_CHICKEN_WAITING = 1,
+    ANIMAL_CARE_CHICKEN_HUNGRY = 2,
+    ANIMAL_CARE_CHICKEN_ENTERING = 3,
+    ANIMAL_CARE_CHICKEN_LEAVING = 4,
+    ANIMAL_CARE_CHICKEN_OUTSIDE = 5,
+    ANIMAL_CARE_CHICKEN_REENTRY_DELAY = 6,
+};
+
+enum AnimalCareFeedState {
+    ANIMAL_CARE_FEED_IDLE = 0,
+    ANIMAL_CARE_FEED_REQUESTED = 1,
+    ANIMAL_CARE_FEED_HIDDEN = 2,
+};
+
+// The native constructor calls HardwareContext, stores this class's vptr at
+// +4, and owns the resources declared below. Unrecovered RAM fields remain
+// explicit unknown storage. Owned members reproduce the native cleanup order.
+struct HarvestSpriteAnimalCareCore : HardwareContext {
+    HarvestSpriteAnimalCareCore(HarvestSpriteAnimalCareSetup const & setup);
+    bool Succeeded();
+    SceneTransitionOwner Run();
+    void RunInstructions();
+    void WaitForStart();
+    void ResetState();
+    void ConfigureDifficulty();
+
+    // Four-by-two tile buffers: one timer and the result rows.
+    // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
+    UiTextTileBuffer<4> timer_tiles;
+    UiTextTileBuffer<4> result_tiles[3];
+    GameSceneTalkWindowOwner ui_state;
+    SmartPtr<IndexedResourceArchive> start_banner_archive;
+    SmartPtr<IndexedResourceArchive> pause_banner_archive;
+    SmartPtr<IndexedResourceArchive> golden_swirl_archive;
+    SmartPtr<IndexedResourceArchive> actor_archive;
+    SmartPtr<IndexedResourceArchive> feed_archive;
+    SmartPtr<IndexedResourceArchive> emotion_bubble_archive;
+    SmartPtr<IndexedResourceArchive> clear_banner_archive;
+    SmartPtr<IndexedResourceArchive> miss_banner_archive;
+    HardwareBlendOwner blend;
+    HardwareSpriteOamEntry timer_sprite;
+    HardwareSpriteOamEntry result_sprites[3];
+    // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
+    SmartPtr<IndexedResourceHandle> feed_icon_handle;
+    SmartPtr<IndexedResourceSpriteParameters> feed_icon_parameters;
+    IndexedResourceGroupResult feed_icon_group;
+    SmartPtr<IndexedResourceHandle> mistake_icon_handle;
+    SmartPtr<IndexedResourceSpriteParameters> mistake_icon_parameters;
+    IndexedResourceGroupResult mistake_icon_group;
+    SmartPtr<IndexedResourceHandle> round_banner_handle;
+    SmartPtr<IndexedResourceSpriteParameters> round_banner_parameters;
+    IndexedResourceGroupResult round_banner_group;
+    SmartPtr<IndexedResourceHandle> golden_swirl_handle;
+    SmartPtr<IndexedResourceSpriteParameters> golden_swirl_parameters;
+    IndexedResourceGroupResult golden_swirl_group;
+    SmartPtr<IndexedResourceHandle> feed_cursor_handle;
+    SmartPtr<IndexedResourceSpriteParameters> feed_cursor_parameters;
+    IndexedResourceGroupResult feed_cursor_group;
+    SmartPtr<IndexedResourceHandle> feed_marker_handle;
+    SmartPtr<IndexedResourceSpriteParameters> feed_marker_parameters;
+    IndexedResourceGroupResult feed_marker_group;
+    SmartPtr<IndexedResourceHandle> feed_handles[5];
+    SmartPtr<IndexedResourceSpriteParameters> feed_parameters[5];
+    IndexedResourceGroupResult feed_groups[5];
+    SmartPtr<IndexedResourceHandle> chicken_handles[5];
+    SmartPtr<IndexedResourceSpriteParameters> chicken_parameters[5];
+    IndexedResourceGroupResult chicken_groups[5];
+    SmartPtr<IndexedResourceSpriteParameters> slot_marker_parameters[5];
+    SmartPtr<IndexedResourceHandle> emotion_bubble_handles[5];
+    SmartPtr<IndexedResourceSpriteParameters> emotion_bubble_parameters[5];
+    IndexedResourceGroupResult emotion_bubble_groups[5];
+    SmartPtr<IndexedResourceHandle> sprite_7BC_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprite_7BC_parameters;
+    IndexedResourceGroupResult sprite_7BC_group;
+    SmartPtr<IndexedResourceHandle> reaction_handle;
+    SmartPtr<IndexedResourceSpriteParameters> reaction_parameters;
+    IndexedResourceGroupResult reaction_group;
+    HardwareMusicPlayerSlot music_player_0;
+    HardwareMusicPlayerSlot music_player_1;
+    HardwareMusicPlayerSlot music_player_2;
+    HardwareMusicPlayerSlot music_player_3;
+    HardwareMusicPlayerSlot music_player_4;
+    HardwareSoundVSyncCommand sound_vsync;
+    HardwareSoundMainCommand sound_main;
+    u32 phase;
+    u32 animations_paused;
+    u32 result_phase;
+    i32 selection_index;      /* +0x844, indexes the husbandry selection values */
+    AnimalCareChickenPhase chicken_phases[5];
+    i32 timers[5];            /* +0x85C, state timer per slot (1..2 means running) */
+    AnimalCareFeedState feed_states[5];
+    u32 feed_slot_index;          /* +0x884, feeding slot index (5 = none) */
+    AnimalCareMinigameTileHandles tiles;
+    u8 feed_cursor_x;           /* +0x8E0, horizontal position of the feeding cursor */
+    u8 chicken_y[5];
+    u16 wait_intervals[5];
+    u16 chicken_phase_frames[5];
+    u8 feed_action_frames;               /* +0x8FA */
+    u8 unk_8FB;               /* +0x8FB */
+    u16 chicken_reentry_frames[5];
+    u8 counters[5];           /* +0x906, counts up to 0x3C */
+    u8 seconds_remaining;
+    // The round subtracts the five initial arrivals before displaying the count.
+    u8 feeds_counted;
+    u8 feeding_mistakes;
+    u8 target_score;
+    u8 unk_90F;
+    i32 score;
+    u8 feed_action_ready;               /* +0x914 */
+    bool needs_wait_interval[5];
+    u8 chicken_graphics_dirty[5];
+    u8 phase_flags[5];        /* +0x91F, set when a counter wraps */
+    u8 feed_count_pending[5];
+    u8 animation_dirty;
+    u8 show_score_summary;
+    u8 show_result_sprite;
+    bool succeeded;
+    u8 unk_92D[0x930 - 0x92D];
+    u32 sprite_variant;
+    u32 instruction_portrait_index;
+    u8 experience;
+};
+
+struct AnimalCareSpritePosition {
+    u32 x;
+    u32 y;
+};
+
+extern u32 const gAnimalCareInitialSpriteXPositions[5];
+extern AnimalCareSpritePosition const gAnimalCareInitialFeedPositions[5];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Yes[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_No[];
@@ -15,13 +191,31 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Start[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[];
+#if defined(REGION_US)
+extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix[];
+#endif
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary[];
 extern u8 const gAnimalCareFeedSlotXPositions[5];
 extern u16 const gAnimalCareSpriteSelectionResourceIndices[4];
+
+extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i32 frame);
+extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core);
+extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core);
+extern "C" void ToggleAnimalCareAnimationPause(HarvestSpriteAnimalCareCore * core);
+extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
+extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
+
+extern "C" u16 GetAnimalCareSpriteResourceIndex(HarvestSpriteAnimalCareCore * self);
 extern u16 const gAnimalCareFeedResourceIndices[3];
 extern u16 const gAnimalCareChickenResourceIndices[5];
 extern u16 const gAnimalCareTimerResourceIndices[3];
 extern u16 const gAnimalCareInstructionPortraits[7];
+
+extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * core);
+extern u8 const gUiResourcePageMap0[];
+extern u8 const gUiResourcePageMap1[];
+extern u8 const gUiResourcePageTiles[];
+extern u16 const gUiResourcePagePalette[];
 
 #endif // SCENE_ANIMAL_CARE_MINIGAME_HH

@@ -1,7 +1,210 @@
 #ifndef SCENE_WATERING_MINIGAME_HH
 #define SCENE_WATERING_MINIGAME_HH
 
-#include "prelude.h"
+#include "hardware_blend_owner.hh"
+#include "scene.hh"
+#include "ui_state.hh"
+#include "hardware_context.hh"
+#include "hardware_sound.hh"
+#include "hardware_blend.hh"
+#include "resource_handle.hh"
+#include "smart_ptr.hh"
+#include "ui_text_rows.hh"
+#include "sprite_oam.h"
+
+struct WateringMinigameCellPosition {
+    u8 x;
+    u8 y;
+};
+
+struct HarvestSpriteWateringSetup {
+    HarvestSpriteWateringSetup() : sprite_variant(3), experience(15) {}
+    u32 sprite_variant;
+    u8 experience;
+};
+
+// The native constructor visits twelve independent handles in this order.
+// Default construction and reverse destruction follow those real members.
+#pragma interface "scene_watering_minigame.hh"
+struct WateringMinigameTileHandles {
+    WateringMinigameTileHandles();
+    ~WateringMinigameTileHandles();
+    ObjTileCollectionEntry timer;
+    ObjTileCollectionEntry round_banner;
+    ObjTileCollectionEntry cell_effect;
+    ObjTileCollectionEntry seedlings;
+    ObjTileCollectionEntry soil;
+    ObjTileCollectionEntry golden_swirl;
+    ObjTileCollectionEntry emotion_bubble;
+    ObjTileCollectionEntry result_banner;
+    ObjTileCollectionEntry player;
+    ObjTileCollectionEntry actor_shadow;
+    ObjTileCollectionEntry result_score;
+    ObjTileCollectionEntry result_actor;
+};
+
+#pragma interface "scene_watering_minigame.hh"
+// The native constructor calls HardwareContext, stores this class's vptr at
+// +4, and owns the resources declared below. Unrecovered RAM fields remain
+// explicit unknown storage. Owned members reproduce the native cleanup order.
+struct HarvestSpriteWateringCore;
+
+struct HarvestSpriteWateringUiScene : AScene {
+    HarvestSpriteWateringUiScene(HarvestSpriteWateringSetup const & setup);
+    virtual ~HarvestSpriteWateringUiScene();
+    virtual SceneTransitionOwner Run();
+    bool Succeeded();
+    u32 GetScore();
+    HarvestSpriteWateringCore * core;
+};
+
+struct WateringMinigamePlant {
+    u8 end_of_list;
+    u8 watered;
+    u8 cell_index;
+    u8 unk_03;
+};
+
+// Each of the 25 cells keeps separate watered/sparkle animation flags.
+struct WateringMinigameCellAnimationState {
+    u8 watered;
+    u8 sparkling;
+    u8 unk_02[2];
+};
+
+struct HarvestSpriteWateringCore : HardwareContext {
+    enum {
+        GRID_WIDTH = 5,
+        NUM_PLANT_SLOTS = 15,
+    };
+
+    enum MotionState {
+        MOTION_LEFT = 4,
+        MOTION_RIGHT = 5,
+        MOTION_UP = 6,
+        MOTION_DOWN = 7,
+        MOTION_WATER = 8,
+        MOTION_WATER_MISS = 9,
+    };
+
+    HarvestSpriteWateringCore(HarvestSpriteWateringSetup const & setup);
+    bool Succeeded();
+    SceneTransitionOwner Run();
+    void PrepareDisplay();
+    WateringMinigameCellPosition GetCellPosition(u8 index);
+    void TogglePause();
+    void ResetState();
+    void ConfigureDifficulty();
+    void UpdateDirection();
+    void HandleWateringInput();
+    void UpdateMotion();
+    void PrepareRound();
+
+    // Four-by-two tile buffers: one timer and the result rows.
+    // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
+    UiTextTileBuffer<4> timer_tiles;
+    UiTextTileBuffer<4> result_tiles[4];
+    GameSceneTalkWindowOwner ui_state;
+    SmartPtr<IndexedResourceArchive> start_banner_archive;
+    SmartPtr<IndexedResourceArchive> pause_banner_archive;
+    SmartPtr<IndexedResourceArchive> golden_swirl_archive;
+    SmartPtr<IndexedResourceArchive> actor_archive;
+    SmartPtr<IndexedResourceArchive> soil_tile_archive;
+    SmartPtr<IndexedResourceArchive> seedling_archive;
+    SmartPtr<IndexedResourceArchive> emotion_bubble_archive;
+    SmartPtr<IndexedResourceArchive> clear_banner_archive;
+    SmartPtr<IndexedResourceArchive> miss_banner_archive;
+    HardwareBlendOwner blend;
+    HardwareSpriteOamEntry timer_sprite;
+    // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
+    SmartPtr<IndexedResourceHandle> round_banner_handle;
+    SmartPtr<IndexedResourceSpriteParameters> round_banner_parameters;
+    IndexedResourceGroupResult round_banner_group;
+    SmartPtr<IndexedResourceHandle> sprite_578_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprite_578_parameters;
+    IndexedResourceGroupResult sprite_578_group;
+    SmartPtr<IndexedResourceHandle> sprite_5A0_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprite_5A0_parameters;
+    IndexedResourceGroupResult sprite_5A0_group;
+    SmartPtr<IndexedResourceHandle> actor_shadow_handle;
+    SmartPtr<IndexedResourceSpriteParameters> actor_shadow_parameters;
+    IndexedResourceGroupResult actor_shadow_group;
+    SmartPtr<IndexedResourceHandle> sprite_5F0_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprite_5F0_parameters;
+    IndexedResourceGroupResult sprite_5F0_group;
+    SmartPtr<IndexedResourceHandle> sprites_618_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprites_618_parameters[25];
+    IndexedResourceGroupResult sprites_618_group;
+    SmartPtr<IndexedResourceHandle> sprites_6A0_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprites_6A0_parameters[25];
+    IndexedResourceGroupResult sprites_6A0_group;
+    SmartPtr<IndexedResourceHandle> sprite_728_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprite_728_parameters;
+    IndexedResourceGroupResult sprite_728_group;
+    SmartPtr<IndexedResourceHandle> result_banner_handle;
+    SmartPtr<IndexedResourceSpriteParameters> result_banner_parameters;
+    IndexedResourceGroupResult result_banner_group;
+    HardwareSpriteOamEntry result_sprites[4];
+    SmartPtr<IndexedResourceHandle> sprite_798_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprite_798_parameters;
+    IndexedResourceGroupResult sprite_798_group;
+    SmartPtr<IndexedResourceHandle> sprite_7C0_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprite_7C0_parameters;
+    IndexedResourceGroupResult sprite_7C0_group;
+    SmartPtr<IndexedResourceHandle> sprite_7E8_handle;
+    SmartPtr<IndexedResourceSpriteParameters> sprite_7E8_parameters;
+    IndexedResourceGroupResult sprite_7E8_group;
+    HardwareMusicPlayerSlot music_player_0;
+    HardwareMusicPlayerSlot music_player_1;
+    HardwareMusicPlayerSlot music_player_2;
+    HardwareMusicPlayerSlot music_player_3;
+    HardwareMusicPlayerSlot music_player_4;
+    HardwareSoundVSyncCommand sound_vsync;
+    HardwareSoundMainCommand sound_main;
+    WateringMinigameTileHandles tiles;
+    u32 phase;
+    i32 demonstration_state;
+    u32 animations_paused;
+    u32 result_phase;
+    i32 round_index;
+    u32 difficulty_index;
+    u8 sprite_x;
+    u8 sprite_y;
+    u8 cursor_column;
+    u8 cursor_row;
+    i8 cell_offset_x;
+    i8 cell_offset_y;
+    u8 unk_8BA[2];
+    i32 motion_state;
+    u32 watering_motion_state;
+    u8 direction_changed;
+    u8 show_cell_effect;
+    u8 unk_8C6[2];
+    WateringMinigamePlant plants[NUM_PLANT_SLOTS];
+    WateringMinigameCellAnimationState cell_animations[GRID_WIDTH * GRID_WIDTH];
+    u8 input_enabled;
+    u8 watering_order_broken;
+    bool succeeded;
+    u8 show_score_summary;
+    u8 unk_96C;
+    u8 show_result_banner;
+    u8 total_watering_attempt_count;
+    u8 watering_attempt_count;
+    u8 ordered_watering_count;
+    u8 unk_971[3];
+    i32 score;
+    u8 mistake_count;
+    u8 watering_frame;
+    u8 miss_frame;
+    u8 seconds_remaining;
+    u8 target_score;
+    u8 cell_effect_x;
+    u8 cell_effect_y;
+    u8 watered_count;
+    u32 sprite_variant;
+    u32 instruction_portrait_index;
+    u8 experience;
+};
 
 extern char const gText_HarvestSpriteMiniGame_Watering_ExplanationQuestion[];
 extern char const gText_HarvestSpriteMiniGame_Watering_Yes[];
@@ -15,9 +218,17 @@ extern char const gText_HarvestSpriteMiniGame_Watering_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_Watering_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_Watering_Start[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[];
+#if defined(REGION_US)
+extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix[];
+#endif
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[];
 extern u16 const gWateringSpriteMotionResourceIndices[10];
 extern u16 const gWateringInstructionPortraits[7];
+
+extern u8 const gWateringMinigameBg2TilemapLz[];
+extern u8 const gWateringMinigameBg1TilemapLz[];
+extern u8 const gWateringMinigameBgTilesLz[];
+extern u16 const gWateringMinigameBgPalettes[];
 
 #endif // SCENE_WATERING_MINIGAME_HH

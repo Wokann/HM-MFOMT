@@ -1,10 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global Run__27ChickenFestivalContestScene
+    .global Run__19SavedNameEntryScene
     .thumb_func
-Run__27ChickenFestivalContestScene:
-    .incbin "baserom_jp.gba", 0xA83F4, 0xA8988 - 0xA83F4
+Run__19SavedNameEntryScene:
+    .incbin "baserom_jp.gba", 0xA894C, 0xA8988 - 0xA894C
     .word gText_Possessive_Horse
     .incbin "baserom_jp.gba", 0xA898C, 0xA8990 - 0xA898C
     .word gText_Possessive_Cow
@@ -783,7 +783,31 @@ UpdateUiTextStream:
     .word gAnimalCareTimerResourceIndices
     .incbin "baserom_jp.gba", 0xB8694, 0xB86A8 - 0xB8694
     .word gAnimalCareInstructionPortraits
-    .incbin "baserom_jp.gba", 0xB86AC, 0xB894C - 0xB86AC
+    .incbin "baserom_jp.gba", 0xB86AC, 0xB886C - 0xB86AC
+    .global __30HarvestSpriteAnimalCareUiSceneRC28HarvestSpriteAnimalCareSetup
+    .thumb_func
+__30HarvestSpriteAnimalCareUiSceneRC28HarvestSpriteAnimalCareSetup:
+    .incbin "baserom_jp.gba", 0xB886C, 0xB8894 - 0xB886C
+    .global _._30HarvestSpriteAnimalCareUiScene
+    .thumb_func
+_._30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_jp.gba", 0xB8894, 0xB88C4 - 0xB8894
+    .global Run__30HarvestSpriteAnimalCareUiScene
+    .thumb_func
+Run__30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_jp.gba", 0xB88C4, 0xB8900 - 0xB88C4
+    .global Succeeded__30HarvestSpriteAnimalCareUiScene
+    .thumb_func
+Succeeded__30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_jp.gba", 0xB8900, 0xB890C - 0xB8900
+    .global GetScore__30HarvestSpriteAnimalCareUiScene
+    .thumb_func
+GetScore__30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_jp.gba", 0xB890C, 0xB8918 - 0xB890C
+    .global __22ChickenFestivalEntrant
+    .thumb_func
+__22ChickenFestivalEntrant:
+    .incbin "baserom_jp.gba", 0xB8918, 0xB894C - 0xB8918
     .word gText_ChickenFestival_EmptyEntrantName
     .incbin "baserom_jp.gba", 0xB8950, 0xB8D90 - 0xB8950
     .word gActorIndexedResourceArchive
@@ -899,7 +923,23 @@ UpdateUiTextStream:
     .word gPlayerOutfitRedPalette
     .incbin "baserom_jp.gba", 0xC16E8, 0xC1D58 - 0xC16E8
     .word gChickenFestivalResultDecorationPositions
-    .incbin "baserom_jp.gba", 0xC1D5C, 0xC260C - 0xC1D5C
+    .incbin "baserom_jp.gba", 0xC1D5C, 0xC2228 - 0xC1D5C
+    .global __28ChickenFestivalMinigameSceneRC22ChickenFestivalEntrant
+    .thumb_func
+__28ChickenFestivalMinigameSceneRC22ChickenFestivalEntrant:
+    .incbin "baserom_jp.gba", 0xC2228, 0xC2250 - 0xC2228
+    .global _._28ChickenFestivalMinigameScene
+    .thumb_func
+_._28ChickenFestivalMinigameScene:
+    .incbin "baserom_jp.gba", 0xC2250, 0xC2280 - 0xC2250
+    .global HasWon__C28ChickenFestivalMinigameScene
+    .thumb_func
+HasWon__C28ChickenFestivalMinigameScene:
+    .incbin "baserom_jp.gba", 0xC2280, 0xC228C - 0xC2280
+    .global Run__28ChickenFestivalMinigameScene
+    .thumb_func
+Run__28ChickenFestivalMinigameScene:
+    .incbin "baserom_jp.gba", 0xC228C, 0xC260C - 0xC228C
     .word gMinigameStartBannerArchive
     .incbin "baserom_jp.gba", 0xC2610, 0xC2614 - 0xC2610
     .word gMinigamePauseBannerArchive
@@ -964,7 +1004,27 @@ UpdateUiTextStream:
     .word gHarvestingSpriteAnimationOffsets
     .incbin "baserom_jp.gba", 0xC64D8, 0xC64F0 - 0xC64D8
     .word gHarvestingInstructionPortraits
-    .incbin "baserom_jp.gba", 0xC64F4, 0xC6B4C - 0xC64F4
+    .incbin "baserom_jp.gba", 0xC64F4, 0xC66A0 - 0xC64F4
+    .global __30HarvestSpriteHarvestingUiSceneRC28HarvestSpriteHarvestingSetup
+    .thumb_func
+__30HarvestSpriteHarvestingUiSceneRC28HarvestSpriteHarvestingSetup:
+    .incbin "baserom_jp.gba", 0xC66A0, 0xC66C8 - 0xC66A0
+    .global _._30HarvestSpriteHarvestingUiScene
+    .thumb_func
+_._30HarvestSpriteHarvestingUiScene:
+    .incbin "baserom_jp.gba", 0xC66C8, 0xC66F8 - 0xC66C8
+    .global Succeeded__30HarvestSpriteHarvestingUiScene
+    .thumb_func
+Succeeded__30HarvestSpriteHarvestingUiScene:
+    .incbin "baserom_jp.gba", 0xC66F8, 0xC6704 - 0xC66F8
+    .global GetScore__30HarvestSpriteHarvestingUiScene
+    .thumb_func
+GetScore__30HarvestSpriteHarvestingUiScene:
+    .incbin "baserom_jp.gba", 0xC6704, 0xC6714 - 0xC6704
+    .global Run__30HarvestSpriteHarvestingUiScene
+    .thumb_func
+Run__30HarvestSpriteHarvestingUiScene:
+    .incbin "baserom_jp.gba", 0xC6714, 0xC6B4C - 0xC6714
     .word gMinigameStartBannerArchive
     .word gMinigamePauseBannerArchive
     .incbin "baserom_jp.gba", 0xC6B54, 0xC6B58 - 0xC6B54
@@ -1020,7 +1080,27 @@ UpdateUiTextStream:
     .word gWateringSpriteMotionResourceIndices
     .incbin "baserom_jp.gba", 0xCD4D8, 0xCD4EC - 0xCD4D8
     .word gWateringInstructionPortraits
-    .incbin "baserom_jp.gba", 0xCD4F0, 0xCD8D0 - 0xCD4F0
+    .incbin "baserom_jp.gba", 0xCD4F0, 0xCD820 - 0xCD4F0
+    .global __28HarvestSpriteWateringUiSceneRC26HarvestSpriteWateringSetup
+    .thumb_func
+__28HarvestSpriteWateringUiSceneRC26HarvestSpriteWateringSetup:
+    .incbin "baserom_jp.gba", 0xCD820, 0xCD848 - 0xCD820
+    .global _._28HarvestSpriteWateringUiScene
+    .thumb_func
+_._28HarvestSpriteWateringUiScene:
+    .incbin "baserom_jp.gba", 0xCD848, 0xCD878 - 0xCD848
+    .global Succeeded__28HarvestSpriteWateringUiScene
+    .thumb_func
+Succeeded__28HarvestSpriteWateringUiScene:
+    .incbin "baserom_jp.gba", 0xCD878, 0xCD884 - 0xCD878
+    .global GetScore__28HarvestSpriteWateringUiScene
+    .thumb_func
+GetScore__28HarvestSpriteWateringUiScene:
+    .incbin "baserom_jp.gba", 0xCD884, 0xCD894 - 0xCD884
+    .global Run__28HarvestSpriteWateringUiScene
+    .thumb_func
+Run__28HarvestSpriteWateringUiScene:
+    .incbin "baserom_jp.gba", 0xCD894, 0xCD8D0 - 0xCD894
     .global InitializeFarmDegree
     .thumb_func
 InitializeFarmDegree:
@@ -1913,10 +1993,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global Run__27ChickenFestivalContestScene
+    .global Run__19SavedNameEntryScene
     .thumb_func
-Run__27ChickenFestivalContestScene:
-    .incbin "baserom_us.gba", 0xA89B4, 0xA8F48 - 0xA89B4
+Run__19SavedNameEntryScene:
+    .incbin "baserom_us.gba", 0xA8F0C, 0xA8F48 - 0xA8F0C
     .word gText_Possessive_Horse
     .incbin "baserom_us.gba", 0xA8F4C, 0xA8F50 - 0xA8F4C
     .word gText_Possessive_Cow
@@ -2695,7 +2775,31 @@ UpdateUiTextStream:
     .word gAnimalCareTimerResourceIndices
     .incbin "baserom_us.gba", 0xB8C3C, 0xB8C50 - 0xB8C3C
     .word gAnimalCareInstructionPortraits
-    .incbin "baserom_us.gba", 0xB8C54, 0xB8EF4 - 0xB8C54
+    .incbin "baserom_us.gba", 0xB8C54, 0xB8E14 - 0xB8C54
+    .global __30HarvestSpriteAnimalCareUiSceneRC28HarvestSpriteAnimalCareSetup
+    .thumb_func
+__30HarvestSpriteAnimalCareUiSceneRC28HarvestSpriteAnimalCareSetup:
+    .incbin "baserom_us.gba", 0xB8E14, 0xB8E3C - 0xB8E14
+    .global _._30HarvestSpriteAnimalCareUiScene
+    .thumb_func
+_._30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_us.gba", 0xB8E3C, 0xB8E6C - 0xB8E3C
+    .global Run__30HarvestSpriteAnimalCareUiScene
+    .thumb_func
+Run__30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_us.gba", 0xB8E6C, 0xB8EA8 - 0xB8E6C
+    .global Succeeded__30HarvestSpriteAnimalCareUiScene
+    .thumb_func
+Succeeded__30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_us.gba", 0xB8EA8, 0xB8EB4 - 0xB8EA8
+    .global GetScore__30HarvestSpriteAnimalCareUiScene
+    .thumb_func
+GetScore__30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_us.gba", 0xB8EB4, 0xB8EC0 - 0xB8EB4
+    .global __22ChickenFestivalEntrant
+    .thumb_func
+__22ChickenFestivalEntrant:
+    .incbin "baserom_us.gba", 0xB8EC0, 0xB8EF4 - 0xB8EC0
     .word gText_ChickenFestival_EmptyEntrantName
     .incbin "baserom_us.gba", 0xB8EF8, 0xB9338 - 0xB8EF8
     .word gActorIndexedResourceArchive
@@ -2811,7 +2915,23 @@ UpdateUiTextStream:
     .word gPlayerOutfitRedPalette
     .incbin "baserom_us.gba", 0xC1C90, 0xC2300 - 0xC1C90
     .word gChickenFestivalResultDecorationPositions
-    .incbin "baserom_us.gba", 0xC2304, 0xC2BB4 - 0xC2304
+    .incbin "baserom_us.gba", 0xC2304, 0xC27D0 - 0xC2304
+    .global __28ChickenFestivalMinigameSceneRC22ChickenFestivalEntrant
+    .thumb_func
+__28ChickenFestivalMinigameSceneRC22ChickenFestivalEntrant:
+    .incbin "baserom_us.gba", 0xC27D0, 0xC27F8 - 0xC27D0
+    .global _._28ChickenFestivalMinigameScene
+    .thumb_func
+_._28ChickenFestivalMinigameScene:
+    .incbin "baserom_us.gba", 0xC27F8, 0xC2828 - 0xC27F8
+    .global HasWon__C28ChickenFestivalMinigameScene
+    .thumb_func
+HasWon__C28ChickenFestivalMinigameScene:
+    .incbin "baserom_us.gba", 0xC2828, 0xC2834 - 0xC2828
+    .global Run__28ChickenFestivalMinigameScene
+    .thumb_func
+Run__28ChickenFestivalMinigameScene:
+    .incbin "baserom_us.gba", 0xC2834, 0xC2BB4 - 0xC2834
     .word gMinigameStartBannerArchive
     .incbin "baserom_us.gba", 0xC2BB8, 0xC2BBC - 0xC2BB8
     .word gMinigamePauseBannerArchive
@@ -2876,7 +2996,27 @@ UpdateUiTextStream:
     .word gHarvestingSpriteAnimationOffsets
     .incbin "baserom_us.gba", 0xC6A6C, 0xC6A84 - 0xC6A6C
     .word gHarvestingInstructionPortraits
-    .incbin "baserom_us.gba", 0xC6A88, 0xC70E0 - 0xC6A88
+    .incbin "baserom_us.gba", 0xC6A88, 0xC6C34 - 0xC6A88
+    .global __30HarvestSpriteHarvestingUiSceneRC28HarvestSpriteHarvestingSetup
+    .thumb_func
+__30HarvestSpriteHarvestingUiSceneRC28HarvestSpriteHarvestingSetup:
+    .incbin "baserom_us.gba", 0xC6C34, 0xC6C5C - 0xC6C34
+    .global _._30HarvestSpriteHarvestingUiScene
+    .thumb_func
+_._30HarvestSpriteHarvestingUiScene:
+    .incbin "baserom_us.gba", 0xC6C5C, 0xC6C8C - 0xC6C5C
+    .global Succeeded__30HarvestSpriteHarvestingUiScene
+    .thumb_func
+Succeeded__30HarvestSpriteHarvestingUiScene:
+    .incbin "baserom_us.gba", 0xC6C8C, 0xC6C98 - 0xC6C8C
+    .global GetScore__30HarvestSpriteHarvestingUiScene
+    .thumb_func
+GetScore__30HarvestSpriteHarvestingUiScene:
+    .incbin "baserom_us.gba", 0xC6C98, 0xC6CA8 - 0xC6C98
+    .global Run__30HarvestSpriteHarvestingUiScene
+    .thumb_func
+Run__30HarvestSpriteHarvestingUiScene:
+    .incbin "baserom_us.gba", 0xC6CA8, 0xC70E0 - 0xC6CA8
     .word gMinigameStartBannerArchive
     .word gMinigamePauseBannerArchive
     .incbin "baserom_us.gba", 0xC70E8, 0xC70EC - 0xC70E8
@@ -2932,7 +3072,27 @@ UpdateUiTextStream:
     .word gWateringSpriteMotionResourceIndices
     .incbin "baserom_us.gba", 0xCDA58, 0xCDA6C - 0xCDA58
     .word gWateringInstructionPortraits
-    .incbin "baserom_us.gba", 0xCDA70, 0xCDE50 - 0xCDA70
+    .incbin "baserom_us.gba", 0xCDA70, 0xCDDA0 - 0xCDA70
+    .global __28HarvestSpriteWateringUiSceneRC26HarvestSpriteWateringSetup
+    .thumb_func
+__28HarvestSpriteWateringUiSceneRC26HarvestSpriteWateringSetup:
+    .incbin "baserom_us.gba", 0xCDDA0, 0xCDDC8 - 0xCDDA0
+    .global _._28HarvestSpriteWateringUiScene
+    .thumb_func
+_._28HarvestSpriteWateringUiScene:
+    .incbin "baserom_us.gba", 0xCDDC8, 0xCDDF8 - 0xCDDC8
+    .global Succeeded__28HarvestSpriteWateringUiScene
+    .thumb_func
+Succeeded__28HarvestSpriteWateringUiScene:
+    .incbin "baserom_us.gba", 0xCDDF8, 0xCDE04 - 0xCDDF8
+    .global GetScore__28HarvestSpriteWateringUiScene
+    .thumb_func
+GetScore__28HarvestSpriteWateringUiScene:
+    .incbin "baserom_us.gba", 0xCDE04, 0xCDE14 - 0xCDE04
+    .global Run__28HarvestSpriteWateringUiScene
+    .thumb_func
+Run__28HarvestSpriteWateringUiScene:
+    .incbin "baserom_us.gba", 0xCDE14, 0xCDE50 - 0xCDE14
     .global InitializeFarmDegree
     .thumb_func
 InitializeFarmDegree:

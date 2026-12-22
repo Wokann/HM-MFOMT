@@ -171,7 +171,19 @@ __vt_21CalendarTextVariables:
     .incbin "baserom_jp.gba", 0xF02B8, 0xF02C8 - 0xF02B8
     .global __vt_13CalendarScene
 __vt_13CalendarScene:
-    .incbin "baserom_jp.gba", 0xF02C8, 0xF0660 - 0xF02C8
+    .incbin "baserom_jp.gba", 0xF02C8, 0xF02D8 - 0xF02C8
+    .global __vt_26HarvestSpriteWateringScene
+__vt_26HarvestSpriteWateringScene:
+    .incbin "baserom_jp.gba", 0xF02D8, 0xF02E8 - 0xF02D8
+    .global __vt_28HarvestSpriteHarvestingScene
+__vt_28HarvestSpriteHarvestingScene:
+    .incbin "baserom_jp.gba", 0xF02E8, 0xF02F8 - 0xF02E8
+    .global __vt_28HarvestSpriteAnimalCareScene
+__vt_28HarvestSpriteAnimalCareScene:
+    .incbin "baserom_jp.gba", 0xF02F8, 0xF0308 - 0xF02F8
+    .global __vt_27ChickenFestivalContestScene
+__vt_27ChickenFestivalContestScene:
+    .incbin "baserom_jp.gba", 0xF0308, 0xF0660 - 0xF0308
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -343,5 +355,17 @@ __vt_21CalendarTextVariables:
     .incbin "baserom_us.gba", 0xF07B8, 0xF07C8 - 0xF07B8
     .global __vt_13CalendarScene
 __vt_13CalendarScene:
-    .incbin "baserom_us.gba", 0xF07C8, 0xF0B60 - 0xF07C8
+    .incbin "baserom_us.gba", 0xF07C8, 0xF07D8 - 0xF07C8
+    .global __vt_26HarvestSpriteWateringScene
+__vt_26HarvestSpriteWateringScene:
+    .incbin "baserom_us.gba", 0xF07D8, 0xF07E8 - 0xF07D8
+    .global __vt_28HarvestSpriteHarvestingScene
+__vt_28HarvestSpriteHarvestingScene:
+    .incbin "baserom_us.gba", 0xF07E8, 0xF07F8 - 0xF07E8
+    .global __vt_28HarvestSpriteAnimalCareScene
+__vt_28HarvestSpriteAnimalCareScene:
+    .incbin "baserom_us.gba", 0xF07F8, 0xF0808 - 0xF07F8
+    .global __vt_27ChickenFestivalContestScene
+__vt_27ChickenFestivalContestScene:
+    .incbin "baserom_us.gba", 0xF0808, 0xF0B60 - 0xF0808
 .endif
