@@ -1,22 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global Run__19SavedNameEntryScene
-    .thumb_func
-Run__19SavedNameEntryScene:
-    .incbin "baserom_jp.gba", 0xA894C, 0xA8988 - 0xA894C
-    .word gText_Possessive_Horse
-    .incbin "baserom_jp.gba", 0xA898C, 0xA8990 - 0xA898C
-    .word gText_Possessive_Cow
-    .incbin "baserom_jp.gba", 0xA8994, 0xA8998 - 0xA8994
-    .word gText_Possessive_Sheep
-    .incbin "baserom_jp.gba", 0xA899C, 0xA89A0 - 0xA899C
-    .word gText_Possessive_Chicken
-    .incbin "baserom_jp.gba", 0xA89A4, 0xA89A8 - 0xA89A4
-    .word gText_Possessive_Child
-    .incbin "baserom_jp.gba", 0xA89AC, 0xA89B0 - 0xA89AC
-    .word gText_Possessive_Player
-    .incbin "baserom_jp.gba", 0xA89B4, 0xA8AE8 - 0xA89B4
     .global GetFishingAttemptParameters
     .thumb_func
 GetFishingAttemptParameters:
@@ -1993,22 +1977,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global Run__19SavedNameEntryScene
-    .thumb_func
-Run__19SavedNameEntryScene:
-    .incbin "baserom_us.gba", 0xA8F0C, 0xA8F48 - 0xA8F0C
-    .word gText_Possessive_Horse
-    .incbin "baserom_us.gba", 0xA8F4C, 0xA8F50 - 0xA8F4C
-    .word gText_Possessive_Cow
-    .incbin "baserom_us.gba", 0xA8F54, 0xA8F58 - 0xA8F54
-    .word gText_Possessive_Sheep
-    .incbin "baserom_us.gba", 0xA8F5C, 0xA8F60 - 0xA8F5C
-    .word gText_Possessive_Chicken
-    .incbin "baserom_us.gba", 0xA8F64, 0xA8F68 - 0xA8F64
-    .word gText_Possessive_Child
-    .incbin "baserom_us.gba", 0xA8F6C, 0xA8F70 - 0xA8F6C
-    .word gText_Possessive_Player
-    .incbin "baserom_us.gba", 0xA8F74, 0xA90A8 - 0xA8F74
     .global GetFishingAttemptParameters
     .thumb_func
 GetFishingAttemptParameters:

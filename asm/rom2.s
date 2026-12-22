@@ -183,7 +183,10 @@ __vt_28HarvestSpriteAnimalCareScene:
     .incbin "baserom_jp.gba", 0xF02F8, 0xF0308 - 0xF02F8
     .global __vt_27ChickenFestivalContestScene
 __vt_27ChickenFestivalContestScene:
-    .incbin "baserom_jp.gba", 0xF0308, 0xF0660 - 0xF0308
+    .incbin "baserom_jp.gba", 0xF0308, 0xF0318 - 0xF0308
+    .global __vt_19SavedNameEntryScene
+__vt_19SavedNameEntryScene:
+    .incbin "baserom_jp.gba", 0xF0318, 0xF0660 - 0xF0318
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -367,5 +370,8 @@ __vt_28HarvestSpriteAnimalCareScene:
     .incbin "baserom_us.gba", 0xF07F8, 0xF0808 - 0xF07F8
     .global __vt_27ChickenFestivalContestScene
 __vt_27ChickenFestivalContestScene:
-    .incbin "baserom_us.gba", 0xF0808, 0xF0B60 - 0xF0808
+    .incbin "baserom_us.gba", 0xF0808, 0xF0818 - 0xF0808
+    .global __vt_19SavedNameEntryScene
+__vt_19SavedNameEntryScene:
+    .incbin "baserom_us.gba", 0xF0818, 0xF0B60 - 0xF0818
 .endif

@@ -1,8 +1,6 @@
 #include "constants/articles.h"
 #include "fishing.hh"
 
-extern char const gFishingBadAlloc[] = "bad_alloc";
-
 #include FOMT_TEXT_INCLUDE(fishing.cc)
 
 u32 const gFishingCatchArticleIds[] = {

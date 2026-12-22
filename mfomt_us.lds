@@ -220,6 +220,7 @@ SECTIONS
         src/scene_calendar_core.o(.text);
         src/scene_calendar.o(.text);
         src/scene_minigames.o(.text);
+        src/name_entry.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
