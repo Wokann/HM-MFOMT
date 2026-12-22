@@ -1,0 +1,39 @@
+#ifndef CLOCK_FONT_LAYOUT_H
+#define CLOCK_FONT_LAYOUT_H
+
+// Source tiles in clock_status_glyphs. Each season occupies two tiles.
+enum {
+    CLOCK_DIGITS = 0,
+    CLOCK_COLON  = 10,
+    CLOCK_SPRING = 11,
+    CLOCK_SUMMER = 13,
+    CLOCK_FALL   = 15,
+    CLOCK_WINTER = 17,
+    CLOCK_HOUR_LABEL = 28,
+};
+
+#if defined(REGION_JP)
+#define CLOCK_WEEKDAY_WIDTH 1
+enum {
+    CLOCK_WEEKDAYS = 21,
+    CLOCK_WEEKDAY_LEFT = 19,
+    CLOCK_WEEKDAY_RIGHT = 20,
+    MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE = 2,
+};
+#elif defined(REGION_US)
+#define CLOCK_WEEKDAY_WIDTH 3
+enum {
+    CLOCK_WEEKDAYS = 96,
+    MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE = 0,
+};
+#endif
+
+#define CLOCK_HOUR_LABEL_WIDTH 2
+
+enum {
+    MAP_CLOCK_DATE_HOUR_TENS_TILE   = 4 + CLOCK_HOUR_LABEL_WIDTH,
+    MAP_CLOCK_TIME_COLON_TILE       = MAP_CLOCK_DATE_HOUR_TENS_TILE - 2,
+    MAP_CLOCK_TIME_MINUTE_TENS_TILE = MAP_CLOCK_TIME_COLON_TILE + 1,
+};
+
+#endif

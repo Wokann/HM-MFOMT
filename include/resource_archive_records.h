@@ -30,8 +30,10 @@ struct IndexedResourceEntry
 
 EXTERN_C
 extern struct ActorsArchive const gActorIndexedResourceArchive;
+extern struct ClockIndicatorsArchive const gMapClockStatusHudSpriteArchive;
 extern struct HandCursorArchive const gUiHandCursorArchive;
 extern struct IntroSpritesArchive const gIntroSceneSmallIndexedArchive;
+extern struct ObjectIconsArchive const gCommonIndexedResourceArchive;
 EXTERN_C_END
 
 #endif // RESOURCE_ARCHIVE_RECORDS_H

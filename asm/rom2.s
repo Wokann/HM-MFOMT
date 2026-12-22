@@ -279,7 +279,13 @@ __vt_13ControlWidget:
     .incbin "baserom_jp.gba", 0xEF7C8, 0xEF7F4 - 0xEF7C8
     .global __vt_14MainMenuWidget
 __vt_14MainMenuWidget:
-    .incbin "baserom_jp.gba", 0xEF7F4, 0xF0660 - 0xEF7F4
+    .incbin "baserom_jp.gba", 0xEF7F4, 0xEF820 - 0xEF7F4
+    .global __vt_19HardwareDmaCopyLink
+__vt_19HardwareDmaCopyLink:
+    .incbin "baserom_jp.gba", 0xEF820, 0xEF830 - 0xEF820
+    .global __vt_23MapClockStatusHudWidget
+__vt_23MapClockStatusHudWidget:
+    .incbin "baserom_jp.gba", 0xEF830, 0xF0660 - 0xEF830
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -559,5 +565,11 @@ __vt_13ControlWidget:
     .incbin "baserom_us.gba", 0xEFCB8, 0xEFCE4 - 0xEFCB8
     .global __vt_14MainMenuWidget
 __vt_14MainMenuWidget:
-    .incbin "baserom_us.gba", 0xEFCE4, 0xF0B60 - 0xEFCE4
+    .incbin "baserom_us.gba", 0xEFCE4, 0xEFD10 - 0xEFCE4
+    .global __vt_19HardwareDmaCopyLink
+__vt_19HardwareDmaCopyLink:
+    .incbin "baserom_us.gba", 0xEFD10, 0xEFD20 - 0xEFD10
+    .global __vt_23MapClockStatusHudWidget
+__vt_23MapClockStatusHudWidget:
+    .incbin "baserom_us.gba", 0xEFD20, 0xF0B60 - 0xEFD20
 .endif

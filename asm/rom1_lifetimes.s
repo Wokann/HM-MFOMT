@@ -112,7 +112,11 @@ __12MainMenuData:
     .global _._12MainMenuData
     .thumb_func
 _._12MainMenuData:
-    .incbin "baserom_jp.gba", 0xE8C7C, 0xE95B8 - 0xE8C7C
+    .incbin "baserom_jp.gba", 0xE8C7C, 0xE8DB4 - 0xE8C7C
+    .global _._21MapClockStatusHudData
+    .thumb_func
+_._21MapClockStatusHudData:
+    .incbin "baserom_jp.gba", 0xE8DB4, 0xE95B8 - 0xE8DB4
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
     .word gHorseRacePrizeCatalog
@@ -264,7 +268,11 @@ __12MainMenuData:
     .global _._12MainMenuData
     .thumb_func
 _._12MainMenuData:
-    .incbin "baserom_us.gba", 0xE916C, 0xE9AA8 - 0xE916C
+    .incbin "baserom_us.gba", 0xE916C, 0xE92A4 - 0xE916C
+    .global _._21MapClockStatusHudData
+    .thumb_func
+_._21MapClockStatusHudData:
+    .incbin "baserom_us.gba", 0xE92A4, 0xE9AA8 - 0xE92A4
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
     .word gHorseRacePrizeCatalog

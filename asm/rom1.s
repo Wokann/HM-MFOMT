@@ -1,36 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x3C6BC, 0x3C92C - 0x3C6BC
-    .word gMapClockStatusHudSpriteArchive
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x3C934, 0x3C93C - 0x3C934
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3C940, 0x3CEEC - 0x3C940
-    .global UpdateMapClockStatusHudCalendar
-    .thumb_func
-UpdateMapClockStatusHudCalendar:
-    .incbin "baserom_jp.gba", 0x3CEEC, 0x3CFCC - 0x3CEEC
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3CFD0, 0x3D080 - 0x3CFD0
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D084, 0x3D13C - 0x3D084
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D140, 0x3D1D8 - 0x3D140
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D1DC, 0x3D218 - 0x3D1DC
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D21C, 0x3D27C - 0x3D21C
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D280, 0x3D2F0 - 0x3D280
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D2F4, 0x3D334 - 0x3D2F4
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D338, 0x3D360 - 0x3D338
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D364, 0x3D3EC - 0x3D364
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3D3F0, 0x3D6D4 - 0x3D3F0
+    .incbin "baserom_jp.gba", 0x3D57C, 0x3D6D4 - 0x3D57C
     .word gNpcFestivalScheduleDates
     .incbin "baserom_jp.gba", 0x3D6D8, 0x3D834 - 0x3D6D8
     .global InitializeSchedules__13NpcCollectionRC18GameStateSaveImage
@@ -5164,40 +5135,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x3C840, 0x3CA80 - 0x3C840
-    .word gMapClockStatusHudSpriteArchive
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x3CA88, 0x3CA90 - 0x3CA88
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3CA94, 0x3D040 - 0x3CA94
-    .global UpdateMapClockStatusHudCalendar
-    .thumb_func
-UpdateMapClockStatusHudCalendar:
-    .incbin "baserom_us.gba", 0x3D040, 0x3D124 - 0x3D040
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D128, 0x3D168 - 0x3D128
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D16C, 0x3D284 - 0x3D16C
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D288, 0x3D344 - 0x3D288
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D348, 0x3D3E0 - 0x3D348
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D3E4, 0x3D420 - 0x3D3E4
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D424, 0x3D46C - 0x3D424
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D470, 0x3D530 - 0x3D470
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D534, 0x3D598 - 0x3D534
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D59C, 0x3D5D8 - 0x3D59C
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D5DC, 0x3D604 - 0x3D5DC
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D608, 0x3D690 - 0x3D608
-    .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3D694, 0x3D978 - 0x3D694
+    .incbin "baserom_us.gba", 0x3D820, 0x3D978 - 0x3D820
     .word gNpcFestivalScheduleDates
     .incbin "baserom_us.gba", 0x3D97C, 0x3DAD8 - 0x3D97C
     .global InitializeSchedules__13NpcCollectionRC18GameStateSaveImage
