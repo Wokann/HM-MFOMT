@@ -1,93 +1,43 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x3F824, 0x40510 - 0x3F824
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40514, 0x40560 - 0x40514
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40564, 0x405B0 - 0x40564
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x405B4, 0x4062C - 0x405B4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40630, 0x406C4 - 0x40630
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x406C8, 0x406E0 - 0x406C8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x406E4, 0x40700 - 0x406E4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40704, 0x40794 - 0x40704
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40798, 0x407B0 - 0x40798
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x407B4, 0x407CC - 0x407B4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x407D0, 0x407EC - 0x407D0
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x407F0, 0x40894 - 0x407F0
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40898, 0x408B0 - 0x40898
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x408B4, 0x408CC - 0x408B4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x408D0, 0x408E8 - 0x408D0
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x408EC, 0x40904 - 0x408EC
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40908, 0x40970 - 0x40908
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40974, 0x40994 - 0x40974
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40998, 0x40A14 - 0x40998
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40A18, 0x40A30 - 0x40A18
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40A34, 0x40A50 - 0x40A34
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40A54, 0x40AE4 - 0x40A54
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40AE8, 0x40B00 - 0x40AE8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40B04, 0x40B1C - 0x40B04
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40B20, 0x40B3C - 0x40B20
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40B40, 0x40BE4 - 0x40B40
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40BE8, 0x40C00 - 0x40BE8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40C04, 0x40C1C - 0x40C04
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40C20, 0x40C38 - 0x40C20
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40C3C, 0x40C58 - 0x40C3C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40C5C, 0x40D14 - 0x40C5C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40D18, 0x40D2C - 0x40D18
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40D30, 0x40D48 - 0x40D30
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40D4C, 0x40D64 - 0x40D4C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40D68, 0x40D80 - 0x40D68
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40D84, 0x40DA0 - 0x40D84
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x40DA4, 0x41074 - 0x40DA4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x41078, 0x433B0 - 0x41078
-    .word gCookingFestivalDishCategoryRatingThresholds
-    .incbin "baserom_jp.gba", 0x433B4, 0x43428 - 0x433B4
-    .word gThomasStockingGiftSelectionWeights
-    .incbin "baserom_jp.gba", 0x4342C, 0x43454 - 0x4342C
-    .word gSpouseGiftArticleSelectionEntries
-    .incbin "baserom_jp.gba", 0x43458, 0x435A8 - 0x43458
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x435AC, 0x43F3C - 0x435AC
-    .word gFarmHouseBedXPositions
-    .incbin "baserom_jp.gba", 0x43F40, 0x44DF0 - 0x43F40
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_jp.gba", 0x44DF4, 0x50AB4 - 0x44DF4
+    .incbin "baserom_jp.gba", 0x459F8, 0x45D80 - 0x459F8
+    .global VarGet__12ScriptEngineUi
+    .thumb_func
+VarGet__12ScriptEngineUi:
+    .incbin "baserom_jp.gba", 0x45D80, 0x4A154 - 0x45D80
+    .global VarSet__12ScriptEngineUii
+    .thumb_func
+VarSet__12ScriptEngineUii:
+    .incbin "baserom_jp.gba", 0x4A154, 0x50410 - 0x4A154
+    .global CanStoreScriptTool
+    .thumb_func
+CanStoreScriptTool:
+    .incbin "baserom_jp.gba", 0x50410, 0x50494 - 0x50410
+    .global CanStoreScriptFood
+    .thumb_func
+CanStoreScriptFood:
+    .incbin "baserom_jp.gba", 0x50494, 0x504EC - 0x50494
+    .global CanStoreScriptArticle
+    .thumb_func
+CanStoreScriptArticle:
+    .incbin "baserom_jp.gba", 0x504EC, 0x50544 - 0x504EC
+    .global HasScriptArticle
+    .thumb_func
+HasScriptArticle:
+    .incbin "baserom_jp.gba", 0x50544, 0x505D8 - 0x50544
+    .global HasScriptFood
+    .thumb_func
+HasScriptFood:
+    .incbin "baserom_jp.gba", 0x505D8, 0x5066C - 0x505D8
+    .global HasScriptTool
+    .thumb_func
+HasScriptTool:
+    .incbin "baserom_jp.gba", 0x5066C, 0x506F0 - 0x5066C
+    .global GetScriptAnimal
+    .thumb_func
+GetScriptAnimal:
+    .incbin "baserom_jp.gba", 0x506F0, 0x50AB4 - 0x506F0
     .global Clear2DGfxBuffer
     .thumb_func
 Clear2DGfxBuffer:
@@ -215,7 +165,11 @@ DrawUiTextWindowBorder:
     .word gText_FrisbeeScoreboard_ContestantNames - 13
     .incbin "baserom_jp.gba", 0x53F5C, 0x53F7C - 0x53F5C
     .word gText_Frisbee_TournamentScoreboard
-    .incbin "baserom_jp.gba", 0x53F80, 0x54550 - 0x53F80
+    .incbin "baserom_jp.gba", 0x53F80, 0x544AC - 0x53F80
+    .global Generate__23AnimalFestivalOpponentsUi
+    .thumb_func
+Generate__23AnimalFestivalOpponentsUi:
+    .incbin "baserom_jp.gba", 0x544AC, 0x54550 - 0x544AC
     .word gAnimalFestivalRankingScoreTable
     .incbin "baserom_jp.gba", 0x54554, 0x54990 - 0x54554
     .word gActorIndexedResourceArchive
@@ -295,7 +249,11 @@ DrawUiTextWindowBorder:
     .word gPlayerOutfitRedPalette
     .incbin "baserom_jp.gba", 0x59148, 0x5922C - 0x59148
     .word gPlayerOutfitBluePalette
-    .incbin "baserom_jp.gba", 0x59230, 0x5A924 - 0x59230
+    .incbin "baserom_jp.gba", 0x59230, 0x5A804 - 0x59230
+    .global PrepareHorseRaceEntries
+    .thumb_func
+PrepareHorseRaceEntries:
+    .incbin "baserom_jp.gba", 0x5A804, 0x5A924 - 0x5A804
     .word gAnimalFestivalRandomRangePairs
     .incbin "baserom_jp.gba", 0x5A928, 0x5A9DC - 0x5A928
     .word gAnimalFestivalRandomRangePairs + 12
@@ -2521,7 +2479,15 @@ WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState:
 __22CookingRecipeInventory:
     .incbin "baserom_jp.gba", 0x9F204, 0x9F28C - 0x9F204
     .word gCookingRecipeDefinitions
-    .incbin "baserom_jp.gba", 0x9F290, 0x9F450 - 0x9F290
+    .incbin "baserom_jp.gba", 0x9F290, 0x9F2D0 - 0x9F290
+    .global CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi
+    .thumb_func
+CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi:
+    .incbin "baserom_jp.gba", 0x9F2D0, 0x9F3A4 - 0x9F2D0
+    .global CountLearnedRecipes__C22CookingRecipeInventory
+    .thumb_func
+CountLearnedRecipes__C22CookingRecipeInventory:
+    .incbin "baserom_jp.gba", 0x9F3A4, 0x9F450 - 0x9F3A4
     .global CountLearnedFoodRecipes__C22CookingRecipeInventory
     .thumb_func
 CountLearnedFoodRecipes__C22CookingRecipeInventory:
@@ -2537,7 +2503,11 @@ InitializeMoneyAccount:
     .global AddMoneyToAccount
     .thumb_func
 AddMoneyToAccount:
-    .incbin "baserom_jp.gba", 0x9F574, 0x9F754 - 0x9F574
+    .incbin "baserom_jp.gba", 0x9F574, 0x9F66C - 0x9F574
+    .global SubtractMoneyFromAccount
+    .thumb_func
+SubtractMoneyFromAccount:
+    .incbin "baserom_jp.gba", 0x9F66C, 0x9F754 - 0x9F66C
     .global StartMoneyAccountDay
     .thumb_func
 StartMoneyAccountDay:
@@ -2559,7 +2529,11 @@ SetLocation__5ActorRC13ActorLocation:
 GetName__C6Animal:
     .incbin "baserom_jp.gba", 0x9FBA0, 0x9FBB8 - 0x9FBA0
     .word gText_Animal_Unnamed
-    .incbin "baserom_jp.gba", 0x9FBBC, 0x9FBCC - 0x9FBBC
+    .incbin "baserom_jp.gba", 0x9FBBC, 0x9FBC4 - 0x9FBBC
+    .global IsFestivalWinner__C6Animal
+    .thumb_func
+IsFestivalWinner__C6Animal:
+    .incbin "baserom_jp.gba", 0x9FBC4, 0x9FBCC - 0x9FBC4
     .global GetAge__C6Animal
     .thumb_func
 GetAge__C6Animal:
@@ -2876,13 +2850,25 @@ ResetWildDogRuntimeState:
     .global __15CursedToolState
     .thumb_func
 __15CursedToolState:
-    .incbin "baserom_jp.gba", 0xA0AF4, 0xA0CDC - 0xA0AF4
+    .incbin "baserom_jp.gba", 0xA0AF4, 0xA0CB4 - 0xA0AF4
+    .global IsCursed__C15CursedToolStateUi
+    .thumb_func
+IsCursed__C15CursedToolStateUi:
+    .incbin "baserom_jp.gba", 0xA0CB4, 0xA0CDC - 0xA0CB4
     .global HaveFoundAllTools__C15CursedToolState
     .thumb_func
 HaveFoundAllTools__C15CursedToolState:
     .incbin "baserom_jp.gba", 0xA0CDC, 0xA0DB8 - 0xA0CDC
     .word gCursedToolProgressLimits
-    .incbin "baserom_jp.gba", 0xA0DBC, 0xA0E64 - 0xA0DBC
+    .incbin "baserom_jp.gba", 0xA0DBC, 0xA0DF4 - 0xA0DBC
+    .global AdvanceEquippedDays__15CursedToolStateUi
+    .thumb_func
+AdvanceEquippedDays__15CursedToolStateUi:
+    .incbin "baserom_jp.gba", 0xA0DF4, 0xA0E24 - 0xA0DF4
+    .global AttemptChurchRemoval__15CursedToolStateUi
+    .thumb_func
+AttemptChurchRemoval__15CursedToolStateUi:
+    .incbin "baserom_jp.gba", 0xA0E24, 0xA0E64 - 0xA0E24
     .global AdvanceToolUses__15CursedToolStateUi
     .thumb_func
 AdvanceToolUses__15CursedToolStateUi:
@@ -2907,7 +2893,11 @@ Set__13MapPatchFlagsUi:
     .global Clear__13MapPatchFlagsUi
     .thumb_func
 Clear__13MapPatchFlagsUi:
-    .incbin "baserom_jp.gba", 0xA0F80, 0xA0FA4 - 0xA0F80
+    .incbin "baserom_jp.gba", 0xA0F80, 0xA0F9C - 0xA0F80
+    .global ClearAll__13MapPatchFlags
+    .thumb_func
+ClearAll__13MapPatchFlags:
+    .incbin "baserom_jp.gba", 0xA0F9C, 0xA0FA4 - 0xA0F9C
     .global HasRegisteredEvents__C14GameEventState
     .thumb_func
 HasRegisteredEvents__C14GameEventState:
@@ -2923,7 +2913,23 @@ __14GameEventState:
     .global __14FishingRecords
     .thumb_func
 __14FishingRecords:
-    .incbin "baserom_jp.gba", 0xA193C, 0xA1A50 - 0xA193C
+    .incbin "baserom_jp.gba", 0xA193C, 0xA1990 - 0xA193C
+    .global HasCaughtEveryFishSpecies__C14FishingRecords
+    .thumb_func
+HasCaughtEveryFishSpecies__C14FishingRecords:
+    .incbin "baserom_jp.gba", 0xA1990, 0xA19B0 - 0xA1990
+    .global GetTotalFishCaught__C14FishingRecords
+    .thumb_func
+GetTotalFishCaught__C14FishingRecords:
+    .incbin "baserom_jp.gba", 0xA19B0, 0xA19E0 - 0xA19B0
+    .global GetCatchCount__C14FishingRecordsUi
+    .thumb_func
+GetCatchCount__C14FishingRecordsUi:
+    .incbin "baserom_jp.gba", 0xA19E0, 0xA19E8 - 0xA19E0
+    .global GetMaximumSize__C14FishingRecordsUi
+    .thumb_func
+GetMaximumSize__C14FishingRecordsUi:
+    .incbin "baserom_jp.gba", 0xA19E8, 0xA1A50 - 0xA19E8
     .word gFishingRecordNames
     .global __14MineFloorState
     .thumb_func
@@ -3026,11 +3032,47 @@ GetLocation__C3Npc:
     .global GetFriendship__C3Npc
     .thumb_func
 GetFriendship__C3Npc:
-    .incbin "baserom_jp.gba", 0xA2F10, 0xA2F3C - 0xA2F10
+    .incbin "baserom_jp.gba", 0xA2F10, 0xA2F14 - 0xA2F10
+    .global GetDaysSinceLastSpoken__C3Npc
+    .thumb_func
+GetDaysSinceLastSpoken__C3Npc:
+    .incbin "baserom_jp.gba", 0xA2F14, 0xA2F1C - 0xA2F14
+    .global HasBeenGiftedToday__C3Npc
+    .thumb_func
+HasBeenGiftedToday__C3Npc:
+    .incbin "baserom_jp.gba", 0xA2F1C, 0xA2F24 - 0xA2F1C
+    .global HasBeenSpokenToToday__C3Npc
+    .thumb_func
+HasBeenSpokenToToday__C3Npc:
+    .incbin "baserom_jp.gba", 0xA2F24, 0xA2F2C - 0xA2F24
+    .global HasBeenSpokenToJustNow__C3Npc
+    .thumb_func
+HasBeenSpokenToJustNow__C3Npc:
+    .incbin "baserom_jp.gba", 0xA2F2C, 0xA2F34 - 0xA2F2C
+    .global HasBeenMet__C3Npc
+    .thumb_func
+HasBeenMet__C3Npc:
+    .incbin "baserom_jp.gba", 0xA2F34, 0xA2F3C - 0xA2F34
     .global SetLocation__3NpcRC13ActorLocation
     .thumb_func
 SetLocation__3NpcRC13ActorLocation:
-    .incbin "baserom_jp.gba", 0xA2F3C, 0xA2FB0 - 0xA2F3C
+    .incbin "baserom_jp.gba", 0xA2F3C, 0xA2F44 - 0xA2F3C
+    .global AddFriendship__3Npci
+    .thumb_func
+AddFriendship__3Npci:
+    .incbin "baserom_jp.gba", 0xA2F44, 0xA2F6C - 0xA2F44
+    .global SetFriendship__3Npci
+    .thumb_func
+SetFriendship__3Npci:
+    .incbin "baserom_jp.gba", 0xA2F6C, 0xA2F70 - 0xA2F6C
+    .global SetSpokenTo__3Npc
+    .thumb_func
+SetSpokenTo__3Npc:
+    .incbin "baserom_jp.gba", 0xA2F70, 0xA2FA0 - 0xA2F70
+    .global SetGifted__3Npc
+    .thumb_func
+SetGifted__3Npc:
+    .incbin "baserom_jp.gba", 0xA2FA0, 0xA2FB0 - 0xA2FA0
     .global SetChangedLocation__3Npc
     .thumb_func
 SetChangedLocation__3Npc:
@@ -3046,7 +3088,15 @@ GetRivalEventCount__C8Bachelor:
     .global GetDaysSinceRivalEvent__C8Bachelor
     .thumb_func
 GetDaysSinceRivalEvent__C8Bachelor:
-    .incbin "baserom_jp.gba", 0xA3088, 0xA3230 - 0xA3088
+    .incbin "baserom_jp.gba", 0xA3088, 0xA3098 - 0xA3088
+    .global AddLove__8Bachelori
+    .thumb_func
+AddLove__8Bachelori:
+    .incbin "baserom_jp.gba", 0xA3098, 0xA30C8 - 0xA3098
+    .global SetLove__8Bachelori
+    .thumb_func
+SetLove__8Bachelori:
+    .incbin "baserom_jp.gba", 0xA30C8, 0xA3230 - 0xA30C8
     .global GetCurrentTask__C13HarvestSprite
     .thumb_func
 GetCurrentTask__C13HarvestSprite:
@@ -3058,11 +3108,27 @@ GetWorkDaysLeft__C13HarvestSprite:
     .global GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task
     .thumb_func
 GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task:
-    .incbin "baserom_jp.gba", 0xA3240, 0xA3270 - 0xA3240
+    .incbin "baserom_jp.gba", 0xA3240, 0xA3254 - 0xA3240
+    .global HasPlayedMinigameToday__C13HarvestSprite
+    .thumb_func
+HasPlayedMinigameToday__C13HarvestSprite:
+    .incbin "baserom_jp.gba", 0xA3254, 0xA325C - 0xA3254
+    .global GetMinigameExp__C13HarvestSpriteQ213HarvestSprite4Task
+    .thumb_func
+GetMinigameExp__C13HarvestSpriteQ213HarvestSprite4Task:
+    .incbin "baserom_jp.gba", 0xA325C, 0xA3270 - 0xA325C
     .global AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski
     .thumb_func
 AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski:
-    .incbin "baserom_jp.gba", 0xA3270, 0xA3330 - 0xA3270
+    .incbin "baserom_jp.gba", 0xA3270, 0xA3298 - 0xA3270
+    .global StartTask__13HarvestSpriteQ213HarvestSprite4Taski
+    .thumb_func
+StartTask__13HarvestSpriteQ213HarvestSprite4Taski:
+    .incbin "baserom_jp.gba", 0xA3298, 0xA32C0 - 0xA3298
+    .global EndTaskAfterToday__13HarvestSprite
+    .thumb_func
+EndTaskAfterToday__13HarvestSprite:
+    .incbin "baserom_jp.gba", 0xA32C0, 0xA3330 - 0xA32C0
     .global TaskDayUpdate__13HarvestSprite
     .thumb_func
 TaskDayUpdate__13HarvestSprite:
@@ -3151,7 +3217,19 @@ GetOrder__C7Saibara:
     .global IsOrderComplete__C7Saibara
     .thumb_func
 IsOrderComplete__C7Saibara:
-    .incbin "baserom_jp.gba", 0xA38B4, 0xA3ABC - 0xA38B4
+    .incbin "baserom_jp.gba", 0xA38B4, 0xA3938 - 0xA38B4
+    .global CollectOrder__7Saibara
+    .thumb_func
+CollectOrder__7Saibara:
+    .incbin "baserom_jp.gba", 0xA3938, 0xA3A78 - 0xA3938
+    .global IsAlbumAvailable__C3VanUi
+    .thumb_func
+IsAlbumAvailable__C3VanUi:
+    .incbin "baserom_jp.gba", 0xA3A78, 0xA3AA4 - 0xA3A78
+    .global UnlockNextAlbum__3Van
+    .thumb_func
+UnlockNextAlbum__3Van:
+    .incbin "baserom_jp.gba", 0xA3AA4, 0xA3ABC - 0xA3AA4
     .global __13NpcCollection
     .thumb_func
 __13NpcCollection:
@@ -3163,6 +3241,9 @@ GetCharacterName__C13NpcCollectionUi:
     .word gText_CharacterName_Empty
     .incbin "baserom_jp.gba", 0xA49F4, 0xA4A10 - 0xA49F4
     .word gCharacterNameEntries
+    .global GetCharacterBirthday__C13NpcCollectionUiRC8GameDate
+    .thumb_func
+GetCharacterBirthday__C13NpcCollectionUiRC8GameDate:
     .incbin "baserom_jp.gba", 0xA4A14, 0xA4B78 - 0xA4A14
     .word gCharacterNameEntries
     .incbin "baserom_jp.gba", 0xA4B7C, 0xA4BCC - 0xA4B7C
@@ -3187,15 +3268,27 @@ GetPartnerCharacterId__C13NpcCollection:
     .global GetSpouseCharacterId__C13NpcCollection
     .thumb_func
 GetSpouseCharacterId__C13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA506C, 0xA51E8 - 0xA506C
+    .incbin "baserom_jp.gba", 0xA506C, 0xA5118 - 0xA506C
+    .global HasRequiredVillagerFriendship__C13NpcCollection
+    .thumb_func
+HasRequiredVillagerFriendship__C13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA5118, 0xA51E8 - 0xA5118
     .global CreateChild__13NpcCollectionRC8GameDate
     .thumb_func
 CreateChild__13NpcCollectionRC8GameDate:
-    .incbin "baserom_jp.gba", 0xA51E8, 0xA5478 - 0xA51E8
+    .incbin "baserom_jp.gba", 0xA51E8, 0xA52B0 - 0xA51E8
+    .global GetNpc__13NpcCollectionUi
+    .thumb_func
+GetNpc__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA52B0, 0xA5478 - 0xA52B0
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
-    .incbin "baserom_jp.gba", 0xA5478, 0xA55B0 - 0xA5478
+    .incbin "baserom_jp.gba", 0xA5478, 0xA5544 - 0xA5478
+    .global GetHarvestSpriteByCharacterId__13NpcCollectionUi
+    .thumb_func
+GetHarvestSpriteByCharacterId__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA5544, 0xA55B0 - 0xA5544
     .global GetHarvestSpriteByIndex__13NpcCollectionUi
     .thumb_func
 GetHarvestSpriteByIndex__13NpcCollectionUi:
@@ -4946,93 +5039,43 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x3FAC8, 0x407B4 - 0x3FAC8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x407B8, 0x40804 - 0x407B8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40808, 0x40854 - 0x40808
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40858, 0x408D0 - 0x40858
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x408D4, 0x40968 - 0x408D4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x4096C, 0x40984 - 0x4096C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40988, 0x409A4 - 0x40988
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x409A8, 0x40A38 - 0x409A8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40A3C, 0x40A54 - 0x40A3C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40A58, 0x40A70 - 0x40A58
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40A74, 0x40A90 - 0x40A74
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40A94, 0x40B38 - 0x40A94
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40B3C, 0x40B54 - 0x40B3C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40B58, 0x40B70 - 0x40B58
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40B74, 0x40B8C - 0x40B74
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40B90, 0x40BA8 - 0x40B90
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40BAC, 0x40C14 - 0x40BAC
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40C18, 0x40C38 - 0x40C18
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40C3C, 0x40CB8 - 0x40C3C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40CBC, 0x40CD4 - 0x40CBC
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40CD8, 0x40CF4 - 0x40CD8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40CF8, 0x40D88 - 0x40CF8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40D8C, 0x40DA4 - 0x40D8C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40DA8, 0x40DC0 - 0x40DA8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40DC4, 0x40DE0 - 0x40DC4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40DE4, 0x40E88 - 0x40DE4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40E8C, 0x40EA4 - 0x40E8C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40EA8, 0x40EC0 - 0x40EA8
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40EC4, 0x40EDC - 0x40EC4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40EE0, 0x40EFC - 0x40EE0
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40F00, 0x40FB8 - 0x40F00
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40FBC, 0x40FD0 - 0x40FBC
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40FD4, 0x40FEC - 0x40FD4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x40FF0, 0x41008 - 0x40FF0
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x4100C, 0x41024 - 0x4100C
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x41028, 0x41044 - 0x41028
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x41048, 0x41318 - 0x41048
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x4131C, 0x43654 - 0x4131C
-    .word gCookingFestivalDishCategoryRatingThresholds
-    .incbin "baserom_us.gba", 0x43658, 0x436CC - 0x43658
-    .word gThomasStockingGiftSelectionWeights
-    .incbin "baserom_us.gba", 0x436D0, 0x436F8 - 0x436D0
-    .word gSpouseGiftArticleSelectionEntries
-    .incbin "baserom_us.gba", 0x436FC, 0x4384C - 0x436FC
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x43850, 0x441E0 - 0x43850
-    .word gFarmHouseBedXPositions
-    .incbin "baserom_us.gba", 0x441E4, 0x45094 - 0x441E4
-    .word gText_ScriptEngineUi_Error
-    .incbin "baserom_us.gba", 0x45098, 0x50D58 - 0x45098
+    .incbin "baserom_us.gba", 0x45C9C, 0x46024 - 0x45C9C
+    .global VarGet__12ScriptEngineUi
+    .thumb_func
+VarGet__12ScriptEngineUi:
+    .incbin "baserom_us.gba", 0x46024, 0x4A3F8 - 0x46024
+    .global VarSet__12ScriptEngineUii
+    .thumb_func
+VarSet__12ScriptEngineUii:
+    .incbin "baserom_us.gba", 0x4A3F8, 0x506B4 - 0x4A3F8
+    .global CanStoreScriptTool
+    .thumb_func
+CanStoreScriptTool:
+    .incbin "baserom_us.gba", 0x506B4, 0x50738 - 0x506B4
+    .global CanStoreScriptFood
+    .thumb_func
+CanStoreScriptFood:
+    .incbin "baserom_us.gba", 0x50738, 0x50790 - 0x50738
+    .global CanStoreScriptArticle
+    .thumb_func
+CanStoreScriptArticle:
+    .incbin "baserom_us.gba", 0x50790, 0x507E8 - 0x50790
+    .global HasScriptArticle
+    .thumb_func
+HasScriptArticle:
+    .incbin "baserom_us.gba", 0x507E8, 0x5087C - 0x507E8
+    .global HasScriptFood
+    .thumb_func
+HasScriptFood:
+    .incbin "baserom_us.gba", 0x5087C, 0x50910 - 0x5087C
+    .global HasScriptTool
+    .thumb_func
+HasScriptTool:
+    .incbin "baserom_us.gba", 0x50910, 0x50994 - 0x50910
+    .global GetScriptAnimal
+    .thumb_func
+GetScriptAnimal:
+    .incbin "baserom_us.gba", 0x50994, 0x50D58 - 0x50994
     .global Clear2DGfxBuffer
     .thumb_func
 Clear2DGfxBuffer:
@@ -5160,7 +5203,11 @@ DrawUiTextWindowBorder:
     .word gText_FrisbeeScoreboard_ContestantNames - 14
     .incbin "baserom_us.gba", 0x5429C, 0x542C8 - 0x5429C
     .word gText_Frisbee_TournamentScoreboard
-    .incbin "baserom_us.gba", 0x542CC, 0x5488C - 0x542CC
+    .incbin "baserom_us.gba", 0x542CC, 0x547E8 - 0x542CC
+    .global Generate__23AnimalFestivalOpponentsUi
+    .thumb_func
+Generate__23AnimalFestivalOpponentsUi:
+    .incbin "baserom_us.gba", 0x547E8, 0x5488C - 0x547E8
     .word gAnimalFestivalRankingScoreTable
     .incbin "baserom_us.gba", 0x54890, 0x54CCC - 0x54890
     .word gActorIndexedResourceArchive
@@ -5240,7 +5287,11 @@ DrawUiTextWindowBorder:
     .word gPlayerOutfitRedPalette
     .incbin "baserom_us.gba", 0x59484, 0x59568 - 0x59484
     .word gPlayerOutfitBluePalette
-    .incbin "baserom_us.gba", 0x5956C, 0x5AC60 - 0x5956C
+    .incbin "baserom_us.gba", 0x5956C, 0x5AB40 - 0x5956C
+    .global PrepareHorseRaceEntries
+    .thumb_func
+PrepareHorseRaceEntries:
+    .incbin "baserom_us.gba", 0x5AB40, 0x5AC60 - 0x5AB40
     .word gAnimalFestivalRandomRangePairs
     .incbin "baserom_us.gba", 0x5AC64, 0x5AD18 - 0x5AC64
     .word gAnimalFestivalRandomRangePairs + 12
@@ -7469,7 +7520,15 @@ WriteSprites__21WorldSpriteDrawBufferR25HardwareSpriteBufferState:
 __22CookingRecipeInventory:
     .incbin "baserom_us.gba", 0x9F7C4, 0x9F84C - 0x9F7C4
     .word gCookingRecipeDefinitions
-    .incbin "baserom_us.gba", 0x9F850, 0x9FA10 - 0x9F850
+    .incbin "baserom_us.gba", 0x9F850, 0x9F890 - 0x9F850
+    .global CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi
+    .thumb_func
+CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi:
+    .incbin "baserom_us.gba", 0x9F890, 0x9F964 - 0x9F890
+    .global CountLearnedRecipes__C22CookingRecipeInventory
+    .thumb_func
+CountLearnedRecipes__C22CookingRecipeInventory:
+    .incbin "baserom_us.gba", 0x9F964, 0x9FA10 - 0x9F964
     .global CountLearnedFoodRecipes__C22CookingRecipeInventory
     .thumb_func
 CountLearnedFoodRecipes__C22CookingRecipeInventory:
@@ -7485,7 +7544,11 @@ InitializeMoneyAccount:
     .global AddMoneyToAccount
     .thumb_func
 AddMoneyToAccount:
-    .incbin "baserom_us.gba", 0x9FB34, 0x9FD14 - 0x9FB34
+    .incbin "baserom_us.gba", 0x9FB34, 0x9FC2C - 0x9FB34
+    .global SubtractMoneyFromAccount
+    .thumb_func
+SubtractMoneyFromAccount:
+    .incbin "baserom_us.gba", 0x9FC2C, 0x9FD14 - 0x9FC2C
     .global StartMoneyAccountDay
     .thumb_func
 StartMoneyAccountDay:
@@ -7507,7 +7570,11 @@ SetLocation__5ActorRC13ActorLocation:
 GetName__C6Animal:
     .incbin "baserom_us.gba", 0xA0160, 0xA0178 - 0xA0160
     .word gText_Animal_Unnamed
-    .incbin "baserom_us.gba", 0xA017C, 0xA018C - 0xA017C
+    .incbin "baserom_us.gba", 0xA017C, 0xA0184 - 0xA017C
+    .global IsFestivalWinner__C6Animal
+    .thumb_func
+IsFestivalWinner__C6Animal:
+    .incbin "baserom_us.gba", 0xA0184, 0xA018C - 0xA0184
     .global GetAge__C6Animal
     .thumb_func
 GetAge__C6Animal:
@@ -7824,13 +7891,25 @@ ResetWildDogRuntimeState:
     .global __15CursedToolState
     .thumb_func
 __15CursedToolState:
-    .incbin "baserom_us.gba", 0xA10B4, 0xA129C - 0xA10B4
+    .incbin "baserom_us.gba", 0xA10B4, 0xA1274 - 0xA10B4
+    .global IsCursed__C15CursedToolStateUi
+    .thumb_func
+IsCursed__C15CursedToolStateUi:
+    .incbin "baserom_us.gba", 0xA1274, 0xA129C - 0xA1274
     .global HaveFoundAllTools__C15CursedToolState
     .thumb_func
 HaveFoundAllTools__C15CursedToolState:
     .incbin "baserom_us.gba", 0xA129C, 0xA1378 - 0xA129C
     .word gCursedToolProgressLimits
-    .incbin "baserom_us.gba", 0xA137C, 0xA1424 - 0xA137C
+    .incbin "baserom_us.gba", 0xA137C, 0xA13B4 - 0xA137C
+    .global AdvanceEquippedDays__15CursedToolStateUi
+    .thumb_func
+AdvanceEquippedDays__15CursedToolStateUi:
+    .incbin "baserom_us.gba", 0xA13B4, 0xA13E4 - 0xA13B4
+    .global AttemptChurchRemoval__15CursedToolStateUi
+    .thumb_func
+AttemptChurchRemoval__15CursedToolStateUi:
+    .incbin "baserom_us.gba", 0xA13E4, 0xA1424 - 0xA13E4
     .global AdvanceToolUses__15CursedToolStateUi
     .thumb_func
 AdvanceToolUses__15CursedToolStateUi:
@@ -7855,7 +7934,11 @@ Set__13MapPatchFlagsUi:
     .global Clear__13MapPatchFlagsUi
     .thumb_func
 Clear__13MapPatchFlagsUi:
-    .incbin "baserom_us.gba", 0xA1540, 0xA1564 - 0xA1540
+    .incbin "baserom_us.gba", 0xA1540, 0xA155C - 0xA1540
+    .global ClearAll__13MapPatchFlags
+    .thumb_func
+ClearAll__13MapPatchFlags:
+    .incbin "baserom_us.gba", 0xA155C, 0xA1564 - 0xA155C
     .global HasRegisteredEvents__C14GameEventState
     .thumb_func
 HasRegisteredEvents__C14GameEventState:
@@ -7871,7 +7954,23 @@ __14GameEventState:
     .global __14FishingRecords
     .thumb_func
 __14FishingRecords:
-    .incbin "baserom_us.gba", 0xA1EFC, 0xA2010 - 0xA1EFC
+    .incbin "baserom_us.gba", 0xA1EFC, 0xA1F50 - 0xA1EFC
+    .global HasCaughtEveryFishSpecies__C14FishingRecords
+    .thumb_func
+HasCaughtEveryFishSpecies__C14FishingRecords:
+    .incbin "baserom_us.gba", 0xA1F50, 0xA1F70 - 0xA1F50
+    .global GetTotalFishCaught__C14FishingRecords
+    .thumb_func
+GetTotalFishCaught__C14FishingRecords:
+    .incbin "baserom_us.gba", 0xA1F70, 0xA1FA0 - 0xA1F70
+    .global GetCatchCount__C14FishingRecordsUi
+    .thumb_func
+GetCatchCount__C14FishingRecordsUi:
+    .incbin "baserom_us.gba", 0xA1FA0, 0xA1FA8 - 0xA1FA0
+    .global GetMaximumSize__C14FishingRecordsUi
+    .thumb_func
+GetMaximumSize__C14FishingRecordsUi:
+    .incbin "baserom_us.gba", 0xA1FA8, 0xA2010 - 0xA1FA8
     .word gFishingRecordNames
     .global __14MineFloorState
     .thumb_func
@@ -7974,11 +8073,47 @@ GetLocation__C3Npc:
     .global GetFriendship__C3Npc
     .thumb_func
 GetFriendship__C3Npc:
-    .incbin "baserom_us.gba", 0xA34D0, 0xA34FC - 0xA34D0
+    .incbin "baserom_us.gba", 0xA34D0, 0xA34D4 - 0xA34D0
+    .global GetDaysSinceLastSpoken__C3Npc
+    .thumb_func
+GetDaysSinceLastSpoken__C3Npc:
+    .incbin "baserom_us.gba", 0xA34D4, 0xA34DC - 0xA34D4
+    .global HasBeenGiftedToday__C3Npc
+    .thumb_func
+HasBeenGiftedToday__C3Npc:
+    .incbin "baserom_us.gba", 0xA34DC, 0xA34E4 - 0xA34DC
+    .global HasBeenSpokenToToday__C3Npc
+    .thumb_func
+HasBeenSpokenToToday__C3Npc:
+    .incbin "baserom_us.gba", 0xA34E4, 0xA34EC - 0xA34E4
+    .global HasBeenSpokenToJustNow__C3Npc
+    .thumb_func
+HasBeenSpokenToJustNow__C3Npc:
+    .incbin "baserom_us.gba", 0xA34EC, 0xA34F4 - 0xA34EC
+    .global HasBeenMet__C3Npc
+    .thumb_func
+HasBeenMet__C3Npc:
+    .incbin "baserom_us.gba", 0xA34F4, 0xA34FC - 0xA34F4
     .global SetLocation__3NpcRC13ActorLocation
     .thumb_func
 SetLocation__3NpcRC13ActorLocation:
-    .incbin "baserom_us.gba", 0xA34FC, 0xA3570 - 0xA34FC
+    .incbin "baserom_us.gba", 0xA34FC, 0xA3504 - 0xA34FC
+    .global AddFriendship__3Npci
+    .thumb_func
+AddFriendship__3Npci:
+    .incbin "baserom_us.gba", 0xA3504, 0xA352C - 0xA3504
+    .global SetFriendship__3Npci
+    .thumb_func
+SetFriendship__3Npci:
+    .incbin "baserom_us.gba", 0xA352C, 0xA3530 - 0xA352C
+    .global SetSpokenTo__3Npc
+    .thumb_func
+SetSpokenTo__3Npc:
+    .incbin "baserom_us.gba", 0xA3530, 0xA3560 - 0xA3530
+    .global SetGifted__3Npc
+    .thumb_func
+SetGifted__3Npc:
+    .incbin "baserom_us.gba", 0xA3560, 0xA3570 - 0xA3560
     .global SetChangedLocation__3Npc
     .thumb_func
 SetChangedLocation__3Npc:
@@ -7994,7 +8129,15 @@ GetRivalEventCount__C8Bachelor:
     .global GetDaysSinceRivalEvent__C8Bachelor
     .thumb_func
 GetDaysSinceRivalEvent__C8Bachelor:
-    .incbin "baserom_us.gba", 0xA3648, 0xA37F0 - 0xA3648
+    .incbin "baserom_us.gba", 0xA3648, 0xA3658 - 0xA3648
+    .global AddLove__8Bachelori
+    .thumb_func
+AddLove__8Bachelori:
+    .incbin "baserom_us.gba", 0xA3658, 0xA3688 - 0xA3658
+    .global SetLove__8Bachelori
+    .thumb_func
+SetLove__8Bachelori:
+    .incbin "baserom_us.gba", 0xA3688, 0xA37F0 - 0xA3688
     .global GetCurrentTask__C13HarvestSprite
     .thumb_func
 GetCurrentTask__C13HarvestSprite:
@@ -8006,11 +8149,27 @@ GetWorkDaysLeft__C13HarvestSprite:
     .global GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task
     .thumb_func
 GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task:
-    .incbin "baserom_us.gba", 0xA3800, 0xA3830 - 0xA3800
+    .incbin "baserom_us.gba", 0xA3800, 0xA3814 - 0xA3800
+    .global HasPlayedMinigameToday__C13HarvestSprite
+    .thumb_func
+HasPlayedMinigameToday__C13HarvestSprite:
+    .incbin "baserom_us.gba", 0xA3814, 0xA381C - 0xA3814
+    .global GetMinigameExp__C13HarvestSpriteQ213HarvestSprite4Task
+    .thumb_func
+GetMinigameExp__C13HarvestSpriteQ213HarvestSprite4Task:
+    .incbin "baserom_us.gba", 0xA381C, 0xA3830 - 0xA381C
     .global AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski
     .thumb_func
 AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski:
-    .incbin "baserom_us.gba", 0xA3830, 0xA38F0 - 0xA3830
+    .incbin "baserom_us.gba", 0xA3830, 0xA3858 - 0xA3830
+    .global StartTask__13HarvestSpriteQ213HarvestSprite4Taski
+    .thumb_func
+StartTask__13HarvestSpriteQ213HarvestSprite4Taski:
+    .incbin "baserom_us.gba", 0xA3858, 0xA3880 - 0xA3858
+    .global EndTaskAfterToday__13HarvestSprite
+    .thumb_func
+EndTaskAfterToday__13HarvestSprite:
+    .incbin "baserom_us.gba", 0xA3880, 0xA38F0 - 0xA3880
     .global TaskDayUpdate__13HarvestSprite
     .thumb_func
 TaskDayUpdate__13HarvestSprite:
@@ -8099,7 +8258,19 @@ GetOrder__C7Saibara:
     .global IsOrderComplete__C7Saibara
     .thumb_func
 IsOrderComplete__C7Saibara:
-    .incbin "baserom_us.gba", 0xA3E74, 0xA407C - 0xA3E74
+    .incbin "baserom_us.gba", 0xA3E74, 0xA3EF8 - 0xA3E74
+    .global CollectOrder__7Saibara
+    .thumb_func
+CollectOrder__7Saibara:
+    .incbin "baserom_us.gba", 0xA3EF8, 0xA4038 - 0xA3EF8
+    .global IsAlbumAvailable__C3VanUi
+    .thumb_func
+IsAlbumAvailable__C3VanUi:
+    .incbin "baserom_us.gba", 0xA4038, 0xA4064 - 0xA4038
+    .global UnlockNextAlbum__3Van
+    .thumb_func
+UnlockNextAlbum__3Van:
+    .incbin "baserom_us.gba", 0xA4064, 0xA407C - 0xA4064
     .global __13NpcCollection
     .thumb_func
 __13NpcCollection:
@@ -8111,6 +8282,9 @@ GetCharacterName__C13NpcCollectionUi:
     .word gText_CharacterName_Empty
     .incbin "baserom_us.gba", 0xA4FB4, 0xA4FD0 - 0xA4FB4
     .word gCharacterNameEntries
+    .global GetCharacterBirthday__C13NpcCollectionUiRC8GameDate
+    .thumb_func
+GetCharacterBirthday__C13NpcCollectionUiRC8GameDate:
     .incbin "baserom_us.gba", 0xA4FD4, 0xA5138 - 0xA4FD4
     .word gCharacterNameEntries
     .incbin "baserom_us.gba", 0xA513C, 0xA518C - 0xA513C
@@ -8135,15 +8309,27 @@ GetPartnerCharacterId__C13NpcCollection:
     .global GetSpouseCharacterId__C13NpcCollection
     .thumb_func
 GetSpouseCharacterId__C13NpcCollection:
-    .incbin "baserom_us.gba", 0xA562C, 0xA57A8 - 0xA562C
+    .incbin "baserom_us.gba", 0xA562C, 0xA56D8 - 0xA562C
+    .global HasRequiredVillagerFriendship__C13NpcCollection
+    .thumb_func
+HasRequiredVillagerFriendship__C13NpcCollection:
+    .incbin "baserom_us.gba", 0xA56D8, 0xA57A8 - 0xA56D8
     .global CreateChild__13NpcCollectionRC8GameDate
     .thumb_func
 CreateChild__13NpcCollectionRC8GameDate:
-    .incbin "baserom_us.gba", 0xA57A8, 0xA5A38 - 0xA57A8
+    .incbin "baserom_us.gba", 0xA57A8, 0xA5870 - 0xA57A8
+    .global GetNpc__13NpcCollectionUi
+    .thumb_func
+GetNpc__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5870, 0xA5A38 - 0xA5870
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
-    .incbin "baserom_us.gba", 0xA5A38, 0xA5B70 - 0xA5A38
+    .incbin "baserom_us.gba", 0xA5A38, 0xA5B04 - 0xA5A38
+    .global GetHarvestSpriteByCharacterId__13NpcCollectionUi
+    .thumb_func
+GetHarvestSpriteByCharacterId__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5B04, 0xA5B70 - 0xA5B04
     .global GetHarvestSpriteByIndex__13NpcCollectionUi
     .thumb_func
 GetHarvestSpriteByIndex__13NpcCollectionUi:
