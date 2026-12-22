@@ -353,7 +353,7 @@ struct ScriptCall {
         /* 0x14D */ IsYarnMakerInstalled,
         /* 0x14E */ GetFishCatchCount,
         /* 0x14F */ GetLargestCaughtFishSize,
-        /* 0x150 */ IsMapRegistered,
+        /* 0x150 */ IsRecipeRegistered,
         /* 0x151 */ GetToolExperience,
         /* 0x152 */ CountFestivalWinningAnimals,
 #if !defined(FOMTSCRIPT)
@@ -5590,22 +5590,12 @@ int GetFishCatchCount(FishingRecordId record_id);
 int GetLargestCaughtFishSize(FishingRecordId record_id);
 
 /*
- * Returns whether map_id exists in MFoMT's initialized map-metadata registry.
- * Both regional ROMs search a counted array of 20-byte records by the first
- * 16-bit field. The constructor folds 117 static map descriptors into 108
- * unique map records. This reports registry membership only; it does not mean
- * that story access to the map is currently unlocked.
- * Parameter: map_id is a MAP_* value for the selected MFoMT target.
- * Return value: TRUE when the ID is registered; FALSE otherwise.
+ * Returns TRUE if the recipe inventory contains this one-based result ID.
+ * A registered recipe need not have been learned.
  *
- * 返回 map_id 是否存在于 MFoMT 初始化后的地图元数据注册表。两套地区 ROM 均按
- * 首个 16 位字段搜索一组带计数的 20 字节记录；构造器会把 117 条静态地图描述
- * 合并成 108 个唯一地图记录。本函数只报告注册表成员关系，不表示剧情上已经
- * 解锁或当前能够进入该地图。
- * 参数：map_id 为当前 MFoMT 目标的 MAP_* 值。
- * 返回值：该 ID 已注册时为 TRUE，否则为 FALSE。
+ * 检查料理记录中是否存在此结果编号（从 1 开始）。已登记的料理不一定已学会。
  */
-Bool IsMapRegistered(MapId map_id);
+Bool IsRecipeRegistered(int recipe_id);
 
 /*
  * Returns the accumulated 16-bit use experience for one of the six standard
