@@ -1,60 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x9702C, 0x97158 - 0x9702C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x9715C, 0x97210 - 0x9715C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x97214, 0x97268 - 0x97214
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x9726C, 0x972A8 - 0x9726C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x972AC, 0x972C4 - 0x972AC
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x972C8, 0x972D8 - 0x972C8
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x972DC, 0x9730C - 0x972DC
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x97310, 0x97324 - 0x97310
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x97328, 0x97340 - 0x97328
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x97344, 0x97470 - 0x97344
-    .word gText_GiftWrap_EmptyDescription
-    .incbin "baserom_jp.gba", 0x97474, 0x97528 - 0x97474
-    .word gText_GiftWrap_CannotWrap
-    .incbin "baserom_jp.gba", 0x9752C, 0x97554 - 0x9752C
-    .word gText_GiftWrap_Confirm
-    .word gText_GiftWrap_Yes
-    .word gText_GiftWrap_No
-    .incbin "baserom_jp.gba", 0x97560, 0x9758C - 0x97560
-    .word gText_GiftWrap_CannotWrap
-    .incbin "baserom_jp.gba", 0x97590, 0x975D4 - 0x97590
-    .word gText_GiftWrap_Confirm
-    .word gText_GiftWrap_Yes
-    .word gText_GiftWrap_No
-    .incbin "baserom_jp.gba", 0x975E0, 0x97604 - 0x975E0
-    .word gText_GiftWrap_DogWarning
-    .incbin "baserom_jp.gba", 0x97608, 0x97694 - 0x97608
-    .word gText_GiftWrap_CannotWrap
-    .incbin "baserom_jp.gba", 0x97698, 0x976C8 - 0x97698
-    .word gText_GiftWrap_Confirm
-    .word gText_GiftWrap_Yes
-    .word gText_GiftWrap_No
-    .incbin "baserom_jp.gba", 0x976D4, 0x976FC - 0x976D4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x97700, 0x97750 - 0x97700
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x97754, 0x97994 - 0x97754
-    .word gText_GiftWrap_Tools
-    .word gText_GiftWrap_Items
-    .incbin "baserom_jp.gba", 0x9799C, 0x97AA8 - 0x9799C
-    .word gText_GiftWrap_Recommendation
-    .incbin "baserom_jp.gba", 0x97AAC, 0x97AF8 - 0x97AAC
-    .word gText_GiftWrap_Complete
-    .incbin "baserom_jp.gba", 0x97AFC, 0x97B18 - 0x97AFC
-    .word gText_GiftWrap_SelectItem
-    .incbin "baserom_jp.gba", 0x97B1C, 0x97F64 - 0x97B1C
+    .incbin "baserom_jp.gba", 0x97C30, 0x97F64 - 0x97C30
     .word gUiSharedTiles
     .word gUiSharedTileByteCount
     .incbin "baserom_jp.gba", 0x97F6C, 0x97F70 - 0x97F6C
@@ -3318,60 +3265,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x97514, 0x97640 - 0x97514
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x97644, 0x976F8 - 0x97644
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x976FC, 0x97750 - 0x976FC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x97754, 0x97790 - 0x97754
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x97794, 0x977AC - 0x97794
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x977B0, 0x977C0 - 0x977B0
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x977C4, 0x977F4 - 0x977C4
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x977F8, 0x9780C - 0x977F8
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x97810, 0x97828 - 0x97810
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x9782C, 0x97958 - 0x9782C
-    .word gText_GiftWrap_EmptyDescription
-    .incbin "baserom_us.gba", 0x9795C, 0x97A10 - 0x9795C
-    .word gText_GiftWrap_CannotWrap
-    .incbin "baserom_us.gba", 0x97A14, 0x97A3C - 0x97A14
-    .word gText_GiftWrap_Confirm
-    .word gText_GiftWrap_Yes
-    .word gText_GiftWrap_No
-    .incbin "baserom_us.gba", 0x97A48, 0x97A74 - 0x97A48
-    .word gText_GiftWrap_CannotWrap
-    .incbin "baserom_us.gba", 0x97A78, 0x97ABC - 0x97A78
-    .word gText_GiftWrap_Confirm
-    .word gText_GiftWrap_Yes
-    .word gText_GiftWrap_No
-    .incbin "baserom_us.gba", 0x97AC8, 0x97AEC - 0x97AC8
-    .word gText_GiftWrap_DogWarning
-    .incbin "baserom_us.gba", 0x97AF0, 0x97B7C - 0x97AF0
-    .word gText_GiftWrap_CannotWrap
-    .incbin "baserom_us.gba", 0x97B80, 0x97BB0 - 0x97B80
-    .word gText_GiftWrap_Confirm
-    .word gText_GiftWrap_Yes
-    .word gText_GiftWrap_No
-    .incbin "baserom_us.gba", 0x97BBC, 0x97BE4 - 0x97BBC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x97BE8, 0x97C38 - 0x97BE8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x97C3C, 0x97E7C - 0x97C3C
-    .word gText_GiftWrap_Tools
-    .word gText_GiftWrap_Items
-    .incbin "baserom_us.gba", 0x97E84, 0x97F90 - 0x97E84
-    .word gText_GiftWrap_Recommendation
-    .incbin "baserom_us.gba", 0x97F94, 0x97FE0 - 0x97F94
-    .word gText_GiftWrap_Complete
-    .incbin "baserom_us.gba", 0x97FE4, 0x98000 - 0x97FE4
-    .word gText_GiftWrap_SelectItem
-    .incbin "baserom_us.gba", 0x98004, 0x9844C - 0x98004
+    .incbin "baserom_us.gba", 0x98118, 0x9844C - 0x98118
     .word gUiSharedTiles
     .word gUiSharedTileByteCount
     .incbin "baserom_us.gba", 0x98454, 0x98458 - 0x98454

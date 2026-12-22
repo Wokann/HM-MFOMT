@@ -129,7 +129,13 @@ __vt_29BlacksmithShopResultSceneCore:
     .incbin "baserom_jp.gba", 0xEFE0C, 0xEFE18 - 0xEFE0C
     .global __vt_25BlacksmithShopResultScene
 __vt_25BlacksmithShopResultScene:
-    .incbin "baserom_jp.gba", 0xEFE18, 0xF0660 - 0xEFE18
+    .incbin "baserom_jp.gba", 0xEFE18, 0xEFE28 - 0xEFE18
+    .global __vt_21GiftWrappingSceneCore
+__vt_21GiftWrappingSceneCore:
+    .incbin "baserom_jp.gba", 0xEFE28, 0xEFE34 - 0xEFE28
+    .global __vt_17GiftWrappingScene
+__vt_17GiftWrappingScene:
+    .incbin "baserom_jp.gba", 0xEFE34, 0xF0660 - 0xEFE34
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -259,5 +265,11 @@ __vt_29BlacksmithShopResultSceneCore:
     .incbin "baserom_us.gba", 0xF030C, 0xF0318 - 0xF030C
     .global __vt_25BlacksmithShopResultScene
 __vt_25BlacksmithShopResultScene:
-    .incbin "baserom_us.gba", 0xF0318, 0xF0B60 - 0xF0318
+    .incbin "baserom_us.gba", 0xF0318, 0xF0328 - 0xF0318
+    .global __vt_21GiftWrappingSceneCore
+__vt_21GiftWrappingSceneCore:
+    .incbin "baserom_us.gba", 0xF0328, 0xF0334 - 0xF0328
+    .global __vt_17GiftWrappingScene
+__vt_17GiftWrappingScene:
+    .incbin "baserom_us.gba", 0xF0334, 0xF0B60 - 0xF0334
 .endif
