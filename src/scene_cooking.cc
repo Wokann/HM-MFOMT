@@ -2083,20 +2083,16 @@ extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, Cooki
     // Keep the scene pointer in a low Thumb register through the glyph loop.
     asm("" : : "l"(core));
     for (row = 0; row < 5;) {
-        i32 column = 0;
-        i32 tile_row = row * 4;
         i32 next_row;
-        for (; column < 10; ++column) {
-            // agbcp hoists the next row before the label index and keeps the 12-byte stride in the loop.
-            next_row = row + 1;
-            register i32 label asm("r6") = row + 8;
-            u8 character = gText_Cooking_Recipe_StorageHeader.selection_names[label][column];
+        for (i32 column = 0; column < 10; ++column) {
+            u8 character = gText_Cooking_Recipe_StorageHeader.selection_names[row + 8][column];
             glyph.Clear();
             glyph.DrawCharacterExt(0, 0, character, 0, 1);
             CopyHardwareDma3(glyph.TileData(),
                 OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()
-                    + (tile_row + row) * 4 + column * UiSpriteGlyphBuffer::TileCount],
+                    + row * 20 + column * UiSpriteGlyphBuffer::TileCount],
                 glyph.TileBytes());
+            next_row = row + 1;
         }
         row = next_row;
     }
