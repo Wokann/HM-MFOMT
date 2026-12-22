@@ -1106,12 +1106,15 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
             GameScenePaletteResource * resources = cache->resources;
             GameScenePaletteResource * resource = &resources[i];
             if (!resource->apply_environment_tint) {
-                // Keep the base bank live for both copies, then advance to the dirty flag.
-                THUMB_REGISTER_SCOPE(7, {
+                // Keep the base bank in r5 through both copies. A separate
+                // assignment keeps the dirty flag address local to this branch.
+                THUMB_REGISTER_SCOPE(11, {
                     resource->transition_palettes[0] = resource->base_palette;
                     resource->transition_palettes[1] = resource->base_palette;
-                    GameScenePaletteResource * updated = resource;
-                    asm("" : "+l"(updated));
+                    GameScenePaletteResource * updated;
+                    do {
+                        updated = resource;
+                    } while (0);
                     updated->palette_dirty = true;
                 });
                 continue;
