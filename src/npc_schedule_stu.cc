@@ -1,92 +1,31 @@
 #include "npc_schedule_stu.hh"
 #include "game_state.hh"
 
-asm_unified(
-    "    .text\n"
-    "    .align 2\n"
-    "    .thumb\n"
-    "    .global SelectStuSchedule\n"
-    "    .type SelectStuSchedule, %function\n"
-    "    .thumb_func\n"
-    "SelectStuSchedule:\n"
-    "    push {r4, r5, lr}\n"
-    "    sub sp, #4\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r1, .LStuWeddingFlags\n"
-    "    adds r0, r5, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsrs r0, r0, #7\n"
-    "    cmp r0, #0\n"
-    "    bne .LStuAbsent\n"
-    "    mov r4, sp\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x10\n"
-    "    mov r0, sp\n"
-    "    bl __11GameDayDateRC12GameCalendar\n"
-    "    ldrb r2, [r4, #1]\n"
-    "    ldrb r1, [r4, #2]\n"
-    "    ldrb r4, [r4, #3]\n"
-    "    cmp r2, #2\n"
-    "    bne .LStuCheckFestival\n"
-    "    cmp r1, #0x1e\n"
-    "    bne .LStuCheckFestival\n"
-    "    ldr r3, .LStuTreatVisit\n"
-    "    adds r0, r5, r3\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1c\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    cmp r0, #2\n"
-    "    beq .LStuCheckFestival\n"
-    "    movs r0, #5\n"
-    "    b .LStuReturn\n"
-    "    movs r0, r0\n"
-    ".LStuWeddingFlags:\n"
-    "    .word 0x21EF\n"
-    ".LStuTreatVisit:\n"
-    "    .word 0x21C4\n"
-    ".LStuCheckFestival:\n"
-    "    adds r0, r2, #0\n"
-    "    bl IsNpcScheduleDateListed\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LStuCheckEvent\n"
-    "    movs r0, #4\n"
-    "    b .LStuReturn\n"
-    ".LStuCheckEvent:\n"
-    "    ldr r1, .LStuEventFlags\n"
-    "    adds r0, r5, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsrs r0, r0, #7\n"
-    "    cmp r0, #1\n"
-    "    bne .LStuCheckWeekday\n"
-    ".LStuAbsent:\n"
-    "    movs r0, #0\n"
-    "    b .LStuReturn\n"
-    ".LStuEventFlags:\n"
-    "    .word 0x2172\n"
-    ".LStuCheckWeekday:\n"
-    "    cmp r4, #1\n"
-    "    beq .LStuSchoolDay\n"
-    "    cmp r4, #3\n"
-    "    bne .LStuCheckWeather\n"
-    ".LStuSchoolDay:\n"
-    "    movs r0, #3\n"
-    "    b .LStuReturn\n"
-    ".LStuCheckWeather:\n"
-    "    ldr r0, [r5, #8]\n"
-    "    cmp r0, #0\n"
-    "    beq .LStuSunny\n"
-    "    movs r0, #2\n"
-    "    b .LStuReturn\n"
-    ".LStuSunny:\n"
-    "    movs r0, #1\n"
-    ".LStuReturn:\n"
-    "    add sp, #4\n"
-    "    pop {r4, r5}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .size SelectStuSchedule, . - SelectStuSchedule\n"
-);
+extern "C" u32 SelectStuSchedule(GameStateSaveImage const * context)
+{
+    GameStateSaveImage const & save = *context;
+    u8 season;
+    u8 day;
+    u8 weekday;
+    if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
+        return 0;
+    GameDayDate date(save.clock.calendar);
+    season = date.season;
+    day = date.day;
+    weekday = date.weekday;
+    if (season == 2 && day == 30
+        && save.event_state.pumpkin_festival_stu_treat_visit_state != 2)
+        return 5;
+    if ((u8)IsNpcScheduleDateListed(season, day))
+        return 4;
+    if (save.event_state.stu_and_may_schedules_disabled == 1)
+        return 0;
+    if (weekday == 1 || weekday == 3)
+        return 3;
+    if (save.clock.weather_today == 0)
+        return 1;
+    return 2;
+}
 
 extern "C" StuScheduleData const gStuScheduleData = {
     // descriptor

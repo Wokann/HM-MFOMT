@@ -38,7 +38,13 @@ struct GameEventState {
     GameEventVariableList registered_variables;
     // Separate from the three-entry registration list; FFFF means none.
     u16 active_romance_event;
-    u8 unk_0E[0x20 - 0x0E];
+    /* +0E.0 */ u32 rick_black_heart_event_choice : 1;
+    /* +0E.1 */ u32 rick_purple_heart_event_choice : 1;
+    /* +0E.2 */ u32 rick_blue_heart_event_choice : 1;
+    /* +0E.3 */ u32 rick_nickname_event_state : 2;
+    /* +0E.5 */ u32 kai_purple_heart_event_choice : 2;
+    /* +0E.7 */ u32 stu_and_may_schedules_disabled : 1;
+    u8 unk_0F[0x20 - 0x0F];
     u32 : 3;
     /* +20.3 */ u32 kai_spouse_collapse_event_state : 2;
     /* +20.5 */ u32 cliff_spouse_collapse_event_state : 2;

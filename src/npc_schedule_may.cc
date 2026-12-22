@@ -1,87 +1,33 @@
 #include "npc_schedule_may.hh"
 #include "game_state.hh"
 
-asm_unified(
-    "    .text\n"
-    "    .align 2\n"
-    "    .thumb\n"
-    "    .global SelectMaySchedule\n"
-    "    .type SelectMaySchedule, %function\n"
-    "    .thumb_func\n"
-    "SelectMaySchedule:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    sub sp, #4\n"
-    "    adds r5, r0, #0\n"
-    "    mov r4, sp\n"
-    "    adds r1, r5, #0\n"
-    "    adds r1, #0x10\n"
-    "    mov r0, sp\n"
-    "    bl __11GameDayDateRC12GameCalendar\n"
-    "    ldrb r6, [r4, #1]\n"
-    "    ldrb r0, [r4, #2]\n"
-    "    adds r7, r0, #0\n"
-    "    ldrb r4, [r4, #3]\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r7, #0\n"
-    "    bl IsNpcScheduleDateListed\n"
-    "    lsls r0, r0, #0x18\n"
-    "    cmp r0, #0\n"
-    "    beq .LSelectMaySchedule_44\n"
-    "    movs r0, #5\n"
-    "    b .LMayReturn\n"
-    ".LSelectMaySchedule_44:\n"
-    "    cmp r6, #2\n"
-    "    bne .LMayCheckEvent\n"
-    "    cmp r7, #0x1e\n"
-    "    bne .LMayCheckEvent\n"
-    "    ldr r1, .LMayTreatVisit\n"
-    "    adds r0, r5, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsls r0, r0, #0x1e\n"
-    "    lsrs r0, r0, #0x1e\n"
-    "    cmp r0, #2\n"
-    "    beq .LMayCheckEvent\n"
-    "    movs r0, #6\n"
-    "    b .LMayReturn\n"
-    "    movs r0, r0\n"
-    ".LMayTreatVisit:\n"
-    "    .word 0x21c4\n"
-    ".LMayCheckEvent:\n"
-    "    ldr r1, .LMayEventFlags\n"
-    "    adds r0, r5, r1\n"
-    "    ldrb r0, [r0]\n"
-    "    lsrs r0, r0, #7\n"
-    "    cmp r0, #1\n"
-    "    bne .LMayCheckWeather\n"
-    "    movs r0, #0\n"
-    "    b .LMayReturn\n"
-    ".LMayEventFlags:\n"
-    "    .word 0x2172\n"
-    ".LMayCheckWeather:\n"
-    "    ldr r0, [r5, #8]\n"
-    "    cmp r0, #0\n"
-    "    bne .LSelectMaySchedule_122\n"
-    "    cmp r4, #1\n"
-    "    bne .LSelectMaySchedule_110\n"
-    "    movs r0, #1\n"
-    "    b .LMayReturn\n"
-    ".LSelectMaySchedule_110:\n"
-    "    cmp r4, #3\n"
-    "    bne .LSelectMaySchedule_118\n"
-    "    movs r0, #2\n"
-    "    b .LMayReturn\n"
-    ".LSelectMaySchedule_118:\n"
-    "    movs r0, #3\n"
-    "    b .LMayReturn\n"
-    ".LSelectMaySchedule_122:\n"
-    "    movs r0, #4\n"
-    ".LMayReturn:\n"
-    "    add sp, #4\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r1}\n"
-    "    bx r1\n"
-    "    .size SelectMaySchedule, . - SelectMaySchedule\n"
-);
+extern "C" u32 SelectMaySchedule(GameStateSaveImage const * context)
+{
+    GameStateSaveImage const & save = *context;
+    u8 season;
+    u8 day;
+    u8 weekday;
+    GameDayDate date(save.clock.calendar);
+    season = date.season;
+    day = date.day;
+    weekday = date.weekday;
+    if ((u8)IsNpcScheduleDateListed(season, day))
+        return 5;
+    if (season == 2 && day == 30
+        && save.event_state.pumpkin_festival_may_treat_visit_state != 2)
+        return 6;
+    if (save.event_state.stu_and_may_schedules_disabled == 1)
+        return 0;
+    if (save.clock.weather_today == 0)
+    {
+        if (weekday == 1)
+            return 1;
+        if (weekday == 3)
+            return 2;
+        return 3;
+    }
+    return 4;
+}
 
 extern "C" MayScheduleData const gMayScheduleData = {
     // descriptor
