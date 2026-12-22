@@ -1,31 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x1EDFC, 0x1F144 - 0x1EDFC
-    .global RefreshWorldFireplaceSprite
-    .thumb_func
-RefreshWorldFireplaceSprite:
-    .incbin "baserom_jp.gba", 0x1F144, 0x1F2D4 - 0x1F144
-    .global RefreshWorldBeachHouseSprite
-    .thumb_func
-RefreshWorldBeachHouseSprite:
-    .incbin "baserom_jp.gba", 0x1F2D4, 0x1F3DC - 0x1F2D4
-    .global RefreshWorldVase
-    .thumb_func
-RefreshWorldVase:
-    .incbin "baserom_jp.gba", 0x1F3DC, 0x1F60C - 0x1F3DC
-    .global RefreshWorldHillSeasonalSprites
-    .thumb_func
-RefreshWorldHillSeasonalSprites:
-    .incbin "baserom_jp.gba", 0x1F60C, 0x1F774 - 0x1F60C
-    .global RefreshWorldWinterAndFireplaceSprites
-    .thumb_func
-RefreshWorldWinterAndFireplaceSprites:
-    .incbin "baserom_jp.gba", 0x1F774, 0x1FAC4 - 0x1F774
-    .global SetWorldWeatherEffect
-    .thumb_func
-SetWorldWeatherEffect:
-    .incbin "baserom_jp.gba", 0x1FAC4, 0x1FB78 - 0x1FAC4
     .global CreateGameWorld
     .thumb_func
 CreateGameWorld:
@@ -549,7 +524,11 @@ _._22EntityAuxiliarySprites:
     .global PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue
     .thumb_func
 PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue:
-    .incbin "baserom_jp.gba", 0x3AE4C, 0x3B21C - 0x3AE4C
+    .incbin "baserom_jp.gba", 0x3AE4C, 0x3B014 - 0x3AE4C
+    .global __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi
+    .thumb_func
+__22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi:
+    .incbin "baserom_jp.gba", 0x3B014, 0x3B21C - 0x3B014
     .global _._22GameSceneWeatherEffect
     .thumb_func
 _._22GameSceneWeatherEffect:
@@ -4349,7 +4328,11 @@ SpawnWorldSpriteEffect:
     .global IsMapTerrainBoxBlocked
     .thumb_func
 IsMapTerrainBoxBlocked:
-    .incbin "baserom_jp.gba", 0xB0CFC, 0xB1300 - 0xB0CFC
+    .incbin "baserom_jp.gba", 0xB0CFC, 0xB125C - 0xB0CFC
+    .global IsMapTerrainFootprintOnWater
+    .thumb_func
+IsMapTerrainFootprintOnWater:
+    .incbin "baserom_jp.gba", 0xB125C, 0xB1300 - 0xB125C
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:
@@ -5276,31 +5259,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1EF88, 0x1F2D0 - 0x1EF88
-    .global RefreshWorldFireplaceSprite
-    .thumb_func
-RefreshWorldFireplaceSprite:
-    .incbin "baserom_us.gba", 0x1F2D0, 0x1F460 - 0x1F2D0
-    .global RefreshWorldBeachHouseSprite
-    .thumb_func
-RefreshWorldBeachHouseSprite:
-    .incbin "baserom_us.gba", 0x1F460, 0x1F568 - 0x1F460
-    .global RefreshWorldVase
-    .thumb_func
-RefreshWorldVase:
-    .incbin "baserom_us.gba", 0x1F568, 0x1F798 - 0x1F568
-    .global RefreshWorldHillSeasonalSprites
-    .thumb_func
-RefreshWorldHillSeasonalSprites:
-    .incbin "baserom_us.gba", 0x1F798, 0x1F900 - 0x1F798
-    .global RefreshWorldWinterAndFireplaceSprites
-    .thumb_func
-RefreshWorldWinterAndFireplaceSprites:
-    .incbin "baserom_us.gba", 0x1F900, 0x1FC50 - 0x1F900
-    .global SetWorldWeatherEffect
-    .thumb_func
-SetWorldWeatherEffect:
-    .incbin "baserom_us.gba", 0x1FC50, 0x1FD04 - 0x1FC50
     .global CreateGameWorld
     .thumb_func
 CreateGameWorld:
@@ -5824,7 +5782,11 @@ _._22EntityAuxiliarySprites:
     .global PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue
     .thumb_func
 PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue:
-    .incbin "baserom_us.gba", 0x3AFD8, 0x3B3A8 - 0x3AFD8
+    .incbin "baserom_us.gba", 0x3AFD8, 0x3B1A0 - 0x3AFD8
+    .global __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi
+    .thumb_func
+__22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi:
+    .incbin "baserom_us.gba", 0x3B1A0, 0x3B3A8 - 0x3B1A0
     .global _._22GameSceneWeatherEffect
     .thumb_func
 _._22GameSceneWeatherEffect:
@@ -9631,7 +9593,11 @@ SpawnWorldSpriteEffect:
     .global IsMapTerrainBoxBlocked
     .thumb_func
 IsMapTerrainBoxBlocked:
-    .incbin "baserom_us.gba", 0xB12BC, 0xB18C0 - 0xB12BC
+    .incbin "baserom_us.gba", 0xB12BC, 0xB181C - 0xB12BC
+    .global IsMapTerrainFootprintOnWater
+    .thumb_func
+IsMapTerrainFootprintOnWater:
+    .incbin "baserom_us.gba", 0xB181C, 0xB18C0 - 0xB181C
     .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
     .thumb_func
 __18GameSceneWorldDataG22GameSceneWorldMapOwner:

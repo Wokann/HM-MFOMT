@@ -46,7 +46,10 @@ struct GameEventState {
     u32 : 25;
     /* +43.1 */ u32 shooting_star_wish_event_state : 2;
     u32 : 5;
-    u8 unk_44[0x54 - 0x44];
+    u32 : 22;
+    /* +46.6 */ u32 achievement_shipped_every_item_kind_state : 2;
+    u32 : 8;
+    u8 unk_48[0x54 - 0x48];
     u32 : 25;
     /* +57.1 */ u32 festival_horse_race_player_entry_selected : 1;
     u32 : 6;

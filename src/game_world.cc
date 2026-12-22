@@ -1,4 +1,5 @@
 #include "utility/algorithm.hh"
+#include "rucksack.hh"
 #include "new.hh"
 #include "prelude.h"
 #include "thumb_register_scope.h"
@@ -6,16 +7,24 @@
 #include "world_saved_map.hh"
 #include "time_of_day.hh"
 #include "calendar.hh"
+#include "new_game_menu.hh"
 #include <algorithm>
 #include <new>
 #include <iterator>
+#include <string.h>
 #include "hardware_blend.hh"
+#include "hardware_manager.hh"
 #include "hardware_dma.hh"
 #include "hardware_dma_queue.hh"
 #include "world_sprite_buffer.hh"
+#include "hardware_context.hh"
 #include "game_state.hh"
 #include "field_item_data.hh"
 #include "animal_data.hh"
+#include "field_render_rect_descriptors.hh"
+#include "field_render_farm_house_data.hh"
+#include "field_render_resource_data.hh"
+#include "map_patch_flags.hh"
 #include "entity_actor.hh"
 #include "npc_entity.hh"
 #include "constants/animations.h"
@@ -23,13 +32,19 @@
 #include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/field.h"
+#include "constants/food.h"
 #include "constants/maps.h"
 #include "constants/songs.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
 #include "mfomt_scripts.h"
+#include "hardware_sound.hh"
+#include "script_engine.hh"
 #include "game_scene_script_queue.hh"
+#include "font.hh"
+#include "gbasvc.h"
 #include "gbaio.h"
+
 #include "game_scene.hh"
 #include "game_scene_controller.hh"
 #include "game_scene_state.hh"
@@ -1534,6 +1549,7 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
     *finish = entity;
     entity->vfunc_10();
 }
+
 
 u32 GameSceneWorld::FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds)
 {
@@ -3625,4 +3641,352 @@ void GameSceneWorld::AdvanceClockTo(GameTime const & time)
 
     // Keep the first loop comparison on the saved cursor.
     minute_entity = *entity_slots;
+}
+
+u32 GameSceneWorld::ShowItemLanding(Location const & location, RucksackItem const & item)
+{
+    enum {
+        ICON_ALEXANDRITE_INSIDE = 3,
+        ICON_ALEXANDRITE_OUTSIDE = 4,
+        ICON_WRAPPED_GIFT = 356,
+    };
+
+    bool on_land = !IsMapTerrainFootprintOnWater(GetMapTerrain(location.map), location.x, location.y);
+    i32 script = 0;
+    bool litter = true;
+    if (!on_land) {
+        GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
+        switch (static_cast<i32>(GetFishingArea(location))) {
+        case FISHING_AREA_SEA:
+            if (item.GetKind() == RucksackItem::KIND_FOOD
+                && item.GetFood().GetId() == ITEM_FOOD_SMALL_FISH)
+                save->MarkSmallFishOfferedAtBeach();
+            break;
+        case FISHING_AREA_HOT_SPRING:
+            if (item.GetKind() == RucksackItem::KIND_FOOD
+                && item.GetFood().GetId() >= ITEM_FOOD_REGULAR_QUALITY_EGG
+                && item.GetFood().GetId() <= ITEM_FOOD_X_EGG) {
+                static_cast<PlayerActor *>(data.entities[ENTITY_PLAYER])->SetHeldItem(
+                    RucksackItem(Food(ITEM_FOOD_SPA_BOILED_EGG)), false);
+                litter = false;
+            }
+            break;
+        case FISHING_AREA_GODDESS_POND:
+            script = EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices;
+            litter = false;
+            break;
+        case FISHING_AREA_MOUNTAIN_LAKE:
+            if (item.GetKind() == RucksackItem::KIND_FOOD
+                && item.GetFood().GetId() == ITEM_FOOD_CUCUMBER) {
+                script = EventScript_0581_NPCEvent_Kappa_CucumberOfferingAndStarryNightFestival;
+                litter = false;
+            }
+            break;
+        }
+    }
+    if (script) {
+        GameSceneScriptRequest request;
+        QueueScript(request.Assign(script, 0), 0);
+    }
+    if (litter)
+        save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
+
+    u32 icon;
+    if (!item.IsWrapped()) {
+        switch (item.GetKind()) {
+        default:
+        case RucksackItem::KIND_FOOD:
+            icon = item.GetFood().GetIconId();
+            break;
+        case RucksackItem::KIND_ARTICLE:
+            Article article = item.GetArticle();
+            if (article.GetId() != ITEM_ARTICLE_ALEXANDRITE) {
+                icon = article.GetIconId();
+            } else {
+                i32 map = location.map;
+                icon = ICON_ALEXANDRITE_INSIDE;
+                if (map <= MAP_MOTHERS_HILL_SUMMIT)
+                    icon = ICON_ALEXANDRITE_OUTSIDE;
+            }
+            break;
+        }
+    } else {
+        icon = ICON_WRAPPED_GIFT;
+    }
+    Vec2 position(location.x, location.y);
+    return data.item_landing_graphic.Reset(GetObjectIconArchive(), static_cast<u16>(icon),
+        this, position, on_land);
+}
+
+void RefreshWorldFireplaceSprite(GameSceneWorld & world)
+{
+    world.fireplace_animation_pending = 0;
+    world.fireplace_sprite = nullptr;
+    u32 animation = 0;
+    switch (static_cast<i32>(world.vfunc_14())) {
+    case MAP_FARMHOUSE:
+        if (world.save->farm.farm_house.GetUpgradeLevel() != 2)
+            return;
+        animation = world.save->farm.farm_house.IsFireplaceLighted() ? 1 : 0;
+        break;
+    case MAP_MOUNTAIN_COTTAGE:
+        animation = world.save->mountain_cottage_fireplace_lit;
+        break;
+    case MAP_TOWN_COTTAGE:
+        animation = world.save->town_cottage_fireplace_lit;
+        break;
+    case MAP_POULTRY_FARM_HOUSE_1F:
+    case MAP_BASIL_HOUSE_2F:
+        animation = GetCalendarEffectiveSeason(world.save->clock.calendar) == SEASON_WINTER;
+        break;
+    default:
+        return;
+    }
+    world.fireplace_sprite = new GameSceneIndexedSprite(world.GetFireplaceSpriteArchive(), animation,
+        &world, 2, 0x1B, false);
+}
+
+void RefreshWorldBeachHouseSprite(GameSceneWorld & world)
+{
+    if (world.vfunc_14() == MAP_BEACH_HOUSE) {
+        u32 hour = world.save->clock.calendar.time.clock_hour;
+        if (hour <= 3) {
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 3,
+                &world, 5, 0x1B, false);
+        } else if (hour <= 8) {
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 0,
+                &world, 5, 0x1B, false);
+        } else if (hour <= 15) {
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 1,
+                &world, 5, 0x1B, false);
+        } else if (hour <= 18) {
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 2,
+                &world, 5, 0x1B, false);
+        } else {
+            world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 3,
+                &world, 5, 0x1B, false);
+        }
+    } else {
+        world.beach_house_sprite = nullptr;
+    }
+}
+
+static inline IndexedResourceGroupResult ReadWorldVaseResourceGroup(
+    IndexedResourceProvider * resource, u32 icon_id)
+{
+    IndexedResourceHandle handle(resource, icon_id, 0x100);
+    return handle.GetGroupData();
+}
+
+void RefreshWorldVase(GameSceneWorld & world)
+{
+    if (world.vfunc_14() == MAP_FARMHOUSE) {
+        u32 article_id = world.save->farm.farm_house.GetVaseArticleId();
+        if (article_id != ITEM_ARTICLE_NONE) {
+            Article article(article_id);
+            u16 icon_id = article.GetIconId();
+            GameSceneGroupSprite * sprite = world.vase_sprite.Get();
+            if (sprite != nullptr) {
+                sprite->group = ReadWorldVaseResourceGroup(world.GetObjectIconArchive(), icon_id);
+                sprite->upload_pending = 1;
+            } else {
+                world.vase_sprite = new GameSceneGroupSprite(world.GetObjectIconArchive(), icon_id,
+                    &world, 2, 0x1B);
+            }
+        }
+    } else {
+        world.vase_sprite = nullptr;
+    }
+}
+
+void GameSceneWorld::LightFireplaceAtLocation(i32 map)
+{
+    switch (map) {
+    case MAP_FARMHOUSE:
+        if (!save->farm.farm_house.IsFireplaceLighted())
+            save->farm.farm_house.LightFireplace();
+        break;
+    case MAP_MOUNTAIN_COTTAGE:
+        save->mountain_cottage_fireplace_lit = true;
+        break;
+    case MAP_TOWN_COTTAGE:
+        save->town_cottage_fireplace_lit = true;
+        break;
+    default:
+        return;
+    }
+    if (vfunc_14() == map) {
+        fireplace_animation_pending = 1;
+        fireplace_sprite = new GameSceneIndexedSprite(GetFireplaceSpriteArchive(), 2, this,
+            2, 0x1B, false);
+    }
+}
+
+void GameSceneWorld::SetVaseArticleId(i32 article)
+{
+    save->farm.farm_house.SetVaseArticleId(article);
+    RefreshWorldVase(*this);
+}
+
+EC void RefreshWorldHillSeasonalSprites(GameSceneWorld & world)
+{
+    world.hill_seasonal_sprites[0] = nullptr;
+    world.hill_seasonal_sprites[1] = nullptr;
+    if (world.vfunc_14() == MAP_MOTHERS_HILL_MIDDLE) {
+        u32 season = GetCalendarEffectiveSeason(world.save->clock.calendar);
+        if (season != SEASON_WINTER) {
+            world.hill_seasonal_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 0,
+                &world, 3, 0x1E, false);
+            world.hill_seasonal_sprites[1] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 0,
+                &world, 3, 0x1E, false);
+        } else {
+            world.hill_seasonal_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 1,
+                &world, 3, 0x1E, false);
+            world.hill_seasonal_sprites[1] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 1,
+                &world, 3, 0x1E, false);
+        }
+    }
+}
+
+EC void RefreshWorldWinterAndFireplaceSprites(GameSceneWorld & world)
+{
+    world.winter_and_fireplace_sprites[0] = nullptr;
+    world.winter_and_fireplace_sprites[1] = nullptr;
+    switch (static_cast<i32>(world.vfunc_14())) {
+    case MAP_SOUTH_SIDE_TOWN:
+        if (world.save->town_cottage_fireplace_lit) {
+            world.winter_and_fireplace_sprites[1] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
+                &world, 2, 0x1F, false);
+        }
+        if (GetCalendarEffectiveSeason(world.save->clock.calendar) == SEASON_WINTER) {
+            world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
+                &world, 2, 0x1F, false);
+        }
+        break;
+    case MAP_FOREST:
+        if (GetCalendarEffectiveSeason(world.save->clock.calendar) == SEASON_WINTER) {
+            world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
+                &world, 2, 0x1F, false);
+        }
+        break;
+    case MAP_MOTHERS_HILL_MIDDLE:
+        if (world.save->mountain_cottage_fireplace_lit) {
+            world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
+                &world, 2, 0x1F, false);
+        }
+        break;
+    case MAP_FARM:
+        if (world.save->farm.farm_house.IsFireplaceLighted()) {
+            world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
+                &world, 2, 0x1F, false);
+        }
+        break;
+    }
+}
+
+void GameSceneWorld::ShipProduct(Product const & product)
+{
+    ShippingBin & shipping = save->farm.shipping_bin;
+    i32 product_id = product.GetId();
+    u32 previous = shipping.IsDisplayEnabled(product_id)
+        ? shipping.GetAmountShipped(product_id) : 0;
+    shipping.Ship(product);
+    u32 count = shipping.GetAmountShipped(product_id);
+    if (previous < count) {
+        switch (count) {
+        case 10000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0837_AchievementEvent_Shipping_10000Items, product_id), 1);
+            break;
+        }
+        case 100000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0838_AchievementEvent_Shipping_100000Items, product_id), 1);
+            break;
+        }
+        case 1000000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0839_AchievementEvent_Shipping_1000000Items, product_id), 1);
+            break;
+        }
+        case 10000000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0840_AchievementEvent_Shipping_10000000Items, product_id), 1);
+            break;
+        }
+        case 100000000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0841_AchievementEvent_Shipping_100000000Items, product_id), 1);
+            break;
+        }
+        case 1000000000: {
+            GameSceneScriptRequest request;
+            QueueScript(
+                request.Assign(EventScript_0842_AchievementEvent_Shipping_1000000000Items, product_id), 1);
+            break;
+        }
+        }
+    }
+    if (save->event_state.achievement_shipped_every_item_kind_state == 0
+        && shipping.HasShippedOneOfEachProduct()) {
+        GameSceneScriptRequest request;
+        QueueScript(
+            request.Assign(EventScript_0843_AchievementEvent_Shipping_EveryItemKind, 0), 1);
+    }
+}
+
+AEntity * GameSceneWorld::vfunc_12C(u32 id)
+{
+    GameObject * world = this;
+    return world->GetEntity(id);
+}
+
+AEntity * GameSceneWorld::vfunc_130(u32 id)
+{
+    GameObject const * world = this;
+    return world->GetEntity(id);
+}
+
+void SetWorldWeatherEffect(GameSceneWorld & world, GameSceneWeatherEffect::Kind kind)
+{
+    IndexedResourceProvider * archive = nullptr;
+    switch (kind) {
+    case GameSceneWeatherEffect::RAIN:
+        archive = &world.data.rain_archive;
+        break;
+    case GameSceneWeatherEffect::SNOW:
+        archive = &world.data.snow_archive;
+        break;
+    default:
+        break;
+    }
+    if (archive != nullptr) {
+        u32 particle_count = 32;
+        u32 map = world.data.map.value->map;
+        if (map == MAP_FARM) {
+            GameSceneWorldData const & data = world.data;
+            u32 entities = 0;
+            AEntity * const * first = data.entities;
+            AEntity * const * last = first + ARRAY_COUNT(data.entities);
+            for (; first != last; ++first) {
+                AEntity const * entity = *first;
+                if (entity != nullptr && entity->GetMap() == map)
+                    ++entities;
+            }
+
+            // Keep at least ten particles as the farm fills with entities.
+            if (entities + 10 > 10) {
+                if (entities <= 21)
+                    particle_count = 32 - entities;
+                else
+                    particle_count = 10;
+            }
+        }
+        world.weather_effect = new GameSceneWeatherEffect(&world, archive, kind, particle_count);
+    }
 }

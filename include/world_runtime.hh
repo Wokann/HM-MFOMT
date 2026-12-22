@@ -137,7 +137,7 @@ struct WorldItemLandingGraphic {
             flicker_phase = 0;
             return remaining_frames;
         }
-        sprite = new GameSceneIndexedSprite(resource, 0x1A9, world, 2, 3, false);
+        sprite = new GameSceneIndexedSprite(resource, 0x1B4, world, 2, 3, false);
         return 0;
     }
 
