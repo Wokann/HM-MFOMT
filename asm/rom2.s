@@ -12,7 +12,13 @@ __vt_16StaffCreditsCore:
     .incbin "baserom_jp.gba", 0xEFBE8, 0xEFBF4 - 0xEFBE8
     .global __vt_17StaffCreditsScene
 __vt_17StaffCreditsScene:
-    .incbin "baserom_jp.gba", 0xEFBF4, 0xF0660 - 0xEFBF4
+    .incbin "baserom_jp.gba", 0xEFBF4, 0xEFC04 - 0xEFBF4
+    .global __vt_13TownMapUiCore
+__vt_13TownMapUiCore:
+    .incbin "baserom_jp.gba", 0xEFC04, 0xEFC10 - 0xEFC04
+    .global __vt_14TownMapUiScene
+__vt_14TownMapUiScene:
+    .incbin "baserom_jp.gba", 0xEFC10, 0xF0660 - 0xEFC10
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -25,5 +31,11 @@ __vt_16StaffCreditsCore:
     .incbin "baserom_us.gba", 0xF00E8, 0xF00F4 - 0xF00E8
     .global __vt_17StaffCreditsScene
 __vt_17StaffCreditsScene:
-    .incbin "baserom_us.gba", 0xF00F4, 0xF0B60 - 0xF00F4
+    .incbin "baserom_us.gba", 0xF00F4, 0xF0104 - 0xF00F4
+    .global __vt_13TownMapUiCore
+__vt_13TownMapUiCore:
+    .incbin "baserom_us.gba", 0xF0104, 0xF0110 - 0xF0104
+    .global __vt_14TownMapUiScene
+__vt_14TownMapUiScene:
+    .incbin "baserom_us.gba", 0xF0110, 0xF0B60 - 0xF0110
 .endif

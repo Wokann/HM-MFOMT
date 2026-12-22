@@ -2,6 +2,10 @@
 #define TOWN_MAP_HH
 
 #include "prelude.h"
+#include "red_black_tree.hh"
+#include "allocation_failure.hh"
+#include "utility/fixed_str.hh"
+#include <stdlib.h>
 
 // Both lookup records and tree keys store a four-byte-aligned pair of
 // screen coordinates. The final two bytes are padding, not another field.
@@ -78,6 +82,20 @@ extern TownMapAreaLookup const gTownMapAreaLookup[TOWN_MAP_AREA_LOOKUP_COUNT];
 extern TownMapAreaLookup const gTownMapAreaLookupFallback_03ATo139;
 extern TownMapAreaLookup const gTownMapAreaLookupFallback_13ATo239;
 
+void CopyBgMap30x13(void const *, u32 map_block, u16 const * source);
+
+void CopyBgMapRect(
+    void const *,
+    u32 map_block,
+    u32 x,
+    u32 y,
+    u32 width,
+    u32 height,
+    u16 const * source);
+
+bool TownMapHotspotContains(
+    void const *, u32 cursor_x, u32 cursor_y, TownMapHotspot const * hotspot);
+
 EXTERN_C_END
 
 extern char const gText_TownMap_LibraryOpeningHours[];
@@ -149,6 +167,127 @@ extern char const gText_TownMap_MothersHillPeakLabel[];
 extern char const gText_TownMap_MothersHillDescription[];
 extern char const gText_TownMap_MothersHillLabel[];
 
+// Plain inline container helpers are not part of the virtual interface's
+// explicitly emitted standalone methods.
+#include "map_markers.hh"
+
+struct TownMapMarkerCountEntry {
+    TownMapMarkerPosition position;
+    u8 count;
+};
+
+struct TownMapMarkerStoredEntry {
+    TownMapMarkerPosition const position;
+    u8 count;
+    TownMapMarkerStoredEntry(TownMapMarkerCountEntry const & value)
+        : position(value.position), count(value.count) {}
+    static void * operator new(size_t, void * storage) throw() { return storage; }
+};
+
+struct TownMapMarkerNode : RedBlackTreeNode {
+    typedef TownMapMarkerStoredEntry StoredEntry;
+    StoredEntry entry;
+};
+
+struct TownMapMarkerIterator;
+
+struct TownMapMarkerCounts {
+    inline ~TownMapMarkerCounts();
+    TownMapMarkerIterator InsertWithHint(TownMapMarkerIterator const & hint,
+        TownMapMarkerCountEntry const & entry);
+
+    u32 unk_00;
+    RedBlackTreeNode * header;
+    u32 node_count;
+    u32 unk_0C;
+};
+
+struct TownMapMarkerIterator {
+    TownMapMarkerIterator() {}
+    explicit TownMapMarkerIterator(RedBlackTreeNode * value) : node(value) {}
+    TownMapMarkerIterator(TownMapMarkerIterator const & other) : node(other.node) {}
+    RedBlackTreeNode * node;
+};
+
+inline bool operator==(TownMapMarkerIterator const & first, TownMapMarkerIterator const & second)
+{
+    return first.node == second.node;
+}
+
+struct TownMapMarkerInsertResult {
+    TownMapMarkerInsertResult(TownMapMarkerIterator const & position, bool success)
+        : iterator(position), inserted(success) {}
+    TownMapMarkerIterator iterator;
+    bool inserted;
+};
+
+#pragma interface "town_map.hh"
+#include "scene.hh"
+#include "actor.hh"
+#include "hardware_context.hh"
+#include "ui_state.hh"
+#include "map_clock_status.hh"
+#include "resource_sprite_renderer.hh"
+
+struct GameStateSaveImage;
+struct TownMapUiCore;
+
+// The native UI owns its core and returns the result-bearing continuation.
+struct TownMapUiScene : AScene {
+    TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner next, u32 allow_teleport);
+    virtual ~TownMapUiScene();
+    virtual SceneTransitionOwner Run();
+    TownMapUiCore * core;
+};
+
+// Construction is inlined in the native TownMapUiScene constructor. The core
+// members own their containers and borrowed resource lifetimes.
+struct TownMapUiCore : HardwareContext {
+
+    GameStateSaveImage * save;
+    SceneTransitionOwner continuation;
+    u32 allow_teleport;
+    u8 show_alternate_text;
+    UiStateOwner ui;
+    MapClockStatusHudContent clock;
+    ResourceSpriteRenderer renderer;
+    IndexedResourceArchive cursor_archive;
+    IndexedResourceGroupResult cursor_group;
+    IndexedResourceHandle cursor;
+    i32 cursor_x;
+    i32 cursor_y;
+    i32 current_hotspot;
+    // Appends are capped at 127 bytes, leaving the C string terminator.
+    FixedStr<127> farm_description;
+    FixedStr<127> farm_label;
+    char const * description_text;
+    IndexedResourceArchive marker_archive;
+    MapMarkers markers;
+    TownMapMarkerCounts marker_counts;
+};
+
+
+EXTERN_C
+
+void FadeInTownMap(TownMapUiCore * core);
+void FadeOutTownMap(TownMapUiCore * core);
+void DrawTownMap(TownMapUiCore * core);
+void UpdateTownMapUi(TownMapUiCore * core);
+
+void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resource_id);
+void EraseTownMapMarkerNodes(TownMapMarkerCounts * counts, TownMapMarkerNode * node);
+// The iterator copy constructor gives the native return-storage ABI.
+TownMapMarkerIterator InsertTownMapMarkerNode(TownMapMarkerCounts * counts,
+    RedBlackTreeNode * position, RedBlackTreeNode * parent,
+    TownMapMarkerCountEntry const & entry, RedBlackTreeNode * right_hint);
+TownMapMarkerInsertResult InsertTownMapMarkerCount(TownMapMarkerCounts * counts,
+    TownMapMarkerCountEntry const * entry);
+
+
+EXTERN_C_END
+
+
 #include "town_map_transition.hh"
+
 
 #endif // TOWN_MAP_HH

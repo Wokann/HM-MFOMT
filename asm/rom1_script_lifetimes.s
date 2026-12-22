@@ -55,7 +55,11 @@ DrawCachedResourceSprites:
     .global __29ResourceSpriteRendererStorage
     .thumb_func
 __29ResourceSpriteRendererStorage:
-    .incbin "baserom_jp.gba", 0xEAE18, 0xEB65C - 0xEAE18
+    .incbin "baserom_jp.gba", 0xEAE18, 0xEB0A4 - 0xEAE18
+    .global InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerCountEntry
+    .thumb_func
+InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerCountEntry:
+    .incbin "baserom_jp.gba", 0xEB0A4, 0xEB65C - 0xEB0A4
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_jp.gba", 0xEB660, 0xEB69C - 0xEB660
     .word gText_LinkCommunication_SendingGameData
@@ -144,7 +148,11 @@ DrawCachedResourceSprites:
     .global __29ResourceSpriteRendererStorage
     .thumb_func
 __29ResourceSpriteRendererStorage:
-    .incbin "baserom_us.gba", 0xEB308, 0xEBB4C - 0xEB308
+    .incbin "baserom_us.gba", 0xEB308, 0xEB594 - 0xEB308
+    .global InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerCountEntry
+    .thumb_func
+InsertWithHint__19TownMapMarkerCountsRC21TownMapMarkerIteratorRC23TownMapMarkerCountEntry:
+    .incbin "baserom_us.gba", 0xEB594, 0xEBB4C - 0xEB594
     .word gText_LinkCommunication_Waiting
     .incbin "baserom_us.gba", 0xEBB50, 0xEBB8C - 0xEBB50
     .word gText_LinkCommunication_SendingGameData

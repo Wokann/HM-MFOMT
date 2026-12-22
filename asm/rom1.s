@@ -1,77 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x7C664, 0x7C8BC - 0x7C664
-    .word gTownMapNonWinterTiles
-    .word gTownMapWinterTiles
-    .word gTownMapNonWinterPalette
-    .word gTownMapWinterPalette
-    .incbin "baserom_jp.gba", 0x7C8CC, 0x7C8D0 - 0x7C8CC
-    .word gTownMapNonWinterBaseTilemap
-    .word gTownMapWinterBaseTilemap
-    .word gTownMapNonWinterOverlayTilemap
-    .word gTownMapWinterOverlayTilemap
-    .word gTownMapSpringTilemapPatch
-    .incbin "baserom_jp.gba", 0x7C8E4, 0x7C938 - 0x7C8E4
-    .word gTownMapFallTilemapPatch
-    .word gTownMapSummerTilemapPatch
-    .word gTownMapMountainCottageWinterTilemap
-    .incbin "baserom_jp.gba", 0x7C944, 0x7C970 - 0x7C944
-    .word gTownMapMountainCottageTilemap
-    .word gTownMapTownCottageWinterTilemap
-    .incbin "baserom_jp.gba", 0x7C978, 0x7C9A4 - 0x7C978
-    .word gTownMapTownCottageTilemap
-    .word gTownMapSeasideCottageWinterTilemap
-    .incbin "baserom_jp.gba", 0x7C9AC, 0x7C9C4 - 0x7C9AC
-    .word gTownMapSeasideCottageTilemap
-    .incbin "baserom_jp.gba", 0x7C9C8, 0x7CAE4 - 0x7C9C8
-    .word gTownMapHotspots
-    .incbin "baserom_jp.gba", 0x7CAE8, 0x7CB0C - 0x7CAE8
-    .word gTownMapHotspots + 40
-    .incbin "baserom_jp.gba", 0x7CB10, 0x7CB34 - 0x7CB10
-    .word gTownMapHotspots + 20
-    .incbin "baserom_jp.gba", 0x7CB38, 0x7CB90 - 0x7CB38
-    .word gTownMapHotspots
-    .incbin "baserom_jp.gba", 0x7CB94, 0x7CC18 - 0x7CB94
-    .word gText_TownMap_Empty
-    .incbin "baserom_jp.gba", 0x7CC1C, 0x7CC4C - 0x7CC1C
-    .word gText_TownMap_LibraryOpeningHours
-    .incbin "baserom_jp.gba", 0x7CC50, 0x7CC5C - 0x7CC50
-    .word gTownMapHotspots
-    .incbin "baserom_jp.gba", 0x7CC60, 0x7CC68 - 0x7CC60
-    .word gTownMapHotspots
-    .incbin "baserom_jp.gba", 0x7CC6C, 0x7CC88 - 0x7CC6C
-    .word gText_TownMap_KaiSeasideLodgeDescription_2
-    .incbin "baserom_jp.gba", 0x7CC8C, 0x7CCA0 - 0x7CC8C
-    .word gTownMapHotspots
-    .incbin "baserom_jp.gba", 0x7CCA4, 0x7CCC0 - 0x7CCA4
-    .word gText_TownMap_MineralBeachDescription_2
-    .incbin "baserom_jp.gba", 0x7CCC4, 0x7CCD8 - 0x7CCC4
-    .word gTownMapHotspots
-    .incbin "baserom_jp.gba", 0x7CCDC, 0x7CCF0 - 0x7CCDC
-    .word gTownMapHotspots
-    .incbin "baserom_jp.gba", 0x7CCF4, 0x7CD34 - 0x7CCF4
-    .word gTownMapHotspots
-    .word gText_TownMap_Empty
-    .incbin "baserom_jp.gba", 0x7CD3C, 0x7CE04 - 0x7CD3C
-    .word gTownMapAreaLookup
-    .incbin "baserom_jp.gba", 0x7CE08, 0x7CE20 - 0x7CE08
-    .word gTownMapAreaLookupFallback_03ATo139
-    .incbin "baserom_jp.gba", 0x7CE24, 0x7CE74 - 0x7CE24
-    .word gTownMapAreaLookupFallback_13ATo239
-    .incbin "baserom_jp.gba", 0x7CE78, 0x7D478 - 0x7CE78
-    .word gUiHandCursorArchive
-    .word gFarmStatusMapIndexedResourceArchive
-    .word gTownMapResourceIds
-    .word gText_TownMap_PlayerFarmNameSuffix
-    .word gText_TownMap_PlayerFarmDescription
-    .word gText_TownMap_PlayerFarmLabel
-    .incbin "baserom_jp.gba", 0x7D490, 0x7D684 - 0x7D490
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x7D68C, 0x7D774 - 0x7D68C
-    .word gTownMapHotspots
-    .incbin "baserom_jp.gba", 0x7D778, 0x7DA8C - 0x7D778
+    .incbin "baserom_jp.gba", 0x7D8B8, 0x7DA8C - 0x7D8B8
     .word gUiNavigationArrowArchive
     .incbin "baserom_jp.gba", 0x7DA90, 0x7DA94 - 0x7DA90
     .word gUiHandCursorArchive
@@ -4068,77 +3998,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x7CAA4, 0x7CCFC - 0x7CAA4
-    .word gTownMapNonWinterTiles
-    .word gTownMapWinterTiles
-    .word gTownMapNonWinterPalette
-    .word gTownMapWinterPalette
-    .incbin "baserom_us.gba", 0x7CD0C, 0x7CD10 - 0x7CD0C
-    .word gTownMapNonWinterBaseTilemap
-    .word gTownMapWinterBaseTilemap
-    .word gTownMapNonWinterOverlayTilemap
-    .word gTownMapWinterOverlayTilemap
-    .word gTownMapSpringTilemapPatch
-    .incbin "baserom_us.gba", 0x7CD24, 0x7CD78 - 0x7CD24
-    .word gTownMapFallTilemapPatch
-    .word gTownMapSummerTilemapPatch
-    .word gTownMapMountainCottageWinterTilemap
-    .incbin "baserom_us.gba", 0x7CD84, 0x7CDB0 - 0x7CD84
-    .word gTownMapMountainCottageTilemap
-    .word gTownMapTownCottageWinterTilemap
-    .incbin "baserom_us.gba", 0x7CDB8, 0x7CDE4 - 0x7CDB8
-    .word gTownMapTownCottageTilemap
-    .word gTownMapSeasideCottageWinterTilemap
-    .incbin "baserom_us.gba", 0x7CDEC, 0x7CE04 - 0x7CDEC
-    .word gTownMapSeasideCottageTilemap
-    .incbin "baserom_us.gba", 0x7CE08, 0x7CF24 - 0x7CE08
-    .word gTownMapHotspots
-    .incbin "baserom_us.gba", 0x7CF28, 0x7CF4C - 0x7CF28
-    .word gTownMapHotspots + 40
-    .incbin "baserom_us.gba", 0x7CF50, 0x7CF74 - 0x7CF50
-    .word gTownMapHotspots + 20
-    .incbin "baserom_us.gba", 0x7CF78, 0x7CFD0 - 0x7CF78
-    .word gTownMapHotspots
-    .incbin "baserom_us.gba", 0x7CFD4, 0x7D058 - 0x7CFD4
-    .word gText_TownMap_Empty
-    .incbin "baserom_us.gba", 0x7D05C, 0x7D08C - 0x7D05C
-    .word gText_TownMap_LibraryOpeningHours
-    .incbin "baserom_us.gba", 0x7D090, 0x7D09C - 0x7D090
-    .word gTownMapHotspots
-    .incbin "baserom_us.gba", 0x7D0A0, 0x7D0A8 - 0x7D0A0
-    .word gTownMapHotspots
-    .incbin "baserom_us.gba", 0x7D0AC, 0x7D0C8 - 0x7D0AC
-    .word gText_TownMap_KaiSeasideLodgeDescription_2
-    .incbin "baserom_us.gba", 0x7D0CC, 0x7D0E0 - 0x7D0CC
-    .word gTownMapHotspots
-    .incbin "baserom_us.gba", 0x7D0E4, 0x7D100 - 0x7D0E4
-    .word gText_TownMap_MineralBeachDescription_2
-    .incbin "baserom_us.gba", 0x7D104, 0x7D118 - 0x7D104
-    .word gTownMapHotspots
-    .incbin "baserom_us.gba", 0x7D11C, 0x7D130 - 0x7D11C
-    .word gTownMapHotspots
-    .incbin "baserom_us.gba", 0x7D134, 0x7D174 - 0x7D134
-    .word gTownMapHotspots
-    .word gText_TownMap_Empty
-    .incbin "baserom_us.gba", 0x7D17C, 0x7D244 - 0x7D17C
-    .word gTownMapAreaLookup
-    .incbin "baserom_us.gba", 0x7D248, 0x7D260 - 0x7D248
-    .word gTownMapAreaLookupFallback_03ATo139
-    .incbin "baserom_us.gba", 0x7D264, 0x7D2B4 - 0x7D264
-    .word gTownMapAreaLookupFallback_13ATo239
-    .incbin "baserom_us.gba", 0x7D2B8, 0x7D8B8 - 0x7D2B8
-    .word gUiHandCursorArchive
-    .word gFarmStatusMapIndexedResourceArchive
-    .word gTownMapResourceIds
-    .word gText_TownMap_PlayerFarmNameSuffix
-    .word gText_TownMap_PlayerFarmDescription
-    .word gText_TownMap_PlayerFarmLabel
-    .incbin "baserom_us.gba", 0x7D8D0, 0x7DAC4 - 0x7D8D0
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x7DACC, 0x7DBB4 - 0x7DACC
-    .word gTownMapHotspots
-    .incbin "baserom_us.gba", 0x7DBB8, 0x7DECC - 0x7DBB8
+    .incbin "baserom_us.gba", 0x7DCF8, 0x7DECC - 0x7DCF8
     .word gUiNavigationArrowArchive
     .incbin "baserom_us.gba", 0x7DED0, 0x7DED4 - 0x7DED0
     .word gUiHandCursorArchive
