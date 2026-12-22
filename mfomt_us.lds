@@ -113,6 +113,8 @@ SECTIONS
         src/npc_schedule_zack.o(.text);
         src/npc_schedule_doctor.o(.text);
         src/npc_schedule_gourmet.o(.text);
+        src/npc_schedule_ellen.o(.text);
+        src/npc_schedule_jeff.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

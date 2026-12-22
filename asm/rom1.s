@@ -1,14 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectEllenSchedule
-    .thumb_func
-SelectEllenSchedule:
-    .incbin "baserom_jp.gba", 0x3E18C, 0x3E1D0 - 0x3E18C
-    .global SelectJeffSchedule
-    .thumb_func
-SelectJeffSchedule:
-    .incbin "baserom_jp.gba", 0x3E1D0, 0x3E224 - 0x3E1D0
     .global SelectKarenSchedule
     .thumb_func
 SelectKarenSchedule:
@@ -5067,14 +5059,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectEllenSchedule
-    .thumb_func
-SelectEllenSchedule:
-    .incbin "baserom_us.gba", 0x3E430, 0x3E474 - 0x3E430
-    .global SelectJeffSchedule
-    .thumb_func
-SelectJeffSchedule:
-    .incbin "baserom_us.gba", 0x3E474, 0x3E4C8 - 0x3E474
     .global SelectKarenSchedule
     .thumb_func
 SelectKarenSchedule:
