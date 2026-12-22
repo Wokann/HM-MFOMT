@@ -1,26 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SuspendUpdates__14GameSceneWorld
-    .thumb_func
-SuspendUpdates__14GameSceneWorld:
-    .incbin "baserom_jp.gba", 0x1D8C4, 0x1D93C - 0x1D8C4
-    .global ResumeUpdates__14GameSceneWorld
-    .thumb_func
-ResumeUpdates__14GameSceneWorld:
-    .incbin "baserom_jp.gba", 0x1D93C, 0x1D99C - 0x1D93C
-    .global QueueScript__14GameSceneWorldRC22GameSceneScriptRequesti
-    .thumb_func
-QueueScript__14GameSceneWorldRC22GameSceneScriptRequesti:
-    .incbin "baserom_jp.gba", 0x1D99C, 0x1DB38 - 0x1D99C
-    .global GetSongPlayerPool__14GameSceneWorld
-    .thumb_func
-GetSongPlayerPool__14GameSceneWorld:
-    .incbin "baserom_jp.gba", 0x1DB38, 0x1DB4C - 0x1DB38
-    .global UpdateWorldBackgroundAudio
-    .thumb_func
-UpdateWorldBackgroundAudio:
-    .incbin "baserom_jp.gba", 0x1DB4C, 0x1E678 - 0x1DB4C
+    .incbin "baserom_jp.gba", 0x1DEA8, 0x1E678 - 0x1DEA8
     .global RepositionBlockedFarmHouseEntities
     .thumb_func
 RepositionBlockedFarmHouseEntities:
@@ -3525,7 +3506,14 @@ __13MapPatchFlags:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_jp.gba", 0xA0F40, 0xA0F60 - 0xA0F40
     .word gMapDoorPatches
-    .incbin "baserom_jp.gba", 0xA0F64, 0xA0FA4 - 0xA0F64
+    .global Set__13MapPatchFlagsUi
+    .thumb_func
+Set__13MapPatchFlagsUi:
+    .incbin "baserom_jp.gba", 0xA0F64, 0xA0F80 - 0xA0F64
+    .global Clear__13MapPatchFlagsUi
+    .thumb_func
+Clear__13MapPatchFlagsUi:
+    .incbin "baserom_jp.gba", 0xA0F80, 0xA0FA4 - 0xA0F80
     .global HasRegisteredEvents__C14GameEventState
     .thumb_func
 HasRegisteredEvents__C14GameEventState:
@@ -3985,12 +3973,23 @@ CanLeaveBeachFootprints:
     .global ClearWorldMapTileRectangle
     .thumb_func
 ClearWorldMapTileRectangle:
-    .incbin "baserom_jp.gba", 0xAABEC, 0xAACC0 - 0xAABEC
+    .incbin "baserom_jp.gba", 0xAABEC, 0xAAC90 - 0xAABEC
+    .global StartWorldMapShipmentBoxAnimation
+    .thumb_func
+StartWorldMapShipmentBoxAnimation:
+    .incbin "baserom_jp.gba", 0xAAC90, 0xAAC98 - 0xAAC90
+    .global RefreshCoopFeedTrough
+    .thumb_func
+RefreshCoopFeedTrough:
+    .incbin "baserom_jp.gba", 0xAAC98, 0xAACC0 - 0xAAC98
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_jp.gba", 0xAACC8, 0xAACE8 - 0xAACC8
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData + 8
+    .global RefreshBarnFeedTrough
+    .thumb_func
+RefreshBarnFeedTrough:
     .incbin "baserom_jp.gba", 0xAACF0, 0xAAD28 - 0xAACF0
     .word gBarnFeedTroughPatch
     .word gFieldRenderPatchArgumentData + 12
@@ -4006,46 +4005,73 @@ ClearWorldMapTileRectangle:
     .incbin "baserom_jp.gba", 0xAAD84, 0xAADA4 - 0xAAD84
     .word gBarnFeedTroughPatch
     .word gFieldRenderPatchArgumentData + 92
+    .global PrepareWorldMapClockMenu
+    .thumb_func
+PrepareWorldMapClockMenu:
     .incbin "baserom_jp.gba", 0xAADAC, 0xAADD0 - 0xAADAC
     .word gFarmHouseClockMenuPatch
     .incbin "baserom_jp.gba", 0xAADD4, 0xAADE4 - 0xAADD4
     .word gFarmHouseClockMenuPatch
     .incbin "baserom_jp.gba", 0xAADE8, 0xAAE04 - 0xAADE8
     .word gFarmHouseClockMenuPatch
+    .global RestoreWorldMapAfterClockMenu
+    .thumb_func
+RestoreWorldMapAfterClockMenu:
     .incbin "baserom_jp.gba", 0xAAE08, 0xAAE2C - 0xAAE08
     .word gFarmHouseClockRestorePatch
     .incbin "baserom_jp.gba", 0xAAE30, 0xAAE40 - 0xAAE30
     .word gFarmHouseClockRestorePatch
     .incbin "baserom_jp.gba", 0xAAE44, 0xAAE60 - 0xAAE44
     .word gFarmHouseClockRestorePatch
+    .global PrepareWorldMapCookingMenu
+    .thumb_func
+PrepareWorldMapCookingMenu:
     .incbin "baserom_jp.gba", 0xAAE64, 0xAAE84 - 0xAAE64
     .word gFarmHouseCookingMenuPatch
     .incbin "baserom_jp.gba", 0xAAE88, 0xAAEA4 - 0xAAE88
     .word gFarmHouseCookingMenuPatch
+    .global RestoreWorldMapAfterCookingMenu
+    .thumb_func
+RestoreWorldMapAfterCookingMenu:
     .incbin "baserom_jp.gba", 0xAAEA8, 0xAAEC8 - 0xAAEA8
     .word gFarmHouseCookingRestorePatch
     .incbin "baserom_jp.gba", 0xAAECC, 0xAAEE8 - 0xAAECC
     .word gFarmHouseCookingRestorePatch
+    .global PrepareWorldMapRecipeMenu
+    .thumb_func
+PrepareWorldMapRecipeMenu:
     .incbin "baserom_jp.gba", 0xAAEEC, 0xAAF0C - 0xAAEEC
     .word gFarmHouseRecipeMenuPatch
     .incbin "baserom_jp.gba", 0xAAF10, 0xAAF2C - 0xAAF10
     .word gFarmHouseRecipeMenuPatch
+    .global RestoreWorldMapAfterRecipeMenu
+    .thumb_func
+RestoreWorldMapAfterRecipeMenu:
     .incbin "baserom_jp.gba", 0xAAF30, 0xAAF50 - 0xAAF30
     .word gFarmHouseRecipeRestorePatch
     .incbin "baserom_jp.gba", 0xAAF54, 0xAAF70 - 0xAAF54
     .word gFarmHouseRecipeRestorePatch
+    .global ShowWorldMapEmptyRecordPlayer
+    .thumb_func
+ShowWorldMapEmptyRecordPlayer:
     .incbin "baserom_jp.gba", 0xAAF74, 0xAAF98 - 0xAAF74
     .word gFarmHouseRecordPlayerEmptyPatch
     .incbin "baserom_jp.gba", 0xAAF9C, 0xAAFAC - 0xAAF9C
     .word gFarmHouseRecordPlayerEmptyPatch
     .incbin "baserom_jp.gba", 0xAAFB0, 0xAAFCC - 0xAAFB0
     .word gFarmHouseRecordPlayerEmptyPatch
+    .global ShowWorldMapRecordPlayerWithAlbum
+    .thumb_func
+ShowWorldMapRecordPlayerWithAlbum:
     .incbin "baserom_jp.gba", 0xAAFD0, 0xAAFF4 - 0xAAFD0
     .word gFarmHouseRecordPlayerWithAlbumPatch
     .incbin "baserom_jp.gba", 0xAAFF8, 0xAB008 - 0xAAFF8
     .word gFarmHouseRecordPlayerWithAlbumPatch
     .incbin "baserom_jp.gba", 0xAB00C, 0xAB028 - 0xAB00C
     .word gFarmHouseRecordPlayerWithAlbumPatch
+    .global RefreshWorldMapCoopIncubator
+    .thumb_func
+RefreshWorldMapCoopIncubator:
     .incbin "baserom_jp.gba", 0xAB02C, 0xAB054 - 0xAB02C
     .word gCoopIncubatorPatch
     .incbin "baserom_jp.gba", 0xAB058, 0xAB068 - 0xAB058
@@ -4264,10 +4290,24 @@ RefreshMineCellTiles:
     .global RefreshFieldPlotTiles
     .thumb_func
 RefreshFieldPlotTiles:
-    .incbin "baserom_jp.gba", 0xAF358, 0xAF540 - 0xAF358
+    .incbin "baserom_jp.gba", 0xAF358, 0xAF4D8 - 0xAF358
+    .global RefreshWorldDoorPatch
+    .thumb_func
+RefreshWorldDoorPatch:
+    .incbin "baserom_jp.gba", 0xAF4D8, 0xAF524 - 0xAF4D8
+    .global ClearSupermarketRucksackDisplay
+    .thumb_func
+ClearSupermarketRucksackDisplay:
+    .incbin "baserom_jp.gba", 0xAF524, 0xAF540 - 0xAF524
     .word gSupermarketEmptyItemDisplayPatch
+    .global ClearSupermarketBlueFeatherDisplay
+    .thumb_func
+ClearSupermarketBlueFeatherDisplay:
     .incbin "baserom_jp.gba", 0xAF544, 0xAF560 - 0xAF544
     .word gSupermarketEmptyItemDisplayPatch
+    .global QueueFarmhouseStockingTileRefresh
+    .thumb_func
+QueueFarmhouseStockingTileRefresh:
     .incbin "baserom_jp.gba", 0xAF564, 0xAF64C - 0xAF564
     .word gMarriageCandidateCharacterIds
     .incbin "baserom_jp.gba", 0xAF650, 0xAF720 - 0xAF650
@@ -5245,26 +5285,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SuspendUpdates__14GameSceneWorld
-    .thumb_func
-SuspendUpdates__14GameSceneWorld:
-    .incbin "baserom_us.gba", 0x1DA50, 0x1DAC8 - 0x1DA50
-    .global ResumeUpdates__14GameSceneWorld
-    .thumb_func
-ResumeUpdates__14GameSceneWorld:
-    .incbin "baserom_us.gba", 0x1DAC8, 0x1DB28 - 0x1DAC8
-    .global QueueScript__14GameSceneWorldRC22GameSceneScriptRequesti
-    .thumb_func
-QueueScript__14GameSceneWorldRC22GameSceneScriptRequesti:
-    .incbin "baserom_us.gba", 0x1DB28, 0x1DCC4 - 0x1DB28
-    .global GetSongPlayerPool__14GameSceneWorld
-    .thumb_func
-GetSongPlayerPool__14GameSceneWorld:
-    .incbin "baserom_us.gba", 0x1DCC4, 0x1DCD8 - 0x1DCC4
-    .global UpdateWorldBackgroundAudio
-    .thumb_func
-UpdateWorldBackgroundAudio:
-    .incbin "baserom_us.gba", 0x1DCD8, 0x1E804 - 0x1DCD8
+    .incbin "baserom_us.gba", 0x1E034, 0x1E804 - 0x1E034
     .global RepositionBlockedFarmHouseEntities
     .thumb_func
 RepositionBlockedFarmHouseEntities:
@@ -8776,7 +8797,14 @@ __13MapPatchFlags:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_us.gba", 0xA1500, 0xA1520 - 0xA1500
     .word gMapDoorPatches
-    .incbin "baserom_us.gba", 0xA1524, 0xA1564 - 0xA1524
+    .global Set__13MapPatchFlagsUi
+    .thumb_func
+Set__13MapPatchFlagsUi:
+    .incbin "baserom_us.gba", 0xA1524, 0xA1540 - 0xA1524
+    .global Clear__13MapPatchFlagsUi
+    .thumb_func
+Clear__13MapPatchFlagsUi:
+    .incbin "baserom_us.gba", 0xA1540, 0xA1564 - 0xA1540
     .global HasRegisteredEvents__C14GameEventState
     .thumb_func
 HasRegisteredEvents__C14GameEventState:
@@ -9236,12 +9264,23 @@ CanLeaveBeachFootprints:
     .global ClearWorldMapTileRectangle
     .thumb_func
 ClearWorldMapTileRectangle:
-    .incbin "baserom_us.gba", 0xAB1AC, 0xAB280 - 0xAB1AC
+    .incbin "baserom_us.gba", 0xAB1AC, 0xAB250 - 0xAB1AC
+    .global StartWorldMapShipmentBoxAnimation
+    .thumb_func
+StartWorldMapShipmentBoxAnimation:
+    .incbin "baserom_us.gba", 0xAB250, 0xAB258 - 0xAB250
+    .global RefreshCoopFeedTrough
+    .thumb_func
+RefreshCoopFeedTrough:
+    .incbin "baserom_us.gba", 0xAB258, 0xAB280 - 0xAB258
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_us.gba", 0xAB288, 0xAB2A8 - 0xAB288
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData + 8
+    .global RefreshBarnFeedTrough
+    .thumb_func
+RefreshBarnFeedTrough:
     .incbin "baserom_us.gba", 0xAB2B0, 0xAB2E8 - 0xAB2B0
     .word gBarnFeedTroughPatch
     .word gFieldRenderPatchArgumentData + 12
@@ -9257,46 +9296,73 @@ ClearWorldMapTileRectangle:
     .incbin "baserom_us.gba", 0xAB344, 0xAB364 - 0xAB344
     .word gBarnFeedTroughPatch
     .word gFieldRenderPatchArgumentData + 92
+    .global PrepareWorldMapClockMenu
+    .thumb_func
+PrepareWorldMapClockMenu:
     .incbin "baserom_us.gba", 0xAB36C, 0xAB390 - 0xAB36C
     .word gFarmHouseClockMenuPatch
     .incbin "baserom_us.gba", 0xAB394, 0xAB3A4 - 0xAB394
     .word gFarmHouseClockMenuPatch
     .incbin "baserom_us.gba", 0xAB3A8, 0xAB3C4 - 0xAB3A8
     .word gFarmHouseClockMenuPatch
+    .global RestoreWorldMapAfterClockMenu
+    .thumb_func
+RestoreWorldMapAfterClockMenu:
     .incbin "baserom_us.gba", 0xAB3C8, 0xAB3EC - 0xAB3C8
     .word gFarmHouseClockRestorePatch
     .incbin "baserom_us.gba", 0xAB3F0, 0xAB400 - 0xAB3F0
     .word gFarmHouseClockRestorePatch
     .incbin "baserom_us.gba", 0xAB404, 0xAB420 - 0xAB404
     .word gFarmHouseClockRestorePatch
+    .global PrepareWorldMapCookingMenu
+    .thumb_func
+PrepareWorldMapCookingMenu:
     .incbin "baserom_us.gba", 0xAB424, 0xAB444 - 0xAB424
     .word gFarmHouseCookingMenuPatch
     .incbin "baserom_us.gba", 0xAB448, 0xAB464 - 0xAB448
     .word gFarmHouseCookingMenuPatch
+    .global RestoreWorldMapAfterCookingMenu
+    .thumb_func
+RestoreWorldMapAfterCookingMenu:
     .incbin "baserom_us.gba", 0xAB468, 0xAB488 - 0xAB468
     .word gFarmHouseCookingRestorePatch
     .incbin "baserom_us.gba", 0xAB48C, 0xAB4A8 - 0xAB48C
     .word gFarmHouseCookingRestorePatch
+    .global PrepareWorldMapRecipeMenu
+    .thumb_func
+PrepareWorldMapRecipeMenu:
     .incbin "baserom_us.gba", 0xAB4AC, 0xAB4CC - 0xAB4AC
     .word gFarmHouseRecipeMenuPatch
     .incbin "baserom_us.gba", 0xAB4D0, 0xAB4EC - 0xAB4D0
     .word gFarmHouseRecipeMenuPatch
+    .global RestoreWorldMapAfterRecipeMenu
+    .thumb_func
+RestoreWorldMapAfterRecipeMenu:
     .incbin "baserom_us.gba", 0xAB4F0, 0xAB510 - 0xAB4F0
     .word gFarmHouseRecipeRestorePatch
     .incbin "baserom_us.gba", 0xAB514, 0xAB530 - 0xAB514
     .word gFarmHouseRecipeRestorePatch
+    .global ShowWorldMapEmptyRecordPlayer
+    .thumb_func
+ShowWorldMapEmptyRecordPlayer:
     .incbin "baserom_us.gba", 0xAB534, 0xAB558 - 0xAB534
     .word gFarmHouseRecordPlayerEmptyPatch
     .incbin "baserom_us.gba", 0xAB55C, 0xAB56C - 0xAB55C
     .word gFarmHouseRecordPlayerEmptyPatch
     .incbin "baserom_us.gba", 0xAB570, 0xAB58C - 0xAB570
     .word gFarmHouseRecordPlayerEmptyPatch
+    .global ShowWorldMapRecordPlayerWithAlbum
+    .thumb_func
+ShowWorldMapRecordPlayerWithAlbum:
     .incbin "baserom_us.gba", 0xAB590, 0xAB5B4 - 0xAB590
     .word gFarmHouseRecordPlayerWithAlbumPatch
     .incbin "baserom_us.gba", 0xAB5B8, 0xAB5C8 - 0xAB5B8
     .word gFarmHouseRecordPlayerWithAlbumPatch
     .incbin "baserom_us.gba", 0xAB5CC, 0xAB5E8 - 0xAB5CC
     .word gFarmHouseRecordPlayerWithAlbumPatch
+    .global RefreshWorldMapCoopIncubator
+    .thumb_func
+RefreshWorldMapCoopIncubator:
     .incbin "baserom_us.gba", 0xAB5EC, 0xAB614 - 0xAB5EC
     .word gCoopIncubatorPatch
     .incbin "baserom_us.gba", 0xAB618, 0xAB628 - 0xAB618
@@ -9515,10 +9581,24 @@ RefreshMineCellTiles:
     .global RefreshFieldPlotTiles
     .thumb_func
 RefreshFieldPlotTiles:
-    .incbin "baserom_us.gba", 0xAF918, 0xAFB00 - 0xAF918
+    .incbin "baserom_us.gba", 0xAF918, 0xAFA98 - 0xAF918
+    .global RefreshWorldDoorPatch
+    .thumb_func
+RefreshWorldDoorPatch:
+    .incbin "baserom_us.gba", 0xAFA98, 0xAFAE4 - 0xAFA98
+    .global ClearSupermarketRucksackDisplay
+    .thumb_func
+ClearSupermarketRucksackDisplay:
+    .incbin "baserom_us.gba", 0xAFAE4, 0xAFB00 - 0xAFAE4
     .word gSupermarketEmptyItemDisplayPatch
+    .global ClearSupermarketBlueFeatherDisplay
+    .thumb_func
+ClearSupermarketBlueFeatherDisplay:
     .incbin "baserom_us.gba", 0xAFB04, 0xAFB20 - 0xAFB04
     .word gSupermarketEmptyItemDisplayPatch
+    .global QueueFarmhouseStockingTileRefresh
+    .thumb_func
+QueueFarmhouseStockingTileRefresh:
     .incbin "baserom_us.gba", 0xAFB24, 0xAFC0C - 0xAFB24
     .word gMarriageCandidateCharacterIds
     .incbin "baserom_us.gba", 0xAFC10, 0xAFCE0 - 0xAFC10

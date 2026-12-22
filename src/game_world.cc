@@ -2660,3 +2660,279 @@ FarmPlotArticlePlacement GameSceneWorld::CheckFarmPlotArticlePlacement(Location 
     }
     return FARM_PLOT_ARTICLE_OUTSIDE_PLOT;
 }
+
+void GameSceneWorld::SuspendUpdates()
+{
+    GameSceneWorld & world = *this;
+    world.updates_suspended = 1;
+    if (world.save->scripted_npc_control) {
+        // The original control path still notifies every actor here.
+        AEntity ** it = world.data.entities;
+        AEntity ** end = world.data.entities + ARRAY_COUNT(world.data.entities);
+        for (; it != end; ++it) {
+            if (*it != nullptr)
+                (*it)->SuspendNormalUpdates();
+        }
+    } else {
+        AEntity ** it = world.data.entities;
+        AEntity ** end = world.data.entities + ARRAY_COUNT(world.data.entities);
+        for (; it != end; ++it) {
+            if (*it != nullptr)
+                (*it)->SuspendNormalUpdates();
+        }
+    }
+}
+
+void GameSceneWorld::ResumeUpdates()
+{
+    GameSceneWorld & world = *this;
+    world.updates_suspended = 0;
+    if (world.save->scripted_npc_control) {
+        world.data.entities[0]->ResumeNormalUpdates();
+    } else {
+        AEntity ** it = world.data.entities;
+        AEntity ** end = world.data.entities + ARRAY_COUNT(world.data.entities);
+        for (; it != end; ++it) {
+            if (*it != nullptr)
+                (*it)->ResumeNormalUpdates();
+        }
+    }
+}
+
+void GameSceneWorld::QueueScript(GameSceneScriptRequest const & request, i32 queue_kind)
+{
+    GameSceneWorld & world = *this;
+    world.scene->QueueScript(request, queue_kind);
+}
+
+u32 GameSceneWorld::GetDefaultAudioSequence()
+{
+    GameSceneWorld & world = *this;
+    GameStateClock const & clock = world.save->clock;
+    if (clock.weather_today == WEATHER_RAIN)
+        return AUDIO_AMBIENCE_RAIN;
+    if (clock.weather_today == WEATHER_TYPHOON || clock.weather_today == WEATHER_SNOWSTORM)
+        return AUDIO_AMBIENCE_STORM;
+
+    RecordPlayer * record_player = world.save->farm.farm_house.GetRecordPlayer();
+    u32 map = world.vfunc_14();
+    if (map >= MAP_SPRING_MINE_FLOOR_0 && map <= MAP_LAKE_MINE_FLOOR_255)
+        map = MAP_FARM;
+    switch (map) {
+    case MAP_MOTHERS_HILL_MIDDLE:
+    case MAP_FARM:
+    case MAP_FOREST:
+    case MAP_MOTHERS_HILL_SUMMIT:
+    case MAP_HORSE_STABLE:
+    case MAP_CHICKEN_COOP:
+    case MAP_MOUNTAIN_COTTAGE:
+    case MAP_FARMHOUSE:
+    case MAP_BARN:
+    case MAP_LAKE_MINE_ENTRANCE:
+    {
+        u8 hour = clock.calendar.time.clock_hour;
+        if (static_cast<u8>(hour - 6) <= 13) {
+            if (record_player != nullptr && record_player->HasAlbum())
+                return record_player->GetAudioSequenceId();
+            switch (static_cast<i32>(GetCalendarEffectiveSeason(clock.calendar))) {
+            case SEASON_SPRING:
+            default:
+                return AUDIO_BGM_SPRING;
+            case SEASON_SUMMER:
+                return AUDIO_BGM_SUMMER;
+            case SEASON_FALL:
+                return AUDIO_BGM_AUTUMN;
+            case SEASON_WINTER:
+                return AUDIO_BGM_WINTER;
+            }
+        }
+        goto night;
+    }
+    case MAP_MINERAL_BEACH:
+    case MAP_ZACK_HOUSE:
+    case MAP_BEACH_HOUSE:
+    case MAP_KAI_RESTAURANT:
+        return AUDIO_AMBIENCE_BEACH;
+    }
+    {
+        u8 hour = clock.calendar.time.clock_hour;
+        if (static_cast<u8>(hour - 6) <= 13)
+            return AUDIO_BGM_MINERAL_TOWN;
+    }
+night:
+    return AUDIO_AMBIENCE_NIGHT;
+}
+
+GameSceneSongPlayerPool & GameSceneWorld::GetSongPlayerPool()
+{
+    return GetSceneSongPlayerPool(*scene);
+}
+
+EC void UpdateWorldBackgroundAudio(GameSceneWorld & world)
+{
+    GameSceneBgmSettings settings;
+    i32 map = world.vfunc_14();
+    if ((map >= MAP_SPRING_MINE_FLOOR_0 && map <= MAP_LAKE_MINE_FLOOR_255)
+        || map == MAP_LAKE_MINE_ENTRANCE) {
+        i32 floor;
+        if (map != MAP_LAKE_MINE_ENTRANCE) {
+            if (map > MAP_SPRING_MINE_FLOOR_255)
+                floor = map - MAP_LAKE_MINE_FLOOR_0;
+            else
+                floor = map - MAP_SPRING_MINE_FLOOR_0;
+        } else {
+            floor = 9;
+        }
+        i32 pitch = settings.pitch;
+        settings.pitch = pitch + (-0xA00 - pitch) * (floor + 1) / 0x100;
+    }
+    i32 fatigue = GetFarmerFatigue(world.save->farmer);
+    if (fatigue > 79) {
+        settings.modulation_depth = fatigue - 79;
+        settings.lfo_speed = 3;
+    }
+    GameScene * scene = world.scene;
+    u32 sequence = world.GetDefaultAudioSequence();
+    scene->PlayBGM(AUDIO_START_WEAK, sequence, settings);
+}
+
+void GameSceneWorld::SetTelevisionProgram(i32 index)
+{
+    GameSceneWorld & world = *this;
+    GameSceneIndexedSprite * sprite = world.television_sprite.Get();
+    if (sprite != nullptr) {
+        sprite->SetAnimation(index);
+    } else {
+        world.television_sprite = new GameSceneIndexedSprite(
+            world.GetTelevisionProgramArchive(),
+            index, &world, 3, 0x1B, true);
+    }
+}
+
+void GameSceneWorld::EndTelevisionProgram()
+{
+    GameSceneWorld & world = *this;
+    world.television_sprite = nullptr;
+}
+
+void GameSceneWorld::vfunc_114()
+{
+    GameSceneWorld & world = *this;
+    i32 value = world.save->farm.shipping_bin.GetValueShipped();
+    world.save->CollectShippingRevenue();
+    GameSceneScriptRequest request;
+    world.QueueScript(
+        request.Assign(EventScript_1055_FarmEvent_Zack_DailyShippingPickup, value), 1);
+}
+
+void GameSceneWorld::PrepareClockMenuTransition()
+{
+    GameSceneWorld & world = *this;
+    PrepareWorldMapClockMenu(world.data.map.value);
+}
+
+void GameSceneWorld::RestoreAfterClockMenu()
+{
+    GameSceneWorld & world = *this;
+    RestoreWorldMapAfterClockMenu(world.data.map.value);
+}
+
+void GameSceneWorld::PrepareCookingMenuTransition()
+{
+    GameSceneWorld & world = *this;
+    PrepareWorldMapCookingMenu(world.data.map.value);
+}
+
+void GameSceneWorld::RestoreAfterCookingMenu()
+{
+    GameSceneWorld & world = *this;
+    RestoreWorldMapAfterCookingMenu(world.data.map.value);
+}
+
+void GameSceneWorld::PrepareRecipeMenuTransition()
+{
+    GameSceneWorld & world = *this;
+    PrepareWorldMapRecipeMenu(world.data.map.value);
+}
+
+void GameSceneWorld::RestoreAfterRecipeMenu()
+{
+    GameSceneWorld & world = *this;
+    RestoreWorldMapAfterRecipeMenu(world.data.map.value);
+}
+
+void GameSceneWorld::RefreshBarnFeedTrough(i32 index)
+{
+    GameSceneWorld & world = *this;
+    ::RefreshBarnFeedTrough(world.data.map.value, index);
+}
+
+void GameSceneWorld::RefreshChickenFeedTrough(i32 index)
+{
+    GameSceneWorld & world = *this;
+    RefreshCoopFeedTrough(world.data.map.value, index);
+}
+
+void GameSceneWorld::StartShipmentBoxDepositAnimation()
+{
+    GameSceneWorld & world = *this;
+    StartWorldMapShipmentBoxAnimation(world.data.map.value);
+}
+
+i32 GameSceneWorld::RemoveRecordPlayerAlbum()
+{
+    GameSceneWorld & world = *this;
+    RecordPlayer * record_player = world.save->farm.farm_house.GetRecordPlayer();
+    ShowWorldMapEmptyRecordPlayer(world.data.map.value);
+    ArticleStack album = record_player->RemoveAlbum();
+    UpdateWorldBackgroundAudio(world);
+    return album.GetArticle().GetId();
+}
+
+void GameSceneWorld::OpenDoor(i32 index)
+{
+    GameSceneWorld & world = *this;
+    world.save->map_patch_flags.Set(index);
+    RefreshWorldDoorPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
+}
+
+void GameSceneWorld::CloseDoor(i32 index)
+{
+    GameSceneWorld & world = *this;
+    world.save->map_patch_flags.Clear(index);
+    RefreshWorldDoorPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
+}
+
+void GameSceneWorld::RefreshChickenCoopIncubator(i32 incubator)
+{
+    GameSceneWorld & world = *this;
+    RefreshWorldMapCoopIncubator(world.data.map.value, incubator);
+}
+
+void GameSceneWorld::RedrawRucksackShelfAfterPurchase()
+{
+    GameSceneWorld & world = *this;
+    ClearSupermarketRucksackDisplay(world.data.map.value);
+}
+
+void GameSceneWorld::RedrawBlueFeatherShelfAfterPurchase()
+{
+    GameSceneWorld & world = *this;
+    ClearSupermarketBlueFeatherDisplay(world.data.map.value);
+}
+
+void GameSceneWorld::vfunc_104()
+{
+    GameSceneWorld & world = *this;
+    QueueFarmhouseStockingTileRefresh(static_cast<GameSceneSavedMap *>(world.data.map.value));
+}
+
+i32 GameSceneWorld::SwapRecordPlayerAlbum(i32 article_id)
+{
+    GameSceneWorld & world = *this;
+    RecordPlayer * record_player = world.save->farm.farm_house.GetRecordPlayer();
+    ShowWorldMapRecordPlayerWithAlbum(world.data.map.value);
+    ArticleStack album = record_player->SetAlbum(Article(article_id));
+    UpdateWorldBackgroundAudio(world);
+    return album.GetArticle().GetId();
+}
