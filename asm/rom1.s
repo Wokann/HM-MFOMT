@@ -1,14 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x7BE0C, 0x7BEB0 - 0x7BE0C
-    .word gStaffCreditsLines
-    .incbin "baserom_jp.gba", 0x7BEB4, 0x7C310 - 0x7BEB4
-    .word gSharedSceneBackgroundTiles
-    .incbin "baserom_jp.gba", 0x7C314, 0x7C318 - 0x7C314
-    .word gSharedSceneBackgroundPalette
-    .word gSharedSceneBackgroundLayer1Tilemap
-    .incbin "baserom_jp.gba", 0x7C320, 0x7C8BC - 0x7C320
+    .incbin "baserom_jp.gba", 0x7C664, 0x7C8BC - 0x7C664
     .word gTownMapNonWinterTiles
     .word gTownMapWinterTiles
     .word gTownMapNonWinterPalette
@@ -4075,14 +4068,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x7C248, 0x7C2EC - 0x7C248
-    .word gStaffCreditsLines
-    .incbin "baserom_us.gba", 0x7C2F0, 0x7C750 - 0x7C2F0
-    .word gSharedSceneBackgroundTiles
-    .incbin "baserom_us.gba", 0x7C754, 0x7C758 - 0x7C754
-    .word gSharedSceneBackgroundPalette
-    .word gSharedSceneBackgroundLayer0Tilemap
-    .incbin "baserom_us.gba", 0x7C760, 0x7CCFC - 0x7C760
+    .incbin "baserom_us.gba", 0x7CAA4, 0x7CCFC - 0x7CAA4
     .word gTownMapNonWinterTiles
     .word gTownMapWinterTiles
     .word gTownMapNonWinterPalette

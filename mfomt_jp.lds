@@ -164,6 +164,7 @@ SECTIONS
         src/resource_sprite_renderer.o(.text);
         src/scroll_state.o(.text);
         src/scroll_menu.o(.text);
+        src/staff_credits.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

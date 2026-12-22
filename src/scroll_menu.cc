@@ -363,5 +363,3 @@ ScrollMenu * ScrollMenuPage::GetMenu() const
 extern char const gResourceSpriteCacheBadAlloc[] = "bad_alloc";
 
 #include FOMT_TEXT_INCLUDE(scroll_menu.cc)
-
-extern char const gStaffCreditsBadAlloc[] = "bad_alloc";
