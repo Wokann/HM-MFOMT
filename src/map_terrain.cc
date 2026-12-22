@@ -1,5 +1,267 @@
 #include "map_terrain.hh"
+#include "unknown_types.hh"
 #include "mfomt_scripts.h"
+
+extern "C" bool IsMapTerrainBoxBlocked(MapTerrainView const & map, Box const & box)
+{
+    i32 left = box.x1 >> 3;
+    i32 right = (box.x2 + 7) >> 3;
+    i32 top = box.y1 >> 3;
+    i32 bottom = (box.y2 + 7) >> 3;
+    FieldRenderTileAttributes const * attributes = map.attributes;
+    u32 width = map.width;
+    if (attributes != nullptr && left >= 0 && right <= width && top >= 0 && bottom <= map.height) {
+        u8 const * indices = map.indices;
+        for (i32 y = top; y < bottom; ++y) {
+            for (i32 x = left; x < right; ++x) {
+                FieldRenderTileAttributes const & tile = attributes[indices != nullptr
+                    ? indices[x + y * width] : x + y * width];
+                if (tile.fields.blocks_movement || tile.fields.water)
+                    return true;
+            }
+        }
+        return false;
+    }
+    return true;
+}
+
+extern "C" void ClipMapTerrainMovement(MapTerrainView const & map, Box const & box,
+    i32 * down, i32 * up, i32 * left, i32 * right)
+{
+    i32 first_x = box.x1 >> 3;
+    i32 end_x = (box.x2 + 7) >> 3;
+    i32 first_y = box.y1 >> 3;
+    i32 end_y = (box.y2 + 7) >> 3;
+    FieldRenderTileAttributes const * attributes = map.attributes;
+    i32 width = map.width;
+    u8 const * indices = map.indices;
+
+    if (down != 0) {
+        i32 limit = *down;
+        i32 distance = (end_y << 3) - box.y2;
+        if (distance < limit) {
+            i32 last_row = map.height - 1;
+            for (i32 y = end_y; y <= last_row; ++y) {
+                for (i32 x = first_x; x < end_x; ++x) {
+                    FieldRenderTileAttributes const & tile = attributes[indices != 0
+                        ? indices[x + y * width] : x + y * width];
+                    if (tile.fields.blocks_movement || tile.fields.water)
+                        goto down_blocked;
+                }
+                distance += 8;
+                if (distance >= limit)
+                    goto down_done;
+            }
+down_blocked:
+            *down = distance;
+        }
+    }
+down_done:
+
+    if (up != 0) {
+        i32 limit = *up;
+        i32 distance = (first_y << 3) - box.y1;
+        if (distance > limit) {
+            for (i32 y = first_y - 1; y >= 0; --y) {
+                for (i32 x = first_x; x < end_x; ++x) {
+                    FieldRenderTileAttributes const & tile = attributes[indices != 0
+                        ? indices[x + y * width] : x + y * width];
+                    if (tile.fields.blocks_movement || tile.fields.water)
+                        goto up_blocked;
+                }
+                distance -= 8;
+                if (distance <= limit)
+                    goto up_done;
+            }
+up_blocked:
+            *up = distance;
+        }
+    }
+up_done:
+
+    if (left != 0) {
+        i32 limit = *left;
+        i32 distance = (first_x << 3) - box.x1;
+        if (distance > limit) {
+            for (i32 x = first_x - 1; x >= 0; --x) {
+                for (i32 y = first_y; y < end_y; ++y) {
+                    FieldRenderTileAttributes const & tile = attributes[indices != 0
+                        ? indices[x + y * width] : x + y * width];
+                    if (tile.fields.blocks_movement || tile.fields.water)
+                        goto left_blocked;
+                }
+                distance -= 8;
+                if (distance <= limit)
+                    goto left_done;
+            }
+left_blocked:
+            *left = distance;
+        }
+    }
+left_done:
+
+    if (right != 0) {
+        i32 limit = *right;
+        i32 distance = (end_x << 3) - box.x2;
+        if (distance < limit) {
+            i32 last_column = width - 1;
+            for (i32 x = end_x; x <= last_column; ++x) {
+                for (i32 y = first_y; y < end_y; ++y) {
+                    FieldRenderTileAttributes const & tile = attributes[indices != 0
+                        ? indices[x + y * width] : x + y * width];
+                    if (tile.fields.blocks_movement || tile.fields.water)
+                        goto right_blocked;
+                }
+                distance += 8;
+                if (distance >= limit)
+                    goto right_done;
+            }
+right_blocked:
+            *right = distance;
+        }
+    }
+right_done:
+    return;
+}
+
+extern "C" void ClipMapTerrainMovementIgnoringWater(MapTerrainView const & map, Box const & box,
+    i32 * down, i32 * up, i32 * left, i32 * right)
+{
+    i32 first_x = box.x1 >> 3;
+    i32 end_x = (box.x2 + 7) >> 3;
+    i32 first_y = box.y1 >> 3;
+    i32 end_y = (box.y2 + 7) >> 3;
+    FieldRenderTileAttributes const * attributes = map.attributes;
+    i32 width = map.width;
+    u8 const * indices = map.indices;
+
+    if (down != 0) {
+        i32 limit = *down;
+        i32 distance = (end_y << 3) - box.y2;
+        if (distance < limit) {
+            i32 last_row = map.height - 1;
+            for (i32 y = end_y; y <= last_row; ++y) {
+                for (i32 x = first_x; x < end_x; ++x) {
+                    FieldRenderTileAttributes const & tile = attributes[indices != 0
+                        ? indices[x + y * width] : x + y * width];
+                    if (tile.fields.blocks_movement)
+                        goto down_blocked;
+                }
+                distance += 8;
+                if (distance >= limit)
+                    goto down_done;
+            }
+down_blocked:
+            *down = distance;
+        }
+    }
+down_done:
+
+    if (up != 0) {
+        i32 limit = *up;
+        i32 distance = (first_y << 3) - box.y1;
+        if (distance > limit) {
+            for (i32 y = first_y - 1; y >= 0; --y) {
+                for (i32 x = first_x; x < end_x; ++x) {
+                    FieldRenderTileAttributes const & tile = attributes[indices != 0
+                        ? indices[x + y * width] : x + y * width];
+                    if (tile.fields.blocks_movement)
+                        goto up_blocked;
+                }
+                distance -= 8;
+                if (distance <= limit)
+                    goto up_done;
+            }
+up_blocked:
+            *up = distance;
+        }
+    }
+up_done:
+
+    if (left != 0) {
+        i32 limit = *left;
+        i32 distance = (first_x << 3) - box.x1;
+        if (distance > limit) {
+            for (i32 x = first_x - 1; x >= 0; --x) {
+                for (i32 y = first_y; y < end_y; ++y) {
+                    FieldRenderTileAttributes const & tile = attributes[indices != 0
+                        ? indices[x + y * width] : x + y * width];
+                    if (tile.fields.blocks_movement)
+                        goto left_blocked;
+                }
+                distance -= 8;
+                if (distance <= limit)
+                    goto left_done;
+            }
+left_blocked:
+            *left = distance;
+        }
+    }
+left_done:
+
+    if (right != 0) {
+        i32 limit = *right;
+        i32 distance = (end_x << 3) - box.x2;
+        if (distance < limit) {
+            i32 last_column = width - 1;
+            for (i32 x = end_x; x <= last_column; ++x) {
+                for (i32 y = first_y; y < end_y; ++y) {
+                    FieldRenderTileAttributes const & tile = attributes[indices != 0
+                        ? indices[x + y * width] : x + y * width];
+                    if (tile.fields.blocks_movement)
+                        goto right_blocked;
+                }
+                distance += 8;
+                if (distance >= limit)
+                    goto right_done;
+            }
+right_blocked:
+            *right = distance;
+        }
+    }
+right_done:
+    return;
+}
+
+static inline i32 FootprintTileCoordinate(i32 pixel, i32 offset)
+{
+    return static_cast<i32>(static_cast<u32>(pixel) + static_cast<u32>(offset)) >> 3;
+}
+
+extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, i32 y)
+{
+    // Shifting a signed pixel coordinate by three leaves a signed 29-bit row.
+    struct TileRow {
+        i32 index : 29;
+    } first_row;
+    first_row.index = FootprintTileCoordinate(y, -8);
+    i32 top = first_row.index;
+    i32 left = FootprintTileCoordinate(x, -6);
+    i32 bottom = FootprintTileCoordinate(y, 3);
+    i32 right = FootprintTileCoordinate(x, 5);
+    if (top > bottom || left > right)
+        return false;
+
+    u16 row_width = map.width;
+    if (top < 0 || left < 0 || static_cast<u32>(bottom) >= map.height || static_cast<u32>(right) >= row_width)
+        return false;
+
+    FieldRenderTileAttributes const * table = map.attributes;
+    if (table == nullptr)
+        return false;
+
+    u8 const * index_table = map.indices;
+    for (i32 row = top; row <= bottom; ++row) {
+        for (i32 column = left; column <= right; ++column) {
+            u32 index = static_cast<u32>(row) * row_width + static_cast<u32>(column);
+            FieldRenderTileAttributes const & tile = table[index_table != nullptr
+                ? index_table[index] : index];
+            if (!tile.fields.water)
+                return false;
+        }
+    }
+    return true;
+}
 
 // Terrain attribute dictionaries and index grids follow their physical ROM order.
 // Byte-grid tail alignment is not an extra row or an attribute record.

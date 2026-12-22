@@ -230,6 +230,9 @@ SECTIONS
         src/world_saved_map.o(.text);
         src/saved_map_graphics.o(.text);
         src/world_sprite_effects.o(.text);
+        src/random.o(.text);
+        src/actor_movement.o(.text);
+        src/map_terrain.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
