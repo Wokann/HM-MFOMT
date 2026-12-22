@@ -123,6 +123,104 @@ struct SpecialMerchantShopTransition : SceneTransition {
     GameStateSaveImage * save;
 };
 
+struct ReferencePageTransition : SceneTransition {
+    ReferencePageTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 page);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    i32 page_id;
+};
+
+struct CookingTransition : SceneTransition {
+    CookingTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 show_recipes);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    u8 recipe_list;
+};
+
+struct RucksackMenuTransition : SceneTransition {
+    RucksackMenuTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
+struct ToolChestTransition : SceneTransition {
+    ToolChestTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
+struct ShelfTransition : SceneTransition {
+    ShelfTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
+struct RefrigeratorTransition : SceneTransition {
+    RefrigeratorTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
+struct CalendarTransition : SceneTransition {
+    CalendarTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
+struct HarvestSpriteAnimalCareTransition : SceneTransition {
+    HarvestSpriteAnimalCareTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    i32 sprite_id;
+};
+
+struct HarvestSpriteHarvestingTransition : SceneTransition {
+    HarvestSpriteHarvestingTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    i32 sprite_id;
+};
+
+struct HarvestSpriteWateringTransition : SceneTransition {
+    HarvestSpriteWateringTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    i32 sprite_id;
+};
+
+struct IntroStoryTransition : SceneTransition
+{
+    IntroStoryTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * saved;
+};
+
+struct GameCubeLinkTransition : SceneTransition {
+    GameCubeLinkTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
 #pragma interface "game_scene.hh"
 
 inline SupermarketTransition::SupermarketTransition(SceneTransitionOwner next, GameStateSaveImage * image)
@@ -170,6 +268,45 @@ inline GiftWrappingTransition::GiftWrappingTransition(SceneTransitionOwner next,
     : continuation(next), save(image) {}
 
 inline SpecialMerchantShopTransition::SpecialMerchantShopTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
+inline ReferencePageTransition::ReferencePageTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 page)
+    : continuation(next), save(image), page_id(page) {}
+
+inline CookingTransition::CookingTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 show_recipes)
+    : continuation(next), save(image), recipe_list(show_recipes) {}
+
+inline RucksackMenuTransition::RucksackMenuTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
+inline ToolChestTransition::ToolChestTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
+inline ShelfTransition::ShelfTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
+inline RefrigeratorTransition::RefrigeratorTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
+inline CalendarTransition::CalendarTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
+inline HarvestSpriteAnimalCareTransition::HarvestSpriteAnimalCareTransition(
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
+    : continuation(next), save(image), sprite_id(id) {}
+
+inline HarvestSpriteHarvestingTransition::HarvestSpriteHarvestingTransition(
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
+    : continuation(next), save(image), sprite_id(id) {}
+
+inline HarvestSpriteWateringTransition::HarvestSpriteWateringTransition(
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
+    : continuation(next), save(image), sprite_id(id) {}
+
+inline IntroStoryTransition::IntroStoryTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), saved(image) {}
+
+inline GameCubeLinkTransition::GameCubeLinkTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}
 
 #endif // SCENE_MENU_TRANSITIONS_HH

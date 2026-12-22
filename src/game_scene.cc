@@ -17,6 +17,8 @@
 #include "game_scene_return.hh"
 #include "game_scene_state.hh"
 #include "game_scene_controller.hh"
+#include "scene_reference_page.hh"
+#include "scene_clock_transition.hh"
 
 template <u32 Capacity>
 inline void GameSceneScriptQueue<Capacity>::Push(GameSceneScriptRequest const & request)
@@ -700,5 +702,151 @@ void GameScene::OpenGiftWrappingMenu()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_GIFT_WRAPPING);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new GiftWrappingTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::ShowReferencePage(i32 page_id)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_REFERENCE_PAGE);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new ReferencePageTransition(continuation, current->save, page_id);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenBookList()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_REFERENCE_PAGE);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new ReferencePageTransition(
+        continuation, current->save, ReferencePageScene::BOOK_LIST);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenLetterList()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_REFERENCE_PAGE);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new ReferencePageTransition(
+        continuation, current->save, ReferencePageScene::LETTER_LIST);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenCalendar()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CALENDAR);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new CalendarTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenToolChest()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_TOOL_CHEST);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new ToolChestTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenRefrigerator()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_REFRIGERATOR);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new RefrigeratorTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenShelf()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SHELF);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new ShelfTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenClock()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CLOCK);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new ClockTransition(current->save, continuation);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenCookingMenu()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_COOKING_MENU);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new CookingTransition(continuation, current->save, false);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenRecipeList()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_RECIPE_LIST);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new CookingTransition(continuation, current->save, true);
+    current->script_state = 0x18;
+}
+
+void GameScene::RunGameCubeLink()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_GAMECUBE_LINK);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new GameCubeLinkTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::RunHarvestSpriteAnimalCareMinigame(i32 sprite_id)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_ANIMALCARE_MINIGAME);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new HarvestSpriteAnimalCareTransition(next, current->save, sprite_id);
+    current->script_state = 0x18;
+}
+
+void GameScene::RunHarvestSpriteHarvestingMinigame(i32 sprite_id)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new HarvestSpriteHarvestingTransition(next, current->save, sprite_id);
+    current->script_state = 0x18;
+}
+
+void GameScene::RunHarvestSpriteWateringMinigame(i32 sprite_id)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_WATERING_MINIGAME);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new HarvestSpriteWateringTransition(next, current->save, sprite_id);
+    current->script_state = 0x18;
+}
+
+void GameScene::StartFarmInheritanceFlashback()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FARM_INHERITANCE_FLASHBACK);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new IntroStoryTransition(next, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenRucksackMenu()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_RUCKSACK_MENU);
+    SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new RucksackMenuTransition(next, current->save);
     current->script_state = 0x18;
 }

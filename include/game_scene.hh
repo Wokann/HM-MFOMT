@@ -57,6 +57,20 @@ struct GameSceneResumeRequest {
         AFTER_POULTRY_FARM_SHOP = 0x13,
         AFTER_SPECIAL_MERCHANT_SHOP = 0x15,
         AFTER_GIFT_WRAPPING = 0x16,
+        AFTER_REFERENCE_PAGE = 0x17,
+        AFTER_CALENDAR = 0x18,
+        AFTER_TOOL_CHEST = 0x19,
+        AFTER_REFRIGERATOR = 0x1A,
+        AFTER_SHELF = 0x1B,
+        AFTER_CLOCK = 0x1C,
+        AFTER_COOKING_MENU = 0x1D,
+        AFTER_RECIPE_LIST = 0x1E,
+        AFTER_GAMECUBE_LINK = 0x1F,
+        AFTER_HARVEST_SPRITE_ANIMALCARE_MINIGAME = 0x20,
+        AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME = 0x21,
+        AFTER_HARVEST_SPRITE_WATERING_MINIGAME = 0x22,
+        AFTER_FARM_INHERITANCE_FLASHBACK = 0x28,
+        AFTER_RUCKSACK_MENU = 0x2A,
 #elif defined(REGION_US)
         AFTER_SUPERMARKET_SHOP = 10,
         AFTER_SUPERMARKET_PURCHASE = 11,
@@ -71,6 +85,20 @@ struct GameSceneResumeRequest {
         AFTER_POULTRY_FARM_SHOP = 0x14,
         AFTER_SPECIAL_MERCHANT_SHOP = 0x16,
         AFTER_GIFT_WRAPPING = 0x17,
+        AFTER_REFERENCE_PAGE = 0x18,
+        AFTER_CALENDAR = 0x19,
+        AFTER_TOOL_CHEST = 0x1A,
+        AFTER_REFRIGERATOR = 0x1B,
+        AFTER_SHELF = 0x1C,
+        AFTER_CLOCK = 0x1D,
+        AFTER_COOKING_MENU = 0x1E,
+        AFTER_RECIPE_LIST = 0x1F,
+        AFTER_GAMECUBE_LINK = 0x20,
+        AFTER_HARVEST_SPRITE_ANIMALCARE_MINIGAME = 0x21,
+        AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME = 0x22,
+        AFTER_HARVEST_SPRITE_WATERING_MINIGAME = 0x23,
+        AFTER_FARM_INHERITANCE_FLASHBACK = 0x29,
+        AFTER_RUCKSACK_MENU = 0x2B,
 #endif
     };
     i32 kind;
@@ -147,6 +175,22 @@ struct GameScene : AScene {
     void OpenPoultryFarmShop();
     void OpenVanShop();
     void OpenGiftWrappingMenu();
+    void ShowReferencePage(i32 page_id);
+    void OpenBookList();
+    void OpenLetterList();
+    void OpenCalendar();
+    void OpenToolChest();
+    void OpenRefrigerator();
+    void OpenShelf();
+    void OpenClock();
+    void OpenCookingMenu();
+    void OpenRecipeList();
+    void RunGameCubeLink();
+    void StartFarmInheritanceFlashback();
+    void OpenRucksackMenu();
+    void RunHarvestSpriteAnimalCareMinigame(i32 sprite_id);
+    void RunHarvestSpriteHarvestingMinigame(i32 sprite_id);
+    void RunHarvestSpriteWateringMinigame(i32 sprite_id);
     void OpenWonShop();
     void OpenCarpenterShop();
     void OpenBlacksmithShop();
