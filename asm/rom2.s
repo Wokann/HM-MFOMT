@@ -288,7 +288,10 @@ __vt_23MapClockStatusHudWidget:
     .incbin "baserom_jp.gba", 0xEF830, 0xEF860 - 0xEF830
     .global __vt_13AScriptEngine
 __vt_13AScriptEngine:
-    .incbin "baserom_jp.gba", 0xEF860, 0xF0660 - 0xEF860
+    .incbin "baserom_jp.gba", 0xEF860, 0xEF874 - 0xEF860
+    .global __vt_12ScriptEngine
+__vt_12ScriptEngine:
+    .incbin "baserom_jp.gba", 0xEF874, 0xF0660 - 0xEF874
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -577,5 +580,8 @@ __vt_23MapClockStatusHudWidget:
     .incbin "baserom_us.gba", 0xEFD20, 0xEFD50 - 0xEFD20
     .global __vt_13AScriptEngine
 __vt_13AScriptEngine:
-    .incbin "baserom_us.gba", 0xEFD50, 0xF0B60 - 0xEFD50
+    .incbin "baserom_us.gba", 0xEFD50, 0xEFD64 - 0xEFD50
+    .global __vt_12ScriptEngine
+__vt_12ScriptEngine:
+    .incbin "baserom_us.gba", 0xEFD64, 0xF0B60 - 0xEFD64
 .endif

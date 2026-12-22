@@ -1,22 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __12ScriptEngineP18GameStateSaveImage
-    .thumb_func
-__12ScriptEngineP18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0x3F74C, 0x3F7C0 - 0x3F74C
-    .global LoadById__12ScriptEngineii
-    .thumb_func
-LoadById__12ScriptEngineii:
-    .incbin "baserom_jp.gba", 0x3F7C0, 0x3F7E8 - 0x3F7C0
-    .global SetScene__12ScriptEngineP9GameScene
-    .thumb_func
-SetScene__12ScriptEngineP9GameScene:
-    .incbin "baserom_jp.gba", 0x3F7E8, 0x3F7F4 - 0x3F7E8
-    .global ClearScene__12ScriptEngine
-    .thumb_func
-ClearScene__12ScriptEngine:
-    .incbin "baserom_jp.gba", 0x3F7F4, 0x40510 - 0x3F7F4
+    .incbin "baserom_jp.gba", 0x3F824, 0x40510 - 0x3F824
     .word gText_ScriptEngineUi_Error
     .incbin "baserom_jp.gba", 0x40514, 0x40560 - 0x40514
     .word gText_ScriptEngineUi_Error
@@ -4961,22 +4946,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __12ScriptEngineP18GameStateSaveImage
-    .thumb_func
-__12ScriptEngineP18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0x3F9F0, 0x3FA64 - 0x3F9F0
-    .global LoadById__12ScriptEngineii
-    .thumb_func
-LoadById__12ScriptEngineii:
-    .incbin "baserom_us.gba", 0x3FA64, 0x3FA8C - 0x3FA64
-    .global SetScene__12ScriptEngineP9GameScene
-    .thumb_func
-SetScene__12ScriptEngineP9GameScene:
-    .incbin "baserom_us.gba", 0x3FA8C, 0x3FA98 - 0x3FA8C
-    .global ClearScene__12ScriptEngine
-    .thumb_func
-ClearScene__12ScriptEngine:
-    .incbin "baserom_us.gba", 0x3FA98, 0x407B4 - 0x3FA98
+    .incbin "baserom_us.gba", 0x3FAC8, 0x407B4 - 0x3FAC8
     .word gText_ScriptEngineUi_Error
     .incbin "baserom_us.gba", 0x407B8, 0x40804 - 0x407B8
     .word gText_ScriptEngineUi_Error

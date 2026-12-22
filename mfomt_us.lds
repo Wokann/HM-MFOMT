@@ -139,6 +139,7 @@ SECTIONS
         src/npc_schedule_may.o(.text);
         src/npc_schedule_barley.o(.text);
         src/script_vm.o(.text);
+        src/script_engine.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -278,7 +279,7 @@ SECTIONS
         data/scripts/script_table.o(.rodata);
         src/script_vm.o(.rodata);
         src/script_jump_table_search.o(.rodata);
-        text/script_engine.o(.rodata);
+        src/script_engine.o(.rodata);
         src/cooking_festival.o(.rodata);
         src/thomas_stocking.o(.rodata);
         src/spouse_gift.o(.rodata);
