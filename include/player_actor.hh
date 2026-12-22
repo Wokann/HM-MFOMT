@@ -81,7 +81,7 @@ struct PlayerHeldGraphic
 
 #pragma interface "player_actor.hh"
 
-// The actor owns the bytes through unk_C6 at +0xC6.
+// The actor owns the bytes through use_outfit_palette at +0xC6.
 struct PlayerActor : PlayerActorBase {
     PlayerActor(GameObject * world, GameStateSaveImage * save);
     virtual ~PlayerActor();
@@ -237,7 +237,7 @@ struct PlayerActor : PlayerActorBase {
     u8 condition_action;
     u8 footstep_frames;
     u8 item_landing_input_delay;
-    u8 unk_C6;
+    u8 use_outfit_palette;
 
 private:
     PlayerActor();

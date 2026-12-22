@@ -13,6 +13,7 @@
 #include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"
+#include "constants/characters.h"
 #include "constants/entities.h"
 #include "constants/events.h"
 #include "constants/food.h"
@@ -343,7 +344,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
       selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
       action_active(0), unk_C1(0),
       update_suspended(false), condition_action(0), footstep_frames(0), item_landing_input_delay(0),
-      unk_C6(1)
+      use_outfit_palette(1)
 {
     PlayerActorConstructionHook(this);
     SetAnimIfChanged(static_cast<u16>(SelectActionAnimation()));
@@ -1595,7 +1596,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         result = player.action_timer ? ANIMATION_PLAYER_BATHE_IN_HOT_SPRING : 246;
         break;
     }
-    player.unk_C6 = 1;
+    player.use_outfit_palette = 1;
     return result;
 }
 
@@ -2378,4 +2379,208 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
                 request.Assign(EventScript_0855_AchievementEvent_LakeMine_CollectedEveryItem, 0), 0);
         }
     }
+}
+
+PlayerSpriteController::PlayerSpriteController(PlayerActor * player)
+    : EntitySpriteController(player, 6, gPlayerSpritePaletteKinds, 3,
+          ENTITY_AUX_RENDER_DEFAULT, 0, 1, true),
+      held_actor_sprite(player->game_object->GetObjectIconArchive(), 0, player->GetGameObject(), 2, 1, false),
+      footprints(), palette_refresh_requested(0)
+{
+    for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
+        footprints.Push(PlayerSpriteSlot(player->game_object->GetActorAnimationArchive(), GetGameWorld(*player)));
+    next_footprint = 0;
+}
+
+inline bool PlayerActor::IsHoldingActorGraphic() const
+{
+    u8 const & state = held_graphic.state;
+    bool holding = false;
+    if (state == 1)
+        holding = true;
+    return holding;
+}
+
+void PlayerSpriteController::Update()
+{
+    EntitySpriteController::Update();
+    PlayerActor * player = static_cast<PlayerActor *>(entity);
+    u8 frame_changed = sprite.tiles_pending_upload;
+    if (player->tool_icon_override != 0xFFFF && frame_changed == 0)
+        player->tool_icon_override = 0xFFFF;
+    if (player->IsHoldingActorGraphic())
+        held_actor_sprite.UpdateAnimation();
+    for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
+        footprints[i].Update();
+}
+
+extern "C" void UpdatePlayerFootstepEffect(PlayerSpriteController & controller)
+{
+    AActorEntity const & actor = *static_cast<AActorEntity *>(controller.entity);
+    u32 index = controller.next_footprint;
+    PlayerSpriteSlots & footprints = controller.footprints;
+    u8 * storage = reinterpret_cast<u8 *>(&footprints);
+    u32 offset = index * sizeof(PlayerSpriteSlot) + offsetof(PlayerSpriteSlots, storage);
+    i32 x = actor.GetQ16X() >> 16;
+    i32 y = actor.GetQ16Y() >> 16;
+
+    i32 const facing = actor.GetFacing();
+    // Keep the alternating foot and the next slot in the same signed halfword.
+    i16 step = index & 1;
+
+    PlayerSpriteSlot & slot = *reinterpret_cast<PlayerSpriteSlot *>(storage + offset);
+    slot.active = true;
+    Vec2 position(x, y);
+    slot.position = position;
+
+    i32 animation;
+    switch (facing) {
+    case FACING_DOWN:
+    default:
+        animation = step + 0x674;
+        break;
+    case FACING_UP:
+        animation = step + 0x676;
+        break;
+    case FACING_LEFT:
+        animation = step + 0x678;
+        break;
+    case FACING_RIGHT:
+        animation = step + 0x67A;
+        break;
+    }
+    slot.sprite.SetAnimation(animation);
+
+    step = index + 1;
+    u32 const following = step;
+    controller.next_footprint = following < PlayerSpriteSlots::CAPACITY ? following : 0;
+}
+
+extern "C" const u16 gPortraitArchivePaletteTrailer[];
+extern "C" const u16 gPlayerOutfitPinkFatiguePalette[];
+extern "C" const u16 gPlayerOutfitGreenFatiguePalette[];
+extern "C" const u16 gPlayerOutfitOrangeFatiguePalette[];
+extern "C" const u16 gPlayerOutfitWhiteFatiguePalette[];
+extern "C" const u16 gPlayerOutfitRedFatiguePalette[];
+extern "C" const u16 gPlayerOutfitBluePalette[];
+extern "C" const u16 gPlayerOutfitPinkPalette[];
+extern "C" const u16 gPlayerOutfitGreenPalette[];
+extern "C" const u16 gPlayerOutfitOrangePalette[];
+extern "C" const u16 gPlayerOutfitWhitePalette[];
+extern "C" const u16 gPlayerOutfitRedPalette[];
+
+static inline void DrawFootprint(PlayerSpriteSlot & slot, GameSceneSpriteDrawContext const & context,
+    i32 camera_x, i32 camera_y)
+{
+    if (slot.active)
+        slot.sprite.Draw(context, slot.position.x - camera_x, slot.position.y - camera_y, 0xAA, 0x8000);
+}
+
+static inline void DrawWorldHeldSprite(GameSceneIndexedSprite & sprite,
+    GameSceneSpriteDrawContext const & context, i32 x, i32 y, u32 priority, u32 sort_key)
+{
+    // Use the same two-bit priority for all four source layers.
+    u8 const uniform_priority = priority;
+    u32 priorities = uniform_priority | (uniform_priority << 2) |
+        (uniform_priority << 4) | (uniform_priority << 6);
+    sprite.Draw(context, x, y, priorities, sort_key);
+}
+
+void PlayerSpriteController::Draw(EntityDrawContext const & context)
+{
+    PlayerActor * player = static_cast<PlayerActor *>(entity);
+    i32 map = player->location_map;
+    GameObjectBase * world = player->game_object;
+    u32 frame_changed = sprite.tiles_pending_upload;
+    i32 player_x = player->x_q16;
+    i32 pixel_x = player_x >> 16;
+    i32 player_y = player->GetQ16Y();
+    i32 pixel_y = player_y >> 16;
+    GameSceneSpriteDrawContext sprites(context.queue, context.buffer);
+    u32 layer = GetActorSpritePriorityMode(map, pixel_x, pixel_y);
+    priority_mode = layer;
+    if (player->IsHoldingActorGraphic() && player->unk_A4) {
+        PlayerHeldGraphic const & graphic = player->held_graphic;
+        i32 x = ((player_x + graphic.x_offset) >> 16) - context.camera_x;
+        i32 ground_y = player_y + graphic.y_offset;
+        i32 y = (ground_y >> 16) - context.camera_y;
+        u32 sort_key = 0x8000 - (ground_y >> 16);
+        bool const shadow_visible = (graphic.shadow_visible == 1);
+        if (shadow_visible)
+            world->GetEntityAuxiliarySprites()->Draw(context.buffer, x, y, 0);
+        i32 sprite_y = ((ground_y - graphic.height) >> 16) - context.camera_y;
+        u32 priority = 2;
+        if ((graphic.height >> 16) > 15) {
+            if (map > MAP_MOTHERS_HILL_SUMMIT || layer == 1)
+                priority = 1;
+        }
+        DrawWorldHeldSprite(held_actor_sprite, sprites, x, sprite_y, priority, sort_key);
+    }
+    for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
+        DrawFootprint(footprints[i], sprites, context.camera_x, context.camera_y);
+    EntitySpriteController::Draw(context);
+    if (frame_changed || palette_refresh_requested) {
+        if (GetFarmerFatigue(*player->farmer) > 79) {
+            u32 palette = world->ClaimSpritePaletteResource(0);
+            switch (GetFarmerOutfitColor(*player->farmer)) {
+            case OUTFIT_COLOR_BLUE:
+                world->SetSpritePaletteColors(gPortraitArchivePaletteTrailer, palette, 1);
+                break;
+            case OUTFIT_COLOR_PINK:
+                world->SetSpritePaletteColors(gPlayerOutfitPinkFatiguePalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_GREEN:
+                world->SetSpritePaletteColors(gPlayerOutfitGreenFatiguePalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_ORANGE:
+                world->SetSpritePaletteColors(gPlayerOutfitOrangeFatiguePalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_WHITE:
+                world->SetSpritePaletteColors(gPlayerOutfitWhiteFatiguePalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_RED:
+                world->SetSpritePaletteColors(gPlayerOutfitRedFatiguePalette, palette, 1);
+                break;
+            }
+        } else if (player->use_outfit_palette || palette_refresh_requested) {
+            u32 palette = world->ClaimSpritePaletteResource(0);
+            switch (GetFarmerOutfitColor(*player->farmer)) {
+            case OUTFIT_COLOR_BLUE:
+                world->SetSpritePaletteColors(gPlayerOutfitBluePalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_PINK:
+                world->SetSpritePaletteColors(gPlayerOutfitPinkPalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_GREEN:
+                world->SetSpritePaletteColors(gPlayerOutfitGreenPalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_ORANGE:
+                world->SetSpritePaletteColors(gPlayerOutfitOrangePalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_WHITE:
+                world->SetSpritePaletteColors(gPlayerOutfitWhitePalette, palette, 1);
+                break;
+            case OUTFIT_COLOR_RED:
+                world->SetSpritePaletteColors(gPlayerOutfitRedPalette, palette, 1);
+                break;
+            }
+            ClearFarmerOutfitRefresh(*player->farmer);
+        }
+        if (player->tool_icon_override != 0xFFFF) {
+            IndexedResourceGroupResult const & group = ResolveIndexedResourceGroup(world->GetObjectIconArchive(), player->tool_icon_override);
+            u32 palette = world->ClaimSpritePaletteResource(2);
+            world->SetSpritePaletteColors(group.palettes.data->colors, palette, 1);
+        }
+        palette_refresh_requested = 0;
+    }
+}
+
+extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject * world, GameStateSaveImage * save)
+{
+    return new PlayerActor(world, save);
+}
+
+PlayerActorBase::PlayerActorBase(GameObject * world, GameStateSaveImage * save)
+    : AActorEntity(world, save->farmer.GetLocation(), 2, 0x192)
+{
 }

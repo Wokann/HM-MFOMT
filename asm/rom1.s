@@ -1,44 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __22PlayerSpriteControllerP11PlayerActor
-    .thumb_func
-__22PlayerSpriteControllerP11PlayerActor:
-    .incbin "baserom_jp.gba", 0x2B2D0, 0x2B414 - 0x2B2D0
-    .word gPlayerSpritePaletteKinds
-    .incbin "baserom_jp.gba", 0x2B418, 0x2B8AC - 0x2B418
-    .word gPortraitArchivePaletteTrailer
-    .incbin "baserom_jp.gba", 0x2B8B0, 0x2B8B8 - 0x2B8B0
-    .word gPlayerOutfitPinkFatiguePalette
-    .incbin "baserom_jp.gba", 0x2B8BC, 0x2B8C4 - 0x2B8BC
-    .word gPlayerOutfitGreenFatiguePalette
-    .incbin "baserom_jp.gba", 0x2B8C8, 0x2B8D0 - 0x2B8C8
-    .word gPlayerOutfitOrangeFatiguePalette
-    .incbin "baserom_jp.gba", 0x2B8D4, 0x2B8DC - 0x2B8D4
-    .word gPlayerOutfitWhiteFatiguePalette
-    .incbin "baserom_jp.gba", 0x2B8E0, 0x2B8F4 - 0x2B8E0
-    .word gPlayerOutfitRedFatiguePalette
-    .incbin "baserom_jp.gba", 0x2B8F8, 0x2B95C - 0x2B8F8
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_jp.gba", 0x2B960, 0x2B968 - 0x2B960
-    .word gPlayerOutfitPinkPalette
-    .incbin "baserom_jp.gba", 0x2B96C, 0x2B974 - 0x2B96C
-    .word gPlayerOutfitGreenPalette
-    .incbin "baserom_jp.gba", 0x2B978, 0x2B980 - 0x2B978
-    .word gPlayerOutfitOrangePalette
-    .incbin "baserom_jp.gba", 0x2B984, 0x2B998 - 0x2B984
-    .word gPlayerOutfitWhitePalette
-    .incbin "baserom_jp.gba", 0x2B99C, 0x2BA24 - 0x2B99C
-    .word gPlayerOutfitRedPalette
-    .incbin "baserom_jp.gba", 0x2BA28, 0x2BA30 - 0x2BA28
-    .global CreateWorldPlayerEntity
-    .thumb_func
-CreateWorldPlayerEntity:
-    .incbin "baserom_jp.gba", 0x2BA30, 0x2BA4C - 0x2BA30
-    .global __15PlayerActorBaseP10GameObjectP18GameStateSaveImage
-    .thumb_func
-__15PlayerActorBaseP10GameObjectP18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0x2BA4C, 0x2C0DC - 0x2BA4C
+    .incbin "baserom_jp.gba", 0x2BA88, 0x2C0DC - 0x2BA88
     .word gFarmingTutorialPlayerSpritePaletteKinds
     .incbin "baserom_jp.gba", 0x2C0E0, 0x2C424 - 0x2C0E0
     .global PlayerActorConstructionHook
@@ -146,7 +109,11 @@ vfunc_34__12AActorEntity:
     .global __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib
     .thumb_func
 __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib:
-    .incbin "baserom_jp.gba", 0x326EC, 0x3283C - 0x326EC
+    .incbin "baserom_jp.gba", 0x326EC, 0x32790 - 0x326EC
+    .global __22EntitySpriteControllerP12AActorEntityUiPCiUiUiUiUib
+    .thumb_func
+__22EntitySpriteControllerP12AActorEntityUiPCiUiUiUiUib:
+    .incbin "baserom_jp.gba", 0x32790, 0x3283C - 0x32790
     .global Update__22EntitySpriteController
     .thumb_func
 Update__22EntitySpriteController:
@@ -520,7 +487,11 @@ _._22EntityAuxiliarySprites:
     .global PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue
     .thumb_func
 PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue:
-    .incbin "baserom_jp.gba", 0x3AE4C, 0x3B014 - 0x3AE4C
+    .incbin "baserom_jp.gba", 0x3AE4C, 0x3AFCC - 0x3AE4C
+    .global Draw__C22EntityAuxiliarySpritesP21WorldSpriteDrawBufferiiUi
+    .thumb_func
+Draw__C22EntityAuxiliarySpritesP21WorldSpriteDrawBufferiiUi:
+    .incbin "baserom_jp.gba", 0x3AFCC, 0x3B014 - 0x3AFCC
     .global __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi
     .thumb_func
 __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi:
@@ -5531,44 +5502,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __22PlayerSpriteControllerP11PlayerActor
-    .thumb_func
-__22PlayerSpriteControllerP11PlayerActor:
-    .incbin "baserom_us.gba", 0x2B45C, 0x2B5A0 - 0x2B45C
-    .word gPlayerSpritePaletteKinds
-    .incbin "baserom_us.gba", 0x2B5A4, 0x2BA38 - 0x2B5A4
-    .word gPortraitArchivePaletteTrailer
-    .incbin "baserom_us.gba", 0x2BA3C, 0x2BA44 - 0x2BA3C
-    .word gPlayerOutfitPinkFatiguePalette
-    .incbin "baserom_us.gba", 0x2BA48, 0x2BA50 - 0x2BA48
-    .word gPlayerOutfitGreenFatiguePalette
-    .incbin "baserom_us.gba", 0x2BA54, 0x2BA5C - 0x2BA54
-    .word gPlayerOutfitOrangeFatiguePalette
-    .incbin "baserom_us.gba", 0x2BA60, 0x2BA68 - 0x2BA60
-    .word gPlayerOutfitWhiteFatiguePalette
-    .incbin "baserom_us.gba", 0x2BA6C, 0x2BA80 - 0x2BA6C
-    .word gPlayerOutfitRedFatiguePalette
-    .incbin "baserom_us.gba", 0x2BA84, 0x2BAE8 - 0x2BA84
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_us.gba", 0x2BAEC, 0x2BAF4 - 0x2BAEC
-    .word gPlayerOutfitPinkPalette
-    .incbin "baserom_us.gba", 0x2BAF8, 0x2BB00 - 0x2BAF8
-    .word gPlayerOutfitGreenPalette
-    .incbin "baserom_us.gba", 0x2BB04, 0x2BB0C - 0x2BB04
-    .word gPlayerOutfitOrangePalette
-    .incbin "baserom_us.gba", 0x2BB10, 0x2BB24 - 0x2BB10
-    .word gPlayerOutfitWhitePalette
-    .incbin "baserom_us.gba", 0x2BB28, 0x2BBB0 - 0x2BB28
-    .word gPlayerOutfitRedPalette
-    .incbin "baserom_us.gba", 0x2BBB4, 0x2BBBC - 0x2BBB4
-    .global CreateWorldPlayerEntity
-    .thumb_func
-CreateWorldPlayerEntity:
-    .incbin "baserom_us.gba", 0x2BBBC, 0x2BBD8 - 0x2BBBC
-    .global __15PlayerActorBaseP10GameObjectP18GameStateSaveImage
-    .thumb_func
-__15PlayerActorBaseP10GameObjectP18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0x2BBD8, 0x2C268 - 0x2BBD8
+    .incbin "baserom_us.gba", 0x2BC14, 0x2C268 - 0x2BC14
     .word gFarmingTutorialPlayerSpritePaletteKinds
     .incbin "baserom_us.gba", 0x2C26C, 0x2C5B0 - 0x2C26C
     .global PlayerActorConstructionHook
@@ -5676,7 +5610,11 @@ vfunc_34__12AActorEntity:
     .global __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib
     .thumb_func
 __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib:
-    .incbin "baserom_us.gba", 0x32878, 0x329C8 - 0x32878
+    .incbin "baserom_us.gba", 0x32878, 0x3291C - 0x32878
+    .global __22EntitySpriteControllerP12AActorEntityUiPCiUiUiUiUib
+    .thumb_func
+__22EntitySpriteControllerP12AActorEntityUiPCiUiUiUiUib:
+    .incbin "baserom_us.gba", 0x3291C, 0x329C8 - 0x3291C
     .global Update__22EntitySpriteController
     .thumb_func
 Update__22EntitySpriteController:
@@ -6050,7 +5988,11 @@ _._22EntityAuxiliarySprites:
     .global PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue
     .thumb_func
 PrepareResources__22EntityAuxiliarySpritesR16HardwareDmaQueue:
-    .incbin "baserom_us.gba", 0x3AFD8, 0x3B1A0 - 0x3AFD8
+    .incbin "baserom_us.gba", 0x3AFD8, 0x3B158 - 0x3AFD8
+    .global Draw__C22EntityAuxiliarySpritesP21WorldSpriteDrawBufferiiUi
+    .thumb_func
+Draw__C22EntityAuxiliarySpritesP21WorldSpriteDrawBufferiiUi:
+    .incbin "baserom_us.gba", 0x3B158, 0x3B1A0 - 0x3B158
     .global __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi
     .thumb_func
 __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi:

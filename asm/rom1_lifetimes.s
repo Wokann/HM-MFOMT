@@ -4,7 +4,11 @@
     .global _._11AnimalActor
     .thumb_func
 _._11AnimalActor:
-    .incbin "baserom_jp.gba", 0xE465C, 0xE4BE8 - 0xE465C
+    .incbin "baserom_jp.gba", 0xE465C, 0xE4874 - 0xE465C
+    .global __19GameSceneSpriteBaseRC19GameSceneSpriteBase
+    .thumb_func
+__19GameSceneSpriteBaseRC19GameSceneSpriteBase:
+    .incbin "baserom_jp.gba", 0xE4874, 0xE4BE8 - 0xE4874
     .word gEntityEventScrollingSpriteTypes
     .incbin "baserom_jp.gba", 0xE4BEC, 0xE4CC4 - 0xE4BEC
     .word gEntityEventScrollingSpriteTypes
@@ -133,7 +137,11 @@ _._11AnimalActor:
     .global _._11AnimalActor
     .thumb_func
 _._11AnimalActor:
-    .incbin "baserom_us.gba", 0xE4B4C, 0xE50D8 - 0xE4B4C
+    .incbin "baserom_us.gba", 0xE4B4C, 0xE4D64 - 0xE4B4C
+    .global __19GameSceneSpriteBaseRC19GameSceneSpriteBase
+    .thumb_func
+__19GameSceneSpriteBaseRC19GameSceneSpriteBase:
+    .incbin "baserom_us.gba", 0xE4D64, 0xE50D8 - 0xE4D64
     .word gEntityEventScrollingSpriteTypes
     .incbin "baserom_us.gba", 0xE50DC, 0xE51B4 - 0xE50DC
     .word gEntityEventScrollingSpriteTypes
