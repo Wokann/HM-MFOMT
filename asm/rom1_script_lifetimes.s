@@ -116,7 +116,15 @@ find__H2ZC23HarvestSpriteWorkTargetZ23HarvestSpriteWorkTarget_PX01T0RCX11_PX01:
     .word gText_Calendar_Autumn
     .incbin "baserom_jp.gba", 0xEC030, 0xEC060 - 0xEC030
     .word gText_Calendar_Winter
-    .incbin "baserom_jp.gba", 0xEC064, 0xEDA1C - 0xEC064
+    .incbin "baserom_jp.gba", 0xEC064, 0xEC354 - 0xEC064
+    .global InsertSavedMapTreeEntry
+    .thumb_func
+InsertSavedMapTreeEntry:
+    .incbin "baserom_jp.gba", 0xEC354, 0xEC44C - 0xEC354
+    .global __12SavedMapTree
+    .thumb_func
+__12SavedMapTree:
+    .incbin "baserom_jp.gba", 0xEC44C, 0xEDA1C - 0xEC44C
 .else
     .incbin "baserom_us.gba", 0xE9424, 0xE9430 - 0xE9424
     .global FormatUnsignedDecimal
@@ -233,5 +241,13 @@ find__H2ZC23HarvestSpriteWorkTargetZ23HarvestSpriteWorkTarget_PX01T0RCX11_PX01:
     .word gText_Calendar_Autumn
     .incbin "baserom_us.gba", 0xEC520, 0xEC550 - 0xEC520
     .word gText_Calendar_Winter
-    .incbin "baserom_us.gba", 0xEC554, 0xEDF0C - 0xEC554
+    .incbin "baserom_us.gba", 0xEC554, 0xEC844 - 0xEC554
+    .global InsertSavedMapTreeEntry
+    .thumb_func
+InsertSavedMapTreeEntry:
+    .incbin "baserom_us.gba", 0xEC844, 0xEC93C - 0xEC844
+    .global __12SavedMapTree
+    .thumb_func
+__12SavedMapTree:
+    .incbin "baserom_us.gba", 0xEC93C, 0xEDF0C - 0xEC93C
 .endif

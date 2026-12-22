@@ -1,268 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __17GameSceneSavedMapP18GameStateSaveImage
+    .global GetSavedMapFieldItemArchiveSelection
     .thumb_func
-__17GameSceneSavedMapP18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xAB0E8, 0xAB190 - 0xAB0E8
-    .word gRoseSquareHarvestFestivalSoupAnimation
-    .word gRoseSquareHarvestFestivalFireAnimation
-    .incbin "baserom_jp.gba", 0xAB198, 0xAB1F0 - 0xAB198
-    .word gFarmhouseStockingTilePatch
-    .incbin "baserom_jp.gba", 0xAB1F4, 0xAB1FC - 0xAB1F4
-    .word gFarmhouseStockingTilePatch
-    .incbin "baserom_jp.gba", 0xAB200, 0xAB210 - 0xAB200
-    .word gFarmhouseStockingTilePatch
-    .incbin "baserom_jp.gba", 0xAB214, 0xAB2AC - 0xAB214
-    .word gRoseSquareHarvestFestivalSoupAnimation
-    .word gRoseSquareHarvestFestivalFireAnimation
-    .incbin "baserom_jp.gba", 0xAB2B4, 0xAB358 - 0xAB2B4
-    .word gMineralBeachFrisbeeCounterPatch
-    .incbin "baserom_jp.gba", 0xAB35C, 0xAB4A4 - 0xAB35C
-    .word gRoseSquareNewYearsEveNoodlesVisual
-    .incbin "baserom_jp.gba", 0xAB4A8, 0xAB4AC - 0xAB4A8
-    .word gRoseSquareHarvestFestivalVisual
-    .incbin "baserom_jp.gba", 0xAB4B0, 0xAB4B8 - 0xAB4B0
-    .word gRoseSquareCookingFestivalVisual
-    .word gRoseSquareContestReceptionVisual
-    .word gRoseSquareHorseRaceVisual
-    .incbin "baserom_jp.gba", 0xAB4C4, 0xAB4C8 - 0xAB4C4
-    .word gRoseSquareChickenFestivalVisual
-    .incbin "baserom_jp.gba", 0xAB4CC, 0xAB4D8 - 0xAB4CC
-    .word gRoseSquareRiceCakeFestivalVisual
-    .incbin "baserom_jp.gba", 0xAB4DC, 0xAB604 - 0xAB4DC
-    .word gMineralBeachParasolsPatch
-    .word gBeachCottageExteriorPatch
-    .incbin "baserom_jp.gba", 0xAB60C, 0xAB628 - 0xAB60C
-    .word gBeachCottageExteriorWinterPatch
-    .incbin "baserom_jp.gba", 0xAB62C, 0xAB6E8 - 0xAB62C
-    .word gInn2FVanCounterPatch
-    .incbin "baserom_jp.gba", 0xAB6EC, 0xAB7D8 - 0xAB6EC
-    .word gSupermarketRucksackDisplayPatch
-    .incbin "baserom_jp.gba", 0xAB7DC, 0xAB824 - 0xAB7DC
-    .word gSupermarketRucksackDisplayPatch
-    .word gSupermarketBlueFeatherDisplayPatch
-    .incbin "baserom_jp.gba", 0xAB82C, 0xAB838 - 0xAB82C
-    .word gSupermarketSpringDisplayPatch
-    .incbin "baserom_jp.gba", 0xAB83C, 0xAB840 - 0xAB83C
-    .word gSupermarketSummerDisplayPatch
-    .incbin "baserom_jp.gba", 0xAB844, 0xAB854 - 0xAB844
-    .word gSupermarketFallDisplayPatch
-    .incbin "baserom_jp.gba", 0xAB858, 0xAB870 - 0xAB858
-    .word gTownCottageExteriorPatch
-    .incbin "baserom_jp.gba", 0xAB874, 0xAB898 - 0xAB874
-    .word gTownCottageExteriorWinterPatch
-    .incbin "baserom_jp.gba", 0xAB89C, 0xAB970 - 0xAB89C
-    .word gFarmHouseLevel0Patch
-    .incbin "baserom_jp.gba", 0xAB974, 0xAB984 - 0xAB974
-    .word gFarmHouseLevel1Patch
-    .incbin "baserom_jp.gba", 0xAB988, 0xAB9AC - 0xAB988
-    .word gFarmHouseLevel2Patch
-    .incbin "baserom_jp.gba", 0xAB9B0, 0xAB9C0 - 0xAB9B0
-    .word gBarnLevel0Patch
-    .incbin "baserom_jp.gba", 0xAB9C4, 0xAB9E8 - 0xAB9C4
-    .word gBarnLevel1Patch
-    .incbin "baserom_jp.gba", 0xAB9EC, 0xAB9F0 - 0xAB9EC
-    .word gCoopLevel0Patch
-    .incbin "baserom_jp.gba", 0xAB9F4, 0xAB9F8 - 0xAB9F4
-    .word gCoopLevel1Patch
-    .incbin "baserom_jp.gba", 0xAB9FC, 0xABAD0 - 0xAB9FC
-    .word gFarmHouseLevel0WinterPatch
-    .incbin "baserom_jp.gba", 0xABAD4, 0xABAE4 - 0xABAD4
-    .word gFarmHouseLevel1WinterPatch
-    .incbin "baserom_jp.gba", 0xABAE8, 0xABB0C - 0xABAE8
-    .word gFarmHouseLevel2WinterPatch
-    .incbin "baserom_jp.gba", 0xABB10, 0xABB20 - 0xABB10
-    .word gBarnLevel0WinterPatch
-    .incbin "baserom_jp.gba", 0xABB24, 0xABB48 - 0xABB24
-    .word gBarnLevel1WinterPatch
-    .incbin "baserom_jp.gba", 0xABB4C, 0xABB50 - 0xABB4C
-    .word gCoopLevel0WinterPatch
-    .incbin "baserom_jp.gba", 0xABB54, 0xABB64 - 0xABB54
-    .word gCoopLevel1WinterPatch
-    .incbin "baserom_jp.gba", 0xABB68, 0xABB94 - 0xABB68
-    .word gFarmHouseClockRestorePatch
-    .word gFarmHouseRecordPlayerWithAlbumPatch
-    .incbin "baserom_jp.gba", 0xABB9C, 0xABBAC - 0xABB9C
-    .word gFarmHouseRecordPlayerEmptyPatch
-    .incbin "baserom_jp.gba", 0xABBB0, 0xABC14 - 0xABBB0
-    .word gFarmHouseRecordPlayerAbsentPatch
-    .word gFarmHouseVasePatch
-    .word gFarmHouseMirrorPatch
-    .word gFarmHouseClockPatch
-    .incbin "baserom_jp.gba", 0xABC24, 0xABCA0 - 0xABC24
-    .word gFarmHouseClockRestorePatch
-    .word gFarmHouseKitchenPatch
-    .word gFarmHouseCookingRestorePatch
-    .word gFarmHouseRecipeRestorePatch
-    .word gFarmHouseRecordPlayerWithAlbumPatch
-    .incbin "baserom_jp.gba", 0xABCB4, 0xABCC4 - 0xABCB4
-    .word gFarmHouseRecordPlayerEmptyPatch
-    .incbin "baserom_jp.gba", 0xABCC8, 0xABD4C - 0xABCC8
-    .word gFarmHouseRecordPlayerAbsentPatch
-    .word gFarmHouseCarpetPatch
-    .word gFarmHouseVasePatch
-    .word gFarmHouseMirrorPatch
-    .word gFarmHouseClockPatch
-    .incbin "baserom_jp.gba", 0xABD60, 0xABDDC - 0xABD60
-    .word gFarmHouseClockRestorePatch
-    .word gFarmHouseKitchenPatch
-    .word gFarmHouseCookingRestorePatch
-    .word gFarmHouseRecipeRestorePatch
-    .word gFarmHouseRecordPlayerWithAlbumPatch
-    .incbin "baserom_jp.gba", 0xABDF0, 0xABE00 - 0xABDF0
-    .word gFarmHouseRecordPlayerEmptyPatch
-    .incbin "baserom_jp.gba", 0xABE04, 0xABEC8 - 0xABE04
-    .word gFarmHouseRecordPlayerAbsentPatch
-    .word gFarmHouseFireplacePatch
-    .word gFarmHouseLargeBedPatch
-    .word gFarmHouseCarpetPatch
-    .word gFarmHouseVasePatch
-    .word gFarmHouseMirrorPatch
-    .word gFarmHouseClockPatch
-    .incbin "baserom_jp.gba", 0xABEE4, 0xABFBC - 0xABEE4
-    .word gCoopMayonnaiseMakerPatch
-    .incbin "baserom_jp.gba", 0xABFC0, 0xAC0A4 - 0xABFC0
-    .word gBarnCheeseMakerPatch
-    .word gBarnYarnMakerPatch
-    .incbin "baserom_jp.gba", 0xAC0AC, 0xAC0C8 - 0xAC0AC
-    .word gMountainCottageExteriorPatch
-    .incbin "baserom_jp.gba", 0xAC0CC, 0xAC108 - 0xAC0CC
-    .word gMothersHillFrozenLakePatch
-    .word gMountainCottageExteriorWinterPatch
-    .incbin "baserom_jp.gba", 0xAC110, 0xAC154 - 0xAC110
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xAC158, 0xACD54 - 0xAC158
-    .word gFarmNonWinterFieldBaseTiles
-    .incbin "baserom_jp.gba", 0xACD58, 0xACE7C - 0xACD58
-    .word gFarmSpringFieldDetailTiles
-    .incbin "baserom_jp.gba", 0xACE80, 0xACF68 - 0xACE80
-    .word gFarmSummerFieldDetailTiles
-    .incbin "baserom_jp.gba", 0xACF6C, 0xAD070 - 0xACF6C
-    .word gFarmFallFieldDetailTiles
-    .incbin "baserom_jp.gba", 0xAD074, 0xAD2A4 - 0xAD074
-    .word gFarmShipmentBoxDepositTilePatch
-    .word gFarmMailboxStyleTilePatch
-    .word gFarmMailboxStylePaletteBanks
-    .word gFarmDoghouseStyleTilePatch
-    .word gFarmDoghouseStylePaletteBanks
-    .word gFarmHouseWindowStyleTilePatch
-    .incbin "baserom_jp.gba", 0xAD2BC, 0xAD2FC - 0xAD2BC
-    .word gFarmWinterFieldBaseTiles
-    .incbin "baserom_jp.gba", 0xAD300, 0xAD558 - 0xAD300
-    .word gFarmShipmentBoxDepositWinterTilePatch
-    .word gFarmWinterMailboxStyleTilePatch
-    .word gFarmWinterMailboxStylePaletteBanks
-    .word gFarmWinterDoghouseStyleTilePatch
-    .word gFarmDoghouseStylePaletteBanks
-    .word gFarmWinterHouseWindowStyleTilePatch
-    .incbin "baserom_jp.gba", 0xAD570, 0xADEB8 - 0xAD570
-    .word gIndoorShipmentBoxDepositTilePatch
-    .incbin "baserom_jp.gba", 0xADEBC, 0xAE110 - 0xADEBC
-    .word gRoseSquareNewYearsEveNoodlesVisual
-    .word gRoseSquareHarvestFestivalVisual
-    .word gRoseSquareCookingFestivalVisual
-    .word gRoseSquareContestReceptionVisual
-    .word gRoseSquareHorseRaceVisual
-    .word gRoseSquareChickenFestivalVisual
-    .word gRoseSquareRiceCakeFestivalVisual
-    .incbin "baserom_jp.gba", 0xAE12C, 0xAE278 - 0xAE12C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xAE27C, 0xAE2D0 - 0xAE27C
-    .word gSummitBadWeatherDayPaletteLz
-    .incbin "baserom_jp.gba", 0xAE2D4, 0xAE2E8 - 0xAE2D4
-    .word gSummitBadWeatherNightPaletteLz
-    .incbin "baserom_jp.gba", 0xAE2EC, 0xAE300 - 0xAE2EC
-    .word gSummitNewYearSunrisePaletteLz
-    .incbin "baserom_jp.gba", 0xAE304, 0xAE324 - 0xAE304
-    .word gSummitWinterBadWeatherDayPaletteLz
-    .incbin "baserom_jp.gba", 0xAE328, 0xAE33C - 0xAE328
-    .word gSummitWinterBadWeatherNightPaletteLz
-    .incbin "baserom_jp.gba", 0xAE340, 0xAE478 - 0xAE340
-    .word gFarmDayPalette
-    .incbin "baserom_jp.gba", 0xAE47C, 0xAE4A4 - 0xAE47C
-    .word gFarmNightPalette
-    .incbin "baserom_jp.gba", 0xAE4A8, 0xAE4BC - 0xAE4A8
-    .word gFarmSpringPalette
-    .incbin "baserom_jp.gba", 0xAE4C0, 0xAE4D4 - 0xAE4C0
-    .word gFarmSummerPalette
-    .incbin "baserom_jp.gba", 0xAE4D8, 0xAE554 - 0xAE4D8
-    .word gFarmFallPalette
-    .incbin "baserom_jp.gba", 0xAE558, 0xAE5E4 - 0xAE558
-    .word gFarmWinterPalette
-    .incbin "baserom_jp.gba", 0xAE5E8, 0xAE608 - 0xAE5E8
-    .word gForestSpringDayPalette
-    .incbin "baserom_jp.gba", 0xAE60C, 0xAE624 - 0xAE60C
-    .word gForestFallDayPalette
-    .incbin "baserom_jp.gba", 0xAE628, 0xAE650 - 0xAE628
-    .word gForestSpringNightPalette
-    .incbin "baserom_jp.gba", 0xAE654, 0xAE66C - 0xAE654
-    .word gForestFallNightPalette
-    .incbin "baserom_jp.gba", 0xAE670, 0xAED5C - 0xAE670
-    .word gRoseSquareNewYearsEveNoodlesVisual
-    .word gRoseSquareHarvestFestivalVisual
-    .word gRoseSquareCookingFestivalVisual
-    .word gRoseSquareContestReceptionVisual
-    .word gRoseSquareHorseRaceVisual
-    .word gRoseSquareChickenFestivalVisual
-    .incbin "baserom_jp.gba", 0xAED74, 0xAEEEC - 0xAED74
-    .word gRoseSquareRiceCakeFestivalVisual
-    .word gRoseSquareCookingFestivalVisual
-    .incbin "baserom_jp.gba", 0xAEEF4, 0xAF1C8 - 0xAEEF4
-    .global RefreshMineCellTiles
-    .thumb_func
-RefreshMineCellTiles:
-    .incbin "baserom_jp.gba", 0xAF1C8, 0xAF358 - 0xAF1C8
-    .global RefreshFieldPlotTiles
-    .thumb_func
-RefreshFieldPlotTiles:
-    .incbin "baserom_jp.gba", 0xAF358, 0xAF4D8 - 0xAF358
-    .global RefreshWorldDoorPatch
-    .thumb_func
-RefreshWorldDoorPatch:
-    .incbin "baserom_jp.gba", 0xAF4D8, 0xAF524 - 0xAF4D8
-    .global ClearSupermarketRucksackDisplay
-    .thumb_func
-ClearSupermarketRucksackDisplay:
-    .incbin "baserom_jp.gba", 0xAF524, 0xAF540 - 0xAF524
-    .word gSupermarketEmptyItemDisplayPatch
-    .global ClearSupermarketBlueFeatherDisplay
-    .thumb_func
-ClearSupermarketBlueFeatherDisplay:
-    .incbin "baserom_jp.gba", 0xAF544, 0xAF560 - 0xAF544
-    .word gSupermarketEmptyItemDisplayPatch
-    .global QueueFarmhouseStockingTileRefresh
-    .thumb_func
-QueueFarmhouseStockingTileRefresh:
-    .incbin "baserom_jp.gba", 0xAF564, 0xAF64C - 0xAF564
-    .word gMarriageCandidateCharacterIds
-    .incbin "baserom_jp.gba", 0xAF650, 0xAF720 - 0xAF650
-    .word gMothersHillMiddleLargeStoneTilemap
-    .incbin "baserom_jp.gba", 0xAF724, 0xAF734 - 0xAF724
-    .word gMothersHillMiddleWinterLargeStoneTilemap
-    .incbin "baserom_jp.gba", 0xAF738, 0xAF760 - 0xAF738
-    .word gMothersHillMiddleBranchesTilemap
-    .incbin "baserom_jp.gba", 0xAF764, 0xAF768 - 0xAF764
-    .word gMothersHillMiddleWinterBranchesTilemap
-    .incbin "baserom_jp.gba", 0xAF76C, 0xAF774 - 0xAF76C
-    .word gForestBranchesTilemap
-    .incbin "baserom_jp.gba", 0xAF778, 0xAF788 - 0xAF778
-    .word gForestWinterBranchesTilemap
-    .incbin "baserom_jp.gba", 0xAF78C, 0xAF7B0 - 0xAF78C
-    .word gMothersHillMiddleStumpTilemap
-    .incbin "baserom_jp.gba", 0xAF7B4, 0xAF7B8 - 0xAF7B4
-    .word gMothersHillMiddleWinterStumpTilemap
-    .incbin "baserom_jp.gba", 0xAF7BC, 0xAF7C4 - 0xAF7BC
-    .word gForestStumpTilemap
-    .incbin "baserom_jp.gba", 0xAF7C8, 0xAF7DC - 0xAF7C8
-    .word gForestWinterStumpTilemap
-    .incbin "baserom_jp.gba", 0xAF7E0, 0xAF7F4 - 0xAF7E0
-    .word gMothersHillMiddleHugeStoneTilemap
-    .incbin "baserom_jp.gba", 0xAF7F8, 0xAF8B4 - 0xAF7F8
-    .word gMothersHillMiddleWinterHugeStoneTilemap
-    .incbin "baserom_jp.gba", 0xAF8B8, 0xAFA9C - 0xAF8B8
-    .word gFieldRenderSeasonalRecordRanges
-    .incbin "baserom_jp.gba", 0xAFAA0, 0xAFBC4 - 0xAFAA0
+GetSavedMapFieldItemArchiveSelection:
+    .incbin "baserom_jp.gba", 0xAFBB4, 0xAFBC4 - 0xAFBB4
     .word gSavedMapFieldItemArchiveSelections
     .incbin "baserom_jp.gba", 0xAFBC8, 0xAFC54 - 0xAFBC8
     .global __18WorldSpriteEffectsP14GameObjectBasei
@@ -1667,7 +1409,19 @@ _call_via_r3:
     .global _call_via_r4
     .thumb_func
 _call_via_r4:
-    .incbin "baserom_jp.gba", 0xDB058, 0xDB078 - 0xDB058
+    .incbin "baserom_jp.gba", 0xDB058, 0xDB05C - 0xDB058
+    .global _call_via_r5
+    .thumb_func
+_call_via_r5:
+    .incbin "baserom_jp.gba", 0xDB05C, 0xDB060 - 0xDB05C
+    .global _call_via_r6
+    .thumb_func
+_call_via_r6:
+    .incbin "baserom_jp.gba", 0xDB060, 0xDB064 - 0xDB060
+    .global _call_via_r7
+    .thumb_func
+_call_via_r7:
+    .incbin "baserom_jp.gba", 0xDB064, 0xDB078 - 0xDB064
     .global _call_via_ip
     .thumb_func
 _call_via_ip:
@@ -1701,268 +1455,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __17GameSceneSavedMapP18GameStateSaveImage
+    .global GetSavedMapFieldItemArchiveSelection
     .thumb_func
-__17GameSceneSavedMapP18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xAB6A8, 0xAB750 - 0xAB6A8
-    .word gRoseSquareHarvestFestivalSoupAnimation
-    .word gRoseSquareHarvestFestivalFireAnimation
-    .incbin "baserom_us.gba", 0xAB758, 0xAB7B0 - 0xAB758
-    .word gFarmhouseStockingTilePatch
-    .incbin "baserom_us.gba", 0xAB7B4, 0xAB7BC - 0xAB7B4
-    .word gFarmhouseStockingTilePatch
-    .incbin "baserom_us.gba", 0xAB7C0, 0xAB7D0 - 0xAB7C0
-    .word gFarmhouseStockingTilePatch
-    .incbin "baserom_us.gba", 0xAB7D4, 0xAB86C - 0xAB7D4
-    .word gRoseSquareHarvestFestivalSoupAnimation
-    .word gRoseSquareHarvestFestivalFireAnimation
-    .incbin "baserom_us.gba", 0xAB874, 0xAB918 - 0xAB874
-    .word gMineralBeachFrisbeeCounterPatch
-    .incbin "baserom_us.gba", 0xAB91C, 0xABA64 - 0xAB91C
-    .word gRoseSquareNewYearsEveNoodlesVisual
-    .incbin "baserom_us.gba", 0xABA68, 0xABA6C - 0xABA68
-    .word gRoseSquareHarvestFestivalVisual
-    .incbin "baserom_us.gba", 0xABA70, 0xABA78 - 0xABA70
-    .word gRoseSquareCookingFestivalVisual
-    .word gRoseSquareContestReceptionVisual
-    .word gRoseSquareHorseRaceVisual
-    .incbin "baserom_us.gba", 0xABA84, 0xABA88 - 0xABA84
-    .word gRoseSquareChickenFestivalVisual
-    .incbin "baserom_us.gba", 0xABA8C, 0xABA98 - 0xABA8C
-    .word gRoseSquareRiceCakeFestivalVisual
-    .incbin "baserom_us.gba", 0xABA9C, 0xABBC4 - 0xABA9C
-    .word gMineralBeachParasolsPatch
-    .word gBeachCottageExteriorPatch
-    .incbin "baserom_us.gba", 0xABBCC, 0xABBE8 - 0xABBCC
-    .word gBeachCottageExteriorWinterPatch
-    .incbin "baserom_us.gba", 0xABBEC, 0xABCA8 - 0xABBEC
-    .word gInn2FVanCounterPatch
-    .incbin "baserom_us.gba", 0xABCAC, 0xABD98 - 0xABCAC
-    .word gSupermarketRucksackDisplayPatch
-    .incbin "baserom_us.gba", 0xABD9C, 0xABDE4 - 0xABD9C
-    .word gSupermarketRucksackDisplayPatch
-    .word gSupermarketBlueFeatherDisplayPatch
-    .incbin "baserom_us.gba", 0xABDEC, 0xABDF8 - 0xABDEC
-    .word gSupermarketSpringDisplayPatch
-    .incbin "baserom_us.gba", 0xABDFC, 0xABE00 - 0xABDFC
-    .word gSupermarketSummerDisplayPatch
-    .incbin "baserom_us.gba", 0xABE04, 0xABE14 - 0xABE04
-    .word gSupermarketFallDisplayPatch
-    .incbin "baserom_us.gba", 0xABE18, 0xABE30 - 0xABE18
-    .word gTownCottageExteriorPatch
-    .incbin "baserom_us.gba", 0xABE34, 0xABE58 - 0xABE34
-    .word gTownCottageExteriorWinterPatch
-    .incbin "baserom_us.gba", 0xABE5C, 0xABF30 - 0xABE5C
-    .word gFarmHouseLevel0Patch
-    .incbin "baserom_us.gba", 0xABF34, 0xABF44 - 0xABF34
-    .word gFarmHouseLevel1Patch
-    .incbin "baserom_us.gba", 0xABF48, 0xABF6C - 0xABF48
-    .word gFarmHouseLevel2Patch
-    .incbin "baserom_us.gba", 0xABF70, 0xABF80 - 0xABF70
-    .word gBarnLevel0Patch
-    .incbin "baserom_us.gba", 0xABF84, 0xABFA8 - 0xABF84
-    .word gBarnLevel1Patch
-    .incbin "baserom_us.gba", 0xABFAC, 0xABFB0 - 0xABFAC
-    .word gCoopLevel0Patch
-    .incbin "baserom_us.gba", 0xABFB4, 0xABFB8 - 0xABFB4
-    .word gCoopLevel1Patch
-    .incbin "baserom_us.gba", 0xABFBC, 0xAC090 - 0xABFBC
-    .word gFarmHouseLevel0WinterPatch
-    .incbin "baserom_us.gba", 0xAC094, 0xAC0A4 - 0xAC094
-    .word gFarmHouseLevel1WinterPatch
-    .incbin "baserom_us.gba", 0xAC0A8, 0xAC0CC - 0xAC0A8
-    .word gFarmHouseLevel2WinterPatch
-    .incbin "baserom_us.gba", 0xAC0D0, 0xAC0E0 - 0xAC0D0
-    .word gBarnLevel0WinterPatch
-    .incbin "baserom_us.gba", 0xAC0E4, 0xAC108 - 0xAC0E4
-    .word gBarnLevel1WinterPatch
-    .incbin "baserom_us.gba", 0xAC10C, 0xAC110 - 0xAC10C
-    .word gCoopLevel0WinterPatch
-    .incbin "baserom_us.gba", 0xAC114, 0xAC124 - 0xAC114
-    .word gCoopLevel1WinterPatch
-    .incbin "baserom_us.gba", 0xAC128, 0xAC154 - 0xAC128
-    .word gFarmHouseClockRestorePatch
-    .word gFarmHouseRecordPlayerWithAlbumPatch
-    .incbin "baserom_us.gba", 0xAC15C, 0xAC16C - 0xAC15C
-    .word gFarmHouseRecordPlayerEmptyPatch
-    .incbin "baserom_us.gba", 0xAC170, 0xAC1D4 - 0xAC170
-    .word gFarmHouseRecordPlayerAbsentPatch
-    .word gFarmHouseVasePatch
-    .word gFarmHouseMirrorPatch
-    .word gFarmHouseClockPatch
-    .incbin "baserom_us.gba", 0xAC1E4, 0xAC260 - 0xAC1E4
-    .word gFarmHouseClockRestorePatch
-    .word gFarmHouseKitchenPatch
-    .word gFarmHouseCookingRestorePatch
-    .word gFarmHouseRecipeRestorePatch
-    .word gFarmHouseRecordPlayerWithAlbumPatch
-    .incbin "baserom_us.gba", 0xAC274, 0xAC284 - 0xAC274
-    .word gFarmHouseRecordPlayerEmptyPatch
-    .incbin "baserom_us.gba", 0xAC288, 0xAC30C - 0xAC288
-    .word gFarmHouseRecordPlayerAbsentPatch
-    .word gFarmHouseCarpetPatch
-    .word gFarmHouseVasePatch
-    .word gFarmHouseMirrorPatch
-    .word gFarmHouseClockPatch
-    .incbin "baserom_us.gba", 0xAC320, 0xAC39C - 0xAC320
-    .word gFarmHouseClockRestorePatch
-    .word gFarmHouseKitchenPatch
-    .word gFarmHouseCookingRestorePatch
-    .word gFarmHouseRecipeRestorePatch
-    .word gFarmHouseRecordPlayerWithAlbumPatch
-    .incbin "baserom_us.gba", 0xAC3B0, 0xAC3C0 - 0xAC3B0
-    .word gFarmHouseRecordPlayerEmptyPatch
-    .incbin "baserom_us.gba", 0xAC3C4, 0xAC488 - 0xAC3C4
-    .word gFarmHouseRecordPlayerAbsentPatch
-    .word gFarmHouseFireplacePatch
-    .word gFarmHouseLargeBedPatch
-    .word gFarmHouseCarpetPatch
-    .word gFarmHouseVasePatch
-    .word gFarmHouseMirrorPatch
-    .word gFarmHouseClockPatch
-    .incbin "baserom_us.gba", 0xAC4A4, 0xAC57C - 0xAC4A4
-    .word gCoopMayonnaiseMakerPatch
-    .incbin "baserom_us.gba", 0xAC580, 0xAC664 - 0xAC580
-    .word gBarnCheeseMakerPatch
-    .word gBarnYarnMakerPatch
-    .incbin "baserom_us.gba", 0xAC66C, 0xAC688 - 0xAC66C
-    .word gMountainCottageExteriorPatch
-    .incbin "baserom_us.gba", 0xAC68C, 0xAC6C8 - 0xAC68C
-    .word gMothersHillFrozenLakePatch
-    .word gMountainCottageExteriorWinterPatch
-    .incbin "baserom_us.gba", 0xAC6D0, 0xAC714 - 0xAC6D0
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xAC718, 0xAD314 - 0xAC718
-    .word gFarmNonWinterFieldBaseTiles
-    .incbin "baserom_us.gba", 0xAD318, 0xAD43C - 0xAD318
-    .word gFarmSpringFieldDetailTiles
-    .incbin "baserom_us.gba", 0xAD440, 0xAD528 - 0xAD440
-    .word gFarmSummerFieldDetailTiles
-    .incbin "baserom_us.gba", 0xAD52C, 0xAD630 - 0xAD52C
-    .word gFarmFallFieldDetailTiles
-    .incbin "baserom_us.gba", 0xAD634, 0xAD864 - 0xAD634
-    .word gFarmShipmentBoxDepositTilePatch
-    .word gFarmMailboxStyleTilePatch
-    .word gFarmMailboxStylePaletteBanks
-    .word gFarmDoghouseStyleTilePatch
-    .word gFarmDoghouseStylePaletteBanks
-    .word gFarmHouseWindowStyleTilePatch
-    .incbin "baserom_us.gba", 0xAD87C, 0xAD8BC - 0xAD87C
-    .word gFarmWinterFieldBaseTiles
-    .incbin "baserom_us.gba", 0xAD8C0, 0xADB18 - 0xAD8C0
-    .word gFarmShipmentBoxDepositWinterTilePatch
-    .word gFarmWinterMailboxStyleTilePatch
-    .word gFarmWinterMailboxStylePaletteBanks
-    .word gFarmWinterDoghouseStyleTilePatch
-    .word gFarmDoghouseStylePaletteBanks
-    .word gFarmWinterHouseWindowStyleTilePatch
-    .incbin "baserom_us.gba", 0xADB30, 0xAE478 - 0xADB30
-    .word gIndoorShipmentBoxDepositTilePatch
-    .incbin "baserom_us.gba", 0xAE47C, 0xAE6D0 - 0xAE47C
-    .word gRoseSquareNewYearsEveNoodlesVisual
-    .word gRoseSquareHarvestFestivalVisual
-    .word gRoseSquareCookingFestivalVisual
-    .word gRoseSquareContestReceptionVisual
-    .word gRoseSquareHorseRaceVisual
-    .word gRoseSquareChickenFestivalVisual
-    .word gRoseSquareRiceCakeFestivalVisual
-    .incbin "baserom_us.gba", 0xAE6EC, 0xAE838 - 0xAE6EC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xAE83C, 0xAE890 - 0xAE83C
-    .word gSummitBadWeatherDayPaletteLz
-    .incbin "baserom_us.gba", 0xAE894, 0xAE8A8 - 0xAE894
-    .word gSummitBadWeatherNightPaletteLz
-    .incbin "baserom_us.gba", 0xAE8AC, 0xAE8C0 - 0xAE8AC
-    .word gSummitNewYearSunrisePaletteLz
-    .incbin "baserom_us.gba", 0xAE8C4, 0xAE8E4 - 0xAE8C4
-    .word gSummitWinterBadWeatherDayPaletteLz
-    .incbin "baserom_us.gba", 0xAE8E8, 0xAE8FC - 0xAE8E8
-    .word gSummitWinterBadWeatherNightPaletteLz
-    .incbin "baserom_us.gba", 0xAE900, 0xAEA38 - 0xAE900
-    .word gFarmDayPalette
-    .incbin "baserom_us.gba", 0xAEA3C, 0xAEA64 - 0xAEA3C
-    .word gFarmNightPalette
-    .incbin "baserom_us.gba", 0xAEA68, 0xAEA7C - 0xAEA68
-    .word gFarmSpringPalette
-    .incbin "baserom_us.gba", 0xAEA80, 0xAEA94 - 0xAEA80
-    .word gFarmSummerPalette
-    .incbin "baserom_us.gba", 0xAEA98, 0xAEB14 - 0xAEA98
-    .word gFarmFallPalette
-    .incbin "baserom_us.gba", 0xAEB18, 0xAEBA4 - 0xAEB18
-    .word gFarmWinterPalette
-    .incbin "baserom_us.gba", 0xAEBA8, 0xAEBC8 - 0xAEBA8
-    .word gForestSpringDayPalette
-    .incbin "baserom_us.gba", 0xAEBCC, 0xAEBE4 - 0xAEBCC
-    .word gForestFallDayPalette
-    .incbin "baserom_us.gba", 0xAEBE8, 0xAEC10 - 0xAEBE8
-    .word gForestSpringNightPalette
-    .incbin "baserom_us.gba", 0xAEC14, 0xAEC2C - 0xAEC14
-    .word gForestFallNightPalette
-    .incbin "baserom_us.gba", 0xAEC30, 0xAF31C - 0xAEC30
-    .word gRoseSquareNewYearsEveNoodlesVisual
-    .word gRoseSquareHarvestFestivalVisual
-    .word gRoseSquareCookingFestivalVisual
-    .word gRoseSquareContestReceptionVisual
-    .word gRoseSquareHorseRaceVisual
-    .word gRoseSquareChickenFestivalVisual
-    .incbin "baserom_us.gba", 0xAF334, 0xAF4AC - 0xAF334
-    .word gRoseSquareRiceCakeFestivalVisual
-    .word gRoseSquareCookingFestivalVisual
-    .incbin "baserom_us.gba", 0xAF4B4, 0xAF788 - 0xAF4B4
-    .global RefreshMineCellTiles
-    .thumb_func
-RefreshMineCellTiles:
-    .incbin "baserom_us.gba", 0xAF788, 0xAF918 - 0xAF788
-    .global RefreshFieldPlotTiles
-    .thumb_func
-RefreshFieldPlotTiles:
-    .incbin "baserom_us.gba", 0xAF918, 0xAFA98 - 0xAF918
-    .global RefreshWorldDoorPatch
-    .thumb_func
-RefreshWorldDoorPatch:
-    .incbin "baserom_us.gba", 0xAFA98, 0xAFAE4 - 0xAFA98
-    .global ClearSupermarketRucksackDisplay
-    .thumb_func
-ClearSupermarketRucksackDisplay:
-    .incbin "baserom_us.gba", 0xAFAE4, 0xAFB00 - 0xAFAE4
-    .word gSupermarketEmptyItemDisplayPatch
-    .global ClearSupermarketBlueFeatherDisplay
-    .thumb_func
-ClearSupermarketBlueFeatherDisplay:
-    .incbin "baserom_us.gba", 0xAFB04, 0xAFB20 - 0xAFB04
-    .word gSupermarketEmptyItemDisplayPatch
-    .global QueueFarmhouseStockingTileRefresh
-    .thumb_func
-QueueFarmhouseStockingTileRefresh:
-    .incbin "baserom_us.gba", 0xAFB24, 0xAFC0C - 0xAFB24
-    .word gMarriageCandidateCharacterIds
-    .incbin "baserom_us.gba", 0xAFC10, 0xAFCE0 - 0xAFC10
-    .word gMothersHillMiddleLargeStoneTilemap
-    .incbin "baserom_us.gba", 0xAFCE4, 0xAFCF4 - 0xAFCE4
-    .word gMothersHillMiddleWinterLargeStoneTilemap
-    .incbin "baserom_us.gba", 0xAFCF8, 0xAFD20 - 0xAFCF8
-    .word gMothersHillMiddleBranchesTilemap
-    .incbin "baserom_us.gba", 0xAFD24, 0xAFD28 - 0xAFD24
-    .word gMothersHillMiddleWinterBranchesTilemap
-    .incbin "baserom_us.gba", 0xAFD2C, 0xAFD34 - 0xAFD2C
-    .word gForestBranchesTilemap
-    .incbin "baserom_us.gba", 0xAFD38, 0xAFD48 - 0xAFD38
-    .word gForestWinterBranchesTilemap
-    .incbin "baserom_us.gba", 0xAFD4C, 0xAFD70 - 0xAFD4C
-    .word gMothersHillMiddleStumpTilemap
-    .incbin "baserom_us.gba", 0xAFD74, 0xAFD78 - 0xAFD74
-    .word gMothersHillMiddleWinterStumpTilemap
-    .incbin "baserom_us.gba", 0xAFD7C, 0xAFD84 - 0xAFD7C
-    .word gForestStumpTilemap
-    .incbin "baserom_us.gba", 0xAFD88, 0xAFD9C - 0xAFD88
-    .word gForestWinterStumpTilemap
-    .incbin "baserom_us.gba", 0xAFDA0, 0xAFDB4 - 0xAFDA0
-    .word gMothersHillMiddleHugeStoneTilemap
-    .incbin "baserom_us.gba", 0xAFDB8, 0xAFE74 - 0xAFDB8
-    .word gMothersHillMiddleWinterHugeStoneTilemap
-    .incbin "baserom_us.gba", 0xAFE78, 0xB005C - 0xAFE78
-    .word gFieldRenderSeasonalRecordRanges
-    .incbin "baserom_us.gba", 0xB0060, 0xB0184 - 0xB0060
+GetSavedMapFieldItemArchiveSelection:
+    .incbin "baserom_us.gba", 0xB0174, 0xB0184 - 0xB0174
     .word gSavedMapFieldItemArchiveSelections
     .incbin "baserom_us.gba", 0xB0188, 0xB0214 - 0xB0188
     .global __18WorldSpriteEffectsP14GameObjectBasei
@@ -3363,7 +2859,19 @@ _call_via_r3:
     .global _call_via_r4
     .thumb_func
 _call_via_r4:
-    .incbin "baserom_us.gba", 0xDB544, 0xDB564 - 0xDB544
+    .incbin "baserom_us.gba", 0xDB544, 0xDB548 - 0xDB544
+    .global _call_via_r5
+    .thumb_func
+_call_via_r5:
+    .incbin "baserom_us.gba", 0xDB548, 0xDB54C - 0xDB548
+    .global _call_via_r6
+    .thumb_func
+_call_via_r6:
+    .incbin "baserom_us.gba", 0xDB54C, 0xDB550 - 0xDB54C
+    .global _call_via_r7
+    .thumb_func
+_call_via_r7:
+    .incbin "baserom_us.gba", 0xDB550, 0xDB564 - 0xDB550
     .global _call_via_ip
     .thumb_func
 _call_via_ip:

@@ -80,7 +80,11 @@ RunGameSceneState:
     .global _._14GameSceneState
     .thumb_func
 _._14GameSceneState:
-    .incbin "baserom_jp.gba", 0xE3120, 0xE4628 - 0xE3120
+    .incbin "baserom_jp.gba", 0xE3120, 0xE45B0 - 0xE3120
+    .global EraseSavedMapTreeNodes
+    .thumb_func
+EraseSavedMapTreeNodes:
+    .incbin "baserom_jp.gba", 0xE45B0, 0xE4628 - 0xE45B0
 .else
     .global __5SheepRC5Sheep
     .thumb_func
@@ -161,5 +165,9 @@ RunGameSceneState:
     .global _._14GameSceneState
     .thumb_func
 _._14GameSceneState:
-    .incbin "baserom_us.gba", 0xE3610, 0xE4B18 - 0xE3610
+    .incbin "baserom_us.gba", 0xE3610, 0xE4AA0 - 0xE3610
+    .global EraseSavedMapTreeNodes
+    .thumb_func
+EraseSavedMapTreeNodes:
+    .incbin "baserom_us.gba", 0xE4AA0, 0xE4B18 - 0xE4AA0
 .endif

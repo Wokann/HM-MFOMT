@@ -227,6 +227,7 @@ SECTIONS
         src/map_data.o(.text);
         src/scene_sprite.o(.text);
         src/world_map.o(.text);
+        src/world_saved_map.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

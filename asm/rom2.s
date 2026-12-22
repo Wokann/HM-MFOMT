@@ -195,7 +195,10 @@ __vt_17GameSceneWorldMap:
     .incbin "baserom_jp.gba", 0xF0334, 0xF035C - 0xF0334
     .global __vt_25MapViewportTilemapCommand
 __vt_25MapViewportTilemapCommand:
-    .incbin "baserom_jp.gba", 0xF035C, 0xF0660 - 0xF035C
+    .incbin "baserom_jp.gba", 0xF035C, 0xF036C - 0xF035C
+    .global __vt_17GameSceneSavedMap
+__vt_17GameSceneSavedMap:
+    .incbin "baserom_jp.gba", 0xF036C, 0xF0660 - 0xF036C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -391,5 +394,8 @@ __vt_17GameSceneWorldMap:
     .incbin "baserom_us.gba", 0xF0834, 0xF085C - 0xF0834
     .global __vt_25MapViewportTilemapCommand
 __vt_25MapViewportTilemapCommand:
-    .incbin "baserom_us.gba", 0xF085C, 0xF0B60 - 0xF085C
+    .incbin "baserom_us.gba", 0xF085C, 0xF086C - 0xF085C
+    .global __vt_17GameSceneSavedMap
+__vt_17GameSceneSavedMap:
+    .incbin "baserom_us.gba", 0xF086C, 0xF0B60 - 0xF086C
 .endif
