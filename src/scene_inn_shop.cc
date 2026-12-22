@@ -41,772 +41,231 @@ void InnShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-asm_unified(
-    "    .text\n"
-    "    .align 2\n"
-    "    .thumb\n"
-    "    .global Run__16InnShopSceneCore\n"
-    "    .type Run__16InnShopSceneCore, %function\n"
-    "    .thumb_func\n"
-    "Run__16InnShopSceneCore:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sl\n"
-    "    mov r6, sb\n"
-    "    mov r5, r8\n"
-    "    push {r5, r6, r7}\n"
-    "    sub sp, #0xf8\n"
-    "    adds r7, r0, #0\n"
-    "    bl EnableHardwareForcedBlank\n"
-    "    adds r0, r7, #0\n"
-    "    bl InitializeShopScreenDisplay\n"
-    "    movs r0, #0xa9\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r1, r7, r0\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_56\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_50\n"
-    "    movs r0, #0\n"
-    "    str r0, [r2]\n"
-    ".LRun__16InnShopSceneCore_50:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".LRun__16InnShopSceneCore_56:\n"
-    "    ldr r0, [r7, #8]\n"
-    "    ldrb r0, [r0, #0x12]\n"
-    "    lsls r0, r0, #0x1b\n"
-    "    lsrs r0, r0, #0x1b\n"
-    "    cmp r0, #0x11\n"
-    "    bhi .LRun__16InnShopSceneCore_222\n"
-    "    movs r2, #0xa9\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r1, r7, r2\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_100\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_94\n"
-    "    movs r0, #1\n"
-    "    str r0, [r2]\n"
-    ".LRun__16InnShopSceneCore_94:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".LRun__16InnShopSceneCore_100:\n"
-    "    movs r3, #0xa9\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r1, r7, r3\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_132\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_126\n"
-    "    movs r0, #2\n"
-    "    str r0, [r2]\n"
-    ".LRun__16InnShopSceneCore_126:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".LRun__16InnShopSceneCore_132:\n"
-    "    movs r4, #0xa9\n"
-    "    lsls r4, r4, #2\n"
-    "    adds r1, r7, r4\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_164\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_158\n"
-    "    movs r0, #3\n"
-    "    str r0, [r2]\n"
-    ".LRun__16InnShopSceneCore_158:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".LRun__16InnShopSceneCore_164:\n"
-    "    movs r5, #0xa9\n"
-    "    lsls r5, r5, #2\n"
-    "    adds r1, r7, r5\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_196\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_190\n"
-    "    movs r0, #4\n"
-    "    str r0, [r2]\n"
-    ".LRun__16InnShopSceneCore_190:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".LRun__16InnShopSceneCore_196:\n"
-    "    movs r6, #0xa9\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r1, r7, r6\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_318\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_312\n"
-    "    movs r0, #5\n"
-    "    b .LRun__16InnShopSceneCore_310\n"
-    ".LRun__16InnShopSceneCore_222:\n"
-    "    movs r0, #0xa9\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r1, r7, r0\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_254\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_248\n"
-    "    movs r0, #6\n"
-    "    str r0, [r2]\n"
-    ".LRun__16InnShopSceneCore_248:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".LRun__16InnShopSceneCore_254:\n"
-    "    movs r2, #0xa9\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r1, r7, r2\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_286\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_280\n"
-    "    movs r0, #7\n"
-    "    str r0, [r2]\n"
-    ".LRun__16InnShopSceneCore_280:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".LRun__16InnShopSceneCore_286:\n"
-    "    movs r3, #0xa9\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r1, r7, r3\n"
-    "    ldr r0, [r1]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_318\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    adds r2, r1, r0\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_312\n"
-    "    movs r0, #8\n"
-    ".LRun__16InnShopSceneCore_310:\n"
-    "    str r0, [r2]\n"
-    ".LRun__16InnShopSceneCore_312:\n"
-    "    ldr r0, [r1]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r1]\n"
-    ".LRun__16InnShopSceneCore_318:\n"
-    "    movs r0, #0x10\n"
-    "    str r0, [sp, #0xc]\n"
-    "    movs r4, #4\n"
-    "    str r4, [sp, #0xe0]\n"
-    "    add r6, sp, #0x34\n"
-    "    ldr r1, .LRun__16InnShopSceneCoreWord0\n"
-    "    adds r0, r6, #0\n"
-    "    bl __22IndexedResourceArchivePCv\n"
-    "    add r0, sp, #0x64\n"
-    "    movs r5, #0\n"
-    "    movs r4, #0\n"
-    "    strh r4, [r0]\n"
-    "    strh r4, [r0, #2]\n"
-    "    add r0, sp, #0x68\n"
-    "    adds r1, r6, #0\n"
-    "    movs r2, #0\n"
-    "    movs r3, #0x80\n"
-    "    lsls r3, r3, #1\n"
-    "    bl __21IndexedResourceHandleP23IndexedResourceProviderUii\n"
-    "    add r0, sp, #0x7c\n"
-    "    strh r4, [r0]\n"
-    "    strh r4, [r0, #2]\n"
-    "    strh r4, [r0, #4]\n"
-    "    strh r4, [r0, #6]\n"
-    "    strh r4, [r0, #8]\n"
-    "    str r4, [r0, #0xc]\n"
-    "    strb r5, [r0, #0x10]\n"
-    "    strb r5, [r0, #0x11]\n"
-    "    str r4, [r0, #0x14]\n"
-    "    strb r5, [r0, #0x18]\n"
-    "    add r0, sp, #0x98\n"
-    "    strb r5, [r0]\n"
-    "    add r3, sp, #0x9c\n"
-    "    str r4, [r3]\n"
-    "    strh r4, [r3, #4]\n"
-    "    add r2, sp, #0xa4\n"
-    "    str r4, [r2]\n"
-    "    strh r4, [r2, #4]\n"
-    "    add r1, sp, #0xac\n"
-    "    str r4, [r1]\n"
-    "    strh r4, [r1, #4]\n"
-    "    add r0, sp, #0xb4\n"
-    "    str r4, [r0]\n"
-    "    strh r4, [r0, #4]\n"
-    "    movs r5, #0\n"
-    "    mov sb, r5\n"
-    "    movs r6, #0xa9\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r7, r6\n"
-    "    ldr r0, [r0]\n"
-    "    add r6, sp, #0xbc\n"
-    "    cmp sb, r0\n"
-    "    blo .LRun__16InnShopSceneCore_430\n"
-    "    b .LRun__16InnShopSceneCore_700\n"
-    ".LRun__16InnShopSceneCore_430:\n"
-    "    add r0, sp, #0x18\n"
-    "    mov r8, r0\n"
-    "    movs r1, #0xa9\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r1, r7, r1\n"
-    "    str r1, [sp, #0xe4]\n"
-    "    mov sl, r8\n"
-    "    movs r2, #0xaa\n"
-    "    lsls r2, r2, #2\n"
-    "    adds r5, r7, r2\n"
-    "    subs r3, #0x34\n"
-    "    str r3, [sp, #0xe8]\n"
-    ".LRun__16InnShopSceneCore_454:\n"
-    "    add r1, sp, #8\n"
-    "    ldr r4, [sp, #0xe0]\n"
-    "    lsls r0, r4, #3\n"
-    "    strh r0, [r1]\n"
-    "    ldr r1, [r5]\n"
-    "    lsls r0, r1, #3\n"
-    "    subs r0, r0, r1\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r2, .LRun__16InnShopSceneCoreWord1\n"
-    "    mov r1, r8\n"
-    "    adds r0, r0, r2\n"
-    "    ldm r0!, {r2, r3, r4}\n"
-    "    stm r1!, {r2, r3, r4}\n"
-    "    ldm r0!, {r2, r3, r4}\n"
-    "    stm r1!, {r2, r3, r4}\n"
-    "    ldr r0, [r0]\n"
-    "    str r0, [r1]\n"
-    "    mov r1, r8\n"
-    "    ldr r0, [r1, #0xc]\n"
-    "    cmp r0, #0\n"
-    "    bne .LRun__16InnShopSceneCore_524\n"
-    "    ldr r1, [sp, #0x18]\n"
-    "    adds r0, r6, #0\n"
-    "    bl __4FoodUi\n"
-    "    adds r0, r6, #0\n"
-    "    bl GetIconId__C4Food\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r1, r0, #0x10\n"
-    "    b .LRun__16InnShopSceneCore_526\n"
-    ".LRun__16InnShopSceneCoreWord0:\n"
-    "    .word gCommonIndexedResourceArchive\n"
-    ".LRun__16InnShopSceneCoreWord1:\n"
-    "    .word gInnShopMenu\n"
-    ".LRun__16InnShopSceneCore_524:\n"
-    "    ldr r1, [sp, #0x18]\n"
-    ".LRun__16InnShopSceneCore_526:\n"
-    "    ldr r0, [sp, #0xe8]\n"
-    "    bl ResolveIndexedResourceHandle\n"
-    "    ldr r1, [sp, #0x68]\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r4, [sp, #0xe8]\n"
-    "    ldrh r2, [r4, #0xc]\n"
-    "    lsls r2, r2, #2\n"
-    "    ldr r0, [sp, #0x6c]\n"
-    "    adds r0, r0, r2\n"
-    "    ldrh r2, [r0]\n"
-    "    add r0, sp, #0xc0\n"
-    "    ldr r3, [r3, #0x10]\n"
-    "    bl _call_via_r3\n"
-    "    add r4, sp, #0xc0\n"
-    "    adds r0, r4, #0\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #0x20\n"
-    "    bl memcpy\n"
-    "    add r0, sp, #0x9c\n"
-    "    ldm r4!, {r1, r2, r3}\n"
-    "    stm r0!, {r1, r2, r3}\n"
-    "    ldm r4!, {r1, r2, r3}\n"
-    "    stm r0!, {r1, r2, r3}\n"
-    "    ldm r4!, {r1, r2}\n"
-    "    stm r0!, {r1, r2}\n"
-    "    ldr r0, [sp, #0xa4]\n"
-    "    str r0, [sp, #0x10]\n"
-    "    ldr r0, [sp, #0xac]\n"
-    "    str r0, [sp, #0x14]\n"
-    "    adds r1, r7, #0\n"
-    "    adds r1, #0x20\n"
-    "    ldr r0, [r7, #0x20]\n"
-    "    cmp r0, #0x27\n"
-    "    bhi .LRun__16InnShopSceneCore_626\n"
-    "    lsls r0, r0, #4\n"
-    "    adds r0, #4\n"
-    "    adds r0, r1, r0\n"
-    "    cmp r0, #0\n"
-    "    beq .LRun__16InnShopSceneCore_620\n"
-    "    add r1, sp, #8\n"
-    "    ldm r1!, {r2, r3, r4}\n"
-    "    stm r0!, {r2, r3, r4}\n"
-    "    ldr r1, [r1]\n"
-    "    str r1, [r0]\n"
-    ".LRun__16InnShopSceneCore_620:\n"
-    "    ldr r0, [r7, #0x20]\n"
-    "    adds r0, #1\n"
-    "    str r0, [r7, #0x20]\n"
-    ".LRun__16InnShopSceneCore_626:\n"
-    "    ldr r0, [r7, #0x1c]\n"
-    "    ldr r1, [r0, #0x18]\n"
-    "    ldr r3, [sp, #0xe0]\n"
-    "    lsls r4, r3, #6\n"
-    "    adds r1, r1, r4\n"
-    "    adds r1, #0x32\n"
-    "    mov r2, sl\n"
-    "    ldr r0, [r2, #4]\n"
-    "    movs r3, #0x20\n"
-    "    str r3, [sp]\n"
-    "    movs r2, #0xa0\n"
-    "    movs r3, #0\n"
+namespace {
+
+enum InnMenuSlot {
+    InnWater,
+    InnBoxLunch,
+    InnSalad,
+    InnApplePie,
+    InnCheeseCake,
+    InnCookies,
+    InnGrapeJuice,
+    InnPineappleJuice,
+    InnMilk,
+};
+
+enum InnShopPhase {
+    BrowseMenu,
+    ShowOrderNotice,
+    PayForOrder,
+    LeaveInnShop,
+};
+
+enum {
+    LastLunchHour = 17,
+    PriceFirstTile = 160,
+    InnFadeStep = 0x889,
+    InnNoticeComplete = 3,
+};
+
+} // namespace
+
+void InnShopSceneCore::Run()
+{
+    EnableHardwareForcedBlank(this);
+    InitializeShopScreenDisplay(this);
+    catalog.PushBack(InnWater);
+    if (save->clock.calendar.time.clock_hour <= LastLunchHour) {
+        catalog.PushBack(InnBoxLunch);
+        catalog.PushBack(InnSalad);
+        catalog.PushBack(InnApplePie);
+        catalog.PushBack(InnCheeseCake);
+        catalog.PushBack(InnCookies);
+    } else {
+        catalog.PushBack(InnGrapeJuice);
+        catalog.PushBack(InnPineappleJuice);
+        catalog.PushBack(InnMilk);
+    }
+
+    ShopScreenRow row;
+    ShopMealMenuEntry offer;
+    ShopMealMenuEntry const * selected;
+    row.x = 16;
+    u32 tile_row = 4;
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
+    ShopScreenSprite icon(&archive);
+    IndexedResourceGroupResult group;
+    typedef HardwareBlendObject * BlendPointer;
+    // The icon preview, blend control and fade pointer use this slot in succession.
+    u8 storage[sizeof(BlendPointer)] ALIGN(4);
+
+    u32 i = 0;
+    u32 const menu_count = catalog.Size();
+    void * const preview_storage = storage;
+    if (i < menu_count) {
+        ShopMealMenuEntry * destination = &offer;
+        u32 const * menu_size;
+        do {
+            menu_size = &catalog.count;
+            row.y = tile_row * 8;
+            u32 const * slot = &catalog[i];
+            *destination = gInnShopMenu[*slot];
+            selected = &offer;
+            u32 override_icon;
+            // Keep the override load on the menu copy before resolving the icon.
+            do {
+                override_icon = destination->uses_description_override;
+            } while (0);
+            u32 icon_id;
+            if (override_icon == 0) {
+                new (InPlace, preview_storage) Food(offer.food_or_icon_id);
+                Food const * preview = static_cast<Food *>(preview_storage);
+                icon_id = preview->GetIconId();
+            } else {
+                icon_id = offer.food_or_icon_id;
+            }
+
+            // This identity folds away after keeping the group return slot inside the loop.
+            if (menu_size == &catalog.count) {
+                IndexedResourceHandle * handle = &icon.handle;
+                ResolveIndexedResourceHandle(handle, icon_id);
+                group = handle->GetGroupData();
+                row.tiles = group.tiles.GetData();
+                row.palette = group.palettes.GetData();
+                rows.PushBack(row);
+            }
+
+            u16 * price_tile = &scroll->rows[tile_row][25];
 #if MENU_DIGIT_WIDTH == 2
-    "    bl DrawDecimalTo2x2Tilemap\n"
+            DrawDecimalTo2x2Tilemap(selected->price, price_tile, PriceFirstTile, 0, 32);
 #elif MENU_DIGIT_WIDTH == 1
-    "    bl DrawDecimalTo1x2Tilemap\n"
+            DrawDecimalTo1x2Tilemap(selected->price, price_tile, PriceFirstTile, 0, 32);
 #endif
-    "    ldr r0, [r7, #0x1c]\n"
-    "    ldr r0, [r0, #0x18]\n"
-    "    adds r0, r0, r4\n"
-    "    adds r0, #0x34\n"
-    "    movs r1, #0\n"
-    "    str r1, [sp]\n"
-    "    movs r4, #0x20\n"
-    "    str r4, [sp, #4]\n"
-    "    movs r1, #0x20\n"
-    "    movs r2, #2\n"
-    "    movs r3, #2\n"
-    "    bl Fill2DGfxTilemapRect\n"
-    "    ldr r0, [sp, #0xe0]\n"
-    "    adds r0, #2\n"
-    "    str r0, [sp, #0xe0]\n"
-    "    adds r5, #4\n"
-    "    movs r1, #1\n"
-    "    add sb, r1\n"
-    "    ldr r2, [sp, #0xe4]\n"
-    "    ldr r0, [r2]\n"
-    "    cmp sb, r0\n"
-    "    blo .LRun__16InnShopSceneCore_454\n"
-    ".LRun__16InnShopSceneCore_700:\n"
-    "    ldr r0, [r7, #0x1c]\n"
-    "    movs r3, #0xc\n"
-    "    ldrsh r1, [r7, r3]\n"
-    "    bl SetScrollPosition\n"
-    "    ldr r0, [r7, #0x1c]\n"
-    "    ldr r1, [sp, #0xe0]\n"
-    "    adds r1, #8\n"
-    "    lsls r1, r1, #0x13\n"
-    "    asrs r1, r1, #0x10\n"
-    "    bl SetScrollBottomLimit\n"
-    "    ldr r1, [r7, #0x10]\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateDescription__16InnShopSceneCoreUi\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    movs r1, #0x3f\n"
-    "    strh r1, [r6]\n"
-    "    adds r0, #0x50\n"
-    "    strh r1, [r0]\n"
-    "    movs r0, #0x10\n"
-    "    bl __builtin_new\n"
-    "    adds r4, r0, #0\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    adds r1, r0, #0\n"
-    "    movs r0, #0\n"
-    "    str r0, [r4]\n"
-    "    str r0, [r4, #4]\n"
-    "    ldr r0, .LRun__16InnShopSceneCoreWord2\n"
-    "    str r0, [r4, #8]\n"
-    "    adds r5, r4, #0\n"
-    "    adds r5, #0xc\n"
-    "    adds r0, r5, #0\n"
-    "    bl __23HardwareBlendControllerP20HardwareDisplayState\n"
-    "    str r4, [r6]\n"
-    "    ldr r1, .LRun__16InnShopSceneCoreWord3\n"
-    "    adds r0, r5, #0\n"
-    "    movs r2, #1\n"
-    "    movs r3, #1\n"
-    "    bl BeginHardwareBlend\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r2, [r0, #8]\n"
-    "    ldr r1, [r6]\n"
-    "    ldr r2, [r2, #0x10]\n"
-    "    bl _call_via_r2\n"
-    "    movs r4, #0\n"
-    "    str r4, [sp, #0xec]\n"
-    "    str r6, [sp, #0xf0]\n"
-    "    movs r5, #0xa9\n"
-    "    lsls r5, r5, #2\n"
-    "    adds r5, r7, r5\n"
-    "    str r5, [sp, #0xf4]\n"
-    "    ldr r6, .LRun__16InnShopSceneCoreWord4\n"
-    "    adds r6, r6, r7\n"
-    "    mov sb, r6\n"
-    "    add r0, sp, #0x18\n"
-    "    mov r8, r0\n"
-    ".LRun__16InnShopSceneCore_836:\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateHardwareFrame\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateHardwareInput\n"
-    "    ldr r1, [sp, #0xf0]\n"
-    "    ldr r3, [r1]\n"
-    "    ldr r1, [r3]\n"
-    "    rsbs r0, r1, #0\n"
-    "    orrs r0, r1\n"
-    "    cmp r0, #0\n"
-    "    bge .LRun__16InnShopSceneCore_864\n"
-    "    b .LRun__16InnShopSceneCore_1454\n"
-    ".LRun__16InnShopSceneCore_864:\n"
-    "    ldr r2, [sp, #0xec]\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_872\n"
-    "    b .LRun__16InnShopSceneCore_1468\n"
-    ".LRun__16InnShopSceneCore_872:\n"
-    "    ldr r5, .LRun__16InnShopSceneCoreWord5\n"
-    "    adds r4, r7, r5\n"
-    "    ldr r0, [r4]\n"
-    "    cmp r0, #1\n"
-    "    bne .LRun__16InnShopSceneCore_884\n"
-    "    b .LRun__16InnShopSceneCore_1252\n"
-    ".LRun__16InnShopSceneCore_884:\n"
-    "    cmp r0, #1\n"
-    "    bgt .LRun__16InnShopSceneCore_912\n"
-    "    cmp r0, #0\n"
-    "    beq .LRun__16InnShopSceneCore_926\n"
-    "    b .LRun__16InnShopSceneCore_1454\n"
-    "    movs r0, r0\n"
-    ".LRun__16InnShopSceneCoreWord2:\n"
-    "    .word __vt_19HardwareBlendObject\n"
-    ".LRun__16InnShopSceneCoreWord3:\n"
-    "    .word 0x889\n"
-    ".LRun__16InnShopSceneCoreWord4:\n"
-    "    .word 0x6ac\n"
-    ".LRun__16InnShopSceneCoreWord5:\n"
-    "    .word 0x6a4\n"
-    ".LRun__16InnShopSceneCore_912:\n"
-    "    cmp r0, #2\n"
-    "    bne .LRun__16InnShopSceneCore_918\n"
-    "    b .LRun__16InnShopSceneCore_1302\n"
-    ".LRun__16InnShopSceneCore_918:\n"
-    "    cmp r0, #3\n"
-    "    bne .LRun__16InnShopSceneCore_924\n"
-    "    b .LRun__16InnShopSceneCore_1408\n"
-    ".LRun__16InnShopSceneCore_924:\n"
-    "    b .LRun__16InnShopSceneCore_1454\n"
-    ".LRun__16InnShopSceneCore_926:\n"
-    "    ldr r0, [r7, #0x14]\n"
-    "    ldr r1, [r7, #0x10]\n"
-    "    cmp r0, r1\n"
-    "    beq .LRun__16InnShopSceneCore_940\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateDescription__16InnShopSceneCoreUi\n"
-    ".LRun__16InnShopSceneCore_940:\n"
-    "    ldr r6, .LRun__16InnShopSceneCoreWord6\n"
-    "    adds r0, r7, r6\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LRun__16InnShopSceneCore_1192\n"
-    "    add r3, sp, #0x18\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    ldr r1, [sp, #0xf4]\n"
-    "    adds r0, r1, r0\n"
-    "    ldr r1, [r0]\n"
-    "    lsls r0, r1, #3\n"
-    "    subs r0, r0, r1\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r2, .LRun__16InnShopSceneCoreWord7\n"
-    "    adds r1, r3, #0\n"
-    "    adds r0, r0, r2\n"
-    "    ldm r0!, {r2, r5, r6}\n"
-    "    stm r1!, {r2, r5, r6}\n"
-    "    ldm r0!, {r2, r5, r6}\n"
-    "    stm r1!, {r2, r5, r6}\n"
-    "    ldr r0, [r0]\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [r7, #8]\n"
-    "    ldr r1, .LRun__16InnShopSceneCoreWord8\n"
-    "    adds r0, r0, r1\n"
-    "    ldr r1, [r0]\n"
-    "    movs r2, #0\n"
-    "    ldr r0, [r3, #4]\n"
-    "    mov sl, r3\n"
-    "    cmp r1, r0\n"
-    "    blo .LRun__16InnShopSceneCore_1008\n"
-    "    movs r2, #1\n"
-    ".LRun__16InnShopSceneCore_1008:\n"
-    "    cmp r2, #0\n"
-    "    beq .LRun__16InnShopSceneCore_1160\n"
-    "    movs r0, #2\n"
-    "    str r0, [r4]\n"
-    "    movs r0, #0x10\n"
-    "    bl __builtin_new\n"
-    "    adds r5, r0, #0\n"
-    "    ldr r2, .LRun__16InnShopSceneCoreWord9\n"
-    "    adds r4, r7, r2\n"
-    "    ldr r0, [r4]\n"
-    "    cmp r5, r0\n"
-    "    beq .LRun__16InnShopSceneCore_1038\n"
-    "    bl __builtin_delete\n"
-    ".LRun__16InnShopSceneCore_1038:\n"
-    "    str r5, [r4]\n"
-    "    mov r3, sl\n"
-    "    ldr r0, [r3, #0xc]\n"
-    "    cmp r0, #0\n"
-    "    bne .LRun__16InnShopSceneCore_1088\n"
-    "    add r4, sp, #0xc0\n"
-    "    ldr r1, [sp, #0x18]\n"
-    "    adds r0, r4, #0\n"
-    "    bl __4FoodUi\n"
-    "    adds r0, r4, #0\n"
-    "    bl GetIconId__C4Food\n"
-    "    lsls r0, r0, #0x10\n"
-    "    lsrs r0, r0, #0x10\n"
-    "    b .LRun__16InnShopSceneCore_1090\n"
-    "    movs r0, r0\n"
-    ".LRun__16InnShopSceneCoreWord6:\n"
-    "    .word 0x6a1\n"
-    ".LRun__16InnShopSceneCoreWord7:\n"
-    "    .word gInnShopMenu\n"
-    ".LRun__16InnShopSceneCoreWord8:\n"
-    "    .word 0x1ab8\n"
-    ".LRun__16InnShopSceneCoreWord9:\n"
-    "    .word 0x6ac\n"
-    ".LRun__16InnShopSceneCore_1088:\n"
-    "    ldr r0, [sp, #0x18]\n"
-    ".LRun__16InnShopSceneCore_1090:\n"
-    "    str r0, [r5]\n"
-    "    mov r4, sb\n"
-    "    ldr r1, [r4]\n"
-    "    mov r5, sl\n"
-    "    ldr r0, [r5, #0x18]\n"
-    "    str r0, [r1, #4]\n"
-    "    ldr r0, [r7, #8]\n"
-    "    ldr r6, .LRun__16InnShopSceneCoreWord10\n"
-    "    adds r0, r0, r6\n"
-    "    ldrh r1, [r1]\n"
-    "    bl SetHeldActorGraphicIndex\n"
-    "    ldr r0, [r7, #8]\n"
-    "    ldr r4, .LRun__16InnShopSceneCoreWord11\n"
-    "    adds r0, r0, r4\n"
-    "    ldr r1, [r5, #0x10]\n"
-    "    bl AdjustFarmerStamina\n"
-    "    ldr r0, [r7, #8]\n"
-    "    adds r0, r0, r4\n"
-    "    ldr r1, [r5, #0x14]\n"
-    "    bl AdjustFarmerFatigue\n"
-    "    mov r0, sb\n"
-    "    ldr r1, [r0]\n"
-    "    ldr r0, [r5, #0x10]\n"
-    "    str r0, [r1, #8]\n"
-    "    ldr r0, [r5, #0x14]\n"
-    "    str r0, [r1, #0xc]\n"
-    "    b .LRun__16InnShopSceneCore_1230\n"
-    "    movs r0, r0\n"
-    ".LRun__16InnShopSceneCoreWord10:\n"
-    "    .word 0x1c3c\n"
-    ".LRun__16InnShopSceneCoreWord11:\n"
-    "    .word 0x1be8\n"
-    ".LRun__16InnShopSceneCore_1160:\n"
-    "    adds r0, r7, #0\n"
-    "    ldr r1, .LRun__16InnShopSceneCoreWord12\n"
-    "    bl SetShopMessageText\n"
-    "    movs r1, #0xd2\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r7, r1\n"
-    "    movs r1, #0x55\n"
-    "    bl ShowPortrait__C12UiStateOwnerUi\n"
-    "    movs r2, #1\n"
-    "    str r2, [r4]\n"
-    "    b .LRun__16InnShopSceneCore_1230\n"
-    "    movs r0, r0\n"
-    ".LRun__16InnShopSceneCoreWord12:\n"
-    "    .word gText_InnShop_InsufficientGold\n"
-    ".LRun__16InnShopSceneCore_1192:\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwarePressedKeys\n"
-    "    movs r1, #2\n"
-    "    ands r0, r1\n"
-    "    cmp r0, #0\n"
-    "    beq .LRun__16InnShopSceneCore_1230\n"
-    "    adds r0, r7, #0\n"
-    "    ldr r1, .LRun__16InnShopSceneCoreWord13\n"
-    "    bl SetShopMessageText\n"
-    "    movs r3, #0xd2\n"
-    "    lsls r3, r3, #2\n"
-    "    adds r0, r7, r3\n"
-    "    movs r1, #0x53\n"
-    "    bl ShowPortrait__C12UiStateOwnerUi\n"
-    "    movs r0, #3\n"
-    "    str r0, [r4]\n"
-    ".LRun__16InnShopSceneCore_1230:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    str r0, [r7, #0x14]\n"
-    "    ldr r4, [sp, #0xf4]\n"
-    "    ldr r1, [r4]\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateShopInputState\n"
-    "    b .LRun__16InnShopSceneCore_1454\n"
-    "    movs r0, r0\n"
-    ".LRun__16InnShopSceneCoreWord13:\n"
-    "    .word gText_InnShop_NoOrder\n"
-    ".LRun__16InnShopSceneCore_1252:\n"
-    "    movs r5, #0xd4\n"
-    "    lsls r5, r5, #2\n"
-    "    adds r0, r7, r5\n"
-    "    ldr r1, [r0]\n"
-    "    cmp r1, #3\n"
-    "    bne .LRun__16InnShopSceneCore_1454\n"
-    "    movs r6, #0xd5\n"
-    "    lsls r6, r6, #3\n"
-    "    adds r0, r7, r6\n"
-    "    ldrb r0, [r0]\n"
-    "    cmp r0, #0\n"
-    "    beq .LRun__16InnShopSceneCore_1280\n"
-    "    str r1, [r4]\n"
-    "    b .LRun__16InnShopSceneCore_1454\n"
-    ".LRun__16InnShopSceneCore_1280:\n"
-    "    movs r1, #0xd2\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r7, r1\n"
-    "    bl HideUiWindowPortrait\n"
-    "    ldr r2, [sp, #0xec]\n"
-    "    str r2, [r4]\n"
-    "    movs r0, #1\n"
-    "    rsbs r0, r0, #0\n"
-    "    str r0, [r7, #0x14]\n"
-    "    b .LRun__16InnShopSceneCore_1454\n"
-    ".LRun__16InnShopSceneCore_1302:\n"
-    "    ldr r0, [r7, #0x10]\n"
-    "    lsls r0, r0, #2\n"
-    "    adds r0, #4\n"
-    "    ldr r3, [sp, #0xf4]\n"
-    "    adds r0, r3, r0\n"
-    "    ldr r1, [r0]\n"
-    "    lsls r0, r1, #3\n"
-    "    subs r0, r0, r1\n"
-    "    lsls r0, r0, #2\n"
-    "    ldr r2, .LRun__16InnShopSceneCoreWord14\n"
-    "    mov r1, r8\n"
-    "    adds r0, r0, r2\n"
-    "    ldm r0!, {r2, r5, r6}\n"
-    "    stm r1!, {r2, r5, r6}\n"
-    "    ldm r0!, {r3, r5, r6}\n"
-    "    stm r1!, {r3, r5, r6}\n"
-    "    ldr r0, [r0]\n"
-    "    str r0, [r1]\n"
-    "    ldr r0, [r7, #8]\n"
-    "    ldr r1, .LRun__16InnShopSceneCoreWord15\n"
-    "    adds r0, r0, r1\n"
-    "    mov r2, r8\n"
-    "    ldr r1, [r2, #4]\n"
-    "    bl SubtractMoneyFromAccount\n"
-    "    movs r3, #0xd5\n"
-    "    lsls r3, r3, #3\n"
-    "    adds r0, r7, r3\n"
-    "    movs r5, #1\n"
-    "    strb r5, [r0]\n"
-    "    adds r0, r7, #0\n"
-    "    bl DrawShopMoney\n"
-    "    adds r0, r7, #0\n"
-    "    ldr r1, .LRun__16InnShopSceneCoreWord16\n"
-    "    bl SetShopMessageText\n"
-    "    movs r6, #0xd2\n"
-    "    lsls r6, r6, #2\n"
-    "    adds r0, r7, r6\n"
-    "    movs r1, #0x54\n"
-    "    bl ShowPortrait__C12UiStateOwnerUi\n"
-    "    movs r0, #1\n"
-    "    str r0, [r4]\n"
-    "    b .LRun__16InnShopSceneCore_1454\n"
-    "    movs r0, r0\n"
-    ".LRun__16InnShopSceneCoreWord14:\n"
-    "    .word gInnShopMenu\n"
-    ".LRun__16InnShopSceneCoreWord15:\n"
-    "    .word 0x1ab8\n"
-    ".LRun__16InnShopSceneCoreWord16:\n"
-    "    .word gText_InnShop_OrderComplete\n"
-    ".LRun__16InnShopSceneCore_1408:\n"
-    "    movs r1, #0xd4\n"
-    "    lsls r1, r1, #2\n"
-    "    adds r0, r7, r1\n"
-    "    ldr r0, [r0]\n"
-    "    cmp r0, #3\n"
-    "    bne .LRun__16InnShopSceneCore_1454\n"
-    "    movs r2, #1\n"
-    "    str r2, [sp, #0xec]\n"
-    "    adds r0, r3, #0\n"
-    "    adds r0, #0xc\n"
-    "    ldr r1, .LRun__16InnShopSceneCoreWord17\n"
-    "    movs r3, #1\n"
-    "    bl EndHardwareBlend\n"
-    "    adds r0, r7, #0\n"
-    "    bl GetHardwareCommandList\n"
-    "    ldr r2, [r0, #8]\n"
-    "    ldr r3, [sp, #0xf0]\n"
-    "    ldr r1, [r3]\n"
-    "    ldr r2, [r2, #0x10]\n"
-    "    bl _call_via_r2\n"
-    ".LRun__16InnShopSceneCore_1454:\n"
-    "    adds r0, r7, #0\n"
-    "    bl UpdateShopScreenDisplay\n"
-    "    b .LRun__16InnShopSceneCore_836\n"
-    "    movs r0, r0\n"
-    ".LRun__16InnShopSceneCoreWord17:\n"
-    "    .word 0x889\n"
-    ".LRun__16InnShopSceneCore_1468:\n"
-    "    ldr r0, [r3, #8]\n"
-    "    ldr r2, [r0, #0xc]\n"
-    "    adds r0, r3, #0\n"
-    "    movs r1, #3\n"
-    "    bl _call_via_r2\n"
-    "    ldr r0, .LRun__16InnShopSceneCoreWord18\n"
-    "    str r0, [sp, #0x34]\n"
-    "    add sp, #0xf8\n"
-    "    pop {r3, r4, r5}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    mov sl, r5\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    ".LRun__16InnShopSceneCoreWord18:\n"
-    "    .word __vt_23IndexedResourceProvider\n"
-    "    .size Run__16InnShopSceneCore, . - Run__16InnShopSceneCore\n"
-);
+            Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
+            tile_row += 2;
+            // Retain the catalog cursor across the tilemap calls.
+            do {
+                ++i;
+            } while (0);
+        } while (i < *menu_size);
+    }
+
+    SetScrollPosition(scroll.Get(), scroll_y);
+    SetScrollBottomLimit(scroll.Get(), static_cast<i16>((tile_row + 8) * 8));
+    UpdateDescription(selected_row);
+    {
+        HardwareDisplayState * display = GetHardwareDisplayState(&state);
+        HardwareDisplayRegisterValue * control = new (preview_storage) HardwareDisplayRegisterValue;
+        display->SetBlendControl(*control = BLDCNT_TGT1_ALL);
+    }
+    HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
+    BlendPointer * owner = new (preview_storage) BlendPointer;
+    *owner = fade;
+    BeginHardwareBlend(&fade->blend, InnFadeStep, 1, 1);
+    GetHardwareCommandList(&state)->Append(*owner);
+
+    bool closing = false;
+    // Keep the slot address live across frame updates, separate from the closing flag.
+    BlendPointer * active_slot = owner;
+    ShopMealMenuEntry * entry;
+    for (;;) {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(&state);
+        HardwareBlendObject * active = *active_slot;
+        ShopScreenList<u32, 40> * menu = &catalog;
+        if (!active->IsLinked()) {
+            if (closing) {
+                delete active;
+                return;
+            }
+
+            switch (phase) {
+            case BrowseMenu:
+                if (previous_selected_row != static_cast<i32>(selected_row))
+                    UpdateDescription(selected_row);
+                if (confirm_ready) {
+                    entry = &offer;
+                    *entry = gInnShopMenu[(*menu)[selected_row]];
+                    u32 const balance = save->money_account.GetBalance();
+                    // Stage the comparison flag before the price load on Thumb.
+                    bool affordable = false;
+                    u32 const price = entry->price;
+                    selected = entry;
+                    if (balance >= price)
+                        affordable = true;
+
+                    if (affordable) {
+                        phase = PayForOrder;
+                        ShopMealOrder * purchase = new ShopMealOrder;
+                        order = purchase;
+
+                        if (selected->uses_description_override == 0) {
+                            Food food(offer.food_or_icon_id);
+                            purchase->icon_id = food.GetIconId();
+                        } else {
+                            purchase->icon_id = offer.food_or_icon_id;
+                        }
+                        order->unk_04 = selected->unk_18;
+                        SetHeldActorGraphicIndex(&save->farmer.held_item, static_cast<u16>(order->icon_id));
+                        AdjustFarmerStamina(save->farmer, selected->stamina_change);
+                        AdjustFarmerFatigue(save->farmer, selected->fatigue_change);
+                        order->stamina_change = selected->stamina_change;
+                        order->fatigue_change = selected->fatigue_change;
+                    } else {
+                        SetShopMessageText(this, gText_InnShop_InsufficientGold);
+                        dialog.ShowPortrait(TALK_PORTRAIT_DOUG_ANGRY);
+                        phase = ShowOrderNotice;
+                    }
+                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                    SetShopMessageText(this, gText_InnShop_NoOrder);
+                    dialog.ShowPortrait(TALK_PORTRAIT_DOUG_NORMAL);
+                    phase = LeaveInnShop;
+                }
+                previous_selected_row = selected_row;
+                UpdateShopInputState(this, menu->Size());
+                break;
+
+            case ShowOrderNotice:
+                if (dialog_state == InnNoticeComplete) {
+                    if (has_ordered) {
+                        phase = LeaveInnShop;
+                    } else {
+                        HideUiWindowPortrait(&dialog);
+                        phase = BrowseMenu;
+                        previous_selected_row = -1;
+                    }
+                }
+                break;
+
+            case PayForOrder: {
+                ShopMealMenuEntry * paid = &offer;
+                u32 index = (*menu)[selected_row];
+                *paid = gInnShopMenu[index];
+                // Keep the payment copy address live across frames in agbcp.
+                entry = paid;
+                selected = paid;
+                SubtractMoneyFromAccount(&save->money_account, selected->price);
+                has_ordered = true;
+                DrawShopMoney(this);
+                SetShopMessageText(this, gText_InnShop_OrderComplete);
+                dialog.ShowPortrait(TALK_PORTRAIT_DOUG_HAPPY);
+                phase = ShowOrderNotice;
+                break;
+            }
+
+            case LeaveInnShop:
+                if (dialog_state == InnNoticeComplete) {
+                    closing = true;
+                    EndHardwareBlend(&active->blend, InnFadeStep, 1, 1);
+                    GetHardwareCommandList(&state)->Append(*active_slot);
+                }
+                break;
+            }
+        }
+        UpdateShopScreenDisplay(this);
+    }
+}
 
 InnShopScene::InnShopScene(SceneTransitionOwner next, GameStateSaveImage * image)
     : core(new InnShopSceneCore(image)), continuation(next)
