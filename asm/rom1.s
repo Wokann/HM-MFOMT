@@ -1,16 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __13AScriptEngine
-    .thumb_func
-__13AScriptEngine:
-    .incbin "baserom_jp.gba", 0x3EDDC, 0x3EE10 - 0x3EDDC
-    .global _._13AScriptEngine
-    .thumb_func
-_._13AScriptEngine:
-    .incbin "baserom_jp.gba", 0x3EE10, 0x3F738 - 0x3EE10
-    .word gScriptVmError
-    .incbin "baserom_jp.gba", 0x3F73C, 0x3F74C - 0x3F73C
     .global __12ScriptEngineP18GameStateSaveImage
     .thumb_func
 __12ScriptEngineP18GameStateSaveImage:
@@ -4971,16 +4961,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __13AScriptEngine
-    .thumb_func
-__13AScriptEngine:
-    .incbin "baserom_us.gba", 0x3F080, 0x3F0B4 - 0x3F080
-    .global _._13AScriptEngine
-    .thumb_func
-_._13AScriptEngine:
-    .incbin "baserom_us.gba", 0x3F0B4, 0x3F9DC - 0x3F0B4
-    .word gScriptVmError
-    .incbin "baserom_us.gba", 0x3F9E0, 0x3F9F0 - 0x3F9E0
     .global __12ScriptEngineP18GameStateSaveImage
     .thumb_func
 __12ScriptEngineP18GameStateSaveImage:

@@ -285,7 +285,10 @@ __vt_19HardwareDmaCopyLink:
     .incbin "baserom_jp.gba", 0xEF820, 0xEF830 - 0xEF820
     .global __vt_23MapClockStatusHudWidget
 __vt_23MapClockStatusHudWidget:
-    .incbin "baserom_jp.gba", 0xEF830, 0xF0660 - 0xEF830
+    .incbin "baserom_jp.gba", 0xEF830, 0xEF860 - 0xEF830
+    .global __vt_13AScriptEngine
+__vt_13AScriptEngine:
+    .incbin "baserom_jp.gba", 0xEF860, 0xF0660 - 0xEF860
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -571,5 +574,8 @@ __vt_19HardwareDmaCopyLink:
     .incbin "baserom_us.gba", 0xEFD10, 0xEFD20 - 0xEFD10
     .global __vt_23MapClockStatusHudWidget
 __vt_23MapClockStatusHudWidget:
-    .incbin "baserom_us.gba", 0xEFD20, 0xF0B60 - 0xEFD20
+    .incbin "baserom_us.gba", 0xEFD20, 0xEFD50 - 0xEFD20
+    .global __vt_13AScriptEngine
+__vt_13AScriptEngine:
+    .incbin "baserom_us.gba", 0xEFD50, 0xF0B60 - 0xEFD50
 .endif
