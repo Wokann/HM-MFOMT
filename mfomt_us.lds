@@ -238,6 +238,7 @@ SECTIONS
         src/wedding_date.o(.text);
         src/ui_portrait.o(.text);
         src/ui_text_stream.o(.text);
+        src/scene_animal_care_minigame.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

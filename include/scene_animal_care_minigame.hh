@@ -191,9 +191,6 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Start[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[];
-#if defined(REGION_US)
-extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix[];
-#endif
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary[];
 extern u8 const gAnimalCareFeedSlotXPositions[5];

@@ -207,7 +207,13 @@ __vt_20FarmingTutorialActor:
     .incbin "baserom_jp.gba", 0xF0454, 0xF0490 - 0xF0454
     .global __vt_24FarmingTutorialWorldBase
 __vt_24FarmingTutorialWorldBase:
-    .incbin "baserom_jp.gba", 0xF0490, 0xF0660 - 0xF0490
+    .incbin "baserom_jp.gba", 0xF0490, 0xF0550 - 0xF0490
+    .global __vt_27HarvestSpriteAnimalCareCore
+__vt_27HarvestSpriteAnimalCareCore:
+    .incbin "baserom_jp.gba", 0xF0550, 0xF055C - 0xF0550
+    .global __vt_30HarvestSpriteAnimalCareUiScene
+__vt_30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_jp.gba", 0xF055C, 0xF0660 - 0xF055C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -415,5 +421,11 @@ __vt_20FarmingTutorialActor:
     .incbin "baserom_us.gba", 0xF0954, 0xF0990 - 0xF0954
     .global __vt_24FarmingTutorialWorldBase
 __vt_24FarmingTutorialWorldBase:
-    .incbin "baserom_us.gba", 0xF0990, 0xF0B60 - 0xF0990
+    .incbin "baserom_us.gba", 0xF0990, 0xF0A50 - 0xF0990
+    .global __vt_27HarvestSpriteAnimalCareCore
+__vt_27HarvestSpriteAnimalCareCore:
+    .incbin "baserom_us.gba", 0xF0A50, 0xF0A5C - 0xF0A50
+    .global __vt_30HarvestSpriteAnimalCareUiScene
+__vt_30HarvestSpriteAnimalCareUiScene:
+    .incbin "baserom_us.gba", 0xF0A5C, 0xF0B60 - 0xF0A5C
 .endif

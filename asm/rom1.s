@@ -1,93 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup
-    .thumb_func
-__27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup:
-    .incbin "baserom_jp.gba", 0xB2BF8, 0xB2FD0 - 0xB2BF8
-    .word gMinigameStartBannerArchive
-    .incbin "baserom_jp.gba", 0xB2FD4, 0xB2FD8 - 0xB2FD4
-    .word gMinigamePauseBannerArchive
-    .word gMinigameGoldenSwirlArchive
-    .incbin "baserom_jp.gba", 0xB2FE0, 0xB2FE4 - 0xB2FE0
-    .word gActorIndexedResourceArchive
-    .word gAnimalCareFeedSpriteArchive
-    .incbin "baserom_jp.gba", 0xB2FEC, 0xB2FF0 - 0xB2FEC
-    .word gCharacterEmotionBubbleArchive
-    .word gMinigameClearBannerArchive
-    .incbin "baserom_jp.gba", 0xB2FF8, 0xB2FFC - 0xB2FF8
-    .word gMinigameMissBannerArchive
-    .incbin "baserom_jp.gba", 0xB3000, 0xB3508 - 0xB3000
-    .word gUiResourcePageMap0
-    .word gUiResourcePageMap1
-    .word gUiResourcePageTiles
-    .word gUiResourcePagePalette
-    .incbin "baserom_jp.gba", 0xB3518, 0xB3644 - 0xB3518
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0xB3648, 0xB447C - 0xB3648
-    .word gAnimalCareInitialSpriteXPositions
-    .word gAnimalCareInitialFeedPositions
-    .incbin "baserom_jp.gba", 0xB4484, 0xB5684 - 0xB4484
-    .word gAnimalCareInstructionPortraitOrder
-    .incbin "baserom_jp.gba", 0xB5688, 0xB594C - 0xB5688
-    .word gAnimalCareTutorialHungerDelays
-    .word gAnimalCareTutorialFeedingOrder
-    .incbin "baserom_jp.gba", 0xB5954, 0xB5C3C - 0xB5954
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_Yes
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_No
-    .incbin "baserom_jp.gba", 0xB5C48, 0xB5C58 - 0xB5C48
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_Introduction
-    .incbin "baserom_jp.gba", 0xB5C5C, 0xB5C6C - 0xB5C5C
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_FeedingInstructions
-    .incbin "baserom_jp.gba", 0xB5C70, 0xB5C80 - 0xB5C70
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ChickenBehaviorInstructions
-    .incbin "baserom_jp.gba", 0xB5C84, 0xB5C94 - 0xB5C84
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_WatchInstructions
-    .incbin "baserom_jp.gba", 0xB5C98, 0xB5CB4 - 0xB5C98
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandQuestion
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandYes
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandAgain
-    .incbin "baserom_jp.gba", 0xB5CC0, 0xB5CD0 - 0xB5CC0
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_Start
-    .incbin "baserom_jp.gba", 0xB5CD4, 0xB68A4 - 0xB5CD4
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix
-    .incbin "baserom_jp.gba", 0xB68AC, 0xB7C70 - 0xB68AC
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary
-    .incbin "baserom_jp.gba", 0xB7C74, 0xB8184 - 0xB7C74
-    .word gAnimalCareFeedSlotXPositions
-    .incbin "baserom_jp.gba", 0xB8188, 0xB863C - 0xB8188
-    .word gAnimalCareSpriteSelectionResourceIndices
-    .incbin "baserom_jp.gba", 0xB8640, 0xB865C - 0xB8640
-    .word gAnimalCareFeedResourceIndices
-    .incbin "baserom_jp.gba", 0xB8660, 0xB8674 - 0xB8660
-    .word gAnimalCareChickenResourceIndices
-    .incbin "baserom_jp.gba", 0xB8678, 0xB8690 - 0xB8678
-    .word gAnimalCareTimerResourceIndices
-    .incbin "baserom_jp.gba", 0xB8694, 0xB86A8 - 0xB8694
-    .word gAnimalCareInstructionPortraits
-    .incbin "baserom_jp.gba", 0xB86AC, 0xB886C - 0xB86AC
-    .global __30HarvestSpriteAnimalCareUiSceneRC28HarvestSpriteAnimalCareSetup
-    .thumb_func
-__30HarvestSpriteAnimalCareUiSceneRC28HarvestSpriteAnimalCareSetup:
-    .incbin "baserom_jp.gba", 0xB886C, 0xB8894 - 0xB886C
-    .global _._30HarvestSpriteAnimalCareUiScene
-    .thumb_func
-_._30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_jp.gba", 0xB8894, 0xB88C4 - 0xB8894
-    .global Run__30HarvestSpriteAnimalCareUiScene
-    .thumb_func
-Run__30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_jp.gba", 0xB88C4, 0xB8900 - 0xB88C4
-    .global Succeeded__30HarvestSpriteAnimalCareUiScene
-    .thumb_func
-Succeeded__30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_jp.gba", 0xB8900, 0xB890C - 0xB8900
-    .global GetScore__30HarvestSpriteAnimalCareUiScene
-    .thumb_func
-GetScore__30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_jp.gba", 0xB890C, 0xB8918 - 0xB890C
     .global __22ChickenFestivalEntrant
     .thumb_func
 __22ChickenFestivalEntrant:
@@ -1283,7 +1196,11 @@ memmove:
     .global memset
     .thumb_func
 memset:
-    .incbin "baserom_jp.gba", 0xDB1C0, 0xDB264 - 0xDB1C0
+    .incbin "baserom_jp.gba", 0xDB1C0, 0xDB218 - 0xDB1C0
+    .global strcat
+    .thumb_func
+strcat:
+    .incbin "baserom_jp.gba", 0xDB218, 0xDB264 - 0xDB218
     .global strcpy
     .thumb_func
 strcpy:
@@ -1297,93 +1214,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup
-    .thumb_func
-__27HarvestSpriteAnimalCareCoreRC28HarvestSpriteAnimalCareSetup:
-    .incbin "baserom_us.gba", 0xB31B8, 0xB3590 - 0xB31B8
-    .word gMinigameStartBannerArchive
-    .incbin "baserom_us.gba", 0xB3594, 0xB3598 - 0xB3594
-    .word gMinigamePauseBannerArchive
-    .word gMinigameGoldenSwirlArchive
-    .incbin "baserom_us.gba", 0xB35A0, 0xB35A4 - 0xB35A0
-    .word gActorIndexedResourceArchive
-    .word gAnimalCareFeedSpriteArchive
-    .incbin "baserom_us.gba", 0xB35AC, 0xB35B0 - 0xB35AC
-    .word gCharacterEmotionBubbleArchive
-    .word gMinigameClearBannerArchive
-    .incbin "baserom_us.gba", 0xB35B8, 0xB35BC - 0xB35B8
-    .word gMinigameMissBannerArchive
-    .incbin "baserom_us.gba", 0xB35C0, 0xB3AC8 - 0xB35C0
-    .word gUiResourcePageMap0
-    .word gUiResourcePageMap1
-    .word gUiResourcePageTiles
-    .word gUiResourcePagePalette
-    .incbin "baserom_us.gba", 0xB3AD8, 0xB3C04 - 0xB3AD8
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0xB3C08, 0xB4A3C - 0xB3C08
-    .word gAnimalCareInitialSpriteXPositions
-    .word gAnimalCareInitialFeedPositions
-    .incbin "baserom_us.gba", 0xB4A44, 0xB5C38 - 0xB4A44
-    .word gAnimalCareInstructionPortraitOrder
-    .incbin "baserom_us.gba", 0xB5C3C, 0xB5F00 - 0xB5C3C
-    .word gAnimalCareTutorialHungerDelays
-    .word gAnimalCareTutorialFeedingOrder
-    .incbin "baserom_us.gba", 0xB5F08, 0xB61F0 - 0xB5F08
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_Yes
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_No
-    .incbin "baserom_us.gba", 0xB61FC, 0xB620C - 0xB61FC
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_Introduction
-    .incbin "baserom_us.gba", 0xB6210, 0xB6220 - 0xB6210
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_FeedingInstructions
-    .incbin "baserom_us.gba", 0xB6224, 0xB6234 - 0xB6224
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ChickenBehaviorInstructions
-    .incbin "baserom_us.gba", 0xB6238, 0xB6248 - 0xB6238
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_WatchInstructions
-    .incbin "baserom_us.gba", 0xB624C, 0xB6268 - 0xB624C
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandQuestion
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandYes
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandAgain
-    .incbin "baserom_us.gba", 0xB6274, 0xB6284 - 0xB6274
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_Start
-    .incbin "baserom_us.gba", 0xB6288, 0xB6E4C - 0xB6288
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix
-    .incbin "baserom_us.gba", 0xB6E54, 0xB8218 - 0xB6E54
-    .word gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary
-    .incbin "baserom_us.gba", 0xB821C, 0xB872C - 0xB821C
-    .word gAnimalCareFeedSlotXPositions
-    .incbin "baserom_us.gba", 0xB8730, 0xB8BE4 - 0xB8730
-    .word gAnimalCareSpriteSelectionResourceIndices
-    .incbin "baserom_us.gba", 0xB8BE8, 0xB8C04 - 0xB8BE8
-    .word gAnimalCareFeedResourceIndices
-    .incbin "baserom_us.gba", 0xB8C08, 0xB8C1C - 0xB8C08
-    .word gAnimalCareChickenResourceIndices
-    .incbin "baserom_us.gba", 0xB8C20, 0xB8C38 - 0xB8C20
-    .word gAnimalCareTimerResourceIndices
-    .incbin "baserom_us.gba", 0xB8C3C, 0xB8C50 - 0xB8C3C
-    .word gAnimalCareInstructionPortraits
-    .incbin "baserom_us.gba", 0xB8C54, 0xB8E14 - 0xB8C54
-    .global __30HarvestSpriteAnimalCareUiSceneRC28HarvestSpriteAnimalCareSetup
-    .thumb_func
-__30HarvestSpriteAnimalCareUiSceneRC28HarvestSpriteAnimalCareSetup:
-    .incbin "baserom_us.gba", 0xB8E14, 0xB8E3C - 0xB8E14
-    .global _._30HarvestSpriteAnimalCareUiScene
-    .thumb_func
-_._30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_us.gba", 0xB8E3C, 0xB8E6C - 0xB8E3C
-    .global Run__30HarvestSpriteAnimalCareUiScene
-    .thumb_func
-Run__30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_us.gba", 0xB8E6C, 0xB8EA8 - 0xB8E6C
-    .global Succeeded__30HarvestSpriteAnimalCareUiScene
-    .thumb_func
-Succeeded__30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_us.gba", 0xB8EA8, 0xB8EB4 - 0xB8EA8
-    .global GetScore__30HarvestSpriteAnimalCareUiScene
-    .thumb_func
-GetScore__30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_us.gba", 0xB8EB4, 0xB8EC0 - 0xB8EB4
     .global __22ChickenFestivalEntrant
     .thumb_func
 __22ChickenFestivalEntrant:
@@ -2575,7 +2405,11 @@ memmove:
     .global memset
     .thumb_func
 memset:
-    .incbin "baserom_us.gba", 0xDB6AC, 0xDB750 - 0xDB6AC
+    .incbin "baserom_us.gba", 0xDB6AC, 0xDB704 - 0xDB6AC
+    .global strcat
+    .thumb_func
+strcat:
+    .incbin "baserom_us.gba", 0xDB704, 0xDB750 - 0xDB704
     .global strcpy
     .thumb_func
 strcpy:
