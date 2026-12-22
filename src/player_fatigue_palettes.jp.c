@@ -1,4 +1,4 @@
-#include "types.h"
+#include "player_outfit_palettes.h"
 
 const u16 gPlayerOutfitPinkFatiguePalette[] =
     INCBIN_U16("graphics/archives/actors/player_outfit_pink_fatigue.gbapal");

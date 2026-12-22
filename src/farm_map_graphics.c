@@ -1,4 +1,5 @@
 #include "hardware_sprite_buffer.hh"
+#include "player_outfit_palettes.h"
 #include "resource_archive_records.h"
 #include "graphics/others/farm_map_styles.h"
 

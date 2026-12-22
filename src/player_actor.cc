@@ -6,6 +6,7 @@
 #include "prelude.h"
 #include "map_terrain.hh"
 #include "player_actor.hh"
+#include "player_outfit_palettes.h"
 #include "animal_actor.hh"
 #include "npc_entity.hh"
 #include "hardware_input.hh"
@@ -2459,17 +2460,6 @@ extern "C" void UpdatePlayerFootstepEffect(PlayerSpriteController & controller)
 }
 
 extern "C" const u16 gPortraitArchivePaletteTrailer[];
-extern "C" const u16 gPlayerOutfitPinkFatiguePalette[];
-extern "C" const u16 gPlayerOutfitGreenFatiguePalette[];
-extern "C" const u16 gPlayerOutfitOrangeFatiguePalette[];
-extern "C" const u16 gPlayerOutfitWhiteFatiguePalette[];
-extern "C" const u16 gPlayerOutfitRedFatiguePalette[];
-extern "C" const u16 gPlayerOutfitBluePalette[];
-extern "C" const u16 gPlayerOutfitPinkPalette[];
-extern "C" const u16 gPlayerOutfitGreenPalette[];
-extern "C" const u16 gPlayerOutfitOrangePalette[];
-extern "C" const u16 gPlayerOutfitWhitePalette[];
-extern "C" const u16 gPlayerOutfitRedPalette[];
 
 static inline void DrawFootprint(PlayerSpriteSlot & slot, GameSceneSpriteDrawContext const & context,
     i32 camera_x, i32 camera_y)
