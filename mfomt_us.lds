@@ -190,6 +190,7 @@ SECTIONS
         src/scene_cooking.o(.text);
         src/cooking_recipe_evaluation.o(.text);
         src/cooking_recipe_inventory.o(.text);
+        src/money_account.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -276,7 +277,7 @@ SECTIONS
         src/item.o(.rodata);
         src/calendar.o(.rodata);
         src/farmer.o(.rodata);
-        asm/after_calendar.o(.rodata);
+        src/money_account.o(.rodata);
         src/game_state.o(.rodata);
         text/game_scene_state.o(.rodata);
         src/screen_flash.o(.rodata);

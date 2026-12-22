@@ -137,7 +137,7 @@ struct MoneyAccount {
     u32 balance;
     u8 daily_total_exceeded_five_digits : 1;
     u8 balance_exceeded_eight_digits : 1;
-    u8 unk_04_2 : 1;
+    u8 balance_reached_limit : 1;
     u8 unk_04_3 : 5;
     u8 unk_05[3];
     MoneyAccountHistory<30> daily_history;

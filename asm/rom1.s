@@ -1,50 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global InitializeMoneyAccount
-    .thumb_func
-InitializeMoneyAccount:
-    .incbin "baserom_jp.gba", 0x9F524, 0x9F574 - 0x9F524
-    .global AddMoneyToAccount
-    .thumb_func
-AddMoneyToAccount:
-    .incbin "baserom_jp.gba", 0x9F574, 0x9F66C - 0x9F574
-    .global SubtractMoneyFromAccount
-    .thumb_func
-SubtractMoneyFromAccount:
-    .incbin "baserom_jp.gba", 0x9F66C, 0x9F754 - 0x9F66C
-    .global StartMoneyAccountDay
-    .thumb_func
-StartMoneyAccountDay:
-    .incbin "baserom_jp.gba", 0x9F754, 0x9F818 - 0x9F754
-    .global StartMoneyAccountSeason
-    .thumb_func
-StartMoneyAccountSeason:
-    .incbin "baserom_jp.gba", 0x9F818, 0x9F9C4 - 0x9F818
-    .global GetMoneyAccountDailyRecord
-    .thumb_func
-GetMoneyAccountDailyRecord:
-    .incbin "baserom_jp.gba", 0x9F9C4, 0x9F9E4 - 0x9F9C4
-    .global GetMoneyAccountSeasonalRecord
-    .thumb_func
-GetMoneyAccountSeasonalRecord:
-    .incbin "baserom_jp.gba", 0x9F9E4, 0x9FA08 - 0x9F9E4
-    .global GetMoneyAccountMaximumDailyIncome
-    .thumb_func
-GetMoneyAccountMaximumDailyIncome:
-    .incbin "baserom_jp.gba", 0x9FA08, 0x9FA30 - 0x9FA08
-    .global GetMoneyAccountMaximumDailyExpense
-    .thumb_func
-GetMoneyAccountMaximumDailyExpense:
-    .incbin "baserom_jp.gba", 0x9FA30, 0x9FA5C - 0x9FA30
-    .global GetMoneyAccountMaximumSeasonalIncome
-    .thumb_func
-GetMoneyAccountMaximumSeasonalIncome:
-    .incbin "baserom_jp.gba", 0x9FA5C, 0x9FA84 - 0x9FA5C
-    .global GetMoneyAccountMaximumSeasonalExpense
-    .thumb_func
-GetMoneyAccountMaximumSeasonalExpense:
-    .incbin "baserom_jp.gba", 0x9FA84, 0x9FAC0 - 0x9FA84
+    .incbin "baserom_jp.gba", 0x9FAB0, 0x9FAC0 - 0x9FAB0
     .global GetLocation__C5Actor
     .thumb_func
 GetLocation__C5Actor:
@@ -2995,50 +2952,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global InitializeMoneyAccount
-    .thumb_func
-InitializeMoneyAccount:
-    .incbin "baserom_us.gba", 0x9FAE4, 0x9FB34 - 0x9FAE4
-    .global AddMoneyToAccount
-    .thumb_func
-AddMoneyToAccount:
-    .incbin "baserom_us.gba", 0x9FB34, 0x9FC2C - 0x9FB34
-    .global SubtractMoneyFromAccount
-    .thumb_func
-SubtractMoneyFromAccount:
-    .incbin "baserom_us.gba", 0x9FC2C, 0x9FD14 - 0x9FC2C
-    .global StartMoneyAccountDay
-    .thumb_func
-StartMoneyAccountDay:
-    .incbin "baserom_us.gba", 0x9FD14, 0x9FDD8 - 0x9FD14
-    .global StartMoneyAccountSeason
-    .thumb_func
-StartMoneyAccountSeason:
-    .incbin "baserom_us.gba", 0x9FDD8, 0x9FF84 - 0x9FDD8
-    .global GetMoneyAccountDailyRecord
-    .thumb_func
-GetMoneyAccountDailyRecord:
-    .incbin "baserom_us.gba", 0x9FF84, 0x9FFA4 - 0x9FF84
-    .global GetMoneyAccountSeasonalRecord
-    .thumb_func
-GetMoneyAccountSeasonalRecord:
-    .incbin "baserom_us.gba", 0x9FFA4, 0x9FFC8 - 0x9FFA4
-    .global GetMoneyAccountMaximumDailyIncome
-    .thumb_func
-GetMoneyAccountMaximumDailyIncome:
-    .incbin "baserom_us.gba", 0x9FFC8, 0x9FFF0 - 0x9FFC8
-    .global GetMoneyAccountMaximumDailyExpense
-    .thumb_func
-GetMoneyAccountMaximumDailyExpense:
-    .incbin "baserom_us.gba", 0x9FFF0, 0xA001C - 0x9FFF0
-    .global GetMoneyAccountMaximumSeasonalIncome
-    .thumb_func
-GetMoneyAccountMaximumSeasonalIncome:
-    .incbin "baserom_us.gba", 0xA001C, 0xA0044 - 0xA001C
-    .global GetMoneyAccountMaximumSeasonalExpense
-    .thumb_func
-GetMoneyAccountMaximumSeasonalExpense:
-    .incbin "baserom_us.gba", 0xA0044, 0xA0080 - 0xA0044
+    .incbin "baserom_us.gba", 0xA0070, 0xA0080 - 0xA0070
     .global GetLocation__C5Actor
     .thumb_func
 GetLocation__C5Actor:
