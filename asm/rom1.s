@@ -1,25 +1,14 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x536B4, 0x53774 - 0x536B4
-    .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0x53778, 0x53C54 - 0x53778
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x53C5C, 0x53C60 - 0x53C5C
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x53C64, 0x53C98 - 0x53C64
-    .word gFrisbeeScoreboardCharacterCodes
-    .incbin "baserom_jp.gba", 0x53C9C, 0x53F58 - 0x53C9C
-    .word gText_FrisbeeScoreboard_ContestantNames - 13
-    .incbin "baserom_jp.gba", 0x53F5C, 0x53F7C - 0x53F5C
-    .word gText_Frisbee_TournamentScoreboard
-    .incbin "baserom_jp.gba", 0x53F80, 0x544AC - 0x53F80
     .global Generate__23AnimalFestivalOpponentsUi
     .thumb_func
 Generate__23AnimalFestivalOpponentsUi:
     .incbin "baserom_jp.gba", 0x544AC, 0x54550 - 0x544AC
     .word gAnimalFestivalRankingScoreTable
+    .global CopyAnimalFestivalRankingEntry
+    .thumb_func
+CopyAnimalFestivalRankingEntry:
     .incbin "baserom_jp.gba", 0x54554, 0x54990 - 0x54554
     .word gActorIndexedResourceArchive
     .word gFrisbeeInterfaceSpriteArchive
@@ -4994,25 +4983,14 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x539F4, 0x53AB4 - 0x539F4
-    .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0x53AB8, 0x53F98 - 0x53AB8
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x53FA0, 0x53FA4 - 0x53FA0
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x53FA8, 0x53FDC - 0x53FA8
-    .word gFrisbeeScoreboardCharacterCodes
-    .incbin "baserom_us.gba", 0x53FE0, 0x54298 - 0x53FE0
-    .word gText_FrisbeeScoreboard_ContestantNames - 14
-    .incbin "baserom_us.gba", 0x5429C, 0x542C8 - 0x5429C
-    .word gText_Frisbee_TournamentScoreboard
-    .incbin "baserom_us.gba", 0x542CC, 0x547E8 - 0x542CC
     .global Generate__23AnimalFestivalOpponentsUi
     .thumb_func
 Generate__23AnimalFestivalOpponentsUi:
     .incbin "baserom_us.gba", 0x547E8, 0x5488C - 0x547E8
     .word gAnimalFestivalRankingScoreTable
+    .global CopyAnimalFestivalRankingEntry
+    .thumb_func
+CopyAnimalFestivalRankingEntry:
     .incbin "baserom_us.gba", 0x54890, 0x54CCC - 0x54890
     .word gActorIndexedResourceArchive
     .word gFrisbeeInterfaceSpriteArchive

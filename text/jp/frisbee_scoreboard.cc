@@ -1,8 +1,6 @@
 #include "frisbee_scoreboard.hh"
 
-extern char const gText_FrisbeeScoreboard_BadAlloc[] =
-    "bad_alloc";
-
+// One-based contestant IDs select fixed thirteen-byte encoded rows.
 char const gText_FrisbeeScoreboard_ContestantNames
     [FRISBEE_SCOREBOARD_CONTESTANT_COUNT]
     [FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH] ALIGN(1) = {
@@ -38,9 +36,8 @@ char const gText_FrisbeeScoreboard_ContestantNames
     "ロケッツ　　",
 };
 
-typedef unsigned short u16;
-
-extern u16 const gFrisbeeScoreboardCharacterCodes[20] = {
+// The display reads thirteen codes; keep the original forty-byte bound.
+u16 const gFrisbeeScoreboardCharacterCodes[20] = {
     "０１２３４５６７８９．ｍ位"
 };
 

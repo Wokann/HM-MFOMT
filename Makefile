@@ -65,7 +65,7 @@ endif
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
 INCLUDED_TEXT := sram_image.cc decimal_text.cc new_game_menu_1.cc new_game_menu_2.cc new_game_name_entry.cc \
     new_game_identity.cc new_game_name_input.cc animal_data.cc animal_actor.cc game_state.cc game_scene.cc player_actor.cc \
-    farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
+    farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc frisbee_scoreboard.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
     staff_credits.cc town_map_1.cc town_map_2.cc scene_reference_page.cc \
     scene_poultry_farm_shop_1.cc scene_poultry_farm_shop_2.cc scene_supermarket_1.cc \
     scene_supermarket_2.cc scene_clinic_shop.cc scene_inn_shop_1.cc scene_inn_shop_2.cc \

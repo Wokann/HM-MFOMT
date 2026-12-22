@@ -35,6 +35,7 @@ extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;
 extern struct HandCursorArchive const gUiHandCursorArchive;
 extern struct HeartIndicatorArchive const gUiHeartIndicatorArchive;
 extern struct IntroSpritesArchive const gIntroSceneSmallIndexedArchive;
+extern struct NavigationArrowArchive const gUiNavigationArrowArchive;
 extern struct ObjectIconsArchive const gCommonIndexedResourceArchive;
 EXTERN_C_END
 
