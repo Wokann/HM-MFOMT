@@ -72,4 +72,19 @@ static inline void RefreshSceneClock(GameSceneState * state)
     UpdateMapClockStatusHudCalendar(&clock->content, calendar, show_colon);
 }
 
+EXTERN_C
+
+// Load the controller's event script, then suspend ordinary world updates.
+void StartSceneEventScript(GameSceneState * state, i32 script_id, i32 context_value);
+
+// Location stores a ten-bit map and signed sixteen-bit coordinates. The world
+// changes the map with audio enabled, then notifies the existing NPC callbacks.
+void ChangeSceneMap(GameSceneState * state, u32 map, i32 x, i32 y);
+
+// Resolve the current map through the world, then use the common entity path.
+void RelocateEntityInSceneMap(GameSceneState * state, i32 entity_id,
+    i32 x, i32 y, u32 facing);
+
+EXTERN_C_END
+
 #endif // GAME_SCENE_ACTIONS_HH

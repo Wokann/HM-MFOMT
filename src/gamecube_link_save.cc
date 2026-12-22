@@ -193,5 +193,3 @@ LinkCommunicationGameCode const gLinkCommunicationGameCodeG4G = {
 };
 
 }
-
-extern char const gGameCubeLinkSceneBadAlloc[] = "bad_alloc";

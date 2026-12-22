@@ -65,7 +65,7 @@ OBJECTS += data/sound_samples_extend.jp.o
 endif
 
 TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
-INCLUDED_TEXT := sram_image.cc decimal_text.cc new_game_menu_1.cc new_game_menu_2.cc new_game_name_entry.cc \
+INCLUDED_TEXT := game_scene_state_1.cc game_scene_state_2.cc sram_image.cc decimal_text.cc new_game_menu_1.cc new_game_menu_2.cc new_game_name_entry.cc \
     new_game_identity.cc new_game_name_input.cc animal_data.cc animal_actor.cc game_state.cc game_scene.cc player_actor.cc \
     farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc frisbee_scoreboard.cc farm_status_screen.cc animal_festival_selection.cc new_game_birthday_input.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
     staff_credits.cc town_map_1.cc town_map_2.cc scene_reference_page.cc \
@@ -139,11 +139,14 @@ $(addprefix $(BUILD)/src/, \
     new_game_identity_lifetimes.o new_game_name_input.o new_game_name_input_lifetimes.o): CXXFLAGS += -fno-weak
 
 $(addprefix $(BUILD)/src/, \
+    town_map_transition.o town_map_transition_lifetimes.o scene_menu_transitions.o town_map_selection.o \
+    scene_clock_transition.o scene_clock_transition_lifetimes.o game_scene_return.o game_scene_return_lifetimes.o \
+    gamecube_link_scene.o gamecube_link_scene_lifetimes.o status_screen_transitions.o scene_sprite_group.o game_object.o \
     hardware_linked_list.o hardware_linked_list_lifetimes.o hardware_sound_command_lifetimes.o \
     hardware_blend.o hardware_interrupt_guard.o hardware_blend_tables.o resource_archive.o \
     hardware_context_commands.o ui_state.o font_draw.o scroll_state.o font_decimal.o scene_minigames.o name_entry.o): CXXFLAGS += -fno-weak
 $(addprefix $(BUILD)/src/, \
-    game_scene.o game_scene_tables.o game_scene_state_tables.o \
+    game_scene.o game_scene_tables.o game_scene_state.o game_scene_state_tables.o game_world_tables.o \
     game_scene_controller_tables.o game_world.o game_world_interface.o \
     hardware_manager_tables.o hardware_context.o hardware_context_tables.o \
     scene_gamecube_link.o hardware_sound.o scene_sprite.o intro_story_scene.o world_sprite_effects.o): CXXFLAGS += -fno-weak -fno-implement-inlines

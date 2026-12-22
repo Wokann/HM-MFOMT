@@ -4,14 +4,49 @@
 #include "scene.hh"
 #include "constants/articles.h"
 #include "constants/tools.h"
+#include "gamecube_link_scene.hh"
+#include "intro_story_scene.hh"
+#include "animal_festival_selection.hh"
+#include "name_entry.hh"
+#include "scene_minigames.hh"
+#include "scene_calendar.hh"
+#include "scene_tool_chest.hh"
+#include "scene_refrigerator.hh"
+#include "scene_shelf.hh"
+#include "scene_rucksack.hh"
+#include "frisbee_scoreboard.hh"
+#include "frisbee.hh"
+#include "horse_race.hh"
+#include "scene_cooking.hh"
+#include "scene_reference_page.hh"
+#include "scene_special_merchant_shop.hh"
+#include "staff_credits.hh"
+#include "scene_gift_wrapping.hh"
+#include "scene_yodel_ranch_shop.hh"
+#include "scene_poultry_farm_shop.hh"
+#include "scene_winery_shop.hh"
+#include "scene_inn_shop.hh"
+#include "scene_beach_cafe_shop.hh"
+#include "scene_won_shop.hh"
+#include "scene_carpenter_shop.hh"
+#include "scene_clinic_shop.hh"
+#include "scene_blacksmith_shop.hh"
+#include "scene_supermarket.hh"
 
 #pragma interface "scene_menu_transitions.hh"
 
 struct GameStateSaveImage;
 
+// These menu requests share one contiguous native factory/destructor range.
+// agbcp emits their virtual tables in reverse class-declaration order.
+// Constructors stay inline at their callers. Each virtual factory and its
+// implicit destructor are emitted together by scene_menu_transitions.cc.
 struct SupermarketTransition : SceneTransition {
     SupermarketTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new SupermarketScene(SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -20,7 +55,11 @@ struct SupermarketTransition : SceneTransition {
 struct SupermarketPurchaseTransition : SceneTransition {
     SupermarketPurchaseTransition(SceneTransitionOwner next, GameStateSaveImage * image,
         i32 item);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new SupermarketPurchaseScene(
+            SceneTransitionOwner(continuation.release()), save, item_id));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -33,7 +72,12 @@ struct BlacksmithShopTransition : SceneTransition {
     BlacksmithShopTransition(SceneTransitionOwner next, GameStateSaveImage * image,
         u8 purchased, u32 tool, u32 ore, u32 price, u32 days);
 
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new BlacksmithShopScene(
+            SceneTransitionOwner(continuation.release()), save, has_purchased,
+            tool_id, ore_id, order_price, work_days));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     u32 tool_id;
@@ -45,7 +89,10 @@ struct BlacksmithShopTransition : SceneTransition {
 
 struct ClinicShopTransition : SceneTransition {
     ClinicShopTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new ClinicShopScene(SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -53,7 +100,11 @@ struct ClinicShopTransition : SceneTransition {
 
 struct CarpenterShopTransition : SceneTransition {
     CarpenterShopTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new CarpenterShopScene(
+            SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -61,7 +112,10 @@ struct CarpenterShopTransition : SceneTransition {
 
 struct WonShopTransition : SceneTransition {
     WonShopTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new WonShopScene(SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -69,7 +123,11 @@ struct WonShopTransition : SceneTransition {
 
 struct BeachCafeShopTransition : SceneTransition {
     BeachCafeShopTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new BeachCafeShopScene(
+            SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -77,7 +135,10 @@ struct BeachCafeShopTransition : SceneTransition {
 
 struct InnShopTransition : SceneTransition {
     InnShopTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new InnShopScene(SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -85,7 +146,10 @@ struct InnShopTransition : SceneTransition {
 
 struct WineryShopTransition : SceneTransition {
     WineryShopTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new WineryShopScene(SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -93,7 +157,11 @@ struct WineryShopTransition : SceneTransition {
 
 struct PoultryFarmShopTransition : SceneTransition {
     PoultryFarmShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 input);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new PoultryFarmShopScene(
+            SceneTransitionOwner(continuation.release()), save, unk_0C));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     u32 unk_0C;
@@ -101,7 +169,11 @@ struct PoultryFarmShopTransition : SceneTransition {
 
 struct YodelRanchShopTransition : SceneTransition {
     YodelRanchShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 input);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new YodelRanchShopScene(
+            SceneTransitionOwner(continuation.release()), save, unk_0C));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     u32 unk_0C;
@@ -109,7 +181,11 @@ struct YodelRanchShopTransition : SceneTransition {
 
 struct GiftWrappingTransition : SceneTransition {
     GiftWrappingTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new GiftWrappingScene(
+            SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -117,13 +193,20 @@ struct GiftWrappingTransition : SceneTransition {
 
 struct StaffCreditsTransition : SceneTransition {
     StaffCreditsTransition(SceneTransitionOwner next);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new StaffCreditsScene(continuation));
+    }
     SceneTransitionOwner continuation;
 };
 
 struct SpecialMerchantShopTransition : SceneTransition {
     SpecialMerchantShopTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new SpecialMerchantShopScene(
+            SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -131,7 +214,11 @@ struct SpecialMerchantShopTransition : SceneTransition {
 
 struct ReferencePageTransition : SceneTransition {
     ReferencePageTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 page);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new ReferencePageScene(
+            SceneTransitionOwner(continuation.release()), save, page_id));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -140,7 +227,11 @@ struct ReferencePageTransition : SceneTransition {
 
 struct CookingTransition : SceneTransition {
     CookingTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 show_recipes);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new CookingScene(
+            SceneTransitionOwner(continuation.release()), save, recipe_list));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -149,7 +240,10 @@ struct CookingTransition : SceneTransition {
 
 struct HorseRaceTransition : SceneTransition {
     HorseRaceTransition(SceneTransitionOwner next, GameStateSaveImage * image, bool compete);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new HorseRaceScene(continuation, save, player_competes));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -158,14 +252,21 @@ struct HorseRaceTransition : SceneTransition {
 
 struct HorseRaceMedalExchangeTransition : SceneTransition {
     HorseRaceMedalExchangeTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new HorseRaceMedalExchangeScene(
+            SceneTransitionOwner(continuation.release()), save));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
 };
 
 struct FrisbeeTransition : SceneTransition {
     FrisbeeTransition(SceneTransitionOwner next, GameStateSaveImage * image, bool contest);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new FrisbeeScene(continuation, save, contest_mode));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     bool contest_mode;
@@ -173,21 +274,32 @@ struct FrisbeeTransition : SceneTransition {
 
 struct FrisbeeScoreboardTransition : SceneTransition {
     FrisbeeScoreboardTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new FrisbeeScoreboardScene(
+            SceneTransitionOwner(continuation.release()), save));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
 };
 
 struct RucksackMenuTransition : SceneTransition {
     RucksackMenuTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new RucksackMenuScene(
+            SceneTransitionOwner(continuation.release()), save));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
 };
 
 struct ToolChestTransition : SceneTransition {
     ToolChestTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new ToolChestScene(SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -195,7 +307,10 @@ struct ToolChestTransition : SceneTransition {
 
 struct ShelfTransition : SceneTransition {
     ShelfTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new ShelfScene(SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -203,7 +318,11 @@ struct ShelfTransition : SceneTransition {
 
 struct RefrigeratorTransition : SceneTransition {
     RefrigeratorTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new RefrigeratorScene(
+            SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -211,7 +330,10 @@ struct RefrigeratorTransition : SceneTransition {
 
 struct CalendarTransition : SceneTransition {
     CalendarTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new CalendarScene(SceneTransitionOwner(continuation.release()), save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -219,7 +341,10 @@ struct CalendarTransition : SceneTransition {
 
 struct ChickenFestivalContestTransition : SceneTransition {
     ChickenFestivalContestTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new ChickenFestivalContestScene(continuation, save));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
@@ -227,7 +352,10 @@ struct ChickenFestivalContestTransition : SceneTransition {
 
 struct HarvestSpriteAnimalCareTransition : SceneTransition {
     HarvestSpriteAnimalCareTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new HarvestSpriteAnimalCareScene(continuation, save, sprite_id));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     i32 sprite_id;
@@ -235,7 +363,10 @@ struct HarvestSpriteAnimalCareTransition : SceneTransition {
 
 struct HarvestSpriteHarvestingTransition : SceneTransition {
     HarvestSpriteHarvestingTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new HarvestSpriteHarvestingScene(continuation, save, sprite_id));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     i32 sprite_id;
@@ -243,7 +374,10 @@ struct HarvestSpriteHarvestingTransition : SceneTransition {
 
 struct HarvestSpriteWateringTransition : SceneTransition {
     HarvestSpriteWateringTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new HarvestSpriteWateringScene(continuation, save, sprite_id));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     i32 sprite_id;
@@ -252,7 +386,10 @@ struct HarvestSpriteWateringTransition : SceneTransition {
 struct SavedNameEntryTransition : SceneTransition {
     SavedNameEntryTransition(SceneTransitionOwner next, GameStateSaveImage * image,
         i32 input_kind, u8 index);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new SavedNameEntryScene(continuation, save, kind, target_index));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     i32 kind;
@@ -262,7 +399,10 @@ struct SavedNameEntryTransition : SceneTransition {
 struct FestivalAnimalSelectionTransition : SceneTransition {
     FestivalAnimalSelectionTransition(SceneTransitionOwner next, GameStateSaveImage * image,
         i32 input_kind);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new FestivalAnimalSelectionScene(continuation, save, kind));
+    }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
     i32 kind;
@@ -271,7 +411,10 @@ struct FestivalAnimalSelectionTransition : SceneTransition {
 struct IntroStoryTransition : SceneTransition
 {
     IntroStoryTransition(SceneTransitionOwner next, GameStateSaveImage * image);
-    virtual SceneOwner CreateScene();
+    virtual SceneOwner CreateScene()
+    {
+        return SceneOwner(new IntroStoryScene(SceneTransitionOwner(continuation.release()), saved));
+    }
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * saved;

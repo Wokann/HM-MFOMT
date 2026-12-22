@@ -1,17 +1,11 @@
 #include "game_scene_state.hh"
 
-char const gText_LoadError[] =
-    "ロード失敗";
-
-extern char const gText_GameSceneState_BadAlloc[] =
-    "bad_alloc";
-
 char const gText_LoadErrorFallbackNone[] =
     "なし";
-
-extern char const gText_GameSceneState_Error[] =
+char const gCppRuntimeError_LoadError[] =
     "Error";
 
+// The original constructor receives these as four separate pointers.
 char const gText_HelpMenu_Crops[] =
     "作物の育て方";
 

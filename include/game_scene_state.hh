@@ -2,6 +2,8 @@
 #define GAME_SCENE_STATE_HH
 
 #include "game_scene.hh"
+#include "utility/algorithm.hh"
+#include "allocation_failure.hh"
 #include "hardware_manager.hh"
 #include "hardware_display_state.hh"
 #include "hardware_context.hh"
@@ -27,6 +29,7 @@ struct GameStateSaveImage;
 // Shared load-status strings and the four direct help-menu UI labels.
 extern char const gText_LoadError[];
 extern char const gText_LoadErrorFallbackNone[];
+extern char const gCppRuntimeError_LoadError[];
 
 // These are passed as four direct pointers to the help-menu constructor.
 extern char const gText_HelpMenu_Crops[];
@@ -73,6 +76,62 @@ struct GameSceneSongPlayerPool {
 
     GameSceneSongPlayerPool(Allocator const & input = Allocator())
         : begin(nullptr), end(nullptr), allocation(input) {}
+
+    template<bool SeparateCursor>
+    inline HardwareMusicPlayerSlot ** CopySlots(HardwareMusicPlayerSlot ** first,
+        HardwareMusicPlayerSlot ** last, HardwareMusicPlayerSlot ** result)
+    {
+        HardwareMusicPlayerSlot ** next;
+        if (last != first) {
+            u32 bytes = reinterpret_cast<u8 *>(last) - reinterpret_cast<u8 *>(first);
+            // Advance by the copied byte span without rounding it through a slot count.
+            next = reinterpret_cast<HardwareMusicPlayerSlot **>(
+                static_cast<u8 *>(memmove(result, first, bytes)) + bytes);
+            // The field loop consumes the copied span directly. The tutorial merges both paths.
+            if (SeparateCursor)
+                return next;
+        } else {
+            next = result;
+        }
+        return next;
+    }
+
+    template<bool SeparateCursor>
+    void Grow(HardwareMusicPlayerSlot ** old_end,
+        u32 count, HardwareMusicPlayerSlot * const & player)
+    {
+        u32 size = old_end - begin;
+        u32 capacity = size + Max(size, count);
+        HardwareMusicPlayerSlot ** slots = AllocateArrayStorage<HardwareMusicPlayerSlot *>(capacity);
+        HardwareMusicPlayerSlot ** next = CopySlots<SeparateCursor>(begin, old_end, slots);
+        // The narrowed shift is zero. It keeps the insertion cursor distinct from the copy result.
+        if (SeparateCursor)
+            next += static_cast<u16>(reinterpret_cast<uptr>(next)) >> 16;
+        for (u32 left = count; left != 0; --left)
+            *next++ = player;
+        if (begin)
+            free(begin);
+
+        // Add the byte extent first to keep the original Thumb operand order.
+        HardwareMusicPlayerSlot ** limit = reinterpret_cast<HardwareMusicPlayerSlot **>(
+            capacity * sizeof(*slots) + reinterpret_cast<uptr>(slots));
+        begin = slots;
+        end = next;
+        allocation.end = limit;
+    }
+
+    template<bool SeparateCursor>
+    void Add(HardwareMusicPlayerSlot & slot)
+    {
+        // Bind the slot address by reference for the inlined growth path.
+        HardwareMusicPlayerSlot * const & player = &slot;
+        if (end != allocation.end) {
+            new (end) HardwareMusicPlayerSlot *(player);
+            ++end;
+        } else {
+            Grow<SeparateCursor>(end, 1, player);
+        }
+    }
 
     HardwareMusicPlayerSlot * FindAvailable() const
     {
@@ -181,6 +240,9 @@ EXTERN_C
 void RefreshSceneNpcSchedules(GameSceneState * state);
 // Pause the world while the controller runs its active event script.
 void SuspendSceneWorldForScript(GameSceneState * state);
+
+// Run the scene's frame loop and return the transition selected on exit.
+SceneTransitionOwner RunGameSceneState(GameSceneState * state);
 
 void HideSceneDialogueHeartIndicator(GameSceneState * state);
 void ClearSceneDialoguePortrait(GameSceneState * state);
