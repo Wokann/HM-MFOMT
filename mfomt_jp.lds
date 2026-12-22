@@ -207,6 +207,13 @@ SECTIONS
         src/event_state.o(.text);
         src/fishing_results_data.o(.text);
         src/mine_floor.o(.text);
+        src/npc.o(.text);
+        src/bachelor.o(.text);
+        src/harvest_sprite.o(.text);
+        src/child.o(.text);
+        src/gotz.o(.text);
+        src/saibara.o(.text);
+        src/van.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

@@ -104,7 +104,11 @@ find__H2ZCUsZUs_PX01T0RCX11_PX01:
     .global find__H2ZUsZUs_PX01T0RCX11_PX01
     .thumb_func
 find__H2ZUsZUs_PX01T0RCX11_PX01:
-    .incbin "baserom_jp.gba", 0xEBE78, 0xEBFF8 - 0xEBE78
+    .incbin "baserom_jp.gba", 0xEBE78, 0xEBEEC - 0xEBE78
+    .global find__H2ZC23HarvestSpriteWorkTargetZ23HarvestSpriteWorkTarget_PX01T0RCX11_PX01
+    .thumb_func
+find__H2ZC23HarvestSpriteWorkTargetZ23HarvestSpriteWorkTarget_PX01T0RCX11_PX01:
+    .incbin "baserom_jp.gba", 0xEBEEC, 0xEBFF8 - 0xEBEEC
     .word gText_Calendar_Spring
     .incbin "baserom_jp.gba", 0xEBFFC, 0xEC024 - 0xEBFFC
     .word gText_Calendar_Summer
@@ -217,7 +221,11 @@ find__H2ZCUsZUs_PX01T0RCX11_PX01:
     .global find__H2ZUsZUs_PX01T0RCX11_PX01
     .thumb_func
 find__H2ZUsZUs_PX01T0RCX11_PX01:
-    .incbin "baserom_us.gba", 0xEC368, 0xEC4E8 - 0xEC368
+    .incbin "baserom_us.gba", 0xEC368, 0xEC3DC - 0xEC368
+    .global find__H2ZC23HarvestSpriteWorkTargetZ23HarvestSpriteWorkTarget_PX01T0RCX11_PX01
+    .thumb_func
+find__H2ZC23HarvestSpriteWorkTargetZ23HarvestSpriteWorkTarget_PX01T0RCX11_PX01:
+    .incbin "baserom_us.gba", 0xEC3DC, 0xEC4E8 - 0xEC3DC
     .word gText_Calendar_Spring
     .incbin "baserom_us.gba", 0xEC4EC, 0xEC514 - 0xEC4EC
     .word gText_Calendar_Summer
