@@ -1,4 +1,5 @@
 #include "decimal_text.hh"
+#include "utility/container_algorithms.hh"
 #include "obj_tile_collection.hh"
 #include "game_scene.hh"
 #include FOMT_TEXT_INCLUDE(game_scene.cc)
@@ -9,10 +10,15 @@
 #include "constants/display.h"
 #include "constants/entities.h"
 #include "constants/festivals.h"
+#include <memory>
+#include <new>
+#include <stdlib.h>
+#include <string.h>
 #include "hardware_manager.hh"
+#include "hardware_dma.hh"
+#include "hardware_dma_queue_storage.hh"
 #include "hardware_context.hh"
 #include "entity_actor.hh"
-#include "player_actor.hh"
 #include "harvest_sprite_actor.hh"
 #include "gbaio.h"
 
@@ -1099,4 +1105,130 @@ void GameScene::ShowFrisbeeScoreboard()
 EC GameSceneSongPlayerPool & GetSceneSongPlayerPool(GameScene & scene)
 {
     return scene.state->song_players;
+}
+
+void GameScene::LightFireplaceAtLocation(i32 map)
+{
+    static_cast<GameSceneWorld *>(state->game_object.value)->LightFireplaceAtLocation(map);
+}
+
+void GameScene::SetVaseArticleId(i32 article)
+{
+    static_cast<GameSceneWorld *>(state->game_object.value)->SetVaseArticleId(article);
+}
+
+void GameScene::BeginEggIncubation(i32 incubator)
+{
+    GameSceneState * current = state;
+    // Storage checks capacity, but the native refresh still receives the
+    // original full-width index even when that storage operation rejects it.
+    current->save->farm.coop.BeginIncubation(incubator);
+    current->game_object->RefreshChickenCoopIncubator(incubator);
+}
+
+static inline void GrowFlashDmaQueue(HardwareDmaQueue * queue, DmaTransferDescriptor * position,
+    u32 count, DmaTransferDescriptor const * value)
+{
+    u32 old_size = queue->Size();
+    u32 capacity = old_size + std::max(old_size, count);
+    DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(capacity);
+    DmaTransferDescriptor * finish = replacement;
+    // Reload the queue start after allocation before copying the old entries.
+    finish = uninitialized_copy_ptrs(queue->first, position, finish);
+
+    if (count == 1) {
+        std::construct(finish, *value);
+        ++finish;
+    } else {
+        finish = uninitialized_fill_n_ptrs(finish, count, *value);
+    }
+    {
+        DmaTransferDescriptor * last = queue->last;
+        for (DmaTransferDescriptor * it = queue->first; it != last; ++it)
+            it->~DmaTransferDescriptor();
+    }
+    if (queue->first != nullptr)
+        free(queue->first);
+    SetArrayStorage(*queue, replacement, finish, replacement + capacity);
+}
+
+static inline void QueueFlashDmaFill(HardwareDmaQueue * queue, DmaTransferDescriptor * transfer,
+    u32 value, u32 base_address, i32 count, u32 tile = 0)
+{
+    HardwareDmaQueue * current = queue;
+    transfer->SetFill(value, reinterpret_cast<void *>(tile * TILE_SIZE_4BPP + base_address), count);
+    DmaTransferDescriptor const * source = transfer;
+    if (queue->last != queue->allocation.end) {
+        std::construct(queue->last, *source);
+        ++queue->last;
+    } else {
+        GrowFlashDmaQueue(current, queue->last, 1, source);
+    }
+}
+
+void GameScene::FlashScreenColor(u32 color)
+{
+    GameSceneState * current = state;
+    HardwareDisplayRegisters * registers;
+    u16 flags;
+    u16 weight;
+
+    // Keep the tile and map parameters together to preserve the DMA spill order.
+    u32 video_memory = BG_VRAM;
+    u16 tile_index = 488;
+    u32 tile_pixels;
+    u16 map_entry;
+    u32 character_block = 3;
+    u32 palette_bank = 0;
+    u32 screen_block = 31;
+
+    current->screen_flash_active = 1;
+    current->screen_flash_color = color;
+    registers = &current->display.registers;
+    flags = registers->control.dispcnt;
+    registers->control.dispcnt = flags | DISPCNT_BG0_ON;
+
+    {
+        HardwareDisplayRegisterValue shadow;
+        DmaTransferDescriptor palette;
+        shadow.value = BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(31);
+        current->display.registers.background_control[0] = shadow.value;
+        // The two offset writes each pass through the halfword scratch slot.
+        registers->background_scroll[0][0] = shadow.value = 0;
+        current->display.registers.background_scroll[0][1] = shadow.value = 0;
+        QueueFlashDmaFill(&current->dma_queue, &palette, current->screen_flash_color,
+            BG_PLTT + sizeof(u16), sizeof(u16));
+    }
+
+    {
+        DmaTransferDescriptor transfer;
+        // Every pixel uses palette entry 1.
+        tile_pixels = 0x11111111u;
+        QueueFlashDmaFill(&current->dma_queue, &transfer, tile_pixels,
+            video_memory, TILE_SIZE_4BPP, (character_block << 9) + tile_index);
+
+        map_entry = ((palette_bank << 12) & 0xF000) | tile_index;
+        QueueFlashDmaFill(&current->dma_queue, &transfer, map_entry | (map_entry << 16),
+            (screen_block << 11) + video_memory, 32 * 20 * sizeof(u16));
+
+        // Reuse the DMA temporary's storage after its last queue copy.
+        {
+            u16 * blend = new (static_cast<void *>(&transfer)) u16;
+            *blend = BLDCNT_TGT1_BG0 | (1 << 6)
+                | ((BLDCNT_TGT1_ALL & ~BLDCNT_TGT1_BG0) << 8);
+            u16 & control = current->display.registers.blend.control;
+            control = *blend;
+
+            // Share the initial zero so Thumb loads it after writing BLDCNT.
+            u32 zero = 0;
+            weight = zero;
+            u32 const strength = 16;
+            current->screen_flash_strength = strength;
+            weight |= strength | (strength << 8);
+            *blend = weight;
+            current->display.registers.blend.alpha = weight;
+            current->screen_flash_frame = zero;
+        }
+        current->script_state = 0x1A;
+    }
 }

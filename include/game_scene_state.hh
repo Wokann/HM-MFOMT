@@ -18,7 +18,8 @@
 #include "scene_text_variables.hh"
 #include "map_clock_status.hh"
 
-#include "game_object.hh"
+#include "game_world.hh"
+#include "player_actor.hh"
 struct AActorEntity;
 struct GameStateSaveImage;
 

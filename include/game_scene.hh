@@ -213,6 +213,7 @@ struct GameScene : AScene {
     void RunStaffCredits();
     void OpenFarmingTutorial(i32 kind);
     void OpenNameEntry(i32 kind, i32 target_index);
+    void FlashScreenColor(u32 color);
     void RunHarvestSpriteAnimalCareMinigame(i32 sprite_id);
     void RunHarvestSpriteHarvestingMinigame(i32 sprite_id);
     void RunHarvestSpriteWateringMinigame(i32 sprite_id);
@@ -275,6 +276,9 @@ struct GameScene : AScene {
     void EndTelevisionProgram();
     void EnableScriptedNpcControl();
     void DisableScriptedNpcControl();
+    void LightFireplaceAtLocation(i32 map);
+    void SetVaseArticleId(i32 article);
+    void BeginEggIncubation(i32 incubator);
 };
 
 EXTERN_C
