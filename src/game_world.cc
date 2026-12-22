@@ -5,8 +5,10 @@
 #include "game_world.hh"
 #include "time_of_day.hh"
 #include "calendar.hh"
+#include <algorithm>
 #include <new>
 #include <iterator>
+#include "hardware_blend.hh"
 #include "hardware_dma.hh"
 #include "hardware_dma_queue.hh"
 #include "world_sprite_buffer.hh"
@@ -981,4 +983,239 @@ MapTerrainView GameSceneWorld::GetMapTerrain(u32 map_id)
         attributes = data->terrain_attributes;
     }
     return MapTerrainView(attributes, indices, width, height);
+}
+
+static inline Rgb5BlendWeights MakeSpritePaletteBlendWeights(u32 first_weight, u32 second_weight)
+{
+    Rgb5BlendWeights value;
+    value.Set(first_weight, second_weight);
+    return value;
+}
+
+// Keep the second bank relative to the first when both use the same source.
+static inline IndexedResourcePaletteBank * NextSpritePaletteBank(IndexedResourcePaletteBank * bank)
+{
+    return bank + 1;
+}
+
+static inline void FillTransitionTint(u16 * first, u16 * last, u32 const & color)
+{
+    // Give the second fill its own store scope so its cursor survives the blend.
+    for (; first != last; ++first)
+        do {
+            *first = color;
+        } while (0);
+}
+
+// RGB(0, 9, 8), with the green component built before adding blue.
+#define EVENING_TINT_COLOR \
+    ({ \
+        u32 channel = 8; \
+        u32 green = RGB(0, channel, 0) | RGB(0, 1, 0); \
+        green | RGB(0, 0, channel); \
+    })
+
+// Keep a reference to the packed fields across the fill to avoid another copy.
+#define TINT_WORLD_BANK(DEST, SOURCE, FIRST, SECOND, COLOR, FILL) \
+    do { \
+        Rgb5BlendWeights weights; \
+        weights.Set(FIRST, SECOND); \
+        u16 * destination = (DEST); \
+        Rgb5BlendWeights const & packed_weights = weights; \
+        FILL(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), (COLOR)); \
+        BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, packed_weights); \
+    } while (0)
+
+// One pass keeps the rain color in a low register for both banks.
+// Both constraints keep the first destination in the high register until the mixer call.
+#define TINT_RAIN_BANK(SOURCE) \
+    do { \
+        Rgb5BlendWeights weights; \
+        weights.Set(10, 20); \
+        u16 * destination = (SOURCE)->transition_palettes[0].colors; \
+        Rgb5BlendWeights const & packed_weights = weights; \
+        u32 rain; \
+        do { \
+            rain = RGB(18, 17, 26); \
+        } while (0); \
+        u32 const color = rain; \
+        std::fill(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), color); \
+        asm("" : : "r"(rain)); \
+        asm("" : : "l"(rain)); \
+        BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, packed_weights); \
+    } while (0)
+
+EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minute, u8 force)
+{
+    IndexedResourcePaletteBank tint;
+    TimeOfDayPeriod period = GetWorldTimeOfDayPeriod(world, hour);
+    if (world.time_of_day_period != period || force) {
+        world.time_of_day_period = period;
+        SetWorldMapTimeOfDayPalette(*world.data.map.value, period);
+        MapId map = static_cast<MapId>(world.data.map.value->map);
+        GameStateClock const * clock = &world.save->clock;
+        i32 lighting;
+        switch (map) {
+        case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+        case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+            lighting = WEATHER_SUNNY;
+            break;
+        case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+            lighting = WEATHER_RAIN;
+            break;
+        case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+            lighting = WEATHER_SNOW;
+            break;
+        default:
+            lighting = clock->weather_today;
+            break;
+        }
+        GameScenePaletteCache * cache = &world.data.palette_cache;
+        i32 phase = world.time_of_day_period;
+        // Retain the selected weather separately while iterating over the palette cache.
+        i32 weather = lighting;
+
+        u32 count = cache->ResourceCount();
+        for (u32 i = 0; i < count; ++i) {
+            GameScenePaletteResource * resources = cache->resources;
+            GameScenePaletteResource * resource = &resources[i];
+            if (!resource->apply_environment_tint) {
+                // Keep the base bank live for both copies, then advance to the dirty flag.
+                THUMB_REGISTER_SCOPE(7, {
+                    resource->transition_palettes[0] = resource->base_palette;
+                    resource->transition_palettes[1] = resource->base_palette;
+                    GameScenePaletteResource * updated = resource;
+                    asm("" : "+l"(updated));
+                    updated->palette_dirty = true;
+                });
+                continue;
+            }
+
+            switch (weather) {
+            case WEATHER_SUNNY:
+            case WEATHER_TYPHOON:
+            case WEATHER_SNOWSTORM:
+                switch (phase) {
+                case TIME_OF_DAY_PERIOD_NIGHT: {
+                    Rgb5BlendWeights weights;
+                    weights.Set(10, 20);
+                    u16 * destination = resource->transition_palettes[0].colors;
+                    Rgb5BlendWeights const & packed_weights = weights;
+                    u32 const color = RGB(9, 9, 9);
+                    std::fill(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), color);
+                    BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, packed_weights);
+                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                        resource, 9, 21, RGB(10, 29, 6), FillTransitionTint);
+                    break;
+                }
+                case TIME_OF_DAY_PERIOD_MORNING:
+                    TINT_WORLD_BANK(resource->transition_palettes[0].colors,
+                        resource, 9, 21, RGB(10, 29, 6), FillTransitionTint);
+                    {
+                        IndexedResourcePaletteBank * next;
+                        // Preserve the bank address through the morning mixer call.
+                        THUMB_REGISTER_SCOPE(8, THUMB_REGISTER_SCOPE(8,
+                            next = NextSpritePaletteBank(resource->transition_palettes)));
+                        // A byte buffer keeps the bank copy as a library call.
+                        void const * const source = &resource->base_palette;
+                        memcpy(next, source, sizeof(resource->base_palette));
+                    }
+                    break;
+                case TIME_OF_DAY_PERIOD_AFTERNOON: {
+                    void const * const source = &resource->base_palette;
+                    memcpy(&resource->transition_palettes[0], source, sizeof(resource->base_palette));
+                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                        resource, 3, 27, EVENING_TINT_COLOR, std::fill);
+                    break;
+                }
+                case TIME_OF_DAY_PERIOD_EVENING:
+                    // Keep the first blend separate from the night fill.
+                    do {
+                        Rgb5BlendWeights weights;
+                        weights.Set(3, 27);
+                        u16 * destination = resource->transition_palettes[0].colors;
+                        Rgb5BlendWeights const & packed_weights = weights;
+                        u32 const & color = EVENING_TINT_COLOR;
+                        u16 * first = tint.colors;
+                        u16 * last;
+                        // Retain the end address across the first blend.
+                        THUMB_REGISTER_SCOPE(7, last = first + ARRAY_COUNT(tint.colors));
+                        for (; first != last; ++first)
+                            *first = color;
+                        BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, packed_weights);
+                    } while (0);
+                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                        resource, 10, 20, RGB(9, 9, 9), FillTransitionTint);
+                    break;
+                }
+                break;
+            case WEATHER_RAIN:
+            case WEATHER_SNOW:
+                switch (phase) {
+                case TIME_OF_DAY_PERIOD_NIGHT:
+                    // Retain the first destination while preparing the second bank.
+                    do {
+                        TINT_WORLD_BANK(resource->transition_palettes[0].colors,
+                            resource, 10, 20, RGB(9, 9, 9), std::fill);
+                    } while (0);
+                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                        resource, 10, 20, RGB(18, 17, 26), FillTransitionTint);
+                    break;
+                // Morning and afternoon use the same colors but have distinct bank slots on the stack.
+                case TIME_OF_DAY_PERIOD_MORNING:
+                    TINT_RAIN_BANK(resource);
+                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                        resource, 10, 20, RGB(18, 17, 26), FillTransitionTint);
+                    break;
+                case TIME_OF_DAY_PERIOD_AFTERNOON:
+                    TINT_RAIN_BANK(resource);
+                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                        resource, 10, 20, RGB(18, 17, 26), FillTransitionTint);
+                    break;
+                case TIME_OF_DAY_PERIOD_EVENING:
+                    TINT_WORLD_BANK(resource->transition_palettes[0].colors,
+                        resource, 10, 20, RGB(18, 17, 26), std::fill);
+                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                        resource, 10, 20, RGB(9, 9, 9), FillTransitionTint);
+                    break;
+                }
+                break;
+            }
+            resource->palette_dirty = true;
+        }
+        force = 1;
+    }
+
+    u32 blend = static_cast<u8>(GetTimeOfDayTransitionValue(hour, minute,
+        GetCalendarEffectiveSeason(world.save->clock.calendar), static_cast<TimeOfDayPeriod>(world.time_of_day_period)));
+    if (world.time_palette_blend != blend || force) {
+        world.time_palette_blend = blend;
+        world.data.map.value->BlendTimeOfDayPalettes(world.time_palette_blend, 30 - world.time_palette_blend);
+        u32 first = world.time_palette_blend;
+        u32 second = 30 - first;
+        u32 count = world.data.palette_cache.ResourceCount();
+        for (u32 i = 0; i < count; ++i) {
+            GameScenePaletteResource & resource = world.data.palette_cache.resources[i];
+            Rgb5BlendWeights weights = MakeSpritePaletteBlendWeights(first, second);
+            BlendRgb5PaletteBank(resource.blended_palette.colors, resource.transition_palettes[0].colors,
+                resource.transition_palettes[1].colors, weights);
+            resource.palette_dirty = true;
+        }
+    }
+}
+
+#undef EVENING_TINT_COLOR
+#undef TINT_RAIN_BANK
+
+
+EC TimeOfDayPeriod GetWorldTimeOfDayPeriod(GameSceneWorld &, u32 hour)
+{
+    if (hour <= 5)
+        return TIME_OF_DAY_PERIOD_NIGHT;
+    else if (hour <= 11)
+        return TIME_OF_DAY_PERIOD_MORNING;
+    else if (hour > 17)
+        return TIME_OF_DAY_PERIOD_EVENING;
+    else
+        return TIME_OF_DAY_PERIOD_AFTERNOON;
 }

@@ -1,14 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global UpdateWorldTimeOfDayPalettes
-    .thumb_func
-UpdateWorldTimeOfDayPalettes:
-    .incbin "baserom_jp.gba", 0x1A134, 0x1A8B8 - 0x1A134
-    .global GetWorldTimeOfDayPeriod
-    .thumb_func
-GetWorldTimeOfDayPeriod:
-    .incbin "baserom_jp.gba", 0x1A8B8, 0x1A8D8 - 0x1A8B8
     .global vfunc_38__14GameSceneWorldUi
     .thumb_func
 vfunc_38__14GameSceneWorldUi:
@@ -3729,7 +3721,15 @@ SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
     .global SetWorldMapCameraPosition
     .thumb_func
 SetWorldMapCameraPosition:
-    .incbin "baserom_jp.gba", 0xAA5D4, 0xAAB2C - 0xAA5D4
+    .incbin "baserom_jp.gba", 0xAA5D4, 0xAA988 - 0xAA5D4
+    .global SetWorldMapTimeOfDayPalette
+    .thumb_func
+SetWorldMapTimeOfDayPalette:
+    .incbin "baserom_jp.gba", 0xAA988, 0xAAA70 - 0xAA988
+    .global BlendTimeOfDayPalettes__17GameSceneWorldMapUiUi
+    .thumb_func
+BlendTimeOfDayPalettes__17GameSceneWorldMapUiUi:
+    .incbin "baserom_jp.gba", 0xAAA70, 0xAAB2C - 0xAAA70
     .global CanLeaveBeachFootprints
     .thumb_func
 CanLeaveBeachFootprints:
@@ -4955,7 +4955,11 @@ _call_via_r3:
     .global _call_via_r4
     .thumb_func
 _call_via_r4:
-    .incbin "baserom_jp.gba", 0xDB058, 0xDB084 - 0xDB058
+    .incbin "baserom_jp.gba", 0xDB058, 0xDB078 - 0xDB058
+    .global _call_via_ip
+    .thumb_func
+_call_via_ip:
+    .incbin "baserom_jp.gba", 0xDB078, 0xDB084 - 0xDB078
     .global memcmp
     .thumb_func
 memcmp:
@@ -4977,14 +4981,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global UpdateWorldTimeOfDayPalettes
-    .thumb_func
-UpdateWorldTimeOfDayPalettes:
-    .incbin "baserom_us.gba", 0x1A2C0, 0x1AA44 - 0x1A2C0
-    .global GetWorldTimeOfDayPeriod
-    .thumb_func
-GetWorldTimeOfDayPeriod:
-    .incbin "baserom_us.gba", 0x1AA44, 0x1AA64 - 0x1AA44
     .global vfunc_38__14GameSceneWorldUi
     .thumb_func
 vfunc_38__14GameSceneWorldUi:
@@ -8712,7 +8708,15 @@ SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
     .global SetWorldMapCameraPosition
     .thumb_func
 SetWorldMapCameraPosition:
-    .incbin "baserom_us.gba", 0xAAB94, 0xAB0EC - 0xAAB94
+    .incbin "baserom_us.gba", 0xAAB94, 0xAAF48 - 0xAAB94
+    .global SetWorldMapTimeOfDayPalette
+    .thumb_func
+SetWorldMapTimeOfDayPalette:
+    .incbin "baserom_us.gba", 0xAAF48, 0xAB030 - 0xAAF48
+    .global BlendTimeOfDayPalettes__17GameSceneWorldMapUiUi
+    .thumb_func
+BlendTimeOfDayPalettes__17GameSceneWorldMapUiUi:
+    .incbin "baserom_us.gba", 0xAB030, 0xAB0EC - 0xAB030
     .global CanLeaveBeachFootprints
     .thumb_func
 CanLeaveBeachFootprints:
@@ -9934,7 +9938,11 @@ _call_via_r3:
     .global _call_via_r4
     .thumb_func
 _call_via_r4:
-    .incbin "baserom_us.gba", 0xDB544, 0xDB570 - 0xDB544
+    .incbin "baserom_us.gba", 0xDB544, 0xDB564 - 0xDB544
+    .global _call_via_ip
+    .thumb_func
+_call_via_ip:
+    .incbin "baserom_us.gba", 0xDB564, 0xDB570 - 0xDB564
     .global memcmp
     .thumb_func
 memcmp:
