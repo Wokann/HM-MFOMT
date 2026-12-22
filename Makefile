@@ -102,6 +102,8 @@ define COMPILE_SOURCE
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 endef
 
+$(BUILD)/src/joy_bus.o: CFLAGS += -fno-common
+
 $(TITLE_OBJECT) $(addprefix $(BUILD)/,$(C_OBJS)): $(BUILD)/%.o: %.c $(GFX_SELECTION) $(GRAPHICS_RULES) charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
 	$(call COMPILE_SOURCE,$(CC1),$(CFLAGS))
 

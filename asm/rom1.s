@@ -1,30 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global InitializeGameHeap
+    .global GetShiftJisGlyphMapIndex
     .thumb_func
-InitializeGameHeap:
-    .incbin "baserom_jp.gba", 0xD79CC, 0xD79E4 - 0xD79CC
-    .global malloc
-    .thumb_func
-malloc:
-    .incbin "baserom_jp.gba", 0xD79E4, 0xD7A4C - 0xD79E4
-    .global free
-    .thumb_func
-free:
-    .incbin "baserom_jp.gba", 0xD7A4C, 0xD7AB8 - 0xD7A4C
-    .global InitializeJoyBusContext
-    .thumb_func
-InitializeJoyBusContext:
-    .incbin "baserom_jp.gba", 0xD7AB8, 0xD7AD8 - 0xD7AB8
-    .global ResetJoyBusLinkRegisters
-    .thumb_func
-ResetJoyBusLinkRegisters:
-    .incbin "baserom_jp.gba", 0xD7AD8, 0xD7F04 - 0xD7AD8
-    .global HandleJoyBusInterrupt
-    .thumb_func
-HandleJoyBusInterrupt:
-    .incbin "baserom_jp.gba", 0xD7F04, 0xD8530 - 0xD7F04
+GetShiftJisGlyphMapIndex:
+    .incbin "baserom_jp.gba", 0xD84DC, 0xD8530 - 0xD84DC
     .global DrawCharacterGlyph
     .thumb_func
 DrawCharacterGlyph:
@@ -496,30 +476,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global InitializeGameHeap
+    .global GetShiftJisGlyphMapIndex
     .thumb_func
-InitializeGameHeap:
-    .incbin "baserom_us.gba", 0xD7DEC, 0xD7E04 - 0xD7DEC
-    .global malloc
-    .thumb_func
-malloc:
-    .incbin "baserom_us.gba", 0xD7E04, 0xD7E6C - 0xD7E04
-    .global free
-    .thumb_func
-free:
-    .incbin "baserom_us.gba", 0xD7E6C, 0xD7ED8 - 0xD7E6C
-    .global InitializeJoyBusContext
-    .thumb_func
-InitializeJoyBusContext:
-    .incbin "baserom_us.gba", 0xD7ED8, 0xD7EF8 - 0xD7ED8
-    .global ResetJoyBusLinkRegisters
-    .thumb_func
-ResetJoyBusLinkRegisters:
-    .incbin "baserom_us.gba", 0xD7EF8, 0xD8324 - 0xD7EF8
-    .global HandleJoyBusInterrupt
-    .thumb_func
-HandleJoyBusInterrupt:
-    .incbin "baserom_us.gba", 0xD8324, 0xD8950 - 0xD8324
+GetShiftJisGlyphMapIndex:
+    .incbin "baserom_us.gba", 0xD88FC, 0xD8950 - 0xD88FC
     .global DrawCharacterGlyph
     .thumb_func
 DrawCharacterGlyph:

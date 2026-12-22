@@ -27,6 +27,9 @@ SECTIONS
         src/obj_tile_pool.o(.bss COMMON);
         src/game_scene_controller.o(.bss COMMON);
         src/hardware_vblank_binding.o(.bss COMMON);
+        src/ui_vcount.o(.bss COMMON);
+        src/heap.o(.bss COMMON);
+        src/joy_bus.o(.bss);
     } > IWRAM
 
     .text :
@@ -249,6 +252,9 @@ SECTIONS
         src/game_menu_panels.o(.text);
         src/game_menu.o(.text);
         src/farming_tutorial_map.o(.text);
+        src/heap.o(.text);
+        src/joy_bus.o(.text);
+        src/link_communication_value.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
