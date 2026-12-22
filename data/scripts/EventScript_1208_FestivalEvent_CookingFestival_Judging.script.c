@@ -495,7 +495,7 @@ void EventScript_1208_FestivalEvent_CookingFestival_Judging(void)
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
                 break;
             case FESTIVAL_COOKING_DISH_RATING_POOR:
-                ChangeMap(MAP_TUTORIAL_FIELD, X(236), Y(326));
+                ChangeMap(MAP_MOTHERS_HILL_SUMMIT_WINTER, X(236), Y(326));
                 PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
                 SetEntityPosition(ENTITY_GOURMET, X(236), Y(326), FACING_DOWN);
                 SetEntityAnimation(ENTITY_GOURMET, ANIMATION_GOURMET_TASTE_FOOD);

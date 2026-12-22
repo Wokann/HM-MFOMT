@@ -1,7 +1,26 @@
+#include "new.hh"
+#include "prelude.h"
+#include "thumb_register_scope.h"
 #include "game_world.hh"
+#include "time_of_day.hh"
+#include "calendar.hh"
+#include <new>
+#include <iterator>
 #include "game_state.hh"
 #include "field_item_data.hh"
+#include "constants/calendar.h"
 #include "constants/field.h"
+#include "constants/maps.h"
+#include "constants/weather.h"
+#include "game_scene.hh"
+#include "game_scene_controller.hh"
+#include "game_scene_state.hh"
+#include "world_sprite_effects.hh"
+#include "entity_auxiliary_sprites.hh"
+#include "farm_terrain.hh"
+#include "map_data.hh"
+#include "world_runtime.hh"
+#include "scene_sprite.hh"
 
 enum LargeObstacleQuadrant {
     OBSTACLE_TOP_LEFT,
@@ -108,4 +127,165 @@ EC bool ApplyToolHitToFieldItem(Farm & farm, FieldItemState & items, u32 index, 
     return true;
 failure:
     return false;
+}
+
+static inline void ReplaceChangeMapIcon(SmartPtr<GameSceneGroupSprite> * owner, GameSceneGroupSprite * replacement)
+{
+    SmartPtr<GameSceneGroupSprite> * slot = owner;
+    *slot = replacement;
+    // Clear only the local pointer to preserve Thumb register allocation.
+    owner = nullptr;
+}
+
+extern "C" GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld *, GameStateSaveImage *, GameScene *,
+    GameSceneWorldMapOwner *, bool) asm("__14GameSceneWorldP18GameStateSaveImageP9GameSceneG22GameSceneWorldMapOwnerb");
+
+// The constructor receives the map owner indirectly and releases it on return.
+// Construct members in place so the weather slot is available before the winter sprites.
+GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld * world, GameStateSaveImage * save,
+    GameScene * scene, GameSceneWorldMapOwner * map, bool update_audio)
+{
+    // The base and derived constructors install their vtables in the same word.
+    void const ** table = reinterpret_cast<void const **>(world);
+    *table = __vt_10GameObject;
+    *table = __vt_14GameSceneWorld;
+    new (InPlace, &world->data) GameSceneWorldData(*map);
+    world->save = save;
+    world->updates_suspended = 0;
+
+    new (InPlace, &world->calendar) WorldCalendarSource(world->save->clock.calendar);
+    // Take the destination before the call so agbcp keeps it through both time lookups.
+    i32 * period = &world->time_of_day_period;
+    *period = GetWorldTimeOfDayPeriod(*world, world->calendar.Value().time.clock_hour);
+    world->time_palette_blend = GetTimeOfDayTransitionValue(world->calendar.Value().time.clock_hour,
+        world->calendar.Value().time.clock_minute, GetCalendarEffectiveSeason(world->save->clock.calendar),
+        static_cast<TimeOfDayPeriod>(*period));
+
+    world->farm_tile_attributes = new FieldRenderTileAttributes[128 * 88];
+    world->scene = scene;
+
+    typedef SmartPtr<GameSceneIndexedSprite> SpriteOwner;
+    new (InPlace, &world->television_sprite) SpriteOwner;
+    new (InPlace, &world->fireplace_sprite) SpriteOwner;
+    new (InPlace, &world->beach_house_sprite) SpriteOwner;
+    new (InPlace, &world->vase_sprite) SmartPtr<GameSceneGroupSprite>;
+
+    // The array constructors count down while advancing through the slots.
+    {
+        SpriteOwner * sprite = world->hill_seasonal_sprites;
+        i32 last = ARRAY_COUNT(world->hill_seasonal_sprites) - 1;
+        do {
+            new (InPlace, sprite) SpriteOwner;
+            ++sprite;
+        } while (--last != -1);
+    }
+
+    SmartPtr<GameSceneWeatherEffect> * weather_slot;
+    {
+        SpriteOwner * seasonal = world->winter_and_fireplace_sprites;
+        i32 last = ARRAY_COUNT(world->winter_and_fireplace_sprites) - 1;
+        // Keep this address live until all entity slots have been refreshed.
+        weather_slot = &world->weather_effect;
+        do {
+            new (InPlace, seasonal) SpriteOwner;
+            ++seasonal;
+        } while (--last != -1);
+    }
+    new (InPlace, &world->weather_effect) SmartPtr<GameSceneWeatherEffect>;
+
+    {
+        FarmMoleState * mole = world->farm_moles;
+        i32 last = ARRAY_COUNT(world->farm_moles) - 1;
+        do {
+            new (InPlace, mole) FarmMoleState;
+            ++mole;
+        } while (--last != -1);
+    }
+    new (InPlace, &world->event_icon_sprites) GameSceneWorldEventIconSprites;
+    world->dog_ball_removal_pending = 0;
+
+    world->data.map->SetLocation(world->save->farmer.GetLocation(), world->time_of_day_period,
+        world->time_palette_blend, 30 - world->time_palette_blend);
+    if (world->data.map->map != MAP_FARM)
+        InitializeFarmTerrain(world->farm_tile_attributes, world->save->farm,
+            GetCalendarEffectiveSeason(world->save->clock.calendar) == SEASON_WINTER);
+    if (update_audio && (!world->save->event_state.HasRegisteredEvents()
+        || !world->scene->IsBackgroundMusicActive()))
+        UpdateWorldBackgroundAudio(*world);
+
+    world->data.entity_auxiliary_sprites = new EntityAuxiliarySprites(world);
+    world->data.sprite_effects = nullptr;
+    world->data.sprite_effects = new WorldSpriteEffects(world, world->data.map->map_data_id);
+    for (u32 index = 0; index < ARRAY_COUNT(world->data.entities); ++index)
+        world->GameSceneWorld::vfunc_38(index);
+
+    // Bring the saved slot back into a low register for SmartPtr assignment.
+    SmartPtr<GameSceneWeatherEffect> * effect_owner = weather_slot;
+    *effect_owner = nullptr;
+    if (GetMapData(world->data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES) {
+        MapId map_id = static_cast<MapId>(world->data.map->map);
+        u32 const & saved_weather = world->save->clock.weather_today;
+        u32 weather;
+        // An enum switch keeps agbcp from using ASCII costs for summit map IDs 0x2C-0x2F.
+        switch (map_id) {
+        case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+        case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+            weather = WEATHER_SUNNY;
+            break;
+        case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+            weather = WEATHER_RAIN;
+            break;
+        case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+            weather = WEATHER_SNOW;
+            break;
+        default:
+            weather = saved_weather;
+            break;
+        }
+        switch (weather) {
+        case WEATHER_RAIN:
+            SetWorldWeatherEffect(*world, GameSceneWeatherEffect::RAIN);
+            break;
+        case WEATHER_SNOW:
+            SetWorldWeatherEffect(*world, GameSceneWeatherEffect::SNOW);
+            break;
+        }
+    }
+
+    RefreshWorldFireplaceSprite(*world);
+    RefreshWorldVase(*world);
+    RefreshWorldBeachHouseSprite(*world);
+    RefreshWorldHillSeasonalSprites(*world);
+    RefreshWorldWinterAndFireplaceSprites(*world);
+
+    GameSceneScriptController const * controller = gCurrentGameSceneScriptController;
+    u32 index = 0;
+    IndexedResourceArchive * icon_archive = &world->data.object_icon_archive;
+    GameSceneEventIconRecord const * icons = controller->event_icon_records;
+    u32 icon_count;
+    do {
+        u8 const state = icons->state;
+        if (state == 1 && icons->location.map == world->data.map->map) {
+            SmartPtr<GameSceneGroupSprite> * slot = &world->event_icon_sprites[index];
+            // Two scopes keep the group destination and icon owner in their original slots.
+            THUMB_REGISTER_SCOPE(2,
+                GameSceneGroupSprite * icon = new GameSceneGroupSprite(icon_archive,
+                    icons->icon_id, world, 2, 0x1B);
+                icon->upload_pending = state;
+                ReplaceChangeMapIcon(slot, icon);
+            );
+        }
+        std::advance(icons, 1);
+        ++index;
+        // Compare with the count directly, without folding it to the last index.
+        icon_count = ARRAY_COUNT(controller->event_icon_records);
+    } while (index < icon_count);
+
+    if (save->scripted_npc_control) {
+        world->GameSceneWorld::SuspendUpdates();
+        world->GameSceneWorld::ResumeUpdates();
+    }
+
+    map->~GameSceneWorldMapOwner();
+    return world;
 }

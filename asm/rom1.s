@@ -1,11 +1,19 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x175B4, 0x18F68 - 0x175B4
+    .incbin "baserom_jp.gba", 0x179C8, 0x18F68 - 0x179C8
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_jp.gba", 0x18F6C, 0x19054 - 0x18F6C
     .word gFarmHouseUpgradeDrawPositions
-    .incbin "baserom_jp.gba", 0x19058, 0x1CA54 - 0x19058
+    .incbin "baserom_jp.gba", 0x19058, 0x1A8B8 - 0x19058
+    .global GetWorldTimeOfDayPeriod
+    .thumb_func
+GetWorldTimeOfDayPeriod:
+    .incbin "baserom_jp.gba", 0x1A8B8, 0x1A8D8 - 0x1A8B8
+    .global vfunc_38__14GameSceneWorldUi
+    .thumb_func
+vfunc_38__14GameSceneWorldUi:
+    .incbin "baserom_jp.gba", 0x1A8D8, 0x1CA54 - 0x1A8D8
     .word gHammerPowerByChargeLevel
     .incbin "baserom_jp.gba", 0x1CA58, 0x1CA88 - 0x1CA58
     .word gHammerPowerByChargeLevel
@@ -21,7 +29,19 @@
     .word gAxePowerByChargeLevel
     .incbin "baserom_jp.gba", 0x1D034, 0x1D0F4 - 0x1D034
     .word gAxePowerByChargeLevel
-    .incbin "baserom_jp.gba", 0x1D0F8, 0x1E6A8 - 0x1D0F8
+    .incbin "baserom_jp.gba", 0x1D0F8, 0x1D8C4 - 0x1D0F8
+    .global SuspendUpdates__14GameSceneWorld
+    .thumb_func
+SuspendUpdates__14GameSceneWorld:
+    .incbin "baserom_jp.gba", 0x1D8C4, 0x1D93C - 0x1D8C4
+    .global ResumeUpdates__14GameSceneWorld
+    .thumb_func
+ResumeUpdates__14GameSceneWorld:
+    .incbin "baserom_jp.gba", 0x1D93C, 0x1DB4C - 0x1D93C
+    .global UpdateWorldBackgroundAudio
+    .thumb_func
+UpdateWorldBackgroundAudio:
+    .incbin "baserom_jp.gba", 0x1DB4C, 0x1E6A8 - 0x1DB4C
     .word gFarmHouseOriginalRelocationPositions
     .incbin "baserom_jp.gba", 0x1E6AC, 0x1E6B0 - 0x1E6AC
     .word gFarmHouseFirstExtensionRelocationPositions
@@ -30,7 +50,31 @@
     .incbin "baserom_jp.gba", 0x1E70C, 0x1EBB8 - 0x1E70C
     .word gWorldSubminuteTickEntitySlots
     .word gWorldMinuteTickEntitySlots
-    .incbin "baserom_jp.gba", 0x1EBC0, 0x1FB78 - 0x1EBC0
+    .incbin "baserom_jp.gba", 0x1EBC0, 0x1F144 - 0x1EBC0
+    .global RefreshWorldFireplaceSprite
+    .thumb_func
+RefreshWorldFireplaceSprite:
+    .incbin "baserom_jp.gba", 0x1F144, 0x1F2D4 - 0x1F144
+    .global RefreshWorldBeachHouseSprite
+    .thumb_func
+RefreshWorldBeachHouseSprite:
+    .incbin "baserom_jp.gba", 0x1F2D4, 0x1F3DC - 0x1F2D4
+    .global RefreshWorldVase
+    .thumb_func
+RefreshWorldVase:
+    .incbin "baserom_jp.gba", 0x1F3DC, 0x1F60C - 0x1F3DC
+    .global RefreshWorldHillSeasonalSprites
+    .thumb_func
+RefreshWorldHillSeasonalSprites:
+    .incbin "baserom_jp.gba", 0x1F60C, 0x1F774 - 0x1F60C
+    .global RefreshWorldWinterAndFireplaceSprites
+    .thumb_func
+RefreshWorldWinterAndFireplaceSprites:
+    .incbin "baserom_jp.gba", 0x1F774, 0x1FAC4 - 0x1F774
+    .global SetWorldWeatherEffect
+    .thumb_func
+SetWorldWeatherEffect:
+    .incbin "baserom_jp.gba", 0x1FAC4, 0x1FB78 - 0x1FAC4
     .global CreateGameWorld
     .thumb_func
 CreateGameWorld:
@@ -326,7 +370,19 @@ PlayEntityStarSparkleEffect:
     .incbin "baserom_jp.gba", 0x3A494, 0x3A528 - 0x3A494
     .word gWorldAmbientNightSpawnWeights
     .word gWorldAmbientDaySpawnWeights
-    .incbin "baserom_jp.gba", 0x3A530, 0x3B44C - 0x3A530
+    .incbin "baserom_jp.gba", 0x3A530, 0x3ACA4 - 0x3A530
+    .global __22EntityAuxiliarySpritesP14GameObjectBase
+    .thumb_func
+__22EntityAuxiliarySpritesP14GameObjectBase:
+    .incbin "baserom_jp.gba", 0x3ACA4, 0x3ADEC - 0x3ACA4
+    .global _._22EntityAuxiliarySprites
+    .thumb_func
+_._22EntityAuxiliarySprites:
+    .incbin "baserom_jp.gba", 0x3ADEC, 0x3B21C - 0x3ADEC
+    .global _._22GameSceneWeatherEffect
+    .thumb_func
+_._22GameSceneWeatherEffect:
+    .incbin "baserom_jp.gba", 0x3B21C, 0x3B44C - 0x3B21C
     .word gWorldWeatherParticleMotion
     .incbin "baserom_jp.gba", 0x3B450, 0x3B6CC - 0x3B450
     .word gText_SceneTextVariables_GreedyWitch
@@ -3251,7 +3307,11 @@ __13MapPatchFlags:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_jp.gba", 0xA0F40, 0xA0F60 - 0xA0F40
     .word gMapDoorPatches
-    .incbin "baserom_jp.gba", 0xA0F64, 0xA1044 - 0xA0F64
+    .incbin "baserom_jp.gba", 0xA0F64, 0xA0FA4 - 0xA0F64
+    .global HasRegisteredEvents__C14GameEventState
+    .thumb_func
+HasRegisteredEvents__C14GameEventState:
+    .incbin "baserom_jp.gba", 0xA0FA4, 0xA1044 - 0xA0FA4
     .global IsActiveRomanceEvent__C14GameEventStateUs
     .thumb_func
 IsActiveRomanceEvent__C14GameEventStateUs:
@@ -3519,7 +3579,11 @@ DecreaseResourceValue__14FieldItemStateUii:
     .word gFishingCatchConfigurations
     .incbin "baserom_jp.gba", 0xA9178, 0xA92A8 - 0xA9178
     .word gFishingAreaBoundaries
-    .incbin "baserom_jp.gba", 0xA92AC, 0xA92FC - 0xA92AC
+    .incbin "baserom_jp.gba", 0xA92AC, 0xA92C4 - 0xA92AC
+    .global GetTimeOfDayTransitionValue
+    .thumb_func
+GetTimeOfDayTransitionValue:
+    .incbin "baserom_jp.gba", 0xA92C4, 0xA92FC - 0xA92C4
     .word gTimeOfDayTransitionTables
     .incbin "baserom_jp.gba", 0xA9300, 0xA930C - 0xA9300
     .global GetMapData
@@ -3527,7 +3591,11 @@ DecreaseResourceValue__14FieldItemStateUii:
 GetMapData:
     .incbin "baserom_jp.gba", 0xA930C, 0xA931C - 0xA930C
     .word gMapData
-    .incbin "baserom_jp.gba", 0xA9320, 0xA9A00 - 0xA9320
+    .incbin "baserom_jp.gba", 0xA9320, 0xA93B4 - 0xA9320
+    .global __19GameSceneSpriteBaseP14GameObjectBaseUii
+    .thumb_func
+__19GameSceneSpriteBaseP14GameObjectBaseUii:
+    .incbin "baserom_jp.gba", 0xA93B4, 0xA9A00 - 0xA93B4
     .word gMothersHillWaterSurfaceTileAnimation
     .word gMothersHillWaterfallTileAnimation
     .word gMothersHillHotSpringTileAnimation
@@ -3599,7 +3667,11 @@ GetMapData:
     .word gIndoorShipmentBoxDepositTilePatch
     .incbin "baserom_jp.gba", 0xAA2C0, 0xAA2E0 - 0xAA2C0
     .word gIndoorShipmentBoxDepositTilePatch
-    .incbin "baserom_jp.gba", 0xAA2E4, 0xAACC0 - 0xAA2E4
+    .incbin "baserom_jp.gba", 0xAA2E4, 0xAA350 - 0xAA2E4
+    .global SetLocation__17GameSceneWorldMapRC8LocationiUiUi
+    .thumb_func
+SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
+    .incbin "baserom_jp.gba", 0xAA350, 0xAACC0 - 0xAA350
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_jp.gba", 0xAACC8, 0xAACE8 - 0xAACC8
@@ -3904,7 +3976,19 @@ GetMapData:
     .word gFieldRenderSeasonalRecordRanges
     .incbin "baserom_jp.gba", 0xAFAA0, 0xAFBC4 - 0xAFAA0
     .word gSavedMapFieldItemArchiveSelections
-    .incbin "baserom_jp.gba", 0xAFBC8, 0xB14B0 - 0xAFBC8
+    .incbin "baserom_jp.gba", 0xAFBC8, 0xAFC54 - 0xAFBC8
+    .global __18WorldSpriteEffectsP14GameObjectBasei
+    .thumb_func
+__18WorldSpriteEffectsP14GameObjectBasei:
+    .incbin "baserom_jp.gba", 0xAFC54, 0xAFF70 - 0xAFC54
+    .global _._18WorldSpriteEffects
+    .thumb_func
+_._18WorldSpriteEffects:
+    .incbin "baserom_jp.gba", 0xAFF70, 0xB1300 - 0xAFF70
+    .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
+    .thumb_func
+__18GameSceneWorldDataG22GameSceneWorldMapOwner:
+    .incbin "baserom_jp.gba", 0xB1300, 0xB14B0 - 0xB1300
     .word gActorIndexedResourceArchive
     .word gCommonIndexedResourceArchive
     .word gWorldTelevisionProgramArchive
@@ -4819,11 +4903,19 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x17740, 0x190F4 - 0x17740
+    .incbin "baserom_us.gba", 0x17B54, 0x190F4 - 0x17B54
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_us.gba", 0x190F8, 0x191E0 - 0x190F8
     .word gFarmHouseUpgradeDrawPositions
-    .incbin "baserom_us.gba", 0x191E4, 0x1CBE0 - 0x191E4
+    .incbin "baserom_us.gba", 0x191E4, 0x1AA44 - 0x191E4
+    .global GetWorldTimeOfDayPeriod
+    .thumb_func
+GetWorldTimeOfDayPeriod:
+    .incbin "baserom_us.gba", 0x1AA44, 0x1AA64 - 0x1AA44
+    .global vfunc_38__14GameSceneWorldUi
+    .thumb_func
+vfunc_38__14GameSceneWorldUi:
+    .incbin "baserom_us.gba", 0x1AA64, 0x1CBE0 - 0x1AA64
     .word gHammerPowerByChargeLevel
     .incbin "baserom_us.gba", 0x1CBE4, 0x1CC14 - 0x1CBE4
     .word gHammerPowerByChargeLevel
@@ -4839,7 +4931,19 @@ RetryMemoryAllocation:
     .word gAxePowerByChargeLevel
     .incbin "baserom_us.gba", 0x1D1C0, 0x1D280 - 0x1D1C0
     .word gAxePowerByChargeLevel
-    .incbin "baserom_us.gba", 0x1D284, 0x1E834 - 0x1D284
+    .incbin "baserom_us.gba", 0x1D284, 0x1DA50 - 0x1D284
+    .global SuspendUpdates__14GameSceneWorld
+    .thumb_func
+SuspendUpdates__14GameSceneWorld:
+    .incbin "baserom_us.gba", 0x1DA50, 0x1DAC8 - 0x1DA50
+    .global ResumeUpdates__14GameSceneWorld
+    .thumb_func
+ResumeUpdates__14GameSceneWorld:
+    .incbin "baserom_us.gba", 0x1DAC8, 0x1DCD8 - 0x1DAC8
+    .global UpdateWorldBackgroundAudio
+    .thumb_func
+UpdateWorldBackgroundAudio:
+    .incbin "baserom_us.gba", 0x1DCD8, 0x1E834 - 0x1DCD8
     .word gFarmHouseOriginalRelocationPositions
     .incbin "baserom_us.gba", 0x1E838, 0x1E83C - 0x1E838
     .word gFarmHouseFirstExtensionRelocationPositions
@@ -4848,7 +4952,31 @@ RetryMemoryAllocation:
     .incbin "baserom_us.gba", 0x1E898, 0x1ED44 - 0x1E898
     .word gWorldSubminuteTickEntitySlots
     .word gWorldMinuteTickEntitySlots
-    .incbin "baserom_us.gba", 0x1ED4C, 0x1FD04 - 0x1ED4C
+    .incbin "baserom_us.gba", 0x1ED4C, 0x1F2D0 - 0x1ED4C
+    .global RefreshWorldFireplaceSprite
+    .thumb_func
+RefreshWorldFireplaceSprite:
+    .incbin "baserom_us.gba", 0x1F2D0, 0x1F460 - 0x1F2D0
+    .global RefreshWorldBeachHouseSprite
+    .thumb_func
+RefreshWorldBeachHouseSprite:
+    .incbin "baserom_us.gba", 0x1F460, 0x1F568 - 0x1F460
+    .global RefreshWorldVase
+    .thumb_func
+RefreshWorldVase:
+    .incbin "baserom_us.gba", 0x1F568, 0x1F798 - 0x1F568
+    .global RefreshWorldHillSeasonalSprites
+    .thumb_func
+RefreshWorldHillSeasonalSprites:
+    .incbin "baserom_us.gba", 0x1F798, 0x1F900 - 0x1F798
+    .global RefreshWorldWinterAndFireplaceSprites
+    .thumb_func
+RefreshWorldWinterAndFireplaceSprites:
+    .incbin "baserom_us.gba", 0x1F900, 0x1FC50 - 0x1F900
+    .global SetWorldWeatherEffect
+    .thumb_func
+SetWorldWeatherEffect:
+    .incbin "baserom_us.gba", 0x1FC50, 0x1FD04 - 0x1FC50
     .global CreateGameWorld
     .thumb_func
 CreateGameWorld:
@@ -5144,7 +5272,19 @@ PlayEntityStarSparkleEffect:
     .incbin "baserom_us.gba", 0x3A620, 0x3A6B4 - 0x3A620
     .word gWorldAmbientNightSpawnWeights
     .word gWorldAmbientDaySpawnWeights
-    .incbin "baserom_us.gba", 0x3A6BC, 0x3B5D8 - 0x3A6BC
+    .incbin "baserom_us.gba", 0x3A6BC, 0x3AE30 - 0x3A6BC
+    .global __22EntityAuxiliarySpritesP14GameObjectBase
+    .thumb_func
+__22EntityAuxiliarySpritesP14GameObjectBase:
+    .incbin "baserom_us.gba", 0x3AE30, 0x3AF78 - 0x3AE30
+    .global _._22EntityAuxiliarySprites
+    .thumb_func
+_._22EntityAuxiliarySprites:
+    .incbin "baserom_us.gba", 0x3AF78, 0x3B3A8 - 0x3AF78
+    .global _._22GameSceneWeatherEffect
+    .thumb_func
+_._22GameSceneWeatherEffect:
+    .incbin "baserom_us.gba", 0x3B3A8, 0x3B5D8 - 0x3B3A8
     .word gWorldWeatherParticleMotion
     .incbin "baserom_us.gba", 0x3B5DC, 0x3B858 - 0x3B5DC
     .word gText_SceneTextVariables_GreedyWitch
@@ -8076,7 +8216,11 @@ __13MapPatchFlags:
     .word gHotSpringEntranceDoorWinterClosedPatch
     .incbin "baserom_us.gba", 0xA1500, 0xA1520 - 0xA1500
     .word gMapDoorPatches
-    .incbin "baserom_us.gba", 0xA1524, 0xA1604 - 0xA1524
+    .incbin "baserom_us.gba", 0xA1524, 0xA1564 - 0xA1524
+    .global HasRegisteredEvents__C14GameEventState
+    .thumb_func
+HasRegisteredEvents__C14GameEventState:
+    .incbin "baserom_us.gba", 0xA1564, 0xA1604 - 0xA1564
     .global IsActiveRomanceEvent__C14GameEventStateUs
     .thumb_func
 IsActiveRomanceEvent__C14GameEventStateUs:
@@ -8344,7 +8488,11 @@ DecreaseResourceValue__14FieldItemStateUii:
     .word gFishingCatchConfigurations
     .incbin "baserom_us.gba", 0xA9738, 0xA9868 - 0xA9738
     .word gFishingAreaBoundaries
-    .incbin "baserom_us.gba", 0xA986C, 0xA98BC - 0xA986C
+    .incbin "baserom_us.gba", 0xA986C, 0xA9884 - 0xA986C
+    .global GetTimeOfDayTransitionValue
+    .thumb_func
+GetTimeOfDayTransitionValue:
+    .incbin "baserom_us.gba", 0xA9884, 0xA98BC - 0xA9884
     .word gTimeOfDayTransitionTables
     .incbin "baserom_us.gba", 0xA98C0, 0xA98CC - 0xA98C0
     .global GetMapData
@@ -8352,7 +8500,11 @@ DecreaseResourceValue__14FieldItemStateUii:
 GetMapData:
     .incbin "baserom_us.gba", 0xA98CC, 0xA98DC - 0xA98CC
     .word gMapData
-    .incbin "baserom_us.gba", 0xA98E0, 0xA9FC0 - 0xA98E0
+    .incbin "baserom_us.gba", 0xA98E0, 0xA9974 - 0xA98E0
+    .global __19GameSceneSpriteBaseP14GameObjectBaseUii
+    .thumb_func
+__19GameSceneSpriteBaseP14GameObjectBaseUii:
+    .incbin "baserom_us.gba", 0xA9974, 0xA9FC0 - 0xA9974
     .word gMothersHillWaterSurfaceTileAnimation
     .word gMothersHillWaterfallTileAnimation
     .word gMothersHillHotSpringTileAnimation
@@ -8424,7 +8576,11 @@ GetMapData:
     .word gIndoorShipmentBoxDepositTilePatch
     .incbin "baserom_us.gba", 0xAA880, 0xAA8A0 - 0xAA880
     .word gIndoorShipmentBoxDepositTilePatch
-    .incbin "baserom_us.gba", 0xAA8A4, 0xAB280 - 0xAA8A4
+    .incbin "baserom_us.gba", 0xAA8A4, 0xAA910 - 0xAA8A4
+    .global SetLocation__17GameSceneWorldMapRC8LocationiUiUi
+    .thumb_func
+SetLocation__17GameSceneWorldMapRC8LocationiUiUi:
+    .incbin "baserom_us.gba", 0xAA910, 0xAB280 - 0xAA910
     .word gCoopFeedTroughPatch
     .word gFieldRenderPatchArgumentData
     .incbin "baserom_us.gba", 0xAB288, 0xAB2A8 - 0xAB288
@@ -8729,7 +8885,19 @@ GetMapData:
     .word gFieldRenderSeasonalRecordRanges
     .incbin "baserom_us.gba", 0xB0060, 0xB0184 - 0xB0060
     .word gSavedMapFieldItemArchiveSelections
-    .incbin "baserom_us.gba", 0xB0188, 0xB1A70 - 0xB0188
+    .incbin "baserom_us.gba", 0xB0188, 0xB0214 - 0xB0188
+    .global __18WorldSpriteEffectsP14GameObjectBasei
+    .thumb_func
+__18WorldSpriteEffectsP14GameObjectBasei:
+    .incbin "baserom_us.gba", 0xB0214, 0xB0530 - 0xB0214
+    .global _._18WorldSpriteEffects
+    .thumb_func
+_._18WorldSpriteEffects:
+    .incbin "baserom_us.gba", 0xB0530, 0xB18C0 - 0xB0530
+    .global __18GameSceneWorldDataG22GameSceneWorldMapOwner
+    .thumb_func
+__18GameSceneWorldDataG22GameSceneWorldMapOwner:
+    .incbin "baserom_us.gba", 0xB18C0, 0xB1A70 - 0xB18C0
     .word gActorIndexedResourceArchive
     .word gCommonIndexedResourceArchive
     .word gWorldTelevisionProgramArchive
