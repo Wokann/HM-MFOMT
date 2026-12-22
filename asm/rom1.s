@@ -1,14 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global VarGet__12ScriptEngineUi
-    .thumb_func
-VarGet__12ScriptEngineUi:
-    .incbin "baserom_jp.gba", 0x45D80, 0x4A154 - 0x45D80
-    .global VarSet__12ScriptEngineUii
-    .thumb_func
-VarSet__12ScriptEngineUii:
-    .incbin "baserom_jp.gba", 0x4A154, 0x50410 - 0x4A154
     .global CanStoreScriptTool
     .thumb_func
 CanStoreScriptTool:
@@ -2494,7 +2486,15 @@ CountLearnedFoodRecipes__C22CookingRecipeInventory:
     .global GetLearnedFoodRecipe__C22CookingRecipeInventoryUi
     .thumb_func
 GetLearnedFoodRecipe__C22CookingRecipeInventoryUi:
-    .incbin "baserom_jp.gba", 0x9F484, 0x9F524 - 0x9F484
+    .incbin "baserom_jp.gba", 0x9F484, 0x9F508 - 0x9F484
+    .global RecordCookingAchievement__22CookingRecipeInventory
+    .thumb_func
+RecordCookingAchievement__22CookingRecipeInventory:
+    .incbin "baserom_jp.gba", 0x9F508, 0x9F518 - 0x9F508
+    .global IsCookingAchievementRecorded__C22CookingRecipeInventory
+    .thumb_func
+IsCookingAchievementRecorded__C22CookingRecipeInventory:
+    .incbin "baserom_jp.gba", 0x9F518, 0x9F524 - 0x9F518
     .global InitializeMoneyAccount
     .thumb_func
 InitializeMoneyAccount:
@@ -2548,7 +2548,11 @@ HasBeenBrushedToday__C6Animal:
     .global HasBeenTalkedTo__C6Animal
     .thumb_func
 HasBeenTalkedTo__C6Animal:
-    .incbin "baserom_jp.gba", 0x9FBE4, 0x9FC24 - 0x9FBE4
+    .incbin "baserom_jp.gba", 0x9FBE4, 0x9FC18 - 0x9FBE4
+    .global SetFestivalWinner__6Animal
+    .thumb_func
+SetFestivalWinner__6Animal:
+    .incbin "baserom_jp.gba", 0x9FC18, 0x9FC24 - 0x9FC18
     .global SetBrushed__6Animal
     .thumb_func
 SetBrushed__6Animal:
@@ -2900,7 +2904,15 @@ ClearAll__13MapPatchFlags:
     .global HasRegisteredEvents__C14GameEventState
     .thumb_func
 HasRegisteredEvents__C14GameEventState:
-    .incbin "baserom_jp.gba", 0xA0FA4, 0xA1044 - 0xA0FA4
+    .incbin "baserom_jp.gba", 0xA0FA4, 0xA0FB0 - 0xA0FA4
+    .global RegisterEventVariable__14GameEventStateUs
+    .thumb_func
+RegisterEventVariable__14GameEventStateUs:
+    .incbin "baserom_jp.gba", 0xA0FB0, 0xA0FF4 - 0xA0FB0
+    .global RemoveEventVariable__14GameEventStateUs
+    .thumb_func
+RemoveEventVariable__14GameEventStateUs:
+    .incbin "baserom_jp.gba", 0xA0FF4, 0xA1044 - 0xA0FF4
     .global IsActiveRomanceEvent__C14GameEventStateUs
     .thumb_func
 IsActiveRomanceEvent__C14GameEventStateUs:
@@ -3204,7 +3216,11 @@ ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi:
     .global GetName__C5Child
     .thumb_func
 GetName__C5Child:
-    .incbin "baserom_jp.gba", 0xA36A0, 0xA36AC - 0xA36A0
+    .incbin "baserom_jp.gba", 0xA36A0, 0xA36A4 - 0xA36A0
+    .global GetBirthday__C5Child
+    .thumb_func
+GetBirthday__C5Child:
+    .incbin "baserom_jp.gba", 0xA36A4, 0xA36AC - 0xA36A4
     .global GetAgeDays__C5Child
     .thumb_func
 GetAgeDays__C5Child:
@@ -3212,7 +3228,11 @@ GetAgeDays__C5Child:
     .global CanWalk__C5Child
     .thumb_func
 CanWalk__C5Child:
-    .incbin "baserom_jp.gba", 0xA36B4, 0xA373C - 0xA36B4
+    .incbin "baserom_jp.gba", 0xA36B4, 0xA36C0 - 0xA36B4
+    .global SetCanWalk__5Child
+    .thumb_func
+SetCanWalk__5Child:
+    .incbin "baserom_jp.gba", 0xA36C0, 0xA373C - 0xA36C0
     .global GetConstruction__C4Gotz
     .thumb_func
 GetConstruction__C4Gotz:
@@ -3279,7 +3299,15 @@ GetBachelor__C13NpcCollectionUi:
     .global GetChild__C13NpcCollection
     .thumb_func
 GetChild__C13NpcCollection:
-    .incbin "baserom_jp.gba", 0xA4F38, 0xA4F70 - 0xA4F38
+    .incbin "baserom_jp.gba", 0xA4F38, 0xA4F50 - 0xA4F38
+    .global GetUnk03_2__C13NpcCollection
+    .thumb_func
+GetUnk03_2__C13NpcCollection:
+    .incbin "baserom_jp.gba", 0xA4F50, 0xA4F58 - 0xA4F50
+    .global SetUnk03_2__13NpcCollectionUi
+    .thumb_func
+SetUnk03_2__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA4F58, 0xA4F70 - 0xA4F58
     .global GetNpcLocation__C13NpcCollectionUi
     .thumb_func
 GetNpcLocation__C13NpcCollectionUi:
@@ -5069,14 +5097,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global VarGet__12ScriptEngineUi
-    .thumb_func
-VarGet__12ScriptEngineUi:
-    .incbin "baserom_us.gba", 0x46024, 0x4A3F8 - 0x46024
-    .global VarSet__12ScriptEngineUii
-    .thumb_func
-VarSet__12ScriptEngineUii:
-    .incbin "baserom_us.gba", 0x4A3F8, 0x506B4 - 0x4A3F8
     .global CanStoreScriptTool
     .thumb_func
 CanStoreScriptTool:
@@ -7565,7 +7585,15 @@ CountLearnedFoodRecipes__C22CookingRecipeInventory:
     .global GetLearnedFoodRecipe__C22CookingRecipeInventoryUi
     .thumb_func
 GetLearnedFoodRecipe__C22CookingRecipeInventoryUi:
-    .incbin "baserom_us.gba", 0x9FA44, 0x9FAE4 - 0x9FA44
+    .incbin "baserom_us.gba", 0x9FA44, 0x9FAC8 - 0x9FA44
+    .global RecordCookingAchievement__22CookingRecipeInventory
+    .thumb_func
+RecordCookingAchievement__22CookingRecipeInventory:
+    .incbin "baserom_us.gba", 0x9FAC8, 0x9FAD8 - 0x9FAC8
+    .global IsCookingAchievementRecorded__C22CookingRecipeInventory
+    .thumb_func
+IsCookingAchievementRecorded__C22CookingRecipeInventory:
+    .incbin "baserom_us.gba", 0x9FAD8, 0x9FAE4 - 0x9FAD8
     .global InitializeMoneyAccount
     .thumb_func
 InitializeMoneyAccount:
@@ -7619,7 +7647,11 @@ HasBeenBrushedToday__C6Animal:
     .global HasBeenTalkedTo__C6Animal
     .thumb_func
 HasBeenTalkedTo__C6Animal:
-    .incbin "baserom_us.gba", 0xA01A4, 0xA01E4 - 0xA01A4
+    .incbin "baserom_us.gba", 0xA01A4, 0xA01D8 - 0xA01A4
+    .global SetFestivalWinner__6Animal
+    .thumb_func
+SetFestivalWinner__6Animal:
+    .incbin "baserom_us.gba", 0xA01D8, 0xA01E4 - 0xA01D8
     .global SetBrushed__6Animal
     .thumb_func
 SetBrushed__6Animal:
@@ -7971,7 +8003,15 @@ ClearAll__13MapPatchFlags:
     .global HasRegisteredEvents__C14GameEventState
     .thumb_func
 HasRegisteredEvents__C14GameEventState:
-    .incbin "baserom_us.gba", 0xA1564, 0xA1604 - 0xA1564
+    .incbin "baserom_us.gba", 0xA1564, 0xA1570 - 0xA1564
+    .global RegisterEventVariable__14GameEventStateUs
+    .thumb_func
+RegisterEventVariable__14GameEventStateUs:
+    .incbin "baserom_us.gba", 0xA1570, 0xA15B4 - 0xA1570
+    .global RemoveEventVariable__14GameEventStateUs
+    .thumb_func
+RemoveEventVariable__14GameEventStateUs:
+    .incbin "baserom_us.gba", 0xA15B4, 0xA1604 - 0xA15B4
     .global IsActiveRomanceEvent__C14GameEventStateUs
     .thumb_func
 IsActiveRomanceEvent__C14GameEventStateUs:
@@ -8275,7 +8315,11 @@ ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi:
     .global GetName__C5Child
     .thumb_func
 GetName__C5Child:
-    .incbin "baserom_us.gba", 0xA3C60, 0xA3C6C - 0xA3C60
+    .incbin "baserom_us.gba", 0xA3C60, 0xA3C64 - 0xA3C60
+    .global GetBirthday__C5Child
+    .thumb_func
+GetBirthday__C5Child:
+    .incbin "baserom_us.gba", 0xA3C64, 0xA3C6C - 0xA3C64
     .global GetAgeDays__C5Child
     .thumb_func
 GetAgeDays__C5Child:
@@ -8283,7 +8327,11 @@ GetAgeDays__C5Child:
     .global CanWalk__C5Child
     .thumb_func
 CanWalk__C5Child:
-    .incbin "baserom_us.gba", 0xA3C74, 0xA3CFC - 0xA3C74
+    .incbin "baserom_us.gba", 0xA3C74, 0xA3C80 - 0xA3C74
+    .global SetCanWalk__5Child
+    .thumb_func
+SetCanWalk__5Child:
+    .incbin "baserom_us.gba", 0xA3C80, 0xA3CFC - 0xA3C80
     .global GetConstruction__C4Gotz
     .thumb_func
 GetConstruction__C4Gotz:
@@ -8350,7 +8398,15 @@ GetBachelor__C13NpcCollectionUi:
     .global GetChild__C13NpcCollection
     .thumb_func
 GetChild__C13NpcCollection:
-    .incbin "baserom_us.gba", 0xA54F8, 0xA5530 - 0xA54F8
+    .incbin "baserom_us.gba", 0xA54F8, 0xA5510 - 0xA54F8
+    .global GetUnk03_2__C13NpcCollection
+    .thumb_func
+GetUnk03_2__C13NpcCollection:
+    .incbin "baserom_us.gba", 0xA5510, 0xA5518 - 0xA5510
+    .global SetUnk03_2__13NpcCollectionUi
+    .thumb_func
+SetUnk03_2__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5518, 0xA5530 - 0xA5518
     .global GetNpcLocation__C13NpcCollectionUi
     .thumb_func
 GetNpcLocation__C13NpcCollectionUi:
