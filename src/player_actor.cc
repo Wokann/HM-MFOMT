@@ -1,11 +1,60 @@
+#include "entity_auxiliary_sprites.hh"
+#include "world_prop_entities.hh"
+
+#include "money_account.hh"
+#include "rucksack.hh"
+#include "prelude.h"
+#include "map_terrain.hh"
 #include "player_actor.hh"
 #include "animal_actor.hh"
+#include "npc_entity.hh"
+#include "hardware_input.hh"
+#include "entity_actor.hh"
+#include "constants/animations.h"
+#include "constants/articles.h"
+#include "constants/calendar.h"
 #include "constants/entities.h"
+#include "constants/events.h"
+#include "constants/food.h"
+#include "constants/inventory.h"
+#include "constants/maps.h"
 #include "constants/products.h"
+#include "constants/songs.h"
+#include "constants/tools.h"
+#include "constants/vars.h"
+#include "constants/weather.h"
+#include "map_data.hh"
+#include "item.hh"
+#include "mine_item_codes.h"
+#include <stdlib.h>
+#include "game_state.hh"
+#include <string.h>
+#include "game_scene.hh"
+#include "game_scene_state.hh"
+#include "game_scene_actions.hh"
+#include "game_scene_script_queue.hh"
+#include "farmer.hh"
+#include "thumb_register_scope.h"
+#include <new>
+#include <algorithm>
 
-extern char const gPlayerActorBadAlloc[] = "bad_alloc";
+#include "mfomt_scripts.h"
+
+extern template u8 const * std::find(u8 const *, u8 const *, u8 const &);
+
+inline void PlayerSpriteSlots::Push(PlayerSpriteSlot const & slot)
+{
+        if (count < CAPACITY) {
+            new (End()) PlayerSpriteSlot(slot);
+            ++count;
+        }
+    }
 
 #include FOMT_TEXT_INCLUDE(player_actor.cc)
+
+// This contiguous block immediately precedes the existing Entity-UI data.
+// Native callers establish the widths and offsets below; unresolved fields keep
+// their original gUnk names instead of receiving speculative game meanings.
 
 extern "C" u32 const gPlayerCollisionEntitySlots[] ALIGN(4) = {
     0x00000001, 0x00000002, 0x00000003, 0x00000004, 0x00000005,
@@ -185,3 +234,860 @@ extern "C" u8 const gPlayerToolSpiralRanks[][15] ALIGN(1) = {
     { 0xD3, 0x9C, 0x9B, 0x9A, 0x99, 0x98, 0x97, 0x96, 0x95, 0x94, 0x93, 0x92, 0x91, 0x90, 0xC3 },
     { 0xD2, 0xD1, 0xD0, 0xCF, 0xCE, 0xCD, 0xCC, 0xCB, 0xCA, 0xC9, 0xC8, 0xC7, 0xC6, 0xC5, 0xC4 },
 };
+
+// Native action-state values, independent of sprite-animation resource IDs.
+static inline bool IsActionInRange(i32 state, i32 first, i32 last)
+{
+    if (state > last || state < first)
+        return false;
+    return true;
+}
+
+SeedCropId GetCropForSeed(int tool_id)
+{
+    switch (tool_id) {
+    case ITEM_TOOL_SEEDS_TURNIP: return SEED_CROP_TURNIP;
+    case ITEM_TOOL_SEEDS_POTATO: return SEED_CROP_POTATO;
+    case ITEM_TOOL_SEEDS_CUCUMBER: return SEED_CROP_CUCUMBER;
+    case ITEM_TOOL_SEEDS_STRAWBERRY: return SEED_CROP_STRAWBERRY;
+    case ITEM_TOOL_SEEDS_CABBAGE: return SEED_CROP_CABBAGE;
+    case ITEM_TOOL_SEEDS_TOMATO: return SEED_CROP_TOMATO;
+    case ITEM_TOOL_SEEDS_CORN: return SEED_CROP_CORN;
+    case ITEM_TOOL_SEEDS_ONION: return SEED_CROP_ONION;
+    case ITEM_TOOL_SEEDS_PUMPKIN: return SEED_CROP_PUMPKIN;
+    case ITEM_TOOL_SEEDS_PINEAPPLE: return SEED_CROP_PINEAPPLE;
+    case ITEM_TOOL_SEEDS_EGGPLANT: return SEED_CROP_EGGPLANT;
+    case ITEM_TOOL_SEEDS_CARROT: return SEED_CROP_CARROT;
+    case ITEM_TOOL_SEEDS_SWEET_POTATO: return SEED_CROP_SWEET_POTATO;
+    case ITEM_TOOL_SEEDS_SPINACH: return SEED_CROP_SPINACH;
+    case ITEM_TOOL_SEEDS_GREEN_PEPPER: return SEED_CROP_GREEN_PEPPER;
+    case ITEM_TOOL_SEEDS_GRASS: return SEED_CROP_GRASS;
+    case ITEM_TOOL_SEEDS_MOON_DROP: return SEED_CROP_MOON_DROP;
+    case ITEM_TOOL_SEEDS_PINK_CAT: return SEED_CROP_PINK_CAT;
+    case ITEM_TOOL_SEEDS_MAGIC:
+    {
+        // Preserve the original random arithmetic and byte-sized choice.
+        u8 choice = rand() % 1000 / 10;
+        if (choice <= 4)
+            return SEED_CROP_MAGIC_RED;
+        return SEED_CROP_MAGIC_BLUE;
+    }
+    case ITEM_TOOL_SEEDS_TOY_FLOWER: return SEED_CROP_TOY_FLOWER;
+    default: return SEED_CROP_WEEDS;
+    }
+}
+
+u32 AccumulateMaxWateringCanTier(u32 max_tier, Tool const & tool)
+{
+    u32 tier;
+    switch (tool.GetId()) {
+    case ITEM_TOOL_WATERING_CAN_IRON: tier = 0; break;
+    case ITEM_TOOL_WATERING_CAN_COPPER: tier = 1; break;
+    case ITEM_TOOL_WATERING_CAN_SILVER: tier = 2; break;
+    case ITEM_TOOL_WATERING_CAN_GOLD: tier = 3; break;
+    case ITEM_TOOL_WATERING_CAN_MYSTRILE: tier = 4; break;
+    case ITEM_TOOL_WATERING_CAN_CURSED:
+    case ITEM_TOOL_WATERING_CAN_BLESSED: tier = 5; break;
+    case ITEM_TOOL_WATERING_CAN_MYTHIC: tier = 6; break;
+    default: return max_tier;
+    }
+    if (tier > max_tier)
+        max_tier = tier;
+    return max_tier;
+}
+
+extern "C" Vec2 GetTerrainEscapeOffset(MapTerrainView const & map, Box const & box)
+{
+    bool probe_result = IsMapTerrainBoxBlocked(map, box);
+    if (probe_result) {
+        enum { TILE_PIXELS = 8 };
+        i32 const up = ~((box.y2 - 1) & (TILE_PIXELS - 1));
+        i32 const down = TILE_PIXELS - (box.y1 & (TILE_PIXELS - 1));
+        i32 const left = ~((box.x2 - 1) & (TILE_PIXELS - 1));
+        i32 const right = TILE_PIXELS - (box.x1 & (TILE_PIXELS - 1));
+
+        if (!IsMapTerrainBoxBlocked(map, box.Moved(0, up)))
+            return Vec2(0, up);
+        if (!IsMapTerrainBoxBlocked(map, box.Moved(0, down)))
+            return Vec2(0, down);
+        if (!IsMapTerrainBoxBlocked(map, box.Moved(left, 0)))
+            return Vec2(left, 0);
+        if (!IsMapTerrainBoxBlocked(map, box.Moved(right, 0)))
+            return Vec2(right, 0);
+        if (!IsMapTerrainBoxBlocked(map, box.Moved(left, up)))
+            return Vec2(left, up);
+        if (!IsMapTerrainBoxBlocked(map, box.Moved(right, up)))
+            return Vec2(right, up);
+        if (!IsMapTerrainBoxBlocked(map, box.Moved(left, down)))
+            return Vec2(left, down);
+        probe_result = !IsMapTerrainBoxBlocked(map, box.Moved(right, down));
+        if (probe_result)
+            return Vec2(right, down);
+    }
+    // The original-box check or the last escape probe yielded zero.
+    return Vec2(probe_result, probe_result);
+}
+
+extern "C" void PlayerActorConstructionHook(PlayerActor * self);
+
+enum { NO_SELECTED_ANIMAL = 100 };
+
+PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
+    : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
+      action_state(0), action_timer(0), movement_mode(0), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
+      tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
+      caught_fish(gText_NotAvailable), action_had_effect(0), whistle_targets(0), holding_tool(false),
+      tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
+      unk_A4(1), empty_handed_idle_frames(0), presented_item_kind(HELD_ITEM_KIND_NONE),
+      presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
+      selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
+      action_active(0), unk_C1(0),
+      update_suspended(false), condition_action(0), footstep_frames(0), item_landing_input_delay(0),
+      unk_C6(1)
+{
+    PlayerActorConstructionHook(this);
+    SetAnimIfChanged(static_cast<u16>(SelectActionAnimation()));
+}
+
+PlayerActor::~PlayerActor()
+{
+    SetFarmerLocation(*farmer, GetLocation());
+
+    HeldItem const & held = farmer->held_item;
+    if (!IsHeldItemEmpty(&held)) {
+        switch (held.GetKind()) {
+        case HELD_ITEM_KIND_FOOD:
+        case HELD_ITEM_KIND_ACTOR_GRAPHIC:
+            break;
+        case HELD_ITEM_KIND_ARTICLE:
+            if (held.GetArticle().GetId() == ITEM_ARTICLE_BALL)
+                save_image->ball_location = AEntity::GetLocation();
+            break;
+        case HELD_ITEM_KIND_DOG:
+            save_image->dog.SetLocation(GetLocation());
+            break;
+        case HELD_ITEM_KIND_CHICKEN: {
+            Chicken * chicken = save_image->farm.coop.GetChicken(GetHeldChickenSlot(&held));
+            if (chicken != nullptr)
+                chicken->SetLocation(GetLocation());
+            break;
+        }
+        case HELD_ITEM_KIND_BASKET:
+            save_image->shipping_basket.SetLocation(AEntity::GetLocation());
+            break;
+        }
+    }
+}
+
+EntityVisualController * PlayerActor::CreateVisualController()
+{
+    u32 priority = 2;
+    if (location_map == MAP_MINERAL_CLINIC_1F) {
+        u32 collapse_state = save_image->event_state.player_collapse_recovery_event_state;
+        if (collapse_state == EVENT_LIFECYCLE_IN_PROGRESS)
+            priority = 1;
+    }
+    SetObjPriority(priority);
+    return new PlayerSpriteController(this);
+}
+
+void PlayerActor::vfunc_10()
+{
+    AEntity::vfunc_10();
+    RefreshHeldItemGraphic();
+}
+
+Box PlayerActor::GetBox() const
+{
+    if (IsRidingHorse())
+    {
+        Box bounds(-7, -9, 7, 5, x_q16 >> 16, y_q16 >> 16);
+        return bounds;
+    }
+    else
+    {
+        Box bounds = AActorEntity::GetBox();
+        return bounds;
+    }
+}
+
+void PlayerActor::SuspendNormalUpdates()
+{
+    normal_update_suspended = true;
+    StopActorSpriteEffect(*this);
+}
+
+void PlayerActor::ResumeNormalUpdates()
+{
+    normal_update_suspended = false;
+    StopActorSpriteEffect(*this);
+}
+
+void PlayerActor::vfunc_A4()
+{
+    action_state = 0;
+    movement_mode = 0;
+    empty_handed_idle_frames = 0;
+}
+
+void PlayerActor::EnterHotSpringBathingState()
+{
+    action_state = 8;
+    action_timer = 0xFF;
+}
+
+void PlayerActor::ExitHotSpringBathingState()
+{
+    action_state = 0;
+}
+
+bool PlayerActor::IsClockPausedByAction()
+{
+    if (!IsNormalUpdateSuspended())
+        return IsActionInRange(action_state, 0x24, 0x2A);
+    return false;
+}
+
+static inline void MoveTerrainProbeBoxX(Box & box, i32 step)
+{
+    box.x1 += step;
+    box.x2 += step;
+}
+
+static inline void MoveTerrainProbeBoxY(Box & box, i32 step)
+{
+    box.y1 += step;
+    box.y2 += step;
+}
+
+extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player);
+
+struct PlayerStepCorners {
+    enum { CAPACITY = 4 };
+
+    u32 count;
+    u8 storage[CAPACITY * sizeof(Vec2)] ALIGN(__alignof__(Vec2));
+
+    Vec2 * Begin()
+    {
+        return reinterpret_cast<Vec2 *>(storage);
+    }
+
+    Vec2 * End()
+    {
+        return reinterpret_cast<Vec2 *>(storage + count * sizeof(Vec2));
+    }
+
+    void Append(Vec2 const & corner)
+    {
+        if (count < CAPACITY) {
+            Vec2 * slot = End();
+            std::construct(slot, corner);
+            ++count;
+        }
+    }
+};
+
+struct PlayerUpdateFrame {
+    PlayerStepCorners corners;
+    MapTerrainView terrain_result;
+    Box returned_box;
+    Box bounds;
+    u8 corner_inputs[8][sizeof(Vec2)] ALIGN(__alignof__(Vec2));
+    GameSceneScriptRequest request;
+
+    explicit PlayerUpdateFrame(PlayerActor const & player)
+        : returned_box(player.GetBox()), bounds(returned_box) {}
+};
+
+static inline Vec2 * ConstructPlayerStepCorner(void * storage, i32 x, i32 y)
+{
+    return new (storage) Vec2(x, y);
+}
+
+void PlayerActor::Update(EntityUpdateContext const & context)
+{
+    UpdateAction(context.input, context.minute_advanced);
+    UpdatePlayerMovementAndCollision(this);
+
+    u32 animation = static_cast<u16>(SelectActionAnimation());
+    if (anim_id != animation)
+        SetAnim(animation);
+    if (animation_countdown)
+        animation_countdown--;
+    else
+        animation_countdown = animation_reload;
+    if (unk_10.Get())
+        unk_10.Get()->Update();
+
+    if ((x_speed_q16 || y_speed_q16) && action_state != 0x35) {
+        PlayerUpdateFrame frame(*this);
+        Box const & bounds = frame.bounds;
+        frame.corners.count = 0;
+        switch (facing) {
+        case FACING_DOWN:
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[0], bounds.x1, bounds.y2 - 1));
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[1], bounds.x2 - 1, bounds.y2 - 1));
+            break;
+        case FACING_UP:
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[2], bounds.x1, bounds.y1));
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[3], bounds.x2 - 1, bounds.y1));
+            break;
+        case FACING_LEFT:
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[4], bounds.x1, bounds.y1));
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[5], bounds.x1, bounds.y2 - 1));
+            break;
+        case FACING_RIGHT:
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[6], bounds.x2 - 1, bounds.y1));
+            frame.corners.Append(*ConstructPlayerStepCorner(
+                frame.corner_inputs[7], bounds.x2 - 1, bounds.y2 - 1));
+            break;
+        }
+
+        GameObject * world;
+        {
+            u32 map_id = location_map;
+            // Keep the world address separate from the terrain result slot.
+            do {
+                world = GetGameWorld(*this);
+            } while (0);
+            new (&frame.terrain_result) MapTerrainView(world->GetMapTerrain(map_id));
+        }
+
+        MapTerrainView const & terrain = frame.terrain_result;
+        u32 corner_index = 0;
+        FieldRenderTileAttributes const * attributes;
+        u32 width;
+        Vec2 * corner;
+        if (corner_index < frame.corners.count) {
+            attributes = terrain.attributes;
+            width = terrain.width;
+            corner = frame.corners.Begin();
+        }
+        while (corner_index < frame.corners.count) {
+            i32 x = corner->x >> 3;
+            i32 y = corner->y >> 3;
+            FieldRenderTileAttributes const * tile;
+            if (attributes && static_cast<u32>(x) <= width &&
+                static_cast<u32>(y) <= terrain.height) {
+                u8 const * indices = terrain.indices;
+                u32 offset = y * width + x;
+                if (indices)
+                    offset = indices[offset];
+                // Keep the selected tile in the original Thumb register.
+                THUMB_REGISTER_SCOPE(2, tile = attributes + offset);
+            } else {
+                tile = nullptr;
+            }
+            if (tile && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK)) {
+                {
+                    world->QueueScript(frame.request.Assign(tile->fields.step_script_id, 0), 0);
+                }
+                break;
+            }
+            corner++;
+            corner_index++;
+        }
+        Vec2 * end = frame.corners.End();
+        Vec2 * begin = frame.corners.Begin();
+        destroy_ptrs(begin, end);
+    }
+
+    if (context.minute_advanced) {
+        ToolStack const & held_tool = save_image->farmer.held_tool;
+        if (!held_tool.IsEmpty()) {
+            Tool const goddess = held_tool.GetTool();
+            if (goddess.GetId() == ITEM_TOOL_GEM_GODDESS)
+                ChangeStaminaAndFatigue(1, 0);
+        }
+        if (!held_tool.IsEmpty()) {
+            Tool const kappa = held_tool.GetTool();
+            if (kappa.GetId() == ITEM_TOOL_GEM_KAPPA && func_0800EE2C(save_image->farmer))
+                ChangeStaminaAndFatigue(0, -1);
+        }
+    }
+}
+
+void PlayerActor::UpdateWhileSuspended(EntityUpdateContext const & context)
+{
+    unk_C1 = 0;
+    if (!update_suspended) {
+        if (action_active) {
+            UpdateAction(nullptr, false);
+            u16 animation = static_cast<u16>(SelectActionAnimation());
+            if (anim_id != animation)
+                SetAnim(animation);
+        }
+        AActorEntity::UpdateWhileSuspended(context);
+    }
+}
+
+bool PlayerActor::ChangeStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta)
+{
+    if (save_image->scripted_npc_control != 0)
+        return false;
+    PlayerSpriteController * visual = static_cast<PlayerSpriteController *>(unk_10.Get());
+    if (visual != nullptr)
+        visual->palette_refresh_requested = 1;
+    u32 stamina_before = GetFarmerStamina(*farmer);
+    u32 maximum_stamina = GetFarmerMaxStamina(*farmer);
+    AdjustFarmerStamina(*farmer, stamina_delta);
+    u32 stamina = GetFarmerStamina(*farmer);
+    u32 fatigue_before = GetFarmerFatigue(*farmer);
+    AdjustFarmerFatigue(*farmer, fatigue_delta);
+    u32 fatigue = GetFarmerFatigue(*farmer);
+    if (stamina_delta > 0 || fatigue_delta < 0) {
+        switch (condition_action) {
+        case PLAYER_CONDITION_STAMINA_HALF:
+            if (stamina > maximum_stamina / 2)
+                condition_action = 0;
+            break;
+        case PLAYER_CONDITION_STAMINA_FIFTH:
+            if (stamina > maximum_stamina / 5)
+                condition_action = 0;
+            break;
+        case PLAYER_CONDITION_STAMINA_TWENTIETH:
+            if (stamina > maximum_stamina / 20)
+                condition_action = 0;
+            break;
+        case PLAYER_CONDITION_STAMINA_EMPTY:
+            if (stamina != 0)
+                condition_action = 0;
+            break;
+        case PLAYER_CONDITION_FATIGUE_HALF:
+            if (fatigue <= 49)
+                condition_action = 0;
+            break;
+        case PLAYER_CONDITION_FATIGUE_HIGH:
+            if (fatigue <= 79)
+                condition_action = 0;
+            break;
+        case PLAYER_CONDITION_FATIGUE_MAX:
+            if (fatigue != 100)
+                condition_action = 0;
+            break;
+        }
+    }
+    if (fatigue_before != 100 && fatigue == 100) {
+        condition_action = PLAYER_CONDITION_FATIGUE_MAX;
+        return true;
+    }
+    if (fatigue_before <= 79 && fatigue > 79)
+        condition_action = PLAYER_CONDITION_FATIGUE_HIGH;
+    else if (fatigue_before <= 49 && fatigue > 49)
+        condition_action = PLAYER_CONDITION_FATIGUE_HALF;
+    else if (stamina_before != 0 && stamina == 0)
+        condition_action = PLAYER_CONDITION_STAMINA_EMPTY;
+    else if (stamina_before > maximum_stamina / 20 && stamina <= maximum_stamina / 20)
+        condition_action = PLAYER_CONDITION_STAMINA_TWENTIETH;
+    else if (stamina_before > maximum_stamina / 5 && stamina <= maximum_stamina / 5)
+        condition_action = PLAYER_CONDITION_STAMINA_FIFTH;
+    else if (stamina_before > maximum_stamina / 2 && stamina <= maximum_stamina / 2)
+        condition_action = PLAYER_CONDITION_STAMINA_HALF;
+    return false;
+}
+
+u32 PlayerActor::FindUnblockedTerrainStepX(MapTerrainView const & map, Box const & bounds,
+    i32 step, u32 max_steps)
+{
+    Box moved = bounds;
+    u32 count;
+    for (count = 1; count <= max_steps; ++count) {
+        MoveTerrainProbeBoxX(moved, step);
+        if (!IsMapTerrainBoxBlocked(map, moved))
+            break;
+    }
+    return count;
+}
+
+u32 PlayerActor::FindUnblockedTerrainStepY(MapTerrainView const & map, Box const & bounds,
+    i32 step, u32 max_steps)
+{
+    Box moved = bounds;
+    u32 count;
+    for (count = 1; count <= max_steps; ++count) {
+        MoveTerrainProbeBoxY(moved, step);
+        if (!IsMapTerrainBoxBlocked(map, moved))
+            break;
+    }
+    return count;
+}
+
+extern "C" bool CanPlayerLeapFromFarmField(PlayerActor const *,
+    MapTerrainView const & terrain, i32 direction, Box const & bounds)
+{
+    Box field(272, 176, Farm::FIELD_WIDTH * 16, Farm::FIELD_HEIGHT * 16, 1);
+    if (field.Overlaps(bounds)) {
+        switch (direction) {
+        case FACING_DOWN:
+            if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(0, bounds.y2 - bounds.y1 + 16)))
+                return true;
+            break;
+        case FACING_UP:
+            if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(0, -(bounds.y2 - bounds.y1 + 16))))
+                return true;
+            break;
+        case FACING_LEFT:
+            if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(-(bounds.x2 - bounds.x1 + 16), 0)))
+                return true;
+            break;
+        case FACING_RIGHT:
+            if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(bounds.x2 - bounds.x1 + 16, 0)))
+                return true;
+            break;
+        }
+    }
+    return false;
+}
+
+static inline void SetTerrainSlideBox(i32 x1, i32 y1, i32 x2, i32 y2,
+    i32 dx, i32 dy, Box & result)
+{
+    result.x1 = dx + x1;
+    result.y1 = dy + y1;
+    result.x2 = dx + x2;
+    result.y2 = dy + y2;
+}
+
+extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction, i32 distance)
+{
+    enum { MaxSlideProbe = 8, MaxSlideBeforeJump = 3 };
+
+    i32 clipped;
+    // Keep the probe boxes in the original Thumb stack order.
+    Box leading_probe;
+    Box upper_probe;
+    Box left_probe;
+    Box right_probe;
+    Box lower_probe;
+    Box * probe;
+
+    u32 remaining = distance;
+    i32 map_id = player->location_map;
+    MapTerrainView terrain = GetGameWorld(*player)->GetMapTerrain(map_id);
+    // Retain the terrain result address across the four clip paths.
+    MapTerrainView const * map = &terrain;
+    i32 x = player->GetQ16X() >> 16;
+    i32 y = player->GetQ16Y() >> 16;
+    Box bounds = player->GetBox();
+    switch (direction) {
+    case FACING_DOWN:
+        clipped = remaining;
+        ClipMapTerrainMovement(*map, bounds, &clipped, nullptr, nullptr, nullptr);
+        if (clipped != 0) {
+            i32 delta = clipped;
+            y += delta;
+            bounds.y1 += delta;
+            bounds.y2 += delta;
+            i32 advanced = clipped;
+            if (advanced < 0)
+                advanced = -advanced;
+            remaining -= advanced;
+        }
+        break;
+    case FACING_UP:
+        clipped = -remaining;
+        ClipMapTerrainMovement(*map, bounds, nullptr, &clipped, nullptr, nullptr);
+        if (clipped != 0) {
+            i32 delta = clipped;
+            y += delta;
+            bounds.y1 += delta;
+            bounds.y2 += delta;
+            i32 advanced = clipped;
+            if (advanced < 0)
+                advanced = -advanced;
+            remaining -= advanced;
+        }
+        break;
+    case FACING_LEFT:
+        clipped = -remaining;
+        ClipMapTerrainMovement(*map, bounds, nullptr, nullptr, &clipped, nullptr);
+        if (clipped != 0) {
+            i32 delta = clipped;
+            x += delta;
+            bounds.x1 += delta;
+            bounds.x2 += delta;
+            i32 advanced = clipped;
+            if (advanced < 0)
+                advanced = -advanced;
+            remaining -= advanced;
+        }
+        break;
+    case FACING_RIGHT:
+        clipped = remaining;
+        ClipMapTerrainMovement(*map, bounds, nullptr, nullptr, nullptr, &clipped);
+        if (clipped != 0) {
+            i32 delta = clipped;
+            x += delta;
+            bounds.x1 += delta;
+            bounds.x2 += delta;
+            i32 advanced = clipped;
+            if (advanced < 0)
+                advanced = -advanced;
+            remaining -= advanced;
+        }
+        break;
+    default:
+        return;
+    }
+    // Probe perpendicular to the intended direction only if clipping left some movement.
+    if (remaining != 0) {
+        i32 slide_direction = direction;
+        u32 slide_distance = 0;
+        leading_probe = bounds;
+
+        switch (slide_direction) {
+        case FACING_DOWN:
+            probe = &leading_probe;
+            ++probe->y1;
+            ++probe->y2;
+            break;
+        case FACING_UP:
+            probe = &leading_probe;
+            --probe->y1;
+            --probe->y2;
+            break;
+        case FACING_LEFT:
+            MoveTerrainProbeBoxX(leading_probe, -1);
+            break;
+        case FACING_RIGHT:
+            probe = &leading_probe;
+            ++probe->x1;
+            ++probe->x2;
+            break;
+        }
+        // Keep the low-byte collision result test used by the original Thumb code.
+        switch (direction) {
+        case FACING_DOWN:
+        case FACING_UP: {
+            u32 across_left = player->FindUnblockedTerrainStepX(*map, leading_probe, -1, MaxSlideProbe);
+            slide_distance = across_left;
+            if (across_left <= MaxSlideProbe) {
+                i32 left_offset = -static_cast<i32>(across_left);
+                // Keep the collision-box source and offsets in the original registers.
+                THUMB_REGISTER_SCOPE(2, {
+                    Box const & source = bounds;
+                    SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
+                        left_offset, 0, left_probe);
+                });
+                if ((IsMapTerrainBoxBlocked(*map, left_probe) ^ 1) << 24) {
+                    slide_direction = FACING_LEFT;
+                    break;
+                }
+            }
+            u32 across_right = player->FindUnblockedTerrainStepX(*map, leading_probe, 1, MaxSlideProbe);
+            slide_distance = across_right;
+            if (across_right <= MaxSlideProbe) {
+                Box const & source = bounds;
+                SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
+                    slide_distance, 0, right_probe);
+                if ((IsMapTerrainBoxBlocked(*map, right_probe) ^ 1) << 24)
+                    slide_direction = FACING_RIGHT;
+            }
+            break;
+        }
+        case FACING_LEFT:
+        case FACING_RIGHT: {
+            u32 across_up = player->FindUnblockedTerrainStepY(*map, leading_probe, -1, MaxSlideProbe);
+            slide_distance = across_up;
+            if (across_up <= MaxSlideProbe) {
+                i32 up_offset = -static_cast<i32>(across_up);
+                Box const & source = bounds;
+                SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
+                    0, up_offset, upper_probe);
+                if ((IsMapTerrainBoxBlocked(*map, upper_probe) ^ 1) << 24) {
+                    slide_direction = FACING_UP;
+                    break;
+                }
+            }
+            u32 across_down = player->FindUnblockedTerrainStepY(*map, leading_probe, 1, MaxSlideProbe);
+            slide_distance = across_down;
+            if (across_down <= MaxSlideProbe) {
+                Box const & source = bounds;
+                SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
+                    0, slide_distance, lower_probe);
+                if ((IsMapTerrainBoxBlocked(*map, lower_probe) ^ 1) << 24)
+                    slide_direction = FACING_DOWN;
+            }
+            break;
+        }
+        }
+        if ((slide_direction == direction || slide_distance > MaxSlideBeforeJump) &&
+            map_id == MAP_FARM && player->movement_mode == 2 &&
+            CanPlayerLeapFromFarmField(player, *map, direction, bounds)) {
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
+                AUDIO_SFX_ENTER_HOT_SPRING);
+            i32 jump_distance = 0;
+            i32 landing = 0;
+            switch (direction) {
+            case FACING_DOWN:
+                jump_distance = bounds.y2 - bounds.y1 + 16;
+                landing = y + jump_distance;
+                break;
+            case FACING_UP:
+                jump_distance = -(bounds.y2 - bounds.y1 + 16);
+                landing = y + jump_distance;
+                break;
+            case FACING_LEFT:
+                jump_distance = -(bounds.x2 - bounds.x1 + 16);
+                landing = x + jump_distance;
+                break;
+            case FACING_RIGHT:
+                jump_distance = bounds.x2 - bounds.x1 + 16;
+                landing = x + jump_distance;
+                break;
+            }
+            u8 action = player->action_state;
+            if (action == 0) {
+                player->action_state = 0x2C;
+                player->action_move_speed_q16 = jump_distance * 0x1000;
+                player->field_jump_landing_pixel = landing;
+            } else if (action == 7) {
+                player->action_state = 0x2D;
+                player->action_move_speed_q16 = (jump_distance * 0x10000) / 12;
+                player->field_jump_landing_pixel = landing;
+            }
+        } else if (slide_direction != direction) {
+            u32 side_step = std::min(slide_distance, remaining);
+            switch (slide_direction) {
+            case FACING_DOWN:
+                y += side_step;
+                break;
+            case FACING_UP:
+                y -= side_step;
+                break;
+            case FACING_LEFT:
+                x -= side_step;
+                break;
+            case FACING_RIGHT:
+                x += side_step;
+                break;
+            }
+        }
+    }
+    player->x_q16 = static_cast<u32>(x) << 16;
+    player->y_q16 = static_cast<u32>(y) << 16;
+}
+
+void PlayerActor::CycleRucksackWhileHolding(bool front)
+{
+    u32 cycles;
+    if (!front)
+        cycles = CycleFarmerItemBackward(*farmer);
+    else
+        cycles = CycleFarmerItemForward(*farmer);
+    if (cycles != 0) {
+        action_state = 0x13;
+        HideHeldGraphic();
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+    }
+}
+
+void PlayerActor::CycleRucksackWhileEmptyHanded(bool front)
+{
+    u32 cycles;
+    if (!front)
+        cycles = CycleFarmerItemBackward(*farmer);
+    else
+        cycles = CycleFarmerItemForward(*farmer);
+    if (cycles != 0) {
+        RefreshHeldItemGraphic();
+        action_state = 0x14;
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+    }
+}
+
+void PlayerActor::StoreHeldItemInRucksack()
+{
+    RucksackItem item = MakeRucksackItemFromHeldItem(&farmer->held_item);
+    if (!item.IsEmpty()) {
+        u32 slot = farmer->rucksack.GetFirstFreeItemSlot();
+        if (slot != static_cast<u32>(-1)) {
+            farmer->rucksack.GetItemAt(slot) = item;
+            ::ClearHeldItem(&farmer->held_item);
+            action_state = 0x12;
+            HideHeldGraphic();
+            GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+        } else {
+            action_state = 4;
+        }
+    } else {
+        action_state = 0;
+    }
+}
+
+bool PlayerActor::IsSelectedToolCursed() const
+{
+    ToolStack const & selected = farmer->held_tool;
+    if (!selected.IsEmpty()) {
+        Tool tool = farmer->GetUpgradedTool(selected.GetTool());
+        switch (tool.GetId()) {
+        case ITEM_TOOL_SICKLE_CURSED:
+        case ITEM_TOOL_HOE_CURSED:
+        case ITEM_TOOL_AXE_CURSED:
+        case ITEM_TOOL_HAMMER_CURSED:
+        case ITEM_TOOL_WATERING_CAN_CURSED:
+        case ITEM_TOOL_FISHING_ROD_CURSED:
+            return true;
+        }
+    }
+    return false;
+}
+
+void PlayerActor::CycleSelectedTool(bool front)
+{
+    if (IsSelectedToolCursed()) {
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_INCORRECT_ANSWER);
+        action_state = 0;
+    } else {
+        u32 cycles;
+        if (!front)
+            cycles = CycleFarmerToolBackward(*farmer);
+        else
+            cycles = CycleFarmerToolForward(*farmer);
+        if (cycles != 0) {
+            action_state = 0x15;
+            action_timer = 20;
+            ShowSelectedToolGraphic();
+            GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
+        }
+    }
+}
+
+bool PlayerActor::IsOnOverworld() const
+{
+    i32 map = GetMap();
+    if (map <= static_cast<i32>(MAP_MOTHERS_HILL_SUMMIT))
+        return true;
+    return false;
+}
+
+u32 PlayerActor::GetToolFatiguePenalty() const
+{
+    u32 penalty = 0;
+    if (IsOnOverworld()) {
+        u32 weather = save_image->clock.weather_today;
+        if (weather == WEATHER_RAIN || weather == WEATHER_SNOW)
+            penalty = 1;
+    }
+    GameTime time = save_image->clock.calendar.time;
+    if (time.clock_hour > 21)
+        ++penalty;
+    if (time.clock_hour <= 5)
+        penalty += 2;
+    if (GetFarmerStamina(*farmer) == 0)
+        penalty += 2;
+    if (IsSelectedToolCursed())
+        penalty += 10;
+    return penalty;
+}
+
+extern "C" bool GivePlayerTool(PlayerActor *, Tool const &);
+extern "C" void GivePlayerMoney(PlayerActor *, u32 amount);

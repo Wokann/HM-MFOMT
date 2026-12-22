@@ -4,13 +4,69 @@
 #include "entity_actor.hh"
 #include "utility/vec2.hh"
 
-struct GameObject;
 struct PlayerActor;
 struct GameStateSaveImage;
 struct RucksackItem;
 struct Food;
 struct FishingCatchResult;
 
+// Ordinary inline storage helpers do not own out-of-line definitions.
+
+struct PlayerSpriteSlot {
+    PlayerSpriteSlot(IndexedResourceProvider * resource, GameObject * world)
+        : active(false), sprite(resource, 0, world, 0, 18, false), position(0, 0)
+    {
+    }
+
+    bool active;
+    GameSceneIndexedSprite sprite;
+    // Native insertion captures the player's signed Q16 integer coordinates.
+    Vec2 position;
+
+    void Update()
+    {
+        if (active) {
+            IndexedResourceUpdateResult const & result = sprite.UpdateAnimation();
+            if (result.flags.wrapped)
+                active = false;
+        }
+    }
+};
+
+// Only the first count records are live. Insertion constructs one record;
+// unused capacity never constructs or destroys a graphics resource.
+struct PlayerSpriteSlots {
+    PlayerSpriteSlots() : count(0) {}
+
+    enum { CAPACITY = 6 };
+    u32 count;
+    u32 storage[CAPACITY * sizeof(PlayerSpriteSlot) / sizeof(u32)];
+
+    PlayerSpriteSlot * Data()
+    {
+        return reinterpret_cast<PlayerSpriteSlot *>(storage);
+    }
+    PlayerSpriteSlot * End()
+    {
+        return &reinterpret_cast<PlayerSpriteSlot *>(storage)[count];
+    }
+    PlayerSpriteSlot & operator[](u32 index)
+    {
+        return Data()[index];
+    }
+    ~PlayerSpriteSlots()
+    {
+        PlayerSpriteSlot * last = End();
+        PlayerSpriteSlot * first = Data();
+        while (first != last) {
+            first->~PlayerSpriteSlot();
+            ++first;
+        }
+    }
+    void Push(PlayerSpriteSlot const & slot);
+};
+
+// Character and sprite controller lifetimes share this implementation unit.
 #pragma interface "player_actor_lifetimes.hh"
 // The native ordinary-player base adds 29 pure virtual operations to AActorEntity.
 // Its constructor restores the saved actor location. Unknown byte flags retain
@@ -51,5 +107,41 @@ struct PlayerActorBase : AActorEntity {
     /* vt+A8 */ virtual void EnterHotSpringBathingState() = 0;
     /* vt+AC */ virtual void ExitHotSpringBathingState() = 0;
 };
+
+
+struct FarmingTutorialWorldBase;
+
+#pragma interface "player_actor_lifetimes.hh"
+
+// The tutorial script VM addresses these five operations on entity 94.
+// Its ordinary player counterpart has a different, larger virtual interface.
+struct FarmingTutorialPlayerBase : AActorEntity {
+    FarmingTutorialPlayerBase(FarmingTutorialWorldBase * world);
+
+    /* vt+3C */ virtual bool IsActionActive() const = 0;
+    /* vt+40 */ virtual void ShowHoldingTool(i32 tool_id) = 0;
+    /* vt+44 */ virtual void BeginHoldingGraphic(u16 resource_index, bool alternate_archive) = 0;
+    /* vt+48 */ virtual void ThrowHeldItem() = 0;
+    /* vt+4C */ virtual void UseHeldItem() = 0;
+};
+
+#pragma interface "player_actor_lifetimes.hh"
+struct PlayerSpriteController : EntitySpriteController {
+    PlayerSpriteController(PlayerActor * player);
+
+    void RequestPaletteRefresh();
+    void SetActorResource(u32 index);
+    void SetItemResource(u32 index);
+
+    virtual void Update();
+    virtual void Draw(EntityDrawContext const & context);
+
+    GameSceneIndexedSprite held_actor_sprite;
+    PlayerSpriteSlots footprints;
+    u8 next_footprint;
+    u8 palette_refresh_requested;
+};
+
+
 
 #endif // PLAYER_ACTOR_LIFETIMES_HH

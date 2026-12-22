@@ -3,7 +3,12 @@
 
 #include "prelude.h"
 #include "constants/fishing.h"
+#include "rucksack_item.hh"
 #include "fishing_area.hh"
+
+struct Location;
+struct GameTime;
+struct GameStateSaveImage;
 
 enum FishingCatchCategory {
     FISHING_CATCH_NONE,
@@ -14,8 +19,31 @@ enum FishingCatchCategory {
     FISHING_CATCH_CATEGORY_COUNT,
 };
 
+struct FishingAttemptParameters {
+    // Native assignments update the two halves of one word.
+    u32 bite_delay_frames : 16;
+    u32 reaction_window_frames : 16;
+    i32 area;
+};
+
 // The default text has one definition in the fishing implementation.
 extern char const gText_Fishing_NoCatch[];
+
+struct FishingCatchResult {
+    // The native selector constructs this empty result before choosing a catch.
+    explicit FishingCatchResult(char const * empty_name = gText_Fishing_NoCatch)
+        : name(empty_name),
+          size(0), item(), power_berry(false), king_fish(false),
+          king_fish_record(FISHING_RECORD_COUNT), new_size_record(false) {}
+
+    char const * name;
+    u16 size;
+    RucksackItem item;
+    bool power_berry;
+    bool king_fish;
+    i32 king_fish_record;
+    bool new_size_record;
+};
 
 // One record per FishingRecordId. The native reader uses a 32-byte stride.
 // The old ARM ABI rounds these 30 bytes to 32; the tail is padding.
@@ -28,9 +56,15 @@ struct FishingCatchConfiguration {
     i8 rod_level_by_season[4][FISHING_AREA_COUNT];
 };
 
+EXTERN_C
+FishingAttemptParameters GetFishingAttemptParameters(Location const & location, GameTime const & time);
+FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, GameStateSaveImage * save);
+EXTERN_C_END
+
 extern u32 const gFishingCatchArticleIds[];
 extern u16 const gFishingBiteDelaySeconds[][4];
 extern i8 const gFishingCatchCategoryWeights[FISHING_AREA_COUNT][FISHING_CATCH_CATEGORY_COUNT];
 extern FishingCatchConfiguration const gFishingCatchConfigurations[];
+
 
 #endif // FISHING_HH

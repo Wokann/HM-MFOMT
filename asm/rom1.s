@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x245DC, 0x26570 - 0x245DC
+    .incbin "baserom_jp.gba", 0x25B50, 0x26570 - 0x25B50
     .word gPlayerToolChargeAnimations
     .incbin "baserom_jp.gba", 0x26574, 0x26A5C - 0x26574
     .word gPlayerToolChargeAnimations
@@ -27,13 +27,29 @@
     .word gPlayerToolChargeAnimations
     .incbin "baserom_jp.gba", 0x29D00, 0x2A1D4 - 0x29D00
     .word gPlayerToolChargeAnimations
-    .incbin "baserom_jp.gba", 0x2A1D8, 0x2ABFC - 0x2A1D8
+    .incbin "baserom_jp.gba", 0x2A1D8, 0x2A564 - 0x2A1D8
+    .global ShowSelectedToolGraphic__11PlayerActor
+    .thumb_func
+ShowSelectedToolGraphic__11PlayerActor:
+    .incbin "baserom_jp.gba", 0x2A564, 0x2A5DC - 0x2A564
+    .global RefreshHeldItemGraphic__11PlayerActor
+    .thumb_func
+RefreshHeldItemGraphic__11PlayerActor:
+    .incbin "baserom_jp.gba", 0x2A5DC, 0x2A82C - 0x2A5DC
+    .global HideHeldGraphic__11PlayerActor
+    .thumb_func
+HideHeldGraphic__11PlayerActor:
+    .incbin "baserom_jp.gba", 0x2A82C, 0x2ABFC - 0x2A82C
     .word gWateringCanCapacityByTier
     .incbin "baserom_jp.gba", 0x2AC00, 0x2B1B0 - 0x2AC00
     .word gSpringMineCollectionProducts
     .incbin "baserom_jp.gba", 0x2B1B4, 0x2B24C - 0x2B1B4
     .word gLakeMineCollectionProducts
-    .incbin "baserom_jp.gba", 0x2B250, 0x2B414 - 0x2B250
+    .incbin "baserom_jp.gba", 0x2B250, 0x2B2D0 - 0x2B250
+    .global __22PlayerSpriteControllerP11PlayerActor
+    .thumb_func
+__22PlayerSpriteControllerP11PlayerActor:
+    .incbin "baserom_jp.gba", 0x2B2D0, 0x2B414 - 0x2B2D0
     .word gPlayerSpritePaletteKinds
     .incbin "baserom_jp.gba", 0x2B418, 0x2B8AC - 0x2B418
     .word gPortraitArchivePaletteTrailer
@@ -63,9 +79,17 @@
     .global CreateWorldPlayerEntity
     .thumb_func
 CreateWorldPlayerEntity:
-    .incbin "baserom_jp.gba", 0x2BA30, 0x2C0DC - 0x2BA30
+    .incbin "baserom_jp.gba", 0x2BA30, 0x2BA4C - 0x2BA30
+    .global __15PlayerActorBaseP10GameObjectP18GameStateSaveImage
+    .thumb_func
+__15PlayerActorBaseP10GameObjectP18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0x2BA4C, 0x2C0DC - 0x2BA4C
     .word gFarmingTutorialPlayerSpritePaletteKinds
-    .incbin "baserom_jp.gba", 0x2C0E0, 0x2C580 - 0x2C0E0
+    .incbin "baserom_jp.gba", 0x2C0E0, 0x2C424 - 0x2C0E0
+    .global PlayerActorConstructionHook
+    .thumb_func
+PlayerActorConstructionHook:
+    .incbin "baserom_jp.gba", 0x2C424, 0x2C580 - 0x2C424
     .word gPlayerToolActionParameters
     .incbin "baserom_jp.gba", 0x2C584, 0x2C610 - 0x2C584
     .word gPlayerToolActionParameters
@@ -81,15 +105,27 @@ CreateWorldPlayerEntity:
     .word gAnimalShearPredicate
     .incbin "baserom_jp.gba", 0x2C894, 0x2C96C - 0x2C894
     .word gAnimalMedicinePredicate
-    .incbin "baserom_jp.gba", 0x2C970, 0x2D02C - 0x2C970
+    .incbin "baserom_jp.gba", 0x2C970, 0x2CF14 - 0x2C970
+    .global UpdatePlayerMovementAndCollision
+    .thumb_func
+UpdatePlayerMovementAndCollision:
+    .incbin "baserom_jp.gba", 0x2CF14, 0x2D02C - 0x2CF14
     .word gPlayerCollisionEntitySlots
     .incbin "baserom_jp.gba", 0x2D030, 0x2D158 - 0x2D030
     .word gRunningPlayerCollisionEntitySlots
-    .incbin "baserom_jp.gba", 0x2D15C, 0x2D474 - 0x2D15C
+    .incbin "baserom_jp.gba", 0x2D15C, 0x2D2A0 - 0x2D15C
+    .global SelectActionAnimation__11PlayerActor
+    .thumb_func
+SelectActionAnimation__11PlayerActor:
+    .incbin "baserom_jp.gba", 0x2D2A0, 0x2D474 - 0x2D2A0
     .word gPlayerToolChargeAnimations
     .incbin "baserom_jp.gba", 0x2D478, 0x2F18C - 0x2D478
     .word gPlayerFootstepIntervalsByMovementMode
-    .incbin "baserom_jp.gba", 0x2F190, 0x2FEC8 - 0x2F190
+    .incbin "baserom_jp.gba", 0x2F190, 0x2F240 - 0x2F190
+    .global UpdateAction__11PlayerActorP18HardwareInputStateb
+    .thumb_func
+UpdateAction__11PlayerActorP18HardwareInputStateb:
+    .incbin "baserom_jp.gba", 0x2F240, 0x2FEC8 - 0x2F240
     .word gAnimalToolHitPredicate
     .incbin "baserom_jp.gba", 0x2FECC, 0x30048 - 0x2FECC
     .word gPlayerToolSpiralRanks
@@ -139,7 +175,11 @@ StopActorSpriteEffect:
     .global SetActorAuxRenderProfile
     .thumb_func
 SetActorAuxRenderProfile:
-    .incbin "baserom_jp.gba", 0x32610, 0x3265C - 0x32610
+    .incbin "baserom_jp.gba", 0x32610, 0x3263C - 0x32610
+    .global GetBox__C12AActorEntity
+    .thumb_func
+GetBox__C12AActorEntity:
+    .incbin "baserom_jp.gba", 0x3263C, 0x3265C - 0x3263C
     .global UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext
     .thumb_func
 UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext:
@@ -4557,7 +4597,11 @@ SelectRetreatFacing:
     .global IsMapTerrainBoxBlocked
     .thumb_func
 IsMapTerrainBoxBlocked:
-    .incbin "baserom_jp.gba", 0xB0CFC, 0xB125C - 0xB0CFC
+    .incbin "baserom_jp.gba", 0xB0CFC, 0xB0DB0 - 0xB0CFC
+    .global ClipMapTerrainMovement
+    .thumb_func
+ClipMapTerrainMovement:
+    .incbin "baserom_jp.gba", 0xB0DB0, 0xB125C - 0xB0DB0
     .global IsMapTerrainFootprintOnWater
     .thumb_func
 IsMapTerrainFootprintOnWater:
@@ -5500,7 +5544,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x24768, 0x266FC - 0x24768
+    .incbin "baserom_us.gba", 0x25CDC, 0x266FC - 0x25CDC
     .word gPlayerToolChargeAnimations
     .incbin "baserom_us.gba", 0x26700, 0x26BE8 - 0x26700
     .word gPlayerToolChargeAnimations
@@ -5526,13 +5570,29 @@ RetryMemoryAllocation:
     .word gPlayerToolChargeAnimations
     .incbin "baserom_us.gba", 0x29E8C, 0x2A360 - 0x29E8C
     .word gPlayerToolChargeAnimations
-    .incbin "baserom_us.gba", 0x2A364, 0x2AD88 - 0x2A364
+    .incbin "baserom_us.gba", 0x2A364, 0x2A6F0 - 0x2A364
+    .global ShowSelectedToolGraphic__11PlayerActor
+    .thumb_func
+ShowSelectedToolGraphic__11PlayerActor:
+    .incbin "baserom_us.gba", 0x2A6F0, 0x2A768 - 0x2A6F0
+    .global RefreshHeldItemGraphic__11PlayerActor
+    .thumb_func
+RefreshHeldItemGraphic__11PlayerActor:
+    .incbin "baserom_us.gba", 0x2A768, 0x2A9B8 - 0x2A768
+    .global HideHeldGraphic__11PlayerActor
+    .thumb_func
+HideHeldGraphic__11PlayerActor:
+    .incbin "baserom_us.gba", 0x2A9B8, 0x2AD88 - 0x2A9B8
     .word gWateringCanCapacityByTier
     .incbin "baserom_us.gba", 0x2AD8C, 0x2B33C - 0x2AD8C
     .word gSpringMineCollectionProducts
     .incbin "baserom_us.gba", 0x2B340, 0x2B3D8 - 0x2B340
     .word gLakeMineCollectionProducts
-    .incbin "baserom_us.gba", 0x2B3DC, 0x2B5A0 - 0x2B3DC
+    .incbin "baserom_us.gba", 0x2B3DC, 0x2B45C - 0x2B3DC
+    .global __22PlayerSpriteControllerP11PlayerActor
+    .thumb_func
+__22PlayerSpriteControllerP11PlayerActor:
+    .incbin "baserom_us.gba", 0x2B45C, 0x2B5A0 - 0x2B45C
     .word gPlayerSpritePaletteKinds
     .incbin "baserom_us.gba", 0x2B5A4, 0x2BA38 - 0x2B5A4
     .word gPortraitArchivePaletteTrailer
@@ -5562,9 +5622,17 @@ RetryMemoryAllocation:
     .global CreateWorldPlayerEntity
     .thumb_func
 CreateWorldPlayerEntity:
-    .incbin "baserom_us.gba", 0x2BBBC, 0x2C268 - 0x2BBBC
+    .incbin "baserom_us.gba", 0x2BBBC, 0x2BBD8 - 0x2BBBC
+    .global __15PlayerActorBaseP10GameObjectP18GameStateSaveImage
+    .thumb_func
+__15PlayerActorBaseP10GameObjectP18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0x2BBD8, 0x2C268 - 0x2BBD8
     .word gFarmingTutorialPlayerSpritePaletteKinds
-    .incbin "baserom_us.gba", 0x2C26C, 0x2C70C - 0x2C26C
+    .incbin "baserom_us.gba", 0x2C26C, 0x2C5B0 - 0x2C26C
+    .global PlayerActorConstructionHook
+    .thumb_func
+PlayerActorConstructionHook:
+    .incbin "baserom_us.gba", 0x2C5B0, 0x2C70C - 0x2C5B0
     .word gPlayerToolActionParameters
     .incbin "baserom_us.gba", 0x2C710, 0x2C79C - 0x2C710
     .word gPlayerToolActionParameters
@@ -5580,15 +5648,27 @@ CreateWorldPlayerEntity:
     .word gAnimalShearPredicate
     .incbin "baserom_us.gba", 0x2CA20, 0x2CAF8 - 0x2CA20
     .word gAnimalMedicinePredicate
-    .incbin "baserom_us.gba", 0x2CAFC, 0x2D1B8 - 0x2CAFC
+    .incbin "baserom_us.gba", 0x2CAFC, 0x2D0A0 - 0x2CAFC
+    .global UpdatePlayerMovementAndCollision
+    .thumb_func
+UpdatePlayerMovementAndCollision:
+    .incbin "baserom_us.gba", 0x2D0A0, 0x2D1B8 - 0x2D0A0
     .word gPlayerCollisionEntitySlots
     .incbin "baserom_us.gba", 0x2D1BC, 0x2D2E4 - 0x2D1BC
     .word gRunningPlayerCollisionEntitySlots
-    .incbin "baserom_us.gba", 0x2D2E8, 0x2D600 - 0x2D2E8
+    .incbin "baserom_us.gba", 0x2D2E8, 0x2D42C - 0x2D2E8
+    .global SelectActionAnimation__11PlayerActor
+    .thumb_func
+SelectActionAnimation__11PlayerActor:
+    .incbin "baserom_us.gba", 0x2D42C, 0x2D600 - 0x2D42C
     .word gPlayerToolChargeAnimations
     .incbin "baserom_us.gba", 0x2D604, 0x2F318 - 0x2D604
     .word gPlayerFootstepIntervalsByMovementMode
-    .incbin "baserom_us.gba", 0x2F31C, 0x30054 - 0x2F31C
+    .incbin "baserom_us.gba", 0x2F31C, 0x2F3CC - 0x2F31C
+    .global UpdateAction__11PlayerActorP18HardwareInputStateb
+    .thumb_func
+UpdateAction__11PlayerActorP18HardwareInputStateb:
+    .incbin "baserom_us.gba", 0x2F3CC, 0x30054 - 0x2F3CC
     .word gAnimalToolHitPredicate
     .incbin "baserom_us.gba", 0x30058, 0x301D4 - 0x30058
     .word gPlayerToolSpiralRanks
@@ -5638,7 +5718,11 @@ StopActorSpriteEffect:
     .global SetActorAuxRenderProfile
     .thumb_func
 SetActorAuxRenderProfile:
-    .incbin "baserom_us.gba", 0x3279C, 0x327E8 - 0x3279C
+    .incbin "baserom_us.gba", 0x3279C, 0x327C8 - 0x3279C
+    .global GetBox__C12AActorEntity
+    .thumb_func
+GetBox__C12AActorEntity:
+    .incbin "baserom_us.gba", 0x327C8, 0x327E8 - 0x327C8
     .global UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext
     .thumb_func
 UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext:
@@ -10063,7 +10147,11 @@ SelectRetreatFacing:
     .global IsMapTerrainBoxBlocked
     .thumb_func
 IsMapTerrainBoxBlocked:
-    .incbin "baserom_us.gba", 0xB12BC, 0xB181C - 0xB12BC
+    .incbin "baserom_us.gba", 0xB12BC, 0xB1370 - 0xB12BC
+    .global ClipMapTerrainMovement
+    .thumb_func
+ClipMapTerrainMovement:
+    .incbin "baserom_us.gba", 0xB1370, 0xB181C - 0xB1370
     .global IsMapTerrainFootprintOnWater
     .thumb_func
 IsMapTerrainFootprintOnWater:
