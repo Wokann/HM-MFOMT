@@ -1,34 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x84F60, 0x85234 - 0x84F60
-    .word gCommonIndexedResourceArchive
-    .word gWineryShopCatalog
-    .incbin "baserom_jp.gba", 0x8523C, 0x85354 - 0x8523C
-    .word gWineryShopCatalog
-    .incbin "baserom_jp.gba", 0x85358, 0x85368 - 0x85358
-    .word gText_WineryShop_InventoryFull
-    .incbin "baserom_jp.gba", 0x8536C, 0x85540 - 0x8536C
-    .word gText_WineryShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x8554C, 0x85570 - 0x8554C
-    .word gText_WineryShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x85574, 0x8559C - 0x85574
-    .word gText_WineryShop_ReturnCustomer
-    .incbin "baserom_jp.gba", 0x855A0, 0x855D0 - 0x855A0
-    .word gText_WineryShop_NoPurchase
-    .incbin "baserom_jp.gba", 0x855D4, 0x856D4 - 0x855D4
-    .word gWineryShopCatalog
-    .incbin "baserom_jp.gba", 0x856D8, 0x856E4 - 0x856D8
-    .word gText_WineryShop_Delivery
-    .incbin "baserom_jp.gba", 0x856E8, 0x856F4 - 0x856E8
-    .word gText_WineryShop_Delivery_2
-    .incbin "baserom_jp.gba", 0x856F8, 0x85720 - 0x856F8
-    .word gText_WineryShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x85724, 0x85798 - 0x85724
-    .word gText_WineryShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x8579C, 0x85A40 - 0x8579C
+    .incbin "baserom_jp.gba", 0x85898, 0x85A40 - 0x85898
     .word gCommonIndexedResourceArchive
     .word gSpecialMerchantShopCatalog
     .incbin "baserom_jp.gba", 0x85A48, 0x85B78 - 0x85A48
@@ -3811,32 +3784,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x853C0, 0x85694 - 0x853C0
-    .word gCommonIndexedResourceArchive
-    .word gWineryShopCatalog
-    .incbin "baserom_us.gba", 0x8569C, 0x857B4 - 0x8569C
-    .word gWineryShopCatalog
-    .incbin "baserom_us.gba", 0x857B8, 0x857C8 - 0x857B8
-    .word gText_WineryShop_InventoryFull
-    .incbin "baserom_us.gba", 0x857CC, 0x859A0 - 0x857CC
-    .word gText_WineryShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x859AC, 0x859D0 - 0x859AC
-    .word gText_WineryShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x859D4, 0x859FC - 0x859D4
-    .word gText_WineryShop_ReturnCustomer
-    .incbin "baserom_us.gba", 0x85A00, 0x85A30 - 0x85A00
-    .word gText_WineryShop_NoPurchase
-    .incbin "baserom_us.gba", 0x85A34, 0x85B34 - 0x85A34
-    .word gWineryShopCatalog
-    .incbin "baserom_us.gba", 0x85B38, 0x85B44 - 0x85B38
-    .word gText_WineryShop_Delivery_2
-    .incbin "baserom_us.gba", 0x85B48, 0x85B70 - 0x85B48
-    .word gText_WineryShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x85B74, 0x85BE8 - 0x85B74
-    .word gText_WineryShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x85BEC, 0x85E90 - 0x85BEC
+    .incbin "baserom_us.gba", 0x85CE8, 0x85E90 - 0x85CE8
     .word gCommonIndexedResourceArchive
     .word gSpecialMerchantShopCatalog
     .incbin "baserom_us.gba", 0x85E98, 0x85FC8 - 0x85E98

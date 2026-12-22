@@ -1,7 +1,39 @@
 #ifndef SCENE_WINERY_SHOP_HH
 #define SCENE_WINERY_SHOP_HH
 
-#include "prelude.h"
+#include "scene.hh"
+#include "smart_ptr.hh"
+
+struct GameStateSaveImage;
+#include "shop_common.hh"
+#include "utility/fixed_str.hh"
+
+#pragma interface "scene_winery_shop.hh"
+
+struct WineryShopSceneCore;
+
+struct WineryShopScene : AScene {
+    WineryShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual ~WineryShopScene();
+    virtual SceneTransitionOwner Run();
+
+    SmartPtr<WineryShopSceneCore> core;
+    SceneTransitionOwner continuation;
+};
+
+struct WineryShopSceneCore : ShopScreenCore {
+    WineryShopSceneCore(GameStateSaveImage * image);
+    virtual ~WineryShopSceneCore();
+    void Run();
+
+    i32 phase;
+    bool has_purchased;
+    // Native RAM capacity: 99 content bytes followed by the terminating NUL.
+    FixedStr<99> description;
+};
+
+// Member order releases the continuation before this owned core.
+#pragma interface "scene_winery_shop.hh"
 
 struct WineryShopCatalogEntry
 {
@@ -17,7 +49,9 @@ extern char const gText_WineryShop_InsufficientGold[];
 extern char const gText_WineryShop_ReturnCustomer[];
 extern char const gText_WineryShop_NoPurchase[];
 extern char const gText_WineryShop_Delivery[];
+#if defined(REGION_JP)
 extern char const gText_WineryShop_Delivery_2[];
+#endif
 extern char const gText_WineryShop_PurchaseComplete[];
 extern char const gText_WineryShop_PurchaseMorePrompt[];
 

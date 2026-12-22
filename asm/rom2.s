@@ -60,7 +60,13 @@ __vt_16WonShopSceneCore:
     .incbin "baserom_jp.gba", 0xEFCC8, 0xEFCD4 - 0xEFCC8
     .global __vt_12WonShopScene
 __vt_12WonShopScene:
-    .incbin "baserom_jp.gba", 0xEFCD4, 0xF0660 - 0xEFCD4
+    .incbin "baserom_jp.gba", 0xEFCD4, 0xEFCE4 - 0xEFCD4
+    .global __vt_19WineryShopSceneCore
+__vt_19WineryShopSceneCore:
+    .incbin "baserom_jp.gba", 0xEFCE4, 0xEFCF0 - 0xEFCE4
+    .global __vt_15WineryShopScene
+__vt_15WineryShopScene:
+    .incbin "baserom_jp.gba", 0xEFCF0, 0xF0660 - 0xEFCF0
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -121,5 +127,11 @@ __vt_16WonShopSceneCore:
     .incbin "baserom_us.gba", 0xF01C8, 0xF01D4 - 0xF01C8
     .global __vt_12WonShopScene
 __vt_12WonShopScene:
-    .incbin "baserom_us.gba", 0xF01D4, 0xF0B60 - 0xF01D4
+    .incbin "baserom_us.gba", 0xF01D4, 0xF01E4 - 0xF01D4
+    .global __vt_19WineryShopSceneCore
+__vt_19WineryShopSceneCore:
+    .incbin "baserom_us.gba", 0xF01E4, 0xF01F0 - 0xF01E4
+    .global __vt_15WineryShopScene
+__vt_15WineryShopScene:
+    .incbin "baserom_us.gba", 0xF01F0, 0xF0B60 - 0xF01F0
 .endif

@@ -21,7 +21,7 @@ char const gText_WineryShop_NoPurchase[] =
     "Just let me know if you\r\n"
     "need any help.{Press}";
 
-char const gText_WineryShop_Delivery_2[] =
+char const gText_WineryShop_Delivery[] =
     "Thanks again!\r\n"
     "What's this? You can't seem\r\n"
     "to hold anything else. {Press}\p"
