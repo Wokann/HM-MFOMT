@@ -67,12 +67,15 @@ i32 WonShopSceneCore::DrawCatalog()
     ShopScreenRow * const first = rows.Begin();
     ShopScreenRow * const end = rows.End();
     ShopScreenRow * finish = end;
-    // Keep the traversal bound and the list base independent of the original range.
-    asm("" : "+r"(finish), "+r"(list));
     ShopScreenRow * current = first;
-    // agbcp folds this test but keeps the traversal cursor distinct from the range start.
-    if (static_cast<u16>(rows.count) >> 16)
+    // The high half of a narrowed count is zero. This folded range swap keeps
+    // the list base, original end and destruction cursor distinct in agbcp.
+    u32 const offset = static_cast<u16>(rows.count) >> 16;
+    if (offset) {
         current += finish - current;
+        finish = first;
+        list += offset;
+    }
     ShopScreenRow * cursor = current;
     u32 const count = list->Size();
     ScrollState * scroll_buffer = scroll.Get();
