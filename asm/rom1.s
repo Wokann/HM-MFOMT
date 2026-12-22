@@ -1,20 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global InitializeFarmDegree
-    .thumb_func
-InitializeFarmDegree:
-    .incbin "baserom_jp.gba", 0xCD8D0, 0xCD8D4 - 0xCD8D0
-    .global GetFarmDegreeScore
-    .thumb_func
-GetFarmDegreeScore:
-    .incbin "baserom_jp.gba", 0xCD8D4, 0xCD96C - 0xCD8D4
-    .global GetFarmDegreeLabel
-    .thumb_func
-GetFarmDegreeLabel:
-    .incbin "baserom_jp.gba", 0xCD96C, 0xCD978 - 0xCD96C
-    .word gFarmDegreeLabels
-    .incbin "baserom_jp.gba", 0xCD97C, 0xCF6C4 - 0xCD97C
     .global __14ShopScreenCoreP18GameStateSaveImage
     .thumb_func
 __14ShopScreenCoreP18GameStateSaveImage:
@@ -921,20 +907,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global InitializeFarmDegree
-    .thumb_func
-InitializeFarmDegree:
-    .incbin "baserom_us.gba", 0xCDE50, 0xCDE54 - 0xCDE50
-    .global GetFarmDegreeScore
-    .thumb_func
-GetFarmDegreeScore:
-    .incbin "baserom_us.gba", 0xCDE54, 0xCDEEC - 0xCDE54
-    .global GetFarmDegreeLabel
-    .thumb_func
-GetFarmDegreeLabel:
-    .incbin "baserom_us.gba", 0xCDEEC, 0xCDEF8 - 0xCDEEC
-    .word gFarmDegreeLabels
-    .incbin "baserom_us.gba", 0xCDEFC, 0xCFC44 - 0xCDEFC
     .global __14ShopScreenCoreP18GameStateSaveImage
     .thumb_func
 __14ShopScreenCoreP18GameStateSaveImage:
