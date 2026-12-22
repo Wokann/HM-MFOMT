@@ -60,8 +60,9 @@ i32 CarpenterShopSceneCore::DrawCatalog()
     u32 * catalog_end = catalog.End();
     catalog.count = static_cast<u32 volatile &>(catalog.count) - (catalog_end - catalog_begin);
     ShopScreenList<u32, 40> * stock = &catalog;
-    // Keep the insertion base independent of the count used by the capacity check.
-    asm("" : "+l"(stock));
+    // The narrowed count has a zero high half. Keep the insertion base
+    // separate from the capacity check until agbcp folds the offset.
+    stock += static_cast<u16>(stock->count) >> 16;
     if (catalog.count < 40) {
         u32 * destination = &stock->entries[catalog.count];
         if (destination)
@@ -101,12 +102,11 @@ i32 CarpenterShopSceneCore::DrawCatalog()
     ShopScreenRow * const stop = last;
 
     ShopScreenList<ShopScreenRow, 40> * output = list;
-    // Keep the list base and erased range end live independently of the traversal.
-    asm("" : "+r"(list), "+r"(last));
     ShopScreenRow * current = first;
-    // The folded high half keeps the destruction cursor distinct from the first row.
-    if (static_cast<u16>(rows.count) >> 16)
-        current = list->Begin();
+    // The same folded offset separates the row count from the traversal cursor.
+    u32 const offset = static_cast<u16>(rows.count) >> 16;
+    if (offset)
+        list += offset;
     ShopScreenRow * it = current;
     u32 const old_count = list->Size();
     do {
