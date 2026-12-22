@@ -81,6 +81,7 @@ SECTIONS
         src/game_scene_controller.o(.text);
         src/game_state.o(.text);
         src/game_scene.o(.text);
+        src/farm_terrain.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

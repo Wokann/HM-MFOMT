@@ -1,27 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x17180, 0x172F8 - 0x17180
-    .word gFarmHouseLevel0Patch
-    .word gFarmHouseLevel0WinterPatch
-    .incbin "baserom_jp.gba", 0x17300, 0x1731C - 0x17300
-    .word gFarmHouseLevel1Patch
-    .word gFarmHouseLevel1WinterPatch
-    .incbin "baserom_jp.gba", 0x17324, 0x17350 - 0x17324
-    .word gFarmHouseLevel2Patch
-    .word gFarmHouseLevel2WinterPatch
-    .incbin "baserom_jp.gba", 0x17358, 0x17378 - 0x17358
-    .word gBarnLevel0Patch
-    .word gBarnLevel0WinterPatch
-    .incbin "baserom_jp.gba", 0x17380, 0x173AC - 0x17380
-    .word gBarnLevel1Patch
-    .word gBarnLevel1WinterPatch
-    .incbin "baserom_jp.gba", 0x173B4, 0x173D4 - 0x173B4
-    .word gCoopLevel0Patch
-    .word gCoopLevel0WinterPatch
-    .incbin "baserom_jp.gba", 0x173DC, 0x17404 - 0x173DC
-    .word gCoopLevel1Patch
-    .word gCoopLevel1WinterPatch
     .incbin "baserom_jp.gba", 0x1740C, 0x18F68 - 0x1740C
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_jp.gba", 0x18F6C, 0x19054 - 0x18F6C
@@ -3526,7 +3505,11 @@ Reset__14FieldItemState:
     .word gFishingAreaBoundaries
     .incbin "baserom_jp.gba", 0xA92AC, 0xA92FC - 0xA92AC
     .word gTimeOfDayTransitionTables
-    .incbin "baserom_jp.gba", 0xA9300, 0xA931C - 0xA9300
+    .incbin "baserom_jp.gba", 0xA9300, 0xA930C - 0xA9300
+    .global GetMapData
+    .thumb_func
+GetMapData:
+    .incbin "baserom_jp.gba", 0xA930C, 0xA931C - 0xA930C
     .word gMapData
     .incbin "baserom_jp.gba", 0xA9320, 0xA9A00 - 0xA9320
     .word gMothersHillWaterSurfaceTileAnimation
@@ -4820,27 +4803,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x1730C, 0x17484 - 0x1730C
-    .word gFarmHouseLevel0Patch
-    .word gFarmHouseLevel0WinterPatch
-    .incbin "baserom_us.gba", 0x1748C, 0x174A8 - 0x1748C
-    .word gFarmHouseLevel1Patch
-    .word gFarmHouseLevel1WinterPatch
-    .incbin "baserom_us.gba", 0x174B0, 0x174DC - 0x174B0
-    .word gFarmHouseLevel2Patch
-    .word gFarmHouseLevel2WinterPatch
-    .incbin "baserom_us.gba", 0x174E4, 0x17504 - 0x174E4
-    .word gBarnLevel0Patch
-    .word gBarnLevel0WinterPatch
-    .incbin "baserom_us.gba", 0x1750C, 0x17538 - 0x1750C
-    .word gBarnLevel1Patch
-    .word gBarnLevel1WinterPatch
-    .incbin "baserom_us.gba", 0x17540, 0x17560 - 0x17540
-    .word gCoopLevel0Patch
-    .word gCoopLevel0WinterPatch
-    .incbin "baserom_us.gba", 0x17568, 0x17590 - 0x17568
-    .word gCoopLevel1Patch
-    .word gCoopLevel1WinterPatch
     .incbin "baserom_us.gba", 0x17598, 0x190F4 - 0x17598
     .word gFarmHouseUpgradeDrawPositions
     .incbin "baserom_us.gba", 0x190F8, 0x191E0 - 0x190F8
@@ -8352,7 +8314,11 @@ Reset__14FieldItemState:
     .word gFishingAreaBoundaries
     .incbin "baserom_us.gba", 0xA986C, 0xA98BC - 0xA986C
     .word gTimeOfDayTransitionTables
-    .incbin "baserom_us.gba", 0xA98C0, 0xA98DC - 0xA98C0
+    .incbin "baserom_us.gba", 0xA98C0, 0xA98CC - 0xA98C0
+    .global GetMapData
+    .thumb_func
+GetMapData:
+    .incbin "baserom_us.gba", 0xA98CC, 0xA98DC - 0xA98CC
     .word gMapData
     .incbin "baserom_us.gba", 0xA98E0, 0xA9FC0 - 0xA98E0
     .word gMothersHillWaterSurfaceTileAnimation
