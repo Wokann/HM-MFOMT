@@ -5,7 +5,7 @@
 
 // The original constructor keeps one record per consecutive run of equal
 // definition IDs. It assumes the list fits 128 records; it does not globally
-// deduplicate IDs or perform a capacity check. Padding at +0xA07 is untouched.
+// deduplicate IDs or perform a capacity check.
 struct CookingRecipeInventory
 {
     CookingRecipeInventory();
@@ -26,6 +26,7 @@ struct CookingRecipeInventory
     bool failed_dessert;
     bool failed_bread;
     bool failed_noodles;
+    u8 unk_A06;
     u8 record_count;
 };
 

@@ -34,6 +34,7 @@ extern struct BlacksmithCheeseMakerArchive const gBlacksmithCheeseMakerArchive;
 extern struct BlacksmithMayonnaiseMakerArchive const gBlacksmithMayonnaiseMakerArchive;
 extern struct BlacksmithYarnMakerArchive const gBlacksmithYarnMakerArchive;
 extern struct ClockIndicatorsArchive const gMapClockStatusHudSpriteArchive;
+extern struct CookingSeasoningMarkArchive const gCookingSeasoningMarkArchive;
 extern struct DialogueChoiceCursorArchive const gDialogueChoiceCursorArchive;
 extern struct DustPuffArchive const gMinigameDustPuffArchive;
 extern struct EmotionBubblesArchive const gCharacterEmotionBubbleArchive;
@@ -46,6 +47,7 @@ extern struct FestivalHorseRaceTrackDustArchive const gHorseRaceTrackDustArchive
 extern struct HandCursorArchive const gUiHandCursorArchive;
 extern struct HeartIndicatorArchive const gUiHeartIndicatorArchive;
 extern struct IntroSpritesArchive const gIntroSceneSmallIndexedArchive;
+extern struct MenuSelectionHighlightArchive const gMenuSelectionHighlightArchive;
 extern struct MinigameFrisbeeDirectionArrowArchive const gFrisbeeDirectionArrowArchive;
 extern struct MinigameFrisbeeGoodBannerArchive const gFrisbeeGoodBannerArchive;
 extern struct MinigameFrisbeeInterfaceArchive const gFrisbeeInterfaceSpriteArchive;

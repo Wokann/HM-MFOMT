@@ -154,7 +154,10 @@ struct GameEventState {
     /* +75.7 */ u32 gamecube_link_awl_nic_profile_level : 2;
     /* +76.1 */ u32 gamecube_link_awl_flak_profile_level : 2;
     u32 : 13;
-    u8 unk_78[0x88 - 0x78];
+    u8 unk_78[0x80 - 0x78];
+    u32 : 28;
+    /* +83.4 */ u32 gamecube_link_lou_or_ruby_reward_dialogues_pending : 4;
+    u8 unk_84[0x88 - 0x84];
     u32 : 4;
     /* +88.4 */ u32 jewel_of_truth_from_festival_horse_race_prize_exchange_collected : 1;
     /* +88.5 */ u32 jewel_of_truth_purchased_from_won : 1;

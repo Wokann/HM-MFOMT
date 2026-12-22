@@ -153,7 +153,16 @@ __vt_17LinkBlockProtocol:
     .incbin "baserom_jp.gba", 0xF0078, 0xF017C - 0xF0078
     .global __vt_16LinkWordProtocol
 __vt_16LinkWordProtocol:
-    .incbin "baserom_jp.gba", 0xF017C, 0xF0660 - 0xF017C
+    .incbin "baserom_jp.gba", 0xF017C, 0xF0280 - 0xF017C
+    .global __vt_16CookingSceneCore
+__vt_16CookingSceneCore:
+    .incbin "baserom_jp.gba", 0xF0280, 0xF028C - 0xF0280
+    .global __vt_20CookingTextVariables
+__vt_20CookingTextVariables:
+    .incbin "baserom_jp.gba", 0xF028C, 0xF029C - 0xF028C
+    .global __vt_12CookingScene
+__vt_12CookingScene:
+    .incbin "baserom_jp.gba", 0xF029C, 0xF0660 - 0xF029C
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -307,5 +316,14 @@ __vt_17LinkBlockProtocol:
     .incbin "baserom_us.gba", 0xF0578, 0xF067C - 0xF0578
     .global __vt_16LinkWordProtocol
 __vt_16LinkWordProtocol:
-    .incbin "baserom_us.gba", 0xF067C, 0xF0B60 - 0xF067C
+    .incbin "baserom_us.gba", 0xF067C, 0xF0780 - 0xF067C
+    .global __vt_16CookingSceneCore
+__vt_16CookingSceneCore:
+    .incbin "baserom_us.gba", 0xF0780, 0xF078C - 0xF0780
+    .global __vt_20CookingTextVariables
+__vt_20CookingTextVariables:
+    .incbin "baserom_us.gba", 0xF078C, 0xF079C - 0xF078C
+    .global __vt_12CookingScene
+__vt_12CookingScene:
+    .incbin "baserom_us.gba", 0xF079C, 0xF0B60 - 0xF079C
 .endif

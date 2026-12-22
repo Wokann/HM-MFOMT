@@ -1,126 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x994C8, 0x998A8 - 0x994C8
-    .word gUiNavigationArrowArchive
-    .word gUiHandCursorArchive
-    .word gMenuSelectionHighlightArchive
-    .word gCookingSeasoningMarkArchive
-    .incbin "baserom_jp.gba", 0x998B8, 0x9A4A0 - 0x998B8
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9A4A4, 0x9A5E4 - 0x9A4A4
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9A5E8, 0x9A70C - 0x9A5E8
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9A710, 0x9A994 - 0x9A710
-    .word gMenuGridPositions
-    .incbin "baserom_jp.gba", 0x9A998, 0x9A9BC - 0x9A998
-    .word gText_Cooking_SeasoningSet
-    .incbin "baserom_jp.gba", 0x9A9C0, 0x9AA10 - 0x9A9C0
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9AA14, 0x9AAB8 - 0x9AA14
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9AABC, 0x9AC08 - 0x9AABC
-    .word gText_Cooking_CompleteUtensilSelection
-    .incbin "baserom_jp.gba", 0x9AC0C, 0x9AC50 - 0x9AC0C
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9AC54, 0x9B0A0 - 0x9AC54
-    .word gMenuGridPositions
-    .incbin "baserom_jp.gba", 0x9B0A4, 0x9B160 - 0x9B0A4
-    .word gText_Cooking_WrappedGiftDescription
-    .incbin "baserom_jp.gba", 0x9B164, 0x9B228 - 0x9B164
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9B22C, 0x9B2B0 - 0x9B22C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x9B2B4, 0x9B30C - 0x9B2B4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x9B310, 0x9B360 - 0x9B310
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9B364, 0x9B39C - 0x9B364
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9B3A0, 0x9B480 - 0x9B3A0
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9B484, 0x9B628 - 0x9B484
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x9B62C, 0x9B768 - 0x9B62C
-    .word gMenuGridTilePositions
-    .incbin "baserom_jp.gba", 0x9B76C, 0x9BE00 - 0x9B76C
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9BE04, 0x9BF38 - 0x9BE04
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9BF3C, 0x9C1CC - 0x9BF3C
-    .word gCookingRecipeInventoryMaskEntries
-    .incbin "baserom_jp.gba", 0x9C1D0, 0x9C670 - 0x9C1D0
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_jp.gba", 0x9C674, 0x9C858 - 0x9C674
-    .word gText_Cooking_FollowRecipe
-    .word gText_Cooking_ImproviseRecipe
-    .word gText_Cooking_MakeAnotherRecipe
-    .incbin "baserom_jp.gba", 0x9C864, 0x9C880 - 0x9C864
-    .word gText_Cooking_NotEnoughIngredients
-    .word gText_Cooking_ImproviseRecipe
-    .word gText_Cooking_MakeAnotherRecipe
-    .incbin "baserom_jp.gba", 0x9C88C, 0x9C8AC - 0x9C88C
-    .word gText_Cooking_UseTheseIngredients
-    .word gText_Cooking_RestartIngredients
-    .word gText_Cooking_RestartUtensils
-    .incbin "baserom_jp.gba", 0x9C8B8, 0x9C8D0 - 0x9C8B8
-    .word gText_Cooking_ResultFailure
-    .incbin "baserom_jp.gba", 0x9C8D4, 0x9C8DC - 0x9C8D4
-    .word gText_Cooking_ResultSuccessNewRecipe
-    .incbin "baserom_jp.gba", 0x9C8E0, 0x9C8F4 - 0x9C8E0
-    .word gText_Cooking_ResultSuccess
-    .incbin "baserom_jp.gba", 0x9C8F8, 0x9C928 - 0x9C8F8
-    .word gText_Cooking_ResultSuccess
-    .incbin "baserom_jp.gba", 0x9C92C, 0x9C954 - 0x9C92C
-    .word gText_Cooking_ResultComparison
-    .incbin "baserom_jp.gba", 0x9C958, 0x9C97C - 0x9C958
-    .word gText_Cooking_Recipe_MakeThis
-    .word gText_Cooking_Recipe_LeaveAsIs
-    .word gText_Cooking_Recipe_ViewCurrent
-    .incbin "baserom_jp.gba", 0x9C988, 0x9C9B0 - 0x9C988
-    .word gText_Cooking_Recipe_Rewrite
-    .word gText_Cooking_Recipe_LeaveAsIs_2
-    .word gText_Cooking_Recipe_ViewNew
-    .incbin "baserom_jp.gba", 0x9C9BC, 0x9C9E4 - 0x9C9BC
-    .word gText_Cooking_Recipe_IngredientsRequired
-    .incbin "baserom_jp.gba", 0x9C9E8, 0x9CD98 - 0x9C9E8
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x9CDA0, 0x9CDA4 - 0x9CDA0
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x9CDA8, 0x9CDBC - 0x9CDA8
-    .word gUiNumberGlyphTiles
-    .incbin "baserom_jp.gba", 0x9CDC0, 0x9CDC8 - 0x9CDC0
-    .word gText_Cooking_Recipe_ListTitle
-    .incbin "baserom_jp.gba", 0x9CDCC, 0x9D598 - 0x9CDCC
-    .word gText_Cooking_Recipe_Utensils
-    .word gCookingRecipeUtensilIconIds
-    .word gCommonIndexedResourceArchive
-    .word gText_Cooking_Recipe_Ingredients
-    .incbin "baserom_jp.gba", 0x9D5A8, 0x9D61C - 0x9D5A8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x9D620, 0x9D9D4 - 0x9D620
-    .word gText_Cooking_Recipe_Utensils
-    .word gCookingRecipeUtensilIconIds
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x9D9E0, 0x9D9E8 - 0x9D9E0
-    .word gText_Cooking_Recipe_SelectionNames
-    .incbin "baserom_jp.gba", 0x9D9EC, 0x9DF24 - 0x9D9EC
-    .word gMenuGridPositions
-    .incbin "baserom_jp.gba", 0x9DF28, 0x9E134 - 0x9DF28
-    .word gText_Cooking_Recipe_UseIngredients
-    .incbin "baserom_jp.gba", 0x9E138, 0x9E498 - 0x9E138
-    .word gCommonIndexedResourceArchive
-    .word gText_Cooking_Recipe_Empty
-    .word gUiNumberGlyphTiles
-    .incbin "baserom_jp.gba", 0x9E4A4, 0x9E4AC - 0x9E4A4
-    .word gText_Cooking_Recipe_StorageHeader
-    .incbin "baserom_jp.gba", 0x9E4B0, 0x9E4C4 - 0x9E4B0
-    .word gMenuGridTilePositions
-    .incbin "baserom_jp.gba", 0x9E4C8, 0x9EA3C - 0x9E4C8
-    .word gMenuGridPositions
-    .incbin "baserom_jp.gba", 0x9EA40, 0x9EF70 - 0x9EA40
+    .global EvaluateCookingRecipe
+    .thumb_func
+EvaluateCookingRecipe:
+    .incbin "baserom_jp.gba", 0x9EEE4, 0x9EF70 - 0x9EEE4
     .word gCookingRecipeDefinitions
     .incbin "baserom_jp.gba", 0x9EF74, 0x9F204 - 0x9EF74
     .global __22CookingRecipeInventory
@@ -132,11 +16,19 @@ __22CookingRecipeInventory:
     .global CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi
     .thumb_func
 CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi:
-    .incbin "baserom_jp.gba", 0x9F2D0, 0x9F3A4 - 0x9F2D0
+    .incbin "baserom_jp.gba", 0x9F2D0, 0x9F320 - 0x9F2D0
+    .global LearnRecipe__22CookingRecipeInventoryPC19CookingRecipeRecord
+    .thumb_func
+LearnRecipe__22CookingRecipeInventoryPC19CookingRecipeRecord:
+    .incbin "baserom_jp.gba", 0x9F320, 0x9F3A4 - 0x9F320
     .global CountLearnedRecipes__C22CookingRecipeInventory
     .thumb_func
 CountLearnedRecipes__C22CookingRecipeInventory:
-    .incbin "baserom_jp.gba", 0x9F3A4, 0x9F450 - 0x9F3A4
+    .incbin "baserom_jp.gba", 0x9F3A4, 0x9F3D4 - 0x9F3A4
+    .global RecordFailedDish__22CookingRecipeInventoryUs
+    .thumb_func
+RecordFailedDish__22CookingRecipeInventoryUs:
+    .incbin "baserom_jp.gba", 0x9F3D4, 0x9F450 - 0x9F3D4
     .global CountLearnedFoodRecipes__C22CookingRecipeInventory
     .thumb_func
 CountLearnedFoodRecipes__C22CookingRecipeInventory:
@@ -2483,15 +2375,26 @@ ClearHeaderIcon__19GameMenuSpritePanel:
     .word gMenuGridPositions + 4
     .incbin "baserom_jp.gba", 0xD4CC8, 0xD4CE4 - 0xD4CC8
     .word gMenuGridPositions
-    .incbin "baserom_jp.gba", 0xD4CE8, 0xD4D90 - 0xD4CE8
+    .incbin "baserom_jp.gba", 0xD4CE8, 0xD4CEC - 0xD4CE8
+    .global __23GameSceneMenuCorePrefixP18GameStateSaveImage
+    .thumb_func
+__23GameSceneMenuCorePrefixP18GameStateSaveImage:
+    .incbin "baserom_jp.gba", 0xD4CEC, 0xD4D90 - 0xD4CEC
     .word gMenuSelectionHighlightArchive
+    .global InitializeGameMenuDisplay
+    .thumb_func
+InitializeGameMenuDisplay:
     .incbin "baserom_jp.gba", 0xD4D94, 0xD4EC0 - 0xD4D94
     .word gUiSharedPalette
     .word gUiSharedTiles
     .word gUiSharedTileByteCount
     .incbin "baserom_jp.gba", 0xD4ECC, 0xD4ED8 - 0xD4ECC
     .word gUiNumberGlyphTiles
-    .incbin "baserom_jp.gba", 0xD4EDC, 0xD5110 - 0xD4EDC
+    .incbin "baserom_jp.gba", 0xD4EDC, 0xD5014 - 0xD4EDC
+    .global Update__23GameSceneMenuCorePrefix
+    .thumb_func
+Update__23GameSceneMenuCorePrefix:
+    .incbin "baserom_jp.gba", 0xD5014, 0xD5110 - 0xD5014
     .word gMenuGridTilePositions
     .incbin "baserom_jp.gba", 0xD5114, 0xD5120 - 0xD5114
     .word gMenuGridTilePositions + 4
@@ -3136,128 +3039,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x999AC, 0x99D8C - 0x999AC
-    .word gUiNavigationArrowArchive
-    .word gUiHandCursorArchive
-    .word gMenuSelectionHighlightArchive
-    .word gCookingSeasoningMarkArchive
-    .incbin "baserom_us.gba", 0x99D9C, 0x9A978 - 0x99D9C
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9A97C, 0x9AABC - 0x9A97C
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9AAC0, 0x9ABE4 - 0x9AAC0
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9ABE8, 0x9AE6C - 0x9ABE8
-    .word gMenuGridPositions
-    .incbin "baserom_us.gba", 0x9AE70, 0x9AE94 - 0x9AE70
-    .word gText_Cooking_SeasoningSet
-    .incbin "baserom_us.gba", 0x9AE98, 0x9AEE8 - 0x9AE98
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9AEEC, 0x9AF90 - 0x9AEEC
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9AF94, 0x9B0E0 - 0x9AF94
-    .word gText_Cooking_CompleteUtensilSelection
-    .incbin "baserom_us.gba", 0x9B0E4, 0x9B128 - 0x9B0E4
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B12C, 0x9B580 - 0x9B12C
-    .word gMenuGridPositions
-    .incbin "baserom_us.gba", 0x9B584, 0x9B5F8 - 0x9B584
-    .word gText_Cooking_WrappedGiftDescription
-    .incbin "baserom_us.gba", 0x9B5FC, 0x9B698 - 0x9B5FC
-    .word gText_Cooking_WrappedGiftDescription_2
-    .incbin "baserom_us.gba", 0x9B69C, 0x9B760 - 0x9B69C
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B764, 0x9B7E8 - 0x9B764
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x9B7EC, 0x9B844 - 0x9B7EC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x9B848, 0x9B898 - 0x9B848
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B89C, 0x9B8D4 - 0x9B89C
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B8D8, 0x9B9B8 - 0x9B8D8
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9B9BC, 0x9BB60 - 0x9B9BC
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x9BB64, 0x9BCA0 - 0x9BB64
-    .word gMenuGridTilePositions
-    .incbin "baserom_us.gba", 0x9BCA4, 0x9C338 - 0x9BCA4
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9C33C, 0x9C470 - 0x9C33C
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9C474, 0x9C704 - 0x9C474
-    .word gCookingRecipeInventoryMaskEntries
-    .incbin "baserom_us.gba", 0x9C708, 0x9CBA8 - 0x9C708
-    .word gText_Cooking_Recipe_PageBreak
-    .incbin "baserom_us.gba", 0x9CBAC, 0x9CD90 - 0x9CBAC
-    .word gText_Cooking_FollowRecipe
-    .word gText_Cooking_ImproviseRecipe
-    .word gText_Cooking_MakeAnotherRecipe
-    .incbin "baserom_us.gba", 0x9CD9C, 0x9CDB8 - 0x9CD9C
-    .word gText_Cooking_NotEnoughIngredients
-    .word gText_Cooking_ImproviseRecipe
-    .word gText_Cooking_MakeAnotherRecipe
-    .incbin "baserom_us.gba", 0x9CDC4, 0x9CDE4 - 0x9CDC4
-    .word gText_Cooking_UseTheseIngredients
-    .word gText_Cooking_RestartIngredients
-    .word gText_Cooking_RestartUtensils
-    .incbin "baserom_us.gba", 0x9CDF0, 0x9CE08 - 0x9CDF0
-    .word gText_Cooking_ResultFailure
-    .incbin "baserom_us.gba", 0x9CE0C, 0x9CE14 - 0x9CE0C
-    .word gText_Cooking_ResultSuccessNewRecipe
-    .incbin "baserom_us.gba", 0x9CE18, 0x9CE2C - 0x9CE18
-    .word gText_Cooking_ResultSuccess
-    .incbin "baserom_us.gba", 0x9CE30, 0x9CE60 - 0x9CE30
-    .word gText_Cooking_ResultSuccess
-    .incbin "baserom_us.gba", 0x9CE64, 0x9CE8C - 0x9CE64
-    .word gText_Cooking_ResultComparison
-    .incbin "baserom_us.gba", 0x9CE90, 0x9CEB4 - 0x9CE90
-    .word gText_Cooking_Recipe_MakeThis
-    .word gText_Cooking_Recipe_LeaveAsIs
-    .word gText_Cooking_Recipe_ViewCurrent
-    .incbin "baserom_us.gba", 0x9CEC0, 0x9CEE8 - 0x9CEC0
-    .word gText_Cooking_Recipe_MakeThis
-    .word gText_Cooking_Recipe_LeaveAsIs
-    .word gText_Cooking_Recipe_ViewCurrent
-    .incbin "baserom_us.gba", 0x9CEF4, 0x9CF1C - 0x9CEF4
-    .word gText_Cooking_Recipe_IngredientsRequired
-    .incbin "baserom_us.gba", 0x9CF20, 0x9D2C0 - 0x9CF20
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x9D2C8, 0x9D2CC - 0x9D2C8
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x9D2D0, 0x9D2E4 - 0x9D2D0
-    .word gUiNumberGlyphTiles
-    .incbin "baserom_us.gba", 0x9D2E8, 0x9D2F0 - 0x9D2E8
-    .word gText_Cooking_Recipe_ListTitle
-    .incbin "baserom_us.gba", 0x9D2F4, 0x9DAC4 - 0x9D2F4
-    .word gText_Cooking_Recipe_Utensils
-    .word gCookingRecipeUtensilIconIds
-    .word gCommonIndexedResourceArchive
-    .word gText_Cooking_Recipe_Ingredients
-    .incbin "baserom_us.gba", 0x9DAD4, 0x9DB48 - 0x9DAD4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x9DB4C, 0x9DEF4 - 0x9DB4C
-    .word gText_Cooking_Recipe_Utensils
-    .word gCookingRecipeUtensilIconIds
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x9DF00, 0x9DF08 - 0x9DF00
-    .word gText_Cooking_Recipe_SelectionNames
-    .incbin "baserom_us.gba", 0x9DF0C, 0x9E448 - 0x9DF0C
-    .word gMenuGridPositions
-    .incbin "baserom_us.gba", 0x9E44C, 0x9E658 - 0x9E44C
-    .word gText_Cooking_Recipe_Ingredients
-    .incbin "baserom_us.gba", 0x9E65C, 0x9E9AC - 0x9E65C
-    .word gCommonIndexedResourceArchive
-    .word gText_Cooking_Recipe_Empty
-    .word gUiNumberGlyphTiles
-    .incbin "baserom_us.gba", 0x9E9B8, 0x9E9C0 - 0x9E9B8
-    .word gText_Cooking_Recipe_StorageFridge
-    .incbin "baserom_us.gba", 0x9E9C4, 0x9E9D8 - 0x9E9C4
-    .word gMenuGridTilePositions
-    .incbin "baserom_us.gba", 0x9E9DC, 0x9EFFC - 0x9E9DC
-    .word gMenuGridPositions
-    .incbin "baserom_us.gba", 0x9F000, 0x9F530 - 0x9F000
+    .global EvaluateCookingRecipe
+    .thumb_func
+EvaluateCookingRecipe:
+    .incbin "baserom_us.gba", 0x9F4A4, 0x9F530 - 0x9F4A4
     .word gCookingRecipeDefinitions
     .incbin "baserom_us.gba", 0x9F534, 0x9F7C4 - 0x9F534
     .global __22CookingRecipeInventory
@@ -3269,11 +3054,19 @@ __22CookingRecipeInventory:
     .global CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi
     .thumb_func
 CopyRecipe__C22CookingRecipeInventoryP19CookingRecipeRecordUi:
-    .incbin "baserom_us.gba", 0x9F890, 0x9F964 - 0x9F890
+    .incbin "baserom_us.gba", 0x9F890, 0x9F8E0 - 0x9F890
+    .global LearnRecipe__22CookingRecipeInventoryPC19CookingRecipeRecord
+    .thumb_func
+LearnRecipe__22CookingRecipeInventoryPC19CookingRecipeRecord:
+    .incbin "baserom_us.gba", 0x9F8E0, 0x9F964 - 0x9F8E0
     .global CountLearnedRecipes__C22CookingRecipeInventory
     .thumb_func
 CountLearnedRecipes__C22CookingRecipeInventory:
-    .incbin "baserom_us.gba", 0x9F964, 0x9FA10 - 0x9F964
+    .incbin "baserom_us.gba", 0x9F964, 0x9F994 - 0x9F964
+    .global RecordFailedDish__22CookingRecipeInventoryUs
+    .thumb_func
+RecordFailedDish__22CookingRecipeInventoryUs:
+    .incbin "baserom_us.gba", 0x9F994, 0x9FA10 - 0x9F994
     .global CountLearnedFoodRecipes__C22CookingRecipeInventory
     .thumb_func
 CountLearnedFoodRecipes__C22CookingRecipeInventory:
@@ -5620,15 +5413,26 @@ ClearHeaderIcon__19GameMenuSpritePanel:
     .word gMenuGridPositions + 4
     .incbin "baserom_us.gba", 0xD5240, 0xD525C - 0xD5240
     .word gMenuGridPositions
-    .incbin "baserom_us.gba", 0xD5260, 0xD5308 - 0xD5260
+    .incbin "baserom_us.gba", 0xD5260, 0xD5264 - 0xD5260
+    .global __23GameSceneMenuCorePrefixP18GameStateSaveImage
+    .thumb_func
+__23GameSceneMenuCorePrefixP18GameStateSaveImage:
+    .incbin "baserom_us.gba", 0xD5264, 0xD5308 - 0xD5264
     .word gMenuSelectionHighlightArchive
+    .global InitializeGameMenuDisplay
+    .thumb_func
+InitializeGameMenuDisplay:
     .incbin "baserom_us.gba", 0xD530C, 0xD5438 - 0xD530C
     .word gUiSharedPalette
     .word gUiSharedTiles
     .word gUiSharedTileByteCount
     .incbin "baserom_us.gba", 0xD5444, 0xD5450 - 0xD5444
     .word gUiNumberGlyphTiles
-    .incbin "baserom_us.gba", 0xD5454, 0xD5688 - 0xD5454
+    .incbin "baserom_us.gba", 0xD5454, 0xD558C - 0xD5454
+    .global Update__23GameSceneMenuCorePrefix
+    .thumb_func
+Update__23GameSceneMenuCorePrefix:
+    .incbin "baserom_us.gba", 0xD558C, 0xD5688 - 0xD558C
     .word gMenuGridTilePositions
     .incbin "baserom_us.gba", 0xD568C, 0xD5698 - 0xD568C
     .word gMenuGridTilePositions + 4

@@ -377,6 +377,12 @@ extern CookingRecipeInventoryMaskEntry const gCookingRecipeInventoryMaskEntries[
 extern CookingRecipeDefinition const gCookingRecipeDefinitions[];
 extern CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload;
 
+#ifdef __cplusplus
+CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const & recipe);
+#else
+CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe);
+#endif
+
 EXTERN_C_END
 
 #endif // COOKING_RECIPE_HH

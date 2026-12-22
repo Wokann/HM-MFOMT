@@ -110,21 +110,21 @@ char const gText_Cooking_Recipe_Ingredients[] =
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
-char const gText_Cooking_Recipe_StorageFridge[13] =
-    "Fridge";
-
-char const gText_Cooking_Recipe_SelectionNames[13][12] = {
-    "　　　　　",
-    "Knife     ",
-    "Frying Pan",
-    "Pot       ",
-    "Mixer     ",
-    "Whisk     ",
-    "Rolling Pin",
-    "Oven      ",
-    "Sugar     ",
-    "Salt      ",
-    "Vinegar   ",
-    "Soy Sauce ",
-    "Miso      ",
+CookingRecipeStorageLabels const gText_Cooking_Recipe_StorageHeader = {
+    "Fridge",
+    {
+        "　　　　　",
+        "Knife     ",
+        "Frying Pan",
+        "Pot       ",
+        "Mixer     ",
+        "Whisk     ",
+        "Rolling Pin",
+        "Oven      ",
+        "Sugar     ",
+        "Salt      ",
+        "Vinegar   ",
+        "Soy Sauce ",
+        "Miso      ",
+    },
 };

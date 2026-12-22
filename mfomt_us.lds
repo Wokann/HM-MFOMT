@@ -187,6 +187,7 @@ SECTIONS
         src/scene_gamecube_link.o(.text);
         src/gamecube_link_save.o(.text);
         src/world_sprite_buffer.o(.text);
+        src/scene_cooking.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
