@@ -1,70 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x95944, 0x95AF4 - 0x95944
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95AF8, 0x95BAC - 0x95AF8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95BB0, 0x95C04 - 0x95BB0
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95C08, 0x95C44 - 0x95C08
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95C48, 0x95C60 - 0x95C48
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95C64, 0x95C74 - 0x95C64
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95C78, 0x95CA8 - 0x95C78
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95CAC, 0x95CC0 - 0x95CAC
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95CC4, 0x95CDC - 0x95CC4
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0x95CE0, 0x95E0C - 0x95CE0
-    .word gText_BlacksmithUpgrade_EmptyDescription
-    .incbin "baserom_jp.gba", 0x95E10, 0x96244 - 0x95E10
-    .word gText_BlacksmithUpgrade_Tools
-    .word gText_BlacksmithUpgrade_Items
-    .incbin "baserom_jp.gba", 0x9624C, 0x963EC - 0x9624C
-    .word gText_BlacksmithUpgrade_SelectTool
-    .incbin "baserom_jp.gba", 0x963F0, 0x96458 - 0x963F0
-    .word gText_BlacksmithUpgrade_CursedTool
-    .incbin "baserom_jp.gba", 0x9645C, 0x964F0 - 0x9645C
-    .word gText_BlacksmithUpgrade_SelectOre
-    .incbin "baserom_jp.gba", 0x964F4, 0x9651C - 0x964F4
-    .word gText_BlacksmithUpgrade_CannotUpgradeTool
-    .incbin "baserom_jp.gba", 0x96520, 0x965C0 - 0x96520
-    .word gText_BlacksmithUpgrade_CursedTool
-    .incbin "baserom_jp.gba", 0x965C4, 0x96690 - 0x965C4
-    .word gText_BlacksmithUpgrade_SelectOre
-    .incbin "baserom_jp.gba", 0x96694, 0x966BC - 0x96694
-    .word gText_BlacksmithUpgrade_CannotUpgradeTool
-    .incbin "baserom_jp.gba", 0x966C0, 0x96748 - 0x966C0
-    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
-    .incbin "baserom_jp.gba", 0x9674C, 0x967EC - 0x9674C
-    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
-    .incbin "baserom_jp.gba", 0x967F0, 0x968E4 - 0x967F0
-    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
-    .incbin "baserom_jp.gba", 0x968E8, 0x9695C - 0x968E8
-    .word gText_BlacksmithUpgrade_CannotChangeMind
-    .incbin "baserom_jp.gba", 0x96960, 0x96A4C - 0x96960
-    .word gText_BlacksmithUpgrade_InsufficientExperience
-    .incbin "baserom_jp.gba", 0x96A50, 0x96A7C - 0x96A50
-    .word gText_BlacksmithUpgrade_AlreadyUpgradedWithOre
-    .incbin "baserom_jp.gba", 0x96A80, 0x96AA8 - 0x96A80
-    .word gText_BlacksmithUpgrade_DowngradeConfirmation
-    .incbin "baserom_jp.gba", 0x96AAC, 0x96D00 - 0x96AAC
-    .word gText_BlacksmithUpgrade_WorkOrderPrefix
-    .word gText_BlacksmithUpgrade_WorkOrderGoldSuffix
-    .word gText_BlacksmithUpgrade_WorkOrderDaySuffix
-    .incbin "baserom_jp.gba", 0x96D0C, 0x96D10 - 0x96D0C
-    .word gText_BlacksmithUpgrade_InsufficientGoldPageBreak
-    .word gText_BlacksmithUpgrade_InsufficientGold
-    .incbin "baserom_jp.gba", 0x96D18, 0x96D7C - 0x96D18
-    .word gText_BlacksmithUpgrade_ResultYes
-    .word gText_BlacksmithUpgrade_ResultNo
-    .incbin "baserom_jp.gba", 0x96D84, 0x96E6C - 0x96D84
-    .word gText_BlacksmithUpgrade_CannotChangeMind
-    .incbin "baserom_jp.gba", 0x96E70, 0x97158 - 0x96E70
+    .incbin "baserom_jp.gba", 0x9702C, 0x97158 - 0x9702C
     .word gCommonIndexedResourceArchive
     .incbin "baserom_jp.gba", 0x9715C, 0x97210 - 0x9715C
     .word gCommonIndexedResourceArchive
@@ -2844,7 +2781,11 @@ Show__23GameSceneMenuSpriteDataiUi:
     .global Hide__23GameSceneMenuSpriteData
     .thumb_func
 Hide__23GameSceneMenuSpriteData:
-    .incbin "baserom_jp.gba", 0xD6444, 0xD67C4 - 0xD6444
+    .incbin "baserom_jp.gba", 0xD6444, 0xD645C - 0xD6444
+    .global UpdateMenuSpriteRendering
+    .thumb_func
+UpdateMenuSpriteRendering:
+    .incbin "baserom_jp.gba", 0xD645C, 0xD67C4 - 0xD645C
     .global GetHighlightedSlot__C23GameSceneMenuSpriteData
     .thumb_func
 GetHighlightedSlot__C23GameSceneMenuSpriteData:
@@ -3377,72 +3318,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x95DC8, 0x95F78 - 0x95DC8
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x95F7C, 0x96030 - 0x95F7C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x96034, 0x96088 - 0x96034
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x9608C, 0x960C8 - 0x9608C
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x960CC, 0x960E4 - 0x960CC
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x960E8, 0x960F8 - 0x960E8
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x960FC, 0x9612C - 0x960FC
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x96130, 0x96144 - 0x96130
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x96148, 0x96160 - 0x96148
-    .word gCommonIndexedResourceArchive
-    .incbin "baserom_us.gba", 0x96164, 0x96290 - 0x96164
-    .word gText_BlacksmithUpgrade_EmptyDescription
-    .incbin "baserom_us.gba", 0x96294, 0x966C4 - 0x96294
-    .word gText_BlacksmithUpgrade_Tools
-    .word gText_BlacksmithUpgrade_Items
-    .incbin "baserom_us.gba", 0x966CC, 0x9686C - 0x966CC
-    .word gText_BlacksmithUpgrade_SelectTool
-    .incbin "baserom_us.gba", 0x96870, 0x968D8 - 0x96870
-    .word gText_BlacksmithUpgrade_CursedTool
-    .incbin "baserom_us.gba", 0x968DC, 0x96970 - 0x968DC
-    .word gText_BlacksmithUpgrade_SelectOre
-    .incbin "baserom_us.gba", 0x96974, 0x9699C - 0x96974
-    .word gText_BlacksmithUpgrade_CannotUpgradeTool
-    .incbin "baserom_us.gba", 0x969A0, 0x96A40 - 0x969A0
-    .word gText_BlacksmithUpgrade_CursedTool
-    .incbin "baserom_us.gba", 0x96A44, 0x96B10 - 0x96A44
-    .word gText_BlacksmithUpgrade_SelectOre
-    .incbin "baserom_us.gba", 0x96B14, 0x96B3C - 0x96B14
-    .word gText_BlacksmithUpgrade_CannotUpgradeTool
-    .incbin "baserom_us.gba", 0x96B40, 0x96BC8 - 0x96B40
-    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
-    .incbin "baserom_us.gba", 0x96BCC, 0x96C6C - 0x96BCC
-    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
-    .incbin "baserom_us.gba", 0x96C70, 0x96D64 - 0x96C70
-    .word gText_BlacksmithUpgrade_InvalidUpgradeOre
-    .incbin "baserom_us.gba", 0x96D68, 0x96DDC - 0x96D68
-    .word gText_BlacksmithUpgrade_CannotChangeMind
-    .incbin "baserom_us.gba", 0x96DE0, 0x96ECC - 0x96DE0
-    .word gText_BlacksmithUpgrade_InsufficientExperience
-    .incbin "baserom_us.gba", 0x96ED0, 0x96EFC - 0x96ED0
-    .word gText_BlacksmithUpgrade_AlreadyUpgradedWithOre
-    .incbin "baserom_us.gba", 0x96F00, 0x96F28 - 0x96F00
-    .word gText_BlacksmithUpgrade_DowngradeConfirmation
-    .incbin "baserom_us.gba", 0x96F2C, 0x971E0 - 0x96F2C
-    .word gText_BlacksmithUpgrade_WorkOrderPrefix
-    .word gText_BlacksmithUpgrade_WorkOrderGoldSuffix
-    .word gText_BlacksmithUpgrade_WorkOrderDaysPrefix
-    .word gText_BlacksmithUpgrade_WorkOrderDaysSuffix
-    .word gText_BlacksmithUpgrade_WorkOrderConfirmation
-    .incbin "baserom_us.gba", 0x971F4, 0x971F8 - 0x971F4
-    .word gText_BlacksmithUpgrade_InsufficientGoldPageBreak
-    .word gText_BlacksmithUpgrade_InsufficientGold
-    .incbin "baserom_us.gba", 0x97200, 0x97264 - 0x97200
-    .word gText_BlacksmithUpgrade_ResultYes
-    .word gText_BlacksmithUpgrade_ResultNo
-    .incbin "baserom_us.gba", 0x9726C, 0x97354 - 0x9726C
-    .word gText_BlacksmithUpgrade_CannotChangeMind
-    .incbin "baserom_us.gba", 0x97358, 0x97640 - 0x97358
+    .incbin "baserom_us.gba", 0x97514, 0x97640 - 0x97514
     .word gCommonIndexedResourceArchive
     .incbin "baserom_us.gba", 0x97644, 0x976F8 - 0x97644
     .word gCommonIndexedResourceArchive
@@ -6224,7 +6100,11 @@ Show__23GameSceneMenuSpriteDataiUi:
     .global Hide__23GameSceneMenuSpriteData
     .thumb_func
 Hide__23GameSceneMenuSpriteData:
-    .incbin "baserom_us.gba", 0xD69BC, 0xD6D3C - 0xD69BC
+    .incbin "baserom_us.gba", 0xD69BC, 0xD69D4 - 0xD69BC
+    .global UpdateMenuSpriteRendering
+    .thumb_func
+UpdateMenuSpriteRendering:
+    .incbin "baserom_us.gba", 0xD69D4, 0xD6D3C - 0xD69D4
     .global GetHighlightedSlot__C23GameSceneMenuSpriteData
     .thumb_func
 GetHighlightedSlot__C23GameSceneMenuSpriteData:

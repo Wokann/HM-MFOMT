@@ -123,7 +123,13 @@ __vt_18ToolChestSceneCore:
     .incbin "baserom_jp.gba", 0xEFDF0, 0xEFDFC - 0xEFDF0
     .global __vt_14ToolChestScene
 __vt_14ToolChestScene:
-    .incbin "baserom_jp.gba", 0xEFDFC, 0xF0660 - 0xEFDFC
+    .incbin "baserom_jp.gba", 0xEFDFC, 0xEFE0C - 0xEFDFC
+    .global __vt_29BlacksmithShopResultSceneCore
+__vt_29BlacksmithShopResultSceneCore:
+    .incbin "baserom_jp.gba", 0xEFE0C, 0xEFE18 - 0xEFE0C
+    .global __vt_25BlacksmithShopResultScene
+__vt_25BlacksmithShopResultScene:
+    .incbin "baserom_jp.gba", 0xEFE18, 0xF0660 - 0xEFE18
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -247,5 +253,11 @@ __vt_18ToolChestSceneCore:
     .incbin "baserom_us.gba", 0xF02F0, 0xF02FC - 0xF02F0
     .global __vt_14ToolChestScene
 __vt_14ToolChestScene:
-    .incbin "baserom_us.gba", 0xF02FC, 0xF0B60 - 0xF02FC
+    .incbin "baserom_us.gba", 0xF02FC, 0xF030C - 0xF02FC
+    .global __vt_29BlacksmithShopResultSceneCore
+__vt_29BlacksmithShopResultSceneCore:
+    .incbin "baserom_us.gba", 0xF030C, 0xF0318 - 0xF030C
+    .global __vt_25BlacksmithShopResultScene
+__vt_25BlacksmithShopResultScene:
+    .incbin "baserom_us.gba", 0xF0318, 0xF0B60 - 0xF0318
 .endif
