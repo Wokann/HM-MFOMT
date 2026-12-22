@@ -85,6 +85,7 @@ SECTIONS
         src/game_world.o(.text);
         src/game_world_interface.o(.text);
         src/entity.o(.text);
+        src/animal_actor.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -108,6 +109,8 @@ SECTIONS
         src/hardware_sound_command_lifetimes.o(.text);
         src/hardware_linked_list_lifetimes.o(.text);
         asm/rom1_end.o(.text);
+        src/animal_actor_tables.o(.text);
+        asm/rom1_lifetimes.o(.text);
     } > ROM
 
     .rodata :
@@ -132,6 +135,7 @@ SECTIONS
         src/game_scene_tables.o(.rodata);
         asm/rom2_world.o(.rodata);
         src/entity.o(.rodata);
+        src/animal_actor_tables.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);

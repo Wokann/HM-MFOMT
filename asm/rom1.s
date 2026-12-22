@@ -1,47 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x20014, 0x2030C - 0x20014
-    .global __8DogActorP10GameObjectP3DogP8Location
-    .thumb_func
-__8DogActorP10GameObjectP3DogP8Location:
-    .incbin "baserom_jp.gba", 0x2030C, 0x20A4C - 0x2030C
-    .word gDogBehaviorTimings
-    .incbin "baserom_jp.gba", 0x20A50, 0x21128 - 0x20A50
-    .word gDogBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x2112C, 0x216B8 - 0x2112C
-    .global __10HorseActorP10GameObjectP5Horse
-    .thumb_func
-__10HorseActorP10GameObjectP5Horse:
-    .incbin "baserom_jp.gba", 0x216B8, 0x21C80 - 0x216B8
-    .word gHorseBehaviorTimings
-    .incbin "baserom_jp.gba", 0x21C84, 0x21FA4 - 0x21C84
-    .word gHorseBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x21FA8, 0x223A4 - 0x21FA8
-    .global __12ChickenActorP10GameObjectP7Chicken
-    .thumb_func
-__12ChickenActorP10GameObjectP7Chicken:
-    .incbin "baserom_jp.gba", 0x223A4, 0x227AC - 0x223A4
-    .word gChickenBehaviorTimings
-    .incbin "baserom_jp.gba", 0x227B0, 0x2299C - 0x227B0
-    .word gChickenBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x229A0, 0x22C14 - 0x229A0
-    .global __8CowActorP10GameObjectP3Cow
-    .thumb_func
-__8CowActorP10GameObjectP3Cow:
-    .incbin "baserom_jp.gba", 0x22C14, 0x22FA4 - 0x22C14
-    .word gCowBehaviorTimings
-    .incbin "baserom_jp.gba", 0x22FA8, 0x233E0 - 0x22FA8
-    .word gCowBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x233E4, 0x238A4 - 0x233E4
-    .global __10SheepActorP10GameObjectP5Sheep
-    .thumb_func
-__10SheepActorP10GameObjectP5Sheep:
-    .incbin "baserom_jp.gba", 0x238A4, 0x23C38 - 0x238A4
-    .word gSheepBehaviorTimings
-    .incbin "baserom_jp.gba", 0x23C3C, 0x24088 - 0x23C3C
-    .word gSheepBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x2408C, 0x26570 - 0x2408C
+    .incbin "baserom_jp.gba", 0x245DC, 0x26570 - 0x245DC
     .word gPlayerToolChargeAnimations
     .incbin "baserom_jp.gba", 0x26574, 0x26A5C - 0x26574
     .word gPlayerToolChargeAnimations
@@ -135,11 +95,19 @@ CreateWorldPlayerEntity:
     .word gPlayerToolSpiralRanks
     .incbin "baserom_jp.gba", 0x3004C, 0x30444 - 0x3004C
     .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_jp.gba", 0x30448, 0x3234C - 0x30448
+    .incbin "baserom_jp.gba", 0x30448, 0x3230C - 0x30448
+    .global __12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi
+    .thumb_func
+__12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi:
+    .incbin "baserom_jp.gba", 0x3230C, 0x3234C - 0x3230C
     .global SetLocation__12AActorEntityRC13ActorLocation
     .thumb_func
 SetLocation__12AActorEntityRC13ActorLocation:
-    .incbin "baserom_jp.gba", 0x3234C, 0x323C8 - 0x3234C
+    .incbin "baserom_jp.gba", 0x3234C, 0x323A0 - 0x3234C
+    .global GetLocation__C12AActorEntity
+    .thumb_func
+GetLocation__C12AActorEntity:
+    .incbin "baserom_jp.gba", 0x323A0, 0x323C8 - 0x323A0
     .global SetAnimFacing__12AActorEntityUi
     .thumb_func
 SetAnimFacing__12AActorEntityUi:
@@ -155,7 +123,11 @@ StartActorXMotion:
     .global StartActorYMotion
     .thumb_func
 StartActorYMotion:
-    .incbin "baserom_jp.gba", 0x3256C, 0x325B4 - 0x3256C
+    .incbin "baserom_jp.gba", 0x3256C, 0x325A0 - 0x3256C
+    .global IsActorAxisMotionComplete
+    .thumb_func
+IsActorAxisMotionComplete:
+    .incbin "baserom_jp.gba", 0x325A0, 0x325B4 - 0x325A0
     .global StartActorSpriteEffect
     .thumb_func
 StartActorSpriteEffect:
@@ -167,13 +139,41 @@ StopActorSpriteEffect:
     .global SetActorAuxRenderProfile
     .thumb_func
 SetActorAuxRenderProfile:
-    .incbin "baserom_jp.gba", 0x32610, 0x32994 - 0x32610
+    .incbin "baserom_jp.gba", 0x32610, 0x3265C - 0x32610
+    .global UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext
+    .thumb_func
+UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext:
+    .incbin "baserom_jp.gba", 0x3265C, 0x326E8 - 0x3265C
+    .global vfunc_34__12AActorEntity
+    .thumb_func
+vfunc_34__12AActorEntity:
+    .incbin "baserom_jp.gba", 0x326E8, 0x326EC - 0x326E8
+    .global __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib
+    .thumb_func
+__22EntitySpriteControllerP12AActorEntityUiUiUiUiUib:
+    .incbin "baserom_jp.gba", 0x326EC, 0x3283C - 0x326EC
+    .global Update__22EntitySpriteController
+    .thumb_func
+Update__22EntitySpriteController:
+    .incbin "baserom_jp.gba", 0x3283C, 0x328C0 - 0x3283C
+    .global Draw__22EntitySpriteControllerRC17EntityDrawContext
+    .thumb_func
+Draw__22EntitySpriteControllerRC17EntityDrawContext:
+    .incbin "baserom_jp.gba", 0x328C0, 0x32994 - 0x328C0
     .word gEntitySpriteEffectOffsets
-    .incbin "baserom_jp.gba", 0x32998, 0x32B64 - 0x32998
+    .incbin "baserom_jp.gba", 0x32998, 0x32B30 - 0x32998
+    .global GetActorSpritePriorityMode
+    .thumb_func
+GetActorSpritePriorityMode:
+    .incbin "baserom_jp.gba", 0x32B30, 0x32B64 - 0x32B30
     .global __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord
     .thumb_func
 __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord:
-    .incbin "baserom_jp.gba", 0x32B64, 0x33B68 - 0x32B64
+    .incbin "baserom_jp.gba", 0x32B64, 0x32D70 - 0x32B64
+    .global SetEventScript__12AActorEntityi
+    .thumb_func
+SetEventScript__12AActorEntityi:
+    .incbin "baserom_jp.gba", 0x32D70, 0x33B68 - 0x32D70
     .global __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm
     .thumb_func
 __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm:
@@ -456,7 +456,19 @@ __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents:
     .global __13DogBallEntityP10GameObjectP8Location
     .thumb_func
 __13DogBallEntityP10GameObjectP8Location:
-    .incbin "baserom_jp.gba", 0x38164, 0x3887C - 0x38164
+    .incbin "baserom_jp.gba", 0x38164, 0x384B0 - 0x38164
+    .global SetCarriedPosition__13DogBallEntityiiUiUi
+    .thumb_func
+SetCarriedPosition__13DogBallEntityiiUiUi:
+    .incbin "baserom_jp.gba", 0x384B0, 0x384D4 - 0x384B0
+    .global UpdateCarriedAnimation__13DogBallEntityUiUi
+    .thumb_func
+UpdateCarriedAnimation__13DogBallEntityUiUi:
+    .incbin "baserom_jp.gba", 0x384D4, 0x38638 - 0x384D4
+    .global StopBeingCarried__13DogBallEntity
+    .thumb_func
+StopBeingCarried__13DogBallEntity:
+    .incbin "baserom_jp.gba", 0x38638, 0x3887C - 0x38638
     .global __21EntityEventEffectHostP10GameObjectP14GameEventState
     .thumb_func
 __21EntityEventEffectHostP10GameObjectP14GameEventState:
@@ -1240,7 +1252,11 @@ __21IndexedResourceHandleP23IndexedResourceProviderUii:
     .global ResolveIndexedResourceHandle
     .thumb_func
 ResolveIndexedResourceHandle:
-    .incbin "baserom_jp.gba", 0x61254, 0x612E4 - 0x61254
+    .incbin "baserom_jp.gba", 0x61254, 0x61288 - 0x61254
+    .global WouldIndexedResourceHandleWrap
+    .thumb_func
+WouldIndexedResourceHandleWrap:
+    .incbin "baserom_jp.gba", 0x61288, 0x612E4 - 0x61288
     .global UpdateIndexedResourceHandle
     .thumb_func
 UpdateIndexedResourceHandle:
@@ -3340,19 +3356,75 @@ GetAge__C6Animal:
     .global GetAffection__C6Animal
     .thumb_func
 GetAffection__C6Animal:
-    .incbin "baserom_jp.gba", 0x9FBD4, 0x9FC54 - 0x9FBD4
+    .incbin "baserom_jp.gba", 0x9FBD4, 0x9FBDC - 0x9FBD4
+    .global HasBeenBrushedToday__C6Animal
+    .thumb_func
+HasBeenBrushedToday__C6Animal:
+    .incbin "baserom_jp.gba", 0x9FBDC, 0x9FC24 - 0x9FBDC
+    .global SetBrushed__6Animal
+    .thumb_func
+SetBrushed__6Animal:
+    .incbin "baserom_jp.gba", 0x9FC24, 0x9FC54 - 0x9FC24
     .global AddAffection__6Animali
     .thumb_func
 AddAffection__6Animali:
-    .incbin "baserom_jp.gba", 0x9FC54, 0x9FEA8 - 0x9FC54
+    .incbin "baserom_jp.gba", 0x9FC54, 0x9FC88 - 0x9FC54
+    .global SubtractAffection__6Animali
+    .thumb_func
+SubtractAffection__6Animali:
+    .incbin "baserom_jp.gba", 0x9FC88, 0x9FD20 - 0x9FC88
+    .global GetAdequacy__C3Pet
+    .thumb_func
+GetAdequacy__C3Pet:
+    .incbin "baserom_jp.gba", 0x9FD20, 0x9FD5C - 0x9FD20
+    .global SetHasPlayedToday__3Pet
+    .thumb_func
+SetHasPlayedToday__3Pet:
+    .incbin "baserom_jp.gba", 0x9FD5C, 0x9FD68 - 0x9FD5C
+    .global SetHasTalkedToday__3Pet
+    .thumb_func
+SetHasTalkedToday__3Pet:
+    .incbin "baserom_jp.gba", 0x9FD68, 0x9FEA8 - 0x9FD68
     .global HasBeenFed__C9Livestock
     .thumb_func
 HasBeenFed__C9Livestock:
-    .incbin "baserom_jp.gba", 0x9FEA8, 0x9FEC0 - 0x9FEA8
+    .incbin "baserom_jp.gba", 0x9FEA8, 0x9FEB0 - 0x9FEA8
+    .global IsUnhappy__C9Livestock
+    .thumb_func
+IsUnhappy__C9Livestock:
+    .incbin "baserom_jp.gba", 0x9FEB0, 0x9FEB8 - 0x9FEB0
+    .global IsSick__C9Livestock
+    .thumb_func
+IsSick__C9Livestock:
+    .incbin "baserom_jp.gba", 0x9FEB8, 0x9FEC0 - 0x9FEB8
     .global GetLifeState__C9Livestock
     .thumb_func
 GetLifeState__C9Livestock:
-    .incbin "baserom_jp.gba", 0x9FEC0, 0xA025C - 0x9FEC0
+    .incbin "baserom_jp.gba", 0x9FEC0, 0x9FEC8 - 0x9FEC0
+    .global GetCurrentOutdoorMinutes__C9Livestock
+    .thumb_func
+GetCurrentOutdoorMinutes__C9Livestock:
+    .incbin "baserom_jp.gba", 0x9FEC8, 0x9FF28 - 0x9FEC8
+    .global AddOutdoorMinutes__9LivestockUi
+    .thumb_func
+AddOutdoorMinutes__9LivestockUi:
+    .incbin "baserom_jp.gba", 0x9FF28, 0x9FFB4 - 0x9FF28
+    .global ResetCurrentOutdoorMinutes__9Livestock
+    .thumb_func
+ResetCurrentOutdoorMinutes__9Livestock:
+    .incbin "baserom_jp.gba", 0x9FFB4, 0x9FFD0 - 0x9FFB4
+    .global ResetSick__9Livestock
+    .thumb_func
+ResetSick__9Livestock:
+    .incbin "baserom_jp.gba", 0x9FFD0, 0x9FFE4 - 0x9FFD0
+    .global SetUnhappy__9Livestock
+    .thumb_func
+SetUnhappy__9Livestock:
+    .incbin "baserom_jp.gba", 0x9FFE4, 0x9FFF0 - 0x9FFE4
+    .global ResetUnhappy__9Livestock
+    .thumb_func
+ResetUnhappy__9Livestock:
+    .incbin "baserom_jp.gba", 0x9FFF0, 0xA025C - 0x9FFF0
     .global IsPregnant__C10BarnAnimal
     .thumb_func
 IsPregnant__C10BarnAnimal:
@@ -3368,15 +3440,67 @@ GetDaysPregnantHealthy__C10BarnAnimal:
     .global SetFed__10BarnAnimal
     .thumb_func
 SetFed__10BarnAnimal:
-    .incbin "baserom_jp.gba", 0xA029C, 0xA02C8 - 0xA029C
+    .incbin "baserom_jp.gba", 0xA029C, 0xA02A8 - 0xA029C
+    .global StartPregnancy__10BarnAnimal
+    .thumb_func
+StartPregnancy__10BarnAnimal:
+    .incbin "baserom_jp.gba", 0xA02A8, 0xA02C8 - 0xA02A8
     .global ResetPregnancy__10BarnAnimal
     .thumb_func
 ResetPregnancy__10BarnAnimal:
-    .incbin "baserom_jp.gba", 0xA02C8, 0xA0380 - 0xA02C8
+    .incbin "baserom_jp.gba", 0xA02C8, 0xA02EC - 0xA02C8
+    .global SetMovementState__10BarnAnimalPC23BarnAnimalMovementState
+    .thumb_func
+SetMovementState__10BarnAnimalPC23BarnAnimalMovementState:
+    .incbin "baserom_jp.gba", 0xA02EC, 0xA02F8 - 0xA02EC
+    .global SetReaction__10BarnAnimalPC21AnimalReactionPayload
+    .thumb_func
+SetReaction__10BarnAnimalPC21AnimalReactionPayload:
+    .incbin "baserom_jp.gba", 0xA02F8, 0xA0304 - 0xA02F8
+    .global SetApproachState__10BarnAnimalPC21AnimalApproachPayload
+    .thumb_func
+SetApproachState__10BarnAnimalPC21AnimalApproachPayload:
+    .incbin "baserom_jp.gba", 0xA0304, 0xA0314 - 0xA0304
+    .global SetPushedState__10BarnAnimalPC15UnkBarnAnimal2C
+    .thumb_func
+SetPushedState__10BarnAnimalPC15UnkBarnAnimal2C:
+    .incbin "baserom_jp.gba", 0xA0314, 0xA0380 - 0xA0314
     .global __3DogPCc
     .thumb_func
 __3DogPCc:
-    .incbin "baserom_jp.gba", 0xA0380, 0xA0554 - 0xA0380
+    .incbin "baserom_jp.gba", 0xA0380, 0xA04E0 - 0xA0380
+    .global GetGrowthStage__C3Dog
+    .thumb_func
+GetGrowthStage__C3Dog:
+    .incbin "baserom_jp.gba", 0xA04E0, 0xA04F4 - 0xA04E0
+    .global SetMovementState__3DogPC16DogMovementState
+    .thumb_func
+SetMovementState__3DogPC16DogMovementState:
+    .incbin "baserom_jp.gba", 0xA04F4, 0xA0500 - 0xA04F4
+    .global SetApproachState__3DogPC21AnimalApproachPayload
+    .thumb_func
+SetApproachState__3DogPC21AnimalApproachPayload:
+    .incbin "baserom_jp.gba", 0xA0500, 0xA0510 - 0xA0500
+    .global SetReaction__3DogPC21AnimalReactionPayload
+    .thumb_func
+SetReaction__3DogPC21AnimalReactionPayload:
+    .incbin "baserom_jp.gba", 0xA0510, 0xA051C - 0xA0510
+    .global SetBallChaseState__3DogPC21AnimalApproachPayload
+    .thumb_func
+SetBallChaseState__3DogPC21AnimalApproachPayload:
+    .incbin "baserom_jp.gba", 0xA051C, 0xA052C - 0xA051C
+    .global SetBallPickupState__3DogPC18DogBallPickupState
+    .thumb_func
+SetBallPickupState__3DogPC18DogBallPickupState:
+    .incbin "baserom_jp.gba", 0xA052C, 0xA0538 - 0xA052C
+    .global SetBallReturnState__3DogPC21AnimalApproachPayload
+    .thumb_func
+SetBallReturnState__3DogPC21AnimalApproachPayload:
+    .incbin "baserom_jp.gba", 0xA0538, 0xA0548 - 0xA0538
+    .global SetAttackState__3DogPC14DogAttackState
+    .thumb_func
+SetAttackState__3DogPC14DogAttackState:
+    .incbin "baserom_jp.gba", 0xA0548, 0xA0554 - 0xA0548
     .global DayUpdate__3Dog
     .thumb_func
 DayUpdate__3Dog:
@@ -3384,7 +3508,23 @@ DayUpdate__3Dog:
     .global __5HorseRC13ActorLocationUi
     .thumb_func
 __5HorseRC13ActorLocationUi:
-    .incbin "baserom_jp.gba", 0xA059C, 0xA05F4 - 0xA059C
+    .incbin "baserom_jp.gba", 0xA059C, 0xA05BC - 0xA059C
+    .global GetGrowthStage__C5Horse
+    .thumb_func
+GetGrowthStage__C5Horse:
+    .incbin "baserom_jp.gba", 0xA05BC, 0xA05D0 - 0xA05BC
+    .global SetMovementState__5HorsePC18HorseMovementState
+    .thumb_func
+SetMovementState__5HorsePC18HorseMovementState:
+    .incbin "baserom_jp.gba", 0xA05D0, 0xA05DC - 0xA05D0
+    .global SetApproachState__5HorsePC21AnimalApproachPayload
+    .thumb_func
+SetApproachState__5HorsePC21AnimalApproachPayload:
+    .incbin "baserom_jp.gba", 0xA05DC, 0xA05EC - 0xA05DC
+    .global SetPushedState__5HorsePC15UnkBarnAnimal2C
+    .thumb_func
+SetPushedState__5HorsePC15UnkBarnAnimal2C:
+    .incbin "baserom_jp.gba", 0xA05EC, 0xA05F4 - 0xA05EC
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
@@ -3408,7 +3548,15 @@ SetFed__7Chicken:
     .global ConsumeProduct__7Chicken
     .thumb_func
 ConsumeProduct__7Chicken:
-    .incbin "baserom_jp.gba", 0xA06A8, 0xA06E4 - 0xA06A8
+    .incbin "baserom_jp.gba", 0xA06A8, 0xA06CC - 0xA06A8
+    .global SetMovementState__7ChickenPC20ChickenMovementState
+    .thumb_func
+SetMovementState__7ChickenPC20ChickenMovementState:
+    .incbin "baserom_jp.gba", 0xA06CC, 0xA06D8 - 0xA06CC
+    .global SetReaction__7ChickenPC21AnimalReactionPayload
+    .thumb_func
+SetReaction__7ChickenPC21AnimalReactionPayload:
+    .incbin "baserom_jp.gba", 0xA06D8, 0xA06E4 - 0xA06D8
     .global DayUpdate__7Chicken
     .thumb_func
 DayUpdate__7Chicken:
@@ -3418,7 +3566,23 @@ DayUpdate__7Chicken:
     .global __3CowRC13ActorLocationUiUi
     .thumb_func
 __3CowRC13ActorLocationUiUi:
-    .incbin "baserom_jp.gba", 0xA071C, 0xA0820 - 0xA071C
+    .incbin "baserom_jp.gba", 0xA071C, 0xA073C - 0xA071C
+    .global GetGrowthStage__C3Cow
+    .thumb_func
+GetGrowthStage__C3Cow:
+    .incbin "baserom_jp.gba", 0xA073C, 0xA076C - 0xA073C
+    .global CanBeMilked__C3Cow
+    .thumb_func
+CanBeMilked__C3Cow:
+    .incbin "baserom_jp.gba", 0xA076C, 0xA07B4 - 0xA076C
+    .global CanBeMadePregnant__C3Cow
+    .thumb_func
+CanBeMadePregnant__C3Cow:
+    .incbin "baserom_jp.gba", 0xA07B4, 0xA07F0 - 0xA07B4
+    .global ConsumeProduct__3Cow
+    .thumb_func
+ConsumeProduct__3Cow:
+    .incbin "baserom_jp.gba", 0xA07F0, 0xA0820 - 0xA07F0
     .global DayUpdate__3Cow
     .thumb_func
 DayUpdate__3Cow:
@@ -3428,7 +3592,27 @@ DayUpdate__3Cow:
     .global __5SheepRC13ActorLocationUiUi
     .thumb_func
 __5SheepRC13ActorLocationUiUi:
-    .incbin "baserom_jp.gba", 0xA0868, 0xA0960 - 0xA0868
+    .incbin "baserom_jp.gba", 0xA0868, 0xA0888 - 0xA0868
+    .global GetGrowthStage__C5Sheep
+    .thumb_func
+GetGrowthStage__C5Sheep:
+    .incbin "baserom_jp.gba", 0xA0888, 0xA08AC - 0xA0888
+    .global IsSheared__C5Sheep
+    .thumb_func
+IsSheared__C5Sheep:
+    .incbin "baserom_jp.gba", 0xA08AC, 0xA08C4 - 0xA08AC
+    .global CanBeSheared__C5Sheep
+    .thumb_func
+CanBeSheared__C5Sheep:
+    .incbin "baserom_jp.gba", 0xA08C4, 0xA08F4 - 0xA08C4
+    .global CanBeMadePregnant__C5Sheep
+    .thumb_func
+CanBeMadePregnant__C5Sheep:
+    .incbin "baserom_jp.gba", 0xA08F4, 0xA0930 - 0xA08F4
+    .global ConsumeProduct__5Sheep
+    .thumb_func
+ConsumeProduct__5Sheep:
+    .incbin "baserom_jp.gba", 0xA0930, 0xA0960 - 0xA0930
     .global DayUpdate__5Sheep
     .thumb_func
 DayUpdate__5Sheep:
@@ -3820,7 +4004,11 @@ GetMapData:
     .global __19GameSceneSpriteBaseP14GameObjectBaseUii
     .thumb_func
 __19GameSceneSpriteBaseP14GameObjectBaseUii:
-    .incbin "baserom_jp.gba", 0xA93B4, 0xA9480 - 0xA93B4
+    .incbin "baserom_jp.gba", 0xA93B4, 0xA9428 - 0xA93B4
+    .global _._19GameSceneSpriteBase
+    .thumb_func
+_._19GameSceneSpriteBase:
+    .incbin "baserom_jp.gba", 0xA9428, 0xA9480 - 0xA9428
     .global QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange
     .thumb_func
 QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange:
@@ -4325,7 +4513,47 @@ Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
     .global SpawnWorldSpriteEffect
     .thumb_func
 SpawnWorldSpriteEffect:
-    .incbin "baserom_jp.gba", 0xB0318, 0xB0CFC - 0xB0318
+    .incbin "baserom_jp.gba", 0xB0318, 0xB0414 - 0xB0318
+    .global RandomBelow
+    .thumb_func
+RandomBelow:
+    .incbin "baserom_jp.gba", 0xB0414, 0xB0430 - 0xB0414
+    .global GetRelativeFacing
+    .thumb_func
+GetRelativeFacing:
+    .incbin "baserom_jp.gba", 0xB0430, 0xB04B8 - 0xB0430
+    .global SelectActorBehaviorTimingIndex
+    .thumb_func
+SelectActorBehaviorTimingIndex:
+    .incbin "baserom_jp.gba", 0xB04B8, 0xB04E8 - 0xB04B8
+    .global RefreshDown__19ActorMovementBounds
+    .thumb_func
+RefreshDown__19ActorMovementBounds:
+    .incbin "baserom_jp.gba", 0xB04E8, 0xB055C - 0xB04E8
+    .global RefreshUp__19ActorMovementBounds
+    .thumb_func
+RefreshUp__19ActorMovementBounds:
+    .incbin "baserom_jp.gba", 0xB055C, 0xB05D4 - 0xB055C
+    .global RefreshLeft__19ActorMovementBounds
+    .thumb_func
+RefreshLeft__19ActorMovementBounds:
+    .incbin "baserom_jp.gba", 0xB05D4, 0xB0650 - 0xB05D4
+    .global RefreshRight__19ActorMovementBounds
+    .thumb_func
+RefreshRight__19ActorMovementBounds:
+    .incbin "baserom_jp.gba", 0xB0650, 0xB071C - 0xB0650
+    .global ClipAgainstBox__19ActorMovementBoundsRC3BoxUi
+    .thumb_func
+ClipAgainstBox__19ActorMovementBoundsRC3BoxUi:
+    .incbin "baserom_jp.gba", 0xB071C, 0xB08CC - 0xB071C
+    .global SelectApproachFacing
+    .thumb_func
+SelectApproachFacing:
+    .incbin "baserom_jp.gba", 0xB08CC, 0xB0AE4 - 0xB08CC
+    .global SelectRetreatFacing
+    .thumb_func
+SelectRetreatFacing:
+    .incbin "baserom_jp.gba", 0xB0AE4, 0xB0CFC - 0xB0AE4
     .global IsMapTerrainBoxBlocked
     .thumb_func
 IsMapTerrainBoxBlocked:
@@ -4849,11 +5077,19 @@ free:
     .global WriteHardwareDmaRegisters
     .thumb_func
 WriteHardwareDmaRegisters:
-    .incbin "baserom_jp.gba", 0xD85F8, 0xD860C - 0xD85F8
+    .incbin "baserom_jp.gba", 0xD85F8, 0xD8604 - 0xD85F8
+    .global __divsi3
+    .thumb_func
+__divsi3:
+    .incbin "baserom_jp.gba", 0xD8604, 0xD860C - 0xD8604
     .global __modsi3
     .thumb_func
 __modsi3:
-    .incbin "baserom_jp.gba", 0xD860C, 0xD868A - 0xD860C
+    .incbin "baserom_jp.gba", 0xD860C, 0xD8616 - 0xD860C
+    .global __udivsi3
+    .thumb_func
+__udivsi3:
+    .incbin "baserom_jp.gba", 0xD8616, 0xD868A - 0xD8616
     .global __umodsi3
     .thumb_func
 __umodsi3:
@@ -5264,47 +5500,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x201A0, 0x20498 - 0x201A0
-    .global __8DogActorP10GameObjectP3DogP8Location
-    .thumb_func
-__8DogActorP10GameObjectP3DogP8Location:
-    .incbin "baserom_us.gba", 0x20498, 0x20BD8 - 0x20498
-    .word gDogBehaviorTimings
-    .incbin "baserom_us.gba", 0x20BDC, 0x212B4 - 0x20BDC
-    .word gDogBehaviorAnimations
-    .incbin "baserom_us.gba", 0x212B8, 0x21844 - 0x212B8
-    .global __10HorseActorP10GameObjectP5Horse
-    .thumb_func
-__10HorseActorP10GameObjectP5Horse:
-    .incbin "baserom_us.gba", 0x21844, 0x21E0C - 0x21844
-    .word gHorseBehaviorTimings
-    .incbin "baserom_us.gba", 0x21E10, 0x22130 - 0x21E10
-    .word gHorseBehaviorAnimations
-    .incbin "baserom_us.gba", 0x22134, 0x22530 - 0x22134
-    .global __12ChickenActorP10GameObjectP7Chicken
-    .thumb_func
-__12ChickenActorP10GameObjectP7Chicken:
-    .incbin "baserom_us.gba", 0x22530, 0x22938 - 0x22530
-    .word gChickenBehaviorTimings
-    .incbin "baserom_us.gba", 0x2293C, 0x22B28 - 0x2293C
-    .word gChickenBehaviorAnimations
-    .incbin "baserom_us.gba", 0x22B2C, 0x22DA0 - 0x22B2C
-    .global __8CowActorP10GameObjectP3Cow
-    .thumb_func
-__8CowActorP10GameObjectP3Cow:
-    .incbin "baserom_us.gba", 0x22DA0, 0x23130 - 0x22DA0
-    .word gCowBehaviorTimings
-    .incbin "baserom_us.gba", 0x23134, 0x2356C - 0x23134
-    .word gCowBehaviorAnimations
-    .incbin "baserom_us.gba", 0x23570, 0x23A30 - 0x23570
-    .global __10SheepActorP10GameObjectP5Sheep
-    .thumb_func
-__10SheepActorP10GameObjectP5Sheep:
-    .incbin "baserom_us.gba", 0x23A30, 0x23DC4 - 0x23A30
-    .word gSheepBehaviorTimings
-    .incbin "baserom_us.gba", 0x23DC8, 0x24214 - 0x23DC8
-    .word gSheepBehaviorAnimations
-    .incbin "baserom_us.gba", 0x24218, 0x266FC - 0x24218
+    .incbin "baserom_us.gba", 0x24768, 0x266FC - 0x24768
     .word gPlayerToolChargeAnimations
     .incbin "baserom_us.gba", 0x26700, 0x26BE8 - 0x26700
     .word gPlayerToolChargeAnimations
@@ -5398,11 +5594,19 @@ CreateWorldPlayerEntity:
     .word gPlayerToolSpiralRanks
     .incbin "baserom_us.gba", 0x301D8, 0x305D0 - 0x301D8
     .word gPlayerToolEffectReachByChargeLevel
-    .incbin "baserom_us.gba", 0x305D4, 0x324D8 - 0x305D4
+    .incbin "baserom_us.gba", 0x305D4, 0x32498 - 0x305D4
+    .global __12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi
+    .thumb_func
+__12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi:
+    .incbin "baserom_us.gba", 0x32498, 0x324D8 - 0x32498
     .global SetLocation__12AActorEntityRC13ActorLocation
     .thumb_func
 SetLocation__12AActorEntityRC13ActorLocation:
-    .incbin "baserom_us.gba", 0x324D8, 0x32554 - 0x324D8
+    .incbin "baserom_us.gba", 0x324D8, 0x3252C - 0x324D8
+    .global GetLocation__C12AActorEntity
+    .thumb_func
+GetLocation__C12AActorEntity:
+    .incbin "baserom_us.gba", 0x3252C, 0x32554 - 0x3252C
     .global SetAnimFacing__12AActorEntityUi
     .thumb_func
 SetAnimFacing__12AActorEntityUi:
@@ -5418,7 +5622,11 @@ StartActorXMotion:
     .global StartActorYMotion
     .thumb_func
 StartActorYMotion:
-    .incbin "baserom_us.gba", 0x326F8, 0x32740 - 0x326F8
+    .incbin "baserom_us.gba", 0x326F8, 0x3272C - 0x326F8
+    .global IsActorAxisMotionComplete
+    .thumb_func
+IsActorAxisMotionComplete:
+    .incbin "baserom_us.gba", 0x3272C, 0x32740 - 0x3272C
     .global StartActorSpriteEffect
     .thumb_func
 StartActorSpriteEffect:
@@ -5430,13 +5638,41 @@ StopActorSpriteEffect:
     .global SetActorAuxRenderProfile
     .thumb_func
 SetActorAuxRenderProfile:
-    .incbin "baserom_us.gba", 0x3279C, 0x32B20 - 0x3279C
+    .incbin "baserom_us.gba", 0x3279C, 0x327E8 - 0x3279C
+    .global UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext
+    .thumb_func
+UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext:
+    .incbin "baserom_us.gba", 0x327E8, 0x32874 - 0x327E8
+    .global vfunc_34__12AActorEntity
+    .thumb_func
+vfunc_34__12AActorEntity:
+    .incbin "baserom_us.gba", 0x32874, 0x32878 - 0x32874
+    .global __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib
+    .thumb_func
+__22EntitySpriteControllerP12AActorEntityUiUiUiUiUib:
+    .incbin "baserom_us.gba", 0x32878, 0x329C8 - 0x32878
+    .global Update__22EntitySpriteController
+    .thumb_func
+Update__22EntitySpriteController:
+    .incbin "baserom_us.gba", 0x329C8, 0x32A4C - 0x329C8
+    .global Draw__22EntitySpriteControllerRC17EntityDrawContext
+    .thumb_func
+Draw__22EntitySpriteControllerRC17EntityDrawContext:
+    .incbin "baserom_us.gba", 0x32A4C, 0x32B20 - 0x32A4C
     .word gEntitySpriteEffectOffsets
-    .incbin "baserom_us.gba", 0x32B24, 0x32CF0 - 0x32B24
+    .incbin "baserom_us.gba", 0x32B24, 0x32CBC - 0x32B24
+    .global GetActorSpritePriorityMode
+    .thumb_func
+GetActorSpritePriorityMode:
+    .incbin "baserom_us.gba", 0x32CBC, 0x32CF0 - 0x32CBC
     .global __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord
     .thumb_func
 __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord:
-    .incbin "baserom_us.gba", 0x32CF0, 0x33CF4 - 0x32CF0
+    .incbin "baserom_us.gba", 0x32CF0, 0x32EFC - 0x32CF0
+    .global SetEventScript__12AActorEntityi
+    .thumb_func
+SetEventScript__12AActorEntityi:
+    .incbin "baserom_us.gba", 0x32EFC, 0x33CF4 - 0x32EFC
     .global __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm
     .thumb_func
 __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm:
@@ -5719,7 +5955,19 @@ __20ShippingBasketEntityP10GameObjectP22ShippingBasketContents:
     .global __13DogBallEntityP10GameObjectP8Location
     .thumb_func
 __13DogBallEntityP10GameObjectP8Location:
-    .incbin "baserom_us.gba", 0x382F0, 0x38A08 - 0x382F0
+    .incbin "baserom_us.gba", 0x382F0, 0x3863C - 0x382F0
+    .global SetCarriedPosition__13DogBallEntityiiUiUi
+    .thumb_func
+SetCarriedPosition__13DogBallEntityiiUiUi:
+    .incbin "baserom_us.gba", 0x3863C, 0x38660 - 0x3863C
+    .global UpdateCarriedAnimation__13DogBallEntityUiUi
+    .thumb_func
+UpdateCarriedAnimation__13DogBallEntityUiUi:
+    .incbin "baserom_us.gba", 0x38660, 0x387C4 - 0x38660
+    .global StopBeingCarried__13DogBallEntity
+    .thumb_func
+StopBeingCarried__13DogBallEntity:
+    .incbin "baserom_us.gba", 0x387C4, 0x38A08 - 0x387C4
     .global __21EntityEventEffectHostP10GameObjectP14GameEventState
     .thumb_func
 __21EntityEventEffectHostP10GameObjectP14GameEventState:
@@ -6507,7 +6755,11 @@ __21IndexedResourceHandleP23IndexedResourceProviderUii:
     .global ResolveIndexedResourceHandle
     .thumb_func
 ResolveIndexedResourceHandle:
-    .incbin "baserom_us.gba", 0x615DC, 0x6166C - 0x615DC
+    .incbin "baserom_us.gba", 0x615DC, 0x61610 - 0x615DC
+    .global WouldIndexedResourceHandleWrap
+    .thumb_func
+WouldIndexedResourceHandleWrap:
+    .incbin "baserom_us.gba", 0x61610, 0x6166C - 0x61610
     .global UpdateIndexedResourceHandle
     .thumb_func
 UpdateIndexedResourceHandle:
@@ -8610,19 +8862,75 @@ GetAge__C6Animal:
     .global GetAffection__C6Animal
     .thumb_func
 GetAffection__C6Animal:
-    .incbin "baserom_us.gba", 0xA0194, 0xA0214 - 0xA0194
+    .incbin "baserom_us.gba", 0xA0194, 0xA019C - 0xA0194
+    .global HasBeenBrushedToday__C6Animal
+    .thumb_func
+HasBeenBrushedToday__C6Animal:
+    .incbin "baserom_us.gba", 0xA019C, 0xA01E4 - 0xA019C
+    .global SetBrushed__6Animal
+    .thumb_func
+SetBrushed__6Animal:
+    .incbin "baserom_us.gba", 0xA01E4, 0xA0214 - 0xA01E4
     .global AddAffection__6Animali
     .thumb_func
 AddAffection__6Animali:
-    .incbin "baserom_us.gba", 0xA0214, 0xA0468 - 0xA0214
+    .incbin "baserom_us.gba", 0xA0214, 0xA0248 - 0xA0214
+    .global SubtractAffection__6Animali
+    .thumb_func
+SubtractAffection__6Animali:
+    .incbin "baserom_us.gba", 0xA0248, 0xA02E0 - 0xA0248
+    .global GetAdequacy__C3Pet
+    .thumb_func
+GetAdequacy__C3Pet:
+    .incbin "baserom_us.gba", 0xA02E0, 0xA031C - 0xA02E0
+    .global SetHasPlayedToday__3Pet
+    .thumb_func
+SetHasPlayedToday__3Pet:
+    .incbin "baserom_us.gba", 0xA031C, 0xA0328 - 0xA031C
+    .global SetHasTalkedToday__3Pet
+    .thumb_func
+SetHasTalkedToday__3Pet:
+    .incbin "baserom_us.gba", 0xA0328, 0xA0468 - 0xA0328
     .global HasBeenFed__C9Livestock
     .thumb_func
 HasBeenFed__C9Livestock:
-    .incbin "baserom_us.gba", 0xA0468, 0xA0480 - 0xA0468
+    .incbin "baserom_us.gba", 0xA0468, 0xA0470 - 0xA0468
+    .global IsUnhappy__C9Livestock
+    .thumb_func
+IsUnhappy__C9Livestock:
+    .incbin "baserom_us.gba", 0xA0470, 0xA0478 - 0xA0470
+    .global IsSick__C9Livestock
+    .thumb_func
+IsSick__C9Livestock:
+    .incbin "baserom_us.gba", 0xA0478, 0xA0480 - 0xA0478
     .global GetLifeState__C9Livestock
     .thumb_func
 GetLifeState__C9Livestock:
-    .incbin "baserom_us.gba", 0xA0480, 0xA081C - 0xA0480
+    .incbin "baserom_us.gba", 0xA0480, 0xA0488 - 0xA0480
+    .global GetCurrentOutdoorMinutes__C9Livestock
+    .thumb_func
+GetCurrentOutdoorMinutes__C9Livestock:
+    .incbin "baserom_us.gba", 0xA0488, 0xA04E8 - 0xA0488
+    .global AddOutdoorMinutes__9LivestockUi
+    .thumb_func
+AddOutdoorMinutes__9LivestockUi:
+    .incbin "baserom_us.gba", 0xA04E8, 0xA0574 - 0xA04E8
+    .global ResetCurrentOutdoorMinutes__9Livestock
+    .thumb_func
+ResetCurrentOutdoorMinutes__9Livestock:
+    .incbin "baserom_us.gba", 0xA0574, 0xA0590 - 0xA0574
+    .global ResetSick__9Livestock
+    .thumb_func
+ResetSick__9Livestock:
+    .incbin "baserom_us.gba", 0xA0590, 0xA05A4 - 0xA0590
+    .global SetUnhappy__9Livestock
+    .thumb_func
+SetUnhappy__9Livestock:
+    .incbin "baserom_us.gba", 0xA05A4, 0xA05B0 - 0xA05A4
+    .global ResetUnhappy__9Livestock
+    .thumb_func
+ResetUnhappy__9Livestock:
+    .incbin "baserom_us.gba", 0xA05B0, 0xA081C - 0xA05B0
     .global IsPregnant__C10BarnAnimal
     .thumb_func
 IsPregnant__C10BarnAnimal:
@@ -8638,15 +8946,67 @@ GetDaysPregnantHealthy__C10BarnAnimal:
     .global SetFed__10BarnAnimal
     .thumb_func
 SetFed__10BarnAnimal:
-    .incbin "baserom_us.gba", 0xA085C, 0xA0888 - 0xA085C
+    .incbin "baserom_us.gba", 0xA085C, 0xA0868 - 0xA085C
+    .global StartPregnancy__10BarnAnimal
+    .thumb_func
+StartPregnancy__10BarnAnimal:
+    .incbin "baserom_us.gba", 0xA0868, 0xA0888 - 0xA0868
     .global ResetPregnancy__10BarnAnimal
     .thumb_func
 ResetPregnancy__10BarnAnimal:
-    .incbin "baserom_us.gba", 0xA0888, 0xA0940 - 0xA0888
+    .incbin "baserom_us.gba", 0xA0888, 0xA08AC - 0xA0888
+    .global SetMovementState__10BarnAnimalPC23BarnAnimalMovementState
+    .thumb_func
+SetMovementState__10BarnAnimalPC23BarnAnimalMovementState:
+    .incbin "baserom_us.gba", 0xA08AC, 0xA08B8 - 0xA08AC
+    .global SetReaction__10BarnAnimalPC21AnimalReactionPayload
+    .thumb_func
+SetReaction__10BarnAnimalPC21AnimalReactionPayload:
+    .incbin "baserom_us.gba", 0xA08B8, 0xA08C4 - 0xA08B8
+    .global SetApproachState__10BarnAnimalPC21AnimalApproachPayload
+    .thumb_func
+SetApproachState__10BarnAnimalPC21AnimalApproachPayload:
+    .incbin "baserom_us.gba", 0xA08C4, 0xA08D4 - 0xA08C4
+    .global SetPushedState__10BarnAnimalPC15UnkBarnAnimal2C
+    .thumb_func
+SetPushedState__10BarnAnimalPC15UnkBarnAnimal2C:
+    .incbin "baserom_us.gba", 0xA08D4, 0xA0940 - 0xA08D4
     .global __3DogPCc
     .thumb_func
 __3DogPCc:
-    .incbin "baserom_us.gba", 0xA0940, 0xA0B14 - 0xA0940
+    .incbin "baserom_us.gba", 0xA0940, 0xA0AA0 - 0xA0940
+    .global GetGrowthStage__C3Dog
+    .thumb_func
+GetGrowthStage__C3Dog:
+    .incbin "baserom_us.gba", 0xA0AA0, 0xA0AB4 - 0xA0AA0
+    .global SetMovementState__3DogPC16DogMovementState
+    .thumb_func
+SetMovementState__3DogPC16DogMovementState:
+    .incbin "baserom_us.gba", 0xA0AB4, 0xA0AC0 - 0xA0AB4
+    .global SetApproachState__3DogPC21AnimalApproachPayload
+    .thumb_func
+SetApproachState__3DogPC21AnimalApproachPayload:
+    .incbin "baserom_us.gba", 0xA0AC0, 0xA0AD0 - 0xA0AC0
+    .global SetReaction__3DogPC21AnimalReactionPayload
+    .thumb_func
+SetReaction__3DogPC21AnimalReactionPayload:
+    .incbin "baserom_us.gba", 0xA0AD0, 0xA0ADC - 0xA0AD0
+    .global SetBallChaseState__3DogPC21AnimalApproachPayload
+    .thumb_func
+SetBallChaseState__3DogPC21AnimalApproachPayload:
+    .incbin "baserom_us.gba", 0xA0ADC, 0xA0AEC - 0xA0ADC
+    .global SetBallPickupState__3DogPC18DogBallPickupState
+    .thumb_func
+SetBallPickupState__3DogPC18DogBallPickupState:
+    .incbin "baserom_us.gba", 0xA0AEC, 0xA0AF8 - 0xA0AEC
+    .global SetBallReturnState__3DogPC21AnimalApproachPayload
+    .thumb_func
+SetBallReturnState__3DogPC21AnimalApproachPayload:
+    .incbin "baserom_us.gba", 0xA0AF8, 0xA0B08 - 0xA0AF8
+    .global SetAttackState__3DogPC14DogAttackState
+    .thumb_func
+SetAttackState__3DogPC14DogAttackState:
+    .incbin "baserom_us.gba", 0xA0B08, 0xA0B14 - 0xA0B08
     .global DayUpdate__3Dog
     .thumb_func
 DayUpdate__3Dog:
@@ -8654,7 +9014,23 @@ DayUpdate__3Dog:
     .global __5HorseRC13ActorLocationUi
     .thumb_func
 __5HorseRC13ActorLocationUi:
-    .incbin "baserom_us.gba", 0xA0B5C, 0xA0BB4 - 0xA0B5C
+    .incbin "baserom_us.gba", 0xA0B5C, 0xA0B7C - 0xA0B5C
+    .global GetGrowthStage__C5Horse
+    .thumb_func
+GetGrowthStage__C5Horse:
+    .incbin "baserom_us.gba", 0xA0B7C, 0xA0B90 - 0xA0B7C
+    .global SetMovementState__5HorsePC18HorseMovementState
+    .thumb_func
+SetMovementState__5HorsePC18HorseMovementState:
+    .incbin "baserom_us.gba", 0xA0B90, 0xA0B9C - 0xA0B90
+    .global SetApproachState__5HorsePC21AnimalApproachPayload
+    .thumb_func
+SetApproachState__5HorsePC21AnimalApproachPayload:
+    .incbin "baserom_us.gba", 0xA0B9C, 0xA0BAC - 0xA0B9C
+    .global SetPushedState__5HorsePC15UnkBarnAnimal2C
+    .thumb_func
+SetPushedState__5HorsePC15UnkBarnAnimal2C:
+    .incbin "baserom_us.gba", 0xA0BAC, 0xA0BB4 - 0xA0BAC
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
@@ -8678,7 +9054,15 @@ SetFed__7Chicken:
     .global ConsumeProduct__7Chicken
     .thumb_func
 ConsumeProduct__7Chicken:
-    .incbin "baserom_us.gba", 0xA0C68, 0xA0CA4 - 0xA0C68
+    .incbin "baserom_us.gba", 0xA0C68, 0xA0C8C - 0xA0C68
+    .global SetMovementState__7ChickenPC20ChickenMovementState
+    .thumb_func
+SetMovementState__7ChickenPC20ChickenMovementState:
+    .incbin "baserom_us.gba", 0xA0C8C, 0xA0C98 - 0xA0C8C
+    .global SetReaction__7ChickenPC21AnimalReactionPayload
+    .thumb_func
+SetReaction__7ChickenPC21AnimalReactionPayload:
+    .incbin "baserom_us.gba", 0xA0C98, 0xA0CA4 - 0xA0C98
     .global DayUpdate__7Chicken
     .thumb_func
 DayUpdate__7Chicken:
@@ -8688,7 +9072,23 @@ DayUpdate__7Chicken:
     .global __3CowRC13ActorLocationUiUi
     .thumb_func
 __3CowRC13ActorLocationUiUi:
-    .incbin "baserom_us.gba", 0xA0CDC, 0xA0DE0 - 0xA0CDC
+    .incbin "baserom_us.gba", 0xA0CDC, 0xA0CFC - 0xA0CDC
+    .global GetGrowthStage__C3Cow
+    .thumb_func
+GetGrowthStage__C3Cow:
+    .incbin "baserom_us.gba", 0xA0CFC, 0xA0D2C - 0xA0CFC
+    .global CanBeMilked__C3Cow
+    .thumb_func
+CanBeMilked__C3Cow:
+    .incbin "baserom_us.gba", 0xA0D2C, 0xA0D74 - 0xA0D2C
+    .global CanBeMadePregnant__C3Cow
+    .thumb_func
+CanBeMadePregnant__C3Cow:
+    .incbin "baserom_us.gba", 0xA0D74, 0xA0DB0 - 0xA0D74
+    .global ConsumeProduct__3Cow
+    .thumb_func
+ConsumeProduct__3Cow:
+    .incbin "baserom_us.gba", 0xA0DB0, 0xA0DE0 - 0xA0DB0
     .global DayUpdate__3Cow
     .thumb_func
 DayUpdate__3Cow:
@@ -8698,7 +9098,27 @@ DayUpdate__3Cow:
     .global __5SheepRC13ActorLocationUiUi
     .thumb_func
 __5SheepRC13ActorLocationUiUi:
-    .incbin "baserom_us.gba", 0xA0E28, 0xA0F20 - 0xA0E28
+    .incbin "baserom_us.gba", 0xA0E28, 0xA0E48 - 0xA0E28
+    .global GetGrowthStage__C5Sheep
+    .thumb_func
+GetGrowthStage__C5Sheep:
+    .incbin "baserom_us.gba", 0xA0E48, 0xA0E6C - 0xA0E48
+    .global IsSheared__C5Sheep
+    .thumb_func
+IsSheared__C5Sheep:
+    .incbin "baserom_us.gba", 0xA0E6C, 0xA0E84 - 0xA0E6C
+    .global CanBeSheared__C5Sheep
+    .thumb_func
+CanBeSheared__C5Sheep:
+    .incbin "baserom_us.gba", 0xA0E84, 0xA0EB4 - 0xA0E84
+    .global CanBeMadePregnant__C5Sheep
+    .thumb_func
+CanBeMadePregnant__C5Sheep:
+    .incbin "baserom_us.gba", 0xA0EB4, 0xA0EF0 - 0xA0EB4
+    .global ConsumeProduct__5Sheep
+    .thumb_func
+ConsumeProduct__5Sheep:
+    .incbin "baserom_us.gba", 0xA0EF0, 0xA0F20 - 0xA0EF0
     .global DayUpdate__5Sheep
     .thumb_func
 DayUpdate__5Sheep:
@@ -9090,7 +9510,11 @@ GetMapData:
     .global __19GameSceneSpriteBaseP14GameObjectBaseUii
     .thumb_func
 __19GameSceneSpriteBaseP14GameObjectBaseUii:
-    .incbin "baserom_us.gba", 0xA9974, 0xA9A40 - 0xA9974
+    .incbin "baserom_us.gba", 0xA9974, 0xA99E8 - 0xA9974
+    .global _._19GameSceneSpriteBase
+    .thumb_func
+_._19GameSceneSpriteBase:
+    .incbin "baserom_us.gba", 0xA99E8, 0xA9A40 - 0xA99E8
     .global QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange
     .thumb_func
 QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange:
@@ -9595,7 +10019,47 @@ Draw__18WorldSpriteEffectsP21WorldSpriteDrawBufferR16HardwareDmaQueue:
     .global SpawnWorldSpriteEffect
     .thumb_func
 SpawnWorldSpriteEffect:
-    .incbin "baserom_us.gba", 0xB08D8, 0xB12BC - 0xB08D8
+    .incbin "baserom_us.gba", 0xB08D8, 0xB09D4 - 0xB08D8
+    .global RandomBelow
+    .thumb_func
+RandomBelow:
+    .incbin "baserom_us.gba", 0xB09D4, 0xB09F0 - 0xB09D4
+    .global GetRelativeFacing
+    .thumb_func
+GetRelativeFacing:
+    .incbin "baserom_us.gba", 0xB09F0, 0xB0A78 - 0xB09F0
+    .global SelectActorBehaviorTimingIndex
+    .thumb_func
+SelectActorBehaviorTimingIndex:
+    .incbin "baserom_us.gba", 0xB0A78, 0xB0AA8 - 0xB0A78
+    .global RefreshDown__19ActorMovementBounds
+    .thumb_func
+RefreshDown__19ActorMovementBounds:
+    .incbin "baserom_us.gba", 0xB0AA8, 0xB0B1C - 0xB0AA8
+    .global RefreshUp__19ActorMovementBounds
+    .thumb_func
+RefreshUp__19ActorMovementBounds:
+    .incbin "baserom_us.gba", 0xB0B1C, 0xB0B94 - 0xB0B1C
+    .global RefreshLeft__19ActorMovementBounds
+    .thumb_func
+RefreshLeft__19ActorMovementBounds:
+    .incbin "baserom_us.gba", 0xB0B94, 0xB0C10 - 0xB0B94
+    .global RefreshRight__19ActorMovementBounds
+    .thumb_func
+RefreshRight__19ActorMovementBounds:
+    .incbin "baserom_us.gba", 0xB0C10, 0xB0CDC - 0xB0C10
+    .global ClipAgainstBox__19ActorMovementBoundsRC3BoxUi
+    .thumb_func
+ClipAgainstBox__19ActorMovementBoundsRC3BoxUi:
+    .incbin "baserom_us.gba", 0xB0CDC, 0xB0E8C - 0xB0CDC
+    .global SelectApproachFacing
+    .thumb_func
+SelectApproachFacing:
+    .incbin "baserom_us.gba", 0xB0E8C, 0xB10A4 - 0xB0E8C
+    .global SelectRetreatFacing
+    .thumb_func
+SelectRetreatFacing:
+    .incbin "baserom_us.gba", 0xB10A4, 0xB12BC - 0xB10A4
     .global IsMapTerrainBoxBlocked
     .thumb_func
 IsMapTerrainBoxBlocked:
@@ -10115,11 +10579,19 @@ free:
     .global WriteHardwareDmaRegisters
     .thumb_func
 WriteHardwareDmaRegisters:
-    .incbin "baserom_us.gba", 0xD8AE4, 0xD8AF8 - 0xD8AE4
+    .incbin "baserom_us.gba", 0xD8AE4, 0xD8AF0 - 0xD8AE4
+    .global __divsi3
+    .thumb_func
+__divsi3:
+    .incbin "baserom_us.gba", 0xD8AF0, 0xD8AF8 - 0xD8AF0
     .global __modsi3
     .thumb_func
 __modsi3:
-    .incbin "baserom_us.gba", 0xD8AF8, 0xD8B76 - 0xD8AF8
+    .incbin "baserom_us.gba", 0xD8AF8, 0xD8B02 - 0xD8AF8
+    .global __udivsi3
+    .thumb_func
+__udivsi3:
+    .incbin "baserom_us.gba", 0xD8B02, 0xD8B76 - 0xD8B02
     .global __umodsi3
     .thumb_func
 __umodsi3:

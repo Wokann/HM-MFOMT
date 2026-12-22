@@ -1,7 +1,11 @@
     .section .rodata
     .balign 4
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0xEE2D4, 0xF0660 - 0xEE2D4
+    .global __vt_22EntityVisualController
+__vt_22EntityVisualController:
+    .incbin "baserom_jp.gba", 0xEE630, 0xF0660 - 0xEE630
 .else
-    .incbin "baserom_us.gba", 0xEE7C4, 0xF0B60 - 0xEE7C4
+    .global __vt_22EntityVisualController
+__vt_22EntityVisualController:
+    .incbin "baserom_us.gba", 0xEEB20, 0xF0B60 - 0xEEB20
 .endif

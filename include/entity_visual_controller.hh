@@ -21,4 +21,8 @@ struct EntityVisualController {
 
 inline EntityVisualController::EntityVisualController(AEntity * owner) : entity(owner) {}
 
+
+#include "animal_actor_lifetimes.hh"
+
+
 #endif // ENTITY_VISUAL_CONTROLLER_HH
