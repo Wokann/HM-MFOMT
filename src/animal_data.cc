@@ -99,5 +99,3 @@ u8 const gHammerPowerByChargeLevel[] ALIGN(1) = {
 u8 const gAxePowerByChargeLevel[] ALIGN(1) = {
     0x01, 0x02, 0x03, 0x04, 0x08, 0x08, 0x08,
 };
-
-extern char const gLivestockBadAlloc[] = "bad_alloc";

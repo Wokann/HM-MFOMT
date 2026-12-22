@@ -191,6 +191,16 @@ SECTIONS
         src/cooking_recipe_evaluation.o(.text);
         src/cooking_recipe_inventory.o(.text);
         src/money_account.o(.text);
+        src/actor.o(.text);
+        src/animal.o(.text);
+        src/pet.o(.text);
+        src/livestock.o(.text);
+        src/barn_animal.o(.text);
+        src/dog.o(.text);
+        src/horse.o(.text);
+        src/chicken.o(.text);
+        src/cow.o(.text);
+        src/sheep.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -283,6 +293,7 @@ SECTIONS
         src/screen_flash.o(.rodata);
         src/game_scene.o(.rodata);
         src/animal_data.o(.rodata);
+        src/livestock.o(.rodata);
         src/animal_actor.o(.rodata);
         src/player_actor.o(.rodata);
         src/entity_actor.o(.rodata);
