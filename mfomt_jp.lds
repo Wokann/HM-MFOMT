@@ -99,6 +99,7 @@ SECTIONS
         src/map_selection.o(.text);
         src/entity_auxiliary_sprites.o(.text);
         src/world_weather.o(.text);
+        src/scene_text_variables.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -195,7 +196,7 @@ SECTIONS
         src/game_world_interface.o(.rodata);
         src/world_weather.o(.rodata);
         src/game_world.o(.rodata);
-        text/scene_text_variables.o(.rodata);
+        src/scene_text_variables.o(.rodata);
         src/farming_tutorial_script.o(.rodata);
         src/main_menu_data.o(.rodata);
         src/npc_schedule.o(.rodata);

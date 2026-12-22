@@ -1,17 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x3B624, 0x3B6CC - 0x3B624
-    .word gText_SceneTextVariables_GreedyWitch
-    .incbin "baserom_jp.gba", 0x3B6D0, 0x3B718 - 0x3B6D0
-    .word gText_EmptyUiLabel
-    .incbin "baserom_jp.gba", 0x3B71C, 0x3B794 - 0x3B71C
-    .word gText_UnnamedSetting
-    .incbin "baserom_jp.gba", 0x3B798, 0x3B828 - 0x3B798
-    .global Set__22GameSceneTextVariablesUiPCc
-    .thumb_func
-Set__22GameSceneTextVariablesUiPCc:
-    .incbin "baserom_jp.gba", 0x3B828, 0x3B86C - 0x3B828
     .global __25FarmingTutorialTransitionG20SceneTransitionOwneri
     .thumb_func
 __25FarmingTutorialTransitionG20SceneTransitionOwneri:
@@ -3359,6 +3348,9 @@ ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi:
     .word gText_CharacterName_Empty
     .incbin "baserom_jp.gba", 0xA3640, 0xA369C - 0xA3640
     .word gText_CharacterName_Empty
+    .global GetName__C5Child
+    .thumb_func
+GetName__C5Child:
     .incbin "baserom_jp.gba", 0xA36A0, 0xA36AC - 0xA36A0
     .global GetAgeDays__C5Child
     .thumb_func
@@ -5182,17 +5174,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x3B7B0, 0x3B858 - 0x3B7B0
-    .word gText_SceneTextVariables_GreedyWitch
-    .incbin "baserom_us.gba", 0x3B85C, 0x3B8A4 - 0x3B85C
-    .word gText_EmptyUiLabel
-    .incbin "baserom_us.gba", 0x3B8A8, 0x3B920 - 0x3B8A8
-    .word gText_UnnamedSetting
-    .incbin "baserom_us.gba", 0x3B924, 0x3B9B0 - 0x3B924
-    .global Set__22GameSceneTextVariablesUiPCc
-    .thumb_func
-Set__22GameSceneTextVariablesUiPCc:
-    .incbin "baserom_us.gba", 0x3B9B0, 0x3B9F0 - 0x3B9B0
     .global __25FarmingTutorialTransitionG20SceneTransitionOwneri
     .thumb_func
 __25FarmingTutorialTransitionG20SceneTransitionOwneri:
@@ -8547,6 +8528,9 @@ ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi:
     .word gText_CharacterName_Empty
     .incbin "baserom_us.gba", 0xA3C00, 0xA3C5C - 0xA3C00
     .word gText_CharacterName_Empty
+    .global GetName__C5Child
+    .thumb_func
+GetName__C5Child:
     .incbin "baserom_us.gba", 0xA3C60, 0xA3C6C - 0xA3C60
     .global GetAgeDays__C5Child
     .thumb_func

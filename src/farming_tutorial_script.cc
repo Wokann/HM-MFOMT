@@ -1,7 +1,4 @@
 #include "farming_tutorial_script.hh"
-
-extern char const gSceneTextVariablesBadAlloc[] = "bad_alloc";
-
 #include FOMT_TEXT_INCLUDE(farming_tutorial_script.cc)
 #include "mfomt_scripts.h"
 

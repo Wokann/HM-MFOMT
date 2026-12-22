@@ -5,6 +5,7 @@
 
 struct GameStateSaveImage;
 
+extern char const gText_Moneybags[];
 extern char const gText_EmptyUiLabel[];
 extern char const gText_UnnamedSetting[];
 
@@ -15,6 +16,10 @@ extern char const gText_UnnamedSetting[];
 // Limits count bytes, not characters; native setters do not validate slot IDs.
 struct GameSceneTextVariables : ScriptTextVariableStore
 {
+    enum Code {
+        PLAYER = 0xFF21, HORSE, DOG, PLACE1, VAR1, VAR2, VAR3, VAR4,
+        NICKNAME, BABY, PLACE2, PASSERBY1, PASSERBY2,
+    };
 #if defined(REGION_JP)
     enum { MAX_VALUE_BYTES = 20 };
 #elif defined(REGION_US)

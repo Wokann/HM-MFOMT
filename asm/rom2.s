@@ -249,7 +249,10 @@ __vt_20WorldAmbientSquirrel:
     .incbin "baserom_jp.gba", 0xEF6F4, 0xEF70C - 0xEF6F4
     .global __vt_18WorldAmbientSprite
 __vt_18WorldAmbientSprite:
-    .incbin "baserom_jp.gba", 0xEF70C, 0xF0660 - 0xEF70C
+    .incbin "baserom_jp.gba", 0xEF70C, 0xEF738 - 0xEF70C
+    .global __vt_22GameSceneTextVariables
+__vt_22GameSceneTextVariables:
+    .incbin "baserom_jp.gba", 0xEF738, 0xF0660 - 0xEF738
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -499,5 +502,8 @@ __vt_20WorldAmbientSquirrel:
     .incbin "baserom_us.gba", 0xEFBE4, 0xEFBFC - 0xEFBE4
     .global __vt_18WorldAmbientSprite
 __vt_18WorldAmbientSprite:
-    .incbin "baserom_us.gba", 0xEFBFC, 0xF0B60 - 0xEFBFC
+    .incbin "baserom_us.gba", 0xEFBFC, 0xEFC28 - 0xEFBFC
+    .global __vt_22GameSceneTextVariables
+__vt_22GameSceneTextVariables:
+    .incbin "baserom_us.gba", 0xEFC28, 0xF0B60 - 0xEFC28
 .endif

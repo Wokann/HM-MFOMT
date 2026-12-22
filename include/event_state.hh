@@ -90,7 +90,11 @@ struct GameEventState {
     u32 : 13;
     /* +69.5 */ u32 new_year_sunrise_event_state : 2;
     u32 : 17;
-    u8 unk_6C[0xA0 - 0x6C];
+    u8 unk_6C[0x88 - 0x6C];
+    u32 : 12;
+    /* +89.4 */ u32 golden_lumber_was_on_farm_at_day_start : 1;
+    u32 : 19;
+    u8 unk_8C[0xA0 - 0x8C];
 };
 
 #endif // EVENT_STATE_HH
