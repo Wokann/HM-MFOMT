@@ -98,6 +98,7 @@ SECTIONS
         src/world_ambient_animation.o(.text);
         src/map_selection.o(.text);
         src/entity_auxiliary_sprites.o(.text);
+        src/world_weather.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

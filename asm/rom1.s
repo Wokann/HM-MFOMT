@@ -1,28 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi
-    .thumb_func
-__22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi:
-    .incbin "baserom_jp.gba", 0x3B014, 0x3B21C - 0x3B014
-    .global _._22GameSceneWeatherEffect
-    .thumb_func
-_._22GameSceneWeatherEffect:
-    .incbin "baserom_jp.gba", 0x3B21C, 0x3B29C - 0x3B21C
-    .global PrepareResources__22GameSceneWeatherEffectR16HardwareDmaQueue
-    .thumb_func
-PrepareResources__22GameSceneWeatherEffectR16HardwareDmaQueue:
-    .incbin "baserom_jp.gba", 0x3B29C, 0x3B41C - 0x3B29C
-    .global UpdateParticles__22GameSceneWeatherEffect
-    .thumb_func
-UpdateParticles__22GameSceneWeatherEffect:
-    .incbin "baserom_jp.gba", 0x3B41C, 0x3B44C - 0x3B41C
-    .word gWorldWeatherParticleMotion
-    .incbin "baserom_jp.gba", 0x3B450, 0x3B4DC - 0x3B450
-    .global Draw__22GameSceneWeatherEffectP21WorldSpriteDrawBuffer
-    .thumb_func
-Draw__22GameSceneWeatherEffectP21WorldSpriteDrawBuffer:
-    .incbin "baserom_jp.gba", 0x3B4DC, 0x3B6CC - 0x3B4DC
+    .incbin "baserom_jp.gba", 0x3B624, 0x3B6CC - 0x3B624
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_jp.gba", 0x3B6D0, 0x3B718 - 0x3B6D0
     .word gText_EmptyUiLabel
@@ -5203,28 +5182,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi
-    .thumb_func
-__22GameSceneWeatherEffectP10GameObjectP23IndexedResourceProviderQ222GameSceneWeatherEffect4KindUi:
-    .incbin "baserom_us.gba", 0x3B1A0, 0x3B3A8 - 0x3B1A0
-    .global _._22GameSceneWeatherEffect
-    .thumb_func
-_._22GameSceneWeatherEffect:
-    .incbin "baserom_us.gba", 0x3B3A8, 0x3B428 - 0x3B3A8
-    .global PrepareResources__22GameSceneWeatherEffectR16HardwareDmaQueue
-    .thumb_func
-PrepareResources__22GameSceneWeatherEffectR16HardwareDmaQueue:
-    .incbin "baserom_us.gba", 0x3B428, 0x3B5A8 - 0x3B428
-    .global UpdateParticles__22GameSceneWeatherEffect
-    .thumb_func
-UpdateParticles__22GameSceneWeatherEffect:
-    .incbin "baserom_us.gba", 0x3B5A8, 0x3B5D8 - 0x3B5A8
-    .word gWorldWeatherParticleMotion
-    .incbin "baserom_us.gba", 0x3B5DC, 0x3B668 - 0x3B5DC
-    .global Draw__22GameSceneWeatherEffectP21WorldSpriteDrawBuffer
-    .thumb_func
-Draw__22GameSceneWeatherEffectP21WorldSpriteDrawBuffer:
-    .incbin "baserom_us.gba", 0x3B668, 0x3B858 - 0x3B668
+    .incbin "baserom_us.gba", 0x3B7B0, 0x3B858 - 0x3B7B0
     .word gText_SceneTextVariables_GreedyWitch
     .incbin "baserom_us.gba", 0x3B85C, 0x3B8A4 - 0x3B85C
     .word gText_EmptyUiLabel
