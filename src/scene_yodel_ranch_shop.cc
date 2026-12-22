@@ -549,9 +549,10 @@ i32 YodelRanchShopSceneCore::Run()
                         break;
                     }
                     case 1: {
-                        game = save;
-                        // Keep the save pointer live for the barn check and reuse the balance for the comparison.
-                        asm ("" : : "r"(game));
+                        // Keep the save pointer live across the balance and barn checks.
+                        do {
+                            game = save;
+                        } while (0);
                         u32 price_check = game->money_account.GetBalance();
                         price_check = (price_check < selection.entry.price);
                         bool const insufficient = price_check;
