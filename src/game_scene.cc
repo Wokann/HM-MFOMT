@@ -8,14 +8,17 @@
 #include "constants/characters.h"
 #include "constants/display.h"
 #include "constants/entities.h"
+#include "constants/festivals.h"
 #include "hardware_manager.hh"
 #include "hardware_context.hh"
 #include "entity_actor.hh"
+#include "player_actor.hh"
 #include "harvest_sprite_actor.hh"
 #include "gbaio.h"
 
 #include "game_scene_return.hh"
 #include "game_scene_state.hh"
+#include "game_scene_actions.hh"
 #include "game_scene_controller.hh"
 #include "scene_reference_page.hh"
 #include "scene_clock_transition.hh"
@@ -939,4 +942,161 @@ void GameScene::RefreshChickenFeedTrough(i32 trough)
 void GameScene::StartShipmentBoxDepositAnimation()
 {
     state->game_object->StartShipmentBoxDepositAnimation();
+}
+
+bool GameScene::IsPlayerRidingHorse()
+{
+    return static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))->IsRidingHorse();
+}
+
+bool GameScene::TryShipPlayerHeldItem()
+{
+    GameSceneState * current = state;
+    bool result;
+    if (static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->TryShipHeldItem()) {
+        current->script_state = 0x19;
+        result = true;
+    } else {
+        result = false;
+    }
+    return result;
+}
+
+bool GameScene::SetPlayerHeldItem(RucksackItem const & item, bool wrapped)
+{
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->SetHeldItem(item, wrapped);
+    current->script_state = 0x19;
+    return true;
+}
+
+bool GameScene::GivePlayerBasket()
+{
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->GiveBasket();
+    current->script_state = 0x19;
+    return true;
+}
+
+void GameScene::ThrowPlayerHeldItem()
+{
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->ThrowHeldItem();
+    current->script_state = 0x19;
+}
+
+void GameScene::UsePlayerHeldItem()
+{
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->UseHeldItem();
+    current->script_state = 0x19;
+}
+
+void GameScene::ClearPlayerHeldItem()
+{
+    static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))->ClearHeldItem();
+}
+
+i32 GameScene::RemoveRecordPlayerAlbum()
+{
+    return state->game_object->RemoveRecordPlayerAlbum();
+}
+
+i32 GameScene::SwapRecordPlayerAlbum(i32 article)
+{
+    return state->game_object->SwapRecordPlayerAlbum(article);
+}
+
+void GameScene::SetEntityEventScript(u32 entity_id, i32 script_id)
+{
+    AActorEntity * entity = static_cast<AActorEntity *>(state->game_object->GetEntity(entity_id));
+    if (entity != nullptr)
+        entity->SetEventScript(script_id);
+}
+
+void GameScene::ClearEntityEventScript(u32 entity_id)
+{
+    AActorEntity * entity = static_cast<AActorEntity *>(state->game_object->GetEntity(entity_id));
+    if (entity != nullptr)
+        entity->SetEventScript(0);
+}
+
+void GameScene::SetTelevisionProgram(i32 program)
+{
+    state->game_object->SetTelevisionProgram(program);
+}
+
+void GameScene::EndTelevisionProgram()
+{
+    state->game_object->EndTelevisionProgram();
+}
+
+void GameScene::EnableScriptedNpcControl()
+{
+    state->save->scripted_npc_control = 1;
+}
+
+void GameScene::DisableScriptedNpcControl()
+{
+    state->save->scripted_npc_control = 0;
+}
+
+void GameScene::SetGameTime(GameTime const & time)
+{
+    GameSceneState * current = state;
+    current->game_object->AdvanceClockTo(time);
+    if (current->time_window.Get() != nullptr)
+        RefreshSceneClock(current);
+    RefreshSceneNpcSchedules(current);
+}
+
+void GameScene::RunChickenFestivalContest()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CHICKEN_FESTIVAL_CONTEST);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new ChickenFestivalContestTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::RunHorseRace(i32 mode)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HORSE_RACE);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new HorseRaceTransition(continuation, current->save,
+        mode != FESTIVAL_HORSE_RACE_MODE_BETTING);
+    current->script_state = 0x18;
+}
+
+void GameScene::OpenHorseRaceMedalExchange()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HORSE_RACE_MEDAL_EXCHANGE);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new HorseRaceMedalExchangeTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+void GameScene::RunFrisbeeGame(bool contest)
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FRISBEE_GAME);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new FrisbeeTransition(continuation, current->save, contest);
+    current->script_state = 0x18;
+}
+
+void GameScene::ShowFrisbeeScoreboard()
+{
+    GameSceneState * current = state;
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FRISBEE_SCOREBOARD);
+    SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
+    current->pending_transition = new FrisbeeScoreboardTransition(continuation, current->save);
+    current->script_state = 0x18;
+}
+
+EC GameSceneSongPlayerPool & GetSceneSongPlayerPool(GameScene & scene)
+{
+    return scene.state->song_players;
 }

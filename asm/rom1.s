@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x14140, 0x15148 - 0x14140
+    .incbin "baserom_jp.gba", 0x146C8, 0x15148 - 0x146C8
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -369,7 +369,11 @@ __25FarmingTutorialTransitionG20SceneTransitionOwneri:
     .word gCommonIndexedResourceArchive
     .incbin "baserom_jp.gba", 0x3C934, 0x3C93C - 0x3C934
     .word gMapClockStatusGlyphTiles
-    .incbin "baserom_jp.gba", 0x3C940, 0x3CFCC - 0x3C940
+    .incbin "baserom_jp.gba", 0x3C940, 0x3CEEC - 0x3C940
+    .global UpdateMapClockStatusHudCalendar
+    .thumb_func
+UpdateMapClockStatusHudCalendar:
+    .incbin "baserom_jp.gba", 0x3CEEC, 0x3CFCC - 0x3CEEC
     .word gMapClockStatusGlyphTiles
     .incbin "baserom_jp.gba", 0x3CFD0, 0x3D080 - 0x3CFD0
     .word gMapClockStatusGlyphTiles
@@ -4774,7 +4778,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x14298, 0x1529C - 0x14298
+    .incbin "baserom_us.gba", 0x14820, 0x1529C - 0x14820
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -5142,7 +5146,11 @@ __25FarmingTutorialTransitionG20SceneTransitionOwneri:
     .word gCommonIndexedResourceArchive
     .incbin "baserom_us.gba", 0x3CA88, 0x3CA90 - 0x3CA88
     .word gMapClockStatusGlyphTiles
-    .incbin "baserom_us.gba", 0x3CA94, 0x3D124 - 0x3CA94
+    .incbin "baserom_us.gba", 0x3CA94, 0x3D040 - 0x3CA94
+    .global UpdateMapClockStatusHudCalendar
+    .thumb_func
+UpdateMapClockStatusHudCalendar:
+    .incbin "baserom_us.gba", 0x3D040, 0x3D124 - 0x3D040
     .word gMapClockStatusGlyphTiles
     .incbin "baserom_us.gba", 0x3D128, 0x3D168 - 0x3D128
     .word gMapClockStatusGlyphTiles

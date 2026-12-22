@@ -27,7 +27,10 @@ __vt_33HarvestSpriteHarvestingTransition:
     .incbin "baserom_jp.gba", 0xEDCD4, 0xEDCE4 - 0xEDCD4
     .global __vt_33HarvestSpriteAnimalCareTransition
 __vt_33HarvestSpriteAnimalCareTransition:
-    .incbin "baserom_jp.gba", 0xEDCE4, 0xEDD04 - 0xEDCE4
+    .incbin "baserom_jp.gba", 0xEDCE4, 0xEDCF4 - 0xEDCE4
+    .global __vt_32ChickenFestivalContestTransition
+__vt_32ChickenFestivalContestTransition:
+    .incbin "baserom_jp.gba", 0xEDCF4, 0xEDD04 - 0xEDCF4
     .global __vt_18CalendarTransition
 __vt_18CalendarTransition:
     .incbin "baserom_jp.gba", 0xEDD04, 0xEDD14 - 0xEDD04
@@ -42,7 +45,19 @@ __vt_19ToolChestTransition:
     .incbin "baserom_jp.gba", 0xEDD34, 0xEDD44 - 0xEDD34
     .global __vt_22RucksackMenuTransition
 __vt_22RucksackMenuTransition:
-    .incbin "baserom_jp.gba", 0xEDD44, 0xEDD94 - 0xEDD44
+    .incbin "baserom_jp.gba", 0xEDD44, 0xEDD54 - 0xEDD44
+    .global __vt_27FrisbeeScoreboardTransition
+__vt_27FrisbeeScoreboardTransition:
+    .incbin "baserom_jp.gba", 0xEDD54, 0xEDD64 - 0xEDD54
+    .global __vt_17FrisbeeTransition
+__vt_17FrisbeeTransition:
+    .incbin "baserom_jp.gba", 0xEDD64, 0xEDD74 - 0xEDD64
+    .global __vt_32HorseRaceMedalExchangeTransition
+__vt_32HorseRaceMedalExchangeTransition:
+    .incbin "baserom_jp.gba", 0xEDD74, 0xEDD84 - 0xEDD74
+    .global __vt_19HorseRaceTransition
+__vt_19HorseRaceTransition:
+    .incbin "baserom_jp.gba", 0xEDD84, 0xEDD94 - 0xEDD84
     .global __vt_17CookingTransition
 __vt_17CookingTransition:
     .incbin "baserom_jp.gba", 0xEDD94, 0xEDDA4 - 0xEDD94
@@ -124,7 +139,10 @@ __vt_33HarvestSpriteHarvestingTransition:
     .incbin "baserom_us.gba", 0xEE1C4, 0xEE1D4 - 0xEE1C4
     .global __vt_33HarvestSpriteAnimalCareTransition
 __vt_33HarvestSpriteAnimalCareTransition:
-    .incbin "baserom_us.gba", 0xEE1D4, 0xEE1F4 - 0xEE1D4
+    .incbin "baserom_us.gba", 0xEE1D4, 0xEE1E4 - 0xEE1D4
+    .global __vt_32ChickenFestivalContestTransition
+__vt_32ChickenFestivalContestTransition:
+    .incbin "baserom_us.gba", 0xEE1E4, 0xEE1F4 - 0xEE1E4
     .global __vt_18CalendarTransition
 __vt_18CalendarTransition:
     .incbin "baserom_us.gba", 0xEE1F4, 0xEE204 - 0xEE1F4
@@ -139,7 +157,19 @@ __vt_19ToolChestTransition:
     .incbin "baserom_us.gba", 0xEE224, 0xEE234 - 0xEE224
     .global __vt_22RucksackMenuTransition
 __vt_22RucksackMenuTransition:
-    .incbin "baserom_us.gba", 0xEE234, 0xEE284 - 0xEE234
+    .incbin "baserom_us.gba", 0xEE234, 0xEE244 - 0xEE234
+    .global __vt_27FrisbeeScoreboardTransition
+__vt_27FrisbeeScoreboardTransition:
+    .incbin "baserom_us.gba", 0xEE244, 0xEE254 - 0xEE244
+    .global __vt_17FrisbeeTransition
+__vt_17FrisbeeTransition:
+    .incbin "baserom_us.gba", 0xEE254, 0xEE264 - 0xEE254
+    .global __vt_32HorseRaceMedalExchangeTransition
+__vt_32HorseRaceMedalExchangeTransition:
+    .incbin "baserom_us.gba", 0xEE264, 0xEE274 - 0xEE264
+    .global __vt_19HorseRaceTransition
+__vt_19HorseRaceTransition:
+    .incbin "baserom_us.gba", 0xEE274, 0xEE284 - 0xEE274
     .global __vt_17CookingTransition
 __vt_17CookingTransition:
     .incbin "baserom_us.gba", 0xEE284, 0xEE294 - 0xEE284

@@ -1,10 +1,58 @@
 #ifndef PLAYER_ACTOR_HH
 #define PLAYER_ACTOR_HH
 
-#include "types.h"
+#include "player_actor_lifetimes.hh"
 
 struct AnimalActor;
 typedef bool (AnimalActor::*AnimalInteractionPredicate)() const;
+
+#pragma interface "player_actor.hh"
+
+struct PlayerActor : PlayerActorBase {
+    PlayerActor(GameObject * world, GameStateSaveImage * save);
+    virtual ~PlayerActor();
+    virtual void Update(EntityUpdateContext const & context);
+    virtual Box GetBox() const;
+    virtual EntityVisualController * CreateVisualController();
+    virtual void vfunc_10();
+    virtual void UpdateWhileSuspended(EntityUpdateContext const & context);
+    virtual void SuspendNormalUpdates();
+    virtual void ResumeNormalUpdates();
+
+    /* vt+3C */ virtual u8 vfunc_3C() const;
+    /* vt+40 */ virtual bool IsRidingHorse() const;
+    /* vt+44 */ virtual bool IsHoldingTool();
+    /* vt+48 */ virtual bool TryShipHeldItem();
+    /* vt+4C */ virtual void ThrowHeldItem();
+    /* vt+50 */ virtual void UseHeldItem();
+    /* vt+54 */ virtual void ClearHeldItem();
+    /* vt+58 */ virtual void EatFood(Food const & food);
+    /* vt+5C */ virtual bool SetHeldItem(RucksackItem const & item, bool wrapped);
+    /* vt+60 */ virtual bool GiveBasket();
+    /* vt+64 */ virtual bool ChangeStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta);
+    /* vt+68 */ virtual void BeginHoldingActorGraphic(u16 animation_id);
+    // Paired player hooks prepare and restore direct script animation control.
+    /* vt+6C */ virtual void PrepareForScriptedAnimation();
+    /* vt+70 */ virtual void RestoreAfterScriptedAnimation();
+    /* vt+74 */ virtual void ShowHoldingTool(i32 tool_id);
+    /* vt+78 */ virtual i32 GetInteractingAnimalIndex();
+    /* vt+7C */ virtual void ObtainMysticBerry();
+    /* vt+80 */ virtual void ObtainPowerBerry();
+    /* vt+84 */ virtual i32 GetPresentedItemKind();
+    /* vt+88 */ virtual i32 GetPresentedItemId();
+    /* vt+8C */ virtual i32 IsPresentedItemGiftWrapped();
+    // The caller borrows the catch stored on the player.
+    /* vt+90 */ virtual FishingCatchResult const * GetCaughtFish();
+    // Native byte getter at +0xC1; its gameplay role remains unknown.
+    /* vt+94 */ virtual u8 vfunc_94() const;
+    // World clock guard, distinct from the player update-suspension byte.
+    /* vt+98 */ virtual bool IsClockPausedByAction();
+    /* vt+9C */ virtual void SetUpdateSuspended(u8 suspended);
+    /* vt+A0 */ virtual u8 GetUpdateSuspended() const;
+    /* vt+A4 */ virtual void vfunc_A4();
+    /* vt+A8 */ virtual void EnterHotSpringBathingState();
+    /* vt+AC */ virtual void ExitHotSpringBathingState();
+};
 
 struct PlayerToolActionParameters
 {

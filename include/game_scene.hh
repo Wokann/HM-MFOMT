@@ -69,6 +69,11 @@ struct GameSceneResumeRequest {
         AFTER_HARVEST_SPRITE_ANIMALCARE_MINIGAME = 0x20,
         AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME = 0x21,
         AFTER_HARVEST_SPRITE_WATERING_MINIGAME = 0x22,
+        AFTER_CHICKEN_FESTIVAL_CONTEST = 0x23,
+        AFTER_HORSE_RACE = 0x24,
+        AFTER_HORSE_RACE_MEDAL_EXCHANGE = 0x25,
+        AFTER_FRISBEE_GAME = 0x26,
+        AFTER_FRISBEE_SCOREBOARD = 0x27,
         AFTER_FARM_INHERITANCE_FLASHBACK = 0x28,
         AFTER_TOWN_MAP = 0x29,
         AFTER_RUCKSACK_MENU = 0x2A,
@@ -102,6 +107,11 @@ struct GameSceneResumeRequest {
         AFTER_HARVEST_SPRITE_ANIMALCARE_MINIGAME = 0x21,
         AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME = 0x22,
         AFTER_HARVEST_SPRITE_WATERING_MINIGAME = 0x23,
+        AFTER_CHICKEN_FESTIVAL_CONTEST = 0x24,
+        AFTER_HORSE_RACE = 0x25,
+        AFTER_HORSE_RACE_MEDAL_EXCHANGE = 0x26,
+        AFTER_FRISBEE_GAME = 0x27,
+        AFTER_FRISBEE_SCOREBOARD = 0x28,
         AFTER_FARM_INHERITANCE_FLASHBACK = 0x29,
         AFTER_TOWN_MAP = 0x2A,
         AFTER_RUCKSACK_MENU = 0x2B,
@@ -234,6 +244,13 @@ struct GameScene : AScene {
     void JumpToScript(i32 script_id, i32 context_value);
     void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind);
     void WaitFrames(i32 frames);
+    // The native command borrows the script VM's packed hour/minute value.
+    void SetGameTime(GameTime const & time);
+    void RunChickenFestivalContest();
+    void RunHorseRace(i32 mode);
+    void OpenHorseRaceMedalExchange();
+    void RunFrisbeeGame(bool contest);
+    void ShowFrisbeeScoreboard();
     void PrepareClockMenuTransition();
     void RestoreAfterClockMenu();
     void PrepareCookingMenuTransition();
@@ -243,11 +260,27 @@ struct GameScene : AScene {
     void RefreshBarnFeedTrough(i32 trough);
     void RefreshChickenFeedTrough(i32 trough);
     void StartShipmentBoxDepositAnimation();
+    bool IsPlayerRidingHorse();
+    bool TryShipPlayerHeldItem();
+    bool SetPlayerHeldItem(RucksackItem const & item, bool wrapped);
+    bool GivePlayerBasket();
+    void ThrowPlayerHeldItem();
+    void UsePlayerHeldItem();
+    void ClearPlayerHeldItem();
+    i32 RemoveRecordPlayerAlbum();
+    i32 SwapRecordPlayerAlbum(i32 article);
+    void SetEntityEventScript(u32 entity_id, i32 script_id);
+    void ClearEntityEventScript(u32 entity_id);
+    void SetTelevisionProgram(i32 program);
+    void EndTelevisionProgram();
+    void EnableScriptedNpcControl();
+    void DisableScriptedNpcControl();
 };
 
 EXTERN_C
 
 void UpdateGameSceneHardwareFrame(GameSceneState * state, HardwareSpriteBufferState * buffer);
+GameSceneSongPlayerPool & GetSceneSongPlayerPool(GameScene & scene);
 
 EXTERN_C_END
 

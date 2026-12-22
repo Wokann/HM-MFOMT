@@ -147,6 +147,37 @@ struct CookingTransition : SceneTransition {
     u8 recipe_list;
 };
 
+struct HorseRaceTransition : SceneTransition {
+    HorseRaceTransition(SceneTransitionOwner next, GameStateSaveImage * image, bool compete);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    bool player_competes;
+};
+
+struct HorseRaceMedalExchangeTransition : SceneTransition {
+    HorseRaceMedalExchangeTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
+struct FrisbeeTransition : SceneTransition {
+    FrisbeeTransition(SceneTransitionOwner next, GameStateSaveImage * image, bool contest);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+    bool contest_mode;
+};
+
+struct FrisbeeScoreboardTransition : SceneTransition {
+    FrisbeeScoreboardTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
 struct RucksackMenuTransition : SceneTransition {
     RucksackMenuTransition(SceneTransitionOwner next, GameStateSaveImage * image);
     virtual SceneOwner CreateScene();
@@ -180,6 +211,14 @@ struct RefrigeratorTransition : SceneTransition {
 
 struct CalendarTransition : SceneTransition {
     CalendarTransition(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual SceneOwner CreateScene();
+
+    SceneTransitionOwner continuation;
+    GameStateSaveImage * save;
+};
+
+struct ChickenFestivalContestTransition : SceneTransition {
+    ChickenFestivalContestTransition(SceneTransitionOwner next, GameStateSaveImage * image);
     virtual SceneOwner CreateScene();
 
     SceneTransitionOwner continuation;
@@ -304,6 +343,18 @@ inline ReferencePageTransition::ReferencePageTransition(SceneTransitionOwner nex
 inline CookingTransition::CookingTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 show_recipes)
     : continuation(next), save(image), recipe_list(show_recipes) {}
 
+inline HorseRaceTransition::HorseRaceTransition(SceneTransitionOwner next, GameStateSaveImage * image, bool compete)
+    : continuation(next), save(image), player_competes(compete) {}
+
+inline HorseRaceMedalExchangeTransition::HorseRaceMedalExchangeTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
+inline FrisbeeTransition::FrisbeeTransition(SceneTransitionOwner next, GameStateSaveImage * image, bool contest)
+    : continuation(next), save(image), contest_mode(contest) {}
+
+inline FrisbeeScoreboardTransition::FrisbeeScoreboardTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
 inline RucksackMenuTransition::RucksackMenuTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}
 
@@ -317,6 +368,9 @@ inline RefrigeratorTransition::RefrigeratorTransition(SceneTransitionOwner next,
     : continuation(next), save(image) {}
 
 inline CalendarTransition::CalendarTransition(SceneTransitionOwner next, GameStateSaveImage * image)
+    : continuation(next), save(image) {}
+
+inline ChickenFestivalContestTransition::ChickenFestivalContestTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}
 
 inline HarvestSpriteAnimalCareTransition::HarvestSpriteAnimalCareTransition(
