@@ -1,7 +1,7 @@
 #ifndef WORLD_PROP_ENTITIES_HH
 #define WORLD_PROP_ENTITIES_HH
 
-#include "prelude.h"
+#include "entity.hh"
 
 struct EntityEventSparklePosition {
     u16 x ALIGN(2);
@@ -23,6 +23,11 @@ struct EntityEventScrollingSpriteType {
 
 extern "C" EntityEventScrollingSpriteType const gEntityEventScrollingSpriteTypes[];
 
+
+extern "C" void CreateEntityNewYearSunriseEffect(AEntity * entity);
+extern "C" void PlayEntityNewYearSunriseEffect(AEntity * entity);
+extern "C" void DestroyEntityNewYearSunriseEffect(AEntity * entity);
+extern "C" void PlayEntityStarSparkleEffect(AEntity * entity);
 
 extern "C" char const gCppRuntimeError_EntityUiThird[];
 

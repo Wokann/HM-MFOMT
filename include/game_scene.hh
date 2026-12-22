@@ -307,6 +307,25 @@ struct GameScene : AScene {
     void RedrawRucksackShelfAfterPurchase();
     void RedrawBlueFeatherShelfAfterPurchase();
     void func_08016C10();
+    void CreateNewYearSunriseEffect();
+    void PlayNewYearSunriseEffect();
+    void DestroyNewYearSunriseEffect();
+    void PlayStarSparkleEffect();
+    void EnterHotSpringBathingState();
+    void ExitHotSpringBathingState();
+    void RefreshEntity(i32 entity_id);
+    void RemoveEntity(i32 entity_id);
+    void PreservePlayerLocationForNextDay();
+    void ClearPreservedPlayerLocation();
+    i32 GetPreservedPlayerMapId();
+    void EatRandomMeal();
+    void PreparePlayerForScriptedAnimation();
+    void RestorePlayerAfterScriptedAnimation();
+    void CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, i32 icon_id);
+    void RemoveEventIcon(i32 slot);
+    void SetPlayerActorUpdateSuspended(i32 suspended);
+    void ShowPlayerHoldingTool(i32 tool_id);
+    void CureAllSickLivestock();
 };
 
 EXTERN_C

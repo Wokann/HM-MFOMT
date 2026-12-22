@@ -2,6 +2,7 @@
 #define ANIMAL_ACTOR_HH
 
 #include "entity_actor.hh"
+#include "livestock.hh"
 
 extern char const gCppRuntimeError_AnimalData[];
 extern char const gText_AnimalDataFallbackNone[];
@@ -18,12 +19,16 @@ extern u16 const gSheepBehaviorAnimations[4][7];
 
 struct GameObject;
 
-struct AnimalActor : AActorEntity
-{
+#pragma interface "animal_actor.hh"
+
+// All farm animals and the visiting wild dog share this 35-word interface.
+// The sound gate is the only field added to AActorEntity.
+struct AnimalActor : AActorEntity {
     AnimalActor(GameObject * world, ActorLocation const & location, u32 animation);
     virtual ~AnimalActor();
     virtual Box GetBox() const;
     virtual void Update(EntityUpdateContext const & context);
+    void RequestSound(u32 song_id);
 
     /* vt+3C */ virtual void RespondToBell(Location const & origin);
     /* vt+40 */ virtual void vfunc_40();
@@ -34,6 +39,17 @@ struct AnimalActor : AActorEntity
     /* vt+54 */ virtual bool CanBeMilked() const;
     /* vt+58 */ virtual bool CanBeSheared() const;
     /* vt+5C */ virtual bool IsSick() const;
+    /* vt+60 */ virtual bool CanBeAttackedByWildDog() const;
+    /* vt+64 */ virtual void ReactToToolHit();
+    /* vt+68 */ virtual void StartCowPregnancy();
+    /* vt+6C */ virtual void StartSheepPregnancy();
+    /* vt+70 */ virtual void Brush();
+    /* vt+74 */ virtual Livestock::ProductRank Milk();
+    /* vt+78 */ virtual Livestock::ProductRank Shear();
+    /* vt+7C */ virtual void CureSickness();
+    /* vt+80 */ virtual void ReactToDogAttack();
+    /* vt+84 */ virtual void RespondToPush(u32 facing, u32 frames);
+    /* vt+88 */ virtual void PauseMovement(u32 frames) = 0;
 
     bool sound_requested;
 };

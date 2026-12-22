@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x16B20, 0x172F8 - 0x16B20
+    .incbin "baserom_jp.gba", 0x16E98, 0x172F8 - 0x16E98
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_jp.gba", 0x17300, 0x1731C - 0x17300
@@ -314,7 +314,23 @@ SetEntityUiResource:
     .word gInnSecondFloorRoamingNpcBehaviorTimings
     .incbin "baserom_jp.gba", 0x37B14, 0x37B80 - 0x37B14
     .word gInnSecondFloorRoamingNpcBehaviorAnimations
-    .incbin "baserom_jp.gba", 0x37B84, 0x38EA4 - 0x37B84
+    .incbin "baserom_jp.gba", 0x37B84, 0x388F4 - 0x37B84
+    .global CreateEntityNewYearSunriseEffect
+    .thumb_func
+CreateEntityNewYearSunriseEffect:
+    .incbin "baserom_jp.gba", 0x388F4, 0x38904 - 0x388F4
+    .global PlayEntityNewYearSunriseEffect
+    .thumb_func
+PlayEntityNewYearSunriseEffect:
+    .incbin "baserom_jp.gba", 0x38904, 0x38928 - 0x38904
+    .global DestroyEntityNewYearSunriseEffect
+    .thumb_func
+DestroyEntityNewYearSunriseEffect:
+    .incbin "baserom_jp.gba", 0x38928, 0x38938 - 0x38928
+    .global PlayEntityStarSparkleEffect
+    .thumb_func
+PlayEntityStarSparkleEffect:
+    .incbin "baserom_jp.gba", 0x38938, 0x38EA4 - 0x38938
     .word gEntityEventSparklePositions
     .incbin "baserom_jp.gba", 0x38EA8, 0x39E9C - 0x38EA8
     .word gWildDogMotionAnimations
@@ -3085,7 +3101,15 @@ GetDate__C25NewGameBirthdayInputScene:
 __22CookingRecipeInventory:
     .incbin "baserom_jp.gba", 0x9F204, 0x9F28C - 0x9F204
     .word gCookingRecipeDefinitions
-    .incbin "baserom_jp.gba", 0x9F290, 0x9F524 - 0x9F290
+    .incbin "baserom_jp.gba", 0x9F290, 0x9F450 - 0x9F290
+    .global CountLearnedFoodRecipes__C22CookingRecipeInventory
+    .thumb_func
+CountLearnedFoodRecipes__C22CookingRecipeInventory:
+    .incbin "baserom_jp.gba", 0x9F450, 0x9F484 - 0x9F450
+    .global GetLearnedFoodRecipe__C22CookingRecipeInventoryUi
+    .thumb_func
+GetLearnedFoodRecipe__C22CookingRecipeInventoryUi:
+    .incbin "baserom_jp.gba", 0x9F484, 0x9F524 - 0x9F484
     .global InitializeMoneyAccount
     .thumb_func
 InitializeMoneyAccount:
@@ -4784,7 +4808,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x16CAC, 0x17484 - 0x16CAC
+    .incbin "baserom_us.gba", 0x17024, 0x17484 - 0x17024
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_us.gba", 0x1748C, 0x174A8 - 0x1748C
@@ -5097,7 +5121,23 @@ SetEntityUiResource:
     .word gInnSecondFloorRoamingNpcBehaviorTimings
     .incbin "baserom_us.gba", 0x37CA0, 0x37D0C - 0x37CA0
     .word gInnSecondFloorRoamingNpcBehaviorAnimations
-    .incbin "baserom_us.gba", 0x37D10, 0x39030 - 0x37D10
+    .incbin "baserom_us.gba", 0x37D10, 0x38A80 - 0x37D10
+    .global CreateEntityNewYearSunriseEffect
+    .thumb_func
+CreateEntityNewYearSunriseEffect:
+    .incbin "baserom_us.gba", 0x38A80, 0x38A90 - 0x38A80
+    .global PlayEntityNewYearSunriseEffect
+    .thumb_func
+PlayEntityNewYearSunriseEffect:
+    .incbin "baserom_us.gba", 0x38A90, 0x38AB4 - 0x38A90
+    .global DestroyEntityNewYearSunriseEffect
+    .thumb_func
+DestroyEntityNewYearSunriseEffect:
+    .incbin "baserom_us.gba", 0x38AB4, 0x38AC4 - 0x38AB4
+    .global PlayEntityStarSparkleEffect
+    .thumb_func
+PlayEntityStarSparkleEffect:
+    .incbin "baserom_us.gba", 0x38AC4, 0x39030 - 0x38AC4
     .word gEntityEventSparklePositions
     .incbin "baserom_us.gba", 0x39034, 0x3A028 - 0x39034
     .word gWildDogMotionAnimations
@@ -7875,7 +7915,15 @@ GetDate__C25NewGameBirthdayInputScene:
 __22CookingRecipeInventory:
     .incbin "baserom_us.gba", 0x9F7C4, 0x9F84C - 0x9F7C4
     .word gCookingRecipeDefinitions
-    .incbin "baserom_us.gba", 0x9F850, 0x9FAE4 - 0x9F850
+    .incbin "baserom_us.gba", 0x9F850, 0x9FA10 - 0x9F850
+    .global CountLearnedFoodRecipes__C22CookingRecipeInventory
+    .thumb_func
+CountLearnedFoodRecipes__C22CookingRecipeInventory:
+    .incbin "baserom_us.gba", 0x9FA10, 0x9FA44 - 0x9FA10
+    .global GetLearnedFoodRecipe__C22CookingRecipeInventoryUi
+    .thumb_func
+GetLearnedFoodRecipe__C22CookingRecipeInventoryUi:
+    .incbin "baserom_us.gba", 0x9FA44, 0x9FAE4 - 0x9FA44
     .global InitializeMoneyAccount
     .thumb_func
 InitializeMoneyAccount:

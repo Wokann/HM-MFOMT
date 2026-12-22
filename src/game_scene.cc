@@ -11,6 +11,7 @@
 #include "constants/display.h"
 #include "constants/entities.h"
 #include "constants/festivals.h"
+#include "constants/food.h"
 #include "constants/global.h"
 #include "constants/maps.h"
 #include "constants/mines.h"
@@ -25,6 +26,7 @@
 #include "entity_actor.hh"
 #include "npc_entity.hh"
 #include "harvest_sprite_actor.hh"
+#include "world_prop_entities.hh"
 #include "gbaio.h"
 
 #include "game_scene_return.hh"
@@ -1907,4 +1909,169 @@ void GameScene::RedrawBlueFeatherShelfAfterPurchase()
 void GameScene::func_08016C10()
 {
     state->game_object->vfunc_104();
+}
+
+void GameScene::CreateNewYearSunriseEffect()
+{
+    CreateEntityNewYearSunriseEffect(state->game_object->GetEntity(0x5D));
+}
+
+void GameScene::PlayNewYearSunriseEffect()
+{
+    GameSceneState * current = state;
+    PlayEntityNewYearSunriseEffect(current->game_object->GetEntity(0x5D));
+    // The callback may change scene.state; the native write uses this state.
+    current->script_state = 0x1C;
+}
+
+void GameScene::DestroyNewYearSunriseEffect()
+{
+    DestroyEntityNewYearSunriseEffect(state->game_object->GetEntity(0x5D));
+}
+
+void GameScene::PlayStarSparkleEffect()
+{
+    GameSceneState * current = state;
+    PlayEntityStarSparkleEffect(current->game_object->GetEntity(0x5D));
+    current->script_state = 0x1B;
+}
+
+void GameScene::EnterHotSpringBathingState()
+{
+    static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))
+        ->EnterHotSpringBathingState();
+}
+
+void GameScene::ExitHotSpringBathingState()
+{
+    static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))
+        ->ExitHotSpringBathingState();
+}
+
+void GameScene::RefreshEntity(i32 entity_id)
+{
+    // Refresh may replace the world; re-read its current slot afterwards.
+    GameSceneWorldOwner & world = state->game_object;
+    world->vfunc_38(entity_id);
+    AActorEntity * actor = static_cast<AActorEntity *>(world->GetEntity(entity_id));
+    if (actor != nullptr && !actor->IsNormalUpdateSuspended())
+        actor->SuspendNormalUpdates();
+}
+
+void GameScene::RemoveEntity(i32 entity_id)
+{
+    state->game_object->RemoveEntity(entity_id);
+}
+
+void GameScene::PreservePlayerLocationForNextDay()
+{
+    GameSceneState * current = state;
+    AActorEntity * player = static_cast<AActorEntity *>(current->game_object->GetEntity(ENTITY_PLAYER));
+    // Lookup can replace the global controller; resolve it after the call.
+    GameScenePreservedPlayerLocation & saved =
+        gCurrentGameSceneScriptController->preserved_player_location;
+    u32 map = player->GetMap();
+    GameStateSaveImage * save = current->save;
+    saved.active = 1;
+    saved.map = map;
+    // The native operation copies all 16 encoded clock bits, not the slot's
+    // remaining padding. Preserve unknown bits instead of rebuilding the time.
+    memcpy(&saved.time, &save->clock.calendar.time, sizeof(GameTime));
+}
+
+void GameScene::ClearPreservedPlayerLocation()
+{
+    GameScenePreservedPlayerLocation & saved =
+        gCurrentGameSceneScriptController->preserved_player_location;
+    saved.active = 0;
+    saved.map = MAP_NONE;
+}
+
+i32 GameScene::GetPreservedPlayerMapId()
+{
+    // This native query returns the stored map even when active is zero.
+    GameScenePreservedPlayerLocation const & saved =
+        gCurrentGameSceneScriptController->preserved_player_location;
+    return saved.map;
+}
+
+static inline Food ChooseRandomMeal(GameSceneState const & current)
+{
+    // Rice ball and bread are always candidates in addition to learned food.
+    u32 choices = current.save->cooking_recipes.CountLearnedFoodRecipes() + 2;
+    u32 selection = rand() % choices;
+    switch (selection) {
+    case 0:
+        return Food(ITEM_FOOD_RICE_BALL);
+    case 1:
+        return Food(ITEM_FOOD_BREAD);
+    default:
+        selection -= 2;
+        return current.save->cooking_recipes.GetLearnedFoodRecipe(selection).ToFood();
+    }
+}
+
+void GameScene::EatRandomMeal()
+{
+    GameSceneState * current = state;
+    // Native order obtains the player/vtable before selecting the meal.
+    static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))
+        ->EatFood(ChooseRandomMeal(*current));
+    current->script_state = 0x19;
+}
+
+void GameScene::PreparePlayerForScriptedAnimation()
+{
+    static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))
+        ->PrepareForScriptedAnimation();
+}
+
+void GameScene::RestorePlayerAfterScriptedAnimation()
+{
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))
+        ->RestoreAfterScriptedAnimation();
+    current->script_state = 0x19;
+}
+
+void GameScene::CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, i32 icon_id)
+{
+    // Preserve native narrowing before obtaining the world dispatch target.
+    u16 id = icon_id;
+    static_cast<GameSceneWorld *>(state->game_object.value)
+        ->CreateEventIcon(slot, x, y, layer, id);
+}
+
+void GameScene::RemoveEventIcon(i32 slot)
+{
+    static_cast<GameSceneWorld *>(state->game_object.value)->RemoveEventIcon(slot);
+}
+
+void GameScene::SetPlayerActorUpdateSuspended(i32 suspended)
+{
+    // Native entry keeps the low byte; do not replace it with bool normalization.
+    u8 value = suspended;
+    static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))
+        ->SetUpdateSuspended(value);
+}
+
+void GameScene::ShowPlayerHoldingTool(i32 tool_id)
+{
+    GameSceneState * current = state;
+    static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))
+        ->ShowHoldingTool(tool_id);
+    current->script_state = 0x19;
+}
+
+void GameScene::CureAllSickLivestock()
+{
+    GameSceneState * current = state;
+    u32 id = ENTITY_ANIMAL_CHICKEN_SLOT_1;
+    // Callbacks can replace the world between animals.
+    for (; id <= ENTITY_BARN_ANIMAL_SLOT_16; ++id) {
+        AnimalActor * actor = static_cast<AnimalActor *>(
+            current->game_object->GetEntity(id));
+        if (actor != nullptr && actor->IsSick())
+            actor->CureSickness();
+    }
 }

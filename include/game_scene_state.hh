@@ -20,6 +20,7 @@
 
 #include "game_world.hh"
 #include "player_actor.hh"
+#include "animal_actor.hh"
 struct AActorEntity;
 struct GameStateSaveImage;
 
