@@ -277,7 +277,9 @@ SECTIONS
         src/resource_archive_provider.o(.text);
         asm/new_game_menu_factory.o(.text);
         src/new_game_menu_lifetimes.o(.text);
-        asm/rom1_transitions.o(.text);
+        src/game_scene_records.o(.text);
+        src/game_state_copy.o(.text);
+        src/new_game_name_entry_factory.o(.text);
         src/new_game_name_entry_lifetimes.o(.text);
         src/obj_palette_pool_storage.o(.text);
         src/obj_palette_collection_storage.o(.text);
@@ -359,6 +361,7 @@ SECTIONS
         src/farmer.o(.rodata);
         src/money_account.o(.rodata);
         src/game_state.o(.rodata);
+        src/game_state_copy.o(.rodata);
         text/game_scene_state.o(.rodata);
         src/screen_flash.o(.rodata);
         src/game_scene.o(.rodata);

@@ -135,7 +135,7 @@ $(addprefix $(BUILD)/src/, \
     scene.o entity.o animal_actor_tables.o animal_actor.o \
     game_scene_controller.o ui_text_window.o main_menu_widget.o \
     intro_scene_factory.o intro_scene_lifetimes.o resource_archive_provider.o \
-    new_game_menu_lifetimes.o new_game_name_entry_lifetimes.o new_game_identity.o \
+    new_game_menu_lifetimes.o new_game_name_entry_factory.o new_game_name_entry_lifetimes.o new_game_identity.o \
     new_game_identity_lifetimes.o new_game_name_input.o new_game_name_input_lifetimes.o): CXXFLAGS += -fno-weak
 
 $(addprefix $(BUILD)/src/, \

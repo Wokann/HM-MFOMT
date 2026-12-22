@@ -606,5 +606,3 @@ u8 const gMandatorySunnyCalendarDates[] ALIGN(1) = {
     SEASON_WINTER | DAY_24 << 2,
     SEASON_WINTER | DAY_30 << 2,
 };
-
-extern char const gGameStateCopyBadAlloc[] = "bad_alloc";
