@@ -20,6 +20,7 @@ ifeq ($(MSYSTEM),CLANGARM64)
 CPP := clang --target=arm-none-eabi -mcpu=arm7tdmi -E
 endif
 CC1 := tools/agbcc/bin/agbcc$(EXE)
+OLD_CC1 := tools/agbcc/bin/old_agbcc$(EXE)
 CC1PLUS := tools/agbcc/bin/agbcp$(EXE)
 ARM_CC1PLUS := tools/agbcc/bin/agbcp_arm$(EXE)
 CPPFLAGS := -Itools/agbcc/include -Itools/libagbc++ -Iinclude -Itext/$(REGION) -I. -DREGION_$(LANGUAGE)=1 -Wno-trigraphs -fno-exceptions
@@ -108,6 +109,9 @@ $(ARM_IWRAM_OBJS): CC1PLUS := $(ARM_CC1PLUS)
 $(ARM_IWRAM_OBJS): CPPFLAGS += -DFOMT_ARM_CODE=1
 $(ARM_IWRAM_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
 $(ARM_IWRAM_OBJS): $(ARM_CC1PLUS)
+
+$(BUILD)/src/m4a.o: CC1 := $(OLD_CC1)
+$(BUILD)/src/m4a.o: $(OLD_CC1)
 
 $(BUILD)/src/joy_bus.o: CFLAGS += -fno-common
 

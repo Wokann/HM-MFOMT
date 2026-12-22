@@ -1,6 +1,8 @@
 OUTPUT_ARCH(arm)
 ENTRY(_start)
 
+_M4aMaxLines = 0x50;
+
 MEMORY
 {
     EWRAM (w!x) : ORIGIN = 0x02000000, LENGTH = 256K
@@ -263,6 +265,9 @@ SECTIONS
         src/compression.o(.text);
         src/libc_random.o(.text);
         src/compression_packets.o(.text);
+        src/m4a_1.o(.text);
+        src/m4a.o(.text);
+        src/gbasvc.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
