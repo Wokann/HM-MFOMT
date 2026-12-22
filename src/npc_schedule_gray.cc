@@ -1,13 +1,241 @@
 #include "npc_schedule_gray.hh"
+#include "game_state.hh"
 
-extern char const gGrayScheduleBadAlloc[] = "bad_alloc";
+asm_unified(
+    "    .text\n"
+    "    .align 2\n"
+    "    .thumb\n"
+    "    .global SelectGraySchedule\n"
+    "    .type SelectGraySchedule, %function\n"
+    "    .thumb_func\n"
+    "SelectGraySchedule:\n"
+    "    push {r4, r5, r6, r7, lr}\n"
+    "    mov r7, sl\n"
+    "    mov r6, sb\n"
+    "    mov r5, r8\n"
+    "    push {r5, r6, r7}\n"
+    "    sub sp, #0x10\n"
+    "    adds r6, r0, #0\n"
+    "    mov r4, sp\n"
+    "    adds r1, r6, #0\n"
+    "    adds r1, #0x10\n"
+    "    mov r0, sp\n"
+    "    bl __11GameDayDateRC12GameCalendar\n"
+    "    ldrb r5, [r4, #1]\n"
+    "    str r5, [sp, #4]\n"
+    "    ldrb r7, [r4, #2]\n"
+    "    str r7, [sp, #8]\n"
+    "    ldrb r4, [r4, #3]\n"
+    "    mov sb, r4\n"
+    "    ldr r0, .LGrayNpcs\n"
+    "    adds r0, r0, r6\n"
+    "    mov sl, r0\n"
+    "    bl GetSpouseCharacterId__C13NpcCollection\n"
+    "    mov r8, r0\n"
+    "    ldr r1, .LGrayBachelor\n"
+    "    adds r4, r6, r1\n"
+    "    adds r0, r4, #0\n"
+    "    bl GetRivalEventCount__C8Bachelor\n"
+    "    str r0, [sp, #0xc]\n"
+    "    mov r0, r8\n"
+    "    cmp r0, #7\n"
+    "    bne .LGrayCheckRival\n"
+    "    adds r0, r5, #0\n"
+    "    adds r1, r7, #0\n"
+    "    bl IsNpcScheduleDateListed\n"
+    "    lsls r0, r0, #0x18\n"
+    "    cmp r0, #0\n"
+    "    beq .LSelectGraySchedule_108\n"
+    "    cmp r5, #2\n"
+    "    bne .LSelectGraySchedule_104\n"
+    "    cmp r7, #0xd\n"
+    "    bne .LSelectGraySchedule_104\n"
+    "    movs r0, #0xb\n"
+    "    b .LGrayReturn\n"
+    "    movs r0, r0\n"
+    ".LGrayNpcs:\n"
+    "    .word 0x1ce4\n"
+    ".LGrayBachelor:\n"
+    "    .word 0x1dd4\n"
+    ".LSelectGraySchedule_104:\n"
+    "    movs r0, #0xe\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_108:\n"
+    "    ldr r1, .LGrayCollapseFlags\n"
+    "    adds r0, r6, r1\n"
+    "    ldrb r0, [r0]\n"
+    "    lsls r0, r0, #0x1b\n"
+    "    lsrs r0, r0, #0x1e\n"
+    "    cmp r0, #1\n"
+    "    bne .LSelectGraySchedule_132\n"
+    "    movs r0, #0xd\n"
+    "    b .LGrayReturn\n"
+    "    movs r0, r0\n"
+    ".LGrayCollapseFlags:\n"
+    "    .word 0x2185\n"
+    ".LSelectGraySchedule_132:\n"
+    "    ldr r0, [r6, #8]\n"
+    "    subs r0, #3\n"
+    "    cmp r0, #1\n"
+    "    bhi .LSelectGraySchedule_144\n"
+    "    movs r0, #0xf\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_144:\n"
+    "    movs r0, #0x10\n"
+    "    b .LGrayReturn\n"
+    ".LGrayCheckRival:\n"
+    "    adds r0, r4, #0\n"
+    "    bl GetRivalEventCount__C8Bachelor\n"
+    "    cmp r0, #4\n"
+    "    bls .LSelectGraySchedule_202\n"
+    "    adds r0, r5, #0\n"
+    "    adds r1, r7, #0\n"
+    "    bl IsNpcScheduleDateListed\n"
+    "    lsls r0, r0, #0x18\n"
+    "    cmp r0, #0\n"
+    "    beq .LSelectGraySchedule_176\n"
+    "    movs r0, #9\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_176:\n"
+    "    mov r0, sb\n"
+    "    cmp r0, #4\n"
+    "    bne .LSelectGraySchedule_198\n"
+    "    ldr r0, [r6, #8]\n"
+    "    subs r0, #1\n"
+    "    cmp r0, #1\n"
+    "    bhi .LSelectGraySchedule_194\n"
+    "    movs r0, #7\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_194:\n"
+    "    movs r0, #6\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_198:\n"
+    "    movs r0, #5\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_202:\n"
+    "    adds r0, r5, #0\n"
+    "    adds r1, r7, #0\n"
+    "    bl IsNpcScheduleDateListed\n"
+    "    lsls r0, r0, #0x18\n"
+    "    cmp r0, #0\n"
+    "    beq .LGrayCheckSpringVisit\n"
+    "    mov r1, r8\n"
+    "    cmp r1, #0\n"
+    "    beq .LSelectGraySchedule_230\n"
+    "    cmp r1, #0x14\n"
+    "    beq .LSelectGraySchedule_230\n"
+    ".LSelectGraySchedule_226:\n"
+    "    movs r0, #8\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_230:\n"
+    "    ldr r0, [sp, #4]\n"
+    "    cmp r0, #2\n"
+    "    bne .LSelectGraySchedule_226\n"
+    "    ldr r1, [sp, #8]\n"
+    "    cmp r1, #0xd\n"
+    "    bne .LSelectGraySchedule_226\n"
+    "    movs r0, #0xc\n"
+    "    b .LGrayReturn\n"
+    ".LGrayCheckSpringVisit:\n"
+    "    ldr r0, [sp, #4]\n"
+    "    cmp r0, #0\n"
+    "    bne .LGrayCheckWedding\n"
+    "    ldr r1, [sp, #8]\n"
+    "    cmp r1, #0xe\n"
+    "    bne .LGrayCheckWedding\n"
+    "    mov r0, sl\n"
+    "    movs r1, #7\n"
+    "    bl GetBachelor__C13NpcCollectionUi\n"
+    "    bl GetLove__C8Bachelor\n"
+    "    ldr r1, .LGrayLoveThreshold\n"
+    "    cmp r0, r1\n"
+    "    bls .LSelectGraySchedule_284\n"
+    "    movs r0, #0xa\n"
+    "    b .LGrayReturn\n"
+    ".LGrayLoveThreshold:\n"
+    "    .word 0x270f\n"
+    ".LSelectGraySchedule_284:\n"
+    "    ldr r0, [sp, #0xc]\n"
+    "    cmp r0, #0\n"
+    "    beq .LGrayDefault\n"
+    "    mov r1, sb\n"
+    "    cmp r1, #1\n"
+    "    beq .LGrayMonday\n"
+    "    mov r0, sb\n"
+    "    cmp r0, #4\n"
+    "    beq .LGrayThursday\n"
+    "    b .LSelectGraySchedule_350\n"
+    ".LGrayCheckWedding:\n"
+    "    ldr r1, .LGrayWeddingFlags\n"
+    "    adds r0, r6, r1\n"
+    "    ldrb r0, [r0]\n"
+    "    lsls r0, r0, #0x19\n"
+    "    cmp r0, #0\n"
+    "    bge .LSelectGraySchedule_324\n"
+    "    movs r0, #0\n"
+    "    b .LGrayReturn\n"
+    ".LGrayWeddingFlags:\n"
+    "    .word 0x21ef\n"
+    ".LSelectGraySchedule_324:\n"
+    "    ldr r0, [sp, #0xc]\n"
+    "    cmp r0, #0\n"
+    "    beq .LGrayDefault\n"
+    "    mov r1, sb\n"
+    "    cmp r1, #1\n"
+    "    bne .LSelectGraySchedule_340\n"
+    ".LGrayMonday:\n"
+    "    movs r0, #3\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_340:\n"
+    "    mov r0, sb\n"
+    "    cmp r0, #4\n"
+    "    bne .LSelectGraySchedule_350\n"
+    ".LGrayThursday:\n"
+    "    movs r0, #4\n"
+    "    b .LGrayReturn\n"
+    ".LSelectGraySchedule_350:\n"
+    "    movs r0, #2\n"
+    "    b .LGrayReturn\n"
+    ".LGrayDefault:\n"
+    "    movs r0, #1\n"
+    ".LGrayReturn:\n"
+    "    add sp, #0x10\n"
+    "    pop {r3, r4, r5}\n"
+    "    mov r8, r3\n"
+    "    mov sb, r4\n"
+    "    mov sl, r5\n"
+    "    pop {r4, r5, r6, r7}\n"
+    "    pop {r1}\n"
+    "    bx r1\n"
+    "    .size SelectGraySchedule, . - SelectGraySchedule\n"
+);
 
 extern "C" GrayScheduleData const gGrayScheduleData = {
     // descriptor
-    { SelectGraySchedule, ARRAY_COUNT(gGrayScheduleData.table_choices), gGrayScheduleData.table_choices },
+    {
+        SelectGraySchedule,
+        ARRAY_COUNT(gGrayScheduleData.table_choices),
+        gGrayScheduleData.table_choices,
+    },
     // table_choices
     {
-        nullptr, &gGrayScheduleData.table_storage[0], &gGrayScheduleData.table_storage[1], &gGrayScheduleData.table_storage[2], &gGrayScheduleData.table_storage[3], &gGrayScheduleData.table_storage[4], &gGrayScheduleData.table_storage[5], &gGrayScheduleData.table_storage[6], &gGrayScheduleData.table_storage[7], &gGrayScheduleData.table_storage[8], &gGrayScheduleData.table_storage[9], &gGrayScheduleData.table_storage[10], &gGrayScheduleData.table_storage[11], &gGrayScheduleData.table_storage[12], &gGrayScheduleData.table_storage[13], &gGrayScheduleData.table_storage[14], &gGrayScheduleData.table_storage[15],
+        nullptr,
+        &gGrayScheduleData.table_storage[0],
+        &gGrayScheduleData.table_storage[1],
+        &gGrayScheduleData.table_storage[2],
+        &gGrayScheduleData.table_storage[3],
+        &gGrayScheduleData.table_storage[4],
+        &gGrayScheduleData.table_storage[5],
+        &gGrayScheduleData.table_storage[6],
+        &gGrayScheduleData.table_storage[7],
+        &gGrayScheduleData.table_storage[8],
+        &gGrayScheduleData.table_storage[9],
+        &gGrayScheduleData.table_storage[10],
+        &gGrayScheduleData.table_storage[11],
+        &gGrayScheduleData.table_storage[12],
+        &gGrayScheduleData.table_storage[13],
+        &gGrayScheduleData.table_storage[14],
+        &gGrayScheduleData.table_storage[15],
     },
     // table_storage
     {
@@ -30,144 +258,144 @@ extern "C" GrayScheduleData const gGrayScheduleData = {
     },
     // entries_0
     {
-        { 0, &gGrayScheduleData.payload_storage[0] },    /* 06:00 */
-        { 63, &gGrayScheduleData.payload_storage[1] },   /* 07:03 */
-        { 98, &gGrayScheduleData.payload_storage[2] },   /* 07:38 */
-        { 104, &gGrayScheduleData.payload_storage[12] }, /* 07:44 */
-        { 180, &gGrayScheduleData.payload_storage[3] },  /* 09:00 */
-        { 200, &gGrayScheduleData.payload_storage[4] },  /* 09:20 */
-        { 247, &gGrayScheduleData.payload_storage[5] },  /* 10:07 */
-        { 420, &gGrayScheduleData.payload_storage[6] },  /* 13:00 */
-        { 436, &gGrayScheduleData.payload_storage[7] },  /* 13:16 */
-        { 466, &gGrayScheduleData.payload_storage[0] },  /* 13:46 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[0] },
+        { 0x0000003F, &gGrayScheduleData.payload_storage[1] },
+        { 0x00000062, &gGrayScheduleData.payload_storage[2] },
+        { 0x00000068, &gGrayScheduleData.payload_storage[12] },
+        { 0x000000B4, &gGrayScheduleData.payload_storage[3] },
+        { 0x000000C8, &gGrayScheduleData.payload_storage[4] },
+        { 0x000000F7, &gGrayScheduleData.payload_storage[5] },
+        { 0x000001A4, &gGrayScheduleData.payload_storage[6] },
+        { 0x000001B4, &gGrayScheduleData.payload_storage[7] },
+        { 0x000001D2, &gGrayScheduleData.payload_storage[0] },
     },
     // entries_1
     {
-        { 0, &gGrayScheduleData.payload_storage[0] },    /* 06:00 */
-        { 63, &gGrayScheduleData.payload_storage[1] },   /* 07:03 */
-        { 98, &gGrayScheduleData.payload_storage[4] },   /* 07:38 */
-        { 145, &gGrayScheduleData.payload_storage[5] },  /* 08:25 */
-        { 420, &gGrayScheduleData.payload_storage[6] },  /* 13:00 */
-        { 436, &gGrayScheduleData.payload_storage[9] },  /* 13:16 */
-        { 465, &gGrayScheduleData.payload_storage[10] }, /* 13:45 */
-        { 600, &gGrayScheduleData.payload_storage[11] }, /* 16:00 */
-        { 645, &gGrayScheduleData.payload_storage[0] },  /* 16:45 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[0] },
+        { 0x0000003F, &gGrayScheduleData.payload_storage[1] },
+        { 0x00000062, &gGrayScheduleData.payload_storage[4] },
+        { 0x00000091, &gGrayScheduleData.payload_storage[5] },
+        { 0x000001A4, &gGrayScheduleData.payload_storage[6] },
+        { 0x000001B4, &gGrayScheduleData.payload_storage[9] },
+        { 0x000001D1, &gGrayScheduleData.payload_storage[10] },
+        { 0x00000258, &gGrayScheduleData.payload_storage[11] },
+        { 0x00000285, &gGrayScheduleData.payload_storage[0] },
     },
     // entries_2
     {
-        { 0, &gGrayScheduleData.payload_storage[0] },   /* 06:00 */
-        { 63, &gGrayScheduleData.payload_storage[1] },  /* 07:03 */
-        { 98, &gGrayScheduleData.payload_storage[4] },  /* 07:38 */
-        { 145, &gGrayScheduleData.payload_storage[5] }, /* 08:25 */
-        { 420, &gGrayScheduleData.payload_storage[6] }, /* 13:00 */
-        { 436, &gGrayScheduleData.payload_storage[7] }, /* 13:16 */
-        { 466, &gGrayScheduleData.payload_storage[0] }, /* 13:46 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[0] },
+        { 0x0000003F, &gGrayScheduleData.payload_storage[1] },
+        { 0x00000062, &gGrayScheduleData.payload_storage[4] },
+        { 0x00000091, &gGrayScheduleData.payload_storage[5] },
+        { 0x000001A4, &gGrayScheduleData.payload_storage[6] },
+        { 0x000001B4, &gGrayScheduleData.payload_storage[7] },
+        { 0x000001D2, &gGrayScheduleData.payload_storage[0] },
     },
     // entries_3
     {
-        { 0, &gGrayScheduleData.payload_storage[0] },    /* 06:00 */
-        { 63, &gGrayScheduleData.payload_storage[1] },   /* 07:03 */
-        { 98, &gGrayScheduleData.payload_storage[13] },  /* 07:38 */
-        { 108, &gGrayScheduleData.payload_storage[14] }, /* 07:48 */
-        { 241, &gGrayScheduleData.payload_storage[15] }, /* 10:01 */
-        { 252, &gGrayScheduleData.payload_storage[16] }, /* 10:12 */
-        { 289, &gGrayScheduleData.payload_storage[5] },  /* 10:49 */
-        { 420, &gGrayScheduleData.payload_storage[6] },  /* 13:00 */
-        { 436, &gGrayScheduleData.payload_storage[9] },  /* 13:16 */
-        { 465, &gGrayScheduleData.payload_storage[10] }, /* 13:45 */
-        { 600, &gGrayScheduleData.payload_storage[11] }, /* 16:00 */
-        { 645, &gGrayScheduleData.payload_storage[0] },  /* 16:45 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[0] },
+        { 0x0000003F, &gGrayScheduleData.payload_storage[1] },
+        { 0x00000062, &gGrayScheduleData.payload_storage[13] },
+        { 0x0000006C, &gGrayScheduleData.payload_storage[14] },
+        { 0x000000F1, &gGrayScheduleData.payload_storage[15] },
+        { 0x000000FC, &gGrayScheduleData.payload_storage[16] },
+        { 0x00000121, &gGrayScheduleData.payload_storage[5] },
+        { 0x000001A4, &gGrayScheduleData.payload_storage[6] },
+        { 0x000001B4, &gGrayScheduleData.payload_storage[9] },
+        { 0x000001D1, &gGrayScheduleData.payload_storage[10] },
+        { 0x00000258, &gGrayScheduleData.payload_storage[11] },
+        { 0x00000285, &gGrayScheduleData.payload_storage[0] },
     },
     // entries_4
     {
-        { 0, &gGrayScheduleData.payload_storage[17] },   /* 06:00 */
-        { 60, &gGrayScheduleData.payload_storage[19] },  /* 07:00 */
-        { 86, &gGrayScheduleData.payload_storage[20] },  /* 07:26 */
-        { 102, &gGrayScheduleData.payload_storage[5] },  /* 07:42 */
-        { 420, &gGrayScheduleData.payload_storage[6] },  /* 13:00 */
-        { 436, &gGrayScheduleData.payload_storage[9] },  /* 13:16 */
-        { 465, &gGrayScheduleData.payload_storage[10] }, /* 13:45 */
-        { 600, &gGrayScheduleData.payload_storage[21] }, /* 16:00 */
-        { 609, &gGrayScheduleData.payload_storage[17] }, /* 16:09 */
-        { 960, &gGrayScheduleData.payload_storage[18] }, /* 22:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[17] },
+        { 0x0000003C, &gGrayScheduleData.payload_storage[19] },
+        { 0x00000056, &gGrayScheduleData.payload_storage[20] },
+        { 0x00000066, &gGrayScheduleData.payload_storage[5] },
+        { 0x000001A4, &gGrayScheduleData.payload_storage[6] },
+        { 0x000001B4, &gGrayScheduleData.payload_storage[9] },
+        { 0x000001D1, &gGrayScheduleData.payload_storage[10] },
+        { 0x00000258, &gGrayScheduleData.payload_storage[21] },
+        { 0x00000261, &gGrayScheduleData.payload_storage[17] },
+        { 0x000003C0, &gGrayScheduleData.payload_storage[18] },
     },
     // entries_5
     {
-        { 0, &gGrayScheduleData.payload_storage[18] },   /* 06:00 */
-        { 60, &gGrayScheduleData.payload_storage[17] },  /* 07:00 */
-        { 423, &gGrayScheduleData.payload_storage[19] }, /* 13:03 */
-        { 449, &gGrayScheduleData.payload_storage[13] }, /* 13:29 */
-        { 459, &gGrayScheduleData.payload_storage[14] }, /* 13:39 */
-        { 602, &gGrayScheduleData.payload_storage[15] }, /* 16:02 */
-        { 613, &gGrayScheduleData.payload_storage[8] },  /* 16:13 */
-        { 639, &gGrayScheduleData.payload_storage[17] }, /* 16:39 */
-        { 960, &gGrayScheduleData.payload_storage[18] }, /* 22:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[18] },
+        { 0x0000003C, &gGrayScheduleData.payload_storage[17] },
+        { 0x000001A7, &gGrayScheduleData.payload_storage[19] },
+        { 0x000001C1, &gGrayScheduleData.payload_storage[13] },
+        { 0x000001CB, &gGrayScheduleData.payload_storage[14] },
+        { 0x0000025A, &gGrayScheduleData.payload_storage[15] },
+        { 0x00000265, &gGrayScheduleData.payload_storage[8] },
+        { 0x0000027F, &gGrayScheduleData.payload_storage[17] },
+        { 0x000003C0, &gGrayScheduleData.payload_storage[18] },
     },
     // entries_6
     {
-        { 0, &gGrayScheduleData.payload_storage[18] },   /* 06:00 */
-        { 60, &gGrayScheduleData.payload_storage[17] },  /* 07:00 */
-        { 423, &gGrayScheduleData.payload_storage[19] }, /* 13:03 */
-        { 449, &gGrayScheduleData.payload_storage[20] }, /* 13:29 */
-        { 465, &gGrayScheduleData.payload_storage[5] },  /* 13:45 */
-        { 603, &gGrayScheduleData.payload_storage[6] },  /* 16:03 */
-        { 619, &gGrayScheduleData.payload_storage[8] },  /* 16:19 */
-        { 645, &gGrayScheduleData.payload_storage[17] }, /* 16:45 */
-        { 960, &gGrayScheduleData.payload_storage[18] }, /* 22:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[18] },
+        { 0x0000003C, &gGrayScheduleData.payload_storage[17] },
+        { 0x000001A7, &gGrayScheduleData.payload_storage[19] },
+        { 0x000001C1, &gGrayScheduleData.payload_storage[20] },
+        { 0x000001D1, &gGrayScheduleData.payload_storage[5] },
+        { 0x0000025B, &gGrayScheduleData.payload_storage[6] },
+        { 0x0000026B, &gGrayScheduleData.payload_storage[8] },
+        { 0x00000285, &gGrayScheduleData.payload_storage[17] },
+        { 0x000003C0, &gGrayScheduleData.payload_storage[18] },
     },
     // entries_7
     {
-        { 0, &gGrayScheduleData.payload_storage[0] }, /* 06:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[0] },
     },
     // entries_8
     {
-        { 0, &gGrayScheduleData.payload_storage[18] }, /* 06:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[18] },
     },
     // entries_9
     {
-        { 0, &gGrayScheduleData.payload_storage[0] },    /* 06:00 */
-        { 469, &gGrayScheduleData.payload_storage[27] }, /* 13:49 */
-        { 480, &gGrayScheduleData.payload_storage[25] }, /* 14:00 */
-        { 540, &gGrayScheduleData.payload_storage[28] }, /* 15:00 */
-        { 552, &gGrayScheduleData.payload_storage[0] },  /* 15:12 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[0] },
+        { 0x000001D5, &gGrayScheduleData.payload_storage[27] },
+        { 0x000001E0, &gGrayScheduleData.payload_storage[25] },
+        { 0x0000021C, &gGrayScheduleData.payload_storage[28] },
+        { 0x00000228, &gGrayScheduleData.payload_storage[0] },
     },
     // entries_10
     {
-        { 0, &gGrayScheduleData.payload_storage[22] },    /* 06:00 */
-        { 300, &gGrayScheduleData.payload_storage[23] },  /* 11:00 */
-        { 720, &gGrayScheduleData.payload_storage[26] },  /* 18:00 */
-        { 1080, &gGrayScheduleData.payload_storage[24] }, /* 00:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[22] },
+        { 0x0000012C, &gGrayScheduleData.payload_storage[23] },
+        { 0x000002D0, &gGrayScheduleData.payload_storage[26] },
+        { 0x00000438, &gGrayScheduleData.payload_storage[24] },
     },
     // entries_11
     {
-        { 0, &gGrayScheduleData.payload_storage[0] },    /* 06:00 */
-        { 720, &gGrayScheduleData.payload_storage[26] }, /* 18:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[0] },
+        { 0x000002D0, &gGrayScheduleData.payload_storage[26] },
     },
     // entries_12
     {
-        { 0, &gGrayScheduleData.payload_storage[24] }, /* 06:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[24] },
     },
     // entries_13
     {
-        { 0, &gGrayScheduleData.payload_storage[22] },    /* 06:00 */
-        { 1020, &gGrayScheduleData.payload_storage[24] }, /* 23:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[22] },
+        { 0x000003FC, &gGrayScheduleData.payload_storage[24] },
     },
     // entries_14
     {
-        { 0, &gGrayScheduleData.payload_storage[22] },   /* 06:00 */
-        { 960, &gGrayScheduleData.payload_storage[24] }, /* 22:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[22] },
+        { 0x000003C0, &gGrayScheduleData.payload_storage[24] },
     },
     // entries_15
     {
-        { 0, &gGrayScheduleData.payload_storage[22] },   /* 06:00 */
-        { 84, &gGrayScheduleData.payload_storage[2] },   /* 07:24 */
-        { 104, &gGrayScheduleData.payload_storage[12] }, /* 07:44 */
-        { 180, &gGrayScheduleData.payload_storage[3] },  /* 09:00 */
-        { 200, &gGrayScheduleData.payload_storage[4] },  /* 09:20 */
-        { 247, &gGrayScheduleData.payload_storage[5] },  /* 10:07 */
-        { 420, &gGrayScheduleData.payload_storage[29] }, /* 13:00 */
-        { 444, &gGrayScheduleData.payload_storage[22] }, /* 13:24 */
-        { 960, &gGrayScheduleData.payload_storage[24] }, /* 22:00 */
+        { 0x00000000, &gGrayScheduleData.payload_storage[22] },
+        { 0x00000054, &gGrayScheduleData.payload_storage[2] },
+        { 0x00000068, &gGrayScheduleData.payload_storage[12] },
+        { 0x000000B4, &gGrayScheduleData.payload_storage[3] },
+        { 0x000000C8, &gGrayScheduleData.payload_storage[4] },
+        { 0x000000F7, &gGrayScheduleData.payload_storage[5] },
+        { 0x000001A4, &gGrayScheduleData.payload_storage[29] },
+        { 0x000001BC, &gGrayScheduleData.payload_storage[22] },
+        { 0x000003C0, &gGrayScheduleData.payload_storage[24] },
     },
     // payload_storage
     {

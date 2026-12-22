@@ -131,6 +131,13 @@ SECTIONS
         src/npc_schedule_manna.o(.text);
         src/npc_schedule_van.o(.text);
         src/npc_schedule_harris.o(.text);
+        src/npc_schedule_carter.o(.text);
+        src/npc_schedule_kai.o(.text);
+        src/npc_schedule_gray.o(.text);
+        src/npc_schedule_saibara.o(.text);
+        src/npc_schedule_gotz.o(.text);
+        src/npc_schedule_may.o(.text);
+        src/npc_schedule_barley.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

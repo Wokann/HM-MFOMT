@@ -1,13 +1,52 @@
 #include "npc_schedule_carter.hh"
+#include "game_state.hh"
 
-extern char const gCarterScheduleBadAlloc[] = "bad_alloc";
+extern "C" u32 SelectCarterSchedule(GameStateSaveImage const * context)
+{
+    GameStateSaveImage const & save = *context;
+    u8 season;
+    u8 day;
+    u8 weekday;
+    if ((u32)save.event_state.rick_and_karen_rival_wedding_routing_state != 0
+        || (u32)save.event_state.popuri_and_kai_rival_wedding_routing_state != 0
+        || (u32)save.event_state.mary_and_gray_rival_wedding_routing_state != 0
+        || (u32)save.event_state.elli_and_doctor_rival_wedding_routing_state != 0
+        || (u32)save.event_state.ann_and_cliff_rival_wedding_routing_state != 0)
+        return 0;
+    GameDayDate date(save.clock.calendar);
+    season = date.season;
+    day = date.day;
+    weekday = date.weekday;
+    if (season == 2 && day == 3)
+        return 9;
+    if ((u8)IsNpcScheduleDateListed(season, day))
+        return 8;
+    if (weekday == 1 || weekday == 3)
+        return 1;
+    if (save.clock.weather_today == 0)
+        return 2;
+    return 1;
+}
 
 extern "C" CarterScheduleData const gCarterScheduleData = {
     // descriptor
-    { SelectCarterSchedule, ARRAY_COUNT(gCarterScheduleData.table_choices), gCarterScheduleData.table_choices },
+    {
+        SelectCarterSchedule,
+        ARRAY_COUNT(gCarterScheduleData.table_choices),
+        gCarterScheduleData.table_choices,
+    },
     // table_choices
     {
-        nullptr, &gCarterScheduleData.table_storage[0], &gCarterScheduleData.table_storage[1], &gCarterScheduleData.table_storage[2], &gCarterScheduleData.table_storage[3], &gCarterScheduleData.table_storage[4], &gCarterScheduleData.table_storage[5], &gCarterScheduleData.table_storage[6], &gCarterScheduleData.table_storage[7], &gCarterScheduleData.table_storage[8],
+        nullptr,
+        &gCarterScheduleData.table_storage[0],
+        &gCarterScheduleData.table_storage[1],
+        &gCarterScheduleData.table_storage[2],
+        &gCarterScheduleData.table_storage[3],
+        &gCarterScheduleData.table_storage[4],
+        &gCarterScheduleData.table_storage[5],
+        &gCarterScheduleData.table_storage[6],
+        &gCarterScheduleData.table_storage[7],
+        &gCarterScheduleData.table_storage[8],
     },
     // table_storage
     {
@@ -23,53 +62,53 @@ extern "C" CarterScheduleData const gCarterScheduleData = {
     },
     // entries_0
     {
-        { 0, &gCarterScheduleData.payload_storage[0] },   /* 06:00 */
-        { 180, &gCarterScheduleData.payload_storage[1] }, /* 09:00 */
-        { 185, &gCarterScheduleData.payload_storage[2] }, /* 09:05 */
-        { 420, &gCarterScheduleData.payload_storage[3] }, /* 13:00 */
-        { 600, &gCarterScheduleData.payload_storage[2] }, /* 16:00 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[0] },
+        { 0x000000B4, &gCarterScheduleData.payload_storage[1] },
+        { 0x000000B9, &gCarterScheduleData.payload_storage[2] },
+        { 0x000001A4, &gCarterScheduleData.payload_storage[3] },
+        { 0x00000258, &gCarterScheduleData.payload_storage[2] },
     },
     // entries_1
     {
-        { 0, &gCarterScheduleData.payload_storage[0] },   /* 06:00 */
-        { 180, &gCarterScheduleData.payload_storage[1] }, /* 09:00 */
-        { 185, &gCarterScheduleData.payload_storage[2] }, /* 09:05 */
-        { 420, &gCarterScheduleData.payload_storage[4] }, /* 13:00 */
-        { 423, &gCarterScheduleData.payload_storage[5] }, /* 13:03 */
-        { 600, &gCarterScheduleData.payload_storage[6] }, /* 16:00 */
-        { 603, &gCarterScheduleData.payload_storage[2] }, /* 16:03 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[0] },
+        { 0x000000B4, &gCarterScheduleData.payload_storage[1] },
+        { 0x000000B9, &gCarterScheduleData.payload_storage[2] },
+        { 0x000001A4, &gCarterScheduleData.payload_storage[4] },
+        { 0x000001A7, &gCarterScheduleData.payload_storage[5] },
+        { 0x00000258, &gCarterScheduleData.payload_storage[6] },
+        { 0x0000025B, &gCarterScheduleData.payload_storage[2] },
     },
     // entries_2
     {
-        { 0, &gCarterScheduleData.payload_storage[2] }, /* 06:00 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[2] },
     },
     // entries_3
     {
-        { 0, &gCarterScheduleData.payload_storage[2] }, /* 06:00 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[2] },
     },
     // entries_4
     {
-        { 0, &gCarterScheduleData.payload_storage[2] }, /* 06:00 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[2] },
     },
     // entries_5
     {
-        { 0, &gCarterScheduleData.payload_storage[2] }, /* 06:00 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[2] },
     },
     // entries_6
     {
-        { 0, &gCarterScheduleData.payload_storage[2] }, /* 06:00 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[2] },
     },
     // entries_7
     {
-        { 0, &gCarterScheduleData.payload_storage[2] }, /* 06:00 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[2] },
     },
     // entries_8
     {
-        { 0, &gCarterScheduleData.payload_storage[2] },    /* 06:00 */
-        { 720, &gCarterScheduleData.payload_storage[7] },  /* 18:00 */
-        { 721, &gCarterScheduleData.payload_storage[8] },  /* 18:01 */
-        { 1050, &gCarterScheduleData.payload_storage[9] }, /* 23:30 */
-        { 1051, &gCarterScheduleData.payload_storage[2] }, /* 23:31 */
+        { 0x00000000, &gCarterScheduleData.payload_storage[2] },
+        { 0x000002D0, &gCarterScheduleData.payload_storage[7] },
+        { 0x000002D1, &gCarterScheduleData.payload_storage[8] },
+        { 0x0000041A, &gCarterScheduleData.payload_storage[9] },
+        { 0x0000041B, &gCarterScheduleData.payload_storage[2] },
     },
     // payload_storage
     {

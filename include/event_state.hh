@@ -103,7 +103,7 @@ struct GameEventState {
     u32 : 7;
     /* +5E.6 */ u32 fall_festival_horse_race_player_entry_selected : 1;
     u32 : 9;
-    u32 : 2;
+    /* +60.0 */ u32 pumpkin_festival_may_treat_visit_state : 2;
     /* +60.2 */ u32 pumpkin_festival_stu_treat_visit_state : 2;
     /* +60.4 */ u32 pumpkin_festival_popuri_treat_visit_state : 2;
     u32 : 26;

@@ -1,34 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectCarterSchedule
-    .thumb_func
-SelectCarterSchedule:
-    .incbin "baserom_jp.gba", 0x3E8CC, 0x3E940 - 0x3E8CC
-    .global SelectKaiSchedule
-    .thumb_func
-SelectKaiSchedule:
-    .incbin "baserom_jp.gba", 0x3E940, 0x3EA18 - 0x3E940
-    .global SelectGraySchedule
-    .thumb_func
-SelectGraySchedule:
-    .incbin "baserom_jp.gba", 0x3EA18, 0x3EB8C - 0x3EA18
-    .global SelectSaibaraSchedule
-    .thumb_func
-SelectSaibaraSchedule:
-    .incbin "baserom_jp.gba", 0x3EB8C, 0x3EC08 - 0x3EB8C
-    .global SelectGotzSchedule
-    .thumb_func
-SelectGotzSchedule:
-    .incbin "baserom_jp.gba", 0x3EC08, 0x3ED14 - 0x3EC08
-    .global SelectMaySchedule
-    .thumb_func
-SelectMaySchedule:
-    .incbin "baserom_jp.gba", 0x3ED14, 0x3ED98 - 0x3ED14
-    .global SelectBarleySchedule
-    .thumb_func
-SelectBarleySchedule:
-    .incbin "baserom_jp.gba", 0x3ED98, 0x3EDDC - 0x3ED98
     .global __13AScriptEngine
     .thumb_func
 __13AScriptEngine:
@@ -3184,7 +3156,11 @@ GetConstruction__C4Gotz:
     .global IsConstructionComplete__C4Gotz
     .thumb_func
 IsConstructionComplete__C4Gotz:
-    .incbin "baserom_jp.gba", 0xA3744, 0xA37A8 - 0xA3744
+    .incbin "baserom_jp.gba", 0xA3744, 0xA3760 - 0xA3744
+    .global IsConstructionOrderedToday__C4Gotz
+    .thumb_func
+IsConstructionOrderedToday__C4Gotz:
+    .incbin "baserom_jp.gba", 0xA3760, 0xA37A8 - 0xA3760
     .global FinishConstruction__4Gotz
     .thumb_func
 FinishConstruction__4Gotz:
@@ -4995,34 +4971,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectCarterSchedule
-    .thumb_func
-SelectCarterSchedule:
-    .incbin "baserom_us.gba", 0x3EB70, 0x3EBE4 - 0x3EB70
-    .global SelectKaiSchedule
-    .thumb_func
-SelectKaiSchedule:
-    .incbin "baserom_us.gba", 0x3EBE4, 0x3ECBC - 0x3EBE4
-    .global SelectGraySchedule
-    .thumb_func
-SelectGraySchedule:
-    .incbin "baserom_us.gba", 0x3ECBC, 0x3EE30 - 0x3ECBC
-    .global SelectSaibaraSchedule
-    .thumb_func
-SelectSaibaraSchedule:
-    .incbin "baserom_us.gba", 0x3EE30, 0x3EEAC - 0x3EE30
-    .global SelectGotzSchedule
-    .thumb_func
-SelectGotzSchedule:
-    .incbin "baserom_us.gba", 0x3EEAC, 0x3EFB8 - 0x3EEAC
-    .global SelectMaySchedule
-    .thumb_func
-SelectMaySchedule:
-    .incbin "baserom_us.gba", 0x3EFB8, 0x3F03C - 0x3EFB8
-    .global SelectBarleySchedule
-    .thumb_func
-SelectBarleySchedule:
-    .incbin "baserom_us.gba", 0x3F03C, 0x3F080 - 0x3F03C
     .global __13AScriptEngine
     .thumb_func
 __13AScriptEngine:
@@ -8181,7 +8129,11 @@ GetConstruction__C4Gotz:
     .global IsConstructionComplete__C4Gotz
     .thumb_func
 IsConstructionComplete__C4Gotz:
-    .incbin "baserom_us.gba", 0xA3D04, 0xA3D68 - 0xA3D04
+    .incbin "baserom_us.gba", 0xA3D04, 0xA3D20 - 0xA3D04
+    .global IsConstructionOrderedToday__C4Gotz
+    .thumb_func
+IsConstructionOrderedToday__C4Gotz:
+    .incbin "baserom_us.gba", 0xA3D20, 0xA3D68 - 0xA3D20
     .global FinishConstruction__4Gotz
     .thumb_func
 FinishConstruction__4Gotz:

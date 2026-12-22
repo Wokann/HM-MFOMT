@@ -1,13 +1,154 @@
 #include "npc_schedule_kai.hh"
+#include "game_state.hh"
 
-extern char const gKaiScheduleBadAlloc[] = "bad_alloc";
+asm_unified(
+    "    .text\n"
+    "    .align 2\n"
+    "    .thumb\n"
+    "    .global SelectKaiSchedule\n"
+    "    .type SelectKaiSchedule, %function\n"
+    "    .thumb_func\n"
+    "SelectKaiSchedule:\n"
+    "    push {r4, r5, r6, r7, lr}\n"
+    "    mov r7, sb\n"
+    "    mov r6, r8\n"
+    "    push {r6, r7}\n"
+    "    sub sp, #4\n"
+    "    adds r7, r0, #0\n"
+    "    mov r4, sp\n"
+    "    adds r1, r7, #0\n"
+    "    adds r1, #0x10\n"
+    "    mov r0, sp\n"
+    "    bl __11GameDayDateRC12GameCalendar\n"
+    "    ldrb r5, [r4, #1]\n"
+    "    ldrb r6, [r4, #2]\n"
+    "    mov r8, r6\n"
+    "    ldrb r4, [r4, #3]\n"
+    "    mov sb, r4\n"
+    "    ldr r1, .LKaiNpcs\n"
+    "    adds r0, r7, r1\n"
+    "    bl GetSpouseCharacterId__C13NpcCollection\n"
+    "    cmp r0, #0x1a\n"
+    "    bne .LKaiCheckSummer\n"
+    "    adds r0, r5, #0\n"
+    "    adds r1, r6, #0\n"
+    "    bl IsNpcScheduleDateListed\n"
+    "    lsls r0, r0, #0x18\n"
+    "    cmp r0, #0\n"
+    "    beq .LKaiCheckCollapse\n"
+    "    cmp r5, #2\n"
+    "    bne .LSelectKaiSchedule_76\n"
+    "    cmp r6, #0xd\n"
+    "    bne .LSelectKaiSchedule_76\n"
+    "    movs r0, #5\n"
+    "    b .LKaiReturn\n"
+    ".LKaiNpcs:\n"
+    "    .word 0x1ce4\n"
+    ".LSelectKaiSchedule_76:\n"
+    "    movs r0, #7\n"
+    "    b .LKaiReturn\n"
+    ".LKaiCheckCollapse:\n"
+    "    ldr r1, .LKaiCollapseFlags\n"
+    "    adds r0, r7, r1\n"
+    "    ldrb r0, [r0]\n"
+    "    lsls r0, r0, #0x1b\n"
+    "    lsrs r0, r0, #0x1e\n"
+    "    cmp r0, #1\n"
+    "    bne .LSelectKaiSchedule_104\n"
+    "    movs r0, #6\n"
+    "    b .LKaiReturn\n"
+    "    movs r0, r0\n"
+    ".LKaiCollapseFlags:\n"
+    "    .word 0x2184\n"
+    ".LSelectKaiSchedule_104:\n"
+    "    ldr r1, [r7, #8]\n"
+    "    subs r0, r1, #3\n"
+    "    cmp r0, #1\n"
+    "    bhi .LSelectKaiSchedule_116\n"
+    "    movs r0, #8\n"
+    "    b .LKaiReturn\n"
+    ".LSelectKaiSchedule_116:\n"
+    "    cmp r4, #0\n"
+    "    bne .LSelectKaiSchedule_132\n"
+    "    cmp r1, #0\n"
+    "    bne .LSelectKaiSchedule_128\n"
+    "    movs r0, #0xa\n"
+    "    b .LKaiReturn\n"
+    ".LSelectKaiSchedule_128:\n"
+    "    movs r0, #9\n"
+    "    b .LKaiReturn\n"
+    ".LSelectKaiSchedule_132:\n"
+    "    movs r0, #0xb\n"
+    "    b .LKaiReturn\n"
+    ".LKaiCheckSummer:\n"
+    "    cmp r5, #1\n"
+    "    bne .LKaiAbsent\n"
+    "    movs r0, #1\n"
+    "    mov r1, r8\n"
+    "    bl IsNpcScheduleDateListed\n"
+    "    lsls r0, r0, #0x18\n"
+    "    cmp r0, #0\n"
+    "    beq .LKaiCheckWedding\n"
+    "    movs r0, #4\n"
+    "    b .LKaiReturn\n"
+    ".LKaiCheckWedding:\n"
+    "    ldr r1, .LKaiWeddingFlags\n"
+    "    adds r0, r7, r1\n"
+    "    ldrb r0, [r0]\n"
+    "    lsls r0, r0, #0x1a\n"
+    "    cmp r0, #0\n"
+    "    blt .LKaiAbsent\n"
+    "    mov r0, sb\n"
+    "    cmp r0, #0\n"
+    "    bne .LSelectKaiSchedule_196\n"
+    "    ldr r0, [r7, #8]\n"
+    "    cmp r0, #0\n"
+    "    bne .LSelectKaiSchedule_192\n"
+    "    movs r0, #2\n"
+    "    b .LKaiReturn\n"
+    "    movs r0, r0\n"
+    ".LKaiWeddingFlags:\n"
+    "    .word 0x21ef\n"
+    ".LSelectKaiSchedule_192:\n"
+    "    movs r0, #3\n"
+    "    b .LKaiReturn\n"
+    ".LSelectKaiSchedule_196:\n"
+    "    movs r0, #1\n"
+    "    b .LKaiReturn\n"
+    ".LKaiAbsent:\n"
+    "    movs r0, #0\n"
+    ".LKaiReturn:\n"
+    "    add sp, #4\n"
+    "    pop {r3, r4}\n"
+    "    mov r8, r3\n"
+    "    mov sb, r4\n"
+    "    pop {r4, r5, r6, r7}\n"
+    "    pop {r1}\n"
+    "    bx r1\n"
+    "    .size SelectKaiSchedule, . - SelectKaiSchedule\n"
+);
 
 extern "C" KaiScheduleData const gKaiScheduleData = {
     // descriptor
-    { SelectKaiSchedule, ARRAY_COUNT(gKaiScheduleData.table_choices), gKaiScheduleData.table_choices },
+    {
+        SelectKaiSchedule,
+        ARRAY_COUNT(gKaiScheduleData.table_choices),
+        gKaiScheduleData.table_choices,
+    },
     // table_choices
     {
-        nullptr, &gKaiScheduleData.table_storage[0], &gKaiScheduleData.table_storage[1], &gKaiScheduleData.table_storage[2], &gKaiScheduleData.table_storage[3], &gKaiScheduleData.table_storage[4], &gKaiScheduleData.table_storage[5], &gKaiScheduleData.table_storage[6], &gKaiScheduleData.table_storage[7], &gKaiScheduleData.table_storage[8], &gKaiScheduleData.table_storage[9], &gKaiScheduleData.table_storage[10],
+        nullptr,
+        &gKaiScheduleData.table_storage[0],
+        &gKaiScheduleData.table_storage[1],
+        &gKaiScheduleData.table_storage[2],
+        &gKaiScheduleData.table_storage[3],
+        &gKaiScheduleData.table_storage[4],
+        &gKaiScheduleData.table_storage[5],
+        &gKaiScheduleData.table_storage[6],
+        &gKaiScheduleData.table_storage[7],
+        &gKaiScheduleData.table_storage[8],
+        &gKaiScheduleData.table_storage[9],
+        &gKaiScheduleData.table_storage[10],
     },
     // table_storage
     {
@@ -25,91 +166,91 @@ extern "C" KaiScheduleData const gKaiScheduleData = {
     },
     // entries_0
     {
-        { 0, &gKaiScheduleData.payload_storage[0] },   /* 06:00 */
-        { 121, &gKaiScheduleData.payload_storage[1] }, /* 08:01 */
-        { 156, &gKaiScheduleData.payload_storage[2] }, /* 08:36 */
-        { 176, &gKaiScheduleData.payload_storage[3] }, /* 08:56 */
-        { 300, &gKaiScheduleData.payload_storage[4] }, /* 11:00 */
-        { 305, &gKaiScheduleData.payload_storage[5] }, /* 11:05 */
-        { 420, &gKaiScheduleData.payload_storage[6] }, /* 13:00 */
-        { 425, &gKaiScheduleData.payload_storage[3] }, /* 13:05 */
-        { 660, &gKaiScheduleData.payload_storage[4] }, /* 17:00 */
-        { 665, &gKaiScheduleData.payload_storage[5] }, /* 17:05 */
-        { 780, &gKaiScheduleData.payload_storage[7] }, /* 19:00 */
-        { 800, &gKaiScheduleData.payload_storage[8] }, /* 19:20 */
-        { 834, &gKaiScheduleData.payload_storage[0] }, /* 19:54 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[0] },
+        { 0x00000079, &gKaiScheduleData.payload_storage[1] },
+        { 0x0000009C, &gKaiScheduleData.payload_storage[2] },
+        { 0x000000B0, &gKaiScheduleData.payload_storage[3] },
+        { 0x0000012C, &gKaiScheduleData.payload_storage[4] },
+        { 0x00000131, &gKaiScheduleData.payload_storage[5] },
+        { 0x000001A4, &gKaiScheduleData.payload_storage[6] },
+        { 0x000001A9, &gKaiScheduleData.payload_storage[3] },
+        { 0x00000294, &gKaiScheduleData.payload_storage[4] },
+        { 0x00000299, &gKaiScheduleData.payload_storage[5] },
+        { 0x0000030C, &gKaiScheduleData.payload_storage[7] },
+        { 0x00000320, &gKaiScheduleData.payload_storage[8] },
+        { 0x00000342, &gKaiScheduleData.payload_storage[0] },
     },
     // entries_1
     {
-        { 0, &gKaiScheduleData.payload_storage[0] },    /* 06:00 */
-        { 420, &gKaiScheduleData.payload_storage[1] },  /* 13:00 */
-        { 455, &gKaiScheduleData.payload_storage[9] },  /* 13:35 */
-        { 473, &gKaiScheduleData.payload_storage[10] }, /* 13:53 */
-        { 600, &gKaiScheduleData.payload_storage[11] }, /* 16:00 */
-        { 619, &gKaiScheduleData.payload_storage[8] },  /* 16:19 */
-        { 653, &gKaiScheduleData.payload_storage[0] },  /* 16:53 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[0] },
+        { 0x000001A4, &gKaiScheduleData.payload_storage[1] },
+        { 0x000001C7, &gKaiScheduleData.payload_storage[9] },
+        { 0x000001D9, &gKaiScheduleData.payload_storage[10] },
+        { 0x00000258, &gKaiScheduleData.payload_storage[11] },
+        { 0x0000026B, &gKaiScheduleData.payload_storage[8] },
+        { 0x0000028D, &gKaiScheduleData.payload_storage[0] },
     },
     // entries_2
     {
-        { 0, &gKaiScheduleData.payload_storage[0] }, /* 06:00 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[0] },
     },
     // entries_3
     {
-        { 0, &gKaiScheduleData.payload_storage[0] }, /* 06:00 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[0] },
     },
     // entries_4
     {
-        { 0, &gKaiScheduleData.payload_storage[12] },    /* 06:00 */
-        { 300, &gKaiScheduleData.payload_storage[13] },  /* 11:00 */
-        { 720, &gKaiScheduleData.payload_storage[15] },  /* 18:00 */
-        { 1080, &gKaiScheduleData.payload_storage[14] }, /* 00:00 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[12] },
+        { 0x0000012C, &gKaiScheduleData.payload_storage[13] },
+        { 0x000002D0, &gKaiScheduleData.payload_storage[15] },
+        { 0x00000438, &gKaiScheduleData.payload_storage[14] },
     },
     // entries_5
     {
-        { 0, &gKaiScheduleData.payload_storage[14] }, /* 06:00 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[14] },
     },
     // entries_6
     {
-        { 0, &gKaiScheduleData.payload_storage[12] },   /* 06:00 */
-        { 900, &gKaiScheduleData.payload_storage[14] }, /* 21:00 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[12] },
+        { 0x00000384, &gKaiScheduleData.payload_storage[14] },
     },
     // entries_7
     {
-        { 0, &gKaiScheduleData.payload_storage[12] },   /* 06:00 */
-        { 900, &gKaiScheduleData.payload_storage[14] }, /* 21:00 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[12] },
+        { 0x00000384, &gKaiScheduleData.payload_storage[14] },
     },
     // entries_8
     {
-        { 0, &gKaiScheduleData.payload_storage[12] },   /* 06:00 */
-        { 900, &gKaiScheduleData.payload_storage[14] }, /* 21:00 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[12] },
+        { 0x00000384, &gKaiScheduleData.payload_storage[14] },
     },
     // entries_9
     {
-        { 0, &gKaiScheduleData.payload_storage[12] },   /* 06:00 */
-        { 386, &gKaiScheduleData.payload_storage[17] }, /* 12:26 */
-        { 454, &gKaiScheduleData.payload_storage[9] },  /* 13:34 */
-        { 473, &gKaiScheduleData.payload_storage[10] }, /* 13:53 */
-        { 600, &gKaiScheduleData.payload_storage[11] }, /* 16:00 */
-        { 619, &gKaiScheduleData.payload_storage[16] }, /* 16:19 */
-        { 687, &gKaiScheduleData.payload_storage[12] }, /* 17:27 */
-        { 901, &gKaiScheduleData.payload_storage[14] }, /* 21:01 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[12] },
+        { 0x00000182, &gKaiScheduleData.payload_storage[17] },
+        { 0x000001C6, &gKaiScheduleData.payload_storage[9] },
+        { 0x000001D9, &gKaiScheduleData.payload_storage[10] },
+        { 0x00000258, &gKaiScheduleData.payload_storage[11] },
+        { 0x0000026B, &gKaiScheduleData.payload_storage[16] },
+        { 0x000002AF, &gKaiScheduleData.payload_storage[12] },
+        { 0x00000385, &gKaiScheduleData.payload_storage[14] },
     },
     // entries_10
     {
-        { 0, &gKaiScheduleData.payload_storage[12] },   /* 06:00 */
-        { 77, &gKaiScheduleData.payload_storage[17] },  /* 07:17 */
-        { 145, &gKaiScheduleData.payload_storage[2] },  /* 08:25 */
-        { 176, &gKaiScheduleData.payload_storage[3] },  /* 08:56 */
-        { 300, &gKaiScheduleData.payload_storage[4] },  /* 11:00 */
-        { 305, &gKaiScheduleData.payload_storage[5] },  /* 11:05 */
-        { 420, &gKaiScheduleData.payload_storage[6] },  /* 13:00 */
-        { 425, &gKaiScheduleData.payload_storage[3] },  /* 13:05 */
-        { 660, &gKaiScheduleData.payload_storage[4] },  /* 17:00 */
-        { 665, &gKaiScheduleData.payload_storage[5] },  /* 17:05 */
-        { 780, &gKaiScheduleData.payload_storage[7] },  /* 19:00 */
-        { 800, &gKaiScheduleData.payload_storage[16] }, /* 19:20 */
-        { 868, &gKaiScheduleData.payload_storage[12] }, /* 20:28 */
-        { 901, &gKaiScheduleData.payload_storage[14] }, /* 21:01 */
+        { 0x00000000, &gKaiScheduleData.payload_storage[12] },
+        { 0x0000004D, &gKaiScheduleData.payload_storage[17] },
+        { 0x00000091, &gKaiScheduleData.payload_storage[2] },
+        { 0x000000B0, &gKaiScheduleData.payload_storage[3] },
+        { 0x0000012C, &gKaiScheduleData.payload_storage[4] },
+        { 0x00000131, &gKaiScheduleData.payload_storage[5] },
+        { 0x000001A4, &gKaiScheduleData.payload_storage[6] },
+        { 0x000001A9, &gKaiScheduleData.payload_storage[3] },
+        { 0x00000294, &gKaiScheduleData.payload_storage[4] },
+        { 0x00000299, &gKaiScheduleData.payload_storage[5] },
+        { 0x0000030C, &gKaiScheduleData.payload_storage[7] },
+        { 0x00000320, &gKaiScheduleData.payload_storage[16] },
+        { 0x00000364, &gKaiScheduleData.payload_storage[12] },
+        { 0x00000385, &gKaiScheduleData.payload_storage[14] },
     },
     // payload_storage
     {
