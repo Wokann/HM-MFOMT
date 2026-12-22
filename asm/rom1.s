@@ -1,49 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __14ShopScreenCoreP18GameStateSaveImage
+    .global __26UiPurchaseQuantitySelectorP14ShopScreenCore
     .thumb_func
-__14ShopScreenCoreP18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xCF6C4, 0xCFAA0 - 0xCF6C4
-    .word gUiNavigationArrowArchive
-    .incbin "baserom_jp.gba", 0xCFAA4, 0xCFAA8 - 0xCFAA4
-    .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0xCFAAC, 0xCFAB0 - 0xCFAAC
-    .word gShopQuantityArrowArchive
-    .incbin "baserom_jp.gba", 0xCFAB4, 0xCFACC - 0xCFAB4
-    .global _._14ShopScreenCore
-    .thumb_func
-_._14ShopScreenCore:
-    .incbin "baserom_jp.gba", 0xCFACC, 0xCFCBC - 0xCFACC
-    .global DrawShopMoney
-    .thumb_func
-DrawShopMoney:
-    .incbin "baserom_jp.gba", 0xCFCBC, 0xCFD0C - 0xCFCBC
-    .global InitializeShopScreenDisplay
-    .thumb_func
-InitializeShopScreenDisplay:
-    .incbin "baserom_jp.gba", 0xCFD0C, 0xCFF34 - 0xCFD0C
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0xCFF3C, 0xCFF40 - 0xCFF3C
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0xCFF44, 0xCFF50 - 0xCFF44
-    .word gShopDigitGlyphs
-    .incbin "baserom_jp.gba", 0xCFF54, 0xCFF58 - 0xCFF54
-    .word gText_ShopCommon_GoldUnit
-    .incbin "baserom_jp.gba", 0xCFF5C, 0xD00C4 - 0xCFF5C
-    .word gFarmStatusCreatureIcon11Tiles
-    .incbin "baserom_jp.gba", 0xD00C8, 0xD01E8 - 0xD00C8
-    .word gFarmStatusCreatureIcon11Palette
-    .incbin "baserom_jp.gba", 0xD01EC, 0xD0774 - 0xD01EC
-    .global UpdateShopInputState
-    .thumb_func
-UpdateShopInputState:
-    .incbin "baserom_jp.gba", 0xD0774, 0xD0E18 - 0xD0774
-    .global UpdateShopScreenDisplay
-    .thumb_func
-UpdateShopScreenDisplay:
-    .incbin "baserom_jp.gba", 0xD0E18, 0xD1F24 - 0xD0E18
+__26UiPurchaseQuantitySelectorP14ShopScreenCore:
+    .incbin "baserom_jp.gba", 0xD1EC4, 0xD1F24 - 0xD1EC4
     .word gUiNumberGlyphTiles
     .incbin "baserom_jp.gba", 0xD1F28, 0xD2008 - 0xD1F28
     .global Configure__26UiPurchaseQuantitySelectorUiUiUi
@@ -907,49 +868,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __14ShopScreenCoreP18GameStateSaveImage
+    .global __26UiPurchaseQuantitySelectorP14ShopScreenCore
     .thumb_func
-__14ShopScreenCoreP18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xCFC44, 0xD0020 - 0xCFC44
-    .word gUiNavigationArrowArchive
-    .incbin "baserom_us.gba", 0xD0024, 0xD0028 - 0xD0024
-    .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0xD002C, 0xD0030 - 0xD002C
-    .word gShopQuantityArrowArchive
-    .incbin "baserom_us.gba", 0xD0034, 0xD004C - 0xD0034
-    .global _._14ShopScreenCore
-    .thumb_func
-_._14ShopScreenCore:
-    .incbin "baserom_us.gba", 0xD004C, 0xD023C - 0xD004C
-    .global DrawShopMoney
-    .thumb_func
-DrawShopMoney:
-    .incbin "baserom_us.gba", 0xD023C, 0xD028C - 0xD023C
-    .global InitializeShopScreenDisplay
-    .thumb_func
-InitializeShopScreenDisplay:
-    .incbin "baserom_us.gba", 0xD028C, 0xD04B0 - 0xD028C
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0xD04B8, 0xD04BC - 0xD04B8
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0xD04C0, 0xD04CC - 0xD04C0
-    .word gShopDigitGlyphs
-    .incbin "baserom_us.gba", 0xD04D0, 0xD04D4 - 0xD04D0
-    .word gText_ShopCommon_GoldUnit
-    .incbin "baserom_us.gba", 0xD04D8, 0xD0644 - 0xD04D8
-    .word gFarmStatusCreatureIcon11Tiles
-    .incbin "baserom_us.gba", 0xD0648, 0xD0770 - 0xD0648
-    .word gFarmStatusCreatureIcon11Palette
-    .incbin "baserom_us.gba", 0xD0774, 0xD0D0C - 0xD0774
-    .global UpdateShopInputState
-    .thumb_func
-UpdateShopInputState:
-    .incbin "baserom_us.gba", 0xD0D0C, 0xD13B0 - 0xD0D0C
-    .global UpdateShopScreenDisplay
-    .thumb_func
-UpdateShopScreenDisplay:
-    .incbin "baserom_us.gba", 0xD13B0, 0xD24BC - 0xD13B0
+__26UiPurchaseQuantitySelectorP14ShopScreenCore:
+    .incbin "baserom_us.gba", 0xD245C, 0xD24BC - 0xD245C
     .word gUiNumberGlyphTiles
     .incbin "baserom_us.gba", 0xD24C0, 0xD25A0 - 0xD24C0
     .global Configure__26UiPurchaseQuantitySelectorUiUiUi

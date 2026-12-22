@@ -231,7 +231,10 @@ __vt_25HarvestSpriteWateringCore:
     .incbin "baserom_jp.gba", 0xF05A4, 0xF05B0 - 0xF05A4
     .global __vt_28HarvestSpriteWateringUiScene
 __vt_28HarvestSpriteWateringUiScene:
-    .incbin "baserom_jp.gba", 0xF05B0, 0xF0660 - 0xF05B0
+    .incbin "baserom_jp.gba", 0xF05B0, 0xF05C0 - 0xF05B0
+    .global __vt_14ShopScreenCore
+__vt_14ShopScreenCore:
+    .incbin "baserom_jp.gba", 0xF05C0, 0xF0660 - 0xF05C0
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -463,5 +466,8 @@ __vt_25HarvestSpriteWateringCore:
     .incbin "baserom_us.gba", 0xF0AA4, 0xF0AB0 - 0xF0AA4
     .global __vt_28HarvestSpriteWateringUiScene
 __vt_28HarvestSpriteWateringUiScene:
-    .incbin "baserom_us.gba", 0xF0AB0, 0xF0B60 - 0xF0AB0
+    .incbin "baserom_us.gba", 0xF0AB0, 0xF0AC0 - 0xF0AB0
+    .global __vt_14ShopScreenCore
+__vt_14ShopScreenCore:
+    .incbin "baserom_us.gba", 0xF0AC0, 0xF0B60 - 0xF0AC0
 .endif

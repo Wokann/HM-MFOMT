@@ -76,6 +76,7 @@ extern struct MinigameWateringSeedlingArchive const gWateringMinigameSeedlingArc
 extern struct MinigameWateringSoilArchive const gWateringMinigameSoilTileArchive;
 extern struct NavigationArrowArchive const gUiNavigationArrowArchive;
 extern struct ObjectIconsArchive const gCommonIndexedResourceArchive;
+extern struct ShopQuantityArrowArchive const gShopQuantityArrowArchive;
 extern struct SpecialMerchantRecordPlayerArchive const gSpecialMerchantRecordPlayerArchive;
 extern struct TelevisionArchive const gWorldTelevisionProgramArchive;
 extern struct TownMapSpritesArchive const gWorldMapSpriteArchive;

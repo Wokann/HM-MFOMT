@@ -132,7 +132,23 @@ __as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames:
     .global __27WateringMinigameTileHandles
     .thumb_func
 __27WateringMinigameTileHandles:
-    .incbin "baserom_jp.gba", 0xED2F0, 0xEDA1C - 0xED2F0
+    .incbin "baserom_jp.gba", 0xED2F0, 0xED47C - 0xED2F0
+    .global __15UiVCountBindingRCP14ShopScreenCore
+    .thumb_func
+__15UiVCountBindingRCP14ShopScreenCore:
+    .incbin "baserom_jp.gba", 0xED47C, 0xED4C8 - 0xED47C
+    .global _._15UiVCountBinding
+    .thumb_func
+_._15UiVCountBinding:
+    .incbin "baserom_jp.gba", 0xED4C8, 0xED514 - 0xED4C8
+    .global EraseShopResourceSlotNodes
+    .thumb_func
+EraseShopResourceSlotNodes:
+    .incbin "baserom_jp.gba", 0xED514, 0xED6B4 - 0xED514
+    .global InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResourceSlotEntry
+    .thumb_func
+InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResourceSlotEntry:
+    .incbin "baserom_jp.gba", 0xED6B4, 0xEDA1C - 0xED6B4
 .else
     .incbin "baserom_us.gba", 0xE9424, 0xE9430 - 0xE9424
     .global FormatUnsignedDecimal
@@ -265,5 +281,21 @@ __as__23WorldSpriteEffectFramesRC23WorldSpriteEffectFrames:
     .global __27WateringMinigameTileHandles
     .thumb_func
 __27WateringMinigameTileHandles:
-    .incbin "baserom_us.gba", 0xED7E0, 0xEDF0C - 0xED7E0
+    .incbin "baserom_us.gba", 0xED7E0, 0xED96C - 0xED7E0
+    .global __15UiVCountBindingRCP14ShopScreenCore
+    .thumb_func
+__15UiVCountBindingRCP14ShopScreenCore:
+    .incbin "baserom_us.gba", 0xED96C, 0xED9B8 - 0xED96C
+    .global _._15UiVCountBinding
+    .thumb_func
+_._15UiVCountBinding:
+    .incbin "baserom_us.gba", 0xED9B8, 0xEDA04 - 0xED9B8
+    .global EraseShopResourceSlotNodes
+    .thumb_func
+EraseShopResourceSlotNodes:
+    .incbin "baserom_us.gba", 0xEDA04, 0xEDBA4 - 0xEDA04
+    .global InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResourceSlotEntry
+    .thumb_func
+InsertWithHint__19ShopResourceSlotMapG24ShopResourceSlotIteratorRC21ShopResourceSlotEntry:
+    .incbin "baserom_us.gba", 0xEDBA4, 0xEDF0C - 0xEDBA4
 .endif
