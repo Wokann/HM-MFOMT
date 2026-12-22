@@ -252,7 +252,22 @@ __vt_18WorldAmbientSprite:
     .incbin "baserom_jp.gba", 0xEF70C, 0xEF738 - 0xEF70C
     .global __vt_22GameSceneTextVariables
 __vt_22GameSceneTextVariables:
-    .incbin "baserom_jp.gba", 0xEF738, 0xF0660 - 0xEF738
+    .incbin "baserom_jp.gba", 0xEF738, 0xEF758 - 0xEF738
+    .global __vt_20FarmingTutorialScene.15HardwareContext
+__vt_20FarmingTutorialScene.15HardwareContext:
+    .incbin "baserom_jp.gba", 0xEF758, 0xEF764 - 0xEF758
+    .global __vt_20FarmingTutorialScene.13AScriptEngine
+__vt_20FarmingTutorialScene.13AScriptEngine:
+    .incbin "baserom_jp.gba", 0xEF764, 0xEF778 - 0xEF764
+    .global __vt_20FarmingTutorialScene
+__vt_20FarmingTutorialScene:
+    .incbin "baserom_jp.gba", 0xEF778, 0xEF788 - 0xEF778
+    .global __vt_24FarmingTutorialSceneBase
+__vt_24FarmingTutorialSceneBase:
+    .incbin "baserom_jp.gba", 0xEF788, 0xEF798 - 0xEF788
+    .global __vt_25FarmingTutorialTransition
+__vt_25FarmingTutorialTransition:
+    .incbin "baserom_jp.gba", 0xEF798, 0xF0660 - 0xEF798
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -505,5 +520,20 @@ __vt_18WorldAmbientSprite:
     .incbin "baserom_us.gba", 0xEFBFC, 0xEFC28 - 0xEFBFC
     .global __vt_22GameSceneTextVariables
 __vt_22GameSceneTextVariables:
-    .incbin "baserom_us.gba", 0xEFC28, 0xF0B60 - 0xEFC28
+    .incbin "baserom_us.gba", 0xEFC28, 0xEFC48 - 0xEFC28
+    .global __vt_20FarmingTutorialScene.15HardwareContext
+__vt_20FarmingTutorialScene.15HardwareContext:
+    .incbin "baserom_us.gba", 0xEFC48, 0xEFC54 - 0xEFC48
+    .global __vt_20FarmingTutorialScene.13AScriptEngine
+__vt_20FarmingTutorialScene.13AScriptEngine:
+    .incbin "baserom_us.gba", 0xEFC54, 0xEFC68 - 0xEFC54
+    .global __vt_20FarmingTutorialScene
+__vt_20FarmingTutorialScene:
+    .incbin "baserom_us.gba", 0xEFC68, 0xEFC78 - 0xEFC68
+    .global __vt_24FarmingTutorialSceneBase
+__vt_24FarmingTutorialSceneBase:
+    .incbin "baserom_us.gba", 0xEFC78, 0xEFC88 - 0xEFC78
+    .global __vt_25FarmingTutorialTransition
+__vt_25FarmingTutorialTransition:
+    .incbin "baserom_us.gba", 0xEFC88, 0xF0B60 - 0xEFC88
 .endif

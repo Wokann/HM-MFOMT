@@ -8,4 +8,3 @@ u16 const gFarmingTutorialScriptIds[] ALIGN(2) = {
 };
 
 extern char const gFarmingTutorialBadAlloc[] = "bad_alloc";
-extern char const gFarmingTutorialTransitionBadAlloc[] = "bad_alloc";

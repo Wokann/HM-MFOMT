@@ -1,12 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __25FarmingTutorialTransitionG20SceneTransitionOwneri
-    .thumb_func
-__25FarmingTutorialTransitionG20SceneTransitionOwneri:
-    .incbin "baserom_jp.gba", 0x3B86C, 0x3B998 - 0x3B86C
-    .word __vt_6AScene
-    .incbin "baserom_jp.gba", 0x3B99C, 0x3BA38 - 0x3B99C
+    .incbin "baserom_jp.gba", 0x3B9B0, 0x3BA38 - 0x3B9B0
     .word gUiSharedPalette
     .incbin "baserom_jp.gba", 0x3BA3C, 0x3BC04 - 0x3BA3C
     .word gUiSharedTileByteCount
@@ -215,7 +210,11 @@ SelectMaySchedule:
     .global SelectBarleySchedule
     .thumb_func
 SelectBarleySchedule:
-    .incbin "baserom_jp.gba", 0x3ED98, 0x3EE10 - 0x3ED98
+    .incbin "baserom_jp.gba", 0x3ED98, 0x3EDDC - 0x3ED98
+    .global __13AScriptEngine
+    .thumb_func
+__13AScriptEngine:
+    .incbin "baserom_jp.gba", 0x3EDDC, 0x3EE10 - 0x3EDDC
     .global _._13AScriptEngine
     .thumb_func
 _._13AScriptEngine:
@@ -5174,12 +5173,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __25FarmingTutorialTransitionG20SceneTransitionOwneri
-    .thumb_func
-__25FarmingTutorialTransitionG20SceneTransitionOwneri:
-    .incbin "baserom_us.gba", 0x3B9F0, 0x3BB1C - 0x3B9F0
-    .word __vt_6AScene
-    .incbin "baserom_us.gba", 0x3BB20, 0x3BBBC - 0x3BB20
+    .incbin "baserom_us.gba", 0x3BB34, 0x3BBBC - 0x3BB34
     .word gUiSharedPalette
     .incbin "baserom_us.gba", 0x3BBC0, 0x3BD88 - 0x3BBC0
     .word gUiSharedTileByteCount
@@ -5392,7 +5386,11 @@ SelectMaySchedule:
     .global SelectBarleySchedule
     .thumb_func
 SelectBarleySchedule:
-    .incbin "baserom_us.gba", 0x3F03C, 0x3F0B4 - 0x3F03C
+    .incbin "baserom_us.gba", 0x3F03C, 0x3F080 - 0x3F03C
+    .global __13AScriptEngine
+    .thumb_func
+__13AScriptEngine:
+    .incbin "baserom_us.gba", 0x3F080, 0x3F0B4 - 0x3F080
     .global _._13AScriptEngine
     .thumb_func
 _._13AScriptEngine:
