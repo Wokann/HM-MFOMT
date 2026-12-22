@@ -107,6 +107,19 @@ struct GameSceneWorldOwner {
     explicit GameSceneWorldOwner(GameObject * input = nullptr) : value(input) {}
     GameObject * operator->() const { return value; }
     ~GameSceneWorldOwner() { delete value; }
+
+    GameSceneWorldOwner & operator=(GameObject * world)
+    {
+        if (world != value)
+            delete value;
+        value = world;
+        return *this;
+    }
+
+    GameSceneWorldOwner & operator=(GameSceneWorldOwnerTransfer other)
+    {
+        return operator=(other.release());
+    }
 };
 
 // The native constructor allocates 0xF8 bytes and places its vptr at +0xF4.

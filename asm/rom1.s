@@ -1,7 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x14B2C, 0x15148 - 0x14B2C
+    .incbin "baserom_jp.gba", 0x14DD0, 0x15148 - 0x14DD0
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -73,7 +73,11 @@
     .incbin "baserom_jp.gba", 0x1E70C, 0x1EBB8 - 0x1E70C
     .word gWorldSubminuteTickEntitySlots
     .word gWorldMinuteTickEntitySlots
-    .incbin "baserom_jp.gba", 0x1EBC0, 0x1FF34 - 0x1EBC0
+    .incbin "baserom_jp.gba", 0x1EBC0, 0x1FB78 - 0x1EBC0
+    .global CreateGameWorld
+    .thumb_func
+CreateGameWorld:
+    .incbin "baserom_jp.gba", 0x1FB78, 0x1FF34 - 0x1FB78
     .global SetMap__7AEntityUi
     .thumb_func
 SetMap__7AEntityUi:
@@ -3173,7 +3177,11 @@ __3DogPCc:
     .global DayUpdate__3Dog
     .thumb_func
 DayUpdate__3Dog:
-    .incbin "baserom_jp.gba", 0xA0554, 0xA05F4 - 0xA0554
+    .incbin "baserom_jp.gba", 0xA0554, 0xA059C - 0xA0554
+    .global __5HorseRC13ActorLocationUi
+    .thumb_func
+__5HorseRC13ActorLocationUi:
+    .incbin "baserom_jp.gba", 0xA059C, 0xA05F4 - 0xA059C
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:
@@ -4778,7 +4786,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x14C84, 0x1529C - 0x14C84
+    .incbin "baserom_us.gba", 0x14F28, 0x1529C - 0x14F28
     .word gText_AnimalMemorial_LineBreak
     .word gText_AnimalMemorial_Continue
     .word gText_AnimalMemorial_PageBreak
@@ -4850,7 +4858,11 @@ RetryMemoryAllocation:
     .incbin "baserom_us.gba", 0x1E898, 0x1ED44 - 0x1E898
     .word gWorldSubminuteTickEntitySlots
     .word gWorldMinuteTickEntitySlots
-    .incbin "baserom_us.gba", 0x1ED4C, 0x200C0 - 0x1ED4C
+    .incbin "baserom_us.gba", 0x1ED4C, 0x1FD04 - 0x1ED4C
+    .global CreateGameWorld
+    .thumb_func
+CreateGameWorld:
+    .incbin "baserom_us.gba", 0x1FD04, 0x200C0 - 0x1FD04
     .global SetMap__7AEntityUi
     .thumb_func
 SetMap__7AEntityUi:
@@ -7957,7 +7969,11 @@ __3DogPCc:
     .global DayUpdate__3Dog
     .thumb_func
 DayUpdate__3Dog:
-    .incbin "baserom_us.gba", 0xA0B14, 0xA0BB4 - 0xA0B14
+    .incbin "baserom_us.gba", 0xA0B14, 0xA0B5C - 0xA0B14
+    .global __5HorseRC13ActorLocationUi
+    .thumb_func
+__5HorseRC13ActorLocationUi:
+    .incbin "baserom_us.gba", 0xA0B5C, 0xA0BB4 - 0xA0B5C
     .global DayUpdate__5Horse
     .thumb_func
 DayUpdate__5Horse:

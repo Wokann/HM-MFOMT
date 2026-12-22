@@ -10,6 +10,7 @@
 #include "constants/display.h"
 #include "constants/entities.h"
 #include "constants/festivals.h"
+#include "constants/global.h"
 #include <memory>
 #include <new>
 #include <stdlib.h>
@@ -19,6 +20,7 @@
 #include "hardware_dma_queue_storage.hh"
 #include "hardware_context.hh"
 #include "entity_actor.hh"
+#include "npc_entity.hh"
 #include "harvest_sprite_actor.hh"
 #include "gbaio.h"
 
@@ -1231,4 +1233,76 @@ void GameScene::FlashScreenColor(u32 color)
         }
         current->script_state = 0x1A;
     }
+}
+
+void GameScene::RebuildMapEntitiesForNewDay()
+{
+    GameSceneState * current = state;
+    current->game_object = nullptr;
+    current->save->DayUpdate();
+    current->game_object = CreateGameWorld(current->save, current->scene, false);
+    current->game_object->RecoverWorldEntitiesForNewDay();
+    PlayerActor * player = static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER));
+    GameScenePreservedPlayerLocation & preserved =
+        gCurrentGameSceneScriptController->preserved_player_location;
+    if (preserved.active != 0) {
+        u32 hour = preserved.time.GetHour();
+        i32 elapsed = (hour <= 5 ? 6 : 30) - hour;
+        player->ChangeStaminaAndFatigue(7 * elapsed, -2 * elapsed);
+    }
+}
+
+void GameScene::RefreshAllNpcSchedules()
+{
+    // Re-read the current world for each slot: a refresh can change it.
+    GameSceneState * current = state;
+    for (u32 id = ENTITY_LILLIA; id <= ENTITY_CHILD; ++id) {
+        ANpcEntity * npc = static_cast<ANpcEntity *>(
+            current->game_object->GetEntity(id));
+        if (npc != nullptr)
+            npc->UpdateSchedule(3);
+    }
+}
+
+void GameScene::ChangePlayerStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta)
+{
+    static_cast<PlayerActor *>(state->game_object->GetEntity(
+        ENTITY_PLAYER))->ChangeStaminaAndFatigue(stamina_delta, fatigue_delta);
+}
+
+void GameScene::CreateFarmHorse(i32 skip_creation, i32 age_stage, i32 map, i32 x, i32 y)
+{
+    GameSceneState * current = state;
+    // The same native guard is also the only reachable facing value (zero).
+    if (skip_creation == FALSE) {
+        Farm & farm = current->save->farm;
+        farm.SetHorse(Horse(ActorLocation(Location(map, x, y), skip_creation),
+            static_cast<u32>(age_stage) * 120));
+        current->game_object->vfunc_38(ENTITY_FARM_HORSE);
+        AActorEntity * horse = static_cast<AActorEntity *>(current->game_object->GetEntity(ENTITY_FARM_HORSE));
+        if (horse != nullptr && !horse->IsNormalUpdateSuspended())
+            horse->SuspendNormalUpdates();
+    }
+}
+
+void GameScene::RemoveFarmHorse(i32 skip_removal, i32 unused_value)
+{
+    GameSceneState * current = state;
+    // The VM consumes unused_value, but the native operation never reads it.
+    if (skip_removal == FALSE) {
+        current->game_object->RemoveEntity(ENTITY_FARM_HORSE);
+        current->save->farm.RemoveHorse();
+    }
+}
+
+i32 GameScene::GetInteractingAnimalIndex()
+{
+    return static_cast<PlayerActor *>(state->game_object->GetEntity(
+        ENTITY_PLAYER))->GetInteractingAnimalIndex();
+}
+
+bool GameScene::IsPlayerHoldingTool()
+{
+    return static_cast<PlayerActor *>(state->game_object->GetEntity(
+        ENTITY_PLAYER))->IsHoldingTool();
 }

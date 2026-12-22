@@ -214,6 +214,7 @@ struct GameScene : AScene {
     void OpenFarmingTutorial(i32 kind);
     void OpenNameEntry(i32 kind, i32 target_index);
     void FlashScreenColor(u32 color);
+    void RebuildMapEntitiesForNewDay();
     void RunHarvestSpriteAnimalCareMinigame(i32 sprite_id);
     void RunHarvestSpriteHarvestingMinigame(i32 sprite_id);
     void RunHarvestSpriteWateringMinigame(i32 sprite_id);
@@ -279,6 +280,12 @@ struct GameScene : AScene {
     void LightFireplaceAtLocation(i32 map);
     void SetVaseArticleId(i32 article);
     void BeginEggIncubation(i32 incubator);
+    void RefreshAllNpcSchedules();
+    void ChangePlayerStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta);
+    void CreateFarmHorse(i32 skip_creation, i32 age_stage, i32 map, i32 x, i32 y);
+    void RemoveFarmHorse(i32 skip_removal, i32 unused_value);
+    i32 GetInteractingAnimalIndex();
+    bool IsPlayerHoldingTool();
 };
 
 EXTERN_C

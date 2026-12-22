@@ -1,6 +1,7 @@
 #ifndef GAME_WORLD_HH
 #define GAME_WORLD_HH
 
+#include "game_world_interface.hh"
 #include "game_object.hh"
 
 #pragma interface "game_world.hh"
@@ -97,6 +98,66 @@ struct GameSceneWorld : GameObject {
     virtual void ShipProduct(Product const & product);
     virtual void CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon_id);
     virtual void RemoveEventIcon(i32 slot);
+};
+
+// Transfer from the factory's concrete world slot to the base-world owner.
+struct GameSceneWorldOwnerTransfer {
+    GameSceneWorld *& source;
+    GameObject * value;
+
+    GameSceneWorldOwnerTransfer(GameSceneWorld *& input, GameObject * world)
+        : source(input), value(world)
+    {
+        // Cache the base pointer before releasing the concrete source slot.
+        input = nullptr;
+    }
+
+    GameObject * release() const
+    {
+        return value;
+    }
+};
+
+// Own the complete native world. Return adoption clears the source slot
+// through its eight-byte transfer record; assignment to the base owner uses
+// the separate transfer contract above.
+struct GameSceneWorldInstanceTransfer {
+    GameSceneWorld *& source;
+    GameSceneWorld * value;
+
+    GameSceneWorldInstanceTransfer(GameSceneWorld *& input, GameSceneWorld * world)
+        : source(input), value(world) {}
+
+    GameSceneWorld * release() const
+    {
+        GameSceneWorld * world = value;
+        source = nullptr;
+        return world;
+    }
+};
+
+struct GameSceneWorldInstanceOwner {
+    GameSceneWorld * value;
+
+    explicit GameSceneWorldInstanceOwner(GameSceneWorld * input = nullptr) : value(input) {}
+    GameSceneWorldInstanceOwner(GameSceneWorldInstanceOwner & other) : value(other.value)
+    {
+        other.value = nullptr;
+    }
+
+    GameSceneWorldInstanceOwner(GameSceneWorldInstanceTransfer input) : value(input.release()) {}
+    operator GameSceneWorldInstanceTransfer()
+    {
+        return GameSceneWorldInstanceTransfer(value, value);
+    }
+
+    ~GameSceneWorldInstanceOwner() { delete value; }
+
+    operator GameSceneWorldOwnerTransfer()
+    {
+        GameSceneWorld * world = value;
+        return GameSceneWorldOwnerTransfer(value, world);
+    }
 };
 
 #endif // GAME_WORLD_HH
