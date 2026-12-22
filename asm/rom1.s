@@ -1,142 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __22ChickenFestivalEntrant
-    .thumb_func
-__22ChickenFestivalEntrant:
-    .incbin "baserom_jp.gba", 0xB8918, 0xB894C - 0xB8918
-    .word gText_ChickenFestival_EmptyEntrantName
-    .incbin "baserom_jp.gba", 0xB8950, 0xB8D90 - 0xB8950
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_jp.gba", 0xB8D94, 0xB8D98 - 0xB8D94
-    .word gMinigamePauseBannerArchive
-    .word gCharacterEmotionBubbleArchive
-    .incbin "baserom_jp.gba", 0xB8DA0, 0xB8DA4 - 0xB8DA0
-    .word gChickenFestivalRoundLabelArchive
-    .word gChickenFestivalRightFacingPortraitArchive
-    .incbin "baserom_jp.gba", 0xB8DAC, 0xB8DB0 - 0xB8DAC
-    .word gChickenFestivalLeftFacingPortraitsArchive
-    .word gChickenFestivalChickenIconArchive
-    .word gChickenFestivalMatchBackdropArchive
-    .word gChickenFestivalVersusBadgeArchive
-    .incbin "baserom_jp.gba", 0xB8DC0, 0xB999C - 0xB8DC0
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement
-    .incbin "baserom_jp.gba", 0xB99A0, 0xB99B4 - 0xB99A0
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalRoundAnnouncement
-    .incbin "baserom_jp.gba", 0xB99B8, 0xB99E0 - 0xB99B8
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationQuestion
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationNo
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes
-    .incbin "baserom_jp.gba", 0xB99EC, 0xB9A2C - 0xB99EC
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart
-    .incbin "baserom_jp.gba", 0xB9A30, 0xB9A3C - 0xB9A30
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart
-    .incbin "baserom_jp.gba", 0xB9A40, 0xB9A5C - 0xB9A40
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart
-    .incbin "baserom_jp.gba", 0xB9A60, 0xB9BEC - 0xB9A60
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Start
-    .incbin "baserom_jp.gba", 0xB9BF0, 0xBA3D0 - 0xB9BF0
-    .word gMapRoseSquareTilemapLayer0Lz
-    .incbin "baserom_jp.gba", 0xBA3D4, 0xBA3E0 - 0xBA3D4
-    .word gMapRoseSquareTilesLz
-    .word gMapRoseSquareDayPaletteLz
-    .word gUiLayeredSceneAuxMap0
-    .incbin "baserom_jp.gba", 0xBA3EC, 0xBA3F0 - 0xBA3EC
-    .word gUiLayeredSceneAuxMap1
-    .incbin "baserom_jp.gba", 0xBA3F4, 0xBA3F8 - 0xBA3F4
-    .word gUiLayeredSceneAuxTiles
-    .incbin "baserom_jp.gba", 0xBA3FC, 0xBA400 - 0xBA3FC
-    .word gChickenFestivalArenaPaletteBank7
-    .incbin "baserom_jp.gba", 0xBA404, 0xBBF7C - 0xBA404
-    .word gUiTwoLayerBackgroundMap0
-    .incbin "baserom_jp.gba", 0xBBF80, 0xBBF84 - 0xBBF80
-    .word gUiTwoLayerBackgroundMap1
-    .incbin "baserom_jp.gba", 0xBBF88, 0xBBF8C - 0xBBF88
-    .word gUiTwoLayerBackgroundTiles
-    .incbin "baserom_jp.gba", 0xBBF90, 0xBBF94 - 0xBBF90
-    .word gChickenFestivalNameEntryBackgroundPalette
-    .incbin "baserom_jp.gba", 0xBBF98, 0xBC2D8 - 0xBBF98
-    .word gText_ChickenFestival_ContestantNames
-    .incbin "baserom_jp.gba", 0xBC2DC, 0xBD840 - 0xBC2DC
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Stop
-    .incbin "baserom_jp.gba", 0xBD844, 0xBD8F8 - 0xBD844
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix
-    .incbin "baserom_jp.gba", 0xBD8FC, 0xBDA80 - 0xBD8FC
-    .word gUnk_HarvestSpriteMiniGameChickenFestivalValues
-    .word gUnk_HarvestSpriteMiniGameChickenFestivalOffsets
-    .incbin "baserom_jp.gba", 0xBDA88, 0xBF0D8 - 0xBDA88
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes
-    .incbin "baserom_jp.gba", 0xBF0E4, 0xBF124 - 0xBF0E4
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart
-    .incbin "baserom_jp.gba", 0xBF128, 0xBF134 - 0xBF128
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart
-    .incbin "baserom_jp.gba", 0xBF138, 0xBF154 - 0xBF138
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart
-    .incbin "baserom_jp.gba", 0xBF158, 0xBF200 - 0xBF158
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Start
-    .incbin "baserom_jp.gba", 0xBF204, 0xBF244 - 0xBF204
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Introduction
-    .incbin "baserom_jp.gba", 0xBF248, 0xBF258 - 0xBF248
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Rules
-    .incbin "baserom_jp.gba", 0xBF25C, 0xBF26C - 0xBF25C
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Encouragement
-    .incbin "baserom_jp.gba", 0xBF270, 0xBF280 - 0xBF270
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge
-    .incbin "baserom_jp.gba", 0xBF284, 0xBF298 - 0xBF284
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing
-    .incbin "baserom_jp.gba", 0xBF29C, 0xBFCD0 - 0xBF29C
-    .word gChickenFestivalArenaDecorationPositions
-    .incbin "baserom_jp.gba", 0xBFCD4, 0xC02F4 - 0xBFCD4
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_jp.gba", 0xC02F8, 0xC0438 - 0xC02F8
-    .word gPlayerOutfitPinkPalette
-    .incbin "baserom_jp.gba", 0xC043C, 0xC0540 - 0xC043C
-    .word gPlayerOutfitGreenPalette
-    .incbin "baserom_jp.gba", 0xC0544, 0xC0648 - 0xC0544
-    .word gPlayerOutfitOrangePalette
-    .incbin "baserom_jp.gba", 0xC064C, 0xC0750 - 0xC064C
-    .word gPlayerOutfitWhitePalette
-    .incbin "baserom_jp.gba", 0xC0754, 0xC0834 - 0xC0754
-    .word gPlayerOutfitRedPalette
-    .incbin "baserom_jp.gba", 0xC0838, 0xC0BE8 - 0xC0838
-    .word gUnk_080BB890FirstValues
-    .incbin "baserom_jp.gba", 0xC0BEC, 0xC0C0C - 0xC0BEC
-    .word gUnk_080BB890TableValues
-    .incbin "baserom_jp.gba", 0xC0C10, 0xC0C20 - 0xC0C10
-    .word gUnk_080BB890LastValues
-    .incbin "baserom_jp.gba", 0xC0C24, 0xC11D0 - 0xC0C24
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_jp.gba", 0xC11D4, 0xC12D4 - 0xC11D4
-    .word gPlayerOutfitPinkPalette
-    .incbin "baserom_jp.gba", 0xC12D8, 0xC13D8 - 0xC12D8
-    .word gPlayerOutfitGreenPalette
-    .incbin "baserom_jp.gba", 0xC13DC, 0xC14DC - 0xC13DC
-    .word gPlayerOutfitOrangePalette
-    .incbin "baserom_jp.gba", 0xC14E0, 0xC15E0 - 0xC14E0
-    .word gPlayerOutfitWhitePalette
-    .incbin "baserom_jp.gba", 0xC15E4, 0xC16E4 - 0xC15E4
-    .word gPlayerOutfitRedPalette
-    .incbin "baserom_jp.gba", 0xC16E8, 0xC1D58 - 0xC16E8
-    .word gChickenFestivalResultDecorationPositions
-    .incbin "baserom_jp.gba", 0xC1D5C, 0xC2228 - 0xC1D5C
-    .global __28ChickenFestivalMinigameSceneRC22ChickenFestivalEntrant
-    .thumb_func
-__28ChickenFestivalMinigameSceneRC22ChickenFestivalEntrant:
-    .incbin "baserom_jp.gba", 0xC2228, 0xC2250 - 0xC2228
-    .global _._28ChickenFestivalMinigameScene
-    .thumb_func
-_._28ChickenFestivalMinigameScene:
-    .incbin "baserom_jp.gba", 0xC2250, 0xC2280 - 0xC2250
-    .global HasWon__C28ChickenFestivalMinigameScene
-    .thumb_func
-HasWon__C28ChickenFestivalMinigameScene:
-    .incbin "baserom_jp.gba", 0xC2280, 0xC228C - 0xC2280
-    .global Run__28ChickenFestivalMinigameScene
-    .thumb_func
-Run__28ChickenFestivalMinigameScene:
-    .incbin "baserom_jp.gba", 0xC228C, 0xC260C - 0xC228C
+    .incbin "baserom_jp.gba", 0xC22C8, 0xC260C - 0xC22C8
     .word gMinigameStartBannerArchive
     .incbin "baserom_jp.gba", 0xC2610, 0xC2614 - 0xC2610
     .word gMinigamePauseBannerArchive
@@ -1116,7 +981,11 @@ ply_xleng:
     .global ply_xswee
     .thumb_func
 ply_xswee:
-    .incbin "baserom_jp.gba", 0xDAE6C, 0xDAE88 - 0xDAE6C
+    .incbin "baserom_jp.gba", 0xDAE6C, 0xDAE84 - 0xDAE6C
+    .global ArcTan2
+    .thumb_func
+ArcTan2:
+    .incbin "baserom_jp.gba", 0xDAE84, 0xDAE88 - 0xDAE84
     .global CpuFastSet
     .thumb_func
 CpuFastSet:
@@ -1214,142 +1083,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __22ChickenFestivalEntrant
-    .thumb_func
-__22ChickenFestivalEntrant:
-    .incbin "baserom_us.gba", 0xB8EC0, 0xB8EF4 - 0xB8EC0
-    .word gText_ChickenFestival_EmptyEntrantName
-    .incbin "baserom_us.gba", 0xB8EF8, 0xB9338 - 0xB8EF8
-    .word gActorIndexedResourceArchive
-    .incbin "baserom_us.gba", 0xB933C, 0xB9340 - 0xB933C
-    .word gMinigamePauseBannerArchive
-    .word gCharacterEmotionBubbleArchive
-    .incbin "baserom_us.gba", 0xB9348, 0xB934C - 0xB9348
-    .word gChickenFestivalRoundLabelArchive
-    .word gChickenFestivalRightFacingPortraitArchive
-    .incbin "baserom_us.gba", 0xB9354, 0xB9358 - 0xB9354
-    .word gChickenFestivalLeftFacingPortraitsArchive
-    .word gChickenFestivalChickenIconArchive
-    .word gChickenFestivalMatchBackdropArchive
-    .word gChickenFestivalVersusBadgeArchive
-    .incbin "baserom_us.gba", 0xB9368, 0xB9F44 - 0xB9368
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement
-    .incbin "baserom_us.gba", 0xB9F48, 0xB9F5C - 0xB9F48
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalRoundAnnouncement
-    .incbin "baserom_us.gba", 0xB9F60, 0xB9F88 - 0xB9F60
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationQuestion
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationNo
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes
-    .incbin "baserom_us.gba", 0xB9F94, 0xB9FD4 - 0xB9F94
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart
-    .incbin "baserom_us.gba", 0xB9FD8, 0xB9FE4 - 0xB9FD8
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart
-    .incbin "baserom_us.gba", 0xB9FE8, 0xBA004 - 0xB9FE8
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart
-    .incbin "baserom_us.gba", 0xBA008, 0xBA194 - 0xBA008
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Start
-    .incbin "baserom_us.gba", 0xBA198, 0xBA978 - 0xBA198
-    .word gMapRoseSquareTilemapLayer0Lz
-    .incbin "baserom_us.gba", 0xBA97C, 0xBA988 - 0xBA97C
-    .word gMapRoseSquareTilesLz
-    .word gMapRoseSquareDayPaletteLz
-    .word gUiLayeredSceneAuxMap0
-    .incbin "baserom_us.gba", 0xBA994, 0xBA998 - 0xBA994
-    .word gUiLayeredSceneAuxMap1
-    .incbin "baserom_us.gba", 0xBA99C, 0xBA9A0 - 0xBA99C
-    .word gUiLayeredSceneAuxTiles
-    .incbin "baserom_us.gba", 0xBA9A4, 0xBA9A8 - 0xBA9A4
-    .word gChickenFestivalArenaPaletteBank7
-    .incbin "baserom_us.gba", 0xBA9AC, 0xBC524 - 0xBA9AC
-    .word gUiTwoLayerBackgroundMap0
-    .incbin "baserom_us.gba", 0xBC528, 0xBC52C - 0xBC528
-    .word gUiTwoLayerBackgroundMap1
-    .incbin "baserom_us.gba", 0xBC530, 0xBC534 - 0xBC530
-    .word gUiTwoLayerBackgroundTiles
-    .incbin "baserom_us.gba", 0xBC538, 0xBC53C - 0xBC538
-    .word gChickenFestivalNameEntryBackgroundPalette
-    .incbin "baserom_us.gba", 0xBC540, 0xBC880 - 0xBC540
-    .word gText_ChickenFestival_ContestantNames
-    .incbin "baserom_us.gba", 0xBC884, 0xBDDE8 - 0xBC884
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Stop
-    .incbin "baserom_us.gba", 0xBDDEC, 0xBDEA0 - 0xBDDEC
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix
-    .incbin "baserom_us.gba", 0xBDEA4, 0xBE028 - 0xBDEA4
-    .word gUnk_HarvestSpriteMiniGameChickenFestivalValues
-    .word gUnk_HarvestSpriteMiniGameChickenFestivalOffsets
-    .incbin "baserom_us.gba", 0xBE030, 0xBF680 - 0xBE030
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain
-    .incbin "baserom_us.gba", 0xBF68C, 0xBF6CC - 0xBF68C
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart
-    .incbin "baserom_us.gba", 0xBF6D0, 0xBF6DC - 0xBF6D0
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart
-    .incbin "baserom_us.gba", 0xBF6E0, 0xBF6FC - 0xBF6E0
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart
-    .incbin "baserom_us.gba", 0xBF700, 0xBF7A8 - 0xBF700
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Start
-    .incbin "baserom_us.gba", 0xBF7AC, 0xBF7EC - 0xBF7AC
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Introduction
-    .incbin "baserom_us.gba", 0xBF7F0, 0xBF800 - 0xBF7F0
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Rules
-    .incbin "baserom_us.gba", 0xBF804, 0xBF814 - 0xBF804
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_Encouragement
-    .incbin "baserom_us.gba", 0xBF818, 0xBF828 - 0xBF818
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge
-    .incbin "baserom_us.gba", 0xBF82C, 0xBF840 - 0xBF82C
-    .word gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing
-    .incbin "baserom_us.gba", 0xBF844, 0xC0278 - 0xBF844
-    .word gChickenFestivalArenaDecorationPositions
-    .incbin "baserom_us.gba", 0xC027C, 0xC089C - 0xC027C
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_us.gba", 0xC08A0, 0xC09E0 - 0xC08A0
-    .word gPlayerOutfitPinkPalette
-    .incbin "baserom_us.gba", 0xC09E4, 0xC0AE8 - 0xC09E4
-    .word gPlayerOutfitGreenPalette
-    .incbin "baserom_us.gba", 0xC0AEC, 0xC0BF0 - 0xC0AEC
-    .word gPlayerOutfitOrangePalette
-    .incbin "baserom_us.gba", 0xC0BF4, 0xC0CF8 - 0xC0BF4
-    .word gPlayerOutfitWhitePalette
-    .incbin "baserom_us.gba", 0xC0CFC, 0xC0DDC - 0xC0CFC
-    .word gPlayerOutfitRedPalette
-    .incbin "baserom_us.gba", 0xC0DE0, 0xC1190 - 0xC0DE0
-    .word gUnk_080BB890FirstValues
-    .incbin "baserom_us.gba", 0xC1194, 0xC11B4 - 0xC1194
-    .word gUnk_080BB890TableValues
-    .incbin "baserom_us.gba", 0xC11B8, 0xC11C8 - 0xC11B8
-    .word gUnk_080BB890LastValues
-    .incbin "baserom_us.gba", 0xC11CC, 0xC1778 - 0xC11CC
-    .word gPlayerOutfitBluePalette
-    .incbin "baserom_us.gba", 0xC177C, 0xC187C - 0xC177C
-    .word gPlayerOutfitPinkPalette
-    .incbin "baserom_us.gba", 0xC1880, 0xC1980 - 0xC1880
-    .word gPlayerOutfitGreenPalette
-    .incbin "baserom_us.gba", 0xC1984, 0xC1A84 - 0xC1984
-    .word gPlayerOutfitOrangePalette
-    .incbin "baserom_us.gba", 0xC1A88, 0xC1B88 - 0xC1A88
-    .word gPlayerOutfitWhitePalette
-    .incbin "baserom_us.gba", 0xC1B8C, 0xC1C8C - 0xC1B8C
-    .word gPlayerOutfitRedPalette
-    .incbin "baserom_us.gba", 0xC1C90, 0xC2300 - 0xC1C90
-    .word gChickenFestivalResultDecorationPositions
-    .incbin "baserom_us.gba", 0xC2304, 0xC27D0 - 0xC2304
-    .global __28ChickenFestivalMinigameSceneRC22ChickenFestivalEntrant
-    .thumb_func
-__28ChickenFestivalMinigameSceneRC22ChickenFestivalEntrant:
-    .incbin "baserom_us.gba", 0xC27D0, 0xC27F8 - 0xC27D0
-    .global _._28ChickenFestivalMinigameScene
-    .thumb_func
-_._28ChickenFestivalMinigameScene:
-    .incbin "baserom_us.gba", 0xC27F8, 0xC2828 - 0xC27F8
-    .global HasWon__C28ChickenFestivalMinigameScene
-    .thumb_func
-HasWon__C28ChickenFestivalMinigameScene:
-    .incbin "baserom_us.gba", 0xC2828, 0xC2834 - 0xC2828
-    .global Run__28ChickenFestivalMinigameScene
-    .thumb_func
-Run__28ChickenFestivalMinigameScene:
-    .incbin "baserom_us.gba", 0xC2834, 0xC2BB4 - 0xC2834
+    .incbin "baserom_us.gba", 0xC2870, 0xC2BB4 - 0xC2870
     .word gMinigameStartBannerArchive
     .incbin "baserom_us.gba", 0xC2BB8, 0xC2BBC - 0xC2BB8
     .word gMinigamePauseBannerArchive
@@ -2325,7 +2059,11 @@ ply_xleng:
     .global ply_xswee
     .thumb_func
 ply_xswee:
-    .incbin "baserom_us.gba", 0xDB358, 0xDB374 - 0xDB358
+    .incbin "baserom_us.gba", 0xDB358, 0xDB370 - 0xDB358
+    .global ArcTan2
+    .thumb_func
+ArcTan2:
+    .incbin "baserom_us.gba", 0xDB370, 0xDB374 - 0xDB370
     .global CpuFastSet
     .thumb_func
 CpuFastSet:

@@ -213,7 +213,13 @@ __vt_27HarvestSpriteAnimalCareCore:
     .incbin "baserom_jp.gba", 0xF0550, 0xF055C - 0xF0550
     .global __vt_30HarvestSpriteAnimalCareUiScene
 __vt_30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_jp.gba", 0xF055C, 0xF0660 - 0xF055C
+    .incbin "baserom_jp.gba", 0xF055C, 0xF056C - 0xF055C
+    .global __vt_27ChickenFestivalMinigameCore
+__vt_27ChickenFestivalMinigameCore:
+    .incbin "baserom_jp.gba", 0xF056C, 0xF0578 - 0xF056C
+    .global __vt_28ChickenFestivalMinigameScene
+__vt_28ChickenFestivalMinigameScene:
+    .incbin "baserom_jp.gba", 0xF0578, 0xF0660 - 0xF0578
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -427,5 +433,11 @@ __vt_27HarvestSpriteAnimalCareCore:
     .incbin "baserom_us.gba", 0xF0A50, 0xF0A5C - 0xF0A50
     .global __vt_30HarvestSpriteAnimalCareUiScene
 __vt_30HarvestSpriteAnimalCareUiScene:
-    .incbin "baserom_us.gba", 0xF0A5C, 0xF0B60 - 0xF0A5C
+    .incbin "baserom_us.gba", 0xF0A5C, 0xF0A6C - 0xF0A5C
+    .global __vt_27ChickenFestivalMinigameCore
+__vt_27ChickenFestivalMinigameCore:
+    .incbin "baserom_us.gba", 0xF0A6C, 0xF0A78 - 0xF0A6C
+    .global __vt_28ChickenFestivalMinigameScene
+__vt_28ChickenFestivalMinigameScene:
+    .incbin "baserom_us.gba", 0xF0A78, 0xF0B60 - 0xF0A78
 .endif
