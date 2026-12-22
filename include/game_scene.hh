@@ -290,6 +290,8 @@ struct GameScene : AScene {
 
 EXTERN_C
 
+void RemoveLivestockDeadFromNeglect(GameScene * scene);
+void RemoveNaturallyDeadLivestock(GameScene * scene);
 void UpdateGameSceneHardwareFrame(GameSceneState * state, HardwareSpriteBufferState * buffer);
 GameSceneSongPlayerPool & GetSceneSongPlayerPool(GameScene & scene);
 

@@ -1,29 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x14DD0, 0x15148 - 0x14DD0
-    .word gText_AnimalMemorial_LineBreak
-    .word gText_AnimalMemorial_Continue
-    .word gText_AnimalMemorial_PageBreak
-    .word gText_AnimalMemorial_Header
-    .incbin "baserom_jp.gba", 0x15158, 0x1515C - 0x15158
-    .word gText_AnimalMemorial_FarmSuffix
-    .word gText_AnimalMemorial_PassedAway
-    .word gText_AnimalMemorial_NamesIntro
-    .word gText_AnimalMemorial_PrayerIntro
-    .word gText_AnimalMemorial_PrayerEnding
-    .incbin "baserom_jp.gba", 0x15170, 0x15628 - 0x15170
-    .word gText_AnimalMemorial_LineBreak
-    .word gText_AnimalMemorial_Continue
-    .word gText_AnimalMemorial_PageBreak
-    .word gText_AnimalMemorial_Header
-    .incbin "baserom_jp.gba", 0x15638, 0x1563C - 0x15638
-    .word gText_AnimalMemorial_FarmSuffix
-    .word gText_AnimalMemorial_PassedNaturalLife
-    .word gText_AnimalMemorial_NamesIntro
-    .word gText_AnimalMemorial_PrayerIntro
-    .word gText_AnimalMemorial_PrayerEnding
-    .incbin "baserom_jp.gba", 0x15650, 0x172F8 - 0x15650
+    .incbin "baserom_jp.gba", 0x15790, 0x172F8 - 0x15790
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_jp.gba", 0x17300, 0x1731C - 0x17300
@@ -4786,29 +4764,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x14F28, 0x1529C - 0x14F28
-    .word gText_AnimalMemorial_LineBreak
-    .word gText_AnimalMemorial_Continue
-    .word gText_AnimalMemorial_PageBreak
-    .word gText_AnimalMemorial_Header
-    .incbin "baserom_us.gba", 0x152AC, 0x152B0 - 0x152AC
-    .word gText_AnimalMemorial_FarmSuffix
-    .word gText_AnimalMemorial_PassedAway
-    .word gText_AnimalMemorial_PrayerIntro
-    .word gText_AnimalMemorial_PrayerSubject
-    .word gText_AnimalMemorial_PrayerEnding
-    .incbin "baserom_us.gba", 0x152C4, 0x157B4 - 0x152C4
-    .word gText_AnimalMemorial_LineBreak
-    .word gText_AnimalMemorial_Continue
-    .word gText_AnimalMemorial_PageBreak
-    .word gText_AnimalMemorial_Header_2
-    .incbin "baserom_us.gba", 0x157C4, 0x157C8 - 0x157C4
-    .word gText_AnimalMemorial_FarmSuffix_2
-    .word gText_AnimalMemorial_PassedAway
-    .word gText_AnimalMemorial_PrayerIntro_2
-    .word gText_AnimalMemorial_HappyLife
-    .word gText_AnimalMemorial_NaturalDeathBlessing
-    .incbin "baserom_us.gba", 0x157DC, 0x17484 - 0x157DC
+    .incbin "baserom_us.gba", 0x1591C, 0x17484 - 0x1591C
     .word gFarmHouseLevel0Patch
     .word gFarmHouseLevel0WinterPatch
     .incbin "baserom_us.gba", 0x1748C, 0x174A8 - 0x1748C

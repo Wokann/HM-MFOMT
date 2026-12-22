@@ -6,6 +6,7 @@
 #include "obj_palette_collection.hh"
 #include "scene_menu_transitions.hh"
 #include "game_state.hh"
+#include "constants/animals.h"
 #include "constants/characters.h"
 #include "constants/display.h"
 #include "constants/entities.h"
@@ -26,6 +27,7 @@
 
 #include "game_scene_return.hh"
 #include "game_scene_state.hh"
+#include "animal_memorial.hh"
 #include "game_scene_actions.hh"
 #include "game_scene_controller.hh"
 #include "scene_reference_page.hh"
@@ -1305,4 +1307,176 @@ bool GameScene::IsPlayerHoldingTool()
 {
     return static_cast<PlayerActor *>(state->game_object->GetEntity(
         ENTITY_PLAYER))->IsHoldingTool();
+}
+
+static inline void RemoveDeadLivestock(GameSceneState * state, i32 life_state)
+{
+    u32 coop_capacity = state->save->farm.coop.GetCapacity();
+    for (u32 slot = 0; slot < coop_capacity; ++slot) {
+        Chicken * chicken = state->save->farm.coop.GetChicken(slot);
+        if (chicken != nullptr && chicken->GetLifeState() == life_state) {
+            state->game_object->RemoveEntity(ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot);
+            state->save->farm.coop.RemoveAndRecordLifespan(slot);
+        }
+    }
+
+    HeldItem * held = &state->save->farmer.held_item;
+    if (!IsHeldItemEmpty(held) && held->GetKind() == HELD_ITEM_KIND_CHICKEN) {
+        if (state->save->farm.coop.GetChicken(GetHeldChickenSlot(held)) == nullptr)
+            ClearHeldItem(&state->save->farmer.held_item);
+    }
+
+    u32 barn_capacity = state->save->farm.barn.GetCapacity();
+    for (u32 slot = 0; slot < barn_capacity; ++slot) {
+        BarnAnimal * animal = state->save->farm.barn.GetBarnAnimal(slot);
+        if (animal != nullptr && animal->GetLifeState() == life_state) {
+            state->game_object->RemoveEntity(ENTITY_BARN_ANIMAL_SLOT_1 + slot);
+            state->save->farm.barn.RemoveAndRecordLifespan(slot);
+        }
+    }
+}
+
+static inline void CopyMemorialControls(
+    char (&line_break)[sizeof(gText_AnimalMemorial_LineBreak)],
+    char (&pause)[sizeof(gText_AnimalMemorial_Continue)],
+    char (&page_break)[sizeof(gText_AnimalMemorial_PageBreak)])
+{
+    memcpy(line_break, gText_AnimalMemorial_LineBreak, sizeof(line_break));
+    memcpy(pause, gText_AnimalMemorial_Continue, sizeof(pause));
+    memcpy(page_break, gText_AnimalMemorial_PageBreak, sizeof(page_break));
+}
+
+static inline void ShowMemorialText(
+    UiStateOwner * window, FixedStr<899> const & message, ScriptTextVariableStore * variables)
+{
+    SetUiWindowTextAtSpeedWithVariables(window, message, 0x100, variables);
+}
+
+static inline void ResetMemorialOwner(FixedStr<899> * & owner, FixedStr<899> * next)
+{
+    if (next != owner)
+        delete owner;
+    owner = next;
+}
+
+extern "C" void ShowLivestockNeglectDeathSummary(GameScene * scene)
+{
+    GameSceneState * state = scene->state;
+    ResetMemorialOwner(state->memorial_text, nullptr);
+
+    FixedStr<899> message;
+    char line_break[sizeof(gText_AnimalMemorial_LineBreak)];
+    char pause[sizeof(gText_AnimalMemorial_Continue)];
+    char page_break[sizeof(gText_AnimalMemorial_PageBreak)];
+    CopyMemorialControls(line_break, pause, page_break);
+
+    FixedStr<899> & prefix = message += gText_AnimalMemorial_Header;
+    // Bind the farm name before continuing the prefix to preserve the copy operands.
+    char const * const & farm_name = state->save->farm.GetName();
+    FixedStr<899> & text = prefix;
+    text.operator+=(farm_name)
+        .operator+=(gText_AnimalMemorial_FarmSuffix)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PassedAway)
+#if defined(REGION_JP)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_NamesIntro)
+#elif defined(REGION_US)
+        .operator+=(gText_AnimalMemorial_Continue)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PrayerIntro)
+#endif
+        .operator+=(gText_AnimalMemorial_Continue)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PageBreak);
+    AppendAnimalMemorialNames(state, LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT, message);
+
+    message
+        .operator+=(gText_AnimalMemorial_PageBreak)
+#if defined(REGION_JP)
+        .operator+=(gText_AnimalMemorial_PrayerIntro)
+#elif defined(REGION_US)
+        .operator+=(gText_AnimalMemorial_PrayerSubject)
+#endif
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PrayerEnding)
+        .operator+=(gText_AnimalMemorial_Continue);
+
+    FixedStr<899> * next = new FixedStr<899>(message);
+    ResetMemorialOwner(state->memorial_text, next);
+
+    if (UiStateOwner * window = state->talk_window.Get()) {
+        ShowMemorialText(window, *next, state->text_variables.Get());
+        state->script_state = 0x10;
+    }
+}
+
+void RemoveLivestockDeadFromNeglect(GameScene * scene)
+{
+    RemoveDeadLivestock(scene->state, LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT);
+}
+
+extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
+{
+    GameSceneState * state = scene->state;
+    ResetMemorialOwner(state->memorial_text, nullptr);
+
+    FixedStr<899> message;
+    char line_break[sizeof(gText_AnimalMemorial_LineBreak)];
+    char pause[sizeof(gText_AnimalMemorial_Continue)];
+    char page_break[sizeof(gText_AnimalMemorial_PageBreak)];
+    CopyMemorialControls(line_break, pause, page_break);
+
+#if defined(REGION_JP)
+    FixedStr<899> & prefix = message += gText_AnimalMemorial_Header;
+#elif defined(REGION_US)
+    FixedStr<899> & prefix = message += gText_AnimalMemorial_Header_2;
+#endif
+    // Bind the farm name before continuing the prefix to preserve the copy operands.
+    char const * const & farm_name = state->save->farm.GetName();
+    FixedStr<899> & text = prefix;
+    text.operator+=(farm_name)
+#if defined(REGION_JP)
+        .operator+=(gText_AnimalMemorial_FarmSuffix)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PassedNaturalLife)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_NamesIntro)
+#elif defined(REGION_US)
+        .operator+=(gText_AnimalMemorial_FarmSuffix_2)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PassedAway)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PrayerIntro_2)
+#endif
+        .operator+=(gText_AnimalMemorial_Continue)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PageBreak);
+    AppendAnimalMemorialNames(state, LIVESTOCK_LIFE_STATE_DIED_NATURALLY, message);
+
+    message
+        .operator+=(gText_AnimalMemorial_PageBreak)
+#if defined(REGION_JP)
+        .operator+=(gText_AnimalMemorial_PrayerIntro)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_PrayerEnding)
+#elif defined(REGION_US)
+        .operator+=(gText_AnimalMemorial_HappyLife)
+        .operator+=(gText_AnimalMemorial_LineBreak)
+        .operator+=(gText_AnimalMemorial_NaturalDeathBlessing)
+#endif
+        .operator+=(gText_AnimalMemorial_Continue);
+
+    FixedStr<899> * next = new FixedStr<899>(message);
+    ResetMemorialOwner(state->memorial_text, next);
+
+    if (UiStateOwner * window = state->talk_window.Get()) {
+        ShowMemorialText(window, *next, state->text_variables.Get());
+        state->script_state = 0x10;
+    }
+}
+
+void RemoveNaturallyDeadLivestock(GameScene * scene)
+{
+    RemoveDeadLivestock(scene->state, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
 }
