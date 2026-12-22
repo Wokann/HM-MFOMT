@@ -33,8 +33,9 @@ static inline void ClearAnimalSaleRows(ShopScreenCore & shop, GameStateSaveImage
     ShopScreenRow * last_row = shop.rows.End();
     ShopScreenRow * const stop = shop.rows.End();
     ShopScreenRow * current = shop.rows.Begin();
-    // Load the count independently of the end iterator.
-    asm("" : "+r"(count_address));
+    // The narrowed count has a zero high half. Advancing by it lets agbcp
+    // reload the count independently of the end iterator.
+    std::advance(count_address, static_cast<u16>(*count_address) >> 16);
     u32 const size = *count_address;
     game = shop.save;
     do {

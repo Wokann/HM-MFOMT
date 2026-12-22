@@ -155,7 +155,7 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
         u32 const * data = name_tiles[index].TileData();
         HardwareDmaQueue * queue = dma;
         queue->Append<true>(MakeShopTransfer(upload, data, BG_VRAM_TILES[first_tile],
-            sizeof(name_tiles[index].tiles)));
+            name_tiles[index].TileBytes()));
         Fill2DGfxTilemapRect(&scroll->rows[row_index][NAME_COLUMN],
             static_cast<u16>(first_tile), LABEL_WIDTH, LABEL_HEIGHT, 0, MAP_WIDTH);
 
