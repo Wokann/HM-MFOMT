@@ -188,8 +188,9 @@ void BeachCafeShopSceneCore::Run()
                 {
                     ShopMealMenuEntry * entry = &work.menu_entry;
                     *entry = gBeachCafeShopMenu[selection_catalog[this->selected_row]];
-                    // Keep the menu entry address live across the balance lookup.
-                    asm ("" : "+r"(entry));
+                    // The zero high half of the narrowed price keeps the entry
+                    // address live across the balance lookup in agbcp.
+                    entry += static_cast<u16>(entry->price) >> 16;
                     u32 const balance = this->save->money_account.GetBalance();
                     bool can_afford_order = false;
                     u32 const price = entry->price;

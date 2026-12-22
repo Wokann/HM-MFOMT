@@ -11,9 +11,9 @@
 
 static inline void AssignAuxiliaryPalette(GameScenePaletteIndices & indices, u32 size, u8 const & value)
 {
-    // Keep the range address separate from the original palette storage.
-    GameScenePaletteIndices * range = &indices;
-    asm("" : "+l"(range));
+    // The narrowed count has a zero high half. The folded offset keeps
+    // the range cursor separate from the storage used by std::fill.
+    GameScenePaletteIndices * range = &indices + (static_cast<u16>(indices.count) >> 16);
     if (size > range->count) {
         u8 * const first = indices.resource_indices;
         std::fill(first, range->End(), value);
