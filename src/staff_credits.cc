@@ -1,6 +1,7 @@
 #include "constants/songs.h"
 #include "prelude.h"
 #include "staff_credits.hh"
+#include "compression.hh"
 #include <new>
 #include "ui_text_commands.hh"
 #include "hardware_dma_queue.hh"
@@ -127,229 +128,112 @@ SceneTransitionOwner StaffCreditsCore::Run()
     return SceneTransitionOwner();
 }
 
-enum { CREDITS_TEXT_FIRST_TILE = 96 };
+extern "C" {
+extern u8 const gSharedSceneBackgroundTiles[];
+extern u16 const gSharedSceneBackgroundPalette[];
+extern u8 const gSharedSceneBackgroundLayer0Tilemap[];
+extern u8 const gSharedSceneBackgroundLayer1Tilemap[];
+}
 
-asm_unified(
-    "    .text\n"
-    "    .align 2\n"
-    "    .thumb\n"
-    "    .global LoadStaffCreditsBackground\n"
-    "    .type LoadStaffCreditsBackground, %function\n"
-    "    .thumb_func\n"
-    "LoadStaffCreditsBackground:\n"
-    "    push {r4, r5, r6, r7, lr}\n"
-    "    mov r7, sb\n"
-    "    mov r6, r8\n"
-    "    push {r6, r7}\n"
-    "    ldr r4, .LLoadStaffCreditsBackgroundWord0\n"
-    "    add sp, r4\n"
-    "    adds r5, r0, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    movs r4, #0\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x14]\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x16]\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x18]\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x1a]\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x1c]\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r1, sp\n"
-    "    strh r4, [r1]\n"
-    "    strh r4, [r0, #0x1e]\n"
-    "    ldr r1, .LLoadStaffCreditsBackgroundWord1\n"
-    "    movs r0, #0\n"
-    "    movs r2, #0x20\n"
-    "    bl FillHardwareDma3\n"
-    "    ldr r1, .LLoadStaffCreditsBackgroundWord2\n"
-    "    movs r0, #0\n"
-    "    movs r2, #0x20\n"
-    "    bl FillHardwareDma3\n"
-    "    movs r6, #1\n"
-    "    rsbs r6, r6, #0\n"
-    "    ldr r0, .LLoadStaffCreditsBackgroundWord3\n"
-    "    mov sb, r0\n"
-    "    movs r1, #0x80\n"
-    "    lsls r1, r1, #4\n"
-    "    mov r8, r1\n"
-    "    adds r0, r6, #0\n"
-    "    mov r1, sb\n"
-    "    mov r2, r8\n"
-    "    bl FillHardwareDma3\n"
-    "    ldr r1, .LLoadStaffCreditsBackgroundWord4\n"
-    "    adds r0, r6, #0\n"
-    "    mov r2, r8\n"
-    "    bl FillHardwareDma3\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r2, sp\n"
+enum
+{
+    CREDITS_TEXT_COLUMNS = 28,
+    CREDITS_TEXT_LINES = 16,
+    CREDITS_TEXT_FIRST_TILE = 96,
+    CREDITS_TEXT_TILE_BASE = (2 << 12) | CREDITS_TEXT_FIRST_TILE,
+};
+
+extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
+{
+    HardwareCoreState * const * const state_slot = &core->state;
+    // Keep the display halfword beside the screen map in the work buffer.
+    struct
+    {
+        u16 display_value;
+        u16 tilemap[32][32] ALIGN(4);
+    } work;
+    u16 tile;
+
+#define RESET_CREDITS_SCROLL(layer, axis) \
+    { \
+        u16 & offset = GetHardwareDisplayState(state_slot)->registers.background_scroll[layer][axis]; \
+        u16 & value = work.display_value; \
+        value = 0; \
+        offset = value; \
+    }
+
+    RESET_CREDITS_SCROLL(1, 0);
+    RESET_CREDITS_SCROLL(1, 1);
+    RESET_CREDITS_SCROLL(2, 0);
+    RESET_CREDITS_SCROLL(2, 1);
+    RESET_CREDITS_SCROLL(3, 0);
+    RESET_CREDITS_SCROLL(3, 1);
+
+#undef RESET_CREDITS_SCROLL
+
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[3][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
 #if defined(REGION_JP)
-    "    movs r3, #0xc8\n"
-    "    lsls r3, r3, #3\n"
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
 #elif defined(REGION_US)
-    "    movs r3, #0x90\n"
-    "    lsls r3, r3, #2\n"
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[25], BG_SCREEN_SIZE);
 #endif
-    "    adds r1, r3, #0\n"
-    "    strh r1, [r2]\n"
-    "    strh r1, [r0]\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r2, sp\n"
-    "    ldr r7, .LLoadStaffCreditsBackgroundWord5\n"
-    "    adds r1, r7, #0\n"
-    "    strh r1, [r2]\n"
-    "    strh r1, [r0, #0xc]\n"
-    "    adds r0, r5, #0\n"
-    "    bl GetHardwareDisplayState\n"
-    "    mov r2, sp\n"
-    "    ldr r3, .LLoadStaffCreditsBackgroundWord6\n"
-    "    adds r1, r3, #0\n"
-    "    strh r1, [r2]\n"
-    "    strh r1, [r0, #0xa]\n"
-    "    ldr r0, .LLoadStaffCreditsBackgroundWord7\n"
-    "    ldr r1, .LLoadStaffCreditsBackgroundWord8\n"
-    "    bl Unpack\n"
-    "    ldr r0, .LLoadStaffCreditsBackgroundWord9\n"
-    "    movs r4, #0xa0\n"
-    "    lsls r4, r4, #0x13\n"
-    "    adds r1, r4, #0\n"
-    "    movs r2, #0x20\n"
-    "    bl CopyHardwareDma3\n"
-    "    ldr r0, .LLoadStaffCreditsBackgroundWord10\n"
-    "    mov r1, sb\n"
-    "    bl Unpack\n"
-    "    ldr r7, .LLoadStaffCreditsBackgroundWord11\n"
-    "    adds r0, r7, #0\n"
-    "    strh r0, [r4]\n"
-    "    ldr r1, .LLoadStaffCreditsBackgroundWord12\n"
-    "    ldr r2, .LLoadStaffCreditsBackgroundWord13\n"
-    "    adds r0, r2, #0\n"
-    "    strh r0, [r1]\n"
-    "    adds r1, #2\n"
-    "    ldr r3, .LLoadStaffCreditsBackgroundWord14\n"
-    "    adds r0, r3, #0\n"
-    "    strh r0, [r1]\n"
-    "    add r4, sp, #4\n"
-    "    adds r0, r6, #0\n"
-    "    adds r1, r4, #0\n"
-    "    mov r2, r8\n"
-    "    bl FillHardwareDma3\n"
-    "    ldr r6, .LLoadStaffCreditsBackgroundWord15\n"
-    "    movs r2, #0\n"
-    "    mov sb, r4\n"
-    "    movs r7, #6\n"
-    "    add r7, sp\n"
-    "    mov r8, r7\n"
-    ".LLoadStaffCreditsBackground_266:\n"
-    "    movs r5, #0\n"
-    "    lsls r1, r2, #7\n"
-    "    lsls r0, r2, #1\n"
-    "    adds r4, r6, #0\n"
-    "    adds r4, #0x38\n"
-    "    adds r2, #1\n"
-    "    mov ip, r2\n"
-    "    adds r0, #1\n"
-    "    lsls r0, r0, #6\n"
-    "    adds r3, r6, #0\n"
-    "    adds r3, #0x1c\n"
-    "    mov r7, r8\n"
-    "    adds r2, r0, r7\n"
-    "    add r1, r8\n"
-    ".LLoadStaffCreditsBackground_294:\n"
-    "    adds r0, r6, r5\n"
-    "    strh r0, [r1]\n"
-    "    strh r3, [r2]\n"
-    "    adds r3, #1\n"
-    "    adds r2, #2\n"
-    "    adds r1, #2\n"
-    "    adds r5, #1\n"
-    "    cmp r5, #0x1b\n"
-    "    ble .LLoadStaffCreditsBackground_294\n"
-    "    lsls r0, r4, #0x10\n"
-    "    lsrs r6, r0, #0x10\n"
-    "    mov r2, ip\n"
-    "    cmp r2, #0xf\n"
-    "    ble .LLoadStaffCreditsBackground_266\n"
-    "    ldr r1, .LLoadStaffCreditsBackgroundWord4\n"
-    "    movs r2, #0x80\n"
-    "    lsls r2, r2, #4\n"
-    "    mov r0, sb\n"
-    "    bl CopyHardwareDma3\n"
-    "    ldr r3, .LLoadStaffCreditsBackgroundWord16\n"
-    "    add sp, r3\n"
-    "    pop {r3, r4}\n"
-    "    mov r8, r3\n"
-    "    mov sb, r4\n"
-    "    pop {r4, r5, r6, r7}\n"
-    "    pop {r0}\n"
-    "    bx r0\n"
-    "    movs r0, r0\n"
-    ".LLoadStaffCreditsBackgroundWord0:\n"
-    "    .word 0xfffff7fc\n"
-    ".LLoadStaffCreditsBackgroundWord1:\n"
-    "    .word 0x6007fe0\n"
-    ".LLoadStaffCreditsBackgroundWord2:\n"
-    "    .word 0x600ffe0\n"
-    ".LLoadStaffCreditsBackgroundWord3:\n"
+    FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
+
+    {
+        u16 & control = GetHardwareDisplayState(state_slot)->registers.control.dispcnt;
+        u16 & value = work.display_value;
 #if defined(REGION_JP)
-    "    .word 0x600e800\n"
+        value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON;
 #elif defined(REGION_US)
-    "    .word 0x600c800\n"
+        value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON;
 #endif
-    ".LLoadStaffCreditsBackgroundWord4:\n"
-    "    .word 0x600f000\n"
-    ".LLoadStaffCreditsBackgroundWord5:\n"
+        control = value;
+    }
+
+    {
+        u16 & control = GetHardwareDisplayState(state_slot)->registers.background_control[2];
+        u16 & value = work.display_value;
 #if defined(REGION_JP)
-    "    .word 0x1d4a\n"
+        value = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29);
 #elif defined(REGION_US)
-    "    .word 0x994a\n"
+        value = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(25) | BGCNT_SIZE(2);
 #endif
-    ".LLoadStaffCreditsBackgroundWord6:\n"
-    "    .word 0x1e42\n"
-    ".LLoadStaffCreditsBackgroundWord7:\n"
-    "    .word gSharedSceneBackgroundTiles\n"
-    ".LLoadStaffCreditsBackgroundWord8:\n"
-    "    .word 0x6008000\n"
-    ".LLoadStaffCreditsBackgroundWord9:\n"
-    "    .word gSharedSceneBackgroundPalette\n"
-    ".LLoadStaffCreditsBackgroundWord10:\n"
+        control = value;
+    }
+
+    {
+        u16 & control = GetHardwareDisplayState(state_slot)->registers.background_control[1];
+        u16 & value = work.display_value;
+        value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30);
+        control = value;
+    }
+
+    Unpack(gSharedSceneBackgroundTiles, BG_CHAR_BLOCKS[2]);
+    CopyHardwareDma3(gSharedSceneBackgroundPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
 #if defined(REGION_JP)
-    "    .word gSharedSceneBackgroundLayer1Tilemap\n"
+    Unpack(gSharedSceneBackgroundLayer1Tilemap, BG_SCREEN_BLOCKS[29]);
 #elif defined(REGION_US)
-    "    .word gSharedSceneBackgroundLayer0Tilemap\n"
+    Unpack(gSharedSceneBackgroundLayer0Tilemap, BG_SCREEN_BLOCKS[25]);
 #endif
-    ".LLoadStaffCreditsBackgroundWord11:\n"
-    "    .word 0x7fff\n"
-    ".LLoadStaffCreditsBackgroundWord12:\n"
-    "    .word 0x5000042\n"
-    ".LLoadStaffCreditsBackgroundWord13:\n"
-    "    .word 0x1084\n"
-    ".LLoadStaffCreditsBackgroundWord14:\n"
-    "    .word 0x6f7b\n"
-    ".LLoadStaffCreditsBackgroundWord15:\n"
-    "    .word 0x2060\n"
-    ".LLoadStaffCreditsBackgroundWord16:\n"
-    "    .word 0x804\n"
-    "    .size LoadStaffCreditsBackground, . - LoadStaffCreditsBackground\n"
-);
+    volatile u16 * const bg_palette = BG_PLTT_BANKS[0];
+    bg_palette[0] = RGB(31, 31, 31);
+    bg_palette[2 * PLTT_SIZE_4BPP / sizeof(u16) + 1] = RGB(4, 4, 4);
+    bg_palette[2 * PLTT_SIZE_4BPP / sizeof(u16) + 2] = RGB(27, 27, 27);
+
+    FillHardwareDma3(~0u, work.tilemap, sizeof(work.tilemap));
+    tile = CREDITS_TEXT_TILE_BASE;
+    for (i32 row = 0; row < CREDITS_TEXT_LINES; ++row)
+    {
+        for (i32 column = 0; column < CREDITS_TEXT_COLUMNS; ++column)
+        {
+            work.tilemap[2 * row][column + 1] = tile + column;
+            work.tilemap[2 * row + 1][column + 1] = tile + CREDITS_TEXT_COLUMNS + column;
+        }
+        tile += 2 * CREDITS_TEXT_COLUMNS;
+    }
+    CopyHardwareDma3(work.tilemap, BG_SCREEN_BLOCKS[30], sizeof(work.tilemap));
+}
 
 extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)
 {
