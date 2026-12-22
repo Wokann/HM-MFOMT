@@ -1,22 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs
-    .thumb_func
-__11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs:
-    .incbin "baserom_jp.gba", 0x7A548, 0x7A6D0 - 0x7A548
-    .global SetScrollPosition
-    .thumb_func
-SetScrollPosition:
-    .incbin "baserom_jp.gba", 0x7A6D0, 0x7A834 - 0x7A6D0
-    .global _._25ScrollBufferUploadCommand
-    .thumb_func
-_._25ScrollBufferUploadCommand:
-    .incbin "baserom_jp.gba", 0x7A834, 0x7A86C - 0x7A834
-    .global SetScrollBottomLimit
-    .thumb_func
-SetScrollBottomLimit:
-    .incbin "baserom_jp.gba", 0x7A86C, 0x7A8C4 - 0x7A86C
     .global __10ScrollMenuUc
     .thumb_func
 __10ScrollMenuUc:
@@ -4135,22 +4119,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs
-    .thumb_func
-__11ScrollStateUiP18HardwareLinkedListP20HardwareDisplayStatePUs:
-    .incbin "baserom_us.gba", 0x7A960, 0x7AAE8 - 0x7A960
-    .global SetScrollPosition
-    .thumb_func
-SetScrollPosition:
-    .incbin "baserom_us.gba", 0x7AAE8, 0x7AC4C - 0x7AAE8
-    .global _._25ScrollBufferUploadCommand
-    .thumb_func
-_._25ScrollBufferUploadCommand:
-    .incbin "baserom_us.gba", 0x7AC4C, 0x7AC84 - 0x7AC4C
-    .global SetScrollBottomLimit
-    .thumb_func
-SetScrollBottomLimit:
-    .incbin "baserom_us.gba", 0x7AC84, 0x7ACDC - 0x7AC84
     .global __10ScrollMenuUc
     .thumb_func
 __10ScrollMenuUc:

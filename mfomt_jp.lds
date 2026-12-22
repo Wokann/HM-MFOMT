@@ -162,6 +162,7 @@ SECTIONS
         src/farm_map_screen.o(.text);
         src/records_screen.o(.text);
         src/resource_sprite_renderer.o(.text);
+        src/scroll_state.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -219,6 +220,8 @@ SECTIONS
         src/font_draw.o(.rodata);
         asm/rom2_ui.o(.rodata);
         src/resource_archive.o(.rodata);
+        asm/rom2_menus.o(.rodata);
+        src/scroll_state.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);
