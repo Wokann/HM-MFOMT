@@ -45,7 +45,13 @@ __vt_27FestivalAnimalSelectionCore:
     .incbin "baserom_jp.gba", 0xEFAE8, 0xEFAF4 - 0xEFAE8
     .global __vt_28FestivalAnimalSelectionScene
 __vt_28FestivalAnimalSelectionScene:
-    .incbin "baserom_jp.gba", 0xEFAF4, 0xF0660 - 0xEFAF4
+    .incbin "baserom_jp.gba", 0xEFAF4, 0xEFB04 - 0xEFAF4
+    .global __vt_24NewGameBirthdayInputCore
+__vt_24NewGameBirthdayInputCore:
+    .incbin "baserom_jp.gba", 0xEFB04, 0xEFB10 - 0xEFB04
+    .global __vt_25NewGameBirthdayInputScene
+__vt_25NewGameBirthdayInputScene:
+    .incbin "baserom_jp.gba", 0xEFB10, 0xF0660 - 0xEFB10
 .else
     .global __vt_19IntroStorySceneCore
 __vt_19IntroStorySceneCore:
@@ -91,5 +97,11 @@ __vt_27FestivalAnimalSelectionCore:
     .incbin "baserom_us.gba", 0xEFFE8, 0xEFFF4 - 0xEFFE8
     .global __vt_28FestivalAnimalSelectionScene
 __vt_28FestivalAnimalSelectionScene:
-    .incbin "baserom_us.gba", 0xEFFF4, 0xF0B60 - 0xEFFF4
+    .incbin "baserom_us.gba", 0xEFFF4, 0xF0004 - 0xEFFF4
+    .global __vt_24NewGameBirthdayInputCore
+__vt_24NewGameBirthdayInputCore:
+    .incbin "baserom_us.gba", 0xF0004, 0xF0010 - 0xF0004
+    .global __vt_25NewGameBirthdayInputScene
+__vt_25NewGameBirthdayInputScene:
+    .incbin "baserom_us.gba", 0xF0010, 0xF0B60 - 0xF0010
 .endif

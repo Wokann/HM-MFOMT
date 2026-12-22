@@ -158,6 +158,7 @@ SECTIONS
         src/intro_story_scene.o(.text);
         src/farm_status_screen.o(.text);
         src/animal_festival_selection.o(.text);
+        src/new_game_birthday_input.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -319,8 +320,7 @@ SECTIONS
         src/intro_story_scene.o(.rodata);
         src/farm_status_screen.o(.rodata);
         src/animal_festival_selection.o(.rodata);
-        asm/after_animal_festival_selection.o(.rodata);
-        text/new_game_birthday_input.o(.rodata);
+        src/new_game_birthday_input.o(.rodata);
         src/farm_map_screen.o(.rodata);
         src/records_screen.o(.rodata);
         src/resource_sprite_renderer.o(.rodata);

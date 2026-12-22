@@ -1,36 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x714B8, 0x719DC - 0x714B8
-    .word gText_NewGameBirthdayInput_Confirmation
-    .word gText_NewGameBirthdayInput_Yes
-    .word gText_NewGameBirthdayInput_No
-    .incbin "baserom_jp.gba", 0x719E8, 0x71EB4 - 0x719E8
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x71EBC, 0x71EC0 - 0x71EBC
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x71EC4, 0x71ED8 - 0x71EC4
-    .word gNewGameBirthdayInputGlyphs
-    .incbin "baserom_jp.gba", 0x71EDC, 0x71FFC - 0x71EDC
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x72000, 0x72364 - 0x72000
-    .global __25NewGameBirthdayInputSceneG8GameDate
-    .thumb_func
-__25NewGameBirthdayInputSceneG8GameDate:
-    .incbin "baserom_jp.gba", 0x72364, 0x7238C - 0x72364
-    .global _._25NewGameBirthdayInputScene
-    .thumb_func
-_._25NewGameBirthdayInputScene:
-    .incbin "baserom_jp.gba", 0x7238C, 0x723BC - 0x7238C
-    .global Run__25NewGameBirthdayInputScene
-    .thumb_func
-Run__25NewGameBirthdayInputScene:
-    .incbin "baserom_jp.gba", 0x723BC, 0x723F8 - 0x723BC
-    .global GetDate__C25NewGameBirthdayInputScene
-    .thumb_func
-GetDate__C25NewGameBirthdayInputScene:
-    .incbin "baserom_jp.gba", 0x723F8, 0x726F8 - 0x723F8
+    .incbin "baserom_jp.gba", 0x72404, 0x726F8 - 0x72404
     .word gFarmMapBackgroundTilesLz
     .word gFarmMapWinterBackgroundTilesLz
     .word gFarmMapBackgroundPalette
@@ -4268,36 +4239,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x71734, 0x71C58 - 0x71734
-    .word gText_NewGameBirthdayInput_Confirmation
-    .word gText_NewGameBirthdayInput_Yes
-    .word gText_NewGameBirthdayInput_No
-    .incbin "baserom_us.gba", 0x71C64, 0x721B4 - 0x71C64
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x721BC, 0x721C0 - 0x721BC
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x721C4, 0x721D8 - 0x721C4
-    .word gNewGameBirthdayInputGlyphs
-    .incbin "baserom_us.gba", 0x721DC, 0x722F4 - 0x721DC
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x722F8, 0x7277C - 0x722F8
-    .global __25NewGameBirthdayInputSceneG8GameDate
-    .thumb_func
-__25NewGameBirthdayInputSceneG8GameDate:
-    .incbin "baserom_us.gba", 0x7277C, 0x727A4 - 0x7277C
-    .global _._25NewGameBirthdayInputScene
-    .thumb_func
-_._25NewGameBirthdayInputScene:
-    .incbin "baserom_us.gba", 0x727A4, 0x727D4 - 0x727A4
-    .global Run__25NewGameBirthdayInputScene
-    .thumb_func
-Run__25NewGameBirthdayInputScene:
-    .incbin "baserom_us.gba", 0x727D4, 0x72810 - 0x727D4
-    .global GetDate__C25NewGameBirthdayInputScene
-    .thumb_func
-GetDate__C25NewGameBirthdayInputScene:
-    .incbin "baserom_us.gba", 0x72810, 0x72B10 - 0x72810
+    .incbin "baserom_us.gba", 0x7281C, 0x72B10 - 0x7281C
     .word gFarmMapBackgroundTilesLz
     .word gFarmMapWinterBackgroundTilesLz
     .word gFarmMapBackgroundPalette

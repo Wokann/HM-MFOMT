@@ -9,8 +9,6 @@ char const gText_NewGameBirthdayInput_Yes[] =
 char const gText_NewGameBirthdayInput_No[] =
     "いいえ";
 
-typedef unsigned short u16;
-
-extern u16 const gNewGameBirthdayInputGlyphs[21] = {
-    "０１２３４５６７８９春夏秋冬誕生日の月＿　"
+u16 const gNewGameBirthdayInputGlyphs[] = {
+    "０１２３４５６７８９春夏秋冬誕生日の月＿　",
 };
