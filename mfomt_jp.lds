@@ -206,6 +206,7 @@ SECTIONS
         src/map_patch_flags.o(.text);
         src/event_state.o(.text);
         src/fishing_results_data.o(.text);
+        src/mine_floor.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -407,6 +408,7 @@ SECTIONS
         src/map_patch_flags.o(.rodata);
         src/event_state.o(.rodata);
         src/fishing_results_data.o(.rodata);
+        src/mine_floor.o(.rodata);
         src/mine_floor_items.o(.rodata);
         src/harvest_sprite.o(.rodata);
         src/character_names_empty.o(.rodata);

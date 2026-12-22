@@ -1,99 +1,9 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __14MineFloorState
+    .global __3NpcRC13ActorLocation
     .thumb_func
-__14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA1A54, 0xA1AFC - 0xA1A54
-    .global GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi
-    .thumb_func
-GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi:
-    .incbin "baserom_jp.gba", 0xA1AFC, 0xA1E30 - 0xA1AFC
-    .word gSpringMineBuriedItemWeights
-    .word gSpringMineBuriedItemCodes
-    .incbin "baserom_jp.gba", 0xA1E38, 0xA1F30 - 0xA1E38
-    .word gSpringMineRockItemCodes
-    .incbin "baserom_jp.gba", 0xA1F34, 0xA1FDC - 0xA1F34
-    .word gSpringMineRockItemWeights
-    .incbin "baserom_jp.gba", 0xA1FE0, 0xA21C0 - 0xA1FE0
-    .word gLakeMineBuriedItemWeights
-    .word gLakeMineBuriedItemCodes
-    .incbin "baserom_jp.gba", 0xA21C8, 0xA22C0 - 0xA21C8
-    .word gLakeMineRockItemCodes
-    .incbin "baserom_jp.gba", 0xA22C4, 0xA2360 - 0xA22C4
-    .word gLakeMineRockItemWeights
-    .incbin "baserom_jp.gba", 0xA2364, 0xA2468 - 0xA2364
-    .global GetLayoutKind__C14MineFloorState
-    .thumb_func
-GetLayoutKind__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2468, 0xA246C - 0xA2468
-    .global GetWidth__C14MineFloorState
-    .thumb_func
-GetWidth__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA246C, 0xA2480 - 0xA246C
-    .global GetHeight__C14MineFloorState
-    .thumb_func
-GetHeight__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2480, 0xA249C - 0xA2480
-    .global GetCellType__C14MineFloorStateUiUi
-    .thumb_func
-GetCellType__C14MineFloorStateUiUi:
-    .incbin "baserom_jp.gba", 0xA249C, 0xA24B0 - 0xA249C
-    .global DigSoil__14MineFloorStateUiUiR18GameStateSaveImage
-    .thumb_func
-DigSoil__14MineFloorStateUiUiR18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xA24B0, 0xA257C - 0xA24B0
-    .global BreakRock__14MineFloorStateUiUiR18GameStateSaveImage
-    .thumb_func
-BreakRock__14MineFloorStateUiUiR18GameStateSaveImage:
-    .incbin "baserom_jp.gba", 0xA257C, 0xA2B80 - 0xA257C
-    .global CountHarvestGoddessJewels__C14MineFloorState
-    .thumb_func
-CountHarvestGoddessJewels__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2B80, 0xA2C00 - 0xA2B80
-    .global CountKappaJewels__C14MineFloorState
-    .thumb_func
-CountKappaJewels__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2C00, 0xA2C80 - 0xA2C00
-    .global GetCellTilemap__C14MineFloorStateUiUi
-    .thumb_func
-GetCellTilemap__C14MineFloorStateUiUi:
-    .incbin "baserom_jp.gba", 0xA2C80, 0xA2CC0 - 0xA2C80
-    .word gMineFloorSoilTilemap
-    .incbin "baserom_jp.gba", 0xA2CC4, 0xA2CC8 - 0xA2CC4
-    .word gMineFloorDugSoilTilemap
-    .incbin "baserom_jp.gba", 0xA2CCC, 0xA2CD0 - 0xA2CCC
-    .word gMineFloorDownLadderTilemap
-    .incbin "baserom_jp.gba", 0xA2CD4, 0xA2CD8 - 0xA2CD4
-    .word gMineFloorUpLadderTilemap
-    .incbin "baserom_jp.gba", 0xA2CDC, 0xA2CE0 - 0xA2CDC
-    .word gMineFloorRockTilemap
-    .incbin "baserom_jp.gba", 0xA2CE4, 0xA2D48 - 0xA2CE4
-    .global HasFoundLakeMinePowerBerry__C14MineFloorState
-    .thumb_func
-HasFoundLakeMinePowerBerry__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2D48, 0xA2D58 - 0xA2D48
-    .global HasFoundSpringMinePowerBerry__C14MineFloorState
-    .thumb_func
-HasFoundSpringMinePowerBerry__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2D58, 0xA2D68 - 0xA2D58
-    .global HasFoundLithograph__C14MineFloorState
-    .thumb_func
-HasFoundLithograph__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2D68, 0xA2D78 - 0xA2D68
-    .global HasFoundTeleportStone__C14MineFloorState
-    .thumb_func
-HasFoundTeleportStone__C14MineFloorState:
-    .incbin "baserom_jp.gba", 0xA2D78, 0xA2E1C - 0xA2D78
-    .word gLakeMineBuriedItemWeights
-    .word gLakeMineBuriedItemCodes
-    .word gLakeMineRockItemWeights
-    .word gLakeMineRockItemCodes
-    .incbin "baserom_jp.gba", 0xA2E2C, 0xA2E98 - 0xA2E2C
-    .word gSpringMineBuriedItemWeights
-    .word gSpringMineBuriedItemCodes
-    .word gSpringMineRockItemWeights
-    .word gSpringMineRockItemCodes
+__3NpcRC13ActorLocation:
     .incbin "baserom_jp.gba", 0xA2EA8, 0xA2F00 - 0xA2EA8
     .global GetLocation__C3Npc
     .thumb_func
@@ -315,7 +225,11 @@ GetOrder__C7Saibara:
     .global IsOrderComplete__C7Saibara
     .thumb_func
 IsOrderComplete__C7Saibara:
-    .incbin "baserom_jp.gba", 0xA38B4, 0xA3938 - 0xA38B4
+    .incbin "baserom_jp.gba", 0xA38B4, 0xA38D8 - 0xA38B4
+    .global HasCollectedAllMystrileTools__C7Saibara
+    .thumb_func
+HasCollectedAllMystrileTools__C7Saibara:
+    .incbin "baserom_jp.gba", 0xA38D8, 0xA3938 - 0xA38D8
     .global CollectOrder__7Saibara
     .thumb_func
 CollectOrder__7Saibara:
@@ -2490,99 +2404,9 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __14MineFloorState
+    .global __3NpcRC13ActorLocation
     .thumb_func
-__14MineFloorState:
-    .incbin "baserom_us.gba", 0xA2014, 0xA20BC - 0xA2014
-    .global GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi
-    .thumb_func
-GenerateLayout__14MineFloorStateiUiPC17MineFloorPositionUi:
-    .incbin "baserom_us.gba", 0xA20BC, 0xA23F0 - 0xA20BC
-    .word gSpringMineBuriedItemWeights
-    .word gSpringMineBuriedItemCodes
-    .incbin "baserom_us.gba", 0xA23F8, 0xA24F0 - 0xA23F8
-    .word gSpringMineRockItemCodes
-    .incbin "baserom_us.gba", 0xA24F4, 0xA259C - 0xA24F4
-    .word gSpringMineRockItemWeights
-    .incbin "baserom_us.gba", 0xA25A0, 0xA2780 - 0xA25A0
-    .word gLakeMineBuriedItemWeights
-    .word gLakeMineBuriedItemCodes
-    .incbin "baserom_us.gba", 0xA2788, 0xA2880 - 0xA2788
-    .word gLakeMineRockItemCodes
-    .incbin "baserom_us.gba", 0xA2884, 0xA2920 - 0xA2884
-    .word gLakeMineRockItemWeights
-    .incbin "baserom_us.gba", 0xA2924, 0xA2A28 - 0xA2924
-    .global GetLayoutKind__C14MineFloorState
-    .thumb_func
-GetLayoutKind__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA2A28, 0xA2A2C - 0xA2A28
-    .global GetWidth__C14MineFloorState
-    .thumb_func
-GetWidth__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA2A2C, 0xA2A40 - 0xA2A2C
-    .global GetHeight__C14MineFloorState
-    .thumb_func
-GetHeight__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA2A40, 0xA2A5C - 0xA2A40
-    .global GetCellType__C14MineFloorStateUiUi
-    .thumb_func
-GetCellType__C14MineFloorStateUiUi:
-    .incbin "baserom_us.gba", 0xA2A5C, 0xA2A70 - 0xA2A5C
-    .global DigSoil__14MineFloorStateUiUiR18GameStateSaveImage
-    .thumb_func
-DigSoil__14MineFloorStateUiUiR18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xA2A70, 0xA2B3C - 0xA2A70
-    .global BreakRock__14MineFloorStateUiUiR18GameStateSaveImage
-    .thumb_func
-BreakRock__14MineFloorStateUiUiR18GameStateSaveImage:
-    .incbin "baserom_us.gba", 0xA2B3C, 0xA3140 - 0xA2B3C
-    .global CountHarvestGoddessJewels__C14MineFloorState
-    .thumb_func
-CountHarvestGoddessJewels__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA3140, 0xA31C0 - 0xA3140
-    .global CountKappaJewels__C14MineFloorState
-    .thumb_func
-CountKappaJewels__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA31C0, 0xA3240 - 0xA31C0
-    .global GetCellTilemap__C14MineFloorStateUiUi
-    .thumb_func
-GetCellTilemap__C14MineFloorStateUiUi:
-    .incbin "baserom_us.gba", 0xA3240, 0xA3280 - 0xA3240
-    .word gMineFloorSoilTilemap
-    .incbin "baserom_us.gba", 0xA3284, 0xA3288 - 0xA3284
-    .word gMineFloorDugSoilTilemap
-    .incbin "baserom_us.gba", 0xA328C, 0xA3290 - 0xA328C
-    .word gMineFloorDownLadderTilemap
-    .incbin "baserom_us.gba", 0xA3294, 0xA3298 - 0xA3294
-    .word gMineFloorUpLadderTilemap
-    .incbin "baserom_us.gba", 0xA329C, 0xA32A0 - 0xA329C
-    .word gMineFloorRockTilemap
-    .incbin "baserom_us.gba", 0xA32A4, 0xA3308 - 0xA32A4
-    .global HasFoundLakeMinePowerBerry__C14MineFloorState
-    .thumb_func
-HasFoundLakeMinePowerBerry__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA3308, 0xA3318 - 0xA3308
-    .global HasFoundSpringMinePowerBerry__C14MineFloorState
-    .thumb_func
-HasFoundSpringMinePowerBerry__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA3318, 0xA3328 - 0xA3318
-    .global HasFoundLithograph__C14MineFloorState
-    .thumb_func
-HasFoundLithograph__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA3328, 0xA3338 - 0xA3328
-    .global HasFoundTeleportStone__C14MineFloorState
-    .thumb_func
-HasFoundTeleportStone__C14MineFloorState:
-    .incbin "baserom_us.gba", 0xA3338, 0xA33DC - 0xA3338
-    .word gLakeMineBuriedItemWeights
-    .word gLakeMineBuriedItemCodes
-    .word gLakeMineRockItemWeights
-    .word gLakeMineRockItemCodes
-    .incbin "baserom_us.gba", 0xA33EC, 0xA3458 - 0xA33EC
-    .word gSpringMineBuriedItemWeights
-    .word gSpringMineBuriedItemCodes
-    .word gSpringMineRockItemWeights
-    .word gSpringMineRockItemCodes
+__3NpcRC13ActorLocation:
     .incbin "baserom_us.gba", 0xA3468, 0xA34C0 - 0xA3468
     .global GetLocation__C3Npc
     .thumb_func
@@ -2804,7 +2628,11 @@ GetOrder__C7Saibara:
     .global IsOrderComplete__C7Saibara
     .thumb_func
 IsOrderComplete__C7Saibara:
-    .incbin "baserom_us.gba", 0xA3E74, 0xA3EF8 - 0xA3E74
+    .incbin "baserom_us.gba", 0xA3E74, 0xA3E98 - 0xA3E74
+    .global HasCollectedAllMystrileTools__C7Saibara
+    .thumb_func
+HasCollectedAllMystrileTools__C7Saibara:
+    .incbin "baserom_us.gba", 0xA3E98, 0xA3EF8 - 0xA3E98
     .global CollectOrder__7Saibara
     .thumb_func
 CollectOrder__7Saibara:

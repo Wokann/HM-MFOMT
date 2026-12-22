@@ -2,8 +2,6 @@
 #include "mine_item_codes.h"
 #include "mine_weight_rows.h"
 
-char const gMineFloorBadAlloc[] = "bad_alloc";
-
 // Each roll consumes successive weights from an eight-bit draw. A draw
 // outside their sum leaves the item field unchanged.
 // Lake-mine buried-item codes follow.
