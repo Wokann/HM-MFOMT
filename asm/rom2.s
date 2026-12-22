@@ -42,7 +42,10 @@ __vt_18HarvestSpriteActor:
     .incbin "baserom_jp.gba", 0xEE918, 0xEE954 - 0xEE918
     .global __vt_23HarvestSpriteController
 __vt_23HarvestSpriteController:
-    .incbin "baserom_jp.gba", 0xEE954, 0xF0660 - 0xEE954
+    .incbin "baserom_jp.gba", 0xEE954, 0xEF228 - 0xEE954
+    .global __vt_10ANpcEntity
+__vt_10ANpcEntity:
+    .incbin "baserom_jp.gba", 0xEF228, 0xF0660 - 0xEF228
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -85,5 +88,8 @@ __vt_18HarvestSpriteActor:
     .incbin "baserom_us.gba", 0xEEE08, 0xEEE44 - 0xEEE08
     .global __vt_23HarvestSpriteController
 __vt_23HarvestSpriteController:
-    .incbin "baserom_us.gba", 0xEEE44, 0xF0B60 - 0xEEE44
+    .incbin "baserom_us.gba", 0xEEE44, 0xEF718 - 0xEEE44
+    .global __vt_10ANpcEntity
+__vt_10ANpcEntity:
+    .incbin "baserom_us.gba", 0xEF718, 0xF0B60 - 0xEF718
 .endif

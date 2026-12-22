@@ -1,13 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x34EAC, 0x34F24 - 0x34EAC
-    .word gChildScheduleData
-    .incbin "baserom_jp.gba", 0x34F28, 0x35C94 - 0x34F28
-    .global PauseNpcNearLocation
-    .thumb_func
-PauseNpcNearLocation:
-    .incbin "baserom_jp.gba", 0x35C94, 0x35D48 - 0x35C94
     .global __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
     .thumb_func
 __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
@@ -3602,7 +3595,11 @@ HasFoundTeleportStone__C14MineFloorState:
     .word gSpringMineBuriedItemCodes
     .word gSpringMineRockItemWeights
     .word gSpringMineRockItemCodes
-    .incbin "baserom_jp.gba", 0xA2EA8, 0xA2F10 - 0xA2EA8
+    .incbin "baserom_jp.gba", 0xA2EA8, 0xA2F00 - 0xA2EA8
+    .global GetLocation__C3Npc
+    .thumb_func
+GetLocation__C3Npc:
+    .incbin "baserom_jp.gba", 0xA2F00, 0xA2F10 - 0xA2F00
     .global GetFriendship__C3Npc
     .thumb_func
 GetFriendship__C3Npc:
@@ -5463,13 +5460,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x35038, 0x350B0 - 0x35038
-    .word gChildScheduleData
-    .incbin "baserom_us.gba", 0x350B4, 0x35E20 - 0x350B4
-    .global PauseNpcNearLocation
-    .thumb_func
-PauseNpcNearLocation:
-    .incbin "baserom_us.gba", 0x35E20, 0x35ED4 - 0x35E20
     .global __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage
     .thumb_func
 __14LilliaNpcActorP10GameObjectP3NpcPC18GameStateSaveImage:
@@ -9071,7 +9061,11 @@ HasFoundTeleportStone__C14MineFloorState:
     .word gSpringMineBuriedItemCodes
     .word gSpringMineRockItemWeights
     .word gSpringMineRockItemCodes
-    .incbin "baserom_us.gba", 0xA3468, 0xA34D0 - 0xA3468
+    .incbin "baserom_us.gba", 0xA3468, 0xA34C0 - 0xA3468
+    .global GetLocation__C3Npc
+    .thumb_func
+GetLocation__C3Npc:
+    .incbin "baserom_us.gba", 0xA34C0, 0xA34D0 - 0xA34C0
     .global GetFriendship__C3Npc
     .thumb_func
 GetFriendship__C3Npc:

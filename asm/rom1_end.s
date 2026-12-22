@@ -32,7 +32,11 @@ push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
     .global _._21GameSceneScriptQueues
     .thumb_func
 _._21GameSceneScriptQueues:
-    .incbin "baserom_jp.gba", 0xDFDB0, 0xDFE54 - 0xDFDB0
+    .incbin "baserom_jp.gba", 0xDFDB0, 0xDFE18 - 0xDFDB0
+    .global __upper_bound__H4ZPC13ScheduleEntryZUiZ22NpcScheduleTimeCompareZl_X01T0RCX11X21PX31_X01
+    .thumb_func
+__upper_bound__H4ZPC13ScheduleEntryZUiZ22NpcScheduleTimeCompareZl_X01T0RCX11X21PX31_X01:
+    .incbin "baserom_jp.gba", 0xDFE18, 0xDFE54 - 0xDFE18
     .global RefreshSceneNpcSchedules
     .thumb_func
 RefreshSceneNpcSchedules:
@@ -109,7 +113,11 @@ push_front__Q28Rucksackt5Slots1Z9ToolStackG9ToolStack:
     .global _._21GameSceneScriptQueues
     .thumb_func
 _._21GameSceneScriptQueues:
-    .incbin "baserom_us.gba", 0xE029C, 0xE0340 - 0xE029C
+    .incbin "baserom_us.gba", 0xE029C, 0xE0304 - 0xE029C
+    .global __upper_bound__H4ZPC13ScheduleEntryZUiZ22NpcScheduleTimeCompareZl_X01T0RCX11X21PX31_X01
+    .thumb_func
+__upper_bound__H4ZPC13ScheduleEntryZUiZ22NpcScheduleTimeCompareZl_X01T0RCX11X21PX31_X01:
+    .incbin "baserom_us.gba", 0xE0304, 0xE0340 - 0xE0304
     .global RefreshSceneNpcSchedules
     .thumb_func
 RefreshSceneNpcSchedules:
