@@ -26,11 +26,9 @@ extern char const gText_ToolStatus_FatigueMaximum[];
 extern char const gText_ToolStatus_PedometerLabel[];
 extern char const gText_ToolStatus_PedometerStepsSuffix[];
 
+#if defined(REGION_JP)
 extern char const gText_ToolStatus_DescriptionQuoteOpen[];
-#if defined(REGION_JP)
 extern char const gText_ToolStatus_DescriptionQuoteClose[];
-#endif
-#if defined(REGION_JP)
 extern char const gText_ToolStatus_RemainingSquaresPrefix[];
 #endif
 extern char const gText_ToolStatus_RemainingSquaresSuffix[];
