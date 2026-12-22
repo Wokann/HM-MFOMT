@@ -54,9 +54,8 @@ clean:
 
 SCRIPT_DIR := $(BUILD)/data/scripts
 SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
-ASM_SOURCES := $(filter-out $(addprefix %.,$(addsuffix .s,$(REGIONS))),$(wildcard asm/*.s src/*.s))
-ASM_SOURCES += $(wildcard asm/*.$(REGION).s)
-OBJECTS := $(ASM_SOURCES:.s=.o) data/scripts/script_table.o data/scripts/scripts.o
+C_ASM_SRCS := $(wildcard src/*.s)
+OBJECTS := $(C_ASM_SRCS:.s=.o) data/scripts/script_table.o data/scripts/scripts.o
 MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
 MID_OBJS := $(MID_SRCS:.mid=.o)
 OBJECTS += data/sound_data.o $(MID_OBJS)
@@ -104,7 +103,7 @@ define COMPILE_SOURCE
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 endef
 
-ARM_IWRAM_OBJS := $(addprefix $(BUILD)/src/, iwram_font.o)
+ARM_IWRAM_OBJS := $(addprefix $(BUILD)/src/, iwram_sprite_submit.o iwram_font.o iwram_sort.o iwram_palette_blend.o)
 $(ARM_IWRAM_OBJS): CC1PLUS := $(ARM_CC1PLUS)
 $(ARM_IWRAM_OBJS): CPPFLAGS += -DFOMT_ARM_CODE=1
 $(ARM_IWRAM_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
@@ -190,15 +189,11 @@ $(BUILD)/data/sound_data.o: asm/m4a.inc asm/music_voice.inc sound/music_player_t
     $(wildcard sound/programmable_wave_samples/*.pcm) $(DIRECT_SOUND_BINS)
 $(BUILD)/data/sound_samples_extend.jp.o: $(DIRECT_SOUND_BINS)
 
-$(BUILD)/data/%.o: data/%.s $(BASE) Makefile
+$(BUILD)/data/%.o: data/%.s Makefile
 	@mkdir -p $(@D)
 	$(AS) $(ASFLAGS) $< -o $@
 
 $(BUILD)/src/%.o: src/%.s asm/macro.inc asm/gba.inc
-	@mkdir -p $(@D)
-	$(AS) $(ASFLAGS) $< -o $@
-
-$(BUILD)/asm/%.o: asm/%.s $(BASE) Makefile
 	@mkdir -p $(@D)
 	$(AS) $(ASFLAGS) $< -o $@
 

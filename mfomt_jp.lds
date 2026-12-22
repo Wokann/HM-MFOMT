@@ -873,16 +873,18 @@ SECTIONS
         . = 0xA0;
     } > ROM = 0x00
 
-    .iwram 0x03000490 :
+    .iwram :
+    ALIGN(4)
     {
         src/main.o(.text.iwram);
         src/new.o(.data.iwram);
         src/hardware_sprite_buffer.o(.rodata.iwram);
-        asm/iwram.o(.text);
+        src/iwram_sprite_submit.o(.text.iwram);
         src/iwram_font.o(.text.iwram);
-        asm/iwram_interrupt_dispatch.o(.text);
+        src/iwram_interrupt_dispatch.o(.text.iwram);
         src/libc_random.o(.data.iwram);
-        asm/iwram_sort.o(.text);
+        src/iwram_sort.o(.text.iwram);
+        src/iwram_palette_blend.o(.text.iwram);
         src/allocation_failure.o(.data.iwram);
     } > IWRAM AT> ROM = 0xFF
 
