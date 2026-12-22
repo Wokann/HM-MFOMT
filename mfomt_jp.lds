@@ -244,6 +244,8 @@ SECTIONS
         src/scene_watering_minigame.o(.text);
         src/farm_degree.o(.text);
         src/shop_common.o(.text);
+        src/ui_quantity_selector.o(.text);
+        src/shop_ui.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

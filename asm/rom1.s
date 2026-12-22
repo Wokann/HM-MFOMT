@@ -1,32 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __26UiPurchaseQuantitySelectorP14ShopScreenCore
-    .thumb_func
-__26UiPurchaseQuantitySelectorP14ShopScreenCore:
-    .incbin "baserom_jp.gba", 0xD1EC4, 0xD1F24 - 0xD1EC4
-    .word gUiNumberGlyphTiles
-    .incbin "baserom_jp.gba", 0xD1F28, 0xD2008 - 0xD1F28
-    .global Configure__26UiPurchaseQuantitySelectorUiUiUi
-    .thumb_func
-Configure__26UiPurchaseQuantitySelectorUiUiUi:
-    .incbin "baserom_jp.gba", 0xD2008, 0xD2100 - 0xD2008
-    .global Update__26UiPurchaseQuantitySelector
-    .thumb_func
-Update__26UiPurchaseQuantitySelector:
-    .incbin "baserom_jp.gba", 0xD2100, 0xD2268 - 0xD2100
-    .global Hide__26UiPurchaseQuantitySelector
-    .thumb_func
-Hide__26UiPurchaseQuantitySelector:
-    .incbin "baserom_jp.gba", 0xD2268, 0xD2314 - 0xD2268
-    .global SetShopMessageText
-    .thumb_func
-SetShopMessageText:
-    .incbin "baserom_jp.gba", 0xD2314, 0xD2360 - 0xD2314
-    .global SetShopDescriptionText
-    .thumb_func
-SetShopDescriptionText:
-    .incbin "baserom_jp.gba", 0xD2360, 0xD23E4 - 0xD2360
     .global __27InitializedGameMenuItemIcon
     .thumb_func
 __27InitializedGameMenuItemIcon:
@@ -868,32 +842,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __26UiPurchaseQuantitySelectorP14ShopScreenCore
-    .thumb_func
-__26UiPurchaseQuantitySelectorP14ShopScreenCore:
-    .incbin "baserom_us.gba", 0xD245C, 0xD24BC - 0xD245C
-    .word gUiNumberGlyphTiles
-    .incbin "baserom_us.gba", 0xD24C0, 0xD25A0 - 0xD24C0
-    .global Configure__26UiPurchaseQuantitySelectorUiUiUi
-    .thumb_func
-Configure__26UiPurchaseQuantitySelectorUiUiUi:
-    .incbin "baserom_us.gba", 0xD25A0, 0xD2678 - 0xD25A0
-    .global Update__26UiPurchaseQuantitySelector
-    .thumb_func
-Update__26UiPurchaseQuantitySelector:
-    .incbin "baserom_us.gba", 0xD2678, 0xD27E0 - 0xD2678
-    .global Hide__26UiPurchaseQuantitySelector
-    .thumb_func
-Hide__26UiPurchaseQuantitySelector:
-    .incbin "baserom_us.gba", 0xD27E0, 0xD288C - 0xD27E0
-    .global SetShopMessageText
-    .thumb_func
-SetShopMessageText:
-    .incbin "baserom_us.gba", 0xD288C, 0xD28D8 - 0xD288C
-    .global SetShopDescriptionText
-    .thumb_func
-SetShopDescriptionText:
-    .incbin "baserom_us.gba", 0xD28D8, 0xD295C - 0xD28D8
     .global __27InitializedGameMenuItemIcon
     .thumb_func
 __27InitializedGameMenuItemIcon:
