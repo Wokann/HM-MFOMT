@@ -192,7 +192,15 @@ struct GameEventState {
     /* +8B.7 */ u32 elli_and_doctor_rival_wedding_routing_state : 1;
     /* +8C.0 */ u32 ann_and_cliff_rival_wedding_routing_state : 1;
     u32 : 31;
-    u8 unk_90[0xA0 - 0x90];
+    u8 unk_90[0x9C - 0x90];
+    /* +9C.0 */ u32 anniversary_ring_obtained : 1;
+    /* +9C.1 */ u32 ten_million_steps_ring_obtained : 1;
+    /* +9C.2 */ u32 birthday_ring_obtained : 1;
+    /* +9C.3 */ u32 wedding_ring_obtained : 1;
+    /* +9C.4 */ u32 mailbox_ring_obtained : 1;
+    /* +9C.5 */ u32 starry_night_ring_obtained : 1;
+    /* +9C.6 */ u32 winter_thanksgiving_ring_obtained : 1;
+    u32 : 25;
 };
 
 #endif // EVENT_STATE_HH
