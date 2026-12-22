@@ -36,7 +36,13 @@ __vt_12AActorEntity:
     .incbin "baserom_jp.gba", 0xEE8C8, 0xEE904 - 0xEE8C8
     .global __vt_22EntitySpriteController
 __vt_22EntitySpriteController:
-    .incbin "baserom_jp.gba", 0xEE904, 0xF0660 - 0xEE904
+    .incbin "baserom_jp.gba", 0xEE904, 0xEE918 - 0xEE904
+    .global __vt_18HarvestSpriteActor
+__vt_18HarvestSpriteActor:
+    .incbin "baserom_jp.gba", 0xEE918, 0xEE954 - 0xEE918
+    .global __vt_23HarvestSpriteController
+__vt_23HarvestSpriteController:
+    .incbin "baserom_jp.gba", 0xEE954, 0xF0660 - 0xEE954
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -73,5 +79,11 @@ __vt_12AActorEntity:
     .incbin "baserom_us.gba", 0xEEDB8, 0xEEDF4 - 0xEEDB8
     .global __vt_22EntitySpriteController
 __vt_22EntitySpriteController:
-    .incbin "baserom_us.gba", 0xEEDF4, 0xF0B60 - 0xEEDF4
+    .incbin "baserom_us.gba", 0xEEDF4, 0xEEE08 - 0xEEDF4
+    .global __vt_18HarvestSpriteActor
+__vt_18HarvestSpriteActor:
+    .incbin "baserom_us.gba", 0xEEE08, 0xEEE44 - 0xEEE08
+    .global __vt_23HarvestSpriteController
+__vt_23HarvestSpriteController:
+    .incbin "baserom_us.gba", 0xEEE44, 0xF0B60 - 0xEEE44
 .endif

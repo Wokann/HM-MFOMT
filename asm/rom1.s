@@ -1,36 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x32DE4, 0x33B68 - 0x32DE4
-    .global __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm
-    .thumb_func
-__18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm:
-    .incbin "baserom_jp.gba", 0x33B68, 0x33BE4 - 0x33B68
-    .word gHarvestSpriteCharacterIds
-    .word gHarvestSpriteInitialAnimations
-    .incbin "baserom_jp.gba", 0x33BEC, 0x33D4C - 0x33BEC
-    .word gHarvestSpriteDialogueScripts
-    .incbin "baserom_jp.gba", 0x33D50, 0x33D64 - 0x33D50
-    .global HasNoAvailableHarvestSpriteWorkTarget
-    .thumb_func
-HasNoAvailableHarvestSpriteWorkTarget:
-    .incbin "baserom_jp.gba", 0x33D64, 0x33DC4 - 0x33D64
-    .global SetEntityUiResource
-    .thumb_func
-SetEntityUiResource:
-    .incbin "baserom_jp.gba", 0x33DC4, 0x33F50 - 0x33DC4
-    .word gHarvestSpriteWanderTimings
-    .incbin "baserom_jp.gba", 0x33F54, 0x3449C - 0x33F54
-    .word gEntityUiAnimationLookupTable
-    .incbin "baserom_jp.gba", 0x344A0, 0x34B84 - 0x344A0
-    .word gHarvestSpriteWorkExperienceChances
-    .incbin "baserom_jp.gba", 0x34B88, 0x34CDC - 0x34B88
-    .word gHarvestSpritePaletteKinds
-    .incbin "baserom_jp.gba", 0x34CE0, 0x34CE4 - 0x34CE0
-    .word gHarvestSpriteEffectAnimations
-    .incbin "baserom_jp.gba", 0x34CE8, 0x34E84 - 0x34CE8
-    .word gHarvestSpriteEffectAnimations
-    .incbin "baserom_jp.gba", 0x34E88, 0x34F24 - 0x34E88
+    .incbin "baserom_jp.gba", 0x34EAC, 0x34F24 - 0x34EAC
     .word gChildScheduleData
     .incbin "baserom_jp.gba", 0x34F28, 0x35C94 - 0x34F28
     .global PauseNpcNearLocation
@@ -3631,7 +3602,19 @@ HasFoundTeleportStone__C14MineFloorState:
     .word gSpringMineBuriedItemCodes
     .word gSpringMineRockItemWeights
     .word gSpringMineRockItemCodes
-    .incbin "baserom_jp.gba", 0xA2EA8, 0xA306C - 0xA2EA8
+    .incbin "baserom_jp.gba", 0xA2EA8, 0xA2F10 - 0xA2EA8
+    .global GetFriendship__C3Npc
+    .thumb_func
+GetFriendship__C3Npc:
+    .incbin "baserom_jp.gba", 0xA2F10, 0xA2F3C - 0xA2F10
+    .global SetLocation__3NpcRC13ActorLocation
+    .thumb_func
+SetLocation__3NpcRC13ActorLocation:
+    .incbin "baserom_jp.gba", 0xA2F3C, 0xA2FB0 - 0xA2F3C
+    .global SetChangedLocation__3Npc
+    .thumb_func
+SetChangedLocation__3Npc:
+    .incbin "baserom_jp.gba", 0xA2FB0, 0xA306C - 0xA2FB0
     .global GetLove__C8Bachelor
     .thumb_func
 GetLove__C8Bachelor:
@@ -3643,9 +3626,69 @@ GetRivalEventCount__C8Bachelor:
     .global GetDaysSinceRivalEvent__C8Bachelor
     .thumb_func
 GetDaysSinceRivalEvent__C8Bachelor:
-    .incbin "baserom_jp.gba", 0xA3088, 0xA3460 - 0xA3088
+    .incbin "baserom_jp.gba", 0xA3088, 0xA3230 - 0xA3088
+    .global GetCurrentTask__C13HarvestSprite
+    .thumb_func
+GetCurrentTask__C13HarvestSprite:
+    .incbin "baserom_jp.gba", 0xA3230, 0xA3238 - 0xA3230
+    .global GetWorkDaysLeft__C13HarvestSprite
+    .thumb_func
+GetWorkDaysLeft__C13HarvestSprite:
+    .incbin "baserom_jp.gba", 0xA3238, 0xA3240 - 0xA3238
+    .global GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task
+    .thumb_func
+GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task:
+    .incbin "baserom_jp.gba", 0xA3240, 0xA3270 - 0xA3240
+    .global AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski
+    .thumb_func
+AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski:
+    .incbin "baserom_jp.gba", 0xA3270, 0xA3330 - 0xA3270
+    .global TaskDayUpdate__13HarvestSprite
+    .thumb_func
+TaskDayUpdate__13HarvestSprite:
+    .incbin "baserom_jp.gba", 0xA3330, 0xA339C - 0xA3330
+    .global method_0809E7C8__13HarvestSpritePCv
+    .thumb_func
+method_0809E7C8__13HarvestSpritePCv:
+    .incbin "baserom_jp.gba", 0xA339C, 0xA33A4 - 0xA339C
+    .global method_0809E7D0__13HarvestSpritePCv
+    .thumb_func
+method_0809E7D0__13HarvestSpritePCv:
+    .incbin "baserom_jp.gba", 0xA33A4, 0xA33AC - 0xA33A4
+    .global SetWorkMovementState__13HarvestSpriteRC26HarvestSpriteWorkStateData
+    .thumb_func
+SetWorkMovementState__13HarvestSpriteRC26HarvestSpriteWorkStateData:
+    .incbin "baserom_jp.gba", 0xA33AC, 0xA33B8 - 0xA33AC
+    .global SetWorkTargetState__13HarvestSpriteRC26HarvestSpriteWorkStateData
+    .thumb_func
+SetWorkTargetState__13HarvestSpriteRC26HarvestSpriteWorkStateData:
+    .incbin "baserom_jp.gba", 0xA33B8, 0xA33C4 - 0xA33B8
+    .global method_0809E7F0__13HarvestSpriteRC26HarvestSpriteWorkStateData
+    .thumb_func
+method_0809E7F0__13HarvestSpriteRC26HarvestSpriteWorkStateData:
+    .incbin "baserom_jp.gba", 0xA33C4, 0xA33D0 - 0xA33C4
+    .global SetReturningHomeState__13HarvestSpritePCv
+    .thumb_func
+SetReturningHomeState__13HarvestSpritePCv:
+    .incbin "baserom_jp.gba", 0xA33D0, 0xA33D8 - 0xA33D0
+    .global InitializeHarvestSpriteHutLocation__FP13ActorLocationUi
+    .thumb_func
+InitializeHarvestSpriteHutLocation__FP13ActorLocationUi:
+    .incbin "baserom_jp.gba", 0xA33D8, 0xA3460 - 0xA33D8
     .word gHarvestSpriteHutPositions
-    .incbin "baserom_jp.gba", 0xA3464, 0xA363C - 0xA3464
+    .incbin "baserom_jp.gba", 0xA3464, 0xA353C - 0xA3464
+    .global HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget
+    .thumb_func
+HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget:
+    .incbin "baserom_jp.gba", 0xA353C, 0xA355C - 0xA353C
+    .global SetHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUiRC23HarvestSpriteWorkTarget
+    .thumb_func
+SetHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUiRC23HarvestSpriteWorkTarget:
+    .incbin "baserom_jp.gba", 0xA355C, 0xA3568 - 0xA355C
+    .global ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi
+    .thumb_func
+ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi:
+    .incbin "baserom_jp.gba", 0xA3568, 0xA363C - 0xA3568
     .word gText_CharacterName_Empty
     .incbin "baserom_jp.gba", 0xA3640, 0xA369C - 0xA3640
     .word gText_CharacterName_Empty
@@ -3689,7 +3732,11 @@ GetCharacterName__C13NpcCollectionUi:
     .word gCharacterNameEntries
     .incbin "baserom_jp.gba", 0xA4B7C, 0xA4BCC - 0xA4B7C
     .word gCharacterNameEntries
-    .incbin "baserom_jp.gba", 0xA4BD0, 0xA4FD4 - 0xA4BD0
+    .incbin "baserom_jp.gba", 0xA4BD0, 0xA4F70 - 0xA4BD0
+    .global GetNpcLocation__C13NpcCollectionUi
+    .thumb_func
+GetNpcLocation__C13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA4F70, 0xA4FD4 - 0xA4F70
     .global GetPartnerCharacterId__C13NpcCollection
     .thumb_func
 GetPartnerCharacterId__C13NpcCollection:
@@ -3701,7 +3748,11 @@ CreateChild__13NpcCollectionRC8GameDate:
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
-    .incbin "baserom_jp.gba", 0xA5478, 0xA5618 - 0xA5478
+    .incbin "baserom_jp.gba", 0xA5478, 0xA55B0 - 0xA5478
+    .global GetHarvestSpriteByIndex__13NpcCollectionUi
+    .thumb_func
+GetHarvestSpriteByIndex__13NpcCollectionUi:
+    .incbin "baserom_jp.gba", 0xA55B0, 0xA5618 - 0xA55B0
     .global GetChild__13NpcCollection
     .thumb_func
 GetChild__13NpcCollection:
@@ -4445,7 +4496,11 @@ RefreshLeft__19ActorMovementBounds:
     .global RefreshRight__19ActorMovementBounds
     .thumb_func
 RefreshRight__19ActorMovementBounds:
-    .incbin "baserom_jp.gba", 0xB0650, 0xB071C - 0xB0650
+    .incbin "baserom_jp.gba", 0xB0650, 0xB06C8 - 0xB0650
+    .global Empty__19ActorMovementBounds
+    .thumb_func
+Empty__19ActorMovementBounds:
+    .incbin "baserom_jp.gba", 0xB06C8, 0xB071C - 0xB06C8
     .global ClipAgainstBox__19ActorMovementBoundsRC3BoxUi
     .thumb_func
 ClipAgainstBox__19ActorMovementBoundsRC3BoxUi:
@@ -5408,36 +5463,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x32F70, 0x33CF4 - 0x32F70
-    .global __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm
-    .thumb_func
-__18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm:
-    .incbin "baserom_us.gba", 0x33CF4, 0x33D70 - 0x33CF4
-    .word gHarvestSpriteCharacterIds
-    .word gHarvestSpriteInitialAnimations
-    .incbin "baserom_us.gba", 0x33D78, 0x33ED8 - 0x33D78
-    .word gHarvestSpriteDialogueScripts
-    .incbin "baserom_us.gba", 0x33EDC, 0x33EF0 - 0x33EDC
-    .global HasNoAvailableHarvestSpriteWorkTarget
-    .thumb_func
-HasNoAvailableHarvestSpriteWorkTarget:
-    .incbin "baserom_us.gba", 0x33EF0, 0x33F50 - 0x33EF0
-    .global SetEntityUiResource
-    .thumb_func
-SetEntityUiResource:
-    .incbin "baserom_us.gba", 0x33F50, 0x340DC - 0x33F50
-    .word gHarvestSpriteWanderTimings
-    .incbin "baserom_us.gba", 0x340E0, 0x34628 - 0x340E0
-    .word gEntityUiAnimationLookupTable
-    .incbin "baserom_us.gba", 0x3462C, 0x34D10 - 0x3462C
-    .word gHarvestSpriteWorkExperienceChances
-    .incbin "baserom_us.gba", 0x34D14, 0x34E68 - 0x34D14
-    .word gHarvestSpritePaletteKinds
-    .incbin "baserom_us.gba", 0x34E6C, 0x34E70 - 0x34E6C
-    .word gHarvestSpriteEffectAnimations
-    .incbin "baserom_us.gba", 0x34E74, 0x35010 - 0x34E74
-    .word gHarvestSpriteEffectAnimations
-    .incbin "baserom_us.gba", 0x35014, 0x350B0 - 0x35014
+    .incbin "baserom_us.gba", 0x35038, 0x350B0 - 0x35038
     .word gChildScheduleData
     .incbin "baserom_us.gba", 0x350B4, 0x35E20 - 0x350B4
     .global PauseNpcNearLocation
@@ -9045,7 +9071,19 @@ HasFoundTeleportStone__C14MineFloorState:
     .word gSpringMineBuriedItemCodes
     .word gSpringMineRockItemWeights
     .word gSpringMineRockItemCodes
-    .incbin "baserom_us.gba", 0xA3468, 0xA362C - 0xA3468
+    .incbin "baserom_us.gba", 0xA3468, 0xA34D0 - 0xA3468
+    .global GetFriendship__C3Npc
+    .thumb_func
+GetFriendship__C3Npc:
+    .incbin "baserom_us.gba", 0xA34D0, 0xA34FC - 0xA34D0
+    .global SetLocation__3NpcRC13ActorLocation
+    .thumb_func
+SetLocation__3NpcRC13ActorLocation:
+    .incbin "baserom_us.gba", 0xA34FC, 0xA3570 - 0xA34FC
+    .global SetChangedLocation__3Npc
+    .thumb_func
+SetChangedLocation__3Npc:
+    .incbin "baserom_us.gba", 0xA3570, 0xA362C - 0xA3570
     .global GetLove__C8Bachelor
     .thumb_func
 GetLove__C8Bachelor:
@@ -9057,9 +9095,69 @@ GetRivalEventCount__C8Bachelor:
     .global GetDaysSinceRivalEvent__C8Bachelor
     .thumb_func
 GetDaysSinceRivalEvent__C8Bachelor:
-    .incbin "baserom_us.gba", 0xA3648, 0xA3A20 - 0xA3648
+    .incbin "baserom_us.gba", 0xA3648, 0xA37F0 - 0xA3648
+    .global GetCurrentTask__C13HarvestSprite
+    .thumb_func
+GetCurrentTask__C13HarvestSprite:
+    .incbin "baserom_us.gba", 0xA37F0, 0xA37F8 - 0xA37F0
+    .global GetWorkDaysLeft__C13HarvestSprite
+    .thumb_func
+GetWorkDaysLeft__C13HarvestSprite:
+    .incbin "baserom_us.gba", 0xA37F8, 0xA3800 - 0xA37F8
+    .global GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task
+    .thumb_func
+GetTaskExp__C13HarvestSpriteQ213HarvestSprite4Task:
+    .incbin "baserom_us.gba", 0xA3800, 0xA3830 - 0xA3800
+    .global AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski
+    .thumb_func
+AddTaskExp__13HarvestSpriteQ213HarvestSprite4Taski:
+    .incbin "baserom_us.gba", 0xA3830, 0xA38F0 - 0xA3830
+    .global TaskDayUpdate__13HarvestSprite
+    .thumb_func
+TaskDayUpdate__13HarvestSprite:
+    .incbin "baserom_us.gba", 0xA38F0, 0xA395C - 0xA38F0
+    .global method_0809E7C8__13HarvestSpritePCv
+    .thumb_func
+method_0809E7C8__13HarvestSpritePCv:
+    .incbin "baserom_us.gba", 0xA395C, 0xA3964 - 0xA395C
+    .global method_0809E7D0__13HarvestSpritePCv
+    .thumb_func
+method_0809E7D0__13HarvestSpritePCv:
+    .incbin "baserom_us.gba", 0xA3964, 0xA396C - 0xA3964
+    .global SetWorkMovementState__13HarvestSpriteRC26HarvestSpriteWorkStateData
+    .thumb_func
+SetWorkMovementState__13HarvestSpriteRC26HarvestSpriteWorkStateData:
+    .incbin "baserom_us.gba", 0xA396C, 0xA3978 - 0xA396C
+    .global SetWorkTargetState__13HarvestSpriteRC26HarvestSpriteWorkStateData
+    .thumb_func
+SetWorkTargetState__13HarvestSpriteRC26HarvestSpriteWorkStateData:
+    .incbin "baserom_us.gba", 0xA3978, 0xA3984 - 0xA3978
+    .global method_0809E7F0__13HarvestSpriteRC26HarvestSpriteWorkStateData
+    .thumb_func
+method_0809E7F0__13HarvestSpriteRC26HarvestSpriteWorkStateData:
+    .incbin "baserom_us.gba", 0xA3984, 0xA3990 - 0xA3984
+    .global SetReturningHomeState__13HarvestSpritePCv
+    .thumb_func
+SetReturningHomeState__13HarvestSpritePCv:
+    .incbin "baserom_us.gba", 0xA3990, 0xA3998 - 0xA3990
+    .global InitializeHarvestSpriteHutLocation__FP13ActorLocationUi
+    .thumb_func
+InitializeHarvestSpriteHutLocation__FP13ActorLocationUi:
+    .incbin "baserom_us.gba", 0xA3998, 0xA3A20 - 0xA3998
     .word gHarvestSpriteHutPositions
-    .incbin "baserom_us.gba", 0xA3A24, 0xA3BFC - 0xA3A24
+    .incbin "baserom_us.gba", 0xA3A24, 0xA3AFC - 0xA3A24
+    .global HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget
+    .thumb_func
+HasHarvestSpriteWorkTarget__FPC23HarvestSpriteWorkTargetRC23HarvestSpriteWorkTarget:
+    .incbin "baserom_us.gba", 0xA3AFC, 0xA3B1C - 0xA3AFC
+    .global SetHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUiRC23HarvestSpriteWorkTarget
+    .thumb_func
+SetHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUiRC23HarvestSpriteWorkTarget:
+    .incbin "baserom_us.gba", 0xA3B1C, 0xA3B28 - 0xA3B1C
+    .global ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi
+    .thumb_func
+ClearHarvestSpriteWorkTarget__FP23HarvestSpriteWorkTargetUi:
+    .incbin "baserom_us.gba", 0xA3B28, 0xA3BFC - 0xA3B28
     .word gText_CharacterName_Empty
     .incbin "baserom_us.gba", 0xA3C00, 0xA3C5C - 0xA3C00
     .word gText_CharacterName_Empty
@@ -9103,7 +9201,11 @@ GetCharacterName__C13NpcCollectionUi:
     .word gCharacterNameEntries
     .incbin "baserom_us.gba", 0xA513C, 0xA518C - 0xA513C
     .word gCharacterNameEntries
-    .incbin "baserom_us.gba", 0xA5190, 0xA5594 - 0xA5190
+    .incbin "baserom_us.gba", 0xA5190, 0xA5530 - 0xA5190
+    .global GetNpcLocation__C13NpcCollectionUi
+    .thumb_func
+GetNpcLocation__C13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5530, 0xA5594 - 0xA5530
     .global GetPartnerCharacterId__C13NpcCollection
     .thumb_func
 GetPartnerCharacterId__C13NpcCollection:
@@ -9115,7 +9217,11 @@ CreateChild__13NpcCollectionRC8GameDate:
     .global GetBachelor__13NpcCollectionUi
     .thumb_func
 GetBachelor__13NpcCollectionUi:
-    .incbin "baserom_us.gba", 0xA5A38, 0xA5BD8 - 0xA5A38
+    .incbin "baserom_us.gba", 0xA5A38, 0xA5B70 - 0xA5A38
+    .global GetHarvestSpriteByIndex__13NpcCollectionUi
+    .thumb_func
+GetHarvestSpriteByIndex__13NpcCollectionUi:
+    .incbin "baserom_us.gba", 0xA5B70, 0xA5BD8 - 0xA5B70
     .global GetChild__13NpcCollection
     .thumb_func
 GetChild__13NpcCollection:
@@ -9859,7 +9965,11 @@ RefreshLeft__19ActorMovementBounds:
     .global RefreshRight__19ActorMovementBounds
     .thumb_func
 RefreshRight__19ActorMovementBounds:
-    .incbin "baserom_us.gba", 0xB0C10, 0xB0CDC - 0xB0C10
+    .incbin "baserom_us.gba", 0xB0C10, 0xB0C88 - 0xB0C10
+    .global Empty__19ActorMovementBounds
+    .thumb_func
+Empty__19ActorMovementBounds:
+    .incbin "baserom_us.gba", 0xB0C88, 0xB0CDC - 0xB0C88
     .global ClipAgainstBox__19ActorMovementBoundsRC3BoxUi
     .thumb_func
 ClipAgainstBox__19ActorMovementBoundsRC3BoxUi:
