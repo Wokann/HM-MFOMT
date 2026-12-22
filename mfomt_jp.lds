@@ -153,6 +153,8 @@ SECTIONS
         src/frisbee.o(.text);
         src/horse_race.o(.text);
         src/horse_race_medal_exchange.o(.text);
+        src/resource_archive.o(.text);
+        src/resource_handle.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -208,6 +210,8 @@ SECTIONS
         asm/rom2_actors.o(.rodata);
         src/font_decimal.o(.rodata);
         src/font_draw.o(.rodata);
+        asm/rom2_ui.o(.rodata);
+        src/resource_archive.o(.rodata);
         asm/rom2.o(.rodata);
         src/crt0_data.o(.rodata);
         src/main.o(.rodata);

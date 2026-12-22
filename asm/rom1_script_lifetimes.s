@@ -13,7 +13,11 @@ _._15UiTextRowOutput:
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
     .word gHorseRacePrizeCatalog
-    .incbin "baserom_jp.gba", 0xE98D0, 0xEACD4 - 0xE98D0
+    .incbin "baserom_jp.gba", 0xE98D0, 0xE99C8 - 0xE98D0
+    .global _._22IndexedResourceArchive
+    .thumb_func
+_._22IndexedResourceArchive:
+    .incbin "baserom_jp.gba", 0xE99C8, 0xEACD4 - 0xE99C8
     .word gResourceSpritePackedCellSizes
     .incbin "baserom_jp.gba", 0xEACD8, 0xEB65C - 0xEACD8
     .word gText_LinkCommunication_Waiting
@@ -62,7 +66,11 @@ _._15UiTextRowOutput:
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC
     .word gHorseRacePrizeCatalog
-    .incbin "baserom_us.gba", 0xE9DC0, 0xEB1C4 - 0xE9DC0
+    .incbin "baserom_us.gba", 0xE9DC0, 0xE9EB8 - 0xE9DC0
+    .global _._22IndexedResourceArchive
+    .thumb_func
+_._22IndexedResourceArchive:
+    .incbin "baserom_us.gba", 0xE9EB8, 0xEB1C4 - 0xE9EB8
     .word gResourceSpritePackedCellSizes
     .incbin "baserom_us.gba", 0xEB1C8, 0xEBB4C - 0xEB1C8
     .word gText_LinkCommunication_Waiting

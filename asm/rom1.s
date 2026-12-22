@@ -1,38 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global __22IndexedResourceArchivePCv
-    .thumb_func
-__22IndexedResourceArchivePCv:
-    .incbin "baserom_jp.gba", 0x610C0, 0x61184 - 0x610C0
-    .global GetGroupData__C22IndexedResourceArchiveUi
-    .thumb_func
-GetGroupData__C22IndexedResourceArchiveUi:
-    .incbin "baserom_jp.gba", 0x61184, 0x61218 - 0x61184
-    .global __21IndexedResourceHandleP23IndexedResourceProviderUii
-    .thumb_func
-__21IndexedResourceHandleP23IndexedResourceProviderUii:
-    .incbin "baserom_jp.gba", 0x61218, 0x61244 - 0x61218
-    .global InitializeIndexedResourceHandle
-    .thumb_func
-InitializeIndexedResourceHandle:
-    .incbin "baserom_jp.gba", 0x61244, 0x61254 - 0x61244
-    .global ResolveIndexedResourceHandle
-    .thumb_func
-ResolveIndexedResourceHandle:
-    .incbin "baserom_jp.gba", 0x61254, 0x61288 - 0x61254
-    .global WouldIndexedResourceHandleWrap
-    .thumb_func
-WouldIndexedResourceHandleWrap:
-    .incbin "baserom_jp.gba", 0x61288, 0x612E4 - 0x61288
-    .global UpdateIndexedResourceHandle
-    .thumb_func
-UpdateIndexedResourceHandle:
-    .incbin "baserom_jp.gba", 0x612E4, 0x61390 - 0x612E4
-    .global DrawIndexedResourceSprites
-    .thumb_func
-DrawIndexedResourceSprites:
-    .incbin "baserom_jp.gba", 0x61390, 0x6217C - 0x61390
+    .incbin "baserom_jp.gba", 0x61740, 0x6217C - 0x61740
     .word gText_IntroScene_MotherName
     .word gText_IntroScene_MotherTravelGreeting
     .incbin "baserom_jp.gba", 0x62184, 0x621B8 - 0x62184
@@ -4748,38 +4717,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global __22IndexedResourceArchivePCv
-    .thumb_func
-__22IndexedResourceArchivePCv:
-    .incbin "baserom_us.gba", 0x61448, 0x6150C - 0x61448
-    .global GetGroupData__C22IndexedResourceArchiveUi
-    .thumb_func
-GetGroupData__C22IndexedResourceArchiveUi:
-    .incbin "baserom_us.gba", 0x6150C, 0x615A0 - 0x6150C
-    .global __21IndexedResourceHandleP23IndexedResourceProviderUii
-    .thumb_func
-__21IndexedResourceHandleP23IndexedResourceProviderUii:
-    .incbin "baserom_us.gba", 0x615A0, 0x615CC - 0x615A0
-    .global InitializeIndexedResourceHandle
-    .thumb_func
-InitializeIndexedResourceHandle:
-    .incbin "baserom_us.gba", 0x615CC, 0x615DC - 0x615CC
-    .global ResolveIndexedResourceHandle
-    .thumb_func
-ResolveIndexedResourceHandle:
-    .incbin "baserom_us.gba", 0x615DC, 0x61610 - 0x615DC
-    .global WouldIndexedResourceHandleWrap
-    .thumb_func
-WouldIndexedResourceHandleWrap:
-    .incbin "baserom_us.gba", 0x61610, 0x6166C - 0x61610
-    .global UpdateIndexedResourceHandle
-    .thumb_func
-UpdateIndexedResourceHandle:
-    .incbin "baserom_us.gba", 0x6166C, 0x61718 - 0x6166C
-    .global DrawIndexedResourceSprites
-    .thumb_func
-DrawIndexedResourceSprites:
-    .incbin "baserom_us.gba", 0x61718, 0x62504 - 0x61718
+    .incbin "baserom_us.gba", 0x61AC8, 0x62504 - 0x61AC8
     .word gText_IntroScene_MotherName
     .word gText_IntroScene_MotherTravelGreeting
     .incbin "baserom_us.gba", 0x6250C, 0x62540 - 0x6250C
