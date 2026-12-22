@@ -1,48 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x85898, 0x85A40 - 0x85898
-    .word gCommonIndexedResourceArchive
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_jp.gba", 0x85A48, 0x85B78 - 0x85A48
-    .word gSpecialMerchantRecordPlayerArchive
-    .incbin "baserom_jp.gba", 0x85B7C, 0x85BAC - 0x85B7C
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_jp.gba", 0x85BB0, 0x85BC0 - 0x85BB0
-    .word gText_SpecialMerchantShop_RecordPlayerDescription
-    .incbin "baserom_jp.gba", 0x85BC4, 0x85E18 - 0x85BC4
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_jp.gba", 0x85E1C, 0x85E20 - 0x85E1C
-    .word gText_SpecialMerchantShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x85E24, 0x85EBC - 0x85E24
-    .word gText_SpecialMerchantShop_InventoryFull
-    .incbin "baserom_jp.gba", 0x85EC0, 0x8608C - 0x85EC0
-    .word gText_SpecialMerchantShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x86098, 0x86110 - 0x86098
-    .word gText_SpecialMerchantShop_InventoryFull
-    .incbin "baserom_jp.gba", 0x86114, 0x86148 - 0x86114
-    .word gText_SpecialMerchantShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x8614C, 0x8617C - 0x8614C
-    .word gText_SpecialMerchantShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x86180, 0x8620C - 0x86180
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_jp.gba", 0x86210, 0x86214 - 0x86210
-    .word gText_SpecialMerchantShop_RecordPlayerDelivery
-    .incbin "baserom_jp.gba", 0x86218, 0x86278 - 0x86218
-    .word gText_SpecialMerchantShop_PurchaseCompleteShort
-    .incbin "baserom_jp.gba", 0x8627C, 0x862C0 - 0x8627C
-    .word gText_SpecialMerchantShop_ArticleDelivery
-    .incbin "baserom_jp.gba", 0x862C4, 0x862E8 - 0x862C4
-    .word gText_SpecialMerchantShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x862EC, 0x863CC - 0x862EC
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_jp.gba", 0x863D0, 0x863DC - 0x863D0
-    .word gText_SpecialMerchantShop_ArticleDelivery
-    .incbin "baserom_jp.gba", 0x863E0, 0x86408 - 0x863E0
-    .word gText_SpecialMerchantShop_PurchaseCompleteShort
-    .incbin "baserom_jp.gba", 0x8640C, 0x8660C - 0x8640C
+    .incbin "baserom_jp.gba", 0x86544, 0x8660C - 0x86544
     .word gBeachCafeShopMenu
     .incbin "baserom_jp.gba", 0x86610, 0x867B0 - 0x86610
     .word gCommonIndexedResourceArchive
@@ -3784,48 +3743,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x85CE8, 0x85E90 - 0x85CE8
-    .word gCommonIndexedResourceArchive
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_us.gba", 0x85E98, 0x85FC8 - 0x85E98
-    .word gSpecialMerchantRecordPlayerArchive
-    .incbin "baserom_us.gba", 0x85FCC, 0x85FFC - 0x85FCC
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_us.gba", 0x86000, 0x86010 - 0x86000
-    .word gText_SpecialMerchantShop_RecordPlayerDescription
-    .incbin "baserom_us.gba", 0x86014, 0x86268 - 0x86014
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_us.gba", 0x8626C, 0x86270 - 0x8626C
-    .word gText_SpecialMerchantShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x86274, 0x8630C - 0x86274
-    .word gText_SpecialMerchantShop_InventoryFull
-    .incbin "baserom_us.gba", 0x86310, 0x864DC - 0x86310
-    .word gText_SpecialMerchantShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x864E8, 0x86560 - 0x864E8
-    .word gText_SpecialMerchantShop_InventoryFull
-    .incbin "baserom_us.gba", 0x86564, 0x86598 - 0x86564
-    .word gText_SpecialMerchantShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x8659C, 0x865CC - 0x8659C
-    .word gText_SpecialMerchantShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x865D0, 0x8665C - 0x865D0
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_us.gba", 0x86660, 0x86664 - 0x86660
-    .word gText_SpecialMerchantShop_RecordPlayerDelivery
-    .incbin "baserom_us.gba", 0x86668, 0x866C8 - 0x86668
-    .word gText_SpecialMerchantShop_PurchaseCompleteShort
-    .incbin "baserom_us.gba", 0x866CC, 0x86710 - 0x866CC
-    .word gText_SpecialMerchantShop_ArticleDelivery
-    .incbin "baserom_us.gba", 0x86714, 0x86738 - 0x86714
-    .word gText_SpecialMerchantShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x8673C, 0x8681C - 0x8673C
-    .word gSpecialMerchantShopCatalog
-    .incbin "baserom_us.gba", 0x86820, 0x8682C - 0x86820
-    .word gText_SpecialMerchantShop_ArticleDelivery
-    .incbin "baserom_us.gba", 0x86830, 0x86858 - 0x86830
-    .word gText_SpecialMerchantShop_PurchaseCompleteShort
-    .incbin "baserom_us.gba", 0x8685C, 0x86A5C - 0x8685C
+    .incbin "baserom_us.gba", 0x86994, 0x86A5C - 0x86994
     .word gBeachCafeShopMenu
     .incbin "baserom_us.gba", 0x86A60, 0x86C00 - 0x86A60
     .word gCommonIndexedResourceArchive

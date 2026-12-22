@@ -51,6 +51,7 @@ extern struct MinigamePauseBannerArchive const gMinigamePauseBannerArchive;
 extern struct MinigameStartBannerArchive const gMinigameStartBannerArchive;
 extern struct NavigationArrowArchive const gUiNavigationArrowArchive;
 extern struct ObjectIconsArchive const gCommonIndexedResourceArchive;
+extern struct SpecialMerchantRecordPlayerArchive const gSpecialMerchantRecordPlayerArchive;
 EXTERN_C_END
 
 #endif // RESOURCE_ARCHIVE_RECORDS_H

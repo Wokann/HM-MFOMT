@@ -1,19 +1,53 @@
 #ifndef SCENE_SPECIAL_MERCHANT_SHOP_HH
 #define SCENE_SPECIAL_MERCHANT_SHOP_HH
 
-#include "prelude.h"
+#include "scene.hh"
+#include "smart_ptr.hh"
+
+struct GameStateSaveImage;
+#include "shop_common.hh"
+#include "utility/fixed_str.hh"
+
+#pragma interface "scene_special_merchant_shop.hh"
+
+struct SpecialMerchantShopSceneCore;
+
+struct SpecialMerchantShopScene : AScene {
+    SpecialMerchantShopScene(SceneTransitionOwner next, GameStateSaveImage * image);
+    virtual ~SpecialMerchantShopScene();
+    virtual SceneTransitionOwner Run();
+
+    SmartPtr<SpecialMerchantShopSceneCore> core;
+    SceneTransitionOwner continuation;
+};
+
+struct SpecialMerchantShopSceneCore : ShopScreenCore {
+    SpecialMerchantShopSceneCore(GameStateSaveImage * image);
+    virtual ~SpecialMerchantShopSceneCore();
+    void DrawCatalog();
+    void UpdateDescription(u32 selection);
+    void Run();
+
+    i32 phase;
+    bool has_purchased;
+    // Native RAM capacity: 99 content bytes followed by the terminating NUL.
+    FixedStr<99> description;
+};
+
+// Member order releases the continuation before this owned core.
+#pragma interface "scene_special_merchant_shop.hh"
+
+struct SpecialMerchantShopCatalogEntry
+{
+    u32 item_id;
+    u32 price;
+};
 
 // The original entry at index 10 is handled as a Record Player rather than
 // as an ArticleUi item.  Its first word is a catalog sentinel, not a tool ID.
 enum
 {
     SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL = 10,
-};
-
-struct SpecialMerchantShopCatalogEntry
-{
-    u32 item_id;
-    u32 price;
 };
 
 extern SpecialMerchantShopCatalogEntry const gSpecialMerchantShopCatalog[];

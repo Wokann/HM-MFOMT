@@ -173,6 +173,7 @@ SECTIONS
         src/scene_inn_shop.o(.text);
         src/scene_won_shop.o(.text);
         src/scene_winery_shop.o(.text);
+        src/scene_special_merchant_shop.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
