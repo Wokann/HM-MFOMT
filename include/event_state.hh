@@ -134,17 +134,17 @@ struct GameEventState {
     u32 rick_child_injury_event_state : 2;
     u32 gray_child_injury_event_state : 2;
     u32 barley_foal_offer_event_state : 2;
-    u32 barley_horse_year_evaluation_event_state : 2;
+    u8 barley_horse_year_evaluation_event_state : 2;
     u32 festival_horse_race_power_berry_obtained : 1;
     u32 frisbee_tournament_power_berry_obtained : 1;
     u32 : 5; // +23 bit 5 through +24 bit 1: untouched padding.
     u32 days_since_failed_horse_year_evaluation : 7;
-    u32 barley_replacement_foal_event_state : 2;
-    u32 unknown_001 : 2;
-    u32 unknown_002 : 2;
+    u8 barley_replacement_foal_event_state : 2;
+    u8 unknown_001 : 2;
+    u8 unknown_002 : 2;
     u32 festival_day_announcement_event_state : 2;
-    u32 player_collapse_recovery_event_state : 2;
-    u32 rick_and_popuri_rush_to_sick_lillia_event_state : 2;
+    u8 player_collapse_recovery_event_state : 2;
+    u8 rick_and_popuri_rush_to_sick_lillia_event_state : 2;
     u32 rick_and_popuri_sick_lillia_followup_state : 1;
     u32 lillia_reads_rods_letter_event_state : 2;
     u32 rick_confronts_kai_about_popuri_event_state : 2;
@@ -421,17 +421,17 @@ struct GameEventState {
     u32 starry_night_doctor_invitation_handled : 1; // Preserved by the native constructor.
     u32 starry_night_rick_invitation_handled : 1; // Preserved by the native constructor.
     u32 starry_night_gray_invitation_handled : 1; // Preserved by the native constructor.
-    u32 starry_night_popuri_household_event_state : 2;
-    u32 starry_night_ann_household_event_state : 2;
-    u32 starry_night_elli_household_event_state : 2;
-    u32 starry_night_karen_household_event_state : 2;
-    u32 starry_night_mary_household_event_state : 2;
-    u32 starry_night_farmhouse_spouse_event_state : 2;
-    u32 starry_night_kai_event_state : 2;
-    u32 starry_night_cliff_event_state : 2;
-    u32 starry_night_doctor_event_state : 2;
-    u32 starry_night_rick_event_state : 2;
-    u32 starry_night_gray_event_state : 2;
+    u16 starry_night_popuri_household_event_state : 2;
+    u16 starry_night_ann_household_event_state : 2;
+    u16 starry_night_elli_household_event_state : 2;
+    u16 starry_night_karen_household_event_state : 2;
+    u16 starry_night_mary_household_event_state : 2;
+    u16 starry_night_farmhouse_spouse_event_state : 2;
+    u16 starry_night_kai_event_state : 2;
+    u16 starry_night_cliff_event_state : 2;
+    u16 starry_night_doctor_event_state : 2;
+    u16 starry_night_rick_event_state : 2;
+    u16 starry_night_gray_event_state : 2;
     u32 thomas_stocking_delivery_event_state : 2;
     u32 thomas_stocking_gift_selection : 3;
     u32 new_years_eve_noodle_festival_event_state : 2;
