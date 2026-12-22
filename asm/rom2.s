@@ -54,7 +54,13 @@ __vt_16InnShopSceneCore:
     .incbin "baserom_jp.gba", 0xEFCAC, 0xEFCB8 - 0xEFCAC
     .global __vt_12InnShopScene
 __vt_12InnShopScene:
-    .incbin "baserom_jp.gba", 0xEFCB8, 0xF0660 - 0xEFCB8
+    .incbin "baserom_jp.gba", 0xEFCB8, 0xEFCC8 - 0xEFCB8
+    .global __vt_16WonShopSceneCore
+__vt_16WonShopSceneCore:
+    .incbin "baserom_jp.gba", 0xEFCC8, 0xEFCD4 - 0xEFCC8
+    .global __vt_12WonShopScene
+__vt_12WonShopScene:
+    .incbin "baserom_jp.gba", 0xEFCD4, 0xF0660 - 0xEFCD4
 .else
     .global __vt_10ScrollMenu
 __vt_10ScrollMenu:
@@ -109,5 +115,11 @@ __vt_16InnShopSceneCore:
     .incbin "baserom_us.gba", 0xF01AC, 0xF01B8 - 0xF01AC
     .global __vt_12InnShopScene
 __vt_12InnShopScene:
-    .incbin "baserom_us.gba", 0xF01B8, 0xF0B60 - 0xF01B8
+    .incbin "baserom_us.gba", 0xF01B8, 0xF01C8 - 0xF01B8
+    .global __vt_16WonShopSceneCore
+__vt_16WonShopSceneCore:
+    .incbin "baserom_us.gba", 0xF01C8, 0xF01D4 - 0xF01C8
+    .global __vt_12WonShopScene
+__vt_12WonShopScene:
+    .incbin "baserom_us.gba", 0xF01D4, 0xF0B60 - 0xF01D4
 .endif

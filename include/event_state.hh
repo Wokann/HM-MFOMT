@@ -157,7 +157,8 @@ struct GameEventState {
     u8 unk_78[0x88 - 0x78];
     u32 : 4;
     /* +88.4 */ u32 jewel_of_truth_from_festival_horse_race_prize_exchange_collected : 1;
-    u32 : 7;
+    /* +88.5 */ u32 jewel_of_truth_purchased_from_won : 1;
+    u32 : 6;
     /* +89.4 */ u32 golden_lumber_was_on_farm_at_day_start : 1;
     u32 : 15;
     /* +8B.4 */ u32 rick_and_karen_rival_wedding_routing_state : 1;

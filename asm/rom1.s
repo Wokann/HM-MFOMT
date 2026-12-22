@@ -1,46 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x840A8, 0x84124 - 0x840A8
-    .word gWonShopCatalog
-    .incbin "baserom_jp.gba", 0x84128, 0x84150 - 0x84128
-    .word gWonShopCatalog
-    .incbin "baserom_jp.gba", 0x84154, 0x84250 - 0x84154
-    .word gCommonIndexedResourceArchive
-    .word gWonShopCatalog
-    .incbin "baserom_jp.gba", 0x84258, 0x84724 - 0x84258
-    .word gWonShopCatalog
-    .incbin "baserom_jp.gba", 0x84728, 0x847F8 - 0x84728
-    .word gText_WonShop_ToolCapacityFull
-    .incbin "baserom_jp.gba", 0x847FC, 0x849F8 - 0x847FC
-    .word gText_WonShop_ItemCapacityFull
-    .incbin "baserom_jp.gba", 0x849FC, 0x84A08 - 0x849FC
-    .word gText_WonShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_jp.gba", 0x84A14, 0x84AA8 - 0x84A14
-    .word gText_WonShop_Delivery
-    .incbin "baserom_jp.gba", 0x84AAC, 0x84AB8 - 0x84AAC
-    .word gText_WonShop_DeliveryMultiple
-    .incbin "baserom_jp.gba", 0x84ABC, 0x84B90 - 0x84ABC
-    .word gText_WonShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x84B94, 0x84BC4 - 0x84B94
-    .word gText_WonShop_InsufficientGold
-    .incbin "baserom_jp.gba", 0x84BC8, 0x84BFC - 0x84BC8
-    .word gText_WonShop_PurchaseMorePrompt
-    .incbin "baserom_jp.gba", 0x84C00, 0x84C34 - 0x84C00
-    .word gText_WonShop_NoPurchase
-    .incbin "baserom_jp.gba", 0x84C38, 0x84C68 - 0x84C38
-    .word gText_WonShop_NoAdditionalPurchase
-    .incbin "baserom_jp.gba", 0x84C6C, 0x84D28 - 0x84C6C
-    .word gWonShopCatalog
-    .incbin "baserom_jp.gba", 0x84D2C, 0x84DCC - 0x84D2C
-    .word gText_WonShop_Delivery_2
-    .incbin "baserom_jp.gba", 0x84DD0, 0x84DDC - 0x84DD0
-    .word gText_WonShop_DeliveryMultiple_2
-    .incbin "baserom_jp.gba", 0x84DE0, 0x84E08 - 0x84DE0
-    .word gText_WonShop_PurchaseComplete
-    .incbin "baserom_jp.gba", 0x84E0C, 0x85234 - 0x84E0C
+    .incbin "baserom_jp.gba", 0x84F60, 0x85234 - 0x84F60
     .word gCommonIndexedResourceArchive
     .word gWineryShopCatalog
     .incbin "baserom_jp.gba", 0x8523C, 0x85354 - 0x8523C
@@ -3850,46 +3811,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x84508, 0x84584 - 0x84508
-    .word gWonShopCatalog
-    .incbin "baserom_us.gba", 0x84588, 0x845B0 - 0x84588
-    .word gWonShopCatalog
-    .incbin "baserom_us.gba", 0x845B4, 0x846B0 - 0x845B4
-    .word gCommonIndexedResourceArchive
-    .word gWonShopCatalog
-    .incbin "baserom_us.gba", 0x846B8, 0x84B84 - 0x846B8
-    .word gWonShopCatalog
-    .incbin "baserom_us.gba", 0x84B88, 0x84C58 - 0x84B88
-    .word gText_WonShop_ToolCapacityFull
-    .incbin "baserom_us.gba", 0x84C5C, 0x84E58 - 0x84C5C
-    .word gText_WonShop_ItemCapacityFull
-    .incbin "baserom_us.gba", 0x84E5C, 0x84E68 - 0x84E5C
-    .word gText_WonShop_BlankLinePair
-    .word gShopCommonOwnedQuantityLabelTextRef
-    .word gShopCommonQuantitySuffixTextRef
-    .incbin "baserom_us.gba", 0x84E74, 0x84F08 - 0x84E74
-    .word gText_WonShop_Delivery
-    .incbin "baserom_us.gba", 0x84F0C, 0x84F18 - 0x84F0C
-    .word gText_WonShop_DeliveryMultiple
-    .incbin "baserom_us.gba", 0x84F1C, 0x84FF0 - 0x84F1C
-    .word gText_WonShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x84FF4, 0x85024 - 0x84FF4
-    .word gText_WonShop_InsufficientGold
-    .incbin "baserom_us.gba", 0x85028, 0x8505C - 0x85028
-    .word gText_WonShop_PurchaseMorePrompt
-    .incbin "baserom_us.gba", 0x85060, 0x85094 - 0x85060
-    .word gText_WonShop_NoPurchase
-    .incbin "baserom_us.gba", 0x85098, 0x850C8 - 0x85098
-    .word gText_WonShop_NoAdditionalPurchase
-    .incbin "baserom_us.gba", 0x850CC, 0x85188 - 0x850CC
-    .word gWonShopCatalog
-    .incbin "baserom_us.gba", 0x8518C, 0x8522C - 0x8518C
-    .word gText_WonShop_Delivery
-    .incbin "baserom_us.gba", 0x85230, 0x8523C - 0x85230
-    .word gText_WonShop_DeliveryMultiple
-    .incbin "baserom_us.gba", 0x85240, 0x85268 - 0x85240
-    .word gText_WonShop_PurchaseComplete
-    .incbin "baserom_us.gba", 0x8526C, 0x85694 - 0x8526C
+    .incbin "baserom_us.gba", 0x853C0, 0x85694 - 0x853C0
     .word gCommonIndexedResourceArchive
     .word gWineryShopCatalog
     .incbin "baserom_us.gba", 0x8569C, 0x857B4 - 0x8569C
