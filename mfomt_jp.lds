@@ -87,6 +87,7 @@ SECTIONS
         src/entity.o(.text);
         src/animal_actor.o(.text);
         src/player_actor.o(.text);
+        src/entity_actor.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

@@ -1,93 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x322C0, 0x3230C - 0x322C0
-    .global __12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi
-    .thumb_func
-__12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi:
-    .incbin "baserom_jp.gba", 0x3230C, 0x3234C - 0x3230C
-    .global SetLocation__12AActorEntityRC13ActorLocation
-    .thumb_func
-SetLocation__12AActorEntityRC13ActorLocation:
-    .incbin "baserom_jp.gba", 0x3234C, 0x323A0 - 0x3234C
-    .global GetLocation__C12AActorEntity
-    .thumb_func
-GetLocation__C12AActorEntity:
-    .incbin "baserom_jp.gba", 0x323A0, 0x323C8 - 0x323A0
-    .global SetAnimFacing__12AActorEntityUi
-    .thumb_func
-SetAnimFacing__12AActorEntityUi:
-    .incbin "baserom_jp.gba", 0x323C8, 0x323E0 - 0x323C8
-    .global SetAnim__12AActorEntityUi
-    .thumb_func
-SetAnim__12AActorEntityUi:
-    .incbin "baserom_jp.gba", 0x323E0, 0x32538 - 0x323E0
-    .global StartActorXMotion
-    .thumb_func
-StartActorXMotion:
-    .incbin "baserom_jp.gba", 0x32538, 0x3256C - 0x32538
-    .global StartActorYMotion
-    .thumb_func
-StartActorYMotion:
-    .incbin "baserom_jp.gba", 0x3256C, 0x325A0 - 0x3256C
-    .global IsActorAxisMotionComplete
-    .thumb_func
-IsActorAxisMotionComplete:
-    .incbin "baserom_jp.gba", 0x325A0, 0x325B4 - 0x325A0
-    .global StartActorSpriteEffect
-    .thumb_func
-StartActorSpriteEffect:
-    .incbin "baserom_jp.gba", 0x325B4, 0x325F8 - 0x325B4
-    .global StopActorSpriteEffect
-    .thumb_func
-StopActorSpriteEffect:
-    .incbin "baserom_jp.gba", 0x325F8, 0x32610 - 0x325F8
-    .global SetActorAuxRenderProfile
-    .thumb_func
-SetActorAuxRenderProfile:
-    .incbin "baserom_jp.gba", 0x32610, 0x3263C - 0x32610
-    .global GetBox__C12AActorEntity
-    .thumb_func
-GetBox__C12AActorEntity:
-    .incbin "baserom_jp.gba", 0x3263C, 0x3265C - 0x3263C
-    .global UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext
-    .thumb_func
-UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext:
-    .incbin "baserom_jp.gba", 0x3265C, 0x326E8 - 0x3265C
-    .global vfunc_34__12AActorEntity
-    .thumb_func
-vfunc_34__12AActorEntity:
-    .incbin "baserom_jp.gba", 0x326E8, 0x326EC - 0x326E8
-    .global __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib
-    .thumb_func
-__22EntitySpriteControllerP12AActorEntityUiUiUiUiUib:
-    .incbin "baserom_jp.gba", 0x326EC, 0x32790 - 0x326EC
-    .global __22EntitySpriteControllerP12AActorEntityUiPCiUiUiUiUib
-    .thumb_func
-__22EntitySpriteControllerP12AActorEntityUiPCiUiUiUiUib:
-    .incbin "baserom_jp.gba", 0x32790, 0x3283C - 0x32790
-    .global Update__22EntitySpriteController
-    .thumb_func
-Update__22EntitySpriteController:
-    .incbin "baserom_jp.gba", 0x3283C, 0x328C0 - 0x3283C
-    .global Draw__22EntitySpriteControllerRC17EntityDrawContext
-    .thumb_func
-Draw__22EntitySpriteControllerRC17EntityDrawContext:
-    .incbin "baserom_jp.gba", 0x328C0, 0x32994 - 0x328C0
-    .word gEntitySpriteEffectOffsets
-    .incbin "baserom_jp.gba", 0x32998, 0x32B30 - 0x32998
-    .global GetActorSpritePriorityMode
-    .thumb_func
-GetActorSpritePriorityMode:
-    .incbin "baserom_jp.gba", 0x32B30, 0x32B64 - 0x32B30
-    .global __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord
-    .thumb_func
-__23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord:
-    .incbin "baserom_jp.gba", 0x32B64, 0x32D70 - 0x32B64
-    .global SetEventScript__12AActorEntityi
-    .thumb_func
-SetEventScript__12AActorEntityi:
-    .incbin "baserom_jp.gba", 0x32D70, 0x33B68 - 0x32D70
+    .incbin "baserom_jp.gba", 0x32DE4, 0x33B68 - 0x32DE4
     .global __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm
     .thumb_func
 __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm:
@@ -4002,7 +3916,11 @@ QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTile
     .global UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc
     .thumb_func
 UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc:
-    .incbin "baserom_jp.gba", 0xA95B8, 0xA9674 - 0xA95B8
+    .incbin "baserom_jp.gba", 0xA95B8, 0xA9614 - 0xA95B8
+    .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiPCiUib
+    .thumb_func
+__22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiPCiUib:
+    .incbin "baserom_jp.gba", 0xA9614, 0xA9674 - 0xA9614
     .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib
     .thumb_func
 __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib:
@@ -5490,93 +5408,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x3244C, 0x32498 - 0x3244C
-    .global __12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi
-    .thumb_func
-__12AActorEntityP14GameObjectBaseRC13ActorLocationUiUi:
-    .incbin "baserom_us.gba", 0x32498, 0x324D8 - 0x32498
-    .global SetLocation__12AActorEntityRC13ActorLocation
-    .thumb_func
-SetLocation__12AActorEntityRC13ActorLocation:
-    .incbin "baserom_us.gba", 0x324D8, 0x3252C - 0x324D8
-    .global GetLocation__C12AActorEntity
-    .thumb_func
-GetLocation__C12AActorEntity:
-    .incbin "baserom_us.gba", 0x3252C, 0x32554 - 0x3252C
-    .global SetAnimFacing__12AActorEntityUi
-    .thumb_func
-SetAnimFacing__12AActorEntityUi:
-    .incbin "baserom_us.gba", 0x32554, 0x3256C - 0x32554
-    .global SetAnim__12AActorEntityUi
-    .thumb_func
-SetAnim__12AActorEntityUi:
-    .incbin "baserom_us.gba", 0x3256C, 0x326C4 - 0x3256C
-    .global StartActorXMotion
-    .thumb_func
-StartActorXMotion:
-    .incbin "baserom_us.gba", 0x326C4, 0x326F8 - 0x326C4
-    .global StartActorYMotion
-    .thumb_func
-StartActorYMotion:
-    .incbin "baserom_us.gba", 0x326F8, 0x3272C - 0x326F8
-    .global IsActorAxisMotionComplete
-    .thumb_func
-IsActorAxisMotionComplete:
-    .incbin "baserom_us.gba", 0x3272C, 0x32740 - 0x3272C
-    .global StartActorSpriteEffect
-    .thumb_func
-StartActorSpriteEffect:
-    .incbin "baserom_us.gba", 0x32740, 0x32784 - 0x32740
-    .global StopActorSpriteEffect
-    .thumb_func
-StopActorSpriteEffect:
-    .incbin "baserom_us.gba", 0x32784, 0x3279C - 0x32784
-    .global SetActorAuxRenderProfile
-    .thumb_func
-SetActorAuxRenderProfile:
-    .incbin "baserom_us.gba", 0x3279C, 0x327C8 - 0x3279C
-    .global GetBox__C12AActorEntity
-    .thumb_func
-GetBox__C12AActorEntity:
-    .incbin "baserom_us.gba", 0x327C8, 0x327E8 - 0x327C8
-    .global UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext
-    .thumb_func
-UpdateWhileSuspended__12AActorEntityRC19EntityUpdateContext:
-    .incbin "baserom_us.gba", 0x327E8, 0x32874 - 0x327E8
-    .global vfunc_34__12AActorEntity
-    .thumb_func
-vfunc_34__12AActorEntity:
-    .incbin "baserom_us.gba", 0x32874, 0x32878 - 0x32874
-    .global __22EntitySpriteControllerP12AActorEntityUiUiUiUiUib
-    .thumb_func
-__22EntitySpriteControllerP12AActorEntityUiUiUiUiUib:
-    .incbin "baserom_us.gba", 0x32878, 0x3291C - 0x32878
-    .global __22EntitySpriteControllerP12AActorEntityUiPCiUiUiUiUib
-    .thumb_func
-__22EntitySpriteControllerP12AActorEntityUiPCiUiUiUiUib:
-    .incbin "baserom_us.gba", 0x3291C, 0x329C8 - 0x3291C
-    .global Update__22EntitySpriteController
-    .thumb_func
-Update__22EntitySpriteController:
-    .incbin "baserom_us.gba", 0x329C8, 0x32A4C - 0x329C8
-    .global Draw__22EntitySpriteControllerRC17EntityDrawContext
-    .thumb_func
-Draw__22EntitySpriteControllerRC17EntityDrawContext:
-    .incbin "baserom_us.gba", 0x32A4C, 0x32B20 - 0x32A4C
-    .word gEntitySpriteEffectOffsets
-    .incbin "baserom_us.gba", 0x32B24, 0x32CBC - 0x32B24
-    .global GetActorSpritePriorityMode
-    .thumb_func
-GetActorSpritePriorityMode:
-    .incbin "baserom_us.gba", 0x32CBC, 0x32CF0 - 0x32CBC
-    .global __23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord
-    .thumb_func
-__23ScriptVisualEffectActorP10GameObjectP30GameSceneControllerActorRecord:
-    .incbin "baserom_us.gba", 0x32CF0, 0x32EFC - 0x32CF0
-    .global SetEventScript__12AActorEntityi
-    .thumb_func
-SetEventScript__12AActorEntityi:
-    .incbin "baserom_us.gba", 0x32EFC, 0x33CF4 - 0x32EFC
+    .incbin "baserom_us.gba", 0x32F70, 0x33CF4 - 0x32F70
     .global __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm
     .thumb_func
 __18HarvestSpriteActorP10GameObjectUiP13NpcCollectionP4Farm:
@@ -9498,7 +9330,11 @@ QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTile
     .global UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc
     .thumb_func
 UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc:
-    .incbin "baserom_us.gba", 0xA9B78, 0xA9C34 - 0xA9B78
+    .incbin "baserom_us.gba", 0xA9B78, 0xA9BD4 - 0xA9B78
+    .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiPCiUib
+    .thumb_func
+__22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiPCiUib:
+    .incbin "baserom_us.gba", 0xA9BD4, 0xA9C34 - 0xA9BD4
     .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib
     .thumb_func
 __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib:

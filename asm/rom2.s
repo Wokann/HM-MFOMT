@@ -24,7 +24,19 @@ __vt_15PlayerActorBase:
     .incbin "baserom_jp.gba", 0xEE7BC, 0xEE86C - 0xEE7BC
     .global __vt_22GameSceneIndexedSprite
 __vt_22GameSceneIndexedSprite:
-    .incbin "baserom_jp.gba", 0xEE86C, 0xF0660 - 0xEE86C
+    .incbin "baserom_jp.gba", 0xEE86C, 0xEE878 - 0xEE86C
+    .global __vt_23ScriptVisualEffectActor
+__vt_23ScriptVisualEffectActor:
+    .incbin "baserom_jp.gba", 0xEE878, 0xEE8B4 - 0xEE878
+    .global __vt_29DefaultEntitySpriteController
+__vt_29DefaultEntitySpriteController:
+    .incbin "baserom_jp.gba", 0xEE8B4, 0xEE8C8 - 0xEE8B4
+    .global __vt_12AActorEntity
+__vt_12AActorEntity:
+    .incbin "baserom_jp.gba", 0xEE8C8, 0xEE904 - 0xEE8C8
+    .global __vt_22EntitySpriteController
+__vt_22EntitySpriteController:
+    .incbin "baserom_jp.gba", 0xEE904, 0xF0660 - 0xEE904
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -49,5 +61,17 @@ __vt_15PlayerActorBase:
     .incbin "baserom_us.gba", 0xEECAC, 0xEED5C - 0xEECAC
     .global __vt_22GameSceneIndexedSprite
 __vt_22GameSceneIndexedSprite:
-    .incbin "baserom_us.gba", 0xEED5C, 0xF0B60 - 0xEED5C
+    .incbin "baserom_us.gba", 0xEED5C, 0xEED68 - 0xEED5C
+    .global __vt_23ScriptVisualEffectActor
+__vt_23ScriptVisualEffectActor:
+    .incbin "baserom_us.gba", 0xEED68, 0xEEDA4 - 0xEED68
+    .global __vt_29DefaultEntitySpriteController
+__vt_29DefaultEntitySpriteController:
+    .incbin "baserom_us.gba", 0xEEDA4, 0xEEDB8 - 0xEEDA4
+    .global __vt_12AActorEntity
+__vt_12AActorEntity:
+    .incbin "baserom_us.gba", 0xEEDB8, 0xEEDF4 - 0xEEDB8
+    .global __vt_22EntitySpriteController
+__vt_22EntitySpriteController:
+    .incbin "baserom_us.gba", 0xEEDF4, 0xF0B60 - 0xEEDF4
 .endif
