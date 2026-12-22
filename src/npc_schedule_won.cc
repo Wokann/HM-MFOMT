@@ -1,13 +1,44 @@
+#include "constants/calendar.h"
+#include "constants/entities.h"
+#include "constants/weather.h"
 #include "npc_schedule_won.hh"
+#include "game_state.hh"
 
-extern char const gWonScheduleBadAlloc[] = "bad_alloc";
+extern "C" u32 SelectWonSchedule(GameStateSaveImage const * context)
+{
+    GameStateSaveImage const & save = *context;
+    GameDayDate date(save.clock.calendar);
+    u8 season = date.season;
+    u8 day = date.day;
+    u32 spouse = save.npcs.GetSpouseCharacterId();
+    if (spouse == ENTITY_WON) {
+        if (save.clock.weather_today == WEATHER_TYPHOON || save.clock.weather_today == WEATHER_SNOWSTORM)
+            return 2;
+        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+            if (season == SEASON_FALL && day == DAY_13)
+                return 3;
+            return 4;
+        }
+        return 5;
+    }
+    return 1;
+}
 
 extern "C" WonScheduleData const gWonScheduleData = {
     // descriptor
-    { SelectWonSchedule, ARRAY_COUNT(gWonScheduleData.table_choices), gWonScheduleData.table_choices },
+    {
+        SelectWonSchedule,
+        ARRAY_COUNT(gWonScheduleData.table_choices),
+        gWonScheduleData.table_choices,
+    },
     // table_choices
     {
-        nullptr, &gWonScheduleData.table_storage[3], &gWonScheduleData.table_storage[0], &gWonScheduleData.table_storage[4], &gWonScheduleData.table_storage[1], &gWonScheduleData.table_storage[2],
+        nullptr,
+        &gWonScheduleData.table_storage[3],
+        &gWonScheduleData.table_storage[0],
+        &gWonScheduleData.table_storage[4],
+        &gWonScheduleData.table_storage[1],
+        &gWonScheduleData.table_storage[2],
     },
     // table_storage
     {
@@ -19,33 +50,33 @@ extern "C" WonScheduleData const gWonScheduleData = {
     },
     // entries_0
     {
-        { 0, &gWonScheduleData.payload_storage[1] },   /* 06:00 */
-        { 900, &gWonScheduleData.payload_storage[3] }, /* 21:00 */
+        { 0x00000000, &gWonScheduleData.payload_storage[1] },
+        { 0x00000384, &gWonScheduleData.payload_storage[3] },
     },
     // entries_1
     {
-        { 0, &gWonScheduleData.payload_storage[1] },   /* 06:00 */
-        { 900, &gWonScheduleData.payload_storage[3] }, /* 21:00 */
+        { 0x00000000, &gWonScheduleData.payload_storage[1] },
+        { 0x00000384, &gWonScheduleData.payload_storage[3] },
     },
     // entries_2
     {
-        { 0, &gWonScheduleData.payload_storage[0] },   /* 06:00 */
-        { 631, &gWonScheduleData.payload_storage[5] }, /* 16:31 */
-        { 654, &gWonScheduleData.payload_storage[6] }, /* 16:54 */
-        { 722, &gWonScheduleData.payload_storage[1] }, /* 18:02 */
-        { 901, &gWonScheduleData.payload_storage[3] }, /* 21:01 */
+        { 0x00000000, &gWonScheduleData.payload_storage[0] },
+        { 0x00000277, &gWonScheduleData.payload_storage[5] },
+        { 0x0000028E, &gWonScheduleData.payload_storage[6] },
+        { 0x000002D2, &gWonScheduleData.payload_storage[1] },
+        { 0x00000385, &gWonScheduleData.payload_storage[3] },
     },
     // entries_3
     {
-        { 0, &gWonScheduleData.payload_storage[0] },   /* 06:00 */
-        { 631, &gWonScheduleData.payload_storage[4] }, /* 16:31 */
+        { 0x00000000, &gWonScheduleData.payload_storage[0] },
+        { 0x00000277, &gWonScheduleData.payload_storage[4] },
     },
     // entries_4
     {
-        { 0, &gWonScheduleData.payload_storage[1] },    /* 06:00 */
-        { 300, &gWonScheduleData.payload_storage[2] },  /* 11:00 */
-        { 720, &gWonScheduleData.payload_storage[4] },  /* 18:00 */
-        { 1080, &gWonScheduleData.payload_storage[3] }, /* 00:00 */
+        { 0x00000000, &gWonScheduleData.payload_storage[1] },
+        { 0x0000012C, &gWonScheduleData.payload_storage[2] },
+        { 0x000002D0, &gWonScheduleData.payload_storage[4] },
+        { 0x00000438, &gWonScheduleData.payload_storage[3] },
     },
     // payload_storage
     {

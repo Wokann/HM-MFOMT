@@ -52,7 +52,13 @@ struct GameEventState {
     u32 : 18;
     /* +2A.2 */ u32 told_cliff_about_grape_harvest_job : 1;
     u32 : 13;
-    u8 unk_2C[0x34 - 0x2C];
+    u32 : 18;
+    /* +2E.2 */ u32 thomas_random_item_request_event_state : 2;
+    /* +2E.4 */ u32 thomas_random_item_requested_item_index : 4;
+    /* +2F.0 */ u32 thomas_random_item_request_choice : 1;
+    /* +2F.1 */ u32 thomas_random_item_request_delivery_state : 2;
+    u32 : 5;
+    u8 unk_30[0x34 - 0x30];
     u32 : 14;
     /* +35.6 */ u32 cliff_collapse_followup_event_state : 2;
     u32 : 2;

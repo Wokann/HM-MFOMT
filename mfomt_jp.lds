@@ -123,6 +123,9 @@ SECTIONS
         src/npc_schedule_basil.o(.text);
         src/npc_schedule_mary.o(.text);
         src/npc_schedule_anna.o(.text);
+        src/npc_schedule_won.o(.text);
+        src/npc_schedule_thomas.o(.text);
+        src/npc_schedule_elli.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

@@ -1,13 +1,35 @@
+#include "constants/calendar.h"
 #include "npc_schedule_elli.hh"
+#include "game_state.hh"
 
-extern char const gElliScheduleBadAlloc[] = "bad_alloc";
+extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
+{
+    GameDayDate date(save->clock.calendar);
+    u8 season = date.season;
+    u8 day = date.day;
+    u8 weekday = date.weekday;
+    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        return 3;
+    if (save->event_state.elli_and_doctor_rival_wedding_routing_state)
+        return 0;
+    if (weekday == DAY_OF_WEEK_WEDNESDAY)
+        return 2;
+    return 1;
+}
 
 extern "C" ElliScheduleData const gElliScheduleData = {
     // descriptor
-    { SelectElliSchedule, ARRAY_COUNT(gElliScheduleData.table_choices), gElliScheduleData.table_choices },
+    {
+        SelectElliSchedule,
+        ARRAY_COUNT(gElliScheduleData.table_choices),
+        gElliScheduleData.table_choices,
+    },
     // table_choices
     {
-        nullptr, &gElliScheduleData.table_storage[0], &gElliScheduleData.table_storage[1], &gElliScheduleData.table_storage[2],
+        nullptr,
+        &gElliScheduleData.table_storage[0],
+        &gElliScheduleData.table_storage[1],
+        &gElliScheduleData.table_storage[2],
     },
     // table_storage
     {
@@ -17,25 +39,25 @@ extern "C" ElliScheduleData const gElliScheduleData = {
     },
     // entries_0
     {
-        { 0, &gElliScheduleData.payload_storage[0] },   /* 06:00 */
-        { 180, &gElliScheduleData.payload_storage[1] }, /* 09:00 */
-        { 780, &gElliScheduleData.payload_storage[0] }, /* 19:00 */
+        { 0x00000000, &gElliScheduleData.payload_storage[0] },
+        { 0x000000B4, &gElliScheduleData.payload_storage[1] },
+        { 0x0000030C, &gElliScheduleData.payload_storage[0] },
     },
     // entries_1
     {
-        { 0, &gElliScheduleData.payload_storage[0] },   /* 06:00 */
-        { 180, &gElliScheduleData.payload_storage[2] }, /* 09:00 */
-        { 202, &gElliScheduleData.payload_storage[3] }, /* 09:22 */
-        { 420, &gElliScheduleData.payload_storage[4] }, /* 13:00 */
-        { 436, &gElliScheduleData.payload_storage[5] }, /* 13:16 */
-        { 600, &gElliScheduleData.payload_storage[6] }, /* 16:00 */
-        { 616, &gElliScheduleData.payload_storage[3] }, /* 16:16 */
-        { 780, &gElliScheduleData.payload_storage[7] }, /* 19:00 */
-        { 802, &gElliScheduleData.payload_storage[0] }, /* 19:22 */
+        { 0x00000000, &gElliScheduleData.payload_storage[0] },
+        { 0x000000B4, &gElliScheduleData.payload_storage[2] },
+        { 0x000000CA, &gElliScheduleData.payload_storage[3] },
+        { 0x000001A4, &gElliScheduleData.payload_storage[4] },
+        { 0x000001B4, &gElliScheduleData.payload_storage[5] },
+        { 0x00000258, &gElliScheduleData.payload_storage[6] },
+        { 0x00000268, &gElliScheduleData.payload_storage[3] },
+        { 0x0000030C, &gElliScheduleData.payload_storage[7] },
+        { 0x00000322, &gElliScheduleData.payload_storage[0] },
     },
     // entries_2
     {
-        { 0, &gElliScheduleData.payload_storage[0] }, /* 06:00 */
+        { 0x00000000, &gElliScheduleData.payload_storage[0] },
     },
     // payload_storage
     {
