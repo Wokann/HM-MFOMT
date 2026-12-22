@@ -7,7 +7,7 @@
 void EventScript_1136_TutorialEvent_CropFarmingInstructions(void)
 {
     int var_0;
-    ChangeMap(MAP_TUTORIAL_ANIMAL_FIELD, X(0), Y(0));
+    ChangeMap(MAP_TUTORIAL_CROP_FIELD, X(0), Y(0));
     SetEntityPosition(ENTITY_TUTORIAL_PLAYER, X(104), Y(32), FACING_DOWN);
     SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetTutorialFieldPlot(7, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_WEED, FIELD_STAGE_OBJECT);

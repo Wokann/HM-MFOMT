@@ -1,10 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectMapDataId
-    .thumb_func
-SelectMapDataId:
-    .incbin "baserom_jp.gba", 0x3A9E4, 0x3ACA4 - 0x3A9E4
     .global __22EntityAuxiliarySpritesP14GameObjectBase
     .thumb_func
 __22EntityAuxiliarySpritesP14GameObjectBase:
@@ -5219,10 +5215,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectMapDataId
-    .thumb_func
-SelectMapDataId:
-    .incbin "baserom_us.gba", 0x3AB70, 0x3AE30 - 0x3AB70
     .global __22EntityAuxiliarySpritesP14GameObjectBase
     .thumb_func
 __22EntityAuxiliarySpritesP14GameObjectBase:

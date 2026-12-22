@@ -1,0 +1,117 @@
+#include "map_selection.h"
+#include "constants/calendar.h"
+#include "constants/maps.h"
+
+u32 SelectMapDataId(i32 map, u32 season, u32 house, u32 coop, u32 barn)
+{
+    if (((u32)map - MAP_SPRING_MINE_FLOOR_0) <=
+        MAP_LAKE_MINE_FLOOR_255 - MAP_SPRING_MINE_FLOOR_0) {
+        u32 floor;
+        u32 mine_type; // 0: Spring Mine, 1: Lake Mine.
+        if (map > MAP_SPRING_MINE_FLOOR_255) {
+            floor = map - MAP_LAKE_MINE_FLOOR_0;
+            mine_type = 1;
+        } else {
+            floor = map - MAP_SPRING_MINE_FLOOR_0;
+            mine_type = 0;
+        }
+        if (floor == 0)
+            return MAP_DATA_MINE_STARTING_FLOOR;
+        if (floor == 9 && mine_type == 1)
+            return MAP_DATA_LAKE_MINE_UNDERGROUND_LAKE;
+        if (floor % 5 == 0)
+            return MAP_DATA_MINE_FLOOR_MULTIPLE_OF_FIVE;
+        if (floor % 3 == 0)
+            return MAP_DATA_MINE_FLOOR_MULTIPLE_OF_THREE;
+        return MAP_DATA_MINE_STANDARD_FLOOR;
+    }
+
+    switch (map) {
+    case MAP_FARM:
+        return season != SEASON_WINTER ? MAP_DATA_FARM : MAP_DATA_FARM_WINTER;
+    case MAP_ROSE_SQUARE:
+        return season != SEASON_WINTER ? MAP_DATA_ROSE_SQUARE : MAP_DATA_ROSE_SQUARE_WINTER;
+    case MAP_NORTH_SIDE_TOWN:
+        return season != SEASON_WINTER ? MAP_DATA_NORTH_SIDE_TOWN : MAP_DATA_NORTH_SIDE_TOWN_WINTER;
+    case MAP_SOUTH_SIDE_TOWN:
+        return season != SEASON_WINTER ? MAP_DATA_SOUTH_SIDE_TOWN : MAP_DATA_SOUTH_SIDE_TOWN_WINTER;
+    case MAP_MINERAL_BEACH:
+        return season != SEASON_WINTER ? MAP_DATA_MINERAL_BEACH : MAP_DATA_MINERAL_BEACH_WINTER;
+    case MAP_FOREST:
+        return season != SEASON_WINTER ? MAP_DATA_FOREST : MAP_DATA_FOREST_WINTER;
+    case MAP_BEHIND_CHURCH:
+        return season != SEASON_WINTER ? MAP_DATA_BEHIND_CHURCH : MAP_DATA_BEHIND_CHURCH_WINTER;
+    case MAP_MOTHERS_HILL_MIDDLE:
+        return season != SEASON_WINTER ? MAP_DATA_MOTHERS_HILL_MIDDLE : MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER;
+    case MAP_MOTHERS_HILL_SUMMIT:
+        return season != SEASON_WINTER ? MAP_DATA_MOTHERS_HILL_SUMMIT : MAP_DATA_MOTHERS_HILL_SUMMIT_WINTER;
+    case MAP_CHICKEN_COOP:
+        switch (coop) {
+        case 0: return MAP_DATA_CHICKEN_COOP;
+        case 1: return MAP_DATA_CHICKEN_COOP_UPGRADE_1;
+        }
+        break;
+    case MAP_BARN:
+        switch (barn) {
+        case 0: return MAP_DATA_BARN;
+        case 1: return MAP_DATA_BARN_UPGRADE_1;
+        }
+        break;
+    case MAP_FARMHOUSE:
+        switch (house) {
+        case 0: return MAP_DATA_FARMHOUSE;
+        case 1: return MAP_DATA_FARMHOUSE_UPGRADE_1;
+        case 2: return MAP_DATA_FARMHOUSE_UPGRADE_2;
+        }
+        break;
+    case MAP_AJA_WINERY_1F: return MAP_DATA_AJA_WINERY_1F;
+    case MAP_AJA_WINERY_2F: return MAP_DATA_AJA_WINERY_2F;
+    case MAP_AJA_WINERY_STORAGE_1F: return MAP_DATA_AJA_WINERY_STORAGE_1F;
+    case MAP_AJA_WINERY_STORAGE_B1F: return MAP_DATA_AJA_WINERY_STORAGE_B1F;
+    case MAP_INN_1F: return MAP_DATA_INN_1F;
+    case MAP_INN_BACK_ROOM: return MAP_DATA_INN_BACK_ROOM;
+    case MAP_INN_2F: return MAP_DATA_INN_2F;
+    case MAP_SUPERMARKET: return MAP_DATA_SUPERMARKET;
+    case MAP_SUPERMARKET_BACK_ROOM: return MAP_DATA_SUPERMARKET_BACK_ROOM;
+    case MAP_KAI_RESTAURANT: return MAP_DATA_KAI_RESTAURANT;
+    case MAP_ZACK_HOUSE: return MAP_DATA_ZACK_HOUSE;
+    case MAP_MINERAL_CLINIC_1F: return MAP_DATA_MINERAL_CLINIC_1F;
+    case MAP_MINERAL_CLINIC_2F: return MAP_DATA_MINERAL_CLINIC_2F;
+    case MAP_CHURCH: return MAP_DATA_CHURCH;
+    case MAP_LIBRARY_1F: return MAP_DATA_LIBRARY_1F;
+    case MAP_LIBRARY_2F: return MAP_DATA_LIBRARY_2F;
+    case MAP_BASIL_HOUSE_1F: return MAP_DATA_BASIL_HOUSE_1F;
+    case MAP_BASIL_HOUSE_2F: return MAP_DATA_BASIL_HOUSE_2F;
+    case MAP_HORSE_STABLE: return MAP_DATA_HORSE_STABLE;
+    case MAP_POULTRY_FARM_HOUSE_1F: return MAP_DATA_POULTRY_FARM_HOUSE_1F;
+    case MAP_POULTRY_FARM_HOUSE_2F: return MAP_DATA_POULTRY_FARM_HOUSE_2F;
+    case MAP_YODEL_RANCH_HOUSE_1F: return MAP_DATA_YODEL_RANCH_HOUSE_1F;
+    case MAP_YODEL_RANCH_HOUSE_2F: return MAP_DATA_YODEL_RANCH_HOUSE_2F;
+    case MAP_BLACKSMITH: return MAP_DATA_BLACKSMITH;
+    case MAP_GOTZ_HOUSE: return MAP_DATA_GOTZ_HOUSE;
+    case MAP_MAYOR_HOUSE: return MAP_DATA_MAYOR_HOUSE;
+    case MAP_ELLEN_HOUSE: return MAP_DATA_ELLEN_HOUSE;
+    case MAP_HARVEST_SPRITES_HUT: return MAP_DATA_HARVEST_SPRITES_HUT;
+    case MAP_MOUNTAIN_COTTAGE: return MAP_DATA_MOUNTAIN_COTTAGE;
+    case MAP_BEACH_HOUSE: return MAP_DATA_BEACH_HOUSE;
+    case MAP_TOWN_COTTAGE: return MAP_DATA_TOWN_COTTAGE;
+    case MAP_LAKE_MINE_ENTRANCE: return MAP_DATA_LAKE_MINE_ENTRANCE;
+    case MAP_TUTORIAL_CROP_FIELD: return MAP_DATA_TUTORIAL_CROP_FIELD;
+    case MAP_TUTORIAL_PASTURE: return MAP_DATA_TUTORIAL_PASTURE;
+    case MAP_TUTORIAL_CHICKEN_COOP: return MAP_DATA_TUTORIAL_CHICKEN_COOP;
+    case MAP_TUTORIAL_BARN: return MAP_DATA_TUTORIAL_BARN;
+    case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
+    case MAP_MOTHERS_HILL_SUMMIT_RAIN:
+    case MAP_MOTHERS_HILL_SUMMIT_SNOW:
+        return MAP_DATA_MOTHERS_HILL_SUMMIT;
+    case MAP_MOTHERS_HILL_SUMMIT_WINTER:
+        return MAP_DATA_MOTHERS_HILL_SUMMIT_WINTER;
+    case MAP_MFOMT_OPENING_PLAYER_HOME: return MAP_DATA_OPENING_PLAYER_HOME;
+    case MAP_MFOMT_OPENING_ADVERTISEMENT_MONTAGE_1: return MAP_DATA_OPENING_ADVERTISEMENT_MONTAGE_1;
+    case MAP_MFOMT_OPENING_ADVERTISEMENT_MONTAGE_2: return MAP_DATA_OPENING_ADVERTISEMENT_MONTAGE_2;
+    case MAP_MFOMT_OPENING_ADVERTISEMENT_MONTAGE_3: return MAP_DATA_OPENING_ADVERTISEMENT_MONTAGE_3;
+    case MAP_MFOMT_OPENING_ADVERTISEMENT_MONTAGE_4: return MAP_DATA_OPENING_ADVERTISEMENT_MONTAGE_4;
+    case MAP_MFOMT_OPENING_PHONE_CALL_SCENE: return MAP_DATA_OPENING_PHONE_CALL_SCENE;
+    }
+    return MAP_DATA_FARM;
+}

@@ -96,6 +96,7 @@ SECTIONS
         src/world_ambient_sprites.o(.text);
         src/world_ambient_entity_factory.o(.text);
         src/world_ambient_animation.o(.text);
+        src/map_selection.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
