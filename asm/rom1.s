@@ -1,10 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global SelectCliffSchedule
-    .thumb_func
-SelectCliffSchedule:
-    .incbin "baserom_jp.gba", 0x3DD60, 0x3DF94 - 0x3DD60
     .global SelectZackSchedule
     .thumb_func
 SelectZackSchedule:
@@ -5083,10 +5079,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global SelectCliffSchedule
-    .thumb_func
-SelectCliffSchedule:
-    .incbin "baserom_us.gba", 0x3E004, 0x3E238 - 0x3E004
     .global SelectZackSchedule
     .thumb_func
 SelectZackSchedule:

@@ -49,10 +49,15 @@ struct GameEventState {
     u32 : 17;
     /* +26.1 */ u32 player_collapse_recovery_event_state : 2;
     u32 : 13;
-    u8 unk_28[0x34 - 0x28];
+    u32 : 18;
+    /* +2A.2 */ u32 told_cliff_about_grape_harvest_job : 1;
+    u32 : 13;
+    u8 unk_2C[0x34 - 0x2C];
     u32 : 14;
     /* +35.6 */ u32 cliff_collapse_followup_event_state : 2;
-    u32 : 13;
+    u32 : 2;
+    /* +36.2 */ u32 cliff_leaves_mineral_town_event_state : 2;
+    u32 : 9;
     /* +37.5 */ u32 popuri_brings_customers_to_kais_beach_cafe_event_state : 2;
     u32 : 1;
     u8 unk_38[0x3C - 0x38];
@@ -100,7 +105,9 @@ struct GameEventState {
     /* +8B.4 */ u32 rick_and_karen_rival_wedding_routing_state : 1;
     /* +8B.5 */ u32 popuri_and_kai_rival_wedding_routing_state : 1;
     u32 : 2;
-    u8 unk_8C[0xA0 - 0x8C];
+    /* +8C.0 */ u32 ann_and_cliff_rival_wedding_routing_state : 1;
+    u32 : 31;
+    u8 unk_90[0xA0 - 0x90];
 };
 
 #endif // EVENT_STATE_HH
