@@ -276,7 +276,10 @@ __vt_29UiTextWindowTileUploadCommand:
     .incbin "baserom_jp.gba", 0xEF7B8, 0xEF7C8 - 0xEF7B8
     .global __vt_13ControlWidget
 __vt_13ControlWidget:
-    .incbin "baserom_jp.gba", 0xEF7C8, 0xF0660 - 0xEF7C8
+    .incbin "baserom_jp.gba", 0xEF7C8, 0xEF7F4 - 0xEF7C8
+    .global __vt_14MainMenuWidget
+__vt_14MainMenuWidget:
+    .incbin "baserom_jp.gba", 0xEF7F4, 0xF0660 - 0xEF7F4
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -553,5 +556,8 @@ __vt_29UiTextWindowTileUploadCommand:
     .incbin "baserom_us.gba", 0xEFCA8, 0xEFCB8 - 0xEFCA8
     .global __vt_13ControlWidget
 __vt_13ControlWidget:
-    .incbin "baserom_us.gba", 0xEFCB8, 0xF0B60 - 0xEFCB8
+    .incbin "baserom_us.gba", 0xEFCB8, 0xEFCE4 - 0xEFCB8
+    .global __vt_14MainMenuWidget
+__vt_14MainMenuWidget:
+    .incbin "baserom_us.gba", 0xEFCE4, 0xF0B60 - 0xEFCE4
 .endif

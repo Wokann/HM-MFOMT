@@ -1,11 +1,7 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x3C0E8, 0x3C234 - 0x3C0E8
-    .word gMenuEntryLabels
-    .incbin "baserom_jp.gba", 0x3C238, 0x3C644 - 0x3C238
-    .word gMenuEntryLabels
-    .incbin "baserom_jp.gba", 0x3C648, 0x3C92C - 0x3C648
+    .incbin "baserom_jp.gba", 0x3C6BC, 0x3C92C - 0x3C6BC
     .word gMapClockStatusHudSpriteArchive
     .word gCommonIndexedResourceArchive
     .incbin "baserom_jp.gba", 0x3C934, 0x3C93C - 0x3C934
@@ -5168,11 +5164,7 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x3C26C, 0x3C3B8 - 0x3C26C
-    .word gMenuEntryLabels
-    .incbin "baserom_us.gba", 0x3C3BC, 0x3C7C8 - 0x3C3BC
-    .word gMenuEntryLabels
-    .incbin "baserom_us.gba", 0x3C7CC, 0x3CA80 - 0x3C7CC
+    .incbin "baserom_us.gba", 0x3C840, 0x3CA80 - 0x3C840
     .word gMapClockStatusHudSpriteArchive
     .word gCommonIndexedResourceArchive
     .incbin "baserom_us.gba", 0x3CA88, 0x3CA90 - 0x3CA88

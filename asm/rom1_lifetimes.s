@@ -101,10 +101,17 @@ __21EventScrollingSpritesP10GameObjectb:
     .word gText_Fallback_Error
     .incbin "baserom_jp.gba", 0xE72DC, 0xE857C - 0xE72DC
     .word gFarmingTutorialScriptIds
-    .incbin "baserom_jp.gba", 0xE8580, 0xE8C70 - 0xE8580
+    .incbin "baserom_jp.gba", 0xE8580, 0xE8AD8 - 0xE8580
+    .global __12MainMenuData
+    .thumb_func
+__12MainMenuData:
+    .incbin "baserom_jp.gba", 0xE8AD8, 0xE8C70 - 0xE8AD8
     .word gMainMenuSpriteResourceArchive
     .incbin "baserom_jp.gba", 0xE8C74, 0xE8C78 - 0xE8C74
     .word gMenuEntryIds
+    .global _._12MainMenuData
+    .thumb_func
+_._12MainMenuData:
     .incbin "baserom_jp.gba", 0xE8C7C, 0xE95B8 - 0xE8C7C
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_jp.gba", 0xE95BC, 0xE98CC - 0xE95BC
@@ -246,10 +253,17 @@ __21EventScrollingSpritesP10GameObjectb:
     .word gText_Fallback_Error
     .incbin "baserom_us.gba", 0xE77CC, 0xE8A6C - 0xE77CC
     .word gFarmingTutorialScriptIds
-    .incbin "baserom_us.gba", 0xE8A70, 0xE9160 - 0xE8A70
+    .incbin "baserom_us.gba", 0xE8A70, 0xE8FC8 - 0xE8A70
+    .global __12MainMenuData
+    .thumb_func
+__12MainMenuData:
+    .incbin "baserom_us.gba", 0xE8FC8, 0xE9160 - 0xE8FC8
     .word gMainMenuSpriteResourceArchive
     .incbin "baserom_us.gba", 0xE9164, 0xE9168 - 0xE9164
     .word gMenuEntryIds
+    .global _._12MainMenuData
+    .thumb_func
+_._12MainMenuData:
     .incbin "baserom_us.gba", 0xE916C, 0xE9AA8 - 0xE916C
     .word gText_AnimalFestival_LivestockContestantNames
     .incbin "baserom_us.gba", 0xE9AAC, 0xE9DBC - 0xE9AAC

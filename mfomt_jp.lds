@@ -102,6 +102,7 @@ SECTIONS
         src/scene_text_variables.o(.text);
         src/farming_tutorial_transition.o(.text);
         src/ui_text_window.o(.text);
+        src/main_menu_widget.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -327,7 +328,8 @@ SECTIONS
         src/shop_common.o(.rodata);
         src/game_menu_panels.o(.rodata);
         src/game_menu.o(.rodata);
-        asm/after_game_menu.o(.rodata);
+        src/main_menu_widget.o(.rodata);
+        . = ALIGN(4);
     } > ROM = 0x00
 
     font_data_extend :
