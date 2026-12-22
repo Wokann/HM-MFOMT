@@ -1,45 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x5F96C, 0x5FB54 - 0x5F96C
-    .word gUiNavigationArrowArchive
-    .word gUiHandCursorArchive
-    .incbin "baserom_jp.gba", 0x5FB5C, 0x5FE38 - 0x5FB5C
-    .word gHorseRacePrizeCatalog
-    .incbin "baserom_jp.gba", 0x5FE3C, 0x5FFBC - 0x5FE3C
-    .word gHorseRacePrizeItemIds
-    .incbin "baserom_jp.gba", 0x5FFC0, 0x60070 - 0x5FFC0
-    .word gHorseRacePrizeItemIds
-    .incbin "baserom_jp.gba", 0x60074, 0x6007C - 0x60074
-    .word gHorseRacePrizeCatalog
-    .incbin "baserom_jp.gba", 0x60080, 0x6030C - 0x60080
-    .word gText_HorseRace_PrizeExchangePrompt
-    .word gText_HorseRace_PrizeExchangeYes
-    .word gText_HorseRace_PrizeExchangeNo
-    .incbin "baserom_jp.gba", 0x60318, 0x60328 - 0x60318
-    .word gText_HorseRace_PrizeExchangeComeAgain
-    .incbin "baserom_jp.gba", 0x6032C, 0x6033C - 0x6032C
-    .word gText_HorseRace_PrizeExchangeTakeYourTime
-    .incbin "baserom_jp.gba", 0x60340, 0x60368 - 0x60340
-    .word gText_HorseRace_PrizeSelectionConfirmation
-    .word gText_HorseRace_PrizeExchangeYes
-    .word gText_HorseRace_PrizeExchangeNo
-    .incbin "baserom_jp.gba", 0x60374, 0x6038C - 0x60374
-    .word gText_HorseRace_PrizeExchangeLeaveConfirmation
-    .incbin "baserom_jp.gba", 0x60390, 0x603B0 - 0x60390
-    .word gText_HorseRace_PrizeExchangeInsufficientMedals
-    .incbin "baserom_jp.gba", 0x603B4, 0x605EC - 0x603B4
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_jp.gba", 0x605F4, 0x605F8 - 0x605F4
-    .word gUiSharedPalette
-    .incbin "baserom_jp.gba", 0x605FC, 0x60610 - 0x605FC
-    .word gHorseRacePrizeExchangeCharacterCodes
-    .incbin "baserom_jp.gba", 0x60614, 0x60810 - 0x60614
-    .word gHorseRacePrizeCatalog
-    .incbin "baserom_jp.gba", 0x60814, 0x608B0 - 0x60814
-    .word gHorseRacePrizeCatalog
-    .incbin "baserom_jp.gba", 0x608B4, 0x610C0 - 0x608B4
     .global __22IndexedResourceArchivePCv
     .thumb_func
 __22IndexedResourceArchivePCv:
@@ -4787,45 +4748,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x5FCF0, 0x5FED8 - 0x5FCF0
-    .word gUiNavigationArrowArchive
-    .word gUiHandCursorArchive
-    .incbin "baserom_us.gba", 0x5FEE0, 0x601BC - 0x5FEE0
-    .word gHorseRacePrizeCatalog
-    .incbin "baserom_us.gba", 0x601C0, 0x60340 - 0x601C0
-    .word gHorseRacePrizeItemIds
-    .incbin "baserom_us.gba", 0x60344, 0x603F4 - 0x60344
-    .word gHorseRacePrizeItemIds
-    .incbin "baserom_us.gba", 0x603F8, 0x60400 - 0x603F8
-    .word gHorseRacePrizeCatalog
-    .incbin "baserom_us.gba", 0x60404, 0x60690 - 0x60404
-    .word gText_HorseRace_PrizeExchangePrompt
-    .word gText_HorseRace_PrizeExchangeYes
-    .word gText_HorseRace_PrizeExchangeNo
-    .incbin "baserom_us.gba", 0x6069C, 0x606AC - 0x6069C
-    .word gText_HorseRace_PrizeExchangeComeAgain
-    .incbin "baserom_us.gba", 0x606B0, 0x606C0 - 0x606B0
-    .word gText_HorseRace_PrizeExchangeTakeYourTime
-    .incbin "baserom_us.gba", 0x606C4, 0x606EC - 0x606C4
-    .word gText_HorseRace_PrizeSelectionConfirmation
-    .word gText_HorseRace_PrizeExchangeYes
-    .word gText_HorseRace_PrizeExchangeNo
-    .incbin "baserom_us.gba", 0x606F8, 0x60710 - 0x606F8
-    .word gText_HorseRace_PrizeExchangeLeaveConfirmation
-    .incbin "baserom_us.gba", 0x60714, 0x60734 - 0x60714
-    .word gText_HorseRace_PrizeExchangeInsufficientMedals
-    .incbin "baserom_us.gba", 0x60738, 0x60974 - 0x60738
-    .word gUiSharedTiles
-    .word gUiSharedTileByteCount
-    .incbin "baserom_us.gba", 0x6097C, 0x60980 - 0x6097C
-    .word gUiSharedPalette
-    .incbin "baserom_us.gba", 0x60984, 0x60998 - 0x60984
-    .word gHorseRacePrizeExchangeCharacterCodes
-    .incbin "baserom_us.gba", 0x6099C, 0x60B98 - 0x6099C
-    .word gHorseRacePrizeCatalog
-    .incbin "baserom_us.gba", 0x60B9C, 0x60C38 - 0x60B9C
-    .word gHorseRacePrizeCatalog
-    .incbin "baserom_us.gba", 0x60C3C, 0x61448 - 0x60C3C
     .global __22IndexedResourceArchivePCv
     .thumb_func
 __22IndexedResourceArchivePCv:

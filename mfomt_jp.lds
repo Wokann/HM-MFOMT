@@ -152,6 +152,7 @@ SECTIONS
         src/frisbee_core.o(.text);
         src/frisbee.o(.text);
         src/horse_race.o(.text);
+        src/horse_race_medal_exchange.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);

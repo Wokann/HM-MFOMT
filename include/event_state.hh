@@ -79,7 +79,9 @@ struct GameEventState {
     /* +3F.6 */ u32 kappa_daily_appearance_event_state : 2;
     u32 : 1;
     /* +40.1 */ u32 kappa_jewel_exchange_state : 2;
-    u32 : 22;
+    u32 : 16;
+    /* +42.3 */ u32 jewels_of_truth_found_count : 4;
+    u32 : 2;
     /* +43.1 */ u32 shooting_star_wish_event_state : 2;
     u32 : 5;
     u32 : 22;
@@ -112,7 +114,9 @@ struct GameEventState {
     /* +69.5 */ u32 new_year_sunrise_event_state : 2;
     u32 : 17;
     u8 unk_6C[0x88 - 0x6C];
-    u32 : 12;
+    u32 : 4;
+    /* +88.4 */ u32 jewel_of_truth_from_festival_horse_race_prize_exchange_collected : 1;
+    u32 : 7;
     /* +89.4 */ u32 golden_lumber_was_on_farm_at_day_start : 1;
     u32 : 15;
     /* +8B.4 */ u32 rick_and_karen_rival_wedding_routing_state : 1;

@@ -45,7 +45,16 @@ __vt_22HorseRaceTextVariables:
     .incbin "baserom_jp.gba", 0xEF9BC, 0xEF9CC - 0xEF9BC
     .global __vt_14HorseRaceScene
 __vt_14HorseRaceScene:
-    .incbin "baserom_jp.gba", 0xEF9CC, 0xF0660 - 0xEF9CC
+    .incbin "baserom_jp.gba", 0xEF9CC, 0xEF9DC - 0xEF9CC
+    .global __vt_26HorseRaceMedalExchangeCore
+__vt_26HorseRaceMedalExchangeCore:
+    .incbin "baserom_jp.gba", 0xEF9DC, 0xEF9E8 - 0xEF9DC
+    .global __vt_27HorseRacePrizeTextVariables
+__vt_27HorseRacePrizeTextVariables:
+    .incbin "baserom_jp.gba", 0xEF9E8, 0xEF9F8 - 0xEF9E8
+    .global __vt_27HorseRaceMedalExchangeScene
+__vt_27HorseRaceMedalExchangeScene:
+    .incbin "baserom_jp.gba", 0xEF9F8, 0xF0660 - 0xEF9F8
 .else
     .global __vt_24UiTextWindowSetupCommand
 __vt_24UiTextWindowSetupCommand:
@@ -91,5 +100,14 @@ __vt_22HorseRaceTextVariables:
     .incbin "baserom_us.gba", 0xEFEBC, 0xEFECC - 0xEFEBC
     .global __vt_14HorseRaceScene
 __vt_14HorseRaceScene:
-    .incbin "baserom_us.gba", 0xEFECC, 0xF0B60 - 0xEFECC
+    .incbin "baserom_us.gba", 0xEFECC, 0xEFEDC - 0xEFECC
+    .global __vt_26HorseRaceMedalExchangeCore
+__vt_26HorseRaceMedalExchangeCore:
+    .incbin "baserom_us.gba", 0xEFEDC, 0xEFEE8 - 0xEFEDC
+    .global __vt_27HorseRacePrizeTextVariables
+__vt_27HorseRacePrizeTextVariables:
+    .incbin "baserom_us.gba", 0xEFEE8, 0xEFEF8 - 0xEFEE8
+    .global __vt_27HorseRaceMedalExchangeScene
+__vt_27HorseRaceMedalExchangeScene:
+    .incbin "baserom_us.gba", 0xEFEF8, 0xF0B60 - 0xEFEF8
 .endif
