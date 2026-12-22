@@ -207,7 +207,49 @@ __vt_13WildDogState0:
     .incbin "baserom_jp.gba", 0xEF51C, 0xEF52C - 0xEF51C
     .global __vt_12WildDogActor
 __vt_12WildDogActor:
-    .incbin "baserom_jp.gba", 0xEF52C, 0xF0660 - 0xEF52C
+    .incbin "baserom_jp.gba", 0xEF52C, 0xEF5B8 - 0xEF52C
+    .global __vt_18WorldAmbientEntity
+__vt_18WorldAmbientEntity:
+    .incbin "baserom_jp.gba", 0xEF5B8, 0xEF5EC - 0xEF5B8
+    .global __vt_23WorldAmbientBrownInsect
+__vt_23WorldAmbientBrownInsect:
+    .incbin "baserom_jp.gba", 0xEF5EC, 0xEF604 - 0xEF5EC
+    .global __vt_22WorldAmbientBlueInsect
+__vt_22WorldAmbientBlueInsect:
+    .incbin "baserom_jp.gba", 0xEF604, 0xEF61C - 0xEF604
+    .global __vt_17WorldAmbientSnake
+__vt_17WorldAmbientSnake:
+    .incbin "baserom_jp.gba", 0xEF61C, 0xEF634 - 0xEF61C
+    .global __vt_18WorldAmbientRabbit
+__vt_18WorldAmbientRabbit:
+    .incbin "baserom_jp.gba", 0xEF634, 0xEF64C - 0xEF634
+    .global __vt_15WorldAmbientFox
+__vt_15WorldAmbientFox:
+    .incbin "baserom_jp.gba", 0xEF64C, 0xEF664 - 0xEF64C
+    .global __vt_18WorldAmbientMonkey
+__vt_18WorldAmbientMonkey:
+    .incbin "baserom_jp.gba", 0xEF664, 0xEF67C - 0xEF664
+    .global __vt_26WorldAmbientPerchingInsect
+__vt_26WorldAmbientPerchingInsect:
+    .incbin "baserom_jp.gba", 0xEF67C, 0xEF694 - 0xEF67C
+    .global __vt_26WorldAmbientWhiteButterfly
+__vt_26WorldAmbientWhiteButterfly:
+    .incbin "baserom_jp.gba", 0xEF694, 0xEF6AC - 0xEF694
+    .global __vt_19WorldAmbientLadybug
+__vt_19WorldAmbientLadybug:
+    .incbin "baserom_jp.gba", 0xEF6AC, 0xEF6C4 - 0xEF6AC
+    .global __vt_21WorldAmbientDragonfly
+__vt_21WorldAmbientDragonfly:
+    .incbin "baserom_jp.gba", 0xEF6C4, 0xEF6DC - 0xEF6C4
+    .global __vt_15WorldAmbientBee
+__vt_15WorldAmbientBee:
+    .incbin "baserom_jp.gba", 0xEF6DC, 0xEF6F4 - 0xEF6DC
+    .global __vt_20WorldAmbientSquirrel
+__vt_20WorldAmbientSquirrel:
+    .incbin "baserom_jp.gba", 0xEF6F4, 0xEF70C - 0xEF6F4
+    .global __vt_18WorldAmbientSprite
+__vt_18WorldAmbientSprite:
+    .incbin "baserom_jp.gba", 0xEF70C, 0xF0660 - 0xEF70C
 .else
     .global __vt_22EntityVisualController
 __vt_22EntityVisualController:
@@ -415,5 +457,47 @@ __vt_13WildDogState0:
     .incbin "baserom_us.gba", 0xEFA0C, 0xEFA1C - 0xEFA0C
     .global __vt_12WildDogActor
 __vt_12WildDogActor:
-    .incbin "baserom_us.gba", 0xEFA1C, 0xF0B60 - 0xEFA1C
+    .incbin "baserom_us.gba", 0xEFA1C, 0xEFAA8 - 0xEFA1C
+    .global __vt_18WorldAmbientEntity
+__vt_18WorldAmbientEntity:
+    .incbin "baserom_us.gba", 0xEFAA8, 0xEFADC - 0xEFAA8
+    .global __vt_23WorldAmbientBrownInsect
+__vt_23WorldAmbientBrownInsect:
+    .incbin "baserom_us.gba", 0xEFADC, 0xEFAF4 - 0xEFADC
+    .global __vt_22WorldAmbientBlueInsect
+__vt_22WorldAmbientBlueInsect:
+    .incbin "baserom_us.gba", 0xEFAF4, 0xEFB0C - 0xEFAF4
+    .global __vt_17WorldAmbientSnake
+__vt_17WorldAmbientSnake:
+    .incbin "baserom_us.gba", 0xEFB0C, 0xEFB24 - 0xEFB0C
+    .global __vt_18WorldAmbientRabbit
+__vt_18WorldAmbientRabbit:
+    .incbin "baserom_us.gba", 0xEFB24, 0xEFB3C - 0xEFB24
+    .global __vt_15WorldAmbientFox
+__vt_15WorldAmbientFox:
+    .incbin "baserom_us.gba", 0xEFB3C, 0xEFB54 - 0xEFB3C
+    .global __vt_18WorldAmbientMonkey
+__vt_18WorldAmbientMonkey:
+    .incbin "baserom_us.gba", 0xEFB54, 0xEFB6C - 0xEFB54
+    .global __vt_26WorldAmbientPerchingInsect
+__vt_26WorldAmbientPerchingInsect:
+    .incbin "baserom_us.gba", 0xEFB6C, 0xEFB84 - 0xEFB6C
+    .global __vt_26WorldAmbientWhiteButterfly
+__vt_26WorldAmbientWhiteButterfly:
+    .incbin "baserom_us.gba", 0xEFB84, 0xEFB9C - 0xEFB84
+    .global __vt_19WorldAmbientLadybug
+__vt_19WorldAmbientLadybug:
+    .incbin "baserom_us.gba", 0xEFB9C, 0xEFBB4 - 0xEFB9C
+    .global __vt_21WorldAmbientDragonfly
+__vt_21WorldAmbientDragonfly:
+    .incbin "baserom_us.gba", 0xEFBB4, 0xEFBCC - 0xEFBB4
+    .global __vt_15WorldAmbientBee
+__vt_15WorldAmbientBee:
+    .incbin "baserom_us.gba", 0xEFBCC, 0xEFBE4 - 0xEFBCC
+    .global __vt_20WorldAmbientSquirrel
+__vt_20WorldAmbientSquirrel:
+    .incbin "baserom_us.gba", 0xEFBE4, 0xEFBFC - 0xEFBE4
+    .global __vt_18WorldAmbientSprite
+__vt_18WorldAmbientSprite:
+    .incbin "baserom_us.gba", 0xEFBFC, 0xF0B60 - 0xEFBFC
 .endif

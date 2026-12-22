@@ -1,20 +1,6 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .incbin "baserom_jp.gba", 0x39FDC, 0x3A2C0 - 0x39FDC
-    .word gWorldAmbientSpawnPositions
-    .incbin "baserom_jp.gba", 0x3A2C4, 0x3A474 - 0x3A2C4
-    .word gWorldAmbientSineTable
-    .incbin "baserom_jp.gba", 0x3A478, 0x3A490 - 0x3A478
-    .word gWorldAmbientSineTable
-    .incbin "baserom_jp.gba", 0x3A494, 0x3A528 - 0x3A494
-    .word gWorldAmbientNightSpawnWeights
-    .word gWorldAmbientDaySpawnWeights
-    .incbin "baserom_jp.gba", 0x3A530, 0x3A8D8 - 0x3A530
-    .global CreateWorldAmbientEntity
-    .thumb_func
-CreateWorldAmbientEntity:
-    .incbin "baserom_jp.gba", 0x3A8D8, 0x3A9E4 - 0x3A8D8
     .global SelectMapDataId
     .thumb_func
 SelectMapDataId:
@@ -5233,20 +5219,6 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .incbin "baserom_us.gba", 0x3A168, 0x3A44C - 0x3A168
-    .word gWorldAmbientSpawnPositions
-    .incbin "baserom_us.gba", 0x3A450, 0x3A600 - 0x3A450
-    .word gWorldAmbientSineTable
-    .incbin "baserom_us.gba", 0x3A604, 0x3A61C - 0x3A604
-    .word gWorldAmbientSineTable
-    .incbin "baserom_us.gba", 0x3A620, 0x3A6B4 - 0x3A620
-    .word gWorldAmbientNightSpawnWeights
-    .word gWorldAmbientDaySpawnWeights
-    .incbin "baserom_us.gba", 0x3A6BC, 0x3AA64 - 0x3A6BC
-    .global CreateWorldAmbientEntity
-    .thumb_func
-CreateWorldAmbientEntity:
-    .incbin "baserom_us.gba", 0x3AA64, 0x3AB70 - 0x3AA64
     .global SelectMapDataId
     .thumb_func
 SelectMapDataId:
