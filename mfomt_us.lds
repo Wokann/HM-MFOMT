@@ -240,6 +240,7 @@ SECTIONS
         src/ui_text_stream.o(.text);
         src/scene_animal_care_minigame.o(.text);
         src/scene_chicken_festival.o(.text);
+        src/scene_harvesting_minigame.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -473,7 +474,6 @@ SECTIONS
         asm/after_wedding_date.o(.rodata);
         src/scene_animal_care_minigame.o(.rodata);
         src/scene_chicken_festival.o(.rodata);
-        asm/after_scene_chicken_festival_2.o(.rodata);
         src/scene_harvesting_minigame.o(.rodata);
         asm/after_scene_harvesting_minigame_2.o(.rodata);
         src/scene_watering_minigame.o(.rodata);

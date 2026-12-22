@@ -149,9 +149,6 @@ extern char const gText_HarvestSpriteMiniGame_Harvest_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_Start[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScorePrefix[];
-#if defined(REGION_US)
-extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultPrefix[];
-#endif
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreSummary[];
 extern u16 const gHarvestingSpriteAnimationOffsets[11];
