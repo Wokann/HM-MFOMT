@@ -224,6 +224,8 @@ SECTIONS
         src/fishing.o(.text);
         src/fishing_area.o(.text);
         src/time_of_day.o(.text);
+        src/map_data.o(.text);
+        src/scene_sprite.o(.text);
         asm/rom1.o(.text);
         src/intro_scene_factory.o(.text);
         src/intro_scene_lifetimes.o(.text);
@@ -443,6 +445,7 @@ SECTIONS
         src/field_render_rect_descriptors.o(.rodata);
         src/field_render_farm_house_data.o(.rodata);
         src/field_render_resource_data.o(.rodata);
+        src/scene_sprite.o(.rodata);
         src/world_map.o(.rodata);
         src/world_saved_map.o(.rodata);
         src/bachelor_marriage_candidate_data.o(.rodata);

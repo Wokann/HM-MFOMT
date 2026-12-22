@@ -1,36 +1,10 @@
     .text
     .thumb
 .ifdef REGION_JP
-    .global GetMapData
+    .global __17GameSceneWorldMap
     .thumb_func
-GetMapData:
-    .incbin "baserom_jp.gba", 0xA930C, 0xA931C - 0xA930C
-    .word gMapData
-    .incbin "baserom_jp.gba", 0xA9320, 0xA93B4 - 0xA9320
-    .global __19GameSceneSpriteBaseP14GameObjectBaseUii
-    .thumb_func
-__19GameSceneSpriteBaseP14GameObjectBaseUii:
-    .incbin "baserom_jp.gba", 0xA93B4, 0xA9428 - 0xA93B4
-    .global _._19GameSceneSpriteBase
-    .thumb_func
-_._19GameSceneSpriteBase:
-    .incbin "baserom_jp.gba", 0xA9428, 0xA9480 - 0xA9428
-    .global QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange
-    .thumb_func
-QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange:
-    .incbin "baserom_jp.gba", 0xA9480, 0xA95B8 - 0xA9480
-    .global UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc
-    .thumb_func
-UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc:
-    .incbin "baserom_jp.gba", 0xA95B8, 0xA9614 - 0xA95B8
-    .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiPCiUib
-    .thumb_func
-__22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiPCiUib:
-    .incbin "baserom_jp.gba", 0xA9614, 0xA9674 - 0xA9614
-    .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib
-    .thumb_func
-__22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib:
-    .incbin "baserom_jp.gba", 0xA9674, 0xA9A00 - 0xA9674
+__17GameSceneWorldMap:
+    .incbin "baserom_jp.gba", 0xA9708, 0xA9A00 - 0xA9708
     .word gMothersHillWaterSurfaceTileAnimation
     .word gMothersHillWaterfallTileAnimation
     .word gMothersHillHotSpringTileAnimation
@@ -1940,36 +1914,10 @@ strlen:
 RetryMemoryAllocation:
     .incbin "baserom_jp.gba", 0xDB2FC, 0xDB324 - 0xDB2FC
 .else
-    .global GetMapData
+    .global __17GameSceneWorldMap
     .thumb_func
-GetMapData:
-    .incbin "baserom_us.gba", 0xA98CC, 0xA98DC - 0xA98CC
-    .word gMapData
-    .incbin "baserom_us.gba", 0xA98E0, 0xA9974 - 0xA98E0
-    .global __19GameSceneSpriteBaseP14GameObjectBaseUii
-    .thumb_func
-__19GameSceneSpriteBaseP14GameObjectBaseUii:
-    .incbin "baserom_us.gba", 0xA9974, 0xA99E8 - 0xA9974
-    .global _._19GameSceneSpriteBase
-    .thumb_func
-_._19GameSceneSpriteBase:
-    .incbin "baserom_us.gba", 0xA99E8, 0xA9A40 - 0xA99E8
-    .global QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange
-    .thumb_func
-QueueTileUpload__19GameSceneSpriteBaseR16HardwareDmaQueueRC24IndexedResourceTileRange:
-    .incbin "baserom_us.gba", 0xA9A40, 0xA9B78 - 0xA9A40
-    .global UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc
-    .thumb_func
-UploadPalettes__19GameSceneSpriteBaseRC27IndexedResourcePaletteRangeUc:
-    .incbin "baserom_us.gba", 0xA9B78, 0xA9BD4 - 0xA9B78
-    .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiPCiUib
-    .thumb_func
-__22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiPCiUib:
-    .incbin "baserom_us.gba", 0xA9BD4, 0xA9C34 - 0xA9BD4
-    .global __22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib
-    .thumb_func
-__22GameSceneIndexedSpriteP23IndexedResourceProviderUiP14GameObjectBaseUiib:
-    .incbin "baserom_us.gba", 0xA9C34, 0xA9FC0 - 0xA9C34
+__17GameSceneWorldMap:
+    .incbin "baserom_us.gba", 0xA9CC8, 0xA9FC0 - 0xA9CC8
     .word gMothersHillWaterSurfaceTileAnimation
     .word gMothersHillWaterfallTileAnimation
     .word gMothersHillHotSpringTileAnimation

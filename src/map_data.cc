@@ -364,3 +364,8 @@ MapData const gMapData[MAP_DATA_COUNT] = {
 };
 
 }
+
+extern "C" MapData const * GetMapData(u32 map_id)
+{
+    return gMapData + map_id;
+}

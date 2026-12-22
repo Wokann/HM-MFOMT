@@ -1,7 +1,6 @@
 #include "world_map.hh"
 #include "gbaio.h"
 
-extern char const gSceneSpriteBadAlloc[] = "bad_alloc";
 extern char const gWorldMapBadAlloc[] = "bad_alloc";
 
 struct PACKED FeedTroughTilePosition
