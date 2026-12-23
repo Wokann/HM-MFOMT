@@ -422,6 +422,48 @@ static void CompilePlacements(Layouts const & layouts, std::vector<Json> const &
     }
 }
 
+static void CompileFishing(Layouts const & layouts, int count, char ** files)
+{
+    // The game uses the first matching rectangle. Keep this order across maps.
+    std::map<int, std::pair<string, Json>> regions;
+    auto locations = ReadJson("data/maps/registry.json").at("locations");
+    std::set<string> registered(locations.begin(), locations.end());
+    for (int i = 0; i < count; ++i) {
+        string path = files[i];
+        string location = path.substr(0, path.rfind('/') + 1) + "map.json";
+        if (!registered.count(location.substr(string("data/maps/").size())))
+            throw std::runtime_error(path + ": unregistered location");
+        auto map = ReadJson(location);
+        auto areas = ReadJson(path);
+        if (!areas.is_object())
+            throw std::runtime_error(path + ": expected numbered fishing areas");
+        for (auto const & entry : areas.items()) {
+            int index = std::stoi(entry.key());
+            if (index < 0 || std::to_string(index) != entry.key()
+                || !regions.emplace(index, std::make_pair(Symbol(map.at("map"), "MAP_"), entry.value())).second)
+                throw std::runtime_error(path + ": invalid or duplicate fishing area index " + entry.key());
+
+            auto const & bounds = entry.value().at("boundsTiles");
+            if (!bounds.is_array() || bounds.size() != 4)
+                throw std::runtime_error(path + ": expected four fishing area coordinates");
+            int right = Integer(bounds[2], Integer(bounds[0], 0, 65535), 65535);
+            int bottom = Integer(bounds[3], Integer(bounds[1], 0, 65535), 65535);
+            CheckLayout(layouts, map.at("layout"), right + 1, bottom + 1);
+            if (map.contains("winter"))
+                CheckLayout(layouts, map.at("winter"), right + 1, bottom + 1);
+        }
+    }
+    if (regions.empty())
+        throw std::runtime_error("no fishing areas");
+    for (auto const & [index, record] : regions) {
+        auto const & area = record.second;
+        std::cout << "    { " << record.first;
+        for (auto const & coord : area.at("boundsTiles"))
+            std::cout << ", " << coord;
+        std::cout << ", " << Symbol(area.at("area"), "FISHING_AREA_") << " },\n";
+    }
+}
+
 static void CompileFieldItems(Layouts const & layouts, int count, char ** files)
 {
     std::ifstream header("include/field_item_records.h");
@@ -699,6 +741,10 @@ int main(int argc, char ** argv)
         } else if (argc == 2 && string(argv[1]) == "locations") {
             WriteNotice("data/maps/registry.json and data/maps/*/map.json");
             CompileLocations(layouts);
+        } else if (argc >= 2 && string(argv[1]) == "fishing") {
+            WriteNotice("data/maps/*/fishing.json");
+            source = "fishing areas";
+            CompileFishing(layouts, argc - 2, argv + 2);
         } else if (argc >= 2 && string(argv[1]) == "field-items") {
             WriteNotice("data/maps/*/field_items.json");
             source = "field items";

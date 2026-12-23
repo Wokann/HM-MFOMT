@@ -102,3 +102,14 @@ $(addsuffix .o,$(NPC_INPUTS)) $(addsuffix .d,$(NPC_INPUTS)): private CPPFLAGS +=
 $(addsuffix .o,$(NPC_READERS)) $(addsuffix .d,$(NPC_READERS)): $(addsuffix .hh,$(NPC_TABLES))
 $(addsuffix .o,$(NPC_OBJECTS)): $(MAP_BUILD)/src/npc_schedule_%.o: $(MAP_BUILD)/generated/npcs/%.hh $(MAP_BUILD)/generated/npcs/%.inc
 $(addsuffix .d,$(NPC_OBJECTS)): $(MAP_BUILD)/src/npc_schedule_%.d: $(MAP_BUILD)/generated/npcs/%.hh $(MAP_BUILD)/generated/npcs/%.inc
+
+FISHING_SOURCES := $(wildcard data/maps/*/fishing.json)
+FISHING_TABLE := $(MAP_BUILD)/generated/maps/fishing.inc
+
+$(FISHING_TABLE): $(FISHING_SOURCES) $(wildcard data/maps/*/map.json) $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) fishing $(FISHING_SOURCES) > $@
+
+FISHING_INPUTS := $(MAP_BUILD)/src/fishing_area.o $(MAP_BUILD)/src/fishing_area.d
+$(FISHING_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(FISHING_INPUTS): $(FISHING_TABLE)

@@ -1,0 +1,18 @@
+{
+    "0": {
+        "area": "FISHING_AREA_MOUNTAIN_LAKE",
+        "boundsTiles": [33, 42, 72, 68]
+    },
+    "1": {
+        "area": "FISHING_AREA_UPSTREAM",
+        "boundsTiles": [53, 32, 125, 41]
+    },
+    "2": {
+        "area": "FISHING_AREA_GODDESS_POND",
+        "boundsTiles": [117, 42, 149, 51]
+    },
+    "6": {
+        "area": "FISHING_AREA_HOT_SPRING",
+        "boundsTiles": [110, 56, 117, 61]
+    }
+}
