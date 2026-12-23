@@ -1233,7 +1233,7 @@ enum
     /* 0x04BF */ EventScript_1215_FestivalEvent_MusicFestival_PlayerPerformanceAftermath,
     /* 0x04C0 */ EventScript_1216_FestivalEvent_HarvestFestival_Invitation,
     /* 0x04C1 */ EventScript_1217_FestivalEvent_HarvestFestival_IngredientContributionSceneSetup,
-    /* 0x04C2 */ EventScript_1218_FestivalEvent_HarvestFestival_JudgingSceneSetup,
+    /* 0x04C2 */ EventScript_1218_FestivalEvent_HarvestFestival_AfterMealSceneSetup,
     /* 0x04C3 */ EventScript_1219_FestivalEvent_HarvestFestival_Dialogue_Karen,
     /* 0x04C4 */ EventScript_1220_FestivalEvent_HarvestFestival_Dialogue_Sasha,
     /* 0x04C5 */ EventScript_1221_FestivalEvent_HarvestFestival_Dialogue_Doug,

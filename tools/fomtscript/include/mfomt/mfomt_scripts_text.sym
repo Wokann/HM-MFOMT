@@ -18235,7 +18235,7 @@ script_symbols
     },
 
     // Script ID: 1298
-    EventScript_1298_FestivalEvent_HarvestFestival_JudgingSceneSetup
+    EventScript_1298_FestivalEvent_HarvestFestival_AfterMealSceneSetup
     {
     },
 

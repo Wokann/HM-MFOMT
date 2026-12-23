@@ -2,7 +2,7 @@
 #include "mfomt_callables.h"
 #include "mfomt_scripts.h"
 
-void EventScript_1298_FestivalEvent_HarvestFestival_JudgingSceneSetup(void)
+void EventScript_1298_FestivalEvent_HarvestFestival_AfterMealSceneSetup(void)
 {
     ChangeMap(MAP_ROSE_SQUARE, X(198), Y(232));
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
@@ -30,7 +30,7 @@ void EventScript_1298_FestivalEvent_HarvestFestival_JudgingSceneSetup(void)
     SetEntityPosition(ENTITY_GOTZ, X(354), Y(160), FACING_LEFT);
     SetEntityAnimation(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_HARVEST_FESTIVAL_SESSION_PHASE, HARVEST_FESTIVAL_SESSION_JUDGING_STARTED);
+    VarSet(VAR_HARVEST_FESTIVAL_SESSION_PHASE, HARVEST_FESTIVAL_SESSION_AFTER_MEAL);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_THOMAS, EventScript_1305_FestivalEvent_HarvestFestival_Dialogue_Thomas);
     SetEntityEventScript(ENTITY_ELLI, EventScript_1306_FestivalEvent_HarvestFestival_Dialogue_Elli);

@@ -40,7 +40,7 @@ void EventScript_1297_FestivalEvent_HarvestFestival_IngredientContributionSceneS
         SetEntityPosition(ENTITY_FARM_DOG, X(416), Y(133), FACING_DOWN);
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_HARVEST_FESTIVAL_SESSION_PHASE, HARVEST_FESTIVAL_SESSION_BEFORE_JUDGING);
+    VarSet(VAR_HARVEST_FESTIVAL_SESSION_PHASE, HARVEST_FESTIVAL_SESSION_BEFORE_MEAL);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_THOMAS, EventScript_1316_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas);
     SetEntityEventScript(ENTITY_ELLI, EventScript_1317_FestivalEvent_HarvestFestival_PreCookingDialogue_Elli);

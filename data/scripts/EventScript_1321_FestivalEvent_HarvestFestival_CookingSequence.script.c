@@ -46,7 +46,7 @@ void EventScript_1321_FestivalEvent_HarvestFestival_CookingSequence(void)
         WaitFrames(60 * 4);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         SetGameTime(18, 0);
-        JumpToScript(EventScript_1298_FestivalEvent_HarvestFestival_JudgingSceneSetup);
+        JumpToScript(EventScript_1298_FestivalEvent_HarvestFestival_AfterMealSceneSetup);
     }
     else
     {
@@ -60,6 +60,6 @@ void EventScript_1321_FestivalEvent_HarvestFestival_CookingSequence(void)
         WaitFrames(36);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         SetGameTime(18, 0);
-        JumpToScript(EventScript_1298_FestivalEvent_HarvestFestival_JudgingSceneSetup);
+        JumpToScript(EventScript_1298_FestivalEvent_HarvestFestival_AfterMealSceneSetup);
     }
 }

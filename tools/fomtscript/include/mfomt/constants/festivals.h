@@ -205,14 +205,12 @@ enum FestivalContestResult
     FESTIVAL_CONTEST_RESULT_WON = 1,
 };
 
-/* Harvest Festival session phase shared by all four targets. The event starts
- * at zero and advances to one when judging begins.
- *
- * 四个目标共用的收获节会话阶段。事件以 0 开始，并在评审开始时推进到 1。 */
+/* The cooking sequence switches to the after-meal scene once the player eats.
+ * 玩家吃完炖菜后，收获祭切换到餐后对话。 */
 enum FestivalHarvestSessionPhase
 {
-    HARVEST_FESTIVAL_SESSION_BEFORE_JUDGING = 0,
-    HARVEST_FESTIVAL_SESSION_JUDGING_STARTED = 1,
+    HARVEST_FESTIVAL_SESSION_BEFORE_MEAL = 0,
+    HARVEST_FESTIVAL_SESSION_AFTER_MEAL = 1,
 };
 
 /* Runtime phase fields used while a festival is being dispatched. Value 0

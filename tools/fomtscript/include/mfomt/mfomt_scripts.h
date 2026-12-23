@@ -1313,7 +1313,7 @@ enum
     /* 0x050F */ EventScript_1295_FestivalEvent_MusicFestival_PlayerPerformanceAftermath,
     /* 0x0510 */ EventScript_1296_FestivalEvent_HarvestFestival_Invitation,
     /* 0x0511 */ EventScript_1297_FestivalEvent_HarvestFestival_IngredientContributionSceneSetup,
-    /* 0x0512 */ EventScript_1298_FestivalEvent_HarvestFestival_JudgingSceneSetup,
+    /* 0x0512 */ EventScript_1298_FestivalEvent_HarvestFestival_AfterMealSceneSetup,
     /* 0x0513 */ EventScript_1299_FestivalEvent_HarvestFestival_Dialogue_Karen,
     /* 0x0514 */ EventScript_1300_FestivalEvent_HarvestFestival_Dialogue_Sasha,
     /* 0x0515 */ EventScript_1301_FestivalEvent_HarvestFestival_Dialogue_Doug,

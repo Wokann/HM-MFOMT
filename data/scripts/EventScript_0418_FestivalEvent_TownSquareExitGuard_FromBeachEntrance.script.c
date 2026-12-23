@@ -68,7 +68,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
             {
                 if (VarGet(VAR_HARVEST_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
                 {
-                    if (VarGet(VAR_HARVEST_FESTIVAL_SESSION_PHASE) == HARVEST_FESTIVAL_SESSION_JUDGING_STARTED)
+                    if (VarGet(VAR_HARVEST_FESTIVAL_SESSION_PHASE) == HARVEST_FESTIVAL_SESSION_AFTER_MEAL)
                     {
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         VarSet(VAR_HARVEST_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);

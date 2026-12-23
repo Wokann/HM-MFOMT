@@ -414,7 +414,7 @@ GameEventState::GameEventState()
     harvest_festival_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     harvest_festival_phase = FESTIVAL_PHASE_INACTIVE;
     harvest_festival_ingredient_accepted = 0;
-    harvest_festival_session_phase = 0;
+    harvest_festival_session_phase = HARVEST_FESTIVAL_SESSION_BEFORE_MEAL;
     daily_reset_event_flag = 0;
     moon_viewing_festival_event_state = 0;
     unmapped_festival_flag = 0;
