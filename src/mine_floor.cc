@@ -10,34 +10,6 @@
 #include "game_state.hh"
 #include "random.hh"
 
-enum {
-    MINE_DEFAULT_WIDTH = 13,
-    MINE_DEFAULT_HEIGHT = 6,
-    MINE_MEDIUM_HEIGHT = 14,
-    MINE_LARGE_FLOOR_INTERVAL = 5,
-    MINE_MEDIUM_FLOOR_INTERVAL = 3,
-    MINE_TOP_FLOOR_ROCK_TARGET = 20,
-    MINE_LARGE_FLOOR_ROCK_TARGET = 300,
-    MINE_MEDIUM_FLOOR_ROCK_TARGET = 100,
-    MINE_SMALL_FLOOR_ROCK_TARGET = 30,
-    MINE_LAKE_B9_ROCK_TARGET = 40,
-    MINE_ROCK_PLACEMENT_ATTEMPTS = 9,
-};
-
-enum { MINE_INVALID_CELL_COORDINATE = 0xFF };
-
-enum {
-    MINE_SOIL_RANDOM_SHIFT = 4,
-    MINE_ROCK_RANDOM_SHIFT = 8,
-    MINE_POSITION_RANDOM_SHIFT = 8,
-    MINE_WEIGHT_DRAW_MASK = 0xFF,
-    MINE_NEIGHBOR_NEGATIVE = 1,
-    MINE_NEIGHBOR_HORIZONTAL = 2,
-    MINE_NEIGHBOR_DIRECTION_MASK = MINE_NEIGHBOR_NEGATIVE | MINE_NEIGHBOR_HORIZONTAL,
-};
-
-enum { TELEPORT_STONE_FIRST_YEAR = 3 };
-
 // Initializing the 22 known flags preserves the two unknown upper bits at
 // +0x626 and the padding at +0x627. Every cell's three fields are cleared.
 MineFloorState::MineFloorState()
@@ -166,7 +138,7 @@ void MineFloorState::PlaceSpringMineItems(u32 floor, i32 rock_count,
         i32 const type = cells[row][column].type;
         if (type <= MINE_CELL_DUG_SOIL) {
             i32 roll = (rand() >> MINE_SOIL_RANDOM_SHIFT) & MINE_WEIGHT_DRAW_MASK;
-            for (i32 item_index = 0; item_index < static_cast<i32>(sizeof(SpringMineBuriedWeightRow)); ++item_index) {
+            for (i32 item_index = 0; item_index < SPRING_BURIED_COLUMN_COUNT; ++item_index) {
                 if (gSpringMineBuriedItemWeights.bytes[weight_row][item_index] != 0) {
                     if (roll < gSpringMineBuriedItemWeights.bytes[weight_row][item_index]) {
                         u32 item = gSpringMineBuriedItemCodes[item_index];
@@ -220,7 +192,7 @@ void MineFloorState::PlaceSpringMineItems(u32 floor, i32 rock_count,
                 if (placed == true) {
                     cells[row][column].type = MINE_CELL_ROCK;
                     i32 roll = (rand() >> MINE_ROCK_RANDOM_SHIFT) & MINE_WEIGHT_DRAW_MASK;
-                    for (i32 item_index = 0; item_index < static_cast<i32>(sizeof(SpringMineRockWeightRow)); ++item_index) {
+                    for (i32 item_index = 0; item_index < SPRING_ROCK_COLUMN_COUNT; ++item_index) {
                         if (gSpringMineRockItemWeights.bytes[weight_row][item_index] != 0) {
                             if (roll < gSpringMineRockItemWeights.bytes[weight_row][item_index]) {
                                 cells[row][column].rock_item = gSpringMineRockItemCodes[item_index];
@@ -347,7 +319,7 @@ void MineFloorState::PlaceLakeMineItems(u32 floor, i32 rock_count,
         i32 const type = cells[row][column].type;
         if (type <= MINE_CELL_DUG_SOIL) {
             i32 roll = (rand() >> MINE_SOIL_RANDOM_SHIFT) & MINE_WEIGHT_DRAW_MASK;
-            for (i32 item_index = 0; item_index < static_cast<i32>(sizeof(LakeMineBuriedWeightRow)); ++item_index) {
+            for (i32 item_index = 0; item_index < LAKE_BURIED_COLUMN_COUNT; ++item_index) {
                 if (gLakeMineBuriedItemWeights.bytes[weight_row][item_index] != 0) {
                     if (roll < gLakeMineBuriedItemWeights.bytes[weight_row][item_index]) {
                         u32 item = gLakeMineBuriedItemCodes[item_index];
@@ -401,7 +373,7 @@ void MineFloorState::PlaceLakeMineItems(u32 floor, i32 rock_count,
                 if (placed == true) {
                     cells[row][column].type = MINE_CELL_ROCK;
                     i32 roll = (rand() >> MINE_ROCK_RANDOM_SHIFT) & MINE_WEIGHT_DRAW_MASK;
-                    for (i32 item_index = 0; item_index < static_cast<i32>(sizeof(LakeMineRockWeightRow)); ++item_index) {
+                    for (i32 item_index = 0; item_index < LAKE_ROCK_COLUMN_COUNT; ++item_index) {
                         if (gLakeMineRockItemWeights.bytes[weight_row][item_index] != 0) {
                             if (roll < gLakeMineRockItemWeights.bytes[weight_row][item_index]) {
                                 cells[row][column].rock_item = gLakeMineRockItemCodes[item_index];
@@ -630,7 +602,7 @@ u32 MineFloorState::ProcessItemCode(u32 code, GameStateSaveImage & game)
     }
     case MINE_ITEM_TELEPORT_STONE: {
         bool blocked = false;
-        if (game.clock.calendar.GetYear(200) < TELEPORT_STONE_FIRST_YEAR)
+        if (game.clock.calendar.GetYear(200) < MINE_TELEPORT_STONE_FIRST_YEAR)
             blocked = true;
         if (found_teleport_stone == true)
             blocked = true;
@@ -947,15 +919,6 @@ bool MineFloorState::HasFoundTeleportStone() const
     return found_teleport_stone;
 }
 
-// The original uses the other mine's column counts.
-#ifdef BUGFIX
-#define BURIED_WEIGHT_COPY_COUNT(mine) ((mine) == MINE_LAKE ? 10 : 5)
-#define ROCK_WEIGHT_COPY_COUNT(mine) ((mine) == MINE_LAKE ? 14 : 10)
-#else
-#define BURIED_WEIGHT_COPY_COUNT(mine) ((mine) == MINE_LAKE ? 5 : 10)
-#define ROCK_WEIGHT_COPY_COUNT(mine) ((mine) == MINE_LAKE ? 10 : 14)
-#endif
-
 void MineFloorState::CopyCurrentItemWeights(u8 * weights, GameStateSaveImage const & game) const
 {
 #ifdef BUGFIX
@@ -966,23 +929,20 @@ void MineFloorState::CopyCurrentItemWeights(u8 * weights, GameStateSaveImage con
 #endif
         u32 floor = game.farmer.GetLocation().map - static_cast<i32>(MAP_LAKE_MINE_FLOOR_0);
         u32 index = GetLakeBuriedItemTableIndex(floor);
-        for (i32 i = 0; i < BURIED_WEIGHT_COPY_COUNT(MINE_LAKE); ++i)
+        for (i32 i = 0; i < LAKE_BURIED_COPY_COUNT; ++i)
             weights[gLakeMineBuriedItemCodes[i]] = gLakeMineBuriedItemWeights.bytes[index][i];
 
         index = GetLakeRockTableIndex(floor);
-        for (i32 i = 0; i < ROCK_WEIGHT_COPY_COUNT(MINE_LAKE); ++i)
+        for (i32 i = 0; i < LAKE_ROCK_COPY_COUNT; ++i)
             weights[gLakeMineRockItemCodes[i]] = gLakeMineRockItemWeights.bytes[index][i];
     } else {
         u32 floor = game.farmer.GetLocation().map - static_cast<i32>(MAP_SPRING_MINE_FLOOR_0);
         u32 index = GetSpringBuriedItemTableIndex(floor);
-        for (i32 i = 0; i < BURIED_WEIGHT_COPY_COUNT(MINE_SPRING); ++i)
+        for (i32 i = 0; i < SPRING_BURIED_COPY_COUNT; ++i)
             weights[gSpringMineBuriedItemCodes[i]] = gSpringMineBuriedItemWeights.bytes[index][i];
 
         index = GetSpringRockTableIndex(floor);
-        for (i32 i = 0; i < ROCK_WEIGHT_COPY_COUNT(MINE_SPRING); ++i)
+        for (i32 i = 0; i < SPRING_ROCK_COPY_COUNT; ++i)
             weights[gSpringMineRockItemCodes[i]] = gSpringMineRockItemWeights.bytes[index][i];
     }
 }
-
-#undef BURIED_WEIGHT_COPY_COUNT
-#undef ROCK_WEIGHT_COPY_COUNT
