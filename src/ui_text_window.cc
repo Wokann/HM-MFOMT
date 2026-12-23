@@ -21,16 +21,6 @@ bool UiTextWindowBorderCommand::Run()
 inline UiTextWindowLayout::UiTextWindowLayout(i32 x, i32 y, u32 width, u32 & height_and_tile,
     u32 & background, u32 & screen, u32 & palette, u32 mode)
 {
-    enum {
-        BackgroundMask = 3,
-        ScreenBlockMask = 31,
-        PaletteMask = 15,
-        ScreenBlockAddressShift = 2,
-        FirstTileShift = 9,
-        PaletteShift = 3,
-        SharedTileOffset = 20,
-    };
-
     this->position.x = x;
     this->position.y = y;
     this->width = width;
@@ -42,14 +32,14 @@ inline UiTextWindowLayout::UiTextWindowLayout(i32 x, i32 y, u32 width, u32 & hei
 
     u32 background_and_screen;
     {
-        u32 const background_index = background & BackgroundMask;
+        u32 const background_index = background & BACKGROUND_MASK;
         u8 const configuration = config[0];
-        background_and_screen = ~BackgroundMask;
+        background_and_screen = ~BACKGROUND_MASK;
         background_and_screen &= configuration;
         background_and_screen |= background_index;
 
-        u32 const screen_index = (screen & ScreenBlockMask) << ScreenBlockAddressShift;
-        background_and_screen &= ~(ScreenBlockMask << ScreenBlockAddressShift);
+        u32 const screen_index = (screen & SCREEN_BLOCK_MASK) << SCREEN_BLOCK_SHIFT;
+        background_and_screen &= ~(SCREEN_BLOCK_MASK << SCREEN_BLOCK_SHIFT);
         background_and_screen |= screen_index;
         config[0] = background_and_screen;
     }
@@ -57,19 +47,19 @@ inline UiTextWindowLayout::UiTextWindowLayout(i32 x, i32 y, u32 width, u32 & hei
     // Snapshot each packed value before the next overlapping field is written.
     presentation.character_block = screen >> 3;
     u32 const character_configuration = *reinterpret_cast<u16 const *>(&presentation)
-        & ((1u << FirstTileShift) - 1);
+        & ((1u << FIRST_TILE_SHIFT) - 1);
 
-    presentation.first_tile = (screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SharedTileOffset;
+    presentation.first_tile = (screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SHARED_TILE_OFFSET;
     u32 tile_bits;
     memcpy(&tile_bits, &presentation, sizeof(tile_bits));
 
     u32 palette_configuration;
     {
-        u32 mask = PaletteMask;
-        u32 const palette_bits = (palette & mask) << PaletteShift;
+        u32 mask = PALETTE_MASK;
+        u32 const palette_bits = (palette & mask) << PALETTE_BYTE_SHIFT;
         u8 & palette_byte = config[sizeof(u16)];
         u8 const configuration = palette_byte;
-        mask <<= PaletteShift;
+        mask <<= PALETTE_BYTE_SHIFT;
         palette_configuration = ~mask;
         palette_configuration &= configuration;
         palette_configuration |= palette_bits;
@@ -123,9 +113,6 @@ static u32 const WindowOpenFrames = 9;
 u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * uploads,
     HardwareLinkedList * commands)
 {
-    enum { EnableWindow0 = 1 << 13, WindowBlend = 1 << 5 };
-    u32 const WindowAllLayers = 0x3F;
-
     UiTextWindowRegisterStaging staging;
     i32 upload_mode;
 
@@ -160,7 +147,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
 
         {
             // Form the halfword mask before loading the display address.
-            u16 const & flags = static_cast<u16 const &>((DISPCNT_BG0_ON << layer) | EnableWindow0);
+            u16 const & flags = static_cast<u16 const &>((DISPCNT_BG0_ON << layer) | DISPCNT_WIN0_ON);
             display->registers.control.dispcnt |= flags;
         }
         {
@@ -207,7 +194,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             display->registers.window_vertical[0] = staging.output.value;
         }
 
-        staging.output.value = WindowAllLayers;
+        staging.output.value = WIN_ALL;
         display->registers.window_inside = staging.output.value;
 
         u32 background_mask;
@@ -216,9 +203,9 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             window_value = saved.background_configuration;
             window_value = (window_value << 30) >> 30;
             background_mask = 1u << window_value;
-            u32 visible_layers = WindowAllLayers & ~background_mask;
+            u32 visible_layers = WIN_ALL & ~background_mask;
             // This folded store keeps the layer index live during Thumb register allocation.
-            if ((window_value & WindowBlend) >> 6)
+            if ((window_value & WIN_COLOR_EFFECT) >> 6)
                 staging.output.value = window_value;
 
             // Keep the outside mask in a separate single-pass scope.
@@ -229,10 +216,10 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         }
         upload_mode = presentation.mode;
         if (upload_mode == 2) {
-            display->registers.window_inside |= WindowBlend;
+            display->registers.window_inside |= WIN_COLOR_EFFECT;
             // The second folded store preserves the display address for the word transfer.
-            if ((background_mask & WindowBlend) >> 6)
-                staging.output.value = window_value & WindowAllLayers;
+            if ((background_mask & WIN_COLOR_EFFECT) >> 6)
+                staging.output.value = window_value & WIN_ALL;
 
             u32 const window_bits = background_mask | (1u << 6)
                 | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);

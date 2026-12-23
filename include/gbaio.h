@@ -236,6 +236,18 @@ static u32 (* const OBJ_VRAM_TILES)[TILE_SIZE_4BPP / sizeof(u32)] =
 #define DISPCNT_BG2_ON (1 << 10)
 #define DISPCNT_BG3_ON (1 << 11)
 #define DISPCNT_OBJ_ON (1 << 12)
+#define DISPCNT_WIN0_ON (1 << 13)
+#define DISPCNT_WIN1_ON (1 << 14)
+#define DISPCNT_OBJWIN_ON (1 << 15)
+
+// WININ and WINOUT, per window
+#define WIN_BG0 (1 << 0)
+#define WIN_BG1 (1 << 1)
+#define WIN_BG2 (1 << 2)
+#define WIN_BG3 (1 << 3)
+#define WIN_OBJ (1 << 4)
+#define WIN_COLOR_EFFECT (1 << 5)
+#define WIN_ALL (WIN_BG0 | WIN_BG1 | WIN_BG2 | WIN_BG3 | WIN_OBJ | WIN_COLOR_EFFECT)
 
 // DISPSTAT
 #define DISPSTAT_HBLANK (1 << 1)

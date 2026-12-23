@@ -97,6 +97,16 @@ struct UiTextWindowPresentation {
 
 // Window geometry and packed BG settings precede the command list.
 struct UiTextWindowLayout {
+    enum {
+        BACKGROUND_MASK = 3,
+        SCREEN_BLOCK_MASK = 31,
+        PALETTE_MASK = 15,
+        SCREEN_BLOCK_SHIFT = 2,
+        FIRST_TILE_SHIFT = 9,
+        PALETTE_BYTE_SHIFT = 3,
+        SHARED_TILE_OFFSET = 20,
+    };
+
     UiPosition position;
     u16 width;
     u16 height;

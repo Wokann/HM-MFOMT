@@ -10,11 +10,66 @@
 #include "resource_handle.hh"
 #include "obj_palette_collection.hh"
 #include "hardware_dma.hh"
+#include "hardware_display_state.hh"
 #include "utility/container_algorithms.hh"
 #include "hardware_linked_list.hh"
 #include "obj_tile_collection.hh"
 #include "utility/fixed_str.hh"
 #include "decimal_text.hh"
+
+enum UiChoiceLayout
+{
+    UI_CHOICE_LAYOUT_2,
+    UI_CHOICE_LAYOUT_3,
+    UI_CHOICE_LAYOUT_4,
+    UI_CHOICE_LAYOUT_5,
+    UI_CHOICE_LAYOUT_6,
+    UI_CHOICE_LAYOUT_PROMPT_2,
+    UI_CHOICE_LAYOUT_PROMPT_3,
+    UI_CHOICE_LAYOUT_PROMPT_4,
+    UI_CHOICE_LAYOUT_COUNT,
+};
+
+enum
+{
+    UI_CHOICE_SLOT_COUNT = 6,
+    UI_CHOICE_PROMPT_MAX_BYTES = 28,
+    UI_CHOICE_SINGLE_COLUMN_MAX_BYTES = 26,
+    UI_CHOICE_DOUBLE_COLUMN_MAX_BYTES = 12,
+};
+
+enum
+{
+    UI_WINDOW_ANIMATION_FRAMES = 9,
+    UI_WINDOW_ENABLE_BITS = DISPCNT_WIN0_ON | DISPCNT_WIN1_ON,
+    UI_WINDOW_BLEND_ENABLE = WIN_COLOR_EFFECT | (WIN_COLOR_EFFECT << 8),
+};
+
+enum
+{
+    UI_NAMEPLATE_SPRITE_COUNT = 3,
+    UI_NAMEPLATE_COLUMNS_PER_SPRITE = 4,
+    UI_NAMEPLATE_CHUNK_BYTES = 4,
+    UI_NAMEPLATE_TEXT_MAX_BYTES = UI_NAMEPLATE_SPRITE_COUNT * UI_NAMEPLATE_CHUNK_BYTES,
+
+    // Portrait, nameplate and heart share one contiguous object tile allocation.
+    UI_PORTRAIT_TILE_COUNT = 96,
+    UI_PORTRAIT_TILE_BYTES = UI_PORTRAIT_TILE_COUNT * TILE_SIZE_4BPP,
+    UI_PANEL_TILE_COUNT = UI_NAMEPLATE_COLUMNS_PER_SPRITE * 2,
+    UI_PANEL_TILE_BYTES = UI_PANEL_TILE_COUNT * TILE_SIZE_4BPP,
+    UI_NAMEPLATE_FIRST_TILE = UI_PORTRAIT_TILE_COUNT,
+    UI_HEART_FIRST_TILE = UI_NAMEPLATE_FIRST_TILE + UI_NAMEPLATE_SPRITE_COUNT * UI_PANEL_TILE_COUNT,
+};
+
+// Stage the value before resolving the destination register.
+#define WRITE_UI_DISPLAY_HALFWORD(destination, flags) \
+    { \
+        HardwareDisplayRegisterValue temporary; \
+        u16 & staged = temporary.value; \
+        staged = (flags); \
+        u16 & output = (destination); \
+        output = staged; \
+    }
 
 enum UiWindowPhase
 {

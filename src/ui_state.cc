@@ -37,27 +37,6 @@ struct UiStateByteValue {
     u8 value;
 };
 
-enum UiChoiceLayout
-{
-    UI_CHOICE_LAYOUT_2,
-    UI_CHOICE_LAYOUT_3,
-    UI_CHOICE_LAYOUT_4,
-    UI_CHOICE_LAYOUT_5,
-    UI_CHOICE_LAYOUT_6,
-    UI_CHOICE_LAYOUT_PROMPT_2,
-    UI_CHOICE_LAYOUT_PROMPT_3,
-    UI_CHOICE_LAYOUT_PROMPT_4,
-    UI_TEXT_LAYOUT_VARIANT_COUNT,
-};
-
-enum
-{
-    UI_TEXT_LAYOUT_SLOT_COUNT = 6,
-    UI_NAMEPLATE_TILE_BUFFER_COUNT = 3,
-    UI_NAMEPLATE_CHUNK_BYTE_COUNT = 4,
-    UI_NAMEPLATE_TEXT_MAX_BYTES = UI_NAMEPLATE_TILE_BUFFER_COUNT * UI_NAMEPLATE_CHUNK_BYTE_COUNT,
-};
-
 // The layout table stores one packed byte per choice. Coordinates address
 // three text rows and 28 glyph columns; bit seven has no verified meaning.
 struct UiTextLayoutPosition
@@ -79,7 +58,7 @@ struct UiChoiceKeyState
 struct UiTextLayoutPositionTable
 {
     char empty_string;
-    UiTextLayoutPosition positions[UI_TEXT_LAYOUT_VARIANT_COUNT][UI_TEXT_LAYOUT_SLOT_COUNT];
+    UiTextLayoutPosition positions[UI_CHOICE_LAYOUT_COUNT][UI_CHOICE_SLOT_COUNT];
 } ALIGN(4);
 
 extern UiTextLayoutPositionTable const gUiTextLayoutPositionTable;
@@ -150,7 +129,7 @@ struct UiStatePayload
     UiPortraitGroupOwner portrait;
     ObjPaletteCollectionEntry portrait_palette;
     UiResourceChangeFlags nameplate_flags;
-    UiTextTileBuffer<4> nameplate_tiles[UI_NAMEPLATE_TILE_BUFFER_COUNT];
+    UiTextTileBuffer<UI_NAMEPLATE_COLUMNS_PER_SPRITE> nameplate_tiles[UI_NAMEPLATE_SPRITE_COUNT];
     u8 heart_indicator_visible;
     IndexedResourceArchive heart_indicator_archive;
     IndexedResourceHandle heart_indicator_handle;
@@ -319,15 +298,6 @@ UiStatePayload::~UiStatePayload()
 {
 }
 
-#define WRITE_UI_DISPLAY_HALFWORD(destination, flags) \
-    { \
-        HardwareDisplayRegisterValue temporary; \
-        u16 & staged = temporary.value; \
-        staged = (flags); \
-        u16 & output = (destination); \
-        output = staged; \
-    }
-
 static inline void QueueUiCopy(UiDmaTransferQueue & queue, void const * source,
     void * destination, u32 bytes)
 {
@@ -342,19 +312,6 @@ static inline void QueueUiCopy(UiDmaTransferQueue & queue, void const * source,
         ++queue.count;
     }
 }
-
-enum
-{
-    UI_WINDOW_ANIMATION_FRAMES = 9,
-    UI_WINDOW_ENABLE_BITS = (1 << 13) | (1 << 14),
-    UI_WINDOW_ALL_LAYERS = 0x3F,
-    UI_WINDOW_BLEND_ENABLE = (1 << 5) | (1 << 13),
-    UI_PORTRAIT_TILE_BYTES = 96 * TILE_SIZE_4BPP,
-    UI_NAMEPLATE_FIRST_TILE = 96,
-    UI_HEART_FIRST_TILE = 120,
-    UI_PANEL_TILE_COUNT = 8,
-    UI_PANEL_TILE_BYTES = UI_PANEL_TILE_COUNT * TILE_SIZE_4BPP,
-};
 
 i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState * sprites,
     HardwareDisplayState * display, HardwareLinkedList * queue,
@@ -500,8 +457,8 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                 horizontal_scroll);
             WRITE_UI_DISPLAY_HALFWORD(display->RegisterAtOffset(scroll_offset + REG_OFFSET_BG0VOFS), 0xFFB0);
         }
-        WRITE_UI_DISPLAY_HALFWORD(display->registers.window_inside, UI_WINDOW_ALL_LAYERS);
-        WRITE_UI_DISPLAY_HALFWORD(display->registers.window_outside, UI_WINDOW_ALL_LAYERS & ~(1 << layer));
+        WRITE_UI_DISPLAY_HALFWORD(display->registers.window_inside, WIN_ALL);
+        WRITE_UI_DISPLAY_HALFWORD(display->registers.window_outside, WIN_ALL & ~(1 << layer));
 
         u32 progress = window_animation_frame;
         if (progress >= UI_WINDOW_ANIMATION_FRAMES) {
@@ -572,14 +529,14 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
 
             if (nameplate_flags.active && choice_state.HasHandle()) {
                 u16 & window_inside = display->registers.window_inside;
-                window_inside |= UI_WINDOW_ALL_LAYERS << 8;
-                display->registers.window_outside |= (UI_WINDOW_ALL_LAYERS & ~(1 << background)) << 8;
+                window_inside |= WIN_ALL << 8;
+                display->registers.window_outside |= (WIN_ALL & ~(1 << background)) << 8;
                 WRITE_UI_DISPLAY_HALFWORD(display->registers.window_horizontal[1], 0x80F0);
                 WRITE_UI_DISPLAY_HALFWORD(display->registers.window_vertical[1], 0x5068);
 
                 if (nameplate_flags.changed) {
                     u32 first_tile = UI_NAMEPLATE_FIRST_TILE + choice_state.GetTileIndex();
-                    for (u32 index = 0; index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
+                    for (u32 index = 0; index < UI_NAMEPLATE_SPRITE_COUNT; ++index) {
                         QueueUiCopy(records, nameplate_tiles[index].tiles,
                             OBJ_VRAM_TILES[first_tile + index * UI_PANEL_TILE_COUNT], UI_PANEL_TILE_BYTES);
                     }
@@ -598,9 +555,9 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     u32 index = 0;
                     do {
                         sprites->AppendSprite(sprite);
-                        sprite.x += 32;
-                        sprite.tile.index += 8;
-                    } while (++index < UI_NAMEPLATE_TILE_BUFFER_COUNT);
+                        sprite.x += UI_NAMEPLATE_COLUMNS_PER_SPRITE * 8;
+                        sprite.tile.index += UI_PANEL_TILE_COUNT;
+                    } while (++index < UI_NAMEPLATE_SPRITE_COUNT);
                 }
             } else {
                 WRITE_UI_DISPLAY_HALFWORD(display->registers.window_horizontal[1], 0xF0F0);
@@ -634,8 +591,6 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
     }
     return state;
 }
-
-#undef WRITE_UI_DISPLAY_HALFWORD
 
 void UiStatePayload::Open()
 {
@@ -703,13 +658,13 @@ void UiStatePayload::SetChoices(char const * first, char const * second,
     // Layouts 0..4 hold two through six choices. Four or more use two columns
     // and the shorter encoded-byte limit. Missing inner slots stay selectable.
     int layout = UI_CHOICE_LAYOUT_6;
-    u32 limit = 12;
+    u32 limit = UI_CHOICE_DOUBLE_COLUMN_MAX_BYTES;
     if (sixth == nullptr) {
         layout = UI_CHOICE_LAYOUT_5;
         if (fifth == nullptr) {
             layout = UI_CHOICE_LAYOUT_4;
             if (fourth == nullptr) {
-                limit = 26;
+                limit = UI_CHOICE_SINGLE_COLUMN_MAX_BYTES;
                 layout = UI_CHOICE_LAYOUT_2;
                 if (third != nullptr)
                     ++layout;
@@ -765,15 +720,15 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
     char const * second, char const * third, char const * fourth,
     ScriptTextVariableStore * variables)
 {
-    if (prompt == nullptr || strlen(prompt) > 28)
+    if (prompt == nullptr || strlen(prompt) > UI_CHOICE_PROMPT_MAX_BYTES)
         prompt = &gUiTextLayoutPositionTable.empty_string;
     // Layouts 5..7 reserve the first row for the prompt and hold 2..4 choices.
     int layout = UI_CHOICE_LAYOUT_PROMPT_4;
-    u32 limit = 12;
+    u32 limit = UI_CHOICE_DOUBLE_COLUMN_MAX_BYTES;
     if (fourth == nullptr) {
         layout = UI_CHOICE_LAYOUT_PROMPT_3;
         if (third == nullptr) {
-            limit = 26;
+            limit = UI_CHOICE_SINGLE_COLUMN_MAX_BYTES;
             layout = UI_CHOICE_LAYOUT_PROMPT_2;
         }
     }
@@ -816,9 +771,9 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
 
 UiTextLayoutPosition GetUiChoiceLayoutPosition(u32 layout, u32 selection)
 {
-    if (layout >= UI_TEXT_LAYOUT_VARIANT_COUNT)
+    if (layout >= UI_CHOICE_LAYOUT_COUNT)
         layout = UI_CHOICE_LAYOUT_2;
-    if (selection - 1 >= UI_TEXT_LAYOUT_SLOT_COUNT)
+    if (selection - 1 >= UI_CHOICE_SLOT_COUNT)
         selection = 1;
     return gUiTextLayoutPositionTable.positions[layout][selection - 1];
 }
@@ -1007,7 +962,7 @@ extern "C" void SetUiNameplateText(UiStatePayload * payload, char const * text)
         return;
     }
 #ifdef UNIFY_REGIONS
-    for (u32 i = 0; i < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++i)
+    for (u32 i = 0; i < UI_NAMEPLATE_SPRITE_COUNT; ++i)
         payload->nameplate_tiles[i].Clear();
 
     // A double-width name glyph may span two adjacent four-tile sprites.
@@ -1020,24 +975,26 @@ extern "C" void SetUiNameplateText(UiStatePayload * payload, char const * text)
         if (!width)
             continue;
         for (i32 half = 0; half < width; ++half, ++column) {
-            u32 * tiles = payload->nameplate_tiles[column / 4].tiles + (column % 4) * FONT_TILE_ROWS;
+            u32 * tiles = payload->nameplate_tiles[column / UI_NAMEPLATE_COLUMNS_PER_SPRITE].tiles
+                + (column % UI_NAMEPLATE_COLUMNS_PER_SPRITE) * FONT_TILE_ROWS;
             CpuFastSet(glyph + half * FONT_TILE_ROWS, tiles, FONT_TILE_ROWS);
-            CpuFastSet(glyph + (half + 2) * FONT_TILE_ROWS, tiles + 4 * FONT_TILE_ROWS, FONT_TILE_ROWS);
+            CpuFastSet(glyph + (half + 2) * FONT_TILE_ROWS,
+                tiles + UI_NAMEPLATE_COLUMNS_PER_SPRITE * FONT_TILE_ROWS, FONT_TILE_ROWS);
         }
         code = 0;
     }
 #else
     char const * cursor = text;
-    for (u32 index = 0; index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
-        UiTextTileBuffer<4> * buffer = payload->nameplate_tiles + index;
+    for (u32 index = 0; index < UI_NAMEPLATE_SPRITE_COUNT; ++index) {
+        UiTextTileBuffer<UI_NAMEPLATE_COLUMNS_PER_SPRITE> * buffer = payload->nameplate_tiles + index;
         buffer->Clear();
         if (remaining != 0) {
-            char part[UI_NAMEPLATE_CHUNK_BYTE_COUNT + 1];
+            char part[UI_NAMEPLATE_CHUNK_BYTES + 1];
             char * output = part;
             do {
                 *output++ = *cursor++;
                 --remaining;
-            } while (remaining != 0 && output != part + UI_NAMEPLATE_CHUNK_BYTE_COUNT);
+            } while (remaining != 0 && output != part + UI_NAMEPLATE_CHUNK_BYTES);
             *output = '\0';
             buffer->DrawString(0, 0, part);
         }
