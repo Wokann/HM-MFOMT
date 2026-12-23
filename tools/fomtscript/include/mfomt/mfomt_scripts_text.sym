@@ -3842,10 +3842,10 @@ script_symbols
     },
 
     // Script ID: 0414
-    EventScript_0414_LocationInteraction_InspectTrashCanTossTrashHere
+    EventScript_0414_LocationInteraction_InspectRoseSquareTrashCan
     {
         script_local_type(var_0, Bool),
-        gText_LocationInteraction_InspectTrashCanTossTrashHere,
+        gText_LocationInteraction_InspectRoseSquareTrashCan,
     },
 
     // Script ID: 0415

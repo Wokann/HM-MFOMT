@@ -54,7 +54,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0414_LocationInteraction_InspectTrashCanTossTrashHere"
+            "interact": "EventScript_0414_LocationInteraction_InspectRoseSquareTrashCan"
         },
         "9": {
             "blocksMovement": true,

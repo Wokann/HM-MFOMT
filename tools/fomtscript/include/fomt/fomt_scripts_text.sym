@@ -1194,10 +1194,10 @@ script_symbols
     },
 
     // Script ID: 0102
-    EventScript_0102_LocationInteraction_InspectSnowman
+    EventScript_0102_LocationInteraction_InspectPlantsAndSnowman
     {
-        gText_LocationInteraction_InspectSnowman_Plants,
-        gText_LocationInteraction_InspectSnowman_Snowman,
+        gText_LocationInteraction_InspectPlantsAndSnowman_Plants,
+        gText_LocationInteraction_InspectPlantsAndSnowman_Snowman,
     },
 
     // Script ID: 0103
@@ -2014,36 +2014,36 @@ script_symbols
     },
 
     // Script ID: 0225
-    EventScript_0225_SystemMenu_ClockCalendarDisplay
+    EventScript_0225_LocationInteraction_InspectMountainCottageClock
     {
-        gText_SystemMenu_ClockCalendarDisplay_Spring,
-        gText_SystemMenu_ClockCalendarDisplay_Summer,
-        gText_SystemMenu_ClockCalendarDisplay_Fall,
-        gText_SystemMenu_ClockCalendarDisplay_Winter,
-        gText_SystemMenu_ClockCalendarDisplay_Sunday,
-        gText_SystemMenu_ClockCalendarDisplay_Monday,
-        gText_SystemMenu_ClockCalendarDisplay_Tuesday,
-        gText_SystemMenu_ClockCalendarDisplay_Wednesday,
-        gText_SystemMenu_ClockCalendarDisplay_Thursday,
-        gText_SystemMenu_ClockCalendarDisplay_Friday,
-        gText_SystemMenu_ClockCalendarDisplay_Saturday,
-        gText_SystemMenu_ClockCalendarDisplay_CurrentDate,
+        gText_LocationInteraction_InspectMountainCottageClock_Spring,
+        gText_LocationInteraction_InspectMountainCottageClock_Summer,
+        gText_LocationInteraction_InspectMountainCottageClock_Fall,
+        gText_LocationInteraction_InspectMountainCottageClock_Winter,
+        gText_LocationInteraction_InspectMountainCottageClock_Sunday,
+        gText_LocationInteraction_InspectMountainCottageClock_Monday,
+        gText_LocationInteraction_InspectMountainCottageClock_Tuesday,
+        gText_LocationInteraction_InspectMountainCottageClock_Wednesday,
+        gText_LocationInteraction_InspectMountainCottageClock_Thursday,
+        gText_LocationInteraction_InspectMountainCottageClock_Friday,
+        gText_LocationInteraction_InspectMountainCottageClock_Saturday,
+        gText_LocationInteraction_InspectMountainCottageClock_CurrentDate,
         #if defined(REGION_DE)
-            gText_SystemMenu_ClockCalendarDisplay_TimeWithZeroPaddedMinutes,
-            gText_SystemMenu_ClockCalendarDisplay_TimeWithMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_TimeWithZeroPaddedMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_TimeWithMinutes,
         #else
-            gText_SystemMenu_ClockCalendarDisplay_MorningTimeSpacedZeroPaddedMinutes,
-            gText_SystemMenu_ClockCalendarDisplay_MorningTimeSpacedMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedZeroPaddedMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedMinutes,
         #endif
         #if defined(REGION_JP)
-            gText_SystemMenu_ClockCalendarDisplay_MorningTimeZeroPaddedMinutes,
-            gText_SystemMenu_ClockCalendarDisplay_MorningTimeMinutes,
-            gText_SystemMenu_ClockCalendarDisplay_AfternoonTimeSpacedZeroPaddedMinutes,
-            gText_SystemMenu_ClockCalendarDisplay_AfternoonTimeSpacedMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_MorningTimeZeroPaddedMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_MorningTimeMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedZeroPaddedMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedMinutes,
         #endif
         #if !defined(REGION_DE)
-            gText_SystemMenu_ClockCalendarDisplay_AfternoonTimeZeroPaddedMinutes,
-            gText_SystemMenu_ClockCalendarDisplay_AfternoonTimeMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeZeroPaddedMinutes,
+            gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeMinutes,
         #endif
     },
 
@@ -3457,9 +3457,9 @@ script_symbols
     },
 
     // Script ID: 0405
-    EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway
+    EventScript_0405_LocationInteraction_InspectRoseSquareTrashCan
     {
-        gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway,
+        gText_LocationInteraction_InspectRoseSquareTrashCan,
     },
 
     // Script ID: 0406

@@ -2,9 +2,9 @@
 #include "mfomt_callables.h"
 #include "mfomt_scripts.h"
 
-#include "EventScript_0414_LocationInteraction_InspectTrashCanTossTrashHere.h"
+#include "EventScript_0414_LocationInteraction_InspectRoseSquareTrashCan.h"
 
-void EventScript_0414_LocationInteraction_InspectTrashCanTossTrashHere(void)
+void EventScript_0414_LocationInteraction_InspectRoseSquareTrashCan(void)
 {
     int var_0;
     if (IsPlayerHoldingNothing() == TRUE)
@@ -39,7 +39,7 @@ void EventScript_0414_LocationInteraction_InspectTrashCanTossTrashHere(void)
     if (var_0 == TRUE)
     {
         OpenTalkWindow();
-        ShowInstantTalkMessage(gText_LocationInteraction_InspectTrashCanTossTrashHere);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectRoseSquareTrashCan);
         CloseTalkWindow();
     }
     else
