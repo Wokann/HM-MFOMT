@@ -141,14 +141,14 @@
 #include FOMT_TEXT_INCLUDE(reference_guide/134_notice_marys_library_day_off_change.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/135_message_from_harvest_goddess.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/136_pedometer_1_billion.h)
-#include FOMT_TEXT_INCLUDE(reference_guide/137_shipped_all_crops.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/137_shipped_every_product.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/138_caught_all_fish.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/139_found_all_mine_items.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/140_reached_lv_255.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/141_watched_all_tv_shows.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/142_rps_master.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/143_100_correct_guesses.h)
-#include FOMT_TEXT_INCLUDE(reference_guide/144_shipped_1_billion_crops.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/144_shipped_1_billion_items.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/145_caught_1_billion_fish.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/146_saved_1_billion_g.h)
 #include FOMT_TEXT_INCLUDE(reference_guide/147_entered_200th_year.h)
@@ -331,14 +331,14 @@ char const * const * const gReferenceGuideTables[] = {
     /* 0x86 */ gReferenceGuide_NoticeMarysLibraryDayOffChange,
     /* 0x87 */ gReferenceGuide_MessageFromHarvestGoddess,
     /* 0x88 */ gReferenceGuide_Pedometer1Billion,
-    /* 0x89 */ gReferenceGuide_ShippedAllCrops,
+    /* 0x89 */ gReferenceGuide_ShippedEveryProduct,
     /* 0x8A */ gReferenceGuide_CaughtAllFish,
     /* 0x8B */ gReferenceGuide_FoundAllMineItems,
     /* 0x8C */ gReferenceGuide_ReachedLv255,
     /* 0x8D */ gReferenceGuide_WatchedAllTvShows,
     /* 0x8E */ gReferenceGuide_RPSMaster,
     /* 0x8F */ gReferenceGuide_100CorrectGuesses,
-    /* 0x90 */ gReferenceGuide_Shipped1BillionCrops,
+    /* 0x90 */ gReferenceGuide_Shipped1BillionItems,
     /* 0x91 */ gReferenceGuide_Caught1BillionFish,
     /* 0x92 */ gReferenceGuide_Saved1BillionG,
     /* 0x93 */ gReferenceGuide_Entered200ThYear,
