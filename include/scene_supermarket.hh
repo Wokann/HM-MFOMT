@@ -1,6 +1,7 @@
 #ifndef SCENE_SUPERMARKET_HH
 #define SCENE_SUPERMARKET_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "shop_common.hh"
@@ -77,7 +78,7 @@ extern char const gText_Supermarket_FoodDelivery[];
 extern char const gText_Supermarket_FoodPurchaseConfirmation[];
 
 extern char const gText_Supermarket_DeliveryPartial[];
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_Supermarket_FoodDelivery_2[];
 #endif
 

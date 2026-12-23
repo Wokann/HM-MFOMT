@@ -78,7 +78,7 @@ extern char const gText_PoultryShop_StatusUnhappy[];
 extern char const gText_PoultryShop_StatusHealthy[];
 extern char const gText_PoultryShop_StatusSpacer[];
 extern char const gText_PoultryShop_Age[];
-#if defined(BUGFIX) && defined(REGION_US)
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
 extern char const gText_PoultryShop_AgeSingular[];
 #endif
 extern char const gText_PoultryShop_Spring[];
@@ -107,10 +107,10 @@ extern char const gText_PoultryShop_ChickenPurchaseComplete[];
 extern char const gText_PoultryShop_PurchaseMorePrompt[];
 extern char const gText_PoultryShop_ChickenSold[];
 
-#if defined(REGION_US)
+#if defined(UNIFY_REGIONS) || defined(REGION_US)
 extern char const gText_PoultryShop_PricePromptPrefix[];
 #endif
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_PoultryShop_PricePromptSuffix[];
 #endif
 

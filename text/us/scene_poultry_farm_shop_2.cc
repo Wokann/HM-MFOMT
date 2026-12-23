@@ -90,6 +90,11 @@ char const gText_PoultryShop_PurchaseDeclined[] =
     "So you're not going\r\n"
     "to buy...?{Press}";
 
+#ifdef UNIFY_REGIONS
+char const gText_PoultryShop_PricePromptSuffix[] =
+    "G";
+#endif
+
 char const gText_PoultryShop_PricePromptPrefix[] =
     "I'll buy it for ";
 

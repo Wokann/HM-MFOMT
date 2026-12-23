@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/articles.h"
 #include "constants/portraits.h"
 #include "decimal_text.hh"
@@ -271,7 +272,7 @@ static inline void ResetRemodelRange(ShopScreenList<u32, 3> * list, u32 * first,
 
 void CarpenterShopSceneCore::Run()
 {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     char const * const cancel_prompt = gText_Carpenter_AreYouSureNow;
 #elif defined(REGION_US)
     char const * const cancel_prompt = gText_Carpenter_AreYouSureNow_2;

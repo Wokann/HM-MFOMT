@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/portraits.h"
@@ -549,7 +550,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             char * start = &work_order_description[0];
             u8 terminator = 0;
             *start = terminator;
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             work_order_description += gText_BlacksmithUpgrade_WorkOrderPrefix;
             FormatMenuDecimal(price, number, 0);
             (work_order_description += number) += gText_BlacksmithUpgrade_WorkOrderGoldSuffix;

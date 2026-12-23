@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/portraits.h"
@@ -391,7 +392,7 @@ void WonShopSceneCore::Run()
                     }
                     if (quantity != 0) {
                         save->farm.farm_house.tool_chest.AddAmountOf(entry.item_id, quantity);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         char const * const full_delivery = gText_WonShop_Delivery_2;
                         char const * const partial_delivery = gText_WonShop_DeliveryMultiple_2;
 #elif defined(REGION_US)

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/songs.h"
 #include "farm_status_graphics.h"
 #include "sprite_oam.h"
@@ -103,6 +104,9 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
 #endif
     DmaTransferDescriptor transfer;
     for (i32 i = 0; i < 10; ++i) {
+#ifdef UNIFY_REGIONS
+        digits.Clear();
+#endif
         digits.DrawCharacterExt(0, 0, gShopDigitGlyphs[i], 0, 1);
         CopyHardwareDma3(digits.TileData(), BG_VRAM_TILES[0xA0 + i * digits.TileCount], sizeof(digits.tiles));
     }

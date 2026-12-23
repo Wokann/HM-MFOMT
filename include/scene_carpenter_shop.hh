@@ -1,6 +1,7 @@
 #ifndef SCENE_CARPENTER_SHOP_HH
 #define SCENE_CARPENTER_SHOP_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -105,7 +106,7 @@ extern char const gText_Carpenter_DontBuild[];
 extern char const gText_Carpenter_Upgrade[];
 extern char const gText_Carpenter_DontUpgrade[];
 extern char const gText_Carpenter_StartUpgradeTomorrow[];
-#if defined(REGION_US)
+#if defined(REGION_US) && !defined(UNIFY_REGIONS)
 extern char const gText_Carpenter_AreYouSureNow_2[];
 #endif
 extern char const gText_Carpenter_NeedAnythingMore[];

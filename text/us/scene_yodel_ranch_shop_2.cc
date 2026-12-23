@@ -48,11 +48,13 @@ char const gText_LivestockShop_DailySellingPrice[] =
 char const gText_LivestockShop_Currency[] =
     "G";
 
+#ifndef UNIFY_REGIONS
 char const gText_LivestockShop_SecondaryStatusSick[] =
     "　　　Sick  　";
 
 char const gText_LivestockShop_SecondaryAge[] =
     "years old \r\n　　　　　    ";
+#endif
 
 char const gText_LivestockShop_SecondaryDailySellingPrice[] =
     "D \r\nSelling Price　　 ";

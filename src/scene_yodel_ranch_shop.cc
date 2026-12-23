@@ -229,7 +229,7 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
                 if (value < 10)
                     animal_descriptions[index].text += gText_LivestockShop_StatusSpacer;
                 FormatMenuDecimal(value, number, 0);
-#if defined(BUGFIX) && defined(REGION_US)
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
                 char const * const age_unit = (value == 1
                     ? gText_LivestockShop_AgeSingular : gText_LivestockShop_Age);
 #else
@@ -255,7 +255,7 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
             }
             else {
                 Sheep * animal = save->farm.barn.GetSheep(animals[selected_row].animal_index);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 char const * const sick_label = gText_LivestockShop_StatusSick;
 #elif defined(REGION_US)
                 char const * const sick_label = gText_LivestockShop_SecondaryStatusSick;
@@ -270,7 +270,7 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
                 if (value < 10)
                     animal_descriptions[index].text += gText_LivestockShop_StatusSpacer;
                 FormatMenuDecimal(value, number, 0);
-#if defined(BUGFIX) && defined(REGION_US)
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
                 char const * const age_unit = (value == 1
                     ? gText_LivestockShop_AgeSingular : gText_LivestockShop_Age);
 #elif defined(REGION_US)
@@ -698,7 +698,7 @@ i32 YodelRanchShopSceneCore::Run()
                     description.Clear();
                     FormatMenuDecimal(animals[selected_row].price, price, 0);
                     FixedStr<127> & prompt = description;
-#if defined(REGION_US)
+#if defined(UNIFY_REGIONS) || defined(REGION_US)
                     prompt += gText_LivestockShop_PricePromptPrefix;
 #endif
                     prompt += price;

@@ -83,8 +83,10 @@ char const gText_Carpenter_StartUpgradeTomorrow[] =
     "Alright, I'll start the \r\n"
     "upgrade tomorrow, then.{Press}";
 
+#ifndef UNIFY_REGIONS
 char const gText_Carpenter_AreYouSureNow_2[] =
     "Are you sure?{Press}";
+#endif
 
 char const gText_Carpenter_NeedAnythingMore[] =
     "Need anything more?{Press}";

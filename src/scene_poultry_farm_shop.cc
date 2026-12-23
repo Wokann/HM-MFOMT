@@ -213,7 +213,7 @@ void PoultryFarmShopSceneCore::UpdateDescription(u32 selection)
         if (value < 10)
             description += gText_PoultryShop_StatusSpacer;
         FormatMenuDecimal(value, number, 0);
-#if defined(BUGFIX) && defined(REGION_US)
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
         char const * const age_unit = (value == 1
             ? gText_PoultryShop_AgeSingular : gText_PoultryShop_Age);
 #else
@@ -501,11 +501,11 @@ i32 PoultryFarmShopSceneCore::Run()
                     char number[12];
                     FormatMenuDecimal(chickens[selected_row].price, number, 0);
                     FixedStr<127> & prompt = description;
-#if defined(REGION_US)
+#if defined(UNIFY_REGIONS) || defined(REGION_US)
                     prompt += gText_PoultryShop_PricePromptPrefix;
 #endif
                     prompt += number;
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     prompt += gText_PoultryShop_PricePromptSuffix;
 #elif defined(REGION_US)
                     prompt += gText_PoultryShop_Currency;
