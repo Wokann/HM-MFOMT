@@ -560,23 +560,21 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                     }
                     SubmitNewGameMenuChoiceSprite(core, 2, core->option_attributes);
 
-                    // Preserve inversion before masking each row's packed display bit.
+                    // The byte store discards the high copy of hidden. Multiplication keeps
+                    // agbcp from folding the XOR and AND into a single BIC.
                     {
-                        u32 hidden = (*flags >> CLOCK_DISPLAY_BIT) ^ choice_mask;
-                        asm volatile ("" : : "l"(hidden));
-                        core->choices[3] = hidden & choice_mask;
+                        u32 const hidden = (*flags >> CLOCK_DISPLAY_BIT) ^ choice_mask;
+                        core->choices[3] = (hidden & choice_mask) | (hidden * 0x100);
                         SubmitNewGameMenuChoiceSprite(core, 3, core->option_attributes);
                     }
                     {
-                        u32 hidden = (*flags >> PORTRAIT_DISPLAY_BIT) ^ choice_mask;
-                        asm volatile ("" : : "l"(hidden));
-                        core->choices[4] = hidden & choice_mask;
+                        u32 const hidden = (*flags >> PORTRAIT_DISPLAY_BIT) ^ choice_mask;
+                        core->choices[4] = (hidden & choice_mask) | (hidden * 0x100);
                         SubmitNewGameMenuChoiceSprite(core, 4, core->option_attributes);
                     }
                     {
-                        u32 hidden = (*flags >> NAMEPLATE_DISPLAY_BIT) ^ choice_mask;
-                        asm volatile ("" : : "l"(hidden));
-                        core->choices[5] = hidden & choice_mask;
+                        u32 const hidden = (*flags >> NAMEPLATE_DISPLAY_BIT) ^ choice_mask;
+                        core->choices[5] = (hidden & choice_mask) | (hidden * 0x100);
                         SubmitNewGameMenuChoiceSprite(core, 5, core->option_attributes);
                     }
                 }
