@@ -643,7 +643,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                             if (GetNpcFriendship(ENTITY_CARTER) <= 100)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingDeclineResponse);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
                                                 ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryIntroduction);
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
                                                 ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryBody);
@@ -658,7 +658,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 if (GetNpcFriendship(ENTITY_CARTER) > 100 && GetNpcFriendship(ENTITY_CARTER) <= 200)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingDeclineResponse);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
                                                     ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryPremise);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                                                     ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryMirrorQuestion);
@@ -672,7 +672,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingDeclineResponse);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
                                                     ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryPremise);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
                                                     ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryBody);

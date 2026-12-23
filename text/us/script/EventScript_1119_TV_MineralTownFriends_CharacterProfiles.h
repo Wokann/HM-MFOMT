@@ -34,10 +34,10 @@ const char gText_TV_MineralTownFriends_Rick_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Rick_FamilySibling[] =
     "his sister, Popuri, \r\n";
 
-const char gText_TV_MineralTownFriends_Rick_FamilyMother[] =
+const char gText_TV_MineralTownFriends_FamilyMotherLillia[] =
     "his mother, Lillia,\r\n";
 
-const char gText_TV_MineralTownFriends_Rick_FamilyFather[] =
+const char gText_TV_MineralTownFriends_FamilyFatherRod[] =
     "and his dad, Rod.\r\n";
 
 const char gText_TV_MineralTownFriends_Rick_BiographyPart01[] =
@@ -70,10 +70,10 @@ const char gText_TV_MineralTownFriends_Popuri_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Popuri_FamilySibling[] =
     "her brother, Rick, \r\n";
 
-const char gText_TV_MineralTownFriends_Popuri_FamilyMother[] =
+const char gText_TV_MineralTownFriends_FamilyMotherLillia_2[] =
     "her mother, Lillia,\r\n";
 
-const char gText_TV_MineralTownFriends_Popuri_FamilyFather[] =
+const char gText_TV_MineralTownFriends_FamilyFatherRod_2[] =
     "and her dad, Rod.\r\n";
 
 const char gText_TV_MineralTownFriends_Popuri_BiographyPart01[] =
@@ -292,7 +292,7 @@ const char gText_TV_MineralTownFriends_Bold_ProfileHeader[] =
     "\r\n"
     "With him live: \r\n";
 
-const char gText_TV_MineralTownFriends_SharedBoldOrChefProfile_HarvestSpriteFamilyMemberNappy[] =
+const char gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_2[] =
     "Nappy　　　　　　　　　\r\n";
 
 const char gText_TV_MineralTownFriends_Bold_HarvestSpriteFamilyOverview[] =
@@ -319,7 +319,7 @@ const char gText_TV_MineralTownFriends_Chef_ProfileHeader[] =
     "\r\n"
     "With him live: \r\n";
 
-const char gText_TV_MineralTownFriends_ChefProfile_HarvestSpriteFamilyMemberStaid[] =
+const char gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid_2[] =
     "Staid　　　　　　\r\n";
 
 const char gText_TV_MineralTownFriends_Chef_HarvestSpriteFamilyOverview[] =
@@ -346,7 +346,7 @@ const char gText_TV_MineralTownFriends_Aqua_ProfileHeader[] =
     "\r\n"
     "With him live: \r\n";
 
-const char gText_TV_MineralTownFriends_SharedAquaHoggyOrTimidProfile_HarvestSpriteFamilyMemberNappy[] =
+const char gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_3[] =
     "Nappy \r\n";
 
 const char gText_TV_MineralTownFriends_Aqua_HarvestSpriteFamilyOverview[] =
@@ -564,7 +564,7 @@ const char gText_TV_MineralTownFriends_Jeff_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Jeff_FamilyWife[] =
     "his wife, Sasha and \r\n";
 
-const char gText_TV_MineralTownFriends_Jeff_FamilyDaughter[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterKaren[] =
     "his daughter, Karen. \r\n";
 
 const char gText_TV_MineralTownFriends_Jeff_BiographyPart01[] =
@@ -624,13 +624,13 @@ const char gText_TV_MineralTownFriends_Sasha_ProfileHeader[] =
     "\r\n"
     "Her family is: \r\n";
 
-const char gText_TV_MineralTownFriends_Sasha_BiographyPart01[] =
+const char gText_TV_MineralTownFriends_Sasha_FamilyHusband[] =
     "her husband, Jeff and \r\n";
 
-const char gText_TV_MineralTownFriends_Sasha_FamilyDaughter[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterKaren_2[] =
     "her daughter, Karen.\r\n";
 
-const char gText_TV_MineralTownFriends_Sasha_BiographyPart02[] =
+const char gText_TV_MineralTownFriends_Sasha_FamilyAndBiography[] =
     "Unlike her husband, she\r\n"
     "is confident and assertive.\r\n"
     "She loves her husband but\r\n"
@@ -733,7 +733,7 @@ const char gText_TV_MineralTownFriends_Basil_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Basil_FamilyWife[] =
     "his wife, Anna and \r\n";
 
-const char gText_TV_MineralTownFriends_Basil_BiographyPart01[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterMary[] =
     "his daughter, Mary.\r\n";
 
 const char gText_TV_MineralTownFriends_Basil_BiographyPart02[] =
@@ -792,7 +792,7 @@ const char gText_TV_MineralTownFriends_Anna_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Anna_BiographyPart01[] =
     "her husband, Basil and \r\n";
 
-const char gText_TV_MineralTownFriends_Anna_FamilyDaughter[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterMary_2[] =
     "her daughter, Mary. \r\n";
 
 const char gText_TV_MineralTownFriends_Anna_BiographyPart02[] =
@@ -912,7 +912,7 @@ const char gText_TV_MineralTownFriends_Duke_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Duke_FamilyWife[] =
     "his wife, Manna and  \r\n";
 
-const char gText_TV_MineralTownFriends_Duke_BiographyPart01[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterAja[] =
     "his daughter, Aja. \r\n";
 
 const char gText_TV_MineralTownFriends_Duke_BiographyPart02[] =
@@ -942,7 +942,7 @@ const char gText_TV_MineralTownFriends_Manna_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Manna_BiographyPart01[] =
     "her husband, Duke \r\n";
 
-const char gText_TV_MineralTownFriends_Manna_BiographyPart02[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterAja_2[] =
     "and her daughter, Aja. \r\n";
 
 const char gText_TV_MineralTownFriends_Manna_BiographyPart03[] =

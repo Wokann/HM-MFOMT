@@ -13649,7 +13649,7 @@ script_symbols
         gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingPrompt,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingChoiceListen,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingChoiceDecline,
-        gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingDeclineResponse,
+        gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryIntroduction,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryBody,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryInterpretationPrompt,
@@ -14743,9 +14743,9 @@ script_symbols
         gText_TV_HarvestGoddessRockPaperScissors_UnavailableIntroduction,
         gText_TV_HarvestGoddessRockPaperScissors_Instructions,
         #if defined(REGION_JP)
-            gText_TV_HarvestGoddessRockPaperScissors_PlayerCountdown,
+            gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown,
         #endif
-        gText_TV_HarvestGoddessRockPaperScissors_GoddessCountdown,
+        gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown,
         gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock,
         gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper,
         gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors,
@@ -15274,16 +15274,16 @@ script_symbols
         gText_TV_MineralTownFriends_Shared_BirthdayDay27,
         gText_TV_MineralTownFriends_Rick_ProfileHeader,
         gText_TV_MineralTownFriends_Rick_FamilySibling,
-        gText_TV_MineralTownFriends_Rick_FamilyMother,
-        gText_TV_MineralTownFriends_Rick_FamilyFather,
+        gText_TV_MineralTownFriends_FamilyMotherLillia,
+        gText_TV_MineralTownFriends_FamilyFatherRod,
         gText_TV_MineralTownFriends_Rick_BiographyPart01,
         gText_TV_MineralTownFriends_Rick_NextEpisodePreview,
         gText_TV_MineralTownFriends_Shared_BirthdayDay3,
         gText_TV_MineralTownFriends_Popuri_ProfileHeader,
         gText_TV_MineralTownFriends_Popuri_FamilySibling,
         #if defined(REGION_US)
-            gText_TV_MineralTownFriends_Popuri_FamilyMother,
-            gText_TV_MineralTownFriends_Popuri_FamilyFather,
+            gText_TV_MineralTownFriends_FamilyMotherLillia_2,
+            gText_TV_MineralTownFriends_FamilyFatherRod_2,
         #endif
         gText_TV_MineralTownFriends_Popuri_BiographyPart01,
         gText_TV_MineralTownFriends_Popuri_NextEpisodePreview,
@@ -15325,19 +15325,19 @@ script_symbols
         gText_TV_MineralTownFriends_Nappy_NextEpisodePreview,
         gText_TV_MineralTownFriends_Bold_ProfileHeader,
         #if defined(REGION_US)
-            gText_TV_MineralTownFriends_SharedBoldOrChefProfile_HarvestSpriteFamilyMemberNappy,
+            gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_2,
         #endif
         gText_TV_MineralTownFriends_Bold_HarvestSpriteFamilyOverview,
         gText_TV_MineralTownFriends_Bold_NextEpisodePreview,
         gText_TV_MineralTownFriends_Chef_ProfileHeader,
         #if defined(REGION_US)
-            gText_TV_MineralTownFriends_ChefProfile_HarvestSpriteFamilyMemberStaid,
+            gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid_2,
         #endif
         gText_TV_MineralTownFriends_Chef_HarvestSpriteFamilyOverview,
         gText_TV_MineralTownFriends_Chef_NextEpisodePreview,
         gText_TV_MineralTownFriends_Aqua_ProfileHeader,
         #if defined(REGION_US)
-            gText_TV_MineralTownFriends_SharedAquaHoggyOrTimidProfile_HarvestSpriteFamilyMemberNappy,
+            gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_3,
         #endif
         gText_TV_MineralTownFriends_Aqua_HarvestSpriteFamilyOverview,
         gText_TV_MineralTownFriends_Aqua_NextEpisodePreview,
@@ -15372,7 +15372,7 @@ script_symbols
         gText_TV_MineralTownFriends_Stu_NextEpisodePreview,
         gText_TV_MineralTownFriends_Jeff_ProfileHeader,
         gText_TV_MineralTownFriends_Jeff_FamilyWife,
-        gText_TV_MineralTownFriends_Jeff_FamilyDaughter,
+        gText_TV_MineralTownFriends_FamilyDaughterKaren,
         gText_TV_MineralTownFriends_Jeff_BiographyPart01,
         gText_TV_MineralTownFriends_Jeff_NextEpisodePreview,
         gText_TV_MineralTownFriends_Shared_BirthdayDay15,
@@ -15382,11 +15382,11 @@ script_symbols
         gText_TV_MineralTownFriends_Karen_BiographyPart01,
         gText_TV_MineralTownFriends_Karen_NextEpisodePreview,
         gText_TV_MineralTownFriends_Sasha_ProfileHeader,
-        gText_TV_MineralTownFriends_Sasha_BiographyPart01,
+        gText_TV_MineralTownFriends_Sasha_FamilyHusband,
         #if defined(REGION_US)
-            gText_TV_MineralTownFriends_Sasha_FamilyDaughter,
+            gText_TV_MineralTownFriends_FamilyDaughterKaren_2,
         #endif
-        gText_TV_MineralTownFriends_Sasha_BiographyPart02,
+        gText_TV_MineralTownFriends_Sasha_FamilyAndBiography,
         gText_TV_MineralTownFriends_Sasha_NextEpisodePreview,
         gText_TV_MineralTownFriends_Doug_ProfileHeader,
         gText_TV_MineralTownFriends_Doug_FamilyDaughter,
@@ -15401,7 +15401,7 @@ script_symbols
         gText_TV_MineralTownFriends_Kappa_NextEpisodePreview,
         gText_TV_MineralTownFriends_Basil_ProfileHeader,
         gText_TV_MineralTownFriends_Basil_FamilyWife,
-        gText_TV_MineralTownFriends_Basil_BiographyPart01,
+        gText_TV_MineralTownFriends_FamilyDaughterMary,
         gText_TV_MineralTownFriends_Basil_BiographyPart02,
         gText_TV_MineralTownFriends_Basil_NextEpisodePreview,
         gText_TV_MineralTownFriends_Shared_BirthdayDay20,
@@ -15413,7 +15413,7 @@ script_symbols
         gText_TV_MineralTownFriends_Anna_ProfileHeader,
         gText_TV_MineralTownFriends_Anna_BiographyPart01,
         #if defined(REGION_US)
-            gText_TV_MineralTownFriends_Anna_FamilyDaughter,
+            gText_TV_MineralTownFriends_FamilyDaughterMary_2,
         #endif
         gText_TV_MineralTownFriends_Anna_BiographyPart02,
         gText_TV_MineralTownFriends_Anna_NextEpisodePreview,
@@ -15432,13 +15432,13 @@ script_symbols
         gText_TV_MineralTownFriends_Harris_NextEpisodePreview,
         gText_TV_MineralTownFriends_Duke_ProfileHeader,
         gText_TV_MineralTownFriends_Duke_FamilyWife,
-        gText_TV_MineralTownFriends_Duke_BiographyPart01,
+        gText_TV_MineralTownFriends_FamilyDaughterAja,
         gText_TV_MineralTownFriends_Duke_BiographyPart02,
         gText_TV_MineralTownFriends_Duke_NextEpisodePreview,
         gText_TV_MineralTownFriends_Manna_ProfileHeader,
         gText_TV_MineralTownFriends_Manna_BiographyPart01,
         #if defined(REGION_US)
-            gText_TV_MineralTownFriends_Manna_BiographyPart02,
+            gText_TV_MineralTownFriends_FamilyDaughterAja_2,
         #endif
         gText_TV_MineralTownFriends_Manna_BiographyPart03,
         gText_TV_MineralTownFriends_Manna_NextEpisodePreview,

@@ -33,10 +33,10 @@ const char gText_TV_MineralTownFriends_Rick_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Rick_FamilySibling[] =
     "妹のポプリと、{Var4}\r\n";
 
-const char gText_TV_MineralTownFriends_Rick_FamilyMother[] =
+const char gText_TV_MineralTownFriends_FamilyMotherLillia[] =
     "お母さんのリリアさん。　　　\r\n";
 
-const char gText_TV_MineralTownFriends_Rick_FamilyFather[] =
+const char gText_TV_MineralTownFriends_FamilyFatherRod[] =
     "後はお父さんのロッドさん。　\r\n";
 
 const char gText_TV_MineralTownFriends_Rick_BiographyPart01[] =
@@ -542,7 +542,7 @@ const char gText_TV_MineralTownFriends_Jeff_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Jeff_FamilyWife[] =
     "嫁さんのサーシャと、　　　　\r\n";
 
-const char gText_TV_MineralTownFriends_Jeff_FamilyDaughter[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterKaren[] =
     "娘のカレン。{Var4}　\r\n";
 
 const char gText_TV_MineralTownFriends_Jeff_BiographyPart01[] =
@@ -599,10 +599,10 @@ const char gText_TV_MineralTownFriends_Sasha_ProfileHeader[] =
     "{Var4}{Var4}\r\n"
     "家族構成は、{Var4}　\r\n";
 
-const char gText_TV_MineralTownFriends_Sasha_BiographyPart01[] =
+const char gText_TV_MineralTownFriends_Sasha_FamilyHusband[] =
     "旦那さんのジェフと、　　　　\r\n";
 
-const char gText_TV_MineralTownFriends_Sasha_BiographyPart02[] =
+const char gText_TV_MineralTownFriends_Sasha_FamilyAndBiography[] =
     "旦那さんとは対照的に、物事を\r\n"
     "はっきりと言うタイプ。　　　\r\n"
     "ジェフに小言を言いつつも、夫\r\n"
@@ -704,7 +704,7 @@ const char gText_TV_MineralTownFriends_Basil_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Basil_FamilyWife[] =
     "嫁さんのアンナと、　　　　　\r\n";
 
-const char gText_TV_MineralTownFriends_Basil_BiographyPart01[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterMary[] =
     "娘のマリー。{Var4}　\r\n";
 
 const char gText_TV_MineralTownFriends_Basil_BiographyPart02[] =
@@ -875,7 +875,7 @@ const char gText_TV_MineralTownFriends_Duke_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Duke_FamilyWife[] =
     "嫁さんのマナさん。　　　　　\r\n";
 
-const char gText_TV_MineralTownFriends_Duke_BiographyPart01[] =
+const char gText_TV_MineralTownFriends_FamilyDaughterAja[] =
     "後は娘のアージュさん。　　\r\n";
 
 const char gText_TV_MineralTownFriends_Duke_BiographyPart02[] =

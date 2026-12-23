@@ -178,7 +178,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingChoiceList
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingChoiceDecline[] =
     "No, thanks.";
 
-const char gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingDeclineResponse[] =
+const char gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction[] =
     "Well, then...{Press}\p";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryIntroduction[] =

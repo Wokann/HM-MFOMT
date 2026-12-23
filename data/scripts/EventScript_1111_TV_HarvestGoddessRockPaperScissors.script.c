@@ -58,14 +58,14 @@ void EventScript_1111_TV_HarvestGoddessRockPaperScissors(void)
                 case HARVEST_GODDESS_GAME_ROUND_WIN:
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
 #if defined(REGION_JP)
-                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerCountdown);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown);
 #elif defined(REGION_US)
-                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_GoddessCountdown);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown);
 #endif
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_DRAW:
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_GoddessCountdown);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown);
                     break;
             }
             var_0 = Show3TalkChoices(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors);
