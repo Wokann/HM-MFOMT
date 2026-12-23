@@ -49,7 +49,7 @@ void EventScript_0617_FamilyEvent_Gray_FiftiethAnniversaryMountainCottageGift(vo
     ShowTalkMessage(gText_FamilyEvent_Gray_FiftiethAnniversaryMountainCottageGift_VisitSuggestion);
     CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_GRAY);
-    VarSet(VAR_GRAY_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_GRAY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     BuildMountainCottage();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     ChangeMap(MAP_FARMHOUSE, X(327), Y(112));

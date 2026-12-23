@@ -32,5 +32,5 @@ void EventScript_0877_FamilyEvent_Kappa_BabyBirthday(void)
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_KAPPA, EventScript_0879_FamilyEvent_Kappa_SpouseBirthdayDialogue);
     SetEntityEventScript(ENTITY_CHILD, EventScript_0878_FamilyEvent_Kappa_BabyBirthdayBabbles);
-    VarSet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_KAPPA_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

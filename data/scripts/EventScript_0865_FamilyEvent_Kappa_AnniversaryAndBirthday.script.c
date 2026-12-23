@@ -126,7 +126,7 @@ void EventScript_0865_FamilyEvent_Kappa_AnniversaryAndBirthday(void)
                 {
                     SetEntityEventScript(ENTITY_CHILD, EventScript_0866_FamilyEvent_Kappa_AnniversaryChildReaction);
                 }
-                VarSet(VAR_KAPPA_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                VarSet(VAR_KAPPA_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 return;
             }
             break;
@@ -152,5 +152,5 @@ void EventScript_0865_FamilyEvent_Kappa_AnniversaryAndBirthday(void)
     SetEntityPosition(ENTITY_PLAYER, X(327), Y(112), FACING_LEFT);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     MarkNpcSpokenTo(ENTITY_KAPPA);
-    VarSet(VAR_KAPPA_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_KAPPA_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
 }

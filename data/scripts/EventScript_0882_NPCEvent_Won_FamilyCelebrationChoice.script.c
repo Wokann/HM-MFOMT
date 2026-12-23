@@ -97,6 +97,6 @@ void EventScript_0882_NPCEvent_Won_FamilyCelebrationChoice(void)
     DisableScriptedNpcControl();
     ClearEntityEventScript(ENTITY_WON);
     ClearEntityEventScript(ENTITY_CHILD);
-    VarSet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_WON_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

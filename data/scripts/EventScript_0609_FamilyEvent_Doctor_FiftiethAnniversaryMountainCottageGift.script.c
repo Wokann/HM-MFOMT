@@ -49,7 +49,7 @@ void EventScript_0609_FamilyEvent_Doctor_FiftiethAnniversaryMountainCottageGift(
     ShowTalkMessage(gText_FamilyEvent_Doctor_FiftiethAnniversaryMountainCottageGift_VisitSuggestion);
     CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_DOCTOR);
-    VarSet(VAR_DOCTOR_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_DOCTOR_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     BuildMountainCottage();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     ChangeMap(MAP_FARMHOUSE, X(327), Y(112));

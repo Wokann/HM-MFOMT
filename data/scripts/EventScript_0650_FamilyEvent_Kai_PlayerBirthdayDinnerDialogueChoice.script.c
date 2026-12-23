@@ -188,6 +188,6 @@ void EventScript_0650_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice(void)
     {
         ClearEntityEventScript(ENTITY_CHILD);
     }
-    VarSet(VAR_KAI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_KAI_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

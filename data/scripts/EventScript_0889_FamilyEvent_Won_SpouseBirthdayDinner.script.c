@@ -46,5 +46,5 @@ void EventScript_0889_FamilyEvent_Won_SpouseBirthdayDinner(void)
     {
         SetEntityEventScript(ENTITY_CHILD, EventScript_0890_FamilyEvent_Won_SpouseBirthdayDinnerBabyBabbles);
     }
-    VarSet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_WON_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

@@ -121,7 +121,7 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                         }
                         else
                         {
-                            if (VarGet(VAR_KAPPA_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                            if (VarGet(VAR_KAPPA_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                             {
                                 OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
@@ -132,7 +132,7 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                             }
                             else
                             {
-                                if (VarGet(VAR_WON_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                if (VarGet(VAR_WON_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                 {
                                     OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
@@ -147,7 +147,7 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_GOURMET_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                    if (VarGet(VAR_GOURMET_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                     {
                                         OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_GOURMET_NORMAL);
@@ -162,89 +162,89 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_KAI_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAI_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                        if (VarGet(VAR_KAI_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAI_SPOUSE_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAI_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                         {
                                             DisableScriptedNpcControl();
                                             VarSet(VAR_KAI_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                            VarSet(VAR_KAI_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                            VarSet(VAR_KAI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                            VarSet(VAR_KAI_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                            VarSet(VAR_KAI_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                             RemoveEventIcon(EVENT_ICON_SLOT_0);
                                             RemoveEventIcon(EVENT_ICON_SLOT_1);
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_CLIFF_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                            if (VarGet(VAR_CLIFF_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_CLIFF_SPOUSE_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_CLIFF_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                             {
                                                 DisableScriptedNpcControl();
                                                 VarSet(VAR_CLIFF_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                VarSet(VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                VarSet(VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                VarSet(VAR_CLIFF_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                VarSet(VAR_CLIFF_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                                 RemoveEventIcon(EVENT_ICON_SLOT_0);
                                                 RemoveEventIcon(EVENT_ICON_SLOT_1);
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_DOCTOR_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                                if (VarGet(VAR_DOCTOR_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_DOCTOR_SPOUSE_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_DOCTOR_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                 {
                                                     DisableScriptedNpcControl();
                                                     VarSet(VAR_DOCTOR_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                    VarSet(VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                    VarSet(VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                    VarSet(VAR_DOCTOR_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                    VarSet(VAR_DOCTOR_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                                     RemoveEventIcon(EVENT_ICON_SLOT_0);
                                                     RemoveEventIcon(EVENT_ICON_SLOT_1);
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_RICK_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_RICK_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_RICK_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                                    if (VarGet(VAR_RICK_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_RICK_SPOUSE_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_RICK_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                     {
                                                         DisableScriptedNpcControl();
                                                         VarSet(VAR_RICK_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                        VarSet(VAR_RICK_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                        VarSet(VAR_RICK_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                        VarSet(VAR_RICK_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                        VarSet(VAR_RICK_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                                                         RemoveEventIcon(EVENT_ICON_SLOT_1);
                                                     }
                                                     else
                                                     {
-                                                        if (VarGet(VAR_GRAY_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                                        if (VarGet(VAR_GRAY_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_GRAY_SPOUSE_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_GRAY_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                         {
                                                             DisableScriptedNpcControl();
                                                             VarSet(VAR_GRAY_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                            VarSet(VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                            VarSet(VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                            VarSet(VAR_GRAY_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                            VarSet(VAR_GRAY_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                                             RemoveEventIcon(EVENT_ICON_SLOT_0);
                                                             RemoveEventIcon(EVENT_ICON_SLOT_1);
                                                         }
                                                         else
                                                         {
-                                                            if (VarGet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_3_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                                            if (VarGet(VAR_KAPPA_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAPPA_SPOUSE_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAPPA_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                             {
                                                                 DisableScriptedNpcControl();
-                                                                VarSet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                                VarSet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                                VarSet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_3_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                VarSet(VAR_KAPPA_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                VarSet(VAR_KAPPA_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                VarSet(VAR_KAPPA_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                                                 RemoveEventIcon(EVENT_ICON_SLOT_0);
                                                                 RemoveEventIcon(EVENT_ICON_SLOT_1);
                                                             }
                                                             else
                                                             {
-                                                                if (VarGet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_3_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                                                if (VarGet(VAR_WON_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_WON_SPOUSE_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_WON_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                                 {
                                                                     DisableScriptedNpcControl();
-                                                                    VarSet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                                    VarSet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                                    VarSet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_3_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                    VarSet(VAR_WON_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                    VarSet(VAR_WON_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                    VarSet(VAR_WON_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                                                     RemoveEventIcon(EVENT_ICON_SLOT_0);
                                                                     RemoveEventIcon(EVENT_ICON_SLOT_1);
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (VarGet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_3_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+                                                                    if (VarGet(VAR_GOURMET_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_GOURMET_SPOUSE_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_GOURMET_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                                     {
                                                                         DisableScriptedNpcControl();
-                                                                        VarSet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                                        VarSet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                                                        VarSet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_3_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                        VarSet(VAR_GOURMET_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                        VarSet(VAR_GOURMET_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                                                        VarSet(VAR_GOURMET_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                                                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                                                                         RemoveEventIcon(EVENT_ICON_SLOT_1);
                                                                     }

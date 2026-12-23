@@ -3741,24 +3741,24 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.tv_shopping_clock_delivery_state;
     case VAR_KAI_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.kai_anniversary_event_state;
-    case VAR_KAI_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.kai_anniversary_morning_reminder_state;
+    case VAR_KAI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.kai_fiftieth_anniversary_gift_event_state;
     case VAR_CLIFF_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.cliff_anniversary_event_state;
-    case VAR_CLIFF_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.cliff_anniversary_morning_reminder_state;
+    case VAR_CLIFF_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.cliff_fiftieth_anniversary_gift_event_state;
     case VAR_DOCTOR_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.doctor_anniversary_event_state;
-    case VAR_DOCTOR_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.doctor_anniversary_morning_reminder_state;
+    case VAR_DOCTOR_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.doctor_fiftieth_anniversary_gift_event_state;
     case VAR_RICK_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.rick_anniversary_event_state;
-    case VAR_RICK_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.rick_anniversary_morning_reminder_state;
+    case VAR_RICK_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.rick_fiftieth_anniversary_gift_event_state;
     case VAR_GRAY_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.gray_anniversary_event_state;
-    case VAR_GRAY_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.gray_anniversary_morning_reminder_state;
+    case VAR_GRAY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.gray_fiftieth_anniversary_gift_event_state;
     case VAR_KAI_CHILD_BIRTHDAY_EVENT_STATE:
         return engine->save->event_state.kai_child_birthday_event_state;
     case VAR_CLIFF_CHILD_BIRTHDAY_EVENT_STATE:
@@ -3769,26 +3769,26 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.rick_child_birthday_event_state;
     case VAR_GRAY_CHILD_BIRTHDAY_EVENT_STATE:
         return engine->save->event_state.gray_child_birthday_event_state;
-    case VAR_KAI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.kai_family_event_child_stage_1_state;
-    case VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.cliff_family_event_child_stage_1_state;
-    case VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.doctor_family_event_child_stage_1_state;
-    case VAR_RICK_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.rick_family_event_child_stage_1_state;
-    case VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.gray_family_event_child_stage_1_state;
-    case VAR_KAI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.kai_family_event_child_stage_2_state;
-    case VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.cliff_family_event_child_stage_2_state;
-    case VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.doctor_family_event_child_stage_2_state;
-    case VAR_RICK_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.rick_family_event_child_stage_2_state;
-    case VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.gray_family_event_child_stage_2_state;
+    case VAR_KAI_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.kai_spouse_birthday_event_state;
+    case VAR_CLIFF_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.cliff_spouse_birthday_event_state;
+    case VAR_DOCTOR_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.doctor_spouse_birthday_event_state;
+    case VAR_RICK_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.rick_spouse_birthday_event_state;
+    case VAR_GRAY_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.gray_spouse_birthday_event_state;
+    case VAR_KAI_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.kai_player_birthday_event_state;
+    case VAR_CLIFF_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.cliff_player_birthday_event_state;
+    case VAR_DOCTOR_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.doctor_player_birthday_event_state;
+    case VAR_RICK_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.rick_player_birthday_event_state;
+    case VAR_GRAY_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.gray_player_birthday_event_state;
     case VAR_KAI_PREGNANCY_EVENT_STATE:
         return engine->save->event_state.kai_pregnancy_event_state;
     case VAR_CLIFF_PREGNANCY_EVENT_STATE:
@@ -4139,16 +4139,16 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.achievement_collected_every_spring_mine_item_state;
     case VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE:
         return engine->save->event_state.achievement_collected_every_lake_mine_item_state;
-    case VAR_KAPPA_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
-        return engine->save->event_state.kappa_anniversary_and_birthday_event_state;
+    case VAR_KAPPA_ANNIVERSARY_EVENT_STATE:
+        return engine->save->event_state.kappa_anniversary_event_state;
     case VAR_KAPPA_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
         return engine->save->event_state.kappa_fiftieth_anniversary_gift_event_state;
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.kappa_family_event_child_stage_1_state;
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.kappa_family_event_child_stage_2_state;
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_3_STATE:
-        return engine->save->event_state.kappa_family_event_child_stage_3_state;
+    case VAR_KAPPA_CHILD_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.kappa_child_birthday_event_state;
+    case VAR_KAPPA_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.kappa_spouse_birthday_event_state;
+    case VAR_KAPPA_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.kappa_player_birthday_event_state;
     case VAR_KAPPA_PREGNANCY_EVENT_STATE:
         return engine->save->event_state.kappa_pregnancy_event_state;
     case VAR_KAPPA_CHILDBIRTH_EVENT_STATE:
@@ -4157,16 +4157,16 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.kappa_child_first_steps_event_state;
     case VAR_KAPPA_CHILD_INJURY_EVENT_STATE:
         return engine->save->event_state.kappa_child_injury_event_state;
-    case VAR_WON_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
-        return engine->save->event_state.won_anniversary_and_birthday_event_state;
+    case VAR_WON_ANNIVERSARY_EVENT_STATE:
+        return engine->save->event_state.won_anniversary_event_state;
     case VAR_WON_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
         return engine->save->event_state.won_fiftieth_anniversary_gift_event_state;
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.won_family_event_child_stage_1_state;
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.won_family_event_child_stage_2_state;
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_3_STATE:
-        return engine->save->event_state.won_family_event_child_stage_3_state;
+    case VAR_WON_CHILD_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.won_child_birthday_event_state;
+    case VAR_WON_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.won_spouse_birthday_event_state;
+    case VAR_WON_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.won_player_birthday_event_state;
     case VAR_WON_PREGNANCY_EVENT_STATE:
         return engine->save->event_state.won_pregnancy_event_state;
     case VAR_WON_CHILDBIRTH_EVENT_STATE:
@@ -4175,16 +4175,16 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.won_child_first_steps_event_state;
     case VAR_WON_CHILD_INJURY_EVENT_STATE:
         return engine->save->event_state.won_child_injury_event_state;
-    case VAR_GOURMET_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
-        return engine->save->event_state.gourmet_anniversary_and_birthday_event_state;
+    case VAR_GOURMET_ANNIVERSARY_EVENT_STATE:
+        return engine->save->event_state.gourmet_anniversary_event_state;
     case VAR_GOURMET_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
         return engine->save->event_state.gourmet_fiftieth_anniversary_gift_event_state;
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.gourmet_family_event_child_stage_1_state;
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.gourmet_family_event_child_stage_2_state;
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_3_STATE:
-        return engine->save->event_state.gourmet_family_event_child_stage_3_state;
+    case VAR_GOURMET_CHILD_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.gourmet_child_birthday_event_state;
+    case VAR_GOURMET_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.gourmet_spouse_birthday_event_state;
+    case VAR_GOURMET_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.gourmet_player_birthday_event_state;
     case VAR_GOURMET_PREGNANCY_EVENT_STATE:
         return engine->save->event_state.gourmet_pregnancy_event_state;
     case VAR_GOURMET_CHILDBIRTH_EVENT_STATE:
@@ -5312,32 +5312,32 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_KAI_ANNIVERSARY_EVENT_STATE:
         save->event_state.kai_anniversary_event_state = value;
         break;
-    case VAR_KAI_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.kai_anniversary_morning_reminder_state = value;
+    case VAR_KAI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.kai_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_CLIFF_ANNIVERSARY_EVENT_STATE:
         save->event_state.cliff_anniversary_event_state = value;
         break;
-    case VAR_CLIFF_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.cliff_anniversary_morning_reminder_state = value;
+    case VAR_CLIFF_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.cliff_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_DOCTOR_ANNIVERSARY_EVENT_STATE:
         save->event_state.doctor_anniversary_event_state = value;
         break;
-    case VAR_DOCTOR_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.doctor_anniversary_morning_reminder_state = value;
+    case VAR_DOCTOR_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.doctor_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_RICK_ANNIVERSARY_EVENT_STATE:
         save->event_state.rick_anniversary_event_state = value;
         break;
-    case VAR_RICK_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.rick_anniversary_morning_reminder_state = value;
+    case VAR_RICK_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.rick_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_GRAY_ANNIVERSARY_EVENT_STATE:
         save->event_state.gray_anniversary_event_state = value;
         break;
-    case VAR_GRAY_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.gray_anniversary_morning_reminder_state = value;
+    case VAR_GRAY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.gray_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_KAI_CHILD_BIRTHDAY_EVENT_STATE:
         save->event_state.kai_child_birthday_event_state = value;
@@ -5354,35 +5354,35 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_GRAY_CHILD_BIRTHDAY_EVENT_STATE:
         save->event_state.gray_child_birthday_event_state = value;
         break;
-    case VAR_KAI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.kai_family_event_child_stage_1_state = value;
+    case VAR_KAI_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.kai_spouse_birthday_event_state = value;
         break;
-    case VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.cliff_family_event_child_stage_1_state = value;
+    case VAR_CLIFF_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.cliff_spouse_birthday_event_state = value;
         break;
-    case VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.doctor_family_event_child_stage_1_state = value;
+    case VAR_DOCTOR_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.doctor_spouse_birthday_event_state = value;
         break;
-    case VAR_RICK_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.rick_family_event_child_stage_1_state = value;
+    case VAR_RICK_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.rick_spouse_birthday_event_state = value;
         break;
-    case VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.gray_family_event_child_stage_1_state = value;
+    case VAR_GRAY_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.gray_spouse_birthday_event_state = value;
         break;
-    case VAR_KAI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.kai_family_event_child_stage_2_state = value;
+    case VAR_KAI_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.kai_player_birthday_event_state = value;
         break;
-    case VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.cliff_family_event_child_stage_2_state = value;
+    case VAR_CLIFF_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.cliff_player_birthday_event_state = value;
         break;
-    case VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.doctor_family_event_child_stage_2_state = value;
+    case VAR_DOCTOR_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.doctor_player_birthday_event_state = value;
         break;
-    case VAR_RICK_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.rick_family_event_child_stage_2_state = value;
+    case VAR_RICK_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.rick_player_birthday_event_state = value;
         break;
-    case VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.gray_family_event_child_stage_2_state = value;
+    case VAR_GRAY_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.gray_player_birthday_event_state = value;
         break;
     case VAR_KAI_PREGNANCY_EVENT_STATE:
         save->event_state.kai_pregnancy_event_state = value;
@@ -5909,20 +5909,20 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE:
         save->event_state.achievement_collected_every_lake_mine_item_state = value;
         break;
-    case VAR_KAPPA_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
-        save->event_state.kappa_anniversary_and_birthday_event_state = value;
+    case VAR_KAPPA_ANNIVERSARY_EVENT_STATE:
+        save->event_state.kappa_anniversary_event_state = value;
         break;
     case VAR_KAPPA_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
         save->event_state.kappa_fiftieth_anniversary_gift_event_state = value;
         break;
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.kappa_family_event_child_stage_1_state = value;
+    case VAR_KAPPA_CHILD_BIRTHDAY_EVENT_STATE:
+        save->event_state.kappa_child_birthday_event_state = value;
         break;
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.kappa_family_event_child_stage_2_state = value;
+    case VAR_KAPPA_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.kappa_spouse_birthday_event_state = value;
         break;
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_3_STATE:
-        save->event_state.kappa_family_event_child_stage_3_state = value;
+    case VAR_KAPPA_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.kappa_player_birthday_event_state = value;
         break;
     case VAR_KAPPA_PREGNANCY_EVENT_STATE:
         save->event_state.kappa_pregnancy_event_state = value;
@@ -5936,20 +5936,20 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_KAPPA_CHILD_INJURY_EVENT_STATE:
         save->event_state.kappa_child_injury_event_state = value;
         break;
-    case VAR_WON_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
-        save->event_state.won_anniversary_and_birthday_event_state = value;
+    case VAR_WON_ANNIVERSARY_EVENT_STATE:
+        save->event_state.won_anniversary_event_state = value;
         break;
     case VAR_WON_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
         save->event_state.won_fiftieth_anniversary_gift_event_state = value;
         break;
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.won_family_event_child_stage_1_state = value;
+    case VAR_WON_CHILD_BIRTHDAY_EVENT_STATE:
+        save->event_state.won_child_birthday_event_state = value;
         break;
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.won_family_event_child_stage_2_state = value;
+    case VAR_WON_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.won_spouse_birthday_event_state = value;
         break;
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_3_STATE:
-        save->event_state.won_family_event_child_stage_3_state = value;
+    case VAR_WON_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.won_player_birthday_event_state = value;
         break;
     case VAR_WON_PREGNANCY_EVENT_STATE:
         save->event_state.won_pregnancy_event_state = value;
@@ -5963,20 +5963,20 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_WON_CHILD_INJURY_EVENT_STATE:
         save->event_state.won_child_injury_event_state = value;
         break;
-    case VAR_GOURMET_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
-        save->event_state.gourmet_anniversary_and_birthday_event_state = value;
+    case VAR_GOURMET_ANNIVERSARY_EVENT_STATE:
+        save->event_state.gourmet_anniversary_event_state = value;
         break;
     case VAR_GOURMET_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
         save->event_state.gourmet_fiftieth_anniversary_gift_event_state = value;
         break;
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.gourmet_family_event_child_stage_1_state = value;
+    case VAR_GOURMET_CHILD_BIRTHDAY_EVENT_STATE:
+        save->event_state.gourmet_child_birthday_event_state = value;
         break;
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.gourmet_family_event_child_stage_2_state = value;
+    case VAR_GOURMET_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.gourmet_spouse_birthday_event_state = value;
         break;
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_3_STATE:
-        save->event_state.gourmet_family_event_child_stage_3_state = value;
+    case VAR_GOURMET_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.gourmet_player_birthday_event_state = value;
         break;
     case VAR_GOURMET_PREGNANCY_EVENT_STATE:
         save->event_state.gourmet_pregnancy_event_state = value;
@@ -6989,30 +6989,30 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE:
     case VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE:
     case VAR_KAI_ANNIVERSARY_EVENT_STATE:
-    case VAR_KAI_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_KAI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_CLIFF_ANNIVERSARY_EVENT_STATE:
-    case VAR_CLIFF_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_CLIFF_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_DOCTOR_ANNIVERSARY_EVENT_STATE:
-    case VAR_DOCTOR_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_DOCTOR_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_RICK_ANNIVERSARY_EVENT_STATE:
-    case VAR_RICK_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_RICK_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_GRAY_ANNIVERSARY_EVENT_STATE:
-    case VAR_GRAY_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_GRAY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_KAI_CHILD_BIRTHDAY_EVENT_STATE:
     case VAR_CLIFF_CHILD_BIRTHDAY_EVENT_STATE:
     case VAR_DOCTOR_CHILD_BIRTHDAY_EVENT_STATE:
     case VAR_RICK_CHILD_BIRTHDAY_EVENT_STATE:
     case VAR_GRAY_CHILD_BIRTHDAY_EVENT_STATE:
-    case VAR_KAI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_RICK_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_KAI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_RICK_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_2_STATE:
+    case VAR_KAI_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_CLIFF_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_DOCTOR_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_RICK_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_GRAY_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_KAI_PLAYER_BIRTHDAY_EVENT_STATE:
+    case VAR_CLIFF_PLAYER_BIRTHDAY_EVENT_STATE:
+    case VAR_DOCTOR_PLAYER_BIRTHDAY_EVENT_STATE:
+    case VAR_RICK_PLAYER_BIRTHDAY_EVENT_STATE:
+    case VAR_GRAY_PLAYER_BIRTHDAY_EVENT_STATE:
     case VAR_KAI_PREGNANCY_EVENT_STATE:
     case VAR_CLIFF_PREGNANCY_EVENT_STATE:
     case VAR_DOCTOR_PREGNANCY_EVENT_STATE:
@@ -7165,33 +7165,33 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE:
     case VAR_KAPPA_PROPOSAL_EVENT_STATE:
     case VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE:
-    case VAR_KAPPA_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
+    case VAR_KAPPA_ANNIVERSARY_EVENT_STATE:
     case VAR_KAPPA_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_3_STATE:
+    case VAR_KAPPA_CHILD_BIRTHDAY_EVENT_STATE:
+    case VAR_KAPPA_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_KAPPA_PLAYER_BIRTHDAY_EVENT_STATE:
     case VAR_KAPPA_PREGNANCY_EVENT_STATE:
     case VAR_KAPPA_CHILDBIRTH_EVENT_STATE:
     case VAR_KAPPA_CHILD_FIRST_STEPS_EVENT_STATE:
     case VAR_KAPPA_CHILD_INJURY_EVENT_STATE:
     case VAR_WON_PROPOSAL_EVENT_STATE:
     case VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE:
-    case VAR_WON_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
+    case VAR_WON_ANNIVERSARY_EVENT_STATE:
     case VAR_WON_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_WON_FAMILY_EVENT_CHILD_STAGE_3_STATE:
+    case VAR_WON_CHILD_BIRTHDAY_EVENT_STATE:
+    case VAR_WON_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_WON_PLAYER_BIRTHDAY_EVENT_STATE:
     case VAR_WON_PREGNANCY_EVENT_STATE:
     case VAR_WON_CHILDBIRTH_EVENT_STATE:
     case VAR_WON_CHILD_FIRST_STEPS_EVENT_STATE:
     case VAR_WON_CHILD_INJURY_EVENT_STATE:
     case VAR_GOURMET_PROPOSAL_EVENT_STATE:
     case VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE:
-    case VAR_GOURMET_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
+    case VAR_GOURMET_ANNIVERSARY_EVENT_STATE:
     case VAR_GOURMET_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_3_STATE:
+    case VAR_GOURMET_CHILD_BIRTHDAY_EVENT_STATE:
+    case VAR_GOURMET_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_GOURMET_PLAYER_BIRTHDAY_EVENT_STATE:
     case VAR_GOURMET_PREGNANCY_EVENT_STATE:
     case VAR_GOURMET_CHILDBIRTH_EVENT_STATE:
     case VAR_GOURMET_CHILD_FIRST_STEPS_EVENT_STATE:

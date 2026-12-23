@@ -46,5 +46,5 @@ void EventScript_0886_FamilyEvent_Kappa_SpouseBirthdayDinner(void)
     {
         SetEntityEventScript(ENTITY_CHILD, EventScript_0887_FamilyEvent_Kappa_SpouseBirthdayDinnerBabyBabbles);
     }
-    VarSet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_KAPPA_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

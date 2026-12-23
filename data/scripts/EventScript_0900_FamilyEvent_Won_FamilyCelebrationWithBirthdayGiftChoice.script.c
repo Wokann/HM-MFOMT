@@ -162,6 +162,6 @@ void EventScript_0900_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice(vo
     {
         ClearEntityEventScript(ENTITY_CHILD);
     }
-    VarSet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_3_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_WON_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

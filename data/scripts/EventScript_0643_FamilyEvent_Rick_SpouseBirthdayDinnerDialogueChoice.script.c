@@ -155,6 +155,6 @@ void EventScript_0643_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice(void)
     {
         ClearEntityEventScript(ENTITY_CHILD);
     }
-    VarSet(VAR_RICK_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_RICK_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

@@ -125,6 +125,6 @@ void EventScript_0885_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice(
     {
         ClearEntityEventScript(ENTITY_CHILD);
     }
-    VarSet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_GOURMET_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

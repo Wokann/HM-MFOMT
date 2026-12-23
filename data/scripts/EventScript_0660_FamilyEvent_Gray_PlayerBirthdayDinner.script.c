@@ -46,5 +46,5 @@ void EventScript_0660_FamilyEvent_Gray_PlayerBirthdayDinner(void)
     {
         SetEntityEventScript(ENTITY_CHILD, EventScript_0661_FamilyEvent_Gray_PlayerBirthdayDinnerBabyBabbles);
     }
-    VarSet(VAR_GRAY_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_GRAY_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

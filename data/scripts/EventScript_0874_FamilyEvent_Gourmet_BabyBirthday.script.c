@@ -32,5 +32,5 @@ void EventScript_0874_FamilyEvent_Gourmet_BabyBirthday(void)
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_GOURMET, EventScript_0876_NPCEvent_Gourmet_FamilyCelebrationChoice);
     SetEntityEventScript(ENTITY_CHILD, EventScript_0875_FamilyEvent_Gourmet_BabyBirthdayBabbles);
-    VarSet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_GOURMET_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

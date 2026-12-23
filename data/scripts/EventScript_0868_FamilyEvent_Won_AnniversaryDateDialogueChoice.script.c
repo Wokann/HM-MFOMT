@@ -117,7 +117,7 @@ void EventScript_0868_FamilyEvent_Won_AnniversaryDateDialogueChoice(void)
                 {
                     SetEntityEventScript(ENTITY_CHILD, EventScript_0869_FamilyEvent_Won_AnniversaryChildReaction);
                 }
-                VarSet(VAR_WON_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                VarSet(VAR_WON_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 return;
             }
             break;
@@ -136,5 +136,5 @@ void EventScript_0868_FamilyEvent_Won_AnniversaryDateDialogueChoice(void)
     SetEntityPosition(ENTITY_PLAYER, X(327), Y(112), FACING_LEFT);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     MarkNpcSpokenTo(ENTITY_WON);
-    VarSet(VAR_WON_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_WON_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
 }

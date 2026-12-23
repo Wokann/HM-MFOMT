@@ -188,6 +188,6 @@ void EventScript_0653_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice(void)
     {
         ClearEntityEventScript(ENTITY_CHILD);
     }
-    VarSet(VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_CLIFF_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

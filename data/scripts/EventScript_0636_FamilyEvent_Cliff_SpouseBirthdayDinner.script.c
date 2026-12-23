@@ -46,5 +46,5 @@ void EventScript_0636_FamilyEvent_Cliff_SpouseBirthdayDinner(void)
     {
         SetEntityEventScript(ENTITY_CHILD, EventScript_0637_FamilyEvent_Cliff_SpouseBirthdayDinnerBabyBabbles);
     }
-    VarSet(VAR_CLIFF_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_CLIFF_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

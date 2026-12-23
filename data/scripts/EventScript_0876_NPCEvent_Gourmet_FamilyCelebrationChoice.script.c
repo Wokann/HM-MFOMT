@@ -97,6 +97,6 @@ void EventScript_0876_NPCEvent_Gourmet_FamilyCelebrationChoice(void)
     DisableScriptedNpcControl();
     ClearEntityEventScript(ENTITY_GOURMET);
     ClearEntityEventScript(ENTITY_CHILD);
-    VarSet(VAR_GOURMET_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_GOURMET_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

@@ -32,5 +32,5 @@ void EventScript_0880_FamilyEvent_Won_BabyBirthday(void)
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_WON, EventScript_0882_NPCEvent_Won_FamilyCelebrationChoice);
     SetEntityEventScript(ENTITY_CHILD, EventScript_0881_FamilyEvent_Won_BabyBirthdayBabbles);
-    VarSet(VAR_WON_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_WON_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

@@ -161,6 +161,6 @@ void EventScript_0897_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice(
     {
         ClearEntityEventScript(ENTITY_CHILD);
     }
-    VarSet(VAR_KAPPA_FAMILY_EVENT_CHILD_STAGE_3_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_KAPPA_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

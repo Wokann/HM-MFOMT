@@ -151,6 +151,6 @@ void EventScript_0641_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice(void
     {
         ClearEntityEventScript(ENTITY_CHILD);
     }
-    VarSet(VAR_DOCTOR_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_DOCTOR_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }
