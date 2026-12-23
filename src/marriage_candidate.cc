@@ -117,26 +117,27 @@ void MarriageCandidate::AdvanceLoveBonusStage()
     }
 }
 
-void MarriageCandidate::DayUpdate(bool decay_love, u32 decay_roll)
+void MarriageCandidate::DayUpdate(bool player_married, u32 decay_roll)
 {
     if (HasBeenSpokenToToday())
         AddLove(LOVE_DAILY_CONVERSATION_GAIN);
 
     Npc::DayUpdate(decay_roll);
 
-    if (GetDaysSinceLastSpoken() != 0 && decay_roll < 10)
-        SubtractLove(LOVE_MISSED_CONVERSATION_LOSS);
+    if (GetDaysSinceLastContact() != 0 && decay_roll < NPC_MISSED_CONTACT_DECAY_PERCENT)
+        SubtractLove(LOVE_MISSED_CONTACT_LOSS);
 
-    if (decay_love)
+    if (player_married)
     {
         if (player_events > PLAYER_ROMANCE_PROPOSAL)
         {
-            if (4 < GetDaysSinceLastSpoken() && (rand() % 100) < 10)
-                SubtractLove(LOVE_MARRIED_DECAY);
+            if (LOVE_SPOUSE_CONTACT_GRACE_DAYS < GetDaysSinceLastContact()
+                && (rand() % 100) < LOVE_SPOUSE_DECAY_PERCENT)
+                SubtractLove(LOVE_SPOUSE_DECAY);
         }
         else
         {
-            SubtractLove(LOVE_UNMARRIED_DECAY);
+            SubtractLove(LOVE_NON_SPOUSE_DECAY);
         }
     }
 

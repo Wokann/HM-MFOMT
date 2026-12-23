@@ -985,13 +985,13 @@ int ScriptEngine::OnCall(int id)
             character->SetFriendship(amount);
         break;
     }
-    case ScriptCall::GetDaysSinceLastSpokenToNpc: {
+    case ScriptCall::GetDaysSinceLastNpcContact: {
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
         Npc * character = engine->save->npcs.GetNpc(character_id);
         i32 result = 0;
         if (character != nullptr)
-            result = character->GetDaysSinceLastSpoken();
+            result = character->GetDaysSinceLastContact();
         engine->stack.Push(result);
         break;
     }

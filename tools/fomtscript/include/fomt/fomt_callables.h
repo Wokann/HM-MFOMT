@@ -136,7 +136,7 @@ struct ScriptCall {
         /* 0x07C */ GetNpcFriendship,
         /* 0x07D */ AddNpcFriendship,
         /* 0x07E */ SetNpcFriendship,
-        /* 0x07F */ GetDaysSinceLastSpokenToNpc,
+        /* 0x07F */ GetDaysSinceLastNpcContact,
         /* 0x080 */ MarkNpcSpokenTo,
         /* 0x081 */ WasNpcSpokenToToday,
         /* 0x082 */ WasNpcSpokenToJustNow,
@@ -2334,24 +2334,24 @@ void AddNpcFriendship(EntityId character_id, int amount);
 void SetNpcFriendship(EntityId character_id, int friendship);
 
 /*
- * Gets the number of days since the player last spoke to an NPC.
+ * Counts days since the player last spoke to the NPC or gave them a gift.
  * Parameter: character_id selects the NPC.
  * Return value: the stored day count, or zero when the ID is invalid.
  *
- * 获取玩家上次与某 NPC 交谈后经过的天数。
+ * 获取玩家上次与该 NPC 交谈或向其送礼后经过的天数。
  * 参数：character_id 选择 NPC。
  * 返回值：保存的天数；ID 无效时返回零。
  */
-int GetDaysSinceLastSpokenToNpc(EntityId character_id);
+int GetDaysSinceLastNpcContact(EntityId character_id);
 
 /*
- * Records a conversation attempt with an NPC and resets days-since-last-spoken
+ * Records a conversation attempt with an NPC and resets the days-since-contact counter
  * to zero. On the first call for an NPC that has not been met, it sets only the
  * met flag. Once the NPC has already been met, it instead sets both the
  * spoken-today and spoken-just-now flags.
  * Parameter: character_id selects the NPC.
  *
- * 记录一次与 NPC 的交谈尝试，并把上次交谈后经过天数重置为零。若该 NPC 尚未
+ * 记录一次与 NPC 的交谈尝试，并把上次交谈或送礼后经过的天数重置为零。若该 NPC 尚未
  * 见过，第一次调用只设置已见面标志；已经见过之后再次调用，才会同时设置今日
  * 交谈和刚刚交谈标志。
  * 参数：character_id 选择 NPC。
@@ -2393,11 +2393,11 @@ Bool HasMetNpc(EntityId character_id);
 
 /*
  * Records that an NPC has received a gift today and resets
- * days-since-last-spoken to zero. It does not set the met or spoken flags.
+ * the days-since-contact counter to zero. It does not set the met or spoken flags.
  * Parameter: character_id selects the NPC. This updates the state queried by
  * WasNpcGiftedToday.
  *
- * 记录某 NPC 今天已经收到礼物，并把上次交谈后经过天数重置为零；它不会设置
+ * 记录某 NPC 今天已经收到礼物，并把上次交谈或送礼后经过的天数重置为零；它不会设置
  * 已见面或交谈标志。
  * 参数：character_id 选择 NPC。本操作会更新 WasNpcGiftedToday 查询的状态。
  */

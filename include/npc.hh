@@ -7,7 +7,11 @@
 
 struct GameStateSaveImage;
 
-enum { NO_ANIM = 0xFFFF };
+enum {
+    NPC_ANIMATION_NONE = 0xFFFF,
+    NPC_MAX_DAYS_SINCE_CONTACT = 31,
+    NPC_MISSED_CONTACT_DECAY_PERCENT = 10,
+};
 
 struct ScheduleInfo;
 
@@ -18,7 +22,7 @@ struct Npc
     ActorLocation GetLocation() const;
     // Native callers consume a full-width result; storage remains eight bits.
     u32 GetFriendship() const;
-    u32 GetDaysSinceLastSpoken() const;
+    u32 GetDaysSinceLastContact() const;
     bool HasBeenGiftedToday() const;
     bool HasBeenSpokenToToday() const;
     bool HasBeenSpokenToJustNow() const;
@@ -35,7 +39,7 @@ struct Npc
 
     /* +00 */ ActorLocation location;
     /* +08 */ u32 friendship : 8;
-    /* +09 */ u32 days_since_last_spoken : 5;
+    /* +09 */ u32 days_since_last_contact : 5;
     /* +09 */ bool spoken_today : 1;
     /* +09 */ bool spoken_just_now : 1;
     /* +09 */ bool gifted_today : 1;

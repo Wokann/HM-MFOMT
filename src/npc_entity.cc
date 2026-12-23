@@ -78,7 +78,7 @@ EC bool IsChildScheduleOutsideFarmhouse(GameStateSaveImage const * context, Game
 
 ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, GameStateSaveImage const * context, ScheduleInfo const * schedule,
     u32 idle_animation, u32 walking_animation, u32 default_script)
-    : AActorEntity(game_object, npc->GetLocation(), 2, npc->anim_id == NO_ANIM ? idle_animation : npc->anim_id),
+    : AActorEntity(game_object, npc->GetLocation(), 2, npc->anim_id == NPC_ANIMATION_NONE ? idle_animation : npc->anim_id),
       npc(npc),
       schedule_context(context),
       schedule_info(schedule),
@@ -91,7 +91,7 @@ ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, GameStateSaveImage c
       idle_animation_id(idle_animation),
       walking_animation_id(walking_animation)
 {
-    if (this->npc->anim_id == NO_ANIM)
+    if (this->npc->anim_id == NPC_ANIMATION_NONE)
     {
         ANpcEntity::UpdateSchedule(true);
     }
@@ -114,7 +114,7 @@ ANpcEntity::~ANpcEntity()
     }
     else
     {
-        npc->anim_id = NO_ANIM;
+        npc->anim_id = NPC_ANIMATION_NONE;
     }
 
     if (schedule_info != nullptr)

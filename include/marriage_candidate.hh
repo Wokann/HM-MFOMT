@@ -22,9 +22,11 @@ enum
     LOVE_BONUS_STAGE_COUNT = 5,
     LOVE_BONUS_PER_STAGE = 2500,
     LOVE_DAILY_CONVERSATION_GAIN = 200,
-    LOVE_MISSED_CONVERSATION_LOSS = 200,
-    LOVE_UNMARRIED_DECAY = 100,
-    LOVE_MARRIED_DECAY = 1000,
+    LOVE_MISSED_CONTACT_LOSS = 200,
+    LOVE_NON_SPOUSE_DECAY = 100,
+    LOVE_SPOUSE_DECAY = 1000,
+    LOVE_SPOUSE_CONTACT_GRACE_DAYS = 4,
+    LOVE_SPOUSE_DECAY_PERCENT = 10,
     ROMANCE_EVENT_DAY_LIMIT = 7,
 };
 
@@ -73,7 +75,7 @@ struct MarriageCandidate : public Npc
     void PlayerEventUpdate();
     void RivalEventUpdate();
     void AdvanceLoveBonusStage();
-    void DayUpdate(bool decay_love, u32 decay_roll);
+    void DayUpdate(bool player_married, u32 decay_roll);
 
     /* +14 */ u32 love : 16;
     /* +16 */ u32 player_events : 3;

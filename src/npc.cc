@@ -5,13 +5,13 @@ Npc::Npc(ActorLocation const & a_location)
 {
     location = a_location;
     friendship = 50;
-    days_since_last_spoken = 0;
+    days_since_last_contact = 0;
     spoken_today = false;
     spoken_just_now = false;
     gifted_today = false;
     met = false;
     event_script_override = 0;
-    anim_id = NO_ANIM;
+    anim_id = NPC_ANIMATION_NONE;
     schedule_index = 0;
     schedule_entry_index = 0;
     path_point_index = 0;
@@ -28,9 +28,9 @@ u32 Npc::GetFriendship() const
     return friendship;
 }
 
-u32 Npc::GetDaysSinceLastSpoken() const
+u32 Npc::GetDaysSinceLastContact() const
 {
-    return days_since_last_spoken;
+    return days_since_last_contact;
 }
 
 bool Npc::HasBeenGiftedToday() const
@@ -92,13 +92,13 @@ void Npc::SetSpokenTo()
         met = true;
     }
 
-    days_since_last_spoken = 0;
+    days_since_last_contact = 0;
 }
 
 void Npc::SetGifted()
 {
     gifted_today = true;
-    days_since_last_spoken = 0;
+    days_since_last_contact = 0;
 }
 
 void Npc::SetChangedLocation()
@@ -110,19 +110,19 @@ void Npc::DayUpdate(u32 decay_roll)
 {
     if (!spoken_today && !gifted_today)
     {
-        if (days_since_last_spoken < 31)
+        if (days_since_last_contact < NPC_MAX_DAYS_SINCE_CONTACT)
         {
-            days_since_last_spoken++;
+            days_since_last_contact++;
         }
 
-        if (decay_roll < 10)
+        if (decay_roll < NPC_MISSED_CONTACT_DECAY_PERCENT)
         {
             SubtractFriendship(1);
         }
     }
     else
     {
-        days_since_last_spoken = 0;
+        days_since_last_contact = 0;
     }
 
     if (spoken_today)
