@@ -1,12 +1,7 @@
 #ifndef GUARD_CONSTANTS_TOOLS_H
 #define GUARD_CONSTANTS_TOOLS_H
 
-/* Tool categories used by MFoMT's tool-experience query. The public order is
- * sickle, hoe, axe, hammer, watering can, and fishing rod; the engine maps the
- * first two to its older internal hoe/sickle storage order.
- *
- * MFoMT 农具经验查询使用的农具类别。对外顺序依次为镰刀、锄头、斧头、
- * 锤子、洒水壶和钓竿；引擎会把前两项映射到较早的“锄头/镰刀”内部存储顺序。 */
+// The upper bits of upgradeable tool IDs select the kind. Farmer stores the hoe before the sickle.
 enum ItemToolKind
 {
     ITEM_TOOL_KIND_SICKLE = 0,
@@ -17,14 +12,19 @@ enum ItemToolKind
     ITEM_TOOL_KIND_FISHING_ROD = 5,
 };
 
-/* Raw tool-experience requirements used by the blacksmith upgrade check in all
- * four targets. The selected upgrade material is an Article ID, while these
- * values are thresholds compared against the selected tool's unsigned 16-bit
- * experience. Mystrile and Mythic Stone both require the storage maximum.
- *
- * 四个版本铁匠升级判断使用的原始农具经验要求。升级材料使用 Article ID，
- * 下列数值则与所选农具的无符号16位经验比较。秘银与贤者之石均要求达到
- * 该字段的存储上限。 */
+// The low three bits distinguish cursed and blessed tools even though they share a charge level.
+enum ItemToolLevel
+{
+    ITEM_TOOL_LEVEL_IRON = 0,
+    ITEM_TOOL_LEVEL_COPPER = 1,
+    ITEM_TOOL_LEVEL_SILVER = 2,
+    ITEM_TOOL_LEVEL_GOLD = 3,
+    ITEM_TOOL_LEVEL_MYSTRILE = 4,
+    ITEM_TOOL_LEVEL_CURSED = 5,
+    ITEM_TOOL_LEVEL_BLESSED = 6,
+    ITEM_TOOL_LEVEL_MYTHIC = 7,
+};
+
 enum ItemToolExperienceRequirement
 {
     ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER = 6000,
@@ -33,19 +33,7 @@ enum ItemToolExperienceRequirement
     ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC = 65535,
 };
 
-/* Tool IDs are kept in physical numeric order and currently treated as one
- * shared table across all four targets. ITEM_TOOL_NOT_PRESENT is the script-facing
- * -1 result returned by GetPlayerHeldToolId for an empty held-tool stack; it
- * is distinct from the physical ITEM_TOOL_NONE table member. The source tables, FoMT-US and FoMT-JP
- * cheat reference tables, and MFoMT-JP curse-removal flow provide independent
- * evidence for this layout; any later proven target difference should narrow
- * only the affected member.
- *
- * 工具 ID 按物理编号顺序排列，当前视为四个目标版本共用同一张表。
- * ITEM_TOOL_NOT_PRESENT 是 GetPlayerHeldToolId 在手持工具堆为空时返回给脚本的 -1，
- * 与物理表成员 ITEM_TOOL_NONE 不同。源码表、
- * FoMT-US/FoMT-JP 金手指资料以及 MFoMT-JP 解除诅咒流程分别为该布局提供了
- * 证据；后续若证实某目标存在差异，只对相应成员缩小定义范围。 */
+// GetPlayerHeldToolId returns -1 for an empty stack. ITEM_TOOL_NONE is the stored empty tool ID.
 enum ItemToolId
 {
     ITEM_TOOL_NOT_PRESENT = -1,
@@ -121,7 +109,7 @@ enum ItemToolId
     ITEM_TOOL_SEEDS_TOY_FLOWER = 0x45,
     ITEM_TOOL_BRUSH = 0x46,
     ITEM_TOOL_MILKER = 0x47,
-    ITEM_TOOL_CLIPPER_OR_CLIPPERS = 0x48,
+    ITEM_TOOL_CLIPPERS = 0x48,
     ITEM_TOOL_BELL = 0x49,
     ITEM_TOOL_ANIMAL_MEDICINE = 0x4A,
     ITEM_TOOL_BLUE_FEATHER = 0x4B,

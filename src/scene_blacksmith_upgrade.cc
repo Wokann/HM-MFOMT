@@ -150,9 +150,9 @@ void BlacksmithShopResultSceneCore::UpdateDescription(i32 selection)
 
 bool BlacksmithShopResultSceneCore::IsCursedTool(Tool tool) const
 {
-    if (tool.GetId() > 0x2F)
+    if (tool.GetId() > ITEM_TOOL_FISHING_ROD_MYTHIC)
         return false;
-    if ((tool.GetId() & 7) != 5)
+    if ((tool.GetId() & 7) != ITEM_TOOL_LEVEL_CURSED)
         return false;
     return true;
 }
@@ -175,23 +175,23 @@ bool BlacksmithShopResultSceneCore::IsUpgradeOre(Article ore) const
 u32 BlacksmithShopResultSceneCore::CompareUpgradeLevel(u32 tool_id, u32 ore_id) const
 {
     u32 current_level = tool_id & 7;
-    u32 target_level = 0;
+    u32 target_level = ITEM_TOOL_LEVEL_IRON;
     u32 result = 0;
     switch (ore_id) {
     case ITEM_ARTICLE_COPPER:
-        target_level = 1;
+        target_level = ITEM_TOOL_LEVEL_COPPER;
         break;
     case ITEM_ARTICLE_SILVER:
-        target_level = 2;
+        target_level = ITEM_TOOL_LEVEL_SILVER;
         break;
     case ITEM_ARTICLE_GOLD:
-        target_level = 3;
+        target_level = ITEM_TOOL_LEVEL_GOLD;
         break;
     case ITEM_ARTICLE_MYSTRILE:
-        target_level = 4;
+        target_level = ITEM_TOOL_LEVEL_MYSTRILE;
         break;
     case ITEM_ARTICLE_MYTHIC_STONE:
-        target_level = 7;
+        target_level = ITEM_TOOL_LEVEL_MYTHIC;
         break;
     }
     if (current_level == target_level)
@@ -206,23 +206,23 @@ u32 BlacksmithShopResultSceneCore::CompareUpgradeLevel(u32 tool_id, u32 ore_id) 
 u32 BlacksmithShopResultSceneCore::GetUpgradeWorkDays(u32 tool_id, u32 ore_id) const
 {
     u32 current_level = tool_id & 7;
-    u32 target_level = 0;
+    u32 target_level = ITEM_TOOL_LEVEL_IRON;
     u32 result = 0;
     switch (ore_id) {
     case ITEM_ARTICLE_COPPER:
-        target_level = 1;
+        target_level = ITEM_TOOL_LEVEL_COPPER;
         break;
     case ITEM_ARTICLE_SILVER:
-        target_level = 2;
+        target_level = ITEM_TOOL_LEVEL_SILVER;
         break;
     case ITEM_ARTICLE_GOLD:
-        target_level = 3;
+        target_level = ITEM_TOOL_LEVEL_GOLD;
         break;
     case ITEM_ARTICLE_MYSTRILE:
-        target_level = 4;
+        target_level = ITEM_TOOL_LEVEL_MYSTRILE;
         break;
     case ITEM_ARTICLE_MYTHIC_STONE:
-        target_level = 7;
+        target_level = ITEM_TOOL_LEVEL_MYTHIC;
         break;
     }
     if (current_level == target_level) {
@@ -231,7 +231,7 @@ u32 BlacksmithShopResultSceneCore::GetUpgradeWorkDays(u32 tool_id, u32 ore_id) c
         result = 1;
     } else if (current_level < target_level) {
         result = target_level - current_level;
-        if (current_level == 6 && target_level == 7)
+        if (current_level == ITEM_TOOL_LEVEL_BLESSED && target_level == ITEM_TOOL_LEVEL_MYTHIC)
             result = 2;
     }
     return result;
@@ -333,7 +333,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                         phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                     } else {
                                         sprite->Show(cursor->selection, 0);
-                                        if ((held_tool->GetTool().GetId() & 7) == 0) {
+                                        if ((held_tool->GetTool().GetId() & 7) == ITEM_TOOL_LEVEL_IRON) {
                                             tool_id = save->farmer.GetUpgradedTool(
                                                 held_tool->GetTool()).GetId();
                                             used_base_tool = true;
@@ -363,7 +363,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                 } else {
                                     sprite->Show(cursor->selection, 0);
-                                    if ((rucksack->GetToolAt(GetItemIndex(slot, 0)).GetTool().GetId() & 7) == 0) {
+                                    if ((rucksack->GetToolAt(GetItemIndex(slot, 0)).GetTool().GetId() & 7) == ITEM_TOOL_LEVEL_IRON) {
                                         tool_id = save->farmer.GetUpgradedTool(
                                             rucksack->GetToolAt(GetItemIndex(slot, 0)).GetTool()).GetId();
                                         used_base_tool = true;
@@ -458,38 +458,38 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             u32 needed = 0;
             i32 experience_slot = Farmer::TOOL_SLOT_SICKLE;
             switch (tool_id >> 3) {
-            case ITEM_TOOL_SICKLE_IRON >> 3:
+            case ITEM_TOOL_KIND_SICKLE:
                 experience_slot = Farmer::TOOL_SLOT_SICKLE;
                 break;
-            case ITEM_TOOL_HOE_IRON >> 3:
+            case ITEM_TOOL_KIND_HOE:
                 experience_slot = Farmer::TOOL_SLOT_HOE;
                 break;
-            case ITEM_TOOL_AXE_IRON >> 3:
+            case ITEM_TOOL_KIND_AXE:
                 experience_slot = Farmer::TOOL_SLOT_AXE;
                 break;
-            case ITEM_TOOL_HAMMER_IRON >> 3:
+            case ITEM_TOOL_KIND_HAMMER:
                 experience_slot = Farmer::TOOL_SLOT_HAMMER;
                 break;
-            case ITEM_TOOL_WATERING_CAN_IRON >> 3:
+            case ITEM_TOOL_KIND_WATERING_CAN:
                 experience_slot = Farmer::TOOL_SLOT_WATERING_CAN;
                 break;
-            case ITEM_TOOL_FISHING_ROD_IRON >> 3:
+            case ITEM_TOOL_KIND_FISHING_ROD:
                 experience_slot = Farmer::TOOL_SLOT_FISHING_ROD;
                 break;
             }
             switch (ore_id) {
             case ITEM_ARTICLE_COPPER:
-                needed = 6000;
+                needed = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER;
                 break;
             case ITEM_ARTICLE_SILVER:
-                needed = 18000;
+                needed = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER;
                 break;
             case ITEM_ARTICLE_GOLD:
-                needed = 36000;
+                needed = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD;
                 break;
             case ITEM_ARTICLE_MYSTRILE:
             case ITEM_ARTICLE_MYTHIC_STONE:
-                needed = 65535;
+                needed = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC;
                 break;
             }
             if (needed > GetToolUpgradeExperience(GetMutableFarmerToolLevel(save->farmer, experience_slot))) {

@@ -98,7 +98,7 @@ void EventScript_1135_TutorialEvent_SheepCareInstructions(void)
     ShowTalkMessage(gText_TutorialEvent_SheepCareInstructions_YouCanAlsoSheerWoolFrom);
     CloseTalkWindow();
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
-    ShowPlayerHoldingTool(ITEM_TOOL_CLIPPER_OR_CLIPPERS);
+    ShowPlayerHoldingTool(ITEM_TOOL_CLIPPERS);
     WaitFrames(30);
     SetEntityAnimation(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);

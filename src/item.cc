@@ -597,7 +597,7 @@ ToolInfo const gToolInfo[] = {
     /* 0x45 */ { gText_Item_Tool_ToyFlowerSeeds_Name      , ICON_TOOL_SEEDS_TOY_FLOWER     , gText_Item_Tool_ToyFlowerSeeds_Description },
     /* 0x46 */ { gText_Item_Tool_Brush_Name               , ICON_TOOL_BRUSH                , gText_Item_Tool_Brush_Description },
     /* 0x47 */ { gText_Item_Tool_Milker_Name              , ICON_TOOL_MILKER               , gText_Item_Tool_Milker_Description },
-    /* 0x48 */ { gText_Item_Tool_Clipper_Name             , ICON_TOOL_CLIPPER_OR_CLIPPERS  , gText_Item_Tool_Clipper_Description },
+    /* 0x48 */ { gText_Item_Tool_Clipper_Name             , ICON_TOOL_CLIPPERS             , gText_Item_Tool_Clipper_Description },
     /* 0x49 */ { gText_Item_Tool_Bell_Name                , ICON_TOOL_BELL                 , gText_Item_Tool_Bell_Description },
     /* 0x4A */ { gText_Item_Tool_AnimalMedicine_Name      , ICON_TOOL_ANIMAL_MEDICINE      , gText_Item_Tool_AnimalMedicine_Description },
     /* 0x4B */ { gText_Item_Tool_BlueFeather_Name         , ICON_TOOL_BLUE_FEATHER         , gText_Item_Tool_BlueFeather_Description },

@@ -3210,7 +3210,7 @@ void PlayerActor::InitializeToolCharge()
     case ITEM_TOOL_MILKER:
         tool_action_kind = PLAYER_TOOL_ACTION_MILKER;
         break;
-    case ITEM_TOOL_CLIPPER_OR_CLIPPERS:
+    case ITEM_TOOL_CLIPPERS:
         tool_action_kind = PLAYER_TOOL_ACTION_CLIPPERS;
         break;
     case ITEM_TOOL_BELL:

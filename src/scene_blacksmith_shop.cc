@@ -272,7 +272,7 @@ u32 BlacksmithShopSceneCore::Run()
         catalog.PushBack(BLACKSMITH_SLOT_BRUSH);
     if (IsToolUnowned(ITEM_TOOL_MILKER))
         catalog.PushBack(BLACKSMITH_SLOT_MILKER);
-    if (IsToolUnowned(ITEM_TOOL_CLIPPER_OR_CLIPPERS))
+    if (IsToolUnowned(ITEM_TOOL_CLIPPERS))
         catalog.PushBack(BLACKSMITH_SLOT_CLIPPERS);
     if (save->farm.coop.GetUpgradeLevel() != 0 && !save->farm.coop.HasMayonnaiseMaker())
         catalog.PushBack(BLACKSMITH_SLOT_MAYONNAISE_MAKER);
@@ -562,7 +562,7 @@ u32 BlacksmithShopSceneCore::Run()
                     farmer_tool = Farmer::TOOL_SLOT_FISHING_ROD;
                     break;
                 }
-                if ((tool_id & 7) == 0)
+                if ((tool_id & 7) == ITEM_TOOL_LEVEL_IRON)
                     SetPendingToolUpgradeLevel(GetMutableFarmerToolLevel(save->farmer, farmer_tool), tier + 1);
                 phase = BLACKSMITH_FINISH_ORDER;
                 break;
@@ -642,7 +642,7 @@ BlacksmithCatalogEntry const gBlacksmithCatalog[] = {
         BLACKSMITH_ENTRY_TOOL, gText_Blacksmith_Empty },
     { ITEM_TOOL_MILKER, gText_Blacksmith_Empty, 2000,
         BLACKSMITH_ENTRY_TOOL, gText_Blacksmith_Empty },
-    { ITEM_TOOL_CLIPPER_OR_CLIPPERS, gText_Blacksmith_Empty, 1800,
+    { ITEM_TOOL_CLIPPERS, gText_Blacksmith_Empty, 1800,
         BLACKSMITH_ENTRY_TOOL, gText_Blacksmith_Empty },
     { BLACKSMITH_SLOT_MAYONNAISE_MAKER, gText_Blacksmith_MakeMayonnaiseMaker, 20000,
         BLACKSMITH_ENTRY_MAKER, gText_Blacksmith_CostAdamantite },
