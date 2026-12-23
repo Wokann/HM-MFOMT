@@ -1,6 +1,7 @@
 #ifndef SCENE_HARVESTING_MINIGAME_HH
 #define SCENE_HARVESTING_MINIGAME_HH
 
+#include "config.h"
 #include "hardware_blend_owner.hh"
 #include "scene.hh"
 #include "ui_state.hh"
@@ -11,6 +12,22 @@
 #include "smart_ptr.hh"
 #include "ui_text_rows.hh"
 #include "sprite_oam.h"
+
+enum {
+#if defined(REGION_JP)
+    HARVESTING_TARGET_DIGIT_CAPACITY = 8,
+    HARVESTING_TARGET_PREFIX_BYTES = 10,
+    HARVESTING_TARGET_PREFIX_CAPACITY = 12,
+    HARVESTING_TARGET_SUFFIX_BYTES = 18,
+    HARVESTING_TARGET_SUFFIX_CAPACITY = 20,
+#elif defined(REGION_US)
+    HARVESTING_TARGET_DIGIT_CAPACITY = 4,
+    HARVESTING_TARGET_PREFIX_BYTES = 6,
+    HARVESTING_TARGET_PREFIX_CAPACITY = 8,
+    HARVESTING_TARGET_SUFFIX_BYTES = 18,
+    HARVESTING_TARGET_SUFFIX_CAPACITY = 20,
+#endif
+};
 
 enum HarvestingActivity {
     HARVESTING_ACTIVE = 0,

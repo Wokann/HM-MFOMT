@@ -660,22 +660,9 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     strcat(score_message, digits);
     strcat(score_message, gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix);
 #else
-#if defined(REGION_JP)
-    enum {
-        DigitCapacity = 8,
-        PrefixBytes = 10, PrefixCapacity = 12,
-        SuffixBytes = 18, SuffixCapacity = 20,
-    };
-#elif defined(REGION_US)
-    enum {
-        DigitCapacity = 4,
-        PrefixBytes = 6, PrefixCapacity = 8,
-        SuffixBytes = 18, SuffixCapacity = 20,
-    };
-#endif
-    char digits[DigitCapacity];
-    char prefix_copy[PrefixCapacity];
-    char suffix_copy[SuffixCapacity];
+    char digits[HARVESTING_TARGET_DIGIT_CAPACITY];
+    char prefix_copy[HARVESTING_TARGET_PREFIX_CAPACITY];
+    char suffix_copy[HARVESTING_TARGET_SUFFIX_CAPACITY];
     char score_message[36] ALIGN(4);
 
     FormatMenuDecimal(core->target_score, digits, 0);
@@ -683,16 +670,16 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     // Form each stack-buffer argument before loading its source symbol.
     char * const prefix_copy_buffer = prefix_copy;
     char const * const & prefix = gText_HarvestSpriteMiniGame_Harvest_ScorePrefix;
-    memcpy(prefix_copy_buffer, prefix, PrefixBytes);
+    memcpy(prefix_copy_buffer, prefix, HARVESTING_TARGET_PREFIX_BYTES);
     char * const suffix_copy_buffer = suffix_copy;
     char const * suffix = gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix;
-    memcpy(suffix_copy_buffer, suffix, SuffixBytes);
+    memcpy(suffix_copy_buffer, suffix, HARVESTING_TARGET_SUFFIX_BYTES);
 
     // The command prefix is written twice before the score is appended.
     typedef char AlignedChar ALIGN(4);
     AlignedChar const * const control = prefix;
-    memcpy(score_message, control, PrefixBytes);
-    memcpy(score_message, control, PrefixBytes);
+    memcpy(score_message, control, HARVESTING_TARGET_PREFIX_BYTES);
+    memcpy(score_message, control, HARVESTING_TARGET_PREFIX_BYTES);
 #if defined(REGION_JP)
     strcat(score_message, digits);
     strcat(score_message, suffix);

@@ -161,17 +161,6 @@ extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * cor
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
 }
 
-// Index the scene before selecting the field. The Thumb loops keep one byte
-// offset per stride and reload each range separately for its address and count.
-#define FRAME_ELEMENT(table, index, field) \
-    ({ \
-        uptr row = (index) * sizeof(core->table[0]) + reinterpret_cast<uptr>(core); \
-        row += offsetof(HarvestSpriteAnimalCareCore, field); \
-        reinterpret_cast<__typeof__(core->field) *>(row); \
-    })
-#define FRAME_SLOT(table, index) FRAME_ELEMENT(table, index, table[0])
-#define FRAME_GROUP_RANGE(table, index, field) FRAME_ELEMENT(table, index, table[0].field)
-
 extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore * core)
 {
     CopyHardwareDma3(gUiSharedPalette, OBJ_PLTT_BANKS[14], PLTT_SIZE_4BPP);
@@ -395,7 +384,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                                                  GetAnimalCareTimerResourceIndex(core, i));
                     *dirty = 0;
                 }
-                SmartPtr<IndexedResourceHandle> & handle = *FRAME_SLOT(emotion_bubble_handles, i);
+                SmartPtr<IndexedResourceHandle> & handle = *ANIMAL_CARE_SLOT(core, emotion_bubble_handles, i);
                 if (UpdateIndexedResourceHandle(handle.Get()).flags.group_changed) {
                     IndexedResourceGroupResult * group = &core->emotion_bubble_groups[i];
                     *group = handle->GetGroupData();
@@ -408,9 +397,9 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                     {
                         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                         IndexedResourcePaletteBank const * source =
-                            FRAME_GROUP_RANGE(emotion_bubble_groups, i, palettes)->data;
+                            ANIMAL_CARE_GROUP_RANGE(core, emotion_bubble_groups, i, palettes)->data;
                         IndexedResourcePaletteRange const * range =
-                            FRAME_GROUP_RANGE(emotion_bubble_groups, i, palettes);
+                            ANIMAL_CARE_GROUP_RANGE(core, emotion_bubble_groups, i, palettes);
                         u32 size = range->GetByteCount();
                         // Keep the queue live through palette descriptor construction.
                         HardwareDmaQueue * target = queue;
@@ -420,9 +409,9 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                 {
                     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
                     HardwareSpriteOamRecord const * sprites =
-                        FRAME_GROUP_RANGE(emotion_bubble_groups, i, sprites)->data;
+                        ANIMAL_CARE_GROUP_RANGE(core, emotion_bubble_groups, i, sprites)->data;
                     IndexedResourceSpriteRange const * range =
-                        FRAME_GROUP_RANGE(emotion_bubble_groups, i, sprites);
+                        ANIMAL_CARE_GROUP_RANGE(core, emotion_bubble_groups, i, sprites);
                     u16 count = range->Count();
                     DrawIndexedResourceSprites(buffer, sprites, count, parameters[i].Get());
                 }
@@ -443,7 +432,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                                                  GetAnimalCareChickenResourceIndex(core, i));
                     *dirty = 0;
                 }
-                SmartPtr<IndexedResourceHandle> & handle = *FRAME_SLOT(chicken_handles, i);
+                SmartPtr<IndexedResourceHandle> & handle = *ANIMAL_CARE_SLOT(core, chicken_handles, i);
                 if (UpdateIndexedResourceHandle(handle.Get()).flags.group_changed) {
                     IndexedResourceGroupResult * group = &core->chicken_groups[i];
                     *group = handle->GetGroupData();
@@ -456,9 +445,9 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                     {
                         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                         IndexedResourcePaletteBank const * source =
-                            FRAME_GROUP_RANGE(chicken_groups, i, palettes)->data;
+                            ANIMAL_CARE_GROUP_RANGE(core, chicken_groups, i, palettes)->data;
                         IndexedResourcePaletteRange const * range =
-                            FRAME_GROUP_RANGE(chicken_groups, i, palettes);
+                            ANIMAL_CARE_GROUP_RANGE(core, chicken_groups, i, palettes);
                         u32 size = range->GetByteCount();
                         HardwareDmaQueue * target = queue;
                         QueueHardwareDmaTransfer(target, source, OBJ_PLTT_BANKS[10], size);
@@ -467,9 +456,9 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                 {
                     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
                     HardwareSpriteOamRecord const * sprites =
-                        FRAME_GROUP_RANGE(chicken_groups, i, sprites)->data;
+                        ANIMAL_CARE_GROUP_RANGE(core, chicken_groups, i, sprites)->data;
                     IndexedResourceSpriteRange const * range =
-                        FRAME_GROUP_RANGE(chicken_groups, i, sprites);
+                        ANIMAL_CARE_GROUP_RANGE(core, chicken_groups, i, sprites);
                     u16 count = range->Count();
                     DrawIndexedResourceSprites(buffer, sprites, count, parameters[i].Get());
                 }
@@ -508,8 +497,8 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
             {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                 IndexedResourcePaletteBank const * source =
-                    FRAME_GROUP_RANGE(feed_groups, i, palettes)->data;
-                IndexedResourcePaletteRange const * range = FRAME_GROUP_RANGE(feed_groups, i, palettes);
+                    ANIMAL_CARE_GROUP_RANGE(core, feed_groups, i, palettes)->data;
+                IndexedResourcePaletteRange const * range = ANIMAL_CARE_GROUP_RANGE(core, feed_groups, i, palettes);
                 u32 size = range->GetByteCount();
                 HardwareDmaQueue * target = queue;
                 QueueHardwareDmaTransfer(target, source, OBJ_PLTT_BANKS[9], size);
@@ -519,9 +508,9 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
             // Preserve the output buffer across the count lookup.
             HardwareSpriteBufferState * buffer =
                 GetHardwareSpriteBuffer(&core->state);
-            HardwareSpriteOamRecord const * sprites = FRAME_GROUP_RANGE(feed_groups, i, sprites)->data;
+            HardwareSpriteOamRecord const * sprites = ANIMAL_CARE_GROUP_RANGE(core, feed_groups, i, sprites)->data;
             IndexedResourceSpriteRange const * const range =
-                FRAME_GROUP_RANGE(feed_groups, i, sprites);
+                ANIMAL_CARE_GROUP_RANGE(core, feed_groups, i, sprites);
             u16 count = range->Count();
             DrawIndexedResourceSprites(buffer, sprites, count, core->feed_parameters[i].Get());
         }
@@ -533,10 +522,6 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
             core->reaction_group.sprites.Count(), core->reaction_parameters.Get());
     }
 }
-
-#undef FRAME_GROUP_RANGE
-#undef FRAME_SLOT
-#undef FRAME_ELEMENT
 
 u32 const gAnimalCareInitialSpriteXPositions[5] = {
     72, 96, 120, 144, 168,
@@ -1230,22 +1215,9 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
     strcat(score_message, digits);
     strcat(score_message, gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix);
 #else
-#if defined(REGION_JP)
-    enum {
-        DigitCapacity = 8,
-        PrefixBytes = 10, PrefixCapacity = 12,
-        SuffixBytes = 18, SuffixCapacity = 20,
-    };
-#elif defined(REGION_US)
-    enum {
-        DigitCapacity = 4,
-        PrefixBytes = 6, PrefixCapacity = 8,
-        SuffixBytes = 19, SuffixCapacity = 20,
-    };
-#endif
-    char digits[DigitCapacity];
-    char prefix_copy[PrefixCapacity];
-    char suffix_copy[SuffixCapacity];
+    char digits[ANIMAL_CARE_TARGET_DIGIT_CAPACITY];
+    char prefix_copy[ANIMAL_CARE_TARGET_PREFIX_CAPACITY];
+    char suffix_copy[ANIMAL_CARE_TARGET_SUFFIX_CAPACITY];
     char score_message[36] ALIGN(4);
 
     FormatMenuDecimal(core->target_score, digits, 0);
@@ -1253,16 +1225,16 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
     // Form each stack-buffer argument before loading its source symbol.
     char * const prefix_copy_buffer = prefix_copy;
     char const * const & prefix = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix;
-    memcpy(prefix_copy_buffer, prefix, PrefixBytes);
+    memcpy(prefix_copy_buffer, prefix, ANIMAL_CARE_TARGET_PREFIX_BYTES);
     char * const suffix_copy_buffer = suffix_copy;
     char const * suffix = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix;
-    memcpy(suffix_copy_buffer, suffix, SuffixBytes);
+    memcpy(suffix_copy_buffer, suffix, ANIMAL_CARE_TARGET_SUFFIX_BYTES);
 
     // The command prefix is written twice before the score is appended.
     typedef char AlignedChar ALIGN(4);
     AlignedChar const * const control = prefix;
-    memcpy(score_message, control, PrefixBytes);
-    memcpy(score_message, control, PrefixBytes);
+    memcpy(score_message, control, ANIMAL_CARE_TARGET_PREFIX_BYTES);
+    memcpy(score_message, control, ANIMAL_CARE_TARGET_PREFIX_BYTES);
 #if defined(REGION_JP)
     strcat(score_message, digits);
     strcat(score_message, suffix);

@@ -1,6 +1,7 @@
 #ifndef SCENE_ANIMAL_CARE_MINIGAME_HH
 #define SCENE_ANIMAL_CARE_MINIGAME_HH
 
+#include "config.h"
 #include "hardware_blend_owner.hh"
 #include "scene.hh"
 #include "ui_state.hh"
@@ -11,6 +12,22 @@
 #include "smart_ptr.hh"
 #include "ui_text_rows.hh"
 #include "sprite_oam.h"
+
+enum {
+#if defined(REGION_JP)
+    ANIMAL_CARE_TARGET_DIGIT_CAPACITY = 8,
+    ANIMAL_CARE_TARGET_PREFIX_BYTES = 10,
+    ANIMAL_CARE_TARGET_PREFIX_CAPACITY = 12,
+    ANIMAL_CARE_TARGET_SUFFIX_BYTES = 18,
+    ANIMAL_CARE_TARGET_SUFFIX_CAPACITY = 20,
+#elif defined(REGION_US)
+    ANIMAL_CARE_TARGET_DIGIT_CAPACITY = 4,
+    ANIMAL_CARE_TARGET_PREFIX_BYTES = 6,
+    ANIMAL_CARE_TARGET_PREFIX_CAPACITY = 8,
+    ANIMAL_CARE_TARGET_SUFFIX_BYTES = 19,
+    ANIMAL_CARE_TARGET_SUFFIX_CAPACITY = 20,
+#endif
+};
 
 enum AnimalCareLesson {
     ANIMAL_CARE_LESSON_OFFER_EXPLANATION,
@@ -231,5 +248,18 @@ extern u8 const gUiResourcePageMap0[];
 extern u8 const gUiResourcePageMap1[];
 extern u8 const gUiResourcePageTiles[];
 extern u16 const gUiResourcePagePalette[];
+
+// Index the scene before selecting the field. The Thumb loops keep one byte
+// offset per stride and reload each range separately for its address and count.
+#define ANIMAL_CARE_ELEMENT(core, table, index, field) \
+    ({ \
+        uptr row = (index) * sizeof(core->table[0]) + reinterpret_cast<uptr>(core); \
+        row += offsetof(HarvestSpriteAnimalCareCore, field); \
+        reinterpret_cast<__typeof__(core->field) *>(row); \
+    })
+#define ANIMAL_CARE_SLOT(core, table, index) \
+    ANIMAL_CARE_ELEMENT(core, table, index, table[0])
+#define ANIMAL_CARE_GROUP_RANGE(core, table, index, field) \
+    ANIMAL_CARE_ELEMENT(core, table, index, table[0].field)
 
 #endif // SCENE_ANIMAL_CARE_MINIGAME_HH

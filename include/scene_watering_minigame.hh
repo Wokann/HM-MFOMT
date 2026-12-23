@@ -1,6 +1,7 @@
 #ifndef SCENE_WATERING_MINIGAME_HH
 #define SCENE_WATERING_MINIGAME_HH
 
+#include "config.h"
 #include "hardware_blend_owner.hh"
 #include "scene.hh"
 #include "ui_state.hh"
@@ -11,6 +12,28 @@
 #include "smart_ptr.hh"
 #include "ui_text_rows.hh"
 #include "sprite_oam.h"
+#include "gbaio.h"
+
+enum {
+#if defined(REGION_JP)
+    WATERING_TARGET_DIGIT_CAPACITY = 8,
+    WATERING_TARGET_PREFIX_BYTES = 10,
+    WATERING_TARGET_PREFIX_CAPACITY = 12,
+    WATERING_TARGET_SUFFIX_BYTES = 18,
+    WATERING_TARGET_SUFFIX_CAPACITY = 20,
+#elif defined(REGION_US)
+    WATERING_TARGET_DIGIT_CAPACITY = 4,
+    WATERING_TARGET_PREFIX_BYTES = 5,
+    WATERING_TARGET_PREFIX_CAPACITY = 8,
+    WATERING_TARGET_SUFFIX_BYTES = 18,
+    WATERING_TARGET_SUFFIX_CAPACITY = 20,
+#endif
+};
+
+enum {
+    WATERING_TARGET_DISPLAY_FLAGS = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
+        | DISPCNT_BG2_ON | DISPCNT_OBJ_ON,
+};
 
 enum WateringMinigamePhase {
     WATERING_INSTRUCTIONS = 0,
@@ -121,6 +144,7 @@ struct WateringMinigameCellAnimationState {
 struct HarvestSpriteWateringCore : HardwareContext {
     enum {
         GRID_WIDTH = 5,
+        GRID_CELL_COUNT = GRID_WIDTH * GRID_WIDTH,
         NUM_PLANT_SLOTS = 15,
     };
 
@@ -226,7 +250,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 show_cell_effect;
     u8 watering_unknown_before_plants[2];
     WateringMinigamePlant plants[NUM_PLANT_SLOTS];
-    WateringMinigameCellAnimationState cell_animations[GRID_WIDTH * GRID_WIDTH];
+    WateringMinigameCellAnimationState cell_animations[GRID_CELL_COUNT];
     u8 input_enabled;
     u8 watering_order_broken;
     bool succeeded;
@@ -271,5 +295,42 @@ extern u8 const gWateringMinigameBg2TilemapLz[];
 extern u8 const gWateringMinigameBg1TilemapLz[];
 extern u8 const gWateringMinigameBgTilesLz[];
 extern u16 const gWateringMinigameBgPalettes[];
+
+// This backward branch reloads the blend owner inside the wait.
+#define RESTART_WATERING_PREVIEW(core, lesson, next_frame, resume_frame) { \
+    if (!core->blend.IsQueued()) { \
+        core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1); \
+        GetHardwareCommandList(&core->state)->Append(core->blend.object); \
+    } \
+    u32 fading_out; \
+    { \
+        uptr link = reinterpret_cast<uptr>(core->blend.object->previous_slot); \
+        fading_out = 0 - link; \
+        fading_out |= link; \
+    } \
+    next_frame = resume_frame; \
+    if (fading_out >> 31) { \
+    wait_out_##lesson: \
+        UpdateHardwareFrame(core); \
+        DrawWateringMinigameFrame(core); \
+        { \
+            uptr link = reinterpret_cast<uptr>(core->blend.object->previous_slot); \
+            fading_out = 0 - link; \
+            fading_out |= link; \
+        } \
+        if (fading_out >> 31) \
+            goto wait_out_##lesson; \
+    } \
+    HardwareBlendObject * fade_in = core->blend.object; \
+    i16 step = SPRITE_GAME_BLEND_STEP; \
+    fade_in->blend.Begin(step, 1, 1); \
+    GetHardwareCommandList(&core->state)->Append(core->blend.object); \
+    core->sprite_x = 120; \
+    core->sprite_y = 81; \
+    while (core->blend.IsQueued()) { \
+        UpdateHardwareFrame(core); \
+        DrawWateringMinigameFrame(core); \
+    } \
+}
 
 #endif // SCENE_WATERING_MINIGAME_HH
