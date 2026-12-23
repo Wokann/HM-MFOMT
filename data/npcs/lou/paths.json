@@ -1,0 +1,14 @@
+{
+    "paths": {
+        "0": {
+            "map": "MAP_INN_2F",
+            "startPixels": [160, 160],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 112, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" },
+                "1": { "axis": "x", "coordinate": 160, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" }
+            }
+        }
+    }
+}

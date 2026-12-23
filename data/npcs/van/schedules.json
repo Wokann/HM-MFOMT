@@ -1,0 +1,13 @@
+{
+    "symbol": "gVanScheduleData",
+    "selector": "IsVanWednesdayScheduleActive",
+    "choices": {
+        "0": null,
+        "1": 0
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 0 }
+        }
+    }
+}

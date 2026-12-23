@@ -1,0 +1,20 @@
+{
+    "symbol": "gGourmetScheduleData",
+    "selector": "SelectGourmetSchedule",
+    "choices": {
+        "0": null,
+        "1": 0,
+        "2": 1
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 3 },
+            "1": { "minute": 720, "path": 0 },
+            "2": { "minute": 840, "path": 3 }
+        },
+        "1": {
+            "0": { "minute": 0, "path": 1 },
+            "1": { "minute": 900, "path": 2 }
+        }
+    }
+}

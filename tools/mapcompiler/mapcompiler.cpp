@@ -11,10 +11,10 @@
 using Json = nlohmann::json;
 using std::string;
 
-static int TileValue(Json const & value, int minimum, int maximum)
+static int Integer(Json const & value, int minimum, int maximum)
 {
     if (!value.is_number_integer() || value < minimum || value > maximum)
-        throw std::runtime_error("tile value out of range: " + value.dump());
+        throw std::runtime_error("integer out of range: " + value.dump());
     return value.get<int>();
 }
 
@@ -76,8 +76,8 @@ static Layouts ReadLayouts()
         if (!std::regex_match(path, layoutPath))
             throw std::runtime_error("invalid layout path: " + path);
         Json layout = ReadJson("data/maps/" + path);
-        unsigned width = TileValue(layout.at("width"), 1, 0xffff);
-        unsigned height = TileValue(layout.at("height"), 1, 0xffff);
+        unsigned width = Integer(layout.at("width"), 1, 0xffff);
+        unsigned height = Integer(layout.at("height"), 1, 0xffff);
         // WorldMap allocates this many cells per background and terrain grid.
         if (width * height > 0x3c80u)
             throw std::runtime_error(path + ": layout exceeds world map capacity");
@@ -295,12 +295,12 @@ static void CompileDoor(string const & path, Layouts const & layouts, std::set<s
     auto const & size = door.at("sizeTiles");
     if (!origin.is_array() || origin.size() != 2 || !size.is_array() || size.size() != 2)
         throw std::runtime_error("originTiles and sizeTiles must be pairs");
-    int x = TileValue(origin.at(0), 0, 255);
-    int y = TileValue(origin.at(1), 0, 255);
-    int width = TileValue(size.at(0), 1, 255);
-    int height = TileValue(size.at(1), 1, 255);
+    int x = Integer(origin.at(0), 0, 255);
+    int y = Integer(origin.at(1), 0, 255);
+    int width = Integer(size.at(0), 1, 255);
+    int height = Integer(size.at(1), 1, 255);
     CheckLayout(layouts, layout, x + width, y + height);
-    int layer = TileValue(door.at("layer"), 0, 2);
+    int layer = Integer(door.at("layer"), 0, 2);
     auto const & closed = door.at("closed");
     auto const & open = door.at("open");
     bool blocked = closed.at("terrain") == "blocked";
@@ -352,7 +352,7 @@ static void CompileScene(Json const & scene)
         bool festival = patch.contains("tiles");
         std::cout << (festival ? "FestivalMapVisual" : "FieldRenderRectDescriptor")
                   << " const " << name << " = {\n    " << (festival ? "{ " : "")
-                  << TileValue(size[0], 1, 255) << ", " << TileValue(size[1], 1, 255) << ",\n"
+                  << Integer(size[0], 1, 255) << ", " << Integer(size[1], 1, 255) << ",\n"
                   << "    { " << Resource(layers[0]) << ", " << Resource(layers[1])
                   << ", " << Resource(layers[2]) << " },\n"
                   << "    " << Resource(attributes) << ", " << Resource(grid)
@@ -361,11 +361,11 @@ static void CompileScene(Json const & scene)
             auto const & palettes = patch.at("palettes");
             if (!palettes.is_array() || palettes.size() != 2)
                 throw std::runtime_error(name + ": expected two palette slots");
-            int first = TileValue(patch.at("firstPaletteBank"), 1, 15);
+            int first = Integer(patch.at("firstPaletteBank"), 1, 15);
             std::cout << " },\n    " << Symbol(patch.at("tiles"), "g") << ", "
-                      << TileValue(patch.at("destinationTile"), 0, 1023) << ",\n"
+                      << Integer(patch.at("destinationTile"), 0, 1023) << ",\n"
                       << "    { " << Symbol(palettes[0], "g") << ", " << Resource(palettes[1])
-                      << " }, " << first << ", " << TileValue(patch.at("paletteBankCount"), 1, 16 - first);
+                      << " }, " << first << ", " << Integer(patch.at("paletteBankCount"), 1, 16 - first);
         }
         std::cout << ",\n};\n\n";
     }
@@ -404,15 +404,15 @@ static void CompilePlacements(Layouts const & layouts, std::vector<Json> const &
             auto const & patches = placement.at("patches");
             if (!origin.is_array() || origin.size() != 2 || !patches.is_array() || patches.empty())
                 throw std::runtime_error(id + ": expected an origin and at least one patch");
-            int x = TileValue(origin[0], 0, 65535);
-            int y = TileValue(origin[1], 0, 65535);
+            int x = Integer(origin[0], 0, 65535);
+            int y = Integer(origin[1], 0, 65535);
             for (auto const & patch : patches) {
                 string name = Symbol(patch, "g");
                 if (!sizes.count(name))
                     throw std::runtime_error(id + ": unknown patch " + name);
                 auto const & size = sizes.at(name);
-                CheckLayout(layouts, layout, x + TileValue(size.at(0), 1, 255),
-                            y + TileValue(size.at(1), 1, 255));
+                CheckLayout(layouts, layout, x + Integer(size.at(0), 1, 255),
+                            y + Integer(size.at(1), 1, 255));
             }
             string macro = "PLACEMENT_" + id;
             std::cout << "#define " << macro << "_X " << x << "\n"
@@ -478,8 +478,8 @@ static void CompileFieldItems(Layouts const & layouts, int count, char ** files)
                 auto const & pos = entry.value().at("positionPixels");
                 if (!kinds.count(item) || !pos.is_array() || pos.size() != 2)
                     throw std::runtime_error(path + ": invalid item or position for " + key);
-                int x = TileValue(pos[0], 0, 32767);
-                int y = TileValue(pos[1], 0, 32767);
+                int x = Integer(pos[0], 0, 32767);
+                int y = Integer(pos[1], 0, 32767);
                 CheckLayout(layouts, layout, x / 8 + 1, y / 8 + 1);
                 if (season == "shared" && map.contains("winter"))
                     CheckLayout(layouts, Symbol(map.at("winter"), "MAP_DATA_"), x / 8 + 1, y / 8 + 1);
@@ -489,6 +489,156 @@ static void CompileFieldItems(Layouts const & layouts, int count, char ** files)
     }
     if (!seasons.empty())
         throw std::runtime_error("missing field item slot " + seasons.begin()->first);
+}
+
+// NPC tables are indexed by the native schedule selectors and by byte-sized actor cursors.
+static Json const & Indexed(Json const & table, size_t i)
+{
+    return table.at(std::to_string(i));
+}
+
+static size_t Count(Json const & table, string const & kind, size_t maximum, bool allowEmpty = false)
+{
+    if (!table.is_object() || (!allowEmpty && table.empty()) || table.size() > maximum)
+        throw std::runtime_error("invalid " + kind + " table");
+    for (size_t i = 0; i < table.size(); ++i)
+        if (!table.contains(std::to_string(i)))
+            throw std::runtime_error("missing " + kind + " " + std::to_string(i));
+    return table.size();
+}
+
+static string Facing(Json const & field)
+{
+    auto name = Symbol(field, "FACING_");
+    if (name != "FACING_UP" && name != "FACING_DOWN" && name != "FACING_LEFT" && name != "FACING_RIGHT")
+        throw std::runtime_error("invalid direction: " + name);
+    return name;
+}
+
+static bool UsesSpeed(Json const & path)
+{
+    auto movement = path.at("movement").get<string>();
+    if (movement != "timed" && movement != "speed")
+        throw std::runtime_error("unknown movement: " + movement);
+    return movement == "speed";
+}
+
+static void WriteScheduleMembers(Json const & choices, Json const & schedules, Json const & paths)
+{
+    std::cout << "    ScheduleInfo descriptor;\n"
+              << "    Schedule const * const table_choices[" << choices.size() << "];\n"
+              << "    Schedule table_storage[" << schedules.size() << "];\n";
+    for (size_t i = 0; i < schedules.size(); ++i)
+        std::cout << "    ScheduleEntry entries_" << i << "[" << Count(Indexed(schedules, i), "entry", 255) << "];\n";
+    std::cout << "    PathInfo payload_storage[" << paths.size() << "];\n";
+    for (size_t i = 0; i < paths.size(); ++i) {
+        auto const & path = Indexed(paths, i);
+        size_t count = Count(path.at("points"), "point", 255, true);
+        if (count)
+            std::cout << "    PathPoint" << (UsesSpeed(path) ? 'B' : 'A') << " points_" << i << "[" << count << "];\n";
+    }
+}
+
+static void WritePaths(string const & symbol, Json const & paths)
+{
+    std::cout << "    {\n" << std::boolalpha;
+    for (size_t i = 0; i < paths.size(); ++i) {
+        auto const & path = Indexed(paths, i);
+        auto const & start = path.at("startPixels");
+        if (!start.is_array() || start.size() != 2)
+            throw std::runtime_error("expected two starting coordinates");
+        std::cout << "        { ";
+        if (path.at("points").empty()) {
+            std::cout << "nullptr, 0";
+        } else {
+            string points = symbol + ".points_" + std::to_string(i);
+            std::cout << points << ", ARRAY_COUNT(" << points << ")";
+        }
+        std::cout << ", " << Integer(start[0], -32768, 32767) << ", " << Integer(start[1], -32768, 32767)
+                  << ", " << Symbol(path.at("map"), "MAP_") << ", " << Facing(path.at("facing"))
+                  << ", " << UsesSpeed(path) << " },\n";
+    }
+    std::cout << "    },\n";
+
+    for (size_t i = 0; i < paths.size(); ++i) {
+        auto const & path = Indexed(paths, i);
+        auto const & points = path.at("points");
+        if (!Count(points, "point", 255, true))
+            continue;
+        std::cout << "    {\n";
+        int previous = 0;
+        for (size_t j = 0; j < points.size(); ++j) {
+            auto const & point = Indexed(points, j);
+            auto axis = point.at("axis").get<string>();
+            if (axis != "x" && axis != "y")
+                throw std::runtime_error("invalid axis: " + axis);
+            int coord = Integer(point.at("coordinate"), -32768, 32767);
+            std::cout << "        { ";
+            if (UsesSpeed(path)) {
+                std::cout << coord << ", " << Integer(point.at("speed"), 0, 65535)
+                          << ", " << Integer(point.at("waitFrames"), 0, 65535) << ", " << Facing(point.at("facing"));
+            } else {
+                previous = Integer(point.at("instant"), previous + 1, 65535);
+                std::cout << previous << ", " << coord;
+            }
+            std::cout << ", " << (axis == "y") << " },\n";
+        }
+        std::cout << "    },\n";
+    }
+}
+
+static void CompileSchedule(string const & directory, string const & region)
+{
+    auto data = ReadJson(directory + "/schedules.json");
+    auto routes = ReadJson(directory + "/paths.json");
+    auto const & choices = data.at("choices");
+    auto const & schedules = data.at("schedules");
+    auto const & paths = routes.at("paths");
+    Count(choices, "choice", 256);
+    Count(schedules, "schedule", 65535);
+    Count(paths, "path", 65535);
+    if (region.empty()) {
+        WriteScheduleMembers(choices, schedules, paths);
+        return;
+    }
+
+    string symbol = Symbol(data.at("symbol"), "g");
+    string selector = Symbol(data.at("selector"), "");
+    std::cout << "extern \"C\" " << symbol.substr(1) << " const " << symbol << " = {\n"
+              << "    { " << selector << ", ARRAY_COUNT(" << symbol << ".table_choices), " << symbol << ".table_choices },\n"
+              << "    {\n";
+    for (size_t i = 0; i < choices.size(); ++i) {
+        auto const & id = Indexed(choices, i);
+        if (id.is_null())
+            std::cout << "        nullptr,\n";
+        else
+            std::cout << "        &" << symbol << ".table_storage[" << Integer(id, 0, schedules.size() - 1) << "],\n";
+    }
+    std::cout << "    },\n    {\n";
+    for (size_t i = 0; i < schedules.size(); ++i) {
+        string entries = symbol + ".entries_" + std::to_string(i);
+        std::cout << "        { ARRAY_COUNT(" << entries << "), " << entries << " },\n";
+    }
+    std::cout << "    },\n";
+    for (size_t i = 0; i < schedules.size(); ++i) {
+        auto const & entries = Indexed(schedules, i);
+        Count(entries, "entry", 255);
+        std::cout << "    {\n";
+        int last = -1;
+        for (size_t j = 0; j < entries.size(); ++j) {
+            auto const & entry = Indexed(entries, j);
+            auto const & minute = entry.at("minute");
+            auto const & selected = minute.is_object() ? minute.at(region) : minute;
+            auto const & value = selected.is_string() && minute.is_object() ? minute.at(selected.get<string>()) : selected;
+            // Day starts at 06:00. Timed waypoints are relative to this entry.
+            last = Integer(value, last + 1, 1439);
+            int path = Integer(entry.at("path"), 0, paths.size() - 1);
+            std::cout << "        { " << last << ", &" << symbol << ".payload_storage[" << path << "] },\n";
+        }
+        std::cout << "    },\n";
+    }
+    WritePaths(symbol, paths);
+    std::cout << "};\n";
 }
 
 static void WriteNotice(string const & source)
@@ -501,6 +651,12 @@ int main(int argc, char ** argv)
 {
     string source = "data/maps/registry.json";
     try {
+        if ((argc == 3 || argc == 4) && string(argv[1]) == "schedule") {
+            source = argv[2];
+            WriteNotice(source + "/schedules.json and " + source + "/paths.json");
+            CompileSchedule(source, argc == 4 ? argv[3] : "");
+            return 0;
+        }
         if (argc == 3 && string(argv[1]) == "scene") {
             source = argv[2];
             WriteNotice(source);

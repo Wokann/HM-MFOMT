@@ -7,12 +7,7 @@ extern "C" u32 IsLouSundayScheduleActive(GameStateSaveImage const * context);
 
 struct LouScheduleData
 {
-    ScheduleInfo descriptor;
-    Schedule const * const table_choices[2];
-    Schedule table_storage[1];
-    ScheduleEntry entries_0[1];
-    PathInfo payload_storage[1];
-    PathPointB points_0[2];
+#include "generated/npcs/lou.hh"
 };
 
 extern "C" LouScheduleData const gLouScheduleData;

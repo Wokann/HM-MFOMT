@@ -1,0 +1,39 @@
+{
+    "symbol": "gWonScheduleData",
+    "selector": "SelectWonSchedule",
+    "choices": {
+        "0": null,
+        "1": 3,
+        "2": 0,
+        "3": 4,
+        "4": 1,
+        "5": 2
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 1 },
+            "1": { "minute": 900, "path": 3 }
+        },
+        "1": {
+            "0": { "minute": 0, "path": 1 },
+            "1": { "minute": 900, "path": 3 }
+        },
+        "2": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 631, "path": 5 },
+            "2": { "minute": 654, "path": 6 },
+            "3": { "minute": 722, "path": 1 },
+            "4": { "minute": 901, "path": 3 }
+        },
+        "3": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 631, "path": 4 }
+        },
+        "4": {
+            "0": { "minute": 0, "path": 1 },
+            "1": { "minute": 300, "path": 2 },
+            "2": { "minute": 720, "path": 4 },
+            "3": { "minute": 1080, "path": 3 }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "symbol": "gEllenScheduleData",
+    "selector": "SelectEllenSchedule",
+    "choices": {
+        "0": null,
+        "1": 0,
+        "2": 1
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 0 }
+        },
+        "1": {
+            "0": { "minute": 0, "path": 0 }
+        }
+    }
+}

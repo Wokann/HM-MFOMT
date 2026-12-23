@@ -1,0 +1,165 @@
+{
+    "paths": {
+        "0": {
+            "map": "MAP_SUPERMARKET_BACK_ROOM",
+            "startPixels": [136, 80],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 272, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" },
+                "1": { "axis": "x", "coordinate": 136, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" }
+            }
+        },
+        "1": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [688, 160],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 216, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 1248, "instant": 24 },
+                "2": { "axis": "y", "coordinate": 240, "instant": 25 },
+                "3": { "axis": "x", "coordinate": 1260, "instant": 26 },
+                "4": { "axis": "y", "coordinate": 736, "instant": 46 }
+            }
+        },
+        "2": {
+            "map": "MAP_ROSE_SQUARE",
+            "startPixels": [220, 0],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 80, "instant": 3 },
+                "1": { "axis": "x", "coordinate": 328, "instant": 7 }
+            }
+        },
+        "3": {
+            "map": "MAP_ROSE_SQUARE",
+            "startPixels": [328, 80],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "4": {
+            "map": "MAP_ROSE_SQUARE",
+            "startPixels": [328, 80],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 220, "instant": 4 },
+                "1": { "axis": "y", "coordinate": 0, "instant": 7 }
+            }
+        },
+        "5": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [1260, 704],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 240, "instant": 19 },
+                "1": { "axis": "x", "coordinate": 1248, "instant": 20 },
+                "2": { "axis": "y", "coordinate": 216, "instant": 21 },
+                "3": { "axis": "x", "coordinate": 688, "instant": 43 },
+                "4": { "axis": "y", "coordinate": 160, "instant": 45 }
+            }
+        },
+        "6": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [1272, 0],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 128, "instant": 5 },
+                "1": { "axis": "x", "coordinate": 1248, "instant": 6 },
+                "2": { "axis": "y", "coordinate": 152, "instant": 7 },
+                "3": { "axis": "x", "coordinate": 1060, "instant": 15 },
+                "4": { "axis": "y", "coordinate": 280, "instant": 20 },
+                "5": { "axis": "x", "coordinate": 992, "instant": 23 },
+                "6": { "axis": "y", "coordinate": 232, "instant": 25 }
+            }
+        },
+        "7": {
+            "map": "MAP_YODEL_RANCH_HOUSE_1F",
+            "startPixels": [120, 120],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "8": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [992, 234],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 280, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 1060, "instant": 5 },
+                "2": { "axis": "y", "coordinate": 152, "instant": 10 },
+                "3": { "axis": "x", "coordinate": 472, "instant": 34 },
+                "4": { "axis": "y", "coordinate": 248, "instant": 38 },
+                "5": { "axis": "x", "coordinate": 572, "instant": 42 },
+                "6": { "axis": "y", "coordinate": 227, "instant": 43 }
+            }
+        },
+        "9": {
+            "map": "MAP_POULTRY_FARM_HOUSE_1F",
+            "startPixels": [192, 138],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "10": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [572, 227],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 248, "instant": 1 },
+                "1": { "axis": "x", "coordinate": 472, "instant": 5 },
+                "2": { "axis": "y", "coordinate": 152, "instant": 9 },
+                "3": { "axis": "x", "coordinate": 104, "instant": 24 },
+                "4": { "axis": "y", "coordinate": 0, "instant": 30 }
+            }
+        },
+        "11": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [104, 704],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 240, "instant": 19 },
+                "1": { "axis": "x", "coordinate": 144, "instant": 21 },
+                "2": { "axis": "y", "coordinate": 216, "instant": 22 },
+                "3": { "axis": "x", "coordinate": 400, "instant": 32 },
+                "4": { "axis": "y", "coordinate": 160, "instant": 34 }
+            }
+        },
+        "12": {
+            "map": "MAP_SUPERMARKET",
+            "startPixels": [256, 80],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 200, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" },
+                "1": { "axis": "x", "coordinate": 256, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" }
+            }
+        },
+        "13": {
+            "map": "MAP_ELLEN_HOUSE",
+            "startPixels": [112, 136],
+            "facing": "FACING_UP",
+            "movement": "timed",
+            "points": {}
+        },
+        "14": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [400, 160],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 216, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 688, "instant": 14 },
+                "2": { "axis": "y", "coordinate": 160, "instant": 16 }
+            }
+        }
+    }
+}

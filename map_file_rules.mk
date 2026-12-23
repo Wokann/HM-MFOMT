@@ -83,3 +83,22 @@ $(FIELD_ITEM_TABLE): $(FIELD_ITEM_SOURCES) $(wildcard data/maps/*/map.json) $(MA
 FIELD_ITEM_INPUTS := $(MAP_BUILD)/src/field_item_records.o $(MAP_BUILD)/src/field_item_records.d
 $(FIELD_ITEM_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(FIELD_ITEM_INPUTS): $(FIELD_ITEM_TABLE)
+
+NPC_NAMES := $(notdir $(patsubst %/,%,$(wildcard data/npcs/*/)))
+NPC_TABLES := $(addprefix $(MAP_BUILD)/generated/npcs/,$(NPC_NAMES))
+NPC_OBJECTS := $(addprefix $(MAP_BUILD)/src/npc_schedule_,$(NPC_NAMES))
+NPC_READERS := $(addprefix $(MAP_BUILD)/src/,npc_entity npc_schedule)
+NPC_INPUTS := $(NPC_READERS) $(NPC_OBJECTS)
+
+$(addsuffix .hh,$(NPC_TABLES)): $(MAP_BUILD)/generated/npcs/%.hh: data/npcs/%/schedules.json data/npcs/%/paths.json $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) schedule data/npcs/$* > $@
+
+$(addsuffix .inc,$(NPC_TABLES)): $(MAP_BUILD)/generated/npcs/%.inc: data/npcs/%/schedules.json data/npcs/%/paths.json $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) schedule data/npcs/$* $(or $(REGION_DIR),$(REGION)) > $@
+
+$(addsuffix .o,$(NPC_INPUTS)) $(addsuffix .d,$(NPC_INPUTS)): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(addsuffix .o,$(NPC_READERS)) $(addsuffix .d,$(NPC_READERS)): $(addsuffix .hh,$(NPC_TABLES))
+$(addsuffix .o,$(NPC_OBJECTS)): $(MAP_BUILD)/src/npc_schedule_%.o: $(MAP_BUILD)/generated/npcs/%.hh $(MAP_BUILD)/generated/npcs/%.inc
+$(addsuffix .d,$(NPC_OBJECTS)): $(MAP_BUILD)/src/npc_schedule_%.d: $(MAP_BUILD)/generated/npcs/%.hh $(MAP_BUILD)/generated/npcs/%.inc

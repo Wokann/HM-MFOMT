@@ -1,0 +1,37 @@
+{
+    "symbol": "gJeffScheduleData",
+    "selector": "SelectJeffSchedule",
+    "choices": {
+        "0": null,
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 120, "path": 1 },
+            "2": { "minute": 720, "path": 0 }
+        },
+        "1": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 243, "path": 2 },
+            "2": { "minute": 270, "path": 3 },
+            "3": { "minute": 423, "path": 4 },
+            "4": { "minute": 443, "path": 5 },
+            "5": { "minute": 600, "path": 6 },
+            "6": { "minute": 611, "path": 0 }
+        },
+        "2": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 423, "path": 7 },
+            "2": { "minute": 452, "path": 8 },
+            "3": { "minute": 603, "path": 9 },
+            "4": { "minute": 632, "path": 0 }
+        },
+        "3": {
+            "0": { "minute": 0, "path": 0 }
+        }
+    }
+}

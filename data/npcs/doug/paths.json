@@ -1,0 +1,45 @@
+{
+    "paths": {
+        "0": {
+            "map": "MAP_INN_BACK_ROOM",
+            "startPixels": [304, 88],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 170, "speed": 2, "waitFrames": 120, "facing": "FACING_DOWN" },
+                "1": { "axis": "y", "coordinate": 88, "speed": 2, "waitFrames": 120, "facing": "FACING_UP" }
+            }
+        },
+        "1": {
+            "map": "MAP_INN_1F",
+            "startPixels": [315, 80],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "2": {
+            "map": "MAP_INN_BACK_ROOM",
+            "startPixels": [48, 80],
+            "facing": "FACING_UP",
+            "movement": "timed",
+            "points": {}
+        },
+        "3": {
+            "map": "MAP_MOTHERS_HILL_SUMMIT",
+            "startPixels": [200, 280],
+            "facing": "FACING_UP",
+            "movement": "timed",
+            "points": {}
+        },
+        "4": {
+            "map": "MAP_MOTHERS_HILL_SUMMIT",
+            "startPixels": [200, 280],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 240, "instant": 2 },
+                "1": { "axis": "y", "coordinate": 512, "instant": 11 }
+            }
+        }
+    }
+}
