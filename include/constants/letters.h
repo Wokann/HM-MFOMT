@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_LETTERS_H
-#define GUARD_MFOMT_CONSTANTS_LETTERS_H
+#ifndef GUARD_CONSTANTS_LETTERS_H
+#define GUARD_CONSTANTS_LETTERS_H
 
 /* Physical mailbox-letter IDs. The native mailbox state stores independent
  * pending/unread and read/archive bitmaps indexed by letter_id - 77. FoMT
@@ -128,4 +128,4 @@ enum LetterId
     LETTER_USEFUL_CONTROLS = 189,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_LETTERS_H
+#endif // GUARD_CONSTANTS_LETTERS_H

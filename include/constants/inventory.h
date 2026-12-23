@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_INVENTORY_H
-#define GUARD_MFOMT_CONSTANTS_INVENTORY_H
+#ifndef GUARD_CONSTANTS_INVENTORY_H
+#define GUARD_CONSTANTS_INVENTORY_H
 
 /* Complete rucksack slot/result domain shared by all four targets. Successful
  * results are zero-based indices in the currently unlocked range; the native
@@ -81,4 +81,4 @@ enum HeldItemKind
     HELD_ITEM_KIND_ACTOR_GRAPHIC = 5,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_INVENTORY_H
+#endif // GUARD_CONSTANTS_INVENTORY_H

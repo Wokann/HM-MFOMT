@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_MINES_H
-#define GUARD_MFOMT_CONSTANTS_MINES_H
+#ifndef GUARD_CONSTANTS_MINES_H
+#define GUARD_CONSTANTS_MINES_H
 
 /* Map IDs use the engine's 10-bit map field. Spring Mine floors occupy
  * 0x0034-0x0133 and Lake Mine floors occupy 0x0134-0x0233; within either
@@ -31,4 +31,4 @@ enum MineKind
     MINE_LAKE = 1,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_MINES_H
+#endif // GUARD_CONSTANTS_MINES_H

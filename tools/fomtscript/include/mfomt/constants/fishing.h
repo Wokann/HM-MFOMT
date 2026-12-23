@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_FISHING_H
-#define GUARD_MFOMT_CONSTANTS_FISHING_H
+#ifndef GUARD_CONSTANTS_FISHING_H
+#define GUARD_CONSTANTS_FISHING_H
 
 /* Complete fishing-record slot order. The FoMT-US save/RAM record published
  * for the original GBA release is a contiguous 59-entry array beginning with
@@ -84,4 +84,4 @@ enum FishingRecordId
     FISHING_RECORD_COUNT = 59,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_FISHING_H
+#endif // GUARD_CONSTANTS_FISHING_H

@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_DOORS_H
-#define GUARD_MFOMT_CONSTANTS_DOORS_H
+#ifndef GUARD_CONSTANTS_DOORS_H
+#define GUARD_CONSTANTS_DOORS_H
 
 /* Door IDs select fixed visual and terrain patches. OpenDoor and
  * CloseDoor apply the selected patch to the current map. The script ChangeMap
@@ -25,4 +25,4 @@ enum DoorIndex
     DOOR_HOT_SPRING_ENTRANCE   = 13,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_DOORS_H
+#endif // GUARD_CONSTANTS_DOORS_H

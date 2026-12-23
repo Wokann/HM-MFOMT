@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_PORTRAITS_H
-#define GUARD_MFOMT_CONSTANTS_PORTRAITS_H
+#ifndef GUARD_CONSTANTS_PORTRAITS_H
+#define GUARD_CONSTANTS_PORTRAITS_H
 
 /* Dialogue portrait IDs are ordered identically by physical portrait slot in
  * all four targets. Each ROM's portrait table independently declares 0xB8
@@ -300,4 +300,4 @@ enum TalkPortraitId
     TALK_PORTRAIT_BARLEY_AFRAID = 183,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_PORTRAITS_H
+#endif // GUARD_CONSTANTS_PORTRAITS_H

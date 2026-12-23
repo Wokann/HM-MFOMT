@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_WEATHER_H
-#define GUARD_MFOMT_CONSTANTS_WEATHER_H
+#ifndef GUARD_CONSTANTS_WEATHER_H
+#define GUARD_CONSTANTS_WEATHER_H
 
 /* Weather values used by both current- and next-day weather variables. The
  * order is confirmed by the forecast branches in all four ROMs.
@@ -14,4 +14,4 @@ enum Weather
     WEATHER_SNOWSTORM = 4,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_WEATHER_H
+#endif // GUARD_CONSTANTS_WEATHER_H

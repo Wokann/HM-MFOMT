@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_DIALOGUE_H
-#define GUARD_MFOMT_CONSTANTS_DIALOGUE_H
+#ifndef GUARD_CONSTANTS_DIALOGUE_H
+#define GUARD_CONSTANTS_DIALOGUE_H
 
 /* One-based result domain returned by ShowTalkPromptWith2Choices through
  * ShowTalkPromptWith4Choices. The native menu builder stores ordinal values 1 through
@@ -43,4 +43,4 @@ enum ChoiceResult
     CHOICE_OPTION_6 = 6,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_DIALOGUE_H
+#endif // GUARD_CONSTANTS_DIALOGUE_H

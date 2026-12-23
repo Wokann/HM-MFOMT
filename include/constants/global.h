@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_GLOBAL_H
-#define GUARD_MFOMT_CONSTANTS_GLOBAL_H
+#ifndef GUARD_CONSTANTS_GLOBAL_H
+#define GUARD_CONSTANTS_GLOBAL_H
 
 /* Canonical boolean values used by predicate callables and two-state game
  * variables. They remain ordinary VM integers and therefore preserve the
@@ -13,4 +13,4 @@ enum Bool
     TRUE = 1,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_GLOBAL_H
+#endif // GUARD_CONSTANTS_GLOBAL_H

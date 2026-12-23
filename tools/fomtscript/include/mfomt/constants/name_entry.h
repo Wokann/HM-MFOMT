@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_NAME_ENTRY_H
-#define GUARD_MFOMT_CONSTANTS_NAME_ENTRY_H
+#ifndef GUARD_CONSTANTS_NAME_ENTRY_H
+#define GUARD_CONSTANTS_NAME_ENTRY_H
 
 /*
  * Name-entry target kinds shared by all four targets. MFoMT-JP independently
@@ -35,4 +35,4 @@ enum SingletonNameEntrySlot
     NAME_ENTRY_SINGLETON_SLOT = 0,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_NAME_ENTRY_H
+#endif // GUARD_CONSTANTS_NAME_ENTRY_H

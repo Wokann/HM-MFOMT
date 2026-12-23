@@ -59,6 +59,22 @@ enum DayOfMonth
     DAY_30 = 30,
 };
 
+/* VAR_DAY_OF_WEEK values are shared by all four targets. Calendar scripts
+ * map every value directly to the corresponding localized weekday text.
+ *
+ * 四个目标版本共用 VAR_DAY_OF_WEEK 的取值。日历脚本把每个数值直接映射到
+ * 对应的本地化星期文本。 */
+enum DayOfWeek
+{
+    DAY_OF_WEEK_SUNDAY = 0,
+    DAY_OF_WEEK_MONDAY = 1,
+    DAY_OF_WEEK_TUESDAY = 2,
+    DAY_OF_WEEK_WEDNESDAY = 3,
+    DAY_OF_WEEK_THURSDAY = 4,
+    DAY_OF_WEEK_FRIDAY = 5,
+    DAY_OF_WEEK_SATURDAY = 6,
+};
+
 /* Calendar encodings. DATE_* event constants use zero-based annual indices;
  * BIRTHDAY_* and SPECIALDAY_* use packed one-based NPC dates. Neither
  * includes a year. A packed birthday is not a saved GameDate's zero-based day.
@@ -91,8 +107,8 @@ enum DayOfMonth
 #define DATE_PUMPKIN_FESTIVAL       DATE_FESTIVAL(SEASON_FALL, DAY_30)
 #define DATE_WINTER_THANKSGIVING    DATE_FESTIVAL(SEASON_WINTER, DAY_14)
 #define DATE_STARRY_NIGHT_FESTIVAL  DATE_FESTIVAL(SEASON_WINTER, DAY_24)
-#define DATE_YEAR_END_GATHERING     DATE_FESTIVAL(SEASON_WINTER, DAY_30)
 #define DATE_THOMAS_STOCKING_GIFT   DATE_FESTIVAL(SEASON_WINTER, DAY_25)
+#define DATE_YEAR_END_GATHERING     DATE_FESTIVAL(SEASON_WINTER, DAY_30)
 
 /* Alternate birthdays apply only when the player shares the usual birthday.
  * 备用生日只在玩家生日与通常生日重合时使用。 */
@@ -140,29 +156,11 @@ enum DayOfMonth
 #define BIRTHDAY_HOGGY                      DATE_BIRTHDAY(SEASON_FALL, DAY_10)
 #define BIRTHDAY_TIMID                      DATE_BIRTHDAY(SEASON_SUMMER, DAY_16)
 
-/* Original special-day fields. Van and Ruby use birthday-gift checks;
- * Gourmet/Kappa gameplay use is unconfirmed. The bytes are unchanged.
- * 原表特殊日期字段。Van／Ruby 参与生日赠礼判断，Gourmet／Kappa 的玩法
- * 调用尚未确认。仅调整命名分类，不改变原字节或事件逻辑。 */
+/* These dates are stored in the NPC table separately from alternate birthdays.
+ * 这些日期来自人物表，与备用生日分开定义。 */
 #define SPECIALDAY_GOURMET      DATE_SPECIALDAY(SEASON_SPRING, DAY_19)
 #define SPECIALDAY_KAPPA        DATE_SPECIALDAY(SEASON_SPRING, DAY_19)
 #define SPECIALDAY_VAN          DATE_SPECIALDAY(SEASON_SPRING, DAY_19)
 #define SPECIALDAY_LOU_OR_RUBY  DATE_SPECIALDAY(SEASON_SPRING, DAY_19)
-
-/* VAR_DAY_OF_WEEK values are shared by all four targets. Calendar scripts
- * map every value directly to the corresponding localized weekday text.
- *
- * 四个目标版本共用 VAR_DAY_OF_WEEK 的取值。日历脚本把每个数值直接映射到
- * 对应的本地化星期文本。 */
-enum DayOfWeek
-{
-    DAY_OF_WEEK_SUNDAY = 0,
-    DAY_OF_WEEK_MONDAY = 1,
-    DAY_OF_WEEK_TUESDAY = 2,
-    DAY_OF_WEEK_WEDNESDAY = 3,
-    DAY_OF_WEEK_THURSDAY = 4,
-    DAY_OF_WEEK_FRIDAY = 5,
-    DAY_OF_WEEK_SATURDAY = 6,
-};
 
 #endif // GUARD_CONSTANTS_CALENDAR_H

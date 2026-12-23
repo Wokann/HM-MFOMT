@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_HEART_EVENTS_H
-#define GUARD_MFOMT_CONSTANTS_HEART_EVENTS_H
+#ifndef GUARD_CONSTANTS_HEART_EVENTS_H
+#define GUARD_CONSTANTS_HEART_EVENTS_H
 
 /* Rick's blue-heart event stores the literal answer to whether his story was
  * boring. Value 0 is
@@ -213,4 +213,4 @@ enum KaiPurpleHeartChoice
     KAI_PURPLE_HEART_CHOICE_NOTHING_YET = 2,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_HEART_EVENTS_H
+#endif // GUARD_CONSTANTS_HEART_EVENTS_H

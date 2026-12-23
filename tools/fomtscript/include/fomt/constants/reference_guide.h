@@ -1,18 +1,13 @@
 #ifndef GUARD_CONSTANTS_REFERENCE_GUIDE_H
 #define GUARD_CONSTANTS_REFERENCE_GUIDE_H
 
-/* Reference-page IDs from all four physical page tables. Ghidra confirms that
- * ShowReferencePage indexes the top-level pointer table directly. Entries
- * 0-76 have the same order in every target. The later mail/notice region is
- * selected by protagonist version: FoMT has 137 total entries, MFoMT has 190,
- * and each family's US/JP tables preserve the same semantic order. The
- * character profiles at 18-54 describe the linked Forget-Me-Not Valley cast,
- * not Mineral Town's ordinary talk-character ID table.
+/* ShowReferencePage uses the directory index, independent of storage order.
+ * Entries 0-76 follow the same order in both games. The complete directory has
+ * 137 entries in FoMT and 190 in MFoMT. Entries 18-54 describe the linked
+ * Forget-Me-Not Valley characters.
  *
- * 四张物理页面表的资料页 ID。Ghidra 已确认 ShowReferencePage 直接索引顶层
- * 指针表；0-76 在所有目标中同序。后续邮件／通知区按男女版选择：FoMT 共 137
- * 项，MFoMT 共 190 项；同一游戏族的 US/JP 保持相同语义顺序。18-54 是联动用
- * 遗忘谷人物资料，并非矿石镇普通对话人物 ID 表。 */
+ * ShowReferencePage 使用目录编号，与书册的存放顺序无关。两版的 0 至 76 号顺序一致。
+ * 男孩版共 137 项，女孩版共 190 项。第 18 至 54 号是联动的遗忘谷人物资料。 */
 enum ReferencePageId
 {
     REFERENCE_PAGE_HARVEST_SPRITE_MINIGAMES = 0,

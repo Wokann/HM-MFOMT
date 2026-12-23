@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_CHARACTERS_H
-#define GUARD_MFOMT_CONSTANTS_CHARACTERS_H
+#ifndef GUARD_CONSTANTS_CHARACTERS_H
+#define GUARD_CONSTANTS_CHARACTERS_H
 
 /* Absolute romantic-love value and the seven visible heart-colour lower
  * bounds. The game stores a continuous 0-65535 value, so arbitrary numeric
@@ -87,4 +87,4 @@ enum OutfitColor
     OUTFIT_COLOR_RED = 5,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_CHARACTERS_H
+#endif // GUARD_CONSTANTS_CHARACTERS_H

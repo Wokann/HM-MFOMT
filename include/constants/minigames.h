@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_MINIGAMES_H
-#define GUARD_MFOMT_CONSTANTS_MINIGAMES_H
+#ifndef GUARD_CONSTANTS_MINIGAMES_H
+#define GUARD_CONSTANTS_MINIGAMES_H
 
 /* Complete six-way result domain computed by MFoMT's Won lottery. Values 1-3
  * distinguish which pair of digits matches because each branch draws prizes
@@ -116,4 +116,4 @@ enum AppleShuffleTransformation
     APPLE_SHUFFLE_TRANSFORMATION_SWAP_LEFT_RIGHT = 5,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_MINIGAMES_H
+#endif // GUARD_CONSTANTS_MINIGAMES_H

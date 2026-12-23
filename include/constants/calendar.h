@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_CALENDAR_H
-#define GUARD_MFOMT_CONSTANTS_CALENDAR_H
+#ifndef GUARD_CONSTANTS_CALENDAR_H
+#define GUARD_CONSTANTS_CALENDAR_H
 
 /* VAR_SEASON values are shared by all four targets. The FoMT engine Season
  * enum and each ROM's calendar-formatting script independently use this
@@ -166,9 +166,11 @@ enum DayOfWeek
 #define BIRTHDAY_GOURMET                    DATE_BIRTHDAY(SEASON_SPRING, DAY_21)
 #define BIRTHDAY_GOURMET_ALTERNATE          DATE_BIRTHDAY(SEASON_SPRING, DAY_20)
 
+/* These dates are stored in the NPC table separately from alternate birthdays.
+ * 这些日期来自人物表，与备用生日分开定义。 */
 #define SPECIALDAY_GOURMET      DATE_SPECIALDAY(SEASON_SPRING, DAY_19)
 #define SPECIALDAY_KAPPA        DATE_SPECIALDAY(SEASON_SPRING, DAY_19)
 #define SPECIALDAY_VAN          DATE_SPECIALDAY(SEASON_SPRING, DAY_19)
 #define SPECIALDAY_LOU_OR_RUBY  DATE_SPECIALDAY(SEASON_SPRING, DAY_19)
 
-#endif // GUARD_MFOMT_CONSTANTS_CALENDAR_H
+#endif // GUARD_CONSTANTS_CALENDAR_H

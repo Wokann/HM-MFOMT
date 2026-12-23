@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_SHOPS_H
-#define GUARD_MFOMT_CONSTANTS_SHOPS_H
+#ifndef GUARD_CONSTANTS_SHOPS_H
+#define GUARD_CONSTANTS_SHOPS_H
 
 /* FoMT-US and MFoMT-US display 0x86 and 0x89 with the same official localized
  * name, "Fried Noodles", and even reuse the same name/description pointers.
@@ -31,4 +31,4 @@ enum SupermarketItemId
     SUPERMARKET_ITEM_CHOCOLATE = 6,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_SHOPS_H
+#endif // GUARD_CONSTANTS_SHOPS_H

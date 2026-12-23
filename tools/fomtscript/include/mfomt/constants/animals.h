@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_ANIMALS_H
-#define GUARD_MFOMT_CONSTANTS_ANIMALS_H
+#ifndef GUARD_CONSTANTS_ANIMALS_H
+#define GUARD_CONSTANTS_ANIMALS_H
 
 /* Complete usable chicken-incubator capacity domain, derived solely from the
  * coop's upgrade bit: one before expansion and two after expansion. This is a
@@ -279,4 +279,4 @@ enum AnimalHorseAgeStage
     ANIMAL_HORSE_AGE_STAGE_ADULT = 1,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_ANIMALS_H
+#endif // GUARD_CONSTANTS_ANIMALS_H

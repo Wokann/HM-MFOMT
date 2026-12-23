@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_FAMILY_H
-#define GUARD_MFOMT_CONSTANTS_FAMILY_H
+#ifndef GUARD_CONSTANTS_FAMILY_H
+#define GUARD_CONSTANTS_FAMILY_H
 
 /* Marriage-state values are shared by the ten standard spouse candidates and
  * the five rival couples. Each target's wedding dispatcher changes 0 to 1
@@ -82,4 +82,4 @@ enum ChildWalkingState
     CHILD_WALKING_CAN_WALK = 1,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_FAMILY_H
+#endif // GUARD_CONSTANTS_FAMILY_H

@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_TELEVISION_H
-#define GUARD_MFOMT_CONSTANTS_TELEVISION_H
+#ifndef GUARD_CONSTANTS_TELEVISION_H
+#define GUARD_CONSTANTS_TELEVISION_H
 
 /* Ordered TV Shopping item IDs shared by all four targets. Delivery dispatch
  * in the engine maps 0-14 to farmhouse upgrades and 15 to the Power Berry;
@@ -123,4 +123,4 @@ enum TVShoppingDeliveryState
     TV_SHOPPING_DELIVERY_COMPLETED = 2,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_TELEVISION_H
+#endif // GUARD_CONSTANTS_TELEVISION_H

@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_PRODUCTS_H
-#define GUARD_MFOMT_CONSTANTS_PRODUCTS_H
+#ifndef GUARD_CONSTANTS_PRODUCTS_H
+#define GUARD_CONSTANTS_PRODUCTS_H
 
 /* Complete shipping-product ID table. This domain is distinct from
  * ItemFoodId and ItemArticleId: it indexes the ShippingBin statistics array.
@@ -133,4 +133,4 @@ enum ProductCount
     NUM_PRODUCTS = 0x67,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_PRODUCTS_H
+#endif // GUARD_CONSTANTS_PRODUCTS_H

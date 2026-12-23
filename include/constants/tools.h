@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_TOOLS_H
-#define GUARD_MFOMT_CONSTANTS_TOOLS_H
+#ifndef GUARD_CONSTANTS_TOOLS_H
+#define GUARD_CONSTANTS_TOOLS_H
 
 /* Tool categories used by MFoMT's tool-experience query. The public order is
  * sickle, hoe, axe, hammer, watering can, and fishing rod; the engine maps the
@@ -133,4 +133,4 @@ enum ItemToolId
     ITEM_TOOL_NONE = 0x51,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_TOOLS_H
+#endif // GUARD_CONSTANTS_TOOLS_H

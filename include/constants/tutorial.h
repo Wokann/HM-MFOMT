@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_TUTORIAL_H
-#define GUARD_MFOMT_CONSTANTS_TUTORIAL_H
+#ifndef GUARD_CONSTANTS_TUTORIAL_H
+#define GUARD_CONSTANTS_TUTORIAL_H
 
 /* Interactive tutorial categories offered by Thomas during the opening farm
  * guidance. All four targets use the same two-value order.
@@ -11,4 +11,4 @@ enum FarmingTutorialKind
     FARMING_TUTORIAL_ANIMALS = 1,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_TUTORIAL_H
+#endif // GUARD_CONSTANTS_TUTORIAL_H

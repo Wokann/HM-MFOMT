@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_MAPS_H
-#define GUARD_MFOMT_CONSTANTS_MAPS_H
+#ifndef GUARD_CONSTANTS_MAPS_H
+#define GUARD_CONSTANTS_MAPS_H
 
 /* Complete physical map selector domains for the four targets. FoMT uses
  * 0x0000-0x0233 followed by the 0x0234 no-map sentinel. MFoMT inserts six
@@ -595,4 +595,4 @@ enum MapId
         MAP_NONE = 0x023A,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_MAPS_H
+#endif // GUARD_CONSTANTS_MAPS_H

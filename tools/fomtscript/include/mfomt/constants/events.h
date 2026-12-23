@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_EVENTS_H
-#define GUARD_MFOMT_CONSTANTS_EVENTS_H
+#ifndef GUARD_CONSTANTS_EVENTS_H
+#define GUARD_CONSTANTS_EVENTS_H
 
 /* Tool selected while the MFoMT protagonist repeatedly attacks Thomas during
  * the opening farm-offer scene. This is not ItemToolKind: its one-based values
@@ -371,4 +371,4 @@ enum EventLifecycleState
     EVENT_LIFECYCLE_COMPLETED = 2,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_EVENTS_H
+#endif // GUARD_CONSTANTS_EVENTS_H

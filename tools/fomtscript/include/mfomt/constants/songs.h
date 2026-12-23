@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_SONGS_H
-#define GUARD_MFOMT_CONSTANTS_SONGS_H
+#ifndef GUARD_CONSTANTS_SONGS_H
+#define GUARD_CONSTANTS_SONGS_H
 
 /* MusicPlayer start operations are shared by all four targets. Native
  * handlers in each ROM dispatch 0 to startSong, 1 to startSongWeak, and 2 to
@@ -272,4 +272,4 @@ enum AudioSequenceId
     AUDIO_SFX_DOG_INTERACTION = 210,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_SONGS_H
+#endif // GUARD_CONSTANTS_SONGS_H

@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_BLACKSMITH_H
-#define GUARD_MFOMT_CONSTANTS_BLACKSMITH_H
+#ifndef GUARD_CONSTANTS_BLACKSMITH_H
+#define GUARD_CONSTANTS_BLACKSMITH_H
 
 /* Blacksmith order IDs shared by all four targets. The complete 1-37 order
  * sequence is confirmed independently by each target's order-collection
@@ -75,4 +75,4 @@ enum BlacksmithCollectionResult
     BLACKSMITH_COLLECTION_NO_SPACE = 3,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_BLACKSMITH_H
+#endif // GUARD_CONSTANTS_BLACKSMITH_H

@@ -1,23 +1,13 @@
 #ifndef GUARD_CONSTANTS_ARTICLES_H
 #define GUARD_CONSTANTS_ARTICLES_H
 
-/* Article IDs 0x00-0x32 are shared by both game families. FoMT continues with
- * its romance keepsakes and fifteen albums through 0x5F. MFoMT instead uses
- * 0x33-0x69 for recipe sheets, GameCube-link collectibles, ten albums, beauty
- * items, farm supplies, the five bachelor keepsakes, and Won's Mystery Ticket;
- * 0x6A is the physical empty sentinel. ITEM_ARTICLE_NOT_PRESENT is the separate
- * script-facing -1 result produced by wrappers such as GetVaseArticleId when
- * that physical empty value is observed. The family-specific
- * tail is confirmed by the official US item text selected by Won's complete
- * held-article switch; the JP script has the identical case layout.
+/* Both games use the same article IDs through ITEM_ARTICLE_FISH_BONES (0x3A).
+ * ITEM_ARTICLE_NONE marks an empty slot (FoMT 0x5F, MFoMT 0x6A).
+ * GetVaseArticleId returns ITEM_ARTICLE_NOT_PRESENT (-1) for an empty vase.
  *
- * 两个游戏族共用 0x00-0x32 的物品 ID。FoMT 随后排列恋爱纪念品和十五张唱片，
- * 直到 0x5F；MFoMT 的 0x33-0x69 则改为菜谱纸、GameCube 联动物品、十张唱片、
- * 美容用品、农场物资、五位男性候选人的纪念品及 Won 的 Mystery Ticket；
- * 0x6A 是物理空值哨兵；ITEM_ARTICLE_NOT_PRESENT 是 GetVaseArticleId 等包装器
- * 发现该物理空值后向脚本返回的另一种 -1 结果。女孩版的专属尾表已经由 Won
- * 完整手持物品分支所选择的官方 US 物品文本确认，JP 脚本也使用完全相同的 case
- * 布局。 */
+ * 两版物品编号从 0x00 到鱼骨头（0x3A）相同。空槽用 ITEM_ARTICLE_NONE
+ * 表示，男孩版为 0x5F，女孩版为 0x6A。花瓶为空时，脚本调用 GetVaseArticleId
+ * 返回 ITEM_ARTICLE_NOT_PRESENT（-1）。 */
 enum ItemArticleId
 {
     ITEM_ARTICLE_NOT_PRESENT = -1,

@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_DISPLAY_H
-#define GUARD_MFOMT_CONSTANTS_DISPLAY_H
+#ifndef GUARD_CONSTANTS_DISPLAY_H
+#define GUARD_CONSTANTS_DISPLAY_H
 
 /* Complete screen-transition selector domains shared by all four targets.
  * The native dispatcher maps styles 0-4 to GBA BLDCNT brightness decrease
@@ -49,4 +49,4 @@ enum TextVariableSlot
     TEXT_VARIABLE_4 = 3,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_DISPLAY_H
+#endif // GUARD_CONSTANTS_DISPLAY_H

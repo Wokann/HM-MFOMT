@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_UPGRADES_H
-#define GUARD_MFOMT_CONSTANTS_UPGRADES_H
+#ifndef GUARD_CONSTANTS_UPGRADES_H
+#define GUARD_CONSTANTS_UPGRADES_H
 
 /* Persistent farmhouse construction levels shared by all four targets.
  * Scripts and native accessors use 0 for the original house, 1 after the
@@ -35,4 +35,4 @@ enum FarmBuildingUpgradeLevel
     FARM_BUILDING_UPGRADED = 1,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_UPGRADES_H
+#endif // GUARD_CONSTANTS_UPGRADES_H

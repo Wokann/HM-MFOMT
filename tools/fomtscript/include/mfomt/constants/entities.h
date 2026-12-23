@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_ENTITIES_H
-#define GUARD_MFOMT_CONSTANTS_ENTITIES_H
+#ifndef GUARD_CONSTANTS_ENTITIES_H
+#define GUARD_CONSTANTS_ENTITIES_H
 
 /* Runtime entity facing values are shared by all four targets. The mapping is
  * confirmed by entrance, bed, and scripted-movement call sites: 0 faces down,
@@ -122,6 +122,20 @@ enum EntityAuxRenderProfile
     ENTITY_AUX_RENDER_DISABLED = 3,
 };
 
+enum EntityEffectOffsetKind
+{
+    ENTITY_EFFECT_OFFSET_SMALL_ANIMAL = 6,
+    ENTITY_EFFECT_OFFSET_CHICKEN = 7,
+    ENTITY_EFFECT_OFFSET_DOG = 8,
+    ENTITY_EFFECT_OFFSET_CALF = 9,
+    ENTITY_EFFECT_OFFSET_LAMB = 10,
+    ENTITY_EFFECT_OFFSET_YOUNG_COW = 11,
+    ENTITY_EFFECT_OFFSET_COW = 12,
+    ENTITY_EFFECT_OFFSET_SHEEP = 13,
+    ENTITY_EFFECT_OFFSET_FOAL = 14,
+    ENTITY_EFFECT_OFFSET_HORSE = 15,
+};
+
 /* Entity emote-bubble animation IDs shared by all four targets. Callable
  * 0x011 forwards this value unchanged to the entity's emote DefinedSprite;
  * FOMT-DOC identifies that resource, and equivalent US/JP scripts in both game
@@ -156,23 +170,42 @@ enum EntityEmoteId
     ENTITY_EMOTE_BAD = 10,
 };
 
-enum EntityEffectOffsetKind
-{
-    ENTITY_EFFECT_OFFSET_SMALL_ANIMAL = 6,
-    ENTITY_EFFECT_OFFSET_CHICKEN = 7,
-    ENTITY_EFFECT_OFFSET_DOG = 8,
-    ENTITY_EFFECT_OFFSET_CALF = 9,
-    ENTITY_EFFECT_OFFSET_LAMB = 10,
-    ENTITY_EFFECT_OFFSET_YOUNG_COW = 11,
-    ENTITY_EFFECT_OFFSET_COW = 12,
-    ENTITY_EFFECT_OFFSET_SHEEP = 13,
-    ENTITY_EFFECT_OFFSET_FOAL = 14,
-    ENTITY_EFFECT_OFFSET_HORSE = 15,
-};
+/* Entity slots 70-73 form a reusable four-slot visual-effect group. MFoMT
+ * uses all four for the farmhouse mirror transformation, the opening-event
+ * transformation and a New Year's nightmare; FoMT also reuses slot 70 for
+ * Harvest Goddess appearance effects. Their stable meaning is therefore the
+ * script-local effect slot, not any one event or character.
+ *
+ * 实体槽 70-73 构成可复用的四槽视觉特效组。MFoMT 在农舍镜子换装、开场事件
+ * 变身以及新年噩梦中都会使用全部四槽；FoMT 还会把槽 70 用于女神出现特效。
+ * 因而其稳定语义是“脚本局部特效槽”，不能绑定到某个单独事件或人物。 */
 
+/* Slots 94-97 are private actors of the crop and animal-care tutorials in all
+ * four ROMs. Slot 94 consistently uses player animations; slots 95 and 96 are
+ * the two adult chicken/cow/sheep demonstrations, and slot 97 is the
+ * chick/calf/lamb demonstration. The animal names therefore describe the
+ * slots' roles rather than one species.
+ *
+ * 四套 ROM 的种植及动物照料教程均把 94-97 用作教程私有演员。槽 94 始终使用
+ * 主角动画；槽 95、96 分别演示两只成年鸡／牛／羊，槽 97 演示雏鸡／牛犊／
+ * 羔羊。因此动物槽名称表示其教程角色，而不是绑定某一种动物。 */
+
+/* Runtime entity 75 is the persistent ball actor. Across all four targets it
+ * can occupy arbitrary maps, contributes an occupied rectangle when carried
+ * into a generated mine floor, and is moved beside the basket and farm dog
+ * when a festival reuses the current map. This behavior uniquely matches the
+ * movable ITEM_ARTICLE_BALL in the complete article domain.
+ *
+ * 运行时实体 75 是持久化的球实体。四个目标中它都能位于任意地图；被带进矿层
+ * 时会向随机矿层生成器提供占用矩形；节日复用当前地图时又会被移到篮子和农场狗
+ * 旁边。该行为在完整物品域中唯一对应可移动的 ITEM_ARTICLE_BALL。 */
+
+/* NPCs use the same IDs for their scene objects and character records.
+ * Slot 34 names the visiting cook Lou (Ruby in the earlier English link games). */
 enum EntityId
 {
     ENTITY_PLAYER = 0,
+
     ENTITY_LILLIA = 1,
     ENTITY_RICK = 2,
     ENTITY_POPURI = 3,
@@ -215,6 +248,7 @@ enum EntityId
     ENTITY_AQUA = 40,
     ENTITY_HOGGY = 41,
     ENTITY_TIMID = 42,
+
     ENTITY_FARM_DOG = 43,
     ENTITY_FARM_HORSE = 44,
     ENTITY_WILD_DOG = 45,
@@ -274,4 +308,4 @@ enum EntityId
     ENTITY_TUTORIAL_EGG_SLOT_2 = 99,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_ENTITIES_H
+#endif // GUARD_CONSTANTS_ENTITIES_H

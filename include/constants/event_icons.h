@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_EVENT_ICONS_H
-#define GUARD_MFOMT_CONSTANTS_EVENT_ICONS_H
+#ifndef GUARD_CONSTANTS_EVENT_ICONS_H
+#define GUARD_CONSTANTS_EVENT_ICONS_H
 
 /* Event-local handle used to create and later remove one temporary scene
  * icon. Slot meaning belongs to the current script, not to a global icon.
@@ -76,4 +76,4 @@ enum EventIconLayer
     EVENT_ICON_LAYER_LOWEST_PRIORITY = 3,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_EVENT_ICONS_H
+#endif // GUARD_CONSTANTS_EVENT_ICONS_H

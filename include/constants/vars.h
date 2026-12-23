@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_VARS_H
-#define GUARD_MFOMT_CONSTANTS_VARS_H
+#ifndef GUARD_CONSTANTS_VARS_H
+#define GUARD_CONSTANTS_VARS_H
 
 /* Core calendar/time, player-condition, farm-facility, storage, and inventory
  * variables. FoMT's VarGet dispatch reads the player's stored birthday and
@@ -170,7 +170,7 @@
  * FoMT fields 535-571 and MFoMT fields 627-663 are the unlock levels for the
  * 37 A Wonderful Life profiles shown by farmhouse bookshelf
  * reference pages 18-54. Their names follow the explicit ShowReferencePage
- * argument and the ReferencePage table, not a positional character guess.
+ * argument and the ReferencePageId table, not a positional character guess.
  * The profile-text filter independently maps page marker 32 (Child) to FoMT
  * field 536 and MFoMT field 628 in both regions; the catalogue menu does not
  * expose a separate selectable Child row, but the stored unlock field is real.
@@ -376,7 +376,7 @@
  * 1000 枚奖牌的真实之玉，528 是 Won 商品表中 ID 0x27、价格 50000G 的真实之玉。
  * FoMT 的 535-571 与 MFoMT 的 627-663 是农舍书架资料页 18-54 所显示
  * 的 37 个《A Wonderful Life》人物档案解锁等级。名称依据脚本明确传入的
- * ShowReferencePage 参数及 ReferencePage 表，而不是按人物位置猜测。资料
+ * ShowReferencePage 参数及 ReferencePageId 表，而不是按人物位置猜测。资料
  * 文本过滤器又在两个游戏、两个地区中分别把页面标记 32（Child）映射到 FoMT
  * 槽 536 与 MFoMT 槽 628；目录菜单虽没有独立可选的 Child 行，存储字段真实存在。
  * FoMT 的每日交互字段 572-579 依次涵盖当日开始时的黄金资材快照、女神／河童
@@ -1209,4 +1209,4 @@ enum VarId
     VAR_UNKNOWN_SLOT_705 = 705,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_VARS_H
+#endif // GUARD_CONSTANTS_VARS_H

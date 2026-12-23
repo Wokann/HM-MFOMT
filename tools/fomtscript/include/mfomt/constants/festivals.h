@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_FESTIVALS_H
-#define GUARD_MFOMT_CONSTANTS_FESTIVALS_H
+#ifndef GUARD_CONSTANTS_FESTIVALS_H
+#define GUARD_CONSTANTS_FESTIVALS_H
 
 /* Livestock-family selectors used specifically by the festival-entry screen.
  * This domain differs from AnimalKind: chicken is zero here, followed by
@@ -231,4 +231,4 @@ enum FestivalActivityPhase
     FESTIVAL_PHASE_ADVANCED = 2,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_FESTIVALS_H
+#endif // GUARD_CONSTANTS_FESTIVALS_H

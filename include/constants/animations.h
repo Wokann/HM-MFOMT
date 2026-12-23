@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_ANIMATIONS_H
-#define GUARD_MFOMT_CONSTANTS_ANIMATIONS_H
+#ifndef GUARD_CONSTANTS_ANIMATIONS_H
+#define GUARD_CONSTANTS_ANIMATIONS_H
 
 /* Complete physical actor-animation ID domain. The contiguous animation
  * record tables end exactly where each ROM's frame-structure array begins:
@@ -2665,4 +2665,4 @@ enum AnimationId
     ANIMATION_ID_2635 = 2635,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_ANIMATIONS_H
+#endif // GUARD_CONSTANTS_ANIMATIONS_H

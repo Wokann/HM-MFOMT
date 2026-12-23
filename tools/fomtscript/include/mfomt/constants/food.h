@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_FOOD_H
-#define GUARD_MFOMT_CONSTANTS_FOOD_H
+#ifndef GUARD_CONSTANTS_FOOD_H
+#define GUARD_CONSTANTS_FOOD_H
 
 /* Complete physical food-ID table. ITEM_FOOD_NOT_PRESENT is the separate -1 value
  * returned by the held-food VM wrapper when the current object is absent or
@@ -193,4 +193,4 @@ enum ItemFoodId
     ITEM_FOOD_NONE = 0xAB,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_FOOD_H
+#endif // GUARD_CONSTANTS_FOOD_H

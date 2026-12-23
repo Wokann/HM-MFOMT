@@ -1,5 +1,5 @@
-#ifndef GUARD_MFOMT_CONSTANTS_LINK_H
-#define GUARD_MFOMT_CONSTANTS_LINK_H
+#ifndef GUARD_CONSTANTS_LINK_H
+#define GUARD_CONSTANTS_LINK_H
 
 /* Terminal results returned by the Game Boy Advance/GameCube communication
  * task. The FoMT-US native state machine establishes these values directly:
@@ -182,4 +182,4 @@ enum AwlProfileMenuResult
     AWL_PROFILE_MENU_PROFILE_LOCKED = 2,
 };
 
-#endif // GUARD_MFOMT_CONSTANTS_LINK_H
+#endif // GUARD_CONSTANTS_LINK_H

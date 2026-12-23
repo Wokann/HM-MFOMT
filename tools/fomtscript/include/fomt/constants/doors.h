@@ -1,11 +1,11 @@
 #ifndef GUARD_CONSTANTS_DOORS_H
 #define GUARD_CONSTANTS_DOORS_H
 
-/* FoMT door IDs select fixed visual and terrain patches. OpenDoor and
+/* Door IDs select fixed visual and terrain patches. OpenDoor and
  * CloseDoor apply the selected patch to the current map. The script ChangeMap
  * command clears the saved open-door flags.
  *
- * FoMT 的门编号对应固定的图块和地形补丁。开门和关门把所选补丁应用到当前地图。
+ * 门编号对应固定的图块和地形补丁。开门和关门把所选补丁应用到当前地图。
  * 脚本 ChangeMap 会清除存档中的开门标志。 */
 enum DoorIndex
 {
