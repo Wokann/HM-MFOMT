@@ -71,9 +71,6 @@ typedef int MapSpaceY;
  * 此类型的值来自 fomt_scripts.h；有序脚本表为当前 ROM 目标提供实际符号。 */
 typedef int ScriptId;
 
-script_typed_identity(MapSpaceX, X);
-script_typed_identity(MapSpaceY, Y);
-
 /* Tool experience value for one tool family; emitted as a plain integer.
  *
  * 一类农具的经验值；输出时保持普通整数。
@@ -85,6 +82,10 @@ typedef int ItemToolExperienceValue;
  * 拥有祭典优胜记录的动物数量；输出时保持普通整数。
  */
 typedef int FestivalWinningAnimalCount;
+
+#if defined(FOMTSCRIPT)
+script_typed_identity(MapSpaceX, X);
+script_typed_identity(MapSpaceY, Y);
 
 script_var_type(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
 script_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
@@ -764,5 +765,6 @@ script_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_HORSE, 1, Animal
 script_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
 script_return_type_when(GetContestAnimalIndex, 0, ANIMAL_KIND_CHICKEN, AnimalChickenSlotIndex);
 script_return_type_when(SelectFestivalAnimal, 0, FESTIVAL_ANIMAL_CHICKEN, AnimalChickenSlotIndex);
+#endif // FOMTSCRIPT
 
 #endif // GUARD_FOMT_CONSTANTS_H

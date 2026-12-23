@@ -1,47 +1,7 @@
 #ifndef GUARD_MFOMT_CONSTANTS_H
 #define GUARD_MFOMT_CONSTANTS_H
 
-/* Fixed numeric ID domains used by FoMTScript C callable prototypes.
- *
- * Select REGION_US or REGION_JP before including this header.
- * This table contains MFoMT constants only; its internal conditions describe
- * localization differences between the US and JP releases.
- *
- * Symbolic and numeric forms are byte-identical; these definitions improve
- * readability and never introduce hidden conversion semantics.
- *
- * Symbol names use the official English terminology of the GBA releases for
- * characters, locations, items, tools, animals, festivals, and other game
- * concepts. Japanese romanization is only a documented fallback for a
- * JP-exclusive proper noun that has no official English counterpart; names
- * introduced by later remakes do not replace the terminology of these ROMs.
- *
- * FoMTScript C callable 原型使用的固定数字 ID 域。
- *
- * 引用本文件前必须选择 REGION_US 或 REGION_JP。本表只维护 MFoMT
- * 常量；内部条件仅表达美版与日版本地化差异。
- *
- * 符号形式与数字形式编译出的字节完全一致；这些定义只提高可读性，不引入
- * 隐藏转换语义。
- * 所有 编号和种类枚举 都只是编译期语义域；进入虚拟栈时仍会消除为
- * 同一个整数，不会改变 RIFF/ROM 数据中的宽度、布局或任何字节。
- *
- * 人物、地点、物品、农具、动物、节日及其他游戏概念的符号名，以 GBA 英文版
- * 官方术语为准。日文罗马音只作为“JP 独有且没有官方英文对应名”的明确后备，
- * 后续复刻版采用的新名称不会覆盖本项目四套 ROM 的 GBA 版术语。
- */
-
-/* FoMTScript C consumes these declarations as compile-time type metadata. Native C
- * compilers erase them while retaining every standard typedef, enum, and
- * numeric constant in this header. */
-#if !defined(FOMTSCRIPT)
-#define script_typed_identity(value_type, wrapper_name)
-#define script_var_type(variable_id, value_type)
-#define script_return_type_when(callable, parameter_index, parameter_value, value_type)
-#define script_return_type_when_callable(value_callable, discriminator_callable, discriminator_value, value_type)
-#define script_parameter_type_when(callable, discriminator_parameter_index, discriminator_value, target_parameter_index, value_type)
-#endif
-
+// Shared game constants. FoMTScript uses the enum names to resolve numeric arguments.
 #include "constants/animals.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
@@ -81,6 +41,7 @@
 #include "constants/vars.h"
 #include "constants/weather.h"
 
+// Script-only value types and relationships.
 /* Open signed map-space X coordinate shared by entity placement, map loading,
  * event-camera movement, relative entity offsets, and temporary event icons. X(value) is a typed
  * identity wrapper: it preserves the exact integer and emits no callable or runtime
@@ -103,8 +64,12 @@ typedef int MapSpaceX;
  * 与 MapSpaceX 配套的开放有符号地图空间 Y 坐标。Y(value) 是相应的带类型
  * 恒等包装，使用同一张局部地图的像素空间，不表示世界大地图坐标。 */
 typedef int MapSpaceY;
-script_typed_identity(MapSpaceX, X);
-script_typed_identity(MapSpaceY, Y);
+
+/* Values of this type come from mfomt_scripts.h. The ordered script table
+ * supplies the actual symbols for the selected ROM target.
+ *
+ * 此类型的值来自 mfomt_scripts.h；有序脚本表为当前 ROM 目标提供实际符号。 */
+typedef int ScriptId;
 
 /* Tool experience value for one tool family; emitted as a plain integer.
  *
@@ -118,11 +83,9 @@ typedef int ItemToolExperienceValue;
  */
 typedef int FestivalWinningAnimalCount;
 
-/* Values of this type come from mfomt_scripts.h. The ordered script table
- * supplies the actual symbols for the selected ROM target.
- *
- * 此类型的值来自 mfomt_scripts.h；有序脚本表为当前 ROM 目标提供实际符号。 */
-typedef int ScriptId;
+#if defined(FOMTSCRIPT)
+script_typed_identity(MapSpaceX, X);
+script_typed_identity(MapSpaceY, Y);
 
 script_var_type(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
 script_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
@@ -959,13 +922,6 @@ script_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_HORSE, 1, Animal
 script_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
 script_return_type_when(GetContestAnimalIndex, 0, ANIMAL_KIND_CHICKEN, AnimalChickenSlotIndex);
 script_return_type_when(SelectFestivalAnimal, 0, FESTIVAL_ANIMAL_CHICKEN, AnimalChickenSlotIndex);
-
-#if !defined(FOMTSCRIPT)
-#undef script_typed_identity
-#undef script_var_type
-#undef script_return_type_when
-#undef script_return_type_when_callable
-#undef script_parameter_type_when
-#endif
+#endif // FOMTSCRIPT
 
 #endif // GUARD_MFOMT_CONSTANTS_H

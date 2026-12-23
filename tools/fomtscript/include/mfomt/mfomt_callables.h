@@ -1,18 +1,10 @@
-/* MFoMT ordered callable IDs. Select REGION_US or REGION_JP.
- *
- * MFoMT semantics are verified from its ROM handlers and scripts; US/JP
- * localization differences are selected inside this MFoMT-only table.
- *
- * MFoMT 有序 callable ID。请选择 REGION_US 或 REGION_JP。
- *
- * MFoMT 语义由其 ROM 原生处理函数和脚本核验；US/JP 本地化差异仅在本表
- * 内部选择。 */
+/* MFoMT call IDs follow the game dispatch order. Slots 0 and 1 consume a stack value.
+ * MFoMT 调用编号与游戏分发顺序一致。槽位 0 和 1 各弹出一个栈值。 */
 #if defined(FOMTSCRIPT)
 script_callable_table
 {
-    /* VM-internal stack/control slots, not source-level calls. */
-    /* 0x000 */ NULL,
-    /* 0x001 */ NULL,
+        /* 0x000 */ NULL,
+        /* 0x001 */ NULL,
 #else
 struct ScriptCall {
     enum Id {
@@ -505,7 +497,7 @@ void SetEntitySpritePriority(EntityId entity_id, EntitySpritePriority priority);
 /*
  * Starts horizontal movement toward an absolute X coordinate.
  * Parameters: entity_id selects the runtime scene entity; x is the target
- * coordinate; speed is a EntityMoveSpeed measured in pixels per frame and
+ * coordinate; speed is an EntityMoveSpeed measured in pixels per frame and
  * converted by the engine to Q16.16. The call starts movement and returns immediately; use
  * WaitForEntityMovement when synchronization is required.
  * X/Y and Raw variants share one movement command per entity; a later call
@@ -548,7 +540,7 @@ void MoveEntityXToQ16(EntityId entity_id, MapSpaceX x, EntityMoveSpeedQ16 speed_
 /*
  * Starts vertical movement toward an absolute Y coordinate.
  * Parameters: entity_id selects the runtime scene entity; y is the target
- * coordinate; speed is a EntityMoveSpeed measured in pixels per frame and
+ * coordinate; speed is an EntityMoveSpeed measured in pixels per frame and
  * converted by the engine to Q16.16. Use WaitForEntityMovement when synchronization is required.
  * Shares the command slot and target-storage rules documented for MoveEntityXTo.
  *
@@ -1188,16 +1180,14 @@ void SetTalkPortrait(TalkPortraitId portrait_id);
 void ClearTalkPortrait(void);
 
 /*
- * Shows the talk-window heart indicator for a marriage candidate.
- * Parameter: character_id is ENTITY_* or the exact target-specific numeric ID.
- * The native handler reads that character's current love points and maps them
- * to the black, purple, blue, green, yellow, orange, or red heart level. It
- * does not store a persistent "current interaction character".
+ * Shows the current heart level when the dialogue window and portraits are
+ * enabled. Only marriage candidates in this game qualify. The Harvest
+ * Goddess is excluded even when she is a candidate.
+ * Parameter: character_id identifies the speaker.
  *
- * 显示指定结婚候补人物的对话框爱心指示。
- * 参数：character_id 为 ENTITY_* 或目标版本的精确数字 ID。
- * 原生处理函数会读取该人物当前爱情度，并映射为黑、紫、蓝、绿、黄、橙、红
- * 七档爱心；它不会保存一个持久的“当前交互人物”。
+ * 对话窗口已打开且启用头像显示时，按当前爱情度显示爱心。
+ * 仅本作的结婚候补可以显示爱心，女神即使是候补也不显示。
+ * 参数：character_id 指定说话的人物。
  */
 void ShowTalkHeartIndicator(EntityId character_id);
 
@@ -2840,8 +2830,12 @@ void StartFarmInheritanceFlashback(void);
  * 打开背包管理工具和物品，退出后继续脚本。 */
 void OpenRucksackMenu(void);
 
-/* Opens the town map. A nonzero argument enables destination selection for teleportation.
- * 打开城镇地图。参数非零时可选择传送目的地。 */
+/*
+ * Opens the town map and waits for the scene to return.
+ * Parameter: allow_teleport enables destination selection when nonzero.
+ *
+ * 打开城镇地图并等待场景返回。allow_teleport 非零时允许选择传送目的地。
+ */
 void OpenTownMap(Bool allow_teleport);
 
 /*
@@ -3404,32 +3398,20 @@ void BuildSeasideCottage(void);
 Bool HasGoldenLumberOnFarm(void);
 
 /*
- * Opens a map door or entrance by its runtime door ID. Scripts pair this with
- * the opening sound and movement through the entrance.
- * Parameter: door_index is the current map's local door/entrance index. It is
- * not a global location identifier. The callable immediately dispatches the
- * current map controller's virtual open operation and does not wait for its
- * animation. If no map controller exists, it is a no-op. Neither the VM
- * wrapper nor the dispatch shim validates the index.
+ * Sets the saved flag for door_index and applies its open state to the
+ * current map. The DOOR_* IDs are shared across maps.
  *
- * 按运行时门编号打开地图中的门或入口。脚本通常将其与开门音效及穿门移动配合。
- * 参数：door_index 为当前地图局部的门／入口索引，并非全局地点编号。本调用会
- * 立即分派当前地图控制器的虚拟开门操作，不等待动画；地图控制器不存在时无操作
- * 返回。VM wrapper 和分派薄层都不会校验索引。
+ * 设置 door_index 对应的存档标志，并在当前地图应用开门状态。
+ * 所有地图共用一套 DOOR_* 编号。
  */
 void OpenDoor(DoorIndex door_index);
 
 /*
- * Closes a map door or entrance previously opened by OpenDoor.
- * Parameter: door_index uses the same current-map local domain as OpenDoor.
- * This immediately dispatches the distinct virtual close operation, does not
- * wait for animation, becomes a no-op without a map controller, and performs
- * no index validation in the wrapper or dispatch shim.
+ * Clears the saved flag for door_index and applies its closed state to the
+ * current map. Use the same DOOR_* ID as OpenDoor.
  *
- * 关闭此前由 OpenDoor 打开的地图门或入口。
- * 参数：door_index 与 OpenDoor 使用同一当前地图局部索引域。本调用立即分派另一
- * 个虚拟关门操作，不等待动画；地图控制器不存在时无操作返回，wrapper 与分派
- * 薄层均不校验索引。
+ * 清除 door_index 对应的存档标志，并在当前地图应用关门状态。
+ * 编号与 OpenDoor 使用的 DOOR_* 一致。
  */
 void CloseDoor(DoorIndex door_index);
 
@@ -3901,22 +3883,10 @@ Bool HasObtainedMythicTool(void);
 Bool HasShippedOneOfEachProduct(void);
 
 /*
- * Returns the player's current money. The four native handlers directly load
- * the saved 32-bit balance (FoMT save offset 0x1AA8; MFoMT 0x1AB8) and push it
- * to the VM without clamping or repairing it. Normal AddMoney writes cap the
- * balance at 1,000,000,000 G, so an ordinary save remains in the positive
- * int range; externally corrupted high-bit values retain their
- * exact bits and are not part of the supported semantic domain.
- * Parameters: none.
- * Return value: current game-currency amount.
+ * Returns the saved 32-bit balance without clamping it. AddMoney limits
+ * the balance to 1,000,000,000 G when crediting the account.
  *
- * 返回玩家当前金钱。四版原生 handler 都直接读取存档中的 32 位余额（FoMT
- * 偏移 0x1AA8，MFoMT 偏移 0x1AB8）并压入 VM，不执行截断或修复。正常的
- * AddMoney 写入会把余额封顶为 1,000,000,000 G，因此正常存档始终落在正数
- * int 范围；外部破坏造成的高位值会保留原始比特，不属于受支持的
- * 语义取值域。
- * 参数：无。
- * 返回值：当前游戏货币数量。
+ * 直接返回存档中的 32 位余额。AddMoney 在入账时将余额限制在 1,000,000,000 G 以内。
  */
 int GetMoney(void);
 

@@ -1150,16 +1150,14 @@ void SetTalkPortrait(TalkPortraitId portrait_id);
 void ClearTalkPortrait(void);
 
 /*
- * Shows the talk-window heart indicator for a marriage candidate.
- * Parameter: character_id is ENTITY_* or the exact target-specific numeric ID.
- * The native handler reads that character's current love points and maps them
- * to the black, purple, blue, green, yellow, orange, or red heart level. It
- * does not store a persistent "current interaction character".
+ * Shows the current heart level when the dialogue window and portraits are
+ * enabled. Only marriage candidates in this game qualify. The Harvest
+ * Goddess is excluded even when she is a candidate.
+ * Parameter: character_id identifies the speaker.
  *
- * 显示指定结婚候补人物的对话框爱心指示。
- * 参数：character_id 为 ENTITY_* 或目标版本的精确数字 ID。
- * 原生处理函数会读取该人物当前爱情度，并映射为黑、紫、蓝、绿、黄、橙、红
- * 七档爱心；它不会保存一个持久的“当前交互人物”。
+ * 对话窗口已打开且启用头像显示时，按当前爱情度显示爱心。
+ * 仅本作的结婚候补可以显示爱心，女神即使是候补也不显示。
+ * 参数：character_id 指定说话的人物。
  */
 void ShowTalkHeartIndicator(EntityId character_id);
 
@@ -2675,16 +2673,16 @@ void OpenLetterList(void);
  */
 void OpenCalendar(void);
 
-/* Open the farmhouse tool chest and wait for it to close.
- * 打开自宅工具箱，等待界面关闭。 */
+/* Opens the farmhouse tool chest and waits for it to close.
+ * 打开自宅的工具箱并等待关闭。 */
 void OpenToolChest(void);
 
-/* Open the farmhouse refrigerator and wait for it to close.
- * 打开自宅冰箱，等待界面关闭。 */
+/* Opens the farmhouse refrigerator and waits for it to close.
+ * 打开自宅的冰箱并等待关闭。 */
 void OpenRefrigerator(void);
 
-/* Open the farmhouse shelf and wait for it to close.
- * 打开自宅置物柜，等待界面关闭。 */
+/* Opens the farmhouse shelf and waits for it to close.
+ * 打开自宅的置物架并等待关闭。 */
 void OpenShelf(void);
 
 /*
@@ -3345,19 +3343,20 @@ void BuildSeasideCottage(void);
 Bool HasGoldenLumberOnFarm(void);
 
 /*
- * Applies the open patch for a FoMT door ID to the current map. Scripts
- * can play the opening sound and move the actor through the entrance.
- * The callable dispatches immediately when a scene is bound.
+ * Sets the saved flag for door_index and applies its open state to the
+ * current map. The DOOR_* IDs are shared across maps.
  *
- * 将 FoMT 指定门的打开状态应用到当前地图。脚本可播放开门音效并让角色穿过入口。
- * 场景已绑定时立即分派。
+ * 设置 door_index 对应的存档标志，并在当前地图应用开门状态。
+ * 所有地图共用一套 DOOR_* 编号。
  */
 void OpenDoor(DoorIndex door_index);
 
 /*
- * Applies the closed patch for the same FoMT door ID used by OpenDoor.
+ * Clears the saved flag for door_index and applies its closed state to the
+ * current map. Use the same DOOR_* ID as OpenDoor.
  *
- * 将 OpenDoor 所用的同一 FoMT 门编号对应的关闭状态应用到当前地图。
+ * 清除 door_index 对应的存档标志，并在当前地图应用关门状态。
+ * 编号与 OpenDoor 使用的 DOOR_* 一致。
  */
 void CloseDoor(DoorIndex door_index);
 
@@ -3829,22 +3828,10 @@ Bool HasObtainedMythicTool(void);
 Bool HasShippedOneOfEachProduct(void);
 
 /*
- * Returns the player's current money. The four native handlers directly load
- * the saved 32-bit balance (FoMT save offset 0x1AA8; MFoMT 0x1AB8) and push it
- * to the VM without clamping or repairing it. Normal AddMoney writes cap the
- * balance at 1,000,000,000 G, so an ordinary save remains in the positive
- * signed integer range; externally corrupted high-bit values retain their
- * exact bits and are not part of the supported semantic domain.
- * Parameters: none.
- * Return value: current game-currency amount.
+ * Returns the saved 32-bit balance without clamping it. AddMoney limits
+ * the balance to 1,000,000,000 G when crediting the account.
  *
- * 返回玩家当前金钱。四版原生 handler 都直接读取存档中的 32 位余额（FoMT
- * 偏移 0x1AA8，MFoMT 偏移 0x1AB8）并压入 VM，不执行截断或修复。正常的
- * AddMoney 写入会把余额封顶为 1,000,000,000 G，因此正常存档始终落在正数
- * 整数范围；外部破坏造成的高位值会保留原始比特，不属于受支持的
- * 语义取值域。
- * 参数：无。
- * 返回值：当前游戏货币数量。
+ * 直接返回存档中的 32 位余额。AddMoney 在入账时将余额限制在 1,000,000,000 G 以内。
  */
 int GetMoney(void);
 
