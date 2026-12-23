@@ -12,6 +12,7 @@
 #include "resource_archive.hh"
 #include "calendar.hh"
 #include "map_terrain.hh"
+#include "farm_terrain.hh"
 #include "world_saved_map.hh"
 #include "marriage_candidate_data.hh"
 #include "map_patch_flags.hh"
@@ -107,8 +108,9 @@ static inline void RefreshFarmFieldTiles(GameSceneSavedMap * map)
 {
     for (u32 y = 0; y < Farm::FIELD_HEIGHT; ++y) {
         for (u32 x = 0; x < Farm::FIELD_WIDTH; ++x) {
-            RefreshFieldPlotTiles(map, x * 2 + 34, y * 2 + 22, &map->save->farm.field.PlotAt(x, y),
-                map->save->farm.field.PlotRenderDataAt(x, y));
+            RefreshFieldPlotTiles(map, x * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_COLUMN,
+                y * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_ROW,
+                &map->save->farm.field.PlotAt(x, y), map->save->farm.field.PlotRenderDataAt(x, y));
         }
     }
 }

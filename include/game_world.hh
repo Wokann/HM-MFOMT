@@ -26,10 +26,22 @@ struct RucksackItem;
 struct Article;
 struct Product;
 
+enum FarmMoleSlotState {
+    MOLE_INACTIVE,
+    MOLE_ACTIVE,
+    MOLE_PENDING,
+};
+
+enum FarmMolePhase {
+    MOLE_EMERGING,
+    MOLE_WAITING,
+    MOLE_FINISHING,
+};
+
 // Four transient farm moles share a 12-byte record. State tracks pending or
 // active sprites; phase tracks appearance, waiting, and retreat.
 struct PACKED FarmMoleStatus {
-    FarmMoleStatus() : state(0) {}
+    FarmMoleStatus() : state(MOLE_INACTIVE) {}
 
     u8 state : 2;
     u8 phase : 2;
@@ -42,6 +54,8 @@ struct FarmMoleTile {
 };
 
 struct FarmMoleState {
+    enum { WAIT_FRAMES = 120 };
+
     FarmMoleState() : sprite(nullptr) {}
 
     u8 State() const { return status.state; }

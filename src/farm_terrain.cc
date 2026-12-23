@@ -53,9 +53,9 @@ EC void InitializeFarmTerrain(FieldRenderTileAttributes * destination,
         destination[index] = data->terrain_attributes[data->GetTerrainIndices()[index]];
 
     for (u32 row = 0; row < Farm::FIELD_HEIGHT; ++row) {
-        u32 y = row * 2 + 22;
+        u32 y = row * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_ROW;
         for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
-            u32 x = column * 2 + 34;
+            u32 x = column * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_COLUMN;
             u32 offset = x + y * width;
             destination[offset].fields.blocks_movement =
                 destination[offset + 1].fields.blocks_movement =

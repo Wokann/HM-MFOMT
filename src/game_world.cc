@@ -67,13 +67,6 @@
 #include "wild_dog_actor.hh"
 #include "animal_actor.hh"
 
-enum LargeObstacleQuadrant {
-    OBSTACLE_TOP_LEFT,
-    OBSTACLE_TOP_RIGHT,
-    OBSTACLE_BOTTOM_LEFT,
-    OBSTACLE_BOTTOM_RIGHT,
-};
-
 EC i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot)
 {
     switch (plot.GetContentsType()) {
@@ -312,18 +305,6 @@ inline void WorldItemLandingGraphic::Reset(IndexedResourceProvider * resource, u
     sprite = new GameSceneIndexedSprite(resource, index, world, 2, 3, false);
 }
 
-enum FarmMoleSlotState {
-    MOLE_INACTIVE,
-    MOLE_ACTIVE,
-    MOLE_PENDING,
-};
-
-enum FarmMolePhase {
-    MOLE_EMERGING,
-    MOLE_WAITING,
-    MOLE_FINISHING,
-};
-
 void GameSceneWorld::Update(GameObjectUpdateContext const & input)
 {
     u32 previous_condition = GetFarmerFatigue(save->farmer);
@@ -412,7 +393,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
                 entry.status.phase = MOLE_WAITING;
                 GameSceneIndexedSprite * sprite = entry.sprite.Get();
                 sprite->SetAnimation(ANIMATION_FARM_MOLE_WAIT);
-                entry.remaining_frames = 120;
+                entry.remaining_frames = FarmMoleState::WAIT_FRAMES;
             }
             break;
         case MOLE_WAITING:
@@ -1973,20 +1954,20 @@ EC bool TryGetFarmPlotAtLocation(GameSceneWorld & world, Location const & locati
     GameSceneFarmPlotLocation & output)
 {
     // Each farm plot spans two 8-pixel tiles from the field origin.
-    u32 first_x = 34;
-    u32 first_y = 22;
+    u32 first_x = FARM_FIRST_TILE_COLUMN;
+    u32 first_y = FARM_FIRST_TILE_ROW;
     bool found = false;
     if (location.GetMap() == MAP_FARM) {
         u32 x = location.GetX() / 8;
         u32 y = location.GetY() / 8;
         if (x >= first_x && y >= first_y &&
-            x <= first_x + Farm::FIELD_WIDTH * 2 - 1 &&
-            y <= first_y + Farm::FIELD_HEIGHT * 2 - 1) {
-            u32 column = (x - first_x) / 2;
-            u32 row = (y - first_y) / 2;
+            x <= first_x + Farm::FIELD_WIDTH * FARM_TILES_PER_PLOT - 1 &&
+            y <= first_y + Farm::FIELD_HEIGHT * FARM_TILES_PER_PLOT - 1) {
+            u32 column = (x - first_x) / FARM_TILES_PER_PLOT;
+            u32 row = (y - first_y) / FARM_TILES_PER_PLOT;
             output.plot = &world.save->farm.field.PlotAt(column, row);
-            output.tile_x = column * 2 + first_x;
-            output.tile_y = row * 2 + first_y;
+            output.tile_x = column * FARM_TILES_PER_PLOT + first_x;
+            output.tile_y = row * FARM_TILES_PER_PLOT + first_y;
             output.column = column;
             output.row = row;
             found = true;
@@ -2007,26 +1988,26 @@ EC bool TryGetMineCellAtLocation(GameSceneWorld & world, Location const & locati
         u32 first_y;
         // Every native layout currently uses this same tile origin.
         switch (floor.GetLayoutKind()) {
-        case 0:
-            first_x = 2;
-            first_y = 7;
+        case MINE_LAYOUT_TOP_FLOOR:
+            first_x = MINE_FIRST_TILE_COLUMN;
+            first_y = MINE_FIRST_TILE_ROW;
             break;
-        case 1:
-            first_x = 2;
-            first_y = 7;
+        case MINE_LAYOUT_LARGE:
+            first_x = MINE_FIRST_TILE_COLUMN;
+            first_y = MINE_FIRST_TILE_ROW;
             break;
-        case 2:
-            first_x = 2;
-            first_y = 7;
+        case MINE_LAYOUT_MEDIUM:
+            first_x = MINE_FIRST_TILE_COLUMN;
+            first_y = MINE_FIRST_TILE_ROW;
             break;
-        case 3:
-            first_x = 2;
-            first_y = 7;
+        case MINE_LAYOUT_SMALL:
+            first_x = MINE_FIRST_TILE_COLUMN;
+            first_y = MINE_FIRST_TILE_ROW;
             break;
-        case 4:
+        case MINE_LAYOUT_LAKE_B9:
         default:
-            first_x = 2;
-            first_y = 7;
+            first_x = MINE_FIRST_TILE_COLUMN;
+            first_y = MINE_FIRST_TILE_ROW;
             break;
         }
         if (x >= first_x && y >= first_y && floor.GetWidth() * 2 + first_x > x
@@ -2138,8 +2119,8 @@ EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 po
 {
     u32 result = FIELD_HAMMER_NO_EFFECT;
     if (world.GetCurrentMapId() == MAP_FARM) {
-        u32 tile_x = column * 2 + 34;
-        u32 tile_y = row * 2 + 22;
+        u32 tile_x = column * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_COLUMN;
+        u32 tile_y = row * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_ROW;
         bool handled = false;
         for (u32 index = 0; index < ARRAY_COUNT(world.farm_moles); ++index) {
             FarmMoleState & entry = world.farm_moles[index];
@@ -2205,23 +2186,33 @@ EC bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 p
         switch (result) {
         case FIELD_HAMMER_BREAK_STONE:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE);
+                left * FARM_PLOT_PIXELS + FARM_FIRST_PLOT_CENTER_X,
+                top * FARM_PLOT_PIXELS + FARM_FIELD_TOP + FARM_PLOT_PIXELS,
+                WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE);
             break;
         case FIELD_HAMMER_BREAK_GOLDEN_LUMBER:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER);
+                left * FARM_PLOT_PIXELS + FARM_FIRST_PLOT_CENTER_X,
+                top * FARM_PLOT_PIXELS + FARM_FIELD_TOP + FARM_PLOT_PIXELS,
+                WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER);
             break;
         case FIELD_HAMMER_BREAK_LUMBER:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_LUMBER);
+                left * FARM_PLOT_PIXELS + FARM_FIRST_PLOT_CENTER_X,
+                top * FARM_PLOT_PIXELS + FARM_FIELD_TOP + FARM_PLOT_PIXELS,
+                WORLD_SPRITE_EFFECT_BREAK_LUMBER);
             break;
         case FIELD_HAMMER_BREAK_LARGE_STONE:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE);
+                left * FARM_PLOT_PIXELS + FARM_FIELD_LEFT + FARM_PLOT_PIXELS,
+                top * FARM_PLOT_PIXELS + FARM_FIELD_TOP + 2 * FARM_PLOT_PIXELS,
+                WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE);
             break;
         case FIELD_HAMMER_BREAK_HUGE_STONE:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
+                left * FARM_PLOT_PIXELS + FARM_FIELD_LEFT + FARM_PLOT_PIXELS,
+                top * FARM_PLOT_PIXELS + FARM_FIELD_TOP + 2 * FARM_PLOT_PIXELS,
+                WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
             break;
         case FIELD_HAMMER_NO_EFFECT:
         case FIELD_HAMMER_EMPTY_PLOT:
@@ -2326,7 +2317,8 @@ EC u32 ApplyAxeToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power
         GameSceneWorldMap * map = world.data.map.value;
         FieldPlotRenderData const * render_data =
             world.save->farm.field.PlotRenderDataAt(column, row);
-        RefreshFieldPlotTiles(map, column * 2 + 34, row * 2 + 22, &plot, render_data);
+        RefreshFieldPlotTiles(map, column * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_COLUMN,
+            row * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_ROW, &plot, render_data);
     }
     return result;
 }
@@ -2351,12 +2343,16 @@ EC bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 powe
         case FIELD_AXE_CUT_BRANCH:
             world.save->farm.AddStoredLumber(1);
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 280, top * 16 + 187, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
+                left * FARM_PLOT_PIXELS + FARM_FIRST_PLOT_CENTER_X,
+                top * FARM_PLOT_PIXELS + FARM_FIELD_TOP + 11,
+                WORLD_SPRITE_EFFECT_BREAK_BRANCH);
             break;
         case FIELD_AXE_CUT_STUMP:
             world.save->farm.AddStoredLumber(6);
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
-                left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_STUMP);
+                left * FARM_PLOT_PIXELS + FARM_FIELD_LEFT + FARM_PLOT_PIXELS,
+                top * FARM_PLOT_PIXELS + FARM_FIELD_TOP + 2 * FARM_PLOT_PIXELS,
+                WORLD_SPRITE_EFFECT_BREAK_STUMP);
             break;
         case FIELD_AXE_NO_EFFECT:
         default:
@@ -2917,12 +2913,6 @@ static inline FieldPlotRenderData const * GetGrazingOverlay(Field<Farm::FIELD_WI
 
 bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
 {
-    enum {
-        FIRST_PLOT_X = 280,
-        FIRST_PLOT_Y = 184,
-        PLOT_SIZE = 16,
-    };
-
     i32 best_distance = 0;
     i32 best_column = 0;
     i32 best_row = 0;
@@ -2939,11 +2929,11 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
     do {
         u32 column = 0;
         u32 next_row = row + 1;
-        i32 x = FIRST_PLOT_X;
+        i32 x = FARM_FIRST_PLOT_CENTER_X;
         // Add the row stride first to preserve the Thumb operand order.
         FieldPlot const * plot = reinterpret_cast<FieldPlot const *>(
             row * sizeof(FieldPlot[Farm::FIELD_WIDTH]) + reinterpret_cast<uptr>(plots));
-        i32 y = row * PLOT_SIZE + FIRST_PLOT_Y;
+        i32 y = row * FARM_PLOT_PIXELS + FARM_FIRST_PLOT_CENTER_Y;
         do {
             if (plot->GetContentsType() == FIELD_PLOT_PASTURE_GRASS
                 && plot->GetContentsStage() == FIELD_STAGE_MATURE) {
@@ -2962,7 +2952,7 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
                     best_distance = candidate;
                 }
             }
-            x += PLOT_SIZE;
+            x += FARM_PLOT_PIXELS;
             ++plot;
             ++column;
         } while (column < Farm::FIELD_WIDTH);
@@ -2976,8 +2966,8 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
 
         if (GetCurrentMapId() == MAP_FARM) {
             i32 width = Farm::FIELD_WIDTH;
-            tile_x = best_column * 2 + 34;
-            u32 first_tile_y = best_row * 2 + 20;
+            tile_x = best_column * FARM_TILES_PER_PLOT + FARM_FIRST_TILE_COLUMN;
+            u32 first_tile_y = best_row * FARM_TILES_PER_PLOT + (FARM_FIRST_TILE_ROW - FARM_TILES_PER_PLOT);
             map = data.map.value;
             u32 tile_y = first_tile_y;
 
@@ -2992,7 +2982,7 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
                     RefreshFieldPlotTiles(map, tile_x, tile_y, plot,
                         GetGrazingOverlay(save->farm.field, best_column, redraw_row, index, width));
                 }
-                tile_y += 2;
+                tile_y += FARM_TILES_PER_PLOT;
                 index += Farm::FIELD_WIDTH;
                 // Keep the row advance independent of the neighbor calculation.
                 i32 step;
@@ -3363,10 +3353,12 @@ extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world)
         AEntity * entity = world.GetEntity(index);
         if (entity && entity->GetMap() == MAP_FARM) {
             Box const & bounds = entity->GetBox();
-            i32 left = std::max(0, ((bounds.x1 >> 3) - 34) >> 1);
-            i32 right = std::min(Farm::FIELD_WIDTH - 1, (((bounds.x2 - 1) >> 3) - 34) >> 1);
-            i32 top = std::max(0, ((bounds.y1 >> 3) - 22) >> 1);
-            i32 bottom = std::min(Farm::FIELD_HEIGHT - 1, (((bounds.y2 - 1) >> 3) - 22) >> 1);
+            i32 left = std::max(0, ((bounds.x1 >> 3) - FARM_FIRST_TILE_COLUMN) >> FARM_TILES_PER_PLOT_SHIFT);
+            i32 right = std::min(Farm::FIELD_WIDTH - 1,
+                    (((bounds.x2 - 1) >> 3) - FARM_FIRST_TILE_COLUMN) >> FARM_TILES_PER_PLOT_SHIFT);
+            i32 top = std::max(0, ((bounds.y1 >> 3) - FARM_FIRST_TILE_ROW) >> FARM_TILES_PER_PLOT_SHIFT);
+            i32 bottom = std::min(Farm::FIELD_HEIGHT - 1,
+                    (((bounds.y2 - 1) >> 3) - FARM_FIRST_TILE_ROW) >> FARM_TILES_PER_PLOT_SHIFT);
             for (i32 y = top; y <= bottom; ++y) {
                 for (i32 x = left; x <= right; ++x) {
                     FieldPlot & plot = world.save->farm.field.PlotAt(x, y);
