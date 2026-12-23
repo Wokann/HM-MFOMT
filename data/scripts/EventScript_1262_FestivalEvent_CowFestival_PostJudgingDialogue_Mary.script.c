@@ -20,7 +20,7 @@ void EventScript_1262_FestivalEvent_CowFestival_PostJudgingDialogue_Mary(void)
     }
     else
     {
-        if (VarGet(VAR_COW_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
+        if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
             ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Mary_CongratulationsOnWinning);

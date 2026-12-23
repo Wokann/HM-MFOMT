@@ -139,7 +139,7 @@ void EventScript_0419_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                         }
                         else
                         {
-                            if (VarGet(VAR_FESTIVAL_HORSE_RACE_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INITIAL)
+                            if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
                             {
                                 if (!(var_2 == 18 && var_3 == 1))
                                 {
@@ -157,7 +157,7 @@ void EventScript_0419_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                                     ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_PlayerReturnsToWorkAfterFestival);
                                     CloseTalkWindow();
                                     DisableScriptedNpcControl();
-                                    VarSet(VAR_FESTIVAL_HORSE_RACE_FESTIVAL_SESSION_STATE, FESTIVAL_PHASE_ADVANCED);
+                                    VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                     ClearContestAnimal(ANIMAL_KIND_HORSE);
                                     VarSet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                                     ClearEntityEventScript(ENTITY_RICK);
@@ -227,7 +227,7 @@ void EventScript_0419_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_COW_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                    if (VarGet(VAR_COW_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INITIAL)
                                     {
                                         if (!(var_2 == 18 && var_3 == 1))
                                         {
@@ -245,7 +245,7 @@ void EventScript_0419_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                                             ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_PlayerReturnsToWorkAfterFestival);
                                             CloseTalkWindow();
                                             DisableScriptedNpcControl();
-                                            VarSet(VAR_COW_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                                            VarSet(VAR_COW_FESTIVAL_SESSION_STATE, FESTIVAL_PHASE_ADVANCED);
                                             ClearContestAnimal(ANIMAL_KIND_COW);
                                             VarSet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                                             ClearEntityEventScript(ENTITY_RICK);

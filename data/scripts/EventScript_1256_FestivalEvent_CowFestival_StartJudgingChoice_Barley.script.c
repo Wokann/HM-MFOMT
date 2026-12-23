@@ -38,9 +38,9 @@ void EventScript_1256_FestivalEvent_CowFestival_StartJudgingChoice_Barley(void)
             SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
             if (GetAnimalAffection(ANIMAL_KIND_COW, var_2) >= 200)
             {
-                VarSet(VAR_COW_FESTIVAL_RESULT, FESTIVAL_CONTEST_RESULT_WON);
+                VarSet(VAR_COW_FESTIVAL_PLAYER_RESULT, FESTIVAL_CONTEST_RESULT_WON);
             }
-            if (VarGet(VAR_COW_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
+            if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
             {
                 JumpToScript(EventScript_1270_FestivalEvent_CowFestival_PlayerVictory);
             }

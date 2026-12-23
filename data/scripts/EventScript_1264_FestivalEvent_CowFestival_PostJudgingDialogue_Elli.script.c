@@ -20,7 +20,7 @@ void EventScript_1264_FestivalEvent_CowFestival_PostJudgingDialogue_Elli(void)
     }
     else
     {
-        if (VarGet(VAR_COW_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
+        if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Elli_CongratulationsItsBecauseYouTreatYour);

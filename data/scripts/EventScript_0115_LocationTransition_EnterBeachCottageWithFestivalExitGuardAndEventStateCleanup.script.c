@@ -74,7 +74,7 @@ void EventScript_0115_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
                 }
             }
         }
-        if (VarGet(VAR_FRISBEE_TOURNAMENT_SESSION_STATE) == FESTIVAL_PHASE_INITIAL)
+        if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
         {
             if (!(var_2 == 18 && var_3 == 1))
             {
@@ -103,7 +103,7 @@ void EventScript_0115_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
                 ShowTalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_BeachDayFestivalConcludesAndReturnsPlayerToWork);
                 CloseTalkWindow();
                 DisableScriptedNpcControl();
-                VarSet(VAR_FRISBEE_TOURNAMENT_SESSION_STATE, FESTIVAL_PHASE_ADVANCED);
+                VarSet(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                 ClearContestAnimal(ANIMAL_KIND_DOG);
                 VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FALSE);
                 ClearEntityEventScript(ENTITY_THOMAS);

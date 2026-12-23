@@ -4245,7 +4245,7 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.festival_horse_race_invitation_event_state;
     case VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED:
         return engine->save->event_state.festival_horse_race_player_entry_selected;
-    case VAR_FESTIVAL_HORSE_RACE_FESTIVAL_SESSION_STATE:
+    case VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
         return engine->save->event_state.spring_festival_horse_race_festival_active;
     case VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT:
         return engine->save->event_state.spring_festival_horse_race_result;
@@ -4265,7 +4265,7 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.frisbee_tournament_invitation_event_state;
     case VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED:
         return engine->save->event_state.frisbee_tournament_player_dog_entry_selected;
-    case VAR_FRISBEE_TOURNAMENT_SESSION_STATE:
+    case VAR_BEACH_DAY_FESTIVAL_ACTIVE:
         return engine->save->event_state.beach_day_festival_active;
     case VAR_FRISBEE_TOURNAMENT_RESULT:
         return engine->save->event_state.frisbee_tournament_result;
@@ -4281,9 +4281,9 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.cow_festival_invitation_event_state;
     case VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED:
         return engine->save->event_state.cow_festival_player_entry_selected;
-    case VAR_COW_FESTIVAL_ACTIVE:
+    case VAR_COW_FESTIVAL_SESSION_STATE:
         return engine->save->event_state.cow_festival_session_state;
-    case VAR_COW_FESTIVAL_RESULT:
+    case VAR_COW_FESTIVAL_PLAYER_RESULT:
         return engine->save->event_state.cow_festival_player_result;
     case VAR_FIREWORKS_FESTIVAL_ACTIVE:
         return engine->save->event_state.fireworks_festival_active;
@@ -4938,7 +4938,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
                 animal->SetFestivalWinner();
         }
         break;
-    case VAR_COW_FESTIVAL_RESULT:
+    case VAR_COW_FESTIVAL_PLAYER_RESULT:
         save->event_state.cow_festival_player_result = value;
         if (value != 0 && scene != nullptr) {
             i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_COW);
@@ -6065,7 +6065,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE:
         save->event_state.festival_horse_race_invitation_event_state = value;
         break;
-    case VAR_FESTIVAL_HORSE_RACE_FESTIVAL_SESSION_STATE:
+    case VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
         save->event_state.spring_festival_horse_race_festival_active = value;
         break;
     case VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE:
@@ -6089,7 +6089,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE:
         save->event_state.frisbee_tournament_invitation_event_state = value;
         break;
-    case VAR_FRISBEE_TOURNAMENT_SESSION_STATE:
+    case VAR_BEACH_DAY_FESTIVAL_ACTIVE:
         save->event_state.beach_day_festival_active = value;
         break;
     case VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE:
@@ -6107,7 +6107,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED:
         save->event_state.cow_festival_player_entry_selected = value;
         break;
-    case VAR_COW_FESTIVAL_ACTIVE:
+    case VAR_COW_FESTIVAL_SESSION_STATE:
         save->event_state.cow_festival_session_state = value;
         break;
     case VAR_FIREWORKS_FESTIVAL_ACTIVE:
@@ -7201,16 +7201,16 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_UNKNOWN_020:
     case VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE:
     case VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE:
-    case VAR_FESTIVAL_HORSE_RACE_FESTIVAL_SESSION_STATE:
+    case VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
     case VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE:
     case VAR_COOKING_FESTIVAL_ACTIVE:
     case VAR_COOKING_FESTIVAL_COMPLETED:
     case VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE:
-    case VAR_FRISBEE_TOURNAMENT_SESSION_STATE:
+    case VAR_BEACH_DAY_FESTIVAL_ACTIVE:
     case VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE:
     case VAR_CHICKEN_FESTIVAL_ACTIVE:
     case VAR_COW_FESTIVAL_INVITATION_EVENT_STATE:
-    case VAR_COW_FESTIVAL_ACTIVE:
+    case VAR_COW_FESTIVAL_SESSION_STATE:
     case VAR_FIREWORKS_FESTIVAL_ACTIVE:
     case VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE:
     case VAR_MUSIC_FESTIVAL_ACTIVE:

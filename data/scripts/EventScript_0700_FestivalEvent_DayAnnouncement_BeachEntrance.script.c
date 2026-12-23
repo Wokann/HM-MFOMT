@@ -41,7 +41,7 @@ void EventScript_0700_FestivalEvent_DayAnnouncement_BeachEntrance(void)
     }
     else
     {
-        if (VarGet(VAR_FESTIVAL_HORSE_RACE_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_18)
+        if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_18)
         {
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_THOMAS);
@@ -89,7 +89,7 @@ void EventScript_0700_FestivalEvent_DayAnnouncement_BeachEntrance(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_COW_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_20)
+                    if (VarGet(VAR_COW_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_20)
                     {
                         OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_THOMAS);

@@ -12,7 +12,7 @@ void EventScript_0501_FarmEvent_Dog_BeachFrisbeePracticeChoice(void)
     var_2 = VarGet(VAR_DAY);
     var_3 = VarGet(VAR_HOUR);
     var_4 = VarGet(VAR_WEATHER_TODAY);
-    if (VarGet(VAR_FRISBEE_TOURNAMENT_SESSION_STATE) == FESTIVAL_PHASE_INITIAL)
+    if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
     {
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ShowFrisbeeScoreboard();
