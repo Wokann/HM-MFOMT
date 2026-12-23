@@ -661,46 +661,123 @@ i32 IsReferenceProfileBoundary(ReferencePageSceneCore * core, u32 condition)
 {
     bool boundary = false;
     u32 level;
-    switch (condition / 10)
+    // Profile tags encode the zero-based page offset followed by the unlock level.
+    switch (REFERENCE_PAGE_AWL_TAKAKURA + condition / 10)
     {
-    case 0: level = core->save->event_state.gamecube_link_awl_takakura_profile_level; break;
-    case 1: level = core->save->event_state.gamecube_link_awl_romana_profile_level; break;
-    case 2: level = core->save->event_state.gamecube_link_awl_lumina_profile_level; break;
-    case 3: level = core->save->event_state.gamecube_link_awl_sebastian_profile_level; break;
-    case 4: level = core->save->event_state.gamecube_link_awl_wally_profile_level; break;
-    case 5: level = core->save->event_state.gamecube_link_awl_chris_profile_level; break;
-    case 6: level = core->save->event_state.gamecube_link_awl_hugh_profile_level; break;
-    case 7: level = core->save->event_state.gamecube_link_awl_grant_profile_level; break;
-    case 8: level = core->save->event_state.gamecube_link_awl_samantha_profile_level; break;
-    case 9: level = core->save->event_state.gamecube_link_awl_kate_profile_level; break;
-    case 10: level = core->save->event_state.gamecube_link_awl_galen_profile_level; break;
-    case 11: level = core->save->event_state.gamecube_link_awl_nina_profile_level; break;
-    case 12: level = core->save->event_state.gamecube_link_awl_daryl_profile_level; break;
-    case 13: level = core->save->event_state.gamecube_link_awl_gustafa_profile_level; break;
-    case 14: level = core->save->event_state.gamecube_link_awl_cody_profile_level; break;
-    case 15: level = core->save->event_state.gamecube_link_awl_kassey_profile_level; break;
-    case 16: level = core->save->event_state.gamecube_link_awl_patrick_profile_level; break;
-    case 17: level = core->save->event_state.gamecube_link_awl_murrey_profile_level; break;
-    case 18: level = core->save->event_state.gamecube_link_awl_tim_profile_level; break;
-    case 19: level = core->save->event_state.gamecube_link_awl_lou_or_ruby_profile_level; break;
-    case 20: level = core->save->event_state.gamecube_link_awl_nami_profile_level; break;
-    case 21: level = core->save->event_state.gamecube_link_awl_rock_profile_level; break;
-    case 22: level = core->save->event_state.gamecube_link_awl_griffin_profile_level; break;
-    case 23: level = core->save->event_state.gamecube_link_awl_muffy_profile_level; break;
-    case 24: level = core->save->event_state.gamecube_link_awl_carter_profile_level; break;
-    case 25: level = core->save->event_state.gamecube_link_awl_flora_profile_level; break;
-    case 26: level = core->save->event_state.gamecube_link_awl_vesta_profile_level; break;
-    case 27: level = core->save->event_state.gamecube_link_awl_marlin_profile_level; break;
-    case 28: level = core->save->event_state.gamecube_link_awl_celia_profile_level; break;
-    case 29: level = core->save->event_state.gamecube_link_awl_hardy_profile_level; break;
-    case 30: level = core->save->event_state.gamecube_link_awl_van_profile_level; break;
-    case 31: level = core->save->event_state.gamecube_link_awl_mooky_profile_level; break;
-    case 32: level = core->save->event_state.gamecube_link_awl_child_profile_level; break;
-    case 33: level = core->save->event_state.gamecube_link_awl_nak_profile_level; break;
-    case 34: level = core->save->event_state.gamecube_link_awl_nic_profile_level; break;
-    case 35: level = core->save->event_state.gamecube_link_awl_flak_profile_level; break;
-    case 36: level = core->save->event_state.gamecube_link_awl_player_profile_level; break;
-    default: level = 0; break;
+    case REFERENCE_PAGE_AWL_TAKAKURA:
+        level = core->save->event_state.gamecube_link_awl_takakura_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_ROMANA:
+        level = core->save->event_state.gamecube_link_awl_romana_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_LUMINA:
+        level = core->save->event_state.gamecube_link_awl_lumina_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_SEBASTIAN:
+        level = core->save->event_state.gamecube_link_awl_sebastian_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_WALLY:
+        level = core->save->event_state.gamecube_link_awl_wally_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_CHRIS:
+        level = core->save->event_state.gamecube_link_awl_chris_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_HUGH:
+        level = core->save->event_state.gamecube_link_awl_hugh_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_GRANT:
+        level = core->save->event_state.gamecube_link_awl_grant_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_SAMANTHA:
+        level = core->save->event_state.gamecube_link_awl_samantha_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_KATE:
+        level = core->save->event_state.gamecube_link_awl_kate_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_GALEN:
+        level = core->save->event_state.gamecube_link_awl_galen_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_NINA:
+        level = core->save->event_state.gamecube_link_awl_nina_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_DARYL:
+        level = core->save->event_state.gamecube_link_awl_daryl_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_GUSTAFA:
+        level = core->save->event_state.gamecube_link_awl_gustafa_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_CODY:
+        level = core->save->event_state.gamecube_link_awl_cody_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_KASSEY:
+        level = core->save->event_state.gamecube_link_awl_kassey_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_PATRICK:
+        level = core->save->event_state.gamecube_link_awl_patrick_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_MURREY:
+        level = core->save->event_state.gamecube_link_awl_murrey_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_TIM:
+        level = core->save->event_state.gamecube_link_awl_tim_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_LOU_OR_RUBY:
+        level = core->save->event_state.gamecube_link_awl_lou_or_ruby_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_NAMI:
+        level = core->save->event_state.gamecube_link_awl_nami_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_ROCK:
+        level = core->save->event_state.gamecube_link_awl_rock_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_GRIFFIN:
+        level = core->save->event_state.gamecube_link_awl_griffin_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_MUFFY:
+        level = core->save->event_state.gamecube_link_awl_muffy_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_CARTER:
+        level = core->save->event_state.gamecube_link_awl_carter_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_FLORA:
+        level = core->save->event_state.gamecube_link_awl_flora_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_VESTA:
+        level = core->save->event_state.gamecube_link_awl_vesta_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_MARLIN:
+        level = core->save->event_state.gamecube_link_awl_marlin_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_CELIA:
+        level = core->save->event_state.gamecube_link_awl_celia_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_HARDY:
+        level = core->save->event_state.gamecube_link_awl_hardy_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_VAN:
+        level = core->save->event_state.gamecube_link_awl_van_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_MOOKY:
+        level = core->save->event_state.gamecube_link_awl_mooky_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_CHILD:
+        level = core->save->event_state.gamecube_link_awl_child_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_NAK:
+        level = core->save->event_state.gamecube_link_awl_nak_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_NIC:
+        level = core->save->event_state.gamecube_link_awl_nic_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_FLAK:
+        level = core->save->event_state.gamecube_link_awl_flak_profile_level;
+        break;
+    case REFERENCE_PAGE_AWL_PLAYER:
+        level = core->save->event_state.gamecube_link_awl_player_profile_level;
+        break;
+    default:
+        level = 0;
+        break;
     }
     if (level <= condition % 10)
         boundary = true;
