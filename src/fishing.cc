@@ -484,10 +484,9 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
         i8 secondary_count = 0;
         i8 primary_count = 0;
         i8 const * requirements = nullptr;
-        enum { POOL_SIZE = FISHING_RECORD_LAKE_SMELT - FISHING_RECORD_ROCK_TROUT + 1 };
-        i8 secondary[POOL_SIZE];
-        i8 primary[POOL_SIZE];
-        for (i32 index = 0; index < POOL_SIZE; ++index) {
+        i8 secondary[FISHING_CATCH_POOL_CAPACITY];
+        i8 primary[FISHING_CATCH_POOL_CAPACITY];
+        for (i32 index = 0; index < FISHING_CATCH_POOL_CAPACITY; ++index) {
             secondary[index] = 0;
             primary[index] = 0;
         }

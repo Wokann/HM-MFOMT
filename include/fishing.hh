@@ -19,6 +19,11 @@ enum FishingCatchCategory {
     FISHING_CATCH_CATEGORY_COUNT,
 };
 
+// Ordinary fish form the largest candidate pool.
+enum {
+    FISHING_CATCH_POOL_CAPACITY = FISHING_RECORD_LAKE_SMELT - FISHING_RECORD_ROCK_TROUT + 1,
+};
+
 struct FishingAttemptParameters {
     // Native assignments update the two halves of one word.
     u32 bite_delay_frames : 16;

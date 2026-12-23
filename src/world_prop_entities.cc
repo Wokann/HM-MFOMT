@@ -140,7 +140,7 @@ void ShippingBasketVisualController::Draw(EntityDrawContext const & context)
 
 DogBallEntity::DogBallEntity(GameObject * world, Location * saved_location)
     : AEntity(world, *saved_location), saved_location(saved_location), height_q16(0),
-      in_flight(false), carried(false), animation(49)
+      in_flight(false), carried(false), animation(NOT_CARRIED)
 {
     DogActor * dog = static_cast<DogActor *>(world->GetEntity(ENTITY_FARM_DOG));
     if (dog != 0 && dog->GetMap() == GetMap() && IsDogActorCarryingBall(dog))
@@ -157,8 +157,8 @@ DogBallEntity::~DogBallEntity()
 void DogBallEntity::Throw(u32 direction)
 {
     throw_direction = direction;
-    height_q16 = 0xA8 << 13;
-    vertical_velocity_q16 = 0xC0 << 10;
+    height_q16 = THROW_HEIGHT_Q16;
+    vertical_velocity_q16 = THROW_VELOCITY_Q16;
     in_flight = true;
 }
 
@@ -186,13 +186,6 @@ static inline FieldRenderTileAttributes const * GetDogBallLandingTile(
     return nullptr;
 }
 
-enum
-{
-    DogBallGravityQ16 = 18339,
-    DogBallTravelQ16 = 116508,
-    DogBallProbeDistance = 32,
-    DogBallTerrainTileShift = 19,
-};
 } // namespace
 
 void DogBallEntity::UpdateFlight()
@@ -203,46 +196,46 @@ void DogBallEntity::UpdateFlight()
     u16 map = location_map;
     MapTerrainView terrain = world->GetMapTerrain(map);
     MapTerrainView const * landing_terrain = &terrain;
-    vertical_velocity_q16 -= DogBallGravityQ16;
+    vertical_velocity_q16 -= GRAVITY_Q16;
     height_q16 += vertical_velocity_q16;
     if (height_q16 > 0)
     {
         Box const & collision_box = GetBox();
-        TerrainMovementBounds bounds(terrain, collision_box, DogBallProbeDistance);
+        TerrainMovementBounds bounds(terrain, collision_box, PROBE_DISTANCE_PIXELS);
         i32 next_x = x_q16;
         i32 next_y = y_q16;
         switch (throw_direction)
         {
             case FACING_UP: {
                 i32 step_q16 = bounds.GetUp() * 0x10000;
-                if (step_q16 > -DogBallTravelQ16)
+                if (step_q16 > -TRAVEL_Q16)
                     next_y += step_q16;
                 else
-                    next_y -= DogBallTravelQ16;
+                    next_y -= TRAVEL_Q16;
                 break;
             }
             case FACING_DOWN: {
                 i32 step_q16 = bounds.GetDown() * 0x10000;
-                if (step_q16 < DogBallTravelQ16)
+                if (step_q16 < TRAVEL_Q16)
                     next_y += step_q16;
                 else
-                    next_y += DogBallTravelQ16;
+                    next_y += TRAVEL_Q16;
                 break;
             }
             case FACING_RIGHT: {
                 i32 step_q16 = bounds.GetRight() * 0x10000;
-                if (step_q16 < DogBallTravelQ16)
+                if (step_q16 < TRAVEL_Q16)
                     next_x += step_q16;
                 else
-                    next_x += DogBallTravelQ16;
+                    next_x += TRAVEL_Q16;
                 break;
             }
             case FACING_LEFT: {
                 i32 step_q16 = bounds.GetLeft() * 0x10000;
-                if (step_q16 > -DogBallTravelQ16)
+                if (step_q16 > -TRAVEL_Q16)
                     next_x += step_q16;
                 else
-                    next_x -= DogBallTravelQ16;
+                    next_x -= TRAVEL_Q16;
                 break;
             }
         }
@@ -258,7 +251,7 @@ void DogBallEntity::UpdateFlight()
         i32 landing_x = x_q16;
         i32 landing_y = y_q16;
         FieldRenderTileAttributes const * tile = GetDogBallLandingTile(
-            landing_terrain, landing_x >> DogBallTerrainTileShift, landing_y >> DogBallTerrainTileShift);
+            landing_terrain, landing_x >> TERRAIN_TILE_SHIFT, landing_y >> TERRAIN_TILE_SHIFT);
         if (tile == nullptr)
         {
             world->QueueDogBallRemoval(true);
@@ -315,27 +308,27 @@ void DogBallEntity::SetCarriedPosition(i32 x_q16, i32 y_q16, u32 dog_animation, 
 
 static inline u32 GetDogBallCarriedAnimationIndex(u32 dog_animation, u32 direction)
 {
-    u32 base = 21;
+    u32 base = DogBallEntity::CARRIED_IDLE;
     switch (dog_animation) {
     case ANIMATION_FARM_DOG_IDLE:
         break;
     case ANIMATION_FARM_DOG_WALK:
-        base = 25;
+        base = DogBallEntity::CARRIED_WALK;
         break;
     case ANIMATION_FARM_DOG_RUN:
-        base = 29;
+        base = DogBallEntity::CARRIED_RUN;
         break;
     case ANIMATION_ID_0872:
-        base = 33;
+        base = DogBallEntity::CARRIED_GROUP_3;
         break;
     case ANIMATION_ID_0876:
-        base = 37;
+        base = DogBallEntity::CARRIED_GROUP_4;
         break;
     case ANIMATION_ID_0880:
-        base = 41;
+        base = DogBallEntity::CARRIED_GROUP_5;
         break;
     case ANIMATION_FARM_DOG_JUMP:
-        base = 45;
+        base = DogBallEntity::CARRIED_JUMP;
         break;
     }
     return base + direction;
@@ -354,13 +347,13 @@ void DogBallEntity::UpdateCarriedAnimation(u32 dog_animation, u32 direction)
 
 void DogBallEntity::StopBeingCarried()
 {
-    if (animation != 49)
+    if (animation != NOT_CARRIED)
     {
         DogBallVisualController * visual =
             static_cast<DogBallVisualController *>(visual_controller.Get());
         if (visual != 0)
-            visual->sprite.SetAnimation(49);
-        animation = 49;
+            visual->sprite.SetAnimation(NOT_CARRIED);
+        animation = NOT_CARRIED;
     }
     carried = false;
 }

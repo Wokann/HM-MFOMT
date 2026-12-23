@@ -72,6 +72,12 @@ struct FarmingTutorialActor : AActorEntity {
 // The persistent and tutorial worlds both own this data at +4, but expose
 // different extended virtual interfaces. They are not interchangeable types.
 struct FarmingTutorialWorld : FarmingTutorialWorldBase {
+    enum {
+        TILE_PIXELS = 8,
+        PLOT_PIXELS = 2 * TILE_PIXELS,
+        FIELD_TOP_PIXELS = 7 * TILE_PIXELS,
+    };
+
     FarmingTutorialWorld(GameSceneWorldMapOwner map);
     virtual void Update(GameObjectUpdateContext const & input);
     virtual void Draw(GameObjectDrawContext const & context);

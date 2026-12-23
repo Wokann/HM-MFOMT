@@ -171,6 +171,27 @@ struct DogBallVisualController : EntityVisualController {
 };
 
 struct DogBallEntity : AEntity {
+    enum {
+        THROW_HEIGHT_Q16 = 21 << 16,
+        THROW_VELOCITY_Q16 = 3 << 16,
+        GRAVITY_Q16 = 18339,
+        TRAVEL_Q16 = 116508,
+        PROBE_DISTANCE_PIXELS = 32,
+        TERRAIN_TILE_SHIFT = 16 + 3,
+    };
+
+    // Each carried animation has four facing directions.
+    enum {
+        CARRIED_IDLE = 21,
+        CARRIED_WALK = 25,
+        CARRIED_RUN = 29,
+        CARRIED_GROUP_3 = 33,
+        CARRIED_GROUP_4 = 37,
+        CARRIED_GROUP_5 = 41,
+        CARRIED_JUMP = 45,
+        NOT_CARRIED = 49,
+    };
+
     DogBallEntity(GameObject * world, Location * saved_location);
     virtual ~DogBallEntity();
     virtual Box GetBox() const;

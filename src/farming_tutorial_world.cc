@@ -318,24 +318,23 @@ void FarmingTutorialWorld::SpawnEffect(i32 x, i32 y, u32 kind)
     case WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER:
     case WORLD_SPRITE_EFFECT_BREAK_LUMBER:
     case WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE:
-        offset_x = 8;
-        offset_y = 16;
+        offset_x = TILE_PIXELS;
+        offset_y = PLOT_PIXELS;
         break;
     case WORLD_SPRITE_EFFECT_BREAK_BRANCH:
-        offset_x = 8;
+        offset_x = TILE_PIXELS;
         offset_y = 11;
         break;
     case WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE:
     case WORLD_SPRITE_EFFECT_BREAK_STUMP:
     case WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE:
-        offset_x = 16;
-        offset_y = 32;
+        offset_x = PLOT_PIXELS;
+        offset_y = 2 * PLOT_PIXELS;
         break;
     case WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK:
     default:
         break;
     }
-    enum { TILE_PIXELS = 8, PLOT_PIXELS = 2 * TILE_PIXELS, FIELD_TOP_PIXELS = 7 * TILE_PIXELS };
     WorldSpriteEffects * effects = data.sprite_effects.Get();
     i32 const pixel_x = x * PLOT_PIXELS + offset_x;
     i32 const plot_y = y * PLOT_PIXELS;
