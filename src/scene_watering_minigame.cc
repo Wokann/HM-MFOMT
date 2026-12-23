@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/animations.h"
 #include "constants/portraits.h"
 #include "constants/songs.h"
@@ -17,6 +18,10 @@
 #include "hardware_display_state.hh"
 #include "hardware_context.hh"
 #include "thumb_register_scope.h"
+
+#ifdef UNIFY_REGIONS
+#include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
+#endif
 
 enum WateringMinigamePhase {
     WATERING_INSTRUCTIONS = 0,
@@ -1275,6 +1280,17 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
 
 extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core)
 {
+#ifdef UNIFY_REGIONS
+    char digits[3 * MENU_DIGIT_WIDTH + 1];
+    char buffer[sizeof(gText_HarvestSpriteMiniGame_Watering_ScorePrefix) - 1
+        + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix)];
+    u16 display_flags;
+
+    FormatMenuDecimal(core->target_score, digits, 0);
+    strcpy(buffer, gText_HarvestSpriteMiniGame_Watering_ScorePrefix);
+    strcat(buffer, digits);
+    strcat(buffer, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
+#else
 #if defined(REGION_JP)
     enum {
         DigitCapacity = 8,
@@ -1318,6 +1334,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         strcat(buffer, digits);
 #endif
     }
+#endif
     char const * const message = buffer;
 
     i32 elapsed_frames = 0;
@@ -2274,7 +2291,9 @@ HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder = 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
+#ifndef UNIFY_REGIONS
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
+#endif
 
 u16 const gWateringSpriteMotionResourceIndices[10] = {
         0x0406, 0x0407, 0x0405, 0x0404, 0x040A,

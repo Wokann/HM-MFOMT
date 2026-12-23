@@ -1,3 +1,4 @@
+#include "config.h"
 #include <string.h>
 
 #include "prelude.h"
@@ -15,6 +16,10 @@
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
 #include "hardware_dma.hh"
+
+#ifdef UNIFY_REGIONS
+#include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
+#endif
 
 extern HarvestSpriteInstructionPortraitOrder const gAnimalCareInstructionPortraitOrder;
 
@@ -1227,6 +1232,16 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
 
 extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core)
 {
+#ifdef UNIFY_REGIONS
+    char digits[3 * MENU_DIGIT_WIDTH + 1];
+    char score_message[sizeof(gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix) - 1
+        + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix)];
+
+    FormatMenuDecimal(core->target_score, digits, 0);
+    strcpy(score_message, gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix);
+    strcat(score_message, digits);
+    strcat(score_message, gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix);
+#else
 #if defined(REGION_JP)
     enum {
         DigitCapacity = 8,
@@ -1267,7 +1282,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
     strcat(score_message, suffix);
     strcat(score_message, digits);
 #endif
-
+#endif
     bool score_pending = true;
     i32 elapsed_frames = 0;
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
@@ -2043,7 +2058,9 @@ i32 const gAnimalCareTutorialFeedingOrder[5] = {
     4, 0, 2, 1, 3,
 };
 
+#ifndef UNIFY_REGIONS
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
+#endif
 
 // Horizontal positions of the five feeding slots.
 u8 const gAnimalCareFeedSlotXPositions[5] = {

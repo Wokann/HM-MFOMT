@@ -41,8 +41,10 @@ char const gText_Cooking_CompleteUtensilSelection[] =
     "Tool selection done.\r\n"
     "Next ingredients.";
 
+#ifndef UNIFY_REGIONS
 char const gText_Cooking_WrappedGiftPrefix[] =
     "A wrapped";
+#endif
 
 char const gText_Cooking_WrappedGiftDescription[] =
     "\r\n"
@@ -112,9 +114,46 @@ char const gText_Cooking_Recipe_Utensils[] =
 char const gText_Cooking_Recipe_Ingredients[] =
     "Items";
 
+#ifdef UNIFY_REGIONS
+char const gText_Cooking_Recipe_Rewrite[] =
+    "Rewrite recipe.";
+
+char const gText_Cooking_Recipe_LeaveAsIs_2[] =
+    "Leave recipe as is.";
+
+char const gText_Cooking_Recipe_ViewNew[] =
+    "View new recipe.";
+
+char const gText_Cooking_Recipe_UseIngredients[] =
+    "Items";
+#endif
+
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
+#ifdef UNIFY_REGIONS
+char const gText_Cooking_Recipe_StorageItems[] =
+    "Item";
+
+char const gText_Cooking_Recipe_StorageFridge[] =
+    "Fridge";
+
+char const gText_Cooking_Recipe_SelectionNames[13][12] = {
+    "　　　　　",
+    "Knife     ",
+    "Frying Pan",
+    "Pot       ",
+    "Mixer     ",
+    "Whisk     ",
+    "Rolling Pin",
+    "Oven      ",
+    "Sugar     ",
+    "Salt      ",
+    "Vinegar   ",
+    "Soy Sauce ",
+    "Miso      ",
+};
+#else
 CookingRecipeStorageLabels const gText_Cooking_Recipe_StorageHeader = {
     "Fridge",
     {
@@ -133,3 +172,4 @@ CookingRecipeStorageLabels const gText_Cooking_Recipe_StorageHeader = {
         "Miso      ",
     },
 };
+#endif

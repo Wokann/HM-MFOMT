@@ -1,3 +1,4 @@
+#include "config.h"
 #include <string.h>
 
 #include "prelude.h"
@@ -16,6 +17,10 @@
 #include "hardware_dma.hh"
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
+
+#ifdef UNIFY_REGIONS
+#include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
+#endif
 
 extern HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder;
 
@@ -650,6 +655,16 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
 
 extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * core)
 {
+#ifdef UNIFY_REGIONS
+    char digits[3 * MENU_DIGIT_WIDTH + 1];
+    char score_message[sizeof(gText_HarvestSpriteMiniGame_Harvest_ScorePrefix) - 1
+        + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix)];
+
+    FormatMenuDecimal(core->target_score, digits, 0);
+    strcpy(score_message, gText_HarvestSpriteMiniGame_Harvest_ScorePrefix);
+    strcat(score_message, digits);
+    strcat(score_message, gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix);
+#else
 #if defined(REGION_JP)
     enum {
         DigitCapacity = 8,
@@ -690,7 +705,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     strcat(score_message, suffix);
     strcat(score_message, digits);
 #endif
-
+#endif
     bool score_pending = true;
     i32 elapsed_frames = 0;
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
@@ -1321,7 +1336,9 @@ HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
+#ifndef UNIFY_REGIONS
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
+#endif
 
 // The first three entries select the success and alternate result animations.
 // The remaining entries are two rows of four action stages.
