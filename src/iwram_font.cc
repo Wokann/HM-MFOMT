@@ -21,7 +21,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         ++line;
         *row = 0;
         ++row;
-    } while (line < 2);
+    } while (line < FONT_GLYPH_TOP_MARGIN);
 
     // Load each aligned word once, then shift out completed rows.
     u32 packet;
@@ -70,7 +70,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         ++row;
         previous_left = left;
         row = NextGlyphTileRow(row, line);
-    } while (line < 2 + FONT_GLYPH_ROWS);
+    } while (line < FONT_GLYPH_TOP_MARGIN + FONT_GLYPH_ROWS);
 
     u32 const right_bottom = (previous_right << 4) | (previous_left >> 28);
     // Apply the shadow color first so the bottom row uses the saved left tile.
@@ -106,7 +106,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         ++line;
         *row = 0;
         ++row;
-    } while (line < 2);
+    } while (line < FONT_GLYPH_TOP_MARGIN);
 
     u32 packet;
     u32 foreground;
@@ -149,7 +149,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         *row = left;
         ++row;
         row = NextGlyphTileRow(row, line);
-    } while (line < 2 + FONT_GLYPH_ROWS);
+    } while (line < FONT_GLYPH_TOP_MARGIN + FONT_GLYPH_ROWS);
 
     // Only the final edge casts a shadow into the lower right tile.
     foreground = edge;

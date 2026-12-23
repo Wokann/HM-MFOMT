@@ -3,7 +3,7 @@
 FontSingleWidthGlyph const gFontSingleWidthGlyphData[] ALIGN(4) =
     INCBIN_U32("graphics/others/font/single_width_font.1bpp");
 
-i16 const gFontSingleByteGlyphIndices[256] = {
+i16 const gFontSingleByteGlyphIndices[FONT_SINGLE_BYTE_INDEX_COUNT] = {
         -1,     -1,     -1,     -1,     -1,     -1,     -1,     -1,
         -1,     -1,     -1,     -1,     -1,     -1,     -1,     -1,
         -1,     -1,     -1,     -1,     -1,     -1,     -1,     -1,
@@ -41,7 +41,7 @@ i16 const gFontSingleByteGlyphIndices[256] = {
 FontDoubleWidthGlyph const gFontDoubleWidthGlyphData[] ALIGN(4) =
     INCBIN_U32("graphics/others/font/double_width_font.1bpp");
 
-i16 const gFontShiftJisGlyphIndices[7938] = {
+i16 const gFontShiftJisGlyphIndices[FONT_SHIFT_JIS_INDEX_COUNT] = {
     0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007,
     0x0008, 0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F,
     0x0010, 0x0011, 0x0012, 0x0013, 0x0014, 0x0015, 0x0016, 0x0017,

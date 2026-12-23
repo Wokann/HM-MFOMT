@@ -7,13 +7,41 @@
 extern "C" {
 #endif
 
-// Twelve packed 1bpp rows, one byte wide or two bytes wide.
-// The ARM renderer loads the rows in aligned words.
-typedef u32 FontSingleWidthGlyph[3];
-typedef u32 FontDoubleWidthGlyph[6];
+enum {
+    FONT_TILE_ROWS = 8,
+    FONT_GLYPH_ROWS = 12,
+    FONT_GLYPH_TOP_MARGIN = 2,
+    FONT_SINGLE_BYTE_INDEX_COUNT = 256,
+    // Lead bytes 81-9F and E0-EA, with trail slots 40-FC including 7F.
+    FONT_SHIFT_JIS_INDEX_COUNT = 42 * 189,
+    FONT_SPECIAL_GLYPH_COUNT = 14,
+};
+
+// The single-byte overrides occupy kana codes in the Japanese character set.
+enum FontSpecialCharacter {
+    FONT_CHAR_FEMALE = 0xB1,
+    FONT_CHAR_MALE = 0xB2,
+    FONT_CHAR_MUSIC_NOTE = 0xB3,
+    FONT_CHAR_HEART = 0xB4,
+    FONT_CHAR_WHITE_SPADE = 0xB6,
+    FONT_CHAR_BLACK_SPADE = 0xB7,
+    FONT_CHAR_LOWER_A_UMLAUT = 0xBB,
+    FONT_CHAR_LOWER_U_UMLAUT = 0xBC,
+    FONT_CHAR_LOWER_O_UMLAUT = 0xBD,
+    FONT_CHAR_SHARP_S = 0xBE,
+    FONT_CHAR_ACUTE_ACCENT = 0xBF,
+    FONT_CHAR_DOTTED_CROSS = 0xC0,
+    FONT_CHAR_UPPER_A_UMLAUT = 0xC1,
+    FONT_CHAR_UPPER_O_UMLAUT = 0xC2,
+    FONT_CHAR_UPPER_U_UMLAUT = 0xC3,
+    FONT_CHAR_DOUBLE_WIDTH_HEART = 0x81CD,
+};
+
+// The ARM renderer loads packed 1bpp rows in aligned words.
+typedef u32 FontSingleWidthGlyph[FONT_GLYPH_ROWS / 4];
+typedef u32 FontDoubleWidthGlyph[FONT_GLYPH_ROWS / 2];
 
 // Four 4bpp tiles in upper-left, upper-right, lower-left, lower-right order.
-enum { FONT_TILE_ROWS = 8, FONT_GLYPH_ROWS = 12 };
 typedef u32 FontGlyphTiles[4 * FONT_TILE_ROWS];
 
 // Thumb callers reach the ARM glyph renderers in IWRAM through long calls.
@@ -39,16 +67,16 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character);
 extern u8 const gUiNumberGlyphTiles[];
 
 extern FontSingleWidthGlyph const gFontSingleWidthGlyphData[];
-extern i16 const gFontSingleByteGlyphIndices[256];
+extern i16 const gFontSingleByteGlyphIndices[FONT_SINGLE_BYTE_INDEX_COUNT];
 extern FontDoubleWidthGlyph const gFontDoubleWidthGlyphData[];
-extern i16 const gFontShiftJisGlyphIndices[7938];
+extern i16 const gFontShiftJisGlyphIndices[FONT_SHIFT_JIS_INDEX_COUNT];
 
 #if defined(LANGUAGE_US)
-extern FontSingleWidthGlyph const gFontSpecialGlyphBlocks[14];
-extern FontSingleWidthGlyph const gFontSpecialGlyphC3;
+extern FontSingleWidthGlyph const gFontSpecialGlyphBlocks[FONT_SPECIAL_GLYPH_COUNT];
+extern FontSingleWidthGlyph const gFontUppercaseUWithUmlaut;
 #endif
 #if defined(LANGUAGE_JP)
-extern FontDoubleWidthGlyph const gFontSpecialGlyph81CD;
+extern FontDoubleWidthGlyph const gFontDoubleWidthHeart;
 #endif
 
 #ifdef __cplusplus

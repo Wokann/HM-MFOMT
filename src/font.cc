@@ -36,59 +36,58 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character)
     i32 glyph_index = -1;
 
 #if defined(LANGUAGE_US)
-    switch (character - 0xB1) {
-    // Preserve the original physical case order; the switch table still maps
-    // each encoded character to its corresponding glyph.
-    case 3:
+    switch (character) {
+    // Entries follow the order of the glyphs in the bitmap.
+    case FONT_CHAR_HEART:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[0], destination);
         return 1;
-    case 5:
+    case FONT_CHAR_WHITE_SPADE:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[1], destination);
         return 1;
-    case 6:
+    case FONT_CHAR_BLACK_SPADE:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[2], destination);
         return 1;
-    case 0:
+    case FONT_CHAR_FEMALE:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[3], destination);
         return 1;
-    case 1:
+    case FONT_CHAR_MALE:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[4], destination);
         return 1;
-    case 2:
+    case FONT_CHAR_MUSIC_NOTE:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[5], destination);
         return 1;
-    case 10:
+    case FONT_CHAR_LOWER_A_UMLAUT:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[6], destination);
         return 1;
-    case 11:
+    case FONT_CHAR_LOWER_U_UMLAUT:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[7], destination);
         return 1;
-    case 12:
+    case FONT_CHAR_LOWER_O_UMLAUT:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[8], destination);
         return 1;
-    case 13:
+    case FONT_CHAR_SHARP_S:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[9], destination);
         return 1;
-    case 14:
+    case FONT_CHAR_ACUTE_ACCENT:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[10], destination);
         return 1;
-    case 15:
+    case FONT_CHAR_DOTTED_CROSS:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[11], destination);
         return 1;
-    case 16:
+    case FONT_CHAR_UPPER_A_UMLAUT:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[12], destination);
         return 1;
-    case 17:
+    case FONT_CHAR_UPPER_O_UMLAUT:
         DrawGlyph1Tile(&gFontSpecialGlyphBlocks[13], destination);
         return 1;
-    case 18:
-        DrawGlyph1Tile(&gFontSpecialGlyphC3, destination);
+    case FONT_CHAR_UPPER_U_UMLAUT:
+        DrawGlyph1Tile(&gFontUppercaseUWithUmlaut, destination);
         return 1;
     }
 #endif
 #if defined(LANGUAGE_JP)
-    if (character == 0x81CD) {
-        DrawGlyph2Tile(&gFontSpecialGlyph81CD, destination);
+    if (character == FONT_CHAR_DOUBLE_WIDTH_HEART) {
+        DrawGlyph2Tile(&gFontDoubleWidthHeart, destination);
         return 2;
     }
 #endif

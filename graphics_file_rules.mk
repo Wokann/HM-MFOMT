@@ -127,8 +127,8 @@ $(FONT_DIR)/single_width_font.1bpp: FONT_GRID := 16 487
 $(filter $(FONT_DIR)/double_width_font%,$(FONT_FILES)): FONT_TRIM := trim-grid-16x12-from-16x16
 $(filter $(FONT_DIR)/double_width_font%,$(FONT_FILES)): FONT_GRID := 32 6922
 $(FONT_DIR)/special_single_width.1bpp: FONT_GRID := 14 14
-$(filter $(FONT_DIR)/special_double_width_81cd%,$(FONT_FILES)): FONT_TRIM := trim-grid-16x12-from-16x16
-$(filter $(FONT_DIR)/special_single_width_c3% $(FONT_DIR)/special_double_width_81cd%,$(FONT_FILES)): FONT_GRID := 1 1
+$(filter $(FONT_DIR)/double_width_heart%,$(FONT_FILES)): FONT_TRIM := trim-grid-16x12-from-16x16
+$(filter $(FONT_DIR)/uppercase_u_with_umlaut% $(FONT_DIR)/double_width_heart%,$(FONT_FILES)): FONT_GRID := 1 1
 
 $(FONT_FILES): $(FONT_DIR)/%.1bpp: $(FONT_DIR)/%.padded.1bpp $(FONT_PAD) $(GRAPHICS_RULES)
 	@$(FONT_PAD) $(FONT_TRIM) $< $@ $(FONT_GRID)
