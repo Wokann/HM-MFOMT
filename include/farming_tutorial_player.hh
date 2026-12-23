@@ -5,6 +5,8 @@
 
 // Q16 position, velocity and height of the held or thrown graphic.
 struct FarmingTutorialHeldGraphic {
+    enum { GRAVITY_Q16 = 0x4AAA };
+
     FarmingTutorialHeldGraphic()
         : visible(false), shadow_visible(false), x_offset(0), y_offset(0),
           x_velocity(0), y_velocity(0), height(0), vertical_velocity(0)
@@ -29,7 +31,7 @@ struct FarmingTutorialHeldGraphic {
     {
         x_offset += x_velocity;
         y_offset += y_velocity;
-        vertical_velocity -= 0x4AAA;
+        vertical_velocity -= GRAVITY_Q16;
         i32 next_height = height + vertical_velocity;
         if (next_height > 0)
             height = next_height;
@@ -60,8 +62,10 @@ struct FarmingTutorialHeldGraphic {
 #pragma interface "farming_tutorial_player.hh"
 
 // Player renderer used by the farming tutorial. The resource index is
-// a separate archive selection; 0xFFFF suppresses the extra sprite.
+// a separate archive selection.
 struct FarmingTutorialPlayerSpriteController : EntitySpriteController {
+    enum { NO_RESOURCE = 0xFFFF };
+
     FarmingTutorialPlayerSpriteController(AActorEntity * entity);
     void SetItemResourceAndIndex(u32 index);
     void SetActorResource(u32 index);
@@ -74,6 +78,8 @@ struct FarmingTutorialPlayerSpriteController : EntitySpriteController {
 };
 
 struct FarmingTutorialPlayer : FarmingTutorialPlayerBase {
+    enum { SHOW_TOOL_FRAMES = 20 };
+
     enum Action {
         ACTION_IDLE = 0,
         ACTION_THROW_ITEM = 1,

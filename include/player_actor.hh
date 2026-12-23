@@ -30,6 +30,8 @@ enum {
     PLAYER_HORSE_MOUNT_FRAMES = 24,
     PLAYER_INTERACTION_DISTANCE = 16,
     PLAYER_ITEM_DROP_DISTANCE = 20,
+    PLAYER_ITEM_THROW_SPEED_Q16 = 0x1AAAA,
+    PLAYER_TOOL_ICON_NO_OVERRIDE = 0xFFFF,
 };
 
 // Keep the countdown test local to the action to preserve Thumb spill order.
