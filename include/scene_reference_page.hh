@@ -23,11 +23,11 @@ struct ReferencePageTitleBuffer : UiTextTileBuffer<28> {
 
 struct ReferencePageSprite {
     ReferencePageSprite(IndexedResourceProvider * provider, u32 index)
-        : handle(provider, index, 256), parameters(), unk_30(0) {}
+        : handle(provider, index, 256), parameters(), visible(0) {}
 
     IndexedResourceHandle handle;
     IndexedResourceSpriteParameters parameters;
-    u8 unk_30;
+    u8 visible;
 };
 
 // Rows beginning with the original star glyph are stored as 32-bit indices.

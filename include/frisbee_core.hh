@@ -107,7 +107,7 @@ struct FrisbeeCore : HardwareContext {
     SceneTransitionOwner Run();
     void UpdatePowerGauge(i32 power);
     GameStateSaveImage * save;
-    u32 unk_00C;
+    u32 window_mode;
     SmartPtr<UiStateOwner> ui_state;
     HardwareMusicPlayerSlot music_player_1;
     HardwareMusicPlayerSlot music_player_0;

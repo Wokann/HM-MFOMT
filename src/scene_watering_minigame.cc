@@ -450,7 +450,7 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
             THUMB_REGISTER_SCOPE(2, --remaining);
         } while (remaining >= 0);
     }
-    if (core->unk_96C) {
+    if (core->show_actor_shadow) {
         core->actor_shadow_parameters->x = core->sprite_x;
         core->actor_shadow_parameters->y = core->sprite_y;
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -567,7 +567,7 @@ void HarvestSpriteWateringCore::ResetState()
     watering_order_broken = 0;
     succeeded = 0;
     show_score_summary = 0;
-    unk_96C = 1;
+    show_actor_shadow = 1;
     show_result_banner = 0;
     ordered_watering_count = 0;
     watering_attempt_count = 0;

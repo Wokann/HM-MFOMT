@@ -60,7 +60,7 @@ struct NewGameIdentityCore : HardwareContext {
     NewGameIdentityValueBuffer value_buffers[NEW_GAME_IDENTITY_FIELD_COUNT];
     NewGameIdentityLabelBuffer label_buffers[NEW_GAME_IDENTITY_FIELD_COUNT];
 #endif
-    u32 unk_1A28;
+    u32 identity_initial_word;
     // Own the confirmation window; it is destroyed before the hardware context.
     GameSceneTalkWindowOwner ui_state;
     HardwareMusicPlayerSlot music;
@@ -68,7 +68,6 @@ struct NewGameIdentityCore : HardwareContext {
     u8 confirmation_closed;
     u8 choice_made;
     u8 confirmed;
-    u8 unk_1A77;
 };
 
 EXTERN_C

@@ -50,7 +50,7 @@ struct NewGameBirthdayInputScene : AScene {
 struct NewGameBirthdayInputCore : HardwareContext {
     explicit NewGameBirthdayInputCore(GameDate birthday);
     // The implicit virtual destructor releases members in reverse order.
-    u32 unk_08;
+    u32 window_mode;
     GameSceneTalkWindowOwner ui_state;
     HardwareMusicPlayerSlot music_player_1;
     HardwareMusicPlayerSlot music_player_2;
@@ -61,10 +61,8 @@ struct NewGameBirthdayInputCore : HardwareContext {
     i8 cursor_column;
     i8 cursor_row;
     i8 saved_season_column;
-    u8 unk_3B;
     NewGameMenuSpriteAttributes cursor_attributes;
     u8 cursor_visible;
-    u8 unk_45;
 #if defined(REGION_JP)
     NewGameBirthdayInputGlyph glyphs[70];
 #elif defined(REGION_US)

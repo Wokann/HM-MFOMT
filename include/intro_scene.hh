@@ -120,8 +120,8 @@ struct IntroSceneCore : HardwareContext
     // The frame renderer writes these four signed coefficients to OAM
     // matrix 0. The sequence changes its diagonal from 0x400 to 0x100.
     IndexedResourceSpriteMatrix sprite_matrix;
-    i8 unk_6C6C;
-    i8 unk_6C6D;
+    i8 paired_actor_motion_phase;
+    i8 title_option_count;
     i8 continuation;
     ObjTilePoolOwner state_reservation;
     ObjPalettePoolOwner pool_reservation;
@@ -149,7 +149,7 @@ struct IntroSceneCore : HardwareContext
     IntroSceneHardwarePoolHandle pool_handle_6D20;
     u32 run_state;
     i32 startup_hold_frames;
-    u16 unk_6D30;
+    u16 background_scroll_x;
     i16 startup_phase;
 };
 

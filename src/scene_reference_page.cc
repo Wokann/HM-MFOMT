@@ -124,7 +124,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                 {
                 default:
                 case LIST_INIT:
-                    cursor.unk_30 = 1;
+                    cursor.visible = 1;
                     phase = LIST_WAIT_FADE_IN;
                     break;
                 case LIST_WAIT_FADE_IN:
@@ -240,7 +240,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                 scroll_y = 0;
                 previous_row_y = scroll_y;
                 scroll_y_fixed = scroll_y << 16;
-                cursor.unk_30 = 0;
+                cursor.visible = 0;
                 phase = ARTICLE_WAIT_FADE_IN;
                 break;
             case ARTICLE_WAIT_FADE_IN:
@@ -964,7 +964,7 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
         HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
         DrawIndexedResourceSprites(sprites, group.sprites.Data(), group.sprites.Count(), &parameters);
     }
-    if (core->cursor.unk_30)
+    if (core->cursor.visible)
     {
         UpdateIndexedResourceHandle(&core->cursor.handle);
         group = core->cursor.handle.GetGroupData();

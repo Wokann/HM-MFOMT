@@ -184,7 +184,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 watering_order_broken;
     bool succeeded;
     u8 show_score_summary;
-    u8 unk_96C;
+    u8 show_actor_shadow;
     u8 show_result_banner;
     u8 total_watering_attempt_count;
     u8 watering_attempt_count;

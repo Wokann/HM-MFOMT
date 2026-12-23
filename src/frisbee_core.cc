@@ -99,8 +99,8 @@ inline FrisbeePalettePairTiles::FrisbeePalettePairTiles() : tiles(4)
 }
 
 FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
-    : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image), unk_00C(0),
-      ui_state(new UiStateOwner(0, 31, 0, unk_00C, ObjTileCollection(), ObjPaletteCollection())),
+    : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image), window_mode(0),
+      ui_state(new UiStateOwner(0, 31, 0, window_mode, ObjTileCollection(), ObjPaletteCollection())),
       music_player_1(1), music_player_0(0), music_player_2(2),
       actor_archive(&gActorIndexedResourceArchive),
       interface_archive(&gFrisbeeInterfaceSpriteArchive), direction_arrow_archive(&gFrisbeeDirectionArrowArchive),

@@ -30,8 +30,8 @@
 #include <new>
 
 NewGameBirthdayInputCore::NewGameBirthdayInputCore(GameDate initial_date)
-    : HardwareContext(HardwareInputRepeatParameters(30, 1)), unk_08(0),
-      ui_state(new UiStateOwner(0, 31, 15, unk_08,
+    : HardwareContext(HardwareInputRepeatParameters(30, 1)), window_mode(0),
+      ui_state(new UiStateOwner(0, 31, 15, window_mode,
           ObjTileCollection(), ObjPaletteCollection())),
       music_player_1(1), music_player_2(2),
       glyph_tiles(7), glyph_palette(), cursor_tiles(3), cursor_palette()

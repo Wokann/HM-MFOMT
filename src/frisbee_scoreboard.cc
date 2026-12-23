@@ -6,8 +6,8 @@
 
 FrisbeeScoreboardCore::FrisbeeScoreboardCore(GameStateSaveImage * image)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)),
-      save(image), music_player(2), unk_archive_010(&gUiNavigationArrowArchive),
-      sprite_040(&unk_archive_010, 0), sprite_074(&unk_archive_010, 1),
+      save(image), music_player(2), arrow_archive(&gUiNavigationArrowArchive),
+      up_arrow(&arrow_archive, 0), down_arrow(&arrow_archive, 1),
       sprite_tiles(4), scroll_y(0)
 {
 }
@@ -308,7 +308,7 @@ void FrisbeeScoreboardCore::InitializeDisplay()
         CopyHardwareDma3(tilemap, BG_SCREEN_BLOCKS[31], sizeof(tilemap));
     }
     // Use the frame's group index directly to avoid an extra halfword conversion.
-    IndexedResourceHandle const & handle = sprite_040.resource;
+    IndexedResourceHandle const & handle = up_arrow.resource;
     IndexedResourceGroupResult arrows =
         handle.resource->GetGroupData(handle.resolved_resource[handle.current_entry_index].group_index);
     {
@@ -358,9 +358,9 @@ void FrisbeeScoreboardCore::UpdateArrows()
     IndexedResourceSpriteParameters parameters;
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     if (scroll_y > 0) {
-        UpdateIndexedResourceHandle(&sprite_040.resource);
-        group = sprite_040.resource.GetGroupData();
-        parameters = sprite_040.parameters;
+        UpdateIndexedResourceHandle(&up_arrow.resource);
+        group = up_arrow.resource.GetGroupData();
+        parameters = up_arrow.parameters;
         parameters.x = 232;
         parameters.y = 26;
         parameters.tile_offset = sprite_tiles.GetTileIndex();
@@ -373,9 +373,9 @@ void FrisbeeScoreboardCore::UpdateArrows()
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     if (scroll_y < 32) {
-        UpdateIndexedResourceHandle(&sprite_074.resource);
-        group = sprite_074.resource.GetGroupData();
-        parameters = sprite_074.parameters;
+        UpdateIndexedResourceHandle(&down_arrow.resource);
+        group = down_arrow.resource.GetGroupData();
+        parameters = down_arrow.parameters;
         parameters.x = 232;
         parameters.y = 152;
         parameters.tile_offset = sprite_tiles.GetTileIndex() + 4;

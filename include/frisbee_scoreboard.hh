@@ -31,7 +31,7 @@ struct GameStateSaveImage;
 struct FrisbeeScoreboardSpriteState {
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
-    u32 unk_30;
+    u32 arrow_unknown_word;
     FrisbeeScoreboardSpriteState(IndexedResourceProvider * archive, u32 index)
         : resource(archive, index, 256), parameters() {}
 };
@@ -59,9 +59,9 @@ struct FrisbeeScoreboardCore : HardwareContext {
     void UpdateArrows();
     GameStateSaveImage * save;
     HardwareMusicPlayerSlot music_player;
-    IndexedResourceArchive unk_archive_010;
-    FrisbeeScoreboardSpriteState sprite_040;
-    FrisbeeScoreboardSpriteState sprite_074;
+    IndexedResourceArchive arrow_archive;
+    FrisbeeScoreboardSpriteState up_arrow;
+    FrisbeeScoreboardSpriteState down_arrow;
     ObjTileCollectionEntry sprite_tiles;
     ObjPaletteCollectionEntry obj_palette_collection;
     u16 tilemap[32][32];

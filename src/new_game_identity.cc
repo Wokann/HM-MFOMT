@@ -24,7 +24,7 @@
 
 NewGameIdentityCore::NewGameIdentityCore(char const * player_name,
     GameDate birthday, char const * farm_name, char const * dog_name)
-    : unk_1A28(2),
+    : identity_initial_word(2),
       ui_state(new UiStateOwner(0, 28, 4, 0, ObjTileCollection(), ObjPaletteCollection())),
       music(GetHardwareSongPlayerSlot(AUDIO_SFX_KAPPA_SURPRISE)), confirmed(0)
 {
