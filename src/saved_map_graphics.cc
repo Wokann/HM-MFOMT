@@ -1,5 +1,6 @@
 #include "constants/calendar.h"
 #include "constants/maps.h"
+#include "constants/object_icons.h"
 #include "saved_map_graphics.hh"
 #include "field_item_data.hh"
 
@@ -13,24 +14,24 @@ FieldRenderSeasonalRecordRange const gFieldRenderSeasonalRecordRanges[NUM_SEASON
 // The tile loader and daytime palettes use the first selection.
 // The nighttime palette loader uses the second.
 u16 const gSavedMapFieldItemArchiveSelections[FIELD_ITEM_TOY + 1][2] = {
-    /* FIELD_ITEM_BAMBOO_SHOOT       */ { 0x0032, 0x0033 },
-    /* FIELD_ITEM_WILD_GRAPES        */ { 0x0139, 0x013A },
-    /* FIELD_ITEM_MUSHROOM           */ { 0x0136, 0x0137 },
-    /* FIELD_ITEM_POISONOUS_MUSHROOM */ { 0x00F8, 0x00F9 },
-    /* FIELD_ITEM_TRUFFLE            */ { 0x011D, 0x011E },
-    /* FIELD_ITEM_BLUE_GRASS         */ { 0x0041, 0x0042 },
-    /* FIELD_ITEM_GREEN_GRASS        */ { 0x00DB, 0x00DC },
-    /* FIELD_ITEM_RED_GRASS          */ { 0x0181, 0x0182 },
-    /* FIELD_ITEM_YELLOW_GRASS       */ { 0x01F5, 0x01F6 },
-    /* FIELD_ITEM_ORANGE_GRASS       */ { 0x0146, 0x0147 },
-    /* FIELD_ITEM_PURPLE_GRASS       */ { 0x0169, 0x016A },
-    /* FIELD_ITEM_INDIGO_GRASS       */ { 0x0103, 0x0104 },
-    /* FIELD_ITEM_WHITE_GRASS        */ { 0x01E4, 0x01E5 },
-    /* FIELD_ITEM_APPLE              */ { 0x0008, 0x0009 },
-    /* FIELD_ITEM_MOON_DROP          */ { 0x0133, 0x0134 },
-    /* FIELD_ITEM_PINK_CAT           */ { 0x0155, 0x0156 },
-    /* FIELD_ITEM_MAGIC_BLUE         */ { 0x0114, 0x0115 },
-    /* FIELD_ITEM_TOY                */ { 0x01CF, 0x01D0 },
+    /* FIELD_ITEM_BAMBOO_SHOOT       */ { ICON_FOOD_BAMBOO_SHOOT, ICON_FOOD_BAMBOO_SHOOT_NIGHT },
+    /* FIELD_ITEM_WILD_GRAPES        */ { ICON_FOOD_WILD_GRAPES, ICON_FOOD_WILD_GRAPES_NIGHT },
+    /* FIELD_ITEM_MUSHROOM           */ { ICON_FOOD_MUSHROOM, ICON_FOOD_MUSHROOM_NIGHT },
+    /* FIELD_ITEM_POISONOUS_MUSHROOM */ { ICON_FOOD_POISONOUS_MUSHROOM, ICON_FOOD_POISONOUS_MUSHROOM_NIGHT },
+    /* FIELD_ITEM_TRUFFLE            */ { ICON_FOOD_TRUFFLE, ICON_FOOD_TRUFFLE_NIGHT },
+    /* FIELD_ITEM_BLUE_GRASS         */ { ICON_FOOD_BLUE_GRASS, ICON_FOOD_BLUE_GRASS_NIGHT },
+    /* FIELD_ITEM_GREEN_GRASS        */ { ICON_FOOD_GREEN_GRASS, ICON_FOOD_GREEN_GRASS_NIGHT },
+    /* FIELD_ITEM_RED_GRASS          */ { ICON_FOOD_RED_GRASS, ICON_FOOD_RED_GRASS_NIGHT },
+    /* FIELD_ITEM_YELLOW_GRASS       */ { ICON_FOOD_YELLOW_GRASS, ICON_FOOD_YELLOW_GRASS_NIGHT },
+    /* FIELD_ITEM_ORANGE_GRASS       */ { ICON_FOOD_ORANGE_GRASS, ICON_FOOD_ORANGE_GRASS_NIGHT },
+    /* FIELD_ITEM_PURPLE_GRASS       */ { ICON_FOOD_PURPLE_GRASS, ICON_FOOD_PURPLE_GRASS_NIGHT },
+    /* FIELD_ITEM_INDIGO_GRASS       */ { ICON_FOOD_INDIGO_GRASS, ICON_FOOD_INDIGO_GRASS_NIGHT },
+    /* FIELD_ITEM_WHITE_GRASS        */ { ICON_FOOD_WHITE_GRASS, ICON_FOOD_WHITE_GRASS_NIGHT },
+    /* FIELD_ITEM_APPLE              */ { ICON_FOOD_APPLE, ICON_FOOD_APPLE_NIGHT },
+    /* FIELD_ITEM_MOON_DROP          */ { ICON_ARTICLE_FLOWER_MOON_DROP, ICON_ARTICLE_FLOWER_MOON_DROP_NIGHT },
+    /* FIELD_ITEM_PINK_CAT           */ { ICON_ARTICLE_FLOWER_PINK_CAT, ICON_ARTICLE_FLOWER_PINK_CAT_NIGHT },
+    /* FIELD_ITEM_MAGIC_BLUE         */ { ICON_ARTICLE_FLOWER_MAGIC_BLUE, ICON_ARTICLE_FLOWER_MAGIC_BLUE_NIGHT },
+    /* FIELD_ITEM_TOY                */ { ICON_ARTICLE_FLOWER_TOY, ICON_ARTICLE_FLOWER_TOY_NIGHT },
 };
 
 // These native readers use the real saved-image and map-selection APIs.
