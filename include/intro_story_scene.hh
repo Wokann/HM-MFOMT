@@ -8,6 +8,84 @@
 #include "hardware_sound.hh"
 #include "ui_state.hh"
 
+enum IntroStoryTransitionPhase {
+    STORY_TRANSITION_IDLE = 0,
+    STORY_FADE_IN_FROM_BLACK = 1,
+    STORY_WAIT_BEFORE_FADE_IN = 2,
+    STORY_FADE_IN_FROM_WHITE = 3,
+    STORY_WAIT_FOR_FADE_IN = 4,
+    STORY_WAIT_BEFORE_DIALOGUE = 5,
+    STORY_WAIT_FOR_DIALOGUE = 6,
+    STORY_HOLD_PICTURE = 7,
+    STORY_ADVANCE = 8,
+    STORY_PREPARE_PICTURE = 9,
+    STORY_WAIT_FOR_EXIT = 10,
+};
+
+enum {
+    STORY_FADE_WHITE = 1,
+    STORY_FADE_BLACK = 2,
+    STORY_FADE_STEP = 0x889,
+    STORY_FRAME_COUNT = 10,
+    STORY_LAYERS_PER_FRAME = 2,
+    STORY_TILEMAP_COUNT = STORY_FRAME_COUNT * STORY_LAYERS_PER_FRAME,
+};
+
+enum IntroStorySceneStep {
+    STORY_SCENE_FAMILY_TRIP = 0,
+    STORY_SCENE_LOST_CHILD = 1,
+    STORY_SCENE_FARM_INVITATION = 2,
+    STORY_SCENE_FRAME_01 = 3,
+    STORY_SCENE_FRAME_02 = 4,
+    STORY_SCENE_FRAME_03 = 5,
+    STORY_SCENE_FRAME_04 = 6,
+    STORY_SCENE_FRAME_05 = 7,
+    STORY_SCENE_FRAME_06 = 8,
+    STORY_SCENE_CHILD_CALLS = 9,
+    STORY_SCENE_GIRL_MEETS_PLAYER = 10,
+    STORY_SCENE_OLD_MAN_FAREWELL = 11,
+    STORY_SCENE_GIRL_FAREWELL = 12,
+    STORY_SCENE_LETTER_PROMISE = 13,
+};
+
+enum IntroStoryDialogueState {
+    STORY_DIALOGUE_OPEN = 0,
+    STORY_DIALOGUE_CLOSING = 1,
+    STORY_DIALOGUE_FINISHED = 2,
+    STORY_DIALOGUE_SHOW_LINE = 3,
+    STORY_DIALOGUE_CLOSE = 5,
+    STORY_DIALOGUE_REOPEN = 6,
+};
+
+enum IntroStoryLine {
+    STORY_LINE_TRAVEL_GREETING = 0,
+    STORY_LINE_FISHING_INVITATION = 1,
+    STORY_LINE_MOTHER_LOSES_CHILD = 2,
+    STORY_LINE_FATHER_REACTS = 3,
+    STORY_LINE_OLD_MAN_FINDS_CHILD = 4,
+    STORY_LINE_MOTHER_THANKS_OLD_MAN = 5,
+    STORY_LINE_FATHER_EXPLAINS_TRIP = 6,
+    STORY_LINE_OLD_MAN_OFFERS_STAY = 7,
+    STORY_LINE_UNUSED_08 = 8,
+    STORY_LINE_FATHER_ASKS_ABOUT_STAY = 9,
+    STORY_LINE_OLD_MAN_WELCOMES_FAMILY = 10,
+    STORY_LINE_MOTHER_SENDS_CHILD_TO_PLAY = 11,
+    STORY_LINE_UNUSED_12 = 12,
+    STORY_LINE_UNUSED_13 = 13,
+    STORY_LINE_CALL_TO_PLAYER = 14,
+    STORY_LINE_FIND_PLAYER = 15,
+    STORY_LINE_GIRL_THINKS_PLAYER_DEAD = 16,
+    STORY_LINE_GIRL_INVITES_PLAYER = 17,
+    STORY_LINE_GIRL_ASKS_ABOUT_PLAYER = 18,
+    STORY_LINE_OLD_MAN_FAREWELL = 19,
+    STORY_LINE_LETTER_REQUEST = 20,
+    STORY_LINE_GIVE_ADDRESS = 21,
+    STORY_LINE_GIRL_SAYS_GOODBYE = 22,
+    STORY_LINE_GIRL_ASKS_PLAYER_TO_RETURN = 23,
+    STORY_LINE_OLD_MAN_NOTES_FRIEND = 24,
+    STORY_LINE_WAIT_FOR_LETTER = 25,
+};
+
 struct GameStateSaveImage;
 
 struct IntroStorySceneCore;
@@ -50,11 +128,9 @@ struct IntroStorySceneCore : HardwareContext
     HardwareMusicPlayerSlot music_player_2;
     // Twenty 32-column, 20-row BG maps. Consecutive pairs upload to BG3/BG2.
     // Initialization leaves their storage untouched until the maps are unpacked.
-    u16 background_tilemaps[20][20][32];
+    u16 background_tilemaps[STORY_TILEMAP_COUNT][20][32];
     i16 scene_step;
     i16 transition_phase;
-    // Animation and dialogue share the story index. The dialogue coordinator
-    // keeps its original numeric states until the complete animation loop is recovered.
     i16 story_step;
     i16 dialogue_state;
     IntroStoryTextVariables variables;
@@ -92,7 +168,7 @@ extern u8 const gIntroStoryFrame09Bg3Tilemap[];
 extern u8 const gIntroStoryFrame09Bg2Tilemap[];
 
 // Physical order is BG3 then BG2 for each of the ten background frames.
-extern u8 const * const gIntroStoryTilemapSources[20];
+extern u8 const * const gIntroStoryTilemapSources[STORY_TILEMAP_COUNT];
 
 EXTERN_C_END
 
