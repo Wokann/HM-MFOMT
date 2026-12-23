@@ -461,7 +461,8 @@ void Farmer::RecordPedometerStep()
     if (step_count < Farmer::MAX_COUNT_STEPS)
     {
         bool has_pedometer =
-            (!held_tool.IsEmpty() && held_tool.GetTool().GetId() == ITEM_TOOL_PEDOMETER) || rucksack.GetFirstSlotWithTool(ITEM_TOOL_PEDOMETER) != -1;
+            (!held_tool.IsEmpty() && held_tool.GetTool().GetId() == ITEM_TOOL_PEDOMETER)
+            || rucksack.GetFirstSlotWithTool(ITEM_TOOL_PEDOMETER) != RUCKSACK_SLOT_NOT_FOUND;
 
         if (has_pedometer)
         {
@@ -496,7 +497,7 @@ EC void UpdateFarmerDailyCounters(Farmer & self)
 
     if (self.days_since_first_rucksack_upgrade <= 6)
     {
-        if (self.rucksack.GetUpgradeLevel() != Rucksack::LEVEL_0)
+        if (self.rucksack.GetUpgradeLevel() != RUCKSACK_UPGRADE_SMALL)
         {
             self.days_since_first_rucksack_upgrade++;
         }

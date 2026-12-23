@@ -185,7 +185,7 @@ void BlacksmithShopSceneCore::PrepareCraftOrder(u32 ore, u32 price)
     // The missing-ore branch skips the balance check.
     bool insufficient_funds;
     bool held_ore = false;
-    if (save->farmer.rucksack.GetFirstSlotWithArticle(ore) == u32(-1)) {
+    if (save->farmer.rucksack.GetFirstSlotWithArticle(ore) == RUCKSACK_SLOT_NOT_FOUND) {
         if (!IsHeldItemEmpty(&save->farmer.held_item)
             && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
             && save->farmer.held_item.GetArticle().GetId() == ore)
@@ -250,7 +250,7 @@ bool BlacksmithShopSceneCore::IsToolUnowned(u32 tool_id) const
 
     if (save->farm.farm_house.tool_chest.GetFirstSlotWith(tool_id) != (u32)-1)
         unowned = false;
-    else if (save->farmer.rucksack.GetFirstSlotWithTool(tool_id) != (u32)-1)
+    else if (save->farmer.rucksack.GetFirstSlotWithTool(tool_id) != RUCKSACK_SLOT_NOT_FOUND)
         unowned = false;
 
     if (!save->farmer.held_tool.IsEmpty())

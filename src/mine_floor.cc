@@ -565,7 +565,7 @@ u32 MineFloorState::ProcessItemCode(u32 code, GameStateSaveImage & game)
     case MINE_ITEM_WATERING_CAN_CURSED:
     case MINE_ITEM_FISHING_ROD_CURSED: {
         bool blocked = false;
-        if (game.farmer.rucksack.GetFirstFreeToolSlot() == static_cast<u32>(-1))
+        if (game.farmer.rucksack.GetFirstFreeToolSlot() == RUCKSACK_SLOT_NOT_FOUND)
             blocked = true;
         if (!game.npcs.saibara.HasCollectedAllMystrileTools())
             blocked = true;
@@ -606,7 +606,7 @@ u32 MineFloorState::ProcessItemCode(u32 code, GameStateSaveImage & game)
             blocked = true;
         if (found_teleport_stone == true)
             blocked = true;
-        if (game.farmer.rucksack.GetFirstFreeToolSlot() == static_cast<u32>(-1))
+        if (game.farmer.rucksack.GetFirstFreeToolSlot() == RUCKSACK_SLOT_NOT_FOUND)
             blocked = true;
         if (blocked)
             code = MINE_ITEM_NONE;
@@ -632,7 +632,7 @@ u32 MineFloorState::ProcessItemCode(u32 code, GameStateSaveImage & game)
         if (game.farm.farm_house.GetShelf() == 0)
             collection_blocked = true;
         if (CountHarvestGoddessJewels() == 8
-            && game.farmer.rucksack.GetFirstFreeToolSlot() == static_cast<u32>(-1))
+            && game.farmer.rucksack.GetFirstFreeToolSlot() == RUCKSACK_SLOT_NOT_FOUND)
             collection_blocked = true;
         if (!collection_blocked) {
             floor = game.farmer.GetLocation().map - static_cast<i32>(MAP_SPRING_MINE_FLOOR_0);
@@ -714,7 +714,7 @@ u32 MineFloorState::ProcessItemCode(u32 code, GameStateSaveImage & game)
         if (game.farm.farm_house.GetShelf() == 0)
             collection_blocked = true;
         if (CountKappaJewels() == 8
-            && game.farmer.rucksack.GetFirstFreeToolSlot() == static_cast<u32>(-1))
+            && game.farmer.rucksack.GetFirstFreeToolSlot() == RUCKSACK_SLOT_NOT_FOUND)
             collection_blocked = true;
         if (!collection_blocked) {
             floor = game.farmer.GetLocation().map - static_cast<i32>(MAP_LAKE_MINE_FLOOR_0);
@@ -815,7 +815,7 @@ bool MineFloorState::HasCursedTool(u32 mine_item_code, GameStateSaveImage const 
     case MINE_ITEM_FISHING_ROD_CURSED: tool_id = ITEM_TOOL_FISHING_ROD_CURSED; break;
     }
     if (tool_id < ITEM_TOOL_NONE) {
-        if (game.farmer.rucksack.GetFirstSlotWithTool(tool_id) != static_cast<u32>(-1))
+        if (game.farmer.rucksack.GetFirstSlotWithTool(tool_id) != RUCKSACK_SLOT_NOT_FOUND)
             found = true;
         if (game.farm.farm_house.tool_chest.GetFirstSlotWith(tool_id) != static_cast<u32>(-1))
             found = true;

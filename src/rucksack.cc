@@ -14,7 +14,7 @@ Rucksack::Slots<T>::Slots(u32 size, T const & value)
 }
 
 Rucksack::Rucksack()
-    : items(2, RucksackItem()), tools(2, ToolStack())
+    : items(SMALL_CAPACITY, RucksackItem()), tools(SMALL_CAPACITY, ToolStack())
 {
 }
 
@@ -22,16 +22,16 @@ u32 Rucksack::GetUpgradeLevel() const
 {
     u32 size = items.size();
 
-    if (size < 2)
-        return LEVEL_0;
+    if (size < SMALL_CAPACITY)
+        return RUCKSACK_UPGRADE_SMALL;
 
-    if (size < 4)
-        return LEVEL_0;
+    if (size < MEDIUM_CAPACITY)
+        return RUCKSACK_UPGRADE_SMALL;
 
-    if (size < 8)
-        return LEVEL_1;
+    if (size < LARGE_CAPACITY)
+        return RUCKSACK_UPGRADE_MEDIUM;
 
-    return LEVEL_2;
+    return RUCKSACK_UPGRADE_LARGE;
 }
 
 u32 Rucksack::GetSize() const
@@ -71,7 +71,7 @@ u32 Rucksack::GetFirstFreeItemSlot() const
             return idx;
     }
 
-    return static_cast<u32>(-1);
+    return RUCKSACK_SLOT_NOT_FOUND;
 }
 
 u32 Rucksack::GetLastFreeItemSlot() const
@@ -89,7 +89,7 @@ u32 Rucksack::GetLastFreeItemSlot() const
             return idx;
     }
 
-    return static_cast<u32>(-1);
+    return RUCKSACK_SLOT_NOT_FOUND;
 }
 
 u32 Rucksack::GetFirstSlotWithFood(u32 food_id) const
@@ -105,7 +105,7 @@ u32 Rucksack::GetFirstSlotWithFood(u32 food_id) const
             return idx;
     }
 
-    return static_cast<u32>(-1);
+    return RUCKSACK_SLOT_NOT_FOUND;
 }
 
 u32 Rucksack::GetFirstSlotWithArticle(u32 article_id) const
@@ -121,7 +121,7 @@ u32 Rucksack::GetFirstSlotWithArticle(u32 article_id) const
             return idx;
     }
 
-    return static_cast<u32>(-1);
+    return RUCKSACK_SLOT_NOT_FOUND;
 }
 
 u32 Rucksack::GetEmptyItemSlotCount() const
@@ -204,7 +204,7 @@ u32 Rucksack::GetFirstFreeToolSlot() const
             return idx;
     }
 
-    return static_cast<u32>(-1);
+    return RUCKSACK_SLOT_NOT_FOUND;
 }
 
 u32 Rucksack::GetLastFreeToolSlot() const
@@ -222,7 +222,7 @@ u32 Rucksack::GetLastFreeToolSlot() const
             return idx;
     }
 
-    return static_cast<u32>(-1);
+    return RUCKSACK_SLOT_NOT_FOUND;
 }
 
 u32 Rucksack::GetFirstSlotWithTool(u32 tool_id) const
@@ -238,7 +238,7 @@ u32 Rucksack::GetFirstSlotWithTool(u32 tool_id) const
             return idx;
     }
 
-    return static_cast<u32>(-1);
+    return RUCKSACK_SLOT_NOT_FOUND;
 }
 
 u32 Rucksack::GetAvailableSpaceForTool(u32 tool_id) const
@@ -349,10 +349,10 @@ inline void Rucksack::Slots<T>::ResizeForUpgrade(u32 desired, T const & value)
 void Rucksack::Upgrade()
 {
     u32 const level = GetUpgradeLevel();
-    if (level > LEVEL_1)
+    if (level > RUCKSACK_UPGRADE_MEDIUM)
         return;
 
-    u32 const new_size = 2 << (level + 1);
+    u32 const new_size = SMALL_CAPACITY << (level + 1);
     items.ResizeForUpgrade(new_size, RucksackItem());
     tools.ResizeForUpgrade(new_size, ToolStack());
 }

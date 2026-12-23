@@ -246,10 +246,10 @@ void GameSceneSavedMap::LoadTilemaps()
     case MAP_DATA_SUPERMARKET:
         RefreshWorldDoorPatch(this, DOOR_SUPERMARKET_BACK_ROOM);
         switch (save->farmer.rucksack.GetUpgradeLevel()) {
-        case Rucksack::LEVEL_0:
+        case RUCKSACK_UPGRADE_SMALL:
             ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, PLACEMENT_SUPERMARKET_RUCKSACK);
             break;
-        case Rucksack::LEVEL_1:
+        case RUCKSACK_UPGRADE_MEDIUM:
             if (GetDaysSinceFirstRucksackUpgrade(save->farmer) == 7)
                 ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, PLACEMENT_SUPERMARKET_RUCKSACK);
             break;
@@ -1228,7 +1228,7 @@ bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map)
         return false;
     ToolStack const & held = image->farmer.held_tool;
     bool owns_feather = (!held.IsEmpty() && held.GetTool().GetId() == ITEM_TOOL_BLUE_FEATHER)
-        || image->farmer.rucksack.GetFirstSlotWithTool(ITEM_TOOL_BLUE_FEATHER) != u32(-1)
+        || image->farmer.rucksack.GetFirstSlotWithTool(ITEM_TOOL_BLUE_FEATHER) != RUCKSACK_SLOT_NOT_FOUND
         || image->farm.farm_house.tool_chest.GetFirstSlotWith(ITEM_TOOL_BLUE_FEATHER) != u32(-1);
     if (owns_feather)
         return false;

@@ -1501,7 +1501,7 @@ extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
         }
         }
 
-        if (!core->contest && core->save->farmer.rucksack.GetFirstFreeItemSlot() != (u32)-1 &&
+        if (!core->contest && core->save->farmer.rucksack.GetFirstFreeItemSlot() != RUCKSACK_SLOT_NOT_FOUND &&
             core->throw_distance >= 300 && core->dog_gauge_limit > 100 && __modsi3(rand(), 100) < 5)
             result = FRISBEE_THROW_SEARCH;
     } else {

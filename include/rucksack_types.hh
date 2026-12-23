@@ -3,11 +3,19 @@
 
 #include "prelude.h"
 
+#include "constants/inventory.h"
+#include "constants/upgrades.h"
 #include "rucksack_item.hh"
 #include "utility/reverse_iterator.hh"
 
 struct Rucksack
 {
+    enum {
+        SMALL_CAPACITY = 2,
+        MEDIUM_CAPACITY = 4,
+        LARGE_CAPACITY = 8,
+    };
+
     // Both native lists have eight slots. Only the first size() slots contain
     // constructed items; inactive save storage must not be initialized.
     template <typename T>
@@ -23,8 +31,6 @@ struct Rucksack
         typedef ptrdiff_t difference_type;
         typedef ReverseIterator<const_iterator> const_reverse_iterator;
         typedef ReverseIterator<iterator> reverse_iterator;
-
-        enum { SLOT_COUNT = 8 };
 
         Slots() : m_size(0) {}
         inline Slots(Slots const & other);
@@ -48,7 +54,7 @@ struct Rucksack
         reverse_iterator rend() { return reverse_iterator(begin()); }
         const_reverse_iterator rend() const { return const_reverse_iterator(begin()); }
         size_type size() const { return m_size; }
-        size_type max_size() const { return SLOT_COUNT; }
+        size_type max_size() const { return LARGE_CAPACITY; }
         reference operator[](size_type idx) { return reinterpret_cast<T *>(m_data)[idx]; }
         const_reference operator[](size_type idx) const { return reinterpret_cast<T const *>(m_data)[idx]; }
         T push_back(T value);
@@ -59,14 +65,7 @@ struct Rucksack
         inline void ResizeForUpgrade(u32 desired, T const & value);
 
         u32 m_size;
-        u32 m_data[(sizeof(T) * SLOT_COUNT + sizeof(u32) - 1) / sizeof(u32)];
-    };
-
-    enum
-    {
-        LEVEL_0,
-        LEVEL_1,
-        LEVEL_2,
+        u32 m_data[(sizeof(T) * LARGE_CAPACITY + sizeof(u32) - 1) / sizeof(u32)];
     };
 
     Rucksack();

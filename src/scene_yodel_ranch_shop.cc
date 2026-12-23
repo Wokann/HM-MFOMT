@@ -387,7 +387,7 @@ i32 YodelRanchShopSceneCore::Run()
     catalog.PushBack(4);
     catalog.PushBack(5);
 
-    bool owns_bell = save->farmer.rucksack.GetFirstSlotWithTool(ITEM_TOOL_BELL) != u32(-1);
+    bool owns_bell = save->farmer.rucksack.GetFirstSlotWithTool(ITEM_TOOL_BELL) != RUCKSACK_SLOT_NOT_FOUND;
     if (!save->farmer.held_tool.IsEmpty()) {
         Tool tool = save->farmer.held_tool.GetTool();
         if (tool.GetId() == ITEM_TOOL_BELL)

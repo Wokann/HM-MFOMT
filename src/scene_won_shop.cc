@@ -163,7 +163,7 @@ void WonShopSceneCore::Run()
         && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
         && save->farmer.held_item.GetArticle().GetId() == ITEM_ARTICLE_FRISBEE)
         sell_frisbee = false;
-    if (save->farmer.rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_FRISBEE) != -1)
+    if (save->farmer.rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_FRISBEE) != RUCKSACK_SLOT_NOT_FOUND)
         sell_frisbee = false;
     if (save->farm.farm_house.GetShelf() != nullptr
         && save->farm.farm_house.GetShelf()->GetFirstSlotWith(ITEM_ARTICLE_FRISBEE) != -1)
