@@ -168,13 +168,9 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
 
         // DISPCNT and the later blend write both take the display address in r5.
         register HardwareDisplayState * target asm("r5");
-        u32 window_bits = EnableWindow0;
         {
-            u32 flags = DISPCNT_BG0_ON << layer;
-            // Keep the DISPCNT mask and its copy in separate registers.
-            u32 mask = window_bits;
-            asm ("" : "+r"(window_bits), "+r"(mask));
-            flags |= mask;
+            // Form the halfword mask before loading the display address.
+            u16 const & flags = static_cast<u16 const &>((DISPCNT_BG0_ON << layer) | EnableWindow0);
             target = display;
             target->registers.control.dispcnt |= flags;
         }
@@ -238,7 +234,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         upload_mode = presentation.mode;
         if (upload_mode == 2) {
             display->registers.window_inside |= WindowBlend;
-            window_bits = background_mask | (1u << 6)
+            u32 const window_bits = background_mask | (1u << 6)
                 | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);
             // Publish BLDCNT and BLDALPHA in one word for the display transfer.
             target = display;
