@@ -10,6 +10,7 @@
 #include "rucksack.hh"
 #include "prelude.h"
 #include "scene_blacksmith_upgrade.hh"
+#include "shop_common.hh"
 #include "game_state.hh"
 #include "game_menu_panels.hh"
 
@@ -260,19 +261,8 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    blend.Begin(0x889, 1, 1);
+    blend.Begin(SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&state)->Append(blend.object);
-    enum Phase {
-        SELECT_ITEMS,
-        CHECK_EXPERIENCE,
-        DISPLAY_WORK_ORDER,
-        DISPLAY_CONFIRMATION,
-        WAIT_FOR_ANSWER,
-        CLOSE_MESSAGE,
-        LEAVE_WITH_ORDER,
-        LEAVE_WITHOUT_ORDER
-    };
-
     i32 price = 0;
     u32 days = 0;
     u32 tool_id = ITEM_TOOL_NONE;
@@ -296,7 +286,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             UpdateMenuSpriteRendering(ore_sprite.Get());
 
         switch (phase) {
-        case SELECT_ITEMS: {
+        case BLACKSMITH_UPGRADE_SELECT_ITEMS: {
             if (static_cast<u8>(GetHardwareRepeatedKeys(&state) & DPAD_UP)) {
                 cursor->MoveUp();
                 music.Start(AUDIO_SFX_MENU_CURSOR);
@@ -330,7 +320,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                 SetUiWindowText(&ui, gText_BlacksmithUpgrade_SelectTool);
                                 ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                 music.Start(AUDIO_SFX_ERROR);
-                                phase = CLOSE_MESSAGE;
+                                phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                             }
                         } else if (selection == 0) {
                             if (!held_tool->IsEmpty()) {
@@ -339,7 +329,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                         SetUiWindowText(&ui, gText_BlacksmithUpgrade_CursedTool);
                                         ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_ANGRY);
                                         music.Start(AUDIO_SFX_ERROR);
-                                        phase = CLOSE_MESSAGE;
+                                        phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                     } else {
                                         sprite->Show(cursor->selection, 0);
                                         if ((held_tool->GetTool().GetId() & 7) == 0) {
@@ -352,13 +342,13 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                         SetUiWindowText(&ui, gText_BlacksmithUpgrade_SelectOre);
                                         ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                         music.Start(AUDIO_SFX_MENU_CONFIRM);
-                                        phase = CLOSE_MESSAGE;
+                                        phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                     }
                                 } else {
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_CannotUpgradeTool);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                     music.Start(AUDIO_SFX_ERROR);
-                                    phase = CLOSE_MESSAGE;
+                                    phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                 }
                             }
                         } else if (!rucksack->GetToolAt(GetItemIndex(selection, 0)).IsEmpty()) {
@@ -369,7 +359,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_CursedTool);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                     music.Start(AUDIO_SFX_ERROR);
-                                    phase = CLOSE_MESSAGE;
+                                    phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                 } else {
                                     sprite->Show(cursor->selection, 0);
                                     if ((rucksack->GetToolAt(GetItemIndex(slot, 0)).GetTool().GetId() & 7) == 0) {
@@ -382,13 +372,13 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_SelectOre);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                     music.Start(AUDIO_SFX_MENU_CONFIRM);
-                                    phase = CLOSE_MESSAGE;
+                                    phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                 }
                             } else {
                                 SetUiWindowText(&ui, gText_BlacksmithUpgrade_CannotUpgradeTool);
                                 ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                 music.Start(AUDIO_SFX_ERROR);
-                                phase = CLOSE_MESSAGE;
+                                phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                             }
                         }
                     } else {
@@ -407,7 +397,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_InvalidUpgradeOre);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                     music.Start(AUDIO_SFX_ERROR);
-                                    phase = CLOSE_MESSAGE;
+                                    phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                 }
                             } else if (selection == 9) {
                                 if (!IsHeldItemEmpty(held_item)) {
@@ -417,12 +407,12 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                         ore_sprite->Show(cursor->selection, 0);
                                         ore_id = held_item->GetArticle().GetId();
                                         music.Start(AUDIO_SFX_MENU_CONFIRM);
-                                        phase = CHECK_EXPERIENCE;
+                                        phase = BLACKSMITH_UPGRADE_CHECK_EXPERIENCE;
                                     } else {
                                         SetUiWindowText(&ui, gText_BlacksmithUpgrade_InvalidUpgradeOre);
                                         ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                         music.Start(AUDIO_SFX_ERROR);
-                                        phase = CLOSE_MESSAGE;
+                                        phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                     }
                                 }
                             } else if (!rucksack->GetItemAt(GetItemIndex(selection, 0)).IsEmpty()) {
@@ -436,12 +426,12 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                         GetItemIndex(ore_sprite->GetHighlightedSlot(), 0))
                                         .GetArticle().GetId();
                                     music.Start(AUDIO_SFX_MENU_CONFIRM);
-                                    phase = CHECK_EXPERIENCE;
+                                    phase = BLACKSMITH_UPGRADE_CHECK_EXPERIENCE;
                                 } else {
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_InvalidUpgradeOre);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                     music.Start(AUDIO_SFX_ERROR);
-                                    phase = CLOSE_MESSAGE;
+                                    phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                 }
                             }
                         }
@@ -455,7 +445,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                     } else {
                         ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                         SetUiWindowText(&ui, gText_BlacksmithUpgrade_CannotChangeMind);
-                        phase = LEAVE_WITHOUT_ORDER;
+                        phase = BLACKSMITH_UPGRADE_LEAVE_WITHOUT_ORDER;
                     }
                 }
             }
@@ -463,7 +453,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                 UpdateDescription(cursor->selection);
             break;
         }
-        case CHECK_EXPERIENCE: {
+        case BLACKSMITH_UPGRADE_CHECK_EXPERIENCE: {
             u32 needed = 0;
             i32 experience_slot = Farmer::TOOL_SLOT_SICKLE;
             switch (tool_id >> 3) {
@@ -505,29 +495,29 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                 SetUiWindowText(&ui, gText_BlacksmithUpgrade_InsufficientExperience);
                 ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                 ore_sprite->Hide();
-                phase = CLOSE_MESSAGE;
+                phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
             } else {
                 switch (CompareUpgradeLevel(tool_id, ore_id)) {
                 case 1:
                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_AlreadyUpgradedWithOre);
                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                     ore_sprite->Hide();
-                    phase = CLOSE_MESSAGE;
+                    phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                     break;
                 case 2:
                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_DowngradeConfirmation);
                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                     confirm_downgrade = true;
-                    phase = DISPLAY_CONFIRMATION;
+                    phase = BLACKSMITH_UPGRADE_DISPLAY_CONFIRMATION;
                     break;
                 case 3:
-                    phase = DISPLAY_WORK_ORDER;
+                    phase = BLACKSMITH_UPGRADE_DISPLAY_WORK_ORDER;
                     break;
                 }
             }
             break;
         }
-        case DISPLAY_WORK_ORDER: {
+        case BLACKSMITH_UPGRADE_DISPLAY_WORK_ORDER: {
             switch (ore_id) {
             case ITEM_ARTICLE_COPPER:
                 price = 1000;
@@ -578,29 +568,29 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                 char const * const & text = gText_BlacksmithUpgrade_InsufficientGold;
                 warning += text;
                 ore_sprite->Hide();
-                phase = CLOSE_MESSAGE;
+                phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
             } else {
-                phase = DISPLAY_CONFIRMATION;
+                phase = BLACKSMITH_UPGRADE_DISPLAY_CONFIRMATION;
             }
             SetUiWindowText(&ui, work_order_description);
             ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
             break;
         }
-        case DISPLAY_CONFIRMATION:
+        case BLACKSMITH_UPGRADE_DISPLAY_CONFIRMATION:
             if (ui_update_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&ui);
                 SetUiWindowChoices(&ui, gText_BlacksmithUpgrade_ResultYes,
                     gText_BlacksmithUpgrade_ResultNo, nullptr, nullptr, nullptr, nullptr, nullptr);
-                phase = WAIT_FOR_ANSWER;
+                phase = BLACKSMITH_UPGRADE_WAIT_FOR_ANSWER;
             }
             break;
-        case WAIT_FOR_ANSWER:
+        case BLACKSMITH_UPGRADE_WAIT_FOR_ANSWER:
             if (ui_update_state == UI_WINDOW_READY) {
                 switch (ui.GetChoiceResult()) {
                 case 1:
                     if (confirm_downgrade) {
                         confirm_downgrade = false;
-                        phase = DISPLAY_WORK_ORDER;
+                        phase = BLACKSMITH_UPGRADE_DISPLAY_WORK_ORDER;
                     } else {
                         if (sprite->GetHighlightedSlot() == 0)
                             held_tool->SubtractAmount(1);
@@ -611,29 +601,29 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                             tool_id = (tool_id >> 3) * 8;
                         // Fetch the fade object before loading the step on the order path.
                         HardwareBlendObject * fade = blend.object;
-                        i16 step = 0x889;
+                        i16 step = SHOP_FADE_STEP;
                         fade->blend.End(step, 1, 1);
                         GetHardwareCommandList(&state)->Append(blend.object);
-                        phase = LEAVE_WITH_ORDER;
+                        phase = BLACKSMITH_UPGRADE_LEAVE_WITH_ORDER;
                     }
                     break;
                 case 2:
                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_CannotChangeMind);
                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                     ore_sprite->Hide();
-                    phase = CLOSE_MESSAGE;
+                    phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                     break;
                 }
             }
             break;
-        case CLOSE_MESSAGE:
+        case BLACKSMITH_UPGRADE_CLOSE_MESSAGE:
             if (ui_update_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&ui);
                 UpdateDescription(cursor->selection);
-                phase = SELECT_ITEMS;
+                phase = BLACKSMITH_UPGRADE_SELECT_ITEMS;
             }
             break;
-        case LEAVE_WITH_ORDER: {
+        case BLACKSMITH_UPGRADE_LEAVE_WITH_ORDER: {
             if (!blend.IsQueued()) {
                 SceneTransitionOwner result(new BlacksmithShopTransition(continuation, save,
                     has_purchased, tool_id, ore_id, price, days));
@@ -641,10 +631,10 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             }
             // Fall through while the blend is still queued.
         }
-        case LEAVE_WITHOUT_ORDER:
+        case BLACKSMITH_UPGRADE_LEAVE_WITHOUT_ORDER:
             if (ui_update_state == UI_WINDOW_READY && !blend.IsQueued()) {
                 finished = true;
-                i16 step = 0x889;
+                i16 step = SHOP_FADE_STEP;
                 blend.End(step, 1, 1);
                 GetHardwareCommandList(&state)->Append(blend.object);
             }

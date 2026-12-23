@@ -8,6 +8,15 @@ struct GameStateSaveImage;
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
 
+enum SpecialMerchantShopPhase {
+    SPECIAL_MERCHANT_BROWSE,
+    SPECIAL_MERCHANT_BUY_ONE,
+    SPECIAL_MERCHANT_WAIT_FOR_RECEIPT,
+    SPECIAL_MERCHANT_WAIT_FOR_DIALOG,
+    SPECIAL_MERCHANT_CHOOSE_QUANTITY,
+    SPECIAL_MERCHANT_LEAVE,
+};
+
 #pragma interface "scene_special_merchant_shop.hh"
 
 struct SpecialMerchantShopSceneCore;

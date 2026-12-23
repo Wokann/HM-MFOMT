@@ -47,15 +47,6 @@ void BeachCafeShopSceneCore::UpdateDescription(u32 selection)
 
 namespace {
 
-enum { BeachCafeFadeStep = 0x889 };
-
-enum BeachCafePhase {
-    BEACH_CAFE_SELECTING,
-    BEACH_CAFE_DIALOGUE,
-    BEACH_CAFE_CHARGE_ORDER,
-    BEACH_CAFE_CLOSING
-};
-
 typedef ShopScreenList<u32, 40> ShopCatalog;
 
 }
@@ -124,8 +115,8 @@ void BeachCafeShopSceneCore::Run()
                 this->rows.PushBack(work.row);
                 {
                     ScrollBufferRow * rows = this->scroll->rows.first;
-                    u16 * destination = &rows[row_index].tiles[25];
-                    ::DrawMenuDecimal(selected_entry->price, destination, 160, 0, 32);
+                    u16 * destination = &rows[row_index].tiles[SHOP_PRICE_COLUMN];
+                    ::DrawMenuDecimal(selected_entry->price, destination, SHOP_PRICE_FIRST_TILE, 0, 32);
                 }
                 Fill2DGfxTilemapRect(&this->scroll->rows[row_index].tiles[26],
                     32, 2, 2, 0, 32);
@@ -148,7 +139,7 @@ void BeachCafeShopSceneCore::Run()
     BlendPointer * blend_slot = new (shared_slot) BlendPointer;
     // Form the pointer slot before assigning the blend object to it.
     *blend_slot = blend;
-    blend->Begin(BeachCafeFadeStep, 1, 1);
+    blend->Begin(SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&this->state)->Append(*blend_slot);
     bool closing = false;
     {
@@ -272,7 +263,7 @@ void BeachCafeShopSceneCore::Run()
                 if (this->dialog_state == UI_WINDOW_READY)
                 {
                     closing = true;
-                    active_blend->blend.End(BeachCafeFadeStep, 1, 1);
+                    active_blend->blend.End(SHOP_FADE_STEP, 1, 1);
                     GetHardwareCommandList(&this->state)->Append(active_blend);
                 }
                 break;

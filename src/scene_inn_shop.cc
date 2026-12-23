@@ -42,50 +42,21 @@ void InnShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-namespace {
-
-enum InnMenuSlot {
-    InnWater,
-    InnBoxLunch,
-    InnSalad,
-    InnApplePie,
-    InnCheeseCake,
-    InnCookies,
-    InnGrapeJuice,
-    InnPineappleJuice,
-    InnMilk,
-};
-
-enum InnShopPhase {
-    BrowseMenu,
-    ShowOrderNotice,
-    PayForOrder,
-    LeaveInnShop,
-};
-
-enum {
-    LastLunchHour = 17,
-    PriceFirstTile = 160,
-    InnFadeStep = 0x889,
-};
-
-} // namespace
-
 void InnShopSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
-    catalog.PushBack(InnWater);
-    if (save->clock.calendar.time.clock_hour <= LastLunchHour) {
-        catalog.PushBack(InnBoxLunch);
-        catalog.PushBack(InnSalad);
-        catalog.PushBack(InnApplePie);
-        catalog.PushBack(InnCheeseCake);
-        catalog.PushBack(InnCookies);
+    catalog.PushBack(INN_WATER);
+    if (save->clock.calendar.time.clock_hour <= INN_LAST_LUNCH_HOUR) {
+        catalog.PushBack(INN_BOX_LUNCH);
+        catalog.PushBack(INN_SALAD);
+        catalog.PushBack(INN_APPLE_PIE);
+        catalog.PushBack(INN_CHEESE_CAKE);
+        catalog.PushBack(INN_COOKIES);
     } else {
-        catalog.PushBack(InnGrapeJuice);
-        catalog.PushBack(InnPineappleJuice);
-        catalog.PushBack(InnMilk);
+        catalog.PushBack(INN_GRAPE_JUICE);
+        catalog.PushBack(INN_PINEAPPLE_JUICE);
+        catalog.PushBack(INN_MILK);
     }
 
     ShopScreenRow row;
@@ -136,8 +107,8 @@ void InnShopSceneCore::Run()
                 rows.PushBack(row);
             }
 
-            u16 * price_tile = &scroll->rows[tile_row][25];
-            DrawMenuDecimal(selected->price, price_tile, PriceFirstTile, 0, 32);
+            u16 * price_tile = &scroll->rows[tile_row][SHOP_PRICE_COLUMN];
+            DrawMenuDecimal(selected->price, price_tile, SHOP_PRICE_FIRST_TILE, 0, 32);
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
             tile_row += 2;
             // Retain the catalog cursor across the tilemap calls.
@@ -158,7 +129,7 @@ void InnShopSceneCore::Run()
     HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
     BlendPointer * owner = new (preview_storage) BlendPointer;
     *owner = fade;
-    BeginHardwareBlend(&fade->blend, InnFadeStep, 1, 1);
+    BeginHardwareBlend(&fade->blend, SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&state)->Append(*owner);
 
     bool closing = false;
@@ -177,7 +148,7 @@ void InnShopSceneCore::Run()
             }
 
             switch (phase) {
-            case BrowseMenu:
+            case INN_BROWSE_MENU:
                 if (previous_selected_row != static_cast<i32>(selected_row))
                     UpdateDescription(selected_row);
                 if (confirm_ready) {
@@ -192,7 +163,7 @@ void InnShopSceneCore::Run()
                         affordable = true;
 
                     if (affordable) {
-                        phase = PayForOrder;
+                        phase = INN_PAY_FOR_ORDER;
                         ShopMealOrder * purchase = new ShopMealOrder;
                         order = purchase;
 
@@ -211,30 +182,30 @@ void InnShopSceneCore::Run()
                     } else {
                         SetShopMessageText(this, gText_InnShop_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_DOUG_ANGRY);
-                        phase = ShowOrderNotice;
+                        phase = INN_SHOW_ORDER_NOTICE;
                     }
                 } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                     SetShopMessageText(this, gText_InnShop_NoOrder);
                     dialog.ShowPortrait(TALK_PORTRAIT_DOUG_NORMAL);
-                    phase = LeaveInnShop;
+                    phase = INN_LEAVE;
                 }
                 previous_selected_row = selected_row;
                 UpdateShopInputState(this, menu->Size());
                 break;
 
-            case ShowOrderNotice:
+            case INN_SHOW_ORDER_NOTICE:
                 if (dialog_state == UI_WINDOW_READY) {
                     if (has_ordered) {
-                        phase = LeaveInnShop;
+                        phase = INN_LEAVE;
                     } else {
                         HideUiWindowPortrait(&dialog);
-                        phase = BrowseMenu;
+                        phase = INN_BROWSE_MENU;
                         previous_selected_row = -1;
                     }
                 }
                 break;
 
-            case PayForOrder: {
+            case INN_PAY_FOR_ORDER: {
                 ShopMealMenuEntry * paid = &offer;
                 u32 index = (*menu)[selected_row];
                 *paid = gInnShopMenu[index];
@@ -246,14 +217,14 @@ void InnShopSceneCore::Run()
                 DrawShopMoney(this);
                 SetShopMessageText(this, gText_InnShop_OrderComplete);
                 dialog.ShowPortrait(TALK_PORTRAIT_DOUG_HAPPY);
-                phase = ShowOrderNotice;
+                phase = INN_SHOW_ORDER_NOTICE;
                 break;
             }
 
-            case LeaveInnShop:
+            case INN_LEAVE:
                 if (dialog_state == UI_WINDOW_READY) {
                     closing = true;
-                    EndHardwareBlend(&active->blend, InnFadeStep, 1, 1);
+                    EndHardwareBlend(&active->blend, SHOP_FADE_STEP, 1, 1);
                     GetHardwareCommandList(&state)->Append(*active_slot);
                 }
                 break;

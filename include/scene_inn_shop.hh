@@ -7,6 +7,29 @@
 
 struct GameStateSaveImage;
 
+enum InnMenuSlot {
+    INN_WATER,
+    INN_BOX_LUNCH,
+    INN_SALAD,
+    INN_APPLE_PIE,
+    INN_CHEESE_CAKE,
+    INN_COOKIES,
+    INN_GRAPE_JUICE,
+    INN_PINEAPPLE_JUICE,
+    INN_MILK,
+};
+
+enum InnShopPhase {
+    INN_BROWSE_MENU,
+    INN_SHOW_ORDER_NOTICE,
+    INN_PAY_FOR_ORDER,
+    INN_LEAVE,
+};
+
+enum {
+    INN_LAST_LUNCH_HOUR = 17,
+};
+
 #pragma interface "scene_inn_shop.hh"
 
 struct InnShopSceneCore;

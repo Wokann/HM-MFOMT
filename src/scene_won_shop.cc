@@ -17,12 +17,6 @@
 #include "gbaio.h"
 #include "decimal_text.hh"
 
-#define WON_SHOP_PHASE_BROWSE                 0
-#define WON_SHOP_PHASE_AFTER_PURCHASE         1
-#define WON_SHOP_PHASE_RETURN_AFTER_MESSAGE   2
-#define WON_SHOP_PHASE_CHOOSE_QUANTITY        3
-#define WON_SHOP_PHASE_LEAVE_AFTER_MESSAGE    4
-
 WonShopSceneCore::WonShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image)
 {
@@ -133,7 +127,7 @@ i32 WonShopSceneCore::DrawCatalog()
                 rows.PushBack(row);
             }
 
-            DrawMenuDecimal(entry.price, &scroll->rows[tile_row][25], 160, 0, 32);
+            DrawMenuDecimal(entry.price, &scroll->rows[tile_row][SHOP_PRICE_COLUMN], SHOP_PRICE_FIRST_TILE, 0, 32);
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
             tile_row += 2;
             ++item_index;
@@ -201,7 +195,7 @@ void WonShopSceneCore::Run()
     }
     HardwareBlendOwner fade(new HardwareBlendObject(
         GetHardwareDisplayState(&state)));
-    const i16 fade_step = 0x889;
+    const i16 fade_step = SHOP_FADE_STEP;
     fade.Begin(fade_step, 1, 1);
     GetHardwareCommandList(&state)->Append(fade.object);
 
@@ -273,7 +267,7 @@ void WonShopSceneCore::Run()
                             i32 current_index = catalog[selected_row];
                             bool const is_article = (current_index <= 2);
                             if (!is_article) {
-                                quantity_selector.Configure(price, available, 5);
+                                quantity_selector.Configure(price, available, SHOP_QUANTITY_SELECTOR_COLUMN);
                                 phase = WON_SHOP_PHASE_CHOOSE_QUANTITY;
                                 Tool tool(entry.item_id);
                                 description.Clear();

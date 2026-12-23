@@ -25,29 +25,6 @@
 #include "game_state.hh"
 #include <algorithm>
 
-enum PoultryShopPhase {
-    POULTRY_BROWSE,
-    POULTRY_SELL,
-    POULTRY_QUANTITY,
-    POULTRY_BUY_CHICKEN,
-    POULTRY_NAMED_CHICKEN,
-    POULTRY_PURCHASED,
-    POULTRY_MESSAGE,
-    POULTRY_SOLD,
-    POULTRY_CONFIRM_SALE,
-    POULTRY_CLOSE,
-    POULTRY_START_NAMING,
-};
-
-enum PoultryProduct {
-    POULTRY_PRODUCT_FEED,
-    POULTRY_PRODUCT_MEDICINE,
-    POULTRY_PRODUCT_BUY,
-    POULTRY_PRODUCT_SELL,
-    POULTRY_PRODUCT_SALE_ROW,
-    POULTRY_PRODUCT_COUNT
-};
-
 PoultryFarmShopSceneCore::PoultryFarmShopSceneCore(GameStateSaveImage * image, u32 resume_mode)
     : ShopScreenCore(image), phase(resume_mode == 0 ? POULTRY_BROWSE : POULTRY_NAMED_CHICKEN), has_purchased(0),
       description(gText_PoultryShop_PageBreak)
@@ -95,7 +72,8 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
             }
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id), 12, 2, 0, 32);
             if (catalog[index] <= 2) {
-                DrawMenuDecimal(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
+                DrawMenuDecimal(item.price, &scroll->rows[tile_row][SHOP_PRICE_COLUMN],
+                    SHOP_PRICE_FIRST_TILE, 0, 32);
                 Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
             }
             tile_row += 2;
@@ -324,7 +302,7 @@ i32 PoultryFarmShopSceneCore::Run()
     }
     PoultryShopOrder order(new HardwareBlendObject(GetHardwareDisplayState(&state)));
 
-    order.blend.Begin(0x889, 1, 1);
+    order.blend.Begin(SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&state)->Append(order.blend.object);
     bool closing = false;
     u32 available;
@@ -358,7 +336,7 @@ i32 PoultryFarmShopSceneCore::Run()
                             break;
                         }
                         available = Coop::MAX_STORED_BUSHELS - save->farm.coop.GetStoredBushelCount();
-                        quantity_selector.Configure(product.price, available, 5);
+                        quantity_selector.Configure(product.price, available, SHOP_QUANTITY_SELECTOR_COLUMN);
                         char number[SHOP_QUANTITY_BUFFER_SIZE];
                         FormatMenuDecimal(save->farm.coop.GetStoredBushelCount(), number, SHOP_QUANTITY_DIGITS);
                         Article article(order.entry.code);
@@ -405,7 +383,7 @@ i32 PoultryFarmShopSceneCore::Run()
                         purchase_description.Clear();
                         AppendPoultryStock(purchase_description, tool.GetName(), number);
                         SetShopDescriptionText(this, purchase_description);
-                        quantity_selector.Configure(order.entry.price, available, 5);
+                        quantity_selector.Configure(order.entry.price, available, SHOP_QUANTITY_SELECTOR_COLUMN);
                         phase = POULTRY_QUANTITY;
                         break;
                     }
@@ -600,7 +578,7 @@ i32 PoultryFarmShopSceneCore::Run()
                     i32 result = save->farm.coop.InsertChicken(chicken);
                     HardwareBlendObject * fade = order.blend.object;
                     // Keep the fade receiver ahead of the step literal in the naming path.
-                    u32 step = 0x889;
+                    u32 step = SHOP_FADE_STEP;
                     fade->blend.End(step, 1, 1);
                     GetHardwareCommandList(&state)->Append(order.blend.object);
                     phase = POULTRY_START_NAMING;
@@ -673,7 +651,7 @@ i32 PoultryFarmShopSceneCore::Run()
             case POULTRY_CLOSE:
                 if (dialog_state == UI_WINDOW_READY && !order.blend.IsQueued()) {
                     closing = true;
-                    order.blend.End(0x889, 1, 1);
+                    order.blend.End(SHOP_FADE_STEP, 1, 1);
                     GetHardwareCommandList(&state)->Append(order.blend.object);
                 }
                 break;

@@ -30,29 +30,6 @@ CarpenterShopSceneCore::~CarpenterShopSceneCore()
 {
 }
 
-enum CarpenterShopProduct {
-    CARPENTER_BUY_LUMBER = 0,
-    CARPENTER_BUY_GOLDEN_LUMBER = 1,
-    CARPENTER_FIRST_HOUSE_EXTENSION = 2,
-    CARPENTER_SECOND_HOUSE_EXTENSION = 3,
-    CARPENTER_ADD_BATHTUB = 4,
-    CARPENTER_EXPAND_COOP = 5,
-    CARPENTER_EXPAND_BARN = 6,
-    CARPENTER_BUILD_TOWN_COTTAGE = 7,
-    CARPENTER_REMODEL_WINDOW = 8,
-    CARPENTER_REMODEL_DOGHOUSE = 9,
-    CARPENTER_REMODEL_MAILBOX = 10,
-    CARPENTER_WINDOW_WITH_SHUTTERS = 11,
-    CARPENTER_WINDOW_WITHOUT_SHUTTERS = 12,
-    CARPENTER_ROUND_WINDOW = 13,
-    CARPENTER_RED_DOGHOUSE = 14,
-    CARPENTER_BLUE_DOGHOUSE = 15,
-    CARPENTER_STRANGE_DOGHOUSE = 16,
-    CARPENTER_RED_MAILBOX = 17,
-    CARPENTER_BLUE_MAILBOX = 18,
-    CARPENTER_STRANGE_MAILBOX = 19,
-};
-
 i32 CarpenterShopSceneCore::DrawCatalog()
 {
     u32 * limit;
@@ -128,7 +105,8 @@ i32 CarpenterShopSceneCore::DrawCatalog()
             u32 index = catalog[i];
             *item = gCarpenterCatalog[index];
             if (index <= CARPENTER_BUY_GOLDEN_LUMBER) {
-                DrawMenuDecimal(item->gold_cost, &scroll->rows[tile_row][25], 0xA0, 0, 32);
+                DrawMenuDecimal(item->gold_cost, &scroll->rows[tile_row][SHOP_PRICE_COLUMN],
+                    SHOP_PRICE_FIRST_TILE, 0, 32);
                 Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
                 u16 icon;
                 if (catalog[i] == CARPENTER_BUY_LUMBER)
@@ -306,24 +284,9 @@ void CarpenterShopSceneCore::Run()
     }
 
     CarpenterShopSelection selection(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    i16 const fade_step = 0x889;
+    i16 const fade_step = SHOP_FADE_STEP;
     selection.fade.Begin(fade_step, 1, 1);
     GetHardwareCommandList(&state)->Append(selection.fade.object);
-
-    enum {
-        SELECT_PRODUCT,
-        SELECT_REMODEL,
-        CHOOSE_QUANTITY,
-        CLOSE_MAIN_MESSAGE,
-        CLOSE_REMODEL_MESSAGE,
-        REBUILD_MAIN_CATALOG,
-        OFFER_CONSTRUCTION,
-        CONFIRM_CONSTRUCTION,
-        OFFER_REMODEL,
-        CONFIRM_REMODEL,
-        OFFER_MORE,
-        LEAVE_SHOP
-    };
 
     // Reuse the balance across the purchase and construction checks.
     u32 balance;
@@ -342,7 +305,7 @@ void CarpenterShopSceneCore::Run()
             return;
 
         switch (phase) {
-        case SELECT_PRODUCT:
+        case CARPENTER_SELECT_PRODUCT:
             if (previous_selected_row != static_cast<i32>(selected_row))
                 UpdateDescription(catalog[selected_row]);
             previous_selected_row = selected_row;
@@ -366,14 +329,14 @@ void CarpenterShopSceneCore::Run()
                     if (insufficient) {
                         SetShopMessageText(this, gText_Carpenter_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = CLOSE_MAIN_MESSAGE;
+                        phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                     } else if (game->farm.GetStoredLumberCount() >= Farm::MAX_STORED_LUMBER) {
                         SetShopMessageText(this, gText_Carpenter_LumberBinFull);
-                        phase = CLOSE_MAIN_MESSAGE;
+                        phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                     } else {
                         space = Farm::MAX_STORED_LUMBER - save->farm.GetStoredLumberCount();
-                        quantity_selector.Configure(entry->gold_cost, space, 5);
-                        phase = CHOOSE_QUANTITY;
+                        quantity_selector.Configure(entry->gold_cost, space, SHOP_QUANTITY_SELECTOR_COLUMN);
+                        phase = CARPENTER_CHOOSE_QUANTITY;
                         FormatMenuDecimal(save->farm.GetStoredLumberCount(), quantity_text, SHOP_QUANTITY_DIGITS);
 
                         quantity_description[0] = terminator;
@@ -400,7 +363,7 @@ void CarpenterShopSceneCore::Run()
                     if (insufficient) {
                         SetShopMessageText(this, gText_Carpenter_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = CLOSE_MAIN_MESSAGE;
+                        phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                     } else {
                         u32 shelf_space = 0;
                         u32 empty_slots = game->farmer.rucksack.GetEmptyItemSlotCount();
@@ -412,10 +375,10 @@ void CarpenterShopSceneCore::Run()
                         if (space == 0) {
                             SetShopMessageText(this, gText_Carpenter_EquipmentFull);
                             dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                            phase = CLOSE_MAIN_MESSAGE;
+                            phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                         } else {
-                            quantity_selector.Configure(entry->gold_cost, space, 5);
-                            phase = CHOOSE_QUANTITY;
+                            quantity_selector.Configure(entry->gold_cost, space, SHOP_QUANTITY_SELECTOR_COLUMN);
+                            phase = CARPENTER_CHOOSE_QUANTITY;
                             u32 held_one = 0;
                             u32 owned_shelf = 0;
 
@@ -447,7 +410,7 @@ void CarpenterShopSceneCore::Run()
                     if (save->npcs.gotz.GetConstruction() != Gotz::CONSTRUCTION_NONE) {
                         SetShopMessageText(this, gText_Carpenter_CannotAcceptAnotherJob);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = CLOSE_MAIN_MESSAGE;
+                        phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                     } else {
                         game = save;
                         balance = game->money_account.GetBalance();
@@ -455,15 +418,15 @@ void CarpenterShopSceneCore::Run()
                         if (insufficient) {
                             SetShopMessageText(this, gText_Carpenter_InsufficientGold);
                             dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                            phase = CLOSE_MAIN_MESSAGE;
+                            phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                         } else if (game->farm.GetStoredLumberCount() < entry->lumber_cost) {
                             SetShopMessageText(this, gText_Carpenter_InsufficientLumber);
                             dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                            phase = CLOSE_MAIN_MESSAGE;
+                            phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                         } else {
                             SetShopMessageText(this, gText_Carpenter_ThreeDayConfirmation);
                             dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                            phase = OFFER_CONSTRUCTION;
+                            phase = CARPENTER_OFFER_CONSTRUCTION;
                         }
                     }
                     break;
@@ -472,7 +435,7 @@ void CarpenterShopSceneCore::Run()
                     if (save->npcs.gotz.GetConstruction() != Gotz::CONSTRUCTION_NONE) {
                         SetShopMessageText(this, gText_Carpenter_CannotAcceptAnotherJob);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = CLOSE_MAIN_MESSAGE;
+                        phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                     } else {
                         ClearScrollBuffer(scroll.Get());
                         row_count = DrawRemodelChoices(CARPENTER_REMODEL_WINDOW);
@@ -484,7 +447,7 @@ void CarpenterShopSceneCore::Run()
                         remodel_catalog.PushBack(CARPENTER_ROUND_WINDOW);
                         selected_row = 0;
                         previous_selected_row = -1;
-                        phase = SELECT_REMODEL;
+                        phase = CARPENTER_SELECT_REMODEL;
                     }
                     break;
 
@@ -492,7 +455,7 @@ void CarpenterShopSceneCore::Run()
                     if (save->npcs.gotz.GetConstruction() != Gotz::CONSTRUCTION_NONE) {
                         SetShopMessageText(this, gText_Carpenter_CannotAcceptAnotherJob);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = CLOSE_MAIN_MESSAGE;
+                        phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                     } else {
                         ClearScrollBuffer(scroll.Get());
                         row_count = DrawRemodelChoices(CARPENTER_REMODEL_DOGHOUSE);
@@ -504,7 +467,7 @@ void CarpenterShopSceneCore::Run()
                         remodel_catalog.PushBack(CARPENTER_STRANGE_DOGHOUSE);
                         selected_row = 0;
                         previous_selected_row = -1;
-                        phase = SELECT_REMODEL;
+                        phase = CARPENTER_SELECT_REMODEL;
                     }
                     break;
 
@@ -512,7 +475,7 @@ void CarpenterShopSceneCore::Run()
                     if (save->npcs.gotz.GetConstruction() != Gotz::CONSTRUCTION_NONE) {
                         SetShopMessageText(this, gText_Carpenter_CannotAcceptAnotherJob);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = CLOSE_MAIN_MESSAGE;
+                        phase = CARPENTER_CLOSE_MAIN_MESSAGE;
                     } else {
                         ClearScrollBuffer(scroll.Get());
                         row_count = DrawRemodelChoices(CARPENTER_REMODEL_MAILBOX);
@@ -524,7 +487,7 @@ void CarpenterShopSceneCore::Run()
                         remodel_catalog.PushBack(CARPENTER_STRANGE_MAILBOX);
                         selected_row = 0;
                         previous_selected_row = -1;
-                        phase = SELECT_REMODEL;
+                        phase = CARPENTER_SELECT_REMODEL;
                     }
                     break;
                 }
@@ -534,11 +497,11 @@ void CarpenterShopSceneCore::Run()
                 else
                     SetShopMessageText(this, gText_Carpenter_AreYouSureNow);
                 dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                phase = LEAVE_SHOP;
+                phase = CARPENTER_LEAVE_SHOP;
             }
             break;
 
-        case SELECT_REMODEL:
+        case CARPENTER_SELECT_REMODEL:
             if (previous_selected_row != static_cast<i32>(selected_row))
                 UpdateDescription(remodel_catalog[selected_row]);
             previous_selected_row = selected_row;
@@ -595,7 +558,7 @@ void CarpenterShopSceneCore::Run()
                 if (same_style) {
                     SetShopMessageText(this, gText_Carpenter_SameCurrentShape);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                    phase = CLOSE_REMODEL_MESSAGE;
+                    phase = CARPENTER_CLOSE_REMODEL_MESSAGE;
                 } else {
                     CarpenterCatalogEntry * entry = &selection.entry;
                     *entry = gCarpenterCatalog[remodel_catalog[selected_row]];
@@ -607,28 +570,28 @@ void CarpenterShopSceneCore::Run()
                     if (insufficient) {
                         SetShopMessageText(this, gText_Carpenter_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = CLOSE_REMODEL_MESSAGE;
+                        phase = CARPENTER_CLOSE_REMODEL_MESSAGE;
                     } else if (game->farm.GetStoredLumberCount() < entry->lumber_cost) {
                         SetShopMessageText(this, gText_Carpenter_InsufficientLumber);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = CLOSE_REMODEL_MESSAGE;
+                        phase = CARPENTER_CLOSE_REMODEL_MESSAGE;
                     } else {
                         SetShopMessageText(this, gText_Carpenter_ThreeDayConfirmation);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                        phase = OFFER_REMODEL;
+                        phase = CARPENTER_OFFER_REMODEL;
                     }
                 }
             } else if (static_cast<u16>(GetHardwarePressedKeys(&state) & B_BUTTON)) {
                 ClearScrollBuffer(scroll.Get());
                 row_count = DrawCatalog();
                 RepositionCarpenterCatalog(this, row_count);
-                phase = SELECT_PRODUCT;
+                phase = CARPENTER_SELECT_PRODUCT;
                 selected_row = 0;
                 previous_selected_row = -1;
             }
             break;
 
-        case CHOOSE_QUANTITY:
+        case CARPENTER_CHOOSE_QUANTITY:
             if (GetHardwarePressedKeys(&state) & A_BUTTON) {
                 u32 quantity = quantity_selector.GetQuantity();
                 bool all_to_shelf = true;
@@ -671,40 +634,40 @@ void CarpenterShopSceneCore::Run()
                 }
                 has_purchased = true;
                 dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                phase = OFFER_MORE;
+                phase = CARPENTER_OFFER_MORE;
                 if (save->farm.GetStoredLumberCount() == Farm::MAX_STORED_LUMBER && !lumber_bin_was_full) {
                     lumber_bin_was_full = true;
-                    phase = REBUILD_MAIN_CATALOG;
+                    phase = CARPENTER_REBUILD_MAIN_CATALOG;
                 }
             } else if (static_cast<u16>(GetHardwarePressedKeys(&state) & B_BUTTON)) {
                 quantity_selector.Hide();
-                phase = SELECT_PRODUCT;
+                phase = CARPENTER_SELECT_PRODUCT;
                 UpdateDescription(catalog[selected_row]);
             } else if (quantity_selector.IsActive()) {
                 quantity_selector.Update();
             }
             break;
 
-        case CLOSE_REMODEL_MESSAGE:
+        case CARPENTER_CLOSE_REMODEL_MESSAGE:
             if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
-                phase = SELECT_REMODEL;
+                phase = CARPENTER_SELECT_REMODEL;
                 previous_selected_row = -1;
             }
             break;
 
-        case CLOSE_MAIN_MESSAGE:
+        case CARPENTER_CLOSE_MAIN_MESSAGE:
             if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
-                phase = SELECT_PRODUCT;
+                phase = CARPENTER_SELECT_PRODUCT;
                 previous_selected_row = -1;
             }
             break;
 
-        case REBUILD_MAIN_CATALOG:
+        case CARPENTER_REBUILD_MAIN_CATALOG:
             if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
-                phase = SELECT_PRODUCT;
+                phase = CARPENTER_SELECT_PRODUCT;
 
                 ClearScrollBuffer(scroll.Get());
                 row_count = DrawCatalog();
@@ -714,7 +677,7 @@ void CarpenterShopSceneCore::Run()
             }
             break;
 
-        case OFFER_CONSTRUCTION:
+        case CARPENTER_OFFER_CONSTRUCTION:
             if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
                 if (catalog[selected_row] == CARPENTER_BUILD_TOWN_COTTAGE)
@@ -723,11 +686,11 @@ void CarpenterShopSceneCore::Run()
                 else
                     SetUiWindowChoices(&dialog, gText_Carpenter_Upgrade, gText_Carpenter_DontUpgrade,
                     nullptr, nullptr, nullptr, nullptr, nullptr);
-                phase = CONFIRM_CONSTRUCTION;
+                phase = CARPENTER_CONFIRM_CONSTRUCTION;
             }
             break;
 
-        case CONFIRM_CONSTRUCTION:
+        case CARPENTER_CONFIRM_CONSTRUCTION:
             if (dialog_state == UI_WINDOW_READY) {
                 switch (dialog.GetChoiceResult()) {
                 case 1: {
@@ -747,7 +710,7 @@ void CarpenterShopSceneCore::Run()
                     }
                     SetShopMessageText(this, gText_Carpenter_StartUpgradeTomorrow);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
-                    phase = OFFER_MORE;
+                    phase = CARPENTER_OFFER_MORE;
                     has_purchased = true;
                     break;
                 }
@@ -755,22 +718,22 @@ void CarpenterShopSceneCore::Run()
                 case 2:
                     SetShopMessageText(this, cancel_prompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                    phase = OFFER_MORE;
+                    phase = CARPENTER_OFFER_MORE;
                     break;
                 }
             }
             break;
 
-        case OFFER_REMODEL:
+        case CARPENTER_OFFER_REMODEL:
             if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
                 SetUiWindowChoices(&dialog, gText_Carpenter_Upgrade, gText_Carpenter_DontUpgrade,
                     nullptr, nullptr, nullptr, nullptr, nullptr);
-                phase = CONFIRM_REMODEL;
+                phase = CARPENTER_CONFIRM_REMODEL;
             }
             break;
 
-        case CONFIRM_REMODEL:
+        case CARPENTER_CONFIRM_REMODEL:
             if (dialog_state == UI_WINDOW_READY) {
                 switch (dialog.GetChoiceResult()) {
                 case 1: {
@@ -784,7 +747,7 @@ void CarpenterShopSceneCore::Run()
                         lumber_bin_was_full = false;
                     SetShopMessageText(this, gText_Carpenter_StartUpgradeTomorrow);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
-                    phase = REBUILD_MAIN_CATALOG;
+                    phase = CARPENTER_REBUILD_MAIN_CATALOG;
                     has_purchased = true;
                     break;
                 }
@@ -792,23 +755,23 @@ void CarpenterShopSceneCore::Run()
                 case 2:
                     SetShopMessageText(this, cancel_prompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                    phase = REBUILD_MAIN_CATALOG;
+                    phase = CARPENTER_REBUILD_MAIN_CATALOG;
                     break;
                 }
             }
             break;
 
-        case OFFER_MORE:
+        case CARPENTER_OFFER_MORE:
             if (dialog_state == UI_WINDOW_READY) {
                 SetShopMessageText(this, gText_Carpenter_NeedAnythingMore);
                 dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                phase = CLOSE_MAIN_MESSAGE;
+                phase = CARPENTER_CLOSE_MAIN_MESSAGE;
             }
             break;
 
-        case LEAVE_SHOP:
+        case CARPENTER_LEAVE_SHOP:
             if (dialog_state == UI_WINDOW_READY && !selection.fade.IsQueued()) {
-                phase = SELECT_PRODUCT;
+                phase = CARPENTER_SELECT_PRODUCT;
                 finished = true;
                 selection.fade.End(fade_step, 1, 1);
                 GetHardwareCommandList(&state)->Append(selection.fade.object);

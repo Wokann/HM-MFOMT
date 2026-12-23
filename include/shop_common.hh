@@ -14,6 +14,22 @@
 #include "obj_palette_pool.hh"
 #include "ui_text_rows.hh"
 
+enum {
+    SHOP_FIRST_ROW_Y = 40,
+    SHOP_SECOND_ROW_Y = 56,
+    SHOP_THIRD_ROW_Y = 72,
+    SHOP_FOURTH_ROW_Y = 88,
+    SHOP_ABOVE_FIRST_ROW_Y = 24,
+    SHOP_ROW_HEIGHT = 16,
+    SHOP_SCROLL_PIXELS_PER_FRAME = 4,
+    SHOP_SCROLL_FRAMES_PER_ROW = SHOP_ROW_HEIGHT / SHOP_SCROLL_PIXELS_PER_FRAME,
+    SHOP_VIEWPORT_HEIGHT = 160,
+    SHOP_PRICE_COLUMN = 25,
+    SHOP_PRICE_FIRST_TILE = 0xA0,
+    SHOP_QUANTITY_SELECTOR_COLUMN = 5,
+    SHOP_FADE_STEP = 0x889,
+};
+
 struct GameStateSaveImage;
 
 static inline DmaTransferDescriptor const & MakeShopTransfer(DmaTransferDescriptor & transfer,

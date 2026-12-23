@@ -9,6 +9,14 @@ struct GameStateSaveImage;
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
 
+enum WineryShopPhase {
+    WINERY_SHOP_PHASE_BROWSE_CATALOG,
+    WINERY_SHOP_PHASE_RETURN_AFTER_MESSAGE,
+    WINERY_SHOP_PHASE_AFTER_PURCHASE,
+    WINERY_SHOP_PHASE_CHOOSE_QUANTITY,
+    WINERY_SHOP_PHASE_LEAVE_AFTER_MESSAGE,
+};
+
 #pragma interface "scene_winery_shop.hh"
 
 struct WineryShopSceneCore;

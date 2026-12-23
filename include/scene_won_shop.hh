@@ -8,6 +8,14 @@
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
 
+enum WonShopPhase {
+    WON_SHOP_PHASE_BROWSE = 0,
+    WON_SHOP_PHASE_AFTER_PURCHASE = 1,
+    WON_SHOP_PHASE_RETURN_AFTER_MESSAGE = 2,
+    WON_SHOP_PHASE_CHOOSE_QUANTITY = 3,
+    WON_SHOP_PHASE_LEAVE_AFTER_MESSAGE = 4,
+};
+
 #pragma interface "scene_won_shop.hh"
 
 struct GameStateSaveImage;

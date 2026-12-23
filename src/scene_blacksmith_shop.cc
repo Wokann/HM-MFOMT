@@ -98,9 +98,9 @@ void BlacksmithShopSceneCore::DrawCatalog()
     u32 const label_width = BlacksmithShopLabelTiles::TileWidth;
     u32 const label_height = 2;
     u32 const map_stride = 32;
-    u32 const price_column = 25;
+    u32 const price_column = SHOP_PRICE_COLUMN;
     u32 const icon_column = 26;
-    u32 const price_tile = 0xA0;
+    u32 const price_tile = SHOP_PRICE_FIRST_TILE;
     u32 const icon_tile = 0x20;
     u32 const label_base = 0xD0;
     u32 offset = offsetof(BlacksmithShopSceneCore, label_tiles);
@@ -262,22 +262,6 @@ bool BlacksmithShopSceneCore::IsToolUnowned(u32 tool_id) const
     return unowned;
 }
 
-enum BlacksmithShopPhase {
-    BLACKSMITH_BROWSE,
-    BLACKSMITH_BUY_TOOL,
-    BLACKSMITH_AFTER_TOOL_PURCHASE,
-    BLACKSMITH_AFTER_DECLINING_ORDER,
-    BLACKSMITH_RETURN_TO_CATALOG,
-    BLACKSMITH_OFFER_CRAFT_ORDER,
-    BLACKSMITH_READ_CRAFT_CHOICE,
-    BLACKSMITH_UNUSED_PHASE,
-    BLACKSMITH_CHECK_UPGRADE_ITEMS,
-    BLACKSMITH_PLACE_UPGRADE_ORDER,
-    BLACKSMITH_FINISH_ORDER,
-    BLACKSMITH_CLOSE_SHOP,
-    BLACKSMITH_OPEN_UPGRADE_MENU,
-};
-
 u32 BlacksmithShopSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
@@ -309,7 +293,7 @@ u32 BlacksmithShopSceneCore::Run()
     HardwareDisplayRegisterValue control;
     GetHardwareDisplayState(&state)->SetBlendControl(control = BLDCNT_TGT1_ALL);
     HardwareBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    const i16 fade_step = 0x889;
+    const i16 fade_step = SHOP_FADE_STEP;
     fade.Begin(fade_step, 1, 1);
     GetHardwareCommandList(&state)->Append(fade.object);
 

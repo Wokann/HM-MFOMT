@@ -11,15 +11,6 @@
 #include "font_draw.hh"
 #include <iterator>
 
-enum SpecialMerchantShopPhase {
-    SPECIAL_MERCHANT_BROWSE,
-    SPECIAL_MERCHANT_BUY_ONE,
-    SPECIAL_MERCHANT_WAIT_FOR_RECEIPT,
-    SPECIAL_MERCHANT_WAIT_FOR_DIALOG,
-    SPECIAL_MERCHANT_CHOOSE_QUANTITY,
-    SPECIAL_MERCHANT_LEAVE,
-};
-
 SpecialMerchantShopSceneCore::SpecialMerchantShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image), phase(SPECIAL_MERCHANT_BROWSE), has_purchased(false), description()
 {
@@ -100,8 +91,8 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
             }
 
             u32 row_stride = 32;
-            u16 * const price_tile = &scroll->rows[tile_row][25];
-            DrawMenuDecimal(entry.price, price_tile, 0xA0, 0, row_stride);
+            u16 * const price_tile = &scroll->rows[tile_row][SHOP_PRICE_COLUMN];
+            DrawMenuDecimal(entry.price, price_tile, SHOP_PRICE_FIRST_TILE, 0, row_stride);
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, row_stride);
             tile_row += 2;
             // Keep the catalog cursor in a high register across both icon lookups.
@@ -150,7 +141,7 @@ void SpecialMerchantShopSceneCore::Run()
     UpdateDescription(catalog[selected_row]);
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    blend.Begin(0x889, 1, 1);
+    blend.Begin(SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&state)->Append(blend.object);
     u32 exiting = 0;
     SpecialMerchantShopCatalogEntry entry;
@@ -213,7 +204,7 @@ void SpecialMerchantShopSceneCore::Run()
                                 text += gText_SpecialMerchantShop_BlankLinePair;
                                 AppendShopOwnedQuantity(text, amount);
                                 SetShopDescriptionText(this, description);
-                                quantity_selector.Configure(entry.price, available, 5);
+                                quantity_selector.Configure(entry.price, available, SHOP_QUANTITY_SELECTOR_COLUMN);
                                 phase = SPECIAL_MERCHANT_CHOOSE_QUANTITY;
                             }
                             break;
@@ -319,7 +310,7 @@ void SpecialMerchantShopSceneCore::Run()
             case SPECIAL_MERCHANT_LEAVE:
                 if (dialog_state == UI_WINDOW_READY && !blend.IsQueued()) {
                     exiting = 1;
-                    blend.End(0x889, 1, 1);
+                    blend.End(SHOP_FADE_STEP, 1, 1);
                     GetHardwareCommandList(&state)->Append(blend.object);
                 }
                 break;

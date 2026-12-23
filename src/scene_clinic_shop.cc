@@ -33,44 +33,18 @@ void ClinicShopSceneCore::UpdateDescription(u32 selection)
     SetShopDescriptionText(this, food.GetDesc());
 }
 
-namespace {
-
-enum ClinicCatalogSlot {
-    Bodigizer,
-    BodigizerXL,
-    Turbojolt,
-    TurbojoltXL,
-};
-
-enum ClinicShopPhase {
-    BrowseMedicine,
-    OfferMoreMedicine,
-    DismissClinicNotice,
-    ChooseMedicineQuantity,
-    ConfirmClinicExit,
-};
-
-enum {
-    HerbShippingRequirement = 50,
-    PriceFirstTile = 160,
-    QuantitySelectorColumn = 5,
-    ClinicFadeStep = 0x889,
-};
-
-} // namespace
-
 void ClinicShopSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
-    catalog.PushBack(Bodigizer);
-    catalog.PushBack(Turbojolt);
+    catalog.PushBack(CLINIC_BODIGIZER);
+    catalog.PushBack(CLINIC_TURBOJOLT);
     if (save->farm.shipping_bin.IsDisplayEnabled(ITEM_FOOD_YELLOW_GRASS)
-        && save->farm.shipping_bin.GetAmountShipped(ITEM_FOOD_YELLOW_GRASS) >= HerbShippingRequirement)
-        catalog.PushBack(BodigizerXL);
+        && save->farm.shipping_bin.GetAmountShipped(ITEM_FOOD_YELLOW_GRASS) >= CLINIC_HERB_SHIPPING_REQUIREMENT)
+        catalog.PushBack(CLINIC_BODIGIZER_XL);
     if (save->farm.shipping_bin.IsDisplayEnabled(ITEM_FOOD_ORANGE_GRASS)
-        && save->farm.shipping_bin.GetAmountShipped(ITEM_FOOD_ORANGE_GRASS) >= HerbShippingRequirement)
-        catalog.PushBack(TurbojoltXL);
+        && save->farm.shipping_bin.GetAmountShipped(ITEM_FOOD_ORANGE_GRASS) >= CLINIC_HERB_SHIPPING_REQUIREMENT)
+        catalog.PushBack(CLINIC_TURBOJOLT_XL);
 
     ShopScreenRow row;
     ClinicCatalogEntry offer;
@@ -102,9 +76,9 @@ void ClinicShopSceneCore::Run()
             row.palette = group.palettes.GetData();
             display_rows->PushBack(row);
 
-            u16 * price_tile = &scroll->rows[tile_row][25];
+            u16 * price_tile = &scroll->rows[tile_row][SHOP_PRICE_COLUMN];
             u32 const price = selected->price;
-            DrawMenuDecimal(price, price_tile, PriceFirstTile, 0, 32);
+            DrawMenuDecimal(price, price_tile, SHOP_PRICE_FIRST_TILE, 0, 32);
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
             tile_row += 2;
             ++i;
@@ -116,7 +90,7 @@ void ClinicShopSceneCore::Run()
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
     SmartPtr<HardwareBlendObject> fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    fade->Begin(ClinicFadeStep, 1, 1);
+    fade->Begin(SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&state)->Append(fade.Get());
     bool closing = false;
 
@@ -128,7 +102,7 @@ void ClinicShopSceneCore::Run()
                 return;
 
             switch (phase) {
-            case BrowseMedicine:
+            case CLINIC_BROWSE_MEDICINE:
                 if (previous_selected_row != static_cast<i32>(selected_row))
                     UpdateDescription(selected_row);
                 if (confirm_ready) {
@@ -172,12 +146,12 @@ void ClinicShopSceneCore::Run()
                         if (capacity == 0) {
                             SetShopMessageText(this, gText_Clinic_InventoryFull);
                             dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                            phase = OfferMoreMedicine;
+                            phase = CLINIC_OFFER_MORE_MEDICINE;
                         } else {
                             // Keep capacity in a high register through quantity selection.
                             THUMB_REGISTER_SCOPE(4, quantity_selector.Configure(
-                                price, capacity, QuantitySelectorColumn));
-                            phase = ChooseMedicineQuantity;
+                                price, capacity, SHOP_QUANTITY_SELECTOR_COLUMN));
+                            phase = CLINIC_CHOOSE_MEDICINE_QUANTITY;
                             Food medicine(offer.food_id);
                             description.Clear();
                             char const * const & name = medicine.GetName();
@@ -189,7 +163,7 @@ void ClinicShopSceneCore::Run()
                     } else {
                         SetShopMessageText(this, gText_Clinic_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-                        phase = OfferMoreMedicine;
+                        phase = CLINIC_OFFER_MORE_MEDICINE;
                     }
                 } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                     if (has_purchased)
@@ -197,29 +171,29 @@ void ClinicShopSceneCore::Run()
                     else
                         SetShopMessageText(this, gText_Clinic_NoPurchaseRestAdvice);
                     dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                    phase = ConfirmClinicExit;
+                    phase = CLINIC_CONFIRM_EXIT;
                 }
                 previous_selected_row = selected_row;
                 UpdateShopInputState(this, catalog.Size());
                 break;
 
-            case OfferMoreMedicine:
+            case CLINIC_OFFER_MORE_MEDICINE:
                 if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_Clinic_PurchaseMorePrompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                    phase = DismissClinicNotice;
+                    phase = CLINIC_DISMISS_NOTICE;
                 }
                 break;
 
-            case DismissClinicNotice:
+            case CLINIC_DISMISS_NOTICE:
                 if (dialog_state == UI_WINDOW_READY) {
                     HideUiWindowPortrait(&dialog);
-                    phase = BrowseMedicine;
+                    phase = CLINIC_BROWSE_MEDICINE;
                     previous_selected_row = -1;
                 }
                 break;
 
-            case ChooseMedicineQuantity:
+            case CLINIC_CHOOSE_MEDICINE_QUANTITY:
                 if (GetHardwarePressedKeys(&state) & A_BUTTON) {
                     u32 remaining = quantity_selector.GetQuantity();
                     bool all_delivered = true;
@@ -253,23 +227,23 @@ void ClinicShopSceneCore::Run()
                     SetShopMessageText(this, gText_Clinic_PurchaseComplete);
                     dialog.ShowPortrait(TALK_PORTRAIT_ELLI_HAPPY);
 receipt:
-                    phase = OfferMoreMedicine;
+                    phase = CLINIC_OFFER_MORE_MEDICINE;
                     has_purchased = true;
                 } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                     quantity_selector.Hide();
                     UpdateDescription(selected_row);
-                    phase = BrowseMedicine;
+                    phase = CLINIC_BROWSE_MEDICINE;
                 } else if (quantity_selector.IsActive()) {
                     quantity_selector.Update();
                 }
                 break;
 
-            case ConfirmClinicExit:
+            case CLINIC_CONFIRM_EXIT:
                 if (dialog_state == UI_WINDOW_READY) {
                     if (!fade->IsLinked()) {
-                        phase = BrowseMedicine;
+                        phase = CLINIC_BROWSE_MEDICINE;
                         closing = true;
-                        i16 step = ClinicFadeStep;
+                        i16 step = SHOP_FADE_STEP;
                         fade->blend.End(step, 1, 1);
                         GetHardwareCommandList(&state)->Append(fade.Get());
                     }

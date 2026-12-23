@@ -39,37 +39,6 @@ void SupermarketSceneCore::UpdateDescription(u32 selection)
 
 namespace {
 
-enum SupermarketSeedSlot {
-    SeedTurnip,
-    SeedPotato,
-    SeedCucumber,
-    SeedStrawberry,
-    SeedTomato,
-    SeedCorn,
-    SeedOnion,
-    SeedPumpkin,
-    SeedEggplant,
-    SeedCarrot,
-    SeedSweetPotato,
-    SeedSpinach,
-    SeedGrass,
-};
-
-enum SupermarketSeedPhase {
-    BrowseSeeds,
-    OfferMoreSeeds,
-    DismissSeedNotice,
-    ChooseSeedQuantity,
-    ConfirmSeedShopExit,
-};
-
-enum {
-    SeedShippingRequirement = 100,
-    SeedPriceFirstTile = 160,
-    QuantitySelectorColumn = 5,
-    SeedShopFadeStep = 0x889,
-};
-
 inline void ShowSeedShopMessage(ShopScreenCore * shop, char const * text, u32 portrait)
 {
     SetShopMessageText(shop, text);
@@ -85,63 +54,63 @@ void SupermarketSceneCore::Run()
     ShippingBin const * shipping = &save->farm.shipping_bin;
     switch (save->clock.calendar.date.GetSeason()) {
     case SEASON_SPRING: {
-        catalog.PushBack(SeedTurnip);
-        catalog.PushBack(SeedPotato);
-        catalog.PushBack(SeedCucumber);
+        catalog.PushBack(SUPERMARKET_SEED_TURNIP);
+        catalog.PushBack(SUPERMARKET_SEED_POTATO);
+        catalog.PushBack(SUPERMARKET_SEED_CUCUMBER);
 
         u32 crops = 0;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_TURNIP)
-            && shipping->GetAmountShipped(ITEM_FOOD_TURNIP) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_TURNIP) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             crops = 1;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_POTATO)
-            && shipping->GetAmountShipped(ITEM_FOOD_POTATO) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_POTATO) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             ++crops;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_CUCUMBER)
-            && shipping->GetAmountShipped(ITEM_FOOD_CUCUMBER) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_CUCUMBER) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             ++crops;
         if (crops == 3)
-            catalog.PushBack(SeedStrawberry);
-        catalog.PushBack(SeedGrass);
+            catalog.PushBack(SUPERMARKET_SEED_STRAWBERRY);
+        catalog.PushBack(SUPERMARKET_SEED_GRASS);
         break;
     }
     case SEASON_SUMMER: {
-        catalog.PushBack(SeedTomato);
-        catalog.PushBack(SeedCorn);
-        catalog.PushBack(SeedOnion);
+        catalog.PushBack(SUPERMARKET_SEED_TOMATO);
+        catalog.PushBack(SUPERMARKET_SEED_CORN);
+        catalog.PushBack(SUPERMARKET_SEED_ONION);
 
         u32 crops = 0;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_TOMATO)
-            && shipping->GetAmountShipped(ITEM_FOOD_TOMATO) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_TOMATO) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             crops = 1;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_CORN)
-            && shipping->GetAmountShipped(ITEM_FOOD_CORN) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_CORN) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             ++crops;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_ONION)
-            && shipping->GetAmountShipped(ITEM_FOOD_ONION) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_ONION) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             ++crops;
         if (crops == 3)
-            catalog.PushBack(SeedPumpkin);
-        catalog.PushBack(SeedGrass);
+            catalog.PushBack(SUPERMARKET_SEED_PUMPKIN);
+        catalog.PushBack(SUPERMARKET_SEED_GRASS);
         break;
     }
     case SEASON_FALL: {
-        catalog.PushBack(SeedEggplant);
-        catalog.PushBack(SeedCarrot);
-        catalog.PushBack(SeedSweetPotato);
+        catalog.PushBack(SUPERMARKET_SEED_EGGPLANT);
+        catalog.PushBack(SUPERMARKET_SEED_CARROT);
+        catalog.PushBack(SUPERMARKET_SEED_SWEET_POTATO);
 
         u32 crops = 0;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_EGGPLANT)
-            && shipping->GetAmountShipped(ITEM_FOOD_EGGPLANT) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_EGGPLANT) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             crops = 1;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_CARROT)
-            && shipping->GetAmountShipped(ITEM_FOOD_CARROT) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_CARROT) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             ++crops;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_SWEET_POTATO)
-            && shipping->GetAmountShipped(ITEM_FOOD_SWEET_POTATO) >= SeedShippingRequirement)
+            && shipping->GetAmountShipped(ITEM_FOOD_SWEET_POTATO) >= SUPERMARKET_SEED_SHIPPING_REQUIREMENT)
             ++crops;
         if (crops == 3)
-            catalog.PushBack(SeedSpinach);
-        catalog.PushBack(SeedGrass);
+            catalog.PushBack(SUPERMARKET_SEED_SPINACH);
+        catalog.PushBack(SUPERMARKET_SEED_GRASS);
         break;
     }
     }
@@ -166,8 +135,8 @@ void SupermarketSceneCore::Run()
         icon.palette = group.palettes.GetData();
         entries.PushBack(icon);
         {
-            u16 * tilemap = &scroll->rows[tile_row][25];
-            DrawMenuDecimal(offer.price, tilemap, SeedPriceFirstTile, 0, 32);
+            u16 * tilemap = &scroll->rows[tile_row][SHOP_PRICE_COLUMN];
+            DrawMenuDecimal(offer.price, tilemap, SHOP_PRICE_FIRST_TILE, 0, 32);
         }
         u16 * tilemap = &scroll->rows[tile_row][26];
         Fill2DGfxTilemapRect(tilemap, 32, 2, 2, 0, 32);
@@ -180,7 +149,7 @@ void SupermarketSceneCore::Run()
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
     SmartPtr<HardwareBlendObject> fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    fade->Begin(SeedShopFadeStep, 1, 1);
+    fade->Begin(SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&state)->Append(fade.Get());
     bool closing = false;
 
@@ -195,7 +164,7 @@ void SupermarketSceneCore::Run()
             return;
 
         switch (phase) {
-        case BrowseSeeds: {
+        case SUPERMARKET_BROWSE_SEEDS: {
             if (previous_selected_row != static_cast<i32>(selected_row))
                 UpdateDescription(selected_row);
 
@@ -229,10 +198,10 @@ void SupermarketSceneCore::Run()
                 if (can_afford) {
                     if (capacity == 0) {
                         SetShopMessageText(this, gText_Supermarket_EquipmentCapacityFull);
-                        phase = DismissSeedNotice;
+                        phase = SUPERMARKET_DISMISS_SEED_NOTICE;
                     } else {
-                        quantity_selector.Configure(price, capacity, QuantitySelectorColumn);
-                        phase = ChooseSeedQuantity;
+                        quantity_selector.Configure(price, capacity, SHOP_QUANTITY_SELECTOR_COLUMN);
+                        phase = SUPERMARKET_CHOOSE_SEED_QUANTITY;
                         Tool seed(offer.item_id);
                         description.Clear();
                         char const * const & name = seed.GetName();
@@ -243,14 +212,14 @@ void SupermarketSceneCore::Run()
                     }
                 } else {
                     ShowSeedShopMessage(this, gText_Supermarket_InsufficientGold, TALK_PORTRAIT_JEFF_AFRAID);
-                    phase = DismissSeedNotice;
+                    phase = SUPERMARKET_DISMISS_SEED_NOTICE;
                 }
             } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                 if (has_purchased)
                     ShowSeedShopMessage(this, gText_Supermarket_ThankYou, TALK_PORTRAIT_JEFF_NORMAL);
                 else
                     ShowSeedShopMessage(this, gText_Supermarket_PurchaseConfirmation, TALK_PORTRAIT_JEFF_AFRAID);
-                phase = ConfirmSeedShopExit;
+                phase = SUPERMARKET_CONFIRM_SEED_SHOP_EXIT;
             }
 
             previous_selected_row = selected_row;
@@ -258,22 +227,22 @@ void SupermarketSceneCore::Run()
             break;
         }
 
-        case OfferMoreSeeds:
+        case SUPERMARKET_OFFER_MORE_SEEDS:
             if (dialog_state == UI_WINDOW_READY) {
                 ShowSeedShopMessage(this, gText_Supermarket_PurchaseMorePrompt, TALK_PORTRAIT_JEFF_NORMAL);
-                phase = DismissSeedNotice;
+                phase = SUPERMARKET_DISMISS_SEED_NOTICE;
             }
             break;
 
-        case DismissSeedNotice:
+        case SUPERMARKET_DISMISS_SEED_NOTICE:
             if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
-                phase = BrowseSeeds;
+                phase = SUPERMARKET_BROWSE_SEEDS;
                 previous_selected_row = -1;
             }
             break;
 
-        case ChooseSeedQuantity:
+        case SUPERMARKET_CHOOSE_SEED_QUANTITY:
             if (GetHardwarePressedKeys(&state) & A_BUTTON) {
                 u32 amount = quantity_selector.GetQuantity();
                 bool all_in_chest = true;
@@ -326,21 +295,21 @@ void SupermarketSceneCore::Run()
                     }
                 }
                 dialog.ShowPortrait(TALK_PORTRAIT_JEFF_HAPPY);
-                phase = OfferMoreSeeds;
+                phase = SUPERMARKET_OFFER_MORE_SEEDS;
                 has_purchased = true;
             } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                 quantity_selector.Hide();
-                phase = BrowseSeeds;
+                phase = SUPERMARKET_BROWSE_SEEDS;
                 UpdateDescription(selected_row);
             } else if (quantity_selector.IsActive()) {
                 quantity_selector.Update();
             }
             break;
 
-        case ConfirmSeedShopExit:
+        case SUPERMARKET_CONFIRM_SEED_SHOP_EXIT:
             if (dialog_state == UI_WINDOW_READY && !fade->IsLinked()) {
                 closing = true;
-                i16 step = SeedShopFadeStep;
+                i16 step = SHOP_FADE_STEP;
                 fade->blend.End(step, 1, 1);
                 GetHardwareCommandList(&state)->Append(fade.Get());
             }
@@ -382,16 +351,6 @@ void SupermarketPurchaseSceneCore::UpdateDescription(u32 index)
     SetShopDescriptionText(this, food.GetDesc());
 }
 
-namespace {
-
-enum FoodPurchasePhase {
-    ChooseFoodQuantity,
-    ShowFoodPurchaseReceipt,
-    FadeOutFoodPurchase,
-};
-
-} // namespace
-
 void SupermarketPurchaseSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
@@ -419,8 +378,8 @@ void SupermarketPurchaseSceneCore::Run()
     rows.PushBack(row);
 
     {
-        u16 * price_tile = &scroll->rows[tile_row][25];
-        DrawMenuDecimal(offer.price, price_tile, SeedPriceFirstTile, 0, 32);
+        u16 * price_tile = &scroll->rows[tile_row][SHOP_PRICE_COLUMN];
+        DrawMenuDecimal(offer.price, price_tile, SHOP_PRICE_FIRST_TILE, 0, 32);
     }
     Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
@@ -431,7 +390,7 @@ void SupermarketPurchaseSceneCore::Run()
         u8 aggregate_storage[0];
     } command;
     command.object = new HardwareBlendObject(GetHardwareDisplayState(&state));
-    command.object->blend.Begin(SeedShopFadeStep, 1, 1);
+    command.object->blend.Begin(SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&state)->Append(command.object);
     bool closing = false;
 
@@ -445,7 +404,7 @@ void SupermarketPurchaseSceneCore::Run()
     if (IsHeldItemEmpty(&save->farmer.held_item))
         empty_hand = 1;
     u32 capacity = bag_space + empty_hand + fridge_space;
-    quantity_selector.Configure(price, capacity, QuantitySelectorColumn);
+    quantity_selector.Configure(price, capacity, SHOP_QUANTITY_SELECTOR_COLUMN);
 
     u32 held_count = 0;
     u32 fridge_count = 0;
@@ -472,7 +431,7 @@ void SupermarketPurchaseSceneCore::Run()
     SetShopDescriptionText(this, description);
 
     HardwareBlendObject * const & fade = command.object;
-    i32 receipt_phase = ShowFoodPurchaseReceipt;
+    i32 receipt_phase = SUPERMARKET_SHOW_FOOD_PURCHASE_RECEIPT;
 
     for (;;) {
         UpdateHardwareFrame(this);
@@ -485,7 +444,7 @@ void SupermarketPurchaseSceneCore::Run()
 
             i32 * current_phase = &phase;
             switch (*current_phase) {
-            case ChooseFoodQuantity:
+            case SUPERMARKET_CHOOSE_FOOD_QUANTITY:
                 if (static_cast<u8>(GetHardwarePressedKeys(&state)) & A_BUTTON) {
                     u32 remaining = quantity_selector.GetQuantity();
                     bool all_delivered = true;
@@ -542,15 +501,15 @@ deliver_food:
                     quantity_selector.Update();
                 }
                 break;
-            case ShowFoodPurchaseReceipt:
+            case SUPERMARKET_SHOW_FOOD_PURCHASE_RECEIPT:
                 if (dialog_state == UI_WINDOW_READY) {
-                    *current_phase = FadeOutFoodPurchase;
+                    *current_phase = SUPERMARKET_FADE_OUT_FOOD_PURCHASE;
                     closing = true;
-                    fade->blend.End(SeedShopFadeStep, 1, 1);
+                    fade->blend.End(SHOP_FADE_STEP, 1, 1);
                     GetHardwareCommandList(&state)->Append(fade);
                 }
                 break;
-            case FadeOutFoodPurchase:
+            case SUPERMARKET_FADE_OUT_FOOD_PURCHASE:
                 break;
             }
         }

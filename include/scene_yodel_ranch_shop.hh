@@ -26,6 +26,22 @@ struct YodelRanchAnimalDescription {
 
 struct YodelRanchShopSceneCore;
 
+enum LivestockShopPhase {
+    LIVESTOCK_BROWSE,
+    LIVESTOCK_SELL,
+    LIVESTOCK_QUANTITY,
+    LIVESTOCK_BUY_BELL,
+    LIVESTOCK_BUY_ANIMAL,
+    LIVESTOCK_NAMED_COW,
+    LIVESTOCK_NAMED_SHEEP,
+    LIVESTOCK_PURCHASED,
+    LIVESTOCK_MESSAGE,
+    LIVESTOCK_SOLD,
+    LIVESTOCK_CONFIRM_SALE,
+    LIVESTOCK_CLOSE,
+    LIVESTOCK_START_NAMING,
+};
+
 #pragma interface "scene_yodel_ranch_shop.hh"
 struct YodelRanchShopScene : AScene {
     YodelRanchShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode);

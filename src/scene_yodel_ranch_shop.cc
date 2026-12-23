@@ -72,7 +72,8 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id),
                 YodelRanchNameTiles::TileWidth, 2, 0, 32);
             if (catalog[index] <= 6) {
-                DrawMenuDecimal(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
+                DrawMenuDecimal(item.price, &scroll->rows[tile_row][SHOP_PRICE_COLUMN],
+                    SHOP_PRICE_FIRST_TILE, 0, 32);
                 Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
             }
             tile_row += 2;
@@ -368,22 +369,6 @@ static inline void AppendLivestockStock(FixedStr<99> & buffer, char const * text
     AppendShopOwnedQuantity(buffer, number);
 }
 
-enum LivestockShopPhase {
-    LIVESTOCK_BROWSE,
-    LIVESTOCK_SELL,
-    LIVESTOCK_QUANTITY,
-    LIVESTOCK_BUY_BELL,
-    LIVESTOCK_BUY_ANIMAL,
-    LIVESTOCK_NAMED_COW,
-    LIVESTOCK_NAMED_SHEEP,
-    LIVESTOCK_PURCHASED,
-    LIVESTOCK_MESSAGE,
-    LIVESTOCK_SOLD,
-    LIVESTOCK_CONFIRM_SALE,
-    LIVESTOCK_CLOSE,
-    LIVESTOCK_START_NAMING
-};
-
 struct LivestockShopSelection {
     HardwareBlendOwner fade;
     LivestockShopCatalogEntry entry;
@@ -444,7 +429,7 @@ i32 YodelRanchShopSceneCore::Run()
         GetHardwareDisplayState(&state)->SetBlendControl(control = BLDCNT_TGT1_ALL);
     }
     LivestockShopSelection selection(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    const i16 fade_step = 0x889;
+    const i16 fade_step = SHOP_FADE_STEP;
     selection.fade.Begin(fade_step, 1, 1);
     GetHardwareCommandList(&state)->Append(selection.fade.object);
 
@@ -492,7 +477,8 @@ i32 YodelRanchShopSceneCore::Run()
                             char const * const & name = fodder.GetName();
                             AppendLivestockStock(purchase_description, name, number);
                             SetShopDescriptionText(this, purchase_description);
-                            quantity_selector.Configure(selection.entry.price, available, 5);
+                            quantity_selector.Configure(selection.entry.price, available,
+                                SHOP_QUANTITY_SELECTOR_COLUMN);
                             phase = LIVESTOCK_QUANTITY;
                         }
                         break;
@@ -542,7 +528,8 @@ i32 YodelRanchShopSceneCore::Run()
                                     char const * const & name = tool.GetName();
                                     AppendLivestockStock(purchase_description, name, number);
                                     SetShopDescriptionText(this, purchase_description);
-                                    quantity_selector.Configure(selection.entry.price, available, 5);
+                                    quantity_selector.Configure(selection.entry.price, available,
+                                        SHOP_QUANTITY_SELECTOR_COLUMN);
                                     phase = LIVESTOCK_QUANTITY;
                                 }
                                 break;
@@ -854,7 +841,7 @@ i32 YodelRanchShopSceneCore::Run()
                         naming_animal_kind = 0;
                         HardwareBlendObject * fade = selection.fade.object;
                         // Load the blend object before the fade step.
-                        u32 step = 0x889;
+                        u32 step = SHOP_FADE_STEP;
                         fade->blend.End(step, 1, 1);
                         GetHardwareCommandList(&state)->Append(selection.fade.object);
                         phase = LIVESTOCK_START_NAMING;
@@ -869,7 +856,7 @@ i32 YodelRanchShopSceneCore::Run()
                         naming_animal_kind = 1;
                         HardwareBlendObject * fade = selection.fade.object;
                         // Load the blend object before the fade step.
-                        u32 step = 0x889;
+                        u32 step = SHOP_FADE_STEP;
                         fade->blend.End(step, 1, 1);
                         GetHardwareCommandList(&state)->Append(selection.fade.object);
                         phase = LIVESTOCK_START_NAMING;

@@ -14,18 +14,8 @@
 #include "shop_ui.hh"
 #include "thumb_register_scope.h"
 
-enum WineryShopPhase {
-    BrowseCatalog,
-    ReturnAfterMessage,
-    AfterPurchase,
-    ChooseQuantity,
-    LeaveAfterMessage,
-};
-
-enum { WineryFadeStep = 0x889 };
-
 WineryShopSceneCore::WineryShopSceneCore(GameStateSaveImage * image)
-    : ShopScreenCore(image), phase(BrowseCatalog), has_purchased(false), description()
+    : ShopScreenCore(image), phase(WINERY_SHOP_PHASE_BROWSE_CATALOG), has_purchased(false), description()
 {
 }
 
@@ -75,9 +65,9 @@ void WineryShopSceneCore::Run()
             row.palette = group.palettes.GetData();
             list->PushBack(row);
 
-            u16 * price_tile = &scroll->rows[tile_y][25];
+            u16 * price_tile = &scroll->rows[tile_y][SHOP_PRICE_COLUMN];
             u32 const price = entry.price;
-            DrawMenuDecimal(price, price_tile, 160, 0, 32);
+            DrawMenuDecimal(price, price_tile, SHOP_PRICE_FIRST_TILE, 0, 32);
             Fill2DGfxTilemapRect(&scroll->rows[tile_y][26], 32, 2, 2, 0, 32);
             tile_y += 2;
             ++i;
@@ -97,7 +87,7 @@ void WineryShopSceneCore::Run()
 
     HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
     BlendPointer * owner = new (storage) BlendPointer(fade);
-    fade->blend.Begin(WineryFadeStep, 1, 1);
+    fade->blend.Begin(SHOP_FADE_STEP, 1, 1);
     GetHardwareCommandList(&state)->Append(*owner);
 
     bool exiting = false;
@@ -113,7 +103,7 @@ void WineryShopSceneCore::Run()
             }
 
             switch (phase) {
-            case BrowseCatalog:
+            case WINERY_SHOP_PHASE_BROWSE_CATALOG:
                 if (previous_selected_row != selected_row) {
                     SetShopDescriptionText(this,
                         Food(gWineryShopCatalog[catalog[selected_row]].food_id).GetDesc());
@@ -141,7 +131,7 @@ void WineryShopSceneCore::Run()
                         if (available == 0) {
                             SetShopMessageText(this, gText_WineryShop_InventoryFull);
                             dialog.ShowPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                            phase = ReturnAfterMessage;
+                            phase = WINERY_SHOP_PHASE_RETURN_AFTER_MESSAGE;
                         } else {
                             u32 held_amount = 0;
                             u32 fridge_amount = 0;
@@ -164,13 +154,13 @@ void WineryShopSceneCore::Run()
                             AppendShopOwnedQuantity(text, amount);
                             SetShopDescriptionText(this, description);
 
-                            quantity_selector.Configure(price, available, 5);
-                            phase = ChooseQuantity;
+                            quantity_selector.Configure(price, available, SHOP_QUANTITY_SELECTOR_COLUMN);
+                            phase = WINERY_SHOP_PHASE_CHOOSE_QUANTITY;
                         }
                     } else {
                         SetShopMessageText(this, gText_WineryShop_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                        phase = ReturnAfterMessage;
+                        phase = WINERY_SHOP_PHASE_RETURN_AFTER_MESSAGE;
                     }
                 } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                     if (has_purchased)
@@ -178,21 +168,21 @@ void WineryShopSceneCore::Run()
                     else
                         SetShopMessageText(this, gText_WineryShop_NoPurchase);
                     dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                    phase = LeaveAfterMessage;
+                    phase = WINERY_SHOP_PHASE_LEAVE_AFTER_MESSAGE;
                 }
                 previous_selected_row = selected_row;
                 UpdateShopInputState(this, catalog.Size());
                 break;
 
-            case ReturnAfterMessage:
+            case WINERY_SHOP_PHASE_RETURN_AFTER_MESSAGE:
                 if (dialog_state == UI_WINDOW_READY) {
                     HideUiWindowPortrait(&dialog);
-                    phase = BrowseCatalog;
+                    phase = WINERY_SHOP_PHASE_BROWSE_CATALOG;
                     previous_selected_row = -1;
                 }
                 break;
 
-            case ChooseQuantity:
+            case WINERY_SHOP_PHASE_CHOOSE_QUANTITY:
                 if (GetHardwarePressedKeys(&state) & A_BUTTON) {
                     u32 quantity = quantity_selector.GetQuantity();
                     quantity_selector.Hide();
@@ -230,25 +220,25 @@ void WineryShopSceneCore::Run()
 
                 show_purchase:
                     dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                    phase = AfterPurchase;
+                    phase = WINERY_SHOP_PHASE_AFTER_PURCHASE;
                     has_purchased = true;
                 } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                     quantity_selector.Hide();
-                    phase = BrowseCatalog;
+                    phase = WINERY_SHOP_PHASE_BROWSE_CATALOG;
                     previous_selected_row = -1;
                 } else if (quantity_selector.IsActive())
                     quantity_selector.Update();
                 break;
 
-            case AfterPurchase:
+            case WINERY_SHOP_PHASE_AFTER_PURCHASE:
                 if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_WineryShop_PurchaseMorePrompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                    phase = ReturnAfterMessage;
+                    phase = WINERY_SHOP_PHASE_RETURN_AFTER_MESSAGE;
                 }
                 break;
 
-            case LeaveAfterMessage:
+            case WINERY_SHOP_PHASE_LEAVE_AFTER_MESSAGE:
                 if (dialog_state == UI_WINDOW_READY) {
                     // Keep the slot address across the final fade and queue calls.
                     BlendPointer * slot = reinterpret_cast<BlendPointer *>(storage);
@@ -258,7 +248,7 @@ void WineryShopSceneCore::Run()
 
                     exiting = true;
                     // Load the fade step before preparing the two mode arguments.
-                    u32 step = WineryFadeStep;
+                    u32 step = SHOP_FADE_STEP;
                     closing->blend.End(step, 1, 1);
                     GetHardwareCommandList(&state)->Append(*slot);
                 }

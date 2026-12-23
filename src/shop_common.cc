@@ -193,32 +193,21 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
 
 extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
 {
-    enum {
-        FirstRowY = 40,
-        SecondRowY = 56,
-        ThirdRowY = 72,
-        FourthRowY = 88,
-        AboveFirstRowY = 24,
-        RowHeight = 16,
-        ScrollStep = 4,
-        ViewportHeight = 160,
-    };
-
-    i32 last_row_y = FirstRowY;
+    i32 last_row_y = SHOP_FIRST_ROW_Y;
     switch (row_count) {
     case 0:
-        last_row_y = FirstRowY;
+        last_row_y = SHOP_FIRST_ROW_Y;
         break;
     case 1:
         break;
     case 2:
-        last_row_y = SecondRowY;
+        last_row_y = SHOP_SECOND_ROW_Y;
         break;
     case 3:
-        last_row_y = ThirdRowY;
+        last_row_y = SHOP_THIRD_ROW_Y;
         break;
     default:
-        last_row_y = FourthRowY;
+        last_row_y = SHOP_FOURTH_ROW_Y;
         break;
     }
 
@@ -260,10 +249,10 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
         if (scroll_frames) {
             i32 remaining;
             if (scroll_frames > 0) {
-                shop->scroll_y += ScrollStep;
+                shop->scroll_y += SHOP_SCROLL_PIXELS_PER_FRAME;
                 remaining = scroll_frames - 1;
             } else {
-                shop->scroll_y -= ScrollStep;
+                shop->scroll_y -= SHOP_SCROLL_PIXELS_PER_FRAME;
                 remaining = scroll_frames + 1;
             }
             scroll_frames = remaining;
@@ -291,25 +280,25 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
             }
             shop->cancel_ready = 0;
 
-            if (shop->cursor.y.value > FirstRowY) {
+            if (shop->cursor.y.value > SHOP_FIRST_ROW_Y) {
                 switch (shop->cursor.y.value) {
-                case AboveFirstRowY:
-                case FirstRowY:
+                case SHOP_ABOVE_FIRST_ROW_Y:
+                case SHOP_FIRST_ROW_Y:
                     break;
-                case SecondRowY:
-                    shop->cursor.y.value = FirstRowY;
+                case SHOP_SECOND_ROW_Y:
+                    shop->cursor.y.value = SHOP_FIRST_ROW_Y;
                     break;
-                case ThirdRowY:
-                    shop->cursor.y.value = SecondRowY;
+                case SHOP_THIRD_ROW_Y:
+                    shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                     break;
-                case FourthRowY:
-                    shop->cursor.y.value = ThirdRowY;
+                case SHOP_FOURTH_ROW_Y:
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                     break;
                 }
                 --shop->selected_row;
                 shop->music.Start(AUDIO_SFX_MENU_CURSOR);
             } else if (shop->scroll_y > 0) {
-                shop->cursor.scroll_frames = -ScrollStep;
+                shop->cursor.scroll_frames = -SHOP_SCROLL_FRAMES_PER_ROW;
                 --shop->selected_row;
                 goto scroll_with_sound;
             } else {
@@ -349,17 +338,17 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
             i16 scroll_limit;
             scroll_limit = shop->scroll->bottom_limit;
             i16 bottom;
-            bottom = scroll_limit - ViewportHeight;
+            bottom = scroll_limit - SHOP_VIEWPORT_HEIGHT;
             if (shop->cursor.y.value < last_row_y) {
                 switch (shop->cursor.y.value) {
-                case FirstRowY:
-                    shop->cursor.y.value = SecondRowY;
+                case SHOP_FIRST_ROW_Y:
+                    shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                     break;
-                case SecondRowY:
-                    shop->cursor.y.value = ThirdRowY;
+                case SHOP_SECOND_ROW_Y:
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                     break;
-                case ThirdRowY:
-                    shop->cursor.y.value = FourthRowY;
+                case SHOP_THIRD_ROW_Y:
+                    shop->cursor.y.value = SHOP_FOURTH_ROW_Y;
                     break;
                 }
                 ++shop->selected_row;
@@ -367,7 +356,7 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
             } else if (shop->scroll_y >= bottom) {
                 shop->scroll_y = bottom;
             } else {
-                shop->cursor.scroll_frames = ScrollStep;
+                shop->cursor.scroll_frames = SHOP_SCROLL_FRAMES_PER_ROW;
                 ++shop->selected_row;
             scroll_with_sound:
                 shop->music.Start(AUDIO_SFX_MENU_CURSOR);
@@ -403,35 +392,35 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
             }
 
             i16 scroll_limit = shop->scroll->bottom_limit;
-            i16 bottom = scroll_limit - ViewportHeight;
+            i16 bottom = scroll_limit - SHOP_VIEWPORT_HEIGHT;
             i32 cursor_y = shop->cursor.y.value;
-            if (cursor_y < ThirdRowY) {
+            if (cursor_y < SHOP_THIRD_ROW_Y) {
                 switch (cursor_y) {
-                case FirstRowY:
-                    shop->cursor.y.value = SecondRowY;
+                case SHOP_FIRST_ROW_Y:
+                    shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                     break;
-                case SecondRowY:
-                    shop->cursor.y.value = ThirdRowY;
+                case SHOP_SECOND_ROW_Y:
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                     break;
-                case ThirdRowY:
-                    shop->cursor.y.value = FourthRowY;
+                case SHOP_THIRD_ROW_Y:
+                    shop->cursor.y.value = SHOP_FOURTH_ROW_Y;
                     break;
                 }
 
                 cursor_y = shop->cursor.y.value;
                 if (cursor_y > last_row_y) {
                     switch (cursor_y) {
-                    case AboveFirstRowY:
-                    case FirstRowY:
+                    case SHOP_ABOVE_FIRST_ROW_Y:
+                    case SHOP_FIRST_ROW_Y:
                         break;
-                    case SecondRowY:
-                        shop->cursor.y.value = FirstRowY;
+                    case SHOP_SECOND_ROW_Y:
+                        shop->cursor.y.value = SHOP_FIRST_ROW_Y;
                         break;
-                    case ThirdRowY:
-                        shop->cursor.y.value = SecondRowY;
+                    case SHOP_THIRD_ROW_Y:
+                        shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                         break;
-                    case FourthRowY:
-                        shop->cursor.y.value = ThirdRowY;
+                    case SHOP_FOURTH_ROW_Y:
+                        shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                         break;
                     }
                     return;
@@ -439,31 +428,31 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
 
                 ++shop->selected_row;
                 switch (cursor_y) {
-                case FirstRowY:
-                    shop->cursor.y.value = SecondRowY;
+                case SHOP_FIRST_ROW_Y:
+                    shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                     break;
-                case SecondRowY:
-                    shop->cursor.y.value = ThirdRowY;
+                case SHOP_SECOND_ROW_Y:
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                     break;
-                case ThirdRowY:
-                    shop->cursor.y.value = FourthRowY;
+                case SHOP_THIRD_ROW_Y:
+                    shop->cursor.y.value = SHOP_FOURTH_ROW_Y;
                     break;
                 }
                 {
                     i32 next_row_y = shop->cursor.y.value;
                     if (next_row_y > last_row_y) {
                         switch (next_row_y) {
-                        case AboveFirstRowY:
-                        case FirstRowY:
+                        case SHOP_ABOVE_FIRST_ROW_Y:
+                        case SHOP_FIRST_ROW_Y:
                             break;
-                        case SecondRowY:
-                            shop->cursor.y.value = FirstRowY;
+                        case SHOP_SECOND_ROW_Y:
+                            shop->cursor.y.value = SHOP_FIRST_ROW_Y;
                             break;
-                        case ThirdRowY:
-                            shop->cursor.y.value = SecondRowY;
+                        case SHOP_THIRD_ROW_Y:
+                            shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                             break;
-                        case FourthRowY:
-                            shop->cursor.y.value = ThirdRowY;
+                        case SHOP_FOURTH_ROW_Y:
+                            shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                             break;
                         }
                     } else {
@@ -472,17 +461,17 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
                     return;
                     }
                 }
-            } else if (cursor_y == ThirdRowY) {
-                shop->cursor.y.value = FourthRowY;
+            } else if (cursor_y == SHOP_THIRD_ROW_Y) {
+                shop->cursor.y.value = SHOP_FOURTH_ROW_Y;
                 if (shop->cursor.y.value > last_row_y) {
-                    shop->cursor.y.value = ThirdRowY;
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                 } else if (shop->scroll_y >= bottom) {
                     shop->scroll_y = bottom;
                     ++shop->selected_row;
                     shop->music.Start(AUDIO_SFX_MENU_CURSOR);
                     return;
                 } else {
-                    shop->cursor.scroll_frames = ScrollStep;
+                    shop->cursor.scroll_frames = SHOP_SCROLL_FRAMES_PER_ROW;
                     shop->selected_row += 2;
                     shop->music.Start(AUDIO_SFX_MENU_CURSOR);
                     return;
@@ -490,13 +479,13 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
             } else if (shop->scroll_y >= bottom) {
                 shop->scroll_y = bottom;
                 return;
-            } else if (shop->scroll_y >= bottom - RowHeight) {
-                shop->cursor.scroll_frames = ScrollStep;
+            } else if (shop->scroll_y >= bottom - SHOP_ROW_HEIGHT) {
+                shop->cursor.scroll_frames = SHOP_SCROLL_FRAMES_PER_ROW;
                 ++shop->selected_row;
                 shop->music.Start(AUDIO_SFX_MENU_CURSOR);
                     return;
             } else {
-                shop->cursor.scroll_frames = 2 * ScrollStep;
+                shop->cursor.scroll_frames = 2 * SHOP_SCROLL_FRAMES_PER_ROW;
                 shop->selected_row += 2;
                 shop->music.Start(AUDIO_SFX_MENU_CURSOR);
                     return;
@@ -530,46 +519,46 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
                 shop->cancel_ready = cancel;
             }
 
-            if (shop->cursor.y.value > SecondRowY) {
+            if (shop->cursor.y.value > SHOP_SECOND_ROW_Y) {
                 switch (shop->cursor.y.value) {
-                case ThirdRowY:
-                    shop->cursor.y.value = SecondRowY;
+                case SHOP_THIRD_ROW_Y:
+                    shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                     break;
-                case FourthRowY:
-                    shop->cursor.y.value = ThirdRowY;
+                case SHOP_FOURTH_ROW_Y:
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                     break;
                 }
                 switch (shop->cursor.y.value) {
-                case AboveFirstRowY:
-                case FirstRowY:
+                case SHOP_ABOVE_FIRST_ROW_Y:
+                case SHOP_FIRST_ROW_Y:
                     break;
-                case SecondRowY:
-                    shop->cursor.y.value = FirstRowY;
+                case SHOP_SECOND_ROW_Y:
+                    shop->cursor.y.value = SHOP_FIRST_ROW_Y;
                     break;
-                case ThirdRowY:
-                    shop->cursor.y.value = SecondRowY;
+                case SHOP_THIRD_ROW_Y:
+                    shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                     break;
-                case FourthRowY:
-                    shop->cursor.y.value = ThirdRowY;
+                case SHOP_FOURTH_ROW_Y:
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                     break;
                 }
                 shop->selected_row -= 2;
-            } else if (shop->cursor.y.value == SecondRowY) {
-                shop->cursor.y.value = FirstRowY;
+            } else if (shop->cursor.y.value == SHOP_SECOND_ROW_Y) {
+                shop->cursor.y.value = SHOP_FIRST_ROW_Y;
                 if (shop->scroll_y <= 0) {
                     --shop->selected_row;
                 } else {
-                    shop->cursor.scroll_frames = -ScrollStep;
+                    shop->cursor.scroll_frames = -SHOP_SCROLL_FRAMES_PER_ROW;
                     shop->selected_row -= 2;
                 }
             } else if (shop->scroll_y <= 0) {
                 shop->scroll_y = 0;
                 return;
-            } else if (shop->scroll_y <= RowHeight) {
-                shop->cursor.scroll_frames = -ScrollStep;
+            } else if (shop->scroll_y <= SHOP_ROW_HEIGHT) {
+                shop->cursor.scroll_frames = -SHOP_SCROLL_FRAMES_PER_ROW;
                 --shop->selected_row;
             } else {
-                shop->cursor.scroll_frames = -2 * ScrollStep;
+                shop->cursor.scroll_frames = -2 * SHOP_SCROLL_FRAMES_PER_ROW;
                 shop->selected_row -= 2;
             }
             shop->music.Start(AUDIO_SFX_MENU_CURSOR);
@@ -604,27 +593,27 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
             }
 
             i16 scroll_limit = shop->scroll->bottom_limit;
-            i16 bottom = scroll_limit - ViewportHeight;
+            i16 bottom = scroll_limit - SHOP_VIEWPORT_HEIGHT;
             if (shop->scroll_y >= bottom) {
                 shop->scroll_y = bottom;
                 return;
             }
 
-            shop->cursor.scroll_frames = ScrollStep;
+            shop->cursor.scroll_frames = SHOP_SCROLL_FRAMES_PER_ROW;
             shop->music.Start(AUDIO_SFX_MENU_CURSOR);
-            if (shop->cursor.y.value > FirstRowY) {
+            if (shop->cursor.y.value > SHOP_FIRST_ROW_Y) {
                 switch (shop->cursor.y.value) {
-                case AboveFirstRowY:
-                case FirstRowY:
+                case SHOP_ABOVE_FIRST_ROW_Y:
+                case SHOP_FIRST_ROW_Y:
                     break;
-                case SecondRowY:
-                    shop->cursor.y.value = FirstRowY;
+                case SHOP_SECOND_ROW_Y:
+                    shop->cursor.y.value = SHOP_FIRST_ROW_Y;
                     break;
-                case ThirdRowY:
-                    shop->cursor.y.value = SecondRowY;
+                case SHOP_THIRD_ROW_Y:
+                    shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                     break;
-                case FourthRowY:
-                    shop->cursor.y.value = ThirdRowY;
+                case SHOP_FOURTH_ROW_Y:
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                     break;
                 }
             } else {
@@ -665,18 +654,18 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
                 return;
             }
 
-            shop->cursor.scroll_frames = -ScrollStep;
+            shop->cursor.scroll_frames = -SHOP_SCROLL_FRAMES_PER_ROW;
             shop->music.Start(AUDIO_SFX_MENU_CURSOR);
-            if (shop->cursor.y.value < FourthRowY) {
+            if (shop->cursor.y.value < SHOP_FOURTH_ROW_Y) {
                 switch (shop->cursor.y.value) {
-                case FirstRowY:
-                    shop->cursor.y.value = SecondRowY;
+                case SHOP_FIRST_ROW_Y:
+                    shop->cursor.y.value = SHOP_SECOND_ROW_Y;
                     break;
-                case SecondRowY:
-                    shop->cursor.y.value = ThirdRowY;
+                case SHOP_SECOND_ROW_Y:
+                    shop->cursor.y.value = SHOP_THIRD_ROW_Y;
                     break;
-                case ThirdRowY:
-                    shop->cursor.y.value = FourthRowY;
+                case SHOP_THIRD_ROW_Y:
+                    shop->cursor.y.value = SHOP_FOURTH_ROW_Y;
                     break;
                 }
             } else {

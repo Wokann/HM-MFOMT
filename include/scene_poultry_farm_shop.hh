@@ -19,6 +19,29 @@ struct PoultryShopChickenSaleEntry {
 // The name labels use the shared 12 x 2 4bpp text buffer.
 typedef UiTextTileBuffer<12> PoultryShopNameTiles;
 
+enum PoultryShopPhase {
+    POULTRY_BROWSE,
+    POULTRY_SELL,
+    POULTRY_QUANTITY,
+    POULTRY_BUY_CHICKEN,
+    POULTRY_NAMED_CHICKEN,
+    POULTRY_PURCHASED,
+    POULTRY_MESSAGE,
+    POULTRY_SOLD,
+    POULTRY_CONFIRM_SALE,
+    POULTRY_CLOSE,
+    POULTRY_START_NAMING,
+};
+
+enum PoultryProduct {
+    POULTRY_PRODUCT_FEED,
+    POULTRY_PRODUCT_MEDICINE,
+    POULTRY_PRODUCT_BUY,
+    POULTRY_PRODUCT_SELL,
+    POULTRY_PRODUCT_SALE_ROW,
+    POULTRY_PRODUCT_COUNT,
+};
+
 #pragma interface "scene_poultry_farm_shop.hh"
 struct PoultryFarmShopSceneCore;
 

@@ -7,6 +7,13 @@
 
 struct GameStateSaveImage;
 
+enum BeachCafePhase {
+    BEACH_CAFE_SELECTING,
+    BEACH_CAFE_DIALOGUE,
+    BEACH_CAFE_CHARGE_ORDER,
+    BEACH_CAFE_CLOSING,
+};
+
 #pragma interface "scene_beach_cafe_shop.hh"
 
 struct BeachCafeShopSceneCore;

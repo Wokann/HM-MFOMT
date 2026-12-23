@@ -8,6 +8,25 @@ struct GameStateSaveImage;
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
 
+enum ClinicCatalogSlot {
+    CLINIC_BODIGIZER,
+    CLINIC_BODIGIZER_XL,
+    CLINIC_TURBOJOLT,
+    CLINIC_TURBOJOLT_XL,
+};
+
+enum ClinicShopPhase {
+    CLINIC_BROWSE_MEDICINE,
+    CLINIC_OFFER_MORE_MEDICINE,
+    CLINIC_DISMISS_NOTICE,
+    CLINIC_CHOOSE_MEDICINE_QUANTITY,
+    CLINIC_CONFIRM_EXIT,
+};
+
+enum {
+    CLINIC_HERB_SHIPPING_REQUIREMENT = 50,
+};
+
 #pragma interface "scene_clinic_shop.hh"
 
 struct ClinicShopSceneCore;
