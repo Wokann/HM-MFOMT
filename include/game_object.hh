@@ -108,13 +108,13 @@ struct GameObject : GameObjectBase
     virtual bool BreakMineRock(Location const & location, u32 & item_code) = 0;
     virtual bool UseAxeAtLocation(Location const & location, u32 level) = 0;
     virtual bool UseSickleAtLocation(Location const & location) = 0;
-    virtual u32 vfunc_D8(Location const & location) = 0;
+    virtual u32 WaterFarmSoil(Location const & location) = 0;
     virtual void SowSeedsAt(Location const & location, i32 crop) = 0;
     virtual void vfunc_E0(Location const & location, RucksackItem & output) = 0;
     virtual void PlaceFarmPlotArticle(Location const & location, Article const & article) = 0;
     virtual FarmPlotArticlePlacement CheckFarmPlotArticlePlacement(Location const & location, Article const & article) = 0;
-    virtual bool vfunc_EC(u32 map_id, u32 level) = 0;
-    virtual bool vfunc_F0(u32 map_id, u32 level) = 0;
+    virtual bool UseHammerAcrossMap(u32 map_id, u32 level) = 0;
+    virtual bool UseAxeAcrossMap(u32 map_id, u32 level) = 0;
     virtual void vfunc_F4() = 0;
     virtual void SpawnPendingFarmMoles() = 0;
     virtual void RedrawRucksackShelfAfterPurchase() = 0;

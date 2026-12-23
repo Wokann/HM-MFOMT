@@ -218,7 +218,7 @@ u32 FieldPlot::HitWithHammer(int power)
         if (soil == FIELD_SOIL_TILLED || soil == FIELD_SOIL_WATERED)
             soil_state = FIELD_SOIL_UNTILLED;
 
-        return 1;
+        return FIELD_HAMMER_EMPTY_PLOT;
     }
 
     int required_power, break_result;
@@ -226,26 +226,26 @@ u32 FieldPlot::HitWithHammer(int power)
     switch (contents_type)
     {
         default:
-            return 0;
+            return FIELD_HAMMER_NO_EFFECT;
 
         case FIELD_PLOT_STONE:
             required_power = 0;
-            break_result = 3;
+            break_result = FIELD_HAMMER_BREAK_STONE;
             break;
 
         case FIELD_PLOT_LUMBER:
             required_power = 0;
-            break_result = 5;
+            break_result = FIELD_HAMMER_BREAK_LUMBER;
             break;
 
         case FIELD_PLOT_DECAYED_LUMBER:
             required_power = 0;
-            break_result = 6;
+            break_result = FIELD_HAMMER_BREAK_DECAYED_LUMBER;
             break;
 
         case FIELD_PLOT_GOLDEN_LUMBER:
             required_power = 3;
-            break_result = 4;
+            break_result = FIELD_HAMMER_BREAK_GOLDEN_LUMBER;
             break;
 
         case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
@@ -253,7 +253,7 @@ u32 FieldPlot::HitWithHammer(int power)
         case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
         case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
             required_power = 1;
-            break_result = 7;
+            break_result = FIELD_HAMMER_BREAK_LARGE_STONE;
             break;
 
         case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
@@ -261,11 +261,10 @@ u32 FieldPlot::HitWithHammer(int power)
         case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
         case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
             required_power = 2;
-            break_result = 8;
+            break_result = FIELD_HAMMER_BREAK_HUGE_STONE;
             break;
     }
 
-    // note: inline?
     if (power - required_power > 0)
     {
         power = power - required_power;
@@ -287,24 +286,24 @@ u32 FieldPlot::HitWithHammer(int power)
         }
     }
 
-    return 2;
+    return FIELD_HAMMER_OBSTACLE_REMAINS;
 }
 
 u32 FieldPlot::HitWithAxe(int power)
 {
     if (GetContentsStage() == FIELD_STAGE_EMPTY)
-        return 0;
+        return FIELD_AXE_NO_EFFECT;
 
     int required_power, break_result;
 
     switch (GetContentsType())
     {
         default:
-            return 0;
+            return FIELD_AXE_NO_EFFECT;
 
         case FIELD_PLOT_BRANCH:
             required_power = 0;
-            break_result = 1;
+            break_result = FIELD_AXE_CUT_BRANCH;
             break;
 
         case FIELD_PLOT_STUMP_TOP_LEFT:
@@ -312,11 +311,10 @@ u32 FieldPlot::HitWithAxe(int power)
         case FIELD_PLOT_STUMP_BOTTOM_LEFT:
         case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
             required_power = 1;
-            break_result = 2;
+            break_result = FIELD_AXE_CUT_STUMP;
             break;
     }
 
-    // note: inline?
     if (power - required_power > 0)
     {
         power = power - required_power;
@@ -338,7 +336,7 @@ u32 FieldPlot::HitWithAxe(int power)
         }
     }
 
-    return 3;
+    return FIELD_AXE_OBSTACLE_REMAINS;
 }
 
 u32 FieldPlot::CutWithSickle()
@@ -351,7 +349,7 @@ u32 FieldPlot::CutWithSickle()
             {
                 contents_stage = FIELD_STAGE_CUT_GRASS;
                 growth_days = 0;
-                return 1;
+                return FIELD_SICKLE_HARVEST_FODDER;
             }
         }
         else if (GetContentsType() != FIELD_PLOT_WEED)
@@ -367,18 +365,18 @@ u32 FieldPlot::CutWithSickle()
                     static_cast<int>(contents_stage) == FIELD_STAGE_MATURE)
                 {
                     contents_stage = FIELD_STAGE_EMPTY;
-                    return 2;
+                    return FIELD_SICKLE_CLEAR_VEGETATION;
                 }
             }
         }
         else
         {
             contents_stage = FIELD_STAGE_EMPTY;
-            return 2;
+            return FIELD_SICKLE_CLEAR_VEGETATION;
         }
     }
 
-    return 0;
+    return FIELD_SICKLE_NO_EFFECT;
 }
 
 u32 FieldPlot::WaterSoil()

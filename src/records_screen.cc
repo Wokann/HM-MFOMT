@@ -827,11 +827,11 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     QUEUE_RECORD_LABEL(mole_count_suffix, MoleCountSuffixTile);
 #endif
 
-    if (func_0800E988(save_image->farmer) != 0) {
+    if (GetFarmerMoleHitCount(save_image->farmer) != 0) {
         Fill2DGfxTilemapRect(&state->rows[row][4], MolesTile, moles_heading.TileWidth, 2, 0, 32);
         AddMoleIcon(this, row * 8, ResolveIndexedResourceGroup(&actors, MoleIcon));
         row += 2;
-        DrawMenuDecimal(func_0800E988(save_image->farmer), &state->rows[row][25], NumberTile, 0, 32);
+        DrawMenuDecimal(GetFarmerMoleHitCount(save_image->farmer), &state->rows[row][25], NumberTile, 0, 32);
         Fill2DGfxTilemapRect(&state->rows[row][26],
             MoleCountSuffixTile, mole_count_suffix.TileWidth, 2, 0, 32);
         row += 3;

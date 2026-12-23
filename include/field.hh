@@ -20,6 +20,34 @@ enum FieldTillResult
     FIELD_TILL_POWER_BERRY = 4,
 };
 
+enum FieldHammerResult
+{
+    FIELD_HAMMER_NO_EFFECT = 0,
+    FIELD_HAMMER_EMPTY_PLOT = 1,
+    FIELD_HAMMER_OBSTACLE_REMAINS = 2,
+    FIELD_HAMMER_BREAK_STONE = 3,
+    FIELD_HAMMER_BREAK_GOLDEN_LUMBER = 4,
+    FIELD_HAMMER_BREAK_LUMBER = 5,
+    FIELD_HAMMER_BREAK_DECAYED_LUMBER = 6,
+    FIELD_HAMMER_BREAK_LARGE_STONE = 7,
+    FIELD_HAMMER_BREAK_HUGE_STONE = 8,
+};
+
+enum FieldAxeResult
+{
+    FIELD_AXE_NO_EFFECT = 0,
+    FIELD_AXE_CUT_BRANCH = 1,
+    FIELD_AXE_CUT_STUMP = 2,
+    FIELD_AXE_OBSTACLE_REMAINS = 3,
+};
+
+enum FieldSickleResult
+{
+    FIELD_SICKLE_NO_EFFECT = 0,
+    FIELD_SICKLE_HARVEST_FODDER = 1,
+    FIELD_SICKLE_CLEAR_VEGETATION = 2,
+};
+
 // Two tiles per row: upper overlay, plot top, and plot bottom.
 struct FieldPlotRenderData
 {

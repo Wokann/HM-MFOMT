@@ -160,13 +160,13 @@ struct GameSceneWorld : GameObject {
     virtual bool BreakMineRock(Location const & location, u32 & item_code);
     virtual bool UseAxeAtLocation(Location const & location, u32 level);
     virtual bool UseSickleAtLocation(Location const & location);
-    virtual u32 vfunc_D8(Location const & location);
+    virtual u32 WaterFarmSoil(Location const & location);
     virtual void SowSeedsAt(Location const & location, i32 crop);
     virtual void vfunc_E0(Location const & location, RucksackItem & output);
     virtual void PlaceFarmPlotArticle(Location const & location, Article const & article);
     virtual FarmPlotArticlePlacement CheckFarmPlotArticlePlacement(Location const & location, Article const & article);
-    virtual bool vfunc_EC(u32 map_id, u32 level);
-    virtual bool vfunc_F0(u32 map_id, u32 level);
+    virtual bool UseHammerAcrossMap(u32 map_id, u32 level);
+    virtual bool UseAxeAcrossMap(u32 map_id, u32 level);
     virtual void vfunc_F4();
     virtual void SpawnPendingFarmMoles();
     virtual void RedrawRucksackShelfAfterPurchase();

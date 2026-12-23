@@ -2136,7 +2136,7 @@ void GameSceneWorld::RemoveEventIcon(i32 slot)
 
 EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power)
 {
-    u32 result = 0;
+    u32 result = FIELD_HAMMER_NO_EFFECT;
     if (world.vfunc_14() == MAP_FARM) {
         u32 tile_x = column * 2 + 34;
         u32 tile_y = row * 2 + 22;
@@ -2149,7 +2149,7 @@ EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 po
                     world.scene->PlaySoundSequence(0, AUDIO_SFX_QUESTION_EMOTE);
                     entry.status.phase = MOLE_FINISHING;
                     entry.sprite->SetAnimation(ANIMATION_FARM_MOLE_HIT);
-                    func_0800EEF8(world.save->farmer);
+                    RecordFarmerMoleHit(world.save->farmer);
                 }
                 handled = true;
                 break;
@@ -2203,30 +2203,30 @@ EC bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 p
     }
     if (world.vfunc_14() == MAP_FARM) {
         switch (result) {
-        case 3:
+        case FIELD_HAMMER_BREAK_STONE:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE);
             break;
-        case 4:
+        case FIELD_HAMMER_BREAK_GOLDEN_LUMBER:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER);
             break;
-        case 5:
+        case FIELD_HAMMER_BREAK_LUMBER:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 280, top * 16 + 192, WORLD_SPRITE_EFFECT_BREAK_LUMBER);
             break;
-        case 7:
+        case FIELD_HAMMER_BREAK_LARGE_STONE:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE);
             break;
-        case 8:
+        case FIELD_HAMMER_BREAK_HUGE_STONE:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 6:
+        case FIELD_HAMMER_NO_EFFECT:
+        case FIELD_HAMMER_EMPTY_PLOT:
+        case FIELD_HAMMER_OBSTACLE_REMAINS:
+        case FIELD_HAMMER_BREAK_DECAYED_LUMBER:
         default:
             break;
         }
@@ -2283,7 +2283,7 @@ bool GameSceneWorld::BreakMineRock(Location const & location, u32 & item_code)
     return false;
 }
 
-bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
+bool GameSceneWorld::UseHammerAcrossMap(u32 map_id, u32 level)
 {
     bool hit = false;
     if (map_id == MAP_FARM) {
@@ -2292,7 +2292,7 @@ bool GameSceneWorld::vfunc_EC(u32 map_id, u32 level)
         for (; row < Farm::FIELD_HEIGHT; ++row) {
             for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
                 u32 effect = save->farm.field.PlotAt(column, row).HitWithHammer(power);
-                hit |= effect != 0;
+                hit |= effect != FIELD_HAMMER_NO_EFFECT;
             }
         }
     } else {
@@ -2348,17 +2348,17 @@ EC bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 powe
     }
     if (world.vfunc_14() == MAP_FARM) {
         switch (result) {
-        case 1:
+        case FIELD_AXE_CUT_BRANCH:
             world.save->farm.AddStoredLumber(1);
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 280, top * 16 + 187, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
             break;
-        case 2:
+        case FIELD_AXE_CUT_STUMP:
             world.save->farm.AddStoredLumber(6);
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
                 left * 16 + 288, top * 16 + 208, WORLD_SPRITE_EFFECT_BREAK_STUMP);
             break;
-        case 0:
+        case FIELD_AXE_NO_EFFECT:
         default:
             break;
         }
@@ -2392,7 +2392,7 @@ bool GameSceneWorld::UseAxeAtLocation(Location const & location, u32 level)
     return !result.rejected;
 }
 
-bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
+bool GameSceneWorld::UseAxeAcrossMap(u32 map_id, u32 level)
 {
     bool hit = false;
     if (map_id == MAP_FARM) {
@@ -2402,9 +2402,9 @@ bool GameSceneWorld::vfunc_F0(u32 map_id, u32 level)
         for (; row < Farm::FIELD_HEIGHT; ++row) {
             for (u32 column = 0; column < Farm::FIELD_WIDTH; ++column) {
                 u32 effect = saveData->farm.field.PlotAt(column, row).HitWithAxe(power);
-                if (effect == 1 || effect == 2)
+                if (effect == FIELD_AXE_CUT_BRANCH || effect == FIELD_AXE_CUT_STUMP)
                     saveData->farm.AddStoredLumber(1);
-                hit |= effect != 0;
+                hit |= effect != FIELD_AXE_NO_EFFECT;
             }
         }
     } else {
@@ -2488,9 +2488,9 @@ bool GameSceneWorld::UseSickleAtLocation(Location const & location)
     if (TryGetFarmPlotAtLocation(*this, location, hit)) {
         i32 result = hit.plot->CutWithSickle();
         switch (result) {
-        case 1:
+        case FIELD_SICKLE_HARVEST_FODDER:
             save->farm.barn.AddStoredBushels(1);
-        case 2:
+        case FIELD_SICKLE_CLEAR_VEGETATION:
             if (vfunc_14() == MAP_FARM)
                 SpawnWorldSpriteEffect(data.sprite_effects.Get(), hit.tile_x * 8 + 8, hit.tile_y * 8 + 16, WORLD_SPRITE_EFFECT_CUT_VEGETATION);
             if (vfunc_14() == location.GetMap()) {
@@ -2508,18 +2508,18 @@ bool GameSceneWorld::UseSickleAtLocation(Location const & location)
                 }
             }
             break;
-        case 0:
+        case FIELD_SICKLE_NO_EFFECT:
         default:
             break;
         }
-        return result != 0;
+        return result != FIELD_SICKLE_NO_EFFECT;
     }
     return false;
 }
 
 
 
-u32 GameSceneWorld::vfunc_D8(Location const & location)
+u32 GameSceneWorld::WaterFarmSoil(Location const & location)
 {
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;

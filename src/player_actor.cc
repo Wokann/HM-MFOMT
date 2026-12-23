@@ -5092,7 +5092,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         case PLAYER_TOOL_ACTION_AXE: {
             if (this->tool_charge_level > TOOL_CHARGE_MYSTRILE)
-                this->action_had_effect = GetGameWorld(*this)->vfunc_F0(this->location_map, this->tool_charge_level);
+                this->action_had_effect = GetGameWorld(*this)->UseAxeAcrossMap(this->location_map, this->tool_charge_level);
             else {
                 i32 front_x, front_y;
                 GetToolTargetCoordinates(this, 16, front_x, front_y);
@@ -5205,7 +5205,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 return;
             }
             if (this->tool_charge_level == TOOL_CHARGE_MYTHIC)
-                this->action_had_effect = GetGameWorld(*this)->vfunc_EC(this->location_map, this->tool_charge_level);
+                this->action_had_effect = GetGameWorld(*this)->UseHammerAcrossMap(this->location_map, this->tool_charge_level);
             else if (this->tool_charge_level == TOOL_CHARGE_CURSED_OR_BLESSED) {
                 for (i32 row = 0; row <= 8; row++)
                     for (i32 column = 0; column <= 8; column++) {
@@ -5689,7 +5689,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         OrientToolOffset(water_offset, this->facing);
         this->action_had_effect
             = (this->action_had_effect != 0)
-            | (static_cast<u8>(GetGameWorld(*this)->vfunc_D8(
+            | (static_cast<u8>(GetGameWorld(*this)->WaterFarmSoil(
                    Location(this->location_map, (this->x_q16 >> 16) + water_offset.x * 16,
                        (this->y_q16 >> 16) + water_offset.y * 16)))
                 != 0);

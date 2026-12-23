@@ -70,7 +70,7 @@ struct Farmer
     u32 unk_48_1D : 3;
     u32 consecutive_zero_fatigue_days : 7; // Raw fatigue is zero at the daily update.
     u32 deepest_mine_floor : 8;
-    u32 unk_4C_0F : 30;
+    u32 mole_hit_count : 30;
     u32 days_since_first_rucksack_upgrade : 3; // The supermarket restocks at seven.
     u32 outfit_color : 3;
     bool outfit_refresh_pending : 1;
@@ -92,7 +92,7 @@ EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned in
 EC unsigned int GetWateringCanWater(Farmer const & self);
 EC unsigned int GetFarmerConsecutiveZeroFatigueDays(Farmer const & self);
 EC unsigned int GetDeepestMineFloor(Farmer const & self);
-EC unsigned int func_0800E988(Farmer const & self);
+EC unsigned int GetFarmerMoleHitCount(Farmer const & self);
 EC unsigned int GetDaysSinceFirstRucksackUpgrade(Farmer const & self);
 EC unsigned int GetFarmerOutfitColor(Farmer const & self);
 EC bool IsFarmerOutfitRefreshPending(Farmer const & self);
@@ -115,7 +115,7 @@ EC void ConsumeWateringCanWater(Farmer & self, int amount);
 EC bool func_0800EE2C(Farmer & self);
 EC void UpdateFarmerDailyCounters(Farmer & self);
 EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor);
-EC void func_0800EEF8(Farmer & self);
+EC void RecordFarmerMoleHit(Farmer & self);
 EC void SetFarmerOutfitColor(Farmer & self, unsigned int color);
 EC void ClearFarmerOutfitRefresh(Farmer & self);
 

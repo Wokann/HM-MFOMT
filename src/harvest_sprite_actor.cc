@@ -1319,7 +1319,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
         case HARVEST_SPRITE_TARGET_NONE:
             goto failure;
         case HARVEST_SPRITE_TARGET_WATER_PLOT:
-            world->vfunc_D8(Location(MAP_FARM, state->GetQ16X() >> 16, state->GetQ16Y() >> 16));
+            world->WaterFarmSoil(Location(MAP_FARM, state->GetQ16X() >> 16, state->GetQ16Y() >> 16));
             task = HarvestSprite::TASK_WATER;
             break;
         case HARVEST_SPRITE_TARGET_HARVEST_PLOT: {

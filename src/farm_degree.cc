@@ -876,7 +876,7 @@ u32 GetFarmDegreeHeroineScore(FarmDegree const * degree)
     if (steps > 10000)
         steps = 10000;
     score += steps;
-    score += func_0800E988(degree->game->farmer);
+    score += GetFarmerMoleHitCount(degree->game->farmer);
     score += GetDeepestMineFloor(degree->game->farmer) * 100;
     score /= 100;
     if (score > 1000)
