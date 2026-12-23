@@ -526,7 +526,7 @@ void DogActor::UpdateBehavior()
                     approach.retarget_frames = retarget;
                     break;
                 }
-                RequestSound(AUDIO_SFX_MENU_CANCEL_DUPLICATE);
+                RequestSound(AUDIO_SFX_DOG_DISTRESS);
             }
             DogMovementState command;
             command.frames_remaining = 180;
@@ -555,7 +555,7 @@ void DogActor::UpdateBehavior()
                 }
                 break;
             }
-            RequestSound(AUDIO_SFX_MENU_CANCEL_DUPLICATE);
+            RequestSound(AUDIO_SFX_DOG_DISTRESS);
             DogMovementState command;
             command.frames_remaining = 180;
             command.behavior = DOG_BEHAVIOR_IDLE;
@@ -606,7 +606,7 @@ void DogActor::UpdateBehavior()
                     approach.retarget_frames = retarget;
                     break;
                 }
-                RequestSound(AUDIO_SFX_MENU_CANCEL_DUPLICATE);
+                RequestSound(AUDIO_SFX_DOG_DISTRESS);
             }
             DropBall();
             DogMovementState command;
@@ -828,7 +828,7 @@ void DogActor::ReactToToolHit()
     SetBehavior(GetBehavior(), facing);
     dog->SubtractAffection(10);
     StartActorSpriteEffect(*this, 2, false);
-    RequestSound(0xAA);
+    RequestSound(AUDIO_SFX_DOG_DISTRESS);
 }
 
 void DogActor::RespondToCall(Location const & origin)

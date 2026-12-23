@@ -347,7 +347,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             } else {
                 UpdateWorldTimeOfDayPalettes(*this, hour, minute, 0);
                 if (hour == 20 && minute == 0) {
-                    scene->PlaySoundSequence(0, AUDIO_SFX_BELL);
+                    scene->PlaySoundSequence(AUDIO_START, AUDIO_SFX_BELL);
                     UpdateWorldBackgroundAudio(*this);
                 } else if (hour == 0 && minute == 0) {
                     player->ChangeStaminaAndFatigue(0, 3);
@@ -2088,7 +2088,7 @@ EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 po
             if (entry.State() == MOLE_ACTIVE && tile_x == entry.tile.x && tile_y == entry.tile.y) {
                 u8 const phase = entry.status.phase;
                 if (phase != MOLE_FINISHING) {
-                    world.scene->PlaySoundSequence(0, AUDIO_SFX_QUESTION_EMOTE);
+                    world.scene->PlaySoundSequence(AUDIO_START, AUDIO_SFX_QUESTION_EMOTE);
                     entry.status.phase = MOLE_FINISHING;
                     entry.sprite->SetAnimation(ANIMATION_FARM_MOLE_HIT);
                     RecordFarmerMoleHit(world.save->farmer);

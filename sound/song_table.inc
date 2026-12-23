@@ -104,8 +104,8 @@ gSongTable:
     song gSong_Unused, 0, 0 @ 100: AUDIO_UNUSED_SLOT_100
     song gSong_SfxEat, 3, 3 @ 101: AUDIO_SFX_EAT
     song gSong_SfxDrink, 3, 3 @ 102: AUDIO_SFX_DRINK
-    song gSong_Audio103, 3, 3 @ 103: AUDIO_SFX_PLAYER_WHISTLE
-    song gSong_Audio104, 3, 3 @ 104: AUDIO_SEQUENCE_104
+    song gSong_SfxPlayerWhistle, 3, 3 @ 103: AUDIO_SFX_PLAYER_WHISTLE
+    song gSong_Sfx104, 3, 3 @ 104: AUDIO_SFX_104
     song gSong_SfxEnterHotSpring, 3, 3 @ 105: AUDIO_SFX_ENTER_HOT_SPRING
     song gSong_SfxPickUpItem, 3, 3 @ 106: AUDIO_SFX_PICK_UP_ITEM
     song gSong_SfxRucksackItemTransfer, 3, 3 @ 107: AUDIO_SFX_RUCKSACK_ITEM_TRANSFER
@@ -120,11 +120,11 @@ gSongTable:
     song gSong_SfxSickleVariant5, 3, 3 @ 116: AUDIO_SFX_SICKLE_VARIANT_5
     song gSong_SfxSickleVariant6, 3, 3 @ 117: AUDIO_SFX_SICKLE_VARIANT_6
     song gSong_SfxHoeTill, 3, 3 @ 118: AUDIO_SFX_HOE_TILL
-    song gSong_Audio119, 3, 3 @ 119: AUDIO_SEQUENCE_119
-    song gSong_Audio120, 3, 3 @ 120: AUDIO_SEQUENCE_120
+    song gSong_Sfx119, 3, 3 @ 119: AUDIO_SFX_119
+    song gSong_Sfx120, 3, 3 @ 120: AUDIO_SFX_120
     song gSong_SfxLightFireplace, 3, 3 @ 121: AUDIO_SFX_LIGHT_FIREPLACE
-    song gSong_Audio122, 3, 3 @ 122: AUDIO_SEQUENCE_122
-    song gSong_Audio123, 3, 3 @ 123: AUDIO_SEQUENCE_123
+    song gSong_Sfx122, 3, 3 @ 122: AUDIO_SFX_122
+    song gSong_Sfx123, 3, 3 @ 123: AUDIO_SFX_123
     song gSong_SfxAddItemToFire, 3, 3 @ 124: AUDIO_SFX_ADD_ITEM_TO_FIRE
     song gSong_SfxHammerSmallStone, 3, 3 @ 125: AUDIO_SFX_HAMMER_SMALL_STONE
     song gSong_SfxHammerLargeStone, 3, 3 @ 126: AUDIO_SFX_HAMMER_LARGE_STONE
@@ -151,28 +151,28 @@ gSongTable:
     song gSong_SfxBrushLivestock, 3, 3 @ 147: AUDIO_SFX_BRUSH_LIVESTOCK
     song gSong_SfxSowSeeds, 3, 3 @ 148: AUDIO_SFX_SOW_SEEDS
     song gSong_SfxDoctorExamination, 3, 3 @ 149: AUDIO_SFX_DOCTOR_EXAMINATION
-    song gSong_Audio150, 3, 3 @ 150: AUDIO_SEQUENCE_150
-    song gSong_Audio151, 3, 3 @ 151: AUDIO_SEQUENCE_151
-    song gSong_Audio152, 3, 3 @ 152: AUDIO_SEQUENCE_152
-    song gSong_Audio153, 3, 3 @ 153: AUDIO_SEQUENCE_153
-    song gSong_Audio154, 3, 3 @ 154: AUDIO_SEQUENCE_154
-    song gSong_Audio155, 3, 3 @ 155: AUDIO_SEQUENCE_155
+    song gSong_Sfx150, 3, 3 @ 150: AUDIO_SFX_150
+    song gSong_Sfx151, 3, 3 @ 151: AUDIO_SFX_151
+    song gSong_Sfx152, 3, 3 @ 152: AUDIO_SFX_152
+    song gSong_Sfx153, 3, 3 @ 153: AUDIO_SFX_153
+    song gSong_Sfx154, 3, 3 @ 154: AUDIO_SFX_154
+    song gSong_Sfx155, 3, 3 @ 155: AUDIO_SFX_155
     song gSong_SfxOpenDoor, 3, 3 @ 156: AUDIO_SFX_OPEN_DOOR
     song gSong_SfxHealOrPurify, 3, 3 @ 157: AUDIO_SFX_HEAL_OR_PURIFY
-    song gSong_Audio158, 3, 3 @ 158: AUDIO_SFX_BELL
+    song gSong_SfxBell, 3, 3 @ 158: AUDIO_SFX_BELL
     song gSong_SfxMilkCow, 3, 3 @ 159: AUDIO_SFX_MILK_COW
     song gSong_SfxShearSheep, 3, 3 @ 160: AUDIO_SFX_SHEAR_SHEEP
     song gSong_SfxCowMoo, 3, 3 @ 161: AUDIO_SFX_COW_MOO
-    song gSong_Audio162, 3, 3 @ 162: AUDIO_SFX_COW_DISTRESS
+    song gSong_SfxCowDistress, 3, 3 @ 162: AUDIO_SFX_COW_DISTRESS
     song gSong_SfxSheepBleat, 3, 3 @ 163: AUDIO_SFX_SHEEP_BLEAT
-    song gSong_Audio164, 3, 3 @ 164: AUDIO_SFX_SHEEP_DISTRESS
-    song gSong_Audio165, 3, 3 @ 165: AUDIO_SFX_CHICK_CHIRP
-    song gSong_Audio166, 3, 3 @ 166: AUDIO_SFX_CHICKEN_SQUAWK
+    song gSong_SfxSheepDistress, 3, 3 @ 164: AUDIO_SFX_SHEEP_DISTRESS
+    song gSong_SfxChickChirp, 3, 3 @ 165: AUDIO_SFX_CHICK_CHIRP
+    song gSong_SfxChickenSquawk, 3, 3 @ 166: AUDIO_SFX_CHICKEN_SQUAWK
     song gSong_SfxFoalNeigh, 3, 3 @ 167: AUDIO_SFX_FOAL_NEIGH
     song gSong_SfxHorseNeigh, 3, 3 @ 168: AUDIO_SFX_HORSE_NEIGH
     song gSong_SfxDogBark, 3, 3 @ 169: AUDIO_SFX_DOG_BARK
-    song gSong_SfxMenuCancelDuplicate, 3, 3 @ 170: AUDIO_SFX_MENU_CANCEL_DUPLICATE
-    song gSong_Audio171, 3, 3 @ 171: AUDIO_SEQUENCE_171
+    song gSong_SfxDogDistress, 3, 3 @ 170: AUDIO_SFX_DOG_DISTRESS
+    song gSong_SfxWildDogAttack, 3, 3 @ 171: AUDIO_SFX_WILD_DOG_ATTACK
     song gSong_SfxBabyCry, 3, 3 @ 172: AUDIO_SFX_BABY_CRY
     song gSong_SfxHarvestSpriteFusionFinish, 3, 3 @ 173: AUDIO_SFX_HARVEST_SPRITE_FUSION_FINISH
     song gSong_SfxHarvestSpriteFusionPulse, 3, 3 @ 174: AUDIO_SFX_HARVEST_SPRITE_FUSION_PULSE
@@ -181,18 +181,18 @@ gSongTable:
     song gSong_SfxFireworkLaunch, 3, 3 @ 177: AUDIO_SFX_FIREWORK_LAUNCH
     song gSong_SfxFireworkExplosion, 3, 3 @ 178: AUDIO_SFX_FIREWORK_EXPLOSION
     song gSong_SfxCeremonialChime, 3, 3 @ 179: AUDIO_SFX_CEREMONIAL_CHIME
-    song gSong_Audio180, 3, 3 @ 180: AUDIO_SFX_CHICKEN_FESTIVAL_ROUND
+    song gSong_SfxChickenFestivalRound, 3, 3 @ 180: AUDIO_SFX_CHICKEN_FESTIVAL_ROUND
     song gSong_SfxVictory, 3, 3 @ 181: AUDIO_SFX_VICTORY
     song gSong_SfxItemObtained, 3, 3 @ 182: AUDIO_SFX_ITEM_OBTAINED
-    song gSong_Audio183, 3, 3 @ 183: AUDIO_SFX_MINIGAME_FAILURE
+    song gSong_SfxMinigameFailure, 3, 3 @ 183: AUDIO_SFX_MINIGAME_FAILURE
     song gSong_SfxAttentionChime, 3, 3 @ 184: AUDIO_SFX_ATTENTION_CHIME
-    song gSong_Audio185, 3, 3 @ 185: AUDIO_SFX_HORSE_RACE_START
-    song gSong_Audio186, 3, 3 @ 186: AUDIO_SFX_HORSE_RACE_MEDAL_PAYOUT
+    song gSong_SfxHorseRaceStart, 3, 3 @ 185: AUDIO_SFX_HORSE_RACE_START
+    song gSong_SfxHorseRaceMedalPayout, 3, 3 @ 186: AUDIO_SFX_HORSE_RACE_MEDAL_PAYOUT
     song gSong_SfxMinigameTimeUp, 3, 3 @ 187: AUDIO_SFX_MINIGAME_TIME_UP
     song gSong_SfxStarSparkle, 3, 3 @ 188: AUDIO_SFX_STAR_SPARKLE
-    song gSong_Audio189, 3, 3 @ 189: AUDIO_SFX_HARVEST_MINIGAME_ACTION
+    song gSong_SfxHarvestMinigameAction, 3, 3 @ 189: AUDIO_SFX_HARVEST_MINIGAME_ACTION
     song gSong_SfxHarvestGoddessAppears, 3, 3 @ 190: AUDIO_SFX_HARVEST_GODDESS_APPEARS
-    song gSong_Audio191, 3, 3 @ 191: AUDIO_SFX_WATERING_SCORE_TICK
+    song gSong_SfxWateringScoreTick, 3, 3 @ 191: AUDIO_SFX_WATERING_SCORE_TICK
     song gSong_SfxQuestionEmote, 3, 3 @ 192: AUDIO_SFX_QUESTION_EMOTE
     song gSong_SfxApplause, 3, 3 @ 193: AUDIO_SFX_APPLAUSE
     song gSong_Unused, 0, 0 @ 194: AUDIO_UNUSED_SLOT_194
@@ -202,15 +202,15 @@ gSongTable:
     song gSong_SfxMenuCancel, 3, 3 @ 198: AUDIO_SFX_MENU_CANCEL
     song gSong_SfxError, 3, 3 @ 199: AUDIO_SFX_ERROR
     song gSong_SfxKappaSurprise, 3, 3 @ 200: AUDIO_SFX_KAPPA_SURPRISE
-    song gSong_Audio201, 3, 3 @ 201: AUDIO_SFX_TEXT_CHARACTER
-    song gSong_Audio202, 3, 3 @ 202: AUDIO_SFX_PAGE_ADVANCE
+    song gSong_SfxTextCharacter, 3, 3 @ 201: AUDIO_SFX_TEXT_CHARACTER
+    song gSong_SfxPageAdvance, 3, 3 @ 202: AUDIO_SFX_PAGE_ADVANCE
     song gSong_SfxMenuCursor, 3, 3 @ 203: AUDIO_SFX_MENU_CURSOR
     song gSong_SfxChickenCluck, 3, 3 @ 204: AUDIO_SFX_CHICKEN_CLUCK
     song gSong_SfxCloseDoor, 3, 3 @ 205: AUDIO_SFX_CLOSE_DOOR
-    song gSong_Audio206, 3, 3 @ 206: AUDIO_SEQUENCE_206
-    song gSong_Audio207, 3, 3 @ 207: AUDIO_SEQUENCE_207
-    song gSong_Audio208, 3, 3 @ 208: AUDIO_SFX_FOOTSTEP
-    song gSong_Audio209, 3, 3 @ 209: AUDIO_SFX_FOOTSTEP_SNOW
-    song gSong_Audio210, 3, 3 @ 210: AUDIO_SFX_DOG_INTERACTION
+    song gSong_SfxPerchingInsect, 3, 3 @ 206: AUDIO_SFX_PERCHING_INSECT
+    song gSong_SfxBlueInsect, 3, 3 @ 207: AUDIO_SFX_BLUE_INSECT
+    song gSong_SfxFootstep, 3, 3 @ 208: AUDIO_SFX_FOOTSTEP
+    song gSong_SfxFootstepSnow, 3, 3 @ 209: AUDIO_SFX_FOOTSTEP_SNOW
+    song gSong_SfxDogInteraction, 3, 3 @ 210: AUDIO_SFX_DOG_INTERACTION
     .global gSongTableEnd
 gSongTableEnd:

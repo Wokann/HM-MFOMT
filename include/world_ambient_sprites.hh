@@ -3,6 +3,7 @@
 
 #include "constants/animations.h"
 #include "constants/entities.h"
+#include "constants/songs.h"
 #include "prelude.h"
 #include "entity.hh"
 #include "scene_sprite_indexed.hh"
@@ -306,7 +307,7 @@ struct WorldAmbientPerchingInsect : WorldAmbientSprite {
                 if (--sound_ticks <= 0) {
                     sound_ticks = 360;
                     if ((rand() >> 4) & 3)
-                        PlayWorldAmbientSpriteSound(this, 206);
+                        PlayWorldAmbientSpriteSound(this, AUDIO_SFX_PERCHING_INSECT);
                 }
             }
             break;
@@ -576,7 +577,7 @@ struct WorldAmbientBlueInsect : WorldAmbientSprite {
         switch (motion.state) {
         case 0:
             if ((rand() >> 4) & 3)
-                PlayWorldAmbientSpriteSound(this, 0xCF);
+                PlayWorldAmbientSpriteSound(this, AUDIO_SFX_BLUE_INSECT);
             motion.direction_ticks = (RandomBelow(2) + 6) * 60;
             motion.state = 1;
             break;

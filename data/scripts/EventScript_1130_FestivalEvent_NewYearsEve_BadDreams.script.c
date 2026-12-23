@@ -198,7 +198,7 @@ void EventScript_1130_FestivalEvent_NewYearsEve_BadDreams(void)
             MoveEntityXTo(ENTITY_PLAYER, X(156), ENTITY_MOVE_SPEED_5_PIXELS_PER_FRAME);
             MoveEntityXTo(ENTITY_KAREN, X(180), ENTITY_MOVE_SPEED_5_PIXELS_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
-            PlaySoundSequence(AUDIO_START, AUDIO_SFX_MENU_CANCEL_DUPLICATE);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_DOG_DISTRESS);
             SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_MUSIC_FESTIVAL_PERFORMANCE);
             FlashScreenColor(16, 16, 16);
             FadeOutBGM();

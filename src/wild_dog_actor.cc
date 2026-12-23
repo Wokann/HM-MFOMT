@@ -1,6 +1,7 @@
 #include "constants/animations.h"
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/songs.h"
 #include "constants/weather.h"
 #include "wild_dog_actor.hh"
 #include "game_object.hh"
@@ -109,7 +110,7 @@ static inline void SelectNextWildDogState(WildDogActor * actor)
         target = FindNearestWildDogTarget(GetGameWorld(*actor), actor->GetMap(),
             actor->GetQ16X() >> 16, actor->GetQ16Y() >> 16);
     else
-        actor->RequestSound(0xAA);
+        actor->RequestSound(AUDIO_SFX_DOG_DISTRESS);
     if (target != WORLD_ENTITY_SLOT_COUNT) {
         if (RandomBelow(100) < 70) {
             WildDogChaseState state;
@@ -173,7 +174,7 @@ void WildDogChaseBehavior::Update(WildDogActor * actor, ActorMovementBounds * bo
         attack.fields.attacking = 1;
         attack.fields.target_entity = state.target_entity;
         SetWildDogAttackState(*saved, attack);
-        actor->RequestSound(0xAB);
+        actor->RequestSound(AUDIO_SFX_WILD_DOG_ATTACK);
         return;
     }
     SelectNextWildDogState(actor);
@@ -208,7 +209,7 @@ void WildDogAttackBehavior::Update(WildDogActor * actor, ActorMovementBounds * b
         }
         remaining = WILD_DOG_ATTACK_FRAMES;
         state.attacking = 1;
-        actor->RequestSound(0xAB);
+        actor->RequestSound(AUDIO_SFX_WILD_DOG_ATTACK);
     }
     state.frames_remaining = remaining;
 }
@@ -313,7 +314,7 @@ void WildDogActor::Update(EntityUpdateContext const & context)
                 state.attempts_remaining = RandomBelow(8) + 3;
                 state.target_entity = target;
                 SetWildDogChaseState(*saved_model, state);
-                RequestSound(0xAB);
+                RequestSound(AUDIO_SFX_WILD_DOG_ATTACK);
             }
         }
     }
@@ -397,7 +398,7 @@ void WildDogActor::ReactToToolHit()
 
     StartActorSpriteEffect(*this, 2, false);
 
-    RequestSound(0xAA);
+    RequestSound(AUDIO_SFX_DOG_DISTRESS);
 }
 
 void WildDogActor::ReactToDogAttack()
@@ -417,7 +418,7 @@ void WildDogActor::ReactToDogAttack()
 
     StartActorSpriteEffect(*this, 2, false);
 
-    RequestSound(0xAA);
+    RequestSound(AUDIO_SFX_DOG_DISTRESS);
 }
 
 u32 WildDogChaseBehavior::GetMotion(WildDogActor const * actor) const
