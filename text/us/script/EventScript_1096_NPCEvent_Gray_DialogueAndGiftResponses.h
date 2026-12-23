@@ -447,7 +447,11 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMarriedToMaryFirstConversationDiscussesBasilsStories[] =
     "I hear neat stories from\r\n"
+#ifdef BUGFIX
+    "Mary's father all the time.{Press}";
+#else
     "Mary's father alll the time. {Press}";
+#endif
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedMarriedToMaryTownOrLibraryRepeatBlacksmithCommitment[] =
     "I like books, too, but\r\n"
@@ -644,7 +648,11 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithAfterMaryMarri
     "I'll work hard for it!{Press}";
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithAfterPlayerMarriesAnotherCandidateFirstConversationGreeting[] =
+#ifdef BUGFIX
+    "Hi, welcome.{Press}";
+#else
     "やぁ、いらっしゃい。{Press}";
+#endif
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithAfterPlayerMarriesAnotherCandidateRepeatConversationAsksAboutWork[] =
     "How is work?\r\n"

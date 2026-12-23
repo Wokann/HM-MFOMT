@@ -57,7 +57,12 @@ const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_NoH
     "{Baby}'s birthday?{Press}";
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_NoHuhRetYouDontRemember[] =
+#ifdef BUGFIX
+    "No. Huh...\r\n"
+    "You don't remember\r\n"
+#else
     "No. Huh...ret>You don't remember\r\n"
+#endif
     "our anniversary?{Press}";
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_TodayIsASpecialDaySo[] =

@@ -1,4 +1,4 @@
-const char gText_ShopEvent_Supermarket_CurryPowderPurchase_CurryPowderPriceAndQuantityPrompt[] =
+const char gText_ShopEvent_Supermarket_CurryPowderPurchase_WelcomeCurryPowderPrice[] =
     "いらっしゃい。\r\n"
     "「カレー粉」は１コ５０Ｇ\r\n"
     "だけど何個買うの？{Press}\p";

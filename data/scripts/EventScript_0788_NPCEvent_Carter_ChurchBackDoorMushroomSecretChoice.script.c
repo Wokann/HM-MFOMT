@@ -155,7 +155,7 @@ void EventScript_0788_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CARTER);
     ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterExplainsGatheringMushrooms);
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
     CloseTalkWindow();
 #endif
     ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);

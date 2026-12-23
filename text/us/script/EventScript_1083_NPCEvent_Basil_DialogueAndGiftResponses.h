@@ -118,6 +118,12 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyFirstC
     "Great weather we're \r\n"
     "having today!{Press}";
 
+#if defined(BUGFIX)
+const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversation[] =
+    "Humans are just like\r\n"
+    "plants. With only sunshine,\r\n"
+    "they wither away...{Press}";
+#endif
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation[] =
     "Humans are just like\r\n"
     "plants. They need sunshine\r\n"

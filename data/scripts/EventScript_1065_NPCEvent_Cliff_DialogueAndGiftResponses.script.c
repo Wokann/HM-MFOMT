@@ -1525,11 +1525,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
-#if defined(REGION_JP)
                                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_CliffSaysAnnTreatsHimKindly);
-#elif defined(REGION_US)
-                                                                ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_AnnRemindsCliffOfHisSister);
-#endif
                                                             }
                                                             else
                                                             {

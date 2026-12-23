@@ -50,12 +50,21 @@ const char gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_LeavesAfter
     "Good bye.{Press}";
 
 const char gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RejectsWrongDishAndOffersAbandonChoice[] =
+#ifdef BUGFIX
+    "That's not what I asked\r\n"
+    "for...{Press}\p"
+    "I wanted to eat\r\n"
+    "{Var1}.\r\n"
+    "Is it too hard to make?{Press}\p"
+    "Do you want to keep trying?{Press}";
+#else
     "わたしが頼んだのはこれじゃ\r\n"
     "ないよ？{Press}\p"
     "わたしが食べたいのは\r\n"
     "「{Var1}」\r\n"
     "なんだけど…　ムリっぽい？{Press}\p"
     "今回はあきらめる？{Press}";
+#endif
 
 const char gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_AcceptsAbandoningRequestAndEndsEvent[] =
     "That's too bad.\r\n"

@@ -74,7 +74,11 @@ const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriRefusesToExplainA
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackCriticizesPlayerForNotKeepingSecrets[] =
     "You can't tell someone who\r\n"
     "can't keep their lips \r\n"
+#ifdef BUGFIX
+    "sealed!{Press}";
+#else
     "sealed!\t\t\t\t\t{Press}";
+#endif
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriThanksZackAndLeaves[] =
     "I'm going home now.\r\n"

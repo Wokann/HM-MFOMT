@@ -816,7 +816,9 @@ void EventScript_1067_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
                         ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_InvitesPlayerToStarryNightFestival);
+#if defined(REGION_JP) || !defined(BUGFIX)
                         var_4 = Show2TalkChoices(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChoiceAcceptStarryNightInvitation, gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChoiceDeclineStarryNightInvitation);
+#endif
 #if defined(REGION_US)
                         var_4 = Show2TalkChoices(gText_NPCEvent_Doctor_DialogueAndGiftResponses_EnglishChoiceAcceptStarryNightInvitation, gText_NPCEvent_Doctor_DialogueAndGiftResponses_EnglishChoiceDeclineStarryNightInvitation);
 #endif

@@ -58,7 +58,11 @@ const char gText_TV_MainMenuAndProgramDispatcher_Shared_LateNightCommonSignalInt
     "----------------------------{Press}";
 
 const char gText_TV_MainMenuAndProgramDispatcher_JapaneseMyDearPrincessEpisodeTitle[] =
+#ifdef BUGFIX
+    "My Dear Princess Ep. {Var1}";
+#else
     "でぃあＭｙぷりんせす　{Var1}回";
+#endif
 
 const char gText_TV_MainMenuAndProgramDispatcher_Plus1[] =
     "+1";

@@ -55,8 +55,13 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_CosmeticGiftResponse[] =
     "will love it!{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_PerfumeGiftResponse[] =
+#ifdef BUGFIX
+    "Oh, what a nice perfume!\r\n"
+    "Thank you.{Press}";
+#else
     "へー、いい香水だねぇ。\r\n"
     "ありがとう。{Press}";
+#endif
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_ThanksgivingGiftResponse[] =
     "What? Is it for me?\r\n"

@@ -33,9 +33,15 @@ const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliSaysS
     "at you! {Press}";
 
 const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorRespondsToEllisConcern[] =
+#ifdef BUGFIX
+    "Ha ha!\r\n"
+    "You sound like my wife,\r\n"
+    "you know. {Press}";
+#else
     "Ha ha!\r\n"
     "You sound like my mother,\r\n"
     "you know. {Press}";
+#endif
 
 const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorSaysElliWillMakeAGoodWife[] =
     "You'll be a good wife to \r\n"

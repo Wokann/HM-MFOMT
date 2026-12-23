@@ -61,11 +61,18 @@ const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_ThisIsAllThanksToYou
     "{Player}. {Press}";
 
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_ImGladToHaveYouWith[] =
+#ifdef BUGFIX
+    "There's no need to\r\n"
+    "apologize. I know you have\r\n"
+    "your own work.{Press}\p"
+    "I'll just do what I can.{Press}";
+#else
     "I'm glad to have you \r\n"
     "with us, Cliff.{Press}\p"
     "Now, let me show you how\r\n"
     "some other things are \r\n"
     "done around here...{Press}";
+#endif
 
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_CliffReturnsToWork[] =
     "Back to work, I guess!{Press}";

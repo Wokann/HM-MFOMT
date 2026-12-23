@@ -554,7 +554,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                             }
                                             else
                                             {
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NotEnoughMoney);
 #elif defined(REGION_US)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_InsufficientFundsForPurchase);
@@ -573,7 +573,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                             }
                                             else
                                             {
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NotEnoughMoney);
 #elif defined(REGION_US)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_InsufficientFundsForPurchase);
@@ -595,7 +595,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                             }
                                             else
                                             {
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NotEnoughMoney);
 #elif defined(REGION_US)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_InsufficientFundsForPurchase);
@@ -614,7 +614,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                             }
                                             else
                                             {
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NotEnoughMoney);
 #elif defined(REGION_US)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_InsufficientFundsForPurchase);
@@ -923,11 +923,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                 switch (RandomIntInclusive(0, 1))
                 {
                     case 0:
-#if defined(REGION_JP)
                         ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_StayInBedDuringBlizzard);
-#elif defined(REGION_US)
-                        ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_SnowstormPreventsLeavingFarmhouse);
-#endif
                         break;
                     case 1:
                         ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_VeryWindyIsMyHouseGoing);

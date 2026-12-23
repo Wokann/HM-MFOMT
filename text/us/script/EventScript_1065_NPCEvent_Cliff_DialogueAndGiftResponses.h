@@ -659,15 +659,26 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableRivalProgres
     "Her smile reminds me of\r\n"
     "someone I used to know...{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_AnnRemindsCliffOfHisSister[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_CliffSaysAnnTreatsHimKindly[] =
+#ifdef BUGFIX
+    "Ann is so kind to me.\r\n"
+    "Even to someone like me...{Press}";
+#else
     "Ann reminds me of my\r\n"
     "sister.\r\n"
     "Her smile...{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_CliffSaysAnnResemblesHisSister[] =
+#ifdef BUGFIX
+    "Ann reminds me of my...\r\n"
+    "little sister. They have\r\n"
+    "the same smile.{Press}";
+#else
     "ランちゃんってオレの…\r\n"
     "妹に似ているんだ。\r\n"
     "あの笑顔はそっくりだよ。{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedOtherAfterRivalEvent03FirstConversation_HintsAtStayingAtInnPermanently[] =
     "Hey, what do you think if\r\n"
@@ -989,8 +1000,13 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownMorningBelowGr
     "married you.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonPregnancyFirstConversation[] =
+#ifdef BUGFIX
+    "I'm on my way home.\r\n"
+    "Is it urgent?{Press}";
+#else
     "これから帰るところだよ。\r\n"
     "何か急用？{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonPregnancyRepeatConversation[] =
     "Don't run around too much.\r\n"

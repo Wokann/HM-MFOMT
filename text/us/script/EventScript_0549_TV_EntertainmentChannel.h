@@ -23,8 +23,12 @@ const char gText_TV_EntertainmentChannel_WatchTV[] =
 const char gText_TV_EntertainmentChannel_TurnOffTV[] =
     "Turn off TV";
 
-const char gText_TV_EntertainmentChannel_JapaneseFairyAndMeFinalEpisodeTitle[] =
+const char gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle[] =
+#ifdef BUGFIX
+    "Fairy and Me: Encore";
+#else
     "妖精さんといっしょ　その後";
+#endif
 
 const char gText_TV_EntertainmentChannel_JapaneseIncrementEpisode[] =
     "＋１";
@@ -33,13 +37,25 @@ const char gText_TV_EntertainmentChannel_JapaneseDecrementEpisode[] =
     "－１";
 
 const char gText_TV_EntertainmentChannel_JapaneseWatchTelevision[] =
+#ifdef BUGFIX
+    "Watch TV";
+#else
     "テレビをみる";
+#endif
 
 const char gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision[] =
+#ifdef BUGFIX
+    "Turn off TV";
+#else
     "テレビを消す";
+#endif
 
 const char gText_TV_EntertainmentChannel_FairyAndMeEpisodeTitle[] =
+#ifdef BUGFIX
+    "Fairy and Me Ep. {Var1}";
+#else
     "妖精さんといっしょ　第{Var1}回";
+#endif
 
 const char gText_TV_EntertainmentChannel_Rick[] =
     "Rick";
@@ -162,10 +178,22 @@ const char gText_TV_EntertainmentChannel_Other[] =
     "Other";
 
 const char gText_TV_EntertainmentChannel_MineralTownFriendsProfileSelector[] =
+#ifdef BUGFIX
+    "Mineral Town: {Var1}";
+#else
     "ミネラルタウン～　{Var1}";
+#endif
 
 const char gText_TV_EntertainmentChannel_CardCollectorChisatoEpisodeSelector[] =
+#ifdef BUGFIX
+    "Card Collector Chisato {Var1}";
+#else
     "カードコレクターちさと　{Var1}";
+#endif
 
 const char gText_TV_EntertainmentChannel_MechabotUltrorEpisodeSelector[] =
+#ifdef BUGFIX
+    "Mechabot Ultror Ep. {Var1}";
+#else
     "サイキョウオーＺＥＲＯ　{Var1}";
+#endif

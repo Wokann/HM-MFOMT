@@ -24,7 +24,7 @@ void EventScript_0110_LocationInteraction_InspectPlantsAndSnowman(void)
         {
             if (VarGet(VAR_DAY) == DAY_01 && VarGet(VAR_HOUR) < 6)
             {
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectPlantsAndSnowman_Snowman);
 #elif defined(REGION_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectPlantsAndSnowman_JapaneseSnowmanLabelBeforeSpringTransition);
@@ -32,7 +32,7 @@ void EventScript_0110_LocationInteraction_InspectPlantsAndSnowman(void)
             }
             else
             {
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectPlantsAndSnowman_Plants);
 #elif defined(REGION_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectPlantsAndSnowman_JapanesePlantsLabelAfterSpringTransition);

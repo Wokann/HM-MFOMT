@@ -246,8 +246,10 @@ const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_F
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Oil[] =
     "Oil";
 
+#ifndef BUGFIX
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_InsufficientFundsForPurchase[] =
     "と思ったけどお金が足りない…{Press}";
+#endif
 
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_PoultryFarm[] =
     "Poultry Farm";
@@ -338,7 +340,7 @@ const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_I
     "Is my house going to be\r\n"
     "okay?{Press}";
 
-const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_SnowstormPreventsLeavingFarmhouse[] =
+const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_StayInBedDuringBlizzard[] =
     "The snow is too deep to\r\n"
     "go anywhere.\r\n"
     "I guess I'll go to bed.{Press}";

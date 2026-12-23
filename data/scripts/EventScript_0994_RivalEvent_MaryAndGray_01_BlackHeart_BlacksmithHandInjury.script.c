@@ -99,11 +99,7 @@ void EventScript_0994_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury(
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_SAIBARA);
-#if defined(REGION_JP)
     ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraScoldsGrayForNotPayingAttention);
-#elif defined(REGION_US)
-    ShowTalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraLocalizationErrorClaimsGraysInjuryIsHisOwnFault);
-#endif
     CloseTalkWindow();
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);

@@ -43,10 +43,18 @@ const char gText_ShopEvent_Won_LotteryAndShopChoice_ItCosts100GIsThatOkay[] =
     "Is that okay?{Press}";
 
 const char gText_ShopEvent_Won_LotteryAndShopChoice_ChoicePlayAppleShuffle[] =
+#ifdef BUGFIX
+    "Play";
+#else
     "いい";
+#endif
 
 const char gText_ShopEvent_Won_LotteryAndShopChoice_ChoiceDeclineAppleShuffle[] =
+#ifdef BUGFIX
+    "Quit";
+#else
     "やめる";
+#endif
 
 const char gText_ShopEvent_Won_LotteryAndShopChoice_WonStartsAppleChallenge[] =
     "Okay...\r\n"

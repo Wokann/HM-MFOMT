@@ -112,7 +112,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
 #if defined(REGION_JP)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
 #elif defined(REGION_US)
-                                                    var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_JapaneseFairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
+                                                    var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 }
                                                 else
@@ -176,7 +176,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
 #if defined(REGION_JP)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
 #elif defined(REGION_US)
-                                                    var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_JapaneseFairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
+                                                    var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 }
                                                 else

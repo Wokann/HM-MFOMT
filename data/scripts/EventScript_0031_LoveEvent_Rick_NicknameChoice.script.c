@@ -49,7 +49,7 @@ void EventScript_0031_LoveEvent_Rick_NicknameChoice(void)
             CloseTalkWindow();
             break;
         case CHOICE_OPTION_3:
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
             SetPlayerNicknameForSpouse(gText_LoveEvent_Rick_Nickname_ChoiceHoney);
 #elif defined(REGION_US)
             SetPlayerNicknameForSpouse(gText_LoveEvent_Rick_Nickname_HiddenJapaneseHoneyNicknameValue);

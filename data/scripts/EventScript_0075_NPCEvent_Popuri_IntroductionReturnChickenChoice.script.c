@@ -211,7 +211,9 @@ void EventScript_0075_NPCEvent_Popuri_IntroductionReturnChickenChoice(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
             SetTalkNameplateCharacter(ENTITY_POPURI);
+#if defined(REGION_JP) || !defined(BUGFIX)
             ShowTalkMessage(gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriProtestsThatChickensAreCute);
+#endif
 #if defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriRepeatsProtestThatChickensAreCute);
 #endif

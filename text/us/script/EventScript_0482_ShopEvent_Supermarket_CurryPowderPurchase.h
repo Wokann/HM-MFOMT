@@ -1,6 +1,10 @@
-const char gText_ShopEvent_Supermarket_CurryPowderPurchase_CurryPowderPriceAndQuantityPrompt[] =
+const char gText_ShopEvent_Supermarket_CurryPowderPurchase_WelcomeCurryPowderPrice[] =
     "Welcome!\r\n"
+#ifdef BUGFIX
+    "Curry Powder is 50G each.\r\n"
+#else
     "Curry Powder is 100G each.\r\n"
+#endif
     "How many do you want?{Press}\p";
 
 const char gText_ShopEvent_Supermarket_CurryPowderPurchase_TooBadButYourHandsAre[] =

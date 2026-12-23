@@ -270,7 +270,7 @@ void EventScript_0496_ShopEvent_Blacksmith_OrderCounter(void)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedAccessoryScheduledForDeliveryBecauseRucksackFull);
                                 break;
                             case BLACKSMITH_PRODUCT_CATEGORY_MAKER:
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedMakerReady);
 #elif defined(REGION_US)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_GrayWillDeliverCompletedMaker);

@@ -13,8 +13,13 @@ const char gText_FestivalEvent_StarryNight_WithPopuriFamily_SoPopuriInvitedYouYo
     "Night Festival, you know!{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithPopuriFamily_KarenSpendsFestivalWithRick[] =
+#ifdef BUGFIX
+    "So I'm spending today\r\n"
+    "with my husband.{Press}";
+#else
     "ってわけでわたしは今日、\r\n"
     "旦那さまと一緒ってわけよ。{Press}";
+#endif
 
 const char gText_FestivalEvent_StarryNight_WithPopuriFamily_WellThenLetsStartTheParty[] =
     "Well then, let's start\r\n"

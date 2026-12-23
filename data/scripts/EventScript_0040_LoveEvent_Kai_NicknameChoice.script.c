@@ -53,7 +53,7 @@ void EventScript_0040_LoveEvent_Kai_NicknameChoice(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_KAI);
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
             ShowTalkHeartIndicator(ENTITY_KAI);
 #endif
             ShowTalkMessage(gText_LoveEvent_Kai_Nickname_KaiConfirmsSelectedNickname);

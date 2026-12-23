@@ -670,26 +670,49 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_NothingCanYouGoHomeNow[]
     "I'm busy.{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRealizesKarenIsImportantToHimAtPoultryFarmHouse[] =
+#ifdef BUGFIX
+    "I've realized lately how\r\n"
+    "much Karen means to me.{Press}";
+#else
     "最近、カレンの存在がぼくにと\r\n"
     "って大きいものだって、\r\n"
     "気付いたんだ。{Press}";
+#endif
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToKeepFeelingsForKarenSecretAtPoultryFarmHouse[] =
+#ifdef BUGFIX
+    "Don't tell Karen, OK?\r\n"
+    "It's too embarrassing.{Press}";
+#else
     "こんなこと、はずかしいからカ\r\n"
     "レンにはナイショにしておいて\r\n"
     "くれよ。{Press}";
+#endif
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuietAtPoultryFarmHouse[] =
+#ifdef BUGFIX
+    "Karen's been so quiet\r\n"
+    "lately. She hardly even\r\n"
+    "lectures me anymore.{Press}";
+#else
     "なぜか、近ごろカレンがおとな\r\n"
     "しいんだよ。あんまりぼくに説\r\n"
     "教もしなくなってきたし。{Press}";
+#endif
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderstandsHimAtPoultryFarmHouse[] =
+#ifdef BUGFIX
+    "Karen's the only one who\r\n"
+    "really understands me.{Press}\p"
+    "Popuri's always telling me\r\n"
+    "to be quiet.{Press}";
+#else
     "ぼくの事、本当に分かってくれ\r\n"
     "るのはカレンだけなんだ。{Press}\p"
     "ポプリは、いつもぼくに向かっ\r\n"
     "て「うるさい、うるさい」なん\r\n"
     "だから。{Press}";
+#endif
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickOpposesKaiAfterPopuriAndKaiRivalEvent02FirstConversation[] =
     "That guy Kai...\r\n"
@@ -709,10 +732,16 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWelcomesMarriedPopur
     "forward to Summer!{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWelcomesMarriedPopurisSummerVisitRepeatConversation[] =
+#ifdef BUGFIX
+    "Mom looks so happy now\r\n"
+    "that Popuri's back.{Press}\p"
+    "I wish she'd stay for good.{Press}";
+#else
     "ポプリが帰ってきて、母さんも\r\n"
     "うれしそうだよ。{Press}\p"
     "このまま、ずっといてくれれば\r\n"
     "いいんだけどね。{Press}";
+#endif
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDiscussesMarriedPopurisLettersOutsideSummerFirstConversation[] =
     "Popuri seems so happy.{Press}\p"

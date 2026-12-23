@@ -109,14 +109,14 @@ void EventScript_0643_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice(void)
                     ShowTalkHeartIndicator(ENTITY_RICK);
                     if (VarGet(VAR_RICK_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                     {
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
 #endif
                         ShowTalkMessage(gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_YouCantBeSeriousBabyS);
                     }
                     else
                     {
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
 #endif
                         ShowTalkMessage(gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_NoICantBelieveHowForgetful);

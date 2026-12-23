@@ -10,9 +10,20 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiNotesCafeIsUsu
     "Not many people here,\r\n"
     "as usual...{Press}";
 
+#ifdef BUGFIX
+const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCustomerCount[] =
+    "Don't worry about it.\r\n"
+    "It's true I don't get many\r\n"
+    "customers.{Press}";
+
+const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingTastesFine[] =
+    "I wonder why...?\r\n"
+    "I think my cooking is good.{Press}";
+#else
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCustomerCountAndDefendsCooking[] =
     "I wonder why...?\r\n"
     "I think my cooking is good.{Press}";
+#endif
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PopuriCallsKai[] =
     "Kai!!{Press}";

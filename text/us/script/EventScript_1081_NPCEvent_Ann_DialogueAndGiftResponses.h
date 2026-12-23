@@ -46,7 +46,11 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NonPlayerSpouseFavorableA
     "Aww...It's so cute!{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse[] =
+#ifdef BUGFIX
+    "Stop scaring\r\n"
+#else
     "Stop playing scaring\r\n"
+#endif
     "me like that! And I thought\r\n"
     "you were so nice...{Press}";
 
@@ -178,13 +182,21 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship1
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreFirstConversation[] =
     "Welcome, {Player}.\r\n"
+#ifdef BUGFIX
+    "How are you?{Press}";
+#else
     "Hare are you?{Press}";
+#endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreRepeatConversation[] =
     "Hey, {Player}, do \r\n"
     "you think Cliff is really\r\n"
     "happy right now?{Press}\p"
+#ifdef BUGFIX
+    "I think maybe he doesn't\r\n"
+#else
     "I think maybe he's doesn't\r\n"
+#endif
     "like being tied down...{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation_2[] =

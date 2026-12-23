@@ -1815,7 +1815,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 break;
             case 4:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIDidntReally);

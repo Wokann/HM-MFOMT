@@ -30,9 +30,14 @@ const char gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayD
 const char gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryNoticesGraysBleedingHand[] =
     "But you're bleeding! {Press}";
 
-const char gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraLocalizationErrorClaimsGraysInjuryIsHisOwnFault[] =
+const char gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraScoldsGrayForNotPayingAttention[] =
+#ifdef BUGFIX
+    "It's your own fault for not\r\n"
+    "paying more attention. {Press}";
+#else
     "It's my own fault for not\r\n"
     "paying more attention. {Press}";
+#endif
 
 const char gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayInsistsHeIsFine[] =
     "I said I'm fine! {Press}";

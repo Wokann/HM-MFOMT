@@ -8,7 +8,11 @@ const char gText_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia_PopuriAs
     "about other towns?{Press}";
 
 const char gText_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia_KaiExplainsWinterTravelAndForeignCuisine[] =
+#ifdef BUGFIX
+    "I really hate the cold, so I\r\n"
+#else
     "I really hate the cold, so I \r\n"
+#endif
     "always spend winters in \r\n"
     "the south. {Press}\p"
     "I've eaten foods from\r\n"
