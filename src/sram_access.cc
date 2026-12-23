@@ -6,7 +6,7 @@
 u16 gSramAccessStatus;
 u8 gSramAccessInitialized;
 
-void func_0800063C(void)
+void SramAccessNoOp(void)
 {
 }
 

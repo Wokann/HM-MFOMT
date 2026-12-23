@@ -75,7 +75,7 @@ GameSceneEventIconRecord * GetSceneEventIconRecords(void);
 GameSceneScriptQueue<2> * GetSceneScriptQueue0(void);
 GameScenePreservedPlayerLocation * GetScenePreservedPlayerLocation(void);
 u32 * GetCookingFestivalPlayerDishIdAddress(void);
-u32 func_08010148(void);
+u32 GetSceneControllerConstant25(void);
 ScriptEngine * GetSceneScriptEngine(void);
 
 EXTERN_C_END

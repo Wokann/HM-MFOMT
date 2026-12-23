@@ -1067,7 +1067,7 @@ void UiStatePayload::HideHeartIndicator()
     heart_indicator_visible = 0;
 }
 
-extern "C" UiStateByteParameters func_08050C70()
+extern "C" UiStateByteParameters MakeDefaultUiStateParameters()
 {
     UiStateByteParameters result;
     std::fill(result.Begin(), result.End(), static_cast<u8>(0));
@@ -1077,7 +1077,7 @@ extern "C" UiStateByteParameters func_08050C70()
     return result;
 }
 
-extern "C" UiStateByteValue func_08050CB0()
+extern "C" UiStateByteValue MakeDefaultUiStateByteValue()
 {
     return UiStateByteValue(3);
 }

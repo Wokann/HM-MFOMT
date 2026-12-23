@@ -81,8 +81,8 @@ struct MusicPlayer * GetHardwareMusicPlayer(u32 index);
 struct MusicPlayer * GetFirstHardwareMusicPlayer(void);
 struct MusicPlayer * GetFirstHardwareMusicPlayerByWraparound(void);
 
-void func_08008D2C(u32 * value);
-void func_08008D34(u32 * value);
+void IncreaseSoundValue(u32 * value);
+void DecreaseSoundValue(u32 * value);
 
 u8 GetHardwareSongTrackCount(u16 song_id);
 u8 GetHardwareSongPriority(u16 song_id);

@@ -59,7 +59,7 @@ u32 * GetCookingFestivalPlayerDishIdAddress(void)
     return &gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
 }
 
-u32 func_08010148(void)
+u32 GetSceneControllerConstant25(void)
 {
     return 25;
 }

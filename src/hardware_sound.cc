@@ -165,12 +165,12 @@ struct MusicPlayer * GetFirstHardwareMusicPlayerByWraparound(void)
     return player.value;
 }
 
-void func_08008D2C(u32 * value)
+void IncreaseSoundValue(u32 * value)
 {
     *value += 0x40;
 }
 
-void func_08008D34(u32 * value)
+void DecreaseSoundValue(u32 * value)
 {
     *value -= 0x40;
 }

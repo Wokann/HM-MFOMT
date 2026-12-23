@@ -11,7 +11,7 @@ EXTERN_C
 extern u16 gSramAccessStatus;
 extern u8 gSramAccessInitialized;
 
-void func_0800063C(void);
+void SramAccessNoOp(void);
 // The low two bits of context[4] select Timer 0..3. The other fields remain unknown.
 InterruptHandler ExchangeTimerInterruptHandler(u8 const *context, InterruptHandler handler);
 
