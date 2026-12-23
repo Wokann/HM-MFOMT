@@ -2031,7 +2031,7 @@ void GameSceneWorld::SpawnPendingFarmMoles()
         }
     }
     if (created)
-        StartActorSpriteEffect(*static_cast<AActorEntity *>(data.entities[ENTITY_PLAYER]), 2, false);
+        StartActorSpriteEffect(*static_cast<AActorEntity *>(data.entities[ENTITY_PLAYER]), ENTITY_EMOTE_EXCLAMATION, false);
 }
 
 bool GameSceneWorld::DigMineSoil(Location const & location, u32 & item_code)

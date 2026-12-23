@@ -828,7 +828,7 @@ void DogActor::ReactToToolHit()
     dog->SetReaction(&command);
     SetBehavior(GetBehavior(), facing);
     dog->SubtractAffection(10);
-    StartActorSpriteEffect(*this, 2, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_EXCLAMATION, false);
     RequestSound(AUDIO_SFX_DOG_DISTRESS);
 }
 
@@ -1236,7 +1236,7 @@ void HorseActor::Brush()
         horse->AddAffection(1);
         horse->SetBrushed();
     }
-    StartActorSpriteEffect(*this, 1, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_HEART, false);
     RequestSound(AUDIO_SFX_FOAL_NEIGH);
 }
 
@@ -1538,7 +1538,7 @@ void ChickenActor::ReactToToolHit()
     SetBehavior(GetBehavior(), facing);
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
-    StartActorSpriteEffect(*this, 2, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_EXCLAMATION, false);
     RequestSound(livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? AUDIO_SFX_CHICKEN_SQUAWK : AUDIO_SFX_CHICK_CHIRP);
 }
 
@@ -1560,7 +1560,7 @@ void ChickenActor::ReactToDogAttack()
     SetBehavior(GetBehavior(), facing);
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
-    StartActorSpriteEffect(*this, 2, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_EXCLAMATION, false);
     RequestSound(livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? AUDIO_SFX_CHICKEN_SQUAWK : AUDIO_SFX_CHICK_CHIRP);
 }
 
@@ -1922,7 +1922,7 @@ void CowActor::ReactToToolHit()
     }
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
-    StartActorSpriteEffect(*this, 0, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_ANGRY, false);
     RequestSound(AUDIO_SFX_COW_DISTRESS);
 }
 
@@ -1940,14 +1940,14 @@ void CowActor::Brush()
     if (livestock->IsUnhappy() && RandomBelow(100) < 30)
         livestock->ResetUnhappy();
     if (!livestock->IsSick()) {
-        StartActorSpriteEffect(*this, 1, false);
+        StartActorSpriteEffect(*this, ENTITY_EMOTE_HEART, false);
         RequestSound(AUDIO_SFX_COW_MOO);
     }
 }
 
 Livestock::ProductRank CowActor::Milk()
 {
-    StartActorSpriteEffect(*this, 1, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_HEART, false);
     RequestSound(AUDIO_SFX_COW_MOO);
     return livestock->ConsumeProduct();
 }
@@ -1972,7 +1972,7 @@ void CowActor::ReactToDogAttack()
     }
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
-    StartActorSpriteEffect(*this, 0, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_ANGRY, false);
     RequestSound(AUDIO_SFX_COW_DISTRESS);
 }
 
@@ -2344,7 +2344,7 @@ void SheepActor::ReactToToolHit()
     }
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
-    StartActorSpriteEffect(*this, 0, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_ANGRY, false);
     RequestSound(AUDIO_SFX_SHEEP_DISTRESS);
 }
 
@@ -2362,14 +2362,14 @@ void SheepActor::Brush()
     if (livestock->IsUnhappy() && RandomBelow(100) < 30)
         livestock->ResetUnhappy();
     if (!livestock->IsSick()) {
-        StartActorSpriteEffect(*this, 1, false);
+        StartActorSpriteEffect(*this, ENTITY_EMOTE_HEART, false);
         RequestSound(AUDIO_SFX_SHEEP_BLEAT);
     }
 }
 
 Livestock::ProductRank SheepActor::Shear()
 {
-    StartActorSpriteEffect(*this, 1, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_HEART, false);
     RequestSound(AUDIO_SFX_SHEEP_BLEAT);
     Livestock::ProductRank rank = livestock->ConsumeProduct();
     SetAnimIfChanged(GetBehaviorAnimation(last_behavior));
@@ -2396,7 +2396,7 @@ void SheepActor::ReactToDogAttack()
     }
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
-    StartActorSpriteEffect(*this, 0, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_ANGRY, false);
     RequestSound(AUDIO_SFX_SHEEP_DISTRESS);
 }
 

@@ -4030,7 +4030,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                 HorseActor * horse = static_cast<HorseActor *>(current_world->GetEntity(ENTITY_FARM_HORSE));
                 if (horse != nullptr) {
                     horse->PauseMovement(60);
-                    StartActorSpriteEffect(*horse, 5, false);
+                    StartActorSpriteEffect(*horse, ENTITY_EMOTE_HAPPY, false);
                 }
                 current_world->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
             }
@@ -5505,7 +5505,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             break;
         this->action_state = PLAYER_ACTION_FISH_BITE;
         this->SetHeldGraphic(ICON_FISHING_FLOAT_BITE, 0);
-        ::StartActorSpriteEffect(*this, 2, 0);
+        ::StartActorSpriteEffect(*this, ENTITY_EMOTE_EXCLAMATION, false);
         this->action_had_effect = true;
         break;
     }
@@ -5769,7 +5769,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     case PLAYER_ACTION_START_EMOTE:
         if (PLAYER_ANIMATION_FINISHED(this)) {
             this->action_state = PLAYER_ACTION_EMOTE;
-            ::StartActorSpriteEffect(*this, 8, 1);
+            ::StartActorSpriteEffect(*this, ENTITY_EMOTE_SLEEP, true);
         }
         break;
     case PLAYER_ACTION_MOUNT_HORSE: {

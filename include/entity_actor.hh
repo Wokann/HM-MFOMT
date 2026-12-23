@@ -17,15 +17,15 @@ struct ActorAxisMotion
     u8 axis; // Zero selects X; every nonzero value selects Y.
 };
 
-
-// Mode 1 clears at a wrap; mode 2 survives that automatic clear.
-enum EntitySpriteEffectMode {
+enum EntitySpriteEffectMode
+{
     ENTITY_SPRITE_EFFECT_NONE = 0,
     ENTITY_SPRITE_EFFECT_UNTIL_WRAP = 1,
     ENTITY_SPRITE_EFFECT_PERSISTENT = 2,
 };
 
-enum ActorSpritePriorityMode {
+enum ActorSpritePriorityMode
+{
     ACTOR_SPRITE_PRIORITY_UNIFORM,
     ACTOR_SPRITE_PRIORITY_FARM_INNER,
     ACTOR_SPRITE_PRIORITY_FARM_OUTER,

@@ -396,7 +396,7 @@ void WildDogActor::ReactToToolHit()
     SetWildDogReactionState(*saved_model, payload);
     ReduceWildDogAttackStamina(*saved_model, WILD_DOG_TOOL_HIT_STAMINA_LOSS);
 
-    StartActorSpriteEffect(*this, 2, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_EXCLAMATION, false);
 
     RequestSound(AUDIO_SFX_DOG_DISTRESS);
 }
@@ -416,7 +416,7 @@ void WildDogActor::ReactToDogAttack()
     SetWildDogReactionState(*saved_model, payload);
     ReduceWildDogAttackStamina(*saved_model, WILD_DOG_PET_ATTACK_STAMINA_LOSS);
 
-    StartActorSpriteEffect(*this, 2, false);
+    StartActorSpriteEffect(*this, ENTITY_EMOTE_EXCLAMATION, false);
 
     RequestSound(AUDIO_SFX_DOG_DISTRESS);
 }

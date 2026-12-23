@@ -282,7 +282,7 @@ EntitySpriteController::EntitySpriteController(AActorEntity * owner,
       sprite(owner->game_object->GetActorAnimationArchive(), owner->GetAnimationIndex(),
           owner->GetGameObject(), size_shift, palette_kind, refresh_palettes),
       effect(owner->game_object->GetEmotionBubbleArchive(), 0, owner->GetGameObject(), 2, 14, false),
-      aux_render_profile(profile), aux_sprite_y_offset(0), effect_mode(0),
+      aux_render_profile(profile), aux_sprite_y_offset(0), effect_mode(ENTITY_SPRITE_EFFECT_NONE),
       effect_offset_kind(effect_offset_kind), priority_mode(priority_mode)
 {
 }
@@ -294,7 +294,7 @@ EntitySpriteController::EntitySpriteController(AActorEntity * owner,
       sprite(owner->game_object->GetActorAnimationArchive(), owner->GetAnimationIndex(),
           owner->GetGameObject(), size_shift, palette_kinds, palette_count, refresh_palettes),
       effect(owner->game_object->GetEmotionBubbleArchive(), 0, owner->GetGameObject(), 2, 14, false),
-      aux_render_profile(profile), aux_sprite_y_offset(0), effect_mode(0),
+      aux_render_profile(profile), aux_sprite_y_offset(0), effect_mode(ENTITY_SPRITE_EFFECT_NONE),
       effect_offset_kind(effect_offset_kind), priority_mode(priority_mode)
 {
 }
