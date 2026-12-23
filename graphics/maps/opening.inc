@@ -22,6 +22,6 @@ const u8 gMapOpeningPhoneCallSceneTilemapLayer0Lz[] = INCBIN_U8("data/maps/openi
 
 const u8 gMapOpeningPhoneCallSceneTilemapLayer1Lz[] = INCBIN_U8("data/maps/opening_phone_call_scene/layouts/normal/layer_1.map.lz");
 
-const u8 gMapOpeningTilesLz[] = INCBIN_U8("graphics/maps/tilesets/opening_player_home/opening_tiles.4bpp.lz");
+const u8 gMapOpeningTilesLz[] = INCBIN_U8("graphics/maps/opening_player_home/opening_tiles.4bpp.lz");
 
-const u8 gMapOpeningPaletteLz[] = INCBIN_U8("graphics/maps/palettes/opening_player_home/opening_palette.gbapal.lz");
+const u8 gMapOpeningPaletteLz[] = INCBIN_U8("graphics/maps/opening_player_home/opening_palette.gbapal.lz");
