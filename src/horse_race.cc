@@ -834,7 +834,7 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 break;
             case 19:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationStaminaRecovery, &core->text_variables);
-                core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina = 255;
+                core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina = HORSE_RACE_MAX_STAMINA;
                 core->phase = 20;
                 core->dialogue_state = 3;
                 break;
@@ -1384,10 +1384,10 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[8 + core->tiles_5D0.GetTileIndex()],
         group.tiles.GetByteCount());
-    for (i32 index = 0; index < 32; ++index)
+    for (i32 index = 0; index < HORSE_RACE_DUST_SLOT_COUNT; ++index)
     {
-        core->dust_points[index][HorseRaceDustX] = -1;
-        core->dust_points[index][HorseRaceDustY] = (index >> 3) * 24 + 64;
+        core->dust_points[index][HORSE_RACE_DUST_X] = -1;
+        core->dust_points[index][HORSE_RACE_DUST_Y] = (index >> 3) * 24 + 64;
     }
     group = HorseRaceSpriteGroup(core->stamina_indicator.resource);
     CopyHardwareDma3(group.palettes.GetData(),
@@ -1505,7 +1505,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             UpdateIndexedResourceHandle(&core->runner_effect_4.resource);
         }
         for (index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
-            if (core->runners[index].boost_phase > 1)
+            if (core->runners[index].boost_phase >= HORSE_RACE_BOOST_ACCELERATING)
                 switch (index)
                 {
                 case 0: UpdateIndexedResourceHandle(&core->boost_overlay_1.resource); break;
@@ -1538,7 +1538,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             parameters.mosaic = 1;
             DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
-            if (core->runners[index].boost_phase > 1)
+            if (core->runners[index].boost_phase >= HORSE_RACE_BOOST_ACCELERATING)
             {
                 group = overlay->resource.GetGroupData();
                 parameters = overlay->parameters;
@@ -1607,13 +1607,13 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
-    for (index = 0; index < 32; ++index)
+    for (index = 0; index < HORSE_RACE_DUST_SLOT_COUNT; ++index)
     {
-        if (core->dust_points[index][HorseRaceDustX] != -1)
+        if (core->dust_points[index][HORSE_RACE_DUST_X] != -1)
         {
             group = core->track_dust_archive.GetGroupData(index & 1);
-            parameters.x = core->dust_points[index][HorseRaceDustX] - core->background_x[1];
-            parameters.y = core->dust_points[index][HorseRaceDustY];
+            parameters.x = core->dust_points[index][HORSE_RACE_DUST_X] - core->background_x[1];
+            parameters.y = core->dust_points[index][HORSE_RACE_DUST_Y];
             parameters.palette_offset = core->palette_5D8.GetIndex();
             parameters.tile_offset = core->tiles_5D0.GetTileIndex() + (index & 1) * 8;
             parameters.priority = 2;
@@ -1705,12 +1705,12 @@ extern "C" void InitializeHorseRaceRunners(HorseRaceCore * core)
         runner->acceleration = (runner->boosted_speed - normal) / 60;
         runner->deceleration = 0;
         runner->timer = 12;
-        runner->stamina = 255;
+        runner->stamina = HORSE_RACE_MAX_STAMINA;
         runner->stamina_recovery_ticks = 0;
         runner->speed = normal;
-        runner->x_fixed = 1720 << 16;
-        runner->finishing_place = 0xFF;
-        runner->boost_phase = 0;
+        runner->x_fixed = HORSE_RACE_START_X;
+        runner->finishing_place = HORSE_RACE_UNPLACED;
+        runner->boost_phase = HORSE_RACE_BOOST_IDLE;
         runner->ticket_count = 0;
         if (core->phase == 0)
         {
@@ -1731,7 +1731,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
     i32 order[HORSE_RACE_RUNNER_COUNT];
     i32 positions[HORSE_RACE_RUNNER_COUNT];
     HorseRaceRunner * current = core->runners;
-    i32 nearest = 1720 << 16;
+    i32 nearest = HORSE_RACE_START_X;
     i32 entry;
     for (entry = 0; entry < HORSE_RACE_RUNNER_COUNT; ++entry, ++current)
     {
@@ -1739,14 +1739,14 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
         {
             current->stamina_recovery_ticks = 0;
             current->stamina += 3;
-            if (current->stamina >= 255)
-                current->stamina = 255;
+            if (current->stamina >= HORSE_RACE_MAX_STAMINA)
+                current->stamina = HORSE_RACE_MAX_STAMINA;
         }
         switch (current->boost_phase)
         {
-        case 0:
+        case HORSE_RACE_BOOST_IDLE:
             break;
-        case 1:
+        case HORSE_RACE_BOOST_START:
             switch (entry)
             {
             case 0:
@@ -1773,37 +1773,37 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                 ResolveIndexedResourceHandle(&core->boost_overlay_4.resource, 0);
                 break;
             }
-            current->timer = 60;
-            current->boost_phase = 2;
+            current->timer = HORSE_RACE_BOOST_DURATION_FRAMES;
+            current->boost_phase = HORSE_RACE_BOOST_ACCELERATING;
             // The trigger frame also advances the acceleration phase.
-        case 2:
+        case HORSE_RACE_BOOST_ACCELERATING:
             current->speed += current->acceleration;
             --current->timer;
             if (current->speed >= current->boosted_speed)
                 current->timer = 0;
             if (current->timer <= 0)
             {
-                current->boost_phase = 3;
+                current->boost_phase = HORSE_RACE_BOOST_CRUISING;
                 current->speed = current->boosted_speed;
-                current->timer = 60;
+                current->timer = HORSE_RACE_BOOST_DURATION_FRAMES;
             }
             break;
-        case 3:
+        case HORSE_RACE_BOOST_CRUISING:
             if (--current->timer <= 0)
             {
-                current->boost_phase = 4;
+                current->boost_phase = HORSE_RACE_BOOST_DECELERATING;
                 current->timer = 60 / current->stamina + 30;
                 current->deceleration = (current->boosted_speed - current->normal_speed) / current->timer;
             }
             break;
-        case 4:
+        case HORSE_RACE_BOOST_DECELERATING:
             current->speed -= current->deceleration;
             --current->timer;
             if (current->speed <= current->normal_speed)
                 current->timer = 0;
             if (current->timer <= 0)
             {
-                current->boost_phase = 0;
+                current->boost_phase = HORSE_RACE_BOOST_IDLE;
                 current->speed = current->normal_speed;
                 current->timer = 12;
                 switch (entry)
@@ -1839,9 +1839,9 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
         i16 x = static_cast<u32>(position) >> 16;
         if (x > 31)
         {
-            i16 dust_slot = (x >> 5) & 7;
-            if ((core->dust_points[entry * 8 + dust_slot][HorseRaceDustX] & 0xFFE0) != (x & 0xFFE0))
-                core->dust_points[entry * 8 + dust_slot][HorseRaceDustX] = x;
+            i16 dust_slot = (x >> 5) & (HORSE_RACE_DUST_SLOTS_PER_RUNNER - 1);
+            if ((core->dust_points[entry * HORSE_RACE_DUST_SLOTS_PER_RUNNER + dust_slot][HORSE_RACE_DUST_X] & 0xFFE0) != (x & 0xFFE0))
+                core->dust_points[entry * HORSE_RACE_DUST_SLOTS_PER_RUNNER + dust_slot][HORSE_RACE_DUST_X] = x;
         }
     }
     // Count the runners ahead of each entry before recording its rank.
@@ -1860,9 +1860,9 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
     {
         i32 const & index = order[entry];
         current = &core->runners[index];
-        if (current->finishing_place == 0xFF)
+        if (current->finishing_place == HORSE_RACE_UNPLACED)
         {
-            if (current->x_fixed <= (184 << 16))
+            if (current->x_fixed <= HORSE_RACE_FINISH_X)
             {
                 core->finishing_order[core->finish_count] = index;
                 current->finishing_place = core->finish_count++;
@@ -1908,43 +1908,43 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                 if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & A_BUTTON)
                 {
                     core->music_2.Start(AUDIO_SFX_HORSE_NEIGH);
-                    if (current->stamina > 40)
+                    if (current->stamina > HORSE_RACE_BOOST_STAMINA_COST)
                     {
                         switch (current->boost_phase)
                         {
-                        case 1:
-                        case 2:
+                        case HORSE_RACE_BOOST_START:
+                        case HORSE_RACE_BOOST_ACCELERATING:
                             break;
-                        case 0:
-                        case 4:
-                            current->boost_phase = 1;
-                            current->stamina -= 40;
+                        case HORSE_RACE_BOOST_IDLE:
+                        case HORSE_RACE_BOOST_DECELERATING:
+                            current->boost_phase = HORSE_RACE_BOOST_START;
+                            current->stamina -= HORSE_RACE_BOOST_STAMINA_COST;
                             break;
-                        case 3:
-                            current->timer += 60;
-                            current->stamina -= 40;
+                        case HORSE_RACE_BOOST_CRUISING:
+                            current->timer += HORSE_RACE_BOOST_DURATION_FRAMES;
+                            current->stamina -= HORSE_RACE_BOOST_STAMINA_COST;
                             break;
                         }
                     }
                 }
             }
-            else if (current->boost_phase == 0)
+            else if (current->boost_phase == HORSE_RACE_BOOST_IDLE)
             {
                 if (current->timer > 0)
                     --current->timer;
                 else
                 {
                     i32 probability_index = 0;
-                    if (entry > 0 && positions[order[entry]] - positions[order[entry - 1]] > 0x1FFFFF)
-                        probability_index = 1;
-                    if (current->x_fixed <= 0x2FFFFFF)
-                        probability_index += 2;
+                    if (entry > 0 && positions[order[entry]] - positions[order[entry - 1]] >= HORSE_RACE_BOOST_GAP)
+                        probability_index = HORSE_RACE_BOOST_GAP_INDEX;
+                    if (current->x_fixed < HORSE_RACE_FINAL_STRETCH_X)
+                        probability_index += HORSE_RACE_BOOST_FINAL_STRETCH_INDEX;
                     if (current->boost_probabilities[probability_index] > rand() % 100)
                     {
-                        if (current->stamina > 39)
+                        if (current->stamina >= HORSE_RACE_BOOST_STAMINA_COST)
                         {
-                            current->stamina -= 40;
-                            current->boost_phase = 1;
+                            current->stamina -= HORSE_RACE_BOOST_STAMINA_COST;
+                            current->boost_phase = HORSE_RACE_BOOST_START;
                             if (!core->player_competes_this_round)
                                 core->music_2.Start(AUDIO_SFX_HORSE_NEIGH);
                         }

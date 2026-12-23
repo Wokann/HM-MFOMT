@@ -29,6 +29,18 @@ enum
     HORSE_RACE_PLAYER_NAME_ID = 0x80,
     HORSE_RACE_EMPTY_NAME_ID = 0xFF,
     HORSE_RACE_BOOST_PROBABILITY_COUNT = 4,
+    HORSE_RACE_BOOST_GAP_INDEX = 1,
+    HORSE_RACE_BOOST_FINAL_STRETCH_INDEX = 2,
+    HORSE_RACE_BOOST_STAMINA_COST = 40,
+    HORSE_RACE_BOOST_DURATION_FRAMES = 60,
+    HORSE_RACE_MAX_STAMINA = 255,
+    HORSE_RACE_START_X = 1720 << 16,
+    HORSE_RACE_FINISH_X = 184 << 16,
+    HORSE_RACE_FINAL_STRETCH_X = 768 << 16,
+    HORSE_RACE_BOOST_GAP = 32 << 16,
+    HORSE_RACE_UNPLACED = 0xFF,
+    HORSE_RACE_DUST_SLOTS_PER_RUNNER = 8,
+    HORSE_RACE_DUST_SLOT_COUNT = HORSE_RACE_RUNNER_COUNT * HORSE_RACE_DUST_SLOTS_PER_RUNNER,
 
     ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_COUNT = 40,
     ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_WIDTH = 13,
@@ -138,7 +150,15 @@ inline HorseRaceContestantTiles::HorseRaceContestantTiles()
 // The four runners share 32 dust positions, with eight ring entries per lane.
 // The native initializer updates the two signed 16-bit coordinate fields separately.
 typedef i16 HorseRaceDustPoint[2];
-enum HorseRaceDustCoordinate { HorseRaceDustX, HorseRaceDustY };
+enum HorseRaceDustCoordinate { HORSE_RACE_DUST_X, HORSE_RACE_DUST_Y };
+
+enum HorseRaceBoostPhase {
+    HORSE_RACE_BOOST_IDLE = 0,
+    HORSE_RACE_BOOST_START = 1,
+    HORSE_RACE_BOOST_ACCELERATING = 2,
+    HORSE_RACE_BOOST_CRUISING = 3,
+    HORSE_RACE_BOOST_DECELERATING = 4,
+};
 
 struct HorseRaceGlyph {
     i16 x;
@@ -274,7 +294,7 @@ struct HorseRaceCore : HardwareContext {
     ObjPaletteCollectionEntry palette_648;
     ObjTileCollectionEntry tiles_650;
     HorseRaceContestantTiles contestant_tiles[HORSE_RACE_RUNNER_COUNT];
-    HorseRaceDustPoint dust_points[32];
+    HorseRaceDustPoint dust_points[HORSE_RACE_DUST_SLOT_COUNT];
 #if defined(LANGUAGE_JP)
     HorseRaceGlyph glyphs[48];
 #elif defined(LANGUAGE_US)
