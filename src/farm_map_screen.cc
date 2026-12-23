@@ -153,19 +153,6 @@ static inline volatile u16 * GetFarmMapSoilTile(u32 first_screen, u32 x, u32 scr
 
 void FarmMapScreenCore::LoadGraphics()
 {
-    enum
-    {
-        SceneryScreen = 20,
-        CropScreen = 24,
-        SoilScreen = 28,
-        PlotOriginX = 17,
-        PlotOriginY = 11,
-        ShadedTilledGround = 0x9186,
-        WateredGround = 0x9187,
-        LastCropTile = FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT,
-        DoghouseTile = 22,
-        MailboxTile = 26,
-    };
     u32 row;
     i32 winter;
     {
@@ -177,39 +164,40 @@ void FarmMapScreenCore::LoadGraphics()
     }
     Unpack(winter ? gFarmMapWinterBackgroundTilesLz : gFarmMapBackgroundTilesLz, BG_VRAM_TILES[0]);
     CopyHardwareDma3(winter ? gFarmMapWinterBackgroundPalette : gFarmMapBackgroundPalette, BG_PLTT_BANKS, BG_PLTT_SIZE);
-    LoadTilemap(SoilScreen, winter ? gFarmMapWinterBg3TilemapLz : gFarmMapBg3TilemapLz);
-    LoadTilemap(CropScreen, winter ? gFarmMapWinterBg2TilemapLz : gFarmMapBg2TilemapLz);
-    LoadTilemap(SceneryScreen, winter ? gFarmMapWinterBg1TilemapLz : gFarmMapBg1TilemapLz);
+    LoadTilemap(FARM_MAP_SOIL_BLOCK, winter ? gFarmMapWinterBg3TilemapLz : gFarmMapBg3TilemapLz);
+    LoadTilemap(FARM_MAP_CROP_BLOCK, winter ? gFarmMapWinterBg2TilemapLz : gFarmMapBg2TilemapLz);
+    LoadTilemap(FARM_MAP_SCENERY_BLOCK, winter ? gFarmMapWinterBg1TilemapLz : gFarmMapBg1TilemapLz);
 
     for (row = 0; row < Farm::FIELD_HEIGHT; ++row)
     {
         u32 column = 0;
         FieldPlot const * plots = save->farm.field.plots;
-        u32 map_y = row + PlotOriginY;
+        u32 map_y = row + FARM_MAP_PLOT_ORIGIN_Y;
         u32 soil_block_bias = KeepFarmMapSoilAddressSeparate(row);
         for (; column < Farm::FIELD_WIDTH; ++column)
         {
-            u32 map_x = column + PlotOriginX;
+            u32 map_x = column + FARM_MAP_PLOT_ORIGIN_X;
             FieldPlot const & plot = plots[row * Farm::FIELD_WIDTH + column];
             switch (plot.GetSoilState())
             {
                 case FIELD_SOIL_UNTILLED:
                     break;
                 case FIELD_SOIL_TILLED:
-                    *GetFarmMapSoilTile(SoilScreen, map_x, (map_y >> 5) * 2 + soil_block_bias,
-                        map_y, KeepFarmMapSoilAddressSeparate(map_x)) = ShadedTilledGround;
+                    *GetFarmMapSoilTile(FARM_MAP_SOIL_BLOCK, map_x, (map_y >> 5) * 2 + soil_block_bias,
+                        map_y, KeepFarmMapSoilAddressSeparate(map_x)) = FARM_MAP_TILLED_ENTRY;
                     break;
                 case FIELD_SOIL_WATERED:
-                    *GetFarmMapTilemapEntry(SoilScreen, map_x, map_y) = WateredGround;
+                    *GetFarmMapTilemapEntry(FARM_MAP_SOIL_BLOCK, map_x, map_y) = FARM_MAP_WATERED_ENTRY;
                     break;
             }
             switch (plot.GetContentsStage())
             {
                 case FIELD_STAGE_SEEDED ... FIELD_STAGE_OBJECT:
                 {
-                    u32 crop = plot.GetContentsType();
-                    if (crop <= LastCropTile)
-                        *GetFarmMapTilemapEntry(CropScreen, map_x, map_y) = gFarmMapScreenTileLookup[crop];
+                    u32 plot_type = plot.GetContentsType();
+                    if (plot_type <= FARM_MAP_LAST_PLOT_TYPE)
+                        *GetFarmMapTilemapEntry(FARM_MAP_CROP_BLOCK, map_x, map_y) =
+                            gFarmMapScreenTileLookup[plot_type];
                 }
             }
         }
@@ -217,15 +205,18 @@ void FarmMapScreenCore::LoadGraphics()
 
     {
         FarmMapScreenBuildingPreview const & preview = gFarmMapScreenFarmHousePreviews[save->farm.farm_house.GetUpgradeLevel()];
-        CopyTilemapRect(CropScreen, preview.x, preview.y, preview.width, preview.height, preview.tilemaps[winter]);
+        CopyTilemapRect(FARM_MAP_CROP_BLOCK, preview.x, preview.y, preview.width, preview.height,
+            preview.tilemaps[winter]);
     }
     {
         FarmMapScreenBuildingPreview const & preview = gFarmMapScreenCoopPreviews[save->farm.coop.GetUpgradeLevel()];
-        CopyTilemapRect(CropScreen, preview.x, preview.y, preview.width, preview.height, preview.tilemaps[winter]);
+        CopyTilemapRect(FARM_MAP_CROP_BLOCK, preview.x, preview.y, preview.width, preview.height,
+            preview.tilemaps[winter]);
     }
     {
         FarmMapScreenBuildingPreview const & preview = gFarmMapScreenBarnPreviews[save->farm.barn.GetUpgradeLevel()];
-        CopyTilemapRect(CropScreen, preview.x, preview.y, preview.width, preview.height, preview.tilemaps[winter]);
+        CopyTilemapRect(FARM_MAP_CROP_BLOCK, preview.x, preview.y, preview.width, preview.height,
+            preview.tilemaps[winter]);
     }
 
     i32 style = save->farm.farm_house.GetDoghouseStyle();
@@ -234,18 +225,18 @@ void FarmMapScreenCore::LoadGraphics()
             ? &gFarmMapWinterDoghouseStyleTiles : &gFarmMapDoghouseStyleTiles;
         u8 const * tiles = bank->tiles;
         CopyHardwareDma3(tiles + bank->header.tiles_per_frame * style * TILE_SIZE_4BPP,
-            BG_VRAM_TILES[DoghouseTile], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
+            BG_VRAM_TILES[FARM_MAP_DOGHOUSE_TILE], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
     }
-    SetTilemapPalette(SceneryScreen, 24, 3, 2, 2, gFarmMapScreenDoghouseStylePalettes[style]);
+    SetTilemapPalette(FARM_MAP_SCENERY_BLOCK, 24, 3, 2, 2, gFarmMapScreenDoghouseStylePalettes[style]);
     style = save->farm.farm_house.GetMailboxStyle();
     {
         FarmMapMailboxStyleTiles const * bank = winter
             ? &gFarmMapWinterMailboxStyleTiles : &gFarmMapMailboxStyleTiles;
         u8 const * tiles = bank->tiles;
         CopyHardwareDma3(tiles + bank->header.tiles_per_frame * style * TILE_SIZE_4BPP,
-            BG_VRAM_TILES[MailboxTile], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
+            BG_VRAM_TILES[FARM_MAP_MAILBOX_TILE], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
     }
-    SetTilemapPalette(SceneryScreen, 17, 3, 1, 2,
+    SetTilemapPalette(FARM_MAP_SCENERY_BLOCK, 17, 3, 1, 2,
         gFarmMapScreenMailboxStylePalettes[style + winter * 3]);
 
     FarmMapWindowStyleTiles const * bank = winter
@@ -663,9 +654,9 @@ static inline SceneTransitionOwner RunFarmMapSession(FarmMapScreenCore * map)
     HardwareDisplayState * display = GetHardwareDisplayState(&map->state);
     display->SetDisplayFlags(DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
         | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
-    display->SetBackgroundFlags(3, BGCNT_SIZE(3) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
-    display->SetBackgroundFlags(2, BGCNT_SIZE(3) | BGCNT_SCREENBASE(24) | BGCNT_MOSAIC);
-    display->SetBackgroundFlags(1, BGCNT_SIZE(3) | BGCNT_SCREENBASE(20) | BGCNT_MOSAIC);
+    display->SetBackgroundFlags(3, BGCNT_SIZE(3) | BGCNT_SCREENBASE(FARM_MAP_SOIL_BLOCK) | BGCNT_MOSAIC);
+    display->SetBackgroundFlags(2, BGCNT_SIZE(3) | BGCNT_SCREENBASE(FARM_MAP_CROP_BLOCK) | BGCNT_MOSAIC);
+    display->SetBackgroundFlags(1, BGCNT_SIZE(3) | BGCNT_SCREENBASE(FARM_MAP_SCENERY_BLOCK) | BGCNT_MOSAIC);
     map->LoadGraphics();
     map->FadeIn();
 

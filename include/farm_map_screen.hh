@@ -1,6 +1,7 @@
 #ifndef FARM_MAP_SCREEN_HH
 #define FARM_MAP_SCREEN_HH
 
+#include "constants/field.h"
 #include "prelude.h"
 #include <stdlib.h>
 
@@ -8,6 +9,20 @@
 #include "hardware_context.hh"
 #include "map_markers.hh"
 #include "resource_sprite_renderer.hh"
+
+enum
+{
+    FARM_MAP_SCENERY_BLOCK = 20,
+    FARM_MAP_CROP_BLOCK = 24,
+    FARM_MAP_SOIL_BLOCK = 28,
+    FARM_MAP_PLOT_ORIGIN_X = 17,
+    FARM_MAP_PLOT_ORIGIN_Y = 11,
+    FARM_MAP_TILLED_ENTRY = 0x9186,
+    FARM_MAP_WATERED_ENTRY = 0x9187,
+    FARM_MAP_LAST_PLOT_TYPE = FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT,
+    FARM_MAP_DOGHOUSE_TILE = 22,
+    FARM_MAP_MAILBOX_TILE = 26,
+};
 
 struct GameStateSaveImage;
 

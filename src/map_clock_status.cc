@@ -12,11 +12,6 @@
 
 #include <string.h>
 
-enum {
-    MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT = 4,
-    MAP_CLOCK_STATUS_TOOL_BUTTON_GROUP = 5,
-};
-
 static inline u8 const * GetMapClockStatusGlyph(u32 index)
 {
     return gMapClockStatusGlyphTiles + index * TILE_SIZE_4BPP;

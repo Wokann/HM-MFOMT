@@ -3,6 +3,7 @@
 
 #include "constants/maps.h"
 #include "prelude.h"
+#include "gbaio.h"
 #include "red_black_tree.hh"
 #include "allocation_failure.hh"
 #include "utility/fixed_str.hh"
@@ -47,8 +48,23 @@ struct TownMapAreaBounds
 
 enum
 {
+    TOWN_MAP_MARKER_SPACING = 8,
+    TOWN_MAP_MARKER_SCROLL_DELTA = 256,
+    TOWN_MAP_DISPLAY_FLAGS =
+        DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP,
+    TOWN_MAP_CLOCK_BLOCK = 28,
+    TOWN_MAP_OVERLAY_BLOCK = 29,
+    TOWN_MAP_BASE_BLOCK = 30,
     TOWN_MAP_HOTSPOT_COUNT = 40,
     TOWN_MAP_AREA_LOOKUP_COUNT = MAP_SPRING_MINE_FLOOR_0,
+};
+
+enum TownMapMarkerIndex {
+    TOWN_MAP_MARKER_PLAYER,
+    TOWN_MAP_MARKER_DOG,
+    TOWN_MAP_MARKER_BALL,
+    TOWN_MAP_MARKER_SHIPPING_BASKET,
+    TOWN_MAP_MARKER_COUNT,
 };
 
 struct TownMapAreaLookup
@@ -270,5 +286,13 @@ EXTERN_C_END
 
 #include "town_map_transition.hh"
 
+
+// Delay folding the legacy Thumb address dependencies until register allocation.
+// These adjustments are zero and do not change the address or counter value.
+#define TOWN_MAP_HALFWORD_DEPENDENCY(value) (((u32)(u16)(uptr)(value)) >> 16)
+#define TOWN_MAP_BYTE_DEPENDENCY(value) (((u32)(u8)(uptr)(value)) >> 8)
+
+// Location results reuse the cursor group storage once the markers have loaded.
+#define TOWN_MAP_LOCATION_SLOT(state) ((state).cursor.cursor_group + offsetof(IndexedResourceGroupResult, tiles))
 
 #endif // TOWN_MAP_HH

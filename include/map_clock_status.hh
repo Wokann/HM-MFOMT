@@ -8,9 +8,12 @@
 #include "obj_tile_collection.hh"
 #include "resource_archive.hh"
 #include <string.h>
-
-
 #include "map_clock_status_lifetimes.hh"
+
+enum {
+    MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT = 4,
+    MAP_CLOCK_STATUS_TOOL_BUTTON_GROUP = 5,
+};
 
 struct MapClockStatusHudContent {
     MapClockStatusHudData * state;

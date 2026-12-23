@@ -130,22 +130,24 @@ extern "C" void LoadTownMapBackground(TownMapUiCore * core)
         BG_CHAR_BLOCKS[0]);
     CopyHardwareDma3(winter ? gTownMapWinterPalette : gTownMapNonWinterPalette,
         BG_PLTT_BANKS[1], 6 * PLTT_SIZE_4BPP);
-    CopyBgMap30x13(core, 30, winter ? gTownMapWinterBaseTilemap : gTownMapNonWinterBaseTilemap);
-    CopyBgMap30x13(core, 29, winter ? gTownMapWinterOverlayTilemap : gTownMapNonWinterOverlayTilemap);
+    CopyBgMap30x13(core, TOWN_MAP_BASE_BLOCK,
+        winter ? gTownMapWinterBaseTilemap : gTownMapNonWinterBaseTilemap);
+    CopyBgMap30x13(core, TOWN_MAP_OVERLAY_BLOCK,
+        winter ? gTownMapWinterOverlayTilemap : gTownMapNonWinterOverlayTilemap);
     if (season == SEASON_SPRING)
-        CopyBgMapRect(core, 30, 10, 10, 5, 3, gTownMapSpringTilemapPatch);
+        CopyBgMapRect(core, TOWN_MAP_BASE_BLOCK, 10, 10, 5, 3, gTownMapSpringTilemapPatch);
     else if (season == SEASON_FALL)
-        CopyBgMapRect(core, 30, 10, 10, 5, 3, gTownMapFallTilemapPatch);
+        CopyBgMapRect(core, TOWN_MAP_BASE_BLOCK, 10, 10, 5, 3, gTownMapFallTilemapPatch);
     if (season == SEASON_SUMMER)
-        CopyBgMapRect(core, 29, 24, 7, 3, 2, gTownMapSummerTilemapPatch);
+        CopyBgMapRect(core, TOWN_MAP_OVERLAY_BLOCK, 24, 7, 3, 2, gTownMapSummerTilemapPatch);
     if (core->save->HasMountainCottage())
-        CopyBgMapRect(core, 29, 0, 5, 3, 2,
+        CopyBgMapRect(core, TOWN_MAP_OVERLAY_BLOCK, 0, 5, 3, 2,
             winter ? gTownMapMountainCottageWinterTilemap : gTownMapMountainCottageTilemap);
     if (core->save->HasTownCottage())
-        CopyBgMapRect(core, 29, 14, 5, 2, 2,
+        CopyBgMapRect(core, TOWN_MAP_OVERLAY_BLOCK, 14, 5, 2, 2,
             winter ? gTownMapTownCottageWinterTilemap : gTownMapTownCottageTilemap);
     if (core->save->HasSeasideCottage())
-        CopyBgMapRect(core, 29, 27, 6, 3, 3,
+        CopyBgMapRect(core, TOWN_MAP_OVERLAY_BLOCK, 27, 6, 3, 3,
             winter ? gTownMapSeasideCottageWinterTilemap : gTownMapSeasideCottageTilemap);
 }
 
@@ -260,11 +262,6 @@ struct TownMapMarkerLookup {
 
 void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resource_id)
 {
-    enum {
-        MarkerSpacing = 8,
-        MarkerScrollDelta = 256,
-    };
-
     if (resource_id >= core->marker_archive.GetEntryDescriptorCount())
         return;
 
@@ -340,10 +337,10 @@ void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resou
         u32 const x = position->x;
         u8 const count = node->entry.count++;
         y = position->y;
-        stacked_x = count * MarkerSpacing + x;
+        stacked_x = count * TOWN_MAP_MARKER_SPACING + x;
     }
 
-    IndexedResourceHandle const resource(&core->marker_archive, resource_id, MarkerScrollDelta);
+    IndexedResourceHandle const resource(&core->marker_archive, resource_id, TOWN_MAP_MARKER_SCROLL_DELTA);
     new (InPlace, marker) MapMarker(stacked_x, y, resource);
     core->markers.PushBack<false>(*reinterpret_cast<MapMarker *>(marker_storage));
 }
@@ -365,19 +362,6 @@ void DrawTownMap(TownMapUiCore * core)
     }
 }
 
-// Delay folding the legacy Thumb address dependencies until register allocation.
-// These adjustments are zero and do not change the address or counter value.
-#define TOWN_MAP_HALFWORD_DEPENDENCY(value) (((u32)(u16)(uptr)(value)) >> 16)
-#define TOWN_MAP_BYTE_DEPENDENCY(value) (((u32)(u8)(uptr)(value)) >> 8)
-
-enum TownMapMarkerIndex {
-    TOWN_MAP_MARKER_PLAYER,
-    TOWN_MAP_MARKER_DOG,
-    TOWN_MAP_MARKER_BALL,
-    TOWN_MAP_MARKER_SHIPPING_BASKET,
-    TOWN_MAP_MARKER_COUNT,
-};
-
 struct TownMapConstructionState {
     explicit TownMapConstructionState(SceneTransitionOwner & next)
         : continuation(next), returned_entries(InPlace) {}
@@ -394,9 +378,6 @@ struct TownMapConstructionState {
     u8 marker_group[sizeof(IndexedResourceGroupResult)];
     IndexedResourceResult returned_entries;
 };
-
-// Location results reuse the cursor group storage once the markers have loaded.
-#define TOWN_MAP_LOCATION_SLOT(state) ((state).cursor.cursor_group + offsetof(IndexedResourceGroupResult, tiles))
 
 TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner input, u32 can_teleport)
 {
@@ -570,10 +551,6 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     this->core = core;
 }
 
-#undef TOWN_MAP_LOCATION_SLOT
-#undef TOWN_MAP_HALFWORD_DEPENDENCY
-#undef TOWN_MAP_BYTE_DEPENDENCY
-
 TownMapUiScene::~TownMapUiScene()
 {
     delete core;
@@ -625,30 +602,25 @@ SceneTransitionOwner TownMapUiScene::Run()
     TownMapUiCore * core = this->core;
     HardwareDisplayRegisters * registers = &GetHardwareDisplayState(&core->state)->registers;
     HardwareDisplayRegisters * background = registers;
-    enum {
-        DisplayControl = DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP,
-        ClockScreenBlock = 28,
-    };
-
     // Keep a separate halfword reference for each register and reuse the staging slot.
     u16 & staged = state.first_slot.display_flags;
     u16 & display_control = registers->control.dispcnt;
-    staged = DisplayControl;
+    staged = TOWN_MAP_DISPLAY_FLAGS;
     display_control = staged;
     if (core->save->display_options.show_clock)
-        registers->control.dispcnt = DisplayControl | DISPCNT_BG1_ON;
+        registers->control.dispcnt = TOWN_MAP_DISPLAY_FLAGS | DISPCNT_BG1_ON;
 
     u16 & bg3_control = background->background_control[3];
-    staged = BGCNT_SCREENBASE(30) | BGCNT_MOSAIC;
+    staged = BGCNT_SCREENBASE(TOWN_MAP_BASE_BLOCK) | BGCNT_MOSAIC;
     bg3_control = staged;
 
     u16 & bg2_control = background->background_control[2];
-    staged = BGCNT_SCREENBASE(29) | BGCNT_MOSAIC;
+    staged = BGCNT_SCREENBASE(TOWN_MAP_OVERLAY_BLOCK) | BGCNT_MOSAIC;
     bg2_control = staged;
 
     LoadTownMapBackground(core);
     u16 & bg1_control = background->background_control[1];
-    staged = BGCNT_SCREENBASE(ClockScreenBlock) | BGCNT_MOSAIC | BGCNT_CHARBASE(2);
+    staged = BGCNT_SCREENBASE(TOWN_MAP_CLOCK_BLOCK) | BGCNT_MOSAIC | BGCNT_CHARBASE(2);
     bg1_control = staged;
 
     {
@@ -657,8 +629,8 @@ SceneTransitionOwner TownMapUiScene::Run()
         CopyHardwareDma3(tiles, BG_CHAR_BLOCKS[2], tile_bytes);
     }
     FillTownMapBackground(0, BG_VRAM_TILES[ARRAY_COUNT(BG_VRAM_DATA->tiles) - 1], TILE_SIZE_4BPP);
-    FillTownMapBackground(-1, BG_SCREEN_BLOCKS[ClockScreenBlock], BG_SCREEN_SIZE);
-    DrawTownMapClockBorder(BG_SCREEN_BLOCKS[ClockScreenBlock]);
+    FillTownMapBackground(-1, BG_SCREEN_BLOCKS[TOWN_MAP_CLOCK_BLOCK], BG_SCREEN_SIZE);
+    DrawTownMapClockBorder(BG_SCREEN_BLOCKS[TOWN_MAP_CLOCK_BLOCK]);
 
     UpdateMapClockStatusHudCalendar(&core->clock, core->save->clock.calendar, 1);
     SetMapClockStatusHudWeather(&core->clock, core->save->clock.weather_today);
