@@ -62,7 +62,7 @@ void EventScript_0926_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice(void
             SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
             ShowTalkMessage(gText_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice_PraisesPreviouslyDeliveredDish);
-            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_REACTION);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_GESTURE);
         }
         else
         {
@@ -113,7 +113,7 @@ void EventScript_0926_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice(void
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                     ShowTalkMessage(gText_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice_TastesRequestedDish);
                     CloseTalkWindow();
-                    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_REACTION);
+                    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_GESTURE);
                     if (VarGet(VAR_POPURI_COOKING_REQUEST_STATE) == GIRLS_COOKING_REQUEST_STATE_COMPLETED && VarGet(VAR_KAREN_COOKING_REQUEST_STATE) == GIRLS_COOKING_REQUEST_STATE_COMPLETED && VarGet(VAR_ANN_COOKING_REQUEST_STATE) == GIRLS_COOKING_REQUEST_STATE_COMPLETED && VarGet(VAR_MARY_COOKING_REQUEST_STATE) == GIRLS_COOKING_REQUEST_STATE_COMPLETED && VarGet(VAR_ELLI_COOKING_REQUEST_STATE) == GIRLS_COOKING_REQUEST_STATE_COMPLETED)
                     {
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

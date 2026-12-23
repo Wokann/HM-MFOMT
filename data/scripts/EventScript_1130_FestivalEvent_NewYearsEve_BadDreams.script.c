@@ -25,7 +25,7 @@ void EventScript_1130_FestivalEvent_NewYearsEve_BadDreams(void)
             SetEntityPosition(ENTITY_KAREN, X(248), Y(208), FACING_LEFT);
             SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
             SetEntityPosition(ENTITY_MARY, X(240), Y(164), FACING_DOWN);
-            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_BAD_DREAM_IDLE);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WITH_NEWBORN);
             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             WaitFrames(60);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_FAST);
@@ -78,7 +78,7 @@ void EventScript_1130_FestivalEvent_NewYearsEve_BadDreams(void)
                 }
             }
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_BIG_BED_INITIAL_POSE);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IN_BED);
             StopAllSoundSequences();
             if (GetEntityMapId(ENTITY_RICK) == MAP_FARMHOUSE)
             {
@@ -125,7 +125,7 @@ void EventScript_1130_FestivalEvent_NewYearsEve_BadDreams(void)
             SetEntityPosition(ENTITY_KAREN, X(248), Y(208), FACING_LEFT);
             SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
             SetEntityPosition(ENTITY_MARY, X(240), Y(164), FACING_DOWN);
-            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_BAD_DREAM_IDLE);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WITH_NEWBORN);
             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             OpenTalkWindow();
             ShowTalkMessage(gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_PlayerVowsToDefeatEnemy);
@@ -136,9 +136,9 @@ void EventScript_1130_FestivalEvent_NewYearsEve_BadDreams(void)
             ShowTalkMessage(gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_PlayerChallengesKaren);
             CloseTalkWindow();
             MoveEntityYTo(ENTITY_MARY, Y(168), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
-            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_BAD_DREAM_WALK);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK_WITH_NEWBORN);
             WaitForEntityMovement(ENTITY_MARY);
-            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_BAD_DREAM_IDLE);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WITH_NEWBORN);
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
             SetTalkNameplateCharacter(ENTITY_MARY);
@@ -151,9 +151,9 @@ void EventScript_1130_FestivalEvent_NewYearsEve_BadDreams(void)
             ShowTalkMessage(gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_KarenOrdersMaryAway);
             CloseTalkWindow();
             MoveEntityYTo(ENTITY_MARY, Y(172), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
-            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_BAD_DREAM_WALK);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK_WITH_NEWBORN);
             WaitForEntityMovement(ENTITY_MARY);
-            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_BAD_DREAM_IDLE);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WITH_NEWBORN);
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
             SetTalkNameplateCharacter(ENTITY_MARY);
