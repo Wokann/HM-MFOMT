@@ -40,7 +40,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page03Of28[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmWithoutPopuri[] =
     "年賀状にわ２";
 
-const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmToPopuri[] =
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmToRick[] =
     "年賀状にわ３";
 
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmRickAndKaren[] =

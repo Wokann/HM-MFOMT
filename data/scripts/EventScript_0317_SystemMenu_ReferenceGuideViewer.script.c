@@ -101,7 +101,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                         if (var_1 == 2)
                         {
                             SetTalkNameplateText(gText_SystemMenu_ReferenceGuideViewer_Letters_Page03Of28);
-                            var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmWithoutPopuri, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmToPopuri, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmRickAndKaren, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearLilliaToRickAndPlayer);
+                            var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmWithoutPopuri, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmToRick, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPoultryFarmRickAndKaren, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearLilliaToRickAndPlayer);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -116,7 +116,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                 case CHOICE_OPTION_3:
                                     CloseTalkWindow();
                                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_TO_POPURI);
+                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_TO_RICK);
                                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     break;
                                 case CHOICE_OPTION_4:

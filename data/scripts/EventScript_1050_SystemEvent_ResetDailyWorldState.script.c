@@ -237,7 +237,7 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
                         }
                         else
                         {
-                            DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_TO_POPURI);
+                            DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_TO_RICK);
                         }
                     }
                     else
