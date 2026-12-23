@@ -158,13 +158,10 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         u8 const configuration = *reinterpret_cast<u8 const *>(&presentation);
         i32 const layer = presentation.background;
 
-        // DISPCNT and the later blend write both take the display address in r5.
-        register HardwareDisplayState * target asm("r5");
         {
             // Form the halfword mask before loading the display address.
             u16 const & flags = static_cast<u16 const &>((DISPCNT_BG0_ON << layer) | EnableWindow0);
-            target = display;
-            target->registers.control.dispcnt |= flags;
+            display->registers.control.dispcnt |= flags;
         }
         {
             u32 const control_offset = layer * sizeof(display->registers.background_control[0]);
@@ -220,17 +217,27 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             window_value = (window_value << 30) >> 30;
             background_mask = 1u << window_value;
             u32 visible_layers = WindowAllLayers & ~background_mask;
-            saved.output.value = visible_layers;
+            // This folded store keeps the layer index live during Thumb register allocation.
+            if ((window_value & WindowBlend) >> 6)
+                staging.output.value = window_value;
+
+            // Keep the outside mask in a separate single-pass scope.
+            do {
+                saved.output.value = visible_layers;
+            } while (0);
             display->registers.window_outside = saved.output.value;
         }
         upload_mode = presentation.mode;
         if (upload_mode == 2) {
             display->registers.window_inside |= WindowBlend;
+            // The second folded store preserves the display address for the word transfer.
+            if ((background_mask & WindowBlend) >> 6)
+                staging.output.value = window_value & WindowAllLayers;
+
             u32 const window_bits = background_mask | (1u << 6)
                 | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);
             // Publish BLDCNT and BLDALPHA in one word for the display transfer.
-            target = display;
-            static_cast<volatile u32 &>(target->registers.blend_word) = window_bits;
+            static_cast<volatile u32 &>(display->registers.blend_word) = window_bits;
         }
         if (upload_mode == 1 && !upload.IsLinked())
             commands->Append(&upload);
