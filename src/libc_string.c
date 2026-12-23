@@ -20,12 +20,7 @@
 
 #include <string.h>
 
-#define UNALIGNED(X, Y) \
-    (((long)(X) & (sizeof(long) - 1)) | ((long)(Y) & (sizeof(long) - 1)))
-#define ALIGNED(X) (((long)(X) & (sizeof(long) - 1)) == 0)
-#define LBLOCKSIZE sizeof(long)
-#define BIGBLOCKSIZE (sizeof(long) << 2)
-#define DETECTNULL(X) (((X) - 0x01010101) & ~(X) & 0x80808080)
+#include "libc_string.h"
 
 int memcmp(void const * m1, void const * m2, size_t n)
 {
@@ -34,15 +29,15 @@ int memcmp(void const * m1, void const * m2, size_t n)
     unsigned long * a1;
     unsigned long * a2;
 
-    if (n >= LBLOCKSIZE && !UNALIGNED(s1, s2)) {
+    if (n >= LIBC_STRING_WORD_BYTES && !LIBC_STRING_PAIR_UNALIGNED(s1, s2)) {
         a1 = (unsigned long *)s1;
         a2 = (unsigned long *)s2;
-        while (n >= LBLOCKSIZE) {
+        while (n >= LIBC_STRING_WORD_BYTES) {
             if (*a1 != *a2)
                 break;
             a1++;
             a2++;
-            n -= LBLOCKSIZE;
+            n -= LIBC_STRING_WORD_BYTES;
         }
         s1 = (char *)a1;
         s2 = (char *)a2;
@@ -65,19 +60,19 @@ void * memcpy(void * dst0, void const * src0, size_t len0)
     long const * aligned_src;
     int len = len0;
 
-    if (len >= BIGBLOCKSIZE && !UNALIGNED(src, dst)) {
+    if (len >= LIBC_STRING_BLOCK_BYTES && !LIBC_STRING_PAIR_UNALIGNED(src, dst)) {
         aligned_dst = (long *)dst;
         aligned_src = (long *)src;
-        while (len >= BIGBLOCKSIZE) {
+        while (len >= LIBC_STRING_BLOCK_BYTES) {
             *aligned_dst++ = *aligned_src++;
             *aligned_dst++ = *aligned_src++;
             *aligned_dst++ = *aligned_src++;
             *aligned_dst++ = *aligned_src++;
-            len -= BIGBLOCKSIZE;
+            len -= LIBC_STRING_BLOCK_BYTES;
         }
-        while (len >= LBLOCKSIZE) {
+        while (len >= LIBC_STRING_WORD_BYTES) {
             *aligned_dst++ = *aligned_src++;
-            len -= LBLOCKSIZE;
+            len -= LIBC_STRING_WORD_BYTES;
         }
         dst = (char *)aligned_dst;
         src = (char *)aligned_src;
@@ -102,19 +97,19 @@ void * memmove(void * dst_void, void const * src_void, size_t length)
         while (len--)
             *--dst = *--src;
     } else {
-        if (len >= BIGBLOCKSIZE && !UNALIGNED(src, dst)) {
+        if (len >= LIBC_STRING_BLOCK_BYTES && !LIBC_STRING_PAIR_UNALIGNED(src, dst)) {
             aligned_dst = (long *)dst;
             aligned_src = (long *)src;
-            while (len >= BIGBLOCKSIZE) {
+            while (len >= LIBC_STRING_BLOCK_BYTES) {
                 *aligned_dst++ = *aligned_src++;
                 *aligned_dst++ = *aligned_src++;
                 *aligned_dst++ = *aligned_src++;
                 *aligned_dst++ = *aligned_src++;
-                len -= BIGBLOCKSIZE;
+                len -= LIBC_STRING_BLOCK_BYTES;
             }
-            while (len >= LBLOCKSIZE) {
+            while (len >= LIBC_STRING_WORD_BYTES) {
                 *aligned_dst++ = *aligned_src++;
-                len -= LBLOCKSIZE;
+                len -= LIBC_STRING_WORD_BYTES;
             }
             dst = (char *)aligned_dst;
             src = (char *)aligned_src;
@@ -131,22 +126,22 @@ void * memset(void * m, int c, size_t n)
     unsigned long buffer;
     unsigned long * aligned_addr;
 
-    if (n >= LBLOCKSIZE && ALIGNED(m)) {
+    if (n >= LIBC_STRING_WORD_BYTES && LIBC_STRING_WORD_ALIGNED(m)) {
         aligned_addr = (unsigned long *)m;
         c &= 0xff;
         buffer = (c << 8) | c;
         buffer |= buffer << 16;
 
-        while (n >= LBLOCKSIZE * 4) {
+        while (n >= LIBC_STRING_BLOCK_BYTES) {
             *aligned_addr++ = buffer;
             *aligned_addr++ = buffer;
             *aligned_addr++ = buffer;
             *aligned_addr++ = buffer;
-            n -= LBLOCKSIZE * 4;
+            n -= LIBC_STRING_BLOCK_BYTES;
         }
-        while (n >= LBLOCKSIZE) {
+        while (n >= LIBC_STRING_WORD_BYTES) {
             *aligned_addr++ = buffer;
-            n -= LBLOCKSIZE;
+            n -= LIBC_STRING_WORD_BYTES;
         }
         s = (char *)aligned_addr;
     }
@@ -160,9 +155,9 @@ char * strcat(char * s1, char const * s2)
 {
     char * s = s1;
 
-    if (ALIGNED(s1)) {
+    if (LIBC_STRING_WORD_ALIGNED(s1)) {
         unsigned long * aligned_s1 = (unsigned long *)s1;
-        while (!DETECTNULL(*aligned_s1))
+        while (!LIBC_STRING_HAS_ZERO_BYTE(*aligned_s1))
             aligned_s1++;
         s1 = (char *)aligned_s1;
     }
@@ -180,10 +175,10 @@ char * strcpy(char * dst0, char const * src0)
     long * aligned_dst;
     long const * aligned_src;
 
-    if (!UNALIGNED(src, dst)) {
+    if (!LIBC_STRING_PAIR_UNALIGNED(src, dst)) {
         aligned_dst = (long *)dst;
         aligned_src = (long *)src;
-        while (!DETECTNULL(*aligned_src))
+        while (!LIBC_STRING_HAS_ZERO_BYTE(*aligned_src))
             *aligned_dst++ = *aligned_src++;
         dst = (char *)aligned_dst;
         src = (char *)aligned_src;
@@ -199,9 +194,9 @@ size_t strlen(char const * str)
     char const * start = str;
     unsigned long * aligned_addr;
 
-    if (ALIGNED(str)) {
+    if (LIBC_STRING_WORD_ALIGNED(str)) {
         aligned_addr = (unsigned long *)str;
-        while (!DETECTNULL(*aligned_addr))
+        while (!LIBC_STRING_HAS_ZERO_BYTE(*aligned_addr))
             aligned_addr++;
         str = (char *)aligned_addr;
     }
