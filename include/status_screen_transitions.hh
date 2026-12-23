@@ -14,14 +14,14 @@ struct GameStateSaveImage;
 // Construction definitions stay with callers; tables follow reverse declaration order.
 struct FarmStatusScreenTransition : SceneTransition
 {
-    inline FarmStatusScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 argument);
+    inline FarmStatusScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 select_exit);
     virtual SceneOwner CreateScene()
     {
-        return SceneOwner(new FarmStatusScreenScene(continuation, save, unk_0C));
+        return SceneOwner(new FarmStatusScreenScene(continuation, save, allow_select_exit));
     }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    u8 unk_0C;
+    u8 allow_select_exit;
 };
 
 struct RecordsScreenTransition : SceneTransition

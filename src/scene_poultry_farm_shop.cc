@@ -48,8 +48,8 @@ enum PoultryProduct {
     POULTRY_PRODUCT_COUNT
 };
 
-PoultryFarmShopSceneCore::PoultryFarmShopSceneCore(GameStateSaveImage * image, u32 input)
-    : ShopScreenCore(image), phase(input == 0 ? POULTRY_BROWSE : POULTRY_NAMED_CHICKEN), has_purchased(0),
+PoultryFarmShopSceneCore::PoultryFarmShopSceneCore(GameStateSaveImage * image, u32 resume_mode)
+    : ShopScreenCore(image), phase(resume_mode == 0 ? POULTRY_BROWSE : POULTRY_NAMED_CHICKEN), has_purchased(0),
       description(gText_PoultryShop_PageBreak)
 {
 }
@@ -688,8 +688,8 @@ i32 PoultryFarmShopSceneCore::Run()
     }
 }
 
-PoultryFarmShopScene::PoultryFarmShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 input)
-    : core(new PoultryFarmShopSceneCore(image, input)), continuation(next), unk_0C(input), save(image)
+PoultryFarmShopScene::PoultryFarmShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode)
+    : core(new PoultryFarmShopSceneCore(image, resume_mode)), continuation(next), resume_mode(resume_mode), save(image)
 {
 }
 

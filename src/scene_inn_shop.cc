@@ -202,7 +202,7 @@ void InnShopSceneCore::Run()
                         } else {
                             purchase->icon_id = offer.food_or_icon_id;
                         }
-                        order->unk_04 = selected->unk_18;
+                        order->is_water_or_milk = selected->is_water_or_milk;
                         SetHeldActorGraphicIndex(&save->farmer.held_item, static_cast<u16>(order->icon_id));
                         AdjustFarmerStamina(save->farmer, selected->stamina_change);
                         AdjustFarmerFatigue(save->farmer, selected->fatigue_change);

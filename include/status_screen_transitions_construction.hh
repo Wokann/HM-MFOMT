@@ -3,8 +3,8 @@
 
 #include "status_screen_transitions.hh"
 
-inline FarmStatusScreenTransition::FarmStatusScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 argument)
-    : continuation(next), save(image), unk_0C(argument) {}
+inline FarmStatusScreenTransition::FarmStatusScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image, u8 select_exit)
+    : continuation(next), save(image), allow_select_exit(select_exit) {}
 
 inline RecordsScreenTransition::RecordsScreenTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}

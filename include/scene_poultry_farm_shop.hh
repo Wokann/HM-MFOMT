@@ -23,17 +23,17 @@ typedef UiTextTileBuffer<12> PoultryShopNameTiles;
 struct PoultryFarmShopSceneCore;
 
 struct PoultryFarmShopScene : AScene {
-    PoultryFarmShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 input);
+    PoultryFarmShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode);
     virtual ~PoultryFarmShopScene();
     virtual SceneTransitionOwner Run();
     SmartPtr<PoultryFarmShopSceneCore> core;
     SceneTransitionOwner continuation;
-    u32 unk_0C;
+    u32 resume_mode;
     GameStateSaveImage * save;
 };
 
 struct PoultryFarmShopSceneCore : ShopScreenCore {
-    PoultryFarmShopSceneCore(GameStateSaveImage * image, u32 input);
+    PoultryFarmShopSceneCore(GameStateSaveImage * image, u32 resume_mode);
     virtual ~PoultryFarmShopSceneCore();
     u32 DrawCatalog();
     u32 DrawChickenSaleList();

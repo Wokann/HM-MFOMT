@@ -210,7 +210,7 @@ void BeachCafeShopSceneCore::Run()
                             purchase->icon_id = work.menu_entry.food_or_icon_id;
                         }
 
-                        (*active_order)->unk_04 = selected_entry->unk_18;
+                        (*active_order)->is_water_or_milk = selected_entry->is_water_or_milk;
                         SetHeldActorGraphicIndex(&this->save->farmer.held_item,
                             static_cast<u16>((*active_order)->icon_id));
                         AdjustFarmerStamina(this->save->farmer, selected_entry->stamina_change);

@@ -32,12 +32,12 @@ struct ShopMealMenuEntry {
     u32 uses_description_override;
     i32 stamina_change;
     i32 fatigue_change;
-    u32 unk_18;
+    u32 is_water_or_milk;
 };
 
 struct ShopMealOrder {
     u32 icon_id;
-    u32 unk_04;
+    u32 is_water_or_milk;
     i32 stamina_change;
     i32 fatigue_change;
 };

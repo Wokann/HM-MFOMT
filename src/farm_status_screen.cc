@@ -36,8 +36,8 @@ inline GameStateSaveImage * FarmStatusScreenCore::GetSave() const
     return save;
 }
 
-FarmStatusScreenCore::FarmStatusScreenCore(GameStateSaveImage * image, u8 argument)
-    : ScrollMenu(argument), save(image), pages()
+FarmStatusScreenCore::FarmStatusScreenCore(GameStateSaveImage * image, u8 select_exit)
+    : ScrollMenu(select_exit), save(image), pages()
 {
     FarmStatusPageEntry entry;
     entry.Clear();
@@ -1447,8 +1447,8 @@ void FarmStatusScreenCore::ChangePage(i32 direction)
     SetScrollMenuPosition(this, pages[selected_page].scroll_position);
 }
 
-FarmStatusScreenScene::FarmStatusScreenScene(SceneTransitionOwner next, GameStateSaveImage * image, u8 argument)
-    : core(new FarmStatusScreenCore(image, argument)), continuation(next)
+FarmStatusScreenScene::FarmStatusScreenScene(SceneTransitionOwner next, GameStateSaveImage * image, u8 select_exit)
+    : core(new FarmStatusScreenCore(image, select_exit)), continuation(next)
 {
 }
 

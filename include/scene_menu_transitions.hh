@@ -156,27 +156,27 @@ struct WineryShopTransition : SceneTransition {
 };
 
 struct PoultryFarmShopTransition : SceneTransition {
-    PoultryFarmShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 input);
+    PoultryFarmShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode);
     virtual SceneOwner CreateScene()
     {
         return SceneOwner(new PoultryFarmShopScene(
-            SceneTransitionOwner(continuation.release()), save, unk_0C));
+            SceneTransitionOwner(continuation.release()), save, resume_mode));
     }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    u32 unk_0C;
+    u32 resume_mode;
 };
 
 struct YodelRanchShopTransition : SceneTransition {
-    YodelRanchShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 input);
+    YodelRanchShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode);
     virtual SceneOwner CreateScene()
     {
         return SceneOwner(new YodelRanchShopScene(
-            SceneTransitionOwner(continuation.release()), save, unk_0C));
+            SceneTransitionOwner(continuation.release()), save, resume_mode));
     }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    u32 unk_0C;
+    u32 resume_mode;
 };
 
 struct GiftWrappingTransition : SceneTransition {
@@ -465,11 +465,11 @@ inline InnShopTransition::InnShopTransition(SceneTransitionOwner next, GameState
 inline WineryShopTransition::WineryShopTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}
 
-inline PoultryFarmShopTransition::PoultryFarmShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 input)
-    : continuation(next), save(image), unk_0C(input) {}
+inline PoultryFarmShopTransition::PoultryFarmShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode)
+    : continuation(next), save(image), resume_mode(resume_mode) {}
 
-inline YodelRanchShopTransition::YodelRanchShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 input)
-    : continuation(next), save(image), unk_0C(input) {}
+inline YodelRanchShopTransition::YodelRanchShopTransition(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode)
+    : continuation(next), save(image), resume_mode(resume_mode) {}
 
 inline GiftWrappingTransition::GiftWrappingTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}

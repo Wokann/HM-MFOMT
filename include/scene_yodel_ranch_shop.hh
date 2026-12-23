@@ -28,17 +28,17 @@ struct YodelRanchShopSceneCore;
 
 #pragma interface "scene_yodel_ranch_shop.hh"
 struct YodelRanchShopScene : AScene {
-    YodelRanchShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 input);
+    YodelRanchShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode);
     virtual ~YodelRanchShopScene();
     virtual SceneTransitionOwner Run();
     SmartPtr<YodelRanchShopSceneCore> core;
     SceneTransitionOwner continuation;
-    u32 unk_0C;
+    u32 resume_mode;
     GameStateSaveImage * save;
 };
 
 struct YodelRanchShopSceneCore : ShopScreenCore {
-    YodelRanchShopSceneCore(GameStateSaveImage * image, u32 input);
+    YodelRanchShopSceneCore(GameStateSaveImage * image, u32 resume_mode);
     virtual ~YodelRanchShopSceneCore();
     u32 DrawCatalog();
     u32 DrawAnimalSaleList(u32 animal_icon);

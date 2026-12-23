@@ -24,8 +24,8 @@
 #include "hardware_blend_owner.hh"
 #include <algorithm>
 
-YodelRanchShopSceneCore::YodelRanchShopSceneCore(GameStateSaveImage * image, u32 input)
-    : ShopScreenCore(image), phase(input == 0 ? 0 : input != 1 ? 6 : 5),
+YodelRanchShopSceneCore::YodelRanchShopSceneCore(GameStateSaveImage * image, u32 resume_mode)
+    : ShopScreenCore(image), phase(resume_mode == 0 ? 0 : resume_mode != 1 ? 6 : 5),
       has_purchased(false), animal_menu(), description(gText_LivestockShop_PageBreak)
 {
 }
@@ -965,8 +965,8 @@ i32 YodelRanchShopSceneCore::Run()
     }
 }
 
-YodelRanchShopScene::YodelRanchShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 input)
-    : core(new YodelRanchShopSceneCore(image, input)), continuation(next), unk_0C(input), save(image)
+YodelRanchShopScene::YodelRanchShopScene(SceneTransitionOwner next, GameStateSaveImage * image, u32 resume_mode)
+    : core(new YodelRanchShopSceneCore(image, resume_mode)), continuation(next), resume_mode(resume_mode), save(image)
 {
 }
 

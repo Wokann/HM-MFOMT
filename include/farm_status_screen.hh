@@ -56,8 +56,8 @@ struct FarmStatusPageEntry {
 struct FarmStatusEarningsMarkerRow {
     i16 y;
     i32 x;
-    u32 unk_08;
-    u32 unk_0C;
+    u32 marker_unknown_1;
+    u32 marker_unknown_2;
 };
 
 #pragma interface "farm_status_screen.hh"
@@ -67,7 +67,7 @@ struct FarmStatusScreenCore;
 // The scene owns the separately allocated menu core.
 struct FarmStatusScreenScene : AScene
 {
-    FarmStatusScreenScene(SceneTransitionOwner next, GameStateSaveImage * image, u8 argument);
+    FarmStatusScreenScene(SceneTransitionOwner next, GameStateSaveImage * image, u8 select_exit);
     virtual ~FarmStatusScreenScene();
     virtual SceneTransitionOwner Run();
     SmartPtr<FarmStatusScreenCore> core;
@@ -85,7 +85,7 @@ struct FarmStatusScreenCore : ScrollMenu {
         PAGE_TOOLS,
     };
 
-    FarmStatusScreenCore(GameStateSaveImage * image, u8 argument);
+    FarmStatusScreenCore(GameStateSaveImage * image, u8 select_exit);
     virtual void ChangePage(i32 direction);
     void SelectPage(u32 page);
     GameStateSaveImage * GetSave() const;
@@ -115,7 +115,7 @@ struct FarmStatusOverviewPage : ScrollMenuPage {
     UiTextTileBuffer<12> farmer_name;
     UiTextTileBuffer<12> spouse_name;
     UiTextTileBuffer<12> child_name;
-    u8 unk_1260[0x1564 - 0x1260];
+    u8 name_slot_unknown[sizeof(UiTextTileBuffer<12>)];
     UiTextTileBuffer<12> dog_name;
     UiTextTileBuffer<12> horse_name;
 };
