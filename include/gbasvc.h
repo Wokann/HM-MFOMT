@@ -30,7 +30,10 @@ enum
 // svc 02 */ void Halt(void);
 /* svc 03 */ static inline void Stop(void)
 {
-    asm volatile("swi 0x03" : : : "r0", "r1", "r2", "r3", "memory");
+    asm volatile(
+        "swi 0x03"
+        : : : "r0", "r1", "r2", "r3", "memory"
+    );
 }
 /* svc 04 */ void IntrWait(bool wait_next, fu16 intr_flags);
 // svc 05 */ void VBlankIntrWait(void);
@@ -57,8 +60,11 @@ enum
 // BIOS SoundBias receives its reset flag in r0.
 /* svc 19 */ static inline void SoundBiasReset(void)
 {
-    register u32 value asm("r0") = 0;
-    asm volatile("swi 0x19" : "+r" (value) : : "r1", "r2", "r3", "memory");
+    asm volatile(
+        "mov r0, #0\n\t"
+        "swi 0x19"
+        : : : "r0", "r1", "r2", "r3", "cc", "memory"
+    );
 }
 // svc 19 */ void SoundBiasSet(void);
 // ...
