@@ -1,6 +1,7 @@
 #ifndef COOP_HH
 #define COOP_HH
 
+#include "constants/animals.h"
 #include "constants/maps.h"
 #include "prelude.h"
 
@@ -10,13 +11,12 @@
 
 struct Coop
 {
-    // clang-format off
-
-    enum { MAX_CAPACITY = 8 };
-    enum { MAX_INCUBATOR_CAPACITY = 2 };
-    enum { MAX_STORED_BUSHELS = 999 };
-
-    // clang-format on
+    enum
+    {
+        BASIC_CAPACITY = 4,
+        MAX_CAPACITY = BASIC_CAPACITY * 2,
+        MAX_STORED_BUSHELS = 999,
+    };
 
     struct Stall
     {
@@ -118,7 +118,7 @@ struct Coop
     /* +008 */ FixedStr<12> longest_lived_chicken_name;
     /* +018 */ Stall stalls[MAX_CAPACITY];
     /* +198 */ Egg egg[MAX_CAPACITY];
-    /* +1D8 */ Incubator incubator[MAX_INCUBATOR_CAPACITY];
+    /* +1D8 */ Incubator incubator[COOP_INCUBATOR_CAPACITY_EXPANDED];
 };
 
 

@@ -35,7 +35,7 @@ u32 Coop::GetStoredBushelCount() const
 
 u32 Coop::GetCapacity() const
 {
-    return std::min<u32>(MAX_CAPACITY, 4 + upgrade_level * 4);
+    return std::min<u32>(MAX_CAPACITY, BASIC_CAPACITY + upgrade_level * BASIC_CAPACITY);
 }
 
 bool Coop::HasBushelForStall(u32 stall_index) const
@@ -90,7 +90,8 @@ u32 Coop::CountChickens() const
 
 u32 Coop::GetIncubatorCapacity() const
 {
-    return upgrade_level == 0 ? 1 : 2;
+    return upgrade_level == 0 ? COOP_INCUBATOR_CAPACITY_BASIC
+                              : COOP_INCUBATOR_CAPACITY_EXPANDED;
 }
 
 bool Coop::IsIncubatorOccupied(u32 incubator_idx) const

@@ -10,8 +10,8 @@
  */
 enum ChickenCoopIncubatorCapacity
 {
-    CHICKEN_COOP_INCUBATOR_CAPACITY_BASIC_COOP = 1,
-    CHICKEN_COOP_INCUBATOR_CAPACITY_EXPANDED_COOP = 2,
+    COOP_INCUBATOR_CAPACITY_BASIC = 1,
+    COOP_INCUBATOR_CAPACITY_EXPANDED = 2,
 };
 
 /* Complete usable barn pregnancy-stall capacity domain, derived solely from
@@ -23,8 +23,8 @@ enum ChickenCoopIncubatorCapacity
  */
 enum BarnPregnancyStallCapacity
 {
-    BARN_PREGNANCY_STALL_CAPACITY_BASIC_BARN = 1,
-    BARN_PREGNANCY_STALL_CAPACITY_EXPANDED_BARN = 2,
+    BARN_PREGNANCY_STALL_CAPACITY_BASIC = 1,
+    BARN_PREGNANCY_STALL_CAPACITY_EXPANDED = 2,
 };
 
 /* Complete physical chicken-coop feed-trough index domain. All four vanilla

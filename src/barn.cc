@@ -20,7 +20,7 @@ Barn::Barn()
       longest_lived_cow_age(0),
       longest_lived_sheep_age(0)
 {
-    FillN(pregnancy_stall_occupant, static_cast<int>(MAX_PREGNANCY_STALL_CAPACITY), -1);
+    FillN(pregnancy_stall_occupant, static_cast<int>(BARN_PREGNANCY_STALL_CAPACITY_EXPANDED), -1);
 }
 
 Vec2 Barn::GetEntrancePosition()
@@ -40,12 +40,12 @@ u32 Barn::GetStoredBushelCount() const
 
 u32 Barn::GetCapacity() const
 {
-    return std::min<u32>(MAX_CAPACITY, 8 + upgrade_level * 8);
+    return std::min<u32>(MAX_CAPACITY, STALLS_PER_SECTION + upgrade_level * STALLS_PER_SECTION);
 }
 
 u32 Barn::GetPregnancyStallCapacity() const
 {
-    return 1 + upgrade_level;
+    return BARN_PREGNANCY_STALL_CAPACITY_BASIC + upgrade_level;
 }
 
 bool Barn::HasBushelForStall(u32 stall_index) const
@@ -170,9 +170,10 @@ Vec2 Barn::GetStallPosition(u32 stall_index) const
     if (stall_index >= capacity)
         stall_index %= capacity;
 
-    u32 x_off = (stall_index % 4) * 40;
+    u32 x_off = (stall_index % STALLS_PER_ROW) * 40;
 
-    return Vec2((stall_index < 8) ? 216 + x_off : 456 + x_off, (stall_index % 8 < 4) ? 104 : 144);
+    return Vec2((stall_index < STALLS_PER_SECTION) ? 216 + x_off : 456 + x_off,
+        (stall_index % STALLS_PER_SECTION < STALLS_PER_ROW) ? 104 : 144);
 }
 
 Vec2 Barn::GetPregnancyStallPosition(u32 pregnancy_stall_idx) const

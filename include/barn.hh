@@ -1,6 +1,7 @@
 #ifndef BARN_HH
 #define BARN_HH
 
+#include "constants/animals.h"
 #include "prelude.h"
 
 #include "utility/fixed_str.hh"
@@ -11,13 +12,13 @@
 
 struct Barn
 {
-    // clang-format off
-
-    enum { MAX_CAPACITY = 16 };
-    enum { MAX_PREGNANCY_STALL_CAPACITY = 2 };
-    enum { MAX_STORED_BUSHELS = 999 };
-
-    // clang-format on
+    enum
+    {
+        STALLS_PER_ROW = 4,
+        STALLS_PER_SECTION = STALLS_PER_ROW * 2,
+        MAX_CAPACITY = STALLS_PER_SECTION * 2,
+        MAX_STORED_BUSHELS = 999,
+    };
 
     struct Stall
     {
@@ -103,12 +104,12 @@ struct Barn
     /* +01 */ bool has_cheese_maker : 1;
     /* +01 */ bool has_yarn_maker : 1;
     /* +01 */ u32 stall_bushels : MAX_CAPACITY;
-    /* +03 */ u32 pregnancy_stall_bushels : MAX_PREGNANCY_STALL_CAPACITY;
+    /* +03 */ u32 pregnancy_stall_bushels : BARN_PREGNANCY_STALL_CAPACITY_EXPANDED;
     /* +03 */ bool has_contest_animal : 1;
     /* +04 */ u32 contest_animal_index : 4;
     /* +04 */ u32 longest_lived_cow_age : 10;
     /* +05 */ u32 longest_lived_sheep_age : 10;
-    /* +07 */ i8 pregnancy_stall_occupant[MAX_PREGNANCY_STALL_CAPACITY];
+    /* +07 */ i8 pregnancy_stall_occupant[BARN_PREGNANCY_STALL_CAPACITY_EXPANDED];
     /* +0C */ FixedStr<12> longest_lived_cow_name;
     /* +1C */ FixedStr<12> longest_lived_sheep_name;
     /* +2C */ Stall stalls[MAX_CAPACITY];
