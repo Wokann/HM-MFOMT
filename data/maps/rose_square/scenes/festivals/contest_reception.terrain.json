@@ -12,7 +12,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0413_FestivalEvent_HostInteractionDispatcher"
+            "interact": "EventScript_0413_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice"
         }
     },
     "grid": [

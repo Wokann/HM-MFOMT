@@ -1590,9 +1590,9 @@ script_symbols
     },
 
     // Script ID: 0157
-    EventScript_0157_LocationInteraction_InspectNoLetterInside
+    EventScript_0157_LocationInteraction_CheckMailboxAndReceiveLetters
     {
-        gText_LocationInteraction_InspectNoLetterInside,
+        gText_LocationInteraction_CheckMailboxAndReceiveLetters_NoLetterInside,
     },
 
     // Script ID: 0158
@@ -3551,9 +3551,9 @@ script_symbols
     },
 
     // Script ID: 0413
-    EventScript_0413_LocationInteraction_InspectWineBottles
+    EventScript_0413_LocationInteraction_InspectAjaWineryWineRack
     {
-        gText_LocationInteraction_InspectWineBottles,
+        gText_LocationInteraction_InspectAjaWineryWineRack,
     },
 
     // Script ID: 0414

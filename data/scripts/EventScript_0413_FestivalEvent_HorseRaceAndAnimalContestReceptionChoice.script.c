@@ -2,9 +2,9 @@
 #include "mfomt_callables.h"
 #include "mfomt_scripts.h"
 
-#include "EventScript_0413_FestivalEvent_HostInteractionDispatcher.h"
+#include "EventScript_0413_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice.h"
 
-void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
+void EventScript_0413_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5;
     var_1 = VarGet(VAR_HOUR);
@@ -20,10 +20,10 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_AreYouReadyToRaceOr);
+                ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_AreYouReadyToRaceOr);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                var_0 = Show4TalkChoices(gText_FestivalEvent_HostInteractionDispatcher_BeginRace, gText_FestivalEvent_HostInteractionDispatcher_PlaceABet, gText_FestivalEvent_HostInteractionDispatcher_Exchange, gText_FestivalEvent_HostInteractionDispatcher_Nothing);
+                var_0 = Show4TalkChoices(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_BeginRace, gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_PlaceABet, gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Exchange, gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Nothing);
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
@@ -31,10 +31,10 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                         OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_SoYoureReadyToBegin);
+                        ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureReadyToBegin);
                         CloseTalkWindow();
                         OpenTalkWindow();
-                        var_0 = Show2TalkChoices(gText_FestivalEvent_HostInteractionDispatcher_Yes, gText_FestivalEvent_HostInteractionDispatcher_No);
+                        var_0 = Show2TalkChoices(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Yes, gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_No);
                         switch (var_0)
                         {
                             case CHOICE_OPTION_1:
@@ -42,7 +42,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                                 OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                                ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_GreatLetsStartThen);
+                                ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_GreatLetsStartThen);
                                 CloseTalkWindow();
                                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                 var_3 = RunHorseRace(FESTIVAL_HORSE_RACE_MODE_COMPETE);
@@ -86,7 +86,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                                 OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                                ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_SoYoureNotReadyAfterAll);
+                                ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureNotReadyAfterAll);
                                 CloseTalkWindow();
                                 break;
                         }
@@ -96,7 +96,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                         OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_BettingScreenSelectButtonInstructions);
+                        ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_BettingScreenSelectButtonInstructions);
                         CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         var_3 = RunHorseRace(FESTIVAL_HORSE_RACE_MODE_BETTING);
@@ -142,7 +142,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-                            ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_SoYoureGoingToExchangeYour);
+                            ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeConfirmation);
                             CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             OpenHorseRaceMedalExchange();
@@ -154,7 +154,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-                            ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_YouCantDoItWhileHolding);
+                            ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_ExchangeBlockedWhileHoldingItem);
                             CloseTalkWindow();
                         }
                         break;
@@ -163,7 +163,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                         OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_SoYoureNotReadyAfterAll);
+                        ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureNotReadyAfterAll);
                         CloseTalkWindow();
                         break;
                 }
@@ -175,10 +175,10 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_YouWantToExchangeYourMedals);
+                ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeInquiry);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                var_0 = Show2TalkChoices(gText_FestivalEvent_HostInteractionDispatcher_ChoiceExchangeMedals, gText_FestivalEvent_HostInteractionDispatcher_Nothing);
+                var_0 = Show2TalkChoices(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MenuExchangeMedalsForPrizes, gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Nothing);
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
@@ -188,7 +188,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-                            ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_SoYoureGoingToExchangeYour);
+                            ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeConfirmation);
                             CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             OpenHorseRaceMedalExchange();
@@ -200,7 +200,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-                            ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_YouCantDoItWhileHolding);
+                            ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_ExchangeBlockedWhileHoldingItem);
                             CloseTalkWindow();
                         }
                         break;
@@ -209,7 +209,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                         OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_SoYoureNotReadyAfterAll);
+                        ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureNotReadyAfterAll);
                         CloseTalkWindow();
                         break;
                 }
@@ -230,10 +230,10 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                     OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_BARLEY);
-                    ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_CowFestivalJudgingStartPrompt);
+                    ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_CowContestJudgingStartPrompt);
                     CloseTalkWindow();
                     OpenTalkWindow();
-                    var_0 = Show2TalkChoices(gText_FestivalEvent_HostInteractionDispatcher_LetsStart, gText_FestivalEvent_HostInteractionDispatcher_NotYet);
+                    var_0 = Show2TalkChoices(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_LetsStart, gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_NotYet);
                     switch (var_0)
                     {
                         case CHOICE_OPTION_1:
@@ -241,7 +241,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_BARLEY);
-                            ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_GreatLetsGetStartedThen);
+                            ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_GreatLetsGetStartedThen);
                             CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
@@ -268,7 +268,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_BARLEY);
-                            ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_LetMeKnowWhenYoureReady);
+                            ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_LetMeKnowWhenYoureReady);
                             CloseTalkWindow();
                             if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
                             {
@@ -282,7 +282,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                 else
                 {
                     OpenTalkWindow();
-                    ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_Table);
+                    ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Table);
                     CloseTalkWindow();
                 }
             }
@@ -301,10 +301,10 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                         OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_BARLEY);
-                        ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_SheepFestivalJudgingStartPrompt);
+                        ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SheepContestJudgingStartPrompt);
                         CloseTalkWindow();
                         OpenTalkWindow();
-                        var_0 = Show2TalkChoices(gText_FestivalEvent_HostInteractionDispatcher_LetsStart, gText_FestivalEvent_HostInteractionDispatcher_NotYet);
+                        var_0 = Show2TalkChoices(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_LetsStart, gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_NotYet);
                         switch (var_0)
                         {
                             case CHOICE_OPTION_1:
@@ -312,7 +312,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                                 OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_BARLEY);
-                                ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_GreatLetsGetStartedThen);
+                                ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_GreatLetsGetStartedThen);
                                 CloseTalkWindow();
                                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                 if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
@@ -339,7 +339,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                                 OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_BARLEY);
-                                ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_LetMeKnowWhenYoureReady);
+                                ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_LetMeKnowWhenYoureReady);
                                 CloseTalkWindow();
                                 if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
                                 {
@@ -353,14 +353,14 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
                     else
                     {
                         OpenTalkWindow();
-                        ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_Table);
+                        ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Table);
                         CloseTalkWindow();
                     }
                 }
                 else
                 {
                     OpenTalkWindow();
-                    ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_Table);
+                    ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Table);
                     CloseTalkWindow();
                 }
             }
@@ -369,7 +369,7 @@ void EventScript_0413_FestivalEvent_HostInteractionDispatcher(void)
     else
     {
         OpenTalkWindow();
-        ShowTalkMessage(gText_FestivalEvent_HostInteractionDispatcher_Table);
+        ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Table);
         CloseTalkWindow();
     }
 }

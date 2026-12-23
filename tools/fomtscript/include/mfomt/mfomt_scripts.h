@@ -428,7 +428,7 @@ enum
     /* 0x019A */ EventScript_0410_LocationTransition_EnterLakeMineEntrance,
     /* 0x019B */ EventScript_0411_LocationInteraction_InspectSquaresBench,
     /* 0x019C */ EventScript_0412_SystemMenu_FestivalCalendar,
-    /* 0x019D */ EventScript_0413_FestivalEvent_HostInteractionDispatcher,
+    /* 0x019D */ EventScript_0413_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice,
     /* 0x019E */ EventScript_0414_LocationInteraction_InspectRoseSquareTrashCan,
     /* 0x019F */ EventScript_0415_FestivalEvent_NewYearCelebration_StartChoice,
     /* 0x01A0 */ EventScript_0416_LocationInteraction_InspectPestleAndMortar,
