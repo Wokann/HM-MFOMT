@@ -17680,27 +17680,27 @@ script_symbols
     EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation
     {
         #if defined(REGION_JP)
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensUnmarriedPlayer,
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensMarriedToRick,
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksUnmarriedPlayer,
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksMarriedToRick,
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenEntryPromptUnmarriedPlayer,
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenEntryPromptMarriedToRick,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailable,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailableMarriedToRick,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailableMarriedToRick,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPromptMarriedToRick,
         #elif defined(REGION_US)
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensUnmarriedPlayer,
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensMarriedToRick,
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAnyMarriageState,
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenEntryPromptAnyMarriageState,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailable,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailableMarriedToRick,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt,
         #endif
         gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceEnterChicken,
-        gText_FestivalEvent_ChickenFestival_EntryInvitation_NoThanks,
+        gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceDeclineEntry,
         gText_FestivalEvent_ChickenFestival_EntryInvitation_WillYouSelectWhichChickenYou,
-        gText_FestivalEvent_ChickenFestival_EntryInvitation_ChickenFestivalInvitationWithoutEligibleChickenUsingPlayerName,
+        gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthy,
         #if defined(REGION_JP)
-            gText_FestivalEvent_ChickenFestival_EntryInvitation_ChickenFestivalInvitationWithoutEligibleChickenUsingNickname,
+            gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthyMarriedToRick,
         #endif
-        gText_FestivalEvent_ChickenFestival_EntryInvitation_ThomasInvitesPlayerToCheerWithoutAnEligibleChicken,
-        gText_FestivalEvent_ChickenFestival_EntryInvitation_ThomasAcceptsTheSelectedChicken,
+        gText_FestivalEvent_ChickenFestival_EntryInvitation_ItsFunToRootForOther,
+        gText_FestivalEvent_ChickenFestival_EntryInvitation_RickConfirmsSelectedChickenAndStartTime,
     },
 
     // Script ID: 1227
@@ -18828,7 +18828,7 @@ script_symbols
         #if defined(REGION_US)
             gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForRickKaiAndCliff,
         #elif defined(REGION_JP)
-            gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses,
+            gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles,
         #endif
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInvitesFamilyToEat,
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickIntroductionWithoutWalkingChild,

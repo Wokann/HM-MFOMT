@@ -5,7 +5,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInt
     "{Baby}と{NickName}の\r\n"
     "ために、お菓子つくったんだ。{Press}";
 
-const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses[] =
+const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles[] =
     "だぁ！！{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInvitesFamilyToEat[] =

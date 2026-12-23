@@ -52,11 +52,11 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
     {
         if (VarGet(VAR_RICK_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
         {
-            ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensUnmarriedPlayer);
+            ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailable);
         }
         else
         {
-            ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensMarriedToRick);
+            ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailableMarriedToRick);
         }
     }
     else
@@ -65,18 +65,14 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
         {
             if (VarGet(VAR_RICK_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
             {
-#if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksUnmarriedPlayer);
-#elif defined(REGION_US)
-                ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAnyMarriageState);
-#endif
+                ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable);
             }
             else
             {
 #if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksMarriedToRick);
+                ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailableMarriedToRick);
 #elif defined(REGION_US)
-                ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAnyMarriageState);
+                ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable);
 #endif
             }
         }
@@ -86,23 +82,19 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
             {
                 if (VarGet(VAR_RICK_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
-#if defined(REGION_JP)
-                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenEntryPromptUnmarriedPlayer);
-#elif defined(REGION_US)
-                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenEntryPromptAnyMarriageState);
-#endif
+                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt);
                 }
                 else
                 {
 #if defined(REGION_JP)
-                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenEntryPromptMarriedToRick);
+                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPromptMarriedToRick);
 #elif defined(REGION_US)
-                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenEntryPromptAnyMarriageState);
+                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt);
 #endif
                 }
                 CloseTalkWindow();
                 OpenTalkWindow();
-                var_0 = Show2TalkChoices(gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceEnterChicken, gText_FestivalEvent_ChickenFestival_EntryInvitation_NoThanks);
+                var_0 = Show2TalkChoices(gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceEnterChicken, gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceDeclineEntry);
                 CloseTalkWindow();
                 if (var_0 == CHOICE_OPTION_1)
                 {
@@ -155,14 +147,14 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
             {
                 if (VarGet(VAR_RICK_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
-                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_ChickenFestivalInvitationWithoutEligibleChickenUsingPlayerName);
+                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthy);
                 }
                 else
                 {
 #if defined(REGION_JP)
-                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_ChickenFestivalInvitationWithoutEligibleChickenUsingNickname);
+                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthyMarriedToRick);
 #elif defined(REGION_US)
-                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_ChickenFestivalInvitationWithoutEligibleChickenUsingPlayerName);
+                    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthy);
 #endif
                 }
             }
@@ -170,7 +162,7 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
     }
     if (var_1 == NEG(-ANIMAL_CHICKEN_SLOT_NONE))
     {
-        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_ThomasInvitesPlayerToCheerWithoutAnEligibleChicken);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_ItsFunToRootForOther);
         CloseTalkWindow();
         SetEntityFacing(ENTITY_RICK, FACING_RIGHT);
         SetEntityAnimation(ENTITY_RICK, ANIMATION_RICK_WALK);
@@ -192,7 +184,7 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
         {
             ShowTalkHeartIndicator(ENTITY_RICK);
         }
-        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_ThomasAcceptsTheSelectedChicken);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_RickConfirmsSelectedChickenAndStartTime);
         CloseTalkWindow();
         SetEntityAnimation(ENTITY_RICK, ANIMATION_RICK_WALK);
         SetEntityFacing(ENTITY_RICK, FACING_RIGHT);

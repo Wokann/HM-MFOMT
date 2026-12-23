@@ -114,7 +114,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses);
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForRickKaiAndCliff);
 #endif
@@ -140,7 +140,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses);
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForRickKaiAndCliff);
 #endif
@@ -166,7 +166,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses);
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForRickKaiAndCliff);
 #endif
@@ -196,7 +196,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses);
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForGrayDoctorWonAndGourmet);
 #endif
@@ -226,7 +226,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses);
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForGrayDoctorWonAndGourmet);
 #endif
@@ -252,7 +252,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses);
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForGrayDoctorWonAndGourmet);
 #endif
@@ -277,7 +277,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(REGION_JP)
-                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForAllSpouses);
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForGrayDoctorWonAndGourmet);
 #endif

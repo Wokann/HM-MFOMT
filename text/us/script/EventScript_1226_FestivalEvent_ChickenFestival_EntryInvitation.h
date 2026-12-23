@@ -1,4 +1,4 @@
-const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensUnmarriedPlayer[] =
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailable[] =
     "The Chicken Festival is \r\n"
     "tomorrow in Rose Square.{Press}\p"
     "We'll see who is the \r\n"
@@ -7,7 +7,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensUnmarri
     "but it seems you don't have\r\n"
     "an eligible Chicken. {Press}";
 
-const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensMarriedToRick[] =
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailableMarriedToRick[] =
     "The Chicken Festival is \r\n"
     "tomorrow in Rose Square.{Press}\p"
     "We'll see who is the \r\n"
@@ -16,7 +16,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensMarried
     "but it seems you don't have\r\n"
     "an eligible Chicken. {Press}";
 
-const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAnyMarriageState[] =
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable[] =
     "The Chicken Festival is \r\n"
     "tomorrow in Rose Square.{Press}\p"
     "We'll see who is the \r\n"
@@ -24,7 +24,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAny
     "Baby Chicks can't compete,\r\n"
     "though. It's too dangerous.{Press}";
 
-const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenEntryPromptAnyMarriageState[] =
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt[] =
     "The Chicken Festival is \r\n"
     "tomorrow in Rose Square.{Press}\p"
     "We'll see who is the \r\n"
@@ -34,14 +34,14 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChick
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceEnterChicken[] =
     "Yes, of course.";
 
-const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoThanks[] =
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceDeclineEntry[] =
     "No thanks.";
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_WillYouSelectWhichChickenYou[] =
     "Will you select which \r\n"
     "Chicken you want to compete?{Press}";
 
-const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ChickenFestivalInvitationWithoutEligibleChickenUsingPlayerName[] =
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthy[] =
     "The Chicken Festival is \r\n"
     "tomorrow in Rose Square.{Press}\p"
     "We'll see who is the \r\n"
@@ -50,12 +50,12 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ChickenFestivalIn
     "but it looks like none of \r\n"
     "your Chickens is eligible. {Press}";
 
-const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ThomasInvitesPlayerToCheerWithoutAnEligibleChicken[] =
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ItsFunToRootForOther[] =
     "It's fun to root for other\r\n"
     "Chickens, though, so you\r\n"
     "should come down anyway! {Press}";
 
-const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ThomasAcceptsTheSelectedChicken[] =
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_RickConfirmsSelectedChickenAndStartTime[] =
     "In that case, I'll bring \r\n"
     "{Var1} along now.\r\n"
     "It starts at 10 AM.{Press}";
