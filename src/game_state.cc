@@ -260,31 +260,31 @@ void GameStateSaveImage::DayUpdate()
             MarkTownCottageOwned();
             break;
         case Gotz::CONSTRUCTION_WINDOW_WITH_SHUTTERS:
-            farm.farm_house.SetWindowStyle(0);
+            farm.farm_house.SetWindowStyle(FARMHOUSE_WINDOW_STYLE_WITH_SHUTTERS);
             break;
         case Gotz::CONSTRUCTION_WINDOW_WITHOUT_SHUTTERS:
-            farm.farm_house.SetWindowStyle(1);
+            farm.farm_house.SetWindowStyle(FARMHOUSE_WINDOW_STYLE_WITHOUT_SHUTTERS);
             break;
         case Gotz::CONSTRUCTION_ROUND_WINDOW:
-            farm.farm_house.SetWindowStyle(2);
+            farm.farm_house.SetWindowStyle(FARMHOUSE_WINDOW_STYLE_ROUND);
             break;
         case Gotz::CONSTRUCTION_RED_MAILBOX:
-            farm.farm_house.SetMailboxStyle(0);
+            farm.farm_house.SetMailboxStyle(FARMHOUSE_MAILBOX_STYLE_RED);
             break;
         case Gotz::CONSTRUCTION_BLUE_MAILBOX:
-            farm.farm_house.SetMailboxStyle(1);
+            farm.farm_house.SetMailboxStyle(FARMHOUSE_MAILBOX_STYLE_BLUE);
             break;
         case Gotz::CONSTRUCTION_STRANGE_MAILBOX:
-            farm.farm_house.SetMailboxStyle(2);
+            farm.farm_house.SetMailboxStyle(FARMHOUSE_MAILBOX_STYLE_STRANGE);
             break;
         case Gotz::CONSTRUCTION_RED_DOGHOUSE:
-            farm.farm_house.SetDoghouseStyle(0);
+            farm.farm_house.SetDoghouseStyle(FARMHOUSE_DOGHOUSE_STYLE_RED);
             break;
         case Gotz::CONSTRUCTION_BLUE_DOGHOUSE:
-            farm.farm_house.SetDoghouseStyle(1);
+            farm.farm_house.SetDoghouseStyle(FARMHOUSE_DOGHOUSE_STYLE_BLUE);
             break;
         case Gotz::CONSTRUCTION_STRANGE_DOGHOUSE:
-            farm.farm_house.SetDoghouseStyle(2);
+            farm.farm_house.SetDoghouseStyle(FARMHOUSE_DOGHOUSE_STYLE_STRANGE);
             break;
         }
         npcs.gotz.FinishConstruction();

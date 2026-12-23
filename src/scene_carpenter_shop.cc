@@ -512,47 +512,47 @@ void CarpenterShopSceneCore::Run()
 
                 switch (remodel_catalog[selected_row]) {
                 case CARPENTER_WINDOW_WITH_SHUTTERS:
-                    if (save->farm.farm_house.GetWindowStyle() == 0)
+                    if (save->farm.farm_house.GetWindowStyle() == FARMHOUSE_WINDOW_STYLE_WITH_SHUTTERS)
                         same_style = true;
                     break;
 
                 case CARPENTER_WINDOW_WITHOUT_SHUTTERS:
-                    if (save->farm.farm_house.GetWindowStyle() == 1)
+                    if (save->farm.farm_house.GetWindowStyle() == FARMHOUSE_WINDOW_STYLE_WITHOUT_SHUTTERS)
                         same_style = true;
                     break;
 
                 case CARPENTER_ROUND_WINDOW:
-                    if (save->farm.farm_house.GetWindowStyle() == 2)
+                    if (save->farm.farm_house.GetWindowStyle() == FARMHOUSE_WINDOW_STYLE_ROUND)
                         same_style = true;
                     break;
 
                 case CARPENTER_RED_DOGHOUSE:
-                    if (save->farm.farm_house.GetDoghouseStyle() == 0)
+                    if (save->farm.farm_house.GetDoghouseStyle() == FARMHOUSE_DOGHOUSE_STYLE_RED)
                         same_style = true;
                     break;
 
                 case CARPENTER_BLUE_DOGHOUSE:
-                    if (save->farm.farm_house.GetDoghouseStyle() == 1)
+                    if (save->farm.farm_house.GetDoghouseStyle() == FARMHOUSE_DOGHOUSE_STYLE_BLUE)
                         same_style = true;
                     break;
 
                 case CARPENTER_STRANGE_DOGHOUSE:
-                    if (save->farm.farm_house.GetDoghouseStyle() == 2)
+                    if (save->farm.farm_house.GetDoghouseStyle() == FARMHOUSE_DOGHOUSE_STYLE_STRANGE)
                         same_style = true;
                     break;
 
                 case CARPENTER_RED_MAILBOX:
-                    if (save->farm.farm_house.GetMailboxStyle() == 0)
+                    if (save->farm.farm_house.GetMailboxStyle() == FARMHOUSE_MAILBOX_STYLE_RED)
                         same_style = true;
                     break;
 
                 case CARPENTER_BLUE_MAILBOX:
-                    if (save->farm.farm_house.GetMailboxStyle() == 1)
+                    if (save->farm.farm_house.GetMailboxStyle() == FARMHOUSE_MAILBOX_STYLE_BLUE)
                         same_style = true;
                     break;
 
                 case CARPENTER_STRANGE_MAILBOX:
-                    if (save->farm.farm_house.GetMailboxStyle() == 2)
+                    if (save->farm.farm_house.GetMailboxStyle() == FARMHOUSE_MAILBOX_STYLE_STRANGE)
                         same_style = true;
                     break;
                 }

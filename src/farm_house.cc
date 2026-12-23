@@ -13,9 +13,9 @@ u16 const gFarmHouseBedXPositions[3] = {
 
 FarmHouse::FarmHouse()
     : upgrade_level(FARMHOUSE_UPGRADE_ORIGINAL),
-      window_style(0),
-      mailbox_style(0),
-      doghouse_style(0),
+      window_style(FARMHOUSE_WINDOW_STYLE_WITH_SHUTTERS),
+      mailbox_style(FARMHOUSE_MAILBOX_STYLE_RED),
+      doghouse_style(FARMHOUSE_DOGHOUSE_STYLE_RED),
       has_bathroom(false),
       has_fridge(false),
       has_shelf(false),

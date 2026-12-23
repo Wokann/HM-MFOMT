@@ -34,9 +34,9 @@
 #include "gbaio.h"
 #include <string.h>
 
-extern u8 const gFarmMailboxStylePaletteBanks[3];
-extern u8 const gFarmDoghouseStylePaletteBanks[3];
-extern u8 const gFarmWinterMailboxStylePaletteBanks[3];
+extern u8 const gFarmMailboxStylePaletteBanks[FARMHOUSE_MAILBOX_STYLE_COUNT];
+extern u8 const gFarmDoghouseStylePaletteBanks[FARMHOUSE_DOGHOUSE_STYLE_COUNT];
+extern u8 const gFarmWinterMailboxStylePaletteBanks[FARMHOUSE_MAILBOX_STYLE_COUNT];
 
 EXTERN_C
 void ResetSavedMapTree(SavedMapTree * tree, u32 first_tile_index, u32 first_palette_index);
@@ -578,7 +578,7 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
             save->farm.farm_house.GetMailboxStyle(), queue);
         for (mailbox_y = 6; mailbox_y <= 8; ++mailbox_y) {
             for (u32 x = 34; x <= 35; ++x) {
-                u8 styles[3];
+                u8 styles[FARMHOUSE_MAILBOX_STYLE_COUNT];
                 memcpy(styles, gFarmMailboxStylePaletteBanks, sizeof(styles));
                 u32 tile = mailbox_y * GetMapData(map_data_id)->width + x;
                 WorldMapBgTile * target = tile_layers[1] + tile;
@@ -592,7 +592,7 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
             save->farm.farm_house.GetDoghouseStyle(), queue);
         for (doghouse_y = 7; doghouse_y <= 10; ++doghouse_y) {
             for (u32 x = 49; x <= 51; ++x) {
-                u8 styles[3];
+                u8 styles[FARMHOUSE_DOGHOUSE_STYLE_COUNT];
                 memcpy(styles, gFarmDoghouseStylePaletteBanks, sizeof(styles));
                 u32 tile = doghouse_y * GetMapData(map_data_id)->width + x;
                 WorldMapBgTile * target = tile_layers[1] + tile;
@@ -615,7 +615,7 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
             save->farm.farm_house.GetMailboxStyle(), queue);
         for (winter_mailbox_y = 6; winter_mailbox_y <= 8; ++winter_mailbox_y) {
             for (u32 x = 34; x <= 35; ++x) {
-                u8 styles[3];
+                u8 styles[FARMHOUSE_MAILBOX_STYLE_COUNT];
                 memcpy(styles, gFarmWinterMailboxStylePaletteBanks, sizeof(styles));
                 u32 tile = winter_mailbox_y * GetMapData(map_data_id)->width + x;
                 WorldMapBgTile * target = tile_layers[1] + tile;
@@ -629,7 +629,7 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
             save->farm.farm_house.GetDoghouseStyle(), queue);
         for (u32 winter_doghouse_y = 7; winter_doghouse_y <= 10; ++winter_doghouse_y) {
             for (u32 x = 49; x <= 51; ++x) {
-                u8 styles[3];
+                u8 styles[FARMHOUSE_DOGHOUSE_STYLE_COUNT];
                 memcpy(styles, gFarmDoghouseStylePaletteBanks, sizeof(styles));
                 u32 tile = winter_doghouse_y * GetMapData(map_data_id)->width + x;
                 WorldMapBgTile * target = tile_layers[1] + tile;
