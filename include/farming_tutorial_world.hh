@@ -1,6 +1,7 @@
 #ifndef FARMING_TUTORIAL_WORLD_HH
 #define FARMING_TUTORIAL_WORLD_HH
 
+#include "constants/entities.h"
 #include "game_object.hh"
 #include "world_runtime.hh"
 #include "entity_actor.hh"
@@ -65,7 +66,9 @@ struct FarmingTutorialActor : AActorEntity {
 
     virtual EntityVisualController * CreateVisualController()
     {
-        return new EntitySpriteController(this, 5, 0x1B, 1, 0, 0, false);
+        return new EntitySpriteController(this, 5, 0x1B,
+            ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
+            ACTOR_SPRITE_PRIORITY_UNIFORM, false);
     }
 };
 

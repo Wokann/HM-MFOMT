@@ -1486,7 +1486,7 @@ static inline u32 GetHarvestSpriteEffectIndex(AActorEntity const * entity)
 HarvestSpriteController::HarvestSpriteController(AActorEntity * entity)
     : EntitySpriteController(entity, 3,
           gHarvestSpritePaletteKinds[GetHarvestSpriteEffectIndex(entity)],
-          ENTITY_AUX_RENDER_SMALL_ANIMAL, 4, 0, false),
+          ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_LOW, ACTOR_SPRITE_PRIORITY_UNIFORM, false),
       effect_sprite(entity->GetGameObject()->GetActorAnimationArchive(),
           gHarvestSpriteEffectAnimations[GetHarvestSpriteEffectIndex(entity)],
           entity->GetGameObject(), 2,

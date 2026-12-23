@@ -314,7 +314,9 @@ u32 SouthTownRoamingNpc1::SelectNextBehavior()
 
 EntityVisualController * SouthTownRoamingNpc1::CreateVisualController()
 {
-    return new EntitySpriteController(this, 2, 9, 0, 7, 0, false);
+    return new EntitySpriteController(this, 2, 9,
+        ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_CHICKEN,
+        ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
 
 void SouthTownRoamingNpc1::ResetLocation()
@@ -374,7 +376,9 @@ u32 SouthTownRoamingNpc2::SelectNextBehavior()
 
 EntityVisualController * SouthTownRoamingNpc2::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 12, 2, 12, 0, false);
+    return new EntitySpriteController(this, 4, 12,
+        ENTITY_AUX_RENDER_LIVESTOCK, ENTITY_EFFECT_OFFSET_COW,
+        ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
 
 void SouthTownRoamingNpc2::ResetLocation()
@@ -434,7 +438,9 @@ u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
 
 EntityVisualController * YodelRanchHouseRoamingNpc::CreateVisualController()
 {
-    return new EntitySpriteController(this, 2, 27, 0, 8, 0, false);
+    return new EntitySpriteController(this, 2, 27,
+        ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_DOG,
+        ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
 
 void YodelRanchHouseRoamingNpc::ResetLocation()
@@ -493,7 +499,9 @@ u32 InnSecondFloorRoamingNpc::SelectNextBehavior()
 
 EntityVisualController * InnSecondFloorRoamingNpc::CreateVisualController()
 {
-    return new EntitySpriteController(this, 2, 27, 0, 8, 0, false);
+    return new EntitySpriteController(this, 2, 27,
+        ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_DOG,
+        ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
 
 void InnSecondFloorRoamingNpc::ResetLocation()

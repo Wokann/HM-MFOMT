@@ -285,7 +285,9 @@ WildDogActor::~WildDogActor()
 
 EntityVisualController * WildDogActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 2, 27, 0, 8, 0, false);
+    return new EntitySpriteController(this, 2, 27,
+        ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_DOG,
+        ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
 
 void WildDogActor::PauseMovement(u32 frames)

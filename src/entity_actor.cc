@@ -410,7 +410,8 @@ Box ScriptVisualEffectActor::GetBox() const
 }
 
 DefaultEntitySpriteController::DefaultEntitySpriteController(AActorEntity * entity)
-    : EntitySpriteController(entity, 6, 0x20, ENTITY_AUX_RENDER_DEFAULT, 0, 0, false)
+    : EntitySpriteController(entity, 6, 0x20, ENTITY_AUX_RENDER_DEFAULT,
+          ENTITY_EFFECT_OFFSET_DEFAULT, ACTOR_SPRITE_PRIORITY_UNIFORM, false)
 {
 }
 

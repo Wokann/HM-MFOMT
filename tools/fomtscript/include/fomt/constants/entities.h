@@ -1,12 +1,7 @@
 #ifndef GUARD_CONSTANTS_ENTITIES_H
 #define GUARD_CONSTANTS_ENTITIES_H
 
-/* Runtime entity facing values are shared by all four targets. The mapping is
- * confirmed by entrance, bed, and scripted-movement call sites: 0 faces down,
- * 1 up, 2 left, and 3 right.
- *
- * 四个目标版本共用运行时实体朝向值。入口、床铺及脚本移动调用点共同确认：
- * 0 向下、1 向上、2 向左、3 向右。 */
+/* Actor facing and directional offset columns. 角色朝向与偏移表列号。 */
 enum FacingDirection
 {
     FACING_DOWN = 0,
@@ -15,16 +10,7 @@ enum FacingDirection
     FACING_RIGHT = 3,
 };
 
-/* Open integer movement-speed domain used by MoveEntityXTo and MoveEntityYTo.
- * The native wrappers convert the argument to signed Q16.16, so these names
- * express exact pixels per frame rather than invented slow/normal/fast modes.
- * Vanilla scripts use 1, 2, 3, and 5; 4 is included because the physical
- * domain is continuous. Other integer speeds remain valid as original values.
- *
- * MoveEntityXTo 与 MoveEntityYTo 使用的开放整数移动速度域。原生包装函数会把
- * 参数转换成有符号 Q16.16，因此这些名称表达精确的每帧像素数，而不是虚构的
- * 慢／普通／快三档。原版脚本使用 1、2、3、5；由于物理域连续，这里也列出 4。
- * 其他整数速度仍可直接使用原始数值。 */
+/* Whole pixels per frame. 每帧移动的整像素数。 */
 enum EntityMoveSpeed
 {
     ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME = 1,
@@ -34,14 +20,7 @@ enum EntityMoveSpeed
     ENTITY_MOVE_SPEED_5_PIXELS_PER_FRAME = 5,
 };
 
-/* Open signed Q16.16 movement-speed domain used by the Raw movement
- * callables. The half-pixel value is used by all four vanilla script sets;
- * the whole-pixel values document the exact fixed-point equivalents and may
- * be used without changing emitted bytes. Other Q16.16 values remain valid.
- *
- * Raw 移动 callable 使用的开放有符号 Q16.16 速度域。四套原版脚本均使用每帧
- * 半像素；整像素常量记录其精确的定点等价值，使用后不会改变编译字节。其他
- * Q16.16 数值仍然有效。 */
+/* Signed Q16.16 pixels per frame. 每帧移动的像素数，使用有符号 Q16.16 定点数。 */
 enum EntityMoveSpeedQ16
 {
     ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME = 0x00008000,
@@ -52,22 +31,7 @@ enum EntityMoveSpeedQ16
     ENTITY_MOVE_SPEED_Q16_5_PIXELS_PER_FRAME = 0x00050000,
 };
 
-/* Camera-pan speed values observed across all four retail script sets. The
- * native field controller consumes this as an integer movement quantity, not
- * as an ordinal slow/normal/fast selector. Values 1, 2, and 5 are named here
- * because they are physically present; the compiler preserves unlisted
- * integers, but this does not establish safe native behavior for every value.
- * The controller divides integer distance by speed to obtain an update count,
- * then derives Q16.16 axis increments; rounding prevents an exact constant
- * pixels-per-update guarantee. Zero uses one. Names retain numeric magnitude
- * rather than implying visual speed presets or an exact displacement.
- *
- * 四套原版脚本中实际出现的镜头平移速度值。原生场景控制器把它作为整数移动量
- * 使用，而不是慢／普通／快三档的序号选择器。这里为物理出现的 1、2、5 建立
- * 名称；编译器保留未列出的整数，但这不代表所有值的原生行为均已确认安全。
- * 控制器以整数距离除以速度求出更新次数，再计算 Q16.16 轴向增量；取整使其
- * 无法保证每次更新精确移动固定像素数。0 按 1 处理。名称保留数值大小，不将其
- * 描述为视觉速度档位，也不承诺精确位移。 */
+/* Camera speed determines the number of updates. 镜头速度用于计算移动所需的更新次数。 */
 enum CameraMoveSpeed
 {
     CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE = 1,
@@ -75,23 +39,7 @@ enum CameraMoveSpeed
     CAMERA_MOVE_SPEED_NOMINAL_5_PIXELS_PER_UPDATE = 5,
 };
 
-/* Default entity OBJ priorities, not seating-state values. The actor renderer
- * reads byte +0x21, masks it with 3 and repeats the pair four times before
- * passing it to the shared OBJ renderer. Verified read paths: FoMT-US
- * 0x080327D4, FoMT-JP 0x08032568, MFoMT-US 0x08032B90, MFoMT-JP 0x08032A04.
- * Lower values have higher priority relative to backgrounds. The semantic
- * HIGHEST/HIGH/LOW/LOWEST names describe this four-value hardware ordering;
- * replaced numbered semantic spellings are not accepted.
- * Visual-controller modes 1/2 can replace this with mappings 0x19/0x1A. Tea-party use of 1/2 is
- * occlusion control, not evidence of a general seated/released state machine.
- *
- * 实体默认 OBJ 显示优先级，不是就座状态。绘制端读取角色 +0x21 字节，与 3
- * 相与后将该两位值重复四次，交给共享 OBJ 绘制函数。四版读取入口分别为
- * FoMT-US 0x080327D4、FoMT-JP 0x08032568、MFoMT-US 0x08032B90、
- * MFoMT-JP 0x08032A04。数值越小，相对背景的优先级越高；
- * HIGHEST/HIGH/LOW/LOWEST 表示这四级硬件顺序；已替换的编号语义名不再接受。
- * 视觉控制器模式 1/2 可以用 0x19/0x1A 映射覆盖此值。茶会使用 1/2 是遮挡控制，
- * 并非通用就座状态机。 */
+/* OBJ priority relative to backgrounds. 精灵相对背景的显示优先级。 */
 enum EntitySpritePriority
 {
     ENTITY_SPRITE_PRIORITY_HIGHEST = 0,
@@ -100,20 +48,7 @@ enum EntitySpritePriority
     ENTITY_SPRITE_PRIORITY_LOWEST = 3,
 };
 
-/* Auxiliary render-component profiles assigned to temporary event entities.
- * The native renderer maps values 0, 1, and 2 to visual-controller components
- * 0, 1, and 2; value 3 skips the auxiliary render call. Native constructors
- * establish profile 1 as the default. Across all four retail script sets,
- * profile 0 is used only for chickens and dogs, profile 2 only for cows,
- * sheep, and horses, and profile 3 only for human or Harvest Goddess actors.
- * These animal labels describe proven script usage, while the enum name keeps
- * the underlying rendering effect explicit.
- *
- * 临时事件实体使用的辅助渲染组件配置。原生渲染器把值 0、1、2 分别映射到
- * 视觉控制器组件 0、1、2，值 3 则跳过辅助渲染调用；原生构造器证明配置 1 是
- * 默认配置。四套原版脚本中，配置 0 只用于鸡和狗，配置 2 只用于牛、羊和马，
- * 配置 3 只用于人物或女神角色。这些动物名称描述的是已经证实的脚本用途，
- * 枚举类型名则明确保留该字段真实的渲染作用。 */
+/* Select an auxiliary sprite or disable it. 选择辅助图形或关闭绘制。 */
 enum EntityAuxRenderProfile
 {
     ENTITY_AUX_RENDER_SMALL_ANIMAL = 0,
@@ -122,8 +57,16 @@ enum EntityAuxRenderProfile
     ENTITY_AUX_RENDER_DISABLED = 3,
 };
 
+/* Rows of gEntitySpriteEffectOffsets. Walking children and Harvest Sprites share the low row.
+ * 角色特效偏移表的行号。会走路的孩子与小精灵共用低位偏移。 */
 enum EntityEffectOffsetKind
 {
+    ENTITY_EFFECT_OFFSET_DEFAULT = 0,
+    ENTITY_EFFECT_OFFSET_CHILD = 1,
+    ENTITY_EFFECT_OFFSET_HIGH = 2,
+    ENTITY_EFFECT_OFFSET_BARLEY = 3,
+    ENTITY_EFFECT_OFFSET_LOW = 4,
+    ENTITY_EFFECT_OFFSET_DOWN_ONLY = 5,
     ENTITY_EFFECT_OFFSET_SMALL_ANIMAL = 6,
     ENTITY_EFFECT_OFFSET_CHICKEN = 7,
     ENTITY_EFFECT_OFFSET_DOG = 8,
@@ -136,25 +79,7 @@ enum EntityEffectOffsetKind
     ENTITY_EFFECT_OFFSET_HORSE = 15,
 };
 
-/* Entity emote-bubble animation IDs shared by all four targets. Callable
- * 0x011 forwards this value unchanged to the entity's emote DefinedSprite;
- * FOMT-DOC identifies that resource, and equivalent US/JP scripts in both game
- * families establish the meanings used below. Although ID 8 is unused by all
- * four vanilla script sets, its physical animation is now independently bound
- * and decoded in every ROM: animation 8 uses frames 23, 20, 21, 22, 21, 20,
- * whose identical graphics show a blank lead-in followed by one, two and three
- * `Z` sleep marks. This confirms SLEEP without relying on the community label.
- * HEART corrects the source
- * catalog's `Hearth` typo, with the heart-event call sites as the primary
- * evidence for the corrected meaning.
- *
- * 四个目标版本共用的实体表情气泡动画 ID。callable 0x011 会把该值原样交给
- * 实体的 emote DefinedSprite；FOMT-DOC 确认资源身份，男女版 US/JP 的对应脚本
- * 则证实下列已命名成员的含义。ID 8 虽未被四套原版脚本使用，但现已在每套 ROM
- * 中独立绑定并解码其物理动画：动画 8 依次使用帧 23、20、21、22、21、20，
- * 四版一致的图形从空白引入帧逐步显示一、二、三个 `Z` 睡眠符号。因此 SLEEP
- * 不再依赖社区标签。HEART 修正来源目录中的 `Hearth` 拼写错误，
- * 其主要依据是实际爱心事件调用点。 */
+/* Emote bubble animations. 角色表情气泡动画。 */
 enum EntityEmoteId
 {
     ENTITY_EMOTE_ANGRY = 0,
@@ -170,38 +95,8 @@ enum EntityEmoteId
     ENTITY_EMOTE_BAD = 10,
 };
 
-/* Entity slots 70-73 form a reusable four-slot visual-effect group. MFoMT
- * uses all four for the farmhouse mirror transformation, the opening-event
- * transformation and a New Year's nightmare; FoMT also reuses slot 70 for
- * Harvest Goddess appearance effects. Their stable meaning is therefore the
- * script-local effect slot, not any one event or character.
- *
- * 实体槽 70-73 构成可复用的四槽视觉特效组。MFoMT 在农舍镜子换装、开场事件
- * 变身以及新年噩梦中都会使用全部四槽；FoMT 还会把槽 70 用于女神出现特效。
- * 因而其稳定语义是“脚本局部特效槽”，不能绑定到某个单独事件或人物。 */
-
-/* Slots 94-97 are private actors of the crop and animal-care tutorials in all
- * four ROMs. Slot 94 consistently uses player animations; slots 95 and 96 are
- * the two adult chicken/cow/sheep demonstrations, and slot 97 is the
- * chick/calf/lamb demonstration. The animal names therefore describe the
- * slots' roles rather than one species.
- *
- * 四套 ROM 的种植及动物照料教程均把 94-97 用作教程私有演员。槽 94 始终使用
- * 主角动画；槽 95、96 分别演示两只成年鸡／牛／羊，槽 97 演示雏鸡／牛犊／
- * 羔羊。因此动物槽名称表示其教程角色，而不是绑定某一种动物。 */
-
-/* Runtime entity 75 is the persistent ball actor. Across all four targets it
- * can occupy arbitrary maps, contributes an occupied rectangle when carried
- * into a generated mine floor, and is moved beside the basket and farm dog
- * when a festival reuses the current map. This behavior uniquely matches the
- * movable ITEM_ARTICLE_BALL in the complete article domain.
- *
- * 运行时实体 75 是持久化的球实体。四个目标中它都能位于任意地图；被带进矿层
- * 时会向随机矿层生成器提供占用矩形；节日复用当前地图时又会被移到篮子和农场狗
- * 旁边。该行为在完整物品域中唯一对应可移动的 ITEM_ARTICLE_BALL。 */
-
-/* NPCs use the same IDs for their scene objects and character records.
- * Slot 34 names the visiting cook Lou (Ruby in the earlier English link games). */
+/* NPC IDs double as character IDs. Slots 70-73 are shared script effects.
+ * NPC 编号与人物表一致，70 到 73 号为各事件共用的特效槽。 */
 enum EntityId
 {
     ENTITY_PLAYER = 0,

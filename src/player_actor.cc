@@ -2415,7 +2415,7 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
 
 PlayerSpriteController::PlayerSpriteController(PlayerActor * player)
     : EntitySpriteController(player, 6, gPlayerSpritePaletteKinds, 3,
-          ENTITY_AUX_RENDER_DEFAULT, 0, 1, true),
+          ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT, ACTOR_SPRITE_PRIORITY_FARM_INNER, true),
       held_actor_sprite(player->game_object->GetObjectIconArchive(), 0, player->GetGameObject(), 2, 1, false),
       footprints(), palette_refresh_requested(0)
 {
@@ -2823,7 +2823,8 @@ void FarmingTutorialPlayer::UseHeldItem()
 
 FarmingTutorialPlayerSpriteController::FarmingTutorialPlayerSpriteController(AActorEntity * entity)
     : EntitySpriteController(entity, 6, gFarmingTutorialPlayerSpritePaletteKinds,
-          3, ENTITY_AUX_RENDER_DEFAULT, 0, 0, true),
+          3, ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
+          ACTOR_SPRITE_PRIORITY_UNIFORM, true),
       resource_sprite(entity->game_object->GetObjectIconArchive(), 0, entity->GetGameObject(),
           2, 1, false),
       resource_index(0xFFFF)
