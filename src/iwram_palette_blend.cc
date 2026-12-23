@@ -15,14 +15,17 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
     AlignedColor * const end = destination + PLTT_SIZE_4BPP / sizeof(*destination);
 
     u32 upper_red_blue = RGB(31, 0, 31) << 16;
-    // Keep the shifted mask in r4 so both weights stay in their original registers.
-    register u32 const lower_red_blue asm("r4") = upper_red_blue >> 16;
+    // Replicate the red and blue fields before extracting the low halfword.
+    u32 const paired_red_blue = upper_red_blue + (upper_red_blue >> 16);
+    u32 const lower_red_blue = static_cast<u16>(paired_red_blue);
     u32 const lower_green = RGB(0, 31, 0);
     u32 const upper_green = lower_green << 16;
+
 
     AlignedColor * output = destination;
     AlignedColor const * primary = first;
     AlignedColor const * secondary = second;
+
 
     // Each iteration blends two RGB555 colors. Keep the packed channel
     // carries and read both input pairs before storing the output.
@@ -45,22 +48,28 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         scratch = first_pair & upper_red_blue;
         u32 first_channels = (first_pair & upper_green) | (scratch >> 16);
 
-        component = packed_pair & lower_red_blue;
-        component |= (packed_pair & lower_green) << 16;
-        scratch = component * second_weight;
+        // The two single-pass scopes keep the low mask live across both color calculations.
+        do {
+            component = packed_pair & lower_red_blue;
+            component |= (packed_pair & lower_green) << 16;
+            scratch = component * second_weight;
 
-        weighted_sum += first_channels * first_weight;
+            weighted_sum += first_channels * first_weight;
 
-        component = first_pair & lower_red_blue;
-        first_pair &= lower_green;
-        first_channels = component | (first_pair << 16);
+            component = first_pair & lower_red_blue;
+            first_pair &= lower_green;
+            first_channels = component | (first_pair << 16);
+        } while (0);
 
         packed_pair = (weighted_sum << 11) & upper_red_blue;
         packed_pair |= (weighted_sum >> 5) & upper_green;
 
         weighted_sum = first_channels * first_weight + scratch;
-        scratch = (weighted_sum >> 5) & lower_red_blue;
-        packed_pair |= scratch | ((weighted_sum >> 21) & lower_green);
+        // The second scope keeps the low mask in place for the final packing step.
+        do {
+            scratch = (weighted_sum >> 5) & lower_red_blue;
+            packed_pair |= scratch | ((weighted_sum >> 21) & lower_green);
+        } while (0);
 
         transfer = packed_pair;
         memcpy(output, &transfer, sizeof(transfer));
