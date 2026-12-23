@@ -77,6 +77,7 @@ GameEventState::GameEventState(GameEventState const & other)
     unknown_slot_115 = other.unknown_slot_115;
     doctor_yellow_heart_event_choice = other.doctor_yellow_heart_event_choice;
     doctor_nickname_event_state = other.doctor_nickname_event_state;
+
     rick_karen_wedding_attendance_deferred = other.rick_karen_wedding_attendance_deferred;
     rick_karen_wedding_missed = other.rick_karen_wedding_missed;
     popuri_kai_wedding_attendance_deferred = other.popuri_kai_wedding_attendance_deferred;
@@ -87,6 +88,7 @@ GameEventState::GameEventState(GameEventState const & other)
     mary_gray_wedding_missed = other.mary_gray_wedding_missed;
     elli_doctor_wedding_attendance_deferred = other.elli_doctor_wedding_attendance_deferred;
     elli_doctor_wedding_missed = other.elli_doctor_wedding_missed;
+
     tv_shopping_refrigerator_delivery_state = other.tv_shopping_refrigerator_delivery_state;
     tv_shopping_shelf_delivery_state = other.tv_shopping_shelf_delivery_state;
     tv_shopping_kitchen_delivery_state = other.tv_shopping_kitchen_delivery_state;
@@ -103,6 +105,7 @@ GameEventState::GameEventState(GameEventState const & other)
     tv_shopping_power_berry_delivery_state = other.tv_shopping_power_berry_delivery_state;
     tv_shopping_mirror_delivery_state = other.tv_shopping_mirror_delivery_state;
     tv_shopping_clock_delivery_state = other.tv_shopping_clock_delivery_state;
+
     kai_anniversary_event_state = other.kai_anniversary_event_state;
     kai_anniversary_morning_reminder_state = other.kai_anniversary_morning_reminder_state;
     cliff_anniversary_event_state = other.cliff_anniversary_event_state;
@@ -153,6 +156,7 @@ GameEventState::GameEventState(GameEventState const & other)
     doctor_child_injury_event_state = other.doctor_child_injury_event_state;
     rick_child_injury_event_state = other.rick_child_injury_event_state;
     gray_child_injury_event_state = other.gray_child_injury_event_state;
+
     barley_foal_offer_event_state = other.barley_foal_offer_event_state;
     barley_horse_year_evaluation_event_state = other.barley_horse_year_evaluation_event_state;
     festival_horse_race_power_berry_obtained = other.festival_horse_race_power_berry_obtained;
@@ -170,7 +174,8 @@ GameEventState::GameEventState(GameEventState const & other)
     karen_comforts_lonely_rick_event_state = other.karen_comforts_lonely_rick_event_state;
     popuri_asks_kai_for_necklace_event_state = other.popuri_asks_kai_for_necklace_event_state;
     popuri_plans_lillia_birthday_gift_event_state = other.popuri_plans_lillia_birthday_gift_event_state;
-    barley_and_doug_discuss_joannas_phone_call_event_state = other.barley_and_doug_discuss_joannas_phone_call_event_state;
+    barley_and_doug_discuss_joannas_phone_call_event_state =
+        other.barley_and_doug_discuss_joannas_phone_call_event_state;
     unknown_003 = other.unknown_003;
     unknown_004 = other.unknown_004;
     may_phone_call_with_joanna_event_state = other.may_phone_call_with_joanna_event_state;
@@ -186,7 +191,8 @@ GameEventState::GameEventState(GameEventState const & other)
     told_carter_about_grape_harvest_job = other.told_carter_about_grape_harvest_job;
     cliff_permanent_winery_job_event_state = other.cliff_permanent_winery_job_event_state;
     cliff_winery_employment_status = other.cliff_winery_employment_status;
-    duke_and_manna_missing_juice_argument_event_state = other.duke_and_manna_missing_juice_argument_event_state;
+    duke_and_manna_missing_juice_argument_event_state =
+        other.duke_and_manna_missing_juice_argument_event_state;
     manna_flatters_jeff_event_state = other.manna_flatters_jeff_event_state;
     basil_letter_advice_event_state = other.basil_letter_advice_event_state;
     basil_letter_advice_choice = other.basil_letter_advice_choice;
@@ -196,8 +202,11 @@ GameEventState::GameEventState(GameEventState const & other)
     anna_cooking_lesson_event_state = other.anna_cooking_lesson_event_state;
     anna_cooking_lessons_completed_count = other.anna_cooking_lessons_completed_count;
     mary_and_gray_book_and_health_event_state = other.mary_and_gray_book_and_health_event_state;
-    mary_married_life_and_writing_event_state = static_cast<u8>(other.mary_married_life_and_writing_event_state);
-    farm_introduction_and_shipping_tutorial_state = static_cast<u8>(other.farm_introduction_and_shipping_tutorial_state);
+    mary_married_life_and_writing_event_state =
+        static_cast<u8>(other.mary_married_life_and_writing_event_state);
+
+    farm_introduction_and_shipping_tutorial_state =
+        static_cast<u8>(other.farm_introduction_and_shipping_tutorial_state);
     thomas_random_item_request_event_state = other.thomas_random_item_request_event_state;
     thomas_random_item_requested_item_index = other.thomas_random_item_requested_item_index;
     thomas_random_item_request_choice = other.thomas_random_item_request_choice;
@@ -215,16 +224,23 @@ GameEventState::GameEventState(GameEventState const & other)
     elli_and_stu_play_together_event_state = other.elli_and_stu_play_together_event_state;
     won_offers_to_buy_jeffs_painting_event_state = other.won_offers_to_buy_jeffs_painting_event_state;
     jeff_and_sasha_store_credit_lesson_event_state = other.jeff_and_sasha_store_credit_lesson_event_state;
-    manna_ajas_departure_advice_from_friends_event_state = other.manna_ajas_departure_advice_from_friends_event_state;
-    lillia_and_sasha_reminisce_about_jeffs_marriage_event_state = other.lillia_and_sasha_reminisce_about_jeffs_marriage_event_state;
+    manna_ajas_departure_advice_from_friends_event_state =
+        other.manna_ajas_departure_advice_from_friends_event_state;
+    lillia_and_sasha_reminisce_about_jeffs_marriage_event_state =
+        other.lillia_and_sasha_reminisce_about_jeffs_marriage_event_state;
     karen_and_duke_drinking_contest_event_state = other.karen_and_duke_drinking_contest_event_state;
-    won_and_karen_first_meeting_at_zacks_house_event_state = other.won_and_karen_first_meeting_at_zacks_house_event_state;
-    doctor_reflects_on_parents_and_medical_calling_event_state = other.doctor_reflects_on_parents_and_medical_calling_event_state;
+    won_and_karen_first_meeting_at_zacks_house_event_state =
+        other.won_and_karen_first_meeting_at_zacks_house_event_state;
+    doctor_reflects_on_parents_and_medical_calling_event_state =
+        other.doctor_reflects_on_parents_and_medical_calling_event_state;
     jeff_blood_type_correction_event_state = other.jeff_blood_type_correction_event_state;
-    elli_studies_medicine_for_ellens_legs_event_state = other.elli_studies_medicine_for_ellens_legs_event_state;
+    elli_studies_medicine_for_ellens_legs_event_state =
+        other.elli_studies_medicine_for_ellens_legs_event_state;
     elli_treats_stus_cold_event_state = other.elli_treats_stus_cold_event_state;
-    carter_confessional_dream_predicts_good_fortune_event_state = other.carter_confessional_dream_predicts_good_fortune_event_state;
-    carter_church_back_door_mushroom_secret_event_state = other.carter_church_back_door_mushroom_secret_event_state;
+    carter_confessional_dream_predicts_good_fortune_event_state =
+        other.carter_confessional_dream_predicts_good_fortune_event_state;
+    carter_church_back_door_mushroom_secret_event_state =
+        other.carter_church_back_door_mushroom_secret_event_state;
     player_sneaks_past_sleeping_carter_event_state = other.player_sneaks_past_sleeping_carter_event_state;
     cliff_collapses_in_snow_event_state = other.cliff_collapses_in_snow_event_state;
     cliff_collapse_followup_event_state = other.cliff_collapse_followup_event_state;
@@ -234,9 +250,12 @@ GameEventState::GameEventState(GameEventState const & other)
     doug_and_duke_argument_event_state = other.doug_and_duke_argument_event_state;
     doug_and_duke_argument_choice = other.doug_and_duke_argument_choice;
     ann_gives_doug_birthday_present_event_state = other.ann_gives_doug_birthday_present_event_state;
-    ann_and_cliff_sibling_comparison_argument_event_state = other.ann_and_cliff_sibling_comparison_argument_event_state;
-    popuri_brings_customers_to_kais_beach_cafe_event_state = other.popuri_brings_customers_to_kais_beach_cafe_event_state;
+    ann_and_cliff_sibling_comparison_argument_event_state =
+        other.ann_and_cliff_sibling_comparison_argument_event_state;
+    popuri_brings_customers_to_kais_beach_cafe_event_state =
+        other.popuri_brings_customers_to_kais_beach_cafe_event_state;
     kai_returns_for_summer_event_state = other.kai_returns_for_summer_event_state;
+
     kai_return_greeting_event_state = other.kai_return_greeting_event_state;
     kai_leaves_after_summer_event_state = other.kai_leaves_after_summer_event_state;
     gotz_loses_motivation_event_state = other.gotz_loses_motivation_event_state;
@@ -245,7 +264,8 @@ GameEventState::GameEventState(GameEventState const & other)
     gotz_and_harris_patrol_discussion_event_state = other.gotz_and_harris_patrol_discussion_event_state;
     zack_visits_sick_lillia_event_state = other.zack_visits_sick_lillia_event_state;
     zack_gives_fishing_rod_event_state = other.zack_gives_fishing_rod_event_state;
-    zack_congratulates_catching_every_fish_event_state = other.zack_congratulates_catching_every_fish_event_state;
+    zack_congratulates_catching_every_fish_event_state =
+        other.zack_congratulates_catching_every_fish_event_state;
     won_introduction_event_state = other.won_introduction_event_state;
     won_apple_challenge_event_state = other.won_apple_challenge_event_state;
     won_vase_purchase_event_state = other.won_vase_purchase_event_state;
@@ -257,8 +277,10 @@ GameEventState::GameEventState(GameEventState const & other)
     unknown_010 = other.unknown_010;
     unknown_011 = other.unknown_011;
     harvest_sprite_tea_party_event_state = other.harvest_sprite_tea_party_event_state;
+
     harvest_goddess_first_offering_event_state = other.harvest_goddess_first_offering_event_state;
-    harvest_goddess_ten_offerings_matchmaking_event_state = other.harvest_goddess_ten_offerings_matchmaking_event_state;
+    harvest_goddess_ten_offerings_matchmaking_event_state =
+        other.harvest_goddess_ten_offerings_matchmaking_event_state;
     harvest_goddess_chosen_as_favorite_value = other.harvest_goddess_chosen_as_favorite_value;
     harvest_goddess_ten_offerings_power_berry_state = other.harvest_goddess_ten_offerings_power_berry_state;
     harvest_goddess_jewel_exchange_state = other.harvest_goddess_jewel_exchange_state;
@@ -281,6 +303,7 @@ GameEventState::GameEventState(GameEventState const & other)
     shooting_star_wish_event_state = other.shooting_star_wish_event_state;
     unknown_016 = other.unknown_016;
     unknown_017 = other.unknown_017;
+
     achievement_walked_10000_steps_state = other.achievement_walked_10000_steps_state;
     achievement_walked_100000_steps_state = other.achievement_walked_100000_steps_state;
     achievement_walked_1000000_steps_state = other.achievement_walked_1000000_steps_state;
@@ -304,8 +327,10 @@ GameEventState::GameEventState(GameEventState const & other)
     achievement_reached_spring_mine_b100_state = other.achievement_reached_spring_mine_b100_state;
     achievement_reached_spring_mine_b200_state = other.achievement_reached_spring_mine_b200_state;
     achievement_reached_spring_mine_bottom_state = other.achievement_reached_spring_mine_bottom_state;
-    achievement_collected_every_spring_mine_item_state = other.achievement_collected_every_spring_mine_item_state;
+    achievement_collected_every_spring_mine_item_state =
+        other.achievement_collected_every_spring_mine_item_state;
     achievement_collected_every_lake_mine_item_state = other.achievement_collected_every_lake_mine_item_state;
+
     unk_4A_0 = other.unk_4A_0;
     unk_4A_2 = other.unk_4A_2;
     kappa_anniversary_and_birthday_event_state = other.kappa_anniversary_and_birthday_event_state;
@@ -344,6 +369,7 @@ GameEventState::GameEventState(GameEventState const & other)
     unknown_020 = other.unknown_020;
     new_year_rice_cake_festival_event_state = other.new_year_rice_cake_festival_event_state;
     unknown_021 = other.unknown_021;
+
     spring_thanksgiving_gift_exchanged_with_karen = other.spring_thanksgiving_gift_exchanged_with_karen;
     spring_thanksgiving_gift_exchanged_with_popuri = other.spring_thanksgiving_gift_exchanged_with_popuri;
     spring_thanksgiving_gift_exchanged_with_mary = other.spring_thanksgiving_gift_exchanged_with_mary;
@@ -363,6 +389,7 @@ GameEventState::GameEventState(GameEventState const & other)
     thanksgiving_gift_interaction_state_with_cliff = other.thanksgiving_gift_interaction_state_with_cliff;
     thanksgiving_gift_interaction_state_with_won = other.thanksgiving_gift_interaction_state_with_won;
     thanksgiving_gift_interaction_state_with_gourmet = other.thanksgiving_gift_interaction_state_with_gourmet;
+
     festival_horse_race_invitation_event_state = other.festival_horse_race_invitation_event_state;
     festival_horse_race_player_entry_selected = other.festival_horse_race_player_entry_selected;
     spring_festival_horse_race_festival_active = other.spring_festival_horse_race_festival_active;
@@ -398,6 +425,7 @@ GameEventState::GameEventState(GameEventState const & other)
     moon_viewing_festival_event_state = other.moon_viewing_festival_event_state;
     unk_5D_7 = other.unk_5D_7;
     festival_moon_viewing_partner_index = other.festival_moon_viewing_partner_index;
+
     fall_festival_horse_race_invitation_event_state = other.fall_festival_horse_race_invitation_event_state;
     fall_festival_horse_race_player_entry_selected = other.fall_festival_horse_race_player_entry_selected;
     fall_festival_horse_race_festival_active = other.fall_festival_horse_race_festival_active;
@@ -411,6 +439,7 @@ GameEventState::GameEventState(GameEventState const & other)
     pumpkin_festival_popuri_treat_visit_state = other.pumpkin_festival_popuri_treat_visit_state;
     pumpkin_festival_farmhouse_spouse_event_state = other.pumpkin_festival_farmhouse_spouse_event_state;
     unknown_slot_482 = other.unknown_slot_482;
+
     winter_thanksgiving_gift_given_to_popuri = other.winter_thanksgiving_gift_given_to_popuri;
     unknown_slot_484 = other.unknown_slot_484;
     winter_thanksgiving_gift_given_to_ann = other.winter_thanksgiving_gift_given_to_ann;
@@ -420,7 +449,8 @@ GameEventState::GameEventState(GameEventState const & other)
     winter_thanksgiving_gift_given_to_karen = other.winter_thanksgiving_gift_given_to_karen;
     unknown_slot_490 = other.unknown_slot_490;
     winter_thanksgiving_gift_given_to_mary = other.winter_thanksgiving_gift_given_to_mary;
-    winter_thanksgiving_farmhouse_spouse_gift_event_state = other.winter_thanksgiving_farmhouse_spouse_gift_event_state;
+    winter_thanksgiving_farmhouse_spouse_gift_event_state =
+        other.winter_thanksgiving_farmhouse_spouse_gift_event_state;
     winter_thanksgiving_gift_given_to_kai = other.winter_thanksgiving_gift_given_to_kai;
     winter_thanksgiving_gift_given_to_cliff = other.winter_thanksgiving_gift_given_to_cliff;
     winter_thanksgiving_gift_given_to_doctor = other.winter_thanksgiving_gift_given_to_doctor;
@@ -428,7 +458,9 @@ GameEventState::GameEventState(GameEventState const & other)
     winter_thanksgiving_gift_given_to_gray = other.winter_thanksgiving_gift_given_to_gray;
     winter_thanksgiving_gift_given_to_won = other.winter_thanksgiving_gift_given_to_won;
     winter_thanksgiving_gift_given_to_gourmet = other.winter_thanksgiving_gift_given_to_gourmet;
-    starry_night_invitation_mail_delivery_event_state = other.starry_night_invitation_mail_delivery_event_state;
+    starry_night_invitation_mail_delivery_event_state =
+        other.starry_night_invitation_mail_delivery_event_state;
+
     festival_starry_night_host_index = other.festival_starry_night_host_index;
     starry_night_popuri_invitation_handled = other.starry_night_popuri_invitation_handled;
     starry_night_ann_invitation_handled = other.starry_night_ann_invitation_handled;
@@ -451,16 +483,19 @@ GameEventState::GameEventState(GameEventState const & other)
     starry_night_doctor_event_state = other.starry_night_doctor_event_state;
     starry_night_rick_event_state = other.starry_night_rick_event_state;
     starry_night_gray_event_state = other.starry_night_gray_event_state;
+
     thomas_stocking_delivery_event_state = other.thomas_stocking_delivery_event_state;
     thomas_stocking_gift_selection = other.thomas_stocking_gift_selection;
     new_years_eve_noodle_festival_event_state = other.new_years_eve_noodle_festival_event_state;
     new_year_sunrise_event_state = other.new_year_sunrise_event_state;
     new_year_sunrise_scene_write_marker = other.new_year_sunrise_scene_write_marker;
+
     karen_introduction_event_state = other.karen_introduction_event_state;
     popuri_introduction_event_state = other.popuri_introduction_event_state;
     ann_introduction_event_state = other.ann_introduction_event_state;
     mary_introduction_event_state = other.mary_introduction_event_state;
     elli_introduction_event_state = other.elli_introduction_event_state;
+
     recipe_learned_from_lillia = other.recipe_learned_from_lillia;
     recipe_learned_from_barley = other.recipe_learned_from_barley;
     recipe_learned_from_saibara = other.recipe_learned_from_saibara;
@@ -476,6 +511,7 @@ GameEventState::GameEventState(GameEventState const & other)
     recipe_learned_from_gotz = other.recipe_learned_from_gotz;
     recipe_learned_from_zack = other.recipe_learned_from_zack;
     recipe_learned_from_chef = other.recipe_learned_from_chef;
+
     gamecube_link_awl_player_profile_level = other.gamecube_link_awl_player_profile_level;
     gamecube_link_awl_child_profile_level = other.gamecube_link_awl_child_profile_level;
     gamecube_link_awl_takakura_profile_level = other.gamecube_link_awl_takakura_profile_level;
@@ -513,6 +549,7 @@ GameEventState::GameEventState(GameEventState const & other)
     gamecube_link_awl_nak_profile_level = other.gamecube_link_awl_nak_profile_level;
     gamecube_link_awl_nic_profile_level = other.gamecube_link_awl_nic_profile_level;
     gamecube_link_awl_flak_profile_level = other.gamecube_link_awl_flak_profile_level;
+
     tv_card_collector_chisato_episode_index = other.tv_card_collector_chisato_episode_index;
     tv_my_dear_princess_episode_index = other.tv_my_dear_princess_episode_index;
     tv_dueling_chefs_episode_index = other.tv_dueling_chefs_episode_index;
@@ -527,6 +564,7 @@ GameEventState::GameEventState(GameEventState const & other)
     tv_mineral_town_friends_profile_index = other.tv_mineral_town_friends_profile_index;
     tv_harvest_goddess_number_game_progress = other.tv_harvest_goddess_number_game_progress;
     tv_fishing_hour_segment_index = other.tv_fishing_hour_segment_index;
+
     gamecube_link_van_dialogue_pending = other.gamecube_link_van_dialogue_pending;
     gamecube_link_lou_or_ruby_dialogue_pending = other.gamecube_link_lou_or_ruby_dialogue_pending;
     gamecube_link_ellen_dialogue_pending = other.gamecube_link_ellen_dialogue_pending;
@@ -537,18 +575,23 @@ GameEventState::GameEventState(GameEventState const & other)
     gamecube_link_carter_dialogue_pending = other.gamecube_link_carter_dialogue_pending;
     gamecube_link_gotz_dialogue_pending = other.gamecube_link_gotz_dialogue_pending;
     gamecube_link_harvest_sprites_dialogue_pending = other.gamecube_link_harvest_sprites_dialogue_pending;
-    gamecube_link_thomas_cooking_record_dialogue_pending = other.gamecube_link_thomas_cooking_record_dialogue_pending;
+    gamecube_link_thomas_cooking_record_dialogue_pending =
+        other.gamecube_link_thomas_cooking_record_dialogue_pending;
     gamecube_link_harris_murrey_dialogue_pending = other.gamecube_link_harris_murrey_dialogue_pending;
-    gamecube_link_carter_strange_forest_creature_dialogue_pending = other.gamecube_link_carter_strange_forest_creature_dialogue_pending;
+    gamecube_link_carter_strange_forest_creature_dialogue_pending =
+        other.gamecube_link_carter_strange_forest_creature_dialogue_pending;
     gamecube_link_stu_valley_lizard_dialogue_pending = other.gamecube_link_stu_valley_lizard_dialogue_pending;
     gamecube_link_basil_tartan_dialogue_pending = other.gamecube_link_basil_tartan_dialogue_pending;
-    gamecube_link_sasha_hugh_track_record_dialogue_pending = other.gamecube_link_sasha_hugh_track_record_dialogue_pending;
+    gamecube_link_sasha_hugh_track_record_dialogue_pending =
+        other.gamecube_link_sasha_hugh_track_record_dialogue_pending;
     gamecube_link_zack_takakura_dialogue_pending = other.gamecube_link_zack_takakura_dialogue_pending;
     gamecube_link_jeff_cody_dialogue_pending = other.gamecube_link_jeff_cody_dialogue_pending;
-    gamecube_link_barley_land_turtle_dialogue_pending = other.gamecube_link_barley_land_turtle_dialogue_pending;
+    gamecube_link_barley_land_turtle_dialogue_pending =
+        other.gamecube_link_barley_land_turtle_dialogue_pending;
     gamecube_link_lillia_chihuahua_dialogue_pending = other.gamecube_link_lillia_chihuahua_dialogue_pending;
     gamecube_link_doug_griffin_dialogue_pending = other.gamecube_link_doug_griffin_dialogue_pending;
-    gamecube_link_may_moving_teddy_bear_dialogue_pending = other.gamecube_link_may_moving_teddy_bear_dialogue_pending;
+    gamecube_link_may_moving_teddy_bear_dialogue_pending =
+        other.gamecube_link_may_moving_teddy_bear_dialogue_pending;
     gamecube_link_reserved_dialogue_pending_61 = other.gamecube_link_reserved_dialogue_pending_61;
     gamecube_link_reserved_dialogue_pending_62 = other.gamecube_link_reserved_dialogue_pending_62;
     gamecube_link_reserved_dialogue_pending_63 = other.gamecube_link_reserved_dialogue_pending_63;
@@ -560,35 +603,54 @@ GameEventState::GameEventState(GameEventState const & other)
     gamecube_link_van_album_unlock_dialogue_pending = other.gamecube_link_van_album_unlock_dialogue_pending;
     gamecube_link_update_in_progress = other.gamecube_link_update_in_progress;
     gamecube_link_lou_or_ruby_recipes_learned = other.gamecube_link_lou_or_ruby_recipes_learned;
-    gamecube_link_lou_or_ruby_reward_dialogues_pending = other.gamecube_link_lou_or_ruby_reward_dialogues_pending;
+    gamecube_link_lou_or_ruby_reward_dialogues_pending =
+        other.gamecube_link_lou_or_ruby_reward_dialogues_pending;
     gamecube_link_lou_or_ruby_recipe_unlocks_pending = other.gamecube_link_lou_or_ruby_recipe_unlocks_pending;
     gamecube_link_van_introduction_available = other.gamecube_link_van_introduction_available;
     gamecube_link_lou_or_ruby_introduction_available = other.gamecube_link_lou_or_ruby_introduction_available;
     gamecube_link_vacation_villa_milestone_recorded = other.gamecube_link_vacation_villa_milestone_recorded;
-    gamecube_link_all_villagers_max_friendship_milestone_recorded = other.gamecube_link_all_villagers_max_friendship_milestone_recorded;
-    gamecube_link_all_crops_shipped_milestone_recorded = other.gamecube_link_all_crops_shipped_milestone_recorded;
-    gamecube_link_all_farm_animals_max_affection_milestone_recorded = other.gamecube_link_all_farm_animals_max_affection_milestone_recorded;
-    gamecube_link_all_minerals_shipped_milestone_recorded = other.gamecube_link_all_minerals_shipped_milestone_recorded;
-    gamecube_link_all_fish_species_caught_milestone_recorded = other.gamecube_link_all_fish_species_caught_milestone_recorded;
-    gamecube_link_one_million_steps_milestone_recorded = other.gamecube_link_one_million_steps_milestone_recorded;
+    gamecube_link_all_villagers_max_friendship_milestone_recorded =
+        other.gamecube_link_all_villagers_max_friendship_milestone_recorded;
+    gamecube_link_all_crops_shipped_milestone_recorded =
+        other.gamecube_link_all_crops_shipped_milestone_recorded;
+    gamecube_link_all_farm_animals_max_affection_milestone_recorded =
+        other.gamecube_link_all_farm_animals_max_affection_milestone_recorded;
+    gamecube_link_all_minerals_shipped_milestone_recorded =
+        other.gamecube_link_all_minerals_shipped_milestone_recorded;
+    gamecube_link_all_fish_species_caught_milestone_recorded =
+        other.gamecube_link_all_fish_species_caught_milestone_recorded;
+    gamecube_link_one_million_steps_milestone_recorded =
+        other.gamecube_link_one_million_steps_milestone_recorded;
     gamecube_link_fifty_years_milestone_recorded = other.gamecube_link_fifty_years_milestone_recorded;
-    gamecube_link_ten_thousand_fish_caught_milestone_recorded = other.gamecube_link_ten_thousand_fish_caught_milestone_recorded;
-    gamecube_link_golden_lumber_on_farm_milestone_recorded = other.gamecube_link_golden_lumber_on_farm_milestone_recorded;
-    gamecube_link_mountain_and_seaside_cottages_milestone_recorded = other.gamecube_link_mountain_and_seaside_cottages_milestone_recorded;
+    gamecube_link_ten_thousand_fish_caught_milestone_recorded =
+        other.gamecube_link_ten_thousand_fish_caught_milestone_recorded;
+    gamecube_link_golden_lumber_on_farm_milestone_recorded =
+        other.gamecube_link_golden_lumber_on_farm_milestone_recorded;
+    gamecube_link_mountain_and_seaside_cottages_milestone_recorded =
+        other.gamecube_link_mountain_and_seaside_cottages_milestone_recorded;
     gamecube_link_mythic_tool_milestone_recorded = other.gamecube_link_mythic_tool_milestone_recorded;
-    gamecube_link_ten_frisbee_wins_milestone_recorded = other.gamecube_link_ten_frisbee_wins_milestone_recorded;
-    gamecube_link_ten_festival_horse_race_wins_milestone_recorded = other.gamecube_link_ten_festival_horse_race_wins_milestone_recorded;
-    gamecube_link_ten_chicken_festival_wins_milestone_recorded = other.gamecube_link_ten_chicken_festival_wins_milestone_recorded;
-    gamecube_link_ten_cow_festival_wins_milestone_recorded = other.gamecube_link_ten_cow_festival_wins_milestone_recorded;
-    gamecube_link_ten_sheep_festival_wins_milestone_recorded = other.gamecube_link_ten_sheep_festival_wins_milestone_recorded;
-    gamecube_link_thomas_cooking_record_dialogue_stage = other.gamecube_link_thomas_cooking_record_dialogue_stage;
+    gamecube_link_ten_frisbee_wins_milestone_recorded =
+        other.gamecube_link_ten_frisbee_wins_milestone_recorded;
+    gamecube_link_ten_festival_horse_race_wins_milestone_recorded =
+        other.gamecube_link_ten_festival_horse_race_wins_milestone_recorded;
+    gamecube_link_ten_chicken_festival_wins_milestone_recorded =
+        other.gamecube_link_ten_chicken_festival_wins_milestone_recorded;
+    gamecube_link_ten_cow_festival_wins_milestone_recorded =
+        other.gamecube_link_ten_cow_festival_wins_milestone_recorded;
+    gamecube_link_ten_sheep_festival_wins_milestone_recorded =
+        other.gamecube_link_ten_sheep_festival_wins_milestone_recorded;
+    gamecube_link_thomas_cooking_record_dialogue_stage =
+        other.gamecube_link_thomas_cooking_record_dialogue_stage;
     gamecube_link_level = other.gamecube_link_level;
+
     jewel_of_truth_from_refrigerator_collected = other.jewel_of_truth_from_refrigerator_collected;
-    jewel_of_truth_from_festival_horse_race_prize_exchange_collected = other.jewel_of_truth_from_festival_horse_race_prize_exchange_collected;
+    jewel_of_truth_from_festival_horse_race_prize_exchange_collected =
+        other.jewel_of_truth_from_festival_horse_race_prize_exchange_collected;
     jewel_of_truth_purchased_from_won = other.jewel_of_truth_purchased_from_won;
     jewel_of_truth_from_calendar_collected = other.jewel_of_truth_from_calendar_collected;
     jewel_of_truth_from_bookshelf_collected = other.jewel_of_truth_from_bookshelf_collected;
-    jewel_of_truth_from_harvest_goddess_math_quiz_collected = other.jewel_of_truth_from_harvest_goddess_math_quiz_collected;
+    jewel_of_truth_from_harvest_goddess_math_quiz_collected =
+        other.jewel_of_truth_from_harvest_goddess_math_quiz_collected;
     jewel_of_truth_from_dog_house_collected = other.jewel_of_truth_from_dog_house_collected;
     jewel_of_truth_from_street_lamp_collected = other.jewel_of_truth_from_street_lamp_collected;
     jewel_of_truth_from_water_tank_collected = other.jewel_of_truth_from_water_tank_collected;
@@ -601,12 +663,14 @@ GameEventState::GameEventState(GameEventState const & other)
     entered_farmhouse_today = other.entered_farmhouse_today;
     kappa_marriage_blessing_received = other.kappa_marriage_blessing_received;
     shared_called_script_argument = other.shared_called_script_argument;
+
     rick_and_karen_rival_wedding_routing_state = other.rick_and_karen_rival_wedding_routing_state;
     popuri_and_kai_rival_wedding_routing_state = other.popuri_and_kai_rival_wedding_routing_state;
     mary_and_gray_rival_wedding_routing_state = other.mary_and_gray_rival_wedding_routing_state;
     elli_and_doctor_rival_wedding_routing_state = other.elli_and_doctor_rival_wedding_routing_state;
     ann_and_cliff_rival_wedding_routing_state = other.ann_and_cliff_rival_wedding_routing_state;
     wedding_anniversaries_elapsed = other.wedding_anniversaries_elapsed;
+
     frisbee_tournament_wins = other.frisbee_tournament_wins;
     festival_horse_race_wins = other.festival_horse_race_wins;
     chicken_festival_wins = other.chicken_festival_wins;
@@ -614,13 +678,17 @@ GameEventState::GameEventState(GameEventState const & other)
     sheep_festival_wins = other.sheep_festival_wins;
     cooking_festival_wins = other.cooking_festival_wins;
     shop_purchase_count_cyclic = other.shop_purchase_count_cyclic;
-    queen_of_the_night_offerings_toward_pressed_flower = other.queen_of_the_night_offerings_toward_pressed_flower;
+    queen_of_the_night_offerings_toward_pressed_flower =
+        other.queen_of_the_night_offerings_toward_pressed_flower;
     unk_94_7 = other.unk_94_7;
     unk_95_0 = other.unk_95_0;
-    harvest_goddess_rock_paper_scissors_100_win_achievement_recorded = other.harvest_goddess_rock_paper_scissors_100_win_achievement_recorded;
-    harvest_goddess_number_guessing_100_win_achievement_recorded = other.harvest_goddess_number_guessing_100_win_achievement_recorded;
+    harvest_goddess_rock_paper_scissors_100_win_achievement_recorded =
+        other.harvest_goddess_rock_paper_scissors_100_win_achievement_recorded;
+    harvest_goddess_number_guessing_100_win_achievement_recorded =
+        other.harvest_goddess_number_guessing_100_win_achievement_recorded;
     gourmet_lunch_visit_occurred_this_month = other.gourmet_lunch_visit_occurred_this_month;
     gourmet_dinner_visit_occurred_this_month = other.gourmet_dinner_visit_occurred_this_month;
+
     girls_sleep_over_event_completed = other.girls_sleep_over_event_completed;
     unknown_slot_697 = other.unknown_slot_697;
     u8 const popuri_request = other.popuri_cooking_request_state;
@@ -635,6 +703,7 @@ GameEventState::GameEventState(GameEventState const & other)
     won_item_selling_service_unlocked = other.won_item_selling_service_unlocked;
     hundred_question_quiz_score_reward_received = other.hundred_question_quiz_score_reward_received;
     all_seven_rings_completion_state = other.all_seven_rings_completion_state;
+
     tv_fairy_and_me_his_story_completed = other.tv_fairy_and_me_his_story_completed;
     tv_card_collector_chisato_completed = other.tv_card_collector_chisato_completed;
     tv_my_dear_princess_completed = other.tv_my_dear_princess_completed;
@@ -647,6 +716,7 @@ GameEventState::GameEventState(GameEventState const & other)
     fish_pond_large_fish_count = other.fish_pond_large_fish_count;
     fish_pond_medium_fish_count = other.fish_pond_medium_fish_count;
     fish_pond_small_fish_count = other.fish_pond_small_fish_count;
+
     rings.anniversary = other.rings.anniversary;
     rings.ten_million_steps = other.rings.ten_million_steps;
     rings.birthday = other.rings.birthday;

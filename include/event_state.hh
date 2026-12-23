@@ -64,6 +64,7 @@ struct GameEventState {
     GameEventVariableList registered_variables;
     // Separate from the three-entry registration list; FFFF means none.
     u16 active_romance_event;
+
     u32 rick_black_heart_event_choice : 1;
     u32 rick_purple_heart_event_choice : 1;
     u32 rick_blue_heart_event_choice : 1;
@@ -83,6 +84,7 @@ struct GameEventState {
     u32 unknown_slot_115 : 1;
     u32 doctor_yellow_heart_event_choice : 1;
     u32 doctor_nickname_event_state : 2;
+
     u32 rick_karen_wedding_attendance_deferred : 1;
     u32 rick_karen_wedding_missed : 1;
     u32 popuri_kai_wedding_attendance_deferred : 1;
@@ -93,6 +95,7 @@ struct GameEventState {
     u32 mary_gray_wedding_missed : 1;
     u32 elli_doctor_wedding_attendance_deferred : 1;
     u32 elli_doctor_wedding_missed : 1;
+
     u32 tv_shopping_refrigerator_delivery_state : 2;
     u32 tv_shopping_shelf_delivery_state : 2;
     u32 tv_shopping_kitchen_delivery_state : 2;
@@ -109,6 +112,7 @@ struct GameEventState {
     u32 tv_shopping_power_berry_delivery_state : 2;
     u32 tv_shopping_mirror_delivery_state : 2;
     u32 tv_shopping_clock_delivery_state : 2;
+
     u32 kai_anniversary_event_state : 2;
     u32 kai_anniversary_morning_reminder_state : 2;
     u32 cliff_anniversary_event_state : 2;
@@ -159,6 +163,7 @@ struct GameEventState {
     u32 doctor_child_injury_event_state : 2;
     u32 rick_child_injury_event_state : 2;
     u32 gray_child_injury_event_state : 2;
+
     u32 barley_foal_offer_event_state : 2;
     u8 barley_horse_year_evaluation_event_state : 2;
     u32 festival_horse_race_power_berry_obtained : 1;
@@ -204,6 +209,7 @@ struct GameEventState {
     u32 anna_cooking_lessons_completed_count : 3;
     u32 mary_and_gray_book_and_health_event_state : 2;
     u32 mary_married_life_and_writing_event_state : 2;
+
     u32 farm_introduction_and_shipping_tutorial_state : 2;
     u32 thomas_random_item_request_event_state : 2;
     u32 thomas_random_item_requested_item_index : 4;
@@ -244,6 +250,7 @@ struct GameEventState {
     u32 ann_and_cliff_sibling_comparison_argument_event_state : 2;
     u32 popuri_brings_customers_to_kais_beach_cafe_event_state : 2;
     u32 kai_returns_for_summer_event_state : 2;
+
     u32 kai_return_greeting_event_state : 2;
     u32 kai_leaves_after_summer_event_state : 2;
     u32 gotz_loses_motivation_event_state : 2;
@@ -264,6 +271,7 @@ struct GameEventState {
     u32 unknown_010 : 2;
     u32 unknown_011 : 2;
     u32 harvest_sprite_tea_party_event_state : 2;
+
     u32 harvest_goddess_first_offering_event_state : 2;
     u32 harvest_goddess_ten_offerings_matchmaking_event_state : 2;
     u32 harvest_goddess_chosen_as_favorite_value : 3;
@@ -288,6 +296,7 @@ struct GameEventState {
     u32 shooting_star_wish_event_state : 2;
     u32 unknown_016 : 1;
     u32 unknown_017 : 2;
+
     u32 achievement_walked_10000_steps_state : 2;
     u32 achievement_walked_100000_steps_state : 2;
     u32 achievement_walked_1000000_steps_state : 2;
@@ -313,6 +322,7 @@ struct GameEventState {
     u32 achievement_reached_spring_mine_bottom_state : 2;
     u32 achievement_collected_every_spring_mine_item_state : 2;
     u32 achievement_collected_every_lake_mine_item_state : 2;
+
     u32 unk_4A_0 : 2;
     u32 unk_4A_2 : 2;
     u32 kappa_anniversary_and_birthday_event_state : 2;
@@ -351,6 +361,7 @@ struct GameEventState {
     u32 unknown_020 : 2;
     u32 new_year_rice_cake_festival_event_state : 2;
     u32 unknown_021 : 2;
+
     u32 spring_thanksgiving_gift_exchanged_with_karen : 1;
     u32 spring_thanksgiving_gift_exchanged_with_popuri : 1;
     u32 spring_thanksgiving_gift_exchanged_with_mary : 1;
@@ -370,6 +381,7 @@ struct GameEventState {
     u32 thanksgiving_gift_interaction_state_with_cliff : 2;
     u32 thanksgiving_gift_interaction_state_with_won : 2;
     u32 thanksgiving_gift_interaction_state_with_gourmet : 2;
+
     u32 festival_horse_race_invitation_event_state : 2;
     u32 festival_horse_race_player_entry_selected : 1;
     u32 spring_festival_horse_race_festival_active : 2;
@@ -405,6 +417,7 @@ struct GameEventState {
     u32 moon_viewing_festival_event_state : 2;
     bool unk_5D_7 : 1;
     u32 festival_moon_viewing_partner_index : 4;
+
     u32 fall_festival_horse_race_invitation_event_state : 2;
     u32 fall_festival_horse_race_player_entry_selected : 1;
     u32 fall_festival_horse_race_festival_active : 2;
@@ -418,6 +431,7 @@ struct GameEventState {
     u32 pumpkin_festival_popuri_treat_visit_state : 2;
     u32 pumpkin_festival_farmhouse_spouse_event_state : 2;
     u32 unknown_slot_482 : 2;
+
     u32 winter_thanksgiving_gift_given_to_popuri : 1;
     u32 unknown_slot_484 : 2;
     u32 winter_thanksgiving_gift_given_to_ann : 1;
@@ -436,6 +450,7 @@ struct GameEventState {
     u32 winter_thanksgiving_gift_given_to_won : 1;
     u32 winter_thanksgiving_gift_given_to_gourmet : 1;
     u32 starry_night_invitation_mail_delivery_event_state : 2;
+
     u32 festival_starry_night_host_index : 4;
     u32 starry_night_popuri_invitation_handled : 1; // Preserved by the native constructor.
     u32 starry_night_ann_invitation_handled : 1; // Preserved by the native constructor.
@@ -458,16 +473,19 @@ struct GameEventState {
     u16 starry_night_doctor_event_state : 2;
     u16 starry_night_rick_event_state : 2;
     u16 starry_night_gray_event_state : 2;
+
     u32 thomas_stocking_delivery_event_state : 2;
     u32 thomas_stocking_gift_selection : 3;
     u32 new_years_eve_noodle_festival_event_state : 2;
     u32 new_year_sunrise_event_state : 2;
     u32 new_year_sunrise_scene_write_marker : 1;
+
     u32 karen_introduction_event_state : 2;
     u32 popuri_introduction_event_state : 2;
     u32 ann_introduction_event_state : 2;
     u32 mary_introduction_event_state : 2;
     u32 elli_introduction_event_state : 2;
+
     u32 recipe_learned_from_lillia : 1;
     u32 recipe_learned_from_barley : 1;
     u32 recipe_learned_from_saibara : 1;
@@ -483,6 +501,7 @@ struct GameEventState {
     u32 recipe_learned_from_gotz : 1;
     u32 recipe_learned_from_zack : 1;
     u32 recipe_learned_from_chef : 1;
+
     u32 gamecube_link_awl_player_profile_level : 2;
     u32 gamecube_link_awl_child_profile_level : 2;
     u32 gamecube_link_awl_takakura_profile_level : 2;
@@ -520,6 +539,7 @@ struct GameEventState {
     u32 gamecube_link_awl_nak_profile_level : 2;
     u32 gamecube_link_awl_nic_profile_level : 2;
     u32 gamecube_link_awl_flak_profile_level : 2;
+
     u32 tv_card_collector_chisato_episode_index : 4;
     u32 tv_my_dear_princess_episode_index : 6;
     u32 tv_dueling_chefs_episode_index : 4;
@@ -534,6 +554,7 @@ struct GameEventState {
     u32 tv_mineral_town_friends_profile_index : 6;
     u32 tv_harvest_goddess_number_game_progress : 3;
     u32 tv_fishing_hour_segment_index : 2;
+
     u32 gamecube_link_van_dialogue_pending : 1;
     u32 gamecube_link_lou_or_ruby_dialogue_pending : 1;
     u32 gamecube_link_ellen_dialogue_pending : 1;
@@ -590,6 +611,7 @@ struct GameEventState {
     u32 gamecube_link_ten_sheep_festival_wins_milestone_recorded : 1;
     u32 gamecube_link_thomas_cooking_record_dialogue_stage : 4;
     u32 gamecube_link_level : 8;
+
     u32 jewel_of_truth_from_refrigerator_collected : 1;
     u32 jewel_of_truth_from_festival_horse_race_prize_exchange_collected : 1;
     u32 jewel_of_truth_purchased_from_won : 1;
@@ -608,12 +630,14 @@ struct GameEventState {
     u32 entered_farmhouse_today : 1;
     u32 kappa_marriage_blessing_received : 1;
     u32 shared_called_script_argument : 2;
+
     u32 rick_and_karen_rival_wedding_routing_state : 1;
     u32 popuri_and_kai_rival_wedding_routing_state : 1;
     u32 mary_and_gray_rival_wedding_routing_state : 1;
     u32 elli_and_doctor_rival_wedding_routing_state : 1;
     u32 ann_and_cliff_rival_wedding_routing_state : 1;
     u32 wedding_anniversaries_elapsed : 6;
+
     u32 frisbee_tournament_wins : 8;
     u32 festival_horse_race_wins : 8;
     u32 chicken_festival_wins : 8;
@@ -628,6 +652,7 @@ struct GameEventState {
     u32 harvest_goddess_number_guessing_100_win_achievement_recorded : 1;
     u32 gourmet_lunch_visit_occurred_this_month : 1;
     u32 gourmet_dinner_visit_occurred_this_month : 1;
+
     u32 girls_sleep_over_event_completed : 1;
     u32 unknown_slot_697 : 1;
     u32 popuri_cooking_request_state : 2;
@@ -641,6 +666,7 @@ struct GameEventState {
     u32 won_item_selling_service_unlocked : 1;
     u32 hundred_question_quiz_score_reward_received : 1;
     u32 all_seven_rings_completion_state : 1;
+
     u32 tv_fairy_and_me_his_story_completed : 1;
     u32 tv_card_collector_chisato_completed : 1;
     u32 tv_my_dear_princess_completed : 1;
@@ -653,6 +679,7 @@ struct GameEventState {
     u32 fish_pond_large_fish_count : 8;
     u32 fish_pond_medium_fish_count : 8;
     u32 fish_pond_small_fish_count : 8;
+
     ObtainedRings rings;
 };
 
