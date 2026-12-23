@@ -1,17 +1,19 @@
-
 #include "constants/entities.h"
 #include "constants/maps.h"
 #include "constants/weather.h"
 #include "wild_dog_actor.hh"
 #include "game_object.hh"
 #include "actor_runtime_data.hh"
-
-#include <new>
-#include FOMT_TEXT_INCLUDE(wild_dog_actor.cc)
 #include "random.hh"
-#include <stdlib.h>
 #include "utility/vec2.hh"
 #include "time_of_day_types.hh"
+
+#include <new>
+#include <stdlib.h>
+
+extern "C" char const gCppRuntimeError_EntityUiFourth[] =
+    "Error";
+
 extern "C" u16 const gWildDogMotionAnimations[] = {
     0x0A13, 0x0A17, 0x0A1B, 0x0A1F, 0x0A23,
 };

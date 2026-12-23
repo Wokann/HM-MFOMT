@@ -1,4 +1,3 @@
-
 #pragma implementation "roaming_npc_actor.cc"
 #include "constants/animations.h"
 #include "constants/calendar.h"
@@ -11,7 +10,10 @@
 #include "npc_locations.hh"
 #include "game_object.hh"
 #include "time_of_day_types.hh"
-#include FOMT_TEXT_INCLUDE(roaming_npc_actor.cc)
+
+extern "C" char const gCppRuntimeError_EntityUiSecond[] =
+    "Error";
+
 // These weighted behavior-timing records share the animal-table layout.
 // The fourth byte remains unnamed until a caller establishes its meaning.
 extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc1BehaviorTimings[] ALIGN(4) = {

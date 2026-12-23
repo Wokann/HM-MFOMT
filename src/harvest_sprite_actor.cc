@@ -1,4 +1,3 @@
-
 #include "constants/articles.h"
 #include "constants/entities.h"
 #include "constants/food.h"
@@ -19,7 +18,9 @@
 #include "utility/vec2.hh"
 #include "mfomt_scripts.h"
 
-#include FOMT_TEXT_INCLUDE(harvest_sprite_actor.cc)
+extern "C" char const gCppRuntimeError_EntityUiAfterOffsets[] =
+    "Error";
+
 extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5] = {
     { 20, 1, 3, 0 },
     { 50, 1, 3, 0 },

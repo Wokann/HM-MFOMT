@@ -10,7 +10,10 @@
 #include <stdlib.h>
 
 #include <new>
-#include FOMT_TEXT_INCLUDE(world_prop_entities.cc)
+
+extern "C" char const gCppRuntimeError_EntityUiThird[] =
+    "Error";
+
 extern "C" EntityEventSparklePosition const gEntityEventSparklePositions[] ALIGN(2) = {
     { 232, 104 }, { 168, 168 }, { 288, 128 }, { 304, 160 }, { 152, 96 },
 };

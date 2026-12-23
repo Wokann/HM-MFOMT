@@ -11,7 +11,10 @@
 #include <stdlib.h>
 
 #include <new>
-#include FOMT_TEXT_INCLUDE(entity_actor.cc)
+
+extern "C" char const gCppRuntimeError_EntityUiBeforeOffsets[] =
+    "Error";
+
 extern "C" EntitySpriteEffectOffset const gEntitySpriteEffectOffsets[][4] ALIGN(1) = {
     { { -3, -43 }, { -3, -43 }, { -3, -43 }, { -3, -43 } },
     { { -3, -37 }, { -3, -37 }, { -3, -37 }, { -3, -37 } },
