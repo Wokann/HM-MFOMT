@@ -317,13 +317,13 @@ HarvestSprite const * NpcCollection::GetHarvestSpriteByIndex(u32 index) const
 {
     switch (index) {
     default: return nullptr;
-    case 0: return &staid;
-    case 1: return &nappy;
-    case 2: return &bold;
-    case 3: return &chef;
-    case 4: return &aqua;
-    case 5: return &hoggy;
-    case 6: return &timid;
+    case HARVEST_SPRITE_STAID: return &staid;
+    case HARVEST_SPRITE_NAPPY: return &nappy;
+    case HARVEST_SPRITE_BOLD: return &bold;
+    case HARVEST_SPRITE_CHEF: return &chef;
+    case HARVEST_SPRITE_AQUA: return &aqua;
+    case HARVEST_SPRITE_HOGGY: return &hoggy;
+    case HARVEST_SPRITE_TIMID: return &timid;
     }
 }
 
@@ -544,13 +544,13 @@ HarvestSprite * NpcCollection::GetHarvestSpriteByIndex(u32 index)
 {
     switch (index) {
     default: return nullptr;
-    case 0: return &staid;
-    case 1: return &nappy;
-    case 2: return &bold;
-    case 3: return &chef;
-    case 4: return &aqua;
-    case 5: return &hoggy;
-    case 6: return &timid;
+    case HARVEST_SPRITE_STAID: return &staid;
+    case HARVEST_SPRITE_NAPPY: return &nappy;
+    case HARVEST_SPRITE_BOLD: return &bold;
+    case HARVEST_SPRITE_CHEF: return &chef;
+    case HARVEST_SPRITE_AQUA: return &aqua;
+    case HARVEST_SPRITE_HOGGY: return &hoggy;
+    case HARVEST_SPRITE_TIMID: return &timid;
     }
 }
 
@@ -674,20 +674,20 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     if (has_child)
         child.DayUpdate();
 
-    ResetHarvestSpriteForDay(staid, 0);
-    ClearHarvestSpriteWorkTarget(work_targets.values, 0);
-    ResetHarvestSpriteForDay(nappy, 1);
-    ClearHarvestSpriteWorkTarget(work_targets.values, 1);
-    ResetHarvestSpriteForDay(bold, 2);
-    ClearHarvestSpriteWorkTarget(work_targets.values, 2);
-    ResetHarvestSpriteForDay(chef, 3);
-    ClearHarvestSpriteWorkTarget(work_targets.values, 3);
-    ResetHarvestSpriteForDay(aqua, 4);
-    ClearHarvestSpriteWorkTarget(work_targets.values, 4);
-    ResetHarvestSpriteForDay(hoggy, 5);
-    ClearHarvestSpriteWorkTarget(work_targets.values, 5);
-    ResetHarvestSpriteForDay(timid, 6);
-    ClearHarvestSpriteWorkTarget(work_targets.values, 6);
+    ResetHarvestSpriteForDay(staid, HARVEST_SPRITE_STAID);
+    ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_STAID);
+    ResetHarvestSpriteForDay(nappy, HARVEST_SPRITE_NAPPY);
+    ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_NAPPY);
+    ResetHarvestSpriteForDay(bold, HARVEST_SPRITE_BOLD);
+    ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_BOLD);
+    ResetHarvestSpriteForDay(chef, HARVEST_SPRITE_CHEF);
+    ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_CHEF);
+    ResetHarvestSpriteForDay(aqua, HARVEST_SPRITE_AQUA);
+    ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_AQUA);
+    ResetHarvestSpriteForDay(hoggy, HARVEST_SPRITE_HOGGY);
+    ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_HOGGY);
+    ResetHarvestSpriteForDay(timid, HARVEST_SPRITE_TIMID);
+    ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_TIMID);
 
     if (events.kai_pregnancy_event_state == 2 || events.cliff_pregnancy_event_state == 2
         || events.doctor_pregnancy_event_state == 2 || events.rick_pregnancy_event_state == 2

@@ -81,7 +81,7 @@ struct NpcCollection
 {
     // Seven saved assignments are copied as one value, including empty slots.
     struct WorkTargets {
-        HarvestSpriteWorkTarget values[7];
+        HarvestSpriteWorkTarget values[HARVEST_SPRITE_COUNT];
     };
 
     NpcCollection();

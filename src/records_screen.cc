@@ -819,8 +819,8 @@ EC void AppendRecordsScreenSpriteRow(RecordsScreenPage * page, i32 x, i32 y,
 u32 RecordsScreenPage::GetBestMinigameSprite(HarvestSprite::Task task) const
 {
     u32 experience = 0;
-    u32 best = 0;
-    for (i32 i = 0; i < 7; ++i) {
+    u32 best = HARVEST_SPRITE_STAID;
+    for (i32 i = 0; i < HARVEST_SPRITE_COUNT; ++i) {
         HarvestSprite const * sprite = save_image->npcs.GetHarvestSpriteByIndex(i);
         if (sprite != nullptr) {
             u32 current = sprite->GetMinigameExp(task);

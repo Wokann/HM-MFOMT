@@ -12,7 +12,7 @@ extern template HarvestSpriteWorkTarget const * std::find(
 
 // Positions inside MAP_HARVEST_SPRITES_HUT, in the native sprite-slot order.
 // Each record's trailing byte is supplied by its four-byte type alignment.
-extern "C" HarvestSpriteHutPosition const gHarvestSpriteHutPositions[7] = {
+extern "C" HarvestSpriteHutPosition const gHarvestSpriteHutPositions[HARVEST_SPRITE_COUNT] = {
     { 200, 104, FACING_LEFT },
     { 80 , 96 , FACING_DOWN },
     { 160, 96 , FACING_DOWN },
@@ -178,7 +178,7 @@ ActorLocation * InitializeHarvestSpriteHutLocation(ActorLocation * location, u32
 {
     // Only the six-byte position and facing are assigned. As in the other
     // native location initializers, destination padding is left untouched.
-    if (slot < 7) {
+    if (slot < HARVEST_SPRITE_COUNT) {
         HarvestSpriteHutPosition const * positions = gHarvestSpriteHutPositions;
         HarvestSpriteHutPosition const & entry = *(positions + slot);
         Location position(MAP_HARVEST_SPRITES_HUT, entry.x, entry.y);
@@ -217,7 +217,7 @@ bool operator==(HarvestSpriteWorkTarget const & left, HarvestSpriteWorkTarget co
 
 bool HasHarvestSpriteWorkTarget(HarvestSpriteWorkTarget const * targets, HarvestSpriteWorkTarget const & value)
 {
-    HarvestSpriteWorkTarget const * end = targets + 7;
+    HarvestSpriteWorkTarget const * end = targets + HARVEST_SPRITE_COUNT;
     return std::find(targets, end, value) != end;
 }
 

@@ -726,7 +726,7 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
         OBJ_PLTT_BANKS[1], PLTT_SIZE_4BPP);
 
     i32 row = 4;
-    for (u32 index = 0; index < 7; ++index) {
+    for (u32 index = 0; index < HARVEST_SPRITE_COUNT; ++index) {
         HarvestSprite const * sprite = save_image->npcs.GetHarvestSpriteByIndex(index);
         if (sprite == nullptr)
             continue;
@@ -742,32 +742,32 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
             icon.palette = gRecordsMinigameTask04Palette;
             character = ENTITY_CHEF;
             break;
-        case 1:
+        case HARVEST_SPRITE_NAPPY:
             icon.tiles = gRecordsMinigameTask02Tiles;
             icon.palette = gRecordsMinigameTask02Palette;
             character = ENTITY_NAPPY;
             break;
-        case 6:
+        case HARVEST_SPRITE_TIMID:
             icon.tiles = gRecordsMinigameTask01Tiles;
             icon.palette = gRecordsMinigameTask01Palette;
             character = ENTITY_TIMID;
             break;
-        case 5:
+        case HARVEST_SPRITE_HOGGY:
             icon.tiles = gRecordsMinigameTask06Tiles;
             icon.palette = gRecordsMinigameTask06Palette;
             character = ENTITY_HOGGY;
             break;
-        case 0:
+        case HARVEST_SPRITE_STAID:
             icon.tiles = gRecordsMinigameTask00Tiles;
             icon.palette = gRecordsMinigameTask00Palette;
             character = ENTITY_STAID;
             break;
-        case 2:
+        case HARVEST_SPRITE_BOLD:
             icon.tiles = gRecordsMinigameTask03Tiles;
             icon.palette = gRecordsMinigameTask03Palette;
             character = ENTITY_BOLD;
             break;
-        case 4:
+        case HARVEST_SPRITE_AQUA:
             icon.tiles = gRecordsMinigameTask05Tiles;
             icon.palette = gRecordsMinigameTask05Palette;
             character = ENTITY_AQUA;

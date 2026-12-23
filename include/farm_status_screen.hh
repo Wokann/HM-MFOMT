@@ -11,6 +11,7 @@
 struct GameStateSaveImage;
 struct Livestock;
 
+#include "harvest_sprite.hh"
 #include "scroll_menu.hh"
 #include "hardware_context.hh"
 #include "hardware_sprite_buffer.hh"
@@ -225,8 +226,8 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
     UiTextTileBuffer<DAYS_REMAINING_WIDTH> days_remaining;
     UiTextTileBuffer<WORK_ASSIGNMENT_WIDTH> work_assignment;
     UiTextTileBuffer<12> not_assigned;
-    UiTextTileBuffer<12> name_tiles[7];
-    FarmStatusEntries<ScrollMenuSpriteRow, 21> task_markers;
+    UiTextTileBuffer<12> name_tiles[HARVEST_SPRITE_COUNT];
+    FarmStatusEntries<ScrollMenuSpriteRow, HARVEST_SPRITE_COUNT * HarvestSprite::NUM_TASKS> task_markers;
 };
 
 struct FarmStatusEarningsPage : ScrollMenuPage {

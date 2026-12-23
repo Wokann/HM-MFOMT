@@ -45,17 +45,17 @@ extern "C" u8 const gHarvestSpriteWorkExperienceChances[] = {
     0x0A, 0x05, 0x14, 0x00, 0x00, 0x00,
 };
 
-extern "C" u32 const gHarvestSpriteCharacterIds[] = {
+extern "C" u32 const gHarvestSpriteCharacterIds[HARVEST_SPRITE_COUNT] = {
     ENTITY_STAID, ENTITY_NAPPY, ENTITY_BOLD, ENTITY_CHEF,
     ENTITY_AQUA, ENTITY_HOGGY, ENTITY_TIMID,
 };
 
-extern "C" u32 const gHarvestSpritePaletteKinds[] = {
+extern "C" u32 const gHarvestSpritePaletteKinds[HARVEST_SPRITE_COUNT] = {
     0x00000013, 0x00000014, 0x00000015, 0x00000016,
     0x00000017, 0x00000018, 0x00000019,
 };
 
-extern "C" u16 const gHarvestSpriteDialogueScripts[] = {
+extern "C" u16 const gHarvestSpriteDialogueScripts[HARVEST_SPRITE_COUNT] = {
     EventScript_1068_NPCEvent_Staid_DialogueAndWorkChoices,
     EventScript_1070_NPCEvent_Nappy_DialogueAndWorkChoices,
     EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices,
@@ -65,7 +65,7 @@ extern "C" u16 const gHarvestSpriteDialogueScripts[] = {
     EventScript_1069_NPCEvent_Timid_DialogueAndWorkChoices,
 };
 
-extern "C" u16 const gHarvestSpriteInitialAnimations[] = {
+extern "C" u16 const gHarvestSpriteInitialAnimations[HARVEST_SPRITE_COUNT] = {
     0x0408, 0x04B0, 0x0504, 0x0558, 0x05AC, 0x0600, 0x045C,
 };
 
@@ -104,13 +104,6 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
     u32 hungry_count;
     // The barn and coop paths share one facility pointer across calls.
     void const * facility;
-
-    enum
-    {
-        BarnFeederCount = 16,
-        CoopFeederCount = 8,
-        ReservationCount = 7,
-    };
 
     u32 nearest_distance = 0;
     if (map == MAP_BARN)
@@ -197,7 +190,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                         {
                             ++occupied_barn_feeders;
                         }
-                        else if (barn_slot < BarnFeederCount)
+                        else if (barn_slot < Barn::MAX_CAPACITY)
                         {
                             empty_feeders |= 1 << (0x1F & barn_slot);
                         }
@@ -216,14 +209,14 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                         {
                             ++occupied_barn_feeders;
                             u8 barn_reserved_slot = reservations[barn_reservation_index].x_or_index;
-                            if (barn_reserved_slot < BarnFeederCount)
+                            if (barn_reserved_slot < Barn::MAX_CAPACITY)
                             {
                                 empty_feeders &= ~(single_bit << (barn_reserved_slot & shift_mask));
                             }
                         }
 
                         ++barn_reservation_index;
-                    } while (barn_reservation_index < ReservationCount);
+                    } while (barn_reservation_index < HARVEST_SPRITE_COUNT);
                     if (hungry_count > occupied_barn_feeders)
                     {
                         feeder_index = 0;
@@ -233,7 +226,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                             do
                             {
                                 u32 barn_feeder_empty = 0;
-                                if (feeder_index < BarnFeederCount)
+                                if (feeder_index < Barn::MAX_CAPACITY)
                                 {
                                     i32 barn_feeder_bit = (1 << (0x1F & feeder_index)) & empty_feeders;
                                     barn_feeder_empty =
@@ -308,7 +301,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                         {
                             ++occupied_coop_feeders;
                         }
-                        else if (coop_slot < CoopFeederCount)
+                        else if (coop_slot < Coop::MAX_CAPACITY)
                         {
                             empty_feeders |= 1 << (0x1F & coop_slot);
                         }
@@ -328,14 +321,14 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                         {
                             ++occupied_coop_feeders;
                             u8 coop_reserved_slot = reservations[coop_reservation_index].x_or_index;
-                            if (coop_reserved_slot < CoopFeederCount)
+                            if (coop_reserved_slot < Coop::MAX_CAPACITY)
                             {
                                 empty_feeders &= ~(single_bit << (coop_reserved_slot & shift_mask));
                             }
                         }
 
                         ++coop_reservation_index;
-                    } while (coop_reservation_index < ReservationCount);
+                    } while (coop_reservation_index < HARVEST_SPRITE_COUNT);
                     if (hungry_count > occupied_coop_feeders)
                     {
                         feeder_index = 0;
@@ -345,7 +338,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                             do
                             {
                                 u32 coop_feeder_empty = 0;
-                                if (feeder_index < CoopFeederCount)
+                                if (feeder_index < Coop::MAX_CAPACITY)
                                 {
                                     i32 coop_feeder_bit = (1 << (0x1F & feeder_index)) & empty_feeders;
                                     coop_feeder_empty =

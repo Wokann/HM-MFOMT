@@ -1315,25 +1315,25 @@ void GameSceneWorld::RebuildEntity(u32 entity_id)
             break;
         }
         case ENTITY_STAID:
-            entity = new HarvestSpriteActor(this, ENTITY_STAID - ENTITY_STAID, &save->npcs, &save->farm);
+            entity = new HarvestSpriteActor(this, HARVEST_SPRITE_STAID, &save->npcs, &save->farm);
             break;
         case ENTITY_NAPPY:
-            entity = new HarvestSpriteActor(this, ENTITY_NAPPY - ENTITY_STAID, &save->npcs, &save->farm);
+            entity = new HarvestSpriteActor(this, HARVEST_SPRITE_NAPPY, &save->npcs, &save->farm);
             break;
         case ENTITY_BOLD:
-            entity = new HarvestSpriteActor(this, ENTITY_BOLD - ENTITY_STAID, &save->npcs, &save->farm);
+            entity = new HarvestSpriteActor(this, HARVEST_SPRITE_BOLD, &save->npcs, &save->farm);
             break;
         case ENTITY_CHEF:
-            entity = new HarvestSpriteActor(this, ENTITY_CHEF - ENTITY_STAID, &save->npcs, &save->farm);
+            entity = new HarvestSpriteActor(this, HARVEST_SPRITE_CHEF, &save->npcs, &save->farm);
             break;
         case ENTITY_AQUA:
-            entity = new HarvestSpriteActor(this, ENTITY_AQUA - ENTITY_STAID, &save->npcs, &save->farm);
+            entity = new HarvestSpriteActor(this, HARVEST_SPRITE_AQUA, &save->npcs, &save->farm);
             break;
         case ENTITY_HOGGY:
-            entity = new HarvestSpriteActor(this, ENTITY_HOGGY - ENTITY_STAID, &save->npcs, &save->farm);
+            entity = new HarvestSpriteActor(this, HARVEST_SPRITE_HOGGY, &save->npcs, &save->farm);
             break;
         case ENTITY_TIMID:
-            entity = new HarvestSpriteActor(this, ENTITY_TIMID - ENTITY_STAID, &save->npcs, &save->farm);
+            entity = new HarvestSpriteActor(this, HARVEST_SPRITE_TIMID, &save->npcs, &save->farm);
             break;
         case ENTITY_LILLIA:
             entity = new LilliaNpcActor(this, &save->npcs.lillia, save);

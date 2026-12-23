@@ -6,6 +6,17 @@
 #include "npc.hh"
 #include "unknown_types.hh"
 
+enum HarvestSpriteIndex {
+    HARVEST_SPRITE_STAID = 0,
+    HARVEST_SPRITE_NAPPY = 1,
+    HARVEST_SPRITE_BOLD = 2,
+    HARVEST_SPRITE_CHEF = 3,
+    HARVEST_SPRITE_AQUA = 4,
+    HARVEST_SPRITE_HOGGY = 5,
+    HARVEST_SPRITE_TIMID = 6,
+    HARVEST_SPRITE_COUNT,
+};
+
 enum HarvestSpriteWorkTargetKind {
     HARVEST_SPRITE_TARGET_NONE = 0,
     HARVEST_SPRITE_TARGET_WATER_PLOT = 1,
@@ -111,7 +122,7 @@ struct ALIGN(4) HarvestSpriteHutPosition
 };
 
 
-extern "C" HarvestSpriteHutPosition const gHarvestSpriteHutPositions[7];
+extern "C" HarvestSpriteHutPosition const gHarvestSpriteHutPositions[HARVEST_SPRITE_COUNT];
 
 
 // Slots outside the seven native hut positions use (0, 0), facing down.
