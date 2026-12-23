@@ -19,14 +19,14 @@ const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_CliffsBirt
     "Cliff's birthday";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_Anniversary[] =
     "Anniversary";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayNickNameYouHaveBecome[] =
     "Happy birthday, \r\n"
-    "{NickName}. {Press}\p"
+    "{PlayerNickname}. {Press}\p"
     "You have become a great\r\n"
     "wife and mother.{Press}";
 
@@ -61,13 +61,13 @@ const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_IllDoSomet
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_MyBirthdayNickNameYouveGotTo[] =
     "My birthday?\r\n"
-    "{NickName}, you've got\r\n"
+    "{PlayerNickname}, you've got\r\n"
     "to be kidding me.{Press}\p"
     "It's your birthday, not\r\n"
     "mine.{Press}";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_BabySBirthdayAreYouSerious[] =
-    "{Baby}'s birthday?\r\n"
+    "{ChildName}'s birthday?\r\n"
     "Are you serious?\r\n"
     "You must be joking!{Press}\p"
     "Today is your birthday,\r\n"

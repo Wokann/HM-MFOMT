@@ -178,7 +178,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_NorthSideTownDaytimeFir
     "have today!{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_NorthSideTownDaytimeRepeatConversation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Are you done for the day?{Press}\p"
     "Don't try to do everything\r\n"
     "too perfectly, or you\r\n"

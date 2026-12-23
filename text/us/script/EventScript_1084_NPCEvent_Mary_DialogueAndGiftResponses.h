@@ -129,7 +129,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship000
     "the same books I do...{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship025To049FirstConversation[] =
-    "Hello, {Player}.{Press}";
+    "Hello, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship025To049RepeatConversation[] =
     "Gray and I have hardly\r\n"
@@ -138,7 +138,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship025
     "I at the Library.{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship050To074FirstConversation[] =
-    "Oh, hello, {Player}.{Press}";
+    "Oh, hello, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship050To074RepeatConversation[] =
     "I'm so glad Gray and my dad\r\n"
@@ -147,7 +147,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship050
     "very nice, too.{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship075To099FirstConversation[] =
-    "Oh, hello, {Player}.\r\n"
+    "Oh, hello, {PlayerName}.\r\n"
     "Come to read a book?{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship075To099RepeatConversation[] =
@@ -158,7 +158,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship075
     "goes back, though. {Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseSharedFriendship100To199FirstConversation[] =
-    "Oh, hello, {Player}.\r\n"
+    "Oh, hello, {PlayerName}.\r\n"
     "How is farm\r\n"
     "life going?{Press}";
 
@@ -175,18 +175,18 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship150
     "interests as well!{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship200PlusFirstConversation[] =
-    "Hi, {Player}!\r\n"
+    "Hi, {PlayerName}!\r\n"
     "What are you doing\r\n"
     "here? Oh, came to read...{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship200PlusRepeatConversation[] =
     "I like you because you \r\n"
-    "like to read, {Player}. {Press}\p"
+    "like to read, {PlayerName}. {Press}\p"
     "I like it when more people\r\n"
     "read my books!{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship000To099FirstConversation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "How are you today?{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship000To099RepeatConversation[] =
@@ -195,7 +195,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriend
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199FirstConversation[] =
     "Is life on the farm\r\n"
     "busy these days, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199RepeatConversation[] =
     "What is it like to be\r\n"
@@ -205,7 +205,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriend
     "don't know...{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship200PlusFirstConversation[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "How is your husband?{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship200PlusRepeatConversation[] =
@@ -243,7 +243,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryFriendsh
     "you know!{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryFriendship160To189FirstConversation[] =
-    "Hi, {Player}!\r\n"
+    "Hi, {PlayerName}!\r\n"
     "I love it when people \r\n"
     "come to read our books!{Press}";
 
@@ -300,7 +300,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseBasilHouse1FT
     "grandfather. {Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseBasilHouse1FOtherDayFirstConversation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Did you come to see Gray?{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseBasilHouse1FOtherDayRepeatConversation[] =
@@ -308,7 +308,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseBasilHouse1FO
     "good to Gray!{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FMondaySunnyFirstConversation[] =
-    "Sorry, {Player}, \r\n"
+    "Sorry, {PlayerName}, \r\n"
     "but the Library is\r\n"
     "closed today.{Press}";
 
@@ -329,7 +329,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FOtherDayFirstConversation[] =
     "Was there a specific \r\n"
     "book you wanted to \r\n"
-    "read, {Player}?{Press}";
+    "read, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FOtherDayRepeatConversation[] =
     "The library is usually open\r\n"
@@ -348,7 +348,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_SharedNorthOrSouthTownMo
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseTownRainyConversation[] =
     "Be careful not to catch\r\n"
-    "cold now, {Player}.{Press}";
+    "cold now, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseTownSunnyConversation[] =
     "Sorry, but the Library is\r\n"
@@ -379,7 +379,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_SupermarketRepeatConvers
 
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_MothersHillMiddleFirstConversation[] =
     "I didn't expect to find \r\n"
-    "you here, {Player}.{Press}\p"
+    "you here, {PlayerName}.{Press}\p"
     "Are you looking for \r\n"
     "plants, too?{Press}";
 

@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Won_AnniversaryDateDialogueChoice_OpeningQuestion[] =
     "おはようある。\r\n"
-    "{NickName}さん、今日何の日\r\n"
+    "{PlayerNickname}さん、今日何の日\r\n"
     "か覚えてるあるか？{Press}";
 
 const char gText_FamilyEvent_Won_AnniversaryDateDialogueChoice_SpouseBirthdayChoice[] =
@@ -42,5 +42,5 @@ const char gText_FamilyEvent_Won_AnniversaryDateDialogueChoice_HandsOccupiedDefe
     "渡せないある。{Press}";
 
 const char gText_FamilyEvent_Won_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse[] =
-    "{NickName}さん自分の誕生日\r\n"
+    "{PlayerNickname}さん自分の誕生日\r\n"
     "もおぼえてないあるか。{Press}";

@@ -5,7 +5,7 @@ const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFig
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFight_RepeatTalk_ThomasThanksPlayer[] =
     "Thanks for helping settle\r\n"
-    "things, {Player}.{Press}";
+    "things, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_NotIntervened_FirstTalk_ThomasWondersWhatCausedFight[] =
     "I wonder what they were\r\n"

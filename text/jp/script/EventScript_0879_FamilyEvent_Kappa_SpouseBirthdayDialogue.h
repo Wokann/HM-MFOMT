@@ -17,7 +17,7 @@ const char gText_FamilyEvent_Kappa_SpouseBirthdayDialogue_KappasBirthday[] =
     "かっぱの誕生日";
 
 const char gText_FamilyEvent_Kappa_SpouseBirthdayDialogue_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Kappa_SpouseBirthdayDialogue_NoDontComeBack[] =
     "…違う。\r\n"

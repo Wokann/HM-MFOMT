@@ -31,7 +31,7 @@ const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_HelloYoureNotFromArou
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_OhImSorryYouMustBe[] =
     "あっ、ごめんなさい。\r\n"
     "あなたが、あの牧場にきた\r\n"
-    "{Player}さんね。{Press}\p"
+    "{PlayerName}さんね。{Press}\p"
     "あなたのことは、\r\n"
     "この町のウワサになってる\r\n"
     "わよ。{Press}";
@@ -42,7 +42,7 @@ const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_MyNamesElliIWorkAt[] 
     "よろしくね。{Press}";
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_ElliAsksWhetherPlayerFeelsIll[] =
-    "あら、{Player}さん\r\n"
+    "あら、{PlayerName}さん\r\n"
     "診察にきたの？{Press}";
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_ReallyItsAlwaysAGoodIdea[] =
@@ -56,7 +56,7 @@ const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_ElliMentionsStuHiding
     "ところで…{Press}";
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_DoYouRealizeTheresSomeoneHiding[] =
-    "{Player}さんの\r\n"
+    "{PlayerName}さんの\r\n"
     "後ろにかくれてないで\r\n"
     "出てきなさい！{Press}";
 
@@ -103,7 +103,7 @@ const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_ILikeYouLetsPlayToget
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_YouDontNeedToHumorHim[] =
     "ユウったら…\r\n"
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "あの子の肩を持たないでよ。{Press}\p"
     "調子にのって、\r\n"
     "もっとイタズラするに\r\n"

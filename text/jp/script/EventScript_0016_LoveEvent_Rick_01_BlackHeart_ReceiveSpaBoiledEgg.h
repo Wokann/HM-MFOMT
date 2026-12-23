@@ -16,11 +16,11 @@ const char gText_LoveEvent_Rick_01_BlackHeart_Rick_AsksIfPlayerIsNew[] =
 
 const char gText_LoveEvent_Rick_01_BlackHeart_Rick_RecognizesNewFarmer[] =
     "今度、牧場に来た人だね。\r\n"
-    "{Player}さんか。\r\n"
+    "{PlayerName}さんか。\r\n"
     "ぼくはリック。よろしくね。{Press}";
 
 const char gText_LoveEvent_Rick_01_BlackHeart_Rick_GreetsReturningPlayer[] =
-    "あっ、{Player}さん。\r\n"
+    "あっ、{PlayerName}さん。\r\n"
     "買い物かい？{Press}";
 
 const char gText_LoveEvent_Rick_01_BlackHeart_Rick_InvitesPlayerToShop[] =
@@ -34,7 +34,7 @@ const char gText_LoveEvent_Rick_01_BlackHeart_Lillia_IntroducesHerself[] =
 
 const char gText_LoveEvent_Rick_01_BlackHeart_Rick_AsksIfPlayerLikesEggs[] =
     "あっ、そうだ。\r\n"
-    "{Player}さんは、卵好き？{Press}";
+    "{PlayerName}さんは、卵好き？{Press}";
 
 const char gText_LoveEvent_Rick_01_BlackHeart_ChoiceLovesEggs[] =
     "好き好き大好き";

@@ -4,7 +4,7 @@ const char gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thom
     "something for the pot.{Press}";
 
 const char gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_AsksWhetherPlayerBroughtIngredient[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Did you bring something \r\n"
     "for the mix? {Press}";
 

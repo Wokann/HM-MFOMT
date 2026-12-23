@@ -20,7 +20,7 @@ const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_IDontThinkIveSe
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_AhYoureTheNewGirlIn[] =
     "Ah, you're the new girl\r\n"
     "in town, aren't you?{Press}\p"
-    "{Player} is your\r\n"
+    "{PlayerName} is your\r\n"
     "name? Nice to meet you!{Press}";
 
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_HuhICantTakeMyEyes[] =
@@ -34,7 +34,7 @@ const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_ThanksAgainChic
 
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriAsksWhetherPlayerLikesChickens[] =
     "Do you like chickens,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_IDo[] =
     "I do.";

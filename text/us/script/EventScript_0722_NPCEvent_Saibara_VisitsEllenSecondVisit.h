@@ -48,7 +48,7 @@ const char gText_NPCEvent_Saibara_VisitsEllenSecondVisit_SaibaraAwkwardlyPrepare
     "going, now... {Press}";
 
 const char gText_NPCEvent_Saibara_VisitsEllenSecondVisit_SaibaraNoticesPlayer[] =
-    "Oh, {Player}!\r\n"
+    "Oh, {PlayerName}!\r\n"
     "I didn't see you there.\r\n"
     "What are you doing here?{Press}";
 

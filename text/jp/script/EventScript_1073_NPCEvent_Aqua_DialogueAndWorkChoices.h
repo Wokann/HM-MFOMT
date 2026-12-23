@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_Introduction[] =
     "はじめて見る人なの。\r\n"
-    "{Player}っていうの？{Press}\p"
+    "{PlayerName}っていうの？{Press}\p"
     "ボクはアクアっていうの。\r\n"
     "よろしくなの。{Press}";
 
@@ -83,12 +83,12 @@ const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship051To100Fi
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTea[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}は\r\n"
+    "{PlayerName}は\r\n"
     "お茶会が好きなの？{Press}";
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}が来れば、\r\n"
+    "{PlayerName}が来れば、\r\n"
     "きっと楽しいお茶会になるの。{Press}";
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationLikesSpringForTeaParties[] =
@@ -107,7 +107,7 @@ const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship101To150Re
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship151PlusRepeatConversationPromisesElaborateTeaParty[] =
     "お茶会のときはとびきり\r\n"
     "おしゃれをするから\r\n"
-    "{Player}も見て欲しいの。{Press}";
+    "{PlayerName}も見て欲しいの。{Press}";
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationWelcomesPlayerAndProtectsCleanliness[] =
     "いらっしゃいなの。\r\n"
@@ -118,11 +118,11 @@ const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship051To10
     "いらっしゃいなの。{Press}";
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationHappyPlayerVisited[] =
-    "わぁ、{Player}なの。\r\n"
+    "わぁ、{PlayerName}なの。\r\n"
     "よく来たの。{Press}";
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationSaysPlayerUnderstandsHisStyle[] =
-    "{Player}は、ボクの\r\n"
+    "{PlayerName}は、ボクの\r\n"
     "おしゃれのセンスを\r\n"
     "わかってるの！{Press}";
 

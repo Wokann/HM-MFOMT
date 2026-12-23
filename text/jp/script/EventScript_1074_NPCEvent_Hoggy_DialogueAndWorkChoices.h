@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_Introduction[] =
     "んあ？…はじめましてなの。\r\n"
-    "{Player}っていうの？{Press}\p"
+    "{PlayerName}っていうの？{Press}\p"
     "ボクはグリーディっていうの。\r\n"
     "よろしくなの。{Press}";
 
@@ -85,12 +85,12 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship051To100F
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTeaPartyTreats[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}は\r\n"
+    "{PlayerName}は\r\n"
     "お茶会好きなの？{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}が来るなら、\r\n"
+    "{PlayerName}が来るなら、\r\n"
     "毎日やってもいいの！{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationLovesTeaPartySweets[] =
@@ -118,12 +118,12 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To1
     "持ってきてくれたの？{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksWhatPlayerBrought[] =
-    "わあ、{Player}なの～。\r\n"
+    "わあ、{PlayerName}なの～。\r\n"
     "今日は何をくれるの？{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectsFoodFromPlayer[] =
     "ボクのおなかがすくと、\r\n"
-    "いつも{Player}が\r\n"
+    "いつも{PlayerName}が\r\n"
     "来てくれるの～。{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLovesEating[] =
@@ -133,11 +133,11 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To1
     "食べないと力が出ないの…{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationSaysPlayerKnowsHisTaste[] =
-    "{Player}はボクの\r\n"
+    "{PlayerName}はボクの\r\n"
     "好き嫌いをよくわかってるの。{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationOffersToWorkHardForPlayer[] =
-    "{Player}のためだったら\r\n"
+    "{PlayerName}のためだったら\r\n"
     "少しくらいおなかがすいても\r\n"
     "がんばれるの。{Press}";
 

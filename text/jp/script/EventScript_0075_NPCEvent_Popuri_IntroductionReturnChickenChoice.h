@@ -20,11 +20,11 @@ const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_IDontThinkIveSe
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_AhYoureTheNewGirlIn[] =
     "あの牧場にきた人って、\r\n"
     "あなただったのね。{Press}\p"
-    "{Player}さんって\r\n"
+    "{PlayerName}さんって\r\n"
     "言うんだ～。よろしくね。{Press}";
 
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_HuhICantTakeMyEyes[] =
-    "あっ、{Player}さん。\r\n"
+    "あっ、{PlayerName}さん。\r\n"
     "ちょっと目をはなしたら、\r\n"
     "コッコが逃げちゃったのよ。{Press}";
 
@@ -34,7 +34,7 @@ const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_ThanksAgainChic
     "捕まえられないのよ。{Press}";
 
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriAsksWhetherPlayerLikesChickens[] =
-    "{Player}さんって、\r\n"
+    "{PlayerName}さんって、\r\n"
     "鶏好き？{Press}";
 
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_IDo[] =

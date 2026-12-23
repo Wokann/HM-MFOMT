@@ -2,7 +2,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailab
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{Player}さんも\r\n"
+    "{PlayerName}さんも\r\n"
     "参加してほしいんだけど…\r\n"
     "鶏がいないんじゃ{Press}\r\n"
     "しょうがないか。{Press}";
@@ -11,7 +11,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailab
     "おはよう、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{NickName}も\r\n"
+    "{PlayerNickname}も\r\n"
     "参加してほしいんだけど…\r\n"
     "鶏がいないんじゃ{Press}\r\n"
     "しょうがないか。{Press}";
@@ -20,7 +20,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAva
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{Player}さんも\r\n"
+    "{PlayerName}さんも\r\n"
     "参加してほしいんだけど…\r\n"
     "ヒヨコじゃだめだね…{Press}";
 
@@ -28,7 +28,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAva
     "おはよう、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{NickName}も\r\n"
+    "{PlayerNickname}も\r\n"
     "参加してほしいんだけど…\r\n"
     "ヒヨコじゃだめだね…{Press}";
 
@@ -36,14 +36,14 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChick
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{Player}さんも\r\n"
+    "{PlayerName}さんも\r\n"
     "エントリーするかい？{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPromptMarriedToRick[] =
     "おはよう、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{NickName}も\r\n"
+    "{PlayerNickname}も\r\n"
     "エントリーするかい？{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceEnterChicken[] =
@@ -60,7 +60,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExis
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{Player}さんも\r\n"
+    "{PlayerName}さんも\r\n"
     "参加してほしいんだけど…\r\n"
     "参加できそうな鶏がいないね…{Press}";
 
@@ -68,7 +68,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExis
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{NickName}も\r\n"
+    "{PlayerNickname}も\r\n"
     "参加してほしいんだけど…\r\n"
     "参加できそうな鶏がいないね…{Press}";
 

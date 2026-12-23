@@ -9,7 +9,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_Introduction[] =
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse[] =
     "ありがとう。\r\n"
-    "さすが、{NickName}。{Press}\p"
+    "さすが、{PlayerNickname}。{Press}\p"
     "僕の誕生日をちゃんと覚えてて\r\n"
     "くれたんだね。\r\n"
     "嬉しいよ。{Press}";
@@ -23,7 +23,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseBirthda
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse[] =
     "ありがとう。{Press}\p"
-    "{NickName}の所のこれは\r\n"
+    "{PlayerNickname}の所のこれは\r\n"
     "最高においしいからね。\r\n"
     "ありがたく頂くよ。{Press}";
 
@@ -34,8 +34,8 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseSpecial
     "のが一番なんだよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
-    "ありがとう！{NickName}。\r\n"
-    "{NickName}は結婚しても\r\n"
+    "ありがとう！{PlayerNickname}。\r\n"
+    "{PlayerNickname}は結婚しても\r\n"
     "よく気が利くなぁ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse[] =
@@ -44,7 +44,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseFavorit
     "本当に助かるんだよ！{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
-    "ありがとう！{NickName}。\r\n"
+    "ありがとう！{PlayerNickname}。\r\n"
     "僕の奥さんだけあって\r\n"
     "栄養管理ができてるね。{Press}";
 
@@ -54,7 +54,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseLikedGi
     "気が利いてるなぁ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
-    "ありがとう。{NickName}。\r\n"
+    "ありがとう。{PlayerNickname}。\r\n"
     "いろいろと使えそうだな。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse[] =
@@ -62,7 +62,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseNeutral
     "もらっておくよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse[] =
-    "…ありがとう。{NickName}。\r\n"
+    "…ありがとう。{PlayerNickname}。\r\n"
     "今日はいいけどこれからは\r\n"
     "ひかえてくれるかな。{Press}";
 
@@ -72,7 +72,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseDislike
     "欲しくないな。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse[] =
-    "{NickName}。これからは\r\n"
+    "{PlayerNickname}。これからは\r\n"
     "これは持ってきちゃだめだよ。\r\n"
     "手も汚れるしね。{Press}";
 
@@ -96,7 +96,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseUnfavor
     "ってくれ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse[] =
-    "おや、{NickName}は\r\n"
+    "おや、{PlayerNickname}は\r\n"
     "金属アレルギーかい？\r\n"
     "だったらもらっておくよ。{Press}";
 
@@ -105,9 +105,9 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseAccesso
     "僕に？ありがとう。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse[] =
-    "{NickName}、それ買ったの？\r\n"
+    "{PlayerNickname}、それ買ったの？\r\n"
     "え？僕にかい？{Press}\p"
-    "{NickName}のかと思ったよ。\r\n"
+    "{PlayerNickname}のかと思ったよ。\r\n"
     "もらっておくよ。ありがとう。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse[] =
@@ -130,13 +130,13 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpousePerfume
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse[] =
     "おやおや、今日は春の感謝祭\r\n"
     "だよ。これは好きだけど\r\n"
-    "{NickName}が渡して\r\n"
+    "{PlayerNickname}が渡して\r\n"
     "どうするんだよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_SpringThanksgivingNonPlayerSpouseGiftResponse[] =
     "ありがとう…\r\n"
     "今日これを渡されるなんて…{Press}\p"
-    "{Player}くんは\r\n"
+    "{PlayerName}くんは\r\n"
     "変わってるなぁ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_WinterThanksgivingRivalSpouseGiftResponse[] =
@@ -181,7 +181,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_RecipeTeachingMixedJui
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_AcceptsBlueFeatherProposal[] =
     "待ちたまえ…　ま…　まだ心の\r\n"
     "準備が…{Press}\p"
-    "とりあえず、{Player}くん\r\n"
+    "とりあえず、{PlayerName}くん\r\n"
     "の家に行こう。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalSpouseCommentsOnBlueFeather[] =
@@ -204,12 +204,12 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_GameCubeLinkForgetMeNo
     "は超一流なんだ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_InvitesPlayerToStarryNightFestival[] =
-    "{Player}くん、君は明日が\r\n"
+    "{PlayerName}くん、君は明日が\r\n"
     "星夜祭なのを知っているかな。{Press}\p"
     "僕は毎年カーターさんと過ごし\r\n"
     "ているのだが、君も一緒にどう\r\n"
     "かなと思って。{Press}\p"
-    "３人だったら{Player}くん\r\n"
+    "３人だったら{PlayerName}くん\r\n"
     "の家でパーティーした方が良い\r\n"
     "と思うのだが。{Press}";
 
@@ -263,7 +263,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PregnancyStage3FirstCo
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PregnancyStage3RepeatConversation[] =
     "牧場の仕事は無理しない\r\n"
     "程度にしておくんだよ。{Press}\p"
-    "これは{NickName}の夫として\r\n"
+    "これは{PlayerNickname}の夫として\r\n"
     "言ってるんだよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PregnancyStage4FirstConversation[] =
@@ -285,15 +285,15 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildNewbornStageRepea
     "子供はやっぱり特別だよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildInfantStageFirstConversation[] =
-    "{Baby}は健康状態も\r\n"
+    "{ChildName}は健康状態も\r\n"
     "いいしすくすく育ってるよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildInfantStageRepeatConversation[] =
-    "さすが{NickName}の\r\n"
+    "さすが{PlayerNickname}の\r\n"
     "子供だけあって丈夫だよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildPreWalkingStageFirstConversation[] =
-    "{Baby}は\r\n"
+    "{ChildName}は\r\n"
     "そろそろ歩くんじゃないかな。{Press}\p"
     "時期的に言っても\r\n"
     "そろそろなはずなんだ。{Press}";
@@ -303,9 +303,9 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildPreWalkingStageRe
     "仕事だったら仕方ないけどね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildWalkingStageFirstConversation[] =
-    "{Baby}はおてんば\r\n"
+    "{ChildName}はおてんば\r\n"
     "だなぁ。{Press}\p"
-    "きっと{NickName}に\r\n"
+    "きっと{PlayerNickname}に\r\n"
     "似たのかもしれないね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildWalkingStageRepeatConversation[] =
@@ -314,12 +314,12 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildWalkingStageRepea
     "毎日驚かされるよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildOlderStageFirstConversation[] =
-    "ありがとう。{NickName}。{Press}\p"
+    "ありがとう。{PlayerNickname}。{Press}\p"
     "僕の子供を丈夫に産んでくれて\r\n"
     "とても感謝しているよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChildOlderStageRepeatConversation[] =
-    "{Baby}ももうすぐ\r\n"
+    "{ChildName}ももうすぐ\r\n"
     "お話出来るみたいだね。{Press}\p"
     "まだまだ先は長いけど\r\n"
     "こうして幸せなのも君といる\r\n"
@@ -350,7 +350,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseG
     "気がするんだけど…{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningFirstConversation[] =
-    "おはよう。{NickName}。{Press}";
+    "おはよう。{PlayerNickname}。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation[] =
     "気が向いたら検診においで。\r\n"
@@ -358,7 +358,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseY
     "変わらないけどね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation[] =
-    "おかえり。{NickName}。\r\n"
+    "おかえり。{PlayerNickname}。\r\n"
     "今日は何かあった？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation[] =
@@ -367,11 +367,11 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseY
     "当然、教えられないよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation[] =
-    "おはよう。{NickName}。\r\n"
+    "おはよう。{PlayerNickname}。\r\n"
     "今朝の調子はどうだい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation[] =
-    "{NickName}はえらいよ。\r\n"
+    "{PlayerNickname}はえらいよ。\r\n"
     "どんなときでも朝食を\r\n"
     "抜かないよね。{Press}\p"
     "それが出来てない人が\r\n"
@@ -388,7 +388,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseO
     "食べ物とかは必須だよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation[] =
-    "おはよう。{NickName}。\r\n"
+    "おはよう。{PlayerNickname}。\r\n"
     "今日も元気そうだね。\r\n"
     "健康で何よりだよ。{Press}";
 
@@ -398,7 +398,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseR
     "ものだからね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation[] =
-    "おかえり。{NickName}。{Press}\p"
+    "おかえり。{PlayerNickname}。{Press}\p"
     "今日は仕事終わり？\r\n"
     "健康のためにも今日中に\r\n"
     "寝るようにね♡{Press}";
@@ -408,7 +408,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseFarmhouseR
     "食品とかで補うといいよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicPregnancyFirstConversation[] =
-    "やぁ、{NickName}。\r\n"
+    "やぁ、{PlayerNickname}。\r\n"
     "ゆっくりしていくといいよ。{Press}\p"
     "ここなら休憩がてらにきて\r\n"
     "もらってもいいし。{Press}";
@@ -419,13 +419,13 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicPreg
     "転ばないようにね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthFirstConversation[] =
-    "{Baby}はどうだい？\r\n"
+    "{ChildName}はどうだい？\r\n"
     "元気にしているかい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthRepeatConversation[] =
     "これからが子育てが大変な\r\n"
     "時だからね。{Press}\p"
-    "{NickName}もしんどかったら\r\n"
+    "{PlayerNickname}もしんどかったら\r\n"
     "休むんだよ。{Press}\p"
     "僕は家族なんだから\r\n"
     "頼ってくれてもいいんだよ。{Press}";
@@ -437,7 +437,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicOrLi
     "出ていってくれないか！{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicGreenHeartFirstConversation[] =
-    "あ、{NickName}。\r\n"
+    "あ、{PlayerNickname}。\r\n"
     "どうかしたのかい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicGreenHeartRepeatConversation[] =
@@ -446,7 +446,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicGree
     "仕事中だよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicYellowHeartFirstConversation[] =
-    "いらっしゃい。{NickName}。\r\n"
+    "いらっしゃい。{PlayerNickname}。\r\n"
     "会いに来てくれたのかい？\r\n"
     "ゆっくりしていってくれ。{Press}";
 
@@ -457,17 +457,17 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicYell
     "うっかり触らないようにね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicOrangeHeartFirstConversation[] =
-    "お、{NickName}じゃないか。\r\n"
+    "お、{PlayerNickname}じゃないか。\r\n"
     "近くに用でもあったのかい？\r\n"
     "ゆっくりしていくといいよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicOrangeHeartRepeatConversation[] =
     "僕は頑張ってるよ！\r\n"
     "街の人のためにも\r\n"
-    "{NickName}のためにも！{Press}";
+    "{PlayerNickname}のためにも！{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartFirstConversation[] =
-    "あ、{NickName}。\r\n"
+    "あ、{PlayerNickname}。\r\n"
     "いらっしゃい。\r\n"
     "ゆっくりしていってくれ。{Press}";
 
@@ -477,7 +477,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicRedH
     "嬉しいよ！{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalSpouseClinicPlayerMarriedOtherCandidateFirstConversation[] =
-    "{Player}くんは結婚して\r\n"
+    "{PlayerName}くんは結婚して\r\n"
     "よかったなってエリィと\r\n"
     "一緒に言ってたんだ。{Press}\r\n"
     "え？なぜかって？{Press}";
@@ -506,7 +506,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "お金は取るけどね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerMarriedOtherCandidateAfterRivalEvent1FirstConversation[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "体の方は大丈夫かい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerMarriedOtherCandidateAfterRivalEvent1RepeatConversation[] =
@@ -551,7 +551,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalWeddingTransition
     "ど。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerFianceClinicFirstConversation[] =
-    "あ、{Player}くん。\r\n"
+    "あ、{PlayerName}くん。\r\n"
     "もうすぐ結婚なんて\r\n"
     "まだ信じられないよ。{Press}";
 
@@ -559,7 +559,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerFianceClinicRepe
     "僕はこんな人間だからね。{Press}\p"
     "わかってくれる人が\r\n"
     "少ないんだよ。\r\n"
-    "今は{Player}くんがわかっ{Press}\p"
+    "今は{PlayerName}くんがわかっ{Press}\p"
     "てくれたからね。幸せだよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicBlackHeartFirstConversation[] =
@@ -570,7 +570,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicBlackHe
     "気になったら来たまえ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicPurpleHeartFirstConversation[] =
-    "おや、{Player}くん。\r\n"
+    "おや、{PlayerName}くん。\r\n"
     "牧場はどうだい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicPurpleHeartRepeatConversation[] =
@@ -578,16 +578,16 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicPurpleH
     "しっかり食べないとダメだよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicBlueHeartFirstConversation[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "元気でやってるかい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicBlueHeartRepeatConversation[] =
-    "{Player}くんは一人だから\r\n"
+    "{PlayerName}くんは一人だから\r\n"
     "人一倍健康に気をつけないと\r\n"
     "いけないよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicGreenHeartFirstConversation[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "今日の調子はどうだい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicGreenHeartRepeatConversation[] =
@@ -602,13 +602,13 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicYellowH
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicYellowHeartRepeatConversation[] =
     "医者の僕がびっくりするほど\r\n"
-    "{Player}くんは働くね。{Press}\p"
+    "{PlayerName}くんは働くね。{Press}\p"
     "強くたくましくっていうのは\r\n"
     "君のような人のために\r\n"
     "あるようだ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartFirstConversation[] =
-    "最近、{Player}くんの\r\n"
+    "最近、{PlayerName}くんの\r\n"
     "栄養管理が気になって\r\n"
     "仕方がないよ。{Press}";
 
@@ -619,14 +619,14 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicOrangeH
     "う～ん。気になるな～。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicRedHeartFirstConversation[] =
-    "{Player}くんにとって\r\n"
+    "{PlayerName}くんにとって\r\n"
     "僕はどういう存在なのかな？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicRedHeartRepeatConversation[] =
-    "僕は{Player}くんがいると\r\n"
+    "僕は{PlayerName}くんがいると\r\n"
     "元気付けられるよ。{Press}\p"
     "医者の僕とは違う元気を与える\r\n"
-    "力を持つ{Player}くんに\r\n"
+    "力を持つ{PlayerName}くんに\r\n"
     "尊敬しているんだ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalSpouseClinicSecondFloorFirstConversation[] =
@@ -645,7 +645,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicSecondF
     "もう休みたいんだけど。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyFirstConversation[] =
-    "やぁ、{NickName}も本を\r\n"
+    "やぁ、{PlayerNickname}も本を\r\n"
     "読みにきたのかい？{Press}\p"
     "お腹の子供にも読み聞かせて\r\n"
     "あげるといいよ。\r\n"
@@ -660,7 +660,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryAft
     "あったらいいのにね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryAfterChildbirthRepeatConversation[] =
-    "{Baby}にはまだ\r\n"
+    "{ChildName}にはまだ\r\n"
     "早いって？{Press}\p"
     "そんなことないよ。\r\n"
     "見せるだけでも違うはずだよ。\r\n"
@@ -673,7 +673,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryBel
     "静かに本を読みたいんだ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryGreenHeartFirstConversation[] =
-    "{NickName}か。{Press}";
+    "{PlayerNickname}か。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryGreenHeartRepeatConversation[] =
     "あまり話しかけないで\r\n"
@@ -682,16 +682,16 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryGre
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryYellowHeartFirstConversation[] =
     "やぁ、奇遇だね。\r\n"
-    "{NickName}も何か読みにきた\r\n"
+    "{PlayerNickname}も何か読みにきた\r\n"
     "のかい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryYellowHeartRepeatConversation[] =
-    "ここって{NickName}のために\r\n"
+    "ここって{PlayerNickname}のために\r\n"
     "あるような図書館のように思\r\n"
     "えるのは僕だけかな？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryOrangeHeartFirstConversation[] =
-    "ここの本は{NickName}もお世\r\n"
+    "ここの本は{PlayerNickname}もお世\r\n"
     "話になってるんじゃないか？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryOrangeHeartRepeatConversation[] =
@@ -700,11 +700,11 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryOra
     "何で読まないんだろうね？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryRedHeartFirstConversation[] =
-    "やぁ、{NickName}。\r\n"
+    "やぁ、{PlayerNickname}。\r\n"
     "ここは静かで落ち着くなぁ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryRedHeartRepeatConversation[] =
-    "落ち着くのは{NickName}が\r\n"
+    "落ち着くのは{PlayerNickname}が\r\n"
     "いるせいかもしれないね。\r\n"
     "家族ってすごいね。{Press}";
 
@@ -718,18 +718,18 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedLibraryBasilR
     "ても役に立つよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorPregnancyFirstConversation[] =
-    "あれ、{NickName}。\r\n"
+    "あれ、{PlayerNickname}。\r\n"
     "どうしたんだ？{Press}\p"
     "お腹の赤ちゃんのこと忘れてる\r\n"
     "んじゃないか？{Press} ";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorPregnancyRepeatConversation[] =
-    "って思うくらい{NickName}は\r\n"
+    "って思うくらい{PlayerNickname}は\r\n"
     "よく動くなー。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorAfterChildbirthFirstConversation[] =
-    "{NickName}じゃないか。\r\n"
-    "{Baby}はどうだい？\r\n"
+    "{PlayerNickname}じゃないか。\r\n"
+    "{ChildName}はどうだい？\r\n"
     "ちゃんと見ててくれよ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorAfterChildbirthRepeatConversation[] =
@@ -739,23 +739,23 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorAft
     "いとなぁ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchBelowGreenHeartFirstConversation[] =
-    "{NickName}……………………{Press}";
+    "{PlayerNickname}……………………{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchBelowGreenHeartRepeatConversation[] =
     "放っておいてくれないかな！{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchGreenHeartFirstConversation[] =
-    "あ、{NickName}。\r\n"
+    "あ、{PlayerNickname}。\r\n"
     "どうしたの？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchGreenHeartRepeatConversation[] =
     "用がないなら話しかけないで\r\n"
     "くれるかい。{Press}\p"
-    "今、{NickName}と話す気分\r\n"
+    "今、{PlayerNickname}と話す気分\r\n"
     "じゃないんだ！{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchYellowHeartFirstConversation[] =
-    "やぁ、{NickName}。\r\n"
+    "やぁ、{PlayerNickname}。\r\n"
     "こんなところで何を\r\n"
     "しているんだい？{Press}";
 
@@ -767,7 +767,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrC
     "僕たち夫婦なんだから！{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchOrangeHeartFirstConversation[] =
-    "あれ、{NickName}。\r\n"
+    "あれ、{PlayerNickname}。\r\n"
     "こんなところで会うなんて奇遇\r\n"
     "だね。{Press}";
 
@@ -777,11 +777,11 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrC
     "帰るから家で待ってて。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchRedHeartFirstConversation[] =
-    "やぁ、{NickName}。\r\n"
+    "やぁ、{PlayerNickname}。\r\n"
     "忘れ物でもしてたかな？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchRedHeartRepeatConversation[] =
-    "僕は{NickName}と一緒になれ\r\n"
+    "僕は{PlayerNickname}と一緒になれ\r\n"
     "て幸せだよ。\r\n"
     "心からそう思っているよ。{Press}";
 
@@ -809,7 +809,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchPreg
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthFirstConversation[] =
     "おや、どうしたんだい。\r\n"
-    "{Baby}はどうしてる？{Press}";
+    "{ChildName}はどうしてる？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthRepeatConversation[] =
     "そっか。\r\n"
@@ -822,11 +822,11 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchAfte
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchGreenHeartRepeatConversation[] =
     "用がないなら話しかけないでく\r\n"
     "れるかい。{Press}\p"
-    "今、{NickName}と話す気分\r\n"
+    "今、{PlayerNickname}と話す気分\r\n"
     "じゃないんだ！{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerFianceChurchFirstConversation[] =
-    "あれ、{Player}くん。\r\n"
+    "あれ、{PlayerName}くん。\r\n"
     "式場を見にきたの？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerFianceChurchRepeatConversation[] =

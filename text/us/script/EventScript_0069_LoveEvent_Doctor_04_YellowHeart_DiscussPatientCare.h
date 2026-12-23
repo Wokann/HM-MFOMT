@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Doctor_04_YellowHeart_ElliAsksPlayerForFavor[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Do you have a second?{Press}";
 
 const char gText_LoveEvent_Doctor_04_YellowHeart_ElliWorriesAboutDoctor[] =

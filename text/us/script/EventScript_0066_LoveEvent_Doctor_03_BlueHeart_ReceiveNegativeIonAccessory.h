@@ -1,6 +1,6 @@
 const char gText_LoveEvent_Doctor_03_BlueHeart_ElliGreetsAndChecksOnPlayer[] =
     "Hello. How are you,\r\n"
-    "{Player}?\r\n"
+    "{PlayerName}?\r\n"
     "How's your farm?{Press}";
 
 const char gText_LoveEvent_Doctor_03_BlueHeart_ElliSaysDoctorWantsToMeet[] =
@@ -25,7 +25,7 @@ const char gText_LoveEvent_Doctor_03_BlueHeart_ElliSendsPlayerToDoctor[] =
     "doctor.{Press}";
 
 const char gText_LoveEvent_Doctor_03_BlueHeart_DoctorWelcomesPlayer[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "I was waiting for you.{Press}\p"
     "I have something good I\r\n"
     "want to give you.{Press}\p"
@@ -42,7 +42,7 @@ const char gText_LoveEvent_Doctor_03_BlueHeart_DoctorIntroducesUnconventionalIte
     "to the people here.{Press}\p"
     "So, I thought about who\r\n"
     "I should start with...{Press}\p"
-    "And {Player}, you\r\n"
+    "And {PlayerName}, you\r\n"
     "are all I can think of.{Press}";
 
 const char gText_LoveEvent_Doctor_03_BlueHeart_DoctorExplainsNegativeIonAccessory[] =

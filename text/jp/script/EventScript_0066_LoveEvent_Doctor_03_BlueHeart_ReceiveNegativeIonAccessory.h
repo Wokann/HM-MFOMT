@@ -1,12 +1,12 @@
 const char gText_LoveEvent_Doctor_03_BlueHeart_ElliGreetsAndChecksOnPlayer[] =
     "こんにちは。\r\n"
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "牧場頑張ってる？{Press}";
 
 const char gText_LoveEvent_Doctor_03_BlueHeart_ElliSaysDoctorWantsToMeet[] =
     "そう。それは何よりね。{Press}\p"
     "あっ。そういえば、ドクターが\r\n"
-    "{Player}さんに渡したい物\r\n"
+    "{PlayerName}さんに渡したい物\r\n"
     "があるんですって。{Press}";
 
 const char gText_LoveEvent_Doctor_03_BlueHeart_ChoiceAskWhyDoctorCalled[] =
@@ -25,7 +25,7 @@ const char gText_LoveEvent_Doctor_03_BlueHeart_ElliSendsPlayerToDoctor[] =
     "ドクターの所に行ってみて。{Press}";
 
 const char gText_LoveEvent_Doctor_03_BlueHeart_DoctorWelcomesPlayer[] =
-    "やぁ。{Player}くん。\r\n"
+    "やぁ。{PlayerName}くん。\r\n"
     "待ってたよ。{Press}\p"
     "今日は、君に取っておきのもの\r\n"
     "をあげようと思っていたんだ。{Press}\p"
@@ -42,7 +42,7 @@ const char gText_LoveEvent_Doctor_03_BlueHeart_DoctorIntroducesUnconventionalIte
     "んだ。{Press}\p"
     "それで、誰か試しに使って欲し\r\n"
     "いなと思ってるんだけど…{Press}\p"
-    "ここはやっぱり{Player}\r\n"
+    "ここはやっぱり{PlayerName}\r\n"
     "くんが一番適任かと思ってね。{Press}";
 
 const char gText_LoveEvent_Doctor_03_BlueHeart_DoctorExplainsNegativeIonAccessory[] =

@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_Introduction[] =
     "Hmm? ...How do you do.\r\n"
-    "You're {Player}?{Press}\p"
+    "You're {PlayerName}?{Press}\p"
     "I'm Hoggy, budum.\r\n"
     "Nice to meet you.{Press}";
 
@@ -119,7 +119,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To1
     "to eat?{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksWhatPlayerBrought[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "What did you bring today?{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectsFoodFromPlayer[] =

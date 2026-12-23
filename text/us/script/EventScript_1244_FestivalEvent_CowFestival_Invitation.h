@@ -5,7 +5,7 @@ const char gText_FestivalEvent_CowFestival_Invitation_NoCows[] =
     "pregnant healthy Cow, you\r\n"
     "can enter it. {Press}\p"
     "I hope to see a Cow from \r\n"
-    "{Place1} next year.{Press}\p"
+    "{FarmName} next year.{Press}\p"
     "See you tomorrow! {Press}";
 
 const char gText_FestivalEvent_CowFestival_Invitation_OnlyCalves[] =
@@ -22,7 +22,7 @@ const char gText_FestivalEvent_CowFestival_Invitation_EligibleCowAvailable[] =
     "The Cow Festival is tomorrow\r\n"
     "in Rose Square. {Press}\p"
     "Are you going to enter a \r\n"
-    "Cow from {Place1} Farm?{Press}";
+    "Cow from {FarmName} Farm?{Press}";
 
 const char gText_FestivalEvent_CowFestival_Invitation_IWill[] =
     "I will.";

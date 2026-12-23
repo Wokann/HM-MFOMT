@@ -18,14 +18,14 @@ const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_RicksBirthd
     "リックの誕生日";
 
 const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
 
 const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_YupHappyBirthdayIDidMy[] =
     "そう！　おめでとう！\r\n"
-    "今日は{NickName}のために\r\n"
+    "今日は{PlayerNickname}のために\r\n"
     "頑張ったんだ。食べて食べて。{Press}";
 
 const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_AndHereIsAPresentFor[] =
@@ -56,23 +56,23 @@ const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_ICookedSome
 
 const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_WhatYouForgotWhenMyBirthday[] =
     "何てことだ！\r\n"
-    "{NickName}は、ぼくの誕生日\r\n"
+    "{PlayerNickname}は、ぼくの誕生日\r\n"
     "を忘れてたんだね。{Press}\p"
     "その上、自分の誕生日さえ忘れ\r\n"
     "てるなんて…\r\n"
     "あきれてものが言えないよ。{Press}";
 
 const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_BabySBirthdayYouMustBe[] =
-    "{Baby}の誕生日だって！\r\n"
+    "{ChildName}の誕生日だって！\r\n"
     "適当なのにも程があるよ！{Press}\p"
-    "要するに{NickName}は自分の\r\n"
+    "要するに{PlayerNickname}は自分の\r\n"
     "誕生日も子供の誕生日も忘れて\r\n"
     "たわけだね！{Press}";
 
 const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_WhatAnniversaryYouCantBeSerioius[] =
     "え？　結婚記念日？\r\n"
     "何言ってるんだよ。今日は\r\n"
-    "{NickName}の誕生日だろ？{Press}";
+    "{PlayerNickname}の誕生日だろ？{Press}";
 
 const char gText_FamilyEvent_Rick_PlayerBirthdayDinnerDialogueChoice_FinishUpYourWorkItsA[] =
     "早く仕事終わらせてくれよ。\r\n"

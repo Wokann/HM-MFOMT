@@ -143,7 +143,7 @@ const char gText_NPCEvent_Van_DialogueAndGiftResponses_BlueFeatherResponse[] =
     "to someone? Good for you!{Press}";
 
 const char gText_NPCEvent_Van_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyIntroduction[] =
-    "Do you know {Place2}\r\n"
+    "Do you know {LinkPartnerFarmName}\r\n"
     "Farm in Forget-Me-Not\r\n"
     "Valley? They make a ton of{Press}\r\n"
     "money.{Press}\p"

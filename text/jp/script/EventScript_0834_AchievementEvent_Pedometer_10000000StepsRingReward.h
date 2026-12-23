@@ -6,7 +6,7 @@ const char gText_AchievementEvent_Pedometer_10000000StepsRingReward_HarvestGodde
     "おめでとうございまーす。{Press}\p"
     "で、{Press}\p"
     "女のコでここまで頑張ったのは\r\n"
-    "{Player}ちゃんがはじめて\r\n"
+    "{PlayerName}ちゃんがはじめて\r\n"
     "だから、{Press}\p"
     "今回だけ特別にプレゼントを\r\n"
     "あげちゃうわね。{Press}\p"
@@ -14,7 +14,7 @@ const char gText_AchievementEvent_Pedometer_10000000StepsRingReward_HarvestGodde
     "でもこれは持ち物とか装備じゃ\r\n"
     "ないから注意してね。{Press}\p"
     "『資産表』の、\r\n"
-    "{Player}ちゃんの名前の横\r\n"
+    "{PlayerName}ちゃんの名前の横\r\n"
     "に表示されるようになるのよ。{Press}\p"
     "それだけ。じゃね～。{Press}";
 

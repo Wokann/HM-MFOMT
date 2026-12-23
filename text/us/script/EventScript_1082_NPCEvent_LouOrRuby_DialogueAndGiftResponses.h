@@ -74,7 +74,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_CommentsOnBlueFeath
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeLinkIntroductionDialogue[] =
     "In Forget-Me-Not Valley,\r\n"
-    "{Passerby1} is very\r\n"
+    "{LinkPartnerPlayerName} is very\r\n"
     "good at fishing.{Press}\p"
     "You'd be surprised how\r\n"
     "many fish she's caught.{Press}";
@@ -95,7 +95,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipeRewar
     "something good for you.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe01WildGrapeJuice[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "Here is a handy recipe for\r\n"
     "you.{Press}\p"
@@ -110,7 +110,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe01Wil
     "Try it sometime.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe02CornFlakes[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "How about this dish?{Press}\p"
     "Do you know how to make\r\n"
@@ -126,7 +126,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe02Cor
     "if you want.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe03BuckwheatChips[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "I have a good recipe.{Press}\p"
     "Do you know how to make\r\n"
@@ -142,7 +142,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe03Buc
     "want.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe04MountainStew[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "I have a very interesting\r\n"
     "recipe to tell you.{Press}\p"
@@ -159,7 +159,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe04Mou
     "if you want.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe05ToastedRiceCake[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "How about this recipe?{Press}\p"
     "Toasted rice cakes?\r\n"
@@ -173,7 +173,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe05Toa
     "it.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe06BakedCorn[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "How about this recipe?{Press}\p"
     "Do you know how to make\r\n"
@@ -189,7 +189,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe06Bak
     "Try it.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe07TurbojoltXL[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "I know an interesting\r\n"
     "recipe.{Press}\p"
@@ -204,7 +204,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe07Tur
     "fatigued.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe08VegetableJuice[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "How about this recipe?{Press}\p"
     "Vegetable Juice?\r\n"
@@ -219,7 +219,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe08Veg
     "you want to that.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe09CurryBread[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "I have a good recipe.{Press}\p"
     "Do you like curried bread?\r\n"
@@ -231,7 +231,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe09Cur
     "things in it. It's fun.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe10AppleSouffle[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like to cook?{Press}\p"
     "I'll tell you a good\r\n"
     "recipe.{Press}\p"
@@ -254,7 +254,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FLowFriendshipR
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FMediumFriendshipFirstConversation[] =
     "Oh hello,\r\n"
-    "{Player}.\r\n"
+    "{PlayerName}.\r\n"
     "How are you?{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FMediumFriendshipRepeatConversation[] =
@@ -264,7 +264,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FMediumFriendsh
     "generous.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FHighFriendshipFirstConversation[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "know Forget-Me-Not Valley?{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FHighFriendshipRepeatConversation[] =

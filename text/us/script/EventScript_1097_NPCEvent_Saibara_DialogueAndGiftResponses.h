@@ -92,8 +92,8 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlueFeatherAdviceToGi
     "want to marry.{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlacksmithAfterGrayChildbirthFirstConversationAsksAboutBaby[] =
-    "Hi, {Player}.\r\n"
-    "How is {Baby}?\r\n"
+    "Hi, {PlayerName}.\r\n"
+    "How is {ChildName}?\r\n"
     "{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlacksmithAfterGrayChildbirthRepeatConversationCelebratesGreatGrandfatherhood[] =
@@ -142,7 +142,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownMorningCommentsOn
     "What a nice weather.{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownAfternoonGoingShopping[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "I'm going shopping.{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownEveningGoingToInn[] =
@@ -166,7 +166,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketLowFriends
     "What do you want from me?{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversationShopsForSupplies[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "I came to do grocery\r\n"
     "shopping.{Press}";
 
@@ -178,7 +178,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriend
     "of myself.{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageLowFriendshipFirstConversationInvitesPlayerToRelax[] =
-    "{Player}.\r\n"
+    "{PlayerName}.\r\n"
     "Are you done working?\r\n"
     "I come here every night.{Press}\p"
     "I love this place.\r\n"
@@ -191,7 +191,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageL
     "funny at the same time.{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageHighFriendshipFirstConversationOffersDrink[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Do you want to join me?{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageHighFriendshipRepeatConversationPraisesGraysGrowth[] =
@@ -203,7 +203,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageH
     "learn, though.{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageLowFriendshipFirstConversationAsksAboutWine[] =
-    "{Player}, have you\r\n"
+    "{PlayerName}, have you\r\n"
     "tasted the wine from this\r\n"
     "town?{Press}\p"
     "It's one form of art.\r\n"
@@ -215,7 +215,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriage
     "the wine from here.{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipFirstConversationGreetsPlayer[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "What a nice evening.{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipRepeatConversationReflectsOnAge[] =
@@ -236,7 +236,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitAfte
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitBeforeMaryGrayMarriageFirstConversationAsksIfPlayerLikesHiking[] =
     "Ahem. Do you like hiking,\r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "I close my shop on\r\n"
     "Thursdays to hike.{Press}";
 

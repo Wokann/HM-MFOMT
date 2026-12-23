@@ -17,13 +17,13 @@ const char gText_LoveEvent_Cliff_03_BlueHeart_CliffReassuresDuke[] =
     "いえ、本当に大丈夫ですから…{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_DukeGreetsPlayer[] =
-    "よぅ！　{Player}じゃ\r\n"
+    "よぅ！　{PlayerName}じゃ\r\n"
     "ないか。\r\n"
     "ちょっとこっちにこいよ。{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_DukeAsksPlayerToHelpCliff[] =
     "クリフ。ちょうどいいや。\r\n"
-    "{Player}とマザーズ\r\n"
+    "{PlayerName}とマザーズ\r\n"
     "ヒルにいってきたらどうだ。{Press}\p"
     "今日みたいないい天気の日の\r\n"
     "眺めは最高だぞ。{Press}";
@@ -40,7 +40,7 @@ const char gText_LoveEvent_Cliff_03_BlueHeart_CliffInsistsWorkIsHisResponsibilit
     "これは僕の仕事です。{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_DukePromptsCliffToThankPlayer[] =
-    "クリフ。{Player}に、\r\n"
+    "クリフ。{PlayerName}に、\r\n"
     "まだこの仕事を紹介してくれた\r\n"
     "お礼をしてないんじゃないか？{Press}\p"
     "いい機会だし一緒に行ってこい\r\n"
@@ -51,13 +51,13 @@ const char gText_LoveEvent_Cliff_03_BlueHeart_CliffAgreesToAcceptHelp[] =
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_CliffApologizesForDukesPressure[] =
     "デュークさんは強引だなぁ。\r\n"
-    "ごめんね。{Player}さん。{Press}";
+    "ごめんね。{PlayerName}さん。{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_CliffThanksPlayerForHelping[] =
     "でも、ちゃんとお礼は言ってお\r\n"
     "きたかったんだ。\r\n"
     "本当にありがとう。{Press}\p"
-    "{Player}さんのおかげで、\r\n"
+    "{PlayerName}さんのおかげで、\r\n"
     "この町での生き方みたいなのが\r\n"
     "ちょっと見えてきたよ。{Press}";
 
@@ -66,7 +66,7 @@ const char gText_LoveEvent_Cliff_03_BlueHeart_CliffDiscussesWineryWork[] =
     "ね。{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_CliffAsksIfPlayerLikesWineryWork[] =
-    "ところで、{Player}さんは\r\n"
+    "ところで、{PlayerName}さんは\r\n"
     "今の仕事好き？{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_ChoiceEnjoyWineryWork[] =

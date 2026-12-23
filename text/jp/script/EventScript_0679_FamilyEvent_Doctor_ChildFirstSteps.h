@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Doctor_ChildFirstSteps_NickNameWatchThisItsSimplyAmazing[] =
-    "{NickName}。すごい瞬間を\r\n"
+    "{PlayerNickname}。すごい瞬間を\r\n"
     "見せてあげるよ。ちゃんと見て\r\n"
     "るんだよ。{Press}";
 
 const char gText_FamilyEvent_Doctor_ChildFirstSteps_DoctorEncouragesChildToWalk[] =
-    "ほら、{Baby}。ゆっくり\r\n"
+    "ほら、{ChildName}。ゆっくり\r\n"
     "でいいからこっちにおいで。{Press}";
 
 const char gText_FamilyEvent_Doctor_ChildFirstSteps_Mama[] =
@@ -16,7 +16,7 @@ const char gText_FamilyEvent_Doctor_ChildFirstSteps_DoctorCelebratesFirstSteps[]
 const char gText_FamilyEvent_Doctor_ChildFirstSteps_NotManyBabiesStartWalkingAt[] =
     "本来、この時期に立つなんて\r\n"
     "ことはあまりないんだが…{Press}\p"
-    "{Baby}は特別だったみた\r\n"
+    "{ChildName}は特別だったみた\r\n"
     "いだね。親として誇らしいよ。{Press}\p"
     "この先もたくさんこんな瞬間に\r\n"
     "出会える日がくるんだよ。\r\n"

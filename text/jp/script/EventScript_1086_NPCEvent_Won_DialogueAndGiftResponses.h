@@ -6,7 +6,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_Introduction[] =
     "ぞいてみてほしいね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftAcknowledgement[] =
-    "{NickName}さん！！！！！！\r\n"
+    "{PlayerNickname}さん！！！！！！\r\n"
     "これわたしにくれるあるか？{Press}\p"
     "誕生日覚えててくれたあるね。\r\n"
     "うれしあるよ！\r\n"
@@ -20,7 +20,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGi
     "謝謝ね！{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
-    "{NickName}さん！\r\n"
+    "{PlayerNickname}さん！\r\n"
     "でかしたあるよ！！\r\n"
     "こんないいものくれるなんて…{Press}\r\n"
     "謝謝ね！{Press}";
@@ -31,7 +31,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGi
     "とうも、謝謝。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
-    "おおっ、{NickName}さん。\r\n"
+    "おおっ、{PlayerNickname}さん。\r\n"
     "うちの商品に似ているけど気の\r\n"
     "せいあるね。{Press}\r\n"
     "これ大好きあるよ！謝謝！{Press}";
@@ -41,7 +41,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftR
     "わたし、これ好きね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
-    "お、{NickName}さん。\r\n"
+    "お、{PlayerNickname}さん。\r\n"
     "ありがとあるね。\r\n"
     "いただくある。{Press}";
 
@@ -50,7 +50,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseNeutralGif
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse[] =
     "ん？これ何あるか？\r\n"
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "もらってもこまるあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse[] =
@@ -59,7 +59,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseDislikedGi
     "わたし、これ何に使うある？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse[] =
-    "{NickName}さん、\r\n"
+    "{PlayerNickname}さん、\r\n"
     "ふざけちゃこまるね。{Press}\p"
     "わたし怒らせたいあるか？\r\n"
     "それをどうしろいうある。{Press}";
@@ -71,7 +71,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftR
     "しまいに怒るあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse[] =
-    "{NickName}さん、ほんと動物\r\n"
+    "{PlayerNickname}さん、ほんと動物\r\n"
     "好きあるね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse[] =
@@ -82,7 +82,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseFavorableA
     "も…　ホントに、いいあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse[] =
-    "あいや、{NickName}さん。\r\n"
+    "あいや、{PlayerNickname}さん。\r\n"
     "そんなもの、お金にもならない\r\n"
     "ね。どこかへやるあるね。{Press}";
 
@@ -93,7 +93,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseUnfavorabl
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponsePart1[] =
     "あいやー！\r\n"
-    "{NickName}さん、これくれる\r\n"
+    "{PlayerNickname}さん、これくれる\r\n"
     "あるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponsePart2[] =
@@ -111,7 +111,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryG
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse[] =
     "あいやー！\r\n"
-    "{NickName}さん、これくれる\r\n"
+    "{PlayerNickname}さん、これくれる\r\n"
     "あるか？{Press}\p"
     "女の子が好きそうあるね…\r\n"
     "これだと相場は…\r\n"
@@ -126,12 +126,12 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGi
     "いやいや、大事にするあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponsePart1[] =
-    "{NickName}さん！それは！\r\n"
+    "{PlayerNickname}さん！それは！\r\n"
     "早急に売らないと…{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponsePart2[] =
     "え？私にあるか？\r\n"
-    "{NickName}さんはよくが\r\n"
+    "{PlayerNickname}さんはよくが\r\n"
     "ないあるねぇ…謝謝ある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse[] =
@@ -142,7 +142,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpousePerfumeGif
     "ぇ…{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_WinterThanksgivingPlayerSpouseGiftResponse[] =
-    "{NickName}さんありがとね。\r\n"
+    "{PlayerNickname}さんありがとね。\r\n"
     "実は今日、すこく楽しみにして\r\n"
     "たある。{Press}";
 
@@ -160,7 +160,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_WinterThanksgivingAfterPr
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_BlueFeatherProposalAccepted[] =
     "わたしにあるか？{Press}\p"
     "…ここてはなにあるから、\r\n"
-    "{Player}さんの家に\r\n"
+    "{PlayerName}さんの家に\r\n"
     "行くある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_BlueFeatherProposalRequirementsNotMetResponse[] =
@@ -176,7 +176,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseStarryNightEv
     "に家に帰っておくある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStage1FirstConversation[] =
-    "{NickName}さん、あまり走り\r\n"
+    "{PlayerNickname}さん、あまり走り\r\n"
     "まわらない方がいいあるよ。\r\n"
     "お腹の赤ちゃんに悪いある。{Press}";
 
@@ -186,7 +186,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStag
     "稼ぐあるかな？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStage2FirstConversation[] =
-    "{NickName}さん、調子はどう\r\n"
+    "{PlayerNickname}さん、調子はどう\r\n"
     "あるか？\r\n"
     "気分悪くないあるか？{Press}";
 
@@ -197,7 +197,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStag
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStage3FirstConversation[] =
     "お腹の赤ちゃんは元気あるか？\r\n"
-    "名前は{NickName}さんつける\r\n"
+    "名前は{PlayerNickname}さんつける\r\n"
     "よろし。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStage3RepeatConversation[] =
@@ -206,7 +206,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStag
     "楽しみある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStage4BirthImminentFirstConversation[] =
-    "{NickName}さん。{Press}\p"
+    "{PlayerNickname}さん。{Press}\p"
     "明日、ドクターとエリィがくる\r\n"
     "らしいので覚悟しておいたほう\r\n"
     "がいいあるよ。{Press}";
@@ -216,18 +216,18 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePregnancyStag
     "ね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildNewbornFirstConversation[] =
-    "{Baby}さんはよく寝てる\r\n"
+    "{ChildName}さんはよく寝てる\r\n"
     "あるね。寝る子は育つからいい\r\n"
     "ことあるね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildNewbornRepeatConversation[] =
-    "{Baby}さんとってもかわ\r\n"
+    "{ChildName}さんとってもかわ\r\n"
     "いいあるね。{Press}\p"
-    "{NickName}さんにそっくりあ\r\n"
+    "{PlayerNickname}さんにそっくりあ\r\n"
     "るよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildGrowingFirstConversation[] =
-    "{Baby}さん、少し大きく\r\n"
+    "{ChildName}さん、少し大きく\r\n"
     "なったあるな。\r\n"
     "抱いたら重くなってたあるよ。{Press}";
 
@@ -237,7 +237,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildGrowingR
     "困らないはずある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildBeforeFirstStepsFirstConversation[] =
-    "{Baby}さんが立つのはい\r\n"
+    "{ChildName}さんが立つのはい\r\n"
     "つごろあるかな。\r\n"
     "そろそろあるかな。{Press}";
 
@@ -252,7 +252,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildWalkingE
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildWalkingEarlyRepeatConversation[] =
     "毎日、いろんなことを\r\n"
-    "{Baby}さんから教わって\r\n"
+    "{ChildName}さんから教わって\r\n"
     "るあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterFirstConversation[] =
@@ -261,7 +261,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildWalkingL
     "るとなれるものあるね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterRepeatConversation[] =
-    "わたし、{Baby}さんが話\r\n"
+    "わたし、{ChildName}さんが話\r\n"
     "せるようになったらまずお金の\r\n"
     "大事さを教えるあるよ。{Press}";
 
@@ -279,7 +279,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGree
     "最近、会話ないあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation[] =
-    "{NickName}さん、どうかした\r\n"
+    "{PlayerNickname}さん、どうかした\r\n"
     "あるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation[] =
@@ -295,7 +295,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseYell
     "今日もたくさん稼ぐあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation[] =
-    "{NickName}さんも今日１日\r\n"
+    "{PlayerNickname}さんも今日１日\r\n"
     "頑張って稼ぐある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation[] =
@@ -317,36 +317,36 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseOran
     "頑張るあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonFirstConversation[] =
-    "{NickName}さん、おかえり\r\n"
+    "{PlayerNickname}さん、おかえり\r\n"
     "ある。今日も稼いだあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonRepeatConversation[] =
     "牧場はやることが多くて大変あ\r\n"
-    "るね。わたし{NickName}さん\r\n"
+    "るね。わたし{PlayerNickname}さん\r\n"
     "のこと尊敬してるあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation[] =
     "おはようある。\r\n"
-    "{NickName}さん\r\n"
+    "{PlayerNickname}さん\r\n"
     "よく眠れたあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation[] =
     "この家は落ち着くあるね。\r\n"
-    "{NickName}さんはセンスが\r\n"
+    "{PlayerNickname}さんはセンスが\r\n"
     "いいあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "おかえりある。\r\n"
     "牧場はうまくいってるあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation[] =
     "黙ってても金が入るなんて\r\n"
-    "牧場は{NickName}さんに\r\n"
+    "牧場は{PlayerNickname}さんに\r\n"
     "とっては天職あるね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseBlackHeartFirstConversation[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "買い物あるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseBlackHeartRepeatConversation[] =
@@ -354,7 +354,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseBlac
     "よろし。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHousePurpleHeartFirstConversation[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "買い物あるか？\r\n"
     "何でもあるあるよ。{Press}";
 
@@ -365,28 +365,28 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHousePurp
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseBlueHeartFirstConversation[] =
     "何かいるあるか？\r\n"
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "何でも言うある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseBlueHeartRepeatConversation[] =
-    "{NickName}さんであろうと\r\n"
+    "{PlayerNickname}さんであろうと\r\n"
     "定価は変わらないある。{Press}\p"
     "これわたしの営業方針ある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseGreenHeartFirstConversation[] =
     "来てくれたあるか。{Press}\p"
-    "{NickName}さんなら大歓迎\r\n"
+    "{PlayerNickname}さんなら大歓迎\r\n"
     "ある。\r\n"
     "何か買っていくある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseGreenHeartRepeatConversation[] =
     "わたし相手が妻でも商売は忘れ\r\n"
     "ないある。{Press}\p"
-    "{NickName}さんもお客さんの\r\n"
+    "{PlayerNickname}さんもお客さんの\r\n"
     "一人あるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseYellowHeartFirstConversation[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "さすがわたしの妻ある。\r\n"
     "会いに来てくれたあるね。{Press}";
 
@@ -396,7 +396,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseYell
     "る。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseOrangeHeartFirstConversation[] =
-    "おお、{NickName}さん！\r\n"
+    "おお、{PlayerNickname}さん！\r\n"
     "よく来たある。\r\n"
     "ゆっくりしていくよろし。{Press}";
 
@@ -406,14 +406,14 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseOran
     "よ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseRedHeartFirstConversation[] =
-    "{NickName}さん来てくれた\r\n"
+    "{PlayerNickname}さん来てくれた\r\n"
     "あるか！{Press}\p"
     "歓迎するあるよ。\r\n"
     "ゆっくりしていくよろし。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseZackHouseRedHeartRepeatConversation[] =
     "お客、ぜんぜん来ないね。\r\n"
-    "ても、{NickName}さんが\r\n"
+    "ても、{PlayerNickname}さんが\r\n"
     "来てくれるたけでいいある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipUpTo100FirstConversation[] =
@@ -423,7 +423,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipUpTo10
     "何でもそろてるあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendship101To200FirstConversation[] =
-    "どしたね、{Player}さん。\r\n"
+    "どしたね、{PlayerName}さん。\r\n"
     "突っ立ってないで、何か買うあ\r\n"
     "る。{Press}";
 
@@ -433,14 +433,14 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendship101To2
     "人が好きある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200FirstConversation[] =
-    "おお、{Player}さん！\r\n"
+    "おお、{PlayerName}さん！\r\n"
     "よく来たある。\r\n"
     "ゆっくりしていくよろし。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200RepeatConversation[] =
     "お客、ぜんぜん来ないね。\r\n"
     "来てくれるの、\r\n"
-    "{Player}さんだけね。{Press}";
+    "{PlayerName}さんだけね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachPregnancyFirstConversation[] =
     "あいやー。こんなところにきて\r\n"
@@ -454,12 +454,12 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachP
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAfterChildbirthFirstConversation[] =
     "あいやー。\r\n"
-    "{Baby}さんは家あるか？\r\n"
+    "{ChildName}さんは家あるか？\r\n"
     "いい子にしてたあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAfterChildbirthRepeatConversation[] =
     "六時すぎに帰るある。\r\n"
-    "帰って{Baby}さんの\r\n"
+    "帰って{ChildName}さんの\r\n"
     "顔見るのが楽しみあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSharedMineralBeachOrSouthSideTownAtOrBelowGreenHeartFirstConversation[] =
@@ -477,15 +477,15 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachA
     "なれないあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachYellowHeartFirstConversation[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "今から帰るある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachYellowHeartRepeatConversation[] =
-    "{NickName}さんは今日、\r\n"
+    "{PlayerNickname}さんは今日、\r\n"
     "どれくらい稼いだあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachOrangeHeartFirstConversation[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "牧場はどうあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachOrangeHeartRepeatConversation[] =
@@ -494,16 +494,16 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachO
     "落ち着くある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachRedHeartFirstConversation[] =
-    "{NickName}さんは本当に働き\r\n"
+    "{PlayerNickname}さんは本当に働き\r\n"
     "者あるね。\r\n"
     "わたし働き者大好きある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachRedHeartRepeatConversation[] =
-    "{NickName}さんわたしの理想\r\n"
+    "{PlayerNickname}さんわたしの理想\r\n"
     "の奥さんそのものある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownPregnancyFirstConversation[] =
-    "あいやー。{NickName}さん。\r\n"
+    "あいやー。{PlayerNickname}さん。\r\n"
     "どうしたあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownPregnancyRepeatConversation[] =
@@ -513,7 +513,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTown
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAfterChildbirthFirstConversation[] =
     "あいやー。\r\n"
-    "{Baby}さんはどうしてる\r\n"
+    "{ChildName}さんはどうしてる\r\n"
     "あるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAfterChildbirthRepeatConversation[] =
@@ -526,7 +526,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTown
     "早々に帰るある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAboveGreenBelowYellowHeartFirstConversation[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "どうしたあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAboveGreenBelowYellowHeartRepeatConversation[] =
@@ -535,7 +535,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTown
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownYellowHeartFirstConversation[] =
     "あいやー。\r\n"
-    "{NickName}さんあるね。{Press}";
+    "{PlayerNickname}さんあるね。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownYellowHeartRepeatConversation[] =
     "お金はいっぱい持ち歩かない方\r\n"
@@ -543,17 +543,17 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTown
     "つい使ってしまうあるからな。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownOrangeHeartFirstConversation[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "何かいい稼ぎ方とか\r\n"
     "見つけたあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownOrangeHeartRepeatConversation[] =
-    "わたし、今{NickName}さんと\r\n"
+    "わたし、今{PlayerNickname}さんと\r\n"
     "お金が一番大事ある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownRedHeartFirstConversation[] =
     "あいやー。\r\n"
-    "{NickName}さんあるね！\r\n"
+    "{PlayerNickname}さんあるね！\r\n"
     "どうしたあるか？{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownRedHeartRepeatConversation[] =

@@ -8,6 +8,6 @@ const char gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_PraisesPla
     "町の人間として鼻が高いよ。{Press}";
 
 const char gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_IThoughtYouShouldHaveWon[] =
-    "やあ、{Player}くん。\r\n"
+    "やあ、{PlayerName}くん。\r\n"
     "惜しかったね。めげずに\r\n"
     "来年も参加してくれ。{Press}";

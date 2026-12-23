@@ -5,7 +5,7 @@ const char gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_You
 
 const char gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_CongratulationsYouAndDogWereFantastic[] =
     "Congratulations!\r\n"
-    "You and {Dog}\r\n"
+    "You and {DogName}\r\n"
     "were fantastic!{Press}";
 
 const char gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_JeffPraisesDogs[] =

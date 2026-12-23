@@ -6,4 +6,4 @@ const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Stu_ThisCowIsSoBig
 
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Stu_YourCowLooksLikeAWinner[] =
     "Your cow looks like a winner\r\n"
-    "to me, {Player}. {Press}";
+    "to me, {PlayerName}. {Press}";

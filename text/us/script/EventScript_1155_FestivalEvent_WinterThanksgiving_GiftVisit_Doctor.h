@@ -6,7 +6,7 @@ const char gText_FestivalEvent_WinterThanksgiving_GiftVisit_Doctor_YouHelpMeOutA
     "in many ways, so...{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_GiftVisit_Doctor_PlayerThisIsForYouYou[] =
-    "{Player}, this is\r\n"
+    "{PlayerName}, this is\r\n"
     "for you. You gave me a\r\n"
     "gift in the Winter, right?{Press}";
 

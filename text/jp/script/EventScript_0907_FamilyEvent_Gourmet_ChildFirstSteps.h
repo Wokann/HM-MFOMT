@@ -3,12 +3,12 @@ const char gText_FamilyEvent_Gourmet_ChildFirstSteps_GourmetAsksPlayerToWatchChi
     "のですが…{Press}";
 
 const char gText_FamilyEvent_Gourmet_ChildFirstSteps_GourmetEncouragesChildToRepeatMovement[] =
-    "{Baby}さん。もういちど\r\n"
+    "{ChildName}さん。もういちど\r\n"
     "やってくれますか？{Press}";
 
 const char gText_FamilyEvent_Gourmet_ChildFirstSteps_ChildCallsPlayerMama[] =
     "だぁ。{Press}";
 
 const char gText_FamilyEvent_Gourmet_ChildFirstSteps_GourmetCelebratesChildFirstSteps[] =
-    "{Baby}さんはもう歩ける\r\n"
+    "{ChildName}さんはもう歩ける\r\n"
     "ようになったんですね。{Press}";

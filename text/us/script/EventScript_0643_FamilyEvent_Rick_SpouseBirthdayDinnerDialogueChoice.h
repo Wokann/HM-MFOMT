@@ -18,7 +18,7 @@ const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_RicksBirthd
     "Rick's birthday";
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "Anniversary";
@@ -56,10 +56,10 @@ const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_MyMomIsAmaz
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_YouCantBeSeriousBabyS[] =
     "You can't be serious!\r\n"
-    "{Baby}'s birthday?\r\n"
+    "{ChildName}'s birthday?\r\n"
     "I can't believe it.{Press}\p"
     "It's an insult for both\r\n"
-    "me and {Baby}!{Press}";
+    "me and {ChildName}!{Press}";
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_NoICantBelieveHowForgetful[] =
     "No! I can't believe how\r\n"

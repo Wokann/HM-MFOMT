@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_Introduction[] =
     "おや、\r\n"
-    "{Player}さんですね？{Press}\p"
+    "{PlayerName}さんですね？{Press}\p"
     "あなたのことは、トーマスさん\r\n"
     "から聞いていますよ。{Press}\p"
     "わたしはカーターといいます。\r\n"
@@ -81,7 +81,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_CommentsOnBlueFeather[
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_GameCubeLinkGeneralUpdateDialogue[] =
     "小耳にはさんだのですが、\r\n"
-    "{Place2}牧場の夫婦は\r\n"
+    "{LinkPartnerFarmName}牧場の夫婦は\r\n"
     "人がうらやむぐらい仲がいい{Press}\r\n"
     "らしいですよ。{Press}";
 
@@ -146,7 +146,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFr
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyFirstConversation[] =
     "こんにちは、\r\n"
-    "{Player}さん。{Press}\p"
+    "{PlayerName}さん。{Press}\p"
     "今日は天気がよくてなによりで\r\n"
     "すね。{Press}";
 
@@ -157,13 +157,13 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13Su
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyFirstConversation[] =
     "…ああ、\r\n"
-    "{Player}さんですか。\r\n"
+    "{PlayerName}さんですか。\r\n"
     "今日はふってしまいましたね。{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyRepeatConversation[] =
     "子どもたちは…\r\n"
     "やっぱり来ないようですね。{Press}\p"
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "カゼひかないように…　はやく\r\n"
     "家に帰った方がいいですよ。{Press}";
 
@@ -356,7 +356,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBef
     "クリフという青年が、毎日のよ\r\n"
     "うに教会へやって来て、罪をつ\r\n"
     "ぐないたいと言っているのを{Press}\r\n"
-    "{Player}さんは、\r\n"
+    "{PlayerName}さんは、\r\n"
     "知っていますか？{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentRepeatConversation[] =

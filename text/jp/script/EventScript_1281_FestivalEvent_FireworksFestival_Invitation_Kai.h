@@ -6,7 +6,7 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Kai_SummerIsAboutBea
     "花火があがるんだ。{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Kai_PlayerIsThatLocationOkayYou[] =
-    "{Player}。場所はそこでい\r\n"
+    "{PlayerName}。場所はそこでい\r\n"
     "いのか？　いい位置で見ないと\r\n"
     "もったいないよ。{Press}";
 

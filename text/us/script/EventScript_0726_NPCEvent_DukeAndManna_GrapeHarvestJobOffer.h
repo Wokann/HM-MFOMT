@@ -66,7 +66,7 @@ const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_CliffAcceptsThePerma
 
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_ThisIsAllThanksToYou[] =
     "This is all thanks to you, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_ImGladToHaveYouWith[] =
 #ifdef BUGFIX
@@ -88,7 +88,7 @@ const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_CliffReturnsToWork[]
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_ThanksForThinkingOfInvitingCliff[] =
     "Thanks for thinking of \r\n"
     "inviting Cliff, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_DukeSendsEveryoneBackToWork[] =
     "Now...Back to work!{Press}";

@@ -17,7 +17,7 @@ const char gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_Kappa
     "かっぱの誕生日";
 
 const char gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_Anniversary[] =
     "結婚記念日";

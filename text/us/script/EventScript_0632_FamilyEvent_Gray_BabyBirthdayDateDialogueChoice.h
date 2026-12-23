@@ -18,18 +18,18 @@ const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_GraysBirthday[]
     "Gray's birthday";
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_YouCantBeSeriousTodayIs[] =
     "You can't be serious!\r\n"
-    "Today is {Baby}'s\r\n"
+    "Today is {ChildName}'s\r\n"
     "birthday!{Press}\p"
     "You'd better try hard to\r\n"
     "be a good mother!{Press}";
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_ExcuseMeMyBirthdayTodayIs[] =
     "Excuse me? My birthday?\r\n"
-    "Today is {Baby}'s\r\n"
+    "Today is {ChildName}'s\r\n"
     "birthday!{Press}\p"
     "You can't even remember\r\n"
     "our child's birthday?{Press}";
@@ -42,7 +42,7 @@ const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_ThatsRightIsntI
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_IWonderWhatBabyWantsTo[] =
     "I wonder what\r\n"
-    "{Baby} wants to be?{Press}\p"
+    "{ChildName} wants to be?{Press}\p"
     "We must do everything we\r\n"
     "can to make sure she's\r\n"
     "happy.{Press}";

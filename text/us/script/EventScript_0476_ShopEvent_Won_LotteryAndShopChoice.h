@@ -75,7 +75,7 @@ const char gText_ShopEvent_Won_LotteryAndShopChoice_DeclinesAppleChallengeForNow
 const char gText_ShopEvent_Won_LotteryAndShopChoice_ItCosts100GButYouDont[] =
     "It costs 100G, but...\r\n"
     "You don't have enough\r\n"
-    "money, {Player}.{Press}\p"
+    "money, {PlayerName}.{Press}\p"
     "Come back when you have\r\n"
     "some more money.{Press}";
 

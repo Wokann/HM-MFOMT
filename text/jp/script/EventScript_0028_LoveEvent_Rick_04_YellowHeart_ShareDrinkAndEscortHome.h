@@ -1,24 +1,24 @@
 const char gText_LoveEvent_Rick_04_YellowHeart_Ann_WelcomesPlayer[] =
-    "あっ{Player}さん。\r\n"
+    "あっ{PlayerName}さん。\r\n"
     "いらっしゃーい。{Press}";
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Doug_WelcomesPlayer[] =
     "いらっしゃい！{Press}";
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Rick_InvitesPlayerToDrink[] =
-    "やぁ！　{Player}さん。\r\n"
+    "やぁ！　{PlayerName}さん。\r\n"
     "仕事が終わったみたいだね。\r\n"
     "よかったら一緒に飲もう。{Press}";
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Rick_SharesStories[] =
     "はははは。それで？\r\n"
     "うん…　うん…　へー。\r\n"
-    "{Player}さんて面白いね。{Press}\p"
+    "{PlayerName}さんて面白いね。{Press}\p"
     "何だか時間が過ぎるのがあっと\r\n"
     "いう間だよ。{Press}";
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Rick_OffersEscortHome[] =
-    "そうだ！　{Player}さん。\r\n"
+    "そうだ！　{PlayerName}さん。\r\n"
     "今日はもう遅いし危ないから家\r\n"
     "まで送っていくよ。{Press}";
 
@@ -34,7 +34,7 @@ const char gText_LoveEvent_Rick_04_YellowHeart_Rick_ContinuesStoriesBeforeEscort
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Rick_EnjoyedWalkHome[] =
     "今日はとても楽しかったよ。\r\n"
-    "{Player}さんの話面白かっ\r\n"
+    "{PlayerName}さんの話面白かっ\r\n"
     "たよ。{Press}";
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Rick_SaysGoodNightAfterEscort[] =

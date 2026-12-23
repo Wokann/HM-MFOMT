@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenGreetsPlayer[] =
-    "{Player}、\r\n"
+    "{PlayerName}、\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenExpectsBasilToVisit[] =
@@ -14,13 +14,13 @@ const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilThanksEllenForHelpingHisR
     "今日はよろしくお願いします。{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilGreetsPlayer[] =
-    "よお、{Player}さん。{Press}";
+    "よお、{PlayerName}さん。{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilInvitesPlayerToHearRarePlantStory[] =
     "今日は、エレンさんに\r\n"
     "貴重な植物のはなしを\r\n"
     "聞きに来たんだよ。{Press}\p"
-    "{Player}さんも聞くかい？{Press}";
+    "{PlayerName}さんも聞くかい？{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilChecksPlayerIsReady[] =
     "そうか。{Press}";
@@ -50,7 +50,7 @@ const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilResolvesToFindWhiteFlower
     "見てみたいなぁ…{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilAsksPlayerToBringFlowerToEllen[] =
-    "{Player}さん、{Press}\p"
+    "{PlayerName}さん、{Press}\p"
     "もしも花を見つけたら、\r\n"
     "エレンさんに持って来て\r\n"
     "あげてくれないかな？{Press}\p"

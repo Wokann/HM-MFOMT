@@ -1,9 +1,9 @@
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSpouseGreetsPlayerByNickname[] =
-    "よお、{NickName}。\r\n"
+    "よお、{PlayerNickname}。\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiGreetsPlayerByName[] =
-    "よお、{Player}。\r\n"
+    "よお、{PlayerName}。\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiNotesCafeIsUsuallyEmpty[] =
@@ -48,13 +48,13 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysPopuriInvi
     "{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSpouseRequestsHelpByNickname[] =
-    "{NickName}、こんなに人数が\r\n"
+    "{PlayerNickname}、こんなに人数が\r\n"
     "いたら、オレだけじゃ手が足り\r\n"
     "ないよ。{Press}\p"
     "たのむ、手伝ってくれ。{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAsksPlayerToHelpCook[] =
-    "{Player}、こんなに人数が\r\n"
+    "{PlayerName}、こんなに人数が\r\n"
     "いたら、オレだけじゃ手が足り\r\n"
     "ないよ。{Press}\p"
     "たのむ、手伝ってくれ。{Press}";
@@ -75,11 +75,11 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiConcludesFewCu
     "いつも通りがいいよ。{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSpouseThanksPlayerByNickname[] =
-    "{NickName}、今日は\r\n"
+    "{PlayerNickname}、今日は\r\n"
     "助かったぜ。サンキュー。{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerForHelping[] =
-    "{Player}、今日は\r\n"
+    "{PlayerName}、今日は\r\n"
     "助かったぜ。サンキュー。{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PlayerReturnsHomeExhausted[] =

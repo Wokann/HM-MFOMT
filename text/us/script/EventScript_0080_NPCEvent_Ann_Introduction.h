@@ -4,7 +4,7 @@ const char gText_NPCEvent_Ann_Introduction_Welcome[] =
 const char gText_NPCEvent_Ann_Introduction_IDontThinkIveSeenYou[] =
     "I don't think I've seen you\r\n"
     "before. You must be\r\n"
-    "{Player}, right? {Press}";
+    "{PlayerName}, right? {Press}";
 
 const char gText_NPCEvent_Ann_Introduction_IKnewItIHeardAbout[] =
     "I knew it! I heard about you\r\n"
@@ -17,7 +17,7 @@ const char gText_NPCEvent_Ann_Introduction_HiImDoug[] =
     "Hi. I'm Doug. {Press}";
 
 const char gText_NPCEvent_Ann_Introduction_HeyTherePlayerDidYouCome[] =
-    "Hey there, {Player}!\r\n"
+    "Hey there, {PlayerName}!\r\n"
     "Did you come to eat? {Press}";
 
 const char gText_NPCEvent_Ann_Introduction_AnnAsksPlayerToWaitForTheMeal[] =
@@ -61,14 +61,14 @@ const char gText_NPCEvent_Ann_Introduction_HereYouAreEatItWhile[] =
 
 const char gText_NPCEvent_Ann_Introduction_HereYouArePlayer[] =
     "Here you are, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_HowDoesItTaste[] =
     "How does it taste? {Press}";
 
 const char gText_NPCEvent_Ann_Introduction_AnnAsksWhetherPlayerLikesTheMeal[] =
     "Do you like it, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_InThatCaseFeelFreeTo[] =
     "In that case, feel \r\n"
@@ -90,7 +90,7 @@ const char gText_NPCEvent_Ann_Introduction_AWorkingPersonHasToEat[] =
     "I like watching you shovel\r\n"
     "it in like that! {Press}\p"
     "I've decided I like you,\r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_DontWorryAboutPayingUsJust[] =
     "Don't worry about paying us.\r\n"

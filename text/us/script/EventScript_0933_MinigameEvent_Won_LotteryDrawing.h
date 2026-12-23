@@ -136,7 +136,7 @@ const char gText_MinigameEvent_Won_LotteryDrawing_RewardThreeMatchingDigits[] =
 const char gText_MinigameEvent_Won_LotteryDrawing_RecordPlayerRequiredAfterMarriageNickname[] =
     "However, you don't have\r\n"
     "a record player, do you,\r\n"
-    "{NickName}?{Press}\p"
+    "{PlayerNickname}?{Press}\p"
     "If you want to listen to\r\n"
     "it, you need one.{Press}\p"
     "I don't have one for sale,\r\n"
@@ -146,7 +146,7 @@ const char gText_MinigameEvent_Won_LotteryDrawing_RecordPlayerRequiredAfterMarri
 const char gText_MinigameEvent_Won_LotteryDrawing_RecordPlayerRequiredDefaultPlayerName[] =
     "However, you don't have\r\n"
     "a record player, do you,\r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "If you want to listen to\r\n"
     "it, you need one.{Press}\p"
     "I don't have one for sale,\r\n"

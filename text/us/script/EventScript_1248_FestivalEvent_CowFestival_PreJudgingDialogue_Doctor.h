@@ -1,12 +1,12 @@
 #ifdef UNIFY_REGIONS
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilkUsingNickname[] =
-    "Oh, {NickName}.\r\n"
+    "Oh, {PlayerNickname}.\r\n"
     "You should drink Milk\r\n"
     "everyday, you know?{Press}";
 #endif
 
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilk[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "You should drink Milk\r\n"
     "everyday, you know?{Press}";
 

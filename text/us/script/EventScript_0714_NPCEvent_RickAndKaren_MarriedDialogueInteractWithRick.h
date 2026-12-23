@@ -10,4 +10,4 @@ const char gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_RickExpre
 
 const char gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_KarenAsksRickNotToEmbarrassHerBeforePlayer[] =
     "Will you stop embarrasing me\r\n"
-    "in front of {Player}?{Press}";
+    "in front of {PlayerName}?{Press}";

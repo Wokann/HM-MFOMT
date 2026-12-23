@@ -1,12 +1,12 @@
 const char gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayerByName[] =
-    "{Player}さんなら\r\n"
+    "{PlayerName}さんなら\r\n"
     "ちゃんと育ててくれると\r\n"
     "信じてたのに…{Press}\p"
     "これからは、\r\n"
     "しっかりたのむよ！{Press}";
 
 const char gText_FarmEvent_Livestock_DeathConsequences_RickSpouseChastisesPlayerByNickname[] =
-    "{NickName}なら\r\n"
+    "{PlayerNickname}なら\r\n"
     "ちゃんと育ててくれると\r\n"
     "信じてたのに…{Press}\p"
     "これからは、\r\n"

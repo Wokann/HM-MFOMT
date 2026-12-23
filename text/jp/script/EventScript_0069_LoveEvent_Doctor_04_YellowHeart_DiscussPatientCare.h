@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Doctor_04_YellowHeart_ElliAsksPlayerForFavor[] =
-    "あ、{Player}さん、\r\n"
+    "あ、{PlayerName}さん、\r\n"
     "ちょっと来てくれる？{Press}";
 
 const char gText_LoveEvent_Doctor_04_YellowHeart_ElliWorriesAboutDoctor[] =
@@ -9,7 +9,7 @@ const char gText_LoveEvent_Doctor_04_YellowHeart_ElliWorriesAboutDoctor[] =
     "わたしが話しかけても返事がな\r\n"
     "いし…{Press}\p"
     "今日は特に予約もないから、\r\n"
-    "{Player}さん話して\r\n"
+    "{PlayerName}さん話して\r\n"
     "くれない？{Press}";
 
 const char gText_LoveEvent_Doctor_04_YellowHeart_ElliThanksPlayerForHelping[] =
@@ -48,7 +48,7 @@ const char gText_LoveEvent_Doctor_04_YellowHeart_DoctorAcceptsOpenHeartAdvice[] 
 const char gText_LoveEvent_Doctor_04_YellowHeart_DoctorAdmitsNeverSharingFeelings[] =
     "不思議だな。悩みなんて人に話\r\n"
     "したことなんかなかったのに…{Press}\p"
-    "{Player}くんの前だと話し\r\n"
+    "{PlayerName}くんの前だと話し\r\n"
     "やすいよ。{Press}";
 
 const char gText_LoveEvent_Doctor_04_YellowHeart_DoctorConsidersOpeningUp[] =
@@ -61,9 +61,9 @@ const char gText_LoveEvent_Doctor_04_YellowHeart_DoctorThanksPlayerForEncouragem
     "僕はこれからも頑張るよ。{Press}";
 
 const char gText_LoveEvent_Doctor_04_YellowHeart_DoctorDoubtsHeIsFine[] =
-    "…う～ん。{Player}くんは\r\n"
+    "…う～ん。{PlayerName}くんは\r\n"
     "そう思うのか…　僕はやっぱり\r\n"
     "このままではいたくないね。{Press}\p"
-    "{Player}くんには悪いが僕\r\n"
+    "{PlayerName}くんには悪いが僕\r\n"
     "は違う方法を考えるよ。\r\n"
     "変な質問してすまなかったね。{Press}";

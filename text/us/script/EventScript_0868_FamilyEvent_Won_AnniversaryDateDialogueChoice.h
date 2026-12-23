@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Won_AnniversaryDateDialogueChoice_OpeningQuestion[] =
     "Good morning.\r\n"
-    "{NickName}, do you\r\n"
+    "{PlayerNickname}, do you\r\n"
     "remember what today is?{Press}";
 
 const char gText_FamilyEvent_Won_AnniversaryDateDialogueChoice_SpouseBirthdayChoice[] =

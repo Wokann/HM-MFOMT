@@ -6,7 +6,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_Introduction[] =
     "ゃった。\r\n"
     "名前は？{Press}\p"
     "え～っと、\r\n"
-    "{Player}さんね。\r\n"
+    "{PlayerName}さんね。\r\n"
     "わたしはラン、よろしく！{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_BirthdayGiftAcknowledgement[] =
@@ -112,7 +112,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseBlueFeatherRes
     "やったぁ、おめでとう。\r\n"
     "はやく行ってきなよ。{Press}\p"
     "相手の人も、\r\n"
-    "きっと{Player}さんの事、\r\n"
+    "きっと{PlayerName}さんの事、\r\n"
     "待っていると思うよ。{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightInvitation[] =
@@ -137,7 +137,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightDeclineRespons
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "いらっしゃい、\r\n"
-    "{Player}さん。{Press}\p"
+    "{PlayerName}さん。{Press}\p"
     "今日は５時で閉店だから、よろ\r\n"
     "しくね。{Press}";
 
@@ -147,7 +147,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeat
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0To24FirstConversation[] =
     "いらっしゃい、\r\n"
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "ゆっくりしていってね。{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0To24RepeatConversation[] =
@@ -157,14 +157,14 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship25To49FirstConversation[] =
     "やぁ、いらっしゃい。\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship25To49RepeatConversation[] =
     "クリフ、仕事の方もうまくいっ\r\n"
     "てるみたいなんだ。よかった…{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship50To74FirstConversation[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "牧場の方はどう？{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship50To74RepeatConversation[] =
@@ -174,7 +174,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship5
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship75To199FirstConversation[] =
     "いらっしゃい、\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship75To99RepeatConversation[] =
     "聞いてよ！\r\n"
@@ -194,11 +194,11 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship1
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreFirstConversation[] =
     "いらっしゃい、\r\n"
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "元気でやってる？{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreRepeatConversation[] =
-    "ねぇ、{Player}さん。\r\n"
+    "ねぇ、{PlayerName}さん。\r\n"
     "クリフは今、本当に幸せなんだ\r\n"
     "と思う？{Press}\p"
     "なんだか、しばりすぎかもって\r\n"
@@ -216,7 +216,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersD
     "ないけど、父さんはやっぱり…{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowFriendshipFirstConversation[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "結婚生活はなれた？{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowFriendshipRepeatConversation[] =
@@ -226,15 +226,15 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowF
     "安心するよね。{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnMediumFriendshipFirstConversation[] =
-    "やっほー、{Player}さん。\r\n"
+    "やっほー、{PlayerName}さん。\r\n"
     "旦那さん、元気？{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnMediumFriendshipRepeatConversation[] =
-    "{Player}さんの方から\r\n"
+    "{PlayerName}さんの方から\r\n"
     "よろしく言っておいてよ。{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnHighFriendshipFirstConversation[] =
-    "やぁ、{Player}さん。\r\n"
+    "やぁ、{PlayerName}さん。\r\n"
     "仕事、がんばっているみたいだ\r\n"
     "ね。{Press}";
 
@@ -279,7 +279,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship160To189Repe
     "わたし食べるの大好きなんだ！{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship190To219FirstConversation[] =
-    "あ、{Player}さんっ！\r\n"
+    "あ、{PlayerName}さんっ！\r\n"
     "いらっしゃい、\r\n"
     "ゆっくりしていってね。{Press}";
 
@@ -370,7 +370,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseMothersHillRep
     "思うよ。{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseMothersHillFirstConversation[] =
-    "あれ、{Player}さんも\r\n"
+    "あれ、{PlayerName}さんも\r\n"
     "来てたんだ。{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseMothersHillRepeatConversation[] =

@@ -33,7 +33,7 @@ const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_KarenSilencesM
     "黙れと言っている！{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_KarenAsksForLastWords[] =
-    "さて、{Player}よ。\r\n"
+    "さて、{PlayerName}よ。\r\n"
     "死ぬ前に何か言い残すことは\r\n"
     "ないか？{Press}";
 
@@ -46,7 +46,7 @@ const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_PlayerUsesPure
     "『純情可憐乙女』{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_MaryCallsPlayer[] =
-    "{Player}ーーー。{Press}";
+    "{PlayerName}ーーー。{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_KarenDefeatsPlayer[] =
     "まだまだおまえの実力では\r\n"

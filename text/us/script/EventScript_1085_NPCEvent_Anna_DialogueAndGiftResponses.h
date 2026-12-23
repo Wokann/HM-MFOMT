@@ -73,7 +73,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_CommentsOnBlueFeather[] 
     "proposed me with it too...{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation[] =
-    "Oh hello, {Player}.\r\n"
+    "Oh hello, {PlayerName}.\r\n"
     "How are you?{Press}\p"
     "Did you read the books my\r\n"
     "husband wrote? There are\r\n"
@@ -89,7 +89,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshi
     "They are helpful.{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation[] =
-    "Ah... {Player}!\r\n"
+    "Ah... {PlayerName}!\r\n"
     "I was just thinking about\r\n"
     "when I was younger.{Press}\p"
     "When my husband and I went\r\n"
@@ -103,13 +103,13 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendsh
     "doesn't he invite me?{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation[] =
-    "Ah, {Player}.\r\n"
+    "Ah, {PlayerName}.\r\n"
     "Good morning.\r\n"
     "Another tough day, huh?{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation[] =
     "I'm jealous of you,\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "You don't have to think\r\n"
     "about how to kill time\r\n"
     "everyday.{Press}";
@@ -144,7 +144,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownNonMondayDa
     "talk about everything.{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownMondayDaytimeConversation[] =
-    "Hello, {Player}!\r\n"
+    "Hello, {PlayerName}!\r\n"
     "How are you?\r\n"
     "You seem very well.{Press}";
 

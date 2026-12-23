@@ -2,7 +2,7 @@ const char gText_FamilyEvent_Kappa_PregnancyDiscovery_YouPregnant[] =
     "...You, pregnant.{Press}";
 
 const char gText_FamilyEvent_Kappa_PregnancyDiscovery_DoctorConfirmsPregnancy[] =
-    "{Player}, you're\r\n"
+    "{PlayerName}, you're\r\n"
     "having a baby.{Press}";
 
 const char gText_FamilyEvent_Kappa_PregnancyDiscovery_ImGoingToBeAMommy[] =

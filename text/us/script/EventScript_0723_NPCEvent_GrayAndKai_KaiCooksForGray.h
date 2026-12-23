@@ -11,11 +11,11 @@ const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_KaiAsksForConfirmation[] =
     "You really think so?{Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_KaiWelcomesPlayerAsSpouse[] =
-    "Oh, {NickName}.\r\n"
+    "Oh, {PlayerNickname}.\r\n"
     "Welcome. {Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_KaiWelcomesPlayer[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "Welcome. {Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_GrayGreetsPlayer[] =
@@ -55,10 +55,10 @@ const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_GraySaysGoodbyeToKai[] =
     "Bye now. {Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_GraySaysGoodbyeToPlayerAsKaisSpouse[] =
-    "See you later, {NickName}.{Press}";
+    "See you later, {PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_GraySaysGoodbyeToPlayer[] =
-    "See ya, {Player}.{Press}";
+    "See ya, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_KaiPraisesGrayToPlayer[] =
     "Gray's a great guy,\r\n"

@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Kai_ChildFirstSteps_ShowsSomethingToNickName[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "Look!{Press}";
 
 const char gText_FamilyEvent_Kai_ChildFirstSteps_ComeComeHereBabyThisWay[] =
     "Come, come here,\r\n"
-    "{Baby}.\r\n"
+    "{ChildName}.\r\n"
     "This way, baby.{Press}";
 
 const char gText_FamilyEvent_Kai_ChildFirstSteps_BabyBabbles[] =

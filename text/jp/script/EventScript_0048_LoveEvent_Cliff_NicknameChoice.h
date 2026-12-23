@@ -18,11 +18,11 @@ const char gText_LoveEvent_Cliff_Nickname_ChoiceCustomNickname[] =
     "その他";
 
 const char gText_LoveEvent_Cliff_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsSelectedNickname[] =
     "わかった、それじゃ、\r\n"
-    "よろしく、{NickName}♡{Press}";
+    "よろしく、{PlayerNickname}♡{Press}";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsFruityNickname[] =
     "わかった、それじゃ、\r\n"
@@ -38,11 +38,11 @@ const char gText_LoveEvent_Cliff_Nickname_CliffRequestsAnotherNickname[] =
 
 const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsCustomNickname[] =
     "わかったよ。\r\n"
-    "今日から{NickName}って呼ぶ\r\n"
+    "今日から{PlayerNickname}って呼ぶ\r\n"
     "ことにするよ♡{Press}";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffAsksToContinueWineryWork[] =
-    "{NickName}。\r\n"
+    "{PlayerNickname}。\r\n"
     "これからのことなんだけど、{Press}\p"
     "この家に住むつもりだけどこれ\r\n"
     "まで通り、果樹園で働いていく\r\n"
@@ -55,7 +55,7 @@ const char gText_LoveEvent_Cliff_Nickname_ChoiceDeclineWineryWork[] =
     "いいえ";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffThanksPlayerForPermission[] =
-    "{NickName}。ありがとう。\r\n"
+    "{PlayerNickname}。ありがとう。\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffAcceptsLeavingWineryWork[] =

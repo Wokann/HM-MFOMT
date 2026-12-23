@@ -3,5 +3,5 @@ const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Thomas_TheseShee
     "りっぱな羊ばかりだなぁ…{Press}";
 
 const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Thomas_IHopeYourSheepWins[] =
-    "{Player}くんの羊が\r\n"
+    "{PlayerName}くんの羊が\r\n"
     "優勝出来るといいね。{Press}";

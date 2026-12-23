@@ -21,14 +21,14 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_MannaDefendsHerConcernForCliff[]
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_DukeGreetsPlayer[] =
     "よう！\r\n"
-    "{Player}じゃないか。{Press}";
+    "{PlayerName}じゃないか。{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_MannaGreetsPlayer[] =
     "こんにちは。\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_DukeIntroducesQuestionAboutCliff[] =
-    "{Player}。\r\n"
+    "{PlayerName}。\r\n"
     "一つ聞いていいか？{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_MannaTriesToStopDuke[] =
@@ -52,7 +52,7 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_ChoiceSayCliffHasNoFaults[] =
     "特にない";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_DukeApprovesPlayersInsight[] =
-    "そうか！　{Player}は\r\n"
+    "そうか！　{PlayerName}は\r\n"
     "ちゃんとクリフのことを見てる\r\n"
     "な。{Press}";
 
@@ -69,13 +69,13 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_DukeExplainsKnowingStrengthsAndF
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_CliffFinishesWorkAndGreetsPlayer[] =
     "今日の仕事は終わりました。\r\n"
-    "あっ、{Player}さん、\r\n"
+    "あっ、{PlayerName}さん、\r\n"
     "こんにちは。{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_DukePraisesCliffsWork[] =
     "お…　おう！　ごくろうさま。\r\n"
     "クリフ。\r\n"
-    "今日は、{Player}が、{Press}\p"
+    "今日は、{PlayerName}が、{Press}\p"
     "おまえと酒場で晩ごはんを食べ\r\n"
     "たいってよ。{Press}";
 
@@ -92,7 +92,7 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_DukeSendsCliffWithPlayer[] =
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_CliffInvitesPlayerToLeaveTogether[] =
     "ありがとうございます。\r\n"
-    "{Player}さん、いこっか？{Press}";
+    "{PlayerName}さん、いこっか？{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_CliffThanksPlayerForDinner[] =
     "今日はどうもありがとう。\r\n"
@@ -111,7 +111,7 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_MannaCorrectsDukesAssumption[] =
     "あんたの思い違いだよ。{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_MannaExplainsDougsSuspicion[] =
-    "{Player}さんがクリフのこ\r\n"
+    "{PlayerName}さんがクリフのこ\r\n"
     "とを気にしてるって言うもんだ\r\n"
     "から。{Press}";
 
@@ -120,5 +120,5 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_DukeAdmitsMistakingTheirRelation
     "たんだけどな～。{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_MannaApologizesForDuke[] =
-    "ごめんなさいね、{Player}\r\n"
+    "ごめんなさいね、{PlayerName}\r\n"
     "さん。変なこと聞いちゃって…{Press}";

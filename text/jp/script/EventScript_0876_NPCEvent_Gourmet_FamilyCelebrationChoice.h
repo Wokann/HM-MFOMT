@@ -20,11 +20,11 @@ const char gText_NPCEvent_Gourmet_FamilyCelebrationChoice_GourmetsBirthday[] =
     "グルメマンの誕生日";
 
 const char gText_NPCEvent_Gourmet_FamilyCelebrationChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_NPCEvent_Gourmet_FamilyCelebrationChoice_NoHuhYouDontRememberBaby[] =
     "違いますよ。はぁ…\r\n"
-    "{Baby}の誕生日も\r\n"
+    "{ChildName}の誕生日も\r\n"
     "忘れているなんて…{Press}";
 
 const char gText_NPCEvent_Gourmet_FamilyCelebrationChoice_ThatsRightLetsCelebrate[] =

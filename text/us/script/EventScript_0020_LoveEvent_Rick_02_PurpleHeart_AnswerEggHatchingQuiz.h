@@ -1,15 +1,15 @@
 const char gText_LoveEvent_Rick_02_PurpleHeart_Lillia_GreetsPlayer[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "How are you?{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Popuri_GreetsPlayer[] =
     "Hello.{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Rick_GreetsPlayer[] =
-    "Hello, {Player}.{Press}";
+    "Hello, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Rick_ExplainsEggDiscussion[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "We were talking about how{Press}\p"
     "tough you are to work\r\n"
     "on the farm by yourself.{Press}";

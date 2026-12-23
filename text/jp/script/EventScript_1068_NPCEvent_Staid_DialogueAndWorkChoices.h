@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_Introduction[] =
     "いらっしゃいなの…\r\n"
-    "{Player}っていうの？{Press}\p"
+    "{PlayerName}っていうの？{Press}\p"
     "ボクはチョッカクっていうの。\r\n"
     "よろしくなの。{Press}";
 
@@ -91,12 +91,12 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship051To100F
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksPlayersTeaPreference[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}は、お仕事と\r\n"
+    "{PlayerName}は、お仕事と\r\n"
     "お茶会どっちが好きなの？{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationInvitesPlayerToTeaParty[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}が来るのを\r\n"
+    "{PlayerName}が来るのを\r\n"
     "楽しみにしてるの。{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationExplainsInvitingFriends[] =
@@ -114,7 +114,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship101To150R
     "やるのがいいの。{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship151PlusRepeatConversationLooksForwardToPlayersAttendance[] =
-    "{Player}が来るなら\r\n"
+    "{PlayerName}が来るなら\r\n"
     "仕事を休んでお茶会するの！{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationAsksIfPlayerNeedsWorkHelp[] =
@@ -129,7 +129,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship101To1
     "なにか手伝うことないの？{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectedPlayersVisit[] =
-    "そろそろ{Player}が\r\n"
+    "そろそろ{PlayerName}が\r\n"
     "来るころだと思ってたの！{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLikesWorkButFeelsTired[] =
@@ -145,7 +145,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship101To1
     "なかなかことわれないの。{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationLooksForwardToFarmWork[] =
-    "{Player}の牧場に行くのが\r\n"
+    "{PlayerName}の牧場に行くのが\r\n"
     "楽しみなの！{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_InteractionPrompt[] =

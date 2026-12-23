@@ -3,7 +3,7 @@ const char gText_NPCEvent_Zack_GivesFishingRod_ZackPondersUnusedFishingRod[] =
     "with this....?{Press}";
 
 const char gText_NPCEvent_Zack_GivesFishingRod_ZackGreetsPlayerAtRightTime[] =
-    "Hey, {Player}!{Press}\p"
+    "Hey, {PlayerName}!{Press}\p"
     "You came at a great time!{Press}";
 
 const char gText_NPCEvent_Zack_GivesFishingRod_ZackOffersFriendsFishingRod[] =

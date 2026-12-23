@@ -1,7 +1,7 @@
 const char gText_AchievementEvent_Collection_HarvestGoddessJewelsExchange_GoddessExchangesJewelsForGoddessGem[] =
     "おめでとうございまーす。\r\n"
     "女神の玉を全部あつめた\r\n"
-    "{Player}ちゃんには、{Press}\p"
+    "{PlayerName}ちゃんには、{Press}\p"
     "この『女神の秘宝』と交換して\r\n"
     "あげちゃいまーす。{Press}\p"
     "ではではー。{Press}";

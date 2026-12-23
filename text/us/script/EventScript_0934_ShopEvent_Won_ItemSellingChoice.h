@@ -1,5 +1,5 @@
 const char gText_ShopEvent_Won_ServiceUnlockedIntroduction[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "Welcome.{Press}\p"
     "Now you can sell some of\r\n"
     "your items to me.{Press}\p"

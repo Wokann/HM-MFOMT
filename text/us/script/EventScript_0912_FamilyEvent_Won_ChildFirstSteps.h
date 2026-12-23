@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Won_ChildFirstSteps_WonCallsPlayerToWatchChild[] =
-    "{NickName}, \r\n"
-    "hey {NickName},\r\n"
+    "{PlayerNickname}, \r\n"
+    "hey {PlayerNickname},\r\n"
     "look.{Press}";
 
 const char gText_FamilyEvent_Won_ChildFirstSteps_WonUrgesPlayerToWatch[] =

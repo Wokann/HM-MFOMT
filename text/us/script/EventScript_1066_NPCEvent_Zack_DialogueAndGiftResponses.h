@@ -8,7 +8,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_IntroductionAndShippingP
     "except on holidays.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BirthdayGiftResponse[] =
-    "Hey, {Player}!\r\n"
+    "Hey, {PlayerName}!\r\n"
     "You know my birthday?\r\n"
     "You made my day!{Press}";
 
@@ -143,7 +143,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketLowFriendship
     "lot of stuff.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation_RevealsUnrequitedLove[] =
-    "{Player}, it's a\r\n"
+    "{PlayerName}, it's a\r\n"
     "secret, but there is\r\n"
     "someone I love...{Press}\p"
     "She's already married,\r\n"
@@ -156,7 +156,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshi
     "It worries me...{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorDaytimeLowFriendshipConversation[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "Don't work too hard.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting[] =
@@ -168,13 +168,13 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningLowF
     "See you tomorrow.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "Are you done for the day?{Press}\p"
     "Hmmm, I can see you're\r\n"
     "working hard everyday.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipFirstConversation_ExplainsOreShipment[] =
-    "Yo, {Player}.\r\n"
+    "Yo, {PlayerName}.\r\n"
     "I came to deliver the\r\n"
     "ores to Saibara.{Press}";
 
@@ -183,7 +183,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipR
     "better than raw materials.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversation_AsksAboutSurpriseGifts[] =
-    "Yo, {Player}.{Press}\p"
+    "Yo, {PlayerName}.{Press}\p"
     "Is it inconsiderate to\r\n"
     "give a present to someone\r\n"
     "out of the blue?{Press}";
@@ -205,7 +205,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatC
     "Six, seven... Huh?{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_RemindsPlayerHeIsWorking[] =
-    "{Player}, please\r\n"
+    "{PlayerName}, please\r\n"
     "don't confuse me!{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipmentGreeting[] =
@@ -213,7 +213,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipme
     "I'm counting on you.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipRepeatConversation_PraisesPlayerAsFarmer[] =
-    "{Player}, I didn't\r\n"
+    "{PlayerName}, I didn't\r\n"
     "think you'd do so well\r\n"
     "on the farm.{Press}\p"
     "It's a compliment.{Press}";

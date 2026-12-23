@@ -21,7 +21,7 @@ const char gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_Harri
 const char gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_HarrisThanksPlayerForHelpingHimMoveOn[] =
     "そんなに\r\n"
     "気にしないでください。{Press}\p"
-    "{Player}さんには\r\n"
+    "{PlayerName}さんには\r\n"
     "感謝してるんです。{Press}\p"
     "手紙を書いたおかげで\r\n"
     "結果を知ることが\r\n"
@@ -29,7 +29,7 @@ const char gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_Harri
     "アージュさんのことは、\r\n"
     "あきらめることにしました。{Press}\p"
     "アドバイスをくれた\r\n"
-    "{Player}さんには、\r\n"
+    "{PlayerName}さんには、\r\n"
     "このことを言っておこうと{Press}\r\n"
     "思いましてね。{Press}\p"
     "では、とじまりに気をつけて…{Press}";

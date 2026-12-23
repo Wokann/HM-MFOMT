@@ -9,5 +9,5 @@ const char gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_PraisesPla
 
 const char gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_IThoughtYouShouldHaveWon[] =
     "I thought you should have \r\n"
-    "won, {Player}. \r\n"
+    "won, {PlayerName}. \r\n"
     "Try again next year. {Press}";

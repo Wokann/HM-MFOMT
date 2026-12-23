@@ -2,7 +2,7 @@ const char gText_NPCEvent_Basil_LetterAdvice_BasilPacesWhileWorried[] =
     "Hmm....{Press}";
 
 const char gText_NPCEvent_Basil_LetterAdvice_BasilGreetsPlayerAndIntroducesDilemma[] =
-    "Hello, {Player}.  \r\n"
+    "Hello, {PlayerName}.  \r\n"
     "I was just puzzling over \r\n"
     "a problem...{Press}";
 
@@ -34,7 +34,7 @@ const char gText_NPCEvent_Basil_LetterAdvice_BasilAgreesToExplainReadersError[] 
     "them understand better.{Press}";
 
 const char gText_NPCEvent_Basil_LetterAdvice_BasilThanksPlayerAndPreparesReply[] =
-    "Thanks, {Player}. \r\n"
+    "Thanks, {PlayerName}. \r\n"
     "Now I feel more confident\r\n"
     "in myself. Now to that \r\n"
     "letter...{Press}";

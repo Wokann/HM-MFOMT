@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksPlayerToReturnLaterWhileBusy[] =
-    "おう、{Player}！\r\n"
+    "おう、{PlayerName}！\r\n"
     "悪いけど、今は忙しいんだ。\r\n"
     "用だったら後にしてくれ。{Press}";
 

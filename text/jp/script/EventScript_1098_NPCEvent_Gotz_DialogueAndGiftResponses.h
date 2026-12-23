@@ -96,7 +96,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_BlueFeatherAdviceAboutPr
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GameCubeLinkEquipmentQualityReport[] =
     "ウワサで聞いたんだけどよ、\r\n"
-    "{Place2}牧場の設備が\r\n"
+    "{LinkPartnerFarmName}牧場の設備が\r\n"
     "スゴイらしいんだよ。{Press}\p"
     "一度見てみてぇな。{Press}";
 
@@ -124,7 +124,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseClosedHoursRepe
     "だ？{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenLowFriendshipFirstConversationGreeting[] =
-    "なんだ、{Player}か。\r\n"
+    "なんだ、{PlayerName}か。\r\n"
     "いや、すまねえな。べつに変な\r\n"
     "意味で言ったんじゃねぇんだ。{Press}";
 
@@ -178,7 +178,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshi
     "顔を見せに町に行くんだよ。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipFirstConversationEncouragesPlayer[] =
-    "よお、{Player}。\r\n"
+    "よお、{PlayerName}。\r\n"
     "仕事、がんばってるか？{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipRepeatConversationEncouragesFarmExpansion[] =
@@ -186,7 +186,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendsh
     "きくしていってくれよ。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventFirstConversationEnjoysSummit[] =
-    "よぉ、{Player}。\r\n"
+    "よぉ、{PlayerName}。\r\n"
     "おまえも、ここが好きか？{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventRepeatConversationRecallsLostFamily[] =
@@ -198,11 +198,11 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPa
     "れってたのんだんだ。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventRepeatConversationWarnsPlayerToBeCareful[] =
-    "{Player}も、\r\n"
+    "{PlayerName}も、\r\n"
     "気をつけてくれよ。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventFirstConversationGreeting[] =
-    "ん…　ああ、{Player}か。{Press}";
+    "ん…　ああ、{PlayerName}か。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventRepeatConversationWarnsAboutNightfall[] =
     "はやく山をおりないと、くらく\r\n"

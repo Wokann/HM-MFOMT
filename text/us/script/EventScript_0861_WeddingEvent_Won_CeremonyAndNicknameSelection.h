@@ -35,10 +35,10 @@ const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_ChoiceCustomNickn
     "Other";
 
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_DefaultPlayerName[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_WonConfirmsNickname[] =
-    "{NickName}?\r\n"
+    "{PlayerNickname}?\r\n"
     "Got it.{Press}";
 
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_WonRequestsCustomNickname[] =

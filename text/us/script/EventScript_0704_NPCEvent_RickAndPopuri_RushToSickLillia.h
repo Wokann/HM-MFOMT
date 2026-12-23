@@ -2,7 +2,7 @@ const char gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaClosesStoreDueToI
     "I'm not feeling very well\r\n"
     "today, so the store is \r\n"
     "closed. {Press}\p"
-    "Sorry, {Player}. {Press}";
+    "Sorry, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaSaysChildrenRushedAway[] =
     "Rick and Popuri?\r\n"

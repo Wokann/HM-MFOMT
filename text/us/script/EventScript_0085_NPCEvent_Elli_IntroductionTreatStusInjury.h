@@ -41,7 +41,7 @@ const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_MyNamesElliIWorkAt[] 
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_ElliAsksWhetherPlayerFeelsIll[] =
     "Are you feeling ill,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_ReallyItsAlwaysAGoodIdea[] =
     "Really? It's always a good\r\n"
@@ -83,7 +83,7 @@ const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_DontPlayGamesWithMeSt
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_YouUnderstandMeRightPlayerYoure[] =
     "You understand me, right,\r\n"
-    "{Player}?\r\n"
+    "{PlayerName}?\r\n"
     "You're still young at heart.{Press}";
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_ChoiceAgreeWithStu[] =
@@ -98,7 +98,7 @@ const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_ILikeYouLetsPlayToget
 
 const char gText_NPCEvent_Elli_IntroductionTreatStusInjury_YouDontNeedToHumorHim[] =
     "You don't need to humor him,\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "He'll just start playing \r\n"
     "his pranks on you instead.{Press}";
 

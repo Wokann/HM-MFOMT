@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_OpeningQuestion[] =
-    "Good morning, {NickName}\r\n"
+    "Good morning, {PlayerNickname}\r\n"
     "Do you know what today is?{Press}";
 
 const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_SpouseBirthdayChoice[] =
@@ -17,11 +17,11 @@ const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_IncorrectSpouseBi
     "I'm a huge romantic,{Press}\p"
     "but I think it's kind of\r\n"
     "a special day for us...{Press}\p"
-    "{NickName}, don't you\r\n"
+    "{PlayerNickname}, don't you\r\n"
     "care about that stuff?{Press}";
 
 const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse[] =
-    "That's my {NickName}.\r\n"
+    "That's my {PlayerNickname}.\r\n"
     "I bought a present for\r\n"
     "you. Here you go.{Press}";
 

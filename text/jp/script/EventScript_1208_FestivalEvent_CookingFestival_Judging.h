@@ -165,7 +165,7 @@ const char gText_FestivalEvent_CookingFestival_Judging_MrGourmetHasTastedEveryth
     "お待ち下さい。{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Judging_FinallyPlayer[] =
-    "最後は{Player}選手！{Press}";
+    "最後は{PlayerName}選手！{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Judging_GourmetBeginsPlayerEvaluation[] =
     "こ…　これは…{Press}";

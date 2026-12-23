@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_Introduction[] =
     "Hello...\r\n"
-    "Your name is {Player}?{Press}\p"
+    "Your name is {PlayerName}?{Press}\p"
     "Mine is Staid, budum.\r\n"
     "Welcome, budum.{Press}";
 

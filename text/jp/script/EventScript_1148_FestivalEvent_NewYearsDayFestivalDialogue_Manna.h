@@ -1,6 +1,6 @@
 const char gText_FestivalEvent_NewYearsDayFestivalDialogue_Manna[] =
     "こんばんは、\r\n"
-    "{Player}さん。あなたも、\r\n"
+    "{PlayerName}さん。あなたも、\r\n"
     "おもち好きなの？\r\n"
     "わたしもねぇ、\r\n"
     "おもち好きなのよ。\r\n"

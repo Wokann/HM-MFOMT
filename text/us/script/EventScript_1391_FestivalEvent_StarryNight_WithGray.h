@@ -21,7 +21,7 @@ const char gText_FestivalEvent_StarryNight_WithGray_AllSevenRingsCompletionAnnou
     "like that.{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithGray_PlayerAreYouHappyWithThe[] =
-    "{Player}, are you\r\n"
+    "{PlayerName}, are you\r\n"
     "happy with the tools that\r\n"
     "you're using now?{Press}";
 

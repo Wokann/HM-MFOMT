@@ -6,7 +6,7 @@ const char gText_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony_WeddingAnno
     "ことになったんだ。{Press}";
 
 const char gText_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony_WeddingInvitationAndCoupleDetails[] =
-    "{Player}ちゃんにも出席\r\n"
+    "{PlayerName}ちゃんにも出席\r\n"
     "してほしいと思って。\r\n"
     "じゃあ。{Press}";
 

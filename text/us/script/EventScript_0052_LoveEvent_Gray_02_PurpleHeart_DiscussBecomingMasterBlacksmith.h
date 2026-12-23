@@ -1,6 +1,6 @@
 const char gText_LoveEvent_Gray_02_PurpleHeart_GrayNervouslyGreetsPlayer[] =
     "Ah... Hello.\r\n"
-    "{Player}, can I...\r\n"
+    "{PlayerName}, can I...\r\n"
     "Can I talk to you?{Press}";
 
 const char gText_LoveEvent_Gray_02_PurpleHeart_GrayApologizesForPreviousBehavior[] =
@@ -19,7 +19,7 @@ const char gText_LoveEvent_Gray_02_PurpleHeart_GrayFeelsComfortableWithPlayer[] 
     "talking to you.{Press}";
 
 const char gText_LoveEvent_Gray_02_PurpleHeart_GrayAsksAboutMiningShipments[] =
-    "Oh, hey {Player}.\r\n"
+    "Oh, hey {PlayerName}.\r\n"
     "You ship mine items,\r\n"
     "don't you?{Press}";
 

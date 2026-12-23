@@ -1,5 +1,5 @@
 const char gText_FarmEvent_Foal_MoveIntoStable_Barley_ReprimandsHorseName[] =
-    "やあ、{Player}さん。\r\n"
+    "やあ、{PlayerName}さん。\r\n"
     "ここは、牧場なのに馬の一頭も\r\n"
     "おらんのかの？{Press}";
 
@@ -7,7 +7,7 @@ const char gText_FarmEvent_Foal_MoveIntoStable_Barley_ExplainsFoalNeedsHome[] =
     "こいつは、ウチの牧場で育った\r\n"
     "馬じゃ。ここにおいてやれば、\r\n"
     "牧場らしくなるじゃろう。{Press}\p"
-    "名前は{Player}さんが\r\n"
+    "名前は{PlayerName}さんが\r\n"
     "つけてやるとええ。{Press}";
 
 const char gText_FarmEvent_Foal_MoveIntoStable_Barley_MovesFoalToStable[] =
@@ -18,5 +18,5 @@ const char gText_FarmEvent_Foal_MoveIntoStable_Barley_MovesFoalToStable[] =
     "ブラシがけも大事じゃぞ。{Press}";
 
 const char gText_FarmEvent_Foal_MoveIntoStable_Barley_HorseCareReminder[] =
-    "{Horse}を\r\n"
+    "{HorseName}を\r\n"
     "よろしく頼むぞ。{Press}";

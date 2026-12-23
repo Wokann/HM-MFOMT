@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_OpeningQuestion[] =
-    "おはよう♡　{NickName}。\r\n"
+    "おはよう♡　{PlayerNickname}。\r\n"
     "今日は何の日か覚えてるよね？{Press}";
 
 const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_SpouseBirthdayChoice[] =
@@ -21,7 +21,7 @@ const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_IncorrectSpouse
 
 const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse[] =
     "そうだよ。\r\n"
-    "さすが、{NickName}。{Press}\p"
+    "さすが、{PlayerNickname}。{Press}\p"
     "しっかり覚えててくれたんだ\r\n"
     "ね。これからもよろしくね。{Press}";
 
@@ -47,7 +47,7 @@ const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_HandsOccupiedDe
 
 const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse[] =
     "…え？\r\n"
-    "{NickName}の誕生日？\r\n"
+    "{PlayerNickname}の誕生日？\r\n"
     "結婚記念日忘れてたの？{Press}\p"
     "僕達の大切な日を忘れるなんて\r\n"
     "…ひどいよ。\r\n"

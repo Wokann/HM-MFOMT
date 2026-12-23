@@ -1,12 +1,12 @@
 const char gText_LoveEvent_Rick_04_YellowHeart_Ann_WelcomesPlayer[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Welcome.{Press}";
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Doug_WelcomesPlayer[] =
     "Welcome!{Press}";
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Rick_InvitesPlayerToDrink[] =
-    "Hey, {Player}!\r\n"
+    "Hey, {PlayerName}!\r\n"
     "Are you done working?\r\n"
     "Would you like to join me?{Press}";
 
@@ -35,7 +35,7 @@ const char gText_LoveEvent_Rick_04_YellowHeart_Rick_ContinuesStoriesBeforeEscort
 const char gText_LoveEvent_Rick_04_YellowHeart_Rick_EnjoyedWalkHome[] =
     "It was a lot of fun.\r\n"
     "You are so funny, \r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";
 
 const char gText_LoveEvent_Rick_04_YellowHeart_Rick_SaysGoodNightAfterEscort[] =
     "Okay, I'll be off then.\r\n"

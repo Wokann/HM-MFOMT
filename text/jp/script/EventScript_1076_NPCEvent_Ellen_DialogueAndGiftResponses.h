@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_Introduction[] =
     "おや…\r\n"
-    "あなたが{Player}ね？\r\n"
+    "あなたが{PlayerName}ね？\r\n"
     "わたしはエレンよ、よろしく。{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_IntroductionExplainsImpairedLegs[] =
@@ -85,11 +85,11 @@ const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_CommentsOnBlueFeather[]
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyDescendantDialogue[] =
     "人から聞いた話しなんだけど、\r\n"
     "わすれ谷ってところに住んでる\r\n"
-    "{Passerby1}って人の息子、{Press}\r\n"
+    "{LinkPartnerPlayerName}って人の息子、{Press}\r\n"
     "ええっと…\r\n"
     "なんていったかしら？{Press}\p"
     "そうそう、\r\n"
-    "{Passerby2}っていう子が\r\n"
+    "{LinkPartnerChildName}っていう子が\r\n"
     "いるんだけど、その子がとても{Press}\r\n"
     "可愛いってウワサなのよ。\r\n"
     "一度見てみたいわね。{Press}";
@@ -108,11 +108,11 @@ const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_ElliDoctorRivalSpouseRe
     "しいわ。{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_PlayerChildBornFirstConversation[] =
-    "あら、{Player}。\r\n"
+    "あら、{PlayerName}。\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_PlayerChildBornRepeatConversation[] =
-    "{Baby}ちゃんは元気？\r\n"
+    "{ChildName}ちゃんは元気？\r\n"
     "この足が治ったら、いつでも見\r\n"
     "に行けるのにねぇ…{Press}";
 
@@ -158,6 +158,6 @@ const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_WinterFirstConversation
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_WinterRepeatConversation[] =
     "冬の牧場はさみしいわね。{Press}\p"
-    "{Player}の牧場は見たこと\r\n"
+    "{PlayerName}の牧場は見たこと\r\n"
     "がないけれど、牛や鶏たちも、\r\n"
     "春が待ち遠しいでしょうね。{Press}";

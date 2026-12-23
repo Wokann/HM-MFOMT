@@ -46,7 +46,7 @@ const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_ThanksgivingOutOfSeas
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_ProposalAcceptedResponse[] =
     "ここでは何ですから\r\n"
-    "{Player}さんの家に\r\n"
+    "{PlayerName}さんの家に\r\n"
     "行きましょうか。{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_BlueFeatherIneligibleResponse[] =
@@ -119,7 +119,7 @@ const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_MorningGreeting[] =
     "おはようございます。{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_InfantFirstStageRepeatConversation[] =
-    "{Baby}さんには健康に\r\n"
+    "{ChildName}さんには健康に\r\n"
     "育ってほしいです。{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_InfantSecondStageFirstConversation[] =
@@ -127,30 +127,30 @@ const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_InfantSecondStageFirs
     "{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_InfantSecondStageRepeatConversation[] =
-    "{Baby}さんが少しずつ\r\n"
+    "{ChildName}さんが少しずつ\r\n"
     "大きくなってきましたね。{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_YoungChildBeforeWalkingFirstConversation[] =
     "子供の成長はすごいですね。{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_YoungChildBeforeWalkingRepeatConversation[] =
-    "{Baby}さんがもう少しで\r\n"
+    "{ChildName}さんがもう少しで\r\n"
     "立ちそうですよ。{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_YoungChildWalkingFirstConversation[] =
-    "{Baby}さんにおかしばか\r\n"
+    "{ChildName}さんにおかしばか\r\n"
     "りあげてはいませんか？{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_YoungChildWalkingRepeatConversation[] =
-    "{Baby}さんは立って歩け\r\n"
+    "{ChildName}さんは立って歩け\r\n"
     "るようになりましたね。{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_OlderChildFirstConversation[] =
-    "{Baby}さんも大きくなり\r\n"
+    "{ChildName}さんも大きくなり\r\n"
     "ました。{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_OlderChildRepeatConversation[] =
-    "いずれ{Baby}さんにも\r\n"
+    "いずれ{ChildName}さんにも\r\n"
     "わたしのもっている技術を与\r\n"
     "えないといけませんね。{Press}";
 

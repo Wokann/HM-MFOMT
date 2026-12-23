@@ -5,7 +5,7 @@ const char gText_NPCEvent_Zack_GivesFishingRod_ZackPondersUnusedFishingRod[] =
 
 const char gText_NPCEvent_Zack_GivesFishingRod_ZackGreetsPlayerAtRightTime[] =
     "よう！\r\n"
-    "{Player}じゃねえか。{Press}\p"
+    "{PlayerName}じゃねえか。{Press}\p"
     "いいところに来たな。\r\n"
     "ちょっと困ってたんだ。{Press}";
 

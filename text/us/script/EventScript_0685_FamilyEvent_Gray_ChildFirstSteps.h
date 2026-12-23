@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Gray_ChildFirstSteps_GrayCallsPlayerToWatch[] =
-    "{NickName}...\r\n"
+    "{PlayerNickname}...\r\n"
     "Watch this...{Press}";
 
 const char gText_FamilyEvent_Gray_ChildFirstSteps_BabyShowMommyWhatYouJust[] =
-    "{Baby}, show Mommy\r\n"
+    "{ChildName}, show Mommy\r\n"
     "what you just did, baby.\r\n"
     "Come on, this way.{Press}";
 

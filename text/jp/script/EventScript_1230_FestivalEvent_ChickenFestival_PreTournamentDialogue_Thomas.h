@@ -3,5 +3,5 @@ const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas_ILik
     "見させてもらうよ。{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas_GoodLuckPlayer[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "がんばってくれよ。{Press}";

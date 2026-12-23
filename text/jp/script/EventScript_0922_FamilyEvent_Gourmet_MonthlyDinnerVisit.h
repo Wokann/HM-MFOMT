@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Gourmet_MonthlyDinnerVisit_GourmetServesDinnerForPlayer[] =
     "おかえりなさい。\r\n"
-    "{NickName}さん。{Press}\p"
+    "{PlayerNickname}さん。{Press}\p"
     "今日の晩ご飯は私が腕により\r\n"
     "をかけて作りましたから、\r\n"
     "どんどん食べてください。{Press}";

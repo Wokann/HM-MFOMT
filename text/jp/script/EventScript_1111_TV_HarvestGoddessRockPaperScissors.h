@@ -1,12 +1,12 @@
 const char gText_TV_HarvestGoddessRockPaperScissors_UnavailableIntroduction[] =
-    "{Player}ちゃんと　　　　\r\n"
+    "{PlayerName}ちゃんと　　　　\r\n"
     "じゃんけんしようと思ったん　\r\n"
     "だけど…　　　　　　　　　　\r\n"
     "今日はもう気分が乗らないから\r\n"
     "んじゃねー。{Press}";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_Instructions[] =
-    "{Player}ちゃんと　　　　\r\n"
+    "{PlayerName}ちゃんと　　　　\r\n"
     "じゃんけんしよう番組～！　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "ってわけで、わたしと　　　　\r\n"
@@ -28,47 +28,47 @@ const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
     "ぱー";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ぐー　　　　　　　　　　ぐー\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessScissorsWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ぐー　　　　　　　　　ちょき\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessPaperLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ぐー　　　　　　　　　　ぱー\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessRockLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ちょき　　　　　　　　　ぐー\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessScissorsDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ちょき　　　　　　　　ちょき\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessPaperWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ちょき　　　　　　　　　ぱー\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessRockWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ぱー　　　　　　　　　　ぐー\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessScissorsLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ぱー　　　　　　　　　ちょき\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessPaperDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "ぱー　　　　　　　　　　ぱー\r\n"
     "　　　　　　　　　　女神さま{Press}\p";
 

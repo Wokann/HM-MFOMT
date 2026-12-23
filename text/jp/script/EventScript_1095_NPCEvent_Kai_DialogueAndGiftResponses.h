@@ -6,7 +6,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Introduction[] =
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse[] =
     "わぁ、オレの誕生日覚えててく\r\n"
     "れたんだ。サンキュ。{Press}\p"
-    "{NickName}の時のお返し期待\r\n"
+    "{PlayerNickname}の時のお返し期待\r\n"
     "してくれていいぜ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse[] =
@@ -16,7 +16,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGi
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse[] =
     "お、気がきくなぁ。\r\n"
-    "{NickName}の所のこれが一番\r\n"
+    "{PlayerNickname}の所のこれが一番\r\n"
     "好きなんだ。{Press}\p"
     "やっぱ心のこもったものって違\r\n"
     "うよな。{Press}";
@@ -29,7 +29,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseSpecialFav
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
     "サンキュー。\r\n"
-    "やっぱり{NickName}が一番オ\r\n"
+    "やっぱり{PlayerNickname}が一番オ\r\n"
     "レの好みわかってるよなー。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse[] =
@@ -38,14 +38,14 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGi
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
     "お、くれるのか？\r\n"
-    "サンキュ。{NickName}。{Press}";
+    "サンキュ。{PlayerNickname}。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse[] =
     "お、くれるのか？\r\n"
     "サンキュ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
-    "サンキュ、{NickName}。\r\n"
+    "サンキュ、{PlayerNickname}。\r\n"
     "もらっとくわ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse[] =
@@ -55,7 +55,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseNeutralGif
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse[] =
     "悪いな。\r\n"
     "…オレ、嫌いなんだよ、これ。\r\n"
-    "{NickName}知らなかった？{Press}";
+    "{PlayerNickname}知らなかった？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse[] =
     "悪いな。\r\n"
@@ -63,7 +63,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseDislikedGi
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse[] =
     "これをどうしろって言うんだ？\r\n"
-    "{NickName}ってたまによくわ\r\n"
+    "{PlayerNickname}ってたまによくわ\r\n"
     "からないことするよな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse[] =
@@ -73,14 +73,14 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftR
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse[] =
     "いい年して何やってんだよ。\r\n"
-    "{NickName}って面白いな。{Press}";
+    "{PlayerNickname}って面白いな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse[] =
     "いい年して何やってんだよ。\r\n"
     "面白いヤツだな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse[] =
-    "何だよ、{NickName}。\r\n"
+    "何だよ、{PlayerNickname}。\r\n"
     "もぉ、サイアク。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse[] =
@@ -88,8 +88,8 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseUnfavorabl
     "もぉ、サイアク。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse[] =
-    "お、サンキュ。{NickName}。{Press}\p"
-    "そういえば{NickName}がこう\r\n"
+    "お、サンキュ。{PlayerNickname}。{Press}\p"
+    "そういえば{PlayerNickname}がこう\r\n"
     "いうの身につけてるの見たこ\r\n"
     "とないな。{Press}\p"
     "何かワケでもあるのか？{Press}";
@@ -98,11 +98,11 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseAccessoryG
     "お、サンキュ。\r\n"
     "人によるけど女の子ってこうい\r\n"
     "うの好きなヤツ多いよなー。{Press}\p"
-    "{Player}はこういうのしな\r\n"
+    "{PlayerName}はこういうのしな\r\n"
     "いの？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse[] =
-    "これって{NickName}のじゃな\r\n"
+    "これって{PlayerNickname}のじゃな\r\n"
     "いのか？{Press}\p"
     "他の子にあげちゃおうかな。\r\n"
     "なんてね。もらっとくよ。\r\n"
@@ -118,7 +118,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGi
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse[] =
     "お、いいもん持ってるじゃん。{Press}\p"
     "くれるのか？サンキュ。\r\n"
-    "{NickName}もたまにはこうい\r\n"
+    "{PlayerNickname}もたまにはこうい\r\n"
     "うのつけてみたら？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse[] =
@@ -155,7 +155,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopcornRecipeTeaching[] =
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BlueFeatherProposalAcceptedReaction[] =
     "わー！\r\n"
     "…ちょっと待って、\r\n"
-    "{Player}の家に行こう！{Press}";
+    "{PlayerName}の家に行こう！{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BlueFeatherRefusalAfterPopuriMarriage[] =
     "ああ、これね。なに、だれかに\r\n"
@@ -164,7 +164,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BlueFeatherRefusalAfterPo
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BlueFeatherOrdinaryRefusal[] =
     "あの…　悪いんだけど、\r\n"
-    "今はまだ{Player}と、\r\n"
+    "今はまだ{PlayerName}と、\r\n"
     "そんな風に考えられないんだ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_StarryNightInvitationAcceptChoice[] =
@@ -196,7 +196,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhousePregnancyEarlyRe
     "親になる自分なんて。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhousePregnancyMiddleFirstConversation[] =
-    "{NickName}。調子はどう？{Press}\p"
+    "{PlayerNickname}。調子はどう？{Press}\p"
     "重いものとか運ぶ時は言えよ。\r\n"
     "あと高いものをとる時とか、\r\n"
     "オレのこと頼ってくれよな。{Press}";
@@ -231,7 +231,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseInfantStageFirst
     "かわいいんだ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseInfantStageRepeatConversationAsksWhoBabyResembles[] =
-    "{Baby}ってどっちに\r\n"
+    "{ChildName}ってどっちに\r\n"
     "似てるんだろう？{Press}\p";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseInfantStageRepeatConversationCannotTellResemblance[] =
@@ -239,17 +239,17 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseInfantStageRepea
     "今はわからないな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhousePreCrawlingChildStageFirstConversation[] =
-    "{Baby}は将来、\r\n"
+    "{ChildName}は将来、\r\n"
     "何になるのかな？\r\n"
     "どう思う？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhousePreCrawlingChildStageRepeatConversationHopesForHealthyChild[] =
     "どんな道を選ぶにせよ、\r\n"
-    "{Baby}には世界一\r\n"
+    "{ChildName}には世界一\r\n"
     "幸せになってほしいな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhousePreWalkingChildStageFirstConversation[] =
-    "{Baby}さぁ、\r\n"
+    "{ChildName}さぁ、\r\n"
     "そろそろ歩く感じしない？{Press}\p"
     "立ちそうなところ、\r\n"
     "何回かみたんだ。{Press}";
@@ -271,14 +271,14 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseEarlyWalkingChil
     "何してあげようかな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseOlderChildStageFirstConversationAsksAboutChildSpeech[] =
-    "{Baby}さ、話すように\r\n"
+    "{ChildName}さ、話すように\r\n"
     "なってるんじゃない？\r\n"
     "まだはっきりしてないけど。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseOlderChildStageRepeatConversationDiscussesChildUnderstanding[] =
     "オレの言うこととかわかってる\r\n"
     "ような気がするんだよな。\r\n"
-    "{NickName}もそう思わない？{Press}";
+    "{PlayerNickname}もそう思わない？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseLoveBelowGreenFirstConversationSurprisedGreeting[] =
     "……………………………………\r\n"
@@ -295,7 +295,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseMorningGreenHear
     "会話だってほとんどないし！{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonGreenHeartFirstConversationFearsPlayerNoLongerLikesHim[] =
-    "{NickName}さオレのこと\r\n"
+    "{PlayerNickname}さオレのこと\r\n"
     "嫌いになっちゃたの？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonGreenHeartRepeatConversationRelievedAboutMisunderstanding[] =
@@ -304,7 +304,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonGreenHe
     "思ってたからほっとしたよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseMorningYellowHeartFirstConversationGreeting[] =
-    "おはよう。{NickName}。\r\n"
+    "おはよう。{PlayerNickname}。\r\n"
     "今日は何するんだい？\r\n"
     "牧場はやることが多そうだな。{Press}";
 
@@ -314,7 +314,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseMorningYellowHea
     "相変わらずだよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonYellowHeartFirstConversationChecksPlayersWork[] =
-    "お、{NickName}。\r\n"
+    "お、{PlayerNickname}。\r\n"
     "おかえり。まだ仕事するのか？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonYellowHeartRepeatConversationRemindsPlayerToRest[] =
@@ -323,7 +323,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonYellowH
     "やるのが一番だよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseMorningOrangeHeartFirstConversationGreeting[] =
-    "おはよう！{NickName}。\r\n"
+    "おはよう！{PlayerNickname}。\r\n"
     "牧場の朝もなかなか\r\n"
     "いいもんだな。{Press}";
 
@@ -333,7 +333,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseMorningOrangeHea
     "なってきたんだ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonOrangeHeartFirstConversationChecksPlayersWork[] =
-    "おかえり。{NickName}。\r\n"
+    "おかえり。{PlayerNickname}。\r\n"
     "頑張ってるな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonOrangeHeartRepeatConversationInvitesPlayerToEat[] =
@@ -343,17 +343,17 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonOrangeH
     "ま、金は取るんだけどね。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseMorningRedHeartFirstConversationWishesPlayerGoodDay[] =
-    "おはよう、{NickName}♡\r\n"
+    "おはよう、{PlayerNickname}♡\r\n"
     "今日もはりきっていこうぜ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseMorningRedHeartRepeatConversationPromisesNotToLeave[] =
     "オレはもうどこもいかないよ。{Press}\p"
-    "{NickName}がいない、\r\n"
+    "{PlayerNickname}がいない、\r\n"
     "生活なんて考えられないし。\r\n"
     "なんてな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_FarmhouseAfternoonRedHeartFirstConversationAsksAboutPlayersDay[] =
-    "あ、{NickName}。\r\n"
+    "あ、{PlayerNickname}。\r\n"
     "帰ってたの？\r\n"
     "今日は一日どうだった？{Press}";
 
@@ -422,12 +422,12 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTra
     "な、サイアクだろ？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_ProposalPeriodFirstConversationGreeting[] =
-    "あ、{Player}。\r\n"
+    "あ、{PlayerName}。\r\n"
     "何か用？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedProposalPeriodRepeatConversationDiscussesWedding[] =
     "オレたちもうすぐ結婚かー。{Press}\p"
-    "{Player}はどんな奥さんに\r\n"
+    "{PlayerName}はどんな奥さんに\r\n"
     "なるんだろう？\r\n"
     "想像つかないな。{Press}";
 
@@ -449,7 +449,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPurpleHeartRepeatCon
     "悪くないかもな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FBlueHeartFirstConversationAsksAboutInnFood[] =
-    "やぁ、{Player}。\r\n"
+    "やぁ、{PlayerName}。\r\n"
     "ここの飯食ったことある？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FBlueHeartRepeatConversationCallsInnHisCompetition[] =
@@ -459,7 +459,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FBlueHeartRepeatConve
     "味は文句ないんだけどな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FGreenHeartFirstConversationAsksIfWorkIsFinished[] =
-    "あれ、{Player}じゃん？\r\n"
+    "あれ、{PlayerName}じゃん？\r\n"
     "飲みに来たのか？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FGreenHeartRepeatConversationDiscussesHardWork[] =
@@ -468,31 +468,31 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FGreenHeartRepeatConv
     "んだ。意外だろ？{Press}\p";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FYellowHeartFirstConversationAsksAboutFarm[] =
-    "やぁ、{Player}。\r\n"
+    "やぁ、{PlayerName}。\r\n"
     "牧場の調子はどう？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FYellowHeartRepeatConversationPraisesPlayersStrength[] =
-    "{Player}はしっかりしてる\r\n"
+    "{PlayerName}はしっかりしてる\r\n"
     "よな。{Press}\p"
     "オレは全然しっかりしてないし\r\n"
     "店は繁盛してないし\r\n"
     "いけてないよなぁ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FOrangeHeartFirstConversationAsksAboutFarm[] =
-    "やぁ、{Player}。\r\n"
+    "やぁ、{PlayerName}。\r\n"
     "牧場頑張ってる？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FOrangeHeartRepeatConversationInspiredByPlayersWork[] =
-    "{Player}見てたら\r\n"
+    "{PlayerName}見てたら\r\n"
     "オレも頑張らないとって、\r\n"
     "思うんだ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FRedHeartFirstConversationGreeting[] =
-    "よぉ、{Player}。\r\n"
+    "よぉ、{PlayerName}。\r\n"
     "元気か？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FRedHeartRepeatConversationChecksOnPlayer[] =
-    "最近、{Player}のこと目で\r\n"
+    "最近、{PlayerName}のこと目で\r\n"
     "追っちゃうんだ。{Press}\p"
     "何でだろ？\r\n"
     "こんなのはじめてだよ。{Press}";
@@ -506,7 +506,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NorthSideTownExplainsSumm
     "結構レアだと思うぜ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedAwayFromFarmhousePregnancyFirstConversation[] =
-    "あ、{NickName}。\r\n"
+    "あ、{PlayerNickname}。\r\n"
     "出歩いてていいのか？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedAwayFromFarmhousePregnancyRepeatConversation[] =
@@ -515,8 +515,8 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedAwayFromFarmhousePr
     "仕事もっと頑張るよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedAwayFromFarmhouseAfterChildbirthFirstConversation[] =
-    "お、{NickName}。\r\n"
-    "{Baby}は元気？{Press}";
+    "お、{PlayerNickname}。\r\n"
+    "{ChildName}は元気？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedAwayFromFarmhouseAfterChildbirthRepeatConversation[] =
     "オレが子育てか。\r\n"
@@ -527,21 +527,21 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedAwayFromFarmhouseAf
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedMineralBeachPlayerSpouseBelowGreenOrBeachCafePlayerSpouseGreenHeartFirstConversation[] =
     "悪い。\r\n"
-    "今、{NickName}と\r\n"
+    "今、{PlayerNickname}と\r\n"
     "話したくないんだ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseBelowGreenRepeatConversation[] =
     "話しかけないでくれよ！{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseGreenHeartFirstConversation[] =
-    "あ、{NickName}か。{Press}";
+    "あ、{PlayerNickname}か。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseGreenHeartRepeatConversation[] =
     "一人にしてくれないかな？\r\n"
     "考え事してるんだ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseYellowHeartFirstConversation[] =
-    "お、{NickName}も海見に来た\r\n"
+    "お、{PlayerNickname}も海見に来た\r\n"
     "の？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseYellowHeartRepeatConversation[] =
@@ -550,30 +550,30 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseY
     "るよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseOrangeHeartFirstConversation[] =
-    "{NickName}と生活してると毎\r\n"
+    "{PlayerNickname}と生活してると毎\r\n"
     "日いろんな発見があって楽し\r\n"
     "いよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseOrangeHeartRepeatConversation[] =
-    "オレ、{NickName}のこと尊敬\r\n"
+    "オレ、{PlayerNickname}のこと尊敬\r\n"
     "してるんだぁ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseRedHeartFirstConversation[] =
     "この店ももっと繁盛させないと\r\n"
     "な。{Press}\p"
-    "オレより{NickName}の方が\r\n"
+    "オレより{PlayerNickname}の方が\r\n"
     "稼ぎがいいなんて恥ずかしい\r\n"
     "からな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPlayerSpouseRedHeartRepeatConversation[] =
-    "オレ、{NickName}と結婚して\r\n"
+    "オレ、{PlayerNickname}と結婚して\r\n"
     "よかった♡{Press}\p"
     "心配しなくても夜には帰るから\r\n"
     "大丈夫だぜ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPopuriKaiMarriedPlayerAlsoMarriedFirstConversation[] =
     "結婚っていいことばかりじゃな\r\n"
-    "いよな。{Player}はどんな\r\n"
+    "いよな。{PlayerName}はどんな\r\n"
     "感じ？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPopuriKaiMarriedPlayerAlsoMarriedRepeatConversation[] =
@@ -582,7 +582,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPopuriKaiMarr
     "何とかなるって。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPopuriKaiMarriedPlayerSingleFirstConversation[] =
-    "お、{Player}。\r\n"
+    "お、{PlayerName}。\r\n"
     "元気にやってる？\r\n"
     "牧場はどんな感じ？{Press}";
 
@@ -626,21 +626,21 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafePlayerSpouseYell
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafePlayerSpouseYellowHeartRepeatConversation[] =
     "もしかして客、\r\n"
-    "{NickName}一人？\r\n"
+    "{PlayerNickname}一人？\r\n"
     "この店やばいかもな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafePlayerSpouseOrangeHeartFirstConversation[] =
-    "いらっしゃい。{NickName}。\r\n"
+    "いらっしゃい。{PlayerNickname}。\r\n"
     "何かあったのか？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafePlayerSpouseOrangeHeartRepeatConversation[] =
     "思ったんだけど海の家で暮らす\r\n"
     "のも悪くないと思わない？{Press}\p"
-    "{NickName}が一緒だったらど\r\n"
+    "{PlayerNickname}が一緒だったらど\r\n"
     "こでもいいんだけどな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafePlayerSpouseRedHeartFirstConversation[] =
-    "お、{NickName}♡\r\n"
+    "お、{PlayerNickname}♡\r\n"
     "いらっしゃい。\r\n"
     "来てくれて嬉しいよ。{Press}";
 
@@ -650,7 +650,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafePlayerSpouseRedH
     "けどここは海の家だからな。{Press}\p";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeKaiUnavailableForPlayerFriendship0To100FirstConversation[] =
-    "おっ、{Player}じゃん。\r\n"
+    "おっ、{PlayerName}じゃん。\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeKaiUnavailableForPlayerFriendship0To100RepeatConversation[] =
@@ -661,7 +661,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeKaiUnavailableFo
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeKaiUnavailableForPlayerFriendshipAbove100FirstConversation[] =
     "よう、いらっしゃい。\r\n"
-    "{Player}。{Press}";
+    "{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeKaiUnavailableForPlayerFriendshipAbove100RepeatConversation[] =
     "よかったら、ゆっくりして\r\n"
@@ -675,7 +675,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeBlackHeartRepeat
     "なよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafePurpleHeartFirstConversationGreeting[] =
-    "お、{Player}じゃん。{Press}";
+    "お、{PlayerName}じゃん。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafePurpleHeartRepeatConversationDiscussesTownAndPeople[] =
     "この町って何もなくてちょっと\r\n"
@@ -688,11 +688,11 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeBlueHeartFirstCo
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeBlueHeartRepeatConversationJokesAboutWorkingElsewhere[] =
     "なんてな。オレにはむいてない\r\n"
-    "よな。{Player}みたいに根\r\n"
+    "よな。{PlayerName}みたいに根\r\n"
     "気強くないしね。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeGreenHeartFirstConversationAsksIfPlayerWillStayInTown[] =
-    "{Player}はこの町にずっと\r\n"
+    "{PlayerName}はこの町にずっと\r\n"
     "いるつもりなのか？\r\n"
     "何となく気になっちゃって。{Press}";
 
@@ -707,12 +707,12 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeYellowHeartFirst
     "に行くんだ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeYellowHeartRepeatConversationAsksIfPlayerLikesSummer[] =
-    "{Player}さんは夏好き？\r\n"
+    "{PlayerName}さんは夏好き？\r\n"
     "牧場がなかったらいろんな所に\r\n"
     "連れて行くんだけどなぁ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeOrangeHeartFirstConversationCallsPlayerOnlyCustomer[] =
-    "よぉ、ここの店{Player}\r\n"
+    "よぉ、ここの店{PlayerName}\r\n"
     "くらいしかきてくれないんだよ\r\n"
     "なぁ。{Press}";
 
@@ -722,14 +722,14 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeOrangeHeartRepea
     "冗談抜きで。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeRedHeartFirstConversationAsksAboutFarm[] =
-    "いらっしゃい。{Player}。{Press}\p"
+    "いらっしゃい。{PlayerName}。{Press}\p"
     "牧場はどう？\r\n"
     "オレは繁盛してないけど楽しく\r\n"
     "やってるよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeRedHeartRepeatConversationConsidersStayingInTown[] =
     "オレもっとこの町にいたくなっ\r\n"
-    "てきたな。{Player}がいな\r\n"
+    "てきたな。{PlayerName}がいな\r\n"
     "いとつまんないよ。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SouthTownMorningCliffLoveGreenOrHigherFirstConversation[] =
@@ -756,7 +756,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_UnreachableSouthTownMorni
     "ちゃんと帰ってくるから。な？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_UnreachableSouthTownAfternoonCliffLoveYellowFirstConversation[] =
-    "あ、お疲れ。{NickName}も\r\n"
+    "あ、お疲れ。{PlayerNickname}も\r\n"
     "仕事終わり？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_UnreachableSouthTownAfternoonCliffLoveYellowRepeatConversation[] =
@@ -775,7 +775,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_UnreachableSouthTownMorni
     "んだよな。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_UnreachableSouthTownAfternoonCliffLoveOrangeFirstConversation[] =
-    "お、{NickName}。迎えに来て\r\n"
+    "お、{PlayerNickname}。迎えに来て\r\n"
     "くれたのか？そんな気使わなく\r\n"
     "てもいいのに。{Press}";
 
@@ -811,7 +811,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SouthTownMorningCliffLove
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SouthTownAfternoonCliffLoveBelowGreenFirstConversation[] =
     "今から帰るよ♡\r\n"
-    "{NickName}も仕事終わったの\r\n"
+    "{PlayerNickname}も仕事終わったの\r\n"
     "か？{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SouthTownAfternoonCliffLoveBelowGreenRepeatConversation[] =

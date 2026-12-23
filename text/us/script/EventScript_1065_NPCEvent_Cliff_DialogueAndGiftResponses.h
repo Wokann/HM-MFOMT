@@ -9,7 +9,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_IntroductionPart2[] =
     "Nice to meet you.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse[] =
-    "Thank you, {NickName}.\r\n"
+    "Thank you, {PlayerNickname}.\r\n"
     "That's right. It's my\r\n"
     "birthday today.{Press}\p"
     "I'm happy to celebrate\r\n"
@@ -49,26 +49,26 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_NonPlayerSpouseFavorite
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
     "For me?\r\n"
-    "Thanks, {NickName}.\r\n"
+    "Thanks, {PlayerNickname}.\r\n"
     "I love you.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse[] =
     "I like this.\r\n"
-    "Thank you, {Player}.\r\n"
+    "Thank you, {PlayerName}.\r\n"
     "{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse[] =
     "Thanks!{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse[] =
-    "Thank you, {Player}.\r\n"
+    "Thank you, {PlayerName}.\r\n"
     "{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse[] =
     "Why are you trying to give\r\n"
     "me things like that?{Press}\p"
     "I don't understand you,\r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse[] =
     "What do you want me to\r\n"
@@ -82,12 +82,12 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseHatedGiftRe
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse[] =
     "What is it?\r\n"
-    "{Player}, you hate\r\n"
+    "{PlayerName}, you hate\r\n"
     "me or something?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse[] =
     "Hey, you like this too,\r\n"
-    "{NickName}?{Press}";
+    "{PlayerNickname}?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse[] =
     "I love animals.{Press}\p"
@@ -169,7 +169,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_NonPlayerSpousePerfumeG
     "Thanks.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse[] =
-    "Thanks, {NickName}.\r\n"
+    "Thanks, {PlayerNickname}.\r\n"
     "But it's my turn to give\r\n"
     "you something...{Press}\p"
     "I think you got the\r\n"
@@ -263,7 +263,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RespondsToDeclinedStarr
     "something else to do...{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseStarryNightEveReminder[] =
-    "Hey, {NickName}.{Press}\p"
+    "Hey, {PlayerNickname}.{Press}\p"
     "Tomorrow is the Starry\r\n"
     "Night Festival, so come\r\n"
     "home at 6PM, okay?{Press}";
@@ -311,7 +311,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PregnancyStage4RepeatCo
     "rest?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildNewbornStageFirstConversation[] =
-    "{Baby} is so\r\n"
+    "{ChildName} is so\r\n"
     "tiny that I'm afraid to\r\n"
     "hold her.{Press}";
 
@@ -322,7 +322,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildNewbornStageRepeat
     "I have much to learn.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildInfantStageFirstConversation[] =
-    "{Baby} gets\r\n"
+    "{ChildName} gets\r\n"
     "bigger everyday.\r\n"
     "She's amazing.{Press}";
 
@@ -332,7 +332,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildInfantStageRepeatC
     "must have felt about me.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildPreWalkingStageFirstConversation[] =
-    "{Baby} is becoming\r\n"
+    "{ChildName} is becoming\r\n"
     "very active.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildPreWalkingStageRepeatConversation[] =
@@ -341,18 +341,18 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildPreWalkingStageRep
     "is like to be a father.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildWalkingStageFirstConversation[] =
-    "{Baby} can stand\r\n"
+    "{ChildName} can stand\r\n"
     "up very well now.{Press}\p"
     "I can't believe we used to\r\n"
     "be like that.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildWalkingStageRepeatConversation[] =
-    "{Baby} is simply\r\n"
+    "{ChildName} is simply\r\n"
     "amazing. She brings\r\n"
     "excitement to our lives.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChildOlderStageFirstConversation[] =
-    "{Baby} is learning\r\n"
+    "{ChildName} is learning\r\n"
     "to speak.{Press}\p"
     "I want to talk to her,\r\n"
     "but I don't understand.{Press}";
@@ -388,7 +388,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseGreenHeartA
     "mean...{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseYellowHeartMorningFirstConversation[] =
-    "Good morning, {NickName}.\r\n"
+    "Good morning, {PlayerNickname}.\r\n"
     "How is the work?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseYellowHeartMorningRepeatConversation[] =
@@ -419,7 +419,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseOrangeHeart
     "Are you okay?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseOrangeHeartAfternoonFirstConversation[] =
-    "Hi, {NickName}.\r\n"
+    "Hi, {PlayerNickname}.\r\n"
     "Do you have to work late\r\n"
     "all the time.{Press}";
 
@@ -430,7 +430,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseOrangeHeart
     "your body.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseRedHeartMorningFirstConversation[] =
-    "Good morning, {NickName}\r\n"
+    "Good morning, {PlayerNickname}\r\n"
     "How are you this morning?\r\n"
     "I feel great.{Press}";
 
@@ -450,7 +450,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseRedHeartAft
     "Don't you agree?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnPregnancyFirstConversation[] =
-    "{NickName}!{Press}\p"
+    "{PlayerNickname}!{Press}\p"
     "You shouldn't run around\r\n"
     "too much!{Press}";
 
@@ -460,13 +460,13 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnPr
     "easy, okay?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnAfterChildbirthFirstConversation[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "You came here to see me?\r\n"
-    "How is {Baby}?{Press}";
+    "How is {ChildName}?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnAfterChildbirthRepeatConversation[] =
     "I keep thinking about\r\n"
-    "{Baby} at work.{Press}\p"
+    "{ChildName} at work.{Press}\p"
     "I wonder if she's\r\n"
     "sleeping or eating lunch\r\n"
     "or maybe crying.{Press}";
@@ -479,7 +479,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnBe
     "alone then?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnGreenHeartFirstConversation[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "What's up?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnGreenHeartRepeatConversation[] =
@@ -488,7 +488,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnGr
     "about something.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnYellowHeartFirstConversation[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "Running errands? It feels\r\n"
     "funny to see you outside.{Press}";
 
@@ -500,7 +500,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnYe
     "\"wife talk\" with you.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnOrangeHeartFirstConversation[] =
-    "Hi, {NickName}.\r\n"
+    "Hi, {PlayerNickname}.\r\n"
     "What are you doing here?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnOrangeHeartRepeatConversation[] =
@@ -509,7 +509,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnOr
     "You made my day!{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnRedHeartFirstConversation[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "What's up?\r\n"
     "What are you doing here?{Press}";
 
@@ -541,7 +541,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrI
 #endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedPlayerMarriedOtherCandidateFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "I like working at the\r\n"
     "winery.{Press}";
 
@@ -562,7 +562,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_EngagedToAnnRepeatConve
     "don't think so now.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "What's up?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceRepeatConversation[] =
@@ -574,7 +574,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceRepeatConve
     "I'm so excited.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedBlackOrYellowHeartFirstConversation[] =
-    "Hi, {Player}.{Press}";
+    "Hi, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedBlackHeartRepeatConversation[] =
     "I'm looking for a\r\n"
@@ -582,7 +582,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedBlackHeartRepe
     "It's very difficult.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedPurpleHeartFirstConversation[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "How is the farm?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedPurpleHeartRepeatConversation[] =
@@ -610,12 +610,12 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedGreenHeartRepe
     "town of all.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedYellowHeartRepeatConversation[] =
-    "{Player}, you're\r\n"
+    "{PlayerName}, you're\r\n"
     "very tough.\r\n"
     "You're inspiring.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedOrangeHeartFirstConversation[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "How are you doing?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedOrangeHeartRepeatConversation[] =
@@ -624,7 +624,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedOrangeHeartRep
     "farm lately.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedRedHeartFirstConversation[] =
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "How is your farm? Is\r\n"
     "everything going well?{Press}";
 
@@ -699,27 +699,27 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedOtherFallb
     "{Press}";
 #else
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceNorthTownInnOrChurchFirstConversation_ReflectsOnLifeInTown[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "What are you doing here?{Press}";
 #endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthFirstConversation[] =
-    "Since {Baby} was\r\n"
+    "Since {ChildName} was\r\n"
     "born, I've realized why\r\n"
     "I was born. {Press}\p"
     "I was born to be with you\r\n"
-    "and {Baby}.{Press}";
+    "and {ChildName}.{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthRepeatConversation[] =
     "I'm grateful for everyone\r\n"
     "in this town, especially\r\n"
-    "you, {NickName}!{Press}";
+    "you, {PlayerNickname}!{Press}";
 #else
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchSharedAfterChildbirthOrYellowPlusRepeatConversation[] =
     "I'm grateful for everyone\r\n"
     "in this town, especially\r\n"
-    "you, {NickName}!{Press}";
+    "you, {PlayerNickname}!{Press}";
 #endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchBelowYellowHeartFirstConversation[] =
@@ -733,13 +733,13 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchBelow
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchYellowOrHigherHeartFirstConversation[] =
     "I'd wondered the meaning\r\n"
     "of my life until I met\r\n"
-    "you, {Player}.{Press}";
+    "you, {PlayerName}.{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchYellowOrHigherHeartRepeatConversation[] =
     "I'm grateful for everyone\r\n"
     "in this town, especially\r\n"
-    "you, {NickName}!{Press}";
+    "you, {PlayerNickname}!{Press}";
 #endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseChurchFirstConversation[] =
@@ -760,7 +760,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeI
     ".........{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationRepeatConversation[] =
-    "Hi, {Player}.{Press}\p"
+    "Hi, {PlayerName}.{Press}\p"
     "I'm running out of money,\r\n"
     "so I might have to leave\r\n"
     "this town soon...{Press}";
@@ -786,7 +786,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_ChurchWithoutPermanentW
     "Am I...{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarPregnancyFirstConversation[] =
-    "{NickName}, are you\r\n"
+    "{PlayerNickname}, are you\r\n"
     "okay? It's cold here.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarPregnancyRepeatConversation[] =
@@ -794,8 +794,8 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCella
     "but don't catch a cold.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarAfterChildbirthFirstConversation[] =
-    "Hey, {NickName}.\r\n"
-    "How is {Baby}?\r\n"
+    "Hey, {PlayerNickname}.\r\n"
+    "How is {ChildName}?\r\n"
     "Is she getting big?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarAfterChildbirthRepeatConversation[] =
@@ -823,7 +823,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCella
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarYellowHeartFirstConversation[] =
     "Hello.\r\n"
-    "Oh, {NickName}.\r\n"
+    "Oh, {PlayerNickname}.\r\n"
     "What's up?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarYellowHeartRepeatConversation[] =
@@ -832,7 +832,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCella
     "I love it.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarOrangeHeartFirstConversation[] =
-    "Hello, {NickName}.\r\n"
+    "Hello, {PlayerNickname}.\r\n"
     "{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarOrangeHeartRepeatConversation[] =
@@ -841,7 +841,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCella
     "I'm working, so...{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarRedHeartFirstConversation[] =
-    "Hi, {NickName}.\r\n"
+    "Hi, {PlayerNickname}.\r\n"
     "Take your time.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseWineryCellarRedHeartRepeatConversation[] =
@@ -870,7 +870,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarBl
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarPurpleHeartFirstConversation[] =
-    "Hi, {Player}.{Press}";
+    "Hi, {PlayerName}.{Press}";
 #endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarPurpleHeartRepeatConversation[] =
@@ -878,11 +878,11 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarPu
     "of wine here.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarBlueHeartFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "My work is going great.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarBlueHeartRepeatConversation[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "like grapes?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarGreenHeartFirstConversation[] =
@@ -895,7 +895,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarGr
     "winery.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarYellowHeartFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How is your farm?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarYellowHeartRepeatConversation[] =
@@ -903,7 +903,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarYe
     "well.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarOrangeHeartFirstConversation[] =
-    "{Player}.\r\n"
+    "{PlayerName}.\r\n"
     "How are you?\r\n"
     "I'm doing fine.{Press}";
 
@@ -923,16 +923,16 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarRe
     "for you?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseInn1FAfterChildbirthFirstConversation[] =
-    "Hi, {NickName}.\r\n"
+    "Hi, {PlayerNickname}.\r\n"
     "How is your day going?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseInn1FAfterChildbirthRepeatConversation[] =
     "Manna will have a lot\r\n"
     "of fun talking with\r\n"
-    "{Baby} someday.{Press}";
+    "{ChildName} someday.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseInn1FBeforeChildbirthFirstConversation[] =
-    "Hi, {NickName}.{Press}";
+    "Hi, {PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseInn1FBeforeChildbirthRepeatConversation[] =
     "I didn't think I could\r\n"
@@ -952,7 +952,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SharedRivalSpouseOrPlay
 
 #ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceInn1FFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "What's the matter?{Press}";
 #endif
 
@@ -972,7 +972,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedInn1FYellowOrH
     "It's funny, but I feel\r\n"
     "happy to be with them.{Press}\p"
     "It's all thanks to you,\r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownMorningPregnancyFirstConversation[] =
     "I'll see you later.\r\n"
@@ -985,15 +985,15 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownMorningPregnan
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownMorningAfterChildbirthFirstConversation[] =
     "I'll see you later.\r\n"
     "I have to work hard for\r\n"
-    "{Baby}.{Press}";
+    "{ChildName}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownMorningAfterChildbirthRepeatConversation[] =
     "Have fun and take care of\r\n"
-    "{Baby}. I'll try\r\n"
+    "{ChildName}. I'll try\r\n"
     "to come home early.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownMorningGreenOrHigherHeartFirstConversation[] =
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownMorningGreenOrHigherHeartRepeatConversation[] =
     "I'm leaving now.{Press}";
@@ -1014,11 +1014,11 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownMor
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownMorningRedHeartFirstConversation[] =
     "I'm leaving now.\r\n"
-    "You too, {NickName}?{Press}";
+    "You too, {PlayerNickname}?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownMorningRedHeartRepeatConversation[] =
     "I feel happy to come home\r\n"
-    "to you, {NickName}.{Press}";
+    "to you, {PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownMorningBelowGreenHeartFirstConversation[] =
     "Okay, I'm going now.\r\n"
@@ -1043,15 +1043,15 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonPregn
     "Think about our baby.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonAfterChildbirthFirstConversation[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "I'm going home now.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonAfterChildbirthRepeatConversation[] =
-    "How is {Baby}?\r\n"
+    "How is {ChildName}?\r\n"
     "I can't wait to see her.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonGreenOrHigherHeartFirstConversation[] =
-    "...{NickName}.{Press}";
+    "...{PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonGreenOrHigherHeartRepeatConversation[] =
     "I'm going home now.\r\n"
@@ -1067,7 +1067,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAft
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowHeartRepeatConversation[] =
     "Come home early,\r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonOrangeHeartFirstConversation[] =
@@ -1077,7 +1077,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAft
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonOrangeHeartRepeatConversation[] =
     "You came to pick me up?\r\n"
     "You're always so sweet,\r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonRedHeartRepeatConversation[] =
     "Are you still working?\r\n"
@@ -1085,7 +1085,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAft
     "spend some time with me.{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonBelowGreenHeartFirstConversation[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "I'm going home now.\r\n"
     "And you?{Press}";
 

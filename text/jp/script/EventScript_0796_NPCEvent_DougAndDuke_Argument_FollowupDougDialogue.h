@@ -5,7 +5,7 @@ const char gText_NPCEvent_DougAndDuke_Argument_FollowupDougDialogue_StoppedFight
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupDougDialogue_StoppedFight_DougApologizesToPlayer[] =
     "メイワクかけたな。\r\n"
-    "{Player}。{Press}";
+    "{PlayerName}。{Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupDougDialogue_NotIntervened_DougBlamesDuke[] =
     "ふん、気に入らんな。\r\n"

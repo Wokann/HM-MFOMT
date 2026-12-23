@@ -17,7 +17,7 @@ const char gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_Kappa
     "Kappa's birthday";
 
 const char gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Kappa_FamilyCelebrationWithBirthdayGiftChoice_Anniversary[] =
     "Anniversary";

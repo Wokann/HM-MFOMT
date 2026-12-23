@@ -3,7 +3,7 @@ const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MarySearchesF
     "っと、この草よね…{Press}";
 
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryGreetsPlayer[] =
-    "あれ？　{Player}さん、\r\n"
+    "あれ？　{PlayerName}さん、\r\n"
     "こんにちは。{Press}";
 
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryAsksAboutPlayersMarriedLife[] =
@@ -36,7 +36,7 @@ const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConve
     "あ…　ひきとめちゃって、\r\n"
     "ごめんなさい。\r\n"
     "わたし、もう帰るから…{Press}\p"
-    "{Player}さんも\r\n"
+    "{PlayerName}さんも\r\n"
     "仕事がんばって。{Press}";
 
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryDefendsHelpingBasilsResearch[] =

@@ -24,7 +24,7 @@ const char gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice_Kai
     "約束するよ。{Press}";
 
 const char gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice_CarterInvitesPlayerToCelebrateWedding[] =
-    "やぁ、{Player}\r\n"
+    "やぁ、{PlayerName}\r\n"
     "さんじゃないか。{Press}\p"
     "今日は、ポプリとカイの\r\n"
     "結婚式なんだ。{Press}\p"

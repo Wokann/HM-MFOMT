@@ -3,12 +3,12 @@ const char gText_NPCEvent_Ann_Introduction_Welcome[] =
 
 const char gText_NPCEvent_Ann_Introduction_IDontThinkIveSeenYou[] =
     "はじめて見るお客さんよね？\r\n"
-    "…あっ、{Player}さん？\r\n"
-    "{Player}さんでしょ？{Press}";
+    "…あっ、{PlayerName}さん？\r\n"
+    "{PlayerName}さんでしょ？{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_IKnewItIHeardAbout[] =
     "やっぱり！　町長さんが\r\n"
-    "{Player}さんって人が\r\n"
+    "{PlayerName}さんって人が\r\n"
     "来るって言ってたんだ～。{Press}\p"
     "はじめまして、\r\n"
     "わたしはランっていうの。\r\n"
@@ -19,7 +19,7 @@ const char gText_NPCEvent_Ann_Introduction_HiImDoug[] =
     "よろしくな。{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_HeyTherePlayerDidYouCome[] =
-    "あっ、{Player}さん！\r\n"
+    "あっ、{PlayerName}さん！\r\n"
     "食事しにきたの？{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_AnnAsksPlayerToWaitForTheMeal[] =
@@ -67,13 +67,13 @@ const char gText_NPCEvent_Ann_Introduction_HereYouAreEatItWhile[] =
     "冷めないうちに食べな。{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_HereYouArePlayer[] =
-    "{Player}さん、どうぞ。{Press}";
+    "{PlayerName}さん、どうぞ。{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_HowDoesItTaste[] =
     "味の方はどうだ？{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_AnnAsksWhetherPlayerLikesTheMeal[] =
-    "{Player}さん、おいしい？{Press}";
+    "{PlayerName}さん、おいしい？{Press}";
 
 const char gText_NPCEvent_Ann_Introduction_InThatCaseFeelFreeTo[] =
     "そうか！\r\n"

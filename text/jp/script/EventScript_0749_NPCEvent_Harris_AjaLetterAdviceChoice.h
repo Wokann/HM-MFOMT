@@ -21,10 +21,10 @@ const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisExplainsDifficultyW
     "何もないのに出しづらくって…{Press}";
 
 const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisAsksWhatToWriteToAja[] =
-    "そこで、{Player}さんは\r\n"
+    "そこで、{PlayerName}さんは\r\n"
     "恋愛結婚と聞いたもので…{Press}\p"
     "恋愛経験が豊富な、\r\n"
-    "{Player}さんに\r\n"
+    "{PlayerName}さんに\r\n"
     "相談しようと考えて{Press}\r\n"
     "来たんです。{Press}\p"
     "何かアドバイスを\r\n"
@@ -42,11 +42,11 @@ const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisAgreesSimpleHonesty
     "ないですもんね。{Press}";
 
 const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisThanksPlayerAndDecidesToConfess[] =
-    "{Player}さんのおかげで\r\n"
+    "{PlayerName}さんのおかげで\r\n"
     "ふっきれました。\r\n"
     "正直にボクの思いのすべてを{Press}\r\n"
     "書いてみます。{Press}\p"
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "ありがとうございました。{Press}";
 
 const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisApologizesAndLeavesAfterAdviceRefusal[] =

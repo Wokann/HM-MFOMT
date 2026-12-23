@@ -1,6 +1,6 @@
 const char gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thomas_ThatWasFunYouShouldHave[] =
     "やぁ、楽しかったねぇ。\r\n"
-    "{Player}くんも\r\n"
+    "{PlayerName}くんも\r\n"
     "参加すればよかったのに。{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thomas_ThatWasAGreatMatchBring[] =

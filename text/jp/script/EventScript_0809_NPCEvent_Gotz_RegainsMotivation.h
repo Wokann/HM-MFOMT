@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Gotz_RegainsMotivation_GotzGreetsPlayer[] =
-    "よう、{Player}！\r\n"
+    "よう、{PlayerName}！\r\n"
     "{Press}";
 
 const char gText_NPCEvent_Gotz_RegainsMotivation_GotzAnnouncesReturnToWork[] =

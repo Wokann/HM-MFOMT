@@ -101,7 +101,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_IfYouHaveToWorkGo[] =
     "go ahead.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameArentYouGoingToBed[] =
-    "{NickName}, aren't\r\n"
+    "{PlayerNickname}, aren't\r\n"
     "you going to bed?{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ISaidGoodNightDidYou[] =
@@ -109,22 +109,22 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_ISaidGoodNightDidYou[] =
     "Did you hear me?{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameAreYouGoingToBed[] =
-    "{NickName}, are you\r\n"
+    "{PlayerNickname}, are you\r\n"
     "going to bed? You need\r\n"
     "your beauty sleep.{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Kai40000To49999_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "Sweet dreams.{Press}";
 #else
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Kai40000To49999_Won50000To59999_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "Sweet dreams.{Press}";
 #endif
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightNickNamePhewImTired[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "Phew, I'm tired.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightImTried[] =
@@ -137,11 +137,11 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedGoodNight[] =
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Won40000To59999_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "{Press}";
 #else
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Won40000To49999_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "{Press}";
 #endif
 
@@ -154,7 +154,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_IHopeTheWeatherWillBe[] =
     "will be nice tomorrow.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameYouNeedToGetSome[] =
-    "{NickName}, you need\r\n"
+    "{PlayerNickname}, you need\r\n"
     "to get some sleep.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_IFeelGoodAfterWorkingHard[] =
@@ -172,7 +172,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_DontStayUpLate[] =
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedNowYou[] =
     "I'm going to bed now.\r\n"
     "You should go to bed soon,\r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_WeCanTalkTomorrowImToo[] =
     "We can talk tomorrow.\r\n"
@@ -180,26 +180,26 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_WeCanTalkTomorrowImToo[] =
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickAndDoctor50000To59999_GrayAtLeast60000_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "I love you.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Kai50000To59999_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "I love you.{Press}";
 #else
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickKaiGrayDoctor50000To59999_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "I love you.{Press}";
 #endif
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightILoveYouSweet[] =
     "Good night.\r\n"
     "I love you.\r\n"
-    "Sweet dreams, {NickName}.{Press}";
+    "Sweet dreams, {PlayerNickname}.{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Gray50000To59999_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "I love you.{Press}";
 #endif
 
@@ -208,7 +208,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightGoodWorkToday[] =
     "Good work today.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameYouStayUpTooLate[] =
-    "{NickName}, you stay\r\n"
+    "{PlayerNickname}, you stay\r\n"
     "up too late.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ImHappyToSeeYouEvery[] =
@@ -231,7 +231,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_SleepWellForYourBeautyAnd[] =
     "beauty and health.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameYoureSuchAHardWorker[] =
-    "{NickName}, you're\r\n"
+    "{PlayerNickname}, you're\r\n"
     "such a hard worker.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_IllWorkHardTomorrowToFind[] =
@@ -240,42 +240,42 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_IllWorkHardTomorrowToFind[] =
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightSweetDreamsNickNameI[] =
     "Good night. Sweet dreams,\r\n"
-    "{NickName}\r\n"
+    "{PlayerNickname}\r\n"
     "I love you. {Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Spouse_BedtimeDialogue_KaiAtLeast60000_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "Sleep tight.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_CliffAtLeast60000_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "Sleep tight.{Press}";
 #else
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_KaiAndCliffAtLeast60000_FirstConversation[] =
-    "Good night, {NickName}.\r\n"
+    "Good night, {PlayerNickname}.\r\n"
     "Sleep tight.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GrayAtLeast60000_FirstConversation[] =
     "Good night.\r\n"
-    "I love you, {NickName}.{Press}";
+    "I love you, {PlayerNickname}.{Press}";
 #endif
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightNickNameDontWorkToo[] =
     "Good night.\r\n"
-    "{NickName}, don't work\r\n"
+    "{PlayerNickname}, don't work\r\n"
     "too hard, okay?{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameGoodNightSleepTight[] =
-    "{NickName}, good night.\r\n"
+    "{PlayerNickname}, good night.\r\n"
     "Sleep tight.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GourmetAtLeast60000_FirstConversation[] =
-    "Good night, {NickName}!\r\n"
+    "Good night, {PlayerNickname}!\r\n"
     "Sleep tight!{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameYouMakeMeHappyEveryday[] =
-    "{NickName}, you make\r\n"
+    "{PlayerNickname}, you make\r\n"
     "me happy everyday.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_TheFarmIsPeacefulTheAir[] =
@@ -290,7 +290,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_JustBeingWithYouMakesMy[] =
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ILearnALotFromThis[] =
     "I learn a lot from this\r\n"
     "farm. You are one capable\r\n"
-    "woman, {NickName}.{Press}";
+    "woman, {PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_DoctorSaysGetEnoughSleep[] =
     "Sleep well, okay?\r\n"
@@ -298,12 +298,12 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_DoctorSaysGetEnoughSleep[] =
     "one to take care of you.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_WonReflectsOnLivingAloneInBigHouse[] =
-    "{NickName}, you were\r\n"
+    "{PlayerNickname}, you were\r\n"
     "living in this big house\r\n"
     "all by yourself...{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GourmetEncouragesYourWork[] =
-    "{NickName}, are you\r\n"
+    "{PlayerNickname}, are you\r\n"
     "still working?\r\n"
     "Good for you!{Press}";
 

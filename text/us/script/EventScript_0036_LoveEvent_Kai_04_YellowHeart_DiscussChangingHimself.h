@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Kai_04_YellowHeart_Kai_AsksAboutFarm[] =
-    "Yo, {Player}.\r\n"
+    "Yo, {PlayerName}.\r\n"
     "How's your farm?{Press}";
 
 const char gText_LoveEvent_Kai_04_YellowHeart_Kai_JokesAboutFewCustomers[] =

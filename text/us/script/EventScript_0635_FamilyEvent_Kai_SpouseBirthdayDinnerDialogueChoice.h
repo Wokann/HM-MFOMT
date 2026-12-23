@@ -8,7 +8,7 @@ const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_No[] =
     "No";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_NickNameDoYouRememberWhatToday[] =
-    "{NickName}, do you\r\n"
+    "{PlayerNickname}, do you\r\n"
     "remember what today is?{Press}";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_MyBirthday[] =
@@ -18,7 +18,7 @@ const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_KaisBirthday
     "Kai's birthday";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "Anniversary";
@@ -43,7 +43,7 @@ const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_AmIMoreAttra
     "what makes it special.{Press}";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_BabySBirthdayHuhComeOn[] =
-    "{Baby}'s birthday?\r\n"
+    "{ChildName}'s birthday?\r\n"
     "Huh, come on.{Press}\p"
     "You can't mix up our\r\n"
     "child's birthday with your\r\n"

@@ -18,20 +18,20 @@ const char gText_LoveEvent_Cliff_Nickname_ChoiceCustomNickname[] =
     "Other";
 
 const char gText_LoveEvent_Cliff_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsSelectedNickname[] =
     "Okay, then.\r\n"
-    "I love you, {NickName}{Press}";
+    "I love you, {PlayerNickname}{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsFruityNickname[] =
     "Okay, then.\r\n"
-    "I love you, {NickName}{Press}";
+    "I love you, {PlayerNickname}{Press}";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsHoneyNickname[] =
     "Okay, then.\r\n"
-    "I love you, {NickName}{Press}";
+    "I love you, {PlayerNickname}{Press}";
 #else
 const char gText_LoveEvent_Cliff_Nickname_HiddenJapaneseHoneyNicknameValue[] =
     "ハニー";
@@ -44,10 +44,10 @@ const char gText_LoveEvent_Cliff_Nickname_CliffRequestsAnotherNickname[] =
 const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsCustomNickname[] =
     "Alright.\r\n"
     "From now on, you are my\r\n"
-    "{NickName}{Press}";
+    "{PlayerNickname}{Press}";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffAsksToContinueWineryWork[] =
-    "{NickName}, about my\r\n"
+    "{PlayerNickname}, about my\r\n"
     "work at the winery...{Press}\p"
     "I'm happy the farm is\r\n"
     "close to the winery. I can\r\n"
@@ -60,7 +60,7 @@ const char gText_LoveEvent_Cliff_Nickname_ChoiceDeclineWineryWork[] =
     "No";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffThanksPlayerForPermission[] =
-    "Thanks, {NickName}.\r\n"
+    "Thanks, {PlayerNickname}.\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Cliff_Nickname_CliffAcceptsLeavingWineryWork[] =

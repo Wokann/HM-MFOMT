@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Zack[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "おまえも出場するのか？{Press}\p"
     "だったら、うまい料理を\r\n"
     "出さなきゃダメだぜ。グルメ\r\n"

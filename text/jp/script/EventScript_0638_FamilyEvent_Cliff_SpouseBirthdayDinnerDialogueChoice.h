@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_CliffsBirt
     "クリフの誕生日";
 
 const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
@@ -42,7 +42,7 @@ const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_IHopeWeCan
     "もっと楽しくなるだろうな。{Press}";
 
 const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_HowCanYouMixItUp[] =
-    "何で{Baby}の誕生日と\r\n"
+    "何で{ChildName}の誕生日と\r\n"
     "間違えるんだよ。{Press}\p"
     "僕の誕生日より子供の誕生日の\r\n"
     "方が大事なのはわかるけど、\r\n"
@@ -51,7 +51,7 @@ const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_HowCanYouM
 const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_WasITheOnlyWhoWas[] =
     "僕だけがこんなにはりきってた\r\n"
     "のかな？{Press}\p"
-    "今日という日は、{NickName}\r\n"
+    "今日という日は、{PlayerNickname}\r\n"
     "にとっては重要じゃなかったん\r\n"
     "だね…　僕の誕生日…{Press}";
 

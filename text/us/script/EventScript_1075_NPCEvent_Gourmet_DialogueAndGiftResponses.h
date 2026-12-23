@@ -126,7 +126,7 @@ const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_MorningGreeting[] =
     "Good morning.{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_InfantFirstStageRepeatConversation[] =
-    "I want {Baby}\r\n"
+    "I want {ChildName}\r\n"
     "to stay healthy.{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_InfantSecondStageFirstConversation[] =
@@ -134,30 +134,30 @@ const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_InfantSecondStageFirs
     "{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_InfantSecondStageRepeatConversation[] =
-    "{Baby} is getting\r\n"
+    "{ChildName} is getting\r\n"
     "big.{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_YoungChildBeforeWalkingFirstConversation[] =
     "Kids grow up fast.{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_YoungChildBeforeWalkingRepeatConversation[] =
-    "{Baby} might stand\r\n"
+    "{ChildName} might stand\r\n"
     "up very soon.{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_YoungChildWalkingFirstConversation[] =
-    "Don't give {Baby}\r\n"
+    "Don't give {ChildName}\r\n"
     "too many sweets.{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_YoungChildWalkingRepeatConversation[] =
-    "{Baby} is walking\r\n"
+    "{ChildName} is walking\r\n"
     "already.{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_OlderChildFirstConversation[] =
-    "{Baby} is getting\r\n"
+    "{ChildName} is getting\r\n"
     "bigger and bigger.{Press}";
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_OlderChildRepeatConversation[] =
-    "I'll teach {Baby}\r\n"
+    "I'll teach {ChildName}\r\n"
     "my skills someday.\r\n"
     "{Press}";
 

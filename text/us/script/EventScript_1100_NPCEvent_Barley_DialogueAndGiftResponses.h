@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_Introduction[] =
-    "Oh, you're {Player}\r\n"
+    "Oh, you're {PlayerName}\r\n"
     "everyone is talking about.{Press}\p"
     "My name is Barley.\r\n"
     "Nice to meet you.{Press}";
@@ -101,7 +101,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_BlueFeatherAsksAboutPl
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyReport[] =
     "Do you know Forget-Me-\r\n"
     "Not Valley?{Press}\p"
-    "I heard {Passerby1}\r\n"
+    "I heard {LinkPartnerPlayerName}\r\n"
     "takes care of the horse\r\n"
     "very well.{Press}";
 
@@ -190,7 +190,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendsh
     "sometime.{Press}";
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendshipRepeatConversationEncouragesFriendships[] =
-    "{Player}, make lots\r\n"
+    "{PlayerName}, make lots\r\n"
     "of friends. Be nice to\r\n"
     "everyone.{Press}";
 

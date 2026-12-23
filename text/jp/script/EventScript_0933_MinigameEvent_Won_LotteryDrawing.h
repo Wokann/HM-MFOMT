@@ -134,7 +134,7 @@ const char gText_MinigameEvent_Won_LotteryDrawing_RewardThreeMatchingDigits[] =
     "これあげるある。{Press}";
 
 const char gText_MinigameEvent_Won_LotteryDrawing_RecordPlayerRequiredAfterMarriageNickname[] =
-    "ても、{NickName}さん\r\n"
+    "ても、{PlayerNickname}さん\r\n"
     "レコードプレイヤー持ってない\r\n"
     "あるね。{Press}\p"
     "これ、聞こう思ったらレコード\r\n"
@@ -144,7 +144,7 @@ const char gText_MinigameEvent_Won_LotteryDrawing_RecordPlayerRequiredAfterMarri
     "手に入れるある。{Press}";
 
 const char gText_MinigameEvent_Won_LotteryDrawing_RecordPlayerRequiredDefaultPlayerName[] =
-    "ても、{Player}さん\r\n"
+    "ても、{PlayerName}さん\r\n"
     "レコードプレイヤー持ってない\r\n"
     "あるね。{Press}\p"
     "これ、聞こう思ったらレコード\r\n"

@@ -1,5 +1,5 @@
 const char gText_LocationInteraction_InspectPlayerCottageSign_CottageSign[] =
-    "{Player}'s Cottage\r\n"
+    "{PlayerName}'s Cottage\r\n"
     "{Press}";
 
 const char gText_LocationInteraction_InspectPlayerCottageSign_EmptyLotSign[] =

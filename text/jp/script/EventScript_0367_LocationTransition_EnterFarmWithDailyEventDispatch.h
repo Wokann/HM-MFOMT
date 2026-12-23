@@ -7,14 +7,14 @@ const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_SnowstormBlo
     "わね。{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing[] =
-    "あれ？　{NickName}、\r\n"
+    "あれ？　{PlayerNickname}、\r\n"
     "どこに行くんだい？{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_CliffRickOrGrayAsksWhereYouAreGoing[] =
-    "{NickName}、どこ行くの？{Press}";
+    "{PlayerNickname}、どこ行くの？{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_DoctorAsksWhereYouAreGoing[] =
-    "{NickName}、\r\n"
+    "{PlayerNickname}、\r\n"
     "どこ行く気だい？{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_KappaAsksWhereYouAreGoing[] =
@@ -22,11 +22,11 @@ const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_KappaAsksWhe
     "{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_WonAsksWhereYouAreGoing[] =
-    "{NickName}さん、\r\n"
+    "{PlayerNickname}さん、\r\n"
     "とこ行くんあるか？{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_GourmetAsksWhereYouAreGoing[] =
-    "{NickName}さん、\r\n"
+    "{PlayerNickname}さん、\r\n"
     "どこに行くのですか？{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_WhatAreYouDoing[] =

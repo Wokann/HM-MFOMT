@@ -12,7 +12,7 @@ const char gText_FestivalEvent_HarvestSpriteTeaParty_StaidAnnouncesTeaPartyEnded
     "お茶会は終わったの。{Press}";
 
 const char gText_FestivalEvent_HarvestSpriteTeaParty_BoldCallsPlayerTheirGuest[] =
-    "{Player}はお客さんなの。{Press}";
+    "{PlayerName}はお客さんなの。{Press}";
 
 const char gText_FestivalEvent_HarvestSpriteTeaParty_AquaPresentsRelaxTeaLeaves[] =
     "だからプレゼントをあげるの。{Press}";

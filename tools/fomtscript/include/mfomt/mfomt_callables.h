@@ -4918,7 +4918,7 @@ Bool AreAllVanAlbumsAvailable(void);
  *
  * The destination is the player's second FixedStr<12>: at most 12 encoded
  * bytes are copied, followed by a zero terminator. If the source begins with
- * the two encoded bytes FF 21 (the current charmap's {Player} control token),
+ * the two encoded bytes FF 21 (the current charmap's {PlayerName} control token),
  * the handler ignores the rest of that source and copies the player's saved
  * name instead. The test is performed on encoded bytes, not on a hard-coded
  * source-language spelling.
@@ -4928,7 +4928,7 @@ Bool AreAllVanAlbumsAvailable(void);
  * 应改用 OpenNameEntry(NAME_ENTRY_SPOUSE_NICKNAME, ...) 。
  *
  * 目标字段是玩家结构中的第二个 FixedStr<12>：最多复制 12 个编码字节，随后补
- * 零终止字节。若来源开头两个编码字节为 FF 21（当前码表的 {Player} 控制符），
+ * 零终止字节。若来源开头两个编码字节为 FF 21（当前码表的 {PlayerName} 控制符），
  * handler 会忽略来源的剩余内容，改为复制玩家已保存的本名。判断依据是编码字节，
  * 不是在程序中硬编码某种源文本写法。
  */

@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Cliff_FiftiethAnniversaryMountainCottageGift_Announcement[] =
-    "おはよう、{NickName}。\r\n"
+    "おはよう、{PlayerNickname}。\r\n"
     "今日は何の日か覚えてるよね。{Press}\p"
     "結婚記念日で、\r\n"
     "今日は五十回目にあたるんだ。{Press}\p"

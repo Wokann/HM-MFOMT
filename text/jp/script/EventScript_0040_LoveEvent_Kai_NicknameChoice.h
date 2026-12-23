@@ -17,28 +17,28 @@ const char gText_LoveEvent_Kai_Nickname_ChoiceCustomNickname[] =
     "その他";
 
 const char gText_LoveEvent_Kai_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiConfirmsPlayerNameNickname[] =
     "ＯＫ、じゃそれに決まり！\r\n"
     "これからよろしくな！\r\n"
-    "{NickName}♡{Press}";
+    "{PlayerNickname}♡{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiConfirmsSelectedNickname[] =
     "ＯＫ、じゃ決まり。\r\n"
     "これからよろしくな！\r\n"
-    "{NickName}♡{Press}";
+    "{PlayerNickname}♡{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiRequestsAnotherNickname[] =
     "他の呼び方か～。何がいい？\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiConfirmsCustomNickname[] =
-    "ＯＫ！　今日から{NickName}\r\n"
+    "ＯＫ！　今日から{PlayerNickname}\r\n"
     "ってよぶよ♡{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiAsksAboutSeasonalWork[] =
-    "あっ、そうだ。{NickName}、\r\n"
+    "あっ、そうだ。{PlayerNickname}、\r\n"
     "これからはずっとミネラルタウ\r\n"
     "ンにいるつもりなんだけど{Press}\p"
     "ここから海の家に働きに行くっ\r\n"
@@ -53,7 +53,7 @@ const char gText_LoveEvent_Kai_Nickname_ChoiceDeclineSeasonalWork[] =
     "いいえ";
 
 const char gText_LoveEvent_Kai_Nickname_KaiThanksPlayerForPermission[] =
-    "サンキュー。{NickName}。\r\n"
+    "サンキュー。{PlayerNickname}。\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiReassuresPlayerAboutTimeTogether[] =

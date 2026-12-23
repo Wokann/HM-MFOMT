@@ -8,7 +8,7 @@ const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorAsksIfPlayerIsNew[] =
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorRecognizesNewFarmer[] =
     "すまない。君が、あの牧場に\r\n"
-    "きた{Player}くんだね。{Press}\p"
+    "きた{PlayerName}くんだね。{Press}\p"
     "君のことは、かぜのうわさで\r\n"
     "聞いているよ。{Press}";
 
@@ -19,7 +19,7 @@ const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorIntroducesHimself[] =
     "すぐ僕の所にくるといい。{Press}";
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorAsksAboutPlayersDiet[] =
-    "おや、{Player}くん。\r\n"
+    "おや、{PlayerName}くん。\r\n"
     "ちゃんと食べているかい？{Press}";
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorExplainsImportanceOfNutrition[] =
@@ -41,16 +41,16 @@ const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorDiscussesMedicalStudy[] =
     "だ。医療の世界に終わりはない\r\n"
     "からね。{Press}\p"
     "まだまだ課題はたくさんある。\r\n"
-    "{Player}くんはどうだい？\r\n"
+    "{PlayerName}くんはどうだい？\r\n"
     "牧場も大変だろう。{Press}\p"
-    "{Player}くんは女の子だし\r\n"
+    "{PlayerName}くんは女の子だし\r\n"
     "体力がもつかどうか心配だよ。{Press}\p"
     "僕に言いにくくても、受付にい\r\n"
     "るエリィに言ってくれても良い\r\n"
     "し、何でも相談にくるんだよ。{Press}";
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorOffersBitterMedicine[] =
-    "あっ！　そうだ、{Player}\r\n"
+    "あっ！　そうだ、{PlayerName}\r\n"
     "くん。この前、他の町から届い\r\n"
     "た薬を一口飲んでみるかい？{Press}\p"
     "今、ここで売られてる薬と違っ\r\n"
@@ -78,7 +78,7 @@ const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorDefendsBitterMedicine[] =
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorAcceptsRefusal[] =
     "無理にすすめて悪かったね。\r\n"
-    "{Player}くんなら飲むかも\r\n"
+    "{PlayerName}くんなら飲むかも\r\n"
     "しれないと思ったんだけど…{Press}";
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorSuggestsPlayerMightLikeIt[] =
@@ -111,5 +111,5 @@ const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorWarnsAgainstRelyingOnMedic
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorEnjoysConversation[] =
     "今日はありがとう、\r\n"
-    "{Player}くん。いろいろと\r\n"
+    "{PlayerName}くん。いろいろと\r\n"
     "参考になったよ。{Press}";

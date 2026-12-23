@@ -19,7 +19,7 @@ const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_AllSevenRingsComp
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_WonAsksPlayerNickname[] =
     "そういえば、せっかくわたし達\r\n"
     "結婚したあるから、{Press}\p"
-    "{Player}さんの呼び方、\r\n"
+    "{PlayerName}さんの呼び方、\r\n"
     "変えた方がいいあるか？{Press}";
 
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_ChoicePlayerName[] =
@@ -35,10 +35,10 @@ const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_ChoiceCustomNickn
     "その他";
 
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_DefaultPlayerName[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_WonConfirmsNickname[] =
-    "{NickName}さん、あるね。\r\n"
+    "{PlayerNickname}さん、あるね。\r\n"
     "わかったある。{Press}";
 
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_WonRequestsCustomNickname[] =
@@ -46,7 +46,7 @@ const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_WonRequestsCustom
 
 const char gText_WeddingEvent_Won_CeremonyAndNicknameSelection_WonExplainsNoSpouseDiscountAndContinuedAppleSales[] =
     "あ、言い忘れてたあるけど…{Press}\p"
-    "{NickName}さん、結婚した\r\n"
+    "{PlayerNickname}さん、結婚した\r\n"
     "あるからって、お店で割引とか\r\n"
     "はしないある。{Press}\p"
     "りんごもちょくちょく売りに\r\n"

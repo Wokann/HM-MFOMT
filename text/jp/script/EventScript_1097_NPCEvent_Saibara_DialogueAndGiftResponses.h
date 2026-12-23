@@ -69,7 +69,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_PerfumeGiftResponse[]
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_ThanksgivingGiftResponse[] =
     "こんな年よりではなく、\r\n"
     "若い男にでも渡せばいいものを\r\n"
-    "{Player}も変わったおなご{Press}\r\n"
+    "{PlayerName}も変わったおなご{Press}\r\n"
     "じゃのう…{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TeachesMisoSoupRecipeAfterAcceptedGift[] =
@@ -92,13 +92,13 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlueFeatherAdviceToGi
     "人にわたしなさい。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlacksmithAfterGrayChildbirthFirstConversationAsksAboutBaby[] =
-    "おや、{Player}。\r\n"
-    "{Baby}は元気にしとるか\r\n"
+    "おや、{PlayerName}。\r\n"
+    "{ChildName}は元気にしとるか\r\n"
     "ね。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlacksmithAfterGrayChildbirthRepeatConversationCelebratesGreatGrandfatherhood[] =
     "わしにもついにひ孫ができてし\r\n"
-    "まったのぅ。{Baby}の花\r\n"
+    "まったのぅ。{ChildName}の花\r\n"
     "嫁姿を見るまで頑張るのもいい{Press}\r\n"
     "かもしれんのぅ。{Press}";
 
@@ -142,7 +142,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownMorningCommentsOn
     "今日はよい天気でなによりだ。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownAfternoonGoingShopping[] =
-    "おお、{Player}か。\r\n"
+    "おお、{PlayerName}か。\r\n"
     "わしは今から買い物なのだよ。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownEveningGoingToInn[] =
@@ -166,7 +166,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketLowFriends
     "何の用があると言うんだ。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversationShopsForSupplies[] =
-    "おお、{Player}。\r\n"
+    "おお、{PlayerName}。\r\n"
     "わしは、夕食の材料を買いにき\r\n"
     "たのだ。{Press}";
 
@@ -178,7 +178,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriend
     "わい。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageLowFriendshipFirstConversationInvitesPlayerToRelax[] =
-    "{Player}よ。\r\n"
+    "{PlayerName}よ。\r\n"
     "仕事は終わったのですかな。\r\n"
     "仕事が終わった後に酒を飲む。{Press}\p"
     "この習慣はぬけませんな～。\r\n"
@@ -191,11 +191,11 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageL
     "嬉しいやら恥ずかしいやらで。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageHighFriendshipFirstConversationOffersDrink[] =
-    "おお、{Player}。\r\n"
+    "おお、{PlayerName}。\r\n"
     "一緒に飲まないか？{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageHighFriendshipRepeatConversationPraisesGraysGrowth[] =
-    "グレイのやつは{Player}と\r\n"
+    "グレイのやつは{PlayerName}と\r\n"
     "結婚して変わりました。\r\n"
     "修行に対する姿勢やらわしに対{Press}\r\n"
     "する態度、何から何まで。{Press}\p"
@@ -203,7 +203,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnAfterGrayMarriageH
     "な。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageLowFriendshipFirstConversationAsksAboutWine[] =
-    "{Player}は、\r\n"
+    "{PlayerName}は、\r\n"
     "ここの酒をのんだことがあるか\r\n"
     "な？{Press}\p"
     "まだなら一度、\r\n"
@@ -215,7 +215,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriage
     "おとらない味であったぞ…{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipFirstConversationGreetsPlayer[] =
-    "おお、{Player}。\r\n"
+    "おお、{PlayerName}。\r\n"
     "今日は気持ちのいい夜だ。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipRepeatConversationReflectsOnAge[] =
@@ -236,7 +236,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitAfte
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitBeforeMaryGrayMarriageFirstConversationAsksIfPlayerLikesHiking[] =
     "うぉっほん。\r\n"
-    "{Player}も山のぼりかな。{Press}\p"
+    "{PlayerName}も山のぼりかな。{Press}\p"
     "わしは木曜日には店を閉め、い\r\n"
     "つも山にのぼっておるのだ。{Press}";
 

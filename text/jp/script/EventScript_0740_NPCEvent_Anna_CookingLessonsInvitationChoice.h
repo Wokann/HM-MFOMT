@@ -11,11 +11,11 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaReactsToRecip
     "{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaWelcomesPlayer[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaGreetsPlayer[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "こんにちは。{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaExplainsCookingLesson[] =
@@ -31,7 +31,7 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaRespondsToMann
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaInvitesPlayerToLearnCooking[] =
     "そうだ！\r\n"
-    "{Player}さんも台所に\r\n"
+    "{PlayerName}さんも台所に\r\n"
     "立ったりするんでしょ？{Press}\p"
     "お菓子の作り方をアンナに\r\n"
     "習ったらどう？{Press}";
@@ -92,7 +92,7 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaAgreesToContin
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaConfirmsPlayerWillAttend[] =
     "やった！\r\n"
-    "{Player}さん、いっしょに\r\n"
+    "{PlayerName}さん、いっしょに\r\n"
     "教えてもらいましょう。{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaCriticizesPlayerForDeclining[] =
@@ -102,7 +102,7 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaCriticizesPla
     "おぼえなくっちゃ。{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaDefendsPlayersBusySchedule[] =
-    "{Player}さんもいそがしい\r\n"
+    "{PlayerName}さんもいそがしい\r\n"
     "んだから、そんなヒマあるわけ\r\n"
     "ないじゃない。{Press}\p"
     "マナには、いつでも教えて\r\n"

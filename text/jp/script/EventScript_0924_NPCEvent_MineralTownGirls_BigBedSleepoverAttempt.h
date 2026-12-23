@@ -2,7 +2,7 @@ const char gText_NPCEvent_MineralTownGirls_BigBedSleepoverAttempt_KnockAtDoor[] 
     "コンコン。{Press}";
 
 const char gText_NPCEvent_MineralTownGirls_BigBedSleepoverAttempt_PopuriGreetsPlayer[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "こんばんわー。{Press}";
 
 const char gText_NPCEvent_MineralTownGirls_BigBedSleepoverAttempt_SharedMaryKarenElliGreeting[] =
@@ -12,7 +12,7 @@ const char gText_NPCEvent_MineralTownGirls_BigBedSleepoverAttempt_AnnGreetsPlaye
     "こんばんわっ。{Press}";
 
 const char gText_NPCEvent_MineralTownGirls_BigBedSleepoverAttempt_PopuriExplainsVisitToSeeBigBed[] =
-    "{Player}さんが、\r\n"
+    "{PlayerName}さんが、\r\n"
     "大きいベッド買ったって\r\n"
     "聞いたから見に来たよ。{Press}";
 

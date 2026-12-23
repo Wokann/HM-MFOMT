@@ -19,10 +19,10 @@ const char gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_CliffsBirthday
     "クリフの誕生日";
 
 const char gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_TodayIsBabySBirthdayYou[] =
-    "今日は、{Baby}の誕生日\r\n"
+    "今日は、{ChildName}の誕生日\r\n"
     "じゃないか！\r\n"
     "忘れてたのかい！{Press}\p"
     "僕達が祝わないで誰が祝うんだ\r\n"

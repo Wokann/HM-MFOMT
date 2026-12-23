@@ -28,7 +28,7 @@ const char gText_LoveEvent_Gray_01_BlackHeart_GrayAsksIfPlayerIsNew[] =
     "What do you want?{Press}";
 
 const char gText_LoveEvent_Gray_01_BlackHeart_GrayGreetsKnownPlayer[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "...How are you doing?{Press}";
 
 const char gText_LoveEvent_Gray_01_BlackHeart_GrayApologizesForEarlierBehavior[] =
@@ -60,7 +60,7 @@ const char gText_LoveEvent_Gray_01_BlackHeart_GrayApologizesForComplaining[] =
     "so much...{Press}";
 
 const char gText_LoveEvent_Gray_01_BlackHeart_GrayThanksPlayerForSupport[] =
-    "Thanks, {Player}.\r\n"
+    "Thanks, {PlayerName}.\r\n"
     "I don't get what my\r\n"
     "grandfather is saying now,{Press}\p"
     "but I think the time will\r\n"

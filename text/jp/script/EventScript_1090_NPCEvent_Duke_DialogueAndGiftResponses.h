@@ -76,7 +76,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_CommentsOnBlueFeather[] 
     "まぁ、がんばれよ。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownDaytimeFirstConversation[] =
-    "おう、{Player}。\r\n"
+    "おう、{PlayerName}。\r\n"
     "ワインを買うなら、家の方に行\r\n"
     "ってくれよ。{Press}";
 
@@ -98,12 +98,12 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownEveningAfte
     "んだ。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayLateAfternoonAfterCliffWineryEmployment[] =
-    "よぉ、{Player}。\r\n"
+    "よぉ、{PlayerName}。\r\n"
     "休日に家族で出かけるってのは\r\n"
     "いいもんだぜ。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursFirstConversation[] =
-    "よぉ、{Player}。\r\n"
+    "よぉ、{PlayerName}。\r\n"
     "がんばって働いてるか？{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursRepeatConversation[] =
@@ -113,12 +113,12 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursRe
     "うだからな。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayEveningConversation[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "なんだ？\r\n"
     "今日はのんでないぜ。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownAfter22Conversation[] =
-    "よう、{Player}。{Press}";
+    "よう、{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery2FFirstConversation[] =
     "どうした？　こんな時間に。\r\n"
@@ -131,20 +131,20 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery2FRepeatConversati
     "がいるとうれしいもんだがな。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery1FPlayerMarriedCliffFriendship0To100FirstConversation[] =
-    "よぉ、{Player}。\r\n"
+    "よぉ、{PlayerName}。\r\n"
     "牧場の調子はどうだ？\r\n"
     "うまくやってるか？{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery1FPlayerMarriedCliffFriendship0To100RepeatConversation[] =
     "こっちはクリフがいるからな大\r\n"
     "助かりよ。{Press}\p"
-    "{Player}と結婚してから顔\r\n"
+    "{PlayerName}と結婚してから顔\r\n"
     "つきがよくなってるよ。やっぱ\r\n"
     "り大切なものがいるっていうの{Press}\r\n"
     "は大きいな。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery1FPlayerMarriedCliffFriendshipAbove100FirstConversation[] =
-    "よぉ、{Player}。\r\n"
+    "よぉ、{PlayerName}。\r\n"
     "クリフはどうよ。\r\n"
     "家ではどんな感じなんだ？{Press}";
 
@@ -194,7 +194,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayAfterCliffJob
     "たまにはいいもんだな。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayBeforeCliffJobOfferFirstConversation[] =
-    "よぉ、{Player}も\r\n"
+    "よぉ、{PlayerName}も\r\n"
     "メシを食べに来たのか？{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayBeforeCliffJobOfferRepeatConversation[] =
@@ -217,7 +217,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayAfterCliff
     "これが。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeCliffJobOfferFirstConversation[] =
-    "おおっ、{Player}！\r\n"
+    "おおっ、{PlayerName}！\r\n"
     "仕事はもう終わりか？{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeCliffJobOfferRepeatConversation[] =
@@ -229,7 +229,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPe
     "クリフが手伝いに来てくれるよ\r\n"
     "うになって、仕事が前より楽に\r\n"
     "なった。{Press}\p"
-    "本当に、{Player}には\r\n"
+    "本当に、{PlayerName}には\r\n"
     "感謝してるんだぜ。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPermanentEmploymentRepeatConversation[] =
@@ -240,7 +240,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPe
     "うって、そう言ってたよ。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarBeforeCliffPermanentEmploymentFirstConversation[] =
-    "おう、{Player}。\r\n"
+    "おう、{PlayerName}。\r\n"
     "どうしたんだよ、貯蔵庫なんか\r\n"
     "に来て。{Press}\p"
     "ワインを買うなら、家の方に行\r\n"
@@ -255,18 +255,18 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarBeforeCliffP
     "められねぇんだろうな。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchPlayerMarriedCliffAfterChildbirthFirstConversation[] =
-    "大きくなったらさ{Baby}\r\n"
+    "大きくなったらさ{ChildName}\r\n"
     "もここにつれてきてやってもい\r\n"
     "いかもな。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchPlayerMarriedCliffAfterChildbirthRepeatConversation[] =
     "血はつながってねぇけどよ、\r\n"
-    "{Baby}のことは自分の孫\r\n"
+    "{ChildName}のことは自分の孫\r\n"
     "だと思ってるんだ。{Press}\p"
     "もちろんマナも同じ気持ちだ。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchPlayerMarriedCliffBeforeChildbirthFirstConversation[] =
-    "お、{Player}もきたのか。\r\n"
+    "お、{PlayerName}もきたのか。\r\n"
     "ここは静かでなかなかいいもん\r\n"
     "だな。{Press}";
 
@@ -276,7 +276,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchPlayerMarriedCliff
     "だな。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchGeneralFirstConversation[] =
-    "よ、{Player}。\r\n"
+    "よ、{PlayerName}。\r\n"
     "カーターってのは、意外にちゃ\r\n"
     "んとしたやつだな。{Press}";
 

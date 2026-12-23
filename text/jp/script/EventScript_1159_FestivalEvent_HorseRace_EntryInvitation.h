@@ -15,7 +15,7 @@ const char gText_FestivalEvent_HorseRace_EntryInvitation_YoungHorse[] =
     "もらいたかったんだけど…{Press}";
 
 const char gText_FestivalEvent_HorseRace_EntryInvitation_ThomasAsksPlayerToEnterAdultHorse[] =
-    "やあ、{Player}くん。\r\n"
+    "やあ、{PlayerName}くん。\r\n"
     "明日は広場で、草競馬が\r\n"
     "行われるんだよ。{Press}\p"
     "キミも草競馬に\r\n"
@@ -28,7 +28,7 @@ const char gText_FestivalEvent_HorseRace_EntryInvitation_ChoiceDeclineEntry[] =
     "エントリーしない";
 
 const char gText_FestivalEvent_HorseRace_EntryInvitation_ThomasAcceptsHorseRaceEntry[] =
-    "じゃあ、{Horse}は\r\n"
+    "じゃあ、{HorseName}は\r\n"
     "連れていくよ。草競馬は\r\n"
     "朝の１０時からだからね。{Press}";
 

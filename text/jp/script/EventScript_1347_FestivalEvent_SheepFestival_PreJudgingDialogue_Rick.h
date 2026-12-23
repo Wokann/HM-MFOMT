@@ -3,11 +3,11 @@ const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_IsItJustMeO
     "ねむいだけなのか？{Press}";
 
 const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_YoureGoingToEnterASheep[] =
-    "{NickName}の羊も\r\n"
+    "{PlayerNickname}の羊も\r\n"
     "出場するんだろ？\r\n"
     "楽しみだなぁ。{Press}";
 
 const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_LookingForwardToPlayersSheepEntry[] =
-    "{Player}さんの羊も\r\n"
+    "{PlayerName}さんの羊も\r\n"
     "出場するんだろ？\r\n"
     "楽しみだなぁ。{Press}";

@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction[] =
     "Hello, there! You must be\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "My name is Harris. I'm the\r\n"
     "constable of this town.{Press}\p"
     "It's very peaceful here,\r\n"
@@ -87,7 +87,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_RecipeTeachingFriedRic
     "delicious.{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_CommentsOnBlueFeather[] =
-    "{Player}, are you\r\n"
+    "{PlayerName}, are you\r\n"
     "getting married?\r\n"
     "I envy you...{Press}\p"
     "When can I get married...?{Press}";
@@ -109,7 +109,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstCon
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation[] =
     "You go home now,\r\n"
-    "{Player}. Wild dogs\r\n"
+    "{PlayerName}. Wild dogs\r\n"
     "come out at night.{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyFirstConversation[] =
@@ -124,7 +124,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunn
     "today. It's dangerous.{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Nothing has been troubling\r\n"
     "you, I hope.{Press}";
 
@@ -154,7 +154,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseRepeatC
     "Ha ha ha!{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Taking a break?{Press}\p"
     "I get sleepy around this\r\n"
     "time of the day.{Press}";

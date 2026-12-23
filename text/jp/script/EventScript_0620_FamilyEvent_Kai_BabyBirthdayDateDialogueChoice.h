@@ -17,7 +17,7 @@ const char gText_FamilyEvent_Kai_BabyBirthdayDateDialogueChoice_KaisBirthday[] =
     "カイの誕生日";
 
 const char gText_FamilyEvent_Kai_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Kai_BabyBirthdayDateDialogueChoice_AreYouKiddingMeHowCan[] =
     "マジで言ってるのかよ！\r\n"

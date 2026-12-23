@@ -17,7 +17,7 @@ const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_AllSevenRings
     "わけじゃないので。じゃねー。{Press}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetAsksPlayerNickname[] =
-    "そういえば、{Player}さん\r\n"
+    "そういえば、{PlayerName}さん\r\n"
     "の呼び方は変えた方がいいです\r\n"
     "か？{Press}";
 
@@ -34,10 +34,10 @@ const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_ChoiceCustomN
     "その他";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_DefaultPlayerName[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetConfirmsNickname[] =
-    "{NickName}さん、ですね。\r\n"
+    "{PlayerNickname}さん、ですね。\r\n"
     "わかりました。{Press}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetRequestsCustomNickname[] =
@@ -45,7 +45,7 @@ const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetReques
     "？{Press}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetExplainsContinuingWorkAfterMarriage[] =
-    "{NickName}さん。\r\n"
+    "{PlayerNickname}さん。\r\n"
     "わたしはこれからも世界中の\r\n"
     "ありとあらゆる食べ物を、{Press}\p"
     "食べて評論を続けていくつもり\r\n"
@@ -56,7 +56,7 @@ const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetExplai
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetThanksPlayer[] =
     "ありがとうございます。\r\n"
-    "{NickName}さん。{Press}";
+    "{PlayerNickname}さん。{Press}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_PlayerAnticipatesMarriedLifeStartingTomorrow[] =
     "さぁ、\r\n"

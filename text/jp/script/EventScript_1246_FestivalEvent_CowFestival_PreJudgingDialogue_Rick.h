@@ -4,6 +4,6 @@ const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_AllTheCowsHer
     "かわいい顔してるよ。{Press}";
 
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_YoureEnteringACowFromPlace1[] =
-    "よう、{Place1}牧場の\r\n"
+    "よう、{FarmName}牧場の\r\n"
     "牛も出るんだろ？\r\n"
     "優勝できたらいいな。{Press}";

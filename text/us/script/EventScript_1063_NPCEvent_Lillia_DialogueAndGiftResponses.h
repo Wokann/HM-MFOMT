@@ -2,7 +2,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_Introduction[] =
     "Hi, I haven't seen you\r\n"
     "around here before!{Press}\p"
     "Ah...I know, you're \r\n"
-    "{Player}, right? \r\n"
+    "{PlayerName}, right? \r\n"
     "Thomas mentioned you.{Press}\p"
     "I'm Lillia. Very nice\r\n"
     "to meet you!{Press}";
@@ -136,7 +136,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosu
     "make Feed in that.{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_RickAfterChildbirthFirstConversation[] =
-    "How is {Baby}?\r\n"
+    "How is {ChildName}?\r\n"
     "She must be getting big.\r\n"
     "Bring her over next time.{Press}";
 
@@ -188,16 +188,16 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_TownOutdoorFreshAirCon
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_RickAfterChildbirthClinicFirstConversation[] =
     "Hello. How are you?\r\n"
-    "How is {Baby}?\r\n"
+    "How is {ChildName}?\r\n"
     "{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_RickAfterChildbirthClinicRepeatConversation[] =
-    "Since {Baby}\r\n"
+    "Since {ChildName}\r\n"
     "was born, I feel better\r\n"
     "and stronger.{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_RickPlayerSpouseBeforeChildbirthClinicFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How is Rick?\r\n"
     "Are you two doing well?{Press}";
 
@@ -207,7 +207,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_RickPlayerSpouseBefore
     "just fine.{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipFirstConversation[] =
-    "Ah, {Player}.\r\n"
+    "Ah, {PlayerName}.\r\n"
     "How are you today?{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipRepeatConversation[] =
@@ -225,4 +225,4 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipFi
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipRepeatConversation[] =
     "If I am reborn, I hope\r\n"
     "I become someone as healthy\r\n"
-    "as you, {Player}!{Press}";
+    "as you, {PlayerName}!{Press}";

@@ -20,7 +20,7 @@ const char gText_LoveEvent_Won_01_PurpleHeart_AppleMixupSecret_WonPausesBeforeNo
 const char gText_LoveEvent_Won_01_PurpleHeart_AppleMixupSecret_WonRealizesPlayerOverheard[] =
     "いいいいいつのまにそんなとこ\r\n"
     "立ってたあるか？\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_LoveEvent_Won_01_PurpleHeart_AppleMixupSecret_WonAsksWhetherPlayerWasListening[] =
     "もしかして、今の聞いてたある\r\n"

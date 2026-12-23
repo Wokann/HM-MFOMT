@@ -16,13 +16,13 @@ const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraEmbarrassedlyExpl
 
 const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraNoticesPlayerListening[] =
     ".......\r\n"
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "How long have you been \r\n"
     "standing there!?{Press}";
 
 const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_StuRevealsPlayerWasPresent[] =
     "She was there all along.\r\n"
-    "Right, {Player}?{Press}";
+    "Right, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraAwkwardlyLeaves[] =
     "Cough...cough...\r\n"

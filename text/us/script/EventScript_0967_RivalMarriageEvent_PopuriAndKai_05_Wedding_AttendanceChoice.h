@@ -23,7 +23,7 @@ const char gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice_Kai
     "I promise. {Press}";
 
 const char gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice_CarterInvitesPlayerToCelebrateWedding[] =
-    "Hey there, {Player}!\r\n"
+    "Hey there, {PlayerName}!\r\n"
     "Today is Popuri and Kai's \r\n"
     "wedding day!{Press}\p"
     "Do you want to celebrate \r\n"

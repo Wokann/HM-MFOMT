@@ -21,6 +21,6 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Cliff_YouWantToWatch
     "together? ...Okay.{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Cliff_HeyNickNameThisIsAGood[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "This is a good location.\r\n"
     "Let's watch together.{Press}";

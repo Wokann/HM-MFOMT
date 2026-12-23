@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_FireworksFestival_Invitation_Doctor_HelloPlayerYoureHereTooThe[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "You're here too.{Press}\p"
     "The fireworks here are\r\n"
     "the best. Check it out.{Press}";

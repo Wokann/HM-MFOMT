@@ -3,7 +3,7 @@ const char gText_NPCEvent_Basil_LetterAdvice_BasilPacesWhileWorried[] =
     "{Press}";
 
 const char gText_NPCEvent_Basil_LetterAdvice_BasilGreetsPlayerAndIntroducesDilemma[] =
-    "{Player}さんか…\r\n"
+    "{PlayerName}さんか…\r\n"
     "はぁ…{Press}";
 
 const char gText_NPCEvent_Basil_LetterAdvice_BasilExplainsPoisonMushroomMisreading[] =
@@ -40,7 +40,7 @@ const char gText_NPCEvent_Basil_LetterAdvice_BasilAgreesToExplainReadersError[] 
 
 const char gText_NPCEvent_Basil_LetterAdvice_BasilThanksPlayerAndPreparesReply[] =
     "ありがとう。\r\n"
-    "{Player}さんのおかげで\r\n"
+    "{PlayerName}さんのおかげで\r\n"
     "吹っ切れたよ。{Press}\p"
     "さて、\r\n"
     "返事の手紙を書こうかな。{Press}";

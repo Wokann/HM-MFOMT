@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackGreetsPlayer[] =
-    "よお、{Player}。\r\n"
+    "よお、{PlayerName}。\r\n"
     "{Press}";
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackGreetsPopuri[] =
@@ -11,7 +11,7 @@ const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriGreetsZack[] =
     "{Press}";
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriGreetsPlayer[] =
-    "{Player}さんも\r\n"
+    "{PlayerName}さんも\r\n"
     "来てたんだ。{Press}";
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriAsksAboutPackageArrival[] =
@@ -53,7 +53,7 @@ const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriExplainsMailOrder
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriAsksPlayerToKeepSecret[] =
     "えっ、何を買ったかって？\r\n"
-    "うーん…　{Player}さん、\r\n"
+    "うーん…　{PlayerName}さん、\r\n"
     "誰にも言わない？{Press}";
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ChoicePromiseKeepSecret[] =

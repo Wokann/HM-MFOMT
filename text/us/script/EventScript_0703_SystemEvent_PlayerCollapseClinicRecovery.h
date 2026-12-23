@@ -1,6 +1,6 @@
 const char gText_SystemEvent_PlayerCollapseClinicRecovery_HowDoYouFeelNickNameYou[] =
     "How do you feel,\r\n"
-    "{NickName}? You must\r\n"
+    "{PlayerNickname}? You must\r\n"
     "have been very tired.{Press}";
 
 const char gText_SystemEvent_PlayerCollapseClinicRecovery_ISeeYoureAwakeNowYou[] =

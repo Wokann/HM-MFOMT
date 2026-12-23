@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Gourmet_MonthlyDinnerVisit_GourmetServesDinnerForPlayer[] =
     "How is work going,\r\n"
-    "{NickName}?{Press}\p"
+    "{PlayerNickname}?{Press}\p"
     "I made this dinner\r\n"
     "especially for you.\r\n"
     "Dig in!{Press}";

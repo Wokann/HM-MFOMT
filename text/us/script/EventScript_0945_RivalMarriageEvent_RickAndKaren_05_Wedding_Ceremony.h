@@ -6,7 +6,7 @@ const char gText_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony_WeddingAnno
     "we become a family.{Press}";
 
 const char gText_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony_WeddingInvitationAndCoupleDetails[] =
-    "{Player}, come\r\n"
+    "{PlayerName}, come\r\n"
     "to our wedding.\r\n"
     "We'll be waiting for you.{Press}";
 

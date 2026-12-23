@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Kai_03_BlueHeart_Kai_GreetsPlayer[] =
-    "よぅ、{Player}じゃん？\r\n"
+    "よぅ、{PlayerName}じゃん？\r\n"
     "何か用？{Press}";
 
 const char gText_LoveEvent_Kai_03_BlueHeart_Kai_NoticesHeatExhaustion[] =
@@ -36,7 +36,7 @@ const char gText_LoveEvent_Kai_03_BlueHeart_ChoiceInsistOnWorking[] =
     "大丈夫";
 
 const char gText_LoveEvent_Kai_03_BlueHeart_Kai_PraisesHardWork[] =
-    "{Player}はいつもがんばっ\r\n"
+    "{PlayerName}はいつもがんばっ\r\n"
     "てるんだからたまには休んでも\r\n"
     "いいんだからな！{Press}";
 

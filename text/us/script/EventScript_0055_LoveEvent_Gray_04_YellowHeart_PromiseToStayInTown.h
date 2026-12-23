@@ -1,10 +1,10 @@
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraGreetsPlayer[] =
-    "If it isn't {Player}.\r\n"
+    "If it isn't {PlayerName}.\r\n"
     "Will you come over here\r\n"
     "for a second?{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraNoticesPlayerEnjoysGraysCompany[] =
-    "{Player}, you seem to\r\n"
+    "{PlayerName}, you seem to\r\n"
     "enjoy Gray's company.{Press}\p"
     "Just like me, he's not\r\n"
     "very amiable, so I was\r\n"
@@ -26,7 +26,7 @@ const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraCallsGray[] =
 
 const char gText_LoveEvent_Gray_04_YellowHeart_GrayRespondsAndGreetsPlayer[] =
     "What is it?\r\n"
-    "Hey, {Player},\r\n"
+    "Hey, {PlayerName},\r\n"
     "what's up?{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraEndsTrainingEarly[] =
@@ -38,12 +38,12 @@ const char gText_LoveEvent_Gray_04_YellowHeart_GraySurprisedByEarlyFinish[] =
     "This is unusual...{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraCreditsPlayerForGraysProgress[] =
-    "I know {Player} is\r\n"
+    "I know {PlayerName} is\r\n"
     "the reason why your heart\r\n"
     "is elsewhere.{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraAsksPlayerToSpendTimeWithGray[] =
-    "{Player}, can you\r\n"
+    "{PlayerName}, can you\r\n"
     "spend some time with him\r\n"
     "today?{Press}";
 

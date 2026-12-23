@@ -20,7 +20,7 @@ const char gText_LoveEvent_Won_01_PurpleHeart_AppleMixupSecret_WonPausesBeforeNo
 const char gText_LoveEvent_Won_01_PurpleHeart_AppleMixupSecret_WonRealizesPlayerOverheard[] =
     "Ho-ho-ho-how long have\r\n"
     "you been standing there,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Won_01_PurpleHeart_AppleMixupSecret_WonAsksWhetherPlayerWasListening[] =
     "Were you listening to\r\n"

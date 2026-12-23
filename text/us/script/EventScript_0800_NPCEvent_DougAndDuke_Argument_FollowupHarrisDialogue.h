@@ -6,7 +6,7 @@ const char gText_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue_StoppedFig
     "When those two start \r\n"
     "fighting, even I can't stop\r\n"
     "them by myself. {Press}\p"
-    "Thanks, {Player}. {Press}";
+    "Thanks, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue_NotIntervened_FirstTalk_HarrisDecidesToIntervene[] =
     "Should I step in?{Press}";

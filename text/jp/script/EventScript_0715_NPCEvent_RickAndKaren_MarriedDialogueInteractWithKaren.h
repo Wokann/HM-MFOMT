@@ -11,6 +11,6 @@ const char gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithKaren_RickExpr
     "本当にそう思うんだ。{Press}";
 
 const char gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithKaren_KarenAsksRickNotToEmbarrassHerBeforePlayer[] =
-    "{Player}ちゃんの前で\r\n"
+    "{PlayerName}ちゃんの前で\r\n"
     "そんなこと言わないでよ。\r\n"
     "はずかしいじゃない…{Press}";

@@ -61,7 +61,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_PerfumeGiftResponse[] =
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_ThanksgivingGiftResponse[] =
     "Today is the Winter\r\n"
     "Thanksgiving?\r\n"
-    "Thanks, {Player}.{Press}";
+    "Thanks, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_RecipeTeachingCheeseFondue[] =
     "As a thanks, I'll tell\r\n"
@@ -115,7 +115,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnRivalSpouseRepeatConv
     "to be in heaven too!{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightFirstConversation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "How are things at the farm?{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightRepeatConversation[] =
@@ -138,7 +138,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipR
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipFirstConversation[] =
     "Did you come for a \r\n"
-    "break, {Player}?{Press}";
+    "break, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipRepeatConversation[] =
     "I never get a chance for\r\n"
@@ -173,8 +173,8 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitLowFrie
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipFirstConversation[] =
     "A year passes pretty\r\n"
     "quick around here, doesn't\r\n"
-    "it, {Player}....?{Press}";
+    "it, {PlayerName}....?{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipRepeatConversation[] =
     "Don't you ever miss \r\n"
-    "anybody, {Player}?{Press}";
+    "anybody, {PlayerName}?{Press}";

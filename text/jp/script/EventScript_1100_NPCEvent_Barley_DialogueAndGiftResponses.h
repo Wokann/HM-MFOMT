@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_Introduction[] =
     "ほ～、おまえさんが\r\n"
-    "{Player}さんか。{Press}\p"
+    "{PlayerName}さんか。{Press}\p"
     "わしの名前はムギじゃ。\r\n"
     "よろしくの。{Press}";
 
@@ -93,7 +93,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_GameCubeLinkForgetMeNo
     "わすれ谷ってところを知ってお\r\n"
     "るかの？{Press}\p"
     "そこで牧場をやっとる、\r\n"
-    "{Passerby1}さんは馬をたい\r\n"
+    "{LinkPartnerPlayerName}さんは馬をたい\r\n"
     "へん可愛がっておるそうじゃ。{Press}";
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_GameCubeLinkLandTurtleReport[] =
@@ -179,7 +179,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendsh
     "ようかの。{Press}";
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendshipRepeatConversationEncouragesFriendships[] =
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "友だちをたくさん作って、みん\r\n"
     "なとなかよくするんじゃよ。{Press}";
 

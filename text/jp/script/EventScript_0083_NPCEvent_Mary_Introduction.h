@@ -17,13 +17,13 @@ const char gText_NPCEvent_Mary_Introduction_IveNeverSeenYouBeforeAre[] =
 const char gText_NPCEvent_Mary_Introduction_OhYoureTheNewGirlUp[] =
     "ああ！\r\n"
     "あの牧場にきた人ね！\r\n"
-    "ふ～ん、{Player}さんって{Press}\r\n"
+    "ふ～ん、{PlayerName}さんって{Press}\r\n"
     "言うんだ。\r\n"
     "わたしの名前はマリーよ。\r\n"
     "よろしくね。{Press}";
 
 const char gText_NPCEvent_Mary_Introduction_HiPlayerWelcomeToTheLibrary[] =
-    "あっ、{Player}さん。\r\n"
+    "あっ、{PlayerName}さん。\r\n"
     "来てくれたのね。{Press}";
 
 const char gText_NPCEvent_Mary_Introduction_NotManyPeopleComeToThe[] =
@@ -53,7 +53,7 @@ const char gText_NPCEvent_Mary_Introduction_ImWritingANovelIJust[] =
 const char gText_NPCEvent_Mary_Introduction_ComeHereAnyTimeIfYou[] =
     "読みたい本があったら、\r\n"
     "いつでも来てね。{Press}\p"
-    "{Player}さんに\r\n"
+    "{PlayerName}さんに\r\n"
     "役立つ本がきっとあるから。{Press}";
 
 const char gText_NPCEvent_Mary_Introduction_IllTryToBeMoreCareful[] =

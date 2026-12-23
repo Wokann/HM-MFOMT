@@ -1,11 +1,11 @@
 const char gText_FamilyEvent_Rick_ChildFirstSteps_RickCallsPlayerToWatch[] =
     "わぁ！\r\n"
-    "{NickName}！\r\n"
+    "{PlayerNickname}！\r\n"
     "すごいことが…{Press}";
 
 const char gText_FamilyEvent_Rick_ChildFirstSteps_OkayHereSheGoesBabyShow[] =
     "お…　落ち着いて見てよ。\r\n"
-    "{Baby}、ママにもみせて\r\n"
+    "{ChildName}、ママにもみせて\r\n"
     "ごらん。{Press}";
 
 const char gText_FamilyEvent_Rick_ChildFirstSteps_Mama[] =

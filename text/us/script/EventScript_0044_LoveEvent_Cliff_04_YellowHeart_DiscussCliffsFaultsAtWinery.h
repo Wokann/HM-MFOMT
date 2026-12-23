@@ -21,13 +21,13 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_MannaDefendsHerConcernForCliff[]
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_DukeGreetsPlayer[] =
     "Yo!\r\n"
-    "What's up, {Player}?{Press}";
+    "What's up, {PlayerName}?{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_MannaGreetsPlayer[] =
-    "Hello, {Player}.{Press}";
+    "Hello, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_DukeIntroducesQuestionAboutCliff[] =
-    "{Player}, can I ask\r\n"
+    "{PlayerName}, can I ask\r\n"
     "you something?{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_MannaTriesToStopDuke[] =
@@ -53,7 +53,7 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_ChoiceSayCliffHasNoFaults[] =
 const char gText_LoveEvent_Cliff_04_YellowHeart_DukeApprovesPlayersInsight[] =
     "That's right! You do\r\n"
     "understand Cliff very\r\n"
-    "well, {Player}!{Press}";
+    "well, {PlayerName}!{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_MannaAgreesCliffOverthinks[] =
     "Yes, he has a tendency to\r\n"
@@ -68,13 +68,13 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_DukeExplainsKnowingStrengthsAndF
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_CliffFinishesWorkAndGreetsPlayer[] =
     "Today's work is done.\r\n"
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How are you doing?{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_DukePraisesCliffsWork[] =
     "Oh, hey Cliff.\r\n"
     "Good work today.\r\n"
-    "{Player} says she{Press}\p"
+    "{PlayerName} says she{Press}\p"
     "wants to have dinner with\r\n"
     "you at the Inn tonight.{Press}";
 
@@ -91,7 +91,7 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_DukeSendsCliffWithPlayer[] =
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_CliffInvitesPlayerToLeaveTogether[] =
     "Okay.\r\n"
-    "{Player}, let's go.{Press}";
+    "{PlayerName}, let's go.{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_CliffThanksPlayerForDinner[] =
     "Thanks for having dinner\r\n"
@@ -119,5 +119,5 @@ const char gText_LoveEvent_Cliff_04_YellowHeart_DukeAdmitsMistakingTheirRelation
     "guys were a good couple.{Press}";
 
 const char gText_LoveEvent_Cliff_04_YellowHeart_MannaApologizesForDuke[] =
-    "Sorry, {Player}.\r\n"
+    "Sorry, {PlayerName}.\r\n"
     "Never mind him.{Press}";

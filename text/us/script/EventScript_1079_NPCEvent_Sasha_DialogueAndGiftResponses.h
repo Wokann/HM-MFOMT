@@ -141,14 +141,14 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownEve
     "always forget about time.{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "What an coincidence?{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipRepeatConversation[] =
     "Only Barley and May live\r\n"
     "on the Yodel Ranch. They\r\n"
     "must have a handful.{Press}\p"
-    "{Player}, go visit\r\n"
+    "{PlayerName}, go visit\r\n"
     "them sometimes.\r\n"
     "{Press}";
 

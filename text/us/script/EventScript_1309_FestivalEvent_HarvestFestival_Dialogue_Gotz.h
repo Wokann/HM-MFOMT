@@ -4,7 +4,7 @@ const char gText_FestivalEvent_HarvestFestival_Dialogue_Gotz_ItDoesntMatterWhatI
     "Not eating it would be a \r\n"
     "waste. {Press}\p"
     "Have you finished yours, \r\n"
-    "{Player}? {Press}";
+    "{PlayerName}? {Press}";
 
 const char gText_FestivalEvent_HarvestFestival_Dialogue_Gotz_NowThatImStuffedIveGot[] =
     "Now that I'm stuffed, I've \r\n"

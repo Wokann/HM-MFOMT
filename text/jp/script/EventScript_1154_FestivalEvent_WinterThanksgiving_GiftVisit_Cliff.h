@@ -24,5 +24,5 @@ const char gText_FestivalEvent_WinterThanksgiving_GiftVisit_Cliff_AllSevenRingsC
     "わけじゃないので。じゃねー。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_GiftVisit_Cliff_ThereIsSomethingIWantWant[] =
-    "今日は、{Player}さんに\r\n"
+    "今日は、{PlayerName}さんに\r\n"
     "渡したい物があって来たんだ。{Press}";

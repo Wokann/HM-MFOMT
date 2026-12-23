@@ -18,7 +18,7 @@ const char gText_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice_RicksBirthday[]
     "Rick's birthday";
 
 const char gText_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice_ItsNotYourBirthdayICant[] =
     "It's not your birthday!\r\n"
@@ -36,7 +36,7 @@ const char gText_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice_WhatAreYouJokin
 
 const char gText_FamilyEvent_Rick_BabyBirthdayDateDialogueChoice_YesMommyIsRightIsntShe[] =
     "Yes, Mommy is right,\r\n"
-    "isn't she, {Baby}?\r\n"
+    "isn't she, {ChildName}?\r\n"
     "Happy birthday.{Press}\p"
     "You make us very happy,\r\n"
     "you know that, right?{Press}";

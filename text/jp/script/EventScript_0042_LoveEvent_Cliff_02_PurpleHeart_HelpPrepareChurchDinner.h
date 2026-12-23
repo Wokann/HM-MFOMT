@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Cliff_02_PurpleHeart_CarterGreetsPlayer[] =
-    "やぁ、{Player}さんでは\r\n"
+    "やぁ、{PlayerName}さんでは\r\n"
     "ありませんか。\r\n"
     "一緒にどうです？{Press}";
 
@@ -13,7 +13,7 @@ const char gText_LoveEvent_Cliff_02_PurpleHeart_CliffInvitesPlayerToDinner[] =
     "一緒にどうかなと思って。{Press}";
 
 const char gText_LoveEvent_Cliff_02_PurpleHeart_CliffLooksForwardToDinnerTogether[] =
-    "{Player}さんと食事するの\r\n"
+    "{PlayerName}さんと食事するの\r\n"
     "は初めてだね。楽しみだなぁ。{Press}";
 
 const char gText_LoveEvent_Cliff_02_PurpleHeart_CarterAsksCliffToCollectFood[] =
@@ -26,7 +26,7 @@ const char gText_LoveEvent_Cliff_02_PurpleHeart_CarterAsksCliffToCollectFood[] =
 const char gText_LoveEvent_Cliff_02_PurpleHeart_CliffReluctantlyAgrees[] =
     "ったくカーターさんは…{Press}\p"
     "いいよ。\r\n"
-    "僕がやるから{Player}さん\r\n"
+    "僕がやるから{PlayerName}さん\r\n"
     "はしなくていいからね。{Press}";
 
 const char gText_LoveEvent_Cliff_02_PurpleHeart_ChoiceThankCliff[] =

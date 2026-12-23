@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Won_ChildInjury_WonWakesPlayerForChildEmergency[] =
-    "{NickName}さん、大変ある！\r\n"
+    "{PlayerNickname}さん、大変ある！\r\n"
     "すぐ起きるある！{Press}";
 
 const char gText_FamilyEvent_Won_ChildInjury_WonExplainsChildFellFromBed[] =
-    "{Baby}さんがベッドから\r\n"
+    "{ChildName}さんがベッドから\r\n"
     "落ちてケガしてしまったある。\r\n"
     "どうすればいいある？{Press}";
 
@@ -18,14 +18,14 @@ const char gText_FamilyEvent_Won_ChildInjury_ChoiceTakeChildToClinic[] =
 
 const char gText_FamilyEvent_Won_ChildInjury_WonRejectsIgnoringPossibleInjury[] =
     "何言ってるあるか！\r\n"
-    "{Baby}さんにもしもの事\r\n"
+    "{ChildName}さんにもしもの事\r\n"
     "があったらどうするある。{Press}";
 
 const char gText_FamilyEvent_Won_ChildInjury_WonTakesChildToClinicAfterDismissal[] =
     "わたし、今から病院に行ってみ\r\n"
     "るある。閉まててもドクターに\r\n"
     "頼むある！{Press}\p"
-    "行くある、{Baby}さん。{Press}";
+    "行くある、{ChildName}さん。{Press}";
 
 const char gText_FamilyEvent_Won_ChildInjury_DoctorDiagnosesNoFracture[] =
     "大丈夫だ、かすり傷だよ。\r\n"

@@ -17,12 +17,12 @@ const char gText_NPCEvent_Cliff_CollapsesInSnow_AnnCallsDougForHelp[] =
 
 const char gText_NPCEvent_Cliff_CollapsesInSnow_DoctorSpouseThanksPlayerByNicknameForFindingCliff[] =
     "よかったよ、\r\n"
-    "{NickName}が\r\n"
+    "{PlayerNickname}が\r\n"
     "見つけてくれて。{Press}";
 
 const char gText_NPCEvent_Cliff_CollapsesInSnow_DoctorThanksPlayerForFindingCliffBeforeTooLate[] =
     "よかったよ、\r\n"
-    "{Player}くんが\r\n"
+    "{PlayerName}くんが\r\n"
     "見つけてくれて。{Press}";
 
 const char gText_NPCEvent_Cliff_CollapsesInSnow_CarterRelievedCliffIsSafeAndAsksCause[] =

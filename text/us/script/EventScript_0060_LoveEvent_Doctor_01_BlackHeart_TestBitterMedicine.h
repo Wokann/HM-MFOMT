@@ -19,7 +19,7 @@ const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorIntroducesHimself[] =
     "when you don't feel well.{Press}";
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorAsksAboutPlayersDiet[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Are you eating well?{Press}";
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorExplainsImportanceOfNutrition[] =
@@ -50,7 +50,7 @@ const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorDiscussesMedicalStudy[] =
     "problems, okay?{Press}";
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorOffersBitterMedicine[] =
-    "By the way, {Player}.\r\n"
+    "By the way, {PlayerName}.\r\n"
     "There is a special tonic\r\n"
     "I got from another town.{Press}\p"
     "You can energize and\r\n"
@@ -111,5 +111,5 @@ const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorWarnsAgainstRelyingOnMedic
 
 const char gText_LoveEvent_Doctor_01_BlackHeart_DoctorEnjoysConversation[] =
     "It was fun to talk to you\r\n"
-    "today, {Player}.\r\n"
+    "today, {PlayerName}.\r\n"
     "You helped me out too.{Press}";

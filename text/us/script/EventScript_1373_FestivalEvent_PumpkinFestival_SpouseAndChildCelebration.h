@@ -2,7 +2,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInt
     "Today is the Pumpkin\r\n"
     "Festival, so I made\r\n"
     "sweets for you two,{Press}\p"
-    "{Baby}, {NickName}.\r\n"
+    "{ChildName}, {PlayerNickname}.\r\n"
     "What do you think?{Press}";
 
 #ifdef UNIFY_REGIONS
@@ -26,7 +26,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInt
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KaiIntroductionWithWalkingChild[] =
     "It's the Pumpkin Festival.{Press}\p"
     "I made sweets for you and\r\n"
-    "{Baby} to surprise\r\n"
+    "{ChildName} to surprise\r\n"
     "you.{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KaiInvitesFamilyToEat[] =
@@ -83,7 +83,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_DoctorI
     "Today is the Pumpkin\r\n"
     "Festival, remember?{Press}\p"
     "I made some sweets for\r\n"
-    "you and {Baby}.\r\n"
+    "you and {ChildName}.\r\n"
     "{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_DoctorInvitesFamilyToEat[] =

@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_DoctorsBi
     "Doctor's birthday";
 
 const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "Anniversary";

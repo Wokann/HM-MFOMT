@@ -2,7 +2,7 @@ const char gText_LoveEvent_Gray_Proposal_GraySuggestsTalkingPrivately[] =
     "こ…　ここなら大丈夫だ…{Press}";
 
 const char gText_LoveEvent_Gray_Proposal_GrayAcceptsProposalInDisbelief[] =
-    "まさか{Player}さんから\r\n"
+    "まさか{PlayerName}さんから\r\n"
     "こういうことをされるなんて。\r\n"
     "えっと…　返事はＯＫだよ。{Press}";
 

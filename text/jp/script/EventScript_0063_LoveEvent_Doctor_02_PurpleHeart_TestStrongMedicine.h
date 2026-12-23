@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorWelcomesTimelyVisit[] =
-    "{Player}くん、ちょうど\r\n"
+    "{PlayerName}くん、ちょうど\r\n"
     "良いところにきたね。{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorIntroducesNewMedicine[] =
@@ -24,7 +24,7 @@ const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorExplainsMedicineBenefits[
     "んだけど、{Press}\p"
     "前の時よりも二倍の効果がある\r\n"
     "そうだ！{Press}\p"
-    "さぁ、{Player}くん、ひと\r\n"
+    "さぁ、{PlayerName}くん、ひと\r\n"
     "思いに飲んでしまってくれ！{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorMentionsSideEffect[] =
@@ -46,7 +46,7 @@ const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorAsksAboutMedicineEffect[]
     "どうだい？　気分は…{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorCallsElliAfterPlayerCollapses[] =
-    "{Player}くん！\r\n"
+    "{PlayerName}くん！\r\n"
     "しっかりしたまえ！　エリィ！\r\n"
     "こっちに来てくれないか！{Press}";
 
@@ -75,7 +75,7 @@ const char gText_LoveEvent_Doctor_02_PurpleHeart_ElliRelievedPlayerRecovered[] =
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_ElliWarnsDoctorAboutExperiments[] =
     "ドクター。これからは、新薬を\r\n"
-    "{Player}さんに飲ませない\r\n"
+    "{PlayerName}さんに飲ませない\r\n"
     "でくださいね。{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorAcceptsEllisWarning[] =
@@ -83,7 +83,7 @@ const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorAcceptsEllisWarning[] =
     "君にも迷惑をかけたね。{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorPromisesNotToPressurePlayer[] =
-    "{Player}くん、今日は本当\r\n"
+    "{PlayerName}くん、今日は本当\r\n"
     "にすまなかった。僕はどうやら\r\n"
     "君に甘えてたみたいだね。{Press}";
 

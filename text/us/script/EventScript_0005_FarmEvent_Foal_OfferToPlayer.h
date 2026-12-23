@@ -1,5 +1,5 @@
 const char gText_FarmEvent_Foal_OfferToPlayer_Barley_RequestIntroduction[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "I've got a favor I'd\r\n"
     "like to ask of you.{Press}";
 

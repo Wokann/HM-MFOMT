@@ -8,7 +8,7 @@ const char gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeTellsAnnNotToIntervene[
     "Don't try to stop me, Ann!{Press}";
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnAsksPlayerToStopFight[] =
-    "{Player}! Please\r\n"
+    "{PlayerName}! Please\r\n"
     "stop this fight for me!{Press}";
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_ChoiceInterveneToStopFight[] =
@@ -22,11 +22,11 @@ const char gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnThanksPlayerForInterveni
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_DougTellsPlayerFightIsNoneOfTheirBusiness[] =
     "This is none of your\r\n"
-    "business, {Player}!{Press}";
+    "business, {PlayerName}!{Press}";
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeOrdersPlayerOutOfWay[] =
     "Get out of my way,\r\n"
-    "{Player}! {Press}";
+    "{PlayerName}! {Press}";
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_DougAsksWhatFightWasAbout[] =
     "Now what were we\r\n"
@@ -47,7 +47,7 @@ const char gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnScoldsDougAndDukeForForg
     "what you're fighting over!{Press}";
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_DougApologizesAndPromisesToStopFighting[] =
-    "Sorry, {Player}.\r\n"
+    "Sorry, {PlayerName}.\r\n"
     "We won't fight any more.{Press}";
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeConfirmsFightEnded[] =
@@ -55,10 +55,10 @@ const char gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeConfirmsFightEnded[] =
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnThanksPlayerAndPromisesToWatchDoug[] =
     "Thanks for helping out,\r\n"
-    "{Player}. {Press}\p"
+    "{PlayerName}. {Press}\p"
     "I'll try to keep a handle\r\n"
     "on Dad from now on.{Press}";
 
 const char gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnRebukesPlayerForRefusingHelp[] =
     "I knew I shouldn't count on\r\n"
-    "you, {Player}!{Press}";
+    "you, {PlayerName}!{Press}";

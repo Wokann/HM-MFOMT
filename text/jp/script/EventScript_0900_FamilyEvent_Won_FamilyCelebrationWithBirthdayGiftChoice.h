@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_ChoiceW
     "ホアンさんの誕生日";
 
 const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_Anniversary[] =
     "結婚記念日";
@@ -51,7 +51,7 @@ const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_NoWhyWo
 
 const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_NoWhyWouldItBeBaby[] =
     "違うある。\r\n"
-    "何か{Baby}さんの誕生日\r\n"
+    "何か{ChildName}さんの誕生日\r\n"
     "あるか。{Press}";
 
 const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_NoWhyWouldItBeOur[] =

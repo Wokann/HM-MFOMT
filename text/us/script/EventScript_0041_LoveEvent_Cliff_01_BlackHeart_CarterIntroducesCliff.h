@@ -8,14 +8,14 @@ const char gText_LoveEvent_Cliff_01_BlackHeart_CarterRecognizesNewFarmer[] =
     "Nice to meet you.{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CarterGreetsReturningPlayer[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "How are you? Do you have\r\n"
     "time to chat with me?{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CarterIntroducesFavor[] =
     "Actually, I have a favor\r\n"
     "to ask you,\r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CarterExplainsCliffsSituation[] =
     "There is a young man\r\n"
@@ -82,7 +82,7 @@ const char gText_LoveEvent_Cliff_01_BlackHeart_CliffRejectsHarshAdvice[] =
 const char gText_LoveEvent_Cliff_01_BlackHeart_CliffRelaxesAfterAdvice[] =
     "Okay... Phew...\r\n"
     "I feel better now...\r\n"
-    "Thank you, {Player}.{Press}";
+    "Thank you, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CliffAsksAboutPlayersArrival[] =
     "You came to this town\r\n"

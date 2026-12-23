@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAsksToSeeRequestedItem[] =
     "Did you bring it for me,\r\n"
-    "{Player}? {Press}\p"
+    "{PlayerName}? {Press}\p"
     "Show me quick!{Press}";
 
 const char gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsUnrelatedItem[] =

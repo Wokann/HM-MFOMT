@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_ChoiceW
     "Won's birthday";
 
 const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_Anniversary[] =
     "Anniversary";
@@ -51,7 +51,7 @@ const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_NoWhyWo
 
 const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_NoWhyWouldItBeBaby[] =
     "No. Why would it be\r\n"
-    "{Baby}'s birthday?\r\n"
+    "{ChildName}'s birthday?\r\n"
     "{Press}";
 
 const char gText_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice_NoWhyWouldItBeOur[] =

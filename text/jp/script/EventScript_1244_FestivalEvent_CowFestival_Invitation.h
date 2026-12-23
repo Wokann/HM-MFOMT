@@ -5,9 +5,9 @@ const char gText_FestivalEvent_CowFestival_Invitation_NoCows[] =
     "牛祭りには、妊娠や病気を\r\n"
     "しとらん大牛なら\r\n"
     "参加できるんじゃ。{Press}\p"
-    "来年は{Place1}牧場からも\r\n"
+    "来年は{FarmName}牧場からも\r\n"
     "出てほしいもんじゃよ。\r\n"
-    "それじゃあ{Player}さん。{Press}\r\n"
+    "それじゃあ{PlayerName}さん。{Press}\r\n"
     "明日は待っとるからの。{Press}";
 
 const char gText_FestivalEvent_CowFestival_Invitation_OnlyCalves[] =
@@ -17,16 +17,16 @@ const char gText_FestivalEvent_CowFestival_Invitation_OnlyCalves[] =
     "牛祭りには、妊娠や病気を\r\n"
     "しとらん大牛なら\r\n"
     "参加できるんじゃ。{Press}\p"
-    "{Player}さんとこの牛も\r\n"
+    "{PlayerName}さんとこの牛も\r\n"
     "来年なら出られるじゃろう。\r\n"
-    "それじゃあ{Player}さん。{Press}\r\n"
+    "それじゃあ{PlayerName}さん。{Press}\r\n"
     "明日は待っとるからの。{Press}";
 
 const char gText_FestivalEvent_CowFestival_Invitation_EligibleCowAvailable[] =
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "明日は１０時から、広場で\r\n"
     "牛祭りをやるんじゃよ。{Press}\p"
-    "{Place1}牧場の牛を\r\n"
+    "{FarmName}牧場の牛を\r\n"
     "出してみんかね？{Press}";
 
 const char gText_FestivalEvent_CowFestival_Invitation_IWill[] =
@@ -44,7 +44,7 @@ const char gText_FestivalEvent_CowFestival_Invitation_WillYouSelectACowThen[] =
 
 const char gText_FestivalEvent_CowFestival_Invitation_ThatsTooBadIThoughtYou[] =
     "そうか、\r\n"
-    "{Player}さんの牛なら\r\n"
+    "{PlayerName}さんの牛なら\r\n"
     "いいと思ったんじゃがの。{Press}";
 
 const char gText_FestivalEvent_CowFestival_Invitation_NoEligibleAdultCow[] =
@@ -56,7 +56,7 @@ const char gText_FestivalEvent_CowFestival_Invitation_NoEligibleAdultCow[] =
     "参加できるんじゃが、{Press}\p"
     "参加できる牛が\r\n"
     "おらんようじゃの。{Press}\p"
-    "それじゃあ{Player}さん。\r\n"
+    "それじゃあ{PlayerName}さん。\r\n"
     "明日は待っとるからの。{Press}";
 
 const char gText_FestivalEvent_CowFestival_Invitation_IllBringThisCowWithMe[] =

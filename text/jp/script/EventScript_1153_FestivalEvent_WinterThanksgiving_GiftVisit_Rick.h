@@ -24,5 +24,5 @@ const char gText_FestivalEvent_WinterThanksgiving_GiftVisit_Rick_AllSevenRingsCo
     "わけじゃないので。じゃねー。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_GiftVisit_Rick_ThereIsSomethingIWantWant[] =
-    "{Player}さんに渡したい\r\n"
+    "{PlayerName}さんに渡したい\r\n"
     "ものがあるんだ。{Press}";

@@ -3,4 +3,4 @@ const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley_Enjo
 
 const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley_AsksWhetherPlayersChickenIsStrong[] =
     "Is your Chicken strong,\r\n"
-    "{Player}? {Press}";
+    "{PlayerName}? {Press}";

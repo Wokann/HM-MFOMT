@@ -2,10 +2,10 @@ const char gText_LoveEvent_Rick_03_BlueHeart_Lillia_WelcomesPlayer[] =
     "Welcome.{Press}";
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Popuri_GreetsPlayer[] =
-    "Hello, {Player}.{Press}";
+    "Hello, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Rick_GreetsPlayer[] =
-    "Hi, {Player}.{Press}";
+    "Hi, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Rick_AsksAboutTreasuredPossessions[] =
     "Do you have a treasured\r\n"

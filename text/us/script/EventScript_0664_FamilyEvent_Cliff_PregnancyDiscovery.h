@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Cliff_PregnancyDiscovery_NickNameAreYouFeelingOkayWhy[] =
-    "{NickName}, are you\r\n"
+    "{PlayerNickname}, are you\r\n"
     "feeling okay? Why don't\r\n"
     "you visit the doctor?{Press}\p"
     "I'll go with you.{Press}";
@@ -8,7 +8,7 @@ const char gText_FamilyEvent_Cliff_PregnancyDiscovery_OkayLetsGo[] =
     "Okay, let's go.{Press}";
 
 const char gText_FamilyEvent_Cliff_PregnancyDiscovery_PlayerIsNotSick[] =
-    "{Player} is not\r\n"
+    "{PlayerName} is not\r\n"
     "sick.{Press}";
 
 const char gText_FamilyEvent_Cliff_PregnancyDiscovery_CongratulationsYoureHavingABaby[] =
@@ -16,7 +16,7 @@ const char gText_FamilyEvent_Cliff_PregnancyDiscovery_CongratulationsYoureHaving
     "You're having a baby.{Press}";
 
 const char gText_FamilyEvent_Cliff_PregnancyDiscovery_PlayerCongratulations[] =
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "Congratulations!{Press}";
 
 const char gText_FamilyEvent_Cliff_PregnancyDiscovery_OurBabyICantBelieveIm[] =
@@ -28,7 +28,7 @@ const char gText_FamilyEvent_Cliff_PregnancyDiscovery_IHaveToLetDukeAnd[] =
     "I have to let Duke and\r\n"
     "Manna know about this!\r\n"
     "We're gonna be a family!{Press}\p"
-    "Let's go, {NickName}.{Press}";
+    "Let's go, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Cliff_PregnancyDiscovery_ImGonnaBeAMomIm[] =
     "I'm gonna be a mom...\r\n"

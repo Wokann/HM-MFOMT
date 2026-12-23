@@ -1,8 +1,8 @@
 const char gText_FamilyEvent_Doctor_ChildInjury_NickNameWakeUp[] =
-    "{NickName}! Wake up!{Press}";
+    "{PlayerNickname}! Wake up!{Press}";
 
 const char gText_FamilyEvent_Doctor_ChildInjury_BabyFellFromTheBedI[] =
-    "{Baby} fell\r\n"
+    "{ChildName} fell\r\n"
     "from the bed! I found her\r\n"
     "when I woke up!{Press}\p"
     "Let's go to the clinic\r\n"
@@ -27,7 +27,7 @@ const char gText_FamilyEvent_Doctor_ChildInjury_WeHaveToTakeHerTo[] =
     "the clinic right away!{Press}";
 
 const char gText_FamilyEvent_Doctor_ChildInjury_BabyYoullBeOkayBabyDaddy[] =
-    "{Baby}, you'll\r\n"
+    "{ChildName}, you'll\r\n"
     "be okay, baby.\r\n"
     "Daddy will heal you.{Press}";
 
@@ -46,7 +46,7 @@ const char gText_FamilyEvent_Doctor_ChildInjury_PhewImSoRelievedICouldnt[] =
     "if she got a scar.{Press}\p"
     "Daddy and Mommy will be\r\n"
     "very careful from now on.\r\n"
-    "Okay, {Baby}?{Press}";
+    "Okay, {ChildName}?{Press}";
 
 const char gText_FamilyEvent_Doctor_ChildInjury_Mama[] =
     "Mama.{Press}";

@@ -19,19 +19,19 @@ const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_CliffsBirt
     "クリフの誕生日";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayNickNameYouHaveBecome[] =
-    "おめでとう。{NickName}も\r\n"
+    "おめでとう。{PlayerNickname}も\r\n"
     "ひとつ大人になったんだね。{Press}\p"
     "母親なんだから、\r\n"
     "一段としっかりしないとね。{Press}";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_ThatsRightYoureAYearWiser[] =
-    "そうだよ。{NickName}もまた\r\n"
+    "そうだよ。{PlayerNickname}もまた\r\n"
     "一つ大人になったんだよ。{Press}";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_AndHereIsAPresentFor[] =
@@ -61,16 +61,16 @@ const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_IllDoSomet
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_MyBirthdayNickNameYouveGotTo[] =
     "僕の誕生日だって？\r\n"
-    "{NickName}、適当なこと\r\n"
+    "{PlayerNickname}、適当なこと\r\n"
     "言ってる。{Press}\p"
-    "今日は、{NickName}の誕生日\r\n"
+    "今日は、{PlayerNickname}の誕生日\r\n"
     "なのに。{Press}";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_BabySBirthdayAreYouSerious[] =
-    "………　{Baby}の誕生日\r\n"
+    "………　{ChildName}の誕生日\r\n"
     "だなんて、どうしてそんな適当\r\n"
     "なこと言うんだ。{Press}\p"
-    "今日は{NickName}の誕生日\r\n"
+    "今日は{PlayerNickname}の誕生日\r\n"
     "だっていうのに。{Press}";
 
 const char gText_FamilyEvent_Cliff_PlayerBirthdayDinnerDialogueChoice_HuhOurAnniversaryHowCouldYou[] =

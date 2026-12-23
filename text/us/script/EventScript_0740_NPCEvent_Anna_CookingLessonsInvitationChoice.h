@@ -11,11 +11,11 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaReactsToRecip
     "thought of that!...{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaWelcomesPlayer[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Come on in. {Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaGreetsPlayer[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How are you?{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaExplainsCookingLesson[] =
@@ -32,7 +32,7 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaRespondsToMann
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaInvitesPlayerToLearnCooking[] =
     "It's true! \r\n"
     "You cook too, don't you, \r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "In that case, you should \r\n"
     "learn from Anna, too!{Press}";
 
@@ -92,7 +92,7 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaAgreesToContin
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaConfirmsPlayerWillAttend[] =
     "Great!\r\n"
-    "{Player}, you'll\r\n"
+    "{PlayerName}, you'll\r\n"
     "come too, right?{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaCriticizesPlayerForDeclining[] =

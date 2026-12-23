@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_AreYouDoneWorking[] =
-    "{NickName}、仕事終わった？{Press}";
+    "{PlayerNickname}、仕事終わった？{Press}";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_Yes[] =
     "はい";
@@ -9,7 +9,7 @@ const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_No[] =
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_YouSurelyKnowWhyICooked[] =
     "今日何で俺がごちそう作ってる\r\n"
-    "か{NickName}なら理由わかる\r\n"
+    "か{PlayerNickname}なら理由わかる\r\n"
     "よな？{Press}";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_MyBirthday[] =
@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_GraysBirthd
     "グレイの誕生日";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
@@ -62,13 +62,13 @@ const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_WhatMyBirth
     "なんてどういうことだよ。{Press}";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_BabySBirthdayStopJokingAround[] =
-    "{Baby}の誕生日だって？\r\n"
+    "{ChildName}の誕生日だって？\r\n"
     "何考えてるんだよ！{Press}\p"
     "自分の誕生日と間違えるなんて\r\n"
     "おかしいよ！{Press}";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_IGuessYouDontCareAbout[] =
-    "{NickName}にとって、\r\n"
+    "{PlayerNickname}にとって、\r\n"
     "結婚記念日も自分の誕生日も\r\n"
     "大した価値はないんだな。{Press}";
 

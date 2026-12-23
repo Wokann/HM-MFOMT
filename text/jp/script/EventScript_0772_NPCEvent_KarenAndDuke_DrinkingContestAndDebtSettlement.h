@@ -1,5 +1,5 @@
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenGreetsPlayerAsJudgeArrives[] =
-    "あっ、{Player}ちゃん。\r\n"
+    "あっ、{PlayerName}ちゃん。\r\n"
     "いいところにきた。{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenExplainsDukesSupermarketDebtAndContest[] =
@@ -18,7 +18,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeExpl
     "おもしろいだろう？{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenAsksPlayerToJudgeContest[] =
-    "それで、{Player}ちゃんに\r\n"
+    "それで、{PlayerName}ちゃんに\r\n"
     "勝負をみとどけてほしいのよ。\r\n"
     "やってくれる？{Press}";
 
@@ -32,7 +32,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenObj
     "なによ！\r\n"
     "わたしは真剣なのよ？{Press}\p"
     "もういい！\r\n"
-    "{Player}ちゃんは、\r\n"
+    "{PlayerName}ちゃんは、\r\n"
     "そこで見てなさい！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterRefusal[] =
@@ -42,7 +42,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAcce
     "おうとも！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenThanksPlayerForAcceptingToJudge[] =
-    "さっすが、{Player}ちゃん\r\n"
+    "さっすが、{PlayerName}ちゃん\r\n"
     "話しがわっかる～！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterAcceptance[] =
@@ -63,7 +63,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenLea
     "ツケをはらってくれろ？{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DougAsksPlayerToEscortDukeHome[] =
-    "おい、{Player}。\r\n"
+    "おい、{PlayerName}。\r\n"
     "悪いが、デュークを家まで\r\n"
     "送っていってくれるか？{Press}\p"
     "このままにも\r\n"
@@ -95,7 +95,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeComp
     "なに怒鳴ってるんだよ！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaSaysPlayerReportedDrinkingContest[] =
-    "{Player}さんに聞いたよ！\r\n"
+    "{PlayerName}さんに聞いたよ！\r\n"
     "カレンちゃんと飲み比べで\r\n"
     "勝負したんだって？{Press}";
 
@@ -142,13 +142,13 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeRelu
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaOrdersDukeToThankPlayer[] =
     "そ·れ·と、{Press}\p"
     "倒れたあんたを運んでくれた\r\n"
-    "{Player}さんに謝んな！{Press}";
+    "{PlayerName}さんに謝んな！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeThanksAndApologizesToPlayer[] =
-    "{Player}、悪かったな。{Press}";
+    "{PlayerName}、悪かったな。{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaApologizesForDukesBehavior[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "ごめんなさいね。\r\n"
     "このバカのために。{Press}";
 

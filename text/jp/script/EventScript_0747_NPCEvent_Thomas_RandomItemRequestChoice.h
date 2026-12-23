@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasAsksPlayerForHelp[] =
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "キミを男と見込んで頼みが\r\n"
     "あるんだ。{Press}";
 
@@ -75,7 +75,7 @@ const char gText_NPCEvent_Thomas_RandomItemRequestChoice_ChoiceDeclineRequest[] 
 
 const char gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasThanksPlayerAndSchedulesSevenPmPickup[] =
     "ひきうけてくれるかね！\r\n"
-    "さすが、{Player}くんだ！{Press}\p"
+    "さすが、{PlayerName}くんだ！{Press}\p"
     "わたしは出かけるから、\r\n"
     "今日は夕方まで帰ってこれない\r\n"
     "んだ。{Press}\p"

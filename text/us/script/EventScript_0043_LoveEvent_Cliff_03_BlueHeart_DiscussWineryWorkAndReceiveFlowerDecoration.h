@@ -17,13 +17,13 @@ const char gText_LoveEvent_Cliff_03_BlueHeart_CliffReassuresDuke[] =
     "I'm really fine...{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_DukeGreetsPlayer[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "How's it going?\r\n"
     "Do you have a second?{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_DukeAsksPlayerToHelpCliff[] =
     "This is great. Why don't\r\n"
-    "you and {Player}\r\n"
+    "you and {PlayerName}\r\n"
     "go to Mother's Hill?{Press}\p"
     "It's a beautiful day to\r\n"
     "enjoy the view.{Press}";
@@ -51,7 +51,7 @@ const char gText_LoveEvent_Cliff_03_BlueHeart_CliffAgreesToAcceptHelp[] =
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_CliffApologizesForDukesPressure[] =
     "Duke can be very pushy...\r\n"
-    "Sorry, {Player}.{Press}";
+    "Sorry, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Cliff_03_BlueHeart_CliffThanksPlayerForHelping[] =
     "But I really appreciate\r\n"

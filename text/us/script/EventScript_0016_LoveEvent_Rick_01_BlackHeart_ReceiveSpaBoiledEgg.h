@@ -21,7 +21,7 @@ const char gText_LoveEvent_Rick_01_BlackHeart_Rick_RecognizesNewFarmer[] =
     "I'm Rick. Nice to meet you.{Press}";
 
 const char gText_LoveEvent_Rick_01_BlackHeart_Rick_GreetsReturningPlayer[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "Are you shopping with us\r\n"
     "today?{Press}";
 

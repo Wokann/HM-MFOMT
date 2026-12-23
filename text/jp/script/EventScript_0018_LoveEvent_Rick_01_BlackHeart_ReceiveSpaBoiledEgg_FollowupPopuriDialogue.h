@@ -2,5 +2,5 @@ const char gText_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg_FollowupPopuri
     "と～ってもおいしいよ。{Press}";
 
 const char gText_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg_FollowupPopuriDialogue_RespondsToEggDislike[] =
-    "{Player}さん、卵嫌い\r\n"
+    "{PlayerName}さん、卵嫌い\r\n"
     "なんだ～。{Press}";

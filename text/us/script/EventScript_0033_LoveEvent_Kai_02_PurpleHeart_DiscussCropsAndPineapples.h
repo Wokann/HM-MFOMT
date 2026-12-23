@@ -2,7 +2,7 @@ const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_WelcomesPlayer[] =
     "Welcome!{Press}";
 
 const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_AsksAboutFarm[] =
-    "What's up, {Player}.\r\n"
+    "What's up, {PlayerName}.\r\n"
     "How's farming?{Press}";
 
 const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_EnjoysSeeingPlayerWork[] =

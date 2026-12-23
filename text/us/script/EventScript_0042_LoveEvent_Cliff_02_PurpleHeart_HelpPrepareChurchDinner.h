@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Cliff_02_PurpleHeart_CarterGreetsPlayer[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How are you?\r\n"
     "Why don't you join us?{Press}";
 

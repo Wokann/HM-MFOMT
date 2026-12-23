@@ -16,10 +16,10 @@ const char gText_LoveEvent_Gray_Nickname_ChoiceCustomNickname[] =
     "Other";
 
 const char gText_LoveEvent_Gray_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayConfirmsSelectedNickname[] =
-    "Okay, {NickName}\r\n"
+    "Okay, {PlayerNickname}\r\n"
     "I will treasure you\r\n"
     "forever.{Press}";
 
@@ -33,9 +33,9 @@ const char gText_LoveEvent_Gray_Nickname_GrayRequestsAnotherNickname[] =
     "What is it?{Press}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayConfirmsCustomNickname[] =
-    "{NickName}\r\n"
+    "{PlayerNickname}\r\n"
     "Okay, that's perfect.\r\n"
-    "I love you, {NickName}.{Press}";
+    "I love you, {PlayerNickname}.{Press}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayExplainsBlacksmithCommute[] =
     "It's easy to commute\r\n"
@@ -43,7 +43,7 @@ const char gText_LoveEvent_Gray_Nickname_GrayExplainsBlacksmithCommute[] =
     "Isn't it great?{Press}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayThanksPlayer[] =
-    "Thanks, {NickName}.{Press}";
+    "Thanks, {PlayerNickname}.{Press}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayAnticipatesNewLife[] =
     "Alright! Our new life\r\n"

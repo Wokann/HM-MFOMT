@@ -1,13 +1,13 @@
 const char gText_LoveEvent_Kai_01_BlackHeart_Kai_RecognizesNewFarmer[] =
     "Hey, you're the girl\r\n"
     "who took over the farm.\r\n"
-    "{Player}? Nice name.{Press}\p"
+    "{PlayerName}? Nice name.{Press}\p"
     "I'm Kai.\r\n"
     "I run the Beach House.\r\n"
     "Nice to meet you.{Press}";
 
 const char gText_LoveEvent_Kai_01_BlackHeart_Kai_GreetsReturningPlayer[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "What's up?{Press}";
 
 const char gText_LoveEvent_Kai_01_BlackHeart_Kai_SaysPeopleLeaveForReasons[] =

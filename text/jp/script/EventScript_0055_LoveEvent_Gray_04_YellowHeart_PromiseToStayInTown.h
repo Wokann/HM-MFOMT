@@ -1,15 +1,15 @@
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraGreetsPlayer[] =
-    "{Player}では\r\n"
+    "{PlayerName}では\r\n"
     "ありませんか。\r\n"
     "どうぞこちらに来て下され。{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraNoticesPlayerEnjoysGraysCompany[] =
-    "{Player}、どうやら\r\n"
+    "{PlayerName}、どうやら\r\n"
     "グレイと仲が良いようじゃの。{Press}\p"
     "あやつも私に似て愛想がない\r\n"
     "ゆえ、友人も少ないのを心配\r\n"
     "しておったが、{Press}\p"
-    "{Player}のような方が\r\n"
+    "{PlayerName}のような方が\r\n"
     "いらっしゃるようで何より\r\n"
     "です。{Press}";
 
@@ -26,7 +26,7 @@ const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraCallsGray[] =
 
 const char gText_LoveEvent_Gray_04_YellowHeart_GrayRespondsAndGreetsPlayer[] =
     "何だよ。じいさん。あっ、\r\n"
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraEndsTrainingEarly[] =
@@ -39,11 +39,11 @@ const char gText_LoveEvent_Gray_04_YellowHeart_GraySurprisedByEarlyFinish[] =
 
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraCreditsPlayerForGraysProgress[] =
     "おまえの心の迷いは\r\n"
-    "{Player}が原因\r\n"
+    "{PlayerName}が原因\r\n"
     "じゃろう。{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_SaibaraAsksPlayerToSpendTimeWithGray[] =
-    "{Player}、すまないが\r\n"
+    "{PlayerName}、すまないが\r\n"
     "今日はこやつのために時間を少\r\n"
     "しくれまいか。{Press}";
 
@@ -54,7 +54,7 @@ const char gText_LoveEvent_Gray_04_YellowHeart_GrayApologizesForSaibarasInterfer
 
 const char gText_LoveEvent_Gray_04_YellowHeart_GrayAsksIfPlayerWillStayInTown[] =
     "この際だから聞くんだけど、\r\n"
-    "{Player}さんはこれからも\r\n"
+    "{PlayerName}さんはこれからも\r\n"
     "この町にいるつもりなの？{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_ChoicePromiseToStayInTown[] =
@@ -73,7 +73,7 @@ const char gText_LoveEvent_Gray_04_YellowHeart_GrayDiscussesPeopleLeavingTown[] 
     "俺の親父みたいに\r\n"
     "他の町に行ってしまう人とかが\r\n"
     "いるから、{Press}\p"
-    "{Player}さんはどうする\r\n"
+    "{PlayerName}さんはどうする\r\n"
     "のか、ずっと気になっていた\r\n"
     "んだ。{Press}";
 
@@ -81,7 +81,7 @@ const char gText_LoveEvent_Gray_04_YellowHeart_GrayHesitatesToConfess[] =
     "あの…　でも……{Press}";
 
 const char gText_LoveEvent_Gray_04_YellowHeart_GraySaysHeWillStayInTown[] =
-    "でも、{Player}さんが\r\n"
+    "でも、{PlayerName}さんが\r\n"
     "いなくなったら寂しいなって\r\n"
     "思ってたんだ。{Press}\p"
     "俺、友達とか少ないから…\r\n"

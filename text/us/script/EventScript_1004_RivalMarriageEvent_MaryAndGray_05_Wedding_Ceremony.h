@@ -1,5 +1,5 @@
 const char gText_RivalMarriageEvent_MaryAndGray_05_Wedding_Ceremony_WeddingAnnouncement[] =
-    "{Player}, I'm\r\n"
+    "{PlayerName}, I'm\r\n"
     "getting married today.\r\n"
     "To whom?  Gray...{Press}\p"
     "I know it's surprising\r\n"

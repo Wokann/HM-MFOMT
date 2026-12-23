@@ -137,7 +137,7 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship101To15
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectedPlayersVisit[] =
     "I had a feeling you'd come,\r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationWarnsAgainstStrangers[] =
     "Don't take rides from\r\n"

@@ -19,7 +19,7 @@ const char gText_NPCEvent_Won_FamilyCelebrationChoice_YourBirthday[] =
     "Your birthday";
 
 const char gText_NPCEvent_Won_FamilyCelebrationChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_NPCEvent_Won_FamilyCelebrationChoice_NoWhyWouldItBeYour[] =
     "No. Why would it be\r\n"

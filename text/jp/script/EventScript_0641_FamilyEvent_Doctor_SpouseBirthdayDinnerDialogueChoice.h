@@ -19,13 +19,13 @@ const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_DoctorsBi
     "ドクターの誕生日";
 
 const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
 
 const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_NotOnlyYouDontRememberYour[] =
-    "全く{NickName}の忘却力には\r\n"
+    "全く{PlayerNickname}の忘却力には\r\n"
     "ビックリするよ。自分の誕生日\r\n"
     "も忘れて、{Press}\p"
     "その上僕の誕生日まで忘れてし\r\n"
@@ -60,7 +60,7 @@ const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_WhatsWron
     "今日は、僕の誕生日だよ。{Press}";
 
 const char gText_FamilyEvent_Doctor_SpouseBirthdayDinnerDialogueChoice_ICantBelieveHowForgetfulYou[] =
-    "全く何で{NickName}は、\r\n"
+    "全く何で{PlayerNickname}は、\r\n"
     "そんなに物覚えが悪いんだ。\r\n"
     "今日は、僕の誕生日だよ。{Press}\p"
     "やっぱり、長いこと一緒にいる\r\n"

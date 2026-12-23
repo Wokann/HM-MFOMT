@@ -1,8 +1,8 @@
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickIntroductionWithWalkingChild[] =
     "今日はかぼちゃ祭りだよ。\r\n"
-    "{NickName}に何から何まで\r\n"
+    "{PlayerNickname}に何から何まで\r\n"
     "任せるのはよくないと思って、{Press}\p"
-    "{Baby}と{NickName}の\r\n"
+    "{ChildName}と{PlayerNickname}の\r\n"
     "ために、お菓子つくったんだ。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles[] =
@@ -20,8 +20,8 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInt
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KaiIntroductionWithWalkingChild[] =
     "今日かぼちゃ祭りなんだって。{Press}\p"
-    "この日の為に{Baby}\r\n"
-    "と{NickName}のお菓子頑張っ\r\n"
+    "この日の為に{ChildName}\r\n"
+    "と{PlayerNickname}のお菓子頑張っ\r\n"
     "て作っておいたんだ。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KaiInvitesFamilyToEat[] =
@@ -50,7 +50,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffIn
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayIntroductionWithWalkingChild[] =
     "今日はね、かぼちゃ祭りって知\r\n"
     "ってた？{Press}\p"
-    "{NickName}が忘れてると思っ\r\n"
+    "{PlayerNickname}が忘れてると思っ\r\n"
     "て、２人のためにお菓子作った\r\n"
     "んだ。{Press}";
 
@@ -60,14 +60,14 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayInv
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayIntroductionWithoutWalkingChild[] =
     "今日ってかぼちゃ祭りって知っ\r\n"
     "てた？{Press}\p"
-    "{NickName}、忘れてると思っ\r\n"
+    "{PlayerNickname}、忘れてると思っ\r\n"
     "て、俺、お菓子作ったんだ。\r\n"
     "食べよう。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_DoctorIntroductionWithWalkingChild[] =
     "今日はかぼちゃ祭りなんだよ。\r\n"
     "君は多分忘れてると思って、{Press}\p"
-    "{Baby}と{NickName}の\r\n"
+    "{ChildName}と{PlayerNickname}の\r\n"
     "ためにお菓子を作っておいたん\r\n"
     "だ。{Press}";
 

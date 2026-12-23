@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_Introduction[] =
     "はじめましてなの。\r\n"
-    "{Player}っていうの？{Press}\p"
+    "{PlayerName}っていうの？{Press}\p"
     "ボクはナッピーっていうの。\r\n"
     "よろしくなの。{Press}";
 
@@ -89,12 +89,12 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship051To100F
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerAnticipatesTeaParty[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}は\r\n"
+    "{PlayerName}は\r\n"
     "お茶会が好きなの？{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春はお茶会の季節なの。\r\n"
-    "毎日お茶会したら{Player}\r\n"
+    "毎日お茶会したら{PlayerName}\r\n"
     "も毎日遊びにくるの？{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationAnticipatesTeaParty[] =
@@ -126,7 +126,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To1
     "ボクと遊べるの？{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationHappyPlayerVisited[] =
-    "わ～い、{Player}なの。\r\n"
+    "わ～い、{PlayerName}なの。\r\n"
     "来ると思ってたの～。{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationDislikesUnfriendlyPeople[] =
@@ -141,7 +141,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To1
     "わくわくしてきたの！{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationCallsPlayerFavoritePlayPartner[] =
-    "{Player}と一緒に\r\n"
+    "{PlayerName}と一緒に\r\n"
     "遊んでるときがいちばん\r\n"
     "楽しいの～。{Press}";
 

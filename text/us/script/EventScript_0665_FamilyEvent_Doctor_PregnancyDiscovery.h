@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Doctor_PregnancyDiscovery_NickNameYouDontLookTooWell[] =
-    "{NickName}. You don't\r\n"
+    "{PlayerNickname}. You don't\r\n"
     "look too well these days.\r\n"
     "How do you feel?{Press}\p"
     "Let's go to the clinic\r\n"
@@ -9,7 +9,7 @@ const char gText_FamilyEvent_Doctor_PregnancyDiscovery_OkayLetsGo[] =
     "Okay, let's go.{Press}";
 
 const char gText_FamilyEvent_Doctor_PregnancyDiscovery_DoctorConfirmsPlayerIsHealthy[] =
-    "{NickName} is not\r\n"
+    "{PlayerNickname} is not\r\n"
     "sick.{Press}";
 
 const char gText_FamilyEvent_Doctor_PregnancyDiscovery_CongratulationsYoureHavingABaby[] =
@@ -17,7 +17,7 @@ const char gText_FamilyEvent_Doctor_PregnancyDiscovery_CongratulationsYoureHavin
     "You're having a baby.{Press}";
 
 const char gText_FamilyEvent_Doctor_PregnancyDiscovery_DoctorCongratulatesCouple[] =
-    "{Player}! Doctor!\r\n"
+    "{PlayerName}! Doctor!\r\n"
     "Congratulations!{Press}";
 
 const char gText_FamilyEvent_Doctor_PregnancyDiscovery_WereFinallyGoingToBeParents[] =

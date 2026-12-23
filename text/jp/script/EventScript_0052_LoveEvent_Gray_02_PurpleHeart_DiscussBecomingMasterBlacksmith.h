@@ -1,6 +1,6 @@
 const char gText_LoveEvent_Gray_02_PurpleHeart_GrayNervouslyGreetsPlayer[] =
     "あ…　こんにちは。\r\n"
-    "{Player}さん…　あの…\r\n"
+    "{PlayerName}さん…　あの…\r\n"
     "話しが…{Press}";
 
 const char gText_LoveEvent_Gray_02_PurpleHeart_GrayApologizesForPreviousBehavior[] =
@@ -15,11 +15,11 @@ const char gText_LoveEvent_Gray_02_PurpleHeart_GrayThanksPlayerForListening[] =
     "だから…{Press}";
 
 const char gText_LoveEvent_Gray_02_PurpleHeart_GrayFeelsComfortableWithPlayer[] =
-    "でも、{Player}さんは何か\r\n"
+    "でも、{PlayerName}さんは何か\r\n"
     "しゃべりやすいんだよな…{Press}";
 
 const char gText_LoveEvent_Gray_02_PurpleHeart_GrayAsksAboutMiningShipments[] =
-    "あっ！　そうだ。{Player}\r\n"
+    "あっ！　そうだ。{PlayerName}\r\n"
     "さんは、鉱石とかも出荷したり\r\n"
     "してるんだよね。{Press}";
 
@@ -47,7 +47,7 @@ const char gText_LoveEvent_Gray_02_PurpleHeart_GrayExplainsHeHasMoreToLearn[] =
     "まだだけど、早くじいさんを越\r\n"
     "える職人になりたいんだ。{Press}\p"
     "もっとうまくできるようになっ\r\n"
-    "たら、{Player}さんにも\r\n"
+    "たら、{PlayerName}さんにも\r\n"
     "何か作ってあげるね。{Press}";
 
 const char gText_LoveEvent_Gray_02_PurpleHeart_GrayAsksPlayerNotToExpectTooMuch[] =

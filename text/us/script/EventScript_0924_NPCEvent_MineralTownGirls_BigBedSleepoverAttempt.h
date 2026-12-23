@@ -2,7 +2,7 @@ const char gText_NPCEvent_MineralTownGirls_BigBedSleepoverAttempt_KnockAtDoor[] 
     "Knock, knock.{Press}";
 
 const char gText_NPCEvent_MineralTownGirls_BigBedSleepoverAttempt_PopuriGreetsPlayer[] =
-    "{Player},\r\n"
+    "{PlayerName},\r\n"
     "good evening.{Press}";
 
 const char gText_NPCEvent_MineralTownGirls_BigBedSleepoverAttempt_SharedMaryKarenElliGreeting[] =

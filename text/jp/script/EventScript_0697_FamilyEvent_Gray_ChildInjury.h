@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Gray_ChildInjury_NickNameWakeUpNow[] =
-    "{NickName}、起きて！！\r\n"
+    "{PlayerNickname}、起きて！！\r\n"
     "起きてくれよ！{Press}";
 
 const char gText_FamilyEvent_Gray_ChildInjury_BabyFellFromTheBedI[] =
-    "今朝起きたら、{Baby}が\r\n"
+    "今朝起きたら、{ChildName}が\r\n"
     "ベッドから落ちてケガしてたん\r\n"
     "だ！{Press}\p"
     "どうすればいいんだ。{Press}";
@@ -28,7 +28,7 @@ const char gText_FamilyEvent_Gray_ChildInjury_ImTakingHerToTheDoctor[] =
     "場合じゃない！{Press}\p"
     "ドクターに頼んで何が何でも\r\n"
     "見てもらう！\r\n"
-    "{Baby}、行こう。{Press}";
+    "{ChildName}、行こう。{Press}";
 
 const char gText_FamilyEvent_Gray_ChildInjury_ShesFineNoBrokenBonesJust[] =
     "大丈夫だ、かすり傷だよ。\r\n"
@@ -46,7 +46,7 @@ const char gText_FamilyEvent_Gray_ChildInjury_DontWorryButShesVeryActive[] =
 
 const char gText_FamilyEvent_Gray_ChildInjury_IllNeverLetYouGetHurt[] =
     "ああ。今度から気をつけるから\r\n"
-    "な、{Baby}。{Press}";
+    "な、{ChildName}。{Press}";
 
 const char gText_FamilyEvent_Gray_ChildInjury_Mama[] =
     "だぁ。{Press}";

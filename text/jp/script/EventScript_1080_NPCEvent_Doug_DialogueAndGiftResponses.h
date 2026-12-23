@@ -57,7 +57,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_PerfumeGiftResponse[] =
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_ThanksgivingGiftResponse[] =
     "おぉ、そういえば今日は冬の\r\n"
     "感謝祭だったっけ。\r\n"
-    "ありがとうな。{Player}。{Press}";
+    "ありがとうな。{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_RecipeTeachingCheeseFondue[] =
     "そうだ、お礼にチーズフォンデ\r\n"
@@ -110,7 +110,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnRivalSpouseRepeatConv
     "天国でよろこんでいるだろう。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightFirstConversation[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "どうしたい？{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightRepeatConversation[] =
@@ -127,14 +127,14 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenLowFriendshipRepe
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipFirstConversation[] =
     "おお、よく来たな。\r\n"
-    "{Player}。{Press}";
+    "{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipRepeatConversation[] =
     "たっぷり食って、仕事がんばれ\r\n"
     "よ。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipFirstConversation[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "休みにきたのか？{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipRepeatConversation[] =
@@ -167,10 +167,10 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitLowFrie
     "あいつ１人じゃ心配だな…{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipFirstConversation[] =
-    "よう…{Player}…\r\n"
+    "よう…{PlayerName}…\r\n"
     "１年がたつのは、はやいもんだ\r\n"
     "な。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipRepeatConversation[] =
-    "{Player}にはもう一度、\r\n"
+    "{PlayerName}にはもう一度、\r\n"
     "会いたい人っているか？{Press}";

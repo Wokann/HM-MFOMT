@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_BirthdayGiftAcknowledgement[] =
     "Oh my, I'd forgotten,\r\n"
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "Today is my birthday.{Press}\p"
     "Thank you very much.{Press}";
 
@@ -26,7 +26,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_DislikedGiftResponse[]
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_HatedGiftResponse[] =
     "Are you trying to goad me\r\n"
     "into losing my temper,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_FavorableAnimalResponse[] =
     "I guess you get used to\r\n"
@@ -76,9 +76,9 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_CommentsOnBlueFeather[
     "happy.{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeForgetMeNotValleyIntroduction[] =
-    "{Player}, do you\r\n"
+    "{PlayerName}, do you\r\n"
     "know Forget-Me-Not Valley?{Press}\p"
-    "I heard {Passerby1}\r\n"
+    "I heard {LinkPartnerPlayerName}\r\n"
     "in that town is very\r\n"
     "popular.{Press}\p"
     "I would like to see her\r\n"
@@ -110,7 +110,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordS
     "Not Valley.{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordStage02ProfessionalVictory[] =
-    "{Player}, you won\r\n"
+    "{PlayerName}, you won\r\n"
     "against the professional\r\n"
     "chef!{Press}\p"
     "Congratulations!{Press}";
@@ -196,7 +196,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordS
     "{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordStage04InternationalRecognitionPart06[] =
-    "{Player}, you're\r\n"
+    "{PlayerName}, you're\r\n"
     "an inspiration!{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordStage05LegendaryIngredientQuestPart01[] =
@@ -403,7 +403,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordS
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordStage09DarkKingVictoryPart04[] =
     "You're simply amazing,\r\n"
-    "{Player}.{Press}\p";
+    "{PlayerName}.{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordStage09DarkKingVictoryPart05RoyalTitle[] =
     "I shall address you\r\n"
@@ -442,7 +442,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordS
     "Highness...{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeCookingRecordStage09RoyalTitleRejectionPart05[] =
-    "...Okay, {Player}.\r\n"
+    "...Okay, {PlayerName}.\r\n"
     "{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownAfter16Conversation[] =
@@ -451,7 +451,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownAfter16Co
     "a peaceful town.{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown13To16SunnyConversationPart1[] =
-    "{Player}, you work\r\n"
+    "{PlayerName}, you work\r\n"
     "very hard. Farmers have\r\n"
     "no weekends, huh?{Press}";
 
@@ -472,12 +472,12 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown10To13Con
     "favorite.{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownBefore10Conversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "I'm going shopping now.{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipUpTo100FirstConversation[] =
     "Hi, if it isn't\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "How is your farm?\r\n"
     "Everything good?{Press}";
 
@@ -488,7 +488,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
     "so easy, you know?{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendship101To200FirstConversation[] =
-    "Hello, {Player}!\r\n"
+    "Hello, {PlayerName}!\r\n"
     "How is your farm?\r\n"
     "Are you doing better now?{Press}";
 
@@ -500,7 +500,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipAbove200FirstConversation[] =
     "Hello, if it isn't\r\n"
-    "{Player}!{Press}\p"
+    "{PlayerName}!{Press}\p"
     "I hear everyone saying\r\n"
     "you're doing very well on\r\n"
     "your farm?{Press}";
@@ -513,7 +513,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
     "for your hardwork.{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUpTo100FirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Are you taking a break?{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUpTo100RepeatConversation[] =
@@ -522,7 +522,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUp
     "How are they doing?{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipAbove100FirstConversation[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "Have you come to like our\r\n"
     "town yet?{Press}";
 

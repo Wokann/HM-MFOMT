@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_ElliGreetsPlayer[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_StuGreetsPlayerEnthusiastically[] =
@@ -16,7 +16,7 @@ const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_ElliAsksAboutF
 const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_EllenAdmiresPlayerRunningFarmAlone[] =
     "牧場はやることが\r\n"
     "たくさんあるからね。{Press}\p"
-    "{Player}は\r\n"
+    "{PlayerName}は\r\n"
     "よくやってると思うよ。{Press}";
 
 const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_ElliSaysSheCanLearnFromPlayer[] =

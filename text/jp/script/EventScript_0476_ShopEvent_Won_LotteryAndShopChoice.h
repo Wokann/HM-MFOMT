@@ -58,7 +58,7 @@ const char gText_ShopEvent_Won_LotteryAndShopChoice_DeclinesAppleChallengeForNow
 
 const char gText_ShopEvent_Won_LotteryAndShopChoice_ItCosts100GButYouDont[] =
     "１回１００Ｇもらうあるけど…\r\n"
-    "{Player}さん持ってない\r\n"
+    "{PlayerName}さん持ってない\r\n"
     "みたいあるね。{Press}\p"
     "もう少しお金をためてからくる\r\n"
     "ある。{Press}";

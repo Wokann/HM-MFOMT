@@ -23,7 +23,7 @@ char const gText_IntroScene_MotherCannotFindPlayer[] =
     "\xFF?{Press}"
     "\p"
     "Oh, dear! I can't find \r\n"
-    "{Player}{Press}";
+    "{PlayerName}{Press}";
 
 char const gText_IntroScene_PlayerResponseWhat[] =
     "\p"

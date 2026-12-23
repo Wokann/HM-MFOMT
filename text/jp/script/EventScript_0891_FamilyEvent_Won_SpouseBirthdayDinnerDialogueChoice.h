@@ -19,14 +19,14 @@ const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_YourBirthday
     "ホアンさんの誕生日ある";
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日ある";
+    "{ChildName}の誕生日ある";
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_ChoiceChildBirthday[] =
     "結婚記念日ある";
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NoWhyWouldItBeYour[] =
     "違うある。\r\n"
-    "何か{NickName}さんの誕生日\r\n"
+    "何か{PlayerNickname}さんの誕生日\r\n"
     "あるか。{Press}";
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_CorrectLetsGetStarted[] =
@@ -35,7 +35,7 @@ const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_CorrectLetsG
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NoWhyWouldItBeBaby[] =
     "違うある。\r\n"
-    "何か{Baby}さんの誕生日\r\n"
+    "何か{ChildName}さんの誕生日\r\n"
     "あるか。{Press}";
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NoWhyWouldItBeOur[] =

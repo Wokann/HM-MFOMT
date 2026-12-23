@@ -5,7 +5,7 @@ const char gText_FestivalEvent_CookingFestival_Results_WeWillNowAnnounceTheWinne
     "優勝は…{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Results_Player[] =
-    "{Player}選手！{Press}";
+    "{PlayerName}選手！{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Results_Doug[] =
     "ダッド選手！{Press}";

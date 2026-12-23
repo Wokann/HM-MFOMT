@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Kai_PregnancyDiscovery_HeyNickNameAreYouFeelingOkay[] =
-    "おい！　{NickName}、最近\r\n"
+    "おい！　{PlayerNickname}、最近\r\n"
     "調子悪くねぇ？　病院行った方\r\n"
     "がいいんじゃないか？{Press}\p"
     "何ならオレもついていくし。{Press}";
@@ -8,7 +8,7 @@ const char gText_FamilyEvent_Kai_PregnancyDiscovery_OkayLetsGo[] =
     "じゃあ、いこっか。{Press}";
 
 const char gText_FamilyEvent_Kai_PregnancyDiscovery_PlayerIsNotSick[] =
-    "{Player}くんは、\r\n"
+    "{PlayerName}くんは、\r\n"
     "病気じゃないよ。{Press}";
 
 const char gText_FamilyEvent_Kai_PregnancyDiscovery_CongratulationsYoureHavingABaby[] =
@@ -16,7 +16,7 @@ const char gText_FamilyEvent_Kai_PregnancyDiscovery_CongratulationsYoureHavingAB
     "おめでただよ。{Press}";
 
 const char gText_FamilyEvent_Kai_PregnancyDiscovery_PlayerCongratulations[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "おめでとう。赤ちゃん。{Press}";
 
 const char gText_FamilyEvent_Kai_PregnancyDiscovery_KaiCelebratesPregnancy[] =

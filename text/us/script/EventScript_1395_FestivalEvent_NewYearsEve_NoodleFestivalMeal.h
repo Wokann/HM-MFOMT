@@ -5,12 +5,12 @@ const char gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasOffersLeftov
     "It looks like there's some \r\n"
     "extra Buckwheat Flour. {Press}\p"
     "Why don't you take some \r\n"
-    "home, {Player}?\r\n"
+    "home, {PlayerName}?\r\n"
     "We can't waste it!{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasNotesNoInventorySpace[] =
     "Looks like your Rucksack\r\n"
-    "is full, {Player}. \r\n"
+    "is full, {PlayerName}. \r\n"
     "Too bad...{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_PlayerLeavesWithoutLeftoverBuckwheatFlour[] =

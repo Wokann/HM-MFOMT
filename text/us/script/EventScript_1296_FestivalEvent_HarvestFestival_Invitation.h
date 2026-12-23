@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_HarvestFestival_Invitation_ThomasDialogue[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Tomorrow at 10 AM is the\r\n"
     "Harvest Festival. {Press}\p"
     "Everyone brings something \r\n"

@@ -18,15 +18,15 @@ const char gText_LoveEvent_Rick_Nickname_ChoiceCustomNickname[] =
     "Other";
 
 const char gText_LoveEvent_Rick_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Rick_Nickname_RickConfirmsSelectedNickname[] =
-    "I love you, {NickName}\r\n"
+    "I love you, {PlayerNickname}\r\n"
     "How does that sound?{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_LoveEvent_Rick_Nickname_RickConfirmsChickyNickname[] =
-    "I love you, {NickName}\r\n"
+    "I love you, {PlayerNickname}\r\n"
     "How does that sound?{Press}";
 #else
 const char gText_LoveEvent_Rick_Nickname_HiddenJapaneseHoneyNicknameValue[] =
@@ -42,10 +42,10 @@ const char gText_LoveEvent_Rick_Nickname_RickRequestsAnotherNickname[] =
 const char gText_LoveEvent_Rick_Nickname_RickConfirmsCustomNickname[] =
     "Okay.\r\n"
     "From now on, I'll call\r\n"
-    "you my {NickName}{Press}";
+    "you my {PlayerNickname}{Press}";
 
 const char gText_LoveEvent_Rick_Nickname_RickAsksToContinuePoultryFarmWork[] =
-    "{NickName}, I'll keep\r\n"
+    "{PlayerNickname}, I'll keep\r\n"
     "working at the Poultry\r\n"
     "Farm as always,{Press}\p"
     "so I'll be commuting\r\n"
@@ -58,7 +58,7 @@ const char gText_LoveEvent_Rick_Nickname_ChoiceDeclinePoultryFarmWork[] =
     "No";
 
 const char gText_LoveEvent_Rick_Nickname_RickThanksPlayerForPermission[] =
-    "Thanks, {NickName}.\r\n"
+    "Thanks, {PlayerNickname}.\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Rick_Nickname_RickReassuresPlayerAboutMarriage[] =

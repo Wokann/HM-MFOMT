@@ -8,7 +8,7 @@ const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_No[] =
     "いいえ";
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_NickNameDoYouRememberWhatToday[] =
-    "{NickName}。\r\n"
+    "{PlayerNickname}。\r\n"
     "今日は何の日か覚えてる？{Press}";
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_MyBirthday[] =
@@ -18,13 +18,13 @@ const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_KaisBirthday
     "カイの誕生日";
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayNickNameYouBecomeMore[] =
-    "おめでとう！　{NickName}！\r\n"
+    "おめでとう！　{PlayerNickname}！\r\n"
     "何歳になったかなんて気にせず\r\n"
     "これからも成長していこうぜ！{Press}";
 
@@ -53,7 +53,7 @@ const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_AllSevenRing
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_INeverForgetYourBirthdayRight[] =
     "いくつになったって、オレは\r\n"
-    "{NickName}の誕生日忘れない\r\n"
+    "{PlayerNickname}の誕生日忘れない\r\n"
     "からな。毎年、祝おうぜ！{Press}";
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_JustTheTwoOfUsIs[] =
@@ -63,13 +63,13 @@ const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_JustTheTwoOf
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_MyBirthdayHelloItsYourBirthday[] =
     "オレの誕生日だって！\r\n"
     "適当なこと言うなよ。今日は\r\n"
-    "{NickName}の誕生日だろ？{Press}";
+    "{PlayerNickname}の誕生日だろ？{Press}";
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_IKindOfWonderedIfYou[] =
     "やっぱり覚えてなかったんだ。\r\n"
     "オレ今日の為に、いろいろ準備\r\n"
     "とかしてたけど、{Press}\p"
-    "{NickName}が忘れてるなんて\r\n"
+    "{PlayerNickname}が忘れてるなんて\r\n"
     "…{Press}";
 
 const char gText_FamilyEvent_Kai_PlayerBirthdayDinnerDialogueChoice_YouForgotYourOwnBirthdayIm[] =

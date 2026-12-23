@@ -16,22 +16,22 @@ const char gText_LoveEvent_Doctor_Nickname_ChoiceCustomNickname[] =
     "Other";
 
 const char gText_LoveEvent_Doctor_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorConfirmsSelectedNickname[] =
     "Okay then. I shall call\r\n"
-    "you my {NickName}{Press}";
+    "you my {PlayerNickname}{Press}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorRequestsAnotherNickname[] =
     "What is it?{Press}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorAsksToContinueClinicWork[] =
-    "{NickName}, I will\r\n"
+    "{PlayerNickname}, I will\r\n"
     "keep working for the\r\n"
     "people of this town, okay?{Press}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorThanksPlayerAndExpressesLove[] =
-    "Thanks, {NickName}.\r\n"
+    "Thanks, {PlayerNickname}.\r\n"
     "I love you.{Press}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorAnticipatesNewLife[] =

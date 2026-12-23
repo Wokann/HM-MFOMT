@@ -144,7 +144,7 @@ const char gText_NPCEvent_Van_DialogueAndGiftResponses_BlueFeatherResponse[] =
 
 const char gText_NPCEvent_Van_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyIntroduction[] =
     "わすれ谷に\r\n"
-    "{Place2}っていう牧場が\r\n"
+    "{LinkPartnerFarmName}っていう牧場が\r\n"
     "あるんですが、えらく稼いでい{Press}\r\n"
     "るらしいんですよ。{Press}\p"
     "きっと裏であくどいことをやっ\r\n"
@@ -186,7 +186,7 @@ const char gText_NPCEvent_Van_DialogueAndGiftResponses_Inn2FFriendship201PlusFir
     "静かでいい土地ですよ。{Press}";
 
 const char gText_NPCEvent_Van_DialogueAndGiftResponses_Inn2FFriendship201PlusRepeatConversation[] =
-    "{Player}さんも、一度、\r\n"
+    "{PlayerName}さんも、一度、\r\n"
     "わすれ谷に行ってみるといいで\r\n"
     "すよ。{Press}\p"
     "きっと、気に入りますから。{Press}";

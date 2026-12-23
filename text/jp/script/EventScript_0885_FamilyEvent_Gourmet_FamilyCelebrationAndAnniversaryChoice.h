@@ -20,7 +20,7 @@ const char gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_Gourm
     "グルメマンの誕生日";
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_Anniversary[] =
     "結婚記念日";
@@ -36,7 +36,7 @@ const char gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_Thats
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_NoHuhYouDontRememberBaby[] =
     "違いますよ。はぁ…\r\n"
-    "{Baby}の誕生日すら\r\n"
+    "{ChildName}の誕生日すら\r\n"
     "おぼえていないなんて…{Press}";
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationAndAnniversaryChoice_NoHuhYouDontRememberOur[] =

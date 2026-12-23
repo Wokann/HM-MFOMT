@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Doctor_Nickname_DoctorIntroducesNicknameChoice[] =
-    "これから僕は、{Player}\r\n"
+    "これから僕は、{PlayerName}\r\n"
     "くんのことどう呼んだらいい\r\n"
     "だろうか？{Press}";
 
@@ -16,22 +16,22 @@ const char gText_LoveEvent_Doctor_Nickname_ChoiceCustomNickname[] =
     "その他";
 
 const char gText_LoveEvent_Doctor_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorConfirmsSelectedNickname[] =
     "わかった。\r\n"
-    "{NickName}♡だね。{Press}";
+    "{PlayerNickname}♡だね。{Press}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorRequestsAnotherNickname[] =
     "他の呼び方にするのかい？{Press}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorAsksToContinueClinicWork[] =
-    "{NickName}、僕はこれまで\r\n"
+    "{PlayerNickname}、僕はこれまで\r\n"
     "通り町の人のためにも病院で\r\n"
     "働くつもりだけどいいよね。{Press}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorThanksPlayerAndExpressesLove[] =
-    "{NickName}。ありがとう。\r\n"
+    "{PlayerNickname}。ありがとう。\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Doctor_Nickname_DoctorAnticipatesNewLife[] =

@@ -1,6 +1,6 @@
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayGreetsPlayer[] =
     "Hey...\r\n"
-    "{Player}...{Press}";
+    "{PlayerName}...{Press}";
 
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayMentionsSaibarasScolding[] =
     "My grandpa yelled at me\r\n"
@@ -9,7 +9,7 @@ const char gText_LoveEvent_Gray_03_BlueHeart_GrayMentionsSaibarasScolding[] =
     "Somehow I'm starting to\r\n"
     "feel more confident and\r\n"
     "proud of what I do now.{Press}\p"
-    "{Player}, I actually\r\n"
+    "{PlayerName}, I actually\r\n"
     "wanted to ask you\r\n"
     "something today.{Press}";
 

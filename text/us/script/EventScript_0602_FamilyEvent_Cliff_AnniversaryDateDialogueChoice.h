@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_OpeningQuestion[] =
-    "Good morning, {NickName}\r\n"
+    "Good morning, {PlayerNickname}\r\n"
     "Remember what today is?{Press}";
 
 const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_SpouseBirthdayChoice[] =
@@ -21,7 +21,7 @@ const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_IncorrectSpouse
 
 const char gText_FamilyEvent_Cliff_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse[] =
     "That's right,\r\n"
-    "{NickName}.{Press}\p"
+    "{PlayerNickname}.{Press}\p"
     "I knew you wouldn't\r\n"
     "forget. I love you.{Press}";
 

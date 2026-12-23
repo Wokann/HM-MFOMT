@@ -8,17 +8,17 @@ const char gText_LoveEvent_Cliff_01_BlackHeart_CarterRecognizesNewFarmer[] =
     "です。よろしくお願いします。{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CarterGreetsReturningPlayer[] =
-    "やぁ。{Player}さんでは\r\n"
+    "やぁ。{PlayerName}さんでは\r\n"
     "ないですか。\r\n"
     "少しお話しませんか。{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CarterIntroducesFavor[] =
-    "{Player}さんにお願いが\r\n"
+    "{PlayerName}さんにお願いが\r\n"
     "あるのですが、聞いてくれます\r\n"
     "か？{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CarterExplainsCliffsSituation[] =
-    "{Player}さんから見て、\r\n"
+    "{PlayerName}さんから見て、\r\n"
     "左側にクリフという青年がいる\r\n"
     "んですが、わかりますか？{Press}";
 
@@ -28,7 +28,7 @@ const char gText_LoveEvent_Cliff_01_BlackHeart_CarterAsksPlayerToBefriendCliff[]
     "かけてやってくれませんか？{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CarterExplainsCliffArrivedAlone[] =
-    "彼は{Player}さんと同じ\r\n"
+    "彼は{PlayerName}さんと同じ\r\n"
     "ように一人でこの町にやって\r\n"
     "きたのですが、{Press}\p"
     "あまり私以外の人とコミュニケ\r\n"
@@ -82,10 +82,10 @@ const char gText_LoveEvent_Cliff_01_BlackHeart_CliffRejectsHarshAdvice[] =
 const char gText_LoveEvent_Cliff_01_BlackHeart_CliffRelaxesAfterAdvice[] =
     "うん。だいぶ落ち着いたよ。\r\n"
     "ありがとう。\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_LoveEvent_Cliff_01_BlackHeart_CliffAsksAboutPlayersArrival[] =
-    "{Player}さんはこの町に\r\n"
+    "{PlayerName}さんはこの町に\r\n"
     "一人できて、牧場を営んでいる\r\n"
     "んだよね。すごいなぁ。{Press}";
 

@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Kai_03_BlueHeart_Kai_GreetsPlayer[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "What's up?{Press}";
 
 const char gText_LoveEvent_Kai_03_BlueHeart_Kai_NoticesHeatExhaustion[] =

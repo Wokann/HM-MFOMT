@@ -18,7 +18,7 @@ const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_RicksBirthd
     "リックの誕生日";
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
@@ -37,7 +37,7 @@ const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_GoodImGladY
     "そんなこともないんだね。{Press}";
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_YeahIKnewYoudNeverForget[] =
-    "わぁ。{NickName}はやっぱり\r\n"
+    "わぁ。{PlayerNickname}はやっぱり\r\n"
     "覚えててくれると思ってたよ。\r\n"
     "さぁ、今日は祝い酒だね。{Press}";
 
@@ -51,18 +51,18 @@ const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_MyMomIsAmaz
     "母さんはすごいよね。\r\n"
     "体が弱いのに、ぼくとポプリを\r\n"
     "産んだんだよ。{Press}\p"
-    "{NickName}もいずれそういう\r\n"
+    "{PlayerNickname}もいずれそういう\r\n"
     "日がくるんだよね。{Press}";
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_YouCantBeSeriousBabyS[] =
     "何言ってるんだよ！\r\n"
-    "{Baby}の誕生日だなんて\r\n"
+    "{ChildName}の誕生日だなんて\r\n"
     "…{Press}\p"
-    "ぼくに対しても、{Baby}\r\n"
+    "ぼくに対しても、{ChildName}\r\n"
     "に対しても失礼だよ！{Press}";
 
 const char gText_FamilyEvent_Rick_SpouseBirthdayDinnerDialogueChoice_NoICantBelieveHowForgetful[] =
-    "違うよ！　{NickName}は\r\n"
+    "違うよ！　{PlayerNickname}は\r\n"
     "どうしてそうなんだよ。抜けて\r\n"
     "いるのにも程があるよ。{Press}\p"
     "夫であるぼくの誕生日を忘れる\r\n"

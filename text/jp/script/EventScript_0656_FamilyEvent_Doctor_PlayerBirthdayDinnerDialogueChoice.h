@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_DoctorsBi
     "ドクターの誕生日";
 
 const char gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
@@ -51,7 +51,7 @@ const char gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_AllSevenR
     "わけじゃないので。じゃねー。{Press}";
 
 const char gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_TakeGoodCareOfYourBody[] =
-    "{NickName}ももう母親でも\r\n"
+    "{PlayerNickname}ももう母親でも\r\n"
     "あるわけだし、{Press}\p"
     "自分の健康管理も子供の健康管\r\n"
     "理もしっかりやるんだよ。{Press}";
@@ -61,12 +61,12 @@ const char gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_WouldntIt
     "てもいいころだね。{Press}";
 
 const char gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_NotOnlyYouForgotMyBirthday[] =
-    "{NickName}は僕の誕生日さえ\r\n"
+    "{PlayerNickname}は僕の誕生日さえ\r\n"
     "忘れ、あげくのはてに自分の\r\n"
     "誕生日も忘れてたんだね。{Press}";
 
 const char gText_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice_BabySBirthdayAreYouFeeling[] =
-    "{Baby}の誕生日？\r\n"
+    "{ChildName}の誕生日？\r\n"
     "熱でもあるのかい？{Press}\p"
     "自分の誕生日にこんなこと言う\r\n"
     "病気なんてあったかな…{Press}";

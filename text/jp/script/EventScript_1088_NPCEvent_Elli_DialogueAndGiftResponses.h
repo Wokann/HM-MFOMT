@@ -5,7 +5,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_Introduction[] =
     "へぇ～、そうなの。\r\n"
     "自己紹介がまだだったわね。{Press}\p"
     "わたしはエリィよ。\r\n"
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "よろしくね。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse[] =
@@ -50,7 +50,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseHatedGift
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse[] =
     "かわいいわね。\r\n"
-    "{Player}さんも好きなの？{Press}";
+    "{PlayerName}さんも好きなの？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse[] =
     "きゃあ、何するのよ！\r\n"
@@ -117,12 +117,12 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationAcc
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationDeclined[] =
     "そうよねぇ。\r\n"
-    "{Player}さんのところは\r\n"
+    "{PlayerName}さんのところは\r\n"
     "いそがしいものね。{Press}\r\n"
     "わかったわ。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "どこか悪いの？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship0To24RepeatConversation[] =
@@ -176,7 +176,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendshipAtL
     "感じなの。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedDoctorFriendship0To99FirstConversation[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "ドクターに会いにきたの？\r\n"
     "ラブラブね。{Press}";
 
@@ -188,7 +188,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedDoctorFrien
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedDoctorFriendship100To199FirstConversation[] =
     "ドクターは家でもやっぱりドク\r\n"
     "ターなのかしら。\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedDoctorFriendship100To199RepeatConversation[] =
     "ほらドクターがいつも頭につけ\r\n"
@@ -198,7 +198,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedDoctorFrien
     "になっちゃって。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedDoctorFriendshipAtLeast200FirstConversation[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "どこも悪いところはない？\r\n"
     "牧場の仕事大変でしょ？{Press}";
 
@@ -208,7 +208,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedDoctorFrien
     "ね。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99FirstConversation[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "こんにちは。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99RepeatConversation[] =
@@ -217,7 +217,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriend
     "ころに来てね。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199FirstConversation[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "幸せそうね。{Press}\p"
     "見ていて、こっちまでほほえま\r\n"
     "しくなるわ。{Press}";
@@ -228,7 +228,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriend
     "っしゃいね。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendshipAtLeast200FirstConversation[] =
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "牧場はうまくいってる？\r\n"
     "元気でやってる？{Press}";
 
@@ -247,7 +247,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicFriendshi
     "言って。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicSharedFriendship100To159FirstConversation[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "今日はどうしたの？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicFriendship100To129RepeatConversation[] =
@@ -271,24 +271,24 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicFriendshi
     "の。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicFriendship190To219FirstConversation[] =
-    "あ、{Player}さんっ。\r\n"
+    "あ、{PlayerName}さんっ。\r\n"
     "牧場の生活にも、だんだんなれ\r\n"
     "てきたようね。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicFriendship190To219RepeatConversation[] =
-    "{Player}さんは、\r\n"
+    "{PlayerName}さんは、\r\n"
     "どうしてこの町にやってきたの\r\n"
     "？{Press}\p"
     "わたし、\r\n"
     "聞いていなかったわね。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicFriendship220To249FirstConversation[] =
-    "あ…　{Player}さん！\r\n"
+    "あ…　{PlayerName}さん！\r\n"
     "どうしたの？\r\n"
     "どこか悪いの？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicFriendship220To249RepeatConversation[] =
-    "{Player}さんはひとりだし\r\n"
+    "{PlayerName}さんはひとりだし\r\n"
     "何かあっても周りに誰もいない\r\n"
     "なんて心配だわ。{Press}";
 
@@ -302,7 +302,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicFriendshi
     "わたしに出来るのかなって…{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesday6To9FirstConversation[] =
-    "おはよう、{Player}さん。\r\n"
+    "おはよう、{PlayerName}さん。\r\n"
     "今日は病院がお休みだから、\r\n"
     "わたし実家なの。{Press}";
 
@@ -316,7 +316,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "があるのかしらね。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9FirstConversation[] =
-    "おはよう、{Player}さん。\r\n"
+    "おはよう、{PlayerName}さん。\r\n"
     "ドクターなら部屋にいると思う\r\n"
     "わ。{Press}";
 
@@ -343,7 +343,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesdayOutside6To19RepeatConversation[] =
     "明日から、またガンバろう。\r\n"
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "また明日ね。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDayOutside6To19FirstConversation[] =
@@ -359,7 +359,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "…なんだか、眠くなっちゃう。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19FirstConversation[] =
-    "あら、{Player}さん！\r\n"
+    "あら、{PlayerName}さん！\r\n"
     "今日は病院、お休みなのよ。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19RepeatConversation[] =
@@ -369,7 +369,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19FirstConversation[] =
     "あら、おはよう、\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19RepeatConversation[] =
     "朝はやくから元気ね。\r\n"
@@ -377,7 +377,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesdayOutside6To19FirstConversation[] =
     "こんばんは、\r\n"
-    "{Player}さん。{Press}\p"
+    "{PlayerName}さん。{Press}\p"
     "今日は、おばあちゃんやユウに\r\n"
     "会えて楽しかったー。{Press}";
 
@@ -387,7 +387,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19FirstConversation[] =
     "こんばんは、\r\n"
-    "{Player}さん。{Press}今日も、お仕事おつかれさま。{Press}";
+    "{PlayerName}さん。{Press}今日も、お仕事おつかれさま。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19RepeatConversation[] =
     "こんな時間にどうしたの？{Press}";

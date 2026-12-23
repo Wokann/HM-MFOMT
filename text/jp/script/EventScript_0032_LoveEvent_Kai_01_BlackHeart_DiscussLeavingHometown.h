@@ -1,17 +1,17 @@
 const char gText_LoveEvent_Kai_01_BlackHeart_Kai_RecognizesNewFarmer[] =
     "やぁ。あの牧場にきた人って、\r\n"
     "君だったんだ。\r\n"
-    "{Player}って言うんだ～。{Press}\p"
+    "{PlayerName}って言うんだ～。{Press}\p"
     "オレはカイ。\r\n"
     "ここで海の家を開いてるんだ。\r\n"
     "よろしくね。{Press}";
 
 const char gText_LoveEvent_Kai_01_BlackHeart_Kai_GreetsReturningPlayer[] =
-    "あっ、{Player}。元気？\r\n"
+    "あっ、{PlayerName}。元気？\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Kai_01_BlackHeart_Kai_SaysPeopleLeaveForReasons[] =
-    "事情あって{Player}は親と\r\n"
+    "事情あって{PlayerName}は親と\r\n"
     "暮らしてないんだよな～？{Press}";
 
 const char gText_LoveEvent_Kai_01_BlackHeart_Kai_AsksOpinionOfRunaway[] =
@@ -29,7 +29,7 @@ const char gText_LoveEvent_Kai_01_BlackHeart_Kai_AcknowledgesHarshOpinion[] =
     "そっかぁ…{Press}";
 
 const char gText_LoveEvent_Kai_01_BlackHeart_Kai_ExplainsLeavingHometown[] =
-    "オレも一応{Player}\r\n"
+    "オレも一応{PlayerName}\r\n"
     "と一緒で訳ありなんだからな！{Press}\p"
     "結構、勝手な事情かもしれない\r\n"
     "けど…{Press}";

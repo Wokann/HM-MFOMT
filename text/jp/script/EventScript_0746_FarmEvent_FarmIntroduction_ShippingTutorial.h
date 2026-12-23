@@ -1,5 +1,5 @@
 const char gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsBasicControls[] =
-    "やぁ。{Player}くん、\r\n"
+    "やぁ。{PlayerName}くん、\r\n"
     "おはよう。{Press}\p"
     "牧場生活は初めてだろうから\r\n"
     "基本的なことを\r\n"

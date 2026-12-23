@@ -19,11 +19,11 @@ const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_YourBirthday
     "Your birthday";
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 #ifdef UNIFY_REGIONS
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_ChoiceChildBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 #endif
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NoWhyWouldItBeYour[] =
@@ -37,7 +37,7 @@ const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_CorrectLetsG
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NoWhyWouldItBeBaby[] =
     "No. Why would it be\r\n"
-    "{Baby}'s birthday?\r\n"
+    "{ChildName}'s birthday?\r\n"
     "{Press}";
 
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NoWhyWouldItBeOur[] =

@@ -19,11 +19,11 @@ const char gText_NPCEvent_Won_FamilyCelebrationChoice_YourBirthday[] =
     "ホアンさんの誕生日ある";
 
 const char gText_NPCEvent_Won_FamilyCelebrationChoice_BabySBirthday[] =
-    "{Baby}の誕生日ある";
+    "{ChildName}の誕生日ある";
 
 const char gText_NPCEvent_Won_FamilyCelebrationChoice_NoWhyWouldItBeYour[] =
     "違うある。\r\n"
-    "何か{NickName}さんの誕生日\r\n"
+    "何か{PlayerNickname}さんの誕生日\r\n"
     "あるか。{Press}";
 
 const char gText_NPCEvent_Won_FamilyCelebrationChoice_NoWhyWouldItBeMy[] =

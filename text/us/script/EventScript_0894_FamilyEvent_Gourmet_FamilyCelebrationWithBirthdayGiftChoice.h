@@ -20,7 +20,7 @@ const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_Gou
     "Gourmet's birthday";
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_Anniversary[] =
     "Anniversary";
@@ -54,7 +54,7 @@ const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_NoH
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_NoHuhYouDontRememberBaby[] =
     "No. Huh...\r\n"
     "You don't remember\r\n"
-    "{Baby}'s birthday?{Press}";
+    "{ChildName}'s birthday?{Press}";
 
 const char gText_FamilyEvent_Gourmet_FamilyCelebrationWithBirthdayGiftChoice_NoHuhRetYouDontRemember[] =
 #ifdef BUGFIX

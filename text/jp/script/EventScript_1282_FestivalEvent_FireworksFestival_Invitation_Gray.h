@@ -23,6 +23,6 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Gray_GrayAcceptsWatc
     "え？　あ…　いいよ。{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Gray_NickNameItsStartingVerySoonIm[] =
-    "{NickName}。\r\n"
+    "{PlayerNickname}。\r\n"
     "もうすぐ始まるよ。\r\n"
     "楽しみだな。{Press}";

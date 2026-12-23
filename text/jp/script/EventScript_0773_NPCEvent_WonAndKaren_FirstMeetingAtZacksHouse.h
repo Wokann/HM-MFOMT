@@ -56,7 +56,7 @@ const char gText_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_WonInvitesKarenTo
     "いいあるよ。{Press}";
 
 const char gText_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_WonOrdersPlayerOutOfWay[] =
-    "{Player}！\r\n"
+    "{PlayerName}！\r\n"
     "ジャマある。\r\n"
     "そこをどくあるよ！{Press}";
 

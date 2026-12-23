@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_ElliGreetsPlayer[] =
-    "Hi, {Player}!{Press}";
+    "Hi, {PlayerName}!{Press}";
 
 const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_StuGreetsPlayerEnthusiastically[] =
     "Yeah, my big sister!{Press}";

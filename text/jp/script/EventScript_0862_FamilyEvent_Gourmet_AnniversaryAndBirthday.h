@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Gourmet_AnniversaryAndBirthday_GoodMorningNickNameDoYouRemember[] =
     "おはようございます。\r\n"
-    "{NickName}さん、今日は\r\n"
+    "{PlayerNickname}さん、今日は\r\n"
     "何の日か覚えていますか？{Press}";
 
 const char gText_FamilyEvent_Gourmet_AnniversaryAndBirthday_GourmetsBirthday[] =

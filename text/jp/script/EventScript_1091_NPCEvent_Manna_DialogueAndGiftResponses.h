@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction[] =
     "あらら、はじめて見る人よね？\r\n"
     "もしかして…\r\n"
-    "{Player}さん？\r\n"
+    "{PlayerName}さん？\r\n"
     "ああ、やっぱり！\r\n"
     "トーマスさんから、今度新しい\r\n"
     "住人が来るからって聞いて名前\r\n"
@@ -232,7 +232,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_CommentsOnBlueFeather[]
     "ゃべらないわよね。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDialogue[] =
-    "{Player}さん、聞いてよ。\r\n"
+    "{PlayerName}さん、聞いてよ。\r\n"
     "うちのむすめが週に一回、自分\r\n"
     "から連絡をくれるようになった\r\n"
     "のよ。\r\n"
@@ -245,7 +245,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDi
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarriedCliffAfterChildbirthFirstConversationPart1[] =
     "あらあら、こんにちは。\r\n"
-    "{Baby}ちゃんはどうして\r\n"
+    "{ChildName}ちゃんはどうして\r\n"
     "るのかしら。\r\n"
     "あなた結構放任らしいわね。\r\n"
     "親がいなくても子は育つとか思\r\n"
@@ -261,12 +261,12 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarr
     "いんだから。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarriedCliffAfterChildbirthFirstConversationPart3[] =
-    "{Player}さんは大丈夫よ。\r\n"
+    "{PlayerName}さんは大丈夫よ。\r\n"
     "夫がクリフなんだから\r\n"
-    "{Baby}ちゃんもきっと幸\r\n"
+    "{ChildName}ちゃんもきっと幸\r\n"
     "せになれるはずよ。\r\n"
     "これからもクリフをお願いね。\r\n"
-    "もちろん{Baby}ちゃん\r\n"
+    "もちろん{ChildName}ちゃん\r\n"
     "もね。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarriedCliffAfterChildbirthRepeatConversation[] =
@@ -287,7 +287,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarr
     "と話していたの。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarriedCliffBeforeChildbirthFirstConversationPart3[] =
-    "さすがに{Player}さんの前\r\n"
+    "さすがに{PlayerName}さんの前\r\n"
     "ではいろいろな面を見せてるで\r\n"
     "しょ。ケンカとかはしてるの？\r\n"
     "しないに越したことはないけど\r\n"
@@ -301,7 +301,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarr
     "{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownAfternoonConversation[] =
-    "あら、{Player}さん、\r\n"
+    "あら、{PlayerName}さん、\r\n"
     "こんにちは。\r\n"
     "どう？牧場の方は………\r\n"
     "ととと…\r\n"
@@ -352,13 +352,13 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownEveningCon
     "ないわ。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversation[] =
-    "ああら、{Player}さん、\r\n"
+    "ああら、{PlayerName}さん、\r\n"
     "はやいのね。\r\n"
     "牧場をしていると、うっかり朝\r\n"
     "寝ぼうもできないわね。\r\n"
     "えええ？\r\n"
     "たまにしてしまうですって！？\r\n"
-    "{Player}さんくらいよ、\r\n"
+    "{PlayerName}さんくらいよ、\r\n"
     "そんな…　ううん、でも、それ\r\n"
     "でいいと思うわ。\r\n"
     "あんまり気負いすぎても上手く\r\n"
@@ -366,7 +366,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversati
     "の。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversation[] =
-    "あら、{Player}さん、\r\n"
+    "あら、{PlayerName}さん、\r\n"
     "まだいたの？\r\n"
     "そうそう気負いすぎと言えば、\r\n"
     "エレンさん家のマゴのエリィち\r\n"
@@ -380,13 +380,13 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversat
     "かわいそうな子！　ユウもよく\r\n"
     "１人でないてるのよ。\r\n"
     "あの子だってかわいそう…\r\n"
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "そう思うでしょ？{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100FirstConversation[] =
     "あら、どうも。\r\n"
     "あまり話したこともない\r\n"
-    "{Player}さんにこんな話を\r\n"
+    "{PlayerName}さんにこんな話を\r\n"
     "するのも何だけど、わたしのむ\r\n"
     "すめがね、この町を出ていっち\r\n"
     "ゃったのよ。\r\n"
@@ -406,14 +406,14 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "およめに行ったのならともかく\r\n"
     "………\r\n"
     "そういえば、\r\n"
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "１人でここに来たのよねぇ。\r\n"
     "ねぇ、いったいどうしてなの…{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100FirstConversation[] =
-    "あらぁ、{Player}さん！\r\n"
+    "あらぁ、{PlayerName}さん！\r\n"
     "そうだわ、\r\n"
-    "ねぇ、{Player}さんって、\r\n"
+    "ねぇ、{PlayerName}さんって、\r\n"
     "カイとはよく話したりするの？\r\n"
     "カイがこの町にやってきたのは\r\n"
     "まだカイが１０代のころだった\r\n"
@@ -440,7 +440,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "は持ってるからねぇ。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100GreetingBeforeJoannaEstrangementStory[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "どう牧場の方は？\r\n"
     "牧場と言えば、ヨーデル牧場の\r\n"
     "むすめさんもウチのむすめとい\r\n"
@@ -479,12 +479,12 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "ものねぇ！{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100GreetingBeforeRodAbsenceStory[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "どう牧場の方は？\r\n";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RodAbsenceStory[] =
     "そうそう、そういえば、\r\n"
-    "{Player}さんはロッドの事\r\n"
+    "{PlayerName}さんはロッドの事\r\n"
     "を知らないのよね。\r\n"
     "リリアのだんななんだけど、出\r\n"
     "荷業者のザクをこの町に連てき\r\n"
@@ -516,7 +516,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "しないようにしてるの。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseFirstConversation[] =
-    "あら、{Player}さん、\r\n"
+    "あら、{PlayerName}さん、\r\n"
     "こんにちは。\r\n"
     "今ね、アンナと話してたところ\r\n"
     "なの。アンナがここに来る前に\r\n"
@@ -559,7 +559,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstCo
     "こんな話を聞いたことが…{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipRepeatConversation[] =
-    "あら、{Player}さん、\r\n"
+    "あら、{PlayerName}さん、\r\n"
     "こんにちは。\r\n"
     "なにかおもしろい話、ある\r\n"
     "かしら？{Press}";
@@ -586,11 +586,11 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGo
     "も行っちゃえばいいのよね。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffAfterChildbirthFirstConversation[] =
-    "あらあら、{Player}さん。\r\n"
-    "{Baby}ちゃんは寝てるの\r\n"
+    "あらあら、{PlayerName}さん。\r\n"
+    "{ChildName}ちゃんは寝てるの\r\n"
     "かしら？\r\n"
     "もっと大きくなったら\r\n"
-    "{Baby}ちゃんもここで一\r\n"
+    "{ChildName}ちゃんもここで一\r\n"
     "緒に食事できるわね。\r\n"
     "最近、クリフったらいい顔つき\r\n"
     "になったと思わない？\r\n"
@@ -601,20 +601,20 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffAf
     "にね。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffAfterChildbirthRepeatConversation[] =
-    "{Baby}ちゃんが生まれた\r\n"
+    "{ChildName}ちゃんが生まれた\r\n"
     "ってことは私おばあちゃんなの\r\n"
     "ね。不思議な感覚だわ。\r\n"
     "え？\r\n"
     "血のつながりはないんじゃない\r\n"
     "かって？\r\n"
-    "私は{Player}さんも\r\n"
-    "{Baby}も本当の家族だと\r\n"
+    "私は{PlayerName}さんも\r\n"
+    "{ChildName}も本当の家族だと\r\n"
     "思ってるのよ。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffBeforeChildbirthFirstConversation[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "仕事の途中かしら。\r\n"
-    "{Player}さんもよかったら\r\n"
+    "{PlayerName}さんもよかったら\r\n"
     "一緒にどう？\r\n"
     "牧場が忙しいのもわかるけどた\r\n"
     "まにはゆっくりと家族で過ごす\r\n"
@@ -622,7 +622,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffBe
     "無理にとは言わないけどね。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffBeforeChildbirthRepeatConversation[] =
-    "私は{Player}さんも娘のよ\r\n"
+    "私は{PlayerName}さんも娘のよ\r\n"
     "うに思ってるのよ。\r\n"
     "私にはもう一人娘がいるけど\r\n"
     "もし帰ってきたら仲良くして\r\n"
@@ -630,7 +630,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffBe
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentFirstConversation[] =
     "こんにちは、\r\n"
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "クリフが来るようになってから\r\n"
     "土曜は宿屋でみんないっしょに\r\n"
     "食事をすることにしたのよ。\r\n"
@@ -651,17 +651,17 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentRepea
     "わいくてしかたないのよね。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchPlayerMarriedCliffAfterChildbirthFirstConversation[] =
-    "あら、{Player}さんもきて\r\n"
-    "たの？{Baby}ちゃんは？\r\n"
+    "あら、{PlayerName}さんもきて\r\n"
+    "たの？{ChildName}ちゃんは？\r\n"
     "元気なら何よりだわ。\r\n"
     "子供は元気が一番よね。\r\n"
-    "{Baby}ちゃんもいずれ\r\n"
+    "{ChildName}ちゃんもいずれ\r\n"
     "ここにつれてらっしゃいよ。\r\n"
     "カーターさんもクリフの子供が\r\n"
     "見たいって言ってたわよ。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchPlayerMarriedCliffAfterChildbirthRepeatConversation[] =
-    "{Baby}ちゃんが生まれて\r\n"
+    "{ChildName}ちゃんが生まれて\r\n"
     "からデュークも私もケンカが少\r\n"
     "なくなったのよ。\r\n"
     "とげとげしたものが丸くなった\r\n"
@@ -676,7 +676,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchPlayerMarriedClif
     "には毎週かかさず言ってるの。\r\n"
     "何回か彼の話を聞いたけど面白\r\n"
     "いわね、あの人。\r\n"
-    "{Player}さんも聞いたこと\r\n"
+    "{PlayerName}さんも聞いたこと\r\n"
     "あるんでしょ？\r\n"
     "教会って神父さんによってだい\r\n"
     "ぶ違うのね。{Press}";

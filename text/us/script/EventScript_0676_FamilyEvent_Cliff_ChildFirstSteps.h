@@ -3,7 +3,7 @@ const char gText_FamilyEvent_Cliff_ChildFirstSteps_ComeHereAndTakeALook[] =
     "look.{Press}";
 
 const char gText_FamilyEvent_Cliff_ChildFirstSteps_BabyShowMommyWhatYouJust[] =
-    "{Baby}, show Mommy\r\n"
+    "{ChildName}, show Mommy\r\n"
     "what you just did.\r\n"
     "Come, this way.{Press}";
 

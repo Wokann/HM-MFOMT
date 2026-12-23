@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_OpeningQuestion[] =
-    "おはよう♡　{NickName}。\r\n"
+    "おはよう♡　{PlayerNickname}。\r\n"
     "今日は何の日か覚えてる？{Press}";
 
 const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_SpouseBirthdayChoice[] =
@@ -17,11 +17,11 @@ const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_IncorrectSpouseBi
     "はこだわらない方なんだけど、{Press}\p"
     "やっぱ特別なことは祝うべきか\r\n"
     "なって思ってたんだけどな～。{Press}\p"
-    "{NickName}はそういうの気に\r\n"
+    "{PlayerNickname}はそういうの気に\r\n"
     "しないほうだったんだ。{Press}";
 
 const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse[] =
-    "さすが、{NickName}。\r\n"
+    "さすが、{PlayerNickname}。\r\n"
     "ちゃんと覚えてたんだ～。プレ\r\n"
     "ゼント買ったからもらってよ。{Press}";
 
@@ -46,6 +46,6 @@ const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_HandsOccupiedDefe
     "手に持ってる物しまってよ。{Press}";
 
 const char gText_FamilyEvent_Kai_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse[] =
-    "{NickName}の誕生日？\r\n"
+    "{PlayerNickname}の誕生日？\r\n"
     "もう～。オレだけ楽しみにして\r\n"
     "たなんてばかみたいじゃん。{Press}";

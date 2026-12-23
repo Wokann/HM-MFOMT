@@ -76,7 +76,7 @@ const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_KappaLeave
     "リュックに入れておく。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonFindsPlayerSleeping[] =
-    "{NickName}さんは、\r\n"
+    "{PlayerNickname}さんは、\r\n"
     "寝てるあるね。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonRucksackFull[] =
@@ -90,13 +90,13 @@ const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonLeavesG
     "リュックの中に入れるある。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetFindsPlayerSleeping[] =
-    "{NickName}さんは、寝ている\r\n"
+    "{PlayerNickname}さんは、寝ている\r\n"
     "みたいですねぇ。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetRucksackFull[] =
     "今日は春の感謝祭なので\r\n"
     "クッキーを作ったのですが…{Press}\p"
-    "{NickName}さんのリュックは\r\n"
+    "{PlayerNickname}さんのリュックは\r\n"
     "いっぱいですねぇ…{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetLeavesGift[] =

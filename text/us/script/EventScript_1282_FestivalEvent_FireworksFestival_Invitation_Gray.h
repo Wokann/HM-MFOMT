@@ -23,6 +23,6 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Gray_GrayAcceptsWatc
     "Really? Oh, Okay...{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Gray_NickNameItsStartingVerySoonIm[] =
-    "{NickName}. It's\r\n"
+    "{PlayerNickname}. It's\r\n"
     "starting very soon.\r\n"
     "I'm so excited.{Press}";

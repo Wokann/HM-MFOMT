@@ -11,7 +11,7 @@ const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_IAlwaysLo
     "でもやっぱりくやしいわよね。{Press}";
 
 const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingToBetOnYou[] =
-    "あら、{Player}さん！\r\n"
+    "あら、{PlayerName}さん！\r\n"
     "出るんでしょう！\r\n"
     "もちろんわたしは、\r\n"
     "あなたのチケットを買うわよ！\r\n"
@@ -20,6 +20,6 @@ const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingTo
     "出ていれば、どのチケットを\r\n"
     "買えばいいかも分かるのに。\r\n"
     "ああ、ううん。\r\n"
-    "{Player}さんに\r\n"
+    "{PlayerName}さんに\r\n"
     "期待しているから\r\n"
     "買うのよ、もちろん。{Press}";

@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Kai_ChildInjury_HeyNickNameWakeUp[] =
-    "おい！　{NickName}。\r\n"
+    "おい！　{PlayerNickname}。\r\n"
     "起きてくれよ！{Press}";
 
 const char gText_FamilyEvent_Kai_ChildInjury_BabyFellFromTheBedI[] =
-    "今朝起きたら、{Baby}が\r\n"
+    "今朝起きたら、{ChildName}が\r\n"
     "ベッドから落ちてケガしてたん\r\n"
     "だ！{Press}\p"
     "こういう時はどうすればいいん\r\n"
@@ -20,13 +20,13 @@ const char gText_FamilyEvent_Kai_ChildInjury_TakeHerToTheClinic[] =
 
 const char gText_FamilyEvent_Kai_ChildInjury_AreYouSeriousBabyIsHurt[] =
     "何言ってんだよ！\r\n"
-    "{Baby}がケガしたん\r\n"
+    "{ChildName}がケガしたん\r\n"
     "だぜ？{Press}";
 
 const char gText_FamilyEvent_Kai_ChildInjury_IllTakeHerToTheDoctor[] =
     "今から病院に行って来る！\r\n"
     "開いてなくても頼んでみるし！\r\n"
-    "{Baby}大丈夫だからな。{Press}";
+    "{ChildName}大丈夫だからな。{Press}";
 
 const char gText_FamilyEvent_Kai_ChildInjury_ShesFineNoBrokenBonesJust[] =
     "大丈夫だ、かすり傷だよ。\r\n"
@@ -42,7 +42,7 @@ const char gText_FamilyEvent_Kai_ChildInjury_DontWorryButShesVeryActive[] =
 
 const char gText_FamilyEvent_Kai_ChildInjury_ThankGoodnessDidYouHearThat[] =
     "よかった～。かすり傷か～。\r\n"
-    "ごめんな、{Baby}。{Press}";
+    "ごめんな、{ChildName}。{Press}";
 
 const char gText_FamilyEvent_Kai_ChildInjury_Mama[] =
     "だぁ。{Press}";

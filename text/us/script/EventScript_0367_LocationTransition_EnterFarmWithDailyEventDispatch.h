@@ -7,16 +7,16 @@ const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_SnowstormBlo
     "to go outside.{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "Where are you going?{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_CliffRickOrGrayAsksWhereYouAreGoing[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "Where are you going?{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_DoctorAsksWhereYouAreGoing[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "Where are you going?{Press}";
 #endif
 
@@ -26,11 +26,11 @@ const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_KappaAsksWhe
 
 #ifdef UNIFY_REGIONS
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_WonAsksWhereYouAreGoing[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "Where are you going?{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_GourmetAsksWhereYouAreGoing[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "Where are you going?{Press}";
 #endif
 

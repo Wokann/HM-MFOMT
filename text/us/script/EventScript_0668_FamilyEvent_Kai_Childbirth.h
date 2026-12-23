@@ -4,7 +4,7 @@ const char gText_FamilyEvent_Kai_Childbirth_ItsTakingSoLongHowLong[] =
     "the doctor came?{Press}";
 
 const char gText_FamilyEvent_Kai_Childbirth_PlayerDontForgetToBreathe[] =
-    "{Player}, don't\r\n"
+    "{PlayerName}, don't\r\n"
     "forget to breathe!{Press}";
 
 const char gText_FamilyEvent_Kai_Childbirth_EverythingIsFine[] =
@@ -15,7 +15,7 @@ const char gText_FamilyEvent_Kai_Childbirth_FineShesInPainCantYou[] =
     "Can't you do something?{Press}";
 
 const char gText_FamilyEvent_Kai_Childbirth_PlayerPush[] =
-    "{Player}, push!{Press}";
+    "{PlayerName}, push!{Press}";
 
 const char gText_FamilyEvent_Kai_Childbirth_AlmostThere[] =
     "Almost there!{Press}";
@@ -25,7 +25,7 @@ const char gText_FamilyEvent_Kai_Childbirth_WomenAreTough[] =
 
 const char gText_FamilyEvent_Kai_Childbirth_ItsAHealthyGirlCongratulatePlayer[] =
     "It's a healthy girl!\r\n"
-    "Congratulate {Player}\r\n"
+    "Congratulate {PlayerName}\r\n"
     "right away.{Press}\p"
     "She and the baby did\r\n"
     "beautifully.{Press}";
@@ -34,7 +34,7 @@ const char gText_FamilyEvent_Kai_Childbirth_OkayThanks[] =
     "Okay, thanks.{Press}";
 
 const char gText_FamilyEvent_Kai_Childbirth_NickNameYoureAmazingSoThatsChildbirth[] =
-    "{NickName}, you're\r\n"
+    "{PlayerNickname}, you're\r\n"
     "amazing. So, that's\r\n"
     "childbirth.{Press}\p"
     "About her name, I don't\r\n"
@@ -42,13 +42,13 @@ const char gText_FamilyEvent_Kai_Childbirth_NickNameYoureAmazingSoThatsChildbirt
     "names, so you decide.{Press}";
 
 const char gText_FamilyEvent_Kai_Childbirth_BabyThatsPerfectBabyWillLove[] =
-    "{Baby}. That's\r\n"
-    "perfect! {Baby}\r\n"
+    "{ChildName}. That's\r\n"
+    "perfect! {ChildName}\r\n"
     "will love it too!{Press}\p"
     "I will work hard to take\r\n"
     "care of her!{Press}";
 
 const char gText_FamilyEvent_Kai_Childbirth_ImAMommyNowBabyThank[] =
     "I'm a mommy now!\r\n"
-    "{Baby}, thank\r\n"
+    "{ChildName}, thank\r\n"
     "you for being my baby!{Press}";

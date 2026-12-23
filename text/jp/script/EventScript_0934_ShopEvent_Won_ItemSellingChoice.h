@@ -1,9 +1,9 @@
 const char gText_ShopEvent_Won_ServiceUnlockedIntroduction[] =
-    "おぉ、{Player}さん。\r\n"
+    "おぉ、{PlayerName}さん。\r\n"
     "いらっしゃいある。{Press}\p"
     "じつはわたしの店、今日から\r\n"
     "買取も始めたある。{Press}\p"
-    "{Player}さんも売りたい物\r\n"
+    "{PlayerName}さんも売りたい物\r\n"
     "あれぱ持ってくるといいある。\r\n"
     "それたけある。{Press}";
 

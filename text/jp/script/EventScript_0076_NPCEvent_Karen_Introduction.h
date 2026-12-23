@@ -10,12 +10,12 @@ const char gText_NPCEvent_Karen_Introduction_SoYoureTheNewGirlAt[] =
     "今度、牧場に来たって人が\r\n"
     "いるって聞いたけど、\r\n"
     "あなただったのね。{Press}\p"
-    "ふーん、{Player}ちゃんっ\r\n"
+    "ふーん、{PlayerName}ちゃんっ\r\n"
     "て言うんだ。\r\n"
     "わたしはカレン。よろしくね。{Press}";
 
 const char gText_NPCEvent_Karen_Introduction_HiTherePlayerDidYouCome[] =
-    "あっ、{Player}ちゃん\r\n"
+    "あっ、{PlayerName}ちゃん\r\n"
     "じゃない。\r\n"
     "買い物にきたの？{Press}";
 

@@ -74,7 +74,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_CommentsOnBlueFeath
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeLinkIntroductionDialogue[] =
     "わたしの住んでるわすれ谷に\r\n"
-    "{Passerby1}さんって人が\r\n"
+    "{LinkPartnerPlayerName}さんって人が\r\n"
     "おるんやけど、{Press}\p"
     "すっごく釣りが上手いんよ。\r\n"
     "びっくりするで、ほんまに。{Press}";
@@ -95,7 +95,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipeRewar
     "その時はウチに泊まってや。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe01WildGrapeJuice[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "そうや、\r\n"
     "面白い料理教えたげるわ。{Press}\p"
@@ -110,7 +110,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe01Wil
     "どや、かんたんやろ？{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe02CornFlakes[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "そうや、こんな料理はどう？{Press}\p"
     "コーンフレークっていうんやけ\r\n"
@@ -126,7 +126,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe02Cor
     "とちゃうかなぁ。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe03BuckwheatChips[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "こんな料理もあるで。{Press}\p"
     "そばがきっていうんやけど、知\r\n"
@@ -142,7 +142,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe03Buc
     "で。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe04MountainStew[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "そうや、\r\n"
     "面白い料理教えたげるわ。{Press}\p"
@@ -159,7 +159,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe04Mou
     "しれんなぁ。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe05ToastedRiceCake[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "そうや、こんな料理はどう？{Press}\p"
     "焼きもちって知ってる？\r\n"
@@ -173,7 +173,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe05Toa
     "で。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe06BakedCorn[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "こんな料理もあるで。{Press}\p"
     "焼きとうもろこしって知ってる\r\n"
@@ -189,7 +189,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe06Bak
     "からやってみ。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe07TurbojoltXL[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "そうや、\r\n"
     "面白い料理教えたげるわ。{Press}\p"
@@ -204,7 +204,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe07Tur
     "試してみて。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe08VegetableJuice[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "そうや、こんな料理はどう？{Press}\p"
     "野菜ジュースって知ってる？\r\n"
@@ -219,7 +219,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe08Veg
     "おいしくなると思うで。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe09CurryBread[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "こんな料理もあるで。{Press}\p"
     "カレーパンって知ってる？\r\n"
@@ -231,7 +231,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe09Cur
     "出来るから作ったら楽しいよ。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_GameCubeRecipe10AppleSouffle[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "お料理って好き？{Press}\p"
     "そうや、\r\n"
     "面白い料理教えたげるわ。{Press}\p"
@@ -254,7 +254,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FLowFriendshipR
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FMediumFriendshipFirstConversation[] =
     "いやぁ～、\r\n"
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "元気にしてる？{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FMediumFriendshipRepeatConversation[] =
@@ -264,7 +264,7 @@ const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FMediumFriendsh
     "親切にしてくれるんよ。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FHighFriendshipFirstConversation[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "わすれ谷って知ってる？{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DialogueAndGiftResponses_Inn2FHighFriendshipRepeatConversation[] =

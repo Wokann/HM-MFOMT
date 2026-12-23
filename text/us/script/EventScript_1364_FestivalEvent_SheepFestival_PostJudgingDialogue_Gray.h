@@ -8,4 +8,4 @@ const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_IHeardYouW
 
 const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_DontSweatItPlayer[] =
     "Don't sweat it, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";

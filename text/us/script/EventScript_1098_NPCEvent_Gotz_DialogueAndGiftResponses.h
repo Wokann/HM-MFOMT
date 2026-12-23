@@ -95,7 +95,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_BlueFeatherAdviceAboutPr
     "protecting your family.{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GameCubeLinkEquipmentQualityReport[] =
-    "I heard {Place2}\r\n"
+    "I heard {LinkPartnerFarmName}\r\n"
     "Farm has nice buildings.\r\n"
     "{Press}\p"
     "I want to see it.{Press}";
@@ -124,7 +124,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseClosedHoursRepe
     "not about work.{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenLowFriendshipFirstConversationGreeting[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "Don't mind me.\r\n"
     "I'm rude to everyone.{Press}";
 
@@ -184,7 +184,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshi
     "I'd be out of work!{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipFirstConversationEncouragesPlayer[] =
-    "Yo, {Player}.\r\n"
+    "Yo, {PlayerName}.\r\n"
     "How is work?{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipRepeatConversationEncouragesFarmExpansion[] =
@@ -192,7 +192,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendsh
     "farm bigger.{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventFirstConversationEnjoysSummit[] =
-    "Yo, {Player}.\r\n"
+    "Yo, {PlayerName}.\r\n"
     "Do you like it here?{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventRepeatConversationRecallsLostFamily[] =
@@ -204,11 +204,11 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPa
     "It's dangerous.{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventRepeatConversationWarnsPlayerToBeCareful[] =
-    "{Player}, you be\r\n"
+    "{PlayerName}, you be\r\n"
     "careful too.{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventFirstConversationGreeting[] =
-    "Mmmm... Oh, {Player}.{Press}";
+    "Mmmm... Oh, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventRepeatConversationWarnsAboutNightfall[] =
     "Go home before it gets\r\n"

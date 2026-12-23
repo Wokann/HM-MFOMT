@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Rick_AnniversaryDateDialogueChoice_OpeningQuestion[] =
-    "Good morning, {NickName}.\r\n"
+    "Good morning, {PlayerNickname}.\r\n"
     "I'm so excited!\r\n"
     "Remember what today is?{Press}";
 
@@ -31,7 +31,7 @@ const char gText_FamilyEvent_Rick_AnniversaryDateDialogueChoice_CorrectAnniversa
     "bought you a gift.{Press}";
 
 const char gText_FamilyEvent_Rick_AnniversaryDateDialogueChoice_AnniversaryGiftDelivery[] =
-    "Here you go, {NickName}.{Press}";
+    "Here you go, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Rick_AnniversaryDateDialogueChoice_RingObtained[] =
     "Got a ring.\r\n"

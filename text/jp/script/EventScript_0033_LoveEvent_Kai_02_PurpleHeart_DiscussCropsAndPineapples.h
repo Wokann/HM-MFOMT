@@ -2,17 +2,17 @@ const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_WelcomesPlayer[] =
     "いらっしゃい！{Press}";
 
 const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_AsksAboutFarm[] =
-    "あれ？　{Player}じゃん。\r\n"
+    "あれ？　{PlayerName}じゃん。\r\n"
     "牧場頑張ってる？{Press}";
 
 const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_EnjoysSeeingPlayerWork[] =
     "そっか。\r\n"
-    "{Player}が頑張ってると\r\n"
+    "{PlayerName}が頑張ってると\r\n"
     "オレも頑張れる気がするんだ。{Press}\p"
     "な～んてな。{Press}";
 
 const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_AsksCurrentCrops[] =
-    "ところでさ、{Player}は、\r\n"
+    "ところでさ、{PlayerName}は、\r\n"
     "今何か作物育ててる？{Press}";
 
 const char gText_LoveEvent_Kai_02_PurpleHeart_ChoicePinkCatFlowers[] =
@@ -51,7 +51,7 @@ const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_OffersFarmHelp[] =
 
 const char gText_LoveEvent_Kai_02_PurpleHeart_Kai_ChidesNoPlanting[] =
     "おいおい、作物育てるのが\r\n"
-    "{Player}の仕事だろ？{Press}\p"
+    "{PlayerName}の仕事だろ？{Press}\p"
     "大丈夫かよ。\r\n"
     "ちゃんと仕事しろよ。{Press}";
 

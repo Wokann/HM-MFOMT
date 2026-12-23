@@ -12,19 +12,19 @@
 # {Press}\r\n = wait for input, then scroll the text window by one line and return the cursor to the left margin
 # {Press}\p = wait for input, then advance to the next text page
 
-FF21={Player}
-FF22={Horse}
-FF23={Dog}
-FF24={Place1}
+FF21={PlayerName}
+FF22={HorseName}
+FF23={DogName}
+FF24={FarmName}
 FF25={Var1}
 FF26={Var2}
 FF27={Var3}
 FF28={Var4}
-FF29={NickName}
-FF2A={Baby}
-FF2B={Place2}
-FF2C={Passerby1}
-FF2D={Passerby2}
+FF29={PlayerNickname}
+FF2A={ChildName}
+FF2B={LinkPartnerFarmName}
+FF2C={LinkPartnerPlayerName}
+FF2D={LinkPartnerChildName}
 
 # char
 20= 

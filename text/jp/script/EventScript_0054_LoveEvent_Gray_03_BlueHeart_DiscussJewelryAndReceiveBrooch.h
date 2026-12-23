@@ -1,6 +1,6 @@
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayGreetsPlayer[] =
     "やぁ、\r\n"
-    "…{Player}さん。{Press}";
+    "…{PlayerName}さん。{Press}";
 
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayMentionsSaibarasScolding[] =
     "今日もまたじいさんに怒られた\r\n"
@@ -9,13 +9,13 @@ const char gText_LoveEvent_Gray_03_BlueHeart_GrayMentionsSaibarasScolding[] =
     "やっと俺にも職人としての自覚\r\n"
     "みたいなものがうまれてきたの\r\n"
     "かもしれない。{Press}\p"
-    "今日は{Player}さんに\r\n"
+    "今日は{PlayerName}さんに\r\n"
     "おりいって聞きたいことがある\r\n"
     "んだ。{Press}";
 
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayAsksIfPlayerLikesJewelry[] =
     "あの…　{Press}\p"
-    "{Player}さんは、いつも\r\n"
+    "{PlayerName}さんは、いつも\r\n"
     "何も着けてないみたいだけど、\r\n"
     "おしゃれには興味とかないの？{Press}";
 
@@ -27,7 +27,7 @@ const char gText_LoveEvent_Gray_03_BlueHeart_ChoiceDislikeJewelry[] =
 
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayUnderstandsModerateInterest[] =
     "そうなんだ。\r\n"
-    "やっぱり、{Player}さんも\r\n"
+    "やっぱり、{PlayerName}さんも\r\n"
     "女の子だね。{Press}";
 
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayClarifiesJewelryQuestion[] =
@@ -43,7 +43,7 @@ const char gText_LoveEvent_Gray_03_BlueHeart_GrayRelievedPlayerIsNotUpset[] =
 
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayIntroducesHandmadeGift[] =
     "今日、ここにきたのは\r\n"
-    "{Player}さんに渡したい\r\n"
+    "{PlayerName}さんに渡したい\r\n"
     "ものがあるからなんだ。{Press}";
 
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayOffersBrooch[] =
@@ -56,7 +56,7 @@ const char gText_LoveEvent_Gray_03_BlueHeart_GrayExplainsHeMadeBrooch[] =
     "まだ、じいさんほどうまくない\r\n"
     "けど、これぐらいのものは作れ\r\n"
     "るようになったよ。{Press}\p"
-    "出来たらまず{Player}さん\r\n"
+    "出来たらまず{PlayerName}さん\r\n"
     "にあげようって決めてたんだ。{Press}";
 
 const char gText_LoveEvent_Gray_03_BlueHeart_GrayExplainsReasonForQuestion[] =

@@ -1,14 +1,14 @@
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_HiPlayer[] =
-    "Hi, {Player}!{Press}";
+    "Hi, {PlayerName}!{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_KarenWasAfraidYouWouldntCome[] =
     "Karen was afraid you\r\n"
     "wouldn't come, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_WhatDoYouMeanKarenWas[] =
     "What do you mean, Karen was\r\n"
-    "afraid {Player}\r\n"
+    "afraid {PlayerName}\r\n"
     "wouldn't come?{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_Hesitates[] =

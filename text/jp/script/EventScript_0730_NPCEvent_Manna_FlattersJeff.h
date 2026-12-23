@@ -4,16 +4,16 @@ const char gText_NPCEvent_Manna_FlattersJeff_JeffGreetsPlayerAtCounter[] =
 
 const char gText_NPCEvent_Manna_FlattersJeff_MannaGreetsPlayer[] =
     "あら、\r\n"
-    "{Player}さんじゃない。{Press}";
+    "{PlayerName}さんじゃない。{Press}";
 
 const char gText_NPCEvent_Manna_FlattersJeff_MannaExplainsShoppingAndDinnerErrand[] =
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "お買い物？\r\n"
     "わたし？\r\n"
     "わたしはサーシャとおしゃべり\r\n"
     "しにきたついでに\r\n"
     "お買い物しようと思ってね。\r\n"
-    "{Player}さんは何を買いに\r\n"
+    "{PlayerName}さんは何を買いに\r\n"
     "きたの？\r\n"
     "そう、決めてないの。\r\n"
     "わたしは晩ご飯につかうものを\r\n"

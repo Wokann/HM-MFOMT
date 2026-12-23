@@ -33,10 +33,10 @@ const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_ChoiceCustomN
     "Other";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_DefaultPlayerName[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetConfirmsNickname[] =
-    "{NickName}?\r\n"
+    "{PlayerNickname}?\r\n"
     "Okay.{Press}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetRequestsCustomNickname[] =
@@ -44,7 +44,7 @@ const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetReques
     "called?{Press}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetExplainsContinuingWorkAfterMarriage[] =
-    "{NickName}.\r\n"
+    "{PlayerNickname}.\r\n"
     "I will keep working as a\r\n"
     "food critique around the{Press}\p"
     "world, so I won't be able\r\n"
@@ -54,7 +54,7 @@ const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetExplai
     "but please understand.{Press}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_GourmetThanksPlayer[] =
-    "Thank you, {NickName}.{Press}";
+    "Thank you, {PlayerNickname}.{Press}";
 
 const char gText_WeddingEvent_Gourmet_CeremonyAndNicknameSelection_PlayerAnticipatesMarriedLifeStartingTomorrow[] =
     "Okay, our new life\r\n"

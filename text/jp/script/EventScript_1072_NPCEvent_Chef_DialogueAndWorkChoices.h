@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_Introduction[] =
     "はじめましてなの。\r\n"
-    "{Player}っていうの？{Press}\p"
+    "{PlayerName}っていうの？{Press}\p"
     "ボクはシェフネンっていうの。\r\n"
     "よろしくなの。{Press}";
 
@@ -104,12 +104,12 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship051To100Fi
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTea[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}は\r\n"
+    "{PlayerName}は\r\n"
     "お茶会が好きなの？{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}が来るなら、\r\n"
+    "{PlayerName}が来るなら、\r\n"
     "毎日やりたいくらいなの！{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationLikesSpringForTeaParties[] =
@@ -137,10 +137,10 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship051To10
     "よく来てくれたの。{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationHappyPlayerVisited[] =
-    "わぁ、{Player}なの～。{Press}";
+    "わぁ、{PlayerName}なの～。{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationFeelsHappyAroundPlayer[] =
-    "そろそろ{Player}が\r\n"
+    "そろそろ{PlayerName}が\r\n"
     "来るころかな～って\r\n"
     "思ってたの～！{Press}";
 
@@ -148,14 +148,14 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship000To05
     "ボクはお料理が好きなの。{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationAsksIfPlayerLikesCooking[] =
-    "{Player}はお料理するの？{Press}";
+    "{PlayerName}はお料理するの？{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationChoosesWhatToCook[] =
     "今日の料理は何にしようか\r\n"
     "考えてたの。{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationOffersCookingHelp[] =
-    "{Player}のお手伝いが\r\n"
+    "{PlayerName}のお手伝いが\r\n"
     "したいの～。{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_InteractionPrompt[] =

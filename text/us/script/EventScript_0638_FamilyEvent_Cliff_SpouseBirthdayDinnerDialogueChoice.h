@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_CliffsBirt
     "Cliff's birthday";
 
 const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "Anniversary";
@@ -43,7 +43,7 @@ const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_IHopeWeCan
 
 const char gText_FamilyEvent_Cliff_SpouseBirthdayDinnerDialogueChoice_HowCanYouMixItUp[] =
     "How can you mix it up with\r\n"
-    "{Baby}'s birthday?{Press}\p"
+    "{ChildName}'s birthday?{Press}\p"
     "Not only you forgot about\r\n"
     "my birthday, but you don't\r\n"
     "remember our child's?{Press}";

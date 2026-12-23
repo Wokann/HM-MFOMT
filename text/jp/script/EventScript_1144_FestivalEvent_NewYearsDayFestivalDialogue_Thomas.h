@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_NewYearsDayFestivalDialogue_Thomas[] =
-    "やぁやぁ、{Player}くん。\r\n"
+    "やぁやぁ、{PlayerName}くん。\r\n"
     "キミもおもちを食べにきたの\r\n"
     "かい？{Press}\p"
     "わたしも、おもちには目が\r\n"

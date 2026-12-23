@@ -27,6 +27,6 @@ const char gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_Harri
     "with someone else.\r\n"
     "But, now I know to give up\r\n"
     "on her. Thanks again,{Press}\p"
-    "{Player}. \r\n"
+    "{PlayerName}. \r\n"
     "Don't forget to lock your\r\n"
     "doors at night.{Press}";

@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Gray_AnniversaryDateDialogueChoice_OpeningQuestion[] =
-    "おはよう、{NickName}。\r\n"
+    "おはよう、{PlayerNickname}。\r\n"
     "…あの、\r\n"
     "…今日何の日か知ってる？{Press}";
 
@@ -30,7 +30,7 @@ const char gText_FamilyEvent_Gray_AnniversaryDateDialogueChoice_CorrectAnniversa
 
 const char gText_FamilyEvent_Gray_AnniversaryDateDialogueChoice_AnniversaryGiftDelivery[] =
     "これからもよろしくな、\r\n"
-    "{NickName}。{Press}";
+    "{PlayerNickname}。{Press}";
 
 const char gText_FamilyEvent_Gray_AnniversaryDateDialogueChoice_RingObtained[] =
     "指輪をもらった。\r\n"
@@ -50,7 +50,7 @@ const char gText_FamilyEvent_Gray_AnniversaryDateDialogueChoice_HandsOccupiedDef
     "手に持ってる物しまって。{Press}";
 
 const char gText_FamilyEvent_Gray_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse[] =
-    "{NickName}の誕生日？\r\n"
+    "{PlayerNickname}の誕生日？\r\n"
     "違うよ！{Press}\p"
     "自分の誕生日と結婚記念日の違\r\n"
     "いの違いもわかんないのかよ！{Press}";

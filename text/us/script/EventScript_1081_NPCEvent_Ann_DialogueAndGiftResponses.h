@@ -4,7 +4,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_Introduction[] =
     "the farm, huh?{Press}\p"
     "And I thought you were \r\n"
     "a guest!{Press}\p"
-    "Your name is {Player}?\r\n"
+    "Your name is {PlayerName}?\r\n"
     "I'm Ann.{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_BirthdayGiftAcknowledgement[] =
@@ -127,7 +127,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightDeclineRespons
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
-    "Welcome, {Player}.{Press}\p"
+    "Welcome, {PlayerName}.{Press}\p"
     "We close at 5, so I'll\r\n"
     "see you then.{Press}";
 
@@ -137,7 +137,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeat
     "today off, you see.{Press}";
 #else
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
-    "Welcome, {Player}.{Press}\p"
+    "Welcome, {PlayerName}.{Press}\p"
     "We close at 5, so I'll\r\n"
     "see you then.{Press}";
 
@@ -148,7 +148,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeat
 #endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0To24FirstConversation[] =
-    "Welcome, {Player}.\r\n"
+    "Welcome, {PlayerName}.\r\n"
     "Take your time.{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0To24RepeatConversation[] =
@@ -157,7 +157,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0
     "all because of Cliff.{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship25To49FirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Welcome.{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship25To49RepeatConversation[] =
@@ -166,7 +166,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship2
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship50To74FirstConversation[] =
     "How are you coming on the\r\n"
-    "farm, {Player}?{Press}";
+    "farm, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship50To74RepeatConversation[] =
     "Cliff says he thinks of me\r\n"
@@ -174,7 +174,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship5
     "...That makes me sad.{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship75To199FirstConversation[] =
-    "Welcome, {Player}.{Press}";
+    "Welcome, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship75To99RepeatConversation[] =
     "Listen to this! I got into\r\n"
@@ -193,7 +193,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship1
     "feel left out!{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreFirstConversation[] =
-    "Welcome, {Player}.\r\n"
+    "Welcome, {PlayerName}.\r\n"
 #ifdef BUGFIX
     "How are you?{Press}";
 #else
@@ -201,7 +201,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship2
 #endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreRepeatConversation[] =
-    "Hey, {Player}, do \r\n"
+    "Hey, {PlayerName}, do \r\n"
     "you think Cliff is really\r\n"
     "happy right now?{Press}\p"
 #ifdef BUGFIX
@@ -239,7 +239,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersD
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowFriendshipFirstConversation[] =
     "Have you adjusted to married\r\n"
-    "life, {Player}?{Press}";
+    "life, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowFriendshipRepeatConversation[] =
     "What is it like to have\r\n"
@@ -249,14 +249,14 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowF
     "definitely nice, isn't it?{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnMediumFriendshipFirstConversation[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "How's your hubby?{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnMediumFriendshipRepeatConversation[] =
     "Tell her hi for me!{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnHighFriendshipFirstConversation[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "You look like you're doing\r\n"
     "a good job on the farm.{Press}";
 
@@ -308,7 +308,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship160To189Repe
     "and fresh!{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship190To219FirstConversation[] =
-    "Welcome, {Player}!\r\n"
+    "Welcome, {PlayerName}!\r\n"
     "Take your time, now.{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship190To219RepeatConversation[] =
@@ -427,7 +427,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseMothersHillRep
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseMothersHillFirstConversation[] =
     "So you're here too, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseMothersHillRepeatConversation[] =
     "The air feels so good here\r\n"

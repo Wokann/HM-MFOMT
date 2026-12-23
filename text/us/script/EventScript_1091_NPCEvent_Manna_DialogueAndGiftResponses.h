@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction[] =
     "Oh, you're a new face\r\n"
     "around here, aren't you?\r\n"
-    "Are you {Player}?\r\n"
+    "Are you {PlayerName}?\r\n"
     "I knew it!\r\n"
     "Thomas told me about you.\r\n"
     "He said we have a new\r\n"
@@ -232,7 +232,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_CommentsOnBlueFeather[]
     "talk at all.{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDialogue[] =
-    "{Player}, listen!\r\n"
+    "{PlayerName}, listen!\r\n"
     "My daughter writes to me\r\n"
     "on her own once a week\r\n"
     "now. She never used to\r\n"
@@ -245,7 +245,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDi
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarriedCliffAfterChildbirthFirstConversationPart1[] =
     "Hi, how are you?\r\n"
-    "How is {Baby}\r\n"
+    "How is {ChildName}\r\n"
     "doing? I heard you work\r\n"
     "too hard. Well, kids grow\r\n"
     "up very fast, so don't\r\n"
@@ -263,10 +263,10 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarr
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarriedCliffAfterChildbirthFirstConversationPart3[] =
     "You will be fine.\r\n"
     "You have Cliff.\r\n"
-    "{Baby} will be\r\n"
+    "{ChildName} will be\r\n"
     "a very good girl.\r\n"
     "Take care of Cliff.\r\n"
-    "Of course {Baby}\r\n"
+    "Of course {ChildName}\r\n"
     "too.{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarriedCliffAfterChildbirthRepeatConversation[] =
@@ -301,7 +301,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownPlayerMarr
     "{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownAfternoonConversation[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "How are you?\r\n"
     "How is your farm?\r\n"
     "...Ah, wait.\r\n"
@@ -352,13 +352,13 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownEveningCon
     "chat with Duke!{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversation[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "Aren't you up early.\r\n"
     "I guess you can't sleep in\r\n"
     "when you run a farm.\r\n"
     "What?\r\n"
     "You do sometimes?\r\n"
-    "{Player}, you're\r\n"
+    "{PlayerName}, you're\r\n"
     "the only farmer who does\r\n"
     "that, but never mind.\r\n"
     "It's not good to get too\r\n"
@@ -366,7 +366,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversati
     "Don't you agree?{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "You're still here?\r\n"
     "Speaking of being serious\r\n"
     "about work, you know Elli,\r\n"
@@ -380,7 +380,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversat
     "Poor girl! Stu is lonely\r\n"
     "a lot too...\r\n"
     "Poor little guy...\r\n"
-    "{Player}, don't you\r\n"
+    "{PlayerName}, don't you\r\n"
     "agree?{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100FirstConversation[] =
@@ -411,7 +411,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "What made you do that?{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100FirstConversation[] =
-    "Ah, {Player}!\r\n"
+    "Ah, {PlayerName}!\r\n"
     "I was just wondering, do\r\n"
     "you talk to Kai often?\r\n"
     "When he first came to this\r\n"
@@ -439,7 +439,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "Oh, men men men...{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100GreetingBeforeJoannaEstrangementStory[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How is your farm?\r\n"
     "Speaking of a farm,\r\n"
     "Barley's daughter moved\r\n"
@@ -478,11 +478,11 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "and May!{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100GreetingBeforeRodAbsenceStory[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How is your farm?\r\n";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RodAbsenceStory[] =
-    "{Player}, you've\r\n"
+    "{PlayerName}, you've\r\n"
     "never met Rod, have you?\r\n"
     "Rod is Lillia's husband.\r\n"
     "He was the one who brought\r\n"
@@ -515,7 +515,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "trouble for them!{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How are you?\r\n"
     "I was just talking with\r\n"
     "Anna. She used to live\r\n"
@@ -558,7 +558,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstCo
     "story of this guy...{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipRepeatConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How are you?\r\n"
     "Do you know any\r\n"
     "interesting stories?{Press}";
@@ -585,8 +585,8 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGo
     "I can't believe it.{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffAfterChildbirthFirstConversation[] =
-    "Oh, {Player}.\r\n"
-    "Is {Baby}\r\n"
+    "Oh, {PlayerName}.\r\n"
+    "Is {ChildName}\r\n"
     "sleeping?\r\n"
     "When she gets bigger, we\r\n"
     "can have a dinner together\r\n"
@@ -600,20 +600,20 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffAf
     "I wonder what happened?{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffAfterChildbirthRepeatConversation[] =
-    "Now that {Baby}\r\n"
+    "Now that {ChildName}\r\n"
     "is born, I'm her\r\n"
     "grandmother? Ha ha ha!\r\n"
     "What?\r\n"
     "I'm not blood related?\r\n"
     "No, but I consider you\r\n"
-    "and {Baby} are\r\n"
+    "and {ChildName} are\r\n"
     "my real family.\r\n"
     "Of course Cliff too.{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffBeforeChildbirthFirstConversation[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "Running errands?\r\n"
-    "{Player}, why don't\r\n"
+    "{PlayerName}, why don't\r\n"
     "you join us?\r\n"
     "I know you're very busy,\r\n"
     "but it's good to take a\r\n"
@@ -628,7 +628,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnPlayerMarriedCliffBe
     "own sister.{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentFirstConversation[] =
-    "Hello, {Player}.\r\n"
+    "Hello, {PlayerName}.\r\n"
     "Since Cliff started\r\n"
     "working with us, we have\r\n"
     "a meal at the Inn and then\r\n"
@@ -650,17 +650,17 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentRepea
     "so Duke and I love him.{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchPlayerMarriedCliffAfterChildbirthFirstConversation[] =
-    "Hello, {Player}.\r\n"
-    "How is {Baby}?\r\n"
+    "Hello, {PlayerName}.\r\n"
+    "How is {ChildName}?\r\n"
     "She's doing well?\r\n"
     "That's wonderful.\r\n"
-    "Bring {Baby}\r\n"
+    "Bring {ChildName}\r\n"
     "here sometime.\r\n"
     "Carter wants to see you\r\n"
     "and Cliff's baby too.{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchPlayerMarriedCliffAfterChildbirthRepeatConversation[] =
-    "Since {Baby} was\r\n"
+    "Since {ChildName} was\r\n"
     "born, Duke and I are so\r\n"
     "happy that we don't fight\r\n"
     "as much any more.\r\n"

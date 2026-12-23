@@ -33,7 +33,7 @@ const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_KarenSilencesM
     "Shut up!{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_KarenAsksForLastWords[] =
-    "Well, {Player}.\r\n"
+    "Well, {PlayerName}.\r\n"
     "Do you have anything to\r\n"
     "say before you die?{Press}";
 
@@ -46,7 +46,7 @@ const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_PlayerUsesPure
     "\"Pure Girly Girl!\"{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_MaryCallsPlayer[] =
-    "{Player}...!{Press}";
+    "{PlayerName}...!{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_BadDreams_BlondeMenace_KarenDefeatsPlayer[] =
     "You can't defeat me.\r\n"

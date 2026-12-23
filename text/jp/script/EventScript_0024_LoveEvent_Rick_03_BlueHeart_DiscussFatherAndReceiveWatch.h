@@ -3,14 +3,14 @@ const char gText_LoveEvent_Rick_03_BlueHeart_Lillia_WelcomesPlayer[] =
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Popuri_GreetsPlayer[] =
     "こんにちは。\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Rick_GreetsPlayer[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "こんにちは。{Press}";
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Rick_AsksAboutTreasuredPossessions[] =
-    "{Player}さんは、宝物って\r\n"
+    "{PlayerName}さんは、宝物って\r\n"
     "ある？{Press}";
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Rick_ExplainsFathersWatch[] =
@@ -57,13 +57,13 @@ const char gText_LoveEvent_Rick_03_BlueHeart_Rick_EndsUnfavorableConversation[] 
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Rick_ThanksPlayerForListening[] =
     "あ…　ありがとう。{Press}\p"
-    "何か{Player}さんならこう\r\n"
+    "何か{PlayerName}さんならこう\r\n"
     "いう話聞いてくれる気がしてた\r\n"
     "んだ。{Press}\p"
     "よかったらこれあげるよ。{Press}";
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Rick_GivesFathersWatch[] =
-    "{Player}さんに持ってて\r\n"
+    "{PlayerName}さんに持ってて\r\n"
     "欲しいんだ。ね？{Press}";
 
 const char gText_LoveEvent_Rick_03_BlueHeart_Rick_AsksPlayerToTreasureWatch[] =

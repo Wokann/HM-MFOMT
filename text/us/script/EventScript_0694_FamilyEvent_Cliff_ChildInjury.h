@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Cliff_ChildInjury_NickNameWakeUpNow[] =
-    "{NickName}!\r\n"
+    "{PlayerNickname}!\r\n"
     "Wake up! Now!{Press}";
 
 const char gText_FamilyEvent_Cliff_ChildInjury_BabyFellFromTheBedI[] =
-    "{Baby} fell\r\n"
+    "{ChildName} fell\r\n"
     "from the bed! I found her\r\n"
     "when I woke up!{Press}\p"
     "Do you think she's okay?\r\n"
@@ -21,13 +21,13 @@ const char gText_FamilyEvent_Cliff_ChildInjury_TakeHerToTheClinic[] =
 const char gText_FamilyEvent_Cliff_ChildInjury_WhatWhatIfThereIsSomething[] =
     "What? What if there is\r\n"
     "something wrong with\r\n"
-    "{Baby}?{Press}";
+    "{ChildName}?{Press}";
 
 const char gText_FamilyEvent_Cliff_ChildInjury_ImTakingHerToTheDoctor[] =
     "I'm taking her to the\r\n"
     "doctor. I'm gonna wake\r\n"
     "him up if he's sleeping!{Press}\p"
-    "Come, {Baby}.{Press}";
+    "Come, {ChildName}.{Press}";
 
 const char gText_FamilyEvent_Cliff_ChildInjury_ShesFineNoBrokenBonesJust[] =
     "She's fine. No broken\r\n"
@@ -45,7 +45,7 @@ const char gText_FamilyEvent_Cliff_ChildInjury_DontWorryButShesVeryActive[] =
 
 const char gText_FamilyEvent_Cliff_ChildInjury_DaddyWillTakeCareOfYou[] =
     "Daddy will take care\r\n"
-    "of you, {Baby}.{Press}";
+    "of you, {ChildName}.{Press}";
 
 const char gText_FamilyEvent_Cliff_ChildInjury_Mama[] =
     "Mama.{Press}";

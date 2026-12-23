@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Rick_02_PurpleHeart_Lillia_GreetsPlayer[] =
-    "あ、{Player}さん～。\r\n"
+    "あ、{PlayerName}さん～。\r\n"
     "こんにちは～。{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Popuri_GreetsPlayer[] =
@@ -7,10 +7,10 @@ const char gText_LoveEvent_Rick_02_PurpleHeart_Popuri_GreetsPlayer[] =
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Rick_GreetsPlayer[] =
     "こんにちは、\r\n"
-    "{Player}さん。{Press}";
+    "{PlayerName}さん。{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Rick_ExplainsEggDiscussion[] =
-    "{Player}さん。今ちょうど\r\n"
+    "{PlayerName}さん。今ちょうど\r\n"
     "君の話をしていたところだよ。{Press}\p"
     "一人で牧場をきりもりしている\r\n"
     "なんてすごいなって。{Press}";
@@ -23,7 +23,7 @@ const char gText_LoveEvent_Rick_02_PurpleHeart_Popuri_PraisesChickenCare[] =
     "ね？{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Rick_AsksHatchingTime[] =
-    "じゃあ、{Player}さんに\r\n"
+    "じゃあ、{PlayerName}さんに\r\n"
     "質問！{Press}\p"
     "鶏の卵がふ化するのは何日\r\n"
     "後か知ってるよね？{Press}";
@@ -45,12 +45,12 @@ const char gText_LoveEvent_Rick_02_PurpleHeart_Lillia_PraisesCorrectAnswer[] =
     "えらいわ～。{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Rick_PraisesPlayerKnowledge[] =
-    "{Player}さんってやっぱり\r\n"
+    "{PlayerName}さんってやっぱり\r\n"
     "えらいよ。{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Rick_CorrectsWrongAnswer[] =
     "違うよ。だいたい３日後だよ。\r\n"
-    "{Player}さん。まだ鶏かっ\r\n"
+    "{PlayerName}さん。まだ鶏かっ\r\n"
     "てなかったっけ？{Press}";
 
 const char gText_LoveEvent_Rick_02_PurpleHeart_Popuri_DisappointedByWrongAnswer[] =

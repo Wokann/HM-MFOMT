@@ -78,7 +78,7 @@ const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_KappaLeave
     "Put it in the rucksack.{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonFindsPlayerSleeping[] =
-    "{NickName} is\r\n"
+    "{PlayerNickname} is\r\n"
     "sleeping...{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonRucksackFull[] =
@@ -93,14 +93,14 @@ const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonLeavesG
 
 #ifdef UNIFY_REGIONS
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetFindsPlayerSleeping[] =
-    "{NickName} is\r\n"
+    "{PlayerNickname} is\r\n"
     "sleeping...{Press}";
 #endif
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetRucksackFull[] =
     "I made some cookies for\r\n"
     "her, but...{Press}\p"
-    "{NickName}'s rucksack\r\n"
+    "{PlayerNickname}'s rucksack\r\n"
     "is full...{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetLeavesGift[] =

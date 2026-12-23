@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Kai_04_YellowHeart_Kai_AsksAboutFarm[] =
-    "よぅ、{Player}。\r\n"
+    "よぅ、{PlayerName}。\r\n"
     "牧場どう？{Press}";
 
 const char gText_LoveEvent_Kai_04_YellowHeart_Kai_JokesAboutFewCustomers[] =
@@ -21,11 +21,11 @@ const char gText_LoveEvent_Kai_04_YellowHeart_Kai_ExplainsTownsmenDislikeHim[] =
     "ってずっと思ってたわけ。{Press}";
 
 const char gText_LoveEvent_Kai_04_YellowHeart_Kai_WantsPlayersOpinion[] =
-    "それでも、{Player}はどう\r\n"
+    "それでも、{PlayerName}はどう\r\n"
     "なのか聞きたいんだけど…{Press}";
 
 const char gText_LoveEvent_Kai_04_YellowHeart_Kai_AsksWhetherToChange[] =
-    "{Player}はどう思う？\r\n"
+    "{PlayerName}はどう思う？\r\n"
     "性格直すべきかなぁ？{Press}";
 
 const char gText_LoveEvent_Kai_04_YellowHeart_ChoiceDoNotChange[] =
@@ -35,7 +35,7 @@ const char gText_LoveEvent_Kai_04_YellowHeart_ChoiceChangeALittle[] =
     "改めてみては…";
 
 const char gText_LoveEvent_Kai_04_YellowHeart_Kai_RelievedByAcceptance[] =
-    "そっか～。{Player}に言わ\r\n"
+    "そっか～。{PlayerName}に言わ\r\n"
     "れてちょっと安心したよ。{Press}\p"
     "そうだよな！\r\n"
     "気にすることないんだよな！\r\n"
@@ -46,7 +46,7 @@ const char gText_LoveEvent_Kai_04_YellowHeart_Kai_ResolvesToBeHonest[] =
     "だよな。{Press}";
 
 const char gText_LoveEvent_Kai_04_YellowHeart_Kai_HurtByChangeSuggestion[] =
-    "{Player}も町の男の人と同\r\n"
+    "{PlayerName}も町の男の人と同\r\n"
     "じ考えなんだな。わかったよ。{Press}\p"
     "できるかわかんないけどあらた\r\n"
     "めるよう気を付けるよ。{Press}";

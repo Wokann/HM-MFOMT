@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_StarryNight_WithRickFamily_RickWelcomesPlayer[] =
-    "{Player}, you're\r\n"
+    "{PlayerName}, you're\r\n"
     "here!{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithRickFamily_LilliaInvitesPlayerToSit[] =

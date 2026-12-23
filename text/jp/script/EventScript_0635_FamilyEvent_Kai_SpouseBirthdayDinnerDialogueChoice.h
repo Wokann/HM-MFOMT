@@ -8,7 +8,7 @@ const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_No[] =
     "いいえ";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_NickNameDoYouRememberWhatToday[] =
-    "{NickName}。\r\n"
+    "{PlayerNickname}。\r\n"
     "今日は何の日か覚えてる？{Press}";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_MyBirthday[] =
@@ -18,7 +18,7 @@ const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_KaisBirthday
     "カイの誕生日";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "結婚記念日";
@@ -32,20 +32,20 @@ const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_ThatsRightIT
     "やっぱり覚えててくれたんだ。\r\n"
     "覚えてなかったらどうしようか\r\n"
     "と思っちゃったよ。{Press}\p"
-    "{NickName}に限ってそんな\r\n"
+    "{PlayerNickname}に限ってそんな\r\n"
     "ことはないよな。{Press}";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_AmIMoreAttractiveNowThan[] =
     "オレ、１年前よりもいい男にな\r\n"
     "れたかな。誕生日祝うっていい\r\n"
     "もんだなぁ。{Press}\p"
-    "{NickName}と過ごす誕生日は\r\n"
+    "{PlayerNickname}と過ごす誕生日は\r\n"
     "やっぱり特別嬉しいよ。{Press}";
 
 const char gText_FamilyEvent_Kai_SpouseBirthdayDinnerDialogueChoice_BabySBirthdayHuhComeOn[] =
-    "{Baby}の誕生日って！\r\n"
+    "{ChildName}の誕生日って！\r\n"
     "はぁ～。{Press}\p"
-    "{NickName}も、もう一児の母\r\n"
+    "{PlayerNickname}も、もう一児の母\r\n"
     "なんだから、しっかりしてく\r\n"
     "れよ。オレの誕生日だろ。{Press}";
 

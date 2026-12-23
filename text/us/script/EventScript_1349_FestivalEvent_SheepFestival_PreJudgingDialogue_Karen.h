@@ -3,4 +3,4 @@ const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Karen_CameToLook
 
 const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Karen_IBetYourSheepWillWin[] =
     "I bet your sheep will\r\n"
-    "win, {Player}!{Press}";
+    "win, {PlayerName}!{Press}";

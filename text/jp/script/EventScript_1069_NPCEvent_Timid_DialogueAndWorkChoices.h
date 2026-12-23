@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_Introduction[] =
     "……………………………………\r\n"
-    "{Player}っていうの？{Press}\p"
+    "{PlayerName}っていうの？{Press}\p"
     "ボクはティミットっていうの…{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring[] =
@@ -81,12 +81,12 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship051To100F
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerAnticipatesTeaParty[] =
     "春はお茶会の季節なの…\r\n"
-    "{Player}は\r\n"
+    "{PlayerName}は\r\n"
     "お茶会を楽しみにしてるの？{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春はお茶会の季節なの…\r\n"
-    "ボクは{Player}がお茶会に\r\n"
+    "ボクは{PlayerName}がお茶会に\r\n"
     "来てくれるとウレシイの。{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause[] =
@@ -112,21 +112,21 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To1
     "…いらっしゃいなの…{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksPlayerNotToBullyHim[] =
-    "{Player}はボクのことを\r\n"
+    "{PlayerName}はボクのことを\r\n"
     "いじめたりしないの？{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationOffersPlayerAFavor[] =
-    "{Player}のたのみだったら\r\n"
+    "{PlayerName}のたのみだったら\r\n"
     "聞いてあげるの。{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationTiredFromWork[] =
     "…おしごとは…　疲れるの…{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationTrustsPlayer[] =
-    "{Player}なら安心なの…{Press}";
+    "{PlayerName}なら安心なの…{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationPraisesPlayersKindness[] =
-    "{Player}は、やさしいの。{Press}";
+    "{PlayerName}は、やさしいの。{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_InteractionPrompt[] =
     "なにか、ご用なの？{Press}";

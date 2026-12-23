@@ -21,7 +21,7 @@ const char gText_FestivalEvent_StarryNight_WithGray_AllSevenRingsCompletionAnnou
     "わけじゃないので。じゃねー。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithGray_PlayerAreYouHappyWithThe[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "今使っている道具の調子はどう\r\n"
     "ですかな？{Press}";
 

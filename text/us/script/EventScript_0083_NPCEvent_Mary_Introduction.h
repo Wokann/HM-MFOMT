@@ -15,11 +15,11 @@ const char gText_NPCEvent_Mary_Introduction_IveNeverSeenYouBeforeAre[] =
 const char gText_NPCEvent_Mary_Introduction_OhYoureTheNewGirlUp[] =
     "Oh, you're the new girl\r\n"
     "up at the farm...!{Press}\r\n"
-    "{Player}, right? \r\n"
+    "{PlayerName}, right? \r\n"
     "I'm Mary. Nice to meet you.{Press}";
 
 const char gText_NPCEvent_Mary_Introduction_HiPlayerWelcomeToTheLibrary[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Welcome to the library. {Press}";
 
 const char gText_NPCEvent_Mary_Introduction_NotManyPeopleComeToThe[] =

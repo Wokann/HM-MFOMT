@@ -1,5 +1,5 @@
 const char gText_SystemMenu_FestivalCalendar_GoldenLumberWarning[] =
-    "おい、{Player}！\r\n"
+    "おい、{PlayerName}！\r\n"
     "牧場に黄金の資材なんか\r\n"
     "刺すな！{Press}";
 

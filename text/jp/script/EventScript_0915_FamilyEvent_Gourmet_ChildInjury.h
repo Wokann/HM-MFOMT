@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Gourmet_ChildInjury_GourmetWakesPlayerForChildEmergency[] =
-    "{NickName}さん！\r\n"
+    "{PlayerNickname}さん！\r\n"
     "大変です！{Press}";
 
 const char gText_FamilyEvent_Gourmet_ChildInjury_GourmetExplainsChildFellFromBed[] =
-    "今朝起きたら{Baby}さん\r\n"
+    "今朝起きたら{ChildName}さん\r\n"
     "がベッドから落ちてケガをして\r\n"
     "いたのです。{Press}\p"
     "どうすればいいでしょう？{Press}";
@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Gourmet_ChildInjury_ChoiceTakeChildToClinic[] =
 
 const char gText_FamilyEvent_Gourmet_ChildInjury_GourmetRejectsIgnoringPossibleInjury[] =
     "何言ってるのですか。\r\n"
-    "{Baby}さんにもしもの事\r\n"
+    "{ChildName}さんにもしもの事\r\n"
     "があったらどうするのですか？{Press}";
 
 const char gText_FamilyEvent_Gourmet_ChildInjury_GourmetTakesChildToClinicAfterDismissal[] =
@@ -27,7 +27,7 @@ const char gText_FamilyEvent_Gourmet_ChildInjury_GourmetTakesChildToClinicAfterD
     "ます。閉まっていてもドクター\r\n"
     "に頼んでみます！{Press}\p"
     "行きましょう、\r\n"
-    "{Baby}さん。{Press}";
+    "{ChildName}さん。{Press}";
 
 const char gText_FamilyEvent_Gourmet_ChildInjury_DoctorDiagnosesNoFracture[] =
     "大丈夫だ、かすり傷だよ。\r\n"

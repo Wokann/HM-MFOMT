@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalCompetitionNotStartedExitWarning[] =
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "どこにいくんだい？{Press}\p"
     "まだ、お題を聞いて\r\n"
     "いないんじゃないのかい？{Press}";
@@ -34,5 +34,5 @@ const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CowFestival
     "どこに行くんじゃ？{Press}";
 
 const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_SheepFestivalStillInProgressExitWarning[] =
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "まだ羊祭りは終わっとらんよ。{Press}";

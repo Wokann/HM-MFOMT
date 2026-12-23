@@ -4,7 +4,7 @@ const char gText_NPCEvent_Gotz_LosesMotivation_GotzLamentsLossOfMotivation[] =
     "しねぇ～！！{Press}";
 
 const char gText_NPCEvent_Gotz_LosesMotivation_GotzApologizesForStartlingPlayer[] =
-    "なんだ、{Player}か…\r\n"
+    "なんだ、{PlayerName}か…\r\n"
     "おどろかせちまったみてぇ\r\n"
     "だな。{Press}\p"
     "すまねぇ。{Press}";

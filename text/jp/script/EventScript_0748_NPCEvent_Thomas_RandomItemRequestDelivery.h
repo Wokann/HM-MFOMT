@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAsksToSeeRequestedItem[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "持って来てくれたかね？{Press}\p"
     "持って来てくれたのなら\r\n"
     "見せてくれ。{Press}";

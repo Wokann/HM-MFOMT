@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterAsksPlayerToHearAboutDream[] =
-    "Hey, {Player}! \r\n"
+    "Hey, {PlayerName}! \r\n"
     "Listen to this!{Press}";
 
 const char gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterDescribesHearingVoiceWhileDozingInConfessional[] =

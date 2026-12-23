@@ -2,7 +2,7 @@ const char gText_NPCEvent_VillageGirlsCookingRequest_InvitationChoice_GirlsKnock
     "Knock, knock.{Press}";
 
 const char gText_NPCEvent_VillageGirlsCookingRequest_InvitationChoice_PopuriRequestsPlayerCookForGroup[] =
-    "{Player}, can you\r\n"
+    "{PlayerName}, can you\r\n"
     "cook for us?\x81\xF4{Press}";
 
 const char gText_NPCEvent_VillageGirlsCookingRequest_InvitationChoice_MaryGreetsPlayer[] =

@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Doctor_04_YellowHeart_OpenHeartResponse_FollowupDoctorEncouraged[] =
-    "Thank you, {Player}.\r\n"
+    "Thank you, {PlayerName}.\r\n"
     "I feel encouraged.{Press}";
 
 const char gText_LoveEvent_Doctor_04_YellowHeart_FineResponse_FollowupDoctorStrugglesToChange[] =

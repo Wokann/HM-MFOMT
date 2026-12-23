@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Gray_PregnancyDiscovery_NickNameAreYouFeelingOkayYou[] =
-    "{NickName}、\r\n"
+    "{PlayerNickname}、\r\n"
     "最近調子悪くない？\r\n"
     "元気ない気がするんだけど。{Press}\p"
     "………やっぱり心配だ。\r\n"
@@ -10,7 +10,7 @@ const char gText_FamilyEvent_Gray_PregnancyDiscovery_OkayLetsGo[] =
     "じゃあ、いこっか。{Press}";
 
 const char gText_FamilyEvent_Gray_PregnancyDiscovery_PlayerIsNotSick[] =
-    "{Player}くんは、\r\n"
+    "{PlayerName}くんは、\r\n"
     "病気じゃないよ。{Press}";
 
 const char gText_FamilyEvent_Gray_PregnancyDiscovery_CongratulationsYoureHavingABaby[] =
@@ -18,7 +18,7 @@ const char gText_FamilyEvent_Gray_PregnancyDiscovery_CongratulationsYoureHavingA
     "おめでただよ。{Press}";
 
 const char gText_FamilyEvent_Gray_PregnancyDiscovery_PlayerCongratulations[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "おめでとう。赤ちゃん。{Press}";
 
 const char gText_FamilyEvent_Gray_PregnancyDiscovery_WowICantBelieveItCool[] =
@@ -28,7 +28,7 @@ const char gText_FamilyEvent_Gray_PregnancyDiscovery_WowICantBelieveItCool[] =
 const char gText_FamilyEvent_Gray_PregnancyDiscovery_WereGonnaBeParentsImThe[] =
     "でも、俺達親になるんだよな。\r\n"
     "俺がパパで、\r\n"
-    "{NickName}がママか…{Press}\p"
+    "{PlayerNickname}がママか…{Press}\p"
     "家族が出来るんだ。嬉しいな。\r\n"
     "もしかして、じいさんはひいじ\r\n"
     "いさんになるのか…{Press}\p"

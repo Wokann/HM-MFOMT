@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_Introduction[] =
     "ムム！　アヤシイやつ！{Press}\p"
     "…では、なさそうなの。\r\n"
-    "{Player}っていうの？\r\n"
+    "{PlayerName}っていうの？\r\n"
     "ボクはボルドーっていうの。{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring[] =
@@ -88,12 +88,12 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_SpringFriendship051To100Fi
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTea[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}も当然\r\n"
+    "{PlayerName}も当然\r\n"
     "お茶会が好きなの？{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationPromisesDailyTeaPartiesIfPlayerAttends[] =
     "春はお茶会の季節なの。\r\n"
-    "{Player}が来るなら、\r\n"
+    "{PlayerName}が来るなら、\r\n"
     "毎日でもやりたいの！{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationRejectsTeaPartyInterference[] =
@@ -119,11 +119,11 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship051To10
     "いらっしゃいなの。{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationPromisesToRescuePlayer[] =
-    "{Player}が危ない目に\r\n"
+    "{PlayerName}が危ない目に\r\n"
     "あったら、ボクが助けるの！{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectedPlayersVisit[] =
-    "そろそろ{Player}が\r\n"
+    "そろそろ{PlayerName}が\r\n"
     "来るような気がしてたの！{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationWarnsAgainstStrangers[] =
@@ -138,7 +138,7 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship101To15
     "たのむといいの。{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationReassuresPlayerOfSafety[] =
-    "{Player}はボクが\r\n"
+    "{PlayerName}はボクが\r\n"
     "ついてるから安心なの。{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_InteractionPrompt[] =

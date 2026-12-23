@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaGreetsPlayer[] =
-    "あ、{Player}さん～。\r\n"
+    "あ、{PlayerName}さん～。\r\n"
     "こんにちは～。\r\n"
     "うふふふ。{Press}";
 
@@ -8,7 +8,7 @@ const char gText_NPCEvent_Lillia_ReadsRodsLetter_RickGreetsPlayer[] =
     "{Press}";
 
 const char gText_NPCEvent_Lillia_ReadsRodsLetter_PopuriGreetsPlayer[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "こんにちは。{Press}";
 
 const char gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaExplainsGoodMood[] =

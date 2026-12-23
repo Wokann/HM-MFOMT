@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Gray_ChildInjury_NickNameWakeUpNow[] =
-    "{NickName}, wake up!!\r\n"
+    "{PlayerNickname}, wake up!!\r\n"
     "Now!!{Press}";
 
 const char gText_FamilyEvent_Gray_ChildInjury_BabyFellFromTheBedI[] =
-    "{Baby} fell\r\n"
+    "{ChildName} fell\r\n"
     "from the bed! I found her\r\n"
     "when I woke up!{Press}\p"
     "Do you think she's okay?\r\n"
@@ -20,7 +20,7 @@ const char gText_FamilyEvent_Gray_ChildInjury_TakeHerToTheClinic[] =
 
 const char gText_FamilyEvent_Gray_ChildInjury_DontBeRidiculousBabyIsHurt[] =
     "Don't be ridiculous!\r\n"
-    "{Baby} is hurt!\r\n"
+    "{ChildName} is hurt!\r\n"
     "Do something!{Press}";
 
 const char gText_FamilyEvent_Gray_ChildInjury_ImTakingHerToTheDoctor[] =
@@ -29,7 +29,7 @@ const char gText_FamilyEvent_Gray_ChildInjury_ImTakingHerToTheDoctor[] =
     "if he's asleep!{Press}\p"
     "We have to have him take\r\n"
     "a look at her!\r\n"
-    "{Baby}, come on.{Press}";
+    "{ChildName}, come on.{Press}";
 
 const char gText_FamilyEvent_Gray_ChildInjury_ShesFineNoBrokenBonesJust[] =
     "She's fine. No broken\r\n"
@@ -47,7 +47,7 @@ const char gText_FamilyEvent_Gray_ChildInjury_DontWorryButShesVeryActive[] =
 
 const char gText_FamilyEvent_Gray_ChildInjury_IllNeverLetYouGetHurt[] =
     "I'll never let you get\r\n"
-    "hurt, {Baby}.{Press}";
+    "hurt, {ChildName}.{Press}";
 
 const char gText_FamilyEvent_Gray_ChildInjury_Mama[] =
     "Mama.{Press}";

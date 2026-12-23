@@ -19,13 +19,13 @@ const char gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_DoctorsBirthd
     "ドクターの誕生日";
 
 const char gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_YouCantBeSeriousYouForgot[] =
     "何を言ってるんだ！\r\n"
     "子供の誕生日を度忘れするなん\r\n"
     "て…{Press}\p"
-    "今日という日は、{NickName}\r\n"
+    "今日という日は、{PlayerNickname}\r\n"
     "にとっても忘れられない日だと\r\n"
     "思っていたのに…{Press}";
 

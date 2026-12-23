@@ -20,12 +20,12 @@ const char gText_NPCEvent_Gourmet_FamilyCelebrationChoice_GourmetsBirthday[] =
     "Gourmet's birthday";
 
 const char gText_NPCEvent_Gourmet_FamilyCelebrationChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_NPCEvent_Gourmet_FamilyCelebrationChoice_NoHuhYouDontRememberBaby[] =
     "No. Huh...\r\n"
     "You don't remember\r\n"
-    "{Baby}'s birthday?{Press}";
+    "{ChildName}'s birthday?{Press}";
 
 const char gText_NPCEvent_Gourmet_FamilyCelebrationChoice_ThatsRightLetsCelebrate[] =
     "That's right.\r\n"

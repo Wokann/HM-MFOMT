@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Rick_ChildInjury_HeyNickNameWakeUp[] =
-    "{NickName}、起きて！！\r\n"
-    "{Baby}が！{Press}";
+    "{PlayerNickname}、起きて！！\r\n"
+    "{ChildName}が！{Press}";
 
 const char gText_FamilyEvent_Rick_ChildInjury_BabyFellFromTheBedI[] =
     "どうしよう、今朝起きたら、\r\n"
-    "{Baby}がベッドから\r\n"
+    "{ChildName}がベッドから\r\n"
     "落ちてケガしたんだ。{Press}\p"
     "どうしたらいいと思う？{Press}";
 
@@ -19,14 +19,14 @@ const char gText_FamilyEvent_Rick_ChildInjury_TakeHerToTheClinic[] =
 
 const char gText_FamilyEvent_Rick_ChildInjury_DontBeRidiculousBabyPoorGirl[] =
     "何言ってるんだよ。\r\n"
-    "{Baby}は女の子だよ。\r\n"
+    "{ChildName}は女の子だよ。\r\n"
     "それが親のセリフかい！{Press}";
 
 const char gText_FamilyEvent_Rick_ChildInjury_ImTakingHerToTheDoctor[] =
     "病院に行ってくるよ！\r\n"
     "閉まってても、ドクターに頼ん\r\n"
     "でみる。{Press}\p"
-    "{Baby}、行くよ。{Press}";
+    "{ChildName}、行くよ。{Press}";
 
 const char gText_FamilyEvent_Rick_ChildInjury_ShesFineNoBrokenBonesJust[] =
     "大丈夫だ、かすり傷だよ。\r\n"
@@ -42,7 +42,7 @@ const char gText_FamilyEvent_Rick_ChildInjury_DontWorryButShesVeryActive[] =
 
 const char gText_FamilyEvent_Rick_ChildInjury_SorryBabyWellBeCarefulOkay[] =
     "これからは気をつけるからね。\r\n"
-    "ごめんね、{Baby}。{Press}";
+    "ごめんね、{ChildName}。{Press}";
 
 const char gText_FamilyEvent_Rick_ChildInjury_Mama[] =
     "だぁ。{Press}";

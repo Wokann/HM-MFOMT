@@ -154,7 +154,7 @@ const char gText_FestivalEvent_CookingFestival_Judging_MrGourmetHasTastedEveryth
     "Please wait for the result.{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Judging_FinallyPlayer[] =
-    "Finally, {Player}!{Press}";
+    "Finally, {PlayerName}!{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Judging_GourmetBeginsPlayerEvaluation[] =
     "Wow...this is...{Press}";

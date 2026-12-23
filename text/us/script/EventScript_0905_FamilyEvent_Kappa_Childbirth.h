@@ -10,5 +10,5 @@ const char gText_FamilyEvent_Kappa_Childbirth_KappaSilentlyAcknowledgesChildName
 
 const char gText_FamilyEvent_Kappa_Childbirth_PlayerCelebratesMotherhoodAndThanksChild[] =
     "I'm a mommy now!\r\n"
-    "{Baby}, thank\r\n"
+    "{ChildName}, thank\r\n"
     "you for being my baby!{Press}";

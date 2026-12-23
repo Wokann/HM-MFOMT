@@ -3,7 +3,7 @@ const char gText_LoveEvent_Rick_Nickname_RickIntroducesNicknameChoice[] =
     "わけだし　呼び方とか変えてみ\r\n"
     "るのもいいかもしれないね。{Press}\p"
     "ぼくは、リックね。\r\n"
-    "{Player}さんは？{Press}";
+    "{PlayerName}さんは？{Press}";
 
 const char gText_LoveEvent_Rick_Nickname_ChoiceUsePlayerName[] =
     "よびすて";
@@ -18,14 +18,14 @@ const char gText_LoveEvent_Rick_Nickname_ChoiceCustomNickname[] =
     "その他";
 
 const char gText_LoveEvent_Rick_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Rick_Nickname_RickConfirmsSelectedNickname[] =
-    "{NickName}♡\r\n"
+    "{PlayerNickname}♡\r\n"
     "…どう、これでいいかい？{Press}";
 
 const char gText_LoveEvent_Rick_Nickname_RickConfirmsChickyNickname[] =
-    "{NickName}♡\r\n"
+    "{PlayerNickname}♡\r\n"
     "…どう、これでいい？{Press}";
 
 const char gText_LoveEvent_Rick_Nickname_RickRequestsAnotherNickname[] =
@@ -36,11 +36,11 @@ const char gText_LoveEvent_Rick_Nickname_RickRequestsAnotherNickname[] =
 
 const char gText_LoveEvent_Rick_Nickname_RickConfirmsCustomNickname[] =
     "わかったよ。\r\n"
-    "今日から{NickName}って呼ぶ\r\n"
+    "今日から{PlayerNickname}って呼ぶ\r\n"
     "ね♡{Press}";
 
 const char gText_LoveEvent_Rick_Nickname_RickAsksToContinuePoultryFarmWork[] =
-    "{NickName}。\r\n"
+    "{PlayerNickname}。\r\n"
     "結婚しても養鶏場でこれまで\r\n"
     "通り働くつもりだから、{Press}\p"
     "ここから通うかたちになるけど\r\n"
@@ -53,7 +53,7 @@ const char gText_LoveEvent_Rick_Nickname_ChoiceDeclinePoultryFarmWork[] =
     "いいえ";
 
 const char gText_LoveEvent_Rick_Nickname_RickThanksPlayerForPermission[] =
-    "{NickName}。ありがとう。\r\n"
+    "{PlayerNickname}。ありがとう。\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Rick_Nickname_RickReassuresPlayerAboutMarriage[] =

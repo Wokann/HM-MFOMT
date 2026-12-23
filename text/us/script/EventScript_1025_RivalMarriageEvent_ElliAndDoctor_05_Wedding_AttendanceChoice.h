@@ -1,5 +1,5 @@
 const char gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice_CarterInvitesPlayerToWeddingCelebration[] =
-    "Hi there, {Player}.\r\n"
+    "Hi there, {PlayerName}.\r\n"
     "Today is Elli and the \r\n"
     "Doctor's wedding day!! {Press}\p"
     "Come celebrate with us! {Press}";

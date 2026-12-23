@@ -18,12 +18,12 @@ const char gText_NPCEvent_Jeff_BloodTypeCorrection_JeffFallsSilent[] =
     ".......{Press}";
 
 const char gText_NPCEvent_Jeff_BloodTypeCorrection_DoctorGreetsSpouseByNickname[] =
-    "Hey, {NickName}.\r\n"
+    "Hey, {PlayerNickname}.\r\n"
     "How are you?{Press}";
 
 const char gText_NPCEvent_Jeff_BloodTypeCorrection_DoctorAsksPlayerWhatIsWrong[] =
     "What's wrong, \r\n"
-    "{Player}? {Press}";
+    "{PlayerName}? {Press}";
 
 const char gText_NPCEvent_Jeff_BloodTypeCorrection_DoctorApologizesPlayerOverheard[] =
     "You heard us from \r\n"

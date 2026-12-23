@@ -1,5 +1,5 @@
 const char gText_AchievementEvent_Collection_JewelsOfTruthExchange_ThomasRecognizesFinalJewelAndLeadsPlayer[] =
-    "{Player}くん。\r\n"
+    "{PlayerName}くん。\r\n"
     "最後の真実の玉を見つけた\r\n"
     "ようだね。{Press}\p"
     "こっちに来てくれるかい？{Press}";

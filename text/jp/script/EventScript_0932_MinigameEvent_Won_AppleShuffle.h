@@ -1,5 +1,5 @@
 const char gText_MinigameEvent_Won_AppleShuffle_WonIntroducesChallengeOnFirstPlay[] =
-    "おぉ、{Player}さん。\r\n"
+    "おぉ、{PlayerName}さん。\r\n"
     "ちょうどいいところ来たある。{Press}\p"
     "わたしの挑戦うけるある。\r\n"
     "拒否権はないあるよ。{Press}\p"

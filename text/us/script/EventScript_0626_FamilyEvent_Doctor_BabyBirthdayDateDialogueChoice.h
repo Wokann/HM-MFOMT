@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_DoctorsBirthd
     "Doctor's birthday";
 
 const char gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Doctor_BabyBirthdayDateDialogueChoice_YouCantBeSeriousYouForgot[] =
     "You can't be serious!\r\n"

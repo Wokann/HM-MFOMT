@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_Introduction[] =
     "Hi. You must be\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "Thomas told me about you.\r\n"
     "{Press}\p"
     "My name is Carter.\r\n"
@@ -82,7 +82,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_CommentsOnBlueFeather[
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_GameCubeLinkGeneralUpdateDialogue[] =
     "I happened to hear that\r\n"
     "the couple who run the\r\n"
-    "{Place2} Farm{Press}\r\n"
+    "{LinkPartnerFarmName} Farm{Press}\r\n"
     "get along famously.{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_GameCubeLinkStrangeForestCreatureReportPart1[] =
@@ -146,7 +146,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFr
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyFirstConversation[] =
     "Hello, how are you\r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "Isn't it a beautiful\r\n"
     "day?{Press}";
 
@@ -157,13 +157,13 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13Su
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyFirstConversation[] =
     "...Ah, if it isn't\r\n"
-    "{Player}.\r\n"
+    "{PlayerName}.\r\n"
     "It's raining outside.{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyRepeatConversation[] =
     "It seems like the kids are\r\n"
     "staying home today.{Press}\p"
-    "{Player}, do take\r\n"
+    "{PlayerName}, do take\r\n"
     "care of yourself. Do not\r\n"
     "catch a cold.{Press}";
 

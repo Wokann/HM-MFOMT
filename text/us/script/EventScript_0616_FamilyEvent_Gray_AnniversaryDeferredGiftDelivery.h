@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Gray_AnniversaryDeferredGiftDelivery_GiftDelivery[] =
     "Happy anniversary,\r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Gray_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder[] =
     "Empty your hands.\r\n"

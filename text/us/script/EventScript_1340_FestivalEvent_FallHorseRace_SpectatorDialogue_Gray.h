@@ -4,6 +4,6 @@ const char gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Gray_NoPlayerEntr
     "Now who should I bet on...{Press}";
 
 const char gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Gray_SupportsPlayerEntry[] =
-    "You're racing, {Player}?\r\n"
+    "You're racing, {PlayerName}?\r\n"
     "Great! I'll bet on you,\r\n"
     "then! {Press}";

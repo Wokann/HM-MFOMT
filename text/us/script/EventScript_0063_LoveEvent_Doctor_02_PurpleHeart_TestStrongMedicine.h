@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorWelcomesTimelyVisit[] =
-    "{Player}, what good timing.{Press}";
+    "{PlayerName}, what good timing.{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorIntroducesNewMedicine[] =
     "Today, I got some more\r\n"
@@ -23,7 +23,7 @@ const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorExplainsMedicineBenefits[
     "other one you had before.{Press}\p"
     "However, it's twice as\r\n"
     "effective!{Press}\p"
-    "Go ahead, {Player}.\r\n"
+    "Go ahead, {PlayerName}.\r\n"
     "Try it now!{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorMentionsSideEffect[] =
@@ -45,7 +45,7 @@ const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorAsksAboutMedicineEffect[]
     "So? What do you think...?{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorCallsElliAfterPlayerCollapses[] =
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "Talk to me!\r\n"
     "Elli! Come over here!{Press}";
 
@@ -82,7 +82,7 @@ const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorAcceptsEllisWarning[] =
     "I'm really sorry.{Press}";
 
 const char gText_LoveEvent_Doctor_02_PurpleHeart_DoctorPromisesNotToPressurePlayer[] =
-    "{Player}, I'm\r\n"
+    "{PlayerName}, I'm\r\n"
     "truly sorry. I won't\r\n"
     "ask you to do it again.{Press}";
 

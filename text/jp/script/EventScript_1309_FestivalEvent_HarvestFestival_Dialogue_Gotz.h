@@ -2,7 +2,7 @@ const char gText_FestivalEvent_HarvestFestival_Dialogue_Gotz_ItDoesntMatterWhatI
     "味がどんなだって、残すのは\r\n"
     "山や海や作った人に悪いから\r\n"
     "な。{Press}\p"
-    "{Player}もちゃんと\r\n"
+    "{PlayerName}もちゃんと\r\n"
     "食ったか？{Press}";
 
 const char gText_FestivalEvent_HarvestFestival_Dialogue_Gotz_NowThatImStuffedIveGot[] =

@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenGreetsPlayer[] =
-    "Hello, {Player}.{Press}";
+    "Hello, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenExpectsBasilToVisit[] =
     "Basil is supposed to come\r\n"
@@ -13,7 +13,7 @@ const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilThanksEllenForHelpingHisR
     "me, Ellen. {Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilGreetsPlayer[] =
-    "Hi, {Player}. {Press}";
+    "Hi, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilInvitesPlayerToHearRarePlantStory[] =
     "Today Ellen is going to tell\r\n"
@@ -45,7 +45,7 @@ const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilResolvesToFindWhiteFlower
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilAsksPlayerToBringFlowerToEllen[] =
     "If you find it,\r\n"
-    "{Player}, will you\r\n"
+    "{PlayerName}, will you\r\n"
     "bring it to Ellen for me?{Press}\p"
     "I'll try searching for it\r\n"
     "as well. {Press}";

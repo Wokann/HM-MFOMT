@@ -19,10 +19,10 @@ const char gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_CliffsBirthday
     "Cliff's birthday";
 
 const char gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Cliff_BabyBirthdayDateDialogueChoice_TodayIsBabySBirthdayYou[] =
-    "Today is {Baby}'s\r\n"
+    "Today is {ChildName}'s\r\n"
     "birthday!\r\n"
     "You forgot!?{Press}\p"
     "If we didn't celebrate,\r\n"

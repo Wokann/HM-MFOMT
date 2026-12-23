@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_AreYouDoneWorking[] =
-    "{NickName}、仕事終わった？{Press}";
+    "{PlayerNickname}、仕事終わった？{Press}";
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_Yes[] =
     "はい";
@@ -18,18 +18,18 @@ const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_GraysBirthday[]
     "グレイの誕生日";
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_YouCantBeSeriousTodayIs[] =
     "何を言い出すんだよ。今日は、\r\n"
-    "僕らの大事な{Baby}の\r\n"
+    "僕らの大事な{ChildName}の\r\n"
     "誕生日じゃないか！{Press}\p"
     "母親なんだからしっかり覚えと\r\n"
     "いてくれよ！{Press}";
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_ExcuseMeMyBirthdayTodayIs[] =
     "俺の誕生日？　違うだろ？\r\n"
-    "今日は、{Baby}の誕生日\r\n"
+    "今日は、{ChildName}の誕生日\r\n"
     "だよ。{Press}\p"
     "子供の誕生日くらいちゃんと覚\r\n"
     "えてろよ！{Press}";
@@ -41,7 +41,7 @@ const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_ThatsRightIsntI
     "なでお祝いしようね。{Press}";
 
 const char gText_FamilyEvent_Gray_BabyBirthdayDateDialogueChoice_IWonderWhatBabyWantsTo[] =
-    "{Baby}はこれからどんな\r\n"
+    "{ChildName}はこれからどんな\r\n"
     "人生を送るんだろうね。{Press}\p"
     "これからも、僕達はこの子の親\r\n"
     "として出来るだけのことをして\r\n"

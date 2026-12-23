@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_GraysBirthd
     "Gray's birthday";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_Anniversary[] =
     "Anniversary";
@@ -62,7 +62,7 @@ const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_WhatMyBirth
     "own birthday?{Press}";
 
 const char gText_FamilyEvent_Gray_PlayerBirthdayDinnerDialogueChoice_BabySBirthdayStopJokingAround[] =
-    "{Baby}'s birthday?\r\n"
+    "{ChildName}'s birthday?\r\n"
     "Stop joking around!{Press}\p"
     "You can't mix up things\r\n"
     "like that!{Press}";

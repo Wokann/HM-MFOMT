@@ -19,23 +19,23 @@ const char gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_GraysBirthd
     "Gray's birthday";
 
 const char gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 const char gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_Anniversary[] =
     "Anniversary";
 
 const char gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_NickNameSBirthdayIDontLike[] =
-    "{NickName}'s birthday?\r\n"
+    "{PlayerNickname}'s birthday?\r\n"
     "I don't like jokes like\r\n"
     "that! It's unbelievable!{Press}";
 
 const char gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_OfCourseYouRememberYepThats[] =
     "Of course you remember.\r\n"
     "Yep, that's my wife,\r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_NickNameYouRememberedMyBirthdayIm[] =
-    "{NickName}, you\r\n"
+    "{PlayerNickname}, you\r\n"
     "remembered my birthday.\r\n"
     "I'm so happy.{Press}\p"
     "Let's celebrate!{Press}";
@@ -50,7 +50,7 @@ const char gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_IWasLooking
     "celebrating it with you.{Press}";
 
 const char gText_FamilyEvent_Gray_SpouseBirthdayDinnerDialogueChoice_BabySBirthdayYouCantRemember[] =
-    "{Baby}'s birthday?\r\n"
+    "{ChildName}'s birthday?\r\n"
     "You can't remember your\r\n"
     "family's birthdays?{Press}";
 

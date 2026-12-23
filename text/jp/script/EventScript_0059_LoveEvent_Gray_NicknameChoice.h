@@ -16,10 +16,10 @@ const char gText_LoveEvent_Gray_Nickname_ChoiceCustomNickname[] =
     "その他";
 
 const char gText_LoveEvent_Gray_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayConfirmsSelectedNickname[] =
-    "えっと…　{NickName}♡\r\n"
+    "えっと…　{PlayerNickname}♡\r\n"
     "じゃあこれからは、これでいく\r\n"
     "ね。{Press}";
 
@@ -28,7 +28,7 @@ const char gText_LoveEvent_Gray_Nickname_GrayRequestsAnotherNickname[] =
     "だったら何て呼んだらいい？{Press}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayConfirmsCustomNickname[] =
-    "{NickName}♡　か…\r\n"
+    "{PlayerNickname}♡　か…\r\n"
     "うん。しっくりくるね。\r\n"
     "これからもよろしく。{Press}";
 
@@ -38,7 +38,7 @@ const char gText_LoveEvent_Gray_Nickname_GrayExplainsBlacksmithCommute[] =
     "屋を続けるからね。{Press}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayThanksPlayer[] =
-    "{NickName}、ありがとう。{Press}";
+    "{PlayerNickname}、ありがとう。{Press}";
 
 const char gText_LoveEvent_Gray_Nickname_GrayAnticipatesNewLife[] =
     "さぁ、\r\n"

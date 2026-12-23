@@ -14,7 +14,7 @@ const char gText_NPCEvent_Karen_Introduction_SoYoureTheNewGirlAt[] =
     "How do you do. {Press}";
 
 const char gText_NPCEvent_Karen_Introduction_HiTherePlayerDidYouCome[] =
-    "Hi there, {Player}.\r\n"
+    "Hi there, {PlayerName}.\r\n"
     "Did you come to shop?{Press}";
 
 const char gText_NPCEvent_Karen_Introduction_KarenInvitesPlayerToBrowseTheStore[] =

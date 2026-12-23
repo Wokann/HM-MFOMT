@@ -1,5 +1,5 @@
 const char gText_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction_PopuriAnnouncesRicksWeddingToKaren[] =
-    "あ、{NickName}！\r\n"
+    "あ、{PlayerNickname}！\r\n"
     "聞いて聞いてっ。{Press}\p"
     "お兄ちゃんがカレンと結婚\r\n"
     "するんだって。{Press}";

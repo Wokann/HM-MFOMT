@@ -17,30 +17,30 @@ const char gText_LoveEvent_Kai_Nickname_ChoiceCustomNickname[] =
     "Other";
 
 const char gText_LoveEvent_Kai_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 #ifdef UNIFY_REGIONS
 const char gText_LoveEvent_Kai_Nickname_KaiConfirmsPlayerNameNickname[] =
     "Okay, that's it then!\r\n"
     "I love you,\r\n"
-    "{NickName}{Press}";
+    "{PlayerNickname}{Press}";
 #endif
 
 const char gText_LoveEvent_Kai_Nickname_KaiConfirmsSelectedNickname[] =
     "Okay, that's it then!\r\n"
     "I love you,\r\n"
-    "{NickName}{Press}";
+    "{PlayerNickname}{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiRequestsAnotherNickname[] =
     "Something else?\r\n"
     "What?{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiConfirmsCustomNickname[] =
-    "Okay, {NickName},\r\n"
+    "Okay, {PlayerNickname},\r\n"
     "I love you!{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiAsksAboutSeasonalWork[] =
-    "By the way, {NickName},\r\n"
+    "By the way, {PlayerNickname},\r\n"
     "I'll live in Mineral Town\r\n"
     "with you forever, but{Press}\p"
     "I'm gonna keep working at\r\n"
@@ -55,7 +55,7 @@ const char gText_LoveEvent_Kai_Nickname_ChoiceDeclineSeasonalWork[] =
     "No";
 
 const char gText_LoveEvent_Kai_Nickname_KaiThanksPlayerForPermission[] =
-    "Thanks, {NickName}.\r\n"
+    "Thanks, {PlayerNickname}.\r\n"
     "{Press}";
 
 const char gText_LoveEvent_Kai_Nickname_KaiReassuresPlayerAboutTimeTogether[] =

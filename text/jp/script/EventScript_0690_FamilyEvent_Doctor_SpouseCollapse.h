@@ -5,5 +5,5 @@ const char gText_FamilyEvent_Doctor_SpouseCollapse_ImSorryToMakeYouWorry[] =
 
 const char gText_FamilyEvent_Doctor_SpouseCollapse_IllGoToBedNowSo[] =
     "患者さんのためにも、\r\n"
-    "{NickName}のためにも、今日\r\n"
+    "{PlayerNickname}のためにも、今日\r\n"
     "は休養をとることにするよ。{Press}";
