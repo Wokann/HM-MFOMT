@@ -2714,25 +2714,12 @@ void OpenCookingMenu(void);
 void OpenRecipeList(void);
 
 /*
- * Runs the Game Boy Advance/GameCube communication interface and waits for a
- * terminal GameCubeLinkResult. All four VM wrappers use the same four
- * result classes. SUCCESS is the only result for which the vanilla Harvest
- * Goddess script imports received link milestones. CANCELED_OR_FAILED covers
- * the ordinary unsuccessful and user/partner cancellation paths;
- * INCOMPATIBLE_SAVE_DATA is selected by the native state that displays the
- * two games' data-incompatibility message; UNAVAILABLE is the wrapper fallback
- * when no completed task object exists.
- * Return value: one of the GAMECUBE_LINK_RESULT_* values described above.
- * Parameters: none.
+ * Run the GameCube link screen. Only a successful transfer lets the
+ * Harvest Goddess script process received milestones. The screen maps
+ * a rejected save record to GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA.
  *
- * 运行 Game Boy Advance/GameCube 通信界面，并等待终态
- * GameCubeLinkResult。四版 VM 包装层使用相同的四类结果。
- * SUCCESS 是唯一会让原版女神脚本导入联机里程碑的结果；
- * CANCELED_OR_FAILED 覆盖普通失败及玩家／联机对方取消路径；
- * INCOMPATIBLE_SAVE_DATA 由显示两个游戏存档数据不兼容提示的原生
- * 状态选中；UNAVAILABLE 是没有已结束任务对象时的包装层后备值。
- * 返回值：上述 GAMECUBE_LINK_RESULT_* 之一。
- * 参数：无。
+ * 打开 GameCube 联动界面。仅在通信成功时，女神脚本才处理收到的联动记录。
+ * 对方拒绝存档时，界面返回 GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA。
  */
 GameCubeLinkResult RunGameCubeLink(void);
 

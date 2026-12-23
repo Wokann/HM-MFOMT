@@ -2,6 +2,7 @@
 #define GAME_STATE_TYPES_HH
 
 #include "prelude.h"
+#include "gamecube_link_save.hh"
 #include "utility/algorithm.hh"
 #include "world_ambient_types.hh"
 #include "farm.hh"
@@ -59,16 +60,16 @@ struct TVShoppingOrderState {
 struct GameStateLinkRecord {
     GameStateLinkRecord(u32 id) : local_save_id(id), last_partner_save_id(0)
     {
-        FillN(received_milestones, 9, 0);
-        FillN(local_milestones, 4, 0);
+        FillN(received_milestones, GAMECUBE_LINK_RECEIVED_MILESTONE_BYTES, 0);
+        FillN(local_milestones, GAMECUBE_LINK_LOCAL_MILESTONE_BYTES, 0);
     }
 
     void SetPartnerSaveId(u32 id) { last_partner_save_id = id; }
 
     u32 local_save_id;
     u32 last_partner_save_id;
-    u8 received_milestones[9];
-    u8 local_milestones[4];
+    u8 received_milestones[GAMECUBE_LINK_RECEIVED_MILESTONE_BYTES];
+    u8 local_milestones[GAMECUBE_LINK_LOCAL_MILESTONE_BYTES];
     /* +18 */ FixedStr<14> partner_farm_name;
     /* +28 */ FixedStr<14> partner_player_name;
     /* +38 */ FixedStr<14> partner_child_name;

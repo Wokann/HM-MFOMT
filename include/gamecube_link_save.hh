@@ -9,11 +9,14 @@ struct GameStateSaveImage;
 // The three names and milestone bytes have protocol-defined capacities.
 enum { GAMECUBE_LINK_ENCODED_NAME_SIZE = 8 };
 
+static int const GAMECUBE_LINK_LOCAL_MILESTONE_BYTES = 4;
+static int const GAMECUBE_LINK_RECEIVED_MILESTONE_BYTES = 9;
+
 struct PACKED GameCubeLinkOutgoingPacket {
     u8 farm_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 player_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 child_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
-    u8 milestones[4];
+    u8 milestones[GAMECUBE_LINK_LOCAL_MILESTONE_BYTES];
 };
 
 struct PACKED GameCubeLinkIncomingPacket {
@@ -21,7 +24,7 @@ struct PACKED GameCubeLinkIncomingPacket {
     u8 farm_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 player_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 child_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
-    u8 milestones[9];
+    u8 milestones[GAMECUBE_LINK_RECEIVED_MILESTONE_BYTES];
 };
 
 // The block protocol sends the first two words. The third word holds the

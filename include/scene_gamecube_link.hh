@@ -14,6 +14,13 @@ struct GameStateSaveImage;
 // Both protocols use the same virtual interface before their state methods.
 // Its data-free base owns the vptr at +0; each protocol's state starts at +4.
 struct LinkProtocol {
+    enum Result {
+        TRANSFER_SUCCESS = 0,
+        TRANSFER_CANCELED_OR_FAILED = 1,
+        TRANSFER_CANCELED_BY_PARTNER = 2,
+        TRANSFER_RECORD_REJECTED = 3,
+    };
+
     virtual void Initialize(u32 local_code, u32 remote_code, GameCubeLinkSaveIds * save_ids, void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size) = 0;
     virtual void Update() = 0;
     virtual void DispatchStateAction() = 0;

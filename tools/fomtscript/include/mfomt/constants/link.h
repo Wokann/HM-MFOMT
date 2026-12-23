@@ -1,40 +1,17 @@
 #ifndef GUARD_CONSTANTS_LINK_H
 #define GUARD_CONSTANTS_LINK_H
 
-/* Terminal results returned by the Game Boy Advance/GameCube communication
- * task. The FoMT-US native state machine establishes these values directly:
- * 0 follows the "Communication complete" path; 1 is the shared unsuccessful
- * or canceled path; 2 is emitted for the incompatible-save-data path whose
- * message says the two games' data do not work together; 3 is the VM wrapper's
- * fallback when no completed communication task is available. FoMT-JP and
- * both MFoMT ROMs use structurally equivalent wrappers and state machines.
- *
- * GBA/GameCube 通信任务返回的终态结果。FoMT-US 原生状态机可直接确认：
- * 0 走“通信完成”路径；1 是共用的未成功或取消路径；2 用于存档数据
- * 不兼容路径，对应“两个游戏的数据无法配合”的提示；3 是没有可用的
- * 已结束通信任务时，VM 包装层使用的后备值。FoMT-JP 及 MFoMT 两版的
- * 包装层与状态机结构等价。 */
+/* RunGameCubeLink returns the final UI result after protocol errors are handled.
+ * RunGameCubeLink 返回通信界面处理完协议错误后的结果。 */
 enum GameCubeLinkResult
 {
     GAMECUBE_LINK_RESULT_SUCCESS = 0,
     GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED = 1,
     GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA = 2,
-    GAMECUBE_LINK_RESULT_UNAVAILABLE = 3,
 };
 
-/* Complete A Wonderful Life character-profile progress domain shared by all
- * four targets. Each received profile-progress milestone increments the
- * corresponding field while its value is at most LEVEL_2, so the persistent
- * range is 0-3. The bookshelf menu treats only zero as unavailable and opens
- * the character's reference page for levels 1-3. The numbered unlocked tiers
- * are intentional: scripts prove their order and bounds, but do not expose
- * distinct official English labels for the three page-content levels.
- *
- * 四个目标版本共用的《A Wonderful Life》人物资料进度完整取值域。收到对应的
- * 资料进度里程碑时，只要当前值不高于 LEVEL_2，脚本就会将字段加一，因此持久
- * 范围为 0-3。书架菜单只把 0 视为不可用，等级 1-3 均会打开对应人物资料页。
- * 三个已解锁等级有意保留编号：脚本能够证明其顺序和边界，但没有提供三档页面
- * 内容各自的官方英文名称。 */
+/* A profile advances while its current level is at most 2. Only level 0 is locked.
+ * 资料等级不超过 2 时可再提升一级，只有 0 级无法阅览。 */
 enum AwlProfileLevel
 {
     AWL_PROFILE_LOCKED = 0,
@@ -43,18 +20,8 @@ enum AwlProfileLevel
     AWL_PROFILE_LEVEL_3 = 3,
 };
 
-/* Complete local GBA-to-GameCube milestone bit domain. The shipped FoMT
- * dispatcher enumerates slots 0-21; MFoMT extends the same physical domain
- * through slot 27. Slots 0-9 are proven by their sole dialogue writers and
- * consumers. Slots 10-26 are paired directly with named completion predicates
- * and persistent "milestone recorded" variables in both regions; slot 27 is
- * the MFoMT-only ten-cooking-festival-wins record handled by Thomas.
- *
- * 完整的 GBA→GameCube 本地里程碑位域。FoMT 原版派发脚本枚举 0-21；
- * MFoMT 把相同物理域扩展到 27。槽 0-9 由其唯一的对话写入者和消费者确认；
- * 10-26 在两个地区版本中都直接与具名完成条件及持久化“已记录里程碑”变量配对；
- * 27 是 MFoMT 独有、由 Thomas 处理的料理节十胜记录。
- */
+/* Milestones sent from the GBA to the linked GameCube game.
+ * 从 GBA 发送到 GameCube 的联动记录。 */
 enum LocalLinkMilestoneId
 {
     LOCAL_LINK_MILESTONE_VAN_ALBUM_PROGRESS = 0,
@@ -80,29 +47,15 @@ enum LocalLinkMilestoneId
     LOCAL_LINK_MILESTONE_MOUNTAIN_AND_SEASIDE_COTTAGES_BUILT = 20,
     LOCAL_LINK_MILESTONE_MYTHIC_TOOL_OBTAINED = 21,
     LOCAL_LINK_MILESTONE_TEN_FRISBEE_TOURNAMENT_WINS = 22,
-    LOCAL_LINK_MILESTONE_TEN_FESTIVAL_HORSE_RACE_WINS = 23,
+    LOCAL_LINK_MILESTONE_TEN_HORSE_RACE_WINS = 23,
     LOCAL_LINK_MILESTONE_TEN_CHICKEN_FESTIVAL_WINS = 24,
     LOCAL_LINK_MILESTONE_TEN_COW_FESTIVAL_WINS = 25,
     LOCAL_LINK_MILESTONE_TEN_SHEEP_FESTIVAL_WINS = 26,
     LOCAL_LINK_MILESTONE_TEN_COOKING_FESTIVAL_WINS = 27,
 };
 
-/* Complete GameCube-to-GBA received-milestone bit domain. The four shipped
- * dispatchers prove slots 0-2 and 4-38 from the exact profile or unlock state
- * each bit advances, and slots 39 onward from the exact one-shot dialogue flag
- * each bit sets. Slot 3 is present in the transferred bit layout but none of
- * the four GBA dispatchers consumes it, so it remains explicitly reserved.
- * FoMT handles slots 0-48; MFoMT extends the same ordered domain through 60.
- * This is intentionally a different type from local milestones because equal
- * numeric IDs in the two directions do not imply equal meaning.
- *
- * 完整的 GameCube→GBA 接收里程碑位域。四套原版派发脚本通过每一位推进的
- * 具体人物资料或解锁状态，直接确认了槽 0-2 与 4-38；槽 39 以后则由每一位
- * 设置的具体一次性对话标志确认。槽 3 存在于传输位布局中，但四套 GBA 派发
- * 脚本均不消费它，因此明确保留为保留槽。FoMT 处理 0-48，MFoMT 将相同有序
- * 域扩展到 60。它有意与本地里程碑使用不同类型，因为两个方向中相同的数字
- * ID 并不表示相同语义。
- */
+/* Received bits used by the GBA scripts. Bit 3 is skipped by the dispatcher.
+ * GBA 脚本使用的接收标志，派发脚本跳过第 3 位。 */
 enum ReceivedLinkMilestoneId
 {
     RECEIVED_LINK_MILESTONE_VAN_INTRODUCTION_AND_ALBUM_PROGRESS = 0,

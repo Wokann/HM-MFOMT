@@ -219,7 +219,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 }
                 if (VarGet(VAR_HORSE_RACE_WINS) >= 10 && VarGet(VAR_GAMECUBE_LINK_TEN_HORSE_RACE_WINS_MILESTONE_RECORDED) == FALSE)
                 {
-                    SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_TEN_FESTIVAL_HORSE_RACE_WINS);
+                    SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_TEN_HORSE_RACE_WINS);
                     VarSet(VAR_GAMECUBE_LINK_TEN_HORSE_RACE_WINS_MILESTONE_RECORDED, TRUE);
                 }
                 if (VarGet(VAR_CHICKEN_FESTIVAL_WINS) >= 10 && VarGet(VAR_GAMECUBE_LINK_TEN_CHICKEN_FESTIVAL_WINS_MILESTONE_RECORDED) == FALSE)
