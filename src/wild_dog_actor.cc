@@ -1,9 +1,10 @@
+#include "constants/animations.h"
 #include "constants/entities.h"
 #include "constants/maps.h"
 #include "constants/weather.h"
 #include "wild_dog_actor.hh"
 #include "game_object.hh"
-#include "actor_runtime_data.hh"
+#include "world_runtime.hh"
 #include "random.hh"
 #include "utility/vec2.hh"
 #include "time_of_day_types.hh"
@@ -14,19 +15,23 @@
 extern "C" char const gCppRuntimeError_EntityUiFourth[] =
     "Error";
 
-extern "C" u16 const gWildDogMotionAnimations[] = {
-    0x0A13, 0x0A17, 0x0A1B, 0x0A1F, 0x0A23,
+extern "C" u16 const gWildDogMotionAnimations[WILD_DOG_MOTION_COUNT] = {
+    ANIMATION_WILD_DOG_IDLE,
+    ANIMATION_WILD_DOG_WALK,
+    ANIMATION_WILD_DOG_RUN,
+    ANIMATION_WILD_DOG_ATTACK,
+    ANIMATION_WILD_DOG_STATIONARY_4,
 };
 
 u32 FindNearestWildDogTarget(GameObject * world, u32 map, i32 x, i32 y)
 {
-    u32 nearest = WILD_DOG_NO_TARGET;
+    u32 nearest = WORLD_ENTITY_SLOT_COUNT;
     i32 nearest_distance = 0;
     for (i32 id = ENTITY_ANIMAL_CHICKEN_SLOT_1; id <= ENTITY_BARN_ANIMAL_SLOT_16; ++id) {
         AnimalActor * animal = static_cast<AnimalActor *>(world->GetEntity(id));
         if (animal != nullptr && animal->GetMap() == map && animal->CanBeAttackedByWildDog()) {
             i32 distance = SquaredPixelDistance(*animal, x, y);
-            if (nearest == WILD_DOG_NO_TARGET || nearest_distance > distance) {
+            if (nearest == WORLD_ENTITY_SLOT_COUNT || nearest_distance > distance) {
                 nearest = id;
                 nearest_distance = distance;
             }
@@ -74,7 +79,7 @@ void WildDogDepartureBehavior::Update(WildDogActor * actor, ActorMovementBounds 
     if (map == MAP_FARM && (abs(target_x - x) > 15 || abs(target_y - y) > 15)) {
         if (remaining == 0) {
             if (IsWildDogExitCorridor(x, y)) {
-                u32 facing = y < target_y ? 0 : 1;
+                u32 facing = y < target_y ? FACING_DOWN : FACING_UP;
                 actor->SetFacingIfChanged(facing);
             } else {
                 u32 facing = actor->GetFacing();
@@ -99,13 +104,13 @@ u32 WildDogDepartureBehavior::GetMotion(WildDogActor const * actor) const
 static inline void SelectNextWildDogState(WildDogActor * actor)
 {
     WildDogRuntimeData * saved = actor->saved_model;
-    u32 target = WILD_DOG_NO_TARGET;
+    u32 target = WORLD_ENTITY_SLOT_COUNT;
     if (GetWildDogAttackStamina(*saved) != 0)
         target = FindNearestWildDogTarget(GetGameWorld(*actor), actor->GetMap(),
             actor->GetQ16X() >> 16, actor->GetQ16Y() >> 16);
     else
         actor->RequestSound(0xAA);
-    if (target != WILD_DOG_NO_TARGET) {
+    if (target != WORLD_ENTITY_SLOT_COUNT) {
         if (RandomBelow(100) < 70) {
             WildDogChaseState state;
             state.frames_remaining = 0;
@@ -147,7 +152,7 @@ void WildDogChaseBehavior::Update(WildDogActor * actor, ActorMovementBounds * bo
         if (attempts != 0 && (abs(target_x - x) > 15 || abs(target_y - y) > 15)) {
             if (remaining == 0 || (abs(state.last_target_x - x) <= 15 && abs(state.last_target_y - y) <= 15)) {
                 if (IsWildDogExitCorridor(x, y)) {
-                    u32 facing = y < target_y ? 0 : 1;
+                    u32 facing = y < target_y ? FACING_DOWN : FACING_UP;
                     if (actor->facing != facing)
                         actor->SetAnimFacing(facing);
                 } else {
@@ -164,7 +169,7 @@ void WildDogChaseBehavior::Update(WildDogActor * actor, ActorMovementBounds * bo
             return;
         }
         WildDogAttackPayload attack;
-        attack.fields.frames_remaining = 36;
+        attack.fields.frames_remaining = WILD_DOG_ATTACK_FRAMES;
         attack.fields.attacking = 1;
         attack.fields.target_entity = state.target_entity;
         SetWildDogAttackState(*saved, attack);
@@ -188,7 +193,7 @@ void WildDogAttackBehavior::Update(WildDogActor * actor, ActorMovementBounds * b
             i32 x = actor->GetQ16X() >> 16;
             i32 y = actor->GetQ16Y() >> 16;
             u32 target = FindNearestWildDogTarget(world, map, x, y);
-            if (target == WILD_DOG_NO_TARGET)
+            if (target == WORLD_ENTITY_SLOT_COUNT)
                 target = state.target_entity;
             AnimalActor * animal = static_cast<AnimalActor *>(world->GetEntity(target));
             if (animal != nullptr && animal->GetMap() == map && animal->CanBeAttackedByWildDog()) {
@@ -201,7 +206,7 @@ void WildDogAttackBehavior::Update(WildDogActor * actor, ActorMovementBounds * b
             SelectNextWildDogState(actor);
             return;
         }
-        remaining = 36;
+        remaining = WILD_DOG_ATTACK_FRAMES;
         state.attacking = 1;
         actor->RequestSound(0xAB);
     }
@@ -256,7 +261,7 @@ u32 WildDogReactionBehavior::GetMotion(WildDogActor const * actor) const
 }
 
 WildDogActor::WildDogActor(GameObject * world, WildDogRuntimeData * saved)
-    : AnimalActor(world, saved->GetLocation(), 0xA1B), saved_model(saved)
+    : AnimalActor(world, saved->GetLocation(), ANIMATION_WILD_DOG_RUN), saved_model(saved)
 {
     behaviors[WILD_DOG_STATE_INACTIVE] = new WildDogInactiveBehavior();
     behaviors[WILD_DOG_STATE_DEPARTURE] = new WildDogDepartureBehavior();
@@ -292,11 +297,12 @@ void WildDogActor::Update(EntityUpdateContext const & context)
     GameObject * world = GetGameWorld(*this);
     if (context.minute_advanced && GetMap() != MAP_FARM) {
         GameStateClock const * clock = world->GetClock();
-        if (clock->calendar.time.clock_hour == 20 && clock->calendar.time.clock_minute == 0
+        if (clock->calendar.time.clock_hour == WILD_DOG_ARRIVAL_HOUR
+            && clock->calendar.time.clock_minute == 0
             && clock->weather_today == WEATHER_SUNNY) {
             Vec2 position = RandomBelow(2) != 0 ? Vec2(264, 720) : Vec2(340, -16);
             u32 target = FindNearestWildDogTarget(world, MAP_FARM, position.x, position.y);
-            if (target != WILD_DOG_NO_TARGET && RandomBelow(100) < 15) {
+            if (target != WORLD_ENTITY_SLOT_COUNT && RandomBelow(100) < WILD_DOG_ARRIVAL_PERCENT) {
                 Location const location(MAP_FARM, position.x, position.y);
                 ActorLocation const actor_location(location, 1);
                 SetLocation(actor_location);
@@ -333,7 +339,7 @@ void WildDogActor::Update(EntityUpdateContext const & context)
         u32 movement_facing = facing;
         if ((movement_state == WILD_DOG_STATE_DEPARTURE
                 || movement_state == WILD_DOG_STATE_CHASE)
-            && movement_facing <= 1 && IsWildDogExitCorridor(GetQ16X() >> 16, GetQ16Y() >> 16))
+            && movement_facing <= FACING_UP && IsWildDogExitCorridor(GetQ16X() >> 16, GetQ16Y() >> 16))
             movement_bounds = nullptr;
         ApplyMovement(movement_bounds);
     }
@@ -361,7 +367,7 @@ i32 GetWildDogMotionSpeed(WildDogActor const * actor, u32 motion)
         return ENTITY_MOVE_SPEED_Q16_1_PIXEL_PER_FRAME;
     case WILD_DOG_MOTION_IDLE:
     case WILD_DOG_MOTION_ATTACK:
-    case 4:
+    case WILD_DOG_MOTION_STATIONARY_4:
     default:
         return 0;
     }
@@ -380,12 +386,12 @@ void WildDogActor::ReactToToolHit()
     AnimalReactionPayload payload;
 
     payload.bits.frames_remaining = 240 + RandomBelow(120);
-    payload.bits.retreat_frames = 0x3C;
+    payload.bits.retreat_frames = WILD_DOG_RETREAT_FRAMES;
     payload.bits.target_is_dog = 0;
     payload.bits.retarget_frames = 0;
 
     SetWildDogReactionState(*saved_model, payload);
-    ReduceWildDogAttackStamina(*saved_model, 15);
+    ReduceWildDogAttackStamina(*saved_model, WILD_DOG_TOOL_HIT_STAMINA_LOSS);
 
     StartActorSpriteEffect(*this, 2, false);
 
@@ -400,12 +406,12 @@ void WildDogActor::ReactToDogAttack()
     AnimalReactionPayload payload;
 
     payload.bits.frames_remaining = 240 + RandomBelow(120);
-    payload.bits.retreat_frames = 0x3C;
+    payload.bits.retreat_frames = WILD_DOG_RETREAT_FRAMES;
     payload.bits.target_is_dog = 1;
     payload.bits.retarget_frames = 0;
 
     SetWildDogReactionState(*saved_model, payload);
-    ReduceWildDogAttackStamina(*saved_model, 4);
+    ReduceWildDogAttackStamina(*saved_model, WILD_DOG_PET_ATTACK_STAMINA_LOSS);
 
     StartActorSpriteEffect(*this, 2, false);
 

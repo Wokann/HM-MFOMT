@@ -11,7 +11,10 @@ enum WildDogBehaviorState
     WILD_DOG_STATE_CHASE,
     WILD_DOG_STATE_ATTACK,
     WILD_DOG_STATE_REACTION,
+    WILD_DOG_STATE_COUNT,
 };
+
+enum { WILD_DOG_MAX_ATTACK_STAMINA = 100 };
 
 struct WildDogDepartureState
 {

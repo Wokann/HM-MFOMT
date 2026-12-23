@@ -1,6 +1,7 @@
 #ifndef WILD_DOG_ACTOR_HH
 #define WILD_DOG_ACTOR_HH
 
+#include "actor_runtime_data.hh"
 #include "animal_actor.hh"
 #include "smart_ptr.hh"
 
@@ -8,10 +9,16 @@ struct GameObject;
 struct EntityUpdateContext;
 struct EntityVisualController;
 struct ActorMovementBounds;
-struct WildDogRuntimeData;
 struct WildDogActor;
 
-enum { WILD_DOG_NO_TARGET = 100 };
+enum {
+    WILD_DOG_ARRIVAL_HOUR = 20,
+    WILD_DOG_ARRIVAL_PERCENT = 15,
+    WILD_DOG_ATTACK_FRAMES = 36,
+    WILD_DOG_RETREAT_FRAMES = 60,
+    WILD_DOG_TOOL_HIT_STAMINA_LOSS = 15,
+    WILD_DOG_PET_ATTACK_STAMINA_LOSS = 4,
+};
 
 enum WildDogMotion
 {
@@ -19,6 +26,8 @@ enum WildDogMotion
     WILD_DOG_MOTION_WALK,
     WILD_DOG_MOTION_RUN,
     WILD_DOG_MOTION_ATTACK,
+    WILD_DOG_MOTION_STATIONARY_4,
+    WILD_DOG_MOTION_COUNT,
 };
 
 // Behavior objects only contain their vptr. Native ownership frees them
@@ -43,7 +52,7 @@ struct WildDogActor : AnimalActor {
     virtual void PauseMovement(u32 frames);
 
     WildDogRuntimeData * saved_model;
-    SmartPtr<WildDogBehavior> behaviors[5];
+    SmartPtr<WildDogBehavior> behaviors[WILD_DOG_STATE_COUNT];
     u32 cached_motion;
     u32 cached_facing;
 };
@@ -90,7 +99,7 @@ WildDogBehavior * GetCurrentWildDogBehavior(WildDogActor const * actor);
 
 EXTERN_C_END
 
-extern "C" u16 const gWildDogMotionAnimations[];
+extern "C" u16 const gWildDogMotionAnimations[WILD_DOG_MOTION_COUNT];
 
 extern "C" char const gCppRuntimeError_EntityUiFourth[];
 

@@ -4,7 +4,7 @@
 WildDogRuntimeData::WildDogRuntimeData()
     : Actor(ActorLocation(Location(MAP_NONE, 0, 0), 0))
 {
-    attack_stamina = 100;
+    attack_stamina = WILD_DOG_MAX_ATTACK_STAMINA;
     behavior_state = WILD_DOG_STATE_INACTIVE;
 }
 
@@ -19,8 +19,8 @@ extern "C" void ReduceWildDogAttackStamina(WildDogRuntimeData & self, int amount
 
     if (stamina < 0)
         stamina = 0;
-    else if (stamina > 100)
-        stamina = 100;
+    else if (stamina > WILD_DOG_MAX_ATTACK_STAMINA)
+        stamina = WILD_DOG_MAX_ATTACK_STAMINA;
 
     self.attack_stamina = stamina;
 }
@@ -61,5 +61,5 @@ extern "C" void ResetWildDogRuntimeState(WildDogRuntimeData & self)
 
     self.SetLocation(location);
     SetWildDogInactiveState(self, unused);
-    self.attack_stamina = 100;
+    self.attack_stamina = WILD_DOG_MAX_ATTACK_STAMINA;
 }
