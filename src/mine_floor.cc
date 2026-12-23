@@ -1,6 +1,7 @@
 #include "constants/maps.h"
 #include "constants/mines.h"
 #include "constants/tools.h"
+#include "config.h"
 #include "time_of_day.hh"
 #include "mine_floor.hh"
 #include "mine_floor_items.h"
@@ -477,6 +478,15 @@ u32 MineFloorState::GetLakeRockTableIndex(u32 floor) const
     case 160:
     case 180:
         return LAKE_ROCK_ROW_B120_B140_B160_B180;
+#ifdef BUGFIX
+    // Retail sends these floors to the same row as B120.
+    case 210:
+    case 220:
+    case 230:
+    case 240:
+    case 250:
+        return LAKE_ROCK_ROW_B210_B220_B230_B240_B250;
+#endif
     }
 
     if (floor <= 20)
@@ -938,12 +948,22 @@ bool MineFloorState::HasFoundTeleportStone() const
 }
 
 // The original uses the other mine's column counts.
+#ifdef BUGFIX
+#define BURIED_WEIGHT_COPY_COUNT(mine) ((mine) == MINE_LAKE ? 10 : 5)
+#define ROCK_WEIGHT_COPY_COUNT(mine) ((mine) == MINE_LAKE ? 14 : 10)
+#else
 #define BURIED_WEIGHT_COPY_COUNT(mine) ((mine) == MINE_LAKE ? 5 : 10)
 #define ROCK_WEIGHT_COPY_COUNT(mine) ((mine) == MINE_LAKE ? 10 : 14)
+#endif
 
 void MineFloorState::CopyCurrentItemWeights(u8 * weights, GameStateSaveImage const & game) const
 {
+#ifdef BUGFIX
+    // The highest bit of the 10-bit map ID is set in deep lake mine floors.
+    if (game.farmer.GetLocation().map > static_cast<u32>(MAP_SPRING_MINE_FLOOR_255)) {
+#else
     if (static_cast<i32>(game.farmer.GetLocation().map) > MAP_SPRING_MINE_FLOOR_255) {
+#endif
         u32 floor = game.farmer.GetLocation().map - static_cast<i32>(MAP_LAKE_MINE_FLOOR_0);
         u32 index = GetLakeBuriedItemTableIndex(floor);
         for (i32 i = 0; i < BURIED_WEIGHT_COPY_COUNT(MINE_LAKE); ++i)

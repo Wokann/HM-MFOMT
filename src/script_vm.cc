@@ -1,5 +1,6 @@
 #pragma implementation "script_vm.hh"
 #include <algorithm>
+#include "config.h"
 #include "script_vm.hh"
 #include "tools/fomtscript/include/script_opcodes.h"
 
@@ -41,8 +42,12 @@ bool AScriptEngine::Load(u8 const * script_data)
 
         code = nullptr;
 
+#ifdef BUGFIX
+        while (offset < length)
+#else
         // BUG: At the declared end of the script, the retail loader reads one more chunk header.
         while (offset <= length)
+#endif
         {
             ScriptChunkHeader chunk;
             memcpy(&chunk, script + offset, sizeof(ScriptChunkHeader));
