@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define BLACKSMITH_YARN_MAKER_TILE_FILES "graphics/archives/blacksmith_yarn_maker/blacksmith_yarn_maker.4bpp"
-#define BLACKSMITH_YARN_MAKER_PALETTE_FILES "graphics/archives/blacksmith_yarn_maker/blacksmith_yarn_maker.gbapal"
+#include "graphics/archive_files.h"
 
 const struct BlacksmithYarnMakerArchive
 {
@@ -45,6 +43,3 @@ const struct BlacksmithYarnMakerArchive
         { 0, 0 },
     },
 };
-
-#undef BLACKSMITH_YARN_MAKER_TILE_FILES
-#undef BLACKSMITH_YARN_MAKER_PALETTE_FILES

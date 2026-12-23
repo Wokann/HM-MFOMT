@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define MINIGAME_START_BANNER_TILE_FILES "graphics/archives/minigame_start_banner/minigame_start_banner_tiles.4bpp"
-#define MINIGAME_START_BANNER_PALETTE_FILES "graphics/archives/minigame_start_banner/minigame_start_banner_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct MinigameStartBannerArchive
 {
@@ -47,6 +45,3 @@ const struct MinigameStartBannerArchive
         { 0, 0 },
     },
 };
-
-#undef MINIGAME_START_BANNER_TILE_FILES
-#undef MINIGAME_START_BANNER_PALETTE_FILES

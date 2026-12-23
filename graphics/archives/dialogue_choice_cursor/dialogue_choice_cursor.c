@@ -1,11 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define DIALOGUE_CHOICE_CURSOR_TILE_FILES \
-    "graphics/archives/dialogue_choice_cursor/dialogue_choice_cursor_000.4bpp", \
-    "graphics/archives/dialogue_choice_cursor/dialogue_choice_cursor_001.4bpp", \
-    "graphics/archives/dialogue_choice_cursor/dialogue_choice_cursor_002.4bpp"
-#define DIALOGUE_CHOICE_CURSOR_PALETTE_FILES "graphics/archives/dialogue_choice_cursor/dialogue_choice_cursor_000.gbapal"
+#include "graphics/archive_files.h"
 
 const struct DialogueChoiceCursorArchive
 {
@@ -52,6 +47,3 @@ const struct DialogueChoiceCursorArchive
         { 2, 8 },
     },
 };
-
-#undef DIALOGUE_CHOICE_CURSOR_TILE_FILES
-#undef DIALOGUE_CHOICE_CURSOR_PALETTE_FILES

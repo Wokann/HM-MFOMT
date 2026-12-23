@@ -1,28 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define ACTORS_TILE_FILES \
-    "graphics/archives/actors/actor_animation_tiles_00.4bpp", \
-    "graphics/archives/actors/actor_animation_tiles_01.4bpp", \
-    "graphics/archives/actors/actor_animation_tiles_02.4bpp", \
-    "graphics/archives/actors/actor_animation_tiles_03.4bpp", \
-    "graphics/archives/actors/actor_animation_tiles_04.4bpp", \
-    "graphics/archives/actors/actor_animation_tiles_05.4bpp", \
-    "graphics/archives/actors/actor_animation_tiles_06.4bpp", \
-    "graphics/archives/actors/actor_animation_tiles_07.4bpp", \
-    "graphics/archives/actors/actor_animation_tiles_08.4bpp"
-#define ACTORS_PALETTE_FILES \
-    "graphics/archives/actors/actor_animation_palettes_000_015.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_016_031.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_032_047.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_048_063.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_064_079.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_080_095.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_096_111.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_112_127.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_128_143.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_144_159.gbapal", \
-    "graphics/archives/actors/actor_animation_palettes_160_169.gbapal"
+#include "graphics/archive_files.h"
 
 const struct ActorsArchive
 {
@@ -14635,6 +14613,3 @@ const struct ActorsArchive
         { 3022,  12 },
     },
 };
-
-#undef ACTORS_TILE_FILES
-#undef ACTORS_PALETTE_FILES

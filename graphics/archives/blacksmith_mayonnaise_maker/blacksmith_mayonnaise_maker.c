@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define BLACKSMITH_MAYONNAISE_MAKER_TILE_FILES "graphics/archives/blacksmith_mayonnaise_maker/blacksmith_mayonnaise_maker.4bpp"
-#define BLACKSMITH_MAYONNAISE_MAKER_PALETTE_FILES "graphics/archives/blacksmith_mayonnaise_maker/blacksmith_mayonnaise_maker.gbapal"
+#include "graphics/archive_files.h"
 
 const struct BlacksmithMayonnaiseMakerArchive
 {
@@ -45,6 +43,3 @@ const struct BlacksmithMayonnaiseMakerArchive
         { 0, 0 },
     },
 };
-
-#undef BLACKSMITH_MAYONNAISE_MAKER_TILE_FILES
-#undef BLACKSMITH_MAYONNAISE_MAKER_PALETTE_FILES

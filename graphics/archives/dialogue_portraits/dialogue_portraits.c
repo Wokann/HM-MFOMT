@@ -1,15 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define DIALOGUE_PORTRAITS_TILE_FILES \
-    "graphics/archives/dialogue_portraits/dialogue_portrait_tiles_00.4bpp", \
-    "graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp", \
-    "graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp"
-#define DIALOGUE_PORTRAITS_PALETTE_FILES \
-    "graphics/archives/dialogue_portraits/dialogue_portrait_palettes_00_15.gbapal", \
-    "graphics/archives/dialogue_portraits/dialogue_portrait_palettes_16_31.gbapal", \
-    "graphics/archives/dialogue_portraits/dialogue_portrait_palettes_32_47.gbapal", \
-    "graphics/archives/dialogue_portraits/dialogue_portrait_palettes_48_51.gbapal"
+#include "graphics/archive_files.h"
 
 const struct DialoguePortraitsArchive
 {
@@ -1637,6 +1628,3 @@ const struct DialoguePortraitsArchive
         { 183, 0 },
     },
 };
-
-#undef DIALOGUE_PORTRAITS_TILE_FILES
-#undef DIALOGUE_PORTRAITS_PALETTE_FILES

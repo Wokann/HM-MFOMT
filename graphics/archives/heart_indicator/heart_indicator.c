@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define HEART_INDICATOR_TILE_FILES "graphics/archives/heart_indicator/heart_indicator_tiles.4bpp"
-#define HEART_INDICATOR_PALETTE_FILES "graphics/archives/heart_indicator/heart_indicator_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct HeartIndicatorArchive
 {
@@ -122,6 +120,3 @@ const struct HeartIndicatorArchive
         { 20, 8 },
     },
 };
-
-#undef HEART_INDICATOR_TILE_FILES
-#undef HEART_INDICATOR_PALETTE_FILES

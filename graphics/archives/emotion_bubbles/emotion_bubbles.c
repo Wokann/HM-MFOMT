@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define EMOTION_BUBBLES_TILE_FILES "graphics/archives/emotion_bubbles/emotion_bubbles_tiles.4bpp"
-#define EMOTION_BUBBLES_PALETTE_FILES "graphics/archives/emotion_bubbles/emotion_bubbles_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct EmotionBubblesArchive
 {
@@ -151,6 +149,3 @@ const struct EmotionBubblesArchive
 #endif
     },
 };
-
-#undef EMOTION_BUBBLES_TILE_FILES
-#undef EMOTION_BUBBLES_PALETTE_FILES

@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define MINIGAME_WATERING_SOIL_TILE_FILES "graphics/archives/minigame_watering_soil/minigame_watering_soil.4bpp"
-#define MINIGAME_WATERING_SOIL_PALETTE_FILES "graphics/archives/minigame_watering_soil/minigame_watering_soil.gbapal"
+#include "graphics/archive_files.h"
 
 const struct MinigameWateringSoilArchive
 {
@@ -45,6 +43,3 @@ const struct MinigameWateringSoilArchive
         { 0, 0 },
     },
 };
-
-#undef MINIGAME_WATERING_SOIL_TILE_FILES
-#undef MINIGAME_WATERING_SOIL_PALETTE_FILES

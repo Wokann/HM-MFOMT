@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_NEW_YEAR_SUNRISE_TILE_FILES "graphics/archives/festival_new_year_sunrise/festival_new_year_sunrise_tiles.4bpp"
-#define FESTIVAL_NEW_YEAR_SUNRISE_PALETTE_FILES "graphics/archives/festival_new_year_sunrise/festival_new_year_sunrise_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalNewYearSunriseArchive
 {
@@ -80,6 +78,3 @@ const struct FestivalNewYearSunriseArchive
         { 0, 200 },
     },
 };
-
-#undef FESTIVAL_NEW_YEAR_SUNRISE_TILE_FILES
-#undef FESTIVAL_NEW_YEAR_SUNRISE_PALETTE_FILES

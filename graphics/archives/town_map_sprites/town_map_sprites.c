@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define TOWN_MAP_SPRITES_TILE_FILES "graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp"
-#define TOWN_MAP_SPRITES_PALETTE_FILES "graphics/archives/town_map_sprites/town_map_sprites_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct TownMapSpritesArchive
 {
@@ -79,6 +77,3 @@ const struct TownMapSpritesArchive
         { 15, 18 },
     },
 };
-
-#undef TOWN_MAP_SPRITES_TILE_FILES
-#undef TOWN_MAP_SPRITES_PALETTE_FILES

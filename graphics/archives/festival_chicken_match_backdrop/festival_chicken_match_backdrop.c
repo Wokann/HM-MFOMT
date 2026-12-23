@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_CHICKEN_MATCH_BACKDROP_TILE_FILES "graphics/archives/festival_chicken_match_backdrop/festival_chicken_match_backdrop_tiles.4bpp"
-#define FESTIVAL_CHICKEN_MATCH_BACKDROP_PALETTE_FILES "graphics/archives/festival_chicken_match_backdrop/festival_chicken_match_backdrop_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalChickenMatchBackdropArchive
 {
@@ -57,6 +55,3 @@ const struct FestivalChickenMatchBackdropArchive
         { 2, 4 },
     },
 };
-
-#undef FESTIVAL_CHICKEN_MATCH_BACKDROP_TILE_FILES
-#undef FESTIVAL_CHICKEN_MATCH_BACKDROP_PALETTE_FILES

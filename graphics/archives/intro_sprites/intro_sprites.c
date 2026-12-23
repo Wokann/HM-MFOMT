@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define INTRO_SPRITES_TILE_FILES "graphics/archives/intro_sprites/frame_0000.4bpp"
-#define INTRO_SPRITES_PALETTE_FILES "graphics/archives/intro_sprites/frame_0000.gbapal"
+#include "graphics/archive_files.h"
 
 const struct IntroSpritesArchive
 {
@@ -52,6 +50,3 @@ const struct IntroSpritesArchive
         { 1, 6 },
     },
 };
-
-#undef INTRO_SPRITES_TILE_FILES
-#undef INTRO_SPRITES_PALETTE_FILES

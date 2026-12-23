@@ -1,47 +1,7 @@
 #include "constants/object_icons.h"
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define OBJECT_ICONS_TILE_FILES \
-    "graphics/archives/object_icons/object_icon_tiles_00.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_01.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_02.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_03.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_04.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_05.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_06.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_07.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_08.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_09.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_10.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_11.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_12.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_13.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_14.4bpp", \
-    "graphics/archives/object_icons/object_icon_tiles_15.4bpp"
-#define OBJECT_ICONS_PALETTE_FILES \
-    "graphics/archives/object_icons/object_icon_palettes_00.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_01.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_02.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_03.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_04.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_05.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_06.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_07.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_08.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_09.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_10.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_11.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_12.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_13.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_14.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_15.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_16.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_17.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_18.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_19.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_20.gbapal", \
-    "graphics/archives/object_icons/object_icon_palettes_21.gbapal"
+#include "graphics/archive_files.h"
 
 const struct ObjectIconsArchive
 {
@@ -1739,6 +1699,3 @@ const struct ObjectIconsArchive
         { 510,  0 },
     },
 };
-
-#undef OBJECT_ICONS_TILE_FILES
-#undef OBJECT_ICONS_PALETTE_FILES

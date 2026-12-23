@@ -1,10 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FARM_STATUS_RESOURCE_ARCHIVE_TILE_FILES \
-    "graphics/archives/farm_status_resource_archive/resource_archive_tiles_0.4bpp", \
-    "graphics/archives/farm_status_resource_archive/farm_status_resource_archive_tiles_1.4bpp"
-#define FARM_STATUS_RESOURCE_ARCHIVE_PALETTE_FILES "graphics/archives/farm_status_resource_archive/farm_status_resource_archive_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FarmStatusResourceArchive
 {
@@ -154,6 +150,3 @@ const struct FarmStatusResourceArchive
         { 39, 16 },
     },
 };
-
-#undef FARM_STATUS_RESOURCE_ARCHIVE_TILE_FILES
-#undef FARM_STATUS_RESOURCE_ARCHIVE_PALETTE_FILES

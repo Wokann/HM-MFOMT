@@ -1,12 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define WEATHER_RAIN_TILE_FILES \
-    "graphics/archives/weather_rain/weather_rain_000.4bpp", \
-    "graphics/archives/weather_rain/weather_rain_001.4bpp", \
-    "graphics/archives/weather_rain/weather_rain_002.4bpp", \
-    "graphics/archives/weather_rain/weather_rain_003.4bpp"
-#define WEATHER_RAIN_PALETTE_FILES "graphics/archives/weather_rain/weather_rain_000.gbapal"
+#include "graphics/archive_files.h"
 
 const struct WeatherRainArchive
 {
@@ -56,6 +50,3 @@ const struct WeatherRainArchive
         { 3, 8 },
     },
 };
-
-#undef WEATHER_RAIN_TILE_FILES
-#undef WEATHER_RAIN_PALETTE_FILES

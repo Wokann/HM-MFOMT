@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_CHICKEN_LEFT_PORTRAITS_TILE_FILES "graphics/archives/festival_chicken_left_portraits/festival_chicken_left_portraits_tiles.4bpp"
-#define FESTIVAL_CHICKEN_LEFT_PORTRAITS_PALETTE_FILES "graphics/archives/festival_chicken_left_portraits/festival_chicken_left_portraits_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalChickenLeftPortraitsArchive
 {
@@ -114,6 +112,3 @@ const struct FestivalChickenLeftPortraitsArchive
         { 19, 0 },
     },
 };
-
-#undef FESTIVAL_CHICKEN_LEFT_PORTRAITS_TILE_FILES
-#undef FESTIVAL_CHICKEN_LEFT_PORTRAITS_PALETTE_FILES

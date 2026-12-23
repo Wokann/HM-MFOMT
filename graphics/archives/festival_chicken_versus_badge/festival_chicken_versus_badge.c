@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_CHICKEN_VERSUS_BADGE_TILE_FILES "graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge_tiles.4bpp"
-#define FESTIVAL_CHICKEN_VERSUS_BADGE_PALETTE_FILES "graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalChickenVersusBadgeArchive
 {
@@ -67,6 +65,3 @@ const struct FestivalChickenVersusBadgeArchive
         { 1, 8 },
     },
 };
-
-#undef FESTIVAL_CHICKEN_VERSUS_BADGE_TILE_FILES
-#undef FESTIVAL_CHICKEN_VERSUS_BADGE_PALETTE_FILES

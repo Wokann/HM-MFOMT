@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_HORSE_RACE_BOOST_TILE_FILES "graphics/archives/festival_horse_race_boost/festival_horse_race_boost_tiles.4bpp"
-#define FESTIVAL_HORSE_RACE_BOOST_PALETTE_FILES "graphics/archives/festival_horse_race_boost/festival_horse_race_boost_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalHorseRaceBoostArchive
 {
@@ -54,6 +52,3 @@ const struct FestivalHorseRaceBoostArchive
         { 3, 6 },
     },
 };
-
-#undef FESTIVAL_HORSE_RACE_BOOST_TILE_FILES
-#undef FESTIVAL_HORSE_RACE_BOOST_PALETTE_FILES

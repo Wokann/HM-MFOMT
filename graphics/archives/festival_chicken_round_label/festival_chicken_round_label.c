@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_CHICKEN_ROUND_LABEL_TILE_FILES "graphics/archives/festival_chicken_round_label/festival_chicken_round_label_tiles.4bpp"
-#define FESTIVAL_CHICKEN_ROUND_LABEL_PALETTE_FILES "graphics/archives/festival_chicken_round_label/festival_chicken_round_label_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalChickenRoundLabelArchive
 {
@@ -52,6 +50,3 @@ const struct FestivalChickenRoundLabelArchive
         { 2, 0 },
     },
 };
-
-#undef FESTIVAL_CHICKEN_ROUND_LABEL_TILE_FILES
-#undef FESTIVAL_CHICKEN_ROUND_LABEL_PALETTE_FILES

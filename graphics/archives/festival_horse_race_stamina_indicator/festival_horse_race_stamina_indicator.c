@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_HORSE_RACE_STAMINA_INDICATOR_TILE_FILES "graphics/archives/festival_horse_race_stamina_indicator/festival_horse_race_stamina_indicator_tiles.4bpp"
-#define FESTIVAL_HORSE_RACE_STAMINA_INDICATOR_PALETTE_FILES "graphics/archives/festival_horse_race_stamina_indicator/festival_horse_race_stamina_indicator_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalHorseRaceStaminaIndicatorArchive
 {
@@ -57,6 +55,3 @@ const struct FestivalHorseRaceStaminaIndicatorArchive
         { 5,  8 },
     },
 };
-
-#undef FESTIVAL_HORSE_RACE_STAMINA_INDICATOR_TILE_FILES
-#undef FESTIVAL_HORSE_RACE_STAMINA_INDICATOR_PALETTE_FILES

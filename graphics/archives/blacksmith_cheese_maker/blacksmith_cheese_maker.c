@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define BLACKSMITH_CHEESE_MAKER_TILE_FILES "graphics/archives/blacksmith_cheese_maker/blacksmith_cheese_maker.4bpp"
-#define BLACKSMITH_CHEESE_MAKER_PALETTE_FILES "graphics/archives/blacksmith_cheese_maker/blacksmith_cheese_maker.gbapal"
+#include "graphics/archive_files.h"
 
 const struct BlacksmithCheeseMakerArchive
 {
@@ -45,6 +43,3 @@ const struct BlacksmithCheeseMakerArchive
         { 0, 0 },
     },
 };
-
-#undef BLACKSMITH_CHEESE_MAKER_TILE_FILES
-#undef BLACKSMITH_CHEESE_MAKER_PALETTE_FILES

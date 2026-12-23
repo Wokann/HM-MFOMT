@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define NAVIGATION_ARROW_TILE_FILES "graphics/archives/navigation_arrow/navigation_arrow_tiles.4bpp"
-#define NAVIGATION_ARROW_PALETTE_FILES "graphics/archives/navigation_arrow/navigation_arrow_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct NavigationArrowArchive
 {
@@ -68,6 +66,3 @@ const struct NavigationArrowArchive
         { 7, 12 },
     },
 };
-
-#undef NAVIGATION_ARROW_TILE_FILES
-#undef NAVIGATION_ARROW_PALETTE_FILES

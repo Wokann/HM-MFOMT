@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_MOON_VIEWING_TILE_FILES "graphics/archives/festival_moon_viewing/festival_moon_viewing_tiles.4bpp"
-#define FESTIVAL_MOON_VIEWING_PALETTE_FILES "graphics/archives/festival_moon_viewing/festival_moon_viewing_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalMoonViewingArchive
 {
@@ -53,6 +51,3 @@ const struct FestivalMoonViewingArchive
         { 0, 0 },
     },
 };
-
-#undef FESTIVAL_MOON_VIEWING_TILE_FILES
-#undef FESTIVAL_MOON_VIEWING_PALETTE_FILES

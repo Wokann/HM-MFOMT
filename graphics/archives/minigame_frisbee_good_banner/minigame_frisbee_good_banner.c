@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define MINIGAME_FRISBEE_GOOD_BANNER_TILE_FILES "graphics/archives/minigame_frisbee_good_banner/minigame_frisbee_good_banner_tiles.4bpp"
-#define MINIGAME_FRISBEE_GOOD_BANNER_PALETTE_FILES "graphics/archives/minigame_frisbee_good_banner/minigame_frisbee_good_banner_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct MinigameFrisbeeGoodBannerArchive
 {
@@ -47,6 +45,3 @@ const struct MinigameFrisbeeGoodBannerArchive
         { 0, 0 },
     },
 };
-
-#undef MINIGAME_FRISBEE_GOOD_BANNER_TILE_FILES
-#undef MINIGAME_FRISBEE_GOOD_BANNER_PALETTE_FILES

@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define CALENDAR_INTERFACE_TILE_FILES "graphics/archives/calendar_interface/calendar_interface_tiles.4bpp"
-#define CALENDAR_INTERFACE_PALETTE_FILES "graphics/archives/calendar_interface/calendar_interface_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct CalendarInterfaceArchive
 {
@@ -149,6 +147,3 @@ const struct CalendarInterfaceArchive
         { 21, 0 },
     },
 };
-
-#undef CALENDAR_INTERFACE_TILE_FILES
-#undef CALENDAR_INTERFACE_PALETTE_FILES

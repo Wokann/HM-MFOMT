@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_CHICKEN_CHICKEN_ICON_TILE_FILES "graphics/archives/festival_chicken_chicken_icon/festival_chicken_chicken_icon.4bpp"
-#define FESTIVAL_CHICKEN_CHICKEN_ICON_PALETTE_FILES "graphics/archives/festival_chicken_chicken_icon/festival_chicken_chicken_icon.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalChickenChickenIconArchive
 {
@@ -46,6 +44,3 @@ const struct FestivalChickenChickenIconArchive
         { 0, 0 },
     },
 };
-
-#undef FESTIVAL_CHICKEN_CHICKEN_ICON_TILE_FILES
-#undef FESTIVAL_CHICKEN_CHICKEN_ICON_PALETTE_FILES

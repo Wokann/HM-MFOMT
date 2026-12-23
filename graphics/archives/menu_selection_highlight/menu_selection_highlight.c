@@ -1,13 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define MENU_SELECTION_HIGHLIGHT_TILE_FILES \
-    "graphics/archives/menu_selection_highlight/menu_selection_highlight_000.4bpp", \
-    "graphics/archives/menu_selection_highlight/menu_selection_highlight_001.4bpp", \
-    "graphics/archives/menu_selection_highlight/menu_selection_highlight_002.4bpp"
-#define MENU_SELECTION_HIGHLIGHT_PALETTE_FILES \
-    "graphics/archives/menu_selection_highlight/menu_selection_highlight_000.gbapal", \
-    "graphics/archives/menu_selection_highlight/menu_selection_highlight_001.gbapal"
+#include "graphics/archive_files.h"
 
 const struct MenuSelectionHighlightArchive
 {
@@ -59,6 +52,3 @@ const struct MenuSelectionHighlightArchive
         { 2, 10 },
     },
 };
-
-#undef MENU_SELECTION_HIGHLIGHT_TILE_FILES
-#undef MENU_SELECTION_HIGHLIGHT_PALETTE_FILES

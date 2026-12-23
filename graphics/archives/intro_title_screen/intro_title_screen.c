@@ -1,15 +1,7 @@
 #include "graphics/archives/intro_title_screen/layout.h"
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define INTRO_TITLE_SCREEN_TILE_FILES \
-    "graphics/archives/intro_title_screen/title_tiles.8bpp", \
-    "graphics/archives/intro_title_screen/title_frame_tiles.4bpp", \
-    "graphics/archives/intro_title_screen/title_copyright.4bpp"
-#define INTRO_TITLE_SCREEN_PALETTE_FILES \
-    "graphics/archives/intro_title_screen/title_logo_palette.gbapal", \
-    "graphics/archives/intro_title_screen/title_frame_palettes.gbapal", \
-    "graphics/archives/intro_title_screen/title_copyright.gbapal"
+#include "graphics/archive_files.h"
 
 // The publisher line belongs to the cartridge, independently of the menu language.
 enum {
@@ -253,6 +245,3 @@ const struct IntroTitleScreenArchive
 #endif
     },
 };
-
-#undef INTRO_TITLE_SCREEN_TILE_FILES
-#undef INTRO_TITLE_SCREEN_PALETTE_FILES

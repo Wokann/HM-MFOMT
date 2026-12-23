@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define EVENT_SCROLLING_SPRITES_TILE_FILES "graphics/archives/event_scrolling_sprites/event_scrolling_sprites_tiles.4bpp"
-#define EVENT_SCROLLING_SPRITES_PALETTE_FILES "graphics/archives/event_scrolling_sprites/event_scrolling_sprites_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct EventScrollingSpritesArchive
 {
@@ -79,6 +77,3 @@ const struct EventScrollingSpritesArchive
         { 5, 0 },
     },
 };
-
-#undef EVENT_SCROLLING_SPRITES_TILE_FILES
-#undef EVENT_SCROLLING_SPRITES_PALETTE_FILES

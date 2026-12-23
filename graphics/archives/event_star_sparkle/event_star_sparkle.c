@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define EVENT_STAR_SPARKLE_TILE_FILES "graphics/archives/event_star_sparkle/event_star_sparkle_tiles.4bpp"
-#define EVENT_STAR_SPARKLE_PALETTE_FILES "graphics/archives/event_star_sparkle/event_star_sparkle_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct EventStarSparkleArchive
 {
@@ -170,6 +168,3 @@ const struct EventStarSparkleArchive
         {  8, 5 },
     },
 };
-
-#undef EVENT_STAR_SPARKLE_TILE_FILES
-#undef EVENT_STAR_SPARKLE_PALETTE_FILES

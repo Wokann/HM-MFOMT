@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define MINIGAME_FRISBEE_DIRECTION_ARROW_TILE_FILES "graphics/archives/minigame_frisbee_direction_arrow/minigame_frisbee_direction_arrow_tiles.4bpp"
-#define MINIGAME_FRISBEE_DIRECTION_ARROW_PALETTE_FILES "graphics/archives/minigame_frisbee_direction_arrow/minigame_frisbee_direction_arrow_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct MinigameFrisbeeDirectionArrowArchive
 {
@@ -50,6 +48,3 @@ const struct MinigameFrisbeeDirectionArrowArchive
         { 2, 4 },
     },
 };
-
-#undef MINIGAME_FRISBEE_DIRECTION_ARROW_TILE_FILES
-#undef MINIGAME_FRISBEE_DIRECTION_ARROW_PALETTE_FILES

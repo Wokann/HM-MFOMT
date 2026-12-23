@@ -1,10 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define MINIGAME_ANIMAL_CARE_FEED_TILE_FILES \
-    "graphics/archives/minigame_animal_care_feed/minigame_animal_care_feed_000.4bpp", \
-    "graphics/archives/minigame_animal_care_feed/minigame_animal_care_feed_001.4bpp"
-#define MINIGAME_ANIMAL_CARE_FEED_PALETTE_FILES "graphics/archives/minigame_animal_care_feed/minigame_animal_care_feed_000.gbapal"
+#include "graphics/archive_files.h"
 
 const struct MinigameAnimalCareFeedArchive
 {
@@ -50,6 +46,3 @@ const struct MinigameAnimalCareFeedArchive
         { 1, 0 },
     },
 };
-
-#undef MINIGAME_ANIMAL_CARE_FEED_TILE_FILES
-#undef MINIGAME_ANIMAL_CARE_FEED_PALETTE_FILES

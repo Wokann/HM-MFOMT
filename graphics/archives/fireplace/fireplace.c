@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FIREPLACE_TILE_FILES "graphics/archives/fireplace/fireplace_tiles.4bpp"
-#define FIREPLACE_PALETTE_FILES "graphics/archives/fireplace/fireplace_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FireplaceArchive
 {
@@ -63,6 +61,3 @@ const struct FireplaceArchive
         { 8, 8 },
     },
 };
-
-#undef FIREPLACE_TILE_FILES
-#undef FIREPLACE_PALETTE_FILES

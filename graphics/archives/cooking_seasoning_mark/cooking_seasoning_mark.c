@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define COOKING_SEASONING_MARK_TILE_FILES "graphics/archives/cooking_seasoning_mark/cooking_seasoning_mark_tiles.4bpp"
-#define COOKING_SEASONING_MARK_PALETTE_FILES "graphics/archives/cooking_seasoning_mark/cooking_seasoning_mark_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct CookingSeasoningMarkArchive
 {
@@ -52,6 +50,3 @@ const struct CookingSeasoningMarkArchive
         { 1, 10 },
     },
 };
-
-#undef COOKING_SEASONING_MARK_TILE_FILES
-#undef COOKING_SEASONING_MARK_PALETTE_FILES

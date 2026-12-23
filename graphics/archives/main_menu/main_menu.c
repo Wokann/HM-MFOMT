@@ -1,16 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define MAIN_MENU_TILE_FILES \
-    "graphics/archives/main_menu/main_menu_000.4bpp", \
-    "graphics/archives/main_menu/main_menu_001.4bpp", \
-    "graphics/archives/main_menu/main_menu_002.4bpp", \
-    "graphics/archives/main_menu/main_menu_003.4bpp", \
-    "graphics/archives/main_menu/main_menu_004.4bpp", \
-    "graphics/archives/main_menu/main_menu_005.4bpp", \
-    "graphics/archives/main_menu/main_menu_006.4bpp", \
-    "graphics/archives/main_menu/main_menu_007.4bpp"
-#define MAIN_MENU_PALETTE_FILES "graphics/archives/main_menu/main_menu_000.gbapal"
+#include "graphics/archive_files.h"
 
 const struct MainMenuArchive
 {
@@ -74,6 +64,3 @@ const struct MainMenuArchive
         { 7, 0 },
     },
 };
-
-#undef MAIN_MENU_TILE_FILES
-#undef MAIN_MENU_PALETTE_FILES

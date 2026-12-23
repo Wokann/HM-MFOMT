@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define BEACH_HOUSE_SPRITES_TILE_FILES "graphics/archives/beach_house_sprites/beach_house_sprites_tiles.4bpp"
-#define BEACH_HOUSE_SPRITES_PALETTE_FILES "graphics/archives/beach_house_sprites/beach_house_sprites_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct BeachHouseSpritesArchive
 {
@@ -79,6 +77,3 @@ const struct BeachHouseSpritesArchive
         { 15, 12 },
     },
 };
-
-#undef BEACH_HOUSE_SPRITES_TILE_FILES
-#undef BEACH_HOUSE_SPRITES_PALETTE_FILES

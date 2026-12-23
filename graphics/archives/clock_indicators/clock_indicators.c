@@ -1,14 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define CLOCK_INDICATORS_TILE_FILES \
-    "graphics/archives/clock_indicators/clock_indicators_000.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_001.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_002.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_003.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_004.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_005.4bpp"
-#define CLOCK_INDICATORS_PALETTE_FILES "graphics/archives/clock_indicators/clock_indicators_000.gbapal"
+#include "graphics/archive_files.h"
 
 const struct ClockIndicatorsArchive
 {
@@ -66,6 +58,3 @@ const struct ClockIndicatorsArchive
         { 5, 0 },
     },
 };
-
-#undef CLOCK_INDICATORS_TILE_FILES
-#undef CLOCK_INDICATORS_PALETTE_FILES

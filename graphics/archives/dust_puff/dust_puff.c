@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define DUST_PUFF_TILE_FILES "graphics/archives/dust_puff/dust_puff_tiles.4bpp"
-#define DUST_PUFF_PALETTE_FILES "graphics/archives/dust_puff/dust_puff_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct DustPuffArchive
 {
@@ -76,6 +74,3 @@ const struct DustPuffArchive
         { 9, 8 },
     },
 };
-
-#undef DUST_PUFF_TILE_FILES
-#undef DUST_PUFF_PALETTE_FILES

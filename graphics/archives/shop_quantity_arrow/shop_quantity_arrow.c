@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define SHOP_QUANTITY_ARROW_TILE_FILES "graphics/archives/shop_quantity_arrow/shop_quantity_arrow_tiles.4bpp"
-#define SHOP_QUANTITY_ARROW_PALETTE_FILES "graphics/archives/shop_quantity_arrow/shop_quantity_arrow_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct ShopQuantityArrowArchive
 {
@@ -54,6 +52,3 @@ const struct ShopQuantityArrowArchive
         { 3, 12 },
     },
 };
-
-#undef SHOP_QUANTITY_ARROW_TILE_FILES
-#undef SHOP_QUANTITY_ARROW_PALETTE_FILES

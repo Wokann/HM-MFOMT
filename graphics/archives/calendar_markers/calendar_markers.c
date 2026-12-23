@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define CALENDAR_MARKERS_TILE_FILES "graphics/archives/calendar_markers/calendar_markers_tiles.4bpp"
-#define CALENDAR_MARKERS_PALETTE_FILES "graphics/archives/calendar_markers/calendar_markers_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct CalendarMarkersArchive
 {
@@ -63,6 +61,3 @@ const struct CalendarMarkersArchive
         { 3, 0 },
     },
 };
-
-#undef CALENDAR_MARKERS_TILE_FILES
-#undef CALENDAR_MARKERS_PALETTE_FILES

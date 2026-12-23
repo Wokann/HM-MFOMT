@@ -1,14 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define TELEVISION_TILE_FILES \
-    "graphics/archives/television/television_program_tiles_00.4bpp", \
-    "graphics/archives/television/television_program_tiles_01.4bpp", \
-    "graphics/archives/television/television_program_tiles_02.4bpp"
-#define TELEVISION_PALETTE_FILES \
-    "graphics/archives/television/television_program_palettes_00_15.gbapal", \
-    "graphics/archives/television/television_program_palettes_16_31.gbapal", \
-    "graphics/archives/television/television_program_palettes_32_45.gbapal"
+#include "graphics/archive_files.h"
 
 const struct TelevisionArchive
 {
@@ -301,6 +293,3 @@ const struct TelevisionArchive
         { 101,  20 },
     },
 };
-
-#undef TELEVISION_TILE_FILES
-#undef TELEVISION_PALETTE_FILES

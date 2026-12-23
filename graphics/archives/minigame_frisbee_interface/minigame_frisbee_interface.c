@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define MINIGAME_FRISBEE_INTERFACE_TILE_FILES "graphics/archives/minigame_frisbee_interface/minigame_frisbee_interface_tiles.4bpp"
-#define MINIGAME_FRISBEE_INTERFACE_PALETTE_FILES "graphics/archives/minigame_frisbee_interface/minigame_frisbee_interface_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct MinigameFrisbeeInterfaceArchive
 {
@@ -128,6 +126,3 @@ const struct MinigameFrisbeeInterfaceArchive
         { 26, 0 },
     },
 };
-
-#undef MINIGAME_FRISBEE_INTERFACE_TILE_FILES
-#undef MINIGAME_FRISBEE_INTERFACE_PALETTE_FILES

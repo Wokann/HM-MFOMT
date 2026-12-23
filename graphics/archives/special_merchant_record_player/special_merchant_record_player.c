@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define SPECIAL_MERCHANT_RECORD_PLAYER_TILE_FILES "graphics/archives/special_merchant_record_player/special_merchant_record_player.4bpp"
-#define SPECIAL_MERCHANT_RECORD_PLAYER_PALETTE_FILES "graphics/archives/special_merchant_record_player/special_merchant_record_player.gbapal"
+#include "graphics/archive_files.h"
 
 const struct SpecialMerchantRecordPlayerArchive
 {
@@ -45,6 +43,3 @@ const struct SpecialMerchantRecordPlayerArchive
         { 0, 0 },
     },
 };
-
-#undef SPECIAL_MERCHANT_RECORD_PLAYER_TILE_FILES
-#undef SPECIAL_MERCHANT_RECORD_PLAYER_PALETTE_FILES

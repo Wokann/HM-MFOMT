@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define HAND_CURSOR_TILE_FILES "graphics/archives/hand_cursor/hand_cursor.4bpp"
-#define HAND_CURSOR_PALETTE_FILES "graphics/archives/hand_cursor/hand_cursor.gbapal"
+#include "graphics/archive_files.h"
 
 enum { HAND_CURSOR_FRAME_COUNT = 4 };
 
@@ -54,6 +52,3 @@ const struct HandCursorArchive
         { 1, 6 },
     },
 };
-
-#undef HAND_CURSOR_TILE_FILES
-#undef HAND_CURSOR_PALETTE_FILES

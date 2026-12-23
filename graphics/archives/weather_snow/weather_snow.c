@@ -1,12 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define WEATHER_SNOW_TILE_FILES \
-    "graphics/archives/weather_snow/weather_snow_000.4bpp", \
-    "graphics/archives/weather_snow/weather_snow_001.4bpp", \
-    "graphics/archives/weather_snow/weather_snow_002.4bpp", \
-    "graphics/archives/weather_snow/weather_snow_003.4bpp"
-#define WEATHER_SNOW_PALETTE_FILES "graphics/archives/weather_snow/weather_snow_000.gbapal"
+#include "graphics/archive_files.h"
 
 const struct WeatherSnowArchive
 {
@@ -57,6 +51,3 @@ const struct WeatherSnowArchive
         { 4, 24 },
     },
 };
-
-#undef WEATHER_SNOW_TILE_FILES
-#undef WEATHER_SNOW_PALETTE_FILES

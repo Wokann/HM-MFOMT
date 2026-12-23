@@ -1,12 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define FESTIVAL_HORSE_RACE_TICKET_MARKER_TILE_FILES \
-    "graphics/archives/festival_horse_race_ticket_marker/festival_horse_race_ticket_marker_000.4bpp", \
-    "graphics/archives/festival_horse_race_ticket_marker/festival_horse_race_ticket_marker_001.4bpp", \
-    "graphics/archives/festival_horse_race_ticket_marker/festival_horse_race_ticket_marker_002.4bpp", \
-    "graphics/archives/festival_horse_race_ticket_marker/festival_horse_race_ticket_marker_003.4bpp"
-#define FESTIVAL_HORSE_RACE_TICKET_MARKER_PALETTE_FILES "graphics/archives/festival_horse_race_ticket_marker/festival_horse_race_ticket_marker_000.gbapal"
+#include "graphics/archive_files.h"
 
 const struct FestivalHorseRaceTicketMarkerArchive
 {
@@ -58,6 +52,3 @@ const struct FestivalHorseRaceTicketMarkerArchive
         { 3, 0 },
     },
 };
-
-#undef FESTIVAL_HORSE_RACE_TICKET_MARKER_TILE_FILES
-#undef FESTIVAL_HORSE_RACE_TICKET_MARKER_PALETTE_FILES

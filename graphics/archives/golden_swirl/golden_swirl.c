@@ -1,8 +1,6 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
-
-#define GOLDEN_SWIRL_TILE_FILES "graphics/archives/golden_swirl/golden_swirl_tiles.4bpp"
-#define GOLDEN_SWIRL_PALETTE_FILES "graphics/archives/golden_swirl/golden_swirl_palettes.gbapal"
+#include "graphics/archive_files.h"
 
 const struct GoldenSwirlArchive
 {
@@ -47,6 +45,3 @@ const struct GoldenSwirlArchive
         { 0, 0 },
     },
 };
-
-#undef GOLDEN_SWIRL_TILE_FILES
-#undef GOLDEN_SWIRL_PALETTE_FILES
