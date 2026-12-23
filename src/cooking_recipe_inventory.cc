@@ -1,4 +1,5 @@
 #include "cooking_recipe_inventory.hh"
+#include <new>
 #include "constants/food.h"
 
 CookingRecipeInventory::CookingRecipeInventory()

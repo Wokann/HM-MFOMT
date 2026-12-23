@@ -10,7 +10,6 @@
 #include "obj_tile_collection.hh"
 #include "hardware_blend_owner.hh"
 #include "hardware_dma_queue.hh"
-#include "cooking_recipe_inventory.hh"
 #include "farm_house.hh"
 #include "font.hh"
 #include "ui_text_window_border.hh"

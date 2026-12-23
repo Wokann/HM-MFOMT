@@ -11,7 +11,6 @@
 #include "money_account.hh"
 #include "mine_floor.hh"
 #include "cursed_tool.hh"
-#include "cooking_recipe_inventory.hh"
 #include "event_state.hh"
 #include "npc_collection.hh"
 #include "field_item_data.hh"

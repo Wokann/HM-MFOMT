@@ -5,7 +5,7 @@
 #include "smart_ptr.hh"
 
 #include "game_menu.hh"
-#include "cooking_recipe_types.hh"
+#include "cooking_recipe_inventory.hh"
 #include "rucksack_item.hh"
 #include "obj_palette_pool.hh"
 #include "obj_tile_pool.hh"

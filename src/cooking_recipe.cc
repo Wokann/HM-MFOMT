@@ -2430,5 +2430,5 @@ CookingRecipeDefinitionPayload const gCookingRecipeDefinitionPayload = {
 
 }
 
-// The inventory headers contribute the trailing allocation-failure text.
-#include "cooking_recipe_inventory.hh"
+// The standard library emits the allocation-failure text after the recipe tables.
+#include <new>
