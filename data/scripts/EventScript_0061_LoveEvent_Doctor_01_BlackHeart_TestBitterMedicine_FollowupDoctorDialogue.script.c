@@ -7,7 +7,7 @@
 void EventScript_0061_LoveEvent_Doctor_01_BlackHeart_TestBitterMedicine_FollowupDoctorDialogue(void)
 {
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_DOCTOR_BLACK_HEART_EVENT_CHOICE) == DOCTOR_BLACK_HEART_RESPONSE_REFUSE_MEDICINE)
+    if (VarGet(VAR_DOCTOR_BLACK_HEART_RESPONSE) == DOCTOR_BLACK_HEART_RESPONSE_REFUSE_MEDICINE)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);

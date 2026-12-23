@@ -113,7 +113,7 @@ void EventScript_0069_LoveEvent_Doctor_04_YellowHeart_DiscussPatientCare(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            VarSet(VAR_DOCTOR_YELLOW_HEART_EVENT_CHOICE, DOCTOR_YELLOW_HEART_RESPONSE_OPEN_YOUR_HEART);
+            VarSet(VAR_DOCTOR_YELLOW_HEART_RESPONSE, DOCTOR_YELLOW_HEART_RESPONSE_OPEN_YOUR_HEART);
             CloseTalkWindow();
             AddMarriageCandidateLove(ENTITY_DOCTOR, 3000);
             AddNpcFriendship(ENTITY_ELLI, 20);
@@ -157,7 +157,7 @@ void EventScript_0069_LoveEvent_Doctor_04_YellowHeart_DiscussPatientCare(void)
             }
             break;
         case CHOICE_OPTION_2:
-            VarSet(VAR_DOCTOR_YELLOW_HEART_EVENT_CHOICE, DOCTOR_YELLOW_HEART_RESPONSE_SAY_DOCTOR_IS_FINE);
+            VarSet(VAR_DOCTOR_YELLOW_HEART_RESPONSE, DOCTOR_YELLOW_HEART_RESPONSE_SAY_DOCTOR_IS_FINE);
             CloseTalkWindow();
             AddMarriageCandidateLove(ENTITY_DOCTOR, NEG(2000));
             AddNpcFriendship(ENTITY_ELLI, NEG(10));

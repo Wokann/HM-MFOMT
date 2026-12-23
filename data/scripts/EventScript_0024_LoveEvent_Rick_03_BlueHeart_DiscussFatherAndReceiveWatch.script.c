@@ -89,7 +89,7 @@ void EventScript_0024_LoveEvent_Rick_03_BlueHeart_DiscussFatherAndReceiveWatch(v
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            VarSet(VAR_RICK_BLUE_HEART_EVENT_CHOICE, RICK_BLUE_HEART_RESPONSE_BORED);
+            VarSet(VAR_RICK_BLUE_HEART_RESPONSE, RICK_BLUE_HEART_RESPONSE_BORED);
             AddMarriageCandidateLove(ENTITY_RICK, NEG(2000));
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_AFRAID);
@@ -101,7 +101,7 @@ void EventScript_0024_LoveEvent_Rick_03_BlueHeart_DiscussFatherAndReceiveWatch(v
             CloseTalkWindow();
             break;
         case CHOICE_OPTION_2:
-            VarSet(VAR_RICK_BLUE_HEART_EVENT_CHOICE, RICK_BLUE_HEART_RESPONSE_NOT_BORED);
+            VarSet(VAR_RICK_BLUE_HEART_RESPONSE, RICK_BLUE_HEART_RESPONSE_NOT_BORED);
             AddMarriageCandidateLove(ENTITY_RICK, 3000);
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);

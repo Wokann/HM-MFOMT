@@ -7,7 +7,7 @@
 void EventScript_0026_LoveEvent_Rick_03_BlueHeart_DiscussFatherAndReceiveWatch_FollowupPopuriDialogue(void)
 {
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_RICK_BLUE_HEART_EVENT_CHOICE) == RICK_BLUE_HEART_RESPONSE_BORED)
+    if (VarGet(VAR_RICK_BLUE_HEART_RESPONSE) == RICK_BLUE_HEART_RESPONSE_BORED)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);

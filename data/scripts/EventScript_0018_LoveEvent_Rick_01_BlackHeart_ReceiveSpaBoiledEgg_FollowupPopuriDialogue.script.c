@@ -7,7 +7,7 @@
 void EventScript_0018_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg_FollowupPopuriDialogue(void)
 {
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_RICK_BLACK_HEART_EVENT_CHOICE) == RICK_BLACK_HEART_RESPONSE_LOVE_SPA_BOILED_EGGS)
+    if (VarGet(VAR_RICK_BLACK_HEART_RESPONSE) == RICK_BLACK_HEART_RESPONSE_LOVE_SPA_BOILED_EGGS)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);

@@ -68,24 +68,24 @@ GameEventState::GameEventState()
 {
     active_romance_event = 0xFFFF;
 
-    rick_black_heart_event_choice = 0;
-    rick_purple_heart_event_choice = 0;
-    rick_blue_heart_event_choice = 0;
+    rick_black_heart_response = 0;
+    rick_purple_heart_response = 0;
+    rick_blue_heart_response = 0;
     rick_nickname_event_state = 0;
-    kai_purple_heart_event_choice = 0;
+    kai_purple_heart_response = 0;
     stu_and_may_schedules_disabled = 0;
-    kai_yellow_heart_event_choice = 0;
+    kai_yellow_heart_response = 0;
     kai_nickname_event_state = 0;
     cliff_unknown_after_purple_heart = 0;
     cliff_unknown_after_blue_heart = 0;
-    cliff_yellow_heart_event_choice = 0;
+    cliff_yellow_heart_doug_followup_state = 0;
     cliff_nickname_event_state = 0;
-    gray_purple_heart_event_choice = 0;
-    gray_yellow_heart_event_choice = 0;
+    gray_purple_heart_response = 0;
+    gray_yellow_heart_response = 0;
     gray_nickname_event_state = 0;
-    doctor_black_heart_event_choice = 0;
+    doctor_black_heart_response = 0;
     doctor_unknown_after_blue_heart = 0;
-    doctor_yellow_heart_event_choice = 0;
+    doctor_yellow_heart_response = 0;
     doctor_nickname_event_state = 0;
 
     rick_karen_wedding_attendance_deferred = 0;

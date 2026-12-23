@@ -192,7 +192,7 @@ void EventScript_0060_LoveEvent_Doctor_01_BlackHeart_TestBitterMedicine(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            VarSet(VAR_DOCTOR_BLACK_HEART_EVENT_CHOICE, DOCTOR_BLACK_HEART_RESPONSE_REFUSE_MEDICINE);
+            VarSet(VAR_DOCTOR_BLACK_HEART_RESPONSE, DOCTOR_BLACK_HEART_RESPONSE_REFUSE_MEDICINE);
             AddMarriageCandidateLove(ENTITY_DOCTOR, NEG(2000));
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
@@ -220,7 +220,7 @@ void EventScript_0060_LoveEvent_Doctor_01_BlackHeart_TestBitterMedicine(void)
             CloseTalkWindow();
             break;
         case CHOICE_OPTION_2:
-            VarSet(VAR_DOCTOR_BLACK_HEART_EVENT_CHOICE, DOCTOR_BLACK_HEART_RESPONSE_TRY_MEDICINE);
+            VarSet(VAR_DOCTOR_BLACK_HEART_RESPONSE, DOCTOR_BLACK_HEART_RESPONSE_TRY_MEDICINE);
             AddMarriageCandidateLove(ENTITY_DOCTOR, 3000);
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);

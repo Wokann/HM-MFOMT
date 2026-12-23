@@ -88,7 +88,7 @@ void EventScript_0033_LoveEvent_Kai_02_PurpleHeart_DiscussCropsAndPineapples(voi
     {
         case CHOICE_OPTION_1:
             CloseTalkWindow();
-            VarSet(VAR_KAI_PURPLE_HEART_EVENT_CHOICE, KAI_PURPLE_HEART_CHOICE_PINK_CAT_FLOWERS);
+            VarSet(VAR_KAI_PURPLE_HEART_RESPONSE, KAI_PURPLE_HEART_RESPONSE_PINK_CAT_FLOWERS);
             ShowEntityEmote(ENTITY_KAI, ENTITY_EMOTE_THINKING, FALSE);
             WaitFrames(60);
             OpenTalkWindow();
@@ -115,7 +115,7 @@ void EventScript_0033_LoveEvent_Kai_02_PurpleHeart_DiscussCropsAndPineapples(voi
             break;
         case CHOICE_OPTION_2:
             CloseTalkWindow();
-            VarSet(VAR_KAI_PURPLE_HEART_EVENT_CHOICE, KAI_PURPLE_HEART_CHOICE_MANY_PINEAPPLES);
+            VarSet(VAR_KAI_PURPLE_HEART_RESPONSE, KAI_PURPLE_HEART_RESPONSE_MANY_PINEAPPLES);
             AddMarriageCandidateLove(ENTITY_KAI, 3000);
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
@@ -150,7 +150,7 @@ void EventScript_0033_LoveEvent_Kai_02_PurpleHeart_DiscussCropsAndPineapples(voi
             break;
         case CHOICE_OPTION_3:
             CloseTalkWindow();
-            VarSet(VAR_KAI_PURPLE_HEART_EVENT_CHOICE, KAI_PURPLE_HEART_CHOICE_NOTHING_YET);
+            VarSet(VAR_KAI_PURPLE_HEART_RESPONSE, KAI_PURPLE_HEART_RESPONSE_NOTHING_YET);
             AddMarriageCandidateLove(ENTITY_KAI, NEG(2000));
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAI_SURPRISED);

@@ -7,7 +7,7 @@
 void EventScript_0070_LoveEvent_Doctor_04_YellowHeart_DiscussPatientCare_FollowupDoctorDialogue(void)
 {
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_DOCTOR_YELLOW_HEART_EVENT_CHOICE) == DOCTOR_YELLOW_HEART_RESPONSE_OPEN_YOUR_HEART)
+    if (VarGet(VAR_DOCTOR_YELLOW_HEART_RESPONSE) == DOCTOR_YELLOW_HEART_RESPONSE_OPEN_YOUR_HEART)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);

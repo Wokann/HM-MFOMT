@@ -33,15 +33,12 @@
  * continues helping her family business after marriage; MFoMT retains a
  * native field at the corresponding slot but lacks equivalent script evidence
  * and names only the roster byte accessed by this ID.
- * The named heart-event fields below come from the actual event writers rather
- * than an assumed contiguous layout: every symbol is written by the matching
- * black/purple/blue/yellow-heart, proposal, wedding, or nickname script in
- * both regions. Separate `*_CHOICE` fields are named only where that script
- * demonstrably stores the player's branch result. Unproven gaps deliberately
- * remain explicit unknown fields. In particular, MFoMT 86, 94,
- * 96, and 115 have no access in either regional script set; the adjacent Kai,
- * Cliff, and Doctor events do not persist choices there. MFoMT-US/JP Ghidra
- * VarGet tables independently confirm every physical slot from 72 through 120.
+ * Heart-event states use the active variable ID and candidate progress.
+ * Separate *_RESPONSE fields hold the player's answer. MFoMT 98 only
+ * selects Doug's follow-up dialogue and has no script writer.
+ * MFoMT 86, 94, 96 and 115 have no script access. The native schedules
+ * for Stu and May check 86 independently of the surrounding heart events.
+ * MFoMT-US/JP Ghidra VarGet tables independently confirm every physical slot from 72 through 120.
  * The five rival-couple groups are likewise named from their four concrete
  * event writers followed by the wedding writer. MFoMT shifts the whole family
  * by eight slots. Rick and Karen alone have a second wedding entry in which
@@ -281,12 +278,11 @@
  * 槽。FoMT 源码确认字段契约，MFoMT-US/JP 原生分发表又分别确认人物顺序、重复
  * getter 行为和动物字段偏移。FoMT 的编号 53 记录 Ann、Karen 或 Popuri
  * 婚后是否继续帮助各自的家庭生意；MFoMT 对应位置虽有原生字段，却没有等价的
- * 脚本证据，因此女孩版仅标明名册尾部字节。下方爱情事件字段来自实际写入脚本，
- * 而不是假定连续布局：每个符号都能在两个地区版本对应的黑心、紫心、蓝心、黄心、
- * 求婚、婚礼或昵称脚本中找到写入点。只有脚本明确另存玩家分支结果时才命名
- * `*_CHOICE` 字段，未证实的间隙继续保留 未知字段。具体而言，MFoMT
- * 的 86、94、96、115 在 US/JP 两套脚本中均无访问；相邻的 Kai、Cliff、Doctor
- * 事件也没有在这些位置保存选择。MFoMT-US/JP 的 Ghidra VarGet 表又分别确认了
+ * 脚本证据，因此女孩版仅标明名册尾部字节。
+ * 爱情事件的状态取决于活动变量编号和候选人的事件进度。另存的玩家回答使用
+ * *_RESPONSE。女孩版 98 只用于选择 Doug 的后续台词，没有脚本写入。
+ * 女孩版 86、94、96、115 均没有脚本访问。Stu 和 May 的原生日程单独检查 86。
+ * MFoMT-US/JP 的 Ghidra VarGet 表又分别确认了
  * 72 到 120 的全部物理槽位。五组竞争情侣也由四个实际事件写入点
  * 加随后的婚礼写入点逐组命名；MFoMT 将整组编号后移八个槽。只有 Rick/Karen
  * 另有一个由 Popuri 引出婚礼的入口，因此两个游戏都保留独立字段。本地源码和
@@ -566,22 +562,22 @@ enum VarId
 
     // Heart events and marriage
     VAR_RICK_BLACK_HEART_EVENT_STATE = 72,
-    VAR_RICK_BLACK_HEART_EVENT_CHOICE = 73,
+    VAR_RICK_BLACK_HEART_RESPONSE = 73,
     VAR_RICK_PURPLE_HEART_EVENT_STATE = 74,
-    VAR_RICK_PURPLE_HEART_EVENT_CHOICE = 75,
+    VAR_RICK_PURPLE_HEART_RESPONSE = 75,
     VAR_RICK_BLUE_HEART_EVENT_STATE = 76,
-    VAR_RICK_BLUE_HEART_EVENT_CHOICE = 77,
+    VAR_RICK_BLUE_HEART_RESPONSE = 77,
     VAR_RICK_YELLOW_HEART_EVENT_STATE = 78,
     VAR_RICK_PROPOSAL_EVENT_STATE = 79,
     VAR_RICK_MARRIAGE_STATE = 80,
     VAR_RICK_NICKNAME_EVENT_STATE = 81,
     VAR_KAI_BLACK_HEART_EVENT_STATE = 82,
     VAR_KAI_PURPLE_HEART_EVENT_STATE = 83,
-    VAR_KAI_PURPLE_HEART_EVENT_CHOICE = 84,
+    VAR_KAI_PURPLE_HEART_RESPONSE = 84,
     VAR_KAI_BLUE_HEART_EVENT_STATE = 85,
     VAR_STU_AND_MAY_SCHEDULES_DISABLED = 86,
     VAR_KAI_YELLOW_HEART_EVENT_STATE = 87,
-    VAR_KAI_YELLOW_HEART_EVENT_CHOICE = 88,
+    VAR_KAI_YELLOW_HEART_RESPONSE = 88,
     VAR_KAI_PROPOSAL_EVENT_STATE = 89,
     VAR_KAI_MARRIAGE_STATE = 90,
     VAR_KAI_NICKNAME_EVENT_STATE = 91,
@@ -591,29 +587,31 @@ enum VarId
     VAR_CLIFF_BLUE_HEART_EVENT_STATE = 95,
     VAR_CLIFF_UNKNOWN_AFTER_BLUE_HEART = 96,
     VAR_CLIFF_YELLOW_HEART_EVENT_STATE = 97,
-    VAR_CLIFF_YELLOW_HEART_EVENT_CHOICE = 98,
+    VAR_CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_STATE = 98,
     VAR_CLIFF_PROPOSAL_EVENT_STATE = 99,
     VAR_CLIFF_MARRIAGE_STATE = 100,
     VAR_CLIFF_NICKNAME_EVENT_STATE = 101,
     VAR_GRAY_BLACK_HEART_EVENT_STATE = 102,
     VAR_GRAY_PURPLE_HEART_EVENT_STATE = 103,
-    VAR_GRAY_PURPLE_HEART_EVENT_CHOICE = 104,
+    VAR_GRAY_PURPLE_HEART_RESPONSE = 104,
     VAR_GRAY_BLUE_HEART_EVENT_STATE = 105,
     VAR_GRAY_YELLOW_HEART_EVENT_STATE = 106,
-    VAR_GRAY_YELLOW_HEART_EVENT_CHOICE = 107,
+    VAR_GRAY_YELLOW_HEART_RESPONSE = 107,
     VAR_GRAY_PROPOSAL_EVENT_STATE = 108,
     VAR_GRAY_MARRIAGE_STATE = 109,
     VAR_GRAY_NICKNAME_EVENT_STATE = 110,
     VAR_DOCTOR_BLACK_HEART_EVENT_STATE = 111,
-    VAR_DOCTOR_BLACK_HEART_EVENT_CHOICE = 112,
+    VAR_DOCTOR_BLACK_HEART_RESPONSE = 112,
     VAR_DOCTOR_PURPLE_HEART_EVENT_STATE = 113,
     VAR_DOCTOR_BLUE_HEART_EVENT_STATE = 114,
     VAR_DOCTOR_UNKNOWN_AFTER_BLUE_HEART = 115,
     VAR_DOCTOR_YELLOW_HEART_EVENT_STATE = 116,
-    VAR_DOCTOR_YELLOW_HEART_EVENT_CHOICE = 117,
+    VAR_DOCTOR_YELLOW_HEART_RESPONSE = 117,
     VAR_DOCTOR_PROPOSAL_EVENT_STATE = 118,
     VAR_DOCTOR_MARRIAGE_STATE = 119,
     VAR_DOCTOR_NICKNAME_EVENT_STATE = 120,
+
+    // Rival events and weddings
     VAR_RICK_KAREN_RIVAL_EVENT_1_STATE = 121,
     VAR_RICK_KAREN_RIVAL_EVENT_2_STATE = 122,
     VAR_RICK_KAREN_RIVAL_EVENT_3_STATE = 123,
@@ -655,6 +653,8 @@ enum VarId
     VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE = 159,
     VAR_ELLI_DOCTOR_WEDDING_ATTENDANCE_DEFERRED = 160,
     VAR_ELLI_DOCTOR_WEDDING_MISSED = 161,
+
+    // TV shopping deliveries
     VAR_TV_SHOPPING_REFRIGERATOR_DELIVERY_STATE = 162,
     VAR_TV_SHOPPING_SHELF_DELIVERY_STATE = 163,
     VAR_TV_SHOPPING_KITCHEN_DELIVERY_STATE = 164,

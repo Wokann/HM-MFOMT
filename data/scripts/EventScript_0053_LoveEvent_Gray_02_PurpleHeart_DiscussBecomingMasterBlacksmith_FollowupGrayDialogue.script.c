@@ -7,7 +7,7 @@
 void EventScript_0053_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksmith_FollowupGrayDialogue(void)
 {
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_GRAY_PURPLE_HEART_EVENT_CHOICE) == GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER)
+    if (VarGet(VAR_GRAY_PURPLE_HEART_RESPONSE) == GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);

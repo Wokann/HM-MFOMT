@@ -7,7 +7,7 @@
 void EventScript_0037_LoveEvent_Kai_04_YellowHeart_DiscussChangingHimself_FollowupKaiDialogue(void)
 {
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_KAI_YELLOW_HEART_EVENT_CHOICE) == KAI_YELLOW_HEART_RESPONSE_FORGET_ABOUT_PAST)
+    if (VarGet(VAR_KAI_YELLOW_HEART_RESPONSE) == KAI_YELLOW_HEART_RESPONSE_FORGET_ABOUT_PAST)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);

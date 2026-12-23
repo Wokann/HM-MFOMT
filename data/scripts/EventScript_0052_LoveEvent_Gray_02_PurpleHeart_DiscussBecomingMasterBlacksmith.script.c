@@ -127,7 +127,7 @@ void EventScript_0052_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksm
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            VarSet(VAR_GRAY_PURPLE_HEART_EVENT_CHOICE, GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER);
+            VarSet(VAR_GRAY_PURPLE_HEART_RESPONSE, GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER);
             CloseTalkWindow();
             AddMarriageCandidateLove(ENTITY_GRAY, NEG(2000));
             ShowEntityEmote(ENTITY_GRAY, ENTITY_EMOTE_THINKING, FALSE);
@@ -143,7 +143,7 @@ void EventScript_0052_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksm
             CloseTalkWindow();
             break;
         case CHOICE_OPTION_2:
-            VarSet(VAR_GRAY_PURPLE_HEART_EVENT_CHOICE, GRAY_PURPLE_HEART_RESPONSE_ALREADY_GREAT);
+            VarSet(VAR_GRAY_PURPLE_HEART_RESPONSE, GRAY_PURPLE_HEART_RESPONSE_ALREADY_GREAT);
             CloseTalkWindow();
             AddMarriageCandidateLove(ENTITY_GRAY, 3000);
             ShowEntityEmote(ENTITY_GRAY, ENTITY_EMOTE_HAPPY, FALSE);

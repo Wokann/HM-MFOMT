@@ -3659,34 +3659,34 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.gray_nickname_event_state;
     case VAR_DOCTOR_NICKNAME_EVENT_STATE:
         return engine->save->event_state.doctor_nickname_event_state;
-    case VAR_RICK_BLACK_HEART_EVENT_CHOICE:
-        return engine->save->event_state.rick_black_heart_event_choice;
-    case VAR_RICK_PURPLE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.rick_purple_heart_event_choice;
-    case VAR_RICK_BLUE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.rick_blue_heart_event_choice;
-    case VAR_KAI_PURPLE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.kai_purple_heart_event_choice;
+    case VAR_RICK_BLACK_HEART_RESPONSE:
+        return engine->save->event_state.rick_black_heart_response;
+    case VAR_RICK_PURPLE_HEART_RESPONSE:
+        return engine->save->event_state.rick_purple_heart_response;
+    case VAR_RICK_BLUE_HEART_RESPONSE:
+        return engine->save->event_state.rick_blue_heart_response;
+    case VAR_KAI_PURPLE_HEART_RESPONSE:
+        return engine->save->event_state.kai_purple_heart_response;
     case VAR_STU_AND_MAY_SCHEDULES_DISABLED:
         return engine->save->event_state.stu_and_may_schedules_disabled;
-    case VAR_KAI_YELLOW_HEART_EVENT_CHOICE:
-        return engine->save->event_state.kai_yellow_heart_event_choice;
+    case VAR_KAI_YELLOW_HEART_RESPONSE:
+        return engine->save->event_state.kai_yellow_heart_response;
     case VAR_CLIFF_UNKNOWN_AFTER_PURPLE_HEART:
         return engine->save->event_state.cliff_unknown_after_purple_heart;
     case VAR_CLIFF_UNKNOWN_AFTER_BLUE_HEART:
         return engine->save->event_state.cliff_unknown_after_blue_heart;
-    case VAR_CLIFF_YELLOW_HEART_EVENT_CHOICE:
-        return engine->save->event_state.cliff_yellow_heart_event_choice;
-    case VAR_GRAY_PURPLE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.gray_purple_heart_event_choice;
-    case VAR_GRAY_YELLOW_HEART_EVENT_CHOICE:
-        return engine->save->event_state.gray_yellow_heart_event_choice;
-    case VAR_DOCTOR_BLACK_HEART_EVENT_CHOICE:
-        return engine->save->event_state.doctor_black_heart_event_choice;
+    case VAR_CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_STATE:
+        return engine->save->event_state.cliff_yellow_heart_doug_followup_state;
+    case VAR_GRAY_PURPLE_HEART_RESPONSE:
+        return engine->save->event_state.gray_purple_heart_response;
+    case VAR_GRAY_YELLOW_HEART_RESPONSE:
+        return engine->save->event_state.gray_yellow_heart_response;
+    case VAR_DOCTOR_BLACK_HEART_RESPONSE:
+        return engine->save->event_state.doctor_black_heart_response;
     case VAR_DOCTOR_UNKNOWN_AFTER_BLUE_HEART:
         return engine->save->event_state.doctor_unknown_after_blue_heart;
-    case VAR_DOCTOR_YELLOW_HEART_EVENT_CHOICE:
-        return engine->save->event_state.doctor_yellow_heart_event_choice;
+    case VAR_DOCTOR_YELLOW_HEART_RESPONSE:
+        return engine->save->event_state.doctor_yellow_heart_response;
     case VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED:
         return engine->save->event_state.rick_karen_wedding_attendance_deferred;
     case VAR_POPURI_KAI_WEDDING_ATTENDANCE_DEFERRED:
@@ -5189,23 +5189,23 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_DOCTOR_NICKNAME_EVENT_STATE:
         save->event_state.doctor_nickname_event_state = value;
         break;
-    case VAR_RICK_BLACK_HEART_EVENT_CHOICE:
-        save->event_state.rick_black_heart_event_choice = value;
+    case VAR_RICK_BLACK_HEART_RESPONSE:
+        save->event_state.rick_black_heart_response = value;
         break;
-    case VAR_RICK_PURPLE_HEART_EVENT_CHOICE:
-        save->event_state.rick_purple_heart_event_choice = value;
+    case VAR_RICK_PURPLE_HEART_RESPONSE:
+        save->event_state.rick_purple_heart_response = value;
         break;
-    case VAR_RICK_BLUE_HEART_EVENT_CHOICE:
-        save->event_state.rick_blue_heart_event_choice = value;
+    case VAR_RICK_BLUE_HEART_RESPONSE:
+        save->event_state.rick_blue_heart_response = value;
         break;
-    case VAR_KAI_PURPLE_HEART_EVENT_CHOICE:
-        save->event_state.kai_purple_heart_event_choice = value;
+    case VAR_KAI_PURPLE_HEART_RESPONSE:
+        save->event_state.kai_purple_heart_response = value;
         break;
     case VAR_STU_AND_MAY_SCHEDULES_DISABLED:
         save->event_state.stu_and_may_schedules_disabled = value;
         break;
-    case VAR_KAI_YELLOW_HEART_EVENT_CHOICE:
-        save->event_state.kai_yellow_heart_event_choice = value;
+    case VAR_KAI_YELLOW_HEART_RESPONSE:
+        save->event_state.kai_yellow_heart_response = value;
         break;
     case VAR_CLIFF_UNKNOWN_AFTER_PURPLE_HEART:
         save->event_state.cliff_unknown_after_purple_heart = value;
@@ -5213,23 +5213,23 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_CLIFF_UNKNOWN_AFTER_BLUE_HEART:
         save->event_state.cliff_unknown_after_blue_heart = value;
         break;
-    case VAR_CLIFF_YELLOW_HEART_EVENT_CHOICE:
-        save->event_state.cliff_yellow_heart_event_choice = value;
+    case VAR_CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_STATE:
+        save->event_state.cliff_yellow_heart_doug_followup_state = value;
         break;
-    case VAR_GRAY_PURPLE_HEART_EVENT_CHOICE:
-        save->event_state.gray_purple_heart_event_choice = value;
+    case VAR_GRAY_PURPLE_HEART_RESPONSE:
+        save->event_state.gray_purple_heart_response = value;
         break;
-    case VAR_GRAY_YELLOW_HEART_EVENT_CHOICE:
-        save->event_state.gray_yellow_heart_event_choice = value;
+    case VAR_GRAY_YELLOW_HEART_RESPONSE:
+        save->event_state.gray_yellow_heart_response = value;
         break;
-    case VAR_DOCTOR_BLACK_HEART_EVENT_CHOICE:
-        save->event_state.doctor_black_heart_event_choice = value;
+    case VAR_DOCTOR_BLACK_HEART_RESPONSE:
+        save->event_state.doctor_black_heart_response = value;
         break;
     case VAR_DOCTOR_UNKNOWN_AFTER_BLUE_HEART:
         save->event_state.doctor_unknown_after_blue_heart = value;
         break;
-    case VAR_DOCTOR_YELLOW_HEART_EVENT_CHOICE:
-        save->event_state.doctor_yellow_heart_event_choice = value;
+    case VAR_DOCTOR_YELLOW_HEART_RESPONSE:
+        save->event_state.doctor_yellow_heart_response = value;
         break;
     case VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED:
         save->event_state.rick_karen_wedding_attendance_deferred = value;

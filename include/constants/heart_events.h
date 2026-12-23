@@ -194,11 +194,11 @@ enum CliffYellowHeartDougFollowupState
  *
  * Popuri 黄心事件保存玩家在家庭争执中支持的一方。三个值直接来自 FoMT
  * 两个地区版本中 Show3TalkChoices 的选项顺序及其后续对话。 */
-enum PopuriYellowHeartChoice
+enum PopuriYellowHeartResponse
 {
-    POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI = 0,
-    POPURI_YELLOW_HEART_CHOICE_SUPPORT_RICK = 1,
-    POPURI_YELLOW_HEART_CHOICE_SYMPATHIZE_WITH_LILLIA = 2,
+    POPURI_YELLOW_HEART_RESPONSE_SUPPORT_POPURI = 0,
+    POPURI_YELLOW_HEART_RESPONSE_SUPPORT_RICK = 1,
+    POPURI_YELLOW_HEART_RESPONSE_SYMPATHIZE_WITH_LILLIA = 2,
 };
 
 /* Kai's purple-heart event stores the player's answer about current crops.
@@ -206,11 +206,11 @@ enum PopuriYellowHeartChoice
  *
  * Kai 紫心事件保存玩家对当前种植作物的回答。各值对应 MFoMT 两个地区版本
  * 中 Show3TalkChoices 的选项顺序。 */
-enum KaiPurpleHeartChoice
+enum KaiPurpleHeartResponse
 {
-    KAI_PURPLE_HEART_CHOICE_PINK_CAT_FLOWERS = 0,
-    KAI_PURPLE_HEART_CHOICE_MANY_PINEAPPLES = 1,
-    KAI_PURPLE_HEART_CHOICE_NOTHING_YET = 2,
+    KAI_PURPLE_HEART_RESPONSE_PINK_CAT_FLOWERS = 0,
+    KAI_PURPLE_HEART_RESPONSE_MANY_PINEAPPLES = 1,
+    KAI_PURPLE_HEART_RESPONSE_NOTHING_YET = 2,
 };
 
 #endif // GUARD_CONSTANTS_HEART_EVENTS_H

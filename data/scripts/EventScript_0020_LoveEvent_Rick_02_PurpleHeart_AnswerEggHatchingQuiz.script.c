@@ -120,7 +120,7 @@ void EventScript_0020_LoveEvent_Rick_02_PurpleHeart_AnswerEggHatchingQuiz(void)
     {
         case CHOICE_OPTION_1:
             CloseTalkWindow();
-            VarSet(VAR_RICK_PURPLE_HEART_EVENT_CHOICE, RICK_PURPLE_HEART_RESPONSE_THREE_DAYS);
+            VarSet(VAR_RICK_PURPLE_HEART_RESPONSE, RICK_PURPLE_HEART_RESPONSE_THREE_DAYS);
             AddMarriageCandidateLove(ENTITY_RICK, 3000);
             AddNpcFriendship(ENTITY_LILLIA, 20);
             if (GetEntityMapId(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F)
@@ -165,7 +165,7 @@ void EventScript_0020_LoveEvent_Rick_02_PurpleHeart_AnswerEggHatchingQuiz(void)
             break;
         case CHOICE_OPTION_2:
             CloseTalkWindow();
-            VarSet(VAR_RICK_PURPLE_HEART_EVENT_CHOICE, RICK_PURPLE_HEART_RESPONSE_ONE_WEEK);
+            VarSet(VAR_RICK_PURPLE_HEART_RESPONSE, RICK_PURPLE_HEART_RESPONSE_ONE_WEEK);
             AddMarriageCandidateLove(ENTITY_RICK, NEG(2000));
             AddNpcFriendship(ENTITY_LILLIA, NEG(10));
             if (GetEntityMapId(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F)

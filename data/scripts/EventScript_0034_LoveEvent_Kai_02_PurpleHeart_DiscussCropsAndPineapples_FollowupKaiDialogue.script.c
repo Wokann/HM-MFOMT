@@ -7,7 +7,7 @@
 void EventScript_0034_LoveEvent_Kai_02_PurpleHeart_DiscussCropsAndPineapples_FollowupKaiDialogue(void)
 {
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_KAI_PURPLE_HEART_EVENT_CHOICE) == KAI_PURPLE_HEART_CHOICE_PINK_CAT_FLOWERS)
+    if (VarGet(VAR_KAI_PURPLE_HEART_RESPONSE) == KAI_PURPLE_HEART_RESPONSE_PINK_CAT_FLOWERS)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_KAI_SURPRISED);
@@ -21,7 +21,7 @@ void EventScript_0034_LoveEvent_Kai_02_PurpleHeart_DiscussCropsAndPineapples_Fol
     }
     else
     {
-        if (VarGet(VAR_KAI_PURPLE_HEART_EVENT_CHOICE) == KAI_PURPLE_HEART_CHOICE_MANY_PINEAPPLES)
+        if (VarGet(VAR_KAI_PURPLE_HEART_RESPONSE) == KAI_PURPLE_HEART_RESPONSE_MANY_PINEAPPLES)
         {
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);

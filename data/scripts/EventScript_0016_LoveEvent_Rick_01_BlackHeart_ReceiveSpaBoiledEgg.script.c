@@ -153,7 +153,7 @@ void EventScript_0016_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            VarSet(VAR_RICK_BLACK_HEART_EVENT_CHOICE, RICK_BLACK_HEART_RESPONSE_LOVE_SPA_BOILED_EGGS);
+            VarSet(VAR_RICK_BLACK_HEART_RESPONSE, RICK_BLACK_HEART_RESPONSE_LOVE_SPA_BOILED_EGGS);
             AddMarriageCandidateLove(ENTITY_RICK, 3000);
             AddNpcFriendship(ENTITY_LILLIA, 20);
             if (GetEntityMapId(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F)
@@ -226,7 +226,7 @@ void EventScript_0016_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg(void)
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             break;
         case CHOICE_OPTION_2:
-            VarSet(VAR_RICK_BLACK_HEART_EVENT_CHOICE, RICK_BLACK_HEART_RESPONSE_DISLIKE_SPA_BOILED_EGGS);
+            VarSet(VAR_RICK_BLACK_HEART_RESPONSE, RICK_BLACK_HEART_RESPONSE_DISLIKE_SPA_BOILED_EGGS);
             AddMarriageCandidateLove(ENTITY_RICK, NEG(2000));
             AddNpcFriendship(ENTITY_LILLIA, NEG(10));
             if (GetEntityMapId(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F)

@@ -7,7 +7,7 @@
 void EventScript_0022_LoveEvent_Rick_02_PurpleHeart_AnswerEggHatchingQuiz_FollowupPopuriDialogue(void)
 {
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_RICK_PURPLE_HEART_EVENT_CHOICE) == RICK_PURPLE_HEART_RESPONSE_THREE_DAYS)
+    if (VarGet(VAR_RICK_PURPLE_HEART_RESPONSE) == RICK_PURPLE_HEART_RESPONSE_THREE_DAYS)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);

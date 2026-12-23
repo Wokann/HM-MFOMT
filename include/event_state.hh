@@ -65,24 +65,24 @@ struct GameEventState {
     // Separate from the three-entry registration list; FFFF means none.
     u16 active_romance_event;
 
-    u32 rick_black_heart_event_choice : 1;
-    u32 rick_purple_heart_event_choice : 1;
-    u32 rick_blue_heart_event_choice : 1;
+    u32 rick_black_heart_response : 1;
+    u32 rick_purple_heart_response : 1;
+    u32 rick_blue_heart_response : 1;
     u32 rick_nickname_event_state : 2;
-    u32 kai_purple_heart_event_choice : 2;
+    u32 kai_purple_heart_response : 2;
     u32 stu_and_may_schedules_disabled : 1;
-    u32 kai_yellow_heart_event_choice : 1;
+    u32 kai_yellow_heart_response : 1;
     u32 kai_nickname_event_state : 2;
     u32 cliff_unknown_after_purple_heart : 1;
     u32 cliff_unknown_after_blue_heart : 1;
-    u32 cliff_yellow_heart_event_choice : 1;
+    u32 cliff_yellow_heart_doug_followup_state : 1;
     u32 cliff_nickname_event_state : 2;
-    u32 gray_purple_heart_event_choice : 1;
-    u32 gray_yellow_heart_event_choice : 1;
+    u32 gray_purple_heart_response : 1;
+    u32 gray_yellow_heart_response : 1;
     u32 gray_nickname_event_state : 2;
-    u32 doctor_black_heart_event_choice : 1;
+    u32 doctor_black_heart_response : 1;
     u32 doctor_unknown_after_blue_heart : 1;
-    u32 doctor_yellow_heart_event_choice : 1;
+    u32 doctor_yellow_heart_response : 1;
     u32 doctor_nickname_event_state : 2;
 
     u32 rick_karen_wedding_attendance_deferred : 1;

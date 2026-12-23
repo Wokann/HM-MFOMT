@@ -58,24 +58,24 @@ GameEventState::GameEventState(GameEventState const & other)
     registered_variables.count = count;
     active_romance_event = other.active_romance_event;
 
-    rick_black_heart_event_choice = other.rick_black_heart_event_choice;
-    rick_purple_heart_event_choice = other.rick_purple_heart_event_choice;
-    rick_blue_heart_event_choice = other.rick_blue_heart_event_choice;
+    rick_black_heart_response = other.rick_black_heart_response;
+    rick_purple_heart_response = other.rick_purple_heart_response;
+    rick_blue_heart_response = other.rick_blue_heart_response;
     rick_nickname_event_state = other.rick_nickname_event_state;
-    kai_purple_heart_event_choice = other.kai_purple_heart_event_choice;
+    kai_purple_heart_response = other.kai_purple_heart_response;
     stu_and_may_schedules_disabled = other.stu_and_may_schedules_disabled;
-    kai_yellow_heart_event_choice = other.kai_yellow_heart_event_choice;
+    kai_yellow_heart_response = other.kai_yellow_heart_response;
     kai_nickname_event_state = other.kai_nickname_event_state;
     cliff_unknown_after_purple_heart = other.cliff_unknown_after_purple_heart;
     cliff_unknown_after_blue_heart = other.cliff_unknown_after_blue_heart;
-    cliff_yellow_heart_event_choice = other.cliff_yellow_heart_event_choice;
+    cliff_yellow_heart_doug_followup_state = other.cliff_yellow_heart_doug_followup_state;
     cliff_nickname_event_state = other.cliff_nickname_event_state;
-    gray_purple_heart_event_choice = other.gray_purple_heart_event_choice;
-    gray_yellow_heart_event_choice = other.gray_yellow_heart_event_choice;
+    gray_purple_heart_response = other.gray_purple_heart_response;
+    gray_yellow_heart_response = other.gray_yellow_heart_response;
     gray_nickname_event_state = other.gray_nickname_event_state;
-    doctor_black_heart_event_choice = other.doctor_black_heart_event_choice;
+    doctor_black_heart_response = other.doctor_black_heart_response;
     doctor_unknown_after_blue_heart = other.doctor_unknown_after_blue_heart;
-    doctor_yellow_heart_event_choice = other.doctor_yellow_heart_event_choice;
+    doctor_yellow_heart_response = other.doctor_yellow_heart_response;
     doctor_nickname_event_state = other.doctor_nickname_event_state;
 
     rick_karen_wedding_attendance_deferred = other.rick_karen_wedding_attendance_deferred;

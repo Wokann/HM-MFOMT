@@ -9,7 +9,7 @@ void EventScript_0045_LoveEvent_Cliff_04_YellowHeart_DiscussCliffsFaultsAtWinery
     if (VarGet(VAR_CLIFF_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
     }
-    if (VarGet(VAR_CLIFF_YELLOW_HEART_EVENT_CHOICE) == CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_ASK_CARE_FOR_ANN)
+    if (VarGet(VAR_CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_STATE) == CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_ASK_CARE_FOR_ANN)
     {
         SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         OpenTalkWindow();

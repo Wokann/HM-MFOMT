@@ -7,7 +7,7 @@
 void EventScript_0027_LoveEvent_Rick_03_BlueHeart_DiscussFatherAndReceiveWatch_FollowupLilliaDialogue(void)
 {
     SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_RICK_BLUE_HEART_EVENT_CHOICE) == RICK_BLUE_HEART_RESPONSE_BORED)
+    if (VarGet(VAR_RICK_BLUE_HEART_RESPONSE) == RICK_BLUE_HEART_RESPONSE_BORED)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);

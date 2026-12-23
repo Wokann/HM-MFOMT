@@ -134,7 +134,7 @@ void EventScript_0036_LoveEvent_Kai_04_YellowHeart_DiscussChangingHimself(void)
         case CHOICE_OPTION_1:
             CloseTalkWindow();
             AddMarriageCandidateLove(ENTITY_KAI, 3000);
-            VarSet(VAR_KAI_YELLOW_HEART_EVENT_CHOICE, KAI_YELLOW_HEART_RESPONSE_FORGET_ABOUT_PAST);
+            VarSet(VAR_KAI_YELLOW_HEART_RESPONSE, KAI_YELLOW_HEART_RESPONSE_FORGET_ABOUT_PAST);
             ShowEntityEmote(ENTITY_KAI, ENTITY_EMOTE_HAPPY, FALSE);
             WaitFrames(60);
             OpenTalkWindow();
@@ -159,7 +159,7 @@ void EventScript_0036_LoveEvent_Kai_04_YellowHeart_DiscussChangingHimself(void)
         case CHOICE_OPTION_2:
             CloseTalkWindow();
             AddMarriageCandidateLove(ENTITY_KAI, NEG(2000));
-            VarSet(VAR_KAI_YELLOW_HEART_EVENT_CHOICE, KAI_YELLOW_HEART_RESPONSE_SUGGEST_CHANGING);
+            VarSet(VAR_KAI_YELLOW_HEART_RESPONSE, KAI_YELLOW_HEART_RESPONSE_SUGGEST_CHANGING);
             ShowEntityEmote(ENTITY_KAI, ENTITY_EMOTE_THINKING, FALSE);
             WaitFrames(60);
             OpenTalkWindow();
