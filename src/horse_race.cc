@@ -947,10 +947,10 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
         CopyHardwareDma3(group.tiles.GetData(),
             OBJ_VRAM_TILES[core->tiles_640.GetTileIndex()],
             group.tiles.GetByteCount());
-        CopyHardwareDma3(gFarmStatusCreatureIcon11Tiles,
+        CopyHardwareDma3(gFarmStatusMoneyIconTiles,
             OBJ_VRAM_TILES[HORSE_RACE_TICKET_ICON_INDEX * UiMenuGlyphCell::TileCount
                 + core->tiles_610.GetTileIndex()], 4 * TILE_SIZE_4BPP);
-        CopyHardwareDma3(gFarmStatusCreatureIcon11Palette,
+        CopyHardwareDma3(gFarmStatusMoneyIconPalette,
             OBJ_PLTT_BANKS[core->palette_620.GetIndex()], PLTT_SIZE_4BPP);
     }
     else

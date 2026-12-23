@@ -226,29 +226,29 @@ const u16 gFarmStatusHarvestSpriteTaskIconPalette[] = INCBIN_U16("graphics/other
 
 const u8 gUiNumberGlyphTiles[] = INCBIN_U8("graphics/others/number_glyphs/number_glyphs_tiles.4bpp");
 
-const u8 gFarmStatusHarvestSpritesTiles0AE[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/harvest_sprites_tiles_0_ae.4bpp");
+const u8 gFarmStatusHarvestSpritesAnimalCareBarTiles[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/animal_care_bar.4bpp");
 
 const u16 gFarmStatusHarvestSpritesPagePalette[] = INCBIN_U16("graphics/others/farm_status_harvest_sprites/page_palette.gbapal");
 
-const u8 gFarmStatusHarvestSpritesTiles0A5[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/harvest_sprites_tiles_0_a_5.4bpp");
+const u8 gFarmStatusHarvestSpritesHarvestBarTiles[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/harvest_bar.4bpp");
 
-const u8 gFarmStatusEarningsTiles0A5[] = INCBIN_U8("graphics/others/farm_status_earnings/earnings_tiles_0_a_5.4bpp");
+const u8 gFarmStatusEarningsExpenseBarTiles[] = INCBIN_U8("graphics/others/farm_status_earnings/expense_bar.4bpp");
 
-const u8 gFarmStatusToolsTiles09C[] = INCBIN_U8("graphics/others/farm_status_tools/tools_tiles_09_c.4bpp");
+const u8 gFarmStatusToolsCopperBarTiles[] = INCBIN_U8("graphics/others/farm_status_tools/copper_bar.4bpp");
 
 const u16 gFarmStatusToolsPagePalette[] = INCBIN_U16("graphics/others/farm_status_tools/page_palette.gbapal");
 
-const u8 gFarmStatusToolsTiles0AE[] = INCBIN_U8("graphics/others/farm_status_tools/tools_tiles_0_ae.4bpp");
+const u8 gFarmStatusToolsGoldBarTiles[] = INCBIN_U8("graphics/others/farm_status_tools/gold_bar.4bpp");
 
-const u8 gFarmStatusToolsTiles0B7[] = INCBIN_U8("graphics/others/farm_status_tools/tools_tiles_0_b_7.4bpp");
+const u8 gFarmStatusToolsMystrileBarTiles[] = INCBIN_U8("graphics/others/farm_status_tools/mystrile_bar.4bpp");
 
-const u8 gFarmStatusToolsTiles0A5[] = INCBIN_U8("graphics/others/farm_status_tools/tools_tiles_0_a_5.4bpp");
+const u8 gFarmStatusToolsSilverBarTiles[] = INCBIN_U8("graphics/others/farm_status_tools/silver_bar.4bpp");
 
-const u8 gFarmStatusEarningsTiles09C[] = INCBIN_U8("graphics/others/farm_status_earnings/earnings_tiles_09_c.4bpp");
+const u8 gFarmStatusEarningsIncomeBarTiles[] = INCBIN_U8("graphics/others/farm_status_earnings/income_bar.4bpp");
 
 const u16 gFarmStatusEarningsPagePalette[] = INCBIN_U16("graphics/others/farm_status_earnings/page_palette.gbapal");
 
-const u8 gFarmStatusHarvestSpritesTiles09C[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/harvest_sprites_tiles_09_c.4bpp");
+const u8 gFarmStatusHarvestSpritesWateringBarTiles[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/watering_bar.4bpp");
 
 const u8 gAnimalFestivalIcon01Tiles[] = INCBIN_U8("graphics/others/festival_chicken/icon_01.4bpp");
 
@@ -368,36 +368,36 @@ const u8 gFarmStatusHorsePortraitTiles[] = INCBIN_U8("graphics/others/farm_statu
 
 const u16 gFarmStatusHorsePortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/horse.gbapal");
 
-const u8 gFarmStatusHarvestSpriteCakeIconTiles[] = INCBIN_U8("graphics/others/farm_status_creature_icons/icon_09.4bpp");
+const u8 gFarmStatusHarvestSpritesAnimalCareJobTiles[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/animal_care_job.4bpp");
 
-const u16 gFarmStatusHarvestSpriteCakeIconPalette[] = INCBIN_U16("graphics/others/farm_status_creature_icons/icon_09.gbapal");
+const u16 gFarmStatusHarvestSpritesJobPalette[] = INCBIN_U16("graphics/others/farm_status_harvest_sprites/job_icons.gbapal");
 
-const u8 gFarmStatusHarvestSpritesTile072[INCBIN_SIZE("graphics/others/farm_status_harvest_sprites/tile_072.4bpp") + 3 * 32] =
-    INCBIN_U8("graphics/others/farm_status_harvest_sprites/tile_072.4bpp");
+const u8 gFarmStatusHarvestSpritesAnimalCareSkillTile[INCBIN_SIZE("graphics/others/farm_status_harvest_sprites/animal_care_skill.4bpp") + 3 * 32] =
+    INCBIN_U8("graphics/others/farm_status_harvest_sprites/animal_care_skill.4bpp");
 
-const u8 gFarmStatusToolsTile058[INCBIN_SIZE("graphics/others/farm_status_tools/tile_058.4bpp") + 3 * 32] =
-    INCBIN_U8("graphics/others/farm_status_tools/tile_058.4bpp");
+const u8 gFarmStatusToolsCopperLevelTile[INCBIN_SIZE("graphics/others/farm_status_tools/copper_level.4bpp") + 3 * 32] =
+    INCBIN_U8("graphics/others/farm_status_tools/copper_level.4bpp");
 
 const u16 gFarmStatusToolsPaletteBank1[] = INCBIN_U16("graphics/others/farm_status_tools/palette_bank_1.gbapal");
 
-const u8 gFarmStatusHarvestSpritesTiles077[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/harvest_sprites_tiles_077.4bpp");
+const u8 gFarmStatusHarvestSpritesHarvestJobTiles[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/harvest_job.4bpp");
 
-const u8 gFarmStatusHarvestSpritesTile071[INCBIN_SIZE("graphics/others/farm_status_harvest_sprites/tile_071.4bpp") + 3 * 32] =
-    INCBIN_U8("graphics/others/farm_status_harvest_sprites/tile_071.4bpp");
+const u8 gFarmStatusHarvestSpritesHarvestSkillTile[INCBIN_SIZE("graphics/others/farm_status_harvest_sprites/harvest_skill.4bpp") + 3 * 32] =
+    INCBIN_U8("graphics/others/farm_status_harvest_sprites/harvest_skill.4bpp");
 
-const u8 gFarmStatusToolsTile05A[INCBIN_SIZE("graphics/others/farm_status_tools/tile_05_a.4bpp") + 3 * 32] =
-    INCBIN_U8("graphics/others/farm_status_tools/tile_05_a.4bpp");
+const u8 gFarmStatusToolsGoldLevelTile[INCBIN_SIZE("graphics/others/farm_status_tools/gold_level.4bpp") + 3 * 32] =
+    INCBIN_U8("graphics/others/farm_status_tools/gold_level.4bpp");
 
-const u8 gFarmStatusToolsTile05B[INCBIN_SIZE("graphics/others/farm_status_tools/tile_05_b.4bpp") + 3 * 32] =
-    INCBIN_U8("graphics/others/farm_status_tools/tile_05_b.4bpp");
+const u8 gFarmStatusToolsMystrileLevelTile[INCBIN_SIZE("graphics/others/farm_status_tools/mystrile_level.4bpp") + 3 * 32] =
+    INCBIN_U8("graphics/others/farm_status_tools/mystrile_level.4bpp");
 
-const u8 gFarmStatusToolsTile059[INCBIN_SIZE("graphics/others/farm_status_tools/tile_059.4bpp") + 3 * 32] =
-    INCBIN_U8("graphics/others/farm_status_tools/tile_059.4bpp");
+const u8 gFarmStatusToolsSilverLevelTile[INCBIN_SIZE("graphics/others/farm_status_tools/silver_level.4bpp") + 3 * 32] =
+    INCBIN_U8("graphics/others/farm_status_tools/silver_level.4bpp");
 
-const u8 gFarmStatusHarvestSpritesTiles073[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/harvest_sprites_tiles_073.4bpp");
+const u8 gFarmStatusHarvestSpritesWateringJobTiles[] = INCBIN_U8("graphics/others/farm_status_harvest_sprites/watering_job.4bpp");
 
-const u8 gFarmStatusHarvestSpritesTile070[INCBIN_SIZE("graphics/others/farm_status_harvest_sprites/tile_070.4bpp") + 3 * 32] =
-    INCBIN_U8("graphics/others/farm_status_harvest_sprites/tile_070.4bpp");
+const u8 gFarmStatusHarvestSpritesWateringSkillTile[INCBIN_SIZE("graphics/others/farm_status_harvest_sprites/watering_skill.4bpp") + 3 * 32] =
+    INCBIN_U8("graphics/others/farm_status_harvest_sprites/watering_skill.4bpp");
 
 #if defined(REGION_US)
 const u8 gFarmStatusPearlRingIconTiles[] = INCBIN_U8("graphics/others/farm_status_rings/pearl.4bpp");
@@ -441,9 +441,9 @@ const u8 gFarmStatusLearnedRecipeCountIconTiles[] = INCBIN_U8("graphics/others/f
 
 const u16 gFarmStatusLearnedRecipeCountIconPalette[] = INCBIN_U16("graphics/others/farm_status_creature_icons/icon_10.gbapal");
 
-const u8 gFarmStatusCreatureIcon11Tiles[] = INCBIN_U8("graphics/others/farm_status_creature_icons/icon_11.4bpp");
+const u8 gFarmStatusMoneyIconTiles[] = INCBIN_U8("graphics/others/farm_status_creature_icons/money_icon.4bpp");
 
-const u16 gFarmStatusCreatureIcon11Palette[] = INCBIN_U16("graphics/others/farm_status_creature_icons/icon_11.gbapal");
+const u16 gFarmStatusMoneyIconPalette[] = INCBIN_U16("graphics/others/farm_status_creature_icons/money_icon.gbapal");
 
 const u8 gFarmStatusPowerBerryIconTiles[] = INCBIN_U8("graphics/others/farm_status_creature_icons/icon_13.4bpp");
 

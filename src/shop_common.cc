@@ -131,14 +131,14 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
         u32 first = shop->money_label_tiles.GetTileIndex();
         HardwareDmaQueue * queue = dma;
         queue->PushBack(MakeShopTransfer(transfer,
-            gFarmStatusCreatureIcon11Tiles, OBJ_VRAM_TILES[first], 128));
+            gFarmStatusMoneyIconTiles, OBJ_VRAM_TILES[first], 128));
     }
     {
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&shop->state);
         u32 bank = shop->money_label_palette.GetIndex();
         HardwareDmaQueue * queue = dma;
         queue->PushBack(MakeShopTransfer(transfer,
-            gFarmStatusCreatureIcon11Palette, OBJ_PLTT_BANKS[bank], PLTT_SIZE_4BPP));
+            gFarmStatusMoneyIconPalette, OBJ_PLTT_BANKS[bank], PLTT_SIZE_4BPP));
     }
 
     shop->scroll = new ScrollState(100, GetHardwareInterruptList(&shop->state),
