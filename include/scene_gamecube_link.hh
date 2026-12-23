@@ -5,7 +5,7 @@
 #include "smart_ptr.hh"
 
 struct GameStateSaveImage;
-#include "joy_bus.hh"
+#include "joy_bus.h"
 #include "gamecube_link_save.hh"
 #include "ui_state.hh"
 #include "hardware_context.hh"
@@ -441,7 +441,7 @@ inline bool JoyBusLinkProtocol::WasTransferCanceled()
     if (mode_enabled && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
         || HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), L_BUTTON)))
         return false;
-    if (GetJoyBusTransferResult() == 11)
+    if (GetJoyBusTransferResult() == JOY_BUS_RESULT_CANCELLED)
         return true;
     return false;
 }
@@ -455,7 +455,7 @@ inline bool JoyBusLinkProtocol::HasTransferError()
             return true;
     }
     u32 status = GetJoyBusTransferResult();
-    if (status == 0 || status == 11)
+    if (status == JOY_BUS_RESULT_OK || status == JOY_BUS_RESULT_CANCELLED)
         return false;
     return true;
 }

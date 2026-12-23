@@ -1,5 +1,5 @@
-#ifndef JOY_BUS_HH
-#define JOY_BUS_HH
+#ifndef JOY_BUS_H
+#define JOY_BUS_H
 
 #include "prelude.h"
 
@@ -21,6 +21,56 @@ enum JoyBusOperation {
     JOY_BUS_OPERATION_TRANSFER,
     JOY_BUS_OPERATION_EXCHANGE_WORD,
 };
+
+enum {
+    JOY_BUS_REGISTER_RETRY_TICKS = 10,
+    JOY_BUS_COMMAND_TIMEOUT_TICKS = 180,
+};
+
+enum JoyBusControl {
+    JOY_BUS_RESET_EVENT = 1,
+    JOY_BUS_RECEIVE_EVENT = 2,
+    JOY_BUS_SEND_EVENT = 4,
+    JOY_BUS_INTERRUPT_ENABLE = 0x40,
+};
+
+enum JoyBusHandshakePhase {
+    JOY_BUS_WAIT_RESET,
+    JOY_BUS_SEND_LOCAL_CODE,
+    JOY_BUS_WAIT_REMOTE_CODE,
+};
+
+enum JoyBusTransferPhase {
+    JOY_BUS_WAIT_HEADER,
+    JOY_BUS_TRANSFER_PAYLOAD,
+    JOY_BUS_WAIT_CHECKSUM_ACK,
+};
+
+enum JoyBusResult {
+    JOY_BUS_RESULT_OK = 0,
+    JOY_BUS_RESULT_GAME_CODE_MISMATCH = 1,
+    JOY_BUS_RESULT_CHECKSUM_MISMATCH = 3,
+    JOY_BUS_RESULT_SIZE_MISMATCH = 4,
+    JOY_BUS_RESULT_BOTH_SENDING = 5,
+    JOY_BUS_RESULT_BOTH_RECEIVING = 6,
+    JOY_BUS_RESULT_UNEXPECTED_ACK = 7,
+    JOY_BUS_RESULT_INVALID_DATA = 8,
+    JOY_BUS_RESULT_INVALID_COMMAND = 9,
+    JOY_BUS_RESULT_TIMEOUT = 10,
+    JOY_BUS_RESULT_CANCELLED = 11,
+};
+
+enum JoyBusPacketType {
+    JOY_BUS_SEND_HEADER = 'A',
+    JOY_BUS_RECEIVE_HEADER = 'B',
+    JOY_BUS_HEADER_ACK = 'C',
+    JOY_BUS_DATA_PACKET = 'D',
+    JOY_BUS_CHECKSUM_PACKET = 'E',
+    JOY_BUS_CHECKSUM_ACK = 'F',
+};
+
+// Take separate snapshots of command fields shared with the interrupt handler.
+#define READ_JOY_BUS_COMMAND_WORD(field) (*(u32 const volatile *)&(field))
 
 typedef struct JoyBusCommand JoyBusCommand;
 typedef struct JoyBusContext JoyBusContext;
@@ -103,4 +153,4 @@ u32 HandleJoyBusSend(void);
 
 EXTERN_C_END
 
-#endif // JOY_BUS_HH
+#endif // JOY_BUS_H
