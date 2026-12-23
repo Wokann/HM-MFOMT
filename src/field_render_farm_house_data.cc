@@ -63,21 +63,7 @@ FarmHouseTilePatchDescriptor const gFarmhouseStockingTilePatch = {
     0x0000, &gFarmhouseStockingFrames.header,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gFarmRiverTileAnimation = {
-    { 0x003D, &gFarmRiverAnimationFrames.header }, 16,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gFarmRiverWinterTileAnimation = {
-    { 0x003D, &gFarmRiverWinterAnimationFrames.header }, 16,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gFarmWestRiverbankTileAnimation = {
-    { 0x002F, &gFarmWestRiverbankAnimationFrames.header }, 8,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gFarmWestRiverbankWinterTileAnimation = {
-    { 0x002F, &gFarmWestRiverbankWinterAnimationFrames.header }, 8,
-};
+#include "generated/maps/farm/animations.inc"
 
 FarmHouseTilePatchDescriptor const gFarmShipmentBoxDepositTilePatch = {
     0x0090, &gFarmShipmentBoxDepositFrames.header,
@@ -91,68 +77,8 @@ FarmHouseTilePatchDescriptor const gIndoorShipmentBoxDepositTilePatch = {
     0x0000, &gIndoorShipmentBoxDepositFrames.header,
 };
 
-FarmHouseTilePatchAnimationDescriptor const gSouthTownRiverTileAnimation = {
-    { 0x0000, &gSouthTownRiverAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gSouthTownRiversidePlatformTileAnimation = {
-    { 0x0010, &gSouthTownRiversidePlatformAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gSouthTownRiverWinterTileAnimation = {
-    { 0x0000, &gSouthTownRiverWinterAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gSouthTownRiversidePlatformWinterTileAnimation = {
-    { 0x0010, &gSouthTownRiversidePlatformWinterAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gMothersHillWaterSurfaceTileAnimation = {
-    { 0x0025, &gMothersHillWaterSurfaceAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gMothersHillWaterfallTileAnimation = {
-    { 0x0010, &gMothersHillWaterfallAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gMothersHillHotSpringTileAnimation = {
-    { 0x0039, &gMothersHillHotSpringAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gMothersHillWaterSurfaceWinterTileAnimation = {
-    { 0x0025, &gMothersHillWaterSurfaceWinterAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gMothersHillWaterfallWinterTileAnimation = {
-    { 0x0010, &gMothersHillWaterfallWinterAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gMothersHillHotSpringWinterTileAnimation = {
-    { 0x0039, &gMothersHillHotSpringWinterAnimationFrames.header }, 10,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gMineralBeachSurfTileAnimation = {
-    { 0x0000, &gMineralBeachSurfAnimationFrames.header }, 30,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gChurchSideWallTileAnimation = {
-    { 0x001E, &gChurchSideWallAnimationFrames.header }, 7,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gMineralBeachSurfWinterTileAnimation = {
-    { 0x0000, &gMineralBeachSurfWinterAnimationFrames.header }, 30,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gLakeMineEntranceWaterTileAnimation = {
-    { 0x0000, &gLakeMineEntranceWaterAnimationFrames.header }, 10,
-};
+#include "generated/maps/animations.inc"
 
 #include "generated/maps/rose_square/scenes/festivals.inc"
 
-FarmHouseTilePatchAnimationDescriptor const gRoseSquareHarvestFestivalSoupAnimation = {
-    { 0x0200, &gRoseSquareHarvestFestivalSoupFrames.header }, 12,
-};
-
-FarmHouseTilePatchAnimationDescriptor const gRoseSquareHarvestFestivalFireAnimation = {
-    { 0x0212, &gRoseSquareHarvestFestivalFireFrames.header }, 8,
-};
+#include "generated/maps/rose_square/animations.inc"

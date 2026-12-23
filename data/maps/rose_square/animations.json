@@ -1,0 +1,12 @@
+{
+    "gRoseSquareHarvestFestivalSoupAnimation": {
+        "frames": "gRoseSquareHarvestFestivalSoupFrames",
+        "destinationTile": 512,
+        "frameDuration": 12
+    },
+    "gRoseSquareHarvestFestivalFireAnimation": {
+        "frames": "gRoseSquareHarvestFestivalFireFrames",
+        "destinationTile": 530,
+        "frameDuration": 8
+    }
+}

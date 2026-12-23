@@ -1,0 +1,22 @@
+{
+    "gFarmRiverTileAnimation": {
+        "frames": "gFarmRiverAnimationFrames",
+        "destinationTile": 61,
+        "frameDuration": 16
+    },
+    "gFarmRiverWinterTileAnimation": {
+        "frames": "gFarmRiverWinterAnimationFrames",
+        "destinationTile": 61,
+        "frameDuration": 16
+    },
+    "gFarmWestRiverbankTileAnimation": {
+        "frames": "gFarmWestRiverbankAnimationFrames",
+        "destinationTile": 47,
+        "frameDuration": 8
+    },
+    "gFarmWestRiverbankWinterTileAnimation": {
+        "frames": "gFarmWestRiverbankWinterAnimationFrames",
+        "destinationTile": 47,
+        "frameDuration": 8
+    }
+}

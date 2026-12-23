@@ -1,0 +1,12 @@
+{
+    "gMineralBeachSurfTileAnimation": {
+        "frames": "gMineralBeachSurfAnimationFrames",
+        "destinationTile": 0,
+        "frameDuration": 30
+    },
+    "gMineralBeachSurfWinterTileAnimation": {
+        "frames": "gMineralBeachSurfWinterAnimationFrames",
+        "destinationTile": 0,
+        "frameDuration": 30
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "gChurchSideWallTileAnimation": {
+        "frames": "gChurchSideWallAnimationFrames",
+        "destinationTile": 30,
+        "frameDuration": 7
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "gSouthTownRiverTileAnimation": {
+        "frames": "gSouthTownRiverAnimationFrames",
+        "destinationTile": 0,
+        "frameDuration": 10
+    },
+    "gSouthTownRiversidePlatformTileAnimation": {
+        "frames": "gSouthTownRiversidePlatformAnimationFrames",
+        "destinationTile": 16,
+        "frameDuration": 10
+    },
+    "gSouthTownRiverWinterTileAnimation": {
+        "frames": "gSouthTownRiverWinterAnimationFrames",
+        "destinationTile": 0,
+        "frameDuration": 10
+    },
+    "gSouthTownRiversidePlatformWinterTileAnimation": {
+        "frames": "gSouthTownRiversidePlatformWinterAnimationFrames",
+        "destinationTile": 16,
+        "frameDuration": 10
+    }
+}

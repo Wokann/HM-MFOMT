@@ -1,0 +1,7 @@
+{
+    "gLakeMineEntranceWaterTileAnimation": {
+        "frames": "gLakeMineEntranceWaterAnimationFrames",
+        "destinationTile": 0,
+        "frameDuration": 10
+    }
+}

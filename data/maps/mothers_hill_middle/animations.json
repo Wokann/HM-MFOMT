@@ -1,0 +1,32 @@
+{
+    "gMothersHillWaterSurfaceTileAnimation": {
+        "frames": "gMothersHillWaterSurfaceAnimationFrames",
+        "destinationTile": 37,
+        "frameDuration": 10
+    },
+    "gMothersHillWaterfallTileAnimation": {
+        "frames": "gMothersHillWaterfallAnimationFrames",
+        "destinationTile": 16,
+        "frameDuration": 10
+    },
+    "gMothersHillHotSpringTileAnimation": {
+        "frames": "gMothersHillHotSpringAnimationFrames",
+        "destinationTile": 57,
+        "frameDuration": 10
+    },
+    "gMothersHillWaterSurfaceWinterTileAnimation": {
+        "frames": "gMothersHillWaterSurfaceWinterAnimationFrames",
+        "destinationTile": 37,
+        "frameDuration": 10
+    },
+    "gMothersHillWaterfallWinterTileAnimation": {
+        "frames": "gMothersHillWaterfallWinterAnimationFrames",
+        "destinationTile": 16,
+        "frameDuration": 10
+    },
+    "gMothersHillHotSpringWinterTileAnimation": {
+        "frames": "gMothersHillHotSpringWinterAnimationFrames",
+        "destinationTile": 57,
+        "frameDuration": 10
+    }
+}

@@ -140,3 +140,18 @@ HOUSE_READERS := $(MAP_BUILD)/src/game_world.o $(MAP_BUILD)/src/game_world.d
 $(HOUSE_DATA_INPUTS) $(HOUSE_READERS): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(HOUSE_DATA_INPUTS) $(HOUSE_READERS): $(RELOCATION_TABLE).hh
 $(HOUSE_DATA_INPUTS): $(RELOCATION_TABLE).inc
+
+# Farm and festival animations surround other data in this compilation unit.
+FARM_ANIMATIONS := data/maps/farm/animations.json
+FESTIVAL_ANIMATIONS := data/maps/rose_square/animations.json
+WORLD_ANIMATIONS := $(filter-out $(FARM_ANIMATIONS) $(FESTIVAL_ANIMATIONS),$(wildcard data/maps/*/animations.json))
+ANIMATION_TABLES := $(addprefix $(MAP_BUILD)/generated/maps/,farm/animations.inc animations.inc rose_square/animations.inc)
+$(MAP_BUILD)/generated/maps/farm/animations.inc: $(FARM_ANIMATIONS)
+$(MAP_BUILD)/generated/maps/animations.inc: $(WORLD_ANIMATIONS)
+$(MAP_BUILD)/generated/maps/rose_square/animations.inc: $(FESTIVAL_ANIMATIONS)
+
+$(ANIMATION_TABLES): include/field_render_farm_house_data.hh $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) animations $(filter %.json,$^) > $@
+
+$(MAP_BUILD)/src/field_render_farm_house_data.o $(MAP_BUILD)/src/field_render_farm_house_data.d $(SCENE_ASSET_DEPS): $(ANIMATION_TABLES)
