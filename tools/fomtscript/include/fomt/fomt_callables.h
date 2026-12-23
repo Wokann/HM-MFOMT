@@ -4717,22 +4717,21 @@ Bool IsKingFishCatch(void);
  * Selects the partner index used by the upcoming Moon-Viewing Festival.
  * Parameters: none. Return value: FESTIVAL_MOON_VIEWING_PARTNER_*.
  *
- * A married player gets the spouse. Otherwise, each standard spouse candidate
- * is eligible while their rival-event count is at most 4. The selector starts
- * at 30000 love and only replaces the result when love is strictly greater,
- * so exactly 30000 does not qualify. Equal scores above that threshold use a
- * successive 50% replacement test; this is random but is not a uniform choice
- * among all tied candidates. If nobody qualifies, FoMT falls back to Popuri
- * and MFoMT falls back to Rick.
+ * A standard spouse is selected directly. For an unmarried player, the
+ * selector considers standard candidates with at most four rival events and
+ * at least 30000 love. The first eligible candidate sets the initial best.
+ * A higher score always wins. Each later tie replaces the current choice
+ * with probability 1/2, so scan order matters for three or more tied scores.
+ * With no eligible candidate or a hidden spouse, the partner defaults to
+ * Popuri in FoMT and Rick in MFoMT.
  *
  * 选择即将举行的赏月节所使用的同行对象索引。
  * 参数：无。返回值：FESTIVAL_MOON_VIEWING_PARTNER_*。
  *
- * 玩家已婚时返回配偶。未婚时，标准结婚候选人的情敌事件计数不超过 4 才能
- * 参选。选择器以 30000 爱情度为初值，只有严格大于当前值才会替换结果，因此
- * 恰好 30000 不满足条件。超过门槛且同分时逐次进行 50% 替换；这个过程具有
- * 随机性，但并不是在全部同分候选人之间作均匀随机选择。无人满足条件时，FoMT
- * 固定回退到 Popuri，MFoMT 固定回退到 Rick。
+ * 普通结婚候补成为配偶后直接同行。未婚时，普通候补的情敌事件计数须不超过
+ * 4，爱情度须至少为 30000。先选中首位符合条件的候补，此后更高分直接替换，
+ * 同分则有一半概率替换。三人以上同分时，扫描顺序会影响结果。
+ * 无人符合条件或配偶为隐藏候补时，FoMT 默认选择珀布莉，MFoMT 默认选择里克。
  */
 FestivalMoonViewingPartner SelectMoonViewingPartner(void);
 /*

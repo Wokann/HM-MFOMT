@@ -14,6 +14,20 @@ extern u8 const * const gEventScriptTable[];
 struct GameStateSaveImage;
 struct GameScene;
 
+// Search order for equal affection, independent of the script result IDs.
+enum MoonViewingCandidateIndex
+{
+    MOON_VIEWING_CANDIDATE_NONE = -1,
+    MOON_VIEWING_CANDIDATE_KAI = 0,
+    MOON_VIEWING_CANDIDATE_GRAY = 1,
+    MOON_VIEWING_CANDIDATE_RICK = 2,
+    MOON_VIEWING_CANDIDATE_DOCTOR = 3,
+    MOON_VIEWING_CANDIDATE_CLIFF = 4,
+    MOON_VIEWING_CANDIDATE_COUNT,
+};
+
+enum { MOON_VIEWING_NO_PARTNER_ENTITY = 100 };
+
 #pragma interface "script_engine.hh"
 
 struct ScriptEngine : public AScriptEngine
