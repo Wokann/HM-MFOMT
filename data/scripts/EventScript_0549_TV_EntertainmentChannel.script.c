@@ -31,17 +31,17 @@ void EventScript_0549_TV_EntertainmentChannel(void)
             {
                 script_switch_compact (VarGet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT))
                 {
-                    case 0:
+                    case TELEVISION_INPUT_UP:
                         JumpToScript(EventScript_1129_TV_EntertainmentChannelWeatherForecast);
                         break;
-                    case 3:
+                    case TELEVISION_INPUT_RIGHT:
                         JumpToScript(EventScript_1113_TV_HarvestTheater);
                         break;
-                    case 1:
+                    case TELEVISION_INPUT_DOWN:
                         SetTelevisionProgram(TELEVISION_PROGRAM_F314M_GRAND_PRIX);
                         JumpToScript(EventScript_1110_TV_F314MGrandPrix);
                         break;
-                    case 2:
+                    case TELEVISION_INPUT_LEFT:
                         if (VarGet(VAR_SEASON) == SEASON_SPRING && (VarGet(VAR_DAY) == DAY_01 || VarGet(VAR_DAY) == DAY_02 || VarGet(VAR_DAY) == DAY_03 || VarGet(VAR_DAY) == DAY_04 || VarGet(VAR_DAY) == DAY_05) || VarGet(VAR_SEASON) == SEASON_WINTER && (VarGet(VAR_DAY) == DAY_29 || VarGet(VAR_DAY) == DAY_30))
                         {
                             JumpToScript(EventScript_1124_TV_DailyProgramDispatcher);
@@ -523,10 +523,10 @@ void EventScript_0549_TV_EntertainmentChannel(void)
     CloseTalkWindow();
     switch (var_1)
     {
-        case TELEVISION_INPUT_UP_WEATHER:
-        case TELEVISION_INPUT_DOWN_FARM_PROGRAM:
-        case TELEVISION_INPUT_RIGHT_NEWS:
-        case TELEVISION_INPUT_LEFT_VARIETY:
+        case TELEVISION_INPUT_UP:
+        case TELEVISION_INPUT_DOWN:
+        case TELEVISION_INPUT_LEFT:
+        case TELEVISION_INPUT_RIGHT:
             VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_1);
             JumpToScript(EventScript_0549_TV_EntertainmentChannel);
             break;

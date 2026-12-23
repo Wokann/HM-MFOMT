@@ -3,6 +3,7 @@
 #include "game_state.hh"
 #include "constants/entities.h"
 #include "constants/events.h"
+#include "constants/television.h"
 #include "constants/vars.h"
 #include "time_of_day.hh"
 
@@ -486,37 +487,37 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
     if (engine.VarGet(VAR_ELLI_INTRODUCTION_EVENT_STATE) == 2)
         score += 500;
 
-    if (engine.VarGet(VAR_TV_SHOPPING_REFRIGERATOR_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_REFRIGERATOR_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_SHELF_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_SHELF_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_KITCHEN_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_KITCHEN_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_CARPET_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_CARPET_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_LARGE_BED_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_LARGE_BED_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_KNIFE_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_KNIFE_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_FRYING_PAN_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_FRYING_PAN_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_POT_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_POT_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_MIXER_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_MIXER_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_WHISK_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_WHISK_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_OVEN_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_OVEN_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_SEASONING_SET_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_SEASONING_SET_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_POWER_BERRY_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_POWER_BERRY_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
-    if (engine.VarGet(VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE) != 0)
+    if (engine.VarGet(VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE) != TV_SHOPPING_DELIVERY_NOT_STARTED)
         score += 100;
     if (engine.VarGet(VAR_BARLEY_FOAL_OFFER_EVENT_STATE) != 0)
         score += 100;

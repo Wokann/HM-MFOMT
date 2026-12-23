@@ -2,6 +2,7 @@
 #include "constants/festivals.h"
 #include "constants/maps.h"
 #include "constants/reference_guide.h"
+#include "constants/television.h"
 #include "constants/tutorial.h"
 #include "mfomt_scripts.h"
 #include "game_scene_state.hh"
@@ -726,25 +727,25 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             case UI_WINDOW_READY:
             case UI_WINDOW_CHOICES:
                 state->script_state = 2;
-                gCurrentGameSceneScriptController->script_engine.Push(4);
+                gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_ADVANCE_TEXT);
                 break;
             case UI_WINDOW_PRINTING:
             case UI_WINDOW_WAITING:
                 if (keys & B_BUTTON) {
                     state->script_state = 2;
-                    gCurrentGameSceneScriptController->script_engine.Push(5);
+                    gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_TURN_OFF);
                 } else if (keys & DPAD_UP) {
                     state->script_state = 2;
-                    gCurrentGameSceneScriptController->script_engine.Push(0);
+                    gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_UP);
                 } else if (keys & DPAD_DOWN) {
                     state->script_state = 2;
-                    gCurrentGameSceneScriptController->script_engine.Push(1);
+                    gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_DOWN);
                 } else if (keys & DPAD_LEFT) {
                     state->script_state = 2;
-                    gCurrentGameSceneScriptController->script_engine.Push(2);
+                    gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_LEFT);
                 } else if (keys & DPAD_RIGHT) {
                     state->script_state = 2;
-                    gCurrentGameSceneScriptController->script_engine.Push(3);
+                    gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_RIGHT);
                 }
                 break;
             }

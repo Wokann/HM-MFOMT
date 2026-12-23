@@ -337,7 +337,7 @@ void FarmHouse::AddKitchenWhisk()
         has_kitchen_whisk = true;
 }
 
-void FarmHouse::KitchenRollingPin()
+void FarmHouse::AddKitchenRollingPin()
 {
     if (has_kitchen)
         has_kitchen_rolling_pin = true;

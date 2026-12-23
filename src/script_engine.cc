@@ -1606,7 +1606,7 @@ int ScriptEngine::OnCall(int id)
         case TV_SHOPPING_ITEM_POT: engine->save->farm.farm_house.AddKitchenPot(); break;
         case TV_SHOPPING_ITEM_MIXER: engine->save->farm.farm_house.AddKitchenMixer(); break;
         case TV_SHOPPING_ITEM_WHISK: engine->save->farm.farm_house.AddKitchenWhisk(); break;
-        case TV_SHOPPING_ITEM_ROLLING_PIN: engine->save->farm.farm_house.KitchenRollingPin(); break;
+        case TV_SHOPPING_ITEM_ROLLING_PIN: engine->save->farm.farm_house.AddKitchenRollingPin(); break;
         case TV_SHOPPING_ITEM_OVEN: engine->save->farm.farm_house.AddKitchenOven(); break;
         case TV_SHOPPING_ITEM_SEASONING_SET: engine->save->farm.farm_house.AddKitchenSeasoningSet(); break;
         case TV_SHOPPING_ITEM_POWER_BERRY: break;

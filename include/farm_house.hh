@@ -63,7 +63,7 @@ struct FarmHouse
     void AddKitchenPot();
     void AddKitchenMixer();
     void AddKitchenWhisk();
-    void KitchenRollingPin();
+    void AddKitchenRollingPin();
     void AddKitchenOven();
     void AddKitchenSeasoningSet();
     void SetStockingArticleId(u32 article_id);
