@@ -177,11 +177,11 @@ HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
       boost_overlay_archive(&gHorseRaceBoostOverlayArchive), cursor_archive(&gUiHandCursorArchive),
       actor_archive(&gActorIndexedResourceArchive),
       lane_marker(&lane_marker_archive, 0),
-      runner_sprite_1(&actor_archive, 0x792),
-      runner_sprite_2(&actor_archive, 0x76E),
-      runner_sprite_3(&actor_archive, 0x77A),
-      runner_sprite_4(&actor_archive, 0x786),
-      player_runner_sprite(&actor_archive, 0x79E),
+      runner_sprite_1(&actor_archive, ANIMATION_HORSE_RACE_RUNNER_1_START),
+      runner_sprite_2(&actor_archive, ANIMATION_HORSE_RACE_RUNNER_2_START),
+      runner_sprite_3(&actor_archive, ANIMATION_HORSE_RACE_RUNNER_3_START),
+      runner_sprite_4(&actor_archive, ANIMATION_HORSE_RACE_RUNNER_4_START),
+      player_runner_sprite(&actor_archive, ANIMATION_HORSE_RACE_PLAYER_START),
       stamina_indicator(&stamina_archive, 0),
       ticket_entry_marker(&ticket_marker_archive, 0),
       runner_effect_1(&runner_dust_archive, 0),
@@ -510,11 +510,11 @@ SceneTransitionOwner HorseRaceCore::Run()
         case 23:
             if (--timer <= 0)
             {
-                ResolveIndexedResourceHandle(&runner_sprite_1.resource, 0x796);
-                ResolveIndexedResourceHandle(&runner_sprite_2.resource, 0x772);
-                ResolveIndexedResourceHandle(&runner_sprite_3.resource, 0x77E);
-                ResolveIndexedResourceHandle(&runner_sprite_4.resource, 0x78A);
-                ResolveIndexedResourceHandle(&player_runner_sprite.resource, 0x7A2);
+                ResolveIndexedResourceHandle(&runner_sprite_1.resource, ANIMATION_HORSE_RACE_RUNNER_1_RUN);
+                ResolveIndexedResourceHandle(&runner_sprite_2.resource, ANIMATION_HORSE_RACE_RUNNER_2_RUN);
+                ResolveIndexedResourceHandle(&runner_sprite_3.resource, ANIMATION_HORSE_RACE_RUNNER_3_RUN);
+                ResolveIndexedResourceHandle(&runner_sprite_4.resource, ANIMATION_HORSE_RACE_RUNNER_4_RUN);
+                ResolveIndexedResourceHandle(&player_runner_sprite.resource, ANIMATION_HORSE_RACE_PLAYER_RUN);
                 finish_count = 0;
                 for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(finishing_order)); ++index)
                     finishing_order[index] = index;
@@ -1873,27 +1873,27 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                     {
                     case 0:
                         sprite = &core->runner_sprite_1;
-                        animation = 0x79A;
+                        animation = ANIMATION_HORSE_RACE_RUNNER_1_WIN;
                         break;
                     case 1:
                         sprite = &core->runner_sprite_2;
-                        animation = 0x776;
+                        animation = ANIMATION_HORSE_RACE_RUNNER_2_WIN;
                         break;
                     case 2:
                         if (!core->player_competes_this_round)
                         {
                             sprite = &core->runner_sprite_3;
-                            animation = 0x782;
+                            animation = ANIMATION_HORSE_RACE_RUNNER_3_WIN;
                         }
                         else
                         {
                             sprite = &core->player_runner_sprite;
-                            animation = 0x7A6;
+                            animation = ANIMATION_HORSE_RACE_PLAYER_WIN;
                         }
                         break;
                     case 3:
                         sprite = &core->runner_sprite_4;
-                        animation = 0x78E;
+                        animation = ANIMATION_HORSE_RACE_RUNNER_4_WIN;
                         break;
                     default:
                         continue;
