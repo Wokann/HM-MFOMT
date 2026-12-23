@@ -204,7 +204,7 @@ void EventScript_1111_TV_HarvestGoddessRockPaperScissors(void)
                         if (var_3 >= 90)
                         {
                             PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
-                            SetPlayerHeldArticle(ITEM_ARTICLE_UNUSED_4A);
+                            SetPlayerHeldArticle(ITEM_ARTICLE_RPS_PRIZE_90_WINS);
                             WaitFrames(240);
                         }
                         else
@@ -212,7 +212,7 @@ void EventScript_1111_TV_HarvestGoddessRockPaperScissors(void)
                             if (var_3 >= 80)
                             {
                                 PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
-                                SetPlayerHeldArticle(ITEM_ARTICLE_UNUSED_4B);
+                                SetPlayerHeldArticle(ITEM_ARTICLE_RPS_PRIZE_80_WINS);
                                 WaitFrames(240);
                             }
                             else
@@ -220,7 +220,7 @@ void EventScript_1111_TV_HarvestGoddessRockPaperScissors(void)
                                 if (var_3 >= 70)
                                 {
                                     PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
-                                    SetPlayerHeldArticle(ITEM_ARTICLE_UNUSED_4C);
+                                    SetPlayerHeldArticle(ITEM_ARTICLE_RPS_PRIZE_70_WINS);
                                     WaitFrames(240);
                                 }
                                 else
@@ -228,7 +228,7 @@ void EventScript_1111_TV_HarvestGoddessRockPaperScissors(void)
                                     if (var_3 >= 60)
                                     {
                                         PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
-                                        SetPlayerHeldArticle(ITEM_ARTICLE_UNUSED_4D);
+                                        SetPlayerHeldArticle(ITEM_ARTICLE_RPS_PRIZE_60_WINS);
                                         WaitFrames(240);
                                     }
                                     else

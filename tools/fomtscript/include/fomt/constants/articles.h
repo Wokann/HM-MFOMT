@@ -20,19 +20,8 @@ enum ItemArticleId
     ITEM_ARTICLE_WOOL_M = 0x06,
     ITEM_ARTICLE_WOOL_L = 0x07,
     ITEM_ARTICLE_WOOL_G = 0x08,
-    /*
-     * Wool P and Wool X are distinct physical article IDs in all four targets.
-     * FoMT-US alone reuses Wool P's display-name and description pointers for
-     * Wool X, even though its icon and shipping value remain those of Wool X.
-     * MFoMT-US and both JP targets keep independent Wool X text. The symbolic
-     * ID therefore follows the article identity rather than that FoMT-US data
-     * error.
-     *
-     * 羊毛 P 与羊毛 X 在四个目标中都是不同的物理物品 ID。只有 FoMT-US
-     * 为羊毛 X 错误复用了羊毛 P 的显示名与说明指针，但其图标和出货价格仍然
-     * 属于羊毛 X；MFoMT-US 与两个日版均保留独立的羊毛 X 文本。因此符号 ID
-     * 按物品的真实身份命名，而不沿用 FoMT-US 的数据错误。
-     */
+    /* Overseas FoMT uses Wool P text for Wool X but keeps its own icon and price.
+     * 男孩版海外原版的羊毛 X 复用羊毛 P 的名称和说明，图标和价格仍各自独立。 */
     ITEM_ARTICLE_WOOL_P = 0x09,
     ITEM_ARTICLE_WOOL_X = 0x0A,
     ITEM_ARTICLE_YARN_S = 0x0B,

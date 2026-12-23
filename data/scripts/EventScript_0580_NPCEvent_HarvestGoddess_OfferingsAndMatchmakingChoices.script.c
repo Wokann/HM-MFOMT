@@ -1762,10 +1762,10 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_ARTICLE_ALBUM_8:
                     case ITEM_ARTICLE_ALBUM_9:
                     case ITEM_ARTICLE_ALBUM_10:
-                    case ITEM_ARTICLE_UNUSED_4A:
-                    case ITEM_ARTICLE_UNUSED_4B:
-                    case ITEM_ARTICLE_UNUSED_4C:
-                    case ITEM_ARTICLE_UNUSED_4D:
+                    case ITEM_ARTICLE_RPS_PRIZE_90_WINS:
+                    case ITEM_ARTICLE_RPS_PRIZE_80_WINS:
+                    case ITEM_ARTICLE_RPS_PRIZE_70_WINS:
+                    case ITEM_ARTICLE_RPS_PRIZE_60_WINS:
                     case ITEM_ARTICLE_ALL_ABOUT_BGM:
                     case ITEM_ARTICLE_NEXT_NUMBER:
                     case ITEM_ARTICLE_ALL_ABOUT_LETTERS:

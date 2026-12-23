@@ -577,25 +577,25 @@ char const gText_Item_Article_Album10_Description[] =
     "ＧＣバーの夜の曲。\r\n"
     "";
 
-char const gText_Item_Article_Unused4A_Name[] =
+char const gText_Item_Article_RpsPrize_Name[] =
     "未使用アイテム";
 
-char const gText_Item_Article_Unused4A_Description[] =
+char const gText_Item_Article_RpsPrize90Wins_Description[] =
     "未使用アイテム\r\n"
     "一応じゃんけんで９０連勝以上\r\n"
     "するともらえる。";
 
-char const gText_Item_Article_Unused4B_Description[] =
+char const gText_Item_Article_RpsPrize80Wins_Description[] =
     "未使用アイテム\r\n"
     "一応じゃんけんで８０連勝以上\r\n"
     "するともらえる。";
 
-char const gText_Item_Article_Unused4C_Description[] =
+char const gText_Item_Article_RpsPrize70Wins_Description[] =
     "未使用アイテム\r\n"
     "一応じゃんけんで７０連勝以上\r\n"
     "するともらえる。";
 
-char const gText_Item_Article_Unused4D_Description[] =
+char const gText_Item_Article_RpsPrize60Wins_Description[] =
     "未使用アイテム\r\n"
     "一応じゃんけんで６０連勝以上\r\n"
     "するともらえる。";

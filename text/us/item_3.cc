@@ -576,25 +576,25 @@ char const gText_Item_Article_Album10_Description[] =
     "GC bar night song\r\n"
     "";
 
-char const gText_Item_Article_Unused4A_Name[] =
+char const gText_Item_Article_RpsPrize_Name[] =
     "Unused item";
 
-char const gText_Item_Article_Unused4A_Description[] =
+char const gText_Item_Article_RpsPrize90Wins_Description[] =
     "Unused item\r\n"
     "Received after 90 straight\r\n"
     "Rock-Papers-Scissors wins.";
 
-char const gText_Item_Article_Unused4B_Description[] =
+char const gText_Item_Article_RpsPrize80Wins_Description[] =
     "Unused item\r\n"
     "Received after 80 straight\r\n"
     "Rock-Papers-Scissors wins.";
 
-char const gText_Item_Article_Unused4C_Description[] =
+char const gText_Item_Article_RpsPrize70Wins_Description[] =
     "Unused item\r\n"
     "Received after 70 straight\r\n"
     "Rock-Papers-Scissors wins.";
 
-char const gText_Item_Article_Unused4D_Description[] =
+char const gText_Item_Article_RpsPrize60Wins_Description[] =
     "Unused item\r\n"
     "Received after 60 straight\r\n"
     "Rock-Papers-Scissors wins.";

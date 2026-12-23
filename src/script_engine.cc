@@ -1984,7 +1984,7 @@ int ScriptEngine::OnCall(int id)
     }
     case ScriptCall::GetVaseArticleId: {
         if (engine->save->farm.farm_house.GetVaseArticleId() == ITEM_ARTICLE_NONE) {
-            engine->stack.Push(-1);
+            engine->stack.Push(ITEM_ARTICLE_NOT_PRESENT);
             return SCRIPT_CONTINUE;
         }
         engine->stack.Push(engine->save->farm.farm_house.GetVaseArticleId());

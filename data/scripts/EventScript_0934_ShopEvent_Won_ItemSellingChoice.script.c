@@ -1103,19 +1103,19 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_Album10);
                         var_1 = 700;
                         break;
-                    case ITEM_ARTICLE_UNUSED_4A:
+                    case ITEM_ARTICLE_RPS_PRIZE_90_WINS:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_UnusedItem);
                         var_1 = 900000;
                         break;
-                    case ITEM_ARTICLE_UNUSED_4B:
+                    case ITEM_ARTICLE_RPS_PRIZE_80_WINS:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_UnusedItem);
                         var_1 = 800000;
                         break;
-                    case ITEM_ARTICLE_UNUSED_4C:
+                    case ITEM_ARTICLE_RPS_PRIZE_70_WINS:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_UnusedItem);
                         var_1 = 700000;
                         break;
-                    case ITEM_ARTICLE_UNUSED_4D:
+                    case ITEM_ARTICLE_RPS_PRIZE_60_WINS:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_UnusedItem);
                         var_1 = 600000;
                         break;
