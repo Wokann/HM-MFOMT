@@ -76,11 +76,7 @@ void WineryShopSceneCore::Run()
 
             u16 * price_tile = &scroll->rows[tile_y][25];
             u32 const price = entry.price;
-#if MENU_DIGIT_WIDTH == 2
-            DrawDecimalTo2x2Tilemap(price, price_tile, 160, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-            DrawDecimalTo1x2Tilemap(price, price_tile, 160, 0, 32);
-#endif
+            DrawMenuDecimal(price, price_tile, 160, 0, 32);
             Fill2DGfxTilemapRect(&scroll->rows[tile_y][26], 32, 2, 2, 0, 32);
             tile_y += 2;
             ++i;

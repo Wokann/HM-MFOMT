@@ -46,7 +46,7 @@ typedef struct FontTilemapDecimalCommand
 
 
 // Overseas ROMs insert the one-column, two-row variant. JP has no such class.
-#if defined(REGION_US)
+#if MENU_DIGIT_WIDTH == 1
 typedef struct FontTilemapTallDecimalCommand
 #ifdef __cplusplus
     : HardwareLinkBase
@@ -99,7 +99,7 @@ typedef struct FontTilemapSingleTileDecimalCommand
 
 EXTERN_C
 
-#if defined(REGION_US)
+#if MENU_DIGIT_WIDTH == 1
 void DrawDecimalTo1x2Tilemap(u32 value, u16 * right_tile, u32 base_tile,
     u32 palette, u32 row_stride);
 #endif
@@ -107,5 +107,11 @@ void DrawDecimalToTilemap(u32 value, u16 * right_tile, u32 base_tile,
     u32 palette, u32 row_stride);
 
 EXTERN_C_END
+
+#if MENU_DIGIT_WIDTH == 2
+#define DrawMenuDecimal DrawDecimalTo2x2Tilemap
+#elif MENU_DIGIT_WIDTH == 1
+#define DrawMenuDecimal DrawDecimalTo1x2Tilemap
+#endif
 
 #endif // FONT_DECIMAL_HH

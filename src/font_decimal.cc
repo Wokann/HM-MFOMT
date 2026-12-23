@@ -37,7 +37,7 @@ FontTilemapDecimalCommand::~FontTilemapDecimalCommand()
 {
 }
 
-#if defined(REGION_US)
+#if MENU_DIGIT_WIDTH == 1
 void DrawDecimalTo1x2Tilemap(u32 value, u16 * right_tile, u32 base_tile,
     u32 palette, u32 row_stride)
 {
@@ -106,7 +106,7 @@ bool FontTilemapSingleTileDecimalCommand::Run()
     return false;
 }
 
-#if defined(REGION_US)
+#if MENU_DIGIT_WIDTH == 1
 bool FontTilemapTallDecimalCommand::Run()
 {
     DrawDecimalTo1x2Tilemap(value, right_tile, base_tile, palette, row_stride);

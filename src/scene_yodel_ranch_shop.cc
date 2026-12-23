@@ -70,11 +70,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id),
                 YodelRanchNameTiles::TileWidth, 2, 0, 32);
             if (catalog[index] <= 6) {
-#if MENU_DIGIT_WIDTH == 2
-                DrawDecimalTo2x2Tilemap(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
-#elif defined(REGION_US)
-                DrawDecimalTo1x2Tilemap(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
-#endif
+                DrawMenuDecimal(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
                 Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
             }
             tile_row += 2;

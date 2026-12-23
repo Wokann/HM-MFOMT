@@ -68,13 +68,8 @@ void DrawShopMoney(ShopScreenCore * shop)
 
     u32 const balance = shop->save->money_account.balance;
 
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(balance,
+    DrawMenuDecimal(balance,
         &BG_SCREEN_BLOCKS[31][30 * 32 + 25], 0xA0, 0, 0x20);
-#else
-    DrawDecimalTo1x2Tilemap(balance,
-        &BG_SCREEN_BLOCKS[31][30 * 32 + 25], 0xA0, 0, 0x20);
-#endif
 }
 
 void InitializeShopScreenDisplay(ShopScreenCore * shop)

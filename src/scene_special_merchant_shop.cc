@@ -101,11 +101,7 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
 
             u32 row_stride = 32;
             u16 * const price_tile = &scroll->rows[tile_row][25];
-#if MENU_DIGIT_WIDTH == 2
-            DrawDecimalTo2x2Tilemap(entry.price, price_tile, 0xA0, 0, row_stride);
-#elif MENU_DIGIT_WIDTH == 1
-            DrawDecimalTo1x2Tilemap(entry.price, price_tile, 0xA0, 0, row_stride);
-#endif
+            DrawMenuDecimal(entry.price, price_tile, 0xA0, 0, row_stride);
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, row_stride);
             tile_row += 2;
             // Keep the catalog cursor in a high register across both icon lookups.

@@ -69,11 +69,7 @@ void UiPurchaseQuantitySelector::Update()
         FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row][12], 28);
         FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row + 1][12], 28);
         DrawDecimalToTilemap(quantity, &scene->scroll->rows[row + 1][column + 2], 0x24, 0, 32);
-#if MENU_DIGIT_WIDTH == 2
-        DrawDecimalTo2x2Tilemap(quantity * unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-        DrawDecimalTo1x2Tilemap(quantity * unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
-#endif
+        DrawMenuDecimal(quantity * unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
         ScrollState * scroll = scene->scroll.Get();
         UploadScrollBufferRows(scroll, scroll->position / 8, (scroll->position + 256) / 8);
         scene->music.Start(0xCB);
@@ -85,11 +81,7 @@ void UiPurchaseQuantitySelector::Hide()
     FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row + 1][column], 16);
     FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row][12], 28);
     FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row + 1][12], 28);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
-#endif
+    DrawMenuDecimal(unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
     ScrollState * scroll = scene->scroll.Get();
     UploadScrollBufferRows(scroll, scroll->position / 8, (scroll->position + 256) / 8);
     active = false;

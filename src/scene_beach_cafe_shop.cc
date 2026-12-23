@@ -124,11 +124,7 @@ void BeachCafeShopSceneCore::Run()
                 {
                     ScrollBufferRow * rows = this->scroll->rows.first;
                     u16 * destination = &rows[row_index].tiles[25];
-#if MENU_DIGIT_WIDTH == 2
-                    ::DrawDecimalTo2x2Tilemap(selected_entry->price, destination, 160, 0, 32);
-#else
-                    ::DrawDecimalTo1x2Tilemap(selected_entry->price, destination, 160, 0, 32);
-#endif
+                    ::DrawMenuDecimal(selected_entry->price, destination, 160, 0, 32);
                 }
                 Fill2DGfxTilemapRect(&this->scroll->rows[row_index].tiles[26],
                     32, 2, 2, 0, 32);

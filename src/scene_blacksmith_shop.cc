@@ -114,13 +114,8 @@ void BlacksmithShopSceneCore::DrawCatalog()
         BlacksmithCatalogEntry entry = gBlacksmithCatalog[selected];
         u32 first_tile = label_base + selected * (label_width * label_height);
         if (entry.entry_kind == 1) {
-#if MENU_DIGIT_WIDTH == 2
-            DrawDecimalTo2x2Tilemap(entry.price, &scroll->rows[row][price_column],
+            DrawMenuDecimal(entry.price, &scroll->rows[row][price_column],
                 price_tile, 0, map_stride);
-#else
-            DrawDecimalTo1x2Tilemap(entry.price, &scroll->rows[row][price_column],
-                price_tile, 0, map_stride);
-#endif
             Fill2DGfxTilemapRect(&scroll->rows[row][icon_column], icon_tile, 2, 2, 0, map_stride);
         } else {
             label_tiles[selected].Clear();
