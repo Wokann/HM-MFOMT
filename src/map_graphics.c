@@ -685,7 +685,7 @@ const struct gMothersHillHotSpringAnimationFramesRecord gMothersHillHotSpringAni
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle/hot_spring_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gMothersHillHotSpringAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle/hot_spring_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(MOTHERS_HILL_HOT_SPRING_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(MOTHERS_HILL_HOT_SPRING_ANIMATION_FRAME_FILES),
 };
 
 const u16 gMapHotSpringEntranceDoorClosedTilemap[] = INCBIN_U16(DOOR_HOT_SPRING_ENTRANCE_CLOSED_MAP);
@@ -699,7 +699,7 @@ const struct gMothersHillWaterSurfaceAnimationFramesRecord gMothersHillWaterSurf
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle/water_surface_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gMothersHillWaterSurfaceAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle/water_surface_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(MOTHERS_HILL_WATER_SURFACE_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(MOTHERS_HILL_WATER_SURFACE_ANIMATION_FRAME_FILES),
 };
 
 const struct gMothersHillWaterfallAnimationFramesRecord gMothersHillWaterfallAnimationFrames = {
@@ -707,7 +707,7 @@ const struct gMothersHillWaterfallAnimationFramesRecord gMothersHillWaterfallAni
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle/waterfall_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gMothersHillWaterfallAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle/waterfall_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(MOTHERS_HILL_WATERFALL_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(MOTHERS_HILL_WATERFALL_ANIMATION_FRAME_FILES),
 };
 
 const u16 gMothersHillMiddleStumpTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/normal/stump_tilemap.map");
@@ -727,7 +727,7 @@ const struct gMothersHillHotSpringWinterAnimationFramesRecord gMothersHillHotSpr
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/hot_spring_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gMothersHillHotSpringWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/hot_spring_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(MOTHERS_HILL_HOT_SPRING_WINTER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(MOTHERS_HILL_HOT_SPRING_WINTER_ANIMATION_FRAME_FILES),
 };
 
 const u16 gMapHotSpringEntranceDoorWinterClosedTilemap[] = INCBIN_U16(DOOR_HOT_SPRING_ENTRANCE_WINTER_CLOSED_MAP);
@@ -741,7 +741,7 @@ const struct gMothersHillWaterSurfaceWinterAnimationFramesRecord gMothersHillWat
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/water_surface_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gMothersHillWaterSurfaceWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/water_surface_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(MOTHERS_HILL_WATER_SURFACE_WINTER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(MOTHERS_HILL_WATER_SURFACE_WINTER_ANIMATION_FRAME_FILES),
 };
 
 const struct gMothersHillWaterfallWinterAnimationFramesRecord gMothersHillWaterfallWinterAnimationFrames = {
@@ -749,7 +749,7 @@ const struct gMothersHillWaterfallWinterAnimationFramesRecord gMothersHillWaterf
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/waterfall_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gMothersHillWaterfallWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/waterfall_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(MOTHERS_HILL_WATERFALL_WINTER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(MOTHERS_HILL_WATERFALL_WINTER_ANIMATION_FRAME_FILES),
 };
 
 const u16 gMothersHillMiddleWinterStumpTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/winter/stump_tilemap.map");
@@ -773,7 +773,7 @@ const struct gMineralBeachSurfAnimationFramesRecord gMineralBeachSurfAnimationFr
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/mineral_beach/surf_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gMineralBeachSurfAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mineral_beach/surf_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(MINERAL_BEACH_SURF_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(MINERAL_BEACH_SURF_ANIMATION_FRAME_FILES),
 };
 
 const u16 gBeachCottageExteriorWinterTilemapLayer0[] = INCBIN_U16("data/maps/mineral_beach/scenes/beach/beach_cottage_exterior_winter_layer_0.map");
@@ -785,7 +785,7 @@ const struct gMineralBeachSurfWinterAnimationFramesRecord gMineralBeachSurfWinte
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/mineral_beach_winter/surf_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gMineralBeachSurfWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mineral_beach_winter/surf_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(MINERAL_BEACH_SURF_WINTER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(MINERAL_BEACH_SURF_WINTER_ANIMATION_FRAME_FILES),
 };
 
 const struct gIndoorShipmentBoxDepositFramesRecord gIndoorShipmentBoxDepositFrames = {
@@ -793,7 +793,7 @@ const struct gIndoorShipmentBoxDepositFramesRecord gIndoorShipmentBoxDepositFram
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farmhouse/indoor_shipment_box_deposit_frame_00.4bpp") / 32,
         .frame_count = sizeof(gIndoorShipmentBoxDepositFrames.tiles) / INCBIN_SIZE("graphics/maps/farmhouse/indoor_shipment_box_deposit_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(INDOOR_SHIPMENT_BOX_DEPOSIT_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(INDOOR_SHIPMENT_BOX_DEPOSIT_FRAME_FILES),
 };
 
 const struct gChurchSideWallAnimationFramesRecord gChurchSideWallAnimationFrames = {
@@ -801,7 +801,7 @@ const struct gChurchSideWallAnimationFramesRecord gChurchSideWallAnimationFrames
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/church/church_side_wall_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gChurchSideWallAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/church/church_side_wall_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(CHURCH_SIDE_WALL_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(CHURCH_SIDE_WALL_ANIMATION_FRAME_FILES),
 };
 
 const u16 gMapChurchConfessionalDoorClosedTilemap[] = INCBIN_U16(DOOR_CHURCH_CONFESSIONAL_CLOSED_MAP);
@@ -817,7 +817,7 @@ const struct gFarmDoghouseStyleFramesRecord gFarmDoghouseStyleFrames ALIGN(4) = 
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/doghouse_style_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmDoghouseStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/doghouse_style_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_002_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_DOGHOUSE_STYLE_FRAME_FILES),
 };
 
 const u16 gCoopLevel1PatchTilemapLayer0[] = INCBIN_U16("data/maps/chicken_coop/scenes/upgrade_1/patch_tilemap_layer_0.map");
@@ -849,7 +849,7 @@ const struct gFarmMailboxStyleFramesRecord gFarmMailboxStyleFrames = {
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/mailbox_style_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmMailboxStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/mailbox_style_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_000_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_MAILBOX_STYLE_FRAME_FILES),
 };
 
 const struct gFarmRiverAnimationFramesRecord gFarmRiverAnimationFrames = {
@@ -857,7 +857,7 @@ const struct gFarmRiverAnimationFramesRecord gFarmRiverAnimationFrames = {
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/river_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmRiverAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/river_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(FARM_RIVER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_RIVER_ANIMATION_FRAME_FILES),
 };
 
 const u16 gBarnLevel1PatchTilemapLayer0[] = INCBIN_U16("data/maps/barn/scenes/upgrade_1/patch_tilemap_layer_0.map");
@@ -873,7 +873,7 @@ const struct gFarmShipmentBoxDepositFramesRecord gFarmShipmentBoxDepositFrames =
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/shipment_box_deposit_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmShipmentBoxDepositFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/shipment_box_deposit_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(FARM_SHIPMENT_BOX_DEPOSIT_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_SHIPMENT_BOX_DEPOSIT_FRAME_FILES),
 };
 
 const struct gFarmWestRiverbankAnimationFramesRecord gFarmWestRiverbankAnimationFrames = {
@@ -881,7 +881,7 @@ const struct gFarmWestRiverbankAnimationFramesRecord gFarmWestRiverbankAnimation
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/west_riverbank_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmWestRiverbankAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/west_riverbank_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(FARM_WEST_RIVERBANK_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_WEST_RIVERBANK_ANIMATION_FRAME_FILES),
 };
 
 const struct gFarmHouseWindowStyleFramesRecord gFarmHouseWindowStyleFrames = {
@@ -889,7 +889,7 @@ const struct gFarmHouseWindowStyleFramesRecord gFarmHouseWindowStyleFrames = {
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/house_window_style_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmHouseWindowStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/house_window_style_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_004_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_HOUSE_WINDOW_STYLE_FRAME_FILES),
 };
 
 const struct gFarmWinterDoghouseStyleFramesRecord gFarmWinterDoghouseStyleFrames = {
@@ -897,7 +897,7 @@ const struct gFarmWinterDoghouseStyleFramesRecord gFarmWinterDoghouseStyleFrames
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/doghouse_style_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmWinterDoghouseStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/doghouse_style_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_003_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_WINTER_DOGHOUSE_STYLE_FRAME_FILES),
 };
 
 const u16 gCoopLevel1WinterPatchTilemapLayer0[] = INCBIN_U16("data/maps/chicken_coop/scenes/upgrade_1/winter_patch_tilemap_layer_0.map");
@@ -929,7 +929,7 @@ const struct gFarmWinterMailboxStyleFramesRecord gFarmWinterMailboxStyleFrames =
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/mailbox_style_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmWinterMailboxStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/mailbox_style_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_001_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_WINTER_MAILBOX_STYLE_FRAME_FILES),
 };
 
 const struct gFarmRiverWinterAnimationFramesRecord gFarmRiverWinterAnimationFrames = {
@@ -937,7 +937,7 @@ const struct gFarmRiverWinterAnimationFramesRecord gFarmRiverWinterAnimationFram
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/river_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmRiverWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/river_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(FARM_RIVER_WINTER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_RIVER_WINTER_ANIMATION_FRAME_FILES),
 };
 
 const u16 gBarnLevel1WinterPatchTilemapLayer0[] = INCBIN_U16("data/maps/barn/scenes/upgrade_1/winter_patch_tilemap_layer_0.map");
@@ -953,7 +953,7 @@ const struct gFarmShipmentBoxDepositWinterFramesRecord gFarmShipmentBoxDepositWi
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/shipment_box_deposit_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmShipmentBoxDepositWinterFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/shipment_box_deposit_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(FARM_SHIPMENT_BOX_DEPOSIT_WINTER_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_SHIPMENT_BOX_DEPOSIT_WINTER_FRAME_FILES),
 };
 
 const struct gFarmWestRiverbankWinterAnimationFramesRecord gFarmWestRiverbankWinterAnimationFrames = {
@@ -961,7 +961,7 @@ const struct gFarmWestRiverbankWinterAnimationFramesRecord gFarmWestRiverbankWin
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/west_riverbank_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmWestRiverbankWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/west_riverbank_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(FARM_WEST_RIVERBANK_WINTER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_WEST_RIVERBANK_WINTER_ANIMATION_FRAME_FILES),
 };
 
 const struct gFarmWinterHouseWindowStyleFramesRecord gFarmWinterHouseWindowStyleFrames = {
@@ -969,7 +969,7 @@ const struct gFarmWinterHouseWindowStyleFramesRecord gFarmWinterHouseWindowStyle
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/house_window_style_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmWinterHouseWindowStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/house_window_style_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_005_FRAME_FILES),
+    .tiles = INCBIN_U8(FARM_WINTER_HOUSE_WINDOW_STYLE_FRAME_FILES),
 };
 
 const u16 gForestBranchesTilemap[] = INCBIN_U16("data/maps/forest/scenes/normal/branches_tilemap.map");
@@ -1093,7 +1093,7 @@ const struct gFarmhouseStockingFramesRecord gFarmhouseStockingFrames = {
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/farmhouse/farmhouse_stocking_frame_00.4bpp") / 32,
         .frame_count = sizeof(gFarmhouseStockingFrames.tiles) / INCBIN_SIZE("graphics/maps/farmhouse/farmhouse_stocking_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(FARMHOUSE_STOCKING_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(FARMHOUSE_STOCKING_FRAME_FILES),
 };
 
 const u16 gFarmhouseFireplaceTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/furniture/fireplace_layer_1.map");
@@ -1117,7 +1117,7 @@ const struct gLakeMineEntranceWaterAnimationFramesRecord gLakeMineEntranceWaterA
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/lake_mine_entrance/water_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gLakeMineEntranceWaterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/lake_mine_entrance/water_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(LAKE_MINE_ENTRANCE_WATER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(LAKE_MINE_ENTRANCE_WATER_ANIMATION_FRAME_FILES),
 };
 
 const u8 gRoseSquareContestReceptionTilesLz[] = INCBIN_U8("graphics/maps/rose_square/contest_reception_tiles.4bpp.lz");
@@ -1161,7 +1161,7 @@ const struct gRoseSquareHarvestFestivalFireFramesRecord gRoseSquareHarvestFestiv
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_fire_frame_00.4bpp") / 32,
         .frame_count = sizeof(gRoseSquareHarvestFestivalFireFrames.tiles) / INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_fire_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(HARVEST_FESTIVAL_FIRE_FRAME_FILES),
+    .tiles = INCBIN_U8(ROSE_SQUARE_HARVEST_FESTIVAL_FIRE_FRAME_FILES),
 };
 
 const struct gRoseSquareHarvestFestivalSoupFramesRecord gRoseSquareHarvestFestivalSoupFrames = {
@@ -1169,7 +1169,7 @@ const struct gRoseSquareHarvestFestivalSoupFramesRecord gRoseSquareHarvestFestiv
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_soup_frame_00.4bpp") / 32,
         .frame_count = sizeof(gRoseSquareHarvestFestivalSoupFrames.tiles) / INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_soup_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(HARVEST_FESTIVAL_SOUP_FRAME_FILES),
+    .tiles = INCBIN_U8(ROSE_SQUARE_HARVEST_FESTIVAL_SOUP_FRAME_FILES),
 };
 
 const u8 gRoseSquareChickenFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/chicken_festival_tiles.4bpp.lz");
@@ -1219,7 +1219,7 @@ const struct gSouthTownRiverAnimationFramesRecord gSouthTownRiverAnimationFrames
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/south_side_town/river_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gSouthTownRiverAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/south_side_town/river_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(SOUTH_TOWN_RIVER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(SOUTH_TOWN_RIVER_ANIMATION_FRAME_FILES),
 };
 
 const u16 gTownCottageExteriorTilemapLayer0[] = INCBIN_U16("data/maps/south_side_town/scenes/cottage/town_cottage_exterior_layer_0.map");
@@ -1231,7 +1231,7 @@ const struct gSouthTownRiversidePlatformAnimationFramesRecord gSouthTownRiversid
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/south_side_town/riverside_platform_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gSouthTownRiversidePlatformAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/south_side_town/riverside_platform_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(SOUTH_TOWN_RIVERSIDE_PLATFORM_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(SOUTH_TOWN_RIVERSIDE_PLATFORM_ANIMATION_FRAME_FILES),
 };
 
 const struct gSouthTownRiverWinterAnimationFramesRecord gSouthTownRiverWinterAnimationFrames = {
@@ -1239,7 +1239,7 @@ const struct gSouthTownRiverWinterAnimationFramesRecord gSouthTownRiverWinterAni
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/south_side_town_winter/river_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gSouthTownRiverWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/south_side_town_winter/river_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(SOUTH_TOWN_RIVER_WINTER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(SOUTH_TOWN_RIVER_WINTER_ANIMATION_FRAME_FILES),
 };
 
 const u16 gTownCottageExteriorWinterTilemapLayer0[] = INCBIN_U16("data/maps/south_side_town/scenes/cottage/town_cottage_exterior_winter_layer_0.map");
@@ -1251,7 +1251,7 @@ const struct gSouthTownRiversidePlatformWinterAnimationFramesRecord gSouthTownRi
         .tiles_per_frame = INCBIN_SIZE("graphics/maps/south_side_town_winter/riverside_platform_animation_frame_00.4bpp") / 32,
         .frame_count = sizeof(gSouthTownRiversidePlatformWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/south_side_town_winter/riverside_platform_animation_frame_00.4bpp"),
     },
-    .tiles = INCBIN_U8(SOUTH_TOWN_RIVERSIDE_PLATFORM_WINTER_ANIMATION_FRAMES_FRAME_FILES),
+    .tiles = INCBIN_U8(SOUTH_TOWN_RIVERSIDE_PLATFORM_WINTER_ANIMATION_FRAME_FILES),
 };
 
 #include "graphics/archives/fireplace/fireplace.c"
