@@ -1,0 +1,34 @@
+{
+    "attributesSymbol": "gFarmhouseFireplaceTerrainAttributes",
+    "gridSymbol": "gFarmhouseFireplaceTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "1": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "2": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0540_LocationInteraction_Fireplace"
+        }
+    },
+    "grid": [
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 2, 2, 1, 1],
+        [1, 1, 2, 2, 1, 1],
+        [1, 1, 2, 2, 1, 1],
+        [0, 1, 2, 2, 1, 0],
+        [0, 0, 0, 0, 0, 0]
+    ]
+}

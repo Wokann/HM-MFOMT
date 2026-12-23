@@ -1,0 +1,26 @@
+{
+    "attributesSymbol": "gFarmhouseCookingRestoreTerrainAttributes",
+    "gridSymbol": "gFarmhouseCookingRestoreTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "1": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0361_SystemMenu_OpenRefrigerator"
+        }
+    },
+    "grid": [
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [0, 0, 0, 0]
+    ]
+}

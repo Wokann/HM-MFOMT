@@ -1,0 +1,41 @@
+{
+    "attributesSymbol": "gFarmhouseKitchenTerrainAttributes",
+    "gridSymbol": "gFarmhouseKitchenTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "1": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "2": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0358_SystemMenu_Kitchen"
+        }
+    },
+    "grid": [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 2, 2, 2, 2, 2, 2, 2, 2, 1],
+        [1, 2, 2, 2, 2, 2, 2, 2, 2, 1],
+        [0, 2, 2, 2, 2, 2, 2, 2, 2, 0],
+        [0, 2, 2, 2, 2, 2, 2, 2, 2, 0],
+        [0, 2, 2, 0, 0, 0, 0, 2, 2, 0],
+        [0, 2, 2, 0, 0, 0, 0, 2, 2, 0],
+        [0, 2, 2, 0, 0, 0, 0, 2, 2, 0],
+        [0, 2, 2, 0, 0, 0, 0, 2, 2, 0],
+        [0, 2, 2, 0, 0, 0, 0, 2, 2, 0],
+        [0, 2, 2, 0, 0, 0, 0, 2, 2, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    ]
+}

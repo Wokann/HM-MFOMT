@@ -1,0 +1,25 @@
+{
+    "attributesSymbol": "gBarnCheeseMakerTerrainAttributes",
+    "gridSymbol": "gBarnCheeseMakerTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "1": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0450_LocationInteraction_InspectCheeseMaker"
+        }
+    },
+    "grid": [
+        [1, 1, 1],
+        [1, 1, 1],
+        [1, 1, 1],
+        [1, 1, 1],
+        [0, 0, 0]
+    ]
+}

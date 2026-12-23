@@ -1,0 +1,19 @@
+{
+    "attributesSymbol": "gSupermarketSpringDisplayTerrainAttributes",
+    "gridSymbol": "gSupermarketSpringDisplayTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0489_ShopEvent_Supermarket_OpenEntry02"
+        }
+    },
+    "grid": [
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0]
+    ]
+}

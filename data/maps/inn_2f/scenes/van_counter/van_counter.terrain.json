@@ -1,0 +1,18 @@
+{
+    "attributesSymbol": "gInn2FVanCounterTerrainAttributes",
+    "gridSymbol": "gInn2FVanCounterTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0474_NPCEvent_Van_ShopCounter"
+        }
+    },
+    "grid": [
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0]
+    ]
+}

@@ -91,6 +91,44 @@ static string Script(Json const & value)
     return value.is_null() ? "0" : Symbol(value, "EventScript_");
 }
 
+static void WriteTerrain(Json const & terrain, int width, int height, string const & region)
+{
+    auto const & attributes = terrain.at("attributes");
+    if (!attributes.is_object() || attributes.empty() || attributes.size() > 256)
+        throw std::runtime_error("expected 1 to 256 terrain attributes");
+    std::cout << "FieldRenderTileAttributes const " << Symbol(terrain.at("attributesSymbol"), "g") << "[] = {\n";
+    for (size_t i = 0; i < attributes.size(); ++i) {
+        string key = std::to_string(i);
+        if (!attributes.contains(key))
+            throw std::runtime_error("missing terrain attribute " + key);
+        auto const & field = attributes.at(key);
+        std::cout << std::boolalpha << "    { { " << field.at("blocksMovement").get<bool>()
+                  << ", " << field.at("water").get<bool>() << ", " << Script(field.at("step"))
+                  << ", " << Script(field.at("interact")) << " } },\n";
+    }
+    std::cout << "};\n\n";
+
+    auto const & grids = terrain.at("grid");
+    auto const & selected = grids.is_object() ? grids.at(region) : grids;
+    auto const & grid = selected.is_string() ? grids.at(selected.get<string>()) : selected;
+    if (!grid.is_array() || grid.size() != static_cast<size_t>(height))
+        throw std::runtime_error("terrain row count does not match layout height");
+    std::cout << "u8 const " << Symbol(terrain.at("gridSymbol"), "g") << "[][" << width << "] ALIGN(4) = {\n";
+    for (int y = 0; y < height; ++y) {
+        auto const & row = grid.at(y);
+        if (!row.is_array() || row.size() != static_cast<size_t>(width))
+            throw std::runtime_error("terrain width mismatch at row " + std::to_string(y));
+        std::cout << "    { ";
+        for (int x = 0; x < width; ++x) {
+            auto const & id = row.at(x);
+            if (!id.is_number_integer() || id < 0 || id >= attributes.size())
+                throw std::runtime_error("invalid attribute at " + std::to_string(x) + ", " + std::to_string(y));
+            std::cout << id << (x + 1 == width ? " },\n" : ", ");
+        }
+    }
+    std::cout << "};\n";
+}
+
 static void CompileTerrain(Layouts const & layouts, string const & source, string const & region)
 {
     Json terrain = ReadJson(source);
@@ -108,39 +146,7 @@ static void CompileTerrain(Layouts const & layouts, string const & source, strin
     if (!width)
         throw std::runtime_error("terrain has no registered layout");
 
-    auto const & attributes = terrain.at("attributes");
-    if (!attributes.is_object() || attributes.empty() || attributes.size() > 256)
-        throw std::runtime_error("expected 1 to 256 terrain attributes");
-    std::cout << "FieldRenderTileAttributes const " << Symbol(terrain.at("attributesSymbol"), "g") << "[] = {\n";
-    for (size_t i = 0; i < attributes.size(); ++i) {
-        string key = std::to_string(i);
-        if (!attributes.contains(key))
-            throw std::runtime_error("missing terrain attribute " + key);
-        auto const & field = attributes.at(key);
-        std::cout << std::boolalpha << "    { { " << field.at("blocksMovement").get<bool>()
-                  << ", " << field.at("water").get<bool>() << ", " << Script(field.at("step"))
-                  << ", " << Script(field.at("interact")) << " } },\n";
-    }
-    std::cout << "};\n\n";
-
-    Json const & grid = terrain.contains("regionalGrids") && terrain.at("regionalGrids").contains(region)
-        ? terrain.at("regionalGrids").at(region) : terrain.at("grid");
-    if (!grid.is_array() || grid.size() != static_cast<size_t>(height))
-        throw std::runtime_error("terrain row count does not match layout height");
-    std::cout << "u8 const " << Symbol(terrain.at("gridSymbol"), "g") << "[][" << width << "] ALIGN(4) = {\n";
-    for (int y = 0; y < height; ++y) {
-        auto const & row = grid.at(y);
-        if (!row.is_array() || row.size() != static_cast<size_t>(width))
-            throw std::runtime_error("terrain width mismatch at row " + std::to_string(y));
-        std::cout << "    { ";
-        for (int x = 0; x < width; ++x) {
-            auto const & id = row.at(x);
-            if (!id.is_number_integer() || id < 0 || id >= attributes.size())
-                throw std::runtime_error("invalid attribute at " + std::to_string(x) + ", " + std::to_string(y));
-            std::cout << id << (x + 1 == width ? " },\n" : ", ");
-        }
-    }
-    std::cout << "};\n";
+    WriteTerrain(terrain, width, height, region);
 }
 
 static string Resource(Json const & value)
@@ -331,11 +337,6 @@ static void CompileDoor(string const & path, Layouts const & layouts, std::set<s
     }
 }
 
-static string OptionalSymbol(Json const & value)
-{
-    return value.is_null() ? "nullptr" : Symbol(value, "g");
-}
-
 static void CompileScene(Json const & scene)
 {
     for (auto const & patch : scene.at("patches")) {
@@ -352,9 +353,9 @@ static void CompileScene(Json const & scene)
         std::cout << (festival ? "FestivalMapVisual" : "FieldRenderRectDescriptor")
                   << " const " << name << " = {\n    " << (festival ? "{ " : "")
                   << TileValue(size[0], 1, 255) << ", " << TileValue(size[1], 1, 255) << ",\n"
-                  << "    { " << OptionalSymbol(layers[0]) << ", " << OptionalSymbol(layers[1])
-                  << ", " << OptionalSymbol(layers[2]) << " },\n"
-                  << "    " << OptionalSymbol(attributes) << ", " << OptionalSymbol(grid)
+                  << "    { " << Resource(layers[0]) << ", " << Resource(layers[1])
+                  << ", " << Resource(layers[2]) << " },\n"
+                  << "    " << Resource(attributes) << ", " << Resource(grid)
                   << (grid.is_null() ? "" : "[0]");
         if (festival) {
             auto const & palettes = patch.at("palettes");
@@ -363,20 +364,31 @@ static void CompileScene(Json const & scene)
             int first = TileValue(patch.at("firstPaletteBank"), 1, 15);
             std::cout << " },\n    " << Symbol(patch.at("tiles"), "g") << ", "
                       << TileValue(patch.at("destinationTile"), 0, 1023) << ",\n"
-                      << "    { " << Symbol(palettes[0], "g") << ", " << OptionalSymbol(palettes[1])
+                      << "    { " << Symbol(palettes[0], "g") << ", " << Resource(palettes[1])
                       << " }, " << first << ", " << TileValue(patch.at("paletteBankCount"), 1, 16 - first);
         }
         std::cout << ",\n};\n\n";
     }
 }
 
-static void CompilePlacements(Layouts const & layouts, std::vector<Json> const & scenes)
+static void CompilePlacements(Layouts const & layouts, std::vector<Json> const & scenes,
+                              std::map<string, Json> const & terrains)
 {
     std::map<string, Json> sizes;
     std::set<string> ids;
     for (auto const & scene : scenes) {
         for (auto const & patch : scene.at("patches")) {
             string name = Symbol(patch.at("symbol"), "g");
+            if (!patch.at("terrainGrid").is_null()) {
+                string grid = Symbol(patch.at("terrainGrid"), "g");
+                if (!terrains.count(grid) || terrains.at(grid).at("attributesSymbol") != patch.at("terrainAttributes"))
+                    throw std::runtime_error(name + ": missing or mismatched terrain " + grid);
+                auto const & rows = terrains.at(grid).at("grid");
+                auto const & size = patch.at("sizeTiles");
+                // Winter buildings use fewer rows of the same terrain grid.
+                if (rows.empty() || size.at(0) != rows.at(0).size() || size.at(1) > rows.size())
+                    throw std::runtime_error(name + ": incompatible terrain dimensions for " + grid);
+            }
             if (!sizes.emplace(name, patch.at("sizeTiles")).second)
                 throw std::runtime_error("duplicate scene patch " + name);
         }
@@ -402,7 +414,10 @@ static void CompilePlacements(Layouts const & layouts, std::vector<Json> const &
                 CheckLayout(layouts, layout, x + TileValue(size.at(0), 1, 255),
                             y + TileValue(size.at(1), 1, 255));
             }
-            std::cout << "#define PLACEMENT_" << id << " " << x << ", " << y << "\n";
+            string macro = "PLACEMENT_" + id;
+            std::cout << "#define " << macro << "_X " << x << "\n"
+                      << "#define " << macro << "_Y " << y << "\n"
+                      << "#define " << macro << " " << macro << "_X, " << macro << "_Y\n";
         }
     }
 }
@@ -489,7 +504,15 @@ int main(int argc, char ** argv)
         if (argc == 3 && string(argv[1]) == "scene") {
             source = argv[2];
             WriteNotice(source);
-            CompileScene(ReadJson(source));
+            Json scene = ReadJson(source);
+            if (scene.contains("gridSymbol")) {
+                auto const & rows = scene.at("grid");
+                if (!rows.is_array() || rows.empty() || rows[0].empty())
+                    throw std::runtime_error("empty scene terrain");
+                WriteTerrain(scene, rows[0].size(), rows.size(), "");
+            } else {
+                CompileScene(scene);
+            }
             return 0;
         }
         Layouts layouts = ReadLayouts();
@@ -498,13 +521,21 @@ int main(int argc, char ** argv)
             CompileLayouts(layouts);
         } else if (argc >= 2 && string(argv[1]) == "placements") {
             std::vector<Json> scenes;
+            std::map<string, Json> terrains;
             for (int i = 2; i < argc; ++i) {
                 source = argv[i];
-                scenes.push_back(ReadJson(source));
+                Json record = ReadJson(source);
+                if (record.contains("gridSymbol")) {
+                    string grid = Symbol(record.at("gridSymbol"), "g");
+                    if (!terrains.emplace(grid, std::move(record)).second)
+                        throw std::runtime_error("duplicate scene terrain " + grid);
+                } else {
+                    scenes.push_back(std::move(record));
+                }
             }
             source = "scene placements";
             WriteNotice("data/maps/*/scenes/*.json");
-            CompilePlacements(layouts, scenes);
+            CompilePlacements(layouts, scenes, terrains);
         } else if (argc == 2 && string(argv[1]) == "locations") {
             WriteNotice("data/maps/registry.json and data/maps/*/map.json");
             CompileLocations(layouts);

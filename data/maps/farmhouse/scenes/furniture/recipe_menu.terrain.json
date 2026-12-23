@@ -1,0 +1,21 @@
+{
+    "attributesSymbol": "gFarmhouseRecipeMenuTerrainAttributes",
+    "gridSymbol": "gFarmhouseRecipeMenuTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        }
+    },
+    "grid": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+    ]
+}

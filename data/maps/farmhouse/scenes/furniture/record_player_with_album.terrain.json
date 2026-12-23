@@ -1,0 +1,23 @@
+{
+    "attributesSymbol": "gFarmhouseRecordPlayerWithAlbumTerrainAttributes",
+    "gridSymbol": "gFarmhouseRecordPlayerWithAlbumTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "1": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0360_LocationInteraction_RecordPlayer"
+        }
+    },
+    "grid": [
+        [0, 0, 0, 0],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1]
+    ]
+}

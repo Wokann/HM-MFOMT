@@ -1,0 +1,17 @@
+{
+    "attributesSymbol": "gSupermarketRucksackDisplayTerrainAttributes",
+    "gridSymbol": "gSupermarketRucksackDisplayTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0488_ShopEvent_Rucksack_PurchaseChoice"
+        }
+    },
+    "grid": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+    ]
+}

@@ -1,0 +1,27 @@
+{
+    "attributesSymbol": "gFarmhouseRecipeRestoreTerrainAttributes",
+    "gridSymbol": "gFarmhouseRecipeRestoreTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "1": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0362_SystemMenu_OpenShelf"
+        }
+    },
+    "grid": [
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+        [0, 0, 0, 0]
+    ]
+}

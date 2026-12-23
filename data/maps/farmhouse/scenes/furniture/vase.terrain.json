@@ -1,0 +1,17 @@
+{
+    "attributesSymbol": "gFarmhouseVaseTerrainAttributes",
+    "gridSymbol": "gFarmhouseVaseTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0368_LocationInteraction_FarmhouseVaseFlowerDiscardChoice"
+        }
+    },
+    "grid": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+    ]
+}

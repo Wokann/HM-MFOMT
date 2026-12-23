@@ -1,0 +1,18 @@
+{
+    "attributesSymbol": "gFarmhouseMirrorTerrainAttributes",
+    "gridSymbol": "gFarmhouseMirrorTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster"
+        }
+    },
+    "grid": [
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0]
+    ]
+}

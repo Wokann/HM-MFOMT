@@ -1,0 +1,28 @@
+{
+    "attributesSymbol": "gFarmhouseLargeBedTerrainAttributes",
+    "gridSymbol": "gFarmhouseLargeBedTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "1": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0352_NPCEvent_Spouse_BedtimeDialogue"
+        }
+    },
+    "grid": [
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1],
+        [0, 0, 0, 0, 0, 0]
+    ]
+}

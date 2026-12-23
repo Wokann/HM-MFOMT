@@ -48,22 +48,26 @@ $(DOOR_INPUTS): $(DOOR_HEADER)
 
 SCENE_DIRS := $(wildcard data/maps/*/scenes)
 SCENE_DEFS := $(wildcard $(addsuffix /*.json,$(SCENE_DIRS)))
+SCENE_TERRAIN := $(wildcard data/maps/*/scenes/*/*.terrain.json)
+SCENE_GRIDS := $(patsubst data/maps/%.json,$(MAP_BUILD)/generated/maps/%.inc,$(SCENE_TERRAIN))
 SCENE_TABLES := $(patsubst data/maps/%.json,$(MAP_BUILD)/generated/maps/%.inc,$(SCENE_DEFS))
 SCENE_HEADER := $(MAP_BUILD)/generated/maps/placements.h
 
-$(SCENE_TABLES): $(MAP_BUILD)/generated/maps/%.inc: data/maps/%.json $(MAPCOMPILER) map_file_rules.mk
+$(SCENE_TABLES) $(SCENE_GRIDS): $(MAP_BUILD)/generated/maps/%.inc: data/maps/%.json $(MAPCOMPILER) map_file_rules.mk
 	@mkdir -p $(@D)
 	$(MAPCOMPILER) scene $< > $@
 
-$(SCENE_HEADER): $(SCENE_DEFS) $(SCENE_DIRS) $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
+$(SCENE_HEADER): $(SCENE_DEFS) $(SCENE_TERRAIN) $(SCENE_DIRS) $(wildcard data/maps/*/scenes/*/) $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
 	@mkdir -p $(@D)
-	$(MAPCOMPILER) placements $(SCENE_DEFS) > $@
+	$(MAPCOMPILER) placements $(SCENE_DEFS) $(SCENE_TERRAIN) > $@
 
 SCENE_DATA := $(addprefix $(MAP_BUILD)/src/,field_render_rect_descriptors.o field_render_farm_house_data.o)
-SCENE_CODE := $(addprefix $(MAP_BUILD)/src/,world_map.o world_saved_map.o)
+SCENE_CODE := $(addprefix $(MAP_BUILD)/src/,world_map.o world_saved_map.o farm_terrain.o)
 $(SCENE_DATA) $(SCENE_DATA:.o=.d): $(SCENE_TABLES)
 $(SCENE_CODE) $(SCENE_CODE:.o=.d): $(SCENE_HEADER)
-SCENE_INPUTS := $(SCENE_CODE) $(MAP_BUILD)/src/field_render_farm_house_data.o
+SCENE_TERRAIN_OBJECTS := $(addprefix $(MAP_BUILD)/src/,map_terrain.o field_render_resource_data.o)
+$(SCENE_TERRAIN_OBJECTS) $(SCENE_TERRAIN_OBJECTS:.o=.d): $(SCENE_GRIDS)
+SCENE_INPUTS := $(SCENE_CODE) $(MAP_BUILD)/src/field_render_resource_data.o $(MAP_BUILD)/src/field_render_farm_house_data.o
 SCENE_ASSET_DEPS := $(filter $(MAP_BUILD)/src/field_render_farm_house_data.assets.mk,$(MAP_GRAPHICS_DEPS))
 $(SCENE_ASSET_DEPS): $(SCENE_TABLES)
 $(SCENE_INPUTS) $(SCENE_INPUTS:.o=.d) $(SCENE_ASSET_DEPS): private CPPFLAGS += -iquote $(MAP_BUILD)

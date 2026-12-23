@@ -267,17 +267,21 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 // Terrain attribute dictionaries and index grids follow their physical ROM order.
 // Byte-grid tail alignment is not an extra row or an attribute record.
 
-#include "data/maps/mothers_hill_middle/mountain_cottage_exterior_terrain.inc"
+#include "generated/maps/mothers_hill_middle/scenes/cottage/mountain_cottage_exterior.terrain.inc"
 
 #include "generated/maps/mothers_hill_middle/terrain.inc"
 
-#include "data/maps/mothers_hill_middle/mothers_hill_frozen_lake_terrain.inc"
+#include "generated/maps/mothers_hill_middle/scenes/frozen_lake/mothers_hill_frozen_lake.terrain.inc"
 
 #include "generated/maps/horse_stable/layouts/normal/terrain.inc"
 
 #include "generated/maps/mineral_beach/terrain.inc"
 
-#include "data/maps/mineral_beach/cottage_and_parasol_terrain.inc"
+#include "generated/maps/mineral_beach/scenes/beach/parasols.terrain.inc"
+
+#include "generated/maps/mineral_beach/scenes/beach/beach_cottage_exterior.terrain.inc"
+
+#include "generated/maps/mineral_beach/scenes/beach/frisbee_counter.terrain.inc"
 
 
 #include "generated/maps/poultry_farm_house_1f/layouts/normal/terrain.inc"
@@ -290,13 +294,21 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 
 #include "generated/maps/zack_house/layouts/normal/terrain.inc"
 
-#include "data/maps/farm/coop_terrain.inc"
+#include "generated/maps/farm/scenes/buildings/coop_level_1.terrain.inc"
+
+#include "generated/maps/farm/scenes/buildings/coop_level_0.terrain.inc"
 
 #include "generated/maps/farm/terrain.inc"
 
-#include "data/maps/farm/farmhouse_terrain.inc"
+#include "generated/maps/farm/scenes/buildings/farmhouse_level_2.terrain.inc"
 
-#include "data/maps/farm/barn_terrain.inc"
+#include "generated/maps/farm/scenes/buildings/farmhouse_level_1.terrain.inc"
+
+#include "generated/maps/farm/scenes/buildings/farmhouse_level_0.terrain.inc"
+
+#include "generated/maps/farm/scenes/buildings/barn_level_1.terrain.inc"
+
+#include "generated/maps/farm/scenes/buildings/barn_level_0.terrain.inc"
 
 #include "generated/maps/forest/terrain.inc"
 
@@ -304,15 +316,21 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 
 #include "generated/maps/supermarket_back_room/layouts/normal/terrain.inc"
 
-#include "data/maps/supermarket/supermarket_blue_feather_display_terrain.inc"
+#include "generated/maps/supermarket/scenes/displays/blue_feather_display.terrain.inc"
 
 #include "data/maps/supermarket/back_room_door_terrain.inc"
 
 #include "generated/maps/supermarket/layouts/normal/terrain.inc"
 
-#include "data/maps/supermarket/sale_display_terrain.inc"
+#include "generated/maps/supermarket/scenes/displays/rucksack_display.terrain.inc"
 
-#include "data/maps/chicken_coop/coop_mayonnaise_maker_terrain.inc"
+#include "generated/maps/supermarket/scenes/displays/fall_display.terrain.inc"
+
+#include "generated/maps/supermarket/scenes/displays/spring_display.terrain.inc"
+
+#include "generated/maps/supermarket/scenes/displays/summer_display.terrain.inc"
+
+#include "generated/maps/chicken_coop/scenes/mayonnaise_maker/coop_mayonnaise_maker.terrain.inc"
 
 #include "generated/maps/chicken_coop/layouts/upgrade_1/terrain.inc"
 
@@ -334,7 +352,7 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 
 #include "generated/maps/inn_back_room/layouts/normal/terrain.inc"
 
-#include "data/maps/inn_2f/inn_2f_van_counter_terrain.inc"
+#include "generated/maps/inn_2f/scenes/van_counter/van_counter.terrain.inc"
 
 #include "data/maps/inn_2f/door_terrain.inc"
 
@@ -354,29 +372,41 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 
 #include "data/maps/farmhouse/bathroom_door_terrain.inc"
 
-#include "data/maps/farmhouse/furniture_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/large_bed.terrain.inc"
+
+#include "generated/maps/farmhouse/scenes/furniture/clock.terrain.inc"
+
+#include "generated/maps/farmhouse/scenes/furniture/kitchen.terrain.inc"
 
 #include "generated/maps/farmhouse/layouts/upgrade_2/terrain.inc"
 
-#include "data/maps/farmhouse/farmhouse_mirror_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/mirror.terrain.inc"
 
 #include "generated/maps/farmhouse/layouts/upgrade_1/terrain.inc"
 
-#include "data/maps/farmhouse/farmhouse_record_player_absent_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/record_player_absent.terrain.inc"
 
-#include "data/maps/farmhouse/record_player_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/record_player_empty.terrain.inc"
 
-#include "data/maps/farmhouse/cooking_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/record_player_with_album.terrain.inc"
 
-#include "data/maps/farmhouse/recipe_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/cooking_restore.terrain.inc"
 
-#include "data/maps/farmhouse/farmhouse_fireplace_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/cooking_menu.terrain.inc"
+
+#include "generated/maps/farmhouse/scenes/furniture/recipe_restore.terrain.inc"
+
+#include "generated/maps/farmhouse/scenes/furniture/recipe_menu.terrain.inc"
+
+#include "generated/maps/farmhouse/scenes/furniture/fireplace.terrain.inc"
 
 #include "generated/maps/farmhouse/layouts/normal/terrain.inc"
 
-#include "data/maps/farmhouse/clock_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/clock_restore.terrain.inc"
 
-#include "data/maps/farmhouse/farmhouse_vase_terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/clock_menu.terrain.inc"
+
+#include "generated/maps/farmhouse/scenes/furniture/vase.terrain.inc"
 
 #include "generated/maps/behind_church/terrain.inc"
 
@@ -400,11 +430,19 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 
 #include "generated/maps/mine/layouts/underground_lake/terrain.inc"
 
-#include "data/maps/rose_square/contest_reception_terrain.inc"
+#include "generated/maps/rose_square/scenes/festivals/contest_reception.terrain.inc"
 
 #include "generated/maps/rose_square/terrain.inc"
 
-#include "data/maps/rose_square/festival_terrain.inc"
+#include "generated/maps/rose_square/scenes/festivals/festival_counter.terrain.inc"
+
+#include "generated/maps/rose_square/scenes/festivals/rice_cake_festival.terrain.inc"
+
+#include "generated/maps/rose_square/scenes/festivals/harvest_festival.terrain.inc"
+
+#include "generated/maps/rose_square/scenes/festivals/chicken_festival.terrain.inc"
+
+#include "generated/maps/rose_square/scenes/festivals/horse_race.terrain.inc"
 
 #include "generated/maps/aja_winery_storage_1f/layouts/normal/terrain.inc"
 
@@ -414,13 +452,13 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 
 #include "generated/maps/kai_restaurant/layouts/normal/terrain.inc"
 
-#include "data/maps/barn/barn_cheese_maker_terrain.inc"
+#include "generated/maps/barn/scenes/equipment/cheese_maker.terrain.inc"
 
 #include "generated/maps/barn/layouts/upgrade_1/terrain.inc"
 
 #include "generated/maps/barn/layouts/normal/terrain.inc"
 
-#include "data/maps/barn/barn_yarn_maker_terrain.inc"
+#include "generated/maps/barn/scenes/equipment/yarn_maker.terrain.inc"
 
 #include "data/maps/blacksmith/door_terrain.inc"
 
@@ -428,7 +466,7 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 
 #include "generated/maps/south_side_town/terrain.inc"
 
-#include "data/maps/south_side_town/town_cottage_exterior_terrain.inc"
+#include "generated/maps/south_side_town/scenes/cottage/town_cottage_exterior.terrain.inc"
 
 #include "generated/maps/mothers_hill_summit/terrain.inc"
 

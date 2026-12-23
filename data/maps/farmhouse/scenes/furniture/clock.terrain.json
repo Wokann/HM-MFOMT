@@ -1,0 +1,32 @@
+{
+    "attributesSymbol": "gFarmhouseClockTerrainAttributes",
+    "gridSymbol": "gFarmhouseClockTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        "1": {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0363_LocationInteraction_FarmhouseStockingGiftCollection"
+        },
+        "2": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0356_SystemMenu_CalendarDateAndTimeDisplay"
+        }
+    },
+    "grid": [
+        [1, 2, 2],
+        [1, 2, 2],
+        [1, 2, 2],
+        [1, 2, 2],
+        [0, 2, 2],
+        [0, 0, 0]
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "attributesSymbol": "gSupermarketBlueFeatherDisplayTerrainAttributes",
+    "gridSymbol": "gSupermarketBlueFeatherDisplayTerrainGrid",
+    "attributes": {
+        "0": {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0479_ShopEvent_Supermarket_BlueFeatherPurchase"
+        }
+    },
+    "grid": [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+    ]
+}
