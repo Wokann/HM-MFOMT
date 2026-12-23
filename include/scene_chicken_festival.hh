@@ -43,9 +43,16 @@ struct PACKED ALIGN(2) ChickenFestivalPosition {
 };
 
 // Per-slot record of the minigame's 0x40-byte stride array at +0x6C.
-// Offsets proven by SetSlotState2 (+0x00 state, +0x08 direction) and
-// func_080B97FC (+0x14 flags, seen at +0x80 for slot 0 and +0xC0 for slot 1).
 struct ChickenFestivalSlot {
+    enum State {
+        IDLE,
+        MOVING,
+        RESTING,
+        HIT,
+        RESTING_ALTERNATE,
+        ATTACKING,
+    };
+
     enum Direction {
         DIRECTION_UP = 0,
         DIRECTION_RIGHT = 1,
@@ -61,13 +68,14 @@ struct ChickenFestivalSlot {
     u32 action_choice;            /* +0x10 */
     u32 flags;                    /* +0x14 */
     i32 ring_boundary_result;      /* +0x18 */
-    u8 unk_1C;                    /* +0x1C */
-    u8 unk_1D;                    /* +0x1D */
+    u8 attack_frame;              /* +0x1C */
+    u8 attack_check_timer;        /* +0x1D */
     ChickenFestivalPosition position; /* +0x1E, Q8.8 screen coordinates */
     u8 affection;                 /* +0x22 */
     u8 movement_step;             /* +0x23, Q8.8 increment */
-    u8 unk_24[2];                 /* +0x24 */
-    u8 unk_26;                    /* +0x26 */
+    u8 reaction_timer;            /* +0x24 */
+    u8 action_choice_timer;       /* +0x25 */
+    u8 round_sprite_timer;        /* +0x26 */
     u8 ai_turn_ticks;             /* +0x27 */
     u8 ai_action_ticks;           /* +0x28 */
     u8 sprite_priority;           /* +0x29 */
@@ -79,7 +87,7 @@ struct ChickenFestivalSlot {
     ChickenFestivalSlotPresentation presentation; /* +0x32 */
 };
 
-extern "C" void UpdateChickenFestivalState5Offset(ChickenFestivalSlot *);
+extern "C" void UpdateChickenFestivalAttackOffset(ChickenFestivalSlot *);
 
 struct PACKED ChickenFestivalResponseThresholds {
     u8 high_affection;
@@ -110,8 +118,8 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     void SelectRoundOpponent();
     u8 GetRelativeTargetDirection(u8 origin, u8 target) const;
     void PrepareRoundDisplay();
-    void SetSlotState2(u8 index);
-    void SetSlotState4(u8 index);
+    void SetRandomRestFacing(u8 index);
+    void SetRandomAlternateRestFacing(u8 index);
     void UpdateRoundPreview();
     void UpdateRoundIntroduction();
     void UpdateActiveRound();
@@ -199,7 +207,7 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     u32 match_sprite_frame;            /* +0xB50 */
     u32 cached_match_sprite_frame;     /* +0xB54 */
     u8 starting_round;
-    u8 unk_B59;
+    u8 action_choice_interval;
     u8 opponent_response_interval;     /* +0xB5A */
     u8 ai_turn_interval;       /* +0xB5B */
     u8 cone_radii[2];            /* +0xB5C */
@@ -219,7 +227,7 @@ struct ChickenFestivalMinigameCore : HardwareContext {
 };
 
 extern "C" void UpdateChickenFestivalOpponentResponse(ChickenFestivalMinigameCore *);
-extern "C" void func_080B9428(ChickenFestivalMinigameCore *);
+extern "C" void TryStartChickenFestivalOpponentAttack(ChickenFestivalMinigameCore *);
 
 extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore *, u8 index, u8 target_index);
 extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore *);
@@ -252,8 +260,8 @@ extern char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Start[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Stop[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix[];
-extern u16 const gUnk_HarvestSpriteMiniGameChickenFestivalValues[4][6];
-extern u8 const gUnk_HarvestSpriteMiniGameChickenFestivalOffsets[4];
+extern u16 const gChickenFestivalParticipantAnimations[4][6];
+extern u8 const gChickenFestivalDirectionOffsets[4];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[];
 #if defined(UNIFY_REGIONS) || defined(REGION_US)
@@ -270,9 +278,9 @@ struct ChickenFestivalDecorationPosition {
 };
 
 extern ChickenFestivalDecorationPosition const gChickenFestivalArenaDecorationPositions[8];
-extern u16 const gUnk_080BB890FirstValues[5];
-extern u16 const gUnk_080BB890TableValues[4][4];
-extern u16 const gUnk_080BB890LastValues[3];
+extern u16 const gChickenFestivalArenaAnimations[5];
+extern u16 const gChickenFestivalRoundAnimations[4][4];
+extern u16 const gChickenFestivalMatchAnimations[3];
 extern ChickenFestivalDecorationPosition const gChickenFestivalResultDecorationPositions[8];
 
 EXTERN_C

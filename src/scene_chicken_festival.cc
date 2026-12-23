@@ -23,10 +23,10 @@ void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMinigameCore *,
 void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore *, u8, u32);
 void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * core, u32 first_tile);
 void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore *, u32);
-void func_080BA1F4(void *);
-void func_080BA1F8(void *);
-void func_080BA1FC(void *);
-void func_080BA200(void *);
+void UpdateChickenFestivalRestPose(void *);
+void UpdateChickenFestivalAlternateRestPose(void *);
+void UpdateChickenFestivalIdlePose(void *);
+void UpdateChickenFestivalHitPose(void *);
 }
 
 ChickenFestivalEntrant::ChickenFestivalEntrant()
@@ -60,7 +60,7 @@ ChickenFestivalMinigameCore::ChickenFestivalMinigameCore(ChickenFestivalEntrant 
       won(false)
 {
     starting_round = 0;
-    unk_B59 = 90;
+    action_choice_interval = 90;
     opponent_response_interval = 25;
     ai_turn_interval = 25;
     cone_radii[0] = 2;
@@ -412,10 +412,10 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         core->round_sprite_frames[1] = 1;
         break;
     case 2:
-        core->slots[0].state = 0;
+        core->slots[0].state = ChickenFestivalSlot::IDLE;
         core->slots[0].direction = ChickenFestivalSlot::DIRECTION_DOWN;
         core->unk_B3B[0] = 0;
-        core->slots[0].unk_1C = 0;
+        core->slots[0].attack_frame = 0;
         core->round_sprite_frames[0] = 1;
         core->round_sprite_frames[1] = 1;
         core->music_player_2.StartIfChangedOrPaused(204);
@@ -430,57 +430,57 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         if (core->unk_B3B[0] <= 59)
         {
             core->round_sprite_frames[0] = 2;
-            ++core->slots[0].unk_1C;
-            core->slots[0].state = 5;
-            core->slots[1].state = 3;
+            ++core->slots[0].attack_frame;
+            core->slots[0].state = ChickenFestivalSlot::ATTACKING;
+            core->slots[1].state = ChickenFestivalSlot::HIT;
         }
         else if (core->unk_B3B[0] <= 179)
         {
             core->round_sprite_frames[0] = 1;
-            core->slots[0].state = 1;
-            core->slots[1].state = 1;
+            core->slots[0].state = ChickenFestivalSlot::MOVING;
+            core->slots[1].state = ChickenFestivalSlot::MOVING;
             core->slots[1].movement_step = core->unk_B64;
             core->slots[1].direction = ChickenFestivalSlot::DIRECTION_DOWN;
         }
         else
         {
             core->slots[1].presentation.effect_active = 0;
-            core->slots[0].state = 0;
-            core->slots[1].state = 0;
+            core->slots[0].state = ChickenFestivalSlot::IDLE;
+            core->slots[1].state = ChickenFestivalSlot::IDLE;
             core->unk_B3B[0] = 180;
         }
         break;
     case 4:
         core->music_player_2.StartIfChangedOrPaused(204);
         core->unk_B3B[0] = 0;
-        core->slots[0].unk_1C = 0;
-        core->slots[1].state = 2;
+        core->slots[0].attack_frame = 0;
+        core->slots[1].state = ChickenFestivalSlot::RESTING;
         core->slots[1].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
         core->slots[0].direction = ChickenFestivalSlot::DIRECTION_LEFT;
         core->slots[0].ring_boundary_result = GetChickenFestivalRingBoundaryResult(
             core, core->slots[0].position.x, core->slots[0].position.y);
         if (core->slots[0].ring_boundary_result > 0)
-            core->slots[0].state = 1;
+            core->slots[0].state = ChickenFestivalSlot::MOVING;
         else if (core->slots[0].ring_boundary_result == 0)
         {
-            core->slots[0].state = 0;
+            core->slots[0].state = ChickenFestivalSlot::IDLE;
             core->ui_state->EnableResume();
         }
         break;
     case 5:
-        core->slots[1].state = 2;
+        core->slots[1].state = ChickenFestivalSlot::RESTING;
         core->slots[1].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
         if (core->unk_B3B[0] == 1)
             core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
         if (core->unk_B3B[0] <= 59)
         {
             core->round_sprite_frames[0] = 2;
-            ++core->slots[0].unk_1C;
-            core->slots[0].state = 5;
+            ++core->slots[0].attack_frame;
+            core->slots[0].state = ChickenFestivalSlot::ATTACKING;
         }
         else if (core->unk_B3B[0] <= 179)
         {
-            core->slots[0].state = 1;
+            core->slots[0].state = ChickenFestivalSlot::MOVING;
             core->round_sprite_frames[0] = 1;
         }
         else
@@ -493,7 +493,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
             {
                 core->ui_state->EnableResume();
                 core->unk_B3B[0] = 180;
-                core->slots[0].state = 0;
+                core->slots[0].state = ChickenFestivalSlot::IDLE;
                 if (core->slots[0].position.y >> 11 <= 9)
                     core->slots[0].sprite_priority = 2;
                 core->slots[0].position.y += 768;
@@ -501,12 +501,12 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         }
         break;
     case 6:
-        core->slots[0].unk_1C = 0;
+        core->slots[0].attack_frame = 0;
         core->unk_B3B[0] = 0;
         core->slots[0].sprite_priority = 1;
         for (u32 index = 0; index < 2; ++index)
         {
-            core->slots[index].state = 2;
+            core->slots[index].state = ChickenFestivalSlot::RESTING;
             core->slots[index].position.x = 120 << 8;
             core->slots[index].position.y = (index * 24 + 58) << 8;
         }
@@ -575,8 +575,8 @@ extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * c
         core->slots[i].movement_step = core->default_movement_step;
         core->slots[i].unk_31 = 1;
         core->slots[i].sprite_priority = 1;
-        core->slots[i].state = 2;
-        core->slots[i].cached_state = 2;
+        core->slots[i].state = ChickenFestivalSlot::RESTING;
+        core->slots[i].cached_state = ChickenFestivalSlot::RESTING;
         core->slots[i].presentation.effect_active = 0;
     }
     core->slots[0].direction = ChickenFestivalSlot::DIRECTION_LEFT;
@@ -950,7 +950,7 @@ extern "C" {
 void InitializeChickenFestivalRound(ChickenFestivalMinigameCore *);
 void ToggleChickenFestivalPauseOnStart(ChickenFestivalMinigameCore *);
 void UpdateChickenFestivalRoundInput(ChickenFestivalMinigameCore *);
-void func_080BA284(ChickenFestivalMinigameCore *);
+void UpdateChickenFestivalRoundSpriteTimers(ChickenFestivalMinigameCore *);
 void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore *, u8);
 void UpdateChickenFestivalIdleFacing(ChickenFestivalMinigameCore *, u8);
 void CheckChickenFestivalRoundWinner(ChickenFestivalMinigameCore *);
@@ -1075,7 +1075,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
 
         if (!paused) {
             UpdateChickenFestivalRoundInput(this);
-            func_080BA284(this);
+            UpdateChickenFestivalRoundSpriteTimers(this);
 
             for (participant = 0; participant < 2; ++participant) {
 
@@ -1094,9 +1094,9 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
                         continue;
                 }
 
-                if (slots[participant].unk_24[1] > unk_B59) {
+                if (slots[participant].action_choice_timer > action_choice_interval) {
                     SelectChickenFestivalParticipantAction(&slots[participant]);
-                    slots[participant].unk_24[1] = 0;
+                    slots[participant].action_choice_timer = 0;
                 }
                 // The action dispatcher compares the stored choice as a signed word.
                 switch (static_cast<i32>(slots[participant].action_choice)) {
@@ -1105,22 +1105,22 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
                     UpdateChickenFestivalAiAction(this, participant);
                     break;
                 case 1:
-                    if (!slots[participant].unk_24[1])
-                        SetSlotState2(participant);
+                    if (!slots[participant].action_choice_timer)
+                        SetRandomRestFacing(participant);
                     break;
                 case 2:
-                    if (!slots[participant].unk_24[1])
-                        SetSlotState4(participant);
+                    if (!slots[participant].action_choice_timer)
+                        SetRandomAlternateRestFacing(participant);
                     break;
                 case 3:
-                    if (!slots[participant].unk_24[1])
+                    if (!slots[participant].action_choice_timer)
                         UpdateChickenFestivalIdleFacing(this, participant);
                     break;
                 }
 
                 // Each action advances both timers, even when both chickens act in one frame.
-                ++slots[0].unk_24[1];
-                ++slots[1].unk_24[1];
+                ++slots[0].action_choice_timer;
+                ++slots[1].action_choice_timer;
             }
             CheckChickenFestivalRoundWinner(this);
             UpdateParticipantSlots();
@@ -1199,23 +1199,23 @@ extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * cor
         BGCNT_PRIORITY(2) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
     for (u8 index = 0; index < 2; ++index) {
         core->slots[index].unk_2C[0] = 0;
-        core->slots[index].unk_1C = 0;
-        core->slots[index].unk_1D = 0;
+        core->slots[index].attack_frame = 0;
+        core->slots[index].attack_check_timer = 0;
         core->slots[index].unk_2C[1] = 0;
         core->slots[index].unk_2C[2] = 0;
         core->slots[index].position.x = 120 << 8;
         core->slots[index].position.y = (index * 24 + 58) << 8;
         core->slots[index].movement_step = core->default_movement_step;
         core->slots[index].unk_2F = 0;
-        core->slots[index].state = 2;
-        core->slots[index].cached_state = 2;
+        core->slots[index].state = ChickenFestivalSlot::RESTING;
+        core->slots[index].cached_state = ChickenFestivalSlot::RESTING;
         core->slots[index].unk_31 = 1;
         core->slots[index].action_choice = 3;
         core->slots[index].flags = 0;
-        core->slots[index].unk_24[0] = 0;
+        core->slots[index].reaction_timer = 0;
         core->slots[index].unk_30 = 1;
-        core->slots[index].unk_24[1] = 0;
-        core->slots[index].unk_26 = 0;
+        core->slots[index].action_choice_timer = 0;
+        core->slots[index].round_sprite_timer = 0;
         core->slots[index].ai_turn_ticks = core->ai_turn_interval;
         core->slots[index].ai_action_ticks = 2;
         core->slots[index].sprite_priority = 1;
@@ -1414,13 +1414,14 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
     }
 }
 
-extern "C" u16 func_080B8DAC(ChickenFestivalMinigameCore * core, i32 a, i32 b, u8 c)
+extern "C" u16 GetChickenFestivalParticipantAnimation(ChickenFestivalMinigameCore * core,
+    i32 state, i32 direction, u8 participant)
 {
-    if (c == 1)
-        c = core->round_index + 1;
+    if (participant == 1)
+        participant = core->round_index + 1;
 
-    return gUnk_HarvestSpriteMiniGameChickenFestivalValues[c][a]
-         + gUnk_HarvestSpriteMiniGameChickenFestivalOffsets[b];
+    return gChickenFestivalParticipantAnimations[participant][state]
+         + gChickenFestivalDirectionOffsets[direction];
 }
 
 extern "C" void LoadChickenFestivalParticipantGraphic(ChickenFestivalMinigameCore * core, u8 index)
@@ -1431,7 +1432,7 @@ extern "C" void LoadChickenFestivalParticipantGraphic(ChickenFestivalMinigameCor
 
     IndexedResourceHandle * handle = core->handles_7A4[index].Get();
     ResolveIndexedResourceHandle(handle,
-        func_080B8DAC(core, core->slots[index].state, core->slots[index].direction, index));
+        GetChickenFestivalParticipantAnimation(core, core->slots[index].state, core->slots[index].direction, index));
     core->handles_7A4[index]->SetScrollDelta(scroll_delta);
 }
 
@@ -1444,7 +1445,7 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
         core->slots[index].cached_state = core->slots[index].state;
         ResolveIndexedResourceHandle(
             core->handles_7A4[index].Get(),
-            func_080B8DAC(core, core->slots[index].state, core->slots[index].direction, index));
+            GetChickenFestivalParticipantAnimation(core, core->slots[index].state, core->slots[index].direction, index));
     }
 
     u32 changed = core->slots[index].unk_31 != 0;
@@ -1502,62 +1503,62 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
 
 extern "C" void UpdateChickenFestivalOpponentResponse(ChickenFestivalMinigameCore * core)
 {
-    if (core->slots[1].state <= 1) {
+    if (core->slots[1].state <= ChickenFestivalSlot::MOVING) {
         if (IsChickenFestivalTargetInCone(core, core->slots[1].position.x, core->slots[1].position.y,
             core->slots[1].direction, core->slots[0].position.x, core->slots[0].position.y,
             core->cone_radii[1], core->cone_half_angle)) {
             if (core->slots[1].affection > 80) {
                 u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
                 if (roll < core->response_thresholds[0].high_affection)
-                    func_080B9428(core);
+                    TryStartChickenFestivalOpponentAttack(core);
             } else {
                 u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
                 if (roll > core->response_thresholds[0].low_affection)
-                    func_080B9428(core);
+                    TryStartChickenFestivalOpponentAttack(core);
             }
         } else if (core->GetRelativeTargetDirection(1, 0) == 0) {
             if (core->slots[1].affection > 80) {
                 u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
                 if (roll < core->response_thresholds[1].high_affection)
-                    func_080B9428(core);
+                    TryStartChickenFestivalOpponentAttack(core);
             } else {
                 u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
                 if (roll > core->response_thresholds[1].low_affection)
-                    func_080B9428(core);
+                    TryStartChickenFestivalOpponentAttack(core);
             }
         } else if (core->slots[1].affection > 80) {
             u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
             if (roll > core->response_thresholds[2].high_affection)
-                func_080B9428(core);
+                TryStartChickenFestivalOpponentAttack(core);
         } else {
             u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
             if (roll < core->response_thresholds[2].low_affection)
-                func_080B9428(core);
+                TryStartChickenFestivalOpponentAttack(core);
         }
     } else if (core->slots[1].affection > 80) {
         u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
         if (roll < core->response_thresholds[3].high_affection)
-            func_080B9428(core);
+            TryStartChickenFestivalOpponentAttack(core);
     } else {
         u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
         if (roll > core->response_thresholds[3].low_affection)
-            func_080B9428(core);
+            TryStartChickenFestivalOpponentAttack(core);
     }
 }
 
-extern "C" void func_080B9428(ChickenFestivalMinigameCore * self)
+extern "C" void TryStartChickenFestivalOpponentAttack(ChickenFestivalMinigameCore * self)
 {
     self->slots[1].unk_2C[0] = 1;
 
-    if (self->slots[1].state > 1)
+    if (self->slots[1].state > ChickenFestivalSlot::MOVING)
     {
         return;
     }
 
     self->slots[1].unk_30 = 0;
-    self->slots[1].unk_1C = 0;
+    self->slots[1].attack_frame = 0;
     self->slots[1].unk_2C[1] = 1;
-    self->slots[1].state = 5;
+    self->slots[1].state = ChickenFestivalSlot::ATTACKING;
 
     self->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
 }
@@ -1580,17 +1581,17 @@ extern "C" i32 GetChickenFestivalRingBoundaryResult(ChickenFestivalMinigameCore 
     return v;
 }
 
-extern "C" void func_080B97FC(ChickenFestivalMinigameCore * self, u8 flag);
-extern "C" void func_080B9828(ChickenFestivalMinigameCore * self, u8 flag);
+extern "C" void SetChickenFestivalHitReactions(ChickenFestivalMinigameCore * self, u8 attacker);
+extern "C" void SetChickenFestivalMissReaction(ChickenFestivalMinigameCore * self, u8 attacker);
 
 extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
     u8 index, u8 target_index)
 {
-    ++core->slots[index].unk_1C;
-    ++core->slots[index].unk_1D;
-    if (core->slots[index].unk_1D < core->cone_radii[0])
+    ++core->slots[index].attack_frame;
+    ++core->slots[index].attack_check_timer;
+    if (core->slots[index].attack_check_timer < core->cone_radii[0])
     {
-        if (core->slots[target_index].state == 5)
+        if (core->slots[target_index].state == ChickenFestivalSlot::ATTACKING)
         {
             if (IsChickenFestivalTargetInCone(core, core->slots[target_index].position.x, core->slots[target_index].position.y,
                     core->slots[target_index].direction, core->slots[index].position.x, core->slots[index].position.y,
@@ -1604,8 +1605,8 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
                 core->slots[target_index].unk_2C[1] = 0;
                 core->slots[target_index].unk_2C[2] = 1;
                 core->slots[target_index].unk_30 = 0;
-                core->slots[index].unk_24[0] = 0;
-                core->slots[target_index].unk_24[0] = 0;
+                core->slots[index].reaction_timer = 0;
+                core->slots[target_index].reaction_timer = 0;
                 ResolveChickenFestivalClash(core);
                 return;
             }
@@ -1617,7 +1618,7 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
             core->slots[index].direction, core->slots[target_index].position.x, core->slots[target_index].position.y,
             core->cone_radii[1], core->cone_half_angle))
         {
-            func_080B97FC(core, index);
+            SetChickenFestivalHitReactions(core, index);
             ResolveIndexedResourceHandle(core->handles_91C[target_index].Get(), 2);
             core->slots[target_index].presentation.effect_active = 1;
             core->slots[index].unk_2F = 1;
@@ -1626,16 +1627,16 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
             core->slots[target_index].unk_2C[1] = 0;
             core->slots[target_index].unk_2C[2] = 1;
             core->slots[target_index].unk_30 = 0;
-            core->slots[target_index].unk_24[0] = 0;
+            core->slots[target_index].reaction_timer = 0;
             return;
         }
     }
-    if (core->slots[index].unk_1D > 1)
-        core->slots[index].unk_1D = 0;
-    if (core->slots[index].unk_1C > 59)
+    if (core->slots[index].attack_check_timer > 1)
+        core->slots[index].attack_check_timer = 0;
+    if (core->slots[index].attack_frame > 59)
     {
-        core->slots[index].unk_1C = 0;
-        func_080B9828(core, index);
+        core->slots[index].attack_frame = 0;
+        SetChickenFestivalMissReaction(core, index);
         core->slots[index].unk_2F = 0;
         core->slots[index].unk_2C[1] = 0;
         core->slots[index].unk_2C[2] = 1;
@@ -1712,9 +1713,9 @@ extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore * core)
     }
 }
 
-extern "C" void func_080B97FC(ChickenFestivalMinigameCore * self, u8 flag)
+extern "C" void SetChickenFestivalHitReactions(ChickenFestivalMinigameCore * self, u8 attacker)
 {
-    if (flag != 0)
+    if (attacker != 0)
     {
         self->slots[0].flags = 4;
         self->slots[1].flags = 2;
@@ -1726,9 +1727,9 @@ extern "C" void func_080B97FC(ChickenFestivalMinigameCore * self, u8 flag)
     }
 }
 
-extern "C" void func_080B9828(ChickenFestivalMinigameCore * self, u8 flag)
+extern "C" void SetChickenFestivalMissReaction(ChickenFestivalMinigameCore * self, u8 attacker)
 {
-    if (flag)
+    if (attacker)
         self->slots[1].flags = 1;
     else
         self->slots[0].flags = 1;
@@ -1737,12 +1738,12 @@ extern "C" void func_080B9828(ChickenFestivalMinigameCore * self, u8 flag)
 static inline void ResetChickenFestivalParticipantAction(ChickenFestivalMinigameCore * core,
     u32 index)
 {
-    core->slots[index].unk_24[0] = 0;
+    core->slots[index].reaction_timer = 0;
     core->slots[index].flags = 0;
     core->slots[index].unk_30 = 1;
     core->slots[index].unk_2C[2] = 0;
     core->slots[index].movement_step = core->default_movement_step;
-    core->slots[index].unk_24[1] = core->unk_B59 + 1;
+    core->slots[index].action_choice_timer = core->action_choice_interval + 1;
 }
 
 extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCore * core, u8 index)
@@ -1750,9 +1751,9 @@ extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCo
     u8 other = index + 1;
     if (other > 1)
         other = 0;
-    if (static_cast<u8>(core->slots[index].unk_1C - 1) <= 58 && core->slots[index].state == 5) {
-        if (++core->slots[index].unk_1C > 59) {
-            core->slots[index].unk_1C = 0;
+    if (static_cast<u8>(core->slots[index].attack_frame - 1) <= 58 && core->slots[index].state == ChickenFestivalSlot::ATTACKING) {
+        if (++core->slots[index].attack_frame > 59) {
+            core->slots[index].attack_frame = 0;
             core->music_player_3.Start(AUDIO_SFX_VICTORY);
         }
         return;
@@ -1764,86 +1765,86 @@ extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCo
         core->slots[index].unk_2C[2] = 0;
         break;
     case 1:
-        if (core->slots[index].unk_24[0] < core->unk_B75) {
+        if (core->slots[index].reaction_timer < core->unk_B75) {
             core->slots[index].movement_step = core->unk_B60;
-            core->slots[index].state = 1;
+            core->slots[index].state = ChickenFestivalSlot::MOVING;
         } else
             ResetChickenFestivalParticipantAction(core, index);
         break;
     case 2:
-        if (core->slots[index].unk_24[0] < core->unk_B74 - 60) {
+        if (core->slots[index].reaction_timer < core->unk_B74 - 60) {
             core->slots[index].movement_step = core->unk_B62;
-            core->slots[index].state = 1;
+            core->slots[index].state = ChickenFestivalSlot::MOVING;
         } else
             ResetChickenFestivalParticipantAction(core, index);
         break;
     case 3:
-        if (core->slots[index].unk_24[0] < 60) {
-            core->slots[index].state = 5;
-            core->slots[index].unk_1C = 1;
-            core->slots[index].unk_24[0] = 60;
-        } else if (core->slots[index].unk_24[0] < core->unk_B76) {
+        if (core->slots[index].reaction_timer < 60) {
+            core->slots[index].state = ChickenFestivalSlot::ATTACKING;
+            core->slots[index].attack_frame = 1;
+            core->slots[index].reaction_timer = 60;
+        } else if (core->slots[index].reaction_timer < core->unk_B76) {
             core->slots[index].movement_step = core->unk_B64;
-            core->slots[index].state = 1;
+            core->slots[index].state = ChickenFestivalSlot::MOVING;
         } else
             ResetChickenFestivalParticipantAction(core, index);
         break;
     case 4:
-        if (core->slots[index].unk_24[0] < 60) {
-            if (core->slots[index].unk_24[0] == 0) {
-                if (core->slots[index].state <= 1)
+        if (core->slots[index].reaction_timer < 60) {
+            if (core->slots[index].reaction_timer == 0) {
+                if (core->slots[index].state <= ChickenFestivalSlot::MOVING)
                     core->slots[index].movement_step = core->unk_B66;
-                if (core->slots[index].state == 2 || core->slots[index].state == 4)
+                if (core->slots[index].state == ChickenFestivalSlot::RESTING || core->slots[index].state == ChickenFestivalSlot::RESTING_ALTERNATE)
                     core->slots[index].movement_step = core->unk_B64;
             }
-            core->slots[index].state = 3;
-        } else if (core->slots[index].unk_24[0] < core->unk_B74) {
-            if (core->slots[index].unk_24[0] == 60)
+            core->slots[index].state = ChickenFestivalSlot::HIT;
+        } else if (core->slots[index].reaction_timer < core->unk_B74) {
+            if (core->slots[index].reaction_timer == 60)
                 core->slots[index].direction = core->slots[other].direction;
-            core->slots[index].state = 1;
+            core->slots[index].state = ChickenFestivalSlot::MOVING;
         } else {
             core->slots[index].presentation.effect_active = 0;
             ResetChickenFestivalParticipantAction(core, index);
         }
         break;
     case 5:
-        if (core->slots[index].unk_24[0] < 30)
-            core->slots[index].state = 3;
-        else if (core->slots[index].unk_24[0] < core->unk_B77 - 60) {
-            if (core->slots[index].unk_24[0] == 30)
+        if (core->slots[index].reaction_timer < 30)
+            core->slots[index].state = ChickenFestivalSlot::HIT;
+        else if (core->slots[index].reaction_timer < core->unk_B77 - 60) {
+            if (core->slots[index].reaction_timer == 30)
                 core->slots[index].direction = core->slots[other].direction;
             core->slots[index].movement_step = core->unk_B68;
-            core->slots[index].state = 1;
+            core->slots[index].state = ChickenFestivalSlot::MOVING;
         } else {
             core->slots[index].presentation.effect_active = 0;
             ResetChickenFestivalParticipantAction(core, index);
         }
         break;
     }
-    ++core->slots[index].unk_24[0];
+    ++core->slots[index].reaction_timer;
 }
 
 void ChickenFestivalMinigameCore::UpdateParticipantSlots()
 {
     for (u32 index = 0; index < 2; ++index) {
         switch (slots[index].state) {
-        case 1:
+        case ChickenFestivalSlot::MOVING:
             slots[index].Move();
             break;
-        case 2:
-            func_080BA1F4(&slots[index]);
+        case ChickenFestivalSlot::RESTING:
+            UpdateChickenFestivalRestPose(&slots[index]);
             break;
-        case 4:
-            func_080BA1F8(&slots[index]);
+        case ChickenFestivalSlot::RESTING_ALTERNATE:
+            UpdateChickenFestivalAlternateRestPose(&slots[index]);
             break;
-        case 0:
-            func_080BA1FC(&slots[index]);
+        case ChickenFestivalSlot::IDLE:
+            UpdateChickenFestivalIdlePose(&slots[index]);
             break;
-        case 3:
-            func_080BA200(&slots[index]);
+        case ChickenFestivalSlot::HIT:
+            UpdateChickenFestivalHitPose(&slots[index]);
             break;
-        case 5:
-            UpdateChickenFestivalState5Offset(&slots[index]);
+        case ChickenFestivalSlot::ATTACKING:
+            UpdateChickenFestivalAttackOffset(&slots[index]);
             break;
         }
     }
@@ -1941,19 +1942,19 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
             if (core->slots[index].affection > 239
                 && ((static_cast<u32>(rand()) & 0xFFFF) >> 9) > 120) {
                 if (index == 0) {
-                    if (core->slots[0].state <= 1) {
+                    if (core->slots[0].state <= ChickenFestivalSlot::MOVING) {
                         core->slots[0].unk_30 = 0;
-                        core->slots[0].unk_1C = 0;
+                        core->slots[0].attack_frame = 0;
                         core->slots[0].unk_2C[1] = 1;
-                        core->slots[0].state = 5;
+                        core->slots[0].state = ChickenFestivalSlot::ATTACKING;
                         core->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
                     }
                 } else if (index == 1) {
-                    if (core->slots[1].state <= 1) {
+                    if (core->slots[1].state <= ChickenFestivalSlot::MOVING) {
                         core->slots[1].unk_30 = 0;
-                        core->slots[1].unk_1C = 0;
+                        core->slots[1].attack_frame = 0;
                         core->slots[1].unk_2C[1] = 1;
-                        core->slots[1].state = 5;
+                        core->slots[1].state = ChickenFestivalSlot::ATTACKING;
                         core->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
                     }
                 }
@@ -1970,7 +1971,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
                     || ((static_cast<u32>(rand()) & 0xFFFF) >> 9) <= 110))
                 core->slots[index].state = boundary;
             else
-                core->slots[index].state = 1;
+                core->slots[index].state = ChickenFestivalSlot::MOVING;
         }
     }
     ++core->slots[index].ai_action_ticks;
@@ -2022,19 +2023,19 @@ extern "C" void UpdateChickenFestivalIdleFacing(ChickenFestivalMinigameCore * co
     if (direction > ChickenFestivalSlot::DIRECTION_LEFT)
         direction -= 4;
     core->slots[index].direction = direction;
-    core->slots[index].state = 0;
+    core->slots[index].state = ChickenFestivalSlot::IDLE;
 }
 
-void ChickenFestivalMinigameCore::SetSlotState2(u8 index)
+void ChickenFestivalMinigameCore::SetRandomRestFacing(u8 index)
 {
-    slots[index].state = 2;
+    slots[index].state = ChickenFestivalSlot::RESTING;
     u32 choice = (static_cast<u32>(rand()) & 0xFFFF) >> 14;
     slots[index].direction = choice;
 }
 
-void ChickenFestivalMinigameCore::SetSlotState4(u8 index)
+void ChickenFestivalMinigameCore::SetRandomAlternateRestFacing(u8 index)
 {
-    slots[index].state = 4;
+    slots[index].state = ChickenFestivalSlot::RESTING_ALTERNATE;
     u32 choice = (static_cast<u32>(rand()) & 0xFFFF) >> 14;
     slots[index].direction = choice;
 }
@@ -2156,45 +2157,45 @@ void ChickenFestivalSlot::Move()
 // Anonymous four-byte stubs reached from the minigame phase dispatch. The JP
 // object keeps them as bare returns; the dispatch already holds the receiver
 // in r0, so an unused parameter reproduces the same entry.
-extern "C" void func_080BA1F4(void * self)
+extern "C" void UpdateChickenFestivalRestPose(void * self)
 {
 }
 
-extern "C" void func_080BA1F8(void * self)
+extern "C" void UpdateChickenFestivalAlternateRestPose(void * self)
 {
 }
 
-extern "C" void func_080BA1FC(void * self)
+extern "C" void UpdateChickenFestivalIdlePose(void * self)
 {
 }
 
-extern "C" void func_080BA200(void * self)
+extern "C" void UpdateChickenFestivalHitPose(void * self)
 {
 }
 
-extern "C" void UpdateChickenFestivalState5Offset(ChickenFestivalSlot * slot)
+extern "C" void UpdateChickenFestivalAttackOffset(ChickenFestivalSlot * slot)
 {
-    if (slot->unk_1C == 0 || slot->unk_1C == 1)
+    if (slot->attack_frame == 0 || slot->attack_frame == 1)
         slot->sprite_y_q8 = slot->position.y;
-    else if (slot->unk_1C == 2)
+    else if (slot->attack_frame == 2)
         slot->sprite_y_q8 = slot->position.y;
-    else if (slot->unk_1C == 9)
+    else if (slot->attack_frame == 9)
         slot->sprite_y_q8 = slot->position.y - 0x350;
-    else if (slot->unk_1C == 19)
+    else if (slot->attack_frame == 19)
         slot->sprite_y_q8 = slot->position.y - 0x600;
-    else if (slot->unk_1C == 29)
+    else if (slot->attack_frame == 29)
         slot->sprite_y_q8 = slot->position.y - 0x800;
-    else if (slot->unk_1C == 39)
+    else if (slot->attack_frame == 39)
         slot->sprite_y_q8 = slot->position.y - 0x600;
-    else if (slot->unk_1C == 49)
+    else if (slot->attack_frame == 49)
         slot->sprite_y_q8 = slot->position.y - 0x350;
-    else if (slot->unk_1C == 57)
+    else if (slot->attack_frame == 57)
         slot->sprite_y_q8 = slot->position.y;
-    else if (slot->unk_1C > 57)
+    else if (slot->attack_frame > 57)
         slot->sprite_y_q8 = slot->position.y;
 }
 
-extern "C" void func_080BA284(ChickenFestivalMinigameCore * self)
+extern "C" void UpdateChickenFestivalRoundSpriteTimers(ChickenFestivalMinigameCore * self)
 {
     for (i32 i = 0; i <= 1; i++)
     {
@@ -2203,11 +2204,11 @@ extern "C" void func_080BA284(ChickenFestivalMinigameCore * self)
 
         self->round_sprite_frames[i] = 2;
 
-        if (++self->slots[i].unk_26 > 0x3C)
+        if (++self->slots[i].round_sprite_timer > 0x3C)
         {
             self->round_sprite_frames[i] = 1;
             self->slots[i].unk_2C[0] = 0;
-            self->slots[i].unk_26 = 0;
+            self->slots[i].round_sprite_timer = 0;
         }
     }
 }
@@ -2397,12 +2398,12 @@ extern "C" void UpdateChickenFestivalRoundInput(ChickenFestivalMinigameCore * se
     {
         self->slots[0].unk_2C[0] = 1;
 
-        if (self->slots[0].state <= 1)
+        if (self->slots[0].state <= ChickenFestivalSlot::MOVING)
         {
             self->slots[0].unk_30 = 0;
-            self->slots[0].unk_1C = 0;
+            self->slots[0].attack_frame = 0;
             self->slots[0].unk_2C[1] = 1;
-            self->slots[0].state = 5;
+            self->slots[0].state = ChickenFestivalSlot::ATTACKING;
 
             self->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
         }
@@ -2694,15 +2695,15 @@ u16 ChickenFestivalMinigameCore::GetSpriteAnimationIndex(i32 kind, u32 index, u3
     u16 animation = 0;
     switch (kind) {
     case 0:
-        animation = gUnk_080BB890FirstValues[index];
+        animation = gChickenFestivalArenaAnimations[index];
         break;
     case 1:
         if (index != 0)
             index += round_index;
-        animation = gUnk_080BB890TableValues[index][frame];
+        animation = gChickenFestivalRoundAnimations[index][frame];
         break;
     case 2:
-        animation = gUnk_080BB890LastValues[frame];
+        animation = gChickenFestivalMatchAnimations[frame];
         break;
     }
     return animation;
@@ -2984,14 +2985,14 @@ SceneTransitionOwner ChickenFestivalMinigameScene::Run()
 // The native Chicken Festival code selects a row with a twelve-byte stride,
 // then adds one of these four byte offsets to the selected u16 value.  JP
 // places the table at a two-byte (rather than four-byte) boundary.
-u16 const gUnk_HarvestSpriteMiniGameChickenFestivalValues[4][6] ALIGN(2) = {
+u16 const gChickenFestivalParticipantAnimations[4][6] ALIGN(2) = {
     { 0x074C, 0x0750, 0x0754, 0x0758, 0x075C, 0x0760 },
     { 0x071A, 0x071E, 0x0722, 0x0726, 0x072A, 0x072E },
     { 0x0733, 0x0737, 0x073B, 0x073F, 0x0743, 0x0747 },
     { 0x0701, 0x0705, 0x0709, 0x070D, 0x0711, 0x0715 },
 };
 
-u8 const gUnk_HarvestSpriteMiniGameChickenFestivalOffsets[4] = {
+u8 const gChickenFestivalDirectionOffsets[4] = {
     1, 3, 0, 2,
 };
 
@@ -3011,16 +3012,16 @@ ChickenFestivalDecorationPosition const gChickenFestivalArenaDecorationPositions
     {  58,  80 },
 };
 
-u16 const gUnk_080BB890FirstValues[5] ALIGN(2) = {
+u16 const gChickenFestivalArenaAnimations[5] ALIGN(2) = {
     0x09F5, 0x07E4, 0x08FE, 0x023C, 0x0A46,
 };
-u16 const gUnk_080BB890TableValues[4][4] ALIGN(2) = {
+u16 const gChickenFestivalRoundAnimations[4][4] ALIGN(2) = {
     { 0x0192, 0x01CA, 0x019A, 0x01C2 },
     { 0x0665, 0x0661, 0x065D, 0x0665 },
     { 0x0671, 0x066D, 0x0669, 0x0671 },
     { 0x0659, 0x0655, 0x0651, 0x0659 },
 };
-u16 const gUnk_080BB890LastValues[3] ALIGN(2) = {
+u16 const gChickenFestivalMatchAnimations[3] ALIGN(2) = {
     0x0216, 0x0222, 0,
 };
 
