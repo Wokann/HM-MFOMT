@@ -8,7 +8,7 @@
 #include "constants/tools.h"
 #include "constants/weather.h"
 #include <algorithm>
-#include "hardware_blend.hh"
+#include "world_palette_tint.hh"
 #include "resource_archive.hh"
 #include "calendar.hh"
 #include "map_terrain.hh"
@@ -1091,50 +1091,21 @@ EC void ApplySavedWorldMapPaletteTint(GameSceneSavedMap * map, i32 period, u32 b
         bad_weather = true;
 
     IndexedResourcePaletteBank fill;
-    u32 index;
-    IndexedResourcePaletteBank * bank;
-
-// Scale the buffer index before forming the palette table address.
-// Capture the weights after loading the bank, before filling the tint colors.
-#define TINT_SAVED_MAP(tint_weight, map_weight, tint_color) \
-    { \
-        u32 offset = buffer_index * sizeof(*map->time_palette_buffers); \
-        IndexedResourcePaletteBank ** buffers = map->time_palette_buffers; \
-        IndexedResourcePaletteBank ** slot = reinterpret_cast<IndexedResourcePaletteBank **>( \
-            reinterpret_cast<u8 *>(buffers) + offset); \
-        Rgb5BlendWeights weights; \
-        u32 second = (map_weight); \
-        weights.Set(tint_weight, second); \
-        IndexedResourcePaletteBank * start = *slot; \
-        Rgb5BlendWeights const & active = weights; \
-        u32 color = (tint_color); \
-        std::fill(fill.colors, fill.colors + ARRAY_COUNT(fill.colors), color); \
-        index = 0; \
-        bank = start; \
-        u32 limit; \
-        do { \
-            BlendRgb5PaletteBank(bank->colors, fill.colors, bank->colors, active); \
-            ++bank; \
-            ++index; \
-            limit = GameSceneWorldMap::TIME_PALETTE_BANK_COUNT; \
-        } while (index < limit); \
-    }
 
     if (bad_weather) {
-        TINT_SAVED_MAP(10, 20, RGB(14, 13, 12));
+        TINT_SAVED_MAP(map->time_palette_buffers, buffer_index, fill, 10, 20, RGB(14, 13, 12));
         return;
     }
 
     if (time_tint) {
         switch (period) {
         case TIME_OF_DAY_PERIOD_MORNING:
-            // The morning green channel reuses the shifted map weight (21 + 1).
-            TINT_SAVED_MAP(9, 21, (second << 5) + RGB(3, 1, 0));
+            TINT_SAVED_MAP(map->time_palette_buffers, buffer_index, fill, 9, 21, RGB(3, 22, 0));
             break;
         case TIME_OF_DAY_PERIOD_AFTERNOON:
             break;
         case TIME_OF_DAY_PERIOD_EVENING:
-            TINT_SAVED_MAP(3, 27, RGB(31, 0, 0));
+            TINT_SAVED_MAP(map->time_palette_buffers, buffer_index, fill, 3, 27, RGB(31, 0, 0));
             break;
         }
     }
@@ -1143,17 +1114,15 @@ EC void ApplySavedWorldMapPaletteTint(GameSceneSavedMap * map, i32 period, u32 b
     if (season_tint) {
         switch (season) {
         case SEASON_SPRING:
-            TINT_SAVED_MAP(4, 26, RGB(31, 30, 0));
+            TINT_SAVED_MAP(map->time_palette_buffers, buffer_index, fill, 4, 26, RGB(31, 30, 0));
             break;
         case SEASON_SUMMER:
             break;
         case SEASON_FALL:
-            TINT_SAVED_MAP(4, 26, RGB(31, 12, 21));
+            TINT_SAVED_MAP(map->time_palette_buffers, buffer_index, fill, 4, 26, RGB(31, 12, 21));
             break;
         }
     }
-
-#undef TINT_SAVED_MAP
 }
 
 EC void RefreshMineCellTiles(GameSceneWorldMap * map, u32 x, u32 y,

@@ -12,7 +12,7 @@
 #include <new>
 #include <iterator>
 #include <string.h>
-#include "hardware_blend.hh"
+#include "world_palette_tint.hh"
 #include "hardware_manager.hh"
 #include "hardware_dma.hh"
 #include "hardware_dma_queue.hh"
@@ -956,41 +956,6 @@ static inline void FillTransitionTint(u16 * first, u16 * last, u32 const & color
         } while (0);
 }
 
-// RGB(0, 9, 8), with the green component built before adding blue.
-#define EVENING_TINT_COLOR \
-    ({ \
-        u32 channel = 8; \
-        u32 green = RGB(0, channel, 0) | RGB(0, 1, 0); \
-        green | RGB(0, 0, channel); \
-    })
-
-// Keep a reference to the packed fields across the fill to avoid another copy.
-#define TINT_WORLD_BANK(DEST, SOURCE, FIRST, SECOND, COLOR, FILL) \
-    do { \
-        Rgb5BlendWeights weights; \
-        weights.Set(FIRST, SECOND); \
-        u16 * destination = (DEST); \
-        Rgb5BlendWeights const & packed_weights = weights; \
-        FILL(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), (COLOR)); \
-        BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, packed_weights); \
-    } while (0)
-
-// Keep the rain color in r6 across the fill. Its zero upper half delays
-// loading the weights address without moving the pointer.
-#define TINT_RAIN_BANK(SOURCE) \
-    do { \
-        Rgb5BlendWeights weights; \
-        weights.Set(10, 20); \
-        u16 * destination = (SOURCE)->transition_palettes[0].colors; \
-        Rgb5BlendWeights const * packed_weights = &weights; \
-        u32 rain; \
-        THUMB_REGISTER_SCOPE(4, rain = RGB(18, 17, 26)); \
-        u32 const color = rain; \
-        std::fill(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), color); \
-        packed_weights += (static_cast<u16>(rain) >> 16); \
-        BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, *packed_weights); \
-    } while (0)
-
 EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minute, u8 force)
 {
     IndexedResourcePaletteBank tint;
@@ -1053,12 +1018,12 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                     u32 const color = RGB(9, 9, 9);
                     std::fill(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), color);
                     BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, packed_weights);
-                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                    TINT_WORLD_BANK(tint, NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 9, 21, RGB(10, 29, 6), FillTransitionTint);
                     break;
                 }
                 case TIME_OF_DAY_PERIOD_MORNING:
-                    TINT_WORLD_BANK(resource->transition_palettes[0].colors,
+                    TINT_WORLD_BANK(tint, resource->transition_palettes[0].colors,
                         resource, 9, 21, RGB(10, 29, 6), FillTransitionTint);
                     {
                         IndexedResourcePaletteBank * next;
@@ -1073,8 +1038,8 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                 case TIME_OF_DAY_PERIOD_AFTERNOON: {
                     void const * const source = &resource->base_palette;
                     memcpy(&resource->transition_palettes[0], source, sizeof(resource->base_palette));
-                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
-                        resource, 3, 27, EVENING_TINT_COLOR, std::fill);
+                    TINT_WORLD_BANK(tint, NextSpritePaletteBank(resource->transition_palettes)->colors,
+                        resource, 3, 27, WORLD_EVENING_TINT_COLOR, std::fill);
                     break;
                 }
                 case TIME_OF_DAY_PERIOD_EVENING:
@@ -1084,7 +1049,7 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                         weights.Set(3, 27);
                         u16 * destination = resource->transition_palettes[0].colors;
                         Rgb5BlendWeights const & packed_weights = weights;
-                        u32 const & color = EVENING_TINT_COLOR;
+                        u32 const & color = WORLD_EVENING_TINT_COLOR;
                         u16 * first = tint.colors;
                         u16 * last;
                         // Retain the end address across the first blend.
@@ -1093,7 +1058,7 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                             *first = color;
                         BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, packed_weights);
                     } while (0);
-                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                    TINT_WORLD_BANK(tint, NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 10, 20, RGB(9, 9, 9), FillTransitionTint);
                     break;
                 }
@@ -1104,27 +1069,27 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                 case TIME_OF_DAY_PERIOD_NIGHT:
                     // Retain the first destination while preparing the second bank.
                     do {
-                        TINT_WORLD_BANK(resource->transition_palettes[0].colors,
+                        TINT_WORLD_BANK(tint, resource->transition_palettes[0].colors,
                             resource, 10, 20, RGB(9, 9, 9), std::fill);
                     } while (0);
-                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                    TINT_WORLD_BANK(tint, NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 10, 20, RGB(18, 17, 26), FillTransitionTint);
                     break;
                 // Morning and afternoon use the same colors but have distinct bank slots on the stack.
                 case TIME_OF_DAY_PERIOD_MORNING:
-                    TINT_RAIN_BANK(resource);
-                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                    TINT_RAIN_BANK(tint, resource);
+                    TINT_WORLD_BANK(tint, NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 10, 20, RGB(18, 17, 26), FillTransitionTint);
                     break;
                 case TIME_OF_DAY_PERIOD_AFTERNOON:
-                    TINT_RAIN_BANK(resource);
-                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                    TINT_RAIN_BANK(tint, resource);
+                    TINT_WORLD_BANK(tint, NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 10, 20, RGB(18, 17, 26), FillTransitionTint);
                     break;
                 case TIME_OF_DAY_PERIOD_EVENING:
-                    TINT_WORLD_BANK(resource->transition_palettes[0].colors,
+                    TINT_WORLD_BANK(tint, resource->transition_palettes[0].colors,
                         resource, 10, 20, RGB(18, 17, 26), std::fill);
-                    TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
+                    TINT_WORLD_BANK(tint, NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 10, 20, RGB(9, 9, 9), FillTransitionTint);
                     break;
                 }
@@ -1152,9 +1117,6 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
         }
     }
 }
-
-#undef EVENING_TINT_COLOR
-#undef TINT_RAIN_BANK
 
 
 EC TimeOfDayPeriod GetWorldTimeOfDayPeriod(GameSceneWorld &, u32 hour)
@@ -1810,10 +1772,10 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                 switch (period)
                 {
                     case TIME_OF_DAY_PERIOD_NIGHT:
-                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                        TINT_WORLD_BANK(tint, palette->transition_palettes[0].colors, palette,
                                         10, 20, RGB(9, 9, 9), std::fill);
                         do {
-                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                            TINT_WORLD_BANK(tint, NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
                                 9, 21, RGB(10, 29, 6), std::fill);
                         } while (0);
                         break;
@@ -1874,7 +1836,7 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                         BlendRgb5PaletteBank(
                             destination, tint.colors, palette->base_palette.colors, packed_weights);
                         do {
-                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                            TINT_WORLD_BANK(tint, NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
                                 10, 20, RGB(9, 9, 9), std::fill);
                         } while (0);
                         break;
@@ -1887,34 +1849,34 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                 switch (period)
                 {
                     case TIME_OF_DAY_PERIOD_NIGHT:
-                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                        TINT_WORLD_BANK(tint, palette->transition_palettes[0].colors, palette,
                                         10, 20, RGB(9, 9, 9), std::fill);
                         do {
-                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                            TINT_WORLD_BANK(tint, NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
                                 10, 20, RGB(18, 17, 26), std::fill);
                         } while (0);
                         break;
                     case TIME_OF_DAY_PERIOD_MORNING:
-                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                        TINT_WORLD_BANK(tint, palette->transition_palettes[0].colors, palette,
                                         10, 20, RGB(18, 17, 26), std::fill);
                         do {
-                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                            TINT_WORLD_BANK(tint, NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
                                 10, 20, RGB(18, 17, 26), std::fill);
                         } while (0);
                         break;
                     case TIME_OF_DAY_PERIOD_AFTERNOON:
-                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                        TINT_WORLD_BANK(tint, palette->transition_palettes[0].colors, palette,
                                         10, 20, RGB(18, 17, 26), std::fill);
                         do {
-                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                            TINT_WORLD_BANK(tint, NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
                                 10, 20, RGB(18, 17, 26), std::fill);
                         } while (0);
                         break;
                     case TIME_OF_DAY_PERIOD_EVENING:
-                        TINT_WORLD_BANK(palette->transition_palettes[0].colors, palette,
+                        TINT_WORLD_BANK(tint, palette->transition_palettes[0].colors, palette,
                                         10, 20, RGB(18, 17, 26), std::fill);
                         do {
-                            TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
+                            TINT_WORLD_BANK(tint, NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
                                 10, 20, RGB(9, 9, 9), std::fill);
                         } while (0);
                         break;
@@ -1940,8 +1902,6 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
         MakeSpritePaletteBlendWeights(first_weight, second_weight));
     output_resource->palette_dirty = true;
 }
-
-#undef TINT_WORLD_BANK
 
 void GameSceneWorld::QueueDogBallRemoval(u8 missing_terrain)
 {
