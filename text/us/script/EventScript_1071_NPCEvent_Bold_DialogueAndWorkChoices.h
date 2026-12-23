@@ -59,7 +59,7 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_AdultAnimalResponsePart2[]
     "of it...It just surprised \r\n"
     "me, budum...{Press}";
 
-const char gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryGiftResponse[] =
+const char gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryOrCosmeticGiftResponse_2[] =
     "Thanks much!\r\n"
     "Is this really for me, budum?{Press}";
 
@@ -209,7 +209,7 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptWateringFor1Week[] =
     "Okay. I'll water your\r\n"
     "crops for 1 week.{Press}";
 
-const char gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestOrAnimalCareDurationPrompt[] =
+const char gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestDurationPrompt[] =
     "For how long?{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptHarvestingFor1Day[] =

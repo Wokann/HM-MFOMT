@@ -1,4 +1,4 @@
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyHowAreYouDoingWorking[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_IntroductionAndShippingPickupExplanation[] =
     "Hey, how are you doing?\r\n"
     "Working hard?{Press}\p"
     "I'm Zack. I'm the\r\n"
@@ -7,7 +7,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyHowAreYouDoingWorking
     "to pick up your shipment\r\n"
     "except on holidays.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyPlayerYouKnowMyBirthday[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BirthdayGiftResponse[] =
     "Hey, {Player}!\r\n"
     "You know my birthday?\r\n"
     "You made my day!{Press}";
@@ -61,7 +61,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_ThanksgivingGiftResponse
     "Hey, thanks. I wish it\r\n"
     "were from her...{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyIKnowICanTell[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_TeachesFriedNoodlesRecipeAfterAcceptedGift[] =
     "Hey, I know! I can tell\r\n"
     "you have to make fried\r\n"
     "noodles.{Press}\p"
@@ -71,7 +71,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyIKnowICanTell[] =
     "You can also put eggs and\r\n"
     "vegetables if you want.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_ImJealousOfYouSomeoneI[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_CommentsOnBlueFeatherAndUnrequitedLove[] =
     "I'm jealous of you.\r\n"
     "Someone I wanted to marry\r\n"
     "married someone else...{Press}\p"
@@ -115,34 +115,34 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_INeverEvenDreamedThatYou
     "you would marry Won.\r\n"
     "Ha ha ha!{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_YoWhatsUpHowsWork[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_ZackHouseLowFriendshipFirstConversation[] =
     "Yo, what's up?\r\n"
     "How's work?{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_DoYourBestToShipAs[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_ZackHouseLowFriendshipRepeatConversation[] =
     "Do your best to ship as\r\n"
     "much as you can.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_ShippingBusinessIsPrettyInteresting[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_ZackHouseHighFriendshipFirstConversation[] =
     "Shipping business is\r\n"
     "pretty interesting.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_IMeetLotsOfPeopleThough[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_ZackHouseHighFriendshipRepeatConversation[] =
     "I meet lots of people\r\n"
     "though my job.{Press}\r\n"
     "I love talking to many\r\n"
     "different people.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_HowIsYourWorkAreYou[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation[] =
     "How is your work?\r\n"
     "Are you doing well?{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_IllComeByAround5PMSo[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketLowFriendshipRepeatConversation_ExplainsPickupTime[] =
     "I'll come by around 5PM,\r\n"
     "so make sure you ship a\r\n"
     "lot of stuff.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_PlayerItsASecretButThere[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation_RevealsUnrequitedLove[] =
     "{Player}, it's a\r\n"
     "secret, but there is\r\n"
     "someone I love...{Press}\p"
@@ -159,50 +159,50 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorDaytimeLowFriends
     "Hey, {Player}.\r\n"
     "Don't work too hard.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentCheck[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting[] =
     "How is today's \r\n"
     "shipment? Good?{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_GoodWorkSeeYouTomorrow[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningLowFriendshipFarewell[] =
     "Good work.\r\n"
     "See you tomorrow.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyPlayerAreYouDoneFor[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell[] =
     "Hey, {Player}.\r\n"
     "Are you done for the day?{Press}\p"
     "Hmmm, I can see you're\r\n"
     "working hard everyday.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_YoPlayerICameToDeliver[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipFirstConversation_ExplainsOreShipment[] =
     "Yo, {Player}.\r\n"
     "I came to deliver the\r\n"
     "ores to Saibara.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FinishedProductsSellBetterThanRaw[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipRepeatConversation_RecommendsProcessedOre[] =
     "Finished products sell\r\n"
     "better than raw materials.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_YoPlayerIsItInconsiderateTo[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversation_AsksAboutSurpriseGifts[] =
     "Yo, {Player}.{Press}\p"
     "Is it inconsiderate to\r\n"
     "give a present to someone\r\n"
     "out of the blue?{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_MmmNeverMindForgetWhatI[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipRepeatConversation_WithdrawsGiftQuestion[] =
     "Mmm...\r\n"
     "Never mind.\r\n"
     "Forget what I asked.{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OneTwoThreeWhatTimeIs[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_PlansPickupRoute[] =
     "One, two, three...\r\n"
     "What time is it? Five.\r\n"
     "Six, seven... Huh?{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_PlayerPleaseDontConfuseMe[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_RemindsPlayerHeIsWorking[] =
     "{Player}, please\r\n"
     "don't confuse me!{Press}";
 
-const char gText_NPCEvent_Zack_DialogueAndGiftResponses_YoHowsWorkImCountingOn[] =
+const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipmentGreeting[] =
     "Yo, how's work?\r\n"
     "I'm counting on you.{Press}";
 

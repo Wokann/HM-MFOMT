@@ -199,7 +199,7 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptWateringFor1Week[] =
     "わかったの。\r\n"
     "水やりを１週間やるの。{Press}";
 
-const char gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestOrAnimalCareDurationPrompt[] =
+const char gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestDurationPrompt[] =
     "収穫を何日やればいいの？{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptHarvestingFor1Day[] =

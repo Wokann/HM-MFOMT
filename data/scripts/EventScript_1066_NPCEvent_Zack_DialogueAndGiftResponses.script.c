@@ -15,7 +15,7 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
     if (HasMetNpc(ENTITY_ZACK) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyHowAreYouDoingWorking);
+        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_IntroductionAndShippingPickupExplanation);
         MarkNpcSpokenTo(ENTITY_ZACK);
     }
     else
@@ -380,7 +380,7 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_ZACK))
             {
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyPlayerYouKnowMyBirthday);
+                ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_BirthdayGiftResponse);
             }
             else
             {
@@ -522,7 +522,7 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
             if (VarGet(VAR_RECIPE_LEARNED_FROM_ZACK) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_ZACK) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyIKnowICanTell);
+                ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_TeachesFriedNoodlesRecipeAfterAcceptedGift);
                 VarSet(VAR_RECIPE_LEARNED_FROM_ZACK, TRUE);
             }
             CloseTalkWindow();
@@ -540,7 +540,7 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_ImJealousOfYouSomeoneI);
+                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_CommentsOnBlueFeatherAndUnrequitedLove);
                         break;
                 }
             }
@@ -591,12 +591,12 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_ZACK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_YoWhatsUpHowsWork);
+                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_ZackHouseLowFriendshipFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_DoYourBestToShipAs);
+                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_ZackHouseLowFriendshipRepeatConversation);
                                     }
                                 }
                                 else
@@ -606,11 +606,11 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
                                         if (WasNpcSpokenToJustNow(ENTITY_ZACK) == FALSE)
                                         {
-                                            ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_ShippingBusinessIsPrettyInteresting);
+                                            ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_ZackHouseHighFriendshipFirstConversation);
                                         }
                                         else
                                         {
-                                            ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_IMeetLotsOfPeopleThough);
+                                            ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_ZackHouseHighFriendshipRepeatConversation);
                                         }
                                     }
                                 }
@@ -622,12 +622,12 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_ZACK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_HowIsYourWorkAreYou);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_IllComeByAround5PMSo);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketLowFriendshipRepeatConversation_ExplainsPickupTime);
                                 }
                             }
                             else
@@ -635,7 +635,7 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_ZACK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_PlayerItsASecretButThere);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation_RevealsUnrequitedLove);
                                 }
                                 else
                                 {
@@ -657,7 +657,7 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentCheck);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting);
                                 }
                             }
                             else
@@ -665,12 +665,12 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                 if (GetNpcFriendship(ENTITY_ZACK) <= 100)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_GoodWorkSeeYouTomorrow);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningLowFriendshipFarewell);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyPlayerAreYouDoneFor);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell);
                                 }
                             }
                             break;
@@ -680,12 +680,12 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_ZACK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_YoPlayerICameToDeliver);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipFirstConversation_ExplainsOreShipment);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_FinishedProductsSellBetterThanRaw);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipRepeatConversation_RecommendsProcessedOre);
                                 }
                             }
                             else
@@ -693,12 +693,12 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_ZACK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_YoPlayerIsItInconsiderateTo);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversation_AsksAboutSurpriseGifts);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_AFRAID);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_MmmNeverMindForgetWhatI);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipRepeatConversation_WithdrawsGiftQuestion);
                                 }
                             }
                             break;
@@ -708,12 +708,12 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                 if (GetNpcFriendship(ENTITY_ZACK) <= 100)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_GoodWorkSeeYouTomorrow);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningLowFriendshipFarewell);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_HeyPlayerAreYouDoneFor);
+                                    ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell);
                                 }
                             }
                             else
@@ -724,17 +724,17 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
 #if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmDaytimeLowFriendshipShipmentCheck);
+                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipShipmentGreeting);
 #elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentCheck);
+                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting);
 #endif
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_OneTwoThreeWhatTimeIs);
+                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_PlansPickupRoute);
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
-                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_PlayerPleaseDontConfuseMe);
+                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_RemindsPlayerHeIsWorking);
                                     }
                                 }
                                 else
@@ -742,7 +742,7 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_ZACK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_YoHowsWorkImCountingOn);
+                                        ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipmentGreeting);
                                     }
                                     else
                                     {

@@ -778,7 +778,7 @@ void EventScript_1074_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             break;
                                         case CHOICE_OPTION_2:
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestOrAnimalCareDurationPrompt);
+                                            ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestDurationPrompt);
                                             CloseTalkWindow();
                                             OpenTalkWindow();
                                             var_3 = Show3TalkChoices(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskDuration1DayChoice, gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskDuration3DaysChoice, gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskDuration1WeekChoice);
@@ -809,7 +809,7 @@ void EventScript_1074_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
 #if defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareDurationPrompt);
 #elif defined(REGION_US)
-                                            ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestOrAnimalCareDurationPrompt);
+                                            ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestDurationPrompt);
 #endif
                                             CloseTalkWindow();
                                             OpenTalkWindow();

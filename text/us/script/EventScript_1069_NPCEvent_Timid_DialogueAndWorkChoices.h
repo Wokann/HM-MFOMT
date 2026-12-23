@@ -127,7 +127,7 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151Plu
     "I'd be willing to do a \r\n"
     "favor for you, budum.{Press}";
 
-const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringLowFriendshipRepeatConversationLongSilentPause[] =
+const char gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause_2[] =
     "............................{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationTiredFromWork[] =
@@ -196,7 +196,7 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptWateringFor1Week[] 
     "Okay. I'll water your\r\n"
     "crops for 1 week.{Press}";
 
-const char gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestOrAnimalCareDurationPrompt[] =
+const char gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestDurationPrompt[] =
     "For how long?{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor1Day[] =

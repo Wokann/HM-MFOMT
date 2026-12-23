@@ -461,7 +461,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
 #if defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryOrCosmeticGiftResponse);
 #elif defined(REGION_US)
-                            ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryOrCosmeticGiftResponse_2);
 #endif
                             break;
                         case HARVEST_SPRITE_INTERACTION_COSMETIC:
@@ -786,7 +786,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                                             break;
                                         case CHOICE_OPTION_2:
                                             SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestOrAnimalCareDurationPrompt);
+                                            ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestDurationPrompt);
                                             CloseTalkWindow();
                                             OpenTalkWindow();
                                             var_3 = Show3TalkChoices(gText_NPCEvent_Bold_DialogueAndWorkChoices_TaskDuration1DayChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_TaskDuration3DaysChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_TaskDuration1WeekChoice);
@@ -817,7 +817,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
 #if defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AnimalCareDurationPrompt);
 #elif defined(REGION_US)
-                                            ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestOrAnimalCareDurationPrompt);
+                                            ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestDurationPrompt);
 #endif
                                             CloseTalkWindow();
                                             OpenTalkWindow();

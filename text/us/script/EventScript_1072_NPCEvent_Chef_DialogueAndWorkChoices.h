@@ -226,7 +226,7 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptWateringFor1Week[] =
     "Okay. I'll water your\r\n"
     "crops for 1 week.{Press}";
 
-const char gText_NPCEvent_Chef_DialogueAndWorkChoices_HarvestOrAnimalCareDurationPrompt[] =
+const char gText_NPCEvent_Chef_DialogueAndWorkChoices_HarvestDurationPrompt[] =
     "For how long?{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor1Day[] =
