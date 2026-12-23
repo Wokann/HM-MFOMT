@@ -74,7 +74,7 @@ extern void ply_xswee(struct MusicPlayer *, struct MusicPlayerTrack *);
 SECTION(".bss") ALIGN(4) u8 SoundMainRam[0x400] = { 0 };
 
 EWRAM_DATA struct SoundInfo gSoundInfo = { 0 };
-EWRAM_DATA MPlayFunc gMPlayJumpTable[36] = { 0 };
+EWRAM_DATA MPlayFunc gMPlayJumpTable[MPLAY_JUMP_COUNT] = { 0 };
 EWRAM_DATA struct CgbChannel gCgbChans[4] = { 0 };
 EWRAM_DATA struct MusicPlayer gMusicPlayerA = { 0 };
 EWRAM_DATA struct MusicPlayer gMusicPlayerB = { 0 };
@@ -86,7 +86,7 @@ EWRAM_DATA struct MusicPlayer gMusicPlayerD = { 0 };
 // The driver copies this ROM template into gMPlayJumpTable during sound
 // initialization.  These are deliberately ordinary C function pointers so
 // the linker retains the original per-region Thumb relocations.
-MPlayFunc const gMPlayJumpTableTemplate[] = {
+MPlayFunc const gMPlayJumpTableTemplate[MPLAY_JUMP_COUNT] = {
     ply_fine,
     ply_goto,
     ply_patt,
@@ -467,15 +467,15 @@ void MPlayExtender(struct CgbChannel * cgb_channels)
 
     sound_info->ident++;
 
-    gMPlayJumpTable[8] = ply_memacc;
-    gMPlayJumpTable[17] = ply_lfos;
-    gMPlayJumpTable[19] = ply_mod;
-    gMPlayJumpTable[28] = ply_xcmd;
-    gMPlayJumpTable[29] = ply_endtie;
-    gMPlayJumpTable[30] = SampleFreqSet;
-    gMPlayJumpTable[31] = TrackStop;
-    gMPlayJumpTable[32] = FadeOutBody;
-    gMPlayJumpTable[33] = TrkVolPitSet;
+    gMPlayJumpTable[MPLAY_JUMP_MEMACC] = ply_memacc;
+    gMPlayJumpTable[MPLAY_JUMP_LFOS] = ply_lfos;
+    gMPlayJumpTable[MPLAY_JUMP_MOD] = ply_mod;
+    gMPlayJumpTable[MPLAY_JUMP_XCMD] = ply_xcmd;
+    gMPlayJumpTable[MPLAY_JUMP_EOT] = ply_endtie;
+    gMPlayJumpTable[MPLAY_JUMP_SAMPLE_FREQ_SET] = SampleFreqSet;
+    gMPlayJumpTable[MPLAY_JUMP_TRACK_STOP] = TrackStop;
+    gMPlayJumpTable[MPLAY_JUMP_FADE_OUT] = FadeOutBody;
+    gMPlayJumpTable[MPLAY_JUMP_VOL_PIT_SET] = TrkVolPitSet;
 
     sound_info->cgb_channels = cgb_channels;
     sound_info->cgb_sound_func = CgbSound;
@@ -504,13 +504,13 @@ void MusicPlayerJumpTableCopy(void)
 
 void ClearChain(void * x)
 {
-    void (*func)(void *) = *(gMPlayJumpTable + 34);
+    void (*func)(void *) = *(gMPlayJumpTable + MPLAY_JUMP_CLEAR_CHAIN);
     func(x);
 }
 
 void Clear64byte(void * x)
 {
-    void (*func)(void *) = *(gMPlayJumpTable + 35);
+    void (*func)(void *) = *(gMPlayJumpTable + MPLAY_JUMP_CLEAR_64_BYTES);
     func(x);
 }
 
@@ -1588,12 +1588,6 @@ void ply_memacc(struct MusicPlayer * music_player, struct MusicPlayerTrack * tra
     u8 * addr;
     u8 data;
 
-#define MEMACC_COND_JUMP(cond)                                                                                                                                 \
-    if (cond)                                                                                                                                                  \
-        goto cond_true;                                                                                                                                        \
-    else                                                                                                                                                       \
-        goto cond_false;
-
     op = *track->cmd_ptr;
     track->cmd_ptr++;
 
@@ -1605,75 +1599,58 @@ void ply_memacc(struct MusicPlayer * music_player, struct MusicPlayerTrack * tra
 
     switch (op)
     {
-        case 0:
+        case MPLAY_MEM_SET_IMMEDIATE:
             *addr = data;
             return;
-        case 1:
+        case MPLAY_MEM_ADD_IMMEDIATE:
             *addr += data;
             return;
-        case 2:
+        case MPLAY_MEM_SUB_IMMEDIATE:
             *addr -= data;
             return;
-        case 3:
+        case MPLAY_MEM_SET_MEMORY:
             *addr = music_player->mem_acc_area[data];
             return;
-        case 4:
+        case MPLAY_MEM_ADD_MEMORY:
             *addr += music_player->mem_acc_area[data];
             return;
-        case 5:
+        case MPLAY_MEM_SUB_MEMORY:
             *addr -= music_player->mem_acc_area[data];
             return;
-        case 6:
-            MEMACC_COND_JUMP(*addr == data)
-            return;
-        case 7:
-            MEMACC_COND_JUMP(*addr != data)
-            return;
-        case 8:
-            MEMACC_COND_JUMP(*addr > data)
-            return;
-        case 9:
-            MEMACC_COND_JUMP(*addr >= data)
-            return;
-        case 10:
-            MEMACC_COND_JUMP(*addr <= data)
-            return;
-        case 11:
-            MEMACC_COND_JUMP(*addr < data)
-            return;
-        case 12:
-            MEMACC_COND_JUMP(*addr == music_player->mem_acc_area[data])
-            return;
-        case 13:
-            MEMACC_COND_JUMP(*addr != music_player->mem_acc_area[data])
-            return;
-        case 14:
-            MEMACC_COND_JUMP(*addr > music_player->mem_acc_area[data])
-            return;
-        case 15:
-            MEMACC_COND_JUMP(*addr >= music_player->mem_acc_area[data])
-            return;
-        case 16:
-            MEMACC_COND_JUMP(*addr <= music_player->mem_acc_area[data])
-            return;
-        case 17:
-            MEMACC_COND_JUMP(*addr < music_player->mem_acc_area[data])
-            return;
+        case MPLAY_MEM_BEQ_IMMEDIATE:
+            MPLAY_MEM_BRANCH(*addr == data, jump, skip);
+        case MPLAY_MEM_BNE_IMMEDIATE:
+            MPLAY_MEM_BRANCH(*addr != data, jump, skip);
+        case MPLAY_MEM_BHI_IMMEDIATE:
+            MPLAY_MEM_BRANCH(*addr > data, jump, skip);
+        case MPLAY_MEM_BHS_IMMEDIATE:
+            MPLAY_MEM_BRANCH(*addr >= data, jump, skip);
+        case MPLAY_MEM_BLS_IMMEDIATE:
+            MPLAY_MEM_BRANCH(*addr <= data, jump, skip);
+        case MPLAY_MEM_BLO_IMMEDIATE:
+            MPLAY_MEM_BRANCH(*addr < data, jump, skip);
+        case MPLAY_MEM_BEQ_MEMORY:
+            MPLAY_MEM_BRANCH(*addr == music_player->mem_acc_area[data], jump, skip);
+        case MPLAY_MEM_BNE_MEMORY:
+            MPLAY_MEM_BRANCH(*addr != music_player->mem_acc_area[data], jump, skip);
+        case MPLAY_MEM_BHI_MEMORY:
+            MPLAY_MEM_BRANCH(*addr > music_player->mem_acc_area[data], jump, skip);
+        case MPLAY_MEM_BHS_MEMORY:
+            MPLAY_MEM_BRANCH(*addr >= music_player->mem_acc_area[data], jump, skip);
+        case MPLAY_MEM_BLS_MEMORY:
+            MPLAY_MEM_BRANCH(*addr <= music_player->mem_acc_area[data], jump, skip);
+        case MPLAY_MEM_BLO_MEMORY:
+            MPLAY_MEM_BRANCH(*addr < music_player->mem_acc_area[data], jump, skip);
         default:
             return;
     }
 
-cond_true:
-{
-    // *& is required for matching
-    (*(gMPlayJumpTable + 1))(music_player, track);
+jump:
+    (*(gMPlayJumpTable + MPLAY_JUMP_GOTO))(music_player, track);
     return;
-}
 
-cond_false:
+skip:
     track->cmd_ptr += 4;
-
-#undef MEMACC_COND_JUMP
 }
 
 void ply_xcmd(struct MusicPlayer * music_player, struct MusicPlayerTrack * track)
@@ -1686,16 +1663,8 @@ void ply_xcmd(struct MusicPlayer * music_player, struct MusicPlayerTrack * track
 
 void ply_xxx(struct MusicPlayer * music_player, struct MusicPlayerTrack * track)
 {
-    gMPlayJumpTable[0](music_player, track);
+    gMPlayJumpTable[MPLAY_JUMP_FINE](music_player, track);
 }
-
-#define READ_XCMD_BYTE(var, n)                                                                                                                                 \
-    {                                                                                                                                                          \
-        u32 byte = track->cmd_ptr[(n)];                                                                                                                        \
-        byte <<= n * 8;                                                                                                                                        \
-        (var) &= ~(0xFF << (n * 8));                                                                                                                           \
-        (var) |= byte;                                                                                                                                         \
-    }
 
 void ply_xwave(struct MusicPlayer * music_player, struct MusicPlayerTrack * track)
 {
@@ -1705,10 +1674,10 @@ void ply_xwave(struct MusicPlayer * music_player, struct MusicPlayerTrack * trac
     wav = 0;
 #endif
 
-    READ_XCMD_BYTE(wav, 0) // UB: uninitialized variable
-    READ_XCMD_BYTE(wav, 1)
-    READ_XCMD_BYTE(wav, 2)
-    READ_XCMD_BYTE(wav, 3)
+    MPLAY_READ_XCMD_BYTE(track->cmd_ptr, wav, 0) // UB: uninitialized variable
+    MPLAY_READ_XCMD_BYTE(track->cmd_ptr, wav, 1)
+    MPLAY_READ_XCMD_BYTE(track->cmd_ptr, wav, 2)
+    MPLAY_READ_XCMD_BYTE(track->cmd_ptr, wav, 3)
 
     track->tone.wav = (struct WaveData *)wav;
     track->cmd_ptr += 4;
@@ -1767,7 +1736,5 @@ void ply_xswee(struct MusicPlayer * music_player, struct MusicPlayerTrack * trac
     track->tone.pan_sweep = *track->cmd_ptr;
     track->cmd_ptr++;
 }
-
-#undef READ_XCMD_BYTE
 
 void DummyFunc(void) {}

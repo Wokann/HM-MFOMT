@@ -18,6 +18,75 @@ struct MusicPlayer;
 struct MusicPlayerEnt;
 struct SongEnt;
 
+// Jump table slots are offsets from FINE (0xB1), followed by driver callbacks.
+enum MPlayJumpTableSlot {
+    MPLAY_JUMP_FINE = 0,
+    MPLAY_JUMP_GOTO = 1,
+    MPLAY_JUMP_PATT = 2,
+    MPLAY_JUMP_PEND = 3,
+    MPLAY_JUMP_REPT = 4,
+    MPLAY_JUMP_MEMACC = 8,
+    MPLAY_JUMP_PRIO = 9,
+    MPLAY_JUMP_TEMPO = 10,
+    MPLAY_JUMP_KEYSH = 11,
+    MPLAY_JUMP_VOICE = 12,
+    MPLAY_JUMP_VOL = 13,
+    MPLAY_JUMP_PAN = 14,
+    MPLAY_JUMP_BEND = 15,
+    MPLAY_JUMP_BENDR = 16,
+    MPLAY_JUMP_LFOS = 17,
+    MPLAY_JUMP_LFODL = 18,
+    MPLAY_JUMP_MOD = 19,
+    MPLAY_JUMP_MODT = 20,
+    MPLAY_JUMP_TUNE = 23,
+    MPLAY_JUMP_PORT = 27,
+    MPLAY_JUMP_XCMD = 28,
+    MPLAY_JUMP_EOT = 29,
+    MPLAY_JUMP_SAMPLE_FREQ_SET = 30,
+    MPLAY_JUMP_TRACK_STOP = 31,
+    MPLAY_JUMP_FADE_OUT = 32,
+    MPLAY_JUMP_VOL_PIT_SET = 33,
+    MPLAY_JUMP_CLEAR_CHAIN = 34,
+    MPLAY_JUMP_CLEAR_64_BYTES = 35,
+    MPLAY_JUMP_COUNT = 36,
+};
+
+// MEMACC takes an immediate byte or an index into the player memory area.
+enum MPlayMemoryOperation {
+    MPLAY_MEM_SET_IMMEDIATE = 0,
+    MPLAY_MEM_ADD_IMMEDIATE = 1,
+    MPLAY_MEM_SUB_IMMEDIATE = 2,
+    MPLAY_MEM_SET_MEMORY = 3,
+    MPLAY_MEM_ADD_MEMORY = 4,
+    MPLAY_MEM_SUB_MEMORY = 5,
+    MPLAY_MEM_BEQ_IMMEDIATE = 6,
+    MPLAY_MEM_BNE_IMMEDIATE = 7,
+    MPLAY_MEM_BHI_IMMEDIATE = 8,
+    MPLAY_MEM_BHS_IMMEDIATE = 9,
+    MPLAY_MEM_BLS_IMMEDIATE = 10,
+    MPLAY_MEM_BLO_IMMEDIATE = 11,
+    MPLAY_MEM_BEQ_MEMORY = 12,
+    MPLAY_MEM_BNE_MEMORY = 13,
+    MPLAY_MEM_BHI_MEMORY = 14,
+    MPLAY_MEM_BHS_MEMORY = 15,
+    MPLAY_MEM_BLS_MEMORY = 16,
+    MPLAY_MEM_BLO_MEMORY = 17,
+};
+
+#define MPLAY_MEM_BRANCH(condition, taken, skipped) \
+    if (condition) \
+        goto taken; \
+    else \
+        goto skipped
+
+#define MPLAY_READ_XCMD_BYTE(source, value, index) \
+    { \
+        u32 byte = (source)[index]; \
+        byte <<= (index) * 8; \
+        (value) &= ~(0xFFu << ((index) * 8)); \
+        (value) |= byte; \
+    }
+
 typedef void (*MPlayFunc)();
 typedef void (*PlyNoteFunc)(u32, struct MusicPlayer *, struct MusicPlayerTrack *);
 typedef void (*CgbSoundFunc)(void);
@@ -418,7 +487,7 @@ extern struct MusicPlayerTrack gMusicPlayerTrackC[];
 extern struct MusicPlayerTrack gMusicPlayerTrackD[];
 extern struct MusicPlayerTrack gMusicPlayerTrackE[];
 extern struct SoundInfo gSoundInfo;
-extern MPlayFunc gMPlayJumpTable[];
+extern MPlayFunc gMPlayJumpTable[MPLAY_JUMP_COUNT];
 extern struct CgbChannel gCgbChans[];
 extern struct MusicPlayer gMusicPlayerA;
 extern struct MusicPlayer gMusicPlayerB;
