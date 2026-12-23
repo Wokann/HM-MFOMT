@@ -2,6 +2,7 @@
 #include "constants/festivals.h"
 #include "constants/portraits.h"
 #include "constants/songs.h"
+#include "farm_status_graphics.h"
 #include "animal_festival_selection.hh"
 #include "obj_palette_collection.hh"
 #include "game_scene_return.hh"
@@ -16,31 +17,6 @@
 #include "gbaio.h"
 #include "thumb_register_scope.h"
 #include <new>
-
-extern "C" u8 const gAdultChickenIconTiles[];
-extern "C" u16 const gAdultChickenIconPalette[];
-extern "C" u8 const gChickIconTiles[];
-extern "C" u16 const gChickIconPalette[];
-extern "C" u8 const gAdultCowIconTiles[];
-extern "C" u16 const gAdultCowIconPalette[];
-extern "C" u8 const gYoungCowIconTiles[];
-extern "C" u16 const gYoungCowIconPalette[];
-extern "C" u8 const gCalfIconTiles[];
-extern "C" u16 const gCalfIconPalette[];
-extern "C" u8 const gPregnantCowIconTiles[];
-extern "C" u16 const gPregnantCowIconPalette[];
-extern "C" u8 const gAdultSheepIconTiles[];
-extern "C" u16 const gAdultSheepIconPalette[];
-extern "C" u8 const gLambIconTiles[];
-extern "C" u16 const gLambIconPalette[];
-extern "C" u8 const gShearedSheepIconTiles[];
-extern "C" u16 const gShearedSheepIconPalette[];
-extern "C" u8 const gPregnantSheepIconTiles[];
-extern "C" u16 const gPregnantSheepIconPalette[];
-extern "C" u8 const gAnimalFestivalIcon01Tiles[];
-extern "C" u16 const gAnimalFestivalIcon01Palette[];
-extern "C" u8 const gAnimalAffectionHeartIconTiles[];
-extern "C" u16 const gAnimalAffectionHeartIconPalette[];
 
 FestivalAnimalSelectionCore::FestivalAnimalSelectionCore(SceneTransitionOwner next,
     GameStateSaveImage * image, i32 animal_kind)

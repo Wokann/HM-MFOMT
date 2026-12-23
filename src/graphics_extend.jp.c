@@ -1,4 +1,4 @@
-#include "types.h"
+#include "farm_status_graphics.h"
 
 const u8 gFarmStatusRickPortraitTiles[] = INCBIN_U8("graphics/others/farm_status_portraits/rick.4bpp");
 

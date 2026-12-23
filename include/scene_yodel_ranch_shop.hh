@@ -79,13 +79,6 @@ extern char const gText_LivestockShop_SellCow[];
 extern char const gText_LivestockShop_SellSheep[];
 extern LivestockShopCatalogEntry const gLivestockShopCatalog[];
 
-extern u8 const gAdultCowIconTiles[];
-extern u16 const gAdultCowIconPalette[];
-extern u8 const gAdultSheepIconTiles[];
-extern u16 const gAdultSheepIconPalette[];
-extern u8 const gAnimalAffectionHeartIconTiles[];
-extern u16 const gAnimalAffectionHeartIconPalette[];
-
 extern char const gText_LivestockShop_PageBreak[];
 extern char const gText_LivestockShop_StatusSick[];
 extern char const gText_LivestockShop_StatusUnhappy[];

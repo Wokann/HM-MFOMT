@@ -3,6 +3,7 @@
 #include "constants/name_entry.h"
 #include "constants/portraits.h"
 #include "constants/tools.h"
+#include "farm_status_graphics.h"
 #include "game_state.hh"
 #include "money_account.hh"
 #include "rucksack.hh"

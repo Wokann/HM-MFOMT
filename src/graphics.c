@@ -1,3 +1,4 @@
+#include "farm_status_graphics.h"
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 

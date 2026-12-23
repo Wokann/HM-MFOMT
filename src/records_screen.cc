@@ -2,6 +2,7 @@
 #include "constants/food.h"
 #include "constants/tools.h"
 #include "farm_degree.hh"
+#include "farm_status_graphics.h"
 #include "constants/fishing.h"
 #include "constants/products.h"
 #include "records_screen.hh"
@@ -14,22 +15,6 @@
 #include "item.hh"
 
 #include <new>
-
-extern "C" u8 const gAnimalFestivalIcon09Tiles[];
-extern "C" u16 const gAnimalFestivalIcon09Palette[];
-extern "C" u8 const gAdultChickenIconTiles[];
-extern "C" u16 const gAdultChickenIconPalette[];
-extern "C" u8 const gAdultCowIconTiles[];
-extern "C" u16 const gAdultCowIconPalette[];
-extern "C" u8 const gAdultSheepIconTiles[];
-extern "C" u16 const gAdultSheepIconPalette[];
-
-extern "C" u8 const gFarmStatusHarvestGoddessPortraitTiles[];
-extern "C" u16 const gFarmStatusHarvestGoddessPortraitPalette[];
-extern "C" u8 const gFarmStatusRedRingIconTiles[];
-extern "C" u16 const gFarmStatusRedRingIconPalette[];
-extern "C" u8 const gFarmStatusFarmerPortraitTiles[];
-extern "C" u16 const gFarmStatusFarmerPortraitPalette[];
 
 EC void AppendRecordsScreenSpriteRow(RecordsScreenPage * page, i32 x, i32 y,
     u8 const * tiles, u16 const * palette);
@@ -58,7 +43,6 @@ RecordsScreenCore::RecordsScreenCore(GameStateSaveImage * image)
     selected_page = 0;
     SelectPage(pages[0].page);
 }
-
 
 RecordsScreenPage::RecordsScreenPage(ScrollMenu * menu, GameStateSaveImage * image,
     u32 rows, char const * title)
@@ -950,7 +934,6 @@ void RecordsScreenCore::SelectPage(u32 page)
     SetScrollMenuPage(this, selected);
 }
 
-
 void RecordsScreenCore::ChangePage(i32 direction)
 {
     pages[selected_page].scroll_position = GetScrollMenuPosition(this);
@@ -1003,7 +986,6 @@ extern "C" void AppendRecordsScreenMinigameSpriteRow(RecordsScreenPage * page, i
         &gRecordsScreenMinigameTaskResources[index];
     AppendRecordsScreenSpriteRow(page, x, y, pair->tiles, pair->palette);
 }
-
 
 #include FOMT_TEXT_INCLUDE(records_screen.cc)
 

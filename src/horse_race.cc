@@ -1,3 +1,4 @@
+#include "farm_status_graphics.h"
 #include "decimal_text.hh"
 #include "horse_race.hh"
 #include "player_outfit_palettes.h"

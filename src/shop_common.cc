@@ -1,4 +1,5 @@
 #include "constants/songs.h"
+#include "farm_status_graphics.h"
 #include "sprite_oam.h"
 #include "ui_text_window_border.hh"
 #include "horse_race.hh"
@@ -52,7 +53,6 @@ ShopScreenCore::ShopScreenCore(GameStateSaveImage * image)
         item_palettes[slot].Reset();
     }
 }
-
 
 ShopScreenCore::~ShopScreenCore()
 {
@@ -988,7 +988,6 @@ void UpdateShopScreenDisplay(ShopScreenCore * shop)
         DrawShopIndicator(shop, frame, parameters, shop->quantity_up_arrow_tiles);
     }
 }
-
 
 static inline void SetUiVCountCompare(u16 line)
 {

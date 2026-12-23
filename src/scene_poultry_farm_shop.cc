@@ -5,6 +5,7 @@
 #include "constants/name_entry.h"
 #include "constants/portraits.h"
 #include "constants/tools.h"
+#include "farm_status_graphics.h"
 #include "hardware_blend_owner.hh"
 #include "game_scene.hh"
 #include "money_account.hh"
@@ -103,13 +104,6 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
     }
     return tile_row;
 }
-
-extern u8 const gAdultChickenIconTiles[];
-extern u16 const gAdultChickenIconPalette[];
-extern u8 const gAnimalFestivalIcon01Tiles[];
-extern u16 const gAnimalFestivalIcon01Palette[];
-extern u8 const gAnimalAffectionHeartIconTiles[];
-extern u16 const gAnimalAffectionHeartIconPalette[];
 
 u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
 {
