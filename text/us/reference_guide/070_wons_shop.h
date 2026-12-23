@@ -16,8 +16,13 @@ ReferenceGuide gReferenceGuide_WonsShop = {
     " Certain crops grow in ",
     "  different seasons.",
     "",
+#ifdef BUGFIX
+    "·The same Seeds are sold",
+    " in every season.",
+#else
     "·Different Seeds are sold",
     " in specific seasons.",
+#endif
     "",
     "",
     "☆Dog Ball",

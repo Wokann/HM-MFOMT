@@ -37,12 +37,20 @@ ReferenceGuide gReferenceGuide_SeasonalCrops = {
     "",
     "☆Tomato",
     "Days: 2   2    2   3 ",
+#ifdef BUGFIX
+    "Seeds→X→Y→Z→Harvest",
+#else
     "Seeds→X→Y→Z→Flowers",
+#endif
     "Returns to Z after harvest.",
     "",
     "☆Corn",
     "Days: 3   4    4   3 ",
+#ifdef BUGFIX
+    "Seeds→X→Y→Z→Harvest",
+#else
     "Seeds→X→Y→Z→Flowers",
+#endif
     "Returns to Z after harvest.",
     "",
     "☆Pumpkin",
@@ -52,7 +60,11 @@ ReferenceGuide gReferenceGuide_SeasonalCrops = {
     "",
     "☆Pineapple",
     "Days: 5   5    5   5 ",
+#ifdef BUGFIX
+    "Seeds→X→Y→Z→Harvest",
+#else
     "Seeds→X→Y→Z→Flowers",
+#endif
     "Returns to Z after harvest.",
     "",
     "☆Onion",
@@ -77,7 +89,11 @@ ReferenceGuide gReferenceGuide_SeasonalCrops = {
     "",
     "☆Green Pepper",
     "Days: 2   1    2   2 ",
+#ifdef BUGFIX
+    "Seeds→X→Y→Z→Harvest",
+#else
     "Seeds→X→Y→Z→Flowers",
+#endif
     "Returns to Z after harvest.",
     "",
     "☆Carrot",
@@ -91,7 +107,11 @@ ReferenceGuide gReferenceGuide_SeasonalCrops = {
     "Can only harvest once.",
     "",
     "☆Magic Red Flower",
+#ifdef BUGFIX
+    "Days: 3   3    2   2 ",
+#else
     "Days: 3   2    2   2 ",
+#endif
     "Seeds→X→Y→Z→Flowers",
     "Can only harvest once.",
     "",

@@ -5,11 +5,20 @@ ReferenceGuide gReferenceGuide_NGCAWLProfilesPlayer = {
     "Valley. ",
     "<361>",
     "",
+#ifdef BUGFIX
+    "She lives with her husband",
+    "and son.",
+#else
     "He lives with his wife and",
     "3 sons.",
+#endif
     "<362>",
     "",
+#ifdef BUGFIX
+    "She is said to raise",
+#else
     "He is said to raise ",
+#endif
     "mysterious crops. ",
     nullptr,
 };

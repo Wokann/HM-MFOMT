@@ -39,6 +39,9 @@ ReferenceGuide gReferenceGuide_RaisingCrops = {
     "",
     "Fall",
     "  Eggplant",
+#ifdef BUGFIX
+    "  Sweet Potato",
+#endif
     "  Green Pepper",
     "  Carrot",
     "  Spinach",

@@ -34,10 +34,15 @@ ReferenceGuide gReferenceGuide_HowToCook = {
     "",
     "  \"Improvise on recipe.\"",
     "→Go to Utensil Window.",
+#ifdef BUGFIX
+    "  \"Make another recipe.\"",
+    "→Return to Recipe List.",
+#else
     "  \"Start again.\"",
     "→Return to Recipe List.",
     "  \"Start over.\"",
     "→Return to Recipe List.",
+#endif
     "",
     "",
     "If you don't have all the",

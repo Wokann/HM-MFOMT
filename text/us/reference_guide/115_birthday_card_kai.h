@@ -4,6 +4,10 @@ ReferenceGuide gReferenceGuide_BirthdayCardKai = {
     "HAPPY BIRTHDAY,",
     "<p>.",
     "",
+#ifdef BUGFIX
+    "                Kai",
+#else
     "\t                Kai",
+#endif
     nullptr,
 };

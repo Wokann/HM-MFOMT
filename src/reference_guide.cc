@@ -1,3 +1,4 @@
+#include "config.h"
 #include "reference_guide.hh"
 
 // Articles are stored in include order. The directory below uses the in-game IDs.

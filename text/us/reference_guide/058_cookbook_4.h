@@ -10,7 +10,11 @@ ReferenceGuide gReferenceGuide_Cookbook4 = {
     "",
     "",
     "·Optional Ingredients",
+#ifdef BUGFIX
+    "  Fruit, Milk, Grasses",
+#else
     "  Fruit, Mil, Grasses",
+#endif
     "",
     "·Optional Utensils",
     "  Knife",

@@ -10,7 +10,11 @@ ReferenceGuide gReferenceGuide_Clinic = {
     " brought to the Clinic.",
     "",
     "·Store Hours:",
+#ifdef BUGFIX
+    " 9AM-4PM",
+#else
     " 9AM-4AM",
+#endif
     "",
     "·Closed:",
     " Wednesdays",

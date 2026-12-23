@@ -9,7 +9,9 @@ ReferenceGuide gReferenceGuide_ToolAndItemControls = {
     "",
     "Move or switch items",
     "in the item boxes.",
+#ifndef BUGFIX
     nullptr,
+#endif
     "",
     "·B Button",
     "If in selection mode, ",

@@ -53,8 +53,13 @@ ReferenceGuide gReferenceGuide_WoodcuttersHouse = {
     "·Enables you to care for ",
     " 8 Chickens, up from 4. ",
     "",
+#ifdef BUGFIX
+    "·You will have 2",
+    " Incubators.",
+#else
     "·Enables you to buy 2 ",
     " Incubators.",
+#endif
     "",
     "·Enables you to buy a ",
     " Mayonnaise Maker.",

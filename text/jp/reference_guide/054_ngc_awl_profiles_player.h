@@ -1,5 +1,9 @@
 ReferenceGuide gReferenceGuide_NGCAWLProfilesPlayer = {
+#ifdef BUGFIX
+    "<cp>さんの紹介",
+#else
     "<cp>さんの紹介　　　　　　　",
+#endif
     "「わすれ谷」でタカクラという",
     "男と一緒に牧場をやっている女",
     "性。",

@@ -27,7 +27,11 @@ ReferenceGuide gReferenceGuide_Cookbook1 = {
     "　なし",
     "　",
     "·必要調理道具",
+#ifdef BUGFIX
+    "　なべ",
+#else
     "　なぺ",
+#endif
     "　調味料　みそ",
     "　",
     "　",

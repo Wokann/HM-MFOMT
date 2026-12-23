@@ -91,7 +91,11 @@ ReferenceGuide gReferenceGuide_SeasonalCrops = {
     "　収穫したら耕作地に戻る",
     "　",
     "☆マジックレッド草",
+#ifdef BUGFIX
+    "　　３日　３日　２日　２日",
+#else
     "　　３日　２日　２日　２日",
+#endif
     "　種－→①－→②－→③－→花",
     "　収穫したら耕作地に戻る",
     "　",

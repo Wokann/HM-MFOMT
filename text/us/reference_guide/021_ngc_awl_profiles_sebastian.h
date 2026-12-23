@@ -13,7 +13,11 @@ ReferenceGuide gReferenceGuide_NGCAWLProfilesSebastian = {
     "",
     "He would prefer to always ",
     "be near her, but this gets",
+#ifdef BUGFIX
+    "on Romana's nerves, so he",
+#else
     "on Manna's nerves, so he",
+#endif
     "takes walks around the",
     "mansion once in a while.",
     nullptr,

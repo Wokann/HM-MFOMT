@@ -16,9 +16,15 @@ ReferenceGuide gReferenceGuide_SellPrice = {
     "Spinach  80G",
     "Green Pepper  40G",
     "",
+#ifdef BUGFIX
+    "Regular Quality Egg  50G",
+    "Good Quality Egg  60G",
+    "High Quality Egg  80G",
+#else
     "Egg  50G",
     "Spa-Boiled Egg  80G",
     "Golden Egg  100G",
+#endif
     "",
     "Mayonnaise (S)  100G",
     "Mayonnaise (M)  150G",
