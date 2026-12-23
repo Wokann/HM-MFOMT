@@ -1,5 +1,6 @@
 #include "constants/animations.h"
 #include "constants/articles.h"
+#include "constants/calendar.h"
 #include "constants/fishing.h"
 #include "constants/food.h"
 #include "constants/products.h"
@@ -192,7 +193,7 @@ FarmDegreeRecordsPage::FarmDegreeRecordsPage(ScrollMenu * menu, GameStateSaveIma
         RecordsScreenTextRow row;
         row.y = y * 8;
         row.text = GetFarmDegreeLabel(degree.Get(), category);
-        u32 const buffer_index = text_index & 7;
+        u32 const buffer_index = text_index & (TEXT_BUFFER_COUNT - 1);
         row.buffer_index = buffer_index;
         text_rows[text_index] = row;
 
@@ -256,7 +257,7 @@ ShippingRecordsPage::ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage *
         RecordsScreenTextRow row;
         row.y = y * 8;
         row.text = Product(product_id).GetName();
-        u32 const buffer_index = text_index & 7;
+        u32 const buffer_index = text_index & (TEXT_BUFFER_COUNT - 1);
         row.buffer_index = buffer_index;
         text_rows[text_index] = row;
 
@@ -357,7 +358,7 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
             label.text += gText_Records_Separator;
 #endif
         label.text += name;
-        u32 const buffer_index = text_index & 7;
+        u32 const buffer_index = text_index & (TEXT_BUFFER_COUNT - 1);
         label.buffer_index = buffer_index;
         text_rows[text_index] = label;
 
@@ -742,62 +743,37 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     SetScrollBottomLimit(scroll.Get(), static_cast<i16>(row * 8));
 }
 
+void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
+{
+    u32 column = 26;
+    ScrollState & state = *scroll;
+    if (days != 0) {
+        u32 days_part = days % DAYS_PER_SEASON;
+        if (days_part != 0) {
+            Fill2DGfxTilemapRect(&state.rows[row][26], DAY_UNIT_TILE, DAY_UNIT_WIDTH, 2, 0, 32);
+            DrawMenuDecimal(days_part, &state.rows[row][25], NUMBER_TILE, 0, 32);
+            column = 22;
+        }
+        u32 seasons = (days / DAYS_PER_SEASON) % NUM_SEASONS;
+        if (seasons != 0) {
+            column -= 4;
+            Fill2DGfxTilemapRect(&state.rows[row][column], MONTH_UNIT_TILE, MONTH_UNIT_WIDTH, 2, 0, 32);
+            DrawMenuDecimal(seasons, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
+            column -= YEAR_UNIT_WIDTH;
+        }
+        u32 years = days / DAYS_PER_YEAR;
+        if (years != 0) {
+            column -= YEAR_UNIT_WIDTH;
+            Fill2DGfxTilemapRect(&state.rows[row][column], YEAR_UNIT_TILE, YEAR_UNIT_WIDTH, 2, 0, 32);
 #if defined(LANGUAGE_JP)
-void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
-{
-    u32 column = 26;
-    ScrollState & state = *scroll;
-    if (days != 0) {
-        u32 days_part = days % 30;
-        if (days_part != 0) {
-            Fill2DGfxTilemapRect(&state.rows[row][26], 104, 2, 2, 0, 32);
-            DrawMenuDecimal(days_part, &state.rows[row][25], NUMBER_TILE, 0, 32);
-            column = 22;
-        }
-        u32 seasons = (days / 30) & 3;
-        if (seasons != 0) {
-            column -= 4;
-            Fill2DGfxTilemapRect(&state.rows[row][column], 96, 4, 2, 0, 32);
-            DrawMenuDecimal(seasons, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
-            column -= 2;
-        }
-        u32 years = days / 120;
-        if (years != 0) {
-            column -= 2;
-            Fill2DGfxTilemapRect(&state.rows[row][column], 92, 2, 2, 0, 32);
             DrawMenuDecimal(years, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
-        }
-    }
-}
 #elif defined(LANGUAGE_US)
-void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
-{
-    u32 column = 26;
-    ScrollState & state = *scroll;
-    if (days != 0) {
-        u32 days_part = days % 30;
-        if (days_part != 0) {
-            Fill2DGfxTilemapRect(&state.rows[row][26], 136, 2, 2, 0, 32);
-            DrawMenuDecimal(days_part, &state.rows[row][25], NUMBER_TILE, 0, 32);
-            column = 22;
-        }
-        u32 seasons = (days / 30) & 3;
-        if (seasons != 0) {
-            column -= 4;
-            Fill2DGfxTilemapRect(&state.rows[row][column], 132, 2, 2, 0, 32);
+            // The overseas year field displays the season count again.
             DrawMenuDecimal(seasons, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
-            column -= 6;
-        }
-        // The overseas year field displays the season count again.
-        u32 years = days / 120;
-        if (years != 0) {
-            column -= 6;
-            Fill2DGfxTilemapRect(&state.rows[row][column], 120, 6, 2, 0, 32);
-            DrawMenuDecimal(seasons, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
+#endif
         }
     }
 }
-#endif
 
 u32 OtherRecordsPage::Draw()
 {

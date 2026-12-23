@@ -93,6 +93,7 @@ struct RecordsScreenCore : ScrollMenu {
 
 struct RecordsScreenPage : ScrollMenuPage {
     enum {
+        TEXT_BUFFER_COUNT = 8,
         LABEL_TILE = 56,
         NUMBER_TILE = 288,
         TEXT_TILE = 384,
@@ -106,7 +107,7 @@ struct RecordsScreenPage : ScrollMenuPage {
     u32 GetBestMinigameSprite(HarvestSpriteTask task) const;
 
     RecordsScreenTextRow text_rows[120];
-    RecordsScreenTextTileBuffer text_buffers[8];
+    RecordsScreenTextTileBuffer text_buffers[TEXT_BUFFER_COUNT];
 };
 
 struct FarmDegreeRecordsPage : RecordsScreenPage {
