@@ -18,7 +18,7 @@ CalendarSeasonLabel GetCalendarSeasonLabel(Season season)
 
 extern "C" char const * GetCalendarWeekdayLabel(unsigned int week_day)
 {
-    if (week_day < 7)
+    if (week_day < DAYS_PER_WEEK)
     {
         return gText_Calendar_WeekdayNames[week_day];
     }

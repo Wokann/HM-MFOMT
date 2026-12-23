@@ -47,7 +47,7 @@ struct PACKED GameWeekday {
     explicit GameWeekday(u32 days)
     {
         if (days > DAY_OF_WEEK_SATURDAY)
-            days %= DAY_OF_WEEK_SATURDAY + 1;
+            days %= DAYS_PER_WEEK;
         value = days;
     }
 
@@ -76,7 +76,7 @@ struct GameCalendar
         u32 season = date.GetSeason();
         u32 day = date.GetDay();
         cycle_year += 6;
-        day += season * 30 + cycle_year * 120;
+        day += season * DAYS_PER_SEASON + cycle_year * DAYS_PER_YEAR;
         return GameWeekday(day);
     }
 };

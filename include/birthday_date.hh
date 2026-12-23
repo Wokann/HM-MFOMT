@@ -7,8 +7,8 @@
 // Resolve dates from the zero-based saved day or the one-based display day.
 static inline u32 NormalizeBirthdayDay(u32 day)
 {
-    if (day > 29)
-        day %= 30;
+    if (day >= DAYS_PER_SEASON)
+        day %= DAYS_PER_SEASON;
     return day;
 }
 

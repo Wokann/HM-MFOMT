@@ -89,7 +89,7 @@ struct PACKED GameDate
     GameDate & operator++()
     {
         u32 next_day = day;
-        if (++next_day == 30) {
+        if (++next_day == DAYS_PER_SEASON) {
             SeasonValue next_season(GetSeason());
             next_season.value = static_cast<Season>(next_season.value + 1);
             season = next_season.value;
@@ -105,7 +105,7 @@ struct PACKED GameDate
             SeasonValue previous(GetSeason());
             previous -= 1;
             season = previous.value;
-            previous_day = 29;
+            previous_day = DAYS_PER_SEASON - 1;
         } else {
             --previous_day;
         }
@@ -116,17 +116,17 @@ struct PACKED GameDate
     {
         u32 remainder;
         u32 seasons;
-        if (days < 30) {
+        if (days < DAYS_PER_SEASON) {
             remainder = days;
             seasons = 0;
         } else {
-            remainder = days % 30;
-            seasons = days / 30;
+            remainder = days % DAYS_PER_SEASON;
+            seasons = days / DAYS_PER_SEASON;
         }
         u32 next_day = GetDay() + remainder;
-        if (next_day > 29) {
+        if (next_day >= DAYS_PER_SEASON) {
             ++seasons;
-            next_day -= 30;
+            next_day -= DAYS_PER_SEASON;
         }
         SeasonValue next_season(GetSeason());
         next_season += seasons;
@@ -142,20 +142,20 @@ struct PACKED GameDate
     {
         u32 remainder;
         u32 seasons;
-        if (days < 30) {
+        if (days < DAYS_PER_SEASON) {
             remainder = days;
             seasons = 0;
         } else {
-            remainder = days % 30;
-            seasons = days / 30;
+            remainder = days % DAYS_PER_SEASON;
+            seasons = days / DAYS_PER_SEASON;
         }
         u32 current_day = GetDay();
-        u32 borrowed_days = remainder - 30;
+        u32 borrowed_days = remainder - DAYS_PER_SEASON;
         u32 previous_day = current_day - borrowed_days;
-        if (previous_day < 30)
+        if (previous_day < DAYS_PER_SEASON)
             ++seasons;
         else
-            previous_day -= 30;
+            previous_day -= DAYS_PER_SEASON;
         SeasonValue previous_season(GetSeason());
         previous_season -= seasons;
         season = previous_season.value;
