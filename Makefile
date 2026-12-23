@@ -202,7 +202,7 @@ ALL_DEPS += $(REGION_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
 $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 
 # Use the same optional configuration for native code and fomtscript.
-CONFIG_DEFINES = $(shell $(CPP) -DLANGUAGE_$(LANGUAGE_CODE) -dM include/config.h | awk '$$2 == "BUGFIX" { print "-D " $$2 }')
+CONFIG_DEFINES = $(shell $(CPP) -DLANGUAGE_$(LANGUAGE_CODE) -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" { print "-D " $$2 }')
 
 $(SCRIPT_BUNDLE_STAMP): $(BUILD_RULES) include/config.h $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
 	@mkdir -p $(SCRIPT_OUTPUT_DIR)
