@@ -584,7 +584,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             }
             switch (core->animal_slots.count) {
             default:
-                bottom = 120;
+                bottom = FestivalSelectionCursorRow::BOTTOM;
                 break;
             case 0: {
                 core->result.kind = core->kind;
@@ -606,10 +606,10 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 return;
             }
             case 1:
-                bottom = 24;
+                bottom = FestivalSelectionCursorRow::TOP;
                 break;
             case 2:
-                bottom = 72;
+                bottom = FestivalSelectionCursorRow::MIDDLE;
                 break;
             }
         }
@@ -620,16 +620,16 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             i32 motion = *frames;
             if (motion) {
                 if (motion > 0) {
-                    core->scroll_position += 4;
+                    core->scroll_position += FESTIVAL_SELECTION_SCROLL_STEP;
                     i32 next = *frames + 1;
                     *frames = next;
-                    if (next == 12)
+                    if (next == FESTIVAL_SELECTION_SCROLL_FRAMES)
                         *frames = 0;
                 } else {
-                    core->scroll_position -= 4;
+                    core->scroll_position -= FESTIVAL_SELECTION_SCROLL_STEP;
                     i32 next = *frames - 1;
                     *frames = next;
-                    if (next == -12)
+                    if (next == -FESTIVAL_SELECTION_SCROLL_FRAMES)
                         *frames = 0;
                 }
                 SetScrollPosition(core->scroll.Get(), core->scroll_position);
@@ -653,7 +653,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 } else if (core->scroll_position <= 0) {
                     core->scroll_position = motion;
                 } else {
-                    core->scroll_position -= 4;
+                    core->scroll_position -= FESTIVAL_SELECTION_SCROLL_STEP;
                     *frames = *frames - 1;
                     --core->selected_row;
                     core->music.Start(AUDIO_SFX_MENU_CURSOR);
@@ -679,7 +679,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 } else if (core->scroll_position >= static_cast<i16>(limit)) {
                     core->scroll_position = limit;
                 } else {
-                    core->scroll_position += 4;
+                    core->scroll_position += FESTIVAL_SELECTION_SCROLL_STEP;
                     *frames = *frames + 1;
                     ++core->selected_row;
                     core->music.Start(AUDIO_SFX_MENU_CURSOR);
@@ -836,11 +836,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             switch (core->kind) {
             case FESTIVAL_ANIMAL_CHICKEN:
                 switch (core->ui.GetChoiceResult()) {
-                case 1:
+                case FESTIVAL_SELECTION_YES:
                     SetUiWindowText(&core->ui, chicken_accepted);
                     core->phase = FESTIVAL_SELECTION_FINISH_ACCEPTED;
                     break;
-                case 2:
+                case FESTIVAL_SELECTION_NO:
                     SetUiWindowText(&core->ui, gText_AnimalContest_ChickenSelectionPrompt);
                     core->phase = FESTIVAL_SELECTION_DISMISS_RETRY;
                     break;
@@ -848,11 +848,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 break;
             case FESTIVAL_ANIMAL_COW:
                 switch (core->ui.GetChoiceResult()) {
-                case 1:
+                case FESTIVAL_SELECTION_YES:
                     SetUiWindowText(&core->ui, cow_accepted);
                     core->phase = FESTIVAL_SELECTION_FINISH_ACCEPTED;
                     break;
-                case 2:
+                case FESTIVAL_SELECTION_NO:
                     SetUiWindowText(&core->ui, gText_AnimalContest_CowSelectionPrompt);
                     core->phase = FESTIVAL_SELECTION_DISMISS_RETRY;
                     break;
@@ -860,11 +860,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 break;
             case FESTIVAL_ANIMAL_SHEEP:
                 switch (core->ui.GetChoiceResult()) {
-                case 1:
+                case FESTIVAL_SELECTION_YES:
                     SetUiWindowText(&core->ui, sheep_accepted);
                     core->phase = FESTIVAL_SELECTION_FINISH_ACCEPTED;
                     break;
-                case 2:
+                case FESTIVAL_SELECTION_NO:
                     SetUiWindowText(&core->ui, gText_AnimalContest_SheepSelectionPrompt);
                     core->phase = FESTIVAL_SELECTION_DISMISS_RETRY;
                     break;
@@ -907,11 +907,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             switch (core->kind) {
             case FESTIVAL_ANIMAL_CHICKEN:
                 switch (core->ui.GetChoiceResult()) {
-                case 1:
+                case FESTIVAL_SELECTION_YES:
                     SetUiWindowText(&core->ui, gText_AnimalContest_ChickenEntryDeclinedResponse);
                     core->phase = FESTIVAL_SELECTION_FINISH_CANCELLED;
                     break;
-                case 2:
+                case FESTIVAL_SELECTION_NO:
                     SetUiWindowText(&core->ui, gText_AnimalContest_ChickenSelectionPrompt);
                     core->phase = FESTIVAL_SELECTION_DISMISS_RETRY;
                     break;
@@ -919,11 +919,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 break;
             case FESTIVAL_ANIMAL_COW:
                 switch (core->ui.GetChoiceResult()) {
-                case 1:
+                case FESTIVAL_SELECTION_YES:
                     SetUiWindowText(&core->ui, gText_AnimalContest_LivestockEntryDeclinedResponse);
                     core->phase = FESTIVAL_SELECTION_FINISH_CANCELLED;
                     break;
-                case 2:
+                case FESTIVAL_SELECTION_NO:
                     SetUiWindowText(&core->ui, gText_AnimalContest_CowSelectionPrompt);
                     core->phase = FESTIVAL_SELECTION_DISMISS_RETRY;
                     break;
@@ -931,11 +931,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 break;
             case FESTIVAL_ANIMAL_SHEEP:
                 switch (core->ui.GetChoiceResult()) {
-                case 1:
+                case FESTIVAL_SELECTION_YES:
                     SetUiWindowText(&core->ui, gText_AnimalContest_LivestockEntryDeclinedResponse);
                     core->phase = FESTIVAL_SELECTION_FINISH_CANCELLED;
                     break;
-                case 2:
+                case FESTIVAL_SELECTION_NO:
                     SetUiWindowText(&core->ui, gText_AnimalContest_SheepSelectionPrompt);
                     core->phase = FESTIVAL_SELECTION_DISMISS_RETRY;
                     break;
