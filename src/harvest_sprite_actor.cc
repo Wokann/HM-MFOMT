@@ -141,7 +141,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                     else if (has_linked_animal != 0)
                     {
                         new (&positions.pregnancy_result) Vec2(
-                            static_cast<Barn const *>(facility)->method_0800D0C0(pregnancy_index));
+                            static_cast<Barn const *>(facility)->GetPregnancyStallPosition(pregnancy_index));
                         positions.pregnancy_position = positions.pregnancy_result;
                         i32 pregnancy_dx = pregnancy_coordinates->x - x;
                         i32 pregnancy_dy = pregnancy_coordinates->y - y;
@@ -242,7 +242,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                                 if (barn_feeder_empty != 0)
                                 {
                                     new (&positions.barn_result) Vec2(
-                                        static_cast<Barn const *>(facility)->method_0800D074(feeder_index));
+                                        static_cast<Barn const *>(facility)->GetStallPosition(feeder_index));
                                     positions.barn_position = positions.barn_result;
                                     i32 barn_feeder_dx = feeder_position->x - x;
                                     i32 barn_feeder_dy = feeder_position->y - y;
@@ -304,7 +304,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                 {
                     do
                     {
-                        if (static_cast<Coop const *>(facility)->HasBushelForEnt(coop_slot))
+                        if (static_cast<Coop const *>(facility)->HasBushelForStall(coop_slot))
                         {
                             ++occupied_coop_feeders;
                         }
@@ -354,7 +354,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                                 if (coop_feeder_empty != 0)
                                 {
                                     new (&positions.coop_result) Vec2(
-                                        static_cast<Coop const *>(facility)->method_0800C6F0(feeder_index));
+                                        static_cast<Coop const *>(facility)->GetStallPosition(feeder_index));
                                     positions.coop_position = positions.coop_result;
                                     i32 coop_feeder_dx = feeder_position->x - x;
                                     i32 coop_feeder_dy = feeder_position->y - y;
@@ -552,8 +552,8 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
     case HarvestSprite::TASK_ANIMALS: {
         Vec2 const & barn_exit = Farm::GetBarnExitPosition();
         Vec2 const & coop_exit = Farm::GetCoopExitPosition();
-        Vec2 const & barn_entry = Barn::method_0800CE58();
-        Vec2 const & coop_entry = Coop::method_0800C554();
+        Vec2 const & barn_entry = Barn::GetEntrancePosition();
+        Vec2 const & coop_entry = Coop::GetEntrancePosition();
         switch ((i32)origin.map) {
         case MAP_FARM:
             result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_FARM, x, y, reservations);
@@ -662,7 +662,7 @@ extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const
     {
         bool available = false;
         if (farm->coop.GetStoredBushelCount() != 0
-            && !farm->coop.HasBushelForEnt(target->x_or_index))
+            && !farm->coop.HasBushelForStall(target->x_or_index))
             available = true;
         return available;
     }
@@ -761,11 +761,11 @@ extern "C" Vec2 GetHarvestSpriteWorkTargetPosition(
     case HARVEST_SPRITE_TARGET_HARVEST_PLOT:
         return Vec2(target->x_or_index * 16 + 280, target->y * 16 + 184);
     case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
-        return farm->coop.method_0800C6F0(target->x_or_index);
+        return farm->coop.GetStallPosition(target->x_or_index);
     case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH:
-        return farm->barn.method_0800D074(target->x_or_index);
+        return farm->barn.GetStallPosition(target->x_or_index);
     case HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH:
-        return farm->barn.method_0800D0C0(target->x_or_index);
+        return farm->barn.GetPregnancyStallPosition(target->x_or_index);
     case HARVEST_SPRITE_TARGET_BARN_ANIMAL:
         return GetHarvestSpriteTargetEntityPosition(world,
             ENTITY_BARN_ANIMAL_SLOT_1 + target->x_or_index);
@@ -1033,10 +1033,10 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                 }
                 break;
             case MAP_BARN:
-                destination = Barn::method_0800CE58();
+                destination = Barn::GetEntrancePosition();
                 break;
             case MAP_CHICKEN_COOP:
-                destination = Coop::method_0800C554();
+                destination = Coop::GetEntrancePosition();
                 break;
             default:
                 target_map = MAP_NONE;
@@ -1064,11 +1064,11 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                     switch (static_cast<i32>(target_map)) {
                     case MAP_BARN:
                         next_map = MAP_BARN;
-                        entrance = Barn::method_0800CE58();
+                        entrance = Barn::GetEntrancePosition();
                         break;
                     case MAP_CHICKEN_COOP:
                         next_map = MAP_CHICKEN_COOP;
-                        entrance = Coop::method_0800C554();
+                        entrance = Coop::GetEntrancePosition();
                         break;
                     }
                     break;
@@ -1343,7 +1343,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
         }
         case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
             state->farm->coop.SubtractStoredBushels(1);
-            state->farm->coop.SetEntBushel(target.x_or_index);
+            state->farm->coop.SetBushelForStall(target.x_or_index);
             world->RefreshChickenFeedTrough(target.x_or_index);
             task = HarvestSprite::TASK_ANIMALS;
             break;
@@ -1398,7 +1398,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
                 goto failure;
             u32 food = Livestock::GetEggFoodId(egg->quality);
             GetGameWorld(*state)->RemoveEntity(entity_id);
-            state->farm->coop.method_0800C9B8(target.x_or_index);
+            state->farm->coop.RemoveEgg(target.x_or_index);
             world->ShipProduct(Product(Food(food)));
             task = HarvestSprite::TASK_ANIMALS;
             break;

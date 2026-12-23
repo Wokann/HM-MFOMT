@@ -1766,7 +1766,7 @@ void CowActor::Update(EntityUpdateContext const & context)
         i32 x = (GetQ16X() >> 16);
         i32 y = (GetQ16Y() >> 16);
         if (map == MAP_BARN && direction == FACING_DOWN) {
-            Vec2 const & inside = Barn::method_0800CE58();
+            Vec2 const & inside = Barn::GetEntrancePosition();
             if (AnimalActorDistance(inside.y, y - 8) < 8) {
                 Vec2 const & outside = Farm::GetBarnExitPosition();
                 AEntity::SetLocation(MAP_FARM, outside.x, outside.y + 16);
@@ -1774,7 +1774,7 @@ void CowActor::Update(EntityUpdateContext const & context)
         } else if (map == MAP_FARM && direction == FACING_UP) {
             Vec2 const & outside = Farm::GetBarnExitPosition();
             if (abs(outside.x - x) < 16 && AnimalActorDistance(outside.y, y + 8) < 8) {
-                Vec2 const & inside = Barn::method_0800CE58();
+                Vec2 const & inside = Barn::GetEntrancePosition();
                 AEntity::SetLocation(MAP_BARN, inside.x, inside.y - 32);
                 saved->ResetCurrentOutdoorMinutes();
             }
@@ -2189,7 +2189,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
         i32 x = (GetQ16X() >> 16);
         i32 y = (GetQ16Y() >> 16);
         if (map == MAP_BARN && direction == FACING_DOWN) {
-            Vec2 const & inside = Barn::method_0800CE58();
+            Vec2 const & inside = Barn::GetEntrancePosition();
             if (AnimalActorDistance(inside.y, y - 8) < 8) {
                 Vec2 const & outside = Farm::GetBarnExitPosition();
                 AEntity::SetLocation(MAP_FARM, outside.x, outside.y + 16);
@@ -2197,7 +2197,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
         } else if (map == MAP_FARM && direction == FACING_UP) {
             Vec2 const & outside = Farm::GetBarnExitPosition();
             if (abs(outside.x - x) < 16 && AnimalActorDistance(outside.y, y + 8) < 8) {
-                Vec2 const & inside = Barn::method_0800CE58();
+                Vec2 const & inside = Barn::GetEntrancePosition();
                 AEntity::SetLocation(MAP_BARN, inside.x, inside.y - 32);
                 saved->ResetCurrentOutdoorMinutes();
             }

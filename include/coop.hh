@@ -18,9 +18,9 @@ struct Coop
 
     // clang-format on
 
-    struct Ent
+    struct Stall
     {
-        Ent()
+        Stall()
             : occupied(false)
         {
         }
@@ -72,51 +72,51 @@ struct Coop
     Coop();
     Coop(Coop const & other);
 
-    static Vec2 method_0800C554();
+    static Vec2 GetEntrancePosition();
 
     u32 GetUpgradeLevel() const;
     u32 GetStoredBushelCount() const;
     u32 GetCapacity() const;
-    bool HasBushelForEnt(u32 ent_idx) const;
-    bool method_0800C5C4() const;
-    Chicken const * GetChicken(u32 ent_idx) const;
-    int GetNextFreeEnt(u32 ent_idx) const;
+    bool HasBushelForStall(u32 stall_index) const;
+    bool HasMayonnaiseMaker() const;
+    Chicken const * GetChicken(u32 stall_index) const;
+    int GetNextFreeStall(u32 stall_index) const;
     u32 CountChickens() const;
     u32 GetIncubatorCapacity() const;
     bool IsIncubatorOccupied(u32 incubator_idx) const;
-    Egg const * GetEgg(u32 ent_idx) const;
+    Egg const * GetEgg(u32 stall_index) const;
     int GetContestAnimalIndex() const;
-    Vec2 method_0800C6F0(u32 ent_idx) const;
+    Vec2 GetStallPosition(u32 stall_index) const;
     bool ShouldHatch(u32 incubator_idx) SHOULD_BE(const);
-    Vec2 method_0800C748(u32 incubator_idx) const;
+    Vec2 GetHatchPosition(u32 incubator_idx) const;
     u32 GetLongestLivedChickenAge() const;
     char const * GetLongestLivedChickenName() const;
     void Upgrade();
     void AddStoredBushels(u32 amount);
     void SubtractStoredBushels(u32 amount);
-    void SetEntBushel(u32 ent_idx);
-    void ClearEntBushel(u32 ent_idx);
-    void method_0800C888();
-    Chicken * GetChicken(u32 ent_idx);
+    void SetBushelForStall(u32 stall_index);
+    void ClearBushelForStall(u32 stall_index);
+    void InstallMayonnaiseMaker();
+    Chicken * GetChicken(u32 stall_index);
     int InsertChicken(Chicken const & to_copy);
-    void Remove(u32 ent_idx);
-    void RemoveAndRecordLifespan(u32 ent_idx);
+    void Remove(u32 stall_index);
+    void RemoveAndRecordLifespan(u32 stall_index);
     void BeginIncubation(u32 incubator_idx);
-    void method_0800C9B8(u32 ent_idx);
+    void RemoveEgg(u32 stall_index);
     void DayUpdate();
-    void SetContestAnimalIndex(u32 ent_idx);
+    void SetContestAnimalIndex(u32 stall_index);
     void ClearContestAnimalIndex();
     int AttemptHatch(u32 incubator_idx);
 
     /* +000 */ u8 upgrade_level : 1;
     /* +000 */ u32 stored_bushel_count : 10;
-    /* +001 */ bool unk_001_3 : 1;           // unk
-    /* +001 */ u32 unk_001_4 : MAX_CAPACITY; // feed
+    /* +001 */ bool has_mayonnaise_maker : 1;
+    /* +001 */ u32 stall_bushels : MAX_CAPACITY;
     /* +002 */ bool has_contest_animal : 1;
     /* +002 */ u32 contest_animal_index : 3;
     /* +003 */ u32 longest_lived_chicken_age : 10;
     /* +008 */ FixedStr<12> longest_lived_chicken_name;
-    /* +018 */ Ent ent[MAX_CAPACITY];
+    /* +018 */ Stall stalls[MAX_CAPACITY];
     /* +198 */ Egg egg[MAX_CAPACITY];
     /* +1D8 */ Incubator incubator[MAX_INCUBATOR_CAPACITY];
 };

@@ -294,16 +294,16 @@ void GameStateSaveImage::DayUpdate()
     if (npcs.saibara.IsOrderComplete()) {
         switch (static_cast<i32>(npcs.saibara.GetOrder())) {
         case BLACKSMITH_ORDER_MAYONNAISE_MAKER:
-            if (!farm.coop.method_0800C5C4())
-                farm.coop.method_0800C888();
+            if (!farm.coop.HasMayonnaiseMaker())
+                farm.coop.InstallMayonnaiseMaker();
             break;
         case BLACKSMITH_ORDER_CHEESE_MAKER:
-            if (!farm.barn.method_0800CF00())
-                farm.barn.method_0800D3A0();
+            if (!farm.barn.HasCheeseMaker())
+                farm.barn.InstallCheeseMaker();
             break;
         case BLACKSMITH_ORDER_YARN_MAKER:
-            if (!farm.barn.method_0800CF08())
-                farm.barn.method_0800D3B8();
+            if (!farm.barn.HasYarnMaker())
+                farm.barn.InstallYarnMaker();
             break;
         }
     }

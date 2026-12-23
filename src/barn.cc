@@ -12,18 +12,18 @@
 Barn::Barn()
     : upgrade_level(0),
       stored_bushel_count(0),
-      unk_1_3(false),
-      unk_1_4(false),
+      has_cheese_maker(false),
+      has_yarn_maker(false),
       stall_bushels(0),
       pregnancy_stall_bushels(0),
       has_contest_animal(false),
       longest_lived_cow_age(0),
       longest_lived_sheep_age(0)
 {
-    FillN(pregnancy_stall_ent_idx, static_cast<int>(MAX_PREGNANCY_STALL_CAPACITY), -1);
+    FillN(pregnancy_stall_occupant, static_cast<int>(MAX_PREGNANCY_STALL_CAPACITY), -1);
 }
 
-Vec2 Barn::method_0800CE58()
+Vec2 Barn::GetEntrancePosition()
 {
     return Vec2(184, 272);
 }
@@ -48,10 +48,10 @@ u32 Barn::GetPregnancyStallCapacity() const
     return 1 + upgrade_level;
 }
 
-bool Barn::HasBushelForStall(u32 ent_idx) const
+bool Barn::HasBushelForStall(u32 stall_index) const
 {
-    if (ent_idx < GetCapacity())
-        return !!(stall_bushels & (1 << ent_idx));
+    if (stall_index < GetCapacity())
+        return !!(stall_bushels & (1 << stall_index));
 
     return false;
 }
@@ -64,50 +64,50 @@ bool Barn::HasBushelForPregnancyStall(u32 pregnancy_stall_idx) const
     return false;
 }
 
-bool Barn::method_0800CF00() const
+bool Barn::HasCheeseMaker() const
 {
-    return unk_1_3;
+    return has_cheese_maker;
 }
 
-bool Barn::method_0800CF08() const
+bool Barn::HasYarnMaker() const
 {
-    return unk_1_4;
+    return has_yarn_maker;
 }
 
-Cow const * Barn::GetCow(u32 ent_idx) const
+Cow const * Barn::GetCow(u32 stall_index) const
 {
-    if (ent_idx < GetCapacity())
-        return ent[ent_idx].AsCow();
+    if (stall_index < GetCapacity())
+        return stalls[stall_index].AsCow();
 
     return nullptr;
 }
 
-Sheep const * Barn::GetSheep(u32 ent_idx) const
+Sheep const * Barn::GetSheep(u32 stall_index) const
 {
-    if (ent_idx < GetCapacity())
-        return ent[ent_idx].AsSheep();
+    if (stall_index < GetCapacity())
+        return stalls[stall_index].AsSheep();
 
     return nullptr;
 }
 
-BarnAnimal const * Barn::GetBarnAnimal(u32 ent_idx) const
+BarnAnimal const * Barn::GetBarnAnimal(u32 stall_index) const
 {
-    if (ent_idx < GetCapacity())
-        return ent[ent_idx].AsBarnAnimal();
+    if (stall_index < GetCapacity())
+        return stalls[stall_index].AsBarnAnimal();
 
     return nullptr;
 }
 
-int Barn::GetNextFreeStall(u32 ent_idx) const
+int Barn::GetNextFreeStall(u32 stall_index) const
 {
     u32 capacity = GetCapacity();
 
-    while (ent_idx < capacity)
+    while (stall_index < capacity)
     {
-        if (ent[ent_idx].IsEmpty())
-            return ent_idx;
+        if (stalls[stall_index].IsEmpty())
+            return stall_index;
 
-        ent_idx++;
+        stall_index++;
     }
 
     return -1;
@@ -120,7 +120,7 @@ u32 Barn::CountCows() const
 
     for (u32 idx = 0; idx < capacity; idx++)
     {
-        if (ent[idx].AsCow() != nullptr)
+        if (stalls[idx].AsCow() != nullptr)
             result++;
     }
 
@@ -134,7 +134,7 @@ u32 Barn::CountSheeps() const
 
     for (u32 idx = 0; idx < capacity; idx++)
     {
-        if (ent[idx].AsSheep() != nullptr)
+        if (stalls[idx].AsSheep() != nullptr)
             result++;
     }
 
@@ -148,7 +148,7 @@ u32 Barn::CountBarnAnimals() const
 
     for (u32 idx = 0; idx < capacity; idx++)
     {
-        if (!ent[idx].IsEmpty())
+        if (!stalls[idx].IsEmpty())
             result++;
     }
 
@@ -163,21 +163,21 @@ int Barn::GetContestAnimalIndex() const
     return -1;
 }
 
-Vec2 Barn::method_0800D074(u32 ent_idx) const
+Vec2 Barn::GetStallPosition(u32 stall_index) const
 {
     u32 capacity = GetCapacity();
 
-    if (ent_idx >= capacity)
-        ent_idx %= capacity;
+    if (stall_index >= capacity)
+        stall_index %= capacity;
 
-    u32 x_off = (ent_idx % 4) * 40;
+    u32 x_off = (stall_index % 4) * 40;
 
-    return Vec2((ent_idx < 8) ? 216 + x_off : 456 + x_off, (ent_idx % 8 < 4) ? 104 : 144);
+    return Vec2((stall_index < 8) ? 216 + x_off : 456 + x_off, (stall_index % 8 < 4) ? 104 : 144);
 }
 
-Vec2 Barn::method_0800D0C0(u32 pregnancy_stall_idx) const
+Vec2 Barn::GetPregnancyStallPosition(u32 pregnancy_stall_idx) const
 {
-    return Vec2(0x20, 0x70 + 96 * pregnancy_stall_idx);
+    return Vec2(32, 112 + 96 * pregnancy_stall_idx);
 }
 
 int Barn::GetFreePregnancyStall() const
@@ -193,7 +193,7 @@ int Barn::GetFreePregnancyStall() const
 
     for (u32 i = 0; i < count; ++i)
     {
-        if (pregnancy_stall_ent_idx[i] == -1)
+        if (pregnancy_stall_occupant[i] == -1)
         {
             if (result == -1)
                 result = i;
@@ -201,7 +201,7 @@ int Barn::GetFreePregnancyStall() const
             continue;
         }
 
-        BarnAnimal const * barn_animal = ent[pregnancy_stall_ent_idx[i]].AsBarnAnimal();
+        BarnAnimal const * barn_animal = stalls[pregnancy_stall_occupant[i]].AsBarnAnimal();
 
         if (barn_animal == nullptr || !barn_animal->IsPregnant())
         {
@@ -224,12 +224,12 @@ bool Barn::IsReadyToGiveBirth(u32 pregnancy_stall_idx) const
 {
     if (pregnancy_stall_idx < GetPregnancyStallCapacity())
     {
-        int ent_idx = pregnancy_stall_ent_idx[pregnancy_stall_idx];
+        int stall_index = pregnancy_stall_occupant[pregnancy_stall_idx];
 
-        if (ent_idx < 0 || ent_idx >= GetCapacity())
+        if (stall_index < 0 || stall_index >= GetCapacity())
             return false;
 
-        BarnAnimal const * barn_animal = ent[ent_idx].AsBarnAnimal();
+        BarnAnimal const * barn_animal = stalls[stall_index].AsBarnAnimal();
 
         if (barn_animal != nullptr)
             return barn_animal->GetDaysPregnantHealthy() > 20 || barn_animal->GetDaysPregnant() >= 30;
@@ -241,15 +241,15 @@ bool Barn::IsReadyToGiveBirth(u32 pregnancy_stall_idx) const
 int Barn::GetPregnancyStallLinkedStall(u32 pregnancy_stall_idx) const
 {
     if (pregnancy_stall_idx < GetPregnancyStallCapacity())
-        return pregnancy_stall_ent_idx[pregnancy_stall_idx];
+        return pregnancy_stall_occupant[pregnancy_stall_idx];
 
     return -1;
 }
 
-Vec2 Barn::method_0800D1D8(u32 pregnancy_stall_idx) const
+Vec2 Barn::GetNewbornPosition(u32 pregnancy_stall_idx) const
 {
-    Vec2 vec = method_0800D0C0(pregnancy_stall_idx);
-    vec.x += 0x20;
+    Vec2 vec = GetPregnancyStallPosition(pregnancy_stall_idx);
+    vec.x += 32;
     return vec;
 }
 
@@ -292,21 +292,21 @@ void Barn::SubtractStoredBushels(u32 amount)
         stored_bushel_count -= amount;
 }
 
-void Barn::SetBushelForStall(u32 ent_idx)
+void Barn::SetBushelForStall(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
+    if (stall_index < GetCapacity())
     {
-        if ((stall_bushels & (1 << ent_idx)) == 0)
-            stall_bushels |= (1 << ent_idx);
+        if ((stall_bushels & (1 << stall_index)) == 0)
+            stall_bushels |= (1 << stall_index);
     }
 }
 
-void Barn::ClearBushelForStall(u32 ent_idx)
+void Barn::ClearBushelForStall(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
+    if (stall_index < GetCapacity())
     {
-        if ((stall_bushels & (1 << ent_idx)) != 0)
-            stall_bushels &= ~(1 << ent_idx);
+        if ((stall_bushels & (1 << stall_index)) != 0)
+            stall_bushels &= ~(1 << stall_index);
     }
 }
 
@@ -328,38 +328,38 @@ void Barn::ClearBushelForPregnancyStall(u32 pregnancy_stall_idx)
     }
 }
 
-void Barn::method_0800D3A0()
+void Barn::InstallCheeseMaker()
 {
-    if (!unk_1_3)
-        unk_1_3 = true;
+    if (!has_cheese_maker)
+        has_cheese_maker = true;
 }
 
-void Barn::method_0800D3B8()
+void Barn::InstallYarnMaker()
 {
-    if (!unk_1_4)
-        unk_1_4 = true;
+    if (!has_yarn_maker)
+        has_yarn_maker = true;
 }
 
-Cow * Barn::GetCow(u32 ent_idx)
+Cow * Barn::GetCow(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
-        return ent[ent_idx].AsCow();
+    if (stall_index < GetCapacity())
+        return stalls[stall_index].AsCow();
 
     return nullptr;
 }
 
-Sheep * Barn::GetSheep(u32 ent_idx)
+Sheep * Barn::GetSheep(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
-        return ent[ent_idx].AsSheep();
+    if (stall_index < GetCapacity())
+        return stalls[stall_index].AsSheep();
 
     return nullptr;
 }
 
-BarnAnimal * Barn::GetBarnAnimal(u32 ent_idx)
+BarnAnimal * Barn::GetBarnAnimal(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
-        return ent[ent_idx].AsBarnAnimal();
+    if (stall_index < GetCapacity())
+        return stalls[stall_index].AsBarnAnimal();
 
     return nullptr;
 }
@@ -368,7 +368,7 @@ int Barn::InsertCow(Cow const & to_copy)
 {
     for (int idx = GetNextFreeStall(0); idx >= 0; idx = GetNextFreeStall(idx + 1))
     {
-        if (ent[idx].InsertCow(to_copy))
+        if (stalls[idx].InsertCow(to_copy))
             return idx;
     }
 
@@ -379,21 +379,21 @@ int Barn::InsertSheep(Sheep const & to_copy)
 {
     for (int idx = GetNextFreeStall(0); idx >= 0; idx = GetNextFreeStall(idx + 1))
     {
-        if (ent[idx].InsertSheep(to_copy))
+        if (stalls[idx].InsertSheep(to_copy))
             return idx;
     }
 
     return -1;
 }
 
-void Barn::Remove(u32 ent_idx)
+void Barn::Remove(u32 stall_index)
 {
-    ent[ent_idx].Remove();
+    stalls[stall_index].Remove();
 }
 
-void Barn::RemoveAndRecordLifespan(u32 ent_idx)
+void Barn::RemoveAndRecordLifespan(u32 stall_index)
 {
-    BarnAnimal * barn_animal = GetBarnAnimal(ent_idx);
+    BarnAnimal * barn_animal = GetBarnAnimal(stall_index);
     // Keep the sheep record inputs live across the cow lookup.
     BarnAnimal * sheep = barn_animal;
 
@@ -402,7 +402,7 @@ void Barn::RemoveAndRecordLifespan(u32 ent_idx)
         u32 age = barn_animal->GetAge();
         u32 sheep_age = age;
 
-        if (GetCow(ent_idx) != nullptr)
+        if (GetCow(stall_index) != nullptr)
         {
             if (longest_lived_cow_age < age)
             {
@@ -419,7 +419,7 @@ void Barn::RemoveAndRecordLifespan(u32 ent_idx)
             }
         }
 
-        Remove(ent_idx);
+        Remove(stall_index);
     }
 }
 
@@ -432,10 +432,10 @@ void Barn::DayUpdate()
 
     for (u32 capacity = GetPregnancyStallCapacity(), i = 0; i < capacity; ++i)
     {
-        if (pregnancy_stall_ent_idx[i] < 0)
+        if (pregnancy_stall_occupant[i] < 0)
             continue;
 
-        BarnAnimal * barn_animal = ent[pregnancy_stall_ent_idx[i]].AsBarnAnimal();
+        BarnAnimal * barn_animal = stalls[pregnancy_stall_occupant[i]].AsBarnAnimal();
         // Preserve the stall occupant across the feeding calls.
         BarnAnimal * occupant = barn_animal;
 
@@ -451,7 +451,7 @@ void Barn::DayUpdate()
             barn_animal->SetFed();
         }
 
-        Vec2 const & position = method_0800D0C0(i);
+        Vec2 const & position = GetPregnancyStallPosition(i);
         occupant->SetLocation(ActorLocation(Location(MAP_BARN, position.x, position.y), FACING_RIGHT));
     }
 
@@ -459,11 +459,11 @@ void Barn::DayUpdate()
 
     for (u32 capacity = GetCapacity(), i = 0; i < capacity; ++i)
     {
-        if (ent[i].IsEmpty())
+        if (stalls[i].IsEmpty())
             continue;
 
-        Cow * cow = ent[i].AsCow();
-        Sheep * sheep = ent[i].AsSheep();
+        Cow * cow = stalls[i].AsCow();
+        Sheep * sheep = stalls[i].AsSheep();
 
         if (cow == nullptr && sheep == nullptr)
             continue;
@@ -493,17 +493,17 @@ void Barn::DayUpdate()
     }
 }
 
-void Barn::SetContestAnimalIndex(u32 ent_idx)
+void Barn::SetContestAnimalIndex(u32 stall_index)
 {
     u32 capacity = GetCapacity();
 
-    if (ent_idx >= capacity)
-        ent_idx %= capacity;
+    if (stall_index >= capacity)
+        stall_index %= capacity;
 
-    if (!ent[ent_idx].IsEmpty())
+    if (!stalls[stall_index].IsEmpty())
     {
         has_contest_animal = true;
-        contest_animal_index = ent_idx;
+        contest_animal_index = stall_index;
     }
 }
 
@@ -512,14 +512,14 @@ void Barn::ClearContestAnimalIndex()
     has_contest_animal = false;
 }
 
-void Barn::MoveToPregnancyStall(u32 pregnancy_stall_idx, u32 ent_idx)
+void Barn::MoveToPregnancyStall(u32 pregnancy_stall_idx, u32 stall_index)
 {
-    if (pregnancy_stall_idx < GetPregnancyStallCapacity() && ent_idx < GetCapacity())
+    if (pregnancy_stall_idx < GetPregnancyStallCapacity() && stall_index < GetCapacity())
     {
-        struct BarnAnimal const * barn_animal = ent[ent_idx].AsBarnAnimal();
+        struct BarnAnimal const * barn_animal = stalls[stall_index].AsBarnAnimal();
 
         if (barn_animal != nullptr && barn_animal->IsPregnant())
-            pregnancy_stall_ent_idx[pregnancy_stall_idx] = ent_idx;
+            pregnancy_stall_occupant[pregnancy_stall_idx] = stall_index;
     }
 }
 
@@ -530,13 +530,13 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
     if (!IsReadyToGiveBirth(pregnancy_stall_idx))
         return -1;
 
-    int ent_idx = pregnancy_stall_ent_idx[pregnancy_stall_idx];
-    pregnancy_stall_ent_idx[pregnancy_stall_idx] = -1;
+    int stall_index = pregnancy_stall_occupant[pregnancy_stall_idx];
+    pregnancy_stall_occupant[pregnancy_stall_idx] = -1;
 
-    vec = method_0800D1D8(pregnancy_stall_idx);
+    vec = GetNewbornPosition(pregnancy_stall_idx);
     ActorLocation actor_location = ActorLocation(Location(MAP_BARN, vec.x, vec.y), FACING_LEFT);
 
-    Cow * parent_cow = ent[ent_idx].AsCow();
+    Cow * parent_cow = stalls[stall_index].AsCow();
 
     if (parent_cow != nullptr)
     {
@@ -551,7 +551,7 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
         return InsertCow(new_cow);
     }
 
-    Sheep * parent_sheep = ent[ent_idx].AsSheep();
+    Sheep * parent_sheep = stalls[stall_index].AsSheep();
 
     if (parent_sheep != nullptr)
     {
@@ -569,47 +569,47 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
     return -1;
 }
 
-Barn::Ent::Ent()
+Barn::Stall::Stall()
     : occupied(false)
 {
 }
 
-bool Barn::Ent::IsEmpty() const
+bool Barn::Stall::IsEmpty() const
 {
     return !occupied;
 }
 
-BarnAnimal const * Barn::Ent::AsBarnAnimal() const
+BarnAnimal const * Barn::Stall::AsBarnAnimal() const
 {
     return occupied ? reinterpret_cast<BarnAnimal const *>(&placeholder) : nullptr;
 }
 
-Cow const * Barn::Ent::AsCow() const
+Cow const * Barn::Stall::AsCow() const
 {
     return (occupied && kind == KIND_COW) ? reinterpret_cast<Cow const *>(&placeholder) : nullptr;
 }
 
-Sheep const * Barn::Ent::AsSheep() const
+Sheep const * Barn::Stall::AsSheep() const
 {
     return (occupied && kind == KIND_SHEEP) ? reinterpret_cast<Sheep const *>(&placeholder) : nullptr;
 }
 
-BarnAnimal * Barn::Ent::AsBarnAnimal()
+BarnAnimal * Barn::Stall::AsBarnAnimal()
 {
     return occupied ? reinterpret_cast<BarnAnimal *>(&placeholder) : nullptr;
 }
 
-Cow * Barn::Ent::AsCow()
+Cow * Barn::Stall::AsCow()
 {
     return (occupied && kind == KIND_COW) ? reinterpret_cast<Cow *>(&placeholder) : nullptr;
 }
 
-Sheep * Barn::Ent::AsSheep()
+Sheep * Barn::Stall::AsSheep()
 {
     return (occupied && kind == KIND_SHEEP) ? reinterpret_cast<Sheep *>(&placeholder) : nullptr;
 }
 
-bool Barn::Ent::InsertCow(Cow const & to_copy)
+bool Barn::Stall::InsertCow(Cow const & to_copy)
 {
     if (!occupied)
     {
@@ -624,7 +624,7 @@ bool Barn::Ent::InsertCow(Cow const & to_copy)
     return false;
 }
 
-bool Barn::Ent::InsertSheep(Sheep const & to_copy)
+bool Barn::Stall::InsertSheep(Sheep const & to_copy)
 {
     if (!occupied)
     {
@@ -639,7 +639,7 @@ bool Barn::Ent::InsertSheep(Sheep const & to_copy)
     return false;
 }
 
-void Barn::Ent::Remove()
+void Barn::Stall::Remove()
 {
     if (occupied)
         occupied = false;

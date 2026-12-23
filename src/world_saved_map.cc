@@ -415,7 +415,7 @@ void GameSceneSavedMap::LoadTilemaps()
     case MAP_DATA_CHICKEN_COOP: {
         Coop const & coop = save->farm.coop;
         for (u32 index = 0; index < coop.GetCapacity(); ++index)
-            if (coop.HasBushelForEnt(index))
+            if (coop.HasBushelForStall(index))
                 RefreshCoopFeedTrough(this, index);
         if (save->farm.coop.IsIncubatorOccupied(0))
             RefreshWorldMapCoopIncubator(this, 0);
@@ -424,9 +424,9 @@ void GameSceneSavedMap::LoadTilemaps()
     case MAP_DATA_CHICKEN_COOP_UPGRADE_1: {
         Coop const & coop = save->farm.coop;
         for (u32 index = 0; index < coop.GetCapacity(); ++index)
-            if (coop.HasBushelForEnt(index))
+            if (coop.HasBushelForStall(index))
                 RefreshCoopFeedTrough(this, index);
-        if (coop.method_0800C5C4())
+        if (coop.HasMayonnaiseMaker())
             ApplyMapTilePatch(this, gCoopMayonnaiseMakerPatch, PLACEMENT_CHICKEN_COOP_UPGRADE_1_MAYONNAISE_MAKER);
         if (save->farm.coop.IsIncubatorOccupied(0))
             RefreshWorldMapCoopIncubator(this, 0);
@@ -452,9 +452,9 @@ void GameSceneSavedMap::LoadTilemaps()
         for (u32 index = 0; index < barn.GetPregnancyStallCapacity(); ++index)
             if (barn.HasBushelForPregnancyStall(index))
                 RefreshBarnFeedTrough(this, index + 16);
-        if (barn.method_0800CF00())
+        if (barn.HasCheeseMaker())
             ApplyMapTilePatch(this, gBarnCheeseMakerPatch, PLACEMENT_BARN_UPGRADE_1_CHEESE_MAKER);
-        if (barn.method_0800CF08())
+        if (barn.HasYarnMaker())
             ApplyMapTilePatch(this, gBarnYarnMakerPatch, PLACEMENT_BARN_UPGRADE_1_YARN_MAKER);
         break;
     }

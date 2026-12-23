@@ -19,7 +19,7 @@ struct Barn
 
     // clang-format on
 
-    struct Ent
+    struct Stall
     {
         enum Kind
         {
@@ -27,7 +27,7 @@ struct Barn
             KIND_COW,
         };
 
-        Ent();
+        Stall();
 
         bool IsEmpty() const;
         BarnAnimal const * AsBarnAnimal() const;
@@ -48,30 +48,30 @@ struct Barn
     Barn();
     Barn(Barn const & other);
 
-    static Vec2 method_0800CE58();
+    static Vec2 GetEntrancePosition();
 
     u32 GetUpgradeLevel() const;
     u32 GetStoredBushelCount() const;
     u32 GetCapacity() const;
     u32 GetPregnancyStallCapacity() const;
-    bool HasBushelForStall(u32 ent_idx) const;
+    bool HasBushelForStall(u32 stall_index) const;
     bool HasBushelForPregnancyStall(u32 pregnancy_stall_idx) const;
-    bool method_0800CF00() const;
-    bool method_0800CF08() const;
-    Cow const * GetCow(u32 ent_idx) const;
-    Sheep const * GetSheep(u32 ent_idx) const;
-    BarnAnimal const * GetBarnAnimal(u32 ent_idx) const;
-    int GetNextFreeStall(u32 ent_idx) const;
+    bool HasCheeseMaker() const;
+    bool HasYarnMaker() const;
+    Cow const * GetCow(u32 stall_index) const;
+    Sheep const * GetSheep(u32 stall_index) const;
+    BarnAnimal const * GetBarnAnimal(u32 stall_index) const;
+    int GetNextFreeStall(u32 stall_index) const;
     u32 CountCows() const;
     u32 CountSheeps() const;
     u32 CountBarnAnimals() const;
     int GetContestAnimalIndex() const;
-    Vec2 method_0800D074(u32 ent_idx) const;
-    Vec2 method_0800D0C0(u32 pregnancy_stall_idx) const;
+    Vec2 GetStallPosition(u32 stall_index) const;
+    Vec2 GetPregnancyStallPosition(u32 pregnancy_stall_idx) const;
     int GetFreePregnancyStall() const;
     bool IsReadyToGiveBirth(u32 pregnancy_stall_idx) const;
     int GetPregnancyStallLinkedStall(u32 pregnancy_stall_idx) const;
-    Vec2 method_0800D1D8(u32 pregnancy_stall_idx) const;
+    Vec2 GetNewbornPosition(u32 pregnancy_stall_idx) const;
     u32 GetLongestLivedCowAge() const;
     char const * GetLongestLivedCowName() const;
     u32 GetLongestLivedSheepAge() const;
@@ -79,39 +79,39 @@ struct Barn
     void Upgrade();
     void AddStoredBushels(u32 amount);
     void SubtractStoredBushels(u32 amount);
-    void SetBushelForStall(u32 ent_idx);
-    void ClearBushelForStall(u32 ent_idx);
+    void SetBushelForStall(u32 stall_index);
+    void ClearBushelForStall(u32 stall_index);
     void SetBushelForPregnancyStall(u32 pregnancy_stall_idx);
     void ClearBushelForPregnancyStall(u32 pregnancy_stall_idx);
-    void method_0800D3A0();
-    void method_0800D3B8();
-    Cow * GetCow(u32 ent_idx);
-    Sheep * GetSheep(u32 ent_idx);
-    BarnAnimal * GetBarnAnimal(u32 ent_idx);
+    void InstallCheeseMaker();
+    void InstallYarnMaker();
+    Cow * GetCow(u32 stall_index);
+    Sheep * GetSheep(u32 stall_index);
+    BarnAnimal * GetBarnAnimal(u32 stall_index);
     int InsertCow(Cow const & to_copy);
     int InsertSheep(Sheep const & to_copy);
-    void Remove(u32 ent_idx);
-    void RemoveAndRecordLifespan(u32 ent_idx);
+    void Remove(u32 stall_index);
+    void RemoveAndRecordLifespan(u32 stall_index);
     void DayUpdate();
-    void SetContestAnimalIndex(u32 ent_idx);
+    void SetContestAnimalIndex(u32 stall_index);
     void ClearContestAnimalIndex();
-    void MoveToPregnancyStall(u32 pregnancy_stall_idx, u32 ent_idx);
+    void MoveToPregnancyStall(u32 pregnancy_stall_idx, u32 stall_index);
     int AttemptBirth(u32 pregnancy_stall_idx);
 
     /* +00 */ u32 upgrade_level : 1;
     /* +00 */ u32 stored_bushel_count : 10;
-    /* +01 */ bool unk_1_3 : 1;
-    /* +01 */ bool unk_1_4 : 1;
+    /* +01 */ bool has_cheese_maker : 1;
+    /* +01 */ bool has_yarn_maker : 1;
     /* +01 */ u32 stall_bushels : MAX_CAPACITY;
     /* +03 */ u32 pregnancy_stall_bushels : MAX_PREGNANCY_STALL_CAPACITY;
     /* +03 */ bool has_contest_animal : 1;
     /* +04 */ u32 contest_animal_index : 4;
     /* +04 */ u32 longest_lived_cow_age : 10;
     /* +05 */ u32 longest_lived_sheep_age : 10;
-    /* +07 */ i8 pregnancy_stall_ent_idx[MAX_PREGNANCY_STALL_CAPACITY];
+    /* +07 */ i8 pregnancy_stall_occupant[MAX_PREGNANCY_STALL_CAPACITY];
     /* +0C */ FixedStr<12> longest_lived_cow_name;
     /* +1C */ FixedStr<12> longest_lived_sheep_name;
-    /* +2C */ Ent ent[MAX_CAPACITY];
+    /* +2C */ Stall stalls[MAX_CAPACITY];
 };
 
 

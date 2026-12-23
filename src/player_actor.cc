@@ -4104,7 +4104,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
             break;
         u32 food_id = Livestock::GetEggFoodId(egg->quality);
         GetGameWorld(*player)->RemoveEntity(slot);
-        player->save_image->farm.coop.method_0800C9B8(egg_slot);
+        player->save_image->farm.coop.RemoveEgg(egg_slot);
         RucksackItem item = Food(food_id);
         player->PickUpRucksackItem(item, false);
         return;

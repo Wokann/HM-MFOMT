@@ -3167,7 +3167,7 @@ void GameSceneWorld::RecoverWorldEntitiesForNewDay()
                     {
                         i32 stall_index = slot_id - ENTITY_ANIMAL_CHICKEN_SLOT_1;
                         Vec2 stall_location;
-                        stall_location = save->farm.coop.method_0800C6F0(stall_index);
+                        stall_location = save->farm.coop.GetStallPosition(stall_index);
                         Location const & destination = PackRecoveryLocation(recovery_storage + sizeof(ActorLocation),
                             MAP_CHICKEN_COOP, stall_location.x, stall_location.y);
                         SetRecoveredActorLocation(static_cast<AActorEntity *>(entity), recovery_storage, destination, 1);
@@ -3191,7 +3191,7 @@ void GameSceneWorld::RecoverWorldEntitiesForNewDay()
                 if (entity)
                 {
                     RemoveEntity(slot_id);
-                    save->farm.coop.method_0800C9B8(slot_id - COOP_EGG_ENTITY_SLOT_1);
+                    save->farm.coop.RemoveEgg(slot_id - COOP_EGG_ENTITY_SLOT_1);
                 }
                 break;
             case ENTITY_BARN_ANIMAL_SLOT_1:
@@ -3217,7 +3217,7 @@ void GameSceneWorld::RecoverWorldEntitiesForNewDay()
                     {
                         i32 stall_index = slot_id - ENTITY_BARN_ANIMAL_SLOT_1;
                         Vec2 stall_location;
-                        stall_location = save->farm.barn.method_0800D074(stall_index);
+                        stall_location = save->farm.barn.GetStallPosition(stall_index);
                         Location const & destination = PackRecoveryLocation(recovery_storage + sizeof(ActorLocation),
                             MAP_BARN, stall_location.x, stall_location.y);
                         u32 const facing = (static_cast<u32>(stall_index) >> 2) & 1;
@@ -3347,7 +3347,7 @@ EC void RepositionBlockedFarmHouseEntities(GameSceneWorld & world)
         case COOP_EGG_ENTITY_SLOT_8:
             if (entity != nullptr) {
                 world.RemoveEntity(entity_id);
-                world.save->farm.coop.method_0800C9B8(entity_id - COOP_EGG_ENTITY_SLOT_1);
+                world.save->farm.coop.RemoveEgg(entity_id - COOP_EGG_ENTITY_SLOT_1);
             }
             break;
         }

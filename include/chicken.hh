@@ -19,7 +19,7 @@ struct Chicken : public Livestock
     Chicken(ActorLocation const & location, u32 age, u32 days_fed);
 
     u32 GetGrowthStage() const;
-    bool method_0809BCC0() const;
+    bool CanLayEgg() const;
     void SetFed();
     ProductRank ConsumeProduct();
     void SetMovementState(ChickenMovementState const * param);

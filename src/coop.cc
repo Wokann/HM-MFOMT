@@ -1,3 +1,4 @@
+#include "constants/entities.h"
 #include "constants/maps.h"
 #include "coop.hh"
 
@@ -8,13 +9,18 @@
 #include <new>
 
 Coop::Coop()
-    : upgrade_level(0), stored_bushel_count(0), unk_001_3(false), unk_001_4(0), has_contest_animal(false), longest_lived_chicken_age(0)
+    : upgrade_level(0),
+      stored_bushel_count(0),
+      has_mayonnaise_maker(false),
+      stall_bushels(0),
+      has_contest_animal(false),
+      longest_lived_chicken_age(0)
 {
 }
 
-Vec2 Coop::method_0800C554()
+Vec2 Coop::GetEntrancePosition()
 {
-    return Vec2(0x78, 0xD8);
+    return Vec2(120, 216);
 }
 
 u32 Coop::GetUpgradeLevel() const
@@ -32,37 +38,37 @@ u32 Coop::GetCapacity() const
     return std::min<u32>(MAX_CAPACITY, 4 + upgrade_level * 4);
 }
 
-bool Coop::HasBushelForEnt(u32 ent_idx) const
+bool Coop::HasBushelForStall(u32 stall_index) const
 {
-    if (ent_idx < GetCapacity())
-        return !!(unk_001_4 & (1 << ent_idx));
+    if (stall_index < GetCapacity())
+        return !!(stall_bushels & (1 << stall_index));
 
     return false;
 }
 
-bool Coop::method_0800C5C4() const
+bool Coop::HasMayonnaiseMaker() const
 {
-    return unk_001_3;
+    return has_mayonnaise_maker;
 }
 
-Chicken const * Coop::GetChicken(u32 ent_idx) const
+Chicken const * Coop::GetChicken(u32 stall_index) const
 {
-    if (ent_idx < GetCapacity())
-        return ent[ent_idx].GetChicken();
+    if (stall_index < GetCapacity())
+        return stalls[stall_index].GetChicken();
 
     return nullptr;
 }
 
-int Coop::GetNextFreeEnt(u32 ent_idx) const
+int Coop::GetNextFreeStall(u32 stall_index) const
 {
     u32 capacity = GetCapacity();
 
-    while (ent_idx < capacity)
+    while (stall_index < capacity)
     {
-        if (ent[ent_idx].IsFree())
-            return ent_idx;
+        if (stalls[stall_index].IsFree())
+            return stall_index;
 
-        ent_idx++;
+        stall_index++;
     }
 
     return -1;
@@ -75,7 +81,7 @@ u32 Coop::CountChickens() const
 
     for (u32 idx = 0; idx < capacity; idx++)
     {
-        if (ent[idx].GetChicken() != nullptr)
+        if (stalls[idx].GetChicken() != nullptr)
             result++;
     }
 
@@ -97,12 +103,12 @@ bool Coop::IsIncubatorOccupied(u32 incubator_idx) const
     return false;
 }
 
-Coop::Egg const * Coop::GetEgg(u32 ent_idx) const
+Coop::Egg const * Coop::GetEgg(u32 stall_index) const
 {
-    if (ent_idx < GetCapacity())
+    if (stall_index < GetCapacity())
     {
-        if (static_cast<u16>(egg[ent_idx].location.map) < MAP_NONE)
-            return &egg[ent_idx];
+        if (static_cast<u16>(egg[stall_index].location.map) < MAP_NONE)
+            return &egg[stall_index];
     }
 
     return nullptr;
@@ -116,14 +122,14 @@ int Coop::GetContestAnimalIndex() const
     return -1;
 }
 
-Vec2 Coop::method_0800C6F0(u32 ent_idx) const
+Vec2 Coop::GetStallPosition(u32 stall_index) const
 {
     u32 capacity = GetCapacity();
 
-    if (ent_idx >= capacity)
-        ent_idx %= capacity;
+    if (stall_index >= capacity)
+        stall_index %= capacity;
 
-    u32 x_off = ent_idx * 24;
+    u32 x_off = stall_index * 24;
 
     return Vec2(136 + x_off, 96);
 }
@@ -136,7 +142,7 @@ bool Coop::ShouldHatch(u32 incubator_idx) SHOULD_BE(const)
     return false;
 }
 
-Vec2 Coop::method_0800C748(u32 incubator_idx) const
+Vec2 Coop::GetHatchPosition(u32 incubator_idx) const
 {
     return Vec2(40, 152 - 32 * incubator_idx);
 }
@@ -170,59 +176,59 @@ void Coop::SubtractStoredBushels(u32 amount)
         stored_bushel_count -= amount;
 }
 
-void Coop::SetEntBushel(u32 ent_idx)
+void Coop::SetBushelForStall(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
+    if (stall_index < GetCapacity())
     {
-        if ((unk_001_4 & (1 << ent_idx)) == 0)
-            unk_001_4 |= (1 << ent_idx);
+        if ((stall_bushels & (1 << stall_index)) == 0)
+            stall_bushels |= (1 << stall_index);
     }
 }
 
-void Coop::ClearEntBushel(u32 ent_idx)
+void Coop::ClearBushelForStall(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
+    if (stall_index < GetCapacity())
     {
-        if ((unk_001_4 & (1 << ent_idx)) != 0)
-            unk_001_4 &= ~(1 << ent_idx);
+        if ((stall_bushels & (1 << stall_index)) != 0)
+            stall_bushels &= ~(1 << stall_index);
     }
 }
 
-void Coop::method_0800C888()
+void Coop::InstallMayonnaiseMaker()
 {
-    unk_001_3 = true;
+    has_mayonnaise_maker = true;
 }
 
-Chicken * Coop::GetChicken(u32 ent_idx)
+Chicken * Coop::GetChicken(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
-        return ent[ent_idx].GetChicken();
+    if (stall_index < GetCapacity())
+        return stalls[stall_index].GetChicken();
 
     return nullptr;
 }
 
 int Coop::InsertChicken(Chicken const & to_copy)
 {
-    for (int idx = GetNextFreeEnt(0); idx >= 0; idx = GetNextFreeEnt(idx + 1))
+    for (int idx = GetNextFreeStall(0); idx >= 0; idx = GetNextFreeStall(idx + 1))
     {
-        if (ent[idx].Insert(to_copy))
+        if (stalls[idx].Insert(to_copy))
             return idx;
     }
 
     return -1;
 }
 
-void Coop::Remove(u32 ent_idx)
+void Coop::Remove(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
+    if (stall_index < GetCapacity())
     {
-        ent[ent_idx].Remove();
+        stalls[stall_index].Remove();
     }
 }
 
-void Coop::RemoveAndRecordLifespan(u32 ent_idx)
+void Coop::RemoveAndRecordLifespan(u32 stall_index)
 {
-    Chicken * chicken = GetChicken(ent_idx);
+    Chicken * chicken = GetChicken(stall_index);
 
     if (chicken != nullptr)
     {
@@ -234,7 +240,7 @@ void Coop::RemoveAndRecordLifespan(u32 ent_idx)
             longest_lived_chicken_name = chicken->GetName();
         }
 
-        Remove(ent_idx);
+        Remove(stall_index);
     }
 }
 
@@ -246,25 +252,25 @@ void Coop::BeginIncubation(u32 incubator_idx)
     }
 }
 
-void Coop::method_0800C9B8(u32 ent_idx)
+void Coop::RemoveEgg(u32 stall_index)
 {
-    if (ent_idx < GetCapacity())
+    if (stall_index < GetCapacity())
     {
-        egg[ent_idx].location.map = MAP_NONE;
+        egg[stall_index].location.map = MAP_NONE;
     }
 }
 
 void Coop::DayUpdate()
 {
-    u32 feed_count = popcnt(unk_001_4);
-    unk_001_4 = 0;
+    u32 feed_count = popcnt(stall_bushels);
+    stall_bushels = 0;
 
     for (u32 capacity = GetCapacity(), i = 0; i < capacity; ++i)
     {
-        if (ent[i].IsFree())
+        if (stalls[i].IsFree())
             continue;
 
-        Chicken * chicken = ent[i].GetChicken();
+        Chicken * chicken = stalls[i].GetChicken();
 
         if (chicken == nullptr)
             continue;
@@ -284,7 +290,7 @@ void Coop::DayUpdate()
 
         chicken->DayUpdate();
 
-        if (chicken->method_0809BCC0())
+        if (chicken->CanLayEgg())
         {
             egg[i] = Egg(chicken->GetLocation(), chicken->ConsumeProduct());
         }
@@ -297,17 +303,17 @@ void Coop::DayUpdate()
     }
 }
 
-void Coop::SetContestAnimalIndex(u32 ent_idx)
+void Coop::SetContestAnimalIndex(u32 stall_index)
 {
     u32 capacity = GetCapacity();
 
-    if (ent_idx >= capacity)
-        ent_idx %= capacity;
+    if (stall_index >= capacity)
+        stall_index %= capacity;
 
-    if (!ent[ent_idx].IsFree())
+    if (!stalls[stall_index].IsFree())
     {
         has_contest_animal = true;
-        contest_animal_index = ent_idx;
+        contest_animal_index = stall_index;
     }
 }
 
@@ -323,9 +329,9 @@ int Coop::AttemptHatch(u32 incubator_idx)
         incubator[incubator_idx].Remove();
 
         Vec2 vec;
-        vec = method_0800C748(incubator_idx);
+        vec = GetHatchPosition(incubator_idx);
 
-        ActorLocation actor_location(Location(MAP_CHICKEN_COOP, vec.x, vec.y), 3);
+        ActorLocation actor_location(Location(MAP_CHICKEN_COOP, vec.x, vec.y), FACING_RIGHT);
 
         Chicken new_chicken(actor_location, 0, 0);
         new_chicken.AddAffection(rand() % 10);
@@ -336,22 +342,22 @@ int Coop::AttemptHatch(u32 incubator_idx)
     return -1;
 }
 
-bool Coop::Ent::IsFree() const
+bool Coop::Stall::IsFree() const
 {
     return !occupied;
 }
 
-Chicken const * Coop::Ent::GetChicken() const
+Chicken const * Coop::Stall::GetChicken() const
 {
     return !occupied ? nullptr : reinterpret_cast<Chicken const *>(&placeholder);
 }
 
-Chicken * Coop::Ent::GetChicken()
+Chicken * Coop::Stall::GetChicken()
 {
     return !occupied ? nullptr : reinterpret_cast<Chicken *>(&placeholder);
 }
 
-bool Coop::Ent::Insert(Chicken const & to_copy)
+bool Coop::Stall::Insert(Chicken const & to_copy)
 {
     if (!occupied)
     {
@@ -365,7 +371,7 @@ bool Coop::Ent::Insert(Chicken const & to_copy)
     return false;
 }
 
-void Coop::Ent::Remove()
+void Coop::Stall::Remove()
 {
     if (occupied)
         occupied = false;

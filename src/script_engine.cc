@@ -1266,13 +1266,13 @@ int ScriptEngine::OnCall(int id)
         u32 trough_index = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
-        engine->stack.Push(save->farm.coop.HasBushelForEnt(trough_index));
+        engine->stack.Push(save->farm.coop.HasBushelForStall(trough_index));
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::FillChickenFeedTrough: {
         i32 trough_index = engine->stack.Top();
         engine->stack.Pop();
-        engine->save->farm.coop.SetEntBushel(trough_index);
+        engine->save->farm.coop.SetBushelForStall(trough_index);
         if (engine->scene != nullptr)
             engine->scene->RefreshChickenFeedTrough(trough_index);
         return SCRIPT_CONTINUE;
@@ -3101,13 +3101,13 @@ int ScriptEngine::OnCall(int id)
         break;
     }
     case ScriptCall::IsMayonnaiseMakerInstalled:
-        engine->stack.Push(engine->save->farm.coop.method_0800C5C4());
+        engine->stack.Push(engine->save->farm.coop.HasMayonnaiseMaker());
         return SCRIPT_CONTINUE;
     case ScriptCall::IsCheeseMakerInstalled:
-        engine->stack.Push(engine->save->farm.barn.method_0800CF00());
+        engine->stack.Push(engine->save->farm.barn.HasCheeseMaker());
         return SCRIPT_CONTINUE;
     case ScriptCall::IsYarnMakerInstalled:
-        engine->stack.Push(engine->save->farm.barn.method_0800CF08());
+        engine->stack.Push(engine->save->farm.barn.HasYarnMaker());
         return SCRIPT_CONTINUE;
     case ScriptCall::GetFishCatchCount: {
         u32 record_id = engine->stack.Top();

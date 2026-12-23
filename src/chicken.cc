@@ -27,7 +27,7 @@ u32 Chicken::GetGrowthStage() const
         return ANIMAL_CHICKEN_GROWTH_STAGE_ADULT;
 }
 
-bool Chicken::method_0809BCC0() const
+bool Chicken::CanLayEgg() const
 {
     return GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT && !IsSick() && !IsUnhappy();
 }

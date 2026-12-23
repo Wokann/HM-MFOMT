@@ -223,9 +223,9 @@ u32 GetFarmDegreeBuildingScore(FarmDegree const * degree)
         score += 3000;
     if (degree->game->farm.farm_house.GetShelf() != nullptr)
         score += 3000;
-    score += (degree->game->farm.coop.method_0800C5C4()
-            + degree->game->farm.barn.method_0800CF00()
-            + degree->game->farm.barn.method_0800CF08()) * 4000;
+    score += (degree->game->farm.coop.HasMayonnaiseMaker()
+            + degree->game->farm.barn.HasCheeseMaker()
+            + degree->game->farm.barn.HasYarnMaker()) * 4000;
     score += (degree->game->HasMountainCottage()
             + degree->game->HasTownCottage()
             + degree->game->HasSeasideCottage()) * 2000;

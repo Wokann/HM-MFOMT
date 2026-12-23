@@ -806,31 +806,31 @@ Farm::Farm(Farm const & other)
 Barn::Barn(Barn const & other)
     : upgrade_level(other.upgrade_level),
       stored_bushel_count(other.stored_bushel_count),
-      unk_1_3(other.unk_1_3),
-      unk_1_4(other.unk_1_4),
+      has_cheese_maker(other.has_cheese_maker),
+      has_yarn_maker(other.has_yarn_maker),
       stall_bushels(other.stall_bushels),
       pregnancy_stall_bushels(other.pregnancy_stall_bushels),
       has_contest_animal(other.has_contest_animal),
       contest_animal_index(other.contest_animal_index),
       longest_lived_cow_age(other.longest_lived_cow_age),
       longest_lived_sheep_age(other.longest_lived_sheep_age),
-      pregnancy_stall_ent_idx(const_cast<Barn &>(other).pregnancy_stall_ent_idx),
+      pregnancy_stall_occupant(const_cast<Barn &>(other).pregnancy_stall_occupant),
       longest_lived_cow_name(other.longest_lived_cow_name),
       longest_lived_sheep_name(other.longest_lived_sheep_name),
-      ent(const_cast<Barn &>(other).ent)
+      stalls(const_cast<Barn &>(other).stalls)
 {
 }
 
 Coop::Coop(Coop const & other)
     : upgrade_level(other.upgrade_level),
       stored_bushel_count(other.stored_bushel_count),
-      unk_001_3(other.unk_001_3),
-      unk_001_4(other.unk_001_4),
+      has_mayonnaise_maker(other.has_mayonnaise_maker),
+      stall_bushels(other.stall_bushels),
       has_contest_animal(other.has_contest_animal),
       contest_animal_index(other.contest_animal_index),
       longest_lived_chicken_age(other.longest_lived_chicken_age),
       longest_lived_chicken_name(other.longest_lived_chicken_name),
-      ent(const_cast<Coop &>(other).ent),
+      stalls(const_cast<Coop &>(other).stalls),
       egg(const_cast<Coop &>(other).egg),
       incubator(const_cast<Coop &>(other).incubator)
 {

@@ -290,12 +290,12 @@ u32 BlacksmithShopSceneCore::Run()
         catalog.PushBack(2);
     if (IsToolUnowned(ITEM_TOOL_CLIPPER_OR_CLIPPERS))
         catalog.PushBack(3);
-    if (save->farm.coop.GetUpgradeLevel() != 0 && !save->farm.coop.method_0800C5C4())
+    if (save->farm.coop.GetUpgradeLevel() != 0 && !save->farm.coop.HasMayonnaiseMaker())
         catalog.PushBack(4);
     if (save->farm.barn.GetUpgradeLevel() != 0) {
-        if (!save->farm.barn.method_0800CF00())
+        if (!save->farm.barn.HasCheeseMaker())
             catalog.PushBack(5);
-        if (!save->farm.barn.method_0800CF08())
+        if (!save->farm.barn.HasYarnMaker())
             catalog.PushBack(6);
     }
     catalog.PushBack(7);

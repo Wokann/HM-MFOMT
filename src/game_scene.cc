@@ -1824,7 +1824,7 @@ void GameScene::ClearContestAnimal(i32 animal_kind)
         u32 entity_id = ENTITY_BARN_ANIMAL_SLOT_1 + slot;
         current->game_object->vfunc_38(entity_id);
         AEntity * animal = SuspendRefreshedContestAnimal(current->game_object->GetEntity(entity_id));
-        Vec2 position = current->GetSave()->farm.barn.method_0800D074(slot);
+        Vec2 position = current->GetSave()->farm.barn.GetStallPosition(slot);
         if (animal != nullptr)
             animal->SetLocation(MAP_BARN, position.x, position.y);
         break;
@@ -1837,7 +1837,7 @@ void GameScene::ClearContestAnimal(i32 animal_kind)
         u32 entity_id = ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot;
         current->game_object->vfunc_38(entity_id);
         AEntity * chicken = SuspendRefreshedContestAnimal(current->game_object->GetEntity(entity_id));
-        Vec2 position = current->GetSave()->farm.coop.method_0800C6F0(slot);
+        Vec2 position = current->GetSave()->farm.coop.GetStallPosition(slot);
         if (chicken != nullptr)
             chicken->SetLocation(MAP_CHICKEN_COOP, position.x, position.y);
         break;
