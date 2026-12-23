@@ -35,7 +35,7 @@ struct GameDisplayOptions {
     bool show_clock : 1;
     bool show_portrait : 1;
     bool show_nameplate : 1;
-    u32 unk_4 : 28;
+    u32 display_unknown : 28;
 };
 
 
@@ -97,7 +97,7 @@ struct HorseRaceSaveData {
     u8 player_horse_entered : 1;
     bool race_cancelled : 1; // The scene resumes the event with FESTIVAL_HORSE_RACE_INTERFACE_CANCELLED.
     bool player_horse_won : 1;
-    u32 unk_2C_24 : 8;
+    u32 race_unknown : 8;
     HorseRaceSaveData() : round_index(3), medals(0),
         power_berry_redeemed(false), jewel_of_truth_redeemed(false), player_horse_entered(false),
         race_cancelled(false), player_horse_won(false) {}
@@ -146,7 +146,7 @@ struct GameStateSaveImage {
     /* bit 02 */ bool owns_seaside_cottage : 1;
     /* bit 03 */ bool obtained_mythic_tool : 1;
     /* bit 04 */ bool offered_small_fish_at_beach : 1;
-    /* bit 05 */ u32 unk_5 : 8;
+    /* bit 05 */ u32 save_flags_unknown : 8;
     /* bit 13 */ u32 sprite_harvesting_record : 5;
     /* bit 18 */ u32 sprite_animal_care_record : 7;
     /* bit 25 */ u8 sprite_watering_record : 6;

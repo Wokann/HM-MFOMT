@@ -282,7 +282,7 @@ struct GameEventState {
     u32 collect_power_berry_event_state : 2;
     u32 kappa_mystic_berry_reward_state : 2;
     u32 kappa_daily_appearance_event_state : 2;
-    u32 unk_40_0 : 1;
+    u32 kappa_event_unknown : 1;
     u32 kappa_jewel_exchange_state : 2;
     u32 unknown_013 : 4;
     u32 village_girls_cooking_request_event_state : 2;
@@ -323,8 +323,8 @@ struct GameEventState {
     u32 achievement_collected_every_spring_mine_item_state : 2;
     u32 achievement_collected_every_lake_mine_item_state : 2;
 
-    u32 unk_4A_0 : 2;
-    u32 unk_4A_2 : 2;
+    u32 family_event_unknown_1 : 2;
+    u32 family_event_unknown_2 : 2;
     u32 kappa_anniversary_and_birthday_event_state : 2;
     u32 kappa_fiftieth_anniversary_gift_event_state : 2;
     u32 kappa_family_event_child_stage_1_state : 2;
@@ -334,8 +334,8 @@ struct GameEventState {
     u32 kappa_childbirth_event_state : 2;
     u32 kappa_child_first_steps_event_state : 2;
     u32 kappa_child_injury_event_state : 2;
-    u32 unk_4C_6 : 2;
-    u32 unk_4D_0 : 2;
+    u32 family_event_unknown_3 : 2;
+    u32 family_event_unknown_4 : 2;
     u32 won_anniversary_and_birthday_event_state : 2;
     u32 won_fiftieth_anniversary_gift_event_state : 2;
     u32 won_family_event_child_stage_1_state : 2;
@@ -345,8 +345,8 @@ struct GameEventState {
     u32 won_childbirth_event_state : 2;
     u32 won_child_first_steps_event_state : 2;
     u32 won_child_injury_event_state : 2;
-    u32 unk_4F_4 : 2;
-    u32 unk_4F_6 : 2;
+    u32 family_event_unknown_5 : 2;
+    u32 family_event_unknown_6 : 2;
     u32 gourmet_anniversary_and_birthday_event_state : 2;
     u32 gourmet_fiftieth_anniversary_gift_event_state : 2;
     u32 gourmet_family_event_child_stage_1_state : 2;
@@ -415,7 +415,7 @@ struct GameEventState {
     u32 harvest_festival_session_phase : 1;
     u32 unknown_022 : 1;
     u32 moon_viewing_festival_event_state : 2;
-    bool unk_5D_7 : 1;
+    bool festival_unknown : 1;
     u32 festival_moon_viewing_partner_index : 4;
 
     u32 fall_festival_horse_race_invitation_event_state : 2;
@@ -646,8 +646,8 @@ struct GameEventState {
     u32 cooking_festival_wins : 8;
     u32 shop_purchase_count_cyclic : 8;
     u32 queen_of_the_night_offerings_toward_pressed_flower : 8;
-    u32 unk_94_7 : 1;
-    u32 unk_95_0 : 1;
+    u32 event_flag_unknown_1 : 1;
+    u32 event_flag_unknown_2 : 1;
     u32 harvest_goddess_rock_paper_scissors_100_win_achievement_recorded : 1;
     u32 harvest_goddess_number_guessing_100_win_achievement_recorded : 1;
     u32 gourmet_lunch_visit_occurred_this_month : 1;

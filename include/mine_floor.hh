@@ -114,8 +114,8 @@ struct MineFloorState
     bool found_goddess_jewel_b190 : 1;
     bool found_goddess_jewel_b202 : 1;
     bool found_goddess_jewel_b222 : 1;
-    bool unk_626_6 : 1;
-    bool unk_626_7 : 1;
+    bool found_unknown_23 : 1;
+    bool found_unknown_24 : 1;
 };
 
 // Two columns across three rows; the first row is written to a separate layer.

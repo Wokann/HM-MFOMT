@@ -45,7 +45,7 @@ typedef struct CookingRecipeRecord
     u16 ingredients[8];
     u32 utensil_mask : 12;
     u32 learned : 1;
-    u32 unk_13_5 : 3;
+    u32 recipe_flags_unknown : 3;
 } CookingRecipeRecord;
 
 #ifdef __cplusplus
@@ -65,7 +65,7 @@ typedef struct CookingRecipeEvaluation
     i16 stamina_bonus;
     i16 fatigue_bonus;
     u16 utensil_mask;
-    u8 unk_08[12];
+    u8 evaluation_unknown[12];
 
 #ifdef __cplusplus
     Food ToFood() const
