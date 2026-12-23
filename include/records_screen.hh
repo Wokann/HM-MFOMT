@@ -227,10 +227,10 @@ extern u16 const gRecordsMinigameTask06Palette[];
 extern RecordsScreenTaskResourcePair const gRecordsScreenMinigameTaskResources[];
 
 extern char const gText_Records_FarmDegree[];
+extern char const gText_Records_DegreeSuffix[];
 #if defined(REGION_JP)
-extern char const gText_Records_Girl[];
-#endif
 extern char const gText_Records_Points[];
+#endif
 extern char const gText_Records_NumberShipped[];
 extern char const gText_Records_ShippedCountSuffix[];
 extern char const gText_Records_Fishing[];

@@ -3,7 +3,7 @@
 char const gText_Records_FarmDegree[] =
     "Farm Degree";
 
-char const gText_Records_Points[] =
+char const gText_Records_DegreeSuffix[] =
     "Pts ";
 
 char const gText_Records_NumberShipped[] =

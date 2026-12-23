@@ -100,11 +100,7 @@ FarmDegreeRecordsPage::FarmDegreeRecordsPage(ScrollMenu * menu, GameStateSaveIma
         TextTile   = 384
     };
 
-#if defined(REGION_JP)
-    degree_suffix.DrawLabel(gText_Records_Girl);
-#elif defined(REGION_US)
-    degree_suffix.DrawLabel(gText_Records_Points);
-#endif
+    degree_suffix.DrawLabel(gText_Records_DegreeSuffix);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), degree_suffix.TileData(),
         BG_VRAM_TILES[SuffixTile], degree_suffix.TileBytes());
 

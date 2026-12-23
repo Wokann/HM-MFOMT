@@ -3,7 +3,7 @@
 char const gText_Records_FarmDegree[] =
     "牧場度";
 
-char const gText_Records_Girl[] =
+char const gText_Records_DegreeSuffix[] =
     "Girl";
 
 char const gText_Records_NumberShipped[] =
