@@ -67,7 +67,7 @@ void EventScript_0040_LoveEvent_Kai_NicknameChoice(void)
             ShowTalkMessage(gText_LoveEvent_Kai_Nickname_KaiRequestsAnotherNickname);
             CloseTalkWindow();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-            OpenNameEntry(NAME_ENTRY_SPOUSE_NICKNAME, NAME_ENTRY_SINGLETON_SLOT);
+            OpenNameEntry(NAME_ENTRY_PLAYER_NICKNAME, NAME_ENTRY_SINGLETON_SLOT);
             PreparePlayerForScriptedAnimation();
             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             OpenTalkWindow();

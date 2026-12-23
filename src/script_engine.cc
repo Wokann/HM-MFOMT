@@ -1932,9 +1932,9 @@ int ScriptEngine::OnCall(int id)
         char const * nickname = ScriptCallText(*engine, id);
         if (strlen(nickname) > 1
             && ((static_cast<u8>(nickname[0]) << 8) + static_cast<u8>(nickname[1])) == GameSceneTextVariables::PLAYER_NAME)
-            engine->save->farmer.SetSpouseNickname(engine->save->farmer.GetName());
+            engine->save->farmer.SetNickname(engine->save->farmer.GetName());
         else
-            engine->save->farmer.SetSpouseNickname(nickname);
+            engine->save->farmer.SetNickname(nickname);
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::EnableScriptedNpcControl: {

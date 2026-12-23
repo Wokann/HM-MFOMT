@@ -19,7 +19,7 @@ SceneTransitionOwner SavedNameEntryScene::Run()
     case NAME_ENTRY_SHEEP: prompt = gText_Possessive_Sheep; break;
     case NAME_ENTRY_CHICKEN: prompt = gText_Possessive_Chicken; break;
     case NAME_ENTRY_CHILD: prompt = gText_Possessive_Child; break;
-    case NAME_ENTRY_SPOUSE_NICKNAME: prompt = gText_Possessive_Player; break;
+    case NAME_ENTRY_PLAYER_NICKNAME: prompt = gText_Possessive_Player; break;
     default: return continuation;
     }
     NewGameNameInputScene keyboard(prompt, nullptr);
@@ -47,8 +47,8 @@ SceneTransitionOwner SavedNameEntryScene::Run()
             child->SetName(keyboard.GetName());
         break;
     }
-    case NAME_ENTRY_SPOUSE_NICKNAME:
-        save->farmer.SetSpouseNickname(keyboard.GetName());
+    case NAME_ENTRY_PLAYER_NICKNAME:
+        save->farmer.SetNickname(keyboard.GetName());
         break;
     default:
         return continuation;

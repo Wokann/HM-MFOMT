@@ -30,9 +30,9 @@ char const * Farmer::GetName() const
     return name;
 }
 
-char const * Farmer::GetSpouseNickname() const
+char const * Farmer::GetNickname() const
 {
-    return spouse_nickname;
+    return nickname;
 }
 
 GameDate Farmer::GetBirthday() const
@@ -242,9 +242,9 @@ EC bool IsFarmerOutfitRefreshPending(Farmer const & self)
     return self.outfit_refresh_pending;
 }
 
-void Farmer::SetSpouseNickname(char const * value)
+void Farmer::SetNickname(char const * value)
 {
-    spouse_nickname = FixedStr<12>(value);
+    nickname = FixedStr<12>(value);
 }
 
 EC void AdjustFarmerStamina(Farmer & self, int increase)

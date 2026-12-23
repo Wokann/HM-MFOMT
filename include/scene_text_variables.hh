@@ -25,7 +25,7 @@ struct GameSceneTextVariables : ScriptTextVariableStore
         VARIABLE_2,
         VARIABLE_3,
         VARIABLE_4,
-        SPOUSE_NICKNAME,
+        PLAYER_NICKNAME,
         CHILD_NAME,
         LINK_PARTNER_FARM_NAME,
         LINK_PARTNER_PLAYER_NAME,

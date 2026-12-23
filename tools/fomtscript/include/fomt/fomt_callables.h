@@ -2728,12 +2728,12 @@ GameCubeLinkResult RunGameCubeLink(void);
  * Parameter:
  * kind is NAME_ENTRY_* or an exact numeric kind; target_index selects the
  * animal slot for animal births and is NAME_ENTRY_SINGLETON_SLOT for the
- * horse, child, and custom spouse-nickname forms. Native construction preserves
+ * horse, child, and custom player-nickname forms. Native construction preserves
  * this target byte and the completed input task carries it back unchanged.
  * The call completes after the entered name has been stored by the engine.
  *
  * 为指定目标类型打开命名输入界面。参数 kind 为 NAME_ENTRY_* 或精确数字类型；
- * target_index 在动物出生时选择动物槽位，马、孩子及自定义配偶昵称形式使用
+ * target_index 在动物出生时选择动物槽位，马、孩子及自定义玩家昵称形式使用
  * NAME_ENTRY_SINGLETON_SLOT。原生构造会保留该目标字节，输入完成后的任务也会
  * 将其原样带回。调用会在引擎保存输入名称后完成。
  * 参数：kind 选择 NAME_ENTRY_*；target_index 选择动物槽，单例目标使用
@@ -4829,7 +4829,7 @@ Bool AreAllVanAlbumsAvailable(void);
  * Stores a preset nickname that the player's spouse will use for the player.
  * Parameter: nickname points to a script text entry containing the selected
  * name. For a custom typed nickname, use OpenNameEntry with
- * NAME_ENTRY_SPOUSE_NICKNAME instead.
+ * NAME_ENTRY_PLAYER_NICKNAME instead.
  *
  * The destination is the player's second FixedStr<12>: at most 12 encoded
  * bytes are copied, followed by a zero terminator. If the source begins with
@@ -4840,7 +4840,7 @@ Bool AreAllVanAlbumsAvailable(void);
  *
  * 保存配偶称呼玩家时所使用的预设昵称。
  * 参数：nickname 指向包含所选称呼的脚本文本。需要由玩家输入自定义昵称时，
- * 应改用 OpenNameEntry(NAME_ENTRY_SPOUSE_NICKNAME, ...) 。
+ * 应改用 OpenNameEntry(NAME_ENTRY_PLAYER_NICKNAME, ...) 。
  *
  * 目标字段是玩家结构中的第二个 FixedStr<12>：最多复制 12 个编码字节，随后补
  * 零终止字节。若来源开头两个编码字节为 FF 21（当前码表的 {PlayerName} 控制符），

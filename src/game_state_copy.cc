@@ -853,7 +853,7 @@ Animal::Animal(Animal const & other)
 
 Farmer::Farmer(Farmer const & other)
     : name(other.name),
-      spouse_nickname(other.spouse_nickname),
+      nickname(other.nickname),
       birthday(other.birthday),
       location(other.location),
       tool_levels(other.tool_levels),

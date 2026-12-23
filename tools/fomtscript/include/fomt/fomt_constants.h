@@ -713,7 +713,7 @@ script_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_COW, 1, AnimalSlotIndex)
 script_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SHEEP, 1, AnimalSlotIndex);
 script_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_CHICKEN, 1, AnimalChickenSlotIndex);
 script_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_CHILD, 1, SingletonNameEntrySlot);
-script_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SPOUSE_NICKNAME, 1, SingletonNameEntrySlot);
+script_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_PLAYER_NICKNAME, 1, SingletonNameEntrySlot);
 
 /* The shared livestock handlers use a family-local index. Chicken records
  * occupy the eight-slot coop domain; cow and sheep records occupy the shared

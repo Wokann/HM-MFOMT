@@ -54,7 +54,7 @@ struct Farmer
 
     char const * GetName() const;
     ActorLocation GetLocation() const;
-    char const * GetSpouseNickname() const;
+    char const * GetNickname() const;
     GameDate GetBirthday() const;
     Tool GetUpgradedTool(Tool tool) const;
     bool HasShippingBasket() const;
@@ -65,10 +65,10 @@ struct Farmer
     u32 GetStepCount() const;
     void RecordPedometerStep();
     // The limit is twelve encoded bytes, not twelve Unicode characters.
-    void SetSpouseNickname(char const * value);
+    void SetNickname(char const * value);
 
     FixedStr<12> name;
-    FixedStr<12> spouse_nickname;
+    FixedStr<12> nickname;
     GameDate birthday;
     ActorLocation location;
     ToolLevel tool_levels[TOOL_SLOT_COUNT];

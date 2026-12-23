@@ -26,8 +26,8 @@ UiTextSubstitution GameSceneTextVariables::Lookup(u32 code)
     }
     case DOG_NAME:
         return MakeSceneTextSubstitution(save->dog.GetName());
-    case SPOUSE_NICKNAME:
-        return MakeSceneTextSubstitution(save->farmer.GetSpouseNickname());
+    case PLAYER_NICKNAME:
+        return MakeSceneTextSubstitution(save->farmer.GetNickname());
     case CHILD_NAME:
         if (save->npcs.GetChild() != nullptr)
             return MakeSceneTextSubstitution(save->npcs.GetChild()->GetName());
