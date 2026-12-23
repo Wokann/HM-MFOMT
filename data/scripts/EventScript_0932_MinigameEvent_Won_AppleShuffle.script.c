@@ -1178,7 +1178,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
                         break;
                 }
                 break;
-            case APPLE_SHUFFLE_TRANSFORMATION_ROTATE_RIGHT:
+            case APPLE_SHUFFLE_TRANSFORMATION_ROTATE_LEFT:
                 WaitFrames(var_2);
                 RemoveEventIcon(EVENT_ICON_SLOT_0);
                 RemoveEventIcon(EVENT_ICON_SLOT_1);
@@ -1536,7 +1536,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
                         break;
                 }
                 break;
-            case APPLE_SHUFFLE_TRANSFORMATION_ROTATE_LEFT:
+            case APPLE_SHUFFLE_TRANSFORMATION_ROTATE_RIGHT:
                 WaitFrames(var_2);
                 RemoveEventIcon(EVENT_ICON_SLOT_0);
                 RemoveEventIcon(EVENT_ICON_SLOT_1);

@@ -19,17 +19,14 @@ enum WonLotteryResult
     WON_LOTTERY_RESULT_THREE_MATCHING_DIGITS = 5,
 };
 
-/* Three drawing stages used by MFoMT's Won lottery animation. Each pass locks
- * one more digit: all digits spin first, then only the last two, and finally
- * only the third digit before the prize result is evaluated.
- *
- * MFoMT Won 抽奖动画使用的三个抽取阶段。每轮会多锁定一位数字：先三位全部
- * 滚动，随后只滚动后两位，最后只滚动第三位，然后计算奖项。 */
+/* Each pass locks one digit. The draw ends when all three digits are locked.
+ * 每轮固定一位数字，三位全部固定后结束抽取。 */
 enum WonLotteryDrawStage
 {
     WON_LOTTERY_DRAW_STAGE_ALL_DIGITS_SPINNING = 0,
     WON_LOTTERY_DRAW_STAGE_FIRST_DIGIT_LOCKED = 1,
     WON_LOTTERY_DRAW_STAGE_FIRST_TWO_DIGITS_LOCKED = 2,
+    WON_LOTTERY_DRAW_STAGE_ALL_DIGITS_LOCKED = 3,
 };
 
 /* Seasonal and weekday bonus schedules applied by MFoMT's Won item-selling
@@ -100,19 +97,15 @@ enum AppleShufflePosition
     APPLE_SHUFFLE_POSITION_RIGHT = 3,
 };
 
-/* One of the six position transformations randomly applied during each round
- * of Won's apple shuffle. The values cover the identity, all three pairwise
- * swaps, and both three-position rotations.
- *
- * Won 苹果洗牌每回合随机采用的六种位置变换。取值完整覆盖保持原位、三种两两
- * 交换以及两个方向的三位置轮转。 */
+/* A left rotation moves each apple one slot left, wrapping the leftmost to the right.
+ * 左移时每个苹果向左移动一格，最左侧的苹果移至最右侧。 */
 enum AppleShuffleTransformation
 {
     APPLE_SHUFFLE_TRANSFORMATION_KEEP_POSITIONS = 0,
     APPLE_SHUFFLE_TRANSFORMATION_SWAP_CENTER_RIGHT = 1,
     APPLE_SHUFFLE_TRANSFORMATION_SWAP_LEFT_CENTER = 2,
-    APPLE_SHUFFLE_TRANSFORMATION_ROTATE_RIGHT = 3,
-    APPLE_SHUFFLE_TRANSFORMATION_ROTATE_LEFT = 4,
+    APPLE_SHUFFLE_TRANSFORMATION_ROTATE_LEFT = 3,
+    APPLE_SHUFFLE_TRANSFORMATION_ROTATE_RIGHT = 4,
     APPLE_SHUFFLE_TRANSFORMATION_SWAP_LEFT_RIGHT = 5,
 };
 

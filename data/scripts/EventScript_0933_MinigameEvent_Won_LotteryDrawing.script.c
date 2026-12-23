@@ -166,7 +166,7 @@ void EventScript_0933_MinigameEvent_Won_LotteryDrawing(void)
         }
         var_3 = var_3 + 1;
     }
-    while (var_3 < 3);
+    while (var_3 < WON_LOTTERY_DRAW_STAGE_ALL_DIGITS_LOCKED);
     OpenTalkWindow();
     if (var_0 == var_1 && var_0 == var_2)
     {
