@@ -4,6 +4,7 @@
 #include "constants/calendar.h"
 #include "constants/field.h"
 #include "constants/weather.h"
+#include "field_graphics.h"
 #include "prelude.h"
 
 #include "rucksack_item.hh" // note: fwdable
@@ -47,13 +48,6 @@ enum FieldSickleResult
     FIELD_SICKLE_HARVEST_FODDER = 1,
     FIELD_SICKLE_CLEAR_VEGETATION = 2,
 };
-
-// Two tiles per row: upper overlay, plot top, and plot bottom.
-struct FieldPlotRenderData
-{
-    u16 tiles[3][2];
-};
-
 
 struct FieldPlot
 {

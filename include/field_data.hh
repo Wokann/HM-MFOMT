@@ -3,47 +3,6 @@
 
 #include "field.hh"
 
-// Native variant arrays contain three rows of two tiles per record.
-extern FieldPlotRenderData const gFieldPlotTurnipRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotPotatoRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotCucumberRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotStrawberryRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotCabbageRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotTomatoRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotCornRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotOnionRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotPumpkinRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotPineappleRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotEggplantRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotCarrotRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotSweetPotatoRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotSpinachRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotGreenPepperRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotMoonDropRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotPinkCatRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotBlueMagicGrassRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotRedMagicGrassRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotToyFlowerRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotPastureGrassRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotWeedRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotStoneRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotBranchRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotLumberRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotDecayedLumberRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotGoldenLumberRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotStumpTopLeftRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotStumpTopRightRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotStumpBottomLeftRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotStumpBottomRightRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotLargeStoneTopLeftRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotLargeStoneTopRightRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotLargeStoneBottomLeftRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotLargeStoneBottomRightRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotHugeStoneTopLeftRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotHugeStoneTopRightRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotHugeStoneBottomLeftRenderVariants[];
-extern FieldPlotRenderData const gFieldPlotHugeStoneBottomRightRenderVariants[];
-
 struct FieldPlotTypeDefinition
 {
     /* +00 */ FieldPlotRenderData const * render_variants;

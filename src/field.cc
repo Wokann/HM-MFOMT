@@ -18,15 +18,6 @@ FieldPlot::FieldPlot(u32 soil, u32 type, u32 stage)
 {
 }
 
-// TODO: move those around
-
-extern u16 const gFieldPlotUntilledGroundTiles[];
-extern u16 const gFieldPlotTilledGroundTiles[];
-extern u16 const gFieldPlotWateredGroundTiles[];
-
-extern FieldPlotRenderData SHOULD_BE(const) gFieldPlotEmptyOverlayTiles;
-extern FieldPlotRenderData SHOULD_BE(const) gFieldPlotSeededOverlayTiles;
-
 u32 FieldPlot::GetInitialObstacleDurability() const
 {
     u32 result = 1;
