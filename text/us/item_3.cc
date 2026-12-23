@@ -27,7 +27,7 @@ char const gText_Item_Article_BlueMagicGrass_Description[] =
 char const gText_Item_Article_RedMagicGrass_Name[] =
     "Red Magic Flower";
 
-extern char const gText_Item_Article_RedMagicGrass_Description[] =
+char const gText_Item_Article_RedMagicGrass_Description[] =
     "Red Magic Flower\r\n"
     "Flowers in Fall.\r\n"
     "Can be shipped.";
@@ -259,7 +259,7 @@ char const gText_Item_Article_Ruby_Description[] =
 char const gText_Item_Article_Topaz_Name[] =
     "Topaz";
 
-extern char const gText_Item_Article_Topaz_Description[] =
+char const gText_Item_Article_Topaz_Description[] =
     "Topaz\r\n"
     "Found in mines, and \r\n"
     "relatively valuable.";
@@ -457,42 +457,42 @@ char const gText_Item_Article_FishBones_Description[] =
     "Garbage\r\n"
     "";
 
-extern char const gText_Item_Article_VansFavorite_Name[] =
+char const gText_Item_Article_VansFavorite_Name[] =
     "Van's Favorite";
 
-extern char const gText_Item_Article_VansFavorite_Description[] =
+char const gText_Item_Article_VansFavorite_Description[] =
     "Van's Favorite \r\n"
     "Give it to Van. Something \r\n"
     "good might happen?";
 
-extern char const gText_Item_Article_TvChanger_Name[] =
+char const gText_Item_Article_TvChanger_Name[] =
     "TV changer";
 
-extern char const gText_Item_Article_TvChanger_Description[] =
+char const gText_Item_Article_TvChanger_Description[] =
     "TV changer\r\n"
     "If you watch TV while \r\n"
     "holding this...";
 
-extern char const gText_Item_Article_ShoppingMaster_Name[] =
+char const gText_Item_Article_ShoppingMaster_Name[] =
     "Shopping Master";
 
-extern char const gText_Item_Article_ShoppingMaster_Description[] =
+char const gText_Item_Article_ShoppingMaster_Description[] =
     "Shopping Master\r\n"
     "If you look into the \r\n"
     "mirror while holding it...";
 
-extern char const gText_Item_Article_RiddleBook_Name[] =
+char const gText_Item_Article_RiddleBook_Name[] =
     "Riddle Book";
 
-extern char const gText_Item_Article_RiddleBook_Description[] =
+char const gText_Item_Article_RiddleBook_Description[] =
     "Riddle Book\r\n"
     "Check the bookshelf in the\r\n"
     "library while holding it.";
 
-extern char const gText_Item_Article_GiftFromHarvestGoddess_Name[] =
+char const gText_Item_Article_GiftFromHarvestGoddess_Name[] =
     "Gift from H.G.";
 
-extern char const gText_Item_Article_GiftFromHarvestGoddess_Description[] =
+char const gText_Item_Article_GiftFromHarvestGoddess_Description[] =
     "Gift from H.G. \r\n"
     " Rare, but not valuable.";
 
@@ -576,72 +576,72 @@ char const gText_Item_Article_Album10_Description[] =
     "GC bar night song\r\n"
     "";
 
-extern char const gText_Item_Article_Unused4A_Name[] =
+char const gText_Item_Article_Unused4A_Name[] =
     "Unused item";
 
-extern char const gText_Item_Article_Unused4A_Description[] =
+char const gText_Item_Article_Unused4A_Description[] =
     "Unused item\r\n"
     "Received after 90 straight\r\n"
     "Rock-Papers-Scissors wins.";
 
-extern char const gText_Item_Article_Unused4B_Description[] =
+char const gText_Item_Article_Unused4B_Description[] =
     "Unused item\r\n"
     "Received after 80 straight\r\n"
     "Rock-Papers-Scissors wins.";
 
-extern char const gText_Item_Article_Unused4C_Description[] =
+char const gText_Item_Article_Unused4C_Description[] =
     "Unused item\r\n"
     "Received after 70 straight\r\n"
     "Rock-Papers-Scissors wins.";
 
-extern char const gText_Item_Article_Unused4D_Description[] =
+char const gText_Item_Article_Unused4D_Description[] =
     "Unused item\r\n"
     "Received after 60 straight\r\n"
     "Rock-Papers-Scissors wins.";
 
-extern char const gText_Item_Article_AllAboutBgm_Name[] =
+char const gText_Item_Article_AllAboutBgm_Name[] =
     "All About BGM";
 
-extern char const gText_Item_Article_AllAboutBgm_Description[] =
+char const gText_Item_Article_AllAboutBgm_Description[] =
     "All About BGM\r\n"
     " If you put in the record\r\n"
     "player...";
 
-extern char const gText_Item_Article_NewRecord1_Name[] =
+char const gText_Item_Article_NewRecord1_Name[] =
     "New Record";
 
-extern char const gText_Item_Article_NewRecord1_Description[] =
+char const gText_Item_Article_NewRecord1_Description[] =
     "New Record\r\n"
     "N64 \"#17\"\r\n";
 
-extern char const gText_Item_Article_NewRecord2_Description[] =
+char const gText_Item_Article_NewRecord2_Description[] =
     "New Record \r\n"
     "PS2 \"Love\"\r\n";
 
-extern char const gText_Item_Article_NewRecord3_Description[] =
+char const gText_Item_Article_NewRecord3_Description[] =
     "New Record \r\n"
     "PS2 \"Winter\"\r\n";
 
-extern char const gText_Item_Article_NewRecord4_Description[] =
+char const gText_Item_Article_NewRecord4_Description[] =
     "New Record \r\n"
     "GC \"Unused\"\r\n";
 
-extern char const gText_Item_Article_NewRecord5_Description[] =
+char const gText_Item_Article_NewRecord5_Description[] =
     "New Record \r\n"
     "GC \"Poet\"\r\n";
 
-extern char const gText_Item_Article_NextNumber_Name[] =
+char const gText_Item_Article_NextNumber_Name[] =
     "１００連勝アイテム";
 
-extern char const gText_Item_Article_NextNumber_Description[] =
+char const gText_Item_Article_NextNumber_Description[] =
     "Guess if the number is small\r\n"
     "or large. Win 100 times and\r\n"
     "get this book from H.G.";
 
-extern char const gText_Item_Article_AllAboutLetters_Name[] =
+char const gText_Item_Article_AllAboutLetters_Name[] =
     "All About Letters";
 
-extern char const gText_Item_Article_AllAboutLetters_Description[] =
+char const gText_Item_Article_AllAboutLetters_Description[] =
     "All About Letters \r\n"
     "Check the bookshelf in the\r\n"
     "library while holding it.";
@@ -662,10 +662,10 @@ char const gText_Item_Article_Photo_Description[] =
     "A photo fallen next to \r\n"
     "Cliff. A family picture?";
 
-extern char const gText_Item_Article_AllAboutBooks_Name[] =
+char const gText_Item_Article_AllAboutBooks_Name[] =
     "All About Books";
 
-extern char const gText_Item_Article_AllAboutBooks_Description[] =
+char const gText_Item_Article_AllAboutBooks_Description[] =
     "All About Books\r\n"
     "Check the bookshelf in the\r\n"
     "library while holding it.";
@@ -742,10 +742,10 @@ char const gText_Item_Article_ChickenFeed_Description[] =
     "Place in the Feed Bin in \r\n"
     "the Chicken Coop.";
 
-extern char const gText_Item_Article_RpsMasterQualification_Name[] =
+char const gText_Item_Article_RpsMasterQualification_Name[] =
     "Lottery";
 
-extern char const gText_Item_Article_RpsMasterQualification_Description[] =
+char const gText_Item_Article_RpsMasterQualification_Description[] =
     "Certificate of Rock-Papers-\r\n"
     "Scissors Mastery. Win after\r\n"
     "100 straight wins over H.G.";
@@ -758,48 +758,48 @@ char const gText_Item_Article_Frisbee_Description[] =
     "Used to play with your Dog\r\n"
     "on Mineral Beach.";
 
-extern char const gText_Item_Article_RicksWatch_Name[] =
+char const gText_Item_Article_RicksWatch_Name[] =
     "Rick's Watch";
 
-extern char const gText_Item_Article_RicksWatch_Description[] =
+char const gText_Item_Article_RicksWatch_Description[] =
     "Rick's Watch\r\n"
     "Rick's childhood treasure.";
 
-extern char const gText_Item_Article_KaisLuckyCharm_Name[] =
+char const gText_Item_Article_KaisLuckyCharm_Name[] =
     "Kai's L. Charm";
 
-extern char const gText_Item_Article_KaisLuckyCharm_Description[] =
+char const gText_Item_Article_KaisLuckyCharm_Description[] =
     "Kai's L. Charm\r\n"
     "It's from a foreign town.";
 
-extern char const gText_Item_Article_CliffsNecklace_Name[] =
+char const gText_Item_Article_CliffsNecklace_Name[] =
     "Cliff's Necklace";
 
-extern char const gText_Item_Article_CliffsNecklace_Description[] =
+char const gText_Item_Article_CliffsNecklace_Description[] =
     "Cliff's Necklace \r\n"
     "Mountain Flower necklace\r\n"
     "made by Cliff.";
 
-extern char const gText_Item_Article_GraysBrooch_Name[] =
+char const gText_Item_Article_GraysBrooch_Name[] =
     "Gray's Brooch";
 
-extern char const gText_Item_Article_GraysBrooch_Description[] =
+char const gText_Item_Article_GraysBrooch_Description[] =
     "Gray's Brooch \r\n"
     "Silver Brooch made by\r\n"
     "Gray.";
 
-extern char const gText_Item_Article_DoctorsGoodies_Name[] =
+char const gText_Item_Article_DoctorsGoodies_Name[] =
     "Doctor's Goodies";
 
-extern char const gText_Item_Article_DoctorsGoodies_Description[] =
+char const gText_Item_Article_DoctorsGoodies_Description[] =
     "Doctor's Gift\r\n"
     "Relaxation item with \r\n"
     "negative ions.";
 
-extern char const gText_Item_Article_MysteryTicket_Name[] =
+char const gText_Item_Article_MysteryTicket_Name[] =
     "Mystery Ticket";
 
-extern char const gText_Item_Article_MysteryTicket_Description[] =
+char const gText_Item_Article_MysteryTicket_Description[] =
     "Mystery Ticket \r\n"
     "From Won. If you use it\r\n"
     "over the counter...";

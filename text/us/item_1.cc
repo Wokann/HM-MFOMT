@@ -1,18 +1,19 @@
 #include "item.hh"
 
-extern char const gBrokenToolName[] =
+// Default display text for invalid Item data.
+static char const gBrokenToolName[] =
     "Broken Tool";
 
-extern char const gNoExplanation[] =
+static char const gNoExplanation[] =
     "No Explanation";
 
-extern char const gBrokenFoodName[] =
+static char const gBrokenFoodName[] =
     "Broken Food";
 
-extern char const gBrokenArticleName[] =
+static char const gBrokenArticleName[] =
     "Broken Article";
 
-extern char const gBrokenShipmentName[] =
+static char const gBrokenShipmentName[] =
     "Broken Shipment";
 
 char const gText_Item_Tool_IronSickle_Name[] =

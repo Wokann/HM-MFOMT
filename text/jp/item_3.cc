@@ -457,42 +457,42 @@ char const gText_Item_Article_FishBones_Description[] =
     "ゴミ。\r\n"
     "";
 
-extern char const gText_Item_Article_VansFavorite_Name[] =
+char const gText_Item_Article_VansFavorite_Name[] =
     "バァンさんの大好物";
 
-extern char const gText_Item_Article_VansFavorite_Description[] =
+char const gText_Item_Article_VansFavorite_Description[] =
     "バァンさんの大好物\r\n"
     "とりあえずバァンさんにあげる\r\n"
     "といいことがあるかも？";
 
-extern char const gText_Item_Article_TvChanger_Name[] =
+char const gText_Item_Article_TvChanger_Name[] =
     "テレビ番組話数変更装置";
 
-extern char const gText_Item_Article_TvChanger_Description[] =
+char const gText_Item_Article_TvChanger_Description[] =
     "テレビ番組話数変更装置\r\n"
     "これを持ったままテレビを\r\n"
     "みてみると…";
 
-extern char const gText_Item_Article_ShoppingMaster_Name[] =
+char const gText_Item_Article_ShoppingMaster_Name[] =
     "お買い物マスターの証";
 
-extern char const gText_Item_Article_ShoppingMaster_Description[] =
+char const gText_Item_Article_ShoppingMaster_Description[] =
     "お買い物マスターの証\r\n"
     "これを持ったまま自宅の鏡を\r\n"
     "調べると…";
 
-extern char const gText_Item_Article_RiddleBook_Name[] =
+char const gText_Item_Article_RiddleBook_Name[] =
     "クイズの本";
 
-extern char const gText_Item_Article_RiddleBook_Description[] =
+char const gText_Item_Article_RiddleBook_Description[] =
     "クイズの本\r\n"
     "これを持ったまま図書館の本棚\r\n"
     "どれかを調べると…";
 
-extern char const gText_Item_Article_GiftFromHarvestGoddess_Name[] =
+char const gText_Item_Article_GiftFromHarvestGoddess_Name[] =
     "女神さまのプレゼント";
 
-extern char const gText_Item_Article_GiftFromHarvestGoddess_Description[] =
+char const gText_Item_Article_GiftFromHarvestGoddess_Description[] =
     "女神さまからのプレゼント\r\n"
     "珍しいものだけど特に価値の\r\n"
     "あるものではない。";
@@ -577,72 +577,72 @@ char const gText_Item_Article_Album10_Description[] =
     "ＧＣバーの夜の曲。\r\n"
     "";
 
-extern char const gText_Item_Article_Unused4A_Name[] =
+char const gText_Item_Article_Unused4A_Name[] =
     "未使用アイテム";
 
-extern char const gText_Item_Article_Unused4A_Description[] =
+char const gText_Item_Article_Unused4A_Description[] =
     "未使用アイテム\r\n"
     "一応じゃんけんで９０連勝以上\r\n"
     "するともらえる。";
 
-extern char const gText_Item_Article_Unused4B_Description[] =
+char const gText_Item_Article_Unused4B_Description[] =
     "未使用アイテム\r\n"
     "一応じゃんけんで８０連勝以上\r\n"
     "するともらえる。";
 
-extern char const gText_Item_Article_Unused4C_Description[] =
+char const gText_Item_Article_Unused4C_Description[] =
     "未使用アイテム\r\n"
     "一応じゃんけんで７０連勝以上\r\n"
     "するともらえる。";
 
-extern char const gText_Item_Article_Unused4D_Description[] =
+char const gText_Item_Article_Unused4D_Description[] =
     "未使用アイテム\r\n"
     "一応じゃんけんで６０連勝以上\r\n"
     "するともらえる。";
 
-extern char const gText_Item_Article_AllAboutBgm_Name[] =
+char const gText_Item_Article_AllAboutBgm_Name[] =
     "ＢＧＭのすべて";
 
-extern char const gText_Item_Article_AllAboutBgm_Description[] =
+char const gText_Item_Article_AllAboutBgm_Description[] =
     "ＢＧＭのすべて\r\n"
     "レコードプレイヤーに入れてみ\r\n"
     "ると…";
 
-extern char const gText_Item_Article_NewRecord1_Name[] =
+char const gText_Item_Article_NewRecord1_Name[] =
     "新しいレコード";
 
-extern char const gText_Item_Article_NewRecord1_Description[] =
+char const gText_Item_Article_NewRecord1_Description[] =
     "新しいレコード\r\n"
     "Ｎ６４　「Ｎｏ．１７」\r\n";
 
-extern char const gText_Item_Article_NewRecord2_Description[] =
+char const gText_Item_Article_NewRecord2_Description[] =
     "新しいレコード\r\n"
     "ＰＳ２　「愛」\r\n";
 
-extern char const gText_Item_Article_NewRecord3_Description[] =
+char const gText_Item_Article_NewRecord3_Description[] =
     "新しいレコード\r\n"
     "ＰＳ２　「冬」\r\n";
 
-extern char const gText_Item_Article_NewRecord4_Description[] =
+char const gText_Item_Article_NewRecord4_Description[] =
     "新しいレコード\r\n"
     "ＧＣ　「未使用曲」\r\n";
 
-extern char const gText_Item_Article_NewRecord5_Description[] =
+char const gText_Item_Article_NewRecord5_Description[] =
     "新しいレコード\r\n"
     "ＧＣ　「詩人」\r\n";
 
-extern char const gText_Item_Article_NextNumber_Name[] =
+char const gText_Item_Article_NextNumber_Name[] =
     "１００連勝アイテム";
 
-extern char const gText_Item_Article_NextNumber_Description[] =
+char const gText_Item_Article_NextNumber_Description[] =
     "次の数字が大きいか小さいかで\r\n"
     "１００回連続正解した時に女神\r\n"
     "さまからもらった物。";
 
-extern char const gText_Item_Article_AllAboutLetters_Name[] =
+char const gText_Item_Article_AllAboutLetters_Name[] =
     "手紙のすべて";
 
-extern char const gText_Item_Article_AllAboutLetters_Description[] =
+char const gText_Item_Article_AllAboutLetters_Description[] =
     "手紙のすべて\r\n"
     "これを持ったまま図書館の本棚\r\n"
     "どれかを調べると…";
@@ -663,10 +663,10 @@ char const gText_Item_Article_Photo_Description[] =
     "クリフのそばに落ちてた写真。\r\n"
     "家族らしき人が写っている。";
 
-extern char const gText_Item_Article_AllAboutBooks_Name[] =
+char const gText_Item_Article_AllAboutBooks_Name[] =
     "本のすべて";
 
-extern char const gText_Item_Article_AllAboutBooks_Description[] =
+char const gText_Item_Article_AllAboutBooks_Description[] =
     "本のすべて\r\n"
     "これを持ったまま図書館の本棚\r\n"
     "どれかを調べると…";
@@ -743,10 +743,10 @@ char const gText_Item_Article_ChickenFeed_Description[] =
     "鶏小屋のエサ箱に入れよう。\r\n"
     "";
 
-extern char const gText_Item_Article_RpsMasterQualification_Name[] =
+char const gText_Item_Article_RpsMasterQualification_Name[] =
     "じゃんけんマスター証書";
 
-extern char const gText_Item_Article_RpsMasterQualification_Description[] =
+char const gText_Item_Article_RpsMasterQualification_Description[] =
     "じゃんけんマスター証書\r\n"
     "女神さまに１００連勝すると\r\n"
     "もらえる。";
@@ -759,50 +759,50 @@ char const gText_Item_Article_Frisbee_Description[] =
     "犬に使うおもちゃ。\r\n"
     "ミネラルビーチで犬と遊べる。";
 
-extern char const gText_Item_Article_RicksWatch_Name[] =
+char const gText_Item_Article_RicksWatch_Name[] =
     "リックの腕時計";
 
-extern char const gText_Item_Article_RicksWatch_Description[] =
+char const gText_Item_Article_RicksWatch_Description[] =
     "リックの腕時計\r\n"
     "リックからもらった腕時計。\r\n"
     "幼少時代のリックの宝物。";
 
-extern char const gText_Item_Article_KaisLuckyCharm_Name[] =
+char const gText_Item_Article_KaisLuckyCharm_Name[] =
     "カイの海のお守り";
 
-extern char const gText_Item_Article_KaisLuckyCharm_Description[] =
+char const gText_Item_Article_KaisLuckyCharm_Description[] =
     "カイの海のお守り\r\n"
     "カイからもらったお守り。\r\n"
     "カイが他の町で買ったもの。";
 
-extern char const gText_Item_Article_CliffsNecklace_Name[] =
+char const gText_Item_Article_CliffsNecklace_Name[] =
     "クリフの花飾り";
 
-extern char const gText_Item_Article_CliffsNecklace_Description[] =
+char const gText_Item_Article_CliffsNecklace_Description[] =
     "クリフの花飾り\r\n"
     "クリフからもらった花飾り。\r\n"
     "山に生える花で作ったもの。";
 
-extern char const gText_Item_Article_GraysBrooch_Name[] =
+char const gText_Item_Article_GraysBrooch_Name[] =
     "グレイのブローチ";
 
-extern char const gText_Item_Article_GraysBrooch_Description[] =
+char const gText_Item_Article_GraysBrooch_Description[] =
     "グレイのブローチ\r\n"
     "グレイからもらったブローチ。\r\n"
     "銀で作られたっぽい。";
 
-extern char const gText_Item_Article_DoctorsGoodies_Name[] =
+char const gText_Item_Article_DoctorsGoodies_Name[] =
     "ドクターの癒しグッズ";
 
-extern char const gText_Item_Article_DoctorsGoodies_Description[] =
+char const gText_Item_Article_DoctorsGoodies_Description[] =
     "ドクターの癒しグッズ\r\n"
     "ドクターからもらった商品。\r\n"
     "マイナスイオンを帯びている。";
 
-extern char const gText_Item_Article_MysteryTicket_Name[] =
+char const gText_Item_Article_MysteryTicket_Name[] =
     "なぞのチケット";
 
-extern char const gText_Item_Article_MysteryTicket_Description[] =
+char const gText_Item_Article_MysteryTicket_Description[] =
     "なぞのチケット\r\n"
     "ホアンさんからもらえる。\r\n"
     "カウンター越しに渡すと…";
