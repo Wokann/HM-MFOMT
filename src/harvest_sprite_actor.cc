@@ -1,3 +1,4 @@
+#include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/entities.h"
 #include "constants/field.h"
@@ -22,7 +23,7 @@
 extern "C" char const gCppRuntimeError_EntityUiAfterOffsets[] =
     "Error";
 
-extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5] = {
+extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[HARVEST_SPRITE_BEHAVIOR_COUNT] = {
     { 20, 1, 3, 0 },
     { 50, 1, 3, 0 },
     { 20, 3, 3, 0 },
@@ -30,14 +31,56 @@ extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5] = {
     {  0, 0, 0, 0 },
 };
 
-extern "C" u16 const gEntityUiAnimationLookupTable[] = {
-    0x0404, 0x0408, 0x040C, 0x0410, 0x0414,
-    0x04AC, 0x04B0, 0x04B4, 0x04B8, 0x04BC,
-    0x0500, 0x0504, 0x0508, 0x050C, 0x0510,
-    0x0554, 0x0558, 0x055C, 0x0560, 0x0564,
-    0x05A8, 0x05AC, 0x05B0, 0x05B4, 0x05B8,
-    0x05FC, 0x0600, 0x0604, 0x0608, 0x060C,
-    0x0458, 0x045C, 0x0460, 0x0464, 0x0468,
+extern "C" u16 const gHarvestSpriteBehaviorAnimations[HARVEST_SPRITE_COUNT][HARVEST_SPRITE_BEHAVIOR_COUNT] = {
+    {
+        ANIMATION_STAID_IDLE,
+        ANIMATION_STAID_WALK,
+        ANIMATION_STAID_SLEEP,
+        ANIMATION_STAID_HAPPY,
+        ANIMATION_STAID_WORK,
+    },
+    {
+        ANIMATION_NAPPY_IDLE,
+        ANIMATION_NAPPY_WALK,
+        ANIMATION_NAPPY_SLEEP,
+        ANIMATION_NAPPY_HAPPY,
+        ANIMATION_NAPPY_WORK,
+    },
+    {
+        ANIMATION_BOLD_IDLE,
+        ANIMATION_BOLD_WALK,
+        ANIMATION_BOLD_SLEEP,
+        ANIMATION_BOLD_HAPPY,
+        ANIMATION_BOLD_WORK,
+    },
+    {
+        ANIMATION_CHEF_IDLE,
+        ANIMATION_CHEF_WALK,
+        ANIMATION_CHEF_SLEEP,
+        ANIMATION_CHEF_HAPPY,
+        ANIMATION_CHEF_WORK,
+    },
+    {
+        ANIMATION_AQUA_IDLE,
+        ANIMATION_AQUA_WALK,
+        ANIMATION_AQUA_SLEEP,
+        ANIMATION_AQUA_HAPPY,
+        ANIMATION_AQUA_WORK,
+    },
+    {
+        ANIMATION_HOGGY_IDLE,
+        ANIMATION_HOGGY_WALK,
+        ANIMATION_HOGGY_SLEEP,
+        ANIMATION_HOGGY_HAPPY,
+        ANIMATION_HOGGY_WORK,
+    },
+    {
+        ANIMATION_TIMID_IDLE,
+        ANIMATION_TIMID_WALK,
+        ANIMATION_TIMID_SLEEP,
+        ANIMATION_TIMID_HAPPY,
+        ANIMATION_TIMID_WORK,
+    },
 };
 
 // The worker compares a roll below 200 with the threshold for its task.
@@ -66,12 +109,24 @@ extern "C" u16 const gHarvestSpriteDialogueScripts[HARVEST_SPRITE_COUNT] = {
 };
 
 extern "C" u16 const gHarvestSpriteInitialAnimations[HARVEST_SPRITE_COUNT] = {
-    0x0408, 0x04B0, 0x0504, 0x0558, 0x05AC, 0x0600, 0x045C,
+    ANIMATION_STAID_WALK,
+    ANIMATION_NAPPY_WALK,
+    ANIMATION_BOLD_WALK,
+    ANIMATION_CHEF_WALK,
+    ANIMATION_AQUA_WALK,
+    ANIMATION_HOGGY_WALK,
+    ANIMATION_TIMID_WALK,
 };
 
 extern "C" u16 const gHarvestSpriteEffectAnimations[] = {
-    0x0450, 0x04F8, 0x054C, 0x05A0,
-    0x05F4, 0x0648, 0x04A4, 0x0000,
+    ANIMATION_STAID_WORK_EFFECT,
+    ANIMATION_NAPPY_WORK_EFFECT,
+    ANIMATION_BOLD_WORK_EFFECT,
+    ANIMATION_CHEF_WORK_EFFECT,
+    ANIMATION_AQUA_WORK_EFFECT,
+    ANIMATION_HOGGY_WORK_EFFECT,
+    ANIMATION_TIMID_WORK_EFFECT,
+    0,
 };
 
 namespace
@@ -779,9 +834,6 @@ extern "C" bool RollHarvestSpriteWorkChance(u32 friendship)
     return success;
 }
 
-
-
-
 extern "C" u32 GetHarvestSpriteWorkMovementSpeed(u32 task_experience)
 {
     u32 scale = 0xC0;
@@ -807,11 +859,11 @@ HarvestSpriteActor::HarvestSpriteActor(GameObject * world, u32 index,
 {
     work_target_search_exhausted = 0;
     refresh_behavior_animation = 0;
-    i32 behavior = 0;
+    i32 behavior = HARVEST_SPRITE_BEHAVIOR_IDLE;
     i32 speed = 0x8000;
     switch (harvest_sprite->work_state) {
     case HarvestSprite::WORK_AFTER_TASK_DELAY:
-        behavior = 4;
+        behavior = HARVEST_SPRITE_BEHAVIOR_WORK;
         break;
     case HarvestSprite::WORK_WANDERING:
         behavior = harvest_sprite->work_state_data.wander_behavior;
@@ -823,14 +875,14 @@ HarvestSpriteActor::HarvestSpriteActor(GameObject * world, u32 index,
         break;
     }
     case HarvestSprite::WORK_APPROACHING_TARGET: {
-        behavior = 1;
+        behavior = HARVEST_SPRITE_BEHAVIOR_WALK;
         HarvestSprite * sprite = harvest_sprite;
         speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExp(sprite->GetCurrentTask()));
         break;
     }
     case HarvestSprite::WORK_ENTERING_FARM:
     case HarvestSprite::WORK_RETURNING_HOME:
-        behavior = 1;
+        behavior = HARVEST_SPRITE_BEHAVIOR_WALK;
         break;
     }
     current_behavior = ~behavior;
@@ -847,19 +899,17 @@ EntityVisualController * HarvestSpriteActor::CreateVisualController()
     EntitySpriteController * controller = new HarvestSpriteController(this);
     i32 effect = -1;
     switch (current_behavior) {
-    case 2:
-        effect = 8;
+    case HARVEST_SPRITE_BEHAVIOR_SLEEP:
+        effect = ENTITY_EMOTE_SLEEP;
         break;
-    case 3:
-        effect = 5;
+    case HARVEST_SPRITE_BEHAVIOR_HAPPY:
+        effect = ENTITY_EMOTE_HAPPY;
         break;
     }
     if (effect >= 0)
         StartEntitySpriteEffect(controller, effect, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return controller;
 }
-
-
 
 void HarvestSpriteActor::ResumeNormalUpdates()
 {
@@ -878,9 +928,6 @@ void HarvestSpriteActor::ReleaseVisualController()
     AEntity::ReleaseVisualController();
     harvest_sprite->SetChangedLocation();
 }
-
-
-
 
 extern "C" bool HasNoAvailableHarvestSpriteWorkTarget(HarvestSpriteActor * state)
 {
@@ -905,12 +952,12 @@ extern "C" void ResetHarvestSpriteWorkTargetSearch(HarvestSpriteActor * state)
     state->work_target_search_exhausted = 0;
 }
 
-extern "C" void SetEntityUiResource(HarvestSpriteActor * state,
-    u32 table_index, u32 first_value, u32 second_value)
+extern "C" void ShowHarvestSpriteEffect(HarvestSpriteActor * state,
+    u32 sprite_index, u32 world_x, u32 world_y)
 {
     if (static_cast<HarvestSpriteController *>(state->visual_controller.Get()) != nullptr)
-        InitializeEntityUiResourceFromTable(static_cast<HarvestSpriteController *>(state->visual_controller.Get()),
-            table_index, first_value, second_value);
+        StartHarvestSpriteEffect(static_cast<HarvestSpriteController *>(state->visual_controller.Get()),
+            sprite_index, world_x, world_y);
 }
 
 extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state);
@@ -941,7 +988,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                     AEntity::SetLocation(MAP_FARM, 360, -8);
                     HarvestSpriteWorkStateData work;
                     sprite->SetEnteringFarmState(&work);
-                    SetHarvestSpriteBehavior(this, 1, FACING_DOWN, 0x8000);
+                    SetHarvestSpriteBehavior(this, HARVEST_SPRITE_BEHAVIOR_WALK, FACING_DOWN, 0x8000);
                 } else {
                     sprite->TaskDayUpdate();
                 }
@@ -951,7 +998,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
     case HarvestSprite::WORK_ENTERING_FARM:
         if (location_map != MAP_FARM) {
             AEntity::SetLocation(MAP_FARM, 360, -8);
-            SetHarvestSpriteBehavior(this, 1, FACING_DOWN, 0x8000);
+            SetHarvestSpriteBehavior(this, HARVEST_SPRITE_BEHAVIOR_WALK, FACING_DOWN, 0x8000);
         }
         if ((y_q16 >> 16) > 119)
             AttemptHarvestSpriteWork(this);
@@ -966,7 +1013,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                     break;
             }
             ActorBehaviorTiming const * timings = gHarvestSpriteWanderTimings;
-            u32 index = SelectActorBehaviorTimingIndex(timings, 5);
+            u32 index = SelectActorBehaviorTimingIndex(timings, HARVEST_SPRITE_BEHAVIOR_COUNT);
             ActorBehaviorTiming const & timing = timings[index];
             work.wander_behavior = index;
             work.frames_remaining = timing.SelectDuration(60);
@@ -1045,7 +1092,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                     HarvestSpriteWorkStateData next;
                     next.frames_remaining = 60;
                     sprite->SetPostTaskDelayState(next);
-                    SetHarvestSpriteBehavior(this, 4, facing, 0);
+                    SetHarvestSpriteBehavior(this, HARVEST_SPRITE_BEHAVIOR_WORK, facing, 0);
                 } else {
                     AttemptHarvestSpriteWork(this);
                 }
@@ -1073,7 +1120,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                     break;
                 }
                 AEntity::SetLocation(next_map, entrance.x, entrance.y);
-                SetHarvestSpriteBehavior(this, 0, facing, 0);
+                SetHarvestSpriteBehavior(this, HARVEST_SPRITE_BEHAVIOR_IDLE, facing, 0);
                 work.frames_remaining = 0;
             }
         } else if (work.frames_remaining == 0) {
@@ -1095,7 +1142,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
             ActorMovementBounds limits = ActorMovementBounds::Empty();
             i32 next_facing = SelectApproachFacing(x, y, destination.x,
                 destination.y, limits, current_facing);
-            SetHarvestSpriteBehavior(this, 1, next_facing, speed);
+            SetHarvestSpriteBehavior(this, HARVEST_SPRITE_BEHAVIOR_WALK, next_facing, speed);
         } else {
             --work.frames_remaining;
         }
@@ -1113,7 +1160,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
         i32 x = x_q16 >> 16;
         if (x == 360) {
             if (static_cast<i32>(y_speed_q16) >= 0) {
-                SetHarvestSpriteBehavior(this, 1, FACING_UP, 0x8000);
+                SetHarvestSpriteBehavior(this, HARVEST_SPRITE_BEHAVIOR_WALK, FACING_UP, 0x8000);
             } else if ((y_q16 >> 16) <= -8) {
                 sprite->TaskDayUpdate();
                 HarvestSpriteWorkStateData work;
@@ -1121,13 +1168,13 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                 ActorLocation location;
                 InitializeHarvestSpriteHutLocation(&location, entry_index);
                 SetLocation(location);
-                SetHarvestSpriteBehavior(this, 0, facing, 0);
+                SetHarvestSpriteBehavior(this, HARVEST_SPRITE_BEHAVIOR_IDLE, facing, 0);
             }
         } else {
             i32 speed = x_speed_q16;
             bool on_left = x < 360;
             if ((on_left && speed <= 0) || (!on_left && speed >= 0))
-                SetHarvestSpriteBehavior(this, 1, on_left ? FACING_RIGHT : FACING_LEFT, 0x8000);
+                SetHarvestSpriteBehavior(this, HARVEST_SPRITE_BEHAVIOR_WALK, on_left ? FACING_RIGHT : FACING_LEFT, 0x8000);
         }
         break;
     }
@@ -1151,8 +1198,6 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
         visual->Update();
 }
 
-
-
 extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavior,
     i32 facing, i32 speed)
 {
@@ -1163,14 +1208,14 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
         state->SetAnimFacing(facing);
     state->refresh_behavior_animation = 0;
     switch (behavior) {
-    case 0:
-    case 2:
-    case 3:
-    case 4:
+    case HARVEST_SPRITE_BEHAVIOR_IDLE:
+    case HARVEST_SPRITE_BEHAVIOR_SLEEP:
+    case HARVEST_SPRITE_BEHAVIOR_HAPPY:
+    case HARVEST_SPRITE_BEHAVIOR_WORK:
         state->x_speed_q16 = 0;
         state->y_speed_q16 = 0;
         break;
-    case 1:
+    case HARVEST_SPRITE_BEHAVIOR_WALK:
         speed = AbsoluteValue(speed);
         switch (facing) {
         case FACING_DOWN:
@@ -1195,11 +1240,11 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
     if (behavior != state->current_behavior) {
         i32 effect = -1;
         switch (behavior) {
-        case 2:
-            effect = 8;
+        case HARVEST_SPRITE_BEHAVIOR_SLEEP:
+            effect = ENTITY_EMOTE_SLEEP;
             break;
-        case 3:
-            effect = 5;
+        case HARVEST_SPRITE_BEHAVIOR_HAPPY:
+            effect = ENTITY_EMOTE_HAPPY;
             break;
         }
         if (effect >= 0)
@@ -1210,20 +1255,9 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
     state->current_behavior = behavior;
 }
 
-
-
-
 extern "C" u32 GetHarvestSpriteBehaviorAnimation(HarvestSpriteActor const * state, u32 behavior)
 {
-    u16 const * table = gEntityUiAnimationLookupTable;
-    u8 entry_index = state->entry_index;
-    u32 table_offset = entry_index;
-    table_offset <<= 2;
-    table_offset += entry_index;
-    table_offset += behavior;
-    table_offset <<= 1;
-
-    return *(u16 const *)((u8 const *)table + table_offset);
+    return gHarvestSpriteBehaviorAnimations[state->entry_index][behavior];
 }
 
 extern "C" bool TryAssignHarvestSpriteWorkTarget(HarvestSpriteActor * state)
@@ -1250,7 +1284,6 @@ extern "C" bool TryAssignHarvestSpriteWorkTarget(HarvestSpriteActor * state)
     return assigned;
 }
 
-
 extern "C" void AttemptHarvestSpriteWork(HarvestSpriteActor * state)
 {
     if (RollHarvestSpriteWorkChance(state->harvest_sprite->GetFriendship())
@@ -1258,14 +1291,13 @@ extern "C" void AttemptHarvestSpriteWork(HarvestSpriteActor * state)
         return;
     HarvestSpriteWorkStateData data;
     data.frames_remaining = RandomBelow(180);
-    data.wander_behavior = 0;
+    data.wander_behavior = HARVEST_SPRITE_BEHAVIOR_IDLE;
     u32 experience = state->harvest_sprite->GetTaskExp(
         state->harvest_sprite->GetCurrentTask());
     data.wander_cycles_until_target = (RandomBelow(256 - experience) >> 6) + 2;
     state->harvest_sprite->SetWorkMovementState(data);
-    SetHarvestSpriteBehavior(state, 0, state->GetFacing(), 0);
+    SetHarvestSpriteBehavior(state, HARVEST_SPRITE_BEHAVIOR_IDLE, state->GetFacing(), 0);
 }
-
 
 // Keep the reservation base operand separate from the local copy in agbcp.
 static inline HarvestSpriteWorkTarget const & ReadWorkEntry(HarvestSpriteWorkTarget const * entries, u32 index)
@@ -1303,7 +1335,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
                 position.y -= 40;
                 break;
         }
-        InitializeEntityUiResourceFromTable(visual, state->entry_index, position.x, position.y);
+        StartHarvestSpriteEffect(visual, state->entry_index, position.x, position.y);
     }
 
     HarvestSprite::Task task;
@@ -1438,7 +1470,7 @@ extern "C" bool TryStartHarvestSpriteReturnHome(HarvestSpriteActor * state)
             facing = FACING_UP;
         else
             facing = x < 360 ? FACING_RIGHT : FACING_LEFT;
-        SetHarvestSpriteBehavior(state, 1, facing, 0x8000);
+        SetHarvestSpriteBehavior(state, HARVEST_SPRITE_BEHAVIOR_WALK, facing, 0x8000);
         returning = true;
     } else {
         returning = false;
@@ -1455,7 +1487,7 @@ HarvestSpriteController::HarvestSpriteController(AActorEntity * entity)
     : EntitySpriteController(entity, 3,
           gHarvestSpritePaletteKinds[GetHarvestSpriteEffectIndex(entity)],
           ENTITY_AUX_RENDER_SMALL_ANIMAL, 4, 0, false),
-      resource_sprite(entity->GetGameObject()->GetActorAnimationArchive(),
+      effect_sprite(entity->GetGameObject()->GetActorAnimationArchive(),
           gHarvestSpriteEffectAnimations[GetHarvestSpriteEffectIndex(entity)],
           entity->GetGameObject(), 2,
           gHarvestSpritePaletteKinds[GetHarvestSpriteEffectIndex(entity)], false),
@@ -1467,7 +1499,7 @@ void HarvestSpriteController::Update()
 {
     EntitySpriteController::Update();
     if (duration != 0) {
-        resource_sprite.UpdateAnimation();
+        effect_sprite.UpdateAnimation();
         --duration;
     }
 }
@@ -1477,41 +1509,36 @@ void HarvestSpriteController::Draw(EntityDrawContext const & context)
     EntitySpriteController::Draw(context);
     if (duration != 0) {
         GameSceneSpriteDrawContext sprites(context.queue, context.buffer);
-        i32 world_x = resource_x;
-        i32 world_y = resource_y;
+        i32 world_x = effect_x;
+        i32 world_y = effect_y;
         i32 x = world_x - context.camera_x;
         i32 y = world_y - context.camera_y;
         u32 sort_key = 0x8000 - world_y;
-        resource_sprite.Draw(sprites, x, y, 0x55, sort_key);
+        effect_sprite.Draw(sprites, x, y, 0x55, sort_key);
     }
 }
 
-
-
-extern "C" void InitializeEntityUiResourceFromTable(HarvestSpriteController * state,
-                               u32 table_index, u32 first_value,
-                               u32 second_value)
+extern "C" void StartHarvestSpriteEffect(HarvestSpriteController * state,
+    u32 sprite_index, u32 world_x, u32 world_y)
 {
-    u16 const * table = gHarvestSpriteEffectAnimations;
-    u16 resource_id = table[table_index];
-    state->resource_sprite.SetAnimation(resource_id);
-    state->resource_x = first_value;
-    state->resource_y = second_value;
+    state->effect_sprite.SetAnimation(gHarvestSpriteEffectAnimations[sprite_index]);
+    state->effect_x = world_x;
+    state->effect_y = world_y;
     state->duration = 0x3C;
 }
 
-extern "C" u32 GetEntityUiResourceTableIndex(HarvestSpriteActor const * state)
+extern "C" u32 GetHarvestSpriteActorIndex(HarvestSpriteActor const * state)
 {
     return state->entry_index;
 }
 
-extern "C" HarvestSpriteController * GetEntityUiResourceSetup(HarvestSpriteActor const * state)
+extern "C" HarvestSpriteController * GetHarvestSpriteController(HarvestSpriteActor const * state)
 {
     return static_cast<HarvestSpriteController *>(state->visual_controller.Get());
 }
 
-extern "C" void SetSelectedEntityUiResource(HarvestSpriteActor * state,
-    u32 first_value, u32 second_value)
+extern "C" void ShowHarvestSpriteWorkEffect(HarvestSpriteActor * state,
+    u32 world_x, u32 world_y)
 {
-    SetEntityUiResource(state, state->entry_index, first_value, second_value);
+    ShowHarvestSpriteEffect(state, state->entry_index, world_x, world_y);
 }

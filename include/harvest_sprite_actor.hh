@@ -4,6 +4,15 @@
 #include "entity_actor.hh"
 #include "harvest_sprite.hh"
 
+enum HarvestSpriteBehavior {
+    HARVEST_SPRITE_BEHAVIOR_IDLE,
+    HARVEST_SPRITE_BEHAVIOR_WALK,
+    HARVEST_SPRITE_BEHAVIOR_SLEEP,
+    HARVEST_SPRITE_BEHAVIOR_HAPPY,
+    HARVEST_SPRITE_BEHAVIOR_WORK,
+    HARVEST_SPRITE_BEHAVIOR_COUNT,
+};
+
 #pragma interface "harvest_sprite_actor.hh"
 
 // The work actor adds one resource sprite to the common two-sprite controller.
@@ -13,9 +22,9 @@ struct HarvestSpriteController : EntitySpriteController {
     virtual void Update();
     virtual void Draw(EntityDrawContext const & context);
 
-    GameSceneIndexedSprite resource_sprite;
-    i16 resource_x;
-    i16 resource_y;
+    GameSceneIndexedSprite effect_sprite;
+    i16 effect_x;
+    i16 effect_y;
     u16 duration;
 };
 
@@ -73,24 +82,22 @@ extern "C" u32 GetHarvestSpriteBehaviorAnimation(HarvestSpriteActor const * stat
 // Allow the actor to search for another work target.
 extern "C" void ResetHarvestSpriteWorkTargetSearch(HarvestSpriteActor * state);
 
-// Ignore a missing visual; otherwise forward the table index and both values.
-extern "C" void SetEntityUiResource(HarvestSpriteActor * state,
-    u32 table_index, u32 first_value, u32 second_value);
+extern "C" void ShowHarvestSpriteEffect(HarvestSpriteActor * state,
+    u32 sprite_index, u32 world_x, u32 world_y);
 
-// Resolve the resource, store the setup halfwords and reset its duration to 60.
-extern "C" void InitializeEntityUiResourceFromTable(HarvestSpriteController * state,
-    u32 table_index, u32 first_value, u32 second_value);
+extern "C" void StartHarvestSpriteEffect(HarvestSpriteController * state,
+    u32 sprite_index, u32 world_x, u32 world_y);
 
-extern "C" u32 GetEntityUiResourceTableIndex(HarvestSpriteActor const * state);
+extern "C" u32 GetHarvestSpriteActorIndex(HarvestSpriteActor const * state);
 
-extern "C" HarvestSpriteController * GetEntityUiResourceSetup(HarvestSpriteActor const * state);
+extern "C" HarvestSpriteController * GetHarvestSpriteController(HarvestSpriteActor const * state);
 
-extern "C" void SetSelectedEntityUiResource(HarvestSpriteActor * state,
-    u32 first_value, u32 second_value);
+extern "C" void ShowHarvestSpriteWorkEffect(HarvestSpriteActor * state,
+    u32 world_x, u32 world_y);
 
 
-extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5];
-extern "C" u16 const gEntityUiAnimationLookupTable[];
+extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[HARVEST_SPRITE_BEHAVIOR_COUNT];
+extern "C" u16 const gHarvestSpriteBehaviorAnimations[HARVEST_SPRITE_COUNT][HARVEST_SPRITE_BEHAVIOR_COUNT];
 extern "C" u8 const gHarvestSpriteWorkExperienceChances[];
 extern "C" u32 const gHarvestSpriteCharacterIds[HARVEST_SPRITE_COUNT];
 extern "C" u32 const gHarvestSpritePaletteKinds[HARVEST_SPRITE_COUNT];

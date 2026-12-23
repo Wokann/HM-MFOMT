@@ -228,7 +228,7 @@ void GameScene::ShowHarvestSpriteEffectAtOffset(u32 id, i32 delta_x, i32 delta_y
         i32 y = entity->GetQ16Y() >> 16;
         x += delta_x;
         y += delta_y;
-        SetEntityUiResource(callback, callback->entry_index, x, y);
+        ShowHarvestSpriteEffect(callback, callback->entry_index, x, y);
     }
 }
 

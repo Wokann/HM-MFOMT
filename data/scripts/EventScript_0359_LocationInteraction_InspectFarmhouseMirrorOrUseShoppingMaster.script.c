@@ -75,19 +75,19 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                 PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
                 SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(GetEntityX(ENTITY_PLAYER) + 4), Y(GetEntityY(ENTITY_PLAYER) + 8), FACING_DOWN);
                 SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_DISABLED);
-                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_TRANSFORMATION_EFFECT_PART_1);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_NAPPY_WORK_EFFECT);
                 WaitFrames(10);
                 SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1, X(GetEntityX(ENTITY_PLAYER) + 4), Y(GetEntityY(ENTITY_PLAYER) + 10), FACING_DOWN);
                 SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1, ENTITY_AUX_RENDER_DISABLED);
-                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1, ANIMATION_TRANSFORMATION_EFFECT_PART_2);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1, ANIMATION_HOGGY_WORK_EFFECT);
                 WaitFrames(10);
                 SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2, X(GetEntityX(ENTITY_PLAYER) + 8), Y(GetEntityY(ENTITY_PLAYER) + 8), FACING_DOWN);
                 SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2, ENTITY_AUX_RENDER_DISABLED);
-                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2, ANIMATION_TRANSFORMATION_EFFECT_PART_3);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2, ANIMATION_TIMID_WORK_EFFECT);
                 WaitFrames(10);
                 SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3, X(GetEntityX(ENTITY_PLAYER) + 8), Y(GetEntityY(ENTITY_PLAYER) + 10), FACING_DOWN);
                 SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3, ENTITY_AUX_RENDER_DISABLED);
-                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3, ANIMATION_TRANSFORMATION_EFFECT_PART_4);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3, ANIMATION_STAID_WORK_EFFECT);
                 WaitFrames(30);
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_SLOW);
                 switch (var_1)
