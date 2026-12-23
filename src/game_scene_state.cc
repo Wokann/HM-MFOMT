@@ -6,6 +6,7 @@
 #include "constants/tutorial.h"
 #include "mfomt_scripts.h"
 #include "game_scene_state.hh"
+#include "main_menu_data.hh"
 #include "hardware_input.hh"
 #include "scene_clock_transition.hh"
 #include FOMT_TEXT_INCLUDE(game_scene_state_1.cc)
@@ -37,7 +38,7 @@ EC void RefreshSceneNpcSchedules(GameSceneState * state)
 EC void SuspendSceneWorldForScript(GameSceneState * state)
 {
     state->game_object->SuspendUpdates();
-    state->script_state = 2;
+    state->script_state = SCENE_PHASE_RUN_SCRIPT;
 }
 
 EC void HideSceneDialogueHeartIndicator(GameSceneState * state)
@@ -244,7 +245,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
     } else {
         state->game_object = CreateGameWorld(state->save, state->scene, true);
     }
-    state->script_state = 0;
+    state->script_state = SCENE_PHASE_FIELD;
 
     typedef GameSceneResumeRequest Request;
     switch (state->resume_request.kind) {
@@ -267,38 +268,38 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_FARM_STATUS_MENU:
-        state->script_state = 1;
-        ShowPauseMenu<4>(state);
+        state->script_state = SCENE_PHASE_PAUSE_MENU;
+        ShowPauseMenu<PAUSE_MENU_FARM_STATUS>(state);
         state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_RECORDS_MENU:
-        state->script_state = 1;
-        ShowPauseMenu<5>(state);
+        state->script_state = SCENE_PHASE_PAUSE_MENU;
+        ShowPauseMenu<PAUSE_MENU_RECORDS>(state);
         state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_RUCKSACK_MENU:
-        state->script_state = 1;
-        ShowPauseMenu<1>(state);
+        state->script_state = SCENE_PHASE_PAUSE_MENU;
+        ShowPauseMenu<PAUSE_MENU_RUCKSACK>(state);
         state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
-    case Request::RESUME_CLOCK_MENU:
-        state->script_state = 1;
+    case Request::RESUME_DIARY_MENU:
+        state->script_state = SCENE_PHASE_PAUSE_MENU;
         state->game_object->ResumeUpdates();
-        ShowPauseMenu<0>(state);
+        ShowPauseMenu<PAUSE_MENU_DIARY>(state);
         state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_TOWN_MAP_MENU:
-        state->script_state = 1;
-        ShowPauseMenu<2>(state);
+        state->script_state = SCENE_PHASE_PAUSE_MENU;
+        ShowPauseMenu<PAUSE_MENU_TOWN_MAP>(state);
         state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_FARM_MAP_MENU:
-        state->script_state = 1;
-        ShowPauseMenu<3>(state);
+        state->script_state = SCENE_PHASE_PAUSE_MENU;
+        ShowPauseMenu<PAUSE_MENU_FARM_MAP>(state);
         state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_HELP_MENU:
-        state->script_state = 6;
+        state->script_state = SCENE_PHASE_HELP_MENU;
         state->talk_window = new UiStateOwner(0, 31, 0, 1, ObjTileCollection(), ObjPaletteCollection());
         OpenUiWindowImmediately(state->talk_window.Get());
         OfferHelpTopics(state->talk_window.Get(), gText_HelpMenu_Crops, gText_HelpMenu_Animals,
@@ -325,7 +326,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
     case Request::AFTER_WINERY_SHOP:
     case Request::AFTER_INN_SHOP:
     case Request::AFTER_POULTRY_FARM_SHOP:
-    case Request::AFTER_POULTRY_FARM_SHOP + 1:
+    case Request::AFTER_UNUSED_SHOP:
     case Request::AFTER_SPECIAL_MERCHANT_SHOP:
     case Request::AFTER_GIFT_WRAPPING:
     case Request::AFTER_REFERENCE_PAGE:
@@ -381,7 +382,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         }
         SuspendSceneWorldForScript(state);
         break;
-    case Request::AFTER_HARVEST_SPRITE_ANIMALCARE_MINIGAME:
+    case Request::AFTER_HARVEST_SPRITE_ANIMAL_CARE_MINIGAME:
     case Request::AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME:
     case Request::AFTER_HARVEST_SPRITE_WATERING_MINIGAME:
     case Request::AFTER_CHICKEN_FESTIVAL_CONTEST:
@@ -399,57 +400,101 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         rand();
         u32 busy = 0;
         switch (state->script_state) {
-        case 0:
+        case SCENE_PHASE_FIELD:
             busy = IsScreenFading(state->screen_blend.Get());
             break;
-        case 1: case 2: case 3: case 4: case 5:
-        case 6: case 7: case 8: case 9: case 10:
-        case 11: case 12: case 13: case 14: case 15:
-        case 16: case 17: case 20: case 24:
+        case SCENE_PHASE_PAUSE_MENU:
+        case SCENE_PHASE_RUN_SCRIPT:
+        case SCENE_PHASE_OPEN_FARM_STATUS:
+        case SCENE_PHASE_OPEN_TOWN_MAP:
+        case SCENE_PHASE_OPEN_FARM_MAP:
+        case SCENE_PHASE_HELP_MENU:
+        case SCENE_PHASE_WAIT_FOR_HUD_CLOSE:
+        case SCENE_PHASE_CLOSE_PAUSE_MENU:
+        case SCENE_PHASE_WAIT_FOR_MENU_FADE:
+        case SCENE_PHASE_CLOSE_HELP_MENU:
+        case SCENE_PHASE_WAIT_FOR_HELP_FADE:
+        case SCENE_PHASE_WAIT_FOR_HELP_WINDOW:
+        case SCENE_PHASE_OPEN_HELP_WINDOW:
+        case SCENE_PHASE_WAIT_FOR_TALK_OPEN:
+        case SCENE_PHASE_WAIT_FOR_TALK_CLOSE:
+        case SCENE_PHASE_WAIT_FOR_MESSAGE:
+        case SCENE_PHASE_WAIT_FOR_TELEVISION:
+        case SCENE_PHASE_WAIT_FOR_CHOICE:
+        case SCENE_PHASE_TRANSITION:
             busy = true;
             break;
-        case 18: case 19: case 21: case 22: case 23:
-        case 25: case 26: case 27: case 28: case 29:
+        case SCENE_PHASE_WAIT_FOR_FADE_OUT:
+        case SCENE_PHASE_WAIT_FOR_FADE_IN:
+        case SCENE_PHASE_WAIT_FOR_FRAMES:
+        case SCENE_PHASE_WAIT_FOR_ENTITY:
+        case SCENE_PHASE_WAIT_FOR_CAMERA:
+        case SCENE_PHASE_WAIT_FOR_PLAYER_ACTION:
+        case SCENE_PHASE_SCREEN_FLASH:
+        case SCENE_PHASE_WAIT_FOR_STAR_SPARKLE:
+        case SCENE_PHASE_WAIT_FOR_SUNRISE:
+        case SCENE_PHASE_WAIT_FOR_BGM_INACTIVE:
             busy = false;
             break;
         }
         switch (state->script_state) {
-        case 0: case 3: case 4: case 5: case 7: {
+        case SCENE_PHASE_FIELD:
+        case SCENE_PHASE_OPEN_FARM_STATUS:
+        case SCENE_PHASE_OPEN_TOWN_MAP:
+        case SCENE_PHASE_OPEN_FARM_MAP:
+        case SCENE_PHASE_WAIT_FOR_HUD_CLOSE: {
             MapClockStatusHudWidget * clock = state->time_window.Get();
             clock->Draw(&sprites, &state->display, SceneCommands(state),
                 GetHardwareManagerFrameCommands(&state->manager));
             break;
         }
-        case 1: case 8: case 9: case 13: {
+        case SCENE_PHASE_PAUSE_MENU:
+        case SCENE_PHASE_CLOSE_PAUSE_MENU:
+        case SCENE_PHASE_WAIT_FOR_MENU_FADE:
+        case SCENE_PHASE_OPEN_HELP_WINDOW: {
             MainMenuWidget * menu = state->pause_menu_selector.Get();
             menu->Update(&input,
                 &sprites, &state->display, SceneCommands(state), GetHardwareManagerFrameCommands(&state->manager),
                 &state->music_player_3);
             break;
         }
-        case 6: case 10: case 11: case 12: {
+        case SCENE_PHASE_HELP_MENU:
+        case SCENE_PHASE_CLOSE_HELP_MENU:
+        case SCENE_PHASE_WAIT_FOR_HELP_FADE:
+        case SCENE_PHASE_WAIT_FOR_HELP_WINDOW: {
             UiStateOwner * window = state->talk_window.Get();
             UpdateSceneDialogue(window, &input, &sprites, &state->display, SceneCommands(state),
                 GetHardwareManagerFrameCommands(&state->manager), &state->music_player_3);
             break;
         }
-        case 2:
+        case SCENE_PHASE_RUN_SCRIPT:
             if (UiStateOwner * window = state->talk_window.Get())
                 UpdateSceneDialogue(window, &input, &sprites, &state->display, SceneCommands(state),
                     GetHardwareManagerFrameCommands(&state->manager), &state->music_player_3);
             // Fall through to draw the clock alongside the dialogue.
-        case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29:
+        case SCENE_PHASE_WAIT_FOR_FRAMES:
+        case SCENE_PHASE_WAIT_FOR_ENTITY:
+        case SCENE_PHASE_WAIT_FOR_CAMERA:
+        case SCENE_PHASE_TRANSITION:
+        case SCENE_PHASE_WAIT_FOR_PLAYER_ACTION:
+        case SCENE_PHASE_SCREEN_FLASH:
+        case SCENE_PHASE_WAIT_FOR_STAR_SPARKLE:
+        case SCENE_PHASE_WAIT_FOR_SUNRISE:
+        case SCENE_PHASE_WAIT_FOR_BGM_INACTIVE:
             if (!state->world_display_hidden)
                 if (MapClockStatusHudWidget * clock = state->time_window.Get())
                     clock->Draw(&sprites, &state->display, SceneCommands(state),
                     GetHardwareManagerFrameCommands(&state->manager));
             break;
-        case 14: case 15: case 16: case 20:
+        case SCENE_PHASE_WAIT_FOR_TALK_OPEN:
+        case SCENE_PHASE_WAIT_FOR_TALK_CLOSE:
+        case SCENE_PHASE_WAIT_FOR_MESSAGE:
+        case SCENE_PHASE_WAIT_FOR_CHOICE:
             if (UiStateOwner * window = state->talk_window.Get())
                 UpdateSceneDialogue(window, &input, &sprites, &state->display, SceneCommands(state),
                     GetHardwareManagerFrameCommands(&state->manager), &state->music_player_3);
             break;
-        case 17:
+        case SCENE_PHASE_WAIT_FOR_TELEVISION:
             if (UiStateOwner * window = state->talk_window.Get()) {
                 HardwareKeySnapshot keys;
                 keys.value = input.repeated;
@@ -465,13 +510,13 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     GetHardwareManagerFrameCommands(&state->manager), &state->music_player_3);
             }
             break;
-        case 18:
+        case SCENE_PHASE_WAIT_FOR_FADE_OUT:
             if (IsScreenFading(state->screen_blend.Get()) && !state->world_display_hidden)
                 if (MapClockStatusHudWidget * clock = state->time_window.Get())
                     clock->Draw(&sprites, &state->display, SceneCommands(state),
                         GetHardwareManagerFrameCommands(&state->manager));
             break;
-        case 19:
+        case SCENE_PHASE_WAIT_FOR_FADE_IN:
             if (!state->world_display_hidden)
                 if (MapClockStatusHudWidget * clock = state->time_window.Get())
                     clock->Draw(&sprites, &state->display, SceneCommands(state),
@@ -480,7 +525,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         }
 
         switch (state->script_state) {
-        case 0: {
+        case SCENE_PHASE_FIELD: {
             u32 pressed = input.pressed;
             HardwareKeySnapshot held;
             held.value = input.held;
@@ -489,189 +534,189 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 DogBallEntity * ball = static_cast<DogBallEntity *>(state->game_object->GetEntity(ENTITY_BALL));
                 GameSceneScriptQueues & queues = gCurrentGameSceneScriptController->queues;
                 PlayerActor * player = static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER));
-                if ((phase == 3 || phase == 0) && RequestsEmpty(queues)
+                if ((phase == UiTextWindow::VISIBLE || phase == UiTextWindow::HIDDEN) && RequestsEmpty(queues)
                     && (!ball || !ball->IsInFlight()) && player->CanOpenMenu()) {
                     u8 const & shoulders = held.bytes[1];
                     if (shoulders & (L_BUTTON >> 8)) {
                         if (pressed & START_BUTTON) {
-                            state->script_state = 4;
+                            state->script_state = SCENE_PHASE_OPEN_TOWN_MAP;
                             state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         } else if (pressed & SELECT_BUTTON) {
-                            state->script_state = 5;
+                            state->script_state = SCENE_PHASE_OPEN_FARM_MAP;
                             state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         }
                     } else if (!state->save->scripted_npc_control && (pressed & START_BUTTON)) {
                         state->time_window->Close();
-                        state->script_state = 7;
+                        state->script_state = SCENE_PHASE_WAIT_FOR_HUD_CLOSE;
                     } else if (pressed & SELECT_BUTTON) {
-                        state->script_state = 3;
+                        state->script_state = SCENE_PHASE_OPEN_FARM_STATUS;
                         state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     }
                 }
             }
             break;
         }
-        case 3:
+        case SCENE_PHASE_OPEN_FARM_STATUS:
             if (!IsScreenFading(state->screen_blend.Get())) {
                 PREPARE_GAME_RETURN(next, state->save, Request::RESUME_FIELD);
                 state->pending_transition = new FarmStatusScreenTransition(next, state->save, 1);
                 return state->pending_transition;
             }
             break;
-        case 4: {
+        case SCENE_PHASE_OPEN_TOWN_MAP: {
             if (!IsScreenFading(state->screen_blend.Get())) {
                 state->pending_transition = new TownMapTransition(0, state->save);
                 return state->pending_transition;
             }
             break;
         }
-        case 5:
+        case SCENE_PHASE_OPEN_FARM_MAP:
             if (!IsScreenFading(state->screen_blend.Get())) {
                 PREPARE_GAME_RETURN(next, state->save, Request::RESUME_FIELD);
                 state->pending_transition = new FarmMapScreenTransition(state->save, next);
                 return state->pending_transition;
             }
             break;
-        case 13:
-            if (state->pause_menu_selector->GetPhase() == 0) {
+        case SCENE_PHASE_OPEN_HELP_WINDOW:
+            if (state->pause_menu_selector->GetPhase() == UiTextWindow::HIDDEN) {
                 state->pause_menu_selector = nullptr;
                 state->talk_window = new UiStateOwner(0, 31, 0, 1, ObjTileCollection(), ObjPaletteCollection());
                 OpenUiWindow(state->talk_window.Get());
-                state->script_state = 12;
+                state->script_state = SCENE_PHASE_WAIT_FOR_HELP_WINDOW;
             }
             break;
-        case 12:
+        case SCENE_PHASE_WAIT_FOR_HELP_WINDOW:
             if (state->talk_window->GetState() == UI_WINDOW_READY) {
                 OfferHelpTopics(state->talk_window.Get(), gText_HelpMenu_Crops, gText_HelpMenu_Animals,
                     gText_HelpMenu_UsefulTips, gText_HelpMenu_Exit);
-                state->script_state = 6;
+                state->script_state = SCENE_PHASE_HELP_MENU;
             }
             break;
-        case 6:
+        case SCENE_PHASE_HELP_MENU:
             if (!IsScreenFading(state->screen_blend.Get())) {
                 if (state->talk_window->GetState() == UI_WINDOW_CHOICES) {
                     u32 pressed = input.pressed;
                     if (pressed & B_BUTTON) {
                         CloseUiWindow(state->talk_window.Get());
-                        state->script_state = 10;
+                        state->script_state = SCENE_PHASE_CLOSE_HELP_MENU;
                     }
                 } else {
                     switch (static_cast<i32>(state->talk_window->GetChoiceResult())) {
-                    case 1: {
+                    case HELP_MENU_CROPS: {
                         state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
-                        state->script_state = 11;
+                        state->script_state = SCENE_PHASE_WAIT_FOR_HELP_FADE;
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new FarmingTutorialTransition(next, FARMING_TUTORIAL_CROPS);
                         break;
                     }
-                    case 2: {
+                    case HELP_MENU_ANIMALS: {
                         state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
-                        state->script_state = 11;
+                        state->script_state = SCENE_PHASE_WAIT_FOR_HELP_FADE;
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new FarmingTutorialTransition(next, FARMING_TUTORIAL_ANIMALS);
                         break;
                     }
-                    case 3: {
+                    case HELP_MENU_USEFUL_TIPS: {
                         state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
-                        state->script_state = 11;
+                        state->script_state = SCENE_PHASE_WAIT_FOR_HELP_FADE;
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new ReferencePageTransition(next, state->save, REFERENCE_PAGE_USEFUL_CONTROLS);
                         break;
                     }
-                    case 4:
+                    case HELP_MENU_EXIT:
                         CloseUiWindow(state->talk_window.Get());
-                        state->script_state = 10;
+                        state->script_state = SCENE_PHASE_CLOSE_HELP_MENU;
                         break;
                     }
                 }
             }
             break;
-        case 10:
+        case SCENE_PHASE_CLOSE_HELP_MENU:
             if (state->talk_window->GetState() == UI_WINDOW_HIDDEN) {
                 state->talk_window = nullptr;
-                ShowPauseMenu<6>(state);
-                state->script_state = 1;
+                ShowPauseMenu<PAUSE_MENU_HELP>(state);
+                state->script_state = SCENE_PHASE_PAUSE_MENU;
             }
             break;
-        case 11:
+        case SCENE_PHASE_WAIT_FOR_HELP_FADE:
             if (!IsScreenFading(state->screen_blend.Get()))
                 return state->pending_transition;
             break;
-        case 7:
-            if (state->time_window->GetPhase() == 0) {
+        case SCENE_PHASE_WAIT_FOR_HUD_CLOSE:
+            if (state->time_window->GetPhase() == UiTextWindow::HIDDEN) {
                 state->time_window = nullptr;
-                ShowPauseMenu<0>(state);
-                state->script_state = 1;
+                ShowPauseMenu<PAUSE_MENU_DIARY>(state);
+                state->script_state = SCENE_PHASE_PAUSE_MENU;
             }
             break;
-        case 1:
-            if (state->pause_menu_selector->GetPhase() == 3) {
+        case SCENE_PHASE_PAUSE_MENU:
+            if (state->pause_menu_selector->GetPhase() == UiTextWindow::VISIBLE) {
                 u32 pressed = input.pressed;
                 // Start and B are tested independently on the same pressed snapshot.
                 if (pressed & A_BUTTON) {
                     u32 help = 0;
                     switch (state->pause_menu_selector->GetSelection()) {
-                    case 0: {
-                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_CLOCK_MENU);
+                    case PAUSE_MENU_DIARY: {
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_DIARY_MENU);
                         state->pending_transition = new ClockTransition(state->save, next);
                         break;
                     }
-                    case 2: {
+                    case PAUSE_MENU_TOWN_MAP: {
                         void * map = ::operator new(sizeof(TownMapTransition));
                         GameStateSaveImage * game = state->save;
                         state->pending_transition = new (InPlace, map) TownMapTransition(1, game);
                         break;
                     }
-                    case 3: {
+                    case PAUSE_MENU_FARM_MAP: {
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_FARM_MAP_MENU);
                         state->pending_transition = new FarmMapScreenTransition(state->save, next);
                         break;
                     }
-                    case 4: {
+                    case PAUSE_MENU_FARM_STATUS: {
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_FARM_STATUS_MENU);
                         state->pending_transition = new FarmStatusScreenTransition(next, state->save, 0);
                         break;
                     }
-                    case 5: {
+                    case PAUSE_MENU_RECORDS: {
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_RECORDS_MENU);
                         state->pending_transition = new RecordsScreenTransition(next, state->save);
                         break;
                     }
-                    case 1: {
+                    case PAUSE_MENU_RUCKSACK: {
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_RUCKSACK_MENU);
                         state->pending_transition = new RucksackMenuTransition(next, state->save);
                         break;
                     }
-                    case 6:
+                    case PAUSE_MENU_HELP:
                         help = true;
                         state->pause_menu_selector->Close();
-                        state->script_state = 13;
+                        state->script_state = SCENE_PHASE_OPEN_HELP_WINDOW;
                         break;
                     }
                     if (!help) {
                         state->pause_menu_selector->DisableInput();
                         state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
-                        state->script_state = 9;
+                        state->script_state = SCENE_PHASE_WAIT_FOR_MENU_FADE;
                     }
                 } else if (((pressed << 28) >> 31) + ((pressed << 30) >> 31)) {
                     state->pause_menu_selector->Close();
-                    state->script_state = 8;
+                    state->script_state = SCENE_PHASE_CLOSE_PAUSE_MENU;
                 }
             }
             break;
-        case 8:
-            if (state->pause_menu_selector->GetPhase() == 0) {
+        case SCENE_PHASE_CLOSE_PAUSE_MENU:
+            if (state->pause_menu_selector->GetPhase() == UiTextWindow::HIDDEN) {
                 state->pause_menu_selector = nullptr;
                 state->time_window = new MapClockStatusHudWidget(0, 31, 0, 1);
                 InitializeSceneClock(state, false);
-                state->script_state = 0;
+                state->script_state = SCENE_PHASE_FIELD;
             }
             break;
-        case 9:
+        case SCENE_PHASE_WAIT_FOR_MENU_FADE:
             if (!IsScreenFading(state->screen_blend.Get()))
                 return state->pending_transition;
             break;
-        case 2: {
+        case SCENE_PHASE_RUN_SCRIPT: {
             AScriptEngine * engine = &gCurrentGameSceneScriptController->script_engine;
             if (!engine->RunUntilYield()) {
                 GameSceneScriptQueues & queues = gCurrentGameSceneScriptController->queues;
@@ -699,26 +744,26 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     if (!state->time_window.Get())
                         state->time_window = new MapClockStatusHudWidget(0, 31, 0, 1);
                     InitializeSceneClock(state, true);
-                    state->script_state = 0;
+                    state->script_state = SCENE_PHASE_FIELD;
                 }
             }
             break;
         }
-        case 14:
+        case SCENE_PHASE_WAIT_FOR_TALK_OPEN:
             if (state->talk_window->GetState() == UI_WINDOW_READY)
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
-        case 15:
+        case SCENE_PHASE_WAIT_FOR_TALK_CLOSE:
             if (state->talk_window->GetState() == UI_WINDOW_HIDDEN) {
                 state->talk_window = nullptr;
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             }
             break;
-        case 16:
+        case SCENE_PHASE_WAIT_FOR_MESSAGE:
             if (state->talk_window->GetState() == UI_WINDOW_READY)
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
-        case 17: {
+        case SCENE_PHASE_WAIT_FOR_TELEVISION: {
             u32 keys = input.repeated;
             switch (state->talk_window->GetState()) {
             case UI_WINDOW_HIDDEN:
@@ -726,67 +771,67 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             case UI_WINDOW_CLOSING:
             case UI_WINDOW_READY:
             case UI_WINDOW_CHOICES:
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
                 gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_ADVANCE_TEXT);
                 break;
             case UI_WINDOW_PRINTING:
             case UI_WINDOW_WAITING:
                 if (keys & B_BUTTON) {
-                    state->script_state = 2;
+                    state->script_state = SCENE_PHASE_RUN_SCRIPT;
                     gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_TURN_OFF);
                 } else if (keys & DPAD_UP) {
-                    state->script_state = 2;
+                    state->script_state = SCENE_PHASE_RUN_SCRIPT;
                     gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_UP);
                 } else if (keys & DPAD_DOWN) {
-                    state->script_state = 2;
+                    state->script_state = SCENE_PHASE_RUN_SCRIPT;
                     gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_DOWN);
                 } else if (keys & DPAD_LEFT) {
-                    state->script_state = 2;
+                    state->script_state = SCENE_PHASE_RUN_SCRIPT;
                     gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_LEFT);
                 } else if (keys & DPAD_RIGHT) {
-                    state->script_state = 2;
+                    state->script_state = SCENE_PHASE_RUN_SCRIPT;
                     gCurrentGameSceneScriptController->script_engine.Push(TELEVISION_INPUT_RIGHT);
                 }
                 break;
             }
             break;
         }
-        case 18:
+        case SCENE_PHASE_WAIT_FOR_FADE_OUT:
             if (!IsScreenFading(state->screen_blend.Get())) {
                 state->world_display_hidden = true;
                 ClearSceneLayers(state);
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             }
             break;
-        case 19:
+        case SCENE_PHASE_WAIT_FOR_FADE_IN:
             if (!IsScreenFading(state->screen_blend.Get()))
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
-        case 21:
+        case SCENE_PHASE_WAIT_FOR_FRAMES:
             if (--state->wait_frames == 0)
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
-        case 22:
+        case SCENE_PHASE_WAIT_FOR_ENTITY:
             if (IsActorAxisMotionComplete(*state->waiting_entity)) {
                 state->waiting_entity = nullptr;
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             }
             break;
-        case 20:
+        case SCENE_PHASE_WAIT_FOR_CHOICE:
             if (state->talk_window->GetState() != UI_WINDOW_CHOICES) {
                 gCurrentGameSceneScriptController->script_engine.Push(state->talk_window->GetChoiceResult());
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             }
             break;
-        case 23:
+        case SCENE_PHASE_WAIT_FOR_CAMERA:
             if (state->game_object->IsCameraMovementComplete())
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
-        case 25:
+        case SCENE_PHASE_WAIT_FOR_PLAYER_ACTION:
             if (!static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))->IsActionActive())
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
-        case 26:
+        case SCENE_PHASE_SCREEN_FLASH:
             if (state->screen_flash_frame == ARRAY_COUNT(gScreenFlashBlendStrengths)) {
                 state->screen_flash_active = 0;
                 state->display.registers.control.dispcnt &= ~DISPCNT_BG0_ON;
@@ -799,7 +844,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 *target = 0;
                 u16 & alpha = state->display.registers.blend.alpha;
                 alpha = *staged;
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             } else {
                 {
                     u16 color = state->screen_flash_color;
@@ -817,19 +862,19 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 ++state->screen_flash_frame;
             }
             break;
-        case 24:
+        case SCENE_PHASE_TRANSITION:
             return state->pending_transition;
-        case 27:
-            if (!HasEntityStarSparkleEffect(state->game_object->GetEntity(93)))
-                state->script_state = 2;
+        case SCENE_PHASE_WAIT_FOR_STAR_SPARKLE:
+            if (!HasEntityStarSparkleEffect(state->game_object->GetEntity(ENTITY_EVENT_EFFECT_HOST)))
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
-        case 28:
-            if (IsEntityNewYearSunriseEffectComplete(state->game_object->GetEntity(93)))
-                state->script_state = 2;
+        case SCENE_PHASE_WAIT_FOR_SUNRISE:
+            if (IsEntityNewYearSunriseEffectComplete(state->game_object->GetEntity(ENTITY_EVENT_EFFECT_HOST)))
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
-        case 29:
+        case SCENE_PHASE_WAIT_FOR_BGM_INACTIVE:
             if (!state->bgm_player.IsUnpaused())
-                state->script_state = 2;
+                state->script_state = SCENE_PHASE_RUN_SCRIPT;
             break;
         }
 
@@ -919,7 +964,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         }
         if (!state->screen_flash_active)
             state->screen_blend->Update();
-        if (state->script_state == 0) {
+        if (state->script_state == SCENE_PHASE_FIELD) {
             GameSceneScriptQueues & queues = gCurrentGameSceneScriptController->queues;
             if (!RequestsEmpty(queues) && !IsScreenFading(state->screen_blend.Get())) {
                 PlayerActor * player = static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER));

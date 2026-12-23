@@ -98,7 +98,7 @@ struct GameObject : GameObjectBase
 {
     virtual ~GameObject() {}
     virtual bool IsTimePaused() const = 0;
-    virtual void ChangeMap(Location const & location, bool unk) = 0;
+    virtual void ChangeMap(Location const & location, bool update_audio) = 0;
     virtual void RefreshMapTimeOfDayPalette() = 0;
     // Script SetGameTime forwards a borrowed packed time at this slot.
     virtual void AdvanceClockTo(GameTime const & time) = 0;
