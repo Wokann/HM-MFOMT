@@ -68,7 +68,7 @@ void EventScript_1111_TV_HarvestGoddessRockPaperScissors(void)
                     ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown);
                     break;
             }
-            var_0 = Show3TalkChoices(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors);
+            var_0 = Show3TalkChoices(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
             switch (var_0)
             {
                 case CHOICE_OPTION_1:

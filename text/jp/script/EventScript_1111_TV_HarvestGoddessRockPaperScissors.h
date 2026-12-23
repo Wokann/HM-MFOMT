@@ -21,10 +21,10 @@ const char gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown[] =
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock[] =
     "ぐー";
 
-const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
+const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors[] =
     "ちょき";
 
-const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors[] =
+const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
     "ぱー";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw[] =

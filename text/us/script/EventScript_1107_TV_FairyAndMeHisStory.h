@@ -1534,7 +1534,12 @@ const char gText_TV_FairyAndMeHisStory_Episode27[] =
     "We went downstairs to \r\n"
     "the porch, where \r\n"
     "there was a cardboard \r\n"
+#ifdef BUGFIX
+    "box.  \r\n"
+    "\"This box contains \r\n"
+#else
     "box.  ret>\"This box contains \r\n"
+#endif
     "all the security \r\n"
     "camera video shot at \r\n"
     "the department store \r\n"

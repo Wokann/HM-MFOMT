@@ -118,7 +118,11 @@ const char gText_TV_MechabotUltror_Episode03[] =
     "snack budget per person is\r\n"
     "300 yen, so don't go over\r\n"
     "that limit on any account,\r\n"
+#ifdef BUGFIX
+    "OK?\r\n"
+#else
     "OK? \t \r\n"
+#endif
     "Before we set off I'll come\r\n"
     "around and check everyone's\r\n"
     "pack individually and    \r\n"
@@ -162,7 +166,11 @@ const char gText_TV_MechabotUltror_Episode04[] =
     "snack budget per person is\r\n"
     "300 yen, so don't go over\r\n"
     "that limit on any account,\r\n"
+#ifdef BUGFIX
+    "OK?\r\n"
+#else
     "OK? \t \r\n"
+#endif
     "By the way, if you bring\r\n"
     "fruit for dessert as part of\r\n"
     "your packed lunch it isn't\r\n"
@@ -605,7 +613,11 @@ const char gText_TV_MechabotUltror_Episode12[] =
     "begun. \r\n"
     "\r\n"
     "To be continued...   \r\n"
+#ifdef BUGFIX
+    "\r\n"
+#else
     "\t  \r\n"
+#endif
     "  \r\n"
     "Trailer:      \r\n"
     "Red dashes towards the     \r\n"

@@ -15,11 +15,19 @@ const char gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown[] =
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock[] =
     "Rock";
 
-const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
-    "Paper";
-
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors[] =
+#ifdef BUGFIX
     "Scissors";
+#else
+    "Paper";
+#endif
+
+const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
+#ifdef BUGFIX
+    "Paper";
+#else
+    "Scissors";
+#endif
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw[] =
     "{Player}\r\n"

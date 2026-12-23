@@ -174,9 +174,15 @@ const char gText_TV_MyDearPrincess_Episode04[] =
     "　　　　　　　　　　　　　　\r\n"
     "But you don't look all that\r\n"
     "different from any human. I\r\n"
+#ifdef BUGFIX
+    "mean, apart from your wings\r\n"
+    "and tail, you look human.\r\n"
+    "A Demon Lord ought to\r\n"
+#else
     "mean you don't have wings or\r\n"
     "a tail or anything like\r\n"
     "that. A Demon Lord ought to\r\n"
+#endif
     "be bigger and have a bunch\r\n"
     "of arms and give off a\r\n"
     "stinky aura or something,\r\n"

@@ -6,6 +6,11 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Prompt[] =
     "The name entry screen.\r\n"
     "How many characters max.?{Press}";
 
+#ifdef BUGFIX
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_NameLimit[] =
+    "12";
+#endif
+
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6[] =
     "6";
 
@@ -59,11 +64,20 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_Plus[] 
     "Plus";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_PhoenixWithTrailingCharacter[] =
+#ifdef BUGFIX
+    "Phoenix";
+#else
     "Phoenixす";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Prompt[] =
+#ifdef BUGFIX
+    "What is the chance of\r\n"
+    "sunny day during Spring?{Press}";
+#else
     "What is the chanceof\r\n"
     "sunny day during Spring?{Press}";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_About70Percent[] =
     "About 70%";
@@ -96,7 +110,11 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_About12
     "About 12%";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_About90PercentJapaneseResidue[] =
+#ifdef BUGFIX
+    "About 90%";
+#else
     "約９０％";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question004_Prompt[] =
     "What is the selling price\r\n"
@@ -142,8 +160,12 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring1
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Winter10th[] =
     "Winter 10th";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall1stTypoMissingT[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall1st_2[] =
+#ifdef BUGFIX
+    "Fall 1st";
+#else
     "Fall 1s";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th[] =
     "Fall 25th";
@@ -156,7 +178,11 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Crucian
     "Crucian Carp";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_EmptyText[] =
+#ifdef BUGFIX
+    "Rainbow Trout";
+#else
     "";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Sardine[] =
     "Sardine";
@@ -218,8 +244,12 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Prompt[] =
     "When is the Chicken\r\n"
     "Festival?{Press}";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th[] =
+#ifdef BUGFIX
+    "Summer 7th";
+#else
     "\tSummer 7th";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th[] =
     "Summer 20th";
@@ -236,11 +266,15 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18t
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th[] =
     "Summer 24th";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2[] =
     "Summer 7th";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21stDoubleSpaced[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st_2[] =
+#ifdef BUGFIX
+    "Fall 21st";
+#else
     "Fall  21st";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Prompt[] =
     "TV program.\r\n"
@@ -349,8 +383,12 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall14t
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Summer10th[] =
     "Summer 10th";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Winter28thTypoAs28tj[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Winter28th_2[] =
+#ifdef BUGFIX
+    "Winter 28th";
+#else
     "Winter 28tj";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Prompt[] =
     "Spring in Winter. Level 1.\r\n"
@@ -369,8 +407,13 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_CherryS
     "Cherry Salmon";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question017_Prompt[] =
+#ifdef BUGFIX
+    "What day is the 9th of\r\n"
+    "Summer in the 92nd year?{Press}";
+#else
     "What day is the 9th of\r\n"
     "Summer in the 92th year?{Press}";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question017_Answer_Saturday[] =
     "Saturday";
@@ -407,8 +450,12 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer2
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th[] =
     "Summer 18th";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Fall21stTypoAs21th[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Fall21st[] =
+#ifdef BUGFIX
+    "Fall 21st";
+#else
     "Fall 21th";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Prompt[] =
     "Card Collector Chisato.\r\n"
@@ -455,7 +502,11 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102Squ
     "1102 squares";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102SquaresWithoutSeparator[] =
+#ifdef BUGFIX
+    "1102 squares";
+#else
     "1102squares";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question022_Prompt[] =
     "1 cow in the small barn.\r\n"
@@ -672,8 +723,12 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinn
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass[] =
     "Black Bass";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarpTypoAsCrucialCarp[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarp[] =
+#ifdef BUGFIX
+    "Crucian Carp";
+#else
     "Crucial Carp";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question037_Prompt[] =
     "What day is the 1st of\r\n"
@@ -725,8 +780,12 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Prompt[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes[] =
     "36 episodes";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes[] =
+#ifdef BUGFIX
+    "38 episodes";
+#else
     "38 episodes ";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes[] =
     "40 episodes";
@@ -734,7 +793,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episo
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes[] =
     "32 episodes";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2[] =
     "38 episodes";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question041_Prompt[] =
@@ -1103,7 +1162,11 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall8th
     "Fall 8th";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall9th[] =
+#ifdef BUGFIX
+    "Fall 9th";
+#else
     "Fall 9th日";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Prompt[] =
     "Mechabot Ultror\r\n"
@@ -1374,12 +1437,22 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question090_Answer_Chemist
     "Chemistry";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Prompt[] =
+#ifdef BUGFIX
+    "How many street lights are\r\n"
+    "there in Mineral Town?\r\n"
+    "{Press}";
+#else
     "How may street lights are\r\n"
     "there in Mineral Town?\r\n"
     "{Press}";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Answer_18[] =
+#ifdef BUGFIX
+    "18";
+#else
     "18{";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question092_Prompt[] =
     "How much energy can a\r\n"
@@ -1713,7 +1786,11 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer4
     "Summer 4th";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer3rd[] =
+#ifdef BUGFIX
+    "Summer 3rd";
+#else
     "Summer 3rd日";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question120_Prompt[] =
     "In Star Lilly, Bandit\r\n"
@@ -1952,7 +2029,11 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Answer_70[] =
     "70";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Answer_12Cards[] =
+#ifdef BUGFIX
+    "12 cards";
+#else
     "１２枚";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question141_Prompt[] =
     "How many beds are there in\r\n"
@@ -2810,10 +2891,10 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2[
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4[] =
     "-4";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus6[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusSix[] =
     "-6";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus8[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusEight[] =
     "-8";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question248_Prompt[] =
@@ -2848,8 +2929,12 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant[]
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess[] =
     "Princess";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_ParentsTypoMissingA[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents_2[] =
+#ifdef BUGFIX
+    "Parents";
+#else
     "Prents";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Prompt[] =
     "In Star Lilly, Bandit\r\n"
@@ -2890,25 +2975,31 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Prompt[] =
     "magic does Cosmos\r\n"
     "use?{Press}";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Darkness[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic[] =
     "Darkness";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spirit[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic[] =
     "Spirit";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Summoning[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic[] =
     "Summoning";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_White[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic[] =
     "White";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spatial[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic[] =
     "Spatial";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Prompt[] =
+#ifdef BUGFIX
+    "In Weather Forecast,\r\n"
+    "what destroys your Green\r\n"
+    "House during Summer?{Press}";
+#else
     "In Weather Forcast,\r\n"
     "what destroys your Green\r\n"
     "House during Summer?{Press}";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon[] =
     "Typhoon";
@@ -2922,18 +3013,22 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind[] 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain[] =
     "Rain";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_SnowstormTypoAsSnowstrom[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Snowstorm[] =
+#ifdef BUGFIX
+    "Snowstorm";
+#else
     "Snowstrom";
+#endif
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami[] =
     "Tsunami";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Message_WrongGameOver[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Message_WrongAnswerQuizOver[] =
     "Wrong.{Press}\p"
     "Game over.{Press}";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Message_CongratulationsYour[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Message_OneHundredCorrectAnswers[] =
     "Congratulations. Your{Press}";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Message_FarmingScoresGoneUp[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Message_FarmDegreeIncreased[] =
     "farming score's gone up?{Press}";

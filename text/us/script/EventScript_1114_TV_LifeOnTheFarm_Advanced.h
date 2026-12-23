@@ -2524,7 +2524,11 @@ const char gText_TV_LifeOnTheFarm_Advanced_FallDay29[] =
     "\"What will you teach me\r\n"
     " about today?\"\r\n"
     "\"Today I'll teach you about\r\n"
+#ifdef BUGFIX
+    " expanding the Chicken Coop.\r\n"
+#else
     " expanding the Chicken Coop. \r\n"
+#endif
     " Before expanding your \r\n"
     " Chicken Coop, you only \r\n"
     " have room for 4 Chickens. \r\n"

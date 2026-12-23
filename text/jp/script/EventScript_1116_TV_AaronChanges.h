@@ -976,7 +976,11 @@ const char gText_TV_AaronChanges_Episode24[] =
     "{Var4}{Var4}\r\n"
     "『がらがらっ』{Var4}\r\n"
     "{Var4}{Var4}\r\n"
+#ifdef BUGFIX
+    "{Var3}　　　　\r\n"
+#else
     "{Var2}　　　　\r\n"
+#endif
     "「ただいま～」{Var4}\r\n"
     "{Var4}{Var4}\r\n"
     "先生{Var4}　　　　　\r\n"
@@ -984,7 +988,11 @@ const char gText_TV_AaronChanges_Episode24[] =
     "　ちょうどいい、黒板に書いて\r\n"
     "　ある問題を答えてくれ」　　\r\n"
     "{Var4}{Var4}\r\n"
+#ifdef BUGFIX
+    "{Var3}　　　　\r\n"
+#else
     "{Var2}　　　　\r\n"
+#endif
     "「…わかりませ～ん」　　　　\r\n"
     "{Var4}{Var4}\r\n"
     "先生{Var4}　　　　　\r\n"

@@ -105,7 +105,11 @@ const char gText_TV_DuelingChefs_Episode02[] =
     "\r\n"
     "   Utensils:\r\n"
     "      Frying Pan\r\n"
+#ifdef BUGFIX
+    "      Seasoning: Sugar\r\n"
+#else
     "      Seasoning: Salt\r\n"
+#endif
     " \r\n"
     "Now let's have a taste \r\n"
     "test to determine our \r\n"

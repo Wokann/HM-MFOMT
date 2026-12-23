@@ -84,7 +84,11 @@ const char gText_TV_MineralTownFriends_Popuri_NextEpisodePreview[] =
 const char gText_TV_MineralTownFriends_Lillia_ProfileHeader[] =
     "この人の名前はリリア。　　　\r\n"
     "{Var4}{Var4}\r\n"
+#ifdef BUGFIX
+    "誕生日は春の月１９日。　　　\r\n"
+#else
     "誕生日は秋の月２７日。　　　\r\n"
+#endif
     "{Var4}{Var4}\r\n"
     "養鶏場『にわとりりあ』を営業\r\n"
     "しているおばちゃん。　　　　\r\n"

@@ -2593,9 +2593,17 @@ const char gText_TV_LifeOnTheFarm_Beginner_WinterDay21[] =
     " 100 in all.\"\r\n"
     "\"How much do I start\r\n"
     " out with?\"\r\n"
+#ifdef BUGFIX
+    "\"150.\"\r\n"
+#else
     "\"100.\"\r\n"
+#endif
     "\"So I can increase my\"\r\n"
+#ifdef BUGFIX
+    " Stamina by 66.67%. \r\n"
+#else
     " Stamina by 100%. \r\n"
+#endif
     " That's great!\"{Press}";
 
 const char gText_TV_LifeOnTheFarm_Beginner_WinterDay22[] =

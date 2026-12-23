@@ -1161,7 +1161,11 @@ const char gText_TV_HarvestTheater_Episode23[] =
     "time.  But that doesn't help\r\n"
     "us get inside...\r\n"
     "Ah! Of course!\"\r\n"
+#ifdef BUGFIX
+    "\r\n"
+#else
     "\t\t\t\r\n"
+#endif
     "{Var4}{Var4}\r\n"
     "{Var4}{Var4}\r\n"
     "To be continued...\r\n"
@@ -2965,7 +2969,11 @@ const char gText_TV_HarvestTheater_Episode52[] =
     "bed last night. I would\r\n"
     "finish the rest after\r\n"
     "school today....)\r\n"
+#ifdef BUGFIX
+    "\r\n"
+#else
     "\t\t\t\r\n"
+#endif
     "The chimes went, followed\r\n"
     "by the usual announcement\r\n"
     "that classes were over for\r\n"

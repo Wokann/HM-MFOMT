@@ -117,9 +117,15 @@ const char gText_TV_FishingHour_Episode04[] =
     "This fish is indeed a River\r\n"
     "King. \r\n"
     "\r\n"
+#ifdef BUGFIX
+    "The person who caught it\r\n"
+    "was good at making Sushi,\r\n"
+    "Sashimi and Grilled Fish.\r\n"
+#else
     "The person who fished it \r\n"
     "said it was good for Sushi,\r\n"
     "Sashimi, or Grilled Fish.\r\n"
+#endif
     "We hope our viewers also\r\n"
     "learn lots of fish dishes,\r\n"
     "then go out and catch a \r\n"
@@ -226,7 +232,11 @@ const char gText_TV_FishingHour_Episode08[] =
     "your one-stop-shop\r\n"
     "for fishing knowledge!\r\n"
     "\r\n"
+#ifdef BUGFIX
+    "Today Angler Jake is on \r\n"
+#else
     "Today Anger Jake is on \r\n"
+#endif
     "vacation, so we'll have a\r\n"
     "special episode instead.\r\n"
     "\r\n"
@@ -344,7 +354,11 @@ const char gText_TV_FishingHour_Episode12[] =
     "your one-stop-shop\r\n"
     "for fishing knowledge!\r\n"
     "\r\n"
+#ifdef BUGFIX
+    "Today Angler Jake is on \r\n"
+#else
     "Today Anger Jake is on \r\n"
+#endif
     "vacation, so we'll have a\r\n"
     "special episode instead.\r\n"
     "\r\n"
@@ -455,7 +469,11 @@ const char gText_TV_FishingHour_Episode16[] =
     "your one-stop-shop\r\n"
     "for fishing knowledge!\r\n"
     "\r\n"
+#ifdef BUGFIX
+    "Today Angler Jake is on \r\n"
+#else
     "Today Anger Jake is on \r\n"
+#endif
     "vacation, so we'll have a\r\n"
     "special episode instead.\r\n"
     "\r\n"

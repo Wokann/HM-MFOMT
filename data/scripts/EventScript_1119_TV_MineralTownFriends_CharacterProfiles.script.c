@@ -338,7 +338,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberTimid);
             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_NAPPY);
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Nappy_HarvestSpriteFamilyOverview);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Staid_HarvestSpriteFamilyOverview);

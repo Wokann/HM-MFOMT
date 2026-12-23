@@ -24,7 +24,11 @@ const char gText_TV_MineralTownFriends_Rick_ProfileHeader[] =
     "His name is Rick.\r\n"
     "\r\n"
     "His birthday is the {Var1} \r\n"
+#ifdef BUGFIX
+    "of Fall.\r\n"
+#else
     "of Summer.\r\n"
+#endif
     "\r\n"
     "He lives at the Poultry\r\n"
     "Farm.\r\n"
@@ -93,8 +97,13 @@ const char gText_TV_MineralTownFriends_Popuri_NextEpisodePreview[] =
 const char gText_TV_MineralTownFriends_Lillia_ProfileHeader[] =
     "Her name is Lillia.\r\n"
     "\r\n"
+#ifdef BUGFIX
+    "Her birthday is the 19th of \r\n"
+    "Spring.\r\n"
+#else
     "Her birthday is the 27th of \r\n"
     "Fall.\r\n"
+#endif
     "\r\n"
     "She runs the Poultry Farm.\r\n"
     "\r\n"
@@ -276,6 +285,17 @@ const char gText_TV_MineralTownFriends_Nappy_ProfileHeader[] =
 
 const char gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid[] =
     "Staid \r\n";
+
+#ifdef BUGFIX
+const char gText_TV_MineralTownFriends_Nappy_HarvestSpriteFamilyOverview[] =
+    "The 7 brothers (?) live here\r\n"
+    "together.\r\n"
+    "\r\n"
+    "Nappy is the lively and\r\n"
+    "cheerful one of the seven.\r\n"
+    "\r\n"
+    "\r\n";
+#endif
 
 const char gText_TV_MineralTownFriends_Nappy_NextEpisodePreview[] =
     "Next time we'll introduce\r\n"
@@ -1143,10 +1163,12 @@ const char gText_TV_MineralTownFriends_Barley_NextEpisodePreview[] =
     "someone who never appears.{Press}";
 
 const char gText_TV_MineralTownFriends_SeriesLoop_NextCycleTeaser[] =
+#ifndef BUGFIX
     "Today we'll introduce \r\n"
     "someone new.\r\n"
     "\r\n"
     "\r\n"
+#endif
     "This is Kano.\r\n"
     "His birthday is the 2nd of \r\n"
     "Winter. \r\n"

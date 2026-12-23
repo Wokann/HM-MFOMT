@@ -22,7 +22,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                 switch (RandomIntInclusive(1, 6))
                 {
                     case 1:
-#if defined(REGION_JP)
+#ifdef BUGFIX
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_NameLimit, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7);
+#elif defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7);
 #elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_1);
@@ -33,35 +35,55 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         }
                         break;
                     case 2:
+#ifdef BUGFIX
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_NameLimit, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2);
+#else
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2);
+#endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 3:
+#ifdef BUGFIX
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_NameLimit, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3);
+#else
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3);
+#endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 4:
+#ifdef BUGFIX
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_NameLimit, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4);
+#else
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4);
+#endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 5:
+#ifdef BUGFIX
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_NameLimit, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5);
+#else
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6);
+#endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 6:
+#ifdef BUGFIX
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_NameLimit);
+#else
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_5, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7, gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6);
+#endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
                             var_2 = TRUE;
@@ -236,7 +258,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Summer3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring19th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall1st, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Winter10th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Summer12th);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Summer3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring19th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall1stTypoMissingT, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Winter10th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Summer12th);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Summer3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring19th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall1st_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Winter10th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Summer12th);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -446,7 +468,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                 switch (RandomIntInclusive(1, 6))
                 {
                     case 1:
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th);
                         if (var_0 == CHOICE_OPTION_1)
                         {
                             var_2 = TRUE;
@@ -454,9 +476,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 2:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -465,9 +487,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 3:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -476,9 +498,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 4:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -487,9 +509,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 5:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -498,9 +520,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 6:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21stDoubleSpaced, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -795,7 +817,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Winter28th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall9th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Spring11th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Summer10th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall14th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring19th);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Winter28thTypoAs28tj, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall9th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Spring11th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Summer10th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall14th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring19th);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Winter28th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall9th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Spring11th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Summer10th, gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall14th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring19th);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -979,9 +1001,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                 {
                     case 1:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -990,9 +1012,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 2:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -1001,9 +1023,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 3:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -1012,9 +1034,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 4:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -1023,9 +1045,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 5:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -1034,9 +1056,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 6:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Fall21stTypoAs21th);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Fall21st);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -1071,7 +1093,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         }
                         break;
                     case 4:
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_26, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_19, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_13, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_12, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_20, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_23);
 #elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_26, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_19, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_12, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_12, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_20, gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Answer_23);
@@ -1130,7 +1152,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         }
                         break;
                     case 5:
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_975Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1242Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1042Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1075Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1024Squares);
 #elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_975Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1242Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1042Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1075Squares, gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1242Squares);
@@ -1501,9 +1523,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                 {
                     case 1:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -1512,9 +1534,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 2:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -1523,9 +1545,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 3:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -1534,9 +1556,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 4:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -1545,9 +1567,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 5:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -1556,9 +1578,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 6:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th);
-#elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th);
+#elif defined(REGION_US)
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21st, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring22nd, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th, gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd, gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -1887,7 +1909,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_CrucianCarp);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarpTypoAsCrucialCarp);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarp);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -1898,7 +1920,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarpTypoAsCrucialCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -1909,7 +1931,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarpTypoAsCrucialCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -1920,7 +1942,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarpTypoAsCrucialCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -1931,7 +1953,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarpTypoAsCrucialCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -1942,7 +1964,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_RainbowTrout);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarpTypoAsCrucialCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass, gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Answer_Snakehead, gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Tuna, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarp, gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -2109,9 +2131,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                 {
                     case 1:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -2120,9 +2142,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 2:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -2131,9 +2153,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 3:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -2142,9 +2164,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 4:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -2153,9 +2175,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 5:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -2164,9 +2186,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 6:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -2393,7 +2415,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         }
                         break;
                     case 4:
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question045_Answer_Fall15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question045_Answer_Winter15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question045_Answer_Summer15th);
 #elif defined(REGION_US)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th, gText_MinigameEvent_OneHundredQuestionQuiz_Question045_Answer_Winter15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question045_Answer_Summer15th, gText_MinigameEvent_OneHundredQuestionQuiz_Question045_Answer_Fall15th);
@@ -2617,9 +2639,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                 {
                     case 1:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -2628,9 +2650,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 2:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -2639,9 +2661,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 3:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -2650,9 +2672,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 4:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -2661,9 +2683,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 5:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -2672,9 +2694,9 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                         break;
                     case 6:
 #if defined(REGION_JP)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_30Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_34Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -3659,7 +3681,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -3670,7 +3692,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -3681,7 +3703,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_38Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -3692,7 +3714,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -3703,7 +3725,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -3714,7 +3736,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_44Episodes, gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -13380,66 +13402,42 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
                 switch (RandomIntInclusive(1, 6))
                 {
                     case 1:
-#if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusSix, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusEight);
-#elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus6, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus8);
-#endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 2:
-#if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusEight, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusSix);
-#elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus8, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus6);
-#endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 3:
-#if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusSix, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusEight, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4);
-#elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus6, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus8, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4);
-#endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 4:
-#if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusSix, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusEight, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2);
-#elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus6, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus8, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2);
-#endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 5:
-#if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusSix, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusEight, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12);
-#elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus6, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus8, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12);
-#endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
                             var_2 = TRUE;
                         }
                         break;
                     case 6:
-#if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusSix, gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusEight, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10);
-#elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus6, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus8, gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus10);
-#endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
                             var_2 = TRUE;
@@ -13671,7 +13669,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_MysteriousGlowingPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_WhiteHaze, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Phlogiston, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_LargeEarthPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_HimezakuraOrina, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_ParentsTypoMissingA);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents_2);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -13682,7 +13680,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_MysteriousGlowingPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_WhiteHaze, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Phlogiston, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_LargeEarthPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_HimezakuraOrina);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_ParentsTypoMissingA, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -13693,7 +13691,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_HimezakuraOrina, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_MysteriousGlowingPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_WhiteHaze, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Phlogiston, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_LargeEarthPerson);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_ParentsTypoMissingA, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -13704,7 +13702,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_LargeEarthPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_HimezakuraOrina, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_MysteriousGlowingPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_WhiteHaze, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Phlogiston);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_ParentsTypoMissingA, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -13715,7 +13713,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Phlogiston, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_LargeEarthPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_HimezakuraOrina, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_MysteriousGlowingPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_WhiteHaze);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_ParentsTypoMissingA, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -13726,7 +13724,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_WhiteHaze, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Phlogiston, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_LargeEarthPerson, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_HimezakuraOrina, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_MysteriousGlowingPerson);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_ParentsTypoMissingA, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Martian, gText_MinigameEvent_OneHundredQuestionQuiz_Question170_Answer_Sprite, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Giant, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Parents_2, gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Alien);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -13887,7 +13885,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_FlowerMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Darkness, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spirit, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Summoning, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_White, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spatial);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -13898,7 +13896,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_FlowerMagic);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spatial, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Darkness, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spirit, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Summoning, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_White, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -13909,7 +13907,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_FlowerMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spatial, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Darkness, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spirit, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Summoning, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_White);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -13920,7 +13918,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_FlowerMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_White, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spatial, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Darkness, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spirit, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Summoning);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -13931,7 +13929,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_FlowerMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Summoning, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_White, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spatial, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Darkness, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spirit);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -13942,7 +13940,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_FlowerMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spirit, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Summoning, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_White, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Spatial, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Darkness);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpiritMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SummoningMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Answer_Flower, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_SpatialMagic, gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_DarkMagic);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -13959,7 +13957,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Cho, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Myo, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Weather, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Forecast, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_No, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Ryu);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_SnowstormTypoAsSnowstrom, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Snowstorm, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami);
 #endif
                         if (var_0 == CHOICE_OPTION_1)
                         {
@@ -13970,7 +13968,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Ryu, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Cho, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Myo, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Weather, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Forecast, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_No);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_SnowstormTypoAsSnowstrom);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Snowstorm);
 #endif
                         if (var_0 == CHOICE_OPTION_2)
                         {
@@ -13981,7 +13979,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_No, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Ryu, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Cho, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Myo, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Weather, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Forecast);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_SnowstormTypoAsSnowstrom, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Snowstorm, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain);
 #endif
                         if (var_0 == CHOICE_OPTION_3)
                         {
@@ -13992,7 +13990,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Forecast, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_No, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Ryu, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Cho, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Myo, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Weather);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_SnowstormTypoAsSnowstrom, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Snowstorm, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind);
 #endif
                         if (var_0 == CHOICE_OPTION_4)
                         {
@@ -14003,7 +14001,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Weather, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Forecast, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_No, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Ryu, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Cho, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Myo);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_SnowstormTypoAsSnowstrom, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Snowstorm, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane);
 #endif
                         if (var_0 == CHOICE_OPTION_5)
                         {
@@ -14014,7 +14012,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
 #if defined(REGION_JP)
                         var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Myo, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Weather, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Forecast, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_No, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Ryu, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Cho);
 #elif defined(REGION_US)
-                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_SnowstormTypoAsSnowstrom, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon);
+                        var_0 = Show6TalkChoices(gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Hurricane, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Wind, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Rain, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Snowstorm, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Tsunami, gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Typhoon);
 #endif
                         if (var_0 == CHOICE_OPTION_6)
                         {
@@ -14033,31 +14031,19 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
         else
         {
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_ERROR);
-#if defined(REGION_JP)
             ShowTalkMessage(gText_MinigameEvent_OneHundredQuestionQuiz_Message_WrongAnswerQuizOver);
-#elif defined(REGION_US)
-            ShowTalkMessage(gText_MinigameEvent_OneHundredQuestionQuiz_Message_WrongGameOver);
-#endif
             CloseTalkWindow();
             return;
         }
     }
     while (var_1 < 100);
     OpenTalkWindow();
-#if defined(REGION_JP)
     ShowTalkMessage(gText_MinigameEvent_OneHundredQuestionQuiz_Message_OneHundredCorrectAnswers);
-#elif defined(REGION_US)
-    ShowTalkMessage(gText_MinigameEvent_OneHundredQuestionQuiz_Message_CongratulationsYour);
-#endif
     CloseTalkWindow();
     if (VarGet(VAR_HUNDRED_QUESTION_QUIZ_SCORE_REWARD_RECEIVED) == FALSE)
     {
         OpenTalkWindow();
-#if defined(REGION_JP)
         ShowTalkMessage(gText_MinigameEvent_OneHundredQuestionQuiz_Message_FarmDegreeIncreased);
-#elif defined(REGION_US)
-        ShowTalkMessage(gText_MinigameEvent_OneHundredQuestionQuiz_Message_FarmingScoresGoneUp);
-#endif
         CloseTalkWindow();
         VarSet(VAR_HUNDRED_QUESTION_QUIZ_SCORE_REWARD_RECEIVED, TRUE);
     }

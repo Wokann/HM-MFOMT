@@ -144,7 +144,11 @@ const char gText_TV_MechabotGenesis_Episode03[] =
     "just like we're doing\r\n"
     "right now.\"\r\n"
     "[Cue flashback]\r\n"
+#ifdef BUGFIX
+    "\r\n"
+#else
     "\t\t\t\t\r\n"
+#endif
     "\"You know what?  This\r\n"
     "really gets to me every\r\n"
     "year.\"\r\n"
@@ -161,7 +165,11 @@ const char gText_TV_MechabotGenesis_Episode03[] =
     "as many gifts as people who\r\n"
     "have their birthdays on\r\n"
     "other days.\"\r\n"
+#ifdef BUGFIX
+    "\r\n"
+#else
     "\t\t\t  \r\n"
+#endif
     "To be continued...  \r\n"
     "{Var4}{Var4}\r\n"
     "{Var4}{Var4}\r\n"
@@ -391,7 +399,11 @@ const char gText_TV_MechabotGenesis_Episode07[] =
     "jump out at us, so let's\r\n"
     "be real careful from here\r\n"
     "on.\"\r\n"
+#ifdef BUGFIX
+    "\r\n"
+#else
     "\t\t\t\r\n"
+#endif
     "To be continued...  \r\n"
     "{Var4}{Var4}\r\n"
     "{Var4}{Var4}\r\n"
@@ -435,7 +447,11 @@ const char gText_TV_MechabotGenesis_Episode08[] =
     "It looked as if the source\r\n"
     "of the light was somewhere\r\n"
     "fairly close by.\r\n"
+#ifdef BUGFIX
+    "\r\n"
+#else
     "\t\t\t\t \r\n"
+#endif
     "Just then...\r\n"
     "\"Ah! Is that it?\"\r\n"
     "Yellow, leading the way,\r\n"

@@ -296,8 +296,14 @@ const char gText_TV_MineResearchGroup_Episode09[] =
     "254th level a few\r\n"
     "times and while we cannot\r\n"
     "say for certain we have not\r\n"
+#ifdef BUGFIX
+    "found a stairway leading\r\n"
+    "down from the 255th level.\r\n"
+    "It would not\r\n"
+#else
     "found a stairway down to the\r\n"
     "255th level. It would not\r\n"
+#endif
     "surprise us to learn that\r\n"
     "that it is the lowest\r\n"
     "level after all.\r\n"

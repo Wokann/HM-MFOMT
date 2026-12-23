@@ -2866,9 +2866,15 @@ const char gText_TV_LifeOnTheFarm_Beginner_WinterDay21[] =
     "　けどね」{Var4}　　\r\n"
     "「最初のわたしの最大体力って\r\n"
     "　どれだけあるの？」　　　　\r\n"
+#ifdef BUGFIX
+    "「１５０だよ」{Var4}\r\n"
+    "「ってことは、２５０まで　　\r\n"
+    "　ふえるんだ。がんばってさが\r\n"
+#else
     "「１００だよ」{Var4}\r\n"
     "「ってことは、最初の２倍まで\r\n"
     "　ふえるんだ。がんばってさが\r\n"
+#endif
     "　そっと」{Press}";
 
 const char gText_TV_LifeOnTheFarm_Beginner_WinterDay22[] =

@@ -187,7 +187,11 @@ const char gText_TV_F314MGrandPrix_Race02_PreviewPart02[] =
     "－－－－－－－－－－－－－－\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
+#ifdef BUGFIX
+    "'Lilac\r\n"
+#else
     "'Liliac\r\n"
+#endif
     "　On Karin\r\n"
     "　Trainee in Magic\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -249,7 +253,11 @@ const char gText_TV_F314MGrandPrix_Race02_ResultsPart02[] =
     "Point Standings:\r\n"
     "1st (unch.): Sylvia  20\r\n"
     "2nd (up): Daisy  9\r\n"
+#ifdef BUGFIX
+    "3rd (down): Lupinus  8\r\n"
+#else
     "3rd (up): Lupinus  8\r\n"
+#endif
     "4th (down): Miltonia  7\r\n"
     "5th (unch.): Cosmos  6\r\n"
     "6th (unch.): Amaryllis  2\r\n"
@@ -363,8 +371,13 @@ const char gText_TV_F314MGrandPrix_Race03_ResultsPart02[] =
     "4th Place: Daisy   +3\r\n"
     "5th Place: Moraea   +2\r\n"
     "6th Place: Amaryllis   +1\r\n"
+#ifdef BUGFIX
+    "7th Place: Lavender\r\n"
+    "Last Place: Lilac\r\n"
+#else
     "7th Place (tie): Lavender\r\n"
     "7th Place (tie): Lilac\r\n"
+#endif
     "　　　　　　　　　　　　　　\r\n"
     "Point Standings:\r\n"
     "1st (unch.): Sylvia  20\r\n"
@@ -499,8 +512,16 @@ const char gText_TV_F314MGrandPrix_Race04_ResultsPart02[] =
     "1st (unch.): Sylvia   24\r\n"
     "2nd (up): Daisy  22\r\n"
     "3rd (down): Lupinus  20\r\n"
+#ifdef BUGFIX
+    "4th (down): Miltonia  16\r\n"
+#else
     "3rd (down): Miltonia  16\r\n"
+#endif
+#ifdef BUGFIX
+    "4th (up): Cosmos  16\r\n"
+#else
     "5th (unch.): Cosmos  16\r\n"
+#endif
     "6th (unch.): Amaryllis  3\r\n"
     "6th (up, tie): Moraea  3\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -630,7 +651,11 @@ const char gText_TV_F314MGrandPrix_Race05_ResultsPart02[] =
     "2nd (up): Miltonia  26\r\n"
     "3rd (unch.): Lupinus  24\r\n"
     "4th (down): Daisy  22\r\n"
+#ifdef BUGFIX
+    "5th (down): Cosmos  19\r\n"
+#else
     "5th (unch.): Cosmos  19\r\n"
+#endif
     "6th (unch.): Moraea  5\r\n"
     "7th (down): Amaryllis  4\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -756,7 +781,11 @@ const char gText_TV_F314MGrandPrix_Race06_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "Point Standings:\r\n"
     "1st (unch.): Sylvia   34\r\n"
+#ifdef BUGFIX
+    "1st (up): Lupinus  34\r\n"
+#else
     "2nd (up): Lupinus  34\r\n"
+#endif
     "3rd (down): Miltonia  32\r\n"
     "4th (unch.): Daisy  22\r\n"
     "4th (up): Cosmos  22\r\n"
@@ -1019,7 +1048,11 @@ const char gText_TV_F314MGrandPrix_Race08_ResultsPart02[] =
     "Point Standings:\r\n"
     "1st (up): Lupinus  44\r\n"
     "2nd (down): Sylvia  39\r\n"
+#ifdef BUGFIX
+    "3rd (up): Daisy  38\r\n"
+#else
     "3rd (up): Daisy  39\r\n"
+#endif
     "4th (down): Miltonia  37\r\n"
     "5th (unch.): Cosmos  32\r\n"
     "6th (unch.): Moraea  8\r\n"
@@ -1181,7 +1214,11 @@ const char gText_TV_F314MGrandPrix_Race10_PreviewPart01[] =
     "－－－－－－－－－－－－－－\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
+#ifdef BUGFIX
+    "'Lilac\r\n"
+#else
     "'Liliac\r\n"
+#endif
     "　On Karin\r\n"
     "　Trainee in Magic\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -1494,8 +1531,13 @@ const char gText_TV_F314MGrandPrix_Race12_ResultsPart01[] =
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "Licorice, who had just won\r\n"
+#ifdef BUGFIX
+    "her first race, is taking\r\n"
+    "a break. It seems that\r\n"
+#else
     "her first race is on the\r\n"
     "injured list. It seems that\r\n"
+#endif
     "her spatial interchange\r\n"
     "magic burns a fair amount of\r\n"
     "magic power and thus can't\r\n"
@@ -1686,7 +1728,11 @@ const char gText_TV_F314MGrandPrix_Race13_ResultsPart02[] =
     "4th (down): Licorice  10\r\n"
     "5th (unch.): Miltonia  9\r\n"
     "6th (unch.): Moraea  4\r\n"
+#ifdef BUGFIX
+    "7th (unch.): Amaryllis  3\r\n"
+#else
     "7th (up): Amaryllis  3\r\n"
+#endif
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
@@ -1733,7 +1779,11 @@ const char gText_TV_F314MGrandPrix_Race14_ResultsPart01[] =
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "Licorice, who had been\r\n"
+#ifdef BUGFIX
+    "taking a break ever\r\n"
+#else
     "on the injured list ever\r\n"
+#endif
     "since winning her very first\r\n"
     "race ever, got back on the\r\n"
     "track for the first time\r\n"
@@ -1837,7 +1887,11 @@ const char gText_TV_F314MGrandPrix_Race15_ResultsPart01[] =
     "did her level best to stay\r\n"
     "away from Lavender during\r\n"
     "the race, only to suddenly\r\n"
+#ifdef BUGFIX
+    "find she'd lapped Lavender.\r\n"
+#else
     "find herself being lapped.\r\n"
+#endif
     "And wouldn't you know it?\r\n"
     "Just then, Lavender's\r\n"
     "machine breaks down,\r\n"
@@ -2204,7 +2258,11 @@ const char gText_TV_F314MGrandPrix_Race18_ResultsPart02[] =
     "Yesterday's Race Results:\r\n"
     "1st Place: Licorice  +10\r\n"
     "2nd Place: Lupinus  +6\r\n"
+#ifdef BUGFIX
+    "3rd Place: Daisy  +4\r\n"
+#else
     "3rd Place: Daisy  +6\r\n"
+#endif
     "4th Place: Cosmos  +3\r\n"
     "5th Place: Sylvia  +2\r\n"
     "6th Place: Miltonia  +1\r\n"
@@ -2343,7 +2401,11 @@ const char gText_TV_F314MGrandPrix_Race20_PreviewPart01[] =
     "－－－－－－－－－－－－－－\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
+#ifdef BUGFIX
+    "'Lilac\r\n"
+#else
     "'Liliac\r\n"
+#endif
     "　On Karin\r\n"
     "　Trainee in Magic\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -2434,7 +2496,11 @@ const char gText_TV_F314MGrandPrix_Race20_ResultsPart02[] =
     "5th Place: Cosmos  +2\r\n"
     "6th Place: Miltonia  +1\r\n"
     "7th Place: Lavender\r\n"
+#ifdef BUGFIX
+    "8th Place: Lilac\r\n"
+#else
     "8th Place: Liliac\r\n"
+#endif
     "　　　　　　　　　　　　　　\r\n"
     "Point Standings:\r\n"
     "1st (unch.): Licorice  70\r\n"
@@ -2683,6 +2749,44 @@ const char gText_TV_F314MGrandPrix_Race22_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
+#ifdef BUGFIX
+const char gText_TV_F314MGrandPrix_Race23_PreviewPart01[] =
+    "Racers in the F-3.14 MGP\r\n"
+    "are as follows:\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "'Moraea\r\n"
+    "　On Natsuki\r\n"
+    "　Using Summoning Magic\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "I've never seen her summon\r\n"
+    "anything, though, so I don't\r\n"
+    "rightly know just what this\r\n"
+    "means.　　　　　　　　　　　\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "－－－－－－－－－－－－－－\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "'Lupinus\r\n"
+    "　On Maho\r\n"
+    "　Using Illusion Magic\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "Lupinus's new machine, Maho,\r\n"
+    "sure seems more powerful\r\n"
+    "than its predecessor, though\r\n"
+    "you can't necessarily tell\r\n"
+    "for sure from just a single\r\n"
+    "glance.\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "　　　　　　　　　　　　　　\r\n"
+    "That's all for today. The\r\n"
+    "third match will be the day\r\n"
+    "after tomorrow.{Press}";
+#endif
+
 const char gText_TV_F314MGrandPrix_Race23_PreviewPart02[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -2815,7 +2919,11 @@ const char gText_TV_F314MGrandPrix_Race24_ResultsPart01[] =
     "3rd Place: Miltonia{Press}";
 
 const char gText_TV_F314MGrandPrix_Race24_ResultsPart02[] =
+#ifdef BUGFIX
+    "The results of the fourth\r\n"
+#else
     "The results of the third\r\n"
+#endif
     "F-3.14 MGP Race are:\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -2861,7 +2969,11 @@ const char gText_TV_F314MGrandPrix_Race25_PreviewPart01[] =
     "－－－－－－－－－－－－－－\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
+#ifdef BUGFIX
+    "'Lilac\r\n"
+#else
     "'Liliac\r\n"
+#endif
     "　On Karin\r\n"
     "　Trainee in Magic\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -2967,7 +3079,11 @@ const char gText_TV_F314MGrandPrix_Race25_ResultsPart02[] =
     "2nd (down): Daisy  27\r\n"
     "3rd (unch.): Licorice  23\r\n"
     "4th (unch.): Cosmos  18\r\n"
+#ifdef BUGFIX
+    "4th (up): Lupinus  18\r\n"
+#else
     "5th (unch.): Lupinus  18\r\n"
+#endif
     "6th (unch.): Miltonia  8\r\n"
     "7th (unch.): Sylvia  5\r\n"
     "8th (unch.): Moraea  1\r\n"
@@ -3067,7 +3183,11 @@ const char gText_TV_F314MGrandPrix_Race26_ResultsPart02[] =
     "1st (up): Daisy  37\r\n"
     "2nd (down): Eucomyth  36\r\n"
     "3rd (unch.): Licorice  27\r\n"
+#ifdef BUGFIX
+    "4th (unch.): Lupinus  21\r\n"
+#else
     "4th (up): Lupinus  21\r\n"
+#endif
     "5th (down): Cosmos  18\r\n"
     "6th (unch.): Miltonia  9\r\n"
     "7th (unch.): Sylvia  7\r\n"
@@ -3096,7 +3216,11 @@ const char gText_TV_F314MGrandPrix_Race27_PreviewPart02[] =
     "－－－－－－－－－－－－－－\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
+#ifdef BUGFIX
+    "'Lilac\r\n"
+#else
     "'Liliac\r\n"
+#endif
     "　On Karin\r\n"
     "　Trainee in Magic\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -3129,11 +3253,19 @@ const char gText_TV_F314MGrandPrix_Race27_ResultsPart01[] =
     "before she did it, thus\r\n"
     "blocking her completely.\r\n"
     "Both Daisy and Cosmos were\r\n"
+#ifdef BUGFIX
+    "out of today's race. Daisy\r\n"
+    "had used too much magic\r\n"
+    "power, and Cosmos gave too\r\n"
+    "much of hers to Daisy in\r\n"
+    "the previous race.\r\n"
+#else
     "out of today's race, the\r\n"
     "latter because she used up\r\n"
     "an excessive amount of magic\r\n"
     "power on her sister in the\r\n"
     "previous race.\r\n"
+#endif
     "　　　　　　　　　　　　　　\r\n"
     "For now we have the top\r\n"
     "three racers. We'll post the\r\n"
@@ -3165,7 +3297,11 @@ const char gText_TV_F314MGrandPrix_Race27_ResultsPart02[] =
     "4th (unch.): Lupinus  25\r\n"
     "5th (unch.): Cosmos  18\r\n"
     "6th (unch.): Miltonia  12\r\n"
+#ifdef BUGFIX
+    "7th (unch.): Sylvia  9\r\n"
+#else
     "7th (unch.): Sylvia  8\r\n"
+#endif
     "8th (unch.): Moraea  2\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -3255,7 +3391,11 @@ const char gText_TV_F314MGrandPrix_Race28_ResultsPart01[] =
     "wall in the race's closing\r\n"
     "laps, wiping herself out in\r\n"
     "spectacular fashion. Pieces\r\n"
+#ifdef BUGFIX
+    "of her Mayo machine flew\r\n"
+#else
     "of her Yotsuba machine flew\r\n"
+#endif
     "everywhere with several of\r\n"
     "them striking\r\n"
     "Eucomyth, who was right\r\n"
@@ -3304,7 +3444,11 @@ const char gText_TV_F314MGrandPrix_Race28_ResultsPart02[] =
     "4th (unch.): Lupinus  27\r\n"
     "5th (unch.): Cosmos  21\r\n"
     "6th (unch.): Miltonia  13\r\n"
+#ifdef BUGFIX
+    "7th (unch.): Sylvia  9\r\n"
+#else
     "7th (unch.): Sylvia  8\r\n"
+#endif
     "8th (unch.): Moraea 2\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -3317,8 +3461,13 @@ const char gText_TV_F314MGrandPrix_Race29_ResultsPart01[] =
     "　　　　　　　　　　　　　　\r\n"
     "As Lupinus and Miltonia were\r\n"
     "fighting it out for fifth\r\n"
+#ifdef BUGFIX
+    "place, Eucomyth tried to\r\n"
+    "lap them. The\r\n"
+#else
     "place they found themselves\r\n"
     "lapped by Eucomyth. The\r\n"
+#endif
     "sheer intensity of their\r\n"
     "blocking battle snagged\r\n"
     "Eucomyth, giving her no way\r\n"
@@ -3371,7 +3520,11 @@ const char gText_TV_F314MGrandPrix_Race29_ResultsPart02[] =
     "4th (unch.): Lupinus  27\r\n"
     "5th (unch.): Cosmos  25\r\n"
     "6th (unch.): Miltonia  13\r\n"
+#ifdef BUGFIX
+    "7th (unch.): Sylvia  11\r\n"
+#else
     "7th (unch.): Sylvia  10\r\n"
+#endif
     "8th (unch.): Moraea  5\r\n"
     "9th (up): Lavender  1\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -3398,7 +3551,11 @@ const char gText_TV_F314MGrandPrix_Race30_PreviewPart01[] =
     "－－－－－－－－－－－－－－\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "　　　　　　　　　　　　　　\r\n"
+#ifdef BUGFIX
+    "'Lilac\r\n"
+#else
     "'Liliac\r\n"
+#endif
     "　On Karin\r\n"
     "　Trainee in Magic\r\n"
     "　　　　　　　　　　　　　　\r\n"
@@ -3478,7 +3635,11 @@ const char gText_TV_F314MGrandPrix_Race30_ResultsPart01[] =
     "Licorice winning the\r\n"
     "race and her second\r\n"
     "championship title in a row.\r\n"
+#ifdef BUGFIX
+    "Our congratulations go\r\n"
+#else
     "Our go congratulations go\r\n"
+#endif
     "out to her.\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "For now we have the top\r\n"
@@ -3512,7 +3673,11 @@ const char gText_TV_F314MGrandPrix_Race30_ResultsPart02[] =
     "4th (unch.): Lupinus  28\r\n"
     "4th (up): Cosmos  28\r\n"
     "6th (unch.): Miltonia  15\r\n"
+#ifdef BUGFIX
+    "7th (unch.): Sylvia  11\r\n"
+#else
     "7th (unch.): Sylvia  10\r\n"
+#endif
     "8th (unch.): Moraea  5\r\n"
     "9th (unch.): Lavender  1\r\n"
     "　　　　　　　　　　　　　　\r\n"

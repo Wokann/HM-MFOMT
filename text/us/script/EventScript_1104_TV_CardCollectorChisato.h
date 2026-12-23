@@ -24,11 +24,17 @@ const char gText_TV_CardCollectorChisato_Episode01[] =
     "Oh good morning, Maria!\r\n"
     "What are you talking about?\r\n"
     "　　　　　　　　　　　　　　\r\n"
+#ifdef BUGFIX
+    "\"Have you heard? Ranch\r\n"
+    "Tales trading cards are\r\n"
+    "coming out next month!\"\r\n"
+#else
     "\"Remember the rumor last\r\n"
     "month about Ranch Tales\r\n"
     "trading cards being\r\n"
     "released? Well, it\r\n"
     "happened!\"\r\n"
+#endif
     "　　　　　　　　　　　　\r\n"
     "Huh? Really?\r\n"
     "　　　　　　　　　　　　\r\n"
@@ -160,7 +166,11 @@ const char gText_TV_CardCollectorChisato_Episode03[] =
     "　　　　　　　　　　　　　　\r\n"
     "OK, here it is. The two\r\n"
     "boxes I bought yesterday had\r\n"
+#ifdef BUGFIX
+    "a total of 186 different\r\n"
+#else
     "a total of 156 different\r\n"
+#endif
     "card types in them\r\n"
     "so it looks like I need\r\n"
     "70 more card types to\r\n"
@@ -205,8 +215,13 @@ const char gText_TV_CardCollectorChisato_Episode03[] =
     "\"Let me see... All right!\r\n"
     "You already have doubles\r\n"
     "of the Fodder card. Not only\r\n"
+#ifdef BUGFIX
+    "that, but also the Milk (S)\r\n"
+    "card as well.\"\r\n"
+#else
     "that, but also the Sheep's\r\n"
     "Milk card as well.\"\r\n"
+#endif
     "　　　　　　　　　　　　　　\r\n"
     "And you have several cards\r\n"
     "that I didn't find.\r\n"
@@ -491,7 +506,11 @@ const char gText_TV_CardCollectorChisato_Episode07[] =
     "\"Oh, Chisato, good timing!\r\n"
     "Or should I say, did you see\r\n"
     "a card lying around here? It\r\n"
+#ifdef BUGFIX
+    "was a 'Milk (G)' food\r\n"
+#else
     "was a 'Goat's Milk' food\r\n"
+#endif
     "card, and...\r\n"
     "　　　　　　　　　　　　　　\r\n"
     "Oh I see, so this must\r\n"
@@ -528,7 +547,11 @@ const char gText_TV_CardCollectorChisato_Episode07[] =
     "out today. I got a card I\r\n"
     "didn't already have. But\r\n"
     "even so, I envy Maria\r\n"
+#ifdef BUGFIX
+    "for having that Milk (G)\r\n"
+#else
     "for having that Goat's Milk\r\n"
+#endif
     "food card...\r\n"
     "Well, whatever. Let's open\r\n"
     "these babies up, and see\r\n"
@@ -538,7 +561,11 @@ const char gText_TV_CardCollectorChisato_Episode07[] =
     "　　　　　　　　　　　　　　\r\n"
     "No sooner do I do that, then\r\n"
     "I find I've actually bought\r\n"
+#ifdef BUGFIX
+    "the Milk (G) food card...\r\n"
+#else
     "the Goat's Milk food card...\r\n"
+#endif
     "And now I also have a\r\n"
     "double of the card that\r\n"
     "Maria gave me today as\r\n"
@@ -721,8 +748,13 @@ const char gText_TV_CardCollectorChisato_Episode11[] =
     "should I say, didn't you buy\r\n"
     "any cards yesterday?\"\r\n"
     "　　　　　　　　　　　　　　\r\n"
+#ifdef BUGFIX
+    "No. I'd be upset if I got\r\n"
+    "no new cards\r\n"
+#else
     "No. I was too upset about\r\n"
     "not getting any new cards\r\n"
+#endif
     "for three days in a row.\r\n"
     "I figured that getting eight\r\n"
     "new cards yesterday was\r\n"

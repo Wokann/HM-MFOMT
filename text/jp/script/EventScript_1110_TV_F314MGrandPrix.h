@@ -332,7 +332,11 @@ const char gText_TV_F314MGrandPrix_Race03_ResultsPart01[] =
     "ジーさん·コスモスさんの光闇\r\n"
     "姉妹の２位争いは、終盤に温存\r\n"
     "しておいたＭＰで回復魔法を使\r\n"
+#ifdef BUGFIX
+    "いまくったミルトニアさんが辛\r\n"
+#else
     "いまくったリアトリスさんが辛\r\n"
+#endif
     "くも２位を守り抜きました。　\r\n"
     "{Var4}{Var4}\r\n"
     "今日は１位～３位のみの発表で\r\n"
@@ -490,8 +494,16 @@ const char gText_TV_F314MGrandPrix_Race04_ResultsPart02[] =
     "１位－　すみれさん　　　２４\r\n"
     "２位↑　デイジーさん　　２２\r\n"
     "３位↓　ルピナスさん　　２０\r\n"
+#ifdef BUGFIX
+    "４位↓　ミルトニアさん　１６\r\n"
+#else
     "３位↓　ミルトニアさん　１６\r\n"
+#endif
+#ifdef BUGFIX
+    "４位↑　コスモスさん　　１６\r\n"
+#else
     "５位－　コスモスさん　　１６\r\n"
+#endif
     "６位－　アマリリスさん　　３\r\n"
     "６位↑　モレアさん　　　　３\r\n"
     "{Var4}{Var4}\r\n"
@@ -613,7 +625,11 @@ const char gText_TV_F314MGrandPrix_Race05_ResultsPart02[] =
     "２位↑　ミルトニアさん　２６\r\n"
     "３位－　ルピナスさん　　２４\r\n"
     "４位↓　デイジーさん　　２２\r\n"
+#ifdef BUGFIX
+    "５位↓　コスモスさん　　１９\r\n"
+#else
     "５位－　コスモスさん　　１９\r\n"
+#endif
     "６位－　モレアさん　　　　５\r\n"
     "７位↓　アマリリスさん　　４\r\n"
     "{Var4}{Var4}\r\n"
@@ -733,7 +749,11 @@ const char gText_TV_F314MGrandPrix_Race06_ResultsPart02[] =
     "{Var4}{Var4}\r\n"
     "☆トータルポイント－－－－－\r\n"
     "１位－　すみれさん　　　３４\r\n"
+#ifdef BUGFIX
+    "１位↑　ルピナスさん　　３４\r\n"
+#else
     "２位↑　ルピナスさん　　３４\r\n"
+#endif
     "３位↓　ミルトニアさん　３２\r\n"
     "４位－　デイジーさん　　２２\r\n"
     "４位↑　コスモスさん　　２２\r\n"
@@ -1508,7 +1528,11 @@ const char gText_TV_F314MGrandPrix_Race13_ResultsPart02[] =
     "４位↓　リコリスさん　　１０\r\n"
     "５位－　ミルトニアさん　　９\r\n"
     "６位－　モレアさん　　　　４\r\n"
+#ifdef BUGFIX
+    "７位－　アマリリスさん　　３\r\n"
+#else
     "７位↑　アマリリスさん　　３\r\n"
+#endif
     "{Var4}{Var4}\r\n"
     "{Var4}{Var4}\r\n"
     "となっております。{Press}";
@@ -1748,7 +1772,11 @@ const char gText_TV_F314MGrandPrix_Race16_ResultsPart01[] =
     "なりました。{Var4}　\r\n"
     "そして今回のリタイアでデイジ\r\n"
     "ーさんはトータルポイントでも\r\n"
+#ifdef BUGFIX
+    "姉のコスモスさんに追いぬかれ\r\n"
+#else
     "妹のコスモスさんに追いぬかれ\r\n"
+#endif
     "てしまい３位に落ちました。　\r\n"
     "空間交換を使ったリコリスさん\r\n"
     "は次回、休んでしまうのでしょ\r\n"
@@ -2633,7 +2661,11 @@ const char gText_TV_F314MGrandPrix_Race25_ResultsPart02[] =
     "２位↓　デイジーさん　　２７\r\n"
     "３位－　リコリスさん　　２３\r\n"
     "４位－　コスモスさん　　１８\r\n"
+#ifdef BUGFIX
+    "４位↑　ルピナスさん　　１８\r\n"
+#else
     "５位－　ルピナスさん　　１８\r\n"
+#endif
     "６位－　ミルトニアさん　　８\r\n"
     "７位－　すみれさん　　　　５\r\n"
     "８位－　モレアさん　　　　１\r\n"
@@ -2723,7 +2755,11 @@ const char gText_TV_F314MGrandPrix_Race26_ResultsPart02[] =
     "１位↑　デイジーさん　　３７\r\n"
     "２位↓　ユーコミスさん　３６\r\n"
     "３位－　リコリスさん　　２７\r\n"
+#ifdef BUGFIX
+    "４位－　ルピナスさん　　２１\r\n"
+#else
     "４位↑　ルピナスさん　　２１\r\n"
+#endif
     "５位↓　コスモスさん　　１８\r\n"
     "６位－　ミルトニアさん　　９\r\n"
     "７位－　すみれさん　　　　７\r\n"
@@ -2815,7 +2851,11 @@ const char gText_TV_F314MGrandPrix_Race27_ResultsPart02[] =
     "４位－　ルピナスさん　　２５\r\n"
     "５位－　コスモスさん　　１８\r\n"
     "６位－　ミルトニアさん　１２\r\n"
+#ifdef BUGFIX
+    "７位－　すみれさん　　　　９\r\n"
+#else
     "７位－　すみれさん　　　　８\r\n"
+#endif
     "８位－　モレアさん　　　　２\r\n"
     "{Var4}{Var4}\r\n"
     "{Var4}{Var4}\r\n"
@@ -2907,7 +2947,11 @@ const char gText_TV_F314MGrandPrix_Race28_ResultsPart02[] =
     "４位－　ルピナスさん　　２７\r\n"
     "５位－　コスモスさん　　２１\r\n"
     "６位－　ミルトニアさん　１３\r\n"
+#ifdef BUGFIX
+    "７位－　すみれさん　　　　９\r\n"
+#else
     "７位－　すみれさん　　　　８\r\n"
+#endif
     "８位－　モレアさん　　　　２\r\n"
     "{Var4}{Var4}\r\n"
     "{Var4}{Var4}\r\n"
@@ -2966,7 +3010,11 @@ const char gText_TV_F314MGrandPrix_Race29_ResultsPart02[] =
     "４位－　ルピナスさん　　２７\r\n"
     "５位－　コスモスさん　　２５\r\n"
     "６位－　ミルトニアさん　１３\r\n"
+#ifdef BUGFIX
+    "７位－　すみれさん　　　１１\r\n"
+#else
     "７位－　すみれさん　　　１０\r\n"
+#endif
     "８位－　モレアさん　　　　５\r\n"
     "９位↑　ラベンダーさん　　１\r\n"
     "{Var4}{Var4}\r\n"
@@ -3061,7 +3109,11 @@ const char gText_TV_F314MGrandPrix_Race30_ResultsPart02[] =
     "４位－　ルピナスさん　　２８\r\n"
     "４位↑　コスモスさん　　２８\r\n"
     "６位－　ミルトニアさん　１５\r\n"
+#ifdef BUGFIX
+    "７位－　すみれさん　　　１１\r\n"
+#else
     "７位－　すみれさん　　　１０\r\n"
+#endif
     "８位－　モレアさん　　　　５\r\n"
     "９位－　ラベンダーさん　　１\r\n"
     "{Var4}{Var4}\r\n"

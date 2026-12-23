@@ -6,6 +6,11 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Prompt[] =
     "名前入力。\r\n"
     "最大何文字まで入れられる？{Press}";
 
+#ifdef BUGFIX
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_NameLimit[] =
+    "６";
+#endif
+
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_6[] =
     "６";
 
@@ -206,7 +211,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Prompt[] =
     "『鶏祭り』の日はいつ？\r\n"
     "{Press}";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7thIndented[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th[] =
     "夏の月　７日";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer20th[] =
@@ -698,7 +703,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Prompt[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes[] =
     "３６回";
 
-const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace[] =
+const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes[] =
     "３８回";
 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes[] =

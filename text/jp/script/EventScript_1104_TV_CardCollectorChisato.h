@@ -145,7 +145,11 @@ const char gText_TV_CardCollectorChisato_Episode03[] =
     "　った？　って言うか見せろ」\r\n"
     "{Var4}{Var4}\r\n"
     "はいこれ、昨日買った２箱の中\r\n"
+#ifdef BUGFIX
+    "には全部で１８６種類あったか\r\n"
+#else
     "には全部で１５６種類あったか\r\n"
+#endif
     "ら、あと７０種類でコンプリー\r\n"
     "トってことになるみたい。　　\r\n"
     "{Var4}{Var4}\r\n"
