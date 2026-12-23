@@ -7,10 +7,12 @@ struct GameStateSaveImage;
 
 // The wire format stores encoded character indices, not ROM text pointers.
 // The three names and milestone bytes have protocol-defined capacities.
-enum { GAMECUBE_LINK_ENCODED_NAME_SIZE = 8 };
+static int const GAMECUBE_LINK_ENCODED_NAME_SIZE = 8;
 
 static int const GAMECUBE_LINK_LOCAL_MILESTONE_BYTES = 4;
 static int const GAMECUBE_LINK_RECEIVED_MILESTONE_BYTES = 9;
+// Only the first part of the received bitmap is expanded into flags.
+static int const GAMECUBE_LINK_UNPACKED_MILESTONE_COUNT = 69;
 
 struct PACKED GameCubeLinkOutgoingPacket {
     u8 farm_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
@@ -35,9 +37,7 @@ struct GameCubeLinkSaveIds {
     u32 received_partner_save_id;
 };
 
-// Native allocation/destruction owns the two packet buffers. The save image
-// is borrowed. Constructor expansion proves 69 one-byte milestone flags;
-// the final three bytes are the normal padding of this word-aligned object.
+// Owns both packets and borrows the save image.
 struct GameCubeLinkSaveData {
     GameCubeLinkSaveData(GameStateSaveImage * image);
     ~GameCubeLinkSaveData();
@@ -45,7 +45,7 @@ struct GameCubeLinkSaveData {
     GameCubeLinkOutgoingPacket * outgoing;
     GameCubeLinkIncomingPacket * incoming;
     GameCubeLinkSaveIds save_ids;
-    bool received_milestones[69];
+    bool received_milestones[GAMECUBE_LINK_UNPACKED_MILESTONE_COUNT];
 };
 
 
