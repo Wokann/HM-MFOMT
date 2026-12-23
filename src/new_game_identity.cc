@@ -160,77 +160,55 @@ static inline void UploadIdentityTiles(HardwareDmaQueue * queue, DmaTransferDesc
 
 void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
 {
-    enum {
-        FieldCount = NEW_GAME_IDENTITY_FIELD_COUNT,
-        TileRows = NEW_GAME_IDENTITY_TILE_HEIGHT,
-        ValueWidth = NEW_GAME_IDENTITY_VALUE_WIDTH,
-        LabelWidth = NEW_GAME_IDENTITY_LABEL_WIDTH,
-        ScreenColumns = 32,
-        VisibleColumns = 30,
-        VisibleRows = 20,
-        FirstLabelColumn = 2,
-        FirstValueColumn = 16,
-        TopFieldRow = 1,
-        FieldRowStride = 3,
-        ValueTiles = ValueWidth * TileRows,
-        LabelTiles = LabelWidth * TileRows,
-        FirstLabelTile = FieldCount * ValueTiles,
-        FrameTileBase = VisibleColumns * VisibleRows,
-        TextScreen = 24,
-        FrameScreen = 31,
-        RowBytes = ScreenColumns * sizeof(u16),
-        FieldStrideBytes = FieldRowStride * RowBytes,
-    };
-
-    CopyHardwareDma3(gUiSharedTiles, BG_VRAM_TILES[FrameTileBase], gUiSharedTileByteCount);
+    CopyHardwareDma3(gUiSharedTiles, BG_VRAM_TILES[IDENTITY_FRAME_TILE_BASE], gUiSharedTileByteCount);
     CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
 
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
-        BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(TextScreen));
+        BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(IDENTITY_TEXT_BLOCK));
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
-        BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(FrameScreen));
+        BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(IDENTITY_FRAME_BLOCK));
 
-    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[FrameScreen], 0, 0,
-        VisibleColumns, VisibleRows, FrameTileBase, 0);
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[IDENTITY_FRAME_BLOCK], 0, 0,
+        IDENTITY_VISIBLE_COLUMNS, IDENTITY_VISIBLE_ROWS, IDENTITY_FRAME_TILE_BASE, 0);
 
     // The original DMA clear uses a VRAM mirror.
     FillHardwareDma3(0, reinterpret_cast<void *>(VRAM + 0xFFC000), TILE_SIZE_4BPP);
 
     u32 index;
 #if defined(LANGUAGE_JP)
-    for (index = 0; index < 2 * FieldCount; ++index)
+    for (index = 0; index < 2 * NEW_GAME_IDENTITY_FIELD_COUNT; ++index)
         core->buffers[index].Clear();
 
-    for (index = 0; index < FieldCount; ++index)
+    for (index = 0; index < NEW_GAME_IDENTITY_FIELD_COUNT; ++index)
         core->buffers[index].DrawString(0, 0, core->fields[index]);
 
-    core->buffers[FieldCount + NEW_GAME_IDENTITY_PLAYER_NAME].DrawString(0, 0,
+    core->buffers[NEW_GAME_IDENTITY_FIELD_COUNT + NEW_GAME_IDENTITY_PLAYER_NAME].DrawString(0, 0,
         gText_NewGameIdentity_PlayerName);
-    core->buffers[FieldCount + NEW_GAME_IDENTITY_BIRTHDAY].DrawString(0, 0,
+    core->buffers[NEW_GAME_IDENTITY_FIELD_COUNT + NEW_GAME_IDENTITY_BIRTHDAY].DrawString(0, 0,
         gText_NewGameIdentity_PlayerBirthday);
-    core->buffers[FieldCount + NEW_GAME_IDENTITY_FARM_NAME].DrawString(0, 0,
+    core->buffers[NEW_GAME_IDENTITY_FIELD_COUNT + NEW_GAME_IDENTITY_FARM_NAME].DrawString(0, 0,
         gText_NewGameIdentity_FarmName);
-    core->buffers[FieldCount + NEW_GAME_IDENTITY_DOG_NAME].DrawString(0, 0,
+    core->buffers[NEW_GAME_IDENTITY_FIELD_COUNT + NEW_GAME_IDENTITY_DOG_NAME].DrawString(0, 0,
         gText_NewGameIdentity_DogName);
 
     {
         DmaTransferDescriptor transfer;
-        for (index = 0; index < 2 * FieldCount; ++index) {
+        for (index = 0; index < 2 * NEW_GAME_IDENTITY_FIELD_COUNT; ++index) {
             u32 const bytes = core->buffers[index].TileBytes();
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             UploadIdentityTiles(queue, transfer, core->buffers[index].tiles,
-                index * ValueTiles * TILE_SIZE_4BPP, bytes);
+                index * IDENTITY_VALUE_TILES * TILE_SIZE_4BPP, bytes);
         }
     }
 #elif defined(LANGUAGE_US)
-    for (index = 0; index < FieldCount; ++index)
+    for (index = 0; index < NEW_GAME_IDENTITY_FIELD_COUNT; ++index)
         core->value_buffers[index].Clear();
-    for (index = 0; index < FieldCount; ++index)
+    for (index = 0; index < NEW_GAME_IDENTITY_FIELD_COUNT; ++index)
         core->label_buffers[index].Clear();
 
-    for (index = 0; index < FieldCount; ++index)
+    for (index = 0; index < NEW_GAME_IDENTITY_FIELD_COUNT; ++index)
         core->value_buffers[index].DrawString(0, 0, core->fields[index]);
 
     core->label_buffers[NEW_GAME_IDENTITY_PLAYER_NAME].DrawString(0, 0,
@@ -245,54 +223,57 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
     u32 value_span;
     {
         DmaTransferDescriptor transfer;
-        for (index = 0; index < FieldCount; ++index) {
+        for (index = 0; index < NEW_GAME_IDENTITY_FIELD_COUNT; ++index) {
             u32 const bytes = core->value_buffers[index].TileBytes();
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             UploadIdentityTiles(queue, transfer, core->value_buffers[index].tiles,
-                index * ValueTiles * TILE_SIZE_4BPP, bytes);
-            value_span = bytes * FieldCount;
+                index * IDENTITY_VALUE_TILES * TILE_SIZE_4BPP, bytes);
+            value_span = bytes * NEW_GAME_IDENTITY_FIELD_COUNT;
         }
     }
 
     {
         DmaTransferDescriptor transfer;
-        for (index = 0; index < FieldCount; ++index) {
+        for (index = 0; index < NEW_GAME_IDENTITY_FIELD_COUNT; ++index) {
             u32 const bytes = core->label_buffers[index].TileBytes();
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             UploadIdentityTiles(queue, transfer, core->label_buffers[index].tiles,
-                value_span + index * LabelTiles * TILE_SIZE_4BPP, bytes);
+                value_span + index * IDENTITY_LABEL_TILES * TILE_SIZE_4BPP, bytes);
         }
     }
 #endif
 
 #if defined(REGION_JP)
-    u16 const blank = FirstLabelTile + NEW_GAME_IDENTITY_DOG_NAME * LabelTiles + 2;
+    u16 const blank = IDENTITY_FIRST_LABEL_TILE + NEW_GAME_IDENTITY_DOG_NAME * IDENTITY_LABEL_TILES + 2;
 #elif defined(REGION_US)
-    u16 const blank = FirstLabelTile + 4;
+    u16 const blank = IDENTITY_FIRST_LABEL_TILE + 4;
 #endif
 
-    u16 * const tilemap = BG_SCREEN_BLOCKS[TextScreen];
+    u16 * const tilemap = BG_SCREEN_BLOCKS[IDENTITY_TEXT_BLOCK];
     u32 column;
     FillHardwareDma3(~0u, tilemap, BG_SCREEN_SIZE);
-    for (index = 0; index < VisibleRows; ++index) {
+    for (index = 0; index < IDENTITY_VISIBLE_ROWS; ++index) {
         u16 * entry;
-        for (column = 0, entry = tilemap + index * ScreenColumns; column < VisibleColumns; ++column)
+        for (column = 0, entry = tilemap + index * IDENTITY_SCREEN_COLUMNS;
+            column < IDENTITY_VISIBLE_COLUMNS; ++column)
             *entry++ = blank;
     }
 
-    for (column = FirstLabelColumn; column < FirstLabelColumn + LabelWidth; ++column) {
+    for (column = IDENTITY_FIRST_LABEL_COLUMN;
+        column < IDENTITY_FIRST_LABEL_COLUMN + NEW_GAME_IDENTITY_LABEL_WIDTH; ++column) {
         index = 0;
         u32 offset = column * sizeof(u16);
-        u32 bottom = column + FirstLabelTile + LabelWidth - FirstLabelColumn;
-        u32 top = column + FirstLabelTile - FirstLabelColumn;
-        u16 * entry = tilemap + TopFieldRow * ScreenColumns + column;
-        for (; index < FieldCount; ++index) {
+        u32 bottom = column + IDENTITY_FIRST_LABEL_TILE + NEW_GAME_IDENTITY_LABEL_WIDTH
+            - IDENTITY_FIRST_LABEL_COLUMN;
+        u32 top = column + IDENTITY_FIRST_LABEL_TILE - IDENTITY_FIRST_LABEL_COLUMN;
+        u16 * entry = tilemap + IDENTITY_FIRST_FIELD_ROW * IDENTITY_SCREEN_COLUMNS + column;
+        for (; index < NEW_GAME_IDENTITY_FIELD_COUNT; ++index) {
             *entry = top;
-            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(TextScreen) + 2 * RowBytes + offset) = bottom;
-            bottom += LabelTiles;
-            top += LabelTiles;
-            entry += FieldRowStride * ScreenColumns;
-            offset += FieldStrideBytes;
+            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(IDENTITY_TEXT_BLOCK) + 2 * IDENTITY_ROW_BYTES + offset) = bottom;
+            bottom += IDENTITY_LABEL_TILES;
+            top += IDENTITY_LABEL_TILES;
+            entry += IDENTITY_FIELD_ROW_STRIDE * IDENTITY_SCREEN_COLUMNS;
+            offset += IDENTITY_FIELD_STRIDE_BYTES;
         }
 
         // Both shifts yield zero. Keeping both cursors live here stops agbcp
@@ -300,16 +281,18 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
         column += (static_cast<u16>(offset) >> 16) + (static_cast<u16>(bottom) >> 16);
     }
 
-    for (column = FirstValueColumn; column < FirstValueColumn + ValueWidth; ++column) {
+    for (column = IDENTITY_FIRST_VALUE_COLUMN;
+        column < IDENTITY_FIRST_VALUE_COLUMN + NEW_GAME_IDENTITY_VALUE_WIDTH; ++column) {
         u32 offset;
-        for (index = 0, offset = column * sizeof(u16); index < FieldCount; ++index) {
-            u32 lower = column + ValueWidth;
-            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(TextScreen) + TopFieldRow * RowBytes
-                + offset + index * FieldStrideBytes) =
-                (column - FirstValueColumn) + index * ValueTiles;
-            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(TextScreen) + 2 * RowBytes
-                + offset + index * FieldStrideBytes) =
-                (lower - FirstValueColumn) + index * ValueTiles;
+        for (index = 0, offset = column * sizeof(u16); index < NEW_GAME_IDENTITY_FIELD_COUNT; ++index) {
+            u32 lower = column + NEW_GAME_IDENTITY_VALUE_WIDTH;
+            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(IDENTITY_TEXT_BLOCK)
+                + IDENTITY_FIRST_FIELD_ROW * IDENTITY_ROW_BYTES
+                + offset + index * IDENTITY_FIELD_STRIDE_BYTES) =
+                (column - IDENTITY_FIRST_VALUE_COLUMN) + index * IDENTITY_VALUE_TILES;
+            *reinterpret_cast<u16 *>(BG_SCREEN_ADDR(IDENTITY_TEXT_BLOCK) + 2 * IDENTITY_ROW_BYTES
+                + offset + index * IDENTITY_FIELD_STRIDE_BYTES) =
+                (lower - IDENTITY_FIRST_VALUE_COLUMN) + index * IDENTITY_VALUE_TILES;
         }
     }
 

@@ -1,6 +1,7 @@
 #ifndef NEW_GAME_BIRTHDAY_INPUT_HH
 #define NEW_GAME_BIRTHDAY_INPUT_HH
 
+#include "constants/calendar.h"
 #include "prelude.h"
 #include "font_draw.hh"
 #include "gbaio.h"
@@ -15,6 +16,19 @@
 #include "ui_state.hh"
 #include "new_game_ui.hh"
 #include "utility/fixed_str.hh"
+
+#if defined(REGION_JP)
+// The last glyph is reserved for the empty tens place of a single-digit day.
+#define BIRTHDAY_BLANK_GLYPH static_cast<i32>(ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - 1)
+#elif defined(REGION_US)
+// The English table reuses the first space in the six-slot "Fall  " field.
+enum { BIRTHDAY_BLANK_GLYPH = 26 };
+#endif
+
+#if defined(REGION_US)
+// Digits, four six-slot seasons and the underscore precede the caption.
+enum { BIRTHDAY_CAPTION_START = 10 + NUM_SEASONS * 6 + 1 };
+#endif
 
 #pragma interface "new_game_birthday_input.hh"
 

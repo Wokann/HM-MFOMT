@@ -299,14 +299,6 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 
 #include FOMT_TEXT_INCLUDE(new_game_birthday_input.cc)
 
-#if defined(REGION_JP)
-// The last glyph is reserved for the empty tens place of a single-digit day.
-enum { BirthdayBlankGlyph = ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - 1 };
-#elif defined(REGION_US)
-// The English table reuses the first space in the six-slot "Fall  " field.
-enum { BirthdayBlankGlyph = 26 };
-#endif
-
 void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
 {
 #if defined(LANGUAGE_JP)
@@ -360,10 +352,10 @@ void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
         day_digits[0] = static_cast<i8>(core->day % 10);
         day_digits[1] = static_cast<i8>(core->day / 10);
 #if defined(REGION_JP)
-        core->glyphs[1].glyph_index = day_digits[1] == 0 ? BirthdayBlankGlyph : day_digits[1];
+        core->glyphs[1].glyph_index = day_digits[1] == 0 ? BIRTHDAY_BLANK_GLYPH : day_digits[1];
         core->glyphs[2].glyph_index = day_digits[0];
 #elif defined(REGION_US)
-        core->glyphs[6].glyph_index = day_digits[1] == 0 ? BirthdayBlankGlyph : day_digits[1];
+        core->glyphs[6].glyph_index = day_digits[1] == 0 ? BIRTHDAY_BLANK_GLYPH : day_digits[1];
         core->glyphs[7].glyph_index = day_digits[0];
 #endif
     }
@@ -517,7 +509,7 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
     }
 #endif
 #if defined(REGION_JP)
-    title[1] = static_cast<i8>(core->day / 10) == 0 ? BirthdayBlankGlyph : static_cast<i8>(core->day / 10);
+    title[1] = static_cast<i8>(core->day / 10) == 0 ? BIRTHDAY_BLANK_GLYPH : static_cast<i8>(core->day / 10);
     title[2] = static_cast<i8>(core->day % 10);
     AppendBirthdayInputGlyph(core, 144, 8, title[0], 1);
     AppendBirthdayInputGlyph(core, 192, 8, title[1], 1);
@@ -530,7 +522,7 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
     for (int i = 0; i < 4; ++i)
         AppendBirthdayInputGlyph(core, 18 + i * 34, 40, i + 10, 3);
 #elif defined(REGION_US)
-    title[6] = static_cast<i8>(core->day / 10) == 0 ? BirthdayBlankGlyph : static_cast<i8>(core->day / 10);
+    title[6] = static_cast<i8>(core->day / 10) == 0 ? BIRTHDAY_BLANK_GLYPH : static_cast<i8>(core->day / 10);
     title[7] = static_cast<i8>(core->day % 10);
     for (int i = 0; i < 6; ++i)
         AppendBirthdayInputGlyph(core, 120 + i * 8, 8, title[i], 1);
@@ -560,11 +552,9 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
         AppendBirthdayInputGlyph(core, i * 8 + 128, 40, i + 22, 3);
     for (int i = 0; i < 6; ++i)
         AppendBirthdayInputGlyph(core, i * 8 + 192, 40, i + 28, 3);
-    // Digits, four six-slot seasons and the underscore precede the caption.
-    enum { CaptionStart = 10 + 4 * 6 + 1 };
     int const caption_end = ARRAY_COUNT(gNewGameBirthdayInputGlyphs);
-    for (int i = 0; i < caption_end - CaptionStart; ++i) {
-        AppendBirthdayInputGlyph(core, i * 8 + 8, 8, i + CaptionStart, 3);
+    for (int i = 0; i < caption_end - BIRTHDAY_CAPTION_START; ++i) {
+        AppendBirthdayInputGlyph(core, i * 8 + 8, 8, i + BIRTHDAY_CAPTION_START, 3);
     }
 #endif
 }
