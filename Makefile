@@ -22,6 +22,7 @@ endif
 CC1 := tools/agbcc/bin/agbcc$(EXE)
 OLD_CC1 := tools/agbcc/bin/old_agbcc$(EXE)
 CC1PLUS := tools/agbcc/bin/agbcp$(EXE)
+ARM_CC1 := tools/agbcc/bin/agbcc_arm$(EXE)
 ARM_CC1PLUS := tools/agbcc/bin/agbcp_arm$(EXE)
 CPPFLAGS := -Itools/agbcc/include -Itools/libagbc++ -Iinclude -Itext/$(REGION) -I. -DREGION_$(LANGUAGE)=1 -Wno-trigraphs -fno-exceptions
 CFLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
@@ -103,11 +104,15 @@ define COMPILE_SOURCE
 	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 endef
 
-ARM_IWRAM_OBJS := $(addprefix $(BUILD)/src/, iwram_sprite_submit.o iwram_font.o iwram_sort.o iwram_palette_blend.o)
-$(ARM_IWRAM_OBJS): CC1PLUS := $(ARM_CC1PLUS)
-$(ARM_IWRAM_OBJS): CPPFLAGS += -DFOMT_ARM_CODE=1
-$(ARM_IWRAM_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
-$(ARM_IWRAM_OBJS): $(ARM_CC1PLUS)
+ARM_IWRAM_C_OBJS := $(BUILD)/src/iwram_palette_blend.o
+ARM_IWRAM_CXX_OBJS := $(addprefix $(BUILD)/src/, iwram_sprite_submit.o iwram_font.o iwram_sort.o)
+$(ARM_IWRAM_C_OBJS) $(ARM_IWRAM_CXX_OBJS): CPPFLAGS += -DFOMT_ARM_CODE=1
+$(ARM_IWRAM_C_OBJS): CC1 := $(ARM_CC1)
+$(ARM_IWRAM_C_OBJS): CFLAGS := -quiet $(filter-out -g -fhex-asm,$(CFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
+$(ARM_IWRAM_C_OBJS): $(ARM_CC1)
+$(ARM_IWRAM_CXX_OBJS): CC1PLUS := $(ARM_CC1PLUS)
+$(ARM_IWRAM_CXX_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
+$(ARM_IWRAM_CXX_OBJS): $(ARM_CC1PLUS)
 
 $(addprefix $(BUILD)/src/,m4a.o libc_string.o): CC1 := $(OLD_CC1)
 $(addprefix $(BUILD)/src/,m4a.o libc_string.o): $(OLD_CC1)
