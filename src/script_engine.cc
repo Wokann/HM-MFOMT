@@ -1929,7 +1929,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         char const * nickname = ScriptCallText(*engine, id);
         if (strlen(nickname) > 1
-            && ((static_cast<u8>(nickname[0]) << 8) + static_cast<u8>(nickname[1])) == GameSceneTextVariables::PLAYER)
+            && ((static_cast<u8>(nickname[0]) << 8) + static_cast<u8>(nickname[1])) == GameSceneTextVariables::PLAYER_NAME)
             engine->save->farmer.SetSpouseNickname(engine->save->farmer.GetName());
         else
             engine->save->farmer.SetSpouseNickname(nickname);

@@ -14,36 +14,36 @@ static inline UiTextSubstitution MakeSceneTextSubstitution(char const * source)
 UiTextSubstitution GameSceneTextVariables::Lookup(u32 code)
 {
     switch (code) {
-    case PLAYER:
+    case PLAYER_NAME:
         if (save->farm.HasGoldenLumber() &&
             save->event_state.golden_lumber_was_on_farm_at_day_start)
             return MakeSceneTextSubstitution(gText_Moneybags);
         return MakeSceneTextSubstitution(save->farmer.GetName());
-    case HORSE: {
+    case HORSE_NAME: {
         Horse const * horse = save->farm.GetHorse();
         return UiTextSubstitution(true,
             FixedStr<31>(horse != nullptr ? horse->GetName() : gText_EmptyUiLabel));
     }
-    case DOG:
+    case DOG_NAME:
         return MakeSceneTextSubstitution(save->dog.GetName());
-    case NICKNAME:
+    case SPOUSE_NICKNAME:
         return MakeSceneTextSubstitution(save->farmer.GetSpouseNickname());
-    case BABY:
+    case CHILD_NAME:
         if (save->npcs.GetChild() != nullptr)
             return MakeSceneTextSubstitution(save->npcs.GetChild()->GetName());
         return MakeSceneTextSubstitution(gText_UnnamedSetting);
-    case PLACE1:
+    case FARM_NAME:
         return MakeSceneTextSubstitution(save->farm.GetName());
-    case VAR1:
-    case VAR2:
-    case VAR3:
-    case VAR4:
-        return UiTextSubstitution(true, FixedStr<31>(values[code - VAR1]));
-    case PLACE2:
+    case VARIABLE_1:
+    case VARIABLE_2:
+    case VARIABLE_3:
+    case VARIABLE_4:
+        return UiTextSubstitution(true, FixedStr<31>(values[code - VARIABLE_1]));
+    case LINK_PARTNER_FARM_NAME:
         return MakeSceneTextSubstitution(save->link_record.partner_farm_name);
-    case PASSERBY1:
+    case LINK_PARTNER_PLAYER_NAME:
         return MakeSceneTextSubstitution(save->link_record.partner_player_name);
-    case PASSERBY2:
+    case LINK_PARTNER_CHILD_NAME:
         return MakeSceneTextSubstitution(save->link_record.partner_child_name);
     }
     return UiTextSubstitution(false, FixedStr<31>());

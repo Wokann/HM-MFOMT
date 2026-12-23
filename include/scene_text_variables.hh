@@ -17,8 +17,19 @@ extern char const gText_UnnamedSetting[];
 struct GameSceneTextVariables : ScriptTextVariableStore
 {
     enum Code {
-        PLAYER = 0xFF21, HORSE, DOG, PLACE1, VAR1, VAR2, VAR3, VAR4,
-        NICKNAME, BABY, PLACE2, PASSERBY1, PASSERBY2,
+        PLAYER_NAME = 0xFF21,
+        HORSE_NAME,
+        DOG_NAME,
+        FARM_NAME,
+        VARIABLE_1,
+        VARIABLE_2,
+        VARIABLE_3,
+        VARIABLE_4,
+        SPOUSE_NICKNAME,
+        CHILD_NAME,
+        LINK_PARTNER_FARM_NAME,
+        LINK_PARTNER_PLAYER_NAME,
+        LINK_PARTNER_CHILD_NAME,
     };
 #if defined(REGION_JP)
     enum { MAX_VALUE_BYTES = 20 };
@@ -30,9 +41,7 @@ struct GameSceneTextVariables : ScriptTextVariableStore
     void Set(u32 slot, char const * text);
 
     GameStateSaveImage const * save;
-    FixedStr<MAX_VALUE_BYTES> values[4];
+    FixedStr<MAX_VALUE_BYTES> values[VARIABLE_4 - VARIABLE_1 + 1];
 };
-
-
 
 #endif
