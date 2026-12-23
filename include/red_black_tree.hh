@@ -20,7 +20,7 @@ inline void InitializeRedBlackTree(Tree & tree)
     RedBlackTreeNode * node = static_cast<RedBlackTreeNode *>(AllocateBytesWithRetry(sizeof(Node)));
     tree.header = node;
     tree.node_count = 0;
-    tree.unk_0C = 0;
+    tree.tree_trailer = 0;
     node->black = false;
     node->parent = nullptr;
     tree.header->left = tree.header;

@@ -14,7 +14,7 @@
 // Neither native default nor copy construction writes these bytes.
 // Keep their meaning unknown rather than inventing allocator state.
 struct ObjPaletteCollectionStoragePrefix {
-    u8 unk_00[4];
+    u8 prefix_bytes[4];
     ObjPaletteCollectionStoragePrefix() {}
     ObjPaletteCollectionStoragePrefix(ObjPaletteCollectionStoragePrefix const &) {}
 };

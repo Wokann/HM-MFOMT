@@ -193,11 +193,11 @@ EC void SetHeldChickenSlot(HeldItem * self, fu8 slot)
     self->inner.chicken.slot = slot % 8;
 }
 
-EC void SetHeldActorGraphicIndex(HeldItem * self, int arg_1)
+EC void SetHeldActorGraphicIndex(HeldItem * self, int graphic_index)
 {
     self->kind = HELD_ITEM_KIND_ACTOR_GRAPHIC;
     self->wrapped = 0;
-    self->inner.actor_graphic_index = arg_1;
+    self->inner.actor_graphic_index = graphic_index;
 }
 
 EC bool TryWrapHeldItem(HeldItem * self)

@@ -277,10 +277,10 @@ u32 AActorEntity::GetInteractionScriptId()
 
 EntitySpriteController::EntitySpriteController(AActorEntity * owner,
     u32 size_shift, u32 palette_kind, u32 profile, u32 effect_offset_kind,
-    u32 priority_mode, bool sprite_unknown_3D)
+    u32 priority_mode, bool refresh_palettes)
     : EntityVisualController(owner),
       sprite(owner->game_object->GetActorAnimationArchive(), owner->GetAnimationIndex(),
-          owner->GetGameObject(), size_shift, palette_kind, sprite_unknown_3D),
+          owner->GetGameObject(), size_shift, palette_kind, refresh_palettes),
       effect(owner->game_object->GetEmotionBubbleArchive(), 0, owner->GetGameObject(), 2, 14, false),
       aux_render_profile(profile), aux_sprite_y_offset(0), effect_mode(0),
       effect_offset_kind(effect_offset_kind), priority_mode(priority_mode)
@@ -289,10 +289,10 @@ EntitySpriteController::EntitySpriteController(AActorEntity * owner,
 
 EntitySpriteController::EntitySpriteController(AActorEntity * owner,
     u32 size_shift, i32 const * palette_kinds, u32 palette_count, u32 profile,
-    u32 effect_offset_kind, u32 priority_mode, bool sprite_unknown_3D)
+    u32 effect_offset_kind, u32 priority_mode, bool refresh_palettes)
     : EntityVisualController(owner),
       sprite(owner->game_object->GetActorAnimationArchive(), owner->GetAnimationIndex(),
-          owner->GetGameObject(), size_shift, palette_kinds, palette_count, sprite_unknown_3D),
+          owner->GetGameObject(), size_shift, palette_kinds, palette_count, refresh_palettes),
       effect(owner->game_object->GetEmotionBubbleArchive(), 0, owner->GetGameObject(), 2, 14, false),
       aux_render_profile(profile), aux_sprite_y_offset(0), effect_mode(0),
       effect_offset_kind(effect_offset_kind), priority_mode(priority_mode)

@@ -20,12 +20,11 @@ struct ObjTilePoolEntry {
         struct {
             u16 tile_index : OBJ_TILE_INDEX_BITS;
             u16 size_shift : OBJ_TILE_SIZE_SHIFT_BITS;
-            u16 unk_0E : (16 - OBJ_TILE_INDEX_BITS - OBJ_TILE_SIZE_SHIFT_BITS);
+            u16 : (16 - OBJ_TILE_INDEX_BITS - OBJ_TILE_SIZE_SHIFT_BITS);
             u16 reference_count;
         } params;
     } data;
     u16 generation;
-    u16 unk_06;
 };
 
 // Each eight-byte entry links to the following entry. Count must be positive.

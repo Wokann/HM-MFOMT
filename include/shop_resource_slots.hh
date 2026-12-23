@@ -27,10 +27,10 @@ struct ShopResourceSlotIterator;
 // The separately allocated header owns root/first/last links. Only +0x0C is
 // initialized among these two otherwise unidentified words.
 struct ShopResourceSlotMap {
-    u32 unk_00;
+    u32 tree_prefix;
     RedBlackTreeNode * header;
     u32 node_count;
-    u32 unk_0C;
+    u32 tree_trailer;
     ShopResourceSlotIterator InsertWithHint(ShopResourceSlotIterator hint,
         ShopResourceSlotEntry const & entry);
 };

@@ -13,7 +13,7 @@
 // This lifetime owner only retains/reserves the shared state. Its original
 // constructor does not write the owner's four-byte storage.
 struct ObjTilePoolOwner {
-    u32 unk_00;
+    u32 owner_storage;
 #ifdef __cplusplus
     ObjTilePoolOwner();
     ObjTilePoolOwner(ObjTilePoolOwner const &);

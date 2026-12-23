@@ -177,10 +177,10 @@ struct TownMapMarkerCounts {
     TownMapMarkerIterator InsertWithHint(TownMapMarkerIterator const & hint,
         TownMapMarkerCountEntry const & entry);
 
-    u32 unk_00;
+    u32 tree_prefix;
     RedBlackTreeNode * header;
     u32 node_count;
-    u32 unk_0C;
+    u32 tree_trailer;
 };
 
 struct TownMapMarkerIterator {

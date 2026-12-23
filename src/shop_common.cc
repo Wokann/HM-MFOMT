@@ -699,15 +699,15 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
 
 static inline void InitializeShopSlotMap(ShopResourceSlotMap & map)
 {
-    // Keep the header and allocator field addresses live across allocation.
+    // Keep the header and trailing word addresses live across allocation.
     RedBlackTreeNode ** slot = &map.header;
-    u32 * extra = &map.unk_0C;
+    u32 * trailer = &map.tree_trailer;
     *slot = nullptr;
     RedBlackTreeNode * header =
         static_cast<RedBlackTreeNode *>(AllocateBytesWithRetry(sizeof(ShopResourceSlotNode)));
     map.header = header;
     map.node_count = 0;
-    *extra = 0;
+    *trailer = 0;
     header->black = false;
     header->parent = nullptr;
     map.header->left = map.header;

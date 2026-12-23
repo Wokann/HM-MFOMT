@@ -17,7 +17,7 @@ struct GameSceneGroupSprite : GameSceneSpriteBase {
     u8 upload_pending;
 
     inline void Draw(GameSceneSpriteDrawContext const & context, i32 x, i32 y,
-        u32 priorities, u32 sort_key, u8 palette_unknown = 1);
+        u32 priorities, u32 sort_key, u8 apply_environment_tint = 1);
 
     // No default construction path has been recovered.
 private:
@@ -37,14 +37,14 @@ inline GameSceneGroupSprite::GameSceneGroupSprite(IndexedResourceProvider * reso
 }
 
 inline void GameSceneGroupSprite::Draw(GameSceneSpriteDrawContext const & context,
-    i32 x, i32 y, u32 priorities, u32 sort_key, u8 palette_unknown)
+    i32 x, i32 y, u32 priorities, u32 sort_key, u8 apply_environment_tint)
 {
     IndexedResourceGroupResult const & data = group;
     u32 submitted = SubmitGameSceneSprite(this, context.buffer, x, y, priorities,
         sort_key, data.sprites, world);
     if (submitted != 0 && upload_pending) {
         QueueTileUpload(*context.queue, data.tiles);
-        UploadPalettes(data.palettes, palette_unknown);
+        UploadPalettes(data.palettes, apply_environment_tint);
         upload_pending = 0;
     }
 }

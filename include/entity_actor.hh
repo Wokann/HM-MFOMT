@@ -39,10 +39,10 @@ struct AActorEntity;
 #pragma interface "entity_actor_lifetimes.hh"
 struct EntitySpriteController : EntityVisualController {
     EntitySpriteController(AActorEntity * entity, u32 size_shift, u32 palette_kind,
-        u32 aux_render_profile, u32 effect_offset_kind, u32 priority_mode, bool sprite_unknown_3D);
+        u32 aux_render_profile, u32 effect_offset_kind, u32 priority_mode, bool refresh_palettes);
     EntitySpriteController(AActorEntity * entity, u32 size_shift, i32 const * palette_kinds,
         u32 palette_count, u32 aux_render_profile, u32 effect_offset_kind, u32 priority_mode,
-        bool sprite_unknown_3D);
+        bool refresh_palettes);
 
     virtual void Update();
     virtual void Draw(EntityDrawContext const & context);

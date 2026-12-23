@@ -67,7 +67,7 @@ struct ObjTileCollectionEntry {
 
 struct ObjTileCollectionAllocationPrefix {
     // The original constructors leave this field untouched.
-    u8 unk_00[4];
+    u8 prefix_bytes[4];
 #ifdef __cplusplus
     ObjTileCollectionAllocationPrefix() {}
     ObjTileCollectionAllocationPrefix(ObjTileCollectionAllocationPrefix const &) {}

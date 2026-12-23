@@ -62,7 +62,7 @@ struct SavedMapTreeState : SavedMapTreeAllocation {
     typedef SavedMapTreeAllocator<SavedMapTreeStoredEntry> Allocator;
     typedef SavedMapTreeAllocator<SavedMapTreeNode> NodeAllocator;
     u32 node_count;
-    u32 unk_0C;
+    u32 tree_trailer;
     inline SavedMapTreeState(Allocator const & allocator = Allocator());
 };
 

@@ -66,7 +66,7 @@ struct ResourceSpriteTileCache {
     NodeAllocator allocator;
     RedBlackTreeNode * header;
     u32 node_count;
-    u32 unk_0C;
+    u32 tree_trailer;
     ResourceSpriteCacheIterator InsertWithHint(ResourceSpriteCacheIterator hint,
         ResourceSpriteTileEntry const & entry);
 };
@@ -79,7 +79,7 @@ struct ResourceSpritePaletteCache {
     NodeAllocator allocator;
     RedBlackTreeNode * header;
     u32 node_count;
-    u32 unk_0C;
+    u32 tree_trailer;
     ResourceSpriteCacheIterator InsertWithHint(ResourceSpriteCacheIterator hint,
         ResourceSpritePaletteEntry const & entry);
 };

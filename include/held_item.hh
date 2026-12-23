@@ -59,6 +59,6 @@ EC void SetHeldBasket(HeldItem * self);
 // Preserve the native modulo-eight selection, rather than clamping the slot.
 EC void SetHeldChickenSlot(HeldItem * self, fu8 slot);
 EC void SetHeldItemFromRucksack(HeldItem * self, RucksackItem rucksack_item);
-EC void SetHeldActorGraphicIndex(HeldItem * self, int graphic);
+EC void SetHeldActorGraphicIndex(HeldItem * self, int graphic_index);
 
 #endif // HELD_ITEM_HH
