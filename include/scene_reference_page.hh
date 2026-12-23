@@ -70,6 +70,7 @@ struct ReferencePageScene : AScene {
     enum SpecialPage {
         BOOK_LIST = 0x1000,
         LETTER_LIST = 0x1001,
+        BOOK_LIST_ALT = 0x1002,
     };
 
     ReferencePageScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 page);
@@ -81,6 +82,24 @@ struct ReferencePageScene : AScene {
 };
 
 struct ReferencePageSceneCore : HardwareContext {
+    enum Phase {
+        LIST_INIT,
+        LIST_WAIT_FADE_IN,
+        LIST_INPUT,
+        LIST_SCROLL_UP,
+        LIST_SCROLL_DOWN,
+        LIST_FADE_OUT,
+        LIST_WAIT_FADE_OUT,
+        ARTICLE_INIT,
+        ARTICLE_WAIT_FADE_IN,
+        ARTICLE_INPUT,
+        ARTICLE_PREVIOUS_MARK,
+        ARTICLE_NEXT_MARK,
+        ARTICLE_WAIT_RELEASE,
+        ARTICLE_FADE_OUT,
+        ARTICLE_WAIT_FADE_OUT,
+    };
+
     ReferencePageSceneCore(GameStateSaveImage * image, i32 page);
     SceneTransitionOwner Run();
     bool IsTopLineStarred() const;

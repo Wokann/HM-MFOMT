@@ -2,6 +2,7 @@
 #define FURNITURE_HH
 
 #include "prelude.h"
+#include "constants/letters.h"
 
 #include "utility/bit_array.hh"
 #include "item.hh"
@@ -75,6 +76,12 @@ struct Shelf
 
 struct FarmMailbox
 {
+    enum {
+        FIRST_LETTER = LETTER_NEW_YEAR_CLIFF_AT_WINERY,
+        LAST_LETTER = LETTER_USEFUL_CONTROLS,
+        LETTER_COUNT = LAST_LETTER - FIRST_LETTER + 1
+    };
+
     FarmMailbox();
 
     void DeliverLetter(u32 letter_id);
@@ -84,8 +91,8 @@ struct FarmMailbox
     u32 GetWaitingLetterCount() const;
     u32 GetReadLetterCount() const;
 
-    /* +00 */ BitArray<113> waiting_letters;
-    /* +10 */ BitArray<113> read_letters;
+    /* +00 */ BitArray<LETTER_COUNT> waiting_letters;
+    /* +10 */ BitArray<LETTER_COUNT> read_letters;
 };
 
 #endif // FURNITURE_HH

@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/reference_guide.h"
 #include "constants/tutorial.h"
 #include "game_scene_state.hh"
 #include "hardware_input.hh"
@@ -602,7 +603,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                         state->screen_blend->End(0x889, 1, 1);
                         state->script_state = 11;
                         PREPARE_GAME_RETURN(next, FROM_HELP);
-                        state->pending_transition = new ReferencePageTransition(next, state->save, 189);
+                        state->pending_transition = new ReferencePageTransition(next, state->save, REFERENCE_PAGE_USEFUL_CONTROLS);
                         break;
                     }
                     case 4:

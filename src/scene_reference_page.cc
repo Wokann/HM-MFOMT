@@ -1,3 +1,5 @@
+#include "constants/reference_guide.h"
+#include "constants/songs.h"
 #include "scene_reference_page.hh"
 #include "game_state_types.hh"
 #include "hardware_blend.hh"
@@ -18,15 +20,15 @@
 
 // The native list reads 32-bit IDs and stores their low halfwords.
 u32 const gReferencePageInitialEntryIds[] = {
-        0x00000002,
-        0x000000BD,
-        0x00000003,
-        0x00000004,
-        0x00000005,
-        0x00000006,
-        0x00000007,
-        0x00000008,
-    };
+    REFERENCE_PAGE_CONTROLS,
+    REFERENCE_PAGE_USEFUL_CONTROLS,
+    REFERENCE_PAGE_TELEVISION_CONTROLS,
+    REFERENCE_PAGE_MESSAGE_WINDOW_CONTROLS,
+    REFERENCE_PAGE_DIARY_CONTROLS,
+    REFERENCE_PAGE_TOWN_MAP_CONTROLS,
+    REFERENCE_PAGE_FARM_MAP_CONTROLS,
+    REFERENCE_PAGE_TOOL_AND_ITEM_CONTROLS,
+};
 
 // The native selector chooses one of two rows. Its stride is 9 bytes
 // in JP and 12 bytes overseas; each row includes its own terminator.
@@ -53,19 +55,19 @@ ReferencePageSceneCore::ReferencePageSceneCore(GameStateSaveImage * image, i32 p
     {
         direct_page = false;
         letter_list = false;
-        phase = 0;
+        phase = LIST_INIT;
     }
     else if (page == ReferencePageScene::LETTER_LIST)
     {
         direct_page = false;
         letter_list = true;
-        phase = 0;
+        phase = LIST_INIT;
     }
-    else if (page == 0x1002)
+    else if (page == ReferencePageScene::BOOK_LIST_ALT)
     {
         direct_page = false;
         letter_list = false;
-        phase = 0;
+        phase = LIST_INIT;
     }
     else
     {
@@ -73,7 +75,7 @@ ReferencePageSceneCore::ReferencePageSceneCore(GameStateSaveImage * image, i32 p
         lines = gReferenceGuideTables[page_id];
         direct_page = true;
         letter_list = true;
-        phase = 7;
+        phase = ARTICLE_INIT;
     }
 }
 
@@ -99,7 +101,7 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
     bool finished = false;
     while (finished != true)
     {
-        if (phase <= 6)
+        if (phase <= LIST_WAIT_FADE_OUT)
         {
             EnableHardwareForcedBlank(this);
             scroll_y = saved_menu_scroll_y;
@@ -120,54 +122,54 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                 switch (phase)
                 {
                 default:
-                case 0:
+                case LIST_INIT:
                     cursor.unk_30 = 1;
-                    phase = 1;
+                    phase = LIST_WAIT_FADE_IN;
                     break;
-                case 1:
+                case LIST_WAIT_FADE_IN:
                     if (!blend.IsQueued())
-                        phase = 2;
+                        phase = LIST_INPUT;
                     break;
-                case 2:
+                case LIST_INPUT:
                     if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
                     {
-                        music.Start(0xCB);
+                        music.Start(AUDIO_SFX_MENU_CURSOR);
                         selected_entry = selected_entry > 0 ? (--selected_entry, selected_entry) : 0;
                         if (selected_entry < first_visible_row)
                         {
                             --first_visible_row;
                             previous_row_y = scroll_y & 0xFFF0;
-                            phase = 3;
+                            phase = LIST_SCROLL_UP;
                         }
                     }
                     else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
                     {
-                        music.Start(0xCB);
+                        music.Start(AUDIO_SFX_MENU_CURSOR);
                         selected_entry = selected_entry < entry_count - 1
                             ? (++selected_entry, selected_entry) : static_cast<i16>(entry_count - 1);
                         if (selected_entry - first_visible_row > 7)
                         {
                             ++first_visible_row;
                             previous_row_y = scroll_y & 0xFFF0;
-                            phase = 4;
+                            phase = LIST_SCROLL_DOWN;
                         }
                     }
                     else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
                     {
-                        music.Start(0xC5);
+                        music.Start(AUDIO_SFX_MENU_CONFIRM);
                         saved_menu_scroll_y = scroll_y;
                         page_id = entry_ids[selected_entry];
                         lines = gReferenceGuideTables[page_id];
-                        phase = 5;
+                        phase = LIST_FADE_OUT;
                     }
                     else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))
                     {
-                        music.Start(0xC6);
+                        music.Start(AUDIO_SFX_MENU_CANCEL);
                         page_id = -1;
-                        phase = 5;
+                        phase = LIST_FADE_OUT;
                     }
                     break;
-                case 3:
+                case LIST_SCROLL_UP:
                     scroll_y_fixed -= 4 << 16;
                     if (scroll_y_fixed < 0)
                         scroll_y_fixed = 0;
@@ -175,10 +177,10 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                     if ((scroll_y & 15) == 0)
                     {
                         UpdateReferenceBookListRow(this);
-                        phase = 2;
+                        phase = LIST_INPUT;
                     }
                     break;
-                case 4:
+                case LIST_SCROLL_DOWN:
                     scroll_y_fixed += 4 << 16;
                     if (scroll_y_fixed > maximum_scroll_fixed)
                         scroll_y_fixed = maximum_scroll_fixed;
@@ -186,25 +188,25 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                     if ((scroll_y & 15) == 0)
                     {
                         UpdateReferenceBookListRow(this);
-                        phase = 2;
+                        phase = LIST_INPUT;
                     }
                     break;
-                case 5:
+                case LIST_FADE_OUT:
                     {
                         HardwareBlendObject & fade = *blend.object;
                         i16 step = 0x889;
                         fade.blend.End(step, 1, 1);
                     }
                     GetHardwareCommandList(&this->state)->Append(blend.object);
-                    phase = 6;
+                    phase = LIST_WAIT_FADE_OUT;
                     break;
-                case 6:
+                case LIST_WAIT_FADE_OUT:
                     if (!blend.IsQueued())
                     {
                         if (page_id < 0)
                             finished = true;
                         else
-                            phase = 7;
+                            phase = ARTICLE_INIT;
                         leave_page = true;
                     }
                     break;
@@ -233,26 +235,26 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
             switch (phase)
             {
             default:
-            case 7:
+            case ARTICLE_INIT:
                 scroll_y = 0;
                 previous_row_y = scroll_y;
                 scroll_y_fixed = scroll_y << 16;
                 cursor.unk_30 = 0;
-                phase = 8;
+                phase = ARTICLE_WAIT_FADE_IN;
                 break;
-            case 8:
+            case ARTICLE_WAIT_FADE_IN:
                 if (!blend.IsQueued())
-                    phase = 9;
+                    phase = ARTICLE_INPUT;
                 break;
-            case 9:
+            case ARTICLE_INPUT:
             {
                 HardwareKeySnapshot held;
                 held.value = GetHardwareHeldKeys(&this->state);
                 u32 pressed = GetHardwarePressedKeys(&this->state);
                 if (pressed & (A_BUTTON | B_BUTTON))
                 {
-                    music.Start(0xC6);
-                    phase = 13;
+                    music.Start(AUDIO_SFX_MENU_CANCEL);
+                    phase = ARTICLE_FADE_OUT;
                 }
                 else
                 {
@@ -276,10 +278,10 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                                 if (scroll_y_fixed & 0xFFFFF)
                                     ++next;
                                 if (next > starred_lines.Front())
-                                    phase = 10;
+                                    phase = ARTICLE_PREVIOUS_MARK;
                             }
                             else if (row < starred_lines.End()[-1])
-                                phase = 11;
+                                phase = ARTICLE_NEXT_MARK;
                         }
                     }
                     else
@@ -289,43 +291,43 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                 }
                 break;
             }
-            case 10:
+            case ARTICLE_PREVIOUS_MARK:
                 ScrollReferenceArticle(this,
                     ((scroll_y_fixed - 1) & 0xFFF00000) - scroll_y_fixed);
                 if (scroll_y_fixed == 0 || IsTopLineStarred())
-                    phase = 12;
+                    phase = ARTICLE_WAIT_RELEASE;
                 break;
-            case 11:
+            case ARTICLE_NEXT_MARK:
                 ScrollReferenceArticle(this,
                     ((scroll_y_fixed + (16 << 16)) & 0xFFF00000) - scroll_y_fixed);
                 if (scroll_y_fixed == maximum_scroll_fixed || IsTopLineStarred())
-                    phase = 12;
+                    phase = ARTICLE_WAIT_RELEASE;
                 break;
-            case 12:
+            case ARTICLE_WAIT_RELEASE:
             {
                 HardwareKeySnapshot held;
                 held.value = GetHardwareHeldKeys(&this->state);
                 u8 const * buttons = held.bytes;
                 if (!(buttons[0] & (DPAD_UP | DPAD_DOWN)) || !(buttons[1] & (L_BUTTON >> 8)))
-                    phase = 9;
+                    phase = ARTICLE_INPUT;
                 break;
             }
-            case 13:
+            case ARTICLE_FADE_OUT:
                 {
                     HardwareBlendObject & fade = *blend.object;
                     i16 step = 0x889;
                     fade.blend.End(step, 1, 1);
                 }
                 GetHardwareCommandList(&this->state)->Append(blend.object);
-                phase = 14;
+                phase = ARTICLE_WAIT_FADE_OUT;
                 break;
-            case 14:
+            case ARTICLE_WAIT_FADE_OUT:
                 if (!blend.IsQueued())
                 {
                     if (direct_page == true)
                         finished = true;
                     else
-                        phase = 0;
+                        phase = LIST_INIT;
                     leave_article = true;
                 }
                 break;
@@ -393,38 +395,38 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
         }
         if (core->save->farm.farm_house.HasVase())
         {
-            core->entry_ids[core->entry_count] = 74;
+            core->entry_ids[core->entry_count] = REFERENCE_PAGE_VASE;
             ++core->entry_count;
         }
         if (core->save->farm.farm_house.GetFridge())
         {
-            core->entry_ids[core->entry_count] = 75;
+            core->entry_ids[core->entry_count] = REFERENCE_PAGE_REFRIGERATOR;
             ++core->entry_count;
         }
         if (core->save->farm.farm_house.GetShelf())
         {
-            core->entry_ids[core->entry_count] = 76;
+            core->entry_ids[core->entry_count] = REFERENCE_PAGE_SHELF;
             ++core->entry_count;
         }
         if (core->save->farm.farm_house.HasKitchen())
         {
-            core->entry_ids[core->entry_count] = 12;
+            core->entry_ids[core->entry_count] = REFERENCE_PAGE_COOKING;
             ++core->entry_count;
         }
         if (core->save->farm.farm_house.HasBathroom())
         {
-            core->entry_ids[core->entry_count] = 73;
+            core->entry_ids[core->entry_count] = REFERENCE_PAGE_BATH;
             ++core->entry_count;
         }
         if (core->save->farm.farm_house.GetRecordPlayer())
         {
-            core->entry_ids[core->entry_count] = 72;
+            core->entry_ids[core->entry_count] = REFERENCE_PAGE_RECORD_PLAYER;
             ++core->entry_count;
         }
     }
     else
     {
-        for (i32 page = 77; page <= 189; ++page)
+        for (i32 page = FarmMailbox::FIRST_LETTER; page <= FarmMailbox::LAST_LETTER; ++page)
             if (core->save->farm.farm_house.mailbox.IsLetterRead(page))
             {
                 core->entry_ids[core->entry_count] = page;
