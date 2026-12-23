@@ -1,0 +1,348 @@
+#include <map>
+#include <fstream>
+#include <iostream>
+#include <regex>
+#include <set>
+#include <stdexcept>
+#include <string>
+#include "nlohmann/json.hpp"
+
+using Json = nlohmann::json;
+using std::string;
+
+static int TileValue(Json const & value, int minimum, int maximum)
+{
+    if (!value.is_number_integer() || value < minimum || value > maximum)
+        throw std::runtime_error("tile value out of range: " + value.dump());
+    return value.get<int>();
+}
+
+static string Symbol(Json const & value, string const & prefix)
+{
+    string name = value.get<string>();
+    if (name.compare(0, prefix.size(), prefix) || name.size() == prefix.size()
+        || name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_") != string::npos)
+        throw std::runtime_error("invalid " + prefix + "symbol: " + name);
+    return name;
+}
+
+static string Tilemap(string const & directory, Json const & state, int cells)
+{
+    string name = state.at("tilemap").get<string>();
+    if (name.size() <= 4 || name.substr(name.size() - 4) != ".map"
+        || name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-") != string::npos)
+        throw std::runtime_error("expected a local .map filename: " + name);
+
+    string path = directory + name;
+    std::ifstream input(path, std::ios::binary | std::ios::ate);
+    if (!input || input.tellg() != 2 * cells)
+        throw std::runtime_error(path + ": expected " + std::to_string(cells) + " 16-bit tile entries");
+    return path;
+}
+
+static Json ReadJson(string const & path)
+{
+    std::ifstream input(path);
+    if (!input)
+        throw std::runtime_error("cannot open " + path);
+    try {
+        return Json::parse(input);
+    } catch (Json::exception const & error) {
+        throw std::runtime_error(path + ": " + error.what());
+    }
+}
+
+using Layouts = std::map<string, Json>;
+
+static Layouts ReadLayouts()
+{
+    auto registry = ReadJson("data/maps/registry.json").at("layouts");
+    if (!registry.is_object() || registry.empty())
+        throw std::runtime_error("expected a nonempty layouts object");
+    Layouts layouts;
+    for (auto const & entry : registry.items()) {
+        string path = entry.value().get<string>();
+        static const std::regex layoutPath("[a-zA-Z0-9_-]+/layouts/[a-zA-Z0-9_-]+/layout[.]json");
+        if (!std::regex_match(path, layoutPath))
+            throw std::runtime_error("invalid layout path: " + path);
+        Json layout = ReadJson("data/maps/" + path);
+        unsigned width = TileValue(layout.at("width"), 1, 0xffff);
+        unsigned height = TileValue(layout.at("height"), 1, 0xffff);
+        // WorldMap allocates this many cells per background and terrain grid.
+        if (width * height > 0x3c80u)
+            throw std::runtime_error(path + ": layout exceeds world map capacity");
+        layouts.emplace(entry.key(), std::move(layout));
+    }
+    return layouts;
+}
+
+static string Script(Json const & value)
+{
+    return value.is_null() ? "0" : Symbol(value, "EventScript_");
+}
+
+static void CompileTerrain(Layouts const & layouts, string const & source, string const & region)
+{
+    Json terrain = ReadJson(source);
+    int width = 0;
+    int height = 0;
+    for (auto const & entry : layouts) {
+        auto const & layout = entry.second;
+        if (layout.at("terrain").is_null() || "data/maps/" + layout.at("terrain").get<string>() != source)
+            continue;
+        if (width && (layout.at("width") != width || layout.at("height") != height))
+            throw std::runtime_error("shared terrain has incompatible dimensions in " + entry.first);
+        width = layout.at("width");
+        height = layout.at("height");
+    }
+    if (!width)
+        throw std::runtime_error("terrain has no registered layout");
+
+    auto const & attributes = terrain.at("attributes");
+    if (!attributes.is_array() || attributes.empty() || attributes.size() > 256)
+        throw std::runtime_error("expected 1 to 256 terrain attributes");
+    std::cout << "FieldRenderTileAttributes const " << Symbol(terrain.at("attributesSymbol"), "g") << "[] = {\n";
+    for (auto const & field : attributes) {
+        std::cout << std::boolalpha << "    { { " << field.at("blocksMovement").get<bool>()
+                  << ", " << field.at("water").get<bool>() << ", " << Script(field.at("step"))
+                  << ", " << Script(field.at("interact")) << " } },\n";
+    }
+    std::cout << "};\n\n";
+
+    string file = terrain.at("grid").get<string>();
+    if (terrain.contains("regionalGrids") && terrain.at("regionalGrids").contains(region))
+        file = terrain.at("regionalGrids").at(region).get<string>();
+    if (!std::regex_match(file, std::regex("[a-zA-Z0-9_.-]+[.]bin")))
+        throw std::runtime_error("expected a local terrain grid filename");
+    string path = source.substr(0, source.rfind('/') + 1) + file;
+    std::ifstream input(path, std::ios::binary);
+    if (!input)
+        throw std::runtime_error("cannot open " + path);
+    string grid((std::istreambuf_iterator<char>(input)), {});
+    if (grid.size() != static_cast<size_t>(width * height))
+        throw std::runtime_error(path + ": grid size does not match layout");
+    std::cout << "u8 const " << Symbol(terrain.at("gridSymbol"), "g") << "[][" << width << "] ALIGN(4) = {\n";
+    for (int y = 0; y < height; ++y) {
+        std::cout << "    { ";
+        for (int x = 0; x < width; ++x) {
+            unsigned id = static_cast<unsigned char>(grid[y * width + x]);
+            if (id >= attributes.size())
+                throw std::runtime_error(path + ": invalid attribute at " + std::to_string(x) + ", " + std::to_string(y));
+            std::cout << id << (x + 1 == width ? " },\n" : ", ");
+        }
+    }
+    std::cout << "};\n";
+}
+
+static string Resource(Json const & value)
+{
+    return value.is_null() ? "nullptr" : Symbol(value, "g");
+}
+
+static void WriteLayout(Json const & layout)
+{
+    auto const & palettes = layout.at("palettes");
+    auto const & layers = layout.at("layers");
+    if (!palettes.is_array() || palettes.size() != 2 || !layers.is_array() || layers.size() != 3)
+        throw std::runtime_error("expected two palette slots and three layers");
+    string attributes = "nullptr";
+    string grid = "nullptr";
+    if (!layout.at("terrain").is_null()) {
+        string path = layout.at("terrain").get<string>();
+        static const std::regex terrainPath("[a-zA-Z0-9_-]+/(layouts/[a-zA-Z0-9_-]+/)?terrain[.]json");
+        if (!std::regex_match(path, terrainPath))
+            throw std::runtime_error("invalid terrain path: " + path);
+        Json terrain = ReadJson("data/maps/" + path);
+        attributes = Symbol(terrain.at("attributesSymbol"), "g");
+        grid = Symbol(terrain.at("gridSymbol"), "g");
+    }
+    std::cout << "    {\n"
+              << "        " << Symbol(layout.at("tiles"), "g") << ",\n"
+              << "        { " << Resource(palettes[0]) << ", " << Resource(palettes[1]) << " },\n"
+              << "        { " << Resource(layers[0]) << ", " << Resource(layers[1]) << ", " << Resource(layers[2]) << " },\n"
+              << "        " << attributes << ",\n"
+              << "        " << grid << ",\n"
+              << "        " << layout.at("width") << ", " << layout.at("height") << ", "
+              << Symbol(layout.at("environment"), "MAP_ENVIRONMENT_") << ", { 0, 0, 0 },\n"
+              << "    },\n";
+}
+
+static void CompileLayouts(Layouts const & layouts)
+{
+    std::ifstream input("include/map_selection.h");
+    std::regex id(R"(^\s*(MAP_DATA_\w+)\s*=\s*(\d+)\s*,)");
+    std::map<unsigned long, string> order;
+    std::set<string> names;
+    string line;
+    std::smatch match;
+    while (std::getline(input, line)) {
+        if (!std::regex_search(line, match, id))
+            continue;
+        string name = match[1];
+        if (!names.insert(name).second || !order.emplace(std::stoul(match[2]), name).second)
+            throw std::runtime_error("duplicate layout ID: " + name);
+    }
+    for (auto const & entry : layouts)
+        if (!names.count(entry.first))
+            throw std::runtime_error("missing layout ID in include/map_selection.h: " + entry.first);
+    unsigned long next = 0;
+    for (auto const & entry : order) {
+        if (entry.first != next++)
+            throw std::runtime_error("gap in layout IDs before " + entry.second);
+        if (!layouts.count(entry.second))
+            throw std::runtime_error("unregistered layout: " + entry.second);
+        WriteLayout(layouts.at(entry.second));
+    }
+}
+
+static void CompileLocations(Layouts const & layouts)
+{
+    Json locations = ReadJson("data/maps/registry.json").at("locations");
+    if (!locations.is_array() || locations.empty())
+        throw std::runtime_error("expected a nonempty locations array");
+
+    std::set<string> maps;
+    string pending;
+    for (string path : locations) {
+        if (!std::regex_match(path, std::regex("[a-zA-Z0-9_-]+/map[.]json")))
+            throw std::runtime_error("invalid location path: " + path);
+        Json location = ReadJson("data/maps/" + path);
+        string map = Symbol(location.at("map"), "MAP_");
+        if (!maps.insert(map).second)
+            throw std::runtime_error("duplicate location: " + map);
+
+        auto resolve = [&](Json const & value) {
+            string name = Symbol(value, "MAP_DATA_");
+            if (!layouts.count(name))
+                throw std::runtime_error(map + ": unknown layout " + name);
+            return name;
+        };
+        string normal = resolve(location.at("layout"));
+        bool seasonal = location.contains("winter");
+        bool upgraded = location.contains("upgrade");
+        if ((seasonal && upgraded) || upgraded != location.contains("levels"))
+            throw std::runtime_error(path + ": inconsistent layout variants");
+
+        // Adjacent locations can share one return, as on the summit.
+        if (!pending.empty() && (seasonal || upgraded || pending != normal))
+            std::cout << "        return " << pending << ";\n";
+        pending.clear();
+        std::cout << "    case " << map << ":\n";
+        if (seasonal) {
+            string winter = resolve(location.at("winter"));
+            std::cout << "        return season != SEASON_WINTER ? " << normal << " : " << winter << ";\n";
+        } else if (upgraded) {
+            string selector = location.at("upgrade").get<string>();
+            if (selector != "house" && selector != "barn" && selector != "coop")
+                throw std::runtime_error(path + ": unknown upgrade type " + selector);
+            auto const & levels = location.at("levels");
+            if (!levels.is_object() || levels.empty())
+                throw std::runtime_error(path + ": expected numbered upgrades");
+            std::cout << "        switch (" << selector << ") {\n"
+                      << "        case 0: return " << normal << ";\n";
+            for (size_t i = 1; i <= levels.size(); ++i)
+                std::cout << "        case " << i << ": return " << resolve(levels.at(std::to_string(i))) << ";\n";
+            std::cout << "        }\n        break;\n";
+        } else {
+            pending = normal;
+        }
+    }
+    if (!pending.empty())
+        std::cout << "        return " << pending << ";\n";
+}
+
+static void CheckLayout(Layouts const & layouts, string const & name, int right, int bottom)
+{
+    if (!layouts.count(name))
+        throw std::runtime_error("unknown door layout: " + name);
+    auto const & layout = layouts.at(name);
+    if (right > layout.at("width") || bottom > layout.at("height"))
+        throw std::runtime_error("door extends outside " + name);
+}
+
+static void WriteTilemaps(string const & directory, string const & id, Json const & door, int cells)
+{
+    string closed = Tilemap(directory, door.at("closed"), cells);
+    string open = Tilemap(directory, door.at("open"), cells);
+    std::cout << "#define " << id << "_CLOSED_MAP \"" << closed << "\"\n"
+              << "#define " << id << "_OPEN_MAP \"" << open << "\"\n";
+}
+
+static void CompileDoor(string const & path, Layouts const & layouts, std::set<string> & ids)
+{
+    Json door = ReadJson(path);
+    string id = Symbol(door.at("door"), "DOOR_");
+    if (!ids.insert(id).second)
+        throw std::runtime_error("duplicate door: " + id);
+    string layout = Symbol(door.at("layout"), "MAP_DATA_");
+    string directory = path.substr(0, path.rfind('/') + 1);
+    auto const & origin = door.at("originTiles");
+    auto const & size = door.at("sizeTiles");
+    if (!origin.is_array() || origin.size() != 2 || !size.is_array() || size.size() != 2)
+        throw std::runtime_error("originTiles and sizeTiles must be pairs");
+    int x = TileValue(origin.at(0), 0, 255);
+    int y = TileValue(origin.at(1), 0, 255);
+    int width = TileValue(size.at(0), 1, 255);
+    int height = TileValue(size.at(1), 1, 255);
+    CheckLayout(layouts, layout, x + width, y + height);
+    int layer = TileValue(door.at("layer"), 0, 2);
+    auto const & closed = door.at("closed");
+    auto const & open = door.at("open");
+    bool blocked = closed.at("terrain") == "blocked";
+    bool clear = open.at("terrain") == "clear";
+    if ((!blocked && closed.at("terrain") != "preserve") || (!clear && open.at("terrain") != "preserve"))
+        throw std::runtime_error("unknown door terrain operation");
+    if (blocked != closed.contains("interact") || open.contains("interact"))
+        throw std::runtime_error("only blocked doors require an interaction script");
+
+    // A null terrain pointer preserves the underlying terrain. Clearing it
+    // instead draws from the shared fifteen-cell zero grid.
+    int cells = width * height;
+    if (clear && cells > 15)
+        throw std::runtime_error("door exceeds the shared 15-cell clear patch");
+    if (blocked)
+        std::cout << "#define " << id << "_INTERACT " << Symbol(closed.at("interact"), "EventScript_") << '\n';
+    std::cout << "#define " << id << "_ORIGIN " << x << ", " << y << '\n'
+              << "#define " << id << "_SIZE " << width << ", " << height << '\n'
+              << "#define " << id << "_CELLS " << cells << '\n'
+              << "#define " << id << "_OPEN_TERRAIN "
+              << (clear ? "gFieldRenderClearTileAttributes, gFieldRenderClearPatchIndices[0]" : "nullptr, nullptr") << '\n'
+              << "#define " << id << "_LAYERS(map) { ";
+    for (int i = 0; i < 3; ++i)
+        std::cout << (i == layer ? "map" : "nullptr") << (i == 2 ? " }\n" : ", ");
+    WriteTilemaps(directory, id, door, cells);
+    if (door.contains("winter")) {
+        auto const & winter = door.at("winter");
+        CheckLayout(layouts, Symbol(winter.at("layout"), "MAP_DATA_"), x + width, y + height);
+        for (auto state : {"closed", "open"}) {
+            if (winter.at(state).at("terrain") != "preserve" || winter.at(state).contains("interact"))
+                throw std::runtime_error("winter overlays only replace graphics");
+        }
+        WriteTilemaps(directory, id + "_WINTER", winter, cells);
+    }
+}
+
+int main(int argc, char ** argv)
+{
+    string source = "data/maps/registry.json";
+    try {
+        Layouts layouts = ReadLayouts();
+        if (argc == 2 && string(argv[1]) == "layouts") {
+            CompileLayouts(layouts);
+        } else if (argc == 2 && string(argv[1]) == "locations") {
+            CompileLocations(layouts);
+        } else if (argc == 4 && string(argv[1]) == "terrain") {
+            source = argv[2];
+            CompileTerrain(layouts, source, argv[3]);
+        } else {
+            std::set<string> ids;
+            for (int i = 1; i < argc; ++i) {
+                source = argv[i];
+                CompileDoor(source, layouts, ids);
+            }
+        }
+    } catch (std::exception const & error) {
+        std::cerr << source << ": " << error.what() << '\n';
+        return 1;
+    }
+}

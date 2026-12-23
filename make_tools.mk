@@ -13,6 +13,7 @@ GFX_TOOL := $(GFX_TOOL_DIR)/gbagfx$(EXE)
 FOMT_LZ_TOOL_DIR := tools/fomt-lz
 FOMT_LZ_TOOL := $(FOMT_LZ_TOOL_DIR)/fomt-lz$(EXE)
 GFX_TOOL_SOURCES := $(wildcard $(GFX_TOOL_DIR)/*.c $(GFX_TOOL_DIR)/*.h) $(GFX_TOOL_DIR)/Makefile
+MAPCOMPILER := tools/mapcompiler/mapcompiler$(EXE)
 SCANINC_DIR := tools/scaninc
 SCANINC := $(SCANINC_DIR)/scaninc$(EXE)
 SCANINC_SOURCES := $(wildcard $(SCANINC_DIR)/*.cpp $(SCANINC_DIR)/*.h) $(SCANINC_DIR)/Makefile
@@ -43,6 +44,9 @@ $(TEXT_TOOLS): $(TEXT_TOOL_DIR)/fomt_text.cpp $(TEXT_TOOL_DIR)/fomt_preproc.cpp 
 
 $(GBAFIX): $(GBAFIX_DIR)/gbafix.c $(GBAFIX_DIR)/Makefile
 	@$(MAKE) -C $(GBAFIX_DIR) $(notdir $@)
+
+$(MAPCOMPILER): tools/mapcompiler/mapcompiler.cpp tools/mapcompiler/nlohmann/json.hpp tools/mapcompiler/Makefile
+	@$(MAKE) -C tools/mapcompiler $(notdir $@)
 
 $(SCANINC): $(SCANINC_SOURCES)
 	@$(MAKE) -C $(SCANINC_DIR) $(notdir $@)

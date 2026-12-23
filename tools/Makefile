@@ -5,7 +5,7 @@ ifeq ($(OS),Windows_NT)
 EXE := .exe
 endif
 
-TOOL_DIRS := fomt-lz fontpad gbafix gbagfx fomtscript mid2agb oam_pack progress scaninc textproc wav2agb
+TOOL_DIRS := fomt-lz fontpad gbafix gbagfx fomtscript mapcompiler mid2agb oam_pack progress scaninc textproc wav2agb
 CLEAN_DIRS := $(addprefix clean-,$(TOOL_DIRS))
 
 .PHONY: all clean $(TOOL_DIRS) $(CLEAN_DIRS)
