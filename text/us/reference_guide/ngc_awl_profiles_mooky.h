@@ -1,0 +1,16 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesMooky = {
+    "Introducing Mooky",
+    "A strange being who appears",
+    "once in a while from the ",
+    "forest. ",
+    "<311>",
+    "",
+    "He doesn't speak, but ",
+    "somehow manages to ",
+    "communicate. ",
+    "<312>",
+    "He was probably once human,",
+    "but was transformed by ",
+    "long life in the forest.",
+    nullptr,
+};

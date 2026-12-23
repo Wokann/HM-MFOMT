@@ -1,0 +1,17 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesVan = {
+    "Introducing Van",
+    "Van is a merchant who comes",
+    "to Forget-me-not Valley",
+    "regularly. ",
+    "<301>",
+    "",
+    "He always has many rare ",
+    "objects, and is willing to ",
+    "bargain to a good price. ",
+    "<302>",
+    "He comes to Mineral Town ",
+    "once in a while. It's not",
+    "clear if he's Won's ",
+    "friend or rival. ",
+    nullptr,
+};

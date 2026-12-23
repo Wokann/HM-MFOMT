@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_NewYearCardPoultryFarmPlayerAndRickLillia = {
+    "にわとりりあからの年賀状　　",
+    "",
+    "<p>さん、リック、",
+    "あけましておめでとう。",
+    "正月は１度くらい、",
+    "遊びに帰ってきて下さい。",
+    "",
+    "ポプリもいなくて一人で",
+    "ちょっとさみしいの～",
+    "",
+    "　　『にわとりりあ』",
+    "　　　　　　　　　　　リリア",
+    nullptr,
+};

@@ -1,0 +1,18 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesRock = {
+    "Introducing Rock",
+    "",
+    "Tim and Ruby's son.",
+    "He lives in the Lobby of",
+    "the Inn.",
+    "<211>",
+    "",
+    "He has no job, just spends",
+    "all day loafing around.",
+    "<212>",
+    "",
+    "He's very relaxed, and ",
+    "doesn't have much ",
+    "ambition, but his parents",
+    "don't seem to mind. ",
+    nullptr,
+};

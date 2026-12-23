@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_KaiSeasideLodge = {
+    "Kai's Seaside Lodge",
+    "·Kai makes great food,",
+    " but no takeout.",
+    "",
+    "·Only open during Summer.",
+    "",
+    "·Store Hours:",
+    " Morning: 11AM-1PM",
+    " Night: 5PM-7PM",
+    "",
+    "·Closed:",
+    " Sundays",
+    nullptr,
+};

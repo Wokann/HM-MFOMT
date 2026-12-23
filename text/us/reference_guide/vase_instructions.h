@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_VaseInstructions = {
+    "Using the Vase",
+    "Investigate the Vase while ",
+    "holding flowers to put them",
+    "in the Vase.",
+    "If there are already ",
+    "flowers in the Vase, the",
+    "old flowers will be ",
+    "thrown out first.",
+    "Once you put flowers in",
+    "the Vase, you cannot",
+    "take them back out",
+    "and use them again.",
+    nullptr,
+};

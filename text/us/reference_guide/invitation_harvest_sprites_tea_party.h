@@ -1,0 +1,16 @@
+ReferenceGuide gReferenceGuide_InvitationHarvestSpritesTeaParty = {
+    "Invitation from the H.S.",
+    "",
+    "Spring is the season of",
+    "Tea Parties, budum!",
+    "You are hereby invited",
+    "to ours, budum.",
+    "",
+    "Please bring this ",
+    "Invitation when you come",
+    "to our house, budum.",
+    "",
+    "The time is AM10-PM5.",
+    "We'll be waiting, budum!",
+    nullptr,
+};

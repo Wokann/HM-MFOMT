@@ -1,0 +1,17 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesRuby = {
+    "Introducing Ruby",
+    "Tim's wife Ruby is renowned",
+    "as a famous chef.",
+    "<191>",
+    "",
+    "She takes trips to research",
+    "new cuisine. Sometimes she",
+    "even comes to Mineral Town.",
+    "<192>",
+    "",
+    "She fell in love with Tim",
+    "on her travels, and found",
+    "she couldn't leave ",
+    "his side.",
+    nullptr,
+};

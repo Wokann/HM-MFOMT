@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesNic = {
+    "Introducing Nic",
+    "One of the Harvest Sprites",
+    "<341>",
+    "",
+    "He sends information about",
+    "Forget-me-not Valley to his ",
+    "friends in Mineral Town.",
+    "<342>",
+    "",
+    "He likes wearing blue.",
+    "He's the youngest, so is",
+    "very spoiled. ",
+    nullptr,
+};

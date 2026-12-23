@@ -1,0 +1,17 @@
+ReferenceGuide gReferenceGuide_InvitationFromGray = {
+    "Invitation form Gray",
+    "Ummm, I guess tomorrow is",
+    "the Starry Night Festival.",
+    "I heard the stars are the",
+    "most beautiful tomorrow",
+    "night. I was wondering if",
+    "we can have a party at",
+    "your place. Of course my",
+    "Grandpa is coming too...",
+    "If it's okay, can you",
+    "come to the shop at 6PM",
+    "to help us bring the",
+    "feast?",
+    "                    Gray",
+    nullptr,
+};
