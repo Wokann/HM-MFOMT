@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/songs.h"
 #include "frisbee_scoreboard.hh"
 #include "game_state.hh"
@@ -186,6 +187,9 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                 // Keep the renderer's address separate from the DMA source across the glyph loop.
                 u32 glyph_offset = offsetof(ScoreboardDisplayBuffers, rank_glyph.tiles);
                 for (; glyph <= 12; glyph++) {
+#ifdef UNIFY_REGIONS
+                    work.rank_glyph.Clear();
+#endif
                     u32 character = gFrisbeeScoreboardCharacterCodes[glyph];
                     u32 glyph_foreground = 1;
                     UiTextTileDimensions size(RankGlyphWidth, 2);

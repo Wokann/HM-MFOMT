@@ -1,6 +1,7 @@
 #ifndef HORSE_RACE_HH
 #define HORSE_RACE_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "hardware_context.hh"
@@ -37,7 +38,7 @@ extern u8 const gHorseRaceContestantBoostProbabilities[][4];
 #include "horse_race_medal_exchange.hh"
 
 extern char const gText_HorseRace_BuyTicketDeclined[];
-#if defined(REGION_US)
+#if defined(UNIFY_REGIONS) || defined(REGION_US)
 extern char const gText_HorseRace_DeclineBet[];
 extern char const gText_HorseRace_AcceptBet[];
 #endif
@@ -47,7 +48,7 @@ extern char const gText_HorseRace_ComeAgain[];
 extern char const gText_HorseRace_TakeYourTime[];
 extern char const gText_HorseRace_TicketPurchaseConfirmation[];
 extern char const gText_HorseRace_TicketPurchaseApproval[];
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_HorseRace_TicketPurchaseApproval_2[];
 #endif
 extern char const gText_HorseRace_ChangeMind[];
@@ -260,9 +261,9 @@ struct HorseRaceCore : HardwareContext {
     ObjTileCollectionEntry tiles_650;
     HorseRaceContestantTiles contestant_tiles[4];
     HorseRaceDustPoint dust_points[32];
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     HorseRaceGlyph glyphs[48];
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     HorseRaceGlyph glyphs[148];
 #endif
     i16 glyph_count;

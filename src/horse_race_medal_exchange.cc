@@ -376,6 +376,9 @@ void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes)); ++index)
     {
         u32 character = gHorseRacePrizeExchangeCharacterCodes[index];
+#ifdef UNIFY_REGIONS
+        glyph.Clear();
+#endif
         glyph.DrawCharacterExt(0, 0, character, 0, 1);
         u32 tile = core->glyph_tiles.GetTileIndex() + index * UiMenuGlyphCell::TileCount;
         CopyHardwareDma3(glyph.TileData(), OBJ_VRAM_TILES[tile], sizeof(glyph.tiles));
@@ -469,7 +472,7 @@ void AppendHorseRacePrizeNumber(HorseRaceMedalExchangeCore * core, i32 x, i32 y,
         value -= digit * divisor;
         divisor /= 10;
     }
-#if defined(BUGFIX) && defined(REGION_US)
+#if defined(BUGFIX) && defined(LANGUAGE_US)
     // Blank unit sprites can push the English prize list past its 48 entries.
     if (suffix != 0 && gHorseRacePrizeExchangeCharacterCodes[suffix] != ' ')
 #else

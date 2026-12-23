@@ -1,4 +1,5 @@
 #include "graphics/archives/festival_chicken_round_label/layout.h"
+#include "config.h"
 #include "constants/animations.h"
 #include "constants/characters.h"
 #include "constants/songs.h"
@@ -2258,9 +2259,9 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 SetUiWindowPromptChoices(core->ui_state.Get(),
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion,
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes,
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
                     gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes,
-#elif defined(REGION_US)
+#elif defined(UNIFY_REGIONS) || defined(REGION_US)
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain,
 #endif
                     nullptr, nullptr, nullptr);

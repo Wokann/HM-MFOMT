@@ -1,5 +1,6 @@
 #include "farm_status_graphics.h"
 #include "decimal_text.hh"
+#include "config.h"
 #include "horse_race.hh"
 #include "player_outfit_palettes.h"
 #include "constants/animations.h"
@@ -774,9 +775,9 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
             {
             case 2:
                 ShowUiTwoChoicePrompt(core->ui_state.Get(), gText_HorseRace_BuyTicketDeclined,
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
                     gText_HorseRace_Yes, gText_HorseRace_No, &core->text_variables);
-#elif defined(REGION_US)
+#elif defined(UNIFY_REGIONS) || defined(REGION_US)
                     gText_HorseRace_DeclineBet, gText_HorseRace_AcceptBet, &core->text_variables);
 #endif
                 core->dialogue_state = 4;
@@ -796,7 +797,7 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 if (!core->player_competes_this_round)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
                 else
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval_2, &core->text_variables);
 #elif defined(REGION_US)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
@@ -920,6 +921,9 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRaceTicketCharacterCodes)); ++index)
     {
         u32 character = gHorseRaceTicketCharacterCodes[index];
+#ifdef UNIFY_REGIONS
+        glyph.Clear();
+#endif
         glyph.DrawCharacterExt(0, 0, character, 0, 1);
         u32 tile = core->tiles_610.GetTileIndex() +
             index * UiMenuGlyphCell::TileCount;
@@ -1043,9 +1047,9 @@ extern "C" void BuildHorseRaceTicketGlyphs(HorseRaceCore * core, i32 payout)
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(core->runners)); ++index, ++runner)
     {
         i32 y = 48 + index * 16;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         AppendHorseRaceNumber(core, 136, y, 2, runner->odds, 2, RACE_ODDS_UNIT);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         AppendHorseRaceGlyph(core, 136, y, RACE_ODDS_UNIT, 2);
         AppendHorseRaceNumber(core, 144, y, 2, runner->odds, 2, RACE_MEDAL_UNIT);
 #endif
@@ -1152,7 +1156,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         if (core->glyphs[core->glyph_count].glyph_index != RACE_TICKET_ICON)
         {
             attributes.palette_bank = core->palette_618.GetIndex();
-#if defined(REGION_US)
+#if defined(LANGUAGE_US)
             attributes.shape = ST_OAM_V_RECTANGLE;
             attributes.size = ST_OAM_SIZE_0;
 #endif
@@ -1160,7 +1164,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         else
         {
             attributes.palette_bank = core->palette_620.GetIndex();
-#if defined(REGION_US)
+#if defined(LANGUAGE_US)
             attributes.shape = ST_OAM_SQUARE;
             attributes.size = ST_OAM_SIZE_1;
 #endif

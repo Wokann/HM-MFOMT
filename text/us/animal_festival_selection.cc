@@ -86,9 +86,19 @@ char const gText_AnimalContest_ShornSheepIneligible[] =
     "Shorn Sheep can't enter.\r\n"
     "Please select another.{Press}";
 
-char const gText_AnimalContest_EntryAccepted[] =
+char const gText_AnimalContest_ChickenEntryAccepted[] =
     "It's a deal, then. I'll\r\n"
     "take that one.{Press}";
+
+#ifdef UNIFY_REGIONS
+char const gText_AnimalContest_CowEntryAccepted[] =
+    "It's a deal, then. I'll\r\n"
+    "take that one.{Press}";
+
+char const gText_AnimalContest_SheepEntryAccepted[] =
+    "It's a deal, then. I'll\r\n"
+    "take that one.{Press}";
+#endif
 
 char const gText_AnimalContest_ChickenSelectionPrompt[] =
     "In that case, select a \r\n"
@@ -102,8 +112,13 @@ char const gText_AnimalContest_SheepSelectionPrompt[] =
     "In that case, select a \r\n"
     "Sheep to enter.{Press}";
 
-char const gText_AnimalContest_EntryDeclinedQuestion[] =
+char const gText_AnimalContest_ChickenEntryDeclinedQuestion[] =
     "So you don't want to enter?";
+
+#ifdef UNIFY_REGIONS
+char const gText_AnimalContest_LivestockEntryDeclinedQuestion[] =
+    "So you don't want to enter?";
+#endif
 
 char const gText_AnimalContest_ChickenEntryDeclinedResponse[] =
     "Alright. Think about\r\n"

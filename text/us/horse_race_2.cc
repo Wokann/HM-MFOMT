@@ -1,3 +1,4 @@
+#include "config.h"
 #include "horse_race.hh"
 
 char const gText_HorseRace_BuyTicketDeclined[] =
@@ -30,6 +31,13 @@ char const gText_HorseRace_TicketPurchaseApproval[] =
     "\p"
     "Here you go.\r\n"
     "Best of luck to you!{Press}";
+
+#ifdef UNIFY_REGIONS
+char const gText_HorseRace_TicketPurchaseApproval_2[] =
+    "\p"
+    "Here you go.\r\n"
+    "Best of luck to you!{Press}";
+#endif
 
 char const gText_HorseRace_ChangeMind[] =
     "\p"

@@ -4,6 +4,7 @@
 #include "constants/songs.h"
 #include "farm_status_graphics.h"
 #include "animal_festival_selection.hh"
+#include "config.h"
 #include "obj_palette_collection.hh"
 #include "game_scene_return.hh"
 #include "game_state.hh"
@@ -96,9 +97,9 @@ static inline void AddFestivalSlot(FestivalSelectionAnimalSlots * list, u32 inde
     }
 }
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 enum { CONDITION_WIDTH = 6, SEASON_WIDTH = 2, DIGIT_WIDTH = 2 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 enum { CONDITION_WIDTH = 8, SEASON_WIDTH = 6, DIGIT_WIDTH = 1 };
 #endif
 
@@ -348,6 +349,9 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     for (i32 digit = 0; digit <= 9; ++digit) {
         u32 glyph = gAnimalStatusScreenDigitGlyphs[digit];
         UiTextTileDimensions size(DIGIT_WIDTH, 2);
+#ifdef UNIFY_REGIONS
+        memset(tiles, 0, sizeof(tiles));
+#endif
         DrawFestivalDigit(reinterpret_cast<u32 const &>(size), tiles, glyph, 0, 1);
         CopyHardwareDma3(tiles, BG_VRAM_TILES[DIGIT_TILE + digit * DIGIT_WIDTH * 2], sizeof(tiles));
     }
@@ -356,6 +360,16 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     KeepFestivalTemporaries<53, true>();
     i32 tile_offset = 0;
     condition_tiles[0] = tile_offset + 32;
+#ifdef UNIFY_REGIONS
+    // The original labels rely on trailing spaces to overwrite the whole row.
+    core->unhappy_label.Clear();
+    core->spring_label.Clear();
+    core->summer_label.Clear();
+    core->autumn_label.Clear();
+    core->winter_label.Clear();
+    core->age_label.Clear();
+    core->day_label.Clear();
+#endif
     core->healthy_label.Clear();
     core->healthy_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Healthy, 0, 1);
     QueueFestivalLabel<true>(GetHardwareDmaQueue(&core->state), core->healthy_label, condition_tiles[0]);
@@ -817,14 +831,13 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         case FESTIVAL_SELECTION_CONFIRM_ANIMAL: {
             if (response != 3)
                 break;
-#if defined(REGION_JP)
             char const * const chicken_accepted = gText_AnimalContest_ChickenEntryAccepted;
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             char const * const cow_accepted = gText_AnimalContest_CowEntryAccepted;
             char const * const sheep_accepted = gText_AnimalContest_SheepEntryAccepted;
 #elif defined(REGION_US)
-            char const * const chicken_accepted = gText_AnimalContest_EntryAccepted;
-            char const * const cow_accepted = gText_AnimalContest_EntryAccepted;
-            char const * const sheep_accepted = gText_AnimalContest_EntryAccepted;
+            char const * const cow_accepted = gText_AnimalContest_ChickenEntryAccepted;
+            char const * const sheep_accepted = gText_AnimalContest_ChickenEntryAccepted;
 #endif
             switch (core->kind) {
             case FESTIVAL_ANIMAL_CHICKEN:
@@ -869,12 +882,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         case FESTIVAL_SELECTION_ASK_TO_CANCEL: {
             if (response != 3)
                 break;
-#if defined(REGION_JP)
             char const * const chicken_question = gText_AnimalContest_ChickenEntryDeclinedQuestion;
+#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
             char const * const livestock_question = gText_AnimalContest_LivestockEntryDeclinedQuestion;
-#elif defined(REGION_US)
-            char const * const chicken_question = gText_AnimalContest_EntryDeclinedQuestion;
-            char const * const livestock_question = gText_AnimalContest_EntryDeclinedQuestion;
+#elif defined(LANGUAGE_US)
+            char const * const livestock_question = gText_AnimalContest_ChickenEntryDeclinedQuestion;
 #endif
             switch (core->kind) {
             case FESTIVAL_ANIMAL_CHICKEN:

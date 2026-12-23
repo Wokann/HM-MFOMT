@@ -1,6 +1,7 @@
 #ifndef ANIMAL_FESTIVAL_SELECTION_HH
 #define ANIMAL_FESTIVAL_SELECTION_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "constants/festivals.h"
 
@@ -38,15 +39,12 @@ extern char const gText_AnimalContest_SheepSelectionPrompt[];
 extern char const gText_AnimalContest_ChickenEntryDeclinedResponse[];
 extern char const gText_AnimalContest_LivestockEntryDeclinedResponse[];
 
-#if defined(REGION_JP)
 extern char const gText_AnimalContest_ChickenEntryAccepted[];
+extern char const gText_AnimalContest_ChickenEntryDeclinedQuestion[];
+#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
 extern char const gText_AnimalContest_CowEntryAccepted[];
 extern char const gText_AnimalContest_SheepEntryAccepted[];
-extern char const gText_AnimalContest_ChickenEntryDeclinedQuestion[];
 extern char const gText_AnimalContest_LivestockEntryDeclinedQuestion[];
-#elif defined(REGION_US)
-extern char const gText_AnimalContest_EntryAccepted[];
-extern char const gText_AnimalContest_EntryDeclinedQuestion[];
 #endif
 
 struct GameStateSaveImage;
@@ -189,7 +187,7 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     FestivalSelectionCursor cursor;
     UiStateOwner ui;
     FestivalSelectionEligibility eligibility;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<6> healthy_label;
     UiTextTileBuffer<6> unhappy_label;
     UiTextTileBuffer<6> sick_label;
@@ -199,7 +197,7 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     UiTextTileBuffer<2> winter_label;
     UiTextTileBuffer<2> age_label;
     UiTextTileBuffer<2> day_label;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     UiTextTileBuffer<8> healthy_label;
     UiTextTileBuffer<8> unhappy_label;
     UiTextTileBuffer<8> sick_label;
