@@ -2469,16 +2469,16 @@ extern "C" void UpdatePlayerFootstepEffect(PlayerSpriteController & controller)
     switch (facing) {
     case FACING_DOWN:
     default:
-        animation = step + 0x674;
+        animation = step + ANIMATION_PLAYER_FOOTPRINT_DOWN_0;
         break;
     case FACING_UP:
-        animation = step + 0x676;
+        animation = step + ANIMATION_PLAYER_FOOTPRINT_UP_0;
         break;
     case FACING_LEFT:
-        animation = step + 0x678;
+        animation = step + ANIMATION_PLAYER_FOOTPRINT_LEFT_0;
         break;
     case FACING_RIGHT:
-        animation = step + 0x67A;
+        animation = step + ANIMATION_PLAYER_FOOTPRINT_RIGHT_0;
         break;
     }
     slot.sprite.SetAnimation(animation);
