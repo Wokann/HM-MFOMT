@@ -37,8 +37,8 @@ void EventScript_0889_FamilyEvent_Won_SpouseBirthdayDinner(void)
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(123), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_PANCAKES));
-    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(124), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_MILK_G));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(123), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_PANCAKES));
+    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(124), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_MILK_G));
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_WON, EventScript_0891_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice);

@@ -5307,37 +5307,15 @@ Bool AdvanceCursedToolEquippedDays(ItemToolId tool_id);
  */
 Bool TryRemoveCursedToolAtChurch(ItemToolId tool_id);
 
-/*
- * Creates a temporary event icon in an event-local scene slot. Coordinates
- * use the current map's local pixel space, like entity placement and camera
- * movement; layer selects the two-bit OBJ display priority (0 is highest,
- * 3 lowest relative to backgrounds; it is not a map-layer ID), and icon_id may
- * be supplied by GetFoodIconId() or as an original numeric engine icon ID.
- * Scripts may keep several slots alive simultaneously, so slot is an
- * event-local handle rather than an icon ID. This coordinate interpretation
- * is independently supported by all four script sets: family scenes place
- * actors near (292, 84) and (327, 114), then create table-food icons at
- * (288, 122/123) and (304, 124). X=288 and X=304 also exceed the GBA's
- * 240-pixel display width, ruling out fixed visible-screen coordinates.
- * Parameters: slot selects EVENT_ICON_SLOT_*; x and y are current-map local
- * coordinates; layer is EVENT_ICON_LAYER_*; icon_id is an engine icon ID.
- *
- * 在带编号的场景槽中创建临时事件图标。x、y 与实体定位及镜头移动一样，使用
- * 当前地图的局部像素坐标；layer 选择两位 OBJ 显示优先级（相对背景 0 最高、
- * 3 最低，不是地图层 ID）；icon_id 可由 GetFoodIconId()
- * 提供，也可使用原始引擎图标数字 ID。
- * 脚本可以同时保留多个槽，因此 slot 是事件局部句柄，而不是图标 ID。
- * 四套脚本提供了相互独立的坐标证据：家庭场景先把人物放在 (292, 84) 与
- * (327, 114) 附近，再把餐桌食物图标创建于 (288, 122/123) 和 (304, 124)。
- * X=288、304 也超过 GBA 画面宽度 240，因此不可能是固定可见屏幕坐标。
- * 参数：slot 选择 EVENT_ICON_SLOT_*；x、y 是当前地图局部坐标；layer 为
- * EVENT_ICON_LAYER_*；icon_id 为引擎图标 ID。
- */
+/* Display an icon at map pixel coordinates with the given OBJ priority.
+ * RemoveEventIcon uses the same slot. GetFoodIconId supplies food icons.
+ * 在当前地图的像素坐标处按指定精灵优先级显示图标。
+ * RemoveEventIcon 使用相同槽号，食物图标由 GetFoodIconId 提供。 */
 void CreateEventIcon(
     EventIconSlot slot,
     MapSpaceX x,
     MapSpaceY y,
-    EventIconLayer layer,
+    EventIconPriority priority,
     int icon_id);
 
 /*

@@ -17,12 +17,17 @@ struct GameSceneControllerActorRecord {
 // Six event-local icon slots, in map-local pixels rather than screen pixels.
 // Native creation stores layer & 3 and a u16 icon ID; neither entry checks slots.
 // Construction initializes only state and location, preserving all other bits.
+enum EventIconState {
+    EVENT_ICON_INACTIVE = 0,
+    EVENT_ICON_ACTIVE = 1,
+};
+
 struct GameSceneEventIconRecord {
     u32 State() const { return state; }
     GameSceneEventIconRecord();
 
     u8 state : 2;
-    u8 layer : 2;
+    u8 priority : 2;
     u8 : 4;
     Location location;
     u16 icon_id;

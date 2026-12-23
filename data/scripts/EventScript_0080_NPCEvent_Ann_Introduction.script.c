@@ -119,8 +119,8 @@ void EventScript_0080_NPCEvent_Ann_Introduction(void)
             SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
             SetEntityPosition(ENTITY_DOUG, X(216), Y(144), FACING_LEFT);
             SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
-            CreateEventIcon(EVENT_ICON_SLOT_0, X(176), Y(152), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_APPLE_PIE));
-            CreateEventIcon(EVENT_ICON_SLOT_1, X(192), Y(152), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_GRAPE_JUICE));
+            CreateEventIcon(EVENT_ICON_SLOT_0, X(176), Y(152), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_APPLE_PIE));
+            CreateEventIcon(EVENT_ICON_SLOT_1, X(192), Y(152), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_GRAPE_JUICE));
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);

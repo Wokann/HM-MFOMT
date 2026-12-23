@@ -36,58 +36,58 @@ void EventScript_1208_FestivalEvent_CookingFestival_Judging(void)
     switch (var_1)
     {
         case FESTIVAL_COOKING_DISH_CATEGORY_JUICE:
-            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_MIXED_JUICE));
-            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_MIXED_LATTE));
-            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_FRUIT_JUICE));
-            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_VEGETABLE_LATTE));
-            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_FAILED_DRINK));
+            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_MIXED_JUICE));
+            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_MIXED_LATTE));
+            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_FRUIT_JUICE));
+            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_VEGETABLE_LATTE));
+            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_FAILED_DRINK));
             if (VarGet(VAR_COOKING_FESTIVAL_PLAYER_ENTERED) == TRUE)
             {
-                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
+                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
             }
             break;
         case FESTIVAL_COOKING_DISH_CATEGORY_DESSERT:
-            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_PUDDING));
-            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CHOCOLATE_CAKE));
-            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8 + 1), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CHEESE_CAKE));
-            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_ICE_CREAM));
-            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_FAILED_DESSERT));
+            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_PUDDING));
+            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CHOCOLATE_CAKE));
+            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8 + 1), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CHEESE_CAKE));
+            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_ICE_CREAM));
+            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_FAILED_DESSERT));
             if (VarGet(VAR_COOKING_FESTIVAL_PLAYER_ENTERED) == TRUE)
             {
-                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
+                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
             }
             break;
         case FESTIVAL_COOKING_DISH_CATEGORY_BREAD:
-            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8 - 2), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CURRY_BREAD));
-            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8 - 2), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_DINNER_ROLL));
-            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_JAM_BUN));
-            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_JAM_BUN));
-            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_FAILED_BREAD));
+            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8 - 2), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CURRY_BREAD));
+            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8 - 2), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_DINNER_ROLL));
+            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_JAM_BUN));
+            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_JAM_BUN));
+            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_FAILED_BREAD));
             if (VarGet(VAR_COOKING_FESTIVAL_PLAYER_ENTERED) == TRUE)
             {
-                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8 - 1), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
+                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8 - 1), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
             }
             break;
         case FESTIVAL_COOKING_DISH_CATEGORY_NOODLES:
-            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8 + 2), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_FRIED_NOODLES));
-            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_TEMPURA_NOODLES));
-            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CURRY_NOODLES));
-            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_NOODLES));
-            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_FAILED_NOODLES));
+            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8 + 2), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_FRIED_NOODLES));
+            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_TEMPURA_NOODLES));
+            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CURRY_NOODLES));
+            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_NOODLES));
+            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_FAILED_NOODLES));
             if (VarGet(VAR_COOKING_FESTIVAL_PLAYER_ENTERED) == TRUE)
             {
-                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
+                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
             }
             break;
         case FESTIVAL_COOKING_DISH_CATEGORY_RICE:
-            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_FRIED_RICE));
-            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_OMELET_RICE));
-            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CURRY_RICE));
-            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_BAMBOO_RICE));
-            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8 + 1), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_RICE_BALL));
+            CreateEventIcon(EVENT_ICON_SLOT_0, X(20 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_FRIED_RICE));
+            CreateEventIcon(EVENT_ICON_SLOT_1, X(23 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_OMELET_RICE));
+            CreateEventIcon(EVENT_ICON_SLOT_2, X(26 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CURRY_RICE));
+            CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8 + 4), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_BAMBOO_RICE));
+            CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8 + 1), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_RICE_BALL));
             if (VarGet(VAR_COOKING_FESTIVAL_PLAYER_ENTERED) == TRUE)
             {
-                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
+                CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(VarGet(VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID)));
             }
             break;
     }

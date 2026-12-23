@@ -74,8 +74,8 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
             }
         }
     }
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(120), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CAKE));
-    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(121), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_COOKIES));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(120), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CAKE));
+    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(121), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_COOKIES));
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     MoveEntityYTo(ENTITY_PLAYER, Y(148), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     if (IsPlayerHoldingNothing() == TRUE)

@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_CONTROLLER_HH
 #define GAME_SCENE_CONTROLLER_HH
 
+#include "constants/event_icons.h"
 #include "constants/maps.h"
 #include "prelude.h"
 #include "game_state_owner.hh"
@@ -59,7 +60,7 @@ struct GameSceneScriptController : AScene {
     u32 cooking_festival_player_food_id;
     GameScenePreservedPlayerLocation preserved_player_location;
     GameSceneScriptQueues queues;
-    GameSceneEventIconRecord event_icon_records[6];
+    GameSceneEventIconRecord event_icon_records[EVENT_ICON_SLOT_COUNT];
     GameSceneControllerActorRecord actor_records[4];
 };
 

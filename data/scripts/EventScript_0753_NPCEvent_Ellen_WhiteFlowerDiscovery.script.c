@@ -7,7 +7,7 @@
 void EventScript_0753_NPCEvent_Ellen_WhiteFlowerDiscovery(void)
 {
     ChangeMap(MAP_MOTHERS_HILL_SUMMIT, X(236), Y(291));
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(236), Y(255), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(236), Y(255), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER));
     SetEntityPosition(ENTITY_PLAYER, X(236), Y(443), FACING_UP);
     if (IsPlayerHoldingNothing() == TRUE)
     {
@@ -73,7 +73,7 @@ void EventScript_0753_NPCEvent_Ellen_WhiteFlowerDiscovery(void)
     SetEntityPosition(ENTITY_PLAYER, X(128), Y(118), FACING_UP);
     PreparePlayerForScriptedAnimation();
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(128), Y(118 - 21), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(128), Y(118 - 21), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER));
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(30);
     OpenTalkWindow();

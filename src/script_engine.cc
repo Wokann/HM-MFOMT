@@ -2940,7 +2940,7 @@ int ScriptEngine::OnCall(int id)
     case ScriptCall::CreateEventIcon: {
         i32 icon_id = engine->stack.Top();
         engine->stack.Pop();
-        i32 layer = engine->stack.Top();
+        i32 priority = engine->stack.Top();
         engine->stack.Pop();
         i32 y = engine->stack.Top();
         engine->stack.Pop();
@@ -2950,7 +2950,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->CreateEventIcon(slot, x, y, layer, static_cast<u16>(icon_id));
+            scene->CreateEventIcon(slot, x, y, priority, static_cast<u16>(icon_id));
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::RemoveEventIcon: {

@@ -1,6 +1,7 @@
 #ifndef GAME_WORLD_HH
 #define GAME_WORLD_HH
 
+#include "constants/event_icons.h"
 #include "constants/calendar.h"
 #include "prelude.h"
 #include "game_world_interface.hh"
@@ -108,7 +109,7 @@ struct WorldCalendarSource {
 
 // Six retained event-icon sprite slots, with ordinary indexed access.
 struct GameSceneWorldEventIconSprites {
-    SmartPtr<GameSceneGroupSprite> slots[6];
+    SmartPtr<GameSceneGroupSprite> slots[EVENT_ICON_SLOT_COUNT];
     SmartPtr<GameSceneGroupSprite> * Begin() { return slots; }
     SmartPtr<GameSceneGroupSprite> & operator[](u32 index) { return *(Begin() + index); }
 };
@@ -208,7 +209,7 @@ struct GameSceneWorld : GameObject {
     virtual void SetVaseArticleId(i32 article);
     virtual u32 ShowItemLanding(Location const & location, RucksackItem const & item);
     virtual void ShipProduct(Product const & product);
-    virtual void CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon_id);
+    virtual void CreateEventIcon(i32 slot, i32 x, i32 y, i32 priority, u16 icon_id);
     virtual void RemoveEventIcon(i32 slot);
 
     GameSceneWorld(GameStateSaveImage * save, GameScene * scene,

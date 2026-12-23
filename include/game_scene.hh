@@ -333,7 +333,7 @@ struct GameScene : AScene {
     void EatRandomMeal();
     void PreparePlayerForScriptedAnimation();
     void RestorePlayerAfterScriptedAnimation();
-    void CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, i32 icon_id);
+    void CreateEventIcon(i32 slot, i32 x, i32 y, i32 priority, i32 icon_id);
     void RemoveEventIcon(i32 slot);
     void SetPlayerActorUpdateSuspended(i32 suspended);
     void ShowPlayerHoldingTool(i32 tool_id);

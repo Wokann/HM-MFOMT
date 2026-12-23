@@ -144,7 +144,7 @@ struct GameObject : GameObjectBase
     virtual void SetVaseArticleId(i32 article) = 0;
     virtual u32 ShowItemLanding(Location const & location, RucksackItem const & item) = 0;
     virtual void ShipProduct(Product const & product) = 0;
-    virtual void CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon_id) = 0;
+    virtual void CreateEventIcon(i32 slot, i32 x, i32 y, i32 priority, u16 icon_id) = 0;
     virtual void RemoveEventIcon(i32 slot) = 0;
 
     /* +00 */ // vtable

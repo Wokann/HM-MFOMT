@@ -93,19 +93,19 @@ void EventScript_0926_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice(void
                     switch (var_1)
                     {
                         case POPURI_COOKING_REQUEST_DISH_JAPANESE_OMELET:
-                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET));
+                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET));
                             break;
                         case POPURI_COOKING_REQUEST_DISH_OMELET:
-                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_OMELET));
+                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_OMELET));
                             break;
                         case POPURI_COOKING_REQUEST_DISH_OMELET_RICE:
-                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_OMELET_RICE));
+                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_OMELET_RICE));
                             break;
                         case POPURI_COOKING_REQUEST_DISH_BOILED_EGG:
-                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_BOILED_EGG));
+                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_BOILED_EGG));
                             break;
                         case POPURI_COOKING_REQUEST_DISH_EGG_BOWL:
-                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL));
+                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL));
                             break;
                     }
                     OpenTalkWindow();

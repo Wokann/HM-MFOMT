@@ -20,9 +20,9 @@ void EventScript_0922_FamilyEvent_Gourmet_MonthlyDinnerVisit(void)
     SetEntityPosition(ENTITY_GOURMET, X(264), Y(116), FACING_RIGHT);
     SetEntityAnimation(ENTITY_GOURMET, ANIMATION_GOURMET_IDLE);
     var_0 = RandomIntInclusive(76, 170);
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(var_0));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(var_0));
     var_1 = RandomIntInclusive(76, 170);
-    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(var_1));
+    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(var_1));
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     ShowEntityEmote(ENTITY_GOURMET, ENTITY_EMOTE_EXCLAMATION, FALSE);
     SetEntityFacing(ENTITY_GOURMET, FACING_DOWN);

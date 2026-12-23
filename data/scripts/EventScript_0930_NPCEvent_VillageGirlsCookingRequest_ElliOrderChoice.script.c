@@ -93,19 +93,19 @@ void EventScript_0930_NPCEvent_VillageGirlsCookingRequest_ElliOrderChoice(void)
                     switch (var_1)
                     {
                         case ELLI_COOKING_REQUEST_DISH_HOT_MILK:
-                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_HOT_MILK));
+                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_HOT_MILK));
                             break;
                         case ELLI_COOKING_REQUEST_DISH_MOON_DUMPLINGS:
-                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_MOON_DUMPLINGS));
+                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_MOON_DUMPLINGS));
                             break;
                         case ELLI_COOKING_REQUEST_DISH_STRAWBERRY_MILK:
-                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_STRAWBERRY_MILK));
+                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_STRAWBERRY_MILK));
                             break;
                         case ELLI_COOKING_REQUEST_DISH_SALAD:
-                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_SALAD));
+                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_SALAD));
                             break;
                         case ELLI_COOKING_REQUEST_DISH_SANDWICH:
-                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_SANDWICH));
+                            CreateEventIcon(EVENT_ICON_SLOT_4, X(288), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_SANDWICH));
                             break;
                     }
                     OpenTalkWindow();

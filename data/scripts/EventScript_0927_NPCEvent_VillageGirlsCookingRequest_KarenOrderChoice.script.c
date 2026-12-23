@@ -93,19 +93,19 @@ void EventScript_0927_NPCEvent_VillageGirlsCookingRequest_KarenOrderChoice(void)
                     switch (var_1)
                     {
                         case KAREN_COOKING_REQUEST_DISH_FRENCH_FRIES:
-                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_FRENCH_FRIES));
+                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_FRENCH_FRIES));
                             break;
                         case KAREN_COOKING_REQUEST_DISH_POPCORN:
-                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_POPCORN));
+                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_POPCORN));
                             break;
                         case KAREN_COOKING_REQUEST_DISH_PIZZA:
-                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_PIZZA));
+                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_PIZZA));
                             break;
                         case KAREN_COOKING_REQUEST_DISH_SASHIMI:
-                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_SASHIMI));
+                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_SASHIMI));
                             break;
                         case KAREN_COOKING_REQUEST_DISH_TEMPURA:
-                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_TEMPURA));
+                            CreateEventIcon(EVENT_ICON_SLOT_1, X(296), Y(100), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_TEMPURA));
                             break;
                     }
                     OpenTalkWindow();

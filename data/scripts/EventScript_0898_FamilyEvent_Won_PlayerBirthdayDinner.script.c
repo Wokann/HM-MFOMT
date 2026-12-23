@@ -37,8 +37,8 @@ void EventScript_0898_FamilyEvent_Won_PlayerBirthdayDinner(void)
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(123), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_OMELET));
-    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(124), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_HONEY));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(123), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_OMELET));
+    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(124), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_HONEY));
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_WON, EventScript_0900_FamilyEvent_Won_FamilyCelebrationWithBirthdayGiftChoice);

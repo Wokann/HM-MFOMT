@@ -93,19 +93,19 @@ void EventScript_0928_NPCEvent_VillageGirlsCookingRequest_AnnOrderChoice(void)
                     switch (var_1)
                     {
                         case ANN_COOKING_REQUEST_DISH_CHEESE_FONDUE:
-                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CHEESE_FONDUE));
+                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CHEESE_FONDUE));
                             break;
                         case ANN_COOKING_REQUEST_DISH_TRUFFLE_RICE:
-                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_TRUFFLE_RICE));
+                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_TRUFFLE_RICE));
                             break;
                         case ANN_COOKING_REQUEST_DISH_CAKE:
-                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CAKE));
+                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CAKE));
                             break;
                         case ANN_COOKING_REQUEST_DISH_PANCAKES:
-                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_PANCAKES));
+                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_PANCAKES));
                             break;
                         case ANN_COOKING_REQUEST_DISH_STEW:
-                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_STEW));
+                            CreateEventIcon(EVENT_ICON_SLOT_2, X(288), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_STEW));
                             break;
                     }
                     OpenTalkWindow();

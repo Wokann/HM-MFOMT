@@ -7,6 +7,6 @@ GameSceneControllerActorRecord::GameSceneControllerActorRecord()
 }
 
 GameSceneEventIconRecord::GameSceneEventIconRecord()
-    : state(0), location(MAP_NONE, 0, 0)
+    : state(EVENT_ICON_INACTIVE), location(MAP_NONE, 0, 0)
 {
 }

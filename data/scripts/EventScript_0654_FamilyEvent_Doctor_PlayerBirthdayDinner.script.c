@@ -37,8 +37,8 @@ void EventScript_0654_FamilyEvent_Doctor_PlayerBirthdayDinner(void)
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(123), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CHEESE_CAKE));
-    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(124), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_PINEAPPLE_JUICE));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(123), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CHEESE_CAKE));
+    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(124), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_PINEAPPLE_JUICE));
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_DOCTOR, EventScript_0656_FamilyEvent_Doctor_PlayerBirthdayDinnerDialogueChoice);

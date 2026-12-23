@@ -2031,12 +2031,12 @@ void GameScene::RestorePlayerAfterScriptedAnimation()
     current->script_state = 0x19;
 }
 
-void GameScene::CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, i32 icon_id)
+void GameScene::CreateEventIcon(i32 slot, i32 x, i32 y, i32 priority, i32 icon_id)
 {
     // Preserve native narrowing before obtaining the world dispatch target.
     u16 id = icon_id;
     static_cast<GameSceneWorld *>(state->game_object.value)
-        ->CreateEventIcon(slot, x, y, layer, id);
+        ->CreateEventIcon(slot, x, y, priority, id);
 }
 
 void GameScene::RemoveEventIcon(i32 slot)

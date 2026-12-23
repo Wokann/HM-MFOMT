@@ -246,7 +246,7 @@ GameSceneWorld::GameSceneWorld(GameStateSaveImage * save, GameScene * scene,
     u32 icon_count;
     do {
         u8 const state = icons->state;
-        if (state == 1 && icons->location.map == data.map->map) {
+        if (state == EVENT_ICON_ACTIVE && icons->location.map == data.map->map) {
             SmartPtr<GameSceneGroupSprite> * slot = &event_icon_sprites[index];
             // Two scopes keep the group destination and icon owner in their original slots.
             THUMB_REGISTER_SCOPE(2,
@@ -442,9 +442,9 @@ static inline GameSceneGroupSprite * WorldIconSprite(GameSceneGroupSprite * spri
 }
 
 static inline void DrawWorldEventIcon(GameSceneGroupSprite * sprite,
-    GameSceneSpriteDrawContext const & context, i32 x, i32 y, u32 layer, i32 order)
+    GameSceneSpriteDrawContext const & context, i32 x, i32 y, u32 priority, i32 order)
 {
-    u32 priorities = (layer << 2) | layer | (layer << 4) | (layer << 6);
+    u32 priorities = (priority << 2) | priority | (priority << 4) | (priority << 6);
     sprite->Draw(context, x, y, priorities, order, 1);
 }
 
@@ -660,14 +660,14 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
         u32 icon_count = ARRAY_COUNT(event_icon_sprites.slots);
         for (u32 i = 0; i < icon_count; ++i) {
             GameSceneEventIconRecord & icon = script->event_icon_records[i];
-            if (icon.State() == 1 && icon.location.map == GetCurrentMapId()) {
+            if (icon.State() == EVENT_ICON_ACTIVE && icon.location.map == GetCurrentMapId()) {
                 i32 x = icon.location.GetX();
                 i32 y = icon.location.y;
-                u32 layer = icon.layer;
+                u32 priority = icon.priority;
                 GameSceneGroupSprite * sprite = event_icon_sprites[i].Get();
                 i32 draw_x = x - GetCameraX();
                 i32 draw_y = y - GetCameraY();
-                DrawWorldEventIcon(WorldIconSprite(sprite), sprites, draw_x, draw_y, layer, 0x8000 - y);
+                DrawWorldEventIcon(WorldIconSprite(sprite), sprites, draw_x, draw_y, priority, 0x8000 - y);
             }
         }
 
@@ -788,7 +788,7 @@ void GameSceneWorld::ChangeMap(Location const & location, bool update_audio)
     {
         GameSceneEventIconRecord const * entry = &icon_records[icon_index];
         icon_state = entry->state;
-        if (icon_state == 1)
+        if (icon_state == EVENT_ICON_ACTIVE)
         {
             u32 icon_map = entry->location.map;
             if (icon_map == GetCurrentMapId())
@@ -2054,15 +2054,15 @@ bool GameSceneWorld::DigMineSoil(Location const & location, u32 & item_code)
     return false;
 }
 
-void GameSceneWorld::CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon_id)
+void GameSceneWorld::CreateEventIcon(i32 slot, i32 x, i32 y, i32 priority, u16 icon_id)
 {
     GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
     GameSceneEventIconRecord & record = records[slot];
-    record.state = 1;
+    record.state = EVENT_ICON_ACTIVE;
     record.location.map = GetCurrentMapId();
     record.location.x = x;
     record.location.y = y;
-    record.layer = layer;
+    record.priority = priority;
     record.icon_id = icon_id;
     event_icon_sprites[slot] = new GameSceneGroupSprite(GetObjectIconArchive(), icon_id, this, 2, 0x1B);
 }
@@ -2071,7 +2071,7 @@ void GameSceneWorld::RemoveEventIcon(i32 slot)
 {
     GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
     GameSceneEventIconRecord & record = records[slot];
-    record.state = 0;
+    record.state = EVENT_ICON_INACTIVE;
     event_icon_sprites[slot] = nullptr;
 }
 

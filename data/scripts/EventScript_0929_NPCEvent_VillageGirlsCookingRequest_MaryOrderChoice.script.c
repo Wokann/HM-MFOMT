@@ -93,19 +93,19 @@ void EventScript_0929_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice(void)
                     switch (var_1)
                     {
                         case MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE:
-                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_VEGETABLE_JUICE));
+                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_VEGETABLE_JUICE));
                             break;
                         case MARY_COOKING_REQUEST_DISH_RELAX_TEA:
-                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_RELAXATION_TEA));
+                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_RELAXATION_TEA));
                             break;
                         case MARY_COOKING_REQUEST_DISH_RAISIN_BREAD:
-                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_RAISIN_BREAD));
+                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_RAISIN_BREAD));
                             break;
                         case MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE:
-                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_CHOCOLATE_CAKE));
+                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_CHOCOLATE_CAKE));
                             break;
                         case MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE:
-                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_VEGETABLE_LATTE));
+                            CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_VEGETABLE_LATTE));
                             break;
                     }
                     OpenTalkWindow();
