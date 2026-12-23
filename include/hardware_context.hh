@@ -269,14 +269,14 @@ struct HardwareDisplayState * GetHardwareDisplayState(struct HardwareCoreState *
 struct HardwareSpriteBufferState * GetHardwareSpriteBuffer(struct HardwareCoreState * const * state_slot);
 // Independent native entries return the same members as the three getters
 // above. No caller establishes a distinct contract such as a const overload.
-struct HardwareDmaQueue * func_08008928(struct HardwareCoreState * const * state_slot);
-struct HardwareDisplayState * func_08008930(struct HardwareCoreState * const * state_slot);
-struct HardwareSpriteBufferState * func_08008938(struct HardwareCoreState * const * state_slot);
+struct HardwareDmaQueue * GetHardwareDmaQueue_2(struct HardwareCoreState * const * state_slot);
+struct HardwareDisplayState * GetHardwareDisplayState_2(struct HardwareCoreState * const * state_slot);
+struct HardwareSpriteBufferState * GetHardwareSpriteBuffer_2(struct HardwareCoreState * const * state_slot);
 struct HardwareLinkedList * GetHardwareCommandList(struct HardwareCoreState * const * state_slot);
 struct HardwareInterruptList * GetHardwareInterruptList(struct HardwareCoreState * const * state_slot);
 // The retail binary likewise retains a second entry for each list.
-struct HardwareLinkedList * func_08008960(struct HardwareCoreState * const * state_slot);
-struct HardwareInterruptList * func_0800896C(struct HardwareCoreState * const * state_slot);
+struct HardwareLinkedList * GetHardwareCommandList_2(struct HardwareCoreState * const * state_slot);
+struct HardwareInterruptList * GetHardwareInterruptList_2(struct HardwareCoreState * const * state_slot);
 
 EXTERN_C_END
 

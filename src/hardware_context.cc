@@ -176,19 +176,19 @@ struct HardwareSpriteBufferState * GetHardwareSpriteBuffer(HardwareCoreState * c
     return &state->sprite_buffer;
 }
 
-struct HardwareDmaQueue * func_08008928(HardwareCoreState * const * state_slot)
+struct HardwareDmaQueue * GetHardwareDmaQueue_2(HardwareCoreState * const * state_slot)
 {
     struct HardwareCoreState * state = *state_slot;
     return &state->dma_queue;
 }
 
-struct HardwareDisplayState * func_08008930(HardwareCoreState * const * state_slot)
+struct HardwareDisplayState * GetHardwareDisplayState_2(HardwareCoreState * const * state_slot)
 {
     struct HardwareCoreState * state = *state_slot;
     return &state->display;
 }
 
-struct HardwareSpriteBufferState * func_08008938(HardwareCoreState * const * state_slot)
+struct HardwareSpriteBufferState * GetHardwareSpriteBuffer_2(HardwareCoreState * const * state_slot)
 {
     struct HardwareCoreState * state = *state_slot;
     return &state->sprite_buffer;
@@ -206,13 +206,13 @@ struct HardwareInterruptList * GetHardwareInterruptList(HardwareCoreState * cons
     return GetHardwareManagerFrameCommands(&state->manager);
 }
 
-struct HardwareLinkedList * func_08008960(HardwareCoreState * const * state_slot)
+struct HardwareLinkedList * GetHardwareCommandList_2(HardwareCoreState * const * state_slot)
 {
     struct HardwareCoreState * state = *state_slot;
     return &state->links;
 }
 
-struct HardwareInterruptList * func_0800896C(HardwareCoreState * const * state_slot)
+struct HardwareInterruptList * GetHardwareInterruptList_2(HardwareCoreState * const * state_slot)
 {
     struct HardwareCoreState * state = *state_slot;
     return GetHardwareManagerFrameCommands(&state->manager);

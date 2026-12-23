@@ -66,11 +66,11 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
 extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core);
 extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core);
 extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core);
-extern "C" void func_080AE6C0(HardwareContext * context);
+extern "C" void EnableAnimalCareForcedBlank(HardwareContext * context);
 
 SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
 {
-    func_080AE6C0(this);
+    EnableAnimalCareForcedBlank(this);
     HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
@@ -125,7 +125,7 @@ SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
     return SceneTransitionOwner();
 }
 
-extern "C" void func_080AE6C0(struct HardwareContext * context)
+extern "C" void EnableAnimalCareForcedBlank(struct HardwareContext * context)
 {
     EnableHardwareForcedBlank(context);
 }

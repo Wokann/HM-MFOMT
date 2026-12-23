@@ -157,7 +157,7 @@ struct MusicPlayer * GetFirstHardwareMusicPlayer(void)
     return player.value;
 }
 
-struct MusicPlayer * func_08008D10(void)
+struct MusicPlayer * GetFirstHardwareMusicPlayerByWraparound(void)
 {
     // The original entry passes the count, whose modulo lookup selects 0.
     // Keep this distinct from the preceding entry's direct zero index.

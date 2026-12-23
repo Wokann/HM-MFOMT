@@ -102,12 +102,12 @@ GameMenuTilemapPanel::~GameMenuTilemapPanel()
 }
 
 #include "game_menu_panels.hh"
-extern "C" void func_080CD994(MenuGridPosition * out)
+extern "C" void GetFirstMenuGridTilePosition(MenuGridPosition * out)
 {
     *out = gMenuGridTilePositions[0];
 }
 
-extern "C" void func_080CD9A0(MenuGridPosition * out, u32 unused, u32 index)
+extern "C" void GetMenuGridTilePositionAfterFirst(MenuGridPosition * out, u32 unused, u32 index)
 {
     *out = (&gMenuGridTilePositions[1])[index];
 }

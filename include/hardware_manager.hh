@@ -67,7 +67,7 @@ EXTERN_C
 
 struct HardwareInterruptList * GetHardwareManagerFrameCommands(struct HardwareManagerOwner const * owner);
 // Retail retains a second entry for this member view.
-struct HardwareInterruptList * func_08008AE8(struct HardwareManagerOwner const * owner);
+struct HardwareInterruptList * GetHardwareManagerFrameCommands_2(struct HardwareManagerOwner const * owner);
 
 EXTERN_C_END
 

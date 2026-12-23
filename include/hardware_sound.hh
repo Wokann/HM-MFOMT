@@ -79,7 +79,7 @@ struct MusicPlayer * GetHardwareMusicPlayer(u32 index);
 // The two player lookup entries retain their own ABI.
 // Their different index arguments are not assigned unverified audio roles.
 struct MusicPlayer * GetFirstHardwareMusicPlayer(void);
-struct MusicPlayer * func_08008D10(void);
+struct MusicPlayer * GetFirstHardwareMusicPlayerByWraparound(void);
 
 void func_08008D2C(u32 * value);
 void func_08008D34(u32 * value);

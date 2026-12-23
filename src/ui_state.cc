@@ -172,12 +172,12 @@ inline UiTextTileCopyCommand::UiTextTileCopyCommand(u32 const * source, u32 * de
 {
 }
 
-EC inline UiTextRow * func_080512D0(UiTextRowOutput const * object, u32 index)
+EC inline UiTextRow * GetUiTextOutputRow(UiTextRowOutput const * object, u32 index)
 {
     return object->rows[index].Get();
 }
 
-EC inline UiTextRow * func_080512C8(UiTextRowOutput const * object, u32 index)
+EC inline UiTextRow * GetUiTextOutputRow_2(UiTextRowOutput const * object, u32 index)
 {
     return object->rows[index].Get();
 }
@@ -268,7 +268,7 @@ inline UiTextInputAdapter::UiTextInputAdapter(u32 const & pressed, u8 allow_resu
 {
 }
 
-EC inline bool func_08050F4C(UiTextInputAdapter const * input)
+EC inline bool IsUiTextAdvancePressed(UiTextInputAdapter const * input)
 {
     return HasUiTextAdvanceKeys(static_cast<u8>(input->pressed));
 }

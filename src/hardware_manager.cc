@@ -19,7 +19,7 @@ HardwareInterruptList * GetHardwareManagerFrameCommands(HardwareManagerOwner con
     return &owner->state->frame_commands;
 }
 
-HardwareInterruptList * func_08008AE8(HardwareManagerOwner const * owner)
+HardwareInterruptList * GetHardwareManagerFrameCommands_2(HardwareManagerOwner const * owner)
 {
     return &owner->state->frame_commands;
 }

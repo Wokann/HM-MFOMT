@@ -23,8 +23,8 @@ u16 SetInterruptNestingMask(u32 index, u16 value);
 // Preserve the distinct native BIOS arguments: IntrWait(0, flags) and (1, flags).
 void WaitForInterruptFlags(u16 value);
 void WaitForNextInterrupt(u16 value);
-u32 func_0800057C(u32 unused, u32 value);
-u32 func_08000580(u32 unused, u32 value);
+u32 ForwardSecondArgument(u32 unused, u32 value);
+u32 ForwardSecondArgument_2(u32 unused, u32 value);
 
 EXTERN_C_END
 
