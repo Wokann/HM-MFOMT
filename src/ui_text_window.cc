@@ -1,5 +1,4 @@
 #include "prelude.h"
-#include "new.hh"
 #include "gbaio.h"
 #include "thumb_register_scope.h"
 #include "ui_state.hh"
@@ -19,13 +18,8 @@ bool UiTextWindowBorderCommand::Run()
     return false;
 }
 
-// Use the constructor entry to initialize the packed fields before the list and both commands.
-extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i32 y,
-    u32 width, u32 height, u32 background, u32 screen, u32 palette, u32 mode)
-    asm("__12UiTextWindowiiUiUiUiUiUiUi");
-
-extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i32 y,
-    u32 width, u32 height, u32 background, u32 screen, u32 palette, u32 mode)
+inline UiTextWindowLayout::UiTextWindowLayout(i32 x, i32 y, u32 width, u32 & height_and_tile,
+    u32 & background, u32 & screen, u32 & palette, u32 mode)
 {
     enum {
         BackgroundMask = 3,
@@ -37,14 +31,14 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
         SharedTileOffset = 20,
     };
 
-    window->position.x = x;
-    window->position.y = y;
-    window->width = width;
-    window->height = height;
+    this->position.x = x;
+    this->position.y = y;
+    this->width = width;
+    this->height = height_and_tile;
 
     // The packed fields overlap across byte, halfword and word updates.
     // Keep each intermediate value for the upload and border commands.
-    u8 * const config = reinterpret_cast<u8 *>(&window->presentation);
+    u8 * const config = reinterpret_cast<u8 *>(&presentation);
 
     u32 background_and_screen;
     {
@@ -61,13 +55,13 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
     }
 
     // Snapshot each packed value before the next overlapping field is written.
-    window->presentation.character_block = screen >> 3;
-    u32 const character_configuration = *reinterpret_cast<u16 const *>(&window->presentation)
+    presentation.character_block = screen >> 3;
+    u32 const character_configuration = *reinterpret_cast<u16 const *>(&presentation)
         & ((1u << FirstTileShift) - 1);
 
-    window->presentation.first_tile = (screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SharedTileOffset;
+    presentation.first_tile = (screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SharedTileOffset;
     u32 tile_bits;
-    memcpy(&tile_bits, &window->presentation, sizeof(tile_bits));
+    memcpy(&tile_bits, &presentation, sizeof(tile_bits));
 
     u32 palette_configuration;
     {
@@ -82,42 +76,40 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
         palette_byte = palette_configuration;
     }
 
-    window->presentation.mode = mode;
-    window->presentation.phase = UiTextWindow::HIDDEN;
-    window->presentation.frame = 0;
+    presentation.mode = mode;
+    presentation.phase = UiTextWindow::HIDDEN;
+    presentation.frame = 0;
 
-    new (InPlace, &window->pending_uploads) HardwareLinkedList();
+    // Carry the four snapshots across list construction. The height argument
+    // is free for the tile word once the window has stored its dimensions.
+    background = background_and_screen;
+    screen = character_configuration;
+    height_and_tile = tile_bits;
+    palette = palette_configuration;
+}
 
-    u32 const character_block = (character_configuration << 23) >> 30;
-    u32 tile_state = tile_bits << 13;
-    u32 first_tile = tile_state >> 22;
-    u32 const tile_index = (character_block << 9) + first_tile;
-    // Reuse the tile temporary for the shared graphics transfer count.
-    tile_state = gUiSharedTileByteCount >> 5;
-    bool const dither = (mode == 1);
-    {
-        UiTextWindowTileUploadCommand * upload = &window->upload;
-        u32 const * source = gUiSharedTiles;
-        u32 * destination = BG_VRAM_TILES[tile_index];
-        new (InPlace, upload) UiTextWindowTileUploadCommand;
-        upload->source = source;
-        upload->destination = destination;
-        upload->tile_count = tile_state;
-        upload->dither = dither;
-        upload->phase = 0;
-    }
-    {
-        i32 tile_x = static_cast<i16>(window->position.x) / 8;
-        i32 tile_y = static_cast<i16>(window->position.y) / 8;
-        u32 const tile_width = window->width >> 3;
-        u32 const tile_height = window->height >> 3;
-        u8 const screen_block = (background_and_screen << 25) >> 27;
-        u32 const palette_bank = (palette_configuration << 25) >> 28;
-        new (InPlace, &window->border) UiTextWindowBorderCommand(
-            tile_x, tile_y, tile_width, tile_height, screen_block & ScreenBlockMask,
-            first_tile, palette_bank);
-    }
-    return window;
+inline UiTextWindowTileUploadCommand::UiTextWindowTileUploadCommand(
+    u32 const * source, u32 * destination, u32 count, bool dither)
+    : source(source), destination(destination), tile_count(count), dither(dither), phase(0)
+{
+}
+
+static inline u32 WindowTileIndex(u32 character_configuration, u32 tile_bits)
+{
+    u32 const block = (character_configuration << 23) >> 30;
+    u32 const tile = (tile_bits << 13) >> 22;
+    return (block << 9) + tile;
+}
+
+UiTextWindow::UiTextWindow(i32 x, i32 y, u32 width, u32 height_and_tile, u32 background,
+    u32 screen, u32 palette, u32 mode)
+    : UiTextWindowLayout(x, y, width, height_and_tile, background, screen, palette, mode),
+      upload(gUiSharedTiles, BG_VRAM_TILES[WindowTileIndex(screen, height_and_tile)],
+          gUiSharedTileByteCount >> 5, mode == 1),
+      border(static_cast<i16>(position.x) / 8, static_cast<i16>(position.y) / 8,
+          this->width >> 3, this->height >> 3, ((background << 25) >> 27) & 31,
+          (height_and_tile << 13) >> 22, (palette << 25) >> 28)
+{
 }
 
 // The scroll and mask updates address the staged halfword and saved configuration together.

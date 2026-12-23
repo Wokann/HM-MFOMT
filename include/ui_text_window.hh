@@ -58,6 +58,8 @@ struct ControlWidget {
 // Completion copies the original full tile data and removes the command.
 #pragma interface "ui_text_window_commands.cc"
 struct UiTextWindowTileUploadCommand : HardwareLinkBase {
+    inline UiTextWindowTileUploadCommand(u32 const * source, u32 * destination, u32 count, bool dither);
+
     virtual bool Run();
     u32 const * source;
     u32 * destination;
@@ -88,7 +90,6 @@ struct UiTextWindowBorderCommand : HardwareLinkBase {
 
 struct HardwareDisplayState;
 
-#pragma interface "ui_text_window.hh"
 struct UiTextWindowPresentation {
     u8 background : 2;
     u8 screen_block : 5;
@@ -101,8 +102,21 @@ struct UiTextWindowPresentation {
     u8 frame;
 };
 
+// Window geometry and packed BG settings precede the command list.
+struct UiTextWindowLayout {
+    UiPosition position;
+    u16 width;
+    u16 height;
+    UiTextWindowPresentation presentation;
+
+protected:
+    inline UiTextWindowLayout(i32 x, i32 y, u32 width, u32 & height_and_tile,
+        u32 & background, u32 & screen, u32 & palette, u32 mode);
+};
+
 // A BG window owns one pending-upload list and its two concrete commands.
-struct UiTextWindow {
+#pragma interface "ui_text_window.hh"
+struct UiTextWindow : UiTextWindowLayout {
     UiTextWindow(i32 x, i32 y, u32 width, u32 height, u32 background,
         u32 screen, u32 palette, u32 mode);
     u32 Update(HardwareDisplayState * display, HardwareLinkedList * uploads,
@@ -112,10 +126,6 @@ struct UiTextWindow {
     void OpenImmediate();
     void Close();
     void CloseImmediate();
-    UiPosition position;
-    u16 width;
-    u16 height;
-    UiTextWindowPresentation presentation;
     HardwareLinkedList pending_uploads;
     UiTextWindowTileUploadCommand upload;
     UiTextWindowBorderCommand border;
