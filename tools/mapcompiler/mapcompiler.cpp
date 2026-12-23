@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -686,6 +687,150 @@ static void CompileSchedule(string const & source, string const & region)
     std::cout << "};\n";
 }
 
+static string Pair(Json const & values, int maxX, int maxY)
+{
+    if (!values.is_array() || values.size() != 2)
+        throw std::runtime_error("expected an x,y pair");
+    return std::to_string(Integer(values[0], 0, maxX)) + ", " + std::to_string(Integer(values[1], 0, maxY));
+}
+
+static void WriteRectangle(Json const & rect, int maximum, bool inclusive)
+{
+    if (!rect.is_array() || rect.size() != 4)
+        throw std::runtime_error("expected a rectangle");
+    int x = Integer(rect[0], 0, maximum);
+    int y = Integer(rect[1], 0, maximum);
+    std::cout << x << ", " << y << ", " << Integer(rect[2], x + !inclusive, maximum)
+              << ", " << Integer(rect[3], y + !inclusive, maximum);
+}
+
+static void CompileTownMap(Json const & town, bool writeRegions)
+{
+    auto const & markers = town.at("markers");
+    // Ordinary map IDs index the lookup directly. Each mine shares one fallback.
+    std::ifstream header("include/constants/maps.h");
+    std::regex mapId(R"(^\s*(MAP_\w+)\s*=\s*(0x[0-9a-fA-F]+))");
+    std::vector<string> maps;
+    std::smatch match;
+    string line;
+    while (std::getline(header, line)) {
+        if (!std::regex_search(line, match, mapId))
+            continue;
+        if (match[1] == "MAP_SPRING_MINE_FLOOR_0")
+            break;
+        if (std::stoul(match[2], nullptr, 0) != maps.size())
+            throw std::runtime_error("map IDs must be contiguous");
+        maps.push_back(match[1]);
+    }
+    if (maps.empty() || markers.size() != maps.size() + 2)
+        throw std::runtime_error("town map marker count does not match map IDs");
+
+    // Native subtable order differs from the map ID order.
+    std::vector<string> order;
+    for (auto const & name : town.at("regionOrder")) {
+        string map = Symbol(name, "MAP_");
+        if (std::find(order.begin(), order.end(), map) != order.end())
+            throw std::runtime_error("duplicate town map region table: " + map);
+        Count(markers.at(map).at("regions"), "marker region", 65535);
+        order.push_back(map);
+    }
+
+    if (writeRegions) {
+        std::cout << "TownMapAreaBoundsTables const gTownMapAreaBounds = {\n";
+        for (auto const & map : order) {
+            auto const & regions = markers.at(map).at("regions");
+            std::cout << "    {\n";
+            for (size_t i = 0; i < regions.size(); ++i) {
+                auto const & area = Indexed(regions, i);
+                std::cout << "        { ";
+                WriteRectangle(area.at("boundsPixels"), 65535, false);
+                std::cout << ", { " << Pair(area.at("positionPixels"), 255, 255) << " } },\n";
+            }
+            std::cout << "        { 0, 0, 0, 0, { 0, 0 } },\n    },\n";
+        }
+        std::cout << "};\n";
+        return;
+    }
+
+    auto const & hotspots = town.at("hotspots");
+    Count(hotspots, "hotspot", 255);
+    std::cout << "TownMapHotspot const gTownMapHotspots[" << hotspots.size() << "] = {\n";
+    for (size_t i = 0; i < hotspots.size(); ++i) {
+        auto const & row = Indexed(hotspots, i);
+        std::cout << "    { " << Symbol(row.at("primaryText"), "gText_") << ", "
+                  << Symbol(row.at("alternateText"), "gText_") << ", " << Symbol(row.at("map"), "MAP_")
+                  << ", " << Pair(row.at("destinationPixels"), 65535, 65535) << ", ";
+        WriteRectangle(row.at("cursorBounds"), 255, true);
+        std::cout << " },\n";
+    }
+    std::cout << "};\n\nstruct TownMapAreaBoundsTables\n{\n";
+    for (auto const & map : order)
+        std::cout << "    TownMapAreaBounds area_" << map << "[" << markers.at(map).at("regions").size() + 1 << "];\n";
+    std::cout << "};\nextern \"C\" TownMapAreaBoundsTables const gTownMapAreaBounds;\n\n"
+              << "TownMapAreaLookup const gTownMapAreaLookup[TOWN_MAP_AREA_LOOKUP_COUNT] = {\n";
+    for (auto const & map : maps) {
+        auto const & row = markers.at(map);
+        bool hasRegions = std::find(order.begin(), order.end(), map) != order.end();
+        if (hasRegions != row.contains("regions"))
+            throw std::runtime_error(map + ": check regionOrder");
+        std::cout << "    { { " << Pair(row.at("positionPixels"), 255, 255) << " }, "
+                  << (hasRegions ? "gTownMapAreaBounds.area_" + map : "nullptr") << " },\n";
+    }
+    std::cout << "};\n";
+    for (auto name : {"MAP_SPRING_MINE_FLOOR_0", "MAP_LAKE_MINE_FLOOR_0"}) {
+        auto const & row = markers.at(name);
+        std::cout << "\nTownMapAreaLookup const " << Symbol(row.at("symbol"), "gTownMapAreaLookupFallback_")
+                  << " = { { " << Pair(row.at("positionPixels"), 255, 255) << " }, nullptr };\n";
+    }
+}
+
+static void CompileFarmMap(Json const & farm, bool writeBuildings)
+{
+    if (!writeBuildings) {
+        auto const & origins = farm.at("indoorMarkerOrigins");
+        for (auto map : {"MAP_FARMHOUSE", "MAP_CHICKEN_COOP", "MAP_BARN", "MAP_HORSE_STABLE"})
+            std::cout << "    { " << Pair(origins.at(map), 511, 351) << " },\n";
+        return;
+    }
+
+    std::map<string, string> resources;
+    std::ifstream input("src/farm_map_graphics.c");
+    std::regex tilemap(R"re((gFarmMap\w+Tilemap)\[\].*INCBIN_U16\("([^"]+)"\))re");
+    std::smatch match;
+    string line;
+    while (std::getline(input, line))
+        if (std::regex_search(line, match, tilemap))
+            resources.emplace(match[1], match[2]);
+
+    auto const & buildings = farm.at("buildings");
+    for (auto const & id : {"MAP_FARMHOUSE", "MAP_CHICKEN_COOP", "MAP_BARN"}) {
+        auto const & levels = buildings.at(id);
+        string map = id;
+        string name = map == "MAP_FARMHOUSE" ? "FarmHouse" : map == "MAP_CHICKEN_COOP" ? "Coop" : "Barn";
+        if (levels.size() != (map == "MAP_FARMHOUSE" ? 3u : 2u))
+            throw std::runtime_error("expected all upgrade levels for " + map);
+        std::cout << "FarmMapScreenBuildingPreview const gFarmMapScreen" << name << "Previews[] = {\n";
+        for (size_t i = 0; i < levels.size(); ++i) {
+            auto const & level = Indexed(levels, i);
+            auto const & size = level.at("sizeTiles");
+            if (!size.is_array() || size.size() != 2)
+                throw std::runtime_error("expected width and height for " + map);
+            int w = Integer(size.at(0), 1, 64);
+            int h = Integer(size.at(1), 1, 44);
+            for (auto season : {"normal", "winter"}) {
+                string resource = Symbol(level.at(season), "gFarmMap");
+                std::ifstream image(resources.at(resource), std::ios::binary | std::ios::ate);
+                if (!image || image.tellg() != w * h * 2)
+                    throw std::runtime_error(resource + ": preview size does not match tilemap");
+            }
+            std::cout << "    { { " << Symbol(level.at("normal"), "gFarmMap") << ", "
+                      << Symbol(level.at("winter"), "gFarmMap") << " }, "
+                      << Pair(level.at("originTiles"), 64 - w, 44 - h) << ", " << w << ", " << h << ", 0 },\n";
+        }
+        std::cout << "};\n";
+    }
+}
+
 static void WriteNotice(string const & source)
 {
     std::cout << "// Automatically generated by mapcompiler. Do not edit this file.\n"
@@ -696,6 +841,21 @@ int main(int argc, char ** argv)
 {
     string source = "data/maps/registry.json";
     try {
+        if (argc == 3) {
+            string action = argv[1];
+            if (action == "town_map" || action == "town_regions") {
+                source = argv[2];
+                WriteNotice(source);
+                CompileTownMap(ReadJson(source), action == "town_regions");
+                return 0;
+            }
+            if (action == "farm_markers" || action == "farm_buildings") {
+                source = argv[2];
+                WriteNotice(source);
+                CompileFarmMap(ReadJson(source), action == "farm_buildings");
+                return 0;
+            }
+        }
         if ((argc == 3 || argc == 4) && string(argv[1]) == "schedule") {
             source = argv[2];
             WriteNotice(source);

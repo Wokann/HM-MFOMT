@@ -1,0 +1,58 @@
+{
+    "indoorMarkerOrigins": {
+        "MAP_FARMHOUSE": [120, 16],
+        "MAP_CHICKEN_COOP": [72, 216],
+        "MAP_BARN": [248, 16],
+        "MAP_HORSE_STABLE": [376, 16]
+    },
+    "buildings": {
+        "MAP_FARMHOUSE": {
+            "0": {
+                "originTiles": [13, 1],
+                "sizeTiles": [4, 6],
+                "normal": "gFarmMapHouseLevel0PrimaryTilemap",
+                "winter": "gFarmMapHouseLevel0AlternateTilemap"
+            },
+            "1": {
+                "originTiles": [9, 1],
+                "sizeTiles": [8, 6],
+                "normal": "gFarmMapHouseLevel1PrimaryTilemap",
+                "winter": "gFarmMapHouseLevel1AlternateTilemap"
+            },
+            "2": {
+                "originTiles": [5, 1],
+                "sizeTiles": [12, 7],
+                "normal": "gFarmMapHouseLevel2PrimaryTilemap",
+                "winter": "gFarmMapHouseLevel2AlternateTilemap"
+            }
+        },
+        "MAP_CHICKEN_COOP": {
+            "0": {
+                "originTiles": [7, 26],
+                "sizeTiles": [4, 6],
+                "normal": "gFarmMapCoopLevel0PrimaryTilemap",
+                "winter": "gFarmMapCoopLevel0AlternateTilemap"
+            },
+            "1": {
+                "originTiles": [7, 26],
+                "sizeTiles": [8, 6],
+                "normal": "gFarmMapCoopLevel1PrimaryTilemap",
+                "winter": "gFarmMapCoopLevel1AlternateTilemap"
+            }
+        },
+        "MAP_BARN": {
+            "0": {
+                "originTiles": [29, 1],
+                "sizeTiles": [6, 7],
+                "normal": "gFarmMapBarnLevel0PrimaryTilemap",
+                "winter": "gFarmMapBarnLevel0AlternateTilemap"
+            },
+            "1": {
+                "originTiles": [29, 1],
+                "sizeTiles": [11, 7],
+                "normal": "gFarmMapBarnLevel1PrimaryTilemap",
+                "winter": "gFarmMapBarnLevel1AlternateTilemap"
+            }
+        }
+    }
+}

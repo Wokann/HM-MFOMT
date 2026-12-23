@@ -46,26 +46,6 @@ struct TownMapAreaBounds
 
 enum
 {
-    TOWN_MAP_AREA_BOUNDS_000_COUNT = 18,
-    TOWN_MAP_AREA_BOUNDS_003_COUNT = 11,
-    TOWN_MAP_AREA_BOUNDS_005_COUNT = 27,
-    TOWN_MAP_AREA_BOUNDS_007_COUNT = 17,
-    TOWN_MAP_AREA_BOUNDS_001_COUNT = 3,
-};
-
-struct TownMapAreaBoundsTables
-{
-    TownMapAreaBounds map_000[TOWN_MAP_AREA_BOUNDS_000_COUNT];
-    TownMapAreaBounds map_003[TOWN_MAP_AREA_BOUNDS_003_COUNT];
-    TownMapAreaBounds map_005[TOWN_MAP_AREA_BOUNDS_005_COUNT];
-    TownMapAreaBounds map_007[TOWN_MAP_AREA_BOUNDS_007_COUNT];
-    TownMapAreaBounds map_001[TOWN_MAP_AREA_BOUNDS_001_COUNT];
-};
-
-extern TownMapAreaBoundsTables const gTownMapAreaBounds;
-
-enum
-{
     TOWN_MAP_HOTSPOT_COUNT = 40,
     TOWN_MAP_AREA_LOOKUP_COUNT = 0x3A,
 };

@@ -1,0 +1,769 @@
+{
+    "hotspots": {
+        "0": {
+            "primaryText": "gText_TownMap_MountainCottageLabel",
+            "alternateText": "gText_TownMap_MountainCottageLabel",
+            "map": "MAP_MOTHERS_HILL_MIDDLE",
+            "destinationPixels": [360, 144],
+            "cursorBounds": [2, 41, 20, 55]
+        },
+        "1": {
+            "primaryText": "gText_TownMap_SeasideCottageLabel",
+            "alternateText": "gText_TownMap_SeasideCottageLabel",
+            "map": "MAP_MINERAL_BEACH",
+            "destinationPixels": [260, 504],
+            "cursorBounds": [219, 49, 236, 66]
+        },
+        "2": {
+            "primaryText": "gText_TownMap_TownCottageLabel",
+            "alternateText": "gText_TownMap_TownCottageLabel",
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "destinationPixels": [548, 106],
+            "cursorBounds": [112, 48, 126, 58]
+        },
+        "3": {
+            "primaryText": "gText_TownMap_TimeWindowSeasonDescription",
+            "alternateText": "gText_TownMap_TimeWindowSeasonDescription",
+            "map": "MAP_NONE",
+            "destinationPixels": [0, 0],
+            "cursorBounds": [156, 84, 171, 91]
+        },
+        "4": {
+            "primaryText": "gText_TownMap_TimeWindowDateDescription",
+            "alternateText": "gText_TownMap_TimeWindowDateDescription",
+            "map": "MAP_NONE",
+            "destinationPixels": [0, 0],
+            "cursorBounds": [172, 84, 195, 91]
+        },
+        "5": {
+            "primaryText": "gText_TownMap_TimeWindowDayDescription",
+            "alternateText": "gText_TownMap_TimeWindowDayDescription",
+            "map": "MAP_NONE",
+            "destinationPixels": [0, 0],
+            "cursorBounds": [196, 84, 219, 91]
+        },
+        "6": {
+            "primaryText": "gText_TownMap_TimeWindowTimeDescription",
+            "alternateText": "gText_TownMap_TimeWindowTimeDescription",
+            "map": "MAP_NONE",
+            "destinationPixels": [0, 0],
+            "cursorBounds": [156, 92, 219, 104]
+        },
+        "7": {
+            "primaryText": "gText_TownMap_TimeWindowWeatherDescription",
+            "alternateText": "gText_TownMap_TimeWindowWeatherDescription",
+            "map": "MAP_NONE",
+            "destinationPixels": [0, 0],
+            "cursorBounds": [220, 84, 236, 104]
+        },
+        "8": {
+            "primaryText": "gText_TownMap_TimeWindowLabel",
+            "alternateText": "gText_TownMap_TimeWindowLabel",
+            "map": "MAP_NONE",
+            "destinationPixels": [0, 0],
+            "cursorBounds": [152, 80, 240, 104]
+        },
+        "9": {
+            "primaryText": "gText_TownMap_BasilHouseLabel",
+            "alternateText": "gText_TownMap_BasilHouseLabel",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [200, 168],
+            "cursorBounds": [80, 2, 88, 15]
+        },
+        "10": {
+            "primaryText": "gText_TownMap_MaryLibraryDescription",
+            "alternateText": "gText_TownMap_MaryLibraryHours",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [276, 176],
+            "cursorBounds": [89, 2, 94, 15]
+        },
+        "11": {
+            "primaryText": "gText_TownMap_EllenHouseLabel",
+            "alternateText": "gText_TownMap_EllenHouseLabel",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [400, 168],
+            "cursorBounds": [97, 2, 107, 15]
+        },
+        "12": {
+            "primaryText": "gText_TownMap_MayorHouseLabel",
+            "alternateText": "gText_TownMap_MayorHouseLabel",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [480, 168],
+            "cursorBounds": [109, 2, 119, 15]
+        },
+        "13": {
+            "primaryText": "gText_TownMap_SupermarketDescription",
+            "alternateText": "gText_TownMap_SupermarketHours",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [688, 168],
+            "cursorBounds": [124, 2, 143, 15]
+        },
+        "14": {
+            "primaryText": "gText_TownMap_MineralClinicDescription",
+            "alternateText": "gText_TownMap_MineralClinicHours",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [856, 168],
+            "cursorBounds": [152, 2, 168, 15]
+        },
+        "15": {
+            "primaryText": "gText_TownMap_ChurchDescription",
+            "alternateText": "gText_TownMap_ChurchHours",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [1232, 168],
+            "cursorBounds": [177, 2, 199, 15]
+        },
+        "16": {
+            "primaryText": "gText_TownMap_AjaWineryDescription",
+            "alternateText": "gText_TownMap_AjaWineryHours",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [232, 488],
+            "cursorBounds": [82, 22, 113, 34]
+        },
+        "17": {
+            "primaryText": "gText_TownMap_DukeCellarLabel",
+            "alternateText": "gText_TownMap_DukeCellarLabel",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [316, 464],
+            "cursorBounds": [97, 22, 104, 30]
+        },
+        "18": {
+            "primaryText": "gText_TownMap_DougsInnDescription",
+            "alternateText": "gText_TownMap_DougsInnHours",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [632, 496],
+            "cursorBounds": [120, 23, 138, 34]
+        },
+        "19": {
+            "primaryText": "gText_TownMap_HarvestSpritesHomeDescription",
+            "alternateText": "gText_TownMap_HarvestSpritesHomeHours",
+            "map": "MAP_BEHIND_CHURCH",
+            "destinationPixels": [372, 312],
+            "cursorBounds": [216, 0, 223, 8]
+        },
+        "20": {
+            "primaryText": "gText_TownMap_ZackHouseDescription",
+            "alternateText": "gText_TownMap_ZackHouseLabel",
+            "map": "MAP_MINERAL_BEACH",
+            "destinationPixels": [212, 120],
+            "cursorBounds": [210, 34, 222, 43]
+        },
+        "21": {
+            "primaryText": "gText_TownMap_KaiSeasideLodgeDescription",
+            "alternateText": "gText_TownMap_KaiSeasideLodgeHours",
+            "map": "MAP_MINERAL_BEACH",
+            "destinationPixels": [84, 120],
+            "cursorBounds": [200, 34, 207, 43]
+        },
+        "22": {
+            "primaryText": "gText_TownMap_SaibaraBlacksmithDescription",
+            "alternateText": "gText_TownMap_SaibaraBlacksmithHours",
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "destinationPixels": [296, 120],
+            "cursorBounds": [86, 43, 104, 58]
+        },
+        "23": {
+            "primaryText": "gText_TownMap_YodelFarmDescription",
+            "alternateText": "gText_TownMap_YodelFarmHours",
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "destinationPixels": [992, 240],
+            "cursorBounds": [148, 60, 191, 78]
+        },
+        "24": {
+            "primaryText": "gText_TownMap_PoultryFarmDescription",
+            "alternateText": "gText_TownMap_PoultryFarmHours",
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "destinationPixels": [572, 232],
+            "cursorBounds": [108, 60, 128, 78]
+        },
+        "25": {
+            "primaryText": "gText_TownMap_WoodcutterHouseDescription",
+            "alternateText": "gText_TownMap_WoodcutterHouseHours",
+            "map": "MAP_FOREST",
+            "destinationPixels": [612, 248],
+            "cursorBounds": [116, 81, 123, 93]
+        },
+        "26": {
+            "primaryText": "gText_TownMap_LakeMineDescription",
+            "alternateText": "gText_TownMap_LakeMineLabel",
+            "map": "MAP_MOTHERS_HILL_MIDDLE",
+            "destinationPixels": [424, 448],
+            "cursorBounds": [4, 74, 17, 85]
+        },
+        "27": {
+            "primaryText": "gText_TownMap_SpringMineDescription",
+            "alternateText": "gText_TownMap_SpringMineLabel",
+            "map": "MAP_MOTHERS_HILL_MIDDLE",
+            "destinationPixels": [900, 350],
+            "cursorBounds": [34, 58, 47, 69]
+        },
+        "28": {
+            "primaryText": "gText_TownMap_HotSpringDescription",
+            "alternateText": "gText_TownMap_HotSpringLabel",
+            "map": "MAP_MOTHERS_HILL_MIDDLE",
+            "destinationPixels": [856, 536],
+            "cursorBounds": [40, 74, 55, 88]
+        },
+        "29": {
+            "primaryText": "gText_TownMap_Empty",
+            "alternateText": "gText_TownMap_Empty",
+            "map": "MAP_FARM",
+            "destinationPixels": [228, 120],
+            "cursorBounds": [65, 61, 102, 89]
+        },
+        "30": {
+            "primaryText": "gText_TownMap_NorthMineralTownDescription",
+            "alternateText": "gText_TownMap_NorthMineralTownLabel",
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "destinationPixels": [104, 680],
+            "cursorBounds": [65, 0, 198, 39]
+        },
+        "31": {
+            "primaryText": "gText_TownMap_RearChurchDescription",
+            "alternateText": "gText_TownMap_RearChurchLabel",
+            "map": "MAP_BEHIND_CHURCH",
+            "destinationPixels": [332, 368],
+            "cursorBounds": [199, 0, 228, 32]
+        },
+        "32": {
+            "primaryText": "gText_TownMap_RoseSquareDescription",
+            "alternateText": "gText_TownMap_RoseSquareLabel",
+            "map": "MAP_ROSE_SQUARE",
+            "destinationPixels": [220, 432],
+            "cursorBounds": [171, 40, 199, 54]
+        },
+        "33": {
+            "primaryText": "gText_TownMap_MineralBeachDescription",
+            "alternateText": "gText_TownMap_MineralBeachLabel",
+            "map": "MAP_MINERAL_BEACH",
+            "destinationPixels": [24, 280],
+            "cursorBounds": [200, 33, 234, 72]
+        },
+        "34": {
+            "primaryText": "gText_TownMap_SouthMineralTownDescription",
+            "alternateText": "gText_TownMap_SouthMineralTownLabel",
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "destinationPixels": [104, 496],
+            "cursorBounds": [65, 40, 170, 60]
+        },
+        "35": {
+            "primaryText": "gText_TownMap_SouthMineralTownDescription",
+            "alternateText": "gText_TownMap_SouthMineralTownLabel",
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "destinationPixels": [104, 496],
+            "cursorBounds": [103, 55, 199, 80]
+        },
+        "36": {
+            "primaryText": "gText_TownMap_ForestDescription",
+            "alternateText": "gText_TownMap_ForestLabel",
+            "map": "MAP_FOREST",
+            "destinationPixels": [168, 24],
+            "cursorBounds": [103, 81, 199, 90]
+        },
+        "37": {
+            "primaryText": "gText_TownMap_ForestDescription",
+            "alternateText": "gText_TownMap_ForestLabel",
+            "map": "MAP_FOREST",
+            "destinationPixels": [168, 24],
+            "cursorBounds": [65, 90, 185, 103]
+        },
+        "38": {
+            "primaryText": "gText_TownMap_MothersHillPeakDescription",
+            "alternateText": "gText_TownMap_MothersHillPeakLabel",
+            "map": "MAP_MOTHERS_HILL_SUMMIT",
+            "destinationPixels": [236, 464],
+            "cursorBounds": [16, 0, 40, 20]
+        },
+        "39": {
+            "primaryText": "gText_TownMap_MothersHillDescription",
+            "alternateText": "gText_TownMap_MothersHillLabel",
+            "map": "MAP_MOTHERS_HILL_MIDDLE",
+            "destinationPixels": [1175, 752],
+            "cursorBounds": [0, 32, 64, 103]
+        }
+    },
+    "markers": {
+        "MAP_MOTHERS_HILL_MIDDLE": {
+            "positionPixels": [33, 92],
+            "regions": {
+                "0": {
+                    "boundsPixels": [184, 32, 328, 296],
+                    "positionPixels": [4, 60]
+                },
+                "1": {
+                    "boundsPixels": [328, 32, 472, 320],
+                    "positionPixels": [20, 52]
+                },
+                "2": {
+                    "boundsPixels": [472, 0, 640, 248],
+                    "positionPixels": [24, 48]
+                },
+                "3": {
+                    "boundsPixels": [640, 40, 728, 224],
+                    "positionPixels": [36, 48]
+                },
+                "4": {
+                    "boundsPixels": [640, 224, 672, 280],
+                    "positionPixels": [36, 48]
+                },
+                "5": {
+                    "boundsPixels": [632, 280, 752, 528],
+                    "positionPixels": [28, 72]
+                },
+                "6": {
+                    "boundsPixels": [0, 302, 328, 440],
+                    "positionPixels": [6, 72]
+                },
+                "7": {
+                    "boundsPixels": [0, 440, 136, 704],
+                    "positionPixels": [2, 84]
+                },
+                "8": {
+                    "boundsPixels": [136, 664, 640, 776],
+                    "positionPixels": [16, 98]
+                },
+                "9": {
+                    "boundsPixels": [384, 440, 464, 472],
+                    "positionPixels": [10, 86]
+                },
+                "10": {
+                    "boundsPixels": [136, 456, 640, 664],
+                    "positionPixels": [12, 92]
+                },
+                "11": {
+                    "boundsPixels": [240, 248, 640, 560],
+                    "positionPixels": [12, 80]
+                },
+                "12": {
+                    "boundsPixels": [640, 528, 824, 728],
+                    "positionPixels": [32, 90]
+                },
+                "13": {
+                    "boundsPixels": [824, 664, 1200, 792],
+                    "positionPixels": [48, 98]
+                },
+                "14": {
+                    "boundsPixels": [840, 328, 1168, 464],
+                    "positionPixels": [48, 72]
+                },
+                "15": {
+                    "boundsPixels": [808, 360, 846, 576],
+                    "positionPixels": [38, 80]
+                },
+                "16": {
+                    "boundsPixels": [848, 456, 1200, 624],
+                    "positionPixels": [56, 90]
+                }
+            }
+        },
+        "MAP_MINERAL_BEACH": {
+            "positionPixels": [211, 52],
+            "regions": {
+                "0": {
+                    "boundsPixels": [216, 376, 504, 592],
+                    "positionPixels": [224, 60]
+                },
+                "1": {
+                    "boundsPixels": [0, 0, 408, 592],
+                    "positionPixels": [211, 52]
+                }
+            }
+        },
+        "MAP_FARM": {
+            "positionPixels": [84, 80]
+        },
+        "MAP_FOREST": {
+            "positionPixels": [140, 94],
+            "regions": {
+                "0": {
+                    "boundsPixels": [0, 240, 152, 488],
+                    "positionPixels": [76, 96]
+                },
+                "1": {
+                    "boundsPixels": [152, 0, 242, 392],
+                    "positionPixels": [80, 96]
+                },
+                "2": {
+                    "boundsPixels": [242, 0, 328, 392],
+                    "positionPixels": [88, 96]
+                },
+                "3": {
+                    "boundsPixels": [328, 0, 408, 392],
+                    "positionPixels": [96, 96]
+                },
+                "4": {
+                    "boundsPixels": [408, 0, 480, 392],
+                    "positionPixels": [104, 96]
+                },
+                "5": {
+                    "boundsPixels": [480, 0, 544, 392],
+                    "positionPixels": [112, 96]
+                },
+                "6": {
+                    "boundsPixels": [544, 16, 736, 56],
+                    "positionPixels": [124, 82]
+                },
+                "7": {
+                    "boundsPixels": [544, 184, 704, 400],
+                    "positionPixels": [120, 96]
+                },
+                "8": {
+                    "boundsPixels": [544, 0, 888, 184],
+                    "positionPixels": [132, 84]
+                },
+                "9": {
+                    "boundsPixels": [704, 184, 888, 376],
+                    "positionPixels": [140, 94]
+                }
+            }
+        },
+        "MAP_BEHIND_CHURCH": {
+            "positionPixels": [208, 12]
+        },
+        "MAP_NORTH_SIDE_TOWN": {
+            "positionPixels": [142, 28],
+            "regions": {
+                "0": {
+                    "boundsPixels": [72, 592, 136, 704],
+                    "positionPixels": [78, 42]
+                },
+                "1": {
+                    "boundsPixels": [72, 472, 168, 742],
+                    "positionPixels": [78, 38]
+                },
+                "2": {
+                    "boundsPixels": [168, 472, 280, 552],
+                    "positionPixels": [88, 38]
+                },
+                "3": {
+                    "boundsPixels": [280, 296, 488, 488],
+                    "positionPixels": [106, 32]
+                },
+                "4": {
+                    "boundsPixels": [280, 512, 496, 552],
+                    "positionPixels": [106, 38]
+                },
+                "5": {
+                    "boundsPixels": [496, 480, 744, 552],
+                    "positionPixels": [131, 38]
+                },
+                "6": {
+                    "boundsPixels": [744, 480, 880, 552],
+                    "positionPixels": [142, 38]
+                },
+                "7": {
+                    "boundsPixels": [880, 512, 1200, 552],
+                    "positionPixels": [164, 38]
+                },
+                "8": {
+                    "boundsPixels": [72, 296, 136, 472],
+                    "positionPixels": [78, 30]
+                },
+                "9": {
+                    "boundsPixels": [72, 184, 168, 296],
+                    "positionPixels": [78, 19]
+                },
+                "10": {
+                    "boundsPixels": [168, 160, 240, 232],
+                    "positionPixels": [84, 19]
+                },
+                "11": {
+                    "boundsPixels": [240, 160, 328, 232],
+                    "positionPixels": [91, 19]
+                },
+                "12": {
+                    "boundsPixels": [328, 160, 440, 232],
+                    "positionPixels": [102, 19]
+                },
+                "13": {
+                    "boundsPixels": [440, 160, 520, 232],
+                    "positionPixels": [114, 19]
+                },
+                "14": {
+                    "boundsPixels": [520, 192, 640, 232],
+                    "positionPixels": [128, 19]
+                },
+                "15": {
+                    "boundsPixels": [640, 160, 736, 232],
+                    "positionPixels": [136, 19]
+                },
+                "16": {
+                    "boundsPixels": [832, 160, 960, 232],
+                    "positionPixels": [160, 19]
+                },
+                "17": {
+                    "boundsPixels": [736, 136, 848, 272],
+                    "positionPixels": [146, 19]
+                },
+                "18": {
+                    "boundsPixels": [784, 272, 840, 480],
+                    "positionPixels": [142, 28]
+                },
+                "19": {
+                    "boundsPixels": [960, 192, 1024, 232],
+                    "positionPixels": [173, 19]
+                },
+                "20": {
+                    "boundsPixels": [1024, 192, 1200, 232],
+                    "positionPixels": [182, 19]
+                },
+                "21": {
+                    "boundsPixels": [1200, 192, 1288, 272],
+                    "positionPixels": [188, 19]
+                },
+                "22": {
+                    "boundsPixels": [1064, 112, 1216, 168],
+                    "positionPixels": [180, 12]
+                },
+                "23": {
+                    "boundsPixels": [1208, 0, 1304, 192],
+                    "positionPixels": [196, 16]
+                },
+                "24": {
+                    "boundsPixels": [1232, 272, 1288, 472],
+                    "positionPixels": [189, 28]
+                },
+                "25": {
+                    "boundsPixels": [1200, 472, 1288, 704],
+                    "positionPixels": [189, 37]
+                }
+            }
+        },
+        "MAP_ROSE_SQUARE": {
+            "positionPixels": [184, 48]
+        },
+        "MAP_SOUTH_SIDE_TOWN": {
+            "positionPixels": [143, 60],
+            "regions": {
+                "0": {
+                    "boundsPixels": [72, 224, 136, 512],
+                    "positionPixels": [78, 66]
+                },
+                "1": {
+                    "boundsPixels": [72, 88, 176, 224],
+                    "positionPixels": [78, 58]
+                },
+                "2": {
+                    "boundsPixels": [72, 0, 136, 88],
+                    "positionPixels": [78, 50]
+                },
+                "3": {
+                    "boundsPixels": [176, 112, 424, 176],
+                    "positionPixels": [96, 58]
+                },
+                "4": {
+                    "boundsPixels": [352, 176, 624, 464],
+                    "positionPixels": [116, 72]
+                },
+                "5": {
+                    "boundsPixels": [424, 128, 624, 176],
+                    "positionPixels": [118, 58]
+                },
+                "6": {
+                    "boundsPixels": [480, 16, 592, 128],
+                    "positionPixels": [118, 56]
+                },
+                "7": {
+                    "boundsPixels": [624, 128, 768, 176],
+                    "positionPixels": [135, 58]
+                },
+                "8": {
+                    "boundsPixels": [768, 128, 848, 208],
+                    "positionPixels": [143, 60]
+                },
+                "9": {
+                    "boundsPixels": [784, 208, 840, 448],
+                    "positionPixels": [143, 70]
+                },
+                "10": {
+                    "boundsPixels": [784, 448, 840, 512],
+                    "positionPixels": [143, 78]
+                },
+                "11": {
+                    "boundsPixels": [848, 192, 952, 240],
+                    "positionPixels": [152, 66]
+                },
+                "12": {
+                    "boundsPixels": [848, 176, 1248, 464],
+                    "positionPixels": [170, 68]
+                },
+                "13": {
+                    "boundsPixels": [848, 128, 1024, 176],
+                    "positionPixels": [156, 58]
+                },
+                "14": {
+                    "boundsPixels": [1024, 128, 1096, 176],
+                    "positionPixels": [170, 58]
+                },
+                "15": {
+                    "boundsPixels": [1096, 0, 1298, 176],
+                    "positionPixels": [188, 58]
+                }
+            }
+        },
+        "MAP_MOTHERS_HILL_SUMMIT": {
+            "positionPixels": [27, 8]
+        },
+        "MAP_HORSE_STABLE": {
+            "positionPixels": [98, 68]
+        },
+        "MAP_POULTRY_FARM_HOUSE_1F": {
+            "positionPixels": [122, 65]
+        },
+        "MAP_POULTRY_FARM_HOUSE_2F": {
+            "positionPixels": [122, 65]
+        },
+        "MAP_CHURCH": {
+            "positionPixels": [191, 11]
+        },
+        "MAP_ZACK_HOUSE": {
+            "positionPixels": [216, 39]
+        },
+        "MAP_ELLEN_HOUSE": {
+            "positionPixels": [102, 11]
+        },
+        "MAP_SUPERMARKET": {
+            "positionPixels": [133, 11]
+        },
+        "MAP_SUPERMARKET_BACK_ROOM": {
+            "positionPixels": [133, 11]
+        },
+        "MAP_CHICKEN_COOP": {
+            "positionPixels": [68, 83]
+        },
+        "MAP_MOUNTAIN_COTTAGE": {
+            "positionPixels": [10, 49]
+        },
+        "MAP_MINERAL_CLINIC_1F": {
+            "positionPixels": [158, 11]
+        },
+        "MAP_MINERAL_CLINIC_2F": {
+            "positionPixels": [158, 11]
+        },
+        "MAP_INN_1F": {
+            "positionPixels": [130, 30]
+        },
+        "MAP_INN_BACK_ROOM": {
+            "positionPixels": [130, 30]
+        },
+        "MAP_INN_2F": {
+            "positionPixels": [130, 30]
+        },
+        "MAP_LIBRARY_1F": {
+            "positionPixels": [91, 11]
+        },
+        "MAP_LIBRARY_2F": {
+            "positionPixels": [91, 11]
+        },
+        "MAP_BASIL_HOUSE_1F": {
+            "positionPixels": [84, 11]
+        },
+        "MAP_BASIL_HOUSE_2F": {
+            "positionPixels": [84, 11]
+        },
+        "MAP_HARVEST_SPRITES_HUT": {
+            "positionPixels": [219, 6]
+        },
+        "MAP_FARMHOUSE": {
+            "positionPixels": [72, 71]
+        },
+        "MAP_MAYOR_HOUSE": {
+            "positionPixels": [114, 11]
+        },
+        "MAP_AJA_WINERY_1F": {
+            "positionPixels": [88, 30]
+        },
+        "MAP_AJA_WINERY_2F": {
+            "positionPixels": [88, 30]
+        },
+        "MAP_AJA_WINERY_STORAGE_1F": {
+            "positionPixels": [100, 26]
+        },
+        "MAP_AJA_WINERY_STORAGE_B1F": {
+            "positionPixels": [100, 26]
+        },
+        "MAP_BEACH_HOUSE": {
+            "positionPixels": [228, 53]
+        },
+        "MAP_KAI_RESTAURANT": {
+            "positionPixels": [203, 39]
+        },
+        "MAP_BARN": {
+            "positionPixels": [90, 68]
+        },
+        "MAP_BLACKSMITH": {
+            "positionPixels": [96, 49]
+        },
+        "MAP_TOWN_COTTAGE": {
+            "positionPixels": [117, 52]
+        },
+        "MAP_GOTZ_HOUSE": {
+            "positionPixels": [119, 88]
+        },
+        "MAP_YODEL_RANCH_HOUSE_1F": {
+            "positionPixels": [157, 65]
+        },
+        "MAP_YODEL_RANCH_HOUSE_2F": {
+            "positionPixels": [157, 65]
+        },
+        "MAP_LAKE_MINE_ENTRANCE": {
+            "positionPixels": [10, 79]
+        },
+        "MAP_MOTHERS_HILL_SUMMIT_CLEAR": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MOTHERS_HILL_SUMMIT_RAIN": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MOTHERS_HILL_SUMMIT_SNOW": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MOTHERS_HILL_SUMMIT_WINTER": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_TUTORIAL_CROP_FIELD": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_TUTORIAL_PASTURE": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_TUTORIAL_CHICKEN_COOP": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_TUTORIAL_BARN": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MFOMT_OPENING_PLAYER_HOME": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MFOMT_OPENING_ADVERTISEMENT_MONTAGE_1": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MFOMT_OPENING_ADVERTISEMENT_MONTAGE_2": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MFOMT_OPENING_ADVERTISEMENT_MONTAGE_3": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MFOMT_OPENING_ADVERTISEMENT_MONTAGE_4": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_MFOMT_OPENING_PHONE_CALL_SCENE": {
+            "positionPixels": [0, 0]
+        },
+        "MAP_SPRING_MINE_FLOOR_0": {
+            "positionPixels": [40, 63],
+            "symbol": "gTownMapAreaLookupFallback_03ATo139"
+        },
+        "MAP_LAKE_MINE_FLOOR_0": {
+            "positionPixels": [10, 79],
+            "symbol": "gTownMapAreaLookupFallback_13ATo239"
+        }
+    },
+    "regionOrder": [
+        "MAP_MOTHERS_HILL_MIDDLE",
+        "MAP_FOREST",
+        "MAP_NORTH_SIDE_TOWN",
+        "MAP_SOUTH_SIDE_TOWN",
+        "MAP_MINERAL_BEACH"
+    ]
+}

@@ -113,3 +113,19 @@ $(FISHING_TABLE): $(FISHING_SOURCES) $(wildcard data/maps/*/map.json) $(MAP_LAYO
 FISHING_INPUTS := $(MAP_BUILD)/src/fishing_area.o $(MAP_BUILD)/src/fishing_area.d
 $(FISHING_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(FISHING_INPUTS): $(FISHING_TABLE)
+
+TOWN_MAP_TABLES := $(addprefix $(MAP_BUILD)/generated/maps/,town_map.inc town_regions.inc)
+FARM_MAP_TABLES := $(addprefix $(MAP_BUILD)/generated/maps/,farm_markers.inc farm_buildings.inc)
+$(TOWN_MAP_TABLES): data/maps/town_map.json include/constants/maps.h
+$(FARM_MAP_TABLES): data/maps/farm/farm_map.json
+$(MAP_BUILD)/generated/maps/farm_buildings.inc: src/farm_map_graphics.c $(wildcard graphics/others/farm_status_tilemaps/*.map)
+
+$(TOWN_MAP_TABLES) $(FARM_MAP_TABLES): $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) $(@F:.inc=) $(filter %.json,$^) > $@
+
+TOWN_MAP_INPUTS := $(MAP_BUILD)/src/town_map.o $(MAP_BUILD)/src/town_map.d
+FARM_MAP_INPUTS := $(MAP_BUILD)/src/farm_map_screen.o $(MAP_BUILD)/src/farm_map_screen.d $(filter $(MAP_BUILD)/src/farm_map_screen.assets.mk,$(MAP_GRAPHICS_DEPS))
+$(TOWN_MAP_INPUTS) $(FARM_MAP_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(TOWN_MAP_INPUTS): $(TOWN_MAP_TABLES)
+$(FARM_MAP_INPUTS): $(FARM_MAP_TABLES)
