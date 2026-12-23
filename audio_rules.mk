@@ -5,8 +5,7 @@ ALL_MID_ASM := $(patsubst %.mid,%.s,$(wildcard $(MID_SUBDIR)/*.mid))
 DIRECT_SOUND_DIR := sound/direct_sound_samples
 DIRECT_SOUND_BINS := $(patsubst %.wav,%.bin,$(wildcard $(DIRECT_SOUND_DIR)/*.wav))
 
-$(MID_BUILDDIR)/%.o: $(MID_ASM_DIR)/%.s sound/MPlayDef.s Makefile
-	@mkdir -p $(@D)
+$(MID_BUILDDIR)/%.o: $(MID_ASM_DIR)/%.s $(MID_BUILDDIR)/%.d
 	@echo "AS $<"
 	@$(AS) $(ASFLAGS) -I sound -o $@ $<
 

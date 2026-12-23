@@ -15,9 +15,11 @@ TERRAIN_TABLES := $(patsubst data/maps/%.json,$(MAP_BUILD)/generated/maps/%.inc,
 
 $(MAP_LAYOUT_TABLE): $(TERRAIN_DEFS)
 
+TERRAIN_REGION := $(REGION_DIR)
+
 $(TERRAIN_TABLES): $(MAP_BUILD)/generated/maps/%.inc: data/maps/%.json $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
 	@mkdir -p $(@D)
-	$(MAPCOMPILER) terrain $< $(or $(REGION_DIR),$(REGION)) > $@
+	$(MAPCOMPILER) terrain $< $(TERRAIN_REGION) > $@
 
 $(MAP_BUILD)/src/map_terrain.o $(MAP_BUILD)/src/map_terrain.d: $(TERRAIN_TABLES)
 
@@ -68,9 +70,7 @@ $(SCENE_CODE) $(SCENE_CODE:.o=.d): $(SCENE_HEADER)
 SCENE_TERRAIN_OBJECTS := $(addprefix $(MAP_BUILD)/src/,map_terrain.o field_render_resource_data.o)
 $(SCENE_TERRAIN_OBJECTS) $(SCENE_TERRAIN_OBJECTS:.o=.d): $(SCENE_GRIDS)
 SCENE_INPUTS := $(SCENE_CODE) $(MAP_BUILD)/src/field_render_resource_data.o $(MAP_BUILD)/src/field_render_farm_house_data.o
-SCENE_ASSET_DEPS := $(filter $(MAP_BUILD)/src/field_render_farm_house_data.assets.mk,$(MAP_GRAPHICS_DEPS))
-$(SCENE_ASSET_DEPS): $(SCENE_TABLES)
-$(SCENE_INPUTS) $(SCENE_INPUTS:.o=.d) $(SCENE_ASSET_DEPS): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(SCENE_INPUTS) $(SCENE_INPUTS:.o=.d): private CPPFLAGS += -iquote $(MAP_BUILD)
 
 FIELD_ITEM_SOURCES := $(wildcard data/maps/*/field_items.json)
 FIELD_ITEM_TABLE := $(MAP_BUILD)/generated/maps/field_items.inc
@@ -96,7 +96,7 @@ $(addsuffix .hh,$(NPC_TABLES)): $(MAP_BUILD)/generated/npcs/%.hh: data/npcs/%/sc
 
 $(addsuffix .inc,$(NPC_TABLES)): $(MAP_BUILD)/generated/npcs/%.inc: data/npcs/%/schedule.json $(MAPCOMPILER) map_file_rules.mk
 	@mkdir -p $(@D)
-	$(MAPCOMPILER) schedule $< $(or $(REGION_DIR),$(REGION)) > $@
+	$(MAPCOMPILER) schedule $< $(REGION_DIR) > $@
 
 $(addsuffix .o,$(NPC_INPUTS)) $(addsuffix .d,$(NPC_INPUTS)): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(addsuffix .o,$(NPC_READERS)) $(addsuffix .d,$(NPC_READERS)): $(addsuffix .hh,$(NPC_TABLES))

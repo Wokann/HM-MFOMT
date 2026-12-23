@@ -1,113 +1,352 @@
-.DEFAULT_GOAL := all
+.SUFFIXES:
+.SECONDARY:
 .DELETE_ON_ERROR:
+.DEFAULT_GOAL := all
 
-REGION ?= jp
-REGIONS := jp us
-BUILD := build/$(REGION)
-ROM := mfomt_$(REGION)
-BASE := baserom_$(REGION).gba
+# ==================
+# = PROJECT CONFIG =
+# ==================
+
 include config.mk
 
-ifneq ($(DEVKITARM),)
-export PATH := $(DEVKITARM)/bin:$(PATH)
+BUILD_RULES := Makefile config.mk
+
+INCLUDE_DIRS := \
+  tools/agbcc/include \
+  tools/libagbc++
+
+SRC_DIR = src
+BUILD_DIR = build/$(BUILD_VARIANT)
+DATA_ASM_SUBDIR = data
+MID_SUBDIR = sound/songs/midi
+
+DATA_ASM_BUILDDIR = $(BUILD_DIR)/$(DATA_ASM_SUBDIR)
+MID_BUILDDIR = $(BUILD_DIR)/$(MID_SUBDIR)
+
+# ====================
+# = TOOL DEFINITIONS =
+# ====================
+
+TOOLCHAIN ?= $(DEVKITARM)
+
+ifneq (,$(TOOLCHAIN))
+  export PATH := $(TOOLCHAIN)/bin:$(PATH)
 endif
+
+PREFIX := arm-none-eabi-
+
+export OBJCOPY := $(PREFIX)objcopy
+export AS := $(PREFIX)as
+export CPP := $(PREFIX)cpp
+export LD := $(PREFIX)ld
+export NM := $(PREFIX)nm
+export STRIP := $(PREFIX)strip
+
 ifeq ($(OS),Windows_NT)
-EXE := .exe
+  EXE := .exe
+  ifneq (,$(filter UCRT64 CLANGARM64,$(MSYSTEM)))
+    ifeq ($(origin CC),default)
+      export CC := gcc
+    endif
+    HOSTCC ?= $(CC)
+  endif
+  ifeq ($(MSYSTEM),CLANGARM64)
+    # The CLANGARM64 ARM toolchain provides binutils. Use Clang for preprocessing.
+    CPP := clang --target=arm-none-eabi -mcpu=arm7tdmi -E
+  endif
+else
+  EXE :=
 endif
-HOSTCC ?= gcc
-CPP := arm-none-eabi-cpp
-ifeq ($(MSYSTEM),CLANGARM64)
-CPP := clang --target=arm-none-eabi -mcpu=arm7tdmi -E
-endif
-CC1 := tools/agbcc/bin/agbcc$(EXE)
-OLD_CC1 := tools/agbcc/bin/old_agbcc$(EXE)
-CC1PLUS := tools/agbcc/bin/agbcp$(EXE)
+
+CC1      := tools/agbcc/bin/agbcc$(EXE)
+CC1PLUS  := tools/agbcc/bin/agbcp$(EXE)
 ARM_CC1 := tools/agbcc/bin/agbcc_arm$(EXE)
 ARM_CC1PLUS := tools/agbcc/bin/agbcp_arm$(EXE)
-CPPFLAGS := -Itools/agbcc/include -Itools/libagbc++ -Iinclude -Itext/$(REGION) -I. -DREGION_$(LANGUAGE)=1 -Wno-trigraphs -fno-exceptions
-CFLAGS := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
-CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
-AS := arm-none-eabi-as
-LD := arm-none-eabi-ld
-OBJCOPY := arm-none-eabi-objcopy
-ASFLAGS := -mcpu=arm7tdmi --defsym REGION_$(LANGUAGE)=1
+HOSTCC ?= cc
+
+OLD_CC1  := tools/agbcc/bin/old_agbcc$(EXE)
 
 include make_tools.mk
+
+# ================
+# = BUILD CONFIG =
+# ================
+
+INCFLAGS     := $(foreach dir, $(INCLUDE_DIRS), -I "$(dir)")
+
+CPPFLAGS := $(INCFLAGS) -iquote $(BUILD_DIR) -I . -iquote . -iquote include -Wno-trigraphs -fno-exceptions -D$(REGION_DEFINE)=1 -DLANGUAGE_$(LANGUAGE_CODE)=1
+CFLAGS   := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
+CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
+ASFLAGS  := $(INCFLAGS) -I . -I include -mcpu=arm7tdmi --defsym $(REGION_DEFINE)=1
+SCANINC_DEFINES := -D$(REGION_DEFINE) $(addprefix -U,$(filter-out $(REGION_DEFINE),REGION_JP REGION_US))
+
+ROM := $(BUILD_NAME).gba
+ELF := $(ROM:.gba=.elf)
+MAP := $(ROM:.gba=.map)
+SYM := $(ROM:.gba=.sym)
+
+C_SRCS := $(wildcard $(SRC_DIR)/*.c $(SRC_DIR)/rt/*.c graphics/others/font/*.c)
+C_SRCS := $(filter-out %.jp.c %.us.c,$(C_SRCS)) $(wildcard $(SRC_DIR)/*.$(REGION_DIR).c)
+C_OBJS := $(C_SRCS:%.c=$(BUILD_DIR)/%.o)
+
+CXX_SRCS := $(wildcard $(SRC_DIR)/*.cc $(SRC_DIR)/rt/*.cc)
+CXX_OBJS := $(CXX_SRCS:%.cc=$(BUILD_DIR)/%.o)
+
+C_ASM_SRCS := $(wildcard $(SRC_DIR)/*.s)
+C_ASM_OBJS := $(C_ASM_SRCS:%.s=$(BUILD_DIR)/%.o)
+
+DATA_ASM_SRCS := $(wildcard $(DATA_ASM_SUBDIR)/*.s)
+DATA_ASM_SRCS := $(filter-out %.jp.s %.us.s,$(DATA_ASM_SRCS)) $(wildcard $(DATA_ASM_SUBDIR)/*.$(REGION_DIR).s)
+DATA_ASM_OBJS := $(patsubst $(DATA_ASM_SUBDIR)/%.s,$(DATA_ASM_BUILDDIR)/%.o,$(DATA_ASM_SRCS))
+
+MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
+MID_OBJS := $(patsubst $(MID_SUBDIR)/%.mid,$(MID_BUILDDIR)/%.o,$(MID_SRCS))
+
+ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS) $(MID_OBJS)
+ALL_DEPS := $(ALL_OBJS:%.o=%.d)
+
 include graphics_file_rules.mk
-MAP_BUILD := $(BUILD)
+MAP_BUILD := $(BUILD_DIR)
 include map_file_rules.mk
-MID_SUBDIR := sound/songs/midi
-MID_BUILDDIR := $(BUILD)/$(MID_SUBDIR)
 include audio_rules.mk
 
-.PHONY: all $(REGIONS) compare clean tools
-all: $(ROM).gba
+SUBDIRS := $(sort $(dir $(ALL_OBJS)))
+$(shell mkdir -p $(SUBDIRS))
 
-$(REGIONS): | $(filter-out build/% $(foreach ext,4bpp gbapal map.lz 4bpp.lz,%.jp.$(ext) %.us.$(ext)),$(MAP_GRAPHICS)) \
-    $(ALL_MID_ASM) $(DIRECT_SOUND_BINS) $(INTRO_MAPS) \
-    $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS) $(MAPCOMPILER)
-	@$(MAKE) REGION=$@ all
+# ===========
+# = RECIPES =
+# ===========
 
-compare: all
-	@cmp $(BASE) $(ROM).gba
-	@sha1sum -c $(ROM).sha1
+all: $(ROM) $(SYM)
 
-clean:
-	$(RM) -r $(BUILD) $(ROM).gba $(ROM).elf $(ROM).map
+REGION_TARGETS := jp us
+REGION_COMPARE_TARGETS := $(addprefix compare_,$(REGION_TARGETS))
+REGION_CLEAN_TARGETS := $(addprefix clean_,$(REGION_TARGETS))
 
-SCRIPT_DIR := $(BUILD)/data/scripts
-SCRIPT_STAMP := $(SCRIPT_DIR)/bundle.stamp
-C_ASM_SRCS := $(wildcard src/*.s)
-OBJECTS := $(C_ASM_SRCS:.s=.o) data/scripts/script_table.o data/scripts/scripts.o
-MID_SRCS := $(wildcard $(MID_SUBDIR)/*.mid)
-MID_OBJS := $(MID_SRCS:.mid=.o)
-OBJECTS += data/sound_data.o $(MID_OBJS)
-ifeq ($(REGION),jp)
-OBJECTS += data/sound_samples_extend.jp.o
+# Region submakes share generated graphics and host tools. Keep them ordered;
+# each recursive build still uses the requested parallel job count.
+ifneq ($(filter $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) $(REGION_CLEAN_TARGETS) clean_all,$(MAKECMDGOALS)),)
+.NOTPARALLEL:
 endif
 
-TEXT_SOURCES := $(wildcard text/$(REGION)/*.c text/$(REGION)/*.cc)
-INCLUDED_TEXT := game_scene_state_1.cc game_scene_state_2.cc sram_image.cc decimal_text.cc new_game_menu_1.cc new_game_menu_2.cc new_game_name_entry.cc \
-    new_game_identity.cc new_game_name_input.cc animal_data.cc animal_actor.cc game_state.cc game_scene.cc player_actor.cc \
-    farming_tutorial_script.cc main_menu_data.cc frisbee_core.cc frisbee_scoreboard.cc farm_status_screen.cc animal_festival_selection.cc new_game_birthday_input.cc intro_story_scene.cc records_screen.cc scroll_menu.cc \
-    staff_credits.cc town_map_1.cc town_map_2.cc scene_reference_page.cc \
-    scene_poultry_farm_shop_1.cc scene_poultry_farm_shop_2.cc scene_supermarket_1.cc \
-    scene_supermarket_2.cc scene_clinic_shop.cc scene_inn_shop_1.cc scene_inn_shop_2.cc \
-    scene_won_shop.cc scene_winery_shop.cc scene_special_merchant_shop.cc \
-    scene_beach_cafe_shop_1.cc scene_beach_cafe_shop_2.cc scene_blacksmith_shop_1.cc scene_blacksmith_shop_2.cc \
-    scene_carpenter_shop_1.cc scene_carpenter_shop_2.cc scene_yodel_ranch_shop_1.cc scene_yodel_ranch_shop_2.cc \
-    scene_refrigerator.cc scene_rucksack.cc scene_shelf.cc scene_tool_chest.cc scene_blacksmith_upgrade.cc \
-    scene_gift_wrapping.cc scene_gamecube_link.cc gamecube_link_save.cc scene_cooking_1.cc scene_cooking_2.cc \
-    animal.cc fishing_results_data.cc character_names_empty.cc npc_collection.cc calendar.cc shop_common_1.cc shop_common_2.cc \
-    scene_calendar_core_1.cc scene_calendar_core_2.cc scene_calendar.cc name_entry.cc fishing.cc field_render_runtime_data.cc farm_degree.cc \
-    game_menu_1.cc game_menu_2.cc game_menu_3.cc game_menu_4.cc \
-    horse_race_1.cc horse_race_2.cc horse_race_medal_exchange_1.cc horse_race_medal_exchange_2.cc \
-    entity_actor.cc harvest_sprite_actor.cc npc_entity.cc \
-    roaming_npc_actor.cc world_prop_entities.cc wild_dog_actor.cc scene_text_variables.cc script_engine.cc item_%.cc scene_%_minigame_2.cc \
-    scene_chicken_festival_1.cc scene_chicken_festival_2.cc
-TEXT_SOURCES := $(filter-out $(addprefix text/$(REGION)/,$(INCLUDED_TEXT)),$(TEXT_SOURCES))
-TEXT_OBJECTS := $(addprefix text/,$(addsuffix .o,$(basename $(notdir $(TEXT_SOURCES)))))
-SOURCE_OBJECTS := $(patsubst %.cc,%.o,$(wildcard src/*.cc))
-C_SRCS := $(filter-out $(addprefix %.,$(addsuffix .c,$(REGIONS))),$(wildcard src/*.c))
-C_SRCS += $(wildcard src/*.$(REGION).c graphics/others/font/*.c)
-C_OBJS := $(C_SRCS:%.c=%.o)
-OBJECTS += $(TEXT_OBJECTS) $(SOURCE_OBJECTS) $(C_OBJS)
--include $(TITLE_OBJECT:.o=.d) $(addprefix $(BUILD)/,$(C_OBJS:.o=.d))
--include $(addprefix $(BUILD)/,$(SOURCE_OBJECTS:.o=.d))
--include $(addprefix $(BUILD)/,$(TEXT_OBJECTS:.o=.d))
+$(REGION_TARGETS):
+	@$(MAKE) REGION=$@ all
 
-define COMPILE_SOURCE
-	@mkdir -p $(@D)
-	$(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.o=.d) -MT $@ $< -o $(@:.o=.i)
-	$(if $(or $(filter %.c,$<),$(FOMT_C_INCBIN)),sed -i -f $(GFX_SELECTION) $(@:.o=.i) && $(TEXT_PREPROC) incbin $(@:.o=.i))
-	$(TEXT_TOOL) source charmap.txt $(LANGUAGE) $(@:.o=.i) $(@:.o=.text.i) $(FOMT_TEXT_SOURCE_ARGS)
-	$(1) $(2) -o $(@:.o=.s) $(@:.o=.text.i)
-	$(TEXT_PREPROC) asm $(@:.o=.text.i) $(@:.o=.s)
-	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
+$(REGION_COMPARE_TARGETS): compare_%:
+	@$(MAKE) REGION=$* compare
+
+$(REGION_CLEAN_TARGETS): clean_%:
+	@$(MAKE) REGION=$* clean
+
+clean_all: $(REGION_CLEAN_TARGETS)
+	@find graphics data/maps -type f \( -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' \
+	    -o -name '*.gbapal' -o -name '*.lz' \) -exec rm -f {} +
+	@rm -f $(ALL_MID_ASM) $(DIRECT_SOUND_BINS)
+
+# Check the selected build against its original ROM checksum.
+
+compare: all
+	@cmp baserom_$(REGION_DIR).gba $(ROM)
+	tr -d '\r' < $(BUILD_NAME).sha1 | sha1sum -c -
+
+.PHONY: all tools compare clean_all $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) \
+        $(REGION_CLEAN_TARGETS)
+
+# Select one encoding table for C/C++, guides, and FoMTScript scripts.
+TEXT_CHARMAP ?= $(or $(wildcard text/$(LANGUAGE_DIR)/charmap.txt),charmap.txt)
+SOURCE_CHARMAP := $(TEXT_CHARMAP)
+SOURCE_LANGUAGE := $(LANGUAGE_CODE)
+
+# Only the cartridge encoding is valid for persisted data and the link protocol.
+BASE_TEXT_OBJS := $(addprefix $(BUILD_DIR)/src/,sram_image.o gamecube_link_save.o new_game_name_input_lifetimes.o)
+$(BASE_TEXT_OBJS): private SOURCE_LANGUAGE := $(GAME_REGION)
+$(BASE_TEXT_OBJS): private SOURCE_CHARMAP := charmap.txt
+$(BASE_TEXT_OBJS): charmap.txt
+
+TEXT_DIR := text
+REGION_TEXT_DIR := $(TEXT_DIR)/$(LANGUAGE_DIR)
+
+# Exclude fragments compiled inside src owners from the standalone text objects.
+REGION_TEXT_SOURCES := $(wildcard $(REGION_TEXT_DIR)/*.cc)
+REGION_TEXT_FRAGMENTS := $(addprefix $(REGION_TEXT_DIR)/, \
+    $(sort $(shell grep -RhoE '^#include FOMT_(BASE_)?TEXT_INCLUDE\([[:alnum:]_]+\.cc\)' \
+    $(SRC_DIR) include | sed -e 's/^.*INCLUDE.//' -e 's/.$$//')))
+STAFF_CREDITS_SOURCE := $(REGION_TEXT_DIR)/staff_credits.cc
+REGION_TEXT_OBJS := $(patsubst $(REGION_TEXT_DIR)/%.cc,$(BUILD_DIR)/$(TEXT_DIR)/%.o,\
+    $(filter-out $(REGION_TEXT_FRAGMENTS) $(STAFF_CREDITS_SOURCE),$(REGION_TEXT_SOURCES)))
+REGION_TEXT_DEPS := $(REGION_TEXT_OBJS:.o=.d)
+
+SCRIPT_SOURCE_DIR := data/scripts
+SCRIPT_TEXT_DIR := text/$(LANGUAGE_DIR)/script
+SCRIPT_OUTPUT_DIR := $(BUILD_DIR)/data/scripts
+SCRIPT_LIBRARY := include/mfomt_callables.h
+SCRIPT_TABLE := include/mfomt_scripts.h
+SCRIPT_CONSTANTS := include/mfomt_constants.h
+SCRIPT_SOURCES := $(wildcard $(SCRIPT_SOURCE_DIR)/*.script.c)
+SCRIPT_BUNDLE_STAMP := $(SCRIPT_OUTPUT_DIR)/.script-bundle.stamp
+SCRIPTS_ASM := $(SCRIPT_OUTPUT_DIR)/scripts.s
+SCRIPT_TABLE_ASM := $(SCRIPT_OUTPUT_DIR)/script_table.s
+SCRIPTS_BIN := $(SCRIPT_OUTPUT_DIR)/scripts.bin
+SCRIPT_BUNDLE_DEP := $(SCRIPT_OUTPUT_DIR)/scripts.d
+SCRIPT_BUNDLE_OUTPUTS := $(SCRIPTS_ASM) $(SCRIPT_TABLE_ASM) $(SCRIPTS_BIN) $(SCRIPT_BUNDLE_DEP)
+SCRIPTS_OBJ := $(SCRIPT_OUTPUT_DIR)/scripts.o
+SCRIPT_TABLE_OBJ := $(SCRIPT_OUTPUT_DIR)/script_table.o
+
+ALL_OBJS += $(REGION_TEXT_OBJS) $(SCRIPTS_OBJ) $(SCRIPT_TABLE_OBJ)
+ALL_DEPS += $(REGION_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
+
+.SECONDARY: $(SCRIPT_BUNDLE_OUTPUTS)
+
+# Bootstrap generated type metadata before scanning headers. Only actual
+# include users acquire a normal dependency on it in their compiler .d file.
+$(ALL_DEPS): | $(UI_GRAPHICS_SIZE_HEADER)
+
+$(SCRIPT_BUNDLE_STAMP): $(BUILD_RULES) $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
+	@mkdir -p $(SCRIPT_OUTPUT_DIR)
+	@$(FOMTSCRIPT) bundle $(SCRIPT_SOURCE_DIR) -o $(SCRIPT_OUTPUT_DIR) --layout packed \
+		--library $(SCRIPT_LIBRARY) --script-table $(SCRIPT_TABLE) --constants $(SCRIPT_CONSTANTS) \
+		--charmap $(TEXT_CHARMAP) -I include -I $(SCRIPT_TEXT_DIR) \
+		--dep-target $(SCRIPT_BUNDLE_STAMP) -D GAME_MFOMT -D REGION_$(LANGUAGE_CODE)
+	@touch $@
+
+$(SCRIPT_BUNDLE_OUTPUTS): $(SCRIPT_BUNDLE_STAMP)
+
+$(SCRIPTS_OBJ): $(SCRIPTS_ASM)
+	@echo "AS $<"
+	@$(AS) $(ASFLAGS) $< -o $@
+
+$(SCRIPT_TABLE_OBJ): $(SCRIPT_TABLE_ASM)
+	@echo "AS $<"
+	@$(AS) $(ASFLAGS) $< -o $@
+
+# Preprocess sources, encode game text, compile and normalize assembler syntax.
+define FOMT_COMPILE
+@echo "$(if $(filter c,$(1)),CC,CP) $<"
+@mkdir -p $(dir $@)
+@$(CPP) $(CPPFLAGS) $< > $(@:.o=.fomt-preprocessed.$(1))
+$(if $(FOMT_C_INCBIN),@sed -i -f $(GFX_SELECTION) $(@:.o=.fomt-preprocessed.$(1)))
+$(if $(FOMT_C_INCBIN),@$(TEXT_PREPROC) incbin $(@:.o=.fomt-preprocessed.$(1)))
+@$(TEXT_TOOL) source $(SOURCE_CHARMAP) $(SOURCE_LANGUAGE) $(@:.o=.fomt-preprocessed.$(1)) $(@:.o=.fomt-text.$(1)) $(FOMT_TEXT_SOURCE_ARGS)
+@$(2) $(3) -o $(@:.o=.s) $(@:.o=.fomt-text.$(1))
+@$(TEXT_PREPROC) asm $(@:.o=.fomt-text.$(1)) $(@:.o=.s)
+@$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
 endef
 
-ARM_IWRAM_C_OBJS := $(BUILD)/src/iwram_palette_blend.o
-ARM_IWRAM_CXX_OBJS := $(addprefix $(BUILD)/src/, iwram_sprite_submit.o iwram_font.o iwram_sort.o)
+define FOMT_SCAN_C
+@mkdir -p $(dir $@)
+@$(CPP) $(CPPFLAGS) $< -o $@ -MM -MG -MP -MT $@ -MT $(@:.d=.o)
+endef
+
+# Regional sources link at region-neutral paths.
+$(REGION_TEXT_DEPS): $(BUILD_DIR)/$(TEXT_DIR)/%.d: $(REGION_TEXT_DIR)/%.cc $(BUILD_RULES)
+	$(FOMT_SCAN_C)
+
+$(REGION_TEXT_OBJS): $(BUILD_DIR)/$(TEXT_DIR)/%.o: $(REGION_TEXT_DIR)/%.cc $(BUILD_DIR)/$(TEXT_DIR)/%.d $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1PLUS)
+	$(call FOMT_COMPILE,cc,$(CC1PLUS),$(CXXFLAGS))
+
+# ROM from ELF
+$(ROM): $(ELF) $(GBAFIX) config.mk
+	$(OBJCOPY) -O binary --gap-fill 0xff --pad-to 0x09000000 $< $@
+	@$(GBAFIX) $@ -p -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent
+
+# Address/name pairs for the debugger's armips-style .sym reader.
+$(SYM): $(ELF)
+	@$(NM) -n --defined-only $< | awk '\
+	    $$1 ~ /^0[2389]/ && NF == 3 && $$3 !~ /^\./ { sub(/\r$$/, "", $$3); print $$1, $$3; found = 1 } \
+	    END { exit !found }' > $@
+
+# ELF
+$(ELF): $(ALL_OBJS) $(LDS) tools/agbcc/lib/libgcc.a
+	@echo "LD $(LDS) $(ALL_OBJS:$(BUILD_DIR)/%=%)"
+	@cd $(BUILD_DIR) && $(LD) -T $(LDS_LINK_PATH) -Map "$(abspath $(MAP))" -L../../tools/agbcc/lib -lgcc -lc $(ALL_OBJS:$(BUILD_DIR)/%=%) -o "$(abspath $@)"
+	@$(STRIP) -N .gcc2_compiled. $(ELF)
+
+$(BUILD_DIR)/%.d: %.c $(BUILD_RULES)
+	$(FOMT_SCAN_C)
+
+$(BUILD_DIR)/%.d: %.cc $(BUILD_RULES)
+	$(FOMT_SCAN_C)
+
+$(BUILD_DIR)/%.o: %.c $(BUILD_DIR)/%.d $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1)
+	$(call FOMT_COMPILE,c,$(CC1),$(CFLAGS))
+
+$(BUILD_DIR)/%.o: %.cc $(BUILD_DIR)/%.d $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1PLUS)
+	$(call FOMT_COMPILE,cc,$(CC1PLUS),$(CXXFLAGS))
+
+# This remains the ordinary C++ rule above.  Its explicit authoring marker
+# needs only the selected visible-credit input; field layout is source-derived.
+$(BUILD_DIR)/src/staff_credits.o: FOMT_TEXT_SOURCE_ARGS := $(STAFF_CREDITS_SOURCE)
+$(BUILD_DIR)/src/staff_credits.o: $(STAFF_CREDITS_SOURCE)
+
+# Scan before assembly so a missing generated resource can be built from its
+# authored source. Nested include edits also update the dependency graph.
+$(BUILD_DIR)/%.d: %.s $(SCANINC) $(BUILD_RULES)
+	@mkdir -p $(dir $@)
+	@$(SCANINC) -M $@ $(SCANINC_DEFINES) $(INCFLAGS) -I . -I include -I sound $<
+
+# ASM object
+$(BUILD_DIR)/%.o: %.s $(BUILD_DIR)/%.d
+	@echo "AS $<"
+	@$(AS) $(ASFLAGS) $< -o $@
+
+# These translation units own their class tables and out-of-line definitions.
+$(addprefix $(BUILD_DIR)/src/, \
+    scene.o town_map_selection.o scene_sprite_group.o scene_sprite_indexed.o \
+    frisbee_scoreboard_lifetimes.o frisbee_lifetimes.o horse_race_lifetimes.o \
+    farm_status_screen_lifetimes.o animal_festival_selection_lifetimes.o \
+    new_game_birthday_input_lifetimes.o farm_map_screen_lifetimes.o \
+    records_screen_lifetimes.o scroll_menu_lifetimes.o staff_credits_lifetimes.o \
+    town_map_lifetimes.o scene_reference_page_lifetimes.o script_engine_lifetimes.o \
+    script_jump_table_search.o farming_tutorial_callbacks.o \
+    farming_tutorial.o scene_gamecube_link_lifetimes.o \
+    gamecube_link_scene_lifetimes.o farming_tutorial_world_lifetimes.o \
+    farming_tutorial_map_lifetimes.o farming_tutorial_player_lifetimes.o \
+    player_actor_lifetimes.o npc_actor_lifetimes.o scene_cooking_lifetimes.o \
+    scene_calendar_lifetimes.o scene_minigames.o scene_minigames_lifetimes.o \
+    scene_animal_care_minigame_lifetimes.o scene_chicken_festival_lifetimes.o \
+    scene_harvesting_minigame_lifetimes.o scene_watering_minigame_lifetimes.o \
+    event_state_search.o harvest_sprite_target_search.o hardware_linked_list.o \
+    hardware_linked_list_lifetimes.o hardware_sound_command_lifetimes.o \
+    game_menu_lifetimes.o game_menu_selection.o ui_text_commands.o \
+    scene_text_variable_lifetimes.o hardware_blend.o hardware_interrupt_guard.o \
+    font_draw.o scroll_state.o game_object.o entity.o entity_actor.o \
+    animal_actor_tables.o animal_actor.o harvest_sprite_actor.o new_game_identity.o \
+    new_game_name_input.o wild_dog_actor.o font_decimal.o game_scene_controller.o \
+    world_prop_entities.o ui_text_window.o scene_menu_transitions.o \
+    intro_scene_factory.o intro_scene_lifetimes.o new_game_menu_lifetimes.o \
+    new_game_menu_factory.o new_game_name_entry_factory.o \
+    new_game_name_entry_lifetimes.o name_entry_lifetimes.o \
+    town_map_transition_lifetimes.o town_map_transition.o \
+    scene_clock_transition_lifetimes.o scene_clock_transition.o game_scene_return.o \
+    game_scene_return_lifetimes.o gamecube_link_scene.o \
+    new_game_identity_lifetimes.o new_game_name_input_lifetimes.o \
+    main_menu_widget_lifetimes.o main_menu_widget.o ui_state.o \
+    animal_actor_lifetimes.o harvest_sprite_actor_lifetimes.o world_prop_lifetimes.o \
+    hardware_blend_tables.o resource_archive.o shop_scene_tables.o \
+    status_screen_transitions.o hardware_context_commands.o \
+    hardware_dma_copy_commands.o ui_text_window_commands.o entity_actor_lifetimes.o \
+    world_map_command_lifetimes.o saved_map_tree.o world_ambient_behaviors.o intro_story_lifetimes.o \
+    name_entry.o resource_archive_provider.o resource_archive_lifetimes.o): CXXFLAGS += -fno-weak
+
+$(addprefix $(BUILD_DIR)/src/, \
+    game_scene.o game_scene_tables.o game_scene_state.o game_scene_state_tables.o \
+    game_scene_controller_tables.o game_world_tables.o game_world.o \
+    game_world_interface.o scene_sprite_tables.o scene_sprite.o intro_story_scene.o \
+    hardware_manager_tables.o hardware_context.o hardware_context_tables.o \
+    world_map_tables.o resource_sprite_renderer_tables.o \
+    shop_common_tables.o script_engine_base_tables.o scene_gamecube_link.o \
+    hardware_sound.o ui_vcount.o map_clock_status_lifetimes.o \
+    entity_visual_controller.o world_sprite_effects.o): CXXFLAGS += -fno-weak -fno-implement-inlines
+
+# Keep the out-of-line search owner's top-tested loop.
+$(BUILD_DIR)/src/scene_reference_page_lifetimes.o: CXXFLAGS += -fno-rerun-loop-opt
+
+# overrides for matching
+# Native ARM code in IWRAM uses the installed ARM frontend. Its
+# frameless output matches the original ABI. The frontend rejects
+# -fhex-asm and warns about debug information without a frame pointer.
+ARM_IWRAM_C_OBJS := $(BUILD_DIR)/src/iwram_palette_blend.o
+ARM_IWRAM_CXX_OBJS := $(addprefix $(BUILD_DIR)/src/, iwram_sprite_submit.o iwram_font.o iwram_sort.o)
 $(ARM_IWRAM_C_OBJS) $(ARM_IWRAM_CXX_OBJS): CPPFLAGS += -DFOMT_ARM_CODE=1
 $(ARM_IWRAM_C_OBJS): CC1 := $(ARM_CC1)
 $(ARM_IWRAM_C_OBJS): CFLAGS := -quiet $(filter-out -g -fhex-asm,$(CFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
@@ -116,97 +355,38 @@ $(ARM_IWRAM_CXX_OBJS): CC1PLUS := $(ARM_CC1PLUS)
 $(ARM_IWRAM_CXX_OBJS): CXXFLAGS := $(filter-out -g -fhex-asm,$(CXXFLAGS)) -fomit-frame-pointer -mcpu=arm7tdmi
 $(ARM_IWRAM_CXX_OBJS): $(ARM_CC1PLUS)
 
-$(addprefix $(BUILD)/src/,m4a.o libc_string.o): CC1 := $(OLD_CC1)
-$(addprefix $(BUILD)/src/,m4a.o libc_string.o): $(OLD_CC1)
+$(addprefix $(BUILD_DIR)/src/,m4a.o libc_string.o): CC1 := $(OLD_CC1)
+$(addprefix $(BUILD_DIR)/src/,m4a.o libc_string.o): $(OLD_CC1)
 
-$(BUILD)/src/libc_string.o: CFLAGS += -fno-builtin
-$(BUILD)/src/libsram.o: CXXFLAGS := $(filter-out -O2,$(CXXFLAGS)) -O1
-$(BUILD)/src/joy_bus.o: CFLAGS += -fno-common
+# JoyBus keeps its C operations and native protocol bodies in ROM order.
+# Its real IWRAM variables use BSS storage instead of linker-address aliases.
+$(BUILD_DIR)/src/joy_bus.o: CFLAGS += -fno-common
 
-$(TITLE_OBJECT) $(addprefix $(BUILD)/,$(C_OBJS)): $(BUILD)/%.o: %.c $(GFX_SELECTION) $(GRAPHICS_RULES) charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
-	$(call COMPILE_SOURCE,$(CC1),$(CFLAGS))
+# The original newlib string routines use the older C compiler with interwork.
+# Keep the ordinary C channel, including its generic zero-filled text tail.
+$(BUILD_DIR)/src/libc_string.o: CFLAGS += -fno-builtin
 
-$(BUILD)/text/%.o: text/$(REGION)/%.c charmap.txt $(TEXT_TOOLS) $(CC1) Makefile
-	$(call COMPILE_SOURCE,$(CC1),$(CFLAGS))
+# The original SRAM library's RAM-copy loops and literal pools match at -O1.
+# Keep its SDK identification and compiler-generated address constants together
+# in default .rodata, as well as all six functions in physical .text order.
+$(BUILD_DIR)/src/libsram.o: CXXFLAGS := $(filter-out -O2,$(CXXFLAGS)) -O1
 
-$(BUILD)/text/%.o: text/$(REGION)/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
-	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
+clean:
+	@echo "RM $(ROM) $(ELF) $(MAP) $(SYM) $(BUILD_DIR)"
+	@rm -f $(ROM) $(ELF) $(MAP) $(SYM)
+	@rm -rf $(BUILD_DIR)/
 
-STAFF_CREDITS_SOURCE := text/$(REGION)/staff_credits.cc
-$(BUILD)/src/staff_credits.o: FOMT_TEXT_SOURCE_ARGS := $(STAFF_CREDITS_SOURCE)
-$(BUILD)/src/staff_credits.o: $(STAFF_CREDITS_SOURCE)
+.PHONY: clean
 
-# These translation units own their class tables and out-of-line definitions.
-$(addprefix $(BUILD)/src/, \
-    scene.o entity.o animal_actor_tables.o animal_actor.o \
-    game_scene_controller.o ui_text_window.o main_menu_widget.o \
-    intro_scene_factory.o intro_scene_lifetimes.o resource_archive_provider.o \
-    new_game_menu_factory.o new_game_menu_lifetimes.o new_game_name_entry_factory.o new_game_name_entry_lifetimes.o new_game_identity.o \
-    new_game_identity_lifetimes.o new_game_name_input.o new_game_name_input_lifetimes.o): CXXFLAGS += -fno-weak
-
-$(addprefix $(BUILD)/src/, \
-    animal_actor_lifetimes.o farming_tutorial_player_lifetimes.o player_actor_lifetimes.o scene_sprite_indexed.o \
-    entity_actor_lifetimes.o harvest_sprite_actor_lifetimes.o npc_actor_lifetimes.o world_prop_lifetimes.o \
-    world_ambient_behaviors.o scene_text_variable_lifetimes.o farming_tutorial_callbacks.o farming_tutorial.o \
-    ui_text_window_commands.o hardware_dma_copy_commands.o main_menu_widget_lifetimes.o script_engine_lifetimes.o \
-    ui_text_commands.o frisbee_scoreboard_lifetimes.o frisbee_lifetimes.o horse_race_lifetimes.o \
-    resource_archive_lifetimes.o intro_story_lifetimes.o farm_status_screen_lifetimes.o animal_festival_selection_lifetimes.o \
-    new_game_birthday_input_lifetimes.o farm_map_screen_lifetimes.o records_screen_lifetimes.o scroll_menu_lifetimes.o \
-    staff_credits_lifetimes.o town_map_lifetimes.o scene_reference_page_lifetimes.o shop_scene_tables.o \
-    game_menu_selection.o scene_gamecube_link_lifetimes.o scene_cooking_lifetimes.o event_state_search.o \
-    harvest_sprite_target_search.o scene_calendar_lifetimes.o scene_minigames_lifetimes.o name_entry_lifetimes.o \
-    world_map_command_lifetimes.o saved_map_tree.o farming_tutorial_world_lifetimes.o scene_animal_care_minigame_lifetimes.o scene_chicken_festival_lifetimes.o \
-    scene_harvesting_minigame_lifetimes.o scene_watering_minigame_lifetimes.o game_menu_lifetimes.o farming_tutorial_map_lifetimes.o \
-    town_map_transition.o town_map_transition_lifetimes.o scene_menu_transitions.o town_map_selection.o \
-    scene_clock_transition.o scene_clock_transition_lifetimes.o game_scene_return.o game_scene_return_lifetimes.o \
-    gamecube_link_scene.o gamecube_link_scene_lifetimes.o status_screen_transitions.o scene_sprite_group.o game_object.o \
-    hardware_linked_list.o hardware_linked_list_lifetimes.o hardware_sound_command_lifetimes.o \
-    hardware_blend.o hardware_interrupt_guard.o hardware_blend_tables.o resource_archive.o \
-    hardware_context_commands.o ui_state.o font_draw.o scroll_state.o font_decimal.o scene_minigames.o name_entry.o): CXXFLAGS += -fno-weak
-$(addprefix $(BUILD)/src/, \
-    map_clock_status_lifetimes.o entity_visual_controller.o script_engine_base_tables.o \
-    ui_vcount.o resource_sprite_renderer_tables.o scene_sprite_tables.o \
-    world_map_tables.o shop_common_tables.o \
-    game_scene.o game_scene_tables.o game_scene_state.o game_scene_state_tables.o game_world_tables.o \
-    game_scene_controller_tables.o game_world.o game_world_interface.o \
-    hardware_manager_tables.o hardware_context.o hardware_context_tables.o \
-    scene_gamecube_link.o hardware_sound.o scene_sprite.o intro_story_scene.o world_sprite_effects.o): CXXFLAGS += -fno-weak -fno-implement-inlines
-
-$(BUILD)/src/scene_reference_page_lifetimes.o: CXXFLAGS += -fno-rerun-loop-opt
-
-$(BUILD)/src/%.o: src/%.cc charmap.txt $(TEXT_TOOLS) $(CC1PLUS) Makefile
-	$(call COMPILE_SOURCE,$(CC1PLUS),$(CXXFLAGS))
-
--include $(SCRIPT_DIR)/scripts.d
-
-$(SCRIPT_STAMP): Makefile $(FOMTSCRIPT) charmap.txt $(wildcard data/scripts/*.script.c) include/mfomt_scripts.h
-	@mkdir -p $(@D)
-	$(FOMTSCRIPT) bundle data/scripts -o $(@D) --layout packed \
-		--library include/mfomt_callables.h --script-table include/mfomt_scripts.h \
-		--constants include/mfomt_constants.h -I include -I text/$(REGION)/script \
-		--charmap charmap.txt --dep-target $@ -D GAME_MFOMT -D REGION_$(LANGUAGE)
-	@touch $@
-
-$(SCRIPT_DIR)/script_table.o $(SCRIPT_DIR)/scripts.o: $(SCRIPT_STAMP)
-	$(AS) $(ASFLAGS) $(@:.o=.s) -o $@
-
-$(BUILD)/data/sound_data.o: asm/m4a.inc asm/music_voice.inc sound/music_player_table.inc sound/song_table.inc \
-    sound/voice_groups.inc sound/voicegroups/bgm.inc \
-    sound/voicegroups/sfx.inc sound/programmable_wave_data.inc sound/direct_sound_data.inc \
-    $(wildcard sound/programmable_wave_samples/*.pcm) $(DIRECT_SOUND_BINS)
-$(BUILD)/data/sound_samples_extend.jp.o: $(DIRECT_SOUND_BINS)
-
-$(BUILD)/data/%.o: data/%.s Makefile
-	@mkdir -p $(@D)
-	$(AS) $(ASFLAGS) $< -o $@
-
-$(BUILD)/src/%.o: src/%.s asm/macro.inc asm/gba.inc
-	@mkdir -p $(@D)
-	$(AS) $(ASFLAGS) $< -o $@
-
-$(ROM).elf: $(ROM).lds tools/agbcc/lib/libgcc.a $(addprefix $(BUILD)/,$(OBJECTS))
-	cd $(BUILD) && $(LD) -T ../../$< -Map ../../$(ROM).map -L../../tools/agbcc/lib -lgcc -lc $(OBJECTS) -o ../../$@
-
-$(ROM).gba: $(ROM).elf $(GBAFIX) config.mk
-	$(OBJCOPY) -O binary --gap-fill 0xff --pad-to 0x09000000 $< $@
-	@$(GBAFIX) $@ -p -t"$(TITLE)" -c$(GAME_CODE) -m$(MAKER_CODE) -r$(GAME_REVISION) --silent
+# Only the actual build invocation needs compiler/assembler dependency
+# discovery. NODEP=1 is available for
+# direct host-tool or resource-only commands, as in pret's Makefile.
+NODEP ?= 0
+RULES_NO_SCAN := tools clean clean_all $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) \
+                 $(REGION_CLEAN_TARGETS)
+ifneq ($(NODEP),1)
+ifneq (,$(filter-out $(RULES_NO_SCAN),$(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)))
+-include $(ALL_DEPS) $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ:.o=.d)
+endif
+endif
+.PRECIOUS: $(BUILD_DIR)/%.d

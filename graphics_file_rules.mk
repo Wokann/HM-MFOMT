@@ -5,8 +5,8 @@ FONT_COMMON := $(FONT_DIR)/single_width_font.1bpp $(FONT_DIR)/double_width_font.
 FONT_JP := $(FONT_DIR)/special_double_width_81cd.jp.1bpp
 FONT_US := $(FONT_DIR)/special_single_width.1bpp $(FONT_DIR)/special_single_width_c3.1bpp
 
-$(BUILD)/$(FONT_DIR)/font_data.o: $(FONT_COMMON)
-$(BUILD)/$(FONT_DIR)/special_glyphs.o: $(FONT_$(LANGUAGE))
+$(BUILD_DIR)/$(FONT_DIR)/font_data.o: $(FONT_COMMON)
+$(BUILD_DIR)/$(FONT_DIR)/special_glyphs.o: $(FONT_$(LANGUAGE_CODE))
 
 # The editor sheets use sixteen rows per cell. Only twelve are stored in ROM.
 $(FONT_FILES): FONT_TRIM := trim-grid-12-from-16
@@ -24,11 +24,11 @@ $(FONT_FILES): $(FONT_DIR)/%.1bpp: $(FONT_DIR)/%.padded.1bpp $(FONT_PAD) $(GRAPH
 	@$(FONT_PAD) $(FONT_TRIM) $< $@ $(FONT_GRID)
 
 CLOCK_DIR := graphics/archives/clock_indicators
-CLOCK_TILES := $(patsubst %.bmp,%.4bpp,$(wildcard $(CLOCK_DIR)/*.$(REGION).bmp))
-CLOCK_PALETTES := $(CLOCK_DIR)/clock_indicators_000.$(REGION).gbapal
+CLOCK_TILES := $(patsubst %.bmp,%.4bpp,$(wildcard $(CLOCK_DIR)/*.$(REGION_DIR).bmp))
+CLOCK_PALETTES := $(CLOCK_DIR)/clock_indicators_000.$(REGION_DIR).gbapal
 UI_BORDER := graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal
 
-UI_GRAPHICS_SIZE_HEADER := $(BUILD)/ui_graphics_sizes.hh
+UI_GRAPHICS_SIZE_HEADER := $(BUILD_DIR)/ui_graphics_sizes.hh
 UI_HAND_CURSOR_TILES := graphics/archives/hand_cursor/hand_cursor.4bpp
 $(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/others/text_window/border.gbapal $(UI_HAND_CURSOR_TILES) $(GRAPHICS_RULES)
 	@mkdir -p $(dir $@)
@@ -37,18 +37,18 @@ $(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/oth
 	while [ $$capacity -lt $$units ]; do capacity=$$(($$capacity * 2)); shift=$$(($$shift + 1)); done; \
 	printf '#define UI_SHARED_TILE_BYTES %s\n#define UI_SHARED_PALETTE_BYTES %s\n#define UI_HAND_CURSOR_TILE_BYTES %s\n#define UI_HAND_CURSOR_TILE_SIZE_SHIFT %s\n' "$$shared_tiles" "$$shared_palettes" "$$bytes" "$$shift" > $@
 
-$(BUILD)/src/ui_state.o $(BUILD)/src/new_game_menu.o $(BUILD)/src/new_game_name_input.o: private CPPFLAGS += -I$(BUILD)
-$(BUILD)/src/ui_state.o $(BUILD)/src/new_game_menu.o $(BUILD)/src/new_game_name_input.o: $(UI_GRAPHICS_SIZE_HEADER)
+$(BUILD_DIR)/src/ui_state.o $(BUILD_DIR)/src/new_game_menu.o $(BUILD_DIR)/src/new_game_name_input.o: private CPPFLAGS += -I$(BUILD_DIR)
+$(BUILD_DIR)/src/ui_state.o $(BUILD_DIR)/src/new_game_menu.o $(BUILD_DIR)/src/new_game_name_input.o: $(UI_GRAPHICS_SIZE_HEADER)
 
-$(BUILD)/src/graphics.o: $(CLOCK_TILES) $(CLOCK_PALETTES) $(UI_BORDER) \
-    graphics/others/clock_font/clock_status_glyphs.$(REGION).4bpp
-ifeq ($(REGION),us)
-$(BUILD)/src/graphics.o: graphics/others/clock_font/tail.bin
+$(BUILD_DIR)/src/graphics.o: $(CLOCK_TILES) $(CLOCK_PALETTES) $(UI_BORDER) \
+    graphics/others/clock_font/clock_status_glyphs.$(REGION_DIR).4bpp
+ifeq ($(REGION_DIR),us)
+$(BUILD_DIR)/src/graphics.o: graphics/others/clock_font/tail.bin
 endif
 
 # Resolve regional files in the preprocessed INCBIN paths.
-REGIONAL_IMAGES := $(wildcard graphics/*/*/*.$(REGION).bmp graphics/*/*/*.$(REGION).pal graphics/*/*/*.$(REGION).map)
-GFX_SELECTION := $(BUILD)/graphics.sed
+REGIONAL_IMAGES := $(wildcard graphics/*/*/*.$(REGION_DIR).bmp graphics/*/*/*.$(REGION_DIR).pal graphics/*/*/*.$(REGION_DIR).map)
+GFX_SELECTION := $(BUILD_DIR)/graphics.sed
 $(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
 	@mkdir -p $(@D)
 	@printf '%s\n' $(foreach f,$(sort $(basename $(REGIONAL_IMAGES))),'s@"$(basename $(f))\.\([148]bpp\|gbapal\|map\)\(\.lz\)\?"@"$(f).\1\2"@g') > $@
@@ -59,33 +59,34 @@ $(GFX_SELECTION): $(GRAPHICS_RULES) $(REGIONAL_IMAGES)
 %.gbapal: %.pal $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_PALETTE_COLORS),-num_colors $(GFX_PALETTE_COLORS))
 
-TITLE_DIR := graphics/archives/intro_title_screen
-TITLE_OBJECT := $(BUILD)/$(TITLE_DIR)/intro_title_screen.o
-TITLE_ARCHIVE := $(BUILD)/$(TITLE_DIR)/archive.bin
-TITLE_TILES := $(TITLE_DIR)/title_tiles.$(REGION).8bpp \
-    $(TITLE_DIR)/title_frame_tiles.$(REGION).4bpp $(TITLE_DIR)/title_copyright.$(REGION).4bpp
-TITLE_PALETTES := $(patsubst %.pal,%.gbapal,$(wildcard $(TITLE_DIR)/*.$(REGION).pal))
+INTRO_INDEXED_ARCHIVE_SOURCE_DIR := graphics/archives/intro_title_screen
+INTRO_INDEXED_ARCHIVE_SOURCE_OBJ := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/intro_title_screen.o
+INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.bin
+INTRO_INDEXED_ARCHIVE_OUTPUT := $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN).lz
+TITLE_TILES := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.$(REGION_DIR).8bpp \
+    $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.$(REGION_DIR).4bpp $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.$(REGION_DIR).4bpp
+TITLE_PALETTES := $(patsubst %.pal,%.gbapal,$(wildcard $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/*.$(REGION_DIR).pal))
 
-$(TITLE_OBJECT): $(TITLE_TILES) $(TITLE_PALETTES)
+$(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ): $(TITLE_TILES) $(TITLE_PALETTES)
 
-$(TITLE_DIR)/title_tiles.jp.8bpp: GFX_TILE_COUNT := 364
-$(TITLE_DIR)/title_tiles.us.8bpp: GFX_TILE_COUNT := 237
-$(TITLE_DIR)/title_frame_tiles.jp.4bpp: GFX_METATILE := -mwidth 4 -mheight 2
-$(TITLE_DIR)/title_frame_tiles.us.4bpp: GFX_TILE_COUNT := 35
+$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.jp.8bpp: GFX_TILE_COUNT := 364
+$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.us.8bpp: GFX_TILE_COUNT := 237
+$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.jp.4bpp: GFX_METATILE := -mwidth 4 -mheight 2
+$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.us.4bpp: GFX_TILE_COUNT := 35
 
-$(TITLE_DIR)/title_tiles.%.8bpp: $(TITLE_DIR)/title_tiles.%.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
+$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.%.8bpp: $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.%.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ -num_tiles $(GFX_TILE_COUNT) -Werror=num_tiles
 
-$(TITLE_DIR)/title_frame_tiles.%.4bpp: $(TITLE_DIR)/title_frame_tiles.%.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
+$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.%.4bpp: $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.%.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(GFX_METATILE) $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT) -Werror=num_tiles)
 
-$(TITLE_DIR)/title_copyright.%.4bpp: $(TITLE_DIR)/title_copyright.%.bmp $(TITLE_DIR)/title_copyright.%.map $(GFX_TOOL) $(GRAPHICS_RULES)
+$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%.4bpp: $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%.bmp $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%.map $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ -tile_order $(word 2,$^)
 
-$(TITLE_ARCHIVE): $(TITLE_OBJECT)
+$(INTRO_INDEXED_ARCHIVE_SOURCE_BIN): $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 	$(OBJCOPY) -O binary -j .rodata $< $@
 
-ifeq ($(REGION),jp)
+ifeq ($(REGION_DIR),jp)
 TITLE_ENCODER := encode-huff4-lz2
 TITLE_OPTIONS := 3,6,8,10,12,13,15
 else
@@ -93,7 +94,7 @@ TITLE_ENCODER := encode-huff8-lz2
 TITLE_OPTIONS := 3,5,7,9,11,13,15 --tie=exchange
 endif
 
-$(TITLE_ARCHIVE).lz: $(TITLE_ARCHIVE) $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
+$(INTRO_INDEXED_ARCHIVE_OUTPUT): $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN) $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	$(FOMT_LZ_TOOL) $(TITLE_ENCODER) $< $@ $(TITLE_OPTIONS)
 
 FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR := graphics/others/farm_status_secondary_tilemaps
@@ -156,8 +157,8 @@ $(INTRO_STARTUP)/bg3.map.lz: OPTIONS := 3,7,10 --tie=quick
 $(INTRO_MAPS): %.map.lz: %.map $(FOMT_LZ_TOOL) $(GRAPHICS_RULES)
 	$(FOMT_LZ_TOOL) encode-huff4-lz3 $< $@ $(OPTIONS)
 
-$(BUILD)/src/graphics.o $(BUILD)/src/graphics.assets.mk: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(TITLE_ARCHIVE).lz"'
-$(BUILD)/src/graphics.o: $(TITLE_ARCHIVE).lz $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS)
+$(BUILD_DIR)/src/graphics.o $(BUILD_DIR)/src/graphics.d: private CPPFLAGS += -DINTRO_TITLE_ARCHIVE='"$(INTRO_INDEXED_ARCHIVE_OUTPUT)"'
+$(BUILD_DIR)/src/graphics.o: $(INTRO_INDEXED_ARCHIVE_OUTPUT) $(INTRO_MAPS) $(INTRO_STORY_GRAPHICS)
 
 graphics/archives/dialogue_portraits/dialogue_portrait_tiles_00.4bpp: GFX_TILE_COUNT := 4046
 graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp: GFX_TILE_COUNT := 3804
@@ -192,32 +193,34 @@ graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp \
     $(filter-out $(OBJ_ICON_TALL_TILES),$(OBJ_ICON_TILES)): GFX_METATILE := -mwidth 2 -mheight 2
 $(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
 
-MAP_GRAPHICS_OBJECTS := $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/map_graphics.o $(BUILD)/src/graphics.o
-ifeq ($(REGION),jp)
-MAP_GRAPHICS_OBJECTS += $(BUILD)/src/opening_map_graphics.jp.o $(BUILD)/src/graphics_extend.jp.o $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
+GRAPHICS_C_OBJECTS := $(BUILD_DIR)/src/farm_map_graphics.o $(BUILD_DIR)/src/map_graphics.o $(BUILD_DIR)/src/graphics.o \
+    $(BUILD_DIR)/graphics/others/font/font_data.o $(BUILD_DIR)/graphics/others/font/special_glyphs.o \
+    $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
+ifeq ($(REGION_DIR),jp)
+GRAPHICS_C_OBJECTS += $(BUILD_DIR)/src/opening_map_graphics.jp.o $(BUILD_DIR)/src/graphics_extend.jp.o $(BUILD_DIR)/src/player_outfit_palettes.jp.o $(BUILD_DIR)/src/player_fatigue_palettes.jp.o
 endif
-GRAPHICS_CC_OBJECTS := $(BUILD)/src/field_render_farm_house_data.o \
-    $(BUILD)/src/farm_map_screen.o
-GRAPHICS_CC_DEPS := $(GRAPHICS_CC_OBJECTS:.o=.assets.mk)
-$(GRAPHICS_CC_OBJECTS): FOMT_C_INCBIN := 1
-MAP_GRAPHICS_DEPS := $(MAP_GRAPHICS_OBJECTS:.o=.assets.mk) $(GRAPHICS_CC_DEPS)
+GRAPHICS_C_DEPS := $(GRAPHICS_C_OBJECTS:.o=.d)
+GRAPHICS_CC_OBJECTS := $(BUILD_DIR)/src/field_render_farm_house_data.o \
+    $(BUILD_DIR)/src/farm_map_screen.o
+GRAPHICS_CC_DEPS := $(GRAPHICS_CC_OBJECTS:.o=.d)
 
-# Scan the expanded frame lists and archive includes for generated assets.
-$(MAP_GRAPHICS_OBJECTS:.o=.assets.mk): $(BUILD)/%.assets.mk: %.c
-$(GRAPHICS_CC_DEPS): $(BUILD)/%.assets.mk: %.cc
-$(MAP_GRAPHICS_DEPS): $(SCANINC) $(GFX_SELECTION) $(GRAPHICS_RULES) Makefile
-	@mkdir -p $(@D)
-	@$(CPP) $(CPPFLAGS) -P -MMD -MP -MF $@ -MT $@ $(firstword $(filter %.c %.cc,$^)) -o $(@:.assets.mk=.incbin.c)
-	@sed -i -f $(GFX_SELECTION) $(@:.assets.mk=.incbin.c)
-	@assets=$$($(SCANINC) $(@:.assets.mk=.incbin.c)) && \
-	    deps=$$(printf '%s' "$$assets" | tr -d '\r' | tr '\n' ' ') && \
-	    printf 'MAP_GRAPHICS += %s\n$(@:.assets.mk=.o): %s\n' "$$deps" "$$deps" >> $@
+$(GRAPHICS_C_OBJECTS) $(GRAPHICS_CC_OBJECTS): FOMT_C_INCBIN := 1
+$(GRAPHICS_C_DEPS) $(GRAPHICS_CC_DEPS): $(GFX_SELECTION)
 
-ifneq ($(filter-out clean tools tools/%,$(or $(MAKECMDGOALS),all)),)
--include $(MAP_GRAPHICS_DEPS)
-endif
+# Scan after CPP so the asset dependencies follow the region of the source.
+define FOMT_SCAN_GRAPHICS
+	$(FOMT_SCAN_C)
+	@$(CPP) $(CPPFLAGS) -P $< -o $(@:.d=.incbin.c)
+	@sed -i -f $(GFX_SELECTION) $(@:.d=.incbin.c)
+	@assets=$$($(SCANINC) $(@:.d=.incbin.c)) && printf '%s: %s\n' '$(@:.d=.o)' "$$(printf '%s' "$$assets" | tr -d '\r' | tr '\n' ' ')" >> $@
+endef
 
-graphics/archives/beach_house_sprites/beach_house_sprites_tiles.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
+$(GRAPHICS_C_DEPS): $(BUILD_DIR)/%.d: %.c $(SCANINC) $(BUILD_RULES) $(GRAPHICS_RULES)
+	$(FOMT_SCAN_GRAPHICS)
+
+$(GRAPHICS_CC_DEPS): $(BUILD_DIR)/%.d: %.cc $(SCANINC) $(BUILD_RULES) $(GRAPHICS_RULES)
+	$(FOMT_SCAN_GRAPHICS)
+
 graphics/archives/fireplace/fireplace_tiles.4bpp: GFX_METATILE := -mwidth 2 -mheight 2
 
 ROSE_SQUARE_FESTIVAL_DIR := graphics/maps/rose_square
