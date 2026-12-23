@@ -16,7 +16,7 @@ void EventScript_1405_FestivalEvent_NewYearSunrise_FestivalOpening_Doug(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+    if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
     {
         SetEntityPosition(ENTITY_CLIFF, X(161), Y(402), FACING_UP);
         SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);

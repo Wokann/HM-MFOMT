@@ -53,5 +53,5 @@ void EventScript_0827_AchievementEvent_Collection_KappaJewelsExchange(void)
     {
         AddToolToRucksack(ITEM_TOOL_GEM_KAPPA, 1);
     }
-    VarSet(VAR_KAPPA_JEWEL_EXCHANGE_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_KAPPA_JEWEL_EXCHANGE_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
 }

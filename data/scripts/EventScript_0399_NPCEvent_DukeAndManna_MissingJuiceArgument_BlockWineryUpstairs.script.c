@@ -8,7 +8,7 @@ void EventScript_0399_NPCEvent_DukeAndManna_MissingJuiceArgument_BlockWineryUpst
 {
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        if (VarGet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+        if (VarGet(VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);

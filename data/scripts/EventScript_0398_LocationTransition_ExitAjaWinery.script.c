@@ -6,9 +6,9 @@ void EventScript_0398_LocationTransition_ExitAjaWinery(void)
 {
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_DOWN)
     {
-        if (VarGet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+        if (VarGet(VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
-            VarSet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+            VarSet(VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             ClearEntityEventScript(ENTITY_MANNA);
             ClearEntityEventScript(ENTITY_DUKE);
             DisableScriptedNpcControl();

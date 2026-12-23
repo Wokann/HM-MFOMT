@@ -22,7 +22,7 @@ void EventScript_0532_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
         }
         else
         {
-            if (VarGet(VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE) == TRUE)
+            if (VarGet(VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_TODAY) == TRUE)
             {
                 var_0 = FALSE;
             }

@@ -18,7 +18,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
         var_1 = var_1 - 1;
         var_2 = FALSE;
     }
-    if (GetMarriageCandidateLove(ENTITY_CLIFF) < LOVE_HEART_GREEN_MIN || VarGet(VAR_STARRY_NIGHT_CLIFF_INVITATION_HANDLED) == TRUE || (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED) || VarGet(VAR_YEAR) > 2 && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) != TRUE)
+    if (GetMarriageCandidateLove(ENTITY_CLIFF) < LOVE_HEART_GREEN_MIN || VarGet(VAR_STARRY_NIGHT_CLIFF_INVITATION_HANDLED) == TRUE || (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED) || VarGet(VAR_YEAR) > 2 && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) != TRUE)
     {
         var_1 = var_1 - 1;
         var_3 = FALSE;
@@ -103,7 +103,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
             {
                 VarSet(VAR_STARRY_NIGHT_CLIFF_INVITATION_HANDLED, TRUE);
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+                if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
                 {
                     ShowReferencePage(REFERENCE_PAGE_STARRY_NIGHT_INVITATION_CLIFF_WINERY);
                 }

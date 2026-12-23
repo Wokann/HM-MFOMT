@@ -16,7 +16,7 @@ extern "C" u32 SelectMannaSchedule(GameStateSaveImage const * context)
         return 0;
     if (save.clock.weather_today == 0) {
         if (weekday == 6) {
-            if (save.event_state.told_cliff_about_grape_harvest_job == 1
+            if (save.event_state.grape_harvest_job_told_cliff == 1
                 && save.event_state.cliff_permanent_winery_job_event_state == 2)
                 return 4;
             return 3;

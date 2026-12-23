@@ -59,5 +59,5 @@ void EventScript_0825_AchievementEvent_Collection_HarvestGoddessJewelsExchange(v
     {
         AddToolToRucksack(ITEM_TOOL_GEM_GODDESS, 1);
     }
-    VarSet(VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
 }

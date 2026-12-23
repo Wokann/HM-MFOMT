@@ -33,7 +33,7 @@ void EventScript_0383_LocationTransition_EnterInn1FWithEventDispatch(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_CLIFF && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
+                    if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_CLIFF && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                     {
                         var_0 = TRUE;
                     }

@@ -529,7 +529,7 @@ void EventScript_1090_NPCEvent_Duke_DialogueAndGiftResponses(void)
                 switch (GetEntityMapId(ENTITY_DUKE))
                 {
                     case MAP_NORTH_SIDE_TOWN:
-                        if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 10 && VarGet(VAR_HOUR) < 14 || VarGet(VAR_HOUR) >= 17 && VarGet(VAR_HOUR) < 19) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 15 || VarGet(VAR_HOUR) >= 17 && VarGet(VAR_HOUR) < 19))
+                        if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 10 && VarGet(VAR_HOUR) < 14 || VarGet(VAR_HOUR) >= 17 && VarGet(VAR_HOUR) < 19) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 15 || VarGet(VAR_HOUR) >= 17 && VarGet(VAR_HOUR) < 19))
                         {
                             if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                             {
@@ -544,28 +544,28 @@ void EventScript_1090_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))
+                            if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                 ShowTalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownEveningBeforeCliffWineryEmployment);
                             }
                             else
                             {
-                                if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))
+                                if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                     ShowTalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownEveningAfterCliffWineryEmployment);
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 19))
+                                    if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 19))
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                         ShowTalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayLateAfternoonAfterCliffWineryEmployment);
                                     }
                                     else
                                     {
-                                        if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 14 && VarGet(VAR_HOUR) < 17) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 15 && VarGet(VAR_HOUR) < 17))
+                                        if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 14 && VarGet(VAR_HOUR) < 17) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 15 && VarGet(VAR_HOUR) < 17))
                                         {
                                             if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                                             {
@@ -580,7 +580,7 @@ void EventScript_1090_NPCEvent_Duke_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22))
+                                            if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22))
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                                 ShowTalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayEveningConversation);
@@ -674,7 +674,7 @@ void EventScript_1090_NPCEvent_Duke_DialogueAndGiftResponses(void)
                     case MAP_INN_1F:
                         if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY)
                         {
-                            if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+                            if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
                             {
                                 if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                                 {
@@ -703,7 +703,7 @@ void EventScript_1090_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+                            if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
                             {
                                 if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                                 {
@@ -732,7 +732,7 @@ void EventScript_1090_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_AJA_WINERY_STORAGE_B1F:
-                        if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
+                        if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                         {
                             if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                             {

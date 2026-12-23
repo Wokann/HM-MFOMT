@@ -161,14 +161,14 @@ GameEventState::GameEventState(GameEventState const & other)
     barley_horse_year_evaluation_event_state = other.barley_horse_year_evaluation_event_state;
     festival_horse_race_power_berry_obtained = other.festival_horse_race_power_berry_obtained;
     frisbee_tournament_power_berry_obtained = other.frisbee_tournament_power_berry_obtained;
-    days_since_failed_horse_year_evaluation = other.days_since_failed_horse_year_evaluation;
+    barley_horse_evaluation_failure_days = other.barley_horse_evaluation_failure_days;
     barley_replacement_foal_event_state = other.barley_replacement_foal_event_state;
     event_guard_state_001 = other.event_guard_state_001;
     event_guard_state_002 = other.event_guard_state_002;
     festival_day_announcement_event_state = other.festival_day_announcement_event_state;
     player_collapse_recovery_event_state = other.player_collapse_recovery_event_state;
     rick_and_popuri_rush_to_sick_lillia_event_state = other.rick_and_popuri_rush_to_sick_lillia_event_state;
-    rick_and_popuri_sick_lillia_followup_state = other.rick_and_popuri_sick_lillia_followup_state;
+    rick_and_popuri_sick_lillia_followup_today = other.rick_and_popuri_sick_lillia_followup_today;
     lillia_reads_rods_letter_event_state = other.lillia_reads_rods_letter_event_state;
     rick_confronts_kai_about_popuri_event_state = other.rick_confronts_kai_about_popuri_event_state;
     karen_comforts_lonely_rick_event_state = other.karen_comforts_lonely_rick_event_state;
@@ -184,15 +184,15 @@ GameEventState::GameEventState(GameEventState const & other)
     gray_and_kai_friendship_event_state = other.gray_and_kai_friendship_event_state;
     event_guard_state_005 = other.event_guard_state_005;
     duke_grape_harvest_invitation_event_state = other.duke_grape_harvest_invitation_event_state;
-    told_cliff_about_grape_harvest_job = other.told_cliff_about_grape_harvest_job;
-    told_gray_about_grape_harvest_job = other.told_gray_about_grape_harvest_job;
-    told_basil_about_grape_harvest_job = other.told_basil_about_grape_harvest_job;
-    told_jeff_about_grape_harvest_job = other.told_jeff_about_grape_harvest_job;
-    told_carter_about_grape_harvest_job = other.told_carter_about_grape_harvest_job;
+    grape_harvest_job_told_cliff = other.grape_harvest_job_told_cliff;
+    grape_harvest_job_told_gray = other.grape_harvest_job_told_gray;
+    grape_harvest_job_told_basil = other.grape_harvest_job_told_basil;
+    grape_harvest_job_told_jeff = other.grape_harvest_job_told_jeff;
+    grape_harvest_job_told_carter = other.grape_harvest_job_told_carter;
     cliff_permanent_winery_job_event_state = other.cliff_permanent_winery_job_event_state;
     cliff_winery_employment_status = other.cliff_winery_employment_status;
-    duke_and_manna_missing_juice_argument_event_state =
-        other.duke_and_manna_missing_juice_argument_event_state;
+    duke_and_manna_secret_drinking_argument_event_state =
+        other.duke_and_manna_secret_drinking_argument_event_state;
     manna_flatters_jeff_event_state = other.manna_flatters_jeff_event_state;
     basil_letter_advice_event_state = other.basil_letter_advice_event_state;
     basil_letter_advice_choice = other.basil_letter_advice_choice;
@@ -205,16 +205,16 @@ GameEventState::GameEventState(GameEventState const & other)
     mary_married_life_and_writing_event_state =
         static_cast<u8>(other.mary_married_life_and_writing_event_state);
 
-    farm_introduction_and_shipping_tutorial_state =
-        static_cast<u8>(other.farm_introduction_and_shipping_tutorial_state);
+    farm_introduction_and_shipping_tutorial_event_state =
+        static_cast<u8>(other.farm_introduction_and_shipping_tutorial_event_state);
     thomas_random_item_request_event_state = other.thomas_random_item_request_event_state;
-    thomas_random_item_requested_item_index = other.thomas_random_item_requested_item_index;
+    thomas_random_item_request_item = other.thomas_random_item_request_item;
     thomas_random_item_request_choice = other.thomas_random_item_request_choice;
     thomas_random_item_request_delivery_state = other.thomas_random_item_request_delivery_state;
     harris_aja_letter_advice_event_state = other.harris_aja_letter_advice_event_state;
     harris_aja_letter_advice_choice = other.harris_aja_letter_advice_choice;
-    days_since_harris_aja_letter_advice = other.days_since_harris_aja_letter_advice;
-    harris_aja_letter_rejection_followup_state = other.harris_aja_letter_rejection_followup_state;
+    harris_aja_letter_advice_days = other.harris_aja_letter_advice_days;
+    harris_aja_letter_rejection_followup_event_state = other.harris_aja_letter_rejection_followup_event_state;
     ellen_white_flower_legend_event_state = other.ellen_white_flower_legend_event_state;
     ellen_white_flower_discovery_event_state = other.ellen_white_flower_discovery_event_state;
     ellen_grandfathers_hidden_letter_event_state = other.ellen_grandfathers_hidden_letter_event_state;
@@ -244,7 +244,7 @@ GameEventState::GameEventState(GameEventState const & other)
     player_sneaks_past_sleeping_carter_event_state = other.player_sneaks_past_sleeping_carter_event_state;
     cliff_collapses_in_snow_event_state = other.cliff_collapses_in_snow_event_state;
     cliff_collapse_followup_event_state = other.cliff_collapse_followup_event_state;
-    cliff_collapse_followup_delay_day_counter = other.cliff_collapse_followup_delay_day_counter;
+    cliff_collapse_followup_days = other.cliff_collapse_followup_days;
     cliff_leaves_mineral_town_event_state = other.cliff_leaves_mineral_town_event_state;
     ann_mothers_death_anniversary_event_state = other.ann_mothers_death_anniversary_event_state;
     doug_and_duke_argument_event_state = other.doug_and_duke_argument_event_state;
@@ -279,23 +279,23 @@ GameEventState::GameEventState(GameEventState const & other)
     harvest_sprite_tea_party_event_state = other.harvest_sprite_tea_party_event_state;
 
     harvest_goddess_first_offering_event_state = other.harvest_goddess_first_offering_event_state;
-    harvest_goddess_ten_offerings_matchmaking_event_state =
-        other.harvest_goddess_ten_offerings_matchmaking_event_state;
-    harvest_goddess_chosen_as_favorite_value = other.harvest_goddess_chosen_as_favorite_value;
-    harvest_goddess_ten_offerings_power_berry_state = other.harvest_goddess_ten_offerings_power_berry_state;
-    harvest_goddess_jewel_exchange_state = other.harvest_goddess_jewel_exchange_state;
+    harvest_goddess_matchmaking_event_state =
+        other.harvest_goddess_matchmaking_event_state;
+    hidden_marriage_candidate_preference = other.hidden_marriage_candidate_preference;
+    harvest_goddess_power_berry_event_state = other.harvest_goddess_power_berry_event_state;
+    harvest_goddess_jewel_exchange_event_state = other.harvest_goddess_jewel_exchange_event_state;
     event_unknown_after_goddess_jewel_exchange = other.event_unknown_after_goddess_jewel_exchange;
-    kappa_first_cucumber_offering_state = other.kappa_first_cucumber_offering_state;
+    kappa_first_cucumber_offering_event_state = other.kappa_first_cucumber_offering_event_state;
     collect_power_berry_event_state = other.collect_power_berry_event_state;
-    kappa_mystic_berry_reward_state = other.kappa_mystic_berry_reward_state;
+    kappa_mystic_berry_reward_event_state = other.kappa_mystic_berry_reward_event_state;
     kappa_daily_appearance_event_state = other.kappa_daily_appearance_event_state;
     unmapped_kappa_event_flag = other.unmapped_kappa_event_flag;
-    kappa_jewel_exchange_state = other.kappa_jewel_exchange_state;
+    kappa_jewel_exchange_event_state = other.kappa_jewel_exchange_event_state;
     event_unknown_after_kappa_jewel_exchange = other.event_unknown_after_kappa_jewel_exchange;
     village_girls_cooking_request_event_state = other.village_girls_cooking_request_event_state;
     event_guard_state_014 = other.event_guard_state_014;
     event_guard_state_015 = other.event_guard_state_015;
-    golden_lumber_anger_dialogue_variant_state = other.golden_lumber_anger_dialogue_variant_state;
+    golden_lumber_anger_dialogue_phase = other.golden_lumber_anger_dialogue_phase;
     golden_lumber_anger_event_today_state = other.golden_lumber_anger_event_today_state;
     jewels_of_truth_exchange_retry_state = other.jewels_of_truth_exchange_retry_state;
     jewels_of_truth_found_count = other.jewels_of_truth_found_count;

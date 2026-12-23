@@ -169,14 +169,14 @@ struct GameEventState {
     u32 festival_horse_race_power_berry_obtained : 1;
     u32 frisbee_tournament_power_berry_obtained : 1;
     u32 : 5; // +23 bit 5 through +24 bit 1: untouched padding.
-    u32 days_since_failed_horse_year_evaluation : 7;
+    u32 barley_horse_evaluation_failure_days : 7;
     u8 barley_replacement_foal_event_state : 2;
     u8 event_guard_state_001 : 2;
     u8 event_guard_state_002 : 2;
     u32 festival_day_announcement_event_state : 2;
     u8 player_collapse_recovery_event_state : 2;
     u8 rick_and_popuri_rush_to_sick_lillia_event_state : 2;
-    u32 rick_and_popuri_sick_lillia_followup_state : 1;
+    u32 rick_and_popuri_sick_lillia_followup_today : 1;
     u32 lillia_reads_rods_letter_event_state : 2;
     u32 rick_confronts_kai_about_popuri_event_state : 2;
     u32 karen_comforts_lonely_rick_event_state : 2;
@@ -191,14 +191,14 @@ struct GameEventState {
     u32 gray_and_kai_friendship_event_state : 2;
     u32 event_guard_state_005 : 2;
     u32 duke_grape_harvest_invitation_event_state : 2;
-    u32 told_cliff_about_grape_harvest_job : 1;
-    u32 told_gray_about_grape_harvest_job : 1;
-    u32 told_basil_about_grape_harvest_job : 1;
-    u32 told_jeff_about_grape_harvest_job : 1;
-    u32 told_carter_about_grape_harvest_job : 1; // Preserved by the native constructor.
+    u32 grape_harvest_job_told_cliff : 1;
+    u32 grape_harvest_job_told_gray : 1;
+    u32 grape_harvest_job_told_basil : 1;
+    u32 grape_harvest_job_told_jeff : 1;
+    u32 grape_harvest_job_told_carter : 1; // Preserved by the native constructor.
     u32 cliff_permanent_winery_job_event_state : 2;
     u32 cliff_winery_employment_status : 2;
-    u32 duke_and_manna_missing_juice_argument_event_state : 2;
+    u32 duke_and_manna_secret_drinking_argument_event_state : 2;
     u32 manna_flatters_jeff_event_state : 2;
     u32 basil_letter_advice_event_state : 2;
     u32 basil_letter_advice_choice : 1;
@@ -210,15 +210,15 @@ struct GameEventState {
     u32 mary_and_gray_book_and_health_event_state : 2;
     u32 mary_married_life_and_writing_event_state : 2;
 
-    u32 farm_introduction_and_shipping_tutorial_state : 2;
+    u32 farm_introduction_and_shipping_tutorial_event_state : 2;
     u32 thomas_random_item_request_event_state : 2;
-    u32 thomas_random_item_requested_item_index : 4;
+    u32 thomas_random_item_request_item : 4;
     u32 thomas_random_item_request_choice : 1;
     u32 thomas_random_item_request_delivery_state : 2;
     u32 harris_aja_letter_advice_event_state : 2;
     u32 harris_aja_letter_advice_choice : 1;
-    u32 days_since_harris_aja_letter_advice : 5;
-    u32 harris_aja_letter_rejection_followup_state : 2;
+    u32 harris_aja_letter_advice_days : 5;
+    u32 harris_aja_letter_rejection_followup_event_state : 2;
     u32 ellen_white_flower_legend_event_state : 2;
     u32 ellen_white_flower_discovery_event_state : 2;
     u32 ellen_grandfathers_hidden_letter_event_state : 2;
@@ -241,7 +241,7 @@ struct GameEventState {
     u32 player_sneaks_past_sleeping_carter_event_state : 2;
     u32 cliff_collapses_in_snow_event_state : 2;
     u32 cliff_collapse_followup_event_state : 2;
-    u32 cliff_collapse_followup_delay_day_counter : 2;
+    u32 cliff_collapse_followup_days : 2;
     u32 cliff_leaves_mineral_town_event_state : 2;
     u32 ann_mothers_death_anniversary_event_state : 2;
     u32 doug_and_duke_argument_event_state : 2;
@@ -273,22 +273,22 @@ struct GameEventState {
     u32 harvest_sprite_tea_party_event_state : 2;
 
     u32 harvest_goddess_first_offering_event_state : 2;
-    u32 harvest_goddess_ten_offerings_matchmaking_event_state : 2;
-    u32 harvest_goddess_chosen_as_favorite_value : 3;
-    u32 harvest_goddess_ten_offerings_power_berry_state : 2;
-    u32 harvest_goddess_jewel_exchange_state : 2;
+    u32 harvest_goddess_matchmaking_event_state : 2;
+    u32 hidden_marriage_candidate_preference : 3;
+    u32 harvest_goddess_power_berry_event_state : 2;
+    u32 harvest_goddess_jewel_exchange_event_state : 2;
     u32 event_unknown_after_goddess_jewel_exchange : 4;
-    u32 kappa_first_cucumber_offering_state : 2;
+    u32 kappa_first_cucumber_offering_event_state : 2;
     u32 collect_power_berry_event_state : 2;
-    u32 kappa_mystic_berry_reward_state : 2;
+    u32 kappa_mystic_berry_reward_event_state : 2;
     u32 kappa_daily_appearance_event_state : 2;
     u32 unmapped_kappa_event_flag : 1;
-    u32 kappa_jewel_exchange_state : 2;
+    u32 kappa_jewel_exchange_event_state : 2;
     u32 event_unknown_after_kappa_jewel_exchange : 4;
     u32 village_girls_cooking_request_event_state : 2;
     u32 event_guard_state_014 : 2;
     u32 event_guard_state_015 : 2;
-    u32 golden_lumber_anger_dialogue_variant_state : 2;
+    u32 golden_lumber_anger_dialogue_phase : 2;
     u32 golden_lumber_anger_event_today_state : 2;
     u32 jewels_of_truth_exchange_retry_state : 2;
     u32 jewels_of_truth_found_count : 4;

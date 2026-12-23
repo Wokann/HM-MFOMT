@@ -14,7 +14,7 @@ void EventScript_1271_FestivalEvent_FireworksFestival_Opening(void)
     SetEntityAnimation(ENTITY_GRAY, ANIMATION_GRAY_IDLE);
     SetEntityPosition(ENTITY_DOCTOR, X(258), Y(330), FACING_RIGHT);
     SetEntityAnimation(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
-    if (VarGet(VAR_YEAR) == 1 || VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+    if (VarGet(VAR_YEAR) == 1 || VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
     {
         SetEntityPosition(ENTITY_CLIFF, X(166), Y(361), FACING_RIGHT);
         SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);

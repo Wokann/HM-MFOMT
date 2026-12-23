@@ -7,7 +7,7 @@
 void EventScript_1384_FestivalEvent_StarryNight_WithCliff(void)
 {
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
-    if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+    if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
     {
         ChangeMap(MAP_AJA_WINERY_STORAGE_1F, X(120), Y(208));
         SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
@@ -30,7 +30,7 @@ void EventScript_1384_FestivalEvent_StarryNight_WithCliff(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
-    if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+    if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
     {
         MoveEntityYTo(ENTITY_PLAYER, Y(136), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     }
@@ -190,7 +190,7 @@ void EventScript_1384_FestivalEvent_StarryNight_WithCliff(void)
     ShowTalkHeartIndicator(ENTITY_CLIFF);
     ShowTalkMessage(gText_FestivalEvent_StarryNight_WithCliff_ThankYou);
     CloseTalkWindow();
-    if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+    if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
     {
         OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_CLIFF);

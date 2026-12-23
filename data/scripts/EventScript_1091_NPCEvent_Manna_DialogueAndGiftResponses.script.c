@@ -589,14 +589,14 @@ void EventScript_1091_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))
+                                if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                                     ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownAfternoonConversation);
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
+                                    if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                                         ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownSaturdayAfternoonAfterCliffWineryEmployment);
@@ -610,7 +610,7 @@ void EventScript_1091_NPCEvent_Manna_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 19))
+                                            if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 19))
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
                                                 ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownSaturdayLateAfternoonAfterCliffWineryEmployment);
@@ -624,7 +624,7 @@ void EventScript_1091_NPCEvent_Manna_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22))
+                                                    if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22))
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
                                                         ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownEveningConversation);

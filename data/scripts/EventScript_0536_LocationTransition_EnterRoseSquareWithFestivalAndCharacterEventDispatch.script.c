@@ -212,7 +212,7 @@ void EventScript_0536_LocationTransition_EnterRoseSquareWithFestivalAndCharacter
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && var_4 == WEATHER_SUNNY && var_5 != DAY_OF_WEEK_TUESDAY && (var_2 >= 13 && var_2 < 16) && GetNpcFriendship(ENTITY_SASHA) >= 100 && GetEntityMapId(ENTITY_SASHA) == MAP_ROSE_SQUARE && GetEntityMapId(ENTITY_MANNA) == MAP_ROSE_SQUARE && GetEntityMapId(ENTITY_ANNA) == MAP_ROSE_SQUARE)
+                                                if (VarGet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE && var_4 == WEATHER_SUNNY && var_5 != DAY_OF_WEEK_TUESDAY && (var_2 >= 13 && var_2 < 16) && GetNpcFriendship(ENTITY_SASHA) >= 100 && GetEntityMapId(ENTITY_SASHA) == MAP_ROSE_SQUARE && GetEntityMapId(ENTITY_MANNA) == MAP_ROSE_SQUARE && GetEntityMapId(ENTITY_ANNA) == MAP_ROSE_SQUARE)
                                                 {
                                                     VarSet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                     JumpToScript(EventScript_0765_NPCEvent_Manna_AjasDepartureAdviceFromFriends);

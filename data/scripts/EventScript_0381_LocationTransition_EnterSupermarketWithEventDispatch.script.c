@@ -93,7 +93,7 @@ void EventScript_0381_LocationTransition_EnterSupermarketWithEventDispatch(void)
                     JumpToScript(EventScript_1389_FestivalEvent_StarryNight_WithKarenFamily);
                 }
             }
-            if (VarGet(VAR_MANNA_FLATTERS_JEFF_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && !(var_3 == DAY_OF_WEEK_MONDAY || var_3 == DAY_OF_WEEK_WEDNESDAY || var_3 == DAY_OF_WEEK_SATURDAY) && (var_4 >= 13 && var_4 < 16) && GetEntityMapId(ENTITY_MANNA) == MAP_SUPERMARKET && HasMetNpc(ENTITY_MANNA) == TRUE && GetNpcFriendship(ENTITY_MANNA) >= 100)
+            if (VarGet(VAR_MANNA_FLATTERS_JEFF_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE && !(var_3 == DAY_OF_WEEK_MONDAY || var_3 == DAY_OF_WEEK_WEDNESDAY || var_3 == DAY_OF_WEEK_SATURDAY) && (var_4 >= 13 && var_4 < 16) && GetEntityMapId(ENTITY_MANNA) == MAP_SUPERMARKET && HasMetNpc(ENTITY_MANNA) == TRUE && GetNpcFriendship(ENTITY_MANNA) >= 100)
             {
                 VarSet(VAR_MANNA_FLATTERS_JEFF_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 JumpToScript(EventScript_0730_NPCEvent_Manna_FlattersJeff);

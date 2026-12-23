@@ -307,7 +307,7 @@ void EventScript_0804_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe(void)
     SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
     SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
     SetEntityAnimation(ENTITY_VAN, ANIMATION_VAN_IDLE);
-    if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+    if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
     {
         SetEntityPosition(ENTITY_CLIFF, X(16), Y(160), FACING_RIGHT);
         SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);

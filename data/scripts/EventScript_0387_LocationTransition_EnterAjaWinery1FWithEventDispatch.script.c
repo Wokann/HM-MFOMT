@@ -76,9 +76,9 @@ void EventScript_0387_LocationTransition_EnterAjaWinery1FWithEventDispatch(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && var_4 == DAY_OF_WEEK_SATURDAY && (var_3 >= 20 && var_3 < 22) && HasMetNpc(ENTITY_DUKE) == TRUE && HasMetNpc(ENTITY_MANNA) == TRUE && GetNpcFriendship(ENTITY_DUKE) >= 100 && GetNpcFriendship(ENTITY_MANNA) > 200)
+                    if (VarGet(VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE && var_4 == DAY_OF_WEEK_SATURDAY && (var_3 >= 20 && var_3 < 22) && HasMetNpc(ENTITY_DUKE) == TRUE && HasMetNpc(ENTITY_MANNA) == TRUE && GetNpcFriendship(ENTITY_DUKE) >= 100 && GetNpcFriendship(ENTITY_MANNA) > 200)
                     {
-                        VarSet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                        VarSet(VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                         JumpToScript(EventScript_0727_NPCEvent_DukeAndManna_MissingJuiceArgument);
                     }
                 }

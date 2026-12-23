@@ -8,7 +8,7 @@ void EventScript_1404_FestivalEvent_NewYearSunrise_Opening(void)
     ChangeMap(MAP_MOTHERS_HILL_SUMMIT, X(236), Y(398));
     PlayBGM(AUDIO_START_WEAK, AUDIO_AMBIENCE_NIGHT);
     SetEntityPosition(ENTITY_PLAYER, X(236), Y(464), FACING_UP);
-    if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+    if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
     {
         SetEntityPosition(ENTITY_CLIFF, X(161), Y(402), FACING_UP);
         SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);

@@ -3910,8 +3910,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.barley_foal_offer_event_state;
     case VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE:
         return engine->save->event_state.barley_horse_year_evaluation_event_state;
-    case VAR_DAYS_SINCE_FAILED_HORSE_YEAR_EVALUATION:
-        return engine->save->event_state.days_since_failed_horse_year_evaluation;
+    case VAR_BARLEY_HORSE_EVALUATION_FAILURE_DAYS:
+        return engine->save->event_state.barley_horse_evaluation_failure_days;
     case VAR_BARLEY_REPLACEMENT_FOAL_EVENT_STATE:
         return engine->save->event_state.barley_replacement_foal_event_state;
     case VAR_EVENT_GUARD_STATE_001:
@@ -3924,8 +3924,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.player_collapse_recovery_event_state;
     case VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE:
         return engine->save->event_state.rick_and_popuri_rush_to_sick_lillia_event_state;
-    case VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE:
-        return engine->save->event_state.rick_and_popuri_sick_lillia_followup_state;
+    case VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_TODAY:
+        return engine->save->event_state.rick_and_popuri_sick_lillia_followup_today;
     case VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE:
         return engine->save->event_state.lillia_reads_rods_letter_event_state;
     case VAR_RICK_CONFRONTS_KAI_ABOUT_POPURI_EVENT_STATE:
@@ -3954,22 +3954,22 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.event_guard_state_005;
     case VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE:
         return engine->save->event_state.duke_grape_harvest_invitation_event_state;
-    case VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB:
-        return engine->save->event_state.told_cliff_about_grape_harvest_job;
-    case VAR_TOLD_GRAY_ABOUT_GRAPE_HARVEST_JOB:
-        return engine->save->event_state.told_gray_about_grape_harvest_job;
-    case VAR_TOLD_BASIL_ABOUT_GRAPE_HARVEST_JOB:
-        return engine->save->event_state.told_basil_about_grape_harvest_job;
-    case VAR_TOLD_JEFF_ABOUT_GRAPE_HARVEST_JOB:
-        return engine->save->event_state.told_jeff_about_grape_harvest_job;
-    case VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB:
-        return engine->save->event_state.told_carter_about_grape_harvest_job;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF:
+        return engine->save->event_state.grape_harvest_job_told_cliff;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_GRAY:
+        return engine->save->event_state.grape_harvest_job_told_gray;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_BASIL:
+        return engine->save->event_state.grape_harvest_job_told_basil;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_JEFF:
+        return engine->save->event_state.grape_harvest_job_told_jeff;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_CARTER:
+        return engine->save->event_state.grape_harvest_job_told_carter;
     case VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE:
         return engine->save->event_state.cliff_permanent_winery_job_event_state;
     case VAR_CLIFF_WINERY_EMPLOYMENT_STATUS:
         return engine->save->event_state.cliff_winery_employment_status;
-    case VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE:
-        return engine->save->event_state.duke_and_manna_missing_juice_argument_event_state;
+    case VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE:
+        return engine->save->event_state.duke_and_manna_secret_drinking_argument_event_state;
     case VAR_MANNA_FLATTERS_JEFF_EVENT_STATE:
         return engine->save->event_state.manna_flatters_jeff_event_state;
     case VAR_BASIL_LETTER_ADVICE_EVENT_STATE:
@@ -3990,12 +3990,12 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.mary_and_gray_book_and_health_event_state;
     case VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE:
         return engine->save->event_state.mary_married_life_and_writing_event_state;
-    case VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_STATE:
-        return engine->save->event_state.farm_introduction_and_shipping_tutorial_state;
+    case VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_EVENT_STATE:
+        return engine->save->event_state.farm_introduction_and_shipping_tutorial_event_state;
     case VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE:
         return engine->save->event_state.thomas_random_item_request_event_state;
-    case VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX:
-        return engine->save->event_state.thomas_random_item_requested_item_index;
+    case VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM:
+        return engine->save->event_state.thomas_random_item_request_item;
     case VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE:
         return engine->save->event_state.thomas_random_item_request_choice;
     case VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE:
@@ -4004,10 +4004,10 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.harris_aja_letter_advice_event_state;
     case VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE:
         return engine->save->event_state.harris_aja_letter_advice_choice;
-    case VAR_DAYS_SINCE_HARRIS_AJA_LETTER_ADVICE:
-        return engine->save->event_state.days_since_harris_aja_letter_advice;
-    case VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE:
-        return engine->save->event_state.harris_aja_letter_rejection_followup_state;
+    case VAR_HARRIS_AJA_LETTER_ADVICE_DAYS:
+        return engine->save->event_state.harris_aja_letter_advice_days;
+    case VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_EVENT_STATE:
+        return engine->save->event_state.harris_aja_letter_rejection_followup_event_state;
     case VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE:
         return engine->save->event_state.ellen_white_flower_legend_event_state;
     case VAR_ELLEN_WHITE_FLOWER_DISCOVERY_EVENT_STATE:
@@ -4052,8 +4052,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.cliff_collapses_in_snow_event_state;
     case VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE:
         return engine->save->event_state.cliff_collapse_followup_event_state;
-    case VAR_CLIFF_COLLAPSE_FOLLOWUP_DELAY_DAY_COUNTER:
-        return engine->save->event_state.cliff_collapse_followup_delay_day_counter;
+    case VAR_CLIFF_COLLAPSE_FOLLOWUP_DAYS:
+        return engine->save->event_state.cliff_collapse_followup_days;
     case VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE:
         return engine->save->event_state.cliff_leaves_mineral_town_event_state;
     case VAR_ANN_MOTHERS_DEATH_ANNIVERSARY_EVENT_STATE:
@@ -4112,26 +4112,26 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.harvest_sprite_tea_party_event_state;
     case VAR_HARVEST_GODDESS_FIRST_OFFERING_EVENT_STATE:
         return engine->save->event_state.harvest_goddess_first_offering_event_state;
-    case VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE:
-        return engine->save->event_state.harvest_goddess_ten_offerings_matchmaking_event_state;
-    case VAR_HARVEST_GODDESS_CHOSEN_AS_FAVORITE_VALUE:
-        return engine->save->event_state.harvest_goddess_chosen_as_favorite_value;
-    case VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE:
-        return engine->save->event_state.harvest_goddess_ten_offerings_power_berry_state;
-    case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE:
-        return engine->save->event_state.harvest_goddess_jewel_exchange_state;
+    case VAR_HARVEST_GODDESS_MATCHMAKING_EVENT_STATE:
+        return engine->save->event_state.harvest_goddess_matchmaking_event_state;
+    case VAR_HIDDEN_MARRIAGE_CANDIDATE_PREFERENCE:
+        return engine->save->event_state.hidden_marriage_candidate_preference;
+    case VAR_HARVEST_GODDESS_POWER_BERRY_EVENT_STATE:
+        return engine->save->event_state.harvest_goddess_power_berry_event_state;
+    case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_EVENT_STATE:
+        return engine->save->event_state.harvest_goddess_jewel_exchange_event_state;
     case VAR_EVENT_UNKNOWN_AFTER_GODDESS_JEWEL_EXCHANGE:
         return engine->save->event_state.event_unknown_after_goddess_jewel_exchange;
-    case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE:
-        return engine->save->event_state.kappa_first_cucumber_offering_state;
+    case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_EVENT_STATE:
+        return engine->save->event_state.kappa_first_cucumber_offering_event_state;
     case VAR_COLLECT_POWER_BERRY_EVENT_STATE:
         return engine->save->event_state.collect_power_berry_event_state;
-    case VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE:
-        return engine->save->event_state.kappa_mystic_berry_reward_state;
+    case VAR_KAPPA_MYSTIC_BERRY_REWARD_EVENT_STATE:
+        return engine->save->event_state.kappa_mystic_berry_reward_event_state;
     case VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE:
         return engine->save->event_state.kappa_daily_appearance_event_state;
-    case VAR_KAPPA_JEWEL_EXCHANGE_STATE:
-        return engine->save->event_state.kappa_jewel_exchange_state;
+    case VAR_KAPPA_JEWEL_EXCHANGE_EVENT_STATE:
+        return engine->save->event_state.kappa_jewel_exchange_event_state;
     case VAR_EVENT_UNKNOWN_AFTER_KAPPA_JEWEL_EXCHANGE:
         return engine->save->event_state.event_unknown_after_kappa_jewel_exchange;
     case VAR_VILLAGE_GIRLS_COOKING_REQUEST_EVENT_STATE:
@@ -4140,8 +4140,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.event_guard_state_014;
     case VAR_EVENT_GUARD_STATE_015:
         return engine->save->event_state.event_guard_state_015;
-    case VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE:
-        return engine->save->event_state.golden_lumber_anger_dialogue_variant_state;
+    case VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_PHASE:
+        return engine->save->event_state.golden_lumber_anger_dialogue_phase;
     case VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE:
         return engine->save->event_state.golden_lumber_anger_event_today_state;
     case VAR_JEWELS_OF_TRUTH_EXCHANGE_RETRY_STATE:
@@ -5599,8 +5599,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE:
         save->event_state.barley_horse_year_evaluation_event_state = value;
         break;
-    case VAR_DAYS_SINCE_FAILED_HORSE_YEAR_EVALUATION:
-        save->event_state.days_since_failed_horse_year_evaluation = value;
+    case VAR_BARLEY_HORSE_EVALUATION_FAILURE_DAYS:
+        save->event_state.barley_horse_evaluation_failure_days = value;
         break;
     case VAR_BARLEY_REPLACEMENT_FOAL_EVENT_STATE:
         save->event_state.barley_replacement_foal_event_state = value;
@@ -5620,8 +5620,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE:
         save->event_state.rick_and_popuri_rush_to_sick_lillia_event_state = value;
         break;
-    case VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE:
-        save->event_state.rick_and_popuri_sick_lillia_followup_state = value;
+    case VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_TODAY:
+        save->event_state.rick_and_popuri_sick_lillia_followup_today = value;
         break;
     case VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE:
         save->event_state.lillia_reads_rods_letter_event_state = value;
@@ -5665,20 +5665,20 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE:
         save->event_state.duke_grape_harvest_invitation_event_state = value;
         break;
-    case VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB:
-        save->event_state.told_cliff_about_grape_harvest_job = value;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF:
+        save->event_state.grape_harvest_job_told_cliff = value;
         break;
-    case VAR_TOLD_GRAY_ABOUT_GRAPE_HARVEST_JOB:
-        save->event_state.told_gray_about_grape_harvest_job = value;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_GRAY:
+        save->event_state.grape_harvest_job_told_gray = value;
         break;
-    case VAR_TOLD_BASIL_ABOUT_GRAPE_HARVEST_JOB:
-        save->event_state.told_basil_about_grape_harvest_job = value;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_BASIL:
+        save->event_state.grape_harvest_job_told_basil = value;
         break;
-    case VAR_TOLD_JEFF_ABOUT_GRAPE_HARVEST_JOB:
-        save->event_state.told_jeff_about_grape_harvest_job = value;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_JEFF:
+        save->event_state.grape_harvest_job_told_jeff = value;
         break;
-    case VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB:
-        save->event_state.told_carter_about_grape_harvest_job = value;
+    case VAR_GRAPE_HARVEST_JOB_TOLD_CARTER:
+        save->event_state.grape_harvest_job_told_carter = value;
         break;
     case VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE:
         save->event_state.cliff_permanent_winery_job_event_state = value;
@@ -5686,8 +5686,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_CLIFF_WINERY_EMPLOYMENT_STATUS:
         save->event_state.cliff_winery_employment_status = value;
         break;
-    case VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE:
-        save->event_state.duke_and_manna_missing_juice_argument_event_state = value;
+    case VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE:
+        save->event_state.duke_and_manna_secret_drinking_argument_event_state = value;
         break;
     case VAR_MANNA_FLATTERS_JEFF_EVENT_STATE:
         save->event_state.manna_flatters_jeff_event_state = value;
@@ -5719,14 +5719,14 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE:
         save->event_state.mary_married_life_and_writing_event_state = value;
         break;
-    case VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_STATE:
-        save->event_state.farm_introduction_and_shipping_tutorial_state = value;
+    case VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_EVENT_STATE:
+        save->event_state.farm_introduction_and_shipping_tutorial_event_state = value;
         break;
     case VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE:
         save->event_state.thomas_random_item_request_event_state = value;
         break;
-    case VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX:
-        save->event_state.thomas_random_item_requested_item_index = value;
+    case VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM:
+        save->event_state.thomas_random_item_request_item = value;
         break;
     case VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE:
         save->event_state.thomas_random_item_request_choice = value;
@@ -5740,11 +5740,11 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE:
         save->event_state.harris_aja_letter_advice_choice = value;
         break;
-    case VAR_DAYS_SINCE_HARRIS_AJA_LETTER_ADVICE:
-        save->event_state.days_since_harris_aja_letter_advice = value;
+    case VAR_HARRIS_AJA_LETTER_ADVICE_DAYS:
+        save->event_state.harris_aja_letter_advice_days = value;
         break;
-    case VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE:
-        save->event_state.harris_aja_letter_rejection_followup_state = value;
+    case VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_EVENT_STATE:
+        save->event_state.harris_aja_letter_rejection_followup_event_state = value;
         break;
     case VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE:
         save->event_state.ellen_white_flower_legend_event_state = value;
@@ -5812,8 +5812,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE:
         save->event_state.cliff_collapse_followup_event_state = value;
         break;
-    case VAR_CLIFF_COLLAPSE_FOLLOWUP_DELAY_DAY_COUNTER:
-        save->event_state.cliff_collapse_followup_delay_day_counter = value;
+    case VAR_CLIFF_COLLAPSE_FOLLOWUP_DAYS:
+        save->event_state.cliff_collapse_followup_days = value;
         break;
     case VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE:
         save->event_state.cliff_leaves_mineral_town_event_state = value;
@@ -5902,35 +5902,35 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_HARVEST_GODDESS_FIRST_OFFERING_EVENT_STATE:
         save->event_state.harvest_goddess_first_offering_event_state = value;
         break;
-    case VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE:
-        save->event_state.harvest_goddess_ten_offerings_matchmaking_event_state = value;
+    case VAR_HARVEST_GODDESS_MATCHMAKING_EVENT_STATE:
+        save->event_state.harvest_goddess_matchmaking_event_state = value;
         break;
-    case VAR_HARVEST_GODDESS_CHOSEN_AS_FAVORITE_VALUE:
-        save->event_state.harvest_goddess_chosen_as_favorite_value = value;
+    case VAR_HIDDEN_MARRIAGE_CANDIDATE_PREFERENCE:
+        save->event_state.hidden_marriage_candidate_preference = value;
         break;
-    case VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE:
-        save->event_state.harvest_goddess_ten_offerings_power_berry_state = value;
+    case VAR_HARVEST_GODDESS_POWER_BERRY_EVENT_STATE:
+        save->event_state.harvest_goddess_power_berry_event_state = value;
         break;
-    case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE:
-        save->event_state.harvest_goddess_jewel_exchange_state = value;
+    case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_EVENT_STATE:
+        save->event_state.harvest_goddess_jewel_exchange_event_state = value;
         break;
     case VAR_EVENT_UNKNOWN_AFTER_GODDESS_JEWEL_EXCHANGE:
         save->event_state.event_unknown_after_goddess_jewel_exchange = value;
         break;
-    case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE:
-        save->event_state.kappa_first_cucumber_offering_state = value;
+    case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_EVENT_STATE:
+        save->event_state.kappa_first_cucumber_offering_event_state = value;
         break;
     case VAR_COLLECT_POWER_BERRY_EVENT_STATE:
         save->event_state.collect_power_berry_event_state = value;
         break;
-    case VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE:
-        save->event_state.kappa_mystic_berry_reward_state = value;
+    case VAR_KAPPA_MYSTIC_BERRY_REWARD_EVENT_STATE:
+        save->event_state.kappa_mystic_berry_reward_event_state = value;
         break;
     case VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE:
         save->event_state.kappa_daily_appearance_event_state = value;
         break;
-    case VAR_KAPPA_JEWEL_EXCHANGE_STATE:
-        save->event_state.kappa_jewel_exchange_state = value;
+    case VAR_KAPPA_JEWEL_EXCHANGE_EVENT_STATE:
+        save->event_state.kappa_jewel_exchange_event_state = value;
         break;
     case VAR_EVENT_UNKNOWN_AFTER_KAPPA_JEWEL_EXCHANGE:
         save->event_state.event_unknown_after_kappa_jewel_exchange = value;
@@ -5944,8 +5944,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_EVENT_GUARD_STATE_015:
         save->event_state.event_guard_state_015 = value;
         break;
-    case VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE:
-        save->event_state.golden_lumber_anger_dialogue_variant_state = value;
+    case VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_PHASE:
+        save->event_state.golden_lumber_anger_dialogue_phase = value;
         break;
     case VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE:
         save->event_state.golden_lumber_anger_event_today_state = value;
@@ -7196,7 +7196,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE:
     case VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE:
     case VAR_CLIFF_WINERY_EMPLOYMENT_STATUS:
-    case VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE:
+    case VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE:
     case VAR_MANNA_FLATTERS_JEFF_EVENT_STATE:
     case VAR_BASIL_LETTER_ADVICE_EVENT_STATE:
     case VAR_BASIL_PUBLISHING_AWARD_EVENT_STATE:
@@ -7204,11 +7204,11 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_ANNA_COOKING_LESSON_EVENT_STATE:
     case VAR_MARY_AND_GRAY_BOOK_AND_HEALTH_EVENT_STATE:
     case VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE:
-    case VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_STATE:
+    case VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_EVENT_STATE:
     case VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE:
     case VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE:
     case VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE:
-    case VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE:
+    case VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_EVENT_STATE:
     case VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE:
     case VAR_ELLEN_WHITE_FLOWER_DISCOVERY_EVENT_STATE:
     case VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE:
@@ -7255,18 +7255,18 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_EVENT_GUARD_STATE_011:
     case VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE:
     case VAR_HARVEST_GODDESS_FIRST_OFFERING_EVENT_STATE:
-    case VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE:
-    case VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE:
-    case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE:
-    case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE:
+    case VAR_HARVEST_GODDESS_MATCHMAKING_EVENT_STATE:
+    case VAR_HARVEST_GODDESS_POWER_BERRY_EVENT_STATE:
+    case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_EVENT_STATE:
+    case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_EVENT_STATE:
     case VAR_COLLECT_POWER_BERRY_EVENT_STATE:
-    case VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE:
+    case VAR_KAPPA_MYSTIC_BERRY_REWARD_EVENT_STATE:
     case VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE:
-    case VAR_KAPPA_JEWEL_EXCHANGE_STATE:
+    case VAR_KAPPA_JEWEL_EXCHANGE_EVENT_STATE:
     case VAR_VILLAGE_GIRLS_COOKING_REQUEST_EVENT_STATE:
     case VAR_EVENT_GUARD_STATE_014:
     case VAR_EVENT_GUARD_STATE_015:
-    case VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE:
+    case VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_PHASE:
     case VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE:
     case VAR_JEWELS_OF_TRUTH_EXCHANGE_RETRY_STATE:
     case VAR_JEWELS_OF_TRUTH_REWARD_STATE:

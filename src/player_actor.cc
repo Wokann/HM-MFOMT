@@ -2325,7 +2325,7 @@ bool IsActorTerrainBlocked(AActorEntity const & actor)
 void CheckPlayerCollectionEvents(PlayerActor const & player)
 {
     if (player.save_image->mine_floor.CountHarvestGoddessJewels() == 9
-        && player.save_image->event_state.harvest_goddess_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
+        && player.save_image->event_state.harvest_goddess_jewel_exchange_event_state == EVENT_LIFECYCLE_NOT_STARTED
         && player.farmer->held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_HARVEST_GODDESS_JEWEL) {
         GameSceneScriptRequest request;
@@ -2333,7 +2333,7 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
             request.Assign(EventScript_0825_AchievementEvent_Collection_HarvestGoddessJewelsExchange, 0), 0);
     }
     if (player.save_image->mine_floor.CountKappaJewels() == 9
-        && player.save_image->event_state.kappa_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
+        && player.save_image->event_state.kappa_jewel_exchange_event_state == EVENT_LIFECYCLE_NOT_STARTED
         && player.farmer->held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_KAPPA_JEWEL) {
         GameSceneScriptRequest request;

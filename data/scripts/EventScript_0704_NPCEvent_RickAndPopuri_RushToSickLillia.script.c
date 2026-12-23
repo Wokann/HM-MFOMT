@@ -134,7 +134,7 @@ void EventScript_0704_NPCEvent_RickAndPopuri_RushToSickLillia(void)
     CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_LILLIA);
     VarSet(VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-    VarSet(VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE, TRUE);
+    VarSet(VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_TODAY, TRUE);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_POPURI, EventScript_0706_NPCEvent_Rick_WorriesAboutLilliasHealth_FollowupPopuriDialogue);
     SetEntityEventScript(ENTITY_RICK, EventScript_0705_NPCEvent_Rick_WorriesAboutLilliasHealth);

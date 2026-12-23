@@ -22,7 +22,7 @@ void EventScript_0748_NPCEvent_Thomas_RandomItemRequestDelivery(void)
     }
     else
     {
-        switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX))
+        switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM))
         {
             case THOMAS_RANDOM_ITEM_REQUEST_DIAMOND:
                 if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE)
@@ -172,7 +172,7 @@ void EventScript_0748_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
                 ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsUnrelatedItem);
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX))
+                switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM))
                 {
                     case THOMAS_RANDOM_ITEM_REQUEST_DIAMOND:
                         ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsDiamondRequest);
@@ -285,7 +285,7 @@ void EventScript_0748_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
                 ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsWrongGrass);
-                switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX))
+                switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM))
                 {
                     case THOMAS_RANDOM_ITEM_REQUEST_BLACK_GRASS:
                         ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsBlackGrassRequestAfterWrongGrass);

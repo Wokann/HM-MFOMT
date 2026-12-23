@@ -472,7 +472,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && var_6 == 1 && var_0 == SEASON_WINTER && var_1 == DAY_29 && (var_2 >= 6 && var_2 < 12) && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH)
+                                                    if (VarGet(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE && var_6 == 1 && var_0 == SEASON_WINTER && var_1 == DAY_29 && (var_2 >= 6 && var_2 < 12) && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH)
                                                     {
                                                         VarSet(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                         JumpToScript(EventScript_0792_NPCEvent_Cliff_LeavesMineralTown);

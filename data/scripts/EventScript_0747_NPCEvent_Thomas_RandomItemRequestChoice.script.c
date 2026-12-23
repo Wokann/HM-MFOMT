@@ -49,43 +49,43 @@ void EventScript_0747_NPCEvent_Thomas_RandomItemRequestChoice(void)
     {
         case 0:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsDiamondToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_DIAMOND);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_DIAMOND);
             break;
         case 1:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsBraceletToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_BRACELET);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_BRACELET);
             break;
         case 2:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsGreenPepperToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_GREEN_PEPPER);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_GREEN_PEPPER);
             break;
         case 3:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsGoldenEggToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_GOLDEN_EGG);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_GOLDEN_EGG);
             break;
         case 4:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsBlackGrassToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_BLACK_GRASS);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_BLACK_GRASS);
             break;
         case 5:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsWhiteGrassToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_WHITE_GRASS);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_WHITE_GRASS);
             break;
         case 6:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsTruffleToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_TRUFFLE);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_TRUFFLE);
             break;
         case 7:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsMoonStoneToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_MOON_STONE);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_MOON_STONE);
             break;
         case 8:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsAEPFEAppleToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_AEPFE_APPLE);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_AEPFE_APPLE);
             break;
         case 9:
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasRequestsRiceCakeToday);
-            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, THOMAS_RANDOM_ITEM_REQUEST_RICE_CAKE);
+            VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_ITEM, THOMAS_RANDOM_ITEM_REQUEST_RICE_CAKE);
             break;
     }
     ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasExplainsUrgencyAndFearOfLosingFace);

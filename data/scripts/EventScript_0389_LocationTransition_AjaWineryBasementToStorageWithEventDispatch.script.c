@@ -19,7 +19,7 @@ void EventScript_0389_LocationTransition_AjaWineryBasementToStorageWithEventDisp
         SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
         if (var_0 == SEASON_WINTER && var_1 == DAY_24 && var_3 >= 18)
         {
-            if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_CLIFF && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+            if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_CLIFF && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
             {
                 JumpToScript(EventScript_1384_FestivalEvent_StarryNight_WithCliff);
             }

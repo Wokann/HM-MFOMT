@@ -30,11 +30,11 @@ void EventScript_0581_NPCEvent_Kappa_CucumberOfferingAndStarryNightFestival(void
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAPPA);
     SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
-    if (VarGet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE) != EVENT_LIFECYCLE_COMPLETED)
+    if (VarGet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED)
     {
         ShowTalkMessage(gText_NPCEvent_Kappa_CucumberOfferingAndStarryNightFestival_SilentPause);
         CloseTalkWindow();
-        VarSet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE, EVENT_LIFECYCLE_COMPLETED);
+        VarSet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     }
     else
     {
@@ -63,7 +63,7 @@ void EventScript_0581_NPCEvent_Kappa_CucumberOfferingAndStarryNightFestival(void
         }
         else
         {
-            if (VarGet(VAR_KAPPA_CUCUMBER_OFFERING_REWARD_CYCLE) == 10 && VarGet(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE) != EVENT_LIFECYCLE_COMPLETED)
+            if (VarGet(VAR_KAPPA_CUCUMBER_OFFERING_REWARD_CYCLE) == 10 && VarGet(VAR_KAPPA_MYSTIC_BERRY_REWARD_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED)
             {
                 ShowTalkMessage(gText_NPCEvent_Kappa_CucumberOfferingAndStarryNightFestival_HereYouGoDontComeBack);
                 CloseTalkWindow();
@@ -72,7 +72,7 @@ void EventScript_0581_NPCEvent_Kappa_CucumberOfferingAndStarryNightFestival(void
                 SetEntityAnimation(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
                 PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                 ObtainMysticBerry();
-                VarSet(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE, EVENT_LIFECYCLE_COMPLETED);
+                VarSet(VAR_KAPPA_MYSTIC_BERRY_REWARD_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 VarSet(VAR_PLAYER_HAS_MYSTIC_BERRY, TRUE);
                 if (!(VarGet(VAR_RICK_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_KAI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_CLIFF_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_GRAY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_DOCTOR_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                 {

@@ -92,7 +92,7 @@ void EventScript_0727_NPCEvent_DukeAndManna_MissingJuiceArgument(void)
     PanCameraTo(X(120), Y(208), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     WaitForCameraMovement();
     EnableScriptedNpcControl();
-    VarSet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     SetEntityEventScript(ENTITY_MANNA, EventScript_0729_NPCEvent_DukeAndManna_MissingJuiceArgument_FollowupMannaDialogue);
     SetEntityEventScript(ENTITY_DUKE, EventScript_0728_NPCEvent_DukeAndManna_MissingJuiceArgument_FollowupDukeDialogue);
     return;
