@@ -2,6 +2,7 @@
 #define HORSE_RACE_HH
 
 #include "config.h"
+#include "horse_race_data.hh"
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "hardware_context.hh"
@@ -24,6 +25,11 @@ extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[];
 
 enum
 {
+    HORSE_RACE_TICKET_CONFIRM = HORSE_RACE_RUNNER_COUNT,
+    HORSE_RACE_PLAYER_NAME_ID = 0x80,
+    HORSE_RACE_EMPTY_NAME_ID = 0xFF,
+    HORSE_RACE_BOOST_PROBABILITY_COUNT = 4,
+
     ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_COUNT = 40,
     ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_WIDTH = 13,
 };
@@ -32,7 +38,7 @@ enum
 extern char const gText_AnimalFestival_LivestockContestantNames[ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_COUNT][ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_WIDTH];
 
 // Four boost probabilities per contestant, selected by position and gap.
-extern u8 const gHorseRaceContestantBoostProbabilities[][4];
+extern u8 const gHorseRaceContestantBoostProbabilities[][HORSE_RACE_BOOST_PROBABILITY_COUNT];
 #include "font_decimal.hh"
 
 #include "horse_race_medal_exchange.hh"
@@ -158,14 +164,13 @@ struct HorseRaceRunner {
     u8 finishing_place;
     u16 contestant_name_id;
     u16 boost_phase;
-    u8 boost_probabilities[4];
+    u8 boost_probabilities[HORSE_RACE_BOOST_PROBABILITY_COUNT];
     i16 odds;
     i16 ticket_count;
 };
 
 struct HorseRaceCore;
 
-struct HorseRaceSaveData;
 extern "C" void PrepareHorseRaceEntries(HorseRaceSaveData *, bool, u32);
 extern "C" void AdvanceHorseRaceRound(HorseRaceSaveData *, u32);
 extern "C" bool AreHorseRacesComplete(HorseRaceSaveData *);
@@ -208,7 +213,7 @@ private:
 struct HorseRaceTextVariables : ScriptTextVariableStore {
     virtual ~HorseRaceTextVariables() {}
     virtual UiTextSubstitution Lookup(u32 code);
-    u32 contestant_name_ids[4];
+    u32 contestant_name_ids[HORSE_RACE_RUNNER_COUNT];
     i32 round_number;
     char const * player_horse_name;
 };
@@ -268,7 +273,7 @@ struct HorseRaceCore : HardwareContext {
     ObjTileCollectionEntry tiles_640;
     ObjPaletteCollectionEntry palette_648;
     ObjTileCollectionEntry tiles_650;
-    HorseRaceContestantTiles contestant_tiles[4];
+    HorseRaceContestantTiles contestant_tiles[HORSE_RACE_RUNNER_COUNT];
     HorseRaceDustPoint dust_points[32];
 #if defined(LANGUAGE_JP)
     HorseRaceGlyph glyphs[48];
@@ -276,8 +281,8 @@ struct HorseRaceCore : HardwareContext {
     HorseRaceGlyph glyphs[148];
 #endif
     i16 glyph_count;
-    u16 runner_effect_tile_offsets[4];
-    u16 runner_overlay_tile_offsets[4];
+    u16 runner_effect_tile_offsets[HORSE_RACE_RUNNER_COUNT];
+    u16 runner_overlay_tile_offsets[HORSE_RACE_RUNNER_COUNT];
     // The ticket screen and the race background reuse this same work area.
     // Race unpack destinations are 0x100 bytes apart; readers can span those
     // destinations, so they are not independent 0x100-byte array objects.
@@ -289,7 +294,7 @@ struct HorseRaceCore : HardwareContext {
     u16 previous_background_x[3];
     i16 background_column[3];
     i16 finish_count;
-    i16 finishing_order[4];
+    i16 finishing_order[HORSE_RACE_RUNNER_COUNT];
     i16 timer;
     i16 player_stamina_level;
     i16 selected_ticket;
@@ -308,7 +313,7 @@ struct HorseRaceCore : HardwareContext {
     bool compete;
     u8 dialogue_state;
     u8 dialogue_choice;
-    HorseRaceRunner runners[4];
+    HorseRaceRunner runners[HORSE_RACE_RUNNER_COUNT];
     Horse * player_horse;
     HorseRaceTextVariables text_variables;
 };

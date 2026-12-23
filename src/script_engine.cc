@@ -1536,7 +1536,8 @@ int ScriptEngine::OnCall(int id)
         i32 entry_mode = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
-        PrepareHorseRaceEntries(&save->horse_race, entry_mode != 0, Min<u32 const &>(200, save->clock.calendar.GetYear()));
+        PrepareHorseRaceEntries(&save->horse_race, entry_mode != FESTIVAL_HORSE_RACE_ENTRIES_NPC_ONLY,
+            Min<u32 const &>(200, save->clock.calendar.GetYear()));
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::OpenHorseRaceMedalExchange: {
@@ -1550,7 +1551,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->RunFrisbeeGame(game_mode != 0);
+            scene->RunFrisbeeGame(game_mode != FESTIVAL_FRISBEE_MODE_PRACTICE);
         return SCRIPT_YIELD;
     }
     case ScriptCall::ShowFrisbeeScoreboard: {

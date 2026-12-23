@@ -37,7 +37,7 @@ extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
 // Text and tables follow their original read-only order.
 #include FOMT_TEXT_INCLUDE(horse_race_1.cc)
 
-extern u8 const gHorseRaceContestantBoostProbabilities[][4] = {
+extern u8 const gHorseRaceContestantBoostProbabilities[][HORSE_RACE_BOOST_PROBABILITY_COUNT] = {
     { 70 , 80 , 40 , 90  },
     { 30 , 20 , 40 , 40  },
     { 20 , 20 , 20 , 20  },
@@ -100,16 +100,16 @@ extern "C" void PrepareHorseRaceEntries(HorseRaceSaveData * state, bool compete,
 {
     state->round_index = 0;
     state->player_horse_entered = compete;
-    for (i32 index = 0; index < 12; ++index)
-        state->contestant_name_ids[index] = 0xFF;
-    for (i32 index = 0; index < 12; ++index)
+    for (i32 index = 0; index < HORSE_RACE_ENTRANT_COUNT; ++index)
+        state->contestant_name_ids[index] = HORSE_RACE_EMPTY_NAME_ID;
+    for (i32 index = 0; index < HORSE_RACE_ENTRANT_COUNT; ++index)
     {
         bool duplicate;
         do
         {
             state->contestant_name_ids[index] = (rand() >> 8) % ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_COUNT;
             duplicate = false;
-            for (i32 other = 0; other < 12; ++other)
+            for (i32 other = 0; other < HORSE_RACE_ENTRANT_COUNT; ++other)
                 if (index != other && state->contestant_name_ids[other] == state->contestant_name_ids[index])
                     duplicate = true;
         } while (duplicate);
@@ -125,14 +125,15 @@ extern "C" void AdvanceHorseRaceRound(HorseRaceSaveData * state, u32 difficulty)
 
 extern "C" bool AreHorseRacesComplete(HorseRaceSaveData * state)
 {
-    return state->round_index == 3;
+    return state->round_index == HORSE_RACE_ROUND_COUNT;
 }
 
 extern "C" void GenerateHorseRaceRoundEntries(HorseRaceSaveData * state, u32 difficulty)
 {
-    bool player_round = state->round_index == 2 ? state->player_horse_entered : false;
+    bool player_round = state->round_index == HORSE_RACE_PLAYER_ROUND_INDEX
+        ? state->player_horse_entered : false;
     HorseRaceSavedEntry * entry = state->entries;
-    for (i32 index = 0; index < 4; ++index, ++entry)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index, ++entry)
     {
         i32 range;
         if (!player_round)
@@ -154,7 +155,7 @@ extern "C" void GenerateHorseRaceRoundEntries(HorseRaceSaveData * state, u32 dif
         minimum = gAnimalFestivalRandomRangePairs[range].second_minimum;
         maximum = gAnimalFestivalRandomRangePairs[range].second_maximum;
         entry->affection = rand() % (maximum - minimum) + minimum;
-        entry->contestant_name_id = state->contestant_name_ids[state->round_index * 4 + index];
+        entry->contestant_name_id = state->contestant_name_ids[state->round_index * HORSE_RACE_RUNNER_COUNT + index];
         i32 remaining = 250 - entry->adequacy;
         i32 odds = remaining * remaining / 1000;
         i32 random_odds = rand();
@@ -220,7 +221,7 @@ HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
     payout_remaining = 0;
     total_tickets = 0;
     round = save->horse_race.round_index;
-    if (round == 2)
+    if (round == HORSE_RACE_PLAYER_ROUND_INDEX)
         player_competes_this_round = save->horse_race.player_horse_entered;
     else
         player_competes_this_round = false;
@@ -239,7 +240,7 @@ SceneTransitionOwner HorseRaceCore::Run()
     HardwareBlendOwner blend(new HardwareBlendObject(
         GetHardwareDisplayState(&this->state)));
     ui_state->ShowPortrait(117);
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         runners[index].contestant_name_id = save->horse_race.entries[index].contestant_name_id;
         runners[index].adequacy = save->horse_race.entries[index].adequacy;
@@ -304,15 +305,15 @@ SceneTransitionOwner HorseRaceCore::Run()
             }
             if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & DPAD_UP))
             {
-                selected_ticket = selected_ticket > 0 ? selected_ticket - 1 : 4;
+                selected_ticket = selected_ticket > 0 ? selected_ticket - 1 : HORSE_RACE_TICKET_CONFIRM;
                 music_2.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & DPAD_DOWN))
             {
-                selected_ticket = selected_ticket <= 3 ? selected_ticket + 1 : 0;
+                selected_ticket = selected_ticket < HORSE_RACE_TICKET_CONFIRM ? selected_ticket + 1 : 0;
                 music_2.Start(AUDIO_SFX_MENU_CURSOR);
             }
-            if (selected_ticket != 4)
+            if (selected_ticket != HORSE_RACE_TICKET_CONFIRM)
             {
                 i32 delta = 0;
                 if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_RIGHT))
@@ -342,12 +343,12 @@ SceneTransitionOwner HorseRaceCore::Run()
             {
                 bool confirm = static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON)
                     || (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON)
-                        && selected_ticket == 4);
+                        && selected_ticket == HORSE_RACE_TICKET_CONFIRM);
                 if (confirm)
                 {
                     music_2.Start(AUDIO_SFX_MENU_CONFIRM);
                     total_tickets = 0;
-                    for (i32 index = 0; index < 4; ++index)
+                    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
                         total_tickets += runners[index].ticket_count;
                     if (total_tickets > 0)
                     {
@@ -523,7 +524,7 @@ SceneTransitionOwner HorseRaceCore::Run()
             }
             break;
         case 24:
-            if (UpdateHorseRaceRunners(this) > 3)
+            if (UpdateHorseRaceRunners(this) >= HORSE_RACE_RUNNER_COUNT)
             {
                 timer = 120;
                 ++phase;
@@ -533,7 +534,7 @@ SceneTransitionOwner HorseRaceCore::Run()
         case 25:
             if (--timer <= 0)
             {
-                if (player_competes_this_round == 1 && finishing_order[0] == 2)
+                if (player_competes_this_round == 1 && finishing_order[0] == HORSE_RACE_PLAYER_RUNNER_INDEX)
                 {
                     save->horse_race.player_horse_won = true;
                     player_horse->SetFestivalWinner();
@@ -569,7 +570,7 @@ SceneTransitionOwner HorseRaceCore::Run()
         RenderHorseRaceSprites(this);
     }
     EnableHardwareForcedBlank(this);
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         contestant_tiles[index].palettes[0].Clear();
         contestant_tiles[index].palettes[1].Clear();
@@ -688,7 +689,7 @@ SceneTransitionOwner HorseRaceCore::Run()
 extern "C" i32 AdjustHorseRaceTicketQuantity(HorseRaceCore * core, i32 delta)
 {
     core->total_tickets = 0;
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
         if (index != core->selected_ticket)
             core->total_tickets += core->runners[index].ticket_count;
     i32 maximum = (core->money - core->total_tickets * 50) / 50;
@@ -821,19 +822,19 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 break;
             case 17:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationYellowStamina, &core->text_variables);
-                core->runners[2].stamina = 120;
+                core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina = 120;
                 core->phase = 18;
                 core->dialogue_state = 3;
                 break;
             case 18:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationRedStamina, &core->text_variables);
-                core->runners[2].stamina = 60;
+                core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina = 60;
                 core->phase = 19;
                 core->dialogue_state = 3;
                 break;
             case 19:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationStaminaRecovery, &core->text_variables);
-                core->runners[2].stamina = 255;
+                core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina = 255;
                 core->phase = 20;
                 core->dialogue_state = 3;
                 break;
@@ -877,7 +878,7 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
         OBJ_PLTT_BANKS[core->palette_608.GetIndex()],
         group.palettes.GetByteCount());
     u32 tile_offset = 0;
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         ResolveIndexedResourceHandle(&core->ticket_entry_marker.resource, index);
         group = HorseRaceSpriteGroup(core->ticket_entry_marker.resource);
@@ -962,7 +963,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
     }
     UiTextTileBuffer<12> name;
     HorseRaceRunner const * runner = core->runners;
-    for (i32 index = 0; index < 4; ++index, ++runner)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index, ++runner)
     {
         name.Clear();
         if (runner->contestant_name_id < ANIMAL_FESTIVAL_LIVESTOCK_CONTESTANT_NAME_COUNT)
@@ -985,7 +986,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
         TicketBackgroundTileAddress(HORSE_RACE_TICKET_TITLE_TILE + label.TileCount), sizeof(label.tiles));
     FillHardwareDma3(0xFFFFFFFF, core->background_tilemap.ticket, sizeof(core->background_tilemap.ticket));
     u16 first_tile = (2 << 12) + HORSE_RACE_TICKET_NAME_TILE;
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         for (i32 column = 0; column < name.TileWidth; ++column)
         {
@@ -1112,8 +1113,8 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         UpdateIndexedResourceHandle(&core->ticket_cursor.resource);
         group = core->ticket_cursor.resource.GetGroupData();
         parameters = core->ticket_cursor.parameters;
-        parameters.x = core->selected_ticket <= 3 ? 12 : 28;
-        parameters.y = core->selected_ticket <= 3 ? core->selected_ticket * 16 + 56 : 128;
+        parameters.x = core->selected_ticket < HORSE_RACE_TICKET_CONFIRM ? 12 : 28;
+        parameters.y = core->selected_ticket < HORSE_RACE_TICKET_CONFIRM ? core->selected_ticket * 16 + 56 : 128;
         parameters.tile_offset = core->tiles_640.GetTileIndex();
         parameters.palette_offset = core->palette_648.GetIndex();
         parameters.priority = 2;
@@ -1121,7 +1122,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         ResolveIndexedResourceHandle(&core->ticket_entry_marker.resource, index);
         group = core->ticket_entry_marker.resource.GetGroupData();
@@ -1292,7 +1293,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
         OBJ_PLTT_BANKS[core->palette_5C8.GetIndex()],
         group.palettes.GetByteCount());
     u32 tile_offset = 0;
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         ResolveIndexedResourceHandle(&core->lane_marker.resource, index);
         group = HorseRaceSpriteGroup(core->lane_marker.resource);
@@ -1412,7 +1413,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
         OBJ_VRAM_TILES[core->tiles_5F0.GetTileIndex()],
         group.tiles.GetByteCount());
     tile_offset = 0;
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         core->runner_effect_tile_offsets[index] = tile_offset;
         group = ResolveIndexedResourceGroup(&core->runner_dust_archive, 0, index);
@@ -1426,7 +1427,7 @@ extern "C" void LoadHorseRaceSpriteResources(HorseRaceCore * core)
         OBJ_PLTT_BANKS[core->palette_638.GetIndex()],
         group.palettes.GetByteCount());
     tile_offset = 0;
-    for (i32 index = 0; index < 4; ++index)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         core->runner_overlay_tile_offsets[index] = tile_offset;
         group = ResolveIndexedResourceGroup(&core->boost_overlay_archive, 0, index);
@@ -1461,7 +1462,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
     }
     if (core->background_x[1] > 1472)
     {
-        for (index = 0; index < 4; ++index)
+        for (index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
         {
             ResolveIndexedResourceHandle(&core->lane_marker.resource, index);
             group = core->lane_marker.resource.GetGroupData();
@@ -1484,7 +1485,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         core->player_runner_sprite.update_result = UpdateIndexedResourceHandle(&core->player_runner_sprite.resource);
         if (core->player_competes_this_round)
         {
-            i32 const stamina = core->runners[2].stamina;
+            i32 const stamina = core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina;
             i32 level = 0;
             if (stamina <= 171)
                 level = stamina > 85 ? 1 : 2;
@@ -1503,7 +1504,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             UpdateIndexedResourceHandle(&core->runner_effect_3.resource);
             UpdateIndexedResourceHandle(&core->runner_effect_4.resource);
         }
-        for (index = 0; index < 4; ++index)
+        for (index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
             if (core->runners[index].boost_phase > 1)
                 switch (index)
                 {
@@ -1580,12 +1581,12 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         }
         DrawHorseRaceContestantSprites(core, group.sprites.Data(), group.sprites.Count(), &parameters,
             &core->contestant_tiles[index]);
-        if (core->player_competes_this_round && index == 2)
+        if (core->player_competes_this_round && index == HORSE_RACE_PLAYER_RUNNER_INDEX)
         {
             IndexedResourceHandle const & player_animation = core->stamina_indicator.resource;
             group = HorseRaceSpriteGroup(player_animation);
             parameters = core->stamina_indicator.parameters;
-            parameters.x = (core->runners[2].x_fixed >> 16) - core->background_x[1] - 39;
+            parameters.x = (core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].x_fixed >> 16) - core->background_x[1] - 39;
             parameters.y = 76;
             parameters.palette_offset = core->palette_5E8.GetIndex();
             parameters.priority = 2;
@@ -1685,18 +1686,18 @@ extern "C" void InitializeHorseRaceRunners(HorseRaceCore * core)
     HorseRaceRunner * runner = core->runners;
     if (core->player_competes_this_round == 1)
     {
-        core->runners[2].contestant_name_id = 0x80;
-        core->runners[2].adequacy = core->player_horse->GetAdequacy();
-        core->runners[2].affection = core->player_horse->GetAffection();
-        i32 remaining = 250 - core->runners[2].adequacy;
+        core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].contestant_name_id = HORSE_RACE_PLAYER_NAME_ID;
+        core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].adequacy = core->player_horse->GetAdequacy();
+        core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].affection = core->player_horse->GetAffection();
+        i32 remaining = 250 - core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].adequacy;
         i32 odds = remaining * remaining / 1000;
         i32 random_odds = rand();
         random_odds &= 3;
         ++random_odds;
         odds += random_odds;
-        core->runners[2].odds = odds;
+        core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].odds = odds;
     }
-    for (i32 index = 0; index < 4; ++index, ++runner)
+    for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index, ++runner)
     {
         i32 normal = (0xC49 * runner->adequacy + (88 << 16)) / 60;
         runner->normal_speed = normal;
@@ -1713,13 +1714,13 @@ extern "C" void InitializeHorseRaceRunners(HorseRaceCore * core)
         runner->ticket_count = 0;
         if (core->phase == 0)
         {
-            if (core->player_competes_this_round == 1 && index == 2)
+            if (core->player_competes_this_round == 1 && index == HORSE_RACE_PLAYER_RUNNER_INDEX)
             {
-                for (i32 byte = 0; byte < static_cast<i32>(ARRAY_COUNT(runner->boost_probabilities)); ++byte)
+                for (i32 byte = 0; byte < HORSE_RACE_BOOST_PROBABILITY_COUNT; ++byte)
                     runner->boost_probabilities[byte] = 0;
             }
             else
-                for (i32 byte = 0; byte < 4; ++byte)
+                for (i32 byte = 0; byte < HORSE_RACE_BOOST_PROBABILITY_COUNT; ++byte)
                     runner->boost_probabilities[byte] = gHorseRaceContestantBoostProbabilities[runner->contestant_name_id][byte];
         }
     }
@@ -1727,12 +1728,12 @@ extern "C" void InitializeHorseRaceRunners(HorseRaceCore * core)
 
 extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
 {
-    i32 order[4];
-    i32 positions[4];
+    i32 order[HORSE_RACE_RUNNER_COUNT];
+    i32 positions[HORSE_RACE_RUNNER_COUNT];
     HorseRaceRunner * current = core->runners;
     i32 nearest = 1720 << 16;
     i32 entry;
-    for (entry = 0; entry < 4; ++entry, ++current)
+    for (entry = 0; entry < HORSE_RACE_RUNNER_COUNT; ++entry, ++current)
     {
         if (++current->stamina_recovery_ticks > 9)
         {
@@ -1845,17 +1846,17 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
     }
     // Count the runners ahead of each entry before recording its rank.
     i32 count;
-    for (entry = 0; entry < 4; ++entry)
+    for (entry = 0; entry < HORSE_RACE_RUNNER_COUNT; ++entry)
     {
         count = 0;
-        for (i32 other = 0; other < 4; ++other)
+        for (i32 other = 0; other < HORSE_RACE_RUNNER_COUNT; ++other)
             if (entry != other && positions[entry] > positions[other])
                 ++count;
         order[count] = entry;
     }
     // Reuse the counter for runners that have cleared the finish area.
     count = 0;
-    for (entry = 0; entry < 4; ++entry)
+    for (entry = 0; entry < HORSE_RACE_RUNNER_COUNT; ++entry)
     {
         i32 const & index = order[entry];
         current = &core->runners[index];
@@ -1902,7 +1903,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                     sprite->resource.scroll_delta = 256;
                 }
             }
-            else if (core->player_competes_this_round == 1 && index == 2)
+            else if (core->player_competes_this_round == 1 && index == HORSE_RACE_PLAYER_RUNNER_INDEX)
             {
                 if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & A_BUTTON)
                 {
@@ -1960,7 +1961,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
         }
     }
     if (core->player_competes_this_round == 1)
-        nearest = positions[2];
+        nearest = positions[HORSE_RACE_PLAYER_RUNNER_INDEX];
     if (core->background_x[1] > 48)
     {
         nearest >>= 16;

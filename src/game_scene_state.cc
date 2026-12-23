@@ -1,4 +1,5 @@
 #include "constants/entities.h"
+#include "constants/festivals.h"
 #include "constants/maps.h"
 #include "constants/reference_guide.h"
 #include "constants/tutorial.h"
@@ -354,11 +355,12 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         HorseRaceSaveData const & race = state->save->horse_race;
         i32 result;
         if (race.race_cancelled)
-            result = -1;
-        else if (race.round_index == 3)
-            result = race.player_horse_won ? 1 : 2;
+            result = FESTIVAL_HORSE_RACE_INTERFACE_CANCELLED;
+        else if (race.round_index == HORSE_RACE_ROUND_COUNT)
+            result = race.player_horse_won ? FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_WON
+                                           : FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_LOST;
         else
-            result = 0;
+            result = FESTIVAL_HORSE_RACE_INTERFACE_CLOSED_WITHOUT_RESULT;
         gCurrentGameSceneScriptController->script_engine.Push(result);
         SuspendSceneWorldForScript(state);
         break;

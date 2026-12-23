@@ -20,6 +20,7 @@
 #include "map_patch_flags.hh"
 #include "fishing_results_data.hh"
 #include "animal_festival_ranking.hh"
+#include "horse_race_data.hh"
 #include "utility/fixed_str.hh"
 #include "utility/container_algorithms.hh"
 
@@ -71,36 +72,6 @@ struct GameStateLinkRecord {
     /* +18 */ FixedStr<14> partner_farm_name;
     /* +28 */ FixedStr<14> partner_player_name;
     /* +38 */ FixedStr<14> partner_child_name;
-};
-
-
-
-// Saved entrants occupy twelve name IDs and four eight-byte race records.
-// The two bytes after the odds are native word-alignment padding.
-struct HorseRaceSavedEntry {
-    u8 adequacy;
-    u8 affection;
-    u8 contestant_name_id;
-    i16 odds;
-} ALIGN(4);
-
-// Only the low 24 bits of the final word are initialized. Entrants and the
-// high byte retain their native uninitialized storage until preparation.
-struct HorseRaceSaveData {
-    // Three rounds of four names; entries below hold only the current round.
-    u8 contestant_name_ids[12];
-    HorseRaceSavedEntry entries[4];
-    u8 round_index : 2; // 0..2 while racing, 3 when all rounds are over.
-    u32 medals : 17;
-    bool power_berry_redeemed : 1;
-    bool jewel_of_truth_redeemed : 1;
-    u8 player_horse_entered : 1;
-    bool race_cancelled : 1; // The scene resumes the event with FESTIVAL_HORSE_RACE_INTERFACE_CANCELLED.
-    bool player_horse_won : 1;
-    u32 : 8;
-    HorseRaceSaveData() : round_index(3), medals(0),
-        power_berry_redeemed(false), jewel_of_truth_redeemed(false), player_horse_entered(false),
-        race_cancelled(false), player_horse_won(false) {}
 };
 
 // The initializer, copy constructor and save-summary reader agree on these
