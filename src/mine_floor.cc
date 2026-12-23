@@ -77,7 +77,7 @@ MineFloorPosition MineFloorState::GenerateLayout(i32 mine_kind,
     if (floor == 0) {
         layout_kind = MINE_LAYOUT_TOP_FLOOR;
         rock_target = MINE_TOP_FLOOR_ROCK_TARGET;
-    } else if (floor == 9 && mine_kind == MINE_LAKE) {
+    } else if (floor == MINE_UNDERGROUND_LAKE_FLOOR && mine_kind == MINE_LAKE) {
         layout_kind = MINE_LAYOUT_LAKE_B9;
         rock_target = MINE_LAKE_B9_ROCK_TARGET;
     } else if (floor % MINE_LARGE_FLOOR_INTERVAL == 0) {
