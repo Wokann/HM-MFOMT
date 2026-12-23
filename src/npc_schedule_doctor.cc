@@ -31,12 +31,8 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
         return 10;
     }
 
-    // Stormy Wednesdays keep the zero returned by the special-date check in r0.
-    register u32 route asm("r0");
     if (save.npcs.doctor.GetRivalEventCount() > 4) {
-        u32 listed = IsNpcScheduleDateListed(season, day);
-        route = listed;
-        if (static_cast<u8>(listed))
+        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
             return 6;
         if (weekday == DAY_OF_WEEK_WEDNESDAY) {
             if (save.clock.weather_today == WEATHER_SUNNY)
@@ -58,9 +54,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
         }
         return 13;
     } else {
-        u32 listed = IsNpcScheduleDateListed(season, day);
-        route = listed;
-        if (static_cast<u8>(listed)) {
+        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
             if (season == SEASON_FALL && day == DAY_13)
                 return 3;
             return 6;
@@ -80,13 +74,12 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
             if (save.clock.weather_today == WEATHER_RAIN || save.clock.weather_today == WEATHER_SNOW)
                 return 11;
         } else {
-            route = 13;
+            return 13;
         }
     }
 
-    // Keep this exit separate from the earlier direct returns of route 13.
-    asm ("" : "+r"(route));
-    return route;
+    // The original stormy Wednesday paths fall through without a return.
+    // With -O2, agbcp leaves the zero from IsNpcScheduleDateListed in r0.
 }
 
 extern "C" DoctorScheduleData const gDoctorScheduleData = {
