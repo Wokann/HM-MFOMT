@@ -477,39 +477,6 @@ EC u8 const gFarmWinterFieldBaseTiles[];
 EC u8 const gFarmSummerFieldDetailTiles[];
 EC u8 const gFarmFallFieldDetailTiles[];
 
-enum SavedMapTileDestination {
-    FARMHOUSE_KITCHEN_WHISK_TILE = 0x22D,
-    FARMHOUSE_KITCHEN_KNIFE_TILE = 0x231,
-    FARMHOUSE_KITCHEN_POT_TILE = 0x235,
-    FARMHOUSE_KITCHEN_FRYING_PAN_TILE = 0x239,
-    FARMHOUSE_KITCHEN_OVEN_TILE = 0x23D,
-    FARMHOUSE_KITCHEN_ROLLING_PIN_TILE = 0x241,
-    FARMHOUSE_KITCHEN_MIXER_TILE = 0x245,
-    FARMHOUSE_KITCHEN_SEASONING_SET_TILE = 0x249,
-    ELLEN_HOUSE_SEASONAL_TILE = 0x180,
-    TOWN_SEASONAL_TILE = 0x3E0,
-    SOUTH_TOWN_SUMMER_TILE_COPY_SOURCE = 0x3E8,
-    SOUTH_TOWN_SUMMER_TILE_COPY_DESTINATION = 0x3E4,
-};
-
-enum SavedMapArchiveSelection {
-    MAP_TILE_ARCHIVE_KITCHEN_WHISK = 0x1E3,
-    MAP_TILE_ARCHIVE_KITCHEN_KNIFE = 0x10C,
-    MAP_TILE_ARCHIVE_KITCHEN_POT = 0x15E,
-    MAP_TILE_ARCHIVE_KITCHEN_FRYING_PAN = 0x0CF,
-    MAP_TILE_ARCHIVE_KITCHEN_OVEN = 0x14B,
-    MAP_TILE_ARCHIVE_KITCHEN_ROLLING_PIN = 0x13D,
-    MAP_TILE_ARCHIVE_KITCHEN_MIXER = 0x040,
-    MAP_TILE_ARCHIVE_KITCHEN_SEASONING_SET = 0x19A,
-    MAP_TILE_ARCHIVE_SPRING = 0x133,
-    MAP_TILE_ARCHIVE_SUMMER = 0x155,
-    MAP_TILE_ARCHIVE_FALL = 0x114,
-};
-
-enum {
-    SOUTH_TOWN_SUMMER_TILE_COPY_COUNT = 4,
-};
-
 static inline void QueueSavedMapArchiveTiles(HardwareDmaQueue & queue,
     IndexedResourceGroupResult const & group, u32 destination)
 {
@@ -679,15 +646,15 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
         IndexedResourceGroupResult group;
         switch (season) {
         case SEASON_SPRING:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SPRING);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SPRING_DAY);
             QueueSavedMapArchiveTiles(queue, group, ELLEN_HOUSE_SEASONAL_TILE);
             break;
         case SEASON_SUMMER:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SUMMER);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SUMMER_DAY);
             QueueSavedMapArchiveTiles(queue, group, ELLEN_HOUSE_SEASONAL_TILE);
             break;
         case SEASON_FALL:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_FALL);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_FALL_DAY);
             QueueSavedMapArchiveTiles(queue, group, ELLEN_HOUSE_SEASONAL_TILE);
             break;
         }
@@ -703,15 +670,15 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
         IndexedResourceGroupResult group;
         switch (season) {
         case SEASON_SPRING:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SPRING);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SPRING_DAY);
             QueueSavedMapArchiveTiles(queue, group, TOWN_SEASONAL_TILE);
             break;
         case SEASON_SUMMER:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SUMMER);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SUMMER_DAY);
             QueueSavedMapArchiveTiles(queue, group, TOWN_SEASONAL_TILE);
             break;
         case SEASON_FALL:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_FALL);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_FALL_DAY);
             QueueSavedMapArchiveTiles(queue, group, TOWN_SEASONAL_TILE);
             break;
         }
@@ -989,16 +956,16 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
         IndexedResourceGroupResult group;
         switch (season) {
         case SEASON_SPRING:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SPRING);
-            CopyMapPalette(group, this, index, 11);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SPRING_DAY);
+            CopyMapPalette(group, this, index, ELLEN_HOUSE_SEASONAL_PALETTE_BANK);
             break;
         case SEASON_SUMMER:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SUMMER);
-            CopyMapPalette(group, this, index, 11);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SUMMER_DAY);
+            CopyMapPalette(group, this, index, ELLEN_HOUSE_SEASONAL_PALETTE_BANK);
             break;
         case SEASON_FALL:
-            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_FALL);
-            CopyMapPalette(group, this, index, 11);
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_FALL_DAY);
+            CopyMapPalette(group, this, index, ELLEN_HOUSE_SEASONAL_PALETTE_BANK);
             break;
         }
         break;
@@ -1009,27 +976,27 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
         IndexedResourceGroupResult group;
         switch (season) {
         case SEASON_SPRING: {
-            u16 selection = MAP_TILE_ARCHIVE_SPRING + 1;
+            u16 selection = MAP_TILE_ARCHIVE_SPRING_NIGHT;
             if (period != TIME_OF_DAY_PERIOD_NIGHT)
                 --selection;
             group = ResolveIndexedResourceGroup(&archive, selection);
-            CopyMapPalette(group, this, index, 11);
+            CopyMapPalette(group, this, index, TOWN_SEASONAL_PALETTE_BANK);
             break;
         }
         case SEASON_SUMMER: {
-            u16 selection = MAP_TILE_ARCHIVE_SUMMER + 1;
+            u16 selection = MAP_TILE_ARCHIVE_SUMMER_NIGHT;
             if (period != TIME_OF_DAY_PERIOD_NIGHT)
                 --selection;
             group = ResolveIndexedResourceGroup(&archive, selection);
-            CopyMapPalette(group, this, index, 11);
+            CopyMapPalette(group, this, index, TOWN_SEASONAL_PALETTE_BANK);
             break;
         }
         case SEASON_FALL: {
-            u16 selection = MAP_TILE_ARCHIVE_FALL + 1;
+            u16 selection = MAP_TILE_ARCHIVE_FALL_NIGHT;
             if (period != TIME_OF_DAY_PERIOD_NIGHT)
                 --selection;
             group = ResolveIndexedResourceGroup(&archive, selection);
-            CopyMapPalette(group, this, index, 11);
+            CopyMapPalette(group, this, index, TOWN_SEASONAL_PALETTE_BANK);
             break;
         }
         }
@@ -1039,13 +1006,13 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
     case MAP_DATA_FARMHOUSE_UPGRADE_2: {
         IndexedResourceGroupResult group;
         group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_KNIFE);
-        CopyMapPalette(group, this, index, 10);
+        CopyMapPalette(group, this, index, FARMHOUSE_KITCHEN_KNIFE_PALETTE_BANK);
         group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_OVEN);
-        CopyMapPalette(group, this, index, 11);
+        CopyMapPalette(group, this, index, FARMHOUSE_KITCHEN_OVEN_PALETTE_BANK);
         group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_MIXER);
-        CopyMapPalette(group, this, index, 12);
+        CopyMapPalette(group, this, index, FARMHOUSE_KITCHEN_MIXER_PALETTE_BANK);
         group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_SEASONING_SET);
-        CopyMapPalette(group, this, index, 13);
+        CopyMapPalette(group, this, index, FARMHOUSE_KITCHEN_SEASONING_SET_PALETTE_BANK);
         break;
     }
     }
@@ -1500,11 +1467,6 @@ EC void ResetSavedMapTree(SavedMapTree * tree, u32 first_tile_index, u32 first_p
     }
 }
 
-// Fall farm graphics already provide the apple tiles and palette.
-#define FARM_FALL_APPLE_FIRST_TILE          0x03E6
-#define FARM_FALL_APPLE_PALETTE_ROW         11
-#define SAVED_MAP_FIELD_ITEM_TILE_COUNT     4
-
 static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTreeState const & state,
     FieldItemKind const & kind)
 {
@@ -1539,7 +1501,7 @@ static inline SavedMapTreeInsertResult InsertReadySavedMapEntry(
 extern "C" SavedMapGraphicsSlot GetOrAllocateSavedMapGraphicsSlot(SavedMapTree * tree, FieldItemKind kind)
 {
     if (kind == FIELD_ITEM_APPLE)
-        return SavedMapGraphicsSlot(FARM_FALL_APPLE_FIRST_TILE, FARM_FALL_APPLE_PALETTE_ROW);
+        return SavedMapGraphicsSlot(FARM_FALL_APPLE_FIRST_TILE, FARM_FALL_APPLE_PALETTE_BANK);
 
     SavedMapTreeIterator found = FindSavedMapSlot(tree->state, kind);
     SavedMapTreeState * state = &tree->state;
