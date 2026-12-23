@@ -43,19 +43,19 @@ extern u16 const gChickenFestivalArenaPaletteBank7[];
 }
 
 ChickenFestivalMinigameCore::ChickenFestivalMinigameCore(ChickenFestivalEntrant const & entrant)
-    : HardwareContext(), music_player_0(0), music_player_1(1), music_player_2(2),
-      music_player_3(3), music_player_4(4),
+    : HardwareContext(), festival_audio(0), dialogue_audio(1), chicken_audio(2),
+      round_audio(3), attention_audio(4),
       ui_state(new UiStateOwner(0, 15, 0, 0, ObjTileCollection(), ObjPaletteCollection())),
-      palette_71C(false), palette_724(false),
-      archive_77C(new IndexedResourceArchive(&gActorIndexedResourceArchive)),
-      archive_780(new IndexedResourceArchive(&gMinigamePauseBannerArchive)),
-      archive_784(new IndexedResourceArchive(&gCharacterEmotionBubbleArchive)),
-      archive_788(new IndexedResourceArchive(&gChickenFestivalRoundLabelArchive)),
-      archive_78C(new IndexedResourceArchive(&gChickenFestivalRightFacingPortraitArchive)),
-      archive_790(new IndexedResourceArchive(&gChickenFestivalLeftFacingPortraitsArchive)),
-      archive_794(new IndexedResourceArchive(&gChickenFestivalChickenIconArchive)),
-      archive_798(new IndexedResourceArchive(&gChickenFestivalMatchBackdropArchive)),
-      archive_79C(new IndexedResourceArchive(&gChickenFestivalVersusBadgeArchive)),
+      effect_palette(false), pause_palette(false),
+      actor_archive(new IndexedResourceArchive(&gActorIndexedResourceArchive)),
+      pause_banner_archive(new IndexedResourceArchive(&gMinigamePauseBannerArchive)),
+      effect_archive(new IndexedResourceArchive(&gCharacterEmotionBubbleArchive)),
+      round_label_archive(new IndexedResourceArchive(&gChickenFestivalRoundLabelArchive)),
+      right_portrait_archive(new IndexedResourceArchive(&gChickenFestivalRightFacingPortraitArchive)),
+      left_portrait_archive(new IndexedResourceArchive(&gChickenFestivalLeftFacingPortraitsArchive)),
+      chicken_icon_archive(new IndexedResourceArchive(&gChickenFestivalChickenIconArchive)),
+      backdrop_archive(new IndexedResourceArchive(&gChickenFestivalMatchBackdropArchive)),
+      versus_badge_archive(new IndexedResourceArchive(&gChickenFestivalVersusBadgeArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(&state))),
       won(false)
 {
@@ -93,12 +93,12 @@ ChickenFestivalMinigameCore::ChickenFestivalMinigameCore(ChickenFestivalEntrant 
     // Convert degrees to the 16-bit angle used by the attack cone.
     cone_half_angle = (cone_half_angle << 16) / 360;
 
-    palette_71C.Reset();
-    palette_724.Reset();
+    effect_palette.Reset();
+    pause_palette.Reset();
     for (i32 i = 0; i < 2; ++i)
-        palettes_72C[i].Reset();
+        participant_palettes[i].Reset();
     for (i32 i = 0; i < 8; ++i)
-        palettes_73C[i].Reset();
+        arena_palettes[i].Reset();
     ui_state->ShowPortrait(0);
 }
 
@@ -114,7 +114,7 @@ SceneTransitionOwner ChickenFestivalMinigameCore::Run()
     HardwareDisplayRegisterValue control(0x3F);
     display->SetBlendControl(control);
     ResetRun();
-    music_player_0.Start(AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME);
+    festival_audio.Start(AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME);
     while (!finished) {
         UpdateHardwareFrame(this);
         switch (phase) {
@@ -149,7 +149,7 @@ void ChickenFestivalMinigameCore::ResetRun()
     HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
     HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
-    HardwareMusicPlayerSlot * music = &music_player_1;
+    HardwareMusicPlayerSlot * music = &dialogue_audio;
     window->Update(input, sprites, display, commands, interrupts, music);
 }
 
@@ -194,21 +194,21 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
     LoadChickenFestivalGraphics(this);
     InitializeChickenFestivalRoundOverlaySprites(this, result_palette);
 
-    for (u32 index = 0; index < ARRAY_COUNT(handles_91C); ++index) {
-        handles_91C[index] = new IndexedResourceHandle(archive_784.Get(), 0, 256);
-        parameters_924[index] = new IndexedResourceSpriteParameters;
-        ResolveIndexedResourceHandle(handles_91C[index].Get(), 2);
-        parameters_924[index]->x = (slots[index].position.x >> 8) - 9;
-        parameters_924[index]->y = (slots[index].position.y >> 8) - 32;
-        parameters_924[index]->tile_offset = index * 4 + effect_tile_index;
-        parameters_924[index]->palette_offset = palette_71C.GetIndex();
-        groups_92C[index] = handles_91C[index]->GetGroupData();
+    for (u32 index = 0; index < ARRAY_COUNT(effect_handles); ++index) {
+        effect_handles[index] = new IndexedResourceHandle(effect_archive.Get(), 0, 256);
+        effect_parameters[index] = new IndexedResourceSpriteParameters;
+        ResolveIndexedResourceHandle(effect_handles[index].Get(), 2);
+        effect_parameters[index]->x = (slots[index].position.x >> 8) - 9;
+        effect_parameters[index]->y = (slots[index].position.y >> 8) - 32;
+        effect_parameters[index]->tile_offset = index * 4 + effect_tile_index;
+        effect_parameters[index]->palette_offset = effect_palette.GetIndex();
+        effect_groups[index] = effect_handles[index]->GetGroupData();
 
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-            void const * data = groups_92C[index].tiles.GetData();
+            void const * data = effect_groups[index].tiles.GetData();
             u32 tile = index * 4 + effect_tile_index;
-            u32 bytes = groups_92C[index].tiles.GetByteCount();
+            u32 bytes = effect_groups[index].tiles.GetByteCount();
             // Keep the queue live across descriptor construction.
             HardwareDmaQueue * pending = queue;
             DmaTransferDescriptor transfer;
@@ -216,9 +216,9 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-            void const * data = groups_92C[index].palettes.GetData();
-            u32 bank = palette_71C.GetIndex();
-            u32 bytes = groups_92C[index].palettes.GetByteCount();
+            void const * data = effect_groups[index].palettes.GetData();
+            u32 bank = effect_palette.GetIndex();
+            u32 bytes = effect_groups[index].palettes.GetByteCount();
             HardwareDmaQueue * pending = queue;
             DmaTransferDescriptor transfer;
             TransferChickenGraphics(pending, transfer, data, bank, OBJ_PLTT_BANKS, bytes);
@@ -247,7 +247,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                 HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
                 HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
                 HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
-                HardwareMusicPlayerSlot * music = &music_player_1;
+                HardwareMusicPlayerSlot * music = &dialogue_audio;
                 switch (window->Update(input, sprites, display, commands, interrupts, music)) {
                 case UI_WINDOW_HIDDEN:
                     if (unk_B33[1])
@@ -347,46 +347,46 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
             if (!slots[participant].presentation.effect_active)
                 continue;
 
-            parameters_924[participant]->x = (slots[participant].position.x >> 8) - 9;
-            parameters_924[participant]->y = (slots[participant].position.y >> 8) - 32;
-            if (UpdateIndexedResourceHandle(handles_91C[participant].Get()).flags.group_changed) {
-                groups_92C[participant] = handles_91C[participant]->GetGroupData();
+            effect_parameters[participant]->x = (slots[participant].position.x >> 8) - 9;
+            effect_parameters[participant]->y = (slots[participant].position.y >> 8) - 32;
+            if (UpdateIndexedResourceHandle(effect_handles[participant].Get()).flags.group_changed) {
+                effect_groups[participant] = effect_handles[participant]->GetGroupData();
                 {
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-                    void const * data = groups_92C[participant].tiles.GetData();
+                    void const * data = effect_groups[participant].tiles.GetData();
                     u32 tile = participant * 4 + effect_tile_index;
-                    u32 bytes = groups_92C[participant].tiles.GetByteCount();
+                    u32 bytes = effect_groups[participant].tiles.GetByteCount();
                     HardwareDmaQueue * pending = queue;
                     DmaTransferDescriptor transfer;
                     TransferChickenGraphics(pending, transfer, data, tile, OBJ_VRAM_TILES, bytes);
                 }
                 {
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-                    void const * data = groups_92C[participant].palettes.GetData();
-                    u32 bank = palette_71C.GetIndex();
-                    u32 bytes = groups_92C[participant].palettes.GetByteCount();
+                    void const * data = effect_groups[participant].palettes.GetData();
+                    u32 bank = effect_palette.GetIndex();
+                    u32 bytes = effect_groups[participant].palettes.GetByteCount();
                     DmaTransferDescriptor transfer;
                     TransferChickenGraphics(queue, transfer, data, bank, OBJ_PLTT_BANKS, bytes);
                 }
             }
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-            DrawIndexedResourceSprites(buffer, groups_92C[participant].sprites.Data(),
-                                       groups_92C[participant].sprites.Count(),
-                                       parameters_924[participant].Get());
+            DrawIndexedResourceSprites(buffer, effect_groups[participant].sprites.Data(),
+                                       effect_groups[participant].sprites.Count(),
+                                       effect_parameters[participant].Get());
         }
         for (i32 i = 0; i < 10; ++i) {
             if (i < 8) {
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-                DrawIndexedResourceSprites(buffer, group_ACC.sprites.Data(), group_ACC.sprites.Count(),
-                                           parameters_AEC[i].Get());
+                DrawIndexedResourceSprites(buffer, default_shadow_group.sprites.Data(), default_shadow_group.sprites.Count(),
+                                           shadow_parameters[i].Get());
             } else {
                 ChickenFestivalSlot const & slot = slots[i - 8];
-                parameters_AEC[i]->x = slot.position.x >> 8;
-                parameters_AEC[i]->y = slot.position.y >> 8;
-                parameters_AEC[i]->priority = slot.sprite_priority;
+                shadow_parameters[i]->x = slot.position.x >> 8;
+                shadow_parameters[i]->y = slot.position.y >> 8;
+                shadow_parameters[i]->priority = slot.sprite_priority;
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-                DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(), group_AA8.sprites.Count(),
-                                           parameters_AEC[i].Get());
+                DrawIndexedResourceSprites(buffer, participant_shadow_group.sprites.Data(), participant_shadow_group.sprites.Count(),
+                                           shadow_parameters[i].Get());
             }
         }
         if (!faded_in) {
@@ -418,13 +418,13 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         core->slots[0].attack_frame = 0;
         core->round_sprite_frames[0] = 1;
         core->round_sprite_frames[1] = 1;
-        core->music_player_2.StartIfChangedOrPaused(204);
+        core->chicken_audio.StartIfChangedOrPaused(AUDIO_SFX_CHICKEN_CLUCK);
         break;
     case 3:
         if (core->unk_B3B[0] == 1)
         {
-            core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
-            ResolveIndexedResourceHandle(core->handles_91C[1].Get(), 2);
+            core->chicken_audio.Start(AUDIO_SFX_CHICKEN_SQUAWK);
+            ResolveIndexedResourceHandle(core->effect_handles[1].Get(), 2);
             core->slots[1].presentation.effect_active = 1;
         }
         if (core->unk_B3B[0] <= 59)
@@ -451,7 +451,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         }
         break;
     case 4:
-        core->music_player_2.StartIfChangedOrPaused(204);
+        core->chicken_audio.StartIfChangedOrPaused(AUDIO_SFX_CHICKEN_CLUCK);
         core->unk_B3B[0] = 0;
         core->slots[0].attack_frame = 0;
         core->slots[1].state = ChickenFestivalSlot::RESTING;
@@ -471,7 +471,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         core->slots[1].state = ChickenFestivalSlot::RESTING;
         core->slots[1].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
         if (core->unk_B3B[0] == 1)
-            core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
+            core->chicken_audio.Start(AUDIO_SFX_CHICKEN_SQUAWK);
         if (core->unk_B3B[0] <= 59)
         {
             core->round_sprite_frames[0] = 2;
@@ -561,7 +561,7 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
     HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
     HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
     HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
-    HardwareMusicPlayerSlot * music = &core->music_player_1;
+    HardwareMusicPlayerSlot * music = &core->dialogue_audio;
     ui->Update(&hardware->input, sprites, display, commands, interrupts, music);
 }
 
@@ -646,33 +646,33 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
         }
     }
 
-    sprite_96C_handle = new IndexedResourceHandle(archive_788.Get(), 0, 256);
-    sprite_96C_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(sprite_96C_handle.Get(), round_index);
-    sprite_96C_parameters->x = CHICKEN_ROUND_LABEL_X;
-    sprite_96C_parameters->y = CHICKEN_ROUND_LABEL_Y;
-    sprite_96C_parameters->tile_offset = label_tile;
-    sprite_96C_parameters->palette_offset = 1;
-    sprite_96C_parameters->mosaic = 1;
-    sprite_96C_group = sprite_96C_handle->GetGroupData();
-    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), sprite_96C_group.tiles.GetData(),
-        OBJ_VRAM_TILES[label_tile], sprite_96C_group.tiles.GetByteCount());
-    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), sprite_96C_group.palettes.GetData(),
-        OBJ_PLTT_BANKS[1], sprite_96C_group.palettes.GetByteCount());
+    round_label_handle = new IndexedResourceHandle(round_label_archive.Get(), 0, 256);
+    round_label_parameters = new IndexedResourceSpriteParameters;
+    ResolveIndexedResourceHandle(round_label_handle.Get(), round_index);
+    round_label_parameters->x = CHICKEN_ROUND_LABEL_X;
+    round_label_parameters->y = CHICKEN_ROUND_LABEL_Y;
+    round_label_parameters->tile_offset = label_tile;
+    round_label_parameters->palette_offset = 1;
+    round_label_parameters->mosaic = 1;
+    round_label_group = round_label_handle->GetGroupData();
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), round_label_group.tiles.GetData(),
+        OBJ_VRAM_TILES[label_tile], round_label_group.tiles.GetByteCount());
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), round_label_group.palettes.GetData(),
+        OBJ_PLTT_BANKS[1], round_label_group.palettes.GetByteCount());
 
-    sprite_994_handle = new IndexedResourceHandle(archive_78C.Get(), 0, 256);
-    sprite_994_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(sprite_994_handle.Get(), 0);
-    sprite_994_parameters->x = 16;
-    sprite_994_parameters->y = 74;
-    sprite_994_parameters->tile_offset = portrait_tile;
-    sprite_994_parameters->palette_offset = 2;
-    sprite_994_parameters->mosaic = 1;
-    sprite_994_group = sprite_994_handle->GetGroupData();
-    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), sprite_994_group.tiles.GetData(),
-        OBJ_VRAM_TILES[portrait_tile], sprite_994_group.tiles.GetByteCount());
-    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), sprite_994_group.palettes.GetData(),
-        OBJ_PLTT_BANKS[2], sprite_994_group.palettes.GetByteCount());
+    right_portrait_handle = new IndexedResourceHandle(right_portrait_archive.Get(), 0, 256);
+    right_portrait_parameters = new IndexedResourceSpriteParameters;
+    ResolveIndexedResourceHandle(right_portrait_handle.Get(), 0);
+    right_portrait_parameters->x = 16;
+    right_portrait_parameters->y = 74;
+    right_portrait_parameters->tile_offset = portrait_tile;
+    right_portrait_parameters->palette_offset = 2;
+    right_portrait_parameters->mosaic = 1;
+    right_portrait_group = right_portrait_handle->GetGroupData();
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), right_portrait_group.tiles.GetData(),
+        OBJ_VRAM_TILES[portrait_tile], right_portrait_group.tiles.GetByteCount());
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), right_portrait_group.palettes.GetData(),
+        OBJ_PLTT_BANKS[2], right_portrait_group.palettes.GetByteCount());
 
     IndexedResourceSpriteParameters opponent;
     opponent.x = 144;
@@ -680,33 +680,33 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
     opponent.tile_offset = portrait_tile + 110;
     opponent.palette_offset = 3;
     opponent.mosaic = 1;
-    IndexedResourceGroupResult base = archive_790->GetGroupData(0);
+    IndexedResourceGroupResult base = left_portrait_archive->GetGroupData(0);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), base.tiles.GetData(),
         OBJ_VRAM_TILES[portrait_tile + 110], base.tiles.GetByteCount());
 
-    sprite_9BC_handle = new IndexedResourceHandle(archive_790.Get(), 0, 256);
-    sprite_9BC_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(sprite_9BC_handle.Get(), opponent_indices[round_index]);
-    sprite_9BC_parameters->x = 144;
-    sprite_9BC_parameters->y = 38;
-    sprite_9BC_parameters->tile_offset = portrait_tile + 220;
-    sprite_9BC_parameters->palette_offset = 3;
-    sprite_9BC_parameters->mosaic = 1;
-    sprite_9BC_group = sprite_9BC_handle->GetGroupData();
-    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), sprite_9BC_group.tiles.GetData(),
-        OBJ_VRAM_TILES[portrait_tile + 220], sprite_9BC_group.tiles.GetByteCount());
-    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), sprite_9BC_group.palettes.GetData(),
-        OBJ_PLTT_BANKS[3], sprite_9BC_group.palettes.GetByteCount());
+    left_portrait_handle = new IndexedResourceHandle(left_portrait_archive.Get(), 0, 256);
+    left_portrait_parameters = new IndexedResourceSpriteParameters;
+    ResolveIndexedResourceHandle(left_portrait_handle.Get(), opponent_indices[round_index]);
+    left_portrait_parameters->x = 144;
+    left_portrait_parameters->y = 38;
+    left_portrait_parameters->tile_offset = portrait_tile + 220;
+    left_portrait_parameters->palette_offset = 3;
+    left_portrait_parameters->mosaic = 1;
+    left_portrait_group = left_portrait_handle->GetGroupData();
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), left_portrait_group.tiles.GetData(),
+        OBJ_VRAM_TILES[portrait_tile + 220], left_portrait_group.tiles.GetByteCount());
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), left_portrait_group.palettes.GetData(),
+        OBJ_PLTT_BANKS[3], left_portrait_group.palettes.GetByteCount());
 
-    icon = new IndexedResourceHandle(archive_794.Get(), 0, 256);
-    handle_9E4 = icon;
+    icon = new IndexedResourceHandle(chicken_icon_archive.Get(), 0, 256);
+    chicken_icon_handle = icon;
     ResolveIndexedResourceHandle(icon, 0);
     // Share one zero for the two word-sized modes across both icons.
     u32 modes = 0;
     for (i = 0; i < 2; ++i) {
         i32 tile = icon_tile + i * 4;
         IndexedResourceSpriteParameters * sprite = new IndexedResourceSpriteParameters(modes, modes);
-        SmartPtr<IndexedResourceSpriteParameters> & entry = parameters_9E8[i];
+        SmartPtr<IndexedResourceSpriteParameters> & entry = chicken_icon_parameters[i];
         entry = sprite;
         sprite->x = 40 + i * 158;
         sprite->y = 14;
@@ -715,23 +715,23 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
         sprite->mosaic = 1;
 
         if (i == 0) {
-            parameters_9E8[i]->flips = 1;
+            chicken_icon_parameters[i]->flips = 1;
         }
-        groups_9F0[i] = handle_9E4->GetGroupData();
-        QueuePreviewTiles(GetHardwareDmaQueue(&state), groups_9F0[i].tiles.GetData(),
-            tile, groups_9F0[i].tiles.GetByteCount());
-        InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), groups_9F0[i].palettes.GetData(),
-            OBJ_PLTT_BANKS[4], groups_9F0[i].palettes.GetByteCount());
+        chicken_icon_groups[i] = chicken_icon_handle->GetGroupData();
+        QueuePreviewTiles(GetHardwareDmaQueue(&state), chicken_icon_groups[i].tiles.GetData(),
+            tile, chicken_icon_groups[i].tiles.GetByteCount());
+        InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), chicken_icon_groups[i].palettes.GetData(),
+            OBJ_PLTT_BANKS[4], chicken_icon_groups[i].palettes.GetByteCount());
     }
 
-    backdrop = new IndexedResourceHandle(archive_798.Get(), 0, 256);
-    handle_A30 = backdrop;
+    backdrop = new IndexedResourceHandle(backdrop_archive.Get(), 0, 256);
+    backdrop_handle = backdrop;
     ResolveIndexedResourceHandle(backdrop, 0);
-    handle_A30->SetScrollDelta(144);
+    backdrop_handle->SetScrollDelta(144);
     for (i = 0; i < 2; ++i) {
         i32 offset = i * 36;
         IndexedResourceSpriteParameters * sprite = new IndexedResourceSpriteParameters;
-        parameters_A34[i] = sprite;
+        backdrop_parameters[i] = sprite;
         sprite->x = 16 + (i << 7);
         sprite->y = 74 - offset;
         sprite->tile_offset = backdrop_tile;
@@ -739,11 +739,11 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
         sprite->mosaic = 1;
     }
 
-    IndexedResourceHandle * versus = new IndexedResourceHandle(archive_79C.Get(), 0, 256);
-    sprite_A7C_handle = versus;
+    IndexedResourceHandle * versus = new IndexedResourceHandle(versus_badge_archive.Get(), 0, 256);
+    versus_badge_handle = versus;
     ResolveIndexedResourceHandle(versus, 0);
     IndexedResourceSpriteParameters * badge = new IndexedResourceSpriteParameters;
-    sprite_A7C_parameters = badge;
+    versus_badge_parameters = badge;
     badge->x = 96;
     badge->y = 72;
     badge->tile_offset = versus_tile;
@@ -782,21 +782,21 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
                 GetHardwareSpriteBuffer(&state)->AppendSprite(names[i]);
             {
                 HardwareSpriteBufferState * const & buffer = GetHardwareSpriteBuffer(&state);
-                DrawIndexedResourceSprites(buffer, sprite_96C_group.sprites.Data(),
-                                           sprite_96C_group.sprites.Count(),
-                                           sprite_96C_parameters.Get());
+                DrawIndexedResourceSprites(buffer, round_label_group.sprites.Data(),
+                                           round_label_group.sprites.Count(),
+                                           round_label_parameters.Get());
             }
             {
                 HardwareSpriteBufferState * const & buffer = GetHardwareSpriteBuffer(&state);
-                DrawIndexedResourceSprites(buffer, sprite_994_group.sprites.Data(),
-                                           sprite_994_group.sprites.Count(),
-                                           sprite_994_parameters.Get());
+                DrawIndexedResourceSprites(buffer, right_portrait_group.sprites.Data(),
+                                           right_portrait_group.sprites.Count(),
+                                           right_portrait_parameters.Get());
             }
             if (opponent_indices[round_index]) {
                 HardwareSpriteBufferState * const & buffer = GetHardwareSpriteBuffer(&state);
-                DrawIndexedResourceSprites(buffer, sprite_9BC_group.sprites.Data(),
-                                           sprite_9BC_group.sprites.Count(),
-                                           sprite_9BC_parameters.Get());
+                DrawIndexedResourceSprites(buffer, left_portrait_group.sprites.Data(),
+                                           left_portrait_group.sprites.Count(),
+                                           left_portrait_parameters.Get());
             }
             {
                 HardwareSpriteBufferState * const & buffer = GetHardwareSpriteBuffer(&state);
@@ -806,40 +806,40 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
 
             for (i = 0; i < 2; ++i) {
                 HardwareSpriteBufferState * const & buffer = GetHardwareSpriteBuffer(&state);
-                DrawIndexedResourceSprites(buffer, groups_9F0[i].sprites.Data(),
-                                           groups_9F0[i].sprites.Count(), parameters_9E8[i].Get());
+                DrawIndexedResourceSprites(buffer, chicken_icon_groups[i].sprites.Data(),
+                                           chicken_icon_groups[i].sprites.Count(), chicken_icon_parameters[i].Get());
             }
 
             for (i = 0; i < 2; ++i) {
                 // Keep the owner address across the update, then read its current group.
-                SmartPtr<IndexedResourceHandle> * const & backdrop_handle = &handle_A30;
-                if (UpdateIndexedResourceHandle(handle_A30.Get()).flags.group_changed) {
-                    groups_A3C[i] = (*backdrop_handle)->GetGroupData();
-                    QueuePreviewTiles(GetHardwareDmaQueue(&state), groups_A3C[i].tiles.GetData(),
-                        backdrop_tile, groups_A3C[i].tiles.GetByteCount());
+                SmartPtr<IndexedResourceHandle> * const & backdrop_owner = &backdrop_handle;
+                if (UpdateIndexedResourceHandle(backdrop_handle.Get()).flags.group_changed) {
+                    backdrop_groups[i] = (*backdrop_owner)->GetGroupData();
+                    QueuePreviewTiles(GetHardwareDmaQueue(&state), backdrop_groups[i].tiles.GetData(),
+                        backdrop_tile, backdrop_groups[i].tiles.GetByteCount());
                     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state),
-                        groups_A3C[i].palettes.GetData(), OBJ_PLTT_BANKS[5],
-                        groups_A3C[i].palettes.GetByteCount());
+                        backdrop_groups[i].palettes.GetData(), OBJ_PLTT_BANKS[5],
+                        backdrop_groups[i].palettes.GetByteCount());
                 }
                 {
                     HardwareSpriteBufferState * const & buffer = GetHardwareSpriteBuffer(&state);
-                    DrawIndexedResourceSprites(buffer, groups_A3C[i].sprites.Data(),
-                                               groups_A3C[i].sprites.Count(), parameters_A34[i].Get());
+                    DrawIndexedResourceSprites(buffer, backdrop_groups[i].sprites.Data(),
+                                               backdrop_groups[i].sprites.Count(), backdrop_parameters[i].Get());
                 }
             }
-            if (UpdateIndexedResourceHandle(sprite_A7C_handle.Get()).flags.group_changed) {
-                sprite_A7C_group = sprite_A7C_handle->GetGroupData();
-                QueuePreviewTiles(GetHardwareDmaQueue(&state), sprite_A7C_group.tiles.GetData(),
-                    versus_tile, sprite_A7C_group.tiles.GetByteCount());
+            if (UpdateIndexedResourceHandle(versus_badge_handle.Get()).flags.group_changed) {
+                versus_badge_group = versus_badge_handle->GetGroupData();
+                QueuePreviewTiles(GetHardwareDmaQueue(&state), versus_badge_group.tiles.GetData(),
+                    versus_tile, versus_badge_group.tiles.GetByteCount());
                 InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state),
-                    sprite_A7C_group.palettes.GetData(), OBJ_PLTT_BANKS[6],
-                    sprite_A7C_group.palettes.GetByteCount());
+                    versus_badge_group.palettes.GetData(), OBJ_PLTT_BANKS[6],
+                    versus_badge_group.palettes.GetByteCount());
             }
             {
                 HardwareSpriteBufferState * const & buffer = GetHardwareSpriteBuffer(&state);
-                DrawIndexedResourceSprites(buffer, sprite_A7C_group.sprites.Data(),
-                                           sprite_A7C_group.sprites.Count(),
-                                           sprite_A7C_parameters.Get());
+                DrawIndexedResourceSprites(buffer, versus_badge_group.sprites.Data(),
+                                           versus_badge_group.sprites.Count(),
+                                           versus_badge_parameters.Get());
             }
         } while (phase == 0);
     }
@@ -978,20 +978,20 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
     decoration_tiles.Reset(3);
     ObjPaletteCollectionEntry palette;
 
-    sprite_8F4_handle = new IndexedResourceHandle(archive_780.Get(), 0, 256);
-    sprite_8F4_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(sprite_8F4_handle.Get(), 0);
-    sprite_8F4_parameters->x = 64;
-    sprite_8F4_parameters->y = 64;
-    sprite_8F4_parameters->tile_offset = pause_tile;
-    sprite_8F4_parameters->palette_offset = palette_724.GetIndex();
-    sprite_8F4_group = sprite_8F4_handle->GetGroupData();
+    pause_banner_handle = new IndexedResourceHandle(pause_banner_archive.Get(), 0, 256);
+    pause_banner_parameters = new IndexedResourceSpriteParameters;
+    ResolveIndexedResourceHandle(pause_banner_handle.Get(), 0);
+    pause_banner_parameters->x = 64;
+    pause_banner_parameters->y = 64;
+    pause_banner_parameters->tile_offset = pause_tile;
+    pause_banner_parameters->palette_offset = pause_palette.GetIndex();
+    pause_banner_group = pause_banner_handle->GetGroupData();
 
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-        void const * data = sprite_8F4_group.tiles.GetData();
+        void const * data = pause_banner_group.tiles.GetData();
         u32 index = pause_tile;
-        u32 bytes = sprite_8F4_group.tiles.GetByteCount();
+        u32 bytes = pause_banner_group.tiles.GetByteCount();
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
         TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM_TILES, bytes);
@@ -999,9 +999,9 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
 
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-        void const * data = sprite_8F4_group.palettes.GetData();
-        u32 index = palette_724.GetIndex();
-        u32 bytes = sprite_8F4_group.palettes.GetByteCount();
+        void const * data = pause_banner_group.palettes.GetData();
+        u32 index = pause_palette.GetIndex();
+        u32 bytes = pause_banner_group.palettes.GetByteCount();
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
         TransferChickenGraphics(pending, transfer, data, index, OBJ_PLTT_BANKS, bytes);
@@ -1011,9 +1011,9 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
 
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-        void const * data = group_AA8.tiles.GetData();
+        void const * data = participant_shadow_group.tiles.GetData();
         u32 index = marker_tiles.GetTileIndex();
-        u32 bytes = group_AA8.tiles.GetByteCount();
+        u32 bytes = participant_shadow_group.tiles.GetByteCount();
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
         TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM_TILES, bytes);
@@ -1021,9 +1021,9 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
 
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-        void const * data = group_ACC.tiles.GetData();
+        void const * data = default_shadow_group.tiles.GetData();
         u32 index = decoration_tiles.GetTileIndex();
-        u32 bytes = group_ACC.tiles.GetByteCount();
+        u32 bytes = default_shadow_group.tiles.GetByteCount();
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
         TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM_TILES, bytes);
@@ -1032,35 +1032,35 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
     i32 i;
     for (i = 0; i < 10; ++i) {
         if (i < 8)
-            parameters_AEC[i]->tile_offset = decoration_tiles.GetTileIndex();
+            shadow_parameters[i]->tile_offset = decoration_tiles.GetTileIndex();
         else
-            parameters_AEC[i]->tile_offset = marker_tiles.GetTileIndex();
-        parameters_AEC[i]->mosaic = 1;
+            shadow_parameters[i]->tile_offset = marker_tiles.GetTileIndex();
+        shadow_parameters[i]->mosaic = 1;
     }
     for (i = 0; i < 10; ++i) {
         if (i < 8) {
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-            DrawIndexedResourceSprites(buffer, group_ACC.sprites.Data(), group_ACC.sprites.Count(),
-                                       parameters_AEC[i].Get());
+            DrawIndexedResourceSprites(buffer, default_shadow_group.sprites.Data(), default_shadow_group.sprites.Count(),
+                                       shadow_parameters[i].Get());
         } else {
             ChickenFestivalSlot const & slot = slots[i - 8];
-            parameters_AEC[i]->x = slot.position.x >> 8;
-            parameters_AEC[i]->y = slot.position.y >> 8;
-            parameters_AEC[i]->priority = slot.sprite_priority;
+            shadow_parameters[i]->x = slot.position.x >> 8;
+            shadow_parameters[i]->y = slot.position.y >> 8;
+            shadow_parameters[i]->priority = slot.sprite_priority;
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-            DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(), group_AA8.sprites.Count(),
-                                       parameters_AEC[i].Get());
+            DrawIndexedResourceSprites(buffer, participant_shadow_group.sprites.Data(), participant_shadow_group.sprites.Count(),
+                                       shadow_parameters[i].Get());
         }
     }
 
     for (i = 0; i < 2; ++i) {
-        parameters_924[i]->tile_offset = effect_tile + i * 4;
+        effect_parameters[i]->tile_offset = effect_tile + i * 4;
 
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-            void const * data = groups_92C[i].tiles.GetData();
+            void const * data = effect_groups[i].tiles.GetData();
             u32 index = effect_tile + i * 4;
-            u32 bytes = groups_92C[i].tiles.GetByteCount();
+            u32 bytes = effect_groups[i].tiles.GetByteCount();
             DmaTransferDescriptor transfer;
             TransferChickenGraphics(queue, transfer, data, index, OBJ_VRAM_TILES, bytes);
         }
@@ -1101,7 +1101,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
                 // The action dispatcher compares the stored choice as a signed word.
                 switch (static_cast<i32>(slots[participant].action_choice)) {
                 case 0:
-                    music_player_2.StartIfChangedOrPaused(AUDIO_SFX_CHICKEN_CLUCK);
+                    chicken_audio.StartIfChangedOrPaused(AUDIO_SFX_CHICKEN_CLUCK);
                     UpdateChickenFestivalAiAction(this, participant);
                     break;
                 case 1:
@@ -1126,8 +1126,8 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
             UpdateParticipantSlots();
         } else {
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-            DrawIndexedResourceSprites(buffer, sprite_8F4_group.sprites.Data(),
-                                       sprite_8F4_group.sprites.Count(), sprite_8F4_parameters.Get());
+            DrawIndexedResourceSprites(buffer, pause_banner_group.sprites.Data(),
+                                       pause_banner_group.sprites.Count(), pause_banner_parameters.Get());
         }
 
         // The vertical screen position determines which chicken is submitted first.
@@ -1139,48 +1139,48 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
             if (!slots[participant].presentation.effect_active)
                 continue;
 
-            parameters_924[participant]->x = (slots[participant].position.x >> 8) - 9;
-            parameters_924[participant]->y = (slots[participant].position.y >> 8) - 32;
-            if (UpdateIndexedResourceHandle(handles_91C[participant].Get()).flags.group_changed) {
-                groups_92C[participant] = handles_91C[participant]->GetGroupData();
+            effect_parameters[participant]->x = (slots[participant].position.x >> 8) - 9;
+            effect_parameters[participant]->y = (slots[participant].position.y >> 8) - 32;
+            if (UpdateIndexedResourceHandle(effect_handles[participant].Get()).flags.group_changed) {
+                effect_groups[participant] = effect_handles[participant]->GetGroupData();
                 {
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-                    void const * data = groups_92C[participant].tiles.GetData();
+                    void const * data = effect_groups[participant].tiles.GetData();
                     u32 tile = participant * 4 + effect_tile;
-                    u32 bytes = groups_92C[participant].tiles.GetByteCount();
+                    u32 bytes = effect_groups[participant].tiles.GetByteCount();
                     HardwareDmaQueue * pending = queue;
                     DmaTransferDescriptor transfer;
                     TransferChickenGraphics(pending, transfer, data, tile, OBJ_VRAM_TILES, bytes);
                 }
                 {
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
-                    void const * data = groups_92C[participant].palettes.GetData();
-                    u32 bank = palette_71C.GetIndex();
-                    u32 bytes = groups_92C[participant].palettes.GetByteCount();
+                    void const * data = effect_groups[participant].palettes.GetData();
+                    u32 bank = effect_palette.GetIndex();
+                    u32 bytes = effect_groups[participant].palettes.GetByteCount();
                     DmaTransferDescriptor transfer;
                     TransferChickenGraphics(queue, transfer, data, bank, OBJ_PLTT_BANKS, bytes);
                 }
             }
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-            DrawIndexedResourceSprites(buffer, groups_92C[participant].sprites.Data(),
-                                       groups_92C[participant].sprites.Count(),
-                                       parameters_924[participant].Get());
+            DrawIndexedResourceSprites(buffer, effect_groups[participant].sprites.Data(),
+                                       effect_groups[participant].sprites.Count(),
+                                       effect_parameters[participant].Get());
         }
 
         DrawChickenFestivalArenaSprites(this, arena_tile);
         for (i = 0; i < 10; ++i) {
             if (i < 8) {
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-                DrawIndexedResourceSprites(buffer, group_ACC.sprites.Data(), group_ACC.sprites.Count(),
-                                           parameters_AEC[i].Get());
+                DrawIndexedResourceSprites(buffer, default_shadow_group.sprites.Data(), default_shadow_group.sprites.Count(),
+                                           shadow_parameters[i].Get());
             } else {
                 ChickenFestivalSlot const & slot = slots[i - 8];
-                parameters_AEC[i]->x = slot.position.x >> 8;
-                parameters_AEC[i]->y = slot.position.y >> 8;
-                parameters_AEC[i]->priority = slot.sprite_priority;
+                shadow_parameters[i]->x = slot.position.x >> 8;
+                shadow_parameters[i]->y = slot.position.y >> 8;
+                shadow_parameters[i]->priority = slot.sprite_priority;
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-                DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(), group_AA8.sprites.Count(),
-                                           parameters_AEC[i].Get());
+                DrawIndexedResourceSprites(buffer, participant_shadow_group.sprites.Data(), participant_shadow_group.sprites.Count(),
+                                           shadow_parameters[i].Get());
             }
         }
     }
@@ -1316,7 +1316,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
     DrawChickenFestivalParticipant(this, 0, participant_tile_index);
     DrawChickenFestivalParticipant(this, 1, participant_tile_index);
     LoadChickenFestivalArenaSprites(this, arena_tile_index);
-    music_player_3.StartOrContinue(AUDIO_SFX_CHICKEN_FESTIVAL_ROUND);
+    round_audio.StartOrContinue(AUDIO_SFX_CHICKEN_FESTIVAL_ROUND);
 
     bool fading_out = false;
     while (phase == 3) {
@@ -1330,7 +1330,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
         HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
         HardwareLinkedList * commands = GetHardwareCommandList(&this->state);
         HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
-        HardwareMusicPlayerSlot * music = &music_player_1;
+        HardwareMusicPlayerSlot * music = &dialogue_audio;
         i32 state = window->Update(input, sprites, display, commands, interrupts, music);
 
         if (fading_out) {
@@ -1368,7 +1368,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                         message_step = 1;
                         break;
                     case 1:
-                        music_player_3.Stop();
+                        round_audio.Stop();
                         round_sprite_frames[0] = 0;
                         round_sprite_frames[1] = 1;
                         match_sprite_frame = 0;
@@ -1399,16 +1399,16 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
         for (i32 i = 0; i < 10; ++i) {
             if (i < 8) {
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-                DrawIndexedResourceSprites(buffer, group_ACC.sprites.Data(),
-                    group_ACC.sprites.Count(), parameters_AEC[i].Get());
+                DrawIndexedResourceSprites(buffer, default_shadow_group.sprites.Data(),
+                    default_shadow_group.sprites.Count(), shadow_parameters[i].Get());
             } else {
                 ChickenFestivalSlot const & slot = slots[i - 8];
-                parameters_AEC[i]->x = slot.position.x >> 8;
-                parameters_AEC[i]->y = slot.position.y >> 8;
-                parameters_AEC[i]->priority = slot.sprite_priority;
+                shadow_parameters[i]->x = slot.position.x >> 8;
+                shadow_parameters[i]->y = slot.position.y >> 8;
+                shadow_parameters[i]->priority = slot.sprite_priority;
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
-                DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(),
-                    group_AA8.sprites.Count(), parameters_AEC[i].Get());
+                DrawIndexedResourceSprites(buffer, participant_shadow_group.sprites.Data(),
+                    participant_shadow_group.sprites.Count(), shadow_parameters[i].Get());
             }
         }
     }
@@ -1427,13 +1427,13 @@ extern "C" u16 GetChickenFestivalParticipantAnimation(ChickenFestivalMinigameCor
 extern "C" void LoadChickenFestivalParticipantGraphic(ChickenFestivalMinigameCore * core, u8 index)
 {
     const i16 scroll_delta = 0x100;
-    core->handles_7A4[index] = new IndexedResourceHandle(core->archive_77C.Get(), 0, scroll_delta);
-    core->parameters_7AC[index] = new IndexedResourceSpriteParameters;
+    core->participant_handles[index] = new IndexedResourceHandle(core->actor_archive.Get(), 0, scroll_delta);
+    core->participant_parameters[index] = new IndexedResourceSpriteParameters;
 
-    IndexedResourceHandle * handle = core->handles_7A4[index].Get();
+    IndexedResourceHandle * handle = core->participant_handles[index].Get();
     ResolveIndexedResourceHandle(handle,
         GetChickenFestivalParticipantAnimation(core, core->slots[index].state, core->slots[index].direction, index));
-    core->handles_7A4[index]->SetScrollDelta(scroll_delta);
+    core->participant_handles[index]->SetScrollDelta(scroll_delta);
 }
 
 extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * core, u8 index,
@@ -1444,23 +1444,23 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
         core->slots[index].cached_direction = core->slots[index].direction;
         core->slots[index].cached_state = core->slots[index].state;
         ResolveIndexedResourceHandle(
-            core->handles_7A4[index].Get(),
+            core->participant_handles[index].Get(),
             GetChickenFestivalParticipantAnimation(core, core->slots[index].state, core->slots[index].direction, index));
     }
 
     u32 changed = core->slots[index].unk_31 != 0;
-    IndexedResourceUpdateResult update = UpdateIndexedResourceHandle(core->handles_7A4[index].Get());
+    IndexedResourceUpdateResult update = UpdateIndexedResourceHandle(core->participant_handles[index].Get());
     // The original tests the low byte of the group-change flags.
     changed |= ((static_cast<u8>(update.value) >> 1) & 1);
     core->slots[index].unk_31 = changed;
 
-    IndexedResourceGroupResult group = core->handles_7A4[index]->GetGroupData();
+    IndexedResourceGroupResult group = core->participant_handles[index]->GetGroupData();
     IndexedResourceSpriteParameters parameters;
     DmaTransferDescriptor copy;
     u32 state;
     // Keep the copied sprite parameters and the state in the same Thumb allocation scope.
     do {
-        parameters = *core->parameters_7AC[index].Get();
+        parameters = *core->participant_parameters[index].Get();
         parameters.x = core->slots[index].position.x >> 8;
         state = core->slots[index].state;
     } while (0);
@@ -1470,7 +1470,7 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
         parameters.y = core->slots[index].sprite_y_q8 >> 8;
     u32 tile;
     parameters.tile_offset = tile = first_tile + index * 4;
-    parameters.palette_offset = core->palettes_72C[index].GetIndex();
+    parameters.palette_offset = core->participant_palettes[index].GetIndex();
     parameters.mosaic = 1;
     parameters.priority = core->slots[index].sprite_priority;
     {
@@ -1492,7 +1492,7 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             IndexedResourcePaletteBank const * palette = group.palettes.data;
-            u32 bank = core->palettes_72C[index].GetIndex();
+            u32 bank = core->participant_palettes[index].GetIndex();
             u32 size = group.palettes.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, copy, palette, bank, OBJ_PLTT_BANKS, size);
@@ -1560,7 +1560,7 @@ extern "C" void TryStartChickenFestivalOpponentAttack(ChickenFestivalMinigameCor
     self->slots[1].unk_2C[1] = 1;
     self->slots[1].state = ChickenFestivalSlot::ATTACKING;
 
-    self->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
+    self->chicken_audio.Start(AUDIO_SFX_CHICKEN_CLUCK);
 }
 
 extern "C" i32 GetChickenFestivalRingBoundaryResult(ChickenFestivalMinigameCore *, u32 x_q8, u32 y_q8)
@@ -1619,7 +1619,7 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
             core->cone_radii[1], core->cone_half_angle))
         {
             SetChickenFestivalHitReactions(core, index);
-            ResolveIndexedResourceHandle(core->handles_91C[target_index].Get(), 2);
+            ResolveIndexedResourceHandle(core->effect_handles[target_index].Get(), 2);
             core->slots[target_index].presentation.effect_active = 1;
             core->slots[index].unk_2F = 1;
             core->slots[index].unk_2C[1] = 0;
@@ -1640,7 +1640,7 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
         core->slots[index].unk_2F = 0;
         core->slots[index].unk_2C[1] = 0;
         core->slots[index].unk_2C[2] = 1;
-        core->music_player_3.Start(AUDIO_SFX_VICTORY);
+        core->round_audio.Start(AUDIO_SFX_VICTORY);
     }
 }
 
@@ -1683,24 +1683,24 @@ extern "C" void ResolveChickenFestivalClash(ChickenFestivalMinigameCore * core)
     if (core->slots[0].affection > core->slots[1].affection) {
         if (roll < 90) {
             core->slots[0].flags = 3;
-            ResolveIndexedResourceHandle(core->handles_91C[1].Get(), 2);
+            ResolveIndexedResourceHandle(core->effect_handles[1].Get(), 2);
             core->slots[1].presentation.effect_active = 1;
             core->slots[1].flags = 5;
         } else {
             core->slots[0].flags = 5;
-            ResolveIndexedResourceHandle(core->handles_91C[0].Get(), 2);
+            ResolveIndexedResourceHandle(core->effect_handles[0].Get(), 2);
             core->slots[0].presentation.effect_active = 1;
             core->slots[1].flags = 3;
         }
     } else {
         if (roll >= 90) {
             core->slots[0].flags = 3;
-            ResolveIndexedResourceHandle(core->handles_91C[1].Get(), 2);
+            ResolveIndexedResourceHandle(core->effect_handles[1].Get(), 2);
             core->slots[1].presentation.effect_active = 1;
             core->slots[1].flags = 5;
         } else {
             core->slots[0].flags = 5;
-            ResolveIndexedResourceHandle(core->handles_91C[0].Get(), 2);
+            ResolveIndexedResourceHandle(core->effect_handles[0].Get(), 2);
             core->slots[0].presentation.effect_active = 1;
             core->slots[1].flags = 3;
         }
@@ -1754,7 +1754,7 @@ extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCo
     if (static_cast<u8>(core->slots[index].attack_frame - 1) <= 58 && core->slots[index].state == ChickenFestivalSlot::ATTACKING) {
         if (++core->slots[index].attack_frame > 59) {
             core->slots[index].attack_frame = 0;
-            core->music_player_3.Start(AUDIO_SFX_VICTORY);
+            core->round_audio.Start(AUDIO_SFX_VICTORY);
         }
         return;
     }
@@ -1947,7 +1947,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
                         core->slots[0].attack_frame = 0;
                         core->slots[0].unk_2C[1] = 1;
                         core->slots[0].state = ChickenFestivalSlot::ATTACKING;
-                        core->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
+                        core->chicken_audio.Start(AUDIO_SFX_CHICKEN_CLUCK);
                     }
                 } else if (index == 1) {
                     if (core->slots[1].state <= ChickenFestivalSlot::MOVING) {
@@ -1955,7 +1955,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
                         core->slots[1].attack_frame = 0;
                         core->slots[1].unk_2C[1] = 1;
                         core->slots[1].state = ChickenFestivalSlot::ATTACKING;
-                        core->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
+                        core->chicken_audio.Start(AUDIO_SFX_CHICKEN_CLUCK);
                     }
                 }
             } else
@@ -2227,7 +2227,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
     HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
     HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
     HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
-    HardwareMusicPlayerSlot * music = &core->music_player_1;
+    HardwareMusicPlayerSlot * music = &core->dialogue_audio;
     switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
     {
     case UI_WINDOW_HIDDEN:
@@ -2360,31 +2360,31 @@ extern "C" void ToggleChickenFestivalPauseOnStart(ChickenFestivalMinigameCore * 
         return;
     }
 
-    self->music_player_4.Start(AUDIO_SFX_ATTENTION_CHIME);
+    self->attention_audio.Start(AUDIO_SFX_ATTENTION_CHIME);
 
     if (self->paused != 0)
     {
         self->paused = 0;
 
-        self->handles_7A4[0]->SetScrollDelta(0x100);
-        self->handles_7A4[1]->SetScrollDelta(0x100);
+        self->participant_handles[0]->SetScrollDelta(0x100);
+        self->participant_handles[1]->SetScrollDelta(0x100);
 
-        self->handles_87C[0]->SetScrollDelta(0x100);
-        self->handles_87C[1]->SetScrollDelta(0x100);
+        self->round_sprite_handles[0]->SetScrollDelta(0x100);
+        self->round_sprite_handles[1]->SetScrollDelta(0x100);
 
-        self->handles_91C[0]->SetScrollDelta(0x100);
-        self->handles_91C[1]->SetScrollDelta(0x100);
+        self->effect_handles[0]->SetScrollDelta(0x100);
+        self->effect_handles[1]->SetScrollDelta(0x100);
     }
     else
     {
-        self->handles_7A4[0]->SetScrollDelta(0);
-        self->handles_7A4[1]->SetScrollDelta(0);
+        self->participant_handles[0]->SetScrollDelta(0);
+        self->participant_handles[1]->SetScrollDelta(0);
 
-        self->handles_87C[0]->SetScrollDelta(0);
-        self->handles_87C[1]->SetScrollDelta(0);
+        self->round_sprite_handles[0]->SetScrollDelta(0);
+        self->round_sprite_handles[1]->SetScrollDelta(0);
 
-        self->handles_91C[0]->SetScrollDelta(0);
-        self->handles_91C[1]->SetScrollDelta(0);
+        self->effect_handles[0]->SetScrollDelta(0);
+        self->effect_handles[1]->SetScrollDelta(0);
 
         self->paused = 1;
     }
@@ -2405,7 +2405,7 @@ extern "C" void UpdateChickenFestivalRoundInput(ChickenFestivalMinigameCore * se
             self->slots[0].unk_2C[1] = 1;
             self->slots[0].state = ChickenFestivalSlot::ATTACKING;
 
-            self->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
+            self->chicken_audio.Start(AUDIO_SFX_CHICKEN_CLUCK);
         }
     }
 
@@ -2467,42 +2467,42 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
     DmaTransferDescriptor transfer;
     for (u32 i = 0; i < 5; ++i) {
         u32 const & tile = i * ArenaTilesPerDecoration + first_tile;
-        core->parameters_7C8[i]->tile_offset = tile;
+        core->arena_parameters[i]->tile_offset = tile;
     }
 
     u32 second = 0;
     u32 banner_tile = first_tile + ArenaMatchBanner;
     for (; second < 2; ++second) {
         u32 const & tile = second * ArenaTilesPerDecoration + first_tile + ArenaSecondRow;
-        core->parameters_884[second]->tile_offset = tile;
+        core->round_sprite_parameters[second]->tile_offset = tile;
     }
-    core->sprite_8CC_parameters->tile_offset = banner_tile;
+    core->match_sprite_parameters->tile_offset = banner_tile;
 
     for (u32 i = 0; i < 5; ++i) {
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             // Form the group stride before adding the tile field, then release the scratch address.
-            u32 const & stride = i * sizeof(core->groups_7DC[0]);
+            u32 const & stride = i * sizeof(core->arena_groups[0]);
             uptr entry = stride + reinterpret_cast<uptr>(core);
             IndexedResourceTileUnit const * tiles =
                 reinterpret_cast<IndexedResourceTileRange *>(
-                    entry + offsetof(ChickenFestivalMinigameCore, groups_7DC[0].tiles))
+                    entry + offsetof(ChickenFestivalMinigameCore, arena_groups[0].tiles))
                     ->data;
             entry = 0;
             u32 const & tile = i * ArenaTilesPerDecoration + first_tile;
-            u32 const & bytes = core->groups_7DC[i].tiles.GetByteCount();
+            u32 const & bytes = core->arena_groups[i].tiles.GetByteCount();
             TransferChickenGraphics(queue, transfer, tiles, tile, OBJ_VRAM_TILES, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        DrawIndexedResourceSprites(buffer, core->groups_7DC[i].sprites.Data(),
-            core->groups_7DC[i].sprites.Count(), core->parameters_7C8[i].Get());
+        DrawIndexedResourceSprites(buffer, core->arena_groups[i].sprites.Data(),
+            core->arena_groups[i].sprites.Count(), core->arena_parameters[i].Get());
     }
 
     for (u32 i = 0; i < 2; ++i) {
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourceTileUnit const * tiles = core->groups_88C[i].tiles.GetData();
-            u32 const & bytes = core->groups_88C[i].tiles.GetByteCount();
+            IndexedResourceTileUnit const * tiles = core->round_sprite_groups[i].tiles.GetData();
+            u32 const & bytes = core->round_sprite_groups[i].tiles.GetByteCount();
             // Scale the second row's tile index before adding the VRAM base.
             uptr destination = i * ArenaTilesPerDecoration + first_tile;
             destination = (destination + ArenaSecondRow) * TILE_SIZE_4BPP + OBJ_VRAM0;
@@ -2510,16 +2510,16 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
             queue->Append<true>(transfer);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        DrawIndexedResourceSprites(buffer, core->groups_88C[i].sprites.Data(),
-            core->groups_88C[i].sprites.Count(), core->parameters_884[i].Get());
+        DrawIndexedResourceSprites(buffer, core->round_sprite_groups[i].sprites.Data(),
+            core->round_sprite_groups[i].sprites.Count(), core->round_sprite_parameters[i].Get());
     }
 
     TransferChickenGraphics(
-        GetHardwareDmaQueue(&core->state), transfer, core->sprite_8CC_group.tiles.GetData(), first_tile,
-        OBJ_VRAM_TILES + ArenaMatchBanner, core->sprite_8CC_group.tiles.GetByteCount());
+        GetHardwareDmaQueue(&core->state), transfer, core->match_sprite_group.tiles.GetData(), first_tile,
+        OBJ_VRAM_TILES + ArenaMatchBanner, core->match_sprite_group.tiles.GetByteCount());
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-    DrawIndexedResourceSprites(buffer, core->sprite_8CC_group.sprites.Data(),
-        core->sprite_8CC_group.sprites.Count(), core->sprite_8CC_parameters.Get());
+    DrawIndexedResourceSprites(buffer, core->match_sprite_group.sprites.Data(),
+        core->match_sprite_group.sprites.Count(), core->match_sprite_parameters.Get());
 }
 
 // Prepare palette DMA separately so the descriptor address is recomputed at the call site.
@@ -2531,54 +2531,54 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
     memcpy(positions, gChickenFestivalArenaDecorationPositions, sizeof(positions));
 
     for (i = 0; i < 5; ++i) {
-        core->handles_7B4[i] = new IndexedResourceHandle(core->archive_77C.Get(), 0, 256);
-        core->parameters_7C8[i] = new IndexedResourceSpriteParameters;
-        IndexedResourceHandle * handle = core->handles_7B4[i].Get();
+        core->arena_handles[i] = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+        core->arena_parameters[i] = new IndexedResourceSpriteParameters;
+        IndexedResourceHandle * handle = core->arena_handles[i].Get();
         ResolveIndexedResourceHandle(handle, core->GetSpriteAnimationIndex(0, i, 0));
-        core->parameters_7C8[i]->tile_offset = i * ArenaTilesPerDecoration + first_tile;
-        core->parameters_7C8[i]->palette_offset = core->palettes_73C[i].GetIndex();
-        core->parameters_7C8[i]->priority = 1;
-        core->parameters_7C8[i]->mosaic = 1;
-        core->parameters_7C8[i]->x = positions[i].x;
-        core->parameters_7C8[i]->y = positions[i].y;
+        core->arena_parameters[i]->tile_offset = i * ArenaTilesPerDecoration + first_tile;
+        core->arena_parameters[i]->palette_offset = core->arena_palettes[i].GetIndex();
+        core->arena_parameters[i]->priority = 1;
+        core->arena_parameters[i]->mosaic = 1;
+        core->arena_parameters[i]->x = positions[i].x;
+        core->arena_parameters[i]->y = positions[i].y;
     }
 
     for (i = 0; i < 2; ++i) {
-        core->handles_87C[i] = new IndexedResourceHandle(core->archive_77C.Get(), 0, 256);
-        core->parameters_884[i] = new IndexedResourceSpriteParameters;
-        IndexedResourceHandle * handle = core->handles_87C[i].Get();
+        core->round_sprite_handles[i] = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+        core->round_sprite_parameters[i] = new IndexedResourceSpriteParameters;
+        IndexedResourceHandle * handle = core->round_sprite_handles[i].Get();
         ResolveIndexedResourceHandle(handle,
                                      core->GetSpriteAnimationIndex(1, i, core->round_sprite_frames[i]));
-        core->parameters_884[i]->tile_offset = first_tile + ArenaSecondRow + i * ArenaTilesPerDecoration;
-        core->parameters_884[i]->palette_offset = core->palettes_73C[i + 5].GetIndex();
-        core->parameters_884[i]->priority = 1;
-        u8 & mosaic = core->parameters_884[i]->mosaic;
+        core->round_sprite_parameters[i]->tile_offset = first_tile + ArenaSecondRow + i * ArenaTilesPerDecoration;
+        core->round_sprite_parameters[i]->palette_offset = core->arena_palettes[i + 5].GetIndex();
+        core->round_sprite_parameters[i]->priority = 1;
+        u8 & mosaic = core->round_sprite_parameters[i]->mosaic;
         mosaic = 1;
-        core->parameters_884[i]->x = positions[i + 5].x;
-        core->parameters_884[i]->y = positions[i + 5].y;
+        core->round_sprite_parameters[i]->x = positions[i + 5].x;
+        core->round_sprite_parameters[i]->y = positions[i + 5].y;
     }
 
     {
-        core->sprite_8CC_handle = new IndexedResourceHandle(core->archive_77C.Get(), 0, 256);
-        core->sprite_8CC_parameters = new IndexedResourceSpriteParameters;
-        IndexedResourceHandle * handle = core->sprite_8CC_handle.Get();
+        core->match_sprite_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+        core->match_sprite_parameters = new IndexedResourceSpriteParameters;
+        IndexedResourceHandle * handle = core->match_sprite_handle.Get();
         ResolveIndexedResourceHandle(handle,
                                      core->GetSpriteAnimationIndex(2, 0, core->match_sprite_frame));
-        core->sprite_8CC_parameters->tile_offset = first_tile + ArenaMatchBanner;
-        core->sprite_8CC_parameters->palette_offset = core->palettes_73C[7].GetIndex();
-        core->sprite_8CC_parameters->priority = 1;
-        core->sprite_8CC_parameters->mosaic = 1;
-        core->sprite_8CC_parameters->x = positions[7].x;
-        core->sprite_8CC_parameters->y = positions[7].y;
+        core->match_sprite_parameters->tile_offset = first_tile + ArenaMatchBanner;
+        core->match_sprite_parameters->palette_offset = core->arena_palettes[7].GetIndex();
+        core->match_sprite_parameters->priority = 1;
+        core->match_sprite_parameters->mosaic = 1;
+        core->match_sprite_parameters->x = positions[7].x;
+        core->match_sprite_parameters->y = positions[7].y;
     }
 
     for (i = 0; i < 5; ++i) {
-        core->groups_7DC[i] = core->handles_7B4[i]->GetGroupData();
+        core->arena_groups[i] = core->arena_handles[i]->GetGroupData();
         DmaTransferDescriptor transfer;
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourceTileUnit const * tiles = core->groups_7DC[i].tiles.GetData();
-            u32 bytes = core->groups_7DC[i].tiles.GetByteCount();
+            IndexedResourceTileUnit const * tiles = core->arena_groups[i].tiles.GetData();
+            u32 bytes = core->arena_groups[i].tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, transfer, tiles,
                 i * ArenaTilesPerDecoration + first_tile, OBJ_VRAM_TILES, bytes);
@@ -2586,29 +2586,29 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             // Form the group stride before the palette offset and end the address lifetime here.
-            u32 stride = i * sizeof(core->groups_7DC[0]);
+            u32 stride = i * sizeof(core->arena_groups[0]);
             uptr entry = stride + reinterpret_cast<uptr>(core);
             IndexedResourcePaletteBank const * palette =
                 reinterpret_cast<IndexedResourcePaletteRange *>(
-                    entry + offsetof(ChickenFestivalMinigameCore, groups_7DC[0].palettes))
+                    entry + offsetof(ChickenFestivalMinigameCore, arena_groups[0].palettes))
                     ->data;
             entry = 0;
-            u32 bank = core->palettes_73C[i].GetIndex();
-            u32 bytes = core->groups_7DC[i].palettes.GetByteCount();
+            u32 bank = core->arena_palettes[i].GetIndex();
+            u32 bytes = core->arena_groups[i].palettes.GetByteCount();
             TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        DrawIndexedResourceSprites(buffer, core->groups_7DC[i].sprites.Data(),
-            core->groups_7DC[i].sprites.Count(), core->parameters_7C8[i].Get());
+        DrawIndexedResourceSprites(buffer, core->arena_groups[i].sprites.Data(),
+            core->arena_groups[i].sprites.Count(), core->arena_parameters[i].Get());
     }
 
     for (i = 0; i < 2; ++i) {
-        core->groups_88C[i] = core->handles_87C[i]->GetGroupData();
+        core->round_sprite_groups[i] = core->round_sprite_handles[i]->GetGroupData();
         DmaTransferDescriptor transfer;
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourceTileUnit const * tiles = core->groups_88C[i].tiles.GetData();
-            u32 bytes = core->groups_88C[i].tiles.GetByteCount();
+            IndexedResourceTileUnit const * tiles = core->round_sprite_groups[i].tiles.GetData();
+            u32 bytes = core->round_sprite_groups[i].tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
             // Scale the second row's tile index before adding the VRAM base.
             uptr destination = i * ArenaTilesPerDecoration + first_tile;
@@ -2619,14 +2619,14 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourcePaletteBank const * palette = core->groups_88C[i].palettes.GetData();
-            u32 bank = core->palettes_73C[i + 5].GetIndex();
-            u32 bytes = core->groups_88C[i].palettes.GetByteCount();
+            IndexedResourcePaletteBank const * palette = core->round_sprite_groups[i].palettes.GetData();
+            u32 bank = core->arena_palettes[i + 5].GetIndex();
+            u32 bytes = core->round_sprite_groups[i].palettes.GetByteCount();
             TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        DrawIndexedResourceSprites(buffer, core->groups_88C[i].sprites.Data(),
-            core->groups_88C[i].sprites.Count(), core->parameters_884[i].Get());
+        DrawIndexedResourceSprites(buffer, core->round_sprite_groups[i].sprites.Data(),
+            core->round_sprite_groups[i].sprites.Count(), core->round_sprite_parameters[i].Get());
     }
 
     {
@@ -2634,59 +2634,59 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         switch (core->player_entrant.outfit_color) {
         case OUTFIT_COLOR_BLUE:
             TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                gPlayerOutfitBluePalette, core->palettes_73C[5].GetIndex(),
-                OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                gPlayerOutfitBluePalette, core->arena_palettes[5].GetIndex(),
+                OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
             break;
         case OUTFIT_COLOR_PINK:
             TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                gPlayerOutfitPinkPalette, core->palettes_73C[5].GetIndex(),
-                OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                gPlayerOutfitPinkPalette, core->arena_palettes[5].GetIndex(),
+                OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
             break;
         case OUTFIT_COLOR_GREEN:
             TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                gPlayerOutfitGreenPalette, core->palettes_73C[5].GetIndex(),
-                OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                gPlayerOutfitGreenPalette, core->arena_palettes[5].GetIndex(),
+                OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
             break;
         case OUTFIT_COLOR_ORANGE:
             TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                gPlayerOutfitOrangePalette, core->palettes_73C[5].GetIndex(),
-                OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                gPlayerOutfitOrangePalette, core->arena_palettes[5].GetIndex(),
+                OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
             break;
         case OUTFIT_COLOR_WHITE:
             TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                gPlayerOutfitWhitePalette, core->palettes_73C[5].GetIndex(),
-                OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                gPlayerOutfitWhitePalette, core->arena_palettes[5].GetIndex(),
+                OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
             break;
         case OUTFIT_COLOR_RED:
             TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                gPlayerOutfitRedPalette, core->palettes_73C[5].GetIndex(),
-                OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                gPlayerOutfitRedPalette, core->arena_palettes[5].GetIndex(),
+                OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
             break;
         }
     }
 
     {
-        core->sprite_8CC_group = core->sprite_8CC_handle->GetGroupData();
+        core->match_sprite_group = core->match_sprite_handle->GetGroupData();
         DmaTransferDescriptor transfer;
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourceTileUnit const * tiles = core->sprite_8CC_group.tiles.GetData();
-            u32 bytes = core->sprite_8CC_group.tiles.GetByteCount();
+            IndexedResourceTileUnit const * tiles = core->match_sprite_group.tiles.GetData();
+            u32 bytes = core->match_sprite_group.tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, transfer, tiles,
                 first_tile, OBJ_VRAM_TILES + ArenaMatchBanner, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourcePaletteBank const * palette = core->sprite_8CC_group.palettes.data;
-            u32 bank = core->palettes_73C[7].GetIndex();
-            u32 bytes = core->sprite_8CC_group.palettes.GetByteCount();
+            IndexedResourcePaletteBank const * palette = core->match_sprite_group.palettes.data;
+            u32 bank = core->arena_palettes[7].GetIndex();
+            u32 bytes = core->match_sprite_group.palettes.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        DrawIndexedResourceSprites(buffer, core->sprite_8CC_group.sprites.Data(),
-            core->sprite_8CC_group.sprites.Count(), core->sprite_8CC_parameters.Get());
+        DrawIndexedResourceSprites(buffer, core->match_sprite_group.sprites.Data(),
+            core->match_sprite_group.sprites.Count(), core->match_sprite_parameters.Get());
     }
 }
 
@@ -2715,13 +2715,13 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
     i32 i;
     // Both rows reuse the counter and each DMA upload retains its queue through setup.
     for (i = 0; i < 5; ++i) {
-        if (UpdateIndexedResourceHandle(core->handles_7B4[i].Get()).flags.group_changed) {
-            core->groups_7DC[i] = core->handles_7B4[i]->GetGroupData();
+        if (UpdateIndexedResourceHandle(core->arena_handles[i].Get()).flags.group_changed) {
+            core->arena_groups[i] = core->arena_handles[i]->GetGroupData();
             DmaTransferDescriptor transfer;
             {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-                IndexedResourceTileUnit const * tiles = core->groups_7DC[i].tiles.GetData();
-                u32 bytes = core->groups_7DC[i].tiles.GetByteCount();
+                IndexedResourceTileUnit const * tiles = core->arena_groups[i].tiles.GetData();
+                u32 bytes = core->arena_groups[i].tiles.GetByteCount();
                 HardwareDmaQueue * pending = queue;
                 // Keep the induction variable in tiles through the destination lookup.
                 u32 tile = i * ArenaTilesPerDecoration + first_tile + (static_cast<u16>(i) >> 16);
@@ -2729,33 +2729,33 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             }
             {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-                IndexedResourcePaletteBank const * palette = core->groups_7DC[i].palettes.GetData();
-                u32 bank = core->palettes_73C[i].GetIndex();
-                u32 bytes = core->groups_7DC[i].palettes.GetByteCount();
+                IndexedResourcePaletteBank const * palette = core->arena_groups[i].palettes.GetData();
+                u32 bank = core->arena_palettes[i].GetIndex();
+                u32 bytes = core->arena_groups[i].palettes.GetByteCount();
                 TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
             }
         }
 
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        DrawIndexedResourceSprites(buffer, core->groups_7DC[i].sprites.Data(),
-            core->groups_7DC[i].sprites.Count(), core->parameters_7C8[i].Get());
+        DrawIndexedResourceSprites(buffer, core->arena_groups[i].sprites.Data(),
+            core->arena_groups[i].sprites.Count(), core->arena_parameters[i].Get());
     }
 
     for (i = 0; i < 2; ++i) {
         if (core->cached_round_sprite_frames[i] != core->round_sprite_frames[i]) {
             ResolveIndexedResourceHandle(
-                core->handles_87C[i].Get(),
+                core->round_sprite_handles[i].Get(),
                 core->GetSpriteAnimationIndex(1, i, core->round_sprite_frames[i]));
             core->cached_round_sprite_frames[i] = core->round_sprite_frames[i];
         }
 
-        if (UpdateIndexedResourceHandle(core->handles_87C[i].Get()).flags.group_changed) {
-            core->groups_88C[i] = core->handles_87C[i]->GetGroupData();
+        if (UpdateIndexedResourceHandle(core->round_sprite_handles[i].Get()).flags.group_changed) {
+            core->round_sprite_groups[i] = core->round_sprite_handles[i]->GetGroupData();
             DmaTransferDescriptor transfer;
             {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-                IndexedResourceTileUnit const * tiles = core->groups_88C[i].tiles.GetData();
-                u32 bytes = core->groups_88C[i].tiles.GetByteCount();
+                IndexedResourceTileUnit const * tiles = core->round_sprite_groups[i].tiles.GetData();
+                u32 bytes = core->round_sprite_groups[i].tiles.GetByteCount();
                 HardwareDmaQueue * pending = queue;
                 // Scale the second row's index before forming the DMA destination.
                 uptr destination = i * ArenaTilesPerDecoration + first_tile;
@@ -2767,80 +2767,80 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
                 switch (core->player_entrant.outfit_color) {
                 case OUTFIT_COLOR_BLUE:
                     TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                        gPlayerOutfitBluePalette, core->palettes_73C[5].GetIndex(),
-                        OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                        gPlayerOutfitBluePalette, core->arena_palettes[5].GetIndex(),
+                        OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
                     break;
                 case OUTFIT_COLOR_PINK:
                     TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                        gPlayerOutfitPinkPalette, core->palettes_73C[5].GetIndex(),
-                        OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                        gPlayerOutfitPinkPalette, core->arena_palettes[5].GetIndex(),
+                        OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
                     break;
                 case OUTFIT_COLOR_GREEN:
                     TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                        gPlayerOutfitGreenPalette, core->palettes_73C[5].GetIndex(),
-                        OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                        gPlayerOutfitGreenPalette, core->arena_palettes[5].GetIndex(),
+                        OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
                     break;
                 case OUTFIT_COLOR_ORANGE:
                     TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                        gPlayerOutfitOrangePalette, core->palettes_73C[5].GetIndex(),
-                        OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                        gPlayerOutfitOrangePalette, core->arena_palettes[5].GetIndex(),
+                        OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
                     break;
                 case OUTFIT_COLOR_WHITE:
                     TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                        gPlayerOutfitWhitePalette, core->palettes_73C[5].GetIndex(),
-                        OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                        gPlayerOutfitWhitePalette, core->arena_palettes[5].GetIndex(),
+                        OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
                     break;
                 case OUTFIT_COLOR_RED:
                     TransferChickenGraphics(GetHardwareDmaQueue(&core->state), transfer,
-                        gPlayerOutfitRedPalette, core->palettes_73C[5].GetIndex(),
-                        OBJ_PLTT_BANKS, core->groups_88C[0].palettes.GetByteCount());
+                        gPlayerOutfitRedPalette, core->arena_palettes[5].GetIndex(),
+                        OBJ_PLTT_BANKS, core->round_sprite_groups[0].palettes.GetByteCount());
                     break;
                 }
             } else {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-                IndexedResourcePaletteBank const * palette = core->groups_88C[i].palettes.GetData();
-                u32 bank = core->palettes_73C[i + 5].GetIndex();
-                u32 bytes = core->groups_88C[i].palettes.GetByteCount();
+                IndexedResourcePaletteBank const * palette = core->round_sprite_groups[i].palettes.GetData();
+                u32 bank = core->arena_palettes[i + 5].GetIndex();
+                u32 bytes = core->round_sprite_groups[i].palettes.GetByteCount();
                 HardwareDmaQueue * pending = queue;
                 TransferChickenGraphics(pending, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
             }
         }
 
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        DrawIndexedResourceSprites(buffer, core->groups_88C[i].sprites.Data(),
-            core->groups_88C[i].sprites.Count(), core->parameters_884[i].Get());
+        DrawIndexedResourceSprites(buffer, core->round_sprite_groups[i].sprites.Data(),
+            core->round_sprite_groups[i].sprites.Count(), core->round_sprite_parameters[i].Get());
     }
 
     if (core->cached_match_sprite_frame != core->match_sprite_frame) {
-        ResolveIndexedResourceHandle(core->sprite_8CC_handle.Get(),
+        ResolveIndexedResourceHandle(core->match_sprite_handle.Get(),
                                      core->GetSpriteAnimationIndex(2, 0, core->match_sprite_frame));
         core->cached_match_sprite_frame = core->match_sprite_frame;
     }
 
-    if (UpdateIndexedResourceHandle(core->sprite_8CC_handle.Get()).flags.group_changed) {
-        core->sprite_8CC_group = core->sprite_8CC_handle->GetGroupData();
+    if (UpdateIndexedResourceHandle(core->match_sprite_handle.Get()).flags.group_changed) {
+        core->match_sprite_group = core->match_sprite_handle->GetGroupData();
         DmaTransferDescriptor transfer;
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourceTileUnit const * tiles = core->sprite_8CC_group.tiles.data;
-            u32 bytes = core->sprite_8CC_group.tiles.GetByteCount();
+            IndexedResourceTileUnit const * tiles = core->match_sprite_group.tiles.data;
+            u32 bytes = core->match_sprite_group.tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, transfer, tiles,
                 first_tile + ArenaMatchBanner, OBJ_VRAM_TILES, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourcePaletteBank const * palette = core->sprite_8CC_group.palettes.data;
-            u32 bank = core->palettes_73C[7].GetIndex();
-            u32 bytes = core->sprite_8CC_group.palettes.GetByteCount();
+            IndexedResourcePaletteBank const * palette = core->match_sprite_group.palettes.data;
+            u32 bank = core->arena_palettes[7].GetIndex();
+            u32 bytes = core->match_sprite_group.palettes.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
     }
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-    DrawIndexedResourceSprites(buffer, core->sprite_8CC_group.sprites.Data(),
-        core->sprite_8CC_group.sprites.Count(), core->sprite_8CC_parameters.Get());
+    DrawIndexedResourceSprites(buffer, core->match_sprite_group.sprites.Data(),
+        core->match_sprite_group.sprites.Count(), core->match_sprite_parameters.Get());
 }
 
 extern "C" char * CopyChickenFestivalNamePart(ChickenFestivalMinigameCore * self, i32 pair_count,
@@ -2865,26 +2865,26 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
     ChickenFestivalDecorationPosition positions[8];
     memcpy(positions, gChickenFestivalResultDecorationPositions, sizeof(positions));
 
-    core->handle_AA4 = new IndexedResourceHandle(core->archive_77C.Get(), 0, 256);
-    core->handle_AC8 = new IndexedResourceHandle(core->archive_77C.Get(), 0, 256);
-    ResolveIndexedResourceHandle(core->handle_AA4.Get(), ANIMATION_SHADOW_SMALL_ANIMAL);
-    ResolveIndexedResourceHandle(core->handle_AC8.Get(), ANIMATION_SHADOW_DEFAULT);
+    core->participant_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->default_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    ResolveIndexedResourceHandle(core->participant_shadow_handle.Get(), ANIMATION_SHADOW_SMALL_ANIMAL);
+    ResolveIndexedResourceHandle(core->default_shadow_handle.Get(), ANIMATION_SHADOW_DEFAULT);
 
-    core->group_AA8 = core->handle_AA4->GetGroupData();
+    core->participant_shadow_group = core->participant_shadow_handle->GetGroupData();
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        void const * data = core->group_AA8.tiles.data;
+        void const * data = core->participant_shadow_group.tiles.data;
         u32 index = participant_tiles.GetTileIndex();
-        u32 bytes = core->group_AA8.tiles.GetByteCount();
+        u32 bytes = core->participant_shadow_group.tiles.GetByteCount();
 
         DmaTransferDescriptor transfer;
         TransferChickenGraphics(queue, transfer, data, index, OBJ_VRAM_TILES, bytes);
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        void const * data = core->group_AA8.palettes.data;
+        void const * data = core->participant_shadow_group.palettes.data;
         u32 index = palette.GetIndex();
-        u32 bytes = core->group_AA8.palettes.GetByteCount();
+        u32 bytes = core->participant_shadow_group.palettes.GetByteCount();
 
         // Retain the queue through descriptor setup in the last two transfers.
         HardwareDmaQueue * pending = queue;
@@ -2892,12 +2892,12 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
         TransferChickenGraphics(pending, transfer, data, index, OBJ_PLTT_BANKS, bytes);
     }
 
-    core->group_ACC = core->handle_AC8->GetGroupData();
+    core->default_shadow_group = core->default_shadow_handle->GetGroupData();
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        void const * data = core->group_ACC.tiles.data;
+        void const * data = core->default_shadow_group.tiles.data;
         u32 index = decoration_tiles.GetTileIndex();
-        u32 bytes = core->group_ACC.tiles.GetByteCount();
+        u32 bytes = core->default_shadow_group.tiles.GetByteCount();
 
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
@@ -2907,7 +2907,7 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
     // The first eight entries are fixed. Keep the participant cursor as an integer
     // until the last two entries reach the actual slots.
     u32 i = 0;
-    SmartPtr<IndexedResourceSpriteParameters> * current = core->parameters_AEC;
+    SmartPtr<IndexedResourceSpriteParameters> * current = core->shadow_parameters;
     uptr position_address = reinterpret_cast<uptr>(&core->slots[0].position) - 8 * sizeof(ChickenFestivalSlot);
     u32 offset = 0;
     for (; i < 10; ++i) {
@@ -2920,15 +2920,15 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
             current->Get()->palette_offset = palette.GetIndex();
             current->Get()->priority = 2;
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-            HardwareSpriteOamRecord const * sprites = core->group_ACC.sprites.Data();
+            HardwareSpriteOamRecord const * sprites = core->default_shadow_group.sprites.Data();
             u32 count = 0;
             // Compute the owner stride before the member offset, independently of the write cursor.
             uptr base = offset + reinterpret_cast<uptr>(core);
             if (sprites != nullptr)
-                count = core->group_ACC.sprites.Count();
+                count = core->default_shadow_group.sprites.Count();
             SmartPtr<IndexedResourceSpriteParameters> * owner =
                 reinterpret_cast<SmartPtr<IndexedResourceSpriteParameters> *>(
-                    base + offsetof(ChickenFestivalMinigameCore, parameters_AEC));
+                    base + offsetof(ChickenFestivalMinigameCore, shadow_parameters));
             DrawIndexedResourceSprites(buffer, sprites, count, owner->Get());
         } else {
             ChickenFestivalSlot const & slot = *reinterpret_cast<ChickenFestivalSlot const *>(
@@ -2942,14 +2942,14 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
             current->Get()->y = point.y >> 8;
             current->Get()->priority = slot.sprite_priority;
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-            HardwareSpriteOamRecord const * sprites = core->group_AA8.sprites.Data();
+            HardwareSpriteOamRecord const * sprites = core->participant_shadow_group.sprites.Data();
             u32 count = 0;
             uptr base = offset + reinterpret_cast<uptr>(core);
             if (sprites != nullptr)
-                count = core->group_AA8.sprites.Count();
+                count = core->participant_shadow_group.sprites.Count();
             SmartPtr<IndexedResourceSpriteParameters> * owner =
                 reinterpret_cast<SmartPtr<IndexedResourceSpriteParameters> *>(
-                    base + offsetof(ChickenFestivalMinigameCore, parameters_AEC));
+                    base + offsetof(ChickenFestivalMinigameCore, shadow_parameters));
             DrawIndexedResourceSprites(buffer, sprites, count, owner->Get());
         }
 
