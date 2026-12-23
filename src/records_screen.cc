@@ -96,15 +96,9 @@ inline void KeepDegreeTemporaries<1>()
 FarmDegreeRecordsPage::FarmDegreeRecordsPage(ScrollMenu * menu, GameStateSaveImage * image)
     : RecordsScreenPage(menu, image, 37, gText_Records_FarmDegree)
 {
-    enum {
-        SuffixTile = 56,
-        NumberTile = 288,
-        TextTile   = 384
-    };
-
     degree_suffix.DrawLabel(gText_Records_DegreeSuffix);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), degree_suffix.TileData(),
-        BG_VRAM_TILES[SuffixTile], degree_suffix.TileBytes());
+        BG_VRAM_TILES[LABEL_TILE], degree_suffix.TileBytes());
 
     IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ScrollState * state = scroll.Get();
@@ -205,7 +199,7 @@ FarmDegreeRecordsPage::FarmDegreeRecordsPage(ScrollMenu * menu, GameStateSaveIma
         ScrollMenuTransferRow transfer;
         transfer.y = y * 8;
         transfer.source = text_buffers[buffer_index].TileData();
-        u32 const tile = TextTile + buffer_index * RecordsScreenTextTileBuffer::TileCount;
+        u32 const tile = TEXT_TILE + buffer_index * RecordsScreenTextTileBuffer::TileCount;
         Fill2DGfxTilemapRect(&state->rows[y][4],
             tile, RecordsScreenTextTileBuffer::TileWidth, 2, 0, 32);
         transfer.destination = BG_VRAM_TILES[tile];
@@ -214,12 +208,12 @@ FarmDegreeRecordsPage::FarmDegreeRecordsPage(ScrollMenu * menu, GameStateSaveIma
 
         if (category != FARM_DEGREE_TOTAL) {
             u32 const score = GetFarmDegreeScore(degree.Get(), category);
-            DrawMenuDecimal(score, &state->rows[y][23], NumberTile, 0, 32);
+            DrawMenuDecimal(score, &state->rows[y][23], NUMBER_TILE, 0, 32);
             total += score;
         } else {
-            DrawMenuDecimal(total, &state->rows[y][23], NumberTile, 0, 32);
+            DrawMenuDecimal(total, &state->rows[y][23], NUMBER_TILE, 0, 32);
         }
-        Fill2DGfxTilemapRect(&state->rows[y][24], SuffixTile, degree_suffix.TileWidth, 2, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[y][24], LABEL_TILE, degree_suffix.TileWidth, 2, 0, 32);
         y += 3;
         ++text_index;
     }
@@ -236,15 +230,9 @@ u32 FarmDegreeRecordsPage::Draw()
 ShippingRecordsPage::ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage * image)
     : RecordsScreenPage(menu, image, 416, gText_Records_NumberShipped)
 {
-    enum {
-        SuffixTile = 56,
-        NumberTile = 288,
-        TextTile   = 384
-    };
-
     shipped_count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), shipped_count_suffix.TileData(),
-        BG_VRAM_TILES[SuffixTile], shipped_count_suffix.TileBytes());
+        BG_VRAM_TILES[LABEL_TILE], shipped_count_suffix.TileBytes());
 
     IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ScrollState * state = scroll.Get();
@@ -275,7 +263,7 @@ ShippingRecordsPage::ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage *
         ScrollMenuTransferRow transfer;
         transfer.y = y * 8;
         transfer.source = text_buffers[buffer_index].TileData();
-        u32 const tile = TextTile + buffer_index * RecordsScreenTextTileBuffer::TileCount;
+        u32 const tile = TEXT_TILE + buffer_index * RecordsScreenTextTileBuffer::TileCount;
         Fill2DGfxTilemapRect(&state->rows[y][4],
             tile, RecordsScreenTextTileBuffer::TileWidth, 2, 0, 32);
         transfer.destination = BG_VRAM_TILES[tile];
@@ -285,9 +273,9 @@ ShippingRecordsPage::ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage *
         u32 shipped = 0;
         if (save_image->farm.shipping_bin.IsDisplayEnabled(product_id))
             shipped = save_image->farm.shipping_bin.GetAmountShipped(product_id);
-        DrawMenuDecimal(shipped, &state->rows[y + 2][25], NumberTile, 0, 32);
+        DrawMenuDecimal(shipped, &state->rows[y + 2][25], NUMBER_TILE, 0, 32);
         Fill2DGfxTilemapRect(&state->rows[y + 2][26],
-            SuffixTile, shipped_count_suffix.TileWidth, 2, 0, 32);
+            LABEL_TILE, shipped_count_suffix.TileWidth, 2, 0, 32);
         y += 4;
         ++text_index;
     }
@@ -304,47 +292,33 @@ u32 ShippingRecordsPage::Draw()
 FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * image)
     : RecordsScreenPage(menu, image, 417, gText_Records_Fishing)
 {
-    enum {
-        NameTile           = 56,
-        MaximumSizeTile    = NameTile + name_heading.TileCount,
-        ResultsTile        = MaximumSizeTile + maximum_size_heading.TileCount,
-        FishUnitTile       = ResultsTile + results_heading.TileCount,
-        MeterUnitTile      = FishUnitTile + fish_unit.TileCount,
-        CentimeterUnitTile = MeterUnitTile + meter_unit.TileCount,
-        CountSuffixTile    = CentimeterUnitTile + centimeter_unit.TileCount,
-        FishUnitColumn     = 26,
-        NumberTile         = 288,
-        FishNameTile       = 384,
-        NameColumnWidth    = 17
-    };
-
     name_heading.DrawLabel(gText_Records_Name);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), name_heading.TileData(),
-        BG_VRAM_TILES[NameTile], name_heading.TileBytes());
+        BG_VRAM_TILES[LABEL_TILE], name_heading.TileBytes());
 
     maximum_size_heading.DrawLabel(gText_Records_MaximumSize);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), maximum_size_heading.TileData(),
-        BG_VRAM_TILES[MaximumSizeTile], maximum_size_heading.TileBytes());
+        BG_VRAM_TILES[MAXIMUM_SIZE_TILE], maximum_size_heading.TileBytes());
 
     results_heading.DrawLabel(gText_Records_Results);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), results_heading.TileData(),
-        BG_VRAM_TILES[ResultsTile], results_heading.TileBytes());
+        BG_VRAM_TILES[RESULTS_TILE], results_heading.TileBytes());
 
     fish_unit.DrawLabel(gText_Records_FishUnit);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), fish_unit.TileData(),
-        BG_VRAM_TILES[FishUnitTile], fish_unit.TileBytes());
+        BG_VRAM_TILES[FISH_UNIT_TILE], fish_unit.TileBytes());
 
     meter_unit.DrawLabel(gText_Records_MeterUnit);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), meter_unit.TileData(),
-        BG_VRAM_TILES[MeterUnitTile], meter_unit.TileBytes());
+        BG_VRAM_TILES[METER_UNIT_TILE], meter_unit.TileBytes());
 
     centimeter_unit.DrawLabel(gText_Records_CentimeterUnit);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), centimeter_unit.TileData(),
-        BG_VRAM_TILES[CentimeterUnitTile], centimeter_unit.TileBytes());
+        BG_VRAM_TILES[CENTIMETER_UNIT_TILE], centimeter_unit.TileBytes());
 
     count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), count_suffix.TileData(),
-        BG_VRAM_TILES[CountSuffixTile], count_suffix.TileBytes());
+        BG_VRAM_TILES[COUNT_SUFFIX_TILE], count_suffix.TileBytes());
 
     IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     i32 y = 4;
@@ -366,20 +340,20 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
             sprite.palette = group.palettes.GetData()->colors;
             AppendReportRow(&sprites, sprite);
         } else {
-            Fill2DGfxTilemapRect(&state->rows[y][2], NameTile, name_heading.TileWidth, 2, 0, 32);
+            Fill2DGfxTilemapRect(&state->rows[y][2], LABEL_TILE, name_heading.TileWidth, 2, 0, 32);
         }
 
         RecordsScreenTextRow label;
         label.y = y * 8;
 #ifdef UNIFY_REGIONS
-        FixedStr<NameColumnWidth> const name(save_image->fishing_records.GetName(fish));
-        for (u32 column = strlen(name); column < NameColumnWidth; ++column)
+        FixedStr<NAME_COLUMN_WIDTH> const name(save_image->fishing_records.GetName(fish));
+        for (u32 column = strlen(name); column < NAME_COLUMN_WIDTH; ++column)
             label.text += gText_Records_Separator;
 #else
         FixedStr<20> const name(save_image->fishing_records.GetName(fish));
         // A separate pointer lets agbcp address the name directly in the padding loop.
         char const * text = name;
-        for (u32 pad = 0; pad < NameColumnWidth - strlen(text); ++pad)
+        for (u32 pad = 0; pad < NAME_COLUMN_WIDTH - strlen(text); ++pad)
             label.text += gText_Records_Separator;
 #endif
         label.text += name;
@@ -390,7 +364,7 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
         ScrollMenuTransferRow transfer;
         transfer.y = y * 8;
         transfer.source = text_buffers[buffer_index].TileData();
-        u32 const tile = FishNameTile + buffer_index * RecordsScreenTextTileBuffer::TileCount;
+        u32 const tile = TEXT_TILE + buffer_index * RecordsScreenTextTileBuffer::TileCount;
         Fill2DGfxTilemapRect(&state->rows[y][11],
             tile, RecordsScreenTextTileBuffer::TileWidth, 2, 0, 32);
         transfer.destination = BG_VRAM_TILES[tile];
@@ -399,36 +373,36 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
 
         i32 const middle = y + 2;
         Fill2DGfxTilemapRect(&state->rows[middle][2],
-            MaximumSizeTile, maximum_size_heading.TileWidth, 2, 0, 32);
+            MAXIMUM_SIZE_TILE, maximum_size_heading.TileWidth, 2, 0, 32);
         u32 length = save_image->fishing_records.GetMaximumSize(fish);
         if (length != 0) {
             i32 column = 24;
             u32 const centimeters = length % 100;
             if (centimeters != 0) {
-                DrawMenuDecimal(centimeters, &state->rows[middle][column - 1], NumberTile, 0, 32);
+                DrawMenuDecimal(centimeters, &state->rows[middle][column - 1], NUMBER_TILE, 0, 32);
                 Fill2DGfxTilemapRect(&state->rows[middle][column],
-                    CentimeterUnitTile, centimeter_unit.TileWidth, 2, 0, 32);
+                    CENTIMETER_UNIT_TILE, centimeter_unit.TileWidth, 2, 0, 32);
                 column = 18;
             }
             u32 const meters = length / 100;
             if (meters != 0) {
-                DrawMenuDecimal(meters, &state->rows[middle][column - 1], NumberTile, 0, 32);
+                DrawMenuDecimal(meters, &state->rows[middle][column - 1], NUMBER_TILE, 0, 32);
                 Fill2DGfxTilemapRect(&state->rows[middle][column],
-                    MeterUnitTile, meter_unit.TileWidth, 2, 0, 32);
+                    METER_UNIT_TILE, meter_unit.TileWidth, 2, 0, 32);
             }
         }
 
         i32 const bottom = y + 4;
         Fill2DGfxTilemapRect(&state->rows[bottom][2],
-            ResultsTile, results_heading.TileWidth, 2, 0, 32);
+            RESULTS_TILE, results_heading.TileWidth, 2, 0, 32);
         u32 const count = save_image->fishing_records.GetCatchCount(fish);
-        DrawMenuDecimal(count, &state->rows[bottom][FishUnitColumn - 1], NumberTile, 0, 32);
+        DrawMenuDecimal(count, &state->rows[bottom][FISH_UNIT_COLUMN - 1], NUMBER_TILE, 0, 32);
         if (i < FISHING_RECORD_ROCK_TROUT)
             Fill2DGfxTilemapRect(&state->rows[bottom][26],
-                CountSuffixTile, count_suffix.TileWidth, 2, 0, 32);
+                COUNT_SUFFIX_TILE, count_suffix.TileWidth, 2, 0, 32);
         else
-            Fill2DGfxTilemapRect(&state->rows[bottom][FishUnitColumn],
-                FishUnitTile, fish_unit.TileWidth, 2, 0, 32);
+            Fill2DGfxTilemapRect(&state->rows[bottom][FISH_UNIT_COLUMN],
+                FISH_UNIT_TILE, fish_unit.TileWidth, 2, 0, 32);
 
         y += 7;
         ++text_index;
@@ -449,335 +423,263 @@ static inline void AddMoleIcon(RecordsScreenPage * page, i32 y, IndexedResourceG
         mole.tiles.GetData()->bytes, mole.palettes.GetData()->colors);
 }
 
-static inline void WriteLabel(DmaTransferDescriptor & transfer, void const * src, void * dst, u32 size)
-{
-    transfer.SetCopy(src, dst, size);
-}
-
 static inline void AppendBestSprite(RecordsScreenPage * page, i32 y, u32 index)
 {
     RecordsScreenTaskResourcePair const & pair = gRecordsScreenMinigameTaskResources[index];
     AppendRecordsScreenSpriteRow(page, 16, y, pair.tiles, pair.palette);
 }
 
-// Reuse one descriptor. Stage the queue pointer after the size calculation
-// to preserve the order of the DMA arguments.
-#define QUEUE_RECORD_LABEL(label, tile) \
-    { \
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->menu->state); \
-        u32 const size = (label).TileBytes(); \
-        HardwareDmaQueue * target = queue; \
-        WriteLabel(transfer, (label).TileData(), BG_VRAM_TILES[tile], size); \
-        InsertDmaDescriptor(target, transfer); \
-    }
-
 OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image)
     : RecordsScreenPage(menu, image, 120, gText_Records_Other)
 {
-    enum {
-        CountSuffixTile        = 56,
-        MeterUnitTile          = CountSuffixTile + count_suffix.TileCount,
-        CentimeterUnitTile     = MeterUnitTile + meter_unit.TileCount,
-        SecondsUnitTile        = CentimeterUnitTile + centimeter_unit.TileCount,
-        GoldUnitTile           = SecondsUnitTile + seconds_unit.TileCount,
-        ChickenTile            = GoldUnitTile + gold_unit.TileCount,
-        CowTile                = ChickenTile + chicken_label.TileCount,
-        SheepTile              = CowTile + cow_label.TileCount,
-        YearUnitTile           = SheepTile + sheep_label.TileCount,
-        MonthUnitTile          = YearUnitTile + year_unit.TileCount,
-        DayUnitTile            = MonthUnitTile + month_unit.TileCount,
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
-        BelowGroundTile        = DayUnitTile + day_unit.TileCount,
-        FloorUnitTile          = BelowGroundTile + below_ground_label.TileCount,
-        MoleCountSuffixTile    = FloorUnitTile + floor_unit.TileCount,
-#elif defined(REGION_US)
-        MineDepthPaddingTile   = DayUnitTile + day_unit.TileCount,
-        BelowGroundTile        = MineDepthPaddingTile + mine_depth_padding.TileCount,
-        MoleCountSuffixTile    = BelowGroundTile + below_ground_label.TileCount,
-#endif
-        NumberTile             = 288,
-        MiniGameTile           = 384,
-        HarvestTile            = MiniGameTile + mini_game_heading.TileCount + 24,
-        AnimalCareTile         = HarvestTile + harvest_label.TileCount,
-        WateringTile           = AnimalCareTile + animal_care_label.TileCount,
-        FrisbeeTile            = WateringTile + watering_label.TileCount,
-#if defined(LANGUAGE_JP)
-        IncomeExpensesTile     = FrisbeeTile + frisbee_label.TileCount + 20,
-#elif defined(LANGUAGE_US)
-        IncomeExpensesTile     = FrisbeeTile + frisbee_label.TileCount,
-#endif
-        HighestAmountTile      = IncomeExpensesTile + income_expenses_heading.TileCount,
-        IncomeTile             = HighestAmountTile + highest_amount_label.TileCount,
-        ExpenseTile            = IncomeTile + income_label.TileCount,
-        LongestLivedAnimalTile = ExpenseTile + expense_label.TileCount,
-        MineDepthTile          = LongestLivedAnimalTile + longest_lived_animal_heading.TileCount,
-        MolesTile              = MineDepthTile + mine_depth_heading.TileCount,
-        ChickenNameTile        = MolesTile + moles_heading.TileCount,
-        CowNameTile            = ChickenNameTile + chicken_name.TileCount,
-        SheepNameTile          = CowNameTile + cow_name.TileCount,
-#if defined(LANGUAGE_JP)
-        ChickenNameColumn      = 8,
-        CowNameColumn          = 8,
-        SheepNameColumn        = 8,
-#elif defined(LANGUAGE_US)
-        ChickenNameColumn      = 4 + chicken_label.TileWidth,
-        CowNameColumn          = 4 + cow_label.TileWidth,
-        SheepNameColumn        = 4 + sheep_label.TileWidth,
-#endif
-        DailyLabelColumn       = 4 + day_unit.TileWidth,
-        DailyAmountColumn      = DailyLabelColumn + expense_label.TileWidth,
-        SeasonalLabelColumn    = 4 + month_unit.TileWidth,
-        SeasonalAmountColumn   = SeasonalLabelColumn + expense_label.TileWidth,
-    };
-
     ScrollState * state = scroll.Get();
     i32 row = 4;
     DmaTransferDescriptor transfer;
 
     mini_game_heading.DrawLabel(gText_Records_MiniGameRecords);
-    QUEUE_RECORD_LABEL(mini_game_heading, MiniGameTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, mini_game_heading, TEXT_TILE);
 
     harvest_label.DrawLabel(gText_Records_Harvest);
-    QUEUE_RECORD_LABEL(harvest_label, HarvestTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, harvest_label, HARVEST_TILE);
 
     animal_care_label.DrawLabel(gText_Records_AnimalHusbandry);
-    QUEUE_RECORD_LABEL(animal_care_label, AnimalCareTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, animal_care_label, ANIMAL_CARE_TILE);
 
     watering_label.DrawLabel(gText_Records_Watering);
-    QUEUE_RECORD_LABEL(watering_label, WateringTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, watering_label, WATERING_TILE);
 
     frisbee_label.DrawLabel(gText_Records_Frisbee);
-    QUEUE_RECORD_LABEL(frisbee_label, FrisbeeTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, frisbee_label, FRISBEE_TILE);
 
 #if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
     count_suffix.DrawLabel(gText_Records_MiniGameSuffix);
 #elif defined(LANGUAGE_US)
     count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
 #endif
-    QUEUE_RECORD_LABEL(count_suffix, CountSuffixTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, count_suffix, COUNT_SUFFIX_TILE);
 
     meter_unit.DrawLabel(gText_Records_MeterUnit);
-    QUEUE_RECORD_LABEL(meter_unit, MeterUnitTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, meter_unit, METER_UNIT_TILE);
 
     centimeter_unit.DrawLabel(gText_Records_CentimeterUnit);
-    QUEUE_RECORD_LABEL(centimeter_unit, CentimeterUnitTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, centimeter_unit, CENTIMETER_UNIT_TILE);
 
     seconds_unit.DrawLabel(gText_Records_SecondsUnit);
-    QUEUE_RECORD_LABEL(seconds_unit, SecondsUnitTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, seconds_unit, SECONDS_UNIT_TILE);
 
     IndexedResourceArchive actors(&gActorIndexedResourceArchive);
     IndexedResourceArchive common(&gCommonIndexedResourceArchive);
 
-    Fill2DGfxTilemapRect(&state->rows[row][2], MiniGameTile, mini_game_heading.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][2], TEXT_TILE, mini_game_heading.TileWidth, 2, 0, 32);
     row += 2;
 
     AppendBestSprite(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_HARVEST));
-    Fill2DGfxTilemapRect(&state->rows[row][4], HarvestTile, harvest_label.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][4], HARVEST_TILE, harvest_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetHarvestingMinigameRecord(),
-        &state->rows[row][25], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][26], CountSuffixTile, count_suffix.TileWidth, 2, 0, 32);
+        &state->rows[row][25], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][26], COUNT_SUFFIX_TILE, count_suffix.TileWidth, 2, 0, 32);
     row += 2;
 
     AppendBestSprite(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_ANIMALS));
-    Fill2DGfxTilemapRect(&state->rows[row][4], AnimalCareTile, animal_care_label.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][4], ANIMAL_CARE_TILE, animal_care_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetAnimalCareMinigameRecord(),
-        &state->rows[row][25], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][26], CountSuffixTile, count_suffix.TileWidth, 2, 0, 32);
+        &state->rows[row][25], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][26], COUNT_SUFFIX_TILE, count_suffix.TileWidth, 2, 0, 32);
     row += 2;
 
     AppendBestSprite(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_WATER));
-    Fill2DGfxTilemapRect(&state->rows[row][4], WateringTile, watering_label.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][4], WATERING_TILE, watering_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetWateringMinigameRecord(),
-        &state->rows[row][25], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][26], CountSuffixTile, count_suffix.TileWidth, 2, 0, 32);
+        &state->rows[row][25], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][26], COUNT_SUFFIX_TILE, count_suffix.TileWidth, 2, 0, 32);
     row += 2;
 
     AppendRecordsScreenSpriteRow(this, 16, row * 8,
         gAnimalFestivalIcon09Tiles, gAnimalFestivalIcon09Palette);
-    Fill2DGfxTilemapRect(&state->rows[row][4], FrisbeeTile, frisbee_label.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][4], FRISBEE_TILE, frisbee_label.TileWidth, 2, 0, 32);
     // The page draws the full distance first, then overlays the split units.
     u32 distance = save_image->dog.frisbee_record * 10;
     Fill2DGfxTilemapRect(&state->rows[row][25],
-        CentimeterUnitTile, centimeter_unit.TileWidth, 2, 0, 32);
-    DrawMenuDecimal(distance, &state->rows[row][24], NumberTile, 0, 32);
+        CENTIMETER_UNIT_TILE, centimeter_unit.TileWidth, 2, 0, 32);
+    DrawMenuDecimal(distance, &state->rows[row][24], NUMBER_TILE, 0, 32);
     i32 column = 25;
     u32 const centimeters = distance % 100;
     if (centimeters != 0) {
         Fill2DGfxTilemapRect(&state->rows[row][25],
-            CentimeterUnitTile, centimeter_unit.TileWidth, 2, 0, 32);
-        DrawMenuDecimal(centimeters, &state->rows[row][24], NumberTile, 0, 32);
+            CENTIMETER_UNIT_TILE, centimeter_unit.TileWidth, 2, 0, 32);
+        DrawMenuDecimal(centimeters, &state->rows[row][24], NUMBER_TILE, 0, 32);
         column = 19;
     }
     u32 const meters = distance / 100;
     if (meters != 0) {
-        Fill2DGfxTilemapRect(&state->rows[row][column], MeterUnitTile, meter_unit.TileWidth, 2, 0, 32);
-        DrawMenuDecimal(meters, &state->rows[row][column - 1], NumberTile, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][column], METER_UNIT_TILE, meter_unit.TileWidth, 2, 0, 32);
+        DrawMenuDecimal(meters, &state->rows[row][column - 1], NUMBER_TILE, 0, 32);
     }
     row += 3;
 
     income_expenses_heading.DrawLabel(gText_Records_IncomeExpenses);
-    QUEUE_RECORD_LABEL(income_expenses_heading, IncomeExpensesTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, income_expenses_heading, INCOME_EXPENSES_TILE);
 
     highest_amount_label.DrawLabel(gText_Records_HighestAmount);
-    QUEUE_RECORD_LABEL(highest_amount_label, HighestAmountTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, highest_amount_label, HIGHEST_AMOUNT_TILE);
 
     income_label.DrawLabel(gText_Records_Earned);
-    QUEUE_RECORD_LABEL(income_label, IncomeTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, income_label, INCOME_TILE);
 
     expense_label.DrawLabel(gText_Records_Used);
-    QUEUE_RECORD_LABEL(expense_label, ExpenseTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, expense_label, EXPENSE_TILE);
 
     gold_unit.DrawLabel(gText_Records_GoldUnit);
-    QUEUE_RECORD_LABEL(gold_unit, GoldUnitTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, gold_unit, GOLD_UNIT_TILE);
 
     Fill2DGfxTilemapRect(&state->rows[row][2],
-        IncomeExpensesTile, income_expenses_heading.TileWidth, 2, 0, 32);
+        INCOME_EXPENSES_TILE, income_expenses_heading.TileWidth, 2, 0, 32);
     row += 2;
 
-    DrawMenuDecimal(1, &state->rows[row][3], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][4], DayUnitTile, day_unit.TileWidth, 2, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][DailyLabelColumn],
-        IncomeTile, income_label.TileWidth, 2, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][DailyAmountColumn],
-        HighestAmountTile, highest_amount_label.TileWidth, 2, 0, 32);
+    DrawMenuDecimal(1, &state->rows[row][3], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][4], DAY_UNIT_TILE, day_unit.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][DAILY_LABEL_COLUMN],
+        INCOME_TILE, income_label.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][DAILY_AMOUNT_COLUMN],
+        HIGHEST_AMOUNT_TILE, highest_amount_label.TileWidth, 2, 0, 32);
     row += 2;
     // Bind the four record amounts by reference to preserve the label buffer spill order.
     u32 const & daily_income = GetMoneyAccountMaximumDailyIncome(&save_image->money_account);
     DrawMenuDecimal(daily_income,
-        &state->rows[row][25], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][26], GoldUnitTile, gold_unit.TileWidth, 2, 0, 32);
+        &state->rows[row][25], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][26], GOLD_UNIT_TILE, gold_unit.TileWidth, 2, 0, 32);
     row += 2;
 
-    DrawMenuDecimal(1, &state->rows[row][3], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][4], DayUnitTile, day_unit.TileWidth, 2, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][DailyLabelColumn],
-        ExpenseTile, expense_label.TileWidth, 2, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][DailyAmountColumn],
-        HighestAmountTile, highest_amount_label.TileWidth, 2, 0, 32);
+    DrawMenuDecimal(1, &state->rows[row][3], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][4], DAY_UNIT_TILE, day_unit.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][DAILY_LABEL_COLUMN],
+        EXPENSE_TILE, expense_label.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][DAILY_AMOUNT_COLUMN],
+        HIGHEST_AMOUNT_TILE, highest_amount_label.TileWidth, 2, 0, 32);
     row += 2;
     u32 const & daily_expense = GetMoneyAccountMaximumDailyExpense(&save_image->money_account);
     DrawMenuDecimal(daily_expense,
-        &state->rows[row][25], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][26], GoldUnitTile, gold_unit.TileWidth, 2, 0, 32);
+        &state->rows[row][25], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][26], GOLD_UNIT_TILE, gold_unit.TileWidth, 2, 0, 32);
     row += 2;
 
-    DrawMenuDecimal(1, &state->rows[row][3], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][4], MonthUnitTile, month_unit.TileWidth, 2, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][SeasonalLabelColumn],
-        IncomeTile, income_label.TileWidth, 2, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][SeasonalAmountColumn],
-        HighestAmountTile, highest_amount_label.TileWidth, 2, 0, 32);
+    DrawMenuDecimal(1, &state->rows[row][3], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][4], MONTH_UNIT_TILE, month_unit.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][SEASONAL_LABEL_COLUMN],
+        INCOME_TILE, income_label.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][SEASONAL_AMOUNT_COLUMN],
+        HIGHEST_AMOUNT_TILE, highest_amount_label.TileWidth, 2, 0, 32);
     row += 2;
     u32 const & seasonal_income = GetMoneyAccountMaximumSeasonalIncome(&save_image->money_account);
     DrawMenuDecimal(seasonal_income,
-        &state->rows[row][25], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][26], GoldUnitTile, gold_unit.TileWidth, 2, 0, 32);
+        &state->rows[row][25], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][26], GOLD_UNIT_TILE, gold_unit.TileWidth, 2, 0, 32);
     row += 2;
 
-    DrawMenuDecimal(1, &state->rows[row][3], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][4], MonthUnitTile, month_unit.TileWidth, 2, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][SeasonalLabelColumn],
-        ExpenseTile, expense_label.TileWidth, 2, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][SeasonalAmountColumn],
-        HighestAmountTile, highest_amount_label.TileWidth, 2, 0, 32);
+    DrawMenuDecimal(1, &state->rows[row][3], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][4], MONTH_UNIT_TILE, month_unit.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][SEASONAL_LABEL_COLUMN],
+        EXPENSE_TILE, expense_label.TileWidth, 2, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][SEASONAL_AMOUNT_COLUMN],
+        HIGHEST_AMOUNT_TILE, highest_amount_label.TileWidth, 2, 0, 32);
     row += 2;
     u32 const & seasonal_expense = GetMoneyAccountMaximumSeasonalExpense(&save_image->money_account);
     DrawMenuDecimal(seasonal_expense,
-        &state->rows[row][25], NumberTile, 0, 32);
-    Fill2DGfxTilemapRect(&state->rows[row][26], GoldUnitTile, gold_unit.TileWidth, 2, 0, 32);
+        &state->rows[row][25], NUMBER_TILE, 0, 32);
+    Fill2DGfxTilemapRect(&state->rows[row][26], GOLD_UNIT_TILE, gold_unit.TileWidth, 2, 0, 32);
     row += 3;
 
     longest_lived_animal_heading.DrawLabel(gText_Records_LongestLivingAnimal);
-    QUEUE_RECORD_LABEL(longest_lived_animal_heading, LongestLivedAnimalTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, longest_lived_animal_heading, LONGEST_LIVED_ANIMAL_TILE);
 
     chicken_label.DrawLabel(gText_Records_Chicken);
-    QUEUE_RECORD_LABEL(chicken_label, ChickenTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, chicken_label, CHICKEN_TILE);
 
     cow_label.DrawLabel(gText_Records_Cow);
-    QUEUE_RECORD_LABEL(cow_label, CowTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, cow_label, COW_TILE);
 
     sheep_label.DrawLabel(gText_Records_Sheep);
-    QUEUE_RECORD_LABEL(sheep_label, SheepTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, sheep_label, SHEEP_TILE);
 
     year_unit.DrawLabel(gText_Records_YearsUnit);
-    QUEUE_RECORD_LABEL(year_unit, YearUnitTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, year_unit, YEAR_UNIT_TILE);
 
     month_unit.DrawLabel(gText_Records_MonthsUnit);
-    QUEUE_RECORD_LABEL(month_unit, MonthUnitTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, month_unit, MONTH_UNIT_TILE);
 
     day_unit.DrawLabel(gText_Records_DaysUnit);
-    QUEUE_RECORD_LABEL(day_unit, DayUnitTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, day_unit, DAY_UNIT_TILE);
 
     if (save_image->farm.coop.GetLongestLivedChickenAge() != 0
         || save_image->farm.barn.GetLongestLivedCowAge() != 0
         || save_image->farm.barn.GetLongestLivedSheepAge() != 0) {
         Fill2DGfxTilemapRect(&state->rows[row][2],
-            LongestLivedAnimalTile, longest_lived_animal_heading.TileWidth, 2, 0, 32);
+            LONGEST_LIVED_ANIMAL_TILE, longest_lived_animal_heading.TileWidth, 2, 0, 32);
         row += 2;
     }
 
     if (save_image->farm.coop.GetLongestLivedChickenAge() != 0) {
-        Fill2DGfxTilemapRect(&state->rows[row][4], ChickenTile, chicken_label.TileWidth, 2, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][4], CHICKEN_TILE, chicken_label.TileWidth, 2, 0, 32);
         AppendRecordsScreenSpriteRow(this, 16, row * 8,
             gAdultChickenIconTiles, gAdultChickenIconPalette);
         chicken_name.Clear();
         chicken_name.DrawString(0, 0, save_image->farm.coop.GetLongestLivedChickenName());
-        QUEUE_RECORD_LABEL(chicken_name, ChickenNameTile);
+        QUEUE_RECORD_LABEL(this->menu, transfer, chicken_name, CHICKEN_NAME_TILE);
 
-        Fill2DGfxTilemapRect(&state->rows[row][ChickenNameColumn],
-            ChickenNameTile, chicken_name.TileWidth, 2, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][CHICKEN_NAME_COLUMN],
+            CHICKEN_NAME_TILE, chicken_name.TileWidth, 2, 0, 32);
         row += 2;
         DrawAnimalLifetime(save_image->farm.coop.GetLongestLivedChickenAge(), row);
         row += 2;
     }
 
     if (save_image->farm.barn.GetLongestLivedCowAge() != 0) {
-        Fill2DGfxTilemapRect(&state->rows[row][4], CowTile, cow_label.TileWidth, 2, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][4], COW_TILE, cow_label.TileWidth, 2, 0, 32);
         AppendRecordsScreenSpriteRow(this, 16, row * 8, gAdultCowIconTiles, gAdultCowIconPalette);
         cow_name.Clear();
         cow_name.DrawString(0, 0, save_image->farm.barn.GetLongestLivedCowName());
-        QUEUE_RECORD_LABEL(cow_name, CowNameTile);
+        QUEUE_RECORD_LABEL(this->menu, transfer, cow_name, COW_NAME_TILE);
 
-        Fill2DGfxTilemapRect(&state->rows[row][CowNameColumn],
-            CowNameTile, cow_name.TileWidth, 2, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][COW_NAME_COLUMN],
+            COW_NAME_TILE, cow_name.TileWidth, 2, 0, 32);
         row += 2;
         DrawAnimalLifetime(save_image->farm.barn.GetLongestLivedCowAge(), row);
         row += 2;
     }
 
     if (save_image->farm.barn.GetLongestLivedSheepAge() != 0) {
-        Fill2DGfxTilemapRect(&state->rows[row][4], SheepTile, sheep_label.TileWidth, 2, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][4], SHEEP_TILE, sheep_label.TileWidth, 2, 0, 32);
         AppendRecordsScreenSpriteRow(this, 16, row * 8, gAdultSheepIconTiles, gAdultSheepIconPalette);
         sheep_name.Clear();
         sheep_name.DrawString(0, 0, save_image->farm.barn.GetLongestLivedSheepName());
-        QUEUE_RECORD_LABEL(sheep_name, SheepNameTile);
+        QUEUE_RECORD_LABEL(this->menu, transfer, sheep_name, SHEEP_NAME_TILE);
 
-        Fill2DGfxTilemapRect(&state->rows[row][SheepNameColumn],
-            SheepNameTile, sheep_name.TileWidth, 2, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][SHEEP_NAME_COLUMN],
+            SHEEP_NAME_TILE, sheep_name.TileWidth, 2, 0, 32);
         row += 2;
         DrawAnimalLifetime(save_image->farm.barn.GetLongestLivedSheepAge(), row);
         row += 3;
     }
 
     mine_depth_heading.DrawLabel(gText_Records_MineDepth);
-    QUEUE_RECORD_LABEL(mine_depth_heading, MineDepthTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, mine_depth_heading, MINE_DEPTH_TILE);
 
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
     below_ground_label.DrawLabel(gText_Records_BelowGround);
-    QUEUE_RECORD_LABEL(below_ground_label, BelowGroundTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, below_ground_label, BELOW_GROUND_TILE);
 
     floor_unit.DrawLabel(gText_Records_FloorUnit);
-    QUEUE_RECORD_LABEL(floor_unit, FloorUnitTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, floor_unit, FLOOR_UNIT_TILE);
 #elif defined(REGION_US)
     mine_depth_padding.DrawLabel(gText_Records_BelowGround);
-    QUEUE_RECORD_LABEL(mine_depth_padding, MineDepthPaddingTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, mine_depth_padding, MINE_DEPTH_PADDING_TILE);
 
     below_ground_label.DrawLabel(gText_Records_FloorUnit);
-    QUEUE_RECORD_LABEL(below_ground_label, BelowGroundTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, below_ground_label, BELOW_GROUND_TILE);
 #endif
     if (GetDeepestMineFloor(save_image->farmer) != 0) {
         Fill2DGfxTilemapRect(&state->rows[row][2],
-            MineDepthTile, mine_depth_heading.TileWidth, 2, 0, 32);
+            MINE_DEPTH_TILE, mine_depth_heading.TileWidth, 2, 0, 32);
         row += 2;
 #ifdef UNIFY_REGIONS
         u32 width = strlen(gText_Records_FloorUnit);
@@ -788,59 +690,57 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         u32 last_digit = 2 + 3 * MENU_DIGIT_WIDTH - 1;
         if (*gText_Records_BelowGround) {
             last_digit = width > 18 ? 9 : 27 - width;
-            Fill2DGfxTilemapRect(&state->rows[row][last_digit - 9], BelowGroundTile,
+            Fill2DGfxTilemapRect(&state->rows[row][last_digit - 9], BELOW_GROUND_TILE,
                 below_ground_label.TileWidth, 2, 0, 32);
         }
         DrawMenuDecimal(GetDeepestMineFloor(save_image->farmer),
-            &state->rows[row][last_digit], NumberTile, 0, 32);
+            &state->rows[row][last_digit], NUMBER_TILE, 0, 32);
         // Short units still use the full buffer stride between the two tile rows.
         for (u32 y = 0; y < 2; ++y) {
             Fill2DGfxTilemapRect(&state->rows[row + y][last_digit + 1],
-                FloorUnitTile + y * floor_unit.TileWidth, width, 1, 0, 32);
+                FLOOR_UNIT_TILE + y * floor_unit.TileWidth, width, 1, 0, 32);
         }
 #elif defined(REGION_JP)
         Fill2DGfxTilemapRect(&state->rows[row][16],
-            BelowGroundTile, below_ground_label.TileWidth, 2, 0, 32);
+            BELOW_GROUND_TILE, below_ground_label.TileWidth, 2, 0, 32);
         DrawMenuDecimal(GetDeepestMineFloor(save_image->farmer),
-            &state->rows[row][25], NumberTile, 0, 32);
-        Fill2DGfxTilemapRect(&state->rows[row][26], FloorUnitTile, floor_unit.TileWidth, 2, 0, 32);
+            &state->rows[row][25], NUMBER_TILE, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][26], FLOOR_UNIT_TILE, floor_unit.TileWidth, 2, 0, 32);
 #elif defined(REGION_US)
         DrawMenuDecimal(GetDeepestMineFloor(save_image->farmer),
-            &state->rows[row][4], NumberTile, 0, 32);
+            &state->rows[row][4], NUMBER_TILE, 0, 32);
         Fill2DGfxTilemapRect(&state->rows[row][5],
-            BelowGroundTile, below_ground_label.TileWidth, 2, 0, 32);
+            BELOW_GROUND_TILE, below_ground_label.TileWidth, 2, 0, 32);
 #endif
         row += 3;
     }
 
     moles_heading.DrawLabel(gText_Records_MolesWhacked);
-    QUEUE_RECORD_LABEL(moles_heading, MolesTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, moles_heading, MOLES_TILE);
 
 #ifdef UNIFY_REGIONS
     mole_count_suffix.DrawLabel(gText_Records_MoleCountSuffix);
-    QUEUE_RECORD_LABEL(mole_count_suffix, MoleCountSuffixTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, mole_count_suffix, MOLE_COUNT_SUFFIX_TILE);
 #elif defined(REGION_JP)
     mole_count_suffix.DrawLabel(gText_Records_FishUnit);
-    QUEUE_RECORD_LABEL(mole_count_suffix, MoleCountSuffixTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, mole_count_suffix, MOLE_COUNT_SUFFIX_TILE);
 #elif defined(REGION_US)
     mole_count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
-    QUEUE_RECORD_LABEL(mole_count_suffix, MoleCountSuffixTile);
+    QUEUE_RECORD_LABEL(this->menu, transfer, mole_count_suffix, MOLE_COUNT_SUFFIX_TILE);
 #endif
 
     if (GetFarmerMoleHitCount(save_image->farmer) != 0) {
-        Fill2DGfxTilemapRect(&state->rows[row][4], MolesTile, moles_heading.TileWidth, 2, 0, 32);
+        Fill2DGfxTilemapRect(&state->rows[row][4], MOLES_TILE, moles_heading.TileWidth, 2, 0, 32);
         AddMoleIcon(this, row * 8, ResolveIndexedResourceGroup(&actors, ANIMATION_FARM_MOLE_WAIT));
         row += 2;
-        DrawMenuDecimal(GetFarmerMoleHitCount(save_image->farmer), &state->rows[row][25], NumberTile, 0, 32);
+        DrawMenuDecimal(GetFarmerMoleHitCount(save_image->farmer), &state->rows[row][25], NUMBER_TILE, 0, 32);
         Fill2DGfxTilemapRect(&state->rows[row][26],
-            MoleCountSuffixTile, mole_count_suffix.TileWidth, 2, 0, 32);
+            MOLE_COUNT_SUFFIX_TILE, mole_count_suffix.TileWidth, 2, 0, 32);
         row += 3;
     }
 
     SetScrollBottomLimit(scroll.Get(), static_cast<i16>(row * 8));
 }
-
-#undef QUEUE_RECORD_LABEL
 
 #if defined(LANGUAGE_JP)
 void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
@@ -851,21 +751,21 @@ void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
         u32 days_part = days % 30;
         if (days_part != 0) {
             Fill2DGfxTilemapRect(&state.rows[row][26], 104, 2, 2, 0, 32);
-            DrawMenuDecimal(days_part, &state.rows[row][25], 0x120, 0, 32);
+            DrawMenuDecimal(days_part, &state.rows[row][25], NUMBER_TILE, 0, 32);
             column = 22;
         }
         u32 seasons = (days / 30) & 3;
         if (seasons != 0) {
             column -= 4;
             Fill2DGfxTilemapRect(&state.rows[row][column], 96, 4, 2, 0, 32);
-            DrawMenuDecimal(seasons, &state.rows[row][column - 1], 0x120, 0, 32);
+            DrawMenuDecimal(seasons, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
             column -= 2;
         }
         u32 years = days / 120;
         if (years != 0) {
             column -= 2;
             Fill2DGfxTilemapRect(&state.rows[row][column], 92, 2, 2, 0, 32);
-            DrawMenuDecimal(years, &state.rows[row][column - 1], 0x120, 0, 32);
+            DrawMenuDecimal(years, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
         }
     }
 }
@@ -878,14 +778,14 @@ void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
         u32 days_part = days % 30;
         if (days_part != 0) {
             Fill2DGfxTilemapRect(&state.rows[row][26], 136, 2, 2, 0, 32);
-            DrawMenuDecimal(days_part, &state.rows[row][25], 0x120, 0, 32);
+            DrawMenuDecimal(days_part, &state.rows[row][25], NUMBER_TILE, 0, 32);
             column = 22;
         }
         u32 seasons = (days / 30) & 3;
         if (seasons != 0) {
             column -= 4;
             Fill2DGfxTilemapRect(&state.rows[row][column], 132, 2, 2, 0, 32);
-            DrawMenuDecimal(seasons, &state.rows[row][column - 1], 0x120, 0, 32);
+            DrawMenuDecimal(seasons, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
             column -= 6;
         }
         // The overseas year field displays the season count again.
@@ -893,7 +793,7 @@ void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
         if (years != 0) {
             column -= 6;
             Fill2DGfxTilemapRect(&state.rows[row][column], 120, 6, 2, 0, 32);
-            DrawMenuDecimal(seasons, &state.rows[row][column - 1], 0x120, 0, 32);
+            DrawMenuDecimal(seasons, &state.rows[row][column - 1], NUMBER_TILE, 0, 32);
         }
     }
 }

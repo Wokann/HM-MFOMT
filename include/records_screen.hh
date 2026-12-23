@@ -92,6 +92,12 @@ struct RecordsScreenCore : ScrollMenu {
 };
 
 struct RecordsScreenPage : ScrollMenuPage {
+    enum {
+        LABEL_TILE = 56,
+        NUMBER_TILE = 288,
+        TEXT_TILE = 384,
+    };
+
     RecordsScreenPage(ScrollMenu * menu, GameStateSaveImage * image,
         u32 rows, char const * title);
     virtual ~RecordsScreenPage();
@@ -123,86 +129,214 @@ struct FishingRecordsPage : RecordsScreenPage {
     FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual u32 Draw();
 
-    UiTextTileBuffer<4> name_heading;
+    enum {
+        NAME_HEADING_WIDTH = 4,
 #if defined(LANGUAGE_JP)
-    UiTextTileBuffer<10> maximum_size_heading;
-    UiTextTileBuffer<4> results_heading;
-    UiTextTileBuffer<2> fish_unit;
+        MAXIMUM_SIZE_HEADING_WIDTH = 10,
+        RESULTS_HEADING_WIDTH = 4,
+        FISH_UNIT_WIDTH = 2,
 #elif defined(LANGUAGE_US)
-    UiTextTileBuffer<12> maximum_size_heading;
-    UiTextTileBuffer<8> results_heading;
-    UiTextTileBuffer<4> fish_unit;
+        MAXIMUM_SIZE_HEADING_WIDTH = 12,
+        RESULTS_HEADING_WIDTH = 8,
+        FISH_UNIT_WIDTH = 4,
 #endif
-    UiTextTileBuffer<2> meter_unit;
-    UiTextTileBuffer<4> centimeter_unit;
-    UiTextTileBuffer<2> count_suffix;
+        METER_UNIT_WIDTH = 2,
+        CENTIMETER_UNIT_WIDTH = 4,
+        COUNT_SUFFIX_WIDTH = 2,
+    };
+
+    enum {
+        MAXIMUM_SIZE_TILE = LABEL_TILE + 2 * NAME_HEADING_WIDTH,
+        RESULTS_TILE = MAXIMUM_SIZE_TILE + 2 * MAXIMUM_SIZE_HEADING_WIDTH,
+        FISH_UNIT_TILE = RESULTS_TILE + 2 * RESULTS_HEADING_WIDTH,
+        METER_UNIT_TILE = FISH_UNIT_TILE + 2 * FISH_UNIT_WIDTH,
+        CENTIMETER_UNIT_TILE = METER_UNIT_TILE + 2 * METER_UNIT_WIDTH,
+        COUNT_SUFFIX_TILE = CENTIMETER_UNIT_TILE + 2 * CENTIMETER_UNIT_WIDTH,
+        FISH_UNIT_COLUMN = 26,
+        NAME_COLUMN_WIDTH = 17,
+    };
+
+    UiTextTileBuffer<NAME_HEADING_WIDTH> name_heading;
+    UiTextTileBuffer<MAXIMUM_SIZE_HEADING_WIDTH> maximum_size_heading;
+    UiTextTileBuffer<RESULTS_HEADING_WIDTH> results_heading;
+    UiTextTileBuffer<FISH_UNIT_WIDTH> fish_unit;
+    UiTextTileBuffer<METER_UNIT_WIDTH> meter_unit;
+    UiTextTileBuffer<CENTIMETER_UNIT_WIDTH> centimeter_unit;
+    UiTextTileBuffer<COUNT_SUFFIX_WIDTH> count_suffix;
 };
+
+static inline void SetRecordLabelTransfer(DmaTransferDescriptor & transfer, void const * src, void * dst, u32 size)
+{
+    transfer.SetCopy(src, dst, size);
+}
+
+// Reuse one descriptor. Stage the queue pointer after the size calculation
+// to preserve the order of the DMA arguments.
+#define QUEUE_RECORD_LABEL(owner, descriptor, label, tile) \
+    { \
+        HardwareDmaQueue * queue = GetHardwareDmaQueue(&(owner)->state); \
+        u32 const size = (label).TileBytes(); \
+        HardwareDmaQueue * target = queue; \
+        SetRecordLabelTransfer(descriptor, (label).TileData(), BG_VRAM_TILES[tile], size); \
+        InsertDmaDescriptor(target, descriptor); \
+    }
 
 struct OtherRecordsPage : RecordsScreenPage {
     OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual u32 Draw();
     void DrawAnimalLifetime(u32 days, u32 row);
-    UiTextTileBuffer<26> mini_game_heading;
+
+    enum {
+        MINI_GAME_HEADING_WIDTH = 26,
 #if defined(LANGUAGE_JP)
-    UiTextTileBuffer<4> harvest_label;
-    UiTextTileBuffer<8> animal_care_label;
-    UiTextTileBuffer<6> watering_label;
-    UiTextTileBuffer<10> frisbee_label;
+        HARVEST_LABEL_WIDTH = 4,
+        ANIMAL_CARE_LABEL_WIDTH = 8,
+        WATERING_LABEL_WIDTH = 6,
+        FRISBEE_LABEL_WIDTH = 10,
 #elif defined(LANGUAGE_US)
-    UiTextTileBuffer<8> harvest_label;
-    UiTextTileBuffer<16> animal_care_label;
-    UiTextTileBuffer<8> watering_label;
-    UiTextTileBuffer<8> frisbee_label;
+        HARVEST_LABEL_WIDTH = 8,
+        ANIMAL_CARE_LABEL_WIDTH = 16,
+        WATERING_LABEL_WIDTH = 8,
+        FRISBEE_LABEL_WIDTH = 8,
 #endif
-    UiTextTileBuffer<2> count_suffix;
-    UiTextTileBuffer<2> meter_unit;
-    UiTextTileBuffer<4> centimeter_unit;
+        COUNT_SUFFIX_WIDTH = 2,
+        METER_UNIT_WIDTH = 2,
+        CENTIMETER_UNIT_WIDTH = 4,
 #if defined(LANGUAGE_JP)
-    UiTextTileBuffer<2> seconds_unit;
+        SECONDS_UNIT_WIDTH = 2,
 #elif defined(LANGUAGE_US)
-    UiTextTileBuffer<4> seconds_unit;
+        SECONDS_UNIT_WIDTH = 4,
 #endif
-    UiTextTileBuffer<26> income_expenses_heading;
+        INCOME_EXPENSES_HEADING_WIDTH = 26,
 #if defined(LANGUAGE_JP)
-    UiTextTileBuffer<8> highest_amount_label;
+        HIGHEST_AMOUNT_LABEL_WIDTH = 8,
 #elif defined(LANGUAGE_US)
-    UiTextTileBuffer<14> highest_amount_label;
+        HIGHEST_AMOUNT_LABEL_WIDTH = 14,
 #endif
-    UiTextTileBuffer<8> income_label;
-    UiTextTileBuffer<8> expense_label;
-    UiTextTileBuffer<2> gold_unit;
-    UiTextTileBuffer<26> longest_lived_animal_heading;
+        INCOME_LABEL_WIDTH = 8,
+        EXPENSE_LABEL_WIDTH = 8,
+        GOLD_UNIT_WIDTH = 2,
+        LONGEST_LIVED_ANIMAL_HEADING_WIDTH = 26,
 #if defined(LANGUAGE_JP)
-    UiTextTileBuffer<2> chicken_label;
-    UiTextTileBuffer<2> cow_label;
-    UiTextTileBuffer<2> sheep_label;
-    UiTextTileBuffer<2> year_unit;
-    UiTextTileBuffer<4> month_unit;
+        CHICKEN_LABEL_WIDTH = 2,
+        COW_LABEL_WIDTH = 2,
+        SHEEP_LABEL_WIDTH = 2,
+        YEAR_UNIT_WIDTH = 2,
+        MONTH_UNIT_WIDTH = 4,
 #elif defined(LANGUAGE_US)
-    UiTextTileBuffer<8> chicken_label;
-    UiTextTileBuffer<4> cow_label;
-    UiTextTileBuffer<6> sheep_label;
-    UiTextTileBuffer<6> year_unit;
-    UiTextTileBuffer<2> month_unit;
+        CHICKEN_LABEL_WIDTH = 8,
+        COW_LABEL_WIDTH = 4,
+        SHEEP_LABEL_WIDTH = 6,
+        YEAR_UNIT_WIDTH = 6,
+        MONTH_UNIT_WIDTH = 2,
 #endif
-    UiTextTileBuffer<2> day_unit;
-    UiTextTileBuffer<26> mine_depth_heading;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
-    UiTextTileBuffer<4> below_ground_label;
+        DAY_UNIT_WIDTH = 2,
+        MINE_DEPTH_HEADING_WIDTH = 26,
 #ifdef UNIFY_REGIONS
-    UiTextTileBuffer<20> floor_unit;
-#else
-    UiTextTileBuffer<2> floor_unit;
-#endif
+        BELOW_GROUND_LABEL_WIDTH = 4,
+        FLOOR_UNIT_WIDTH = 20,
+#elif defined(REGION_JP)
+        BELOW_GROUND_LABEL_WIDTH = 4,
+        FLOOR_UNIT_WIDTH = 2,
 #elif defined(REGION_US)
-    UiTextTileBuffer<4> mine_depth_padding;
-    UiTextTileBuffer<20> below_ground_label;
+        MINE_DEPTH_PADDING_WIDTH = 4,
+        BELOW_GROUND_LABEL_WIDTH = 20,
 #endif
-    UiTextTileBuffer<24> moles_heading;
-    UiTextTileBuffer<2> mole_count_suffix;
-    UiTextTileBuffer<12> chicken_name;
-    UiTextTileBuffer<12> cow_name;
-    UiTextTileBuffer<12> sheep_name;
+        MOLES_HEADING_WIDTH = 24,
+        MOLE_COUNT_SUFFIX_WIDTH = 2,
+        CHICKEN_NAME_WIDTH = 12,
+        COW_NAME_WIDTH = 12,
+        SHEEP_NAME_WIDTH = 12,
+    };
+
+    enum {
+        COUNT_SUFFIX_TILE = LABEL_TILE,
+        METER_UNIT_TILE = COUNT_SUFFIX_TILE + 2 * COUNT_SUFFIX_WIDTH,
+        CENTIMETER_UNIT_TILE = METER_UNIT_TILE + 2 * METER_UNIT_WIDTH,
+        SECONDS_UNIT_TILE = CENTIMETER_UNIT_TILE + 2 * CENTIMETER_UNIT_WIDTH,
+        GOLD_UNIT_TILE = SECONDS_UNIT_TILE + 2 * SECONDS_UNIT_WIDTH,
+        CHICKEN_TILE = GOLD_UNIT_TILE + 2 * GOLD_UNIT_WIDTH,
+        COW_TILE = CHICKEN_TILE + 2 * CHICKEN_LABEL_WIDTH,
+        SHEEP_TILE = COW_TILE + 2 * COW_LABEL_WIDTH,
+        YEAR_UNIT_TILE = SHEEP_TILE + 2 * SHEEP_LABEL_WIDTH,
+        MONTH_UNIT_TILE = YEAR_UNIT_TILE + 2 * YEAR_UNIT_WIDTH,
+        DAY_UNIT_TILE = MONTH_UNIT_TILE + 2 * MONTH_UNIT_WIDTH,
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+        BELOW_GROUND_TILE = DAY_UNIT_TILE + 2 * DAY_UNIT_WIDTH,
+        FLOOR_UNIT_TILE = BELOW_GROUND_TILE + 2 * BELOW_GROUND_LABEL_WIDTH,
+        MOLE_COUNT_SUFFIX_TILE = FLOOR_UNIT_TILE + 2 * FLOOR_UNIT_WIDTH,
+#elif defined(REGION_US)
+        MINE_DEPTH_PADDING_TILE = DAY_UNIT_TILE + 2 * DAY_UNIT_WIDTH,
+        BELOW_GROUND_TILE = MINE_DEPTH_PADDING_TILE + 2 * MINE_DEPTH_PADDING_WIDTH,
+        MOLE_COUNT_SUFFIX_TILE = BELOW_GROUND_TILE + 2 * BELOW_GROUND_LABEL_WIDTH,
+#endif
+        HARVEST_TILE = TEXT_TILE + 2 * MINI_GAME_HEADING_WIDTH + 24,
+        ANIMAL_CARE_TILE = HARVEST_TILE + 2 * HARVEST_LABEL_WIDTH,
+        WATERING_TILE = ANIMAL_CARE_TILE + 2 * ANIMAL_CARE_LABEL_WIDTH,
+        FRISBEE_TILE = WATERING_TILE + 2 * WATERING_LABEL_WIDTH,
+#if defined(LANGUAGE_JP)
+        INCOME_EXPENSES_TILE = FRISBEE_TILE + 2 * FRISBEE_LABEL_WIDTH + 20,
+#elif defined(LANGUAGE_US)
+        INCOME_EXPENSES_TILE = FRISBEE_TILE + 2 * FRISBEE_LABEL_WIDTH,
+#endif
+        HIGHEST_AMOUNT_TILE = INCOME_EXPENSES_TILE + 2 * INCOME_EXPENSES_HEADING_WIDTH,
+        INCOME_TILE = HIGHEST_AMOUNT_TILE + 2 * HIGHEST_AMOUNT_LABEL_WIDTH,
+        EXPENSE_TILE = INCOME_TILE + 2 * INCOME_LABEL_WIDTH,
+        LONGEST_LIVED_ANIMAL_TILE = EXPENSE_TILE + 2 * EXPENSE_LABEL_WIDTH,
+        MINE_DEPTH_TILE = LONGEST_LIVED_ANIMAL_TILE + 2 * LONGEST_LIVED_ANIMAL_HEADING_WIDTH,
+        MOLES_TILE = MINE_DEPTH_TILE + 2 * MINE_DEPTH_HEADING_WIDTH,
+        CHICKEN_NAME_TILE = MOLES_TILE + 2 * MOLES_HEADING_WIDTH,
+        COW_NAME_TILE = CHICKEN_NAME_TILE + 2 * CHICKEN_NAME_WIDTH,
+        SHEEP_NAME_TILE = COW_NAME_TILE + 2 * COW_NAME_WIDTH,
+#if defined(LANGUAGE_JP)
+        CHICKEN_NAME_COLUMN = 8,
+        COW_NAME_COLUMN = 8,
+        SHEEP_NAME_COLUMN = 8,
+#elif defined(LANGUAGE_US)
+        CHICKEN_NAME_COLUMN = 4 + CHICKEN_LABEL_WIDTH,
+        COW_NAME_COLUMN = 4 + COW_LABEL_WIDTH,
+        SHEEP_NAME_COLUMN = 4 + SHEEP_LABEL_WIDTH,
+#endif
+        DAILY_LABEL_COLUMN = 4 + DAY_UNIT_WIDTH,
+        DAILY_AMOUNT_COLUMN = DAILY_LABEL_COLUMN + EXPENSE_LABEL_WIDTH,
+        SEASONAL_LABEL_COLUMN = 4 + MONTH_UNIT_WIDTH,
+        SEASONAL_AMOUNT_COLUMN = SEASONAL_LABEL_COLUMN + EXPENSE_LABEL_WIDTH,
+    };
+
+    UiTextTileBuffer<MINI_GAME_HEADING_WIDTH> mini_game_heading;
+    UiTextTileBuffer<HARVEST_LABEL_WIDTH> harvest_label;
+    UiTextTileBuffer<ANIMAL_CARE_LABEL_WIDTH> animal_care_label;
+    UiTextTileBuffer<WATERING_LABEL_WIDTH> watering_label;
+    UiTextTileBuffer<FRISBEE_LABEL_WIDTH> frisbee_label;
+    UiTextTileBuffer<COUNT_SUFFIX_WIDTH> count_suffix;
+    UiTextTileBuffer<METER_UNIT_WIDTH> meter_unit;
+    UiTextTileBuffer<CENTIMETER_UNIT_WIDTH> centimeter_unit;
+    UiTextTileBuffer<SECONDS_UNIT_WIDTH> seconds_unit;
+    UiTextTileBuffer<INCOME_EXPENSES_HEADING_WIDTH> income_expenses_heading;
+    UiTextTileBuffer<HIGHEST_AMOUNT_LABEL_WIDTH> highest_amount_label;
+    UiTextTileBuffer<INCOME_LABEL_WIDTH> income_label;
+    UiTextTileBuffer<EXPENSE_LABEL_WIDTH> expense_label;
+    UiTextTileBuffer<GOLD_UNIT_WIDTH> gold_unit;
+    UiTextTileBuffer<LONGEST_LIVED_ANIMAL_HEADING_WIDTH> longest_lived_animal_heading;
+    UiTextTileBuffer<CHICKEN_LABEL_WIDTH> chicken_label;
+    UiTextTileBuffer<COW_LABEL_WIDTH> cow_label;
+    UiTextTileBuffer<SHEEP_LABEL_WIDTH> sheep_label;
+    UiTextTileBuffer<YEAR_UNIT_WIDTH> year_unit;
+    UiTextTileBuffer<MONTH_UNIT_WIDTH> month_unit;
+    UiTextTileBuffer<DAY_UNIT_WIDTH> day_unit;
+    UiTextTileBuffer<MINE_DEPTH_HEADING_WIDTH> mine_depth_heading;
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+    UiTextTileBuffer<BELOW_GROUND_LABEL_WIDTH> below_ground_label;
+    UiTextTileBuffer<FLOOR_UNIT_WIDTH> floor_unit;
+#elif defined(REGION_US)
+    UiTextTileBuffer<MINE_DEPTH_PADDING_WIDTH> mine_depth_padding;
+    UiTextTileBuffer<BELOW_GROUND_LABEL_WIDTH> below_ground_label;
+#endif
+    UiTextTileBuffer<MOLES_HEADING_WIDTH> moles_heading;
+    UiTextTileBuffer<MOLE_COUNT_SUFFIX_WIDTH> mole_count_suffix;
+    UiTextTileBuffer<CHICKEN_NAME_WIDTH> chicken_name;
+    UiTextTileBuffer<COW_NAME_WIDTH> cow_name;
+    UiTextTileBuffer<SHEEP_NAME_WIDTH> sheep_name;
 };
 
 struct RecordsScreenTaskResourcePair
