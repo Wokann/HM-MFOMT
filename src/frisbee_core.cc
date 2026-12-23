@@ -62,8 +62,10 @@ extern u8 const gFrisbeeThrowPassedRollOutcomes[12][11] ALIGN(1) = {
 };
 
 // Both native resource-selection readers load these IDs with LDRH.
-extern u16 const gFrisbeeContestantPaletteResourceIds[] ALIGN(2) = {
-    0x0659, 0x0665, 0x0671,
+extern u16 const gFrisbeeContestMarkerAnimations[] ALIGN(2) = {
+    ANIMATION_FRISBEE_CONTEST_MARKER_0_UP,
+    ANIMATION_FRISBEE_CONTEST_MARKER_1_UP,
+    ANIMATION_FRISBEE_CONTEST_MARKER_2_UP,
 };
 
 extern u8 const gAnimalFestivalRewardChanceWeights[] ALIGN(1) = {
@@ -109,12 +111,14 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       common_archive(&gCommonIndexedResourceArchive),
       good_banner_archive(&gFrisbeeGoodBannerArchive), dust_puff_archive(&gMinigameDustPuffArchive),
       emotion_bubble_archive(&gCharacterEmotionBubbleArchive),
-      sprite_200(&actor_archive, 142), sprite_238(&actor_archive, 863),
-      sprite_270(&interface_archive, 0), sprite_2A8(&direction_arrow_archive, 0),
-      sprite_2E0(&actor_archive, ANIMATION_SHADOW_SMALL_ANIMAL), sprite_318(&common_archive, 204),
-      sprite_350(&dust_puff_archive, 1), sprite_388(&dust_puff_archive, 2),
-      sprite_3C0(&actor_archive, 1637), sprite_3F8(&emotion_bubble_archive, 2),
-      sprite_430(&common_archive, 170),
+      player_sprite(&actor_archive, ANIMATION_PLAYER_FRISBEE_INITIAL),
+      dog_sprite(&actor_archive, ANIMATION_FARM_DOG_IDLE_RIGHT),
+      interface_sprite(&interface_archive, 0), direction_arrow_sprite(&direction_arrow_archive, 0),
+      shadow_sprite(&actor_archive, ANIMATION_SHADOW_SMALL_ANIMAL), disc_sprite(&common_archive, 204),
+      dog_dust_sprite(&dust_puff_archive, 1), disc_landing_sprite(&dust_puff_archive, 2),
+      contest_marker_sprite(&actor_archive, ANIMATION_FRISBEE_CONTEST_MARKER_1_UP),
+      emotion_bubble_sprite(&emotion_bubble_archive, 2),
+      reward_sprite(&common_archive, 170),
       tiles_468(4), palette_470(), interface_sprite_tiles(7), interface_sprite_palette(),
       tiles_488(3), palette_490(), tiles_498(6), palette_4A0(),
       tiles_4A8(2), palette_4B0(), tiles_4B8(2), palette_4C0(),
@@ -158,7 +162,7 @@ SceneTransitionOwner FrisbeeCore::Run()
     HardwareBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
     LoadFrisbeeBackground(this);
     InitializeFrisbeeInterfaceResources(this);
-    previous_dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
+    previous_dog_animation_id = ANIMATION_FARM_DOG_IDLE_RIGHT;
     music_player_0.Start(AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME);
 
     round_phase = FRISBEE_ROUND_OPEN;
@@ -188,7 +192,7 @@ SceneTransitionOwner FrisbeeCore::Run()
             dog_y = 80 << 16;
             throw_outcome = FRISBEE_THROW_NONE;
             dog_movement_flags = 0;
-            dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
+            dog_animation_id = ANIMATION_FARM_DOG_IDLE_RIGHT;
             course_scroll_x = 0;
             power_gauge_cursor_y = 143;
             best_distance = 0;
@@ -199,7 +203,7 @@ SceneTransitionOwner FrisbeeCore::Run()
                 UpdatePowerGauge(128);
                 round_phase = FRISBEE_ROUND_WAIT_FOR_INITIAL_FADE;
             }
-            sprite_318.visible = 0;
+            disc_sprite.visible = 0;
             disc_landing_effect_started = 0;
             round_action_phase = FRISBEE_ACTION_LOAD_IDLE;
             disc_phase = FRISBEE_DISC_REST;
@@ -404,7 +408,7 @@ SceneTransitionOwner FrisbeeCore::Run()
 
         case FRISBEE_ROUND_FOUND_ITEM:
             if (dialogue_phase == FRISBEE_DIALOGUE_FINISHED) {
-                sprite_430.visible = 0;
+                reward_sprite.visible = 0;
                 dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
                 round_phase = FRISBEE_ROUND_RECORD_THROW;
             }
@@ -721,17 +725,17 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
     switch (core->round_action_phase)
     {
         case FRISBEE_ACTION_LOAD_IDLE:
-            ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x8A);
+            ResolveIndexedResourceHandle(&core->player_sprite.resource, ANIMATION_PLAYER_FRISBEE_READY);
             core->round_action_phase++;
             break;
         case FRISBEE_ACTION_READY:
-            ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x8A);
+            ResolveIndexedResourceHandle(&core->player_sprite.resource, ANIMATION_PLAYER_FRISBEE_READY);
             break;
         case FRISBEE_ACTION_START_GAUGE:
             core->power_gauge_velocity = 0x4000;
             core->power_gauge_acceleration = 0x1000;
             core->power_gauge_sweep_count = 0;
-            ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x92);
+            ResolveIndexedResourceHandle(&core->player_sprite.resource, ANIMATION_PLAYER_FRISBEE_WINDUP);
             core->round_action_phase++;
             break;
         case FRISBEE_ACTION_SWEEP_GAUGE:
@@ -777,15 +781,15 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             }
             break;
         case FRISBEE_ACTION_WAIT_FOR_WINDUP:
-            if (core->sprite_200.animation_update.flags.wrapped)
+            if (core->player_sprite.animation_update.flags.wrapped)
             {
-                ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x96);
+                ResolveIndexedResourceHandle(&core->player_sprite.resource, ANIMATION_PLAYER_FRISBEE_THROW);
                 core->throw_animation_groups = 0;
                 core->round_action_phase++;
             }
             break;
         case FRISBEE_ACTION_RELEASE:
-            if (core->sprite_200.animation_update.flags.group_changed)
+            if (core->player_sprite.animation_update.flags.group_changed)
             {
                 if (++core->throw_animation_groups == 3)
                 {
@@ -868,12 +872,12 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     core->music_player_2.Start(AUDIO_SFX_DOCTOR_EXAMINATION);
                     core->disc_flight_progress = 0;
                     core->disc_phase = FRISBEE_DISC_FLYING;
-                    core->sprite_318.visible = 1;
+                    core->disc_sprite.visible = 1;
                 }
             }
-            if (core->sprite_200.animation_update.flags.wrapped)
+            if (core->player_sprite.animation_update.flags.wrapped)
             {
-                ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x195);
+                ResolveIndexedResourceHandle(&core->player_sprite.resource, ANIMATION_PLAYER_IDLE_EMPTY_HANDED_RIGHT);
                 core->round_action_phase++;
             }
             break;
@@ -909,7 +913,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     core->disc_y = 0x500000;
                     if (core->disc_landing_effect_started == 0)
                     {
-                        core->sprite_388.visible = 1;
+                        core->disc_landing_sprite.visible = 1;
                         core->disc_landing_effect_started = 1;
                     }
                 }
@@ -923,7 +927,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             }
             break;
         case FRISBEE_DISC_REST:
-            ResolveIndexedResourceHandle(&core->sprite_318.resource, 0xCC);
+            ResolveIndexedResourceHandle(&core->disc_sprite.resource, 0xCC);
             break;
         case FRISBEE_DISC_CARRIED:
         {
@@ -933,33 +937,33 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             anim = 0xBC;
             switch (core->dog_animation_id)
             {
-                case 0x370:
+                case ANIMATION_FARM_DOG_STATIONARY_5:
                     anim = 0xBC;
                     break;
-                case 0x373:
+                case ANIMATION_FARM_DOG_STATIONARY_5_RIGHT:
                     anim = 0xBF;
                     break;
-                case 0x363:
+                case ANIMATION_FARM_DOG_WALK_RIGHT:
                     anim = 0xB3;
                     break;
-                case 0x38B:
+                case ANIMATION_FARM_DOG_FRISBEE_JUMP_RISE_RIGHT:
                     anim = 0xC3;
                     break;
-                case 0x38F:
+                case ANIMATION_FARM_DOG_FRISBEE_JUMP_APEX_RIGHT:
                     anim = 0xC7;
                     break;
-                case 0x393:
+                case ANIMATION_FARM_DOG_FRISBEE_JUMP_FALL_RIGHT:
                     anim = 0xCB;
                     break;
             }
-            ResolveIndexedResourceHandle(&core->sprite_318.resource, anim);
+            ResolveIndexedResourceHandle(&core->disc_sprite.resource, anim);
             break;
         }
     }
     if (core->previous_dog_animation_id !=
         core->dog_animation_id)
     {
-        ResolveIndexedResourceHandle(&core->sprite_238.resource, core->dog_animation_id);
+        ResolveIndexedResourceHandle(&core->dog_sprite.resource, core->dog_animation_id);
         core->previous_dog_animation_id = core->dog_animation_id;
     }
     if (core->dog_movement_flags & 1)
@@ -995,11 +999,11 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
         {
             core->best_distance = (core->throw_distance >> 16);
         }
-        core->sprite_350.visible = 1;
+        core->dog_dust_sprite.visible = 1;
     }
     else
     {
-        core->sprite_350.visible = 0;
+        core->dog_dust_sprite.visible = 0;
     }
     switch (core->dog_action_phase)
     {
@@ -1015,7 +1019,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     core->dog_action_phase = FRISBEE_DOG_WAIT_FOR_DISC;
                     break;
                 case FRISBEE_THROW_REFUSED:
-                    core->dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
+                    core->dog_animation_id = ANIMATION_FARM_DOG_IDLE_RIGHT;
                     core->dog_movement_flags = 0;
                     core->dog_action_timer = 60;
                     core->dog_action_phase = FRISBEE_DOG_WAIT_FOR_REACTION;
@@ -1030,7 +1034,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             if (core->disc_x - 0x100000 >
                 core->dog_x)
             {
-                core->dog_animation_id = 0x367;
+                core->dog_animation_id = ANIMATION_FARM_DOG_RUN_RIGHT;
                 core->dog_speed = 0;
                 core->dog_movement_flags = 3;
                 switch (core->throw_outcome)
@@ -1085,7 +1089,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 core->dog_speed = core->dog_target_speed >> 1;
                 core->dog_action_timer = 60;
                 core->dog_movement_flags = 0;
-                core->dog_animation_id = 0x363;
+                core->dog_animation_id = ANIMATION_FARM_DOG_WALK_RIGHT;
                 core->disc_phase = FRISBEE_DISC_CARRIED;
                 core->dog_action_phase = FRISBEE_DOG_CARRY_DISC;
             }
@@ -1102,7 +1106,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 core->dog_speed;
             if (--core->dog_action_timer < 0)
             {
-                core->dog_animation_id = 0x373;
+                core->dog_animation_id = ANIMATION_FARM_DOG_STATIONARY_5_RIGHT;
                 core->dog_action_phase = FRISBEE_DOG_FINISH;
             }
             break;
@@ -1141,12 +1145,12 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     core->dog_speed = core->dog_target_speed >> 1;
                     core->dog_action_timer = 60;
                     core->dog_movement_flags = 0;
-                    core->dog_animation_id = 0x363;
+                    core->dog_animation_id = ANIMATION_FARM_DOG_WALK_RIGHT;
                     core->dog_action_phase = FRISBEE_DOG_CARRY_DISC;
                 }
                 else
                 {
-                    core->dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
+                    core->dog_animation_id = ANIMATION_FARM_DOG_IDLE_RIGHT;
                     core->dog_movement_flags = 0;
                     core->dog_action_timer = 60;
                     core->dog_action_phase = FRISBEE_DOG_HOLD_MISS;
@@ -1154,16 +1158,16 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             }
             else if (v > 0x8000)
             {
-                core->dog_animation_id = 0x38B;
+                core->dog_animation_id = ANIMATION_FARM_DOG_FRISBEE_JUMP_RISE_RIGHT;
             }
             else if (v < -0x8000)
             {
-                core->dog_animation_id = 0x393;
+                core->dog_animation_id = ANIMATION_FARM_DOG_FRISBEE_JUMP_FALL_RIGHT;
             }
             else
             {
                 core->dog_movement_flags &= 0xFFFD;
-                core->dog_animation_id = 0x38F;
+                core->dog_animation_id = ANIMATION_FARM_DOG_FRISBEE_JUMP_APEX_RIGHT;
                 if (core->throw_outcome == FRISBEE_THROW_JUMP_CATCH)
                 {
                     core->disc_phase = FRISBEE_DISC_CARRIED;
@@ -1176,14 +1180,14 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             {
                 if (core->dog_speed == 0)
                 {
-                    core->dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
+                    core->dog_animation_id = ANIMATION_FARM_DOG_IDLE_RIGHT;
                     core->dog_movement_flags = 0;
                     core->dog_action_timer = 60;
                     core->dog_action_phase = FRISBEE_DOG_WAIT_FOR_REACTION;
                 }
                 else
                 {
-                    core->dog_animation_id = 0x363;
+                    core->dog_animation_id = ANIMATION_FARM_DOG_WALK_RIGHT;
                     core->dog_target_speed -=
                         core->dog_initial_target_speed >> 6;
                     if (core->dog_target_speed < 0)
@@ -1214,8 +1218,8 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     core->dog_action_timer = 30;
                     core->dog_animation_id = ANIMATION_FARM_DOG_IDLE;
                     core->dog_action_phase = FRISBEE_DOG_SHOW_SEARCH_CUE;
-                    ResolveIndexedResourceHandle(&core->sprite_3F8.resource, 2);
-                    core->sprite_3F8.visible = 1;
+                    ResolveIndexedResourceHandle(&core->emotion_bubble_sprite.resource, 2);
+                    core->emotion_bubble_sprite.visible = 1;
                 }
             }
             break;
@@ -1237,7 +1241,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     core->dog_action_timer = 15;
                 }
                 core->dog_movement_flags = 0;
-                core->dog_animation_id = 0x363;
+                core->dog_animation_id = ANIMATION_FARM_DOG_WALK_RIGHT;
                 core->dog_action_phase = FRISBEE_DOG_SLOW_AFTER_MISS;
             }
             else
@@ -1254,7 +1258,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             if (--core->dog_action_timer < 0)
             {
                 core->dog_action_timer = 60;
-                core->dog_animation_id = 0x36B;
+                core->dog_animation_id = ANIMATION_FARM_DOG_PICK_UP_BALL_RIGHT;
                 core->dog_action_phase = FRISBEE_DOG_HOLD_MISS;
             }
             break;
@@ -1279,7 +1283,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
         case FRISBEE_DOG_SHOW_SEARCH_CUE:
             if (--core->dog_action_timer < 0)
             {
-                core->sprite_3F8.visible = 0;
+                core->emotion_bubble_sprite.visible = 0;
                 core->dog_action_timer = 30;
                 core->dog_animation_id = ANIMATION_FARM_DOG_IDLE;
                 core->dog_action_phase = FRISBEE_DOG_WAIT_TO_SEARCH;
@@ -1289,7 +1293,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             if (--core->dog_action_timer < 0)
             {
                 core->dog_action_timer = 60;
-                core->dog_animation_id = 0x368;
+                core->dog_animation_id = ANIMATION_FARM_DOG_PICK_UP_BALL;
                 core->dog_action_phase = FRISBEE_DOG_SEARCH;
             }
             break;
@@ -1307,7 +1311,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     i32 weight_index = 0;
                     u8 const * weights = gAnimalFestivalRewardChanceWeights;
                     void * reward_slot = article_storage;
-                    IndexedResourceResult * resolved_entries = &core->sprite_430.resource.resolved_resource;
+                    IndexedResourceResult * resolved_entries = &core->reward_sprite.resource.resolved_resource;
                     // Keep the palette address live separately from the resolved entry list.
                     do
                     {
@@ -1339,7 +1343,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     i32 article_id = gAnimalFestivalRewardArticleIds[reward_index];
                     core->text_variables.article_id = article_id;
                     core->save->farmer.rucksack.AddAmountOfArticle(article_id, 1);
-                    IndexedResourceHandle * reward_handle = &core->sprite_430.resource;
+                    IndexedResourceHandle * reward_handle = &core->reward_sprite.resource;
                     new (InPlace, reward_slot) Article(article_id);
                     Article const * article = static_cast<Article *>(reward_slot);
                     ResolveIndexedResourceHandle(reward_handle, article->GetIconId());
@@ -1375,7 +1379,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                         transfer.SetCopy(source, OBJ_VRAM_TILES[slot_index], byte_count);
                         AppendFrisbeeDmaTransfer(active_queue, descriptor);
                     }
-                    core->sprite_430.visible = 1;
+                    core->reward_sprite.visible = 1;
                 }
                 else
                 {
@@ -1406,27 +1410,27 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             core->course_scroll_x = dog_position - 128;
         }
     }
-    core->sprite_200.animation_update = UpdateIndexedResourceHandle(&core->sprite_200.resource);
-    core->sprite_238.animation_update = UpdateIndexedResourceHandle(&core->sprite_238.resource);
-    if (core->sprite_318.visible == 1)
+    core->player_sprite.animation_update = UpdateIndexedResourceHandle(&core->player_sprite.resource);
+    core->dog_sprite.animation_update = UpdateIndexedResourceHandle(&core->dog_sprite.resource);
+    if (core->disc_sprite.visible == 1)
     {
-        core->sprite_318.animation_update = UpdateIndexedResourceHandle(&core->sprite_318.resource);
+        core->disc_sprite.animation_update = UpdateIndexedResourceHandle(&core->disc_sprite.resource);
     }
-    if (core->sprite_350.visible == 1)
+    if (core->dog_dust_sprite.visible == 1)
     {
-        core->sprite_350.animation_update = UpdateIndexedResourceHandle(&core->sprite_350.resource);
+        core->dog_dust_sprite.animation_update = UpdateIndexedResourceHandle(&core->dog_dust_sprite.resource);
     }
-    if (core->sprite_388.visible == 1)
+    if (core->disc_landing_sprite.visible == 1)
     {
-        core->sprite_388.animation_update = UpdateIndexedResourceHandle(&core->sprite_388.resource);
-        if (core->sprite_388.animation_update.flags.wrapped)
+        core->disc_landing_sprite.animation_update = UpdateIndexedResourceHandle(&core->disc_landing_sprite.resource);
+        if (core->disc_landing_sprite.animation_update.flags.wrapped)
         {
-            core->sprite_388.visible = 0;
+            core->disc_landing_sprite.visible = 0;
         }
     }
-    if (core->sprite_3F8.visible == 1)
+    if (core->emotion_bubble_sprite.visible == 1)
     {
-        core->sprite_3F8.animation_update = UpdateIndexedResourceHandle(&core->sprite_3F8.resource);
+        core->emotion_bubble_sprite.animation_update = UpdateIndexedResourceHandle(&core->emotion_bubble_sprite.resource);
     }
     return round_finished;
 }
@@ -1582,18 +1586,18 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
 {
     IndexedResourceGroupResult group;
 
-    group = core->sprite_238.resource.GetGroupData();
+    group = core->dog_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
         OBJ_PLTT_BANKS[core->palette_470.GetIndex()], group.palettes.GetByteCount());
 
-    group = core->sprite_270.resource.GetGroupData();
+    group = core->interface_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
         OBJ_PLTT_BANKS[core->interface_sprite_palette.GetIndex()], group.palettes.GetByteCount());
     {
         i32 tile_offset = 0;
         for (i32 group_index = 0; group_index < FRISBEE_INTERFACE_GROUP_COUNT; ++group_index) {
-            ResolveIndexedResourceHandle(&core->sprite_270.resource, group_index);
-            group = core->sprite_270.resource.GetGroupData();
+            ResolveIndexedResourceHandle(&core->interface_sprite.resource, group_index);
+            group = core->interface_sprite.resource.GetGroupData();
             core->interface_sprite_tile_offsets[group_index] = tile_offset;
             CopyHardwareDma3(group.tiles.data,
                 OBJ_VRAM_TILES[core->interface_sprite_tiles.GetTileIndex() + tile_offset],
@@ -1605,7 +1609,7 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
         }
     }
 
-    group = core->sprite_2A8.resource.GetGroupData();
+    group = core->direction_arrow_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
         OBJ_PLTT_BANKS[core->palette_490.GetIndex()], group.palettes.GetByteCount());
     {
@@ -1623,8 +1627,8 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
         }
     }
 
-    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
-    group = core->sprite_2E0.resource.GetGroupData();
+    ResolveIndexedResourceHandle(&core->shadow_sprite.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
+    group = core->shadow_sprite.resource.GetGroupData();
     {
         IndexedResourcePaletteRange const & palettes = group.palettes;
         CopyHardwareDma3(palettes.data,
@@ -1635,27 +1639,27 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
             OBJ_VRAM_TILES[core->tiles_4A8.GetTileIndex()], tiles.GetByteCount());
     }
 
-    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_DEFAULT);
-    group = core->sprite_2E0.resource.GetGroupData();
+    ResolveIndexedResourceHandle(&core->shadow_sprite.resource, ANIMATION_SHADOW_DEFAULT);
+    group = core->shadow_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.tiles.data,
         OBJ_VRAM_TILES[core->tiles_4A8.GetTileIndex() + 2], group.tiles.GetByteCount());
 
-    group = core->sprite_318.resource.GetGroupData();
+    group = core->disc_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
         OBJ_PLTT_BANKS[core->palette_4C0.GetIndex()], group.palettes.GetByteCount());
-    core->sprite_318.visible = 0;
+    core->disc_sprite.visible = 0;
 
-    group = core->sprite_350.resource.GetGroupData();
+    group = core->dog_dust_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
         OBJ_PLTT_BANKS[core->palette_4D8.GetIndex()], group.palettes.GetByteCount());
 
     if (core->contest == 1) {
-        i32 const contestant_count = ARRAY_COUNT(gFrisbeeContestantPaletteResourceIds);
+        i32 const contestant_count = ARRAY_COUNT(gFrisbeeContestMarkerAnimations);
         for (i32 contestant = 0; contestant < contestant_count; ++contestant) {
             core->sprite_tiles[contestant].palette.Reset();
-            ResolveIndexedResourceHandle(&core->sprite_3C0.resource,
-                gFrisbeeContestantPaletteResourceIds[contestant]);
-            group = core->sprite_3C0.resource.GetGroupData();
+            ResolveIndexedResourceHandle(&core->contest_marker_sprite.resource,
+                gFrisbeeContestMarkerAnimations[contestant]);
+            group = core->contest_marker_sprite.resource.GetGroupData();
             CopyHardwareDma3(group.palettes.data,
                 OBJ_PLTT_BANKS[core->sprite_tiles[contestant].palette.GetIndex()],
                 group.palettes.GetByteCount());
@@ -1676,15 +1680,15 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
         }
     } else {
         core->palette_4E8.Reset();
-        group = core->sprite_3F8.resource.GetGroupData();
+        group = core->emotion_bubble_sprite.resource.GetGroupData();
         CopyHardwareDma3(group.palettes.data,
             OBJ_PLTT_BANKS[core->palette_4E8.GetIndex()], group.palettes.GetByteCount());
         CopyHardwareDma3(group.tiles.data,
             OBJ_VRAM_TILES[core->tiles_4E0.GetTileIndex()], group.tiles.GetByteCount());
-        core->sprite_3F8.visible = 0;
+        core->emotion_bubble_sprite.visible = 0;
 
         core->palette_4F8.Reset();
-        core->sprite_430.visible = 0;
+        core->reward_sprite.visible = 0;
     }
 }
 
@@ -1789,15 +1793,15 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
 
     DrawFrisbeeDistanceInterface(core);
     {
-        core->sprite_2A8.animation_update = UpdateIndexedResourceHandle(&core->sprite_2A8.resource);
-        group = core->sprite_2A8.resource.GetGroupData();
-        parameters = core->sprite_2A8.parameters;
+        core->direction_arrow_sprite.animation_update = UpdateIndexedResourceHandle(&core->direction_arrow_sprite.resource);
+        group = core->direction_arrow_sprite.resource.GetGroupData();
+        parameters = core->direction_arrow_sprite.parameters;
         parameters.x = 24;
         parameters.y = core->power_gauge_cursor_y;
         parameters.priority = 2;
         parameters.palette_offset = core->palette_490.GetIndex();
         u32 first_tile = core->tiles_488.GetTileIndex();
-        u32 group_id = core->sprite_2A8.resource.CurrentGroupIndex();
+        u32 group_id = core->direction_arrow_sprite.resource.CurrentGroupIndex();
         parameters.tile_offset = first_tile + group_id * 2;
         parameters.mosaic = 1;
         DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -1810,10 +1814,10 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         {
             FrisbeeContestMarker const * marker = &core->contest_markers[marker_index];
             ResolveIndexedResourceHandle(
-                &core->sprite_3C0.resource,
-                gFrisbeeContestantPaletteResourceIds[marker->kind]);
-            group = core->sprite_3C0.resource.GetGroupData();
-            parameters = core->sprite_3C0.parameters;
+                &core->contest_marker_sprite.resource,
+                gFrisbeeContestMarkerAnimations[marker->kind]);
+            group = core->contest_marker_sprite.resource.GetGroupData();
+            parameters = core->contest_marker_sprite.parameters;
             parameters.x = marker->position - core->course_scroll_x;
             if (static_cast<u16>(parameters.x + 24) <= 272)
             {
@@ -1823,9 +1827,9 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 parameters.palette_offset = core->sprite_tiles[marker->kind].palette.GetIndex();
                 parameters.mosaic = 1;
                 DrawFrisbeeSpriteGroup(core, group, parameters);
-                ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_DEFAULT);
-                group = core->sprite_2E0.resource.GetGroupData();
-                parameters = core->sprite_2E0.parameters;
+                ResolveIndexedResourceHandle(&core->shadow_sprite.resource, ANIMATION_SHADOW_DEFAULT);
+                group = core->shadow_sprite.resource.GetGroupData();
+                parameters = core->shadow_sprite.parameters;
                 parameters.x = marker->position - core->course_scroll_x;
                 parameters.y = 144;
                 parameters.priority = 2;
@@ -1839,15 +1843,15 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
 
     if (core->course_scroll_x <= 255)
     {
-        group = core->sprite_200.resource.GetGroupData();
-        parameters = core->sprite_200.parameters;
+        group = core->player_sprite.resource.GetGroupData();
+        parameters = core->player_sprite.parameters;
         parameters.x = 64 - core->course_scroll_x;
         parameters.y = 80;
         parameters.priority = 2;
         parameters.tile_offset = core->palette_pair_tiles.tiles.GetTileIndex();
         parameters.palette_offset = core->palette_pair_tiles.palettes[0].GetIndex();
         parameters.mosaic = 1;
-        if (core->sprite_200.animation_update.flags.group_changed)
+        if (core->player_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), core->palette_pair_tiles.tiles.GetTileIndex(),
@@ -1910,17 +1914,17 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         }
     }
 
-    if (core->sprite_350.visible == 1)
+    if (core->dog_dust_sprite.visible == 1)
     {
-        group = core->sprite_350.resource.GetGroupData();
-        parameters = core->sprite_350.parameters;
+        group = core->dog_dust_sprite.resource.GetGroupData();
+        parameters = core->dog_dust_sprite.parameters;
         parameters.x = (core->dog_x >> 16) - core->course_scroll_x;
         parameters.y = core->dog_y >> 16;
         parameters.priority = 2;
         parameters.tile_offset = core->tiles_4C8.GetTileIndex();
         parameters.palette_offset = core->palette_4D8.GetIndex();
         parameters.mosaic = 1;
-        if (core->sprite_350.animation_update.flags.group_changed)
+        if (core->dog_dust_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), core->tiles_4C8.GetTileIndex(),
@@ -1929,32 +1933,32 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
 
-    group = core->sprite_238.resource.GetGroupData();
-    parameters = core->sprite_238.parameters;
+    group = core->dog_sprite.resource.GetGroupData();
+    parameters = core->dog_sprite.parameters;
     parameters.x = (core->dog_x >> 16) - core->course_scroll_x;
     parameters.y = core->dog_y >> 16;
     parameters.priority = 2;
     parameters.tile_offset = core->tiles_468.GetTileIndex();
     parameters.palette_offset = core->palette_470.GetIndex();
     parameters.mosaic = 1;
-    if (core->sprite_238.animation_update.flags.group_changed)
+    if (core->dog_sprite.animation_update.flags.group_changed)
     {
         QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
             group.tiles.GetData(), core->tiles_468.GetTileIndex(),
             group.tiles.GetByteCount(), OBJ_VRAM_TILES);
     }
     DrawFrisbeeSpriteGroup(core, group, parameters);
-    if (core->sprite_3F8.visible == 1)
+    if (core->emotion_bubble_sprite.visible == 1)
     {
-        group = core->sprite_3F8.resource.GetGroupData();
-        parameters = core->sprite_3F8.parameters;
+        group = core->emotion_bubble_sprite.resource.GetGroupData();
+        parameters = core->emotion_bubble_sprite.parameters;
         parameters.x = (core->dog_x >> 16) - core->course_scroll_x - 8;
         parameters.y = (core->dog_y >> 16) - 24;
         parameters.priority = 2;
         parameters.tile_offset = core->tiles_4E0.GetTileIndex();
         parameters.palette_offset = core->palette_4E8.GetIndex();
         parameters.mosaic = 1;
-        if (core->sprite_3F8.animation_update.flags.group_changed)
+        if (core->emotion_bubble_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), core->tiles_4E0.GetTileIndex(),
@@ -1963,17 +1967,17 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
 
-    if (core->sprite_430.visible == 1)
+    if (core->reward_sprite.visible == 1)
     {
-        group = core->sprite_430.resource.GetGroupData();
-        parameters = core->sprite_430.parameters;
+        group = core->reward_sprite.resource.GetGroupData();
+        parameters = core->reward_sprite.parameters;
         parameters.x = (core->dog_x >> 16) - core->course_scroll_x;
         parameters.y = (core->dog_y >> 16) - (core->reward_icon_rise + 8);
         parameters.priority = 2;
         parameters.tile_offset = core->tiles_4F0.GetTileIndex();
         parameters.palette_offset = core->palette_4F8.GetIndex();
         parameters.mosaic = 1;
-        if (core->sprite_430.animation_update.flags.group_changed)
+        if (core->reward_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), core->tiles_4F0.GetTileIndex(),
@@ -1982,17 +1986,17 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
 
-    if (core->sprite_388.visible == 1)
+    if (core->disc_landing_sprite.visible == 1)
     {
-        group = core->sprite_388.resource.GetGroupData();
-        parameters = core->sprite_388.parameters;
+        group = core->disc_landing_sprite.resource.GetGroupData();
+        parameters = core->disc_landing_sprite.parameters;
         parameters.x = (core->disc_x >> 16) - core->course_scroll_x;
         parameters.y = core->disc_y >> 16;
         parameters.priority = 2;
         parameters.tile_offset = core->tiles_4D0.GetTileIndex();
         parameters.palette_offset = core->palette_4D8.GetIndex();
         parameters.mosaic = 1;
-        if (core->sprite_388.animation_update.flags.group_changed)
+        if (core->disc_landing_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), core->tiles_4D0.GetTileIndex(),
@@ -2001,17 +2005,17 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
 
-    if (core->sprite_318.visible == 1)
+    if (core->disc_sprite.visible == 1)
     {
-        group = core->sprite_318.resource.GetGroupData();
-        parameters = core->sprite_318.parameters;
+        group = core->disc_sprite.resource.GetGroupData();
+        parameters = core->disc_sprite.parameters;
         parameters.x = (core->disc_x >> 16) - core->course_scroll_x;
         parameters.y = core->disc_y >> 16;
         parameters.priority = 2;
         parameters.tile_offset = core->tiles_4B8.GetTileIndex();
         parameters.palette_offset = core->palette_4C0.GetIndex();
         parameters.mosaic = 1;
-        if (core->sprite_318.animation_update.flags.group_changed)
+        if (core->disc_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), core->tiles_4B8.GetTileIndex(),
@@ -2022,9 +2026,9 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
 
     if (core->course_scroll_x <= 255)
     {
-        ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_DEFAULT);
-        group = core->sprite_2E0.resource.GetGroupData();
-        parameters = core->sprite_2E0.parameters;
+        ResolveIndexedResourceHandle(&core->shadow_sprite.resource, ANIMATION_SHADOW_DEFAULT);
+        group = core->shadow_sprite.resource.GetGroupData();
+        parameters = core->shadow_sprite.parameters;
         parameters.x = 64 - core->course_scroll_x;
         parameters.y = 80;
         parameters.priority = 2;
@@ -2034,10 +2038,10 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
 
-    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
-    group = core->sprite_2E0.resource.GetGroupData();
+    ResolveIndexedResourceHandle(&core->shadow_sprite.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
+    group = core->shadow_sprite.resource.GetGroupData();
 
-    parameters = core->sprite_2E0.parameters;
+    parameters = core->shadow_sprite.parameters;
     parameters.x = (core->dog_x >> 16) - core->course_scroll_x;
     parameters.y = 80;
     parameters.priority = 2;
@@ -2045,11 +2049,11 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
     parameters.palette_offset = core->palette_4B0.GetIndex();
     parameters.mosaic = 1;
     DrawFrisbeeSpriteGroup(core, group, parameters);
-    if (core->sprite_318.visible == 1)
+    if (core->disc_sprite.visible == 1)
     {
-        ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
-        group = core->sprite_2E0.resource.GetGroupData();
-        parameters = core->sprite_2E0.parameters;
+        ResolveIndexedResourceHandle(&core->shadow_sprite.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
+        group = core->shadow_sprite.resource.GetGroupData();
+        parameters = core->shadow_sprite.parameters;
         parameters.x = (core->disc_x >> 16) - core->course_scroll_x;
         parameters.y = 80;
         parameters.priority = 2;

@@ -71,7 +71,6 @@ enum {
     FRISBEE_ROUND_PAUSED = 1,
     FRISBEE_ROUND_PAUSE_AVAILABLE = 2,
     FRISBEE_ROUND_PAUSE_MASK = FRISBEE_ROUND_PAUSED | FRISBEE_ROUND_PAUSE_AVAILABLE,
-    FRISBEE_INITIAL_DOG_SPRITE_ID = 0x35F,
     FRISBEE_COURSE_FRAMES_PER_BACKGROUND = 20,
 };
 
@@ -143,7 +142,7 @@ enum FrisbeeFailedRoll {
 extern u8 const gFrisbeePracticeRefusalChance[5][6];
 extern u8 const gFrisbeeThrowFailedRollOutcomes[12][11];
 extern u8 const gFrisbeeThrowPassedRollOutcomes[12][11];
-extern u16 const gFrisbeeContestantPaletteResourceIds[];
+extern u16 const gFrisbeeContestMarkerAnimations[];
 extern u8 const gAnimalFestivalRewardChanceWeights[];
 extern u32 const gAnimalFestivalRewardArticleIds[];
 
@@ -247,17 +246,17 @@ struct FrisbeeCore : HardwareContext {
     IndexedResourceArchive good_banner_archive;
     IndexedResourceArchive dust_puff_archive;
     IndexedResourceArchive emotion_bubble_archive;
-    FrisbeeSpriteState sprite_200;
-    FrisbeeSpriteState sprite_238;
-    FrisbeeSpriteState sprite_270;
-    FrisbeeSpriteState sprite_2A8;
-    FrisbeeSpriteState sprite_2E0;
-    FrisbeeSpriteState sprite_318;
-    FrisbeeSpriteState sprite_350;
-    FrisbeeSpriteState sprite_388;
-    FrisbeeSpriteState sprite_3C0;
-    FrisbeeSpriteState sprite_3F8;
-    FrisbeeSpriteState sprite_430;
+    FrisbeeSpriteState player_sprite;
+    FrisbeeSpriteState dog_sprite;
+    FrisbeeSpriteState interface_sprite;
+    FrisbeeSpriteState direction_arrow_sprite;
+    FrisbeeSpriteState shadow_sprite;
+    FrisbeeSpriteState disc_sprite;
+    FrisbeeSpriteState dog_dust_sprite;
+    FrisbeeSpriteState disc_landing_sprite;
+    FrisbeeSpriteState contest_marker_sprite;
+    FrisbeeSpriteState emotion_bubble_sprite;
+    FrisbeeSpriteState reward_sprite;
     ObjTileCollectionEntry tiles_468;
     ObjPaletteCollectionEntry palette_470;
     ObjTileCollectionEntry interface_sprite_tiles;
