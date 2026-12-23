@@ -1,42 +1,57 @@
+#include "config.h"
 #include "libc_random.h"
 
 u32 gRandomSeed SECTION(".data.iwram") = 1;
 
-struct RandomParameters {
-    u32 multiplier;
-    u32 increment;
-};
+#ifdef NONMATCHING
 
+// The original shares one literal pool after rand. Compiling both functions
+// in C adds a separate word for &gRandomSeed after srand, shifting rand by 4 bytes.
 void srand(unsigned int seed)
 {
-    // Both entry points read the seed address from one Thumb literal pool.
-    u32 *seed_slot;
-    __asm__("ldr %0, sRandomConstants" : "=l"(seed_slot));
-    *seed_slot = seed;
+    gRandomSeed = seed;
 }
 
-// Keep rand and its PC-relative literal pool in the same executable section.
-SECTION(".text") int rand(void)
+int rand(void)
 {
-    // LDM loads the seed address first, then the two consecutive parameter words.
-    register u32 *seed_slot __asm__("r1");
-    struct RandomParameters parameters;
-
-    __asm__("adr r0, sRandomConstants\n\t"
-        "ldmia r0!, {%0, %1, %H1}"
-        : "=l"(seed_slot), "=l"(parameters)
-        :
-        : "r0");
-
-    // Keep the full 32-bit seed and return only the low 31 bits.
-    *seed_slot = *seed_slot * parameters.multiplier + parameters.increment;
-    return (*seed_slot << 1) >> 1;
+    gRandomSeed = gRandomSeed * 0x41C64E6Du + 12345u;
+    return (gRandomSeed << 1) >> 1;
 }
 
-static const struct {
-    u32 *seed_slot;
-    struct RandomParameters parameters;
-} sRandomConstants SECTION(".text") = {
-    &gRandomSeed,
-    { 0x41C64E6D, 12345 },
-};
+#else
+
+NAKED void srand(unsigned int seed)
+{
+    asm_unified(
+        "    ldr r1, sRandomConstants\n"
+        "    str r0, [r1]\n"
+        "    bx lr\n"
+    );
+}
+
+NAKED int rand(void)
+{
+    asm_unified(
+        "    adr r0, sRandomConstants\n"
+        "    ldmia r0!, {r1, r2, r3}\n"
+        "    ldr r0, [r1]\n"
+        "    muls r0, r2, r0\n"
+        "    adds r0, r0, r3\n"
+        "    str r0, [r1]\n"
+        "    lsls r0, r0, #1\n"
+        "    lsrs r0, r0, #1\n"
+        "    bx lr\n"
+    );
+}
+
+asm_unified(
+    ".align 2, 0\n"
+    ".type sRandomConstants, %object\n"
+    "sRandomConstants:\n"
+    "    .word gRandomSeed\n"
+    "    .word 0x41C64E6D\n"
+    "    .word 12345\n"
+    ".size sRandomConstants, . - sRandomConstants\n"
+);
+
+#endif
