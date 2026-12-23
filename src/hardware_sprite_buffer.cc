@@ -5,26 +5,27 @@
 #include "gbasvc.h"
 
 // Indexed sprite rendering reads width and height together as a halfword.
-struct HardwareSpriteDimensions const gHardwareSpriteDimensions[3][4] SECTION(".rodata.iwram") = {
+struct HardwareSpriteDimensions const gHardwareSpriteDimensions[OAM_SHAPE_COUNT][OAM_SIZE_COUNT]
+    SECTION(".rodata.iwram") = {
     { { 8, 8 }, { 16, 16 }, { 32, 32 }, { 64, 64 } },
     { { 16, 8 }, { 32, 8 }, { 32, 16 }, { 64, 32 } },
     { { 8, 16 }, { 8, 32 }, { 16, 32 }, { 32, 64 } },
 };
 
-HardwareSpriteBufferState::HardwareSpriteBufferState(u8 byte1, u8 byte3)
+HardwareSpriteBufferState::HardwareSpriteBufferState(u8 initial_sprite_count, u8 initial_matrix_count)
 {
     u8 * entry;
     u8 * end;
 
-    this->reset_sprite_count = byte1 & 0x7F;
-    this->sprite_count = byte1 & 0x7F;
-    this->reset_matrix_count = byte3 & 0x1F;
-    this->matrix_count = byte3 & 0x1F;
+    this->reset_sprite_count = initial_sprite_count & OAM_SPRITE_INDEX_MASK;
+    this->sprite_count = initial_sprite_count & OAM_SPRITE_INDEX_MASK;
+    this->reset_matrix_count = initial_matrix_count & OAM_MATRIX_INDEX_MASK;
+    this->matrix_count = initial_matrix_count & OAM_MATRIX_INDEX_MASK;
     entry = (u8 *)this->sprites;
     end = (u8 *)(this->sprites + ARRAY_COUNT(this->sprites));
     do {
         entry[1] = 2;
-        entry += 8;
+        entry += sizeof(HardwareSpriteOamSlot);
     } while (entry != end);
 }
 
@@ -84,7 +85,7 @@ void ResetHardwareSpriteBuffer(HardwareSpriteBufferState * object)
         u8 * end = (u8 *)(buffer->sprites + old_count);
         do {
             entry[1] = 2;
-            entry += 8;
+            entry += sizeof(HardwareSpriteOamSlot);
         } while (entry != end);
     }
     buffer->sprite_count = new_count;

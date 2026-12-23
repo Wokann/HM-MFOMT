@@ -4,8 +4,6 @@
 #include <placement_new.h>
 #include <string.h>
 
-enum { BANK_CACHE_BIAS = 16 };
-
 static inline void AppendWorldSpriteRecord(WorldSpriteDrawBuffer & buffer,
     HardwareSpriteOamRecord const & attributes, u32 sort_key)
 {
@@ -18,7 +16,7 @@ static inline void AppendWorldSpriteRecord(WorldSpriteDrawBuffer & buffer,
         queue_base += offsetof(WorldSpriteDrawBuffer, priorities);
         WorldSpritePriorityQueue & queue = *reinterpret_cast<WorldSpritePriorityQueue *>(queue_base);
 
-        u32 const key = sprite_index | (sort_key << 7);
+        u32 const key = sprite_index | (sort_key << OAM_SPRITE_INDEX_BITS);
         if (queue.count < ARRAY_COUNT(queue.keys)) {
             new (queue.End()) u32(key);
             ++queue.count;
@@ -42,7 +40,7 @@ extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBu
     GameObjectBase * palette_source, u32 tile_offset,
     GameScenePaletteIndices const & palette_map)
 {
-    u32 palette_cache[BANK_CACHE_BIAS / sizeof(u32)];
+    u32 palette_cache[SPRITE_PALETTE_BANK_COUNT / sizeof(u32)];
     palette_cache[0] = 0;
     palette_cache[1] = 0;
     palette_cache[2] = 0;
@@ -72,16 +70,16 @@ extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBu
             continue;
 
         // The second OAM word spans attr2 and the affine coefficient.
-        enum { AttributeOffset = offsetof(HardwareSpriteOamWords, tile_palette) };
         u32 tile_palette;
-        memcpy(&tile_palette, reinterpret_cast<u8 const *>(&sprite.words) + AttributeOffset, sizeof(tile_palette));
+        memcpy(&tile_palette, reinterpret_cast<u8 const *>(&sprite.words)
+            + offsetof(HardwareSpriteOamWords, tile_palette), sizeof(tile_palette));
         u32 const palette_bits = tile_palette & (15u << 12);
         u32 const palette_index = palette_bits >> 12;
-        i32 palette_bank = banks[palette_index] - BANK_CACHE_BIAS;
+        i32 palette_bank = banks[palette_index] - SPRITE_PALETTE_CACHE_BIAS;
         if (palette_bank < 0) {
             u8 const & resource = palette_map.resource_indices[palette_index];
             palette_bank = palette_source->GetSpritePaletteBank(resource);
-            banks[palette_index] = palette_bank + BANK_CACHE_BIAS;
+            banks[palette_index] = palette_bank + SPRITE_PALETTE_CACHE_BIAS;
         }
         sprite.words.position_and_mode = PackWorldSpriteCoordinates(coordinates, screen_x, screen_y);
 
@@ -93,7 +91,8 @@ extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBu
 
         // The full palette result is shifted in, including the failure value.
         u32 const attributes = base_attributes | priority;
-        memcpy(reinterpret_cast<u8 *>(&sprite.words) + AttributeOffset, &attributes, sizeof(attributes));
+        memcpy(reinterpret_cast<u8 *>(&sprite.words) + offsetof(HardwareSpriteOamWords, tile_palette),
+            &attributes, sizeof(attributes));
         AppendWorldSpriteRecord(*buffer, sprite.bits, sort_key);
         ++visible_count;
     }

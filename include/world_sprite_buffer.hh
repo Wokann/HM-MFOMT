@@ -12,7 +12,7 @@ struct WorldSpritePriorityQueue {
     ~WorldSpritePriorityQueue() { std::destroy(Begin(), End()); }
 
     u32 count;
-    u32 keys[128];
+    u32 keys[OAM_SPRITE_COUNT];
 };
 
 // Four source-priority buckets share one array of collected OAM records.
@@ -22,8 +22,8 @@ struct WorldSpriteDrawBuffer {
     void WriteSprites(HardwareSpriteBufferState & destination);
 
     u8 count;
-    WorldSpritePriorityQueue priorities[4];
-    HardwareSpriteOamRecord sprites[128];
+    WorldSpritePriorityQueue priorities[OAM_PRIORITY_COUNT];
+    HardwareSpriteOamRecord sprites[OAM_SPRITE_COUNT];
 };
 
 

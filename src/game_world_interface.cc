@@ -111,10 +111,10 @@ i32 GameSceneWorld::GetSpritePaletteBank(u32 index)
     GameSceneWorld & world = *this;
     GameScenePaletteCache & cache = world.data.palette_cache;
     u8 & encoded = cache.encoded_palette_banks[index];
-    i32 bank = encoded - GameScenePaletteCache::BANK_CACHE_BIAS;
+    i32 bank = encoded - SPRITE_PALETTE_CACHE_BIAS;
     if (bank < 0) {
         bank = cache.AcquirePaletteBank(index);
-        encoded = bank + GameScenePaletteCache::BANK_CACHE_BIAS;
+        encoded = bank + SPRITE_PALETTE_CACHE_BIAS;
     }
     return bank;
 }

@@ -16,6 +16,17 @@
 #define ST_OAM_SIZE_2 2
 #define ST_OAM_SIZE_3 3
 
+enum {
+    OAM_SPRITE_INDEX_BITS = 7,
+    OAM_SPRITE_COUNT = 1 << OAM_SPRITE_INDEX_BITS,
+    OAM_SPRITE_INDEX_MASK = OAM_SPRITE_COUNT - 1,
+    OAM_MATRIX_COUNT = 32,
+    OAM_MATRIX_INDEX_MASK = OAM_MATRIX_COUNT - 1,
+    OAM_PRIORITY_COUNT = 4,
+    OAM_SHAPE_COUNT = 3,
+    OAM_SIZE_COUNT = 4,
+};
+
 // The indexed sprite archive and the hardware buffer use the same native
 // eight-byte OAM record. Coordinates are signed offsets in archive records;
 // hardware writes retain their wrapped eight-/nine-bit representation.
@@ -73,9 +84,9 @@ struct HardwareSpriteBufferState {
     u8 reset_sprite_count;
     u8 matrix_count;
     u8 reset_matrix_count;
-    union HardwareSpriteOamSlot sprites[128];
+    union HardwareSpriteOamSlot sprites[OAM_SPRITE_COUNT];
 #ifdef __cplusplus
-    HardwareSpriteBufferState(u8 byte1, u8 byte3);
+    HardwareSpriteBufferState(u8 initial_sprite_count, u8 initial_matrix_count);
 
     template<class Sprite>
     void AppendSprite(Sprite const & sprite)
@@ -93,11 +104,11 @@ struct HardwareSpriteBufferState {
 
 
 struct HardwareSpriteBufferParameters {
-    u8 byte1;
-    u8 byte3;
+    u8 initial_sprite_count;
+    u8 initial_matrix_count;
 #ifdef __cplusplus
-    HardwareSpriteBufferParameters(u8 a_byte1, u8 a_byte3)
-        : byte1(a_byte1), byte3(a_byte3) {}
+    HardwareSpriteBufferParameters(u8 sprites, u8 matrices)
+        : initial_sprite_count(sprites), initial_matrix_count(matrices) {}
 #endif
 };
 // The IWRAM renderer loads each width/height pair as one little-endian
@@ -111,7 +122,7 @@ struct HardwareSpriteDimensions {
 EXTERN_C
 
 // Shape rows: square, horizontal, vertical. Columns are OAM size 0..3.
-extern struct HardwareSpriteDimensions const gHardwareSpriteDimensions[3][4];
+extern struct HardwareSpriteDimensions const gHardwareSpriteDimensions[OAM_SHAPE_COUNT][OAM_SIZE_COUNT];
 
 void ResetHardwareSpriteBuffer(struct HardwareSpriteBufferState * object);
 void WriteAndResetHardwareSpriteBuffer(struct HardwareSpriteBufferState * object);

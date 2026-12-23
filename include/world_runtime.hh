@@ -53,7 +53,6 @@ struct GameScenePaletteSlotPool {
 };
 
 struct GameScenePaletteCache {
-    enum { BANK_CACHE_BIAS = 16 };
     GameScenePaletteCache() : used_slots(0), previous_slots(0) {}
 
     u8 encoded_palette_banks[32];

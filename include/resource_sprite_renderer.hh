@@ -2,6 +2,7 @@
 #define RESOURCE_SPRITE_RENDERER_HH
 
 #include "prelude.h"
+#include "hardware_sprite_buffer.hh"
 #include "smart_ptr.hh"
 
 #include "resource_sprite_cache.hh"
@@ -28,7 +29,10 @@ i32 FindResourceSpritePaletteBank(ResourceSpriteRenderer const * renderer, Index
 
 EXTERN_C_END
 
-// Packed cell dimensions consumed by the native OAM renderer.
-extern u8 const gResourceSpritePackedCellSizes[];
+// Each nibble stores the width and height as shifts from eight pixels.
+#define PACK_SPRITE_CELL_PAIR(width0, height0, width1, height1) \
+    ((width0) | ((height0) << 2) | ((width1) << 4) | ((height1) << 6))
+
+extern u8 const gResourceSpritePackedCellSizes[OAM_SHAPE_COUNT * OAM_SIZE_COUNT / 2];
 
 #endif // RESOURCE_SPRITE_RENDERER_HH

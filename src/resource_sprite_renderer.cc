@@ -188,11 +188,7 @@ void DrawResourceSprite(ResourceSpriteRenderer * renderer, HardwareSpriteBufferS
     DrawCachedResourceSprites(renderer->storage.Get(), buffer, &group, x, y);
 }
 
-// Each cell stores the width and height as shifts from eight pixels.
-#define PACK_SPRITE_CELL_PAIR(width0, height0, width1, height1) \
-    ((width0) | ((height0) << 2) | ((width1) << 4) | ((height1) << 6))
-
-u8 const gResourceSpritePackedCellSizes[] = {
+u8 const gResourceSpritePackedCellSizes[OAM_SHAPE_COUNT * OAM_SIZE_COUNT / 2] = {
     // Square
     PACK_SPRITE_CELL_PAIR(0, 0, 1, 1), PACK_SPRITE_CELL_PAIR(2, 2, 3, 3),
     // Horizontal
@@ -200,5 +196,3 @@ u8 const gResourceSpritePackedCellSizes[] = {
     // Vertical
     PACK_SPRITE_CELL_PAIR(0, 1, 0, 2), PACK_SPRITE_CELL_PAIR(1, 2, 2, 3),
 };
-
-#undef PACK_SPRITE_CELL_PAIR

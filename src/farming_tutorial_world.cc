@@ -500,11 +500,11 @@ void FarmingTutorialWorld::SetSpritePaletteColors(u16 const * colors, u32 index,
 
 i32 FarmingTutorialWorld::GetSpritePaletteBank(u32 index)
 {
-    i32 bank = data.palette_cache.encoded_palette_banks[index] - GameScenePaletteCache::BANK_CACHE_BIAS;
+    i32 bank = data.palette_cache.encoded_palette_banks[index] - SPRITE_PALETTE_CACHE_BIAS;
     if (bank < 0)
     {
         bank = data.palette_cache.AcquirePaletteBank(index);
-        data.palette_cache.encoded_palette_banks[index] = bank + GameScenePaletteCache::BANK_CACHE_BIAS;
+        data.palette_cache.encoded_palette_banks[index] = bank + SPRITE_PALETTE_CACHE_BIAS;
     }
     return bank;
 }

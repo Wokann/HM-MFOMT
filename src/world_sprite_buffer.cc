@@ -12,7 +12,7 @@ void WorldSpriteDrawBuffer::WriteSprites(HardwareSpriteBufferState & destination
         SortUnsignedWords(first, last);
 
         for (u32 * key = first; key != last; ++key) {
-            u32 sprite_index = *key & 0x7F;
+            u32 sprite_index = *key & OAM_SPRITE_INDEX_MASK;
             destination.AppendSprite(collected[sprite_index]);
         }
     }

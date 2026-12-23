@@ -9,6 +9,12 @@
 
 struct GameObject;
 
+// Zero marks an uncached bank. A failed lookup (-1) remains negative on decode.
+enum {
+    SPRITE_PALETTE_BANK_COUNT = 16,
+    SPRITE_PALETTE_CACHE_BIAS = SPRITE_PALETTE_BANK_COUNT,
+};
+
 // Maps each source OAM palette number to a world palette resource index.
 struct GameScenePaletteIndices {
 private:
@@ -41,7 +47,7 @@ public:
     }
 
     u32 count;
-    u8 resource_indices[16];
+    u8 resource_indices[SPRITE_PALETTE_BANK_COUNT];
 
     u8 * End() { return resource_indices + count; }
 

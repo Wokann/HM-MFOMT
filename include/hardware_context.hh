@@ -239,12 +239,12 @@ struct HardwareCoreState {
     struct HardwareManagerOwner manager;
     struct HardwareLinkedList links;
 #ifdef __cplusplus
-    HardwareCoreState(u16 delay, u16 interval, u8 byte1, u8 byte3)
+    HardwareCoreState(u16 delay, u16 interval, u8 initial_sprite_count, u8 initial_matrix_count)
         : input(delay, interval), dma_queue(), display(),
-          sprite_buffer(byte1, byte3), manager(), links() {}
+          sprite_buffer(initial_sprite_count, initial_matrix_count), manager(), links() {}
     HardwareCoreState(u16 delay, u16 interval, HardwareSpriteBufferParameters const & buffer)
         : input(delay, interval), dma_queue(), display(),
-          sprite_buffer(buffer.byte1, buffer.byte3), manager(), links() {}
+          sprite_buffer(buffer.initial_sprite_count, buffer.initial_matrix_count), manager(), links() {}
 #endif
 };
 
