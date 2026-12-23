@@ -28,7 +28,7 @@ HarvestSprite::HarvestSprite(ActorLocation const & location)
     current_task = TASK_NONE;
     work_days_left = 0;
     played_minigame = false;
-    work_state = 0;
+    work_state = WORK_AT_HUT;
 
     task_exp[0] = 0;
     task_exp[1] = 0;
@@ -141,37 +141,37 @@ void HarvestSprite::DayUpdate()
     played_minigame = false;
 }
 
-void HarvestSprite::method_0809E7C8(void const *)
+void HarvestSprite::SetAtHutState(void const *)
 {
-    work_state = 0;
+    work_state = WORK_AT_HUT;
 }
 
-void HarvestSprite::method_0809E7D0(void const *)
+void HarvestSprite::SetEnteringFarmState(void const *)
 {
-    work_state = 1;
+    work_state = WORK_ENTERING_FARM;
 }
 
 void HarvestSprite::SetWorkMovementState(HarvestSpriteWorkStateData const & data)
 {
     work_state_data = data;
-    work_state = 2;
+    work_state = WORK_WANDERING;
 }
 
 void HarvestSprite::SetWorkTargetState(HarvestSpriteWorkStateData const & data)
 {
     work_state_data = data;
-    work_state = 3;
+    work_state = WORK_APPROACHING_TARGET;
 }
 
-void HarvestSprite::method_0809E7F0(HarvestSpriteWorkStateData const & data)
+void HarvestSprite::SetPostTaskDelayState(HarvestSpriteWorkStateData const & data)
 {
     work_state_data = data;
-    work_state = 4;
+    work_state = WORK_AFTER_TASK_DELAY;
 }
 
 void HarvestSprite::SetReturningHomeState(void const *)
 {
-    work_state = 5;
+    work_state = WORK_RETURNING_HOME;
 }
 
 ActorLocation * InitializeHarvestSpriteHutLocation(ActorLocation * location, u32 slot)

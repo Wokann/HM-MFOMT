@@ -641,7 +641,7 @@ static inline void ResetHarvestSpriteForDay(HarvestSprite & sprite, u32 slot)
     sprite.SetLocation(location);
     // Preserve the native zero-initialized opaque argument to the state setter.
     u32 unk_data = 0;
-    sprite.method_0809E7C8(&unk_data);
+    sprite.SetAtHutState(&unk_data);
 }
 
 void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const & events,
@@ -724,7 +724,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             ++days_since_pregnancy_event;
     }
 
-    if (rick.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_RICK)) {
+    if (rick.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_RICK)) {
         if (farm.coop.CountChickens() == 8) {
             u32 affection = 0;
             for (u32 slot = 0; slot < 8; ++slot) {
@@ -733,43 +733,43 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
                     affection += chicken->GetAffection();
             }
             affection /= 8;
-            while (rick.method_0809E4BC() <= 4
-                && affection >= gRickLoveThresholds[rick.method_0809E4BC()]) {
+            while (rick.GetLoveBonusStage() <= 4
+                && affection >= gRickLoveThresholds[rick.GetLoveBonusStage()]) {
                 rick.AddLove(2500);
-                rick.method_0809E550();
+                rick.AdvanceLoveBonusStage();
             }
         }
     }
-    if (cliff.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_CLIFF)) {
+    if (cliff.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_CLIFF)) {
         u32 value = church_visit_count;
-        while (cliff.method_0809E4BC() <= 4
-            && value >= gCliffLoveThresholds[cliff.method_0809E4BC()]) {
+        while (cliff.GetLoveBonusStage() <= 4
+            && value >= gCliffLoveThresholds[cliff.GetLoveBonusStage()]) {
             cliff.AddLove(2500);
-            cliff.method_0809E550();
+            cliff.AdvanceLoveBonusStage();
         }
     }
-    if (kai.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_KAI)) {
+    if (kai.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_KAI)) {
         u32 value = beach_cafe_orders;
-        while (kai.method_0809E4BC() <= 4
-            && value >= gKaiLoveThresholds[kai.method_0809E4BC()]) {
+        while (kai.GetLoveBonusStage() <= 4
+            && value >= gKaiLoveThresholds[kai.GetLoveBonusStage()]) {
             kai.AddLove(2500);
-            kai.method_0809E550();
+            kai.AdvanceLoveBonusStage();
         }
     }
-    if (doctor.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_DOCTOR)) {
+    if (doctor.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_DOCTOR)) {
         u32 value = GetFarmerConsecutiveZeroFatigueDays(farmer);
-        while (doctor.method_0809E4BC() <= 4
-            && value >= gDoctorLoveThresholds[doctor.method_0809E4BC()]) {
+        while (doctor.GetLoveBonusStage() <= 4
+            && value >= gDoctorLoveThresholds[doctor.GetLoveBonusStage()]) {
             doctor.AddLove(2500);
-            doctor.method_0809E550();
+            doctor.AdvanceLoveBonusStage();
         }
     }
-    if (gray.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_GRAY)) {
+    if (gray.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_GRAY)) {
         u32 value = blacksmith_purchases;
-        while (gray.method_0809E4BC() <= 4
-            && value >= gGrayLoveThresholds[gray.method_0809E4BC()]) {
+        while (gray.GetLoveBonusStage() <= 4
+            && value >= gGrayLoveThresholds[gray.GetLoveBonusStage()]) {
             gray.AddLove(2500);
-            gray.method_0809E550();
+            gray.AdvanceLoveBonusStage();
         }
     }
 

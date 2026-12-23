@@ -50,6 +50,16 @@ struct ALIGN(4) HarvestSpriteWorkStateData
 
 struct HarvestSprite : public Npc
 {
+    enum WorkState
+    {
+        WORK_AT_HUT,
+        WORK_ENTERING_FARM,
+        WORK_WANDERING,
+        WORK_APPROACHING_TARGET,
+        WORK_AFTER_TASK_DELAY,
+        WORK_RETURNING_HOME,
+    };
+
     enum Task
     {
         TASK_HARVEST,
@@ -75,11 +85,11 @@ struct HarvestSprite : public Npc
     void DayUpdate(void);
     // Native callers pass opaque stack data. These setters do not read it;
     // retain the pointer ABI without guessing the original tag type.
-    void method_0809E7C8(void const * unk_data);
-    void method_0809E7D0(void const * unk_data);
+    void SetAtHutState(void const * unk_data);
+    void SetEnteringFarmState(void const * unk_data);
     void SetWorkMovementState(HarvestSpriteWorkStateData const & data);
     void SetWorkTargetState(HarvestSpriteWorkStateData const & data);
-    void method_0809E7F0(HarvestSpriteWorkStateData const & data);
+    void SetPostTaskDelayState(HarvestSpriteWorkStateData const & data);
     void SetReturningHomeState(void const * unk_data);
 
     /* +14 */ u8 task_exp[3];

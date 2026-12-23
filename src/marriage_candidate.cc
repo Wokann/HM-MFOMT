@@ -35,7 +35,7 @@ MarriageCandidate::MarriageCandidate(ActorLocation const & location)
     days_since_player_event = 0;
     rival_events = 0;
     days_since_rival_event = 0;
-    unk_17_4 = 0;
+    love_bonus_stage = 0;
 }
 
 u32 MarriageCandidate::GetLove() const
@@ -63,9 +63,9 @@ u32 MarriageCandidate::GetDaysSinceRivalEvent() const
     return days_since_rival_event;
 }
 
-u32 MarriageCandidate::method_0809E4BC() const
+u32 MarriageCandidate::GetLoveBonusStage() const
 {
-    return unk_17_4;
+    return love_bonus_stage;
 }
 
 void MarriageCandidate::AddLove(int amount)
@@ -109,22 +109,22 @@ void MarriageCandidate::RivalEventUpdate()
     }
 }
 
-void MarriageCandidate::method_0809E550()
+void MarriageCandidate::AdvanceLoveBonusStage()
 {
-    if (unk_17_4 < 5)
+    if (love_bonus_stage < 5)
     {
-        unk_17_4++;
+        love_bonus_stage++;
     }
 }
 
-void MarriageCandidate::DayUpdate(bool decay_love, u32 arg_01)
+void MarriageCandidate::DayUpdate(bool decay_love, u32 decay_roll)
 {
     if (HasBeenSpokenToToday())
         AddLove(200);
 
-    Npc::DayUpdate(arg_01);
+    Npc::DayUpdate(decay_roll);
 
-    if (GetDaysSinceLastSpoken() != 0 && arg_01 < 10)
+    if (GetDaysSinceLastSpoken() != 0 && decay_roll < 10)
         SubtractLove(200);
 
     if (decay_love)

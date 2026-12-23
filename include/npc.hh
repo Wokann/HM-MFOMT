@@ -30,7 +30,7 @@ struct Npc
     void SetSpokenTo();
     void SetGifted();
     void SetChangedLocation();
-    void DayUpdate(u32 arg_00);
+    void DayUpdate(u32 decay_roll);
     void InitializeSchedule(ScheduleInfo const & info, GameStateSaveImage const * context);
 
     /* +00 */ ActorLocation location;

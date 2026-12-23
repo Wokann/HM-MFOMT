@@ -817,26 +817,26 @@ HarvestSpriteActor::HarvestSpriteActor(GameObject * world, u32 index,
     i32 behavior = 0;
     i32 speed = 0x8000;
     switch (harvest_sprite->work_state) {
-    case 4:
+    case HarvestSprite::WORK_AFTER_TASK_DELAY:
         behavior = 4;
         break;
-    case 2:
+    case HarvestSprite::WORK_WANDERING:
         behavior = harvest_sprite->work_state_data.wander_behavior;
         break;
-    case 0: {
+    case HarvestSprite::WORK_AT_HUT: {
         ActorLocation location;
         InitializeHarvestSpriteHutLocation(&location, index);
         SetLocation(location);
         break;
     }
-    case 3: {
+    case HarvestSprite::WORK_APPROACHING_TARGET: {
         behavior = 1;
         HarvestSprite * sprite = harvest_sprite;
         speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExp(sprite->GetCurrentTask()));
         break;
     }
-    case 1:
-    case 5:
+    case HarvestSprite::WORK_ENTERING_FARM:
+    case HarvestSprite::WORK_RETURNING_HOME:
         behavior = 1;
         break;
     }
@@ -933,7 +933,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
     GameObject * world = GetGameWorld(*this);
     switch (sprite->work_state) {
     default:
-    case 0:
+    case HarvestSprite::WORK_AT_HUT:
         if (!context.minute_advanced)
             break;
         if (sprite->GetCurrentTask() == HarvestSprite::TASK_NONE)
@@ -947,7 +947,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                 if (clock->weather_today != WEATHER_TYPHOON && clock->weather_today != WEATHER_SNOWSTORM) {
                     AEntity::SetLocation(MAP_FARM, 360, -8);
                     HarvestSpriteWorkStateData work;
-                    sprite->method_0809E7D0(&work);
+                    sprite->SetEnteringFarmState(&work);
                     SetHarvestSpriteBehavior(this, 1, FACING_DOWN, 0x8000);
                 } else {
                     sprite->TaskDayUpdate();
@@ -955,7 +955,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
             }
         }
         break;
-    case 1:
+    case HarvestSprite::WORK_ENTERING_FARM:
         if (location_map != MAP_FARM) {
             AEntity::SetLocation(MAP_FARM, 360, -8);
             SetHarvestSpriteBehavior(this, 1, FACING_DOWN, 0x8000);
@@ -963,7 +963,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
         if ((y_q16 >> 16) > 119)
             AttemptHarvestSpriteWork(this);
         break;
-    case 2: {
+    case HarvestSprite::WORK_WANDERING: {
         HarvestSpriteWorkStateData & work = sprite->work_state_data;
         if (work.frames_remaining == 0) {
             if (TryStartHarvestSpriteReturnHome(this))
@@ -1005,7 +1005,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
         }
         break;
     }
-    case 3: {
+    case HarvestSprite::WORK_APPROACHING_TARGET: {
         HarvestSpriteWorkStateData & work = sprite->work_state_data;
         u32 slot = entry_index;
         HarvestSpriteWorkTarget const * reservations = entries;
@@ -1051,7 +1051,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                 if (TryPerformHarvestSpriteWork(this)) {
                     HarvestSpriteWorkStateData next;
                     next.frames_remaining = 60;
-                    sprite->method_0809E7F0(next);
+                    sprite->SetPostTaskDelayState(next);
                     SetHarvestSpriteBehavior(this, 4, facing, 0);
                 } else {
                     AttemptHarvestSpriteWork(this);
@@ -1108,7 +1108,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
         }
         break;
     }
-    case 4:
+    case HarvestSprite::WORK_AFTER_TASK_DELAY:
         if (sprite->work_state_data.frames_remaining == 0) {
             if (!TryStartHarvestSpriteReturnHome(this))
                 AttemptHarvestSpriteWork(this);
@@ -1116,7 +1116,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
             --sprite->work_state_data.frames_remaining;
         }
         break;
-    case 5: {
+    case HarvestSprite::WORK_RETURNING_HOME: {
         i32 x = x_q16 >> 16;
         if (x == 360) {
             if (static_cast<i32>(y_speed_q16) >= 0) {
@@ -1124,7 +1124,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
             } else if ((y_q16 >> 16) <= -8) {
                 sprite->TaskDayUpdate();
                 HarvestSpriteWorkStateData work;
-                sprite->method_0809E7C8(&work);
+                sprite->SetAtHutState(&work);
                 ActorLocation location;
                 InitializeHarvestSpriteHutLocation(&location, entry_index);
                 SetLocation(location);

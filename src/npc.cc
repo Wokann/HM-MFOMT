@@ -106,7 +106,7 @@ void Npc::SetChangedLocation()
     spoken_just_now = false;
 }
 
-void Npc::DayUpdate(u32 arg_00)
+void Npc::DayUpdate(u32 decay_roll)
 {
     if (!spoken_today && !gifted_today)
     {
@@ -115,7 +115,7 @@ void Npc::DayUpdate(u32 arg_00)
             days_since_last_spoken++;
         }
 
-        if (arg_00 < 10)
+        if (decay_roll < 10)
         {
             SubtractFriendship(1);
         }
