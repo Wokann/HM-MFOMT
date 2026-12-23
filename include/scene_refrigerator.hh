@@ -48,8 +48,6 @@ struct RefrigeratorSceneCore : GameSceneMenuSelectionCore {
     u32 phase;
 };
 
-#pragma interface "scene_refrigerator.hh"
-
 extern char const gText_Fridge_EmptyDescription[];
 extern char const gText_Fridge_WrappedGiftWarning[];
 extern char const gText_Fridge_Yes[];

@@ -58,8 +58,6 @@ struct BlacksmithShopSceneCore : ShopScreenCore {
     u32 work_days;
 };
 
-#pragma interface "scene_blacksmith_shop.hh"
-
 extern char const gText_Blacksmith_ToolUpgradeMenuLabel[];
 extern char const gText_Blacksmith_ToolUpgradeTitle[];
 extern char const gText_Blacksmith_Empty[];

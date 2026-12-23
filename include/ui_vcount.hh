@@ -3,7 +3,6 @@
 
 #include "hardware_interrupt_guard.hh"
 
-
 struct ShopScreenCore;
 
 // The context points to a live pointer slot owned by a UI scene.
@@ -40,8 +39,6 @@ struct UiVCountContextRegistration : UiVCountContextScope {
 #pragma interface "ui_vcount.hh"
 };
 
-#pragma interface "ui_vcount.hh"
-
 // Members deliberately follow the native lifetime and offset order.
 struct UiVCountBinding {
     explicit UiVCountBinding(ShopScreenCore * const & value);
@@ -53,8 +50,6 @@ struct UiVCountBinding {
     InterruptHandler previous_handler;
 };
 
-
 #include "ui_vcount_lifetimes.hh"
-
 
 #endif // UI_VCOUNT_HH

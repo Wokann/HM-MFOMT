@@ -49,8 +49,6 @@ struct BlacksmithShopResultSceneCore : GameSceneMenuSelectionCore {
     FixedStr<159> work_order_description;
 };
 
-#pragma interface "scene_blacksmith_upgrade.hh"
-
 extern char const gText_BlacksmithUpgrade_Tools[];
 extern char const gText_BlacksmithUpgrade_Items[];
 extern char const gText_BlacksmithUpgrade_SelectTool[];

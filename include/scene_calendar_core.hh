@@ -25,9 +25,6 @@ struct CalendarTextVariables : ScriptTextVariableStore {
     char const * partner_name;
 };
 
-
-#pragma interface "scene_calendar.hh"
-
 struct CalendarSprite {
     explicit inline CalendarSprite(IndexedResourceProvider * archive);
 
@@ -102,18 +99,12 @@ struct CalendarSceneCore : HardwareContext {
     CalendarTextVariables text_variables;
 };
 
-
-#pragma interface "scene_calendar.hh"
-
-#pragma interface "scene_calendar.hh"
-
 // One-based day, unlike the packed zero-based GameDate save value.
 struct PACKED CalendarFestivalDate
 {
     u8 season;
     u8 day;
 };
-
 
 extern CalendarFestivalDate const gCalendarFestivalDates[];
 extern char const gText_Calendar_Spring[];
@@ -141,6 +132,5 @@ extern char const gText_Calendar_Festival_YearEndGathering[];
 extern char const gText_Calendar_Festival_Marriage[];
 extern char const gText_Calendar_Festival_WeddingAnniversary[];
 extern char const gText_Calendar_Festival_NoPlans[];
-
 
 #endif // SCENE_CALENDAR_CORE_HH

@@ -34,7 +34,6 @@ struct ClinicShopSceneCore : ShopScreenCore {
 };
 
 // Member order releases the continuation before this owned core.
-#pragma interface "scene_clinic_shop.hh"
 
 struct ClinicCatalogEntry
 {

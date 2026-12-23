@@ -57,7 +57,6 @@ struct FarmMapScreenIndoorMarkers
     FarmMapScreenIndoorMarkerRow row_10;
     FarmMapScreenIndoorMarkerRow row_20;
 };
-#pragma interface "farm_map_screen.hh"
 
 struct FarmMapScreenCore;
 

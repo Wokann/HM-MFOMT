@@ -54,7 +54,6 @@ struct PoultryFarmShopSceneCore : ShopScreenCore {
 };
 
 // Member order releases the continuation before this owned core.
-#pragma interface "scene_poultry_farm_shop.hh"
 
 // The original shop directory consists of five contiguous 32-bit fields.
 // Keep both text pointers: some entries intentionally point at one text twice.

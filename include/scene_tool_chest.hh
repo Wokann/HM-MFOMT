@@ -45,8 +45,6 @@ struct ToolChestSceneCore : GameSceneMenuSelectionCore {
     u32 phase;
 };
 
-#pragma interface "scene_tool_chest.hh"
-
 extern char const gText_ToolChest_EmptyDescription[];
 extern char const gText_ToolChest_HeaderTools[];
 extern char const gText_ToolChest_Title[];

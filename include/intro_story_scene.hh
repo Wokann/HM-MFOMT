@@ -39,7 +39,6 @@ struct IntroStoryTextVariables : ScriptTextVariableStore
     virtual UiTextSubstitution Lookup(u32 code);
 };
 
-#pragma interface "intro_story_lifetimes.hh"
 struct IntroStorySceneCore : HardwareContext
 {
     explicit IntroStorySceneCore(GameStateSaveImage * saved);

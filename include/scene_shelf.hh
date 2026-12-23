@@ -48,8 +48,6 @@ struct ShelfSceneCore : GameSceneMenuSelectionCore {
     u32 phase;
 };
 
-#pragma interface "scene_shelf.hh"
-
 extern char const gText_Shelf_EmptyDescription[];
 extern char const gText_Shelf_WrappedGiftWarning[];
 extern char const gText_Shelf_Yes[];

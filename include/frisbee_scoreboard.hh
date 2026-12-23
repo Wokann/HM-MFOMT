@@ -69,8 +69,6 @@ struct FrisbeeScoreboardCore : HardwareContext {
     i32 phase;
 };
 
-#pragma interface "frisbee_scoreboard.hh"
-
 // Place one pre-rendered glyph in the core's 32-column tilemap. JP glyphs
 // occupy two columns; western glyphs occupy one. Both use two tile rows.
 extern "C" void WriteFrisbeeScoreboardGlyphTiles(FrisbeeScoreboardCore * core,

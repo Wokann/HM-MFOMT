@@ -159,7 +159,6 @@ struct UiTextOutput
     virtual u8 ShouldStop() { return false; }
 };
 
-#pragma interface "ui_text_commands.hh"
 struct UiTextInput
 {
     virtual ~UiTextInput() {}
@@ -170,7 +169,6 @@ struct UiTextInput
 
 // A repeating BG tile upload. Alternating mode toggles its nibble mask each
 // run; it is not compression. That mode requires at least one 32-byte tile.
-#pragma interface "ui_text_commands.hh"
 struct UiTextTileCopyCommand : HardwareLinkBase
 {
     UiTextTileCopyCommand(u32 const *, u32 *, u32, bool);
@@ -182,7 +180,6 @@ struct UiTextTileCopyCommand : HardwareLinkBase
     u16 alternate_nibbles : 1;
 };
 
-#pragma interface "ui_text_commands.hh"
 struct UiTextRowOutput : UiTextOutput
 {
     UiTextRowOutput(ObjPaletteCollectionEntry *, ObjTileCollection const &);
@@ -204,7 +201,6 @@ struct UiTextRowOutput : UiTextOutput
 
 // The native UI update copies input.pressed into this word-sized snapshot.
 // Only its low eight key bits are queried; allow_resume gates resumption.
-#pragma interface "ui_text_commands.hh"
 struct UiTextInputAdapter : UiTextInput
 {
     virtual ~UiTextInputAdapter() {}
@@ -216,7 +212,6 @@ struct UiTextInputAdapter : UiTextInput
     u8 allow_resume;
 };
 
-#pragma interface "ui_text_commands.hh"
 struct UiDmaTransferCommand : HardwareLinkBase
 {
     inline UiDmaTransferCommand(UiDmaTransferQueue & value);
@@ -246,7 +241,6 @@ static inline void UploadUiTextOutput(UiTextRowOutput * object)
         object->upload_pending = 0;
 }
 
-#pragma interface "ui_text_commands.hh"
 struct UiTextOutputUploadCommand : HardwareLinkBase
 {
     inline UiTextOutputUploadCommand(UiTextRowOutput * const & value);
@@ -257,7 +251,6 @@ struct UiTextOutputUploadCommand : HardwareLinkBase
 // One-shot window setup: a background screen block, border tile index,
 // background palette bank and hand-cursor OBJ palette bank. The upper nine
 // bits retain their previous value and still have no established meaning.
-#pragma interface "ui_text_commands.hh"
 struct UiTextWindowSetupCommand : HardwareLinkBase
 {
     UiTextWindowSetupCommand(u32, u32, u32, u32);

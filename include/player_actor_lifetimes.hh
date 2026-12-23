@@ -108,10 +108,7 @@ struct PlayerActorBase : AActorEntity {
     /* vt+AC */ virtual void ExitHotSpringBathingState() = 0;
 };
 
-
 struct FarmingTutorialWorldBase;
-
-#pragma interface "player_actor_lifetimes.hh"
 
 // The tutorial script VM addresses these five operations on entity 94.
 // Its ordinary player counterpart has a different, larger virtual interface.
@@ -125,7 +122,6 @@ struct FarmingTutorialPlayerBase : AActorEntity {
     /* vt+4C */ virtual void UseHeldItem() = 0;
 };
 
-#pragma interface "player_actor_lifetimes.hh"
 struct PlayerSpriteController : EntitySpriteController {
     PlayerSpriteController(PlayerActor * player);
 
@@ -141,7 +137,5 @@ struct PlayerSpriteController : EntitySpriteController {
     u8 next_footprint;
     u8 palette_refresh_requested;
 };
-
-
 
 #endif // PLAYER_ACTOR_LIFETIMES_HH

@@ -157,7 +157,6 @@ inline HardwareDmaQueueCommand::HardwareDmaQueueCommand(HardwareDmaQueue * state
 #include "hardware_display_state.hh"
 #include "hardware_sprite_buffer.hh"
 #include "hardware_input.hh"
-#include "hardware_linked_list.hh"
 #include "hardware_manager.hh"
 #include "hardware_dma.hh"
 

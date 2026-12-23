@@ -17,8 +17,6 @@ struct CalendarScene : AScene {
     SceneTransitionOwner continuation;
 };
 
-#pragma interface "scene_calendar.hh"
-
 // Retained calendar-theme trailer; no current direct reader is established.
 extern char const gText_Calendar_FallbackNone[];
 

@@ -38,8 +38,6 @@ struct GiftWrappingSceneCore : GameSceneMenuSelectionCore {
     i32 phase;
 };
 
-#pragma interface "scene_gift_wrapping.hh"
-
 extern char const gText_GiftWrap_EmptyDescription[];
 extern char const gText_GiftWrap_CannotWrap[];
 extern char const gText_GiftWrap_Confirm[];

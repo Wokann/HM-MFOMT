@@ -43,7 +43,6 @@ struct WateringMinigameTileHandles {
     ObjTileCollectionEntry result_actor;
 };
 
-#pragma interface "scene_watering_minigame.hh"
 // The native constructor calls HardwareContext, stores this class's vptr at
 // +4, and owns the resources declared below. Unrecovered RAM fields remain
 // explicit unknown storage. Owned members reproduce the native cleanup order.

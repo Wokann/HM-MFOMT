@@ -95,14 +95,12 @@ private:
     HorseRaceMedalExchangeScene & operator=(HorseRaceMedalExchangeScene const &);
 };
 
-#pragma interface "horse_race_medal_exchange.hh"
 struct HorseRacePrizeTextVariables : ScriptTextVariableStore {
     virtual ~HorseRacePrizeTextVariables() {}
     virtual inline UiTextSubstitution Lookup(u32 code);
     u32 prize_index;
 };
 
-#pragma interface "horse_race_medal_exchange.hh"
 // Native glyph records are halfword aligned; the tilemap following their
 // count is a complete 32-by-32 screen block.
 struct PACKED ALIGN(2) HorseRacePrizeGlyph {
@@ -146,15 +144,12 @@ struct HorseRaceMedalExchangeCore : HardwareContext {
     HorseRacePrizeTextVariables text_variables;
 };
 
-#pragma interface "horse_race_medal_exchange.hh"
 inline UiTextSubstitution HorseRacePrizeTextVariables::Lookup(u32 code)
 {
     if (code == 0xFF)
         return UiTextSubstitution(true, FixedStr<31>(gHorseRacePrizeCatalog[prize_index].name));
     return UiTextSubstitution(false, FixedStr<31>());
 }
-
-#pragma interface "horse_race_medal_exchange.hh"
 
 EXTERN_C
 void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core);

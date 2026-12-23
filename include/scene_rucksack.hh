@@ -41,8 +41,6 @@ struct RucksackMenuCore : GameSceneMenuSelectionCore {
     u32 phase;
 };
 
-#pragma interface "scene_rucksack.hh"
-
 extern char const gText_HomeStorage_ConfirmationYes[];
 extern char const gText_HomeStorage_ConfirmationNo[];
 extern char const gText_HomeStorage_EmptyDescription[];

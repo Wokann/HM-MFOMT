@@ -25,7 +25,6 @@ struct CookingScene : AScene {
 
 // Supplies the cooking result's item name and recovery descriptions to the
 // dialogue renderer. The item code is food index + 1 or article index + 0xAC.
-#pragma interface "scene_cooking.hh"
 struct CookingTextVariables : ScriptTextVariableStore {
     inline CookingTextVariables();
     virtual ~CookingTextVariables() {}
@@ -35,8 +34,6 @@ struct CookingTextVariables : ScriptTextVariableStore {
     u8 stamina_description;
     u8 fatigue_description;
 };
-
-#pragma interface "scene_cooking.hh"
 
 // Page and list controls store the flags after advancing their resource handle.
 struct CookingSpriteState {
@@ -123,8 +120,6 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     CookingTextVariables text_variables;
 };
 
-#pragma interface "scene_cooking.hh"
-
 EXTERN_C
 
 // The recipe screen indexes all eight utensil flags.
@@ -132,8 +127,6 @@ extern char const gText_Cooking_Recipe_PageBreak[];
 extern u16 const gCookingRecipeUtensilIconIds[8];
 
 EXTERN_C_END
-
-#pragma interface "scene_cooking.hh"
 
 // The native formatter indexes these fixed 29-byte recovery descriptions.
 extern char const gText_StaminaRecoveryStatus[9][29];
@@ -180,7 +173,6 @@ extern char const gText_Cooking_ResultComparison[];
 
 extern char const gText_Cooking_Recipe_LeaveAsIs[];
 
-#pragma interface "scene_cooking.hh"
 inline UiTextSubstitution CookingTextVariables::Lookup(u32 code)
 {
     switch (static_cast<i32>(code)) {

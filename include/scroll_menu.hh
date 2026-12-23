@@ -106,7 +106,6 @@ struct ScrollMenuSprite
     u8 visible;
 };
 
-#pragma interface "scroll_menu.hh"
 struct ScrollMenu : HardwareContext
 {
     ScrollMenu(u8 allow_select_exit);

@@ -84,8 +84,6 @@ struct FrisbeePalettePairTiles {
     FrisbeePaletteSlot palettes[2];
 };
 
-#pragma interface "frisbee.hh"
-
 // Sixteen contest sprites: horizontal course position and resource-variant index.
 struct FrisbeeContestMarker {
     i16 position;
@@ -226,10 +224,5 @@ struct FrisbeeCore : HardwareContext {
     u32 interface_sprite_tile_offsets[FRISBEE_INTERFACE_GROUP_COUNT];
     FrisbeeTextVariables text_variables;
 };
-
-#pragma interface "frisbee.hh"
-
-
-
 
 #endif // FRISBEE_CORE_HH

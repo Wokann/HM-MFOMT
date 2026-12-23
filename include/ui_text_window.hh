@@ -16,7 +16,6 @@ struct UiPosition {
 #endif
 };
 
-
 #ifdef __cplusplus
 #include "hardware_linked_list.hh"
 #include "hardware_display_state.hh"
@@ -52,11 +51,9 @@ struct ControlWidget {
     UiTextWindow * state;
 };
 
-
 // The enabled mode alternates the two pixel-nibble masks on each queued run.
 // It requires a nonzero tile count and an initial phase of zero or one.
 // Completion copies the original full tile data and removes the command.
-#pragma interface "ui_text_window_commands.cc"
 struct UiTextWindowTileUploadCommand : HardwareLinkBase {
     inline UiTextWindowTileUploadCommand(u32 const * source, u32 * destination, u32 count, bool dither);
 
@@ -67,9 +64,6 @@ struct UiTextWindowTileUploadCommand : HardwareLinkBase {
     u8 dither;
     u8 phase;
 };
-
-
-#pragma interface "ui_text_window_commands.cc"
 
 // This queued command redraws a BG screen block and installs its palette.
 // The drawing callback currently ignores y; the constructor still stores it.
@@ -86,7 +80,6 @@ struct UiTextWindowBorderCommand : HardwareLinkBase {
     u32 palette : 4;
     u32 unk_high : 13;
 };
-
 
 struct HardwareDisplayState;
 
@@ -130,7 +123,6 @@ struct UiTextWindow : UiTextWindowLayout {
     UiTextWindowTileUploadCommand upload;
     UiTextWindowBorderCommand border;
 };
-
 
 inline UiTextWindowBorderCommand::UiTextWindowBorderCommand(i32 x, i32 y,
     u32 width, u32 height, u32 screen, u32 tile, u32 bank)

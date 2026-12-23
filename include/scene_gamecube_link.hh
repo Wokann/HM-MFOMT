@@ -40,8 +40,6 @@ struct LinkProtocol {
 
 struct GameCubeLinkUiCore;
 
-#include "gamecube_link_save.hh"
-
 #pragma interface "scene_gamecube_link.hh"
 
 // These two native protocols differ in how they exchange their initial
@@ -243,7 +241,6 @@ struct LinkBlockProtocol : LinkProtocol {
 
 // Native JoyBus transport used by the GameCube link scene. The protocol
 // owns its SDK context; the four mode flags follow that exact context.
-#pragma interface "scene_gamecube_link.hh"
 
 struct GameCubeLinkUiScene : AScene {
     GameCubeLinkUiScene(SceneTransitionOwner next, GameStateSaveImage * image);
@@ -255,7 +252,6 @@ struct GameCubeLinkUiScene : AScene {
     SceneTransitionOwner continuation;
 };
 
-#pragma interface "scene_gamecube_link.hh"
 struct JoyBusLinkProtocol : LinkBlockProtocol {
     JoyBusLinkProtocol();
     virtual inline ~JoyBusLinkProtocol();
@@ -285,10 +281,6 @@ struct JoyBusLinkProtocol : LinkBlockProtocol {
     bool unk_1BA;
     bool unk_1BB;
 };
-
-#pragma interface "scene_gamecube_link.hh"
-
-#include "gamecube_link_save.hh"
 
 // HardwareContext is the primary base; the JoyBus interface starts at +8.
 // Its second vtable and adjusting entries come from real multiple inheritance.
@@ -331,11 +323,7 @@ struct GameCubeLinkUiCore : HardwareContext, JoyBusLinkProtocol {
     bool phase_changed;
 };
 
-#pragma interface "scene_gamecube_link.hh"
-
 #include "gamecube_link_scene.hh"
-
-#pragma interface "scene_gamecube_link.hh"
 
 #pragma interface "scene_gamecube_link.hh"
 
@@ -377,8 +365,6 @@ extern char const gText_LinkCommunication_ExchangeRestriction[];
 extern char const gText_LinkCommunication_ActionQuestion[];
 extern char const gText_LinkCommunication_Declined[];
 extern char const gText_LinkCommunication_Complete[];
-
-#pragma interface "scene_gamecube_link.hh"
 
 #include "scene_gamecube_link_callbacks.hh"
 

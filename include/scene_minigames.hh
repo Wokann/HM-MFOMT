@@ -20,9 +20,6 @@ struct ChickenFestivalContestScene : AScene {
     GameStateSaveImage * save;
 };
 
-#pragma interface "scene_minigames_lifetimes.cc"
-
-
 struct HarvestSpriteAnimalCareScene : AScene {
     inline HarvestSpriteAnimalCareScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
     virtual ~HarvestSpriteAnimalCareScene();
@@ -31,8 +28,6 @@ struct HarvestSpriteAnimalCareScene : AScene {
     GameStateSaveImage * save;
     i32 sprite_id;
 };
-
-#pragma interface "scene_minigames_lifetimes.cc"
 
 struct HarvestSpriteHarvestingScene : AScene {
     inline HarvestSpriteHarvestingScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
@@ -43,8 +38,6 @@ struct HarvestSpriteHarvestingScene : AScene {
     i32 sprite_id;
 };
 
-#pragma interface "scene_minigames_lifetimes.cc"
-
 struct HarvestSpriteWateringScene : AScene {
     inline HarvestSpriteWateringScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
     virtual ~HarvestSpriteWateringScene();
@@ -53,8 +46,6 @@ struct HarvestSpriteWateringScene : AScene {
     GameStateSaveImage * save;
     i32 sprite_id;
 };
-
-#pragma interface "scene_minigames_lifetimes.cc"
 
 #pragma interface "scene_minigames.cc"
 
@@ -81,6 +72,5 @@ inline HarvestSpriteWateringScene::HarvestSpriteWateringScene(
     : continuation(next), save(image), sprite_id(id) {}
 
 inline HarvestSpriteWateringScene::~HarvestSpriteWateringScene() {}
-
 
 #endif // SCENE_MINIGAMES_HH

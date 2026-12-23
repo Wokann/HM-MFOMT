@@ -35,7 +35,6 @@ struct SpecialMerchantShopSceneCore : ShopScreenCore {
 };
 
 // Member order releases the continuation before this owned core.
-#pragma interface "scene_special_merchant_shop.hh"
 
 struct SpecialMerchantShopCatalogEntry
 {

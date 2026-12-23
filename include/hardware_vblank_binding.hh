@@ -47,11 +47,8 @@ struct HardwareManagerPreviousBinding {
 
 // Save the previous VBlank callback and enable bit while this manager owns
 // IRQ slot zero. The halfword's following two bytes are natural padding.
-#ifdef __cplusplus
 // The manager owns this table together with its primary and secondary base
 // tables; the binding methods retain their separate physical code range.
-#pragma interface "hardware_vblank_binding.hh"
-#endif
 struct HardwareManagerVBlankBinding {
     struct HardwareLinkedList * commands;
 #ifdef __cplusplus
