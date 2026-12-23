@@ -7,7 +7,7 @@
 void EventScript_0056_LoveEvent_Gray_04_YellowHeart_PromiseToStayInTown_FollowupGrayDialogue(void)
 {
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_GRAY_YELLOW_HEART_RESPONSE) == GRAY_YELLOW_HEART_RESPONSE_BELIEVE_HE_WILL_STAY)
+    if (VarGet(VAR_GRAY_YELLOW_HEART_RESPONSE) == GRAY_YELLOW_HEART_RESPONSE_PROMISE_TO_STAY)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);

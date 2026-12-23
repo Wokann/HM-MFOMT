@@ -80,7 +80,7 @@ const char gText_LoveEvent_Gray_04_YellowHeart_GrayDiscussesPeopleLeavingTown[] 
 const char gText_LoveEvent_Gray_04_YellowHeart_GrayHesitatesToConfess[] =
     "Ah... But...{Press}";
 
-const char gText_LoveEvent_Gray_04_YellowHeart_GraySaysHeWillStayInTown[] =
+const char gText_LoveEvent_Gray_04_YellowHeart_GrayWouldMissPlayerIfSheLeft[] =
     "I just wanted to say\r\n"
     "I'd miss you if you\r\n"
     "moved away...{Press}\p"

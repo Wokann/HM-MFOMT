@@ -123,11 +123,11 @@ void EventScript_0052_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksm
     ShowTalkMessage(gText_LoveEvent_Gray_02_PurpleHeart_GrayExplainsInterestInOre);
     CloseTalkWindow();
     OpenTalkWindow();
-    var_0 = Show2TalkChoices(gText_LoveEvent_Gray_02_PurpleHeart_ChoiceAssumeGrayWillBecomeMaster, gText_LoveEvent_Gray_02_PurpleHeart_ChoicePraiseGrayAsMaster);
+    var_0 = Show2TalkChoices(gText_LoveEvent_Gray_02_PurpleHeart_ChoiceEffortIsExpected, gText_LoveEvent_Gray_02_PurpleHeart_ChoicePraiseGraysEffort);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            VarSet(VAR_GRAY_PURPLE_HEART_RESPONSE, GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER);
+            VarSet(VAR_GRAY_PURPLE_HEART_RESPONSE, GRAY_PURPLE_HEART_RESPONSE_EFFORT_IS_EXPECTED);
             CloseTalkWindow();
             AddMarriageCandidateLove(ENTITY_GRAY, NEG(2000));
             ShowEntityEmote(ENTITY_GRAY, ENTITY_EMOTE_THINKING, FALSE);
@@ -139,11 +139,11 @@ void EventScript_0052_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksm
             {
                 ShowTalkHeartIndicator(ENTITY_GRAY);
             }
-            ShowTalkMessage(gText_LoveEvent_Gray_02_PurpleHeart_GrayRejectsPrematurePraise);
+            ShowTalkMessage(gText_LoveEvent_Gray_02_PurpleHeart_GrayAgreesEffortIsExpected);
             CloseTalkWindow();
             break;
         case CHOICE_OPTION_2:
-            VarSet(VAR_GRAY_PURPLE_HEART_RESPONSE, GRAY_PURPLE_HEART_RESPONSE_ALREADY_GREAT);
+            VarSet(VAR_GRAY_PURPLE_HEART_RESPONSE, GRAY_PURPLE_HEART_RESPONSE_PRAISE_EFFORT);
             CloseTalkWindow();
             AddMarriageCandidateLove(ENTITY_GRAY, 3000);
             ShowEntityEmote(ENTITY_GRAY, ENTITY_EMOTE_HAPPY, FALSE);

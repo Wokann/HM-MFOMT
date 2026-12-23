@@ -7,7 +7,7 @@
 void EventScript_0053_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksmith_FollowupGrayDialogue(void)
 {
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_GRAY_PURPLE_HEART_RESPONSE) == GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER)
+    if (VarGet(VAR_GRAY_PURPLE_HEART_RESPONSE) == GRAY_PURPLE_HEART_RESPONSE_EFFORT_IS_EXPECTED)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
@@ -16,7 +16,7 @@ void EventScript_0053_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksm
         {
             ShowTalkHeartIndicator(ENTITY_GRAY);
         }
-        ShowTalkMessage(gText_LoveEvent_Gray_02_PurpleHeart_FutureMasterResponse_FollowupGrayAsksPlayersBusiness);
+        ShowTalkMessage(gText_LoveEvent_Gray_02_PurpleHeart_EffortExpectedResponse_FollowupGrayAsksPlayersBusiness);
         CloseTalkWindow();
     }
     else
@@ -28,7 +28,7 @@ void EventScript_0053_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksm
         {
             ShowTalkHeartIndicator(ENTITY_GRAY);
         }
-        ShowTalkMessage(gText_LoveEvent_Gray_02_PurpleHeart_AlreadyGreatResponse_FollowupGrayPromisesToWorkHarder);
+        ShowTalkMessage(gText_LoveEvent_Gray_02_PurpleHeart_PraiseResponse_FollowupGrayPromisesToWorkHarder);
         CloseTalkWindow();
     }
     SetEntityFacing(ENTITY_GRAY, FACING_RIGHT);

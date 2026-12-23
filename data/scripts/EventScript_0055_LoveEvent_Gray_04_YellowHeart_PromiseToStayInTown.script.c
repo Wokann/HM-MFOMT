@@ -160,7 +160,7 @@ void EventScript_0055_LoveEvent_Gray_04_YellowHeart_PromiseToStayInTown(void)
     {
         case CHOICE_OPTION_1:
             CloseTalkWindow();
-            VarSet(VAR_GRAY_YELLOW_HEART_RESPONSE, GRAY_YELLOW_HEART_RESPONSE_BELIEVE_HE_WILL_STAY);
+            VarSet(VAR_GRAY_YELLOW_HEART_RESPONSE, GRAY_YELLOW_HEART_RESPONSE_PROMISE_TO_STAY);
             AddMarriageCandidateLove(ENTITY_GRAY, 3000);
             ShowEntityEmote(ENTITY_GRAY, ENTITY_EMOTE_HAPPY, FALSE);
             WaitFrames(60);
@@ -180,7 +180,7 @@ void EventScript_0055_LoveEvent_Gray_04_YellowHeart_PromiseToStayInTown(void)
             ShowTalkHeartIndicator(ENTITY_GRAY);
             ShowTalkMessage(gText_LoveEvent_Gray_04_YellowHeart_GrayHesitatesToConfess);
             SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-            ShowTalkMessage(gText_LoveEvent_Gray_04_YellowHeart_GraySaysHeWillStayInTown);
+            ShowTalkMessage(gText_LoveEvent_Gray_04_YellowHeart_GrayWouldMissPlayerIfSheLeft);
             CloseTalkWindow();
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
@@ -201,7 +201,7 @@ void EventScript_0055_LoveEvent_Gray_04_YellowHeart_PromiseToStayInTown(void)
             break;
         case CHOICE_OPTION_2:
             CloseTalkWindow();
-            VarSet(VAR_GRAY_YELLOW_HEART_RESPONSE, GRAY_YELLOW_HEART_RESPONSE_EXPRESS_UNCERTAINTY);
+            VarSet(VAR_GRAY_YELLOW_HEART_RESPONSE, GRAY_YELLOW_HEART_RESPONSE_UNSURE_ABOUT_STAYING);
             AddMarriageCandidateLove(ENTITY_GRAY, NEG(2000));
             ShowEntityEmote(ENTITY_GRAY, ENTITY_EMOTE_THINKING, FALSE);
             WaitFrames(60);

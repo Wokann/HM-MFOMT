@@ -634,9 +634,9 @@ script_symbols
         gText_LoveEvent_Gray_02_PurpleHeart_GrayFeelsComfortableWithPlayer,
         gText_LoveEvent_Gray_02_PurpleHeart_GrayAsksAboutMiningShipments,
         gText_LoveEvent_Gray_02_PurpleHeart_GrayExplainsInterestInOre,
-        gText_LoveEvent_Gray_02_PurpleHeart_ChoiceAssumeGrayWillBecomeMaster,
-        gText_LoveEvent_Gray_02_PurpleHeart_ChoicePraiseGrayAsMaster,
-        gText_LoveEvent_Gray_02_PurpleHeart_GrayRejectsPrematurePraise,
+        gText_LoveEvent_Gray_02_PurpleHeart_ChoiceEffortIsExpected,
+        gText_LoveEvent_Gray_02_PurpleHeart_ChoicePraiseGraysEffort,
+        gText_LoveEvent_Gray_02_PurpleHeart_GrayAgreesEffortIsExpected,
         gText_LoveEvent_Gray_02_PurpleHeart_GrayExplainsHeHasMoreToLearn,
         gText_LoveEvent_Gray_02_PurpleHeart_GrayAsksPlayerNotToExpectTooMuch,
     },
@@ -644,8 +644,8 @@ script_symbols
     // Script ID: 0053
     EventScript_0053_LoveEvent_Gray_02_PurpleHeart_DiscussBecomingMasterBlacksmith_FollowupGrayDialogue
     {
-        gText_LoveEvent_Gray_02_PurpleHeart_FutureMasterResponse_FollowupGrayAsksPlayersBusiness,
-        gText_LoveEvent_Gray_02_PurpleHeart_AlreadyGreatResponse_FollowupGrayPromisesToWorkHarder,
+        gText_LoveEvent_Gray_02_PurpleHeart_EffortExpectedResponse_FollowupGrayAsksPlayersBusiness,
+        gText_LoveEvent_Gray_02_PurpleHeart_PraiseResponse_FollowupGrayPromisesToWorkHarder,
     },
 
     // Script ID: 0054
@@ -687,7 +687,7 @@ script_symbols
         gText_LoveEvent_Gray_04_YellowHeart_GrayRelievedPlayerWillStay,
         gText_LoveEvent_Gray_04_YellowHeart_GrayDiscussesPeopleLeavingTown,
         gText_LoveEvent_Gray_04_YellowHeart_GrayHesitatesToConfess,
-        gText_LoveEvent_Gray_04_YellowHeart_GraySaysHeWillStayInTown,
+        gText_LoveEvent_Gray_04_YellowHeart_GrayWouldMissPlayerIfSheLeft,
         gText_LoveEvent_Gray_04_YellowHeart_GraySaysGoodbyeAfterPromise,
         gText_LoveEvent_Gray_04_YellowHeart_GrayWorriesPlayerMayLeave,
         gText_LoveEvent_Gray_04_YellowHeart_GrayWithdrawsQuestion,

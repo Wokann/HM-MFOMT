@@ -32,13 +32,13 @@ const char gText_LoveEvent_Gray_02_PurpleHeart_GrayExplainsInterestInOre[] =
     "もっと努力しないとって思って\r\n"
     "さ。{Press}";
 
-const char gText_LoveEvent_Gray_02_PurpleHeart_ChoiceAssumeGrayWillBecomeMaster[] =
+const char gText_LoveEvent_Gray_02_PurpleHeart_ChoiceEffortIsExpected[] =
     "当然だろう";
 
-const char gText_LoveEvent_Gray_02_PurpleHeart_ChoicePraiseGrayAsMaster[] =
+const char gText_LoveEvent_Gray_02_PurpleHeart_ChoicePraiseGraysEffort[] =
     "偉い";
 
-const char gText_LoveEvent_Gray_02_PurpleHeart_GrayRejectsPrematurePraise[] =
+const char gText_LoveEvent_Gray_02_PurpleHeart_GrayAgreesEffortIsExpected[] =
     "…そうだよね。\r\n"
     "当然のことだよね。{Press}";
 
