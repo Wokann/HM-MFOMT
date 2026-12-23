@@ -124,8 +124,8 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
 {
     dog_gauge_limit = save->dog.frisbee_gauge_limit;
     dog_affection = save->dog.GetAffection();
-    round_banner = 0;
-    loaded_round_banner = 0;
+    round_banner = FRISBEE_ROUND_BANNER_NONE;
+    loaded_round_banner = FRISBEE_ROUND_BANNER_NONE;
     background_animation_frame = 0;
     background_animation_tick = 0;
     first_throw_distance = 0;
@@ -137,74 +137,14 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
     round_throw_count = 0;
     daily_throw_count = save->dog.frisbee_throws_today;
     pause_flags = 0;
-    dialogue_phase = 2;
+    dialogue_phase = FRISBEE_DIALOGUE_FINISHED;
 }
-
-enum FrisbeeRoundBanner {
-    FRISBEE_ROUND_BANNER_NONE,
-    FRISBEE_ROUND_BANNER_START,
-    FRISBEE_ROUND_BANNER_MISS,
-    FRISBEE_ROUND_BANNER_GOOD
-};
-
-enum FrisbeeDialoguePhase {
-    DIALOGUE_REQUEST_WINDOW = 0,
-    DIALOGUE_CLOSE_WINDOW = 1,
-    DIALOGUE_FINISHED = 2,
-    DIALOGUE_QUEUE_MESSAGE = 3,
-    DIALOGUE_WAIT_FOR_CHOICE = 4,
-    DIALOGUE_MESSAGE_COMPLETE = 5
-};
 
 extern "C" void LoadFrisbeeBackground(FrisbeeCore * core);
 extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core);
 extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core);
 extern "C" void DrawFrisbeeRound(FrisbeeCore * core);
 static void UpdateFrisbeeDialogue(FrisbeeCore * core);
-
-enum FrisbeeRoundPhase {
-    ROUND_OPEN = 0,
-    ROUND_WAIT_FOR_INITIAL_FADE = 1,
-    ROUND_ASK_FOR_EXPLANATION = 2,
-    ROUND_DESCRIBE_TIMING = 3,
-    ROUND_DEMONSTRATE_GAUGE = 4,
-    ROUND_DESCRIBE_GREEN_ZONE = 5,
-    ROUND_DESCRIBE_RED_ZONE = 6,
-    ROUND_DESCRIBE_PRACTICE = 7,
-    ROUND_DESCRIBE_TOURNAMENT = 8,
-    ROUND_REPEAT_EXPLANATION = 9,
-    ROUND_RESTART = 10,
-    ROUND_WAIT_FOR_RESTART_FADE = 11,
-    ROUND_START_COUNTDOWN = 12,
-    ROUND_HIDE_START_BANNER = 13,
-    ROUND_AIM = 14,
-    ROUND_THROW_ACTIVE = 16,
-    ROUND_HOLD_GOOD_BANNER = 17,
-    ROUND_HOLD_DISTANCE = 18,
-    ROUND_HOLD_MISS_BANNER = 19,
-    ROUND_FOUND_ITEM = 20,
-    ROUND_FOUND_NOTHING = 21,
-    ROUND_RECORD_THROW = 22,
-    ROUND_ASK_TO_PLAY_AGAIN = 23,
-    ROUND_ANNOUNCE_NEXT_THROW = 24,
-    ROUND_ANNOUNCE_TOURNAMENT_END = 25,
-    ROUND_ANNOUNCE_DOG_REFUSAL = 26,
-    ROUND_CLOSE = 27,
-    ROUND_WAIT_FOR_FINAL_FADE = 28,
-};
-
-enum FrisbeeRunState {
-    RUN_FINISH = 0,
-    RUN_RESTART_AFTER_EXPLANATION = 1,
-    RUN_RESTART_EXPLANATION = 2,
-};
-
-enum {
-    ROUND_PAUSED = 1,
-    ROUND_PAUSE_AVAILABLE = 2,
-    INITIAL_DOG_SPRITE_ID = 0x35F,
-    COURSE_FRAMES_PER_BACKGROUND = 20,
-};
 
 SceneTransitionOwner FrisbeeCore::Run()
 {
@@ -218,52 +158,52 @@ SceneTransitionOwner FrisbeeCore::Run()
     HardwareBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
     LoadFrisbeeBackground(this);
     InitializeFrisbeeInterfaceResources(this);
-    previous_dog_animation_id = INITIAL_DOG_SPRITE_ID;
+    previous_dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
     music_player_0.Start(AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME);
 
-    round_phase = ROUND_OPEN;
+    round_phase = FRISBEE_ROUND_OPEN;
     bool finished = false;
-    i32 restart = RUN_FINISH;
+    i32 restart = FRISBEE_RUN_FINISH;
 
     do {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&state);
         rand();
 
-        if (pause_flags & ROUND_PAUSE_AVAILABLE) {
+        if (pause_flags & FRISBEE_ROUND_PAUSE_AVAILABLE) {
             if (static_cast<u16>(GetHardwarePressedKeys(&state) & START_BUTTON)) {
-                pause_flags ^= ROUND_PAUSED;
+                pause_flags ^= FRISBEE_ROUND_PAUSED;
                 music_player_2.Start(AUDIO_SFX_ATTENTION_CHIME);
             }
-            if (pause_flags & ROUND_PAUSED) {
+            if (pause_flags & FRISBEE_ROUND_PAUSED) {
                 DrawFrisbeeRound(this);
                 continue;
             }
         }
 
         switch (round_phase) {
-        case ROUND_OPEN:
-        case ROUND_RESTART: {
+        case FRISBEE_ROUND_OPEN:
+        case FRISBEE_ROUND_RESTART: {
             dog_x = 96 << 16;
             dog_y = 80 << 16;
-            throw_outcome = 0;
+            throw_outcome = FRISBEE_THROW_NONE;
             dog_movement_flags = 0;
-            dog_animation_id = INITIAL_DOG_SPRITE_ID;
+            dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
             course_scroll_x = 0;
             power_gauge_cursor_y = 143;
             best_distance = 0;
-            if (restart == RUN_RESTART_AFTER_EXPLANATION) {
+            if (restart == FRISBEE_RUN_RESTART_AFTER_EXPLANATION) {
                 UpdatePowerGauge(dog_gauge_limit);
-                round_phase = ROUND_WAIT_FOR_RESTART_FADE;
+                round_phase = FRISBEE_ROUND_WAIT_FOR_RESTART_FADE;
             } else {
                 UpdatePowerGauge(128);
-                round_phase = ROUND_WAIT_FOR_INITIAL_FADE;
+                round_phase = FRISBEE_ROUND_WAIT_FOR_INITIAL_FADE;
             }
             sprite_318.visible = 0;
             disc_landing_effect_started = 0;
-            round_action_phase = 0;
-            disc_phase = 0;
-            dog_action_phase = 0;
+            round_action_phase = FRISBEE_ACTION_LOAD_IDLE;
+            disc_phase = FRISBEE_DISC_REST;
+            dog_action_phase = FRISBEE_DOG_WAIT_FOR_THROW;
 
             HardwareBlendObject * effect = fade.object;
             i16 step = 0x889;
@@ -272,89 +212,89 @@ SceneTransitionOwner FrisbeeCore::Run()
             break;
         }
 
-        case ROUND_WAIT_FOR_INITIAL_FADE: {
+        case FRISBEE_ROUND_WAIT_FOR_INITIAL_FADE: {
             if (fade.IsQueued())
                 break;
-            dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-            if (restart == RUN_FINISH) {
-                round_phase = ROUND_ASK_FOR_EXPLANATION;
+            dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+            if (restart == FRISBEE_RUN_FINISH) {
+                round_phase = FRISBEE_ROUND_ASK_FOR_EXPLANATION;
                 break;
             }
-            round_phase = ROUND_DESCRIBE_TIMING;
+            round_phase = FRISBEE_ROUND_DESCRIBE_TIMING;
             break;
         }
 
-        case ROUND_ASK_FOR_EXPLANATION:
-            if (dialogue_phase != DIALOGUE_FINISHED)
+        case FRISBEE_ROUND_ASK_FOR_EXPLANATION:
+            if (dialogue_phase != FRISBEE_DIALOGUE_FINISHED)
                 break;
             if (dialogue_choice == 1) {
                 pause_flags = 0;
-                restart = RUN_RESTART_AFTER_EXPLANATION;
-                round_phase = ROUND_CLOSE;
+                restart = FRISBEE_RUN_RESTART_AFTER_EXPLANATION;
+                round_phase = FRISBEE_ROUND_CLOSE;
             } else {
-                round_action_phase = 4;
-                round_phase = ROUND_DESCRIBE_TIMING;
+                round_action_phase = FRISBEE_ACTION_START_GAUGE;
+                round_phase = FRISBEE_ROUND_DESCRIBE_TIMING;
             }
             break;
 
-        case ROUND_DESCRIBE_TIMING:
-            if (dialogue_phase != DIALOGUE_FINISHED)
+        case FRISBEE_ROUND_DESCRIBE_TIMING:
+            if (dialogue_phase != FRISBEE_DIALOGUE_FINISHED)
                 break;
-            round_action_phase = 4;
-            round_phase = ROUND_DEMONSTRATE_GAUGE;
+            round_action_phase = FRISBEE_ACTION_START_GAUGE;
+            round_phase = FRISBEE_ROUND_DEMONSTRATE_GAUGE;
             break;
 
-        case ROUND_DEMONSTRATE_GAUGE:
+        case FRISBEE_ROUND_DEMONSTRATE_GAUGE:
             if (power_gauge_sweep_count > 2 && power_gauge_cursor_y <= 111) {
-                pause_flags = ROUND_PAUSED;
-                dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-                round_phase = ROUND_DESCRIBE_GREEN_ZONE;
+                pause_flags = FRISBEE_ROUND_PAUSED;
+                dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+                round_phase = FRISBEE_ROUND_DESCRIBE_GREEN_ZONE;
             }
             break;
 
-        case ROUND_DESCRIBE_GREEN_ZONE:
-            if (dialogue_phase != DIALOGUE_FINISHED)
+        case FRISBEE_ROUND_DESCRIBE_GREEN_ZONE:
+            if (dialogue_phase != FRISBEE_DIALOGUE_FINISHED)
                 break;
-            dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-            round_phase = ROUND_DESCRIBE_RED_ZONE;
+            dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+            round_phase = FRISBEE_ROUND_DESCRIBE_RED_ZONE;
             break;
 
-        case ROUND_DESCRIBE_RED_ZONE:
-            if (dialogue_phase != DIALOGUE_FINISHED)
+        case FRISBEE_ROUND_DESCRIBE_RED_ZONE:
+            if (dialogue_phase != FRISBEE_DIALOGUE_FINISHED)
                 break;
-            dialogue_phase = DIALOGUE_REQUEST_WINDOW;
+            dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
             if (!contest)
-                round_phase = ROUND_DESCRIBE_PRACTICE;
+                round_phase = FRISBEE_ROUND_DESCRIBE_PRACTICE;
             else
-                round_phase = ROUND_DESCRIBE_TOURNAMENT;
+                round_phase = FRISBEE_ROUND_DESCRIBE_TOURNAMENT;
             break;
 
-        case ROUND_DESCRIBE_PRACTICE:
-        case ROUND_DESCRIBE_TOURNAMENT:
-        case ROUND_REPEAT_EXPLANATION:
-            if (dialogue_phase != DIALOGUE_FINISHED)
+        case FRISBEE_ROUND_DESCRIBE_PRACTICE:
+        case FRISBEE_ROUND_DESCRIBE_TOURNAMENT:
+        case FRISBEE_ROUND_REPEAT_EXPLANATION:
+            if (dialogue_phase != FRISBEE_DIALOGUE_FINISHED)
                 break;
             if (dialogue_choice == 0) {
-                restart = RUN_RESTART_AFTER_EXPLANATION;
+                restart = FRISBEE_RUN_RESTART_AFTER_EXPLANATION;
             } else {
                 pause_flags = 0;
-                round_action_phase = 2;
-                restart = RUN_RESTART_EXPLANATION;
+                round_action_phase = FRISBEE_ACTION_READY;
+                restart = FRISBEE_RUN_RESTART_EXPLANATION;
             }
-            round_phase = ROUND_CLOSE;
+            round_phase = FRISBEE_ROUND_CLOSE;
             break;
 
-        case ROUND_WAIT_FOR_RESTART_FADE: {
+        case FRISBEE_ROUND_WAIT_FOR_RESTART_FADE: {
             if (fade.IsQueued())
                 break;
             pause_flags = 0;
-            round_action_phase = 2;
+            round_action_phase = FRISBEE_ACTION_READY;
             countdown_frames = 60;
-            round_phase = ROUND_START_COUNTDOWN;
+            round_phase = FRISBEE_ROUND_START_COUNTDOWN;
             break;
         }
 
-        case ROUND_START_COUNTDOWN:
+        case FRISBEE_ROUND_START_COUNTDOWN:
             if (--countdown_frames < 0) {
                 music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
                 power_gauge_cursor_y = 143;
@@ -364,28 +304,28 @@ SceneTransitionOwner FrisbeeCore::Run()
             }
             break;
 
-        case ROUND_HIDE_START_BANNER:
+        case FRISBEE_ROUND_HIDE_START_BANNER:
             if (--countdown_frames < 0) {
                 round_banner = FRISBEE_ROUND_BANNER_NONE;
-                round_action_phase = 4;
+                round_action_phase = FRISBEE_ACTION_START_GAUGE;
                 round_phase++;
             }
             break;
 
-        case ROUND_AIM:
+        case FRISBEE_ROUND_AIM:
             if (static_cast<u16>(GetHardwarePressedKeys(&state) & A_BUTTON)) {
-                round_phase = ROUND_THROW_ACTIVE;
-                pause_flags = ROUND_PAUSE_AVAILABLE;
+                round_phase = FRISBEE_ROUND_THROW_ACTIVE;
+                pause_flags = FRISBEE_ROUND_PAUSE_AVAILABLE;
             }
             break;
 
-        case ROUND_THROW_ACTIVE:
+        case FRISBEE_ROUND_THROW_ACTIVE:
             if (!throw_finished)
                 break;
             pause_flags = 0;
             switch (throw_outcome) {
-            case 1:
-            case 2:
+            case FRISBEE_THROW_RUNNING_CATCH:
+            case FRISBEE_THROW_JUMP_CATCH:
                 if (power_gauge_cursor_y < power_gauge_endpoint_y)
                     dog_gauge_limit += 2;
                 else
@@ -395,37 +335,37 @@ SceneTransitionOwner FrisbeeCore::Run()
                 music_player_2.Start(AUDIO_SFX_STAR_SPARKLE);
                 countdown_frames = 60;
                 round_banner = FRISBEE_ROUND_BANNER_GOOD;
-                round_phase = ROUND_HOLD_GOOD_BANNER;
+                round_phase = FRISBEE_ROUND_HOLD_GOOD_BANNER;
                 break;
-            case 3:
-            case 4:
-            case 5:
-            case 7:
+            case FRISBEE_THROW_RUNNING_MISS:
+            case FRISBEE_THROW_JUMP_MISS:
+            case FRISBEE_THROW_RUN_PAST:
+            case FRISBEE_THROW_MINIMUM_POWER:
                 if (power_gauge_cursor_y < power_gauge_endpoint_y + 16)
                     dog_affection = dog_affection > 0 ? dog_affection - 1 : 0;
                 music_player_2.Start(AUDIO_SFX_MINIGAME_FAILURE);
                 countdown_frames = 60;
                 round_banner = FRISBEE_ROUND_BANNER_MISS;
-                round_phase = ROUND_HOLD_MISS_BANNER;
+                round_phase = FRISBEE_ROUND_HOLD_MISS_BANNER;
                 break;
-            case 6:
-                dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-                round_phase = ROUND_ANNOUNCE_DOG_REFUSAL;
+            case FRISBEE_THROW_REFUSED:
+                dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+                round_phase = FRISBEE_ROUND_ANNOUNCE_DOG_REFUSAL;
                 break;
-            case 8:
+            case FRISBEE_THROW_SEARCH:
                 music_player_2.Start(AUDIO_SFX_STAR_SPARKLE);
-                dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-                round_phase = ROUND_FOUND_ITEM;
+                dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+                round_phase = FRISBEE_ROUND_FOUND_ITEM;
                 break;
-            case 9:
+            case FRISBEE_THROW_SEARCH_EMPTY:
                 music_player_2.Start(AUDIO_SFX_MINIGAME_FAILURE);
-                dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-                round_phase = ROUND_FOUND_NOTHING;
+                dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+                round_phase = FRISBEE_ROUND_FOUND_NOTHING;
                 break;
             }
             break;
 
-        case ROUND_HOLD_GOOD_BANNER:
+        case FRISBEE_ROUND_HOLD_GOOD_BANNER:
             if (--countdown_frames < 0) {
                 round_banner = FRISBEE_ROUND_BANNER_NONE;
                 countdown_frames = 128;
@@ -441,83 +381,83 @@ SceneTransitionOwner FrisbeeCore::Run()
                     second_throw_distance = best_distance;
                 }
                 distance_flash_timer = 0;
-                round_phase = ROUND_HOLD_DISTANCE;
+                round_phase = FRISBEE_ROUND_HOLD_DISTANCE;
             }
             break;
 
-        case ROUND_HOLD_DISTANCE:
+        case FRISBEE_ROUND_HOLD_DISTANCE:
             if (--countdown_frames < 0) {
                 visible_distance_flags = 7;
                 distance_flash_mask = 0;
-                dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-                round_phase = ROUND_RECORD_THROW;
+                dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+                round_phase = FRISBEE_ROUND_RECORD_THROW;
             }
             break;
 
-        case ROUND_HOLD_MISS_BANNER:
+        case FRISBEE_ROUND_HOLD_MISS_BANNER:
             if (--countdown_frames < 0) {
                 round_banner = FRISBEE_ROUND_BANNER_NONE;
-                dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-                round_phase = ROUND_RECORD_THROW;
+                dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+                round_phase = FRISBEE_ROUND_RECORD_THROW;
             }
             break;
 
-        case ROUND_FOUND_ITEM:
-            if (dialogue_phase == DIALOGUE_FINISHED) {
+        case FRISBEE_ROUND_FOUND_ITEM:
+            if (dialogue_phase == FRISBEE_DIALOGUE_FINISHED) {
                 sprite_430.visible = 0;
-                dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-                round_phase = ROUND_RECORD_THROW;
+                dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+                round_phase = FRISBEE_ROUND_RECORD_THROW;
             }
             break;
 
-        case ROUND_FOUND_NOTHING:
-            if (dialogue_phase == DIALOGUE_FINISHED) {
-                dialogue_phase = DIALOGUE_REQUEST_WINDOW;
-                round_phase = ROUND_RECORD_THROW;
+        case FRISBEE_ROUND_FOUND_NOTHING:
+            if (dialogue_phase == FRISBEE_DIALOGUE_FINISHED) {
+                dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
+                round_phase = FRISBEE_ROUND_RECORD_THROW;
             }
             break;
 
-        case ROUND_RECORD_THROW: {
+        case FRISBEE_ROUND_RECORD_THROW: {
             daily_throw_count++;
             ++round_throw_count;
             if (!contest) {
-                round_phase = ROUND_ASK_TO_PLAY_AGAIN;
+                round_phase = FRISBEE_ROUND_ASK_TO_PLAY_AGAIN;
                 break;
             }
             if (round_throw_count == 1) {
-                round_phase = ROUND_ANNOUNCE_NEXT_THROW;
+                round_phase = FRISBEE_ROUND_ANNOUNCE_NEXT_THROW;
                 break;
             }
-            round_phase = ROUND_ANNOUNCE_TOURNAMENT_END;
+            round_phase = FRISBEE_ROUND_ANNOUNCE_TOURNAMENT_END;
             break;
         }
 
-        case ROUND_ASK_TO_PLAY_AGAIN:
-            if (dialogue_phase != DIALOGUE_FINISHED)
+        case FRISBEE_ROUND_ASK_TO_PLAY_AGAIN:
+            if (dialogue_phase != FRISBEE_DIALOGUE_FINISHED)
                 break;
             if (dialogue_choice == 0)
-                restart = RUN_RESTART_AFTER_EXPLANATION;
+                restart = FRISBEE_RUN_RESTART_AFTER_EXPLANATION;
             else
-                restart = RUN_FINISH;
-            round_phase = ROUND_CLOSE;
+                restart = FRISBEE_RUN_FINISH;
+            round_phase = FRISBEE_ROUND_CLOSE;
             break;
 
-        case ROUND_ANNOUNCE_NEXT_THROW:
-            if (dialogue_phase != DIALOGUE_FINISHED)
+        case FRISBEE_ROUND_ANNOUNCE_NEXT_THROW:
+            if (dialogue_phase != FRISBEE_DIALOGUE_FINISHED)
                 break;
-            restart = RUN_RESTART_AFTER_EXPLANATION;
-            round_phase = ROUND_CLOSE;
+            restart = FRISBEE_RUN_RESTART_AFTER_EXPLANATION;
+            round_phase = FRISBEE_ROUND_CLOSE;
             break;
 
-        case ROUND_ANNOUNCE_TOURNAMENT_END:
-        case ROUND_ANNOUNCE_DOG_REFUSAL:
-            if (dialogue_phase != DIALOGUE_FINISHED)
+        case FRISBEE_ROUND_ANNOUNCE_TOURNAMENT_END:
+        case FRISBEE_ROUND_ANNOUNCE_DOG_REFUSAL:
+            if (dialogue_phase != FRISBEE_DIALOGUE_FINISHED)
                 break;
-            restart = RUN_FINISH;
-            round_phase = ROUND_CLOSE;
+            restart = FRISBEE_RUN_FINISH;
+            round_phase = FRISBEE_ROUND_CLOSE;
             break;
 
-        case ROUND_CLOSE: {
+        case FRISBEE_ROUND_CLOSE: {
             HardwareBlendObject * effect = fade.object;
             i16 step = 0x889;
             effect->blend.End(step, 1, 1);
@@ -526,11 +466,11 @@ SceneTransitionOwner FrisbeeCore::Run()
             break;
         }
 
-        case ROUND_WAIT_FOR_FINAL_FADE: {
+        case FRISBEE_ROUND_WAIT_FOR_FINAL_FADE: {
             if (fade.IsQueued())
                 break;
-            if (restart != RUN_FINISH) {
-                round_phase = ROUND_OPEN;
+            if (restart != FRISBEE_RUN_FINISH) {
+                round_phase = FRISBEE_ROUND_OPEN;
                 break;
             }
 
@@ -582,7 +522,7 @@ SceneTransitionOwner FrisbeeCore::Run()
         GetHardwareDisplayState(&state)->registers.background_scroll[3][0] =
             (display_value.value = course_scroll_x);
         u8 tick = background_animation_tick;
-        if (tick < COURSE_FRAMES_PER_BACKGROUND) {
+        if (tick < FRISBEE_COURSE_FRAMES_PER_BACKGROUND) {
             background_animation_tick = tick + 1;
         } else {
             // Keep the zero load on the rollover path, after the scroll update.
@@ -614,96 +554,96 @@ void UpdateFrisbeeDialogue(FrisbeeCore * core)
     HardwareMusicPlayerSlot * const music = &core->music_player_1;
     switch (window->Update(input, sprites, display, links, interrupts, music)) {
     case UI_WINDOW_HIDDEN:
-        if (core->dialogue_phase == DIALOGUE_REQUEST_WINDOW) {
+        if (core->dialogue_phase == FRISBEE_DIALOGUE_REQUEST_WINDOW) {
             OpenUiWindow(core->ui_state.Get());
-            core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
+            core->dialogue_phase = FRISBEE_DIALOGUE_QUEUE_MESSAGE;
         } else {
-            core->dialogue_phase = DIALOGUE_FINISHED;
+            core->dialogue_phase = FRISBEE_DIALOGUE_FINISHED;
         }
         break;
     case UI_WINDOW_READY:
-        if (core->dialogue_phase == DIALOGUE_MESSAGE_COMPLETE) {
+        if (core->dialogue_phase == FRISBEE_DIALOGUE_MESSAGE_COMPLETE) {
             CloseUiWindow(core->ui_state.Get());
-            core->dialogue_phase = DIALOGUE_CLOSE_WINDOW;
-        } else if (core->dialogue_phase == DIALOGUE_WAIT_FOR_CHOICE) {
+            core->dialogue_phase = FRISBEE_DIALOGUE_CLOSE_WINDOW;
+        } else if (core->dialogue_phase == FRISBEE_DIALOGUE_WAIT_FOR_CHOICE) {
             u32 choice = core->ui_state->GetChoiceResult();
             i16 first_option = 0;
-            core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
+            core->dialogue_phase = FRISBEE_DIALOGUE_QUEUE_MESSAGE;
             switch (core->round_phase) {
-            case ROUND_ASK_FOR_EXPLANATION:
+            case FRISBEE_ROUND_ASK_FOR_EXPLANATION:
                 if (choice == 1) {
                     core->dialogue_choice = first_option;
-                    core->round_phase = ROUND_DESCRIBE_TIMING;
+                    core->round_phase = FRISBEE_ROUND_DESCRIBE_TIMING;
                 } else if (choice == 2) {
                     core->dialogue_choice = 1;
-                    core->dialogue_phase = DIALOGUE_MESSAGE_COMPLETE;
+                    core->dialogue_phase = FRISBEE_DIALOGUE_MESSAGE_COMPLETE;
                 }
                 break;
-            case ROUND_REPEAT_EXPLANATION:
+            case FRISBEE_ROUND_REPEAT_EXPLANATION:
                 if (choice == 1)
                     core->dialogue_choice = first_option;
                 else if (choice == 2)
                     core->dialogue_choice = 1;
-                core->dialogue_phase = DIALOGUE_MESSAGE_COMPLETE;
+                core->dialogue_phase = FRISBEE_DIALOGUE_MESSAGE_COMPLETE;
                 break;
-            case ROUND_ASK_TO_PLAY_AGAIN:
+            case FRISBEE_ROUND_ASK_TO_PLAY_AGAIN:
                 if (choice == 1)
                     core->dialogue_choice = first_option;
                 else if (choice == 2)
                     core->dialogue_choice = 1;
-                core->dialogue_phase = DIALOGUE_MESSAGE_COMPLETE;
+                core->dialogue_phase = FRISBEE_DIALOGUE_MESSAGE_COMPLETE;
                 break;
             }
-        } else if (core->dialogue_phase == DIALOGUE_QUEUE_MESSAGE) {
-            core->dialogue_phase = DIALOGUE_MESSAGE_COMPLETE;
+        } else if (core->dialogue_phase == FRISBEE_DIALOGUE_QUEUE_MESSAGE) {
+            core->dialogue_phase = FRISBEE_DIALOGUE_MESSAGE_COMPLETE;
             switch (core->round_phase) {
-            case ROUND_ASK_FOR_EXPLANATION:
+            case FRISBEE_ROUND_ASK_FOR_EXPLANATION:
                 SetUiWindowPromptChoices(core->ui_state.Get(), gText_Frisbee_ExplanationQuestion,
                     gText_Frisbee_Yes, gText_Frisbee_No, nullptr, nullptr, nullptr);
-                core->dialogue_phase = DIALOGUE_WAIT_FOR_CHOICE;
+                core->dialogue_phase = FRISBEE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case ROUND_DESCRIBE_TIMING:
+            case FRISBEE_ROUND_DESCRIBE_TIMING:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationCursorTiming);
                 break;
-            case ROUND_DESCRIBE_GREEN_ZONE:
+            case FRISBEE_ROUND_DESCRIBE_GREEN_ZONE:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationGreenZone);
                 break;
-            case ROUND_DESCRIBE_RED_ZONE:
+            case FRISBEE_ROUND_DESCRIBE_RED_ZONE:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationRedZone);
                 break;
-            case ROUND_DESCRIBE_PRACTICE:
+            case FRISBEE_ROUND_DESCRIBE_PRACTICE:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationPractice);
-                core->round_phase = ROUND_REPEAT_EXPLANATION;
-                core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
+                core->round_phase = FRISBEE_ROUND_REPEAT_EXPLANATION;
+                core->dialogue_phase = FRISBEE_DIALOGUE_QUEUE_MESSAGE;
                 break;
-            case ROUND_DESCRIBE_TOURNAMENT:
+            case FRISBEE_ROUND_DESCRIBE_TOURNAMENT:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ExplanationTournament);
-                core->round_phase = ROUND_REPEAT_EXPLANATION;
-                core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
+                core->round_phase = FRISBEE_ROUND_REPEAT_EXPLANATION;
+                core->dialogue_phase = FRISBEE_DIALOGUE_QUEUE_MESSAGE;
                 break;
-            case ROUND_REPEAT_EXPLANATION:
+            case FRISBEE_ROUND_REPEAT_EXPLANATION:
                 SetUiWindowPromptChoices(core->ui_state.Get(), gText_Frisbee_ExplainAgain,
                     gText_Frisbee_No, gText_Frisbee_Yes, nullptr, nullptr, nullptr);
-                core->dialogue_phase = DIALOGUE_WAIT_FOR_CHOICE;
+                core->dialogue_phase = FRISBEE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case ROUND_ANNOUNCE_NEXT_THROW:
+            case FRISBEE_ROUND_ANNOUNCE_NEXT_THROW:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_ThrowAgain);
                 break;
-            case ROUND_ANNOUNCE_TOURNAMENT_END:
+            case FRISBEE_ROUND_ANNOUNCE_TOURNAMENT_END:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_TournamentFinished);
                 break;
-            case ROUND_ASK_TO_PLAY_AGAIN:
+            case FRISBEE_ROUND_ASK_TO_PLAY_AGAIN:
                 SetUiWindowPromptChoices(core->ui_state.Get(), gText_Frisbee_PlayAgain,
                     gText_Frisbee_Yes, gText_Frisbee_No, nullptr, nullptr, nullptr);
-                core->dialogue_phase = DIALOGUE_WAIT_FOR_CHOICE;
+                core->dialogue_phase = FRISBEE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case ROUND_ANNOUNCE_DOG_REFUSAL:
+            case FRISBEE_ROUND_ANNOUNCE_DOG_REFUSAL:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_DogNoLongerWantsToPlay);
                 break;
-            case ROUND_FOUND_ITEM:
+            case FRISBEE_ROUND_FOUND_ITEM:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_Frisbee_FoundItem, &core->text_variables);
                 break;
-            case ROUND_FOUND_NOTHING:
+            case FRISBEE_ROUND_FOUND_NOTHING:
                 SetUiWindowText(core->ui_state.Get(), gText_Frisbee_FoundNothing);
                 break;
             }
@@ -774,27 +714,27 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
     DmaTransferDescriptor transfer;
     u8 article_storage[sizeof(Article)] ALIGN(4);
     i32 round_finished = 0;
-    if (core->pause_flags & 1)
+    if (core->pause_flags & FRISBEE_ROUND_PAUSED)
     {
         return 0;
     }
     switch (core->round_action_phase)
     {
-        case 0:
+        case FRISBEE_ACTION_LOAD_IDLE:
             ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x8A);
             core->round_action_phase++;
             break;
-        case 2:
+        case FRISBEE_ACTION_READY:
             ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x8A);
             break;
-        case 4:
+        case FRISBEE_ACTION_START_GAUGE:
             core->power_gauge_velocity = 0x4000;
             core->power_gauge_acceleration = 0x1000;
             core->power_gauge_sweep_count = 0;
             ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x92);
             core->round_action_phase++;
             break;
-        case 5:
+        case FRISBEE_ACTION_SWEEP_GAUGE:
             {
                 i16 cursor_y = core->power_gauge_cursor_y;
                 core->previous_power_gauge_cursor_y = cursor_y;
@@ -814,7 +754,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 core->power_gauge_acceleration = 0x1000;
                 core->power_gauge_sweep_count++;
             }
-            if (core->round_phase == 16)
+            if (core->round_phase == FRISBEE_ROUND_THROW_ACTIVE)
             {
                 i16 previous_y = core->previous_power_gauge_cursor_y;
                 i16 new_y = core->power_gauge_cursor_y;
@@ -833,10 +773,10 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     }
                 }
                 core->power_gauge_cursor_y = new_y;
-                core->round_action_phase = 7;
+                core->round_action_phase = FRISBEE_ACTION_WAIT_FOR_WINDUP;
             }
             break;
-        case 7:
+        case FRISBEE_ACTION_WAIT_FOR_WINDUP:
             if (core->sprite_200.animation_update.flags.wrapped)
             {
                 ResolveIndexedResourceHandle(&core->sprite_200.resource, 0x96);
@@ -844,7 +784,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 core->round_action_phase++;
             }
             break;
-        case 8:
+        case FRISBEE_ACTION_RELEASE:
             if (core->sprite_200.animation_update.flags.group_changed)
             {
                 if (++core->throw_animation_groups == 3)
@@ -911,7 +851,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                         core->disc_descent_end_progress / interval_divisor;
                     core->disc_next_descent_progress = core->disc_descent_interval;
                     core->disc_next_rise_progress = core->disc_descent_end_progress * 3;
-                    if (core->throw_outcome != 2)
+                    if (core->throw_outcome != FRISBEE_THROW_JUMP_CATCH)
                     {
                         core->disc_rise_interval =
                             core->disc_descent_end_progress / (interval_divisor + 12);
@@ -927,7 +867,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     }
                     core->music_player_2.Start(AUDIO_SFX_DOCTOR_EXAMINATION);
                     core->disc_flight_progress = 0;
-                    core->disc_phase = 1;
+                    core->disc_phase = FRISBEE_DISC_FLYING;
                     core->sprite_318.visible = 1;
                 }
             }
@@ -937,12 +877,12 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 core->round_action_phase++;
             }
             break;
-        case 9:
+        case FRISBEE_ACTION_FOLLOW_THROUGH:
             break;
     }
     switch (core->disc_phase)
     {
-        case 1:
+        case FRISBEE_DISC_FLYING:
             core->disc_flight_progress +=
                 core->disc_progress_step;
             core->disc_x = core->disc_flight_progress + 0x500000;
@@ -979,13 +919,13 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             if (core->disc_progress_step < 0)
             {
                 core->disc_progress_step = 0;
-                core->disc_phase = 0;
+                core->disc_phase = FRISBEE_DISC_REST;
             }
             break;
-        case 0:
+        case FRISBEE_DISC_REST:
             ResolveIndexedResourceHandle(&core->sprite_318.resource, 0xCC);
             break;
-        case 2:
+        case FRISBEE_DISC_CARRIED:
         {
             i32 anim;
             core->disc_x = core->dog_x;
@@ -1063,30 +1003,30 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
     }
     switch (core->dog_action_phase)
     {
-        case 0:
+        case FRISBEE_DOG_WAIT_FOR_THROW:
             switch (core->throw_outcome)
             {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 8:
-                    core->dog_action_phase = 1;
+                case FRISBEE_THROW_RUNNING_CATCH:
+                case FRISBEE_THROW_JUMP_CATCH:
+                case FRISBEE_THROW_RUNNING_MISS:
+                case FRISBEE_THROW_JUMP_MISS:
+                case FRISBEE_THROW_RUN_PAST:
+                case FRISBEE_THROW_SEARCH:
+                    core->dog_action_phase = FRISBEE_DOG_WAIT_FOR_DISC;
                     break;
-                case 6:
-                    core->dog_animation_id = 0x35F;
+                case FRISBEE_THROW_REFUSED:
+                    core->dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
                     core->dog_movement_flags = 0;
                     core->dog_action_timer = 60;
-                    core->dog_action_phase = 8;
+                    core->dog_action_phase = FRISBEE_DOG_WAIT_FOR_REACTION;
                     break;
-                case 7:
+                case FRISBEE_THROW_MINIMUM_POWER:
                     core->dog_action_timer = 60;
-                    core->dog_action_phase = 13;
+                    core->dog_action_phase = FRISBEE_DOG_WAIT_FOR_LANDING;
                     break;
             }
             break;
-        case 1:
+        case FRISBEE_DOG_WAIT_FOR_DISC:
             if (core->disc_x - 0x100000 >
                 core->dog_x)
             {
@@ -1095,15 +1035,15 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 core->dog_movement_flags = 3;
                 switch (core->throw_outcome)
                 {
-                    case 1:
+                    case FRISBEE_THROW_RUNNING_CATCH:
                         core->dog_action_timer = 0;
-                        core->dog_action_phase = 2;
+                        core->dog_action_phase = FRISBEE_DOG_CHASE_TO_CATCH;
                         break;
-                    case 2:
+                    case FRISBEE_THROW_JUMP_CATCH:
                         core->dog_action_timer = 0;
-                        core->dog_action_phase = 5;
+                        core->dog_action_phase = FRISBEE_DOG_APPROACH_JUMP;
                         break;
-                    case 3:
+                    case FRISBEE_THROW_RUNNING_MISS:
                         if (core->throw_distance <= 0xDBFFFF)
                         {
                             core->throw_distance =
@@ -1121,23 +1061,23 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                             core->dog_target_speed -=
                                 core->disc_progress_step >> 4;
                         }
-                        core->dog_action_phase = 10;
+                        core->dog_action_phase = FRISBEE_DOG_CHASE_TO_MISS;
                         break;
-                    case 4:
+                    case FRISBEE_THROW_JUMP_MISS:
                         core->throw_distance =
                             core->throw_distance > 0x3BFFFF
                             ? core->throw_distance - 0x1E0000
                             : 0;
-                        core->dog_action_phase = 5;
+                        core->dog_action_phase = FRISBEE_DOG_APPROACH_JUMP;
                         break;
-                    case 5:
-                    case 8:
-                        core->dog_action_phase = 7;
+                    case FRISBEE_THROW_RUN_PAST:
+                    case FRISBEE_THROW_SEARCH:
+                        core->dog_action_phase = FRISBEE_DOG_RUN_TO_COURSE_END;
                         break;
                 }
             }
             break;
-        case 2:
+        case FRISBEE_DOG_CHASE_TO_CATCH:
             if (core->dog_x - 0x600000 >=
                 core->throw_distance)
             {
@@ -1146,8 +1086,8 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 core->dog_action_timer = 60;
                 core->dog_movement_flags = 0;
                 core->dog_animation_id = 0x363;
-                core->disc_phase = 2;
-                core->dog_action_phase = 3;
+                core->disc_phase = FRISBEE_DISC_CARRIED;
+                core->dog_action_phase = FRISBEE_DOG_CARRY_DISC;
             }
             else
             {
@@ -1157,19 +1097,19 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 }
             }
             break;
-        case 3:
+        case FRISBEE_DOG_CARRY_DISC:
             core->dog_x +=
                 core->dog_speed;
             if (--core->dog_action_timer < 0)
             {
                 core->dog_animation_id = 0x373;
-                core->dog_action_phase = 4;
+                core->dog_action_phase = FRISBEE_DOG_FINISH;
             }
             break;
-        case 4:
+        case FRISBEE_DOG_FINISH:
             round_finished = 1;
             break;
-        case 5:
+        case FRISBEE_DOG_APPROACH_JUMP:
             if (core->dog_x - 0x600000 >=
                 core->throw_distance - 0x100000)
             {
@@ -1185,7 +1125,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 }
             }
             break;
-        case 6:
+        case FRISBEE_DOG_JUMP:
         {
             i32 v;
             core->dog_y -=
@@ -1194,7 +1134,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             core->dog_jump_velocity = v;
             if (core->dog_y > 0x4FFFFF)
             {
-                if (core->throw_outcome == 2)
+                if (core->throw_outcome == FRISBEE_THROW_JUMP_CATCH)
                 {
                     core->dog_y = 0x500000;
                     core->dog_jump_velocity = 0;
@@ -1202,14 +1142,14 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     core->dog_action_timer = 60;
                     core->dog_movement_flags = 0;
                     core->dog_animation_id = 0x363;
-                    core->dog_action_phase = 3;
+                    core->dog_action_phase = FRISBEE_DOG_CARRY_DISC;
                 }
                 else
                 {
-                    core->dog_animation_id = 0x35F;
+                    core->dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
                     core->dog_movement_flags = 0;
                     core->dog_action_timer = 60;
-                    core->dog_action_phase = 12;
+                    core->dog_action_phase = FRISBEE_DOG_HOLD_MISS;
                 }
             }
             else if (v > 0x8000)
@@ -1224,22 +1164,22 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             {
                 core->dog_movement_flags &= 0xFFFD;
                 core->dog_animation_id = 0x38F;
-                if (core->throw_outcome == 2)
+                if (core->throw_outcome == FRISBEE_THROW_JUMP_CATCH)
                 {
-                    core->disc_phase = 2;
+                    core->disc_phase = FRISBEE_DISC_CARRIED;
                 }
             }
             break;
         }
-        case 7:
+        case FRISBEE_DOG_RUN_TO_COURSE_END:
             if (core->dog_x - 0x600000 > 0xC7FFFF)
             {
                 if (core->dog_speed == 0)
                 {
-                    core->dog_animation_id = 0x35F;
+                    core->dog_animation_id = FRISBEE_INITIAL_DOG_SPRITE_ID;
                     core->dog_movement_flags = 0;
                     core->dog_action_timer = 60;
-                    core->dog_action_phase = 8;
+                    core->dog_action_phase = FRISBEE_DOG_WAIT_FOR_REACTION;
                 }
                 else
                 {
@@ -1260,33 +1200,33 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 }
             }
             break;
-        case 8:
+        case FRISBEE_DOG_WAIT_FOR_REACTION:
             if (--core->dog_action_timer < 0)
             {
-                if (core->throw_outcome != 8)
+                if (core->throw_outcome != FRISBEE_THROW_SEARCH)
                 {
                     core->dog_action_timer = 60;
                     core->dog_animation_id = ANIMATION_FARM_DOG_IDLE;
-                    core->dog_action_phase = 9;
+                    core->dog_action_phase = FRISBEE_DOG_HOLD_IDLE;
                 }
                 else
                 {
                     core->dog_action_timer = 30;
                     core->dog_animation_id = ANIMATION_FARM_DOG_IDLE;
-                    core->dog_action_phase = 14;
+                    core->dog_action_phase = FRISBEE_DOG_SHOW_SEARCH_CUE;
                     ResolveIndexedResourceHandle(&core->sprite_3F8.resource, 2);
                     core->sprite_3F8.visible = 1;
                 }
             }
             break;
-        case 9:
+        case FRISBEE_DOG_HOLD_IDLE:
             if (--core->dog_action_timer < 0)
             {
                 core->dog_action_timer = 0;
                 round_finished = 1;
             }
             break;
-        case 10:
+        case FRISBEE_DOG_CHASE_TO_MISS:
             if (core->dog_x - 0x600000 >=
                 core->throw_distance)
             {
@@ -1298,7 +1238,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 }
                 core->dog_movement_flags = 0;
                 core->dog_animation_id = 0x363;
-                core->dog_action_phase = 11;
+                core->dog_action_phase = FRISBEE_DOG_SLOW_AFTER_MISS;
             }
             else
             {
@@ -1308,52 +1248,52 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 }
             }
             break;
-        case 11:
+        case FRISBEE_DOG_SLOW_AFTER_MISS:
             core->dog_x +=
                 core->dog_speed;
             if (--core->dog_action_timer < 0)
             {
                 core->dog_action_timer = 60;
                 core->dog_animation_id = 0x36B;
-                core->dog_action_phase = 12;
+                core->dog_action_phase = FRISBEE_DOG_HOLD_MISS;
             }
             break;
-        case 12:
+        case FRISBEE_DOG_HOLD_MISS:
             if (--core->dog_action_timer < 0)
             {
                 core->dog_action_timer = 60;
                 core->dog_animation_id = ANIMATION_FARM_DOG_IDLE;
-                core->dog_action_phase = 13;
+                core->dog_action_phase = FRISBEE_DOG_WAIT_FOR_LANDING;
             }
             break;
-        case 13:
+        case FRISBEE_DOG_WAIT_FOR_LANDING:
             if (--core->dog_action_timer < 0)
             {
                 core->dog_action_timer = 0;
-                if (core->disc_phase == 0)
+                if (core->disc_phase == FRISBEE_DISC_REST)
                 {
                     round_finished = 1;
                 }
             }
             break;
-        case 14:
+        case FRISBEE_DOG_SHOW_SEARCH_CUE:
             if (--core->dog_action_timer < 0)
             {
                 core->sprite_3F8.visible = 0;
                 core->dog_action_timer = 30;
                 core->dog_animation_id = ANIMATION_FARM_DOG_IDLE;
-                core->dog_action_phase = 15;
+                core->dog_action_phase = FRISBEE_DOG_WAIT_TO_SEARCH;
             }
             break;
-        case 15:
+        case FRISBEE_DOG_WAIT_TO_SEARCH:
             if (--core->dog_action_timer < 0)
             {
                 core->dog_action_timer = 60;
                 core->dog_animation_id = 0x368;
-                core->dog_action_phase = 16;
+                core->dog_action_phase = FRISBEE_DOG_SEARCH;
             }
             break;
-        case 16:
+        case FRISBEE_DOG_SEARCH:
             if (--core->dog_action_timer < 0)
             {
                 if ((rand() >> 4) & 1)
@@ -1439,22 +1379,22 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 }
                 else
                 {
-                    core->throw_outcome = 9;
+                    core->throw_outcome = FRISBEE_THROW_SEARCH_EMPTY;
                 }
                 core->reward_icon_rise = 0;
                 core->dog_action_timer = 30;
                 core->dog_animation_id = ANIMATION_FARM_DOG_IDLE;
-                core->dog_action_phase = 17;
+                core->dog_action_phase = FRISBEE_DOG_SHOW_SEARCH_RESULT;
             }
             break;
-        case 17:
+        case FRISBEE_DOG_SHOW_SEARCH_RESULT:
             if (core->dog_action_timer & 1)
             {
                 core->reward_icon_rise++;
             }
             if (--core->dog_action_timer < 0)
             {
-                core->dog_action_phase = 4;
+                core->dog_action_phase = FRISBEE_DOG_FINISH;
                 round_finished = 1;
             }
             break;
@@ -1494,7 +1434,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
 extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
 {
     u16 cursor_band;
-    i32 result = 0;
+    i32 result = FRISBEE_THROW_NONE;
     if (!core->contest) {
         u16 affection_band;
         if (core->dog_affection != 0)
@@ -1510,12 +1450,12 @@ extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
         i32 refusal = gFrisbeePracticeRefusalChance[(i16)cursor_band][throw_band];
         if (refusal > __modsi3(rand(), 100)) {
             core->daily_throw_count = 5;
-            return 6;
+            return FRISBEE_THROW_REFUSED;
         }
     }
 
     if (core->power_gauge_cursor_y == 143)
-        return 7;
+        return FRISBEE_THROW_MINIMUM_POWER;
 
     i32 cursor = core->power_gauge_cursor_y;
     i32 endpoint;
@@ -1536,43 +1476,43 @@ extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
     cursor_band = (core->power_gauge_cursor_y - 48) / 8;
     u16 skill_band;
     if (core->dog_gauge_limit != 0)
-        skill_band = __divsi3(core->dog_gauge_limit - 1, 25) + 1;
+        skill_band = __divsi3(core->dog_gauge_limit - 1, FRISBEE_GAUGE_TIER_WIDTH) + 1;
     else
         skill_band = 0;
 
     if (success > __modsi3(rand(), 100)) {
         switch (gFrisbeeThrowPassedRollOutcomes[(i16)cursor_band][(i16)skill_band]) {
-        case 1:
-            result = 1;
+        case FRISBEE_PASS_RUN:
+            result = FRISBEE_THROW_RUNNING_CATCH;
             break;
-        case 2:
-            result = 2;
+        case FRISBEE_PASS_JUMP:
+            result = FRISBEE_THROW_JUMP_CATCH;
             break;
-        case 3: {
+        case FRISBEE_PASS_RUN_OR_JUMP: {
             i32 roll = __modsi3(rand(), 100);
-            result = 2;
+            result = FRISBEE_THROW_JUMP_CATCH;
             if (roll < 70)
-                result = 1;
+                result = FRISBEE_THROW_RUNNING_CATCH;
             break;
         }
         }
 
         if (!core->contest && core->save->farmer.rucksack.GetFirstFreeItemSlot() != (u32)-1 &&
             core->throw_distance >= 300 && core->dog_gauge_limit > 100 && __modsi3(rand(), 100) < 5)
-            result = 8;
+            result = FRISBEE_THROW_SEARCH;
     } else {
         switch (gFrisbeeThrowFailedRollOutcomes[(i16)cursor_band][(i16)skill_band]) {
-        case 1:
-            result = 3;
+        case FRISBEE_FAIL_RUN:
+            result = FRISBEE_THROW_RUNNING_MISS;
             break;
-        case 2:
-            result = 5;
+        case FRISBEE_FAIL_RUN_PAST:
+            result = FRISBEE_THROW_RUN_PAST;
             break;
-        case 3: {
+        case FRISBEE_FAIL_RUN_OR_JUMP: {
             i32 roll = __modsi3(rand(), 100);
-            result = 4;
+            result = FRISBEE_THROW_JUMP_MISS;
             if (roll < 70)
-                result = 3;
+                result = FRISBEE_THROW_RUNNING_MISS;
             break;
         }
         }
@@ -1775,7 +1715,7 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
     IndexedResourceSpriteParameters parameters;
     IndexedResourceGroupResult group;
 
-    if ((core->pause_flags & 3) == 3)
+    if ((core->pause_flags & FRISBEE_ROUND_PAUSE_MASK) == FRISBEE_ROUND_PAUSE_MASK)
     {
         group = core->pause_banner_archive.GetGroupData(0);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
