@@ -390,12 +390,12 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent0
     "How can you stand being\r\n"
     "with Rick 24/7?{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation[] =
     "It's no fair. She likes\r\n"
     "me, not the other way\r\n"
     "around.{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation[] =
     "It's not funny...\r\n"
     "She's serious...{Press}";
 
@@ -407,7 +407,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTra
     "staying with her all the\r\n"
     "time is very different.{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionRepeatConversationComplainsAboutRick[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionRepeatConversationComplainsAboutDrunkenRick[] =
     "You think no one bothers\r\n"
     "me at the Inn, right?{Press}\p"
     "Wrong. Rick comes to see\r\n"
@@ -581,16 +581,16 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPopuriKaiMarr
     "I don't regret it, but\r\n"
     "it makes me think...{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedNonSundayRemarksTimeMovesSlowly[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachNonSundayRemarksTimeMovesSlowly[] =
     "The time goes so slowly\r\n"
     "in this town. Don't you\r\n"
     "agree?{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedSundayFirstConversationResting[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayFirstConversationResting[] =
     "Yo, what's up?\r\n"
     "Sorry, I'm on my break.{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedSundayRepeatConversationPraisesBeach[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayRepeatConversationPraisesBeach[] =
     "Ah... The beach here is\r\n"
     "so nice. I could come here\r\n"
     "in other seasons.{Press}";

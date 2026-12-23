@@ -397,12 +397,12 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent0
     "リックのヤツに四六時中小言を\r\n"
     "言われてみろよ。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation[] =
     "だるいんだよね。むこうがオレ\r\n"
     "のこと、好きなだけなんだぜ。\r\n"
     "きっと。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation[] =
     "まいったよなぁ…\r\n"
     "本気なんだもんなぁ…{Press}";
 
@@ -414,7 +414,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTra
     "に１度会うのと、毎日いっしょ\r\n"
     "なのだと、ちがうんだよな。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionRepeatConversationComplainsAboutRick[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionRepeatConversationComplainsAboutDrunkenRick[] =
     "今は宿屋で１人だから、\r\n"
     "その分、楽だと思うだろ？{Press}\p"
     "違うんだよ、リックが来んの。\r\n"
@@ -592,16 +592,16 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachPopuriKaiMarr
     "後悔してるわけじゃないけど、\r\n"
     "いろいろ考えちゃうわけ。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedNonSundayRemarksTimeMovesSlowly[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachNonSundayRemarksTimeMovesSlowly[] =
     "この町って、オレの住む町より\r\n"
     "時間がゆっくり流れている気が\r\n"
     "するんだよね。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedSundayFirstConversationResting[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayFirstConversationResting[] =
     "よ、元気でやってるか。\r\n"
     "悪いけど、今休んでんだよ。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedSundayRepeatConversationPraisesBeach[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayRepeatConversationPraisesBeach[] =
     "ああ…　ここの海って気持ちい\r\n"
     "いよな。今度、夏いがいにも来\r\n"
     "てみようかな。{Press}";

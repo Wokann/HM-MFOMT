@@ -1211,12 +1211,12 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-                                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-                                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1229,7 +1229,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAI_SURPRISED);
-                                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionRepeatConversationComplainsAboutRick);
+                                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionRepeatConversationComplainsAboutDrunkenRick);
                                                     }
                                                 }
                                             }
@@ -1244,12 +1244,12 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation);
                                     }
                                 }
                                 else
@@ -1573,18 +1573,18 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                         if (VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SUNDAY)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAI_BLUSHING);
-                                            ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedNonSundayRemarksTimeMovesSlowly);
+                                            ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachNonSundayRemarksTimeMovesSlowly);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                                             if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                             {
-                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedSundayFirstConversationResting);
+                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayFirstConversationResting);
                                             }
                                             else
                                             {
-                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedSundayRepeatConversationPraisesBeach);
+                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayRepeatConversationPraisesBeach);
                                             }
                                         }
                                     }
@@ -1612,18 +1612,18 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                             if (VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SUNDAY)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAI_BLUSHING);
-                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedNonSundayRemarksTimeMovesSlowly);
+                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachNonSundayRemarksTimeMovesSlowly);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                                                 if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                 {
-                                                    ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedSundayFirstConversationResting);
+                                                    ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayFirstConversationResting);
                                                 }
                                                 else
                                                 {
-                                                    ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSharedSundayRepeatConversationPraisesBeach);
+                                                    ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayRepeatConversationPraisesBeach);
                                                 }
                                             }
                                         }
@@ -1815,12 +1815,12 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation);
                                             }
                                         }
                                         else

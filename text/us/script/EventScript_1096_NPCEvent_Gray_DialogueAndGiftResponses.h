@@ -394,62 +394,62 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownSpouseRepeatCo
     "Don't be too late.\r\n"
     "{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownBeforeRivalEvent01FirstConversationDislikesCountryLife[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalEvent01FirstConversationDislikesCountryLife[] =
     "I hate it around here.\r\n"
     "There's nothing to do.\r\n"
     "Don't you think so too?{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownBeforeRivalEvent01RepeatConversationIsBoredAtBlacksmith[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalEvent01RepeatConversationMissesCityLife[] =
     "I just get so bored in this \r\n"
     "town. I want to go back to\r\n"
     "the city!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterRivalEvent01FirstConversationAsksAboutReading[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedFirstConversationAsksAboutLibraryGirl[] =
     "Hey, {Player}, what \r\n"
     "do you think of the girl\r\n"
     "who works in the Library?{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterRivalEvent01RepeatConversationVisitsLibrary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedRepeatConversationVisitsLibrary[] =
     "I go to the Library a lot\r\n"
     "these days. I like reading\r\n"
     "books all the sudden.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterRivalEvent02FirstConversationDiscoversInterestingBooks[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent02CompletedFirstConversationDiscoversBooks[] =
     "I had no idea books were\r\n"
     "so much fun!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterRivalEvent02RepeatConversationMentionsMarysNovels[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent02CompletedRepeatConversationDiscussesMarysNovels[] =
     "Did you know Mary writes \r\n"
     "novels! That's amazing. {Press}\p"
     "I hope one day I can craft\r\n"
     "something, too.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterRivalEvent03FirstConversationCommendsPlayersWork[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent03CompletedFirstConversationGreetsWorkingPlayer[] =
     "Working hard, I see. {Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterRivalEvent03RepeatConversationGetsAlongWithMary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent03CompletedRepeatConversationGettingAlongWithMary[] =
     "Lately I've been getting \r\n"
     "along better with gramps. {Press}\p"
     "I'm enjoying working as a \r\n"
     "blacksmith more and more.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterRivalEvent04FirstConversationReflectsOnMary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04CompletedBeforeMarriageFirstConversationWantsMarysApproval[] =
     "Mary's different from the \r\n"
     "other girls. {Press}\p"
     "I want her to like me!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterRivalEvent04RepeatConversationPlansToImprove[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04CompletedBeforeMarriageRepeatConversationEnjoysWorkAndReading[] =
     "All I can do is try my best\r\n"
     "to learn the blacksmith \r\n"
     "trade, and read lots of {Press}\r\n"
     "books. {Press}\p"
     "Hopefully, she'll notice!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfterMaryMarriageFirstConversationEnjoysMarysStories[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMarriedToMaryFirstConversationDiscussesBasilsStories[] =
     "I hear neat stories from\r\n"
     "Mary's father alll the time. {Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownOrLibraryAfterMaryMarriageRepeatConversationRemainsCommittedToBlacksmithing[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedMarriedToMaryTownOrLibraryRepeatBlacksmithCommitment[] =
     "I like books, too, but\r\n"
     "I'm never to give up \r\n"
     "on being a blacksmith.{Press}";
@@ -530,22 +530,22 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownMorningRedHear
     "Yep, you are something\r\n"
     "something else.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfternoonFirstConversationComplainsAboutSaibarasStrictTraining[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownAfternoonFirstConversationComplainsAboutSaibara[] =
     "My Grandpa is so hard on \r\n"
     "me for every little thing!\r\n"
     "I can hardly stand it!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownAfternoonRepeatConversationWondersAboutSaibarasAge[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownAfternoonRepeatConversationWondersAboutSaibarasAge[] =
     "I wonder how old my \r\n"
     "grandfather is...{Press}\p"
     "How can he still be so \r\n"
     "strong!?...{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownEveningFirstConversationGreeting[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownEveningFirstConversationGreeting[] =
     "Hi there. \r\n"
     "Do you need something?{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownEveningRepeatConversationRemindsPlayerToReturnToFarm[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownEveningRepeatConversationTellsPlayerToReturnToFarm[] =
     "Shouldn't you be getting \r\n"
     "back to the farm around now?{Press}";
 
@@ -553,7 +553,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseFirstConversat
     "Mary's parents are both\r\n"
     "so nice to me. {Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseRepeatConversationComparesSaibaraWithMarysFamily[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseRepeatConversationNoticesSaibaraHasLessEnergy[] =
     "My grandfather doens't seem\r\n"
     "to have much energy, lately.\r\n"
     "He doesn't even yell at me!{Press}";
@@ -725,12 +725,12 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibrarySpouseRepeatConve
     "something good. I might\r\n"
     "learn something for work.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryAfterMaryMarriageFirstConversationEnjoysMarysStories[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryMarriedToMaryFirstConversationDiscussesBasilsStories[] =
     "I hear interesting stories \r\n"
     "from Mary's father \r\n"
     "all the time.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryBeforeMaryMarriageFirstConversationEnjoysInterestingStories[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryBeforeMaryMarriageFirstConversationEnjoysBooks[] =
     "Books have some really\r\n"
     "interesting stories, \r\n"
     "you know.{Press}";
