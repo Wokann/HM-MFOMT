@@ -30,7 +30,7 @@ char const gText_IntroScene_MotherCannotFindPlayer[] =
     "\xFFちゃんがいないわ\r\n"
     "よ？{Press}";
 
-char const gText_IntroScene_PlayerResponseWhat[] =
+char const gText_IntroScene_FatherReaction[] =
     "\p"
     "な…なに？{Press}";
 
@@ -87,10 +87,10 @@ char const gText_IntroScene_MotherTellsPlayerToPlay[] =
     "\xFFちゃん、\r\n"
     "思いっきり遊んでらっしゃい。{Press}";
 
-char const gText_IntroScene_UnknownName[] =
+char const gText_IntroScene_CallerName[] =
     "？？？";
 
-char const gText_IntroScene_UnknownCallsPlayer[] =
+char const gText_IntroScene_CallerCallsOut[] =
     "\p"
     "い…{Press}"
     "\p"
@@ -98,7 +98,7 @@ char const gText_IntroScene_UnknownCallsPlayer[] =
     "\p"
     "お～い。{Press}";
 
-char const gText_IntroScene_UnknownFindsPlayer[] =
+char const gText_IntroScene_CallerFindsPlayer[] =
     "\p"
     "！{Press}";
 

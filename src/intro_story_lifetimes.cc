@@ -3,7 +3,7 @@
 
 UiTextSubstitution IntroStoryTextVariables::Lookup(u32 code)
 {
-    if (code == 0xFF)
+    if (code == PLAYER_NAME)
         return UiTextSubstitution(true, FixedStr<31>(player_name));
     return UiTextSubstitution(false, FixedStr<31>());
 }

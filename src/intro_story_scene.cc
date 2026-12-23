@@ -22,7 +22,7 @@ IntroStorySceneCore::IntroStorySceneCore(GameStateSaveImage * saved)
     scene_step = STORY_SCENE_FAMILY_TRIP;
     transition_phase = STORY_TRANSITION_IDLE;
     dialogue_state = STORY_DIALOGUE_FINISHED;
-    story_step = STORY_LINE_TRAVEL_GREETING;
+    dialogue_line = STORY_LINE_TRAVEL_GREETING;
     variables.player_name = this->saved->farmer.GetName();
 }
 
@@ -96,28 +96,28 @@ SceneTransitionOwner RunIntroStorySceneCore(IntroStorySceneCore * core)
                 core->dialogue_state = STORY_DIALOGUE_OPEN;
                 switch (core->scene_step) {
                 case STORY_SCENE_FAMILY_TRIP:
-                    core->story_step = STORY_LINE_TRAVEL_GREETING;
+                    core->dialogue_line = STORY_LINE_TRAVEL_GREETING;
                     break;
                 case STORY_SCENE_LOST_CHILD:
-                    core->story_step = STORY_LINE_OLD_MAN_FINDS_CHILD;
+                    core->dialogue_line = STORY_LINE_OLD_MAN_FINDS_CHILD;
                     break;
                 case STORY_SCENE_FARM_INVITATION:
-                    core->story_step = STORY_LINE_MOTHER_THANKS_OLD_MAN;
+                    core->dialogue_line = STORY_LINE_MOTHER_THANKS_OLD_MAN;
                     break;
                 case STORY_SCENE_CHILD_CALLS:
-                    core->story_step = STORY_LINE_CALL_TO_PLAYER;
+                    core->dialogue_line = STORY_LINE_CALL_TO_PLAYER;
                     break;
                 case STORY_SCENE_GIRL_MEETS_PLAYER:
-                    core->story_step = STORY_LINE_GIRL_THINKS_PLAYER_DEAD;
+                    core->dialogue_line = STORY_LINE_GIRL_THINKS_PLAYER_DEAD;
                     break;
                 case STORY_SCENE_OLD_MAN_FAREWELL:
-                    core->story_step = STORY_LINE_OLD_MAN_FAREWELL;
+                    core->dialogue_line = STORY_LINE_OLD_MAN_FAREWELL;
                     break;
                 case STORY_SCENE_GIRL_FAREWELL:
-                    core->story_step = STORY_LINE_GIRL_SAYS_GOODBYE;
+                    core->dialogue_line = STORY_LINE_GIRL_SAYS_GOODBYE;
                     break;
                 case STORY_SCENE_LETTER_PROMISE:
-                    core->story_step = STORY_LINE_WAIT_FOR_LETTER;
+                    core->dialogue_line = STORY_LINE_WAIT_FOR_LETTER;
                     break;
                 default:
                     countdown = 180;
@@ -177,12 +177,12 @@ SceneTransitionOwner RunIntroStorySceneCore(IntroStorySceneCore * core)
                     break;
                 }
                 // Skip the opening and invitation scenes. Frame 1 starts at scene 3.
-                case STORY_SCENE_FRAME_01:
-                case STORY_SCENE_FRAME_02:
-                case STORY_SCENE_FRAME_03:
-                case STORY_SCENE_FRAME_04:
-                case STORY_SCENE_FRAME_05:
-                case STORY_SCENE_FRAME_06:
+                case STORY_SCENE_AT_COOP:
+                case STORY_SCENE_AT_BARN:
+                case STORY_SCENE_BUTTERFLY:
+                case STORY_SCENE_AT_PIER:
+                case STORY_SCENE_WITH_DOG:
+                case STORY_SCENE_BY_WOODS:
                     tilemap = (core->scene_step - 2) * STORY_LAYERS_PER_FRAME;
                     core->transition_phase = STORY_FADE_IN_FROM_BLACK;
                     break;
@@ -204,10 +204,10 @@ SceneTransitionOwner RunIntroStorySceneCore(IntroStorySceneCore * core)
 
                 if (tilemap != -1) {
                     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                        core->background_tilemaps[tilemap], BG_SCREEN_BLOCKS[30],
+                        core->background_tilemaps[tilemap], BG_SCREEN_BLOCKS[STORY_BG3_SCREEN],
                         sizeof(core->background_tilemaps[tilemap]));
                     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                        core->background_tilemaps[tilemap + 1], BG_SCREEN_BLOCKS[29],
+                        core->background_tilemaps[tilemap + 1], BG_SCREEN_BLOCKS[STORY_BG2_SCREEN],
                         sizeof(core->background_tilemaps[tilemap + 1]));
 
                     u16 & control = GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
@@ -266,29 +266,29 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
         else if (core->dialogue_state == STORY_DIALOGUE_SHOW_LINE)
         {
             core->dialogue_state = STORY_DIALOGUE_CLOSE;
-            switch (core->story_step)
+            switch (core->dialogue_line)
             {
             case STORY_LINE_TRAVEL_GREETING:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_MotherName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_MotherTravelGreeting, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_FISHING_INVITATION;
+                core->dialogue_line = STORY_LINE_FISHING_INVITATION;
                 break;
             case STORY_LINE_FISHING_INVITATION:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_FatherName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_FatherFishingInvitation, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_MOTHER_LOSES_CHILD;
+                core->dialogue_line = STORY_LINE_MOTHER_LOSES_CHILD;
                 break;
             case STORY_LINE_MOTHER_LOSES_CHILD:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_MotherName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_MotherCannotFindPlayer, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_FATHER_REACTS;
+                core->dialogue_line = STORY_LINE_FATHER_REACTS;
                 break;
             case STORY_LINE_FATHER_REACTS:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_FatherName);
-                SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_PlayerResponseWhat, &core->variables);
+                SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_FatherReaction, &core->variables);
                 break;
             case STORY_LINE_OLD_MAN_FINDS_CHILD:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_OldManName);
@@ -298,19 +298,19 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_MotherName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_MotherThanksOldMan, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_FATHER_EXPLAINS_TRIP;
+                core->dialogue_line = STORY_LINE_FATHER_EXPLAINS_TRIP;
                 break;
             case STORY_LINE_FATHER_EXPLAINS_TRIP:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_FatherName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_FatherExplainsVacation, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_OLD_MAN_OFFERS_STAY;
+                core->dialogue_line = STORY_LINE_OLD_MAN_OFFERS_STAY;
                 break;
             case STORY_LINE_OLD_MAN_OFFERS_STAY:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_OldManOffersStay, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_FATHER_ASKS_ABOUT_STAY;
+                core->dialogue_line = STORY_LINE_FATHER_ASKS_ABOUT_STAY;
                 break;
             case STORY_LINE_UNUSED_08:
                 break;
@@ -318,13 +318,13 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_FatherName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_FatherAsksAboutStay, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_OLD_MAN_WELCOMES_FAMILY;
+                core->dialogue_line = STORY_LINE_OLD_MAN_WELCOMES_FAMILY;
                 break;
             case STORY_LINE_OLD_MAN_WELCOMES_FAMILY:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_OldManWelcomesFamily, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_MOTHER_SENDS_CHILD_TO_PLAY;
+                core->dialogue_line = STORY_LINE_MOTHER_SENDS_CHILD_TO_PLAY;
                 break;
             case STORY_LINE_MOTHER_SENDS_CHILD_TO_PLAY:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_MotherName);
@@ -335,25 +335,25 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
             case STORY_LINE_UNUSED_13:
                 break;
             case STORY_LINE_CALL_TO_PLAYER:
-                SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_UnknownName);
-                SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_UnknownCallsPlayer, &core->variables);
+                SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_CallerName);
+                SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_CallerCallsOut, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_FIND_PLAYER;
+                core->dialogue_line = STORY_LINE_FIND_PLAYER;
                 break;
             case STORY_LINE_FIND_PLAYER:
-                SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_UnknownFindsPlayer, &core->variables);
+                SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_CallerFindsPlayer, &core->variables);
                 break;
             case STORY_LINE_GIRL_THINKS_PLAYER_DEAD:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_GirlThinksPlayerDead, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_GIRL_INVITES_PLAYER;
+                core->dialogue_line = STORY_LINE_GIRL_INVITES_PLAYER;
                 break;
             case STORY_LINE_GIRL_INVITES_PLAYER:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_GirlInvitesPlayerToPlay, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_GIRL_ASKS_ABOUT_PLAYER;
+                core->dialogue_line = STORY_LINE_GIRL_ASKS_ABOUT_PLAYER;
                 break;
             case STORY_LINE_GIRL_ASKS_ABOUT_PLAYER:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_GirlName);
@@ -363,13 +363,13 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_OldManFarewell, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_LETTER_REQUEST;
+                core->dialogue_line = STORY_LINE_LETTER_REQUEST;
                 break;
             case STORY_LINE_LETTER_REQUEST:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_OldManName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_OldManRequestsLetter, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_GIVE_ADDRESS;
+                core->dialogue_line = STORY_LINE_GIVE_ADDRESS;
                 break;
             case STORY_LINE_GIVE_ADDRESS:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_OldManName);
@@ -379,13 +379,13 @@ void UpdateIntroStoryUi(IntroStorySceneCore * core)
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_GirlSaysGoodbye, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_GIRL_ASKS_PLAYER_TO_RETURN;
+                core->dialogue_line = STORY_LINE_GIRL_ASKS_PLAYER_TO_RETURN;
                 break;
             case STORY_LINE_GIRL_ASKS_PLAYER_TO_RETURN:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_GirlName);
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_IntroScene_GirlAsksPlayerToReturn, &core->variables);
                 core->dialogue_state = STORY_DIALOGUE_REOPEN;
-                core->story_step = STORY_LINE_OLD_MAN_NOTES_FRIEND;
+                core->dialogue_line = STORY_LINE_OLD_MAN_NOTES_FRIEND;
                 break;
             case STORY_LINE_OLD_MAN_NOTES_FRIEND:
                 SetUiWindowNameplate(core->ui_state.Get(), gText_IntroScene_OldManName);
@@ -411,9 +411,9 @@ extern u16 const gIntroStoryBackgroundPalettes[];
 void InitializeIntroStoryGraphics(IntroStorySceneCore * core)
 {
     FillHardwareDma3(0, BG_VRAM_TILES[1023], TILE_SIZE_4BPP);
-    FillHardwareDma3(0x10661066, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
-    FillHardwareDma3(0x10661066, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
-    FillHardwareDma3(0x10661066, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
+    FillHardwareDma3(0x10661066, BG_SCREEN_BLOCKS[STORY_BG1_SCREEN], BG_SCREEN_SIZE);
+    FillHardwareDma3(0x10661066, BG_SCREEN_BLOCKS[STORY_BG2_SCREEN], BG_SCREEN_SIZE);
+    FillHardwareDma3(0x10661066, BG_SCREEN_BLOCKS[STORY_BG3_SCREEN], BG_SCREEN_SIZE);
     Unpack(gIntroStoryBackgroundTiles, BG_CHAR_BLOCKS[0]);
     CopyHardwareDma3(gIntroStoryBackgroundPalettes, BG_PLTT_BANKS[0], 2 * PLTT_SIZE_4BPP);
     volatile u16 * const backdrop_palette = BG_PLTT_BANKS[0];
@@ -421,11 +421,11 @@ void InitializeIntroStoryGraphics(IntroStorySceneCore * core)
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(3,
-        BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+        BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(STORY_BG3_SCREEN));
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
-        BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29));
+        BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(STORY_BG2_SCREEN));
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
-        BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
+        BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(STORY_BG1_SCREEN));
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(2, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(2, 0);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(3, 0);

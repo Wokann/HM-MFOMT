@@ -25,7 +25,7 @@ char const gText_IntroScene_MotherCannotFindPlayer[] =
     "Oh, dear! I can't find \r\n"
     "{PlayerName}{Press}";
 
-char const gText_IntroScene_PlayerResponseWhat[] =
+char const gText_IntroScene_FatherReaction[] =
     "\p"
     "What...?{Press}";
 
@@ -77,10 +77,10 @@ char const gText_IntroScene_MotherTellsPlayerToPlay[] =
     "Now you'll have a whole\r\n"
     "farm to play on!{Press}";
 
-char const gText_IntroScene_UnknownName[] =
+char const gText_IntroScene_CallerName[] =
     "???";
 
-char const gText_IntroScene_UnknownCallsPlayer[] =
+char const gText_IntroScene_CallerCallsOut[] =
     "\p"
     "y...{Press}"
     "\p"
@@ -88,7 +88,7 @@ char const gText_IntroScene_UnknownCallsPlayer[] =
     "\p"
     "Hey.{Press}";
 
-char const gText_IntroScene_UnknownFindsPlayer[] =
+char const gText_IntroScene_CallerFindsPlayer[] =
     "\p"
     "！{Press}";
 

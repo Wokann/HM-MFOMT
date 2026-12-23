@@ -23,6 +23,9 @@ enum IntroStoryTransitionPhase {
 };
 
 enum {
+    STORY_BG1_SCREEN = 28,
+    STORY_BG2_SCREEN = 29,
+    STORY_BG3_SCREEN = 30,
     STORY_FRAME_COUNT = 10,
     STORY_LAYERS_PER_FRAME = 2,
     STORY_TILEMAP_COUNT = STORY_FRAME_COUNT * STORY_LAYERS_PER_FRAME,
@@ -32,12 +35,12 @@ enum IntroStorySceneStep {
     STORY_SCENE_FAMILY_TRIP = 0,
     STORY_SCENE_LOST_CHILD = 1,
     STORY_SCENE_FARM_INVITATION = 2,
-    STORY_SCENE_FRAME_01 = 3,
-    STORY_SCENE_FRAME_02 = 4,
-    STORY_SCENE_FRAME_03 = 5,
-    STORY_SCENE_FRAME_04 = 6,
-    STORY_SCENE_FRAME_05 = 7,
-    STORY_SCENE_FRAME_06 = 8,
+    STORY_SCENE_AT_COOP = 3,
+    STORY_SCENE_AT_BARN = 4,
+    STORY_SCENE_BUTTERFLY = 5,
+    STORY_SCENE_AT_PIER = 6,
+    STORY_SCENE_WITH_DOG = 7,
+    STORY_SCENE_BY_WOODS = 8,
     STORY_SCENE_CHILD_CALLS = 9,
     STORY_SCENE_GIRL_MEETS_PLAYER = 10,
     STORY_SCENE_OLD_MAN_FAREWELL = 11,
@@ -106,6 +109,8 @@ private:
 // 0xFF; do not confuse this with a complete encoded control sequence.
 struct IntroStoryTextVariables : ScriptTextVariableStore
 {
+    enum { PLAYER_NAME = 0xFF };
+
     char const * player_name;
 #pragma interface "intro_story_scene.hh"
     IntroStoryTextVariables() : player_name(nullptr) {}
@@ -128,7 +133,7 @@ struct IntroStorySceneCore : HardwareContext
     u16 background_tilemaps[STORY_TILEMAP_COUNT][20][32];
     i16 scene_step;
     i16 transition_phase;
-    i16 story_step;
+    i16 dialogue_line;
     i16 dialogue_state;
     IntroStoryTextVariables variables;
 };
@@ -174,7 +179,7 @@ extern char const gText_IntroScene_MotherTravelGreeting[];
 extern char const gText_IntroScene_FatherName[];
 extern char const gText_IntroScene_FatherFishingInvitation[];
 extern char const gText_IntroScene_MotherCannotFindPlayer[];
-extern char const gText_IntroScene_PlayerResponseWhat[];
+extern char const gText_IntroScene_FatherReaction[];
 extern char const gText_IntroScene_OldManName[];
 extern char const gText_IntroScene_OldManFindsPlayer[];
 extern char const gText_IntroScene_MotherThanksOldMan[];
@@ -183,9 +188,9 @@ extern char const gText_IntroScene_OldManOffersStay[];
 extern char const gText_IntroScene_FatherAsksAboutStay[];
 extern char const gText_IntroScene_OldManWelcomesFamily[];
 extern char const gText_IntroScene_MotherTellsPlayerToPlay[];
-extern char const gText_IntroScene_UnknownName[];
-extern char const gText_IntroScene_UnknownCallsPlayer[];
-extern char const gText_IntroScene_UnknownFindsPlayer[];
+extern char const gText_IntroScene_CallerName[];
+extern char const gText_IntroScene_CallerCallsOut[];
+extern char const gText_IntroScene_CallerFindsPlayer[];
 extern char const gText_IntroScene_GirlName[];
 extern char const gText_IntroScene_GirlThinksPlayerDead[];
 extern char const gText_IntroScene_GirlInvitesPlayerToPlay[];
