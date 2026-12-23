@@ -201,13 +201,15 @@ ALL_DEPS += $(REGION_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
 # include users acquire a normal dependency on it in their compiler .d file.
 $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 
-# Repack the script stream when any of the three script headers changes.
-$(SCRIPT_BUNDLE_STAMP): $(BUILD_RULES) $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
+# Use the same optional configuration for native code and fomtscript.
+CONFIG_DEFINES = $(shell $(CPP) -DLANGUAGE_$(LANGUAGE_CODE) -dM include/config.h | awk '$$2 == "BUGFIX" { print "-D " $$2 }')
+
+$(SCRIPT_BUNDLE_STAMP): $(BUILD_RULES) include/config.h $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
 	@mkdir -p $(SCRIPT_OUTPUT_DIR)
 	@$(FOMTSCRIPT) bundle $(SCRIPT_SOURCE_DIR) -o $(SCRIPT_OUTPUT_DIR) --layout packed \
 		--library $(SCRIPT_LIBRARY) --script-table $(SCRIPT_TABLE) --constants $(SCRIPT_CONSTANTS) \
 		--charmap $(TEXT_CHARMAP) -I include -I $(SCRIPT_TEXT_DIR) \
-		--dep-target $(SCRIPT_BUNDLE_STAMP) -D GAME_MFOMT -D REGION_$(LANGUAGE_CODE)
+		--dep-target $(SCRIPT_BUNDLE_STAMP) -D GAME_MFOMT -D REGION_$(LANGUAGE_CODE) $(CONFIG_DEFINES)
 	@touch $@
 
 $(SCRIPT_BUNDLE_OUTPUTS): $(SCRIPT_BUNDLE_STAMP)
