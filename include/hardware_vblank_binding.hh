@@ -70,9 +70,6 @@ struct HardwareManagerVBlankBinding {
 };
 
 EXTERN_C
-// These retained cleanup entries precede the binding in the retail image.
-void ClearVBlankGuardedCommandList(struct HardwareLinkedList * list);
-void DestroyVBlankGuardedCommandList(struct HardwareInterruptList * list, u32 flags);
 void RunHardwareManagerVBlankCommands(void);
 void AppendHardwareVBlankCommand(struct HardwareLinkedList * list, struct HardwareLinkBase * link);
 EXTERN_C_END

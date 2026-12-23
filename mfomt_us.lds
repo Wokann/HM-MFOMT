@@ -63,6 +63,7 @@ SECTIONS
         src/hardware_blend.o(.text);
         src/hardware_blend_tables.o(.text);
         src/hardware_interrupt_guard.o(.text);
+        src/hardware_interrupt_list.o(.text);
         src/hardware_display_state.o(.text);
         src/hardware_sprite_buffer.o(.text);
         src/hardware_linked_list.o(.text);
@@ -287,7 +288,6 @@ SECTIONS
         src/obj_tile_collection_storage.o(.text);
         src/hardware_context_commands.o(.text);
         src/hardware_vblank_guard.o(.text);
-        src/hardware_vblank_cleanup.o(.text);
         src/hardware_vblank_binding.o(.text);
         src/hardware_manager_tables.o(.text);
         src/hardware_vblank_list.o(.text);

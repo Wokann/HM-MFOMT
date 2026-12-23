@@ -51,7 +51,7 @@ struct HardwareLinkedList
 #ifdef __cplusplus
     HardwareLinkedList();
     virtual bool Run();
-    virtual ~HardwareLinkedList() asm("DestroyHardwareLinkedList");
+    virtual ~HardwareLinkedList();
     virtual void Append(HardwareLinkBase * link);
     virtual void Remove(HardwareLinkBase * link);
     virtual void Clear();
@@ -59,11 +59,6 @@ struct HardwareLinkedList
     virtual void Swap(HardwareLinkedList * other);
 #endif
 };
-
-#ifndef __cplusplus
-// The VBlank cleanup routine calls the destructor from C.
-void DestroyHardwareLinkedList(struct HardwareLinkedList * list, u32 flags);
-#endif
 
 EXTERN_C
 u32 IsHardwareLinkedListEmpty(struct HardwareLinkedList * list);

@@ -25,7 +25,7 @@ struct HardwareInterruptList : HardwareLinkedList {
     virtual ~HardwareInterruptList();
     virtual void Append(HardwareLinkBase * link);
     virtual void Remove(HardwareLinkBase * link);
-    virtual void Clear() asm("ClearHardwareInterruptList");
+    virtual void Clear();
     virtual void Splice(HardwareLinkedList * source);
     virtual void Swap(HardwareLinkedList * other);
 };
@@ -33,8 +33,6 @@ struct HardwareInterruptList : HardwareLinkedList {
 struct HardwareInterruptList {
     struct HardwareLinkedList list;
 };
-
-void ClearHardwareInterruptList(struct HardwareInterruptList * list);
 #endif
 
 #endif // HARDWARE_INTERRUPT_GUARD_HH
