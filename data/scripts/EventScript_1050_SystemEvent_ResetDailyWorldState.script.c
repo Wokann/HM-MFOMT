@@ -183,7 +183,7 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
                 {
                     if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE && VarGet(VAR_YEAR) >= 2)
                     {
-                        DeliverLetter(LETTER_NEW_YEAR_CLIFF_AT_INN);
+                        DeliverLetter(LETTER_NEW_YEAR_CLIFF_AFTER_LEAVING_TOWN);
                     }
                     else
                     {
@@ -204,7 +204,7 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
             {
                 if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    DeliverLetter(LETTER_NEW_YEAR_DOCTOR_WITH_ELLI);
+                    DeliverLetter(LETTER_NEW_YEAR_DOCTOR_AFTER_MARRYING_ELLI);
                 }
                 else
                 {
@@ -225,7 +225,7 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
                 }
                 if (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_RICK_AND_KAREN);
+                    DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_LILLIA_RICK_AND_KAREN);
                 }
                 else
                 {
@@ -233,18 +233,18 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
                     {
                         if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-                            DeliverLetter(LETTER_NEW_YEAR_LILLIA_TO_RICK_AND_PLAYER);
+                            DeliverLetter(LETTER_NEW_YEAR_LILLIA_TO_PLAYER_AND_RICK);
                         }
                         else
                         {
-                            DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_TO_RICK);
+                            DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_TO_PLAYER_AND_RICK);
                         }
                     }
                     else
                     {
                         if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-                            DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_WITHOUT_POPURI);
+                            DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_LILLIA_AND_RICK);
                         }
                     }
                 }
@@ -652,9 +652,9 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
     }
     if (VarGet(VAR_ACHIEVEMENT_WALKED_1000000000_STEPS_STATE) == ACHIEVEMENT_EVENT_COMPLETED)
     {
-        if (IsLetterRead(LETTER_ACHIEVEMENT_PEDOMETER_ONE_BILLION) == FALSE)
+        if (IsLetterRead(LETTER_ACHIEVEMENT_ONE_BILLION_STEPS) == FALSE)
         {
-            DeliverLetter(LETTER_ACHIEVEMENT_PEDOMETER_ONE_BILLION);
+            DeliverLetter(LETTER_ACHIEVEMENT_ONE_BILLION_STEPS);
         }
     }
     if (VarGet(VAR_ACHIEVEMENT_SHIPPED_EVERY_ITEM_KIND_STATE) == ACHIEVEMENT_EVENT_COMPLETED)
@@ -694,9 +694,9 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
     }
     if (VarGet(VAR_HARVEST_GODDESS_NUMBER_GUESSING_100_WIN_ACHIEVEMENT_RECORDED) == TRUE)
     {
-        if (IsLetterRead(LETTER_ACHIEVEMENT_ONE_HUNDRED_NUMBER_GUESSES) == FALSE)
+        if (IsLetterRead(LETTER_ACHIEVEMENT_ONE_HUNDRED_CONSECUTIVE_CORRECT_GUESSES) == FALSE)
         {
-            DeliverLetter(LETTER_ACHIEVEMENT_ONE_HUNDRED_NUMBER_GUESSES);
+            DeliverLetter(LETTER_ACHIEVEMENT_ONE_HUNDRED_CONSECUTIVE_CORRECT_GUESSES);
         }
     }
     if (VarGet(VAR_ACHIEVEMENT_SHIPPED_1000000000_ITEMS_STATE) == ACHIEVEMENT_EVENT_COMPLETED)
@@ -764,9 +764,9 @@ void EventScript_1050_SystemEvent_ResetDailyWorldState(void)
     }
     if (VarGet(VAR_HORSE_RACE_WINS) == 100)
     {
-        if (IsLetterRead(LETTER_ACHIEVEMENT_FESTIVAL_HORSE_RACE_ONE_HUNDRED_WINS) == FALSE)
+        if (IsLetterRead(LETTER_ACHIEVEMENT_HORSE_RACE_ONE_HUNDRED_WINS) == FALSE)
         {
-            DeliverLetter(LETTER_ACHIEVEMENT_FESTIVAL_HORSE_RACE_ONE_HUNDRED_WINS);
+            DeliverLetter(LETTER_ACHIEVEMENT_HORSE_RACE_ONE_HUNDRED_WINS);
         }
     }
     if (VarGet(VAR_COOKING_FESTIVAL_WINS) == 100)

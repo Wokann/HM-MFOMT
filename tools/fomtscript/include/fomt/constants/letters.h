@@ -1,28 +1,20 @@
 #ifndef GUARD_CONSTANTS_LETTERS_H
 #define GUARD_CONSTANTS_LETTERS_H
 
-/* Physical mailbox-letter IDs. The native mailbox state stores independent
- * pending/unread and read/archive bitmaps indexed by letter_id - 77. FoMT
- * bounds the index to 0-59 (IDs 77-136; two 8-byte maps), whereas MFoMT bounds
- * it to 0-112 (IDs 77-189; two 16-byte maps). The semantic ordering also
- * differs after ID 86.
- *
- * 邮箱信件的物理 ID。原生邮箱状态保存相互独立的待阅读与已读／归档位图，
- * 均以 letter_id - 77 为索引。FoMT 将索引限制为 0-59（ID 77-136，两张
- * 8 字节位图）；MFoMT 将其限制为 0-112（ID 77-189，两张 16 字节位图）。
- * 两个游戏族在 ID 86 之后的语义顺序也不同。 */
+/* Letter IDs are reference page IDs. Both mailbox bitmaps start at page 77.
+ * 信件与书册共用编号，待阅和已读位图均以第 77 号为起点。 */
 enum LetterId
 {
     LETTER_NEW_YEAR_CLIFF_AT_WINERY = 77,
-    LETTER_NEW_YEAR_CLIFF_AT_INN = 78,
+    LETTER_NEW_YEAR_CLIFF_AFTER_LEAVING_TOWN = 78,
     LETTER_NEW_YEAR_CLIFF_AND_ANN = 79,
-    LETTER_NEW_YEAR_DOCTOR_WITH_ELLI = 80,
+    LETTER_NEW_YEAR_DOCTOR_AFTER_MARRYING_ELLI = 80,
     LETTER_NEW_YEAR_DOCTOR_AND_ELLI = 81,
     LETTER_NEW_YEAR_MINERAL_CLINIC = 82,
     LETTER_NEW_YEAR_POULTRY_FARM_FAMILY = 83,
-    LETTER_NEW_YEAR_POULTRY_FARM_WITHOUT_POPURI = 84,
-    LETTER_NEW_YEAR_POULTRY_FARM_TO_POPURI = 85,
-    LETTER_NEW_YEAR_POULTRY_FARM_RICK_AND_KAREN = 86,
+    LETTER_NEW_YEAR_POULTRY_FARM_LILLIA_AND_RICK = 84,
+    LETTER_NEW_YEAR_POULTRY_FARM_TO_PLAYER_AND_POPURI = 85,
+    LETTER_NEW_YEAR_POULTRY_FARM_LILLIA_RICK_AND_KAREN = 86,
     LETTER_NEW_YEAR_GRAY_FORMAL = 87,
     LETTER_NEW_YEAR_GRAY_FRIENDLY = 88,
     LETTER_NEW_YEAR_KAI = 89,
@@ -30,7 +22,7 @@ enum LetterId
     LETTER_NEW_YEAR_JEFF = 91,
     LETTER_NEW_YEAR_SAIBARA = 92,
     LETTER_NEW_YEAR_DOUG_INN = 93,
-    LETTER_NEW_YEAR_DOUG_TO_ANN_AND_PLAYER = 94,
+    LETTER_NEW_YEAR_DOUG_TO_PLAYER_AND_ANN = 94,
     LETTER_NEW_YEAR_CARTER = 95,
     LETTER_NEW_YEAR_BASIL_AND_ANNA = 96,
     LETTER_NEW_YEAR_MAY_AND_BARLEY = 97,

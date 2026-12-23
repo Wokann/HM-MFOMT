@@ -38,7 +38,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                         case CHOICE_OPTION_3:
                             CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                            ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_CLIFF_AT_INN);
+                            ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_CLIFF_AFTER_LEAVING_TOWN);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_4:
@@ -70,7 +70,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                             case CHOICE_OPTION_2:
                                 CloseTalkWindow();
                                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_DOCTOR_WITH_ELLI);
+                                ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_DOCTOR_AFTER_MARRYING_ELLI);
                                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                 break;
                             case CHOICE_OPTION_3:
@@ -110,13 +110,13 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                 case CHOICE_OPTION_2:
                                     CloseTalkWindow();
                                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_WITHOUT_POPURI);
+                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_LILLIA_AND_RICK);
                                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     break;
                                 case CHOICE_OPTION_3:
                                     CloseTalkWindow();
                                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_TO_RICK);
+                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_TO_PLAYER_AND_RICK);
                                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     break;
                                 case CHOICE_OPTION_4:
@@ -125,13 +125,13 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                 case CHOICE_OPTION_5:
                                     CloseTalkWindow();
                                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_RICK_AND_KAREN);
+                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_LILLIA_RICK_AND_KAREN);
                                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     break;
                                 case CHOICE_OPTION_6:
                                     CloseTalkWindow();
                                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_LILLIA_TO_RICK_AND_PLAYER);
+                                    ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_LILLIA_TO_PLAYER_AND_RICK);
                                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     break;
                             }
@@ -211,7 +211,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                         case CHOICE_OPTION_6:
                                             CloseTalkWindow();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_DOUG_TO_ANN_AND_PLAYER);
+                                            ShowReferencePage(REFERENCE_PAGE_NEW_YEAR_DOUG_TO_PLAYER_AND_ANN);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             break;
                                     }
@@ -642,7 +642,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                                                                     case CHOICE_OPTION_2:
                                                                                         CloseTalkWindow();
                                                                                         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                                                                        ShowReferencePage(REFERENCE_PAGE_ACHIEVEMENT_PEDOMETER_ONE_BILLION);
+                                                                                        ShowReferencePage(REFERENCE_PAGE_ACHIEVEMENT_ONE_BILLION_STEPS);
                                                                                         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                                                                         break;
                                                                                     case CHOICE_OPTION_3:
@@ -703,7 +703,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                                                                         case CHOICE_OPTION_6:
                                                                                             CloseTalkWindow();
                                                                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                                                                            ShowReferencePage(REFERENCE_PAGE_ACHIEVEMENT_ONE_HUNDRED_NUMBER_GUESSES);
+                                                                                            ShowReferencePage(REFERENCE_PAGE_ACHIEVEMENT_ONE_HUNDRED_CONSECUTIVE_CORRECT_GUESSES);
                                                                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                                                                             break;
                                                                                     }
@@ -808,7 +808,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                                                                                     case CHOICE_OPTION_3:
                                                                                                         CloseTalkWindow();
                                                                                                         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                                                                                        ShowReferencePage(REFERENCE_PAGE_ACHIEVEMENT_FESTIVAL_HORSE_RACE_ONE_HUNDRED_WINS);
+                                                                                                        ShowReferencePage(REFERENCE_PAGE_ACHIEVEMENT_HORSE_RACE_ONE_HUNDRED_WINS);
                                                                                                         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                                                                                         break;
                                                                                                     case CHOICE_OPTION_4:
