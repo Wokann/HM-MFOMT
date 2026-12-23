@@ -30,7 +30,7 @@ struct HarvestSpriteWorkTarget
     u32 : 4;
     u32 x_or_index : 8;
     u32 y : 8;
-    u8 unknown_03[5];
+    u8 work_target_unknown_bytes[5];
 };
 
 

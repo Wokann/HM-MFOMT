@@ -29,9 +29,9 @@ struct JoyBusCommand {
     u32 kind;
     u32 phase;
     u32 halfword_index;
-    u32 command_unknown_1; // +0x0C
+    u32 command_unknown_4; // +0x0C
     void const * buffer;
-    u32 command_unknown_2; // +0x14
+    u32 command_unknown_6; // +0x14
     u32 halfword_count;
     u16 checksum;
 };

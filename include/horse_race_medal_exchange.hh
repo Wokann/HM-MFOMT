@@ -73,11 +73,11 @@ static inline IndexedResourceGroupResult HorseRaceSpriteGroup(IndexedResourceHan
 
 struct HorseRacePrizeSpriteState {
     HorseRacePrizeSpriteState(IndexedResourceProvider * provider, u32 index)
-        : resource(provider, index, 256), parameters(), unk_30(0) {}
+        : resource(provider, index, 256), parameters(), sprite_initial_byte(0) {}
 
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
-    u8 unk_30;
+    u8 sprite_initial_byte;
 };
 
 struct HorseRaceMedalExchangeCore;

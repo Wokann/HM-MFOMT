@@ -56,8 +56,8 @@ struct FarmStatusPageEntry {
 struct FarmStatusEarningsMarkerRow {
     i16 y;
     i32 x;
-    u32 marker_unknown_1;
-    u32 marker_unknown_2;
+    u32 marker_unknown_3;
+    u32 marker_unknown_4;
 };
 
 #pragma interface "farm_status_screen.hh"

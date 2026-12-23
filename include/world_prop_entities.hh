@@ -258,8 +258,8 @@ struct EntityEventScrollingSpriteType {
     u16 normal_animation;
     u16 sunrise_animation;
     u8 width;
-    u8 unknown_05;
-    u16 unknown_06;
+    u8 scrolling_sprite_unknown_4;
+    u16 scrolling_sprite_unknown_5;
 };
 
 extern "C" EntityEventScrollingSpriteType const gEntityEventScrollingSpriteTypes[];

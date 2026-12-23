@@ -24,7 +24,7 @@ struct AnimalCareMinigameTileHandles {
     ~AnimalCareMinigameTileHandles();
     ObjTileCollectionEntry timer;
     ObjTileCollectionEntry round_banner;
-    ObjTileCollectionEntry unk_10;
+    ObjTileCollectionEntry unused_tiles;
     ObjTileCollectionEntry golden_swirl;
     ObjTileCollectionEntry feed_marker;
     ObjTileCollectionEntry feed_cursor;

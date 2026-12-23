@@ -17,7 +17,7 @@
 #include <new>
 
 inline CookingSpriteState::CookingSpriteState(IndexedResourceProvider * provider, u32 index)
-    : resource(provider, index, 0x100), unk_34(0)
+    : resource(provider, index, 0x100), sprite_initial_byte(0)
 {
 }
 

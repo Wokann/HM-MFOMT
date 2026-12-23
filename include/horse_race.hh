@@ -93,12 +93,12 @@ struct GameStateSaveImage;
 // 0x34-byte records. They have distinct native trailing fields.
 struct HorseRaceSpriteState {
     HorseRaceSpriteState(IndexedResourceProvider * provider, u32 index)
-        : resource(provider, index, 256), parameters(), unk_34(0) {}
+        : resource(provider, index, 256), parameters(), sprite_initial_byte(0) {}
 
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
     IndexedResourceUpdateResult update_result;
-    u8 unk_34;
+    u8 sprite_initial_byte;
 };
 
 // These entries start empty; the enclosing contestant setup allocates them.
@@ -284,7 +284,7 @@ struct HorseRaceCore : HardwareContext {
     i16 timer;
     i16 player_stamina_level;
     i16 selected_ticket;
-    u16 unk_10EC;
+    u16 race_unknown_after_selected_ticket;
     u8 player_competes_this_round;
     u32 money;
     u32 money_after_tickets;

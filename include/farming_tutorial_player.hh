@@ -97,7 +97,7 @@ struct FarmingTutorialPlayer : FarmingTutorialPlayerBase {
 
     // The recovered constructor and action paths leave this word untouched.
     // Its purpose and original base/derived declaration ownership are unknown.
-    u32 unk_30;
+    u32 tutorial_player_unknown_word;
     u8 action;
     u8 show_tool_countdown;
     FarmingTutorialHeldGraphic graphic;

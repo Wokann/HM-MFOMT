@@ -36,7 +36,7 @@ typedef UiTextTileBuffer<NEW_GAME_NAME_INPUT_PROMPT_WIDTH, NEW_GAME_NAME_INPUT_T
 struct NewGameNameInputSpriteState {
     u8 column;
     u8 row;
-    u8 unk_02[2];
+    u8 sprite_unknown_control_bytes[2];
     HardwareSpriteOamSlot attributes;
 };
 

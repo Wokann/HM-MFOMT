@@ -42,7 +42,7 @@ struct CookingSpriteState {
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
     IndexedResourceUpdateResult update_result;
-    u8 unk_34;
+    u8 sprite_initial_byte;
 };
 
 // Recipe navigation mutates a stored index and borrows its updated value.
@@ -107,7 +107,7 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     u8 ingredient_page;
     // Runtime RAM between two verified fields. No use has yet established
     // the internal types; this is not ROM padding or freely reusable space.
-    u8 unk_2B91[15];
+    u8 ingredient_unknown_after_page[15];
     u32 rucksack_capacity;
     u8 selectable_rows[3];
     // One bit per slot: rucksack page 0 and refrigerator pages 1..8.

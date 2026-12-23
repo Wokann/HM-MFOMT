@@ -61,14 +61,14 @@ struct WateringMinigamePlant {
     u8 end_of_list;
     u8 watered;
     u8 cell_index;
-    u8 unk_03;
+    u8 plant_unknown_byte;
 };
 
 // Each of the 25 cells keeps separate watered/sparkle animation flags.
 struct WateringMinigameCellAnimationState {
     u8 watered;
     u8 sparkling;
-    u8 unk_02[2];
+    u8 cell_unknown_bytes[2];
 };
 
 struct HarvestSpriteWateringCore : HardwareContext {
@@ -177,7 +177,7 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u32 watering_motion_state;
     u8 direction_changed;
     u8 show_cell_effect;
-    u8 unk_8C6[2];
+    u8 watering_unknown_before_plants[2];
     WateringMinigamePlant plants[NUM_PLANT_SLOTS];
     WateringMinigameCellAnimationState cell_animations[GRID_WIDTH * GRID_WIDTH];
     u8 input_enabled;

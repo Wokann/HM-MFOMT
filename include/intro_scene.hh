@@ -116,7 +116,7 @@ struct IntroSceneCore : HardwareContext
     // first upload's byte count / 32, and drawing uses it as the tile index.
     // Preserve the following untouched bytes; the native store is a halfword.
     i16 resource9_tile_index;
-    u8 unk_6C62[2];
+    u8 intro_unknown_before_sprite_matrix[2];
     // The frame renderer writes these four signed coefficients to OAM
     // matrix 0. The sequence changes its diagonal from 0x400 to 0x100.
     IndexedResourceSpriteMatrix sprite_matrix;

@@ -326,8 +326,8 @@ struct PlayerToolActionParameters
     u16 sound;
     i8 stamina_delta;
     i8 cursed_stamina_delta;
-    u8 tool_unknown_1;
-    u8 tool_unknown_2;
+    u8 tool_action_unknown_5;
+    u8 tool_action_unknown_6;
 };
 
 extern "C" char const gText_NotAvailable[];
