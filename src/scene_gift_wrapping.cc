@@ -1,4 +1,5 @@
 #include "constants/animations.h"
+#include "constants/songs.h"
 #include "hardware_blend_owner.hh"
 #include "hardware_input.hh"
 #include "game_state.hh"
@@ -152,33 +153,33 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
     if (selection == 0)
     {
         if (held_tool->IsEmpty())
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         else
         {
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         }
     }
     else if (selection <= 8)
     {
         ToolStack tool = rucksack->GetToolAt(GetItemIndex(selection, 0));
         if (tool.IsEmpty())
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         else
         {
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         }
     }
     else if (selection == 9)
     {
         if (IsHeldItemEmpty(held_item))
         {
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
             return;
         }
         switch (held_item->GetKind())
@@ -189,7 +190,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
                 phase = 2;
-                music.Start(0xC7);
+                music.Start(AUDIO_SFX_ERROR);
             }
             else
             {
@@ -204,14 +205,14 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
                 phase = 2;
-                music.Start(0xC7);
+                music.Start(AUDIO_SFX_ERROR);
             }
             else if (!held_item->GetArticle().CanBeDiscarded())
             {
                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
                 phase = 2;
-                music.Start(0xC7);
+                music.Start(AUDIO_SFX_ERROR);
             }
             else
             {
@@ -224,13 +225,13 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_DogWarning, 0, nullptr);
             ui.ShowPortrait(0x45);
             phase = 2;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
             break;
         default:
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
             break;
         }
     }
@@ -238,13 +239,13 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
     {
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (item.IsEmpty())
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         else if (item.IsWrapped())
         {
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         }
         else if (item.GetKind() == RucksackItem::KIND_FOOD)
         {
@@ -257,7 +258,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
             phase = 2;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         }
         else
         {
@@ -325,22 +326,22 @@ void GiftWrappingSceneCore::Run()
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
                 cursor->MoveUp();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
             {
                 cursor->MoveDown();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_RIGHT))
             {
                 cursor->MoveRight();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_LEFT))
             {
                 cursor->MoveLeft();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else
             {
@@ -351,7 +352,7 @@ void GiftWrappingSceneCore::Run()
                 if (switch_panel)
                 {
                     cursor->SwitchPanel();
-                    music.Start(0xCB);
+                    music.Start(AUDIO_SFX_MENU_CURSOR);
                 }
                 else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
                     BeginWrap(cursor->selection);

@@ -595,7 +595,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             } else if (frame == 120) {
                 core->instruction_fatigue_animation = 1;
                 core->animation_dirty = 1;
-                core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                core->music_player_2.Start(AUDIO_SFX_ERROR);
             } else if (frame >= 121 && frame < 150) {
                 result_x_q8 += 32;
                 core->result_sprite_x = result_x_q8 >> 8;
@@ -1140,7 +1140,7 @@ void HarvestSpriteHarvestingCore::UpdateHarvestCompletion()
         action_active = 0;
         if (harvest_succeeded == 0) {
             ++mistake_count;
-            music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+            music_player_2.Start(AUDIO_SFX_ERROR);
         } else {
             ++harvested_count;
             music_player_2.Start(AUDIO_SFX_STAR_SPARKLE);
@@ -1272,7 +1272,7 @@ void HarvestSpriteHarvestingCore::UpdateHarvestInput()
 void HarvestSpriteHarvestingCore::TogglePause()
 {
     if (GetHardwarePressedKeys(&this->state) & START_BUTTON) {
-        music_player_3.Start(184);
+        music_player_3.Start(AUDIO_SFX_ATTENTION_CHIME);
         switch (activity_state) {
         case 0:
             activity_state = 2;

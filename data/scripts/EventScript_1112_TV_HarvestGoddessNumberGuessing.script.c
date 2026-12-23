@@ -536,7 +536,7 @@ void EventScript_1112_TV_HarvestGoddessNumberGuessing(void)
                     ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_EqualContinuePrompt);
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_LOSS:
-                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_INCORRECT_ANSWER);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ERROR);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
                     ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_IncorrectGameOver);
                     break;

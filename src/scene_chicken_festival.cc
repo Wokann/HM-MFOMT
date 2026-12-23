@@ -113,7 +113,7 @@ SceneTransitionOwner ChickenFestivalMinigameCore::Run()
     HardwareDisplayRegisterValue control(0x3F);
     display->SetBlendControl(control);
     ResetRun();
-    music_player_0.Start(0x21);
+    music_player_0.Start(AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME);
     while (!finished) {
         UpdateHardwareFrame(this);
         switch (phase) {
@@ -1558,7 +1558,7 @@ extern "C" void func_080B9428(ChickenFestivalMinigameCore * self)
     self->slots[1].unk_2C[1] = 1;
     self->slots[1].state = 5;
 
-    self->music_player_2.Start(0xCC);
+    self->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
 }
 
 extern "C" i32 GetChickenFestivalRingBoundaryResult(ChickenFestivalMinigameCore *, u32 x_q8, u32 y_q8)
@@ -1638,7 +1638,7 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
         core->slots[index].unk_2F = 0;
         core->slots[index].unk_2C[1] = 0;
         core->slots[index].unk_2C[2] = 1;
-        core->music_player_3.Start(0xB5);
+        core->music_player_3.Start(AUDIO_SFX_VICTORY);
     }
 }
 
@@ -2358,7 +2358,7 @@ extern "C" void ToggleChickenFestivalPauseOnStart(ChickenFestivalMinigameCore * 
         return;
     }
 
-    self->music_player_4.Start(0xB8);
+    self->music_player_4.Start(AUDIO_SFX_ATTENTION_CHIME);
 
     if (self->paused != 0)
     {
@@ -2403,7 +2403,7 @@ extern "C" void UpdateChickenFestivalRoundInput(ChickenFestivalMinigameCore * se
             self->slots[0].unk_2C[1] = 1;
             self->slots[0].state = 5;
 
-            self->music_player_2.Start(0xCC);
+            self->music_player_2.Start(AUDIO_SFX_CHICKEN_CLUCK);
         }
     }
 

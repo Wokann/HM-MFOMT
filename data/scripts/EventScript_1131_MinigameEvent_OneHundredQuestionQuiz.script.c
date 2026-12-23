@@ -14032,7 +14032,7 @@ void EventScript_1131_MinigameEvent_OneHundredQuestionQuiz(void)
         }
         else
         {
-            PlaySoundSequence(AUDIO_START, AUDIO_SFX_INCORRECT_ANSWER);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_ERROR);
 #if defined(REGION_JP)
             ShowTalkMessage(gText_MinigameEvent_OneHundredQuestionQuiz_Message_WrongAnswerQuizOver);
 #elif defined(REGION_US)

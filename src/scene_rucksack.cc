@@ -1,5 +1,6 @@
 #include "constants/animations.h"
 #include "constants/articles.h"
+#include "constants/songs.h"
 #include "game_menu_item_icon_ops.hh"
 #include "rucksack.hh"
 #include "prelude.h"
@@ -259,7 +260,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             SetUiWindowTextAtSpeedWithVariables(&ui,
                 gItemDiscardCannotDiscardTextRef, 0, nullptr);
             phase = 2;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         }
     } else if (selection == 9) {
         if (IsHeldItemEmpty(held_item))
@@ -275,7 +276,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);
                 phase = 2;
-                music.Start(0xC7);
+                music.Start(AUDIO_SFX_ERROR);
             } else {
                 ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                     gText_HomeStorage_ConfirmationYes, gText_HomeStorage_ConfirmationNo, nullptr);
@@ -286,7 +287,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             SetUiWindowTextAtSpeedWithVariables(&ui,
                 gItemDiscardCannotDiscardTextRef, 0, nullptr);
             phase = 2;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
             break;
         }
     } else {
@@ -299,7 +300,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);
                 phase = 2;
-                music.Start(0xC7);
+                music.Start(AUDIO_SFX_ERROR);
             } else {
                 ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                     gText_HomeStorage_ConfirmationYes, gText_HomeStorage_ConfirmationNo, nullptr);
@@ -503,22 +504,22 @@ void RucksackMenuCore::Run()
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
                 cursor->MoveUp();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
             {
                 cursor->MoveDown();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_RIGHT))
             {
                 cursor->MoveRight();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_LEFT))
             {
                 cursor->MoveLeft();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else
             {
@@ -529,7 +530,7 @@ void RucksackMenuCore::Run()
                 if (switch_panel)
                 {
                     cursor->SwitchPanel();
-                    music.Start(0xCB);
+                    music.Start(AUDIO_SFX_MENU_CURSOR);
                 }
                 else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
                 {
@@ -543,25 +544,25 @@ void RucksackMenuCore::Run()
                             if (ExchangeHeldSlot(cursor->selection))
                             {
                                 UpdateDescription(cursor->selection);
-                                music.Start(0xC5);
+                                music.Start(AUDIO_SFX_MENU_CONFIRM);
                                 sprite->Hide();
                             }
                             else
-                                music.Start(0xC7);
+                                music.Start(AUDIO_SFX_ERROR);
                         }
                         else if ((cursor->selection <= 8 && static_cast<i32>(sprite->GetHighlightedSlot()) > 8)
                             || (cursor->selection > 8 && static_cast<i32>(sprite->GetHighlightedSlot()) <= 8))
-                            music.Start(0xC7);
+                            music.Start(AUDIO_SFX_ERROR);
                         else
                         {
                             if (MoveSlot(static_cast<i32>(sprite->GetHighlightedSlot()), cursor->selection))
                             {
-                                music.Start(0xC5);
+                                music.Start(AUDIO_SFX_MENU_CONFIRM);
                                 UpdateDescription(cursor->selection);
                                 sprite->Hide();
                             }
                             else
-                                music.Start(0xC7);
+                                music.Start(AUDIO_SFX_ERROR);
                         }
                     }
                 }

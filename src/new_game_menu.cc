@@ -251,7 +251,7 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
     SetUiWindowTextAtSpeedWithVariables(&core->ui_state,
         gText_NewGameSave_SaveFailed, 0, nullptr);
     core->phase = NEW_GAME_MENU_NOTICE;
-    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+    core->music_player_2.Start(AUDIO_SFX_ERROR);
     return false;
 }
 
@@ -283,7 +283,7 @@ bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
     SetUiWindowTextAtSpeedWithVariables(&core->ui_state,
         gText_NewGameSave_LoadFailed, 0, nullptr);
     core->phase = NEW_GAME_MENU_NOTICE;
-    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+    core->music_player_2.Start(AUDIO_SFX_ERROR);
     return false;
 }
 
@@ -473,7 +473,7 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                     } else {
                         SetUiWindowTextAtSpeedWithVariables(&core->ui_state, gText_NewGameStatus_NoSavedData, 0, 0);
                         *phase = NEW_GAME_MENU_NOTICE;
-                        core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                        core->music_player_2.Start(AUDIO_SFX_ERROR);
                     }
                     continue;
                 }

@@ -1,3 +1,4 @@
+#include "constants/songs.h"
 #include "game_menu_item_icon_ops.hh"
 #include "rucksack.hh"
 #include "prelude.h"
@@ -484,7 +485,7 @@ void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
         SetUiWindowTextAtSpeedWithVariables(&ui,
             gItemDiscardCannotDiscardTextRef, 0, nullptr);
         phase = 1;
-        music.Start(0xC7);
+        music.Start(AUDIO_SFX_ERROR);
     }
 }
 
@@ -537,24 +538,24 @@ void ToolChestSceneCore::Run()
                         ShowPreviousPage();
                 }
                 cursor->MoveUp();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
             {
                 if (cursor->selection > 13)
                     ShowNextPage();
                 cursor->MoveDown();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_RIGHT))
             {
                 cursor->MoveRight();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_LEFT))
             {
                 cursor->MoveLeft();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else
             {
@@ -565,7 +566,7 @@ void ToolChestSceneCore::Run()
                 if (switch_panel)
                 {
                     cursor->SwitchPanel();
-                    music.Start(0xCB);
+                    music.Start(AUDIO_SFX_MENU_CURSOR);
                 }
                 else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
                 {
@@ -589,11 +590,11 @@ void ToolChestSceneCore::Run()
                                     if (MoveTool(static_cast<i32>(sprite->GetHighlightedSlot()), cursor->selection))
                                     {
                                         UpdateDescription(cursor->selection);
-                                        music.Start(0xC5);
+                                        music.Start(AUDIO_SFX_MENU_CONFIRM);
                                         sprite->Hide();
                                     }
                                     else
-                                        music.Start(0xC7);
+                                        music.Start(AUDIO_SFX_ERROR);
                                     goto update_selection;
                                 }
                             }
@@ -601,20 +602,20 @@ void ToolChestSceneCore::Run()
                             if (ExchangeHeldTool(source, sprite->GetHighlightedPage()))
                             {
                                 UpdateDescription(cursor->selection);
-                                music.Start(0xC5);
+                                music.Start(AUDIO_SFX_MENU_CONFIRM);
                                 sprite->Hide();
                             }
                             else
-                                music.Start(0xC7);
+                                music.Start(AUDIO_SFX_ERROR);
                         }
                         else if (MoveTool(static_cast<i32>(sprite->GetHighlightedSlot()), cursor->selection))
                         {
                             UpdateDescription(cursor->selection);
-                            music.Start(0xC5);
+                            music.Start(AUDIO_SFX_MENU_CONFIRM);
                             sprite->Hide();
                         }
                         else
-                            music.Start(0xC7);
+                            music.Start(AUDIO_SFX_ERROR);
                     }
                 }
                 else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))

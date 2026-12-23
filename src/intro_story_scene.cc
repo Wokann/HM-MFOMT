@@ -1,3 +1,4 @@
+#include "constants/songs.h"
 #include "hardware_dma_queue.hh"
 #include "hardware_blend_owner.hh"
 #include "obj_palette_collection.hh"
@@ -72,7 +73,7 @@ SceneTransitionOwner RunIntroStorySceneCore(IntroStorySceneCore * core)
 
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
     InitializeIntroStoryGraphics(core);
-    core->music_player_0.Start(0x25);
+    core->music_player_0.Start(AUDIO_BGM_CHILDHOOD);
     FadeInIntroStory(core, blend, STORY_FADE_WHITE);
     core->transition_phase = STORY_WAIT_FOR_FADE_IN;
 

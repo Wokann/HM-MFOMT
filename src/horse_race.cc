@@ -306,12 +306,12 @@ SceneTransitionOwner HorseRaceCore::Run()
             if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & DPAD_UP))
             {
                 selected_ticket = selected_ticket > 0 ? selected_ticket - 1 : 4;
-                music_2.Start(0xCB);
+                music_2.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & DPAD_DOWN))
             {
                 selected_ticket = selected_ticket <= 3 ? selected_ticket + 1 : 0;
-                music_2.Start(0xCB);
+                music_2.Start(AUDIO_SFX_MENU_CURSOR);
             }
             if (selected_ticket != 4)
             {
@@ -329,13 +329,13 @@ SceneTransitionOwner HorseRaceCore::Run()
                 if (delta)
                 {
                     AdjustHorseRaceTicketQuantity(this, delta);
-                    music_2.Start(0xCB);
+                    music_2.Start(AUDIO_SFX_MENU_CURSOR);
                     break;
                 }
             }
             if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))
             {
-                music_2.Start(0xC6);
+                music_2.Start(AUDIO_SFX_MENU_CANCEL);
                 dialogue_state = 0;
                 phase = 2;
             }
@@ -346,7 +346,7 @@ SceneTransitionOwner HorseRaceCore::Run()
                         && selected_ticket == 4);
                 if (confirm)
                 {
-                    music_2.Start(0xC5);
+                    music_2.Start(AUDIO_SFX_MENU_CONFIRM);
                     total_tickets = 0;
                     for (i32 index = 0; index < 4; ++index)
                         total_tickets += runners[index].ticket_count;
@@ -1901,7 +1901,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
             {
                 if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & A_BUTTON)
                 {
-                    core->music_2.Start(0xA8);
+                    core->music_2.Start(AUDIO_SFX_HORSE_NEIGH);
                     if (current->stamina > 40)
                     {
                         switch (current->boost_phase)
@@ -1940,7 +1940,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                             current->stamina -= 40;
                             current->boost_phase = 1;
                             if (!core->player_competes_this_round)
-                                core->music_2.Start(0xA8);
+                                core->music_2.Start(AUDIO_SFX_HORSE_NEIGH);
                         }
                     }
                     else

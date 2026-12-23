@@ -595,7 +595,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
                     core->confirmation_active = 1;
                     core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                 } else
-                    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                    core->music_player_2.Start(AUDIO_SFX_ERROR);
             }
         }
     } else if (buttons & B_BUTTON) {
@@ -624,7 +624,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
                     placeholder_count++;
             if (placeholder_count == 12)
 #endif
-                core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                core->music_player_2.Start(AUDIO_SFX_ERROR);
             else {
                 EraseNameInputCharacter(core, 0);
                 core->music_player_2.Start(AUDIO_SFX_THROW_ITEM);
@@ -652,7 +652,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
                 core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                 core->confirmation_active = 1;
             } else
-                core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                core->music_player_2.Start(AUDIO_SFX_ERROR);
 #endif
         } else {
             core->sprites[0].column = 12;

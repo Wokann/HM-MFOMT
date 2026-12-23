@@ -219,7 +219,7 @@ SceneTransitionOwner FrisbeeCore::Run()
     LoadFrisbeeBackground(this);
     InitializeFrisbeeInterfaceResources(this);
     previous_dog_animation_id = INITIAL_DOG_SPRITE_ID;
-    music_player_0.Start(0x21);
+    music_player_0.Start(AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME);
 
     round_phase = ROUND_OPEN;
     bool finished = false;
@@ -233,7 +233,7 @@ SceneTransitionOwner FrisbeeCore::Run()
         if (pause_flags & ROUND_PAUSE_AVAILABLE) {
             if (static_cast<u16>(GetHardwarePressedKeys(&state) & START_BUTTON)) {
                 pause_flags ^= ROUND_PAUSED;
-                music_player_2.Start(0xB8);
+                music_player_2.Start(AUDIO_SFX_ATTENTION_CHIME);
             }
             if (pause_flags & ROUND_PAUSED) {
                 DrawFrisbeeRound(this);
@@ -356,7 +356,7 @@ SceneTransitionOwner FrisbeeCore::Run()
 
         case ROUND_START_COUNTDOWN:
             if (--countdown_frames < 0) {
-                music_player_2.Start(0xBB);
+                music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
                 power_gauge_cursor_y = 143;
                 countdown_frames = 60;
                 round_banner = FRISBEE_ROUND_BANNER_START;
@@ -392,7 +392,7 @@ SceneTransitionOwner FrisbeeCore::Run()
                     ++dog_gauge_limit;
                 if (dog_gauge_limit > 250)
                     dog_gauge_limit = 250;
-                music_player_2.Start(0xBC);
+                music_player_2.Start(AUDIO_SFX_STAR_SPARKLE);
                 countdown_frames = 60;
                 round_banner = FRISBEE_ROUND_BANNER_GOOD;
                 round_phase = ROUND_HOLD_GOOD_BANNER;
@@ -403,7 +403,7 @@ SceneTransitionOwner FrisbeeCore::Run()
             case 7:
                 if (power_gauge_cursor_y < power_gauge_endpoint_y + 16)
                     dog_affection = dog_affection > 0 ? dog_affection - 1 : 0;
-                music_player_2.Start(0xB7);
+                music_player_2.Start(AUDIO_SFX_MINIGAME_FAILURE);
                 countdown_frames = 60;
                 round_banner = FRISBEE_ROUND_BANNER_MISS;
                 round_phase = ROUND_HOLD_MISS_BANNER;
@@ -413,12 +413,12 @@ SceneTransitionOwner FrisbeeCore::Run()
                 round_phase = ROUND_ANNOUNCE_DOG_REFUSAL;
                 break;
             case 8:
-                music_player_2.Start(0xBC);
+                music_player_2.Start(AUDIO_SFX_STAR_SPARKLE);
                 dialogue_phase = DIALOGUE_REQUEST_WINDOW;
                 round_phase = ROUND_FOUND_ITEM;
                 break;
             case 9:
-                music_player_2.Start(0xB7);
+                music_player_2.Start(AUDIO_SFX_MINIGAME_FAILURE);
                 dialogue_phase = DIALOGUE_REQUEST_WINDOW;
                 round_phase = ROUND_FOUND_NOTHING;
                 break;

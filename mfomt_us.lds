@@ -824,7 +824,7 @@ SECTIONS
         sound/songs/midi/sfx_applause.o(.rodata);
         sound/songs/midi/sfx_menu_confirm.o(.rodata);
         sound/songs/midi/sfx_menu_cancel.o(.rodata);
-        sound/songs/midi/sfx_incorrect_answer.o(.rodata);
+        sound/songs/midi/sfx_error.o(.rodata);
         sound/songs/midi/sfx_kappa_surprise.o(.rodata);
         sound/songs/midi/audio_201.o(.rodata);
         sound/songs/midi/audio_202.o(.rodata);

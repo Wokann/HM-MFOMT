@@ -378,7 +378,7 @@ bool ConfirmBirthdayInputSelection(NewGameBirthdayInputCore * core)
         (static_cast<u8>(GetHardwareRepeatedKeys(&core->state)) & 8))
         pressed = true;
     if (pressed) {
-        core->music_player_2.Start(0x6A);
+        core->music_player_2.Start(AUDIO_SFX_PICK_UP_ITEM);
         if (core->cursor_row == 0) {
             core->saved_season_column = core->cursor_column;
             core->cursor_row = (core->day - 1) / 7 + 1;
@@ -396,7 +396,7 @@ bool CancelBirthdayInputSelection(NewGameBirthdayInputCore * core)
 {
     bool cancelled = false;
     if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state)) & 2) {
-        core->music_player_2.Start(0x6C);
+        core->music_player_2.Start(AUDIO_SFX_THROW_ITEM);
         if (core->cursor_row > 0) {
             core->cursor_column = core->saved_season_column;
             core->cursor_row = 0;

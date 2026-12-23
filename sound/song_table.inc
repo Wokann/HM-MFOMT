@@ -200,7 +200,7 @@ gSongTable:
     song gSong_Unused, 0, 0 @ 196: AUDIO_UNUSED_SLOT_196
     song gSong_SfxMenuConfirm, 3, 3 @ 197: AUDIO_SFX_MENU_CONFIRM
     song gSong_SfxMenuCancel, 3, 3 @ 198: AUDIO_SFX_MENU_CANCEL
-    song gSong_SfxIncorrectAnswer, 3, 3 @ 199: AUDIO_SFX_INCORRECT_ANSWER
+    song gSong_SfxError, 3, 3 @ 199: AUDIO_SFX_ERROR
     song gSong_SfxKappaSurprise, 3, 3 @ 200: AUDIO_SFX_KAPPA_SURPRISE
     song gSong_Audio201, 3, 3 @ 201: AUDIO_SFX_TEXT_CHARACTER
     song gSong_Audio202, 3, 3 @ 202: AUDIO_SFX_PAGE_ADVANCE

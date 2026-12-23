@@ -1,3 +1,4 @@
+#include "constants/songs.h"
 #include "prelude.h"
 #include "ui_quantity_selector.hh"
 #include "shop_common.hh"
@@ -72,7 +73,7 @@ void UiPurchaseQuantitySelector::Update()
         DrawMenuDecimal(quantity * unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
         ScrollState * scroll = scene->scroll.Get();
         UploadScrollBufferRows(scroll, scroll->position / 8, (scroll->position + 256) / 8);
-        scene->music.Start(0xCB);
+        scene->music.Start(AUDIO_SFX_MENU_CURSOR);
     }
 }
 

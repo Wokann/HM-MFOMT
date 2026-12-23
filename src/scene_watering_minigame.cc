@@ -1130,7 +1130,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                         core->watering_motion_state = Watering::MOTION_UP;
                         core->motion_state = Watering::MOTION_WATER_MISS;
                         core->direction_changed = 1;
-                        core->music_player_4.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                        core->music_player_4.Start(AUDIO_SFX_ERROR);
                         next_frame = frame + 1;
                         break;
                     case 2:
@@ -1157,7 +1157,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                         if (position == 104) {
                             core->watering_motion_state = core->motion_state;
                             core->motion_state = Watering::MOTION_WATER_MISS;
-                            core->music_player_4.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                            core->music_player_4.Start(AUDIO_SFX_ERROR);
                             core->direction_changed = 1;
                             next_frame = frame + 1;
                         } else {
@@ -2172,7 +2172,7 @@ void HarvestSpriteWateringCore::HandleWateringInput()
             motion_state = MOTION_WATER_MISS;
             direction_changed = 1;
             watering_order_broken = 1;
-            music_player_4.Start(AUDIO_SFX_INCORRECT_ANSWER);
+            music_player_4.Start(AUDIO_SFX_ERROR);
             break;
         }
         if (plants[i].cell_index == cell) {
@@ -2181,7 +2181,7 @@ void HarvestSpriteWateringCore::HandleWateringInput()
                 direction_changed = 1;
                 ++mistake_count;
                 watering_order_broken = 1;
-                music_player_4.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                music_player_4.Start(AUDIO_SFX_ERROR);
             } else {
                 plants[i].watered = 1;
                 if (i == watering_attempt_count - 1 && watering_order_broken == 0)
@@ -2202,14 +2202,14 @@ void HarvestSpriteWateringCore::HandleWateringInput()
         motion_state = MOTION_WATER_MISS;
         direction_changed = 1;
         watering_order_broken = 1;
-        music_player_4.Start(AUDIO_SFX_INCORRECT_ANSWER);
+        music_player_4.Start(AUDIO_SFX_ERROR);
     }
 }
 
 void HarvestSpriteWateringCore::TogglePause()
 {
     if (GetHardwarePressedKeys(&this->state) & START_BUTTON) {
-        music_player_3.Start(184);
+        music_player_3.Start(AUDIO_SFX_ATTENTION_CHIME);
         switch (animations_paused) {
         case 0:
             animations_paused = 1;

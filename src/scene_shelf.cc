@@ -1,4 +1,5 @@
 #include "constants/animations.h"
+#include "constants/songs.h"
 #include "game_menu_item_icon_ops.hh"
 #include "rucksack.hh"
 #include "prelude.h"
@@ -672,7 +673,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);
                 phase = 4;
-                music.Start(0xC7);
+                music.Start(AUDIO_SFX_ERROR);
             } else {
                 ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                     gText_Shelf_Yes, gText_Shelf_No, nullptr);
@@ -683,7 +684,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
             SetUiWindowTextAtSpeedWithVariables(&ui,
                 gItemDiscardCannotDiscardTextRef, 0, nullptr);
             phase = 4;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
             break;
         }
     } else if (selection <= 8) {
@@ -696,7 +697,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);
                 phase = 4;
-                music.Start(0xC7);
+                music.Start(AUDIO_SFX_ERROR);
             } else {
                 ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                     gText_Shelf_Yes, gText_Shelf_No, nullptr);
@@ -716,7 +717,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
             SetUiWindowTextAtSpeedWithVariables(&ui,
                 gItemDiscardCannotDiscardTextRef, 0, nullptr);
             phase = 4;
-            music.Start(0xC7);
+            music.Start(AUDIO_SFX_ERROR);
         } else {
             ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                 gText_Shelf_Yes, gText_Shelf_No, nullptr);
@@ -797,24 +798,24 @@ void ShelfSceneCore::Run()
                         ShowPreviousPage();
                 }
                 cursor->MoveUp();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
             {
                 if (cursor->selection > 13)
                     ShowNextPage();
                 cursor->MoveDown();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_RIGHT))
             {
                 cursor->MoveRight();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_LEFT))
             {
                 cursor->MoveLeft();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             }
             else
             {
@@ -825,7 +826,7 @@ void ShelfSceneCore::Run()
                 if (switch_panel)
                 {
                     cursor->SwitchPanel();
-                    music.Start(0xCB);
+                    music.Start(AUDIO_SFX_MENU_CURSOR);
                 }
                 else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
                 {
@@ -849,11 +850,11 @@ void ShelfSceneCore::Run()
                                     if (MoveItem(static_cast<i32>(sprite->GetHighlightedSlot()), cursor->selection))
                                     {
                                         UpdateDescription(cursor->selection);
-                                        music.Start(0xC5);
+                                        music.Start(AUDIO_SFX_MENU_CONFIRM);
                                         sprite->Hide();
                                     }
                                     else if (phase != 1)
-                                        music.Start(0xC7);
+                                        music.Start(AUDIO_SFX_ERROR);
                                     goto update_selection;
                                 }
                             }
@@ -861,20 +862,20 @@ void ShelfSceneCore::Run()
                             if (ExchangeHeldItem(source, sprite->GetHighlightedPage()))
                             {
                                 UpdateDescription(cursor->selection);
-                                music.Start(0xC5);
+                                music.Start(AUDIO_SFX_MENU_CONFIRM);
                                 sprite->Hide();
                             }
                             else if (phase != 1)
-                                music.Start(0xC7);
+                                music.Start(AUDIO_SFX_ERROR);
                         }
                         else if (MoveItem(static_cast<i32>(sprite->GetHighlightedSlot()), cursor->selection))
                         {
                             UpdateDescription(cursor->selection);
-                            music.Start(0xC5);
+                            music.Start(AUDIO_SFX_MENU_CONFIRM);
                             sprite->Hide();
                         }
                         else if (phase != 1)
-                            music.Start(0xC7);
+                            music.Start(AUDIO_SFX_ERROR);
                     }
                 }
                 else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))

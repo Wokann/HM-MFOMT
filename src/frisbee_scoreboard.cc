@@ -1,3 +1,4 @@
+#include "constants/songs.h"
 #include "frisbee_scoreboard.hh"
 #include "game_state.hh"
 #include "ui_text_rows.hh"
@@ -52,7 +53,7 @@ SceneTransitionOwner FrisbeeScoreboardCore::Run()
             bool exit_requested = static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON)
                 || static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON);
             if (exit_requested) {
-                music_player.Start(0xC6);
+                music_player.Start(AUDIO_SFX_MENU_CANCEL);
                 phase = 2;
             }
             HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
