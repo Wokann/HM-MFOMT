@@ -411,7 +411,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                                 break;
                                         }
                                         break;
-                                    case BLACKSMITH_COLLECTION_NO_SPACE:
+                                    case BLACKSMITH_COLLECTION_NOT_PLACED:
                                         switch (var_6)
                                         {
                                             case BLACKSMITH_PRODUCT_CATEGORY_TOOL:

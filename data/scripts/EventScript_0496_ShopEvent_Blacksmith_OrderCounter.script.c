@@ -280,7 +280,7 @@ void EventScript_0496_ShopEvent_Blacksmith_OrderCounter(void)
                                 break;
                         }
                         break;
-                    case BLACKSMITH_COLLECTION_NO_SPACE:
+                    case BLACKSMITH_COLLECTION_NOT_PLACED:
                         switch (var_0)
                         {
                             case BLACKSMITH_PRODUCT_CATEGORY_TOOL:

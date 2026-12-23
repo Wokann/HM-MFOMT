@@ -517,28 +517,28 @@ u32 BlacksmithShopSceneCore::Run()
             }
             case BLACKSMITH_PLACE_UPGRADE_ORDER: {
                 u32 kind = tool_id >> 3;
-                u32 tier;
+                BlacksmithUpgradeTier tier;
                 switch (ore_id) {
                 case ITEM_ARTICLE_COPPER:
-                    tier = 0;
+                    tier = BLACKSMITH_TIER_COPPER;
                     break;
                 case ITEM_ARTICLE_SILVER:
-                    tier = 1;
+                    tier = BLACKSMITH_TIER_SILVER;
                     break;
                 case ITEM_ARTICLE_GOLD:
-                    tier = 2;
+                    tier = BLACKSMITH_TIER_GOLD;
                     break;
                 case ITEM_ARTICLE_MYSTRILE:
-                    tier = 3;
+                    tier = BLACKSMITH_TIER_MYSTRILE;
                     break;
                 case ITEM_ARTICLE_MYTHIC_STONE:
-                    tier = 4;
+                    tier = BLACKSMITH_TIER_MYTHIC;
                     break;
                 default:
-                    tier = 0;
+                    tier = BLACKSMITH_TIER_COPPER;
                     break;
                 }
-                u32 order = kind * 5 + tier + 1;
+                u32 order = kind * BLACKSMITH_TIER_COUNT + tier + 1;
                 save->npcs.saibara.PlaceOrder(order, work_days);
                 u32 farmer_tool = Farmer::TOOL_SLOT_SICKLE;
                 // Re-read the tool kind after placing the order.

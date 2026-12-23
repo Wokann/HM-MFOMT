@@ -1,12 +1,8 @@
 #ifndef GUARD_CONSTANTS_BLACKSMITH_H
 #define GUARD_CONSTANTS_BLACKSMITH_H
 
-/* Blacksmith order IDs shared by all four targets. The complete 1-37 order
- * sequence is confirmed independently by each target's order-collection
- * script and by the engine dispatcher; zero is the no-order state.
- *
- * 四个目标版本共用的锻冶屋订单 ID。完整的 1-37 顺序已由每个目标版本的
- * 订单领取脚本及引擎分派逻辑分别确认；0 表示当前没有订单。 */
+/* Orders 1-30 are five upgrades per tool, 31-34 are accessories and 35-37 are makers.
+ * 订单 1～30 是每种农具的五档升级，31～34 是饰品，35～37 是加工机。 */
 enum BlacksmithOrderId
 {
     BLACKSMITH_ORDER_NONE = 0,
@@ -49,12 +45,8 @@ enum BlacksmithOrderId
     BLACKSMITH_ORDER_YARN_MAKER = 37,
 };
 
-/* Product family selected from a completed blacksmith order. All four
- * targets classify orders 1-30 as tools, 31-34 as accessories, and 35-37 as
- * makers before dispatching the family-specific pickup dialogue and action.
- *
- * 已完成锻冶屋订单的成品类别。四个目标版本都会先将订单 1-30 归为农具、
- * 31-34 归为饰品、35-37 归为加工机，再据此分派对应的领取对话与动作。 */
+/* The order category selects the pickup dialogue and delivery action.
+ * 订单类别决定领取对话和交付方式。 */
 enum BlacksmithProductCategory
 {
     BLACKSMITH_PRODUCT_CATEGORY_TOOL = 0,
@@ -62,17 +54,17 @@ enum BlacksmithProductCategory
     BLACKSMITH_PRODUCT_CATEGORY_MAKER = 2,
 };
 
-/* Results returned while placing a completed blacksmith order. The same
- * values cover tools, accessories, and makers in all four targets.
+/* NOT_PLACED keeps a tool or accessory on order if storage is full.
+ * Makers also return NOT_PLACED but complete the order for delivery by Gray.
  *
- * 领取锻冶屋成品时返回的放置结果。四个目标版本的农具、饰品和加工机均使用
- * 同一组值。 */
+ * 农具或饰品无处存放时返回 NOT_PLACED，订单保留。
+ * 加工机由格雷配送，也返回 NOT_PLACED，但订单已完成。 */
 enum BlacksmithCollectionResult
 {
     BLACKSMITH_COLLECTION_HELD = 0,
     BLACKSMITH_COLLECTION_RUCKSACK = 1,
     BLACKSMITH_COLLECTION_STORAGE = 2,
-    BLACKSMITH_COLLECTION_NO_SPACE = 3,
+    BLACKSMITH_COLLECTION_NOT_PLACED = 3,
 };
 
 #endif // GUARD_CONSTANTS_BLACKSMITH_H

@@ -2143,7 +2143,7 @@ int ScriptEngine::OnCall(int id)
         case BLACKSMITH_ORDER_YARN_MAKER:
             break;
         }
-        u32 result = BLACKSMITH_COLLECTION_NO_SPACE;
+        u32 result = BLACKSMITH_COLLECTION_NOT_PLACED;
         bool complete = false;
         if (tool != ITEM_TOOL_NONE) {
             ToolStack & held = engine->save->farmer.held_tool;
