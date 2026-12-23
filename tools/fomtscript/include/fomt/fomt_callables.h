@@ -1828,8 +1828,9 @@ void ShowPlayerHoldingTool(ItemToolId tool_id);
  * Positive values increase and negative values decrease the corresponding
  * stat. All four vanilla script sets use the same contract for sleep recovery,
  * bathroom and fireplace effects, collapse treatment, and Doctor/Kai events.
- * This callable is physical slot 0x05B in FoMT and 0x05C in MFoMT because
- * MFoMT inserts ShowPlayerHoldingTool immediately before it.
+ * This call moves from 0x05B in FoMT to 0x05C in MFoMT because MFoMT adds
+ * OpenTalkWindowWithoutPortrait at 0x020. ShowPlayerHoldingTool precedes
+ * this call in both games.
  * fatigue_delta is an adjustment input, not a raw stored-byte delta. On the
  * normal adjustment path, positive fatigue is doubled without the Mystic
  * Berry and left undoubled with it; negative fatigue is doubled in either
@@ -1844,8 +1845,8 @@ void ShowPlayerHoldingTool(ItemToolId tool_id);
  * 参数：stamina_delta 改变体力；fatigue_delta 改变疲劳。
  * 正数提高对应数值，负数降低对应数值。四套原版脚本在睡眠恢复、浴室与壁炉
  * 效果、昏倒治疗以及 Doctor/Kai 事件中都使用相同参数约定。该 callable 在
- * FoMT 的物理槽为 0x05B；MFoMT 在它之前插入了 ShowPlayerHoldingTool，故其
- * 物理槽顺延为 0x05C。
+ * MFoMT 在 0x020 新增了 OpenTalkWindowWithoutPortrait，因此本调用从 FoMT 的
+ * 0x05B 顺延到 0x05C。两版的前一项都是 ShowPlayerHoldingTool。
  * fatigue_delta 是调整输入，不是原始存储字节的变化量。正常调整路径中，
  * 正疲劳输入在未取得神秘果实时翻倍、取得后不翻倍；负疲劳输入则始终翻倍。
  * 疲劳辅助函数的内部上限为 200，不能将此内部尺度直接当成显示百分比，
