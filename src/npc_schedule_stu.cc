@@ -6,15 +6,12 @@
 extern "C" u32 SelectStuSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    u8 season;
-    u8 day;
-    u8 weekday;
     if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
         return 0;
     GameDayDate date(save.clock.calendar);
-    season = date.season;
-    day = date.day;
-    weekday = date.weekday;
+    u8 season = date.season;
+    u8 day = date.day;
+    u8 weekday = date.weekday;
     if (season == 2 && day == 30
         && save.event_state.pumpkin_festival_stu_treat_visit_state != 2)
         return 5;

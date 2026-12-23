@@ -6,13 +6,10 @@
 extern "C" u32 SelectMaySchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    u8 season;
-    u8 day;
-    u8 weekday;
     GameDayDate date(save.clock.calendar);
-    season = date.season;
-    day = date.day;
-    weekday = date.weekday;
+    u8 season = date.season;
+    u8 day = date.day;
+    u8 weekday = date.weekday;
     if (IsNpcScheduleDateListed(season, day))
         return 5;
     if (season == 2 && day == 30
@@ -20,8 +17,7 @@ extern "C" u32 SelectMaySchedule(GameStateSaveImage const * context)
         return 6;
     if (save.event_state.stu_and_may_schedules_disabled == 1)
         return 0;
-    if (save.clock.weather_today == 0)
-    {
+    if (save.clock.weather_today == 0) {
         if (weekday == 1)
             return 1;
         if (weekday == 3)
