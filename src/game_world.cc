@@ -2,6 +2,7 @@
 #include "rucksack.hh"
 #include "new.hh"
 #include "prelude.h"
+#include "event_state.hh"
 #include "thumb_register_scope.h"
 #include "game_world.hh"
 #include "world_saved_map.hh"
@@ -3779,37 +3780,37 @@ void GameSceneWorld::ShipProduct(Product const & product)
     u32 count = shipping.GetAmountShipped(product_id);
     if (previous < count) {
         switch (count) {
-        case 10000: {
+        case ACHIEVEMENT_MILESTONE_10000: {
             GameSceneScriptRequest request;
             QueueScript(
                 request.Assign(EventScript_0837_AchievementEvent_Shipping_10000Items, product_id), 1);
             break;
         }
-        case 100000: {
+        case ACHIEVEMENT_MILESTONE_100000: {
             GameSceneScriptRequest request;
             QueueScript(
                 request.Assign(EventScript_0838_AchievementEvent_Shipping_100000Items, product_id), 1);
             break;
         }
-        case 1000000: {
+        case ACHIEVEMENT_MILESTONE_1000000: {
             GameSceneScriptRequest request;
             QueueScript(
                 request.Assign(EventScript_0839_AchievementEvent_Shipping_1000000Items, product_id), 1);
             break;
         }
-        case 10000000: {
+        case ACHIEVEMENT_MILESTONE_10000000: {
             GameSceneScriptRequest request;
             QueueScript(
                 request.Assign(EventScript_0840_AchievementEvent_Shipping_10000000Items, product_id), 1);
             break;
         }
-        case 100000000: {
+        case ACHIEVEMENT_MILESTONE_100000000: {
             GameSceneScriptRequest request;
             QueueScript(
                 request.Assign(EventScript_0841_AchievementEvent_Shipping_100000000Items, product_id), 1);
             break;
         }
-        case 1000000000: {
+        case ACHIEVEMENT_MILESTONE_1000000000: {
             GameSceneScriptRequest request;
             QueueScript(
                 request.Assign(EventScript_0842_AchievementEvent_Shipping_1000000000Items, product_id), 1);

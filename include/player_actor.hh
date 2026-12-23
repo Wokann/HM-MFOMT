@@ -28,6 +28,13 @@ enum {
     PLAYER_ANIMAL_PUSH_MAX_FRAMES = 90,
     PLAYER_ANIMAL_PUSH_TIMEOUT = 8,
     PLAYER_HORSE_MOUNT_FRAMES = 24,
+    PLAYER_HORSE_JUMP_FRAMES = 12,
+    PLAYER_JUMP_FRAMES = 16,
+    PLAYER_JUMP_PEAK_FRAMES_LEFT = 12,
+    PLAYER_JUMP_DESCENT_FRAMES_LEFT = 4,
+    PLAYER_HELD_HEIGHT_Q16 = 21 << 16,
+    PLAYER_HELD_JUMP_HEIGHT_Q16 = 29 << 16,
+    PLAYER_HELD_JUMP_PEAK_Q16 = 33 << 16,
     PLAYER_INTERACTION_DISTANCE = 16,
     PLAYER_ITEM_DROP_DISTANCE = 20,
     PLAYER_ITEM_THROW_SPEED_Q16 = 0x1AAAA,
@@ -72,7 +79,7 @@ enum PlayerToolActionKind {
     PLAYER_TOOL_ACTION_CLIPPERS = 11,
     PLAYER_TOOL_ACTION_BELL = 12,
     PLAYER_TOOL_ACTION_MEDICINE = 13,
-    PLAYER_TOOL_ACTION_SPECIAL = 14,
+    PLAYER_TOOL_ACTION_RAISE = 14,
     PLAYER_TOOL_ACTION_NONE = 15,
     CHARGEABLE_TOOL_COUNT = PLAYER_TOOL_ACTION_FISHING_ROD + 1,
 };
@@ -114,13 +121,13 @@ enum PlayerActionState {
     PLAYER_ACTION_SHOW_CATCH = 33,
     PLAYER_ACTION_MOUNT_HORSE = 34,
     PLAYER_ACTION_DISMOUNT_HORSE = 35,
-    PLAYER_CONDITION_STAMINA_HALF = 36,
-    PLAYER_CONDITION_STAMINA_FIFTH = 37,
-    PLAYER_CONDITION_STAMINA_TWENTIETH = 38,
-    PLAYER_CONDITION_STAMINA_EMPTY = 39,
-    PLAYER_CONDITION_FATIGUE_HALF = 40,
-    PLAYER_CONDITION_FATIGUE_HIGH = 41,
-    PLAYER_CONDITION_FATIGUE_MAX = 42,
+    PLAYER_ACTION_STAMINA_HALF = 36,
+    PLAYER_ACTION_STAMINA_FIFTH = 37,
+    PLAYER_ACTION_STAMINA_TWENTIETH = 38,
+    PLAYER_ACTION_STAMINA_EMPTY = 39,
+    PLAYER_ACTION_FATIGUE_HALF = 40,
+    PLAYER_ACTION_FATIGUE_HIGH = 41,
+    PLAYER_ACTION_FATIGUE_MAX = 42,
     PLAYER_ACTION_WAIT_FOR_RECOVERY = 43,
     PLAYER_ACTION_JUMP = 44,
     PLAYER_ACTION_JUMP_ON_HORSE = 45,
@@ -144,9 +151,13 @@ enum PlayerWhistleTarget {
 };
 
 // Q16 offsets, planar velocity and vertical motion of the held graphic.
-// The native renderer accepts state 1; retain the full stored state byte.
 struct PlayerHeldGraphic
 {
+    enum State {
+        HIDDEN = 0,
+        VISIBLE = 1,
+    };
+
     u8 state;
     u8 shadow_visible;
     i32 x_offset;
@@ -157,7 +168,7 @@ struct PlayerHeldGraphic
     i32 vertical_velocity;
 
     PlayerHeldGraphic()
-        : state(0), shadow_visible(0), x_offset(0), y_offset(0),
+        : state(HIDDEN), shadow_visible(0), x_offset(0), y_offset(0),
           x_velocity(0), y_velocity(0), height(0), vertical_velocity(0) {}
 
     void SetPosition(i32 x, i32 y, i32 z)
@@ -195,7 +206,7 @@ struct PlayerActor : PlayerActorBase {
     void HideHeldGraphic();
     Product GetHeldProduct() const;
     u32 GetToolFatiguePenalty() const;
-    void BeginToolUse();
+    void BeginToolRaise();
     void AdvanceToolCharge();
     void InitializeToolCharge();
     void UpdateEmoteInput(HardwareInputState * input);

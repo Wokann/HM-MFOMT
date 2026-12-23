@@ -5,6 +5,16 @@
 
 #include <string.h>
 
+// Pedometer and shipping events use the same milestones.
+enum AchievementMilestone {
+    ACHIEVEMENT_MILESTONE_10000 = 10000,
+    ACHIEVEMENT_MILESTONE_100000 = 100000,
+    ACHIEVEMENT_MILESTONE_1000000 = 1000000,
+    ACHIEVEMENT_MILESTONE_10000000 = 10000000,
+    ACHIEVEMENT_MILESTONE_100000000 = 100000000,
+    ACHIEVEMENT_MILESTONE_1000000000 = 1000000000,
+};
+
 // Registration holds at most three variable IDs. Only [values, values +
 // count) is live; the final two bytes are the list's natural alignment padding.
 // Copying neither clears inactive entries nor copies that padding.
