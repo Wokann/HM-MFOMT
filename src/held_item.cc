@@ -1,5 +1,7 @@
+#include "constants/animals.h"
 #include "constants/articles.h"
 #include "constants/food.h"
+#include "coop.hh"
 #include "held_item.hh"
 
 HeldItem::HeldItem()
@@ -26,7 +28,7 @@ EC bool IsHeldItemEmpty(HeldItem const * self)
             return false;
 
         case HELD_ITEM_KIND_CHICKEN:
-            return self->inner.chicken.slot >= 8;
+            return self->inner.chicken.slot >= Coop::MAX_CAPACITY;
 
         case HELD_ITEM_KIND_BASKET:
             return false;
@@ -102,10 +104,10 @@ EC RucksackItem MakeRucksackItemFromHeldItem(HeldItem const * self)
 
 EC int GetHeldChickenSlot(HeldItem const * self)
 {
-    if (self->kind == HELD_ITEM_KIND_CHICKEN && self->inner.chicken.slot < 8)
+    if (self->kind == HELD_ITEM_KIND_CHICKEN && self->inner.chicken.slot < Coop::MAX_CAPACITY)
         return self->inner.chicken.slot;
 
-    return -1;
+    return ANIMAL_CHICKEN_SLOT_NONE;
 }
 
 EC int GetHeldActorGraphicIndex(HeldItem const * self)
@@ -190,7 +192,7 @@ EC void SetHeldChickenSlot(HeldItem * self, fu8 slot)
 {
     self->kind = HELD_ITEM_KIND_CHICKEN;
     self->wrapped = 0;
-    self->inner.chicken.slot = slot % 8;
+    self->inner.chicken.slot = slot % Coop::MAX_CAPACITY;
 }
 
 EC void SetHeldActorGraphicIndex(HeldItem * self, int graphic_index)
