@@ -1,0 +1,341 @@
+{
+    "symbol": "gPopuriScheduleData",
+    "selector": "SelectPopuriSchedule",
+    "choices": {
+        "0": null,
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 4,
+        "6": 5,
+        "7": 6,
+        "8": 7,
+        "9": 8,
+        "10": 9
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 60, "path": 1 },
+            "2": { "minute": 98, "path": 2 },
+            "3": { "minute": 113, "path": 3 },
+            "4": { "minute": 240, "path": 4 },
+            "5": { "minute": 256, "path": 5 },
+            "6": { "minute": 293, "path": 0 },
+            "7": { "minute": 780, "path": 6 }
+        },
+        "1": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 780, "path": 6 }
+        },
+        "2": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 180, "path": 7 },
+            "2": { "minute": 227, "path": 8 },
+            "3": { "minute": 251, "path": 9 },
+            "4": { "minute": 421, "path": 10 },
+            "5": { "minute": 446, "path": 11 },
+            "6": { "minute": 462, "path": 12 },
+            "7": { "minute": 600, "path": 13 },
+            "8": { "minute": 608, "path": 14 },
+            "9": { "minute": 655, "path": 0 },
+            "10": { "minute": 780, "path": 6 }
+        },
+        "3": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 180, "path": 7 },
+            "2": { "minute": 227, "path": 8 },
+            "3": { "minute": 251, "path": 9 },
+            "4": { "minute": 600, "path": 10 },
+            "5": { "minute": 625, "path": 14 },
+            "6": { "minute": 672, "path": 0 },
+            "7": { "minute": 780, "path": 6 }
+        },
+        "4": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 420, "path": 7 },
+            "2": { "minute": 467, "path": 15 },
+            "3": { "minute": 486, "path": 16 },
+            "4": { "minute": 600, "path": 17 },
+            "5": { "minute": 620, "path": 14 },
+            "6": { "minute": 667, "path": 0 },
+            "7": { "minute": 780, "path": 6 }
+        },
+        "5": {
+            "0": { "minute": 0, "path": 0 }
+        },
+        "6": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 240, "path": 20 },
+            "2": { "minute": 250, "path": 18 },
+            "3": { "minute": 300, "path": 19 },
+            "4": { "minute": 310, "path": 0 }
+        },
+        "7": {
+            "0": { "minute": 0, "path": 0 }
+        },
+        "8": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 120, "path": 7 },
+            "2": { "minute": 167, "path": 15 },
+            "3": { "minute": 186, "path": 16 },
+            "4": { "minute": 240, "path": 17 },
+            "5": { "minute": 260, "path": 14 },
+            "6": { "minute": 307, "path": 0 },
+            "7": { "minute": 780, "path": 6 }
+        },
+        "9": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 780, "path": 6 }
+        }
+    },
+    "paths": {
+        "0": {
+            "map": "MAP_POULTRY_FARM_HOUSE_1F",
+            "startPixels": [168, 104],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 224, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" },
+                "1": { "axis": "x", "coordinate": 168, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" }
+            }
+        },
+        "1": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [572, 227],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 248, "instant": 1 },
+                "1": { "axis": "x", "coordinate": 472, "instant": 5 },
+                "2": { "axis": "y", "coordinate": 152, "instant": 9 },
+                "3": { "axis": "x", "coordinate": 812, "instant": 23 },
+                "4": { "axis": "y", "coordinate": 544, "instant": 38 }
+            }
+        },
+        "2": {
+            "map": "MAP_MOTHERS_HILL_MIDDLE",
+            "startPixels": [1200, 528],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 1176, "instant": 1 },
+                "1": { "axis": "y", "coordinate": 512, "instant": 2 },
+                "2": { "axis": "x", "coordinate": 1160, "instant": 3 },
+                "3": { "axis": "y", "coordinate": 496, "instant": 4 },
+                "4": { "axis": "x", "coordinate": 1144, "instant": 5 },
+                "5": { "axis": "y", "coordinate": 480, "instant": 6 },
+                "6": { "axis": "x", "coordinate": 984, "instant": 12 },
+                "7": { "axis": "y", "coordinate": 416, "instant": 15 }
+            }
+        },
+        "3": {
+            "map": "MAP_MOTHERS_HILL_MIDDLE",
+            "startPixels": [984, 416],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 944, "speed": 2, "waitFrames": 0, "facing": "FACING_DOWN" },
+                "1": { "axis": "y", "coordinate": 374, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" },
+                "2": { "axis": "y", "coordinate": 416, "speed": 2, "waitFrames": 0, "facing": "FACING_DOWN" },
+                "3": { "axis": "x", "coordinate": 984, "speed": 2, "waitFrames": 120, "facing": "FACING_UP" }
+            }
+        },
+        "4": {
+            "map": "MAP_MOTHERS_HILL_MIDDLE",
+            "startPixels": [984, 416],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 480, "instant": 3 },
+                "1": { "axis": "x", "coordinate": 1144, "instant": 9 },
+                "2": { "axis": "y", "coordinate": 496, "instant": 10 },
+                "3": { "axis": "x", "coordinate": 1160, "instant": 11 },
+                "4": { "axis": "y", "coordinate": 512, "instant": 12 },
+                "5": { "axis": "x", "coordinate": 1176, "instant": 13 },
+                "6": { "axis": "y", "coordinate": 528, "instant": 14 },
+                "7": { "axis": "x", "coordinate": 1216, "instant": 16 }
+            }
+        },
+        "5": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [812, 512],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 152, "instant": 14 },
+                "1": { "axis": "x", "coordinate": 472, "instant": 28 },
+                "2": { "axis": "y", "coordinate": 248, "instant": 32 },
+                "3": { "axis": "x", "coordinate": 572, "instant": 36 },
+                "4": { "axis": "y", "coordinate": 227, "instant": 37 }
+            }
+        },
+        "6": {
+            "map": "MAP_POULTRY_FARM_HOUSE_2F",
+            "startPixels": [168, 72],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 138, "speed": 2, "waitFrames": 120, "facing": "FACING_UP" },
+                "1": { "axis": "y", "coordinate": 72, "speed": 2, "waitFrames": 120, "facing": "FACING_DOWN" }
+            }
+        },
+        "7": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [572, 227],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 248, "instant": 1 },
+                "1": { "axis": "x", "coordinate": 472, "instant": 5 },
+                "2": { "axis": "y", "coordinate": 152, "instant": 9 },
+                "3": { "axis": "x", "coordinate": 1248, "instant": 40 },
+                "4": { "axis": "y", "coordinate": 128, "instant": 41 },
+                "5": { "axis": "x", "coordinate": 1272, "instant": 42 },
+                "6": { "axis": "y", "coordinate": 0, "instant": 47 }
+            }
+        },
+        "8": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [1260, 704],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 240, "instant": 19 },
+                "1": { "axis": "x", "coordinate": 1248, "instant": 20 },
+                "2": { "axis": "y", "coordinate": 216, "instant": 21 },
+                "3": { "axis": "x", "coordinate": 1232, "instant": 22 },
+                "4": { "axis": "y", "coordinate": 156, "instant": 24 }
+            }
+        },
+        "9": {
+            "map": "MAP_CHURCH",
+            "startPixels": [248, 88],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 280, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" },
+                "1": { "axis": "x", "coordinate": 248, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" }
+            }
+        },
+        "10": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [1232, 156],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 216, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 1248, "instant": 3 },
+                "2": { "axis": "y", "coordinate": 240, "instant": 4 },
+                "3": { "axis": "x", "coordinate": 1260, "instant": 5 },
+                "4": { "axis": "y", "coordinate": 736, "instant": 25 }
+            }
+        },
+        "11": {
+            "map": "MAP_ROSE_SQUARE",
+            "startPixels": [220, 0],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 352, "instant": 14 },
+                "1": { "axis": "x", "coordinate": 280, "instant": 16 }
+            }
+        },
+        "12": {
+            "map": "MAP_ROSE_SQUARE",
+            "startPixels": [280, 352],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 344, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" },
+                "1": { "axis": "x", "coordinate": 280, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" }
+            }
+        },
+        "13": {
+            "map": "MAP_ROSE_SQUARE",
+            "startPixels": [280, 352],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 220, "instant": 3 },
+                "1": { "axis": "y", "coordinate": 480, "instant": 8 }
+            }
+        },
+        "14": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [1272, 0],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 128, "instant": 5 },
+                "1": { "axis": "x", "coordinate": 1248, "instant": 6 },
+                "2": { "axis": "y", "coordinate": 152, "instant": 7 },
+                "3": { "axis": "x", "coordinate": 472, "instant": 38 },
+                "4": { "axis": "y", "coordinate": 248, "instant": 42 },
+                "5": { "axis": "x", "coordinate": 572, "instant": 46 },
+                "6": { "axis": "y", "coordinate": 227, "instant": 47 }
+            }
+        },
+        "15": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [0, 280],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 64, "instant": 3 },
+                "1": { "axis": "y", "coordinate": 360, "instant": 6 },
+                "2": { "axis": "x", "coordinate": 104, "instant": 8 },
+                "3": { "axis": "y", "coordinate": 232, "instant": 13 },
+                "4": { "axis": "x", "coordinate": 256, "instant": 19 }
+            }
+        },
+        "16": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [256, 232],
+            "facing": "FACING_RIGHT",
+            "movement": "timed",
+            "points": {}
+        },
+        "17": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [256, 232],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 104, "instant": 6 },
+                "1": { "axis": "y", "coordinate": 360, "instant": 11 },
+                "2": { "axis": "x", "coordinate": 64, "instant": 13 },
+                "3": { "axis": "y", "coordinate": 280, "instant": 16 },
+                "4": { "axis": "x", "coordinate": -16, "instant": 20 }
+            }
+        },
+        "18": {
+            "map": "MAP_FARM",
+            "startPixels": [228, 145],
+            "facing": "FACING_UP",
+            "movement": "timed",
+            "points": {}
+        },
+        "19": {
+            "map": "MAP_FARM",
+            "startPixels": [228, 145],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 340, "instant": 4 },
+                "1": { "axis": "y", "coordinate": 0, "instant": 10 }
+            }
+        },
+        "20": {
+            "map": "MAP_FARM",
+            "startPixels": [340, 0],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 145, "instant": 6 },
+                "1": { "axis": "x", "coordinate": 228, "instant": 10 }
+            }
+        }
+    }
+}

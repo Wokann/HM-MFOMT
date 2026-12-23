@@ -1,0 +1,289 @@
+{
+    "symbol": "gKaiScheduleData",
+    "selector": "SelectKaiSchedule",
+    "choices": {
+        "0": null,
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 4,
+        "6": 5,
+        "7": 6,
+        "8": 7,
+        "9": 8,
+        "10": 9,
+        "11": 10
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 121, "path": 1 },
+            "2": { "minute": 156, "path": 2 },
+            "3": { "minute": 176, "path": 3 },
+            "4": { "minute": 300, "path": 4 },
+            "5": { "minute": 305, "path": 5 },
+            "6": { "minute": 420, "path": 6 },
+            "7": { "minute": 425, "path": 3 },
+            "8": { "minute": 660, "path": 4 },
+            "9": { "minute": 665, "path": 5 },
+            "10": { "minute": 780, "path": 7 },
+            "11": { "minute": 800, "path": 8 },
+            "12": { "minute": 834, "path": 0 }
+        },
+        "1": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 420, "path": 1 },
+            "2": { "minute": 455, "path": 9 },
+            "3": { "minute": 473, "path": 10 },
+            "4": { "minute": 600, "path": 11 },
+            "5": { "minute": 619, "path": 8 },
+            "6": { "minute": 653, "path": 0 }
+        },
+        "2": {
+            "0": { "minute": 0, "path": 0 }
+        },
+        "3": {
+            "0": { "minute": 0, "path": 0 }
+        },
+        "4": {
+            "0": { "minute": 0, "path": 12 },
+            "1": { "minute": 300, "path": 13 },
+            "2": { "minute": 720, "path": 15 },
+            "3": { "minute": 1080, "path": 14 }
+        },
+        "5": {
+            "0": { "minute": 0, "path": 14 }
+        },
+        "6": {
+            "0": { "minute": 0, "path": 12 },
+            "1": { "minute": 900, "path": 14 }
+        },
+        "7": {
+            "0": { "minute": 0, "path": 12 },
+            "1": { "minute": 900, "path": 14 }
+        },
+        "8": {
+            "0": { "minute": 0, "path": 12 },
+            "1": { "minute": 900, "path": 14 }
+        },
+        "9": {
+            "0": { "minute": 0, "path": 12 },
+            "1": { "minute": 386, "path": 17 },
+            "2": { "minute": 454, "path": 9 },
+            "3": { "minute": 473, "path": 10 },
+            "4": { "minute": 600, "path": 11 },
+            "5": { "minute": 619, "path": 16 },
+            "6": { "minute": 687, "path": 12 },
+            "7": { "minute": 901, "path": 14 }
+        },
+        "10": {
+            "0": { "minute": 0, "path": 12 },
+            "1": { "minute": 77, "path": 17 },
+            "2": { "minute": 145, "path": 2 },
+            "3": { "minute": 176, "path": 3 },
+            "4": { "minute": 300, "path": 4 },
+            "5": { "minute": 305, "path": 5 },
+            "6": { "minute": 420, "path": 6 },
+            "7": { "minute": 425, "path": 3 },
+            "8": { "minute": 660, "path": 4 },
+            "9": { "minute": 665, "path": 5 },
+            "10": { "minute": 780, "path": 7 },
+            "11": { "minute": 800, "path": 16 },
+            "12": { "minute": 868, "path": 12 },
+            "13": { "minute": 901, "path": 14 }
+        }
+    },
+    "paths": {
+        "0": {
+            "map": "MAP_INN_2F",
+            "startPixels": [208, 80],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "1": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [632, 488],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 536, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 1260, "instant": 27 },
+                "2": { "axis": "y", "coordinate": 736, "instant": 35 }
+            }
+        },
+        "2": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [0, 280],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 64, "instant": 3 },
+                "1": { "axis": "y", "coordinate": 360, "instant": 6 },
+                "2": { "axis": "x", "coordinate": 104, "instant": 8 },
+                "3": { "axis": "y", "coordinate": 136, "instant": 17 },
+                "4": { "axis": "x", "coordinate": 160, "instant": 19 },
+                "5": { "axis": "y", "coordinate": 116, "instant": 20 }
+            }
+        },
+        "3": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [160, 116],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "4": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [160, 116],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 136, "instant": 1 },
+                "1": { "axis": "x", "coordinate": 80, "instant": 4 },
+                "2": { "axis": "y", "coordinate": 116, "instant": 5 }
+            }
+        },
+        "5": {
+            "map": "MAP_KAI_RESTAURANT",
+            "startPixels": [110, 91],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "6": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [84, 116],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 136, "instant": 1 },
+                "1": { "axis": "x", "coordinate": 160, "instant": 4 },
+                "2": { "axis": "y", "coordinate": 116, "instant": 5 }
+            }
+        },
+        "7": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [84, 116],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 136, "instant": 1 },
+                "1": { "axis": "x", "coordinate": 104, "instant": 2 },
+                "2": { "axis": "y", "coordinate": 360, "instant": 11 },
+                "3": { "axis": "x", "coordinate": 64, "instant": 13 },
+                "4": { "axis": "y", "coordinate": 280, "instant": 16 },
+                "5": { "axis": "x", "coordinate": -16, "instant": 20 }
+            }
+        },
+        "8": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [1260, 704],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 536, "instant": 7 },
+                "1": { "axis": "x", "coordinate": 632, "instant": 32 },
+                "2": { "axis": "y", "coordinate": 488, "instant": 34 }
+            }
+        },
+        "9": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [0, 280],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 64, "instant": 3 },
+                "1": { "axis": "y", "coordinate": 360, "instant": 6 },
+                "2": { "axis": "x", "coordinate": 104, "instant": 8 },
+                "3": { "axis": "y", "coordinate": 264, "instant": 12 },
+                "4": { "axis": "x", "coordinate": 256, "instant": 18 }
+            }
+        },
+        "10": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [256, 264],
+            "facing": "FACING_RIGHT",
+            "movement": "timed",
+            "points": {}
+        },
+        "11": {
+            "map": "MAP_MINERAL_BEACH",
+            "startPixels": [256, 264],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 104, "instant": 6 },
+                "1": { "axis": "y", "coordinate": 360, "instant": 10 },
+                "2": { "axis": "x", "coordinate": 64, "instant": 12 },
+                "3": { "axis": "y", "coordinate": 280, "instant": 15 },
+                "4": { "axis": "x", "coordinate": -16, "instant": 19 }
+            }
+        },
+        "12": {
+            "map": "MAP_FARMHOUSE",
+            "startPixels": [256, 152],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 96, "speed": 2, "waitFrames": 0, "facing": "FACING_DOWN" },
+                "1": { "axis": "x", "coordinate": 328, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" },
+                "2": { "axis": "x", "coordinate": 256, "speed": 2, "waitFrames": 0, "facing": "FACING_DOWN" },
+                "3": { "axis": "y", "coordinate": 152, "speed": 2, "waitFrames": 120, "facing": "FACING_DOWN" }
+            }
+        },
+        "13": {
+            "map": "MAP_FARMHOUSE",
+            "startPixels": [112, 76],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 108, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" },
+                "1": { "axis": "x", "coordinate": 128, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" },
+                "2": { "axis": "y", "coordinate": 76, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" },
+                "3": { "axis": "x", "coordinate": 112, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" }
+            }
+        },
+        "14": {
+            "map": "MAP_FARMHOUSE",
+            "startPixels": [440, -48],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "15": {
+            "map": "MAP_NONE",
+            "startPixels": [0, 0],
+            "facing": "FACING_UP",
+            "movement": "timed",
+            "points": {}
+        },
+        "16": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [1272, 0],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 128, "instant": 4 },
+                "1": { "axis": "x", "coordinate": 1248, "instant": 5 },
+                "2": { "axis": "y", "coordinate": 152, "instant": 6 },
+                "3": { "axis": "x", "coordinate": 104, "instant": 53 },
+                "4": { "axis": "y", "coordinate": 520, "instant": 67 }
+            }
+        },
+        "17": {
+            "map": "MAP_SOUTH_SIDE_TOWN",
+            "startPixels": [104, 520],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 152, "instant": 14 },
+                "1": { "axis": "x", "coordinate": 1248, "instant": 61 },
+                "2": { "axis": "y", "coordinate": 128, "instant": 62 },
+                "3": { "axis": "x", "coordinate": 1272, "instant": 63 },
+                "4": { "axis": "y", "coordinate": 0, "instant": 67 }
+            }
+        }
+    }
+}

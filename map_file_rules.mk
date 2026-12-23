@@ -90,13 +90,13 @@ NPC_OBJECTS := $(addprefix $(MAP_BUILD)/src/npc_schedule_,$(NPC_NAMES))
 NPC_READERS := $(addprefix $(MAP_BUILD)/src/,npc_entity npc_schedule)
 NPC_INPUTS := $(NPC_READERS) $(NPC_OBJECTS)
 
-$(addsuffix .hh,$(NPC_TABLES)): $(MAP_BUILD)/generated/npcs/%.hh: data/npcs/%/schedules.json data/npcs/%/paths.json $(MAPCOMPILER) map_file_rules.mk
+$(addsuffix .hh,$(NPC_TABLES)): $(MAP_BUILD)/generated/npcs/%.hh: data/npcs/%/schedule.json $(MAPCOMPILER) map_file_rules.mk
 	@mkdir -p $(@D)
-	$(MAPCOMPILER) schedule data/npcs/$* > $@
+	$(MAPCOMPILER) schedule $< > $@
 
-$(addsuffix .inc,$(NPC_TABLES)): $(MAP_BUILD)/generated/npcs/%.inc: data/npcs/%/schedules.json data/npcs/%/paths.json $(MAPCOMPILER) map_file_rules.mk
+$(addsuffix .inc,$(NPC_TABLES)): $(MAP_BUILD)/generated/npcs/%.inc: data/npcs/%/schedule.json $(MAPCOMPILER) map_file_rules.mk
 	@mkdir -p $(@D)
-	$(MAPCOMPILER) schedule data/npcs/$* $(or $(REGION_DIR),$(REGION)) > $@
+	$(MAPCOMPILER) schedule $< $(or $(REGION_DIR),$(REGION)) > $@
 
 $(addsuffix .o,$(NPC_INPUTS)) $(addsuffix .d,$(NPC_INPUTS)): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(addsuffix .o,$(NPC_READERS)) $(addsuffix .d,$(NPC_READERS)): $(addsuffix .hh,$(NPC_TABLES))

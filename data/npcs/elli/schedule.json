@@ -1,0 +1,111 @@
+{
+    "symbol": "gElliScheduleData",
+    "selector": "SelectElliSchedule",
+    "choices": {
+        "0": null,
+        "1": 0,
+        "2": 1,
+        "3": 2
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 180, "path": 1 },
+            "2": { "minute": 780, "path": 0 }
+        },
+        "1": {
+            "0": { "minute": 0, "path": 0 },
+            "1": { "minute": 180, "path": 2 },
+            "2": { "minute": 202, "path": 3 },
+            "3": { "minute": 420, "path": 4 },
+            "4": { "minute": 436, "path": 5 },
+            "5": { "minute": 600, "path": 6 },
+            "6": { "minute": 616, "path": 3 },
+            "7": { "minute": 780, "path": 7 },
+            "8": { "minute": 802, "path": 0 }
+        },
+        "2": {
+            "0": { "minute": 0, "path": 0 }
+        }
+    },
+    "paths": {
+        "0": {
+            "map": "MAP_MINERAL_CLINIC_2F",
+            "startPixels": [344, 240],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 296, "speed": 2, "waitFrames": 120, "facing": "FACING_LEFT" },
+                "1": { "axis": "x", "coordinate": 344, "speed": 2, "waitFrames": 120, "facing": "FACING_RIGHT" }
+            }
+        },
+        "1": {
+            "map": "MAP_MINERAL_CLINIC_1F",
+            "startPixels": [136, 107],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        },
+        "2": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [856, 164],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 216, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 400, "instant": 20 },
+                "2": { "axis": "y", "coordinate": 160, "instant": 22 }
+            }
+        },
+        "3": {
+            "map": "MAP_ELLEN_HOUSE",
+            "startPixels": [80, 88],
+            "facing": "FACING_DOWN",
+            "movement": "speed",
+            "points": {
+                "0": { "axis": "x", "coordinate": 24, "speed": 2, "waitFrames": 120, "facing": "FACING_UP" },
+                "1": { "axis": "x", "coordinate": 80, "speed": 2, "waitFrames": 120, "facing": "FACING_UP" }
+            }
+        },
+        "4": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [400, 160],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 216, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 688, "instant": 14 },
+                "2": { "axis": "y", "coordinate": 160, "instant": 16 }
+            }
+        },
+        "5": {
+            "map": "MAP_SUPERMARKET",
+            "startPixels": [56, 136],
+            "facing": "FACING_RIGHT",
+            "movement": "timed",
+            "points": {}
+        },
+        "6": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [688, 160],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 216, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 400, "instant": 14 },
+                "2": { "axis": "y", "coordinate": 160, "instant": 16 }
+            }
+        },
+        "7": {
+            "map": "MAP_NORTH_SIDE_TOWN",
+            "startPixels": [400, 160],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {
+                "0": { "axis": "y", "coordinate": 216, "instant": 2 },
+                "1": { "axis": "x", "coordinate": 856, "instant": 20 },
+                "2": { "axis": "y", "coordinate": 164, "instant": 22 }
+            }
+        }
+    }
+}

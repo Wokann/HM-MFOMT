@@ -1,0 +1,26 @@
+{
+    "symbol": "gEllenScheduleData",
+    "selector": "SelectEllenSchedule",
+    "choices": {
+        "0": null,
+        "1": 0,
+        "2": 1
+    },
+    "schedules": {
+        "0": {
+            "0": { "minute": 0, "path": 0 }
+        },
+        "1": {
+            "0": { "minute": 0, "path": 0 }
+        }
+    },
+    "paths": {
+        "0": {
+            "map": "MAP_ELLEN_HOUSE",
+            "startPixels": [128, 96],
+            "facing": "FACING_DOWN",
+            "movement": "timed",
+            "points": {}
+        }
+    }
+}

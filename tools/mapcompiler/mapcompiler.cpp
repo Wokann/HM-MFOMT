@@ -633,13 +633,12 @@ static void WritePaths(string const & symbol, Json const & paths)
     }
 }
 
-static void CompileSchedule(string const & directory, string const & region)
+static void CompileSchedule(string const & source, string const & region)
 {
-    auto data = ReadJson(directory + "/schedules.json");
-    auto routes = ReadJson(directory + "/paths.json");
+    auto data = ReadJson(source);
     auto const & choices = data.at("choices");
     auto const & schedules = data.at("schedules");
-    auto const & paths = routes.at("paths");
+    auto const & paths = data.at("paths");
     Count(choices, "choice", 256);
     Count(schedules, "schedule", 65535);
     Count(paths, "path", 65535);
@@ -699,7 +698,7 @@ int main(int argc, char ** argv)
     try {
         if ((argc == 3 || argc == 4) && string(argv[1]) == "schedule") {
             source = argv[2];
-            WriteNotice(source + "/schedules.json and " + source + "/paths.json");
+            WriteNotice(source);
             CompileSchedule(source, argc == 4 ? argv[3] : "");
             return 0;
         }
