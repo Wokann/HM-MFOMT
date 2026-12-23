@@ -72,17 +72,27 @@ FestivalAnimalSelectionCore::FestivalAnimalSelectionCore(SceneTransitionOwner ne
 
 // The old optimizer orders spills by pseudo register number. Inlining these unused
 // locals advances that numbering without reserving any runtime storage.
-template<int N>
+template<int N, bool keep_order>
 static inline void KeepFestivalTemporaries()
 {
-    KeepFestivalTemporaries<N / 2>();
-    KeepFestivalTemporaries<N - N / 2>();
+    KeepFestivalTemporaries<N / 2, keep_order>();
+    KeepFestivalTemporaries<N - N / 2, keep_order>();
 }
 
 template<>
-inline void KeepFestivalTemporaries<1>()
+inline void KeepFestivalTemporaries<1, false>()
 {
     i32 slot;
+}
+
+template<>
+inline void KeepFestivalTemporaries<1, true>()
+{
+    // Keep the row buffers in spill order. The optimizer counts the loop
+    // when sizing its expression table, then removes it.
+    i32 slot = 0;
+    while (slot)
+        --slot;
 }
 
 template<u8 const * tiles, u16 const * palette>
@@ -381,7 +391,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     }
     memset(condition_tiles, 0, sizeof(condition_tiles));
     // Retain the stack order for the three condition labels.
-    KeepFestivalTemporaries<53>();
+    KeepFestivalTemporaries<53, true>();
     i32 tile_offset = 0;
     condition_tiles[0] = tile_offset + 32;
     core->healthy_label.Clear();
@@ -420,7 +430,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     }
     tile_offset += SEASON_WIDTH * 2;
     // Keep the age and day tile offsets in their original spill slots.
-    KeepFestivalTemporaries<234>();
+    KeepFestivalTemporaries<234, false>();
     i32 age_tile = tile_offset + 32;
     core->age_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Age, 0, 1);
     QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->age_label, age_tile);
@@ -446,7 +456,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     core->scroll = new ScrollState(100, GetHardwareInterruptList(&core->state),
         GetHardwareDisplayState(&core->state), BG_VRAM_DATA->screen_blocks[30]);
     // Separate the row counters from the label temporaries.
-    KeepFestivalTemporaries<118>();
+    KeepFestivalTemporaries<118, false>();
     i32 row = 0;
     i32 chickens = 0;
     i32 cows = 0;
@@ -623,7 +633,6 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
 #endif
-                KeepThumbStackOrder<53>();
                 return;
             }
             case 1:
@@ -1063,7 +1072,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         {
 #if defined(REGION_US)
             // The wider labels change the spill order of the two row iterators.
-            KeepFestivalTemporaries<355>();
+            KeepFestivalTemporaries<355, false>();
 #endif
             u32 row_index;
             {
