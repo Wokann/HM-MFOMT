@@ -473,6 +473,10 @@ static void CompileFieldItems(Layouts const & layouts, int count, char ** files)
                 if (it == seasons.end() || it->second != season)
                     throw std::runtime_error(path + ": unknown, repeated or misplaced slot " + key);
                 seasons.erase(it);
+                if (entry.value().is_null()) {
+                    std::cout << "    [" << key << "] = { 0, MAP_NONE, 0, 0 },\n";
+                    continue;
+                }
 
                 string item = Symbol(entry.value().at("item"), "FIELD_ITEM_");
                 auto const & pos = entry.value().at("positionPixels");
