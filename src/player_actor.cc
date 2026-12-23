@@ -5541,22 +5541,22 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 switch (this->caught_fish.king_fish_record) {
                 default:
                 case FISHING_RECORD_JAPANESE_HUCHEN:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_JAPANESE_HUCHEN);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_HELD_JAPANESE_HUCHEN);
                     break;
                 case FISHING_RECORD_MONKFISH:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_MONKFISH);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_HELD_MONKFISH);
                     break;
                 case FISHING_RECORD_CATFISH:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_CATFISH);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_HELD_CATFISH);
                     break;
                 case FISHING_RECORD_CARP:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_CARP);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_HELD_CARP);
                     break;
                 case FISHING_RECORD_COELACANTH:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_COELACANTH);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_HELD_COELACANTH);
                     break;
                 case FISHING_RECORD_SQUID:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_SQUID);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_HELD_SQUID);
                     break;
                 }
                 this->RefreshHeldItemGraphic();

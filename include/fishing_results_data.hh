@@ -19,7 +19,7 @@ struct FishingRecords {
     u32 GetTotalFishCaught() const;
     u32 GetCatchCount(u32 index) const;
     u32 GetMaximumSize(u32 index) const;
-    u32 GetKingFishIconId(u32 index) const;
+    u32 GetKingFishRecordIconId(u32 index) const;
     char const * GetName(u32 index) const;
 
     FishingRecord records[FISHING_RECORD_COUNT];

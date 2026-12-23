@@ -334,7 +334,7 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
             ScrollMenuSpriteRow sprite;
             sprite.y = y * 8;
             sprite.x = 16;
-            u16 const icon = save_image->fishing_records.GetKingFishIconId(fish);
+            u16 const icon = save_image->fishing_records.GetKingFishRecordIconId(fish);
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&archive, icon);
             sprite.tiles = group.tiles.GetData()->bytes;
             sprite.palette = group.palettes.GetData()->colors;

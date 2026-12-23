@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include "constants/fishing.h"
+#include "constants/object_icons.h"
 #include "config.h"
 #include "fishing_results_data.hh"
 
@@ -56,15 +57,15 @@ u32 FishingRecords::GetMaximumSize(u32 index) const {
 }
 
 // The fishing records page resolves these icons through the common object archive.
-u32 FishingRecords::GetKingFishIconId(u32 index) const {
+u32 FishingRecords::GetKingFishRecordIconId(u32 index) const {
     switch (index) {
-    default: return 0xFF;
-    case FISHING_RECORD_JAPANESE_HUCHEN: return 0xFF;
-    case FISHING_RECORD_MONKFISH: return 0xFC;
-    case FISHING_RECORD_CATFISH: return 0x101;
-    case FISHING_RECORD_CARP: return 0x100;
-    case FISHING_RECORD_COELACANTH: return 0xFD;
-    case FISHING_RECORD_SQUID: return 0xFE;
+    default:
+    case FISHING_RECORD_JAPANESE_HUCHEN: return ICON_KING_FISH_RECORD_JAPANESE_HUCHEN;
+    case FISHING_RECORD_MONKFISH: return ICON_KING_FISH_RECORD_MONKFISH;
+    case FISHING_RECORD_CATFISH: return ICON_KING_FISH_RECORD_CATFISH;
+    case FISHING_RECORD_CARP: return ICON_KING_FISH_RECORD_CARP;
+    case FISHING_RECORD_COELACANTH: return ICON_KING_FISH_RECORD_COELACANTH;
+    case FISHING_RECORD_SQUID: return ICON_KING_FISH_RECORD_SQUID;
     }
 }
 
@@ -100,7 +101,7 @@ char const * const gFishingRecordNames[FISHING_RECORD_COUNT] = {
     gText_FishingRecord_Fluke,
     gText_FishingRecord_Filefish,
     gText_FishingRecord_GoldenCarp,
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(REGION_JP) || defined(BUGFIX)
     gText_FishingRecord_SilverCrucian,
 #elif defined(REGION_US)
     // BUG: The original overseas name identifies ginbuna as silver carp.
