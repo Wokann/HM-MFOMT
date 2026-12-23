@@ -111,7 +111,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickIntroductionWithWalkingChild);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
@@ -137,7 +137,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KaiIntroductionWithWalkingChild);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
@@ -163,7 +163,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffIntroductionWithWalkingChild);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
@@ -193,7 +193,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayIntroductionWithWalkingChild);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
@@ -223,7 +223,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_DoctorIntroductionWithWalkingChild);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
@@ -249,7 +249,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_WonIntroductionWithWalkingChild);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
@@ -274,7 +274,7 @@ void EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GourmetIntroductionWithWalkingChild);
                 CloseTalkWindow();
                 OpenTalkWindow();
-                SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CHILD);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);

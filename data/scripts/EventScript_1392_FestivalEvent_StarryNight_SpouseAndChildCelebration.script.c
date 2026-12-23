@@ -239,7 +239,7 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
         CloseTalkWindow();
         OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_CHILD);
-        SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+        SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
         ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_Mama);
         CloseTalkWindow();
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

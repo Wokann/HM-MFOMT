@@ -40,7 +40,7 @@ void EventScript_0910_FamilyEvent_Kappa_ChildFirstSteps(void)
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_QUESTION_EMOTE);
     WaitFrames(60);
     OpenTalkWindow();
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CHILD);
     ShowTalkMessage(gText_FamilyEvent_Kappa_ChildFirstSteps_ChildCallsPlayerMama);
     CloseTalkWindow();

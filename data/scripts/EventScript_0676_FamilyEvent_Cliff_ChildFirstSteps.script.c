@@ -37,7 +37,7 @@ void EventScript_0676_FamilyEvent_Cliff_ChildFirstSteps(void)
     ShowTalkMessage(gText_FamilyEvent_Cliff_ChildFirstSteps_BabyShowMommyWhatYouJust);
     CloseTalkWindow();
     OpenTalkWindow();
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CHILD);
     ShowTalkMessage(gText_FamilyEvent_Cliff_ChildFirstSteps_BabyBabbles);
     CloseTalkWindow();

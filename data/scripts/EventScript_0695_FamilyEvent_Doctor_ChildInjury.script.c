@@ -45,7 +45,7 @@ void EventScript_0695_FamilyEvent_Doctor_ChildInjury(void)
     ShowTalkMessage(gText_FamilyEvent_Doctor_ChildInjury_BabyFellFromTheBedI);
     CloseTalkWindow();
     OpenTalkWindow();
-    SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_CRYING);
     SetTalkNameplateCharacter(ENTITY_CHILD);
     ShowTalkMessage(gText_FamilyEvent_Doctor_ChildInjury_Waaaaaaaaahhh);
     CloseTalkWindow();
@@ -138,7 +138,7 @@ void EventScript_0695_FamilyEvent_Doctor_ChildInjury(void)
             ShowTalkMessage(gText_FamilyEvent_Doctor_ChildInjury_PhewImSoRelievedICouldnt);
             CloseTalkWindow();
             OpenTalkWindow();
-            SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+            SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
             SetTalkNameplateCharacter(ENTITY_CHILD);
             ShowTalkMessage(gText_FamilyEvent_Doctor_ChildInjury_Mama);
             CloseTalkWindow();

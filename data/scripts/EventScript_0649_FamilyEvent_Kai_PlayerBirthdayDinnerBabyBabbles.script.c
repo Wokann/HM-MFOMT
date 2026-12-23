@@ -10,7 +10,7 @@ void EventScript_0649_FamilyEvent_Kai_PlayerBirthdayDinnerBabyBabbles(void)
     {
         SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         OpenTalkWindow();
-        SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+        SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
         SetTalkNameplateCharacter(ENTITY_CHILD);
         ShowTalkMessage(gText_FamilyEvent_Kai_PlayerBirthdayDinnerBabyBabbles);
         CloseTalkWindow();

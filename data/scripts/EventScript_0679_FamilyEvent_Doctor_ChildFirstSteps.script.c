@@ -37,7 +37,7 @@ void EventScript_0679_FamilyEvent_Doctor_ChildFirstSteps(void)
     ShowTalkMessage(gText_FamilyEvent_Doctor_ChildFirstSteps_DoctorEncouragesChildToWalk);
     CloseTalkWindow();
     OpenTalkWindow();
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CHILD);
     ShowTalkMessage(gText_FamilyEvent_Doctor_ChildFirstSteps_Mama);
     CloseTalkWindow();

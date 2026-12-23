@@ -1744,7 +1744,7 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                     var_2 = 0;
                                     break;
                                 case CHOICE_OPTION_5:
-                                    SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                                    SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                                     SetTalkNameplateCharacter(ENTITY_CHILD);
                                     do
                                     {

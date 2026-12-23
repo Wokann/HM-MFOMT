@@ -43,7 +43,7 @@ void EventScript_0915_FamilyEvent_Gourmet_ChildInjury(void)
     ShowTalkMessage(gText_FamilyEvent_Gourmet_ChildInjury_GourmetExplainsChildFellFromBed);
     CloseTalkWindow();
     OpenTalkWindow();
-    SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_CRYING);
     SetTalkNameplateCharacter(ENTITY_CHILD);
     ShowTalkMessage(gText_FamilyEvent_Gourmet_ChildInjury_ChildCriesAfterFall);
     CloseTalkWindow();
@@ -120,7 +120,7 @@ void EventScript_0915_FamilyEvent_Gourmet_ChildInjury(void)
             ShowTalkMessage(gText_FamilyEvent_Gourmet_ChildInjury_GourmetPromisesGreaterCare);
             CloseTalkWindow();
             OpenTalkWindow();
-            SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+            SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
             SetTalkNameplateCharacter(ENTITY_CHILD);
             ShowTalkMessage(gText_FamilyEvent_Gourmet_ChildInjury_ChildCallsPlayerMama);
             CloseTalkWindow();

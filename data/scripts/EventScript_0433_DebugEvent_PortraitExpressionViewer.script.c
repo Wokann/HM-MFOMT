@@ -1465,23 +1465,23 @@ void EventScript_0433_DebugEvent_PortraitExpressionViewer(void)
                 switch (var_3)
                 {
                     case 0:
-                        SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+                        SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
                         ShowTalkMessage(gText_DebugEvent_PortraitExpressionViewer_Normal);
                         break;
                     case 1:
-                        SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+                        SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
                         ShowTalkMessage(gText_DebugEvent_PortraitExpressionViewer_Happy);
                         break;
                     case 2:
-                        SetTalkPortrait(TALK_PORTRAIT_BABY_ANGRY);
+                        SetTalkPortrait(TALK_PORTRAIT_CHILD_ANGRY);
                         ShowTalkMessage(gText_DebugEvent_PortraitExpressionViewer_Angry);
                         break;
                     case 3:
-                        SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
+                        SetTalkPortrait(TALK_PORTRAIT_CHILD_CRYING);
                         ShowTalkMessage(gText_DebugEvent_PortraitExpressionViewer_Sad);
                         break;
                     case 4:
-                        SetTalkPortrait(TALK_PORTRAIT_BABY_INDIGNATED);
+                        SetTalkPortrait(TALK_PORTRAIT_CHILD_INDIGNANT);
                         ShowTalkMessage(gText_DebugEvent_PortraitExpressionViewer_Troubled);
                         break;
                     case 5:

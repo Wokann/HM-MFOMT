@@ -37,7 +37,7 @@ void EventScript_0907_FamilyEvent_Gourmet_ChildFirstSteps(void)
     ShowTalkMessage(gText_FamilyEvent_Gourmet_ChildFirstSteps_GourmetEncouragesChildToRepeatMovement);
     CloseTalkWindow();
     OpenTalkWindow();
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CHILD);
     ShowTalkMessage(gText_FamilyEvent_Gourmet_ChildFirstSteps_ChildCallsPlayerMama);
     CloseTalkWindow();

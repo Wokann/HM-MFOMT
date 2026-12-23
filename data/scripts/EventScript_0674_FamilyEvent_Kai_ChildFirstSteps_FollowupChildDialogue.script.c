@@ -8,7 +8,7 @@ void EventScript_0674_FamilyEvent_Kai_ChildFirstSteps_FollowupChildDialogue(void
 {
     SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     OpenTalkWindow();
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CHILD);
     ShowTalkMessage(gText_FamilyEvent_Kai_ChildFirstSteps_FollowupChildDialogue_ChildCallsPlayerMama);
     CloseTalkWindow();

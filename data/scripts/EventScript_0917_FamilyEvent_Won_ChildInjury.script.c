@@ -43,7 +43,7 @@ void EventScript_0917_FamilyEvent_Won_ChildInjury(void)
     ShowTalkMessage(gText_FamilyEvent_Won_ChildInjury_WonExplainsChildFellFromBed);
     CloseTalkWindow();
     OpenTalkWindow();
-    SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_CRYING);
     SetTalkNameplateCharacter(ENTITY_CHILD);
     ShowTalkMessage(gText_FamilyEvent_Won_ChildInjury_ChildCriesAfterFall);
     CloseTalkWindow();
@@ -120,7 +120,7 @@ void EventScript_0917_FamilyEvent_Won_ChildInjury(void)
             ShowTalkMessage(gText_FamilyEvent_Won_ChildInjury_WonPromisesGreaterCare);
             CloseTalkWindow();
             OpenTalkWindow();
-            SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+            SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
             SetTalkNameplateCharacter(ENTITY_CHILD);
             ShowTalkMessage(gText_FamilyEvent_Won_ChildInjury_ChildCallsPlayerMama);
             CloseTalkWindow();
