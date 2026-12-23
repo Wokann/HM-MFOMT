@@ -14,4 +14,6 @@ sound/songs/midi/midi.cfg text eol=lf
 
 # Compiler patches retain verbatim upstream whitespace and LF context lines.
 *.patch text eol=lf -whitespace
-tools/install_agbcp.sh text eol=lf
+
+# Shell scripts must remain executable in Unix checkouts.
+*.sh text eol=lf
