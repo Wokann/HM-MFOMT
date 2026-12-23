@@ -1,5 +1,6 @@
 #include "constants/articles.h"
 #include "constants/entities.h"
+#include "constants/field.h"
 #include "constants/food.h"
 #include "constants/maps.h"
 #include "constants/weather.h"
@@ -457,7 +458,7 @@ static inline u32 DistanceSquaredToPlot(u32 col, u32 row, i32 x, i32 y)
 
 static inline bool CanSellPlotContents(FieldPlot const & cell)
 {
-    if (cell.GetContentsStage() != 5)
+    if (cell.GetContentsStage() != FIELD_STAGE_MATURE)
         return false;
 
     // Test the harvested item without changing the field.
@@ -525,9 +526,10 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
                 FieldPlot const & plot = grid->PlotAt(col, row);
                 u32 growth_stage = plot.GetContentsStage();
                 u32 can_water = 0;
-                if (plot.GetSoilState() == 1 && growth_stage - 1 <= 3)
+                if (plot.GetSoilState() == FIELD_SOIL_TILLED
+                    && growth_stage - FIELD_STAGE_SEEDED <= FIELD_STAGE_GROWING_3 - FIELD_STAGE_SEEDED)
                     can_water = static_cast<u32>(
-                        -static_cast<i32>(plot.GetContentsType() ^ SEED_CROP_GRASS)) >> 31;
+                        -static_cast<i32>(plot.GetContentsType() ^ FIELD_PLOT_PASTURE_GRASS)) >> 31;
                 if (can_water) {
                     u32 distance = DistanceSquaredToPlot(col, row, x, y);
                     if (result.kind == HARVEST_SPRITE_TARGET_NONE || distance < best_distance) {
@@ -625,14 +627,15 @@ extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const
         u32 growth_stage = plot.GetContentsStage();
         bool available = false;
         // This check returns a normalized Thumb boolean for the six-bit crop field.
-        if (plot.GetSoilState() == 1 && growth_stage - 1 <= 3)
-            available = static_cast<u32>(-static_cast<i32>(plot.GetContentsType() ^ SEED_CROP_GRASS)) >> 31;
+        if (plot.GetSoilState() == FIELD_SOIL_TILLED
+            && growth_stage - FIELD_STAGE_SEEDED <= FIELD_STAGE_GROWING_3 - FIELD_STAGE_SEEDED)
+            available = static_cast<u32>(-static_cast<i32>(plot.GetContentsType() ^ FIELD_PLOT_PASTURE_GRASS)) >> 31;
         return available;
     }
     case HARVEST_SPRITE_TARGET_HARVEST_PLOT:
     {
         FieldPlot const & plot = farm->field.PlotAt(target->x_or_index, target->y);
-        if (plot.GetContentsStage() == 5) {
+        if (plot.GetContentsStage() == FIELD_STAGE_MATURE) {
             FieldPlot harvest = plot;
             RucksackItem item = harvest.PickUpContents();
             if (!item.IsEmpty()) {

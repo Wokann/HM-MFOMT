@@ -109,7 +109,7 @@ struct GameObject : GameObjectBase
     virtual bool UseAxeAtLocation(Location const & location, u32 level) = 0;
     virtual bool UseSickleAtLocation(Location const & location) = 0;
     virtual u32 vfunc_D8(Location const & location) = 0;
-    virtual void vfunc_DC(Location const & location, i32 id) = 0;
+    virtual void SowSeedsAt(Location const & location, i32 crop) = 0;
     virtual void vfunc_E0(Location const & location, RucksackItem & output) = 0;
     virtual void PlaceFarmPlotArticle(Location const & location, Article const & article) = 0;
     virtual FarmPlotArticlePlacement CheckFarmPlotArticlePlacement(Location const & location, Article const & article) = 0;

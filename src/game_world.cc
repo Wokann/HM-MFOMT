@@ -2536,12 +2536,12 @@ u32 GameSceneWorld::vfunc_D8(Location const & location)
     return 0;
 }
 
-void GameSceneWorld::vfunc_DC(Location const & location, i32 id)
+void GameSceneWorld::SowSeedsAt(Location const & location, i32 crop)
 {
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
-        hit.plot->PlantSeeds(id);
+        hit.plot->PlantSeeds(crop);
         if (world.vfunc_14() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
@@ -2917,7 +2917,6 @@ static inline FieldPlotRenderData const * GetGrazingOverlay(Field<Farm::FIELD_WI
 bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
 {
     enum {
-        MATURE_GRASS_STAGE = 5,
         FIRST_PLOT_X = 280,
         FIRST_PLOT_Y = 184,
         PLOT_SIZE = 16,
@@ -2946,7 +2945,7 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
         i32 y = row * PLOT_SIZE + FIRST_PLOT_Y;
         do {
             if (plot->GetContentsType() == FIELD_PLOT_PASTURE_GRASS
-                && plot->GetContentsStage() == MATURE_GRASS_STAGE) {
+                && plot->GetContentsStage() == FIELD_STAGE_MATURE) {
                 i32 const dx = x - position.x;
                 i32 const dy = y - position.y;
                 i32 const distance = static_cast<i32>(static_cast<u32>(dx) * dx + static_cast<u32>(dy) * dy);

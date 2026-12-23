@@ -161,7 +161,7 @@ struct GameSceneWorld : GameObject {
     virtual bool UseAxeAtLocation(Location const & location, u32 level);
     virtual bool UseSickleAtLocation(Location const & location);
     virtual u32 vfunc_D8(Location const & location);
-    virtual void vfunc_DC(Location const & location, i32 id);
+    virtual void SowSeedsAt(Location const & location, i32 crop);
     virtual void vfunc_E0(Location const & location, RucksackItem & output);
     virtual void PlaceFarmPlotArticle(Location const & location, Article const & article);
     virtual FarmPlotArticlePlacement CheckFarmPlotArticlePlacement(Location const & location, Article const & article);

@@ -1,5 +1,6 @@
 #include "constants/articles.h"
 #include "constants/calendar.h"
+#include "constants/field.h"
 #include "constants/maps.h"
 #include "farm_map_screen.hh"
 #include "map_marker_insertion.hh"
@@ -161,9 +162,7 @@ void FarmMapScreenCore::LoadGraphics()
         PlotOriginY = 11,
         ShadedTilledGround = 0x9186,
         WateredGround = 0x9187,
-        FirstCropStage = 1,
-        LastCropStage = 8,
-        LastCropTile = 38,
+        LastCropTile = FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT,
         DoghouseTile = 22,
         MailboxTile = 26,
     };
@@ -194,19 +193,19 @@ void FarmMapScreenCore::LoadGraphics()
             FieldPlot const & plot = plots[row * Farm::FIELD_WIDTH + column];
             switch (plot.GetSoilState())
             {
-                case 0:
+                case FIELD_SOIL_UNTILLED:
                     break;
-                case 1:
+                case FIELD_SOIL_TILLED:
                     *GetFarmMapSoilTile(SoilScreen, map_x, (map_y >> 5) * 2 + soil_block_bias,
                         map_y, KeepFarmMapSoilAddressSeparate(map_x)) = ShadedTilledGround;
                     break;
-                case 2:
+                case FIELD_SOIL_WATERED:
                     *GetFarmMapTilemapEntry(SoilScreen, map_x, map_y) = WateredGround;
                     break;
             }
             switch (plot.GetContentsStage())
             {
-                case FirstCropStage ... LastCropStage:
+                case FIELD_STAGE_SEEDED ... FIELD_STAGE_OBJECT:
                 {
                     u32 crop = plot.GetContentsType();
                     if (crop <= LastCropTile)

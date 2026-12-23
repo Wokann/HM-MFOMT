@@ -247,37 +247,37 @@ static inline bool IsActionInRange(i32 state, i32 first, i32 last)
     return true;
 }
 
-SeedCropId GetCropForSeed(int tool_id)
+FieldPlotType GetCropForSeed(int tool_id)
 {
     switch (tool_id) {
-    case ITEM_TOOL_SEEDS_TURNIP: return SEED_CROP_TURNIP;
-    case ITEM_TOOL_SEEDS_POTATO: return SEED_CROP_POTATO;
-    case ITEM_TOOL_SEEDS_CUCUMBER: return SEED_CROP_CUCUMBER;
-    case ITEM_TOOL_SEEDS_STRAWBERRY: return SEED_CROP_STRAWBERRY;
-    case ITEM_TOOL_SEEDS_CABBAGE: return SEED_CROP_CABBAGE;
-    case ITEM_TOOL_SEEDS_TOMATO: return SEED_CROP_TOMATO;
-    case ITEM_TOOL_SEEDS_CORN: return SEED_CROP_CORN;
-    case ITEM_TOOL_SEEDS_ONION: return SEED_CROP_ONION;
-    case ITEM_TOOL_SEEDS_PUMPKIN: return SEED_CROP_PUMPKIN;
-    case ITEM_TOOL_SEEDS_PINEAPPLE: return SEED_CROP_PINEAPPLE;
-    case ITEM_TOOL_SEEDS_EGGPLANT: return SEED_CROP_EGGPLANT;
-    case ITEM_TOOL_SEEDS_CARROT: return SEED_CROP_CARROT;
-    case ITEM_TOOL_SEEDS_SWEET_POTATO: return SEED_CROP_SWEET_POTATO;
-    case ITEM_TOOL_SEEDS_SPINACH: return SEED_CROP_SPINACH;
-    case ITEM_TOOL_SEEDS_GREEN_PEPPER: return SEED_CROP_GREEN_PEPPER;
-    case ITEM_TOOL_SEEDS_GRASS: return SEED_CROP_GRASS;
-    case ITEM_TOOL_SEEDS_MOON_DROP: return SEED_CROP_MOON_DROP;
-    case ITEM_TOOL_SEEDS_PINK_CAT: return SEED_CROP_PINK_CAT;
+    case ITEM_TOOL_SEEDS_TURNIP: return FIELD_PLOT_TURNIP;
+    case ITEM_TOOL_SEEDS_POTATO: return FIELD_PLOT_POTATO;
+    case ITEM_TOOL_SEEDS_CUCUMBER: return FIELD_PLOT_CUCUMBER;
+    case ITEM_TOOL_SEEDS_STRAWBERRY: return FIELD_PLOT_STRAWBERRY;
+    case ITEM_TOOL_SEEDS_CABBAGE: return FIELD_PLOT_CABBAGE;
+    case ITEM_TOOL_SEEDS_TOMATO: return FIELD_PLOT_TOMATO;
+    case ITEM_TOOL_SEEDS_CORN: return FIELD_PLOT_CORN;
+    case ITEM_TOOL_SEEDS_ONION: return FIELD_PLOT_ONION;
+    case ITEM_TOOL_SEEDS_PUMPKIN: return FIELD_PLOT_PUMPKIN;
+    case ITEM_TOOL_SEEDS_PINEAPPLE: return FIELD_PLOT_PINEAPPLE;
+    case ITEM_TOOL_SEEDS_EGGPLANT: return FIELD_PLOT_EGGPLANT;
+    case ITEM_TOOL_SEEDS_CARROT: return FIELD_PLOT_CARROT;
+    case ITEM_TOOL_SEEDS_SWEET_POTATO: return FIELD_PLOT_SWEET_POTATO;
+    case ITEM_TOOL_SEEDS_SPINACH: return FIELD_PLOT_SPINACH;
+    case ITEM_TOOL_SEEDS_GREEN_PEPPER: return FIELD_PLOT_GREEN_PEPPER;
+    case ITEM_TOOL_SEEDS_GRASS: return FIELD_PLOT_PASTURE_GRASS;
+    case ITEM_TOOL_SEEDS_MOON_DROP: return FIELD_PLOT_MOON_DROP;
+    case ITEM_TOOL_SEEDS_PINK_CAT: return FIELD_PLOT_PINK_CAT;
     case ITEM_TOOL_SEEDS_MAGIC:
     {
         // Preserve the original random arithmetic and byte-sized choice.
         u8 choice = rand() % 1000 / 10;
         if (choice <= 4)
-            return SEED_CROP_MAGIC_RED;
-        return SEED_CROP_MAGIC_BLUE;
+            return FIELD_PLOT_RED_MAGIC_GRASS;
+        return FIELD_PLOT_BLUE_MAGIC_GRASS;
     }
-    case ITEM_TOOL_SEEDS_TOY_FLOWER: return SEED_CROP_TOY_FLOWER;
-    default: return SEED_CROP_WEEDS;
+    case ITEM_TOOL_SEEDS_TOY_FLOWER: return FIELD_PLOT_TOY_FLOWER;
+    default: return FIELD_PLOT_WEED;
     }
 }
 
@@ -5316,18 +5316,18 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 for (i32 row = 0; row <= 2; row++)
                     for (i32 column = 0; column <= 2; column++) {
                         Tool seed_tool = GetCurrentPlayerTool(*this);
-                        i32 crop = ::GetCropForSeed(seed_tool.GetId());
-                        GetGameWorld(*this)->vfunc_DC(
+                        FieldPlotType crop = ::GetCropForSeed(seed_tool.GetId());
+                        GetGameWorld(*this)->SowSeedsAt(
                             Location(this->location_map, (this->x_q16 >> 16) + column * 16 - 16,
                                 (this->y_q16 >> 16) + row * 16 - 16),
                             crop);
                     }
             } else {
                 Tool seed_tool = GetCurrentPlayerTool(*this);
-                i32 crop = ::GetCropForSeed(seed_tool.GetId());
+                FieldPlotType crop = ::GetCropForSeed(seed_tool.GetId());
                 for (i32 row = 0; row <= 2; row++)
                     for (i32 column = 0; column <= 2; column++) {
-                        GetGameWorld(*this)->vfunc_DC(
+                        GetGameWorld(*this)->SowSeedsAt(
                             Location(this->location_map, (this->x_q16 >> 16) + column * 16 - 16,
                                 (this->y_q16 >> 16) + row * 16 - 16),
                             crop);
