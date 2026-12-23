@@ -9,7 +9,7 @@
 #include "game_state.hh"
 #include "hardware_blend.hh"
 #include "hardware_dma.hh"
-#include "graphics/others/farm_map_styles.h"
+#include "farm_map_styles.h"
 #include "compression.hh"
 #include "allocation_failure.hh"
 #include "utility/algorithm.hh"
