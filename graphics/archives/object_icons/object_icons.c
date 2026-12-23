@@ -1,3 +1,4 @@
+#include "constants/object_icons.h"
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
@@ -47,7 +48,7 @@ const struct ObjectIconsArchive
     u32 selection_count;
     struct IndexedResourceArchiveEntry selections[504];
     u32 group_count;
-    struct IndexedResourceArchiveGroupDescriptor groups[511];
+    struct IndexedResourceArchiveGroupDescriptor groups[OBJECT_ICON_COUNT];
     u32 sprite_count;
     struct HardwareSpriteOamRecord sprites[101];
     u32 tile_count;

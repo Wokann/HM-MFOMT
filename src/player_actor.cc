@@ -22,6 +22,7 @@
 #include "constants/food.h"
 #include "constants/inventory.h"
 #include "constants/maps.h"
+#include "constants/object_icons.h"
 #include "constants/products.h"
 #include "constants/songs.h"
 #include "constants/tools.h"
@@ -1626,13 +1627,13 @@ static inline void ShowObtainedBerry(PlayerActor & player, u32 resource_index)
 void PlayerActor::ObtainMysticBerry()
 {
     MarkFarmerMysticBerryObtained(*farmer);
-    ShowObtainedBerry(*this, ANIMATION_PLAYER_SHOW_MYSTIC_BERRY);
+    ShowObtainedBerry(*this, ICON_MYSTIC_BERRY);
 }
 
 void PlayerActor::ObtainPowerBerry()
 {
     AddFarmerPowerBerry(*farmer);
-    ShowObtainedBerry(*this, ANIMATION_PLAYER_SHOW_POWER_BERRY);
+    ShowObtainedBerry(*this, ICON_POWER_BERRY);
 }
 
 void PlayerActor::BeginHoldingActorGraphic(u16 animation_id)
@@ -1696,7 +1697,7 @@ extern "C" void GivePlayerMoney(PlayerActor * player, u32 amount)
     PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player->unk_10.Get());
     if (controller != 0) {
         controller->held_actor_sprite.SetResource(
-            controller->entity->GetGameObject()->GetObjectIconArchive(), 108);
+            controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_MONEY);
     }
     player->action_state = PLAYER_ACTION_RECEIVE_MONEY;
     player->SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*player)));
@@ -1957,13 +1958,6 @@ void PlayerActor::ShowSelectedToolGraphic()
 
 void PlayerActor::RefreshHeldItemGraphic()
 {
-    enum
-    {
-        ICON_ALEXANDRITE_INSIDE = 3,
-        ICON_ALEXANDRITE_OUTSIDE = 4,
-        ICON_BASKET = 53,
-        ICON_WRAPPED_GIFT = 356,
-    };
     HeldItem const & held = farmer->held_item;
     if (!IsHeldItemEmpty(&held))
     {
@@ -1998,7 +1992,7 @@ void PlayerActor::RefreshHeldItemGraphic()
                         else
                             controller->held_actor_sprite.SetResource(
                                 controller->entity->GetGameObject()->GetObjectIconArchive(),
-                                ICON_ALEXANDRITE_INSIDE);
+                                ICON_ARTICLE_ALEXANDRITE);
                     }
                     else
                     {
@@ -4318,7 +4312,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         held_item->GetKind() == HELD_ITEM_KIND_ACTOR_GRAPHIC) {
         i32 graphic_index = GetHeldActorGraphicIndex(held_item);
         switch (graphic_index) {
-        case 0x163: {
+        case ICON_POWER_BERRY: {
             HardwareMusicPlayerSlot ** song_slot;
             HardwareMusicPlayerSlot ** song_end;
             {
@@ -4351,15 +4345,15 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
             *action_timer = 120;
             return;
         }
-        case 0x00B:
-        case 0x062:
-        case 0x06D:
-        case 0x0FA:
-        case 0x159:
-        case 0x189:
-        case 0x195:
-        case 0x19B:
-        case 0x1B1: {
+        case ICON_FOOD_APPLE_PIE:
+        case ICON_FOOD_CHEESE_CAKE:
+        case ICON_FOOD_COOKIES:
+        case ICON_MEAL_SNOW_CONE:
+        case ICON_FOOD_PIZZA:
+        case ICON_FOOD_BAKED_CORN:
+        case ICON_FOOD_SALAD:
+        case ICON_MEAL_BOX_LUNCH:
+        case ICON_MEAL_SPAGHETTI: {
             u8 * state_field = &player->action_state;
             u32 reset_idle = 0;
             *state_field = PLAYER_ACTION_HOLD_FOOD;
@@ -4368,10 +4362,10 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
             ClearHeldItem(&player->farmer->held_item);
             return;
         }
-        case 0x0D9:
-        case 0x126:
-        case 0x16B:
-        case 0x1D8: {
+        case ICON_FOOD_WILD_GRAPE_JUICE:
+        case ICON_MEAL_MILK:
+        case ICON_FOOD_PINEAPPLE_JUICE:
+        case ICON_MEAL_WATER: {
             u8 * state_field = &player->action_state;
             u32 reset_idle = 0;
             *state_field = PLAYER_ACTION_HOLD_DRINK;
@@ -5521,22 +5515,22 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 switch (this->caught_fish.king_fish_record) {
                 default:
                 case FISHING_RECORD_JAPANESE_HUCHEN:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x106);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_JAPANESE_HUCHEN);
                     break;
                 case FISHING_RECORD_MONKFISH:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 7);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_MONKFISH);
                     break;
                 case FISHING_RECORD_CATFISH:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x145);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_CATFISH);
                     break;
                 case FISHING_RECORD_CARP:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x10d);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_CARP);
                     break;
                 case FISHING_RECORD_COELACANTH:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x6b);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_COELACANTH);
                     break;
                 case FISHING_RECORD_SQUID:
-                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x102);
+                    ::SetHeldActorGraphicIndex(&this->farmer->held_item, ICON_KING_FISH_SQUID);
                     break;
                 }
                 this->RefreshHeldItemGraphic();

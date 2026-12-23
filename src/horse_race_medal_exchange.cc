@@ -1,8 +1,8 @@
 #include "config.h"
 #include "decimal_text.hh"
-#include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/food.h"
+#include "constants/object_icons.h"
 #include "constants/portraits.h"
 #include "constants/songs.h"
 #include "horse_race_medal_exchange.hh"
@@ -161,7 +161,7 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                     case HORSE_RACE_PRIZE_POWER_BERRY:
                         AddFarmerPowerBerry(save->farmer);
                         save->horse_race.power_berry_redeemed = true;
-                        SetHeldActorGraphicIndex(&save->farmer.held_item, ANIMATION_PLAYER_SHOW_POWER_BERRY);
+                        SetHeldActorGraphicIndex(&save->farmer.held_item, ICON_POWER_BERRY);
                         break;
                     case HORSE_RACE_PRIZE_TRUFFLE:
                     {

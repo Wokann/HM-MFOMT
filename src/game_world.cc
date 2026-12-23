@@ -35,6 +35,7 @@
 #include "constants/field.h"
 #include "constants/food.h"
 #include "constants/maps.h"
+#include "constants/object_icons.h"
 #include "constants/songs.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
@@ -3581,12 +3582,6 @@ void GameSceneWorld::AdvanceClockTo(GameTime const & time)
 
 u32 GameSceneWorld::ShowItemLanding(Location const & location, RucksackItem const & item)
 {
-    enum {
-        ICON_ALEXANDRITE_INSIDE = 3,
-        ICON_ALEXANDRITE_OUTSIDE = 4,
-        ICON_WRAPPED_GIFT = 356,
-    };
-
     bool on_land = !IsMapTerrainFootprintOnWater(GetMapTerrain(location.map), location.x, location.y);
     i32 script = 0;
     bool litter = true;
@@ -3640,7 +3635,7 @@ u32 GameSceneWorld::ShowItemLanding(Location const & location, RucksackItem cons
                 icon = article.GetIconId();
             } else {
                 i32 map = location.map;
-                icon = ICON_ALEXANDRITE_INSIDE;
+                icon = ICON_ARTICLE_ALEXANDRITE;
                 if (map <= MAP_MOTHERS_HILL_SUMMIT)
                     icon = ICON_ALEXANDRITE_OUTSIDE;
             }
