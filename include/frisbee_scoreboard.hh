@@ -1,6 +1,7 @@
 #ifndef FRISBEE_SCOREBOARD_HH
 #define FRISBEE_SCOREBOARD_HH
 
+#include "animal_festival_ranking.hh"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -13,13 +14,41 @@
 #include "obj_tile_collection.hh"
 
 enum {
-    FRISBEE_SCOREBOARD_CONTESTANT_COUNT = 30,
 #if defined(REGION_JP)
     FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH = 13,
 #elif defined(REGION_US)
     FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH = 14,
 #endif
 };
+
+enum {
+    FRISBEE_GLYPH_DECIMAL_POINT = 10,
+    FRISBEE_GLYPH_METERS = 11,
+    FRISBEE_GLYPH_RANK_MARK = 12,
+    FRISBEE_GLYPH_FIRST_TILE = 0xC0,
+    FRISBEE_GLYPH_TILE_BASE = (2 << 12) | FRISBEE_GLYPH_FIRST_TILE,
+};
+
+#if defined(LANGUAGE_JP)
+enum {
+    FRISBEE_RANK_GLYPH_WIDTH = 2,
+    FRISBEE_HEADING_WIDTH = 22,
+    FRISBEE_HEADING_COLUMN = 4,
+    FRISBEE_RANK_TENS_COLUMN = 0,
+    FRISBEE_RANK_ONES_COLUMN = 2,
+    FRISBEE_RANK_MARK_COLUMN = 4
+};
+#elif defined(LANGUAGE_US)
+enum {
+    FRISBEE_RANK_GLYPH_WIDTH = 1,
+    FRISBEE_HEADING_WIDTH = 27,
+    FRISBEE_HEADING_COLUMN = 2,
+    FRISBEE_RANK_TENS_COLUMN = 2,
+    FRISBEE_RANK_ONES_COLUMN = 4,
+    FRISBEE_RANK_MARK_COLUMN = 1
+};
+#endif
+
 extern char const gText_FrisbeeScoreboard_ContestantNames[FRISBEE_SCOREBOARD_CONTESTANT_COUNT][FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH];
 extern u16 const gFrisbeeScoreboardCharacterCodes[];
 

@@ -3,8 +3,16 @@
 
 #include "prelude.h"
 
+enum {
+    FRISBEE_PLAYER_DOG = 0,
+    FRISBEE_SCOREBOARD_CONTESTANT_COUNT = 30,
+    FRISBEE_RANKING_COUNT = 10,
+    FRISBEE_GAUGE_TIER_COUNT = 10,
+    FRISBEE_GAUGE_TIER_WIDTH = 25,
+};
+
 // Ten gauge-limit tiers by ten NPC opponent base scores; lookup is unchecked.
-extern u16 const gAnimalFestivalRankingScoreTable[10][10];
+extern u16 const gAnimalFestivalRankingScoreTable[FRISBEE_GAUGE_TIER_COUNT][FRISBEE_RANKING_COUNT];
 
 struct AnimalFestivalRankingEntry
 {
@@ -22,7 +30,7 @@ struct AnimalFestivalOpponents
     AnimalFestivalOpponents()
     {
         AnimalFestivalRankingEntry * entry = entries;
-        for (int remaining = 9; remaining != -1; ++entry, --remaining) {
+        for (int remaining = FRISBEE_RANKING_COUNT - 1; remaining != -1; ++entry, --remaining) {
             entry->animal_index = 0;
             entry->score = 0;
         }
@@ -30,9 +38,8 @@ struct AnimalFestivalOpponents
 
     void Generate(u32 gauge_limit);
 
-    AnimalFestivalRankingEntry entries[10];
+    AnimalFestivalRankingEntry entries[FRISBEE_RANKING_COUNT];
 };
-
 
 extern "C" void CopyAnimalFestivalRankingEntry(
     AnimalFestivalRankingEntry const * entries,

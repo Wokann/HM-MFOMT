@@ -544,11 +544,11 @@ SceneTransitionOwner FrisbeeCore::Run()
                 AnimalFestivalRankingEntry * const entry = &ranking;
                 entry->animal_index = 0;
                 entry->score = 0;
-                i32 position = 10;
+                i32 position = FRISBEE_RANKING_COUNT;
                 if (first_throw_distance < second_throw_distance)
                     first_throw_distance = second_throw_distance;
 
-                for (i32 i = 0; i < 10; ++i) {
+                for (i32 i = 0; i < FRISBEE_RANKING_COUNT; ++i) {
                     CopyAnimalFestivalRankingEntry(save->animal_festival_opponents.entries,
                         &ranking, i);
                     if (static_cast<i16>(ranking.score) > first_throw_distance)
@@ -556,16 +556,16 @@ SceneTransitionOwner FrisbeeCore::Run()
                     position = i;
                     break;
                 }
-                if (position < 10) {
-                    if (position < 9) {
-                        for (i32 i = 9; i > position; --i) {
+                if (position < FRISBEE_RANKING_COUNT) {
+                    if (position < FRISBEE_RANKING_COUNT - 1) {
+                        for (i32 i = FRISBEE_RANKING_COUNT - 1; i > position; --i) {
                             CopyAnimalFestivalRankingEntry(save->animal_festival_opponents.entries,
                                 &ranking, i - 1);
                             SetAnimalFestivalRankingEntry(save->animal_festival_opponents.entries,
                                 &ranking, i);
                         }
                     }
-                    ranking.animal_index = 0;
+                    ranking.animal_index = FRISBEE_PLAYER_DOG;
                     ranking.score = first_throw_distance;
                     SetAnimalFestivalRankingEntry(save->animal_festival_opponents.entries,
                         &ranking, position);

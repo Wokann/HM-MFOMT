@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 
-extern u16 const gAnimalFestivalRankingScoreTable[10][10] = {
+extern u16 const gAnimalFestivalRankingScoreTable[FRISBEE_GAUGE_TIER_COUNT][FRISBEE_RANKING_COUNT] = {
     { 150, 130, 110, 100, 90 , 80 , 70 , 60 , 50 , 40  },
     { 190, 180, 170, 160, 150, 140, 130, 120, 110, 100 },
     { 280, 260, 250, 240, 230, 220, 210, 190, 170, 150 },
@@ -21,16 +21,16 @@ void AnimalFestivalOpponents::Generate(u32 gauge_limit)
 {
     u32 tier;
     if (gauge_limit != 0)
-        tier = (gauge_limit - 1) / 25;
+        tier = (gauge_limit - 1) / FRISBEE_GAUGE_TIER_WIDTH;
     else
         tier = 0;
 
-    for (int i = 0; i <= 9; ++i) {
+    for (int i = 0; i < FRISBEE_RANKING_COUNT; ++i) {
         bool unique;
         do {
-            entries[i].animal_index = (rand() >> 8) % 30 + 1;
+            entries[i].animal_index = (rand() >> 8) % FRISBEE_SCOREBOARD_CONTESTANT_COUNT + 1;
             unique = true;
-            for (int j = 0; j <= 9; ++j) {
+            for (int j = 0; j < FRISBEE_RANKING_COUNT; ++j) {
                 if (i != j && entries[i].animal_index == entries[j].animal_index)
                     unique = false;
             }

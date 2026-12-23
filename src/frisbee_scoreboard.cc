@@ -86,26 +86,6 @@ SceneTransitionOwner FrisbeeScoreboardCore::Run()
 
 namespace {
 
-#if defined(LANGUAGE_JP)
-enum {
-    RankGlyphWidth = 2,
-    HeadingWidth = 22,
-    HeadingColumn = 4,
-    RankTensColumn = 0,
-    RankOnesColumn = 2,
-    RankSuffixColumn = 4
-};
-#elif defined(LANGUAGE_US)
-enum {
-    RankGlyphWidth = 1,
-    HeadingWidth = 27,
-    HeadingColumn = 2,
-    RankTensColumn = 2,
-    RankOnesColumn = 4,
-    RankSuffixColumn = 1
-};
-#endif
-
 typedef UiTextTileBuffer<12> ScoreboardNameTiles;
 
 struct ScoreboardDisplayBuffers {
@@ -124,32 +104,24 @@ inline u32 WriteTileDimensions(UiTextTileDimensions & size, u16 width, u16 heigh
 
 } // namespace
 
-#define WRITE_SCOREBOARD_REGISTER(member, value) \
-    { \
-        u16 & output = GetHardwareDisplayState(&state)->registers.member; \
-        u16 & staged = work.register_value; \
-        staged = (value); \
-        output = staged; \
-    }
-
 void FrisbeeScoreboardCore::InitializeDisplay()
 {
     {
         ScoreboardDisplayBuffers work;
-        UiTextTileBuffer<HeadingWidth> heading;
+        UiTextTileBuffer<FRISBEE_HEADING_WIDTH> heading;
         AnimalFestivalRankingEntry entry;
         UiTextTileDimensions clear_name_size, player_name_size, npc_name_size;
 
         i32 place, previous_score, blank, contestant;
 
-        WRITE_SCOREBOARD_REGISTER(background_scroll[0][0], 0);
-        WRITE_SCOREBOARD_REGISTER(background_scroll[0][1], 4);
-        WRITE_SCOREBOARD_REGISTER(background_scroll[1][0], 0);
-        WRITE_SCOREBOARD_REGISTER(background_scroll[1][1], 0);
-        WRITE_SCOREBOARD_REGISTER(background_scroll[2][0], 0);
-        WRITE_SCOREBOARD_REGISTER(background_scroll[2][1], 0);
-        WRITE_SCOREBOARD_REGISTER(background_scroll[3][0], 0);
-        WRITE_SCOREBOARD_REGISTER(background_scroll[3][1], 0);
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_scroll[0][0], 0);
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_scroll[0][1], 4);
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_scroll[1][0], 0);
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_scroll[1][1], 0);
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_scroll[2][0], 0);
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_scroll[2][1], 0);
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_scroll[3][0], 0);
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_scroll[3][1], 0);
 
         FillHardwareDma3(0, BG_VRAM_TILES[0x3FF], 32);
         FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
@@ -165,13 +137,13 @@ void FrisbeeScoreboardCore::InitializeDisplay()
             blank = 0;
             control = value;
         }
-        WRITE_SCOREBOARD_REGISTER(background_control[3],
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_control[3],
             BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
-        WRITE_SCOREBOARD_REGISTER(background_control[2],
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_control[2],
             BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
-        WRITE_SCOREBOARD_REGISTER(background_control[1],
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_control[1],
             BGCNT_PRIORITY(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(30) | BGCNT_MOSAIC);
-        WRITE_SCOREBOARD_REGISTER(background_control[0],
+        STAGE_DISPLAY_REGISTER(&state, work.register_value, background_control[0],
             BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31) | BGCNT_MOSAIC);
 
         CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
@@ -186,17 +158,17 @@ void FrisbeeScoreboardCore::InitializeDisplay()
             {
                 // Keep the renderer's address separate from the DMA source across the glyph loop.
                 u32 glyph_offset = offsetof(ScoreboardDisplayBuffers, rank_glyph.tiles);
-                for (; glyph <= 12; glyph++) {
+                for (; glyph <= FRISBEE_GLYPH_RANK_MARK; glyph++) {
 #ifdef UNIFY_REGIONS
                     work.rank_glyph.Clear();
 #endif
                     u32 character = gFrisbeeScoreboardCharacterCodes[glyph];
                     u32 glyph_foreground = 1;
-                    UiTextTileDimensions size(RankGlyphWidth, 2);
+                    UiTextTileDimensions size(FRISBEE_RANK_GLYPH_WIDTH, 2);
                     DrawCharacterGlyphTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size),
                         reinterpret_cast<u8 *>(&work) + glyph_offset, 0, 0, character, 0, glyph_foreground);
                     CopyHardwareDma3(work.rank_glyph.tiles,
-                        BG_VRAM_TILES[0xC0 + glyph * UiSpriteGlyphBuffer::TileCount],
+                        BG_VRAM_TILES[FRISBEE_GLYPH_FIRST_TILE + glyph * UiSpriteGlyphBuffer::TileCount],
                         sizeof(work.rank_glyph.tiles));
                 }
             }
@@ -207,8 +179,6 @@ void FrisbeeScoreboardCore::InitializeDisplay()
             entry.animal_index = 0;
             output->score = 0;
         }
-
-        enum { RankingCount = ARRAY_COUNT(save->animal_festival_opponents.entries) };
 
         place = 0;
         previous_score = 1000;
@@ -227,7 +197,7 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                     // A value copy keeps the player check independent of the NPC name lookup.
                     AnimalFestivalRankingEntry const snapshot = entry;
                     u8 animal_index = snapshot.animal_index;
-                    if (animal_index == 0) {
+                    if (animal_index == FRISBEE_PLAYER_DOG) {
                         char const * name = save->dog.GetName();
                         DrawStringTo2DGfxBufferExt(
                             WriteTileDimensions(player_name_size, ScoreboardNameTiles::TileWidth, 2),
@@ -253,11 +223,11 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                     place = contestant;
                     previous_score = static_cast<i16>(entry.score);
                 }
-                if (place == RankingCount - 1)
-                    WriteFrisbeeScoreboardGlyphTiles(this, RankTensColumn, contestant * 2 + 4, 1);
+                if (place == FRISBEE_RANKING_COUNT - 1)
+                    WriteFrisbeeScoreboardGlyphTiles(this, FRISBEE_RANK_TENS_COLUMN, contestant * 2 + 4, 1);
                 i32 row = contestant * 2 + 4;
-                WriteFrisbeeScoreboardGlyphTiles(this, RankOnesColumn, row, (place + 1) % 10);
-                WriteFrisbeeScoreboardGlyphTiles(this, RankSuffixColumn, row, 12);
+                WriteFrisbeeScoreboardGlyphTiles(this, FRISBEE_RANK_ONES_COLUMN, row, (place + 1) % 10);
+                WriteFrisbeeScoreboardGlyphTiles(this, FRISBEE_RANK_MARK_COLUMN, row, FRISBEE_GLYPH_RANK_MARK);
 
                 // Narrow each quotient again after drawing to keep the signed remainder in a halfword.
                 i16 score = static_cast<i16>(entry.score);
@@ -269,13 +239,13 @@ void FrisbeeScoreboardCore::InitializeDisplay()
 
                 i32 const tens = score / 10;
                 WriteFrisbeeScoreboardGlyphTiles(this, 22, row, static_cast<i16>(tens));
-                WriteFrisbeeScoreboardGlyphTiles(this, 24, row, 10);
+                WriteFrisbeeScoreboardGlyphTiles(this, 24, row, FRISBEE_GLYPH_DECIMAL_POINT);
                 digit = tens;
                 score -= digit * 10;
                 WriteFrisbeeScoreboardGlyphTiles(this, 25, row, score);
-                WriteFrisbeeScoreboardGlyphTiles(this, 27, row, 11);
+                WriteFrisbeeScoreboardGlyphTiles(this, 27, row, FRISBEE_GLYPH_METERS);
                 contestant++;
-            } while (contestant < RankingCount);
+            } while (contestant < FRISBEE_RANKING_COUNT);
         }
         CopyHardwareDma3(tilemap, BG_SCREEN_BLOCKS[30], sizeof(tilemap));
         FillHardwareDma3(0x03FF03FF, tilemap, sizeof(tilemap));
@@ -289,14 +259,14 @@ void FrisbeeScoreboardCore::InitializeDisplay()
         {
             u16 first_tile = 0x2100;
             i32 heading_column = 0;
-            i32 next_lower_tile = first_tile + HeadingWidth;
-            u16 * lower = &tilemap[2][HeadingColumn];
+            i32 next_lower_tile = first_tile + FRISBEE_HEADING_WIDTH;
+            u16 * lower = &tilemap[2][FRISBEE_HEADING_COLUMN];
             u16 * upper = &tilemap[1][0];
             // The upper half of a 16-bit tile is zero. Keep the row reload
             // separate from the column adjustment in agbcp.
-            upper += HeadingColumn + (*upper >> 16);
+            upper += FRISBEE_HEADING_COLUMN + (*upper >> 16);
 
-            for (; heading_column < HeadingWidth; ++heading_column) {
+            for (; heading_column < FRISBEE_HEADING_WIDTH; ++heading_column) {
                 *upper = first_tile + heading_column;
                 *lower++ = next_lower_tile++;
                 // Keep the two row cursors in their original registers.
@@ -317,30 +287,23 @@ void FrisbeeScoreboardCore::InitializeDisplay()
     }
 }
 
-#undef WRITE_SCOREBOARD_REGISTER
 
 extern "C" void WriteFrisbeeScoreboardGlyphTiles(FrisbeeScoreboardCore * core,
     unsigned x, unsigned y, unsigned glyph)
 {
-    enum {
-        FontPalette = 2 << 12,
-        FontFirstTile = 0xC0,
-        UpperRowBase = FontPalette + FontFirstTile,
-        LowerRowBase = UpperRowBase + UiSpriteGlyphBuffer::TileWidth
-    };
     u32 tile_offset = glyph * UiSpriteGlyphBuffer::TileCount;
-    u32 upper_tile = UpperRowBase + tile_offset;
+    u32 upper_tile = FRISBEE_GLYPH_TILE_BASE + tile_offset;
     i32 column = 0;
 
-    enum { TilemapOffset = offsetof(FrisbeeScoreboardCore, tilemap) };
+    size_t const tilemap_offset = offsetof(FrisbeeScoreboardCore, tilemap);
     size_t const row_bytes = sizeof(core->tilemap[0]);
     size_t lower_offset = (y + 1) * row_bytes;
-    u32 lower_tile = LowerRowBase + tile_offset;
+    u32 lower_tile = FRISBEE_GLYPH_TILE_BASE + UiSpriteGlyphBuffer::TileWidth + tile_offset;
     size_t column_offset = x * sizeof(u16);
-    lower_offset += TilemapOffset;
+    lower_offset += tilemap_offset;
     uptr storage = reinterpret_cast<uptr>(core);
     u16 * lower = reinterpret_cast<u16 *>((column_offset + lower_offset) + storage);
-    size_t upper_offset = y * row_bytes + TilemapOffset;
+    size_t upper_offset = y * row_bytes + tilemap_offset;
     u16 * upper = reinterpret_cast<u16 *>((column_offset + upper_offset) + storage);
 
     do {

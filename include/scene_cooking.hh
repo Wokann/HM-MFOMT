@@ -79,14 +79,6 @@ enum {
     COOKING_STORAGE_SLOTS = COOKING_STORAGE_PAGES * COOKING_STORAGE_PAGE_SIZE,
 };
 
-#define WRITE_RECIPE_BOOK_REGISTER(state, halfword, member, flags) \
-    { \
-        u16 & output = GetHardwareDisplayState(state)->registers.member; \
-        u16 & slot = (halfword); \
-        slot = (flags); \
-        output = slot; \
-    }
-
 enum CookingScenePhase {
     COOKING_SCENE_START,
     COOKING_SCENE_RECIPE_LIST,

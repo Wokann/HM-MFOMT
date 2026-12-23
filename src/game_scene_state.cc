@@ -373,7 +373,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         {
             ScriptEngine & engine = gCurrentGameSceneScriptController->script_engine;
             u8 const * selected = &state->save->animal_festival_opponents.entries[0].animal_index;
-            i32 result = *selected == 0;
+            i32 result = *selected == FRISBEE_PLAYER_DOG;
             engine.Push(result);
         }
         SuspendSceneWorldForScript(state);

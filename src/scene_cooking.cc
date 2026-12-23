@@ -1798,12 +1798,12 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     u16 staged;
     u16 blank;
 
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[1][0], 0);
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[1][1], 0);
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[2][0], 0);
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[2][1], 0);
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[3][0], 0);
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[3][1], 0);
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_scroll[1][0], 0);
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_scroll[1][1], 0);
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_scroll[2][0], 0);
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_scroll[2][1], 0);
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_scroll[3][0], 0);
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_scroll[3][1], 0);
 
     FillHardwareDma3(0, BG_VRAM_DATA->bytes, 0x8000);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
@@ -1816,11 +1816,11 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     blank = 0;
     u16 & control = display->registers.control.dispcnt;
     control = staged;
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_control[3],
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_control[3],
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_control[2],
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_control[2],
         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
-    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_control[1],
+    STAGE_DISPLAY_REGISTER(&core->state, staged, background_control[1],
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
 
     CopyHardwareDma3(gUiSharedTiles, BG_VRAM_DATA->bytes, gUiSharedTileByteCount);

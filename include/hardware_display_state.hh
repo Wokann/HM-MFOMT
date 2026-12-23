@@ -5,6 +5,15 @@
 #include "gbaio.h"
 
 #ifdef __cplusplus
+// Stage a register value in the caller's halfword before updating the display shadow.
+#define STAGE_DISPLAY_REGISTER(state, halfword, member, flags) \
+    { \
+        u16 & output = GetHardwareDisplayState(state)->registers.member; \
+        u16 & slot = (halfword); \
+        slot = (flags); \
+        output = slot; \
+    }
+
 // Display writes are halfword-sized even though this compiler rounds a
 // standalone C++ value object up to a word.  Store through a halfword
 // reference so a field assignment never becomes a wider bitfield update.
