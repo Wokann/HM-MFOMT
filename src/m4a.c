@@ -75,7 +75,7 @@ SECTION(".bss") ALIGN(4) u8 SoundMainRam[0x400] = { 0 };
 
 EWRAM_DATA struct SoundInfo gSoundInfo = { 0 };
 EWRAM_DATA MPlayFunc gMPlayJumpTable[MPLAY_JUMP_COUNT] = { 0 };
-EWRAM_DATA struct CgbChannel gCgbChans[4] = { 0 };
+EWRAM_DATA struct CgbChannel gCgbChans[CGB_CHANNEL_COUNT] = { 0 };
 EWRAM_DATA struct MusicPlayer gMusicPlayerA = { 0 };
 EWRAM_DATA struct MusicPlayer gMusicPlayerB = { 0 };
 EWRAM_DATA struct MusicPlayer gMusicPlayerC = { 0 };
@@ -483,15 +483,15 @@ void MPlayExtender(struct CgbChannel * cgb_channels)
     sound_info->midi_to_cgb_func = MidiKeyToCgbFreq;
     sound_info->max_lines = MAX_LINES;
 
-    CpuFill32(0, cgb_channels, sizeof(struct CgbChannel) * 4);
+    CpuFill32(0, cgb_channels, sizeof(struct CgbChannel) * CGB_CHANNEL_COUNT);
 
-    cgb_channels[0].type = 1;
+    cgb_channels[0].type = CGB_CHANNEL_SQUARE_1;
     cgb_channels[0].pan_mask = 0x11;
-    cgb_channels[1].type = 2;
+    cgb_channels[1].type = CGB_CHANNEL_SQUARE_2;
     cgb_channels[1].pan_mask = 0x22;
-    cgb_channels[2].type = 3;
+    cgb_channels[2].type = CGB_CHANNEL_WAVE;
     cgb_channels[2].pan_mask = 0x44;
-    cgb_channels[3].type = 4;
+    cgb_channels[3].type = CGB_CHANNEL_NOISE;
     cgb_channels[3].pan_mask = 0x88;
 
     sound_info->ident = ident;
@@ -671,9 +671,9 @@ void SoundClear(void)
 
     if (chan)
     {
-        i = 1;
+        i = CGB_CHANNEL_SQUARE_1;
 
-        while (i <= 4)
+        while (i <= CGB_CHANNEL_NOISE)
         {
             sound_info->cgb_osc_off_func(i);
             ((struct CgbChannel *)chan)->flags = 0;
@@ -963,7 +963,7 @@ void TrkVolPitSet(struct MusicPlayer * music_player, struct MusicPlayerTrack * t
 
 u32 MidiKeyToCgbFreq(u8 chan_num, u8 key, u8 fine_adjust)
 {
-    if (chan_num == 4)
+    if (chan_num == CGB_CHANNEL_NOISE)
     {
         if (key <= 20)
         {
@@ -1012,15 +1012,15 @@ void CgbOscOff(u8 chan_num)
 {
     switch (chan_num)
     {
-        case 1:
+        case CGB_CHANNEL_SQUARE_1:
             REG_NR12 = 8;
             REG_NR14 = 0x80;
             break;
-        case 2:
+        case CGB_CHANNEL_SQUARE_2:
             REG_NR22 = 8;
             REG_NR24 = 0x80;
             break;
-        case 3:
+        case CGB_CHANNEL_WAVE:
             REG_NR30 = 0;
             break;
         default:
@@ -1097,7 +1097,7 @@ void CgbSound(void)
     else
         sound_info->c15 = 14;
 
-    for (ch = 1, channels = sound_info->cgb_channels; ch <= 4; ch++, channels++)
+    for (ch = CGB_CHANNEL_SQUARE_1, channels = sound_info->cgb_channels; ch <= CGB_CHANNEL_NOISE; ch++, channels++)
     {
         if (!(channels->flags & SOUND_CHANNEL_SF_ON))
             continue;
@@ -1105,21 +1105,21 @@ void CgbSound(void)
         /* 1. determine hardware channel registers */
         switch (ch)
         {
-            case 1:
+            case CGB_CHANNEL_SQUARE_1:
                 nrx0ptr = (volatile u8 *)&REG_NR10;
                 nrx1ptr = (volatile u8 *)&REG_NR11;
                 nrx2ptr = (volatile u8 *)&REG_NR12;
                 nrx3ptr = (volatile u8 *)&REG_NR13;
                 nrx4ptr = (volatile u8 *)&REG_NR14;
                 break;
-            case 2:
+            case CGB_CHANNEL_SQUARE_2:
                 nrx0ptr = (volatile u8 *)&REG_NR10 + 1;
                 nrx1ptr = (volatile u8 *)&REG_NR21;
                 nrx2ptr = (volatile u8 *)&REG_NR22;
                 nrx3ptr = (volatile u8 *)&REG_NR23;
                 nrx4ptr = (volatile u8 *)&REG_NR24;
                 break;
-            case 3:
+            case CGB_CHANNEL_WAVE:
                 nrx0ptr = (volatile u8 *)&REG_NR30;
                 nrx1ptr = (volatile u8 *)&REG_NR31;
                 nrx2ptr = (volatile u8 *)&REG_NR32;
@@ -1148,13 +1148,13 @@ void CgbSound(void)
                 CgbModVol(channels);
                 switch (ch)
                 {
-                    case 1:
+                    case CGB_CHANNEL_SQUARE_1:
                         *nrx0ptr = channels->sweep;
                         // fallthrough
-                    case 2:
+                    case CGB_CHANNEL_SQUARE_2:
                         *nrx1ptr = ((u32)channels->wav << 6) + channels->length;
                         goto init_env_step_time_dir;
-                    case 3:
+                    case CGB_CHANNEL_WAVE:
                         if (channels->wav != channels->current_ptr)
                         {
                             *nrx0ptr = 0x40;
@@ -1218,7 +1218,7 @@ void CgbSound(void)
             if ((i8)(channels->release & mask))
             {
                 channels->modify |= CGB_CHANNEL_MO_VOL;
-                if (ch != 3)
+                if (ch != CGB_CHANNEL_WAVE)
                     envelope_step_time_and_dir = channels->release | CGB_NRx2_ENV_DIR_DEC;
                 goto envelope_step_complete;
             }
@@ -1232,7 +1232,7 @@ void CgbSound(void)
         envelope_step_repeat:
             if (channels->envelope_counter == 0)
             {
-                if (ch == 3)
+                if (ch == CGB_CHANNEL_WAVE)
                     channels->modify |= CGB_CHANNEL_MO_VOL;
 
                 CgbModVol(channels);
@@ -1247,7 +1247,7 @@ void CgbSound(void)
                         {
                             channels->flags |= SOUND_CHANNEL_SF_IEC;
                             channels->modify |= CGB_CHANNEL_MO_VOL;
-                            if (ch != 3)
+                            if (ch != CGB_CHANNEL_WAVE)
                                 envelope_step_time_and_dir = 0 | CGB_NRx2_ENV_DIR_INC;
                             goto envelope_complete;
                         }
@@ -1286,7 +1286,7 @@ void CgbSound(void)
                         {
                             channels->flags--;
                             channels->modify |= CGB_CHANNEL_MO_VOL;
-                            if (ch != 3)
+                            if (ch != CGB_CHANNEL_WAVE)
                                 envelope_step_time_and_dir = 0 | CGB_NRx2_ENV_DIR_INC;
                             goto envelope_sustain;
                         }
@@ -1308,7 +1308,7 @@ void CgbSound(void)
                         {
                             channels->modify |= CGB_CHANNEL_MO_VOL;
                             channels->envelope_volume = channels->envelope_goal;
-                            if (ch != 3)
+                            if (ch != CGB_CHANNEL_WAVE)
                                 envelope_step_time_and_dir = channels->decay | CGB_NRx2_ENV_DIR_DEC;
                         }
                         else
@@ -1338,7 +1338,7 @@ void CgbSound(void)
         /* 3. apply pitch to HW registers */
         if (channels->modify & CGB_CHANNEL_MO_PIT)
         {
-            if (ch < 4 && (channels->type & TONEDATA_TYPE_FIX))
+            if (ch < CGB_CHANNEL_NOISE && (channels->type & TONEDATA_TYPE_FIX))
             {
                 int dac_pwm_rate = REG_SOUNDBIAS_H;
 
@@ -1348,7 +1348,7 @@ void CgbSound(void)
                     channels->frequency = (channels->frequency + 1) & 0x7fe;
             }
 
-            if (ch != 4)
+            if (ch != CGB_CHANNEL_NOISE)
                 *nrx3ptr = channels->frequency;
             else
                 *nrx3ptr = (*nrx3ptr & 0x08) | channels->frequency;
@@ -1360,7 +1360,7 @@ void CgbSound(void)
         if (channels->modify & CGB_CHANNEL_MO_VOL)
         {
             REG_NR51 = (REG_NR51 & ~channels->pan_mask) | channels->pan;
-            if (ch == 3)
+            if (ch == CGB_CHANNEL_WAVE)
             {
                 *nrx2ptr = gCgb3Vol[channels->envelope_volume];
                 if (channels->n4 & 0x80)
@@ -1375,7 +1375,7 @@ void CgbSound(void)
                 u32 envMask = 0xF;
                 *nrx2ptr = (envelope_step_time_and_dir & envMask) + (channels->envelope_volume << 4);
                 *nrx4ptr = channels->n4 | 0x80;
-                if (ch == 1 && !(*nrx0ptr & 0x08))
+                if (ch == CGB_CHANNEL_SQUARE_1 && !(*nrx0ptr & 0x08))
                     *nrx4ptr = channels->n4 | 0x80;
             }
         }
