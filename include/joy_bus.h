@@ -3,7 +3,10 @@
 
 #include "prelude.h"
 
-enum { JOY_BUS_COMMAND_SLOT_COUNT = 10 };
+enum {
+    JOY_BUS_COMMAND_SLOT_COUNT = 10,
+    JOY_BUS_WORD_HALFWORDS = sizeof(u32) / sizeof(u16),
+};
 
 enum JoyBusCommandKind {
     JOY_BUS_COMMAND_IDLE,
@@ -25,6 +28,13 @@ enum JoyBusOperation {
 enum {
     JOY_BUS_REGISTER_RETRY_TICKS = 10,
     JOY_BUS_COMMAND_TIMEOUT_TICKS = 180,
+};
+
+enum {
+    JOY_BUS_RCNT_MODE = 0xC000,
+    JOY_BUS_STATUS_IDLE = 0,
+    JOY_BUS_STATUS_LOCAL_CODE_SENT = 0x20,
+    JOY_BUS_STATUS_READY = 0x30,
 };
 
 enum JoyBusControl {
@@ -98,8 +108,8 @@ struct JoyBusContext {
     u32 reported_halfwords; // Main-loop snapshot of transferred_halfwords.
     u32 total_halfwords;
     u32 handshake_word;
-    u8 outgoing_word[4];
-    u8 incoming_word[4];
+    u8 outgoing_word[sizeof(u32)];
+    u8 incoming_word[sizeof(u32)];
     u32 handshake_before_exchange;
     u32 read_index;
     u32 write_index;
