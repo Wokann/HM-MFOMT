@@ -251,7 +251,7 @@ void GameSceneSavedMap::LoadTilemaps()
             ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, PLACEMENT_SUPERMARKET_RUCKSACK);
             break;
         case RUCKSACK_UPGRADE_MEDIUM:
-            if (GetDaysSinceFirstRucksackUpgrade(save->farmer) == 7)
+            if (GetDaysSinceFirstRucksackUpgrade(save->farmer) == Farmer::RUCKSACK_RESTOCK_DAYS)
                 ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, PLACEMENT_SUPERMARKET_RUCKSACK);
             break;
         }

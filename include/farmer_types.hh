@@ -45,8 +45,17 @@ struct Farmer
 
     enum
     {
-        MAX_COUNT_STEPS = 1000000000,
-        KAPPA_GEM_RECOVERY_MINUTES = 5
+        BASE_STAMINA = 150,
+        STAMINA_PER_POWER_BERRY = 10,
+        MAX_FATIGUE_HALF_UNITS = 200,
+        MAX_ZERO_FATIGUE_DAYS = 127,
+        KAPPA_GEM_RECOVERY_MINUTES = 5,
+
+        MAX_PEDOMETER_STEPS = 1000000000,
+        MAX_MOLE_HITS = 1000000000,
+        MAX_WATERING_CAN_WATER = 255,
+        MAX_TOOL_EXPERIENCE = 65535,
+        RUCKSACK_RESTOCK_DAYS = 7,
     };
 
     Farmer(char const * player_name, GameDate const & birth_date);

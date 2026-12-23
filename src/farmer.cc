@@ -11,7 +11,7 @@ Farmer::Farmer(char const * player_name, GameDate const & birth_date)
       has_mystic_berry(0),
       owns_shipping_basket(0),
       owns_dog_ball(0),
-      stamina(150),
+      stamina(BASE_STAMINA),
       fatigue_half_units(0),
       watering_can_water(0),
       step_count(0),
@@ -52,12 +52,12 @@ EC unsigned int GetFarmerFatigue(Farmer const & self)
 
 EC bool IsFarmerFatigueMaxed(Farmer const & self)
 {
-    return self.fatigue_half_units >= 200;
+    return self.fatigue_half_units >= Farmer::MAX_FATIGUE_HALF_UNITS;
 }
 
 EC unsigned int GetFarmerMaxStamina(Farmer const & self)
 {
-    return self.num_power_berries * 10 + 150;
+    return self.num_power_berries * Farmer::STAMINA_PER_POWER_BERRY + Farmer::BASE_STAMINA;
 }
 
 EC unsigned int GetFarmerPowerBerryCount(Farmer const & self)
@@ -278,7 +278,8 @@ EC void AdjustFarmerFatigue(Farmer & self, int delta)
             delta = delta * 2;
         }
 
-        self.fatigue_half_units = (fu8)Min<u32 const &>(self.fatigue_half_units + delta, 200);
+        self.fatigue_half_units = (fu8)Min<u32 const &>(self.fatigue_half_units + delta,
+            Farmer::MAX_FATIGUE_HALF_UNITS);
     }
     else if (delta < 0)
     {
@@ -450,15 +451,15 @@ EC void ConsumeWateringCanWater(Farmer & self, int amount)
 
     if (remaining < 0)
         remaining = 0;
-    else if (remaining >= 0xFF)
-        remaining = 0xFF;
+    else if (remaining >= Farmer::MAX_WATERING_CAN_WATER)
+        remaining = Farmer::MAX_WATERING_CAN_WATER;
 
     self.watering_can_water = remaining;
 }
 
 void Farmer::RecordPedometerStep()
 {
-    if (step_count < Farmer::MAX_COUNT_STEPS)
+    if (step_count < MAX_PEDOMETER_STEPS)
     {
         bool has_pedometer =
             (!held_tool.IsEmpty() && held_tool.GetTool().GetId() == ITEM_TOOL_PEDOMETER)
@@ -485,7 +486,7 @@ EC void UpdateFarmerDailyCounters(Farmer & self)
 {
     if (self.fatigue_half_units == 0)
     {
-        if (self.consecutive_zero_fatigue_days < 0x7F)
+        if (self.consecutive_zero_fatigue_days < Farmer::MAX_ZERO_FATIGUE_DAYS)
         {
             self.consecutive_zero_fatigue_days++;
         }
@@ -495,7 +496,7 @@ EC void UpdateFarmerDailyCounters(Farmer & self)
         self.consecutive_zero_fatigue_days = 0;
     }
 
-    if (self.days_since_first_rucksack_upgrade <= 6)
+    if (self.days_since_first_rucksack_upgrade < Farmer::RUCKSACK_RESTOCK_DAYS)
     {
         if (self.rucksack.GetUpgradeLevel() != RUCKSACK_UPGRADE_SMALL)
         {
@@ -517,7 +518,7 @@ EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor)
 
 EC void RecordFarmerMoleHit(Farmer & self)
 {
-    if (self.mole_hit_count < 1000000000)
+    if (self.mole_hit_count < Farmer::MAX_MOLE_HITS)
     {
         self.mole_hit_count++;
     }
@@ -559,7 +560,7 @@ EC bool HasPendingToolUpgrade(Farmer::ToolLevel const & self)
 
 EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int amount)
 {
-    self.experience = Min<u32 const &>(self.experience + amount, 0xFFFF);
+    self.experience = Min<u32 const &>(self.experience + amount, Farmer::MAX_TOOL_EXPERIENCE);
 }
 
 EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int level)
