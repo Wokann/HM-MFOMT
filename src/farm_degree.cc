@@ -2,6 +2,7 @@
 #include "game_scene_controller.hh"
 #include "game_state.hh"
 #include "constants/entities.h"
+#include "constants/events.h"
 #include "constants/vars.h"
 #include "time_of_day.hh"
 
@@ -551,7 +552,7 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) != 0)
         score += 100;
-    if (engine.VarGet(VAR_CLIFF_WINERY_EMPLOYMENT_STATUS) != 0)
+    if (engine.VarGet(VAR_CLIFF_WINERY_EMPLOYMENT_STATUS) != CLIFF_WINERY_NOT_EMPLOYED)
         score += 100;
     if (engine.VarGet(VAR_DUKE_AND_MANNA_SECRET_DRINKING_ARGUMENT_EVENT_STATE) != 0)
         score += 100;

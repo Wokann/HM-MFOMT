@@ -13,7 +13,8 @@ void EventScript_0926_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice(void
     SetTalkNameplateCharacter(ENTITY_POPURI);
     if (VarGet(VAR_POPURI_COOKING_REQUEST_STATE) == GIRLS_COOKING_REQUEST_STATE_INACTIVE)
     {
-        VarSet(VAR_POPURI_COOKING_REQUEST_STATE, RandomIntInclusive(1, 2));
+        VarSet(VAR_POPURI_COOKING_REQUEST_STATE, RandomIntInclusive(
+            GIRLS_COOKING_REQUEST_STATE_RECIPE_SEED_1, GIRLS_COOKING_REQUEST_STATE_RECIPE_SEED_2));
         var_1 = (VarGet(VAR_POPURI_COOKING_REQUEST_STATE) + VarGet(VAR_MINUTE)) % 5;
         switch (var_1)
         {

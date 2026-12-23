@@ -1,3 +1,4 @@
+#include "constants/events.h"
 #include "constants/festivals.h"
 #include "event_state.hh"
 #include "utility/container_algorithms.hh"
@@ -198,7 +199,7 @@ GameEventState::GameEventState()
     grape_harvest_job_told_basil = 0;
     grape_harvest_job_told_jeff = 0;
     cliff_permanent_winery_job_event_state = 0;
-    cliff_winery_employment_status = 0;
+    cliff_winery_employment_status = CLIFF_WINERY_NOT_EMPLOYED;
     duke_and_manna_secret_drinking_argument_event_state = 0;
     manna_flatters_jeff_event_state = 0;
     basil_letter_advice_event_state = 0;
@@ -212,10 +213,10 @@ GameEventState::GameEventState()
     mary_married_life_and_writing_event_state = 0;
 
     farm_introduction_and_shipping_tutorial_event_state = 0;
-    thomas_random_item_request_event_state = 0;
+    thomas_random_item_request_event_state = EVENT_LIFECYCLE_NOT_STARTED;
     thomas_random_item_request_item = 0;
     thomas_random_item_request_choice = 0;
-    thomas_random_item_request_delivery_state = 0;
+    thomas_random_item_request_delivery_state = THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE;
     harris_aja_letter_advice_event_state = 0;
     harris_aja_letter_advice_choice = 0;
     harris_aja_letter_advice_days = 0;
@@ -275,7 +276,7 @@ GameEventState::GameEventState()
 
     harvest_goddess_first_offering_event_state = 0;
     harvest_goddess_matchmaking_event_state = 0;
-    hidden_marriage_candidate_preference = 0;
+    hidden_marriage_candidate_preference = HIDDEN_MARRIAGE_CANDIDATE_NOT_SELECTED;
     harvest_goddess_power_berry_event_state = 0;
     harvest_goddess_jewel_exchange_event_state = 0;
     event_unknown_after_goddess_jewel_exchange = 0;
@@ -289,7 +290,7 @@ GameEventState::GameEventState()
     village_girls_cooking_request_event_state = 0;
     event_guard_state_014 = 0;
     event_guard_state_015 = 0;
-    golden_lumber_anger_dialogue_phase = 0;
+    golden_lumber_anger_dialogue_phase = GOLDEN_LUMBER_ANGER_DIALOGUE_INACTIVE;
     golden_lumber_anger_event_today_state = 0;
     jewels_of_truth_exchange_retry_state = 0;
     jewels_of_truth_found_count = 0;
@@ -466,7 +467,7 @@ GameEventState::GameEventState()
     starry_night_gray_event_state = 0;
 
     thomas_stocking_delivery_event_state = 0;
-    thomas_stocking_gift_selection = 0;
+    thomas_stocking_gift_selection = THOMAS_STOCKING_GIFT_NONE;
     new_years_eve_noodle_festival_event_state = 0;
     new_year_sunrise_event_state = 0;
     new_year_sunrise_scene_write_marker = 0;
@@ -646,11 +647,11 @@ GameEventState::GameEventState()
 
     girls_sleep_over_event_completed = 0;
     event_unknown_after_girls_sleep_over = 0;
-    popuri_cooking_request_state = 0;
-    ann_cooking_request_state = 0;
-    elli_cooking_request_state = 0;
-    karen_cooking_request_state = 0;
-    mary_cooking_request_state = 0;
+    popuri_cooking_request_state = GIRLS_COOKING_REQUEST_STATE_INACTIVE;
+    ann_cooking_request_state = GIRLS_COOKING_REQUEST_STATE_INACTIVE;
+    elli_cooking_request_state = GIRLS_COOKING_REQUEST_STATE_INACTIVE;
+    karen_cooking_request_state = GIRLS_COOKING_REQUEST_STATE_INACTIVE;
+    mary_cooking_request_state = GIRLS_COOKING_REQUEST_STATE_INACTIVE;
     won_purple_heart_apple_mixup_event_completed = 0;
     won_apple_shuffle_game_introduced = 0;
     farm_degree_100_point_event_recorded = 0;

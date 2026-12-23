@@ -1,5 +1,6 @@
 #include "constants/calendar.h"
 #include "constants/entities.h"
+#include "constants/events.h"
 #include "constants/maps.h"
 #include "constants/weather.h"
 #include "npc_schedule_thomas.hh"
@@ -13,9 +14,9 @@ extern "C" u32 SelectThomasSchedule(GameStateSaveImage const * context)
     u8 day = date.day;
     u8 weekday = date.weekday;
     if (season == SEASON_WINTER && day == DAY_02
-        && save.event_state.thomas_random_item_request_event_state == 2
-        && save.event_state.thomas_random_item_request_choice == 0) {
-        if (save.event_state.thomas_random_item_request_delivery_state != 2)
+        && save.event_state.thomas_random_item_request_event_state == EVENT_LIFECYCLE_COMPLETED
+        && save.event_state.thomas_random_item_request_choice == THOMAS_RANDOM_ITEM_REQUEST_ACCEPTED) {
+        if (save.event_state.thomas_random_item_request_delivery_state != THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_COMPLETED)
             return 7;
         return 0;
     }

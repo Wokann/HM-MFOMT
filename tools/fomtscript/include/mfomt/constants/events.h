@@ -209,14 +209,12 @@ enum AchievementEventState
     ACHIEVEMENT_EVENT_COMPLETED = 2,
 };
 
-/* Cliff's winery employment status. Value 1 is used while he has the
- * temporary grape-harvest job; the permanent-job event writes value 2.
- *
- * Cliff 的酒庄就业状态。1 表示葡萄收获期间的临时工作，永久雇佣事件写入 2。 */
+/* State 1 registers an active event. The permanent job sets state 2.
+ * 状态 1 登记进行中的事件，正式受雇后写入状态 2。 */
 enum CliffWineryEmploymentStatus
 {
     CLIFF_WINERY_NOT_EMPLOYED = 0,
-    CLIFF_WINERY_TEMPORARY_HARVEST_WORKER = 1,
+    CLIFF_WINERY_EMPLOYMENT_IN_PROGRESS = 1,
     CLIFF_WINERY_PERMANENT_EMPLOYEE = 2,
 };
 
@@ -245,11 +243,11 @@ enum ThomasRandomItemRequestItem
  * his random request. Zero is an unrelated item, one is an exact match, and
  * the remaining values identify deliberately handled near-misses that select
  * a more specific rejection dialogue. The four script sets use the same
- * physical values, including the non-sequential mushroom value 12.
+ * physical values, with mushroom as the last category.
  *
  * Thomas 核对玩家手持物与随机委托时产生的分类。0 表示无关物品，1 表示完全
  * 匹配，其余值表示会触发专用拒绝对话的易混淆物品。四套脚本使用相同物理值，
- * 其中蘑菇类别特意使用不连续的数值 12。 */
+ * 最后一项为蘑菇。 */
 enum ThomasRandomItemDeliveryMatchResult
 {
     THOMAS_RANDOM_ITEM_DELIVERY_UNRELATED_ITEM = 0,
