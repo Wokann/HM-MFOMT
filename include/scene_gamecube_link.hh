@@ -28,14 +28,14 @@ struct LinkProtocol {
     virtual void ExchangeBuffers(void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size) = 0;
     virtual void ExchangeWord(u32 value, u8 mode) = 0;
     virtual void CancelTransfer() = 0;
-    virtual bool Unk_40() = 0;
-    virtual bool Unk_44() = 0;
-    virtual bool Unk_48() = 0;
+    virtual bool IsTransferComplete() = 0;
+    virtual bool WasTransferCanceled() = 0;
+    virtual bool HasTransferError() = 0;
     virtual u32 GetReceivedWord() = 0;
-    virtual bool Unk_50() = 0;
-    virtual bool Unk_54() = 0;
-    virtual bool Unk_58() = 0;
-    virtual bool Unk_5C() = 0;
+    virtual bool AcceptLocalRecordCheck() = 0;
+    virtual bool DidPartnerAcceptRecord() = 0;
+    virtual bool NeedsPartnerChangeConfirmation() = 0;
+    virtual bool DidPartnerAcceptTransfer() = 0;
 };
 
 struct GameCubeLinkUiCore;
@@ -72,14 +72,14 @@ struct LinkWordProtocol : LinkProtocol {
     virtual void ExchangeBuffers(void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size) = 0;
     virtual void ExchangeWord(u32 value, u8 mode) = 0;
     virtual void CancelTransfer() = 0;
-    virtual bool Unk_40() = 0;
-    virtual bool Unk_44() = 0;
-    virtual bool Unk_48() = 0;
+    virtual bool IsTransferComplete() = 0;
+    virtual bool WasTransferCanceled() = 0;
+    virtual bool HasTransferError() = 0;
     virtual u32 GetReceivedWord() = 0;
-    virtual bool Unk_50() = 0;
-    virtual bool Unk_54() = 0;
-    virtual bool Unk_58() = 0;
-    virtual bool Unk_5C() = 0;
+    virtual bool AcceptLocalRecordCheck() = 0;
+    virtual bool DidPartnerAcceptRecord() = 0;
+    virtual bool NeedsPartnerChangeConfirmation() = 0;
+    virtual bool DidPartnerAcceptTransfer() = 0;
     virtual ~LinkWordProtocol();
 
     virtual void StartConnect();
@@ -168,14 +168,14 @@ struct LinkBlockProtocol : LinkProtocol {
     virtual void ExchangeBuffers(void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size) = 0;
     virtual void ExchangeWord(u32 value, u8 mode) = 0;
     virtual void CancelTransfer() = 0;
-    virtual bool Unk_40() = 0;
-    virtual bool Unk_44() = 0;
-    virtual bool Unk_48() = 0;
+    virtual bool IsTransferComplete() = 0;
+    virtual bool WasTransferCanceled() = 0;
+    virtual bool HasTransferError() = 0;
     virtual u32 GetReceivedWord() = 0;
-    virtual bool Unk_50() = 0;
-    virtual bool Unk_54() = 0;
-    virtual bool Unk_58() = 0;
-    virtual bool Unk_5C() = 0;
+    virtual bool AcceptLocalRecordCheck() = 0;
+    virtual bool DidPartnerAcceptRecord() = 0;
+    virtual bool NeedsPartnerChangeConfirmation() = 0;
+    virtual bool DidPartnerAcceptTransfer() = 0;
     virtual ~LinkBlockProtocol();
 
     virtual void StartConnect();
@@ -263,23 +263,23 @@ struct JoyBusLinkProtocol : LinkBlockProtocol {
     virtual inline void ExchangeBuffers(void const * outgoing, u32 outgoing_size, void * incoming, u32 incoming_size);
     virtual inline void ExchangeWord(u32 value, u8 mode);
     virtual inline void CancelTransfer();
-    virtual inline bool Unk_40();
-    virtual inline bool Unk_44();
-    virtual inline bool Unk_48();
+    virtual inline bool IsTransferComplete();
+    virtual inline bool WasTransferCanceled();
+    virtual inline bool HasTransferError();
     virtual inline u32 GetReceivedWord();
-    virtual inline bool Unk_50();
-    virtual inline bool Unk_54();
-    virtual inline bool Unk_58();
-    virtual inline bool Unk_5C();
+    virtual inline bool AcceptLocalRecordCheck();
+    virtual inline bool DidPartnerAcceptRecord();
+    virtual inline bool NeedsPartnerChangeConfirmation();
+    virtual inline bool DidPartnerAcceptTransfer();
     virtual u32 GetHeldKeys() = 0;
     virtual u32 GetPressedKeys() = 0;
     inline void SetMode(u32 mode);
 
     JoyBusContext context;
     bool mode_enabled;
-    bool unk_1B9;
-    bool unk_1BA;
-    bool unk_1BB;
+    bool record_accepted_override;
+    bool confirm_partner_change_override;
+    bool transfer_rejected_override;
 };
 
 // HardwareContext is the primary base; the JoyBus interface starts at +8.
@@ -383,35 +383,35 @@ inline void JoyBusLinkProtocol::SetMode(u32 mode)
         break;
     case 1:
         mode_enabled = true;
-        unk_1B9 = false;
+        record_accepted_override = false;
         break;
     case 2:
         mode_enabled = true;
-        unk_1B9 = true;
-        unk_1BA = true;
-        unk_1BB = false;
+        record_accepted_override = true;
+        confirm_partner_change_override = true;
+        transfer_rejected_override = false;
         break;
     case 3:
         mode_enabled = true;
-        unk_1B9 = true;
-        unk_1BA = false;
-        unk_1BB = true;
+        record_accepted_override = true;
+        confirm_partner_change_override = false;
+        transfer_rejected_override = true;
         break;
     case 4:
         mode_enabled = true;
-        unk_1B9 = true;
-        unk_1BA = false;
-        unk_1BB = false;
+        record_accepted_override = true;
+        confirm_partner_change_override = false;
+        transfer_rejected_override = false;
         break;
     }
 }
 
 inline void JoyBusLinkProtocol::ConfigureGameCodes(u32 local_code, u32 remote_code)
 {
-    func_080D0444(local_code, remote_code);
+    SetJoyBusGameCodes(local_code, remote_code);
 }
 
-inline void JoyBusLinkProtocol::BeginHandshake() { func_080D0454(0); }
+inline void JoyBusLinkProtocol::BeginHandshake() { BeginJoyBusHandshake(0); }
 
 inline void JoyBusLinkProtocol::ExchangeBuffers(void const * outgoing, u32 outgoing_size,
     void * incoming, u32 incoming_size)
@@ -421,32 +421,32 @@ inline void JoyBusLinkProtocol::ExchangeBuffers(void const * outgoing, u32 outgo
 
 inline void JoyBusLinkProtocol::ExchangeWord(u32 value, u8 mode)
 {
-    func_080D0644(value, mode);
+    ExchangeJoyBusWord(value, mode);
 }
 
-inline u32 JoyBusLinkProtocol::GetReceivedWord() { return func_080D0678(); }
+inline u32 JoyBusLinkProtocol::GetReceivedWord() { return GetJoyBusReceivedWord(); }
 
-inline void JoyBusLinkProtocol::CancelTransfer() { func_080D06A8(); }
+inline void JoyBusLinkProtocol::CancelTransfer() { CancelJoyBusTransfer(); }
 
-inline bool JoyBusLinkProtocol::Unk_40()
+inline bool JoyBusLinkProtocol::IsTransferComplete()
 {
     if (mode_enabled && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
         || HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), L_BUTTON)))
         return true;
-    return func_080D06B4() != 0;
+    return IsJoyBusIdle() != 0;
 }
 
-inline bool JoyBusLinkProtocol::Unk_44()
+inline bool JoyBusLinkProtocol::WasTransferCanceled()
 {
     if (mode_enabled && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
         || HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), L_BUTTON)))
         return false;
-    if (func_080D06D0() == 11)
+    if (GetJoyBusTransferResult() == 11)
         return true;
     return false;
 }
 
-inline bool JoyBusLinkProtocol::Unk_48()
+inline bool JoyBusLinkProtocol::HasTransferError()
 {
     if (mode_enabled) {
         if (HardwareKeySnapshot::ShoulderBits(GetHeldKeys(), R_BUTTON))
@@ -454,7 +454,7 @@ inline bool JoyBusLinkProtocol::Unk_48()
         if (HardwareKeySnapshot::ShoulderBits(GetHeldKeys(), L_BUTTON))
             return true;
     }
-    u32 status = func_080D06D0();
+    u32 status = GetJoyBusTransferResult();
     if (status == 0 || status == 11)
         return false;
     return true;
@@ -466,33 +466,33 @@ inline void JoyBusLinkProtocol::StartTransport() { StartJoyBusCommunication(); }
 
 inline void JoyBusLinkProtocol::StopTransport() { StopJoyBusCommunication(); }
 
-inline bool JoyBusLinkProtocol::Unk_50()
+inline bool JoyBusLinkProtocol::AcceptLocalRecordCheck()
 {
     return true;
 }
 
-inline bool JoyBusLinkProtocol::Unk_54()
+inline bool JoyBusLinkProtocol::DidPartnerAcceptRecord()
 {
     if (mode_enabled)
-        return unk_1B9;
+        return record_accepted_override;
     if (GetReceivedWord() == 0)
         return true;
     return false;
 }
 
-inline bool JoyBusLinkProtocol::Unk_58()
+inline bool JoyBusLinkProtocol::NeedsPartnerChangeConfirmation()
 {
     if (mode_enabled)
-        return unk_1BA;
+        return confirm_partner_change_override;
     if (save_ids->last_partner_save_id != 0 && save_ids->last_partner_save_id != received_record[0])
         return true;
     return false;
 }
 
-inline bool JoyBusLinkProtocol::Unk_5C()
+inline bool JoyBusLinkProtocol::DidPartnerAcceptTransfer()
 {
     if (mode_enabled) {
-        if (unk_1BB)
+        if (transfer_rejected_override)
             return false;
         return true;
     }
