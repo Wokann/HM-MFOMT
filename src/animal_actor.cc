@@ -1319,7 +1319,7 @@ EntityVisualController * HorseActor::CreateVisualController()
 }
 
 ChickenActor::ChickenActor(GameObject * world, Chicken * saved)
-    : AnimalActor(world, saved->GetLocation(), 0x750)
+    : AnimalActor(world, saved->GetLocation(), ANIMATION_CHICKEN_WALK)
 {
     livestock = saved;
 
@@ -1600,7 +1600,7 @@ EntityVisualController * ChickenActor::CreateVisualController()
 }
 
 CowActor::CowActor(GameObject * world, Cow * saved)
-    : AnimalActor(world, saved->GetLocation(), 0x2C8)
+    : AnimalActor(world, saved->GetLocation(), ANIMATION_COW_WALK)
 {
     livestock = saved;
 
@@ -2023,7 +2023,7 @@ EntityVisualController * CowActor::CreateVisualController()
 }
 
 SheepActor::SheepActor(GameObject * world, Sheep * saved)
-    : AnimalActor(world, saved->GetLocation(), 0x969)
+    : AnimalActor(world, saved->GetLocation(), ANIMATION_SHEEP_WALK)
 {
     livestock = saved;
 

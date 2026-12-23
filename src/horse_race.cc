@@ -2,6 +2,7 @@
 #include "decimal_text.hh"
 #include "horse_race.hh"
 #include "player_outfit_palettes.h"
+#include "constants/animations.h"
 #include "constants/characters.h"
 #include "constants/songs.h"
 
@@ -193,7 +194,7 @@ HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
       boost_overlay_3(&boost_overlay_archive, 0),
       boost_overlay_4(&boost_overlay_archive, 0),
       ticket_cursor(&cursor_archive, 0),
-      shared_runner_sprite(&actor_archive, 0x964),
+      shared_runner_sprite(&actor_archive, ANIMATION_SHADOW_LIVESTOCK),
       tiles_5C0(4), palette_5C8(false), tiles_5D0(4), palette_5D8(false),
       tiles_5E0(5), palette_5E8(false), tiles_5F0(6), palette_5F8(false),
       tiles_600(4), palette_608(), tiles_610(7), palette_618(), palette_620(),

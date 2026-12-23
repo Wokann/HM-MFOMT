@@ -1,3 +1,4 @@
+#include "constants/animations.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
 #include "world_ambient_construction.hh"
@@ -14,7 +15,7 @@ WorldAmbientSprite::WorldAmbientSprite(GameObject * world, u32 animation,
     : world(world), animation(animation),
       sprite(world->GetActorAnimationArchive(), animation, world, 3, 27, false),
       shadow(draw_shadow == 1
-          ? new GameSceneGroupSprite(world->GetActorAnimationArchive(), 0x962, world, 2, 15)
+          ? new GameSceneGroupSprite(world->GetActorAnimationArchive(), ANIMATION_SHADOW_SMALL_ANIMAL, world, 2, 15)
           : nullptr)
 {
 }

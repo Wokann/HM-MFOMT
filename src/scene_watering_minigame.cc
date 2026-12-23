@@ -1,3 +1,4 @@
+#include "constants/animations.h"
 #include "constants/portraits.h"
 #include "constants/songs.h"
 #include "scene_minigames.hh"
@@ -265,7 +266,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
 
     core->actor_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
     core->actor_shadow_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(core->actor_shadow_handle.Get(), 2402);
+    ResolveIndexedResourceHandle(core->actor_shadow_handle.Get(), ANIMATION_SHADOW_SMALL_ANIMAL);
     core->actor_shadow_parameters->tile_offset = core->tiles.actor_shadow.GetTileIndex();
     core->actor_shadow_parameters->palette_offset = 10;
     core->actor_shadow_parameters->priority = 1;

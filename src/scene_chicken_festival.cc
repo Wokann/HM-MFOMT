@@ -1,4 +1,5 @@
 #include "graphics/archives/festival_chicken_round_label/layout.h"
+#include "constants/animations.h"
 #include "constants/characters.h"
 #include "constants/songs.h"
 #include "player_outfit_palettes.h"
@@ -2864,8 +2865,8 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
 
     core->handle_AA4 = new IndexedResourceHandle(core->archive_77C.Get(), 0, 256);
     core->handle_AC8 = new IndexedResourceHandle(core->archive_77C.Get(), 0, 256);
-    ResolveIndexedResourceHandle(core->handle_AA4.Get(), 0x962);
-    ResolveIndexedResourceHandle(core->handle_AC8.Get(), 0x963);
+    ResolveIndexedResourceHandle(core->handle_AA4.Get(), ANIMATION_SHADOW_SMALL_ANIMAL);
+    ResolveIndexedResourceHandle(core->handle_AC8.Get(), ANIMATION_SHADOW_DEFAULT);
 
     core->group_AA8 = core->handle_AA4->GetGroupData();
     {
