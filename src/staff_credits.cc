@@ -1,5 +1,6 @@
 #include "constants/songs.h"
 #include "prelude.h"
+#include "intro_graphics.h"
 #include "staff_credits.hh"
 #include "compression.hh"
 #include <new>
@@ -11,7 +12,6 @@
 // regional credit rows into aligned text fields and their shared-pointer row
 // table before agbcp compiles this owner.
 FOMT_STAFF_CREDITS();
-
 
 StaffCreditsCore::StaffCreditsCore()
     : HardwareContext(HardwareInputRepeatParameters(30, 1)),
@@ -126,13 +126,6 @@ SceneTransitionOwner StaffCreditsCore::Run()
             picture_scroll_y);
     } while (finished != 1);
     return SceneTransitionOwner();
-}
-
-extern "C" {
-extern u8 const gSharedSceneBackgroundTiles[];
-extern u16 const gSharedSceneBackgroundPalette[];
-extern u8 const gSharedSceneBackgroundLayer0Tilemap[];
-extern u8 const gSharedSceneBackgroundLayer1Tilemap[];
 }
 
 enum

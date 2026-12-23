@@ -166,20 +166,11 @@ struct IntroMenuTransition : SceneTransition
     virtual SceneOwner CreateScene();
 };
 
-
 EXTERN_C
-
-extern u8 const gIntroSceneStartupBg0Tilemap[];
-extern u8 const gIntroSceneStartupBg1Tilemap[];
-extern u8 const gIntroSceneStartupBg2Tilemap[];
-extern u8 const gIntroSceneStartupBg3Tilemap[];
-extern u8 const gIntroSceneStartupTiles[];
-extern u16 const gIntroSceneStartupPaletteBanks[];
 
 extern u8 const * const gIntroSceneStartupBgTilemaps[4];
 extern char const gCppRuntimeError_IntroSceneStartup[];
 
-extern u8 const gIntroSceneIndexedArchiveCompressed[];
 IntroSceneCore * ConstructIntroSceneCore(void * core);
 void StartIntroSceneCore(IntroSceneCore * core);
 void InitializeIntroSceneBackground(IntroSceneCore * core);

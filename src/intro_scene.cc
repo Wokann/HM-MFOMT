@@ -1,6 +1,7 @@
 #include "graphics/archives/intro_title_screen/layout.h"
 #include "hardware_blend_owner.hh"
 #include "new.hh"
+#include "intro_graphics.h"
 #include "intro_scene.hh"
 
 // Define the startup table before the implementation dependencies below.
@@ -208,12 +209,6 @@ void StartIntroSceneCore(IntroSceneCore * core)
             break;
         }
     } while (!finished);
-}
-
-extern "C" {
-extern u8 const gSharedSceneBackgroundTiles[];
-extern u16 const gSharedSceneBackgroundPalette[];
-extern u8 const gSharedSceneBackgroundLayer1Tilemap[];
 }
 
 void InitializeIntroSceneBackground(IntroSceneCore * core)
