@@ -2,10 +2,10 @@
 #define INTRO_TITLE_SCREEN_LAYOUT_H
 
 // Animation indices in the title archive. Only the Japanese logo has a separate subtitle.
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define TITLE_HAS_SUBTITLE 1
 #define TITLE_LOGO_START_Y (-56)
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 #define TITLE_HAS_SUBTITLE 0
 #define TITLE_LOGO_START_Y (-96)
 #endif
@@ -30,10 +30,10 @@ enum {
     TITLE_SINGLE_ITEM_X  = 80,
     TITLE_NEW_GAME_X     = 24,
     TITLE_CONTINUE_X     = 136,
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     TITLE_MENU_Y         = 128,
     TITLE_CURSOR_Y       = 136,
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     TITLE_MENU_Y         = 112,
     TITLE_CURSOR_Y       = 120,
 #endif
