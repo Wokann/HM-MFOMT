@@ -791,7 +791,7 @@ Farm::Farm(Farm const & other)
       stored_lumber_count(other.stored_lumber_count),
       has_horse(other.has_horse),
       beehive_honey_available(other.beehive_honey_available),
-      unk_0010_12(other.unk_0010_12),
+      field_power_berry_found(other.field_power_berry_found),
       horse_storage(const_cast<HorseStorage &>(other.horse_storage)),
       shipping_bin(other.shipping_bin),
       farm_house(other.farm_house),

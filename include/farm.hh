@@ -37,7 +37,7 @@ struct Farm
     Horse const * GetHorse() const;
     bool HasBeehiveHoney() const;
     bool HasGoldenLumber() const;
-    bool GetUnkFlag12() const;
+    bool HasFoundFieldPowerBerry() const;
 
     void AddStoredLumber(u32 added);
     void SubtractStoredLumber(u32 taken);
@@ -46,13 +46,13 @@ struct Farm
     void RemoveHorse();
     void ClearBeehiveHoney();
     void DayUpdate(int weather, GameDate const & date);
-    void method_08009F80();
+    void MarkFieldPowerBerryFound();
 
     /* +0000 */ FixedStr<12> name;
     /* +0010 */ u32 stored_lumber_count : 10;
     /* +0010 */ bool has_horse : 1;
     /* +0010 */ bool beehive_honey_available : 1;
-    /* +0010 */ bool unk_0010_12 : 1;
+    /* +0010 */ bool field_power_berry_found : 1;
     /* +0014 */ HorseStorage horse_storage;
     /* +0040 */ ShippingBin shipping_bin;
     /* +01E0 */ FarmHouse farm_house;

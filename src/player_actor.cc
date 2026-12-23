@@ -5597,20 +5597,20 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     continue;
                 }
                 u32 dig_result = world->DigFarmSoil(target);
-                if (dig_result == 4 && this->save_image->farm.GetUnkFlag12())
-                    dig_result = 1;
+                if (dig_result == FIELD_TILL_POWER_BERRY && this->save_image->farm.HasFoundFieldPowerBerry())
+                    dig_result = FIELD_TILL_SUCCESS;
                 switch (dig_result) {
-                case 0:
-                case 1:
-                case 3:
+                case FIELD_TILL_NO_EFFECT:
+                case FIELD_TILL_SUCCESS:
+                case FIELD_TILL_MOLE:
                     break;
-                case 2: {
+                case FIELD_TILL_COINS: {
                     i32 random_value = ::rand();
                     this->hoe_coins += random_value % 16 + 5;
                     break;
                 }
-                case 4:
-                    this->save_image->farm.method_08009F80();
+                case FIELD_TILL_POWER_BERRY:
+                    this->save_image->farm.MarkFieldPowerBerryFound();
                     this->hoe_power_berry = true;
                     break;
                 }

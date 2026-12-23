@@ -4,7 +4,8 @@
 #include <new>
 
 Farm::Farm(char const * name)
-    : name(name), stored_lumber_count(0), has_horse(false), beehive_honey_available(true), unk_0010_12(false)
+    : name(name), stored_lumber_count(0), has_horse(false), beehive_honey_available(true),
+      field_power_berry_found(false)
 {
 }
 
@@ -57,9 +58,9 @@ bool Farm::HasGoldenLumber() const
     return false;
 }
 
-bool Farm::GetUnkFlag12() const
+bool Farm::HasFoundFieldPowerBerry() const
 {
-    return unk_0010_12;
+    return field_power_berry_found;
 }
 
 void Farm::AddStoredLumber(u32 added)
@@ -119,7 +120,7 @@ void Farm::DayUpdate(int weather, GameDate const & date)
     field.DayUpdate(weather, date);
 }
 
-void Farm::method_08009F80()
+void Farm::MarkFieldPowerBerryFound()
 {
-    unk_0010_12 = 1;
+    field_power_berry_found = true;
 }

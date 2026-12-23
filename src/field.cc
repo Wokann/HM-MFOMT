@@ -154,7 +154,7 @@ void FieldPlot::SetContents(int type, int stage)
 
 u32 FieldPlot::TillSoil(bool sunny)
 {
-    u32 result = 0;
+    u32 result = FIELD_TILL_NO_EFFECT;
 
     u32 soil = GetSoilState();
 
@@ -164,24 +164,24 @@ u32 FieldPlot::TillSoil(bool sunny)
         {
             soil_state = sunny ? FIELD_SOIL_TILLED : FIELD_SOIL_WATERED;
             contents_stage = FIELD_STAGE_EMPTY;
-            result = 1;
+            result = FIELD_TILL_SUCCESS;
         }
 
-        if (result == 1)
+        if (result == FIELD_TILL_SUCCESS)
         {
             u32 r = rand() & 0xFF;
 
             if (r < 10)
             {
-                result = 2;
+                result = FIELD_TILL_COINS;
             }
             else if ((r -= 10) < 3)
             {
-                result = 4;
+                result = FIELD_TILL_POWER_BERRY;
             }
             else if ((r -= 3) < 5)
             {
-                result = 3;
+                result = FIELD_TILL_MOLE;
             }
         }
     }
@@ -191,17 +191,17 @@ u32 FieldPlot::TillSoil(bool sunny)
         {
             case FIELD_STAGE_SEEDED:
                 contents_stage = FIELD_STAGE_EMPTY;
-                result = 1;
+                result = FIELD_TILL_SUCCESS;
                 break;
 
             case FIELD_STAGE_CUT_GRASS:
                 soil_state = sunny ? FIELD_SOIL_TILLED : FIELD_SOIL_WATERED;
                 contents_stage = FIELD_STAGE_EMPTY;
-                result = 1;
+                result = FIELD_TILL_SUCCESS;
                 break;
 
             case FIELD_STAGE_OBJECT:
-                result = 0;
+                result = FIELD_TILL_NO_EFFECT;
                 break;
         }
     }

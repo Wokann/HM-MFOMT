@@ -2045,7 +2045,7 @@ EC bool TryGetMineCellAtLocation(GameSceneWorld & world, Location const & locati
 
 u32 GameSceneWorld::DigFarmSoil(Location const & location)
 {
-    u32 result = 0;
+    u32 result = FIELD_TILL_NO_EFFECT;
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(*this, location, hit)) {
         result = hit.plot->TillSoil(this->save->clock.weather_today == WEATHER_SUNNY);
@@ -2055,7 +2055,7 @@ u32 GameSceneWorld::DigFarmSoil(Location const & location)
                 this->save->farm.field.PlotRenderDataAt(hit.column, hit.row);
             RefreshFieldPlotTiles(map, hit.tile_x, hit.tile_y, hit.plot, render_data);
         }
-        if (result == 3) {
+        if (result == FIELD_TILL_MOLE) {
             for (u32 index = 0; index < ARRAY_COUNT(this->farm_moles); ++index) {
                 if (this->farm_moles[index].status.state == MOLE_INACTIVE) {
                     this->farm_moles[index].status.state = MOLE_PENDING;

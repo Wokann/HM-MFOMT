@@ -11,6 +11,15 @@
 
 #include <stdlib.h> // rand
 
+enum FieldTillResult
+{
+    FIELD_TILL_NO_EFFECT = 0,
+    FIELD_TILL_SUCCESS = 1,
+    FIELD_TILL_COINS = 2,
+    FIELD_TILL_MOLE = 3,
+    FIELD_TILL_POWER_BERRY = 4,
+};
+
 // Two tiles per row: upper overlay, plot top, and plot bottom.
 struct FieldPlotRenderData
 {
