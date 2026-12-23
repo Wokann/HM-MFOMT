@@ -86,8 +86,8 @@ bool AActorEntity::IsAnimationComplete() const
         bool complete = false;
         IndexedResourceHandle const * animation = &sprite->sprite.handle;
         u32 active = 0;
-        if (animation->metric_scaled != 0)
-            active = animation->scroll_delta != 0;
+        if (animation->remaining_frames_q8 != 0)
+            active = animation->playback_step_q8 != 0;
         if (active == 0 || WouldIndexedResourceHandleWrap(animation))
             complete = true;
         return complete;

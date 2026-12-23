@@ -196,7 +196,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
     InitializeChickenFestivalRoundOverlaySprites(this, result_palette);
 
     for (u32 index = 0; index < ARRAY_COUNT(effect_handles); ++index) {
-        effect_handles[index] = new IndexedResourceHandle(effect_archive.Get(), 0, 256);
+        effect_handles[index] = new IndexedResourceHandle(effect_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         effect_parameters[index] = new IndexedResourceSpriteParameters;
         ResolveIndexedResourceHandle(effect_handles[index].Get(), 2);
         effect_parameters[index]->x = (slots[index].position.x >> 8) - 9;
@@ -641,7 +641,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
         }
     }
 
-    round_label_handle = new IndexedResourceHandle(round_label_archive.Get(), 0, 256);
+    round_label_handle = new IndexedResourceHandle(round_label_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     round_label_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(round_label_handle.Get(), round_index);
     round_label_parameters->x = CHICKEN_ROUND_LABEL_X;
@@ -655,7 +655,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), round_label_group.palettes.GetData(),
         OBJ_PLTT_BANKS[1], round_label_group.palettes.GetByteCount());
 
-    right_portrait_handle = new IndexedResourceHandle(right_portrait_archive.Get(), 0, 256);
+    right_portrait_handle = new IndexedResourceHandle(right_portrait_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     right_portrait_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(right_portrait_handle.Get(), 0);
     right_portrait_parameters->x = 16;
@@ -679,7 +679,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), base.tiles.GetData(),
         OBJ_VRAM_TILES[portrait_tile + 110], base.tiles.GetByteCount());
 
-    left_portrait_handle = new IndexedResourceHandle(left_portrait_archive.Get(), 0, 256);
+    left_portrait_handle = new IndexedResourceHandle(left_portrait_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     left_portrait_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(left_portrait_handle.Get(), opponent_indices[round_index]);
     left_portrait_parameters->x = 144;
@@ -693,7 +693,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&state), left_portrait_group.palettes.GetData(),
         OBJ_PLTT_BANKS[3], left_portrait_group.palettes.GetByteCount());
 
-    icon = new IndexedResourceHandle(chicken_icon_archive.Get(), 0, 256);
+    icon = new IndexedResourceHandle(chicken_icon_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     chicken_icon_handle = icon;
     ResolveIndexedResourceHandle(icon, 0);
     // Share one zero for the two word-sized modes across both icons.
@@ -719,10 +719,10 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
             OBJ_PLTT_BANKS[4], chicken_icon_groups[i].palettes.GetByteCount());
     }
 
-    backdrop = new IndexedResourceHandle(backdrop_archive.Get(), 0, 256);
+    backdrop = new IndexedResourceHandle(backdrop_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     backdrop_handle = backdrop;
     ResolveIndexedResourceHandle(backdrop, 0);
-    backdrop_handle->SetScrollDelta(144);
+    backdrop_handle->SetPlaybackStep(144);
     for (i = 0; i < 2; ++i) {
         i32 offset = i * 36;
         IndexedResourceSpriteParameters * sprite = new IndexedResourceSpriteParameters;
@@ -734,7 +734,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
         sprite->mosaic = 1;
     }
 
-    IndexedResourceHandle * versus = new IndexedResourceHandle(versus_badge_archive.Get(), 0, 256);
+    IndexedResourceHandle * versus = new IndexedResourceHandle(versus_badge_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     versus_badge_handle = versus;
     ResolveIndexedResourceHandle(versus, 0);
     IndexedResourceSpriteParameters * badge = new IndexedResourceSpriteParameters;
@@ -966,7 +966,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
     decoration_tiles.Reset(3);
     ObjPaletteCollectionEntry palette;
 
-    pause_banner_handle = new IndexedResourceHandle(pause_banner_archive.Get(), 0, 256);
+    pause_banner_handle = new IndexedResourceHandle(pause_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     pause_banner_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(pause_banner_handle.Get(), 0);
     pause_banner_parameters->x = 64;
@@ -1413,14 +1413,14 @@ extern "C" u16 GetChickenFestivalParticipantAnimation(ChickenFestivalMinigameCor
 
 extern "C" void LoadChickenFestivalParticipantGraphic(ChickenFestivalMinigameCore * core, u8 index)
 {
-    const i16 scroll_delta = 0x100;
-    core->participant_handles[index] = new IndexedResourceHandle(core->actor_archive.Get(), 0, scroll_delta);
+    const i16 playback_step_q8 = ANIMATION_STEP_NORMAL;
+    core->participant_handles[index] = new IndexedResourceHandle(core->actor_archive.Get(), 0, playback_step_q8);
     core->participant_parameters[index] = new IndexedResourceSpriteParameters;
 
     IndexedResourceHandle * handle = core->participant_handles[index].Get();
     ResolveIndexedResourceHandle(handle,
         GetChickenFestivalParticipantAnimation(core, core->slots[index].state, core->slots[index].direction, index));
-    core->participant_handles[index]->SetScrollDelta(scroll_delta);
+    core->participant_handles[index]->SetPlaybackStep(playback_step_q8);
 }
 
 extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * core, u8 index,
@@ -2353,25 +2353,25 @@ extern "C" void ToggleChickenFestivalPauseOnStart(ChickenFestivalMinigameCore * 
     {
         self->paused = 0;
 
-        self->participant_handles[0]->SetScrollDelta(0x100);
-        self->participant_handles[1]->SetScrollDelta(0x100);
+        self->participant_handles[0]->SetPlaybackStep(0x100);
+        self->participant_handles[1]->SetPlaybackStep(0x100);
 
-        self->round_sprite_handles[0]->SetScrollDelta(0x100);
-        self->round_sprite_handles[1]->SetScrollDelta(0x100);
+        self->round_sprite_handles[0]->SetPlaybackStep(0x100);
+        self->round_sprite_handles[1]->SetPlaybackStep(0x100);
 
-        self->effect_handles[0]->SetScrollDelta(0x100);
-        self->effect_handles[1]->SetScrollDelta(0x100);
+        self->effect_handles[0]->SetPlaybackStep(0x100);
+        self->effect_handles[1]->SetPlaybackStep(0x100);
     }
     else
     {
-        self->participant_handles[0]->SetScrollDelta(0);
-        self->participant_handles[1]->SetScrollDelta(0);
+        self->participant_handles[0]->SetPlaybackStep(0);
+        self->participant_handles[1]->SetPlaybackStep(0);
 
-        self->round_sprite_handles[0]->SetScrollDelta(0);
-        self->round_sprite_handles[1]->SetScrollDelta(0);
+        self->round_sprite_handles[0]->SetPlaybackStep(0);
+        self->round_sprite_handles[1]->SetPlaybackStep(0);
 
-        self->effect_handles[0]->SetScrollDelta(0);
-        self->effect_handles[1]->SetScrollDelta(0);
+        self->effect_handles[0]->SetPlaybackStep(0);
+        self->effect_handles[1]->SetPlaybackStep(0);
 
         self->paused = 1;
     }
@@ -2512,7 +2512,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
     memcpy(positions, gChickenFestivalArenaDecorationPositions, sizeof(positions));
 
     for (i = 0; i < 5; ++i) {
-        core->arena_handles[i] = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+        core->arena_handles[i] = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->arena_parameters[i] = new IndexedResourceSpriteParameters;
         IndexedResourceHandle * handle = core->arena_handles[i].Get();
         ResolveIndexedResourceHandle(handle, core->GetSpriteAnimationIndex(CHICKEN_SPRITE_ARENA, i, 0));
@@ -2525,7 +2525,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
     }
 
     for (i = 0; i < 2; ++i) {
-        core->round_sprite_handles[i] = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+        core->round_sprite_handles[i] = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->round_sprite_parameters[i] = new IndexedResourceSpriteParameters;
         IndexedResourceHandle * handle = core->round_sprite_handles[i].Get();
         ResolveIndexedResourceHandle(handle,
@@ -2541,7 +2541,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
     }
 
     {
-        core->match_sprite_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+        core->match_sprite_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->match_sprite_parameters = new IndexedResourceSpriteParameters;
         IndexedResourceHandle * handle = core->match_sprite_handle.Get();
         ResolveIndexedResourceHandle(handle,
@@ -2847,8 +2847,8 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
     ChickenFestivalDecorationPosition positions[8];
     memcpy(positions, gChickenFestivalResultDecorationPositions, sizeof(positions));
 
-    core->participant_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
-    core->default_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->participant_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
+    core->default_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     ResolveIndexedResourceHandle(core->participant_shadow_handle.Get(), ANIMATION_SHADOW_SMALL_ANIMAL);
     ResolveIndexedResourceHandle(core->default_shadow_handle.Get(), ANIMATION_SHADOW_DEFAULT);
 

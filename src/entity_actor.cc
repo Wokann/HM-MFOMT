@@ -41,7 +41,7 @@ extern "C" u32 GetActorAnimationDuration(IndexedResourceProvider * resource, u32
     u32 entry = 0;
     u32 count = entries.Count();
     for (; entry < count; ++entry)
-        duration += entries[entry].metric;
+        duration += entries[entry].duration_frames;
     return duration;
 }
 
@@ -435,8 +435,8 @@ bool EntitySpriteController::IsAnimationPlaying() const
 {
     IndexedResourceHandle const & animation = this->sprite.handle;
     bool playing = false;
-    if (animation.metric_scaled != 0)
-        playing = animation.scroll_delta != 0;
+    if (animation.remaining_frames_q8 != 0)
+        playing = animation.playback_step_q8 != 0;
     return playing;
 }
 

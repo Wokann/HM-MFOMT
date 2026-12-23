@@ -49,7 +49,7 @@ inline void IntroSceneUnpackedResources::Initialize(u8 const * source)
 static inline void InitializeIntroSceneResourceState(
     IntroSceneResourceState * state, IndexedResourceArchive * archive, u32 index)
 {
-    new (InPlace, &state->handle) IndexedResourceHandle(archive, index, 0x100);
+    new (InPlace, &state->handle) IndexedResourceHandle(archive, index, ANIMATION_STEP_NORMAL);
     state->x = 0;
     state->y = 0;
 }

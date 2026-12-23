@@ -1,12 +1,12 @@
 #include "resource_handle.hh"
 
 IndexedResourceHandle::IndexedResourceHandle(
-    IndexedResourceProvider * a_resource, u32 index, i32 a_scroll_delta)
+    IndexedResourceProvider * a_resource, u32 index, i32 a_playback_step_q8)
     : resource(a_resource),
       resolved_resource(a_resource->Resolve(index)),
       current_entry_index(0),
-      metric_scaled(resolved_resource.entries->metric << 8),
-      scroll_delta(a_scroll_delta),
+      remaining_frames_q8(resolved_resource.entries->duration_frames << ANIMATION_FRAME_FRACTION_BITS),
+      playback_step_q8(a_playback_step_q8),
       initialized(1)
 {
 }
@@ -24,16 +24,16 @@ extern "C" void ResolveIndexedResourceHandle(IndexedResourceHandle * handle, u32
 
     handle->resolved_resource = resolved;
     handle->current_entry_index = 0;
-    handle->metric_scaled = handle->resolved_resource.entries->metric << 8;
+    handle->remaining_frames_q8 = handle->resolved_resource.entries->duration_frames << ANIMATION_FRAME_FRACTION_BITS;
     handle->initialized = 1;
 }
 
 // Predict a forward/reverse wrap without changing the handle. An entry with
-// a zero metric stops traversal before a later boundary can be reached.
+// a zero duration stops playback before a later boundary can be reached.
 extern "C" bool WouldIndexedResourceHandleWrap(IndexedResourceHandle const * handle)
 {
-    i32 delta = handle->scroll_delta;
-    i32 remaining = handle->metric_scaled;
+    i32 delta = handle->playback_step_q8;
+    i32 remaining = handle->remaining_frames_q8;
     if (delta != 0 && remaining != 0)
     {
         i32 amount = delta;
@@ -58,10 +58,10 @@ extern "C" bool WouldIndexedResourceHandleWrap(IndexedResourceHandle const * han
                         return true;
                     --index;
                 }
-                i32 metric = handle->resolved_resource[index].metric;
-                if (metric == 0)
+                i32 duration_frames = handle->resolved_resource[index].duration_frames;
+                if (duration_frames == 0)
                     return false;
-                remaining += metric << 8;
+                remaining += duration_frames << ANIMATION_FRAME_FRACTION_BITS;
             } while (remaining <= 0);
         }
     }
@@ -70,14 +70,14 @@ extern "C" bool WouldIndexedResourceHandleWrap(IndexedResourceHandle const * han
 
 extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResourceHandle * handle)
 {
-    IndexedResourceUpdateFlag result = static_cast<IndexedResourceUpdateFlag>(0);
+    u32 result = INDEXED_RESOURCE_UNCHANGED;
     if (handle->initialized != 0)
     {
         result = INDEXED_RESOURCE_GROUP_CHANGED;
         handle->initialized = 0;
     }
-    i32 delta = handle->scroll_delta;
-    i32 remaining = handle->metric_scaled;
+    i32 delta = handle->playback_step_q8;
+    i32 remaining = handle->remaining_frames_q8;
     if (delta != 0 && remaining != 0)
     {
         remaining -= delta < 0 ? -delta : delta;
@@ -86,8 +86,7 @@ extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResour
             u32 index = handle->current_entry_index;
             IndexedResourceResult const & entries = handle->resolved_resource;
             u16 previous_group = entries[index].group_index;
-            result = static_cast<IndexedResourceUpdateFlag>(
-                result | INDEXED_RESOURCE_ENTRY_ADVANCED);
+            result |= INDEXED_RESOURCE_ENTRY_ADVANCED;
             IndexedResourceEntry const * data;
             u32 count;
             // Cache both parts of the borrowed, nullable entry range before
@@ -107,8 +106,7 @@ extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResour
                     if (index >= count)
                     {
                         index = 0;
-                        result = static_cast<IndexedResourceUpdateFlag>(
-                            result | INDEXED_RESOURCE_WRAPPED);
+                        result |= INDEXED_RESOURCE_WRAPPED;
                     }
                 }
                 else
@@ -116,16 +114,15 @@ extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResour
                     if (index == 0)
                     {
                         index = count;
-                        result = static_cast<IndexedResourceUpdateFlag>(
-                            result | INDEXED_RESOURCE_WRAPPED);
+                        result |= INDEXED_RESOURCE_WRAPPED;
                     }
                     --index;
                 }
                 IndexedResourceEntry const & entry = data[index];
-                u16 metric = entry.metric;
-                if (metric != 0)
+                u16 duration_frames = entry.duration_frames;
+                if (duration_frames != 0)
                 {
-                    remaining += metric << 8;
+                    remaining += duration_frames << ANIMATION_FRAME_FRACTION_BITS;
                 }
                 else
                 {
@@ -135,11 +132,10 @@ extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResour
             } while (remaining <= 0);
             IndexedResourceEntry const & current = data[index];
             if (current.group_index != previous_group)
-                result = static_cast<IndexedResourceUpdateFlag>(
-                    result | INDEXED_RESOURCE_GROUP_CHANGED);
+                result |= INDEXED_RESOURCE_GROUP_CHANGED;
             handle->current_entry_index = index;
         }
-        handle->metric_scaled = remaining;
+        handle->remaining_frames_q8 = remaining;
     }
     IndexedResourceUpdateResult status;
     status.value = result;

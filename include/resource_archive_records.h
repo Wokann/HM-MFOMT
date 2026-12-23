@@ -25,7 +25,7 @@ struct IndexedResourceEntry
 {
     // Passed to the provider's GetGroupData slot by sprite consumers.
     u16 group_index;
-    u16 metric;
+    u16 duration_frames;
 };
 
 enum NavigationArrowId

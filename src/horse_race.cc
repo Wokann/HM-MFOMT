@@ -1773,26 +1773,26 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
             switch (entry)
             {
             case 0:
-                core->runner_sprite_1.resource.SetScrollDelta(384);
-                core->runner_effect_1.resource.SetScrollDelta(384);
+                core->runner_sprite_1.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
+                core->runner_effect_1.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 ResolveIndexedResourceHandle(&core->boost_overlay_1.resource, 0);
                 break;
             case 1:
-                core->runner_sprite_2.resource.SetScrollDelta(384);
-                core->runner_effect_2.resource.SetScrollDelta(384);
+                core->runner_sprite_2.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
+                core->runner_effect_2.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 ResolveIndexedResourceHandle(&core->boost_overlay_2.resource, 0);
                 break;
             case 2:
                 if (!core->player_competes_this_round)
-                    core->runner_sprite_3.resource.SetScrollDelta(384);
+                    core->runner_sprite_3.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 else
-                    core->player_runner_sprite.resource.SetScrollDelta(384);
-                core->runner_effect_3.resource.SetScrollDelta(384);
+                    core->player_runner_sprite.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
+                core->runner_effect_3.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 ResolveIndexedResourceHandle(&core->boost_overlay_3.resource, 0);
                 break;
             case 3:
-                core->runner_sprite_4.resource.SetScrollDelta(384);
-                core->runner_effect_4.resource.SetScrollDelta(384);
+                core->runner_sprite_4.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
+                core->runner_effect_4.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 ResolveIndexedResourceHandle(&core->boost_overlay_4.resource, 0);
                 break;
             }
@@ -1832,23 +1832,23 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                 switch (entry)
                 {
                 case 0:
-                    core->runner_sprite_1.resource.SetScrollDelta(256);
-                    core->runner_effect_1.resource.SetScrollDelta(256);
+                    core->runner_sprite_1.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
+                    core->runner_effect_1.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     break;
                 case 1:
-                    core->runner_sprite_2.resource.SetScrollDelta(256);
-                    core->runner_effect_2.resource.SetScrollDelta(256);
+                    core->runner_sprite_2.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
+                    core->runner_effect_2.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     break;
                 case 2:
                     if (!core->player_competes_this_round)
-                        core->runner_sprite_3.resource.SetScrollDelta(256);
+                        core->runner_sprite_3.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     else
-                        core->player_runner_sprite.resource.SetScrollDelta(256);
-                    core->runner_effect_3.resource.SetScrollDelta(256);
+                        core->player_runner_sprite.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
+                    core->runner_effect_3.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     break;
                 case 3:
-                    core->runner_sprite_4.resource.SetScrollDelta(256);
-                    core->runner_effect_4.resource.SetScrollDelta(256);
+                    core->runner_sprite_4.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
+                    core->runner_effect_4.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     break;
                 }
             }
@@ -1923,7 +1923,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                         continue;
                     }
                     ResolveIndexedResourceHandle(&sprite->resource, animation);
-                    sprite->resource.scroll_delta = 256;
+                    sprite->resource.playback_step_q8 = ANIMATION_STEP_NORMAL;
                 }
             }
             else if (core->player_competes_this_round == 1 && index == HORSE_RACE_PLAYER_RUNNER_INDEX)

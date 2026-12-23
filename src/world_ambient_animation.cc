@@ -4,12 +4,12 @@
 i16 GetWorldAmbientSpriteAnimationStep(WorldAmbientSprite const * self)
 {
     IndexedResourceHandle const * handle = &self->sprite.handle;
-    return handle->scroll_delta;
+    return handle->playback_step_q8;
 }
 
 void SetWorldAmbientSpriteAnimationStep(WorldAmbientSprite * self, i16 step)
 {
-    self->sprite.handle.SetScrollDelta(step);
+    self->sprite.handle.SetPlaybackStep(step);
 }
 
 bool WouldWorldAmbientSpriteAnimationWrap(WorldAmbientSprite const * self)
@@ -21,8 +21,8 @@ bool IsWorldAmbientSpriteAnimationPlaying(WorldAmbientSprite const * self)
 {
     IndexedResourceHandle const * handle = &self->sprite.handle;
     bool playing = false;
-    if (handle->metric_scaled != 0)
-        playing = handle->scroll_delta != 0;
+    if (handle->remaining_frames_q8 != 0)
+        playing = handle->playback_step_q8 != 0;
     return playing;
 }
 

@@ -191,7 +191,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     core->timer_sprite = InitializeMosaicSpriteOam(timer_x, 8, core->tiles.timer.GetTileIndex(), 2, 0,
                                                    ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
 
-    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
+    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->round_banner_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
     core->round_banner_parameters->x = 64;
@@ -202,7 +202,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
         core->tiles.round_banner, 3);
 
-    core->golden_swirl_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, 256);
+    core->golden_swirl_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->golden_swirl_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->golden_swirl_handle.Get(), 0);
     core->golden_swirl_parameters->x = 192;
@@ -220,9 +220,9 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
                              core->golden_swirl_group.palettes.GetData(), OBJ_PLTT_BANKS[4],
                              core->golden_swirl_group.palettes.GetByteCount());
 
-    core->feed_cursor_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->feed_cursor_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->feed_cursor_parameters = new IndexedResourceSpriteParameters;
-    core->feed_cursor_handle->SetScrollDelta(256);
+    core->feed_cursor_handle->SetPlaybackStep(ANIMATION_STEP_NORMAL);
     core->feed_cursor_parameters->x = core->feed_cursor_x;
     core->feed_cursor_parameters->y = 64;
     IndexedResourceSpriteParameters * const cursor_parameters = core->feed_cursor_parameters.Get();
@@ -231,7 +231,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     core->feed_cursor_parameters->priority = 1;
     core->feed_cursor_parameters->mosaic = 1;
 
-    IndexedResourceHandle * feed_graphic = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    IndexedResourceHandle * feed_graphic = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->feed_marker_handle = feed_graphic;
     ResolveIndexedResourceHandle(feed_graphic, ANIMATION_SHADOW_SMALL_ANIMAL);
     core->feed_marker_group = core->feed_marker_handle->GetGroupData();
@@ -271,7 +271,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     AnimalCareSpritePosition sprite_layout[5];
     memcpy(sprite_layout, gAnimalCareInitialFeedPositions, sizeof(sprite_layout));
     for (i = 0; i < 5; ++i) {
-        IndexedResourceHandle * handle = new IndexedResourceHandle(core->feed_archive.Get(), 0, 256);
+        IndexedResourceHandle * handle = new IndexedResourceHandle(core->feed_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->feed_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
         core->feed_parameters[i] = replacement;
@@ -285,11 +285,11 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     }
 
     for (i = 0; i < 5; ++i) {
-        IndexedResourceHandle * handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+        IndexedResourceHandle * handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->chicken_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
         core->chicken_parameters[i] = replacement;
-        core->chicken_handles[i]->SetScrollDelta(256);
+        core->chicken_handles[i]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
         core->chicken_parameters[i]->x = slot_positions[i];
         core->chicken_parameters[i]->y = core->chicken_y[i];
         IndexedResourceSpriteParameters * const chicken = core->chicken_parameters[i].Get();
@@ -301,7 +301,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
 
     for (i = 0; i < 5; ++i) {
         IndexedResourceHandle * handle =
-            new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, 256);
+            new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->emotion_bubble_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
         core->emotion_bubble_parameters[i] = replacement;
@@ -575,19 +575,19 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
 
 extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 {
-    core->feed_cursor_handle->SetScrollDelta(0);
+    core->feed_cursor_handle->SetPlaybackStep(0);
     for (i32 i = 0; i < 5; ++i) {
-        core->chicken_handles[i]->SetScrollDelta(0);
-        core->emotion_bubble_handles[i]->SetScrollDelta(0);
+        core->chicken_handles[i]->SetPlaybackStep(0);
+        core->emotion_bubble_handles[i]->SetPlaybackStep(0);
     }
 }
 
 extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 {
-    core->feed_cursor_handle->SetScrollDelta(0x100);
+    core->feed_cursor_handle->SetPlaybackStep(0x100);
     for (i32 i = 0; i < 5; ++i) {
-        core->chicken_handles[i]->SetScrollDelta(0x100);
-        core->emotion_bubble_handles[i]->SetScrollDelta(0x100);
+        core->chicken_handles[i]->SetPlaybackStep(0x100);
+        core->emotion_bubble_handles[i]->SetPlaybackStep(0x100);
     }
 }
 
@@ -1331,7 +1331,7 @@ extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core)
         core->chicken_graphics_dirty[i] = 1;
     }
     IndexedResourceHandle * handle = new IndexedResourceHandle(
-        core->pause_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+        core->pause_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
     core->round_banner_group = core->round_banner_handle->GetGroupData();
@@ -1474,7 +1474,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         }
     }
 
-    IndexedResourceHandle * feed_icon = new IndexedResourceHandle(core->feed_archive.Get(), 0, 256);
+    IndexedResourceHandle * feed_icon = new IndexedResourceHandle(core->feed_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->feed_icon_handle = feed_icon;
     IndexedResourceSpriteParameters * feed_parameters = new IndexedResourceSpriteParameters;
     core->feed_icon_parameters = feed_parameters;
@@ -1507,7 +1507,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     }
 
     IndexedResourceHandle * mistake_icon =
-        new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, 256);
+        new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->mistake_icon_handle = mistake_icon;
     IndexedResourceSpriteParameters * mistake_parameters = new IndexedResourceSpriteParameters;
     core->mistake_icon_parameters = mistake_parameters;
@@ -1541,11 +1541,11 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
 
     if (core->score < core->target_score) {
         IndexedResourceHandle * reaction =
-            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, 256);
+            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->reaction_handle = reaction;
     } else {
         IndexedResourceHandle * reaction =
-            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, 256);
+            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->reaction_handle = reaction;
         core->succeeded = true;
     }

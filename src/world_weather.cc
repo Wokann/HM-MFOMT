@@ -43,17 +43,17 @@ GameSceneWeatherEffect::GameSceneWeatherEffect(GameObject * source,
     }
     u32 frames = 0;
     for (u32 index = 0; index < resource_count; ++index)
-        frames += entries[index].metric;
+        frames += entries[index].duration_frames;
     i32 camera_x = source->GetCameraX();
     i32 camera_y = source->GetCameraY();
     for (u32 index = 0; index < count; ++index) {
         IndexedResourceHandle animation(archive, 0, 0x100);
         u32 phase = frames != 0 ? rand() % frames : 0;
         if (phase != 0) {
-            i32 delta = animation.scroll_delta;
-            animation.scroll_delta = phase << 8;
+            i32 delta = animation.playback_step_q8;
+            animation.playback_step_q8 = phase << ANIMATION_FRAME_FRACTION_BITS;
             UpdateIndexedResourceHandle(&animation);
-            animation.scroll_delta = delta;
+            animation.playback_step_q8 = delta;
         }
         WorldWeatherParticle particle(animation, camera_x, camera_y);
         AppendWeatherRecord(particles, particle);
@@ -168,9 +168,9 @@ void WorldWeatherParticle::ResetPosition(i32 camera_x, i32 camera_y)
 {
     x_q16 = (camera_x + rand() % 240) << 16;
     y_q16 = (camera_y + rand() % 160) << 16;
-    animation.scroll_delta = rand();
-    animation.scroll_delta &= 0x90;
-    animation.scroll_delta += 0x60;
+    animation.playback_step_q8 = rand();
+    animation.playback_step_q8 &= 0x90;
+    animation.playback_step_q8 += 0x60;
 }
 
 // Q16.16 particle steps: two alternating directions for snow and rain.

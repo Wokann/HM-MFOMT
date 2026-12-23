@@ -210,7 +210,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->timer_sprite = InitializeMosaicSpriteOam(timer_x, 8,
         core->tiles.timer.GetTileIndex(), 2, 0, ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
 
-    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
+    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->round_banner_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
     core->round_banner_parameters->x = 64;
@@ -222,7 +222,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
         core->tiles.round_banner, 3);
 
-    core->sprite_578_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, 256);
+    core->sprite_578_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->sprite_578_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->sprite_578_handle.Get(), 0);
     core->sprite_578_parameters->x = 192;
@@ -234,7 +234,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->sprite_578_group = core->sprite_578_handle->GetGroupData();
     UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_578_group, core->tiles.golden_swirl, 7);
 
-    core->sprite_728_handle = new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, 256);
+    core->sprite_728_handle = new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->sprite_728_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->sprite_728_handle.Get(), 6);
     core->sprite_728_parameters->tile_offset = core->tiles.emotion_bubble.GetTileIndex();
@@ -243,7 +243,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->sprite_728_group = core->sprite_728_handle->GetGroupData();
     UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_728_group, core->tiles.emotion_bubble, 8);
 
-    core->sprite_5A0_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->sprite_5A0_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     IndexedResourceSpriteParameters * actor = new IndexedResourceSpriteParameters;
     core->sprite_5A0_parameters = actor;
     actor->x = core->sprite_x;
@@ -253,7 +253,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->sprite_5A0_parameters->priority = 1;
     core->sprite_5A0_parameters->mosaic = 1;
 
-    core->actor_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->actor_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->actor_shadow_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->actor_shadow_handle.Get(), ANIMATION_SHADOW_SMALL_ANIMAL);
     core->actor_shadow_parameters->tile_offset = core->tiles.actor_shadow.GetTileIndex();
@@ -263,7 +263,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->actor_shadow_group = core->actor_shadow_handle->GetGroupData();
     UPLOAD_MINIGAME_GROUP(&core->state, core->actor_shadow_group, core->tiles.actor_shadow, 10);
 
-    core->sprite_5F0_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->sprite_5F0_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->sprite_5F0_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->sprite_5F0_handle.Get(),
         ANIMATION_STAID_WORK_EFFECT + core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE);
@@ -274,7 +274,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->sprite_5F0_parameters->priority = 1;
     core->sprite_5F0_parameters->mosaic = 1;
 
-    IndexedResourceHandle * foreground_cells = new IndexedResourceHandle(core->seedling_archive.Get(), 0, 256);
+    IndexedResourceHandle * foreground_cells = new IndexedResourceHandle(core->seedling_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->sprites_6A0_handle = foreground_cells;
     ResolveIndexedResourceHandle(foreground_cells, 0);
     for (row = 0; row < HarvestSpriteWateringCore::GRID_WIDTH; ++row) {
@@ -295,7 +295,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
         UPLOAD_MINIGAME_GROUP(&core->state, core->sprites_6A0_group, *row_tiles, 5);
     }
 
-    IndexedResourceHandle * background_cells = new IndexedResourceHandle(core->soil_tile_archive.Get(), 0, 256);
+    IndexedResourceHandle * background_cells = new IndexedResourceHandle(core->soil_tile_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->sprites_618_handle = background_cells;
     ResolveIndexedResourceHandle(background_cells, 0);
     for (row = 0; row < HarvestSpriteWateringCore::GRID_WIDTH; ++row) {
@@ -358,7 +358,7 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
             IndexedResourceUpdateResult update = UpdateIndexedResourceHandle(core->sprite_728_handle.Get());
             if (update.flags.group_changed) {
                 if (update.flags.wrapped)
-                    core->sprite_728_handle->SetScrollDelta(0);
+                    core->sprite_728_handle->SetPlaybackStep(0);
                 core->sprite_728_group = core->sprite_728_handle->GetGroupData();
                 UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_728_group,
                     core->tiles.emotion_bubble, WATERING_EMOTION_PALETTE);
@@ -1188,7 +1188,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                             core->motion_state = core->watering_motion_state;
                             core->direction_changed = 1;
                             action_frame = 0;
-                            core->sprite_728_handle->SetScrollDelta(256);
+                            core->sprite_728_handle->SetPlaybackStep(ANIMATION_STEP_NORMAL);
                             ResolveIndexedResourceHandle(core->sprite_728_handle.Get(), 6);
                         }
                         break;
@@ -1461,7 +1461,7 @@ extern "C" void RunWateringMinigameRound(HarvestSpriteWateringCore * core)
 {
     i32 frame = 0;
     IndexedResourceHandle * handle = new IndexedResourceHandle(
-        core->pause_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+        core->pause_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
     core->round_banner_group = core->round_banner_handle->GetGroupData();
@@ -1506,9 +1506,9 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
     char text[3 * MENU_DIGIT_WIDTH + 1];
     i32 frame = 0;
     u32 reset = 0;
-    core->sprite_5F0_handle->scroll_delta = frame;
-    core->sprite_5A0_handle->scroll_delta = frame;
-    core->sprite_728_handle->scroll_delta = SPRITE_GAME_PLAYBACK_DELTA;
+    core->sprite_5F0_handle->playback_step_q8 = frame;
+    core->sprite_5A0_handle->playback_step_q8 = frame;
+    core->sprite_728_handle->playback_step_q8 = ANIMATION_STEP_NORMAL;
     ResolveIndexedResourceHandle(core->sprite_728_handle.Get(), 6);
     core->show_cell_effect = 0;
     core->motion_state = 3;
@@ -1523,7 +1523,7 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
                 core->phase = WATERING_DEMONSTRATION;
                 core->watering_order_broken = 0;
                 core->round_banner_handle = new IndexedResourceHandle(
-                    core->start_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+                    core->start_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
                 ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
                 core->round_banner_group = core->round_banner_handle->GetGroupData();
 
@@ -1574,11 +1574,11 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
         GetHardwareCommandList(&core->state)->Append(core->blend.object);
         {
             IndexedResourceHandle * shadow = core->sprite_5F0_handle.Get();
-            u32 delta = SPRITE_GAME_PLAYBACK_DELTA;
+            u32 delta = ANIMATION_STEP_NORMAL;
             i32 background = 0;
-            shadow->scroll_delta = delta;
-            core->sprite_5A0_handle->scroll_delta = delta;
-            core->sprite_728_handle->scroll_delta = delta;
+            shadow->playback_step_q8 = delta;
+            core->sprite_5A0_handle->playback_step_q8 = delta;
+            core->sprite_728_handle->playback_step_q8 = delta;
             core->seconds_remaining = WATERING_ROUND_SECONDS;
             FormatMenuDecimal(WATERING_ROUND_SECONDS, text, 0);
             core->timer_tiles.Clear();
@@ -1693,10 +1693,10 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
     i32 row;
     if (!core->succeeded)
         core->result_banner_handle =
-            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     else
         core->result_banner_handle =
-            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
 
     core->result_banner_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->result_banner_handle.Get(), 0);
@@ -1729,7 +1729,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
         }
     }
 
-    core->sprite_798_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+    core->sprite_798_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->sprite_798_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->sprite_798_handle.Get(),
         core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE + ANIMATION_STAID_WORK_EFFECT);
@@ -1747,7 +1747,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
     UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_798_group,
         core->tiles.result_actor, WATERING_RESULT_ACTOR_PALETTE);
 
-    core->sprite_7C0_handle = new IndexedResourceHandle(core->seedling_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+    core->sprite_7C0_handle = new IndexedResourceHandle(core->seedling_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     {
         IndexedResourceSpriteParameters * seedlings =
             new IndexedResourceSpriteParameters;
@@ -2006,7 +2006,7 @@ void HarvestSpriteWateringCore::UpdateMotion()
             miss_frame = 0;
             motion_state = watering_motion_state;
             direction_changed = 1;
-            sprite_728_handle->SetScrollDelta(256);
+            sprite_728_handle->SetPlaybackStep(ANIMATION_STEP_NORMAL);
             ResolveIndexedResourceHandle(sprite_728_handle.Get(), 6);
             if (keys.value & A_BUTTON)
                 input_enabled = 0;
@@ -2106,15 +2106,15 @@ void HarvestSpriteWateringCore::TogglePause()
         switch (animations_paused) {
         case SPRITE_GAME_RUNNING:
             animations_paused = SPRITE_GAME_PAUSED;
-            sprite_5F0_handle->SetScrollDelta(0);
-            sprite_5A0_handle->SetScrollDelta(0);
-            sprite_728_handle->SetScrollDelta(0);
+            sprite_5F0_handle->SetPlaybackStep(0);
+            sprite_5A0_handle->SetPlaybackStep(0);
+            sprite_728_handle->SetPlaybackStep(0);
             break;
         case SPRITE_GAME_PAUSED:
             animations_paused = SPRITE_GAME_RUNNING;
-            sprite_5F0_handle->SetScrollDelta(256);
-            sprite_5A0_handle->SetScrollDelta(256);
-            sprite_728_handle->SetScrollDelta(256);
+            sprite_5F0_handle->SetPlaybackStep(ANIMATION_STEP_NORMAL);
+            sprite_5A0_handle->SetPlaybackStep(ANIMATION_STEP_NORMAL);
+            sprite_728_handle->SetPlaybackStep(ANIMATION_STEP_NORMAL);
             break;
         }
     }

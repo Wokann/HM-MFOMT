@@ -184,7 +184,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     core->timer_sprite = InitializeMosaicSpriteOam(timer_x, 8,
         core->tiles.timer.GetTileIndex(), 2, 0, ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
 
-    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
+    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->round_banner_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
     core->round_banner_parameters->x = 64;
@@ -195,7 +195,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
         core->tiles.round_banner, 3);
 
-    core->golden_swirl_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, 256);
+    core->golden_swirl_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->golden_swirl_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->golden_swirl_handle.Get(), 0);
     core->golden_swirl_parameters->x = 192;
@@ -211,7 +211,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->golden_swirl_group.palettes.GetData(),
         OBJ_PLTT_BANKS[5], core->golden_swirl_group.palettes.GetByteCount());
 
-    core->emotion_bubble_handle = new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, 256);
+    core->emotion_bubble_handle = new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->emotion_bubble_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->emotion_bubble_handle.Get(), 0);
     core->emotion_bubble_parameters->x = 128;
@@ -225,7 +225,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->emotion_bubble_group.palettes.GetData(),
         OBJ_PLTT_BANKS[6], core->emotion_bubble_group.palettes.GetByteCount());
 
-    core->harvesting_sprite_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->harvesting_sprite_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     IndexedResourceSpriteParameters * actor = new IndexedResourceSpriteParameters;
     core->harvesting_sprite_parameters = actor;
     actor->x = 133;
@@ -235,7 +235,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     core->harvesting_sprite_parameters->priority = 1;
     core->harvesting_sprite_parameters->mosaic = 1;
 
-    core->actor_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->actor_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->actor_shadow_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->actor_shadow_handle.Get(), ANIMATION_SHADOW_SMALL_ANIMAL);
     IndexedResourceSpriteParameters * const actor_shadow_parameters = core->actor_shadow_parameters.Get();
@@ -777,7 +777,7 @@ extern "C" void RunHarvestingMinigameRound(HarvestSpriteHarvestingCore * core)
     countdown_frame = 0;
     u16 effect_x_q8 = HARVESTING_EFFECT_START_X * 256;
     IndexedResourceHandle * handle = new IndexedResourceHandle(
-        core->pause_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+        core->pause_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
     core->round_banner_group = core->round_banner_handle->GetGroupData();
@@ -911,7 +911,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
 
     {
         IndexedResourceHandle * handle =
-            new IndexedResourceHandle(core->common_sprite_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+            new IndexedResourceHandle(core->common_sprite_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->score_summary_decoration_handle = handle;
         ResolveIndexedResourceHandle(handle, HARVESTING_SUMMARY_SEQUENCE);
         IndexedResourceSpriteParameters * decoration = new IndexedResourceSpriteParameters();
@@ -971,10 +971,10 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
 
     if (core->score < core->target_score) {
         core->result_banner_handle =
-            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
     } else {
         core->result_banner_handle =
-            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
+            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->succeeded = true;
     }
     core->result_banner_parameters = new IndexedResourceSpriteParameters();
@@ -1236,11 +1236,11 @@ void HarvestSpriteHarvestingCore::TogglePause()
             break;
         case HARVESTING_RECOVERING:
             activity_state = HARVESTING_PAUSED_RECOVERY;
-            harvesting_sprite_handle->SetScrollDelta(0);
+            harvesting_sprite_handle->SetPlaybackStep(0);
             break;
         case HARVESTING_PAUSED_RECOVERY:
             activity_state = HARVESTING_RECOVERING;
-            harvesting_sprite_handle->SetScrollDelta(256);
+            harvesting_sprite_handle->SetPlaybackStep(ANIMATION_STEP_NORMAL);
             break;
         case HARVESTING_PAUSED_ACTIVE:
             activity_state = HARVESTING_ACTIVE;

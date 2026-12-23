@@ -375,7 +375,7 @@ void FarmMapScreenCore::AddLocationMarker(u32 map, i32 x, i32 y, u32 resource_en
             marker_y = 352;
 
         markers.PushBack<false>(MapMarker(marker_x, marker_y,
-            IndexedResourceHandle(&marker_archive, resource_entry, 256)));
+            IndexedResourceHandle(&marker_archive, resource_entry, ANIMATION_STEP_NORMAL)));
         break;
     }
     case MAP_FARMHOUSE:

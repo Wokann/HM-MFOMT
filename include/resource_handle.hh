@@ -52,11 +52,16 @@ struct IndexedResourceSpriteParameters
     }
 };
 
+enum {
+    ANIMATION_FRAME_FRACTION_BITS = 8,
+    ANIMATION_STEP_NORMAL = 1 << ANIMATION_FRAME_FRACTION_BITS,
+};
+
 struct IndexedResourceHandle
 {
-    IndexedResourceHandle(IndexedResourceProvider * resource, u32 index, i32 scroll_delta);
+    IndexedResourceHandle(IndexedResourceProvider * resource, u32 index, i32 playback_step_q8);
 
-    void SetScrollDelta(i16 delta) { scroll_delta = delta; }
+    void SetPlaybackStep(i16 step_q8) { playback_step_q8 = step_q8; }
     u16 CurrentGroupIndex() const { return resolved_resource[current_entry_index].group_index; }
     IndexedResourceGroupResult GetGroupData() const
     {
@@ -66,20 +71,21 @@ struct IndexedResourceHandle
     IndexedResourceProvider * resource;
     IndexedResourceResult resolved_resource;
     u16 current_entry_index;
-    u16 metric_scaled;
-    i16 scroll_delta;
+    u16 remaining_frames_q8;
+    i16 playback_step_q8;
     u8 initialized;
 };
 
 EXTERN_C
 
 // The first update reports GROUP_CHANGED and clears the initialized byte.
-// A zero metric stops traversal; the other bits describe the whole update,
+// A zero duration stops playback; the other bits describe the whole update,
 // including any boundary crossed while consuming more than one entry.
 // Traversal requires a nonempty resolved range and a valid current index;
 // inactive handles do not read entries.
 enum IndexedResourceUpdateFlag
 {
+    INDEXED_RESOURCE_UNCHANGED = 0,
     INDEXED_RESOURCE_ENTRY_ADVANCED = 1,
     INDEXED_RESOURCE_GROUP_CHANGED = 2,
     INDEXED_RESOURCE_WRAPPED = 4,

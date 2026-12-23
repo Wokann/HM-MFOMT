@@ -118,7 +118,7 @@ struct AActorEntity : public AEntity
     /* +20 */ u8 facing;
     /* +21 */ u8 obj_priority; // Low two bits select the default OBJ priority.
     /* +22 */ u16 anim_id;
-    /* +24 */ u16 animation_countdown; // Remaining animation-entry metric sum.
+    /* +24 */ u16 animation_countdown; // Remaining animation frames.
     /* +26 */ u16 animation_reload; // Reload value, truncated to the native halfword.
     /* +28 */ ActorAxisMotion motion;
 };
@@ -147,7 +147,7 @@ struct ScriptVisualEffectActor : AActorEntity {
 
 EXTERN_C
 
-// Sum the resolved animation's unscaled entry metrics; a null range is empty.
+// Sum the frame durations of the resolved animation. A null range is empty.
 u32 GetActorAnimationDuration(IndexedResourceProvider * resource, u32 index);
 u32 GetActorSpritePriorityMode(u32 map, u32 x, i32 y);
 // Native movement commands replace the previous command on their axis.
