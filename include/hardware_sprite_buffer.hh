@@ -5,9 +5,15 @@
 #include <string.h>
 
 // OAM field values, using the hardware names shared with pokeemerald.
+#define ST_OAM_AFFINE_NONE 0
+#define ST_OAM_AFFINE_NORMAL 1
+#define ST_OAM_AFFINE_HIDE 2
+#define ST_OAM_AFFINE_DOUBLE 3
 #define ST_OAM_OBJ_NORMAL 0
 #define ST_OAM_OBJ_BLEND 1
 #define ST_OAM_OBJ_WINDOW 2
+#define ST_OAM_4BPP 0
+#define ST_OAM_8BPP 1
 #define ST_OAM_SQUARE 0
 #define ST_OAM_H_RECTANGLE 1
 #define ST_OAM_V_RECTANGLE 2

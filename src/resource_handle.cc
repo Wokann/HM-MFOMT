@@ -191,14 +191,14 @@ extern "C" void DrawIndexedResourceSprites(
         i32 x = static_cast<i16>(sprite.x);
         i32 y = static_cast<i16>(sprite.y);
         u32 affine_mode = parameters->affine_mode;
-        if (affine_mode == 0)
+        if (affine_mode == ST_OAM_AFFINE_NONE)
         {
-            if (parameters->flips & 1)
+            if (parameters->flips & SPRITE_FLIP_HORIZONTAL)
             {
                 x = -(x + width);
                 sprite.horizontal_flip ^= 1;
             }
-            if (parameters->flips & 2)
+            if (parameters->flips & SPRITE_FLIP_VERTICAL)
             {
                 y = -(y + height);
                 sprite.vertical_flip ^= 1;
@@ -211,10 +211,10 @@ extern "C" void DrawIndexedResourceSprites(
             sprite.horizontal_flip = (index & 8) >> 3;
             sprite.vertical_flip = (index & 16) >> 4;
             HardwareSpriteOamSlot const * matrix_records =
-                &state->sprites[(index & 31) * 4];
+                &state->sprites[(index & OAM_MATRIX_INDEX_MASK) * 4];
             IndexedResourceSpriteMatrix matrix = ReadIndexedSpriteMatrix(matrix_records);
             TransformIndexedResourceSpritePosition(&x, &y, width, height, &matrix);
-            if (affine_mode == 3)
+            if (affine_mode == ST_OAM_AFFINE_DOUBLE)
             {
                 x -= width / 2;
                 y -= height / 2;
@@ -222,7 +222,7 @@ extern "C" void DrawIndexedResourceSprites(
         }
         x += parameters->x;
         y += parameters->y;
-        if (affine_mode == 0 &&
+        if (affine_mode == ST_OAM_AFFINE_NONE &&
             (x + width <= 0 || x > 239 || y + height <= 0 || y > 159))
             continue;
         sprite.y = y;

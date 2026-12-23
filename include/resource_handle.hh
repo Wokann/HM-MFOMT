@@ -3,6 +3,11 @@
 
 #include "resource_archive.hh"
 
+enum {
+    SPRITE_FLIP_HORIZONTAL = 1 << 0,
+    SPRITE_FLIP_VERTICAL = 1 << 1,
+};
+
 struct IndexedResourceSpriteMatrix
 {
     i16 pa;
@@ -29,7 +34,7 @@ struct IndexedResourceSpriteParameters
 
     IndexedResourceSpriteParameters()
         : x(0), y(0), palette_offset(0), tile_offset(0), priority(0),
-          object_mode(0), flips(0), affine_index(0), affine_mode(0), mosaic(0) {}
+          object_mode(ST_OAM_OBJ_NORMAL), flips(0), affine_index(0), affine_mode(ST_OAM_AFFINE_NONE), mosaic(0) {}
 
     // Keep the five halfword stores separate from the two supplied word modes on agbcp.
     IndexedResourceSpriteParameters(u32 object, u32 affine)

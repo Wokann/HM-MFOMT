@@ -2097,12 +2097,12 @@ void DrawFrisbeePaletteMappedSprites(FrisbeeCore * core, HardwareSpriteOamRecord
                 width = long_side;
             }
         }
-        if (parameters->flips & 1)
+        if (parameters->flips & SPRITE_FLIP_HORIZONTAL)
         {
             x = -(x + width);
             sprite.horizontal_flip ^= 1;
         }
-        if (parameters->flips & 2)
+        if (parameters->flips & SPRITE_FLIP_VERTICAL)
         {
             y = -(y + height);
             sprite.vertical_flip ^= 1;

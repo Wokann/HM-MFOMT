@@ -862,9 +862,9 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         parameters.palette_offset = 0;
         parameters.affine_index = 0;
         if (core->sprite_matrix.pa == 0x100 && core->sprite_matrix.pd == 0x100)
-            parameters.affine_mode = 0;
+            parameters.affine_mode = ST_OAM_AFFINE_NONE;
         else
-            parameters.affine_mode = 1;
+            parameters.affine_mode = ST_OAM_AFFINE_NORMAL;
         parameters.mosaic = 1;
 #if TITLE_HAS_SUBTITLE
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -878,7 +878,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     parameters.priority = 0;
     parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6C78);
     parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6C80);
-    parameters.affine_mode = 0;
+    parameters.affine_mode = ST_OAM_AFFINE_NONE;
     parameters.mosaic = 1;
     if (core->resources[0].flags.bits.group_changed < 0)
     {

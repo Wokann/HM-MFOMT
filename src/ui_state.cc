@@ -223,7 +223,7 @@ EC inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferStat
                 if (entry.state.HasHandle())
                     attributes.bits.tile_index = entry.state.GetTileIndex();
                 else
-                    attributes.bits.affine_mode = 2;
+                    attributes.bits.affine_mode = ST_OAM_AFFINE_HIDE;
                 // Keep the position and palette writes on a separate OAM slot for the original store order.
                 HardwareSpriteOamSlot sprite;
                 sprite = attributes;

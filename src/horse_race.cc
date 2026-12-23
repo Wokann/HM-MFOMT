@@ -1136,10 +1136,10 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     HardwareSpriteOamRecord attributes;
-    attributes.affine_mode = 0;
-    attributes.object_mode = 0;
+    attributes.affine_mode = ST_OAM_AFFINE_NONE;
+    attributes.object_mode = ST_OAM_OBJ_NORMAL;
     attributes.mosaic = 1;
-    attributes.color_mode = 0;
+    attributes.color_mode = ST_OAM_4BPP;
     attributes.shape = ST_OAM_SQUARE;
     attributes.affine_index_low = 0;
     attributes.horizontal_flip = 0;
@@ -1655,12 +1655,12 @@ extern "C" void DrawHorseRaceContestantSprites(HorseRaceCore * core,
                 width = longer;
             }
         }
-        if (parameters->flips & 1)
+        if (parameters->flips & SPRITE_FLIP_HORIZONTAL)
         {
             x = -(x + width);
             attributes.horizontal_flip ^= 1;
         }
-        if (parameters->flips & 2)
+        if (parameters->flips & SPRITE_FLIP_VERTICAL)
         {
             y = -(y + height);
             attributes.vertical_flip ^= 1;

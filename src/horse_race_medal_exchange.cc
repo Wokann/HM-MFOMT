@@ -550,22 +550,22 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         DrawIndexedResourceSprites(sprites, group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     HardwareSpriteOamRecord attributes;
-    attributes.affine_mode = 0;
-    attributes.object_mode = 0;
+    attributes.affine_mode = ST_OAM_AFFINE_NONE;
+    attributes.object_mode = ST_OAM_OBJ_NORMAL;
     attributes.mosaic = 1;
-    attributes.color_mode = 0;
+    attributes.color_mode = ST_OAM_4BPP;
 #if defined(REGION_JP)
-    attributes.shape = 0;
+    attributes.shape = ST_OAM_SQUARE;
 #elif defined(REGION_US)
-    attributes.shape = 2;
+    attributes.shape = ST_OAM_V_RECTANGLE;
 #endif
     attributes.affine_index_low = 0;
     attributes.horizontal_flip = 0;
     attributes.vertical_flip = 0;
 #if defined(REGION_JP)
-    attributes.size = 1;
+    attributes.size = ST_OAM_SIZE_1;
 #elif defined(REGION_US)
-    attributes.size = 0;
+    attributes.size = ST_OAM_SIZE_0;
 #endif
     attributes.palette_bank = static_cast<u16>(core->glyph_palette.GetIndex());
     attributes.affine_coefficient = 0;

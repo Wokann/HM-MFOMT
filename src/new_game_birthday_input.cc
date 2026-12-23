@@ -456,13 +456,13 @@ void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
     OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()][7] = RGB(31, 19, 0);
     FillHardwareDma3(0, &core->cursor_attributes, sizeof(core->cursor_attributes));
 #if defined(LANGUAGE_JP)
-    core->cursor_attributes.bits.size = 2;
-    core->cursor_attributes.bits.shape = 1;
+    core->cursor_attributes.bits.size = ST_OAM_SIZE_2;
+    core->cursor_attributes.bits.shape = ST_OAM_H_RECTANGLE;
 #elif defined(LANGUAGE_US)
-    core->cursor_attributes.bits.size = 1;
-    core->cursor_attributes.bits.shape = 0;
+    core->cursor_attributes.bits.size = ST_OAM_SIZE_1;
+    core->cursor_attributes.bits.shape = ST_OAM_SQUARE;
 #endif
-    core->cursor_attributes.bits.object_mode = 1;
+    core->cursor_attributes.bits.object_mode = ST_OAM_OBJ_BLEND;
     core->cursor_attributes.bits.tile.index = core->cursor_tiles.GetTileIndex();
     core->cursor_attributes.bits.tile.palette_bank = core->cursor_palette.GetIndex();
     core->cursor_attributes.bits.tile.priority = 3;
@@ -572,21 +572,21 @@ void AppendBirthdayInputGlyph(NewGameBirthdayInputCore * core, i32 x, i32 y,
 void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
 {
     HardwareSpriteOamRecord attributes;
-    attributes.affine_mode = 0;
-    attributes.object_mode = 0;
-    attributes.color_mode = 0;
+    attributes.affine_mode = ST_OAM_AFFINE_NONE;
+    attributes.object_mode = ST_OAM_OBJ_NORMAL;
+    attributes.color_mode = ST_OAM_4BPP;
 #if defined(REGION_JP)
-    attributes.shape = 0;
+    attributes.shape = ST_OAM_SQUARE;
 #elif defined(REGION_US)
-    attributes.shape = 2;
+    attributes.shape = ST_OAM_V_RECTANGLE;
 #endif
     attributes.affine_index_low = 0;
     attributes.horizontal_flip = 0;
     attributes.vertical_flip = 0;
 #if defined(REGION_JP)
-    attributes.size = 1;
+    attributes.size = ST_OAM_SIZE_1;
 #elif defined(REGION_US)
-    attributes.size = 0;
+    attributes.size = ST_OAM_SIZE_0;
 #endif
     attributes.palette_bank = static_cast<u16>(core->glyph_palette.GetIndex());
     attributes.affine_coefficient = 0;

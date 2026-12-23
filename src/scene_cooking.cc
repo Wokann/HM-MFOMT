@@ -1909,10 +1909,10 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     HardwareSpriteOamRecord title;
     HardwareSpriteOamRecord page;
-    title.affine_mode = 0;
+    title.affine_mode = ST_OAM_AFFINE_NONE;
     title.object_mode = ST_OAM_OBJ_NORMAL;
     title.mosaic = 1;
-    title.color_mode = 0;
+    title.color_mode = ST_OAM_4BPP;
     title.shape = MENU_TEXT_SHAPE;
     title.affine_index_low = 0;
     title.horizontal_flip = 0;
@@ -1927,10 +1927,10 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
         title.tile_index = core->label_tiles.GetTileIndex() + i * (MENU_TEXT_TILE_WIDTH * 2);
         GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
     }
-    page.affine_mode = 0;
+    page.affine_mode = ST_OAM_AFFINE_NONE;
     page.object_mode = ST_OAM_OBJ_NORMAL;
     page.mosaic = 1;
-    page.color_mode = 0;
+    page.color_mode = ST_OAM_4BPP;
     page.shape = ST_OAM_SQUARE;
     page.affine_index_low = 0;
     page.horizontal_flip = 0;
@@ -2125,10 +2125,10 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
     RenderCookingCursor(core);
     if (show_seasonings == 1) {
         HardwareSpriteOamRecord attributes;
-        attributes.affine_mode = 0;
+        attributes.affine_mode = ST_OAM_AFFINE_NONE;
         attributes.object_mode = ST_OAM_OBJ_NORMAL;
         attributes.mosaic = 1;
-        attributes.color_mode = 0;
+        attributes.color_mode = ST_OAM_4BPP;
         attributes.shape = MENU_TEXT_SHAPE;
         attributes.affine_index_low = 0;
         attributes.horizontal_flip = 0;
@@ -2360,10 +2360,10 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
         heading_offset = 24;
 #endif
     HardwareSpriteOamRecord title;
-    title.affine_mode = 0;
+    title.affine_mode = ST_OAM_AFFINE_NONE;
     title.object_mode = ST_OAM_OBJ_NORMAL;
     title.mosaic = 1;
-    title.color_mode = 0;
+    title.color_mode = ST_OAM_4BPP;
     title.shape = MENU_TEXT_SHAPE;
     title.affine_index_low = 0;
     title.horizontal_flip = 0;

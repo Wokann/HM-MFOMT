@@ -625,8 +625,8 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
         FillHardwareDma3(0, &names[i], sizeof(names[i]));
     for (i = 0; i < name_sprite_count; ++i) {
         HardwareSpriteOamRecord & part = names[i];
-        part.size = 2;
-        part.shape = 1;
+        part.size = ST_OAM_SIZE_2;
+        part.shape = ST_OAM_H_RECTANGLE;
         part.palette_bank = 0;
         part.tile_index = i * 8 + name_tile;
         part.mosaic = 1;
@@ -710,7 +710,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
         sprite->mosaic = 1;
 
         if (i == 0) {
-            chicken_icon_parameters[i]->flips = 1;
+            chicken_icon_parameters[i]->flips = SPRITE_FLIP_HORIZONTAL;
         }
         chicken_icon_groups[i] = chicken_icon_handle->GetGroupData();
         QueuePreviewTiles(GetHardwareDmaQueue(&state), chicken_icon_groups[i].tiles.GetData(),

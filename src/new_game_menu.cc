@@ -171,7 +171,7 @@ void SubmitNewGameMenuChoiceSprite(NewGameMenuCore * core, u32 row,
     attributes.bits.y += 8 + (row * 2 + 1) * 8;
     attributes.bits.x += core->choices[row] != 0 ? 192 : 128;
     if (row == NEW_GAME_ROW_SAVE_SLOT && core->active_row != NEW_GAME_ROW_SAVE_SLOT)
-        attributes.bits.affine_mode = 2;
+        attributes.bits.affine_mode = ST_OAM_AFFINE_HIDE;
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
         &core->state);

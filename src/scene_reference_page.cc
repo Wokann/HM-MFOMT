@@ -914,10 +914,10 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
     IndexedResourceSpriteParameters parameters;
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     HardwareSpriteOamRecord attributes;
-    attributes.affine_mode = 0;
-    attributes.object_mode = 0;
+    attributes.affine_mode = ST_OAM_AFFINE_NONE;
+    attributes.object_mode = ST_OAM_OBJ_NORMAL;
     attributes.mosaic = 1;
-    attributes.color_mode = 0;
+    attributes.color_mode = ST_OAM_4BPP;
     attributes.shape = MENU_TEXT_SHAPE;
     attributes.affine_index_low = 0;
     attributes.horizontal_flip = 0;

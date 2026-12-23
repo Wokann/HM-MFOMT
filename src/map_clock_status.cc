@@ -71,8 +71,8 @@ static inline void DrawHudTileBuffer(MapClockStatusHudTileBuffer & tiles,
         }
         HardwareSpriteOamRecord sprite = {};
         sprite.mosaic = 1;
-        sprite.shape = 1;
-        sprite.size = 2;
+        sprite.shape = ST_OAM_H_RECTANGLE;
+        sprite.size = ST_OAM_SIZE_2;
         sprite.y = y;
         sprite.x = x;
         sprite.tile_index = tile;
@@ -100,7 +100,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     DrawHudTileBuffer(state->time_tiles, draw_x + 32, draw_y, palette, buffer, queue);
     HardwareSpriteOamRecord base = {};
     base.mosaic = 1;
-    base.size = 1;
+    base.size = ST_OAM_SIZE_1;
     if (state->weather_tiles.HasHandle()) {
         u32 tile = state->weather_tiles.GetTileIndex();
         if (state->weather_tiles_dirty && !state->weather_tile_upload.IsQueued()) {
