@@ -1,6 +1,7 @@
 #include "config.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
+#include "constants/object_icons.h"
 #include "constants/portraits.h"
 #include "constants/songs.h"
 #include "constants/tools.h"
@@ -69,7 +70,7 @@ void BlacksmithShopResultSceneCore::DrawItems(u32 count)
                 break;
             }
             if (item.IsWrapped())
-                icon = GAME_MENU_ICON_WRAPPED_ITEM;
+                icon = ICON_WRAPPED_GIFT;
             right_panel->SetCellIcon(slot, &gCommonIndexedResourceArchive, icon, 1);
         }
     }
@@ -79,14 +80,14 @@ void BlacksmithShopResultSceneCore::DrawItems(u32 count)
     case HELD_ITEM_KIND_FOOD: {
         u16 icon = GetHeldFood(held_item).GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
-            icon = GAME_MENU_ICON_WRAPPED_ITEM;
+            icon = ICON_WRAPPED_GIFT;
         right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HELD_ITEM_KIND_ARTICLE: {
         u16 icon = held_item->GetArticle().GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
-            icon = GAME_MENU_ICON_WRAPPED_ITEM;
+            icon = ICON_WRAPPED_GIFT;
         right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
@@ -108,7 +109,7 @@ void BlacksmithShopResultSceneCore::DrawItems(u32 count)
         break;
     }
     case HELD_ITEM_KIND_BASKET:
-        right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
+        right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, ICON_BASKET, 1);
         break;
     case HELD_ITEM_KIND_ACTOR_GRAPHIC:
         break;

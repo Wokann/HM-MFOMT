@@ -1069,7 +1069,7 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
         if (!item.IsEmpty()) {
             u16 icon;
             if (item.IsWrapped())
-                icon = GAME_MENU_ICON_WRAPPED_ITEM;
+                icon = ICON_WRAPPED_GIFT;
             else if (item.GetKind() == RucksackItem::KIND_FOOD)
                 icon = item.GetFood().GetIconId();
             else

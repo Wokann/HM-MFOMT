@@ -35,11 +35,6 @@ protected:
     GameMenuPanel(HardwareLinkedList *);
 };
 
-enum GameMenuItemIconId {
-    GAME_MENU_ICON_BASKET       = 53,
-    GAME_MENU_ICON_WRAPPED_ITEM = 356,
-};
-
 // A menu icon borrows its archive data. The first word is the quantity
 // displayed as a decimal number when it exceeds one.
 struct GameMenuItemIcon {

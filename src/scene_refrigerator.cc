@@ -1,4 +1,5 @@
 #include "constants/animations.h"
+#include "constants/object_icons.h"
 #include "constants/songs.h"
 #include "game_menu_item_icon_ops.hh"
 #include "rucksack.hh"
@@ -35,7 +36,7 @@ void RefrigeratorSceneCore::DrawRucksackItems(u32 count)
                 break;
             }
             if (item.IsWrapped())
-                icon = GAME_MENU_ICON_WRAPPED_ITEM;
+                icon = ICON_WRAPPED_GIFT;
             left_panel->SetCellIcon(slot, &gCommonIndexedResourceArchive, icon, 1);
         }
     }
@@ -46,14 +47,14 @@ void RefrigeratorSceneCore::DrawRucksackItems(u32 count)
     case HELD_ITEM_KIND_FOOD: {
         icon = GetHeldFood(held_item).GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
-            icon = GAME_MENU_ICON_WRAPPED_ITEM;
+            icon = ICON_WRAPPED_GIFT;
         left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HELD_ITEM_KIND_ARTICLE: {
         icon = held_item->GetArticle().GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
-            icon = GAME_MENU_ICON_WRAPPED_ITEM;
+            icon = ICON_WRAPPED_GIFT;
         left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
@@ -75,7 +76,7 @@ void RefrigeratorSceneCore::DrawRucksackItems(u32 count)
         break;
     }
     case HELD_ITEM_KIND_BASKET:
-        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
+        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, ICON_BASKET, 1);
         break;
     case HELD_ITEM_KIND_ACTOR_GRAPHIC:
         break;
