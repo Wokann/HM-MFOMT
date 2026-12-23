@@ -4,7 +4,7 @@
 
 inline WorldAmbientSquirrel::WorldAmbientSquirrel(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0xA0A + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_SQUIRREL_IDLE + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -17,7 +17,7 @@ inline WorldAmbientSquirrel::WorldAmbientSquirrel(GameObject * world,
 
 inline WorldAmbientBee::WorldAmbientBee(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x10 + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_BEE + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -30,7 +30,7 @@ inline WorldAmbientBee::WorldAmbientBee(GameObject * world,
 
 inline WorldAmbientDragonfly::WorldAmbientDragonfly(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x3FF + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_DRAGONFLY + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -43,7 +43,7 @@ inline WorldAmbientDragonfly::WorldAmbientDragonfly(GameObject * world,
 
 inline WorldAmbientLadybug::WorldAmbientLadybug(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x836 + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_LADYBUG + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -56,7 +56,7 @@ inline WorldAmbientLadybug::WorldAmbientLadybug(GameObject * world,
 
 inline WorldAmbientWhiteButterfly::WorldAmbientWhiteButterfly(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x202 + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_WHITE_BUTTERFLY + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -70,7 +70,7 @@ inline WorldAmbientWhiteButterfly::WorldAmbientWhiteButterfly(GameObject * world
 
 inline WorldAmbientPerchingInsect::WorldAmbientPerchingInsect(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x2BB + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_PERCHING_INSECT_REST + state.direction, 1)
 {
     motion.direction = state.direction;
     next_perch_index = -1;
@@ -85,7 +85,7 @@ inline WorldAmbientPerchingInsect::WorldAmbientPerchingInsect(GameObject * world
 
 inline WorldAmbientMonkey::WorldAmbientMonkey(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x8B7 + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_MONKEY_MOVE + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -98,7 +98,7 @@ inline WorldAmbientMonkey::WorldAmbientMonkey(GameObject * world,
 
 inline WorldAmbientFox::WorldAmbientFox(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x680 + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_FOX_MOVE + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -111,7 +111,7 @@ inline WorldAmbientFox::WorldAmbientFox(GameObject * world,
 
 inline WorldAmbientRabbit::WorldAmbientRabbit(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x935 + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_RABBIT_MOVE + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -124,7 +124,7 @@ inline WorldAmbientRabbit::WorldAmbientRabbit(GameObject * world,
 
 inline WorldAmbientSnake::WorldAmbientSnake(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x9FD + state.direction, 1)
+    : WorldAmbientSprite(world, ANIMATION_SNAKE + state.direction, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -137,7 +137,7 @@ inline WorldAmbientSnake::WorldAmbientSnake(GameObject * world,
 
 inline WorldAmbientBlueInsect::WorldAmbientBlueInsect(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x939, 1)
+    : WorldAmbientSprite(world, ANIMATION_BLUE_INSECT, 1)
 {
     motion.direction = state.direction;
     motion.x = state.x;
@@ -150,7 +150,7 @@ inline WorldAmbientBlueInsect::WorldAmbientBlueInsect(GameObject * world,
 
 inline WorldAmbientBrownInsect::WorldAmbientBrownInsect(GameObject * world,
     WorldAmbientSavedState const & state)
-    : WorldAmbientSprite(world, 0x15, 0)
+    : WorldAmbientSprite(world, ANIMATION_BROWN_INSECT, 0)
 {
     motion.direction = state.direction;
     motion.x = state.x;

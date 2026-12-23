@@ -89,13 +89,13 @@ struct WorldAmbientSquirrel : WorldAmbientSprite {
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
             if (motion.state == 0) {
-                u32 index = 0xA0A + motion.direction;
+                u32 index = ANIMATION_SQUIRREL_IDLE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
                     animation = index;
                 }
             } else {
-                u32 index = 0xA0E + motion.direction;
+                u32 index = ANIMATION_SQUIRREL_MOVE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
                     animation = index;
@@ -127,7 +127,7 @@ struct WorldAmbientBee : WorldAmbientSprite {
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
-            u32 index = 0x10 + motion.direction;
+            u32 index = ANIMATION_BEE + motion.direction;
             if (animation != index) {
                 sprite.SetAnimation(index);
                 animation = index;
@@ -158,7 +158,7 @@ struct WorldAmbientDragonfly : WorldAmbientSprite {
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x4000)) {
-            u32 index = 0x3FF + motion.direction;
+            u32 index = ANIMATION_DRAGONFLY + motion.direction;
             if (animation != index) {
                 sprite.SetAnimation(index);
                 animation = index;
@@ -189,7 +189,7 @@ struct WorldAmbientLadybug : WorldAmbientSprite {
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x2000)) {
-            u32 index = 0x836 + motion.direction;
+            u32 index = ANIMATION_LADYBUG + motion.direction;
             if (animation != index) {
                 sprite.SetAnimation(index);
                 animation = index;
@@ -235,13 +235,13 @@ struct WorldAmbientWhiteButterfly : WorldAmbientSprite {
                 u32 index;
                 u32 direction = phase & 0xFF0;
                 if (direction == 0) {
-                    index = ANIMATION_ID_0517;
+                    index = ANIMATION_WHITE_BUTTERFLY_RIGHT;
                     if (animation != index) {
                         sprite.SetAnimation(index);
                         animation = index;
                     }
                 } else if (direction == 0x800) {
-                    index = ANIMATION_ID_0516;
+                    index = ANIMATION_WHITE_BUTTERFLY_LEFT;
                     if (animation != index) {
                         sprite.SetAnimation(index);
                         animation = index;
@@ -339,7 +339,7 @@ struct WorldAmbientPerchingInsect : WorldAmbientSprite {
                 velocity_y_q16 /= y_steps;
                 motion.direction_ticks = y_steps;
             }
-            ApplyWorldAmbientSpriteAnimation(this, 0x2C1);
+            ApplyWorldAmbientSpriteAnimation(this, ANIMATION_PERCHING_INSECT_FLIGHT);
             motion.state = 3;
             vertical_offset = 8;
         }
@@ -353,7 +353,7 @@ struct WorldAmbientPerchingInsect : WorldAmbientSprite {
                 motion.y_q16 = target.y_q16;
                 motion.state = 0;
                 vertical_offset = -8;
-                ApplyWorldAmbientSpriteAnimation(this, 0x2BC);
+                ApplyWorldAmbientSpriteAnimation(this, ANIMATION_PERCHING_INSECT_REST_UP);
             }
             break;
         }
@@ -396,13 +396,13 @@ struct WorldAmbientMonkey : WorldAmbientSprite {
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
             if (motion.state == 0) {
-                u32 index = 0x8B3 + motion.direction;
+                u32 index = ANIMATION_MONKEY_IDLE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
                     animation = index;
                 }
             } else {
-                u32 index = 0x8B7 + motion.direction;
+                u32 index = ANIMATION_MONKEY_MOVE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
                     animation = index;
@@ -435,13 +435,13 @@ struct WorldAmbientFox : WorldAmbientSprite {
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
             if (motion.state == 0) {
-                u32 index = 0x67C + motion.direction;
+                u32 index = ANIMATION_FOX_IDLE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
                     animation = index;
                 }
             } else {
-                u32 index = 0x680 + motion.direction;
+                u32 index = ANIMATION_FOX_MOVE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
                     animation = index;
@@ -492,7 +492,7 @@ struct WorldAmbientRabbit : WorldAmbientSprite {
                     motion.direction = SelectRetreatFacing(motion.x, motion.y,
                         player_x, player_y, bounds, old_direction);
                     if (old_direction != motion.direction || motion.state == 0) {
-                        u32 index = 0x935 + motion.direction;
+                        u32 index = ANIMATION_RABBIT_MOVE + motion.direction;
                         if (animation != index) {
                             sprite.SetAnimation(index);
                             animation = index;
@@ -505,13 +505,13 @@ struct WorldAmbientRabbit : WorldAmbientSprite {
         }
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
             if (motion.state == 0) {
-                u32 index = 0x931 + motion.direction;
+                u32 index = ANIMATION_RABBIT_IDLE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
                     animation = index;
                 }
             } else {
-                u32 index = 0x935 + motion.direction;
+                u32 index = ANIMATION_RABBIT_MOVE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
                     animation = index;
@@ -543,7 +543,7 @@ struct WorldAmbientSnake : WorldAmbientSprite {
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x10000)) {
-            u32 index = 0x9FD + motion.direction;
+            u32 index = ANIMATION_SNAKE + motion.direction;
             if (animation != index) {
                 sprite.SetAnimation(index);
                 animation = index;
