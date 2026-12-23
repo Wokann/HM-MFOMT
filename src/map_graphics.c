@@ -487,7 +487,7 @@ const u16 gFieldPlotBranchRenderVariants[] = {
     0xA331, 0xA332, 0xA333, 0xA334,
 };
 
-const u16 gUnk_FieldPlotRenderRecord_025[] = {
+const u16 gFieldPlotDecayedLumberRenderVariants[] = {
     0x93FF, 0x93FF, 0xA329, 0xA32A, 0xA32B, 0xA32C, 0xA3FF, 0xA3FF,
     0xA329, 0xA32A, 0xA32B, 0xA32C,
 };

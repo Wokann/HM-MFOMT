@@ -7,12 +7,14 @@
 #include "mfomt_scripts.h"
 
 FieldPlot::FieldPlot()
-    : soil_state(0), contents_type(0), contents_stage(0), growth_days(0), obstacle_durability(GetInitialObstacleDurability())
+    : soil_state(FIELD_SOIL_UNTILLED), contents_type(0), contents_stage(FIELD_STAGE_EMPTY),
+      growth_days(0), obstacle_durability(GetInitialObstacleDurability())
 {
 }
 
 FieldPlot::FieldPlot(u32 soil, u32 type, u32 stage)
-    : soil_state(soil), contents_type(type), contents_stage(stage), growth_days(0), obstacle_durability(GetInitialObstacleDurability())
+    : soil_state(soil), contents_type(type), contents_stage(stage),
+      growth_days(0), obstacle_durability(GetInitialObstacleDurability())
 {
 }
 
@@ -29,7 +31,7 @@ u32 FieldPlot::GetInitialObstacleDurability() const
 {
     u32 result = 1;
 
-    if (GetContentsStage() != 0)
+    if (GetContentsStage() != FIELD_STAGE_EMPTY)
     {
         switch (contents_type)
         {
@@ -37,24 +39,24 @@ u32 FieldPlot::GetInitialObstacleDurability() const
                 result = 6;
                 break;
 
-            case 0x1B:
-            case 0x1C:
-            case 0x1D:
-            case 0x1E:
+            case FIELD_PLOT_STUMP_TOP_LEFT:
+            case FIELD_PLOT_STUMP_TOP_RIGHT:
+            case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+            case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
                 result = 6;
                 break;
 
-            case 0x23:
-            case 0x24:
-            case 0x25:
-            case 0x26:
+            case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+            case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+            case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+            case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
                 result = 6;
                 break;
 
-            case 0x1F:
-            case 0x20:
-            case 0x21:
-            case 0x22:
+            case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+            case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+            case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+            case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
                 result = 3;
                 break;
         }
@@ -65,22 +67,22 @@ u32 FieldPlot::GetInitialObstacleDurability() const
 
 bool FieldPlot::IsTerrainBlocking() const
 {
-    int val = contents_stage;
+    int stage = contents_stage;
 
-    switch (val)
+    switch (stage)
     {
-        case 0:
-        case 1:
+        case FIELD_STAGE_EMPTY:
+        case FIELD_STAGE_SEEDED:
             return false;
 
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-            if (contents_type != 0x14)
+        case FIELD_STAGE_GROWING_1:
+        case FIELD_STAGE_GROWING_2:
+        case FIELD_STAGE_GROWING_3:
+        case FIELD_STAGE_MATURE:
+        case FIELD_STAGE_WITHERED:
+        case FIELD_STAGE_CUT_GRASS:
+        case FIELD_STAGE_OBJECT:
+            if (contents_type != FIELD_PLOT_PASTURE_GRASS)
                 return true;
 
             return false;
@@ -91,39 +93,39 @@ bool FieldPlot::IsTerrainBlocking() const
 
 i32 FieldPlot::GetInteractionScriptId() const
 {
-    int val = contents_stage;
+    int stage = contents_stage;
 
-    switch (val)
+    switch (stage)
     {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
+        case FIELD_STAGE_EMPTY:
+        case FIELD_STAGE_SEEDED:
+        case FIELD_STAGE_GROWING_1:
+        case FIELD_STAGE_GROWING_2:
+        case FIELD_STAGE_GROWING_3:
+        case FIELD_STAGE_MATURE:
+        case FIELD_STAGE_WITHERED:
+        case FIELD_STAGE_CUT_GRASS:
             return EventScript_None;
 
-        case 8:
+        case FIELD_STAGE_OBJECT:
             switch (contents_type)
             {
-                case 0x1B:
-                case 0x1C:
-                case 0x1D:
-                case 0x1E:
+                case FIELD_PLOT_STUMP_TOP_LEFT:
+                case FIELD_PLOT_STUMP_TOP_RIGHT:
+                case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+                case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
                     return EventScript_1040_LocationInteraction_InspectUncuttableStump;
 
-                case 0x23:
-                case 0x24:
-                case 0x25:
-                case 0x26:
+                case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+                case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+                case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+                case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
                     return EventScript_1039_LocationInteraction_InspectUnbreakableStone;
 
-                case 0x1F:
-                case 0x20:
-                case 0x21:
-                case 0x22:
+                case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+                case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+                case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+                case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
                     return EventScript_1038_LocationInteraction_InspectLargeStoneRequiresHigherHammerLevel;
             }
 
@@ -144,9 +146,9 @@ void FieldPlot::SetContents(int type, int stage)
     contents_stage = stage;
     obstacle_durability = GetInitialObstacleDurability();
 
-    if (stage == 8 && GetSoilState() != 3)
+    if (stage == FIELD_STAGE_OBJECT && GetSoilState() != FIELD_SOIL_SNOW_COVERED)
     {
-        soil_state = 0;
+        soil_state = FIELD_SOIL_UNTILLED;
     }
 }
 
@@ -156,12 +158,12 @@ u32 FieldPlot::TillSoil(bool sunny)
 
     u32 soil = GetSoilState();
 
-    if (soil == 0)
+    if (soil == FIELD_SOIL_UNTILLED)
     {
-        if (GetContentsStage() == 0)
+        if (GetContentsStage() == FIELD_STAGE_EMPTY)
         {
-            soil_state = sunny ? 1 : 2;
-            contents_stage = 0;
+            soil_state = sunny ? FIELD_SOIL_TILLED : FIELD_SOIL_WATERED;
+            contents_stage = FIELD_STAGE_EMPTY;
             result = 1;
         }
 
@@ -183,22 +185,22 @@ u32 FieldPlot::TillSoil(bool sunny)
             }
         }
     }
-    else if (soil == 1 || soil == 2)
+    else if (soil == FIELD_SOIL_TILLED || soil == FIELD_SOIL_WATERED)
     {
         switch (GetContentsStage())
         {
-            case 1:
-                contents_stage = 0;
+            case FIELD_STAGE_SEEDED:
+                contents_stage = FIELD_STAGE_EMPTY;
                 result = 1;
                 break;
 
-            case 7:
-                soil_state = sunny ? 1 : 2;
-                contents_stage = 0;
+            case FIELD_STAGE_CUT_GRASS:
+                soil_state = sunny ? FIELD_SOIL_TILLED : FIELD_SOIL_WATERED;
+                contents_stage = FIELD_STAGE_EMPTY;
                 result = 1;
                 break;
 
-            case 8:
+            case FIELD_STAGE_OBJECT:
                 result = 0;
                 break;
         }
@@ -209,12 +211,12 @@ u32 FieldPlot::TillSoil(bool sunny)
 
 u32 FieldPlot::HitWithHammer(int power)
 {
-    if (GetContentsStage() == 0)
+    if (GetContentsStage() == FIELD_STAGE_EMPTY)
     {
         u32 soil = GetSoilState();
 
-        if (soil == 1 || soil == 2)
-            soil_state = 0;
+        if (soil == FIELD_SOIL_TILLED || soil == FIELD_SOIL_WATERED)
+            soil_state = FIELD_SOIL_UNTILLED;
 
         return 1;
     }
@@ -226,7 +228,7 @@ u32 FieldPlot::HitWithHammer(int power)
         default:
             return 0;
 
-        case 0x16:
+        case FIELD_PLOT_STONE:
             required_power = 0;
             break_result = 3;
             break;
@@ -246,18 +248,18 @@ u32 FieldPlot::HitWithHammer(int power)
             break_result = 4;
             break;
 
-        case 0x1F:
-        case 0x20:
-        case 0x21:
-        case 0x22:
+        case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+        case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+        case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+        case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
             required_power = 1;
             break_result = 7;
             break;
 
-        case 0x23:
-        case 0x24:
-        case 0x25:
-        case 0x26:
+        case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+        case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+        case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+        case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
             required_power = 2;
             break_result = 8;
             break;
@@ -272,10 +274,10 @@ u32 FieldPlot::HitWithHammer(int power)
         if (power >= durability)
         {
             obstacle_durability = 0;
-            contents_stage = 0;
+            contents_stage = FIELD_STAGE_EMPTY;
 
-            if (GetSoilState() != 3)
-                soil_state = 0;
+            if (GetSoilState() != FIELD_SOIL_SNOW_COVERED)
+                soil_state = FIELD_SOIL_UNTILLED;
 
             return break_result;
         }
@@ -290,7 +292,7 @@ u32 FieldPlot::HitWithHammer(int power)
 
 u32 FieldPlot::HitWithAxe(int power)
 {
-    if (GetContentsStage() == 0)
+    if (GetContentsStage() == FIELD_STAGE_EMPTY)
         return 0;
 
     int required_power, break_result;
@@ -300,15 +302,15 @@ u32 FieldPlot::HitWithAxe(int power)
         default:
             return 0;
 
-        case 0x17:
+        case FIELD_PLOT_BRANCH:
             required_power = 0;
             break_result = 1;
             break;
 
-        case 0x1B:
-        case 0x1C:
-        case 0x1D:
-        case 0x1E:
+        case FIELD_PLOT_STUMP_TOP_LEFT:
+        case FIELD_PLOT_STUMP_TOP_RIGHT:
+        case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+        case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
             required_power = 1;
             break_result = 2;
             break;
@@ -323,10 +325,10 @@ u32 FieldPlot::HitWithAxe(int power)
         if (power >= durability)
         {
             obstacle_durability = 0;
-            contents_stage = 0;
+            contents_stage = FIELD_STAGE_EMPTY;
 
-            if (GetSoilState() != 3)
-                soil_state = 0;
+            if (GetSoilState() != FIELD_SOIL_SNOW_COVERED)
+                soil_state = FIELD_SOIL_UNTILLED;
 
             return break_result;
         }
@@ -341,33 +343,37 @@ u32 FieldPlot::HitWithAxe(int power)
 
 u32 FieldPlot::CutWithSickle()
 {
-    if (static_cast<int>(contents_stage) != 0)
+    if (static_cast<int>(contents_stage) != FIELD_STAGE_EMPTY)
     {
-        if (GetContentsType() == 0x14)
+        if (GetContentsType() == FIELD_PLOT_PASTURE_GRASS)
         {
-            if (static_cast<int>(contents_stage) == 5)
+            if (static_cast<int>(contents_stage) == FIELD_STAGE_MATURE)
             {
-                contents_stage = 7;
+                contents_stage = FIELD_STAGE_CUT_GRASS;
                 growth_days = 0;
                 return 1;
             }
         }
-        else if (GetContentsType() != 0x15)
+        else if (GetContentsType() != FIELD_PLOT_WEED)
         {
             u32 soil = GetSoilState();
 
-            if (soil == 1 || soil == 2)
+            if (soil == FIELD_SOIL_TILLED || soil == FIELD_SOIL_WATERED)
             {
-                if (static_cast<int>(contents_stage) == 6 || static_cast<int>(contents_stage) == 2 || static_cast<int>(contents_stage) == 3 || static_cast<int>(contents_stage) == 4 || static_cast<int>(contents_stage) == 5)
+                if (static_cast<int>(contents_stage) == FIELD_STAGE_WITHERED ||
+                    static_cast<int>(contents_stage) == FIELD_STAGE_GROWING_1 ||
+                    static_cast<int>(contents_stage) == FIELD_STAGE_GROWING_2 ||
+                    static_cast<int>(contents_stage) == FIELD_STAGE_GROWING_3 ||
+                    static_cast<int>(contents_stage) == FIELD_STAGE_MATURE)
                 {
-                    contents_stage = 0;
+                    contents_stage = FIELD_STAGE_EMPTY;
                     return 2;
                 }
             }
         }
         else
         {
-            contents_stage = 0;
+            contents_stage = FIELD_STAGE_EMPTY;
             return 2;
         }
     }
@@ -377,9 +383,9 @@ u32 FieldPlot::CutWithSickle()
 
 u32 FieldPlot::WaterSoil()
 {
-    if (GetSoilState() == 1)
+    if (GetSoilState() == FIELD_SOIL_TILLED)
     {
-        soil_state = 2;
+        soil_state = FIELD_SOIL_WATERED;
         return 1;
     }
 
@@ -390,11 +396,11 @@ void FieldPlot::PlantSeeds(int type)
 {
     u32 soil = GetSoilState();
 
-    if (soil == 1 || soil == 2)
+    if (soil == FIELD_SOIL_TILLED || soil == FIELD_SOIL_WATERED)
     {
-        if (GetContentsStage() == 0)
+        if (GetContentsStage() == FIELD_STAGE_EMPTY)
         {
-            contents_stage = 1;
+            contents_stage = FIELD_STAGE_SEEDED;
             contents_type = type;
             growth_days = 0;
         }
@@ -405,64 +411,64 @@ RucksackItem FieldPlot::PickUpContents()
 {
     switch (GetContentsStage())
     {
-        case 5:
+        case FIELD_STAGE_MATURE:
             switch (GetContentsType())
             {
-                case 0x2:
-                    contents_stage = 2;
+                case FIELD_PLOT_CUCUMBER:
+                    contents_stage = FIELD_STAGE_GROWING_1;
                     growth_days = 4;
                     break;
 
-                case 0x3:
-                    contents_stage = 3;
+                case FIELD_PLOT_STRAWBERRY:
+                    contents_stage = FIELD_STAGE_GROWING_2;
                     growth_days = 6;
                     break;
 
-                case 0x5:
-                    contents_stage = 4;
+                case FIELD_PLOT_TOMATO:
+                    contents_stage = FIELD_STAGE_GROWING_3;
                     growth_days = 6;
                     break;
 
-                case 0x6:
-                    contents_stage = 4;
+                case FIELD_PLOT_CORN:
+                    contents_stage = FIELD_STAGE_GROWING_3;
                     growth_days = 11;
                     break;
 
-                case 0x9:
-                    contents_stage = 4;
+                case FIELD_PLOT_PINEAPPLE:
+                    contents_stage = FIELD_STAGE_GROWING_3;
                     growth_days = 15;
                     break;
 
-                case 0xA:
-                    contents_stage = 3;
+                case FIELD_PLOT_EGGPLANT:
+                    contents_stage = FIELD_STAGE_GROWING_2;
                     growth_days = 6;
                     break;
 
-                case 0xC:
-                    contents_stage = 2;
+                case FIELD_PLOT_SWEET_POTATO:
+                    contents_stage = FIELD_STAGE_GROWING_1;
                     growth_days = 3;
                     break;
 
-                case 0xE:
-                    contents_stage = 4;
+                case FIELD_PLOT_GREEN_PEPPER:
+                    contents_stage = FIELD_STAGE_GROWING_3;
                     growth_days = 5;
                     break;
 
-                case 0x14:
+                case FIELD_PLOT_PASTURE_GRASS:
                     return RucksackItem();
 
                 default:
-                    contents_stage = 0;
+                    contents_stage = FIELD_STAGE_EMPTY;
                     growth_days = 0;
                     break;
             }
 
             break;
 
-        case 8:
+        case FIELD_STAGE_OBJECT:
             if (gFieldPlotTypeDefinitions[contents_type].result_item_id != 0xFF)
             {
-                contents_stage = 0;
+                contents_stage = FIELD_STAGE_EMPTY;
             }
 
             break;
@@ -476,7 +482,7 @@ RucksackItem FieldPlot::PickUpContents()
     if (id == 0xFF)
         return RucksackItem();
 
-    if (GetContentsType() < 0xF)
+    if (GetContentsType() < FIELD_PLOT_MOON_DROP)
         return RucksackItem(Food(id));
     else
         return RucksackItem(Article(id));
@@ -484,7 +490,7 @@ RucksackItem FieldPlot::PickUpContents()
 
 bool FieldPlot::CanPlaceArticle(Article const & article) const
 {
-    if (GetContentsStage() == 0)
+    if (GetContentsStage() == FIELD_STAGE_EMPTY)
     {
         switch (article.GetId())
         {
@@ -506,7 +512,7 @@ void FieldPlot::PlaceArticle(Article const & article)
         switch (article.GetId())
         {
             case ITEM_ARTICLE_STONES:
-                contents_type = 0x16;
+                contents_type = FIELD_PLOT_STONE;
                 break;
 
             case ITEM_ARTICLE_LUMBER:
@@ -518,17 +524,17 @@ void FieldPlot::PlaceArticle(Article const & article)
                 break;
 
             case ITEM_ARTICLE_BRANCHES:
-                contents_type = 0x17;
+                contents_type = FIELD_PLOT_BRANCH;
                 break;
 
             default:
                 return;
         }
 
-        contents_stage = 8;
+        contents_stage = FIELD_STAGE_OBJECT;
 
-        if (GetSoilState() != 3)
-            soil_state = 0;
+        if (GetSoilState() != FIELD_SOIL_SNOW_COVERED)
+            soil_state = FIELD_SOIL_UNTILLED;
 
         obstacle_durability = GetInitialObstacleDurability();
     }
@@ -536,22 +542,22 @@ void FieldPlot::PlaceArticle(Article const & article)
 
 bool FieldPlot::HasLargeObstacle() const
 {
-    if (GetContentsStage() != 0)
+    if (GetContentsStage() != FIELD_STAGE_EMPTY)
     {
         switch (GetContentsType())
         {
-            case 0x1B:
-            case 0x1C:
-            case 0x1D:
-            case 0x1E:
-            case 0x1F:
-            case 0x20:
-            case 0x21:
-            case 0x22:
-            case 0x23:
-            case 0x24:
-            case 0x25:
-            case 0x26:
+            case FIELD_PLOT_STUMP_TOP_LEFT:
+            case FIELD_PLOT_STUMP_TOP_RIGHT:
+            case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+            case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
+            case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+            case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+            case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+            case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
+            case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+            case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+            case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+            case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
                 return true;
 
             default:
@@ -564,84 +570,84 @@ bool FieldPlot::HasLargeObstacle() const
 
 void FieldPlot::DayUpdate(int weather, GameDate const & date)
 {
-    if (GetContentsStage() == 1)
+    if (GetContentsStage() == FIELD_STAGE_SEEDED)
     {
         switch (GetContentsType())
         {
-            case 0x00:
-            case 0x01:
-            case 0x02:
-            case 0x03:
-            case 0x04:
-            case 0x0F:
-            case 0x13:
-                if (date.season != 0)
-                    contents_stage = 0;
+            case FIELD_PLOT_TURNIP:
+            case FIELD_PLOT_POTATO:
+            case FIELD_PLOT_CUCUMBER:
+            case FIELD_PLOT_STRAWBERRY:
+            case FIELD_PLOT_CABBAGE:
+            case FIELD_PLOT_MOON_DROP:
+            case FIELD_PLOT_TOY_FLOWER:
+                if (date.season != SEASON_SPRING)
+                    contents_stage = FIELD_STAGE_EMPTY;
 
                 break;
 
-            case 0x05:
-            case 0x06:
-            case 0x07:
-            case 0x08:
-            case 0x09:
-            case 0x10:
-                if (date.season != 1)
-                    contents_stage = 0;
+            case FIELD_PLOT_TOMATO:
+            case FIELD_PLOT_CORN:
+            case FIELD_PLOT_ONION:
+            case FIELD_PLOT_PUMPKIN:
+            case FIELD_PLOT_PINEAPPLE:
+            case FIELD_PLOT_PINK_CAT:
+                if (date.season != SEASON_SUMMER)
+                    contents_stage = FIELD_STAGE_EMPTY;
 
                 break;
 
-            case 0x0A:
-            case 0x0B:
-            case 0x0C:
-            case 0x0D:
-            case 0x0E:
-            case 0x11:
-            case 0x12:
-                if (date.season != 2)
-                    contents_stage = 0;
+            case FIELD_PLOT_EGGPLANT:
+            case FIELD_PLOT_CARROT:
+            case FIELD_PLOT_SWEET_POTATO:
+            case FIELD_PLOT_SPINACH:
+            case FIELD_PLOT_GREEN_PEPPER:
+            case FIELD_PLOT_BLUE_MAGIC_GRASS:
+            case FIELD_PLOT_RED_MAGIC_GRASS:
+                if (date.season != SEASON_FALL)
+                    contents_stage = FIELD_STAGE_EMPTY;
 
                 break;
         }
     }
 
-    if (GetContentsStage() != 0)
+    if (GetContentsStage() != FIELD_STAGE_EMPTY)
     {
         switch (GetContentsType())
         {
-            case 0x00:
-            case 0x01:
-            case 0x02:
-            case 0x03:
-            case 0x04:
-            case 0x0F:
-            case 0x13:
-            case 0x05:
-            case 0x06:
-            case 0x07:
-            case 0x08:
-            case 0x09:
-            case 0x10:
-            case 0x0A:
-            case 0x0B:
-            case 0x0C:
-            case 0x0D:
-            case 0x0E:
-            case 0x11:
-            case 0x12:
+            case FIELD_PLOT_TURNIP:
+            case FIELD_PLOT_POTATO:
+            case FIELD_PLOT_CUCUMBER:
+            case FIELD_PLOT_STRAWBERRY:
+            case FIELD_PLOT_CABBAGE:
+            case FIELD_PLOT_MOON_DROP:
+            case FIELD_PLOT_TOY_FLOWER:
+            case FIELD_PLOT_TOMATO:
+            case FIELD_PLOT_CORN:
+            case FIELD_PLOT_ONION:
+            case FIELD_PLOT_PUMPKIN:
+            case FIELD_PLOT_PINEAPPLE:
+            case FIELD_PLOT_PINK_CAT:
+            case FIELD_PLOT_EGGPLANT:
+            case FIELD_PLOT_CARROT:
+            case FIELD_PLOT_SWEET_POTATO:
+            case FIELD_PLOT_SPINACH:
+            case FIELD_PLOT_GREEN_PEPPER:
+            case FIELD_PLOT_BLUE_MAGIC_GRASS:
+            case FIELD_PLOT_RED_MAGIC_GRASS:
                 switch (GetContentsStage())
                 {
-                    case 4:
-                    case 3:
-                    case 2:
-                    case 1:
-                        if (GetSoilState() == 2)
+                    case FIELD_STAGE_GROWING_3:
+                    case FIELD_STAGE_GROWING_2:
+                    case FIELD_STAGE_GROWING_1:
+                    case FIELD_STAGE_SEEDED:
+                        if (GetSoilState() == FIELD_SOIL_WATERED)
                         {
                             growth_days = growth_days + 1;
 
-                            int r3 = GetContentsStage();
+                            int current_stage = GetContentsStage();
 
-                            if (r3 != gFieldPlotGrowthStageTransitions[contents_type][growth_days])
+                            if (current_stage != gFieldPlotGrowthStageTransitions[contents_type][growth_days])
                             {
                                 contents_stage = gFieldPlotGrowthStageTransitions[contents_type][growth_days];
                             }
@@ -649,23 +655,23 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
 
                         break;
 
-                    case 5:
+                    case FIELD_STAGE_MATURE:
                         break;
                 }
 
                 break;
 
-            case 0x14:
-                if (date.season != 3 && GetContentsStage() != 5)
+            case FIELD_PLOT_PASTURE_GRASS:
+                if (date.season != SEASON_WINTER && GetContentsStage() != FIELD_STAGE_MATURE)
                 {
                     growth_days = growth_days + 1;
 
-                    int r3 = GetContentsStage();
+                    int current_stage = GetContentsStage();
 
-                    if (r3 == 7)
-                        r3 = 1;
+                    if (current_stage == FIELD_STAGE_CUT_GRASS)
+                        current_stage = FIELD_STAGE_SEEDED;
 
-                    if (r3 != gFieldPlotGrowthStageTransitions[contents_type][growth_days])
+                    if (current_stage != gFieldPlotGrowthStageTransitions[contents_type][growth_days])
                     {
                         contents_stage = gFieldPlotGrowthStageTransitions[contents_type][growth_days];
                     }
@@ -673,42 +679,42 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
 
                 break;
 
-            case 0x15:
-            case 0x16:
-            case 0x17:
+            case FIELD_PLOT_WEED:
+            case FIELD_PLOT_STONE:
+            case FIELD_PLOT_BRANCH:
             case FIELD_PLOT_LUMBER:
             case FIELD_PLOT_DECAYED_LUMBER:
             case FIELD_PLOT_GOLDEN_LUMBER:
-            case 0x1B:
-            case 0x1C:
-            case 0x1D:
-            case 0x1E:
-            case 0x1F:
-            case 0x20:
-            case 0x21:
-            case 0x22:
-            case 0x23:
-            case 0x24:
-            case 0x25:
-            case 0x26:
+            case FIELD_PLOT_STUMP_TOP_LEFT:
+            case FIELD_PLOT_STUMP_TOP_RIGHT:
+            case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+            case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
+            case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+            case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+            case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+            case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
+            case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+            case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+            case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+            case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
                 break;
         }
     }
 
-    if (GetSoilState() == 2)
+    if (GetSoilState() == FIELD_SOIL_WATERED)
     {
-        soil_state = 1;
+        soil_state = FIELD_SOIL_TILLED;
     }
 
     FieldPlotWeatherRule const * weather_rule;
 
     switch (weather)
     {
-        case 0:
-        case 1:
-        case 2:
+        case WEATHER_SUNNY:
+        case WEATHER_RAIN:
+        case WEATHER_SNOW:
         default:
-            weather_rule = &gFieldPlotOrdinaryWeatherRules[date.season][weather == 0];
+            weather_rule = &gFieldPlotOrdinaryWeatherRules[date.season][weather == WEATHER_SUNNY];
             break;
 
         case WEATHER_TYPHOON:
@@ -720,55 +726,55 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
             break;
     }
 
-    if (GetContentsStage() != 0)
+    if (GetContentsStage() != FIELD_STAGE_EMPTY)
     {
-        if (GetContentsStage() == 1)
+        if (GetContentsStage() == FIELD_STAGE_SEEDED)
         {
-            u32 r1 = (rand() >> 3) & 0xFF;
+            u32 roll = (rand() >> 3) & 0xFF;
 
-            if (r1 < weather_rule->seed_loss_weight)
-                contents_stage = 0;
+            if (roll < weather_rule->seed_loss_weight)
+                contents_stage = FIELD_STAGE_EMPTY;
         }
         else if (GetContentsType() == FIELD_PLOT_LUMBER)
         {
-            u32 r1 = (rand() >> 3) & 0xFF;
+            u32 roll = (rand() >> 3) & 0xFF;
 
-            if (r1 < weather_rule->lumber_decay_weight)
+            if (roll < weather_rule->lumber_decay_weight)
                 SetContents(FIELD_PLOT_DECAYED_LUMBER, FIELD_STAGE_OBJECT);
         }
     }
-    else if (GetSoilState() == 0 || GetSoilState() == 3)
+    else if (GetSoilState() == FIELD_SOIL_UNTILLED || GetSoilState() == FIELD_SOIL_SNOW_COVERED)
     {
-        int r1 = (rand() >> 3) & 0xFF;
+        int roll = (rand() >> 3) & 0xFF;
 
-        if (r1 < weather_rule->bare_soil_weed_weight)
-            SetContents(0x15, 8);
-        else if (r1 < weather_rule->bare_soil_stone_weight + weather_rule->bare_soil_weed_weight)
-            SetContents(0x16, 8);
-        else if (r1 < weather_rule->bare_soil_branch_weight + weather_rule->bare_soil_stone_weight + weather_rule->bare_soil_weed_weight)
-            SetContents(0x17, 8);
+        if (roll < weather_rule->bare_soil_weed_weight)
+            SetContents(FIELD_PLOT_WEED, FIELD_STAGE_OBJECT);
+        else if (roll < weather_rule->bare_soil_stone_weight + weather_rule->bare_soil_weed_weight)
+            SetContents(FIELD_PLOT_STONE, FIELD_STAGE_OBJECT);
+        else if (roll < weather_rule->bare_soil_branch_weight + weather_rule->bare_soil_stone_weight + weather_rule->bare_soil_weed_weight)
+            SetContents(FIELD_PLOT_BRANCH, FIELD_STAGE_OBJECT);
     }
-    else if (GetSoilState() == 1)
+    else if (GetSoilState() == FIELD_SOIL_TILLED)
     {
-        int r1 = (rand() >> 3) & 0xFF;
+        int roll = (rand() >> 3) & 0xFF;
 
-        if (r1 < weather_rule->tilled_soil_revert_weight)
-            SetSoilState(0);
-        else if (r1 < weather_rule->tilled_soil_weed_weight + weather_rule->tilled_soil_revert_weight)
-            SetContents(0x15, 8);
-        else if (r1 < weather_rule->tilled_soil_stone_weight + weather_rule->tilled_soil_weed_weight + weather_rule->tilled_soil_revert_weight)
-            SetContents(0x16, 8);
+        if (roll < weather_rule->tilled_soil_revert_weight)
+            SetSoilState(FIELD_SOIL_UNTILLED);
+        else if (roll < weather_rule->tilled_soil_weed_weight + weather_rule->tilled_soil_revert_weight)
+            SetContents(FIELD_PLOT_WEED, FIELD_STAGE_OBJECT);
+        else if (roll < weather_rule->tilled_soil_stone_weight + weather_rule->tilled_soil_weed_weight + weather_rule->tilled_soil_revert_weight)
+            SetContents(FIELD_PLOT_STONE, FIELD_STAGE_OBJECT);
     }
 
-    if (weather == 0)
+    if (weather == WEATHER_SUNNY)
     {
-        if (GetSoilState() == 2)
-            SetSoilState(1);
+        if (GetSoilState() == FIELD_SOIL_WATERED)
+            SetSoilState(FIELD_SOIL_TILLED);
     }
     else
     {
-        if (GetSoilState() == 1)
-            SetSoilState(2);
+        if (GetSoilState() == FIELD_SOIL_TILLED)
+            SetSoilState(FIELD_SOIL_WATERED);
     }
 }
 
@@ -776,265 +782,265 @@ void FieldPlot::OnSeasonChange(Season season)
 {
     switch (season)
     {
-        case 0:
-            SetSoilState(0);
+        case SEASON_SPRING:
+            SetSoilState(FIELD_SOIL_UNTILLED);
 
-            if (GetContentsStage() != 0)
+            if (GetContentsStage() != FIELD_STAGE_EMPTY)
             {
                 switch (contents_type)
                 {
-                    case 0x14:
-                        contents_stage = 7;
-                        soil_state = 1;
+                    case FIELD_PLOT_PASTURE_GRASS:
+                        contents_stage = FIELD_STAGE_CUT_GRASS;
+                        soil_state = FIELD_SOIL_TILLED;
                         growth_days = 0;
                         break;
 
-                    case 0x00:
-                    case 0x01:
-                    case 0x02:
-                    case 0x03:
-                    case 0x04:
-                    case 0x05:
-                    case 0x06:
-                    case 0x07:
-                    case 0x08:
-                    case 0x09:
-                    case 0x0A:
-                    case 0x0B:
-                    case 0x0C:
-                    case 0x0D:
-                    case 0x0E:
-                    case 0x0F:
-                    case 0x10:
-                    case 0x11:
-                    case 0x12:
-                    case 0x13:
-                    case 0x15:
-                        contents_stage = 0;
+                    case FIELD_PLOT_TURNIP:
+                    case FIELD_PLOT_POTATO:
+                    case FIELD_PLOT_CUCUMBER:
+                    case FIELD_PLOT_STRAWBERRY:
+                    case FIELD_PLOT_CABBAGE:
+                    case FIELD_PLOT_TOMATO:
+                    case FIELD_PLOT_CORN:
+                    case FIELD_PLOT_ONION:
+                    case FIELD_PLOT_PUMPKIN:
+                    case FIELD_PLOT_PINEAPPLE:
+                    case FIELD_PLOT_EGGPLANT:
+                    case FIELD_PLOT_CARROT:
+                    case FIELD_PLOT_SWEET_POTATO:
+                    case FIELD_PLOT_SPINACH:
+                    case FIELD_PLOT_GREEN_PEPPER:
+                    case FIELD_PLOT_MOON_DROP:
+                    case FIELD_PLOT_PINK_CAT:
+                    case FIELD_PLOT_BLUE_MAGIC_GRASS:
+                    case FIELD_PLOT_RED_MAGIC_GRASS:
+                    case FIELD_PLOT_TOY_FLOWER:
+                    case FIELD_PLOT_WEED:
+                        contents_stage = FIELD_STAGE_EMPTY;
                         break;
 
-                    case 0x16:
-                    case 0x17:
+                    case FIELD_PLOT_STONE:
+                    case FIELD_PLOT_BRANCH:
                     case FIELD_PLOT_LUMBER:
                     case FIELD_PLOT_DECAYED_LUMBER:
                     case FIELD_PLOT_GOLDEN_LUMBER:
-                    case 0x1B:
-                    case 0x1C:
-                    case 0x1D:
-                    case 0x1E:
-                    case 0x1F:
-                    case 0x20:
-                    case 0x21:
-                    case 0x22:
-                    case 0x23:
-                    case 0x24:
-                    case 0x25:
-                    case 0x26:
+                    case FIELD_PLOT_STUMP_TOP_LEFT:
+                    case FIELD_PLOT_STUMP_TOP_RIGHT:
+                    case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+                    case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
+                    case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+                    case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+                    case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+                    case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
+                    case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+                    case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+                    case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+                    case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
                         break;
                 }
             }
 
-            if (soil_state == 0 && contents_stage == 0)
+            if (soil_state == FIELD_SOIL_UNTILLED && contents_stage == FIELD_STAGE_EMPTY)
             {
-                u32 r0 = (rand() >> 3) & 0xFF;
+                u32 roll = (rand() >> 3) & 0xFF;
 
-                if (r0 < 10)
-                    SetContents(0x15, 8);
+                if (roll < 10)
+                    SetContents(FIELD_PLOT_WEED, FIELD_STAGE_OBJECT);
             }
 
             break;
 
-        case 1:
-            if (GetContentsStage() != 0)
+        case SEASON_SUMMER:
+            if (GetContentsStage() != FIELD_STAGE_EMPTY)
             {
                 switch (contents_type)
                 {
-                    case 0x00:
-                    case 0x01:
-                    case 0x02:
-                    case 0x03:
-                    case 0x04:
-                    case 0x0F:
-                    case 0x13:
-                        if (GetContentsStage() == 1)
-                            contents_stage = 0;
+                    case FIELD_PLOT_TURNIP:
+                    case FIELD_PLOT_POTATO:
+                    case FIELD_PLOT_CUCUMBER:
+                    case FIELD_PLOT_STRAWBERRY:
+                    case FIELD_PLOT_CABBAGE:
+                    case FIELD_PLOT_MOON_DROP:
+                    case FIELD_PLOT_TOY_FLOWER:
+                        if (GetContentsStage() == FIELD_STAGE_SEEDED)
+                            contents_stage = FIELD_STAGE_EMPTY;
                         else
-                            contents_stage = 6;
+                            contents_stage = FIELD_STAGE_WITHERED;
 
-                        soil_state = 1;
+                        soil_state = FIELD_SOIL_TILLED;
 
                         break;
 
-                    case 0x05:
-                    case 0x06:
-                    case 0x07:
-                    case 0x08:
-                    case 0x09:
-                    case 0x0A:
-                    case 0x0B:
-                    case 0x0C:
-                    case 0x0D:
-                    case 0x0E:
-                    case 0x10:
-                    case 0x11:
-                    case 0x12:
-                        contents_stage = 0;
-                        soil_state = 1;
+                    case FIELD_PLOT_TOMATO:
+                    case FIELD_PLOT_CORN:
+                    case FIELD_PLOT_ONION:
+                    case FIELD_PLOT_PUMPKIN:
+                    case FIELD_PLOT_PINEAPPLE:
+                    case FIELD_PLOT_EGGPLANT:
+                    case FIELD_PLOT_CARROT:
+                    case FIELD_PLOT_SWEET_POTATO:
+                    case FIELD_PLOT_SPINACH:
+                    case FIELD_PLOT_GREEN_PEPPER:
+                    case FIELD_PLOT_PINK_CAT:
+                    case FIELD_PLOT_BLUE_MAGIC_GRASS:
+                    case FIELD_PLOT_RED_MAGIC_GRASS:
+                        contents_stage = FIELD_STAGE_EMPTY;
+                        soil_state = FIELD_SOIL_TILLED;
                         break;
 
-                    case 0x14:
-                    case 0x15:
-                    case 0x16:
-                    case 0x17:
+                    case FIELD_PLOT_PASTURE_GRASS:
+                    case FIELD_PLOT_WEED:
+                    case FIELD_PLOT_STONE:
+                    case FIELD_PLOT_BRANCH:
                     case FIELD_PLOT_LUMBER:
                     case FIELD_PLOT_DECAYED_LUMBER:
                     case FIELD_PLOT_GOLDEN_LUMBER:
-                    case 0x1B:
-                    case 0x1C:
-                    case 0x1D:
-                    case 0x1E:
-                    case 0x1F:
-                    case 0x20:
-                    case 0x21:
-                    case 0x22:
-                    case 0x23:
-                    case 0x24:
-                    case 0x25:
-                    case 0x26:
+                    case FIELD_PLOT_STUMP_TOP_LEFT:
+                    case FIELD_PLOT_STUMP_TOP_RIGHT:
+                    case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+                    case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
+                    case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+                    case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+                    case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+                    case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
+                    case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+                    case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+                    case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+                    case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
                         break;
                 }
             }
 
             break;
 
-        case 2:
-            if (GetContentsStage() != 0)
+        case SEASON_FALL:
+            if (GetContentsStage() != FIELD_STAGE_EMPTY)
             {
                 switch (contents_type)
                 {
-                    case 0x05:
-                    case 0x06:
-                    case 0x07:
-                    case 0x08:
-                    case 0x09:
-                    case 0x10:
-                        if (GetContentsStage() == 1)
-                            contents_stage = 0;
+                    case FIELD_PLOT_TOMATO:
+                    case FIELD_PLOT_CORN:
+                    case FIELD_PLOT_ONION:
+                    case FIELD_PLOT_PUMPKIN:
+                    case FIELD_PLOT_PINEAPPLE:
+                    case FIELD_PLOT_PINK_CAT:
+                        if (GetContentsStage() == FIELD_STAGE_SEEDED)
+                            contents_stage = FIELD_STAGE_EMPTY;
                         else
-                            contents_stage = 6;
+                            contents_stage = FIELD_STAGE_WITHERED;
 
-                        soil_state = 1;
+                        soil_state = FIELD_SOIL_TILLED;
                         break;
 
-                    case 0x00:
-                    case 0x01:
-                    case 0x02:
-                    case 0x03:
-                    case 0x04:
-                    case 0x0F:
-                    case 0x0A:
-                    case 0x0B:
-                    case 0x0C:
-                    case 0x0D:
-                    case 0x0E:
-                    case 0x11:
-                    case 0x12:
-                    case 0x13:
-                        contents_stage = 0;
-                        soil_state = 1;
+                    case FIELD_PLOT_TURNIP:
+                    case FIELD_PLOT_POTATO:
+                    case FIELD_PLOT_CUCUMBER:
+                    case FIELD_PLOT_STRAWBERRY:
+                    case FIELD_PLOT_CABBAGE:
+                    case FIELD_PLOT_MOON_DROP:
+                    case FIELD_PLOT_EGGPLANT:
+                    case FIELD_PLOT_CARROT:
+                    case FIELD_PLOT_SWEET_POTATO:
+                    case FIELD_PLOT_SPINACH:
+                    case FIELD_PLOT_GREEN_PEPPER:
+                    case FIELD_PLOT_BLUE_MAGIC_GRASS:
+                    case FIELD_PLOT_RED_MAGIC_GRASS:
+                    case FIELD_PLOT_TOY_FLOWER:
+                        contents_stage = FIELD_STAGE_EMPTY;
+                        soil_state = FIELD_SOIL_TILLED;
                         break;
 
-                    case 0x14:
-                    case 0x15:
-                    case 0x16:
-                    case 0x17:
+                    case FIELD_PLOT_PASTURE_GRASS:
+                    case FIELD_PLOT_WEED:
+                    case FIELD_PLOT_STONE:
+                    case FIELD_PLOT_BRANCH:
                     case FIELD_PLOT_LUMBER:
                     case FIELD_PLOT_DECAYED_LUMBER:
                     case FIELD_PLOT_GOLDEN_LUMBER:
-                    case 0x1B:
-                    case 0x1C:
-                    case 0x1D:
-                    case 0x1E:
-                    case 0x1F:
-                    case 0x20:
-                    case 0x21:
-                    case 0x22:
-                    case 0x23:
-                    case 0x24:
-                    case 0x25:
-                    case 0x26:
+                    case FIELD_PLOT_STUMP_TOP_LEFT:
+                    case FIELD_PLOT_STUMP_TOP_RIGHT:
+                    case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+                    case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
+                    case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+                    case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+                    case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+                    case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
+                    case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+                    case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+                    case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+                    case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
                         break;
                 }
             }
 
             break;
 
-        case 3:
-            soil_state = 3;
+        case SEASON_WINTER:
+            soil_state = FIELD_SOIL_SNOW_COVERED;
 
-            if (GetContentsStage() != 0)
+            if (GetContentsStage() != FIELD_STAGE_EMPTY)
             {
                 switch (contents_type)
                 {
-                    case 0x14:
-                        contents_stage = 7;
+                    case FIELD_PLOT_PASTURE_GRASS:
+                        contents_stage = FIELD_STAGE_CUT_GRASS;
                         growth_days = 0;
                         break;
 
-                        if (GetContentsStage() != 1)
+                        if (GetContentsStage() != FIELD_STAGE_SEEDED)
                         {
-                            contents_stage = 6;
-                            soil_state = 1;
+                            contents_stage = FIELD_STAGE_WITHERED;
+                            soil_state = FIELD_SOIL_TILLED;
                         }
                         else
                         {
-                            contents_stage = 0;
-                            soil_state = 1;
+                            contents_stage = FIELD_STAGE_EMPTY;
+                            soil_state = FIELD_SOIL_TILLED;
                         }
 
                         break;
 
-                    case 0x00:
-                    case 0x01:
-                    case 0x02:
-                    case 0x03:
-                    case 0x04:
-                    case 0x0F:
-                    case 0x05:
-                    case 0x06:
-                    case 0x07:
-                    case 0x08:
-                    case 0x09:
-                    case 0x0A:
-                    case 0x0B:
-                    case 0x0C:
-                    case 0x0D:
-                    case 0x0E:
-                    case 0x10:
-                    case 0x11:
-                    case 0x12:
-                    case 0x13:
-                    case 0x15:
-                        contents_stage = 0;
+                    case FIELD_PLOT_TURNIP:
+                    case FIELD_PLOT_POTATO:
+                    case FIELD_PLOT_CUCUMBER:
+                    case FIELD_PLOT_STRAWBERRY:
+                    case FIELD_PLOT_CABBAGE:
+                    case FIELD_PLOT_MOON_DROP:
+                    case FIELD_PLOT_TOMATO:
+                    case FIELD_PLOT_CORN:
+                    case FIELD_PLOT_ONION:
+                    case FIELD_PLOT_PUMPKIN:
+                    case FIELD_PLOT_PINEAPPLE:
+                    case FIELD_PLOT_EGGPLANT:
+                    case FIELD_PLOT_CARROT:
+                    case FIELD_PLOT_SWEET_POTATO:
+                    case FIELD_PLOT_SPINACH:
+                    case FIELD_PLOT_GREEN_PEPPER:
+                    case FIELD_PLOT_PINK_CAT:
+                    case FIELD_PLOT_BLUE_MAGIC_GRASS:
+                    case FIELD_PLOT_RED_MAGIC_GRASS:
+                    case FIELD_PLOT_TOY_FLOWER:
+                    case FIELD_PLOT_WEED:
+                        contents_stage = FIELD_STAGE_EMPTY;
                         break;
 
-                    case 0x16:
-                    case 0x17:
+                    case FIELD_PLOT_STONE:
+                    case FIELD_PLOT_BRANCH:
                     case FIELD_PLOT_LUMBER:
                     case FIELD_PLOT_DECAYED_LUMBER:
                     case FIELD_PLOT_GOLDEN_LUMBER:
-                    case 0x1B:
-                    case 0x1C:
-                    case 0x1D:
-                    case 0x1E:
-                    case 0x1F:
-                    case 0x20:
-                    case 0x21:
-                    case 0x22:
-                    case 0x23:
-                    case 0x24:
-                    case 0x25:
-                    case 0x26:
+                    case FIELD_PLOT_STUMP_TOP_LEFT:
+                    case FIELD_PLOT_STUMP_TOP_RIGHT:
+                    case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+                    case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
+                    case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+                    case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+                    case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+                    case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
+                    case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+                    case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+                    case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+                    case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
                         break;
                 }
             }
@@ -1057,7 +1063,7 @@ u16 const * FieldPlot::GetGroundTiles() const
         case FIELD_SOIL_WATERED:
             return gFieldPlotWateredGroundTiles;
 
-        case 3:
+        case FIELD_SOIL_SNOW_COVERED:
             return nullptr;
 
         default:
@@ -1080,28 +1086,28 @@ FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, 
     {
         switch (static_cast<int>(contents_stage))
         {
-            case 2:
-                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_2_variant_index;
+            case FIELD_STAGE_GROWING_1:
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].growing_1_variant_index;
                 break;
 
-            case 3:
-                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_3_variant_index;
+            case FIELD_STAGE_GROWING_2:
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].growing_2_variant_index;
                 break;
 
-            case 4:
-                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_4_variant_index;
+            case FIELD_STAGE_GROWING_3:
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].growing_3_variant_index;
                 break;
 
-            case 5:
-                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_5_variant_index;
+            case FIELD_STAGE_MATURE:
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].mature_variant_index;
                 break;
 
-            case 6:
-                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_6_variant_index;
+            case FIELD_STAGE_WITHERED:
+                variant_index = gFieldPlotTypeDefinitions[GetContentsType()].withered_variant_index;
                 break;
 
             case FIELD_STAGE_OBJECT:
-                if (GetSoilState() != 3)
+                if (GetSoilState() != FIELD_SOIL_SNOW_COVERED)
                     variant_index = 0;
                 else
                     variant_index = 1;
@@ -1109,7 +1115,7 @@ FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, 
                 break;
         }
     }
-    else if (static_cast<int>(contents_stage) == 0x07)
+    else if (static_cast<int>(contents_stage) == FIELD_STAGE_CUT_GRASS)
     {
         variant_index = 0x0C;
     }
@@ -1117,29 +1123,38 @@ FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, 
     {
         switch (static_cast<int>(contents_stage))
         {
-            case 0x03:
+            case FIELD_STAGE_GROWING_2:
                 variant_index = 0;
                 break;
 
-            case 0x04:
+            case FIELD_STAGE_GROWING_3:
                 variant_index = 4;
                 break;
 
-            case 0x05:
+            case FIELD_STAGE_MATURE:
                 variant_index = 8;
                 break;
         }
 
-        if ((below == nullptr || below->GetContentsType() != 0x14 || static_cast<int>(below->contents_stage) == 7 || static_cast<int>(below->contents_stage) < static_cast<int>(contents_stage)))
+        if ((below == nullptr ||
+            below->GetContentsType() != FIELD_PLOT_PASTURE_GRASS ||
+            static_cast<int>(below->contents_stage) == FIELD_STAGE_CUT_GRASS ||
+            static_cast<int>(below->contents_stage) < static_cast<int>(contents_stage)))
         {
-            if (!(above == nullptr || above->GetContentsType() != 0x14 || static_cast<int>(above->contents_stage) == 7 || static_cast<int>(above->contents_stage) < static_cast<int>(contents_stage)))
+            if (!(above == nullptr ||
+                above->GetContentsType() != FIELD_PLOT_PASTURE_GRASS ||
+                static_cast<int>(above->contents_stage) == FIELD_STAGE_CUT_GRASS ||
+                static_cast<int>(above->contents_stage) < static_cast<int>(contents_stage)))
             {
                 variant_index = variant_index + 1;
             }
         }
         else
         {
-            if (above == nullptr || above->GetContentsType() != 0x14 || static_cast<int>(above->contents_stage) == 7 || static_cast<int>(above->contents_stage) < static_cast<int>(contents_stage))
+            if (above == nullptr ||
+                above->GetContentsType() != FIELD_PLOT_PASTURE_GRASS ||
+                static_cast<int>(above->contents_stage) == FIELD_STAGE_CUT_GRASS ||
+                static_cast<int>(above->contents_stage) < static_cast<int>(contents_stage))
             {
                 variant_index = variant_index + 2;
             }

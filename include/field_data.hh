@@ -29,7 +29,7 @@ extern FieldPlotRenderData const gFieldPlotWeedRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotStoneRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotBranchRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotLumberRenderVariants[];
-extern FieldPlotRenderData const gUnk_FieldPlotRenderRecord_025[];
+extern FieldPlotRenderData const gFieldPlotDecayedLumberRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotGoldenLumberRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotStumpTopLeftRenderVariants[];
 extern FieldPlotRenderData const gFieldPlotStumpTopRightRenderVariants[];
@@ -47,11 +47,11 @@ extern FieldPlotRenderData const gFieldPlotHugeStoneBottomRightRenderVariants[];
 struct FieldPlotTypeDefinition
 {
     /* +00 */ FieldPlotRenderData const * render_variants;
-    /* +04 */ u8 state_2_variant_index;
-    /* +05 */ u8 state_3_variant_index;
-    /* +06 */ u8 state_4_variant_index;
-    /* +07 */ u8 state_5_variant_index;
-    /* +08 */ u8 state_6_variant_index;
+    /* +04 */ u8 growing_1_variant_index;
+    /* +05 */ u8 growing_2_variant_index;
+    /* +06 */ u8 growing_3_variant_index;
+    /* +07 */ u8 mature_variant_index;
+    /* +08 */ u8 withered_variant_index;
     /* +09 */ u8 reserved_variant_index;
     /* +0A */ u16 result_item_id;
 };

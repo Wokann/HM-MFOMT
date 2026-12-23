@@ -2,6 +2,7 @@
 #define FIELD_HH
 
 #include "constants/calendar.h"
+#include "constants/field.h"
 #include "constants/weather.h"
 #include "prelude.h"
 
@@ -91,7 +92,7 @@ struct Field
 
     bool FindRandomDebrisSpot(int id, i32 (&out_pos)[2]) const
     {
-        bool big = id > 0x1A;
+        bool big = id >= FIELD_PLOT_STUMP_TOP_LEFT;
 
         for (u32 i = 0; i < 100; i++)
         {
@@ -138,15 +139,15 @@ struct Field
 
         if (FindRandomDebrisSpot(id, pos))
         {
-            bool big = id > 0x1A;
+            bool big = id >= FIELD_PLOT_STUMP_TOP_LEFT;
 
-            PlotAt(pos[0] + 0, pos[1] + 0).SetContents(id + 0, 8);
+            PlotAt(pos[0] + 0, pos[1] + 0).SetContents(id + 0, FIELD_STAGE_OBJECT);
 
             if (big)
             {
-                PlotAt(pos[0] + 1, pos[1] + 0).SetContents(id + 1, 8);
-                PlotAt(pos[0] + 0, pos[1] + 1).SetContents(id + 2, 8);
-                PlotAt(pos[0] + 1, pos[1] + 1).SetContents(id + 3, 8);
+                PlotAt(pos[0] + 1, pos[1] + 0).SetContents(id + 1, FIELD_STAGE_OBJECT);
+                PlotAt(pos[0] + 0, pos[1] + 1).SetContents(id + 2, FIELD_STAGE_OBJECT);
+                PlotAt(pos[0] + 1, pos[1] + 1).SetContents(id + 3, FIELD_STAGE_OBJECT);
             }
         }
     }
@@ -154,9 +155,9 @@ struct Field
     static int ChooseStormDebrisType()
     {
         if ((rand() & 1) != 0)
-            return 0x1F;
+            return FIELD_PLOT_LARGE_STONE_TOP_LEFT;
 
-        return 0x23;
+        return FIELD_PLOT_HUGE_STONE_TOP_LEFT;
     }
 
     void DayUpdate(int weather, GameDate const & date)
