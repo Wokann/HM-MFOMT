@@ -20,8 +20,44 @@ enum
     FARM_MAP_TILLED_ENTRY = 0x9186,
     FARM_MAP_WATERED_ENTRY = 0x9187,
     FARM_MAP_LAST_PLOT_TYPE = FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT,
+    FARM_MAP_WINDOW_TILE = 0,
     FARM_MAP_DOGHOUSE_TILE = 22,
     FARM_MAP_MAILBOX_TILE = 26,
+};
+
+// Selection indices in gFarmStatusMapIndexedResourceArchive.
+enum FarmMapMarkerId
+{
+    FARM_MAP_MARKER_PLAYER = 0,
+    FARM_MAP_MARKER_DOG = 1,
+    FARM_MAP_MARKER_BALL = 2,
+    FARM_MAP_MARKER_SHIPPING_BASKET = 3,
+    FARM_MAP_MARKER_HORSE = 4,
+    FARM_MAP_MARKER_CHICKEN = 5,
+    FARM_MAP_MARKER_CHICK = 6,
+    FARM_MAP_MARKER_COW = 7,
+    FARM_MAP_MARKER_SHEEP = 8,
+    FARM_MAP_MARKER_EGG = 9,
+    FARM_MAP_MARKER_CHEF = 10,
+    FARM_MAP_MARKER_NAPPY = 11,
+    FARM_MAP_MARKER_TIMID = 12,
+    FARM_MAP_MARKER_HOGGY = 13,
+    FARM_MAP_MARKER_STAID = 14,
+    FARM_MAP_MARKER_BOLD = 15,
+    FARM_MAP_MARKER_AQUA = 16,
+    FARM_MAP_MARKER_APPLE = 17,
+    FARM_MAP_MARKER_HONEY = 18,
+    FARM_MAP_MARKER_WILD_DOG = 19,
+};
+
+// Matches the indoor marker origins emitted by CompileFarmMap.
+enum FarmMapIndoorLocation
+{
+    FARM_MAP_INDOOR_FARMHOUSE,
+    FARM_MAP_INDOOR_CHICKEN_COOP,
+    FARM_MAP_INDOOR_BARN,
+    FARM_MAP_INDOOR_HORSE_STABLE,
+    FARM_MAP_INDOOR_COUNT,
 };
 
 struct GameStateSaveImage;
@@ -68,9 +104,9 @@ struct FarmMapScreenIndoorMarkers
     FarmMapScreenIndoorMarkers();
     ~FarmMapScreenIndoorMarkers();
     // Three independently constructed rows; cleanup releases them in reverse order.
-    FarmMapScreenIndoorMarkerRow row_00;
-    FarmMapScreenIndoorMarkerRow row_10;
-    FarmMapScreenIndoorMarkerRow row_20;
+    FarmMapScreenIndoorMarkerRow general;
+    FarmMapScreenIndoorMarkerRow livestock;
+    FarmMapScreenIndoorMarkerRow poultry;
 };
 
 struct FarmMapScreenCore;
@@ -112,7 +148,7 @@ struct FarmMapScreenCore : HardwareContext
     IndexedResourceArchive marker_archive;
     MapMarkers markers;
     // Farmhouse, chicken coop, barn, then horse stable; see AddLocationMarker.
-    FarmMapScreenIndoorMarkers indoor_markers[4];
+    FarmMapScreenIndoorMarkers indoor_markers[FARM_MAP_INDOOR_COUNT];
 };
 
 struct FarmMapScreenIndoorMarkerOrigin

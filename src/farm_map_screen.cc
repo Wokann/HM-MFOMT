@@ -244,7 +244,7 @@ void FarmMapScreenCore::LoadGraphics()
     i32 window_style = save->farm.farm_house.GetWindowStyle();
     u8 const * tiles = bank->tiles;
     CopyHardwareDma3(tiles + window_style * bank->header.tiles_per_frame * TILE_SIZE_4BPP,
-        BG_VRAM_TILES[0], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
+        BG_VRAM_TILES[FARM_MAP_WINDOW_TILE], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
 }
 
 void FarmMapScreenCore::ScrollAndDrawArrows(i32 dx, i32 dy)
@@ -330,16 +330,28 @@ static inline void AppendIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32
 static inline void AddFarmMapIndoorMarker(FarmMapScreenIndoorMarkers & building, u32 resource_entry)
 {
     switch (resource_entry) {
-    // Farmer, dog, ball, shipping basket, horse and harvest sprites.
-    case 0: case 1: case 2: case 3: case 4:
-    case 10: case 11: case 12: case 13: case 14: case 15: case 16:
-        AppendIndoorMapMarker<true>(building.row_00, resource_entry);
+    case FARM_MAP_MARKER_PLAYER:
+    case FARM_MAP_MARKER_DOG:
+    case FARM_MAP_MARKER_BALL:
+    case FARM_MAP_MARKER_SHIPPING_BASKET:
+    case FARM_MAP_MARKER_HORSE:
+    case FARM_MAP_MARKER_CHEF:
+    case FARM_MAP_MARKER_NAPPY:
+    case FARM_MAP_MARKER_TIMID:
+    case FARM_MAP_MARKER_HOGGY:
+    case FARM_MAP_MARKER_STAID:
+    case FARM_MAP_MARKER_BOLD:
+    case FARM_MAP_MARKER_AQUA:
+        AppendIndoorMapMarker<true>(building.general, resource_entry);
         break;
-    case 7: case 8: // Cows and sheep.
-        AppendIndoorMapMarker<false>(building.row_10, resource_entry);
+    case FARM_MAP_MARKER_COW:
+    case FARM_MAP_MARKER_SHEEP:
+        AppendIndoorMapMarker<false>(building.livestock, resource_entry);
         break;
-    case 5: case 6: case 9: // Chickens and eggs.
-        AppendIndoorMapMarker<false>(building.row_20, resource_entry);
+    case FARM_MAP_MARKER_CHICKEN:
+    case FARM_MAP_MARKER_CHICK:
+    case FARM_MAP_MARKER_EGG:
+        AppendIndoorMapMarker<false>(building.poultry, resource_entry);
         break;
     }
 }
@@ -367,16 +379,16 @@ void FarmMapScreenCore::AddLocationMarker(u32 map, i32 x, i32 y, u32 resource_en
         break;
     }
     case MAP_FARMHOUSE:
-        AddFarmMapIndoorMarker(indoor_markers[0], resource_entry);
+        AddFarmMapIndoorMarker(indoor_markers[FARM_MAP_INDOOR_FARMHOUSE], resource_entry);
         break;
     case MAP_CHICKEN_COOP:
-        AddFarmMapIndoorMarker(indoor_markers[1], resource_entry);
+        AddFarmMapIndoorMarker(indoor_markers[FARM_MAP_INDOOR_CHICKEN_COOP], resource_entry);
         break;
     case MAP_BARN:
-        AddFarmMapIndoorMarker(indoor_markers[2], resource_entry);
+        AddFarmMapIndoorMarker(indoor_markers[FARM_MAP_INDOOR_BARN], resource_entry);
         break;
     case MAP_HORSE_STABLE:
-        AddFarmMapIndoorMarker(indoor_markers[3], resource_entry);
+        AddFarmMapIndoorMarker(indoor_markers[FARM_MAP_INDOOR_HORSE_STABLE], resource_entry);
         break;
     }
 }
@@ -418,7 +430,7 @@ void FarmMapScreenCore::AddIndoorMarkers(u32 index)
     i32 y = origin.y;
 
     FarmMapScreenIndoorMarkers const & rows = indoor_markers[index];
-    FarmMapScreenIndoorMarkerRow const & first = rows.row_00;
+    FarmMapScreenIndoorMarkerRow const & first = rows.general;
     u32 const * current;
     u32 const * end;
 
@@ -437,11 +449,11 @@ void FarmMapScreenCore::AddIndoorMarkers(u32 index)
         y += 12;
     }
 
-    if (!rows.row_10.Empty()) {
+    if (!rows.livestock.Empty()) {
         i32 x = 0; // Retain the row cursor initialization for register allocation.
         x = origin.x;
-        current = rows.row_10.Begin();
-        end = rows.row_10.End();
+        current = rows.livestock.Begin();
+        end = rows.livestock.End();
         do {
             i32 horizontal_spacing = 4;
             ConstructIndoorMarker(*this, storage, x, y, current);
@@ -452,11 +464,11 @@ void FarmMapScreenCore::AddIndoorMarkers(u32 index)
         y += 12;
     }
 
-    if (!rows.row_20.Empty()) {
+    if (!rows.poultry.Empty()) {
         i32 x = 0; // Retain the row cursor initialization for register allocation.
         x = origin.x;
-        current = rows.row_20.Begin();
-        end = rows.row_20.End();
+        current = rows.poultry.Begin();
+        end = rows.poultry.End();
         do {
             i32 horizontal_spacing = 4;
             ConstructIndoorMarker(*this, storage, x, y, current);
@@ -547,22 +559,22 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
     }
 
     Farmer & player = save->farmer;
-    AddFarmMapLocation(this, player.GetLocation(), 0);
+    AddFarmMapLocation(this, player.GetLocation(), FARM_MAP_MARKER_PLAYER);
     if (!save->event_state.frisbee_tournament_player_dog_entry_selected)
-        AddFarmMapLocation(this, save->dog.GetLocation(), 1);
+        AddFarmMapLocation(this, save->dog.GetLocation(), FARM_MAP_MARKER_DOG);
 
     Horse * horse = save->farm.GetHorse();
     if (horse != nullptr
         && !save->event_state.spring_horse_race_player_entry_selected
         && !save->event_state.fall_horse_race_player_entry_selected)
-        AddFarmMapLocation(this, horse->GetLocation(), 4);
+        AddFarmMapLocation(this, horse->GetLocation(), FARM_MAP_MARKER_HORSE);
 
     // Explicit skips keep the carried-item paths out of the location lookups.
     if (player.HasShippingBasket()) {
         HeldItem const & held = player.held_item;
         if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_BASKET)
             goto basket_done;
-        AddFarmMapLocation(this, save->shipping_basket.GetLocation(), 3);
+        AddFarmMapLocation(this, save->shipping_basket.GetLocation(), FARM_MAP_MARKER_SHIPPING_BASKET);
     }
 
 basket_done:
@@ -576,19 +588,19 @@ basket_done:
             goto ball_done;
         Shelf * shelf = save->farm.farm_house.GetShelf();
         if (shelf == nullptr || static_cast<i32>(shelf->GetFirstSlotWith(ITEM_ARTICLE_BALL)) < 0)
-            AddFarmMapLocation(this, save->ball_location, 2);
+            AddFarmMapLocation(this, save->ball_location, FARM_MAP_MARKER_BALL);
         else
-            AddLocationMarker(MAP_FARMHOUSE, 0, 0, 2);
+            AddLocationMarker(MAP_FARMHOUSE, 0, 0, FARM_MAP_MARKER_BALL);
     }
 
 ball_done:
-    AddFarmMapLocation(this, save->npcs.staid.GetLocation(), 14);
-    AddFarmMapLocation(this, save->npcs.nappy.GetLocation(), 11);
-    AddFarmMapLocation(this, save->npcs.bold.GetLocation(), 15);
-    AddFarmMapLocation(this, save->npcs.chef.GetLocation(), 10);
-    AddFarmMapLocation(this, save->npcs.aqua.GetLocation(), 16);
-    AddFarmMapLocation(this, save->npcs.hoggy.GetLocation(), 13);
-    AddFarmMapLocation(this, save->npcs.timid.GetLocation(), 12);
+    AddFarmMapLocation(this, save->npcs.staid.GetLocation(), FARM_MAP_MARKER_STAID);
+    AddFarmMapLocation(this, save->npcs.nappy.GetLocation(), FARM_MAP_MARKER_NAPPY);
+    AddFarmMapLocation(this, save->npcs.bold.GetLocation(), FARM_MAP_MARKER_BOLD);
+    AddFarmMapLocation(this, save->npcs.chef.GetLocation(), FARM_MAP_MARKER_CHEF);
+    AddFarmMapLocation(this, save->npcs.aqua.GetLocation(), FARM_MAP_MARKER_AQUA);
+    AddFarmMapLocation(this, save->npcs.hoggy.GetLocation(), FARM_MAP_MARKER_HOGGY);
+    AddFarmMapLocation(this, save->npcs.timid.GetLocation(), FARM_MAP_MARKER_TIMID);
 
     Barn const & barn = save->farm.barn;
     u32 const capacity = barn.GetCapacity();
@@ -596,10 +608,10 @@ ball_done:
     for (u32 index = 0; index < capacity; ++index) {
         if (selected >= 0 && index == static_cast<u32>(selected))
             continue;
-        u32 entry = 7;
+        u32 entry = FARM_MAP_MARKER_COW;
         Animal const * animal = barn.GetCow(index);
         if (animal == nullptr) {
-            entry = 8;
+            entry = FARM_MAP_MARKER_SHEEP;
             animal = barn.GetSheep(index);
         }
         if (animal != nullptr)
@@ -613,28 +625,29 @@ ball_done:
         if (contest_chicken < 0 || index != static_cast<u32>(contest_chicken)) {
             Chicken const * chicken = coop.GetChicken(index);
             if (chicken != nullptr) {
-                u32 entry = chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? 5 : 6;
+                u32 entry = chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT
+                    ? FARM_MAP_MARKER_CHICKEN : FARM_MAP_MARKER_CHICK;
                 AddFarmMapLocation(this, chicken->GetLocation(), entry);
             }
         }
         Coop::Egg const * egg = coop.GetEgg(index);
         if (egg != nullptr)
-            AddFarmMapLocation(this, egg->location, 9);
+            AddFarmMapLocation(this, egg->location, FARM_MAP_MARKER_EGG);
     }
 
-    AddFarmMapLocation(this, save->wild_dog.GetLocation(), 19);
+    AddFarmMapLocation(this, save->wild_dog.GetLocation(), FARM_MAP_MARKER_WILD_DOG);
     if (GetCalendarEffectiveSeason(save->clock.calendar) == SEASON_FALL) {
         FieldItemState const & items = save->field_items;
         for (u32 index = FIELD_ITEM_RECORD_FALL_APPLES_BEGIN;
             index < FIELD_ITEM_RECORD_FALL_APPLES_END; ++index) {
             if (items.IsAvailable(index, SEASON_FALL)) {
                 FieldItemInstance item = items.GetRecord(index);
-                AddLocationMarker(item.map, item.x + 8, item.y + 8, 17);
+                AddLocationMarker(item.map, item.x + 8, item.y + 8, FARM_MAP_MARKER_APPLE);
             }
         }
     }
     if (save->farm.HasBeehiveHoney())
-        AddLocationMarker(MAP_FARM, 0x88, 0x168, 18);
+        AddLocationMarker(MAP_FARM, 0x88, 0x168, FARM_MAP_MARKER_HONEY);
     for (u32 building = 0; building < ARRAY_COUNT(indoor_markers); ++building)
         AddIndoorMarkers(building);
 }
