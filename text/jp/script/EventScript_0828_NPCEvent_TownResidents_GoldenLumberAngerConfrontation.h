@@ -80,7 +80,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HowCanYou
     "情けないねぇ！\r\n"
     "{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_BadThingsWillHappenToYou[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_CarterWarnsOfPunishment[] =
     "こんなことを続けるならば、\r\n"
     "あなたにはバツが下るかも\r\n"
     "知れませんよ！{Press}";
@@ -99,7 +99,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouAreYou
     "たたかれなきゃわからねぇ\r\n"
     "のか？{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ArentYouEmbarrassedForYourselfYou[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ZackAsksIfPlayerIsAshamed[] =
     "いいかげんにしろよ！\r\n"
     "恥ずかしいと思わねぇのか？\r\n"
     "{Press}";
@@ -112,13 +112,13 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_IveEvenHe
     "のですか？{Press}\r\n"
     "恥を知りなさい。{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouHaveManagedToMakeMe[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HarvestGoddessDemandsRemoval[] =
     "あらぁ～、\r\n"
     "とんでもない事してるわねぇ。\r\n"
     "神様も怒ってたわよ。{Press}\p"
     "いい加減にしておきなさぁい。{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouStillUsingTheGolden[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouStillUsingGoldenLumber[] =
     "まだ黄金の資材を置いていたの\r\n"
     "かい？{Press}\p"
     "とんでもない人だな、\r\n"

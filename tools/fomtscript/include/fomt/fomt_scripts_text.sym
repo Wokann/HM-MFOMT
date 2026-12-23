@@ -2862,7 +2862,7 @@ script_symbols
         #if defined(REGION_DE)
             gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2,
         #endif
-        gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantTakeYourEyesOff,
+        gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantLeaveBabyAlone,
         gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_ChoiceTakeBath,
         gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Yes,
         gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_No,
@@ -4079,7 +4079,7 @@ script_symbols
     EventScript_0483_ShopEvent_Clinic_ExaminationChoice
     {
         script_local_type(var_1, ClinicExaminationResult),
-        gText_ShopEvent_Clinic_ExaminationChoice_Table,
+        gText_ShopEvent_Clinic_ExaminationChoice_ReceptionDesk,
         gText_ShopEvent_Clinic_ExaminationChoice_ExaminationPrice,
         gText_ShopEvent_Clinic_ExaminationChoice_PleaseExamineMe,
         gText_ShopEvent_Clinic_ExaminationChoice_NoThanks,
@@ -7481,7 +7481,7 @@ script_symbols
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiGreetsPlayerByName,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiNotesCafeIsUsuallyEmpty,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCustomerCount,
-        gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingShouldAttractCustomers,
+        gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingTastesFine,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PopuriCallsKai,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAsksWhyPopuriCame,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PopuriSaysSheBroughtCustomers,
@@ -7731,11 +7731,11 @@ script_symbols
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ILikeToPlayJokesOn,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ItTakesALotToMake,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HowCanYouBeSoThoughtless,
-        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_TheGodsWillSurelyPunishYou,
+        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_CarterWarnsOfPunishment,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouTooDenseToFigure,
-        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ArentYouEmbarrassedOfYourselfYou,
+        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ZackAsksIfPlayerIsAshamed,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_IveEvenHeardAboutYouIn,
-        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouHaveManagedToArouseEven,
+        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HarvestGoddessDemandsRemoval,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouStillUsingGoldenLumber,
     },
 
@@ -8990,11 +8990,7 @@ script_symbols
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorSaysHeCanCareForHimselfAndHasElli,
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliAcceptsButWarnsDoctorNotToOverwork,
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliSaysSheWillBeAngryIfDoctorOverworks,
-        #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorComparesEllisConcernToAWife,
-        #elif defined(REGION_JP)
-            gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorComparesEllisConcernToAWife,
-        #endif
+        gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorRespondsToEllisConcern,
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorSaysElliWillMakeAGoodWife,
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliAsksIfDoctorIsTeasingHer,
     },
@@ -9726,8 +9722,8 @@ script_symbols
         gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildPerfumeResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipFirstConversation,
         #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse_2,
-            gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse_2,
+            gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipRepeatConversation,
+            gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipFirstConversation,
         #endif
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantHighFriendshipFirstConversation,
         gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnder200DaysFirstConversation,
@@ -14578,8 +14574,8 @@ script_symbols
             gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDogEntryInvitation,
         #endif
         gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceEnterDog,
-        gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_DontCompete,
-        gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_InThatCaseIllTakeHim,
+        gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceDecline,
+        gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ZackTakesEnteredDog,
         gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_IfYouHaveTheTimeCome,
     },
 
@@ -14865,8 +14861,8 @@ script_symbols
     // Script ID: 1168
     EventScript_1168_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor
     {
-        gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_YouShouldDrinkMilkEverydayYou,
-        gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoYouThinkYouHaveA,
+        gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilk,
+        gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorAsksCowContestConfidence,
     },
 
     // Script ID: 1169
@@ -15862,9 +15858,9 @@ script_symbols
         #endif
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInvitesFamilyToEatSweets,
         #if defined(REGION_DE)
-            gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerOvereatsPumpkinSweets,
+            gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerWorriesAboutCavities,
         #else
-            gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerOvereatsPumpkinSweets,
+            gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerWorriesAboutCavities,
         #endif
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIntroductionWithoutWalkingChild,
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithoutWalkingChild,

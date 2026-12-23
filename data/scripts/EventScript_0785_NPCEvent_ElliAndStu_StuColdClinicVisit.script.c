@@ -92,7 +92,7 @@ void EventScript_0785_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    ShowTalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliExplainsStuSuddenlyBecameSick);
+    ShowTalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliAsksPlayerToAccompanyStu);
     CloseTalkWindow();
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);

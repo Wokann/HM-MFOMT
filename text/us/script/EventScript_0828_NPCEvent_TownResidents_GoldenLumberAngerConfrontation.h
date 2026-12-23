@@ -73,7 +73,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HowCanYou
     "thoughtless! And I used\r\n"
     "to like you, too!{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_BadThingsWillHappenToYou[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_CarterWarnsOfPunishment[] =
     "Bad things will happen\r\n"
     "to you if you continue\r\n"
     "this folly!{Press}";
@@ -93,7 +93,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouAreYou
     "out what's gotten people\r\n"
     "so mad!?{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ArentYouEmbarrassedForYourselfYou[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ZackAsksIfPlayerIsAshamed[] =
     "Aren't you embarrassed\r\n"
     "for yourself?\r\n"
     "You should be!{Press}";
@@ -104,12 +104,12 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_IveEvenHe
     "You should be ashamed of\r\n"
     "yourself, you know!{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouHaveManagedToMakeMe[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HarvestGoddessDemandsRemoval[] =
     "You have managed to make\r\n"
     "me so angry. Change your\r\n"
     "ways soon!{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouStillUsingTheGolden[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouStillUsingGoldenLumber[] =
     "Are you still using the\r\n"
     "Golden Lumber?{Press}\p"
     "What a horrid person!\r\n"

@@ -631,14 +631,14 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                     {
                         case CHOICE_OPTION_1:
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                            ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAcceptedResponse);
+                            ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAccepted);
                             CloseTalkWindow();
                             VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_KAREN_HOUSEHOLD);
                             VarSet(VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED, TRUE);
                             break;
                         case CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                            ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclinedResponse);
+                            ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclined);
                             CloseTalkWindow();
                             VarSet(VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED, TRUE);
                             break;

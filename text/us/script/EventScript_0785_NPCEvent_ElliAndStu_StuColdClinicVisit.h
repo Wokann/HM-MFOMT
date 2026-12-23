@@ -27,7 +27,7 @@ const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliGreetsPlayerAndReque
     "Ah, {Player}. \r\n"
     "Good timing. {Press}";
 
-const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliExplainsStuSuddenlyBecameSick[] =
+const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliAsksPlayerToAccompanyStu[] =
     "Stu has come down sick \r\n"
     "all of a sudden. {Press}\p"
     "Will you do me a favor and \r\n"

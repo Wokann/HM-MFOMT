@@ -35,7 +35,7 @@ const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliSaysS
     "ムリしてたら、\r\n"
     "怒りますからね。{Press}";
 
-const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorComparesEllisConcernToAWife[] =
+const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorRespondsToEllisConcern[] =
     "ああ、わかったよ。\r\n"
     "キミは、まるで僕の\r\n"
     "奥さんみたいだなぁ。{Press}";

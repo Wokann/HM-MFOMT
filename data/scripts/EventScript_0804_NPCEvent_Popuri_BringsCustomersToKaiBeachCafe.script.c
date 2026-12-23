@@ -199,7 +199,7 @@ void EventScript_0804_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe(void)
     }
     else
     {
-        ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiRequestsHelpByPlayerName);
+        ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAsksPlayerToHelpCook);
     }
     CloseTalkWindow();
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -454,7 +454,7 @@ void EventScript_0804_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe(void)
     }
     else
     {
-        ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerByName);
+        ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerForHelping);
     }
     CloseTalkWindow();
     AddNpcFriendship(ENTITY_KAI, 20);

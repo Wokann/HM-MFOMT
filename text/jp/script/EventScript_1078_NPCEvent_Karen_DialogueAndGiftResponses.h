@@ -121,11 +121,11 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationCh
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationChoiceDecline[] =
     "断わる";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAcceptedResponse[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAccepted[] =
     "ほんと？\r\n"
     "じゃ、待ってるから。{Press}";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclinedResponse[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclined[] =
     "そう…\r\n"
     "じゃ、しょうがないわね。{Press}";
 

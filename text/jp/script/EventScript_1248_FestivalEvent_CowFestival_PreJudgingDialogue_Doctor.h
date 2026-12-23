@@ -3,7 +3,7 @@ const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecom
     "キミも牛乳は毎日のんだ方が\r\n"
     "いいよ。{Press}";
 
-const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilkUsingPlayerName[] =
+const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilk[] =
     "ああ、{Player}くん。\r\n"
     "キミも牛乳は毎日のんだ方が\r\n"
     "いいよ。{Press}";

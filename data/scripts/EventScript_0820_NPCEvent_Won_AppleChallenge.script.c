@@ -29,14 +29,14 @@ void EventScript_0820_NPCEvent_Won_AppleChallenge(void)
     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonExpandsSUGDWName);
     SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-    ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberSUGDWName);
+    ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName);
     SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonIntroducesHMSGBApple);
     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonExpandsHMSGBName);
     SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
 #if defined(REGION_JP)
-    ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberSUGDWName);
+    ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName);
 #elif defined(REGION_US)
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberHMSGBName);
 #endif
@@ -46,7 +46,7 @@ void EventScript_0820_NPCEvent_Won_AppleChallenge(void)
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonExpandsAEPFEName);
     SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
 #if defined(REGION_JP)
-    ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberSUGDWName);
+    ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName);
 #elif defined(REGION_US)
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonPraisesAEPFEName);
 #endif

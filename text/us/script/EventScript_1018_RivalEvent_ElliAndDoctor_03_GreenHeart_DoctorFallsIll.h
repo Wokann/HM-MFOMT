@@ -32,7 +32,7 @@ const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliSaysS
     "If you do, I'll get mad \r\n"
     "at you! {Press}";
 
-const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorComparesEllisConcernToHisMother[] =
+const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorRespondsToEllisConcern[] =
     "Ha ha!\r\n"
     "You sound like my mother,\r\n"
     "you know. {Press}";

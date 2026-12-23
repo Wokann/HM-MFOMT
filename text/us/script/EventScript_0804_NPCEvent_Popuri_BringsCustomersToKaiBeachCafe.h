@@ -44,7 +44,7 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSpouseRequests
     "people alone, {NickName}.{Press}\p"
     "Will you help out? {Press}";
 
-const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiRequestsHelpByPlayerName[] =
+const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAsksPlayerToHelpCook[] =
     "I can't cook for so many\r\n"
     "people alone.{Press}\p"
     "Will you help me out? {Press}";
@@ -70,7 +70,7 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSpouseThanksPl
     "Thanks a lot for your help \r\n"
     "today, {NickName}. {Press}";
 
-const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerByName[] =
+const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerForHelping[] =
     "Thanks a lot for your help \r\n"
     "today, {Player}. {Press}";
 

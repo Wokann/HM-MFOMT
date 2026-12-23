@@ -7639,7 +7639,7 @@ script_symbols
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliPleadsStuToVisitClinic,
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuReluctantlyAgreesToClinicVisit,
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliGreetsPlayerAndRequestsHelp,
-        gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliExplainsStuSuddenlyBecameSick,
+        gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliAsksPlayerToAccompanyStu,
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliThanksPlayerForHelping,
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorDiagnosesColdAndPrescribesMedicine,
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliRelievedByDiagnosis,
@@ -7883,12 +7883,12 @@ script_symbols
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PopuriSaysMoreCustomersAreComing,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysPopuriInvitedTooManyCustomers,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSpouseRequestsHelpByNickname,
-        gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiRequestsHelpByPlayerName,
+        gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAsksPlayerToHelpCook,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiExhaustedAfterServingCrowd,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PopuriApologizesForOverdoingFavor,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiConcludesFewCustomersMayBeBetter,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSpouseThanksPlayerByNickname,
-        gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerByName,
+        gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerForHelping,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PlayerReturnsHomeExhausted,
     },
 
@@ -8033,7 +8033,7 @@ script_symbols
         gText_NPCEvent_Won_AppleChallenge_WonExplainsApplesAreSpecial,
         gText_NPCEvent_Won_AppleChallenge_WonIntroducesSUGDWApple,
         gText_NPCEvent_Won_AppleChallenge_WonExpandsSUGDWName,
-        gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberSUGDWName,
+        gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName,
         gText_NPCEvent_Won_AppleChallenge_WonIntroducesHMSGBApple,
         gText_NPCEvent_Won_AppleChallenge_WonExpandsHMSGBName,
         #if defined(REGION_US)
@@ -8126,14 +8126,14 @@ script_symbols
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_IPlayAroundTooButIm,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ItTakesALotToMake,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HowCanYouBeSoThoughtless,
-        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_BadThingsWillHappenToYou,
+        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_CarterWarnsOfPunishment,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouTooDenseToFigure,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_OhThatsRightYoureNotA,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouAreYouTooDenseTo,
-        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ArentYouEmbarrassedForYourselfYou,
+        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ZackAsksIfPlayerIsAshamed,
         gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_IveEvenHeardAboutYouIn,
-        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouHaveManagedToMakeMe,
-        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouStillUsingTheGolden,
+        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HarvestGoddessDemandsRemoval,
+        gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouStillUsingGoldenLumber,
     },
 
     // Script ID: 0829
@@ -10431,11 +10431,7 @@ script_symbols
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorSaysHeCanCareForHimselfAndHasElli,
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliAcceptsButWarnsDoctorNotToOverwork,
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliSaysSheWillBeAngryIfDoctorOverworks,
-        #if defined(REGION_US)
-            gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorComparesEllisConcernToHisMother,
-        #elif defined(REGION_JP)
-            gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorComparesEllisConcernToAWife,
-        #endif
+        gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorRespondsToEllisConcern,
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorSaysElliWillMakeAGoodWife,
         gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliAsksIfDoctorIsTeasingHer,
     },
@@ -12502,8 +12498,8 @@ script_symbols
         gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationPrompt,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationChoiceAccept,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationChoiceDecline,
-        gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAcceptedResponse,
-        gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclinedResponse,
+        gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAccepted,
+        gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclined,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation,
         #if defined(REGION_US)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnySupermarketOrNorthSideTownRepeatConversation,
@@ -14134,12 +14130,12 @@ script_symbols
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenLowFriendshipRepeatConversationReflectsOnLivingAlone,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenHighFriendshipFirstConversationWarnsAboutMountainSafety,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenHighFriendshipRepeatConversationReassuresNoWildAnimals,
-        gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrJpNorthTownOutsideMayorVisitCommentsOnPlayersWork,
+        gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestWorkFirstConversationSearchesForLumberTrees,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestWorkRepeatConversationWarnsAgainstOverwork,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownMayorVisitHoursGoingToMayorHouse,
         #if defined(REGION_US)
-            gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownOutsideMayorVisitEncouragesFarmWork,
+            gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork_2,
         #endif
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshipFirstConversationExplainsSaturdayVisits,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshipRepeatConversationPrefersMountainHome,
@@ -17867,7 +17863,7 @@ script_symbols
         #if defined(REGION_JP)
             gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilkUsingNickname,
         #endif
-        gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilkUsingPlayerName,
+        gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilk,
         gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorAsksCowContestConfidence,
     },
 

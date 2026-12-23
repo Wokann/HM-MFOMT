@@ -17,7 +17,7 @@ const char gText_NPCEvent_Won_AppleChallenge_WonExpandsSUGDWName[] =
     "Super Ultra Great Delicious\r\n"
     "Wonderful Apple!{Press}";
 
-const char gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberSUGDWName[] =
+const char gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName[] =
     "Sometimes I can't remember\r\n"
     "all of it...!{Press}";
 

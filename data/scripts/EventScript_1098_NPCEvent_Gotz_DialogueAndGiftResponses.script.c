@@ -622,7 +622,7 @@ void EventScript_1098_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                 if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && VarGet(VAR_HOUR) >= 16)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-                                    ShowTalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrJpNorthTownOutsideMayorVisitCommentsOnPlayersWork);
+                                    ShowTalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork);
                                 }
                                 else
                                 {
@@ -648,9 +648,9 @@ void EventScript_1098_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
 #if defined(REGION_JP)
-                                    ShowTalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrJpNorthTownOutsideMayorVisitCommentsOnPlayersWork);
+                                    ShowTalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork);
 #elif defined(REGION_US)
-                                    ShowTalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownOutsideMayorVisitEncouragesFarmWork);
+                                    ShowTalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork_2);
 #endif
                                 }
                                 break;

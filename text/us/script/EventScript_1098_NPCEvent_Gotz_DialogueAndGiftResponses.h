@@ -145,7 +145,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenHighFriends
     "wolves, but you can't be\r\n"
     "too cautious, you know?{Press}";
 
-const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrJpNorthTownOutsideMayorVisitCommentsOnPlayersWork[] =
+const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork[] =
     "You seem pretty busy.\r\n"
     "Good for you.{Press}";
 
@@ -166,7 +166,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownMayorVisitHours
     "mayor. Just to say hi.\r\n"
     "{Press}";
 
-const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownOutsideMayorVisitEncouragesFarmWork[] =
+const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork_2[] =
     "You seem to be busy.\r\n"
     "Keep up the good work.{Press}";
 

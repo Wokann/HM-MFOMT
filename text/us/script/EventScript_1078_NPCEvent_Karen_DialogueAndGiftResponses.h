@@ -118,11 +118,11 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationCh
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationChoiceDecline[] =
     "No, thanks.";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAcceptedResponse[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAccepted[] =
     "Great!\r\n"
     "We'll be waiting.{Press}";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclinedResponse[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclined[] =
     "Really? That's too bad...{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation[] =

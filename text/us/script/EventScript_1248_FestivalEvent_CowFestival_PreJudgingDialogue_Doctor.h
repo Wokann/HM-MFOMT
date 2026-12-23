@@ -1,4 +1,4 @@
-const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilkUsingPlayerName[] =
+const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilk[] =
     "Oh, {Player}.\r\n"
     "You should drink Milk\r\n"
     "everyday, you know?{Press}";

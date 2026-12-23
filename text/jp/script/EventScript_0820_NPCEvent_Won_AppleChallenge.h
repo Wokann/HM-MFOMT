@@ -21,7 +21,7 @@ const char gText_NPCEvent_Won_AppleChallenge_WonExpandsSUGDWName[] =
     "·デリシャス·ワンダフルりん\r\n"
     "ご！{Press}";
 
-const char gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberSUGDWName[] =
+const char gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName[] =
     "はぁはぁはぁ…\r\n"
     "という名前ある。{Press}";
 
