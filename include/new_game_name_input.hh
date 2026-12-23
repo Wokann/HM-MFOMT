@@ -4,6 +4,20 @@
 #include "config.h"
 #include "new_game_data.hh"
 
+// Name storage and keyboard input use the cartridge encoding.
+enum {
+    NAME_INPUT_BYTES = 12,
+#if defined(REGION_JP)
+    NAME_INPUT_CHARACTERS = NAME_INPUT_BYTES / 2,
+#elif defined(REGION_US)
+    NAME_INPUT_CHARACTERS = NAME_INPUT_BYTES,
+#endif
+    NAME_INPUT_LAST_CHARACTER = NAME_INPUT_CHARACTERS - 1,
+    NAME_INPUT_NEXT_PAGE_COLUMN = 2,
+    NAME_INPUT_PREVIOUS_PAGE_COLUMN = 7,
+    NAME_INPUT_CONFIRM_COLUMN = 12,
+};
+
 // Buffer 0 holds the Name label, then each page row has one buffer; the
 // final buffer holds the mode/end buttons. The current writer emits two
 // tile rows. These dimensions do not change the saved 12-byte name format.
@@ -69,9 +83,9 @@ struct NewGameNameInputCore : HardwareContext {
     char const * prompt;
     u32 keyboard_page;
     NewGameNameInputSpriteState sprites[2];
-    char name[13];
+    char name[NAME_INPUT_BYTES + 1];
     // Confirmation uses this separate, terminated copy; editing keeps name intact.
-    char normalized_name[13];
+    char normalized_name[NAME_INPUT_BYTES + 1];
     u8 finished;
     u8 keyboard_redraw_pending;
     // The choice is applied after the dialogue has closed.
