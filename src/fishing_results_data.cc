@@ -19,7 +19,7 @@ bool FishingRecords::RegisterCatch(u32 index, u32 size) {
     u32 new_maximum = size;
     bool changed = false;
     u32 * count = &records[index].count;
-    if (*count <= 999999999) ++*count;
+    if (*count < FISHING_CATCH_COUNT_MAX) ++*count;
     // Index the size column from the full array to keep its address independent of count.
     u8 * maximum_base = reinterpret_cast<u8 *>(&records) + offsetof(FishingRecord, maximum_size);
     u32 * maximum = reinterpret_cast<u32 *>(maximum_base + index * sizeof(FishingRecord));
@@ -42,7 +42,7 @@ u32 FishingRecords::GetTotalFishCaught() const {
     for (u32 index = FISHING_RECORD_ROCK_TROUT; index <= FISHING_RECORD_SQUID; ++index) {
         // Preserve the native word-sized addition before applying its cap.
         result += records[index].count;
-        if (result > 999999999) result = 1000000000;
+        if (result >= FISHING_CATCH_COUNT_MAX) result = FISHING_CATCH_COUNT_MAX;
     }
     return result;
 }

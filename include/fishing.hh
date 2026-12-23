@@ -2,6 +2,7 @@
 #define FISHING_HH
 
 #include "prelude.h"
+#include "constants/calendar.h"
 #include "constants/fishing.h"
 #include "rucksack_item.hh"
 #include "fishing_area.hh"
@@ -9,6 +10,14 @@
 struct Location;
 struct GameTime;
 struct GameStateSaveImage;
+
+enum FishingBitePeriod {
+    FISHING_BITE_MORNING, // 06:00-08:59
+    FISHING_BITE_DAY,     // 09:00-16:59
+    FISHING_BITE_EVENING, // 17:00-19:59
+    FISHING_BITE_NIGHT,   // 20:00-05:59
+    FISHING_BITE_PERIOD_COUNT,
+};
 
 enum FishingCatchCategory {
     FISHING_CATCH_NONE,
@@ -58,7 +67,7 @@ struct FishingCatchResult {
 struct FishingCatchConfiguration {
     u8 minimum_size;
     u8 maximum_size;
-    i8 rod_level_by_season[4][FISHING_AREA_COUNT];
+    i8 rod_level_by_season[NUM_SEASONS][FISHING_AREA_COUNT];
 };
 
 EXTERN_C
@@ -66,10 +75,10 @@ FishingAttemptParameters GetFishingAttemptParameters(Location const & location, 
 FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, GameStateSaveImage * save);
 EXTERN_C_END
 
-extern u32 const gFishingCatchArticleIds[];
-extern u16 const gFishingBiteDelaySeconds[][4];
+extern u32 const gFishingCatchArticleIds[FISHING_RECORD_BOOTS + 1];
+extern u16 const gFishingBiteDelaySeconds[FISHING_AREA_COUNT][FISHING_BITE_PERIOD_COUNT];
 extern i8 const gFishingCatchCategoryWeights[FISHING_AREA_COUNT][FISHING_CATCH_CATEGORY_COUNT];
-extern FishingCatchConfiguration const gFishingCatchConfigurations[];
+extern FishingCatchConfiguration const gFishingCatchConfigurations[FISHING_RECORD_COUNT];
 
 
 #endif // FISHING_HH

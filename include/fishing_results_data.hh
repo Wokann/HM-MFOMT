@@ -7,6 +7,8 @@
 
 // Saved at GameStateSaveImage +0x2CBC. The first eight record IDs are
 // non-fish catches; the completion and total-count queries start at ID 8.
+enum { FISHING_CATCH_COUNT_MAX = 1000000000 };
+
 struct FishingRecord {
     u32 count;
     u32 maximum_size; // Centimetres, as used by the fishing-record screen.

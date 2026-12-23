@@ -9,7 +9,7 @@
 
 #include FOMT_TEXT_INCLUDE(fishing.cc)
 
-u32 const gFishingCatchArticleIds[] = {
+u32 const gFishingCatchArticleIds[FISHING_RECORD_BOOTS + 1] = {
     ITEM_ARTICLE_PIRATE_TREASURE,
     ITEM_ARTICLE_FOSSIL_OF_FISH,
     ITEM_ARTICLE_WEEDS,
@@ -20,8 +20,7 @@ u32 const gFishingCatchArticleIds[] = {
     ITEM_ARTICLE_BOOTS,
 };
 
-// Columns: 06-08, 09-16, 17-19, and the remaining hours.
-u16 const gFishingBiteDelaySeconds[][4] = {
+u16 const gFishingBiteDelaySeconds[FISHING_AREA_COUNT][FISHING_BITE_PERIOD_COUNT] = {
     { 0x0004, 0x0006, 0x0003, 0x0005 },
     { 0x0004, 0x0006, 0x0003, 0x0005 },
     { 0x0003, 0x0005, 0x0003, 0x0004 },
@@ -42,7 +41,7 @@ i8 const gFishingCatchCategoryWeights[FISHING_AREA_COUNT][FISHING_CATCH_CATEGORY
     { 97,  0,  0,  0,  3 }, // Hot spring
 };
 
-FishingCatchConfiguration const gFishingCatchConfigurations[] = {
+FishingCatchConfiguration const gFishingCatchConfigurations[FISHING_RECORD_COUNT] = {
     { 0x00, 0x00, {
         { 0, 0, 0, 0, 0, 0, 0 },
         { 0, 0, 0, 0, 6, 0, 0 },
@@ -412,13 +411,13 @@ extern "C" FishingAttemptParameters GetFishingAttemptParameters(Location const &
         result.reaction_window_frames = 0;
     } else {
         // Inclusive hour ranges: 06-08, 09-16, 17-19, then the remaining hours.
-        u32 period = 3;
+        u32 period = FISHING_BITE_NIGHT;
         if (static_cast<u8>(time.GetHour() - 6) <= 2)
-            period = 0;
+            period = FISHING_BITE_MORNING;
         else if (static_cast<u8>(time.GetHour() - 9) <= 7)
-            period = 1;
+            period = FISHING_BITE_DAY;
         else if (static_cast<u8>(time.GetHour() - 17) <= 2)
-            period = 2;
+            period = FISHING_BITE_EVENING;
         result.bite_delay_frames = gFishingBiteDelaySeconds[result.area][period] * 60;
         i32 reaction_units = 0;
         i32 sample = rand() >> 8;
@@ -457,7 +456,7 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
         }
     }
 
-    i32 first = 0;
+    i32 first = FISHING_RECORD_PIRATE_FORTUNE;
     i32 last = 0;
     switch (category) {
     case FISHING_CATCH_SPECIAL_ITEM:
