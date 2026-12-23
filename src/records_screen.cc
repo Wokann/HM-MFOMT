@@ -93,13 +93,6 @@ u32 RecordsScreenPage::Draw()
     return 1;
 }
 
-static inline IndexedResourceGroupResult ResolveDegreeIcon(IndexedResourceArchive * archive, u16 id)
-{
-    // Keep the upper-halfword shift in r0 before passing the icon index to the archive.
-    register u32 icon asm("r0") = static_cast<u32>(id) << 16;
-    return ResolveIndexedResourceGroup(archive, icon >> 16);
-}
-
 // Keep the row counters ahead of the cached object addresses in agbcp's spill order.
 template<int N>
 static inline void KeepDegreeTemporaries()
@@ -143,18 +136,20 @@ FarmDegreeRecordsPage::FarmDegreeRecordsPage(ScrollMenu * menu, GameStateSaveIma
         ScrollMenuSpriteRow sprite;
         sprite.y = y * 8;
         sprite.x = 16;
-        // Keep the row coordinate live across the category-specific sprite transfers.
-        asm("" : : "r"(y));
+
+        u16 icon;
         switch (i) {
         case FARM_DEGREE_SHIPMENT: {
-            IndexedResourceGroupResult group = ResolveDegreeIcon(&archive, Product(PRODUCT_TURNIP).GetIconId());
+            icon = Product(PRODUCT_TURNIP).GetIconId();
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&archive, icon);
             sprite.tiles = group.tiles.GetData()->bytes;
             sprite.palette = group.palettes.GetData()->colors;
             sprites.PushBack(sprite);
             break;
         }
         case FARM_DEGREE_FISHING: {
-            IndexedResourceGroupResult group = ResolveDegreeIcon(&archive, Product(PRODUCT_LARGE_FISH).GetIconId());
+            icon = Product(PRODUCT_LARGE_FISH).GetIconId();
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&archive, icon);
             sprite.tiles = group.tiles.GetData()->bytes;
             sprite.palette = group.palettes.GetData()->colors;
             sprites.PushBack(sprite);
@@ -173,28 +168,32 @@ FarmDegreeRecordsPage::FarmDegreeRecordsPage(ScrollMenu * menu, GameStateSaveIma
             break;
         }
         case FARM_DEGREE_COOKING: {
-            IndexedResourceGroupResult group = ResolveDegreeIcon(&archive, Food(ITEM_FOOD_CURRY_RICE).GetIconId());
+            icon = Food(ITEM_FOOD_CURRY_RICE).GetIconId();
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&archive, icon);
             sprite.tiles = group.tiles.GetData()->bytes;
             sprite.palette = group.palettes.GetData()->colors;
             sprites.PushBack(sprite);
             break;
         }
         case FARM_DEGREE_BUILDING: {
-            IndexedResourceGroupResult group = ResolveDegreeIcon(&archive, Article(ITEM_ARTICLE_LUMBER).GetIconId());
+            icon = Article(ITEM_ARTICLE_LUMBER).GetIconId();
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&archive, icon);
             sprite.tiles = group.tiles.GetData()->bytes;
             sprite.palette = group.palettes.GetData()->colors;
             sprites.PushBack(sprite);
             break;
         }
         case FARM_DEGREE_TOOLS: {
-            IndexedResourceGroupResult group = ResolveDegreeIcon(&archive, Tool(ITEM_TOOL_SICKLE_IRON).GetIconId());
+            icon = Tool(ITEM_TOOL_SICKLE_IRON).GetIconId();
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&archive, icon);
             sprite.tiles = group.tiles.GetData()->bytes;
             sprite.palette = group.palettes.GetData()->colors;
             sprites.PushBack(sprite);
             break;
         }
         case FARM_DEGREE_LETTERS: {
-            IndexedResourceGroupResult group = ResolveDegreeIcon(&archive, Article(ITEM_ARTICLE_INVITATION).GetIconId());
+            icon = Article(ITEM_ARTICLE_INVITATION).GetIconId();
+            IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&archive, icon);
             sprite.tiles = group.tiles.GetData()->bytes;
             sprite.palette = group.palettes.GetData()->colors;
             sprites.PushBack(sprite);
