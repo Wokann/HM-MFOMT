@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/events.h"
@@ -72,7 +73,7 @@ static inline FixedStr<22> FarmStatusTitle(GameStateSaveImage const & image)
     return title += gText_FarmStatus_OverviewTitle;
 }
 
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 static char const * const sBirdUnit = gText_FarmStatus_CounterBirds;
 static char const * const sHeadUnit = gText_FarmStatus_CounterHeads;
 static char const * const sAnimalUnit = gText_FarmStatus_CounterAnimals;
@@ -436,7 +437,9 @@ FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImag
         SEASON_TILE + SEASON_LABEL_WIDTH * 6);
 
     DrawAnimalStatusLabel(queue, age_label, gText_FarmStatus_AgeUnit, YEAR_TILE);
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    char const * day_unit = gText_FarmStatus_CounterDays;
+#elif defined(REGION_JP)
     char const * day_unit = gText_FarmStatus_DayUnit;
 #elif defined(REGION_US)
     char const * day_unit = gText_FarmStatus_CountFieldPadding;
@@ -679,9 +682,9 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), not_assigned.TileData(),
         BG_VRAM_TILES[idle_tile], not_assigned.TileBytes());
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { BAR_TILE = 0x80, REMAINING_COLUMN = 19, DAYS_COLUMN = 24, UNIT_COLUMN = 25 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     enum { BAR_TILE = 0x9C, REMAINING_COLUMN = 24, DAYS_COLUMN = 19, UNIT_COLUMN = 21 };
 #endif
     i32 heart_tile = 0x6C;
@@ -874,15 +877,15 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
 {
     ScrollState * view = scroll.Get();
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     // The Japanese sign follows the two visible columns, even in a wider tile buffer.
     enum { SIGN_COLUMN = 5 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     enum { SIGN_COLUMN = 9 };
 #endif
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { INCOME_BAR_TILE = 0x80 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     enum { INCOME_BAR_TILE = 0x9C };
 #endif
     enum { EXPENSE_BAR_TILE = INCOME_BAR_TILE + 9 };
@@ -921,7 +924,16 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), winter.TileData(),
         BG_VRAM_TILES[winter_tile], winter.TileBytes());
 
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    enum { YEAR_TILE = 0x48 + 8 * SEASON_LABEL_WIDTH, INCOME_TILE = YEAR_TILE + 8,
+           EXPENSE_TILE = INCOME_TILE + 2 * INCOME_LABEL_WIDTH };
+    i32 month_tile = EXPENSE_BAR_TILE + 9;
+    if (*gText_FarmStatus_MonthSuffix) {
+        month.DrawLabel(gText_FarmStatus_MonthSuffix);
+        InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
+            BG_VRAM_TILES[month_tile], month.TileBytes());
+    }
+#elif defined(REGION_JP)
     i32 month_tile = 0x58;
     month.DrawLabel(gText_FarmStatus_MonthSuffix);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
@@ -976,7 +988,11 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     Fill2DGfxTilemapRect(&view->rows[row][13],
         static_cast<u16>(season_tile + date.GetSeason() * SEASON_LABEL_WIDTH * 2),
         SEASON_LABEL_WIDTH, 2, 0, 32);
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    if (*gText_FarmStatus_MonthSuffix)
+        Fill2DGfxTilemapRect(&view->rows[row][15],
+            static_cast<u16>(month_tile), month.TileWidth, 2, 0, 32);
+#elif defined(REGION_JP)
     Fill2DGfxTilemapRect(&view->rows[row][15], static_cast<u16>(month_tile), 4, 2, 0, 32);
 #endif
     Fill2DGfxTilemapRect(&view->rows[row + 3][5], static_cast<u16>(plus_tile), 2, 2, 0, 32);
@@ -998,9 +1014,9 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     else
         DrawDecimalToTilemap(10000, &view->rows[row + 1][9], 0x150, 0, 32);
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { LABEL_ROW = 1, INCOME_COLUMN = 12, EXPENSE_COLUMN = 20 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     enum { LABEL_ROW = 0, INCOME_COLUMN = 10, EXPENSE_COLUMN = 18 };
 #endif
     Fill2DGfxTilemapRect(&view->rows[row + LABEL_ROW][INCOME_COLUMN],
@@ -1162,9 +1178,9 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
         BG_VRAM_TILES[mystrile_level], TILE_SIZE_4BPP);
 
     i32 bar_palette = 2;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { BAR_TILE = 0x80 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     enum { BAR_TILE = 0x9C };
 #endif
     i32 copper_bar = BAR_TILE;

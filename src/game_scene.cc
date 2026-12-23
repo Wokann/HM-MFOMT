@@ -1383,7 +1383,7 @@ extern "C" void ShowLivestockNeglectDeathSummary(GameScene * scene)
         .operator+=(gText_AnimalMemorial_FarmSuffix)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_PassedAway)
-#if defined(REGION_US)
+#if defined(REGION_US) && !defined(UNIFY_REGIONS)
         .operator+=(gText_AnimalMemorial_Continue)
 #endif
         .operator+=(gText_AnimalMemorial_LineBreak)
@@ -1425,7 +1425,7 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
     char page_break[sizeof(gText_AnimalMemorial_PageBreak)];
     CopyMemorialControls(line_break, pause, page_break);
 
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     FixedStr<899> & prefix = message += gText_AnimalMemorial_Header;
 #elif defined(REGION_US)
     FixedStr<899> & prefix = message += gText_AnimalMemorial_Header_2;
@@ -1434,7 +1434,7 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
     char const * const & farm_name = state->save->farm.GetName();
     FixedStr<899> & text = prefix;
     text.operator+=(farm_name)
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
         .operator+=(gText_AnimalMemorial_FarmSuffix)
 #elif defined(REGION_US)
         .operator+=(gText_AnimalMemorial_FarmSuffix_2)
@@ -1446,7 +1446,7 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
         .operator+=(gText_AnimalMemorial_PassedAway)
 #endif
         .operator+=(gText_AnimalMemorial_LineBreak)
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
         .operator+=(gText_AnimalMemorial_NamesIntro)
 #elif defined(REGION_US)
         .operator+=(gText_AnimalMemorial_NamesIntro_2)
@@ -1458,7 +1458,7 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
 
     message
         .operator+=(gText_AnimalMemorial_PageBreak)
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
         .operator+=(gText_AnimalMemorial_PrayerIntro)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_PrayerEnding)

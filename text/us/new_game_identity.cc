@@ -1,5 +1,10 @@
-extern char const gText_NewGameIdentity_BirthdaySeparator[] ALIGN(4) =
+extern char const gText_NewGameIdentity_BirthMonthSuffix[] ALIGN(4) =
     " ";
+
+#ifdef UNIFY_REGIONS
+extern char const gText_NewGameIdentity_BirthDaySuffix[] ALIGN(4) =
+    "";
+#endif
 
 extern char const gText_NewGameIdentity_PlayerName[] ALIGN(4) =
     "Your name";

@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "config.h"
 #include "hardware_blend.hh"
 #include "scroll_menu.hh"
 #include "hardware_dma_queue.hh"
@@ -41,6 +42,9 @@ ScrollMenu::ScrollMenu(u8 select_exit)
 
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < 10; ++index) {
+#ifdef UNIFY_REGIONS
+        glyph.Clear();
+#endif
         glyph.DrawCharacter(0, 0, gScrollMenuDigitGlyphs[index]);
         CopyHardwareDma3(glyph.TileData(),
             BG_VRAM_TILES[0x2400 / TILE_SIZE_4BPP + index * UiSpriteGlyphBuffer::TileCount],
@@ -194,7 +198,6 @@ void ClearScrollMenuPage(ScrollMenu * menu)
     menu->page = nullptr;
 }
 
-
 void SetScrollMenuPage(ScrollMenu * menu, ScrollMenuPageOwner page)
 {
     menu->page = page;
@@ -220,7 +223,10 @@ ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, GameStateSaveImage const * sa
 {
     title.Clear();
     u32 length = strlen(text);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS)
+    u32 const margin = length < title.TileWidth ? (title.TileWidth - length) / 2 : 0;
+    title.DrawString(margin * 8, 0, text);
+#elif defined(REGION_JP)
     title.DrawString((22 - length) * 4, 0, text);
 #elif defined(REGION_US)
     if ((length & 1) == 0)
@@ -335,7 +341,6 @@ u32 ScrollMenuPage::Draw()
     return 1;
 }
 
-
 void ScrollMenuPage::SetPosition(i16 position)
 {
     scroll_position = position;
@@ -355,8 +360,6 @@ ScrollMenu * ScrollMenuPage::GetMenu() const
 {
     return menu;
 }
-
-
 
 // Native digit glyphs follow the actual queue API standard-library dependency.
 

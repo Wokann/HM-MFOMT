@@ -54,7 +54,7 @@ char const gText_Records_Watering[] =
 char const gText_Records_Frisbee[] =
     "フリスビー";
 
-char const gText_Records_Points[] =
+char const gText_Records_MiniGameSuffix[] =
     "点";
 
 char const gText_Records_SecondsUnit[] =
@@ -107,3 +107,8 @@ char const gText_Records_FloorUnit[] =
 
 char const gText_Records_MolesWhacked[] =
     "もぐら叩いた匹数■■■■";
+
+#ifdef UNIFY_REGIONS
+char const gText_Records_MoleCountSuffix[] =
+    "匹";
+#endif

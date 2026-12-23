@@ -5,12 +5,13 @@
 #define NEW_GAME_IDENTITY_FIELD_COUNT 4
 #define NEW_GAME_IDENTITY_TILE_HEIGHT 2
 #define NEW_GAME_IDENTITY_VALUE_WIDTH 12
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define NEW_GAME_IDENTITY_LABEL_WIDTH NEW_GAME_IDENTITY_VALUE_WIDTH
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 #define NEW_GAME_IDENTITY_LABEL_WIDTH 14
 #endif
 
+#include "config.h"
 #include "ui_text_rows.hh"
 #include "scene.hh"
 #include "hardware_context.hh"
@@ -53,9 +54,9 @@ struct NewGameIdentityCore : HardwareContext {
     NewGameIdentityCore(char const * player_name, GameDate birthday,
         char const * farm_name, char const * dog_name);
     virtual ~NewGameIdentityCore();
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     NewGameIdentityValueBuffer buffers[2 * NEW_GAME_IDENTITY_FIELD_COUNT];
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     NewGameIdentityValueBuffer value_buffers[NEW_GAME_IDENTITY_FIELD_COUNT];
     NewGameIdentityLabelBuffer label_buffers[NEW_GAME_IDENTITY_FIELD_COUNT];
 #endif
@@ -85,11 +86,9 @@ u8 GetNewGameIdentityCoreConfirmed(NewGameIdentityCore const * core);
 
 EXTERN_C_END
 
-#if defined(REGION_JP)
 extern char const gText_NewGameIdentity_BirthMonthSuffix[];
+#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
 extern char const gText_NewGameIdentity_BirthDaySuffix[];
-#elif defined(REGION_US)
-extern char const gText_NewGameIdentity_BirthdaySeparator[];
 #endif
 extern char const gText_NewGameIdentity_PlayerName[];
 extern char const gText_NewGameIdentity_PlayerBirthday[];

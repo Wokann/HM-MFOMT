@@ -1,6 +1,7 @@
 #ifndef UI_TEXT_ROWS_HH
 #define UI_TEXT_ROWS_HH
 
+#include "config.h"
 #include "prelude.h"
 #include "smart_ptr.hh"
 #include "font_draw.hh"
@@ -66,6 +67,10 @@ struct UiTextTileBuffer {
 
     void DrawLabel(char const * text)
     {
+#ifdef UNIFY_REGIONS
+        // A label owns the whole cell. Short translations need no padding.
+        Clear();
+#endif
         DrawString(0, 0, text);
     }
 
@@ -100,10 +105,14 @@ typedef UiTextTileBuffer<2> UiMenuGlyphCell;
 typedef UiTextTileBuffer<1> UiMenuGlyphCell;
 #endif
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 typedef UiTextTileBuffer<2> UiSpriteGlyphBuffer;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 typedef UiTextTileBuffer<1> UiSpriteGlyphBuffer;
+#endif
+
+#ifdef UNIFY_REGIONS
+void DrawUiSpriteText(u32 first_tile, u32 columns, char const * text);
 #endif
 
 // Menu headings use 16x16 sprites for full-width or mixed text, 8x16 otherwise.

@@ -462,6 +462,10 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
             BG_VRAM_TILES[first_tile + slot * (sizeof(core->title.tiles) / TILE_SIZE_4BPP)],
             sizeof(core->title.tiles));
     }
+#ifdef UNIFY_REGIONS
+    DrawUiSpriteText(core->title_sprite_tiles.GetTileIndex(), core->title.TileWidth,
+        gText_ReferencePage_Menu[core->letter_list & 1]);
+#else
     FillHardwareDma3(0, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex()], sizeof(core->title.tiles));
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(sizeof(gText_ReferencePage_Menu[0])); ++index)
@@ -496,6 +500,7 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
         else
             break;
     }
+#endif
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
 }
@@ -621,6 +626,12 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
             BG_VRAM_TILES[0x1A00 / TILE_SIZE_4BPP + row * (sizeof(core->title.tiles) / TILE_SIZE_4BPP)],
             sizeof(core->title.tiles));
     }
+#ifdef UNIFY_REGIONS
+    char title[32] = "";
+    if (core->lines[0])
+        ExpandReferencePageText(core, core->lines[0], title);
+    DrawUiSpriteText(core->title_sprite_tiles.GetTileIndex(), core->title.TileWidth, title);
+#else
     FillHardwareDma3(0, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex()], sizeof(core->title.tiles));
     if (core->lines[0])
     {
@@ -654,6 +665,7 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
                 break;
         }
     }
+#endif
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
 }
@@ -853,7 +865,7 @@ void ExpandReferencePageText(ReferencePageSceneCore * core, char const * text, c
         else
         {
             output[0] = bytes[0];
-#if defined(BUGFIX) && defined(REGION_US)
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && defined(REGION_US))
             // A name tag can start on either byte of the next pair.
             if (bytes[1] == 0)
             {

@@ -7,6 +7,7 @@
 #include "farm_status_graphics.h"
 #include "records_screen.hh"
 #include "scroll_menu_rows.hh"
+#include "config.h"
 #include "game_state.hh"
 #include "scroll_state.hh"
 #include "font_draw.hh"
@@ -369,11 +370,17 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
 
         RecordsScreenTextRow label;
         label.y = y * 8;
+#ifdef UNIFY_REGIONS
+        FixedStr<NameColumnWidth> const name(save_image->fishing_records.GetName(fish));
+        for (u32 column = strlen(name); column < NameColumnWidth; ++column)
+            label.text += gText_Records_Separator;
+#else
         FixedStr<20> const name(save_image->fishing_records.GetName(fish));
         // A separate pointer lets agbcp address the name directly in the padding loop.
         char const * text = name;
         for (u32 pad = 0; pad < NameColumnWidth - strlen(text); ++pad)
             label.text += gText_Records_Separator;
+#endif
         label.text += name;
         u32 const buffer_index = text_index & 7;
         label.buffer_index = buffer_index;
@@ -478,7 +485,7 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         YearUnitTile           = SheepTile + sheep_label.TileCount,
         MonthUnitTile          = YearUnitTile + year_unit.TileCount,
         DayUnitTile            = MonthUnitTile + month_unit.TileCount,
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
         BelowGroundTile        = DayUnitTile + day_unit.TileCount,
         FloorUnitTile          = BelowGroundTile + below_ground_label.TileCount,
         MoleCountSuffixTile    = FloorUnitTile + floor_unit.TileCount,
@@ -493,9 +500,9 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         AnimalCareTile         = HarvestTile + harvest_label.TileCount,
         WateringTile           = AnimalCareTile + animal_care_label.TileCount,
         FrisbeeTile            = WateringTile + watering_label.TileCount,
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         IncomeExpensesTile     = FrisbeeTile + frisbee_label.TileCount + 20,
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         IncomeExpensesTile     = FrisbeeTile + frisbee_label.TileCount,
 #endif
         HighestAmountTile      = IncomeExpensesTile + income_expenses_heading.TileCount,
@@ -507,11 +514,11 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         ChickenNameTile        = MolesTile + moles_heading.TileCount,
         CowNameTile            = ChickenNameTile + chicken_name.TileCount,
         SheepNameTile          = CowNameTile + cow_name.TileCount,
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         ChickenNameColumn      = 8,
         CowNameColumn          = 8,
         SheepNameColumn        = 8,
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         ChickenNameColumn      = 4 + chicken_label.TileWidth,
         CowNameColumn          = 4 + cow_label.TileWidth,
         SheepNameColumn        = 4 + sheep_label.TileWidth,
@@ -542,9 +549,9 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     frisbee_label.DrawLabel(gText_Records_Frisbee);
     QUEUE_RECORD_LABEL(frisbee_label, FrisbeeTile);
 
-#if defined(REGION_JP)
-    count_suffix.DrawLabel(gText_Records_Points);
-#elif defined(REGION_US)
+#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
+    count_suffix.DrawLabel(gText_Records_MiniGameSuffix);
+#elif defined(LANGUAGE_US)
     count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
 #endif
     QUEUE_RECORD_LABEL(count_suffix, CountSuffixTile);
@@ -755,7 +762,7 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     mine_depth_heading.DrawLabel(gText_Records_MineDepth);
     QUEUE_RECORD_LABEL(mine_depth_heading, MineDepthTile);
 
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     below_ground_label.DrawLabel(gText_Records_BelowGround);
     QUEUE_RECORD_LABEL(below_ground_label, BelowGroundTile);
 
@@ -772,7 +779,26 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         Fill2DGfxTilemapRect(&state->rows[row][2],
             MineDepthTile, mine_depth_heading.TileWidth, 2, 0, 32);
         row += 2;
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+        u32 width = strlen(gText_Records_FloorUnit);
+        if (width > floor_unit.TileWidth)
+            width = floor_unit.TileWidth;
+
+        // A three-digit floor must fit even when the translation omits the prefix.
+        u32 last_digit = 2 + 3 * MENU_DIGIT_WIDTH - 1;
+        if (*gText_Records_BelowGround) {
+            last_digit = width > 18 ? 9 : 27 - width;
+            Fill2DGfxTilemapRect(&state->rows[row][last_digit - 9], BelowGroundTile,
+                below_ground_label.TileWidth, 2, 0, 32);
+        }
+        DrawMenuDecimal(GetDeepestMineFloor(save_image->farmer),
+            &state->rows[row][last_digit], NumberTile, 0, 32);
+        // Short units still use the full buffer stride between the two tile rows.
+        for (u32 y = 0; y < 2; ++y) {
+            Fill2DGfxTilemapRect(&state->rows[row + y][last_digit + 1],
+                FloorUnitTile + y * floor_unit.TileWidth, width, 1, 0, 32);
+        }
+#elif defined(REGION_JP)
         Fill2DGfxTilemapRect(&state->rows[row][16],
             BelowGroundTile, below_ground_label.TileWidth, 2, 0, 32);
         DrawMenuDecimal(GetDeepestMineFloor(save_image->farmer),
@@ -790,7 +816,10 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     moles_heading.DrawLabel(gText_Records_MolesWhacked);
     QUEUE_RECORD_LABEL(moles_heading, MolesTile);
 
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    mole_count_suffix.DrawLabel(gText_Records_MoleCountSuffix);
+    QUEUE_RECORD_LABEL(mole_count_suffix, MoleCountSuffixTile);
+#elif defined(REGION_JP)
     mole_count_suffix.DrawLabel(gText_Records_FishUnit);
     QUEUE_RECORD_LABEL(mole_count_suffix, MoleCountSuffixTile);
 #elif defined(REGION_US)
@@ -813,7 +842,7 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
 
 #undef QUEUE_RECORD_LABEL
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
 {
     u32 column = 26;
@@ -840,7 +869,7 @@ void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
         }
     }
 }
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
 {
     u32 column = 26;

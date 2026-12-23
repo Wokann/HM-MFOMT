@@ -27,7 +27,7 @@ extern char const gText_ToolStatus_FatigueMaximum[];
 extern char const gText_ToolStatus_PedometerLabel[];
 extern char const gText_ToolStatus_PedometerStepsSuffix[];
 
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_ToolStatus_DescriptionQuoteOpen[];
 extern char const gText_ToolStatus_DescriptionQuoteClose[];
 extern char const gText_ToolStatus_RemainingSquaresPrefix[];
@@ -44,11 +44,11 @@ extern char const gText_AnimalStatus_Healthy[];
 
 extern char const gText_ItemStatus_BasketName[];
 extern char const gText_ItemStatus_BasketDescription[];
-#if defined(REGION_US)
+#if defined(UNIFY_REGIONS) || defined(REGION_US)
 extern char const gText_ItemStatus_BasketHoldingPrefix[];
 #endif
 extern char const gText_ItemStatus_BasketHoldingSuffix[];
-#if defined(BUGFIX) && defined(REGION_US)
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
 extern char const gText_ItemStatus_BasketHoldingSingularSuffix[];
 #endif
 extern char const gText_ItemStatus_WrappedAsPresent[];

@@ -1,4 +1,5 @@
 #include "decimal_text.hh"
+#include "config.h"
 #include "allocation_failure.hh"
 #include "utility/container_algorithms.hh"
 #include "hardware_blend_owner.hh"
@@ -33,13 +34,10 @@ NewGameIdentityCore::NewGameIdentityCore(char const * player_name,
     CalendarSeasonLabel season_name = GetCalendarSeasonLabel(birthday.GetSeason());
     FixedStr<15> & birthday_text = fields[NEW_GAME_IDENTITY_BIRTHDAY];
     birthday_text += season_name;
-#if defined(REGION_JP)
     birthday_text += gText_NewGameIdentity_BirthMonthSuffix;
     birthday_text += day;
+#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
     birthday_text += gText_NewGameIdentity_BirthDaySuffix;
-#elif defined(REGION_US)
-    birthday_text += gText_NewGameIdentity_BirthdaySeparator;
-    birthday_text += day;
 #endif
     fields[NEW_GAME_IDENTITY_FARM_NAME] = farm_name;
     fields[NEW_GAME_IDENTITY_DOG_NAME] = dog_name;
@@ -201,7 +199,7 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
     FillHardwareDma3(0, reinterpret_cast<void *>(VRAM + 0xFFC000), TILE_SIZE_4BPP);
 
     u32 index;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     for (index = 0; index < 2 * FieldCount; ++index)
         core->buffers[index].Clear();
 
@@ -226,7 +224,7 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
                 index * ValueTiles * TILE_SIZE_4BPP, bytes);
         }
     }
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     for (index = 0; index < FieldCount; ++index)
         core->value_buffers[index].Clear();
     for (index = 0; index < FieldCount; ++index)

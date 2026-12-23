@@ -1,3 +1,4 @@
+#include "config.h"
 #pragma implementation "font_draw.hh"
 #include "font_draw.hh"
 
@@ -28,7 +29,11 @@ i32 DrawCharacterGlyphTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
         u32 row = static_cast<u32>(y) >> 3;
         u32 width = static_cast<u16>(size);
         u16 height = size >> 16;
+#ifdef UNIFY_REGIONS
+        if (column + glyph_width <= width && row < height)
+#else
         if (column < width && row < height)
+#endif
         {
             if (IsFontTileAligned(x) && IsFontTileAligned(y))
             {
@@ -94,7 +99,11 @@ i32 DrawCharacterGlyphTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
         u32 row = static_cast<u32>(y) >> 3;
         u32 width = static_cast<u16>(size);
         u16 height = size >> 16;
+#ifdef UNIFY_REGIONS
+        if (column + glyph_width <= width && row < height)
+#else
         if (column < width && row < height)
+#endif
         {
             if (IsFontTileAligned(x) && IsFontTileAligned(y))
             {

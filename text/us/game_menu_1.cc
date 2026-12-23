@@ -25,6 +25,17 @@ char const gText_ToolStatus_PedometerLabel[] =
 char const gText_ToolStatus_PedometerStepsSuffix[] =
     " steps";
 
+#ifdef UNIFY_REGIONS
+char const gText_ToolStatus_DescriptionQuoteOpen[] =
+    "";
+
+char const gText_ToolStatus_DescriptionQuoteClose[] =
+    "";
+
+char const gText_ToolStatus_RemainingSquaresPrefix[] =
+    "";
+#endif
+
 char const gText_ToolStatus_RemainingSquaresSuffix[] =
     " Squares left";
 

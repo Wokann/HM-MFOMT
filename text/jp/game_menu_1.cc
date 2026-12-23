@@ -66,6 +66,14 @@ char const gText_ItemStatus_BasketName[] =
 char const gText_ItemStatus_BasketDescription[] =
     "出荷物をためておける。\r\n";
 
+#ifdef UNIFY_REGIONS
+char const gText_ItemStatus_BasketHoldingPrefix[] =
+    "";
+
+char const gText_ItemStatus_BasketHoldingSingularSuffix[] =
+    "個入ってる。";
+#endif
+
 char const gText_ItemStatus_BasketHoldingSuffix[] =
     "個入ってる。";
 

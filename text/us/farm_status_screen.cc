@@ -3,8 +3,31 @@
 char const gText_FarmStatus_OverviewTitle[] =
     " Property ";
 
+#ifdef UNIFY_REGIONS
+char const gText_FarmStatus_CounterBirds[] =
+    "  ";
+
+char const gText_FarmStatus_CounterHeads[] =
+    "  ";
+
+char const gText_FarmStatus_CounterAnimals[] =
+    "  ";
+
+char const gText_FarmStatus_CounterSheets[] =
+    "  ";
+
+char const gText_FarmStatus_CounterPieces[] =
+    "  ";
+
+char const gText_FarmStatus_CounterLongObjects[] =
+    "  ";
+
+char const gText_FarmStatus_CounterDays[] =
+    "  ";
+#else
 char const gText_FarmStatus_CountFieldPadding[] =
     "  ";
+#endif
 
 char const gText_FarmStatus_GoldUnit[] =
     "G ";
@@ -65,6 +88,11 @@ char const gText_FarmStatus_PlusSign[] =
 
 char const gText_FarmStatus_MinusSign[] =
     "- ";
+
+#ifdef UNIFY_REGIONS
+char const gText_FarmStatus_MonthSuffix[] =
+    "";
+#endif
 
 char const gText_FarmStatus_YearLabel[] =
     "Year";

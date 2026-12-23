@@ -17,7 +17,7 @@ extern char const gText_AnimalMemorial_PrayerEnding[];
 #if defined(BUGFIX) || defined(REGION_JP)
 extern char const gText_AnimalMemorial_PassedNaturalLife[];
 #endif
-#if defined(REGION_US)
+#if defined(REGION_US) && !defined(UNIFY_REGIONS)
 extern char const gText_AnimalMemorial_Header_2[];
 extern char const gText_AnimalMemorial_FarmSuffix_2[];
 extern char const gText_AnimalMemorial_NamesIntro_2[];

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "graphics/others/clock_font/layout.h"
 #include <new>
 #include "prelude.h"
@@ -190,7 +191,13 @@ static inline void WriteCalendarTens(MapClockStatusHudData * state, u32 index, i
 
 static inline void WriteCalendarWeekday(MapClockStatusHudData * state, u32 weekday)
 {
-#if defined(LANGUAGE_JP)
+#if defined(UNIFY_REGIONS)
+    if (weekday > DAY_OF_WEEK_SATURDAY)
+        weekday = DAY_OF_WEEK_SUNDAY;
+    u32 const first = CLOCK_WEEKDAYS + weekday * CLOCK_WEEKDAY_WIDTH;
+    for (u32 i = 0; i < CLOCK_WEEKDAY_WIDTH; ++i)
+        state->time_tiles.SetTile(MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE + i, GetMapClockStatusGlyph(first + i));
+#elif defined(LANGUAGE_JP)
     state->time_tiles.SetTile(MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE, GetMapClockStatusGlyph(weekday + CLOCK_WEEKDAYS));
 #elif defined(LANGUAGE_US)
     u32 tiles[3];

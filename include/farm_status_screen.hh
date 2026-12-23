@@ -1,6 +1,7 @@
 #ifndef FARM_STATUS_SCREEN_HH
 #define FARM_STATUS_SCREEN_HH
 
+#include "config.h"
 #include "prelude.h"
 
 #include "scene.hh"
@@ -14,7 +15,6 @@ struct Livestock;
 #include "hardware_sprite_buffer.hh"
 #include "sprite_oam.h"
 #include "ui_text_rows.hh"
-
 
 // Insertion initializes entries as they are added to the active range.
 template <typename T, u32 Capacity>
@@ -127,9 +127,9 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     u32 const * DrawAnimalName(u32 index, char const * text);
     void AddAnimalRow(u32 row, Livestock const & animal,
         u8 const * tiles, u16 const * palette);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { CONDITION_LABEL_WIDTH = 6, SEASON_LABEL_WIDTH = 2, SEASON_COLUMN = 21 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     enum { CONDITION_LABEL_WIDTH = 8, SEASON_LABEL_WIDTH = 6, SEASON_COLUMN = 17 };
 #endif
     enum {
@@ -144,7 +144,7 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     UiTextTileBuffer<CONDITION_LABEL_WIDTH> healthy_label;
     UiTextTileBuffer<CONDITION_LABEL_WIDTH> unhappy_label;
     UiTextTileBuffer<CONDITION_LABEL_WIDTH> sick_label;
-#if defined(REGION_US)
+#if defined(LANGUAGE_US)
     UiTextTileBuffer<2> age_label;
     UiTextTileBuffer<2> count_label;
 #endif
@@ -152,7 +152,7 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     UiTextTileBuffer<SEASON_LABEL_WIDTH> summer_label;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn_label;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> winter_label;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<2> age_label;
     UiTextTileBuffer<2> count_label;
 #endif
@@ -284,9 +284,9 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
     UiTextTileBuffer<2> plus_sign;
     UiTextTileBuffer<2> minus_sign;
     UiTextTileBuffer<2> day_unit;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { SEASON_LABEL_WIDTH = 2, INCOME_LABEL_WIDTH = 4, EXPENSE_LABEL_WIDTH = 4 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     enum { SEASON_LABEL_WIDTH = 6, INCOME_LABEL_WIDTH = 6, EXPENSE_LABEL_WIDTH = 8 };
     UiTextTileBuffer<4> year;
 #endif
@@ -294,8 +294,10 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
     UiTextTileBuffer<SEASON_LABEL_WIDTH> summer;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> winter;
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
     UiTextTileBuffer<4> month;
+#endif
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<4> year;
 #endif
     UiTextTileBuffer<INCOME_LABEL_WIDTH> income;
@@ -343,13 +345,16 @@ extern char const gText_FarmStatus_Expenses[];
 extern char const gText_FarmStatus_ToolLevelList[];
 extern char const gText_FarmStatus_PercentSign[];
 extern char const gText_FarmStatus_DayUnit[];
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_FarmStatus_CounterBirds[];
 extern char const gText_FarmStatus_CounterHeads[];
 extern char const gText_FarmStatus_CounterAnimals[];
 extern char const gText_FarmStatus_CounterSheets[];
 extern char const gText_FarmStatus_CounterPieces[];
 extern char const gText_FarmStatus_CounterLongObjects[];
+#ifdef UNIFY_REGIONS
+extern char const gText_FarmStatus_CounterDays[];
+#endif
 extern char const gText_FarmStatus_MonthSuffix[];
 #elif defined(REGION_US)
 extern char const gText_FarmStatus_CountFieldPadding[];

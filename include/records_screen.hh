@@ -1,6 +1,7 @@
 #ifndef RECORDS_SCREEN_HH
 #define RECORDS_SCREEN_HH
 
+#include "config.h"
 #include "prelude.h"
 #include "utility/container_algorithms.hh"
 
@@ -59,7 +60,6 @@ struct RecordsScreenPageList {
         destroy_ptrs(storage, End());
     }
 };
-
 
 #pragma interface "records_screen.hh"
 
@@ -124,11 +124,11 @@ struct FishingRecordsPage : RecordsScreenPage {
     virtual u32 Draw();
 
     UiTextTileBuffer<4> name_heading;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<10> maximum_size_heading;
     UiTextTileBuffer<4> results_heading;
     UiTextTileBuffer<2> fish_unit;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     UiTextTileBuffer<12> maximum_size_heading;
     UiTextTileBuffer<8> results_heading;
     UiTextTileBuffer<4> fish_unit;
@@ -143,12 +143,12 @@ struct OtherRecordsPage : RecordsScreenPage {
     virtual u32 Draw();
     void DrawAnimalLifetime(u32 days, u32 row);
     UiTextTileBuffer<26> mini_game_heading;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<4> harvest_label;
     UiTextTileBuffer<8> animal_care_label;
     UiTextTileBuffer<6> watering_label;
     UiTextTileBuffer<10> frisbee_label;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     UiTextTileBuffer<8> harvest_label;
     UiTextTileBuffer<16> animal_care_label;
     UiTextTileBuffer<8> watering_label;
@@ -157,28 +157,28 @@ struct OtherRecordsPage : RecordsScreenPage {
     UiTextTileBuffer<2> count_suffix;
     UiTextTileBuffer<2> meter_unit;
     UiTextTileBuffer<4> centimeter_unit;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<2> seconds_unit;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     UiTextTileBuffer<4> seconds_unit;
 #endif
     UiTextTileBuffer<26> income_expenses_heading;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<8> highest_amount_label;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     UiTextTileBuffer<14> highest_amount_label;
 #endif
     UiTextTileBuffer<8> income_label;
     UiTextTileBuffer<8> expense_label;
     UiTextTileBuffer<2> gold_unit;
     UiTextTileBuffer<26> longest_lived_animal_heading;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<2> chicken_label;
     UiTextTileBuffer<2> cow_label;
     UiTextTileBuffer<2> sheep_label;
     UiTextTileBuffer<2> year_unit;
     UiTextTileBuffer<4> month_unit;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     UiTextTileBuffer<8> chicken_label;
     UiTextTileBuffer<4> cow_label;
     UiTextTileBuffer<6> sheep_label;
@@ -187,9 +187,13 @@ struct OtherRecordsPage : RecordsScreenPage {
 #endif
     UiTextTileBuffer<2> day_unit;
     UiTextTileBuffer<26> mine_depth_heading;
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     UiTextTileBuffer<4> below_ground_label;
+#ifdef UNIFY_REGIONS
+    UiTextTileBuffer<20> floor_unit;
+#else
     UiTextTileBuffer<2> floor_unit;
+#endif
 #elif defined(REGION_US)
     UiTextTileBuffer<4> mine_depth_padding;
     UiTextTileBuffer<20> below_ground_label;
@@ -200,8 +204,6 @@ struct OtherRecordsPage : RecordsScreenPage {
     UiTextTileBuffer<12> cow_name;
     UiTextTileBuffer<12> sheep_name;
 };
-
-
 
 struct RecordsScreenTaskResourcePair
 {
@@ -228,8 +230,11 @@ extern RecordsScreenTaskResourcePair const gRecordsScreenMinigameTaskResources[]
 
 extern char const gText_Records_FarmDegree[];
 extern char const gText_Records_DegreeSuffix[];
-#if defined(REGION_JP)
-extern char const gText_Records_Points[];
+#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
+extern char const gText_Records_MiniGameSuffix[];
+#endif
+#ifdef UNIFY_REGIONS
+extern char const gText_Records_MoleCountSuffix[];
 #endif
 extern char const gText_Records_NumberShipped[];
 extern char const gText_Records_ShippedCountSuffix[];
@@ -264,6 +269,5 @@ extern char const gText_Records_MineDepth[];
 extern char const gText_Records_BelowGround[];
 extern char const gText_Records_FloorUnit[];
 extern char const gText_Records_MolesWhacked[];
-
 
 #endif // RECORDS_SCREEN_HH

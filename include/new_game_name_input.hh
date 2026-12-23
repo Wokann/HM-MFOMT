@@ -1,6 +1,7 @@
 #ifndef NEW_GAME_NAME_INPUT_HH
 #define NEW_GAME_NAME_INPUT_HH
 
+#include "config.h"
 #include "new_game_data.hh"
 
 // Buffer 0 holds the Name label, then each page row has one buffer; the
@@ -11,9 +12,9 @@
 #define NEW_GAME_NAME_INPUT_KEYBOARD_BUFFER_COUNT (NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE + 2)
 // Foreground tile row shared by the two-row button strip and its OAM cursor.
 #define NEW_GAME_NAME_INPUT_BUTTON_ROW 17
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define NEW_GAME_NAME_INPUT_PROMPT_WIDTH 6
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 #define NEW_GAME_NAME_INPUT_PROMPT_WIDTH 9
 #endif
 
@@ -38,7 +39,6 @@ struct NewGameNameInputSpriteState {
     u8 unk_02[2];
     HardwareSpriteOamSlot attributes;
 };
-
 
 struct NewGameNameInputCore;
 
@@ -80,10 +80,6 @@ struct NewGameNameInputCore : HardwareContext {
     u32 confirmation_active;
 };
 
-
-
-
-
 EXTERN_C
 
 // Running and edit operations use the regional layout above.
@@ -119,7 +115,7 @@ extern char const gText_NewGameNameEntry_Placeholder[] ALIGN(4);
 extern char const gText_NewGameNameEntry_NameLabel[];
 extern char const gText_NewGameNameEntry_Page1Buttons[];
 extern char const gText_NewGameNameEntry_Page2Buttons[];
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_NewGameNameEntry_Page3Buttons[];
 #endif
 extern char const gText_NewGameNameEntry_Confirm[];

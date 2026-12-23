@@ -1,4 +1,5 @@
 #include "decimal_text.hh"
+#include "config.h"
 #include "constants/songs.h"
 #include "new_game_data.hh"
 #include FOMT_TEXT_INCLUDE(new_game_menu_1.cc)
@@ -8,9 +9,9 @@
 extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
     { gText_NewGameMenu_Diary          , gText_NewGameMenu_Save          , gText_NewGameMenu_Load },
     { gText_NewGameMenu_Blank          , gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2 },
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
     { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2},
-#elif defined(REGION_US)
+#elif defined(UNIFY_REGIONS) || defined(REGION_US)
     { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ControlOption1, gText_NewGameMenu_ControlOption2},
 #endif
     { gText_NewGameMenu_ClockDisplay   , gText_NewGameMenu_Yes           , gText_NewGameMenu_No },
@@ -60,22 +61,22 @@ void FormatNewGameSaveSlotSummary(NewGameMenuCore *,
     GameCalendar const & calendar = snapshot->clock.calendar;
     char number[24];
     FormatMenuDecimal(calendar.GetYear(200), number, 0);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     output.text += number;
     output.text += gText_NewGameStatus_YearSuffix;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     ((output.text += gText_NewGameStatus_YearSuffix) += number)
         += gText_NewGameStatus_SeasonSeparator;
 #endif
 
     char const * const & season = GetCalendarSeasonLabel(calendar.date.GetSeason());
     output.text += season;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     output.text += gText_NewGameStatus_SeasonSeparator;
     FormatMenuDecimal(calendar.date.GetDay() + 1, number, 0);
     output.text += number;
     output.text += gText_NewGameStatus_DaySuffix;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     FormatMenuDecimal(calendar.date.GetDay() + 1, number, 0);
     output.text += gText_NewGameStatus_DaySuffix;
     output.text += number;
@@ -98,7 +99,6 @@ void FormatNewGameSaveSlotSummary(NewGameMenuCore *,
     char const * const & farmer = snapshot->farmer.GetName();
     output.text += farmer;
 }
-
 
 void RunNewGameMenuOpeningBlend(HardwareContext * core)
 {

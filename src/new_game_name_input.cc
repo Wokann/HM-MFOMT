@@ -1,3 +1,4 @@
+#include "config.h"
 #include "new_game_name_input.hh"
 #include "new.hh"
 #include "obj_palette_collection.hh"
@@ -117,7 +118,12 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[31], 0, 0, 30, 20, frame, 0);
     u32 x, y;
     FillHardwareDma3(~u32(0), sNameInputTilemap, BG_SCREEN_SIZE);
+#ifdef UNIFY_REGIONS
+    u16 const blank = frame - 1;
+    FillHardwareDma3(0, BG_VRAM_TILES[blank], TILE_SIZE_4BPP);
+#else
     u16 const blank = (count - 2) * row_tiles + width + 28;
+#endif
     for (y = 0; y < 20; ++y)
         for (x = 0; x < width; ++x)
             sNameInputTilemap[y][x] = blank;
@@ -139,9 +145,9 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
         SetNameInputMapTile(x, 1, count * row_tiles + x);
         SetNameInputMapTile(x, 2, count * row_tiles + x + width);
     }
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     unsigned const prompt_x = 4, name_label_x = 80;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     unsigned const prompt_x = 1, name_label_x = 88;
 #endif
     if (core->prompt) {
@@ -234,7 +240,11 @@ void RenderNameInputName(NewGameNameInputCore * core)
 {
     NewGameNameInputKeyboardBuffer & buffer = core->name_buffer;
     u32 const bytes = buffer.TileBytes();
+#ifdef UNIFY_REGIONS
+    buffer.Clear();
+#else
     buffer.ClearRect(0, 0, 96, 16, 0);
+#endif
     buffer.DrawString(144, 0, core->name);
     QueueNameInputTiles(GetHardwareDmaQueue(&core->state), buffer.TileData(),
         BG_VRAM_DATA->bytes + bytes * ARRAY_COUNT(core->keyboard_buffers), bytes);
@@ -255,7 +265,7 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
     }
     enum { Buttons = NEW_GAME_NAME_INPUT_KEYBOARD_BUFFER_COUNT - 1 };
     core->keyboard_buffers[Buttons].Clear();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     char const * const page2_buttons = gText_NewGameNameEntry_Page2Buttons;
     char const * const page3_buttons = gText_NewGameNameEntry_Page3Buttons;
 #elif defined(REGION_US)
@@ -277,7 +287,6 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
         core->keyboard_buffers[Buttons].TileData(), BG_CHAR_BLOCKS[0] + Buttons * bytes, bytes);
     core->keyboard_redraw_pending = 0;
 }
-
 
 void SubmitNameInputCursorSprites(NewGameNameInputCore * core)
 {
