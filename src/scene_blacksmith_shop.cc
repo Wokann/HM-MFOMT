@@ -39,7 +39,8 @@ static inline bool ComputeBlacksmithHasPurchased(u8 input, u32 order_price)
 BlacksmithShopSceneCore::BlacksmithShopSceneCore(
     GameStateSaveImage * image, u8 input,
     u32 tool_id, u32 ore_id, u32 order_price, u32 work_days)
-    : ShopScreenCore(image), phase(order_price ? 9 : 0),
+    : ShopScreenCore(image),
+      phase(order_price ? BLACKSMITH_PLACE_UPGRADE_ORDER : BLACKSMITH_BROWSE),
       has_purchased(ComputeBlacksmithHasPurchased(input, order_price)),
       label_tiles(), tool_id(tool_id), ore_id(ore_id),
       order_price(order_price), work_days(work_days)
@@ -201,20 +202,20 @@ void BlacksmithShopSceneCore::PrepareCraftOrder(u32 ore, u32 price)
         else
             SetShopMessageText(this, gText_Blacksmith_InsufficientGoldOrichalc);
         dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-        phase = 3;
+        phase = BLACKSMITH_PROMPT_MORE_KEEP_PORTRAIT;
     } else {
         ore_id = ore;
         if (ore == ITEM_ARTICLE_ADAMANTITE) {
-            work_days = 5;
+            work_days = BLACKSMITH_MAKER_WORK_DAYS;
             order_price = price;
             SetShopMessageText(this, gText_Blacksmith_MakerFiveDays);
         } else {
-            work_days = 1;
+            work_days = BLACKSMITH_ACCESSORY_WORK_DAYS;
             order_price = price;
             SetShopMessageText(this, gText_Blacksmith_MakerOneDay);
         }
         dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
-        phase = 5;
+        phase = BLACKSMITH_OFFER_CRAFT_ORDER;
     }
     return;
 missing_ore:
@@ -223,7 +224,7 @@ missing_ore:
     else
         SetShopMessageText(this, gText_Blacksmith_InsufficientOreOrichalc);
     dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-    phase = 2;
+    phase = BLACKSMITH_PROMPT_MORE_RESET_PORTRAIT;
 }
 
 void BlacksmithShopSceneCore::UpdateDescription(u32 selection)
@@ -388,17 +389,17 @@ u32 BlacksmithShopSceneCore::Run()
                 has_purchased = true;
                 selected_row = 0;
                 previous_selected_row = -1;
-                phase = BLACKSMITH_AFTER_TOOL_PURCHASE;
+                phase = BLACKSMITH_PROMPT_MORE_RESET_PORTRAIT;
                 break;
             }
-            case BLACKSMITH_AFTER_TOOL_PURCHASE:
+            case BLACKSMITH_PROMPT_MORE_RESET_PORTRAIT:
                 if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_Blacksmith_PurchaseMore);
                     dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                     phase = BLACKSMITH_RETURN_TO_CATALOG;
                 }
                 break;
-            case BLACKSMITH_AFTER_DECLINING_ORDER:
+            case BLACKSMITH_PROMPT_MORE_KEEP_PORTRAIT:
                 if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_Blacksmith_PurchaseMore);
                     phase = BLACKSMITH_RETURN_TO_CATALOG;
@@ -454,7 +455,7 @@ u32 BlacksmithShopSceneCore::Run()
                     case 2:
                         SetShopMessageText(this, gText_Blacksmith_CannotChangeMind);
                         dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                        phase = BLACKSMITH_AFTER_DECLINING_ORDER;
+                        phase = BLACKSMITH_PROMPT_MORE_KEEP_PORTRAIT;
                         break;
                     }
                 }
@@ -517,7 +518,7 @@ u32 BlacksmithShopSceneCore::Run()
                 break;
             }
             case BLACKSMITH_PLACE_UPGRADE_ORDER: {
-                u32 kind = tool_id >> 3;
+                u32 kind = tool_id >> Tool::KIND_SHIFT;
                 BlacksmithUpgradeTier tier;
                 switch (ore_id) {
                 case ITEM_ARTICLE_COPPER:
@@ -539,11 +540,11 @@ u32 BlacksmithShopSceneCore::Run()
                     tier = BLACKSMITH_TIER_COPPER;
                     break;
                 }
-                u32 order = kind * BLACKSMITH_TIER_COUNT + tier + 1;
+                u32 order = kind * BLACKSMITH_TIER_COUNT + tier + BLACKSMITH_ORDER_SICKLE_COPPER;
                 save->npcs.saibara.PlaceOrder(order, work_days);
                 u32 farmer_tool = Farmer::TOOL_SLOT_SICKLE;
                 // Re-read the tool kind after placing the order.
-                switch (tool_id >> 3) {
+                switch (tool_id >> Tool::KIND_SHIFT) {
                 case ITEM_TOOL_KIND_SICKLE:
                     farmer_tool = Farmer::TOOL_SLOT_SICKLE;
                     break;
@@ -563,7 +564,7 @@ u32 BlacksmithShopSceneCore::Run()
                     farmer_tool = Farmer::TOOL_SLOT_FISHING_ROD;
                     break;
                 }
-                if ((tool_id & 7) == ITEM_TOOL_LEVEL_IRON)
+                if ((tool_id & Tool::LEVEL_MASK) == ITEM_TOOL_LEVEL_IRON)
                     SetPendingToolUpgradeLevel(GetMutableFarmerToolLevel(save->farmer, farmer_tool), tier + 1);
                 phase = BLACKSMITH_FINISH_ORDER;
                 break;

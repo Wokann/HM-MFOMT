@@ -60,6 +60,13 @@ enum ToolChargeLevel
 
 struct PACKED Tool
 {
+    // Upgradeable tools use the low three bits for the level.
+    enum {
+        KIND_SHIFT = 3,
+        LEVEL_COUNT = 1 << KIND_SHIFT,
+        LEVEL_MASK = LEVEL_COUNT - 1,
+    };
+
     Tool(u32 id);
 
     int GetId() const;

@@ -21,7 +21,7 @@ BlacksmithShopResultSceneCore::BlacksmithShopResultSceneCore(
     , held_tool(&save->farmer.held_tool)
     , held_item(&save->farmer.held_item)
     , rucksack(&save->farmer.rucksack)
-    , phase(0)
+    , phase(BLACKSMITH_UPGRADE_SELECT_ITEMS)
     , continuation(next)
     , has_purchased(purchased)
 {
@@ -152,29 +152,29 @@ bool BlacksmithShopResultSceneCore::IsCursedTool(Tool tool) const
 {
     if (tool.GetId() > ITEM_TOOL_FISHING_ROD_MYTHIC)
         return false;
-    if ((tool.GetId() & 7) != ITEM_TOOL_LEVEL_CURSED)
+    if ((tool.GetId() & Tool::LEVEL_MASK) != ITEM_TOOL_LEVEL_CURSED)
         return false;
     return true;
 }
 
 bool BlacksmithShopResultSceneCore::IsUpgradeOre(Article ore) const
 {
-    if (ore.GetId() == 0x12)
+    if (ore.GetId() == ITEM_ARTICLE_COPPER)
         return true;
-    if (ore.GetId() == 0x13)
+    if (ore.GetId() == ITEM_ARTICLE_SILVER)
         return true;
-    if (ore.GetId() == 0x14)
+    if (ore.GetId() == ITEM_ARTICLE_GOLD)
         return true;
-    if (ore.GetId() == 0x15)
+    if (ore.GetId() == ITEM_ARTICLE_MYSTRILE)
         return true;
-    if (ore.GetId() != 0x1C)
+    if (ore.GetId() != ITEM_ARTICLE_MYTHIC_STONE)
         return false;
     return true;
 }
 
 u32 BlacksmithShopResultSceneCore::CompareUpgradeLevel(u32 tool_id, u32 ore_id) const
 {
-    u32 current_level = tool_id & 7;
+    u32 current_level = tool_id & Tool::LEVEL_MASK;
     u32 target_level = ITEM_TOOL_LEVEL_IRON;
     u32 result = 0;
     switch (ore_id) {
@@ -205,7 +205,7 @@ u32 BlacksmithShopResultSceneCore::CompareUpgradeLevel(u32 tool_id, u32 ore_id) 
 
 u32 BlacksmithShopResultSceneCore::GetUpgradeWorkDays(u32 tool_id, u32 ore_id) const
 {
-    u32 current_level = tool_id & 7;
+    u32 current_level = tool_id & Tool::LEVEL_MASK;
     u32 target_level = ITEM_TOOL_LEVEL_IRON;
     u32 result = 0;
     switch (ore_id) {
@@ -333,7 +333,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                         phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                     } else {
                                         sprite->Show(cursor->selection, 0);
-                                        if ((held_tool->GetTool().GetId() & 7) == ITEM_TOOL_LEVEL_IRON) {
+                                        if ((held_tool->GetTool().GetId() & Tool::LEVEL_MASK) == ITEM_TOOL_LEVEL_IRON) {
                                             tool_id = save->farmer.GetUpgradedTool(
                                                 held_tool->GetTool()).GetId();
                                             used_base_tool = true;
@@ -363,7 +363,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                 } else {
                                     sprite->Show(cursor->selection, 0);
-                                    if ((rucksack->GetToolAt(GetItemIndex(slot, 0)).GetTool().GetId() & 7) == ITEM_TOOL_LEVEL_IRON) {
+                                    if ((rucksack->GetToolAt(GetItemIndex(slot, 0)).GetTool().GetId() & Tool::LEVEL_MASK) == ITEM_TOOL_LEVEL_IRON) {
                                         tool_id = save->farmer.GetUpgradedTool(
                                             rucksack->GetToolAt(GetItemIndex(slot, 0)).GetTool()).GetId();
                                         used_base_tool = true;
@@ -457,7 +457,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
         case BLACKSMITH_UPGRADE_CHECK_EXPERIENCE: {
             u32 needed = 0;
             i32 experience_slot = Farmer::TOOL_SLOT_SICKLE;
-            switch (tool_id >> 3) {
+            switch (tool_id >> Tool::KIND_SHIFT) {
             case ITEM_TOOL_KIND_SICKLE:
                 experience_slot = Farmer::TOOL_SLOT_SICKLE;
                 break;
@@ -599,7 +599,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                             rucksack->GetToolAt(GetItemIndex(sprite->GetHighlightedSlot(), 0))
                                 .SubtractAmount(1);
                         if (used_base_tool)
-                            tool_id = (tool_id >> 3) * 8;
+                            tool_id = (tool_id >> Tool::KIND_SHIFT) * Tool::LEVEL_COUNT;
                         // Fetch the fade object before loading the step on the order path.
                         HardwareBlendObject * fade = blend.object;
                         i16 step = BLEND_STEP_NORMAL;
