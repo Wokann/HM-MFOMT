@@ -5,6 +5,7 @@
 
 #if defined(REGION_JP)
 #define INTRO_SCENE_RESOURCE_MINIMUM 0x6B00
+#define INTRO_SCENE_REPEAT_8(step) step step step step step step step step
 #else
 #define INTRO_SCENE_RESOURCE_MINIMUM 0x6A00
 #endif

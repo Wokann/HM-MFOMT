@@ -763,9 +763,7 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     // The larger JP title buffer shifts the resource handles by 0x100.
     // The extra 320 updates keep their spill slots in the original order.
 #if defined(REGION_JP)
-#define INTRO_REPEAT_8(step) step step step step step step step step
-    INTRO_REPEAT_8(INTRO_REPEAT_8(++remaining; ++remaining; ++remaining; ++remaining; ++remaining;))
-#undef INTRO_REPEAT_8
+    INTRO_SCENE_REPEAT_8(INTRO_SCENE_REPEAT_8(++remaining; ++remaining; ++remaining; ++remaining; ++remaining;))
 #endif
     ++remaining, ++remaining, ++remaining, ++remaining;
     ++remaining, ++remaining, ++remaining, ++remaining;
