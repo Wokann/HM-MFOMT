@@ -74,29 +74,29 @@ SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
     HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
-    blend.object->Begin(0x889, 1, 1);
+    blend.object->Begin(SPRITE_GAME_BLEND_STEP, 1, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
     LoadAnimalCareMinigameGraphics(this);
     InitializeAnimalCareMinigameDisplay(this);
     music_player_0.Start(AUDIO_BGM_HARVEST_SPRITE_MINIGAME);
-    while (phase != 5) {
+    while (phase != SPRITE_GAME_EXIT) {
         UpdateHardwareFrame(this);
         switch (phase) {
-        case 0:
+        case SPRITE_GAME_INSTRUCTIONS:
             RunInstructions();
             break;
-        case 1:
+        case SPRITE_GAME_TARGET_SCORE:
             ShowAnimalCareMinigameTargetScore(this);
             break;
-        case 2:
+        case SPRITE_GAME_WAIT_FOR_START:
             WaitForStart();
             break;
-        case 3:
+        case SPRITE_GAME_PLAYING:
             RunAnimalCareMinigameRound(this);
             break;
-        case 4:
+        case SPRITE_GAME_RESULTS:
             ShowAnimalCareMinigameResults(this);
             break;
         }
@@ -104,7 +104,7 @@ SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
     if (!blend.object->IsLinked()) {
         {
             HardwareBlendObject & fade = *blend.object;
-            i16 step = 0x889;
+            i16 step = SPRITE_GAME_BLEND_STEP;
             fade.blend.End(step, 1, 1);
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
@@ -351,7 +351,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
 
     DrawMinigameTimer(core);
 
-    if (core->animations_paused == 1 || core->phase == 2) {
+    if (core->animations_paused == SPRITE_GAME_PAUSED || core->phase == SPRITE_GAME_WAIT_FOR_START) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             core->round_banner_group.sprites.Data(),
             core->round_banner_group.sprites.Count(), core->round_banner_parameters.Get());
@@ -361,7 +361,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
         core->golden_swirl_group.sprites.Count(), core->golden_swirl_parameters.Get());
 
     core->feed_cursor_parameters->x = core->feed_cursor_x;
-    if ((core->phase != 3 || !core->animations_paused) && core->animation_dirty) {
+    if ((core->phase != SPRITE_GAME_PLAYING || !core->animations_paused) && core->animation_dirty) {
         ResolveIndexedResourceHandle(core->feed_cursor_handle.Get(),
                                      GetAnimalCareSpriteResourceIndex(core));
         core->animation_dirty = 0;
@@ -580,7 +580,7 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
             core->timer_tiles.tiles, OBJ_VRAM_TILES[core->tiles.timer.GetTileIndex()],
             core->timer_tiles.TileBytes());
         if (core->seconds_remaining == 0) {
-            core->phase = 4;
+            core->phase = SPRITE_GAME_RESULTS;
             core->music_player_0.SetTempo(256);
             core->music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
         }
@@ -649,9 +649,9 @@ void HarvestSpriteAnimalCareCore::ResetState()
     feeds_counted = 0;
     feeding_mistakes = 0;
     feed_slot_index = 2;
-    phase = 0;
-    animations_paused = 0;
-    result_phase = 0;
+    phase = SPRITE_GAME_INSTRUCTIONS;
+    animations_paused = SPRITE_GAME_RUNNING;
+    result_phase = SPRITE_GAME_BEFORE_SUMMARY;
     feed_action_ready = 1;
     animation_dirty = 1;
     show_score_summary = 0;
@@ -667,19 +667,7 @@ extern i32 const gAnimalCareTutorialFeedingOrder[5];
 
 void HarvestSpriteAnimalCareCore::RunInstructions()
 {
-    enum Lesson {
-        OfferExplanation,
-        OpenIntroduction,
-        Introduction,
-        FeedingExample,
-        MissedFeeds,
-        TimedFeeds,
-        AskToRepeat,
-        OpenStartMessage,
-        StartMessage,
-    };
-
-    i32 lesson = OfferExplanation;
+    i32 lesson = ANIMAL_CARE_LESSON_OFFER_EXPLANATION;
     i32 message_pauses = 0;
     i32 frame = 0;
     i32 wait_frames[5];
@@ -727,7 +715,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
     u16 portrait = GetAnimalCareInstructionPortrait(this);
     portrait_window->ShowPortrait(portrait);
 
-    while (phase == 0) {
+    while (phase == SPRITE_GAME_INSTRUCTIONS) {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&state);
         i32 previous_state = ui_state->GetState();
@@ -745,30 +733,30 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
 
         switch (window_state) {
         case UI_WINDOW_HIDDEN:
-            if (lesson == StartMessage)
-                phase = 1;
-            else if (lesson == MissedFeeds) {
+            if (lesson == ANIMAL_CARE_LESSON_START_MESSAGE)
+                phase = SPRITE_GAME_TARGET_SCORE;
+            else if (lesson == ANIMAL_CARE_LESSON_MISSED_FEEDS) {
                 show_missed_feeds = 1;
                 if (first_finished) {
                     OpenUiWindow(ui_state.Get());
-                    lesson = TimedFeeds;
+                    lesson = ANIMAL_CARE_LESSON_TIMED_FEEDS;
                     frame = 0;
                     for (slot = 0; slot < 5; ++slot) {
                         chicken_phases[slot] = ANIMAL_CARE_CHICKEN_WAITING;
                         chicken_graphics_dirty[slot] = 1;
                     }
                 }
-            } else if (lesson == TimedFeeds) {
+            } else if (lesson == ANIMAL_CARE_LESSON_TIMED_FEEDS) {
                 show_timed_feeds = 1;
                 if (second_finished) {
                     ResetState();
                     OpenUiWindow(ui_state.Get());
-                    lesson = AskToRepeat;
+                    lesson = ANIMAL_CARE_LESSON_ASK_TO_REPEAT;
                     frame = 0;
                     HardwareBlendObject * fade = blend.object;
                     if (!blend.IsQueued()) {
                         {
-                            u32 step = 0x889;
+                            u32 step = SPRITE_GAME_BLEND_STEP;
                             HardwareBlendController * controller = &fade->blend;
                             controller->End(step, 1, true);
                         }
@@ -780,24 +768,24 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                     {
                         HardwareBlendObject * fade = blend.object;
-                        u32 step = 0x889;
+                        u32 step = SPRITE_GAME_BLEND_STEP;
                         fade->blend.Begin(step, 1, true);
                     }
                     GetHardwareCommandList(&state)->Append(blend.object);
                 }
             } else {
                 OpenUiWindow(ui_state.Get());
-                if (lesson != OfferExplanation && lesson != AskToRepeat) {
+                if (lesson != ANIMAL_CARE_LESSON_OFFER_EXPLANATION && lesson != ANIMAL_CARE_LESSON_ASK_TO_REPEAT) {
                     ++lesson;
                     frame = 0;
-                    if (lesson != Introduction && lesson != StartMessage) {
+                    if (lesson != ANIMAL_CARE_LESSON_INTRODUCTION && lesson != ANIMAL_CARE_LESSON_START_MESSAGE) {
                         for (slot = 0; slot < 5; ++slot) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_WAITING;
                             chicken_graphics_dirty[slot] = 1;
                         }
                     }
                 }
-                if (lesson == MissedFeeds) {
+                if (lesson == ANIMAL_CARE_LESSON_MISSED_FEEDS) {
                     {
                         u32 variation = 60;
                         for (slot = 0; slot < 5; ++slot)
@@ -820,36 +808,36 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 break;
             case UI_WINDOW_OPENING:
                 switch (lesson) {
-                case OfferExplanation:
+                case ANIMAL_CARE_LESSON_OFFER_EXPLANATION:
                     SetUiWindowPromptChoices(
                         ui_state.Get(), gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion,
                         gText_HarvestSpriteMiniGame_AnimalHusbandry_Yes,
                         gText_HarvestSpriteMiniGame_AnimalHusbandry_No, 0, 0, 0);
                     break;
-                case Introduction:
+                case ANIMAL_CARE_LESSON_INTRODUCTION:
                     SetUiWindowText(ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_AnimalHusbandry_Introduction);
                     break;
-                case FeedingExample:
+                case ANIMAL_CARE_LESSON_FEEDING_EXAMPLE:
                     SetUiWindowText(ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_AnimalHusbandry_FeedingInstructions);
                     break;
-                case MissedFeeds:
+                case ANIMAL_CARE_LESSON_MISSED_FEEDS:
                     SetUiWindowText(
                         ui_state.Get(),
                         gText_HarvestSpriteMiniGame_AnimalHusbandry_ChickenBehaviorInstructions);
                     break;
-                case TimedFeeds:
+                case ANIMAL_CARE_LESSON_TIMED_FEEDS:
                     SetUiWindowText(ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_AnimalHusbandry_WatchInstructions);
                     break;
-                case AskToRepeat:
+                case ANIMAL_CARE_LESSON_ASK_TO_REPEAT:
                     SetUiWindowPromptChoices(
                         ui_state.Get(), gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandQuestion,
                         gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandYes,
                         gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandAgain, 0, 0, 0);
                     break;
-                case StartMessage:
+                case ANIMAL_CARE_LESSON_START_MESSAGE:
                     SetUiWindowText(ui_state.Get(), gText_HarvestSpriteMiniGame_AnimalHusbandry_Start);
                     break;
                 }
@@ -857,16 +845,16 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
             case UI_WINDOW_CHOICES:
                 switch (ui_state->GetChoiceResult()) {
                 case 1:
-                    if (lesson == OfferExplanation)
-                        lesson = OpenIntroduction;
-                    else if (lesson == AskToRepeat)
-                        lesson = OpenStartMessage;
+                    if (lesson == ANIMAL_CARE_LESSON_OFFER_EXPLANATION)
+                        lesson = ANIMAL_CARE_LESSON_OPEN_INTRODUCTION;
+                    else if (lesson == ANIMAL_CARE_LESSON_ASK_TO_REPEAT)
+                        lesson = ANIMAL_CARE_LESSON_OPEN_START_MESSAGE;
                     break;
                 case 2:
-                    if (lesson == OfferExplanation)
-                        lesson = OpenStartMessage;
-                    else if (lesson == AskToRepeat) {
-                        lesson = OpenIntroduction;
+                    if (lesson == ANIMAL_CARE_LESSON_OFFER_EXPLANATION)
+                        lesson = ANIMAL_CARE_LESSON_OPEN_START_MESSAGE;
+                    else if (lesson == ANIMAL_CARE_LESSON_ASK_TO_REPEAT) {
+                        lesson = ANIMAL_CARE_LESSON_OPEN_INTRODUCTION;
                         message_pauses = 0;
                         frame = 0;
                         for (slot = 0; slot < 5; ++slot) {
@@ -891,7 +879,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
             }
             break;
         case UI_WINDOW_PRINTING:
-            if (lesson == FeedingExample && previous_state == UI_WINDOW_WAITING) {
+            if (lesson == ANIMAL_CARE_LESSON_FEEDING_EXAMPLE && previous_state == UI_WINDOW_WAITING) {
                 ++message_pauses;
                 if (!feeding_shown && message_pauses == 2)
                     ui_state->DisableResume();
@@ -904,9 +892,9 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
 
         // Advance the example in lockstep with the instruction window.
         switch (lesson) {
-        case OfferExplanation:
+        case ANIMAL_CARE_LESSON_OFFER_EXPLANATION:
             break;
-        case FeedingExample: {
+        case ANIMAL_CARE_LESSON_FEEDING_EXAMPLE: {
             // The scan finishes at slot five. Access the object bytes because the
             // tutorial writes phase_flags[0], just past chicken_graphics_dirty.
             u8 * const bytes = reinterpret_cast<u8 *>(this);
@@ -989,7 +977,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
         } break;
 
         // In the first example, wait for all five chickens before moving the cursor.
-        case MissedFeeds:
+        case ANIMAL_CARE_LESSON_MISSED_FEEDS:
             if (show_missed_feeds) {
                 for (slot = 0; slot < 5; ++slot) {
                     switch (chicken_phases[slot]) {
@@ -1100,7 +1088,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
             break;
 
         // In the second example, feed each chicken in the scheduled order.
-        case TimedFeeds:
+        case ANIMAL_CARE_LESSON_TIMED_FEEDS:
             if (show_timed_feeds) {
                 if (frame == 0) {
                     frame = 1;
@@ -1301,7 +1289,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
     }
 
     DrawAnimalCareMinigameFrame(core);
-    while (core->phase == 1)
+    while (core->phase == SPRITE_GAME_TARGET_SCORE)
     {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
@@ -1320,7 +1308,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
         switch (next_state) {
         case UI_WINDOW_HIDDEN:
             if (!score_pending)
-                core->phase = 2;
+                core->phase = SPRITE_GAME_WAIT_FOR_START;
             else
                 OpenUiWindow(core->ui_state.Get());
             break;
@@ -1354,54 +1342,46 @@ void HarvestSpriteAnimalCareCore::WaitForStart()
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     DrawAnimalCareMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
-    while (phase == 2) {
+    while (phase == SPRITE_GAME_WAIT_FOR_START) {
         UpdateHardwareFrame(this);
         DrawAnimalCareMinigameFrame(this);
         if (++frames > 120)
-            phase = 3;
+            phase = SPRITE_GAME_PLAYING;
     }
 }
 
 extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core)
 {
-    enum {
-        Playing = 3,
-        Running = 0,
-        Paused = 1,
-        FramesPerSecond = 60,
-        RoundIndicatorPalette = 3,
-        PlaybackDelta = 256,
-    };
     i32 frame = 0;
     for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->chicken_phases)); ++i) {
         core->chicken_phases[i] = ANIMAL_CARE_CHICKEN_WAITING;
         core->chicken_graphics_dirty[i] = 1;
     }
     IndexedResourceHandle * handle = new IndexedResourceHandle(
-        core->pause_banner_archive.Get(), 0, PlaybackDelta);
+        core->pause_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
     core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
     core->round_banner_group = core->round_banner_handle->GetGroupData();
 
     UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
-        core->tiles.round_banner, RoundIndicatorPalette);
+        core->tiles.round_banner, SPRITE_GAME_ROUND_PALETTE);
 
     DrawAnimalCareMinigameFrame(core);
 
-    while (core->phase == Playing) {
+    while (core->phase == SPRITE_GAME_PLAYING) {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (core->animations_paused) {
-        case Running:
+        case SPRITE_GAME_RUNNING:
             UpdateAnimalCareInput(core);
             UpdateAnimalCareChickenStates(core);
             AdvanceAnimalCareSlotCounters(core);
             ++frame;
             UpdateAnimalCareCountdown(core, frame);
-            if (frame == FramesPerSecond)
+            if (frame == SPRITE_GAME_FRAMES_PER_SECOND)
                 frame = 0;
             break;
-        case Paused:
+        case SPRITE_GAME_PAUSED:
             if (GetHardwarePressedKeys(&core->state) & START_BUTTON)
                 ToggleAnimalCareAnimationPause(core);
             break;
@@ -1427,14 +1407,6 @@ extern "C" void * memcpy(void *, void const *, u32);
 
 extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core)
 {
-    enum {
-        NUM_SCORE_ROWS = 3,
-        TILES_PER_SCORE_ROW = UiTextTileBuffer<4>::TileCount,
-        MAX_DISPLAYED_SCORE = 99,
-        LEFT_SCORE_SPRITE_TILES = 36,
-        RIGHT_SCORE_SPRITE_TILES = 40,
-    };
-
     i32 i = 0;
     core->selection_index = i;
     core->animation_dirty = 1;
@@ -1451,17 +1423,17 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     core->score = core->feeds_counted - core->feeding_mistakes;
     if (core->score < 0)
         core->score = 0;
-    if (core->feeds_counted > MAX_DISPLAYED_SCORE)
-        core->feeds_counted = MAX_DISPLAYED_SCORE;
-    if (core->feeding_mistakes > MAX_DISPLAYED_SCORE)
-        core->feeding_mistakes = MAX_DISPLAYED_SCORE;
-    if (core->score > MAX_DISPLAYED_SCORE)
-        core->score = MAX_DISPLAYED_SCORE;
+    if (core->feeds_counted > ANIMAL_CARE_MAX_DISPLAYED_SCORE)
+        core->feeds_counted = ANIMAL_CARE_MAX_DISPLAYED_SCORE;
+    if (core->feeding_mistakes > ANIMAL_CARE_MAX_DISPLAYED_SCORE)
+        core->feeding_mistakes = ANIMAL_CARE_MAX_DISPLAYED_SCORE;
+    if (core->score > ANIMAL_CARE_MAX_DISPLAYED_SCORE)
+        core->score = ANIMAL_CARE_MAX_DISPLAYED_SCORE;
 
-    i32 final_scores[NUM_SCORE_ROWS];
-    i32 snapshot[NUM_SCORE_ROWS];
+    i32 final_scores[ANIMAL_CARE_NUM_SCORE_ROWS];
+    i32 snapshot[ANIMAL_CARE_NUM_SCORE_ROWS];
     {
-        i32 values[NUM_SCORE_ROWS];
+        i32 values[ANIMAL_CARE_NUM_SCORE_ROWS];
         i32 * row = values;
         *row = core->feeds_counted;
         ++row;
@@ -1501,7 +1473,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     // Start each score row at zero before counting up to its final value.
     char score_text[8];
     FormatMenuDecimal(0, score_text, 0);
-    for (i = 0; i < NUM_SCORE_ROWS; ++i) {
+    for (i = 0; i < ANIMAL_CARE_NUM_SCORE_ROWS; ++i) {
         core->result_tiles[i].Clear();
         if (i != 1) {
             i32 x = 32 - strlen(score_text) * 8;
@@ -1512,7 +1484,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         }
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
         void const * buffer = core->result_tiles[i].TileData();
-        u32 tile = i * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
+        u32 tile = i * ANIMAL_CARE_TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
         // Keep the queue live separately while constructing the transfer.
         HardwareDmaQueue * target = queue;
         QueueResultTransfer(target, buffer, OBJ_VRAM_TILES[tile],
@@ -1520,11 +1492,11 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         FillHardwareDma3(0, &core->result_sprites[i], sizeof(core->result_sprites[i]));
         if (i != 2) {
             core->result_sprites[i] = InitializeMosaicSpriteOam(
-                120, i * 16 + 109, core->tiles.result_score.GetTileIndex() + i * TILES_PER_SCORE_ROW, 2, 0,
+                120, i * 16 + 109, core->tiles.result_score.GetTileIndex() + i * ANIMAL_CARE_TILES_PER_SCORE_ROW, 2, 0,
                 ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
         } else {
             core->result_sprites[2] = InitializeMosaicSpriteOam(
-                184, 141, core->tiles.result_score.GetTileIndex() + 2 * TILES_PER_SCORE_ROW, 2, 0,
+                184, 141, core->tiles.result_score.GetTileIndex() + 2 * ANIMAL_CARE_TILES_PER_SCORE_ROW, 2, 0,
                 ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
         }
     }
@@ -1537,7 +1509,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     core->feed_icon_parameters->x = 112;
     core->feed_icon_parameters->y = 117;
     IndexedResourceSpriteParameters * feed_sprite = core->feed_icon_parameters.Get();
-    feed_sprite->tile_offset = core->tiles.result_score.GetTileIndex() + LEFT_SCORE_SPRITE_TILES;
+    feed_sprite->tile_offset = core->tiles.result_score.GetTileIndex() + ANIMAL_CARE_LEFT_SCORE_SPRITE_TILES;
     core->feed_icon_parameters->palette_offset = 9;
     core->feed_icon_parameters->mosaic = 1;
     core->feed_icon_group = core->feed_icon_handle->GetGroupData();
@@ -1547,7 +1519,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         IndexedResourceTileUnit const * source = tiles.data;
         u32 tile = core->tiles.result_score.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
-        QueueResultTransfer(queue, source, OBJ_VRAM_TILES[tile + LEFT_SCORE_SPRITE_TILES], bytes);
+        QueueResultTransfer(queue, source, OBJ_VRAM_TILES[tile + ANIMAL_CARE_LEFT_SCORE_SPRITE_TILES], bytes);
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -1570,7 +1542,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     core->mistake_icon_parameters->x = 104;
     core->mistake_icon_parameters->y = 125;
     IndexedResourceSpriteParameters * mistake_sprite = core->mistake_icon_parameters.Get();
-    mistake_sprite->tile_offset = core->tiles.result_score.GetTileIndex() + RIGHT_SCORE_SPRITE_TILES;
+    mistake_sprite->tile_offset = core->tiles.result_score.GetTileIndex() + ANIMAL_CARE_RIGHT_SCORE_SPRITE_TILES;
     core->mistake_icon_parameters->palette_offset = 11;
     core->mistake_icon_parameters->mosaic = 1;
     core->mistake_icon_group = core->mistake_icon_handle->GetGroupData();
@@ -1580,7 +1552,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         IndexedResourceTileUnit const * source = tiles.data;
         u32 tile = core->tiles.result_score.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
-        QueueResultTransfer(queue, source, OBJ_VRAM_TILES[tile + RIGHT_SCORE_SPRITE_TILES], bytes);
+        QueueResultTransfer(queue, source, OBJ_VRAM_TILES[tile + ANIMAL_CARE_RIGHT_SCORE_SPRITE_TILES], bytes);
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -1640,17 +1612,17 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
 
     i32 intro_frame = 0;
     i32 reaction_frame = 0;
-    i32 displayed_scores[NUM_SCORE_ROWS];
-    for (i32 j = 0; j < NUM_SCORE_ROWS; ++j)
+    i32 displayed_scores[ANIMAL_CARE_NUM_SCORE_ROWS];
+    for (i32 j = 0; j < ANIMAL_CARE_NUM_SCORE_ROWS; ++j)
         displayed_scores[j] = 0;
     i32 score_row = 0;
-    while (core->phase == 4) {
+    while (core->phase == SPRITE_GAME_RESULTS) {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
-        if (core->result_phase == 0) {
+        if (core->result_phase == SPRITE_GAME_BEFORE_SUMMARY) {
             if (++intro_frame == 120) {
                 intro_frame = 0;
-                core->result_phase = 1;
+                core->result_phase = SPRITE_GAME_COUNT_SCORES;
             }
         } else {
             u32 keys = GetHardwareRepeatedKeys(&core->state);
@@ -1687,7 +1659,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
             }
 
             switch (static_cast<i32>(core->result_phase)) {
-            case 1:
+            case SPRITE_GAME_COUNT_SCORES:
                 if (core->show_score_summary != 0) {
                     if (++count_frame == 20) {
                         count_frame = 0;
@@ -1704,7 +1676,8 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                         }
                         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                         void const * buffer = core->result_tiles[score_row].TileData();
-                        u32 tile = score_row * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
+                        u32 tile = score_row * ANIMAL_CARE_TILES_PER_SCORE_ROW
+                            + core->tiles.result_score.GetTileIndex();
                         // Keep the queue live separately while constructing the transfer.
                         HardwareDmaQueue * target = queue;
                         QueueResultTransfer(target, buffer, OBJ_VRAM_TILES[tile],
@@ -1712,8 +1685,8 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                     }
                     if (displayed_scores[score_row] == final_scores[score_row])
                         ++score_row;
-                    if (keys & (A_BUTTON | START_BUTTON)) {
-                        for (i = 0; i < NUM_SCORE_ROWS; ++i) {
+                    if (keys & SPRITE_GAME_RESULT_KEYS) {
+                        for (i = 0; i < ANIMAL_CARE_NUM_SCORE_ROWS; ++i) {
                             displayed_scores[i] = final_scores[i];
                             FormatMenuDecimal(displayed_scores[i], score_text, 0);
                             core->result_tiles[i].Clear();
@@ -1726,7 +1699,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                             }
                             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                             void const * buffer = core->result_tiles[i].TileData();
-                            u32 tile = i * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
+                            u32 tile = i * ANIMAL_CARE_TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
                             // Keep the queue live separately while constructing the transfer.
                             HardwareDmaQueue * target = queue;
                             QueueResultTransfer(target, buffer, OBJ_VRAM_TILES[tile],
@@ -1735,10 +1708,10 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                     }
                     if (displayed_scores[0] == final_scores[0] && displayed_scores[1] == final_scores[1]
                         && displayed_scores[2] == final_scores[2])
-                        core->result_phase = 2;
+                        core->result_phase = SPRITE_GAME_SHOW_BANNER;
                 }
                 break;
-            case 2:
+            case SPRITE_GAME_SHOW_BANNER:
                 ++reaction_frame;
                 if (reaction_frame == 60) {
                     core->show_result_sprite = 1;
@@ -1749,13 +1722,13 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                 }
                 if (reaction_frame == 240) {
                     reaction_frame = 0;
-                    core->result_phase = 3;
+                    core->result_phase = SPRITE_GAME_WAIT_FOR_EXIT;
                 }
                 break;
-            case 3:
+            case SPRITE_GAME_WAIT_FOR_EXIT:
                 ++reaction_frame;
-                if ((keys & (A_BUTTON | START_BUTTON)) || reaction_frame == 600)
-                    core->phase = 5;
+                if ((keys & SPRITE_GAME_RESULT_KEYS) || reaction_frame == 600)
+                    core->phase = SPRITE_GAME_EXIT;
                 break;
             }
         }
@@ -2009,14 +1982,14 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
 extern "C" void ToggleAnimalCareAnimationPause(HarvestSpriteAnimalCareCore * core)
 {
     core->music_player_3.Start(AUDIO_SFX_ATTENTION_CHIME);
-    if (core->animations_paused == 0)
+    if (core->animations_paused == SPRITE_GAME_RUNNING)
     {
-        core->animations_paused = 1;
+        core->animations_paused = SPRITE_GAME_PAUSED;
         PauseAnimalCareAnimations(core);
     }
     else
     {
-        core->animations_paused = 0;
+        core->animations_paused = SPRITE_GAME_RUNNING;
         ResumeAnimalCareAnimations(core);
     }
 }

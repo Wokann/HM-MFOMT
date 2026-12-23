@@ -67,29 +67,29 @@ SceneTransitionOwner HarvestSpriteHarvestingCore::Run()
     HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
-    blend.object->Begin(0x889, 1, 1);
+    blend.object->Begin(SPRITE_GAME_BLEND_STEP, 1, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
     LoadHarvestingMinigameGraphics(this);
     InitializeHarvestingMinigameDisplay(this);
     music_player_0.Start(AUDIO_BGM_HARVEST_SPRITE_MINIGAME);
-    while (phase != 5) {
+    while (phase != SPRITE_GAME_EXIT) {
         UpdateHardwareFrame(this);
         switch (phase) {
-        case 0:
+        case SPRITE_GAME_INSTRUCTIONS:
             RunHarvestingMinigameInstructions(this);
             break;
-        case 1:
+        case SPRITE_GAME_TARGET_SCORE:
             ShowHarvestingMinigameTargetScore(this);
             break;
-        case 2:
+        case SPRITE_GAME_WAIT_FOR_START:
             WaitForStart();
             break;
-        case 3:
+        case SPRITE_GAME_PLAYING:
             RunHarvestingMinigameRound(this);
             break;
-        case 4:
+        case SPRITE_GAME_RESULTS:
             ShowHarvestingMinigameResults(this);
             break;
         }
@@ -97,7 +97,7 @@ SceneTransitionOwner HarvestSpriteHarvestingCore::Run()
     if (!blend.object->IsLinked()) {
         {
             HardwareBlendObject & fade = *blend.object;
-            i16 step = 0x889;
+            i16 step = SPRITE_GAME_BLEND_STEP;
             fade.blend.End(step, 1, 1);
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
@@ -253,12 +253,6 @@ extern "C" u16 SelectHarvestingSpriteAnimation(HarvestSpriteHarvestingCore & cor
 
 extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
 {
-    enum {
-        EmotionPalette = 6,
-        HarvestingSpritePalette = 10,
-        ResultSpriteY = 80,
-    };
-
     if (core->show_score_summary) {
         HardwareSpriteOamEntry const * sprite = core->result_sprites;
         i32 remaining = ARRAY_COUNT(core->result_sprites) - 1;
@@ -271,7 +265,8 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
 
     DrawMinigameTimer(core);
 
-    if (static_cast<u32>(core->activity_state) - 2 <= 1 || core->phase == 2) {
+    if (static_cast<u32>(core->activity_state) - HARVESTING_PAUSED_ACTIVE <= 1
+        || core->phase == SPRITE_GAME_WAIT_FOR_START) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             core->round_banner_group.sprites.Data(),
             core->round_banner_group.sprites.Count(), core->round_banner_parameters.Get());
@@ -286,12 +281,12 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
         core->golden_swirl_group.sprites.Data(),
         core->golden_swirl_group.sprites.Count(), core->golden_swirl_parameters.Get());
 
-    if (core->phase - 4 > 1) {
+    if (core->phase - SPRITE_GAME_RESULTS > 1) {
         SmartPtr<IndexedResourceHandle> & handle = core->emotion_bubble_handle;
         if (UpdateIndexedResourceHandle(handle.Get()).flags.group_changed) {
             core->emotion_bubble_group = handle->GetGroupData();
             UPLOAD_MINIGAME_GROUP(&core->state, core->emotion_bubble_group,
-                core->tiles.emotion_bubble, EmotionPalette);
+                core->tiles.emotion_bubble, HARVESTING_EMOTION_PALETTE);
         }
         if (core->animation_stage == 3) {
             DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -304,7 +299,7 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
             core->emotion_bubble_group.sprites.Count(), core->emotion_bubble_parameters.Get());
     }
 
-    if (core->phase != 3 && core->phase != 0) {
+    if (core->phase != SPRITE_GAME_PLAYING && core->phase != SPRITE_GAME_INSTRUCTIONS) {
         IndexedResourceHandle * handle = core->harvesting_sprite_handle.Get();
         ResolveIndexedResourceHandle(handle, SelectHarvestingSpriteAnimation(*core));
     } else if (core->animation_dirty) {
@@ -318,7 +313,7 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
         if (UpdateIndexedResourceHandle(handle.Get()).flags.group_changed) {
             core->harvesting_sprite_group = handle->GetGroupData();
             UPLOAD_MINIGAME_GROUP(&core->state, core->harvesting_sprite_group,
-                core->tiles.harvesting_sprite, HarvestingSpritePalette);
+                core->tiles.harvesting_sprite, HARVESTING_SPRITE_PALETTE);
         }
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -328,7 +323,7 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
     if (core->show_result_sprite) {
         SmartPtr<IndexedResourceSpriteParameters> & parameters = core->actor_shadow_parameters;
         parameters->x = core->result_sprite_x;
-        parameters->y = ResultSpriteY;
+        parameters->y = HARVESTING_RESULT_SPRITE_Y;
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             core->actor_shadow_group.sprites.Data(),
             core->actor_shadow_group.sprites.Count(), parameters.Get());
@@ -371,7 +366,7 @@ extern "C" void UpdateHarvestingCountdown(HarvestSpriteHarvestingCore * core, i3
             core->timer_tiles.tiles, OBJ_VRAM_TILES[core->tiles.timer.GetTileIndex()],
             core->timer_tiles.TileBytes());
         if (core->seconds_remaining == 0) {
-            core->phase = 4;
+            core->phase = SPRITE_GAME_RESULTS;
             core->animation_stage = 0;
             core->music_player_0.SetTempo(256);
             core->music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
@@ -403,9 +398,9 @@ void HarvestSpriteHarvestingCore::ConfigureDifficulty()
 
 void HarvestSpriteHarvestingCore::ResetState()
 {
-    phase = 0;
-    activity_state = 0;
-    result_stage = 0;
+    phase = SPRITE_GAME_INSTRUCTIONS;
+    activity_state = HARVESTING_ACTIVE;
+    result_stage = SPRITE_GAME_BEFORE_SUMMARY;
     animation_stage = 0;
     press_interval_frames = 0;
     press_count = 0;
@@ -429,7 +424,7 @@ extern "C" u16 GetHarvestingInstructionPortrait(HarvestSpriteHarvestingCore * co
 
 extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * core)
 {
-    i32 page = 0;
+    i32 page = HARVESTING_LESSON_OFFER_EXPLANATION;
     i32 frame = 0;
     core->instruction_fatigue_animation = 0;
     core->instruction_success_animation = 0;
@@ -451,7 +446,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
     window = core->ui_state.Get();
     window->ShowPortrait(GetHarvestingInstructionPortrait(core));
 
-    while (core->phase == 0) {
+    while (core->phase == SPRITE_GAME_INSTRUCTIONS) {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
 
@@ -465,13 +460,13 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
         HardwareMusicPlayerSlot * music = &core->music_player_1;
         switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music)) {
         case UI_WINDOW_HIDDEN:
-            if (page == 8) {
-                core->phase = 1;
+            if (page == HARVESTING_LESSON_FINISHED) {
+                core->phase = SPRITE_GAME_TARGET_SCORE;
             } else {
                 OpenUiWindow(core->ui_state.Get());
-                if (page == 5) {
+                if (page == HARVESTING_LESSON_ASK_TO_REPEAT) {
                     if (!core->blend.IsQueued()) {
-                        core->blend.End(0x889, 1, 1);
+                        core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1);
                         GetHardwareCommandList(&core->state)->Append(core->blend.object);
                     }
                     while (core->blend.IsQueued()) {
@@ -479,7 +474,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                         DrawHarvestingMinigameFrame(core);
                     }
                     HardwareBlendObject * fade = core->blend.object;
-                    i16 step = 0x889;
+                    i16 step = SPRITE_GAME_BLEND_STEP;
                     fade->Begin(step, 1, 1);
                     GetHardwareCommandList(&core->state)->Append(core->blend.object);
                 }
@@ -492,29 +487,29 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 break;
             case UI_WINDOW_OPENING:
                 switch (page) {
-                case 0:
+                case HARVESTING_LESSON_OFFER_EXPLANATION:
                     SetUiWindowPromptChoices(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion,
                         gText_HarvestSpriteMiniGame_Harvest_Yes,
                         gText_HarvestSpriteMiniGame_Harvest_No, nullptr, nullptr, nullptr);
                     break;
-                case 1:
+                case HARVESTING_LESSON_INTRODUCTION:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_Introduction);
                     ++page;
                     break;
-                case 2:
+                case HARVESTING_LESSON_INSTRUCTIONS:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_Instructions);
                     ++page;
                     break;
-                case 3:
+                case HARVESTING_LESSON_FATIGUE_WARNING:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_FatigueWarning);
                     frame = 0;
                     ++page;
                     break;
-                case 4:
+                case HARVESTING_LESSON_REST_INSTRUCTIONS:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_RestInstructions);
                     core->ui_state->DisableResume();
@@ -522,7 +517,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                     ++page;
                     core->instruction_fatigue_animation = 0;
                     break;
-                case 5:
+                case HARVESTING_LESSON_ASK_TO_REPEAT:
                     SetUiWindowPromptChoices(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_UnderstandQuestion,
                         gText_HarvestSpriteMiniGame_Harvest_UnderstandYes,
@@ -534,7 +529,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                     ++page;
                     frame = 0;
                     break;
-                case 7:
+                case HARVESTING_LESSON_START_MESSAGE:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Harvest_Start);
                     ++page;
@@ -548,16 +543,16 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             case UI_WINDOW_CHOICES:
                 switch (core->ui_state->GetChoiceResult()) {
                 case 1:
-                    if (page == 0)
-                        page = 1;
-                    else if (page == 6)
-                        page = 7;
+                    if (page == HARVESTING_LESSON_OFFER_EXPLANATION)
+                        page = HARVESTING_LESSON_INTRODUCTION;
+                    else if (page == HARVESTING_LESSON_WAIT_FOR_CHOICE)
+                        page = HARVESTING_LESSON_START_MESSAGE;
                     break;
                 case 2:
-                    if (page == 0)
-                        page = 7;
-                    else if (page == 6) {
-                        page = 1;
+                    if (page == HARVESTING_LESSON_OFFER_EXPLANATION)
+                        page = HARVESTING_LESSON_START_MESSAGE;
+                    else if (page == HARVESTING_LESSON_WAIT_FOR_CHOICE) {
+                        page = HARVESTING_LESSON_INTRODUCTION;
                         rested = 0;
                     }
                     break;
@@ -566,7 +561,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             }
             break;
         case UI_WINDOW_PRINTING:
-            if (previous_state == UI_WINDOW_WAITING && !rested && page == 4)
+            if (previous_state == UI_WINDOW_WAITING && !rested && page == HARVESTING_LESSON_REST_INSTRUCTIONS)
                 core->ui_state->DisableResume();
             break;
         case UI_WINDOW_OPENING:
@@ -577,7 +572,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
         }
 
         switch (page - 1) {
-        case 2:
+        case HARVESTING_LESSON_INSTRUCTIONS:
             if (frame == 0) {
                 core->action_active = 1;
                 core->animation_dirty = 1;
@@ -585,7 +580,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             }
             core->music_player_2.StartIfChangedOrPaused(AUDIO_SFX_HARVEST_MINIGAME_ACTION);
             break;
-        case 3:
+        case HARVESTING_LESSON_FATIGUE_WARNING:
             if (!core->instruction_fatigue_animation)
                 core->music_player_2.StartIfChangedOrPaused(AUDIO_SFX_HARVEST_MINIGAME_ACTION);
             if (frame == 30) {
@@ -616,7 +611,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             }
             ++frame;
             break;
-        case 4:
+        case HARVESTING_LESSON_REST_INSTRUCTIONS:
             if (!core->instruction_success_animation)
                 core->music_player_2.StartIfChangedOrPaused(AUDIO_SFX_HARVEST_MINIGAME_ACTION);
             if (frame == 0) {
@@ -724,7 +719,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     }
 
     DrawHarvestingMinigameFrame(core);
-    while (core->phase == 1)
+    while (core->phase == SPRITE_GAME_TARGET_SCORE)
     {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
@@ -743,7 +738,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         switch (next_state) {
         case UI_WINDOW_HIDDEN:
             if (!score_pending)
-                core->phase = 2;
+                core->phase = SPRITE_GAME_WAIT_FOR_START;
             else
                 OpenUiWindow(core->ui_state.Get());
             break;
@@ -778,84 +773,71 @@ void HarvestSpriteHarvestingCore::WaitForStart()
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     DrawHarvestingMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
-    while (phase == 2) {
+    while (phase == SPRITE_GAME_WAIT_FOR_START) {
         UpdateHardwareFrame(this);
         DrawHarvestingMinigameFrame(this);
         if (++frames > 120)
-            phase = 3;
+            phase = SPRITE_GAME_PLAYING;
     }
 }
 
 extern "C" void RunHarvestingMinigameRound(HarvestSpriteHarvestingCore * core)
 {
-    enum {
-        Playing = 3,
-        Harvesting = 0,
-        Recovering = 1,
-        Paused = 2,
-        ResultPause = 3,
-        FramesPerSecond = 60,
-        RoundIndicatorPalette = 3,
-        PlaybackDelta = 256,
-        HarvestingSound = 189,
-        InitialEffectX = 0x85,
-        EffectMovement = 0x20,
-    };
     i32 countdown_frame;
     i32 recovery_frame;
     recovery_frame = 0;
     countdown_frame = 0;
-    u16 effect_x_q8 = InitialEffectX * 256;
+    u16 effect_x_q8 = HARVESTING_EFFECT_START_X * 256;
     IndexedResourceHandle * handle = new IndexedResourceHandle(
-        core->pause_banner_archive.Get(), 0, PlaybackDelta);
+        core->pause_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
     core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
     core->round_banner_group = core->round_banner_handle->GetGroupData();
 
     UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
-        core->tiles.round_banner, RoundIndicatorPalette);
+        core->tiles.round_banner, SPRITE_GAME_ROUND_PALETTE);
 
     DrawHarvestingMinigameFrame(core);
-    while (core->phase == Playing) {
+    while (core->phase == SPRITE_GAME_PLAYING) {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (core->activity_state) {
-        case Harvesting:
+        case HARVESTING_ACTIVE:
             HandleHarvestingRoundInput(core);
             ++core->press_interval_frames;
             ++countdown_frame;
             UpdateHarvestingCountdown(core, countdown_frame);
-            if (countdown_frame == FramesPerSecond)
+            if (countdown_frame == SPRITE_GAME_FRAMES_PER_SECOND)
                 countdown_frame = 0;
             if (core->action_active != 0)
-                core->music_player_2.StartIfChangedOrPaused(HarvestingSound);
+                core->music_player_2.StartIfChangedOrPaused(AUDIO_SFX_HARVEST_MINIGAME_ACTION);
             break;
-        case Recovering:
+        case HARVESTING_RECOVERING:
             core->TogglePause();
             if (!(GetHardwarePressedKeys(&core->state) & START_BUTTON)) {
                 ++countdown_frame;
                 UpdateHarvestingCountdown(core, countdown_frame);
-                if (countdown_frame == FramesPerSecond)
+                if (countdown_frame == SPRITE_GAME_FRAMES_PER_SECOND)
                     countdown_frame = 0;
                 if (core->harvest_succeeded == 0 && recovery_frame <= 32) {
-                    effect_x_q8 += EffectMovement;
+                    effect_x_q8 += HARVESTING_EFFECT_DELTA_X_Q8;
                     core->result_sprite_x = effect_x_q8 >> 8;
                 }
                 if (core->harvest_succeeded == 0 && recovery_frame == 33) {
                     core->force_idle_animation = 1;
                     core->animation_dirty = 1;
-                    effect_x_q8 = InitialEffectX * 256;
-                    core->result_sprite_x = InitialEffectX;
+                    effect_x_q8 = HARVESTING_EFFECT_START_X * 256;
+                    core->result_sprite_x = HARVESTING_EFFECT_START_X;
                 }
-                if (++recovery_frame == FramesPerSecond) {
+                if (++recovery_frame == SPRITE_GAME_FRAMES_PER_SECOND) {
                     recovery_frame = 0;
                     core->animation_dirty = 1;
-                    core->activity_state = Harvesting;
+                    core->activity_state = HARVESTING_ACTIVE;
                 }
             }
             break;
-        case Paused:
-        case ResultPause:
+        case HARVESTING_PAUSED_ACTIVE:
+        case HARVESTING_PAUSED_RECOVERY:
             core->TogglePause();
             break;
         }
@@ -878,11 +860,6 @@ struct HarvestingResultScores {
     }
 };
 
-enum HarvestScoreDrawStep {
-    InitScore,
-    UpdateScore,
-};
-
 template <HarvestScoreDrawStep Step>
 static inline void DrawHarvestingResultNumber(HarvestSpriteHarvestingCore * core, u32 row, i32 value,
                                               char * text,
@@ -903,7 +880,7 @@ static inline void DrawHarvestingResultNumber(HarvestSpriteHarvestingCore * core
     // The zero high half keeps the score tile lookup inside the update loop.
     u32 offset = static_cast<u16>(row) >> 16;
     ObjTileCollectionEntry const * target =
-        Step == InitScore ? tile_slot : &core->tiles.result_score + offset;
+        Step == HARVESTING_SCORE_INITIALIZE ? tile_slot : &core->tiles.result_score + offset;
     u32 tile = row * UiTextTileBuffer<4>::TileCount + target->GetTileIndex();
     u32 bytes = core->result_tiles[row].TileBytes();
     UploadMinigameTiles(queue, pixels, tile, bytes);
@@ -911,20 +888,6 @@ static inline void DrawHarvestingResultNumber(HarvestSpriteHarvestingCore * core
 
 extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core)
 {
-    enum {
-        ResultsPhase = 4,
-        ExitPhase = 5,
-        BeforeSummary = 0,
-        CountScores = 1,
-        ShowBanner = 2,
-        WaitForExit = 3,
-        AcceptKeys = A_BUTTON | START_BUTTON,
-        ScoreSummaryPalette = 4,
-        ResultBannerPalette = 7,
-        PlaybackDelta = 256,
-        ScoreSummarySequence = 468,
-    };
-
     core->score = core->harvested_count - core->mistake_count;
     if (core->score < 0)
         core->score = 0;
@@ -960,15 +923,15 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
 
     {
         IndexedResourceHandle * handle =
-            new IndexedResourceHandle(core->common_sprite_archive.Get(), 0, PlaybackDelta);
+            new IndexedResourceHandle(core->common_sprite_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
         core->score_summary_decoration_handle = handle;
-        ResolveIndexedResourceHandle(handle, ScoreSummarySequence);
+        ResolveIndexedResourceHandle(handle, HARVESTING_SUMMARY_SEQUENCE);
         IndexedResourceSpriteParameters * decoration = new IndexedResourceSpriteParameters();
         core->score_summary_decoration_parameters = decoration;
         decoration->x = 96;
         decoration->y = 117;
         decoration->tile_offset = core->tiles.score_summary_decoration.GetTileIndex();
-        core->score_summary_decoration_parameters->palette_offset = ScoreSummaryPalette;
+        core->score_summary_decoration_parameters->palette_offset = HARVESTING_SUMMARY_PALETTE;
         core->score_summary_decoration_parameters->mosaic = true;
         core->score_summary_decoration_group = core->score_summary_decoration_handle->GetGroupData();
     }
@@ -981,7 +944,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     }
     UploadMinigamePalette(GetHardwareDmaQueue(&core->state),
         core->score_summary_decoration_group.palettes,
-                                 OBJ_PLTT_BANKS[ScoreSummaryPalette]);
+                                 OBJ_PLTT_BANKS[HARVESTING_SUMMARY_PALETTE]);
 
     core->emotion_bubble_parameters->x = 88;
     core->emotion_bubble_parameters->y = 125;
@@ -1003,7 +966,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     for (row = 0; row <= 2; ++row) {
         FillHardwareDma3(0, &core->result_sprites[row], sizeof(core->result_sprites[row]));
         ObjTileCollectionEntry const * slot = &core->tiles.result_score;
-        DrawHarvestingResultNumber<InitScore>(core, row, 0, text, slot);
+        DrawHarvestingResultNumber<HARVESTING_SCORE_INITIALIZE>(core, row, 0, text, slot);
         // Build the OAM destination before resolving the tile, including the fixed total on the right.
         u8 * output;
         if (row != 2) {
@@ -1020,10 +983,10 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
 
     if (core->score < core->target_score) {
         core->result_banner_handle =
-            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, PlaybackDelta);
+            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
     } else {
         core->result_banner_handle =
-            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, PlaybackDelta);
+            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
         core->succeeded = true;
     }
     core->result_banner_parameters = new IndexedResourceSpriteParameters();
@@ -1034,7 +997,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
         IndexedResourceSpriteParameters * banner = core->result_banner_parameters.Get();
         banner->tile_offset = core->tiles.result_banner.GetTileIndex();
     }
-    core->result_banner_parameters->palette_offset = ResultBannerPalette;
+    core->result_banner_parameters->palette_offset = HARVESTING_BANNER_PALETTE;
     core->result_banner_parameters->mosaic = true;
     core->result_banner_group = core->result_banner_handle->GetGroupData();
     {
@@ -1045,7 +1008,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
         UploadMinigameTiles(queue, pixels, index, tiles.GetByteCount());
     }
     UploadMinigamePalette(GetHardwareDmaQueue(&core->state), core->result_banner_group.palettes,
-        OBJ_PLTT_BANKS[ResultBannerPalette]);
+        OBJ_PLTT_BANKS[HARVESTING_BANNER_PALETTE]);
 
     core->music_player_0.SetVolume(205, 0xFFFF);
     DrawHarvestingMinigameFrame(core);
@@ -1055,13 +1018,13 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     for (row = 0; row <= 2; ++row)
         shown.values[row] = 0;
     i32 current_row = 0;
-    while (core->phase == ResultsPhase) {
+    while (core->phase == SPRITE_GAME_RESULTS) {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
-        if (core->result_stage == BeforeSummary) {
+        if (core->result_stage == SPRITE_GAME_BEFORE_SUMMARY) {
             if (++opening_frames == 120) {
                 opening_frames = 0;
-                core->result_stage = CountScores;
+                core->result_stage = SPRITE_GAME_COUNT_SCORES;
             }
         } else {
             u32 keys = GetHardwareRepeatedKeys(&core->state);
@@ -1094,30 +1057,30 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
                 break;
             }
             switch (static_cast<i32>(core->result_stage)) {
-            case CountScores:
+            case SPRITE_GAME_COUNT_SCORES:
                 if (core->show_score_summary) {
                     if (++increment_frames == 20) {
                         increment_frames = 0;
                         ++shown.values[current_row];
                         core->music_player_2.Start(AUDIO_SFX_PICK_UP_ITEM);
-                        DrawHarvestingResultNumber<UpdateScore>(core, current_row,
+                        DrawHarvestingResultNumber<HARVESTING_SCORE_UPDATE>(core, current_row,
                             shown.values[current_row], text);
                     }
                     if (shown.values[current_row] == target.values[current_row])
                         ++current_row;
-                    if (keys & AcceptKeys) {
+                    if (keys & SPRITE_GAME_RESULT_KEYS) {
                         for (row = 0; row <= 2; ++row) {
                             shown.values[row] = target.values[row];
-                            DrawHarvestingResultNumber<UpdateScore>(core, row,
+                            DrawHarvestingResultNumber<HARVESTING_SCORE_UPDATE>(core, row,
                                 shown.values[row], text);
                         }
                     }
                     if (shown.values[0] == target.values[0] && shown.values[1] == target.values[1]
                         && shown.values[2] == target.values[2])
-                        core->result_stage = ShowBanner;
+                        core->result_stage = SPRITE_GAME_SHOW_BANNER;
                 }
                 break;
-            case ShowBanner:
+            case SPRITE_GAME_SHOW_BANNER:
                 if (++result_frames == 60) {
                     core->show_result_banner = true;
                     if (!core->succeeded)
@@ -1127,13 +1090,13 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
                 }
                 if (result_frames == 240) {
                     result_frames = 0;
-                    core->result_stage = WaitForExit;
+                    core->result_stage = SPRITE_GAME_WAIT_FOR_EXIT;
                 }
                 break;
-            case WaitForExit:
+            case SPRITE_GAME_WAIT_FOR_EXIT:
                 ++result_frames;
-                if ((keys & AcceptKeys) || result_frames == 600)
-                    core->phase = ExitPhase;
+                if ((keys & SPRITE_GAME_RESULT_KEYS) || result_frames == 600)
+                    core->phase = SPRITE_GAME_EXIT;
                 break;
             }
         }
@@ -1162,64 +1125,55 @@ void HarvestSpriteHarvestingCore::UpdateHarvestCompletion()
         }
         animation_stage = 0;
         animation_dirty = 1;
-        activity_state = 1;
+        activity_state = HARVESTING_RECOVERING;
     }
 }
-
-enum {
-    HARVEST_SPRITE_ANIMATION_STRIDE = 84,
-    HARVEST_ANIMATION_SUCCESS = 0,
-    HARVEST_ANIMATION_ALTERNATE_FIRST = 1,
-    HARVEST_ANIMATION_FATIGUE = 2,
-    HARVEST_ANIMATION_ACTION_FIRST = 3,
-    HARVEST_ANIMATION_ACTION_STAGES = 4,
-};
 
 extern "C" u16 SelectHarvestingSpriteAnimation(HarvestSpriteHarvestingCore & core)
 {
     switch (core.phase) {
-    case 0: {
+    case SPRITE_GAME_INSTRUCTIONS: {
         if (core.instruction_success_animation != 0)
             return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_SUCCESS]
-                + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+                + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
         if (core.instruction_fatigue_animation != 0)
             return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_FATIGUE]
-                + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+                + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
         u16 const * offset = gHarvestingSpriteAnimationOffsets;
         i32 row = core.action_active * HARVEST_ANIMATION_ACTION_STAGES;
         i32 column = core.animation_stage + HARVEST_ANIMATION_ACTION_FIRST;
         std::advance(offset, row + column);
-        return *offset + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+        return *offset + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
     }
-    case 3:
+    case SPRITE_GAME_PLAYING:
         switch (core.activity_state) {
-        case 0: {
+        case HARVESTING_ACTIVE: {
             u16 const * offset = gHarvestingSpriteAnimationOffsets;
             i32 row = core.action_active * HARVEST_ANIMATION_ACTION_STAGES;
             i32 column = core.animation_stage + HARVEST_ANIMATION_ACTION_FIRST;
             std::advance(offset, row + column);
-            return *offset + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+            return *offset + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
         }
-        case 1: {
+        case HARVESTING_RECOVERING: {
             if (core.force_idle_animation != 0) {
                 core.force_idle_animation = 0;
                 return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
-                    + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+                    + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
             }
             if (core.harvest_succeeded != 0)
                 return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_SUCCESS]
-                    + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+                    + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
             u32 alternate = static_cast<u16>(rand()) >> 15;
             return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ALTERNATE_FIRST + alternate]
-                + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+                + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
         }
         default:
             return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
-                + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+                + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
         }
     default:
         return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
-            + core.sprite_variant * HARVEST_SPRITE_ANIMATION_STRIDE;
+            + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
     }
 }
 
@@ -1289,19 +1243,19 @@ void HarvestSpriteHarvestingCore::TogglePause()
     if (GetHardwarePressedKeys(&this->state) & START_BUTTON) {
         music_player_3.Start(AUDIO_SFX_ATTENTION_CHIME);
         switch (activity_state) {
-        case 0:
-            activity_state = 2;
+        case HARVESTING_ACTIVE:
+            activity_state = HARVESTING_PAUSED_ACTIVE;
             break;
-        case 1:
-            activity_state = 3;
+        case HARVESTING_RECOVERING:
+            activity_state = HARVESTING_PAUSED_RECOVERY;
             harvesting_sprite_handle->SetScrollDelta(0);
             break;
-        case 3:
-            activity_state = 1;
+        case HARVESTING_PAUSED_RECOVERY:
+            activity_state = HARVESTING_RECOVERING;
             harvesting_sprite_handle->SetScrollDelta(256);
             break;
-        case 2:
-            activity_state = 0;
+        case HARVESTING_PAUSED_ACTIVE:
+            activity_state = HARVESTING_ACTIVE;
             break;
         }
     }

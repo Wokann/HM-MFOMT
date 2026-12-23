@@ -12,6 +12,26 @@
 #include "ui_text_rows.hh"
 #include "sprite_oam.h"
 
+enum AnimalCareLesson {
+    ANIMAL_CARE_LESSON_OFFER_EXPLANATION,
+    ANIMAL_CARE_LESSON_OPEN_INTRODUCTION,
+    ANIMAL_CARE_LESSON_INTRODUCTION,
+    ANIMAL_CARE_LESSON_FEEDING_EXAMPLE,
+    ANIMAL_CARE_LESSON_MISSED_FEEDS,
+    ANIMAL_CARE_LESSON_TIMED_FEEDS,
+    ANIMAL_CARE_LESSON_ASK_TO_REPEAT,
+    ANIMAL_CARE_LESSON_OPEN_START_MESSAGE,
+    ANIMAL_CARE_LESSON_START_MESSAGE,
+};
+
+enum {
+    ANIMAL_CARE_NUM_SCORE_ROWS = 3,
+    ANIMAL_CARE_TILES_PER_SCORE_ROW = UiTextTileBuffer<4>::TileCount,
+    ANIMAL_CARE_MAX_DISPLAYED_SCORE = 99,
+    ANIMAL_CARE_LEFT_SCORE_SPRITE_TILES = 36,
+    ANIMAL_CARE_RIGHT_SCORE_SPRITE_TILES = 40,
+};
+
 struct HarvestSpriteAnimalCareSetup {
     HarvestSpriteAnimalCareSetup() : sprite_variant(2), experience(18) {}
     u32 sprite_variant;
@@ -78,7 +98,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
     UiTextTileBuffer<4> timer_tiles;
-    UiTextTileBuffer<4> result_tiles[3];
+    UiTextTileBuffer<4> result_tiles[ANIMAL_CARE_NUM_SCORE_ROWS];
     GameSceneTalkWindowOwner ui_state;
     SmartPtr<IndexedResourceArchive> start_banner_archive;
     SmartPtr<IndexedResourceArchive> pause_banner_archive;

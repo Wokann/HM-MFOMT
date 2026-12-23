@@ -23,23 +23,6 @@
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
 #endif
 
-enum WateringMinigamePhase {
-    WATERING_INSTRUCTIONS = 0,
-    WATERING_TARGET_SCORE = 1,
-    WATERING_DEMONSTRATION = 2,
-    WATERING_ROUND_SETUP = 3,
-    WATERING_PLAYING = 4,
-    WATERING_TIME_UP = 5,
-    WATERING_RESULTS = 6,
-    WATERING_EXIT = 7,
-};
-
-enum WateringDemonstrationState {
-    WATERING_REVEAL_CELLS,
-    WATERING_WAIT_AFTER_REVEAL,
-    WATERING_FADE_OUT,
-};
-
 extern HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder;
 
 HarvestSpriteWateringCore::HarvestSpriteWateringCore(HarvestSpriteWateringSetup const & setup)
@@ -99,7 +82,7 @@ SceneTransitionOwner HarvestSpriteWateringCore::Run()
     HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
-    blend.object->Begin(0x889, 1, 1);
+    blend.object->Begin(SPRITE_GAME_BLEND_STEP, 1, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
@@ -135,7 +118,7 @@ SceneTransitionOwner HarvestSpriteWateringCore::Run()
     if (!blend.object->IsLinked()) {
         {
             HardwareBlendObject & fade = *blend.object;
-            i16 step = 0x889;
+            i16 step = SPRITE_GAME_BLEND_STEP;
             fade.blend.End(step, 1, 1);
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
@@ -282,9 +265,8 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->sprite_5F0_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
     core->sprite_5F0_parameters = new IndexedResourceSpriteParameters;
     const u32 first_sprite_animation = 1104;
-    const u32 animations_per_sprite = 84;
     ResolveIndexedResourceHandle(core->sprite_5F0_handle.Get(),
-        first_sprite_animation + core->sprite_variant * animations_per_sprite);
+        first_sprite_animation + core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE);
     core->sprite_5F0_parameters->x = core->sprite_x;
     core->sprite_5F0_parameters->y = core->sprite_y;
     core->sprite_5F0_parameters->tile_offset = core->tiles.cell_effect.GetTileIndex();
@@ -339,12 +321,6 @@ extern "C" u16 GetWateringSpriteResourceIndex(HarvestSpriteWateringCore * core);
 
 extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
 {
-    enum {
-        EmotionPalette = 8,
-        CellEffectPalette = 4,
-        PlayerPalette = 12,
-    };
-
     if (core->show_score_summary) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             core->sprite_798_group.sprites.Data(),
@@ -362,7 +338,7 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
     DrawMinigameTimer(core);
 
     u32 phase = core->phase;
-    if ((phase == WATERING_PLAYING && core->animations_paused == 1)
+    if ((phase == WATERING_PLAYING && core->animations_paused == SPRITE_GAME_PAUSED)
         || (phase == WATERING_ROUND_SETUP && core->demonstration_state != WATERING_FADE_OUT))
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             core->round_banner_group.sprites.Data(),
@@ -385,7 +361,7 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
                     core->sprite_728_handle->SetScrollDelta(0);
                 core->sprite_728_group = core->sprite_728_handle->GetGroupData();
                 UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_728_group,
-                    core->tiles.emotion_bubble, EmotionPalette);
+                    core->tiles.emotion_bubble, WATERING_EMOTION_PALETTE);
             }
         }
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -407,7 +383,7 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
             if (UpdateIndexedResourceHandle(handle.Get()).flags.group_changed) {
                 core->sprite_5F0_group = handle->GetGroupData();
                 UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_5F0_group,
-                    core->tiles.cell_effect, CellEffectPalette);
+                    core->tiles.cell_effect, WATERING_CELL_EFFECT_PALETTE);
             }
         }
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -428,7 +404,7 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
         if (UpdateIndexedResourceHandle(handle.Get()).flags.group_changed) {
             core->sprite_5A0_group = handle->GetGroupData();
             UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_5A0_group,
-                core->tiles.player, PlayerPalette);
+                core->tiles.player, WATERING_PLAYER_PALETTE);
         }
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -559,9 +535,9 @@ void HarvestSpriteWateringCore::ResetState()
     direction_changed = 1;
     show_cell_effect = 0;
     phase = WATERING_INSTRUCTIONS;
-    animations_paused = 0;
+    animations_paused = SPRITE_GAME_RUNNING;
     demonstration_state = WATERING_REVEAL_CELLS;
-    result_phase = 0;
+    result_phase = SPRITE_GAME_BEFORE_SUMMARY;
     round_index = 0;
     input_enabled = 1;
     watering_order_broken = 0;
@@ -608,7 +584,7 @@ static inline void PointAtWateringInstructionCell(HarvestSpriteWateringCore * co
 // This backward branch reloads the blend owner inside the wait.
 #define RESTART_WATERING_PREVIEW(lesson, resume_frame) { \
     if (!core->blend.IsQueued()) { \
-        core->blend.End(0x889, 1, 1); \
+        core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1); \
         GetHardwareCommandList(&core->state)->Append(core->blend.object); \
     } \
     u32 fading_out; \
@@ -631,7 +607,7 @@ static inline void PointAtWateringInstructionCell(HarvestSpriteWateringCore * co
             goto wait_out_##lesson; \
     } \
     HardwareBlendObject * fade_in = core->blend.object; \
-    i16 step = 0x889; \
+    i16 step = SPRITE_GAME_BLEND_STEP; \
     fade_in->blend.Begin(step, 1, 1); \
     GetHardwareCommandList(&core->state)->Append(core->blend.object); \
     core->sprite_x = 120; \
@@ -645,19 +621,7 @@ static inline void PointAtWateringInstructionCell(HarvestSpriteWateringCore * co
 extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core)
 {
     typedef HarvestSpriteWateringCore Watering;
-    enum {
-        ASK_FOR_INSTRUCTIONS,
-        INTRO_TRANSITION,
-        INTRODUCTION,
-        BASIC_WATERING,
-        ORDERED_WATERING,
-        MISTAKE_DEMO,
-        ASK_TO_REPEAT,
-        START_TRANSITION,
-        START_GAME,
-    };
-
-    i32 page = ASK_FOR_INSTRUCTIONS;
+    i32 page = WATERING_LESSON_ASK_FOR_INSTRUCTIONS;
     i32 frame = 0;
     i32 action_frame = 0;
     i32 show_basic = 0;
@@ -696,44 +660,44 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
         HardwareMusicPlayerSlot * music = &core->music_player_1;
         switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music)) {
         case UI_WINDOW_HIDDEN:
-            if (page == START_GAME) {
+            if (page == WATERING_LESSON_START_GAME) {
                 core->phase = WATERING_TARGET_SCORE;
-            } else if (page == MISTAKE_DEMO) {
+            } else if (page == WATERING_LESSON_MISTAKE_DEMO) {
                 show_mistakes = 1;
                 if (mistakes_done) {
                     OpenUiWindow(core->ui_state.Get());
-                    page = ASK_TO_REPEAT;
+                    page = WATERING_LESSON_ASK_TO_REPEAT;
                     frame = 0;
                     core->ResetState();
                     ClearWateringInstructionCells(core);
                     if (!core->blend.IsQueued()) {
-                        core->blend.End(0x889, 1, 1);
+                        core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1);
                         GetHardwareCommandList(&core->state)->Append(core->blend.object);
                     }
                     while (core->blend.IsQueued())
                         UpdateHardwareFrame(core);
                     HardwareBlendObject * fade = core->blend.object;
-                    i16 step = 0x889;
+                    i16 step = SPRITE_GAME_BLEND_STEP;
                     fade->Begin(step, 1, 1);
                     GetHardwareCommandList(&core->state)->Append(core->blend.object);
                 }
-            } else if (page == ORDERED_WATERING) {
+            } else if (page == WATERING_LESSON_ORDERED_WATERING) {
                 show_ordered = 1;
                 if (ordered_done) {
                     OpenUiWindow(core->ui_state.Get());
-                    page = MISTAKE_DEMO;
+                    page = WATERING_LESSON_MISTAKE_DEMO;
                     frame = 0;
                 }
-            } else if (page == BASIC_WATERING) {
+            } else if (page == WATERING_LESSON_BASIC_WATERING) {
                 show_basic = 1;
                 if (basic_done) {
                     OpenUiWindow(core->ui_state.Get());
-                    page = ORDERED_WATERING;
+                    page = WATERING_LESSON_ORDERED_WATERING;
                     frame = 0;
                 }
             } else {
                 OpenUiWindow(core->ui_state.Get());
-                if (page != ASK_FOR_INSTRUCTIONS && page != ASK_TO_REPEAT)
+                if (page != WATERING_LESSON_ASK_FOR_INSTRUCTIONS && page != WATERING_LESSON_ASK_TO_REPEAT)
                     ++page;
             }
             break;
@@ -744,35 +708,35 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                 break;
             case UI_WINDOW_OPENING:
                 switch (page) {
-                case ASK_FOR_INSTRUCTIONS:
+                case WATERING_LESSON_ASK_FOR_INSTRUCTIONS:
                     SetUiWindowPromptChoices(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Watering_ExplanationQuestion,
                         gText_HarvestSpriteMiniGame_Watering_Yes,
                         gText_HarvestSpriteMiniGame_Watering_No, nullptr, nullptr, nullptr);
                     break;
-                case INTRODUCTION:
+                case WATERING_LESSON_INTRODUCTION:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Watering_Introduction);
                     break;
-                case BASIC_WATERING:
+                case WATERING_LESSON_BASIC_WATERING:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Watering_Instructions);
                     break;
-                case ORDERED_WATERING:
+                case WATERING_LESSON_ORDERED_WATERING:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Watering_SuccessInstructions);
                     break;
-                case MISTAKE_DEMO:
+                case WATERING_LESSON_MISTAKE_DEMO:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Watering_MistakeWarning);
                     break;
-                case ASK_TO_REPEAT:
+                case WATERING_LESSON_ASK_TO_REPEAT:
                     SetUiWindowPromptChoices(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Watering_UnderstandQuestion,
                         gText_HarvestSpriteMiniGame_Watering_UnderstandYes,
                         gText_HarvestSpriteMiniGame_Watering_UnderstandAgain, nullptr, nullptr, nullptr);
                     break;
-                case START_GAME:
+                case WATERING_LESSON_START_GAME:
                     SetUiWindowText(core->ui_state.Get(),
                         gText_HarvestSpriteMiniGame_Watering_Start);
                     break;
@@ -785,16 +749,16 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                 i32 choice = core->ui_state->GetChoiceResult();
                 switch (choice) {
                 case 1:
-                    if (page == ASK_FOR_INSTRUCTIONS)
-                        page = INTRO_TRANSITION;
-                    else if (page == ASK_TO_REPEAT)
-                        page = START_TRANSITION;
+                    if (page == WATERING_LESSON_ASK_FOR_INSTRUCTIONS)
+                        page = WATERING_LESSON_INTRO_TRANSITION;
+                    else if (page == WATERING_LESSON_ASK_TO_REPEAT)
+                        page = WATERING_LESSON_START_TRANSITION;
                     break;
                 case 2:
-                    if (page == ASK_FOR_INSTRUCTIONS) {
-                        page = START_TRANSITION;
-                    } else if (page == ASK_TO_REPEAT) {
-                        page = INTRO_TRANSITION;
+                    if (page == WATERING_LESSON_ASK_FOR_INSTRUCTIONS) {
+                        page = WATERING_LESSON_START_TRANSITION;
+                    } else if (page == WATERING_LESSON_ASK_TO_REPEAT) {
+                        page = WATERING_LESSON_INTRO_TRANSITION;
                         frame = 0;
                         show_basic = 0;
                         basic_done = 0;
@@ -820,7 +784,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
         i32 next_frame;
 
         switch (page) {
-        case BASIC_WATERING:
+        case WATERING_LESSON_BASIC_WATERING:
             if (!show_basic)
                 break;
             if (frame == 0) {
@@ -947,7 +911,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
             }
             frame = next_frame;
             break;
-        case ORDERED_WATERING:
+        case WATERING_LESSON_ORDERED_WATERING:
             if (!show_ordered)
                 break;
             if (frame == 0) {
@@ -1089,7 +1053,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
             }
             frame = next_frame;
             break;
-        case MISTAKE_DEMO:
+        case WATERING_LESSON_MISTAKE_DEMO:
             if (!show_mistakes)
                 break;
             if (frame == 0) {
@@ -1508,7 +1472,7 @@ extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * cor
                 core->demonstration_state = WATERING_FADE_OUT;
                 HardwareBlendObject * blend = core->blend.object;
                 if (!core->blend.IsQueued()) {
-                    blend->blend.End(0x889, 1, 1);
+                    blend->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1);
                     HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
                     commands->Append(core->blend.object);
                 }
@@ -1539,7 +1503,7 @@ void HarvestSpriteWateringCore::PrepareRound()
     cursor_column = 2;
     cell_offset_y = 0;
     cell_offset_x = 0;
-    blend.object->Begin(0x889, 1, 1);
+    blend.object->Begin(SPRITE_GAME_BLEND_STEP, 1, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     DrawWateringMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
@@ -1554,39 +1518,32 @@ void HarvestSpriteWateringCore::PrepareRound()
 
 extern "C" void RunWateringMinigameRound(HarvestSpriteWateringCore * core)
 {
-    enum {
-        Running = 0,
-        Paused = 1,
-        FramesPerSecond = 60,
-        RoundIndicatorPalette = 3,
-        PlaybackDelta = 256,
-    };
     i32 frame = 0;
     IndexedResourceHandle * handle = new IndexedResourceHandle(
-        core->pause_banner_archive.Get(), 0, PlaybackDelta);
+        core->pause_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
     core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
     core->round_banner_group = core->round_banner_handle->GetGroupData();
 
     UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
-        core->tiles.round_banner, RoundIndicatorPalette);
+        core->tiles.round_banner, SPRITE_GAME_ROUND_PALETTE);
 
     DrawWateringMinigameFrame(core);
     while (core->phase == WATERING_PLAYING) {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (core->animations_paused) {
-        case Running:
+        case SPRITE_GAME_RUNNING:
             core->HandleWateringInput();
             core->UpdateDirection();
             core->UpdateMotion();
             core->TogglePause();
             ++frame;
             UpdateWateringCountdown(core, frame);
-            if (frame == FramesPerSecond)
+            if (frame == SPRITE_GAME_FRAMES_PER_SECOND)
                 frame = 0;
             break;
-        case Paused:
+        case SPRITE_GAME_PAUSED:
             core->TogglePause();
             break;
         }
@@ -1605,19 +1562,12 @@ static inline void QueueTimeUpDmaCopy(HardwareDmaQueue * queue,
 
 extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
 {
-    enum {
-        TimeUpFrames = 180,
-        RoundSeconds = 25,
-        RoundBannerPalette = 3,
-        PlaybackDelta = 256,
-        BlendStep = 0x889,
-    };
     char text[3 * MENU_DIGIT_WIDTH + 1];
     i32 frame = 0;
     u32 reset = 0;
     core->sprite_5F0_handle->scroll_delta = frame;
     core->sprite_5A0_handle->scroll_delta = frame;
-    core->sprite_728_handle->scroll_delta = PlaybackDelta;
+    core->sprite_728_handle->scroll_delta = SPRITE_GAME_PLAYBACK_DELTA;
     ResolveIndexedResourceHandle(core->sprite_728_handle.Get(), 6);
     core->show_cell_effect = 0;
     core->motion_state = 3;
@@ -1627,12 +1577,12 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
     while (core->phase == WATERING_TIME_UP) {
         UpdateHardwareFrame(core);
         if (core->round_index <= 1) {
-            if (frame == TimeUpFrames) {
+            if (frame == WATERING_TIME_UP_FRAMES) {
                 ++core->round_index;
                 core->phase = WATERING_DEMONSTRATION;
                 core->watering_order_broken = 0;
                 core->round_banner_handle = new IndexedResourceHandle(
-                    core->start_banner_archive.Get(), 0, PlaybackDelta);
+                    core->start_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
                 ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
                 core->round_banner_group = core->round_banner_handle->GetGroupData();
 
@@ -1651,7 +1601,7 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
                     u32 size = range.GetByteCount();
                     // Retain the queue across descriptor setup for the Thumb copy path.
                     HardwareDmaQueue * destination = queue;
-                    QueueTimeUpDmaCopy(destination, palette, OBJ_PLTT_BANKS[RoundBannerPalette], size);
+                    QueueTimeUpDmaCopy(destination, palette, OBJ_PLTT_BANKS[SPRITE_GAME_ROUND_PALETTE], size);
                 }
 
                 core->total_watering_attempt_count += core->watering_attempt_count;
@@ -1670,7 +1620,7 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
 
     if (core->phase == WATERING_DEMONSTRATION) {
         if (!core->blend.IsQueued()) {
-            core->blend.End(BlendStep, 1, 1);
+            core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1);
             GetHardwareCommandList(&core->state)->Append(core->blend.object);
         }
         while (core->blend.IsQueued()) {
@@ -1678,18 +1628,18 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
             DrawWateringMinigameFrame(core);
         }
         HardwareBlendObject * fade_in = core->blend.object;
-        i16 step = BlendStep;
+        i16 step = SPRITE_GAME_BLEND_STEP;
         fade_in->blend.Begin(step, 1, 1);
         GetHardwareCommandList(&core->state)->Append(core->blend.object);
         {
             IndexedResourceHandle * shadow = core->sprite_5F0_handle.Get();
-            u32 delta = PlaybackDelta;
+            u32 delta = SPRITE_GAME_PLAYBACK_DELTA;
             i32 background = 0;
             shadow->scroll_delta = delta;
             core->sprite_5A0_handle->scroll_delta = delta;
             core->sprite_728_handle->scroll_delta = delta;
-            core->seconds_remaining = RoundSeconds;
-            FormatMenuDecimal(RoundSeconds, text, 0);
+            core->seconds_remaining = WATERING_ROUND_SECONDS;
+            FormatMenuDecimal(WATERING_ROUND_SECONDS, text, 0);
             core->timer_tiles.Clear();
             core->timer_tiles.DrawStringExt(0, 0, text, background, 1);
             {
@@ -1772,21 +1722,6 @@ static inline void DrawWateringResultsNumber(HarvestSpriteWateringCore * const c
 
 extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const core)
 {
-    enum {
-        BeforeSummary = 0,
-        CountScores = 1,
-        ShowBanner = 2,
-        WaitForExit = 3,
-        AcceptKeys = A_BUTTON | START_BUTTON,
-        BannerPalette = 9,
-        ActorPalette = 4,
-        SeedlingPalette = 5,
-        EmotionPalette = 8,
-        PlaybackDelta = 256,
-        ActorSequenceBase = 1104,
-        SequencesPerVariant = 84,
-    };
-
     i32 watering_score = core->total_watering_attempt_count - core->mistake_count;
     core->score = watering_score + core->ordered_watering_count - core->mistake_count;
     if (core->score < 0)
@@ -1817,10 +1752,10 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
     i32 row;
     if (!core->succeeded)
         core->result_banner_handle =
-            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, PlaybackDelta);
+            new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
     else
         core->result_banner_handle =
-            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, PlaybackDelta);
+            new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
 
     core->result_banner_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->result_banner_handle.Get(), 0);
@@ -1830,13 +1765,13 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
         IndexedResourceSpriteParameters * banner = core->result_banner_parameters.Get();
         banner->tile_offset = core->tiles.result_banner.GetTileIndex();
     }
-    core->result_banner_parameters->palette_offset = BannerPalette;
+    core->result_banner_parameters->palette_offset = WATERING_RESULT_BANNER_PALETTE;
     core->result_banner_parameters->mosaic = true;
     {
         core->result_banner_group = core->result_banner_handle->GetGroupData();
     }
     UPLOAD_MINIGAME_GROUP(&core->state, core->result_banner_group,
-        core->tiles.result_banner, BannerPalette);
+        core->tiles.result_banner, WATERING_RESULT_BANNER_PALETTE);
 
     char text[8];
     for (row = 0; row <= 3; ++row) {
@@ -1853,25 +1788,25 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
         }
     }
 
-    core->sprite_798_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, PlaybackDelta);
+    core->sprite_798_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
     core->sprite_798_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->sprite_798_handle.Get(),
-        core->sprite_variant * SequencesPerVariant + ActorSequenceBase);
+        core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE + WATERING_ACTOR_SEQUENCE_BASE);
     core->sprite_798_parameters->x = 112;
     core->sprite_798_parameters->y = 133;
     {
         IndexedResourceSpriteParameters * actor = core->sprite_798_parameters.Get();
         actor->tile_offset = core->tiles.result_actor.GetTileIndex();
     }
-    core->sprite_798_parameters->palette_offset = ActorPalette;
+    core->sprite_798_parameters->palette_offset = WATERING_RESULT_ACTOR_PALETTE;
     core->sprite_798_parameters->mosaic = true;
     {
         core->sprite_798_group = core->sprite_798_handle->GetGroupData();
     }
     UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_798_group,
-        core->tiles.result_actor, ActorPalette);
+        core->tiles.result_actor, WATERING_RESULT_ACTOR_PALETTE);
 
-    core->sprite_7C0_handle = new IndexedResourceHandle(core->seedling_archive.Get(), 0, PlaybackDelta);
+    core->sprite_7C0_handle = new IndexedResourceHandle(core->seedling_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
     {
         IndexedResourceSpriteParameters * seedlings =
             new IndexedResourceSpriteParameters;
@@ -1883,13 +1818,13 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
             seedlings->tile_offset = slot->GetTileIndex();
         }
     }
-    core->sprite_7C0_parameters->palette_offset = SeedlingPalette;
+    core->sprite_7C0_parameters->palette_offset = WATERING_SEEDLING_PALETTE;
     core->sprite_7C0_parameters->mosaic = true;
     {
         core->sprite_7C0_group = core->sprite_7C0_handle->GetGroupData();
     }
     UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_7C0_group,
-        core->tiles.seedlings, SeedlingPalette);
+        core->tiles.seedlings, WATERING_SEEDLING_PALETTE);
 
     {
         IndexedResourceSpriteParameters * emotion =
@@ -1899,13 +1834,13 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
         emotion->y = 141;
         ObjTileCollectionEntry const * slot = &core->tiles.emotion_bubble;
         emotion->tile_offset = core->tiles.emotion_bubble.GetTileIndex();
-        core->sprite_7E8_parameters->palette_offset = EmotionPalette;
+        core->sprite_7E8_parameters->palette_offset = WATERING_EMOTION_PALETTE;
         core->sprite_7E8_parameters->mosaic = true;
         {
             IndexedResourceGroupResult * group = &core->sprite_7E8_group;
             *group = ResolveIndexedResourceGroup(core->emotion_bubble_archive.Get(), 6, 3);
         }
-        UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_7E8_group, *slot, EmotionPalette);
+        UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_7E8_group, *slot, WATERING_EMOTION_PALETTE);
     }
 
     core->music_player_0.SetVolume(205, 0xFFFF);
@@ -1917,10 +1852,10 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
     while (core->phase == WATERING_RESULTS) {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
-        if (core->result_phase == BeforeSummary) {
+        if (core->result_phase == SPRITE_GAME_BEFORE_SUMMARY) {
             if (++opening_frames == 120) {
                 opening_frames = 0;
-                core->result_phase = CountScores;
+                core->result_phase = SPRITE_GAME_COUNT_SCORES;
             }
         } else {
             u32 keys = GetHardwareRepeatedKeys(&core->state);
@@ -1951,7 +1886,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
                 break;
             }
             switch (static_cast<i32>(core->result_phase)) {
-            case CountScores:
+            case SPRITE_GAME_COUNT_SCORES:
                 if (core->show_score_summary) {
                     if (++increment_frames == 20) {
                         increment_frames = 0;
@@ -1964,7 +1899,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
                     }
                     if (shown[current_row] == target[current_row])
                         ++current_row;
-                    if (keys & AcceptKeys) {
+                    if (keys & SPRITE_GAME_RESULT_KEYS) {
                         for (row = 0; row <= 3; ++row) {
                             shown[row] = target[row];
                             DrawWateringResultsNumber(core, row, shown[row], text);
@@ -1974,11 +1909,11 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
                         i32 * scores = shown.values;
                         if (shown[0] == target[0] && scores[1] == target[1]
                             && scores[2] == target[2] && scores[3] == target[3])
-                            core->result_phase = ShowBanner;
+                            core->result_phase = SPRITE_GAME_SHOW_BANNER;
                     }
                 }
                 break;
-            case ShowBanner:
+            case SPRITE_GAME_SHOW_BANNER:
                 if (++result_frames == 60) {
                     core->show_result_banner = true;
                     if (!core->succeeded)
@@ -1988,12 +1923,12 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
                 }
                 if (result_frames == 240) {
                     result_frames = 0;
-                    core->result_phase = WaitForExit;
+                    core->result_phase = SPRITE_GAME_WAIT_FOR_EXIT;
                 }
                 break;
-            case WaitForExit:
+            case SPRITE_GAME_WAIT_FOR_EXIT:
                 ++result_frames;
-                if ((keys & AcceptKeys) || result_frames == 600)
+                if ((keys & SPRITE_GAME_RESULT_KEYS) || result_frames == 600)
                     core->phase = WATERING_EXIT;
                 break;
             }
@@ -2228,14 +2163,14 @@ void HarvestSpriteWateringCore::TogglePause()
     if (GetHardwarePressedKeys(&this->state) & START_BUTTON) {
         music_player_3.Start(AUDIO_SFX_ATTENTION_CHIME);
         switch (animations_paused) {
-        case 0:
-            animations_paused = 1;
+        case SPRITE_GAME_RUNNING:
+            animations_paused = SPRITE_GAME_PAUSED;
             sprite_5F0_handle->SetScrollDelta(0);
             sprite_5A0_handle->SetScrollDelta(0);
             sprite_728_handle->SetScrollDelta(0);
             break;
-        case 1:
-            animations_paused = 0;
+        case SPRITE_GAME_PAUSED:
+            animations_paused = SPRITE_GAME_RUNNING;
             sprite_5F0_handle->SetScrollDelta(256);
             sprite_5A0_handle->SetScrollDelta(256);
             sprite_728_handle->SetScrollDelta(256);

@@ -2,6 +2,37 @@
 #define SCENE_MINIGAMES_HH
 
 #include "scene.hh"
+#include "gbaio.h"
+
+enum HarvestSpriteMinigamePhase {
+    SPRITE_GAME_INSTRUCTIONS = 0,
+    SPRITE_GAME_TARGET_SCORE = 1,
+    SPRITE_GAME_WAIT_FOR_START = 2,
+    SPRITE_GAME_PLAYING = 3,
+    SPRITE_GAME_RESULTS = 4,
+    SPRITE_GAME_EXIT = 5,
+};
+
+enum HarvestSpriteResultPhase {
+    SPRITE_GAME_BEFORE_SUMMARY = 0,
+    SPRITE_GAME_COUNT_SCORES = 1,
+    SPRITE_GAME_SHOW_BANNER = 2,
+    SPRITE_GAME_WAIT_FOR_EXIT = 3,
+};
+
+enum HarvestSpritePauseState {
+    SPRITE_GAME_RUNNING = 0,
+    SPRITE_GAME_PAUSED = 1,
+};
+
+enum {
+    SPRITE_GAME_FRAMES_PER_SECOND = 60,
+    SPRITE_GAME_ROUND_PALETTE = 3,
+    SPRITE_GAME_ANIMATION_STRIDE = 84,
+    SPRITE_GAME_PLAYBACK_DELTA = 256,
+    SPRITE_GAME_BLEND_STEP = 0x889,
+    SPRITE_GAME_RESULT_KEYS = A_BUTTON | START_BUTTON,
+};
 
 struct HarvestSpriteInstructionPortraitOrder {
     u32 by_sprite_variant[7];
