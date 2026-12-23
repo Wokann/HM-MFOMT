@@ -18,15 +18,10 @@ SceneOwner TownMapReturnTransition::CreateScene()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_TOWN_MAP);
     switch (mode) {
     case 0:
-        request = GameSceneResumeRequest(1);
+        request = GameSceneResumeRequest(GameSceneResumeRequest::RESUME_FIELD);
         break;
     case 1:
-        // This other native mode has its own regional resume kind.
-#if defined(REGION_JP)
-        request = GameSceneResumeRequest(4);
-#elif defined(REGION_US)
-        request = GameSceneResumeRequest(5);
-#endif
+        request = GameSceneResumeRequest(GameSceneResumeRequest::RESUME_TOWN_MAP_MENU);
         break;
     case 2:
         request.town_map_selection.has_selection = has_selection;

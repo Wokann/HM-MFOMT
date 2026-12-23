@@ -56,7 +56,7 @@ struct GameSceneScriptController : AScene {
 
     GameStateSaveImageOwner save;
     ScriptEngine script_engine;
-    u8 unk_364;
+    u8 is_new_game;
     u8 unk_365[3];
     u32 cooking_festival_player_dish_id;
     GameScenePreservedPlayerLocation preserved_player_location;

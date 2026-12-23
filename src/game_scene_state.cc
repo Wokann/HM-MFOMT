@@ -2,6 +2,7 @@
 #include "constants/maps.h"
 #include "constants/reference_guide.h"
 #include "constants/tutorial.h"
+#include "mfomt_scripts.h"
 #include "game_scene_state.hh"
 #include "hardware_input.hh"
 #include "scene_clock_transition.hh"
@@ -263,23 +264,10 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
     state->script_state = 0;
 
     typedef GameSceneResumeRequest Request;
-    enum {
-        FROM_FIELD = 1,
-#if defined(REGION_JP)
-        FROM_CLOCK = 2,
-#elif defined(REGION_US)
-        FROM_CLOCK = 3,
-#endif
-        FROM_RUCKSACK,
-        FROM_TOWN_MAP,
-        FROM_FARM_MAP,
-        FROM_FARM_STATUS,
-        FROM_RECORDS,
-        FROM_HELP
-    };
     switch (state->resume_request.kind) {
-    case 0:
-        StartSceneEventScript(state, 0x396, 0);
+    case Request::NEW_GAME:
+        StartSceneEventScript(state,
+            EventScript_0918_TutorialEvent_MFoMTOpening_FarmOfferAndBadEndingChoice, 0);
         {
             GameScenePreservedPlayerLocation & home = gCurrentGameSceneScriptController->preserved_player_location;
             GameTime morning(6, 0);
@@ -289,44 +277,44 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             memcpy(&home.time.encoded, &morning, sizeof(morning));
         }
         break;
-    case FROM_FIELD:
+    case Request::RESUME_FIELD:
         state->game_object->ResumeUpdates();
         state->time_window = new MapClockStatusHudWidget(0, 31, 0, 1);
         InitializeSceneClock(state, false);
         state->screen_blend->Begin(0x889, 1, 1);
         break;
-    case FROM_FARM_STATUS:
+    case Request::RESUME_FARM_STATUS_MENU:
         state->script_state = 1;
         ShowPauseMenu<4>(state);
         state->screen_blend->Begin(0x889, 1, 1);
         break;
-    case FROM_RECORDS:
+    case Request::RESUME_RECORDS_MENU:
         state->script_state = 1;
         ShowPauseMenu<5>(state);
         state->screen_blend->Begin(0x889, 1, 1);
         break;
-    case FROM_RUCKSACK:
+    case Request::RESUME_RUCKSACK_MENU:
         state->script_state = 1;
         ShowPauseMenu<1>(state);
         state->screen_blend->Begin(0x889, 1, 1);
         break;
-    case FROM_CLOCK:
+    case Request::RESUME_CLOCK_MENU:
         state->script_state = 1;
         state->game_object->ResumeUpdates();
         ShowPauseMenu<0>(state);
         state->screen_blend->Begin(0x889, 1, 1);
         break;
-    case FROM_TOWN_MAP:
+    case Request::RESUME_TOWN_MAP_MENU:
         state->script_state = 1;
         ShowPauseMenu<2>(state);
         state->screen_blend->Begin(0x889, 1, 1);
         break;
-    case FROM_FARM_MAP:
+    case Request::RESUME_FARM_MAP_MENU:
         state->script_state = 1;
         ShowPauseMenu<3>(state);
         state->screen_blend->Begin(0x889, 1, 1);
         break;
-    case FROM_HELP:
+    case Request::RESUME_HELP_MENU:
         state->script_state = 6;
         state->talk_window = new UiStateOwner(0, 31, 0, 1, ObjTileCollection(), ObjPaletteCollection());
         OpenUiWindowImmediately(state->talk_window.Get());
@@ -541,7 +529,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         }
         case 3:
             if (!IsScreenFading(state->screen_blend.Get())) {
-                PREPARE_GAME_RETURN(next, FROM_FIELD);
+                PREPARE_GAME_RETURN(next, Request::RESUME_FIELD);
                 state->pending_transition = new FarmStatusScreenTransition(next, state->save, 1);
                 return state->pending_transition;
             }
@@ -555,7 +543,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         }
         case 5:
             if (!IsScreenFading(state->screen_blend.Get())) {
-                PREPARE_GAME_RETURN(next, FROM_FIELD);
+                PREPARE_GAME_RETURN(next, Request::RESUME_FIELD);
                 state->pending_transition = new FarmMapScreenTransition(state->save, next);
                 return state->pending_transition;
             }
@@ -588,21 +576,21 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     case 1: {
                         state->screen_blend->End(0x889, 1, 1);
                         state->script_state = 11;
-                        PREPARE_GAME_RETURN(next, FROM_HELP);
+                        PREPARE_GAME_RETURN(next, Request::RESUME_HELP_MENU);
                         state->pending_transition = new FarmingTutorialTransition(next, FARMING_TUTORIAL_CROPS);
                         break;
                     }
                     case 2: {
                         state->screen_blend->End(0x889, 1, 1);
                         state->script_state = 11;
-                        PREPARE_GAME_RETURN(next, FROM_HELP);
+                        PREPARE_GAME_RETURN(next, Request::RESUME_HELP_MENU);
                         state->pending_transition = new FarmingTutorialTransition(next, FARMING_TUTORIAL_ANIMALS);
                         break;
                     }
                     case 3: {
                         state->screen_blend->End(0x889, 1, 1);
                         state->script_state = 11;
-                        PREPARE_GAME_RETURN(next, FROM_HELP);
+                        PREPARE_GAME_RETURN(next, Request::RESUME_HELP_MENU);
                         state->pending_transition = new ReferencePageTransition(next, state->save, REFERENCE_PAGE_USEFUL_CONTROLS);
                         break;
                     }
@@ -640,7 +628,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     u32 help = 0;
                     switch (state->pause_menu_selector->GetSelection()) {
                     case 0: {
-                        PREPARE_GAME_RETURN(next, FROM_CLOCK);
+                        PREPARE_GAME_RETURN(next, Request::RESUME_CLOCK_MENU);
                         state->pending_transition = new ClockTransition(state->save, next);
                         break;
                     }
@@ -651,22 +639,22 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                         break;
                     }
                     case 3: {
-                        PREPARE_GAME_RETURN(next, FROM_FARM_MAP);
+                        PREPARE_GAME_RETURN(next, Request::RESUME_FARM_MAP_MENU);
                         state->pending_transition = new FarmMapScreenTransition(state->save, next);
                         break;
                     }
                     case 4: {
-                        PREPARE_GAME_RETURN(next, FROM_FARM_STATUS);
+                        PREPARE_GAME_RETURN(next, Request::RESUME_FARM_STATUS_MENU);
                         state->pending_transition = new FarmStatusScreenTransition(next, state->save, 0);
                         break;
                     }
                     case 5: {
-                        PREPARE_GAME_RETURN(next, FROM_RECORDS);
+                        PREPARE_GAME_RETURN(next, Request::RESUME_RECORDS_MENU);
                         state->pending_transition = new RecordsScreenTransition(next, state->save);
                         break;
                     }
                     case 1: {
-                        PREPARE_GAME_RETURN(next, FROM_RUCKSACK);
+                        PREPARE_GAME_RETURN(next, Request::RESUME_RUCKSACK_MENU);
                         state->pending_transition = new RucksackMenuTransition(next, state->save);
                         break;
                     }

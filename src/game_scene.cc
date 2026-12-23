@@ -96,7 +96,8 @@ GameScene::GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & 
 #if defined(REGION_US)
 GameScene::GameScene(GameStateSaveImage * image)
 {
-    GameSceneState * core = new GameSceneState(this, image, GameSceneResumeRequest(2));
+    GameSceneState * core = new GameSceneState(this, image,
+        GameSceneResumeRequest(GameSceneResumeRequest::DEFAULT_SCENE_ENTRY));
     u16 status = core->display.registers.status;
     status |= 8;
     core->display.registers.status = status;

@@ -12,14 +12,14 @@ SceneTransitionOwner GameSceneScriptController::Run()
 {
     HardwareManagerOwner hardware;
     SceneOwner scene;
-    if (unk_364 != 0)
+    if (is_new_game != 0)
     {
-        GameSceneResumeRequest request(0);
+        GameSceneResumeRequest request(GameSceneResumeRequest::NEW_GAME);
         scene = new GameScene(save.get(), request);
     }
     else
     {
-        GameSceneResumeRequest request(1);
+        GameSceneResumeRequest request(GameSceneResumeRequest::RESUME_FIELD);
         scene = new GameScene(save.get(), request);
     }
     SceneMain(scene);

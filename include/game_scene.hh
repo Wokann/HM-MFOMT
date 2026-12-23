@@ -40,6 +40,21 @@ struct GameSceneTownMapSelection {
 // three-word record. Shop commands initialize only kind.
 struct GameSceneResumeRequest {
     enum Kind {
+        NEW_GAME = 0,
+        RESUME_FIELD = 1,
+#if defined(REGION_JP)
+        RESUME_CLOCK_MENU = 2,
+#elif defined(REGION_US)
+        DEFAULT_SCENE_ENTRY = 2,
+        RESUME_CLOCK_MENU = 3,
+#endif
+        RESUME_RUCKSACK_MENU,
+        RESUME_TOWN_MAP_MENU,
+        RESUME_FARM_MAP_MENU,
+        RESUME_FARM_STATUS_MENU,
+        RESUME_RECORDS_MENU,
+        RESUME_HELP_MENU,
+
 #if defined(REGION_JP)
         AFTER_SUPERMARKET_SHOP = 9,
         AFTER_SUPERMARKET_PURCHASE = 10,
