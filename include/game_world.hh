@@ -33,7 +33,7 @@ struct PACKED FarmMoleStatus {
 
     u8 state : 2;
     u8 phase : 2;
-    u8 status_unknown : 4;
+    u8 : 4;
 };
 
 struct FarmMoleTile {

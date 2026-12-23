@@ -45,7 +45,7 @@ typedef struct CookingRecipeRecord
     u16 ingredients[8];
     u32 utensil_mask : 12;
     u32 learned : 1;
-    u32 recipe_flags_unknown : 3;
+    u32 : 3;
 } CookingRecipeRecord;
 
 #ifdef __cplusplus

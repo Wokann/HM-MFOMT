@@ -19,7 +19,7 @@ struct GameStateActorRecord {
     GameStateActorRecord() : kind(0) {}
 
     /* +00 */ u32 kind : 4;
-    u32 kind_unknown : 28;
+    u32 : 28;
     /* +04 */ WorldAmbientSavedState state;
 };
 

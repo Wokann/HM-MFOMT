@@ -45,7 +45,7 @@ struct CalendarEventMarker {
 
     struct PACKED Position {
         u8 row : 4;
-        u8 unk_3_high : 4;
+        u8 : 4;
     } position;
 };
 

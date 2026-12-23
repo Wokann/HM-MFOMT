@@ -23,7 +23,7 @@ struct GameSceneEventIconRecord {
 
     u8 state : 2;
     u8 layer : 2;
-    u8 icon_flags_unknown : 4;
+    u8 : 4;
     Location location;
     u16 icon_id;
 };

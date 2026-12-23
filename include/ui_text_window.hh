@@ -78,7 +78,7 @@ struct UiTextWindowBorderCommand : HardwareLinkBase {
     u8 screen_block : 5;
     u16 first_tile : 10;
     u32 palette : 4;
-    u32 unk_high : 13;
+    u32 : 13;
 };
 
 struct HardwareDisplayState;
@@ -91,7 +91,7 @@ struct UiTextWindowPresentation {
     u8 palette : 4;
     u16 mode : 8;
     u8 phase : 8 __attribute__((packed));
-    u8 unk_0c_high : 1;
+    u8 : 1;
     u8 frame;
 };
 

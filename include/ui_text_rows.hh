@@ -95,7 +95,7 @@ struct UiTextTileBuffer {
             x, y, character, background, foreground);
     }
 
-    u32 unk_00;
+    u32 tile_buffer_header;
     u32 tiles[TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
 };
 
@@ -268,7 +268,7 @@ struct UiTextWindowSetupCommand : HardwareLinkBase
     unsigned first_tile : 10;
     unsigned background_palette : 4;
     unsigned cursor_palette : 4;
-    unsigned unk_0c_23 : 9;
+    unsigned : 9;
 };
 
 static inline int GetUiTextPhysicalRow(UiTextRowOutput const * object, int row)

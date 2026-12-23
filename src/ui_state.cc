@@ -64,7 +64,7 @@ struct UiTextLayoutPosition
 {
     u8 row : 2;
     u8 column : 5;
-    u8 unknown : 1;
+    u8 : 1;
 } PACKED;
 
 // Navigation receives a halfword key mask by value. The native C++ ABI
@@ -88,14 +88,14 @@ struct UiResourceChangeFlags
 {
     bool active : 1;
     bool changed : 1;
-    u8 unknown : 6;
+    u8 : 6;
     UiResourceChangeFlags() : active(0), changed(0) {}
 };
 
 struct UiWindowSoundFlags
 {
     unsigned enabled : 6;
-    unsigned unknown : 2;
+    unsigned : 2;
     UiWindowSoundFlags() : enabled(0x3F) {}
 };
 
@@ -124,7 +124,7 @@ struct UiStatePayload
     unsigned character_block : 2;
     unsigned first_tile : 10;
     unsigned background_palette : 4;
-    unsigned unknown_00_23 : 9;
+    unsigned : 9;
     u32 mode;
     i32 state;
     u8 window_animation_frame;
@@ -793,7 +793,7 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
     if (first == nullptr || strlen(first) > limit)
         first = &gUiTextLayoutPositionTable.empty_string;
     output.NextPage();
-    UiTextLayoutPosition prompt_position = {0, 0, 0};
+    UiTextLayoutPosition prompt_position = {0, 0};
     RenderUiChoiceLabel(this, prompt_position, prompt, variables);
     switch (layout) {
     case UI_CHOICE_LAYOUT_PROMPT_4:
@@ -1234,14 +1234,14 @@ EC u32 SetUiStateLowFlags(UiStateOwner const & object, u32 const flag_mask)
 UiTextLayoutPositionTable const gUiTextLayoutPositionTable = {
     '\0',
     {
-        { {0,  2, 0}, {1,  2, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0} },
-        { {0,  2, 0}, {1,  2, 0}, {2,  2, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0} },
-        { {0,  2, 0}, {1,  2, 0}, {0, 16, 0}, {1, 16, 0}, {0,  0, 0}, {0,  0, 0} },
-        { {0,  2, 0}, {1,  2, 0}, {2,  2, 0}, {0, 16, 0}, {1, 16, 0}, {0,  0, 0} },
-        { {0,  2, 0}, {1,  2, 0}, {2,  2, 0}, {0, 16, 0}, {1, 16, 0}, {2, 16, 0} },
-        { {1,  2, 0}, {2,  2, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0} },
-        { {1,  2, 0}, {2,  2, 0}, {1, 16, 0}, {0,  0, 0}, {0,  0, 0}, {0,  0, 0} },
-        { {1,  2, 0}, {2,  2, 0}, {1, 16, 0}, {2, 16, 0}, {0,  0, 0}, {0,  0, 0} },
+        { {0,  2}, {1,  2}, {0,  0}, {0,  0}, {0,  0}, {0,  0} },
+        { {0,  2}, {1,  2}, {2,  2}, {0,  0}, {0,  0}, {0,  0} },
+        { {0,  2}, {1,  2}, {0, 16}, {1, 16}, {0,  0}, {0,  0} },
+        { {0,  2}, {1,  2}, {2,  2}, {0, 16}, {1, 16}, {0,  0} },
+        { {0,  2}, {1,  2}, {2,  2}, {0, 16}, {1, 16}, {2, 16} },
+        { {1,  2}, {2,  2}, {0,  0}, {0,  0}, {0,  0}, {0,  0} },
+        { {1,  2}, {2,  2}, {1, 16}, {0,  0}, {0,  0}, {0,  0} },
+        { {1,  2}, {2,  2}, {1, 16}, {2, 16}, {0,  0}, {0,  0} },
     },
 };
 

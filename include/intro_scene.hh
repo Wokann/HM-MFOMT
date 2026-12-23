@@ -41,7 +41,7 @@ union IntroSceneResourceFlags
         u8 entry_advanced : 1;
         i8 group_changed : 1;
         i8 wrapped : 1;
-        u8 unk_3 : 5;
+        u8 : 5;
     } bits;
 };
 
