@@ -97,11 +97,11 @@ enum AnnCookingRequestDish
  * Mary 的独立配方索引域；这五个值只描述本事件中 Mary 请求的料理。 */
 enum MaryCookingRequestDish
 {
-    MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE = 0,
-    MARY_COOKING_REQUEST_DISH_RELAX_TEA = 1,
+    MARY_COOKING_REQUEST_DISH_VEGETABLE_JUICE = 0,
+    MARY_COOKING_REQUEST_DISH_RELAXATION_TEA = 1,
     MARY_COOKING_REQUEST_DISH_RAISIN_BREAD = 2,
     MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE = 3,
-    MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE = 4,
+    MARY_COOKING_REQUEST_DISH_VEGETABLE_LATTE = 4,
 };
 
 /* Elli's separate recipe-index domain. Sharing the numeric range zero through

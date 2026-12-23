@@ -40,7 +40,7 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                 case HELD_ITEM_KIND_FOOD:
                     switch (GetPlayerHeldFoodId())
                     {
-                        case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                        case ITEM_FOOD_MYSTERY_FLOWER:
                             var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
                             break;
                         case ITEM_FOOD_HONEY:
@@ -131,14 +131,14 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_OIL:
                         case ITEM_FOOD_FLOUR:
                         case ITEM_FOOD_CURRY_POWDER:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_RELAX_TEA_LEAVES:
                         case ITEM_FOOD_SALAD:
                         case ITEM_FOOD_STIR_FRY:
                         case ITEM_FOOD_FRIED_RICE:
                         case ITEM_FOOD_MIXED_LATTE:
                         case ITEM_FOOD_CORN_FLAKES:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_BOILED_EGG:
                         case ITEM_FOOD_TRUFFLE_RICE:
                         case ITEM_FOOD_DINNER_ROLL:
@@ -154,7 +154,7 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_MOON_DUMPLINGS:
                         case ITEM_FOOD_TOASTED_RICE_BALL:
                         case ITEM_FOOD_TEMPURA_RICE:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                         case ITEM_FOOD_RICE_GRUEL:
                             var_0 = NPC_INTERACTION_NEUTRAL_GIFT;
                             break;
@@ -195,7 +195,7 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_GRILLED_FISH:
                         case ITEM_FOOD_CHIRASHI_SUSHI:
                         case ITEM_FOOD_SMALL_FISH:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = NPC_INTERACTION_DISLIKED_GIFT;
                             break;
                         case ITEM_FOOD_POISONOUS_MUSHROOM:

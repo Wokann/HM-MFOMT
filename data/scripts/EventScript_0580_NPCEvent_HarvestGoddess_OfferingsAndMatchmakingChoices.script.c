@@ -44,7 +44,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         if (var_4 == HELD_ITEM_KIND_FOOD)
         {
-            if (var_5 == ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER)
+            if (var_5 == ITEM_FOOD_MYSTERY_FLOWER)
             {
                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HelloPlayerHowAreYouThanks);
                 VarSet(VAR_QUEEN_OF_THE_NIGHT_OFFERINGS_TOWARD_PRESSED_FLOWER, VarGet(VAR_QUEEN_OF_THE_NIGHT_OFFERINGS_TOWARD_PRESSED_FLOWER) + 1);
@@ -1494,7 +1494,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
             case HELD_ITEM_KIND_FOOD:
                 switch (var_5)
                 {
-                    case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                    case ITEM_FOOD_MYSTERY_FLOWER:
                         var_1 = 6;
                         break;
                     case ITEM_FOOD_STRAWBERRY:
@@ -1577,7 +1577,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_FOOD_OIL:
                     case ITEM_FOOD_FLOUR:
                     case ITEM_FOOD_CURRY_POWDER:
-                    case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                    case ITEM_FOOD_DUMPLING_FLOUR:
                     case ITEM_FOOD_CHOCOLATE:
                     case ITEM_FOOD_BUCKWHEAT_FLOUR:
                     case ITEM_FOOD_WILD_GRAPE_JUICE:
@@ -1612,7 +1612,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_FOOD_SWEET_POTATOES:
                     case ITEM_FOOD_BAKED_SWEET_POTATO:
                     case ITEM_FOOD_GREENS:
-                    case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                    case ITEM_FOOD_JAPANESE_OMELET:
                     case ITEM_FOOD_OMELET:
                     case ITEM_FOOD_OMELET_RICE:
                     case ITEM_FOOD_BOILED_EGG:
@@ -1667,12 +1667,12 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_FOOD_FAILED_NOODLES:
                     case ITEM_FOOD_TOASTED_RICE_BALL:
                     case ITEM_FOOD_TEMPURA_RICE:
-                    case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                    case ITEM_FOOD_EGG_BOWL:
                     case ITEM_FOOD_RICE_GRUEL:
                     case ITEM_FOOD_PANCAKES:
                     case ITEM_FOOD_FISH_STICKS:
                     case ITEM_FOOD_CANDIED_POTATO:
-                    case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                    case ITEM_FOOD_CROQUETTE:
                         var_1 = 4;
                         break;
                 }

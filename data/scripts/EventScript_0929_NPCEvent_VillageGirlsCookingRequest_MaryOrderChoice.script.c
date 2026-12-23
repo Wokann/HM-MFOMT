@@ -18,10 +18,10 @@ void EventScript_0929_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice(void)
         var_1 = (VarGet(VAR_MARY_COOKING_REQUEST_STATE) + VarGet(VAR_MINUTE)) % 5;
         switch (var_1)
         {
-            case MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE:
+            case MARY_COOKING_REQUEST_DISH_VEGETABLE_JUICE:
                 SetTextVariableToString(TEXT_VARIABLE_1, gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishVeggieJuice);
                 break;
-            case MARY_COOKING_REQUEST_DISH_RELAX_TEA:
+            case MARY_COOKING_REQUEST_DISH_RELAXATION_TEA:
                 SetTextVariableToString(TEXT_VARIABLE_1, gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishRelaxTea);
                 break;
             case MARY_COOKING_REQUEST_DISH_RAISIN_BREAD:
@@ -30,7 +30,7 @@ void EventScript_0929_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice(void)
             case MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE:
                 SetTextVariableToString(TEXT_VARIABLE_1, gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishChocolateCake);
                 break;
-            case MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE:
+            case MARY_COOKING_REQUEST_DISH_VEGETABLE_LATTE:
                 SetTextVariableToString(TEXT_VARIABLE_1, gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishVeggieLatte);
                 break;
         }
@@ -42,10 +42,10 @@ void EventScript_0929_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice(void)
         var_1 = (VarGet(VAR_MARY_COOKING_REQUEST_STATE) + VarGet(VAR_MINUTE)) % 5;
         switch (var_1)
         {
-            case MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE:
+            case MARY_COOKING_REQUEST_DISH_VEGETABLE_JUICE:
                 SetTextVariableToString(TEXT_VARIABLE_1, gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishVeggieJuice);
                 break;
-            case MARY_COOKING_REQUEST_DISH_RELAX_TEA:
+            case MARY_COOKING_REQUEST_DISH_RELAXATION_TEA:
                 SetTextVariableToString(TEXT_VARIABLE_1, gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishRelaxTea);
                 break;
             case MARY_COOKING_REQUEST_DISH_RAISIN_BREAD:
@@ -54,7 +54,7 @@ void EventScript_0929_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice(void)
             case MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE:
                 SetTextVariableToString(TEXT_VARIABLE_1, gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishChocolateCake);
                 break;
-            case MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE:
+            case MARY_COOKING_REQUEST_DISH_VEGETABLE_LATTE:
                 SetTextVariableToString(TEXT_VARIABLE_1, gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_RequestedDishVeggieLatte);
                 break;
         }
@@ -83,7 +83,7 @@ void EventScript_0929_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice(void)
             }
             else
             {
-                if (GetPlayerHeldFoodId() == ITEM_FOOD_VEGETABLE_JUICE && var_1 == MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE || GetPlayerHeldFoodId() == ITEM_FOOD_RELAXATION_TEA && var_1 == MARY_COOKING_REQUEST_DISH_RELAX_TEA || GetPlayerHeldFoodId() == ITEM_FOOD_RAISIN_BREAD && var_1 == MARY_COOKING_REQUEST_DISH_RAISIN_BREAD || GetPlayerHeldFoodId() == ITEM_FOOD_CHOCOLATE_CAKE && var_1 == MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE || GetPlayerHeldFoodId() == ITEM_FOOD_VEGETABLE_LATTE && var_1 == MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE)
+                if (GetPlayerHeldFoodId() == ITEM_FOOD_VEGETABLE_JUICE && var_1 == MARY_COOKING_REQUEST_DISH_VEGETABLE_JUICE || GetPlayerHeldFoodId() == ITEM_FOOD_RELAXATION_TEA && var_1 == MARY_COOKING_REQUEST_DISH_RELAXATION_TEA || GetPlayerHeldFoodId() == ITEM_FOOD_RAISIN_BREAD && var_1 == MARY_COOKING_REQUEST_DISH_RAISIN_BREAD || GetPlayerHeldFoodId() == ITEM_FOOD_CHOCOLATE_CAKE && var_1 == MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE || GetPlayerHeldFoodId() == ITEM_FOOD_VEGETABLE_LATTE && var_1 == MARY_COOKING_REQUEST_DISH_VEGETABLE_LATTE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                     ShowTalkMessage(gText_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice_AcceptsRequestedDish);
@@ -93,10 +93,10 @@ void EventScript_0929_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice(void)
                     UsePlayerHeldItem();
                     switch (var_1)
                     {
-                        case MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE:
+                        case MARY_COOKING_REQUEST_DISH_VEGETABLE_JUICE:
                             CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_VEGETABLE_JUICE));
                             break;
-                        case MARY_COOKING_REQUEST_DISH_RELAX_TEA:
+                        case MARY_COOKING_REQUEST_DISH_RELAXATION_TEA:
                             CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_RELAXATION_TEA));
                             break;
                         case MARY_COOKING_REQUEST_DISH_RAISIN_BREAD:
@@ -105,7 +105,7 @@ void EventScript_0929_NPCEvent_VillageGirlsCookingRequest_MaryOrderChoice(void)
                         case MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE:
                             CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_CHOCOLATE_CAKE));
                             break;
-                        case MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE:
+                        case MARY_COOKING_REQUEST_DISH_VEGETABLE_LATTE:
                             CreateEventIcon(EVENT_ICON_SLOT_3, X(304), Y(112), EVENT_ICON_PRIORITY_HIGH, GetFoodIconId(ITEM_FOOD_VEGETABLE_LATTE));
                             break;
                     }

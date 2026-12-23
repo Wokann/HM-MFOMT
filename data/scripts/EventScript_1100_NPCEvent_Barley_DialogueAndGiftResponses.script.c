@@ -31,7 +31,7 @@ void EventScript_1100_NPCEvent_Barley_DialogueAndGiftResponses(void)
                 case HELD_ITEM_KIND_FOOD:
                     switch (GetPlayerHeldFoodId())
                     {
-                        case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                        case ITEM_FOOD_MYSTERY_FLOWER:
                             var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
                             break;
                         case ITEM_FOOD_SPA_BOILED_EGG:
@@ -40,7 +40,7 @@ void EventScript_1100_NPCEvent_Barley_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_PICKLED_TURNIP:
                         case ITEM_FOOD_PICKLES:
                         case ITEM_FOOD_GREENS:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_NOODLES:
                         case ITEM_FOOD_BUCKWHEAT_NOODLES:
                         case ITEM_FOOD_NOODLES_W_TEMPURA:
@@ -96,7 +96,7 @@ void EventScript_1100_NPCEvent_Barley_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_GRILLED_FISH:
                         case ITEM_FOOD_CHIRASHI_SUSHI:
                         case ITEM_FOOD_RELAXATION_TEA:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                             var_0 = NPC_INTERACTION_LIKED_GIFT;
                             break;
                         case ITEM_FOOD_POTATO:
@@ -118,7 +118,7 @@ void EventScript_1100_NPCEvent_Barley_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_BREAD:
                         case ITEM_FOOD_OIL:
                         case ITEM_FOOD_FLOUR:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_SUGDW_APPLE:
                         case ITEM_FOOD_HMSGB_APPLE:
                         case ITEM_FOOD_AEPFE_APPLE:
@@ -159,7 +159,7 @@ void EventScript_1100_NPCEvent_Barley_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_LARGE_FISH:
                         case ITEM_FOOD_TEMPURA_RICE:
                         case ITEM_FOOD_FISH_STICKS:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = NPC_INTERACTION_NEUTRAL_GIFT;
                             break;
                         case ITEM_FOOD_PINEAPPLE:

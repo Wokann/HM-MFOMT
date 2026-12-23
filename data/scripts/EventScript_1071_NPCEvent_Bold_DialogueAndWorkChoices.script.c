@@ -32,7 +32,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                 case HELD_ITEM_KIND_FOOD:
                     switch (GetPlayerHeldFoodId())
                     {
-                        case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                        case ITEM_FOOD_MYSTERY_FLOWER:
                             var_0 = HARVEST_SPRITE_INTERACTION_NO_APPLICABLE_GIFT;
                             break;
                         case ITEM_FOOD_POTATO:
@@ -75,7 +75,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_RICE_GRUEL:
                         case ITEM_FOOD_PANCAKES:
                         case ITEM_FOOD_CANDIED_POTATO:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT;
                             break;
                         case ITEM_FOOD_TURNIP:
@@ -159,7 +159,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_CORN_FLAKES:
                         case ITEM_FOOD_PUMPKIN_PUDDING:
                         case ITEM_FOOD_BAKED_SWEET_POTATO:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_OMELET:
                         case ITEM_FOOD_OMELET_RICE:
                         case ITEM_FOOD_BOILED_EGG:
@@ -178,7 +178,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_MOON_DUMPLINGS:
                         case ITEM_FOOD_SMALL_FISH:
                         case ITEM_FOOD_TEMPURA_RICE:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                             var_0 = HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT;
                             break;
                         case ITEM_FOOD_STRAWBERRY:
@@ -186,7 +186,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_WILD_GRAPES:
                         case ITEM_FOOD_BLACK_GRASS:
                         case ITEM_FOOD_GRAPE_JUICE:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_MIXED_JUICE:
                         case ITEM_FOOD_FRUIT_LATTE:
                         case ITEM_FOOD_STRAWBERRY_MILK:

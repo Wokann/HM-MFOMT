@@ -449,10 +449,10 @@ char const gText_Item_Food_WhiteGrass_Description[] =
     "Eat to recover some\r\n"
     "Stamina and Fatigue.";
 
-char const gText_Item_Food_QueenOfTheNight_Name[] =
+char const gText_Item_Food_MysteryFlower_Name[] =
     "Mystery Flower";
 
-char const gText_Item_Food_QueenOfTheNight_Description[] =
+char const gText_Item_Food_MysteryFlower_Description[] =
     "Mystery Flower \r\n"
     "If you give it to the \r\n"
     "Harvest Goddess...? \r\n";
@@ -545,10 +545,10 @@ char const gText_Item_Food_CurryPowder_Description[] =
     "May be eaten as is,\r\n"
     "or used for cooking.";
 
-char const gText_Item_Food_MuffinMix_Name[] =
+char const gText_Item_Food_DumplingFlour_Name[] =
     "Dumpling Powder";
 
-char const gText_Item_Food_MuffinMix_Description[] =
+char const gText_Item_Food_DumplingFlour_Description[] =
     "Dumpling Powder\r\n"
     "May be eaten as is,\r\n"
     "or used for cooking.";
@@ -869,10 +869,10 @@ char const gText_Item_Food_Greens_Description[] =
     "Healthy and delicious.\r\n"
     "To eat or use as a gift.";
 
-char const gText_Item_Food_ScrambledEggs_Name[] =
+char const gText_Item_Food_JapaneseOmelet_Name[] =
     "Scrambled Eggs";
 
-char const gText_Item_Food_ScrambledEggs_Description[] =
+char const gText_Item_Food_JapaneseOmelet_Description[] =
     "Scrambled Eggs\r\n"
     "Made with fresh Eggs.\r\n"
     "To eat or use as a gift.";
@@ -1324,10 +1324,10 @@ char const gText_Item_Food_TempuraRice_Description[] =
     "Tempura with Rice.\r\n"
     "To eat or use as a gift.";
 
-char const gText_Item_Food_EggOverRice_Name[] =
+char const gText_Item_Food_EggBowl_Name[] =
     "Egg Over Rice";
 
-char const gText_Item_Food_EggOverRice_Description[] =
+char const gText_Item_Food_EggBowl_Description[] =
     "Egg Over Rice\r\n"
     "Made with Eggs and Rice.\r\n"
     "To eat or use as a gift.";
@@ -1364,10 +1364,10 @@ char const gText_Item_Food_CandiedPotato_Description[] =
     "Potato with sweet glaze.\r\n"
     "To eat or use as a gift.";
 
-char const gText_Item_Food_PotatoPancakes_Name[] =
+char const gText_Item_Food_Croquette_Name[] =
     "Potato Pancakes";
 
-char const gText_Item_Food_PotatoPancakes_Description[] =
+char const gText_Item_Food_Croquette_Description[] =
     "Potato Pancakes\r\n"
     "Made with Potatoes.\r\n"
     "To eat or use as a gift.";

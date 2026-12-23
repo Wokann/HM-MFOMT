@@ -32,7 +32,7 @@ void EventScript_1068_NPCEvent_Staid_DialogueAndWorkChoices(void)
                 case HELD_ITEM_KIND_FOOD:
                     switch (GetPlayerHeldFoodId())
                     {
-                        case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                        case ITEM_FOOD_MYSTERY_FLOWER:
                             var_0 = HARVEST_SPRITE_INTERACTION_NO_APPLICABLE_GIFT;
                             break;
                         case ITEM_FOOD_HONEY:
@@ -126,7 +126,7 @@ void EventScript_1068_NPCEvent_Staid_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_ICE_CREAM:
                         case ITEM_FOOD_RICE_CAKE:
                         case ITEM_FOOD_ROASTED_RICE_CAKE:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                             var_0 = HARVEST_SPRITE_INTERACTION_LIKED_GIFT;
                             break;
                         case ITEM_FOOD_POTATO:
@@ -149,7 +149,7 @@ void EventScript_1068_NPCEvent_Staid_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_MUSHROOM:
                         case ITEM_FOOD_WHITE_GRASS:
                         case ITEM_FOOD_RICE_BALL:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_CURRY_RICE:
                         case ITEM_FOOD_STEW:
                         case ITEM_FOOD_MISO_SOUP:
@@ -178,7 +178,7 @@ void EventScript_1068_NPCEvent_Staid_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_TOASTED_RICE_BALL:
                         case ITEM_FOOD_TEMPURA_RICE:
                         case ITEM_FOOD_RICE_GRUEL:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT;
                             break;
                         case ITEM_FOOD_BLACK_GRASS:
@@ -189,7 +189,7 @@ void EventScript_1068_NPCEvent_Staid_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_BAKED_CORN:
                         case ITEM_FOOD_HAPPY_EGGPLANT:
                         case ITEM_FOOD_GREENS:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_SUSHI:
                         case ITEM_FOOD_SASHIMI:
                         case ITEM_FOOD_CHIRASHI_SUSHI:

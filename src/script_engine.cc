@@ -725,7 +725,7 @@ int ScriptEngine::OnCall(int id)
         if (!IsHeldItemEmpty(&item) && item.GetKind() == HELD_ITEM_KIND_FOOD)
             engine->stack.Push(GetHeldFood(&item).GetId());
         else
-            engine->stack.Push(-1);
+            engine->stack.Push(ITEM_FOOD_NOT_PRESENT);
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetPlayerHeldArticleId: {
@@ -733,7 +733,7 @@ int ScriptEngine::OnCall(int id)
         if (!IsHeldItemEmpty(&item) && item.GetKind() == HELD_ITEM_KIND_ARTICLE)
             engine->stack.Push(item.GetArticle().GetId());
         else
-            engine->stack.Push(-1);
+            engine->stack.Push(ITEM_ARTICLE_NOT_PRESENT);
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetPlayerHeldChickenSlot: {
@@ -1842,7 +1842,7 @@ int ScriptEngine::OnCall(int id)
                 case ITEM_FOOD_CHIRASHI_SUSHI:
                 case ITEM_FOOD_TOASTED_RICE_BALL:
                 case ITEM_FOOD_TEMPURA_RICE:
-                case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                case ITEM_FOOD_EGG_BOWL:
                 case ITEM_FOOD_RICE_GRUEL:
                     eligible = true;
                     break;

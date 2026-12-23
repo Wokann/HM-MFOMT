@@ -35,7 +35,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                 case HELD_ITEM_KIND_FOOD:
                     switch (GetPlayerHeldFoodId())
                     {
-                        case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                        case ITEM_FOOD_MYSTERY_FLOWER:
                             var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
                             break;
                         case ITEM_FOOD_TURNIP:
@@ -80,7 +80,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_SMALL_FISH:
                         case ITEM_FOOD_MEDIUM_FISH:
                         case ITEM_FOOD_LARGE_FISH:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                         case ITEM_FOOD_FISH_STICKS:
                             var_0 = NPC_INTERACTION_FAVORITE_GIFT;
                             break;
@@ -131,7 +131,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_RICE_GRUEL:
                         case ITEM_FOOD_PANCAKES:
                         case ITEM_FOOD_CANDIED_POTATO:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = NPC_INTERACTION_LIKED_GIFT;
                             break;
                         case ITEM_FOOD_SPA_BOILED_EGG:
@@ -162,7 +162,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_HAPPY_EGGPLANT:
                         case ITEM_FOOD_BAKED_SWEET_POTATO:
                         case ITEM_FOOD_GREENS:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_OMELET:
                         case ITEM_FOOD_OMELET_RICE:
                         case ITEM_FOOD_BOILED_EGG:
@@ -209,7 +209,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_BODIGIZER_XL:
                         case ITEM_FOOD_TURBOJOLT:
                         case ITEM_FOOD_TURBOJOLT_XL:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                             var_0 = NPC_INTERACTION_DISLIKED_GIFT;
                             break;
                         case ITEM_FOOD_POISONOUS_MUSHROOM:

@@ -32,7 +32,7 @@ void EventScript_1074_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                 case HELD_ITEM_KIND_FOOD:
                     switch (GetPlayerHeldFoodId())
                     {
-                        case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                        case ITEM_FOOD_MYSTERY_FLOWER:
                             var_0 = HARVEST_SPRITE_INTERACTION_NO_APPLICABLE_GIFT;
                             break;
                         case ITEM_FOOD_SPA_BOILED_EGG:
@@ -145,9 +145,9 @@ void EventScript_1074_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_RICE_CAKE:
                         case ITEM_FOOD_ROASTED_RICE_CAKE:
                         case ITEM_FOOD_TOASTED_RICE_BALL:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                         case ITEM_FOOD_RICE_GRUEL:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = HARVEST_SPRITE_INTERACTION_LIKED_GIFT;
                             break;
                         case ITEM_FOOD_STRAWBERRY:
@@ -163,7 +163,7 @@ void EventScript_1074_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_MUSHROOM:
                         case ITEM_FOOD_POISONOUS_MUSHROOM:
                         case ITEM_FOOD_WHITE_GRASS:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_FRIED_RICE:
                         case ITEM_FOOD_SAVORY_PANCAKE:
                         case ITEM_FOOD_SANDWICH:
@@ -204,7 +204,7 @@ void EventScript_1074_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_BLACK_GRASS:
                         case ITEM_FOOD_BUCKWHEAT_FLOUR:
                         case ITEM_FOOD_GREENS:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_FAILED_DISH:
                         case ITEM_FOOD_FAILED_DRINK:
                         case ITEM_FOOD_FAILED_POT_DISH:

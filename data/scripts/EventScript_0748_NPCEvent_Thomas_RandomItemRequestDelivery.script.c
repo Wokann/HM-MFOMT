@@ -70,7 +70,7 @@ void EventScript_0748_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                     {
                         var_1 = THOMAS_RANDOM_ITEM_DELIVERY_NON_GOLDEN_EGG;
                     }
-                    if (GetPlayerHeldFoodId() == ITEM_FOOD_SPA_BOILED_EGG || GetPlayerHeldFoodId() == ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET || GetPlayerHeldFoodId() == ITEM_FOOD_OMELET || GetPlayerHeldFoodId() == ITEM_FOOD_OMELET_RICE || GetPlayerHeldFoodId() == ITEM_FOOD_BOILED_EGG || GetPlayerHeldFoodId() == ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL)
+                    if (GetPlayerHeldFoodId() == ITEM_FOOD_SPA_BOILED_EGG || GetPlayerHeldFoodId() == ITEM_FOOD_JAPANESE_OMELET || GetPlayerHeldFoodId() == ITEM_FOOD_OMELET || GetPlayerHeldFoodId() == ITEM_FOOD_OMELET_RICE || GetPlayerHeldFoodId() == ITEM_FOOD_BOILED_EGG || GetPlayerHeldFoodId() == ITEM_FOOD_EGG_BOWL)
                     {
                         var_1 = THOMAS_RANDOM_ITEM_DELIVERY_EGG_DISH;
                     }

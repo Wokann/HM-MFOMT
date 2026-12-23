@@ -559,7 +559,7 @@ SupermarketCatalogEntry const gSupermarketFoodCatalog[] = {
     { ITEM_FOOD_OIL                     , 50  },
     { ITEM_FOOD_FLOUR                   , 50  },
     { ITEM_FOOD_CURRY_POWDER            , 50  },
-    { ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR, 100 },
+    { ITEM_FOOD_DUMPLING_FLOUR, 100 },
     { ITEM_FOOD_CHOCOLATE               , 100 },
     { 0                                 , 0   }, // Retained zero entry; the purchase routine indexes the table directly.
 };

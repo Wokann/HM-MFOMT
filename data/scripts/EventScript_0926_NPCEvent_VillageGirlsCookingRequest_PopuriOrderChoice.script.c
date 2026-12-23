@@ -83,7 +83,7 @@ void EventScript_0926_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice(void
             }
             else
             {
-                if (GetPlayerHeldFoodId() == ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET && var_1 == POPURI_COOKING_REQUEST_DISH_JAPANESE_OMELET || GetPlayerHeldFoodId() == ITEM_FOOD_OMELET && var_1 == POPURI_COOKING_REQUEST_DISH_OMELET || GetPlayerHeldFoodId() == ITEM_FOOD_OMELET_RICE && var_1 == POPURI_COOKING_REQUEST_DISH_OMELET_RICE || GetPlayerHeldFoodId() == ITEM_FOOD_BOILED_EGG && var_1 == POPURI_COOKING_REQUEST_DISH_BOILED_EGG || GetPlayerHeldFoodId() == ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL && var_1 == POPURI_COOKING_REQUEST_DISH_EGG_BOWL)
+                if (GetPlayerHeldFoodId() == ITEM_FOOD_JAPANESE_OMELET && var_1 == POPURI_COOKING_REQUEST_DISH_JAPANESE_OMELET || GetPlayerHeldFoodId() == ITEM_FOOD_OMELET && var_1 == POPURI_COOKING_REQUEST_DISH_OMELET || GetPlayerHeldFoodId() == ITEM_FOOD_OMELET_RICE && var_1 == POPURI_COOKING_REQUEST_DISH_OMELET_RICE || GetPlayerHeldFoodId() == ITEM_FOOD_BOILED_EGG && var_1 == POPURI_COOKING_REQUEST_DISH_BOILED_EGG || GetPlayerHeldFoodId() == ITEM_FOOD_EGG_BOWL && var_1 == POPURI_COOKING_REQUEST_DISH_EGG_BOWL)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                     ShowTalkMessage(gText_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice_AcceptsRequestedDish);
@@ -94,7 +94,7 @@ void EventScript_0926_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice(void
                     switch (var_1)
                     {
                         case POPURI_COOKING_REQUEST_DISH_JAPANESE_OMELET:
-                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET));
+                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_JAPANESE_OMELET));
                             break;
                         case POPURI_COOKING_REQUEST_DISH_OMELET:
                             CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_OMELET));
@@ -106,7 +106,7 @@ void EventScript_0926_NPCEvent_VillageGirlsCookingRequest_PopuriOrderChoice(void
                             CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_BOILED_EGG));
                             break;
                         case POPURI_COOKING_REQUEST_DISH_EGG_BOWL:
-                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL));
+                            CreateEventIcon(EVENT_ICON_SLOT_0, X(304), Y(128), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_EGG_BOWL));
                             break;
                     }
                     OpenTalkWindow();

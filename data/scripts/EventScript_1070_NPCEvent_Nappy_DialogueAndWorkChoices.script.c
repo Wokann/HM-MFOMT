@@ -32,7 +32,7 @@ void EventScript_1070_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                 case HELD_ITEM_KIND_FOOD:
                     switch (GetPlayerHeldFoodId())
                     {
-                        case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                        case ITEM_FOOD_MYSTERY_FLOWER:
                             var_0 = HARVEST_SPRITE_INTERACTION_NO_APPLICABLE_GIFT;
                             break;
                         case ITEM_FOOD_STRAWBERRY:
@@ -138,7 +138,7 @@ void EventScript_1070_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_WHITE_GRASS:
                         case ITEM_FOOD_RICE_BALL:
                         case ITEM_FOOD_OIL:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_BUCKWHEAT_FLOUR:
                         case ITEM_FOOD_CURRY_RICE:
                         case ITEM_FOOD_STEW:
@@ -156,7 +156,7 @@ void EventScript_1070_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_CORN_FLAKES:
                         case ITEM_FOOD_PUMPKIN_STEW:
                         case ITEM_FOOD_BAKED_SWEET_POTATO:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_OMELET:
                         case ITEM_FOOD_OMELET_RICE:
                         case ITEM_FOOD_BOILED_EGG:
@@ -174,9 +174,9 @@ void EventScript_1070_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_MOUNTAIN_STEW:
                         case ITEM_FOOD_MOON_DUMPLINGS:
                         case ITEM_FOOD_TOASTED_RICE_BALL:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                         case ITEM_FOOD_RICE_GRUEL:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT;
                             break;
                         case ITEM_FOOD_MUSHROOM:

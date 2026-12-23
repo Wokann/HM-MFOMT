@@ -2290,7 +2290,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         CloseTalkWindow();
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
         PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-        SetPlayerHeldFood(ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER);
+        SetPlayerHeldFood(ITEM_FOOD_MYSTERY_FLOWER);
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         WaitFrames(60);
         AddMarriageCandidateLove(ENTITY_WON, 1000);

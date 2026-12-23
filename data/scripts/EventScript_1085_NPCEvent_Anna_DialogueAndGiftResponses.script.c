@@ -31,7 +31,7 @@ void EventScript_1085_NPCEvent_Anna_DialogueAndGiftResponses(void)
                 case HELD_ITEM_KIND_FOOD:
                     switch (GetPlayerHeldFoodId())
                     {
-                        case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                        case ITEM_FOOD_MYSTERY_FLOWER:
                             var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
                             break;
                         case ITEM_FOOD_STRAWBERRY:
@@ -63,7 +63,7 @@ void EventScript_1085_NPCEvent_Anna_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_WINE:
                         case ITEM_FOOD_OIL:
                         case ITEM_FOOD_FLOUR:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_CHOCOLATE:
                         case ITEM_FOOD_RELAX_TEA_LEAVES:
                         case ITEM_FOOD_SUGDW_APPLE:
@@ -78,7 +78,7 @@ void EventScript_1085_NPCEvent_Anna_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_BAKED_APPLE:
                         case ITEM_FOOD_GRAPE_JAM:
                         case ITEM_FOOD_ICE_CREAM:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                             var_0 = NPC_INTERACTION_FAVORITE_GIFT;
                             break;
                         case ITEM_FOOD_SALAD:
@@ -91,7 +91,7 @@ void EventScript_1085_NPCEvent_Anna_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_POPCORN:
                         case ITEM_FOOD_HAPPY_EGGPLANT:
                         case ITEM_FOOD_GREENS:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_OMELET:
                         case ITEM_FOOD_OMELET_RICE:
                         case ITEM_FOOD_CHEESE_FONDUE:
@@ -182,7 +182,7 @@ void EventScript_1085_NPCEvent_Anna_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_PANCAKES:
                         case ITEM_FOOD_FISH_STICKS:
                         case ITEM_FOOD_CANDIED_POTATO:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = NPC_INTERACTION_NEUTRAL_GIFT;
                             break;
                         case ITEM_FOOD_BAMBOO_SHOOT:

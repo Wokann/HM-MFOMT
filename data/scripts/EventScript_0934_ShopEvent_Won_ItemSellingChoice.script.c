@@ -315,7 +315,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         var_1 = 150;
                         var_3 = WON_SELLING_PRICE_SCHEDULE_WINTER_PRODUCT;
                         break;
-                    case ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER:
+                    case ITEM_FOOD_MYSTERY_FLOWER:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_MysteryFlower);
                         var_1 = 80000;
                         break;
@@ -363,7 +363,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_CurryPowder);
                         var_1 = 25;
                         break;
-                    case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                    case ITEM_FOOD_DUMPLING_FLOUR:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_RiceFlour);
                         var_1 = 50;
                         break;
@@ -519,7 +519,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_Greens);
                         var_1 = 120;
                         break;
-                    case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                    case ITEM_FOOD_JAPANESE_OMELET:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_JapaneseOmelet);
                         var_1 = 180;
                         break;
@@ -758,7 +758,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_TempuraRice);
                         var_1 = 600;
                         break;
-                    case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                    case ITEM_FOOD_EGG_BOWL:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_EggBowl);
                         var_1 = 300;
                         break;
@@ -778,7 +778,7 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_CandiedPotato);
                         var_1 = 300;
                         break;
-                    case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                    case ITEM_FOOD_CROQUETTE:
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_Croquette);
                         var_1 = 500;
                         break;

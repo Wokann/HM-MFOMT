@@ -1,21 +1,8 @@
 #ifndef GUARD_CONSTANTS_FOOD_H
 #define GUARD_CONSTANTS_FOOD_H
 
-/* Complete physical food-ID table. ITEM_FOOD_NOT_PRESENT is the separate -1 value
- * returned by the held-food VM wrapper when the current object is absent or
- * not food; it is outside the physical 0x00-0xAA table. The FoMT source generates its Food enum
- * directly from data/item/food.def, whose explicit 0x00-0xAA order is also
- * used by the MFoMT script call sites and the US/JP ROM item tables. Where
- * FoMT-US and MFoMT-US use different official English labels for the same
- * physical food, the symbol joins both labels with OR instead of silently
- * preferring one game's wording.
- *
- * 完整的食品物理 ID 表。ITEM_FOOD_NOT_PRESENT 是手持食品 VM 包装器在当前对象
- * 不存在或不是食品时返回的独立 -1，不属于 0x00-0xAA 物理表。
- * FoMT 源码直接由 data/item/food.def 生成 Food 枚举；
- * 其中明确的 0x00-0xAA 顺序也与 MFoMT 脚本调用及 US/JP ROM 物品表一致。同一
- * 物理食品若在 FoMT-US 与 MFoMT-US 使用了不同官方英文译名，符号以 OR 同时
- * 保留两种名称，不再静默偏向其中一作的措辞。 */
+/* Food IDs index gFoodInfo. A missing held food returns -1, while an empty food slot uses ITEM_FOOD_NONE.
+ * 食品编号对应 gFoodInfo。手中没有食品时脚本返回 -1，空食品槽使用 ITEM_FOOD_NONE。 */
 enum ItemFoodId
 {
     ITEM_FOOD_NOT_PRESENT = -1,
@@ -75,7 +62,7 @@ enum ItemFoodId
     ITEM_FOOD_INDIGO_GRASS = 0x35,
     ITEM_FOOD_BLACK_GRASS = 0x36,
     ITEM_FOOD_WHITE_GRASS = 0x37,
-    ITEM_FOOD_QUEEN_OF_THE_NIGHT_OR_MYSTERY_FLOWER = 0x38,
+    ITEM_FOOD_QUEEN_OF_THE_NIGHT = 0x38,
     ITEM_FOOD_BODIGIZER = 0x39,
     ITEM_FOOD_BODIGIZER_XL = 0x3A,
     ITEM_FOOD_TURBOJOLT = 0x3B,
@@ -87,7 +74,7 @@ enum ItemFoodId
     ITEM_FOOD_OIL = 0x41,
     ITEM_FOOD_FLOUR = 0x42,
     ITEM_FOOD_CURRY_POWDER = 0x43,
-    ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR = 0x44,
+    ITEM_FOOD_DUMPLING_FLOUR = 0x44,
     ITEM_FOOD_CHOCOLATE = 0x45,
     ITEM_FOOD_RELAX_TEA_LEAVES = 0x46,
     ITEM_FOOD_SUGDW_APPLE = 0x47,
@@ -126,7 +113,7 @@ enum ItemFoodId
     ITEM_FOOD_SWEET_POTATOES = 0x68,
     ITEM_FOOD_BAKED_SWEET_POTATO = 0x69,
     ITEM_FOOD_GREENS = 0x6A,
-    ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET = 0x6B,
+    ITEM_FOOD_JAPANESE_OMELET = 0x6B,
     ITEM_FOOD_OMELET = 0x6C,
     ITEM_FOOD_OMELET_RICE = 0x6D,
     ITEM_FOOD_BOILED_EGG = 0x6E,
@@ -184,12 +171,12 @@ enum ItemFoodId
     ITEM_FOOD_LARGE_FISH = 0xA2,
     ITEM_FOOD_TOASTED_RICE_BALL = 0xA3,
     ITEM_FOOD_TEMPURA_RICE = 0xA4,
-    ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL = 0xA5,
+    ITEM_FOOD_EGG_BOWL = 0xA5,
     ITEM_FOOD_RICE_GRUEL = 0xA6,
     ITEM_FOOD_PANCAKES = 0xA7,
     ITEM_FOOD_FISH_STICKS = 0xA8,
     ITEM_FOOD_CANDIED_POTATO = 0xA9,
-    ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE = 0xAA,
+    ITEM_FOOD_CROQUETTE = 0xAA,
     ITEM_FOOD_NONE = 0xAB,
 };
 

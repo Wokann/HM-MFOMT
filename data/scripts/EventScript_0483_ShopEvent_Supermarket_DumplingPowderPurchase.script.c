@@ -21,7 +21,7 @@ void EventScript_0483_ShopEvent_Supermarket_DumplingPowderPurchase(void)
         ShowTalkMessage(gText_ShopEvent_Supermarket_DumplingPowderPurchase_WelcomeDumplingPowderIs100GEach);
         if (GetMoney() >= 100)
         {
-            if (CanStoreFood(ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR) == TRUE)
+            if (CanStoreFood(ITEM_FOOD_DUMPLING_FLOUR) == TRUE)
             {
                 CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
