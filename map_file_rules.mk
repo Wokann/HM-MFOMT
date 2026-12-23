@@ -64,4 +64,6 @@ SCENE_CODE := $(addprefix $(MAP_BUILD)/src/,world_map.o world_saved_map.o)
 $(SCENE_DATA) $(SCENE_DATA:.o=.d): $(SCENE_TABLES)
 $(SCENE_CODE) $(SCENE_CODE:.o=.d): $(SCENE_HEADER)
 SCENE_INPUTS := $(SCENE_CODE) $(MAP_BUILD)/src/field_render_farm_house_data.o
-$(SCENE_INPUTS) $(SCENE_INPUTS:.o=.d): private CPPFLAGS += -iquote $(MAP_BUILD)
+SCENE_ASSET_DEPS := $(filter $(MAP_BUILD)/src/field_render_farm_house_data.assets.mk,$(MAP_GRAPHICS_DEPS))
+$(SCENE_ASSET_DEPS): $(SCENE_TABLES)
+$(SCENE_INPUTS) $(SCENE_INPUTS:.o=.d) $(SCENE_ASSET_DEPS): private CPPFLAGS += -iquote $(MAP_BUILD)

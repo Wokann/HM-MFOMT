@@ -196,7 +196,8 @@ MAP_GRAPHICS_OBJECTS := $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/map_graphi
 ifeq ($(REGION),jp)
 MAP_GRAPHICS_OBJECTS += $(BUILD)/src/opening_map_graphics.jp.o $(BUILD)/src/graphics_extend.jp.o $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
 endif
-GRAPHICS_CC_OBJECTS := $(BUILD)/src/farm_map_screen.o
+GRAPHICS_CC_OBJECTS := $(BUILD)/src/field_render_farm_house_data.o \
+    $(BUILD)/src/farm_map_screen.o
 GRAPHICS_CC_DEPS := $(GRAPHICS_CC_OBJECTS:.o=.assets.mk)
 $(GRAPHICS_CC_OBJECTS): FOMT_C_INCBIN := 1
 MAP_GRAPHICS_DEPS := $(MAP_GRAPHICS_OBJECTS:.o=.assets.mk) $(GRAPHICS_CC_DEPS)
