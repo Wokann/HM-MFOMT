@@ -1,5 +1,14 @@
-MAP_LAYOUTS := data/maps/registry.json \
-    $(wildcard data/maps/*/layouts/*/layout.json data/maps/*/layouts/*/ data/maps/*/layouts/ data/maps/*/) data/maps
+# Generated .map.lz files change directory timestamps without changing the layout list.
+LAYOUT_FILES := $(wildcard data/maps/*/layouts/*/layout.json)
+LAYOUT_LIST := $(MAP_BUILD)/generated/maps/layouts.list
+.PHONY: check_layouts
+$(LAYOUT_LIST): check_layouts
+	@mkdir -p $(@D)
+	@printf '%s\n' $(LAYOUT_FILES) > $@.tmp
+	@cmp -s $@ $@.tmp && rm -f $@.tmp || mv -f $@.tmp $@
+
+MAP_LAYOUTS := data/maps/registry.json $(LAYOUT_FILES) $(LAYOUT_LIST) \
+    $(wildcard data/maps/*/layouts/ data/maps/*/) data/maps
 MAP_LAYOUT_TABLE := $(MAP_BUILD)/generated/maps/layouts.inc
 
 $(MAP_LAYOUT_TABLE): $(MAP_LAYOUTS) include/map_selection.h $(MAPCOMPILER) map_file_rules.mk
@@ -44,7 +53,7 @@ $(DOOR_HEADER): $(DOOR_DEFS) $(DOOR_DIRS) $(wildcard $(addsuffix /*.map,$(DOOR_D
 	@mkdir -p $(@D)
 	$(MAPCOMPILER) $(DOOR_DEFS) > $@
 
-DOOR_INPUTS := $(DOOR_OBJECTS) $(DOOR_OBJECTS:.o=.d) $(filter $(MAP_BUILD)/src/map_graphics.assets.mk,$(MAP_GRAPHICS_DEPS))
+DOOR_INPUTS := $(DOOR_OBJECTS) $(DOOR_OBJECTS:.o=.d)
 $(DOOR_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(DOOR_INPUTS): $(DOOR_HEADER)
 
@@ -125,7 +134,7 @@ $(TOWN_MAP_TABLES) $(FARM_MAP_TABLES): $(MAPCOMPILER) map_file_rules.mk
 	$(MAPCOMPILER) $(@F:.inc=) $(filter %.json,$^) > $@
 
 TOWN_MAP_INPUTS := $(MAP_BUILD)/src/town_map.o $(MAP_BUILD)/src/town_map.d
-FARM_MAP_INPUTS := $(MAP_BUILD)/src/farm_map_screen.o $(MAP_BUILD)/src/farm_map_screen.d $(filter $(MAP_BUILD)/src/farm_map_screen.assets.mk,$(MAP_GRAPHICS_DEPS))
+FARM_MAP_INPUTS := $(MAP_BUILD)/src/farm_map_screen.o $(MAP_BUILD)/src/farm_map_screen.d
 $(TOWN_MAP_INPUTS) $(FARM_MAP_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(TOWN_MAP_INPUTS): $(TOWN_MAP_TABLES)
 $(FARM_MAP_INPUTS): $(FARM_MAP_TABLES)
@@ -154,4 +163,4 @@ $(ANIMATION_TABLES): include/field_render_farm_house_data.hh $(MAPCOMPILER) map_
 	@mkdir -p $(@D)
 	$(MAPCOMPILER) animations $(filter %.json,$^) > $@
 
-$(MAP_BUILD)/src/field_render_farm_house_data.o $(MAP_BUILD)/src/field_render_farm_house_data.d $(SCENE_ASSET_DEPS): $(ANIMATION_TABLES)
+$(MAP_BUILD)/src/field_render_farm_house_data.o $(MAP_BUILD)/src/field_render_farm_house_data.d: $(ANIMATION_TABLES)
