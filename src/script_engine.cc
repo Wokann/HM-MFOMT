@@ -4806,19 +4806,19 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_FISH_POND_SMALL_FISH_COUNT:
         return engine->save->event_state.fish_pond_small_fish_count;
     case VAR_ANNIVERSARY_RING_OBTAINED:
-        return engine->save->event_state.anniversary_ring_obtained;
+        return engine->save->event_state.rings.anniversary;
     case VAR_TEN_MILLION_STEPS_RING_OBTAINED:
-        return engine->save->event_state.ten_million_steps_ring_obtained;
+        return engine->save->event_state.rings.ten_million_steps;
     case VAR_BIRTHDAY_RING_OBTAINED:
-        return engine->save->event_state.birthday_ring_obtained;
+        return engine->save->event_state.rings.birthday;
     case VAR_WEDDING_RING_OBTAINED:
-        return engine->save->event_state.wedding_ring_obtained;
+        return engine->save->event_state.rings.wedding;
     case VAR_MAILBOX_RING_OBTAINED:
-        return engine->save->event_state.mailbox_ring_obtained;
+        return engine->save->event_state.rings.mailbox;
     case VAR_STARRY_NIGHT_RING_OBTAINED:
-        return engine->save->event_state.starry_night_ring_obtained;
+        return engine->save->event_state.rings.starry_night;
     case VAR_WINTER_THANKSGIVING_RING_OBTAINED:
-        return engine->save->event_state.winter_thanksgiving_ring_obtained;
+        return engine->save->event_state.rings.winter_thanksgiving;
     }
     return 0;
 }
@@ -6882,25 +6882,25 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         save->event_state.fish_pond_small_fish_count = value;
         break;
     case VAR_ANNIVERSARY_RING_OBTAINED:
-        save->event_state.anniversary_ring_obtained = value;
+        save->event_state.rings.anniversary = value;
         break;
     case VAR_TEN_MILLION_STEPS_RING_OBTAINED:
-        save->event_state.ten_million_steps_ring_obtained = value;
+        save->event_state.rings.ten_million_steps = value;
         break;
     case VAR_BIRTHDAY_RING_OBTAINED:
-        save->event_state.birthday_ring_obtained = value;
+        save->event_state.rings.birthday = value;
         break;
     case VAR_WEDDING_RING_OBTAINED:
-        save->event_state.wedding_ring_obtained = value;
+        save->event_state.rings.wedding = value;
         break;
     case VAR_MAILBOX_RING_OBTAINED:
-        save->event_state.mailbox_ring_obtained = value;
+        save->event_state.rings.mailbox = value;
         break;
     case VAR_STARRY_NIGHT_RING_OBTAINED:
-        save->event_state.starry_night_ring_obtained = value;
+        save->event_state.rings.starry_night = value;
         break;
     case VAR_WINTER_THANKSGIVING_RING_OBTAINED:
-        save->event_state.winter_thanksgiving_ring_obtained = value;
+        save->event_state.rings.winter_thanksgiving = value;
         break;
     }
 

@@ -639,11 +639,11 @@ GameEventState::GameEventState()
     fish_pond_large_fish_count = 0;
     fish_pond_medium_fish_count = 0;
     fish_pond_small_fish_count = 0;
-    anniversary_ring_obtained = 0;
-    ten_million_steps_ring_obtained = 0;
-    birthday_ring_obtained = 0;
-    wedding_ring_obtained = 0;
-    mailbox_ring_obtained = 0;
-    starry_night_ring_obtained = 0;
-    winter_thanksgiving_ring_obtained = 0;
+    rings.anniversary = 0;
+    rings.ten_million_steps = 0;
+    rings.birthday = 0;
+    rings.wedding = 0;
+    rings.mailbox = 0;
+    rings.starry_night = 0;
+    rings.winter_thanksgiving = 0;
 }

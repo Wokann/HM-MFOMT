@@ -23,6 +23,33 @@ struct GameEventVariableList {
 };
 
 
+enum RingIndex {
+    RING_ANNIVERSARY,
+    RING_TEN_MILLION_STEPS,
+    RING_BIRTHDAY,
+    RING_WEDDING,
+    RING_MAILBOX,
+    RING_STARRY_NIGHT,
+    RING_WINTER_THANKSGIVING,
+};
+
+struct ObtainedRings {
+    // The seven saved flags occupy the low byte, in script variable order.
+    i32 ShiftToSignBit(RingIndex ring) const
+    {
+        u32 flags = *reinterpret_cast<u8 const *>(this);
+        return static_cast<i32>(flags << (31 - ring));
+    }
+
+    u32 anniversary : 1;
+    u32 ten_million_steps : 1;
+    u32 birthday : 1;
+    u32 wedding : 1;
+    u32 mailbox : 1;
+    u32 starry_night : 1;
+    u32 winter_thanksgiving : 1;
+};
+
 // Saved at +0x2164.
 struct GameEventState {
     GameEventState();
@@ -627,13 +654,7 @@ struct GameEventState {
     u32 fish_pond_large_fish_count : 8;
     u32 fish_pond_medium_fish_count : 8;
     u32 fish_pond_small_fish_count : 8;
-    u32 anniversary_ring_obtained : 1;
-    u32 ten_million_steps_ring_obtained : 1;
-    u32 birthday_ring_obtained : 1;
-    u32 wedding_ring_obtained : 1;
-    u32 mailbox_ring_obtained : 1;
-    u32 starry_night_ring_obtained : 1;
-    u32 winter_thanksgiving_ring_obtained : 1;
+    ObtainedRings rings;
 };
 
 #endif // EVENT_STATE_HH

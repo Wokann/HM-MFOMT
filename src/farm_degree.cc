@@ -857,19 +857,19 @@ u32 GetFarmDegreeHeroineScore(FarmDegree const * degree)
         score += 5000;
 
     GameEventState const & events = degree->game->event_state;
-    if (events.anniversary_ring_obtained)
+    if (events.rings.anniversary)
         score += 3000;
-    if (events.ten_million_steps_ring_obtained)
+    if (events.rings.ten_million_steps)
         score += 3000;
-    if (events.birthday_ring_obtained)
+    if (events.rings.birthday)
         score += 3000;
-    if (events.wedding_ring_obtained)
+    if (events.rings.wedding)
         score += 3000;
-    if (events.mailbox_ring_obtained)
+    if (events.rings.mailbox)
         score += 3000;
-    if (events.starry_night_ring_obtained)
+    if (events.rings.starry_night)
         score += 3000;
-    if (events.winter_thanksgiving_ring_obtained)
+    if (events.rings.winter_thanksgiving)
         score += 3000;
 
     u32 steps = degree->game->farmer.GetStepCount();

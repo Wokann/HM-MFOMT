@@ -336,23 +336,21 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
         Fill2DGfxTilemapRect(&view->rows[row + 2][i + 4],
             static_cast<u16>(power_berry_tile), 1, 1, 3, 32);
 
-    // Keep the tile index in the second argument register before stacking the palette and stride.
-#define RING_TILE(index) ({ register u32 tile asm("r1") = (index); tile; })
-    if (save_image->event_state.anniversary_ring_obtained)
-        Fill2DGfxTilemapRect(&view->rows[row][16], RING_TILE(red_ring_tile), 2, 2, 5, 32);
-    if (save_image->event_state.ten_million_steps_ring_obtained)
-        Fill2DGfxTilemapRect(&view->rows[row][18], RING_TILE(pearl_ring_tile), 2, 2, 6, 32);
-    if (save_image->event_state.birthday_ring_obtained)
-        Fill2DGfxTilemapRect(&view->rows[row][20], RING_TILE(blue_ring_tile), 2, 2, 7, 32);
-    if (save_image->event_state.wedding_ring_obtained)
-        Fill2DGfxTilemapRect(&view->rows[row][22], RING_TILE(orange_ring_tile), 2, 2, 8, 32);
-    if (save_image->event_state.mailbox_ring_obtained)
-        Fill2DGfxTilemapRect(&view->rows[row][24], RING_TILE(green_ring_tile), 2, 2, 9, 32);
-    if (save_image->event_state.starry_night_ring_obtained)
-        Fill2DGfxTilemapRect(&view->rows[row][26], RING_TILE(purple_ring_tile), 2, 2, 10, 32);
-    if (save_image->event_state.winter_thanksgiving_ring_obtained)
-        Fill2DGfxTilemapRect(&view->rows[row][28], RING_TILE(black_ring_tile), 2, 2, 11, 32);
-#undef RING_TILE
+    // For the first ring the shift discards all other bits. Later rings use the sign alone.
+    if (save_image->event_state.rings.ShiftToSignBit(RING_ANNIVERSARY) != 0)
+        Fill2DGfxTilemapRect(&view->rows[row][16], static_cast<u16>(red_ring_tile), 2, 2, 5, 32);
+    if (save_image->event_state.rings.ShiftToSignBit(RING_TEN_MILLION_STEPS) < 0)
+        Fill2DGfxTilemapRect(&view->rows[row][18], static_cast<u16>(pearl_ring_tile), 2, 2, 6, 32);
+    if (save_image->event_state.rings.ShiftToSignBit(RING_BIRTHDAY) < 0)
+        Fill2DGfxTilemapRect(&view->rows[row][20], static_cast<u16>(blue_ring_tile), 2, 2, 7, 32);
+    if (save_image->event_state.rings.ShiftToSignBit(RING_WEDDING) < 0)
+        Fill2DGfxTilemapRect(&view->rows[row][22], static_cast<u16>(orange_ring_tile), 2, 2, 8, 32);
+    if (save_image->event_state.rings.ShiftToSignBit(RING_MAILBOX) < 0)
+        Fill2DGfxTilemapRect(&view->rows[row][24], static_cast<u16>(green_ring_tile), 2, 2, 9, 32);
+    if (save_image->event_state.rings.ShiftToSignBit(RING_STARRY_NIGHT) < 0)
+        Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(purple_ring_tile), 2, 2, 10, 32);
+    if (save_image->event_state.rings.ShiftToSignBit(RING_WINTER_THANKSGIVING) < 0)
+        Fill2DGfxTilemapRect(&view->rows[row][28], static_cast<u16>(black_ring_tile), 2, 2, 11, 32);
 
     row += 4;
 

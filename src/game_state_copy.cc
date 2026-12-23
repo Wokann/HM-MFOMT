@@ -647,13 +647,13 @@ GameEventState::GameEventState(GameEventState const & other)
     fish_pond_large_fish_count = other.fish_pond_large_fish_count;
     fish_pond_medium_fish_count = other.fish_pond_medium_fish_count;
     fish_pond_small_fish_count = other.fish_pond_small_fish_count;
-    anniversary_ring_obtained = other.anniversary_ring_obtained;
-    ten_million_steps_ring_obtained = other.ten_million_steps_ring_obtained;
-    birthday_ring_obtained = other.birthday_ring_obtained;
-    wedding_ring_obtained = other.wedding_ring_obtained;
-    mailbox_ring_obtained = other.mailbox_ring_obtained;
-    starry_night_ring_obtained = other.starry_night_ring_obtained;
-    winter_thanksgiving_ring_obtained = other.winter_thanksgiving_ring_obtained;
+    rings.anniversary = other.rings.anniversary;
+    rings.ten_million_steps = other.rings.ten_million_steps;
+    rings.birthday = other.rings.birthday;
+    rings.wedding = other.rings.wedding;
+    rings.mailbox = other.rings.mailbox;
+    rings.starry_night = other.rings.starry_night;
+    rings.winter_thanksgiving = other.rings.winter_thanksgiving;
 }
 
 NpcCollection::NpcCollection(NpcCollection const & other)
