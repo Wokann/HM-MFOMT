@@ -323,23 +323,23 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ThereIsN
     "今回は何も新しい情報が無い\r\n"
     "かも…{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_JustAFewNewThingsMight[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksFewEvents[] =
     "この後ほんの少しだけ新しい事\r\n"
     "が起こりそうね。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_SomeNewThingsMightHappenIn[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksSomeEvents[] =
     "この後わりと新しい事が起こり\r\n"
     "そうね。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ManyNewThingsMightHappenIn[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksManyEvents[] =
     "この後たくさん新しい事が起こ\r\n"
     "りそうね。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_SoManyNewThingsMightHappen[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksVeryManyEvents[] =
     "この後とーってもたくさん新し\r\n"
     "い事が起こりそうね。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TadaaaaaYourLinkLevelHasNow[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksSeasideCottage[] =
     "ぱんぱかぱーん。\r\n"
     "ただいまリンク度がまんたんに\r\n"
     "なりました。{Press}\p"
@@ -348,7 +348,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Tadaaaaa
     "別荘を建てといてあげたから。{Press}\p"
     "暇な時にでも見てみてね。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhOkay[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkDeclined[] =
     "あ、そう。{Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsPowerBerryReward[] =
@@ -378,7 +378,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhISeeYo
     "んじゃこれあげる。\r\n"
     "{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeBackAnyTime[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime[] =
     "んじゃまたいつでも来てね。{Press}";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasRomanticInterest[] =
@@ -424,7 +424,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OkayThen
     "を少しだけあげてあげるから\r\n"
     "ちょっと待っててね。{Press}\p";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OkayItsDoneComeBackAny[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MatchmakingComplete[] =
     "はい、しゅーりょー。{Press}\p"
     "んじゃまたいつでも来てね。{Press}";
 
@@ -511,7 +511,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTen
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WhiteGrassRewardFarewell[] =
     "んじゃまたいつでも来てね。{Press}\p";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyLoved[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LovedLastOffering[] =
     "ちなみにさっきのお供え物って\r\n"
     "とても好きな物だったのよー。\r\n"
     "じゃねー。{Press}";
@@ -531,7 +531,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Disliked
     "わりと嫌いな物だったのよー。\r\n"
     "じゃねー。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyDisliked[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HatedLastOffering[] =
     "ちなみにさっきのお供え物って\r\n"
     "とても嫌いな物だったのよー。\r\n"
     "じゃねー。{Press}";

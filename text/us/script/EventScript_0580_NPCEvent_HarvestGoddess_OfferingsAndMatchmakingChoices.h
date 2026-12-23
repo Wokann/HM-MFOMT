@@ -321,23 +321,23 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ThereIsN
     "There is nothing new\r\n"
     "right now...{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_JustAFewNewThingsMight[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksFewEvents[] =
     "Just a few new things\r\n"
     "might happen in the future.{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_SomeNewThingsMightHappenIn[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksSomeEvents[] =
     "Some new things might\r\n"
     "happen in the future.{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ManyNewThingsMightHappenIn[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksManyEvents[] =
     "Many new things might\r\n"
     "happen in the future.{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_SoManyNewThingsMightHappen[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksVeryManyEvents[] =
     "So many new things might\r\n"
     "happen in the future.{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TadaaaaaYourLinkLevelHasNow[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksSeasideCottage[] =
     "Tadaaaaa-.\r\n"
     "Your link level has now\r\n"
     "reached maximum strength!{Press}\r\n"
@@ -346,7 +346,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Tadaaaaa
     "Mineral Beach. {Press}\p"
     "Go and see how nice it is!{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhOkay[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkDeclined[] =
     "Oh, okay.{Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsPowerBerryReward[] =
@@ -372,7 +372,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhISeeYo
     "Sorry about the mix-up. \r\n"
     "Here's this instead. {Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeBackAnyTime[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime[] =
     "Come back any time.{Press}";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChooseRomanticInterest[] =
@@ -412,7 +412,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OkayThen
     "Doctor's affection for\r\n"
     "you. Give me a second.{Press}\p";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OkayItsDoneComeBackAny[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MatchmakingComplete[] =
     "Okay, it's done.{Press}\p"
     "Come back any time.{Press}";
 
@@ -498,7 +498,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTen
     "White Grass as a token\r\n"
     "of my thanks.{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyLoved[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LovedLastOffering[] =
     "By the way, I really  \r\n"
     "loved that last offering.\r\n"
     "Bye now. {Press}";
@@ -513,7 +513,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWay
     "like or dislike that last \r\n"
     "offering. Bye now. {Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyDisliked[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HatedLastOffering[] =
     "By the way, I really\r\n"
     "disliked your last offering.\r\n"
     "Bye now. {Press}";
