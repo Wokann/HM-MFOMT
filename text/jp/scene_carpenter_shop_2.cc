@@ -1,5 +1,6 @@
 #include "scene_carpenter_shop.hh"
 
+// The remodel description starts on a new page.
 char const gText_Carpenter_InitialPageBreak[] =
     "\p";
 
