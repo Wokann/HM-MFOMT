@@ -518,22 +518,22 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnRe
     "time I'm coming home?\r\n"
     "As soon as I get off work.{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownFirstConversation[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries[] =
     "Ann always brings me some\r\n"
     "food. I look forward to it\r\n"
     "everyday.{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownRepeatConversation[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard[] =
     "I'll work hard!\r\n"
     "I have to work for my own\r\n"
     "future!{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownPlayerSingleFirstConversation[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries_2[] =
     "Ann always brings me\r\n"
     "some snacks.\r\n"
     "They're delicious!{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownPlayerSingleRepeatConversation[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard_2[] =
     "I'll work hard!\r\n"
     "I'm determined to work\r\n"
     "for my future!{Press}";
@@ -722,10 +722,10 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseChurchRepeat
     "I met you...\r\n"
     "Life is beautiful.{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeDepartureFirstConversationSilentPause[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause[] =
     ".........{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeDepartureRepeatConversation_SaysFundsAreRunningLow[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationRepeatConversation[] =
     "Hi, {Player}.{Press}\p"
     "I'm running out of money,\r\n"
     "so I might have to leave\r\n"

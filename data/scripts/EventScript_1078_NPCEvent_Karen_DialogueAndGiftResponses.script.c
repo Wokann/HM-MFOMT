@@ -406,12 +406,12 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                     if (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                        ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayAccessoryOrCosmeticRivalSpouseAcknowledgement);
+                        ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse);
                     }
                     else
                     {
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                        ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayAccessoryOrCosmeticUnmarriedAcknowledgement);
+                        ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse);
                     }
                 }
                 else

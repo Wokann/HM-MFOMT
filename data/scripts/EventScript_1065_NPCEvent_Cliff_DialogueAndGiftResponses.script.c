@@ -1281,12 +1281,12 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_ANGRY);
-                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard);
                                                 }
                                             }
                                             else
@@ -1295,18 +1295,18 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
 #if defined(REGION_JP)
-                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries);
 #elif defined(REGION_US)
-                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownPlayerSingleFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries_2);
 #endif
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_ANGRY);
 #if defined(REGION_JP)
-                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard);
 #elif defined(REGION_US)
-                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownPlayerSingleRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard_2);
 #endif
                                                 }
                                             }
@@ -1818,7 +1818,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
-                                                ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeDepartureFirstConversationSilentPause);
+                                                ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause);
                                             }
                                             else
                                             {
@@ -1830,7 +1830,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeDepartureRepeatConversation_SaysFundsAreRunningLow);
+                                                    ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationRepeatConversation);
                                                 }
                                             }
                                         }
@@ -1875,7 +1875,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
-                                                            ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeDepartureFirstConversationSilentPause);
+                                                            ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause);
                                                         }
                                                         else
                                                         {
@@ -1888,7 +1888,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
                                                         if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                         {
-                                                            ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeDepartureFirstConversationSilentPause);
+                                                            ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause);
                                                         }
                                                         else
                                                         {

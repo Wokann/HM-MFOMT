@@ -9,13 +9,13 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayGiftAcknowledge
     "Today's my birthday,\r\n"
     "too.  Did you know?{Press}";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayAccessoryOrCosmeticRivalSpouseAcknowledgement[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse[] =
     "Are you sure?{Press}\p"
     "I never thought I'd get\r\n"
     "a present from you,\r\n"
     "{Player}!{Press}";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayAccessoryOrCosmeticUnmarriedAcknowledgement[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse[] =
     "Are you sure you want\r\n"
     "to give me something\r\n"
     "so nice? I'm touched...{Press}";

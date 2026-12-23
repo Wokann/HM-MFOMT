@@ -518,12 +518,12 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnRe
     "ないかって？大丈夫だよ。\r\n"
     "ちゃんと夜には帰るからね。{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownFirstConversation[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries[] =
     "ランがいつも、さしいれを持っ\r\n"
     "てきてくれるんだよ。\r\n"
     "それが、楽しみでさ！{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownRepeatConversation[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard[] =
     "僕、しっかり働くよ！\r\n"
     "ちゃんと前を見て生きていくん\r\n"
     "だ！{Press}";
@@ -718,10 +718,10 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseChurchRepeat
     "{Player}さんたちに会えた\r\n"
     "こともな！{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeDepartureFirstConversationSilentPause[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause[] =
     "………………………{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeDepartureRepeatConversation_SaysFundsAreRunningLow[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationRepeatConversation[] =
     "あ、{Player}さん。{Press}\p"
     "僕、金がなくなってきたから\r\n"
     "…もう、町にいられなくなるか\r\n"

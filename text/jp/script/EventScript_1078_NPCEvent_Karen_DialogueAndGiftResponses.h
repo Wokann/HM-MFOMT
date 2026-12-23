@@ -12,13 +12,13 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayGiftAcknowledge
     "今日、わたし誕生日なの！\r\n"
     "もしかして、それで？{Press}";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayAccessoryOrCosmeticRivalSpouseAcknowledgement[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse[] =
     "そんな、いいの？{Press}\p"
     "{Player}ちゃんから\r\n"
     "誕生日プレゼントをもらえるな\r\n"
     "んて、思ってなかったわ！{Press}";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_BirthdayAccessoryOrCosmeticUnmarriedAcknowledgement[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse[] =
     "誕生日だからって、こんな高そ\r\n"
     "うな物、もらっていいの？\r\n"
     "…ありがとう。{Press}";
