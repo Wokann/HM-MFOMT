@@ -69,7 +69,7 @@ CookingSceneCore::CookingSceneCore(GameStateSaveImage * input, u8 show)
         ingredients[i] = RucksackItem();
     for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(ingredient_slot_masks)); ++i)
         ingredient_slot_masks[i] = 0;
-    phase = 0;
+    phase = COOKING_SCENE_START;
 }
 
 extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore *);
@@ -85,17 +85,13 @@ extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore *);
 
 SceneTransitionOwner CookingSceneCore::Run()
 {
-    enum {
-        Start, StoredRecipeList, StoredRecipeDetails, Utensils,
-        Ingredients, Cook, CompareOldRecipe, CompareNewRecipe
-    };
     EnableHardwareForcedBlank(this);
     u8 finished = 0;
     do {
         switch (phase) {
-        case Start:
+        case COOKING_SCENE_START:
             if (!show_recipes) {
-                phase = Utensils;
+                phase = COOKING_SCENE_UTENSILS;
                 break;
             }
             recipe_page = 0;
@@ -104,74 +100,74 @@ SceneTransitionOwner CookingSceneCore::Run()
                 --last_recipe_page;
             selected_recipe_row = 0;
             last_recipe_row = 7;
-            phase = StoredRecipeList;
+            phase = COOKING_SCENE_RECIPE_LIST;
             break;
-        case StoredRecipeList: {
+        case COOKING_SCENE_RECIPE_LIST: {
             i16 result = SelectStoredCookingRecipe(this);
             if (result == -1)
                 finished = 1;
             if (result == 1)
-                phase = StoredRecipeDetails;
+                phase = COOKING_SCENE_STORED_RECIPE;
             break;
         }
-        case StoredRecipeDetails: {
+        case COOKING_SCENE_STORED_RECIPE: {
             i16 result = RunSelectedCookingRecipe(this);
             if (result == -1)
                 finished = 1;
             if (result == 1)
-                phase = Utensils;
+                phase = COOKING_SCENE_UTENSILS;
             if (result == 2)
-                phase = StoredRecipeList;
+                phase = COOKING_SCENE_RECIPE_LIST;
             break;
         }
-        case Utensils: {
+        case COOKING_SCENE_UTENSILS: {
             i16 result = SelectCookingUtensils(this);
             if (result == -1)
                 finished = 1;
             if (result == 1)
-                phase = Ingredients;
+                phase = COOKING_SCENE_INGREDIENTS;
             if (result == 2 && !show_recipes) {
                 finished = 1;
                 break;
             }
             if (result == 2)
-                phase = StoredRecipeList;
+                phase = COOKING_SCENE_RECIPE_LIST;
             break;
         }
-        case Ingredients: {
+        case COOKING_SCENE_INGREDIENTS: {
             i16 result = SelectCookingIngredients(this);
             if (result == -1)
                 finished = 1;
             if (result == 1)
-                phase = Cook;
+                phase = COOKING_SCENE_COOK;
             if (result == 2)
-                phase = Utensils;
+                phase = COOKING_SCENE_UTENSILS;
             break;
         }
-        case Cook: {
+        case COOKING_SCENE_COOK: {
             i16 result = ConfirmAndCookRecipe(this);
             if (result == -1)
                 finished = 1;
-            if (result == 1)
-                phase = Ingredients;
-            if (result == 2)
-                phase = Utensils;
-            if (result == 3)
+            if (result == COOKING_CHOICE_RESTART_INGREDIENTS)
+                phase = COOKING_SCENE_INGREDIENTS;
+            if (result == COOKING_CHOICE_RESTART_UTENSILS)
+                phase = COOKING_SCENE_UTENSILS;
+            if (result == COOKING_PREVIEW_FINISHED)
                 finished = 1;
-            if (result == 4)
-                phase = CompareOldRecipe;
+            if (result == COOKING_PREVIEW_COMPARE)
+                phase = COOKING_SCENE_COMPARE_PREPARED;
             break;
         }
-        case CompareOldRecipe:
-        case CompareNewRecipe: {
-            i16 result = ConfirmCookingRecipe(this, phase != CompareOldRecipe);
+        case COOKING_SCENE_COMPARE_PREPARED:
+        case COOKING_SCENE_COMPARE_STORED: {
+            i16 result = ConfirmCookingRecipe(this, phase != COOKING_SCENE_COMPARE_PREPARED);
             if (result == -1)
                 finished = 1;
             if (result == 1) {
-                if (phase == CompareOldRecipe)
-                    phase = CompareNewRecipe;
+                if (phase == COOKING_SCENE_COMPARE_PREPARED)
+                    phase = COOKING_SCENE_COMPARE_STORED;
                 else
-                    phase = CompareOldRecipe;
+                    phase = COOKING_SCENE_COMPARE_PREPARED;
             }
             break;
         }
@@ -188,7 +184,7 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore *);
 extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
 {
     i32 result = 0;
-    i8 phase = 0;
+    i8 phase = COOKING_BOOK_FADE_IN;
     EnableHardwareForcedBlank(core);
     core->page_arrow_palette.Reset();
     core->label_palette.Reset();
@@ -196,7 +192,7 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    blend.Begin(0x889, 1, 1);
+    blend.Begin(COOKING_FADE_STEP, 1, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
     DrawCookingRecipeListPage(core);
     bool finished = false;
@@ -204,11 +200,11 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (phase) {
-        case 0:
+        case COOKING_BOOK_FADE_IN:
             if (!blend.IsQueued())
-                phase = 1;
+                phase = COOKING_BOOK_SELECT;
             break;
-        case 1: {
+        case COOKING_BOOK_SELECT: {
             u8 old_page = core->recipe_page;
             u8 old_row = core->selected_recipe_row;
             bool right = static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_RIGHT)
@@ -216,14 +212,14 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
             if (right) {
                 core->recipe_page = core->recipe_page < core->last_recipe_page
                     ? ++core->recipe_page : 0;
-                phase = 2;
+                phase = COOKING_BOOK_REDRAW_PAGE;
             } else {
                 bool left = static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_LEFT)
                     || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&core->state), L_BUTTON);
                 if (left) {
                     core->recipe_page = core->recipe_page != 0
                         ? --core->recipe_page : core->last_recipe_page;
-                    phase = 2;
+                    phase = COOKING_BOOK_REDRAW_PAGE;
                 } else if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_DOWN)) {
                     core->selected_recipe_row = core->selected_recipe_row < core->last_recipe_row
                         ? ++core->selected_recipe_row : 0;
@@ -248,30 +244,30 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
                     core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                     core->stored_recipe = recipe;
                     result = 1;
-                    phase = 3;
+                    phase = COOKING_BOOK_FADE_OUT;
                 } else {
                     core->music_player_2.Start(AUDIO_SFX_ERROR);
                 }
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & B_BUTTON)) {
                 core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
                 result = -1;
-                phase = 3;
+                phase = COOKING_BOOK_FADE_OUT;
             }
             break;
         }
-        case 2:
+        case COOKING_BOOK_REDRAW_PAGE:
             DrawCookingRecipeListPage(core);
-            phase = 1;
+            phase = COOKING_BOOK_SELECT;
             break;
-        case 3: {
+        case COOKING_BOOK_FADE_OUT: {
             HardwareBlendObject * command = blend.object;
-            i16 fade_step = 0x889;
+            i16 fade_step = COOKING_FADE_STEP;
             EndHardwareBlend(&command->blend, fade_step, 1, 1);
             GetHardwareCommandList(&core->state)->Append(blend.object);
-            phase = 4;
+            phase = COOKING_BOOK_WAIT_FOR_EXIT;
             break;
         }
-        case 4:
+        case COOKING_BOOK_WAIT_FOR_EXIT:
             if (!blend.IsQueued())
                 finished = true;
             break;
@@ -369,15 +365,8 @@ static inline void AppendCookingBlend(HardwareLinkedList * list, HardwareBlendOb
 
 extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
 {
-    enum Stage {
-        FadeIn, ChooseCompleteRecipe, FadeOutForCooking, WaitForFadeOut,
-        PlayCooking, WaitForReveal, ShowResult, ChooseIncompleteRecipe,
-        PrepareAvailableIngredients, Leave, WaitForExit
-    };
-    enum { CompleteRecipePrompt = 0, MissingIngredientsPrompt = 1, DialogueClosed = 2,
-        DialogueOpening = 0, FadeStep = 0x889, CookingMusic = 0xad, CookingFrames = 120 };
     i32 result = 0;
-    i16 stage = FadeIn;
+    i16 stage = COOKING_STORED_FADE_IN;
     bool draw_markers = true;
     i16 frames = 0;
 
@@ -406,65 +395,65 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
     HardwareBlendObject * effect = new HardwareBlendObject(GetHardwareDisplayState(&core->state));
     HardwareBlendOwner blend(effect);
     {
-        i16 step = FadeStep;
+        i16 step = COOKING_FADE_STEP;
         BeginHardwareBlend(&effect->blend, step, 1, 1);
     }
     AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
-    core->dialogue_phase = DialogueClosed;
+    core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
     bool finished = false;
 
     do {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (stage) {
-        case FadeIn:
+        case COOKING_STORED_FADE_IN:
             if (!blend.IsQueued()) {
                 if (core->has_missing_ingredients == 0) {
-                    core->dialogue_id = CompleteRecipePrompt;
-                    core->dialogue_phase = DialogueOpening;
-                    stage = ChooseCompleteRecipe;
+                    core->dialogue_id = COOKING_DIALOGUE_FOLLOW_RECIPE;
+                    core->dialogue_phase = COOKING_DIALOGUE_OPENING;
+                    stage = COOKING_STORED_CHOOSE_COMPLETE;
                 } else {
-                    core->dialogue_id = MissingIngredientsPrompt;
-                    core->dialogue_phase = DialogueOpening;
-                    stage = ChooseIncompleteRecipe;
+                    core->dialogue_id = COOKING_DIALOGUE_MISSING_INGREDIENTS;
+                    core->dialogue_phase = COOKING_DIALOGUE_OPENING;
+                    stage = COOKING_STORED_CHOOSE_INCOMPLETE;
                 }
             }
             break;
-        case ChooseCompleteRecipe:
-            if (core->dialogue_phase == DialogueClosed) {
+        case COOKING_STORED_CHOOSE_COMPLETE:
+            if (core->dialogue_phase == COOKING_DIALOGUE_CLOSED) {
                 i8 choice = static_cast<i8>(core->dialogue_choice);
                 switch (choice) {
-                case 0:
+                case COOKING_CHOICE_FOLLOW:
                     SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
-                    stage = FadeOutForCooking;
+                    stage = COOKING_STORED_FADE_OUT_FOR_COOKING;
                     break;
-                case 1:
-                    stage = PrepareAvailableIngredients;
+                case COOKING_CHOICE_IMPROVISE:
+                    stage = COOKING_STORED_PREPARE_AVAILABLE;
                     break;
-                case 2:
+                case COOKING_CHOICE_ANOTHER_RECIPE:
                     result = 2;
-                    stage = Leave;
+                    stage = COOKING_STORED_LEAVE;
                     break;
                 }
             }
             break;
-        case FadeOutForCooking:
+        case COOKING_STORED_FADE_OUT_FOR_COOKING:
             {
                 HardwareBlendObject * effect = blend.object;
-                i16 step = FadeStep;
+                i16 step = COOKING_FADE_STEP;
                 EndHardwareBlend(&effect->blend, step, 2, 1);
             }
             AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
-            stage = WaitForFadeOut;
+            stage = COOKING_STORED_WAIT_FOR_FADE_OUT;
             break;
-        case WaitForFadeOut:
+        case COOKING_STORED_WAIT_FOR_FADE_OUT:
             if (!blend.IsQueued()) {
-                core->music_player_2.Start(CookingMusic);
-                frames = CookingFrames;
-                stage = PlayCooking;
+                core->music_player_2.Start(AUDIO_SFX_HARVEST_SPRITE_FUSION_FINISH);
+                frames = COOKING_DURATION_FRAMES;
+                stage = COOKING_STORED_COOK;
             }
             break;
-        case PlayCooking:
+        case COOKING_STORED_COOK:
             if (--frames < 0) {
                 GetHardwareDisplayState(&core->state)->SetDisplayFlags(DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
                 core->right_panel = nullptr;
@@ -474,41 +463,41 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
                 draw_markers = false;
                 {
                     HardwareBlendObject * effect = blend.object;
-                    i16 step = FadeStep;
+                    i16 step = COOKING_FADE_STEP;
                     BeginHardwareBlend(&effect->blend, step, 2, 1);
                 }
                 AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
-                stage = WaitForReveal;
+                stage = COOKING_STORED_WAIT_FOR_REVEAL;
             }
             break;
-        case WaitForReveal:
+        case COOKING_STORED_WAIT_FOR_REVEAL:
             if (!blend.IsQueued()) {
                 core->prepared_recipe = core->stored_recipe;
                 ExecuteCookingRecipe(core);
                 result = -1;
-                stage = ShowResult;
+                stage = COOKING_STORED_SHOW_RESULT;
             }
             break;
-        case ShowResult:
-            if (core->dialogue_phase == DialogueClosed) {
+        case COOKING_STORED_SHOW_RESULT:
+            if (core->dialogue_phase == COOKING_DIALOGUE_CLOSED) {
                 SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
-                stage = Leave;
+                stage = COOKING_STORED_LEAVE;
             }
             break;
-        case ChooseIncompleteRecipe:
-            if (core->dialogue_phase == DialogueClosed) {
+        case COOKING_STORED_CHOOSE_INCOMPLETE:
+            if (core->dialogue_phase == COOKING_DIALOGUE_CLOSED) {
                 switch (static_cast<i8>(core->dialogue_choice)) {
-                case 0:
-                    stage = PrepareAvailableIngredients;
+                case COOKING_MISSING_IMPROVISE:
+                    stage = COOKING_STORED_PREPARE_AVAILABLE;
                     break;
-                case 1:
+                case COOKING_MISSING_ANOTHER_RECIPE:
                     result = 2;
-                    stage = Leave;
+                    stage = COOKING_STORED_LEAVE;
                     break;
                 }
             }
             break;
-        case PrepareAvailableIngredients:
+        case COOKING_STORED_PREPARE_AVAILABLE:
             core->prepared_recipe = core->stored_recipe;
             for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->ingredients)); ++i) {
                 if (!(core->available_ingredients_mask & (1 << i))) {
@@ -530,19 +519,19 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
                 }
             }
             result = 1;
-            stage = Leave;
+            stage = COOKING_STORED_LEAVE;
             break;
-        case Leave:
+        case COOKING_STORED_LEAVE:
             SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
             {
                 HardwareBlendObject * effect = blend.object;
-                i16 step = FadeStep;
+                i16 step = COOKING_FADE_STEP;
                 EndHardwareBlend(&effect->blend, step, 1, 1);
             }
             AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
-            stage = WaitForExit;
+            stage = COOKING_STORED_WAIT_FOR_EXIT;
             break;
-        case WaitForExit:
+        case COOKING_STORED_WAIT_FOR_EXIT:
             if (!blend.IsQueued())
                 finished = true;
             break;
@@ -561,7 +550,7 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
 extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
 {
     i32 result = 0;
-    i8 state = 0;
+    i8 state = COOKING_UTENSIL_FADE_IN;
     EnableHardwareForcedBlank(core);
     core->selection_highlight_palette.Reset();
     core->label_palette.Reset();
@@ -569,7 +558,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    blend.object->blend.Begin(0x889, 1, 1);
+    blend.object->blend.Begin(COOKING_FADE_STEP, 1, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
     i32 column = 0;
     i32 row = 0;
@@ -582,11 +571,11 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (state) {
-        case 0:
+        case COOKING_UTENSIL_FADE_IN:
             if (!blend.IsQueued())
-                state = 1;
+                state = COOKING_UTENSIL_SELECT;
             break;
-        case 1: {
+        case COOKING_UTENSIL_SELECT: {
             i32 old_column = column;
             i32 old_row = row;
             if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_RIGHT)) {
@@ -646,7 +635,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
                         core->prepared_recipe.utensil_mask ^= 1 << selection;
                     } else {
                         select_seasoning = 1;
-                        state = 2;
+                        state = COOKING_UTENSIL_SELECT_SEASONING;
                     }
                     core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                 } else {
@@ -666,16 +655,16 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
                 } else {
                     core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
                     result = 2;
-                    state = 5;
+                    state = COOKING_UTENSIL_FADE_OUT;
                     SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
                 }
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & START_BUTTON)) {
                 core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
-                state = 3;
+                state = COOKING_UTENSIL_SHOW_CONFIRMATION;
             }
             break;
         }
-        case 2: {
+        case COOKING_UTENSIL_SELECT_SEASONING: {
             i32 old_seasoning = seasoning;
             if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_DOWN)) {
                 i32 next_seasoning;
@@ -714,39 +703,39 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
             }
             if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & B_BUTTON)) {
                 select_seasoning = 0;
-                state = 1;
+                state = COOKING_UTENSIL_SELECT;
                 core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
             }
             break;
         }
-        case 3: {
+        case COOKING_UTENSIL_SHOW_CONFIRMATION: {
             char const * prompt = gText_Cooking_CompleteUtensilSelection;
             ClearUiStateLowFlags(core->ui, UI_SOUND_TEXT);
             SetUiWindowTextAtSpeedWithVariables(&core->ui,
                 prompt, 0, nullptr);
-            state = 4;
+            state = COOKING_UTENSIL_WAIT_FOR_CONFIRMATION;
             break;
         }
-        case 4: {
+        case COOKING_UTENSIL_WAIT_FOR_CONFIRMATION: {
             bool confirmed = static_cast<u8>(GetHardwarePressedKeys(&core->state) & A_BUTTON)
                 || static_cast<u8>(GetHardwarePressedKeys(&core->state) & B_BUTTON);
             if (confirmed) {
                 core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                 SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
                 result = 1;
-                state = 5;
+                state = COOKING_UTENSIL_FADE_OUT;
             }
             break;
         }
-        case 5: {
+        case COOKING_UTENSIL_FADE_OUT: {
             HardwareBlendObject * effect = blend.object;
-            i16 step = 0x889;
+            i16 step = COOKING_FADE_STEP;
             effect->blend.End(step, 1, 1);
             GetHardwareCommandList(&core->state)->Append(blend.object);
-            state = 6;
+            state = COOKING_UTENSIL_WAIT_FOR_EXIT;
             break;
         }
-        case 6:
+        case COOKING_UTENSIL_WAIT_FOR_EXIT:
             if (!blend.IsQueued())
                 finished = true;
             break;
@@ -763,7 +752,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
 extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
 {
     i32 result = 0;
-    i8 state = 0;
+    i8 state = COOKING_INGREDIENT_FADE_IN;
     FixedStr<127> description;
 #if defined(REGION_US) && !defined(BUGFIX)
     FixedStr<7> gift;
@@ -784,20 +773,20 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
     i32 last_selection = -1;
     core->cursor_y = 200;
     HardwareBlendObject * fade = blend.object;
-    i16 fade_step = 0x889;
+    i16 fade_step = COOKING_FADE_STEP;
     fade->blend.Begin(fade_step, 1, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
-    core->dialogue_phase = 2;
+    core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
     bool finished = false;
     do {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (state) {
-        case 0:
+        case COOKING_INGREDIENT_FADE_IN:
             if (!blend.IsQueued())
-                state = 1;
+                state = COOKING_INGREDIENT_SELECT;
             break;
-        case 1: {
+        case COOKING_INGREDIENT_SELECT: {
             bool selectable = false;
             do {
                 bool shoulder = HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&core->state), L_BUTTON)
@@ -1010,7 +999,7 @@ clear_description:
                 }
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & B_BUTTON) {
                 result = 2;
-                state = 3;
+                state = COOKING_INGREDIENT_FADE_OUT;
                 SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
                 core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & START_BUTTON) {
@@ -1032,32 +1021,32 @@ clear_description:
                         core->prepared_recipe.ingredients[count] = 0;
                     SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
                     result = 1;
-                    state = 3;
+                    state = COOKING_INGREDIENT_FADE_OUT;
                     core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                 } else {
-                    core->dialogue_id = 10;
-                    core->dialogue_phase = 0;
+                    core->dialogue_id = COOKING_DIALOGUE_INGREDIENTS_REQUIRED;
+                    core->dialogue_phase = COOKING_DIALOGUE_OPENING;
                     core->music_player_2.Start(AUDIO_SFX_ERROR);
-                    state = 2;
+                    state = COOKING_INGREDIENT_WAIT_FOR_PROMPT;
                 }
             }
             break;
         }
-        case 2:
-            if (core->dialogue_phase == 2) {
+        case COOKING_INGREDIENT_WAIT_FOR_PROMPT:
+            if (core->dialogue_phase == COOKING_DIALOGUE_CLOSED) {
                 last_selection = -1;
-                state = 1;
+                state = COOKING_INGREDIENT_SELECT;
             }
             break;
-        case 3: {
+        case COOKING_INGREDIENT_FADE_OUT: {
             HardwareBlendObject * closing = blend.object;
-            i16 step = 0x889;
+            i16 step = COOKING_FADE_STEP;
             closing->blend.End(step, 1, 1);
             GetHardwareCommandList(&core->state)->Append(blend.object);
-            state = 4;
+            state = COOKING_INGREDIENT_WAIT_FOR_EXIT;
             break;
         }
-        case 4:
+        case COOKING_INGREDIENT_WAIT_FOR_EXIT:
             if (!blend.IsQueued())
                 finished = true;
             break;
@@ -1273,24 +1262,8 @@ extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore * core, Ruck
 
 extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore * core)
 {
-    enum Phase {
-        RevealPreview,
-        ChooseRecipe,
-        HidePreview,
-        WaitForPreviewToClose,
-        WaitForCooking,
-        RevealResult,
-        WaitForResultDialogue,
-        HideResult,
-        WaitForResultToClose,
-    };
-    enum {
-        FadeStep = 0x889,
-        CookingFrames = 120,
-        CookingSound = 0xad,
-    };
     i32 result = 0;
-    i8 phase = RevealPreview;
+    i8 phase = COOKING_PREVIEW_FADE_IN;
     bool draw_markers = true;
     i16 frames = 0;
 
@@ -1302,53 +1275,53 @@ extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore * core)
         GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     }
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    blend.Begin(FadeStep, 1, 1);
+    blend.Begin(COOKING_FADE_STEP, 1, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
-    core->dialogue_phase = 2;
+    core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
 
     bool finished = false;
     do {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (phase) {
-        case RevealPreview:
+        case COOKING_PREVIEW_FADE_IN:
             if (!blend.IsQueued()) {
-                core->dialogue_id = 2;
-                core->dialogue_phase = 0;
-                phase = ChooseRecipe;
+                core->dialogue_id = COOKING_DIALOGUE_CONFIRM_INGREDIENTS;
+                core->dialogue_phase = COOKING_DIALOGUE_OPENING;
+                phase = COOKING_PREVIEW_CHOOSE;
             }
             break;
-        case ChooseRecipe:
-            if (core->dialogue_phase == 2) {
+        case COOKING_PREVIEW_CHOOSE:
+            if (core->dialogue_phase == COOKING_DIALOGUE_CLOSED) {
                 i32 choice = static_cast<i8>(core->dialogue_choice);
-                if (choice == 0) {
-                    phase = HidePreview;
-                } else if (choice >= 0) {
-                    if (choice <= 2) {
+                if (choice == COOKING_CHOICE_COOK) {
+                    phase = COOKING_PREVIEW_FADE_OUT;
+                } else if (choice >= COOKING_CHOICE_COOK) {
+                    if (choice <= COOKING_CHOICE_RESTART_UTENSILS) {
                         result = choice;
-                        phase = HideResult;
+                        phase = COOKING_PREVIEW_HIDE_RESULT;
                     }
                 }
                 SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
             }
             break;
-        case HidePreview:
+        case COOKING_PREVIEW_FADE_OUT:
             {
                 HardwareBlendObject * command = blend.object;
-                i16 step = FadeStep;
+                i16 step = COOKING_FADE_STEP;
                 EndHardwareBlend(&command->blend, step, 2, 1);
             }
             GetHardwareCommandList(&core->state)->Append(blend.object);
-            phase = WaitForPreviewToClose;
+            phase = COOKING_PREVIEW_WAIT_FOR_FADE_OUT;
             break;
-        case WaitForPreviewToClose:
+        case COOKING_PREVIEW_WAIT_FOR_FADE_OUT:
             if (!blend.IsQueued()) {
-                core->music_player_2.Start(CookingSound);
-                frames = CookingFrames;
-                phase = WaitForCooking;
+                core->music_player_2.Start(AUDIO_SFX_HARVEST_SPRITE_FUSION_FINISH);
+                frames = COOKING_DURATION_FRAMES;
+                phase = COOKING_PREVIEW_COOK;
             }
             break;
-        case WaitForCooking:
+        case COOKING_PREVIEW_COOK:
             if (--frames < 0) {
                 GetHardwareDisplayState(&core->state)->SetDisplayFlags(DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
                 core->right_panel = static_cast<GameMenuSpritePanel *>(nullptr);
@@ -1357,36 +1330,37 @@ extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore * core)
                 draw_markers = false;
                 {
                     HardwareBlendObject * command = blend.object;
-                    i16 step = FadeStep;
+                    i16 step = COOKING_FADE_STEP;
                     BeginHardwareBlend(&command->blend, step, 2, 1);
                 }
                 GetHardwareCommandList(&core->state)->Append(blend.object);
-                phase = RevealResult;
+                phase = COOKING_PREVIEW_REVEAL_RESULT;
             }
             break;
-        case RevealResult:
+        case COOKING_PREVIEW_REVEAL_RESULT:
             if (!blend.IsQueued()) {
                 i16 outcome = ExecuteCookingRecipe(core);
-                result = outcome != 3 ? 3 : 4;
-                phase = WaitForResultDialogue;
+                result = outcome != COOKING_RESULT_DIFFERENT_RECIPE
+                    ? COOKING_PREVIEW_FINISHED : COOKING_PREVIEW_COMPARE;
+                phase = COOKING_PREVIEW_WAIT_FOR_DIALOGUE;
             }
             break;
-        case WaitForResultDialogue:
-            if (core->dialogue_phase == 2) {
+        case COOKING_PREVIEW_WAIT_FOR_DIALOGUE:
+            if (core->dialogue_phase == COOKING_DIALOGUE_CLOSED) {
                 SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
-                phase = HideResult;
+                phase = COOKING_PREVIEW_HIDE_RESULT;
             }
             break;
-        case HideResult:
+        case COOKING_PREVIEW_HIDE_RESULT:
             {
                 HardwareBlendObject * command = blend.object;
-                i16 step = FadeStep;
+                i16 step = COOKING_FADE_STEP;
                 EndHardwareBlend(&command->blend, step, 1, 1);
             }
             GetHardwareCommandList(&core->state)->Append(blend.object);
-            phase = WaitForResultToClose;
+            phase = COOKING_PREVIEW_WAIT_FOR_EXIT;
             break;
-        case WaitForResultToClose:
+        case COOKING_PREVIEW_WAIT_FOR_EXIT:
             if (!blend.IsQueued())
                 finished = true;
             break;
@@ -1429,15 +1403,23 @@ extern "C" i16 ExecuteCookingRecipe(CookingSceneCore * core)
         SetHeldArticle(&core->image->farmer.held_item, article);
     }
     i16 result = RecordCookingResult(core, evaluation);
-    if (result != 0)
+    if (result != COOKING_RESULT_FAILURE)
         core->text_variables.item_code = core->prepared_recipe.recipe_id;
     switch (result) {
-    case 0: core->dialogue_id = 3; break;
-    case 1: core->dialogue_id = 4; break;
-    case 2: core->dialogue_id = 5; break;
-    case 3: core->dialogue_id = 6; break;
+    case COOKING_RESULT_FAILURE:
+        core->dialogue_id = COOKING_DIALOGUE_FAILURE;
+        break;
+    case COOKING_RESULT_NEW_RECIPE:
+        core->dialogue_id = COOKING_DIALOGUE_NEW_RECIPE;
+        break;
+    case COOKING_RESULT_SAME_RECIPE:
+        core->dialogue_id = COOKING_DIALOGUE_SUCCESS;
+        break;
+    case COOKING_RESULT_DIFFERENT_RECIPE:
+        core->dialogue_id = COOKING_DIALOGUE_SUCCESS_BEFORE_COMPARISON;
+        break;
     }
-    core->dialogue_phase = 0;
+    core->dialogue_phase = COOKING_DIALOGUE_OPENING;
     return result;
 }
 
@@ -1475,7 +1457,7 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
         ITEM_FOOD_FAILED_NOODLES - ITEM_FOOD_FAILED_DISH) {
         if (core->image->cooking_recipes.RecordFailedDish(evaluation.recipe_id))
             ++core->image->event_state.gamecube_link_lou_or_ruby_reward_dialogues_pending;
-        return 0;
+        return COOKING_RESULT_FAILURE;
     }
 
     for (i32 index = 0; index < core->recipe_count; ++index) {
@@ -1493,7 +1475,7 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
                 ++core->image->event_state.gamecube_link_lou_or_ruby_reward_dialogues_pending;
                 break;
             }
-            return 1;
+            return COOKING_RESULT_NEW_RECIPE;
         }
     }
 
@@ -1525,7 +1507,7 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
     if (core->prepared_recipe.utensil_mask != core->stored_recipe.utensil_mask)
         different_recipe = true;
     if (!different_recipe)
-        return 2;
+        return COOKING_RESULT_SAME_RECIPE;
 
     EvaluateCookingRecipeWithFallback(core, core->stored_recipe, stored_result);
     i32 const stamina_difference = evaluation.stamina_bonus - stored_result.stamina_bonus;
@@ -1589,13 +1571,13 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
     }
     core->text_variables.stamina_description = stamina_description;
     core->text_variables.fatigue_description = fatigue_description;
-    return 3;
+    return COOKING_RESULT_DIFFERENT_RECIPE;
 }
 
 extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_recipe)
 {
     i32 result = 0;
-    i8 state = 0;
+    i8 state = COOKING_COMPARE_FADE_IN;
     EnableHardwareForcedBlank(core);
     core->selection_highlight_palette.Reset();
     if (use_stored_recipe == 0)
@@ -1605,50 +1587,50 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    blend.object->blend.Begin(0x889, 1, 1);
+    blend.object->blend.Begin(COOKING_FADE_STEP, 1, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
-    core->dialogue_phase = 2;
+    core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
     bool finished = false;
     do {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
         switch (state) {
-        case 0:
+        case COOKING_COMPARE_FADE_IN:
             if (!blend.IsQueued()) {
                 if (use_stored_recipe == 0)
-                    core->dialogue_id = 8;
+                    core->dialogue_id = COOKING_DIALOGUE_PREPARED_RECIPE;
                 else
-                    core->dialogue_id = 9;
-                core->dialogue_phase = 0;
-                state = 1;
+                    core->dialogue_id = COOKING_DIALOGUE_STORED_RECIPE;
+                core->dialogue_phase = COOKING_DIALOGUE_OPENING;
+                state = COOKING_COMPARE_CHOOSE;
             }
             break;
-        case 1:
-            if (core->dialogue_phase == 2) {
+        case COOKING_COMPARE_CHOOSE:
+            if (core->dialogue_phase == COOKING_DIALOGUE_CLOSED) {
                 switch (static_cast<i8>(core->dialogue_choice)) {
-                case 0:
+                case COOKING_CHOICE_REPLACE:
                     core->image->cooking_recipes.LearnRecipe(&core->prepared_recipe);
                     result = -1;
-                    state = 2;
+                    state = COOKING_COMPARE_FADE_OUT;
                     break;
-                case 1:
+                case COOKING_CHOICE_KEEP:
                     result = -1;
-                    state = 2;
+                    state = COOKING_COMPARE_FADE_OUT;
                     break;
-                case 2:
+                case COOKING_CHOICE_SWITCH_RECIPE:
                     result = 1;
-                    state = 2;
+                    state = COOKING_COMPARE_FADE_OUT;
                     break;
                 }
             }
             break;
-        case 2:
+        case COOKING_COMPARE_FADE_OUT:
             SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
-            blend.object->blend.End(0x889, 1, 1);
+            blend.object->blend.End(COOKING_FADE_STEP, 1, 1);
             GetHardwareCommandList(&core->state)->Append(blend.object);
-            state = 3;
+            state = COOKING_COMPARE_WAIT_FOR_EXIT;
             break;
-        case 3:
+        case COOKING_COMPARE_WAIT_FOR_EXIT:
             if (!blend.IsQueued())
                 finished = true;
             break;
@@ -1676,93 +1658,93 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
     default:
         break;
     case UI_WINDOW_READY:
-        if (core->dialogue_phase == 0) {
-            core->dialogue_phase = 3;
-        } else if (core->dialogue_phase == 5) {
-            core->dialogue_phase = 2;
-        } else if (core->dialogue_phase == 4) {
+        if (core->dialogue_phase == COOKING_DIALOGUE_OPENING) {
+            core->dialogue_phase = COOKING_DIALOGUE_SHOW;
+        } else if (core->dialogue_phase == COOKING_DIALOGUE_WAIT_FOR_CLOSE) {
+            core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
+        } else if (core->dialogue_phase == COOKING_DIALOGUE_WAIT_FOR_CHOICE) {
             u32 choice = core->ui.GetChoiceResult();
-            core->dialogue_phase = 3;
+            core->dialogue_phase = COOKING_DIALOGUE_SHOW;
             switch (core->dialogue_id) {
-            case 0:
-            case 1:
-            case 2:
-            case 8:
-            case 9:
+            case COOKING_DIALOGUE_FOLLOW_RECIPE:
+            case COOKING_DIALOGUE_MISSING_INGREDIENTS:
+            case COOKING_DIALOGUE_CONFIRM_INGREDIENTS:
+            case COOKING_DIALOGUE_PREPARED_RECIPE:
+            case COOKING_DIALOGUE_STORED_RECIPE:
                 if (choice == 1)
                     core->dialogue_choice = 0;
                 else if (choice == 2)
                     core->dialogue_choice = 1;
                 else if (choice == 3)
                     core->dialogue_choice = 2;
-                core->dialogue_phase = 5;
+                core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CLOSE;
                 break;
             }
-        } else if (core->dialogue_phase == 3) {
-            core->dialogue_phase = 5;
+        } else if (core->dialogue_phase == COOKING_DIALOGUE_SHOW) {
+            core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CLOSE;
             switch (core->dialogue_id) {
-            case 0:
+            case COOKING_DIALOGUE_FOLLOW_RECIPE:
                 SetUiWindowChoices(&core->ui, gText_Cooking_FollowRecipe,
                     gText_Cooking_ImproviseRecipe, gText_Cooking_MakeAnotherRecipe,
                     nullptr, nullptr, nullptr, nullptr);
-                core->dialogue_phase = 4;
+                core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 1:
+            case COOKING_DIALOGUE_MISSING_INGREDIENTS:
                 SetUiWindowPromptChoices(&core->ui, gText_Cooking_NotEnoughIngredients,
                     gText_Cooking_ImproviseRecipe,
                     gText_Cooking_MakeAnotherRecipe, nullptr, nullptr, nullptr);
-                core->dialogue_phase = 4;
+                core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 2:
+            case COOKING_DIALOGUE_CONFIRM_INGREDIENTS:
                 SetUiWindowChoices(&core->ui, gText_Cooking_UseTheseIngredients,
                     gText_Cooking_RestartIngredients, gText_Cooking_RestartUtensils,
                     nullptr, nullptr, nullptr, nullptr);
-                core->dialogue_phase = 4;
+                core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 3: {
+            case COOKING_DIALOGUE_FAILURE: {
                 char const * text = gText_Cooking_ResultFailure;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
-            case 4: {
+            case COOKING_DIALOGUE_NEW_RECIPE: {
                 char const * text = gText_Cooking_ResultSuccessNewRecipe;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
-            case 5: {
+            case COOKING_DIALOGUE_SUCCESS: {
                 char const * text = gText_Cooking_ResultSuccess;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
-            case 6: {
+            case COOKING_DIALOGUE_SUCCESS_BEFORE_COMPARISON: {
                 char const * text = gText_Cooking_ResultSuccess;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
-                core->dialogue_phase = 3;
-                core->dialogue_id = 7;
+                core->dialogue_phase = COOKING_DIALOGUE_SHOW;
+                core->dialogue_id = COOKING_DIALOGUE_COMPARISON;
                 break;
             }
-            case 7: {
+            case COOKING_DIALOGUE_COMPARISON: {
                 char const * text = gText_Cooking_ResultComparison;
                 UiStateOwner & ui = core->ui;
                 SetUiStateLowFlags(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
-            case 8:
+            case COOKING_DIALOGUE_PREPARED_RECIPE:
                 SetUiWindowChoices(&core->ui, gText_Cooking_Recipe_MakeThis,
                     gText_Cooking_Recipe_LeaveAsIs,
                     gText_Cooking_Recipe_ViewCurrent, nullptr, nullptr, nullptr, nullptr);
-                core->dialogue_phase = 4;
+                core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 9:
+            case COOKING_DIALOGUE_STORED_RECIPE:
 #if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
                 SetUiWindowChoices(&core->ui, gText_Cooking_Recipe_Rewrite,
                     gText_Cooking_Recipe_LeaveAsIs_2,
@@ -1772,9 +1754,9 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                     gText_Cooking_Recipe_LeaveAsIs,
                     gText_Cooking_Recipe_ViewCurrent, nullptr, nullptr, nullptr, nullptr);
 #endif
-                core->dialogue_phase = 4;
+                core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 10: {
+            case COOKING_DIALOGUE_INGREDIENTS_REQUIRED: {
                 char const * text = gText_Cooking_Recipe_IngredientsRequired;
                 UiStateOwner & ui = core->ui;
                 ClearUiStateLowFlags(ui, UI_SOUND_TEXT);
