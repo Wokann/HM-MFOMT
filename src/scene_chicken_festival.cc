@@ -524,17 +524,11 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
     u16 tilemap[4096];
     EnableHardwareForcedBlank(core);
     Unpack(gMapRoseSquareTilemapLayer0Lz, tilemap);
-    enum {
-        MAP_ROW_TILES = 60,
-        CROP_COLUMN = 13,
-        CROP_ROW = 18,
-        SCREEN_ROW_TILES = 32,
-        SCREEN_ROWS = 32,
-    };
     u16 * screen = BG_SCREEN_BLOCKS[30];
-    for (i32 row = 0; row < SCREEN_ROWS; ++row) {
-        u16 const * source = tilemap + (CROP_ROW + row) * MAP_ROW_TILES + CROP_COLUMN;
-        CopyHardwareDma3(source, screen + row * SCREEN_ROW_TILES, SCREEN_ROW_TILES * sizeof(u16));
+    for (i32 row = 0; row < CHICKEN_SCREEN_ROWS; ++row) {
+        u16 const * source = tilemap + (CHICKEN_MAP_CROP_ROW + row) * CHICKEN_MAP_ROW_TILES + CHICKEN_MAP_CROP_COLUMN;
+        CopyHardwareDma3(source, screen + row * CHICKEN_SCREEN_ROW_TILES,
+            CHICKEN_SCREEN_ROW_TILES * sizeof(u16));
     }
     Unpack(gMapRoseSquareTilesLz, BG_CHAR_BLOCKS[0]);
     Unpack(gMapRoseSquareDayPaletteLz, BG_PLTT_BANKS[0]);
@@ -856,29 +850,22 @@ char * CopyChickenFestivalNamePart(ChickenFestivalMinigameCore *, i32, i32, char
 
 extern "C" void PrepareChickenFestivalNameDisplay(ChickenFestivalMinigameCore * core, u32 first_tile)
 {
-    enum {
-        LowerLayerBlock = 30,
-        UpperLayerBlock = 31,
-        BlankBackgroundTile = 1535,
-        NameParts = 3,
-        NamePartCharacterPairs = 2,
-    };
     typedef UiTextTileBuffer<4> NamePart;
     i32 part;
 
     EnableHardwareForcedBlank(core);
-    Unpack(gUiTwoLayerBackgroundMap0, BG_SCREEN_BLOCKS[LowerLayerBlock]);
-    Unpack(gUiTwoLayerBackgroundMap1, BG_SCREEN_BLOCKS[UpperLayerBlock]);
+    Unpack(gUiTwoLayerBackgroundMap0, BG_SCREEN_BLOCKS[CHICKEN_NAME_LOWER_BLOCK]);
+    Unpack(gUiTwoLayerBackgroundMap1, BG_SCREEN_BLOCKS[CHICKEN_NAME_UPPER_BLOCK]);
     Unpack(gUiTwoLayerBackgroundTiles, BG_CHAR_BLOCKS[0]);
-    FillHardwareDma3(0, BG_VRAM_TILES[BlankBackgroundTile], TILE_SIZE_4BPP);
+    FillHardwareDma3(0, BG_VRAM_TILES[CHICKEN_NAME_BLANK_TILE], TILE_SIZE_4BPP);
     CopyHardwareDma3(gChickenFestivalNameEntryBackgroundPalette, BG_PLTT_BANKS, BG_PLTT_SIZE);
 
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(1,
-        BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(UpperLayerBlock) | BGCNT_MOSAIC);
+        BGCNT_PRIORITY(1) | BGCNT_SCREENBASE(CHICKEN_NAME_UPPER_BLOCK) | BGCNT_MOSAIC);
     GetHardwareDisplayState(&core->state)->SetBackgroundFlags(2,
-        BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(LowerLayerBlock) | BGCNT_MOSAIC);
+        BGCNT_PRIORITY(2) | BGCNT_SCREENBASE(CHICKEN_NAME_LOWER_BLOCK) | BGCNT_MOSAIC);
     GetHardwareDisplayState(&core->state)->SetHorizontalOffset(1, 0);
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(1, 0);
 
@@ -887,10 +874,10 @@ extern "C" void PrepareChickenFestivalNameDisplay(ChickenFestivalMinigameCore * 
     colors[1] = RGB(30, 31, 31) | (1u << 15);
     colors[2] = RGB(20, 25, 31);
 
-    for (part = 0; part < NameParts; ++part) {
+    for (part = 0; part < CHICKEN_NAME_PARTS; ++part) {
         core->name_tiles[part].Clear();
-        char const * name = CopyChickenFestivalNamePart(core, NamePartCharacterPairs,
-            part * NamePartCharacterPairs,
+        char const * name = CopyChickenFestivalNamePart(core, CHICKEN_NAME_PAIRS_PER_PART,
+            part * CHICKEN_NAME_PAIRS_PER_PART,
             core->slots[0].presentation.name);
         core->name_tiles[part].DrawStringExt(0, 0, name, 0, 1);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
@@ -898,15 +885,15 @@ extern "C" void PrepareChickenFestivalNameDisplay(ChickenFestivalMinigameCore * 
             OBJ_VRAM_TILES[first_tile + part * NamePart::TileCount],
             core->name_tiles[part].TileBytes());
 
-        core->name_tiles[part + NameParts].Clear();
-        name = CopyChickenFestivalNamePart(core, NamePartCharacterPairs,
-            part * NamePartCharacterPairs,
+        core->name_tiles[part + CHICKEN_NAME_PARTS].Clear();
+        name = CopyChickenFestivalNamePart(core, CHICKEN_NAME_PAIRS_PER_PART,
+            part * CHICKEN_NAME_PAIRS_PER_PART,
             core->slots[1].presentation.name);
-        core->name_tiles[part + NameParts].DrawStringExt(0, 0, name, 0, 1);
+        core->name_tiles[part + CHICKEN_NAME_PARTS].DrawStringExt(0, 0, name, 0, 1);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-            core->name_tiles[part + NameParts].TileData(),
-            OBJ_VRAM_TILES[first_tile + (NameParts + part) * NamePart::TileCount],
-            core->name_tiles[part + NameParts].TileBytes());
+            core->name_tiles[part + CHICKEN_NAME_PARTS].TileData(),
+            OBJ_VRAM_TILES[first_tile + (CHICKEN_NAME_PARTS + part) * NamePart::TileCount],
+            core->name_tiles[part + CHICKEN_NAME_PARTS].TileBytes());
     }
 }
 
@@ -1309,8 +1296,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
     else
         winner_message += slots[1].presentation.name;
 
-    enum { WINNER_MESSAGE_DELAY = 180 };
-    i32 resume_timer = WINNER_MESSAGE_DELAY + 1;
+    i32 resume_timer = CHICKEN_WINNER_RESUME_DELAY_FRAMES + 1;
     i32 message_step = CHICKEN_RESULT_STOP;
     PrepareRoundDisplay();
     InitializeChickenFestivalRoundOverlaySprites(this, result_palette);
@@ -1385,9 +1371,9 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
             }
         }
 
-        if (resume_timer < WINNER_MESSAGE_DELAY)
+        if (resume_timer < CHICKEN_WINNER_RESUME_DELAY_FRAMES)
             ++resume_timer;
-        if (resume_timer == WINNER_MESSAGE_DELAY)
+        if (resume_timer == CHICKEN_WINNER_RESUME_DELAY_FRAMES)
             dialogue->EnableResume();
 
         for (i32 i = 0; i < 2; ++i) {
@@ -2455,26 +2441,20 @@ extern "C" void CheckChickenFestivalRoundWinner(ChickenFestivalMinigameCore * se
     }
 }
 
-enum {
-    ArenaTilesPerDecoration = 15,
-    ArenaSecondRow = 5 * ArenaTilesPerDecoration,
-    ArenaMatchBanner = 7 * ArenaTilesPerDecoration,
-};
-
 extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCore * core,
                                                       u32 first_tile)
 {
     // Binding the tile offsets and transfer sizes by reference preserves the Thumb spill order.
     DmaTransferDescriptor transfer;
     for (u32 i = 0; i < 5; ++i) {
-        u32 const & tile = i * ArenaTilesPerDecoration + first_tile;
+        u32 const & tile = i * CHICKEN_DECORATION_TILES + first_tile;
         core->arena_parameters[i]->tile_offset = tile;
     }
 
     u32 second = 0;
-    u32 banner_tile = first_tile + ArenaMatchBanner;
+    u32 banner_tile = first_tile + CHICKEN_BANNER_TILE_OFFSET;
     for (; second < 2; ++second) {
-        u32 const & tile = second * ArenaTilesPerDecoration + first_tile + ArenaSecondRow;
+        u32 const & tile = second * CHICKEN_DECORATION_TILES + first_tile + CHICKEN_SECOND_ROW_TILE_OFFSET;
         core->round_sprite_parameters[second]->tile_offset = tile;
     }
     core->match_sprite_parameters->tile_offset = banner_tile;
@@ -2490,7 +2470,7 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
                     entry + offsetof(ChickenFestivalMinigameCore, arena_groups[0].tiles))
                     ->data;
             entry = 0;
-            u32 const & tile = i * ArenaTilesPerDecoration + first_tile;
+            u32 const & tile = i * CHICKEN_DECORATION_TILES + first_tile;
             u32 const & bytes = core->arena_groups[i].tiles.GetByteCount();
             TransferChickenGraphics(queue, transfer, tiles, tile, OBJ_VRAM_TILES, bytes);
         }
@@ -2505,8 +2485,8 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
             IndexedResourceTileUnit const * tiles = core->round_sprite_groups[i].tiles.GetData();
             u32 const & bytes = core->round_sprite_groups[i].tiles.GetByteCount();
             // Scale the second row's tile index before adding the VRAM base.
-            uptr destination = i * ArenaTilesPerDecoration + first_tile;
-            destination = (destination + ArenaSecondRow) * TILE_SIZE_4BPP + OBJ_VRAM0;
+            uptr destination = i * CHICKEN_DECORATION_TILES + first_tile;
+            destination = (destination + CHICKEN_SECOND_ROW_TILE_OFFSET) * TILE_SIZE_4BPP + OBJ_VRAM0;
             transfer.SetCopy(tiles, reinterpret_cast<void *>(destination), bytes);
             queue->Append<true>(transfer);
         }
@@ -2517,7 +2497,7 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
 
     TransferChickenGraphics(
         GetHardwareDmaQueue(&core->state), transfer, core->match_sprite_group.tiles.GetData(), first_tile,
-        OBJ_VRAM_TILES + ArenaMatchBanner, core->match_sprite_group.tiles.GetByteCount());
+        OBJ_VRAM_TILES + CHICKEN_BANNER_TILE_OFFSET, core->match_sprite_group.tiles.GetByteCount());
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
     DrawIndexedResourceSprites(buffer, core->match_sprite_group.sprites.Data(),
         core->match_sprite_group.sprites.Count(), core->match_sprite_parameters.Get());
@@ -2536,7 +2516,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         core->arena_parameters[i] = new IndexedResourceSpriteParameters;
         IndexedResourceHandle * handle = core->arena_handles[i].Get();
         ResolveIndexedResourceHandle(handle, core->GetSpriteAnimationIndex(CHICKEN_SPRITE_ARENA, i, 0));
-        core->arena_parameters[i]->tile_offset = i * ArenaTilesPerDecoration + first_tile;
+        core->arena_parameters[i]->tile_offset = i * CHICKEN_DECORATION_TILES + first_tile;
         core->arena_parameters[i]->palette_offset = core->arena_palettes[i].GetIndex();
         core->arena_parameters[i]->priority = 1;
         core->arena_parameters[i]->mosaic = 1;
@@ -2550,7 +2530,8 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         IndexedResourceHandle * handle = core->round_sprite_handles[i].Get();
         ResolveIndexedResourceHandle(handle,
                                      core->GetSpriteAnimationIndex(CHICKEN_SPRITE_ROUND, i, core->round_sprite_frames[i]));
-        core->round_sprite_parameters[i]->tile_offset = first_tile + ArenaSecondRow + i * ArenaTilesPerDecoration;
+        core->round_sprite_parameters[i]->tile_offset =
+            first_tile + CHICKEN_SECOND_ROW_TILE_OFFSET + i * CHICKEN_DECORATION_TILES;
         core->round_sprite_parameters[i]->palette_offset = core->arena_palettes[i + 5].GetIndex();
         core->round_sprite_parameters[i]->priority = 1;
         u8 & mosaic = core->round_sprite_parameters[i]->mosaic;
@@ -2565,7 +2546,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         IndexedResourceHandle * handle = core->match_sprite_handle.Get();
         ResolveIndexedResourceHandle(handle,
                                      core->GetSpriteAnimationIndex(CHICKEN_SPRITE_MATCH, 0, core->match_sprite_frame));
-        core->match_sprite_parameters->tile_offset = first_tile + ArenaMatchBanner;
+        core->match_sprite_parameters->tile_offset = first_tile + CHICKEN_BANNER_TILE_OFFSET;
         core->match_sprite_parameters->palette_offset = core->arena_palettes[7].GetIndex();
         core->match_sprite_parameters->priority = 1;
         core->match_sprite_parameters->mosaic = 1;
@@ -2582,7 +2563,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             u32 bytes = core->arena_groups[i].tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, transfer, tiles,
-                i * ArenaTilesPerDecoration + first_tile, OBJ_VRAM_TILES, bytes);
+                i * CHICKEN_DECORATION_TILES + first_tile, OBJ_VRAM_TILES, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -2612,8 +2593,8 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             u32 bytes = core->round_sprite_groups[i].tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
             // Scale the second row's tile index before adding the VRAM base.
-            uptr destination = i * ArenaTilesPerDecoration + first_tile;
-            destination = (destination + ArenaSecondRow) * TILE_SIZE_4BPP + OBJ_VRAM0;
+            uptr destination = i * CHICKEN_DECORATION_TILES + first_tile;
+            destination = (destination + CHICKEN_SECOND_ROW_TILE_OFFSET) * TILE_SIZE_4BPP + OBJ_VRAM0;
             transfer.SetCopy(tiles, reinterpret_cast<void *>(destination), bytes);
             DmaTransferDescriptor * element = &transfer;
             pending->Append<true>(*element);
@@ -2675,7 +2656,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             u32 bytes = core->match_sprite_group.tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, transfer, tiles,
-                first_tile, OBJ_VRAM_TILES + ArenaMatchBanner, bytes);
+                first_tile, OBJ_VRAM_TILES + CHICKEN_BANNER_TILE_OFFSET, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -2725,7 +2706,7 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
                 u32 bytes = core->arena_groups[i].tiles.GetByteCount();
                 HardwareDmaQueue * pending = queue;
                 // Keep the induction variable in tiles through the destination lookup.
-                u32 tile = i * ArenaTilesPerDecoration + first_tile + (static_cast<u16>(i) >> 16);
+                u32 tile = i * CHICKEN_DECORATION_TILES + first_tile + (static_cast<u16>(i) >> 16);
                 TransferChickenGraphics(pending, transfer, tiles, tile, OBJ_VRAM_TILES, bytes);
             }
             {
@@ -2759,8 +2740,8 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
                 u32 bytes = core->round_sprite_groups[i].tiles.GetByteCount();
                 HardwareDmaQueue * pending = queue;
                 // Scale the second row's index before forming the DMA destination.
-                uptr destination = i * ArenaTilesPerDecoration + first_tile;
-                destination = (destination + ArenaSecondRow) * TILE_SIZE_4BPP + OBJ_VRAM0;
+                uptr destination = i * CHICKEN_DECORATION_TILES + first_tile;
+                destination = (destination + CHICKEN_SECOND_ROW_TILE_OFFSET) * TILE_SIZE_4BPP + OBJ_VRAM0;
                 transfer.SetCopy(tiles, reinterpret_cast<void *>(destination), bytes);
                 pending->Append<true>(transfer);
             }
@@ -2827,7 +2808,7 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             u32 bytes = core->match_sprite_group.tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
             TransferChickenGraphics(pending, transfer, tiles,
-                first_tile + ArenaMatchBanner, OBJ_VRAM_TILES, bytes);
+                first_tile + CHICKEN_BANNER_TILE_OFFSET, OBJ_VRAM_TILES, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);

@@ -112,6 +112,30 @@ struct PACKED ChickenFestivalResponseThresholds {
     u8 low_affection;
 };
 
+enum ChickenFestivalLayout
+{
+    CHICKEN_MAP_ROW_TILES = 60,
+    CHICKEN_MAP_CROP_COLUMN = 13,
+    CHICKEN_MAP_CROP_ROW = 18,
+    CHICKEN_SCREEN_ROW_TILES = 32,
+    CHICKEN_SCREEN_ROWS = 32,
+    CHICKEN_ARENA_BACK_BLOCK = 29,
+    CHICKEN_ARENA_MAP_BLOCK = 30,
+    CHICKEN_ARENA_FRONT_BLOCK = 31,
+
+    CHICKEN_NAME_LOWER_BLOCK = 30,
+    CHICKEN_NAME_UPPER_BLOCK = 31,
+    CHICKEN_NAME_BLANK_TILE = 1535,
+    CHICKEN_NAME_PARTS = 3,
+    CHICKEN_NAME_PAIRS_PER_PART = 2,
+
+    CHICKEN_DECORATION_TILES = 15,
+    CHICKEN_SECOND_ROW_TILE_OFFSET = 5 * CHICKEN_DECORATION_TILES,
+    CHICKEN_BANNER_TILE_OFFSET = 7 * CHICKEN_DECORATION_TILES,
+};
+
+enum { CHICKEN_WINNER_RESUME_DELAY_FRAMES = 180 };
+
 enum ChickenFestivalRound
 {
     CHICKEN_ROUND_FIRST,
@@ -196,7 +220,7 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     FixedStr<99> winner_message;
     ChickenFestivalSlot slots[2];
     // Each participant's twelve name bytes are drawn in three four-byte parts.
-    UiTextTileBuffer<4> name_tiles[6];
+    UiTextTileBuffer<4> name_tiles[2 * CHICKEN_NAME_PARTS];
     HardwareMusicPlayerSlot festival_audio;
     HardwareMusicPlayerSlot dialogue_audio;
     HardwareMusicPlayerSlot chicken_audio;
@@ -266,7 +290,7 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     bool finished;
     u8 show_instructions;         /* +0xB33 */
     u8 introduction_finished;     /* +0xB34 */
-    char name_part[5];
+    char name_part[2 * CHICKEN_NAME_PAIRS_PER_PART + 1];
     u8 opponent_response_ticks;        /* +0xB3A */
     u8 demonstration_frame;       /* +0xB3B */
     u8 instruction_page;          /* +0xB3C */
