@@ -36,8 +36,8 @@ HorseRaceMedalExchangeCore::HorseRaceMedalExchangeCore(GameStateSaveImage * imag
     HorseRacePrizeTextVariables & variables = text_variables;
     variables.prize_index = HORSE_RACE_PRIZE_JEWEL_OF_TRUTH;
     medals = save->horse_race.medals;
-    if (medals > 99999)
-        medals = 99999;
+    if (medals > HORSE_RACE_MEDAL_LIMIT)
+        medals = HORSE_RACE_MEDAL_LIMIT;
     scroll_y = 0;
 }
 
@@ -61,8 +61,8 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
     selection = 0;
     first_visible_row = 0;
     selected_prize = HORSE_RACE_PRIZE_JEWEL_OF_TRUTH;
-    dialogue_state = 2;
-    phase = 0;
+    dialogue_state = HORSE_RACE_DIALOGUE_CLOSED;
+    phase = HORSE_RACE_EXCHANGE_FADE_IN;
     {
         HardwareBlendObject & fade = *blend.object;
         i16 step = BLEND_STEP_NORMAL;
@@ -76,11 +76,11 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
         UpdateHardwareInput(&this->state);
         switch (phase)
         {
-        case 0:
+        case HORSE_RACE_EXCHANGE_FADE_IN:
             if (!blend.IsQueued())
                 ++phase;
             break;
-        case 1:
+        case HORSE_RACE_EXCHANGE_SELECT_PRIZE:
             // Sequence the field update before the common assignment in C++98.
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
@@ -89,7 +89,7 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                 if (selection < first_visible_row)
                 {
                     --first_visible_row;
-                    phase = 5;
+                    phase = HORSE_RACE_EXCHANGE_SCROLL_UP;
                 }
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
@@ -100,58 +100,58 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                 if (selection - first_visible_row > HORSE_RACE_PRIZE_VISIBLE_ROWS - 1)
                 {
                     ++first_visible_row;
-                    phase = 6;
+                    phase = HORSE_RACE_EXCHANGE_SCROLL_DOWN;
                 }
             }
             else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
             {
                 music_2.Start(AUDIO_SFX_MENU_CONFIRM);
-                dialogue_state = 0;
+                dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
                 selected_prize = menu_prize_ids[selection];
                 if (gHorseRacePrizeCatalog[selected_prize].medal_cost <= medals)
                 {
                     text_variables.prize_index = selected_prize;
-                    phase = 8;
+                    phase = HORSE_RACE_EXCHANGE_CONFIRM_PRIZE;
                 }
                 else
-                    phase = 7;
+                    phase = HORSE_RACE_EXCHANGE_INSUFFICIENT_MEDALS;
             }
             else if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))
             {
                 music_2.Start(AUDIO_SFX_MENU_CANCEL);
-                dialogue_state = 0;
-                phase = 2;
+                dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
+                phase = HORSE_RACE_EXCHANGE_CONFIRM_EXIT;
             }
             break;
-        case 2:
-        case 3:
-        case 4:
-            if (dialogue_state == 2)
+        case HORSE_RACE_EXCHANGE_CONFIRM_EXIT:
+        case HORSE_RACE_EXCHANGE_EXIT_ACCEPTED:
+        case HORSE_RACE_EXCHANGE_EXIT_DECLINED:
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
             {
                 if (dialogue_choice == 0)
-                    phase = 11;
+                    phase = HORSE_RACE_EXCHANGE_START_FADE_OUT;
                 else
-                    phase = 1;
+                    phase = HORSE_RACE_EXCHANGE_SELECT_PRIZE;
             }
             break;
-        case 5:
+        case HORSE_RACE_EXCHANGE_SCROLL_UP:
             scroll_y -= 4;
             if ((scroll_y & (HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS - 1)) == 0)
-                phase = 1;
+                phase = HORSE_RACE_EXCHANGE_SELECT_PRIZE;
             break;
-        case 6:
+        case HORSE_RACE_EXCHANGE_SCROLL_DOWN:
             scroll_y += 4;
             if ((scroll_y & (HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS - 1)) == 0)
-                phase = 1;
+                phase = HORSE_RACE_EXCHANGE_SELECT_PRIZE;
             break;
-        case 7:
-            if (dialogue_state == 2)
-                phase = 1;
+        case HORSE_RACE_EXCHANGE_INSUFFICIENT_MEDALS:
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
+                phase = HORSE_RACE_EXCHANGE_SELECT_PRIZE;
             break;
-        case 8:
-        case 9:
-        case 10:
-            if (dialogue_state == 2)
+        case HORSE_RACE_EXCHANGE_CONFIRM_PRIZE:
+        case HORSE_RACE_EXCHANGE_REDEEM_PRIZE:
+        case HORSE_RACE_EXCHANGE_DECLINE_PRIZE:
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
             {
                 if (dialogue_choice == 0)
                 {
@@ -180,13 +180,13 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                     }
                     medals -= gHorseRacePrizeCatalog[selected_prize].medal_cost;
                     save->horse_race.medals = medals;
-                    phase = 11;
+                    phase = HORSE_RACE_EXCHANGE_START_FADE_OUT;
                 }
                 else
-                    phase = 1;
+                    phase = HORSE_RACE_EXCHANGE_SELECT_PRIZE;
             }
             break;
-        case 11:
+        case HORSE_RACE_EXCHANGE_START_FADE_OUT:
             {
                 HardwareBlendObject & fade = *blend.object;
                 i16 step = BLEND_STEP_NORMAL;
@@ -195,7 +195,7 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
             GetHardwareCommandList(&this->state)->Append(blend.object);
             ++phase;
             break;
-        case 12:
+        case HORSE_RACE_EXCHANGE_WAIT_FADE_OUT:
             if (!blend.IsQueued())
                 finished = true;
             break;
@@ -223,83 +223,83 @@ void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core)
     switch (ui->Update(&state->input, sprites, display, links, interrupts, music))
     {
     case UI_WINDOW_HIDDEN:
-        if (core->dialogue_state == 0)
+        if (core->dialogue_state == HORSE_RACE_DIALOGUE_OPEN)
         {
             OpenUiWindow(core->ui_state.Get());
-            core->dialogue_state = 3;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
         }
         else
-            core->dialogue_state = 2;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_CLOSED;
         break;
     case UI_WINDOW_READY:
-        if (core->dialogue_state == 5)
+        if (core->dialogue_state == HORSE_RACE_DIALOGUE_WAIT_FOR_DISMISSAL)
         {
             CloseUiWindow(core->ui_state.Get());
-            core->dialogue_state = 1;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_CLOSING;
         }
-        else if (core->dialogue_state == 4)
+        else if (core->dialogue_state == HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE)
         {
             u32 choice = core->ui_state->GetChoiceResult();
-            core->dialogue_state = 3;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
             switch (core->phase)
             {
-            case 2:
+            case HORSE_RACE_EXCHANGE_CONFIRM_EXIT:
                 if (choice == 1)
                 {
                     core->dialogue_choice = 0;
-                    core->phase = 3;
+                    core->phase = HORSE_RACE_EXCHANGE_EXIT_ACCEPTED;
                 }
                 else if (choice == 2)
                 {
                     core->dialogue_choice = 1;
-                    core->phase = 4;
+                    core->phase = HORSE_RACE_EXCHANGE_EXIT_DECLINED;
                 }
                 break;
-            case 8:
+            case HORSE_RACE_EXCHANGE_CONFIRM_PRIZE:
                 if (choice == 1)
                 {
                     core->dialogue_choice = 0;
-                    core->dialogue_state = 5;
-                    core->phase = 9;
+                    core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_DISMISSAL;
+                    core->phase = HORSE_RACE_EXCHANGE_REDEEM_PRIZE;
                 }
                 else if (choice == 2)
                 {
                     core->dialogue_choice = 1;
-                    core->phase = 10;
+                    core->phase = HORSE_RACE_EXCHANGE_DECLINE_PRIZE;
                 }
                 break;
             }
         }
-        else if (core->dialogue_state == 3)
+        else if (core->dialogue_state == HORSE_RACE_DIALOGUE_SHOW_MESSAGE)
         {
-            core->dialogue_state = 5;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_DISMISSAL;
             switch (core->phase)
             {
-            case 2:
+            case HORSE_RACE_EXCHANGE_CONFIRM_EXIT:
                 ShowUiTwoChoicePrompt(core->ui_state.Get(), gText_HorseRace_PrizeExchangePrompt,
                     gText_HorseRace_PrizeExchangeYes, gText_HorseRace_PrizeExchangeNo,
                     &core->text_variables);
-                core->dialogue_state = 4;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 3:
+            case HORSE_RACE_EXCHANGE_EXIT_ACCEPTED:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_PrizeExchangeComeAgain,
                     &core->text_variables);
                 break;
-            case 4:
+            case HORSE_RACE_EXCHANGE_EXIT_DECLINED:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_PrizeExchangeTakeYourTime,
                     &core->text_variables);
                 break;
-            case 8:
+            case HORSE_RACE_EXCHANGE_CONFIRM_PRIZE:
                 ShowUiTwoChoicePrompt(core->ui_state.Get(), gText_HorseRace_PrizeSelectionConfirmation,
                     gText_HorseRace_PrizeExchangeYes, gText_HorseRace_PrizeExchangeNo,
                     &core->text_variables);
-                core->dialogue_state = 4;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 10:
+            case HORSE_RACE_EXCHANGE_DECLINE_PRIZE:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_PrizeExchangeLeaveConfirmation,
                     &core->text_variables);
                 break;
-            case 7:
+            case HORSE_RACE_EXCHANGE_INSUFFICIENT_MEDALS:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_PrizeExchangeInsufficientMedals,
                     &core->text_variables);
                 break;
@@ -319,7 +319,7 @@ void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core)
 
 u16 const gHorseRacePrizeItemIds[HORSE_RACE_PRIZE_COUNT] = {
     /* HORSE_RACE_PRIZE_JEWEL_OF_TRUTH */ ITEM_ARTICLE_JEWEL_OF_TRUTH,
-    /* HORSE_RACE_PRIZE_POWER_BERRY */    ITEM_ARTICLE_FLOWER_MOON_DROP,
+    /* HORSE_RACE_PRIZE_POWER_BERRY */    0, // Applied directly to the farmer.
     /* HORSE_RACE_PRIZE_FACIAL_PACK */    ITEM_ARTICLE_FACIAL_PACK,
     /* HORSE_RACE_PRIZE_SKIN_LOTION */    ITEM_ARTICLE_SKIN_LOTION,
     /* HORSE_RACE_PRIZE_SUNBLOCK */       ITEM_ARTICLE_SUNBLOCK,
@@ -503,7 +503,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
 {
     IndexedResourceSpriteParameters parameters;
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
-    if (core->phase > 0)
+    if (core->phase > HORSE_RACE_EXCHANGE_FADE_IN)
     {
         UpdateIndexedResourceHandle(&core->cursor.resource);
         group = core->cursor.resource.GetGroupData();
