@@ -134,7 +134,7 @@ void AActorEntity::ApplyWorldMovement()
     i32 x_diff = (x_new_q16 >> 16) - (x_old_q16 >> 16);
     i32 y_diff = (y_new_q16 >> 16) - (y_old_q16 >> 16);
 
-    Box box_a = UnkMapBox(GetBox());
+    Box box_a = ActorBounds(GetBox());
     Box & box = box_a;
 
     MapTerrainView terrain = go->GetMapTerrain(map);

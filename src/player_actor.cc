@@ -2214,7 +2214,7 @@ void PlayerActor::SelectNearestAnimal(AnimalInteractionPredicate predicate)
     u32 map = location_map;
     i32 x = x_q16 >> 16;
     i32 y = y_q16 >> 16;
-    Box bounds_value = UnkMapBox(GetActorInteractionBounds(*this, facing));
+    Box bounds_value = ActorBounds(GetActorInteractionBounds(*this, facing));
     Box & bounds = bounds_value;
     u32 nearest = NO_SELECTED_ANIMAL;
     i32 nearest_distance = 0;
@@ -2300,7 +2300,7 @@ bool IsActorTerrainBlocked(AActorEntity const & actor)
     GameObject * world = GetGameWorld(actor);
     u32 map = actor.location_map;
     MapTerrainView const & terrain = world->GetMapTerrain(map);
-    Box box_value = UnkMapBox(actor.GetBox());
+    Box box_value = ActorBounds(actor.GetBox());
     Box & box = box_value;
     if (IsMapTerrainBoxBlocked(terrain, box))
         return true;

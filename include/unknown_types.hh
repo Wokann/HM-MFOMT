@@ -48,11 +48,9 @@ struct Box
     Box Moved(i32 x, i32 y) const { return Box(x1, y1, x2, y2, x, y); }
 };
 
-// TODO: rename
-// TODO: move elsewhere
-struct UnkMapBox : public Box
+struct ActorBounds : public Box
 {
-    UnkMapBox(Box const & box)
+    ActorBounds(Box const & box)
         : Box(box)
     {
     }

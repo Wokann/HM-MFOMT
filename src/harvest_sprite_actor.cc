@@ -995,7 +995,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
             }
             u32 current_facing = facing;
             MapTerrainView terrain = world->GetMapTerrain(map);
-            UnkMapBox box(GetBox());
+            ActorBounds box(GetBox());
             ActorMovementBounds limits(terrain, box, 32);
             i32 next_facing = SelectApproachFacing(x_q16 >> 16, y_q16 >> 16,
                 target.x, target.y, limits, current_facing);
