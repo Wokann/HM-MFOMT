@@ -112,6 +112,49 @@ struct PACKED ChickenFestivalResponseThresholds {
     u8 low_affection;
 };
 
+enum ChickenFestivalRound
+{
+    CHICKEN_ROUND_FIRST,
+    CHICKEN_ROUND_SEMIFINAL,
+    CHICKEN_ROUND_FINAL,
+};
+
+enum ChickenFestivalInstruction
+{
+    CHICKEN_INSTRUCTION_INTRODUCTION = 1,
+    CHICKEN_INSTRUCTION_RULES,
+    CHICKEN_INSTRUCTION_ENCOURAGEMENT,
+    CHICKEN_INSTRUCTION_RING_EDGE,
+    CHICKEN_INSTRUCTION_LEAVING_RING,
+    CHICKEN_INSTRUCTION_CONFIRMATION,
+};
+
+enum ChickenFestivalTargetDirection
+{
+    CHICKEN_TARGET_AHEAD,
+    CHICKEN_TARGET_RIGHT,
+    CHICKEN_TARGET_BEHIND,
+    CHICKEN_TARGET_LEFT,
+    CHICKEN_TARGET_AHEAD_RIGHT,
+    CHICKEN_TARGET_BEHIND_RIGHT,
+    CHICKEN_TARGET_BEHIND_LEFT,
+    CHICKEN_TARGET_AHEAD_LEFT,
+};
+
+enum ChickenFestivalSpriteKind
+{
+    CHICKEN_SPRITE_ARENA,
+    CHICKEN_SPRITE_ROUND,
+    CHICKEN_SPRITE_MATCH,
+};
+
+enum ChickenFestivalResultStep
+{
+    CHICKEN_RESULT_STOP,
+    CHICKEN_RESULT_WINNER,
+    CHICKEN_RESULT_FINISHED,
+};
+
 struct ChickenFestivalMinigameCore;
 
 struct ChickenFestivalMinigameScene : AScene {

@@ -2,6 +2,7 @@
 #include "config.h"
 #include "constants/animations.h"
 #include "constants/characters.h"
+#include "constants/dialogue.h"
 #include "constants/songs.h"
 #include "player_outfit_palettes.h"
 #include "obj_palette_collection.hh"
@@ -59,7 +60,7 @@ ChickenFestivalMinigameCore::ChickenFestivalMinigameCore(ChickenFestivalEntrant 
       blend(new HardwareBlendObject(GetHardwareDisplayState(&state))),
       won(false)
 {
-    starting_round = 0;
+    starting_round = CHICKEN_ROUND_FIRST;
     action_choice_interval = 90;
     opponent_response_interval = 25;
     ai_turn_interval = 25;
@@ -189,7 +190,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
     i32 timer = 121;
     show_instructions = 0;
     introduction_finished = 0;
-    instruction_page = 1;
+    instruction_page = CHICKEN_INSTRUCTION_INTRODUCTION;
     demonstration_frame = 0;
     LoadChickenFestivalGraphics(this);
     InitializeChickenFestivalRoundOverlaySprites(this, result_palette);
@@ -237,7 +238,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&this->state);
         if (!blend.IsQueued()) {
-            if (round_index == 0 || show_instructions == 1) {
+            if (round_index == CHICKEN_ROUND_FIRST || show_instructions == 1) {
                 timer = UpdateChickenFestivalDialogue(this, timer);
             } else if (static_cast<u32>(round_index - 1) <= 1) {
                 i32 previous_state = ui_state->GetState();
@@ -261,11 +262,11 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                         CloseUiWindow(ui_state.Get());
                         break;
                     case UI_WINDOW_OPENING:
-                        if (round_index == 1)
+                        if (round_index == CHICKEN_ROUND_SEMIFINAL)
                             SetUiWindowText(
                                 ui_state.Get(),
                                 gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement);
-                        else if (round_index == 2)
+                        else if (round_index == CHICKEN_ROUND_FINAL)
                             SetUiWindowText(
                                 ui_state.Get(),
                                 gText_HarvestSpriteMiniGame_ChickenFestival_FinalRoundAnnouncement);
@@ -282,19 +283,19 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                         break;
                     case UI_WINDOW_CHOICES:
                         switch (ui_state->GetChoiceResult()) {
-                        case 1:
+                        case PROMPT_CHOICE_OPTION_1:
                             switch (round_index) {
-                            case 0:
+                            case CHICKEN_ROUND_FIRST:
                                 SetUiWindowText(
                                     ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart);
                                 break;
-                            case 1:
+                            case CHICKEN_ROUND_SEMIFINAL:
                                 SetUiWindowText(
                                     ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart);
                                 break;
-                            case 2:
+                            case CHICKEN_ROUND_FINAL:
                                 SetUiWindowText(
                                     ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart);
@@ -303,7 +304,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                             ui_state->DisableResume();
                             timer = 0;
                             break;
-                        case 2:
+                        case PROMPT_CHOICE_OPTION_2:
                             show_instructions = 1;
                             break;
                         }
@@ -403,15 +404,15 @@ extern "C" i32 GetChickenFestivalRingBoundaryResult(ChickenFestivalMinigameCore 
 
 extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore * core)
 {
-    if (core->instruction_page > 6)
+    if (core->instruction_page > CHICKEN_INSTRUCTION_CONFIRMATION)
         return;
     switch (core->instruction_page)
     {
-    case 1:
+    case CHICKEN_INSTRUCTION_INTRODUCTION:
         core->round_sprite_frames[0] = 0;
         core->round_sprite_frames[1] = 1;
         break;
-    case 2:
+    case CHICKEN_INSTRUCTION_RULES:
         core->slots[0].state = ChickenFestivalSlot::IDLE;
         core->slots[0].direction = ChickenFestivalSlot::DIRECTION_DOWN;
         core->demonstration_frame = 0;
@@ -420,7 +421,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         core->round_sprite_frames[1] = 1;
         core->chicken_audio.StartIfChangedOrPaused(AUDIO_SFX_CHICKEN_CLUCK);
         break;
-    case 3:
+    case CHICKEN_INSTRUCTION_ENCOURAGEMENT:
         if (core->demonstration_frame == 1)
         {
             core->chicken_audio.Start(AUDIO_SFX_CHICKEN_SQUAWK);
@@ -450,7 +451,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
             core->demonstration_frame = 180;
         }
         break;
-    case 4:
+    case CHICKEN_INSTRUCTION_RING_EDGE:
         core->chicken_audio.StartIfChangedOrPaused(AUDIO_SFX_CHICKEN_CLUCK);
         core->demonstration_frame = 0;
         core->slots[0].attack_frame = 0;
@@ -467,7 +468,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
             core->ui_state->EnableResume();
         }
         break;
-    case 5:
+    case CHICKEN_INSTRUCTION_LEAVING_RING:
         core->slots[1].state = ChickenFestivalSlot::RESTING;
         core->slots[1].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
         if (core->demonstration_frame == 1)
@@ -500,7 +501,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
             }
         }
         break;
-    case 6:
+    case CHICKEN_INSTRUCTION_CONFIRMATION:
         core->slots[0].attack_frame = 0;
         core->demonstration_frame = 0;
         core->slots[0].sprite_priority = 1;
@@ -930,14 +931,14 @@ void ChickenFestivalMinigameCore::SelectRoundOpponent()
     }
     strcpy(player_name, player_entrant.name);
     switch (round_index) {
-    case 0:
+    case CHICKEN_ROUND_FIRST:
         choice = RandomChickenFestivalChoice(6);
         break;
-    case 1:
+    case CHICKEN_ROUND_SEMIFINAL:
         choice = RandomChickenFestivalChoice(7);
         choice += 6;
         break;
-    case 2:
+    case CHICKEN_ROUND_FINAL:
         choice = RandomChickenFestivalChoice(7);
         choice += 13;
         break;
@@ -1232,21 +1233,21 @@ extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * cor
     core->match_sprite_frame = 0;
 
     switch (core->round_index) {
-    case 0:
+    case CHICKEN_ROUND_FIRST:
         if (core->player_entrant.year == 0) {
             core->slots[1].affection = RandomChickenFestivalChoice(86);
         }
         else
             core->slots[1].affection = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
         break;
-    case 1:
+    case CHICKEN_ROUND_SEMIFINAL:
         if (core->player_entrant.year == 0) {
             core->slots[1].affection = RandomChickenFestivalChoice(171);
         }
         else
             core->slots[1].affection = (static_cast<u32>(rand()) & 0xFFFF) >> 8;
         break;
-    case 2:
+    case CHICKEN_ROUND_FINAL:
         if (core->player_entrant.year == 0)
             core->slots[1].affection = (static_cast<u32>(rand()) & 0xFFFF) >> 8;
         else {
@@ -1310,7 +1311,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
 
     enum { WINNER_MESSAGE_DELAY = 180 };
     i32 resume_timer = WINNER_MESSAGE_DELAY + 1;
-    i32 message_step = 0;
+    i32 message_step = CHICKEN_RESULT_STOP;
     PrepareRoundDisplay();
     InitializeChickenFestivalRoundOverlaySprites(this, result_palette);
     DrawChickenFestivalParticipant(this, 0, participant_tile_index);
@@ -1339,12 +1340,12 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
         } else {
             switch (state) {
             case UI_WINDOW_HIDDEN:
-                if (message_step >= 2) {
+                if (message_step >= CHICKEN_RESULT_FINISHED) {
                     fading_out = true;
                     blend.End(0x889, 1, 1);
                     GetHardwareCommandList(&this->state)->Append(blend.object);
                     if (slots[1].ring_boundary_result < 0) {
-                        if (round_index < 2) {
+                        if (round_index < CHICKEN_ROUND_FINAL) {
                             ++round_index;
                         } else {
                             finished = true;
@@ -1362,12 +1363,12 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                     CloseUiWindow(dialogue.Get());
                 } else {
                     switch (message_step) {
-                    case 0:
+                    case CHICKEN_RESULT_STOP:
                         SetUiWindowText(dialogue.Get(),
                             gText_HarvestSpriteMiniGame_ChickenFestival_Stop);
-                        message_step = 1;
+                        message_step = CHICKEN_RESULT_WINNER;
                         break;
-                    case 1:
+                    case CHICKEN_RESULT_WINNER:
                         round_audio.Stop();
                         round_sprite_frames[0] = 0;
                         round_sprite_frames[1] = 1;
@@ -1516,7 +1517,7 @@ extern "C" void UpdateChickenFestivalOpponentResponse(ChickenFestivalMinigameCor
                 if (roll > core->response_thresholds[0].low_affection)
                     TryStartChickenFestivalOpponentAttack(core);
             }
-        } else if (core->GetRelativeTargetDirection(1, 0) == 0) {
+        } else if (core->GetRelativeTargetDirection(1, 0) == CHICKEN_TARGET_AHEAD) {
             if (core->slots[1].affection > 80) {
                 u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
                 if (roll < core->response_thresholds[1].high_affection)
@@ -1863,20 +1864,20 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
         if (affection_roll <= core->slots[index].affection) {
             i32 roll = RandomChickenFestivalChoice(100);
             switch (static_cast<i32>(core->GetRelativeTargetDirection(index, target))) {
-            case 0:
+            case CHICKEN_TARGET_AHEAD:
                 if (roll >= 90 && roll <= 94)
                     // Give the facing pointer priority over the new direction in Thumb code.
                     THUMB_REGISTER_SCOPE(9, direction = core->slots[index].direction + 3);
                 else if (roll >= 95 && roll <= 99)
                     direction = core->slots[index].direction + 1;
                 break;
-            case 1:
+            case CHICKEN_TARGET_RIGHT:
                 if (roll >= 95 && roll <= 99)
                     direction = core->slots[index].direction + 2;
                 else if (roll <= 89)
                     direction = core->slots[index].direction + 1;
                 break;
-            case 2:
+            case CHICKEN_TARGET_BEHIND:
                 if (roll >= 90 && roll <= 94)
                     direction = core->slots[index].direction + 3;
                 else if (roll >= 95 && roll <= 99)
@@ -1884,7 +1885,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
                 else
                     direction = core->slots[index].direction + 2;
                 break;
-            case 3:
+            case CHICKEN_TARGET_LEFT:
                 if (roll >= 95 && roll <= 99)
                     direction = core->slots[index].direction + 2;
                 else if (roll <= 89)
@@ -1894,7 +1895,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
         } else {
             i32 roll = RandomChickenFestivalChoice(100);
             switch (static_cast<i32>(core->GetRelativeTargetDirection(index, target))) {
-            case 0:
+            case CHICKEN_TARGET_AHEAD:
                 if (roll >= 75 && roll <= 79)
                     direction = core->slots[index].direction + 2;
                 else if (roll >= 80 && roll <= 89)
@@ -1902,7 +1903,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
                 else if (roll >= 90 && roll <= 99)
                     direction = core->slots[index].direction + 1;
                 break;
-            case 1:
+            case CHICKEN_TARGET_RIGHT:
                 if (roll >= 10 && roll <= 19)
                     direction = core->slots[index].direction + 2;
                 else if (roll >= 20 && roll <= 24)
@@ -1910,7 +1911,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
                 else if (roll >= 25 && roll <= 99)
                     direction = core->slots[index].direction + 1;
                 break;
-            case 2:
+            case CHICKEN_TARGET_BEHIND:
                 if (roll >= 5 && roll <= 79)
                     direction = core->slots[index].direction + 2;
                 else if (roll >= 80 && roll <= 89)
@@ -1918,7 +1919,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
                 else if (roll >= 90 && roll <= 99)
                     direction = core->slots[index].direction + 1;
                 break;
-            case 3:
+            case CHICKEN_TARGET_LEFT:
                 if (roll >= 10 && roll <= 19)
                     direction = core->slots[index].direction + 2;
                 else if (roll >= 20 && roll <= 94)
@@ -1988,32 +1989,32 @@ extern "C" void UpdateChickenFestivalIdleFacing(ChickenFestivalMinigameCore * co
     if (((static_cast<u32>(rand()) & 0xFFFF) >> 8) < core->slots[index].affection) {
         i32 choice = (static_cast<u32>(rand()) & 0xFFFF) >> 15;
         switch (core->GetRelativeTargetDirection(index, target)) {
-        case 0:
+        case CHICKEN_TARGET_AHEAD:
             direction = core->slots[index].direction;
             break;
-        case 4:
+        case CHICKEN_TARGET_AHEAD_RIGHT:
             if (choice <= 0)
                 break;
-        case 1:
+        case CHICKEN_TARGET_RIGHT:
             direction = core->slots[index].direction + 1;
             break;
-        case 5:
+        case CHICKEN_TARGET_BEHIND_RIGHT:
             if (choice > 0) {
                 direction = core->slots[index].direction + 1;
                 break;
             }
-        case 2:
+        case CHICKEN_TARGET_BEHIND:
             direction = core->slots[index].direction + 2;
             break;
-        case 6:
+        case CHICKEN_TARGET_BEHIND_LEFT:
             if (choice <= 0) {
                 direction = core->slots[index].direction + 2;
                 break;
             }
-        case 3:
+        case CHICKEN_TARGET_LEFT:
             direction = core->slots[index].direction + 3;
             break;
-        case 7:
+        case CHICKEN_TARGET_AHEAD_LEFT:
             if (choice > 0)
                 direction = core->slots[index].direction + 3;
             break;
@@ -2235,7 +2236,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             core->phase = ChickenFestivalMinigameCore::ROUND_ACTIVE;
         else
         {
-            if (core->instruction_page == 3 && core->demonstration_frame <= 179)
+            if (core->instruction_page == CHICKEN_INSTRUCTION_ENCOURAGEMENT && core->demonstration_frame <= 179)
                 break;
             OpenUiWindow(core->ui_state.Get());
         }
@@ -2247,16 +2248,16 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             CloseUiWindow(core->ui_state.Get());
             break;
         case UI_WINDOW_OPENING:
-            if (core->instruction_page == 4 && core->slots[0].ring_boundary_result > 0)
+            if (core->instruction_page == CHICKEN_INSTRUCTION_RING_EDGE && core->slots[0].ring_boundary_result > 0)
                 core->ui_state->DisableResume();
-            if (core->instruction_page == 5 && core->slots[0].ring_boundary_result == 0)
+            if (core->instruction_page == CHICKEN_INSTRUCTION_LEAVING_RING && core->slots[0].ring_boundary_result == 0)
                 core->ui_state->DisableResume();
             ShowChickenFestivalInstruction(core, core->instruction_page);
             break;
         case UI_WINDOW_PRINTING:
         case UI_WINDOW_WAITING:
             ++core->instruction_page;
-            if (core->instruction_page == 6)
+            if (core->instruction_page == CHICKEN_INSTRUCTION_CONFIRMATION)
                 SetUiWindowPromptChoices(core->ui_state.Get(),
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion,
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes,
@@ -2270,24 +2271,24 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
         case UI_WINDOW_CHOICES:
             switch (core->ui_state->GetChoiceResult())
             {
-            case 1:
+            case PROMPT_CHOICE_OPTION_1:
                 switch (core->round_index)
                 {
-                case 0:
+                case CHICKEN_ROUND_FIRST:
                     SetUiWindowText(core->ui_state.Get(), round_one);
                     break;
-                case 1:
+                case CHICKEN_ROUND_SEMIFINAL:
                     SetUiWindowText(core->ui_state.Get(), semifinals);
                     break;
-                case 2:
+                case CHICKEN_ROUND_FINAL:
                     SetUiWindowText(core->ui_state.Get(), finals);
                     break;
                 }
                 core->ui_state->DisableResume();
                 timer = 0;
                 break;
-            case 2:
-                core->instruction_page = 1;
+            case PROMPT_CHOICE_OPTION_2:
+                core->instruction_page = CHICKEN_INSTRUCTION_INTRODUCTION;
                 core->show_instructions = 1;
                 break;
             }
@@ -2329,23 +2330,23 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
 void ShowChickenFestivalInstruction(ChickenFestivalMinigameCore * core, u32 instruction)
 {
     switch (instruction) {
-    case 1:
+    case CHICKEN_INSTRUCTION_INTRODUCTION:
         SetUiWindowText(core->ui_state.Get(),
             gText_HarvestSpriteMiniGame_ChickenFestival_Introduction);
         break;
-    case 2:
+    case CHICKEN_INSTRUCTION_RULES:
         SetUiWindowText(core->ui_state.Get(),
             gText_HarvestSpriteMiniGame_ChickenFestival_Rules);
         break;
-    case 3:
+    case CHICKEN_INSTRUCTION_ENCOURAGEMENT:
         SetUiWindowText(core->ui_state.Get(),
             gText_HarvestSpriteMiniGame_ChickenFestival_Encouragement);
         break;
-    case 4:
+    case CHICKEN_INSTRUCTION_RING_EDGE:
         SetUiWindowText(core->ui_state.Get(),
             gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge);
         break;
-    case 5:
+    case CHICKEN_INSTRUCTION_LEAVING_RING:
         SetUiWindowText(core->ui_state.Get(),
             gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing);
         break;
@@ -2534,7 +2535,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         core->arena_handles[i] = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
         core->arena_parameters[i] = new IndexedResourceSpriteParameters;
         IndexedResourceHandle * handle = core->arena_handles[i].Get();
-        ResolveIndexedResourceHandle(handle, core->GetSpriteAnimationIndex(0, i, 0));
+        ResolveIndexedResourceHandle(handle, core->GetSpriteAnimationIndex(CHICKEN_SPRITE_ARENA, i, 0));
         core->arena_parameters[i]->tile_offset = i * ArenaTilesPerDecoration + first_tile;
         core->arena_parameters[i]->palette_offset = core->arena_palettes[i].GetIndex();
         core->arena_parameters[i]->priority = 1;
@@ -2548,7 +2549,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         core->round_sprite_parameters[i] = new IndexedResourceSpriteParameters;
         IndexedResourceHandle * handle = core->round_sprite_handles[i].Get();
         ResolveIndexedResourceHandle(handle,
-                                     core->GetSpriteAnimationIndex(1, i, core->round_sprite_frames[i]));
+                                     core->GetSpriteAnimationIndex(CHICKEN_SPRITE_ROUND, i, core->round_sprite_frames[i]));
         core->round_sprite_parameters[i]->tile_offset = first_tile + ArenaSecondRow + i * ArenaTilesPerDecoration;
         core->round_sprite_parameters[i]->palette_offset = core->arena_palettes[i + 5].GetIndex();
         core->round_sprite_parameters[i]->priority = 1;
@@ -2563,7 +2564,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         core->match_sprite_parameters = new IndexedResourceSpriteParameters;
         IndexedResourceHandle * handle = core->match_sprite_handle.Get();
         ResolveIndexedResourceHandle(handle,
-                                     core->GetSpriteAnimationIndex(2, 0, core->match_sprite_frame));
+                                     core->GetSpriteAnimationIndex(CHICKEN_SPRITE_MATCH, 0, core->match_sprite_frame));
         core->match_sprite_parameters->tile_offset = first_tile + ArenaMatchBanner;
         core->match_sprite_parameters->palette_offset = core->arena_palettes[7].GetIndex();
         core->match_sprite_parameters->priority = 1;
@@ -2694,15 +2695,15 @@ u16 ChickenFestivalMinigameCore::GetSpriteAnimationIndex(i32 kind, u32 index, u3
 {
     u16 animation = 0;
     switch (kind) {
-    case 0:
+    case CHICKEN_SPRITE_ARENA:
         animation = gChickenFestivalArenaAnimations[index];
         break;
-    case 1:
+    case CHICKEN_SPRITE_ROUND:
         if (index != 0)
             index += round_index;
         animation = gChickenFestivalRoundAnimations[index][frame];
         break;
-    case 2:
+    case CHICKEN_SPRITE_MATCH:
         animation = gChickenFestivalMatchAnimations[frame];
         break;
     }
@@ -2745,7 +2746,7 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         if (core->cached_round_sprite_frames[i] != core->round_sprite_frames[i]) {
             ResolveIndexedResourceHandle(
                 core->round_sprite_handles[i].Get(),
-                core->GetSpriteAnimationIndex(1, i, core->round_sprite_frames[i]));
+                core->GetSpriteAnimationIndex(CHICKEN_SPRITE_ROUND, i, core->round_sprite_frames[i]));
             core->cached_round_sprite_frames[i] = core->round_sprite_frames[i];
         }
 
@@ -2813,7 +2814,7 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
 
     if (core->cached_match_sprite_frame != core->match_sprite_frame) {
         ResolveIndexedResourceHandle(core->match_sprite_handle.Get(),
-                                     core->GetSpriteAnimationIndex(2, 0, core->match_sprite_frame));
+                                     core->GetSpriteAnimationIndex(CHICKEN_SPRITE_MATCH, 0, core->match_sprite_frame));
         core->cached_match_sprite_frame = core->match_sprite_frame;
     }
 
