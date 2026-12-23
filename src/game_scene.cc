@@ -1,4 +1,5 @@
 #include "decimal_text.hh"
+#include "config.h"
 #include "utility/container_algorithms.hh"
 #include "obj_tile_collection.hh"
 #include "game_scene.hh"
@@ -1382,14 +1383,11 @@ extern "C" void ShowLivestockNeglectDeathSummary(GameScene * scene)
         .operator+=(gText_AnimalMemorial_FarmSuffix)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_PassedAway)
-#if defined(REGION_JP)
+#if defined(REGION_US)
+        .operator+=(gText_AnimalMemorial_Continue)
+#endif
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_NamesIntro)
-#elif defined(REGION_US)
-        .operator+=(gText_AnimalMemorial_Continue)
-        .operator+=(gText_AnimalMemorial_LineBreak)
-        .operator+=(gText_AnimalMemorial_PrayerIntro)
-#endif
         .operator+=(gText_AnimalMemorial_Continue)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_PageBreak);
@@ -1397,11 +1395,7 @@ extern "C" void ShowLivestockNeglectDeathSummary(GameScene * scene)
 
     message
         .operator+=(gText_AnimalMemorial_PageBreak)
-#if defined(REGION_JP)
         .operator+=(gText_AnimalMemorial_PrayerIntro)
-#elif defined(REGION_US)
-        .operator+=(gText_AnimalMemorial_PrayerSubject)
-#endif
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_PrayerEnding)
         .operator+=(gText_AnimalMemorial_Continue);
@@ -1442,16 +1436,20 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
     text.operator+=(farm_name)
 #if defined(REGION_JP)
         .operator+=(gText_AnimalMemorial_FarmSuffix)
-        .operator+=(gText_AnimalMemorial_LineBreak)
-        .operator+=(gText_AnimalMemorial_PassedNaturalLife)
-        .operator+=(gText_AnimalMemorial_LineBreak)
-        .operator+=(gText_AnimalMemorial_NamesIntro)
 #elif defined(REGION_US)
         .operator+=(gText_AnimalMemorial_FarmSuffix_2)
+#endif
         .operator+=(gText_AnimalMemorial_LineBreak)
+#if defined(BUGFIX) || defined(REGION_JP)
+        .operator+=(gText_AnimalMemorial_PassedNaturalLife)
+#elif defined(REGION_US)
         .operator+=(gText_AnimalMemorial_PassedAway)
+#endif
         .operator+=(gText_AnimalMemorial_LineBreak)
-        .operator+=(gText_AnimalMemorial_PrayerIntro_2)
+#if defined(REGION_JP)
+        .operator+=(gText_AnimalMemorial_NamesIntro)
+#elif defined(REGION_US)
+        .operator+=(gText_AnimalMemorial_NamesIntro_2)
 #endif
         .operator+=(gText_AnimalMemorial_Continue)
         .operator+=(gText_AnimalMemorial_LineBreak)

@@ -5,6 +5,7 @@
 #include "scene_cooking.hh"
 #include "ui_text_rows.hh"
 #include <string.h>
+#include "config.h"
 #include "game_state.hh"
 #include "obj_palette_collection.hh"
 #include "obj_tile_collection.hh"
@@ -35,7 +36,12 @@ CookingSceneCore::CookingSceneCore(GameStateSaveImage * input, u8 show)
       hand_cursor(&hand_cursor_archive, 0), selection_marks(&selection_highlight_archive, 1),
       seasoning_marks(&seasoning_mark_archive, 0),
       page_arrow_tiles(2), page_arrow_palette(false), hand_cursor_tiles(2), hand_cursor_palette(),
+#ifdef BUGFIX
+      // Five seasoning rows of ten columns need 100 OBJ tiles.
+      label_tiles(7),
+#else
       label_tiles(6),
+#endif
       label_palette(false), page_glyph_tiles(4), selection_highlight_tiles(4),
       selection_highlight_palette(false), seasoning_mark_tiles(7)
 {
@@ -759,7 +765,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
     i32 result = 0;
     i8 state = 0;
     FixedStr<127> description;
-#if defined(REGION_US)
+#if defined(REGION_US) && !defined(BUGFIX)
     FixedStr<7> gift;
 #endif
     EnableHardwareForcedBlank(core);
@@ -897,11 +903,11 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                     u32 empty = item.IsEmpty();
                     if (!empty) {
                         if (item.IsWrapped()) {
-#if defined(REGION_US)
-                            u32 gift_length = strlen(gText_Cooking_WrappedGiftDescription);
+#if defined(REGION_US) && !defined(BUGFIX)
+                            u32 gift_length = strlen(gText_Cooking_WrappedGiftPrefix);
                             if (gift_length > 7)
                                 gift_length = 7;
-                            memcpy(&gift[0], gText_Cooking_WrappedGiftDescription, gift_length);
+                            memcpy(&gift[0], gText_Cooking_WrappedGiftPrefix, gift_length);
                             gift[gift_length] = empty;
 #endif
                             if (item.GetKind() == RucksackItem::KIND_FOOD) {
@@ -919,10 +925,8 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                                 memcpy(&description[0], text, name_length);
                                 description[name_length] = empty;
                             }
-#if defined(REGION_JP)
                             description += gText_Cooking_WrappedGiftDescription;
-#elif defined(REGION_US)
-                            description += gText_Cooking_WrappedGiftDescription_2;
+#if defined(REGION_US) && !defined(BUGFIX)
                             gift += description;
 #endif
                             text = description;

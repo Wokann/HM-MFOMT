@@ -22,11 +22,30 @@ char const gText_WineryShop_NoPurchase[] =
     "need any help.{Press}";
 
 char const gText_WineryShop_Delivery[] =
+#ifdef BUGFIX
+    // The player already took part of the order.
+    "Thanks again!\r\n"
+    "What's this? You can't seem\r\n"
+    "to carry it all.{Press}\p"
+    "Don't worry, though, I'll\r\n"
+    "have my husband deliver\r\n"
+    "the rest!{Press}";
+#else
     "Thanks again!\r\n"
     "What's this? You can't seem\r\n"
     "to hold anything else. {Press}\p"
     "Don't worry, though, I'll\r\n"
     "have my husband deliver it!{Press}";
+#endif
+
+#ifdef BUGFIX
+char const gText_WineryShop_Delivery_2[] =
+    "Thanks again!\r\n"
+    "What's this? You can't seem\r\n"
+    "to hold anything else. {Press}\p"
+    "Don't worry, though, I'll\r\n"
+    "have my husband deliver it!{Press}";
+#endif
 
 char const gText_WineryShop_PurchaseComplete[] =
     "Come any time now!{Press}";

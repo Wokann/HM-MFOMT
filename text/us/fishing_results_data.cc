@@ -66,6 +66,11 @@ char const gText_FishingRecord_Filefish[] =
 char const gText_FishingRecord_GoldenCarp[] =
     "Golden Carp";
 
+#ifdef BUGFIX
+char const gText_FishingRecord_SilverCrucian[] =
+    "Silver Crucian";
+
+#endif
 char const gText_FishingRecord_SilverCarp[] =
     "Silver Carp";
 

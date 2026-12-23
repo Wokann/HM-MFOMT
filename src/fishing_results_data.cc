@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include "constants/fishing.h"
+#include "config.h"
 #include "fishing_results_data.hh"
 
 FishingRecords::FishingRecords() {
@@ -99,7 +100,7 @@ char const * const gFishingRecordNames[FISHING_RECORD_COUNT] = {
     gText_FishingRecord_Fluke,
     gText_FishingRecord_Filefish,
     gText_FishingRecord_GoldenCarp,
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
     gText_FishingRecord_SilverCrucian,
 #elif defined(REGION_US)
     // BUG: The original overseas name identifies ginbuna as silver carp.

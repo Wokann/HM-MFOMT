@@ -1,6 +1,7 @@
 #ifndef GAME_MENU_HH
 #define GAME_MENU_HH
 
+#include "config.h"
 #include "prelude.h"
 #include "hardware_context.hh"
 #include "utility/fixed_str.hh"
@@ -47,6 +48,9 @@ extern char const gText_ItemStatus_BasketDescription[];
 extern char const gText_ItemStatus_BasketHoldingPrefix[];
 #endif
 extern char const gText_ItemStatus_BasketHoldingSuffix[];
+#if defined(BUGFIX) && defined(REGION_US)
+extern char const gText_ItemStatus_BasketHoldingSingularSuffix[];
+#endif
 extern char const gText_ItemStatus_WrappedAsPresent[];
 extern char const * const gItemStatusWrappedAsPresentTextRef;
 

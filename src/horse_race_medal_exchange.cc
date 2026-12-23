@@ -1,3 +1,4 @@
+#include "config.h"
 #include "decimal_text.hh"
 #include "constants/animations.h"
 #include "constants/articles.h"
@@ -468,7 +469,12 @@ void AppendHorseRacePrizeNumber(HorseRaceMedalExchangeCore * core, i32 x, i32 y,
         value -= digit * divisor;
         divisor /= 10;
     }
+#if defined(BUGFIX) && defined(REGION_US)
+    // Blank unit sprites can push the English prize list past its 48 entries.
+    if (suffix != 0 && gHorseRacePrizeExchangeCharacterCodes[suffix] != ' ')
+#else
     if (suffix != 0)
+#endif
         AppendHorseRacePrizeGlyph(core, x, y, suffix, priority);
 }
 

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "scene_chicken_festival.hh"
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion[] =
@@ -44,5 +45,9 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge[] =
 char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing[] =
     "\p"
     "However, be careful not\r\n"
+#ifdef BUGFIX
+    "to run your own\r\n"
+#else
     "not to run your own\r\n"
+#endif
     "Chicken out of the ring!{Press}";

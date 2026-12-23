@@ -4,6 +4,7 @@
 #include "constants/portraits.h"
 #include "constants/tools.h"
 #include "farm_status_graphics.h"
+#include "config.h"
 #include "game_state.hh"
 #include "money_account.hh"
 #include "rucksack.hh"
@@ -228,7 +229,12 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
                 if (value < 10)
                     animal_descriptions[index].text += gText_LivestockShop_StatusSpacer;
                 FormatMenuDecimal(value, number, 0);
+#if defined(BUGFIX) && defined(REGION_US)
+                char const * const age_unit = (value == 1
+                    ? gText_LivestockShop_AgeSingular : gText_LivestockShop_Age);
+#else
                 char const * const age_unit = gText_LivestockShop_Age;
+#endif
                 (animal_descriptions[index].text += number) += age_unit;
                 GameDate birthday = save->clock.calendar.date - animal->GetAge();
                 switch (birthday.GetSeason()) {
@@ -264,7 +270,10 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
                 if (value < 10)
                     animal_descriptions[index].text += gText_LivestockShop_StatusSpacer;
                 FormatMenuDecimal(value, number, 0);
-#if defined(REGION_US)
+#if defined(BUGFIX) && defined(REGION_US)
+                char const * const age_unit = (value == 1
+                    ? gText_LivestockShop_AgeSingular : gText_LivestockShop_Age);
+#elif defined(REGION_US)
                 char const * const age_unit = gText_LivestockShop_SecondaryAge;
 #elif defined(REGION_JP)
                 char const * const age_unit = gText_LivestockShop_Age;
@@ -916,7 +925,7 @@ i32 YodelRanchShopSceneCore::Run()
                         save->farm.barn.Remove(sale.animal_index);
                         description = gText_LivestockShop_Empty;
                         description += gText_LivestockShop_AnimalSalePrefix;
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                         char const * const & name = save->farm.GetName();
                         FixedStr<127> & line = description;
                         AppendLivestockName(line, name);

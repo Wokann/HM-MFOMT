@@ -1,4 +1,5 @@
 #include "decimal_text.hh"
+#include "config.h"
 #include "constants/tools.h"
 #include "hardware_display_state.hh"
 #include "hardware_dma.hh"
@@ -865,7 +866,12 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
         // Keep the count destination separate from the optional prefix.
         FixedStr<99> & quantity = basket_text;
         quantity += count;
+#if defined(BUGFIX) && defined(REGION_US)
+        quantity += (size == 1 ? gText_ItemStatus_BasketHoldingSingularSuffix
+                              : gText_ItemStatus_BasketHoldingSuffix);
+#else
         quantity += gText_ItemStatus_BasketHoldingSuffix;
+#endif
         result = output;
         break;
     }

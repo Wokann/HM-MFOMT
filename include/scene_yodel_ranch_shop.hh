@@ -1,6 +1,7 @@
 #ifndef SCENE_YODEL_RANCH_SHOP_HH
 #define SCENE_YODEL_RANCH_SHOP_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -85,6 +86,9 @@ extern char const gText_LivestockShop_StatusUnhappy[];
 extern char const gText_LivestockShop_StatusHealthy[];
 extern char const gText_LivestockShop_StatusSpacer[];
 extern char const gText_LivestockShop_Age[];
+#if defined(BUGFIX) && defined(REGION_US)
+extern char const gText_LivestockShop_AgeSingular[];
+#endif
 extern char const gText_LivestockShop_Spring[];
 extern char const gText_LivestockShop_Summer[];
 extern char const gText_LivestockShop_Autumn[];
@@ -118,7 +122,7 @@ extern char const gText_LivestockShop_AnimalPurchaseComplete[];
 extern char const gText_LivestockShop_PurchaseMorePrompt[];
 extern char const gText_LivestockShop_AnimalSalePrefix[];
 extern char const gText_LivestockShop_AnimalDelivery[];
-#if defined(REGION_US)
+#if defined(REGION_US) && !defined(BUGFIX)
 extern char const gText_LivestockShop_AnimalDelivery_2[];
 #endif
 

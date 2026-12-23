@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
@@ -212,7 +213,12 @@ void PoultryFarmShopSceneCore::UpdateDescription(u32 selection)
         if (value < 10)
             description += gText_PoultryShop_StatusSpacer;
         FormatMenuDecimal(value, number, 0);
+#if defined(BUGFIX) && defined(REGION_US)
+        char const * const age_unit = (value == 1
+            ? gText_PoultryShop_AgeSingular : gText_PoultryShop_Age);
+#else
         char const * const age_unit = gText_PoultryShop_Age;
+#endif
         (description += number) += age_unit;
         GameDate birthday = save->clock.calendar.date - chicken->GetAge();
         switch (birthday.GetSeason()) {

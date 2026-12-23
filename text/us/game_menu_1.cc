@@ -1,3 +1,4 @@
+#include "config.h"
 #include "game_menu.hh"
 
 char const gText_ToolStatus_GemOfTruth[] =
@@ -60,6 +61,11 @@ char const gText_ItemStatus_BasketDescription[] =
 char const gText_ItemStatus_BasketHoldingPrefix[] =
     "Holding ";
 
+#ifdef BUGFIX
+char const gText_ItemStatus_BasketHoldingSingularSuffix[] =
+    " item.";
+
+#endif
 char const gText_ItemStatus_BasketHoldingSuffix[] =
     " items.";
 

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "scene_supermarket.hh"
 
 char const gText_Supermarket_EquipmentCapacityFull[] =
@@ -31,5 +32,10 @@ char const gText_Supermarket_EquipmentDelivery[] =
 char const gText_Supermarket_DeliveryPartial[] =
     "Thank you very much.{Press}\p"
     "Wait.\r\n"
+#ifdef BUGFIX
+    "You can't carry it all.\r\n"
+    "I'll send the rest.{Press}";
+#else
     "You can't carry any more.\r\n"
     "I'll have it delivered.{Press}";
+#endif

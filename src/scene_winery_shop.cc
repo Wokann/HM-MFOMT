@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/food.h"
 #include "constants/portraits.h"
 #include "decimal_text.hh"
@@ -216,7 +217,7 @@ void WineryShopSceneCore::Run()
                             if (carried)
                                 SetShopMessageText(this, gText_WineryShop_Delivery);
                             else
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
                                 SetShopMessageText(this, gText_WineryShop_Delivery_2);
 #elif defined(REGION_US)
                                 SetShopMessageText(this, gText_WineryShop_Delivery);

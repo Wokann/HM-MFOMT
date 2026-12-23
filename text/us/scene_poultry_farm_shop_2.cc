@@ -1,3 +1,4 @@
+#include "config.h"
 #include "scene_poultry_farm_shop.hh"
 
 char const gText_PoultryShop_PageBreak[] =
@@ -7,7 +8,11 @@ char const gText_PoultryShop_StatusSick[] =
     "　　　Sick ";
 
 char const gText_PoultryShop_StatusUnhappy[] =
+#ifdef BUGFIX
+    "　　　Unhappy ";
+#else
     "　　　Unhealthy ";
+#endif
 
 char const gText_PoultryShop_StatusHealthy[] =
     "　　　Healthy ";
@@ -15,9 +20,20 @@ char const gText_PoultryShop_StatusHealthy[] =
 char const gText_PoultryShop_StatusSpacer[] =
     " ";
 
+#ifdef BUGFIX
+char const gText_PoultryShop_AgeSingular[] =
+    " year old\r\n"
+    "              ";
+
+#endif
 char const gText_PoultryShop_Age[] =
+#ifdef BUGFIX
+    " years old\r\n"
+    "              ";
+#else
     "years old\r\n"
     "              ";
+#endif
 
 char const gText_PoultryShop_Spring[] =
     "Spring";
@@ -90,7 +106,11 @@ char const gText_PoultryShop_FeedPurchaseComplete[] =
     "your Feed Bin.{Press}";
 
 char const gText_PoultryShop_PurchaseDeliveryPartial[] =
+#ifdef BUGFIX
+    "Thanks! Come again.{Press}\p"
+#else
     "Thanks! Come gain.{Press}\p"
+#endif
     "Oh...it looks like you\r\n"
     "can't hold that many. I'll\r\n"
     "ask Rick to deliver them.{Press}";

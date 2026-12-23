@@ -1,6 +1,7 @@
 #ifndef SCENE_POULTRY_FARM_SHOP_HH
 #define SCENE_POULTRY_FARM_SHOP_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "shop_common.hh"
@@ -77,6 +78,9 @@ extern char const gText_PoultryShop_StatusUnhappy[];
 extern char const gText_PoultryShop_StatusHealthy[];
 extern char const gText_PoultryShop_StatusSpacer[];
 extern char const gText_PoultryShop_Age[];
+#if defined(BUGFIX) && defined(REGION_US)
+extern char const gText_PoultryShop_AgeSingular[];
+#endif
 extern char const gText_PoultryShop_Spring[];
 extern char const gText_PoultryShop_Summer[];
 extern char const gText_PoultryShop_Autumn[];

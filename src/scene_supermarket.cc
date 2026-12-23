@@ -1,4 +1,5 @@
 #include "decimal_text.hh"
+#include "config.h"
 #include "constants/calendar.h"
 #include "constants/food.h"
 #include "constants/portraits.h"
@@ -35,7 +36,6 @@ void SupermarketSceneCore::UpdateDescription(u32 selection)
 
     SetShopDescriptionText(this, tool.GetDesc());
 }
-
 
 namespace {
 
@@ -351,7 +351,6 @@ void SupermarketSceneCore::Run()
     }
 }
 
-
 SupermarketScene::SupermarketScene(SceneTransitionOwner next,
     GameStateSaveImage * image)
     : core(new SupermarketSceneCore(image)), continuation(next)
@@ -523,6 +522,9 @@ deliver_food:
 #if defined(REGION_JP)
                     char const * const full_delivery = gText_Supermarket_FoodDelivery;
                     char const * const partial_delivery = gText_Supermarket_FoodDelivery_2;
+#elif defined(BUGFIX)
+                    char const * const full_delivery = gText_Supermarket_FoodDelivery;
+                    char const * const partial_delivery = gText_Supermarket_DeliveryPartial;
 #elif defined(REGION_US)
                     char const * const full_delivery = gText_Supermarket_DeliveryPartial;
                     char const * const partial_delivery = gText_Supermarket_FoodDelivery;

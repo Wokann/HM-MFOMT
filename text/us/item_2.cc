@@ -1,3 +1,4 @@
+#include "config.h"
 #include "item.hh"
 
 char const gText_Item_Food_Turnip_Name[] =
@@ -692,9 +693,15 @@ char const gText_Item_Food_MixedJuice_Name[] =
     "Mixed Juice";
 
 char const gText_Item_Food_MixedJuice_Description[] =
+#ifdef BUGFIX
+    "Mixed Juice\r\n"
+    "Made with fruit and veggies.\r\n"
+    "To drink or use as a gift.";
+#else
     "Mixed Juice\r\n"
     "A drink made with fruits.\r\n"
     "To drink or use as a gift.";
+#endif
 
 char const gText_Item_Food_FruitLatte_Name[] =
     "Fruit Latte";
@@ -804,9 +811,15 @@ char const gText_Item_Food_PineappleJuice_Name[] =
     "Pineapple Juice";
 
 char const gText_Item_Food_PineappleJuice_Description[] =
+#ifdef BUGFIX
+    "Pineapple Juice\r\n"
+    "Freshly squeezed Pineapple.\r\n"
+    "To drink or use as a gift.";
+#else
     "Pineapple Juice\r\n"
     "Freshly squeezed Pinapple.\r\n"
     "To drink or use as a gift.";
+#endif
 
 char const gText_Item_Food_PumpkinPudding_Name[] =
     "Pumpkin Pudding";
@@ -937,10 +950,18 @@ char const gText_Item_Food_AppleJam_Description[] =
     "To eat or use as a gift.";
 
 char const gText_Item_Food_BakedApple_Name[] =
+#ifdef BUGFIX
+    "Baked Apple";
+#else
     "Apple Souffle?";
+#endif
 
 char const gText_Item_Food_BakedApple_Description[] =
+#ifdef BUGFIX
+    "Baked Apple\r\n"
+#else
     "Apple Souffle\r\n"
+#endif
     "Made with fresh Apples.\r\n"
     "To eat or use as a gift.";
 
@@ -1080,6 +1101,16 @@ char const gText_Item_Food_FriedNoodles_Description[] =
     "Made with Noodles.\r\n"
     "To eat or use as a gift.";
 
+#ifdef BUGFIX
+char const gText_Item_Food_FriedBuckwheatNoodles_Name[] =
+    "Fried Soba";
+
+char const gText_Item_Food_FriedBuckwheatNoodles_Description[] =
+    "Fried Soba\r\n"
+    "Made with Soba Noodles.\r\n"
+    "To eat or use as a gift.";
+
+#endif
 char const gText_Item_Food_BuckwheatNoodles_Name[] =
     "Buckwheat Noodles";
 
@@ -1196,9 +1227,15 @@ char const gText_Item_Food_MoonDumplings_Name[] =
     "Moon Dumplings";
 
 char const gText_Item_Food_MoonDumplings_Description[] =
+#ifdef BUGFIX
+    "Moon Dumplings\r\n"
+    "Round dumplings on a stick.\r\n"
+    "To eat or use as a gift.";
+#else
     "Moon Dumplings\r\n"
     "Roasted veggies on a stick.\r\n"
     "To eat or use as a gift.";
+#endif
 
 char const gText_Item_Food_RiceCake_Name[] =
     "Rice Cake";

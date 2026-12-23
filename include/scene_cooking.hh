@@ -1,6 +1,7 @@
 #ifndef SCENE_COOKING_HH
 #define SCENE_COOKING_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -136,7 +137,7 @@ extern char const gText_Cooking_SeasoningSet[];
 extern char const gText_Cooking_CompleteUtensilSelection[];
 extern char const gText_Cooking_WrappedGiftDescription[];
 #if defined(REGION_US)
-extern char const gText_Cooking_WrappedGiftDescription_2[];
+extern char const gText_Cooking_WrappedGiftPrefix[];
 #endif
 extern char const gText_Cooking_FollowRecipe[];
 extern char const gText_Cooking_ImproviseRecipe[];
@@ -158,7 +159,11 @@ extern char const gText_Cooking_Recipe_Rewrite[];
 extern char const gText_Cooking_Recipe_LeaveAsIs_2[];
 extern char const gText_Cooking_Recipe_ViewNew[];
 extern char const gText_Cooking_Recipe_UseIngredients[];
+#endif
+#if defined(REGION_JP)
 extern char const gText_Cooking_Recipe_StorageHeader[];
+#endif
+#if defined(REGION_JP)
 extern char const gText_Cooking_Recipe_SelectionNames[13][11];
 #elif defined(REGION_US)
 struct CookingRecipeStorageLabels {

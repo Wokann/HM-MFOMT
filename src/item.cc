@@ -2,6 +2,7 @@
 #include "constants/food.h"
 #include "constants/products.h"
 #include "constants/tools.h"
+#include "config.h"
 #include "item.hh"
 
 static inline bool IsValidFoodId(u8 id)
@@ -748,7 +749,7 @@ FoodInfo const gFoodInfo[] = {
     /* 0x86 */ { gText_Item_Food_FriedNoodles_Name          , false , 60  , -2 , 395, gText_Item_Food_FriedNoodles_Description },
     /* 0x87 */ { gText_Item_Food_BuckwheatNoodles_Name      , false , 40  , -3 , 503, gText_Item_Food_BuckwheatNoodles_Description },
     /* 0x88 */ { gText_Item_Food_NoodlesWTempura_Name       , false , 60  , -3 , 457, gText_Item_Food_NoodlesWTempura_Description },
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
     /* 0x89 */ { gText_Item_Food_FriedBuckwheatNoodles_Name , false , 60  , -2 , 400, gText_Item_Food_FriedBuckwheatNoodles_Description },
 #elif defined(REGION_US)
     /* 0x89 */ { gText_Item_Food_FriedNoodles_Name          , false , 60  , -2 , 400, gText_Item_Food_FriedNoodles_Description },

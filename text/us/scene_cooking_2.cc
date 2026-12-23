@@ -1,3 +1,4 @@
+#include "config.h"
 #include "scene_cooking.hh"
 
 char const gText_StaminaRecoveryStatus[9][29] = {
@@ -40,12 +41,16 @@ char const gText_Cooking_CompleteUtensilSelection[] =
     "Tool selection done.\r\n"
     "Next ingredients.";
 
-char const gText_Cooking_WrappedGiftDescription[] =
+char const gText_Cooking_WrappedGiftPrefix[] =
     "A wrapped";
 
-char const gText_Cooking_WrappedGiftDescription_2[] =
+char const gText_Cooking_WrappedGiftDescription[] =
     "\r\n"
+#ifdef BUGFIX
+    "wrapped for a gift.\r\n";
+#else
     "wrapped for a gift.r\n";
+#endif
 
 char const gText_Cooking_FollowRecipe[] =
     "Follow the recipe.";

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "scene_yodel_ranch_shop.hh"
 
 char const gText_LivestockShop_PageBreak[] =
@@ -15,8 +16,18 @@ char const gText_LivestockShop_StatusHealthy[] =
 char const gText_LivestockShop_StatusSpacer[] =
     " ";
 
+#ifdef BUGFIX
+char const gText_LivestockShop_AgeSingular[] =
+    " year old\r\n"
+    "　　　　　    ";
+
+#endif
 char const gText_LivestockShop_Age[] =
+#ifdef BUGFIX
+    " years old\r\n"
+#else
     "years old\r\n"
+#endif
     "　　　　　    ";
 
 char const gText_LivestockShop_Spring[] =
@@ -123,11 +134,22 @@ char const gText_LivestockShop_PurchaseMorePrompt[] =
     "else?{Press}";
 
 char const gText_LivestockShop_AnimalSalePrefix[] =
+#ifdef BUGFIX
+    "Alright...{Press}\p"
+    "Then, I'll take it from\r\n";
+#else
     "Alright...{Press}\p"
     "I'll bring this one with\r\n";
+#endif
 
 char const gText_LivestockShop_AnimalDelivery[] =
+#ifdef BUGFIX
+    " Farm's barn.{Press}";
+#else
     "me now,then. Don't forget\r\n";
+#endif
 
+#ifndef BUGFIX
 char const gText_LivestockShop_AnimalDelivery_2[] =
     " to come tomorrow{Press}";
+#endif
