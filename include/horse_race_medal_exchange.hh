@@ -29,7 +29,8 @@ enum HorseRacePrizeId {
 
 enum {
     HORSE_RACE_PRIZE_MENU_COUNT = HORSE_RACE_PRIZE_ADAMANTITE + 1,
-    HORSE_RACE_PRIZE_VISIBLE_ROWS = 8
+    HORSE_RACE_PRIZE_VISIBLE_ROWS = 8,
+    HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS = 16,
 };
 
 // The prize name is an inline field in the original 20-byte catalog entry,
@@ -50,13 +51,13 @@ extern char const gText_HorseRace_PrizeExchangeLeaveConfirmation[];
 extern char const gText_HorseRace_PrizeExchangeInsufficientMedals[];
 // Both counters use the ten digits, three units and the medal balance caption.
 enum {
-    RACE_MEDAL_UNIT = 10,
-    RACE_ODDS_UNIT,
-    RACE_GOLD_UNIT,
-    RACE_BALANCE_TITLE,
-    RACE_BALANCE_X = 8,
-    RACE_MEDALS_X = 136,
-    RACE_BALANCE_SPRITES = (RACE_MEDALS_X - RACE_BALANCE_X) / 16,
+    HORSE_RACE_MEDAL_UNIT = 10,
+    HORSE_RACE_ODDS_UNIT,
+    HORSE_RACE_GOLD_UNIT,
+    HORSE_RACE_BALANCE_TITLE,
+    HORSE_RACE_BALANCE_X = 8,
+    HORSE_RACE_MEDALS_X = 136,
+    HORSE_RACE_BALANCE_SPRITES = (HORSE_RACE_MEDALS_X - HORSE_RACE_BALANCE_X) / 16,
 };
 
 extern u16 const gHorseRacePrizeExchangeCharacterCodes[];

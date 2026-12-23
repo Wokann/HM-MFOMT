@@ -69,6 +69,15 @@ extern char const gText_HorseRace_MedalExchangeExplanation[];
 // This ticket-rendering path reads one encoded glyph value at a time rather
 // than a normal NUL-terminated text byte stream.
 extern u16 const gHorseRaceTicketCharacterCodes[];
+
+enum HorseRaceTicketLayout {
+    HORSE_RACE_TICKET_NAME_TILE = 0x140,
+    HORSE_RACE_TICKET_TITLE_TILE = 0x200,
+};
+
+// The icon follows the digit, unit and balance glyphs in OBJ tile memory.
+#define HORSE_RACE_TICKET_ICON_INDEX (static_cast<i32>(ARRAY_COUNT(gHorseRaceTicketCharacterCodes)))
+
 extern char const gText_HorseRace_TicketPurchaseTitle[];
 extern char const gText_HorseRace_TicketPurchaseConfirm[];
 extern char const gText_HorseRace_TicketPurchaseMedalsToWin[];

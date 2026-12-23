@@ -97,14 +97,6 @@ static inline void AddFestivalSlot(FestivalSelectionAnimalSlots * list, u32 inde
     }
 }
 
-#if defined(LANGUAGE_JP)
-enum { CONDITION_WIDTH = 6, SEASON_WIDTH = 2, DIGIT_WIDTH = 2 };
-#elif defined(LANGUAGE_US)
-enum { CONDITION_WIDTH = 8, SEASON_WIDTH = 6, DIGIT_WIDTH = 1 };
-#endif
-
-enum { DIGIT_TILE = 160, NAME_TILE = 256, ROW_HEIGHT = 6, ROW_HEIGHT_PIXELS = ROW_HEIGHT * 8 };
-
 // The zero-length members keep these pointer slots addressable aggregates in agbcp.
 struct FestivalBlendSlot {
     HardwareBlendObject * object;
@@ -153,7 +145,7 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
         i32 buffer_mask = 3;
         entry->tiles = reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->TileData();
         {
-            i32 tile = (visible_index & buffer_mask) * NameTiles::TileCount + NAME_TILE;
+            i32 tile = (visible_index & buffer_mask) * NameTiles::TileCount + FESTIVAL_SELECTION_NAME_TILE;
             Fill2DGfxTilemapRect(&core->scroll->rows[row][3], static_cast<u16>(tile),
                 NameTiles::TileWidth, 2, 0, 32);
             entry->destination = BG_VRAM_TILES[tile];
@@ -246,17 +238,18 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
                 condition = animal->IsUnhappy() != 0;
 
             u16 const * label = labels + condition;
-            Fill2DGfxTilemapRect(condition_text, *label, CONDITION_WIDTH, 2, 0, 32);
+            Fill2DGfxTilemapRect(condition_text, *label, FESTIVAL_SELECTION_CONDITION_WIDTH, 2, 0, 32);
         }
         DrawMenuDecimal(
-            animal->GetAge() / 120, &core->scroll->rows[row][26], DIGIT_TILE, 0, 32);
+            animal->GetAge() / 120, &core->scroll->rows[row][26], FESTIVAL_SELECTION_DIGIT_TILE, 0, 32);
         Fill2DGfxTilemapRect(&core->scroll->rows[row][27], static_cast<u16>(age_tile), 2, 2, 0, 32);
         u32 total = animal->GetAge();
         GameDate birthday = core->save->clock.calendar.date - total;
-        Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][23 - SEASON_WIDTH],
-            static_cast<u16>(season_tile + birthday.GetSeason() * SEASON_WIDTH * 2), SEASON_WIDTH, 2, 0, 32);
+        Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][23 - FESTIVAL_SELECTION_SEASON_WIDTH],
+            static_cast<u16>(season_tile + birthday.GetSeason() * FESTIVAL_SELECTION_SEASON_WIDTH * 2),
+                FESTIVAL_SELECTION_SEASON_WIDTH, 2, 0, 32);
         DrawMenuDecimal(
-            birthday.GetDay() + 1, &core->scroll->rows[row + 2][26], DIGIT_TILE, 0, 32);
+            birthday.GetDay() + 1, &core->scroll->rows[row + 2][26], FESTIVAL_SELECTION_DIGIT_TILE, 0, 32);
         Fill2DGfxTilemapRect(
             &core->scroll->rows[row + 2][27], static_cast<u16>(day_tile), 2, 2, 0, 32);
     }
@@ -313,7 +306,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         // Keep the halfword at the start of the eight-byte display temporary.
         u8 reserved[6];
     } control;
-    u32 tiles[DIGIT_WIDTH * 2 * TILE_SIZE_4BPP / sizeof(u32)];
+    u32 tiles[FESTIVAL_SELECTION_DIGIT_WIDTH * 2 * TILE_SIZE_4BPP / sizeof(u32)];
     u16 condition_tiles[3];
 
     u32 names_offset = offsetof(FestivalAnimalSelectionCore, name_tiles);
@@ -348,12 +341,13 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
     for (i32 digit = 0; digit <= 9; ++digit) {
         u32 glyph = gAnimalStatusScreenDigitGlyphs[digit];
-        UiTextTileDimensions size(DIGIT_WIDTH, 2);
+        UiTextTileDimensions size(FESTIVAL_SELECTION_DIGIT_WIDTH, 2);
 #ifdef UNIFY_REGIONS
         memset(tiles, 0, sizeof(tiles));
 #endif
         DrawFestivalDigit(reinterpret_cast<u32 const &>(size), tiles, glyph, 0, 1);
-        CopyHardwareDma3(tiles, BG_VRAM_TILES[DIGIT_TILE + digit * DIGIT_WIDTH * 2], sizeof(tiles));
+        CopyHardwareDma3(tiles,
+            BG_VRAM_TILES[FESTIVAL_SELECTION_DIGIT_TILE + digit * FESTIVAL_SELECTION_DIGIT_WIDTH * 2], sizeof(tiles));
     }
     memset(condition_tiles, 0, sizeof(condition_tiles));
     // Retain the stack order for the three condition labels.
@@ -373,38 +367,38 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     core->healthy_label.Clear();
     core->healthy_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Healthy, 0, 1);
     QueueFestivalLabel<true>(GetHardwareDmaQueue(&core->state), core->healthy_label, condition_tiles[0]);
-    tile_offset = CONDITION_WIDTH * 2;
+    tile_offset = FESTIVAL_SELECTION_CONDITION_WIDTH * 2;
     condition_tiles[1] = tile_offset + 32;
     core->unhappy_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Unhappy, 0, 1);
     QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->unhappy_label, condition_tiles[1]);
-    tile_offset += CONDITION_WIDTH * 2;
+    tile_offset += FESTIVAL_SELECTION_CONDITION_WIDTH * 2;
     condition_tiles[2] = tile_offset + 32;
     core->sick_label.Clear();
     core->sick_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Sick, 0, 1);
     QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->sick_label, condition_tiles[2]);
-    tile_offset += CONDITION_WIDTH * 2;
+    tile_offset += FESTIVAL_SELECTION_CONDITION_WIDTH * 2;
     i32 season_tile = tile_offset + 32;
     core->spring_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Spring, 0, 1);
     QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->spring_label, season_tile);
-    tile_offset += SEASON_WIDTH * 2;
+    tile_offset += FESTIVAL_SELECTION_SEASON_WIDTH * 2;
     {
         i32 tile = tile_offset + 32;
         core->summer_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Summer, 0, 1);
         QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->summer_label, tile);
     }
-    tile_offset += SEASON_WIDTH * 2;
+    tile_offset += FESTIVAL_SELECTION_SEASON_WIDTH * 2;
     {
         i32 tile = tile_offset + 32;
         core->autumn_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Autumn, 0, 1);
         QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->autumn_label, tile);
     }
-    tile_offset += SEASON_WIDTH * 2;
+    tile_offset += FESTIVAL_SELECTION_SEASON_WIDTH * 2;
     {
         i32 tile = tile_offset + 32;
         core->winter_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Winter, 0, 1);
         QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->winter_label, tile);
     }
-    tile_offset += SEASON_WIDTH * 2;
+    tile_offset += FESTIVAL_SELECTION_SEASON_WIDTH * 2;
     // Keep the age and day tile offsets in their original spill slots.
     KeepFestivalTemporaries<234, false>();
     i32 age_tile = tile_offset + 32;
@@ -449,7 +443,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 Chicken * animal = core->save->farm.coop.GetChicken(slot);
                 if (animal) {
                     AddFestivalSlot(&core->animal_slots, index);
-                    row = chickens * ROW_HEIGHT + 2;
+                    row = chickens * FESTIVAL_SELECTION_ROW_HEIGHT + 2;
                     DrawFestivalRow<FESTIVAL_ANIMAL_CHICKEN>(core, animal, row, index, chickens,
                         condition_tiles, season_tile, age_tile, day_tile, winner_tile, heart_tile,
                         names_offset);
@@ -481,7 +475,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 Cow * animal = core->save->farm.barn.GetCow(slot);
                 if (animal) {
                     AddFestivalSlot(&core->animal_slots, index);
-                    row = cows * ROW_HEIGHT + 2;
+                    row = cows * FESTIVAL_SELECTION_ROW_HEIGHT + 2;
                     DrawFestivalRow<FESTIVAL_ANIMAL_COW>(core, animal, row, cows, cows, condition_tiles,
                         season_tile, age_tile, day_tile, winner_tile, heart_tile, names_offset);
                     cows++;
@@ -512,7 +506,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 Sheep * animal = core->save->farm.barn.GetSheep(slot);
                 if (animal) {
                     AddFestivalSlot(&core->animal_slots, index);
-                    row = sheep * ROW_HEIGHT + 2;
+                    row = sheep * FESTIVAL_SELECTION_ROW_HEIGHT + 2;
                     DrawFestivalRow<FESTIVAL_ANIMAL_SHEEP>(core, animal, row, sheep, sheep,
                         condition_tiles, season_tile, age_tile, day_tile, winner_tile, heart_tile,
                         names_offset);
@@ -534,7 +528,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         break;
     }
     }
-    SetScrollBottomLimit(core->scroll.Get(), (row + ROW_HEIGHT) * 8);
+    SetScrollBottomLimit(core->scroll.Get(), (row + FESTIVAL_SELECTION_ROW_HEIGHT) * 8);
     SetScrollPosition(core->scroll.Get(), core->scroll_position >> 4);
     core->up_arrow.x = 232;
     core->up_arrow.y = 8;
@@ -1053,7 +1047,8 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 u32 object_index;
                 FestivalSelectionRecords<FestivalSelectionPortraitRow, 16> * list;
                 for (row_index = 0;
-                     FestivalRowY(core->portrait_rows.storage, row_index) + ROW_HEIGHT_PIXELS < core->scroll_position;
+                     FestivalRowY(core->portrait_rows.storage, row_index)
+                         + FESTIVAL_SELECTION_ROW_HEIGHT_PIXELS < core->scroll_position;
                      ++row_index) {
                 }
                 object_index = 0;
@@ -1093,7 +1088,8 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             {
                 FestivalSelectionRecords<FestivalSelectionNameRow, 16> * list;
                 for (row_index = 0;
-                     FestivalRowY(core->name_rows.storage, row_index) + ROW_HEIGHT_PIXELS < core->scroll_position;
+                     FestivalRowY(core->name_rows.storage, row_index)
+                         + FESTIVAL_SELECTION_ROW_HEIGHT_PIXELS < core->scroll_position;
                      ++row_index) {
                 }
                 if (row_index < core->name_rows.count) {

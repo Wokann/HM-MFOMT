@@ -21,8 +21,6 @@
 #include "gbaio.h"
 #include <new>
 
-enum { HORSE_RACE_PRIZE_ROW_HEIGHT = 16 };
-
 HorseRaceMedalExchangeCore::HorseRaceMedalExchangeCore(GameStateSaveImage * image)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image),
       talk_window_mode(0),
@@ -137,12 +135,12 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
             break;
         case 5:
             scroll_y -= 4;
-            if ((scroll_y & (HORSE_RACE_PRIZE_ROW_HEIGHT - 1)) == 0)
+            if ((scroll_y & (HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS - 1)) == 0)
                 phase = 1;
             break;
         case 6:
             scroll_y += 4;
-            if ((scroll_y & (HORSE_RACE_PRIZE_ROW_HEIGHT - 1)) == 0)
+            if ((scroll_y & (HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS - 1)) == 0)
                 phase = 1;
             break;
         case 7:
@@ -427,16 +425,18 @@ void BuildHorseRacePrizeGlyphs(HorseRaceMedalExchangeCore * core)
     core->glyph_count = 0;
     for (i32 row = 0; row < static_cast<i32>(ARRAY_COUNT(core->menu_prize_ids)); ++row)
     {
-        i32 y = row * HORSE_RACE_PRIZE_ROW_HEIGHT;
+        i32 y = row * HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS;
         i32 scroll_offset = core->scroll_y;
         scroll_offset -= 32;
         y -= scroll_offset;
         AppendHorseRacePrizeNumber(core, 144, y, 3,
-            gHorseRacePrizeCatalog[core->menu_prize_ids[row]].medal_cost, 4, RACE_MEDAL_UNIT);
+            gHorseRacePrizeCatalog[core->menu_prize_ids[row]].medal_cost, 4, HORSE_RACE_MEDAL_UNIT);
     }
-    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes)) - RACE_BALANCE_TITLE; ++index)
-        AppendHorseRacePrizeGlyph(core, 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8), 4, index + RACE_BALANCE_TITLE, 1);
-    AppendHorseRacePrizeNumber(core, RACE_MEDALS_X, 4, 1, core->medals, 5, RACE_MEDAL_UNIT);
+    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes))
+        - HORSE_RACE_BALANCE_TITLE; ++index)
+        AppendHorseRacePrizeGlyph(core, 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8),
+            4, index + HORSE_RACE_BALANCE_TITLE, 1);
+    AppendHorseRacePrizeNumber(core, HORSE_RACE_MEDALS_X, 4, 1, core->medals, 5, HORSE_RACE_MEDAL_UNIT);
 }
 
 void AppendHorseRacePrizeNumber(HorseRaceMedalExchangeCore * core, i32 x, i32 y,
@@ -508,8 +508,8 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         group = core->cursor.resource.GetGroupData();
         parameters = core->cursor.parameters;
         parameters.x = 12;
-        parameters.y = core->selection * HORSE_RACE_PRIZE_ROW_HEIGHT -
-            static_cast<i16>(core->first_visible_row * HORSE_RACE_PRIZE_ROW_HEIGHT - 40);
+        parameters.y = core->selection * HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS -
+            static_cast<i16>(core->first_visible_row * HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS - 40);
         parameters.tile_offset = core->cursor_tiles.GetTileIndex();
         parameters.palette_offset = core->cursor_palette.GetIndex();
         parameters.priority = 2;
@@ -533,7 +533,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         DrawIndexedResourceSprites(sprites, group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     if (core->scroll_y <= (HORSE_RACE_PRIZE_MENU_COUNT - HORSE_RACE_PRIZE_VISIBLE_ROWS) *
-            HORSE_RACE_PRIZE_ROW_HEIGHT - 1)
+            HORSE_RACE_PRIZE_ROW_HEIGHT_PIXELS - 1)
     {
         UpdateIndexedResourceHandle(&core->down_arrow.resource);
         group = core->down_arrow.resource.GetGroupData();
