@@ -656,20 +656,12 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-#if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseSharedInn1FOr2FMothersDeathAnniversaryFirstConversation);
-#elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn1FMothersDeathAnniversaryFirstConversation);
-#endif
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-#if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseSharedInn1FOr2FMothersDeathAnniversaryRepeatConversation);
-#elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn1FMothersDeathAnniversaryRepeatConversation);
-#endif
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation);
                                     }
                                 }
                                 else
@@ -793,19 +785,15 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
 #if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseSharedInn1FOr2FMothersDeathAnniversaryFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation);
 #elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn1FMothersDeathAnniversaryFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation_2);
 #endif
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-#if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseSharedInn1FOr2FMothersDeathAnniversaryRepeatConversation);
-#elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn1FMothersDeathAnniversaryRepeatConversation);
-#endif
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation);
                                     }
                                 }
                                 else
@@ -1018,18 +1006,18 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
 #if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseSharedInn1FOr2FMothersDeathAnniversaryFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation);
 #elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FMothersDeathAnniversaryFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2);
 #endif
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
 #if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseSharedInn1FOr2FMothersDeathAnniversaryRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation);
 #elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FMothersDeathAnniversaryRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation_2);
 #endif
                                     }
                                 }
@@ -1054,19 +1042,15 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-#if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseSharedInn1FOr2FMothersDeathAnniversaryFirstConversation);
-#elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FMothersDeathAnniversaryFirstConversation);
-#endif
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
 #if defined(REGION_JP)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseSharedInn1FOr2FMothersDeathAnniversaryRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation);
 #elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FMothersDeathAnniversaryRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation_2);
 #endif
                                     }
                                 }

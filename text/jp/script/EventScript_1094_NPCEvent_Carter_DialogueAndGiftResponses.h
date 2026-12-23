@@ -340,14 +340,14 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAft
     "クリフはあなたと結婚してから\r\n"
     "ますます元気になりましたよ。{Press}";
 
-const char gText_NPCEvent_Carter_DialogueAndGiftResponses_SharedChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation[] =
+const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation[] =
     "クリフをすくったのは、あなた\r\n"
     "なのです。{Press}\p"
     "わたしは、人間の力ってすごい\r\n"
     "なぁとここに来てから、思うよ\r\n"
     "うになりました。{Press}";
 
-const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentNonSpouseFirstConversation[] =
+const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentFirstConversation[] =
     "クリフは果樹園の事が決まって\r\n"
     "から、元気になりました。{Press}\p"
     "あなたのおかげですね。{Press}";

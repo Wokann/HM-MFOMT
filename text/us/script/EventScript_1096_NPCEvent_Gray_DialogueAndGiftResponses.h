@@ -103,7 +103,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseCosmeticGift
     "I guess I'll send it to my\r\n"
     "mom or something.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticOrPerfumeGiftResponse[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse[] =
     "That's very nice! \r\n"
     "I think I'll send it to \r\n"
     "my mom. {Press}";

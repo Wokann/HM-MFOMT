@@ -586,11 +586,7 @@ void EventScript_1083_NPCEvent_Basil_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                         ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation);
                                         SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
-#if defined(REGION_JP)
                                         ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation);
-#elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_SharedBasilHouse2FSunnyOrRainyRepeatConversation);
-#endif
                                     }
                                     else
                                     {
@@ -608,7 +604,7 @@ void EventScript_1083_NPCEvent_Basil_DialogueAndGiftResponses(void)
 #if defined(REGION_JP)
                                         ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversation);
 #elif defined(REGION_US)
-                                        ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_SharedBasilHouse2FSunnyOrRainyRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation);
 #endif
                                     }
                                     else

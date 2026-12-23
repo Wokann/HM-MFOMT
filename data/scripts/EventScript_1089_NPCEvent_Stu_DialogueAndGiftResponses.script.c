@@ -650,12 +650,12 @@ void EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseOutsideMorningOrAfternoonFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
-                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseOutsideMorningOrAfternoonRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightRepeatConversation);
                                     }
                                 }
                             }

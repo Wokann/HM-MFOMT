@@ -110,7 +110,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseCosmeticGift
     "せっかくだし母さんにでも\r\n"
     "送ろうかな。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticOrPerfumeGiftResponse[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse[] =
     "おっ、いいもの持ってるな。\r\n"
     "俺にくれるのか？{Press}\p"
     "母さんにでも、\r\n"

@@ -868,7 +868,7 @@ void EventScript_1062_NPCEvent_Popuri_DialogueAndGiftResponses(void)
 #if defined(REGION_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
 #elif defined(REGION_US)
-                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship000To099FirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2);
 #endif
                                                 }
                                                 else
@@ -902,7 +902,7 @@ void EventScript_1062_NPCEvent_Popuri_DialogueAndGiftResponses(void)
 #if defined(REGION_JP)
                                                             ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
 #elif defined(REGION_US)
-                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2);
 #endif
                                                         }
                                                         else

@@ -138,10 +138,10 @@ const char gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMonday
     "I can't play house all\r\n"
     "week long, you know?{Press}";
 
-const char gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseOutsideMorningOrAfternoonFirstConversation[] =
+const char gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightFirstConversation[] =
     "Good evening, Sister.{Press}";
 
-const char gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseOutsideMorningOrAfternoonRepeatConversation[] =
+const char gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightRepeatConversation[] =
     "It's my bed time...{Press}\p"
     "If I stay up longer, the\r\n"
     "monsters will come to get\r\n"

@@ -121,12 +121,12 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightDeclineRespons
     "if you're already busy,\r\n"
     "I understand...I guess...{Press}";
 
-const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn1FMothersDeathAnniversaryFirstConversation[] =
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "Welcome, {Player}.{Press}\p"
     "We close at 5, so I'll\r\n"
     "see you then.{Press}";
 
-const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn1FMothersDeathAnniversaryRepeatConversation[] =
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation[] =
     "Today is my mother's...\r\n"
     "My dad always takes\r\n"
     "today off, you see.{Press}";
@@ -187,12 +187,12 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship2
     "I think maybe he's doesn't\r\n"
     "like being tied down...{Press}";
 
-const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn1FMothersDeathAnniversaryFirstConversation[] =
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation_2[] =
     "It's hard to take care of\r\n"
     "things when my dad isn't \r\n"
     "here. {Press}";
 
-const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn1FMothersDeathAnniversaryRepeatConversation[] =
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation[] =
     "This is the day my \r\n"
     "mother died. {Press}\p"
     "I don't remember her at \r\n"
@@ -304,11 +304,11 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoom
     "from you and get up \r\n"
     "earlier myself!...{Press}";
 
-const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FMothersDeathAnniversaryFirstConversation[] =
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2[] =
     "Welcome.\r\n"
     "We close at 5, remember.{Press}";
 
-const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FMothersDeathAnniversaryRepeatConversation[] =
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation_2[] =
     "Today is my mom's...\r\n"
     "Anyway, my dad is taking \r\n"
     "the day off, today.{Press}";
@@ -321,12 +321,12 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularRe
     "Yes, Cliff is still\r\n"
     "staying here at the Inn.{Press}";
 
-const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FMothersDeathAnniversaryFirstConversation[] =
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "I can barely cope without\r\n"
     "my dad here!\r\n"
     "We close at 5 sharp!{Press}";
 
-const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FMothersDeathAnniversaryRepeatConversation[] =
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation_2[] =
     "Today is the anniversary\r\n"
     "of my mother's death. {Press}\p"
     "I don't remember her at all\r\n"

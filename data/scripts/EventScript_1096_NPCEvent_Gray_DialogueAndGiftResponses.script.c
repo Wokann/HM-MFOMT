@@ -538,7 +538,7 @@ void EventScript_1096_NPCEvent_Gray_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticOrPerfumeGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse);
                         }
                         break;
                     case NPC_INTERACTION_PERFUME:
@@ -550,7 +550,7 @@ void EventScript_1096_NPCEvent_Gray_DialogueAndGiftResponses(void)
                         else
                         {
 #if defined(REGION_JP)
-                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticOrPerfumeGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse);
 #endif

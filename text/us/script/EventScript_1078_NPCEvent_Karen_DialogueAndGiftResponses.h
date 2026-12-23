@@ -258,7 +258,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship2
     "Ha ha! Just kidding!\r\n"
     "Bet I had you fooled, huh?{Press}";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonConversation[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation_2[] =
     "I was afraid it might\r\n"
     "rain today...{Press}";
 
@@ -294,7 +294,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseInnRepeat
     "could dissolve our troubles\r\n"
     "and just drink them away?{Press}";
 
-const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseForestRainyConversation[] =
+const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation[] =
     "Looks like it's started\r\n"
     "raining.{Press}";
 

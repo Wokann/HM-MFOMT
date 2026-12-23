@@ -10988,13 +10988,13 @@ script_symbols
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseRickBeforeChildbirthFirstConversation,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseRickBeforeChildbirthRepeatConversation,
         #if defined(REGION_US)
-            gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship000To099FirstConversation,
+            gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2,
         #endif
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship000To099RepeatConversation,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199FirstConversation,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199RepeatConversation,
         #if defined(REGION_US)
-            gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusFirstConversation,
+            gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2,
         #endif
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusRepeatConversation,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPoultryFarmFriendship000To099FirstConversation,
@@ -12546,7 +12546,7 @@ script_symbols
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship250OrMoreFirstConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship250OrMoreRepeatConversation,
         #if defined(REGION_US)
-            gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonConversation,
+            gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation_2,
         #elif defined(REGION_JP)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnyNorthSideTownRepeatConversation,
             gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownMorningConversation,
@@ -12561,7 +12561,7 @@ script_symbols
         gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseInnFirstConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseInnRepeatConversation,
         #if defined(REGION_US)
-            gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseForestRainyConversation,
+            gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation,
         #endif
         gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseGotzHouseFirstConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseGotzHouseRepeatConversation,
@@ -12703,13 +12703,8 @@ script_symbols
         gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightDeclineChoice,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightAcceptanceResponse,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightDeclineResponse,
-        #if defined(REGION_US)
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn1FMothersDeathAnniversaryFirstConversation,
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn1FMothersDeathAnniversaryRepeatConversation,
-        #elif defined(REGION_JP)
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseSharedInn1FOr2FMothersDeathAnniversaryFirstConversation,
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseSharedInn1FOr2FMothersDeathAnniversaryRepeatConversation,
-        #endif
+        gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation,
+        gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0To24FirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0To24RepeatConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship25To49FirstConversation,
@@ -12722,13 +12717,12 @@ script_symbols
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship150To199RepeatConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreRepeatConversation,
-        #if defined(REGION_US)
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn1FMothersDeathAnniversaryFirstConversation,
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn1FMothersDeathAnniversaryRepeatConversation,
-        #elif defined(REGION_JP)
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseSharedInn1FOr2FMothersDeathAnniversaryFirstConversation,
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseSharedInn1FOr2FMothersDeathAnniversaryRepeatConversation,
+        #if defined(REGION_JP)
+            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation,
+        #elif defined(REGION_US)
+            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation_2,
         #endif
+        gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowFriendshipFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowFriendshipRepeatConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnMediumFriendshipFirstConversation,
@@ -12760,14 +12754,14 @@ script_symbols
         gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoomFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoomRepeatConversation,
         #if defined(REGION_US)
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FMothersDeathAnniversaryFirstConversation,
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FMothersDeathAnniversaryRepeatConversation,
+            gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2,
+            gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation_2,
         #endif
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularRepeatConversation,
         #if defined(REGION_US)
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FMothersDeathAnniversaryFirstConversation,
-            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FMothersDeathAnniversaryRepeatConversation,
+            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation,
+            gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation_2,
         #endif
         gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FLateMorningFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FLateMorningRepeatConversation,
@@ -12845,11 +12839,7 @@ script_symbols
         gText_NPCEvent_Basil_DialogueAndGiftResponses_GrapeHarvestJobDoNotTellChoice,
         gText_NPCEvent_Basil_DialogueAndGiftResponses_GrapeHarvestJobDeclinesInvitation,
         gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation,
-        #if defined(REGION_US)
-            gText_NPCEvent_Basil_DialogueAndGiftResponses_SharedBasilHouse2FSunnyOrRainyRepeatConversation,
-        #elif defined(REGION_JP)
-            gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation,
-        #endif
+        gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation,
         gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyHighFriendshipConversation,
         gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyFirstConversation,
         #if defined(REGION_JP)
@@ -13380,8 +13370,8 @@ script_symbols
         gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonNonSunnyNonMondayOrWednesdayRepeatConversation,
         gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMondayOrWednesdayFirstConversation,
         gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMondayOrWednesdayRepeatConversation,
-        gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseOutsideMorningOrAfternoonFirstConversation,
-        gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseOutsideMorningOrAfternoonRepeatConversation,
+        gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightFirstConversation,
+        gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightRepeatConversation,
         gText_NPCEvent_Stu_DialogueAndGiftResponses_NorthSideTownFirstConversation,
         gText_NPCEvent_Stu_DialogueAndGiftResponses_NorthSideTownRepeatConversation,
     },
@@ -13594,13 +13584,13 @@ script_symbols
         gText_NPCEvent_Harris_DialogueAndGiftResponses_GameCubeLinkMurreyReportPart1,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_GameCubeLinkMurreyReportPart2,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstConversation,
-        gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorAfter18OrGotzHouseFriendshipAbove100RepeatConversation,
+        gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyFirstConversation,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyRepeatConversation,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100RepeatConversation,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation,
-        gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100RepeatConversation,
+        gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendshipAbove100RepeatConversation,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseFirstConversation,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseRepeatConversation,
         gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation,
@@ -13663,8 +13653,8 @@ script_symbols
         gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffLeavesFirstConversation,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffLeavesRepeatConversation,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentPlayerSpouseFirstConversation,
-        gText_NPCEvent_Carter_DialogueAndGiftResponses_SharedChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation,
-        gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentNonSpouseFirstConversation,
+        gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation,
+        gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentFirstConversation,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentFirstConversation,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentRepeatConversation,
         gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningTuesdayFirstConversation,
@@ -13900,7 +13890,7 @@ script_symbols
         gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse,
-        gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticOrPerfumeGiftResponse,
+        gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse,
         #if defined(REGION_US)
             gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse,

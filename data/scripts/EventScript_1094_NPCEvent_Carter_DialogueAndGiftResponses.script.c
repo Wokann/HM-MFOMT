@@ -718,7 +718,7 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SharedChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -726,12 +726,12 @@ void EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentNonSpouseFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SharedChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation);
                                                     }
                                                 }
                                             }

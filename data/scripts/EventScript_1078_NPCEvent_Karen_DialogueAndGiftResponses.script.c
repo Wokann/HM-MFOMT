@@ -996,7 +996,7 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
 #if defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation);
 #elif defined(REGION_US)
-                                            ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation_2);
 #endif
                                             break;
                                         }
@@ -1055,11 +1055,7 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             break;
                         case MAP_FOREST:
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
-#if defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation);
-#elif defined(REGION_US)
-                            ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseForestRainyConversation);
-#endif
                             break;
                         case MAP_GOTZ_HOUSE:
                             if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)

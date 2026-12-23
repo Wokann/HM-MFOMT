@@ -243,7 +243,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseRickBefore
     "You can control my\r\n"
     "brother.{Press}";
 
-const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship000To099FirstConversation[] =
+const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2[] =
     "Hi, {Player}.\r\n"
     "How are you doing?{Press}";
 
@@ -261,7 +261,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "I think your husband is\r\n"
     "waiting for you.{Press}";
 
-const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusFirstConversation[] =
+const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2[] =
     "How is farm life treating\r\n"
     "you, {Player}?{Press}";
 

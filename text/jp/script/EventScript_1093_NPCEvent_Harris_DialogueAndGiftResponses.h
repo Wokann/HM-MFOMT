@@ -107,7 +107,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstCon
     "わりです。何事もなくてよかっ\r\n"
     "たです。{Press}";
 
-const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorAfter18OrGotzHouseFriendshipAbove100RepeatConversation[] =
+const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation[] =
     "さぁ、{Player}さんも\r\n"
     "はやく帰って下さい。夜には野\r\n"
     "犬などが出て来ますから。{Press}";
@@ -138,7 +138,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18S
     "なんて、\r\n"
     "そんなわけないですね。{Press}";
 
-const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100RepeatConversation[] =
+const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendshipAbove100RepeatConversation[] =
     "さぁてと、今日も１日がんばる\r\n"
     "ぞ！{Press}";
 

@@ -340,14 +340,14 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAft
     "cheerful since he married\r\n"
     "you.{Press}";
 
-const char gText_NPCEvent_Carter_DialogueAndGiftResponses_SharedChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation[] =
+const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation[] =
     "You were the one who saved\r\n"
     "Cliff.{Press}\p"
     "Lately, I've been thinking\r\n"
     "the power of humans to\r\n"
     "help others is immense.{Press}";
 
-const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentNonSpouseFirstConversation[] =
+const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentFirstConversation[] =
     "Cliff is doing so much\r\n"
     "better.{Press}\p"
     "It's all thanks to you.{Press}";

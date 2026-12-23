@@ -583,7 +583,7 @@ void EventScript_1093_NPCEvent_Harris_DialogueAndGiftResponses(void)
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                                    ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorAfter18OrGotzHouseFriendshipAbove100RepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation);
                                 }
                             }
                             else
@@ -626,7 +626,7 @@ void EventScript_1093_NPCEvent_Harris_DialogueAndGiftResponses(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                                            ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100RepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendshipAbove100RepeatConversation);
                                         }
                                     }
                                 }
@@ -680,7 +680,7 @@ void EventScript_1093_NPCEvent_Harris_DialogueAndGiftResponses(void)
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                                    ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorAfter18OrGotzHouseFriendshipAbove100RepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation);
                                 }
                             }
                             break;

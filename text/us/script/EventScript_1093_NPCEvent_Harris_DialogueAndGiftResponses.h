@@ -107,7 +107,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstCon
     "day. It's a good sign\r\n"
     "that I'm not busy.{Press}";
 
-const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorAfter18OrGotzHouseFriendshipAbove100RepeatConversation[] =
+const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation[] =
     "You go home now,\r\n"
     "{Player}. Wild dogs\r\n"
     "come out at night.{Press}";
@@ -138,7 +138,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18S
     "There can't be.\r\n"
     "In a town like this...{Press}";
 
-const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100RepeatConversation[] =
+const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendshipAbove100RepeatConversation[] =
     "Another day of hard work!\r\n"
     "I feel great!{Press}";
 
