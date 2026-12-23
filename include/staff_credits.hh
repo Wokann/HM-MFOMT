@@ -24,6 +24,26 @@ extern char const * const gStaffCreditsLines[];
 #include "smart_ptr.hh"
 #pragma interface "staff_credits.hh"
 
+enum
+{
+    CREDITS_TEXT_COLUMNS = 28,
+    CREDITS_TEXT_LINES = 16,
+    CREDITS_TEXT_FIRST_TILE = 96,
+    CREDITS_TEXT_TILE_BASE = (2 << 12) | CREDITS_TEXT_FIRST_TILE,
+    CREDITS_BLANK_LINES = 2,
+    CREDITS_CLEAR_LINES = 9,
+    CREDITS_FIRST_SCROLL_LINE = CREDITS_BLANK_LINES + CREDITS_CLEAR_LINES,
+};
+
+// Stage each scroll reset in the same halfword as the background controls.
+#define RESET_CREDITS_SCROLL(state, halfword, layer, axis) \
+    { \
+        u16 & offset = GetHardwareDisplayState(state)->registers.background_scroll[layer][axis]; \
+        u16 & value = (halfword); \
+        value = 0; \
+        offset = value; \
+    }
+
 struct StaffCreditsCore;
 
 struct StaffCreditsScene : AScene {
@@ -39,7 +59,7 @@ struct StaffCreditsCore : HardwareContext {
     SceneTransitionOwner Run();
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_1;
-    UiTextTileBuffer<28> text_buffer;
+    UiTextTileBuffer<CREDITS_TEXT_COLUMNS> text_buffer;
     u16 picture_scroll_y;
     u16 text_scroll_y;
     u16 previous_text_row_y;

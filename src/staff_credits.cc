@@ -128,14 +128,6 @@ SceneTransitionOwner StaffCreditsCore::Run()
     return SceneTransitionOwner();
 }
 
-enum
-{
-    CREDITS_TEXT_COLUMNS = 28,
-    CREDITS_TEXT_LINES = 16,
-    CREDITS_TEXT_FIRST_TILE = 96,
-    CREDITS_TEXT_TILE_BASE = (2 << 12) | CREDITS_TEXT_FIRST_TILE,
-};
-
 extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 {
     HardwareCoreState * const * const state_slot = &core->state;
@@ -147,22 +139,12 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
     } work;
     u16 tile;
 
-#define RESET_CREDITS_SCROLL(layer, axis) \
-    { \
-        u16 & offset = GetHardwareDisplayState(state_slot)->registers.background_scroll[layer][axis]; \
-        u16 & value = work.display_value; \
-        value = 0; \
-        offset = value; \
-    }
-
-    RESET_CREDITS_SCROLL(1, 0);
-    RESET_CREDITS_SCROLL(1, 1);
-    RESET_CREDITS_SCROLL(2, 0);
-    RESET_CREDITS_SCROLL(2, 1);
-    RESET_CREDITS_SCROLL(3, 0);
-    RESET_CREDITS_SCROLL(3, 1);
-
-#undef RESET_CREDITS_SCROLL
+    RESET_CREDITS_SCROLL(state_slot, work.display_value, 1, 0);
+    RESET_CREDITS_SCROLL(state_slot, work.display_value, 1, 1);
+    RESET_CREDITS_SCROLL(state_slot, work.display_value, 2, 0);
+    RESET_CREDITS_SCROLL(state_slot, work.display_value, 2, 1);
+    RESET_CREDITS_SCROLL(state_slot, work.display_value, 3, 0);
+    RESET_CREDITS_SCROLL(state_slot, work.display_value, 3, 1);
 
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[3][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
@@ -230,20 +212,21 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 
 extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)
 {
-    typedef UiTextTileBuffer<28> TextBuffer;
+    typedef UiTextTileBuffer<CREDITS_TEXT_COLUMNS> TextBuffer;
     typedef u32 TextTileRow[TextBuffer::TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
-    FillHardwareDma3(0, &BG_CHAR_BLOCKS[0][96 * TILE_SIZE_4BPP],
-        2 * sizeof(TextTileRow));
-    for (i32 row = 0; row < 9; ++row) {
+    FillHardwareDma3(0, &BG_CHAR_BLOCKS[0][CREDITS_TEXT_FIRST_TILE * TILE_SIZE_4BPP],
+        CREDITS_BLANK_LINES * sizeof(TextTileRow));
+    for (i32 row = 0; row < CREDITS_CLEAR_LINES; ++row) {
         core->text_buffer.Clear();
         CopyHardwareDma3(core->text_buffer.TileData(),
-            BG_VRAM_TILES[208 + row * TextBuffer::TileCount], sizeof(TextTileRow));
+            BG_VRAM_TILES[CREDITS_TEXT_FIRST_TILE + (CREDITS_BLANK_LINES + row) * TextBuffer::TileCount],
+            sizeof(TextTileRow));
     }
 }
 
 extern "C" void DrawStaffCreditsText(StaffCreditsCore * core)
 {
-    u32 tile_row = (core->text_row_index + 11) & 15;
+    u32 tile_row = (core->text_row_index + CREDITS_FIRST_SCROLL_LINE) & (CREDITS_TEXT_LINES - 1);
     char centered[33];
     core->text_buffer.Clear();
     if (core->has_more_credit_rows) {
@@ -255,7 +238,7 @@ extern "C" void DrawStaffCreditsText(StaffCreditsCore * core)
             while (core->lines[core->text_row_index][length])
                 ++length;
             if (length > 0) {
-                i32 start = (28 - length) >> 1;
+                i32 start = (CREDITS_TEXT_COLUMNS - length) >> 1;
                 for (i32 i = 0; i < length; ++i)
                     centered[start + i] = core->lines[core->text_row_index][i];
             }
