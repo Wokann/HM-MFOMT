@@ -53,7 +53,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
         if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
             return 0;
         if (season == SEASON_SPRING && day == DAY_14) {
-            if (save.npcs.GetBachelor(ENTITY_CLIFF)->GetLove() >= LOVE_HEART_PURPLE_MIN)
+            if (save.npcs.GetMarriageCandidate(ENTITY_CLIFF)->GetLove() >= LOVE_HEART_PURPLE_MIN)
                 return 6;
             if (weekday == DAY_OF_WEEK_SATURDAY)
                 return 3;
@@ -72,7 +72,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
     }
     if (save.event_state.told_cliff_about_grape_harvest_job) {
         if (season == SEASON_SPRING && day == DAY_14) {
-            if (save.npcs.GetBachelor(ENTITY_CLIFF)->GetLove() >= LOVE_HEART_PURPLE_MIN)
+            if (save.npcs.GetMarriageCandidate(ENTITY_CLIFF)->GetLove() >= LOVE_HEART_PURPLE_MIN)
                 return 6;
             if (weekday == DAY_OF_WEEK_SATURDAY)
                 return 3;
@@ -85,7 +85,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
         return 2;
     }
     if (season == SEASON_SPRING && day == DAY_14) {
-        if (save.npcs.GetBachelor(ENTITY_CLIFF)->GetLove() >= LOVE_HEART_PURPLE_MIN)
+        if (save.npcs.GetMarriageCandidate(ENTITY_CLIFF)->GetLove() >= LOVE_HEART_PURPLE_MIN)
             return 6;
     }
     return 1;

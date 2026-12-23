@@ -1,5 +1,5 @@
 #include "constants/entities.h"
-#include "bachelor_marriage_candidate_data.hh"
+#include "marriage_candidate_data.hh"
 
 u32 const gMarriageCandidateCharacterIds[] = {
     ENTITY_RICK,

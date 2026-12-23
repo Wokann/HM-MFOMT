@@ -1,5 +1,5 @@
-#ifndef BACHELOR_HH
-#define BACHELOR_HH
+#ifndef MARRIAGE_CANDIDATE_HH
+#define MARRIAGE_CANDIDATE_HH
 
 #include "prelude.h"
 
@@ -10,11 +10,11 @@ extern u8 const gCliffLoveThresholds[];
 extern u8 const gKaiLoveThresholds[];
 extern u8 const gDoctorLoveThresholds[];
 extern u8 const gGrayLoveThresholds[];
-extern u8 const gBachelorAverageFriendshipLoveThresholds[];
+extern u8 const gAverageFriendshipLoveThresholds[];
 
-struct Bachelor : public Npc
+struct MarriageCandidate : public Npc
 {
-    Bachelor(ActorLocation const & location);
+    MarriageCandidate(ActorLocation const & location);
 
     u32 GetLove() const;
     u32 GetPlayerEventCount() const;
@@ -38,4 +38,4 @@ struct Bachelor : public Npc
     /* +17 */ u32 unk_17_4 : 3;
 };
 
-#endif // BACHELOR_HH
+#endif // MARRIAGE_CANDIDATE_HH

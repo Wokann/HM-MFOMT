@@ -1051,7 +1051,7 @@ int ScriptEngine::OnCall(int id)
     case ScriptCall::GetMarriageCandidateLove: {
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
-        Bachelor * character = engine->save->npcs.GetBachelor(character_id);
+        MarriageCandidate * character = engine->save->npcs.GetMarriageCandidate(character_id);
         i32 result = 0;
         if (character != nullptr)
             result = character->GetLove();
@@ -1063,7 +1063,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
-        Bachelor * character = engine->save->npcs.GetBachelor(character_id);
+        MarriageCandidate * character = engine->save->npcs.GetMarriageCandidate(character_id);
         if (character != nullptr)
             character->AddLove(amount);
         break;
@@ -1073,7 +1073,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
-        Bachelor * character = engine->save->npcs.GetBachelor(character_id);
+        MarriageCandidate * character = engine->save->npcs.GetMarriageCandidate(character_id);
         if (character != nullptr)
             character->SetLove(amount);
         break;
@@ -3229,7 +3229,7 @@ int ScriptEngine::OnCall(int id)
 
 extern "C" u32 GetScriptDaysSinceFinalRomanceEvent(ScriptEngine * engine, u32 character_id, bool rival)
 {
-    Bachelor * candidate = engine->save->npcs.GetBachelor(character_id);
+    MarriageCandidate * candidate = engine->save->npcs.GetMarriageCandidate(character_id);
     if (candidate == nullptr)
         return 0;
     if (!rival)
@@ -3247,7 +3247,7 @@ extern "C" u32 GetScriptRomanceEventProgress(ScriptEngine * engine, u16 event_id
 {
     if (engine->save->event_state.IsActiveRomanceEvent(event_id))
         return 1;
-    Bachelor * candidate = engine->save->npcs.GetBachelor(character_id);
+    MarriageCandidate * candidate = engine->save->npcs.GetMarriageCandidate(character_id);
     if (candidate == nullptr)
         return 0;
     u32 count = !rival ? candidate->GetPlayerEventCount() : candidate->GetRivalEventCount();
@@ -3279,7 +3279,7 @@ extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
 {
     GameStateSaveImage * save = engine->save;
     GameEventState * events = &save->event_state;
-    Bachelor * candidate = save->npcs.GetBachelor(character_id);
+    MarriageCandidate * candidate = save->npcs.GetMarriageCandidate(character_id);
     if (candidate == nullptr)
         return;
     switch (mode) {

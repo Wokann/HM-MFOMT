@@ -158,7 +158,7 @@ u32 GetFarmDegreePeopleScore(FarmDegree const * degree)
                     + degree->game->npcs.GetHarvestSpriteByCharacterId(id)->GetTaskExp(HarvestSprite::TASK_WATER)
                     + degree->game->npcs.GetHarvestSpriteByCharacterId(id)->GetTaskExp(HarvestSprite::TASK_ANIMALS)) * 10;
         }
-        Bachelor const * bachelor = degree->game->npcs.GetBachelor(id);
+        MarriageCandidate const * bachelor = degree->game->npcs.GetMarriageCandidate(id);
         if (bachelor != nullptr) {
             u32 love = bachelor->GetLove();
             if (love > highest_love)

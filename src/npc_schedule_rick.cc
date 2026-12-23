@@ -58,7 +58,7 @@ extern "C" u32 SelectRickSchedule(GameStateSaveImage const * context)
         return 4;
     }
     if (season == SEASON_SPRING && day == DAY_14) {
-        if (save.npcs.GetBachelor(ENTITY_RICK)->GetLove() >= LOVE_HEART_PURPLE_MIN)
+        if (save.npcs.GetMarriageCandidate(ENTITY_RICK)->GetLove() >= LOVE_HEART_PURPLE_MIN)
             return 5;
         if (weekday == DAY_OF_WEEK_TUESDAY)
             return 3;

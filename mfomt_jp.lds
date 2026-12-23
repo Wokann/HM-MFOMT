@@ -215,7 +215,7 @@ SECTIONS
         src/fishing_results_data.o(.text);
         src/mine_floor.o(.text);
         src/npc.o(.text);
-        src/bachelor.o(.text);
+        src/marriage_candidate.o(.text);
         src/harvest_sprite.o(.text);
         src/child.o(.text);
         src/gotz.o(.text);
@@ -629,7 +629,7 @@ SECTIONS
         src/mine_floor_items.o(.rodata);
         src/harvest_sprite.o(.rodata);
         src/character_names_empty.o(.rodata);
-        src/bachelor.o(.rodata);
+        src/marriage_candidate.o(.rodata);
         src/npc_collection.o(.rodata);
         src/field_item_records.o(.rodata);
         src/scene_calendar_core.o(.rodata);
@@ -646,7 +646,7 @@ SECTIONS
         src/scene_sprite.o(.rodata);
         src/world_map.o(.rodata);
         src/world_saved_map.o(.rodata);
-        src/bachelor_marriage_candidate_data.o(.rodata);
+        src/marriage_candidate_data.o(.rodata);
         src/saved_map_graphics.o(.rodata);
         src/world_sprite_effects.o(.rodata);
         src/world_runtime.o(.rodata);

@@ -61,7 +61,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
             return 6;
         }
         if (season == SEASON_SPRING && day == DAY_14) {
-            if (save.npcs.GetBachelor(ENTITY_DOCTOR)->GetLove() >= LOVE_HEART_PURPLE_MIN)
+            if (save.npcs.GetMarriageCandidate(ENTITY_DOCTOR)->GetLove() >= LOVE_HEART_PURPLE_MIN)
                 return 1;
             if (weekday == DAY_OF_WEEK_WEDNESDAY)
                 return 12;

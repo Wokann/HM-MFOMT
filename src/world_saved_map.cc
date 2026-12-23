@@ -13,7 +13,7 @@
 #include "calendar.hh"
 #include "map_terrain.hh"
 #include "world_saved_map.hh"
-#include "bachelor_marriage_candidate_data.hh"
+#include "marriage_candidate_data.hh"
 #include "map_patch_flags.hh"
 #include "compression.hh"
 #include "game_state.hh"
@@ -1297,7 +1297,7 @@ bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map)
     u32 candidates[8];
     memcpy(candidates, gMarriageCandidateCharacterIds, sizeof(candidates));
     for (u32 index = 0; index < ARRAY_COUNT(candidates); ++index) {
-        Bachelor const * candidate = npcs.GetBachelor(candidates[index]);
+        MarriageCandidate const * candidate = npcs.GetMarriageCandidate(candidates[index]);
         if (candidate && candidate->GetLove() >= LOVE_HEART_ORANGE_MIN
             && candidate->GetRivalEventCount() <= 3)
             return true;

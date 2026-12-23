@@ -1,5 +1,5 @@
-#ifndef BACHELOR_MARRIAGE_CANDIDATE_DATA_HH
-#define BACHELOR_MARRIAGE_CANDIDATE_DATA_HH
+#ifndef MARRIAGE_CANDIDATE_DATA_HH
+#define MARRIAGE_CANDIDATE_DATA_HH
 
 #include "prelude.h"
 
@@ -7,4 +7,4 @@
 // this fixed order.
 extern u32 const gMarriageCandidateCharacterIds[];
 
-#endif // BACHELOR_MARRIAGE_CANDIDATE_DATA_HH
+#endif // MARRIAGE_CANDIDATE_DATA_HH

@@ -1,4 +1,4 @@
-#include "bachelor.hh"
+#include "marriage_candidate.hh"
 
 #include <stdlib.h> // rand
 
@@ -23,11 +23,11 @@ u8 const gGrayLoveThresholds[] = {
     0x0F, 0x19, 0x23, 0x2D, 0x37,
 };
 
-u8 const gBachelorAverageFriendshipLoveThresholds[] = {
+u8 const gAverageFriendshipLoveThresholds[] = {
     0x5A, 0x82, 0xAA, 0xD2, 0xFA,
 };
 
-Bachelor::Bachelor(ActorLocation const & location)
+MarriageCandidate::MarriageCandidate(ActorLocation const & location)
     : Npc(location)
 {
     love = 0;
@@ -38,37 +38,37 @@ Bachelor::Bachelor(ActorLocation const & location)
     unk_17_4 = 0;
 }
 
-u32 Bachelor::GetLove() const
+u32 MarriageCandidate::GetLove() const
 {
     return love;
 }
 
-u32 Bachelor::GetPlayerEventCount() const
+u32 MarriageCandidate::GetPlayerEventCount() const
 {
     return player_events;
 }
 
-u32 Bachelor::GetDaysSincePlayerEvent_bugged() const
+u32 MarriageCandidate::GetDaysSincePlayerEvent_bugged() const
 {
     return days_since_rival_event;
 }
 
-u32 Bachelor::GetRivalEventCount() const
+u32 MarriageCandidate::GetRivalEventCount() const
 {
     return rival_events;
 }
 
-u32 Bachelor::GetDaysSinceRivalEvent() const
+u32 MarriageCandidate::GetDaysSinceRivalEvent() const
 {
     return days_since_rival_event;
 }
 
-u32 Bachelor::method_0809E4BC() const
+u32 MarriageCandidate::method_0809E4BC() const
 {
     return unk_17_4;
 }
 
-void Bachelor::AddLove(int amount)
+void MarriageCandidate::AddLove(int amount)
 {
     u32 total = love + amount;
 
@@ -81,17 +81,17 @@ void Bachelor::AddLove(int amount)
     love = total;
 }
 
-void Bachelor::SubtractLove(int amount)
+void MarriageCandidate::SubtractLove(int amount)
 {
     AddLove(-amount);
 }
 
-void Bachelor::SetLove(int amount)
+void MarriageCandidate::SetLove(int amount)
 {
     love = amount;
 }
 
-void Bachelor::PlayerEventUpdate()
+void MarriageCandidate::PlayerEventUpdate()
 {
     if (player_events < 6)
     {
@@ -100,7 +100,7 @@ void Bachelor::PlayerEventUpdate()
     }
 }
 
-void Bachelor::RivalEventUpdate()
+void MarriageCandidate::RivalEventUpdate()
 {
     if (rival_events < 5)
     {
@@ -109,7 +109,7 @@ void Bachelor::RivalEventUpdate()
     }
 }
 
-void Bachelor::method_0809E550()
+void MarriageCandidate::method_0809E550()
 {
     if (unk_17_4 < 5)
     {
@@ -117,7 +117,7 @@ void Bachelor::method_0809E550()
     }
 }
 
-void Bachelor::DayUpdate(bool decay_love, u32 arg_01)
+void MarriageCandidate::DayUpdate(bool decay_love, u32 arg_01)
 {
     if (HasBeenSpokenToToday())
         AddLove(200);

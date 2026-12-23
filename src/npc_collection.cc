@@ -270,7 +270,7 @@ Npc const * NpcCollection::GetNpc(u32 character_id) const
     }
 }
 
-Bachelor const * NpcCollection::GetBachelor(u32 character_id) const
+MarriageCandidate const * NpcCollection::GetMarriageCandidate(u32 character_id) const
 {
     switch (character_id) {
     default: return nullptr;
@@ -523,7 +523,7 @@ Npc * NpcCollection::GetNpc(u32 character_id)
     }
 }
 
-Bachelor * NpcCollection::GetBachelor(u32 character_id)
+MarriageCandidate * NpcCollection::GetMarriageCandidate(u32 character_id)
 {
     switch (character_id) {
     default: return nullptr;
@@ -771,7 +771,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
         }
         u32 average = friendship / count;
         while (average_friendship_bonus_stage <= 4
-            && average >= gBachelorAverageFriendshipLoveThresholds[average_friendship_bonus_stage]) {
+            && average >= gAverageFriendshipLoveThresholds[average_friendship_bonus_stage]) {
             if (!married || spouse == ENTITY_RICK) rick.AddLove(2500);
             if (!married || spouse == ENTITY_CLIFF) cliff.AddLove(2500);
             if (!married || spouse == ENTITY_DOCTOR) doctor.AddLove(2500);
@@ -852,7 +852,7 @@ void NpcCollection::ApplyDroppedItemFriendshipPenalty(Location const & location,
             case ENTITY_WON:
             case ENTITY_GOURMET:
             case ENTITY_KAPPA:
-                GetBachelor(id)->SubtractLove(200);
+                GetMarriageCandidate(id)->SubtractLove(200);
                 break;
             }
         }

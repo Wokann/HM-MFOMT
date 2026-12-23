@@ -45,7 +45,7 @@ extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
         return 8;
     }
     if (season == SEASON_SPRING && day == DAY_14) {
-        if (save.npcs.GetBachelor(ENTITY_GRAY)->GetLove() >= LOVE_HEART_PURPLE_MIN)
+        if (save.npcs.GetMarriageCandidate(ENTITY_GRAY)->GetLove() >= LOVE_HEART_PURPLE_MIN)
             return 10;
         if (count != 0) {
             if (weekday == DAY_OF_WEEK_MONDAY)

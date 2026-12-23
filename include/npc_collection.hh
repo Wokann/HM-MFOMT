@@ -2,7 +2,7 @@
 #define NPC_COLLECTION_HH
 
 #include "constants/calendar.h"
-#include "bachelor.hh"
+#include "marriage_candidate.hh"
 #include "child.hh"
 #include "gotz.hh"
 #include "harvest_sprite.hh"
@@ -95,8 +95,8 @@ struct NpcCollection
     HarvestSprite const * GetHarvestSpriteByCharacterId(u32 character_id) const;
     HarvestSprite * GetHarvestSpriteByCharacterId(u32 character_id);
     ActorLocation GetNpcLocation(u32 character_id) const;
-    Bachelor const * GetBachelor(u32 character_id) const;
-    Bachelor * GetBachelor(u32 character_id);
+    MarriageCandidate const * GetMarriageCandidate(u32 character_id) const;
+    MarriageCandidate * GetMarriageCandidate(u32 character_id);
     HarvestSprite * GetHarvestSpriteByIndex(u32 index);
     HarvestSprite const * GetHarvestSpriteByIndex(u32 index) const;
 
@@ -149,12 +149,12 @@ struct NpcCollection
     /* +02C */ WeddingDate wedding_date;
     /* +030 */ NpcCollectionLocations locations;
     /* +070 */ Npc lillia;
-    /* +084 */ Bachelor rick;
+    /* +084 */ MarriageCandidate rick;
     /* +09C */ Npc popuri;
     /* +0B0 */ Npc barley;
     /* +0C4 */ Npc may;
     /* +0D8 */ Saibara saibara;
-    /* +0F0 */ Bachelor gray;
+    /* +0F0 */ MarriageCandidate gray;
     /* +108 */ Npc duke;
     /* +11C */ Npc manna;
     /* +130 */ Npc basil;
@@ -167,19 +167,19 @@ struct NpcCollection
     /* +1BC */ Npc jeff;
     /* +1D0 */ Npc sasha;
     /* +1E4 */ Npc karen;
-    /* +1F8 */ Bachelor doctor;
+    /* +1F8 */ MarriageCandidate doctor;
     /* +210 */ Npc elli;
     /* +224 */ Npc carter;
-    /* +238 */ Bachelor cliff;
+    /* +238 */ MarriageCandidate cliff;
     /* +250 */ Npc doug;
     /* +264 */ Npc ann;
-    /* +278 */ Bachelor kai;
+    /* +278 */ MarriageCandidate kai;
     /* +290 */ Gotz gotz;
     /* +2A8 */ Npc zack;
-    /* +2BC */ Bachelor won;
-    /* +2D4 */ Bachelor gourmet;
+    /* +2BC */ MarriageCandidate won;
+    /* +2D4 */ MarriageCandidate gourmet;
     /* +2EC */ Npc harvest_goddess;
-    /* +300 */ Bachelor kappa;
+    /* +300 */ MarriageCandidate kappa;
     /* +318 */ Van van;
     /* +330 */ Npc lou;
     /* +344 */ HarvestSprite staid;
