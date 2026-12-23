@@ -54,7 +54,8 @@ GRAPHICS_C_OBJECTS := $(BUILD_DIR)/src/farm_map_graphics.o $(BUILD_DIR)/src/map_
     $(BUILD_DIR)/graphics/others/font/font_data.o $(BUILD_DIR)/graphics/others/font/special_glyphs.o \
     $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 ifeq ($(REGION_DIR),jp)
-GRAPHICS_C_OBJECTS += $(BUILD_DIR)/src/opening_map_graphics.jp.o $(BUILD_DIR)/src/graphics_extend.jp.o $(BUILD_DIR)/src/player_outfit_palettes.jp.o $(BUILD_DIR)/src/player_fatigue_palettes.jp.o
+GRAPHICS_C_OBJECTS += $(BUILD_DIR)/src/opening_map_graphics.jp.o $(BUILD_DIR)/src/graphics_extend.jp.o \
+    $(BUILD_DIR)/src/player_outfit_palettes.jp.o $(BUILD_DIR)/src/player_fatigue_palettes.jp.o
 endif
 GRAPHICS_C_DEPS := $(GRAPHICS_C_OBJECTS:.o=.d)
 GRAPHICS_CC_OBJECTS := $(BUILD_DIR)/src/field_render_farm_house_data.o \
@@ -100,7 +101,7 @@ HORSE_RACE_BG_DIR := graphics/others/festival_horse_race_background
 $(HORSE_RACE_BG_DIR)/festival_horse_race_background_tiles.4bpp: GFX_TILE_COUNT := 358
 $(HORSE_RACE_BG_DIR)/festival_horse_race_background_palettes.gbapal: GFX_PALETTE_COLORS := 176
 
-# The last BMP row can contain tiles outside the farmhouse fixture.
+# The last BMP row can contain padding beyond the festival tiles.
 ROSE_SQUARE_FESTIVAL_DIR := graphics/maps/rose_square
 $(ROSE_SQUARE_FESTIVAL_DIR)/contest_reception_tiles.4bpp: GFX_TILE_COUNT := 64
 $(addprefix $(ROSE_SQUARE_FESTIVAL_DIR)/,$(addsuffix _tiles.4bpp,cooking_festival new_years_eve_noodles rice_cake_festival)): GFX_TILE_COUNT := 63
@@ -147,17 +148,14 @@ graphics/archives/object_icons/object_icon_tiles_00.4bpp: GFX_TILE_COUNT := 116
 graphics/archives/object_icons/object_icon_tiles_01.4bpp: GFX_TILE_COUNT := 181
 graphics/archives/object_icons/object_icon_tiles_02.4bpp: GFX_TILE_COUNT := 76
 graphics/archives/object_icons/object_icon_tiles_03.4bpp: GFX_TILE_COUNT := 68
-graphics/archives/object_icons/object_icon_tiles_04.4bpp: GFX_TILE_COUNT := 72
 graphics/archives/object_icons/object_icon_tiles_05.4bpp: GFX_TILE_COUNT := 92
 graphics/archives/object_icons/object_icon_tiles_06.4bpp: GFX_TILE_COUNT := 80
 graphics/archives/object_icons/object_icon_tiles_07.4bpp: GFX_TILE_COUNT := 84
-graphics/archives/object_icons/object_icon_tiles_08.4bpp: GFX_TILE_COUNT := 96
 graphics/archives/object_icons/object_icon_tiles_09.4bpp: GFX_TILE_COUNT := 68
 graphics/archives/object_icons/object_icon_tiles_10.4bpp: GFX_TILE_COUNT := 74
 graphics/archives/object_icons/object_icon_tiles_11.4bpp: GFX_TILE_COUNT := 64
 graphics/archives/object_icons/object_icon_tiles_12.4bpp: GFX_TILE_COUNT := 108
 graphics/archives/object_icons/object_icon_tiles_13.4bpp: GFX_TILE_COUNT := 303
-graphics/archives/object_icons/object_icon_tiles_14.4bpp: GFX_TILE_COUNT := 96
 graphics/archives/object_icons/object_icon_tiles_15.4bpp: GFX_TILE_COUNT := 74
 graphics/archives/television/television_program_tiles_00.4bpp: GFX_TILE_COUNT := 224
 graphics/archives/television/television_program_tiles_01.4bpp: GFX_TILE_COUNT := 256
