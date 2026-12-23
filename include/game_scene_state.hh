@@ -187,6 +187,11 @@ struct GameSceneWorldOwner {
 // Other fields are typed only where native construction or use proves them.
 #pragma interface "game_scene_state.hh"
 struct GameSceneState {
+    enum {
+        VISIBLE_DISPLAY_FLAGS = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON
+                              | DISPCNT_BG3_ON | DISPCNT_OBJ_ON,
+    };
+
     GameStateSaveImage * GetSave() const { return save; }
     inline GameSceneState(GameScene * owner, GameStateSaveImage * image,
         GameSceneResumeRequest const & request);

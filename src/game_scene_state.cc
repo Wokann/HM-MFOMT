@@ -200,21 +200,6 @@ static inline HardwareLinkedList * SceneCommands(GameSceneState * state)
     return &state->links;
 }
 
-// Allocate the return scene, reserve the owner, then copy the resume request.
-// A helper returning the owner moves its slot past the three-word request.
-// Install the constructed pointer before passing the owner to the menu.
-#define PREPARE_GAME_RETURN(owner, resume_kind) \
-    Request request(resume_kind); \
-    void * storage = ::operator new(sizeof(ReturnToGameScene)); \
-    GameStateSaveImage * image = state->save; \
-    SceneTransitionOwner owner(SceneTransitionOwner::Pending); \
-    { \
-        Request copy; \
-        copy = request; \
-        ReturnToGameScene * scene = new (InPlace, storage) ReturnToGameScene(image, &copy); \
-        owner.value = scene; \
-    }
-
 SceneTransitionOwner RunGameSceneState(GameSceneState * state)
 {
     HardwareInputState input(30, 4);
@@ -227,15 +212,11 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
     control = control | static_cast<u16>(DISPCNT_FORCED_BLANK + zero);
     CommitSceneDisplay(state, display);
 
-    enum {
-        VisibleDisplayFlags = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON
-                            | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON
-    };
     {
         HardwareDisplayRegisterValue value;
         u16 * target = &value.value;
         u16 * staged = SceneHalfword(value.value);
-        *target = VisibleDisplayFlags;
+        *target = GameSceneState::VISIBLE_DISPLAY_FLAGS;
         state->display.registers.control.dispcnt = *staged;
         *target = BLDCNT_TGT1_ALL;
         u16 & blend = state->display.registers.blend.control;
@@ -529,7 +510,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         }
         case 3:
             if (!IsScreenFading(state->screen_blend.Get())) {
-                PREPARE_GAME_RETURN(next, Request::RESUME_FIELD);
+                PREPARE_GAME_RETURN(next, state->save, Request::RESUME_FIELD);
                 state->pending_transition = new FarmStatusScreenTransition(next, state->save, 1);
                 return state->pending_transition;
             }
@@ -543,7 +524,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         }
         case 5:
             if (!IsScreenFading(state->screen_blend.Get())) {
-                PREPARE_GAME_RETURN(next, Request::RESUME_FIELD);
+                PREPARE_GAME_RETURN(next, state->save, Request::RESUME_FIELD);
                 state->pending_transition = new FarmMapScreenTransition(state->save, next);
                 return state->pending_transition;
             }
@@ -576,21 +557,21 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     case 1: {
                         state->screen_blend->End(0x889, 1, 1);
                         state->script_state = 11;
-                        PREPARE_GAME_RETURN(next, Request::RESUME_HELP_MENU);
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new FarmingTutorialTransition(next, FARMING_TUTORIAL_CROPS);
                         break;
                     }
                     case 2: {
                         state->screen_blend->End(0x889, 1, 1);
                         state->script_state = 11;
-                        PREPARE_GAME_RETURN(next, Request::RESUME_HELP_MENU);
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new FarmingTutorialTransition(next, FARMING_TUTORIAL_ANIMALS);
                         break;
                     }
                     case 3: {
                         state->screen_blend->End(0x889, 1, 1);
                         state->script_state = 11;
-                        PREPARE_GAME_RETURN(next, Request::RESUME_HELP_MENU);
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new ReferencePageTransition(next, state->save, REFERENCE_PAGE_USEFUL_CONTROLS);
                         break;
                     }
@@ -628,7 +609,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     u32 help = 0;
                     switch (state->pause_menu_selector->GetSelection()) {
                     case 0: {
-                        PREPARE_GAME_RETURN(next, Request::RESUME_CLOCK_MENU);
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_CLOCK_MENU);
                         state->pending_transition = new ClockTransition(state->save, next);
                         break;
                     }
@@ -639,22 +620,22 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                         break;
                     }
                     case 3: {
-                        PREPARE_GAME_RETURN(next, Request::RESUME_FARM_MAP_MENU);
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_FARM_MAP_MENU);
                         state->pending_transition = new FarmMapScreenTransition(state->save, next);
                         break;
                     }
                     case 4: {
-                        PREPARE_GAME_RETURN(next, Request::RESUME_FARM_STATUS_MENU);
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_FARM_STATUS_MENU);
                         state->pending_transition = new FarmStatusScreenTransition(next, state->save, 0);
                         break;
                     }
                     case 5: {
-                        PREPARE_GAME_RETURN(next, Request::RESUME_RECORDS_MENU);
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_RECORDS_MENU);
                         state->pending_transition = new RecordsScreenTransition(next, state->save);
                         break;
                     }
                     case 1: {
-                        PREPARE_GAME_RETURN(next, Request::RESUME_RUCKSACK_MENU);
+                        PREPARE_GAME_RETURN(next, state->save, Request::RESUME_RUCKSACK_MENU);
                         state->pending_transition = new RucksackMenuTransition(next, state->save);
                         break;
                     }
@@ -956,8 +937,6 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         UpdateGameSceneHardwareFrame(state, &sprites);
     }
 }
-
-#undef PREPARE_GAME_RETURN
 
 GameSceneState::~GameSceneState()
 {
