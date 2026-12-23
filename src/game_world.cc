@@ -549,7 +549,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
                 fireplace_animation_pending = 0;
                 fireplace_sprite->SetAnimation(1);
             }
-            switch (static_cast<i32>(vfunc_14()) - MAP_POULTRY_FARM_HOUSE_1F) {
+            switch (static_cast<i32>(GetCurrentMapId()) - MAP_POULTRY_FARM_HOUSE_1F) {
             case MAP_FARMHOUSE - MAP_POULTRY_FARM_HOUSE_1F:
                 fireplace_sprite->Draw(sprites, 48 - GetCameraX(), 48 - GetCameraY(),
                     WorldSpritePriorities(3), 0x1FFFFFF);
@@ -587,7 +587,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
             }
         }
         if (winter_and_fireplace_sprites[0].Get()) {
-            switch (static_cast<i32>(vfunc_14())) {
+            switch (static_cast<i32>(GetCurrentMapId())) {
             case MAP_SOUTH_SIDE_TOWN:
                 winter_and_fireplace_sprites[0]->Draw(sprites, 556 - GetCameraX(), 134 - GetCameraY(),
                     WorldSpritePriorities(1), 0x1FFFFFF);
@@ -616,7 +616,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
         if (television) {
             television->UpdateAnimation();
             u32 level = save->farm.farm_house.GetUpgradeLevel();
-            switch (static_cast<i32>(vfunc_14())) {
+            switch (static_cast<i32>(GetCurrentMapId())) {
             case MAP_FARMHOUSE:
                 television_sprite->Draw(sprites, gFarmHouseUpgradeDrawPositions[level].x * 8 - GetCameraX(),
                     gFarmHouseUpgradeDrawPositions[level].y * 8 - GetCameraY(),
@@ -630,7 +630,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
             }
         }
 
-        if (vase_sprite.Get() && vfunc_14() == MAP_FARMHOUSE) {
+        if (vase_sprite.Get() && GetCurrentMapId() == MAP_FARMHOUSE) {
             switch (save->farm.farm_house.GetUpgradeLevel()) {
             case 0:
                 vase_sprite->Draw(sprites, 160 - GetCameraX(), 48 - GetCameraY(),
@@ -679,7 +679,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
         u32 icon_count = ARRAY_COUNT(event_icon_sprites.slots);
         for (u32 i = 0; i < icon_count; ++i) {
             GameSceneEventIconRecord & icon = script->event_icon_records[i];
-            if (icon.State() == 1 && icon.location.map == vfunc_14()) {
+            if (icon.State() == 1 && icon.location.map == GetCurrentMapId()) {
                 i32 x = icon.location.GetX();
                 i32 y = icon.location.y;
                 u32 layer = icon.layer;
@@ -757,7 +757,7 @@ void GameSceneWorld::ChangeMap(Location const & location, bool update_audio)
             {
                 AEntity * current_entity = *entity;
                 if (current_entity)
-                    current_entity->vfunc_14();
+                    current_entity->ReleaseVisualController();
                 entity++;
             } while (entity != entity_end);
     }
@@ -810,7 +810,7 @@ void GameSceneWorld::ChangeMap(Location const & location, bool update_audio)
         if (icon_state == 1)
         {
             u32 icon_map = entry->location.map;
-            if (icon_map == vfunc_14())
+            if (icon_map == GetCurrentMapId())
             {
                 SmartPtr<GameSceneGroupSprite> * slot = &event_icon_sprites[icon_index];
                 // Keep the destination live across construction of the new icon.
@@ -869,7 +869,7 @@ void GameSceneWorld::ChangeMap(Location const & location, bool update_audio)
             {
                 AEntity * current_entity = *entity;
                 if (current_entity)
-                    current_entity->vfunc_10();
+                    current_entity->RefreshVisualController();
                 entity++;
             } while (entity != entity_end);
     }
@@ -1489,7 +1489,7 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
     AEntity ** finish = data.entities;
     std::advance(finish, entity_id);
     *finish = entity;
-    entity->vfunc_10();
+    entity->RefreshVisualController();
 }
 
 
@@ -1554,7 +1554,7 @@ u32 GameSceneWorld::ClaimSpritePaletteResource(i32 kind)
     }
 
     u32 first = 6;
-    switch (this->vfunc_14()) {
+    switch (this->GetCurrentMapId()) {
     case MAP_FARM:
         switch (kind) {
         case 9:
@@ -2050,7 +2050,7 @@ u32 GameSceneWorld::DigFarmSoil(Location const & location)
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(*this, location, hit)) {
         result = hit.plot->TillSoil(this->save->clock.weather_today == WEATHER_SUNNY);
-        if (this->vfunc_14() == location.GetMap()) {
+        if (this->GetCurrentMapId() == location.GetMap()) {
             GameSceneWorldMap * map = this->data.map.value;
             FieldPlotRenderData const * render_data =
                 this->save->farm.field.PlotRenderDataAt(hit.column, hit.row);
@@ -2102,7 +2102,7 @@ bool GameSceneWorld::DigMineSoil(Location const & location, u32 & item_code)
         if (type == MINE_CELL_SOIL)
             was_soil = true;
         item_code = mine.DigSoil(hit.column, hit.row, *save);
-        if (vfunc_14() == location.GetMap()) {
+        if (GetCurrentMapId() == location.GetMap()) {
             GameSceneWorldMap * map = data.map.value;
             u32 type = mine.GetCellType(hit.column, hit.row);
             u16 const * tilemap = mine.GetCellTilemap(hit.column, hit.row);
@@ -2118,7 +2118,7 @@ void GameSceneWorld::CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon
     GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
     GameSceneEventIconRecord & record = records[slot];
     record.state = 1;
-    record.location.map = vfunc_14();
+    record.location.map = GetCurrentMapId();
     record.location.x = x;
     record.location.y = y;
     record.layer = layer;
@@ -2137,7 +2137,7 @@ void GameSceneWorld::RemoveEventIcon(i32 slot)
 EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power)
 {
     u32 result = FIELD_HAMMER_NO_EFFECT;
-    if (world.vfunc_14() == MAP_FARM) {
+    if (world.GetCurrentMapId() == MAP_FARM) {
         u32 tile_x = column * 2 + 34;
         u32 tile_y = row * 2 + 22;
         bool handled = false;
@@ -2201,7 +2201,7 @@ EC bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 p
     } else {
         result = ApplyHammerToFarmPlot(world, left, top, power);
     }
-    if (world.vfunc_14() == MAP_FARM) {
+    if (world.GetCurrentMapId() == MAP_FARM) {
         switch (result) {
         case FIELD_HAMMER_BREAK_STONE:
             SpawnWorldSpriteEffect(world.data.sprite_effects.Get(),
@@ -2269,7 +2269,7 @@ bool GameSceneWorld::BreakMineRock(Location const & location, u32 & item_code)
         MineFloorState & mine = save->mine_floor;
         bool was_rock = mine.GetCellType(hit.column, hit.row) == MINE_CELL_ROCK;
         item_code = mine.BreakRock(hit.column, hit.row, *save);
-        if (vfunc_14() == location.GetMap()) {
+        if (GetCurrentMapId() == location.GetMap()) {
             GameSceneWorldMap * map = data.map.value;
             u32 type = mine.GetCellType(hit.column, hit.row);
             u16 const * tilemap = mine.GetCellTilemap(hit.column, hit.row);
@@ -2322,7 +2322,7 @@ EC u32 ApplyAxeToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 power
 {
     FieldPlot & plot = world.save->farm.field.PlotAt(column, row);
     u32 result = plot.HitWithAxe(power);
-    if (world.vfunc_14() == MAP_FARM) {
+    if (world.GetCurrentMapId() == MAP_FARM) {
         GameSceneWorldMap * map = world.data.map.value;
         FieldPlotRenderData const * render_data =
             world.save->farm.field.PlotRenderDataAt(column, row);
@@ -2346,7 +2346,7 @@ EC bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 powe
     } else {
         result = ApplyAxeToFarmPlot(world, left, top, power);
     }
-    if (world.vfunc_14() == MAP_FARM) {
+    if (world.GetCurrentMapId() == MAP_FARM) {
         switch (result) {
         case FIELD_AXE_CUT_BRANCH:
             world.save->farm.AddStoredLumber(1);
@@ -2491,9 +2491,9 @@ bool GameSceneWorld::UseSickleAtLocation(Location const & location)
         case FIELD_SICKLE_HARVEST_FODDER:
             save->farm.barn.AddStoredBushels(1);
         case FIELD_SICKLE_CLEAR_VEGETATION:
-            if (vfunc_14() == MAP_FARM)
+            if (GetCurrentMapId() == MAP_FARM)
                 SpawnWorldSpriteEffect(data.sprite_effects.Get(), hit.tile_x * 8 + 8, hit.tile_y * 8 + 16, WORLD_SPRITE_EFFECT_CUT_VEGETATION);
-            if (vfunc_14() == location.GetMap()) {
+            if (GetCurrentMapId() == location.GetMap()) {
                 Farm & farm = save->farm;
                 i32 column = hit.column;
                 i32 row = hit.row;
@@ -2525,7 +2525,7 @@ u32 GameSceneWorld::WaterFarmSoil(Location const & location)
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
         u32 result = hit.plot->WaterSoil();
-        if (world.vfunc_14() == location.GetMap()) {
+        if (world.GetCurrentMapId() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
                 world.save->farm.field.PlotRenderDataAt(hit.column, hit.row);
@@ -2543,7 +2543,7 @@ void GameSceneWorld::SowSeedsAt(Location const & location, i32 crop)
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
         hit.plot->PlantSeeds(crop);
-        if (world.vfunc_14() == location.GetMap()) {
+        if (world.GetCurrentMapId() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
                 world.save->farm.field.PlotRenderDataAt(hit.column, hit.row);
@@ -2558,7 +2558,7 @@ void GameSceneWorld::vfunc_E0(Location const & location, RucksackItem & output)
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
         output = hit.plot->PickUpContents();
-        if (world.vfunc_14() == location.GetMap()) {
+        if (world.GetCurrentMapId() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
                 world.save->farm.field.PlotRenderDataAt(hit.column, hit.row);
@@ -2594,7 +2594,7 @@ void GameSceneWorld::PlaceFarmPlotArticle(Location const & location, Article con
     GameSceneFarmPlotLocation hit;
     if (TryGetFarmPlotAtLocation(world, location, hit)) {
         hit.plot->PlaceArticle(article);
-        if (world.vfunc_14() == location.GetMap()) {
+        if (world.GetCurrentMapId() == location.GetMap()) {
             GameSceneWorldMap * map = world.data.map.value;
             FieldPlotRenderData const * render_data =
                 world.save->farm.field.PlotRenderDataAt(hit.column, hit.row);
@@ -2669,7 +2669,7 @@ u32 GameSceneWorld::GetDefaultAudioSequence()
         return AUDIO_AMBIENCE_STORM;
 
     RecordPlayer * record_player = world.save->farm.farm_house.GetRecordPlayer();
-    u32 map = world.vfunc_14();
+    u32 map = world.GetCurrentMapId();
     if (map >= MAP_SPRING_MINE_FLOOR_0 && map <= MAP_LAKE_MINE_FLOOR_255)
         map = MAP_FARM;
     switch (map) {
@@ -2725,7 +2725,7 @@ GameSceneSongPlayerPool & GameSceneWorld::GetSongPlayerPool()
 EC void UpdateWorldBackgroundAudio(GameSceneWorld & world)
 {
     GameSceneBgmSettings settings;
-    i32 map = world.vfunc_14();
+    i32 map = world.GetCurrentMapId();
     if ((map >= MAP_SPRING_MINE_FLOOR_0 && map <= MAP_LAKE_MINE_FLOOR_255)
         || map == MAP_LAKE_MINE_ENTRANCE) {
         i32 floor;
@@ -2974,7 +2974,7 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
         i32 const selected = best_column + Farm::FIELD_WIDTH * best_row;
         field[selected].CutWithSickle();
 
-        if (vfunc_14() == MAP_FARM) {
+        if (GetCurrentMapId() == MAP_FARM) {
             i32 width = Farm::FIELD_WIDTH;
             tile_x = best_column * 2 + 34;
             u32 first_tile_y = best_row * 2 + 20;
@@ -3510,7 +3510,7 @@ void GameSceneWorld::AdvanceClockTo(GameTime const & time)
         {
             // This zero step preserves the cursor register across the virtual call.
             u32 const adjustment = static_cast<u16>(target_time_bits + (end - cursor)) >> 16;
-            entity->vfunc_14();
+            entity->ReleaseVisualController();
             cursor += adjustment;
         }
     }
@@ -3560,7 +3560,7 @@ void GameSceneWorld::AdvanceClockTo(GameTime const & time)
     {
         AEntity * entity = *cursor;
         if (entity)
-            entity->vfunc_10();
+            entity->RefreshVisualController();
     }
 
     if (restore_suspension)
@@ -3654,7 +3654,7 @@ void RefreshWorldFireplaceSprite(GameSceneWorld & world)
     world.fireplace_animation_pending = 0;
     world.fireplace_sprite = nullptr;
     u32 animation = 0;
-    switch (static_cast<i32>(world.vfunc_14())) {
+    switch (static_cast<i32>(world.GetCurrentMapId())) {
     case MAP_FARMHOUSE:
         if (world.save->farm.farm_house.GetUpgradeLevel() != 2)
             return;
@@ -3679,7 +3679,7 @@ void RefreshWorldFireplaceSprite(GameSceneWorld & world)
 
 void RefreshWorldBeachHouseSprite(GameSceneWorld & world)
 {
-    if (world.vfunc_14() == MAP_BEACH_HOUSE) {
+    if (world.GetCurrentMapId() == MAP_BEACH_HOUSE) {
         u32 hour = world.save->clock.calendar.time.clock_hour;
         if (hour <= 3) {
             world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 3,
@@ -3711,7 +3711,7 @@ static inline IndexedResourceGroupResult ReadWorldVaseResourceGroup(
 
 void RefreshWorldVase(GameSceneWorld & world)
 {
-    if (world.vfunc_14() == MAP_FARMHOUSE) {
+    if (world.GetCurrentMapId() == MAP_FARMHOUSE) {
         u32 article_id = world.save->farm.farm_house.GetVaseArticleId();
         if (article_id != ITEM_ARTICLE_NONE) {
             Article article(article_id);
@@ -3746,7 +3746,7 @@ void GameSceneWorld::LightFireplaceAtLocation(i32 map)
     default:
         return;
     }
-    if (vfunc_14() == map) {
+    if (GetCurrentMapId() == map) {
         fireplace_animation_pending = 1;
         fireplace_sprite = new GameSceneIndexedSprite(GetFireplaceSpriteArchive(), 2, this,
             2, 0x1B, false);
@@ -3763,7 +3763,7 @@ EC void RefreshWorldHillSeasonalSprites(GameSceneWorld & world)
 {
     world.hill_seasonal_sprites[0] = nullptr;
     world.hill_seasonal_sprites[1] = nullptr;
-    if (world.vfunc_14() == MAP_MOTHERS_HILL_MIDDLE) {
+    if (world.GetCurrentMapId() == MAP_MOTHERS_HILL_MIDDLE) {
         u32 season = GetCalendarEffectiveSeason(world.save->clock.calendar);
         if (season != SEASON_WINTER) {
             world.hill_seasonal_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 0,
@@ -3783,7 +3783,7 @@ EC void RefreshWorldWinterAndFireplaceSprites(GameSceneWorld & world)
 {
     world.winter_and_fireplace_sprites[0] = nullptr;
     world.winter_and_fireplace_sprites[1] = nullptr;
-    switch (static_cast<i32>(world.vfunc_14())) {
+    switch (static_cast<i32>(world.GetCurrentMapId())) {
     case MAP_SOUTH_SIDE_TOWN:
         if (world.save->town_cottage_fireplace_lit) {
             world.winter_and_fireplace_sprites[1] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,

@@ -81,7 +81,7 @@ struct AActorEntity : public AEntity
     virtual void Update(EntityUpdateContext const & context);
     virtual void UpdateWhileSuspended(EntityUpdateContext const & context);
 
-    /* vt+34 */ virtual u32 vfunc_34();
+    /* vt+34 */ virtual u32 GetInteractionScriptId();
     /* vt+38 */ virtual void SetEventScript(i32 script_id);
 
     bool IsOnCurrentMap() const;
@@ -137,7 +137,7 @@ struct ScriptVisualEffectActor : AActorEntity {
     virtual ~ScriptVisualEffectActor();
     virtual Box GetBox() const;
     virtual EntityVisualController * CreateVisualController();
-    virtual u32 vfunc_34(); // Return the script ID from the borrowed record.
+    virtual u32 GetInteractionScriptId(); // Return the script ID from the borrowed record.
     virtual void SetEventScript(i32 script_id);
 
     // Destruction writes the current location and base animation back here.

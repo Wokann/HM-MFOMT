@@ -5,31 +5,31 @@ AEntity::AEntity(GameObjectBase * game_object, Location const & location)
 {
 }
 
-void AEntity::vfunc_10()
+void AEntity::RefreshVisualController()
 {
-    unk_10 = nullptr;
+    visual_controller = nullptr;
 
-    if (game_object->vfunc_14() != location_map)
+    if (game_object->GetCurrentMapId() != location_map)
         return;
 
-    unk_10 = CreateVisualController();
+    visual_controller = CreateVisualController();
 }
 
-void AEntity::vfunc_14()
+void AEntity::ReleaseVisualController()
 {
-    unk_10 = nullptr;
+    visual_controller = nullptr;
 }
 
 void AEntity::Draw(EntityDrawContext const & context)
 {
-    if (unk_10.Get() != nullptr)
-        unk_10->Draw(context);
+    if (visual_controller.Get() != nullptr)
+        visual_controller->Draw(context);
 }
 
 void AEntity::UpdateWhileSuspended(EntityUpdateContext const & context)
 {
-    if (unk_10.Get() != nullptr)
-        unk_10->Update();
+    if (visual_controller.Get() != nullptr)
+        visual_controller->Update();
 }
 
 void AEntity::SetLocation(u32 map, i32 x, i32 y)
@@ -54,14 +54,14 @@ void AEntity::SetMap(u32 map)
     if (location_map != map)
     {
         location_map = map;
-        vfunc_10();
+        RefreshVisualController();
     }
 }
 
 void AEntity::Update(EntityUpdateContext const & context)
 {
-    if (unk_10.Get() != nullptr)
-        unk_10->Update();
+    if (visual_controller.Get() != nullptr)
+        visual_controller->Update();
 }
 
 bool AEntity::IsNormalUpdateSuspended() const

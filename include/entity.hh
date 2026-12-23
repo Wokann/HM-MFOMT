@@ -53,8 +53,8 @@ struct AEntity
 
     /* vt+08 */ virtual ~AEntity() {}
     /* vt+0C */ virtual Box GetBox() const;
-    /* vt+10 */ virtual void vfunc_10();
-    /* vt+14 */ virtual void vfunc_14();
+    /* vt+10 */ virtual void RefreshVisualController();
+    /* vt+14 */ virtual void ReleaseVisualController();
     /* vt+18 */ virtual void Update(EntityUpdateContext const & context);
     /* vt+1C */ virtual void Draw(EntityDrawContext const & context);
     /* vt+20 */ virtual void SuspendNormalUpdates();
@@ -81,7 +81,7 @@ struct AEntity
     /* +06 */ bool normal_update_suspended;
     /* +08 */ i32 x_q16;
     /* +0C */ i32 y_q16;
-    /* +10 */ SmartPtr<EntityVisualController> unk_10;
+    /* +10 */ SmartPtr<EntityVisualController> visual_controller;
     /* +14 */ // vtable
 };
 

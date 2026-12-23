@@ -109,7 +109,7 @@ struct GameSceneWorld : GameObject {
     virtual ~GameSceneWorld();
     virtual void Update(GameObjectUpdateContext const & input);
     virtual void Draw(GameObjectDrawContext const & context);
-    virtual u32 vfunc_14();
+    virtual u32 GetCurrentMapId();
     virtual i32 GetCameraX();
     virtual i32 GetCameraY();
     virtual void SetCameraPosition(i32 x, i32 y);

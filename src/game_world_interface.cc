@@ -174,7 +174,7 @@ i32 GameSceneWorld::GetCameraX()
     return world.data.map.value->x.parts.integer;
 }
 
-u32 GameSceneWorld::vfunc_14()
+u32 GameSceneWorld::GetCurrentMapId()
 {
     GameSceneWorld const & world = *this;
     return world.data.map.value->map;

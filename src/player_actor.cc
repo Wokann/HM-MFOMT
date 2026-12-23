@@ -396,9 +396,9 @@ EntityVisualController * PlayerActor::CreateVisualController()
     return new PlayerSpriteController(this);
 }
 
-void PlayerActor::vfunc_10()
+void PlayerActor::RefreshVisualController()
 {
-    AEntity::vfunc_10();
+    AEntity::RefreshVisualController();
     RefreshHeldItemGraphic();
 }
 
@@ -522,8 +522,8 @@ void PlayerActor::Update(EntityUpdateContext const & context)
         animation_countdown--;
     else
         animation_countdown = animation_reload;
-    if (unk_10.Get())
-        unk_10.Get()->Update();
+    if (visual_controller.Get())
+        visual_controller.Get()->Update();
 
     if ((x_speed_q16 || y_speed_q16) && action_state != PLAYER_ACTION_BACK_OUT_OF_BLOCKED_TILE) {
         PlayerUpdateFrame frame(*this);
@@ -639,7 +639,7 @@ bool PlayerActor::ChangeStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta)
 {
     if (save_image->scripted_npc_control != 0)
         return false;
-    PlayerSpriteController * visual = static_cast<PlayerSpriteController *>(unk_10.Get());
+    PlayerSpriteController * visual = static_cast<PlayerSpriteController *>(visual_controller.Get());
     if (visual != nullptr)
         visual->palette_refresh_requested = 1;
     u32 stamina_before = GetFarmerStamina(*farmer);
@@ -1612,7 +1612,7 @@ static inline void ShowObtainedBerry(PlayerActor & player, u32 resource_index)
     graphic.shadow_visible = false;
     graphic.SetPosition(-(8 << 16), 0, 17 << 16);
 
-    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player.unk_10.Get());
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player.visual_controller.Get());
     if (controller != 0) {
         controller->held_actor_sprite.SetResource(
             controller->entity->GetGameObject()->GetObjectIconArchive(), resource_index);
@@ -1657,7 +1657,7 @@ void PlayerActor::BeginHoldingActorGraphic(u16 animation_id)
         graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(visual_controller.Get());
     if (controller != 0) {
         controller->held_actor_sprite.SetResource(
             controller->entity->GetGameObject()->GetActorAnimationArchive(), animation_id);
@@ -1672,7 +1672,7 @@ extern "C" bool GivePlayerTool(PlayerActor * player, Tool const & tool)
     graphic.state = 1;
     graphic.shadow_visible = false;
     graphic.SetPosition(-(8 << 16), 0, 17 << 16);
-    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player->unk_10.Get());
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player->visual_controller.Get());
     if (controller != 0) {
         u16 icon = tool.GetIconId();
         controller->held_actor_sprite.SetResource(
@@ -1695,7 +1695,7 @@ extern "C" void GivePlayerMoney(PlayerActor * player, u32 amount)
     graphic.state = 1;
     graphic.shadow_visible = false;
     graphic.SetPosition(0, 0, 21 << 16);
-    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player->unk_10.Get());
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(player->visual_controller.Get());
     if (controller != 0) {
         controller->held_actor_sprite.SetResource(
             controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_MONEY);
@@ -1721,7 +1721,7 @@ bool PlayerActor::TryShipHeldItem()
             GetGameWorld(*this)->ShipProduct(*reinterpret_cast<Product const *>(first));
         save_image->shipping_basket.Clear();
         held_graphic.SetPosition(0, 0, 0);
-        PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+        PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(visual_controller.Get());
         if (controller != 0) {
             u32 sprite_index = facing + 54;
             controller->held_actor_sprite.SetResource(
@@ -1886,7 +1886,7 @@ void PlayerActor::ShowHoldingTool(i32 tool_id)
     graphic.state = 1;
     graphic.shadow_visible = false;
     graphic.SetPosition(-(8 << 16), 0, 17 << 16);
-    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(visual_controller.Get());
     if (controller != 0) {
         u16 icon = Tool(tool_id).GetIconId();
         controller->held_actor_sprite.SetResource(
@@ -1905,7 +1905,7 @@ void PlayerActor::EatFood(Food const & food)
     graphic.state = 1;
     graphic.shadow_visible = false;
     graphic.SetPosition(0, 0, 21 << 16);
-    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(visual_controller.Get());
     if (controller != nullptr) {
         u16 icon_index = food.GetIconId();
         controller->held_actor_sprite.SetResource(
@@ -1933,7 +1933,7 @@ set_shadow:
     graphic->shadow_visible = shadow;
 
 update_sprite:
-    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(visual_controller.Get());
     if (controller != nullptr)
     {
         controller->held_actor_sprite.SetResource(
@@ -1947,7 +1947,7 @@ void PlayerActor::ShowSelectedToolGraphic()
     graphic.state = 1;
     graphic.shadow_visible = false;
     graphic.SetPosition(-(8 << 16), 0, 17 << 16);
-    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+    PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(visual_controller.Get());
     if (controller != 0)
     {
         Farmer const * source = farmer;
@@ -1966,9 +1966,9 @@ void PlayerActor::RefreshHeldItemGraphic()
         graphic.state = 1;
         graphic.shadow_visible = false;
         graphic.SetPosition(0, 0, 21 << 16);
-        if (unk_10.Get() != 0)
+        if (visual_controller.Get() != 0)
         {
-            PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(unk_10.Get());
+            PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(visual_controller.Get());
             if (IsHeldItemWrapped(&held))
                 controller->held_actor_sprite.SetResource(
                     controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_WRAPPED_GIFT);
@@ -2582,7 +2582,7 @@ FarmingTutorialPlayer::FarmingTutorialPlayer(FarmingTutorialWorldBase * world)
       graphic(), action_active(false), held_graphic_id(0),
       skip_action_update(false), holding_item(false)
 {
-    AEntity::vfunc_10();
+    AEntity::RefreshVisualController();
 }
 
 EntityVisualController * FarmingTutorialPlayer::CreateVisualController()
@@ -2703,7 +2703,7 @@ void FarmingTutorialPlayer::ShowHoldingTool(i32 tool_id)
     held.shadow_visible = 0;
     held.SetPosition(-(8 << 16), 0, 17 << 16);
     FarmingTutorialPlayerSpriteController * controller =
-        static_cast<FarmingTutorialPlayerSpriteController *>(unk_10.Get());
+        static_cast<FarmingTutorialPlayerSpriteController *>(visual_controller.Get());
     if (controller != 0) {
         Tool tool(tool_id);
         u16 index = tool.GetIconId();
@@ -2728,7 +2728,7 @@ void FarmingTutorialPlayer::BeginHoldingGraphic(u16 resource_index, bool alterna
         held.SetPosition(0, 0, 21 << 16);
     }
     FarmingTutorialPlayerSpriteController * controller =
-        static_cast<FarmingTutorialPlayerSpriteController *>(unk_10.Get());
+        static_cast<FarmingTutorialPlayerSpriteController *>(visual_controller.Get());
     if (controller != 0) {
         if (!alternate_archive)
             controller->resource_sprite.SetResource(
@@ -4136,7 +4136,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         GameObject * current_world = GetGameWorld(*player);
         AActorEntity * target = static_cast<AActorEntity *>(current_world->vfunc_12C(slot));
         if (target != nullptr)
-            script_id = static_cast<u16>(target->vfunc_34());
+            script_id = static_cast<u16>(target->GetInteractionScriptId());
         break;
     }
     }
@@ -4503,8 +4503,8 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
     if (movement_or_interval && player->footstep_frames >= movement_or_interval) {
         player->footstep_frames = 0;
         if (GetGameWorld(*player)->CanLeaveFootprints(player->AEntity::GetLocation())) {
-            if (player->unk_10.Get())
-                UpdatePlayerFootstepEffect(*static_cast<PlayerSpriteController *>(player->unk_10.Get()));
+            if (player->visual_controller.Get())
+                UpdatePlayerFootstepEffect(*static_cast<PlayerSpriteController *>(player->visual_controller.Get()));
 
             if (GetCalendarEffectiveSeason(player->save_image->clock.calendar) != SEASON_WINTER)
                 GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_FOOTSTEP);
@@ -4948,7 +4948,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     world->vfunc_12C(target_index));
                 if (!actor)
                     return;
-                i32 script = actor->vfunc_34();
+                i32 script = actor->GetInteractionScriptId();
                 if (script) {
                     {
                         GameSceneScriptRequest request;

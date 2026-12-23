@@ -126,9 +126,9 @@ ANpcEntity::~ANpcEntity()
     }
 }
 
-void ANpcEntity::vfunc_14()
+void ANpcEntity::ReleaseVisualController()
 {
-    AActorEntity::vfunc_14();
+    AActorEntity::ReleaseVisualController();
     npc->SetChangedLocation();
 }
 
@@ -147,21 +147,21 @@ void ANpcEntity::Update(EntityUpdateContext const & context)
     else
         animation_countdown = animation_reload;
 
-    if (unk_10.Get() != nullptr)
-        unk_10->Update();
+    if (visual_controller.Get() != nullptr)
+        visual_controller->Update();
 }
 
-u32 ANpcEntity::vfunc_34()
+u32 ANpcEntity::GetInteractionScriptId()
 {
-    if (npc->unk_10 == 0)
+    if (npc->event_script_override == 0)
         return default_script;
 
-    return npc->unk_10;
+    return npc->event_script_override;
 }
 
 void ANpcEntity::SetEventScript(i32 script_id)
 {
-    npc->unk_10 = script_id;
+    npc->event_script_override = script_id;
 }
 
 extern template PathPointA const * std::__upper_bound<
@@ -616,7 +616,7 @@ extern "C" void AdvanceNpcPath(ANpcEntity & self)
 
             bool const next_entry_due = (self.schedule_entry_index + 1 < schedule->num_time_entries
                 && minute >= entry[1].time);
-            if (next_entry_due && self.GetMap() != world->vfunc_14()) {
+            if (next_entry_due && self.GetMap() != world->GetCurrentMapId()) {
                 self.path_point_index = 0;
                 ++self.schedule_entry_index;
                 refresh_kind = 2;
@@ -1536,7 +1536,7 @@ EntityVisualController * ChildNpcActor::CreateVisualController()
 
 void ChildNpcActor::Update(EntityUpdateContext const & context)
 {
-    if (unk_10.Get() != nullptr) {
+    if (visual_controller.Get() != nullptr) {
         GameStateSaveImage const * game = schedule_context;
         Child const * child = game->npcs.GetChild();
         if (child != nullptr && child->GetAgeDays() < 60 && IsNpcInUpperFarmhouseStrip(*this)) {

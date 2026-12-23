@@ -45,7 +45,7 @@ struct Npc
     /* +0C */ u32 schedule_entry_index : 5;
     /* +0D */ u32 path_point_index : 5;
     /* +0D */ u32 path_wait_frames : 10;
-    /* +10 */ u16 unk_10;
+    /* +10 */ u16 event_script_override;
     /* +12 */ u16 anim_id;
 };
 

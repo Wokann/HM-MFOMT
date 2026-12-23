@@ -631,12 +631,12 @@ struct WorldAmbientBrownInsect : WorldAmbientSprite {
 
 
 // World slot 84 saves exactly three ambient records. The flag chooses between
-// restoring those records and generating a fresh set after vfunc_14.
+// restoring those records and generating a fresh set after ReleaseVisualController.
 struct WorldAmbientEntity : AEntity {
     inline WorldAmbientEntity(GameObject * world, WorldAmbientSavedRecords * records);
 
     virtual ~WorldAmbientEntity();
-    virtual void vfunc_14();
+    virtual void ReleaseVisualController();
     virtual EntityVisualController * CreateVisualController();
 
     /* +18 */ WorldAmbientSavedRecords * records;

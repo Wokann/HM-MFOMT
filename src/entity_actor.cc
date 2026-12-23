@@ -82,7 +82,7 @@ void AActorEntity::SetAnim(u32 new_anim_id)
 
 void AActorEntity::RefreshSprite(u32 sprite_anim)
 {
-    EntitySpriteController * ptr = static_cast<EntitySpriteController *>(unk_10.Get());
+    EntitySpriteController * ptr = static_cast<EntitySpriteController *>(visual_controller.Get());
 
     if (ptr != nullptr)
     {
@@ -194,9 +194,9 @@ EC bool IsActorAxisMotionComplete(AActorEntity & self)
 
 EC void StartActorSpriteEffect(AActorEntity & self, u32 effect, bool persistent)
 {
-    if (self.unk_10.Get() != nullptr)
+    if (self.visual_controller.Get() != nullptr)
     {
-        EntitySpriteController * sprite = static_cast<EntitySpriteController *>(self.unk_10.Get());
+        EntitySpriteController * sprite = static_cast<EntitySpriteController *>(self.visual_controller.Get());
         sprite->effect.SetAnimation(effect);
         sprite->effect_mode = persistent ? ENTITY_SPRITE_EFFECT_PERSISTENT : ENTITY_SPRITE_EFFECT_UNTIL_WRAP;
     }
@@ -204,25 +204,25 @@ EC void StartActorSpriteEffect(AActorEntity & self, u32 effect, bool persistent)
 
 EC void StopActorSpriteEffect(AActorEntity & self)
 {
-    if (self.unk_10.Get() != nullptr)
+    if (self.visual_controller.Get() != nullptr)
     {
-        static_cast<EntitySpriteController *>(self.unk_10.Get())->effect_mode = ENTITY_SPRITE_EFFECT_NONE;
+        static_cast<EntitySpriteController *>(self.visual_controller.Get())->effect_mode = ENTITY_SPRITE_EFFECT_NONE;
     }
 }
 
 EC void SetActorAuxRenderProfile(AActorEntity & self, u32 profile)
 {
-    if (self.unk_10.Get() != nullptr)
+    if (self.visual_controller.Get() != nullptr)
     {
-        static_cast<EntitySpriteController *>(self.unk_10.Get())->aux_render_profile = profile;
+        static_cast<EntitySpriteController *>(self.visual_controller.Get())->aux_render_profile = profile;
     }
 }
 
 EC void SetActorEffectOffsetKind(AActorEntity & self, u32 value)
 {
-    if (self.unk_10.Get() != nullptr)
+    if (self.visual_controller.Get() != nullptr)
     {
-        static_cast<EntitySpriteController *>(self.unk_10.Get())->effect_offset_kind = value;
+        static_cast<EntitySpriteController *>(self.visual_controller.Get())->effect_offset_kind = value;
     }
 }
 
@@ -270,7 +270,7 @@ void AActorEntity::UpdateWhileSuspended(EntityUpdateContext const & context)
     AEntity::UpdateWhileSuspended(context);
 }
 
-u32 AActorEntity::vfunc_34()
+u32 AActorEntity::GetInteractionScriptId()
 {
     return 0;
 }
@@ -394,7 +394,7 @@ EntityVisualController * ScriptVisualEffectActor::CreateVisualController()
 {
     return new DefaultEntitySpriteController(this);
 }
-u32 ScriptVisualEffectActor::vfunc_34()
+u32 ScriptVisualEffectActor::GetInteractionScriptId()
 {
     return record->event_script;
 }
@@ -420,7 +420,7 @@ void AActorEntity::Update(EntityUpdateContext const & context)
         --animation_countdown;
     else
         animation_countdown = animation_reload;
-    EntityVisualController * visual = unk_10.Get();
+    EntityVisualController * visual = visual_controller.Get();
     if (visual != nullptr)
         visual->Update();
 }

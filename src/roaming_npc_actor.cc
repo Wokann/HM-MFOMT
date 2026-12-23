@@ -142,7 +142,7 @@ void RoamingNpcActor::SetRoamingSpeed(i32 speed)
 
 bool RoamingNpcActor::IsVisualAnimationComplete() const
 {
-    EntitySpriteController * sprite = static_cast<EntitySpriteController *>(unk_10.Get());
+    EntitySpriteController * sprite = static_cast<EntitySpriteController *>(visual_controller.Get());
     if (sprite != 0)
     {
         bool complete = false;
@@ -195,7 +195,7 @@ void RoamingNpcActor::Update(EntityUpdateContext const & context)
 {
     GameObject * world = GetGameWorld(*this);
     u32 map = GetMap();
-    if (world->vfunc_14() == map) {
+    if (world->GetCurrentMapId() == map) {
         MapTerrainView const & terrain = world->GetMapTerrain(map);
         Box const & box = GetBox();
         ActorMovementBounds bounds(terrain, box, 32);
@@ -229,26 +229,26 @@ void RoamingNpcActor::Update(EntityUpdateContext const & context)
         --animation_countdown;
     else
         animation_countdown = animation_reload;
-    if (unk_10.Get() != nullptr)
-        unk_10->Update();
+    if (visual_controller.Get() != nullptr)
+        visual_controller->Update();
 }
 
-u32 RoamingNpcActor::vfunc_34()
+u32 RoamingNpcActor::GetInteractionScriptId()
 {
     return unk_3C;
 }
 
-void RoamingNpcActor::vfunc_10()
+void RoamingNpcActor::RefreshVisualController()
 {
     if (!unk_40)
         ResetLocation();
     behavior_countdown = 0;
-    AEntity::vfunc_10();
+    AEntity::RefreshVisualController();
 }
 
-void RoamingNpcActor::vfunc_14()
+void RoamingNpcActor::ReleaseVisualController()
 {
-    AEntity::vfunc_14();
+    AEntity::ReleaseVisualController();
     unk_40 = false;
 }
 

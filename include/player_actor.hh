@@ -154,7 +154,7 @@ struct PlayerActor : PlayerActorBase {
     virtual void Update(EntityUpdateContext const & context);
     virtual Box GetBox() const;
     virtual EntityVisualController * CreateVisualController();
-    virtual void vfunc_10();
+    virtual void RefreshVisualController();
     virtual void UpdateWhileSuspended(EntityUpdateContext const & context);
     virtual void SuspendNormalUpdates();
     virtual void ResumeNormalUpdates();

@@ -875,14 +875,14 @@ void HarvestSpriteActor::ResumeNormalUpdates()
     ResetHarvestSpriteWorkTargetSearch(this);
 }
 
-u32 HarvestSpriteActor::vfunc_34()
+u32 HarvestSpriteActor::GetInteractionScriptId()
 {
     return gHarvestSpriteDialogueScripts[entry_index];
 }
 
-void HarvestSpriteActor::vfunc_14()
+void HarvestSpriteActor::ReleaseVisualController()
 {
-    AEntity::vfunc_14();
+    AEntity::ReleaseVisualController();
     harvest_sprite->SetChangedLocation();
 }
 
@@ -915,8 +915,8 @@ extern "C" void ResetHarvestSpriteWorkTargetSearch(HarvestSpriteActor * state)
 extern "C" void SetEntityUiResource(HarvestSpriteActor * state,
     u32 table_index, u32 first_value, u32 second_value)
 {
-    if (static_cast<HarvestSpriteController *>(state->unk_10.Get()) != nullptr)
-        InitializeEntityUiResourceFromTable(static_cast<HarvestSpriteController *>(state->unk_10.Get()),
+    if (static_cast<HarvestSpriteController *>(state->visual_controller.Get()) != nullptr)
+        InitializeEntityUiResourceFromTable(static_cast<HarvestSpriteController *>(state->visual_controller.Get()),
             table_index, first_value, second_value);
 }
 
@@ -1153,7 +1153,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
         --animation_countdown;
     else
         animation_countdown = animation_reload;
-    EntityVisualController * visual = unk_10.Get();
+    EntityVisualController * visual = visual_controller.Get();
     if (visual != nullptr)
         visual->Update();
 }
@@ -1288,7 +1288,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
     if (!IsHarvestSpriteWorkTargetAvailable(&target, state->farm, world))
         goto failure;
 
-    if (HarvestSpriteController * visual = static_cast<HarvestSpriteController *>(state->unk_10.Get()))
+    if (HarvestSpriteController * visual = static_cast<HarvestSpriteController *>(state->visual_controller.Get()))
     {
         Vec2 position = GetHarvestSpriteWorkTargetPosition(&target, state->farm, world);
         switch (target.kind)
@@ -1514,7 +1514,7 @@ extern "C" u32 GetEntityUiResourceTableIndex(HarvestSpriteActor const * state)
 
 extern "C" HarvestSpriteController * GetEntityUiResourceSetup(HarvestSpriteActor const * state)
 {
-    return static_cast<HarvestSpriteController *>(state->unk_10.Get());
+    return static_cast<HarvestSpriteController *>(state->visual_controller.Get());
 }
 
 extern "C" void SetSelectedEntityUiResource(HarvestSpriteActor * state,

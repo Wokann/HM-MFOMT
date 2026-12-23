@@ -14,7 +14,7 @@
 struct FarmingTutorialWorldBase : GameObjectBase {
     virtual void Update(GameObjectUpdateContext const & input) = 0;
     virtual void Draw(GameObjectDrawContext const & context) = 0;
-    virtual u32 vfunc_14() = 0;
+    virtual u32 GetCurrentMapId() = 0;
     virtual i32 GetCameraX() = 0;
     virtual i32 GetCameraY() = 0;
     virtual void SetCameraPosition(i32 x, i32 y) = 0;
@@ -75,7 +75,7 @@ struct FarmingTutorialWorld : FarmingTutorialWorldBase {
     FarmingTutorialWorld(GameSceneWorldMapOwner map);
     virtual void Update(GameObjectUpdateContext const & input);
     virtual void Draw(GameObjectDrawContext const & context);
-    virtual u32 vfunc_14();
+    virtual u32 GetCurrentMapId();
     virtual i32 GetCameraX();
     virtual i32 GetCameraY();
     virtual void SetCameraPosition(i32 x, i32 y);

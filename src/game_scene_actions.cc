@@ -21,6 +21,6 @@ extern "C" void ChangeSceneMap(GameSceneState * state, u32 map, i32 x, i32 y)
 extern "C" void RelocateEntityInSceneMap(GameSceneState * state, i32 entity_id,
     i32 x, i32 y, u32 facing)
 {
-    u32 map = state->game_object->vfunc_14();
+    u32 map = state->game_object->GetCurrentMapId();
     RelocateEntityToMap(state, entity_id, map, x, y, facing);
 }

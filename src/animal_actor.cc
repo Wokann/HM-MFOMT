@@ -48,7 +48,7 @@ AnimalActor::AnimalActor(GameObject * game_object, ActorLocation const & locatio
 
 bool AActorEntity::IsOnCurrentMap() const
 {
-    return game_object->vfunc_14() == location_map;
+    return game_object->GetCurrentMapId() == location_map;
 }
 
 void AActorEntity::SetMovementSpeed(i32 speed_q16)
@@ -80,7 +80,7 @@ void AnimalActor::RequestSound(u32 song_id)
 
 bool AActorEntity::IsAnimationComplete() const
 {
-    EntitySpriteController * sprite = static_cast<EntitySpriteController *>(unk_10.Get());
+    EntitySpriteController * sprite = static_cast<EntitySpriteController *>(visual_controller.Get());
     if (sprite != 0) {
         bool complete = false;
         IndexedResourceHandle const * animation = &sprite->sprite.handle;
@@ -218,7 +218,7 @@ static inline void UpdateAnimalActorVisual(AnimalActor & actor)
         --actor.animation_countdown;
     else
         actor.animation_countdown = actor.animation_reload;
-    EntityVisualController * visual = actor.unk_10.Get();
+    EntityVisualController * visual = actor.visual_controller.Get();
     if (visual != nullptr)
         visual->Update();
 }
@@ -674,7 +674,7 @@ void DogActor::UpdateBehavior()
         }
         }
     }
-    if ((x_speed_q16 != 0 || y_speed_q16 != 0) && (map == MAP_FARM || map == world.vfunc_14())) {
+    if ((x_speed_q16 != 0 || y_speed_q16 != 0) && (map == MAP_FARM || map == world.GetCurrentMapId())) {
         bool jumping = jump_in_progress;
         ActorMovementBounds * movement_bounds = &bounds;
         if (jumping)
@@ -778,7 +778,7 @@ void DogActor::DropBall()
         i32 distance = 8;
         u32 map = GetMap();
         GameObject * world = GetGameWorld(*this);
-        if (map != world->vfunc_14() && map != MAP_FARM)
+        if (map != world->GetCurrentMapId() && map != MAP_FARM)
             distance = 0;
         MapTerrainView const & terrain = world->GetMapTerrain(map);
         do {
@@ -1104,7 +1104,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
     else
         countdown = animation_reload;
     animation_countdown = countdown;
-    EntityVisualController * visual = unk_10.Get();
+    EntityVisualController * visual = visual_controller.Get();
     if (visual != nullptr)
         visual->Update();
 }

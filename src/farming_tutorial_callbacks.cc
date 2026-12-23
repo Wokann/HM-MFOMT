@@ -446,7 +446,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         AActorEntity * actor = static_cast<AActorEntity *>(game_object->GetEntity(entity_id));
         if (actor) {
             ActorLocation target;
-            Location location(game_object->vfunc_14(), x, y);
+            Location location(game_object->GetCurrentMapId(), x, y);
             // Copy the six-byte location before writing the facing byte.
             ActorLocation * destination = &target;
             static_cast<Location &>(*destination) = location;
@@ -672,7 +672,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         stack.Pop();
         AEntity * entity = game_object->GetEntity(index + ENTITY_TUTORIAL_EGG_SLOT_1);
         if (entity)
-            entity->SetLocation(game_object->vfunc_14(), x, y);
+            entity->SetLocation(game_object->GetCurrentMapId(), x, y);
         break;
     }
     case ScriptCall::HideTutorialEgg: {

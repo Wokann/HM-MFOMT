@@ -13,11 +13,11 @@ struct ANpcEntity : public AActorEntity
         u32 idle_animation, u32 walking_animation, u32 default_script);
     ~ANpcEntity();
 
-    virtual void vfunc_14();
+    virtual void ReleaseVisualController();
     virtual void Update(EntityUpdateContext const & context);
     virtual void ResumeNormalUpdates();
     // The NPC override chooses its explicit script or its default script ID.
-    virtual u32 vfunc_34();
+    virtual u32 GetInteractionScriptId();
     virtual void SetEventScript(i32 script_id);
     /* vt+3C */ virtual void UpdateSchedule(i32 refresh_kind);
 

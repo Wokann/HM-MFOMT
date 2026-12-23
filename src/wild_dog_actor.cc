@@ -342,7 +342,7 @@ void WildDogActor::Update(EntityUpdateContext const & context)
         --animation_countdown;
     else
         animation_countdown = animation_reload;
-    EntityVisualController * visual = unk_10.Get();
+    EntityVisualController * visual = visual_controller.Get();
     if (visual != nullptr)
         visual->Update();
 }

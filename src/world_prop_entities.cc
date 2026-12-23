@@ -95,7 +95,7 @@ void ShippingBasketEntity::AppendItem(Product const & product)
 {
     contents->PushBack(product.id);
     ShippingBasketVisualController * visual =
-        static_cast<ShippingBasketVisualController *>(unk_10.Get());
+        static_cast<ShippingBasketVisualController *>(visual_controller.Get());
     if (visual != 0)
         visual->StartItemBounce();
 }
@@ -278,8 +278,8 @@ void DogBallEntity::UpdateFlight()
 
 void DogBallEntity::Update(EntityUpdateContext const & context)
 {
-    if (unk_10.Get())
-        unk_10->Update();
+    if (visual_controller.Get())
+        visual_controller->Update();
     UpdateFlight();
 }
 
@@ -345,7 +345,7 @@ void DogBallEntity::UpdateCarriedAnimation(u32 dog_animation, u32 direction)
 {
     u32 next = GetDogBallCarriedAnimationIndex(dog_animation, direction);
     if (next != animation) {
-        DogBallVisualController * visual = static_cast<DogBallVisualController *>(unk_10.Get());
+        DogBallVisualController * visual = static_cast<DogBallVisualController *>(visual_controller.Get());
         if (visual != nullptr)
             visual->sprite.SetAnimation(next);
         animation = next;
@@ -357,7 +357,7 @@ void DogBallEntity::StopBeingCarried()
     if (animation != 49)
     {
         DogBallVisualController * visual =
-            static_cast<DogBallVisualController *>(unk_10.Get());
+            static_cast<DogBallVisualController *>(visual_controller.Get());
         if (visual != 0)
             visual->sprite.SetAnimation(49);
         animation = 49;
@@ -438,21 +438,21 @@ EntityVisualController * EntityEventEffectHost::CreateVisualController()
 
 extern "C" void CreateEntityNewYearSunriseEffect(AEntity * entity)
 {
-    EntityVisualController * controller = entity->unk_10.Get();
+    EntityVisualController * controller = entity->visual_controller.Get();
     if (controller != nullptr)
         CreateControllerNewYearSunriseEffect(static_cast<EntityEventEffectController &>(*controller));
 }
 
 extern "C" void PlayEntityNewYearSunriseEffect(AEntity * entity)
 {
-    EntityVisualController * controller = entity->unk_10.Get();
+    EntityVisualController * controller = entity->visual_controller.Get();
     if (controller != nullptr)
         PlayControllerNewYearSunriseEffect(static_cast<EntityEventEffectController &>(*controller));
 }
 
 extern "C" bool IsEntityNewYearSunriseEffectComplete(AEntity * entity)
 {
-    EntityVisualController * controller = entity->unk_10.Get();
+    EntityVisualController * controller = entity->visual_controller.Get();
     if (controller != nullptr)
         return IsControllerNewYearSunriseEffectComplete(static_cast<EntityEventEffectController &>(*controller));
     return true;
@@ -460,21 +460,21 @@ extern "C" bool IsEntityNewYearSunriseEffectComplete(AEntity * entity)
 
 extern "C" void DestroyEntityNewYearSunriseEffect(AEntity * entity)
 {
-    EntityVisualController * controller = entity->unk_10.Get();
+    EntityVisualController * controller = entity->visual_controller.Get();
     if (controller != nullptr)
         DestroyControllerNewYearSunriseEffect(static_cast<EntityEventEffectController &>(*controller));
 }
 
 extern "C" void PlayEntityStarSparkleEffect(AEntity * entity)
 {
-    EntityVisualController * controller = entity->unk_10.Get();
+    EntityVisualController * controller = entity->visual_controller.Get();
     if (controller != nullptr)
         PlayControllerStarSparkleEffect(static_cast<EntityEventEffectController *>(controller));
 }
 
 extern "C" bool HasEntityStarSparkleEffect(AEntity * entity)
 {
-    EntityVisualController * controller = entity->unk_10.Get();
+    EntityVisualController * controller = entity->visual_controller.Get();
     if (controller != nullptr)
         return HasControllerStarSparkleEffect(static_cast<EntityEventEffectController *>(controller));
     return false;

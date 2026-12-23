@@ -11,10 +11,10 @@ struct RoamingNpcActor : AActorEntity
     virtual ~RoamingNpcActor();
 
     virtual Box GetBox() const;
-    virtual void vfunc_10();
-    virtual void vfunc_14();
+    virtual void RefreshVisualController();
+    virtual void ReleaseVisualController();
     virtual void Update(EntityUpdateContext const & context);
-    virtual u32 vfunc_34();
+    virtual u32 GetInteractionScriptId();
     /* vt+3C */ virtual void ResetLocation() = 0;
     /* vt+40 */ virtual u32 SelectNextBehavior() = 0;
 

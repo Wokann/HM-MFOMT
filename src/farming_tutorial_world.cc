@@ -179,7 +179,7 @@ void FarmingTutorialWorld::ChangeMap(Location const & location)
     for (; current != end; ++current) {
         AEntity * entity = *current;
         if (entity != nullptr)
-            entity->vfunc_14();
+            entity->ReleaseVisualController();
     }
     data.entity_auxiliary_sprites = nullptr;
     data.sprite_effects = nullptr;
@@ -191,7 +191,7 @@ void FarmingTutorialWorld::ChangeMap(Location const & location)
     for (; current != end; ++current) {
         AEntity * entity = *current;
         if (entity != nullptr)
-            entity->vfunc_10();
+            entity->RefreshVisualController();
     }
 }
 
@@ -228,7 +228,7 @@ void FarmingTutorialWorld::vfunc_38(u32 entity_id)
         AEntity ** entry = data.entities;
         std::advance(entry, entity_id);
         *entry = entity;
-        entity->vfunc_10();
+        entity->RefreshVisualController();
     }
 }
 
@@ -555,7 +555,7 @@ i32 FarmingTutorialWorld::GetCameraX()
     return data.map->x.parts.integer;
 }
 
-u32 FarmingTutorialWorld::vfunc_14()
+u32 FarmingTutorialWorld::GetCurrentMapId()
 {
     return data.map->map;
 }

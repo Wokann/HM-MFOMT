@@ -124,7 +124,7 @@ SceneTransitionOwner GameScene::Run()
 void GameScene::SetEntityPosition(u32 id, i32 x, i32 y, u32 facing)
 {
     GameSceneState * current = state;
-    u32 map = current->game_object->vfunc_14();
+    u32 map = current->game_object->GetCurrentMapId();
     ::RelocateEntityToMap(current, id, map, x, y, facing);
 }
 
@@ -1665,7 +1665,7 @@ static inline MineFloorPosition GenerateMineLanding(GameSceneState * state, i32 
 extern "C" void DescendMineFloor(GameScene * scene)
 {
     GameSceneState * state = scene->state;
-    u32 map = state->game_object->vfunc_14();
+    u32 map = state->game_object->GetCurrentMapId();
     MineFloorPosition entrance;
     entrance.Set(0, 0);
     u32 next_map;
@@ -1715,7 +1715,7 @@ extern "C" void DescendMineFloor(GameScene * scene)
     state->game_object->ChangeMap(Location(next_map, x, y), true);
     RefreshSceneNpcSchedules(state);
     u8 facing = FACING_DOWN;
-    RelocateEntityToMap(state, ENTITY_PLAYER, state->game_object->vfunc_14(), x, y, facing);
+    RelocateEntityToMap(state, ENTITY_PLAYER, state->game_object->GetCurrentMapId(), x, y, facing);
 }
 
 void GameScene::StartWorldBackgroundMusic()

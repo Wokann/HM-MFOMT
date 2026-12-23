@@ -10,7 +10,7 @@ Npc::Npc(ActorLocation const & a_location)
     spoken_just_now = false;
     gifted_today = false;
     met = false;
-    unk_10 = 0;
+    event_script_override = 0;
     anim_id = NO_ANIM;
     schedule_index = 0;
     schedule_entry_index = 0;

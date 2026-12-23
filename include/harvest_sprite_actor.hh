@@ -29,8 +29,8 @@ struct HarvestSpriteActor : AActorEntity {
     virtual void Update(EntityUpdateContext const & context);
     virtual EntityVisualController * CreateVisualController();
     virtual void ResumeNormalUpdates();
-    virtual void vfunc_14();
-    virtual u32 vfunc_34();
+    virtual void ReleaseVisualController();
+    virtual u32 GetInteractionScriptId();
 
     u8 entry_index;
     HarvestSprite * harvest_sprite;

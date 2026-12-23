@@ -163,7 +163,7 @@ inline WorldAmbientBrownInsect::WorldAmbientBrownInsect(GameObject * world,
 
 WorldAmbientEntity::~WorldAmbientEntity()
 {
-    WorldAmbientSpriteController * controller = static_cast<WorldAmbientSpriteController *>(unk_10.Get());
+    WorldAmbientSpriteController * controller = static_cast<WorldAmbientSpriteController *>(visual_controller.Get());
     if (controller != nullptr) {
         GameStateActorRecord * record = records->entries;
         u32 i = 0;
@@ -176,9 +176,9 @@ WorldAmbientEntity::~WorldAmbientEntity()
     }
 }
 
-void WorldAmbientEntity::vfunc_14()
+void WorldAmbientEntity::ReleaseVisualController()
 {
-    AEntity::vfunc_14();
+    AEntity::ReleaseVisualController();
     restore_saved_records = false;
 }
 
