@@ -884,7 +884,8 @@ u32 GetFarmDegreeHeroineScore(FarmDegree const * degree)
     return score;
 }
 
-extern char const gCppRuntimeError_FarmDegree[] = "Error";
+extern char const gCppRuntimeError_FarmDegree[] =
+    "Error";
 
 #include FOMT_TEXT_INCLUDE(farm_degree.cc)
 
