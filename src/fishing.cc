@@ -573,11 +573,8 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
                     selected = -1;
                 break;
             case FISHING_RECORD_MESSAGE_BOTTLE:
-                if (save->fishing_records.GetCatchCount(FISHING_RECORD_MESSAGE_BOTTLE) != 0) {
-                    // Keep this rejection branch separate from the other one-time catches.
-                    asm("");
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_MESSAGE_BOTTLE) != 0)
                     selected = -1;
-                }
                 break;
             case FISHING_RECORD_JAPANESE_HUCHEN:
                 if (save->fishing_records.GetCatchCount(FISHING_RECORD_JAPANESE_HUCHEN) != 0) {
@@ -610,11 +607,8 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
                 }
                 break;
             case FISHING_RECORD_CATFISH:
-                if (save->fishing_records.GetCatchCount(FISHING_RECORD_CATFISH) != 0) {
-                    // Keep this rejection branch separate from the other one-time catches.
-                    asm("");
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_CATFISH) != 0)
                     selected = -1;
-                }
                 break;
             case FISHING_RECORD_CARP:
                 if (save->fishing_records.GetCatchCount(FISHING_RECORD_CARP) != 0) {
@@ -649,8 +643,9 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
                 }
                 break;
             case FISHING_RECORD_SQUID:
-                if (save->fishing_records.GetCatchCount(FISHING_RECORD_SQUID) != 0
-                    || !save->HasOfferedSmallFishAtBeach())
+                if (save->fishing_records.GetCatchCount(FISHING_RECORD_SQUID) != 0)
+                    selected = -1;
+                else if (!save->HasOfferedSmallFishAtBeach())
                     selected = -1;
                 break;
             }
