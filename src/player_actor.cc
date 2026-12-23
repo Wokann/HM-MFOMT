@@ -338,7 +338,7 @@ enum { NO_SELECTED_ANIMAL = 100 };
 
 PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
     : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
-      action_state(0), action_timer(0), movement_mode(PLAYER_MOVE_STILL), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
+      action_state(PLAYER_ACTION_IDLE), action_timer(0), movement_mode(PLAYER_MOVE_STILL), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
       tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
       caught_fish(gText_NotAvailable), action_had_effect(0), whistle_targets(0), holding_tool(false),
       tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
@@ -429,26 +429,26 @@ void PlayerActor::ResumeNormalUpdates()
 
 void PlayerActor::vfunc_A4()
 {
-    action_state = 0;
+    action_state = PLAYER_ACTION_IDLE;
     movement_mode = PLAYER_MOVE_STILL;
     empty_handed_idle_frames = 0;
 }
 
 void PlayerActor::EnterHotSpringBathingState()
 {
-    action_state = 8;
+    action_state = PLAYER_ACTION_HOT_SPRING;
     action_timer = 0xFF;
 }
 
 void PlayerActor::ExitHotSpringBathingState()
 {
-    action_state = 0;
+    action_state = PLAYER_ACTION_IDLE;
 }
 
 bool PlayerActor::IsClockPausedByAction()
 {
     if (!IsNormalUpdateSuspended())
-        return IsActionInRange(action_state, 0x24, 0x2A);
+        return IsActionInRange(action_state, PLAYER_CONDITION_STAMINA_HALF, PLAYER_CONDITION_FATIGUE_MAX);
     return false;
 }
 
@@ -524,7 +524,7 @@ void PlayerActor::Update(EntityUpdateContext const & context)
     if (unk_10.Get())
         unk_10.Get()->Update();
 
-    if ((x_speed_q16 || y_speed_q16) && action_state != 0x35) {
+    if ((x_speed_q16 || y_speed_q16) && action_state != PLAYER_ACTION_BACK_OUT_OF_BLOCKED_TILE) {
         PlayerUpdateFrame frame(*this);
         Box const & bounds = frame.bounds;
         frame.corners.count = 0;
@@ -949,12 +949,12 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
                 break;
             }
             u8 action = player->action_state;
-            if (action == 0) {
-                player->action_state = 0x2C;
+            if (action == PLAYER_ACTION_IDLE) {
+                player->action_state = PLAYER_ACTION_JUMP;
                 player->action_move_speed_q16 = jump_distance * 0x1000;
                 player->field_jump_landing_pixel = landing;
-            } else if (action == 7) {
-                player->action_state = 0x2D;
+            } else if (action == PLAYER_ACTION_RIDE_HORSE) {
+                player->action_state = PLAYER_ACTION_JUMP_ON_HORSE;
                 player->action_move_speed_q16 = (jump_distance * 0x10000) / 12;
                 player->field_jump_landing_pixel = landing;
             }
@@ -988,7 +988,7 @@ void PlayerActor::CycleRucksackWhileHolding(bool front)
     else
         cycles = CycleFarmerItemForward(*farmer);
     if (cycles != 0) {
-        action_state = 0x13;
+        action_state = PLAYER_ACTION_CYCLE_PUT_AWAY;
         HideHeldGraphic();
         GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
     }
@@ -1003,7 +1003,7 @@ void PlayerActor::CycleRucksackWhileEmptyHanded(bool front)
         cycles = CycleFarmerItemForward(*farmer);
     if (cycles != 0) {
         RefreshHeldItemGraphic();
-        action_state = 0x14;
+        action_state = PLAYER_ACTION_CYCLE_TAKE_OUT;
         GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
     }
 }
@@ -1016,14 +1016,14 @@ void PlayerActor::StoreHeldItemInRucksack()
         if (slot != static_cast<u32>(-1)) {
             farmer->rucksack.GetItemAt(slot) = item;
             ::ClearHeldItem(&farmer->held_item);
-            action_state = 0x12;
+            action_state = PLAYER_ACTION_STORE_ITEM;
             HideHeldGraphic();
             GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
         } else {
-            action_state = 4;
+            action_state = PLAYER_ACTION_RUCKSACK;
         }
     } else {
-        action_state = 0;
+        action_state = PLAYER_ACTION_IDLE;
     }
 }
 
@@ -1049,7 +1049,7 @@ void PlayerActor::CycleSelectedTool(bool front)
 {
     if (IsSelectedToolCursed()) {
         GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ERROR);
-        action_state = 0;
+        action_state = PLAYER_ACTION_IDLE;
     } else {
         u32 cycles;
         if (!front)
@@ -1057,7 +1057,7 @@ void PlayerActor::CycleSelectedTool(bool front)
         else
             cycles = CycleFarmerToolForward(*farmer);
         if (cycles != 0) {
-            action_state = 0x15;
+            action_state = PLAYER_ACTION_SHOW_SELECTED_TOOL;
             action_timer = 20;
             ShowSelectedToolGraphic();
             GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
@@ -1102,7 +1102,7 @@ extern "C" void GivePlayerMineItem(PlayerActor * player, u32 item_code)
     case MINE_ITEM_NONE:
     case MINE_ITEM_DOWN_LADDER:
     default:
-        player->action_state = 0;
+        player->action_state = PLAYER_ACTION_IDLE;
         break;
     case MINE_ITEM_POWER_BERRY:
         player->ObtainPowerBerry();
@@ -1211,7 +1211,7 @@ void PlayerActor::PickUpDog()
 {
     SetHeldDog(&farmer->held_item);
     RefreshHeldItemGraphic();
-    action_state = 0x11;
+    action_state = PLAYER_ACTION_PICK_UP;
     switch (facing) {
     case FACING_LEFT:
         held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
@@ -1233,7 +1233,7 @@ void PlayerActor::PickUpChicken(u8 slot)
 {
     SetHeldChickenSlot(&farmer->held_item, slot);
     RefreshHeldItemGraphic();
-    action_state = 0x11;
+    action_state = PLAYER_ACTION_PICK_UP;
     switch (facing) {
     case FACING_LEFT:
         held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
@@ -1255,7 +1255,7 @@ void PlayerActor::PickUpBasket()
 {
     SetHeldBasket(&farmer->held_item);
     RefreshHeldItemGraphic();
-    action_state = 0x11;
+    action_state = PLAYER_ACTION_PICK_UP;
     switch (facing) {
     case FACING_LEFT:
         held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
@@ -1277,7 +1277,7 @@ void PlayerActor::PickUpActorGraphic(u16 graphic_index)
 {
     SetHeldActorGraphicIndex(&farmer->held_item, graphic_index);
     RefreshHeldItemGraphic();
-    action_state = 0x11;
+    action_state = PLAYER_ACTION_PICK_UP;
     switch (facing) {
     case FACING_LEFT:
         held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
@@ -1313,7 +1313,7 @@ void PlayerActor::PickUpRucksackItem(RucksackItem const & item, bool wrapped)
     if (wrapped)
         TryWrapHeldItem(&farmer->held_item);
     RefreshHeldItemGraphic();
-    action_state = 0x11;
+    action_state = PLAYER_ACTION_PICK_UP;
     switch (facing) {
     case FACING_LEFT:
         held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
@@ -1351,7 +1351,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     u32 result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
     player.tool_icon_override = 0xFFFF;
     switch (player.action_state) {
-    case 0:
+    case PLAYER_ACTION_IDLE:
         if (!IsHeldItemEmpty(&player.farmer->held_item)) {
             switch (player.movement_mode) {
             case PLAYER_MOVE_STILL:
@@ -1388,7 +1388,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
             }
         }
         break;
-    case 2:
+    case PLAYER_ACTION_CHARGE_TOOL:
         if (!IsHeldItemEmpty(&player.farmer->held_item)) {
             goto holding;
         } else {
@@ -1404,56 +1404,56 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
             }
         }
         break;
-    case 4: {
+    case PLAYER_ACTION_RUCKSACK: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
         result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
         if (empty)
             break;
         goto holding;
     }
-    case 1:
-    case 3:
-    case 5: {
+    case PLAYER_ACTION_PRIMARY_INPUT:
+    case PLAYER_ACTION_ITEM_SHORTCUT:
+    case PLAYER_ACTION_SELECT_TOOL: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
         result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
         if (!empty)
             result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
         break;
     }
-    case 13:
+    case PLAYER_ACTION_PUT_DOWN:
         result = 310;
         break;
-    case 11:
-    case 12:
-    case 14:
+    case PLAYER_ACTION_THROW_ITEM:
+    case PLAYER_ACTION_THROW_DOG_BALL:
+    case PLAYER_ACTION_USE_HELD_ITEM:
         result = ANIMATION_PLAYER_PUT_AWAY_PRESENTED_ITEM;
         break;
-    case 15:
+    case PLAYER_ACTION_EAT:
         result = ANIMATION_PLAYER_EAT;
         break;
-    case 16:
+    case PLAYER_ACTION_DRINK:
         result = ANIMATION_PLAYER_DRINK;
         break;
-    case 19:
+    case PLAYER_ACTION_CYCLE_PUT_AWAY:
         result = 318;
         break;
-    case 20:
+    case PLAYER_ACTION_CYCLE_TAKE_OUT:
         result = 322;
         break;
-    case 9: {
+    case PLAYER_ACTION_USE_TOOL: {
         result = player.tool_action_animation;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
     }
-    case 27: {
+    case PLAYER_ACTION_REFILL_WATERING_CAN: {
         result = ANIMATION_PLAYER_REFILL_WATERING_CAN;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
     }
-    case 28:
-    case 29:
+    case PLAYER_ACTION_CUT_GRASS:
+    case PLAYER_ACTION_FINISH_SICKLE_SWING:
         if (player.tool_target.spiral.swing_step == player.tool_target.spiral.swing_limit) {
         standing:
             result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
@@ -1466,40 +1466,40 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
                 player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         }
         break;
-    case 25:
-    case 26:
+    case PLAYER_ACTION_TILL_SOIL:
+    case PLAYER_ACTION_WATER_SOIL:
         goto standing;
-    case 30: {
+    case PLAYER_ACTION_FISH_WAIT: {
         result = ANIMATION_PLAYER_FISHING_ROD_WAITING;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
     }
-    case 31: {
+    case PLAYER_ACTION_FISH_BITE: {
         result = ANIMATION_PLAYER_FISHING_ROD_CATCH;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
     }
-    case 32: {
+    case PLAYER_ACTION_REEL_IN: {
         result = ANIMATION_PLAYER_FISHING_ROD_COLLECT_FISH;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
     }
-    case 22:
+    case PLAYER_ACTION_WHISTLE:
         result = 506;
         break;
-    case 23:
+    case PLAYER_ACTION_START_EMOTE:
         result = 406;
         break;
-    case 6:
+    case PLAYER_ACTION_EMOTE:
         result = 274;
         break;
-    case 24:
+    case PLAYER_ACTION_END_EMOTE:
         result = 278;
         break;
-    case 7: {
+    case PLAYER_ACTION_RIDE_HORSE: {
         AActorEntity * companion = static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE));
         switch (player.movement_mode) {
         case PLAYER_MOVE_STILL:
@@ -1517,11 +1517,11 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         }
         break;
     }
-    case 34:
+    case PLAYER_ACTION_MOUNT_HORSE:
         result = 346;
         static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1962);
         break;
-    case 35:
+    case PLAYER_ACTION_DISMOUNT_HORSE:
         result = 154;
         static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1962);
         break;
@@ -1544,48 +1544,48 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         result = ANIMATION_PLAYER_COLLAPSE_HOLDING_HEAD;
         break;
     case PLAYER_CONDITION_FATIGUE_MAX:
-    case 43:
+    case PLAYER_ACTION_WAIT_FOR_RECOVERY:
         result = ANIMATION_PLAYER_FAINT_FROM_EXHAUSTION;
         break;
-    case 44: {
+    case PLAYER_ACTION_JUMP: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
         result = 330;
         if (empty)
             result -= 64;
         break;
     }
-    case 45:
+    case PLAYER_ACTION_JUMP_ON_HORSE:
         result = 226;
         static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1986);
         break;
-    case 46:
+    case PLAYER_ACTION_EMPTY_BASKET:
         result = 62;
         break;
-    case 17:
-    case 33:
-    case 49:
-    case 54:
-    case 55:
+    case PLAYER_ACTION_PICK_UP:
+    case PLAYER_ACTION_SHOW_CATCH:
+    case PLAYER_ACTION_RECEIVE_MONEY:
+    case PLAYER_ACTION_RAISE_FOOD:
+    case PLAYER_ACTION_RAISE_DRINK:
         result = ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM;
         break;
-    case 48:
-    case 50:
-    case 56:
-    case 57:
+    case PLAYER_ACTION_SHOW_BERRY:
+    case PLAYER_ACTION_SHOW_MONEY:
+    case PLAYER_ACTION_HOLD_FOOD:
+    case PLAYER_ACTION_HOLD_DRINK:
     holding:
         result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
         break;
-    case 18:
-    case 51:
+    case PLAYER_ACTION_STORE_ITEM:
+    case PLAYER_ACTION_STORE_MONEY:
         result = ANIMATION_PLAYER_RUCKSACK_DEPOSIT;
         break;
-    case 10:
-    case 21:
-    case 47:
-    case 52:
+    case PLAYER_ACTION_RAISE_TOOL:
+    case PLAYER_ACTION_SHOW_SELECTED_TOOL:
+    case PLAYER_ACTION_RAISE_BERRY:
+    case PLAYER_ACTION_RECEIVE_TOOL:
         result = ANIMATION_PLAYER_RAISE_ARMS;
         break;
-    case 53: {
+    case PLAYER_ACTION_BACK_OUT_OF_BLOCKED_TILE: {
         bool const empty = IsHeldItemEmpty(&player.farmer->held_item);
         // Keep the animation index separate from the player pointer in the inlined selector.
         THUMB_REGISTER_SCOPE(5, {
@@ -1595,7 +1595,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         });
         break;
     }
-    case 8:
+    case PLAYER_ACTION_HOT_SPRING:
         result = player.action_timer ? ANIMATION_PLAYER_BATHE_IN_HOT_SPRING : 246;
         break;
     }
@@ -1616,7 +1616,7 @@ static inline void ShowObtainedBerry(PlayerActor & player, u32 resource_index)
             controller->entity->GetGameObject()->GetObjectIconArchive(), resource_index);
     }
 
-    player.action_state = 47;
+    player.action_state = PLAYER_ACTION_RAISE_BERRY;
     player.action_timer = 120;
     player.SetAnim(static_cast<u16>(SelectPlayerActionAnimation(player)));
     GetGameWorld(player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ITEM_OBTAINED);
@@ -1637,7 +1637,7 @@ void PlayerActor::ObtainPowerBerry()
 
 void PlayerActor::BeginHoldingActorGraphic(u16 animation_id)
 {
-    action_state = 17;
+    action_state = PLAYER_ACTION_PICK_UP;
     PlayerHeldGraphic & graphic = held_graphic;
     graphic.state = 1;
     graphic.shadow_visible = false;
@@ -1678,7 +1678,7 @@ extern "C" bool GivePlayerTool(PlayerActor * player, Tool const & tool)
     }
     Rucksack & rucksack = player->farmer->rucksack;
     rucksack.AddAmountOfTool(tool.GetId(), 1);
-    player->action_state = 52;
+    player->action_state = PLAYER_ACTION_RECEIVE_TOOL;
     player->action_timer = 120;
     player->SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*player)));
     GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
@@ -1698,7 +1698,7 @@ extern "C" void GivePlayerMoney(PlayerActor * player, u32 amount)
         controller->held_actor_sprite.SetResource(
             controller->entity->GetGameObject()->GetObjectIconArchive(), 108);
     }
-    player->action_state = 49;
+    player->action_state = PLAYER_ACTION_RECEIVE_MONEY;
     player->SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*player)));
     GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
     player->action_active = 1;
@@ -1725,7 +1725,7 @@ bool PlayerActor::TryShipHeldItem()
             controller->held_actor_sprite.SetResource(
                 controller->entity->GetGameObject()->GetObjectIconArchive(), sprite_index);
         }
-        action_state = 46;
+        action_state = PLAYER_ACTION_EMPTY_BASKET;
         action_active = 1;
         SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
         sound = GetGameWorld(*this)->GetSongPlayerPool().FindAvailable();
@@ -1736,7 +1736,7 @@ bool PlayerActor::TryShipHeldItem()
             return false;
         GetGameWorld(*this)->ShipProduct(product);
         action_active = 1;
-        action_state = 14;
+        action_state = PLAYER_ACTION_USE_HELD_ITEM;
         SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
         sound = GetGameWorld(*this)->GetSongPlayerPool().FindAvailable();
         sequence = AUDIO_SFX_THROW_ITEM;
@@ -1750,7 +1750,7 @@ void PlayerActor::ThrowHeldItem()
     if (IsHeldItemEmpty(&save_image->farmer.held_item))
         return;
     action_active = 1;
-    action_state = 11;
+    action_state = PLAYER_ACTION_THROW_ITEM;
     PlayerHeldGraphic & graphic = held_graphic;
     graphic.SetPosition(0, 0, 21 << 16);
     const i32 speed = (5 << 16) / 3;
@@ -1774,14 +1774,14 @@ void PlayerActor::ThrowHeldItem()
 
 void PlayerActor::UseHeldItem()
 {
-    action_state = 14;
+    action_state = PLAYER_ACTION_USE_HELD_ITEM;
     action_active = 1;
     HeldItem const & held = save_image->farmer.held_item;
     if (!IsHeldItemEmpty(&held)) {
         switch (held.GetKind()) {
         case HELD_ITEM_KIND_DOG:
         case HELD_ITEM_KIND_CHICKEN:
-            action_state = 13;
+            action_state = PLAYER_ACTION_PUT_DOWN;
             switch (facing) {
             case FACING_LEFT:
                 held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
@@ -1852,7 +1852,7 @@ void PlayerActor::RestoreAfterScriptedAnimation()
     RefreshHeldItemGraphic();
     if (!IsHeldItemEmpty(&farmer->held_item)) {
         GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
-        action_state = 17;
+        action_state = PLAYER_ACTION_PICK_UP;
         switch (facing) {
         case FACING_LEFT:
             held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
@@ -1868,7 +1868,7 @@ void PlayerActor::RestoreAfterScriptedAnimation()
             break;
         }
     } else {
-        action_state = 0;
+        action_state = PLAYER_ACTION_IDLE;
     }
     SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
     // Keep the action flag address live across the animation update.
@@ -1890,7 +1890,7 @@ void PlayerActor::ShowHoldingTool(i32 tool_id)
         controller->held_actor_sprite.SetResource(
             controller->entity->GetGameObject()->GetObjectIconArchive(), icon);
     }
-    action_state = 52;
+    action_state = PLAYER_ACTION_RECEIVE_TOOL;
     action_timer = 120;
     SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
     action_active = 1;
@@ -1911,9 +1911,9 @@ void PlayerActor::EatFood(Food const & food)
     }
     ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
     if (!food.IsDrink())
-        action_state = 54;
+        action_state = PLAYER_ACTION_RAISE_FOOD;
     else
-        action_state = 55;
+        action_state = PLAYER_ACTION_RAISE_DRINK;
     action_active = 1;
     SetAnim(ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
 }
@@ -2907,7 +2907,7 @@ static inline void SelectAndPauseToolTarget(PlayerActor & player, AnimalInteract
 
 extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
 {
-    player->action_state = 9;
+    player->action_state = PLAYER_ACTION_USE_TOOL;
     i32 stamina_delta = 0;
 
     switch (player->tool_action_kind) {
@@ -3017,7 +3017,7 @@ extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
 
 void PlayerActor::BeginToolUse()
 {
-    action_state = 0x0A;
+    action_state = PLAYER_ACTION_RAISE_TOOL;
     action_timer = 20;
     ShowSelectedToolGraphic();
     GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
@@ -3122,7 +3122,7 @@ void PlayerActor::InitializeToolCharge()
         MapTerrainView const & terrain = world->GetMapTerrain(map);
         FieldRenderTileAttributes const * tile = GetTerrainTile(terrain, x >> 3, y >> 3);
         if (tile != nullptr && tile->fields.water) {
-            action_state = 0x1B;
+            action_state = PLAYER_ACTION_REFILL_WATERING_CAN;
             tool_action_kind = PLAYER_TOOL_ACTION_NONE;
             ChangeStaminaAndFatigue(-2, GetToolFatiguePenalty());
             world->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_WATER_SPLASH);
@@ -3299,7 +3299,7 @@ extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
     world = GetGameWorld(*player);
     map_id = player->location_map;
     if ((player->x_speed_q16 || (y_speed = player->y_speed_q16)) &&
-        player->action_state != 0x2C && player->action_state != 0x35) {
+        player->action_state != PLAYER_ACTION_JUMP && player->action_state != PLAYER_ACTION_BACK_OUT_OF_BLOCKED_TILE) {
         current_bounds = player->GetBox();
         Box * bounds = &current_bounds;
         can_push = static_cast<u8>(player->IsRidingHorse() ^ 1);
@@ -3359,7 +3359,7 @@ extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
             y = limit;
     }
 
-    if (static_cast<u8>(player->action_state - 0x2C) <= 1) {
+    if (static_cast<u8>(player->action_state - PLAYER_ACTION_JUMP) <= 1) {
         player->x_q16 = x;
         player->y_q16 = y;
     } else {
@@ -3480,7 +3480,7 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
     i8 dy = 0;
     u8 direction = player->facing;
     if (player->condition_action || (pressed & (A_BUTTON | B_BUTTON))) {
-        player->action_state = 0x23;
+        player->action_state = PLAYER_ACTION_DISMOUNT_HORSE;
     } else {
         HardwareKeySnapshot const captured = keys;
         u32 const vertical = captured.buttons.up | captured.buttons.down;
@@ -3548,7 +3548,7 @@ void PlayerActor::UpdateEmoteInput(HardwareInputState * input)
     if (condition_action || (pressed & (A_BUTTON | B_BUTTON | DPAD_RIGHT | DPAD_LEFT
         | DPAD_UP | DPAD_DOWN | R_BUTTON | L_BUTTON))) {
         StopActorSpriteEffect(*this);
-        action_state = 0x18;
+        action_state = PLAYER_ACTION_END_EMOTE;
         if (pressed & DPAD_LEFT) {
             if (facing != FACING_LEFT)
                 SetAnimFacing(FACING_LEFT);
@@ -3580,7 +3580,7 @@ void PlayerActor::UpdateToolSelectionInput(HardwareInputState * input)
     }
 
     if (condition_action) {
-        action_state = 0;
+        action_state = PLAYER_ACTION_IDLE;
     } else if (held.buttons.b | held.buttons.l) {
         if (repeated.buttons.up | repeated.buttons.left) {
             CycleSelectedTool(true);
@@ -3595,13 +3595,13 @@ void PlayerActor::UpdateToolSelectionInput(HardwareInputState * input)
             if (pressed_bytes[0] & A_BUTTON) {
                 GetGameWorld(*this)->QueueScript(
                     request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
-                action_state = 0;
+                action_state = PLAYER_ACTION_IDLE;
             } else if (pressed_bytes[1] & (R_BUTTON >> 8)) {
-                action_state = 0;
+                action_state = PLAYER_ACTION_IDLE;
             }
         }
     } else {
-        action_state = 0;
+        action_state = PLAYER_ACTION_IDLE;
     }
 }
 
@@ -3620,7 +3620,7 @@ extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputSta
         repeated.value = input->repeated;
     }
     if (player->condition_action) {
-        player->action_state = 0;
+        player->action_state = PLAYER_ACTION_IDLE;
     } else if (held.buttons.a | held.buttons.l) {
         if (repeated.buttons.up | repeated.buttons.left) {
             if (!IsHeldItemEmpty(&player->farmer->held_item))
@@ -3641,11 +3641,11 @@ extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputSta
                 if (held.buttons.a && held.buttons.l) {
                     GetGameWorld(*player)->QueueScript(
                         chord_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
-                    player->action_state = 0;
+                    player->action_state = PLAYER_ACTION_IDLE;
                 } else if (held.buttons.a) {
                     GetGameWorld(*player)->QueueScript(
                         rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
-                    player->action_state = 0;
+                    player->action_state = PLAYER_ACTION_IDLE;
                 } else if (held.buttons.l) {
                     if (!IsHeldItemEmpty(&player->farmer->held_item)) {
                         if (!IsHeldItemWrapped(&player->farmer->held_item)
@@ -3653,29 +3653,29 @@ extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputSta
                             Food food = GetHeldFood(&player->farmer->held_item);
                             player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                             if (!food.IsDrink()) {
-                                player->action_state = 15;
+                                player->action_state = PLAYER_ACTION_EAT;
                                 GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()
                                     ->Start(AUDIO_SFX_EAT);
                             } else {
-                                player->action_state = 16;
+                                player->action_state = PLAYER_ACTION_DRINK;
                                 GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()
                                     ->Start(AUDIO_SFX_DRINK);
                             }
                             player->HideHeldGraphic();
                             ::ClearHeldItem(&player->farmer->held_item);
                         } else {
-                            player->action_state = 0;
+                            player->action_state = PLAYER_ACTION_IDLE;
                         }
                     } else {
                         player->CycleSelectedTool(false);
                     }
                 }
             } else if (pressed.buttons.r) {
-                player->action_state = 0;
+                player->action_state = PLAYER_ACTION_IDLE;
             }
         }
     } else {
-        player->action_state = 0;
+        player->action_state = PLAYER_ACTION_IDLE;
     }
 }
 
@@ -3689,28 +3689,28 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
     }
 
     if (player->condition_action) {
-        player->action_state = 0;
+        player->action_state = PLAYER_ACTION_IDLE;
         return;
     }
     u8 const * held_bytes = held.bytes;
     if (held_bytes[1] & (L_BUTTON >> 8)) {
         if (pressed.buttons.up | pressed.buttons.left) {
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
-                player->action_state = 0x16;
-                player->whistle_targets = 1;
+                player->action_state = PLAYER_ACTION_WHISTLE;
+                player->whistle_targets = PLAYER_WHISTLE_DOG;
                 GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
             } else {
-                player->action_state = 0;
+                player->action_state = PLAYER_ACTION_IDLE;
             }
             return;
         }
         if (pressed.buttons.down | pressed.buttons.right) {
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
-                player->action_state = 0x16;
-                player->whistle_targets = 2;
+                player->action_state = PLAYER_ACTION_WHISTLE;
+                player->whistle_targets = PLAYER_WHISTLE_HORSE;
                 GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
             } else {
-                player->action_state = 0;
+                player->action_state = PLAYER_ACTION_IDLE;
             }
             return;
         }
@@ -3728,26 +3728,26 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
                 Food food = GetHeldFood(&player->farmer->held_item);
                 player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                 if (!food.IsDrink()) {
-                    player->action_state = 0x0F;
+                    player->action_state = PLAYER_ACTION_EAT;
                     GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_EAT);
                 } else {
-                    player->action_state = 0x10;
+                    player->action_state = PLAYER_ACTION_DRINK;
                     GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_DRINK);
                 }
                 player->HideHeldGraphic();
                 ClearHeldItem(&player->farmer->held_item);
             } else {
-                player->action_state = 0;
+                player->action_state = PLAYER_ACTION_IDLE;
             }
         } else if (pressed_bytes[1] & (R_BUTTON >> 8)) {
-            player->action_state = 0;
+            player->action_state = PLAYER_ACTION_IDLE;
         }
     } else if (IsHeldItemEmpty(&player->farmer->held_item)) {
-        player->action_state = 0x16;
-        player->whistle_targets = 3;
+        player->action_state = PLAYER_ACTION_WHISTLE;
+        player->whistle_targets = PLAYER_WHISTLE_DOG | PLAYER_WHISTLE_HORSE;
         GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
     } else {
-        player->action_state = 0;
+        player->action_state = PLAYER_ACTION_IDLE;
     }
 }
 
@@ -3760,7 +3760,7 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
         pressed.value = input->pressed;
     }
     if (player->condition_action) {
-        player->action_state = 0;
+        player->action_state = PLAYER_ACTION_IDLE;
         return;
     }
     // The held B key and the pressed L key occupy the same bit within
@@ -3793,12 +3793,12 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
         u32 const shoulder_keys = pressed.bytes[1];
         // The repeated AND keeps the Thumb copy on the mask shared by R and A.
         if ((shoulder_keys & (R_BUTTON >> 8)) & shoulder_keys) {
-            player->action_state = 0;
+            player->action_state = PLAYER_ACTION_IDLE;
         } else if (pressed.buttons.a) {
             GameSceneScriptRequest rucksack_request;
             GetGameWorld(*player)->QueueScript(
                 rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
-            player->action_state = 0;
+            player->action_state = PLAYER_ACTION_IDLE;
         } else {
             // Keep the L test in a separate register from the shared button mask.
             u32 switch_selected;
@@ -3813,16 +3813,16 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
                     Food food = GetHeldFood(&player->farmer->held_item);
                     player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                     if (!food.IsDrink()) {
-                        player->action_state = 0x0F;
+                        player->action_state = PLAYER_ACTION_EAT;
                         GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_EAT);
                     } else {
-                        player->action_state = 0x10;
+                        player->action_state = PLAYER_ACTION_DRINK;
                         GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_DRINK);
                     }
                     player->HideHeldGraphic();
                     ClearHeldItem(&player->farmer->held_item);
                 } else {
-                    player->action_state = 0;
+                    player->action_state = PLAYER_ACTION_IDLE;
                 }
             }
         }
@@ -3830,7 +3830,7 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
         if (!IsHeldItemEmpty(&player->farmer->held_item)) {
             player->StoreHeldItemInRucksack();
         } else if (player->tool_action_kind == PLAYER_TOOL_ACTION_NONE) {
-            player->action_state = 0;
+            player->action_state = PLAYER_ACTION_IDLE;
         } else if (player->tool_action_kind == PLAYER_TOOL_ACTION_SPECIAL) {
             player->BeginToolUse();
         } else {
@@ -3897,7 +3897,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         frame.pressed.value = input->pressed;
     }
     if (player->condition_action) {
-        player->action_state = 0;
+        player->action_state = PLAYER_ACTION_IDLE;
         return;
     }
     if (held & A_BUTTON) {
@@ -3905,7 +3905,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         if (pressed[0] & B_BUTTON) {
             GetGameWorld(*player)->QueueScript(
                 frame.rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
-            player->action_state = 0;
+            player->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         if (pressed[1] & (L_BUTTON >> 8)) {
@@ -3916,11 +3916,11 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
             return;
         }
         if (pressed[1] & (R_BUTTON >> 8))
-            player->action_state = 0;
+            player->action_state = PLAYER_ACTION_IDLE;
         return;
     }
 
-    player->action_state = 0;
+    player->action_state = PLAYER_ACTION_IDLE;
     GameObject * world = GetGameWorld(*player);
     Location const & location = *new (&origin) Location(player->AEntity::GetLocation());
     u32 facing = player->facing;
@@ -3996,7 +3996,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                 player->x_speed_q16 = player->mounting_velocity_x_q16;
                 player->y_speed_q16 = player->mounting_velocity_y_q16;
                 handled = 1;
-                player->action_state = 0x22;
+                player->action_state = PLAYER_ACTION_MOUNT_HORSE;
             } else {
                 Product value = player->GetHeldProduct();
                 Product * product = new (frame.horse_product_storage) Product(value);
@@ -4004,7 +4004,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                     break;
                 GameObject * current_world = GetGameWorld(*player);
                 current_world->ShipProduct(*product);
-                player->action_state = 14;
+                player->action_state = PLAYER_ACTION_USE_HELD_ITEM;
                 handled = 1;
                 HorseActor * horse = static_cast<HorseActor *>(current_world->GetEntity(ENTITY_FARM_HORSE));
                 if (horse != nullptr) {
@@ -4043,7 +4043,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                 full = 1;
             if (!full) {
                 basket->AppendItem(*product);
-                player->action_state = 14;
+                player->action_state = PLAYER_ACTION_USE_HELD_ITEM;
                 handled = 1;
                 GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
             } else {
@@ -4190,14 +4190,14 @@ tile_ready:
     }
     if (script_id) {
         GetGameWorld(*player)->QueueScript(frame.interaction.Assign(script_id, 0), 0);
-        player->action_state = 0;
+        player->action_state = PLAYER_ACTION_IDLE;
         return;
     }
 
     if (!IsHeldItemEmpty(&player->farmer->held_item)) {
         switch (CheckHeldItemPlacement(player)) {
         case HELD_ITEM_PLACEMENT_THROW:
-            player->action_state = 11;
+            player->action_state = PLAYER_ACTION_THROW_ITEM;
             player->held_graphic.SetPosition(0, 0, 21 * 0x10000);
             switch (player->facing) {
             case FACING_LEFT:
@@ -4216,7 +4216,7 @@ tile_ready:
             GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
             break;
         case HELD_ITEM_PLACEMENT_SET_DOWN:
-            player->action_state = 13;
+            player->action_state = PLAYER_ACTION_PUT_DOWN;
             switch (player->facing) {
             case FACING_LEFT:
                 player->held_graphic.SetPosition(-10 * 0x10000, 0, 12 * 0x10000);
@@ -4237,7 +4237,7 @@ tile_ready:
             break;
         case HELD_ITEM_PLACEMENT_THROW_DOG_BALL:
         {
-            player->action_state = 12;
+            player->action_state = PLAYER_ACTION_THROW_DOG_BALL;
             player->HideHeldGraphic();
             ::ClearHeldItem(&player->farmer->held_item);
             Location * saved = &player->save_image->ball_location;
@@ -4305,7 +4305,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         return;
     }
     if (IsActorTerrainBlocked(*player)) {
-        player->action_state = 0x35;
+        player->action_state = PLAYER_ACTION_BACK_OUT_OF_BLOCKED_TILE;
         player->empty_handed_idle_frames = 0;
         return;
     }
@@ -4346,7 +4346,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
             sound->Start(AUDIO_SFX_ITEM_OBTAINED);
             ClearHeldItem(&player->farmer->held_item);
             graphic->SetPosition(-8 * 0x10000, 0, 17 * 0x10000);
-            *action_state = 0x2F;
+            *action_state = PLAYER_ACTION_RAISE_BERRY;
             *idle_frames = 0;
             *action_timer = 120;
             return;
@@ -4362,7 +4362,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         case 0x1B1: {
             u8 * state_field = &player->action_state;
             u32 reset_idle = 0;
-            *state_field = 0x38;
+            *state_field = PLAYER_ACTION_HOLD_FOOD;
             player->empty_handed_idle_frames = reset_idle;
             player->action_timer = 30;
             ClearHeldItem(&player->farmer->held_item);
@@ -4374,7 +4374,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         case 0x1D8: {
             u8 * state_field = &player->action_state;
             u32 reset_idle = 0;
-            *state_field = 0x39;
+            *state_field = PLAYER_ACTION_HOLD_DRINK;
             player->empty_handed_idle_frames = reset_idle;
             player->action_timer = 30;
             ClearHeldItem(&player->farmer->held_item);
@@ -4389,7 +4389,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
             u32 idle_limit = 600;
             idle_frames = &player->empty_handed_idle_frames;
             if (elapsed > idle_limit) {
-                player->action_state = 0x17;
+                player->action_state = PLAYER_ACTION_START_EMOTE;
                 *idle_frames = 0;
                 return;
             }
@@ -4420,15 +4420,15 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
     player->movement_mode = PLAYER_MOVE_STILL;
     u8 const * pressed_bytes = pressed.bytes;
     if (pressed_bytes[0] & A_BUTTON) {
-        player->action_state = 1;
+        player->action_state = PLAYER_ACTION_PRIMARY_INPUT;
         *idle_frames = 0;
     } else if (pressed_bytes[0] & B_BUTTON) {
-        player->action_state = 2;
+        player->action_state = PLAYER_ACTION_CHARGE_TOOL;
         *idle_frames = 0;
         if (static_cast<u8>(IsHeldItemEmpty(&player->farmer->held_item)))
             player->InitializeToolCharge();
     } else if (pressed_bytes[1] & (L_BUTTON >> 8)) {
-        player->action_state = 3;
+        player->action_state = PLAYER_ACTION_ITEM_SHORTCUT;
         *idle_frames = 0;
     } else {
         u32 const vertical = held.buttons.up | held.buttons.down;
@@ -4679,34 +4679,34 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     this->unk_C1 = stopped;
 
     switch (this->action_state) {
-    case 0:
+    case PLAYER_ACTION_IDLE:
         ::UpdateIdlePlayerInput(this, input);
-        this->unk_C1 = this->action_state == 0;
+        this->unk_C1 = this->action_state == PLAYER_ACTION_IDLE;
         break;
-    case 1:
+    case PLAYER_ACTION_PRIMARY_INPUT:
         ::UpdatePlayerPrimaryActionInput(this, input);
         break;
-    case 2:
+    case PLAYER_ACTION_CHARGE_TOOL:
         ::UpdatePlayerToolChargeInput(this, input);
         break;
-    case 3:
+    case PLAYER_ACTION_ITEM_SHORTCUT:
         ::UpdatePlayerItemShortcutInput(this, input);
-        this->unk_C1 = this->action_state == 3;
+        this->unk_C1 = this->action_state == PLAYER_ACTION_ITEM_SHORTCUT;
         break;
-    case 4:
+    case PLAYER_ACTION_RUCKSACK:
         ::UpdatePlayerRucksackInput(this, input);
         break;
-    case 5:
+    case PLAYER_ACTION_SELECT_TOOL:
         this->UpdateToolSelectionInput(input);
         break;
-    case 6:
+    case PLAYER_ACTION_EMOTE:
         this->UpdateEmoteInput(input);
-        this->unk_C1 = this->action_state == 6;
+        this->unk_C1 = this->action_state == PLAYER_ACTION_EMOTE;
         break;
-    case 7:
+    case PLAYER_ACTION_RIDE_HORSE:
         ::UpdateMountedPlayerInput(this, input);
         break;
-    case 8: {
+    case PLAYER_ACTION_HOT_SPRING: {
         if (this->condition_action) {
             if (this->condition_action == PLAYER_CONDITION_FATIGUE_MAX) {
                 {
@@ -4740,14 +4740,14 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             this->ChangeStaminaAndFatigue(1, -1);
         break;
     }
-    case 14: {
+    case PLAYER_ACTION_USE_HELD_ITEM: {
         if (!this->IsAnimationCountdownZero())
             break;
-        this->action_state = 0;
+        this->action_state = PLAYER_ACTION_IDLE;
         Farmer * farmer = this->farmer;
         HeldItem * held = &farmer->held_item;
         if (!::IsHeldItemEmpty(held)) {
-            if (held->GetKind() == 1) {
+            if (held->GetKind() == HELD_ITEM_KIND_ARTICLE) {
                 Article article = held->GetArticle();
                 if (article.GetId() == 0x35)
                     this->farmer->ClearDogBallOwnership();
@@ -4757,33 +4757,33 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         this->HideHeldGraphic();
         break;
     }
-    case 12:
+    case PLAYER_ACTION_THROW_DOG_BALL:
         if (this->IsAnimationCountdownZero()) {
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             this->presented_item_kind = HELD_ITEM_KIND_ARTICLE;
             this->presented_item_wrapped = 0;
-            this->presented_item_id = 0x35;
+            this->presented_item_id = ITEM_ARTICLE_BALL;
         }
         break;
-    case 13: {
+    case PLAYER_ACTION_PUT_DOWN: {
         if (!this->IsAnimationCountdownZero())
             return;
-        this->action_state = 0;
+        this->action_state = PLAYER_ACTION_IDLE;
         HeldItem * held_item = &this->farmer->held_item;
         i32 front_x, front_y;
         GetToolTargetCoordinates(this, 16, front_x, front_y);
         switch (held_item->GetKind()) {
-        case 0:
-        case 5:
+        case HELD_ITEM_KIND_FOOD:
+        case HELD_ITEM_KIND_ACTOR_GRAPHIC:
             break;
-        case 1: {
+        case HELD_ITEM_KIND_ARTICLE: {
             Article article = held_item->GetArticle();
             ::ClearHeldItem(&this->farmer->held_item);
             GetGameWorld(*this)->PlaceFarmPlotArticle(
                 Location(this->location_map, front_x, front_y), article);
             break;
         }
-        case 2: {
+        case HELD_ITEM_KIND_DOG: {
             ::ClearHeldItem(&this->farmer->held_item);
             Dog * animal = &this->save_image->dog;
             Location target(this->location_map, front_x, front_y);
@@ -4809,7 +4809,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             }
             break;
         }
-        case 3: {
+        case HELD_ITEM_KIND_CHICKEN: {
             Chicken * animal;
             u32 chicken_slot = ::GetHeldChickenSlot(held_item);
             animal = this->save_image->farm.coop.GetChicken(chicken_slot);
@@ -4846,7 +4846,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             }
             break;
         }
-        case 4: {
+        case HELD_ITEM_KIND_BASKET: {
             ::ClearHeldItem(&this->farmer->held_item);
             ShippingBasketContents * target_index = &this->save_image->shipping_basket;
             Location target(this->location_map, front_x, front_y);
@@ -4860,7 +4860,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         this->HideHeldGraphic();
         return;
     }
-    case 11: {
+    case PLAYER_ACTION_THROW_ITEM: {
         PlayerHeldGraphic * graphic = &this->held_graphic;
         graphic->x_offset += graphic->x_velocity;
         graphic->y_offset += graphic->y_velocity;
@@ -4874,18 +4874,18 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         if (!this->IsAnimationCountdownZero())
             return;
-        this->action_state = 0;
+        this->action_state = PLAYER_ACTION_IDLE;
         RucksackItem item = ::MakeRucksackItemFromHeldItem(&this->farmer->held_item);
         this->presented_item_kind = this->farmer->held_item.GetKind();
         this->presented_item_wrapped = ::IsHeldItemWrapped(&this->farmer->held_item);
         switch (this->presented_item_kind) {
-        case 0: {
+        case HELD_ITEM_KIND_FOOD: {
             HeldItem * held_food = &this->farmer->held_item;
             Food food = ::GetHeldFood(held_food);
             this->presented_item_id = food.GetId();
             break;
         }
-        case 1: {
+        case HELD_ITEM_KIND_ARTICLE: {
             Article article = this->farmer->held_item.GetArticle();
             this->presented_item_id = article.GetId();
             break;
@@ -4918,11 +4918,11 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         this->item_landing_input_delay = world->ShowItemLanding(target, item);
         return;
     }
-    case 10: {
+    case PLAYER_ACTION_RAISE_TOOL: {
         this->action_timer--;
         if (this->action_timer != 0)
             return;
-        this->action_state = 0;
+        this->action_state = PLAYER_ACTION_IDLE;
         this->holding_tool = 1;
         this->HideHeldGraphic();
         Farmer * owner = this->farmer;
@@ -5003,7 +5003,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         return;
     }
-    case 9: {
+    case PLAYER_ACTION_USE_TOOL: {
         bool in_mine;
         if (!this->IsAnimationCountdownZero())
             goto advance_cast_graphic;
@@ -5093,7 +5093,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->tool_target.spiral.swing_limit = 4;
                 break;
             }
-            this->action_state = 0x1c;
+            this->action_state = PLAYER_ACTION_CUT_GRASS;
             return;
         }
         case PLAYER_TOOL_ACTION_AXE: {
@@ -5106,7 +5106,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     Location(this->location_map, front_x, front_y), this->tool_charge_level);
             }
             AwardPlayerToolExperience(*this, 2);
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_WATERING_CAN: {
@@ -5157,7 +5157,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->tool_target.rectangle.rows = 21;
                 break;
             }
-            this->action_state = 0x1a;
+            this->action_state = PLAYER_ACTION_WATER_SOIL;
             return;
         }
         case PLAYER_TOOL_ACTION_HOE: {
@@ -5196,7 +5196,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->tool_target.hoe.active_rows[3] = 1;
                 this->tool_target.hoe.active_rows[4] = 1;
             }
-            this->action_state = 0x19;
+            this->action_state = PLAYER_ACTION_TILL_SOIL;
             return;
         }
         case PLAYER_TOOL_ACTION_HAMMER: {
@@ -5235,7 +5235,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     Location(this->location_map, front_x, front_y), this->tool_charge_level);
             }
             AwardPlayerToolExperience(*this, 3);
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_FISHING_ROD: {
@@ -5277,7 +5277,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 = ::GetTerrainTile(terrain, front_x >> 3, front_y >> 3);
             if (tile && tile->fields.water) {
                 FindPlayerActionSoundSlot(world)->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
-                u32 idle = 0;
+                u32 idle = PLAYER_ACTION_IDLE;
                 this->fishing_elapsed_frames = 0;
                 Location target(map_id, front_x, front_y);
                 GameStateClock const * clock = world->GetClock();
@@ -5300,13 +5300,13 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                         return;
                     }
                 }
-                this->action_state = 0x1e;
+                this->action_state = PLAYER_ACTION_FISH_WAIT;
                 this->SetHeldGraphic(0xa3, 0);
                 return;
             }
             FishingCatchResult no_catch(::gText_NotAvailable);
             this->caught_fish = no_catch;
-            this->action_state = 0x20;
+            this->action_state = PLAYER_ACTION_REEL_IN;
             this->SetHeldGraphic(0xa5, 1);
             return;
         }
@@ -5334,7 +5334,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     }
             }
             this->farmer->held_tool.SubtractAmount(1);
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_COW_POTION: {
@@ -5359,7 +5359,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
             }
             this->farmer->held_tool.SubtractAmount(1);
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_SHEEP_POTION: {
@@ -5384,7 +5384,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
             }
             this->farmer->held_tool.SubtractAmount(1);
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_MEDICINE: {
@@ -5399,14 +5399,14 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
             }
             this->farmer->held_tool.SubtractAmount(1);
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_BRUSH: {
             AnimalActor * animal = GetToolTargetAnimal(*this);
             if (animal && animal->CanBeBrushed())
                 animal->Brush();
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_MILKER: {
@@ -5416,7 +5416,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->SetHeldItem(RucksackItem(Food(milk)), 0);
             }
             if (::IsHeldItemEmpty(&this->save_image->farmer.held_item))
-                this->action_state = 0;
+                this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_CLIPPERS: {
@@ -5426,7 +5426,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->SetHeldItem(RucksackItem(Article(wool)), 0);
             }
             if (::IsHeldItemEmpty(&this->save_image->farmer.held_item))
-                this->action_state = 0;
+                this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         case PLAYER_TOOL_ACTION_BELL: {
@@ -5438,11 +5438,11 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 if (animal)
                     animal->RespondToBell(target);
             }
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         default:
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
     advance_cast_graphic:
@@ -5461,9 +5461,9 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         return;
     }
-    case 30: {
+    case PLAYER_ACTION_FISH_WAIT: {
         if (this->condition_action) {
-            this->action_state = 32;
+            this->action_state = PLAYER_ACTION_REEL_IN;
             this->SetHeldGraphic(0xa5, 1);
             break;
         }
@@ -5471,7 +5471,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 u32 k = input->pressed;
                 k & 2;
             })) {
-            this->action_state = 32;
+            this->action_state = PLAYER_ACTION_REEL_IN;
             this->SetHeldGraphic(0xa5, 1);
             break;
         }
@@ -5483,16 +5483,16 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         i32 chance = this->tool_charge_level == 6 ? 60 : 30;
         if (((::rand() >> 2) % 100) > chance)
             break;
-        this->action_state = 31;
+        this->action_state = PLAYER_ACTION_FISH_BITE;
         this->SetHeldGraphic(0xa4, 0);
         ::StartActorSpriteEffect(*this, 2, 0);
         this->action_had_effect = true;
         break;
     }
-    case 31: {
+    case PLAYER_ACTION_FISH_BITE: {
         if (++this->fishing_elapsed_frames == this->fishing_attempt.reaction_window_frames) {
             this->fishing_elapsed_frames = 0;
-            this->action_state = 30;
+            this->action_state = PLAYER_ACTION_FISH_WAIT;
             this->SetHeldGraphic(0xa3, 0);
         }
         if (input && ({
@@ -5502,12 +5502,12 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             FishingCatchResult event = ::SelectFishingCatch(
                 this->fishing_attempt.area, this->tool_charge_level, this->save_image);
             this->caught_fish = event;
-            this->action_state = 32;
+            this->action_state = PLAYER_ACTION_REEL_IN;
             this->SetHeldGraphic(0xa5, 1);
         }
         break;
     }
-    case 32: {
+    case PLAYER_ACTION_REEL_IN: {
         if (!this->IsAnimationCountdownZero())
             return;
         this->HideHeldGraphic();
@@ -5542,7 +5542,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->RefreshHeldItemGraphic();
                 {
                     i32 horizontal_offset = 0;
-                    this->action_state = 0x21;
+                    this->action_state = PLAYER_ACTION_SHOW_CATCH;
                     PositionCaughtFish(this, horizontal_offset);
                 }
                 FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_PICK_UP_ITEM);
@@ -5552,18 +5552,18 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 ::SetHeldItemFromRucksack(&this->farmer->held_item, this->caught_fish.item);
 
                 this->RefreshHeldItemGraphic();
-                this->action_state = 0x21;
+                this->action_state = PLAYER_ACTION_SHOW_CATCH;
                 PositionCaughtFish(this, 0);
                 FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_PICK_UP_ITEM);
                 return;
             }
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
-        this->action_state = 0;
+        this->action_state = PLAYER_ACTION_IDLE;
         return;
     }
-    case 33: {
+    case PLAYER_ACTION_SHOW_CATCH: {
         if (!this->IsAnimationCountdownZero())
             break;
         {
@@ -5571,11 +5571,11 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             GetGameWorld(*this)->QueueScript(
                 request.Assign(EventScript_1044_AchievementEvent_Fishing_MilestoneReward, 0), 0);
         }
-        this->action_state = 0;
+        this->action_state = PLAYER_ACTION_IDLE;
         held_graphic.SetPosition(0, 0, 21 << 16);
         break;
     }
-    case 25: {
+    case PLAYER_ACTION_TILL_SOIL: {
         GameObject * world = GetGameWorld(*this);
         for (u32 lane = 0; lane <= 4; lane++) {
             if (this->tool_target.hoe.active_rows[lane]) {
@@ -5626,11 +5626,11 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         else if (this->hoe_coins)
             ::GivePlayerMoney(this, this->hoe_coins);
         else
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
         world->SpawnPendingFarmMoles();
         return;
     }
-    case 28: {
+    case PLAYER_ACTION_CUT_GRASS: {
         if (this->tool_target.spiral.swing_step != this->tool_target.spiral.swing_limit
             && this->IsAnimationCountdownZero())
             ++this->tool_target.spiral.swing_step;
@@ -5653,16 +5653,16 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (this->tool_target.spiral.last_rank <= this->tool_target.spiral.rank) {
             AwardPlayerToolExperience(*this, 1);
             if (this->IsAnimationCountdownZero())
-                this->action_state = 0;
+                this->action_state = PLAYER_ACTION_IDLE;
             else
-                this->action_state = 0x1d;
+                this->action_state = PLAYER_ACTION_FINISH_SICKLE_SWING;
         } else
             ++this->tool_target.spiral.rank;
         return;
     }
-    case 29:
+    case PLAYER_ACTION_FINISH_SICKLE_SWING:
         if (this->IsAnimationCountdownZero())
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
         break;
     // Evaluate the countdown locally in these action cases to preserve the Thumb spill order.
 #define PLAYER_ANIMATION_FINISHED() \
@@ -5672,19 +5672,19 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             finished = true; \
         finished; \
     })
-    case 27:
+    case PLAYER_ACTION_REFILL_WATERING_CAN:
         if (PLAYER_ANIMATION_FINISHED()) {
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             {
                 u32 capacity = this->GetMaxWateringCanCapacity();
                 ::SetWateringCanWater(*this->farmer, capacity);
             }
         }
         break;
-    case 26: {
+    case PLAYER_ACTION_WATER_SOIL: {
         if (::GetWateringCanWater(*this->farmer) == 0) {
             AwardPlayerToolExperience(*this, 4);
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
         PlayerOffset water_offset;
@@ -5705,28 +5705,28 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             return;
         if (++this->tool_target.rectangle.column == this->tool_target.rectangle.columns) {
             AwardPlayerToolExperience(*this, 4);
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
         } else
             this->tool_target.rectangle.row = 0;
         return;
     }
-    case 21:
+    case PLAYER_ACTION_SHOW_SELECTED_TOOL:
         if (--this->action_timer == 0) {
-            this->action_state = 5;
+            this->action_state = PLAYER_ACTION_SELECT_TOOL;
             this->HideHeldGraphic();
         }
         break;
-    case 22: {
+    case PLAYER_ACTION_WHISTLE: {
         if (!PLAYER_ANIMATION_FINISHED())
             break;
         GameObject * game = GetGameWorld(*this);
         Location position = this->GetLocation();
-        if (this->whistle_targets & 1) {
+        if (this->whistle_targets & PLAYER_WHISTLE_DOG) {
             DogActor * dog = static_cast<DogActor *>(game->GetEntity(ENTITY_FARM_DOG));
             if (dog)
                 dog->RespondToCall(position);
         }
-        if (this->whistle_targets & 2) {
+        if (this->whistle_targets & PLAYER_WHISTLE_HORSE) {
             HorseActor * horse = static_cast<HorseActor *>(game->GetEntity(ENTITY_FARM_HORSE));
             if (horse)
                 horse->RespondToCall(position);
@@ -5736,31 +5736,31 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             if (npc)
                 ::PauseNpcNearLocation(*npc, position);
         }
-        this->action_state = 0;
+        this->action_state = PLAYER_ACTION_IDLE;
         break;
     }
-    case 18:
+    case PLAYER_ACTION_STORE_ITEM:
         if (PLAYER_ANIMATION_FINISHED())
-            this->action_state = 4;
+            this->action_state = PLAYER_ACTION_RUCKSACK;
         break;
-    case 19:
+    case PLAYER_ACTION_CYCLE_PUT_AWAY:
         if (PLAYER_ANIMATION_FINISHED()) {
             this->RefreshHeldItemGraphic();
-            this->action_state = 20;
+            this->action_state = PLAYER_ACTION_CYCLE_TAKE_OUT;
             FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
         }
         break;
-    case 20:
+    case PLAYER_ACTION_CYCLE_TAKE_OUT:
         if (PLAYER_ANIMATION_FINISHED())
-            this->action_state = 4;
+            this->action_state = PLAYER_ACTION_RUCKSACK;
         break;
-    case 23:
+    case PLAYER_ACTION_START_EMOTE:
         if (PLAYER_ANIMATION_FINISHED()) {
-            this->action_state = 6;
+            this->action_state = PLAYER_ACTION_EMOTE;
             ::StartActorSpriteEffect(*this, 8, 1);
         }
         break;
-    case 34: {
+    case PLAYER_ACTION_MOUNT_HORSE: {
         if (PLAYER_ANIMATION_FINISHED()) {
             HorseActor * horse = static_cast<HorseActor *>(
                 GetGameWorld(*this)->GetEntity(ENTITY_FARM_HORSE));
@@ -5771,22 +5771,22 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             u32 facing = horse->facing;
             if (this->facing != facing)
                 this->SetAnimFacing(facing);
-            this->action_state = 7;
+            this->action_state = PLAYER_ACTION_RIDE_HORSE;
         } else {
             this->x_speed_q16 = this->mounting_velocity_x_q16;
             this->y_speed_q16 = this->mounting_velocity_y_q16;
         }
         break;
     }
-    case 35:
+    case PLAYER_ACTION_DISMOUNT_HORSE:
         if (PLAYER_ANIMATION_FINISHED()) {
             HorseActor * horse = static_cast<HorseActor *>(
                 GetGameWorld(*this)->GetEntity(ENTITY_FARM_HORSE));
             horse->EndRiding();
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
         }
         break;
-    case 17:
+    case PLAYER_ACTION_PICK_UP:
         if (PLAYER_ANIMATION_FINISHED()) {
             i32 center;
             this->action_state = (center = 0);
@@ -5794,25 +5794,25 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             ::CheckPlayerCollectionEvents(*this);
         }
         break;
-    case 15:
-    case 16:
-    case 24:
+    case PLAYER_ACTION_EAT:
+    case PLAYER_ACTION_DRINK:
+    case PLAYER_ACTION_END_EMOTE:
         if (PLAYER_ANIMATION_FINISHED())
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
         break;
-    case 36:
-    case 37:
-    case 38:
-    case 39:
-    case 40:
-    case 41:
+    case PLAYER_CONDITION_STAMINA_HALF:
+    case PLAYER_CONDITION_STAMINA_FIFTH:
+    case PLAYER_CONDITION_STAMINA_TWENTIETH:
+    case PLAYER_CONDITION_STAMINA_EMPTY:
+    case PLAYER_CONDITION_FATIGUE_HALF:
+    case PLAYER_CONDITION_FATIGUE_HIGH:
         if (PLAYER_ANIMATION_FINISHED())
             this->RestoreAfterScriptedAnimation();
         break;
-    case 42:
+    case PLAYER_CONDITION_FATIGUE_MAX:
         if (PLAYER_ANIMATION_FINISHED()) {
             i32 event_context = 0;
-            this->action_state = 43;
+            this->action_state = PLAYER_ACTION_WAIT_FOR_RECOVERY;
             {
                 GameSceneScriptRequest request;
                 GetGameWorld(*this)->QueueScript(
@@ -5822,10 +5822,10 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             }
         }
         break;
-    case 45: {
+    case PLAYER_ACTION_JUMP_ON_HORSE: {
         if (PLAYER_ANIMATION_FINISHED()) {
             u32 stopped = PLAYER_MOVE_STILL;
-            this->action_state = 7;
+            this->action_state = PLAYER_ACTION_RIDE_HORSE;
             this->movement_mode = stopped;
             FinishPlayerJumpMotion(this);
             ::UpdatePlayerPedometer(*this);
@@ -5835,10 +5835,10 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             AdvancePlayerJumpMotion(this);
         break;
     }
-    case 44: {
+    case PLAYER_ACTION_JUMP: {
         i32 next;
         if (PLAYER_ANIMATION_FINISHED()) {
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
             this->movement_mode = PLAYER_MOVE_STILL;
             FinishPlayerJumpMotion(this);
             {
@@ -5891,100 +5891,100 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         break;
     }
-    case 46:
+    case PLAYER_ACTION_EMPTY_BASKET:
         if (PLAYER_ANIMATION_FINISHED()) {
             this->RefreshHeldItemGraphic();
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
         }
         break;
-    case 47:
+    case PLAYER_ACTION_RAISE_BERRY:
         if (--this->action_timer == 0) {
-            this->action_state = 48;
+            this->action_state = PLAYER_ACTION_SHOW_BERRY;
             this->action_timer = 30;
             held_graphic.SetPosition(0, 0, 21 << 16);
         }
         break;
-    case 48:
+    case PLAYER_ACTION_SHOW_BERRY:
         if (--this->action_timer == 0) {
-            this->action_state = 15;
+            this->action_state = PLAYER_ACTION_EAT;
             this->HideHeldGraphic();
             FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_EAT);
         }
         break;
-    case 49:
+    case PLAYER_ACTION_RECEIVE_MONEY:
         if (PLAYER_ANIMATION_FINISHED()) {
-            this->action_state = 50;
+            this->action_state = PLAYER_ACTION_SHOW_MONEY;
             this->action_timer = 30;
         }
         break;
-    case 50:
+    case PLAYER_ACTION_SHOW_MONEY:
         if (--this->action_timer == 0) {
-            this->action_state = 51;
+            this->action_state = PLAYER_ACTION_STORE_MONEY;
             FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
             this->HideHeldGraphic();
             return;
         }
         break;
-    case 51:
+    case PLAYER_ACTION_STORE_MONEY:
         if (PLAYER_ANIMATION_FINISHED())
-            this->action_state = 0;
+            this->action_state = PLAYER_ACTION_IDLE;
         break;
-    case 54:
+    case PLAYER_ACTION_RAISE_FOOD:
         if (PLAYER_ANIMATION_FINISHED()) {
-            this->action_state = 56;
+            this->action_state = PLAYER_ACTION_HOLD_FOOD;
             this->action_timer = 30;
         }
         break;
-    case 56:
+    case PLAYER_ACTION_HOLD_FOOD:
         if (--this->action_timer == 0) {
             FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_EAT);
             this->held_graphic.state = 0;
-            this->action_state = 15;
+            this->action_state = PLAYER_ACTION_EAT;
         }
         break;
-    case 55:
+    case PLAYER_ACTION_RAISE_DRINK:
         if (PLAYER_ANIMATION_FINISHED()) {
-            this->action_state = 57;
+            this->action_state = PLAYER_ACTION_HOLD_DRINK;
             this->action_timer = 30;
         }
         break;
-    case 57:
+    case PLAYER_ACTION_HOLD_DRINK:
         if (--this->action_timer == 0) {
             FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_DRINK);
             this->held_graphic.state = 0;
-            this->action_state = 16;
+            this->action_state = PLAYER_ACTION_DRINK;
         }
         break;
-    case 52:
+    case PLAYER_ACTION_RECEIVE_TOOL:
         if (--this->action_timer == 0) {
             ::CheckPlayerCollectionEvents(*this);
             this->RestoreAfterScriptedAnimation();
         }
         break;
-    case 53: {
+    case PLAYER_ACTION_BACK_OUT_OF_BLOCKED_TILE: {
         if (::IsActorTerrainBlocked(*this)) {
-            u8 dir53 = this->facing;
-            switch (dir53) {
-            case 0:
+            u8 facing = this->facing;
+            switch (facing) {
+            case FACING_DOWN:
                 this->y_speed_q16 = static_cast<u32>(-65536);
                 break;
-            case 1:
+            case FACING_UP:
                 this->y_speed_q16 = 65536;
                 break;
-            case 3:
+            case FACING_RIGHT:
                 this->x_speed_q16 = static_cast<u32>(-65536);
                 break;
-            case 2:
+            case FACING_LEFT:
                 this->x_speed_q16 = 65536;
                 break;
             }
             break;
         }
-        this->action_state = 0;
+        this->action_state = PLAYER_ACTION_IDLE;
         break;
     }
 #undef PLAYER_ANIMATION_FINISHED
-    case 43:
+    case PLAYER_ACTION_WAIT_FOR_RECOVERY:
         stopped = 0;
         break;
     }
@@ -6099,7 +6099,7 @@ bool PlayerActor::IsHoldingTool()
 bool PlayerActor::IsRidingHorse() const
 {
     bool riding = false;
-    if (action_state == 7 || action_state == 0x2D)
+    if (action_state == PLAYER_ACTION_RIDE_HORSE || action_state == PLAYER_ACTION_JUMP_ON_HORSE)
         riding = true;
     return riding;
 }
