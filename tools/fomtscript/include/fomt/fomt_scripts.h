@@ -243,7 +243,7 @@ enum
     /* 0x00E1 */ EventScript_0225_SystemMenu_ClockCalendarDisplay,
     /* 0x00E2 */ EventScript_0226_LocationInteraction_OpenMountainCottageClock,
     /* 0x00E3 */ EventScript_0227_LocationInteraction_InspectMountainAndBeachCottageTable,
-    /* 0x00E4 */ EventScript_0228_LocationTransition_BlockMothersHillAccessDuringSnowstorm,
+    /* 0x00E4 */ EventScript_0228_LocationTransition_EnterMothersHillMiddleWithWeatherCheck,
     /* 0x00E5 */ EventScript_0229_LocationInteraction_InspectClinicBedDuringCliffRecovery,
     /* 0x00E6 */ EventScript_0230_LocationInteraction_InspectClinic1FWestBookshelf,
     /* 0x00E7 */ EventScript_0231_LocationInteraction_InspectClinic1FCenterBookshelf,

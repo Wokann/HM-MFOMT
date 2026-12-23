@@ -2059,10 +2059,10 @@ script_symbols
     },
 
     // Script ID: 0228
-    EventScript_0228_LocationTransition_BlockMothersHillAccessDuringSnowstorm
+    EventScript_0228_LocationTransition_EnterMothersHillMiddleWithWeatherCheck
     {
-        gText_LocationTransition_BlockMothersHillAccessDuringSnowstorm_TyphoonBlocksOutdoorTravel,
-        gText_LocationTransition_BlockMothersHillAccessDuringSnowstorm_SnowstormBlocksOutdoorTravel,
+        gText_LocationTransition_EnterMothersHillMiddleWithWeatherCheck_TyphoonBlocksOutdoorTravel,
+        gText_LocationTransition_EnterMothersHillMiddleWithWeatherCheck_SnowstormBlocksOutdoorTravel,
     },
 
     // Script ID: 0229

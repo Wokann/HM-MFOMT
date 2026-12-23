@@ -4,8 +4,8 @@
 
 #if defined(REGION_US)
 #include "EventScript_0422_LocationInteraction_InspectAjaWineryWineRack.h"
-
 #endif
+
 void EventScript_0422_LocationInteraction_InspectAjaWineryWineRack(void)
 {
 #if defined(REGION_JP)
