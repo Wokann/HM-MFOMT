@@ -6,9 +6,9 @@
 const struct ObjectIconsArchive
 {
     u32 selection_count;
-    struct IndexedResourceArchiveEntry selections[504];
+    struct IndexedResourceArchiveEntry selections[OBJECT_ICON_SELECTION_COUNT];
     u32 group_count;
-    struct IndexedResourceArchiveGroupDescriptor groups[OBJECT_ICON_COUNT];
+    struct IndexedResourceArchiveGroupDescriptor groups[OBJECT_ICON_GROUP_COUNT];
     u32 sprite_count;
     struct HardwareSpriteOamRecord sprites[101];
     u32 tile_count;
@@ -17,7 +17,7 @@ const struct ObjectIconsArchive
     u32 palettes[INCBIN_SIZE(OBJECT_ICONS_PALETTE_FILES) / sizeof(u32)];
     u32 auxiliary_count;
     u32 frame_count;
-    struct IndexedResourceEntry frames[543];
+    struct IndexedResourceEntry frames[OBJECT_ICON_FRAME_COUNT];
 } gCommonIndexedResourceArchive = {
     .selection_count = ARRAY_COUNT(gCommonIndexedResourceArchive.selections),
     .selections = {

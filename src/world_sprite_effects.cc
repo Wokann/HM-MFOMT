@@ -1,5 +1,6 @@
 #pragma implementation "world_sprite_effects.hh"
 #include "world_sprite_effects.hh"
+#include "constants/object_icons.h"
 #include "new.hh"
 #include "gbaio.h"
 #include "scene_sprite.hh"
@@ -87,34 +88,34 @@ WorldSpriteEffects::WorldSpriteEffects(GameObjectBase *world, i32 map_data)
         if (effects->use_snow_resources) {
             switch (frame_index) {
             case WORLD_SPRITE_EFFECT_CUT_VEGETATION:
-                resource_index = 481;
+                resource_index = ICON_EFFECT_CUT_VEGETATION;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_LUMBER:
-                resource_index = 428;
+                resource_index = ICON_EFFECT_BREAK_LUMBER_SNOW;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER:
-                resource_index = 427;
+                resource_index = ICON_EFFECT_BREAK_GOLDEN_LUMBER_SNOW;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE:
-                resource_index = 430;
+                resource_index = ICON_EFFECT_BREAK_SMALL_STONE_SNOW;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_BRANCH:
-                resource_index = 426;
+                resource_index = ICON_EFFECT_BREAK_BRANCH_SNOW;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK:
-                resource_index = 329;
+                resource_index = ICON_EFFECT_BREAK_MINE_ROCK;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE:
-                resource_index = 429;
+                resource_index = ICON_EFFECT_BREAK_LARGE_STONE_SNOW;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_STUMP:
-                resource_index = 431;
+                resource_index = ICON_EFFECT_BREAK_STUMP_SNOW;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE:
-                resource_index = 425;
+                resource_index = ICON_EFFECT_BREAK_LARGE_PLOT_STONE_SNOW;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE:
-                resource_index = 424;
+                resource_index = ICON_EFFECT_BREAK_HUGE_STONE_SNOW;
                 break;
             default:
                 resource_index = 0;
@@ -123,34 +124,34 @@ WorldSpriteEffects::WorldSpriteEffects(GameObjectBase *world, i32 map_data)
         } else {
             switch (frame_index) {
             case WORLD_SPRITE_EFFECT_CUT_VEGETATION:
-                resource_index = 481;
+                resource_index = ICON_EFFECT_CUT_VEGETATION;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_LUMBER:
-                resource_index = 283;
+                resource_index = ICON_EFFECT_BREAK_LUMBER;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER:
-                resource_index = 214;
+                resource_index = ICON_EFFECT_BREAK_GOLDEN_LUMBER;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE:
-                resource_index = 440;
+                resource_index = ICON_EFFECT_BREAK_SMALL_STONE;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_BRANCH:
-                resource_index = 77;
+                resource_index = ICON_EFFECT_BREAK_BRANCH;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK:
-                resource_index = 329;
+                resource_index = ICON_EFFECT_BREAK_MINE_ROCK;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE:
-                resource_index = 401;
+                resource_index = ICON_EFFECT_BREAK_LARGE_STONE;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_STUMP:
-                resource_index = 445;
+                resource_index = ICON_EFFECT_BREAK_STUMP;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE:
-                resource_index = 62;
+                resource_index = ICON_EFFECT_BREAK_LARGE_PLOT_STONE;
                 break;
             case WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE:
-                resource_index = 60;
+                resource_index = ICON_EFFECT_BREAK_HUGE_STONE;
                 break;
             default:
                 resource_index = 0;
