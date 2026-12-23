@@ -510,10 +510,9 @@ void SupermarketPurchaseSceneCore::Run()
 
                     u32 unplaced;
                     if (remaining != 0) {
-                        // This folded-out constraint keeps the receipt registers live during
-                        // allocation without adding a phase write or a runtime branch.
+                        // The folded receipt write keeps both operands live during register allocation.
                         if ((static_cast<u16>(remaining) >> 16) != 0)
-                            asm("" : : "l"(current_phase), "l"(receipt_phase));
+                            *current_phase = receipt_phase;
                         unplaced = save->farmer.rucksack.AddAmountOfFood(offer.item_id, remaining);
                         if (remaining > unplaced)
                             all_delivered = false;

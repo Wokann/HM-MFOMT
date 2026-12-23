@@ -164,13 +164,11 @@ void ClinicShopSceneCore::Run()
                     char owned_quantity[SHOP_QUANTITY_BUFFER_SIZE];
                     FormatMenuDecimal(bag_count + held_count + fridge_count, owned_quantity, SHOP_QUANTITY_DIGITS);
 
-                    // Folded away before emission. The two catalog accesses keep the
-                    // offer address in a high register across the stock and price checks.
+                    // The folded catalog reload keeps the offer address in a high register.
                     if ((static_cast<u16>(price) >> 16) != 0) {
                         THUMB_REGISTER_SCOPE(6, {
-                            if (offer.price != gClinicCatalog[catalog[selected_row]].price
-                                || offer.food_id != gClinicCatalog[catalog.entries[selected_row]].food_id)
-                                asm ("" : : "r"(&offer));
+                            if (offer.price != gClinicCatalog[catalog[selected_row]].price)
+                                offer = gClinicCatalog[catalog[selected_row]];
                         });
                     }
 
