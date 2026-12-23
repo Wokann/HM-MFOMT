@@ -411,7 +411,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             if (entry.sprite->UpdateAnimation().flags.wrapped) {
                 entry.status.phase = MOLE_WAITING;
                 GameSceneIndexedSprite * sprite = entry.sprite.Get();
-                sprite->SetAnimation(ANIMATION_ID_2215);
+                sprite->SetAnimation(ANIMATION_FARM_MOLE_WAIT);
                 entry.remaining_frames = 120;
             }
             break;

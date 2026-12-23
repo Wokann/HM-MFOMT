@@ -1,3 +1,4 @@
+#include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/fishing.h"
 #include "constants/food.h"
@@ -527,7 +528,6 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         DailyAmountColumn      = DailyLabelColumn + expense_label.TileWidth,
         SeasonalLabelColumn    = 4 + month_unit.TileWidth,
         SeasonalAmountColumn   = SeasonalLabelColumn + expense_label.TileWidth,
-        MoleIcon               = 0x8A7
     };
 
     ScrollState * state = scroll.Get();
@@ -829,7 +829,7 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
 
     if (GetFarmerMoleHitCount(save_image->farmer) != 0) {
         Fill2DGfxTilemapRect(&state->rows[row][4], MolesTile, moles_heading.TileWidth, 2, 0, 32);
-        AddMoleIcon(this, row * 8, ResolveIndexedResourceGroup(&actors, MoleIcon));
+        AddMoleIcon(this, row * 8, ResolveIndexedResourceGroup(&actors, ANIMATION_FARM_MOLE_WAIT));
         row += 2;
         DrawMenuDecimal(GetFarmerMoleHitCount(save_image->farmer), &state->rows[row][25], NumberTile, 0, 32);
         Fill2DGfxTilemapRect(&state->rows[row][26],
