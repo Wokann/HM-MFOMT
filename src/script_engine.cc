@@ -6,6 +6,7 @@
 #include "constants/entities.h"
 #include "mfomt_callables.h"
 #include "constants/events.h"
+#include "constants/family.h"
 #include "constants/festivals.h"
 #include "constants/food.h"
 #include "constants/global.h"
@@ -3436,7 +3437,7 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_CHILD_CAN_WALK: {
         Child * child = engine->save->npcs.GetChild();
         if (child == nullptr)
-            return 0;
+            return CHILD_WALKING_NOT_YET;
         return child->CanWalk();
     }
     case VAR_CHILD_BIRTHDAY_SEASON: {
@@ -3479,14 +3480,14 @@ int ScriptEngine::VarGet(u32 variable_id)
         return GetScriptFinalEventRivalDays(engine, ENTITY_CLIFF, true);
     case VAR_DAYS_SINCE_PREGNANCY_EVENT: {
         GameEventState const & event = engine->save->event_state;
-        if (event.kai_pregnancy_event_state == 2
-            || event.cliff_pregnancy_event_state == 2
-            || event.doctor_pregnancy_event_state == 2
-            || event.rick_pregnancy_event_state == 2
-            || event.gray_pregnancy_event_state == 2
-            || event.kappa_pregnancy_event_state == 2
-            || event.won_pregnancy_event_state == 2
-            || event.gourmet_pregnancy_event_state == 2)
+        if (event.kai_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+            || event.cliff_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+            || event.doctor_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+            || event.rick_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+            || event.gray_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+            || event.kappa_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+            || event.won_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+            || event.gourmet_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED)
             return engine->save->npcs.days_since_pregnancy_event;
         return 0;
     }
@@ -4929,7 +4930,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         break;
     case VAR_CHILD_CAN_WALK: {
         Child * child = save->npcs.GetChild();
-        if (child != nullptr && value != 0 && !child->CanWalk())
+        if (child != nullptr && value != CHILD_WALKING_NOT_YET && !child->CanWalk())
             child->SetCanWalk();
         break;
     }

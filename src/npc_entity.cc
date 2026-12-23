@@ -1569,7 +1569,7 @@ extern "C" void RefreshChildNpcAnimations(ChildNpcActor & actor)
         return;
     u32 idle = ANIMATION_CHILD_WALKING_IDLE;
     u32 walking = ANIMATION_CHILD_FIRST_STEPS_WALK;
-    if (child->GetAgeDays() < 60) {
+    if (child->GetAgeDays() < CHILD_AGE_DAYS_PRE_WALKING_STAGE_START) {
         if (IsNpcInUpperFarmhouseStrip(actor))
             idle = ANIMATION_CHILD_INFANT_SLEEPING;
     } else if (IsNpcInUpperFarmhouseStrip(actor)) {
@@ -1609,7 +1609,7 @@ void ChildNpcActor::Update(EntityUpdateContext const & context)
     if (visual_controller.Get() != nullptr) {
         GameStateSaveImage const * game = schedule_context;
         Child const * child = game->npcs.GetChild();
-        if (child != nullptr && child->GetAgeDays() < 60 && IsNpcInUpperFarmhouseStrip(*this)) {
+        if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_PRE_WALKING_STAGE_START && IsNpcInUpperFarmhouseStrip(*this)) {
             if (idle_animation_countdown != 0) {
                 --idle_animation_countdown;
             } else {

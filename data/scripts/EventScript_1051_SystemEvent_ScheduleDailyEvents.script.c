@@ -189,7 +189,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                                             }
                                                                             else
                                                                             {
-                                                                                if (VarGet(VAR_RICK_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                                                                if (VarGet(VAR_RICK_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                                                                 {
                                                                                     VarSet(VAR_RICK_CHILD_INJURY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                     JumpToScript(EventScript_0696_FamilyEvent_Rick_ChildInjury);
@@ -253,7 +253,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                                                 }
                                                                                 else
                                                                                 {
-                                                                                    if (VarGet(VAR_KAI_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                                                                    if (VarGet(VAR_KAI_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                                                                     {
                                                                                         VarSet(VAR_KAI_CHILD_INJURY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                         JumpToScript(EventScript_0693_FamilyEvent_Kai_ChildInjury);
@@ -317,7 +317,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                                                     }
                                                                                     else
                                                                                     {
-                                                                                        if (VarGet(VAR_CLIFF_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                                                                        if (VarGet(VAR_CLIFF_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                                                                         {
                                                                                             VarSet(VAR_CLIFF_CHILD_INJURY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                             JumpToScript(EventScript_0694_FamilyEvent_Cliff_ChildInjury);
@@ -381,7 +381,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                                                         }
                                                                                         else
                                                                                         {
-                                                                                            if (VarGet(VAR_GRAY_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                                                                            if (VarGet(VAR_GRAY_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                                                                             {
                                                                                                 VarSet(VAR_GRAY_CHILD_INJURY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                                 JumpToScript(EventScript_0697_FamilyEvent_Gray_ChildInjury);
@@ -445,7 +445,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                                                             }
                                                                                             else
                                                                                             {
-                                                                                                if (VarGet(VAR_DOCTOR_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                                                                                if (VarGet(VAR_DOCTOR_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                                                                                 {
                                                                                                     VarSet(VAR_DOCTOR_CHILD_INJURY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                                     JumpToScript(EventScript_0695_FamilyEvent_Doctor_ChildInjury);
@@ -557,7 +557,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                                                                     }
                                                                                                     else
                                                                                                     {
-                                                                                                        if (VarGet(VAR_WON_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                                                                                        if (VarGet(VAR_WON_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                                                                                         {
                                                                                                             VarSet(VAR_WON_CHILD_INJURY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                                             JumpToScript(EventScript_0917_FamilyEvent_Won_ChildInjury);
@@ -613,7 +613,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                                                                         }
                                                                                                         else
                                                                                                         {
-                                                                                                            if (VarGet(VAR_GOURMET_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                                                                                            if (VarGet(VAR_GOURMET_CHILD_INJURY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                                                                                             {
                                                                                                                 VarSet(VAR_GOURMET_CHILD_INJURY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                                                 JumpToScript(EventScript_0915_FamilyEvent_Gourmet_ChildInjury);

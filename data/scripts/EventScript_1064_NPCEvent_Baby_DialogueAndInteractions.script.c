@@ -1027,7 +1027,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
         switch (GetEntityMapId(ENTITY_CHILD))
         {
             case MAP_FARMHOUSE:
-                if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
+                if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
                 {
                     if (GetNpcFriendship(ENTITY_CHILD) <= 100)
                     {
@@ -1082,7 +1082,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_CHILD_AGE_DAYS) < 200)
+                    if (VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_CHILD_DIALOGUE_SECOND_STAGE_START)
                     {
                         if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                         {
@@ -1097,7 +1097,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                     }
                     else
                     {
-                        if (VarGet(VAR_CHILD_AGE_DAYS) >= 200 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_SATURATED_MAXIMUM)
+                        if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_CHILD_DIALOGUE_SECOND_STAGE_START && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_SATURATED_MAXIMUM)
                         {
                             if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {

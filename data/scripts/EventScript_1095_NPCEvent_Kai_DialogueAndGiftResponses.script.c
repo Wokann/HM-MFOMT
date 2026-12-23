@@ -916,7 +916,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_KAI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                     {
-                                        if (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                        if (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                         {
                                             if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                             {
@@ -933,7 +933,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 110)
+                                            if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_SPOUSE_FIRST_STEPS_DIALOGUE_START)
                                             {
                                                 if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                 {
@@ -948,7 +948,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_CHILD_AGE_DAYS) >= 110 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START || VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
+                                                if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_SPOUSE_FIRST_STEPS_DIALOGUE_START && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START || VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
                                                 {
                                                     if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                     {
@@ -963,7 +963,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
+                                                    if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_SPOUSE_OLDER_CHILD_DIALOGUE_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                     {
                                                         if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                         {
@@ -978,7 +978,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (VarGet(VAR_CHILD_AGE_DAYS) >= 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
+                                                        if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_SPOUSE_OLDER_CHILD_DIALOGUE_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                         {
                                                             if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                             {

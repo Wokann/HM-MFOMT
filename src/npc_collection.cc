@@ -1,5 +1,7 @@
 #include "constants/calendar.h"
 #include "constants/entities.h"
+#include "constants/events.h"
+#include "constants/family.h"
 #include "constants/maps.h"
 #include "config.h"
 #include "npc_collection.hh"
@@ -689,12 +691,16 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     ResetHarvestSpriteForDay(timid, HARVEST_SPRITE_TIMID);
     ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_TIMID);
 
-    if (events.kai_pregnancy_event_state == 2 || events.cliff_pregnancy_event_state == 2
-        || events.doctor_pregnancy_event_state == 2 || events.rick_pregnancy_event_state == 2
-        || events.gray_pregnancy_event_state == 2 || events.kappa_pregnancy_event_state == 2
-        || events.won_pregnancy_event_state == 2 || events.gourmet_pregnancy_event_state == 2) {
+    if (events.kai_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.cliff_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.doctor_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.rick_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.gray_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.kappa_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.won_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.gourmet_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED) {
         // The native check is equality, not a clamp for larger saved values.
-        if (days_since_pregnancy_event != 60)
+        if (days_since_pregnancy_event != PREGNANCY_DAYS_CHILDBIRTH_EVENT_START)
             ++days_since_pregnancy_event;
     }
 
