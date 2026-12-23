@@ -133,7 +133,7 @@ u32 GetFarmDegreeAnimalsScore(FarmDegree const * degree)
     }
     score += (affection + training) * 10;
     score += (engine.VarGet(VAR_FRISBEE_TOURNAMENT_WINS)
-            + engine.VarGet(VAR_FESTIVAL_HORSE_RACE_WINS)
+            + engine.VarGet(VAR_HORSE_RACE_WINS)
             + engine.VarGet(VAR_CHICKEN_FESTIVAL_WINS)
             + engine.VarGet(VAR_COW_FESTIVAL_WINS)
             + engine.VarGet(VAR_SHEEP_FESTIVAL_WINS)) * 1000;
@@ -711,7 +711,7 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_JEWEL_OF_TRUTH_FROM_REFRIGERATOR_COLLECTED) != 0)
         score += 100;
-    if (engine.VarGet(VAR_JEWEL_OF_TRUTH_FROM_FESTIVAL_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED) != 0)
+    if (engine.VarGet(VAR_JEWEL_OF_TRUTH_FROM_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED) != 0)
         score += 100;
     if (engine.VarGet(VAR_JEWEL_OF_TRUTH_PURCHASED_FROM_WON) != 0)
         score += 100;
@@ -809,11 +809,11 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_WON_APPLE_SHUFFLE_GAME_INTRODUCED) != 0)
         score += 100;
-    if (engine.VarGet(VAR_FARM_DEGREE_EVENT_FLAG) != 0)
+    if (engine.VarGet(VAR_FARM_DEGREE_100_POINT_EVENT_RECORDED) != 0)
         score += 100;
     if (engine.VarGet(VAR_WON_ITEM_SELLING_SERVICE_UNLOCKED) != 0)
         score += 100;
-    if (engine.VarGet(VAR_ALL_SEVEN_RINGS_COMPLETION_STATE) != 0)
+    if (engine.VarGet(VAR_ALL_SEVEN_RINGS_OBTAINED) != 0)
         score += 100;
     if (engine.VarGet(VAR_TV_FAIRY_AND_ME_HIS_STORY_COMPLETED) != 0)
         score += 100;
@@ -825,7 +825,7 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_TV_MECHABOT_ULTROR_COMPLETED) != 0)
         score += 100;
-    if (engine.VarGet(VAR_TV_MECHABOT_GENESIS_COMPLETED) != 0)
+    if (engine.VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_COMPLETED) != 0)
         score += 100;
     if (engine.VarGet(VAR_TV_ST_EMERALD_ACADEMY_COMPLETED) != 0)
         score += 100;

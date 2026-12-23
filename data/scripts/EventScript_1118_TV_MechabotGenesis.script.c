@@ -11,7 +11,7 @@ void EventScript_1118_TV_MechabotGenesis(void)
     SetTextVariableToString(TEXT_VARIABLE_2, gText_TV_MechabotGenesis_UltrorTitle);
     SetTextVariableToString(TEXT_VARIABLE_3, gText_TV_MechabotGenesis_BeginsHereCaption);
     SetTextVariableToString(TEXT_VARIABLE_4, gText_TV_MechabotGenesis_LayoutPadding);
-    switch (VarGet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX))
+    switch (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX))
     {
         case 0:
             var_0 = ShowTelevisionMessage(gText_TV_MechabotGenesis_Episode01);
@@ -74,7 +74,7 @@ void EventScript_1118_TV_MechabotGenesis(void)
             var_0 = ShowTelevisionMessage(gText_TV_MechabotGenesis_Episode20);
             EndTelevisionProgram();
             CloseTalkWindow();
-            VarSet(VAR_TV_MECHABOT_GENESIS_COMPLETED, TRUE);
+            VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_COMPLETED, TRUE);
             break;
     }
     EndTelevisionProgram();

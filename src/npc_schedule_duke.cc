@@ -12,7 +12,7 @@ extern "C" u32 SelectDukeSchedule(GameStateSaveImage const * context)
     u8 weekday = date.weekday;
     if (IsNpcScheduleDateListed(season, day))
         return 5;
-    if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
+    if (save.event_state.ann_cliff_rival_wedding_pending)
         return 0;
     if (save.event_state.grape_harvest_job_told_cliff == 1
         && save.event_state.cliff_permanent_winery_job_event_state == 2) {

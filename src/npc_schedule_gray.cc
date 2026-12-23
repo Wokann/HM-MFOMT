@@ -56,7 +56,7 @@ extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
         }
         return 1;
     }
-    if (save.event_state.mary_and_gray_rival_wedding_routing_state)
+    if (save.event_state.mary_gray_rival_wedding_pending)
         return 0;
     if (count != 0) {
         if (weekday == DAY_OF_WEEK_MONDAY)

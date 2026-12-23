@@ -37,13 +37,13 @@ void EventScript_0479_ShopEvent_Supermarket_BlueFeatherPurchase(void)
                             {
                                 ShowPlayerHoldingTool(ITEM_TOOL_BLUE_FEATHER);
                             }
-                            if (VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) >= 100)
+                            if (VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) >= 100)
                             {
-                                VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, 0);
+                                VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, 0);
                             }
                             else
                             {
-                                VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) + 1);
+                                VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                             }
                         }
                         else
@@ -59,13 +59,13 @@ void EventScript_0479_ShopEvent_Supermarket_BlueFeatherPurchase(void)
                                 {
                                     ShowPlayerHoldingTool(ITEM_TOOL_BLUE_FEATHER);
                                 }
-                                if (VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) >= 100)
+                                if (VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) >= 100)
                                 {
-                                    VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, 0);
+                                    VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, 0);
                                 }
                                 else
                                 {
-                                    VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) + 1);
+                                    VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                                 }
                             }
                             else

@@ -45,7 +45,7 @@ void EventScript_0383_LocationTransition_EnterInn1FWithEventDispatch(void)
             }
             else
             {
-                if (VarGet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ANN_CLIFF_WEDDING_MISSED) == TRUE)
+                if (VarGet(VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_ANN_CLIFF_WEDDING_MISSED) == TRUE)
                 {
                     var_0 = FALSE;
                 }

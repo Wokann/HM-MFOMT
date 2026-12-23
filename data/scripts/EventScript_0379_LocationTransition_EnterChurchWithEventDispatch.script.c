@@ -21,7 +21,7 @@ void EventScript_0379_LocationTransition_EnterChurchWithEventDispatch(void)
         }
         else
         {
-            if (VarGet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE || (VarGet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_POPURI_KAI_WEDDING_MISSED) == TRUE) || (VarGet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ANN_CLIFF_WEDDING_MISSED) == TRUE) || (VarGet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_MARY_GRAY_WEDDING_MISSED) == TRUE) || (VarGet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE))
+            if (VarGet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE || (VarGet(VAR_POPURI_KAI_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_POPURI_KAI_WEDDING_MISSED) == TRUE) || (VarGet(VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_ANN_CLIFF_WEDDING_MISSED) == TRUE) || (VarGet(VAR_MARY_GRAY_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_MARY_GRAY_WEDDING_MISSED) == TRUE) || (VarGet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE))
             {
                 var_0 = TRUE;
             }
@@ -59,31 +59,31 @@ void EventScript_0379_LocationTransition_EnterChurchWithEventDispatch(void)
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_CHURCH, X(184), Y(320));
             SetEntityPosition(ENTITY_PLAYER, X(184), Y(320), FACING_UP);
-            if (VarGet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE)
+            if (VarGet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE)
             {
                 JumpToScript(EventScript_0947_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceChoice);
             }
             else
             {
-                if (VarGet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_POPURI_KAI_WEDDING_MISSED) == TRUE)
+                if (VarGet(VAR_POPURI_KAI_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_POPURI_KAI_WEDDING_MISSED) == TRUE)
                 {
                     JumpToScript(EventScript_0967_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice);
                 }
                 else
                 {
-                    if (VarGet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ANN_CLIFF_WEDDING_MISSED) == TRUE)
+                    if (VarGet(VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_ANN_CLIFF_WEDDING_MISSED) == TRUE)
                     {
                         JumpToScript(EventScript_0987_RivalMarriageEvent_AnnAndCliff_05_Wedding_AttendanceChoice);
                     }
                     else
                     {
-                        if (VarGet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_MARY_GRAY_WEDDING_MISSED) == TRUE)
+                        if (VarGet(VAR_MARY_GRAY_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_MARY_GRAY_WEDDING_MISSED) == TRUE)
                         {
                             JumpToScript(EventScript_1005_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceChoice);
                         }
                         else
                         {
-                            if (VarGet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE)
+                            if (VarGet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE)
                             {
                                 JumpToScript(EventScript_1025_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice);
                             }

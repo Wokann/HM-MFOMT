@@ -4,7 +4,7 @@
 
 CookingRecipeInventory::CookingRecipeInventory()
     : failed_dish(false), failed_drink(false), failed_pot_dish(false),
-      failed_dessert(false), failed_bread(false), failed_noodles(false), cooking_achievement_recorded(false)
+      failed_dessert(false), failed_bread(false), failed_noodles(false), all_recipes_learned(false)
 {
     u16 previous_id = 0;
     u16 count = 0;
@@ -39,7 +39,7 @@ void CookingRecipeInventory::LearnRecipe(CookingRecipeRecord const * recipe)
             for (int ingredient = 0; ingredient < 8; ++ingredient)
                 stored->ingredients[ingredient] = recipe->ingredients[ingredient];
             if (CountLearnedRecipes() == record_count)
-                RecordCookingAchievement();
+                MarkAllRecipesLearned();
             break;
         }
     }
@@ -126,12 +126,12 @@ CookingRecipeEvaluation CookingRecipeInventory::GetLearnedFoodRecipe(u32 ordinal
     return result;
 }
 
-void CookingRecipeInventory::RecordCookingAchievement()
+void CookingRecipeInventory::MarkAllRecipesLearned()
 {
-    cooking_achievement_recorded = true;
+    all_recipes_learned = true;
 }
 
-bool CookingRecipeInventory::IsCookingAchievementRecorded() const
+bool CookingRecipeInventory::HasLearnedAllRecipes() const
 {
-    return cooking_achievement_recorded;
+    return all_recipes_learned;
 }

@@ -12,7 +12,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
     u8 weekday = date.weekday;
     if (IsNpcScheduleDateListed(season, day))
         return 3;
-    if (save->event_state.elli_and_doctor_rival_wedding_routing_state)
+    if (save->event_state.elli_doctor_rival_wedding_pending)
         return 0;
     if (weekday == DAY_OF_WEEK_WEDNESDAY)
         return 2;

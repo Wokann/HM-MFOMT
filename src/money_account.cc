@@ -11,7 +11,7 @@ MoneyAccount * InitializeMoneyAccount(MoneyAccount * account)
     account->balance = 500;
     account->daily_total_exceeded_five_digits = 0;
     account->balance_exceeded_eight_digits = 0;
-    account->balance_reached_limit = 0;
+    account->balance_reached_one_billion_g = 0;
     account->daily_history.count = 0;
     account->seasonal_history.count = 0;
     account->daily_maximum.income = 0;
@@ -47,7 +47,7 @@ void AddMoneyToAccount(MoneyAccount * account, u32 amount)
     if (daily_record.income > 99999)
         account->daily_total_exceeded_five_digits = 1;
     if (account->balance == 1000000000u)
-        account->balance_reached_limit = 1;
+        account->balance_reached_one_billion_g = 1;
 }
 
 bool SubtractMoneyFromAccount(MoneyAccount * account, u32 amount)

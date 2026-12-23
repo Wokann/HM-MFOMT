@@ -169,7 +169,7 @@ GameEventState::GameEventState()
 
     barley_foal_offer_event_state = 0;
     barley_horse_year_evaluation_event_state = 0;
-    festival_horse_race_power_berry_obtained = 0;
+    horse_race_power_berry_obtained = 0;
     frisbee_tournament_power_berry_obtained = 0;
     barley_horse_evaluation_failure_days = 0;
     barley_replacement_foal_event_state = 0;
@@ -538,7 +538,7 @@ GameEventState::GameEventState()
     tv_fairy_and_me_her_story_episode_index = 0;
     tv_aaron_changes_episode_index = 0;
     tv_mechabot_ultror_episode_index = 0;
-    tv_mechabot_genesis_reminder_index = 0;
+    tv_mechabot_ultror_zero_episode_index = 0;
     tv_star_lily_bandit_girl_episode_index = 0;
     tv_st_emerald_academy_episode_index = 0;
     tv_mine_research_group_episode_index = 0;
@@ -596,7 +596,7 @@ GameEventState::GameEventState()
     gamecube_link_mountain_and_seaside_cottages_milestone_recorded = 0;
     gamecube_link_mythic_tool_milestone_recorded = 0;
     gamecube_link_ten_frisbee_wins_milestone_recorded = 0;
-    gamecube_link_ten_festival_horse_race_wins_milestone_recorded = 0;
+    gamecube_link_ten_horse_race_wins_milestone_recorded = 0;
     gamecube_link_ten_chicken_festival_wins_milestone_recorded = 0;
     gamecube_link_ten_cow_festival_wins_milestone_recorded = 0;
     gamecube_link_ten_sheep_festival_wins_milestone_recorded = 0;
@@ -604,7 +604,7 @@ GameEventState::GameEventState()
     gamecube_link_level = 0;
 
     jewel_of_truth_from_refrigerator_collected = 0;
-    jewel_of_truth_from_festival_horse_race_prize_exchange_collected = 0;
+    jewel_of_truth_from_horse_race_prize_exchange_collected = 0;
     jewel_of_truth_purchased_from_won = 0;
     jewel_of_truth_from_calendar_collected = 0;
     jewel_of_truth_from_bookshelf_collected = 0;
@@ -622,20 +622,20 @@ GameEventState::GameEventState()
     kappa_marriage_blessing_received = 0;
     shared_called_script_argument = 0;
 
-    rick_and_karen_rival_wedding_routing_state = 0;
-    popuri_and_kai_rival_wedding_routing_state = 0;
-    mary_and_gray_rival_wedding_routing_state = 0;
-    elli_and_doctor_rival_wedding_routing_state = 0;
-    ann_and_cliff_rival_wedding_routing_state = 0;
+    rick_karen_rival_wedding_pending = 0;
+    popuri_kai_rival_wedding_pending = 0;
+    mary_gray_rival_wedding_pending = 0;
+    elli_doctor_rival_wedding_pending = 0;
+    ann_cliff_rival_wedding_pending = 0;
     wedding_anniversaries_elapsed = 0;
 
     frisbee_tournament_wins = 0;
-    festival_horse_race_wins = 0;
+    horse_race_wins = 0;
     chicken_festival_wins = 0;
     cow_festival_wins = 0;
     sheep_festival_wins = 0;
     cooking_festival_wins = 0;
-    shop_purchase_count_cyclic = 0;
+    shop_purchase_cycle_count = 0;
     queen_of_the_night_offerings_toward_pressed_flower = 0;
     unmapped_event_flag_1 = 0;
     unmapped_event_flag_2 = 0;
@@ -653,17 +653,17 @@ GameEventState::GameEventState()
     mary_cooking_request_state = 0;
     won_purple_heart_apple_mixup_event_completed = 0;
     won_apple_shuffle_game_introduced = 0;
-    farm_degree_event_flag = 0;
+    farm_degree_100_point_event_recorded = 0;
     won_item_selling_service_unlocked = 0;
     hundred_question_quiz_score_reward_received = 0;
-    all_seven_rings_completion_state = 0;
+    all_seven_rings_obtained = 0;
 
     tv_fairy_and_me_his_story_completed = 0;
     tv_card_collector_chisato_completed = 0;
     tv_my_dear_princess_completed = 0;
     tv_aaron_changes_completed = 0;
     tv_mechabot_ultror_completed = 0;
-    tv_mechabot_genesis_completed = 0;
+    tv_mechabot_ultror_zero_completed = 0;
     tv_st_emerald_academy_completed = 0;
     tv_star_lily_bandit_girl_completed = 0;
     tv_fairy_and_me_her_story_completed = 0;

@@ -22,7 +22,7 @@ void EventScript_0385_LocationTransition_EnterLibrary1FWithEventDispatch(void)
         }
         else
         {
-            if (VarGet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_MARY_GRAY_WEDDING_MISSED) == TRUE)
+            if (VarGet(VAR_MARY_GRAY_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_MARY_GRAY_WEDDING_MISSED) == TRUE)
             {
                 var_0 = FALSE;
             }

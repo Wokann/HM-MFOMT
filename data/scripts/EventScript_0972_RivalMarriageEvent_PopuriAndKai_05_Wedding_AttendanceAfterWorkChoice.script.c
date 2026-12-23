@@ -44,7 +44,7 @@ void EventScript_0972_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceAfter
             ClearEntityEventScript(ENTITY_KAI);
             VarSet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
             VarSet(VAR_POPURI_KAI_WEDDING_MISSED, FALSE);
-            VarSet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+            VarSet(VAR_POPURI_KAI_RIVAL_WEDDING_PENDING, FALSE);
             JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
             break;
         case CHOICE_OPTION_2:

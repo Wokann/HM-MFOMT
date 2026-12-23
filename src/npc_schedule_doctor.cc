@@ -46,7 +46,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
     } else if (spouse != 0 && spouse != ENTITY_DOCTOR) {
         if (IsNpcScheduleDateListed(season, day))
             return 6;
-        if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
+        if (save.event_state.elli_doctor_rival_wedding_pending)
             return 0;
         if (weekday == DAY_OF_WEEK_WEDNESDAY) {
             if (save.clock.weather_today == WEATHER_SUNNY)
@@ -67,7 +67,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
                 return 12;
             return 13;
         }
-        if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
+        if (save.event_state.elli_doctor_rival_wedding_pending)
             return 0;
         if (weekday == DAY_OF_WEEK_WEDNESDAY) {
             if (save.clock.weather_today == WEATHER_SUNNY)

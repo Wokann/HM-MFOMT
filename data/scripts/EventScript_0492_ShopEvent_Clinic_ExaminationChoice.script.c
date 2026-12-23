@@ -33,13 +33,13 @@ void EventScript_0492_ShopEvent_Clinic_ExaminationChoice(void)
                     if (GetMoney() >= 10)
                     {
                         SubtractMoney(10);
-                        if (VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) >= 100)
+                        if (VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) >= 100)
                         {
-                            VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, 0);
+                            VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, 0);
                         }
                         else
                         {
-                            VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) + 1);
+                            VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                         }
                         ShowTalkMessage(gText_ShopEvent_Clinic_ExaminationChoice_ImGoingToBeginTheExamination);
                         CloseTalkWindow();

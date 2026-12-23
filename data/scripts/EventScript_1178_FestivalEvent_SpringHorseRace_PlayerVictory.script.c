@@ -36,10 +36,10 @@ void EventScript_1178_FestivalEvent_SpringHorseRace_PlayerVictory(void)
     SetTalkNameplateCharacter(ENTITY_THOMAS);
     ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_PlayerVictory);
     CloseTalkWindow();
-    if (IsPlayerHoldingNothing() == TRUE && VarGet(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED) == FALSE)
+    if (IsPlayerHoldingNothing() == TRUE && VarGet(VAR_HORSE_RACE_POWER_BERRY_OBTAINED) == FALSE)
     {
         ObtainPowerBerry();
-        VarSet(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED, TRUE);
+        VarSet(VAR_HORSE_RACE_POWER_BERRY_OBTAINED, TRUE);
     }
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_VICTORY);
     WaitFrames(60 * 4);
@@ -60,9 +60,9 @@ void EventScript_1178_FestivalEvent_SpringHorseRace_PlayerVictory(void)
     AddNpcFriendship(ENTITY_ANN, 20);
     AddNpcFriendship(ENTITY_ZACK, 20);
     MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
-    if (VarGet(VAR_FESTIVAL_HORSE_RACE_WINS) < 100)
+    if (VarGet(VAR_HORSE_RACE_WINS) < 100)
     {
-        VarSet(VAR_FESTIVAL_HORSE_RACE_WINS, VarGet(VAR_FESTIVAL_HORSE_RACE_WINS) + 1);
+        VarSet(VAR_HORSE_RACE_WINS, VarGet(VAR_HORSE_RACE_WINS) + 1);
     }
     JumpToScript(EventScript_1161_FestivalEvent_SpringHorseRace_Competition);
 }

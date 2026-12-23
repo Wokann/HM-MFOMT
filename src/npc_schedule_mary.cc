@@ -24,7 +24,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
     }
     if (IsNpcScheduleDateListed(season, day))
         return 7;
-    if (save.event_state.mary_and_gray_rival_wedding_routing_state)
+    if (save.event_state.mary_gray_rival_wedding_pending)
         return 0;
     if (weekday == DAY_OF_WEEK_MONDAY) {
         if (save.clock.weather_today == WEATHER_RAIN || save.clock.weather_today == WEATHER_SNOW)

@@ -7,7 +7,7 @@
 extern "C" u32 SelectDougSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
+    if (save.event_state.ann_cliff_rival_wedding_pending)
         return 0;
     GameDayDate date(save.clock.calendar);
     u8 season = date.season;

@@ -44,7 +44,7 @@ void EventScript_0993_RivalMarriageEvent_AnnAndCliff_05_Wedding_AttendanceAfterW
             ClearEntityEventScript(ENTITY_CARTER);
             VarSet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
             VarSet(VAR_ANN_CLIFF_WEDDING_MISSED, FALSE);
-            VarSet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+            VarSet(VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING, FALSE);
             JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
             break;
         case CHOICE_OPTION_2:

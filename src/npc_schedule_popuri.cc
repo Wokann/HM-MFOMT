@@ -26,7 +26,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
         return 7;
     if (IsNpcScheduleDateListed(season, day))
         return 6;
-    if (save.event_state.popuri_and_kai_rival_wedding_routing_state)
+    if (save.event_state.popuri_kai_rival_wedding_pending)
         return 0;
     if (weekday == DAY_OF_WEEK_SUNDAY) {
         if (season == SEASON_SUMMER)

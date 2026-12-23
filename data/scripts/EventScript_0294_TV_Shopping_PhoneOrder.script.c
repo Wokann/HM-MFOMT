@@ -406,13 +406,13 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
         case TV_SHOPPING_PHONE_ORDER_PURCHASED:
             ShowTalkMessage(gText_TV_Shopping_PhoneOrder_PurchaseConfirmedDeliveryInTwoToThreeDays);
             ConfirmTVShoppingOrder();
-            if (VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) >= 100)
+            if (VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) >= 100)
             {
-                VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, 0);
+                VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, 0);
             }
             else
             {
-                VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) + 1);
+                VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
             }
             break;
         case TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS:

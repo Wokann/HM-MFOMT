@@ -86,7 +86,7 @@ void EventScript_0606_FamilyEvent_Doctor_AnniversaryDateDialogueChoice(void)
                     RestorePlayerAfterScriptedAnimation();
                     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     VarSet(VAR_ANNIVERSARY_RING_OBTAINED, TRUE);
-                    if (VarGet(VAR_ANNIVERSARY_RING_OBTAINED) == TRUE && VarGet(VAR_TEN_MILLION_STEPS_RING_OBTAINED) == TRUE && VarGet(VAR_BIRTHDAY_RING_OBTAINED) == TRUE && VarGet(VAR_WEDDING_RING_OBTAINED) == TRUE && VarGet(VAR_MAILBOX_RING_OBTAINED) == TRUE && VarGet(VAR_STARRY_NIGHT_RING_OBTAINED) == TRUE && VarGet(VAR_WINTER_THANKSGIVING_RING_OBTAINED) == TRUE && VarGet(VAR_ALL_SEVEN_RINGS_COMPLETION_STATE) != TRUE)
+                    if (VarGet(VAR_ANNIVERSARY_RING_OBTAINED) == TRUE && VarGet(VAR_TEN_MILLION_STEPS_RING_OBTAINED) == TRUE && VarGet(VAR_BIRTHDAY_RING_OBTAINED) == TRUE && VarGet(VAR_WEDDING_RING_OBTAINED) == TRUE && VarGet(VAR_MAILBOX_RING_OBTAINED) == TRUE && VarGet(VAR_STARRY_NIGHT_RING_OBTAINED) == TRUE && VarGet(VAR_WINTER_THANKSGIVING_RING_OBTAINED) == TRUE && VarGet(VAR_ALL_SEVEN_RINGS_OBTAINED) != TRUE)
                     {
                         FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
                         FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
@@ -98,7 +98,7 @@ void EventScript_0606_FamilyEvent_Doctor_AnniversaryDateDialogueChoice(void)
                         ShowTalkMessage(gText_FamilyEvent_Doctor_AnniversaryDateDialogueChoice_AllSevenRingsCompletionAnnouncement);
                         CloseTalkWindow();
                         MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-                        VarSet(VAR_ALL_SEVEN_RINGS_COMPLETION_STATE, TRUE);
+                        VarSet(VAR_ALL_SEVEN_RINGS_OBTAINED, TRUE);
                         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
                     }
                 }

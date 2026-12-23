@@ -6,7 +6,7 @@
 extern "C" u32 SelectEllenSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
+    if (save.event_state.elli_doctor_rival_wedding_pending)
         return 0;
     GameDayDate date(save.clock.calendar);
     if (IsNpcScheduleDateListed(date.season, date.day))

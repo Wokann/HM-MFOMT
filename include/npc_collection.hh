@@ -116,8 +116,8 @@ struct NpcCollection
     bool HasRequiredVillagerFriendship() const;
     void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
 
-    u32 GetZackEmptyBinAdviceCycle() const;
-    void SetZackEmptyBinAdviceCycle(u32 value);
+    u32 GetZackEmptyShippingBinAdviceCycle() const;
+    void SetZackEmptyShippingBinAdviceCycle(u32 value);
 
     u32 GetChurchVisitCount() const;
     void RecordChurchVisit();
@@ -146,7 +146,7 @@ struct NpcCollection
     /* +001 */ u32 blacksmith_purchases : 6;
     /* +002 */ u32 average_friendship_bonus_stage : 3;
     /* +002 */ bool has_child : 1;
-    /* +002 */ u32 zack_empty_bin_advice_cycle : 3;
+    /* +002 */ u32 zack_empty_shipping_bin_advice_cycle : 3;
     /* +003 */ u32 : 7;
     /* +004 */ Child child;
     /* +02C */ WeddingDate wedding_date;

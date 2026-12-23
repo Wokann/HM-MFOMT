@@ -31,13 +31,13 @@ void EventScript_0475_NPCEvent_Lillia_ShopCounter(void)
             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             if (GetMoney() < var_1)
             {
-                if (VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) >= 100)
+                if (VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) >= 100)
                 {
-                    VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, 0);
+                    VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, 0);
                 }
                 else
                 {
-                    VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) + 1);
+                    VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                 }
             }
         }

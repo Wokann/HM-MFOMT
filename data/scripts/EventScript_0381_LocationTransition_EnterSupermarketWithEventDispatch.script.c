@@ -37,7 +37,7 @@ void EventScript_0381_LocationTransition_EnterSupermarketWithEventDispatch(void)
             }
             else
             {
-                if (VarGet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE)
+                if (VarGet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE)
                 {
                     var_0 = FALSE;
                 }

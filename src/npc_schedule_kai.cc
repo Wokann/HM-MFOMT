@@ -33,7 +33,7 @@ extern "C" u32 SelectKaiSchedule(GameStateSaveImage const * context)
     if (season == SEASON_SUMMER) {
         if (IsNpcScheduleDateListed(season, day))
             return 4;
-        if (!save.event_state.popuri_and_kai_rival_wedding_routing_state) {
+        if (!save.event_state.popuri_kai_rival_wedding_pending) {
             if (weekday == DAY_OF_WEEK_SUNDAY) {
                 if (save.clock.weather_today == WEATHER_SUNNY)
                     return 2;

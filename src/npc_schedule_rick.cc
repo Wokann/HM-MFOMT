@@ -44,7 +44,7 @@ extern "C" u32 SelectRickSchedule(GameStateSaveImage const * context)
     if (spouse != 0 && spouse != ENTITY_RICK) {
         if (IsNpcScheduleDateListed(season, day))
             return 4;
-        if (save.event_state.rick_and_karen_rival_wedding_routing_state)
+        if (save.event_state.rick_karen_rival_wedding_pending)
             return 0;
         if (weekday == DAY_OF_WEEK_TUESDAY)
             return 3;
@@ -66,7 +66,7 @@ extern "C" u32 SelectRickSchedule(GameStateSaveImage const * context)
             return 1;
         return 2;
     }
-    if (save.event_state.rick_and_karen_rival_wedding_routing_state)
+    if (save.event_state.rick_karen_rival_wedding_pending)
         return 0;
     if (weekday == DAY_OF_WEEK_TUESDAY)
         return 3;

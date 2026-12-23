@@ -22,7 +22,7 @@ void EventScript_0382_LocationTransition_EnterMineralClinic1FWithEventDispatch(v
         }
         else
         {
-            if (VarGet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE)
+            if (VarGet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE)
             {
                 var_0 = FALSE;
             }

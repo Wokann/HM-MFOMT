@@ -6,7 +6,7 @@
 extern "C" u32 SelectJeffSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    if (save.event_state.rick_and_karen_rival_wedding_routing_state)
+    if (save.event_state.rick_karen_rival_wedding_pending)
         return 0;
     GameDayDate date(save.clock.calendar);
     u8 season = date.season;

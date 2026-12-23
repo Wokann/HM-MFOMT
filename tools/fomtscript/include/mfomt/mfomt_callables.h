@@ -3896,14 +3896,14 @@ int GetMoney(void);
  * Native arithmetic treats amount as unsigned and caps a valid balance at
  * 1,000,000,000 G; do not use a negative amount to subtract money. The routine
  * also updates account records. In MFoMT-US/JP, reaching the cap sets the
- * boolean read by VAR_SAVED_ONE_BILLION_G_ACHIEVEMENT_RECORDED; FoMT-US/JP
+ * boolean read by VAR_BALANCE_REACHED_ONE_BILLION_G; FoMT-US/JP
  * do not perform this extra flag write.
  *
  * 增加玩家的游戏货币。
  * 参数：amount 为增加的货币数量。
  * 原生运算把 amount 视为无符号数，并将有效余额封顶为 1,000,000,000 G；
  * 不要用负数表示扣款。函数还会更新账户记录。女孩美版／日版达到上限时，
- * 会设置 VAR_SAVED_ONE_BILLION_G_ACHIEVEMENT_RECORDED 所读取的布尔标志；
+ * 会设置 VAR_BALANCE_REACHED_ONE_BILLION_G 所读取的布尔标志；
  * 男孩美版／日版没有这一步额外标志写入。
  */
 void AddMoney(int amount);

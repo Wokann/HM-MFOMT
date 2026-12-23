@@ -6,11 +6,11 @@
 extern "C" u32 SelectCarterSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    if (save.event_state.rick_and_karen_rival_wedding_routing_state != 0
-        || save.event_state.popuri_and_kai_rival_wedding_routing_state != 0
-        || save.event_state.mary_and_gray_rival_wedding_routing_state != 0
-        || save.event_state.elli_and_doctor_rival_wedding_routing_state != 0
-        || save.event_state.ann_and_cliff_rival_wedding_routing_state != 0)
+    if (save.event_state.rick_karen_rival_wedding_pending != 0
+        || save.event_state.popuri_kai_rival_wedding_pending != 0
+        || save.event_state.mary_gray_rival_wedding_pending != 0
+        || save.event_state.elli_doctor_rival_wedding_pending != 0
+        || save.event_state.ann_cliff_rival_wedding_pending != 0)
         return 0;
     GameDayDate date(save.clock.calendar);
     u8 season = date.season;

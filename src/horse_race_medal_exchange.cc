@@ -171,7 +171,7 @@ SceneTransitionOwner HorseRaceMedalExchangeCore::Run()
                     case HORSE_RACE_PRIZE_JEWEL_OF_TRUTH:
                         save->horse_race.jewel_of_truth_redeemed = true;
                         ++save->event_state.jewels_of_truth_found_count;
-                        save->event_state.jewel_of_truth_from_festival_horse_race_prize_exchange_collected = true;
+                        save->event_state.jewel_of_truth_from_horse_race_prize_exchange_collected = true;
                         // The truth-jewel path also puts the prize in hand.
                     default:
                     {

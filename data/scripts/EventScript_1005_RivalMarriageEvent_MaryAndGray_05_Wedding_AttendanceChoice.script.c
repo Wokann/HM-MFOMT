@@ -89,7 +89,7 @@ void EventScript_1005_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceChoice
                 MarkNpcSpokenTo(ENTITY_CARTER);
                 VarSet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                 VarSet(VAR_MARY_GRAY_WEDDING_MISSED, FALSE);
-                VarSet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                VarSet(VAR_MARY_GRAY_RIVAL_WEDDING_PENDING, FALSE);
                 JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                 break;
             case CHOICE_OPTION_2:

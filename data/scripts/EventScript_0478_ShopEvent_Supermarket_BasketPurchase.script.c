@@ -31,13 +31,13 @@ void EventScript_0478_ShopEvent_Supermarket_BasketPurchase(void)
                             ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ThankYouVeryMuch);
                             GivePlayerBasket();
                             SubtractMoney(5000);
-                            if (VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) >= 100)
+                            if (VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) >= 100)
                             {
-                                VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, 0);
+                                VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, 0);
                             }
                             else
                             {
-                                VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) + 1);
+                                VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                             }
                         }
                         else

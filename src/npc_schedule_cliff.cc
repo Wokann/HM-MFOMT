@@ -50,7 +50,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
                 return 8;
             return 4;
         }
-        if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
+        if (save.event_state.ann_cliff_rival_wedding_pending)
             return 0;
         if (season == SEASON_SPRING && day == DAY_14) {
             if (save.npcs.GetMarriageCandidate(ENTITY_CLIFF)->GetLove() >= LOVE_HEART_PURPLE_MIN)
@@ -78,7 +78,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
                 return 3;
             return 2;
         }
-        if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
+        if (save.event_state.ann_cliff_rival_wedding_pending)
             return 0;
         if (weekday == DAY_OF_WEEK_SATURDAY)
             return 3;

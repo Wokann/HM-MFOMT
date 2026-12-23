@@ -44,7 +44,7 @@ void EventScript_1031_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceAfte
             ClearEntityEventScript(ENTITY_CARTER);
             VarSet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
             VarSet(VAR_ELLI_DOCTOR_WEDDING_MISSED, FALSE);
-            VarSet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+            VarSet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING, FALSE);
             JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
             break;
         case CHOICE_OPTION_2:

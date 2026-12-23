@@ -38,7 +38,7 @@ void EventScript_0380_LocationTransition_EnterEllenHouseWithEventDispatch(void)
             }
             else
             {
-                if (VarGet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE)
+                if (VarGet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE)
                 {
                     var_0 = FALSE;
                 }

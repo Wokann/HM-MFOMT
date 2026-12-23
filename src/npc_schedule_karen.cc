@@ -21,7 +21,7 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
     }
     if (IsNpcScheduleDateListed(season, day))
         return 8;
-    if (save.event_state.rick_and_karen_rival_wedding_routing_state)
+    if (save.event_state.rick_karen_rival_wedding_pending)
         return 0;
     if (weekday == DAY_OF_WEEK_TUESDAY) {
         if (save.clock.weather_today == WEATHER_RAIN || save.clock.weather_today == WEATHER_SNOW)

@@ -31,13 +31,13 @@ void EventScript_0488_ShopEvent_Rucksack_PurchaseChoice(void)
                         RedrawRucksackShelfAfterPurchase();
                         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUCKSACK_DEPOSIT);
                         UpgradeRucksack();
-                        if (VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) >= 100)
+                        if (VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) >= 100)
                         {
-                            VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, 0);
+                            VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, 0);
                         }
                         else
                         {
-                            VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) + 1);
+                            VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                         }
                         break;
                     case PROMPT_CHOICE_OPTION_2:
@@ -67,13 +67,13 @@ void EventScript_0488_ShopEvent_Rucksack_PurchaseChoice(void)
                             RedrawRucksackShelfAfterPurchase();
                             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUCKSACK_DEPOSIT);
                             UpgradeRucksack();
-                            if (VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) >= 100)
+                            if (VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) >= 100)
                             {
-                                VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, 0);
+                                VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, 0);
                             }
                             else
                             {
-                                VarSet(VAR_SHOP_PURCHASE_COUNT_CYCLIC, VarGet(VAR_SHOP_PURCHASE_COUNT_CYCLIC) + 1);
+                                VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                             }
                             break;
                         case PROMPT_CHOICE_OPTION_2:

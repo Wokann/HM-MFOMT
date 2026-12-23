@@ -44,7 +44,7 @@ void EventScript_0953_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceAfter
             ClearEntityEventScript(ENTITY_SASHA);
             VarSet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
             VarSet(VAR_RICK_KAREN_WEDDING_MISSED, FALSE);
-            VarSet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+            VarSet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING, FALSE);
             JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
             break;
         case CHOICE_OPTION_2:

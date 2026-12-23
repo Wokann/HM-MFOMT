@@ -76,7 +76,7 @@ void EventScript_0532_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
                     }
                     else
                     {
-                        if (VarGet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_POPURI_KAI_WEDDING_MISSED) == TRUE || (VarGet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE))
+                        if (VarGet(VAR_POPURI_KAI_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_POPURI_KAI_WEDDING_MISSED) == TRUE || (VarGet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE))
                         {
                             var_0 = FALSE;
                         }

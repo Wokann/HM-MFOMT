@@ -462,7 +462,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                         {
                                             do
                                             {
-                                                SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX) + 1);
+                                                SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) + 1);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                 var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_MechabotUltrorEpisodeSelector, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
 #elif defined(REGION_US)
@@ -471,24 +471,24 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                 switch (var_0)
                                                 {
                                                     case PROMPT_CHOICE_OPTION_1:
-                                                        if (VarGet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX) == 19)
+                                                        if (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) == 19)
                                                         {
-                                                            VarSet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX, 0);
+                                                            VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, 0);
                                                         }
                                                         else
                                                         {
-                                                            VarSet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX, VarGet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX) + 1);
+                                                            VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) + 1);
                                                         }
                                                         var_2 = FALSE;
                                                         break;
                                                     case PROMPT_CHOICE_OPTION_2:
-                                                        if (VarGet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX) == 0)
+                                                        if (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) == 0)
                                                         {
-                                                            VarSet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX, 19);
+                                                            VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, 19);
                                                         }
                                                         else
                                                         {
-                                                            VarSet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX, VarGet(VAR_TV_MECHABOT_GENESIS_REMINDER_INDEX) - 1);
+                                                            VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) - 1);
                                                         }
                                                         var_2 = FALSE;
                                                         break;
