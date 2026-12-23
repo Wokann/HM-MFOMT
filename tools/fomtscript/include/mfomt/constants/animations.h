@@ -1,30 +1,12 @@
 #ifndef GUARD_CONSTANTS_ANIMATIONS_H
 #define GUARD_CONSTANTS_ANIMATIONS_H
 
-/* Complete physical actor-animation ID domain. The contiguous animation
- * record tables end exactly where each ROM's frame-structure array begins:
- * FoMT-US 0x0858BA2C-0x0858E20C and FoMT-JP
- * 0x08311B88-0x08314368 contain 2,552 entries (0-2551); MFoMT-US
- * 0x08522C4C-0x0852557C and MFoMT-JP 0x0852455C-0x08526E8C
- * contain 2,636 entries (0-2635). Numbered names are deliberate: the
- * physical slots are proven, while per-animation official English meanings
- * are not yet independently established. Community catalog labels may replace
- * numbered names only after independent verification. SetEntityAnimation consumes a direction-
- * group base; the native actor adds its current facing (down 0, up 1, left 2,
- * right 3) before looking up the physical table. Consequently, base+1 through
- * base+3 remain numbered physical slots: exposing them as ordinary
- * SetEntityAnimation inputs would make the runtime add facing a second time.
+/* The actor archive stores the group count immediately after its last selection.
+ * SetEntityAnimation takes a group base and adds the actor's facing (down, up,
+ * left, right). Do not pass an already oriented frame as a group base.
  *
- * 完整的角色动画物理 ID 域。每张连续动画记录表都恰好在相应 ROM 的帧结构
- * 数组起点结束：FoMT-US 0x0858BA2C-0x0858E20C 与 FoMT-JP
- * 0x08311B88-0x08314368 各有 2552 项（0-2551）；MFoMT-US
- * 0x08522C4C-0x0852557C 与 MFoMT-JP 0x0852455C-0x08526E8C
- * 各有 2636 项（0-2635）。编号名称是有意采用的中性名称：物理槽已经证实，
- * 但每项动画的官方英文语义尚未逐项独立确认；社区目录名称只能在独立核实后
- * 替换编号名。SetEntityAnimation 接收随朝向变化的动画组起点，原生 actor 会先加上
- * 当前朝向（下 0、上 1、左 2、右 3），再查询物理表。因此，起点后的
- * base+1 至 base+3 继续使用物理编号名称；若把它们作为普通 SetEntityAnimation
- * 输入，运行时会再次叠加朝向。 */
+ * 角色资源包的动画索引表之后是资源组数量。SetEntityAnimation 在组首编号上
+ * 加上角色朝向（下、上、左、右），不能将已含朝向的编号当作组首。 */
 enum AnimationId
 {
     ANIMATION_CHILD_INFANT_IDLE_1 = 0,
@@ -2662,7 +2644,6 @@ enum AnimationId
     ANIMATION_ID_2632 = 2632,
     ANIMATION_ID_2633 = 2633,
     ANIMATION_ID_2634 = 2634,
-    ANIMATION_ID_2635 = 2635,
 };
 
 #endif // GUARD_CONSTANTS_ANIMATIONS_H
