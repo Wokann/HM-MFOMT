@@ -38,7 +38,6 @@ struct ANpcEntity : public AActorEntity
 
 // Concrete scheduled actors follow their native construction order.
 // The world factory allocates 0x48 bytes for these actors, except Child's 0x4C.
-// Those native allocation sizes remain fixed until that factory is recovered.
 struct LilliaNpcActor : ANpcEntity {
     LilliaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context);
     virtual EntityVisualController * CreateVisualController();
@@ -255,7 +254,7 @@ void RefreshCliffNpcAnimations(ANpcEntity & self);
 void SetNpcIdleAnimation(ANpcEntity & self, u32 animation);
 void SetNpcWalkingAnimation(ANpcEntity & self, u32 animation);
 
-// Still-native predicate: timed-path counter or the following schedule time.
+// Check the timed path counter and the next schedule entry.
 bool IsNpcScheduleTransitionDue(ANpcEntity & self);
 
 // Pause a nearby NPC only when the native path predicate and IsNormalUpdateSuspended allow it.
@@ -264,8 +263,6 @@ void PauseNpcNearLocation(ANpcEntity & self, Location const & other);
 bool IsNpcInUpperFarmhouseStrip(ANpcEntity & self);
 
 EXTERN_C_END
-
-
 
 extern "C" char const gCppRuntimeError_EntityUiFirst[];
 
