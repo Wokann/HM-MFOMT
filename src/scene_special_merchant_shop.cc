@@ -9,6 +9,7 @@
 #include "thumb_register_scope.h"
 #include "font_decimal.hh"
 #include "font_draw.hh"
+#include <iterator>
 
 enum SpecialMerchantShopPhase {
     SPECIAL_MERCHANT_BROWSE,
@@ -30,10 +31,11 @@ SpecialMerchantShopSceneCore::~SpecialMerchantShopSceneCore()
 
 static inline void AssignArticleIcon(IndexedResourceGroupResult & group, IndexedResourceGroupResult const & icon)
 {
-    // Keep the article return slot live across the copy so its address is hoisted before the catalog cursor.
-    asm ("" : : "l"(&icon));
-    group = icon;
-    asm ("" : : "l"(&icon));
+    // The 16-bit tile byte count has no high half. Advancing by zero keeps
+    // the return slot ahead of the catalog cursor in agbcp's loop setup.
+    IndexedResourceGroupResult * destination = &group;
+    std::advance(destination, icon.tiles.byte_count >> 16);
+    THUMB_REGISTER_SCOPE(3, *destination = icon);
 }
 
 void SpecialMerchantShopSceneCore::DrawCatalog()
@@ -46,23 +48,23 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
     IndexedResourceGroupResult current_group;
 
     ClearScrollBuffer(scroll.Get());
-    ShopScreenList<ShopScreenRow, 40> * list = &rows;
-    ShopScreenRow * const first = list->Begin();
-    ShopScreenRow * const last = list->End();
-    ShopScreenRow * const finish = last;
-    ShopScreenRow * current = first;
-    // Reload the count separately from the end pointer.
-    asm ("" : "+r"(list));
-    // A single pass keeps the first row in ip across the erase loop in agbcp.
+    u32 * count_address = &rows.count;
+    ShopScreenRow * const first = rows.Begin();
+    // Keep the first row in ip while the end iterator is calculated.
     do {
-        u32 const previous_count = list->Size();
+        ShopScreenRow * const last = rows.End();
+        ShopScreenRow * const finish = last;
+        ShopScreenRow * current = first;
+        // A zero offset keeps the count reload separate from the end iterator.
+        count_address += static_cast<u16>(*count_address) >> 16;
+        u32 const previous_count = *count_address;
         do {
             ShopScreenRow * const entry = current;
             if (entry == finish)
                 break;
             entry->~ShopScreenRow();
         } while (++current != finish);
-        list->count = previous_count - (last - first);
+        *count_address = previous_count - (last - first);
     } while (0);
 
     u32 index = 0;
