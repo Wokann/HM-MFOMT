@@ -17,7 +17,7 @@
         "2": {
             "blocksMovement": false,
             "water": false,
-            "step": "EventScript_0425_RivalEvent_AnnAndCliff_04_OrangeHeart_BlockWineryBasement",
+            "step": "EventScript_0425_LocationTransition_EnterWineryBasement",
             "interact": null
         },
         "3": {

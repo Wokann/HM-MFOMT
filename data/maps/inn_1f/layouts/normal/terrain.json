@@ -48,7 +48,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0262_LocationInteraction_InspectRefreshmentShelf"
+            "interact": "EventScript_0262_LocationInteraction_InspectLiquorShelf"
         },
         "8": {
             "blocksMovement": true,

@@ -2,9 +2,9 @@
 #include "mfomt_callables.h"
 #include "mfomt_scripts.h"
 
-#include "EventScript_0425_RivalEvent_AnnAndCliff_04_OrangeHeart_BlockWineryBasement.h"
+#include "EventScript_0425_LocationTransition_EnterWineryBasement.h"
 
-void EventScript_0425_RivalEvent_AnnAndCliff_04_OrangeHeart_BlockWineryBasement(void)
+void EventScript_0425_LocationTransition_EnterWineryBasement(void)
 {
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_DOWN)
     {
@@ -13,7 +13,7 @@ void EventScript_0425_RivalEvent_AnnAndCliff_04_OrangeHeart_BlockWineryBasement(
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
             SetTalkNameplateCharacter(ENTITY_DUKE);
-            ShowTalkMessage(gText_RivalEvent_AnnAndCliff_04_OrangeHeart_BlockWineryBasement);
+            ShowTalkMessage(gText_LocationTransition_EnterWineryBasement);
             CloseTalkWindow();
             MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) - 2), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             PanCameraTo(X(GetEntityX(ENTITY_PLAYER)), Y(GetEntityY(ENTITY_PLAYER) - 2), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);

@@ -1232,9 +1232,9 @@ script_symbols
     },
 
     // Script ID: 0111
-    EventScript_0111_LocationInteraction_InspectBeachBoat
+    EventScript_0111_LocationInteraction_InspectBoat
     {
-        gText_LocationInteraction_InspectBeachBoat,
+        gText_LocationInteraction_InspectBoat,
     },
 
     // Script ID: 0112
@@ -2077,14 +2077,14 @@ script_symbols
     },
 
     // Script ID: 0238
-    EventScript_0238_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction
+    EventScript_0238_LocationInteraction_InspectClinicBedDuringCliffRecovery
     {
-        gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffRecognizesFamilyPhoto,
-        gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffLearnsPlayerReturnedPhotoThroughAnn,
-        gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffExplainsLeavingFamilyAndRegret,
-        gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffApologizesAndThanksPlayerForPhoto,
-        gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffIsSleepingWell,
-        gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_Bed,
+        gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffRecognizesFamilyPhoto,
+        gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffLearnsPlayerReturnedPhotoThroughAnn,
+        gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffExplainsLeavingFamilyAndRegret,
+        gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffApologizesAndThanksPlayerForPhoto,
+        gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffIsSleepingWell,
+        gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_Bed,
     },
 
     // Script ID: 0239
@@ -2210,9 +2210,9 @@ script_symbols
     },
 
     // Script ID: 0262
-    EventScript_0262_LocationInteraction_InspectRefreshmentShelf
+    EventScript_0262_LocationInteraction_InspectLiquorShelf
     {
-        gText_LocationInteraction_InspectRefreshmentShelf,
+        gText_LocationInteraction_InspectLiquorShelf,
     },
 
     // Script ID: 0263
@@ -3583,9 +3583,9 @@ script_symbols
     },
 
     // Script ID: 0375
-    EventScript_0375_LocationInteraction_InspectTownNorthMailbox
+    EventScript_0375_LocationInteraction_InspectMailbox
     {
-        gText_LocationInteraction_InspectTownNorthMailbox,
+        gText_LocationInteraction_InspectMailbox,
     },
 
     // Script ID: 0376
@@ -3972,9 +3972,9 @@ script_symbols
     },
 
     // Script ID: 0425
-    EventScript_0425_RivalEvent_AnnAndCliff_04_OrangeHeart_BlockWineryBasement
+    EventScript_0425_LocationTransition_EnterWineryBasement
     {
-        gText_RivalEvent_AnnAndCliff_04_OrangeHeart_BlockWineryBasement,
+        gText_LocationTransition_EnterWineryBasement,
     },
 
     // Script ID: 0426

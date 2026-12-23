@@ -1,15 +1,15 @@
-const char gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffRecognizesFamilyPhoto[] =
+const char gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffRecognizesFamilyPhoto[] =
     "Hey!! Where did you\r\n"
     "find this!?{Press}";
 
-const char gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffLearnsPlayerReturnedPhotoThroughAnn[] =
+const char gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffLearnsPlayerReturnedPhotoThroughAnn[] =
     "Oh...I see...\r\n"
     "You told Ann and the\r\n"
     "others for me.{Press}\p"
     "This photo shows my \r\n"
     "mother any my sister...{Press}";
 
-const char gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffExplainsLeavingFamilyAndRegret[] =
+const char gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffExplainsLeavingFamilyAndRegret[] =
     "You see...I...{Press}\p"
     "I didn't like where I lived,\r\n"
     "so I left my mother and \r\n"
@@ -22,13 +22,13 @@ const char gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_
     "This town reminds me of that\r\n"
     "other one, long ago...{Press}";
 
-const char gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffApologizesAndThanksPlayerForPhoto[] =
+const char gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffApologizesAndThanksPlayerForPhoto[] =
     "I'm sorry to bother you\r\n"
     "with my story. I'm sure you\r\n"
     "don't want to hear it...{Press}";
 
-const char gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_CliffIsSleepingWell[] =
+const char gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffIsSleepingWell[] =
     "Cliff is sleeping well...{Press}";
 
-const char gText_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction_Bed[] =
+const char gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_Bed[] =
     "Bed{Press}";

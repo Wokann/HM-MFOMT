@@ -9,7 +9,7 @@
 void EventScript_0422_LocationInteraction_InspectAjaWineryWineRack(void)
 {
 #if defined(REGION_JP)
-    JumpToScript(EventScript_0262_LocationInteraction_InspectRefreshmentShelf);
+    JumpToScript(EventScript_0262_LocationInteraction_InspectLiquorShelf);
 #elif defined(REGION_US)
     OpenTalkWindow();
     ShowInstantTalkMessage(gText_LocationInteraction_InspectAjaWineryWineRack);

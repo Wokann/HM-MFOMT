@@ -30,7 +30,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0238_NPCEvent_Cliff_SnowCollapse_PhotoReturnAndClinicBedInteraction"
+            "interact": "EventScript_0238_LocationInteraction_InspectClinicBedDuringCliffRecovery"
         },
         "5": {
             "blocksMovement": true,

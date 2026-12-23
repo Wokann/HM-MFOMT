@@ -36,7 +36,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0111_LocationInteraction_InspectBeachBoat"
+            "interact": "EventScript_0111_LocationInteraction_InspectBoat"
         },
         "6": {
             "blocksMovement": true,
