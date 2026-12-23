@@ -766,8 +766,7 @@ u16 const gTownMapResourceIds[] = {
         0x0002,
     };
 
-// The selected regional labels and descriptions immediately precede the
-// native Town Map tables in both ROMs.
+// Regional labels and descriptions precede the town map tables.
 #include FOMT_TEXT_INCLUDE(town_map_1.cc)
 
 #include "generated/maps/town_map.inc"

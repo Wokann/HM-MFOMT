@@ -1,8 +1,8 @@
 #ifndef NEW_GAME_DATA_HH
 #define NEW_GAME_DATA_HH
 
-// The native keyboard stores three fixed-width pages. Each row holds up to fifteen
-// two-byte cells (JP glyphs or overseas character/spacing pairs) plus NUL.
+// Each keyboard row holds up to fifteen two-byte cells followed by NUL.
+// A cell contains a JP glyph or an overseas character and its spacing byte.
 // Rows and pages are two views of the same serialized character table.
 #define NEW_GAME_NAME_ENTRY_PAGE_COUNT 3
 #define NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE 6
@@ -20,11 +20,8 @@ struct NewGameMenuLabelRow
     char const * right_choice;
 };
 
-
-
-
-// Rendering reads fixed-width, zero-padded rows; character insertion
-// addresses the same contiguous storage by page, row and byte-column offsets.
+// Rendering reads complete rows. Character insertion indexes the same table
+// by page, row and byte column.
 union NewGameNameEntryCharacterTable {
     char rows[NEW_GAME_NAME_ENTRY_ROW_COUNT][NEW_GAME_NAME_ENTRY_ROW_WIDTH];
     char page_bytes[NEW_GAME_NAME_ENTRY_PAGE_COUNT][NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE * NEW_GAME_NAME_ENTRY_ROW_WIDTH];

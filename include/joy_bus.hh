@@ -65,7 +65,6 @@ void AdvanceJoyBusCommandQueue(void);
 u32 IsJoyBusCommandQueueEmpty(void);
 void ClearJoyBusCommandQueue(void);
 
-// Link-register reset is a no-op in JP/US, with real writes in EU/DE.
 void ResetJoyBusLinkRegisters(void);
 void HandleJoyBusResetSignal(void);
 void UpdateJoyBusCommunication(void);

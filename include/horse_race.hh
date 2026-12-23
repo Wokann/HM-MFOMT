@@ -155,8 +155,6 @@ struct HorseRaceRunner {
 
 struct HorseRaceCore;
 
-// Native helpers share these interfaces in all four regions. Their bodies
-// retain the verified regional object layout and rendering differences.
 struct HorseRaceSaveData;
 extern "C" void PrepareHorseRaceEntries(HorseRaceSaveData *, bool, u32);
 extern "C" void AdvanceHorseRaceRound(HorseRaceSaveData *, u32);

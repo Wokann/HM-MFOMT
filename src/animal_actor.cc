@@ -124,9 +124,7 @@ Box AnimalActor::GetBox() const
     return Box(-7, -9, 7, 5, x_q16 >> 16, y_q16 >> 16);
 }
 
-// Trivial virtual stubs. Both regions keep them as one-instruction entries; the
-// shared base class reports "no" for every capability and does nothing on the
-// behaviour hooks, so the C++ forms reproduce those bytes exactly in all regions.
+// Animal species override the default responses and capabilities below.
 void AnimalActor::RespondToBell(Location const & origin)
 {
 }

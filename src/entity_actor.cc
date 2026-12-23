@@ -375,8 +375,6 @@ extern "C" u32 GetActorSpritePriorityMode(u32 map, u32 x, i32 y)
     return ACTOR_SPRITE_PRIORITY_UNIFORM;
 }
 
-// All six native methods are shared by JP, US, EU and DE.
-
 ScriptVisualEffectActor::ScriptVisualEffectActor(GameObject * world, GameSceneControllerActorRecord * record)
     : AActorEntity(world, record->location, 2, record->animation)
 {
