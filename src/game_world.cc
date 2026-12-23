@@ -1943,13 +1943,10 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                         u32 const & tint_value = color;
                         for (; first_color != last_color; ++first_color)
                             *first_color = tint_value;
-                        // agbcp sees these palette temporaries before folding the always-zero test.
-                        if (((reinterpret_cast<uptr>(destination) & (1u << 6)) >> 7))
-                        {
-                            asm (""
-                                : "=m"(destination[0]), "=m"(destination[2])
-                                : "g"(palette->base_palette.colors + 1), "g"(palette->base_palette.colors + 2));
-                            asm ("" : "=m"(tint.colors[4]) : "g"(last_color - first_color));
+                        // This folded branch keeps the destination and tint cursors live during allocation.
+                        if (((reinterpret_cast<uptr>(destination) & (1u << 6)) >> 7)) {
+                            *destination = color;
+                            tint.colors[0] = last_color - first_color;
                         }
                         BlendRgb5PaletteBank(
                             destination, tint.colors, palette->base_palette.colors, packed_weights);
@@ -2008,10 +2005,9 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
     {
         GameScenePaletteResource * palette_base = transition_base->resources;
         THUMB_REGISTER_SCOPE(7, output_resource = &palette_base[palette_resource]);
-        // Preserve the palette address assignment through the same late dead-code pass.
-        if (((reinterpret_cast<uptr>(output_resource) & (1u << 6)) >> 7))
-        {
-            THUMB_REGISTER_SCOPE(7, asm("" : "+g"(output_resource) : "g"(palette_base)));
+        // The folded assignment keeps both palette pointers live without changing the selected bank.
+        if (((reinterpret_cast<uptr>(output_resource) & (1u << 6)) >> 7)) {
+            THUMB_REGISTER_SCOPE(7, output_resource = palette_base);
         }
     }
     BlendRgb5PaletteBank(
