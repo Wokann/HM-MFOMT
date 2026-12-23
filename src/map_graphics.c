@@ -3,93 +3,93 @@
 #include "graphics/maps/tile_patch_frames.h"
 #include "generated/maps/doors.h"
 
-const u8 gMapMothersHillMiddleTilesLz[] = INCBIN_U8("graphics/maps/mothers_hill_middle/mothers_hill_middle_tiles.4bpp.lz");
+const u8 gMapMothersHillMiddleTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mothers_hill_middle/mothers_hill_middle_tiles.4bpp.lz");
 
-const u8 gMapMothersHillMiddleDayPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_middle/mothers_hill_middle_day_palette.gbapal.lz");
+const u8 gMapMothersHillMiddleDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_middle/mothers_hill_middle_day_palette.gbapal.lz");
 
-const u8 gMapMothersHillMiddleTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mothers_hill_middle/mothers_hill_middle_layer_0.map.lz");
+const u8 gMapMothersHillMiddleTilemapLayer0Lz[] = INCBIN_U8("data/maps/mothers_hill_middle/layouts/normal/layer_0.map.lz");
 
-const u8 gMapMothersHillMiddleTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mothers_hill_middle/mothers_hill_middle_layer_1.map.lz");
+const u8 gMapMothersHillMiddleTilemapLayer1Lz[] = INCBIN_U8("data/maps/mothers_hill_middle/layouts/normal/layer_1.map.lz");
 
-const u8 gMapMothersHillMiddleTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mothers_hill_middle/mothers_hill_middle_layer_2.map.lz");
+const u8 gMapMothersHillMiddleTilemapLayer2Lz[] = INCBIN_U8("data/maps/mothers_hill_middle/layouts/normal/layer_2.map.lz");
 
-const u8 gMapMothersHillMiddleNightPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_middle/mothers_hill_middle_night_palette.gbapal.lz");
+const u8 gMapMothersHillMiddleNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_middle/mothers_hill_middle_night_palette.gbapal.lz");
 
-const u8 gMapMothersHillMiddleWinterTilesLz[] = INCBIN_U8("graphics/maps/mothers_hill_middle_winter/mothers_hill_middle_winter_tiles.4bpp.lz");
+const u8 gMapMothersHillMiddleWinterTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mothers_hill_middle_winter/mothers_hill_middle_winter_tiles.4bpp.lz");
 
-const u8 gMapMothersHillMiddleWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_middle_winter/mothers_hill_middle_winter_day_palette.gbapal.lz");
+const u8 gMapMothersHillMiddleWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_middle_winter/mothers_hill_middle_winter_day_palette.gbapal.lz");
 
-const u8 gMapMothersHillMiddleWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_0.map.lz");
+const u8 gMapMothersHillMiddleWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/mothers_hill_middle/layouts/winter/layer_0.map.lz");
 
-const u8 gMapMothersHillMiddleWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_1.map.lz");
+const u8 gMapMothersHillMiddleWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/mothers_hill_middle/layouts/winter/layer_1.map.lz");
 
-const u8 gMapMothersHillMiddleWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_2.map.lz");
+const u8 gMapMothersHillMiddleWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/mothers_hill_middle/layouts/winter/layer_2.map.lz");
 
-const u8 gMapMothersHillMiddleWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_middle_winter/mothers_hill_middle_winter_night_palette.gbapal.lz");
+const u8 gMapMothersHillMiddleWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_middle_winter/mothers_hill_middle_winter_night_palette.gbapal.lz");
 
-const u8 gMapHorseStableTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/horse_stable/horse_stable_layer_0.map.lz");
+const u8 gMapHorseStableTilemapLayer0Lz[] = INCBIN_U8("data/maps/horse_stable/layouts/normal/layer_0.map.lz");
 
-const u8 gMapHorseStableTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/horse_stable/horse_stable_layer_1.map.lz");
+const u8 gMapHorseStableTilemapLayer1Lz[] = INCBIN_U8("data/maps/horse_stable/layouts/normal/layer_1.map.lz");
 
-const u8 gMapHorseStableTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/horse_stable/horse_stable_layer_2.map.lz");
+const u8 gMapHorseStableTilemapLayer2Lz[] = INCBIN_U8("data/maps/horse_stable/layouts/normal/layer_2.map.lz");
 
-const u8 gMapMineralBeachTilesLz[] = INCBIN_U8("graphics/maps/mineral_beach/mineral_beach_tiles.4bpp.lz");
+const u8 gMapMineralBeachTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mineral_beach/mineral_beach_tiles.4bpp.lz");
 
-const u8 gMapMineralBeachDayPaletteLz[] = INCBIN_U8("graphics/maps/mineral_beach/mineral_beach_day_palette.gbapal.lz");
+const u8 gMapMineralBeachDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mineral_beach/mineral_beach_day_palette.gbapal.lz");
 
-const u8 gMapMineralBeachTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mineral_beach/mineral_beach_layer_0.map.lz");
+const u8 gMapMineralBeachTilemapLayer0Lz[] = INCBIN_U8("data/maps/mineral_beach/layouts/normal/layer_0.map.lz");
 
-const u8 gMapMineralBeachTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mineral_beach/mineral_beach_layer_1.map.lz");
+const u8 gMapMineralBeachTilemapLayer1Lz[] = INCBIN_U8("data/maps/mineral_beach/layouts/normal/layer_1.map.lz");
 
-const u8 gMapMineralBeachTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mineral_beach/mineral_beach_layer_2.map.lz");
+const u8 gMapMineralBeachTilemapLayer2Lz[] = INCBIN_U8("data/maps/mineral_beach/layouts/normal/layer_2.map.lz");
 
-const u8 gMapMineralBeachNightPaletteLz[] = INCBIN_U8("graphics/maps/mineral_beach/mineral_beach_night_palette.gbapal.lz");
+const u8 gMapMineralBeachNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mineral_beach/mineral_beach_night_palette.gbapal.lz");
 
-const u8 gMapMineralBeachWinterTilesLz[] = INCBIN_U8("graphics/maps/mineral_beach_winter/mineral_beach_winter_tiles.4bpp.lz");
+const u8 gMapMineralBeachWinterTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mineral_beach_winter/mineral_beach_winter_tiles.4bpp.lz");
 
-const u8 gMapMineralBeachWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/mineral_beach_winter/mineral_beach_winter_day_palette.gbapal.lz");
+const u8 gMapMineralBeachWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mineral_beach_winter/mineral_beach_winter_day_palette.gbapal.lz");
 
-const u8 gMapMineralBeachWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mineral_beach_winter/mineral_beach_winter_layer_0.map.lz");
+const u8 gMapMineralBeachWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/mineral_beach/layouts/winter/layer_0.map.lz");
 
-const u8 gMapMineralBeachWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mineral_beach_winter/mineral_beach_winter_layer_1.map.lz");
+const u8 gMapMineralBeachWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/mineral_beach/layouts/winter/layer_1.map.lz");
 
-const u8 gMapMineralBeachWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mineral_beach_winter/mineral_beach_winter_layer_2.map.lz");
+const u8 gMapMineralBeachWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/mineral_beach/layouts/winter/layer_2.map.lz");
 
-const u8 gMapMineralBeachWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/mineral_beach_winter/mineral_beach_winter_night_palette.gbapal.lz");
+const u8 gMapMineralBeachWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mineral_beach_winter/mineral_beach_winter_night_palette.gbapal.lz");
 
-const u8 gMapFarmAnimalBuildingsTilesLz[] = INCBIN_U8("graphics/maps/chicken_coop/farm_animal_buildings_tiles.4bpp.lz");
+const u8 gMapFarmAnimalBuildingsTilesLz[] = INCBIN_U8("graphics/maps/tilesets/chicken_coop/farm_animal_buildings_tiles.4bpp.lz");
 
-const u8 gMapFarmAnimalBuildingsPaletteLz[] = INCBIN_U8("graphics/maps/chicken_coop/farm_animal_buildings_palette.gbapal.lz");
+const u8 gMapFarmAnimalBuildingsPaletteLz[] = INCBIN_U8("graphics/maps/palettes/chicken_coop/farm_animal_buildings_palette.gbapal.lz");
 
-const u8 gMapPoultryFarmHouse1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/poultry_farm_house_1f/poultry_farm_house_1f_layer_0.map.lz");
+const u8 gMapPoultryFarmHouse1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/poultry_farm_house_1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapPoultryFarmHouse1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/poultry_farm_house_1f/poultry_farm_house_1f_layer_1.map.lz");
+const u8 gMapPoultryFarmHouse1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/poultry_farm_house_1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapPoultryFarmHouse1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/poultry_farm_house_1f/poultry_farm_house_1f_layer_2.map.lz");
+const u8 gMapPoultryFarmHouse1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/poultry_farm_house_1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapPoultryFarmHouse2FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/poultry_farm_house_2f/poultry_farm_house_2f_layer_0.map.lz");
+const u8 gMapPoultryFarmHouse2FTilemapLayer0Lz[] = INCBIN_U8("data/maps/poultry_farm_house_2f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapPoultryFarmHouse2FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/poultry_farm_house_2f/poultry_farm_house_2f_layer_1.map.lz");
+const u8 gMapPoultryFarmHouse2FTilemapLayer1Lz[] = INCBIN_U8("data/maps/poultry_farm_house_2f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapPoultryFarmHouse2FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/poultry_farm_house_2f/poultry_farm_house_2f_layer_2.map.lz");
+const u8 gMapPoultryFarmHouse2FTilemapLayer2Lz[] = INCBIN_U8("data/maps/poultry_farm_house_2f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapPoultryFarmHouseTilesLz[] = INCBIN_U8("graphics/maps/poultry_farm_house_1f/poultry_farm_house_tiles.4bpp.lz");
+const u8 gMapPoultryFarmHouseTilesLz[] = INCBIN_U8("graphics/maps/tilesets/poultry_farm_house_1f/poultry_farm_house_tiles.4bpp.lz");
 
-const u8 gMapPoultryFarmHousePaletteLz[] = INCBIN_U8("graphics/maps/poultry_farm_house_1f/poultry_farm_house_palette.gbapal.lz");
+const u8 gMapPoultryFarmHousePaletteLz[] = INCBIN_U8("graphics/maps/palettes/poultry_farm_house_1f/poultry_farm_house_palette.gbapal.lz");
 
-const u8 gMapChurchTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/church/church_layer_0.map.lz");
+const u8 gMapChurchTilemapLayer0Lz[] = INCBIN_U8("data/maps/church/layouts/normal/layer_0.map.lz");
 
-const u8 gMapChurchTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/church/church_layer_1.map.lz");
+const u8 gMapChurchTilemapLayer1Lz[] = INCBIN_U8("data/maps/church/layouts/normal/layer_1.map.lz");
 
-const u8 gMapChurchTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/church/church_layer_2.map.lz");
+const u8 gMapChurchTilemapLayer2Lz[] = INCBIN_U8("data/maps/church/layouts/normal/layer_2.map.lz");
 
-const u8 gMapCottagesTilesLz[] = INCBIN_U8("graphics/maps/mountain_cottage/cottages_tiles.4bpp.lz");
+const u8 gMapCottagesTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mountain_cottage/cottages_tiles.4bpp.lz");
 
-const u8 gMapCottagesPaletteLz[] = INCBIN_U8("graphics/maps/mountain_cottage/cottages_palette.gbapal.lz");
+const u8 gMapCottagesPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mountain_cottage/cottages_palette.gbapal.lz");
 
-const u8 gFarmFallFieldDetailTiles[] = INCBIN_U8("graphics/maps/farm/fall_field_detail_tiles.4bpp");
+const u8 gFarmFallFieldDetailTiles[] = INCBIN_U8("graphics/maps/tilesets/farm/fall_field_detail_tiles.4bpp");
 
-const u16 gFarmFallPalette[] = INCBIN_U16("graphics/maps/farm/fall_palette.gbapal");
+const u16 gFarmFallPalette[] = INCBIN_U16("graphics/maps/palettes/farm/fall_palette.gbapal");
 
 const u16 gFieldPlotCabbageRenderVariants[] = {
     0xC3FF, 0xC3FF, 0xC39E, 0xC39F, 0xC3A0, 0xC3A1, 0xC3FF, 0xC3FF,
@@ -181,9 +181,9 @@ const u16 gFieldPlotSpinachRenderVariants[] = {
     0xE3C9, 0xE3CA, 0xE3CB, 0xE3CC,
 };
 
-const u8 gFarmSpringFieldDetailTiles[] = INCBIN_U8("graphics/maps/farm/spring_field_detail_tiles.4bpp");
+const u8 gFarmSpringFieldDetailTiles[] = INCBIN_U8("graphics/maps/tilesets/farm/spring_field_detail_tiles.4bpp");
 
-const u16 gFarmSpringPalette[] = INCBIN_U16("graphics/maps/farm/spring_palette.gbapal");
+const u16 gFarmSpringPalette[] = INCBIN_U16("graphics/maps/palettes/farm/spring_palette.gbapal");
 
 const u16 gFieldPlotStrawberryRenderVariants[] = {
     0xE3FF, 0xE3FF, 0xE392, 0xE393, 0xE394, 0xE395, 0xE3FF, 0xE3FF,
@@ -191,9 +191,9 @@ const u16 gFieldPlotStrawberryRenderVariants[] = {
     0xE39C, 0xE39D, 0xF3FF, 0xF3FF, 0xF37F, 0xF380, 0xF381, 0xF382,
 };
 
-const u8 gFarmSummerFieldDetailTiles[] = INCBIN_U8("graphics/maps/farm/summer_field_detail_tiles.4bpp");
+const u8 gFarmSummerFieldDetailTiles[] = INCBIN_U8("graphics/maps/tilesets/farm/summer_field_detail_tiles.4bpp");
 
-const u16 gFarmSummerPalette[] = INCBIN_U16("graphics/maps/farm/summer_palette.gbapal");
+const u16 gFarmSummerPalette[] = INCBIN_U16("graphics/maps/palettes/farm/summer_palette.gbapal");
 
 const u16 gFieldPlotSweetPotatoRenderVariants[] = {
     0xD39E, 0xC3FF, 0xD39F, 0xD3A0, 0xD3A1, 0xD3A2, 0xD3A3, 0xD3A4,
@@ -220,247 +220,247 @@ const u16 gFieldPlotTurnipRenderVariants[] = {
     0xF375, 0xF376,
 };
 
-const u8 gMapZackHouseTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/zack_house/zack_house_layer_0.map.lz");
+const u8 gMapZackHouseTilemapLayer0Lz[] = INCBIN_U8("data/maps/zack_house/layouts/normal/layer_0.map.lz");
 
-const u8 gMapZackHouseTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/zack_house/zack_house_layer_1.map.lz");
+const u8 gMapZackHouseTilemapLayer1Lz[] = INCBIN_U8("data/maps/zack_house/layouts/normal/layer_1.map.lz");
 
-const u8 gMapZackHouseTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/zack_house/zack_house_layer_2.map.lz");
+const u8 gMapZackHouseTilemapLayer2Lz[] = INCBIN_U8("data/maps/zack_house/layouts/normal/layer_2.map.lz");
 
-const u8 gMapFarmAndTutorialTilesLz[] = INCBIN_U8("graphics/maps/farm/farm_and_tutorial_tiles.4bpp.lz");
+const u8 gMapFarmAndTutorialTilesLz[] = INCBIN_U8("graphics/maps/tilesets/farm/farm_and_tutorial_tiles.4bpp.lz");
 
-const u8 gMapFarmDayAndTutorialPaletteLz[] = INCBIN_U8("graphics/maps/farm/farm_day_and_tutorial_palette.gbapal.lz");
+const u8 gMapFarmDayAndTutorialPaletteLz[] = INCBIN_U8("graphics/maps/palettes/farm/farm_day_and_tutorial_palette.gbapal.lz");
 
-const u8 gMapFarmTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/farm/farm_layer_0.map.lz");
+const u8 gMapFarmTilemapLayer0Lz[] = INCBIN_U8("data/maps/farm/layouts/normal/layer_0.map.lz");
 
-const u8 gMapFarmTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/farm/farm_layer_1.map.lz");
+const u8 gMapFarmTilemapLayer1Lz[] = INCBIN_U8("data/maps/farm/layouts/normal/layer_1.map.lz");
 
-const u8 gMapFarmTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/farm/farm_layer_2.map.lz");
+const u8 gMapFarmTilemapLayer2Lz[] = INCBIN_U8("data/maps/farm/layouts/normal/layer_2.map.lz");
 
-const u8 gMapFarmNightPaletteLz[] = INCBIN_U8("graphics/maps/farm/farm_night_palette.gbapal.lz");
+const u8 gMapFarmNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/farm/farm_night_palette.gbapal.lz");
 
-const u8 gMapFarmWinterTilesLz[] = INCBIN_U8("graphics/maps/farm_winter/farm_winter_tiles.4bpp.lz");
+const u8 gMapFarmWinterTilesLz[] = INCBIN_U8("graphics/maps/tilesets/farm_winter/farm_winter_tiles.4bpp.lz");
 
-const u8 gMapFarmWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/farm_winter/farm_winter_day_palette.gbapal.lz");
+const u8 gMapFarmWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/farm_winter/farm_winter_day_palette.gbapal.lz");
 
-const u8 gMapFarmWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/farm_winter/farm_winter_layer_0.map.lz");
+const u8 gMapFarmWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/farm/layouts/winter/layer_0.map.lz");
 
-const u8 gMapFarmWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/farm_winter/farm_winter_layer_1.map.lz");
+const u8 gMapFarmWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/farm/layouts/winter/layer_1.map.lz");
 
-const u8 gMapFarmWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/farm_winter/farm_winter_layer_2.map.lz");
+const u8 gMapFarmWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/farm/layouts/winter/layer_2.map.lz");
 
-const u8 gMapFarmWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/farm_winter/farm_winter_night_palette.gbapal.lz");
+const u8 gMapFarmWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/farm_winter/farm_winter_night_palette.gbapal.lz");
 
-const u8 gMapBehindChurchAndForestTilesLz[] = INCBIN_U8("graphics/maps/behind_church/behind_church_and_forest_tiles.4bpp.lz");
+const u8 gMapBehindChurchAndForestTilesLz[] = INCBIN_U8("graphics/maps/tilesets/behind_church/behind_church_and_forest_tiles.4bpp.lz");
 
-const u8 gMapBehindChurchAndForestDayPaletteLz[] = INCBIN_U8("graphics/maps/behind_church/behind_church_and_forest_day_palette.gbapal.lz");
+const u8 gMapBehindChurchAndForestDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/behind_church/behind_church_and_forest_day_palette.gbapal.lz");
 
-const u8 gMapForestTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/forest/forest_layer_0.map.lz");
+const u8 gMapForestTilemapLayer0Lz[] = INCBIN_U8("data/maps/forest/layouts/normal/layer_0.map.lz");
 
-const u8 gMapForestTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/forest/forest_layer_1.map.lz");
+const u8 gMapForestTilemapLayer1Lz[] = INCBIN_U8("data/maps/forest/layouts/normal/layer_1.map.lz");
 
-const u8 gMapForestTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/forest/forest_layer_2.map.lz");
+const u8 gMapForestTilemapLayer2Lz[] = INCBIN_U8("data/maps/forest/layouts/normal/layer_2.map.lz");
 
-const u8 gMapBehindChurchAndForestNightPaletteLz[] = INCBIN_U8("graphics/maps/behind_church/behind_church_and_forest_night_palette.gbapal.lz");
+const u8 gMapBehindChurchAndForestNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/behind_church/behind_church_and_forest_night_palette.gbapal.lz");
 
-const u8 gMapBehindChurchAndForestWinterTilesLz[] = INCBIN_U8("graphics/maps/behind_church_winter/behind_church_and_forest_winter_tiles.4bpp.lz");
+const u8 gMapBehindChurchAndForestWinterTilesLz[] = INCBIN_U8("graphics/maps/tilesets/behind_church_winter/behind_church_and_forest_winter_tiles.4bpp.lz");
 
-const u8 gMapBehindChurchAndForestWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/behind_church_winter/behind_church_and_forest_winter_day_palette.gbapal.lz");
+const u8 gMapBehindChurchAndForestWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/behind_church_winter/behind_church_and_forest_winter_day_palette.gbapal.lz");
 
-const u8 gMapForestWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/forest_winter/forest_winter_layer_0.map.lz");
+const u8 gMapForestWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/forest/layouts/winter/layer_0.map.lz");
 
-const u8 gMapForestWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/forest_winter/forest_winter_layer_1.map.lz");
+const u8 gMapForestWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/forest/layouts/winter/layer_1.map.lz");
 
-const u8 gMapForestWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/forest_winter/forest_winter_layer_2.map.lz");
+const u8 gMapForestWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/forest/layouts/winter/layer_2.map.lz");
 
-const u8 gMapBehindChurchAndForestWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/behind_church_winter/behind_church_and_forest_winter_night_palette.gbapal.lz");
+const u8 gMapBehindChurchAndForestWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/behind_church_winter/behind_church_and_forest_winter_night_palette.gbapal.lz");
 
-const u8 gMapEllenHouseTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/ellen_house/ellen_house_layer_0.map.lz");
+const u8 gMapEllenHouseTilemapLayer0Lz[] = INCBIN_U8("data/maps/ellen_house/layouts/normal/layer_0.map.lz");
 
-const u8 gMapEllenHouseTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/ellen_house/ellen_house_layer_1.map.lz");
+const u8 gMapEllenHouseTilemapLayer1Lz[] = INCBIN_U8("data/maps/ellen_house/layouts/normal/layer_1.map.lz");
 
-const u8 gMapEllenHouseTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/ellen_house/ellen_house_layer_2.map.lz");
+const u8 gMapEllenHouseTilemapLayer2Lz[] = INCBIN_U8("data/maps/ellen_house/layouts/normal/layer_2.map.lz");
 
-const u8 gMapSupermarketBackRoomTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/supermarket_back_room/supermarket_back_room_layer_0.map.lz");
+const u8 gMapSupermarketBackRoomTilemapLayer0Lz[] = INCBIN_U8("data/maps/supermarket_back_room/layouts/normal/layer_0.map.lz");
 
-const u8 gMapSupermarketBackRoomTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/supermarket_back_room/supermarket_back_room_layer_1.map.lz");
+const u8 gMapSupermarketBackRoomTilemapLayer1Lz[] = INCBIN_U8("data/maps/supermarket_back_room/layouts/normal/layer_1.map.lz");
 
-const u8 gMapSupermarketBackRoomTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/supermarket_back_room/supermarket_back_room_layer_2.map.lz");
+const u8 gMapSupermarketBackRoomTilemapLayer2Lz[] = INCBIN_U8("data/maps/supermarket_back_room/layouts/normal/layer_2.map.lz");
 
-const u8 gMapSupermarketTilesLz[] = INCBIN_U8("graphics/maps/supermarket/supermarket_tiles.4bpp.lz");
+const u8 gMapSupermarketTilesLz[] = INCBIN_U8("graphics/maps/tilesets/supermarket/supermarket_tiles.4bpp.lz");
 
-const u8 gMapSupermarketPaletteLz[] = INCBIN_U8("graphics/maps/supermarket/supermarket_palette.gbapal.lz");
+const u8 gMapSupermarketPaletteLz[] = INCBIN_U8("graphics/maps/palettes/supermarket/supermarket_palette.gbapal.lz");
 
-const u8 gMapSupermarketTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/supermarket/supermarket_layer_0.map.lz");
+const u8 gMapSupermarketTilemapLayer0Lz[] = INCBIN_U8("data/maps/supermarket/layouts/normal/layer_0.map.lz");
 
-const u8 gMapSupermarketTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/supermarket/supermarket_layer_1.map.lz");
+const u8 gMapSupermarketTilemapLayer1Lz[] = INCBIN_U8("data/maps/supermarket/layouts/normal/layer_1.map.lz");
 
-const u8 gMapSupermarketTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/supermarket/supermarket_layer_2.map.lz");
+const u8 gMapSupermarketTilemapLayer2Lz[] = INCBIN_U8("data/maps/supermarket/layouts/normal/layer_2.map.lz");
 
-const u8 gMapChickenCoopUpgrade1TilemapLayer0Lz[] = INCBIN_U8("graphics/maps/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_0.map.lz");
+const u8 gMapChickenCoopUpgrade1TilemapLayer0Lz[] = INCBIN_U8("data/maps/chicken_coop/layouts/upgrade_1/layer_0.map.lz");
 
-const u8 gMapChickenCoopUpgrade1TilemapLayer1Lz[] = INCBIN_U8("graphics/maps/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_1.map.lz");
+const u8 gMapChickenCoopUpgrade1TilemapLayer1Lz[] = INCBIN_U8("data/maps/chicken_coop/layouts/upgrade_1/layer_1.map.lz");
 
-const u8 gMapChickenCoopUpgrade1TilemapLayer2Lz[] = INCBIN_U8("graphics/maps/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_2.map.lz");
+const u8 gMapChickenCoopUpgrade1TilemapLayer2Lz[] = INCBIN_U8("data/maps/chicken_coop/layouts/upgrade_1/layer_2.map.lz");
 
-const u8 gMapChickenCoopTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/chicken_coop/chicken_coop_layer_0.map.lz");
+const u8 gMapChickenCoopTilemapLayer0Lz[] = INCBIN_U8("data/maps/chicken_coop/layouts/normal/layer_0.map.lz");
 
-const u8 gMapChickenCoopTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/chicken_coop/chicken_coop_layer_1.map.lz");
+const u8 gMapChickenCoopTilemapLayer1Lz[] = INCBIN_U8("data/maps/chicken_coop/layouts/normal/layer_1.map.lz");
 
-const u8 gMapChickenCoopTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/chicken_coop/chicken_coop_layer_2.map.lz");
+const u8 gMapChickenCoopTilemapLayer2Lz[] = INCBIN_U8("data/maps/chicken_coop/layouts/normal/layer_2.map.lz");
 
-const u8 gMapMountainCottageTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mountain_cottage/mountain_cottage_layer_0.map.lz");
+const u8 gMapMountainCottageTilemapLayer0Lz[] = INCBIN_U8("data/maps/mountain_cottage/layouts/normal/layer_0.map.lz");
 
-const u8 gMapMountainCottageTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mountain_cottage/mountain_cottage_layer_1.map.lz");
+const u8 gMapMountainCottageTilemapLayer1Lz[] = INCBIN_U8("data/maps/mountain_cottage/layouts/normal/layer_1.map.lz");
 
-const u8 gMapMountainCottageTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mountain_cottage/mountain_cottage_layer_2.map.lz");
+const u8 gMapMountainCottageTilemapLayer2Lz[] = INCBIN_U8("data/maps/mountain_cottage/layouts/normal/layer_2.map.lz");
 
-const u8 gMapMineralClinic1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mineral_clinic_1f/mineral_clinic_1f_layer_0.map.lz");
+const u8 gMapMineralClinic1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/mineral_clinic_1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapMineralClinic1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mineral_clinic_1f/mineral_clinic_1f_layer_1.map.lz");
+const u8 gMapMineralClinic1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/mineral_clinic_1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapMineralClinic1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mineral_clinic_1f/mineral_clinic_1f_layer_2.map.lz");
+const u8 gMapMineralClinic1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/mineral_clinic_1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapMineralClinic2FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mineral_clinic_2f/mineral_clinic_2f_layer_0.map.lz");
+const u8 gMapMineralClinic2FTilemapLayer0Lz[] = INCBIN_U8("data/maps/mineral_clinic_2f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapMineralClinic2FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mineral_clinic_2f/mineral_clinic_2f_layer_1.map.lz");
+const u8 gMapMineralClinic2FTilemapLayer1Lz[] = INCBIN_U8("data/maps/mineral_clinic_2f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapMineralClinic2FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mineral_clinic_2f/mineral_clinic_2f_layer_2.map.lz");
+const u8 gMapMineralClinic2FTilemapLayer2Lz[] = INCBIN_U8("data/maps/mineral_clinic_2f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapClinicAndChurchTilesLz[] = INCBIN_U8("graphics/maps/mineral_clinic_1f/clinic_and_church_tiles.4bpp.lz");
+const u8 gMapClinicAndChurchTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mineral_clinic_1f/clinic_and_church_tiles.4bpp.lz");
 
-const u8 gMapClinicAndChurchPaletteLz[] = INCBIN_U8("graphics/maps/mineral_clinic_1f/clinic_and_church_palette.gbapal.lz");
+const u8 gMapClinicAndChurchPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mineral_clinic_1f/clinic_and_church_palette.gbapal.lz");
 
-const u8 gMapInn1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/inn_1f/inn_1f_layer_0.map.lz");
+const u8 gMapInn1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/inn_1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapInn1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/inn_1f/inn_1f_layer_1.map.lz");
+const u8 gMapInn1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/inn_1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapInn1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/inn_1f/inn_1f_layer_2.map.lz");
+const u8 gMapInn1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/inn_1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapInnBackRoomTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/inn_back_room/inn_back_room_layer_0.map.lz");
+const u8 gMapInnBackRoomTilemapLayer0Lz[] = INCBIN_U8("data/maps/inn_back_room/layouts/normal/layer_0.map.lz");
 
-const u8 gMapInnBackRoomTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/inn_back_room/inn_back_room_layer_1.map.lz");
+const u8 gMapInnBackRoomTilemapLayer1Lz[] = INCBIN_U8("data/maps/inn_back_room/layouts/normal/layer_1.map.lz");
 
-const u8 gMapInnBackRoomTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/inn_back_room/inn_back_room_layer_2.map.lz");
+const u8 gMapInnBackRoomTilemapLayer2Lz[] = INCBIN_U8("data/maps/inn_back_room/layouts/normal/layer_2.map.lz");
 
-const u8 gMapInn2FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/inn_2f/inn_2f_layer_0.map.lz");
+const u8 gMapInn2FTilemapLayer0Lz[] = INCBIN_U8("data/maps/inn_2f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapInn2FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/inn_2f/inn_2f_layer_1.map.lz");
+const u8 gMapInn2FTilemapLayer1Lz[] = INCBIN_U8("data/maps/inn_2f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapInn2FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/inn_2f/inn_2f_layer_2.map.lz");
+const u8 gMapInn2FTilemapLayer2Lz[] = INCBIN_U8("data/maps/inn_2f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapInnTilesLz[] = INCBIN_U8("graphics/maps/inn_1f/inn_tiles.4bpp.lz");
+const u8 gMapInnTilesLz[] = INCBIN_U8("graphics/maps/tilesets/inn_1f/inn_tiles.4bpp.lz");
 
-const u8 gMapInnPaletteLz[] = INCBIN_U8("graphics/maps/inn_1f/inn_palette.gbapal.lz");
+const u8 gMapInnPaletteLz[] = INCBIN_U8("graphics/maps/palettes/inn_1f/inn_palette.gbapal.lz");
 
-const u8 gMapMayorAndEllenHousesTilesLz[] = INCBIN_U8("graphics/maps/mayor_house/mayor_and_ellen_houses_tiles.4bpp.lz");
+const u8 gMapMayorAndEllenHousesTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mayor_house/mayor_and_ellen_houses_tiles.4bpp.lz");
 
-const u8 gMapMayorAndEllenHousesPaletteLz[] = INCBIN_U8("graphics/maps/mayor_house/mayor_and_ellen_houses_palette.gbapal.lz");
+const u8 gMapMayorAndEllenHousesPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mayor_house/mayor_and_ellen_houses_palette.gbapal.lz");
 
-const u8 gMapBasilHouse1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/basil_house_1f/basil_house_1f_layer_0.map.lz");
+const u8 gMapBasilHouse1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/basil_house_1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapBasilHouse1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/basil_house_1f/basil_house_1f_layer_1.map.lz");
+const u8 gMapBasilHouse1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/basil_house_1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapBasilHouse1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/basil_house_1f/basil_house_1f_layer_2.map.lz");
+const u8 gMapBasilHouse1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/basil_house_1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapBasilHouse2FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/basil_house_2f/basil_house_2f_layer_0.map.lz");
+const u8 gMapBasilHouse2FTilemapLayer0Lz[] = INCBIN_U8("data/maps/basil_house_2f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapBasilHouse2FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/basil_house_2f/basil_house_2f_layer_1.map.lz");
+const u8 gMapBasilHouse2FTilemapLayer1Lz[] = INCBIN_U8("data/maps/basil_house_2f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapBasilHouse2FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/basil_house_2f/basil_house_2f_layer_2.map.lz");
+const u8 gMapBasilHouse2FTilemapLayer2Lz[] = INCBIN_U8("data/maps/basil_house_2f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapLibrary1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/library_1f/library_1f_layer_0.map.lz");
+const u8 gMapLibrary1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/library_1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapLibrary1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/library_1f/library_1f_layer_1.map.lz");
+const u8 gMapLibrary1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/library_1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapLibrary1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/library_1f/library_1f_layer_2.map.lz");
+const u8 gMapLibrary1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/library_1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapLibrary2FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/library_2f/library_2f_layer_0.map.lz");
+const u8 gMapLibrary2FTilemapLayer0Lz[] = INCBIN_U8("data/maps/library_2f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapLibrary2FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/library_2f/library_2f_layer_1.map.lz");
+const u8 gMapLibrary2FTilemapLayer1Lz[] = INCBIN_U8("data/maps/library_2f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapLibrary2FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/library_2f/library_2f_layer_2.map.lz");
+const u8 gMapLibrary2FTilemapLayer2Lz[] = INCBIN_U8("data/maps/library_2f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapLibraryAndBasilHouseTilesLz[] = INCBIN_U8("graphics/maps/library_1f/library_and_basil_house_tiles.4bpp.lz");
+const u8 gMapLibraryAndBasilHouseTilesLz[] = INCBIN_U8("graphics/maps/tilesets/library_1f/library_and_basil_house_tiles.4bpp.lz");
 
-const u8 gMapLibraryAndBasilHousePaletteLz[] = INCBIN_U8("graphics/maps/library_1f/library_and_basil_house_palette.gbapal.lz");
+const u8 gMapLibraryAndBasilHousePaletteLz[] = INCBIN_U8("graphics/maps/palettes/library_1f/library_and_basil_house_palette.gbapal.lz");
 
-const u8 gMapHarvestSpritesHutTilesLz[] = INCBIN_U8("graphics/maps/harvest_sprites_hut/harvest_sprites_hut_tiles.4bpp.lz");
+const u8 gMapHarvestSpritesHutTilesLz[] = INCBIN_U8("graphics/maps/tilesets/harvest_sprites_hut/harvest_sprites_hut_tiles.4bpp.lz");
 
-const u8 gMapHarvestSpritesHutPaletteLz[] = INCBIN_U8("graphics/maps/harvest_sprites_hut/harvest_sprites_hut_palette.gbapal.lz");
+const u8 gMapHarvestSpritesHutPaletteLz[] = INCBIN_U8("graphics/maps/palettes/harvest_sprites_hut/harvest_sprites_hut_palette.gbapal.lz");
 
-const u8 gMapHarvestSpritesHutTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/harvest_sprites_hut/harvest_sprites_hut_layer_0.map.lz");
+const u8 gMapHarvestSpritesHutTilemapLayer0Lz[] = INCBIN_U8("data/maps/harvest_sprites_hut/layouts/normal/layer_0.map.lz");
 
-const u8 gMapHarvestSpritesHutTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/harvest_sprites_hut/harvest_sprites_hut_layer_1.map.lz");
+const u8 gMapHarvestSpritesHutTilemapLayer1Lz[] = INCBIN_U8("data/maps/harvest_sprites_hut/layouts/normal/layer_1.map.lz");
 
-const u8 gMapHarvestSpritesHutTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/harvest_sprites_hut/harvest_sprites_hut_layer_2.map.lz");
+const u8 gMapHarvestSpritesHutTilemapLayer2Lz[] = INCBIN_U8("data/maps/harvest_sprites_hut/layouts/normal/layer_2.map.lz");
 
-const u8 gMapMayorHouseTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mayor_house/mayor_house_layer_0.map.lz");
+const u8 gMapMayorHouseTilemapLayer0Lz[] = INCBIN_U8("data/maps/mayor_house/layouts/normal/layer_0.map.lz");
 
-const u8 gMapMayorHouseTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mayor_house/mayor_house_layer_1.map.lz");
+const u8 gMapMayorHouseTilemapLayer1Lz[] = INCBIN_U8("data/maps/mayor_house/layouts/normal/layer_1.map.lz");
 
-const u8 gMapMayorHouseTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mayor_house/mayor_house_layer_2.map.lz");
+const u8 gMapMayorHouseTilemapLayer2Lz[] = INCBIN_U8("data/maps/mayor_house/layouts/normal/layer_2.map.lz");
 
-const u8 gMapFarmhouseTilesLz[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_tiles.4bpp.lz");
+const u8 gMapFarmhouseTilesLz[] = INCBIN_U8("graphics/maps/tilesets/farmhouse/farmhouse_tiles.4bpp.lz");
 
-const u8 gMapFarmhousePaletteLz[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_palette.gbapal.lz");
+const u8 gMapFarmhousePaletteLz[] = INCBIN_U8("graphics/maps/palettes/farmhouse/farmhouse_palette.gbapal.lz");
 
-const u8 gMapFarmhouseUpgrade2TilemapLayer0Lz[] = INCBIN_U8("graphics/maps/farmhouse_upgrade_2/farmhouse_upgrade2_layer_0.map.lz");
+const u8 gMapFarmhouseUpgrade2TilemapLayer0Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/upgrade_2/layer_0.map.lz");
 
-const u8 gMapFarmhouseUpgrade2TilemapLayer1Lz[] = INCBIN_U8("graphics/maps/farmhouse_upgrade_2/farmhouse_upgrade2_layer_1.map.lz");
+const u8 gMapFarmhouseUpgrade2TilemapLayer1Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/upgrade_2/layer_1.map.lz");
 
-const u8 gMapFarmhouseUpgrade2TilemapLayer2Lz[] = INCBIN_U8("graphics/maps/farmhouse_upgrade_2/farmhouse_upgrade2_layer_2.map.lz");
+const u8 gMapFarmhouseUpgrade2TilemapLayer2Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/upgrade_2/layer_2.map.lz");
 
-const u8 gMapFarmhouseUpgrade1TilemapLayer0Lz[] = INCBIN_U8("graphics/maps/farmhouse_upgrade_1/farmhouse_upgrade1_layer_0.map.lz");
+const u8 gMapFarmhouseUpgrade1TilemapLayer0Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/upgrade_1/layer_0.map.lz");
 
-const u8 gMapFarmhouseUpgrade1TilemapLayer1Lz[] = INCBIN_U8("graphics/maps/farmhouse_upgrade_1/farmhouse_upgrade1_layer_1.map.lz");
+const u8 gMapFarmhouseUpgrade1TilemapLayer1Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/upgrade_1/layer_1.map.lz");
 
-const u8 gMapFarmhouseUpgrade1TilemapLayer2Lz[] = INCBIN_U8("graphics/maps/farmhouse_upgrade_1/farmhouse_upgrade1_layer_2.map.lz");
+const u8 gMapFarmhouseUpgrade1TilemapLayer2Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/upgrade_1/layer_2.map.lz");
 
-const u8 gMapFarmhouseTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_layer_0.map.lz");
+const u8 gMapFarmhouseTilemapLayer0Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/normal/layer_0.map.lz");
 
-const u8 gMapFarmhouseTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_layer_1.map.lz");
+const u8 gMapFarmhouseTilemapLayer1Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/normal/layer_1.map.lz");
 
-const u8 gMapFarmhouseTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/farmhouse/farmhouse_layer_2.map.lz");
+const u8 gMapFarmhouseTilemapLayer2Lz[] = INCBIN_U8("data/maps/farmhouse/layouts/normal/layer_2.map.lz");
 
-const u8 gMapBehindChurchTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/behind_church/behind_church_layer_0.map.lz");
+const u8 gMapBehindChurchTilemapLayer0Lz[] = INCBIN_U8("data/maps/behind_church/layouts/normal/layer_0.map.lz");
 
-const u8 gMapBehindChurchTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/behind_church/behind_church_layer_1.map.lz");
+const u8 gMapBehindChurchTilemapLayer1Lz[] = INCBIN_U8("data/maps/behind_church/layouts/normal/layer_1.map.lz");
 
-const u8 gMapBehindChurchTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/behind_church/behind_church_layer_2.map.lz");
+const u8 gMapBehindChurchTilemapLayer2Lz[] = INCBIN_U8("data/maps/behind_church/layouts/normal/layer_2.map.lz");
 
-const u8 gMapBehindChurchWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/behind_church_winter/behind_church_winter_layer_0.map.lz");
+const u8 gMapBehindChurchWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/behind_church/layouts/winter/layer_0.map.lz");
 
-const u8 gMapBehindChurchWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/behind_church_winter/behind_church_winter_layer_1.map.lz");
+const u8 gMapBehindChurchWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/behind_church/layouts/winter/layer_1.map.lz");
 
-const u8 gMapBehindChurchWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/behind_church_winter/behind_church_winter_layer_2.map.lz");
+const u8 gMapBehindChurchWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/behind_church/layouts/winter/layer_2.map.lz");
 
-const u8 gMapNorthSideTownTilesLz[] = INCBIN_U8("graphics/maps/north_side_town/north_side_town_tiles.4bpp.lz");
+const u8 gMapNorthSideTownTilesLz[] = INCBIN_U8("graphics/maps/tilesets/north_side_town/north_side_town_tiles.4bpp.lz");
 
-const u8 gMapNorthSideTownDayPaletteLz[] = INCBIN_U8("graphics/maps/north_side_town/north_side_town_day_palette.gbapal.lz");
+const u8 gMapNorthSideTownDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/north_side_town/north_side_town_day_palette.gbapal.lz");
 
-const u8 gMapNorthSideTownTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/north_side_town/north_side_town_layer_0.map.lz");
+const u8 gMapNorthSideTownTilemapLayer0Lz[] = INCBIN_U8("data/maps/north_side_town/layouts/normal/layer_0.map.lz");
 
-const u8 gMapNorthSideTownTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/north_side_town/north_side_town_layer_1.map.lz");
+const u8 gMapNorthSideTownTilemapLayer1Lz[] = INCBIN_U8("data/maps/north_side_town/layouts/normal/layer_1.map.lz");
 
-const u8 gMapNorthSideTownTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/north_side_town/north_side_town_layer_2.map.lz");
+const u8 gMapNorthSideTownTilemapLayer2Lz[] = INCBIN_U8("data/maps/north_side_town/layouts/normal/layer_2.map.lz");
 
-const u8 gMapNorthSideTownNightPaletteLz[] = INCBIN_U8("graphics/maps/north_side_town/north_side_town_night_palette.gbapal.lz");
+const u8 gMapNorthSideTownNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/north_side_town/north_side_town_night_palette.gbapal.lz");
 
-const u8 gMapNorthSideTownWinterTilesLz[] = INCBIN_U8("graphics/maps/north_side_town_winter/north_side_town_winter_tiles.4bpp.lz");
+const u8 gMapNorthSideTownWinterTilesLz[] = INCBIN_U8("graphics/maps/tilesets/north_side_town_winter/north_side_town_winter_tiles.4bpp.lz");
 
-const u8 gMapNorthSideTownWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/north_side_town_winter/north_side_town_winter_day_palette.gbapal.lz");
+const u8 gMapNorthSideTownWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/north_side_town_winter/north_side_town_winter_day_palette.gbapal.lz");
 
-const u8 gMapNorthSideTownWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/north_side_town_winter/north_side_town_winter_layer_0.map.lz");
+const u8 gMapNorthSideTownWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/north_side_town/layouts/winter/layer_0.map.lz");
 
-const u8 gMapNorthSideTownWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/north_side_town_winter/north_side_town_winter_layer_1.map.lz");
+const u8 gMapNorthSideTownWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/north_side_town/layouts/winter/layer_1.map.lz");
 
-const u8 gMapNorthSideTownWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/north_side_town_winter/north_side_town_winter_layer_2.map.lz");
+const u8 gMapNorthSideTownWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/north_side_town/layouts/winter/layer_2.map.lz");
 
-const u8 gMapNorthSideTownWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/north_side_town_winter/north_side_town_winter_night_palette.gbapal.lz");
+const u8 gMapNorthSideTownWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/north_side_town_winter/north_side_town_winter_night_palette.gbapal.lz");
 
-const u8 gFarmNonWinterFieldBaseTiles[] = INCBIN_U8("graphics/maps/farm/non_winter_field_base_tiles.4bpp");
+const u8 gFarmNonWinterFieldBaseTiles[] = INCBIN_U8("graphics/maps/tilesets/farm/non_winter_field_base_tiles.4bpp");
 
-const u16 gFarmDayPalette[] = INCBIN_U16("graphics/maps/farm/day_palette.gbapal");
+const u16 gFarmDayPalette[] = INCBIN_U16("graphics/maps/palettes/farm/day_palette.gbapal");
 
 const u16 gFieldPlotLargeStoneBottomLeftRenderVariants[] = {
     0x93FF, 0x93FF, 0xA30A, 0xA30B, 0xA30E, 0xA30F, 0xA3FF, 0xA3FF,
@@ -531,7 +531,7 @@ const u16 gFieldPlotLumberRenderVariants[] = {
     0xA325, 0xA326, 0xA327, 0xA328,
 };
 
-const u16 gFarmNightPalette[] = INCBIN_U16("graphics/maps/farm/night_palette.gbapal");
+const u16 gFarmNightPalette[] = INCBIN_U16("graphics/maps/palettes/farm/night_palette.gbapal");
 
 const u16 gFieldPlotHugeStoneBottomLeftRenderVariants[] = {
     0x93FF, 0x93FF, 0xA319, 0xA31A, 0xA31D, 0xA31E, 0xA3FF, 0xA3FF,
@@ -586,63 +586,63 @@ const u16 gFieldPlotWeedRenderVariants[] = {
     0x93FF, 0x93FF, 0xB345, 0xB346, 0xB347, 0xB348,
 };
 
-const u8 gFarmWinterFieldBaseTiles[] = INCBIN_U8("graphics/maps/farm/winter_field_base_tiles.4bpp");
+const u8 gFarmWinterFieldBaseTiles[] = INCBIN_U8("graphics/maps/tilesets/farm/winter_field_base_tiles.4bpp");
 
-const u16 gFarmWinterPalette[] = INCBIN_U16("graphics/maps/farm_winter/weather_palette.gbapal");
+const u16 gFarmWinterPalette[] = INCBIN_U16("graphics/maps/palettes/farm_winter/weather_palette.gbapal");
 
 #if defined(REGION_US)
 #include "graphics/maps/opening.inc"
 #endif
 
-const u8 gMapAjaWinery1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/aja_winery_1f/aja_winery_1f_layer_0.map.lz");
+const u8 gMapAjaWinery1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/aja_winery_1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapAjaWinery1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/aja_winery_1f/aja_winery_1f_layer_1.map.lz");
+const u8 gMapAjaWinery1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/aja_winery_1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapAjaWinery1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/aja_winery_1f/aja_winery_1f_layer_2.map.lz");
+const u8 gMapAjaWinery1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/aja_winery_1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapAjaWinery2FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/aja_winery_2f/aja_winery_2f_layer_0.map.lz");
+const u8 gMapAjaWinery2FTilemapLayer0Lz[] = INCBIN_U8("data/maps/aja_winery_2f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapAjaWinery2FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/aja_winery_2f/aja_winery_2f_layer_1.map.lz");
+const u8 gMapAjaWinery2FTilemapLayer1Lz[] = INCBIN_U8("data/maps/aja_winery_2f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapAjaWinery2FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/aja_winery_2f/aja_winery_2f_layer_2.map.lz");
+const u8 gMapAjaWinery2FTilemapLayer2Lz[] = INCBIN_U8("data/maps/aja_winery_2f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapAjaWineryTilesLz[] = INCBIN_U8("graphics/maps/aja_winery_1f/aja_winery_tiles.4bpp.lz");
+const u8 gMapAjaWineryTilesLz[] = INCBIN_U8("graphics/maps/tilesets/aja_winery_1f/aja_winery_tiles.4bpp.lz");
 
-const u8 gMapAjaWineryPaletteLz[] = INCBIN_U8("graphics/maps/aja_winery_1f/aja_winery_palette.gbapal.lz");
+const u8 gMapAjaWineryPaletteLz[] = INCBIN_U8("graphics/maps/palettes/aja_winery_1f/aja_winery_palette.gbapal.lz");
 
-const u8 gMapMineFloorsTilesLz[] = INCBIN_U8("graphics/maps/mine_starting_floor/mine_floors_tiles.4bpp.lz");
+const u8 gMapMineFloorsTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mine_starting_floor/mine_floors_tiles.4bpp.lz");
 
-const u8 gMapMineFloorsPaletteLz[] = INCBIN_U8("graphics/maps/mine_starting_floor/mine_floors_palette.gbapal.lz");
+const u8 gMapMineFloorsPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mine_starting_floor/mine_floors_palette.gbapal.lz");
 
-const u8 gMapMineStartingFloorTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mine_starting_floor/mine_starting_floor_layer_0.map.lz");
+const u8 gMapMineStartingFloorTilemapLayer0Lz[] = INCBIN_U8("data/maps/mine/layouts/starting_floor/layer_0.map.lz");
 
-const u8 gMapMineStartingFloorTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mine_starting_floor/mine_starting_floor_layer_1.map.lz");
+const u8 gMapMineStartingFloorTilemapLayer1Lz[] = INCBIN_U8("data/maps/mine/layouts/starting_floor/layer_1.map.lz");
 
-const u8 gMapMineStartingFloorTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mine_starting_floor/mine_starting_floor_layer_2.map.lz");
+const u8 gMapMineStartingFloorTilemapLayer2Lz[] = INCBIN_U8("data/maps/mine/layouts/starting_floor/layer_2.map.lz");
 
-const u8 gMapMineFloorMultipleOfFiveTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_0.map.lz");
+const u8 gMapMineFloorMultipleOfFiveTilemapLayer0Lz[] = INCBIN_U8("data/maps/mine/layouts/floor_multiple_of_five/layer_0.map.lz");
 
-const u8 gMapMineFloorMultipleOfFiveTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_1.map.lz");
+const u8 gMapMineFloorMultipleOfFiveTilemapLayer1Lz[] = INCBIN_U8("data/maps/mine/layouts/floor_multiple_of_five/layer_1.map.lz");
 
-const u8 gMapMineFloorMultipleOfFiveTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_2.map.lz");
+const u8 gMapMineFloorMultipleOfFiveTilemapLayer2Lz[] = INCBIN_U8("data/maps/mine/layouts/floor_multiple_of_five/layer_2.map.lz");
 
-const u8 gMapMineFloorMultipleOfThreeTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_0.map.lz");
+const u8 gMapMineFloorMultipleOfThreeTilemapLayer0Lz[] = INCBIN_U8("data/maps/mine/layouts/floor_multiple_of_three/layer_0.map.lz");
 
-const u8 gMapMineFloorMultipleOfThreeTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_1.map.lz");
+const u8 gMapMineFloorMultipleOfThreeTilemapLayer1Lz[] = INCBIN_U8("data/maps/mine/layouts/floor_multiple_of_three/layer_1.map.lz");
 
-const u8 gMapMineFloorMultipleOfThreeTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_2.map.lz");
+const u8 gMapMineFloorMultipleOfThreeTilemapLayer2Lz[] = INCBIN_U8("data/maps/mine/layouts/floor_multiple_of_three/layer_2.map.lz");
 
-const u8 gMapMineStandardFloorTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mine_standard_floor/mine_standard_floor_layer_0.map.lz");
+const u8 gMapMineStandardFloorTilemapLayer0Lz[] = INCBIN_U8("data/maps/mine/layouts/standard_floor/layer_0.map.lz");
 
-const u8 gMapMineStandardFloorTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mine_standard_floor/mine_standard_floor_layer_1.map.lz");
+const u8 gMapMineStandardFloorTilemapLayer1Lz[] = INCBIN_U8("data/maps/mine/layouts/standard_floor/layer_1.map.lz");
 
-const u8 gMapMineStandardFloorTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mine_standard_floor/mine_standard_floor_layer_2.map.lz");
+const u8 gMapMineStandardFloorTilemapLayer2Lz[] = INCBIN_U8("data/maps/mine/layouts/standard_floor/layer_2.map.lz");
 
-const u8 gMapLakeMineEntranceTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/lake_mine_entrance/lake_mine_entrance_layer_0.map.lz");
+const u8 gMapLakeMineEntranceTilemapLayer0Lz[] = INCBIN_U8("data/maps/lake_mine_entrance/layouts/normal/layer_0.map.lz");
 
-const u8 gMapLakeMineEntranceTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/lake_mine_entrance/lake_mine_entrance_layer_1.map.lz");
+const u8 gMapLakeMineEntranceTilemapLayer1Lz[] = INCBIN_U8("data/maps/lake_mine_entrance/layouts/normal/layer_1.map.lz");
 
-const u8 gMapLakeMineEntranceTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/lake_mine_entrance/lake_mine_entrance_layer_2.map.lz");
+const u8 gMapLakeMineEntranceTilemapLayer2Lz[] = INCBIN_U8("data/maps/lake_mine_entrance/layouts/normal/layer_2.map.lz");
 
 const u16 gMineFloorSoilTilemap[] = {
     0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF,
@@ -664,15 +664,15 @@ const u16 gMineFloorRockTilemap[] = {
     0x03FF, 0x03FF, 0x70B8, 0x70B9, 0x70BA, 0x70BB,
 };
 
-const u8 gMapLakeMineUndergroundLakeTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/lake_mine_underground_lake/lake_mine_underground_lake_layer_0.map.lz");
+const u8 gMapLakeMineUndergroundLakeTilemapLayer0Lz[] = INCBIN_U8("data/maps/mine/layouts/underground_lake/layer_0.map.lz");
 
-const u8 gMapLakeMineUndergroundLakeTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/lake_mine_underground_lake/lake_mine_underground_lake_layer_1.map.lz");
+const u8 gMapLakeMineUndergroundLakeTilemapLayer1Lz[] = INCBIN_U8("data/maps/mine/layouts/underground_lake/layer_1.map.lz");
 
-const u8 gMapLakeMineUndergroundLakeTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/lake_mine_underground_lake/lake_mine_underground_lake_layer_2.map.lz");
+const u8 gMapLakeMineUndergroundLakeTilemapLayer2Lz[] = INCBIN_U8("data/maps/mine/layouts/underground_lake/layer_2.map.lz");
 
-const u16 gMothersHillMiddleHugeStoneTilemap[] = INCBIN_U16("graphics/maps/mothers_hill_middle/huge_stone_tilemap.map");
+const u16 gMothersHillMiddleHugeStoneTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/normal/huge_stone_tilemap.map");
 
-const u16 gMothersHillMiddleBranchesTilemap[] = INCBIN_U16("graphics/maps/mothers_hill_middle/branches_tilemap.map");
+const u16 gMothersHillMiddleBranchesTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/normal/branches_tilemap.map");
 
 const u16 gMountainCottageExteriorTilemapLayer0[] = {
     0x2B02, 0x2B03, 0x2B01, 0x2B01,
@@ -784,8 +784,8 @@ const u16 gMountainCottageExteriorTilemapLayer2[] ALIGN(4) = {
 
 const struct gMothersHillHotSpringAnimationFramesRecord gMothersHillHotSpringAnimationFrames ALIGN(4) = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle/hot_spring_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gMothersHillHotSpringAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle/hot_spring_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle/hot_spring_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gMothersHillHotSpringAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle/hot_spring_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(MOTHERS_HILL_HOT_SPRING_ANIMATION_FRAMES_FRAME_FILES),
 };
@@ -794,29 +794,29 @@ const u16 gMapHotSpringEntranceDoorClosedTilemap[] = INCBIN_U16(DOOR_HOT_SPRING_
 
 const u16 gMapHotSpringEntranceDoorOpenTilemap[] = INCBIN_U16(DOOR_HOT_SPRING_ENTRANCE_OPEN_MAP);
 
-const u16 gMothersHillMiddleLargeStoneTilemap[] = INCBIN_U16("graphics/maps/mothers_hill_middle/large_stone_tilemap.map");
+const u16 gMothersHillMiddleLargeStoneTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/normal/large_stone_tilemap.map");
 
 const struct gMothersHillWaterSurfaceAnimationFramesRecord gMothersHillWaterSurfaceAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle/water_surface_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gMothersHillWaterSurfaceAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle/water_surface_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle/water_surface_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gMothersHillWaterSurfaceAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle/water_surface_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(MOTHERS_HILL_WATER_SURFACE_ANIMATION_FRAMES_FRAME_FILES),
 };
 
 const struct gMothersHillWaterfallAnimationFramesRecord gMothersHillWaterfallAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle/waterfall_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gMothersHillWaterfallAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle/waterfall_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle/waterfall_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gMothersHillWaterfallAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle/waterfall_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(MOTHERS_HILL_WATERFALL_ANIMATION_FRAMES_FRAME_FILES),
 };
 
-const u16 gMothersHillMiddleStumpTilemap[] = INCBIN_U16("graphics/maps/mothers_hill_middle/stump_tilemap.map");
+const u16 gMothersHillMiddleStumpTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/normal/stump_tilemap.map");
 
-const u16 gMothersHillMiddleWinterHugeStoneTilemap[] = INCBIN_U16("graphics/maps/mothers_hill_middle_winter/huge_stone_tilemap.map");
+const u16 gMothersHillMiddleWinterHugeStoneTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/winter/huge_stone_tilemap.map");
 
-const u16 gMothersHillMiddleWinterBranchesTilemap[] = INCBIN_U16("graphics/maps/mothers_hill_middle_winter/branches_tilemap.map");
+const u16 gMothersHillMiddleWinterBranchesTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/winter/branches_tilemap.map");
 
 const u16 gMountainCottageExteriorWinterTilemapLayer0[] = {
     0x3296, 0x3297, 0x327B, 0x3296,
@@ -928,8 +928,8 @@ const u16 gMountainCottageExteriorWinterTilemapLayer2[] ALIGN(4) = {
 
 const struct gMothersHillHotSpringWinterAnimationFramesRecord gMothersHillHotSpringWinterAnimationFrames ALIGN(4) = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/hot_spring_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gMothersHillHotSpringWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/hot_spring_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle_winter/hot_spring_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gMothersHillHotSpringWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle_winter/hot_spring_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(MOTHERS_HILL_HOT_SPRING_WINTER_ANIMATION_FRAMES_FRAME_FILES),
 };
@@ -938,25 +938,25 @@ const u16 gMapHotSpringEntranceDoorWinterClosedTilemap[] = INCBIN_U16(DOOR_HOT_S
 
 const u16 gMapHotSpringEntranceDoorWinterOpenTilemap[] = INCBIN_U16(DOOR_HOT_SPRING_ENTRANCE_WINTER_OPEN_MAP);
 
-const u16 gMothersHillMiddleWinterLargeStoneTilemap[] = INCBIN_U16("graphics/maps/mothers_hill_middle_winter/large_stone_tilemap.map");
+const u16 gMothersHillMiddleWinterLargeStoneTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/winter/large_stone_tilemap.map");
 
 const struct gMothersHillWaterSurfaceWinterAnimationFramesRecord gMothersHillWaterSurfaceWinterAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/water_surface_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gMothersHillWaterSurfaceWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/water_surface_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle_winter/water_surface_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gMothersHillWaterSurfaceWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle_winter/water_surface_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(MOTHERS_HILL_WATER_SURFACE_WINTER_ANIMATION_FRAMES_FRAME_FILES),
 };
 
 const struct gMothersHillWaterfallWinterAnimationFramesRecord gMothersHillWaterfallWinterAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/waterfall_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gMothersHillWaterfallWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mothers_hill_middle_winter/waterfall_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle_winter/waterfall_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gMothersHillWaterfallWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/mothers_hill_middle_winter/waterfall_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(MOTHERS_HILL_WATERFALL_WINTER_ANIMATION_FRAMES_FRAME_FILES),
 };
 
-const u16 gMothersHillMiddleWinterStumpTilemap[] = INCBIN_U16("graphics/maps/mothers_hill_middle_winter/stump_tilemap.map");
+const u16 gMothersHillMiddleWinterStumpTilemap[] = INCBIN_U16("data/maps/mothers_hill_middle/scenes/winter/stump_tilemap.map");
 
 const u16 gMineralBeachParasolsTilemapLayer0[] = {
     0x105A, 0x1002, 0x105A, 0x1002, 0x105A, 0x1002, 0x105A, 0x1002,
@@ -1433,8 +1433,8 @@ const u16 gMineralBeachFrisbeeCounterTilemapLayer1[] = {
 
 const struct gMineralBeachSurfAnimationFramesRecord gMineralBeachSurfAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/mineral_beach/surf_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gMineralBeachSurfAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mineral_beach/surf_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/mineral_beach/surf_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gMineralBeachSurfAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/mineral_beach/surf_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(MINERAL_BEACH_SURF_ANIMATION_FRAMES_FRAME_FILES),
 };
@@ -1567,24 +1567,24 @@ const u16 gBeachCottageExteriorWinterTilemapLayer1[] = {
 
 const struct gMineralBeachSurfWinterAnimationFramesRecord gMineralBeachSurfWinterAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/mineral_beach_winter/surf_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gMineralBeachSurfWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/mineral_beach_winter/surf_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/mineral_beach_winter/surf_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gMineralBeachSurfWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/mineral_beach_winter/surf_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(MINERAL_BEACH_SURF_WINTER_ANIMATION_FRAMES_FRAME_FILES),
 };
 
 const struct gIndoorShipmentBoxDepositFramesRecord gIndoorShipmentBoxDepositFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farmhouse/indoor_shipment_box_deposit_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gIndoorShipmentBoxDepositFrames.tiles) / INCBIN_SIZE("graphics/maps/farmhouse/indoor_shipment_box_deposit_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farmhouse/indoor_shipment_box_deposit_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gIndoorShipmentBoxDepositFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farmhouse/indoor_shipment_box_deposit_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(INDOOR_SHIPMENT_BOX_DEPOSIT_FRAMES_FRAME_FILES),
 };
 
 const struct gChurchSideWallAnimationFramesRecord gChurchSideWallAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/church/church_side_wall_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gChurchSideWallAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/church/church_side_wall_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/church/church_side_wall_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gChurchSideWallAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/church/church_side_wall_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(CHURCH_SIDE_WALL_ANIMATION_FRAMES_FRAME_FILES),
 };
@@ -1599,179 +1599,179 @@ const u16 gMapChurchBackDoorOpenTilemap[] ALIGN(4) = INCBIN_U16(DOOR_CHURCH_BACK
 
 const struct gFarmDoghouseStyleFramesRecord gFarmDoghouseStyleFrames ALIGN(4) = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/doghouse_style_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmDoghouseStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/doghouse_style_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm/doghouse_style_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmDoghouseStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm/doghouse_style_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_002_FRAME_FILES),
 };
 
-const u16 gCoopLevel1PatchTilemapLayer0[] = INCBIN_U16("graphics/maps/chicken_coop_upgrade_1/patch_tilemap_layer_0.map");
+const u16 gCoopLevel1PatchTilemapLayer0[] = INCBIN_U16("data/maps/chicken_coop/scenes/upgrade_1/patch_tilemap_layer_0.map");
 
-const u16 gCoopLevel1PatchTilemapLayer1[] = INCBIN_U16("graphics/maps/chicken_coop_upgrade_1/patch_tilemap_layer_1.map");
+const u16 gCoopLevel1PatchTilemapLayer1[] = INCBIN_U16("data/maps/chicken_coop/scenes/upgrade_1/patch_tilemap_layer_1.map");
 
-const u16 gCoopLevel1PatchTilemapLayer2[] = INCBIN_U16("graphics/maps/chicken_coop_upgrade_1/patch_tilemap_layer_2.map");
+const u16 gCoopLevel1PatchTilemapLayer2[] = INCBIN_U16("data/maps/chicken_coop/scenes/upgrade_1/patch_tilemap_layer_2.map");
 
-const u16 gCoopLevel0PatchTilemapLayer0[] = INCBIN_U16("graphics/maps/chicken_coop/patch_tilemap_layer_0.map");
+const u16 gCoopLevel0PatchTilemapLayer0[] = INCBIN_U16("data/maps/chicken_coop/scenes/normal/patch_tilemap_layer_0.map");
 
-const u16 gCoopLevel0PatchTilemapLayer1[] = INCBIN_U16("graphics/maps/chicken_coop/patch_tilemap_layer_1.map");
+const u16 gCoopLevel0PatchTilemapLayer1[] = INCBIN_U16("data/maps/chicken_coop/scenes/normal/patch_tilemap_layer_1.map");
 
-const u16 gCoopLevel0PatchTilemapLayer2[] = INCBIN_U16("graphics/maps/chicken_coop/patch_tilemap_layer_2.map");
+const u16 gCoopLevel0PatchTilemapLayer2[] = INCBIN_U16("data/maps/chicken_coop/scenes/normal/patch_tilemap_layer_2.map");
 
-const u16 gFarmHouseLevel2PatchTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse_upgrade_2/patch_tilemap_layer_0.map");
+const u16 gFarmHouseLevel2PatchTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/upgrade_2/patch_tilemap_layer_0.map");
 
-const u16 gFarmHouseLevel2PatchTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse_upgrade_2/patch_tilemap_layer_1.map");
+const u16 gFarmHouseLevel2PatchTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/upgrade_2/patch_tilemap_layer_1.map");
 
-const u16 gFarmHouseLevel1PatchTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse_upgrade_1/patch_tilemap_layer_0.map");
+const u16 gFarmHouseLevel1PatchTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/upgrade_1/patch_tilemap_layer_0.map");
 
-const u16 gFarmHouseLevel1PatchTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse_upgrade_1/patch_tilemap_layer_1.map");
+const u16 gFarmHouseLevel1PatchTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/upgrade_1/patch_tilemap_layer_1.map");
 
-const u16 gFarmHouseLevel0PatchTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse/patch_tilemap_layer_0.map");
+const u16 gFarmHouseLevel0PatchTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/patch_tilemap_layer_0.map");
 
-const u16 gFarmHouseLevel0PatchTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/patch_tilemap_layer_1.map");
+const u16 gFarmHouseLevel0PatchTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/patch_tilemap_layer_1.map");
 
 const struct gFarmMailboxStyleFramesRecord gFarmMailboxStyleFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/mailbox_style_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmMailboxStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/mailbox_style_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm/mailbox_style_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmMailboxStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm/mailbox_style_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_000_FRAME_FILES),
 };
 
 const struct gFarmRiverAnimationFramesRecord gFarmRiverAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/river_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmRiverAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/river_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm/river_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmRiverAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm/river_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(FARM_RIVER_ANIMATION_FRAMES_FRAME_FILES),
 };
 
-const u16 gBarnLevel1PatchTilemapLayer0[] = INCBIN_U16("graphics/maps/barn_upgrade_1/patch_tilemap_layer_0.map");
+const u16 gBarnLevel1PatchTilemapLayer0[] = INCBIN_U16("data/maps/barn/scenes/upgrade_1/patch_tilemap_layer_0.map");
 
-const u16 gBarnLevel1PatchTilemapLayer1[] = INCBIN_U16("graphics/maps/barn_upgrade_1/patch_tilemap_layer_1.map");
+const u16 gBarnLevel1PatchTilemapLayer1[] = INCBIN_U16("data/maps/barn/scenes/upgrade_1/patch_tilemap_layer_1.map");
 
-const u16 gBarnLevel0PatchTilemapLayer0[] = INCBIN_U16("graphics/maps/barn/patch_tilemap_layer_0.map");
+const u16 gBarnLevel0PatchTilemapLayer0[] = INCBIN_U16("data/maps/barn/scenes/normal/patch_tilemap_layer_0.map");
 
-const u16 gBarnLevel0PatchTilemapLayer1[] = INCBIN_U16("graphics/maps/barn/patch_tilemap_layer_1.map");
+const u16 gBarnLevel0PatchTilemapLayer1[] = INCBIN_U16("data/maps/barn/scenes/normal/patch_tilemap_layer_1.map");
 
 const struct gFarmShipmentBoxDepositFramesRecord gFarmShipmentBoxDepositFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/shipment_box_deposit_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmShipmentBoxDepositFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/shipment_box_deposit_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm/shipment_box_deposit_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmShipmentBoxDepositFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm/shipment_box_deposit_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(FARM_SHIPMENT_BOX_DEPOSIT_FRAMES_FRAME_FILES),
 };
 
 const struct gFarmWestRiverbankAnimationFramesRecord gFarmWestRiverbankAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/west_riverbank_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmWestRiverbankAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/west_riverbank_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm/west_riverbank_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmWestRiverbankAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm/west_riverbank_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(FARM_WEST_RIVERBANK_ANIMATION_FRAMES_FRAME_FILES),
 };
 
 const struct gFarmHouseWindowStyleFramesRecord gFarmHouseWindowStyleFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm/house_window_style_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmHouseWindowStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm/house_window_style_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm/house_window_style_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmHouseWindowStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm/house_window_style_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_004_FRAME_FILES),
 };
 
 const struct gFarmWinterDoghouseStyleFramesRecord gFarmWinterDoghouseStyleFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/doghouse_style_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmWinterDoghouseStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/doghouse_style_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm_winter/doghouse_style_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmWinterDoghouseStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm_winter/doghouse_style_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_003_FRAME_FILES),
 };
 
-const u16 gCoopLevel1WinterPatchTilemapLayer0[] = INCBIN_U16("graphics/maps/chicken_coop_upgrade_1/winter_patch_tilemap_layer_0.map");
+const u16 gCoopLevel1WinterPatchTilemapLayer0[] = INCBIN_U16("data/maps/chicken_coop/scenes/upgrade_1/winter_patch_tilemap_layer_0.map");
 
-const u16 gCoopLevel1WinterPatchTilemapLayer1[] ALIGN(4) = INCBIN_U16("graphics/maps/chicken_coop_upgrade_1/winter_patch_tilemap_layer_1.map");
+const u16 gCoopLevel1WinterPatchTilemapLayer1[] ALIGN(4) = INCBIN_U16("data/maps/chicken_coop/scenes/upgrade_1/winter_patch_tilemap_layer_1.map");
 
-const u16 gCoopLevel1WinterPatchTilemapLayer2[] ALIGN(4) = INCBIN_U16("graphics/maps/chicken_coop_upgrade_1/winter_patch_tilemap_layer_2.map");
+const u16 gCoopLevel1WinterPatchTilemapLayer2[] ALIGN(4) = INCBIN_U16("data/maps/chicken_coop/scenes/upgrade_1/winter_patch_tilemap_layer_2.map");
 
-const u16 gCoopLevel0WinterPatchTilemapLayer0[] ALIGN(4) = INCBIN_U16("graphics/maps/chicken_coop/winter_patch_tilemap_layer_0.map");
+const u16 gCoopLevel0WinterPatchTilemapLayer0[] ALIGN(4) = INCBIN_U16("data/maps/chicken_coop/scenes/normal/winter_patch_tilemap_layer_0.map");
 
-const u16 gCoopLevel0WinterPatchTilemapLayer1[] ALIGN(4) = INCBIN_U16("graphics/maps/chicken_coop/winter_patch_tilemap_layer_1.map");
+const u16 gCoopLevel0WinterPatchTilemapLayer1[] ALIGN(4) = INCBIN_U16("data/maps/chicken_coop/scenes/normal/winter_patch_tilemap_layer_1.map");
 
-const u16 gCoopLevel0WinterPatchTilemapLayer2[] ALIGN(4) = INCBIN_U16("graphics/maps/chicken_coop/winter_patch_tilemap_layer_2.map");
+const u16 gCoopLevel0WinterPatchTilemapLayer2[] ALIGN(4) = INCBIN_U16("data/maps/chicken_coop/scenes/normal/winter_patch_tilemap_layer_2.map");
 
-const u16 gFarmHouseLevel2WinterPatchTilemapLayer0[] ALIGN(4) = INCBIN_U16("graphics/maps/farmhouse_upgrade_2/winter_patch_tilemap_layer_0.map");
+const u16 gFarmHouseLevel2WinterPatchTilemapLayer0[] ALIGN(4) = INCBIN_U16("data/maps/farmhouse/scenes/upgrade_2/winter_patch_tilemap_layer_0.map");
 
-const u16 gFarmHouseLevel2WinterPatchTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse_upgrade_2/winter_patch_tilemap_layer_1.map");
+const u16 gFarmHouseLevel2WinterPatchTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/upgrade_2/winter_patch_tilemap_layer_1.map");
 
-const u16 gFarmHouseLevel1WinterPatchTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse_upgrade_1/winter_patch_tilemap_layer_0.map");
+const u16 gFarmHouseLevel1WinterPatchTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/upgrade_1/winter_patch_tilemap_layer_0.map");
 
-const u16 gFarmHouseLevel1WinterPatchTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse_upgrade_1/winter_patch_tilemap_layer_1.map");
+const u16 gFarmHouseLevel1WinterPatchTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/upgrade_1/winter_patch_tilemap_layer_1.map");
 
-const u16 gFarmHouseLevel0WinterPatchTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse/winter_patch_tilemap_layer_0.map");
+const u16 gFarmHouseLevel0WinterPatchTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/winter_patch_tilemap_layer_0.map");
 
-const u16 gFarmHouseLevel0WinterPatchTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/winter_patch_tilemap_layer_1.map");
+const u16 gFarmHouseLevel0WinterPatchTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/winter_patch_tilemap_layer_1.map");
 
 const struct gFarmWinterMailboxStyleFramesRecord gFarmWinterMailboxStyleFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/mailbox_style_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmWinterMailboxStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/mailbox_style_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm_winter/mailbox_style_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmWinterMailboxStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm_winter/mailbox_style_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_001_FRAME_FILES),
 };
 
 const struct gFarmRiverWinterAnimationFramesRecord gFarmRiverWinterAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/river_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmRiverWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/river_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm_winter/river_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmRiverWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm_winter/river_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(FARM_RIVER_WINTER_ANIMATION_FRAMES_FRAME_FILES),
 };
 
-const u16 gBarnLevel1WinterPatchTilemapLayer0[] = INCBIN_U16("graphics/maps/barn_upgrade_1/winter_patch_tilemap_layer_0.map");
+const u16 gBarnLevel1WinterPatchTilemapLayer0[] = INCBIN_U16("data/maps/barn/scenes/upgrade_1/winter_patch_tilemap_layer_0.map");
 
-const u16 gBarnLevel1WinterPatchTilemapLayer1[] = INCBIN_U16("graphics/maps/barn_upgrade_1/winter_patch_tilemap_layer_1.map");
+const u16 gBarnLevel1WinterPatchTilemapLayer1[] = INCBIN_U16("data/maps/barn/scenes/upgrade_1/winter_patch_tilemap_layer_1.map");
 
-const u16 gBarnLevel0WinterPatchTilemapLayer0[] = INCBIN_U16("graphics/maps/barn/winter_patch_tilemap_layer_0.map");
+const u16 gBarnLevel0WinterPatchTilemapLayer0[] = INCBIN_U16("data/maps/barn/scenes/normal/winter_patch_tilemap_layer_0.map");
 
-const u16 gBarnLevel0WinterPatchTilemapLayer1[] = INCBIN_U16("graphics/maps/barn/winter_patch_tilemap_layer_1.map");
+const u16 gBarnLevel0WinterPatchTilemapLayer1[] = INCBIN_U16("data/maps/barn/scenes/normal/winter_patch_tilemap_layer_1.map");
 
 const struct gFarmShipmentBoxDepositWinterFramesRecord gFarmShipmentBoxDepositWinterFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/shipment_box_deposit_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmShipmentBoxDepositWinterFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/shipment_box_deposit_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm_winter/shipment_box_deposit_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmShipmentBoxDepositWinterFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm_winter/shipment_box_deposit_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(FARM_SHIPMENT_BOX_DEPOSIT_WINTER_FRAMES_FRAME_FILES),
 };
 
 const struct gFarmWestRiverbankWinterAnimationFramesRecord gFarmWestRiverbankWinterAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/west_riverbank_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmWestRiverbankWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/west_riverbank_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm_winter/west_riverbank_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmWestRiverbankWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm_winter/west_riverbank_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(FARM_WEST_RIVERBANK_WINTER_ANIMATION_FRAMES_FRAME_FILES),
 };
 
 const struct gFarmWinterHouseWindowStyleFramesRecord gFarmWinterHouseWindowStyleFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farm_winter/house_window_style_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmWinterHouseWindowStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/farm_winter/house_window_style_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farm_winter/house_window_style_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmWinterHouseWindowStyleFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farm_winter/house_window_style_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(UNK_FARM_HOUSE_TILE_PATCH_RESOURCE_005_FRAME_FILES),
 };
 
-const u16 gForestBranchesTilemap[] = INCBIN_U16("graphics/maps/forest/branches_tilemap.map");
+const u16 gForestBranchesTilemap[] = INCBIN_U16("data/maps/forest/scenes/normal/branches_tilemap.map");
 
-const u16 gForestSpringDayPalette[] = INCBIN_U16("graphics/maps/forest/spring_day_palette.gbapal");
+const u16 gForestSpringDayPalette[] = INCBIN_U16("graphics/maps/palettes/forest/spring_day_palette.gbapal");
 
-const u16 gForestSpringNightPalette[] = INCBIN_U16("graphics/maps/forest/spring_night_palette.gbapal");
+const u16 gForestSpringNightPalette[] = INCBIN_U16("graphics/maps/palettes/forest/spring_night_palette.gbapal");
 
-const u16 gForestFallDayPalette[] = INCBIN_U16("graphics/maps/forest/fall_day_palette.gbapal");
+const u16 gForestFallDayPalette[] = INCBIN_U16("graphics/maps/palettes/forest/fall_day_palette.gbapal");
 
-const u16 gForestFallNightPalette[] = INCBIN_U16("graphics/maps/forest/fall_night_palette.gbapal");
+const u16 gForestFallNightPalette[] = INCBIN_U16("graphics/maps/palettes/forest/fall_night_palette.gbapal");
 
-const u16 gForestStumpTilemap[] = INCBIN_U16("graphics/maps/forest/stump_tilemap.map");
+const u16 gForestStumpTilemap[] = INCBIN_U16("data/maps/forest/scenes/normal/stump_tilemap.map");
 
-const u16 gForestWinterBranchesTilemap[] = INCBIN_U16("graphics/maps/forest_winter/branches_tilemap.map");
+const u16 gForestWinterBranchesTilemap[] = INCBIN_U16("data/maps/forest/scenes/winter/branches_tilemap.map");
 
-const u16 gForestWinterStumpTilemap[] = INCBIN_U16("graphics/maps/forest_winter/stump_tilemap.map");
+const u16 gForestWinterStumpTilemap[] = INCBIN_U16("data/maps/forest/scenes/winter/stump_tilemap.map");
 
 const u16 gSupermarketBlueFeatherDisplayTilemapLayer1[] = {
     0xA3C2, 0xA3C3, 0xA3C6, 0xA3C7, 0x03FF, 0x03FF,
@@ -1819,9 +1819,9 @@ const u16 gSupermarketSummerDisplayTilemapLayer1[] ALIGN(4) = {
     0x03FF, 0x03FF, 0x6101,
 };
 
-const u16 gCoopIncubatorTilemapLayer1[] ALIGN(4) = INCBIN_U16("graphics/maps/chicken_coop/incubator_layer_1.map");
+const u16 gCoopIncubatorTilemapLayer1[] ALIGN(4) = INCBIN_U16("data/maps/chicken_coop/scenes/normal/incubator_layer_1.map");
 
-const u16 gCoopFeedTroughTilemapLayer1[] = INCBIN_U16("graphics/maps/chicken_coop/feed_trough_layer_1.map");
+const u16 gCoopFeedTroughTilemapLayer1[] = INCBIN_U16("data/maps/chicken_coop/scenes/normal/feed_trough_layer_1.map");
 
 const u16 gCoopMayonnaiseMakerTilemapLayer0[] = {
     0x306F, 0x3070, 0x3071, 0x3012,
@@ -1955,21 +1955,21 @@ const u16 gFarmhouseRecordPlayerAbsentTilemapLayer2[] = {
     0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF, 0x03FF,
 };
 
-const u16 gFarmhouseRecordPlayerEmptyTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/record_player_empty_layer_1.map");
+const u16 gFarmhouseRecordPlayerEmptyTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/record_player_empty_layer_1.map");
 
-const u16 gFarmhouseRecordPlayerEmptyTilemapLayer2[] = INCBIN_U16("graphics/maps/farmhouse/record_player_empty_layer_2.map");
+const u16 gFarmhouseRecordPlayerEmptyTilemapLayer2[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/record_player_empty_layer_2.map");
 
-const u16 gFarmhouseRecordPlayerWithAlbumTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/record_player_with_album_layer_1.map");
+const u16 gFarmhouseRecordPlayerWithAlbumTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/record_player_with_album_layer_1.map");
 
-const u16 gFarmhouseRecordPlayerWithAlbumTilemapLayer2[] = INCBIN_U16("graphics/maps/farmhouse/record_player_with_album_layer_2.map");
+const u16 gFarmhouseRecordPlayerWithAlbumTilemapLayer2[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/record_player_with_album_layer_2.map");
 
-const u16 gFarmhouseCookingRestoreTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse/cooking_restore_layer_0.map");
+const u16 gFarmhouseCookingRestoreTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/cooking_restore_layer_0.map");
 
-const u16 gFarmhouseCookingRestoreTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/cooking_restore_layer_1.map");
+const u16 gFarmhouseCookingRestoreTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/cooking_restore_layer_1.map");
 
-const u16 gFarmhouseCookingMenuTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse/cooking_menu_layer_0.map");
+const u16 gFarmhouseCookingMenuTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/cooking_menu_layer_0.map");
 
-const u16 gFarmhouseCookingMenuTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/cooking_menu_layer_1.map");
+const u16 gFarmhouseCookingMenuTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/cooking_menu_layer_1.map");
 
 const u16 gFarmhouseCarpetTilemapLayer0[] = {
     0x818C, 0x818D,
@@ -1990,18 +1990,18 @@ const u16 gFarmhouseCarpetTilemapLayer0[] = {
     0x8D8D, 0x898D, 0x8D8D, 0x898D, 0x8D8D, 0x8D8C,
 };
 
-const u16 gFarmhouseRecipeRestoreTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse/recipe_restore_layer_0.map");
+const u16 gFarmhouseRecipeRestoreTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/recipe_restore_layer_0.map");
 
-const u16 gFarmhouseRecipeRestoreTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/recipe_restore_layer_1.map");
+const u16 gFarmhouseRecipeRestoreTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/recipe_restore_layer_1.map");
 
-const u16 gFarmhouseRecipeMenuTilemapLayer0[] = INCBIN_U16("graphics/maps/farmhouse/recipe_menu_layer_0.map");
+const u16 gFarmhouseRecipeMenuTilemapLayer0[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/recipe_menu_layer_0.map");
 
-const u16 gFarmhouseRecipeMenuTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/recipe_menu_layer_1.map");
+const u16 gFarmhouseRecipeMenuTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/recipe_menu_layer_1.map");
 
 const struct gFarmhouseStockingFramesRecord gFarmhouseStockingFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/farmhouse/farmhouse_stocking_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gFarmhouseStockingFrames.tiles) / INCBIN_SIZE("graphics/maps/farmhouse/farmhouse_stocking_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/farmhouse/farmhouse_stocking_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gFarmhouseStockingFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/farmhouse/farmhouse_stocking_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(FARMHOUSE_STOCKING_FRAMES_FRAME_FILES),
 };
@@ -2015,13 +2015,13 @@ const u16 gFarmhouseFireplaceTilemapLayer1[] = {
     0x41E1, 0x1213, 0x1216, 0x120F, 0x122C, 0x1210, 0x1210, 0x1215,
 };
 
-const u16 gFarmhouseClockRestoreTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/clock_restore_layer_1.map");
+const u16 gFarmhouseClockRestoreTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/clock_restore_layer_1.map");
 
-const u16 gFarmhouseClockRestoreTilemapLayer2[] = INCBIN_U16("graphics/maps/farmhouse/clock_restore_layer_2.map");
+const u16 gFarmhouseClockRestoreTilemapLayer2[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/clock_restore_layer_2.map");
 
-const u16 gFarmhouseClockMenuTilemapLayer1[] = INCBIN_U16("graphics/maps/farmhouse/clock_menu_layer_1.map");
+const u16 gFarmhouseClockMenuTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/clock_menu_layer_1.map");
 
-const u16 gFarmhouseClockMenuTilemapLayer2[] = INCBIN_U16("graphics/maps/farmhouse/clock_menu_layer_2.map");
+const u16 gFarmhouseClockMenuTilemapLayer2[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/clock_menu_layer_2.map");
 
 const u16 gFarmhouseVaseTilemapLayer1[] = {
     0x504F, 0x5050, 0x5051, 0x5052, 0x409E, 0x409F,
@@ -2033,89 +2033,89 @@ const u16 gMapAjaWineryMannaRoomDoorOpenTilemap[] ALIGN(4) = INCBIN_U16(DOOR_AJA
 
 const struct gLakeMineEntranceWaterAnimationFramesRecord gLakeMineEntranceWaterAnimationFrames ALIGN(4) = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/lake_mine_entrance/water_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gLakeMineEntranceWaterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/lake_mine_entrance/water_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/lake_mine_entrance/water_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gLakeMineEntranceWaterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/lake_mine_entrance/water_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(LAKE_MINE_ENTRANCE_WATER_ANIMATION_FRAMES_FRAME_FILES),
 };
 
-const u8 gRoseSquareContestReceptionTilesLz[] = INCBIN_U8("graphics/maps/rose_square/contest_reception_tiles.4bpp.lz");
+const u8 gRoseSquareContestReceptionTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square/contest_reception_tiles.4bpp.lz");
 
-const u16 gRoseSquareContestReceptionPalette0[] = INCBIN_U16("graphics/maps/rose_square/contest_reception_palette_0.gbapal");
+const u16 gRoseSquareContestReceptionPalette0[] = INCBIN_U16("graphics/maps/palettes/rose_square/contest_reception_palette_0.gbapal");
 
-const u16 gRoseSquareContestReceptionTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/contest_reception_layer_0.map");
+const u16 gRoseSquareContestReceptionTilemapLayer0[] = INCBIN_U16("data/maps/rose_square/scenes/normal/contest_reception_layer_0.map");
 
-const u16 gRoseSquareContestReceptionTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/contest_reception_layer_1.map");
+const u16 gRoseSquareContestReceptionTilemapLayer1[] = INCBIN_U16("data/maps/rose_square/scenes/normal/contest_reception_layer_1.map");
 
-const u8 gRoseSquareCookingFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/cooking_festival_tiles.4bpp.lz");
+const u8 gRoseSquareCookingFestivalTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square/cooking_festival_tiles.4bpp.lz");
 
-const u16 gRoseSquareCookingFestivalPalette0[] = INCBIN_U16("graphics/maps/rose_square/cooking_festival_palette_0.gbapal");
+const u16 gRoseSquareCookingFestivalPalette0[] = INCBIN_U16("graphics/maps/palettes/rose_square/cooking_festival_palette_0.gbapal");
 
-const u16 gRoseSquareCookingFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/cooking_festival_layer_0.map");
+const u16 gRoseSquareCookingFestivalTilemapLayer0[] = INCBIN_U16("data/maps/rose_square/scenes/normal/cooking_festival_layer_0.map");
 
-const u16 gRoseSquareCookingFestivalTilemapLayer1[] ALIGN(4) = INCBIN_U16("graphics/maps/rose_square/cooking_festival_layer_1.map");
+const u16 gRoseSquareCookingFestivalTilemapLayer1[] ALIGN(4) = INCBIN_U16("data/maps/rose_square/scenes/normal/cooking_festival_layer_1.map");
 
-const u16 gRoseSquareCookingFestivalPalette1[] ALIGN(4) = INCBIN_U16("graphics/maps/rose_square/cooking_festival_palette_1.gbapal");
+const u16 gRoseSquareCookingFestivalPalette1[] ALIGN(4) = INCBIN_U16("graphics/maps/palettes/rose_square/cooking_festival_palette_1.gbapal");
 
-const u8 gRoseSquareRiceCakeFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/rice_cake_festival_tiles.4bpp.lz");
+const u8 gRoseSquareRiceCakeFestivalTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square/rice_cake_festival_tiles.4bpp.lz");
 
-const u16 gRoseSquareRiceCakeFestivalPalette0[] = INCBIN_U16("graphics/maps/rose_square/rice_cake_festival_palette_0.gbapal");
+const u16 gRoseSquareRiceCakeFestivalPalette0[] = INCBIN_U16("graphics/maps/palettes/rose_square/rice_cake_festival_palette_0.gbapal");
 
-const u16 gRoseSquareRiceCakeFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/rice_cake_festival_layer_0.map");
+const u16 gRoseSquareRiceCakeFestivalTilemapLayer0[] = INCBIN_U16("data/maps/rose_square/scenes/normal/rice_cake_festival_layer_0.map");
 
-const u16 gRoseSquareRiceCakeFestivalTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/rice_cake_festival_layer_1.map");
+const u16 gRoseSquareRiceCakeFestivalTilemapLayer1[] = INCBIN_U16("data/maps/rose_square/scenes/normal/rice_cake_festival_layer_1.map");
 
-const u16 gRoseSquareRiceCakeFestivalPalette1[] = INCBIN_U16("graphics/maps/rose_square/rice_cake_festival_palette_1.gbapal");
+const u16 gRoseSquareRiceCakeFestivalPalette1[] = INCBIN_U16("graphics/maps/palettes/rose_square/rice_cake_festival_palette_1.gbapal");
 
-const u8 gRoseSquareHarvestFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/harvest_festival_tiles.4bpp.lz");
+const u8 gRoseSquareHarvestFestivalTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square/harvest_festival_tiles.4bpp.lz");
 
-const u16 gRoseSquareHarvestFestivalPalette0[] = INCBIN_U16("graphics/maps/rose_square/harvest_festival_palette_0.gbapal");
+const u16 gRoseSquareHarvestFestivalPalette0[] = INCBIN_U16("graphics/maps/palettes/rose_square/harvest_festival_palette_0.gbapal");
 
-const u16 gRoseSquareHarvestFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/harvest_festival_layer_0.map");
+const u16 gRoseSquareHarvestFestivalTilemapLayer0[] = INCBIN_U16("data/maps/rose_square/scenes/normal/harvest_festival_layer_0.map");
 
-const u16 gRoseSquareHarvestFestivalTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/harvest_festival_layer_1.map");
+const u16 gRoseSquareHarvestFestivalTilemapLayer1[] = INCBIN_U16("data/maps/rose_square/scenes/normal/harvest_festival_layer_1.map");
 
 const struct gRoseSquareHarvestFestivalFireFramesRecord gRoseSquareHarvestFestivalFireFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_fire_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gRoseSquareHarvestFestivalFireFrames.tiles) / INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_fire_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/rose_square/harvest_festival_fire_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gRoseSquareHarvestFestivalFireFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/rose_square/harvest_festival_fire_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(HARVEST_FESTIVAL_FIRE_FRAME_FILES),
 };
 
 const struct gRoseSquareHarvestFestivalSoupFramesRecord gRoseSquareHarvestFestivalSoupFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_soup_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gRoseSquareHarvestFestivalSoupFrames.tiles) / INCBIN_SIZE("graphics/maps/rose_square/harvest_festival_soup_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/rose_square/harvest_festival_soup_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gRoseSquareHarvestFestivalSoupFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/rose_square/harvest_festival_soup_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(HARVEST_FESTIVAL_SOUP_FRAME_FILES),
 };
 
-const u8 gRoseSquareChickenFestivalTilesLz[] = INCBIN_U8("graphics/maps/rose_square/chicken_festival_tiles.4bpp.lz");
+const u8 gRoseSquareChickenFestivalTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square/chicken_festival_tiles.4bpp.lz");
 
-const u16 gRoseSquareChickenFestivalPalette0[] = INCBIN_U16("graphics/maps/rose_square/chicken_festival_palette_0.gbapal");
+const u16 gRoseSquareChickenFestivalPalette0[] = INCBIN_U16("graphics/maps/palettes/rose_square/chicken_festival_palette_0.gbapal");
 
-const u16 gRoseSquareChickenFestivalTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/chicken_festival_layer_0.map");
+const u16 gRoseSquareChickenFestivalTilemapLayer0[] = INCBIN_U16("data/maps/rose_square/scenes/normal/chicken_festival_layer_0.map");
 
-const u16 gRoseSquareChickenFestivalTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/chicken_festival_layer_1.map");
+const u16 gRoseSquareChickenFestivalTilemapLayer1[] = INCBIN_U16("data/maps/rose_square/scenes/normal/chicken_festival_layer_1.map");
 
-const u8 gRoseSquareHorseRaceTilesLz[] = INCBIN_U8("graphics/maps/rose_square/horse_race_tiles.4bpp.lz");
+const u8 gRoseSquareHorseRaceTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square/horse_race_tiles.4bpp.lz");
 
-const u16 gRoseSquareHorseRacePalette0[] = INCBIN_U16("graphics/maps/rose_square/horse_race_palette_0.gbapal");
+const u16 gRoseSquareHorseRacePalette0[] = INCBIN_U16("graphics/maps/palettes/rose_square/horse_race_palette_0.gbapal");
 
-const u16 gRoseSquareHorseRaceTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/horse_race_layer_0.map");
+const u16 gRoseSquareHorseRaceTilemapLayer0[] = INCBIN_U16("data/maps/rose_square/scenes/normal/horse_race_layer_0.map");
 
-const u16 gRoseSquareHorseRaceTilemapLayer1[] = INCBIN_U16("graphics/maps/rose_square/horse_race_layer_1.map");
+const u16 gRoseSquareHorseRaceTilemapLayer1[] = INCBIN_U16("data/maps/rose_square/scenes/normal/horse_race_layer_1.map");
 
-const u8 gRoseSquareNewYearsEveNoodlesTilesLz[] = INCBIN_U8("graphics/maps/rose_square/new_years_eve_noodles_tiles.4bpp.lz");
+const u8 gRoseSquareNewYearsEveNoodlesTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square/new_years_eve_noodles_tiles.4bpp.lz");
 
-const u16 gRoseSquareNewYearsEveNoodlesPalette0[] = INCBIN_U16("graphics/maps/rose_square/new_years_eve_noodles_palette_0.gbapal");
+const u16 gRoseSquareNewYearsEveNoodlesPalette0[] = INCBIN_U16("graphics/maps/palettes/rose_square/new_years_eve_noodles_palette_0.gbapal");
 
-const u16 gRoseSquareNewYearsEveNoodlesTilemapLayer0[] = INCBIN_U16("graphics/maps/rose_square/new_years_eve_noodles_layer_0.map");
+const u16 gRoseSquareNewYearsEveNoodlesTilemapLayer0[] = INCBIN_U16("data/maps/rose_square/scenes/normal/new_years_eve_noodles_layer_0.map");
 
-const u16 gRoseSquareNewYearsEveNoodlesTilemapLayer1[] ALIGN(4) = INCBIN_U16("graphics/maps/rose_square/new_years_eve_noodles_layer_1.map");
+const u16 gRoseSquareNewYearsEveNoodlesTilemapLayer1[] ALIGN(4) = INCBIN_U16("data/maps/rose_square/scenes/normal/new_years_eve_noodles_layer_1.map");
 
-const u16 gRoseSquareNewYearsEveNoodlesPalette1[] ALIGN(4) = INCBIN_U16("graphics/maps/rose_square/new_years_eve_noodles_palette_1.gbapal");
+const u16 gRoseSquareNewYearsEveNoodlesPalette1[] ALIGN(4) = INCBIN_U16("graphics/maps/palettes/rose_square/new_years_eve_noodles_palette_1.gbapal");
 
 #include "graphics/archives/beach_house_sprites/beach_house_sprites.c"
 
@@ -2131,7 +2131,7 @@ const u16 gBarnCheeseMakerTilemapLayer1[] ALIGN(4) = {
     0x5051, 0x5052, 0x03FF, 0x03FF, 0x03FF,
 };
 
-const u16 gBarnFeedTroughTilemapLayer1[] ALIGN(4) = INCBIN_U16("graphics/maps/barn/feed_trough_layer_1.map");
+const u16 gBarnFeedTroughTilemapLayer1[] ALIGN(4) = INCBIN_U16("data/maps/barn/scenes/normal/feed_trough_layer_1.map");
 
 const u16 gBarnYarnMakerTilemapLayer0[] = {
     0x306F, 0x3070, 0x3071, 0x3012, 0x300F, 0x3010,
@@ -2151,8 +2151,8 @@ const u16 gMapSaibaraPrivateRoomDoorOpenTilemap[] ALIGN(4) = INCBIN_U16(DOOR_SAI
 
 const struct gSouthTownRiverAnimationFramesRecord gSouthTownRiverAnimationFrames ALIGN(4) = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/south_side_town/river_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gSouthTownRiverAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/south_side_town/river_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/south_side_town/river_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gSouthTownRiverAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/south_side_town/river_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(SOUTH_TOWN_RIVER_ANIMATION_FRAMES_FRAME_FILES),
 };
@@ -2223,16 +2223,16 @@ const u16 gTownCottageExteriorTilemapLayer1[] = {
 
 const struct gSouthTownRiversidePlatformAnimationFramesRecord gSouthTownRiversidePlatformAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/south_side_town/riverside_platform_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gSouthTownRiversidePlatformAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/south_side_town/riverside_platform_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/south_side_town/riverside_platform_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gSouthTownRiversidePlatformAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/south_side_town/riverside_platform_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(SOUTH_TOWN_RIVERSIDE_PLATFORM_ANIMATION_FRAMES_FRAME_FILES),
 };
 
 const struct gSouthTownRiverWinterAnimationFramesRecord gSouthTownRiverWinterAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/south_side_town_winter/river_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gSouthTownRiverWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/south_side_town_winter/river_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/south_side_town_winter/river_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gSouthTownRiverWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/south_side_town_winter/river_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(SOUTH_TOWN_RIVER_WINTER_ANIMATION_FRAMES_FRAME_FILES),
 };
@@ -2301,186 +2301,186 @@ const u16 gTownCottageExteriorWinterTilemapLayer1[] = {
 
 const struct gSouthTownRiversidePlatformWinterAnimationFramesRecord gSouthTownRiversidePlatformWinterAnimationFrames = {
     .header = {
-        .tiles_per_frame = INCBIN_SIZE("graphics/maps/south_side_town_winter/riverside_platform_animation_frame_00.4bpp") / 32,
-        .frame_count = sizeof(gSouthTownRiversidePlatformWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/south_side_town_winter/riverside_platform_animation_frame_00.4bpp"),
+        .tiles_per_frame = INCBIN_SIZE("graphics/maps/animations/south_side_town_winter/riverside_platform_animation_frame_00.4bpp") / 32,
+        .frame_count = sizeof(gSouthTownRiversidePlatformWinterAnimationFrames.tiles) / INCBIN_SIZE("graphics/maps/animations/south_side_town_winter/riverside_platform_animation_frame_00.4bpp"),
     },
     .tiles = INCBIN_U8(SOUTH_TOWN_RIVERSIDE_PLATFORM_WINTER_ANIMATION_FRAMES_FRAME_FILES),
 };
 
 #include "graphics/archives/fireplace/fireplace.c"
 
-const u8 gMapRoseSquareTilesLz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_tiles.4bpp.lz");
+const u8 gMapRoseSquareTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square/rose_square_tiles.4bpp.lz");
 
-const u8 gMapRoseSquareDayPaletteLz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_day_palette.gbapal.lz");
+const u8 gMapRoseSquareDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/rose_square/rose_square_day_palette.gbapal.lz");
 
-const u8 gMapRoseSquareTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_layer_0.map.lz");
+const u8 gMapRoseSquareTilemapLayer0Lz[] = INCBIN_U8("data/maps/rose_square/layouts/normal/layer_0.map.lz");
 
-const u8 gMapRoseSquareTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_layer_1.map.lz");
+const u8 gMapRoseSquareTilemapLayer1Lz[] = INCBIN_U8("data/maps/rose_square/layouts/normal/layer_1.map.lz");
 
-const u8 gMapRoseSquareTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_layer_2.map.lz");
+const u8 gMapRoseSquareTilemapLayer2Lz[] = INCBIN_U8("data/maps/rose_square/layouts/normal/layer_2.map.lz");
 
-const u8 gMapRoseSquareNightPaletteLz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_night_palette.gbapal.lz");
+const u8 gMapRoseSquareNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/rose_square/rose_square_night_palette.gbapal.lz");
 
-const u8 gMapRoseSquareWinterTilesLz[] = INCBIN_U8("graphics/maps/rose_square_winter/rose_square_winter_tiles.4bpp.lz");
+const u8 gMapRoseSquareWinterTilesLz[] = INCBIN_U8("graphics/maps/tilesets/rose_square_winter/rose_square_winter_tiles.4bpp.lz");
 
-const u8 gMapRoseSquareWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/rose_square_winter/rose_square_winter_day_palette.gbapal.lz");
+const u8 gMapRoseSquareWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/rose_square_winter/rose_square_winter_day_palette.gbapal.lz");
 
-const u8 gMapRoseSquareWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/rose_square_winter/rose_square_winter_layer_0.map.lz");
+const u8 gMapRoseSquareWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/rose_square/layouts/winter/layer_0.map.lz");
 
-const u8 gMapRoseSquareWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/rose_square_winter/rose_square_winter_layer_1.map.lz");
+const u8 gMapRoseSquareWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/rose_square/layouts/winter/layer_1.map.lz");
 
-const u8 gMapRoseSquareWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/rose_square_winter/rose_square_winter_layer_2.map.lz");
+const u8 gMapRoseSquareWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/rose_square/layouts/winter/layer_2.map.lz");
 
-const u8 gMapRoseSquareWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/rose_square_winter/rose_square_winter_night_palette.gbapal.lz");
+const u8 gMapRoseSquareWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/rose_square_winter/rose_square_winter_night_palette.gbapal.lz");
 
-const u8 gMapAjaWineryStorage1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/aja_winery_storage_1f/aja_winery_storage_1f_layer_0.map.lz");
+const u8 gMapAjaWineryStorage1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/aja_winery_storage_1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapAjaWineryStorage1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/aja_winery_storage_1f/aja_winery_storage_1f_layer_1.map.lz");
+const u8 gMapAjaWineryStorage1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/aja_winery_storage_1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapAjaWineryStorage1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/aja_winery_storage_1f/aja_winery_storage_1f_layer_2.map.lz");
+const u8 gMapAjaWineryStorage1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/aja_winery_storage_1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapAjaWineryStorageB1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_0.map.lz");
+const u8 gMapAjaWineryStorageB1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/aja_winery_storage_b1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapAjaWineryStorageB1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_1.map.lz");
+const u8 gMapAjaWineryStorageB1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/aja_winery_storage_b1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapAjaWineryStorageB1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_2.map.lz");
+const u8 gMapAjaWineryStorageB1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/aja_winery_storage_b1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapBeachHouseTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/beach_house/beach_house_layer_0.map.lz");
+const u8 gMapBeachHouseTilemapLayer0Lz[] = INCBIN_U8("data/maps/beach_house/layouts/normal/layer_0.map.lz");
 
-const u8 gMapBeachHouseTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/beach_house/beach_house_layer_1.map.lz");
+const u8 gMapBeachHouseTilemapLayer1Lz[] = INCBIN_U8("data/maps/beach_house/layouts/normal/layer_1.map.lz");
 
-const u8 gMapBeachHouseTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/beach_house/beach_house_layer_2.map.lz");
+const u8 gMapBeachHouseTilemapLayer2Lz[] = INCBIN_U8("data/maps/beach_house/layouts/normal/layer_2.map.lz");
 
-const u8 gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz[] = INCBIN_U8("graphics/maps/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_tiles.4bpp.lz");
+const u8 gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz[] = INCBIN_U8("graphics/maps/tilesets/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_tiles.4bpp.lz");
 
-const u8 gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz[] = INCBIN_U8("graphics/maps/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_palette.gbapal.lz");
+const u8 gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz[] = INCBIN_U8("graphics/maps/palettes/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_palette.gbapal.lz");
 
-const u8 gMapKaiRestaurantTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/kai_restaurant/kai_restaurant_layer_0.map.lz");
+const u8 gMapKaiRestaurantTilemapLayer0Lz[] = INCBIN_U8("data/maps/kai_restaurant/layouts/normal/layer_0.map.lz");
 
-const u8 gMapKaiRestaurantTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/kai_restaurant/kai_restaurant_layer_1.map.lz");
+const u8 gMapKaiRestaurantTilemapLayer1Lz[] = INCBIN_U8("data/maps/kai_restaurant/layouts/normal/layer_1.map.lz");
 
-const u8 gMapKaiRestaurantTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/kai_restaurant/kai_restaurant_layer_2.map.lz");
+const u8 gMapKaiRestaurantTilemapLayer2Lz[] = INCBIN_U8("data/maps/kai_restaurant/layouts/normal/layer_2.map.lz");
 
-const u8 gMapBarnUpgrade1TilemapLayer0Lz[] = INCBIN_U8("graphics/maps/barn_upgrade_1/barn_upgrade1_layer_0.map.lz");
+const u8 gMapBarnUpgrade1TilemapLayer0Lz[] = INCBIN_U8("data/maps/barn/layouts/upgrade_1/layer_0.map.lz");
 
-const u8 gMapBarnUpgrade1TilemapLayer1Lz[] = INCBIN_U8("graphics/maps/barn_upgrade_1/barn_upgrade1_layer_1.map.lz");
+const u8 gMapBarnUpgrade1TilemapLayer1Lz[] = INCBIN_U8("data/maps/barn/layouts/upgrade_1/layer_1.map.lz");
 
-const u8 gMapBarnUpgrade1TilemapLayer2Lz[] = INCBIN_U8("graphics/maps/barn_upgrade_1/barn_upgrade1_layer_2.map.lz");
+const u8 gMapBarnUpgrade1TilemapLayer2Lz[] = INCBIN_U8("data/maps/barn/layouts/upgrade_1/layer_2.map.lz");
 
-const u8 gMapBarnTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/barn/barn_layer_0.map.lz");
+const u8 gMapBarnTilemapLayer0Lz[] = INCBIN_U8("data/maps/barn/layouts/normal/layer_0.map.lz");
 
-const u8 gMapBarnTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/barn/barn_layer_1.map.lz");
+const u8 gMapBarnTilemapLayer1Lz[] = INCBIN_U8("data/maps/barn/layouts/normal/layer_1.map.lz");
 
-const u8 gMapBarnTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/barn/barn_layer_2.map.lz");
+const u8 gMapBarnTilemapLayer2Lz[] = INCBIN_U8("data/maps/barn/layouts/normal/layer_2.map.lz");
 
-const u8 gMapBlacksmithTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/blacksmith/blacksmith_layer_0.map.lz");
+const u8 gMapBlacksmithTilemapLayer0Lz[] = INCBIN_U8("data/maps/blacksmith/layouts/normal/layer_0.map.lz");
 
-const u8 gMapBlacksmithTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/blacksmith/blacksmith_layer_1.map.lz");
+const u8 gMapBlacksmithTilemapLayer1Lz[] = INCBIN_U8("data/maps/blacksmith/layouts/normal/layer_1.map.lz");
 
-const u8 gMapBlacksmithTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/blacksmith/blacksmith_layer_2.map.lz");
+const u8 gMapBlacksmithTilemapLayer2Lz[] = INCBIN_U8("data/maps/blacksmith/layouts/normal/layer_2.map.lz");
 
-const u8 gMapSouthSideTownTilesLz[] = INCBIN_U8("graphics/maps/south_side_town/south_side_town_tiles.4bpp.lz");
+const u8 gMapSouthSideTownTilesLz[] = INCBIN_U8("graphics/maps/tilesets/south_side_town/south_side_town_tiles.4bpp.lz");
 
-const u8 gMapSouthSideTownDayPaletteLz[] = INCBIN_U8("graphics/maps/south_side_town/south_side_town_day_palette.gbapal.lz");
+const u8 gMapSouthSideTownDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/south_side_town/south_side_town_day_palette.gbapal.lz");
 
-const u8 gMapSouthSideTownTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/south_side_town/south_side_town_layer_0.map.lz");
+const u8 gMapSouthSideTownTilemapLayer0Lz[] = INCBIN_U8("data/maps/south_side_town/layouts/normal/layer_0.map.lz");
 
-const u8 gMapSouthSideTownTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/south_side_town/south_side_town_layer_1.map.lz");
+const u8 gMapSouthSideTownTilemapLayer1Lz[] = INCBIN_U8("data/maps/south_side_town/layouts/normal/layer_1.map.lz");
 
-const u8 gMapSouthSideTownTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/south_side_town/south_side_town_layer_2.map.lz");
+const u8 gMapSouthSideTownTilemapLayer2Lz[] = INCBIN_U8("data/maps/south_side_town/layouts/normal/layer_2.map.lz");
 
-const u8 gMapSouthSideTownNightPaletteLz[] = INCBIN_U8("graphics/maps/south_side_town/south_side_town_night_palette.gbapal.lz");
+const u8 gMapSouthSideTownNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/south_side_town/south_side_town_night_palette.gbapal.lz");
 
-const u8 gMapSouthSideTownWinterTilesLz[] = INCBIN_U8("graphics/maps/south_side_town_winter/south_side_town_winter_tiles.4bpp.lz");
+const u8 gMapSouthSideTownWinterTilesLz[] = INCBIN_U8("graphics/maps/tilesets/south_side_town_winter/south_side_town_winter_tiles.4bpp.lz");
 
-const u8 gMapSouthSideTownWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/south_side_town_winter/south_side_town_winter_day_palette.gbapal.lz");
+const u8 gMapSouthSideTownWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/south_side_town_winter/south_side_town_winter_day_palette.gbapal.lz");
 
-const u8 gMapSouthSideTownWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/south_side_town_winter/south_side_town_winter_layer_0.map.lz");
+const u8 gMapSouthSideTownWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/south_side_town/layouts/winter/layer_0.map.lz");
 
-const u8 gMapSouthSideTownWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/south_side_town_winter/south_side_town_winter_layer_1.map.lz");
+const u8 gMapSouthSideTownWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/south_side_town/layouts/winter/layer_1.map.lz");
 
-const u8 gMapSouthSideTownWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/south_side_town_winter/south_side_town_winter_layer_2.map.lz");
+const u8 gMapSouthSideTownWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/south_side_town/layouts/winter/layer_2.map.lz");
 
-const u8 gMapSouthSideTownWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/south_side_town_winter/south_side_town_winter_night_palette.gbapal.lz");
+const u8 gMapSouthSideTownWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/south_side_town_winter/south_side_town_winter_night_palette.gbapal.lz");
 
-const u8 gMapMothersHillSummitTilesLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_tiles.4bpp.lz");
+const u8 gMapMothersHillSummitTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mothers_hill_summit/mothers_hill_summit_tiles.4bpp.lz");
 
-const u8 gMapMothersHillSummitDayPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_day_palette.gbapal.lz");
+const u8 gMapMothersHillSummitDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_day_palette.gbapal.lz");
 
-const u8 gMapMothersHillSummitTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_layer_0.map.lz");
+const u8 gMapMothersHillSummitTilemapLayer0Lz[] = INCBIN_U8("data/maps/mothers_hill_summit/layouts/normal/layer_0.map.lz");
 
-const u8 gMapMothersHillSummitTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_layer_1.map.lz");
+const u8 gMapMothersHillSummitTilemapLayer1Lz[] = INCBIN_U8("data/maps/mothers_hill_summit/layouts/normal/layer_1.map.lz");
 
-const u8 gMapMothersHillSummitTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_layer_2.map.lz");
+const u8 gMapMothersHillSummitTilemapLayer2Lz[] = INCBIN_U8("data/maps/mothers_hill_summit/layouts/normal/layer_2.map.lz");
 
-const u8 gSummitBadWeatherDayPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_day_palette.gbapal.lz");
+const u8 gSummitBadWeatherDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_bad_weather_day_palette.gbapal.lz");
 
-const u8 gMapMothersHillSummitNightPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_night_palette.gbapal.lz");
+const u8 gMapMothersHillSummitNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_night_palette.gbapal.lz");
 
-const u8 gSummitBadWeatherNightPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_night_palette.gbapal.lz");
+const u8 gSummitBadWeatherNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_bad_weather_night_palette.gbapal.lz");
 
-const u8 gSummitNewYearSunrisePaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit/mothers_hill_summit_new_year_sunrise_palette.gbapal.lz");
+const u8 gSummitNewYearSunrisePaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_new_year_sunrise_palette.gbapal.lz");
 
-const u8 gMapMothersHillSummitWinterTilesLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_tiles.4bpp.lz");
+const u8 gMapMothersHillSummitWinterTilesLz[] = INCBIN_U8("graphics/maps/tilesets/mothers_hill_summit_winter/mothers_hill_summit_winter_tiles.4bpp.lz");
 
-const u8 gMapMothersHillSummitWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_day_palette.gbapal.lz");
+const u8 gMapMothersHillSummitWinterDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit_winter/mothers_hill_summit_winter_day_palette.gbapal.lz");
 
-const u8 gMapMothersHillSummitWinterTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_0.map.lz");
+const u8 gMapMothersHillSummitWinterTilemapLayer0Lz[] = INCBIN_U8("data/maps/mothers_hill_summit/layouts/winter/layer_0.map.lz");
 
-const u8 gMapMothersHillSummitWinterTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_1.map.lz");
+const u8 gMapMothersHillSummitWinterTilemapLayer1Lz[] = INCBIN_U8("data/maps/mothers_hill_summit/layouts/winter/layer_1.map.lz");
 
-const u8 gMapMothersHillSummitWinterTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_2.map.lz");
+const u8 gMapMothersHillSummitWinterTilemapLayer2Lz[] = INCBIN_U8("data/maps/mothers_hill_summit/layouts/winter/layer_2.map.lz");
 
-const u8 gSummitWinterBadWeatherDayPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_day_palette.gbapal.lz");
+const u8 gSummitWinterBadWeatherDayPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_day_palette.gbapal.lz");
 
-const u8 gMapMothersHillSummitWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_night_palette.gbapal.lz");
+const u8 gMapMothersHillSummitWinterNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit_winter/mothers_hill_summit_winter_night_palette.gbapal.lz");
 
-const u8 gSummitWinterBadWeatherNightPaletteLz[] = INCBIN_U8("graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_night_palette.gbapal.lz");
+const u8 gSummitWinterBadWeatherNightPaletteLz[] = INCBIN_U8("graphics/maps/palettes/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_night_palette.gbapal.lz");
 
-const u8 gMapTownCottageTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/town_cottage/town_cottage_layer_0.map.lz");
+const u8 gMapTownCottageTilemapLayer0Lz[] = INCBIN_U8("data/maps/town_cottage/layouts/normal/layer_0.map.lz");
 
-const u8 gMapTownCottageTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/town_cottage/town_cottage_layer_1.map.lz");
+const u8 gMapTownCottageTilemapLayer1Lz[] = INCBIN_U8("data/maps/town_cottage/layouts/normal/layer_1.map.lz");
 
-const u8 gMapTownCottageTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/town_cottage/town_cottage_layer_2.map.lz");
+const u8 gMapTownCottageTilemapLayer2Lz[] = INCBIN_U8("data/maps/town_cottage/layouts/normal/layer_2.map.lz");
 
-const u8 gMapTutorialCropFieldTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_crop_field/tutorial_crop_field_layer_0.map.lz");
+const u8 gMapTutorialCropFieldTilemapLayer0Lz[] = INCBIN_U8("data/maps/tutorial_crop_field/layouts/normal/layer_0.map.lz");
 
-const u8 gMapTutorialCropFieldTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tutorial_crop_field/tutorial_crop_field_layer_1.map.lz");
+const u8 gMapTutorialCropFieldTilemapLayer1Lz[] = INCBIN_U8("data/maps/tutorial_crop_field/layouts/normal/layer_1.map.lz");
 
-const u8 gMapTutorialPastureTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_pasture/tutorial_pasture_layer_0.map.lz");
+const u8 gMapTutorialPastureTilemapLayer0Lz[] = INCBIN_U8("data/maps/tutorial_pasture/layouts/normal/layer_0.map.lz");
 
-const u8 gMapTutorialPastureTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tutorial_pasture/tutorial_pasture_layer_1.map.lz");
+const u8 gMapTutorialPastureTilemapLayer1Lz[] = INCBIN_U8("data/maps/tutorial_pasture/layouts/normal/layer_1.map.lz");
 
-const u8 gMapTutorialChickenCoopTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_chicken_coop/tutorial_chicken_coop_layer_0.map.lz");
+const u8 gMapTutorialChickenCoopTilemapLayer0Lz[] = INCBIN_U8("data/maps/tutorial_chicken_coop/layouts/normal/layer_0.map.lz");
 
-const u8 gMapTutorialChickenCoopTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tutorial_chicken_coop/tutorial_chicken_coop_layer_1.map.lz");
+const u8 gMapTutorialChickenCoopTilemapLayer1Lz[] = INCBIN_U8("data/maps/tutorial_chicken_coop/layouts/normal/layer_1.map.lz");
 
-const u8 gMapTutorialBarnTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/tutorial_barn/tutorial_barn_layer_0.map.lz");
+const u8 gMapTutorialBarnTilemapLayer0Lz[] = INCBIN_U8("data/maps/tutorial_barn/layouts/normal/layer_0.map.lz");
 
-const u8 gMapTutorialBarnTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/tutorial_barn/tutorial_barn_layer_1.map.lz");
+const u8 gMapTutorialBarnTilemapLayer1Lz[] = INCBIN_U8("data/maps/tutorial_barn/layouts/normal/layer_1.map.lz");
 
-const u8 gMapGotzHouseTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/gotz_house/gotz_house_layer_0.map.lz");
+const u8 gMapGotzHouseTilemapLayer0Lz[] = INCBIN_U8("data/maps/gotz_house/layouts/normal/layer_0.map.lz");
 
-const u8 gMapGotzHouseTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/gotz_house/gotz_house_layer_1.map.lz");
+const u8 gMapGotzHouseTilemapLayer1Lz[] = INCBIN_U8("data/maps/gotz_house/layouts/normal/layer_1.map.lz");
 
-const u8 gMapGotzHouseTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/gotz_house/gotz_house_layer_2.map.lz");
+const u8 gMapGotzHouseTilemapLayer2Lz[] = INCBIN_U8("data/maps/gotz_house/layouts/normal/layer_2.map.lz");
 
-const u8 gMapBlacksmithAndGotzHouseTilesLz[] = INCBIN_U8("graphics/maps/blacksmith/blacksmith_and_gotz_house_tiles.4bpp.lz");
+const u8 gMapBlacksmithAndGotzHouseTilesLz[] = INCBIN_U8("graphics/maps/tilesets/blacksmith/blacksmith_and_gotz_house_tiles.4bpp.lz");
 
-const u8 gMapBlacksmithAndGotzHousePaletteLz[] = INCBIN_U8("graphics/maps/blacksmith/blacksmith_and_gotz_house_palette.gbapal.lz");
+const u8 gMapBlacksmithAndGotzHousePaletteLz[] = INCBIN_U8("graphics/maps/palettes/blacksmith/blacksmith_and_gotz_house_palette.gbapal.lz");
 
-const u8 gMapYodelRanchHouse1FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_0.map.lz");
+const u8 gMapYodelRanchHouse1FTilemapLayer0Lz[] = INCBIN_U8("data/maps/yodel_ranch_house_1f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapYodelRanchHouse1FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_1.map.lz");
+const u8 gMapYodelRanchHouse1FTilemapLayer1Lz[] = INCBIN_U8("data/maps/yodel_ranch_house_1f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapYodelRanchHouse1FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_2.map.lz");
+const u8 gMapYodelRanchHouse1FTilemapLayer2Lz[] = INCBIN_U8("data/maps/yodel_ranch_house_1f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapYodelRanchHouse2FTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_0.map.lz");
+const u8 gMapYodelRanchHouse2FTilemapLayer0Lz[] = INCBIN_U8("data/maps/yodel_ranch_house_2f/layouts/normal/layer_0.map.lz");
 
-const u8 gMapYodelRanchHouse2FTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_1.map.lz");
+const u8 gMapYodelRanchHouse2FTilemapLayer1Lz[] = INCBIN_U8("data/maps/yodel_ranch_house_2f/layouts/normal/layer_1.map.lz");
 
-const u8 gMapYodelRanchHouse2FTilemapLayer2Lz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_2.map.lz");
+const u8 gMapYodelRanchHouse2FTilemapLayer2Lz[] = INCBIN_U8("data/maps/yodel_ranch_house_2f/layouts/normal/layer_2.map.lz");
 
-const u8 gMapYodelRanchHouseTilesLz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_1f/yodel_ranch_house_tiles.4bpp.lz");
+const u8 gMapYodelRanchHouseTilesLz[] = INCBIN_U8("graphics/maps/tilesets/yodel_ranch_house_1f/yodel_ranch_house_tiles.4bpp.lz");
 
-const u8 gMapYodelRanchHousePaletteLz[] = INCBIN_U8("graphics/maps/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz");
+const u8 gMapYodelRanchHousePaletteLz[] = INCBIN_U8("graphics/maps/palettes/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz");

@@ -192,7 +192,6 @@ graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp \
     $(filter-out $(OBJ_ICON_TALL_TILES),$(OBJ_ICON_TILES)): GFX_METATILE := -mwidth 2 -mheight 2
 $(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
 
-MAP_DATA_SOURCE_DIR := graphics/maps
 MAP_GRAPHICS_OBJECTS := $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/map_graphics.o $(BUILD)/src/graphics.o
 ifeq ($(REGION),jp)
 MAP_GRAPHICS_OBJECTS += $(BUILD)/src/opening_map_graphics.jp.o $(BUILD)/src/graphics_extend.jp.o $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
@@ -220,18 +219,18 @@ endif
 graphics/archives/beach_house_sprites/beach_house_sprites_tiles.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
 graphics/archives/fireplace/fireplace_tiles.4bpp: GFX_METATILE := -mwidth 2 -mheight 2
 
-ROSE_SQUARE_FESTIVAL_DIR := graphics/maps/rose_square
+ROSE_SQUARE_FESTIVAL_DIR := graphics/maps/tilesets/rose_square
 $(ROSE_SQUARE_FESTIVAL_DIR)/contest_reception_tiles.4bpp: GFX_TILE_COUNT := 64
 $(addprefix $(ROSE_SQUARE_FESTIVAL_DIR)/,$(addsuffix _tiles.4bpp,cooking_festival new_years_eve_noodles rice_cake_festival)): GFX_TILE_COUNT := 63
 $(ROSE_SQUARE_FESTIVAL_DIR)/chicken_festival_tiles.4bpp: GFX_TILE_COUNT := 159
 $(ROSE_SQUARE_FESTIVAL_DIR)/horse_race_tiles.4bpp: GFX_TILE_COUNT := 351
 $(ROSE_SQUARE_FESTIVAL_DIR)/harvest_festival_tiles.4bpp: GFX_TILE_COUNT := 223
-graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 145
-graphics/maps/mothers_hill_summit/mothers_hill_summit_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
-graphics/maps/mothers_hill_summit/mothers_hill_summit_new_year_sunrise_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
-graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
-graphics/maps/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
-graphics/maps/rose_square/rose_square_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,12 --greedy --tie=exchange
+graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 145
+graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
+graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_new_year_sunrise_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
+graphics/maps/palettes/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 456
+graphics/maps/palettes/mothers_hill_summit_winter/mothers_hill_summit_winter_bad_weather_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 147
+graphics/maps/tilesets/rose_square/rose_square_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,12 --greedy --tie=exchange
 $(ROSE_SQUARE_FESTIVAL_DIR)/contest_reception_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 1,4,8 --greedy --tie=exchange
 $(ROSE_SQUARE_FESTIVAL_DIR)/cooking_festival_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,11 --filter=1
 $(ROSE_SQUARE_FESTIVAL_DIR)/new_years_eve_noodles_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,10 --filter=1
@@ -239,291 +238,291 @@ $(ROSE_SQUARE_FESTIVAL_DIR)/chicken_festival_tiles.4bpp.lz: FOMT_LZ_ENCODE := en
 $(ROSE_SQUARE_FESTIVAL_DIR)/horse_race_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,6,7,8,9,11,13 --tie=exchange
 $(ROSE_SQUARE_FESTIVAL_DIR)/rice_cake_festival_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,4,5,6,7,8,8
 $(ROSE_SQUARE_FESTIVAL_DIR)/harvest_festival_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 1,8,12 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/farm/farm_and_tutorial_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/farm/farm_day_and_tutorial_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,4 --tie=first --filter=3
-$(MAP_DATA_SOURCE_DIR)/farm/farm_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,6
-$(MAP_DATA_SOURCE_DIR)/farm/farm_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/farm/farm_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,10,13 --tie=quick --filter=4
-$(MAP_DATA_SOURCE_DIR)/farm/farm_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,8,10,11,12,11 --filter=4
-$(MAP_DATA_SOURCE_DIR)/farm_winter/farm_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/farm_winter/farm_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,5
-$(MAP_DATA_SOURCE_DIR)/farm_winter/farm_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/farm_winter/farm_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,10,13 --tie=first --filter=4
-$(MAP_DATA_SOURCE_DIR)/farm_winter/farm_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,8,10,11,12,11 --filter=4
-$(MAP_DATA_SOURCE_DIR)/farm_winter/farm_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,3
-$(MAP_DATA_SOURCE_DIR)/behind_church/behind_church_and_forest_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,11,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/behind_church/behind_church_and_forest_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,6
-$(MAP_DATA_SOURCE_DIR)/forest/forest_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,13 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/forest/forest_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --tie=last --filter=4
-$(MAP_DATA_SOURCE_DIR)/forest/forest_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --filter=4
-$(MAP_DATA_SOURCE_DIR)/behind_church/behind_church_and_forest_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/behind_church_winter/behind_church_and_forest_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/behind_church_winter/behind_church_and_forest_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,6
-$(MAP_DATA_SOURCE_DIR)/forest_winter/forest_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,13 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/forest_winter/forest_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --tie=last --filter=4
-$(MAP_DATA_SOURCE_DIR)/forest_winter/forest_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --tie=last --filter=4
-$(MAP_DATA_SOURCE_DIR)/behind_church_winter/behind_church_and_forest_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,6
-$(MAP_DATA_SOURCE_DIR)/ellen_house/ellen_house_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,7,8
-$(MAP_DATA_SOURCE_DIR)/ellen_house/ellen_house_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=4
-$(MAP_DATA_SOURCE_DIR)/ellen_house/ellen_house_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,8 --filter=4
-$(MAP_DATA_SOURCE_DIR)/supermarket_back_room/supermarket_back_room_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,10
-$(MAP_DATA_SOURCE_DIR)/supermarket_back_room/supermarket_back_room_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,5,6,7,8,9,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/supermarket_back_room/supermarket_back_room_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --filter=4
-$(MAP_DATA_SOURCE_DIR)/supermarket/supermarket_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,9,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/supermarket/supermarket_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
-$(MAP_DATA_SOURCE_DIR)/supermarket/supermarket_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,7,10 --tie=reverse --filter=3
-$(MAP_DATA_SOURCE_DIR)/supermarket/supermarket_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,5,6,7,8,9,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/supermarket/supermarket_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,5,11 --filter=3
-$(MAP_DATA_SOURCE_DIR)/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,8 --tie=last
-$(MAP_DATA_SOURCE_DIR)/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,8
-$(MAP_DATA_SOURCE_DIR)/chicken_coop_upgrade_1/chicken_coop_upgrade1_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,6,7 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/chicken_coop/chicken_coop_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=last
-$(MAP_DATA_SOURCE_DIR)/chicken_coop/chicken_coop_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,6 --tie=quick
-$(MAP_DATA_SOURCE_DIR)/chicken_coop/chicken_coop_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,7 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/mountain_cottage/mountain_cottage_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,8 --tie=heap-sort
-$(MAP_DATA_SOURCE_DIR)/mountain_cottage/mountain_cottage_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mountain_cottage/mountain_cottage_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,9,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_clinic_1f/mineral_clinic_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,10 --tie=first --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_clinic_1f/mineral_clinic_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,6,9,10,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_clinic_1f/mineral_clinic_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,11 --tie=heap --filter=4
-$(MAP_DATA_SOURCE_DIR)/mineral_clinic_2f/mineral_clinic_2f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,8,10 --tie=last
-$(MAP_DATA_SOURCE_DIR)/mineral_clinic_2f/mineral_clinic_2f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,8,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_clinic_2f/mineral_clinic_2f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,5,6,7,9,10,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_clinic_1f/clinic_and_church_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mineral_clinic_1f/clinic_and_church_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,7,7 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/inn_1f/inn_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,8,9 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/inn_1f/inn_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/inn_1f/inn_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,11 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/inn_back_room/inn_back_room_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,8,10 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/inn_back_room/inn_back_room_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,4,5,6,8,9,11 --filter=3
-$(MAP_DATA_SOURCE_DIR)/inn_back_room/inn_back_room_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,9 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/inn_2f/inn_2f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,8,10 --tie=heap
-$(MAP_DATA_SOURCE_DIR)/inn_2f/inn_2f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,9,11 --filter=4
-$(MAP_DATA_SOURCE_DIR)/inn_2f/inn_2f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,6,9 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/inn_1f/inn_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/inn_1f/inn_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mayor_house/mayor_and_ellen_houses_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mayor_house/mayor_and_ellen_houses_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,6 --tie=quick --filter=3
-$(MAP_DATA_SOURCE_DIR)/basil_house_1f/basil_house_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8 --filter=4
-$(MAP_DATA_SOURCE_DIR)/basil_house_1f/basil_house_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,8 --filter=3
-$(MAP_DATA_SOURCE_DIR)/basil_house_1f/basil_house_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8
-$(MAP_DATA_SOURCE_DIR)/basil_house_2f/basil_house_2f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,10 --tie=heap-sort --filter=4
-$(MAP_DATA_SOURCE_DIR)/basil_house_2f/basil_house_2f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/basil_house_2f/basil_house_2f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/library_1f/library_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=first --filter=3
-$(MAP_DATA_SOURCE_DIR)/library_1f/library_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,8 --filter=4
-$(MAP_DATA_SOURCE_DIR)/library_1f/library_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,9,7 --filter=4
-$(MAP_DATA_SOURCE_DIR)/library_2f/library_2f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=reverse-select --filter=4
-$(MAP_DATA_SOURCE_DIR)/library_2f/library_2f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,7 --filter=4
-$(MAP_DATA_SOURCE_DIR)/library_2f/library_2f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,5,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/library_1f/library_and_basil_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,11,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/library_1f/library_and_basil_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,6,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/harvest_sprites_hut/harvest_sprites_hut_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,7,8,9,10,13 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/harvest_sprites_hut/harvest_sprites_hut_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 1,2,3,4,5,6,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/harvest_sprites_hut/harvest_sprites_hut_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,3,4,5,6,7,10 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/harvest_sprites_hut/harvest_sprites_hut_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,8 --filter=3
-$(MAP_DATA_SOURCE_DIR)/harvest_sprites_hut/harvest_sprites_hut_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mayor_house/mayor_house_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,10
-$(MAP_DATA_SOURCE_DIR)/mayor_house/mayor_house_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mayor_house/mayor_house_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/farmhouse/farmhouse_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,11,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/farmhouse/farmhouse_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6 --tie=first --filter=3
-$(MAP_DATA_SOURCE_DIR)/farmhouse_upgrade_2/farmhouse_upgrade2_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,7,9 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/farmhouse_upgrade_2/farmhouse_upgrade2_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,7,11 --filter=3
-$(MAP_DATA_SOURCE_DIR)/farmhouse_upgrade_2/farmhouse_upgrade2_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,6,9 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/farmhouse_upgrade_1/farmhouse_upgrade1_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,6,9
-$(MAP_DATA_SOURCE_DIR)/farmhouse_upgrade_1/farmhouse_upgrade1_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,6,7,9,9 --filter=4
-$(MAP_DATA_SOURCE_DIR)/farmhouse_upgrade_1/farmhouse_upgrade1_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,9 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/farmhouse/farmhouse_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/farmhouse/farmhouse_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=4
-$(MAP_DATA_SOURCE_DIR)/farmhouse/farmhouse_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=quick --filter=4
-$(MAP_DATA_SOURCE_DIR)/behind_church/behind_church_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 7,9,12 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/behind_church/behind_church_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,9,10 --tie=reverse-select --filter=3
-$(MAP_DATA_SOURCE_DIR)/behind_church/behind_church_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 8,9,11 --filter=3
-$(MAP_DATA_SOURCE_DIR)/behind_church_winter/behind_church_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 7,9,11 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/behind_church_winter/behind_church_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,9,10 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/behind_church_winter/behind_church_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 8,9,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_beach/mineral_beach_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,5
-$(MAP_DATA_SOURCE_DIR)/mineral_beach/mineral_beach_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mineral_beach_winter/mineral_beach_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,11,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,11,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_layer_0.map.lz $(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 8,10,14 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/chicken_coop/farm_animal_buildings_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,13 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/poultry_farm_house_1f/poultry_farm_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mountain_cottage/cottages_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,12 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mineral_beach/mineral_beach_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,4
-$(MAP_DATA_SOURCE_DIR)/mineral_beach_winter/mineral_beach_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,7
-$(MAP_DATA_SOURCE_DIR)/mineral_beach_winter/mineral_beach_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,7
-$(MAP_DATA_SOURCE_DIR)/mineral_beach_winter/mineral_beach_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,6,12
-$(MAP_DATA_SOURCE_DIR)/church/church_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 3,6,11
-$(MAP_DATA_SOURCE_DIR)/poultry_farm_house_1f/poultry_farm_house_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 3,5,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/poultry_farm_house_2f/poultry_farm_house_2f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_beach/mineral_beach_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,4,7,8,9,12 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_beach/mineral_beach_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,7,10,12,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mineral_beach_winter/mineral_beach_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,4,7,8,9,12 --filter=3
-$(MAP_DATA_SOURCE_DIR)/church/church_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,4,5,6,7,9,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/poultry_farm_house_1f/poultry_farm_house_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/poultry_farm_house_2f/poultry_farm_house_2f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,6
-$(MAP_DATA_SOURCE_DIR)/chicken_coop/farm_animal_buildings_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,5 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,10,14
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle/mothers_hill_middle_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 9,11,13 --tie=reverse
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,10,14 --tie=first
-$(MAP_DATA_SOURCE_DIR)/mineral_beach/mineral_beach_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 7,9,12
-$(MAP_DATA_SOURCE_DIR)/poultry_farm_house_1f/poultry_farm_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/poultry_farm_house_1f/poultry_farm_house_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --filter=4 --tie=first
-$(MAP_DATA_SOURCE_DIR)/poultry_farm_house_2f/poultry_farm_house_2f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,8
-$(MAP_DATA_SOURCE_DIR)/church/church_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,7,11 --filter=3 --tie=first
-$(MAP_DATA_SOURCE_DIR)/mineral_beach_winter/mineral_beach_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,9,12 --parent-first
-$(MAP_DATA_SOURCE_DIR)/horse_stable/horse_stable_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=reverse --parent-first
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6 --tie=last
-$(MAP_DATA_SOURCE_DIR)/horse_stable/horse_stable_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,9 --tie=last
-$(MAP_DATA_SOURCE_DIR)/mountain_cottage/cottages_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,5 --filter=3 --tie=last
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_middle_winter/mothers_hill_middle_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,10,14 --tie=reverse-select
-$(MAP_DATA_SOURCE_DIR)/horse_stable/horse_stable_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,7 --tie=shell
-$(MAP_DATA_SOURCE_DIR)/zack_house/zack_house_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/zack_house/zack_house_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,10 --filter=4
-$(MAP_DATA_SOURCE_DIR)/zack_house/zack_house_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/north_side_town/north_side_town_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,7,10,11,13,15 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/north_side_town/north_side_town_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 5,6,6
-$(MAP_DATA_SOURCE_DIR)/north_side_town/north_side_town_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,9,14
-$(MAP_DATA_SOURCE_DIR)/north_side_town/north_side_town_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,14
-$(MAP_DATA_SOURCE_DIR)/north_side_town/north_side_town_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,14
-$(MAP_DATA_SOURCE_DIR)/north_side_town/north_side_town_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,3 --tie=reverse
-$(MAP_DATA_SOURCE_DIR)/north_side_town_winter/north_side_town_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,7,10,11,13,15 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/north_side_town_winter/north_side_town_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,6
-$(MAP_DATA_SOURCE_DIR)/north_side_town_winter/north_side_town_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,10,14 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/north_side_town_winter/north_side_town_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,9,13
-$(MAP_DATA_SOURCE_DIR)/north_side_town_winter/north_side_town_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 7,11,14 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/north_side_town_winter/north_side_town_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,6 --tie=shell
-$(MAP_DATA_SOURCE_DIR)/aja_winery_1f/aja_winery_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,3,4,5,7,8,10 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/aja_winery_1f/aja_winery_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,10 --filter=4
-$(MAP_DATA_SOURCE_DIR)/aja_winery_1f/aja_winery_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,9 --filter=4
-$(MAP_DATA_SOURCE_DIR)/aja_winery_2f/aja_winery_2f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,8,10 --filter=4
-$(MAP_DATA_SOURCE_DIR)/aja_winery_2f/aja_winery_2f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --filter=4
-$(MAP_DATA_SOURCE_DIR)/aja_winery_2f/aja_winery_2f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 5,7,8 --filter=3
-$(MAP_DATA_SOURCE_DIR)/aja_winery_1f/aja_winery_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/aja_winery_1f/aja_winery_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,6 --tie=last --filter=3
-$(MAP_DATA_SOURCE_DIR)/mine_starting_floor/mine_floors_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 7,9,12 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mine_starting_floor/mine_floors_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,5 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mine_starting_floor/mine_starting_floor_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
-$(MAP_DATA_SOURCE_DIR)/mine_starting_floor/mine_starting_floor_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
-$(MAP_DATA_SOURCE_DIR)/mine_starting_floor/mine_starting_floor_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
-$(MAP_DATA_SOURCE_DIR)/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,9,13 --filter=4
-$(MAP_DATA_SOURCE_DIR)/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
-$(MAP_DATA_SOURCE_DIR)/mine_floor_multiple_of_five/mine_floor_multiple_of_five_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,7,8 --filter=4
-$(MAP_DATA_SOURCE_DIR)/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,9,10,8 --filter=4
-$(MAP_DATA_SOURCE_DIR)/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
-$(MAP_DATA_SOURCE_DIR)/mine_floor_multiple_of_three/mine_floor_multiple_of_three_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mine_standard_floor/mine_standard_floor_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mine_standard_floor/mine_standard_floor_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
-$(MAP_DATA_SOURCE_DIR)/mine_standard_floor/mine_standard_floor_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/lake_mine_entrance/lake_mine_entrance_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,6,6
-$(MAP_DATA_SOURCE_DIR)/lake_mine_entrance/lake_mine_entrance_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,7
-$(MAP_DATA_SOURCE_DIR)/lake_mine_entrance/lake_mine_entrance_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
-$(MAP_DATA_SOURCE_DIR)/lake_mine_underground_lake/lake_mine_underground_lake_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/lake_mine_underground_lake/lake_mine_underground_lake_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
-$(MAP_DATA_SOURCE_DIR)/lake_mine_underground_lake/lake_mine_underground_lake_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/rose_square/rose_square_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,4
-$(MAP_DATA_SOURCE_DIR)/rose_square/rose_square_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,10,12 --tie=reverse --filter=4
-$(MAP_DATA_SOURCE_DIR)/rose_square/rose_square_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,12 --tie=quick
-$(MAP_DATA_SOURCE_DIR)/rose_square/rose_square_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,6,11
-$(MAP_DATA_SOURCE_DIR)/rose_square/rose_square_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,4
-$(MAP_DATA_SOURCE_DIR)/rose_square_winter/rose_square_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,12 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/rose_square_winter/rose_square_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,6
-$(MAP_DATA_SOURCE_DIR)/rose_square_winter/rose_square_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,10,12 --tie=shell --filter=3
-$(MAP_DATA_SOURCE_DIR)/rose_square_winter/rose_square_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,12 --tie=reverse
-$(MAP_DATA_SOURCE_DIR)/rose_square_winter/rose_square_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,6,11 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/rose_square_winter/rose_square_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,5
-$(MAP_DATA_SOURCE_DIR)/aja_winery_storage_1f/aja_winery_storage_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,3,4,5,6,7,10 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/aja_winery_storage_1f/aja_winery_storage_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/aja_winery_storage_1f/aja_winery_storage_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,10 --filter=4
-$(MAP_DATA_SOURCE_DIR)/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/aja_winery_storage_b1f/aja_winery_storage_b_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,8 --filter=3
-$(MAP_DATA_SOURCE_DIR)/beach_house/beach_house_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,7,8 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/beach_house/beach_house_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,8 --filter=3
-$(MAP_DATA_SOURCE_DIR)/beach_house/beach_house_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,9,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/kai_restaurant/kai_restaurant_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/kai_restaurant/kai_restaurant_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,8 --filter=3
-$(MAP_DATA_SOURCE_DIR)/kai_restaurant/kai_restaurant_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,8 --filter=4
-$(MAP_DATA_SOURCE_DIR)/barn_upgrade_1/barn_upgrade1_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,10 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/barn_upgrade_1/barn_upgrade1_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,10
-$(MAP_DATA_SOURCE_DIR)/barn_upgrade_1/barn_upgrade1_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,10 --tie=first
-$(MAP_DATA_SOURCE_DIR)/barn/barn_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 3,8,10 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/barn/barn_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 3,6,9
-$(MAP_DATA_SOURCE_DIR)/barn/barn_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,7,9
-$(MAP_DATA_SOURCE_DIR)/blacksmith/blacksmith_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,3,4,5,7,8,10 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/blacksmith/blacksmith_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/blacksmith/blacksmith_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,8 --filter=3
-$(MAP_DATA_SOURCE_DIR)/south_side_town/south_side_town_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/south_side_town/south_side_town_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,6,6
-$(MAP_DATA_SOURCE_DIR)/south_side_town/south_side_town_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,11,14 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/south_side_town/south_side_town_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,13 --tie=first --filter=4
-$(MAP_DATA_SOURCE_DIR)/south_side_town/south_side_town_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 5,8,13 --filter=3
-$(MAP_DATA_SOURCE_DIR)/south_side_town/south_side_town_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,7 --tie=first
-$(MAP_DATA_SOURCE_DIR)/south_side_town_winter/south_side_town_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/south_side_town_winter/south_side_town_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,6,7
-$(MAP_DATA_SOURCE_DIR)/south_side_town_winter/south_side_town_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,13
-$(MAP_DATA_SOURCE_DIR)/south_side_town_winter/south_side_town_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,13 --tie=reverse --filter=3
-$(MAP_DATA_SOURCE_DIR)/south_side_town_winter/south_side_town_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --tie=reverse --filter=4
-$(MAP_DATA_SOURCE_DIR)/south_side_town_winter/south_side_town_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,7 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit/mothers_hill_summit_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,10,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit/mothers_hill_summit_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 5,6
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit/mothers_hill_summit_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 6,8,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit/mothers_hill_summit_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,6,10 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit/mothers_hill_summit_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,5 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit/mothers_hill_summit_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,7
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit_winter/mothers_hill_summit_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 9,11,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit_winter/mothers_hill_summit_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 5,6
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,8,11 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,6,10 --tie=exchange --filter=3
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit_winter/mothers_hill_summit_winter_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/mothers_hill_summit_winter/mothers_hill_summit_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,6
-$(MAP_DATA_SOURCE_DIR)/town_cottage/town_cottage_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/town_cottage/town_cottage_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=4
-$(MAP_DATA_SOURCE_DIR)/town_cottage/town_cottage_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,9,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/tutorial_crop_field/tutorial_crop_field_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,8
-$(MAP_DATA_SOURCE_DIR)/tutorial_crop_field/tutorial_crop_field_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,8
-$(MAP_DATA_SOURCE_DIR)/tutorial_pasture/tutorial_pasture_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 2,5,7 --greedy --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/tutorial_pasture/tutorial_pasture_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
-$(MAP_DATA_SOURCE_DIR)/tutorial_chicken_coop/tutorial_chicken_coop_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/tutorial_chicken_coop/tutorial_chicken_coop_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,8 --tie=quick
-$(MAP_DATA_SOURCE_DIR)/tutorial_barn/tutorial_barn_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8
-$(MAP_DATA_SOURCE_DIR)/tutorial_barn/tutorial_barn_layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=exchange
-$(MAP_DATA_SOURCE_DIR)/gotz_house/gotz_house_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,9 --tie=reverse
-$(MAP_DATA_SOURCE_DIR)/gotz_house/gotz_house_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,10 --filter=3
-$(MAP_DATA_SOURCE_DIR)/gotz_house/gotz_house_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,9,9 --filter=4
-$(MAP_DATA_SOURCE_DIR)/blacksmith/blacksmith_and_gotz_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/blacksmith/blacksmith_and_gotz_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,6 --tie=reverse-select --filter=3
-$(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9
-$(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_1f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,8
-$(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_2f/yodel_ranch_house_2f_layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,8 --filter=3
-$(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,6 --filter=3
+graphics/maps/tilesets/farm/farm_and_tutorial_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/farm/farm_day_and_tutorial_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,4 --tie=first --filter=3
+graphics/maps/palettes/farm/farm_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,6
+data/maps/farm/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange
+data/maps/farm/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,10,13 --tie=quick --filter=4
+data/maps/farm/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,8,10,11,12,11 --filter=4
+graphics/maps/tilesets/farm_winter/farm_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/farm_winter/farm_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,5
+data/maps/farm/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange
+data/maps/farm/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,10,13 --tie=first --filter=4
+data/maps/farm/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,8,10,11,12,11 --filter=4
+graphics/maps/palettes/farm_winter/farm_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,3
+graphics/maps/tilesets/behind_church/behind_church_and_forest_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,11,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/behind_church/behind_church_and_forest_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,6
+data/maps/forest/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,13 --greedy --tie=exchange
+data/maps/forest/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --tie=last --filter=4
+data/maps/forest/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --filter=4
+graphics/maps/palettes/behind_church/behind_church_and_forest_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6 --tie=exchange
+graphics/maps/tilesets/behind_church_winter/behind_church_and_forest_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/behind_church_winter/behind_church_and_forest_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,6
+data/maps/forest/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,13 --greedy --tie=exchange
+data/maps/forest/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --tie=last --filter=4
+data/maps/forest/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --tie=last --filter=4
+graphics/maps/palettes/behind_church_winter/behind_church_and_forest_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,6
+data/maps/ellen_house/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,7,8
+data/maps/ellen_house/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=4
+data/maps/ellen_house/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,8 --filter=4
+data/maps/supermarket_back_room/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,10
+data/maps/supermarket_back_room/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,5,6,7,8,9,10 --filter=3
+data/maps/supermarket_back_room/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --filter=4
+graphics/maps/tilesets/supermarket/supermarket_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,9,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/supermarket/supermarket_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
+data/maps/supermarket/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,7,10 --tie=reverse --filter=3
+data/maps/supermarket/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,5,6,7,8,9,9 --filter=3
+data/maps/supermarket/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,5,11 --filter=3
+data/maps/chicken_coop/layouts/upgrade_1/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,8 --tie=last
+data/maps/chicken_coop/layouts/upgrade_1/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,8
+data/maps/chicken_coop/layouts/upgrade_1/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,6,7 --tie=exchange
+data/maps/chicken_coop/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=last
+data/maps/chicken_coop/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,6 --tie=quick
+data/maps/chicken_coop/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,7 --tie=exchange
+data/maps/mountain_cottage/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,8 --tie=heap-sort
+data/maps/mountain_cottage/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,9 --filter=3
+data/maps/mountain_cottage/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,9,7 --filter=3
+data/maps/mineral_clinic_1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,10 --tie=first --filter=3
+data/maps/mineral_clinic_1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,6,9,10,9 --filter=3
+data/maps/mineral_clinic_1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,11 --tie=heap --filter=4
+data/maps/mineral_clinic_2f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,8,10 --tie=last
+data/maps/mineral_clinic_2f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,8,10 --filter=3
+data/maps/mineral_clinic_2f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,5,6,7,9,10,9 --filter=3
+graphics/maps/tilesets/mineral_clinic_1f/clinic_and_church_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/mineral_clinic_1f/clinic_and_church_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,7,7 --tie=exchange --filter=3
+data/maps/inn_1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,8,9 --tie=exchange
+data/maps/inn_1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,10 --filter=3
+data/maps/inn_1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,11 --tie=exchange --filter=3
+data/maps/inn_back_room/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,8,10 --tie=exchange
+data/maps/inn_back_room/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,4,5,6,8,9,11 --filter=3
+data/maps/inn_back_room/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,9 --tie=exchange
+data/maps/inn_2f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,8,10 --tie=heap
+data/maps/inn_2f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,9,11 --filter=4
+data/maps/inn_2f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,6,9 --tie=exchange
+graphics/maps/tilesets/inn_1f/inn_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/inn_1f/inn_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6 --filter=3
+graphics/maps/tilesets/mayor_house/mayor_and_ellen_houses_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/mayor_house/mayor_and_ellen_houses_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,6 --tie=quick --filter=3
+data/maps/basil_house_1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8 --filter=4
+data/maps/basil_house_1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,8 --filter=3
+data/maps/basil_house_1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8
+data/maps/basil_house_2f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,10 --tie=heap-sort --filter=4
+data/maps/basil_house_2f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,10 --filter=3
+data/maps/basil_house_2f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=exchange --filter=4
+data/maps/library_1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=first --filter=3
+data/maps/library_1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,8 --filter=4
+data/maps/library_1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,9,7 --filter=4
+data/maps/library_2f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=reverse-select --filter=4
+data/maps/library_2f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,7 --filter=4
+data/maps/library_2f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 2,5,9 --filter=3
+graphics/maps/tilesets/library_1f/library_and_basil_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,11,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/library_1f/library_and_basil_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,6,7 --filter=3
+graphics/maps/tilesets/harvest_sprites_hut/harvest_sprites_hut_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,7,8,9,10,13 --tie=exchange
+graphics/maps/palettes/harvest_sprites_hut/harvest_sprites_hut_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 1,2,3,4,5,6,7 --filter=3
+data/maps/harvest_sprites_hut/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,3,4,5,6,7,10 --tie=exchange --filter=4
+data/maps/harvest_sprites_hut/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,8 --filter=3
+data/maps/harvest_sprites_hut/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --filter=3
+data/maps/mayor_house/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,10
+data/maps/mayor_house/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,10 --filter=3
+data/maps/mayor_house/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --tie=exchange --filter=3
+graphics/maps/tilesets/farmhouse/farmhouse_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,11,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/farmhouse/farmhouse_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6 --tie=first --filter=3
+data/maps/farmhouse/layouts/upgrade_2/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,7,9 --tie=exchange
+data/maps/farmhouse/layouts/upgrade_2/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,7,11 --filter=3
+data/maps/farmhouse/layouts/upgrade_2/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,6,9 --tie=exchange --filter=3
+data/maps/farmhouse/layouts/upgrade_1/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,6,9
+data/maps/farmhouse/layouts/upgrade_1/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,6,7,9,9 --filter=4
+data/maps/farmhouse/layouts/upgrade_1/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,9 --tie=exchange --filter=4
+data/maps/farmhouse/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --tie=exchange
+data/maps/farmhouse/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=4
+data/maps/farmhouse/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=quick --filter=4
+data/maps/behind_church/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 7,9,12 --greedy --tie=exchange
+data/maps/behind_church/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,9,10 --tie=reverse-select --filter=3
+data/maps/behind_church/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 8,9,11 --filter=3
+data/maps/behind_church/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 7,9,11 --greedy --tie=exchange
+data/maps/behind_church/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,9,10 --tie=exchange --filter=3
+data/maps/behind_church/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 8,9,10 --filter=3
+graphics/maps/palettes/mineral_beach/mineral_beach_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,5
+graphics/maps/tilesets/mineral_beach/mineral_beach_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,14 --greedy --tie=exchange --filter=1
+graphics/maps/tilesets/mineral_beach_winter/mineral_beach_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,13 --greedy --tie=exchange --filter=1
+graphics/maps/tilesets/mothers_hill_middle/mothers_hill_middle_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,11,14 --greedy --tie=exchange --filter=1
+graphics/maps/tilesets/mothers_hill_middle_winter/mothers_hill_middle_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,11,14 --greedy --tie=exchange --filter=1
+data/maps/mothers_hill_middle/layouts/normal/layer_0.map.lz data/maps/mothers_hill_middle/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 8,10,14 --greedy --tie=exchange
+graphics/maps/tilesets/chicken_coop/farm_animal_buildings_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,13 --greedy --tie=exchange
+graphics/maps/tilesets/poultry_farm_house_1f/poultry_farm_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
+graphics/maps/tilesets/mountain_cottage/cottages_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,12 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/mineral_beach/mineral_beach_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,4
+graphics/maps/palettes/mineral_beach_winter/mineral_beach_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,7
+graphics/maps/palettes/mineral_beach_winter/mineral_beach_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,7
+data/maps/mineral_beach/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,6,12
+data/maps/church/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 3,6,11
+data/maps/poultry_farm_house_1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 3,5,9 --filter=3
+data/maps/poultry_farm_house_2f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9 --filter=3
+data/maps/mineral_beach/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,4,7,8,9,12 --filter=3
+data/maps/mineral_beach/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,7,10,12,7 --filter=3
+data/maps/mineral_beach/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,4,7,8,9,12 --filter=3
+data/maps/church/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,4,5,6,7,9,7 --filter=3
+data/maps/poultry_farm_house_1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,9 --filter=3
+data/maps/poultry_farm_house_2f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,10 --filter=3
+graphics/maps/palettes/mothers_hill_middle_winter/mothers_hill_middle_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,6
+graphics/maps/palettes/chicken_coop/farm_animal_buildings_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
+graphics/maps/palettes/mothers_hill_middle/mothers_hill_middle_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,5 --filter=3
+graphics/maps/palettes/mothers_hill_middle/mothers_hill_middle_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6
+data/maps/mothers_hill_middle/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,10,14
+data/maps/mothers_hill_middle/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 9,11,13 --tie=reverse
+data/maps/mothers_hill_middle/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,10,14 --tie=first
+data/maps/mineral_beach/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 7,9,12
+graphics/maps/palettes/poultry_farm_house_1f/poultry_farm_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,7 --filter=3
+data/maps/poultry_farm_house_1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --filter=4 --tie=first
+data/maps/poultry_farm_house_2f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,8
+data/maps/church/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,7,11 --filter=3 --tie=first
+data/maps/mineral_beach/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,9,12 --parent-first
+data/maps/horse_stable/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=reverse --parent-first
+graphics/maps/palettes/mothers_hill_middle_winter/mothers_hill_middle_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,6 --tie=last
+data/maps/horse_stable/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,9 --tie=last
+graphics/maps/palettes/mountain_cottage/cottages_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,5 --filter=3 --tie=last
+data/maps/mothers_hill_middle/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 8,10,14 --tie=reverse-select
+data/maps/horse_stable/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,7 --tie=shell
+data/maps/zack_house/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=exchange --filter=4
+data/maps/zack_house/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,10 --filter=4
+data/maps/zack_house/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange
+graphics/maps/tilesets/north_side_town/north_side_town_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,7,10,11,13,15 --tie=exchange
+graphics/maps/palettes/north_side_town/north_side_town_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 5,6,6
+data/maps/north_side_town/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,9,14
+data/maps/north_side_town/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,14
+data/maps/north_side_town/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,14
+graphics/maps/palettes/north_side_town/north_side_town_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,3 --tie=reverse
+graphics/maps/tilesets/north_side_town_winter/north_side_town_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz2 2,5,7,10,11,13,15 --tie=exchange
+graphics/maps/palettes/north_side_town_winter/north_side_town_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,6
+data/maps/north_side_town/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,10,14 --greedy --tie=exchange
+data/maps/north_side_town/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,9,13
+data/maps/north_side_town/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 7,11,14 --tie=exchange --filter=4
+graphics/maps/palettes/north_side_town_winter/north_side_town_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,6 --tie=shell
+data/maps/aja_winery_1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,3,4,5,7,8,10 --tie=exchange --filter=4
+data/maps/aja_winery_1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,10 --filter=4
+data/maps/aja_winery_1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,9 --filter=4
+data/maps/aja_winery_2f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,8,10 --filter=4
+data/maps/aja_winery_2f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --filter=4
+data/maps/aja_winery_2f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 5,7,8 --filter=3
+graphics/maps/tilesets/aja_winery_1f/aja_winery_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/aja_winery_1f/aja_winery_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,6 --tie=last --filter=3
+graphics/maps/tilesets/mine_starting_floor/mine_floors_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 7,9,12 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/mine_starting_floor/mine_floors_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,4,5 --filter=3
+data/maps/mine/layouts/starting_floor/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
+data/maps/mine/layouts/starting_floor/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
+data/maps/mine/layouts/starting_floor/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
+data/maps/mine/layouts/floor_multiple_of_five/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,9,13 --filter=4
+data/maps/mine/layouts/floor_multiple_of_five/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
+data/maps/mine/layouts/floor_multiple_of_five/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,3,4,5,6,7,8 --filter=4
+data/maps/mine/layouts/floor_multiple_of_three/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,9,10,8 --filter=4
+data/maps/mine/layouts/floor_multiple_of_three/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
+data/maps/mine/layouts/floor_multiple_of_three/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=3
+data/maps/mine/layouts/standard_floor/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,9 --filter=3
+data/maps/mine/layouts/standard_floor/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
+data/maps/mine/layouts/standard_floor/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=3
+data/maps/lake_mine_entrance/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,6,6
+data/maps/lake_mine_entrance/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,7
+data/maps/lake_mine_entrance/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
+data/maps/mine/layouts/underground_lake/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --tie=exchange --filter=4
+data/maps/mine/layouts/underground_lake/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,2,3
+data/maps/mine/layouts/underground_lake/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=3
+graphics/maps/palettes/rose_square/rose_square_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,4
+data/maps/rose_square/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,10,12 --tie=reverse --filter=4
+data/maps/rose_square/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,12 --tie=quick
+data/maps/rose_square/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,6,11
+graphics/maps/palettes/rose_square/rose_square_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,4
+graphics/maps/tilesets/rose_square_winter/rose_square_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,9,12 --greedy --tie=exchange
+graphics/maps/palettes/rose_square_winter/rose_square_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,6
+data/maps/rose_square/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,10,12 --tie=shell --filter=3
+data/maps/rose_square/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,12 --tie=reverse
+data/maps/rose_square/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,6,11 --tie=exchange
+graphics/maps/palettes/rose_square_winter/rose_square_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,5
+data/maps/aja_winery_storage_1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,3,4,5,6,7,10 --tie=exchange --filter=4
+data/maps/aja_winery_storage_1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,10 --filter=3
+data/maps/aja_winery_storage_1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9 --tie=exchange
+data/maps/aja_winery_storage_b1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,10 --filter=4
+data/maps/aja_winery_storage_b1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,9 --filter=3
+data/maps/aja_winery_storage_b1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,8 --filter=3
+data/maps/beach_house/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,7,8 --tie=exchange
+data/maps/beach_house/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,8 --filter=3
+data/maps/beach_house/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,9,9 --filter=3
+graphics/maps/tilesets/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/supermarket_back_room/supermarket_back_room_kai_restaurant_and_zack_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,7 --filter=3
+data/maps/kai_restaurant/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=exchange --filter=4
+data/maps/kai_restaurant/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,8 --filter=3
+data/maps/kai_restaurant/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,8 --filter=4
+data/maps/barn/layouts/upgrade_1/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,9,10 --greedy --tie=exchange
+data/maps/barn/layouts/upgrade_1/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,10
+data/maps/barn/layouts/upgrade_1/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,10 --tie=first
+data/maps/barn/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 3,8,10 --greedy --tie=exchange
+data/maps/barn/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 3,6,9
+data/maps/barn/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,7,9
+data/maps/blacksmith/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz2 2,3,4,5,7,8,10 --tie=exchange --filter=3
+data/maps/blacksmith/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,9 --filter=3
+data/maps/blacksmith/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,7,8,8 --filter=3
+graphics/maps/tilesets/south_side_town/south_side_town_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/south_side_town/south_side_town_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,6,6
+data/maps/south_side_town/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,11,14 --greedy --tie=exchange
+data/maps/south_side_town/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,13 --tie=first --filter=4
+data/maps/south_side_town/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 5,8,13 --filter=3
+graphics/maps/palettes/south_side_town/south_side_town_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,7 --tie=first
+graphics/maps/tilesets/south_side_town_winter/south_side_town_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,10,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/south_side_town_winter/south_side_town_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 4,6,7
+data/maps/south_side_town/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,13
+data/maps/south_side_town/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,11,13 --tie=reverse --filter=3
+data/maps/south_side_town/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,8,13 --tie=reverse --filter=4
+graphics/maps/palettes/south_side_town_winter/south_side_town_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,7 --tie=exchange
+graphics/maps/tilesets/mothers_hill_summit/mothers_hill_summit_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,10,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 5,6
+data/maps/mothers_hill_summit/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz3 6,8,10 --filter=3
+data/maps/mothers_hill_summit/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,6,10 --tie=exchange --filter=3
+data/maps/mothers_hill_summit/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,5,5 --tie=exchange --filter=3
+graphics/maps/palettes/mothers_hill_summit/mothers_hill_summit_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,7
+graphics/maps/tilesets/mothers_hill_summit_winter/mothers_hill_summit_winter_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 9,11,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/mothers_hill_summit_winter/mothers_hill_summit_winter_day_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 5,6
+data/maps/mothers_hill_summit/layouts/winter/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 6,8,11 --tie=exchange --filter=3
+data/maps/mothers_hill_summit/layouts/winter/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 1,6,10 --tie=exchange --filter=3
+data/maps/mothers_hill_summit/layouts/winter/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=3
+graphics/maps/palettes/mothers_hill_summit_winter/mothers_hill_summit_winter_night_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz3 1,4,6
+data/maps/town_cottage/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,9 --tie=exchange
+data/maps/town_cottage/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,10 --filter=4
+data/maps/town_cottage/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,9,7 --filter=3
+data/maps/tutorial_crop_field/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,8
+data/maps/tutorial_crop_field/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,8
+data/maps/tutorial_pasture/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 2,5,7 --greedy --tie=exchange
+data/maps/tutorial_pasture/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
+data/maps/tutorial_chicken_coop/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange
+data/maps/tutorial_chicken_coop/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,7,8 --tie=quick
+data/maps/tutorial_barn/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8
+data/maps/tutorial_barn/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,5,9 --tie=exchange
+data/maps/gotz_house/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,7,9 --tie=reverse
+data/maps/gotz_house/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,7,10 --filter=3
+data/maps/gotz_house/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz2 2,3,4,5,6,9,9 --filter=4
+graphics/maps/tilesets/blacksmith/blacksmith_and_gotz_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/blacksmith/blacksmith_and_gotz_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,6 --tie=reverse-select --filter=3
+data/maps/yodel_ranch_house_1f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,9
+data/maps/yodel_ranch_house_1f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,9 --filter=3
+data/maps/yodel_ranch_house_1f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,9 --filter=3
+data/maps/yodel_ranch_house_2f/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,8
+data/maps/yodel_ranch_house_2f/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,9 --filter=3
+data/maps/yodel_ranch_house_2f/layouts/normal/layer_2.map.lz: FOMT_LZ_ENCODE := encode-lz3 4,5,8 --filter=3
+graphics/maps/tilesets/yodel_ranch_house_1f/yodel_ranch_house_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 5,10,13 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,5,6 --filter=3
 
-$(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_player_home_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
-$(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_player_home_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
-$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_1/opening_advertisement_montage_1_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_1/opening_advertisement_montage_1_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,9 --filter=3
-$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_2/opening_advertisement_montage_2_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8 --tie=exchange --filter=4
-$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_2/opening_advertisement_montage_2_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
-$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_3/opening_advertisement_montage_3_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,9 --tie=reverse
-$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_3/opening_advertisement_montage_3_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
-$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_4/opening_advertisement_montage_4_layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,9 --tie=quick --filter=3
-$(MAP_DATA_SOURCE_DIR)/opening_advertisement_montage_4/opening_advertisement_montage_4_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
-$(MAP_DATA_SOURCE_DIR)/opening_phone_call_scene/opening_phone_call_scene_layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,7 --filter=3
-$(MAP_DATA_SOURCE_DIR)/opening_phone_call_scene/opening_phone_call_scene_layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
-$(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,11,14 --greedy --tie=exchange --filter=1
-$(MAP_DATA_SOURCE_DIR)/opening_player_home/opening_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
+data/maps/opening_player_home/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,6,7 --filter=4
+data/maps/opening_player_home/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+data/maps/opening_advertisement_montage_1/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 2,5,8 --tie=exchange --filter=4
+data/maps/opening_advertisement_montage_1/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,8,9 --filter=3
+data/maps/opening_advertisement_montage_2/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 5,7,8 --tie=exchange --filter=4
+data/maps/opening_advertisement_montage_2/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+data/maps/opening_advertisement_montage_3/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 4,6,9 --tie=reverse
+data/maps/opening_advertisement_montage_3/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+data/maps/opening_advertisement_montage_4/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-huff4-lz3 3,6,9 --tie=quick --filter=3
+data/maps/opening_advertisement_montage_4/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+data/maps/opening_phone_call_scene/layouts/normal/layer_0.map.lz: FOMT_LZ_ENCODE := encode-lz2 1,2,3,4,5,7,7 --filter=3
+data/maps/opening_phone_call_scene/layouts/normal/layer_1.map.lz: FOMT_LZ_ENCODE := encode-lz3 1,5,9
+graphics/maps/tilesets/opening_player_home/opening_tiles.4bpp.lz: FOMT_LZ_ENCODE := encode-huff8-lz3 4,11,14 --greedy --tie=exchange --filter=1
+graphics/maps/palettes/opening_player_home/opening_palette.gbapal.lz: FOMT_LZ_ENCODE := encode-lz0 6,8
 
 ANIMAL_CARE_BG_SOURCE_DIR := graphics/others/minigame_animal_care_background
 CHICKEN_NAME_ENTRY_BG_SOURCE_DIR := graphics/others/festival_chicken_name_entry_background
