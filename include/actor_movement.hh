@@ -19,7 +19,7 @@ struct ActorBehaviorTiming
     u8 weight;
     u8 base_duration;
     u8 random_duration;
-    u8 unk_03;
+    u8 unknown;
 
     u32 SelectDuration(u32 frames_per_unit) const
     {
@@ -32,17 +32,16 @@ struct ActorBehaviorTiming
 extern "C" u32 SelectActorBehaviorTimingIndex(ActorBehaviorTiming const * entries, u32 count);
 
 // Lazily cached pixel-distance limits for an actor collision box.
-// The four flag bytes are preserved without assigning an unverified gameplay meaning.
 struct ActorMovementBounds
 {
     i32 down_limit;
     i32 up_limit;
     i32 left_limit;
     i32 right_limit;
-    bool unk_10;
-    bool unk_11;
-    bool unk_12;
-    bool unk_13;
+    bool down_probe_clear;
+    bool up_probe_clear;
+    bool left_probe_clear;
+    bool right_probe_clear;
     MapTerrainView terrain;
     Box box;
     i32 max_distance;
@@ -51,7 +50,8 @@ struct ActorMovementBounds
 
     ActorMovementBounds()
         : down_limit(0), up_limit(0), left_limit(0), right_limit(0),
-          unk_10(false), unk_11(false), unk_12(false), unk_13(false),
+          down_probe_clear(false), up_probe_clear(false),
+          left_probe_clear(false), right_probe_clear(false),
           terrain(0, 0, 0), box(0, 0), max_distance(1), x_probe(0), y_probe(0) {}
     // Native movement probes fill the four flag bytes only when refreshed.
     ActorMovementBounds(MapTerrainView const & terrain, Box const & box, i32 max_distance,
@@ -72,22 +72,22 @@ struct ActorMovementBounds
     bool GetDownProbeFlag() {
         if (down_limit > max_distance)
             RefreshDown();
-        return unk_10;
+        return down_probe_clear;
     }
     bool GetUpProbeFlag() {
         if (up_limit < -max_distance)
             RefreshUp();
-        return unk_11;
+        return up_probe_clear;
     }
     bool GetLeftProbeFlag() {
         if (left_limit < -max_distance)
             RefreshLeft();
-        return unk_12;
+        return left_probe_clear;
     }
     bool GetRightProbeFlag() {
         if (right_limit > max_distance)
             RefreshRight();
-        return unk_13;
+        return right_probe_clear;
     }
 
     i32 GetDown() {

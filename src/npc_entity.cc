@@ -88,8 +88,8 @@ ANpcEntity::ANpcEntity(GameObject * game_object, Npc * npc, GameStateSaveImage c
       movement_pause_frames(0),
       path_wait_frames(npc->path_wait_frames),
       default_script(default_script),
-      unk_44(idle_animation),
-      unk_46(walking_animation)
+      idle_animation_id(idle_animation),
+      walking_animation_id(walking_animation)
 {
     if (this->npc->anim_id == NO_ANIM)
     {
@@ -449,9 +449,9 @@ update_actor:
     {
         u16 * animation;
         if (!moving || IsNormalUpdateSuspended())
-            animation = &unk_44;
+            animation = &idle_animation_id;
         else
-            animation = &unk_46;
+            animation = &walking_animation_id;
         {
             u32 next_animation = *animation;
             if (anim_id != next_animation)
@@ -472,7 +472,7 @@ clear_schedule:
     x_speed_q16 = 0;
     y_speed_q16 = 0;
     {
-        u32 idle_animation = unk_44;
+        u32 idle_animation = idle_animation_id;
         if (anim_id != idle_animation)
             SetAnim(idle_animation);
     }
@@ -727,9 +727,9 @@ refresh_schedule:
 
 EC void SetNpcIdleAnimation(ANpcEntity & self, u32 animation)
 {
-    u32 old_animation = self.unk_44;
+    u32 old_animation = self.idle_animation_id;
     if (animation != old_animation) {
-        self.unk_44 = animation;
+        self.idle_animation_id = animation;
         if (!self.IsNormalUpdateSuspended() && self.anim_id == old_animation) {
             if (self.anim_id != animation)
                 self.SetAnim(animation);
@@ -739,9 +739,9 @@ EC void SetNpcIdleAnimation(ANpcEntity & self, u32 animation)
 
 EC void SetNpcWalkingAnimation(ANpcEntity & self, u32 animation)
 {
-    u32 old_animation = self.unk_46;
+    u32 old_animation = self.walking_animation_id;
     if (animation != old_animation) {
-        self.unk_46 = animation;
+        self.walking_animation_id = animation;
         if (!self.IsNormalUpdateSuspended() && self.anim_id == old_animation) {
             if (self.anim_id != animation)
                 self.SetAnim(animation);

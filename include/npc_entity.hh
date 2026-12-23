@@ -32,8 +32,8 @@ struct ANpcEntity : public AActorEntity
     /* +3F */ u8 movement_pause_frames;
     /* +40 */ u16 path_wait_frames; // Time blocked on the path or waiting at a point.
     /* +42 */ u16 default_script;
-    /* +44 */ u16 unk_44; /* default/idle animation */
-    /* +46 */ u16 unk_46; /* walking animation */
+    /* +44 */ u16 idle_animation_id;
+    /* +46 */ u16 walking_animation_id;
 };
 
 // Concrete scheduled actors follow their native construction order.

@@ -640,8 +640,8 @@ static inline void ResetHarvestSpriteForDay(HarvestSprite & sprite, u32 slot)
     InitializeHarvestSpriteHutLocation(&location, slot);
     sprite.SetLocation(location);
     // Preserve the native zero-initialized opaque argument to the state setter.
-    u32 unk_data = 0;
-    sprite.SetAtHutState(&unk_data);
+    u32 hut_state_data = 0;
+    sprite.SetAtHutState(&hut_state_data);
 }
 
 void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const & events,

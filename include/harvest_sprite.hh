@@ -85,12 +85,12 @@ struct HarvestSprite : public Npc
     void DayUpdate(void);
     // Native callers pass opaque stack data. These setters do not read it;
     // retain the pointer ABI without guessing the original tag type.
-    void SetAtHutState(void const * unk_data);
-    void SetEnteringFarmState(void const * unk_data);
+    void SetAtHutState(void const *);
+    void SetEnteringFarmState(void const *);
     void SetWorkMovementState(HarvestSpriteWorkStateData const & data);
     void SetWorkTargetState(HarvestSpriteWorkStateData const & data);
     void SetPostTaskDelayState(HarvestSpriteWorkStateData const & data);
-    void SetReturningHomeState(void const * unk_data);
+    void SetReturningHomeState(void const *);
 
     /* +14 */ u8 task_exp[3];
     /* +17 */ u8 minigame_exp[3];

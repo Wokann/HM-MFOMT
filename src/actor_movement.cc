@@ -66,37 +66,37 @@ void ActorMovementBounds::RefreshDown()
 {
     down_limit = max_distance;
     ClipMapTerrainMovement(terrain, box, &down_limit, 0, 0, 0);
-    unk_10 = y_probe != 0 ? !IsMapTerrainBoxBlocked(terrain, box.Moved(0, down_limit + y_probe)) : false;
+    down_probe_clear = y_probe != 0 ? !IsMapTerrainBoxBlocked(terrain, box.Moved(0, down_limit + y_probe)) : false;
 }
 
 void ActorMovementBounds::RefreshUp()
 {
     up_limit = -max_distance;
     ClipMapTerrainMovement(terrain, box, 0, &up_limit, 0, 0);
-    unk_11 = y_probe != 0 ? !IsMapTerrainBoxBlocked(terrain, box.Moved(0, up_limit - y_probe)) : false;
+    up_probe_clear = y_probe != 0 ? !IsMapTerrainBoxBlocked(terrain, box.Moved(0, up_limit - y_probe)) : false;
 }
 
 void ActorMovementBounds::RefreshLeft()
 {
     left_limit = -max_distance;
     ClipMapTerrainMovement(terrain, box, 0, 0, &left_limit, 0);
-    unk_12 = x_probe != 0 ? !IsMapTerrainBoxBlocked(terrain, box.Moved(left_limit - x_probe, 0)) : false;
+    left_probe_clear = x_probe != 0 ? !IsMapTerrainBoxBlocked(terrain, box.Moved(left_limit - x_probe, 0)) : false;
 }
 
 void ActorMovementBounds::RefreshRight()
 {
     right_limit = max_distance;
     ClipMapTerrainMovement(terrain, box, 0, 0, 0, &right_limit);
-    unk_13 = x_probe != 0 ? !IsMapTerrainBoxBlocked(terrain, box.Moved(right_limit + x_probe, 0)) : false;
+    right_probe_clear = x_probe != 0 ? !IsMapTerrainBoxBlocked(terrain, box.Moved(right_limit + x_probe, 0)) : false;
 }
 
 ActorMovementBounds ActorMovementBounds::Empty()
 {
     ActorMovementBounds result;
-    result.unk_10 = true;
-    result.unk_11 = true;
-    result.unk_12 = true;
-    result.unk_13 = true;
+    result.down_probe_clear = true;
+    result.up_probe_clear = true;
+    result.left_probe_clear = true;
+    result.right_probe_clear = true;
     return result;
 }
 
@@ -107,13 +107,13 @@ void ActorMovementBounds::ClipAgainstBox(Box const & other, u32 clear_flags)
         if (dy <= 0 && dy + GetDown() > 0) {
             down_limit = -dy;
             if (clear_flags == 1)
-                unk_10 = false;
+                down_probe_clear = false;
         }
         dy = box.y1 - other.y2;
         if (dy >= 0 && dy + GetUp() < 0) {
             up_limit = -dy;
             if (clear_flags == 1)
-                unk_11 = false;
+                up_probe_clear = false;
         }
     }
     if (box.y1 < other.y2 && other.y1 < box.y2) {
@@ -121,13 +121,13 @@ void ActorMovementBounds::ClipAgainstBox(Box const & other, u32 clear_flags)
         if (dx >= 0 && dx + GetLeft() < 0) {
             left_limit = -dx;
             if (clear_flags == 1)
-                unk_12 = false;
+                left_probe_clear = false;
         }
         dx = box.x2 - other.x1;
         if (dx <= 0 && dx + GetRight() > 0) {
             right_limit = -dx;
             if (clear_flags == 1)
-                unk_13 = false;
+                right_probe_clear = false;
         }
     }
 }
