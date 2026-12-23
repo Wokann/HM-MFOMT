@@ -95,11 +95,11 @@ SceneTransitionOwner CookingSceneCore::Run()
                 break;
             }
             recipe_page = 0;
-            last_recipe_page = recipe_count / 8;
-            if (recipe_count % 8 == 0)
+            last_recipe_page = recipe_count / COOKING_RECIPES_PER_PAGE;
+            if (recipe_count % COOKING_RECIPES_PER_PAGE == 0)
                 --last_recipe_page;
             selected_recipe_row = 0;
-            last_recipe_row = 7;
+            last_recipe_row = COOKING_RECIPES_PER_PAGE - 1;
             phase = COOKING_SCENE_RECIPE_LIST;
             break;
         case COOKING_SCENE_RECIPE_LIST: {
@@ -237,7 +237,7 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
             if (accept) {
                 CookingRecipeRecord recipe;
                 CookingRecipeInventory const & recipes = core->image->cooking_recipes;
-                u32 recipe_index = core->recipe_page * 8;
+                u32 recipe_index = core->recipe_page * COOKING_RECIPES_PER_PAGE;
                 recipe_index += core->selected_recipe_row;
                 recipes.CopyRecipe(&recipe, recipe_index);
                 if (recipe.learned) {
@@ -284,15 +284,10 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
 extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
 {
     typedef UiTextTileBuffer<20> RecipeLabel;
-    enum {
-        RowsPerPage = 8,
-        FirstLabelTile = 256,
-        PageSeparatorGlyph = 0x0d,
-    };
     CookingRecipeRecord recipe;
-    i32 first_recipe = core->recipe_page * RowsPerPage;
+    i32 first_recipe = core->recipe_page * COOKING_RECIPES_PER_PAGE;
     core->last_recipe_row = 0;
-    for (i32 row = 0; row < RowsPerPage; ++row) {
+    for (i32 row = 0; row < COOKING_RECIPES_PER_PAGE; ++row) {
         core->recipe_labels[row].Clear();
 
         i32 index = first_recipe + row;
@@ -302,7 +297,7 @@ extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
             if (recipe.recipe_id <= ITEM_FOOD_NONE)
                 name = Food(recipe.recipe_id - 1).GetName();
             else
-                name = Article(recipe.recipe_id - (ITEM_FOOD_NONE + 1)).GetName();
+                name = Article(recipe.recipe_id - COOKING_ARTICLE_BASE).GetName();
 
             if (recipe.learned) {
                 core->recipe_labels[row].DrawStringExt(0, 0, name, 0, 1);
@@ -334,7 +329,8 @@ extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
         }
 
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-            core->recipe_labels[row].TileData(), BG_VRAM_TILES[FirstLabelTile + row * RecipeLabel::TileCount],
+            core->recipe_labels[row].TileData(),
+            BG_VRAM_TILES[COOKING_RECIPE_LABEL_FIRST_TILE + row * RecipeLabel::TileCount],
             core->recipe_labels[row].TileBytes());
     }
 
@@ -348,7 +344,7 @@ extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
         *selected_row = last;
     core->page_glyphs[0] = (core->recipe_page + 1) / 10;
     core->page_glyphs[1] = (core->recipe_page + 1) % 10;
-    core->page_glyphs[2] = PageSeparatorGlyph;
+    core->page_glyphs[2] = COOKING_PAGE_SEPARATOR_GLYPH;
     core->page_glyphs[3] = (core->last_recipe_page + 1) / 10;
     core->page_glyphs[4] = (core->last_recipe_page + 1) % 10;
 }
@@ -610,7 +606,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
             if (last_selection != selection) {
                 last_selection = selection;
                 if ((core->owned_utensils >> selection) & 1) {
-                    if (selection != 7) {
+                    if (selection != COOKING_SEASONING_SLOT) {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         char const * description = gText_Cooking_Recipe_SelectionNames[selection + 1];
 #elif defined(REGION_US)
@@ -631,7 +627,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
             }
             if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & A_BUTTON)) {
                 if ((core->owned_utensils >> selection) & 1) {
-                    if (selection != 7) {
+                    if (selection != COOKING_SEASONING_SLOT) {
                         core->prepared_recipe.utensil_mask ^= 1 << selection;
                     } else {
                         select_seasoning = 1;
@@ -643,7 +639,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
                 }
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & B_BUTTON)) {
                 if (core->prepared_recipe.utensil_mask != 0) {
-                    if (selection != 7) {
+                    if (selection != COOKING_SEASONING_SLOT) {
                         if (core->prepared_recipe.utensil_mask & (1 << selection))
                             core->prepared_recipe.utensil_mask &= ~(1 << selection);
                         else
@@ -668,7 +664,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
             i32 old_seasoning = seasoning;
             if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_DOWN)) {
                 i32 next_seasoning;
-                if (seasoning < 4) {
+                if (seasoning < COOKING_SEASONING_COUNT - 1) {
                     next_seasoning = seasoning;
                     ++next_seasoning;
                 } else {
@@ -681,24 +677,24 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
                     next_seasoning = seasoning;
                     --next_seasoning;
                 } else {
-                    next_seasoning = 4;
+                    next_seasoning = COOKING_SEASONING_COUNT - 1;
                 }
                 seasoning = next_seasoning;
             } else if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_RIGHT)) {
                 seasoning += 2;
-                if (seasoning > 4)
-                    seasoning -= 5;
+                if (seasoning >= COOKING_SEASONING_COUNT)
+                    seasoning -= COOKING_SEASONING_COUNT;
             } else if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_LEFT)) {
                 seasoning -= 2;
                 if (seasoning < 0)
-                    seasoning += 5;
+                    seasoning += COOKING_SEASONING_COUNT;
             }
             if (old_seasoning != seasoning)
                 core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
             core->cursor_x = 144;
             core->cursor_y = seasoning * 16 + 24;
             if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & A_BUTTON)) {
-                core->prepared_recipe.utensil_mask ^= 1 << (seasoning + 7);
+                core->prepared_recipe.utensil_mask ^= 1 << (seasoning + COOKING_SEASONING_FIRST_BIT);
                 core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
             }
             if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & B_BUTTON)) {
@@ -822,7 +818,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                         if (column > 3) {
                             // A non-wrapping step stores the page before the common assignment.
                             i32 next_page;
-                            if (core->ingredient_page < 8) {
+                            if (core->ingredient_page < COOKING_FRIDGE_PAGES) {
                                 next_page = core->ingredient_page + 1;
                                 core->ingredient_page = next_page;
                             } else {
@@ -853,7 +849,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                                 next_page = core->ingredient_page - 1;
                                 core->ingredient_page = next_page;
                             } else {
-                                next_page = 8;
+                                next_page = COOKING_FRIDGE_PAGES;
                             }
                             core->ingredient_page = next_page;
                             RefreshCookingIngredientPage(core);
@@ -879,7 +875,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
             i32 grid = row != 0 ? (row - 1) * 4 + (column & 3) + 1 : 0;
             core->cursor_x = 120 * ((column & 4) >> 2) + gMenuGridPositions[grid].x;
             core->cursor_y = gMenuGridPositions[grid].y;
-            i32 selection = core->ingredient_page * 8 + row * 3 + column;
+            i32 selection = core->ingredient_page * COOKING_STORAGE_PAGE_SIZE + row * 3 + column;
             if (last_selection != selection) {
                 last_selection = selection;
                 char const * text;
@@ -947,11 +943,11 @@ clear_description:
                         ReadCookingIngredient(core, item, core->ingredient_page, slot);
                         if (((core->ingredient_slot_masks[core->ingredient_page] >> slot) & 1) == 0) {
                             i32 empty_slot;
-                            for (empty_slot = 0; empty_slot < 8; ++empty_slot) {
+                            for (empty_slot = 0; empty_slot < COOKING_INGREDIENT_SLOTS; ++empty_slot) {
                                 if (core->ingredients[empty_slot].IsEmpty())
                                     break;
                             }
-                            if (empty_slot < 8) {
+                            if (empty_slot < COOKING_INGREDIENT_SLOTS) {
                                 if (!item.IsEmpty()) {
                                     if (!item.IsWrapped()) {
                                         u16 icon;
@@ -1005,19 +1001,19 @@ clear_description:
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & START_BUTTON) {
                 i32 count = 0;
                 core->available_ingredients_mask = 0;
-                for (i32 i = 0; i < 8; ++i) {
+                for (i32 i = 0; i < COOKING_INGREDIENT_SLOTS; ++i) {
                     if (!core->ingredients[i].IsEmpty()) {
                         if (core->ingredients[i].GetKind() == RucksackItem::KIND_FOOD)
                             core->prepared_recipe.ingredients[count] = core->ingredients[i].GetFood().GetId() + 1;
                         else
                             core->prepared_recipe.ingredients[count] =
-                                core->ingredients[i].GetArticle().GetId() + ITEM_FOOD_NONE + 1;
+                                core->ingredients[i].GetArticle().GetId() + COOKING_ARTICLE_BASE;
                         core->available_ingredients_mask |= 1 << count;
                         ++count;
                     }
                 }
                 if (count != 0) {
-                    for (; count < 8; ++count)
+                    for (; count < COOKING_INGREDIENT_SLOTS; ++count)
                         core->prepared_recipe.ingredients[count] = 0;
                     SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
                     result = 1;
@@ -1061,14 +1057,9 @@ clear_description:
     return result;
 }
 
-enum {
-    IngredientSlotTile = 0x101C,
-    IngredientBackgroundTile = 3,
-};
-
 extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
 {
-    i32 count = 8;
+    i32 count = COOKING_STORAGE_PAGE_SIZE;
     RucksackItem item;
     if (core->ingredient_page == 0)
         count = core->rucksack_capacity;
@@ -1089,16 +1080,18 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
             core->right_panel->ClearCellIcon(index);
         }
     }
-    if (count < 8) {
+    if (count < COOKING_STORAGE_PAGE_SIZE) {
         i32 index = count;
         do {
             core->right_panel->ClearCellIcon(index);
-        } while (++index < 8);
+        } while (++index < COOKING_STORAGE_PAGE_SIZE);
     }
 
-    u32 capacity = core->ingredient_page == 0 ? static_cast<u16>(core->rucksack_capacity) : 8;
+    u32 capacity = core->ingredient_page == 0
+        ? static_cast<u16>(core->rucksack_capacity) : COOKING_STORAGE_PAGE_SIZE;
     i32 slots = capacity;
-    u16 header_tile = core->ingredient_page == 0 ? IngredientSlotTile : IngredientBackgroundTile;
+    u16 header_tile = core->ingredient_page == 0
+        ? COOKING_INGREDIENT_SLOT_TILE : COOKING_INGREDIENT_BACKGROUND_TILE;
     // Menu selection zero is the header; cell selections are numbered 1..8.
     for (i32 selection = 0; selection < slots;) {
         ++selection;
@@ -1107,22 +1100,22 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
         u8 x = cell.x + 15;
         u32 y = cell.y;
         for (i32 row = 0; row < 2; ++row) {
-            core->tilemap[y + row][x] = IngredientSlotTile;
-            core->tilemap[y + row][x + 1] = IngredientSlotTile;
+            core->tilemap[y + row][x] = COOKING_INGREDIENT_SLOT_TILE;
+            core->tilemap[y + row][x + 1] = COOKING_INGREDIENT_SLOT_TILE;
         }
         // The zero high half keeps the loop indexed instead of advancing a grid pointer.
         selection += static_cast<u16>(selection) >> 16;
     }
-    if (static_cast<u32>(slots) < 8) {
-        for (i32 selection = slots; selection < 8;) {
+    if (static_cast<u32>(slots) < COOKING_STORAGE_PAGE_SIZE) {
+        for (i32 selection = slots; selection < COOKING_STORAGE_PAGE_SIZE;) {
             ++selection;
             MenuGridPosition const * grid = gMenuGridTilePositions;
             MenuGridPosition const & cell = grid[selection];
             u8 x = cell.x + 15;
             u32 y = cell.y;
             for (i32 row = 0; row < 2; ++row) {
-                core->tilemap[y + row][x] = IngredientBackgroundTile;
-                core->tilemap[y + row][x + 1] = IngredientBackgroundTile;
+                core->tilemap[y + row][x] = COOKING_INGREDIENT_BACKGROUND_TILE;
+                core->tilemap[y + row][x + 1] = COOKING_INGREDIENT_BACKGROUND_TILE;
             }
             // The zero high half keeps the loop indexed instead of advancing a grid pointer.
             selection += static_cast<u16>(selection) >> 16;
@@ -1135,8 +1128,8 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
         core->tilemap, BG_SCREEN_BLOCKS[31], 0x300);
     core->page_glyphs[0] = core->ingredient_page;
-    core->page_glyphs[1] = 0x0D; // Page separator
-    core->page_glyphs[2] = 8;
+    core->page_glyphs[1] = COOKING_PAGE_SEPARATOR_GLYPH;
+    core->page_glyphs[2] = COOKING_FRIDGE_PAGES;
     core->selectable_rows[0] = 0;
     core->selectable_rows[1] = 0xFF;
     core->selectable_rows[2] = 0xFF;
@@ -1163,7 +1156,8 @@ extern "C" u8 ReadCookingIngredient(CookingSceneCore * core, RucksackItem & outp
             output = RucksackItem();
         }
     } else {
-        FoodStack stack = *core->image->farm.farm_house.GetFridge()->GetFoodStackAt((page - 1) * 8 + slot);
+        FoodStack stack = *core->image->farm.farm_house.GetFridge()->GetFoodStackAt(
+            (page - 1) * COOKING_STORAGE_PAGE_SIZE + slot);
         if (!stack.IsEmpty()) {
             output = RucksackItem(stack.GetFood());
             quantity = stack.GetAmount();
@@ -1185,7 +1179,7 @@ extern "C" i16 SelectMatchingCookingIngredients(CookingSceneCore * core, Rucksac
     else
         item_id = match.GetArticle().GetId();
 
-    for (i32 slot = 0; slot < 8; ++slot) {
+    for (i32 slot = 0; slot < COOKING_STORAGE_PAGE_SIZE; ++slot) {
         ReadCookingIngredient(core, item, 0, slot);
         if (!item.IsEmpty() && item.GetKind() == kind) {
             i32 id;
@@ -1200,9 +1194,9 @@ extern "C" i16 SelectMatchingCookingIngredients(CookingSceneCore * core, Rucksac
         }
     }
     if (kind == RucksackItem::KIND_FOOD) {
-        for (i32 slot = 8; slot < 72; ++slot) {
-            i32 page = slot / 8;
-            i32 column = slot - page * 8;
+        for (i32 slot = COOKING_STORAGE_PAGE_SIZE; slot < COOKING_STORAGE_SLOTS; ++slot) {
+            i32 page = slot / COOKING_STORAGE_PAGE_SIZE;
+            i32 column = slot - page * COOKING_STORAGE_PAGE_SIZE;
             ReadCookingIngredient(core, item, page, column);
             if (!item.IsEmpty() && item_id == item.GetFood().GetId()) {
                 core->ingredient_slot_masks[page] |= 1 << column;
@@ -1223,7 +1217,7 @@ extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore * core, Ruck
     else
         item_id = match.GetArticle().GetId();
 
-    for (i32 slot = 0; slot < 8; ++slot) {
+    for (i32 slot = 0; slot < COOKING_STORAGE_PAGE_SIZE; ++slot) {
         ReadCookingIngredient(core, item, 0, slot);
         if (!item.IsEmpty() && item.GetKind() == kind) {
             i32 id;
@@ -1236,15 +1230,15 @@ extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore * core, Ruck
         }
     }
     if (kind == RucksackItem::KIND_FOOD) {
-        for (i32 slot = 8; slot < 72; ++slot) {
-            i32 page = slot / 8;
-            i32 column = slot - page * 8;
+        for (i32 slot = COOKING_STORAGE_PAGE_SIZE; slot < COOKING_STORAGE_SLOTS; ++slot) {
+            i32 page = slot / COOKING_STORAGE_PAGE_SIZE;
+            i32 column = slot - page * COOKING_STORAGE_PAGE_SIZE;
             ReadCookingIngredient(core, item, page, column);
             if (!item.IsEmpty() && item_id == item.GetFood().GetId())
                 core->ingredient_slot_masks[page] &= ~(1 << column);
         }
     }
-    for (i32 slot = 0; slot < 8; ++slot) {
+    for (i32 slot = 0; slot < COOKING_INGREDIENT_SLOTS; ++slot) {
         item = core->ingredients[slot];
         if (!item.IsEmpty() && item.GetKind() == kind) {
             i32 id;
@@ -1382,15 +1376,15 @@ extern "C" i16 ExecuteCookingRecipe(CookingSceneCore * core)
     CookingRecipeEvaluation evaluation;
     core->prepared_recipe.recipe_id = EvaluateCookingRecipeWithFallback(core, core->prepared_recipe, evaluation);
     Fridge * fridge = core->image->farm.farm_house.GetFridge();
-    for (i32 index = 0; index < 8; ++index) {
+    for (i32 index = 0; index < COOKING_INGREDIENT_SLOTS; ++index) {
         RucksackItem const & ingredient = core->ingredients[index];
         if (!ingredient.IsEmpty()) {
             i16 slot = SelectMatchingCookingIngredients(core, ingredient);
             if (slot != -1) {
-                if (slot <= 7)
+                if (slot < COOKING_STORAGE_PAGE_SIZE)
                     core->image->farmer.rucksack.GetItemAt(slot) = RucksackItem();
                 else
-                    fridge->GetFoodStackAt(slot - 8)->SubtractAmount(1);
+                    fridge->GetFoodStackAt(slot - COOKING_STORAGE_PAGE_SIZE)->SubtractAmount(1);
             }
         }
     }
@@ -1399,7 +1393,7 @@ extern "C" i16 ExecuteCookingRecipe(CookingSceneCore * core)
         food.AddBonuses(evaluation.stamina_bonus, evaluation.fatigue_bonus);
         SetHeldFood(&core->image->farmer.held_item, food);
     } else {
-        Article article(core->prepared_recipe.recipe_id - ITEM_FOOD_NONE - 1);
+        Article article(core->prepared_recipe.recipe_id - COOKING_ARTICLE_BASE);
         SetHeldArticle(&core->image->farmer.held_item, article);
     }
     i16 result = RecordCookingResult(core, evaluation);
@@ -1482,23 +1476,22 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
     CookingRecipeEvaluation stored_result;
     bool different_recipe = false;
     CookingRecipeRecord remaining = core->stored_recipe;
-    enum { IngredientSlots = ARRAY_COUNT(remaining.ingredients) };
-    for (i32 index = 0; index < IngredientSlots; ++index) {
+    for (i32 index = 0; index < COOKING_INGREDIENT_SLOTS; ++index) {
         if (core->prepared_recipe.ingredients[index] != 0) {
             i32 stored_index;
-            for (stored_index = 0; stored_index < IngredientSlots; ++stored_index) {
+            for (stored_index = 0; stored_index < COOKING_INGREDIENT_SLOTS; ++stored_index) {
                 if (core->prepared_recipe.ingredients[index] == remaining.ingredients[stored_index]) {
                     remaining.ingredients[stored_index] = 0;
                     break;
                 }
             }
-            if (stored_index == IngredientSlots) {
+            if (stored_index == COOKING_INGREDIENT_SLOTS) {
                 different_recipe = true;
                 break;
             }
         }
     }
-    for (i32 index = 0; index < IngredientSlots; ++index) {
+    for (i32 index = 0; index < COOKING_INGREDIENT_SLOTS; ++index) {
         if (remaining.ingredients[index] != 0) {
             different_recipe = true;
             break;
@@ -1805,19 +1798,12 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     u16 staged;
     u16 blank;
 
-#define WRITE_RECIPE_BOOK_REGISTER(member, flags) \
-    { \
-        u16 & output = GetHardwareDisplayState(&core->state)->registers.member; \
-        u16 & slot = staged; \
-        slot = (flags); \
-        output = slot; \
-    }
-    WRITE_RECIPE_BOOK_REGISTER(background_scroll[1][0], 0);
-    WRITE_RECIPE_BOOK_REGISTER(background_scroll[1][1], 0);
-    WRITE_RECIPE_BOOK_REGISTER(background_scroll[2][0], 0);
-    WRITE_RECIPE_BOOK_REGISTER(background_scroll[2][1], 0);
-    WRITE_RECIPE_BOOK_REGISTER(background_scroll[3][0], 0);
-    WRITE_RECIPE_BOOK_REGISTER(background_scroll[3][1], 0);
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[1][0], 0);
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[1][1], 0);
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[2][0], 0);
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[2][1], 0);
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[3][0], 0);
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_scroll[3][1], 0);
 
     FillHardwareDma3(0, BG_VRAM_DATA->bytes, 0x8000);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
@@ -1830,13 +1816,12 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     blank = 0;
     u16 & control = display->registers.control.dispcnt;
     control = staged;
-    WRITE_RECIPE_BOOK_REGISTER(background_control[3],
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_control[3],
         BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
-    WRITE_RECIPE_BOOK_REGISTER(background_control[2],
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_control[2],
         BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
-    WRITE_RECIPE_BOOK_REGISTER(background_control[1],
+    WRITE_RECIPE_BOOK_REGISTER(&core->state, staged, background_control[1],
         BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
-#undef WRITE_RECIPE_BOOK_REGISTER
 
     CopyHardwareDma3(gUiSharedTiles, BG_VRAM_DATA->bytes, gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
@@ -1846,8 +1831,8 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     BG_PLTT_BANKS[2][1] = blank;
     BG_PLTT_BANKS[2][2] = RGB(24, 16, 16);
     FillHardwareDma3(~0u, core->tilemap, sizeof(core->tilemap));
-    u16 tile = 0x2100;
-    for (i32 row = 0; row < 8; ++row) {
+    u16 tile = 0x2000 | COOKING_RECIPE_LABEL_FIRST_TILE;
+    for (i32 row = 0; row < COOKING_RECIPES_PER_PAGE; ++row) {
         for (i32 column = 0; column < 20; ++column) {
             core->tilemap[row * 2 + 4][column + 2] = tile + column;
             core->tilemap[row * 2 + 5][column + 2] = tile + 20 + column;
@@ -1899,7 +1884,8 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     }
 #elif defined(REGION_US)
     for (i32 index = 0; index < 22; ++index) {
-        u8 character = gText_Cooking_Recipe_ListTitle[index];
+        u8 character =
+                gText_Cooking_Recipe_ListTitle[index];
         if (character != 0) {
             glyph.Clear();
             glyph.DrawCharacterExt(0, 0, character, 0, 1);
@@ -1953,7 +1939,7 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
     page.affine_coefficient = 0;
     page.priority = 1;
     page.y = 12;
-    for (i32 i = 0; i < 5; ++i) {
+    for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->page_glyphs)); ++i) {
         page.x = i * 8 + 192;
         page.tile_index = core->page_glyphs[i] + core->page_glyph_tiles.GetTileIndex();
         GetHardwareSpriteBuffer(&core->state)->AppendSprite(page);
@@ -2002,7 +1988,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
         GetHardwareCommandList(&core->state),
         8, gText_Cooking_Recipe_Utensils, false);
     core->left_panel->DrawFrame();
-    for (i32 i = 0; i < 8; ++i) {
+    for (i32 i = 0; i < COOKING_UTENSIL_ICON_COUNT; ++i) {
         if ((core->owned_utensils >> i) & 1) {
             core->left_panel->SetCellIcon(i,
                 &gCommonIndexedResourceArchive,
@@ -2018,15 +2004,15 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
     RucksackItem item;
     core->has_missing_ingredients = 0;
     core->available_ingredients_mask = 0;
-    for (i32 i = 0; i < 8; ++i) {
+    for (i32 i = 0; i < COOKING_INGREDIENT_SLOTS; ++i) {
         if (recipe.ingredients[i] != 0) {
             u16 icon;
             if (recipe.ingredients[i] <= ITEM_FOOD_NONE) {
                 item = RucksackItem(Food(recipe.ingredients[i] - 1));
                 icon = Food(recipe.ingredients[i] - 1).GetIconId();
             } else {
-                item = RucksackItem(Article(recipe.ingredients[i] - (ITEM_FOOD_NONE + 1)));
-                icon = Article(recipe.ingredients[i] - (ITEM_FOOD_NONE + 1)).GetIconId();
+                item = RucksackItem(Article(recipe.ingredients[i] - COOKING_ARTICLE_BASE));
+                icon = Article(recipe.ingredients[i] - COOKING_ARTICLE_BASE).GetIconId();
             }
             core->right_panel->SetCellIcon(i,
                 &gCommonIndexedResourceArchive,
@@ -2059,7 +2045,7 @@ extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, Cooki
         GetHardwareCommandList(&core->state),
         8, gText_Cooking_Recipe_Utensils, false);
     core->left_panel->DrawFrame();
-    for (i32 i = 0; i < 8; ++i) {
+    for (i32 i = 0; i < COOKING_UTENSIL_ICON_COUNT; ++i) {
         if ((core->owned_utensils >> i) & 1) {
             core->left_panel->SetCellIcon(i,
                 &gCommonIndexedResourceArchive,
@@ -2082,39 +2068,43 @@ extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, Cooki
             group.tiles.GetByteCount());
     }
 #ifdef UNIFY_REGIONS
-    for (u32 row = 0; row < 5; ++row)
-        DrawCookingLabel(core->label_tiles.GetTileIndex() + row * 20, 10,
-            gText_Cooking_Recipe_SelectionNames[row + 8]);
+    for (u32 row = 0; row < COOKING_SEASONING_COUNT; ++row)
+        DrawCookingLabel(core->label_tiles.GetTileIndex() + row * CookingSeasoningNameRow::TileCount,
+            CookingSeasoningNameRow::TileWidth,
+            gText_Cooking_Recipe_SelectionNames[row + COOKING_FIRST_SEASONING_LABEL]);
 #else
     i32 row;
     FillHardwareDma3(0,
         OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()], 1792);
     UiSpriteGlyphBuffer glyph;
 #if defined(LANGUAGE_JP)
-    for (row = 0; row < 5; ++row) {
-        for (i32 column = 0; column < 5; ++column) {
+    for (row = 0; row < COOKING_SEASONING_COUNT; ++row) {
+        for (i32 column = 0; column < COOKING_SEASONING_SPRITES_PER_ROW; ++column) {
             u8 character[2];
-            character[0] = gText_Cooking_Recipe_SelectionNames[row + 8][column * 2];
-            character[1] = gText_Cooking_Recipe_SelectionNames[row + 8][column * 2 + 1];
+            character[0] =
+                gText_Cooking_Recipe_SelectionNames[row + COOKING_FIRST_SEASONING_LABEL][column * 2];
+            character[1] =
+                gText_Cooking_Recipe_SelectionNames[row + COOKING_FIRST_SEASONING_LABEL][column * 2 + 1];
             glyph.Clear();
             u32 lead = character[0] << 8;
             glyph.DrawCharacterExt(0, 0, character[1] | lead, 0, 1);
             CopyHardwareDma3(glyph.TileData(),
                 OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()
-                    + row * 20 + column * UiSpriteGlyphBuffer::TileCount],
+                    + row * CookingSeasoningNameRow::TileCount + column * UiSpriteGlyphBuffer::TileCount],
                 glyph.TileBytes());
         }
     }
 #elif defined(LANGUAGE_US)
-    for (row = 0; row < 5;) {
+    for (row = 0; row < COOKING_SEASONING_COUNT;) {
         i32 next_row;
-        for (i32 column = 0; column < 10; ++column) {
-            u8 character = gText_Cooking_Recipe_StorageHeader.selection_names[row + 8][column];
+        for (i32 column = 0; column < COOKING_SEASONING_SPRITES_PER_ROW; ++column) {
+            u8 character =
+                gText_Cooking_Recipe_StorageHeader.selection_names[row + COOKING_FIRST_SEASONING_LABEL][column];
             glyph.Clear();
             glyph.DrawCharacterExt(0, 0, character, 0, 1);
             CopyHardwareDma3(glyph.TileData(),
                 OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()
-                    + row * 20 + column * UiSpriteGlyphBuffer::TileCount],
+                    + row * CookingSeasoningNameRow::TileCount + column * UiSpriteGlyphBuffer::TileCount],
                 glyph.TileBytes());
             next_row = row + 1;
         }
@@ -2144,15 +2134,12 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
         attributes.palette_bank = core->label_palette.GetIndex();
         attributes.affine_coefficient = 0;
         attributes.priority = 1;
-        typedef UiTextTileBuffer<10> SeasoningNameRow;
-        typedef UiTextTileBuffer<MENU_TEXT_TILE_WIDTH> SeasoningSprite;
-        enum { GlyphsPerRow = SeasoningNameRow::TileCount / SeasoningSprite::TileCount };
-        for (i32 row = 0; row < 5; ++row) {
-            for (i32 column = 0; column < GlyphsPerRow; ++column) {
-                attributes.x = 152 + column * (SeasoningSprite::TileWidth * 8);
+        for (i32 row = 0; row < COOKING_SEASONING_COUNT; ++row) {
+            for (i32 column = 0; column < COOKING_SEASONING_SPRITES_PER_ROW; ++column) {
+                attributes.x = 152 + column * (CookingSeasoningSprite::TileWidth * 8);
                 attributes.y = 16 + row * 16;
                 attributes.tile_index = core->label_tiles.GetTileIndex() +
-                    (row * SeasoningNameRow::TileCount + column * SeasoningSprite::TileCount);
+                    (row * CookingSeasoningNameRow::TileCount + column * CookingSeasoningSprite::TileCount);
                 GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
             }
         }
@@ -2175,7 +2162,7 @@ extern "C" void RenderCookingSelectionMarkers(CookingSceneCore * core,
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
             OBJ_VRAM_TILES[core->selection_highlight_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
-    for (i32 i = 0; i < 7;) {
+    for (i32 i = 0; i < COOKING_SEASONING_SLOT;) {
         u32 selected = (utensils >> i) & 1;
         i32 next = i + 1;
         if (selected != 0) {
@@ -2190,14 +2177,14 @@ extern "C" void RenderCookingSelectionMarkers(CookingSceneCore * core,
         }
         i = next;
     }
-    if (utensils & 0xF80) {
-        parameters.x = gMenuGridPositions[8].x + 8;
-        parameters.y = gMenuGridPositions[8].y;
+    if (utensils & COOKING_UTENSIL_SEASONING_SET) {
+        parameters.x = gMenuGridPositions[COOKING_SEASONING_SLOT + 1].x + 8;
+        parameters.y = gMenuGridPositions[COOKING_SEASONING_SLOT + 1].y;
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
     if (seasoning_page != 1) {
-        for (i32 i = 0; i < 8;) {
+        for (i32 i = 0; i < COOKING_INGREDIENT_SLOTS;) {
             u32 selected = (ingredients >> i) & 1;
             i32 next = i + 1;
             if (selected != 0) {
@@ -2225,8 +2212,8 @@ extern "C" void RenderCookingSelectionMarkers(CookingSceneCore * core,
             QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
                 OBJ_VRAM_TILES[core->seasoning_mark_tiles.GetTileIndex()], group.tiles.GetByteCount());
         }
-        for (i32 i = 0; i < 5; ++i) {
-            if ((utensils >> (i + 7)) & 1) {
+        for (i32 i = 0; i < COOKING_SEASONING_COUNT; ++i) {
+            if ((utensils >> (i + COOKING_SEASONING_FIRST_BIT)) & 1) {
                 parameters.x = 144;
                 parameters.y = i * 16 + 16;
                 DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -2249,7 +2236,7 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
         8, gText_Cooking_Recipe_Ingredients, false);
 #endif
     core->left_panel->DrawFrame();
-    for (i32 i = 0; i < 8; ++i) {
+    for (i32 i = 0; i < COOKING_INGREDIENT_SLOTS; ++i) {
         RucksackItem const & item = core->ingredients[i];
         if (!item.IsEmpty()) {
             u16 icon;
@@ -2299,9 +2286,11 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
 #if defined(REGION_JP)
     u8 character[2];
     for (i32 i = 0; i < 11; ++i) {
-        character[0] = gText_Cooking_Recipe_StorageHeader[i * 2];
+        character[0] =
+                gText_Cooking_Recipe_StorageHeader[i * 2];
         if (character[0] != 0) {
-            character[1] = gText_Cooking_Recipe_StorageHeader[i * 2 + 1];
+            character[1] =
+                gText_Cooking_Recipe_StorageHeader[i * 2 + 1];
             glyph.Clear();
             // Reload the lead byte after clearing the glyph buffer.
             u8 const volatile & lead = character[0];
@@ -2330,15 +2319,15 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
     static_cast<volatile u16 &>(OBJ_PLTT_BANKS[core->label_palette.GetIndex()][1]) = 0;
     static_cast<volatile u16 &>(OBJ_PLTT_BANKS[core->label_palette.GetIndex()][2]) = RGB(24, 16, 16);
     FillHardwareDma3(0x00030003, core->tilemap, 768);
-    for (i32 selection = 0; selection < 8;) {
+    for (i32 selection = 0; selection < COOKING_STORAGE_PAGE_SIZE;) {
         ++selection;
         MenuGridPosition const * grid = gMenuGridTilePositions;
         MenuGridPosition const & cell = grid[selection];
         u32 x = cell.x;
         u32 y = cell.y;
         for (i32 row = 0; row < 2; ++row) {
-            core->tilemap[y + row][x] = IngredientSlotTile;
-            core->tilemap[y + row][x + 1] = IngredientSlotTile;
+            core->tilemap[y + row][x] = COOKING_INGREDIENT_SLOT_TILE;
+            core->tilemap[y + row][x + 1] = COOKING_INGREDIENT_SLOT_TILE;
         }
         // The zero high half keeps the loop indexed instead of advancing a grid pointer.
         selection += static_cast<u16>(selection) >> 16;
@@ -2439,7 +2428,7 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
             OBJ_VRAM_TILES[core->selection_highlight_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
-    for (i32 i = 0; i < 8; ++i) {
+    for (i32 i = 0; i < COOKING_STORAGE_PAGE_SIZE; ++i) {
         if (!core->ingredients[i].IsEmpty()) {
             parameters.x = gMenuGridPositions[i + 1].x + 8;
             parameters.y = gMenuGridPositions[i + 1].y;

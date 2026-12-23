@@ -7,6 +7,7 @@
 
 #include "game_menu.hh"
 #include "cooking_recipe_inventory.hh"
+#include "furniture.hh"
 #include "rucksack_item.hh"
 #include "obj_palette_pool.hh"
 #include "obj_tile_pool.hh"
@@ -58,6 +59,33 @@ struct PACKED CookingRecipeListIndex {
     }
     Value value;
 };
+
+typedef UiTextTileBuffer<10> CookingSeasoningNameRow;
+typedef UiTextTileBuffer<MENU_TEXT_TILE_WIDTH> CookingSeasoningSprite;
+
+enum {
+    COOKING_RECIPES_PER_PAGE = 8,
+    COOKING_RECIPE_LABEL_FIRST_TILE = 256,
+    COOKING_PAGE_SEPARATOR_GLYPH = 0x0D,
+    COOKING_SEASONING_SLOT = COOKING_SEASONING_FIRST_BIT,
+    COOKING_UTENSIL_ICON_COUNT = COOKING_SEASONING_SLOT + 1,
+    COOKING_FIRST_SEASONING_LABEL = 1 + COOKING_SEASONING_FIRST_BIT,
+    COOKING_SEASONING_SPRITES_PER_ROW = CookingSeasoningNameRow::TileCount / CookingSeasoningSprite::TileCount,
+    COOKING_INGREDIENT_SLOT_TILE = 0x101C,
+    COOKING_INGREDIENT_BACKGROUND_TILE = 3,
+    COOKING_STORAGE_PAGE_SIZE = 8,
+    COOKING_FRIDGE_PAGES = Fridge::CAPACITY / COOKING_STORAGE_PAGE_SIZE,
+    COOKING_STORAGE_PAGES = 1 + COOKING_FRIDGE_PAGES,
+    COOKING_STORAGE_SLOTS = COOKING_STORAGE_PAGES * COOKING_STORAGE_PAGE_SIZE,
+};
+
+#define WRITE_RECIPE_BOOK_REGISTER(state, halfword, member, flags) \
+    { \
+        u16 & output = GetHardwareDisplayState(state)->registers.member; \
+        u16 & slot = (halfword); \
+        slot = (flags); \
+        output = slot; \
+    }
 
 enum CookingScenePhase {
     COOKING_SCENE_START,
@@ -231,7 +259,7 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     u8 last_recipe_page;
     u8 recipe_count;
     u8 page_glyphs[5];
-    UiTextTileBuffer<20> recipe_labels[8];
+    UiTextTileBuffer<20> recipe_labels[COOKING_RECIPES_PER_PAGE];
     // Zero selects the rucksack; 1..8 select refrigerator pages.
     u8 ingredient_page;
     // Runtime RAM between two verified fields. No use has yet established
@@ -240,8 +268,8 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     u32 rucksack_capacity;
     u8 selectable_rows[3];
     // One bit per slot: rucksack page 0 and refrigerator pages 1..8.
-    u8 ingredient_slot_masks[9];
-    RucksackItem ingredients[8];
+    u8 ingredient_slot_masks[COOKING_STORAGE_PAGES];
+    RucksackItem ingredients[COOKING_INGREDIENT_SLOTS];
     u16 tilemap[32][32];
     i16 phase;
     i8 dialogue_phase;
@@ -254,7 +282,7 @@ EXTERN_C
 
 // The recipe screen indexes all eight utensil flags.
 extern char const gText_Cooking_Recipe_PageBreak[];
-extern u16 const gCookingRecipeUtensilIconIds[8];
+extern u16 const gCookingRecipeUtensilIconIds[COOKING_UTENSIL_ICON_COUNT];
 
 EXTERN_C_END
 
