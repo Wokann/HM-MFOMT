@@ -15629,9 +15629,9 @@ script_symbols
         gText_FestivalEvent_SheepFestival_Invitation_AcceptEntryChoice,
         gText_FestivalEvent_SheepFestival_Invitation_DeclineEntryChoice,
         gText_FestivalEvent_SheepFestival_Invitation_PromptSelectEligibleSheep,
-        gText_FestivalEvent_SheepFestival_Invitation_ThomasRespondsToDeclinedEntry,
+        gText_FestivalEvent_SheepFestival_Invitation_BarleyRespondsToDeclinedEntry,
         gText_FestivalEvent_SheepFestival_Invitation_NoEligibleAdultSheep,
-        gText_FestivalEvent_SheepFestival_Invitation_ThomasTakesSelectedSheepForEntry,
+        gText_FestivalEvent_SheepFestival_Invitation_BarleyTakesSelectedSheepForEntry,
     },
 
     // Script ID: 1266

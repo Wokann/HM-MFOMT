@@ -102,7 +102,7 @@ void EventScript_1345_FestivalEvent_SheepFestival_Invitation(void)
                     OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_BARLEY);
-                    ShowTalkMessage(gText_FestivalEvent_SheepFestival_Invitation_ThomasRespondsToDeclinedEntry);
+                    ShowTalkMessage(gText_FestivalEvent_SheepFestival_Invitation_BarleyRespondsToDeclinedEntry);
                     CloseTalkWindow();
                 }
             }
@@ -135,7 +135,7 @@ void EventScript_1345_FestivalEvent_SheepFestival_Invitation(void)
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        ShowTalkMessage(gText_FestivalEvent_SheepFestival_Invitation_ThomasTakesSelectedSheepForEntry);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_Invitation_BarleyTakesSelectedSheepForEntry);
         CloseTalkWindow();
         SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
         SetEntityFacing(ENTITY_BARLEY, FACING_RIGHT);

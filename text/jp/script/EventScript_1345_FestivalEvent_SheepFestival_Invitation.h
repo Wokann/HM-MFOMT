@@ -44,7 +44,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_PromptSelectEligibleShee
     "いいんじゃが、病気や妊娠中、\r\n"
     "毛を刈られた羊はダメじゃよ。{Press}";
 
-const char gText_FestivalEvent_SheepFestival_Invitation_ThomasRespondsToDeclinedEntry[] =
+const char gText_FestivalEvent_SheepFestival_Invitation_BarleyRespondsToDeclinedEntry[] =
     "そうか、\r\n"
     "{Player}さんの羊なら\r\n"
     "いいと思ったんじゃがの。{Press}";
@@ -62,7 +62,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_NoEligibleAdultSheep[] =
     "それじゃあ{Player}さん。\r\n"
     "明日は待っとるからの。{Press}";
 
-const char gText_FestivalEvent_SheepFestival_Invitation_ThomasTakesSelectedSheepForEntry[] =
+const char gText_FestivalEvent_SheepFestival_Invitation_BarleyTakesSelectedSheepForEntry[] =
     "それじゃあ、こいつは\r\n"
     "連れていくからの。\r\n"
     "明日は必ず来るようにな。{Press}";
