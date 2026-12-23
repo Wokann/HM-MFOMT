@@ -53,7 +53,7 @@ Livestock::ProductRank Cow::ConsumeProduct()
     {
         ProductRank temp;
 
-        if (rand() % 255 != 0)
+        if (rand() % PRODUCT_RANK_X_ROLL_COUNT != 0)
             temp = PRODUCT_RANK_P;
         else
             temp = PRODUCT_RANK_X;

@@ -25,6 +25,19 @@ struct LivestockDayUpdateInfo
 
 struct Livestock : public Animal
 {
+    enum
+    {
+        PRODUCT_RANK_S_MAX_AFFECTION = 100,
+        PRODUCT_RANK_M_MAX_AFFECTION = 200,
+        PRODUCT_RANK_P_OUTDOOR_MINUTES = 600 * 60,
+        PRODUCT_RANK_X_ROLL_COUNT = 255,
+        MAX_CURRENT_OUTDOOR_MINUTES = 511,
+        MAX_TOTAL_OUTDOOR_MINUTES = 0xFFFF,
+        MAX_DAYS_FED = 31,
+        MAX_DAYS_UNHAPPY = 7,
+        MAX_DAYS_SICK = 7,
+    };
+
     enum ProductRank
     {
         PRODUCT_RANK_S,

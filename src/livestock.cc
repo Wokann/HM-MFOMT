@@ -71,40 +71,33 @@ Livestock::ProductRank Livestock::GetProductRank() const
 {
     u32 affection = GetAffection();
 
-    // 0-3 Hearts
-    if (affection <= 100)
+    if (affection <= PRODUCT_RANK_S_MAX_AFFECTION)
         return PRODUCT_RANK_S;
 
-    // 4-7 Hearts
-    if (affection <= 200)
+    if (affection <= PRODUCT_RANK_M_MAX_AFFECTION)
         return PRODUCT_RANK_M;
 
-    // Festival winner + 8-10 Hearts
     if (IsFestivalWinner())
     {
-        // 600 outdoor hours
-        if (GetOutdoorMinutes() >= 600 * 60)
+        if (GetOutdoorMinutes() >= PRODUCT_RANK_P_OUTDOOR_MINUTES)
             return PRODUCT_RANK_P;
         else
             return PRODUCT_RANK_G;
     }
 
-    // 8-10 Hearts
     return PRODUCT_RANK_L;
 }
 
 void Livestock::AddOutdoorMinutes(u32 minutes)
 {
-    // TODO: magic constants
-
-    if (current_outdoor_minutes < 511)
+    if (current_outdoor_minutes < MAX_CURRENT_OUTDOOR_MINUTES)
     {
-        current_outdoor_minutes = std::min<u32>(current_outdoor_minutes + minutes, 511);
+        current_outdoor_minutes = std::min<u32>(current_outdoor_minutes + minutes, MAX_CURRENT_OUTDOOR_MINUTES);
     }
 
-    if (total_outdoor_minutes < 0xFFFF)
+    if (total_outdoor_minutes < MAX_TOTAL_OUTDOOR_MINUTES)
     {
-        total_outdoor_minutes = std::min<u32>(total_outdoor_minutes + minutes, 0xFFFF);
+        total_outdoor_minutes = std::min<u32>(total_outdoor_minutes + minutes, MAX_TOTAL_OUTDOOR_MINUTES);
     }
 }
 
@@ -149,7 +142,7 @@ void Livestock::DayUpdate(LivestockDayUpdateInfo const * info)
 
     if (was_fed)
     {
-        if (days_fed < 31)
+        if (days_fed < MAX_DAYS_FED)
             days_fed++;
 
         fed = false;
@@ -177,7 +170,7 @@ void Livestock::DayUpdate(LivestockDayUpdateInfo const * info)
     if (unhappy)
     {
         u32 tmp = days_unhappy;
-        if (tmp < 7)
+        if (tmp < MAX_DAYS_UNHAPPY)
         {
             tmp++;
             days_unhappy = tmp;
@@ -199,8 +192,8 @@ void Livestock::DayUpdate(LivestockDayUpdateInfo const * info)
             else
                 idx = 0;
 
-            if (6 < idx)
-                idx = 6;
+            if (ARRAY_COUNT(info->unhappy_sick_rates) - 1 < idx)
+                idx = ARRAY_COUNT(info->unhappy_sick_rates) - 1;
 
             if (rand() % 100 < info->unhappy_sick_rates[idx])
                 sick = true;
@@ -209,7 +202,7 @@ void Livestock::DayUpdate(LivestockDayUpdateInfo const * info)
 
     if (sick)
     {
-        if (days_sick < 7)
+        if (days_sick < MAX_DAYS_SICK)
             days_sick++;
     }
     else
@@ -232,8 +225,8 @@ void Livestock::DayUpdate(LivestockDayUpdateInfo const * info)
             idx = 0;
         }
 
-        if (4 < idx)
-            idx = 4;
+        if (ARRAY_COUNT(info->neglect_death_rates) - 1 < idx)
+            idx = ARRAY_COUNT(info->neglect_death_rates) - 1;
 
         if (rand() % 100 < info->neglect_death_rates[idx])
             next_life_state = LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT;
@@ -242,7 +235,7 @@ void Livestock::DayUpdate(LivestockDayUpdateInfo const * info)
     if (next_life_state == LIVESTOCK_LIFE_STATE_ALIVE)
     {
         LivestockDayUpdateInfo::AgeDeathRateEntry const * it = info->natural_death_rates;
-        LivestockDayUpdateInfo::AgeDeathRateEntry const * end = info->natural_death_rates + 4;
+        LivestockDayUpdateInfo::AgeDeathRateEntry const * end = info->natural_death_rates + ARRAY_COUNT(info->natural_death_rates);
 
         u32 age = GetAge();
 
