@@ -1460,6 +1460,7 @@ const char gText_TV_F314MGrandPrix_Race11_ResultsPart02[] =
     "\r\n"
     "And there you have it.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_F314MGrandPrix_Race12_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -1524,6 +1525,7 @@ const char gText_TV_F314MGrandPrix_Race12_PreviewPart02[] =
     "That's all for today. The\r\n"
     "second match will be\r\n"
     "tomorrow.{Press}";
+#endif
 
 const char gText_TV_F314MGrandPrix_Race12_ResultsPart01[] =
     "The results of the second\r\n"
@@ -1596,6 +1598,7 @@ const char gText_TV_F314MGrandPrix_Race12_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_F314MGrandPrix_Race13_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -1628,6 +1631,7 @@ const char gText_TV_F314MGrandPrix_Race13_PreviewPart01[] =
     "That's all for today. The\r\n"
     "third match will be the day\r\n"
     "after tomorrow.{Press}";
+#endif
 
 const char gText_TV_F314MGrandPrix_Race13_PreviewPart02[] =
     "Racers in the F-3.14 MGP\r\n"
@@ -1841,6 +1845,7 @@ const char gText_TV_F314MGrandPrix_Race14_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_F314MGrandPrix_Race15_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -1872,6 +1877,7 @@ const char gText_TV_F314MGrandPrix_Race15_PreviewPart01[] =
     "That's all for today. The\r\n"
     "fifth match will be the\r\n"
     "day after tomorrow.{Press}";
+#endif
 
 const char gText_TV_F314MGrandPrix_Race15_ResultsPart01[] =
     "The results of the fifth\r\n"
@@ -2383,6 +2389,7 @@ const char gText_TV_F314MGrandPrix_Race19_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_F314MGrandPrix_Race20_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -2418,6 +2425,7 @@ const char gText_TV_F314MGrandPrix_Race20_PreviewPart01[] =
     "That's all for today. The\r\n"
     "final match will be the day\r\n"
     "after tomorrow.{Press}";
+#endif
 
 const char gText_TV_F314MGrandPrix_Race20_PreviewPart02[] =
     "Racers in the F-3.14 MGP\r\n"
@@ -2622,6 +2630,7 @@ const char gText_TV_F314MGrandPrix_Race21_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_F314MGrandPrix_Race22_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -2654,6 +2663,7 @@ const char gText_TV_F314MGrandPrix_Race22_PreviewPart01[] =
     "That's all for today. The\r\n"
     "second match will be the day\r\n"
     "after tomorrow.{Press}";
+#endif
 
 const char gText_TV_F314MGrandPrix_Race22_PreviewPart02[] =
     "Racers in the F-3.14 MGP\r\n"
@@ -3307,6 +3317,7 @@ const char gText_TV_F314MGrandPrix_Race27_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_F314MGrandPrix_Race28_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -3342,6 +3353,7 @@ const char gText_TV_F314MGrandPrix_Race28_PreviewPart01[] =
     "That's all for today. The\r\n"
     "eighth match will be the day\r\n"
     "after tomorrow.{Press}";
+#endif
 
 const char gText_TV_F314MGrandPrix_Race28_PreviewPart02[] =
     "Racers in the F-3.14 MGP\r\n"
@@ -3569,6 +3581,7 @@ const char gText_TV_F314MGrandPrix_Race30_PreviewPart01[] =
     "final match will be the day\r\n"
     "after tomorrow.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_F314MGrandPrix_Race30_PreviewPart02[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -3604,6 +3617,7 @@ const char gText_TV_F314MGrandPrix_Race30_PreviewPart02[] =
     "That's all for today. The\r\n"
     "final match will be the day\r\n"
     "after tomorrow.{Press}";
+#endif
 
 const char gText_TV_F314MGrandPrix_Race30_ResultsPart01[] =
     "The results of the final\r\n"

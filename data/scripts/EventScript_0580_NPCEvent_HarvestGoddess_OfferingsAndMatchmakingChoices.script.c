@@ -1280,7 +1280,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     }
                     else
                     {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         var_0 = Show2TalkChoices(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasRomanticInterest, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasNoRomanticInterest);
 #elif defined(REGION_US)
                         var_0 = Show2TalkChoices(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Yes, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_No);
@@ -1366,7 +1366,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             SetPlayerHeldFood(ITEM_FOOD_RELAX_TEA_LEAVES);
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_KaiAlreadyMarriedAlternativeRewardFarewell);
@@ -1481,7 +1481,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     SetPlayerHeldFood(ITEM_FOOD_WHITE_GRASS);
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WhiteGrassRewardFarewell);
 #elif defined(REGION_US)
                     ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime);

@@ -182,13 +182,13 @@ void EventScript_0788_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
             SetTalkNameplateCharacter(ENTITY_CARTER);
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterThanksPlayerForKeepingSecret);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretCarterReturnsToMushrooms);
 #endif
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretBackDoorReminder);
@@ -213,13 +213,13 @@ void EventScript_0788_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
             SetTalkNameplateCharacter(ENTITY_CARTER);
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAcceptsPlayersRefusalToKeepSecret);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretCarterReturnsToMushrooms);
 #endif
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretBackDoorReminder);

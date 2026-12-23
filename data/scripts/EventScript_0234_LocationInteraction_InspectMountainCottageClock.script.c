@@ -68,7 +68,7 @@ void EventScript_0234_LocationInteraction_InspectMountainCottageClock(void)
         {
             if (VarGet(VAR_MINUTE) < 10)
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_MorningTimeZeroPaddedMinutes);
 #elif defined(REGION_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedZeroPaddedMinutes);
@@ -76,7 +76,7 @@ void EventScript_0234_LocationInteraction_InspectMountainCottageClock(void)
             }
             else
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_MorningTimeMinutes);
 #elif defined(REGION_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedMinutes);
@@ -92,7 +92,7 @@ void EventScript_0234_LocationInteraction_InspectMountainCottageClock(void)
         {
             if (VarGet(VAR_MINUTE) < 10)
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedZeroPaddedMinutes);
 #elif defined(REGION_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeZeroPaddedMinutes);
@@ -100,7 +100,7 @@ void EventScript_0234_LocationInteraction_InspectMountainCottageClock(void)
             }
             else
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedMinutes);
 #elif defined(REGION_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeMinutes);

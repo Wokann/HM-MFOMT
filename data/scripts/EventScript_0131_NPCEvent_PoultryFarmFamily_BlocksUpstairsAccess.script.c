@@ -83,7 +83,7 @@ void EventScript_0131_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             }
                             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                             SetTalkNameplateCharacter(ENTITY_RICK);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysDoNotGoUpstairs);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
@@ -95,7 +95,7 @@ void EventScript_0131_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_LILLIA);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysDoNotGoUpstairs);
 #elif defined(REGION_US)
                                 ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
@@ -105,7 +105,7 @@ void EventScript_0131_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_POPURI);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_PopuriSaysDoNotGoUpstairs);
 #elif defined(REGION_US)
                                 ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);

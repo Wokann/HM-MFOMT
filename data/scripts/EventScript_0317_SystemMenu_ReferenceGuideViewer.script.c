@@ -141,11 +141,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                             if (var_1 == 3)
                             {
                                 SetTalkNameplateText(gText_SystemMenu_ReferenceGuideViewer_Letters_Page04Of28);
-#if defined(REGION_JP)
                                 var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFormal, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFriendly, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKaiAndPopuri);
-#elif defined(REGION_US)
-                                var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFormal, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFriendly, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKai, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKaiAndPopuri);
-#endif
                                 switch (var_0)
                                 {
                                     case CHOICE_OPTION_1:
@@ -225,10 +221,10 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                     if (var_1 == 5)
                                     {
                                         SetTalkNameplateText(gText_SystemMenu_ReferenceGuideViewer_Letters_Page06Of28);
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
                                         var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearBasilAndAnna, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMayAndBarley, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearThomasAndHarris);
-#elif defined(REGION_US)
-                                        var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearCarter, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearBasilAndAnna, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMayAndBarley, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearThomasAndHarris);
+#elif defined(UNIFY_REGIONS) || defined(REGION_US)
+                                        var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_2, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearBasilAndAnna, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMayAndBarley, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearThomasAndHarris);
 #endif
                                         switch (var_0)
                                         {
@@ -269,11 +265,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                         if (var_1 == 6)
                                         {
                                             SetTalkNameplateText(gText_SystemMenu_ReferenceGuideViewer_Letters_Page07Of28);
-#if defined(REGION_JP)
                                             var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearThomasAndHarris, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMannaAndDuke, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearHarvestSprites);
-#elif defined(REGION_US)
-                                            var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearThomasAndHarris, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMannaAndDuke, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearEllen, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearHarvestSprites);
-#endif
                                             switch (var_0)
                                             {
                                                 case CHOICE_OPTION_1:
@@ -313,10 +305,10 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                             if (var_1 == 7)
                                             {
                                                 SetTalkNameplateText(gText_SystemMenu_ReferenceGuideViewer_Letters_Page08Of28);
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
                                                 var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPopuri, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearAnn, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE);
-#elif defined(REGION_US)
-                                                var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPopuri, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearAnn, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKaren, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearElli);
+#elif defined(UNIFY_REGIONS) || defined(REGION_US)
+                                                var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPopuri, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearAnn, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_3, gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE_2);
 #endif
                                                 switch (var_0)
                                                 {
@@ -397,10 +389,10 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                                     if (var_1 == 9)
                                                     {
                                                         SetTalkNameplateText(gText_SystemMenu_ReferenceGuideViewer_Letters_Page10Of28);
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
                                                         var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayElli, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayMary, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa);
-#elif defined(REGION_US)
-                                                        var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayKaren, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayElli, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayMary, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayKai);
+#elif defined(UNIFY_REGIONS) || defined(REGION_US)
+                                                        var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayElli, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayMary, gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa_2);
 #endif
                                                         switch (var_0)
                                                         {
@@ -1903,7 +1895,7 @@ void EventScript_0317_SystemMenu_ReferenceGuideViewer(void)
                                                                                         if (var_1 == 18)
                                                                                         {
                                                                                             SetTalkNameplateText(gText_SystemMenu_ReferenceGuideViewer_Books_Page19Of20);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                                             var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_PhoneVansShop, gText_SystemMenu_ReferenceGuideViewer_Menu_RecordPlayer, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_Bath, gText_SystemMenu_ReferenceGuideViewer_Menu_Vase);
 #elif defined(REGION_US)
                                                                                             var_0 = Show6TalkChoices(gText_SystemMenu_ReferenceGuideViewer_PreviousPage, gText_SystemMenu_ReferenceGuideViewer_Menu_Van, gText_SystemMenu_ReferenceGuideViewer_Menu_RecordPlayer, gText_SystemMenu_ReferenceGuideViewer_NextPage, gText_SystemMenu_ReferenceGuideViewer_Menu_Bath, gText_SystemMenu_ReferenceGuideViewer_Menu_Vase);

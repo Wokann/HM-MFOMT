@@ -58,8 +58,16 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFormal[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFriendly[] =
     " GR_Gray2";
 
-const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKai[] =
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa[] =
     "GR_Kai";
+
+#ifdef UNIFY_REGIONS
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_2[] =
+    "GR_Carter";
+
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_3[] =
+    "GR_Karen";
+#endif
 
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKaiAndPopuri[] =
     "GR_Kai&Ppr";
@@ -82,8 +90,10 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearDougToAnnAndPlayer[
 const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page06Of28[] =
     "　６／２８";
 
-const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearCarter[] =
+#ifndef UNIFY_REGIONS
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_2[] =
     "GR_Carter";
+#endif
 
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearBasilAndAnna[] =
     "GR_Bsl&Anna";
@@ -100,8 +110,13 @@ const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page07Of28[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMannaAndDuke[] =
     "GR_Mnna&Duke";
 
-const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearEllen[] =
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE[] =
     "GR_Ellen";
+
+#ifdef UNIFY_REGIONS
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE_2[] =
+    "GR_Elli";
+#endif
 
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearHarvestSprites[] =
     "GR_H.S.";
@@ -115,11 +130,13 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPopuri[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearAnn[] =
     "GR_Ann";
 
-const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKaren[] =
+#ifndef UNIFY_REGIONS
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_3[] =
     "GR_Karen";
 
-const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearElli[] =
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE_2[] =
     "GR_Elli";
+#endif
 
 const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page09Of28[] =
     "　９／２８";
@@ -139,8 +156,13 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayAnn[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page10Of28[] =
     "１０／２８";
 
-const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayKaren[] =
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa[] =
     " BD_Karen";
+
+#ifdef UNIFY_REGIONS
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa_2[] =
+    "BD_Kai";
+#endif
 
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayElli[] =
     "BD_Elli";
@@ -148,8 +170,10 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayElli[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayMary[] =
     "BD_Mary";
 
-const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayKai[] =
+#ifndef UNIFY_REGIONS
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa_2[] =
     "BD_Kai";
+#endif
 
 const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page11Of28[] =
     "１１／２８";
@@ -684,6 +708,11 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_PhoneWonsShop[] =
 
 const char gText_SystemMenu_ReferenceGuideViewer_Books_Page19Of20[] =
     "１９／２０";
+
+#ifdef UNIFY_REGIONS
+const char gText_SystemMenu_ReferenceGuideViewer_Menu_PhoneVansShop[] =
+    "Van";
+#endif
 
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_RecordPlayer[] =
     "Records";

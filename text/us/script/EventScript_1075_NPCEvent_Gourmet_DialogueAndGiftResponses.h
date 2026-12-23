@@ -8,10 +8,22 @@ const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_BirthdayGiftResponse[
     "Thank you very much.\r\n"
     "{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_FavoriteGiftResponse[] =
+    "Looks delicious.\r\n"
+    "Thank you very much.\r\n"
+    "{Press}";
+
+const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_LikedGiftResponse[] =
+    "Looks delicious.\r\n"
+    "Thank you very much.\r\n"
+    "{Press}";
+#else
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_FavoriteOrLikedGiftResponse[] =
     "Looks delicious.\r\n"
     "Thank you very much.\r\n"
     "{Press}";
+#endif
 
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_NeutralGiftResponse[] =
     "I can cook many dishes\r\n"

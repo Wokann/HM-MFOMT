@@ -8,6 +8,21 @@ const char gText_MinigameEvent_Won_AppleShuffle_WonIntroducesChallengeOnFirstPla
 const char gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesLeftApple[] =
     "The one on the left is:{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameLeftOrCenter[] =
+    "The Super Ultra Great\r\n"
+    "Delicious Wonderful\r\n"
+    "Apple{Press}";
+
+const char gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameLeftOrCenter[] =
+    "The Hyper Miracle Sweet\r\n"
+    "Gorgeous Beautiful\r\n"
+    "Apple{Press}";
+
+const char gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameLeftOrCenter[] =
+    "The Angel Eternal Pure\r\n"
+    "Fresh Elegant Apple.{Press}";
+#else
 const char gText_MinigameEvent_Won_AppleShuffle_SharedSuperAppleNameAnyPosition[] =
     "The Super Ultra Great\r\n"
     "Delicious Wonderful\r\n"
@@ -21,12 +36,29 @@ const char gText_MinigameEvent_Won_AppleShuffle_SharedHyperAppleNameAnyPosition[
 const char gText_MinigameEvent_Won_AppleShuffle_SharedAngelAppleNameAnyPosition[] =
     "The Angel Eternal Pure\r\n"
     "Fresh Elegant Apple.{Press}";
+#endif
 
 const char gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesCenterApple[] =
     "The one in the middle is:{Press}";
 
 const char gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesRightApple[] =
     "The one on the right is:{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameRight[] =
+    "The Super Ultra Great\r\n"
+    "Delicious Wonderful\r\n"
+    "Apple{Press}";
+
+const char gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameRight[] =
+    "The Hyper Miracle Sweet\r\n"
+    "Gorgeous Beautiful\r\n"
+    "Apple{Press}";
+
+const char gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameRight[] =
+    "The Angel Eternal Pure\r\n"
+    "Fresh Elegant Apple.{Press}";
+#endif
 
 const char gText_MinigameEvent_Won_AppleShuffle_WonAnnouncesShuffleAndTrackingChallenge[] =
     "I will shuffle these\r\n"

@@ -23,7 +23,7 @@ void EventScript_1173_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna(void
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
         ShowSlowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingToBetOnYou);
 #elif defined(REGION_US)
         ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingToBetOnYou);

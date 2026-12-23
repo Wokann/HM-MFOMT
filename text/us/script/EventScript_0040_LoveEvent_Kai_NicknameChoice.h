@@ -19,6 +19,13 @@ const char gText_LoveEvent_Kai_Nickname_ChoiceCustomNickname[] =
 const char gText_LoveEvent_Kai_Nickname_PlayerNameNicknameValue[] =
     "{Player}";
 
+#ifdef UNIFY_REGIONS
+const char gText_LoveEvent_Kai_Nickname_KaiConfirmsPlayerNameNickname[] =
+    "Okay, that's it then!\r\n"
+    "I love you,\r\n"
+    "{NickName}{Press}";
+#endif
+
 const char gText_LoveEvent_Kai_Nickname_KaiConfirmsSelectedNickname[] =
     "Okay, that's it then!\r\n"
     "I love you,\r\n"

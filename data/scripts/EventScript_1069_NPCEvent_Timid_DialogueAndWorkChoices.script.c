@@ -679,7 +679,7 @@ void EventScript_1069_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                 if (GetNpcFriendship(ENTITY_TIMID) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause);
 #elif defined(REGION_US)
                                     ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause_2);
@@ -712,7 +712,7 @@ void EventScript_1069_NPCEvent_Timid_DialogueAndWorkChoices(void)
                     ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_InteractionPrompt);
                     CloseTalkWindow();
                     OpenTalkWindow();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     var_3 = Show3TalkChoices(gText_NPCEvent_Timid_DialogueAndWorkChoices_RequestHelpChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_PlayMinigameChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestChoice);
 #elif defined(REGION_US)
                     var_3 = Show3TalkChoices(gText_NPCEvent_Timid_DialogueAndWorkChoices_RequestHelpChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_PlayMinigameChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice);
@@ -747,7 +747,7 @@ void EventScript_1069_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                     ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_TaskSelectionPrompt);
                                     CloseTalkWindow();
                                     OpenTalkWindow();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     var_3 = Show4TalkChoices(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_ExitTaskSelectionChoice);
 #elif defined(REGION_US)
                                     var_3 = Show4TalkChoices(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice);
@@ -812,7 +812,7 @@ void EventScript_1069_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             break;
                                         case CHOICE_OPTION_3:
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareDurationPrompt);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestDurationPrompt);
@@ -878,7 +878,7 @@ void EventScript_1069_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                     ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_MinigameSelectionPrompt);
                                     CloseTalkWindow();
                                     OpenTalkWindow();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     var_3 = Show4TalkChoices(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_ExitTaskSelectionChoice);
 #elif defined(REGION_US)
                                     var_3 = Show4TalkChoices(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice);
@@ -973,7 +973,7 @@ void EventScript_1069_NPCEvent_Timid_DialogueAndWorkChoices(void)
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
                             SetTalkNameplateCharacter(ENTITY_TIMID);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_DeclineTaskOrNoRequestResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestResponse);

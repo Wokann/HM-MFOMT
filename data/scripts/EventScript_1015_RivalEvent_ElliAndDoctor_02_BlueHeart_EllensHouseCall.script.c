@@ -122,7 +122,7 @@ void EventScript_1015_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall(void
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ELLEN);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctor);
 #elif defined(REGION_US)
     ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctor_2);

@@ -24,8 +24,14 @@ const char gText_LoveEvent_Rick_Nickname_RickConfirmsSelectedNickname[] =
     "I love you, {NickName}\r\n"
     "How does that sound?{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_LoveEvent_Rick_Nickname_RickConfirmsChickyNickname[] =
+    "I love you, {NickName}\r\n"
+    "How does that sound?{Press}";
+#else
 const char gText_LoveEvent_Rick_Nickname_HiddenJapaneseHoneyNicknameValue[] =
     "ハニー";
+#endif
 
 const char gText_LoveEvent_Rick_Nickname_RickRequestsAnotherNickname[] =
     "What?\r\n"

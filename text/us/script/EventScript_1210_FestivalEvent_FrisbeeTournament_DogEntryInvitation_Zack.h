@@ -1,8 +1,16 @@
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyFestivalAnnouncement[] =
+    "Tomorrow is Beach Day, \r\n"
+    "you know. {Press}\p"
+    "I came to invite you and\r\n"
+    "your dog. {Press}\p";
+#else
 const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_SharedPuppyAnnouncementOrAdultDogEntryInvitation[] =
     "Tomorrow is Beach Day, \r\n"
     "you know. {Press}\p"
     "I came to invite you and\r\n"
     "your dog. {Press}\p";
+#endif
 
 const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyIneligibleExplanation[] =
     "Oh, your dog is still\r\n"
@@ -12,6 +20,14 @@ const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyIn
     "If you have the time, come\r\n"
     "to the Beach tomorrow at\r\n"
     "10 AM anyway. Bye now.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDogEntryInvitation[] =
+    "Tomorrow is Beach Day, \r\n"
+    "you know. {Press}\p"
+    "I came to invite you and\r\n"
+    "your dog. {Press}\p";
+#endif
 
 const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceEnterDog[] =
     "We'll compete!";

@@ -387,7 +387,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_OrderReadyForPickup);
                                                 break;
                                             case BLACKSMITH_PRODUCT_CATEGORY_MAKER:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_OrderCompletionNotice);
 #elif defined(REGION_US)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_OrderReadyForPickup);
@@ -418,7 +418,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_OrderReadyButRucksackFull);
                                                 break;
                                             case BLACKSMITH_PRODUCT_CATEGORY_ACCESSORY:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_FinishedOrderHeldUntilRucksackHasSpace);
 #elif defined(REGION_US)
                                                 ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_OrderReadyButRucksackFull);
@@ -864,7 +864,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                             ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_DuskStopWorking);
                                             break;
                                         case 1:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NightMirrorGreeting);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_EveningMirrorGreeting);
@@ -877,7 +877,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                     switch (RandomIntInclusive(0, 1))
                                     {
                                         case 0:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NightStopWorking);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_DuskStopWorking);
@@ -911,7 +911,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                         ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_ICantGoAnywhereInA);
                         break;
                     case 1:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_VeryWindyIsMyHouseGoing);
 #elif defined(REGION_US)
                         ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_ItsVeryWindyIsMyHouse);

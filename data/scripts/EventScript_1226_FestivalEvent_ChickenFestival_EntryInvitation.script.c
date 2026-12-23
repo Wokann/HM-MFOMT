@@ -69,7 +69,7 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
             }
             else
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailableMarriedToRick);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable);
@@ -86,7 +86,7 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
                 }
                 else
                 {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPromptMarriedToRick);
 #elif defined(REGION_US)
                     ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt);
@@ -151,7 +151,7 @@ void EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation(void)
                 }
                 else
                 {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthyMarriedToRick);
 #elif defined(REGION_US)
                     ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthy);

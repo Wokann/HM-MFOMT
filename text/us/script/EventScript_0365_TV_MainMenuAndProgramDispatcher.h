@@ -52,10 +52,22 @@ const char gText_TV_MainMenuAndProgramDispatcher_LateNightRareSignalInterference
     "----------------------------\r\n"
     "---------------for----------{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_TV_MainMenuAndProgramDispatcher_LateNightCommonSignalInterferenceA[] =
+    "----------------------------\r\n"
+    "----------------------------\r\n"
+    "----------------------------{Press}";
+
+const char gText_TV_MainMenuAndProgramDispatcher_LateNightCommonSignalInterferenceB[] =
+    "----------------------------\r\n"
+    "----------------------------\r\n"
+    "----------------------------{Press}";
+#else
 const char gText_TV_MainMenuAndProgramDispatcher_Shared_LateNightCommonSignalInterferenceAAndB[] =
     "----------------------------\r\n"
     "----------------------------\r\n"
     "----------------------------{Press}";
+#endif
 
 const char gText_TV_MainMenuAndProgramDispatcher_JapaneseMyDearPrincessEpisodeTitle[] =
 #ifdef BUGFIX
@@ -91,11 +103,13 @@ const char gText_TV_MainMenuAndProgramDispatcher_Winter[] =
 const char gText_TV_MainMenuAndProgramDispatcher_FishingHourEpisodeTitle[] =
     "The Fishing Hour Ep. {Var2}{Var1}";
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceWatchTV[] =
     "Watch TV";
 
 const char gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceTurnOffTV[] =
     "Turn Off TV";
+#endif
 
 const char gText_TV_MainMenuAndProgramDispatcher_Stew[] =
     "Stew";

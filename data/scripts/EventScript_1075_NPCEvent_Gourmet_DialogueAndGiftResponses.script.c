@@ -379,7 +379,7 @@ void EventScript_1075_NPCEvent_Gourmet_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_GOURMET_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         ShowTalkMessage(gText_NPCEvent_Gourmet_DialogueAndGiftResponses_FavoriteGiftResponse);
 #elif defined(REGION_US)
                         ShowTalkMessage(gText_NPCEvent_Gourmet_DialogueAndGiftResponses_FavoriteOrLikedGiftResponse);
@@ -387,7 +387,7 @@ void EventScript_1075_NPCEvent_Gourmet_DialogueAndGiftResponses(void)
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_GOURMET_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         ShowTalkMessage(gText_NPCEvent_Gourmet_DialogueAndGiftResponses_LikedGiftResponse);
 #elif defined(REGION_US)
                         ShowTalkMessage(gText_NPCEvent_Gourmet_DialogueAndGiftResponses_FavoriteOrLikedGiftResponse);

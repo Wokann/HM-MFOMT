@@ -41,7 +41,7 @@ void EventScript_0031_LoveEvent_Rick_NicknameChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
             SetTalkNameplateCharacter(ENTITY_RICK);
             ShowTalkHeartIndicator(ENTITY_RICK);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_LoveEvent_Rick_Nickname_RickConfirmsChickyNickname);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_LoveEvent_Rick_Nickname_RickConfirmsSelectedNickname);

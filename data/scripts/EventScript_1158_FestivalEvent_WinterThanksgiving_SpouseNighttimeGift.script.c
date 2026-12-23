@@ -245,7 +245,7 @@ void EventScript_1158_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift(void)
                     {
                         MarkNpcSpokenTo(ENTITY_DOCTOR);
                         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_DoctorRustling);
 #elif defined(REGION_US)
                         ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GrayRustling);
@@ -354,7 +354,7 @@ void EventScript_1158_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift(void)
                                 {
                                     MarkNpcSpokenTo(ENTITY_GOURMET);
                                     SetTalkNameplateCharacter(ENTITY_GOURMET);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetFindsPlayerSleeping);
 #elif defined(REGION_US)
                                     ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonFindsPlayerSleeping);

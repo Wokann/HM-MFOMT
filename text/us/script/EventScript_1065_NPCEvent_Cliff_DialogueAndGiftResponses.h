@@ -528,6 +528,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrI
     "I have to work for my own\r\n"
     "future!{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries_2[] =
     "Ann always brings me\r\n"
     "some snacks.\r\n"
@@ -537,6 +538,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrI
     "I'll work hard!\r\n"
     "I'm determined to work\r\n"
     "for my future!{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedPlayerMarriedOtherCandidateFirstConversation[] =
     "Hi, {Player}.\r\n"
@@ -690,9 +692,16 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_AfterRivalEvent03Repeat
     "that's all... There is no\r\n"
     "special meaning...{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedOtherFallbackFirstConversation_ReflectsOnLifeInTown[] =
+    "I'm thinking about how\r\n"
+    "to live my life here...\r\n"
+    "{Press}";
+#else
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceNorthTownInnOrChurchFirstConversation_ReflectsOnLifeInTown[] =
     "Hi, {Player}.\r\n"
     "What are you doing here?{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthFirstConversation[] =
     "Since {Baby} was\r\n"
@@ -701,10 +710,17 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchAfter
     "I was born to be with you\r\n"
     "and {Baby}.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthRepeatConversation[] =
+    "I'm grateful for everyone\r\n"
+    "in this town, especially\r\n"
+    "you, {NickName}!{Press}";
+#else
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchSharedAfterChildbirthOrYellowPlusRepeatConversation[] =
     "I'm grateful for everyone\r\n"
     "in this town, especially\r\n"
     "you, {NickName}!{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchBelowYellowHeartFirstConversation[] =
     "Mr. Carter's been nice\r\n"
@@ -718,6 +734,13 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchYello
     "I'd wondered the meaning\r\n"
     "of my life until I met\r\n"
     "you, {Player}.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchYellowOrHigherHeartRepeatConversation[] =
+    "I'm grateful for everyone\r\n"
+    "in this town, especially\r\n"
+    "you, {NickName}!{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseChurchFirstConversation[] =
     "I used to come here to\r\n"
@@ -845,6 +868,11 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarBl
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarBlackHeartRepeatConversation[] =
     "Do you need something?{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarPurpleHeartFirstConversation[] =
+    "Hi, {Player}.{Press}";
+#endif
+
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarPurpleHeartRepeatConversation[] =
     "There are many barrels\r\n"
     "of wine here.{Press}";
@@ -922,9 +950,11 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SharedRivalSpouseOrPlay
     "I never get tired of their\r\n"
     "food. Just like my mom's.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceInn1FFirstConversation[] =
     "Hi, {Player}.\r\n"
     "What's the matter?{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedInn1FBelowYellowHeartFirstConversation[] =
     "I'm having a dinner with\r\n"
@@ -1027,12 +1057,22 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonGreen
     "I'm going home now.\r\n"
     "How about you?{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrRedHeartFirstConversation[] =
+    "I'm going home now.{Press}";
+#else
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrangeOrRedHeartFirstConversation[] =
     "I'm going home now.{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowHeartRepeatConversation[] =
     "Come home early,\r\n"
     "{NickName}.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonOrangeHeartFirstConversation[] =
+    "I'm going home now.{Press}";
+#endif
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonOrangeHeartRepeatConversation[] =
     "You came to pick me up?\r\n"

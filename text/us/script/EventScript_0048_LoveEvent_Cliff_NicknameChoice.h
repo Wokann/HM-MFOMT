@@ -24,8 +24,18 @@ const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsSelectedNickname[] =
     "Okay, then.\r\n"
     "I love you, {NickName}{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsFruityNickname[] =
+    "Okay, then.\r\n"
+    "I love you, {NickName}{Press}";
+
+const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsHoneyNickname[] =
+    "Okay, then.\r\n"
+    "I love you, {NickName}{Press}";
+#else
 const char gText_LoveEvent_Cliff_Nickname_HiddenJapaneseHoneyNicknameValue[] =
     "ハニー";
+#endif
 
 const char gText_LoveEvent_Cliff_Nickname_CliffRequestsAnotherNickname[] =
     "So? What do you\r\n"

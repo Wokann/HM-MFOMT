@@ -8,10 +8,22 @@ const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KaiDinnerBe
     "Festival.\r\n"
     "Let's celebrate.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffDinnerBeforeChildCanWalk[] =
+    "It's the Starry Night\r\n"
+    "Festival, so I cooked\r\n"
+    "for us. Let's celebrate.{Press}";
+
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GrayDinnerBeforeChildCanWalk[] =
+    "It's the Starry Night\r\n"
+    "Festival, so I cooked\r\n"
+    "for us. Let's celebrate.{Press}";
+#else
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffAndGrayDinnerBeforeChildCanWalk[] =
     "It's the Starry Night\r\n"
     "Festival, so I cooked\r\n"
     "for us. Let's celebrate.{Press}";
+#endif
 
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_DoctorDinnerBeforeChildCanWalk[] =
     "I cooked for us tonight.{Press}\p"
@@ -30,12 +42,21 @@ const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonDinnerBe
     "Festival.\r\n"
     "Eat, eat.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerBeforeChildCanWalk[] =
+    "It's the Starry Night\r\n"
+    "Festival, so I cooked a\r\n"
+    "feast for us.{Press}\p"
+    "Let's start eating right\r\n"
+    "away.{Press}";
+#else
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerBeforeAndAfterChildCanWalk[] =
     "It's the Starry Night\r\n"
     "Festival, so I cooked a\r\n"
     "feast for us.{Press}\p"
     "Let's start eating right\r\n"
     "away.{Press}";
+#endif
 
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_RickDinnerWithWalkingChild[] =
     "It's the Starry Night\r\n"
@@ -48,16 +69,45 @@ const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KaiDinnerWi
     "cook all these?{Press}\p"
     "Yeah! Let's eat!{Press}";
 
-const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffGrayDoctorDinnerWithWalkingChild[] =
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffDinnerWithWalkingChild[] =
     "I cooked a feast for us\r\n"
     "tonight.{Press}\p"
     "Let's celebrate the Starry\r\n"
     "Night Festival.{Press}";
 
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GrayDinnerWithWalkingChild[] =
+    "I cooked a feast for us\r\n"
+    "tonight.{Press}\p"
+    "Let's celebrate the Starry\r\n"
+    "Night Festival.{Press}";
+
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_DoctorDinnerWithWalkingChild[] =
+    "I cooked a feast for us\r\n"
+    "tonight.{Press}\p"
+    "Let's celebrate the Starry\r\n"
+    "Night Festival.{Press}";
+#else
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffGrayDoctorDinnerWithWalkingChild[] =
+    "I cooked a feast for us\r\n"
+    "tonight.{Press}\p"
+    "Let's celebrate the Starry\r\n"
+    "Night Festival.{Press}";
+#endif
+
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonDinnerWithWalkingChild[] =
     "The Starry Night Festival.\r\n"
     "I cooked a feast.\r\n"
     "Let's eat together.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerWithWalkingChild[] =
+    "It's the Starry Night\r\n"
+    "Festival, so I cooked a\r\n"
+    "feast for us.{Press}\p"
+    "Let's start eating right\r\n"
+    "away.{Press}";
+#endif
 
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_Mama[] =
     "Mama!\r\n"
@@ -76,9 +126,15 @@ const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KaiSummitIn
     "Top of the hill is the\r\n"
     "best spot in town.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffSummitInvitation[] =
+    "Let's go watch the stars\r\n"
+    "on the hill.{Press}";
+#else
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffAndGourmetSummitInvitation[] =
     "Let's go watch the stars\r\n"
     "on the hill.{Press}";
+#endif
 
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GraySummitInvitation[] =
     "Top of the hill must be\r\n"
@@ -101,13 +157,33 @@ const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonSummitIn
     "Festival. Let's go to the\r\n"
     "hill to watch the stars.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetSummitInvitation[] =
+    "Let's go watch the stars\r\n"
+    "on the hill.{Press}";
+#endif
+
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KappaRingGift[] =
     "Here...\r\n"
     "Gift...{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonRingGift[] =
+    "And, this is for you.\r\n"
+    "Happy Starry Night.{Press}";
+
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetRingGift[] =
+    "And, this is for you.\r\n"
+    "Happy Starry Night.{Press}";
+
+const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_StandardSpouseRingGift[] =
+    "And, this is for you.\r\n"
+    "Happy Starry Night.{Press}";
+#else
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedWonGourmetAndStandardSpouseRingGift[] =
     "And, this is for you.\r\n"
     "Happy Starry Night.{Press}";
+#endif
 
 const char gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_RingObtained[] =
     "Got a ring.\r\n"

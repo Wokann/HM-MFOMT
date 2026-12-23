@@ -464,7 +464,7 @@ void EventScript_1096_NPCEvent_Gray_DialogueAndGiftResponses(void)
                         SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
                         if (VarGet(VAR_GRAY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_LikedOrNeutralGiftResponse);
@@ -549,7 +549,7 @@ void EventScript_1096_NPCEvent_Gray_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse);
@@ -1630,7 +1630,7 @@ void EventScript_1096_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_GRAY_SHY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithSingleBlackHeartFirstConversationGreeting);
 #elif defined(REGION_US)
                                                     ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedTownMorningBlackHeartFirstConversationGreeting);
@@ -1768,7 +1768,7 @@ void EventScript_1096_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_MarriedToMaryLibraryRepeatBlacksmithCommitment);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedMarriedToMaryTownOrLibraryRepeatBlacksmithCommitment);

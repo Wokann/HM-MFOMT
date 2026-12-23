@@ -102,12 +102,21 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGift
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponsePart3[] =
     "Never mind! Thanks!{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse[] =
+    "Oh! You're my favorite\r\n"
+    "customer! You're giving it\r\n"
+    "to me for free?{Press}\p"
+    "I can make lots of money.\r\n"
+    "...Oh, you're still here?{Press}";
+#else
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryOrCosmeticGiftResponse[] =
     "Oh! You're my favorite\r\n"
     "customer! You're giving it\r\n"
     "to me for free?{Press}\p"
     "I can make lots of money.\r\n"
     "...Oh, you're still here?{Press}";
+#endif
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse[] =
     "Oh, my!\r\n"
@@ -116,6 +125,15 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftR
     "Girls like this kind of\r\n"
     "things. I can sell it...\r\n"
     "Never mind! Thanks!{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse[] =
+    "Oh! You're my favorite\r\n"
+    "customer! You're giving it\r\n"
+    "to me for free?{Press}\p"
+    "I can make lots of money.\r\n"
+    "...Oh, you're still here?{Press}";
+#endif
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponsePart1[] =
     "{NickName}! That is!\r\n"
@@ -270,9 +288,15 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGree
     "Good morning.\r\n"
     "We don't talk lately.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation[] =
+    "{NickName}, what's\r\n"
+    "the matter?{Press}";
+#else
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSharedFarmhouseGreenHeartMorningRepeatOrSouthSideTownAboveGreenBelowYellowHeartFirstConversation[] =
     "{NickName}, what's\r\n"
     "the matter?{Press}";
+#endif
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation[] =
     "You're home...\r\n"
@@ -461,9 +485,19 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSharedMineral
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAtOrBelowGreenHeartRepeatConversation[] =
     "I'm going home now.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartFirstConversation[] =
+    "I'm so tired.\r\n"
+    "I'm going home.{Press}";
+
+const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartRepeatConversation[] =
+    "I'm so tired.\r\n"
+    "I'm going home.{Press}";
+#else
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartSharedFirstOrRepeatConversation[] =
     "I'm so tired.\r\n"
     "I'm going home.{Press}";
+#endif
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachYellowHeartFirstConversation[] =
     "{NickName}.\r\n"
@@ -513,6 +547,12 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTown
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAtOrBelowGreenHeartRepeatConversation[] =
     "Nothing?\r\n"
     "Go home then.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAboveGreenBelowYellowHeartFirstConversation[] =
+    "{NickName}, what's\r\n"
+    "the matter?{Press}";
+#endif
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAboveGreenBelowYellowHeartRepeatConversation[] =
     "You don't talk to me any\r\n"

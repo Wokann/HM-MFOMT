@@ -136,21 +136,21 @@ void EventScript_1324_FestivalEvent_MoonViewing_WithSelectedPartner(void)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_WithSelectedPartner_CliffAcceptsInvitation);
                     break;
                 case ENTITY_KAI:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_WithSelectedPartner_KaiAcceptsInvitation);
 #elif defined(REGION_US)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_WithSelectedPartner_SelectedPartnerAcceptsInvitation);
 #endif
                     break;
                 case ENTITY_GRAY:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_WithSelectedPartner_GrayAcceptsInvitation);
 #elif defined(REGION_US)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_WithSelectedPartner_SelectedPartnerAcceptsInvitation);
 #endif
                     break;
                 case ENTITY_DOCTOR:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_WithSelectedPartner_DoctorAcceptsInvitation);
 #elif defined(REGION_US)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_WithSelectedPartner_SelectedPartnerAcceptsInvitation);

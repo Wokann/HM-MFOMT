@@ -723,7 +723,7 @@ void EventScript_1066_NPCEvent_Zack_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_ZACK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                         ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipShipmentGreeting);
 #elif defined(REGION_US)
                                         ShowTalkMessage(gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting);

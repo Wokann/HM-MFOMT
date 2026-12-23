@@ -179,8 +179,13 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_RequestHelpChoice[] =
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_PlayMinigameChoice[] =
     "Play";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NoRequestChoice[] =
+    "Nothing";
+#else
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice[] =
     "Nothing";
+#endif
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptTaskStartsTomorrow[] =
     "I'll do my best, budum.{Press}";
@@ -200,6 +205,11 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_HarvestingTaskChoice[] =
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_AnimalCareTaskChoice[] =
     "Animals";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Chef_DialogueAndWorkChoices_ExitTaskSelectionChoice[] =
+    "Nothing";
+#endif
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_WateringDurationPrompt[] =
     "How long do you\r\n"
@@ -240,6 +250,11 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor3Days[]
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor1Week[] =
     "Okay. I'll harvest your\r\n"
     "crops for 1 week.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Chef_DialogueAndWorkChoices_AnimalCareDurationPrompt[] =
+    "For how long?{Press}";
+#endif
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptAnimalCareFor1Day[] =
     "Okay. I'll take care of\r\n"

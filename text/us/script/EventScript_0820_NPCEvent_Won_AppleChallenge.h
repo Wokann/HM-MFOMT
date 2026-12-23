@@ -30,9 +30,11 @@ const char gText_NPCEvent_Won_AppleChallenge_WonExpandsHMSGBName[] =
     "Miracle Sweet Gorgeous\r\n"
     "Beautiful Apple!{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberHMSGBName[] =
     "That one is hard to\r\n"
     "remember, too!{Press}";
+#endif
 
 const char gText_NPCEvent_Won_AppleChallenge_WonIntroducesAEPFEApple[] =
     "Finally, I have this.\r\n"
@@ -43,9 +45,11 @@ const char gText_NPCEvent_Won_AppleChallenge_WonExpandsAEPFEName[] =
     "Angel Eternal Pure\r\n"
     "Fresh Elegant Apple.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Won_AppleChallenge_WonPraisesAEPFEName[] =
     "See? Even the name is\r\n"
     "wonderful!{Press}";
+#endif
 
 const char gText_NPCEvent_Won_AppleChallenge_WonUrgesPlayerToTasteApple[] =
     "Of course, you have to eat\r\n"

@@ -458,7 +458,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                             break;
                         case HARVEST_SPRITE_INTERACTION_ACCESSORY:
                             SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryOrCosmeticGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryOrCosmeticGiftResponse_2);
@@ -714,7 +714,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_InteractionPrompt);
                     CloseTalkWindow();
                     OpenTalkWindow();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     var_3 = Show3TalkChoices(gText_NPCEvent_Bold_DialogueAndWorkChoices_RequestHelpChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_PlayMinigameChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_NoRequestChoice);
 #elif defined(REGION_US)
                     var_3 = Show3TalkChoices(gText_NPCEvent_Bold_DialogueAndWorkChoices_RequestHelpChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_PlayMinigameChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice);
@@ -749,7 +749,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_TaskSelectionPrompt);
                                     CloseTalkWindow();
                                     OpenTalkWindow();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     var_3 = Show4TalkChoices(gText_NPCEvent_Bold_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_ExitTaskSelectionChoice);
 #elif defined(REGION_US)
                                     var_3 = Show4TalkChoices(gText_NPCEvent_Bold_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice);
@@ -814,7 +814,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                                             break;
                                         case CHOICE_OPTION_3:
                                             SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AnimalCareDurationPrompt);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestDurationPrompt);
@@ -880,7 +880,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_MinigameSelectionPrompt);
                                     CloseTalkWindow();
                                     OpenTalkWindow();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     var_3 = Show4TalkChoices(gText_NPCEvent_Bold_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_ExitTaskSelectionChoice);
 #elif defined(REGION_US)
                                     var_3 = Show4TalkChoices(gText_NPCEvent_Bold_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Bold_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice);

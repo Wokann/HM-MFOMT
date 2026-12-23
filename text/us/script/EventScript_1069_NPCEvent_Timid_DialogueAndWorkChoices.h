@@ -127,8 +127,10 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151Plu
     "I'd be willing to do a \r\n"
     "favor for you, budum.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause_2[] =
     "............................{Press}";
+#endif
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationTiredFromWork[] =
     "...I'm tired of\r\n"
@@ -149,8 +151,13 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_RequestHelpChoice[] =
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_PlayMinigameChoice[] =
     "Play";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestChoice[] =
+    "Nothing";
+#else
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice[] =
     "Nothing";
+#endif
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptTaskStartsTomorrow[] =
     "I'll do my best, budum.{Press}";
@@ -170,6 +177,11 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingTaskChoice[] =
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareTaskChoice[] =
     "Animals";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Timid_DialogueAndWorkChoices_ExitTaskSelectionChoice[] =
+    "Nothing";
+#endif
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringDurationPrompt[] =
     "How long do you\r\n"
@@ -210,6 +222,11 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor3Days[
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor1Week[] =
     "Okay. I'll harvest your\r\n"
     "crops for 1 week.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareDurationPrompt[] =
+    "For how long?{Press}";
+#endif
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptAnimalCareFor1Day[] =
     "Okay. I'll take care of\r\n"
@@ -275,9 +292,11 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareMinigameLossCon
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_DeclineMinigame[] =
     "We're not playing a game?{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestResponse[] =
     "Really, budum?\r\n"
     "Is that so...?{Press}";
+#endif
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_DailyWorkAlreadyCompleted[] =
     "Today's work is done,\r\n"

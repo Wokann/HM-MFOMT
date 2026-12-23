@@ -120,7 +120,7 @@ void EventScript_0433_DebugEvent_PortraitExpressionViewer(void)
                 break;
             case 35:
                 SetTalkNameplateText(gText_DebugEvent_PortraitExpressionViewer_Kid);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 break;
 #endif
             case 36:
@@ -278,7 +278,7 @@ void EventScript_0433_DebugEvent_PortraitExpressionViewer(void)
                 {
                     case 0:
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         ShowTalkMessage(gText_DebugEvent_PortraitExpressionViewer_Normal);
 #elif defined(REGION_US)
                         ShowTalkMessage(gText_DebugEvent_PortraitExpressionViewer_Happy);

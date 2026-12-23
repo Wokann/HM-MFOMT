@@ -68,3 +68,9 @@ const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuThanksElli[] =
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorAsksPlayerToEscortStuHome[] =
     "Will you take Stu back to \r\n"
     "his house now, please? {Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ChoiceEscortStuHome[] =
+    "Will you take Stu back to \r\n"
+    "his house now, please? {Press}";
+#endif

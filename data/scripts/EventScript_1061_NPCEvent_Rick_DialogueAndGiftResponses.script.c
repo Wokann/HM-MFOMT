@@ -464,7 +464,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                         if (VarGet(VAR_RICK_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse);
@@ -1548,7 +1548,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseAwayFromFarmhousePregnancyFirstConversation);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHousePregnancyFirstConversation);
@@ -1572,7 +1572,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseAwayFromFarmhouseAfterChildbirthRepeatConversation);
 #elif defined(REGION_US)
                                                 ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseAfterChildbirthRepeatConversation);
@@ -1616,7 +1616,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                             ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseYellowHeartFirstConversation);
 #elif defined(REGION_US)
                                                             ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseAwayFromFarmhouseYellowHeartFirstConversation);
@@ -1635,7 +1635,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                 ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseOrangeHeartFirstConversation);
 #elif defined(REGION_US)
                                                                 ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseAwayFromFarmhouseOrangeHeartFirstConversation);
@@ -1659,7 +1659,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseRedHeartRepeatConversation);
 #elif defined(REGION_US)
                                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseAwayFromFarmhouseRedHeartRepeatConversation);
@@ -1758,7 +1758,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                 ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRealizesKarenIsImportantToHim);
 #elif defined(REGION_US)
                                                                 ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRealizesKarenIsImportantToHimAtPoultryFarmHouse);
@@ -1767,7 +1767,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                 ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToKeepFeelingsForKarenSecret);
 #elif defined(REGION_US)
                                                                 ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToKeepFeelingsForKarenSecretAtPoultryFarmHouse);
@@ -1781,7 +1781,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                                 if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuiet);
 #elif defined(REGION_US)
                                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuietAtPoultryFarmHouse);
@@ -1790,7 +1790,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderstandsHim);
 #elif defined(REGION_US)
                                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderstandsHimAtPoultryFarmHouse);
@@ -1822,7 +1822,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuiet);
 #elif defined(REGION_US)
                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuietAtPoultryFarmHouse);
@@ -1831,7 +1831,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderstandsHim);
 #elif defined(REGION_US)
                                                     ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderstandsHimAtPoultryFarmHouse);
@@ -1850,7 +1850,7 @@ void EventScript_1061_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                         ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerFiancePoultryFarmHouseRepeatConversation);
 #elif defined(REGION_US)
                                                         ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerFianceAwayFromFarmhouseRepeatConversation);

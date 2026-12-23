@@ -470,7 +470,7 @@ void EventScript_1086_NPCEvent_Won_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryOrCosmeticGiftResponse);
@@ -485,7 +485,7 @@ void EventScript_1086_NPCEvent_Won_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryOrCosmeticGiftResponse);
@@ -894,7 +894,7 @@ void EventScript_1086_NPCEvent_Won_DialogueAndGiftResponses(void)
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation);
 #elif defined(REGION_US)
                                                     ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSharedFarmhouseGreenHeartMorningRepeatOrSouthSideTownAboveGreenBelowYellowHeartFirstConversation);
@@ -1222,7 +1222,7 @@ void EventScript_1086_NPCEvent_Won_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_WON) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartFirstConversation);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartSharedFirstOrRepeatConversation);
@@ -1231,7 +1231,7 @@ void EventScript_1086_NPCEvent_Won_DialogueAndGiftResponses(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartRepeatConversation);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartSharedFirstOrRepeatConversation);
@@ -1338,7 +1338,7 @@ void EventScript_1086_NPCEvent_Won_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_WON) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAboveGreenBelowYellowHeartFirstConversation);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSharedFarmhouseGreenHeartMorningRepeatOrSouthSideTownAboveGreenBelowYellowHeartFirstConversation);

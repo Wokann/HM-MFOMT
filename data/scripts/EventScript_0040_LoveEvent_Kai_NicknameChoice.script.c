@@ -32,7 +32,7 @@ void EventScript_0040_LoveEvent_Kai_NicknameChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_KAI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_KAI);
             ShowTalkHeartIndicator(ENTITY_KAI);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_LoveEvent_Kai_Nickname_KaiConfirmsPlayerNameNickname);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_LoveEvent_Kai_Nickname_KaiConfirmsSelectedNickname);

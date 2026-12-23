@@ -41,6 +41,20 @@ const char gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpac
 const char gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedMinutes[] =
     "{Var1}:{Var2} AM{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_LocationInteraction_InspectMountainCottageClock_MorningTimeZeroPaddedMinutes[] =
+    "{Var1}:0{Var2} AM{Press}";
+
+const char gText_LocationInteraction_InspectMountainCottageClock_MorningTimeMinutes[] =
+    "{Var1}:{Var2} AM{Press}";
+
+const char gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedZeroPaddedMinutes[] =
+    "{Var1}:0{Var2} PM{Press}";
+
+const char gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedMinutes[] =
+    "{Var1}:{Var2} PM{Press}";
+#endif
+
 const char gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeZeroPaddedMinutes[] =
     "{Var1}:0{Var2} PM{Press}";
 

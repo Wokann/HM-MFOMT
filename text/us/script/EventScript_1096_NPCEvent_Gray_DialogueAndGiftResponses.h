@@ -42,6 +42,12 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseLikedGift
     "me something, I'm ready to{Press}\r\n"
     "receive!{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
+    "Thanks, {NickName}.\r\n"
+    "I appreciate it.{Press}";
+#endif
+
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse[] =
     "Thanks.{Press}";
 
@@ -115,11 +121,13 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpousePerfumeGiftR
     "Thank you.\r\n"
     "{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse[] =
     "Oh, that's cool.\r\n"
     "For me?{Press}\p"
     "I guess I'll send it to my\r\n"
     "mom...{Press}";
+#endif
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse[] =
     "Huh? {NickName}?\r\n"
@@ -659,6 +667,11 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithAfterPlayerMar
     "Is it hard to work and\r\n"
     "take care of your family?{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithSingleBlackHeartFirstConversationGreeting[] =
+    "Ah... Can I help you?{Press}";
+#endif
+
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithSingleBlackHeartRepeatConversationAdmiresPlayersWork[] =
     "{Player}, you work\r\n"
     "so hard all by yourself.\r\n"
@@ -737,6 +750,13 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryMarriedToMaryFirs
     "I hear interesting stories \r\n"
     "from Mary's father \r\n"
     "all the time.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_MarriedToMaryLibraryRepeatBlacksmithCommitment[] =
+    "I like books, too, but\r\n"
+    "I'm never to give up \r\n"
+    "on being a blacksmith.{Press}";
+#endif
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryBeforeMaryMarriageFirstConversationEnjoysBooks[] =
     "Books have some really\r\n"

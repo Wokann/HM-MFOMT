@@ -243,9 +243,11 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseRickBefore
     "You can control my\r\n"
     "brother.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2[] =
     "Hi, {Player}.\r\n"
     "How are you doing?{Press}";
+#endif
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship000To099RepeatConversation[] =
     "Say hi to your husband.\r\n"
@@ -261,9 +263,11 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "I think your husband is\r\n"
     "waiting for you.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2[] =
     "How is farm life treating\r\n"
     "you, {Player}?{Press}";
+#endif
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusRepeatConversation[] =
     "You seem like a very\r\n"

@@ -13,8 +13,16 @@ const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_YouCantWorkWithSomet
     "something in your hand, \r\n"
     "you know!{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_MannaWorkEncouragement[] =
+    "Do a good job, now!{Press}";
+
+const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_DukeWorkEncouragement[] =
+    "Do a good job, now!{Press}";
+#else
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_SharedMannaOrDukeWorkEncouragement[] =
     "Do a good job, now!{Press}";
+#endif
 
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_DoAGoodJobYouTwo[] =
     "Do a good job, you two!{Press}";

@@ -16,8 +16,10 @@ const char gText_DebugEvent_BachelorFriendshipEditor_RunDebugEvent2[] =
 const char gText_DebugEvent_BachelorFriendshipEditor_Exit[] =
     "Quit";
 
+#ifndef UNIFY_REGIONS
 const char gText_DebugEvent_BachelorFriendshipEditor_StandardBachelorListPrompt[] =
     "Love up";
+#endif
 
 const char gText_DebugEvent_BachelorFriendshipEditor_Kai[] =
     "Kai";
@@ -61,8 +63,10 @@ const char gText_DebugEvent_BachelorFriendshipEditor_RickLoveValueDisplay[] =
 const char gText_DebugEvent_BachelorFriendshipEditor_GrayLoveValueDisplay[] =
     "Gray Love {Var1}";
 
+#ifndef UNIFY_REGIONS
 const char gText_DebugEvent_BachelorFriendshipEditor_SpecialBachelorListPrompt[] =
     "愛情度あげる";
+#endif
 
 const char gText_DebugEvent_BachelorFriendshipEditor_Kappa[] =
     "Kappa";

@@ -21,6 +21,11 @@ const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_YourBirthday
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{Baby}'s birthday";
 
+#ifdef UNIFY_REGIONS
+const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_ChoiceChildBirthday[] =
+    "{Baby}'s birthday";
+#endif
+
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NoWhyWouldItBeYour[] =
     "No. Why would it be\r\n"
     "your birthday?\r\n"

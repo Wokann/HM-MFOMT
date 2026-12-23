@@ -31,7 +31,7 @@ void EventScript_0891_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice(void)
             }
             else
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 var_0 = Show3TalkChoices(gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_MyBirthday, gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_YourBirthday, gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_ChoiceChildBirthday);
 #elif defined(REGION_US)
                 var_0 = Show3TalkChoices(gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_MyBirthday, gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_YourBirthday, gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_BabySBirthday);

@@ -64,6 +64,15 @@ const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterThanks
     "around this time every day.\r\n"
     "Come and go as you please. {Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms[] =
+    "Now back to the\r\n"
+    "mushrooms...{Press}";
+
+const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder[] =
+    "Don't forget about\r\n"
+    "this door!{Press}";
+#else
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretCarterReturnsToMushrooms[] =
     "Now back to the\r\n"
     "mushrooms...{Press}";
@@ -71,6 +80,7 @@ const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretC
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretBackDoorReminder[] =
     "Don't forget about\r\n"
     "this door!{Press}";
+#endif
 
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAcceptsPlayersRefusalToKeepSecret[] =
     "I guess you're right...\r\n"
@@ -82,6 +92,7 @@ const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAccept
     "around this time every day.{Press}\p"
     "Come and go as you please. {Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretCarterReturnsToMushrooms[] =
     "Now back to the \r\n"
     "mushrooms...{Press}";
@@ -89,3 +100,4 @@ const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecre
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretBackDoorReminder[] =
     "Don't forget about\r\n"
     "this door.{Press}";
+#endif

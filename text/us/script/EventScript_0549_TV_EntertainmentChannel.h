@@ -30,6 +30,7 @@ const char gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle[] =
     "妖精さんといっしょ　その後";
 #endif
 
+#ifndef UNIFY_REGIONS
 const char gText_TV_EntertainmentChannel_JapaneseIncrementEpisode[] =
     "＋１";
 
@@ -48,6 +49,7 @@ const char gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision[] =
     "Turn off TV";
 #else
     "テレビを消す";
+#endif
 #endif
 
 const char gText_TV_EntertainmentChannel_FairyAndMeEpisodeTitle[] =

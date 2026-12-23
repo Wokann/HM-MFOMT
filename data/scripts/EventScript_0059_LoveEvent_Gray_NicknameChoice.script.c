@@ -44,7 +44,7 @@ void EventScript_0059_LoveEvent_Gray_NicknameChoice(void)
             CloseTalkWindow();
             break;
         case CHOICE_OPTION_3:
-#if defined(REGION_US)
+#if defined(REGION_US) && !defined(UNIFY_REGIONS)
             SetPlayerNicknameForSpouse(gText_LoveEvent_Gray_Nickname_HiddenJapaneseHoneyNicknameValue);
 #endif
             SetPlayerNicknameForSpouse(gText_LoveEvent_Gray_Nickname_ChoiceHoney);

@@ -816,7 +816,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                     if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CHILD))
                     {
                         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableGiftWithChildNearbyResponse);
 #elif defined(REGION_US)
                         ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
@@ -844,7 +844,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                                 break;
                             case NPC_INTERACTION_HATED_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftResponse);
 #elif defined(REGION_US)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse);
@@ -852,7 +852,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                                 break;
                             case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableAnimalResponse);
 #elif defined(REGION_US)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
@@ -860,7 +860,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                                 break;
                             case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnfavorableAnimalResponse);
 #elif defined(REGION_US)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse);
@@ -1039,7 +1039,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_BABY_INDIGNATED);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipRepeatConversation);
@@ -1053,7 +1053,7 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                             if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse);
 #elif defined(REGION_US)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipFirstConversation);

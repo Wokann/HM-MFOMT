@@ -816,10 +816,10 @@ void EventScript_1067_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
                         ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_InvitesPlayerToStarryNightFestival);
-#if defined(REGION_JP) || !defined(BUGFIX)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP) || !defined(BUGFIX)
                         var_4 = Show2TalkChoices(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChoiceAcceptStarryNightInvitation, gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChoiceDeclineStarryNightInvitation);
 #endif
-#if defined(REGION_US)
+#if defined(REGION_US) && !defined(UNIFY_REGIONS)
                         var_4 = Show2TalkChoices(gText_NPCEvent_Doctor_DialogueAndGiftResponses_EnglishChoiceAcceptStarryNightInvitation, gText_NPCEvent_Doctor_DialogueAndGiftResponses_EnglishChoiceDeclineStarryNightInvitation);
 #endif
                         switch (var_4)
@@ -1598,7 +1598,7 @@ void EventScript_1067_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryBelowGreenHeartFirstConversation);
 #elif defined(REGION_US)
                                                     ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseClinicOrLibraryBelowGreenHeartFirstConversation);
@@ -1895,7 +1895,7 @@ void EventScript_1067_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_ANGRY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                         ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchGreenHeartRepeatConversation);
 #elif defined(REGION_US)
                                                         ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseOutdoorOrChurchGreenHeartRepeatConversation);

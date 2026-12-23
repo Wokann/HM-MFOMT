@@ -46,11 +46,25 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_UnfavorableAnimalRespo
     "What if they attack you?\r\n"
     "{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryGiftResponse[] =
+    "Oh, that's pretty.\r\n"
+    "I'll give it to May when\r\n"
+    "she grows up.{Press}\p"
+    "Thank you.{Press}";
+
+const char gText_NPCEvent_Barley_DialogueAndGiftResponses_CosmeticGiftResponse[] =
+    "Oh, that's pretty.\r\n"
+    "I'll give it to May when\r\n"
+    "she grows up.{Press}\p"
+    "Thank you.{Press}";
+#else
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryOrCosmeticGiftResponse[] =
     "Oh, that's pretty.\r\n"
     "I'll give it to May when\r\n"
     "she grows up.{Press}\p"
     "Thank you.{Press}";
+#endif
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_PerfumeGiftResponse[] =
     "Oh, it smells nice.{Press}";

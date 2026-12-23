@@ -55,17 +55,30 @@ const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_IveGotToBringHe
     "If you ever need help with\r\n"
     "chickens, just come to me!{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_Shared_PopuriTakesChickenHomeAfterEitherChoice[] =
+    "Let's go home now,\r\n"
+    "chickie!{Press}";
+#else
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriTakesChickenHomeAfterPlayerLikesChickens[] =
     "Let's go home now,\r\n"
     "chickie!{Press}";
+#endif
 
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriProtestsThatChickensAreCute[] =
+#ifdef UNIFY_REGIONS
+    "But why not?!\r\n"
+    "They're so cute!{Press}";
+#else
     "え～～～！！\r\n"
     "こんなにかわいいのに…{Press}";
+#endif
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriRepeatsProtestThatChickensAreCute[] =
     "But why not?!\r\n"
     "They're so cute!{Press}";
+#endif
 
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_WellThenWhatAreYouDoing[] =
     "Well, then what are you\r\n"
@@ -76,6 +89,8 @@ const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_WellThenWhatAre
     "Sorry to make you touch\r\n"
     "a chicken!{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriTakesChickenHomeAfterPlayerDislikesChickens[] =
     "Let's go home now, \r\n"
     "chickie! {Press}";
+#endif

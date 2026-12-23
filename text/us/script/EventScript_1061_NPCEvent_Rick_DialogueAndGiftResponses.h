@@ -56,6 +56,12 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseLikedGift
     "That's nice.\r\n"
     "Thank you.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
+    "Oh, is it for me?\r\n"
+    "Thank you.{Press}";
+#endif
+
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse[] =
     "Oh, is it for me?\r\n"
     "Thank you.{Press}";
@@ -629,12 +635,14 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytime
     "in a while from work.\r\n"
     "I'm still young, you know?{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHousePregnancyFirstConversation[] =
     "Hey, {NickName}.\r\n"
     "Shopping?{Press}\p"
     "Don't work too hard.\r\n"
     "Your health is important\r\n"
     "for our baby.{Press}";
+#endif
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHousePregnancyRepeatConversation[] =
     "I sound like a father?\r\n"
@@ -644,6 +652,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmH
     "Hi, {NickName}.\r\n"
     "What's the matter?{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseAfterChildbirthRepeatConversation[] =
     "I thought something\r\n"
     "happened to {Baby}.\r\n"
@@ -651,6 +660,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmH
     "I miss her very much.\r\n"
     "I wonder what she's doing\r\n"
     "right now?{Press}";
+#endif
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseBelowGreenHeartFirstConversation[] =
     "...Hey, what's up?\r\n"
@@ -669,6 +679,28 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_NothingCanYouGoHomeNow[]
     "now then?\r\n"
     "I'm busy.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseYellowHeartFirstConversation[] =
+    "Hi. What's up?\r\n"
+    "Did you come to see the\r\n"
+    "chickens?{Press}";
+
+const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseOrangeHeartFirstConversation[] =
+    "Hey, {NickName}.\r\n"
+    "How is the farm?{Press}";
+
+const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseRedHeartRepeatConversation[] =
+    "It feels funny to see\r\n"
+    "you at work now.\r\n"
+    "I wonder why?{Press}";
+
+const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerFiancePoultryFarmHouseRepeatConversation[] =
+    "We're getting married{Press}\p"
+    "I can't wait to see you\r\n"
+    "in a wedding gown.\r\n"
+    "{Press}\p"
+    "I'm so excited.{Press}";
+#else
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRealizesKarenIsImportantToHimAtPoultryFarmHouse[] =
 #ifdef BUGFIX
     "I've realized lately how\r\n"
@@ -712,6 +744,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderst
     "ポプリは、いつもぼくに向かっ\r\n"
     "て「うるさい、うるさい」なん\r\n"
     "だから。{Press}";
+#endif
 #endif
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickOpposesKaiAfterPopuriAndKaiRivalEvent02FirstConversation[] =

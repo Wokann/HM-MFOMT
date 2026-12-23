@@ -28,6 +28,11 @@ const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantAccessoryOrCosmetic
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantPerfumeResponse[] =
     "Cough...cough...{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableGiftWithChildNearbyResponse[] =
+    "Gaaa...gaa....{Press}";
+#endif
+
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavoriteGiftResponse[] =
     "Yah! Gaaa...gaa....{Press}";
 
@@ -40,8 +45,19 @@ const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildNeutralGiftResp
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildDislikedGiftResponse[] =
     "Moooomoo.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftResponse[] =
+    "Noooo...!{Press}";
+
+const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableAnimalResponse[] =
+    "Gaaa...gaa....{Press}";
+
+const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnfavorableAnimalResponse[] =
+    "Noooo...!{Press}";
+#else
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse[] =
     "Noooo...!{Press}";
+#endif
 
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildAccessoryOrCosmeticGiftResponse[] =
     "??{Press}";
@@ -85,11 +101,13 @@ const char gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildPerfumeRespons
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipFirstConversation[] =
     "Boo...baa....boo...{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipRepeatConversation[] =
     "Geeba!{Press}";
 
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipFirstConversation[] =
     "Da?...{Press}";
+#endif
 
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantHighFriendshipFirstConversation[] =
     "Da...boo...{Press}";

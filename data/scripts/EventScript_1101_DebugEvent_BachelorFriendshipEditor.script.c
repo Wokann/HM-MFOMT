@@ -18,7 +18,7 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
             case CHOICE_OPTION_1:
                 do
                 {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     SetTalkNameplateText(gText_DebugEvent_BachelorFriendshipEditor_EditBachelorLove);
 #elif defined(REGION_US)
                     SetTalkNameplateText(gText_DebugEvent_BachelorFriendshipEditor_StandardBachelorListPrompt);
@@ -233,7 +233,7 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
             case CHOICE_OPTION_2:
                 do
                 {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     SetTalkNameplateText(gText_DebugEvent_BachelorFriendshipEditor_EditBachelorLove);
 #elif defined(REGION_US)
                     SetTalkNameplateText(gText_DebugEvent_BachelorFriendshipEditor_SpecialBachelorListPrompt);

@@ -103,7 +103,7 @@ void EventScript_0772_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement(voi
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
             SetTalkNameplateCharacter(ENTITY_KAREN);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterRefusal);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedKarenStartsContestAfterEitherChoice);
@@ -112,7 +112,7 @@ void EventScript_0772_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement(voi
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
             SetTalkNameplateCharacter(ENTITY_DUKE);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAcceptsContestAfterRefusal);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedDukeAcceptsContestAfterEitherChoice);
@@ -144,7 +144,7 @@ void EventScript_0772_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement(voi
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
             SetTalkNameplateCharacter(ENTITY_KAREN);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterAcceptance);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedKarenStartsContestAfterEitherChoice);
@@ -153,7 +153,7 @@ void EventScript_0772_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement(voi
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
             SetTalkNameplateCharacter(ENTITY_DUKE);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAcceptsContestAfterAcceptance);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedDukeAcceptsContestAfterEitherChoice);

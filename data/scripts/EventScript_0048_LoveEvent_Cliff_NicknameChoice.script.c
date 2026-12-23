@@ -40,7 +40,7 @@ void EventScript_0048_LoveEvent_Cliff_NicknameChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
             SetTalkNameplateCharacter(ENTITY_CLIFF);
             ShowTalkHeartIndicator(ENTITY_CLIFF);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_LoveEvent_Cliff_Nickname_CliffConfirmsFruityNickname);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_LoveEvent_Cliff_Nickname_CliffConfirmsSelectedNickname);
@@ -48,7 +48,7 @@ void EventScript_0048_LoveEvent_Cliff_NicknameChoice(void)
             CloseTalkWindow();
             break;
         case CHOICE_OPTION_3:
-#if defined(REGION_US)
+#if defined(REGION_US) && !defined(UNIFY_REGIONS)
             SetPlayerNicknameForSpouse(gText_LoveEvent_Cliff_Nickname_HiddenJapaneseHoneyNicknameValue);
 #endif
             SetPlayerNicknameForSpouse(gText_LoveEvent_Cliff_Nickname_ChoiceHoney);
@@ -56,7 +56,7 @@ void EventScript_0048_LoveEvent_Cliff_NicknameChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
             SetTalkNameplateCharacter(ENTITY_CLIFF);
             ShowTalkHeartIndicator(ENTITY_CLIFF);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_LoveEvent_Cliff_Nickname_CliffConfirmsHoneyNickname);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_LoveEvent_Cliff_Nickname_CliffConfirmsSelectedNickname);

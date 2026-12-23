@@ -118,7 +118,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyFirstC
     "Great weather we're \r\n"
     "having today!{Press}";
 
-#if defined(BUGFIX)
+#if defined(BUGFIX) && !defined(UNIFY_REGIONS)
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversation[] =
     "Humans are just like\r\n"
     "plants. With only sunshine,\r\n"
@@ -137,6 +137,13 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyHighFr
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyFirstConversation[] =
     "It's been raining all day!{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversation[] =
+    "Humans are just like\r\n"
+    "plants. With only sunshine,\r\n"
+    "they wither away...{Press}";
+#endif
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyHighFriendshipConversation[] =
     "Plants have the most amazing\r\n"

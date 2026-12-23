@@ -53,7 +53,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
         if (var_5 == APPLE_SHUFFLE_POSITION_LEFT)
         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameLeftOrCenter);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedSuperAppleNameAnyPosition);
@@ -63,7 +63,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         {
             if (var_6 == APPLE_SHUFFLE_POSITION_LEFT)
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameLeftOrCenter);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedHyperAppleNameAnyPosition);
@@ -71,7 +71,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
             }
             else
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameLeftOrCenter);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedAngelAppleNameAnyPosition);
@@ -90,7 +90,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
         if (var_5 == APPLE_SHUFFLE_POSITION_CENTER)
         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameLeftOrCenter);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedSuperAppleNameAnyPosition);
@@ -100,7 +100,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         {
             if (var_6 == APPLE_SHUFFLE_POSITION_CENTER)
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameLeftOrCenter);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedHyperAppleNameAnyPosition);
@@ -108,7 +108,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
             }
             else
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameLeftOrCenter);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedAngelAppleNameAnyPosition);
@@ -127,7 +127,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
         if (var_5 == APPLE_SHUFFLE_POSITION_RIGHT)
         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameRight);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedSuperAppleNameAnyPosition);
@@ -137,7 +137,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         {
             if (var_6 == APPLE_SHUFFLE_POSITION_RIGHT)
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameRight);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedHyperAppleNameAnyPosition);
@@ -145,7 +145,7 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
             }
             else
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameRight);
 #elif defined(REGION_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedAngelAppleNameAnyPosition);

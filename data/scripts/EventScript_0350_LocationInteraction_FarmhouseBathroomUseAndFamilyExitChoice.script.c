@@ -178,7 +178,7 @@ void EventScript_0350_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                                                                 SetTalkPortrait(TALK_PORTRAIT_GOURMET_NORMAL);
                                                                 SetTalkNameplateCharacter(ENTITY_GOURMET);
                                                                 ShowTalkHeartIndicator(ENTITY_GOURMET);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                 ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_GourmetFamilyEventExitQuestion);
 #elif defined(REGION_US)
                                                                 ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_GourmetAnniversaryExitQuestion);

@@ -23,8 +23,10 @@ const char gText_LoveEvent_Gray_Nickname_GrayConfirmsSelectedNickname[] =
     "I will treasure you\r\n"
     "forever.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_LoveEvent_Gray_Nickname_HiddenJapaneseHoneyNicknameValue[] =
     "ハニー";
+#endif
 
 const char gText_LoveEvent_Gray_Nickname_GrayRequestsAnotherNickname[] =
     "Something else?\r\n"

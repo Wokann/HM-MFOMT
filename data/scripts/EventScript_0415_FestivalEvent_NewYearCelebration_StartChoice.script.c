@@ -22,7 +22,7 @@ void EventScript_0415_FestivalEvent_NewYearCelebration_StartChoice(void)
             }
             CloseTalkWindow();
             OpenTalkWindow();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             var_0 = Show2TalkChoices(gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice, gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalWaitChoice);
 #elif defined(REGION_US)
             var_0 = Show2TalkChoices(gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartRiceCakeFestival, gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeRiceCakeFestival);
@@ -67,7 +67,7 @@ void EventScript_0415_FestivalEvent_NewYearCelebration_StartChoice(void)
                 }
                 CloseTalkWindow();
                 OpenTalkWindow();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 var_0 = Show2TalkChoices(gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice, gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalWaitChoice);
 #elif defined(REGION_US)
                 var_0 = Show2TalkChoices(gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartNoodleFestivalMeal, gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeNoodleFestivalMeal);

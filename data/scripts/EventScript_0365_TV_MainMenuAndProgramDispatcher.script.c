@@ -85,7 +85,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                         case 3:
                         case 4:
                         case 5:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             var_1 = ShowTelevisionMessage(gText_TV_MainMenuAndProgramDispatcher_LateNightCommonSignalInterferenceA);
 #elif defined(REGION_US)
                             var_1 = ShowTelevisionMessage(gText_TV_MainMenuAndProgramDispatcher_Shared_LateNightCommonSignalInterferenceAAndB);
@@ -96,7 +96,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                         case 8:
                         case 9:
                         case 10:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             var_1 = ShowTelevisionMessage(gText_TV_MainMenuAndProgramDispatcher_LateNightCommonSignalInterferenceB);
 #elif defined(REGION_US)
                             var_1 = ShowTelevisionMessage(gText_TV_MainMenuAndProgramDispatcher_Shared_LateNightCommonSignalInterferenceAAndB);
@@ -225,7 +225,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             SetTextVariableToString(TEXT_VARIABLE_2, gText_TV_MainMenuAndProgramDispatcher_Winter);
                                                             break;
                                                     }
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_FishingHourEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_WatchTV, gText_TV_MainMenuAndProgramDispatcher_TurnOffTV);
 #elif defined(REGION_US)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_FishingHourEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceWatchTV, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceTurnOffTV);
@@ -316,7 +316,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             SetTextVariableToString(TEXT_VARIABLE_1, gText_TV_MainMenuAndProgramDispatcher_BodigizerXL);
                                                             break;
                                                     }
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_DuelingChefsEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_WatchTV, gText_TV_MainMenuAndProgramDispatcher_TurnOffTV);
 #elif defined(REGION_US)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_DuelingChefsEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceWatchTV, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceTurnOffTV);
@@ -488,7 +488,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             SetTextVariableToString(TEXT_VARIABLE_1, gText_TV_MainMenuAndProgramDispatcher_AfterSchool5);
                                                             break;
                                                     }
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_AaronChangesEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_WatchTV, gText_TV_MainMenuAndProgramDispatcher_TurnOffTV);
 #elif defined(REGION_US)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_AaronChangesEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceWatchTV, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceTurnOffTV);
@@ -541,7 +541,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                 do
                                                 {
                                                     SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX) + 1);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_StarLilyBanditGirlEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_WatchTV, gText_TV_MainMenuAndProgramDispatcher_TurnOffTV);
 #elif defined(REGION_US)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_StarLilyBanditGirlEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceWatchTV, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceTurnOffTV);
@@ -594,7 +594,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                 do
                                                 {
                                                     SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX));
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_MechabotUltrorEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_WatchTV, gText_TV_MainMenuAndProgramDispatcher_TurnOffTV);
 #elif defined(REGION_US)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_MechabotUltrorEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceWatchTV, gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceTurnOffTV);

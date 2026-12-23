@@ -16,6 +16,37 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailab
     "but it seems you don't have\r\n"
     "an eligible Chicken. {Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable[] =
+    "The Chicken Festival is \r\n"
+    "tomorrow in Rose Square.{Press}\p"
+    "We'll see who is the \r\n"
+    "strongest Chicken of all!{Press}\p"
+    "Baby Chicks can't compete,\r\n"
+    "though. It's too dangerous.{Press}";
+
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailableMarriedToRick[] =
+    "The Chicken Festival is \r\n"
+    "tomorrow in Rose Square.{Press}\p"
+    "We'll see who is the \r\n"
+    "strongest Chicken of all!{Press}\p"
+    "Baby Chicks can't compete,\r\n"
+    "though. It's too dangerous.{Press}";
+
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt[] =
+    "The Chicken Festival is \r\n"
+    "tomorrow in Rose Square.{Press}\p"
+    "We'll see who is the \r\n"
+    "strongest Chicken of all!{Press}\p"
+    "Do you want to enter? {Press}";
+
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPromptMarriedToRick[] =
+    "The Chicken Festival is \r\n"
+    "tomorrow in Rose Square.{Press}\p"
+    "We'll see who is the \r\n"
+    "strongest Chicken of all!{Press}\p"
+    "Do you want to enter? {Press}";
+#else
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable[] =
     "The Chicken Festival is \r\n"
     "tomorrow in Rose Square.{Press}\p"
@@ -30,6 +61,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChick
     "We'll see who is the \r\n"
     "strongest Chicken of all!{Press}\p"
     "Do you want to enter? {Press}";
+#endif
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceEnterChicken[] =
     "Yes, of course.";
@@ -49,6 +81,17 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExis
     "I was going to invite you, \r\n"
     "but it looks like none of \r\n"
     "your Chickens is eligible. {Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthyMarriedToRick[] =
+    "The Chicken Festival is \r\n"
+    "tomorrow in Rose Square.{Press}\p"
+    "We'll see who is the \r\n"
+    "strongest Chicken of all!{Press}\p"
+    "I was going to invite you, \r\n"
+    "but it looks like none of \r\n"
+    "your Chickens is eligible. {Press}";
+#endif
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ItsFunToRootForOther[] =
     "It's fun to root for other\r\n"

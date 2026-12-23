@@ -85,14 +85,14 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Popuri_FamilySibling);
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
             SetTalkNameplateCharacter(ENTITY_LILLIA);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyMotherLillia);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyMotherLillia_2);
 #endif
             ClearTalkNameplate();
             ClearTalkPortrait();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyFatherRod);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyFatherRod_2);
@@ -133,7 +133,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Lillia_FamilySon);
             ClearTalkNameplate();
             ClearTalkPortrait();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Lillia_FamilyHusband);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_TV_MineralTownFriends_Lillia_FamilyHusband);
@@ -373,7 +373,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid);
             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_NAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_2);
@@ -420,14 +420,14 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Chef_ProfileHeader);
             SetTalkPortrait(TALK_PORTRAIT_STAID_NORMAL);
             SetTalkNameplateCharacter(ENTITY_STAID);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid_2);
 #endif
             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_NAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_2);
@@ -477,7 +477,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid);
             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_NAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_3);
@@ -527,7 +527,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid);
             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_NAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_3);
@@ -577,7 +577,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid);
             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_NAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_3);
@@ -753,7 +753,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Stu_FamilySibling);
             SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
             SetTalkNameplateCharacter(ENTITY_ELLEN);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Stu_FamilyGrandmother);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_TV_MineralTownFriends_Stu_FamilyGrandmother);
@@ -860,7 +860,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Sasha_FamilyHusband);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_WEDDING);
             SetTalkNameplateCharacter(ENTITY_KAREN);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyDaughterKaren);
 #elif defined(REGION_US)
             ShowTalkMessage(gText_TV_MineralTownFriends_FamilyDaughterKaren_2);
@@ -1055,7 +1055,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Anna_BiographyPart01);
             SetTalkPortrait(TALK_PORTRAIT_MARY_WEDDING);
             SetTalkNameplateCharacter(ENTITY_MARY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyDaughterMary);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyDaughterMary_2);
@@ -1228,7 +1228,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Manna_BiographyPart01);
             ClearTalkNameplate();
             ClearTalkPortrait();
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyDaughterAja);
 #elif defined(REGION_US)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_FamilyDaughterAja_2);
@@ -1298,7 +1298,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             }
             if (VarGet(VAR_KAI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 ShowSlowTalkMessage(gText_TV_MineralTownFriends_Kai_ProfileHeaderMarried);
 #elif defined(REGION_US)
                 ShowSlowTalkMessage(gText_TV_MineralTownFriends_Kai_ProfileHeaderDefault);
@@ -1482,7 +1482,7 @@ void EventScript_1119_TV_MineralTownFriends_CharacterProfiles(void)
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_Barley_NextEpisodePreview);
             break;
         case 39:
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             var_0 = ShowTelevisionMessage(gText_TV_MineralTownFriends_SeriesLoop_Opening);
 #elif defined(REGION_US)
             var_0 = ShowTelevisionMessage(gText_TV_MineralTownFriends_Shared_Opening);

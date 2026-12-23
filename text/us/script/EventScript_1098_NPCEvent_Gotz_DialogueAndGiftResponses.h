@@ -166,9 +166,11 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownMayorVisitHours
     "mayor. Just to say hi.\r\n"
     "{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork_2[] =
     "You seem to be busy.\r\n"
     "Keep up the good work.{Press}";
+#endif
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshipFirstConversationExplainsSaturdayVisits[] =
     "I visit the town on\r\n"

@@ -375,6 +375,14 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhISeeYo
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime[] =
     "Come back any time.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasRomanticInterest[] =
+    "Yes";
+
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasNoRomanticInterest[] =
+    "No";
+#endif
+
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChooseRomanticInterest[] =
     "So...?\r\n"
     "Who is it?{Press}";
@@ -441,8 +449,10 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_KaiIsMar
     "I'll give you this\r\n"
     "instead. How is that?{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_KaiAlreadyMarriedAlternativeRewardFarewell[] =
     "Come again any time.{Press}\p";
+#endif
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OkayThenIWillRaiseKais[] =
     "Okay, then I will raise\r\n"
@@ -498,6 +508,11 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTen
     "White Grass as a token\r\n"
     "of my thanks.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WhiteGrassRewardFarewell[] =
+    "Come back any time.{Press}";
+#endif
+
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LovedLastOffering[] =
     "By the way, I really  \r\n"
     "loved that last offering.\r\n"
@@ -513,6 +528,13 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWay
     "like or dislike that last \r\n"
     "offering. Bye now. {Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering[] =
+    "By the way, I really didn't\r\n"
+    "like that last offering.\r\n"
+    "Bye now. {Press}";
+#endif
+
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HatedLastOffering[] =
     "By the way, I really\r\n"
     "disliked your last offering.\r\n"
@@ -522,10 +544,12 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HarvestG
     "Nope, not here.\r\n"
     "{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering[] =
     "By the way, I really didn't\r\n"
     "like that last offering.\r\n"
     "Bye now. {Press}";
+#endif
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HarvestGoddessWasNeutralAboutLastOffering[] =
     "By the way, I didn't\r\n"

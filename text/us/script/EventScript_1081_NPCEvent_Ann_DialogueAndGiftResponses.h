@@ -125,6 +125,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightDeclineRespons
     "if you're already busy,\r\n"
     "I understand...I guess...{Press}";
 
+#ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "Welcome, {Player}.{Press}\p"
     "We close at 5, so I'll\r\n"
@@ -134,6 +135,17 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeat
     "Today is my mother's...\r\n"
     "My dad always takes\r\n"
     "today off, you see.{Press}";
+#else
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
+    "Welcome, {Player}.{Press}\p"
+    "We close at 5, so I'll\r\n"
+    "see you then.{Press}";
+
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation[] =
+    "Today is my mother's...\r\n"
+    "My dad always takes\r\n"
+    "today off, you see.{Press}";
+#endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship0To24FirstConversation[] =
     "Welcome, {Player}.\r\n"
@@ -199,6 +211,19 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship2
 #endif
     "like being tied down...{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
+    "It's hard to take care of\r\n"
+    "things when my dad isn't \r\n"
+    "here. {Press}";
+
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation[] =
+    "This is the day my \r\n"
+    "mother died. {Press}\p"
+    "I don't remember her at \r\n"
+    "all, but my dad gets so sad\r\n"
+    "at times like this...{Press}";
+#else
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation_2[] =
     "It's hard to take care of\r\n"
     "things when my dad isn't \r\n"
@@ -210,6 +235,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersD
     "I don't remember her at \r\n"
     "all, but my dad gets so sad\r\n"
     "at times like this...{Press}";
+#endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnLowFriendshipFirstConversation[] =
     "Have you adjusted to married\r\n"
@@ -241,12 +267,22 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnHigh
     "You don't have to worry\r\n"
     "about things by yourself.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship0To99Greeting[] =
+    "Welcome!{Press}";
+#else
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_SharedInnFriendship0To129Greeting[] =
     "Welcome!{Press}";
+#endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship0To99RepeatConversation[] =
     "If you want to order \r\n"
     "something, talk to my dad.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship100To129Greeting[] =
+    "Welcome!{Press}";
+#endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship100To129RepeatConversation[] =
     "Take your time.{Press}";
@@ -316,6 +352,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoom
     "from you and get up \r\n"
     "earlier myself!...{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2[] =
     "Welcome.\r\n"
     "We close at 5, remember.{Press}";
@@ -324,6 +361,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeat
     "Today is my mom's...\r\n"
     "Anyway, my dad is taking \r\n"
     "the day off, today.{Press}";
+#endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularFirstConversation[] =
     "I've got to clean Cliff's \r\n"
@@ -333,6 +371,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularRe
     "Yes, Cliff is still\r\n"
     "staying here at the Inn.{Press}";
 
+#ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "I can barely cope without\r\n"
     "my dad here!\r\n"
@@ -343,6 +382,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersD
     "of my mother's death. {Press}\p"
     "I don't remember her at all\r\n"
     "but my dad gets so sad.{Press}";
+#endif
 
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInn2FLateMorningFirstConversation[] =
     "I really don't mind \r\n"

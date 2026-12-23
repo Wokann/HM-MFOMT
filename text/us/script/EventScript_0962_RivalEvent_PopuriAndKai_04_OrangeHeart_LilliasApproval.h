@@ -52,12 +52,22 @@ const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_LilliaRe
     "Kai, you must make sure \r\n"
     "Popuri is happy forever.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriReactsToLilliasMarriageCondition[] =
+    "Mom!...{Press}";
+#else
 const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriOrRickReactsToLilliasMarriageCondition[] =
     "Mom!...{Press}";
+#endif
 
 const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_KaiIsSurprisedByLilliasMarriageCondition[] =
     "Wha... What is this\r\n"
     "all of a sudden?{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_RickReactsToLilliasMarriageCondition[] =
+    "Mom!...{Press}";
+#endif
 
 const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_LilliaTellsKaiToConsiderHerCondition[] =
     "You don't have to answer \r\n"

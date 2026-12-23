@@ -15,12 +15,28 @@ const char gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_PlayerR
     "That was fun!\r\n"
     "Now, back to work...{Press}";
 
-const char gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_Shared_RiceCakeNoodlesAndChickenFestivalNotStartedExitWarning[] =
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_NewYearRiceCakeFestivalNotStartedExitWarning[] =
     "Where are you going? The\r\n"
     "festival hasn't started.{Press}";
 
+const char gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning[] =
+    "Where are you going? The\r\n"
+    "festival hasn't started.{Press}";
+#else
+const char gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_Shared_RiceCakeNoodlesAndChickenFestivalNotStartedExitWarning[] =
+    "Where are you going? The\r\n"
+    "festival hasn't started.{Press}";
+#endif
+
 const char gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_HorseRaceStillInProgressExitWarning[] =
     "There are more races.{Press}";
+
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_ChickenFestivalStillInProgressExitWarning[] =
+    "Where are you going? The\r\n"
+    "festival hasn't started.{Press}";
+#endif
 
 const char gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_CowFestivalStillInProgressExitWarning[] =
     "Where are you going?{Press}";

@@ -5,8 +5,13 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInt
     "{Baby}, {NickName}.\r\n"
     "What do you think?{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles[] =
+    "Mama.{Press}";
+#else
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForRickKaiAndCliff[] =
     "Mama.{Press}";
+#endif
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInvitesFamilyToEat[] =
     "Eat it.{Press}";
@@ -39,8 +44,13 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffIn
     "Festival. I made sweets\r\n"
     "for you two.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffInvitesFamilyToEat[] =
+    "Dig in.{Press}";
+#else
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffAndGrayInviteFamilyToEat[] =
     "Dig in.{Press}";
+#endif
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffIntroductionWithoutWalkingChild[] =
     "Today is the Pumpkin\r\n"
@@ -54,8 +64,13 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayInt
     "you two. I hope you like\r\n"
     "it.{Press}";
 
+#ifdef UNIFY_REGIONS
+const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayInvitesFamilyToEat[] =
+    "Dig in.{Press}";
+#else
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForGrayDoctorWonAndGourmet[] =
     "Mama!!{Press}";
+#endif
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayIntroductionWithoutWalkingChild[] =
     "Did you know today is the\r\n"

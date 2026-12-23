@@ -467,7 +467,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                         if (VarGet(VAR_KAI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse);
@@ -475,7 +475,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse);
@@ -508,7 +508,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                         if (VarGet(VAR_KAI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_AnyMarriageStateFavorableAnimalResponse);
@@ -516,7 +516,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
 #elif defined(REGION_US)
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_AnyMarriageStateFavorableAnimalResponse);
@@ -1259,7 +1259,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_ProposalPeriodFirstConversationGreeting);
 #elif defined(REGION_US)
                                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedProposalPeriodOrInn2FRedHeartFirstConversationGreeting);
@@ -1368,7 +1368,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                                                     if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_KAI_BLUSHING);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                                         ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FRedHeartFirstConversationGreeting);
 #elif defined(REGION_US)
                                                                         ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedProposalPeriodOrInn2FRedHeartFirstConversationGreeting);
@@ -1396,7 +1396,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_ProposalPeriodFirstConversationGreeting);
 #elif defined(REGION_US)
                                     ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedProposalPeriodOrInn2FRedHeartFirstConversationGreeting);
@@ -1595,7 +1595,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_ProposalPeriodFirstConversationGreeting);
 #elif defined(REGION_US)
                                                 ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedProposalPeriodOrInn2FRedHeartFirstConversationGreeting);
@@ -1830,7 +1830,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_ProposalPeriodFirstConversationGreeting);
 #elif defined(REGION_US)
                                                     ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeProposalPeriodFirstConversationGreeting);
@@ -1849,7 +1849,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                         ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeProposalPeriodFirstConversationGreeting);
 #elif defined(REGION_US)
                                                         ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedInn2FBeforePopuriKaiRivalEvent01OrBeachCafeLowestHeartFirstConversationGreeting);
