@@ -1,8 +1,7 @@
+#include "gbaio.h"
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 #include "graphics/archive_files.h"
-
-enum { HAND_CURSOR_FRAME_COUNT = 4 };
 
 const struct HandCursorArchive
 {
@@ -18,19 +17,19 @@ const struct HandCursorArchive
     u32 palettes[INCBIN_SIZE(HAND_CURSOR_PALETTE_FILES) / sizeof(u32)];
     u32 auxiliary_count;
     u32 frame_count;
-    struct IndexedResourceEntry frames[HAND_CURSOR_FRAME_COUNT];
+    struct IndexedResourceEntry frames[4];
 } gUiHandCursorArchive = {
     .selection_count = ARRAY_COUNT(gUiHandCursorArchive.selections),
     .selections = {
         // Frame count, first frame index
-        { HAND_CURSOR_FRAME_COUNT, 0 },
+        { ARRAY_COUNT(gUiHandCursorArchive.frames), 0 },
     },
     .group_count = ARRAY_COUNT(gUiHandCursorArchive.groups),
     .groups = {
         // OAM count/start, tile count/start, palette count/start, auxiliary count/start
-        { 1, 0, INCBIN_SIZE(HAND_CURSOR_TILE_FILES) / 32, 0, 1, 0, 0, 0 },
-        { 1, 1, INCBIN_SIZE(HAND_CURSOR_TILE_FILES) / 32, 0, 1, 0, 0, 0 },
-        { 1, 2, INCBIN_SIZE(HAND_CURSOR_TILE_FILES) / 32, 0, 1, 0, 0, 0 },
+        { 1, 0, INCBIN_SIZE(HAND_CURSOR_TILE_FILES) / TILE_SIZE_4BPP, 0, 1, 0, 0, 0 },
+        { 1, 1, INCBIN_SIZE(HAND_CURSOR_TILE_FILES) / TILE_SIZE_4BPP, 0, 1, 0, 0, 0 },
+        { 1, 2, INCBIN_SIZE(HAND_CURSOR_TILE_FILES) / TILE_SIZE_4BPP, 0, 1, 0, 0, 0 },
     },
     .sprite_count = ARRAY_COUNT(gUiHandCursorArchive.sprites),
     .sprites = {

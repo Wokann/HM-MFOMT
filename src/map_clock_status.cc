@@ -1,5 +1,5 @@
 #include "config.h"
-#include "graphics/others/clock_font/layout.h"
+#include "graphics/clock_font_layout.h"
 #include <new>
 #include "prelude.h"
 #include "gbaio.h"

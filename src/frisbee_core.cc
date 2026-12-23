@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "graphics/archives/minigame_frisbee_interface/layout.h"
+#include "graphics/minigame_frisbee_interface_layout.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/characters.h"

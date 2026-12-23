@@ -1,17 +1,8 @@
-#include "graphics/archives/intro_title_screen/layout.h"
+#include "graphics/intro_title_screen_layout.h"
+#include "gbaio.h"
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 #include "graphics/archive_files.h"
-
-// The publisher line belongs to the cartridge, independently of the menu language.
-enum {
-#if defined(REGION_JP)
-    TITLE_COPYRIGHT_SPRITES = 6,
-#elif defined(REGION_US)
-    TITLE_COPYRIGHT_SPRITES = 8,
-#endif
-    TITLE_COPYRIGHT_TILES = INCBIN_SIZE("graphics/archives/intro_title_screen/title_copyright.4bpp") / 32,
-};
 
 const struct IntroTitleScreenArchive
 {

@@ -1,4 +1,4 @@
-#include "graphics/archives/festival_chicken_round_label/layout.h"
+#include "graphics/festival_chicken_round_label_layout.h"
 #include "config.h"
 #include "constants/animations.h"
 #include "constants/characters.h"
