@@ -5,8 +5,8 @@
 
 EXTERN_C
 
-// The spouse gift selector samples (rand() >> 4) & 0xFF against each weight and returns
-// the selected article_id. The second byte in every native record is zero.
+// GetRandomSpouseGiftArticleId tests each weight inclusively and subtracts
+// rejected weights from the same eight-bit roll.
 SpouseGiftArticleWeightEntry const gSpouseGiftArticleSelectionEntries[5] = {
     { 125, 0, ITEM_ARTICLE_AMETHYST },
     { 43 , 0, ITEM_ARTICLE_TOPAZ },

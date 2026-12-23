@@ -2,8 +2,8 @@
 
 EXTERN_C
 
-// The stocking gift selector samples (rand() >> 4) & 0xFF against these five weights.
-// It uses an inclusive comparison and subtracts the rejected byte value.
+// SelectThomasStockingGift tests each weight inclusively and subtracts
+// rejected weights from the same eight-bit roll.
 u8 const gThomasStockingGiftSelectionWeights[5] ALIGN(1) = {
     125,
     43,

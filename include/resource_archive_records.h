@@ -28,8 +28,8 @@ struct IndexedResourceEntry
     u16 metric;
 };
 
-EXTERN_C
 // Each resource defines its own array sizes. Only the loader needs the byte layout.
+EXTERN_C
 extern struct ActorsArchive const gActorIndexedResourceArchive;
 extern struct BeachHouseSpritesArchive const gWorldBeachHouseSpriteArchive;
 extern struct BlacksmithCheeseMakerArchive const gBlacksmithCheeseMakerArchive;

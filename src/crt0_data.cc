@@ -9,5 +9,4 @@ u32 const init_array[] = {
     0,
 };
 
-
 EXTERN_C_END

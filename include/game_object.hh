@@ -25,7 +25,6 @@ struct GameObjectDrawContext {
     HardwareLinkedList * commands;
 };
 
-struct MapTerrainView;
 struct AEntity;
 struct AActorEntity;
 struct Location;
@@ -40,6 +39,8 @@ struct Article;
 struct Vec2;
 struct Box;
 
+// Native common interface: 44 table words, including the two metadata slots.
+// The world interface extends it to 90 words without adding instance storage.
 struct GameObjectBase
 {
     virtual ~GameObjectBase() {}
