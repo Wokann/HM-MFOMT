@@ -579,9 +579,6 @@ static inline void DrawEventSparkle(GameSceneIndexedSprite * sprite, i32 x, i32 
         }
         sprite->tiles_pending_upload = 0;
     }
-
-    // Keep the sprite receiver separate from the cursor advanced by the loop.
-    asm("" : "+l"(sprite));
 }
 
 static inline void DrawEventGroup(GameSceneGroupSprite * sprite, GameSceneSpriteDrawContext * context,
@@ -652,7 +649,8 @@ void EntityEventEffectController::Draw(EntityDrawContext const & input)
         GameSceneIndexedSprite * const sprites = stars->Data();
         for (u32 index = 0; index < EntityStarSparkles::CAPACITY; ++index) {
             if (!stars->complete[index]) {
-                DrawEventSparkle(&sprites[index],
+                GameSceneIndexedSprite * const & sprite = &sprites[index];
+                DrawEventSparkle(sprite,
                     positions[index].x - camera_x,
                     positions[index].y - camera_y,
                     0x8000, &star_context);
