@@ -452,15 +452,11 @@ void GameSceneWorldMap::BlendTimeOfDayPalettes(u32 first_weight, u32 second_weig
     IndexedResourcePaletteBank const * first = time_palette_buffers[0];
     IndexedResourcePaletteBank * destination = time_palette_buffers[2];
 
-    // The native call leaves the upper 22 bits unspecified. Keep the
-    // register's existing bits and write both weights before each call.
     Rgb5BlendWeights weights;
-    __asm__ volatile ("" : "=l"(weights));
     for (; bank < TIME_PALETTE_BANK_COUNT; ++bank) {
-        // Stage the first factor as a byte before inserting the second field.
-        u8 & low_byte = reinterpret_cast<u8 &>(weights);
-        low_byte = (static_cast<i8>(low_byte) & ~31) | first_bits;
-        weights.second = second_weight;
+        // The five-bit field discards the bank index. Keeping it in the expression
+        // makes agbcp mask the first weight before loading the palette pointers.
+        weights.Set(first_bits | (bank << 5), second_weight);
         BlendRgb5PaletteBank(destination->colors, first->colors, second->colors, weights);
         ++second;
         ++first;
