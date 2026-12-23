@@ -4,6 +4,17 @@
 #include "scene.hh"
 #include "gbaio.h"
 
+enum HarvestSpriteMinigameVariant {
+    SPRITE_GAME_STAID,
+    SPRITE_GAME_TIMID,
+    SPRITE_GAME_NAPPY,
+    SPRITE_GAME_BOLD,
+    SPRITE_GAME_CHEF,
+    SPRITE_GAME_AQUA,
+    SPRITE_GAME_HOGGY,
+    SPRITE_GAME_VARIANT_COUNT,
+};
+
 enum HarvestSpriteMinigamePhase {
     SPRITE_GAME_INSTRUCTIONS = 0,
     SPRITE_GAME_TARGET_SCORE = 1,
@@ -35,7 +46,7 @@ enum {
 };
 
 struct HarvestSpriteInstructionPortraitOrder {
-    u32 by_sprite_variant[7];
+    u32 by_sprite_variant[SPRITE_GAME_VARIANT_COUNT];
 };
 
 struct GameStateSaveImage;

@@ -614,7 +614,7 @@ void HarvestSpriteAnimalCareCore::ConfigureDifficulty()
 
 void HarvestSpriteAnimalCareCore::ResetState()
 {
-    selection_index = 0;
+    sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
     for (i32 i = 0; i < 5; ++i) {
         chicken_phases[i] = ANIMAL_CARE_CHICKEN_IDLE;
         feed_states[i] = ANIMAL_CARE_FEED_IDLE;
@@ -778,7 +778,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                     for (slot = 0; slot < 5; ++slot)
                         feed_states[slot] = ANIMAL_CARE_FEED_IDLE;
-                    selection_index = 0;
+                    sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                     animation_dirty = 1;
                     chicken_y[2] = 0x70;
                     timers[2] = 0;
@@ -885,7 +885,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
             u8 * const bytes = reinterpret_cast<u8 *>(this);
             size_t const dirty_offset = offsetof(HarvestSpriteAnimalCareCore, chicken_graphics_dirty);
             if (frame == 0) {
-                selection_index = 3;
+                sprite_motion = ANIMAL_CARE_SPRITE_FEED;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
                 chicken_graphics_dirty[2] = 1;
@@ -896,14 +896,14 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 music_player_2.Start(AUDIO_SFX_ERROR);
             } else if (frame == 60) {
                 timers[2] = 0;
-                selection_index = 0;
+                sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
                 u8 * flags = bytes + dirty_offset;
                 flags[slot] = 1;
             } else if (frame == 90) {
                 feed_states[2] = ANIMAL_CARE_FEED_REQUESTED;
-                selection_index = 3;
+                sprite_motion = ANIMAL_CARE_SPRITE_FEED;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_HUNGRY;
                 u8 * flags = bytes + dirty_offset;
@@ -913,7 +913,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 feed_states[2] = ANIMAL_CARE_FEED_IDLE;
                 timers[2] = 2;
                 phase_flags[2] = 1;
-                selection_index = 0;
+                sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
                 u8 * flags = bytes + dirty_offset;
@@ -934,14 +934,14 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 chicken_graphics_dirty[2] = 1;
                 music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
             } else if (frame == 240) {
-                selection_index = 3;
+                sprite_motion = ANIMAL_CARE_SPRITE_FEED;
                 animation_dirty = 1;
                 feed_states[2] = ANIMAL_CARE_FEED_IDLE;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_ENTERING;
                 chicken_graphics_dirty[2] = 1;
                 music_player_2.Start(AUDIO_SFX_THROW_ITEM);
             } else if (frame == 270) {
-                selection_index = 0;
+                sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
                 chicken_graphics_dirty[2] = 1;
@@ -1018,44 +1018,44 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                     if (slot == 5) {
                         all_outside = 1;
-                        selection_index = 1;
+                        sprite_motion = ANIMAL_CARE_SPRITE_MOVE_LEFT;
                         animation_dirty = 1;
                     }
                 } else {
-                    switch (selection_index) {
-                    case 0:
+                    switch (sprite_motion) {
+                    case ANIMAL_CARE_SPRITE_IDLE:
                         break;
-                    case 1:
+                    case ANIMAL_CARE_SPRITE_MOVE_LEFT:
                         feed_cursor_x -= 2;
                         UpdateAnimalCareFeedSlotIndex(this);
                         if (feed_slot_index == 0) {
-                            selection_index = 3;
+                            sprite_motion = ANIMAL_CARE_SPRITE_FEED;
                             animation_dirty = 1;
                             feed_states[0] = ANIMAL_CARE_FEED_IDLE;
                             fed[0] = 1;
                             music_player_2.Start(AUDIO_SFX_THROW_ITEM);
                         } else if (feed_slot_index == 2) {
-                            selection_index = 0;
+                            sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                             animation_dirty = 1;
                         }
                         break;
-                    case 2:
+                    case ANIMAL_CARE_SPRITE_MOVE_RIGHT:
                         feed_cursor_x += 2;
                         UpdateAnimalCareFeedSlotIndex(this);
                         if (feed_slot_index != 0 && feed_slot_index != 5) {
-                            selection_index = 3;
+                            sprite_motion = ANIMAL_CARE_SPRITE_FEED;
                             animation_dirty = 1;
                             feed_states[feed_slot_index] = ANIMAL_CARE_FEED_IDLE;
                             fed[feed_slot_index] = 1;
                             music_player_2.Start(AUDIO_SFX_THROW_ITEM);
                         }
                         break;
-                    case 3:
+                    case ANIMAL_CARE_SPRITE_FEED:
                         if (++feeding_pause > 30) {
                             if (feed_slot_index != 4)
-                                selection_index = 2;
+                                sprite_motion = ANIMAL_CARE_SPRITE_MOVE_RIGHT;
                             else
-                                selection_index = 1;
+                                sprite_motion = ANIMAL_CARE_SPRITE_MOVE_LEFT;
                             animation_dirty = 1;
                             feeding_pause = 0;
                         }
@@ -1084,7 +1084,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     wait_frames[4] = 60;
                     feed_slot_index = 4;
                     feed_cursor_x = 168;
-                    selection_index = 0;
+                    sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                     animation_dirty = 1;
                     feeding_pause = 0;
 
@@ -1148,11 +1148,11 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                 }
 
-                switch (selection_index) {
-                case 0: {
+                switch (sprite_motion) {
+                case ANIMAL_CARE_SPRITE_IDLE: {
                     i32 target = feeding_order[order_index];
                     if (static_cast<i32>(chicken_phases[target]) > ANIMAL_CARE_CHICKEN_WAITING) {
-                        selection_index = 3;
+                        sprite_motion = ANIMAL_CARE_SPRITE_FEED;
                         animation_dirty = 1;
                         fed[target] = 1;
                         feed_states[feeding_order[order_index]] = ANIMAL_CARE_FEED_IDLE;
@@ -1164,7 +1164,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     feed_cursor_x -= 2;
                     UpdateAnimalCareFeedSlotIndex(this);
                     if (feed_slot_index == feeding_order[order_index]) {
-                        selection_index = 0;
+                        sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                         animation_dirty = 1;
                     }
                     break;
@@ -1172,7 +1172,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     feed_cursor_x += 2;
                     UpdateAnimalCareFeedSlotIndex(this);
                     if (feed_slot_index == feeding_order[order_index]) {
-                        selection_index = 0;
+                        sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                         animation_dirty = 1;
                     }
                     break;
@@ -1180,9 +1180,9 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     if (++feeding_pause == 30) {
                         feeding_pause = 0;
                         if (order_index == 0 || order_index == 2)
-                            selection_index = 1;
+                            sprite_motion = ANIMAL_CARE_SPRITE_MOVE_LEFT;
                         else if (order_index == 1 || order_index == 3)
-                            selection_index = 2;
+                            sprite_motion = ANIMAL_CARE_SPRITE_MOVE_RIGHT;
                         animation_dirty = 1;
                         ++order_index;
                     }
@@ -1380,7 +1380,7 @@ extern "C" void * memcpy(void *, void const *, u32);
 extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core)
 {
     i32 i = 0;
-    core->selection_index = i;
+    core->sprite_motion = i;
     core->animation_dirty = 1;
     for (; i < static_cast<i32>(ARRAY_COUNT(core->chicken_phases)); ++i) {
         if (static_cast<i32>(core->chicken_phases[i]) != ANIMAL_CARE_CHICKEN_OUTSIDE) {
@@ -1728,42 +1728,42 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
     GetHardwareRepeatedKeys(&core->state);
     u32 held = GetHardwareHeldKeys(&core->state);
     u32 pressed = GetHardwarePressedKeys(&core->state);
-    switch (core->selection_index) {
-    case 1:
-    case 2:
+    switch (core->sprite_motion) {
+    case ANIMAL_CARE_SPRITE_MOVE_LEFT:
+    case ANIMAL_CARE_SPRITE_MOVE_RIGHT:
         {
             u32 horizontal = held & (DPAD_LEFT | DPAD_RIGHT);
             if (horizontal == 0) {
                 UpdateAnimalCareFeedSlotIndex(core);
                 if (core->feed_slot_index != 5) {
-                    core->selection_index = 0;
+                    core->sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                     core->animation_dirty = 1;
                 }
-            } else if ((held & DPAD_LEFT) && core->selection_index != 1) {
-                core->selection_index = 1;
+            } else if ((held & DPAD_LEFT) && core->sprite_motion != ANIMAL_CARE_SPRITE_MOVE_LEFT) {
+                core->sprite_motion = ANIMAL_CARE_SPRITE_MOVE_LEFT;
                 core->animation_dirty = 1;
-            } else if ((held & DPAD_RIGHT) && core->selection_index != 2) {
-                core->selection_index = 2;
+            } else if ((held & DPAD_RIGHT) && core->sprite_motion != ANIMAL_CARE_SPRITE_MOVE_RIGHT) {
+                core->sprite_motion = ANIMAL_CARE_SPRITE_MOVE_RIGHT;
                 core->animation_dirty = 1;
             }
         }
         break;
-    case 0:
+    case ANIMAL_CARE_SPRITE_IDLE:
         if ((held & A_BUTTON) && core->feed_action_ready)
             ApplyAnimalCareFeedAction(core);
-        if (core->selection_index == 0) {
+        if (core->sprite_motion == ANIMAL_CARE_SPRITE_IDLE) {
             if (held & DPAD_LEFT) {
-                core->selection_index = 1;
+                core->sprite_motion = ANIMAL_CARE_SPRITE_MOVE_LEFT;
                 core->animation_dirty = 1;
             } else if (held & DPAD_RIGHT) {
-                core->selection_index = 2;
+                core->sprite_motion = ANIMAL_CARE_SPRITE_MOVE_RIGHT;
                 core->animation_dirty = 1;
             }
         }
         break;
-    case 3:
+    case ANIMAL_CARE_SPRITE_FEED:
         if (++core->feed_action_frames > 30) {
-            core->selection_index = 0;
+            core->sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
             core->animation_dirty = 1;
             core->feed_action_frames = 0;
             if (held & A_BUTTON)
@@ -1773,9 +1773,9 @@ extern "C" void UpdateAnimalCareInput(HarvestSpriteAnimalCareCore * core)
     }
     if (core->feed_action_ready == 0 && (held & A_BUTTON) == 0)
         core->feed_action_ready = 1;
-    if (core->selection_index == 1 && core->feed_cursor_x > 73)
+    if (core->sprite_motion == ANIMAL_CARE_SPRITE_MOVE_LEFT && core->feed_cursor_x > 73)
         core->feed_cursor_x -= 2;
-    else if (core->selection_index == 2 && core->feed_cursor_x <= 166)
+    else if (core->sprite_motion == ANIMAL_CARE_SPRITE_MOVE_RIGHT && core->feed_cursor_x <= 166)
         core->feed_cursor_x += 2;
     if (pressed & START_BUTTON)
         ToggleAnimalCareAnimationPause(core);
@@ -1880,9 +1880,7 @@ extern "C" void AdvanceAnimalCareSlotCounters(HarvestSpriteAnimalCareCore * core
 
 u16 GetAnimalCareSpriteResourceIndex(HarvestSpriteAnimalCareCore * self)
 {
-    return gAnimalCareSpriteSelectionResourceIndices[
-               self->selection_index] +
-        self->sprite_variant * 0x54;
+    return gAnimalCareSpriteAnimations[self->sprite_motion] + self->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
 }
 
 extern "C" u16 GetAnimalCareFeedResourceIndex(HarvestSpriteAnimalCareCore * core, u32 index)
@@ -1912,7 +1910,7 @@ extern "C" u16 GetAnimalCareInstructionPortrait(HarvestSpriteAnimalCareCore cons
 extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
 {
     UpdateAnimalCareFeedSlotIndex(core);
-    core->selection_index = 3;
+    core->sprite_motion = ANIMAL_CARE_SPRITE_FEED;
     core->animation_dirty = 1;
     if (core->feed_states[core->feed_slot_index] == ANIMAL_CARE_FEED_IDLE) {
         if (core->chicken_phases[core->feed_slot_index] == ANIMAL_CARE_CHICKEN_WAITING) {
@@ -2012,15 +2010,22 @@ u8 const gAnimalCareFeedSlotXPositions[5] = {
     72, 96, 120, 144, 168,
 };
 
-u16 const gAnimalCareSpriteSelectionResourceIndices[4] = {
-    0x0448, 0x0446, 0x0447, 0x044C,
+u16 const gAnimalCareSpriteAnimations[ANIMAL_CARE_SPRITE_MOTION_COUNT] = {
+    ANIMATION_STAID_FEED_IDLE,
+    ANIMATION_STAID_FEED_WALK_LEFT,
+    ANIMATION_STAID_FEED_WALK_RIGHT,
+    ANIMATION_STAID_FEED_THROW,
 };
 u16 const gAnimalCareFeedResourceIndices[3] = {
     1, 0, 0,
 };
 // The draw loop skips the outside and reentry-delay phases.
 u16 const gAnimalCareChickenResourceIndices[5] = {
-    0x074D, 0x0755, 0x0761, 0x0751, 0x0750,
+    ANIMATION_CHICKEN_IDLE_UP,
+    ANIMATION_CHICKEN_WAITING_UP,
+    ANIMATION_CHICKEN_HUNGRY_UP,
+    ANIMATION_CHICKEN_WALK_UP,
+    ANIMATION_CHICKEN_WALK,
 };
 u16 const gAnimalCareTimerResourceIndices[3] = {
     0, 0, 5,

@@ -84,6 +84,14 @@ struct HarvestSpriteAnimalCareUiScene : AScene {
     HarvestSpriteAnimalCareCore * core;
 };
 
+enum AnimalCareSpriteMotion {
+    ANIMAL_CARE_SPRITE_IDLE,
+    ANIMAL_CARE_SPRITE_MOVE_LEFT,
+    ANIMAL_CARE_SPRITE_MOVE_RIGHT,
+    ANIMAL_CARE_SPRITE_FEED,
+    ANIMAL_CARE_SPRITE_MOTION_COUNT,
+};
+
 enum AnimalCareChickenPhase {
     ANIMAL_CARE_CHICKEN_IDLE = 0,
     ANIMAL_CARE_CHICKEN_WAITING = 1,
@@ -173,7 +181,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u32 phase;
     u32 animations_paused;
     u32 result_phase;
-    i32 selection_index;      /* +0x844, indexes the husbandry selection values */
+    i32 sprite_motion;        /* +0x844 */
     AnimalCareChickenPhase chicken_phases[5];
     i32 timers[5];            /* +0x85C, state timer per slot (1..2 means running) */
     AnimalCareFeedState feed_states[5];
@@ -228,7 +236,7 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary[];
 extern u8 const gAnimalCareFeedSlotXPositions[5];
-extern u16 const gAnimalCareSpriteSelectionResourceIndices[4];
+extern u16 const gAnimalCareSpriteAnimations[ANIMAL_CARE_SPRITE_MOTION_COUNT];
 
 extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i32 frame);
 extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core);

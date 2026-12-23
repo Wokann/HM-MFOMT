@@ -1121,12 +1121,12 @@ extern "C" u16 SelectHarvestingSpriteAnimation(HarvestSpriteHarvestingCore & cor
     switch (core.phase) {
     case SPRITE_GAME_INSTRUCTIONS: {
         if (core.instruction_success_animation != 0)
-            return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_SUCCESS]
+            return gHarvestingSpriteAnimations[HARVEST_ANIMATION_SUCCESS]
                 + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
         if (core.instruction_fatigue_animation != 0)
-            return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_FATIGUE]
+            return gHarvestingSpriteAnimations[HARVEST_ANIMATION_FATIGUE]
                 + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
-        u16 const * offset = gHarvestingSpriteAnimationOffsets;
+        u16 const * offset = gHarvestingSpriteAnimations;
         i32 row = core.action_active * HARVEST_ANIMATION_ACTION_STAGES;
         i32 column = core.animation_stage + HARVEST_ANIMATION_ACTION_FIRST;
         std::advance(offset, row + column);
@@ -1135,7 +1135,7 @@ extern "C" u16 SelectHarvestingSpriteAnimation(HarvestSpriteHarvestingCore & cor
     case SPRITE_GAME_PLAYING:
         switch (core.activity_state) {
         case HARVESTING_ACTIVE: {
-            u16 const * offset = gHarvestingSpriteAnimationOffsets;
+            u16 const * offset = gHarvestingSpriteAnimations;
             i32 row = core.action_active * HARVEST_ANIMATION_ACTION_STAGES;
             i32 column = core.animation_stage + HARVEST_ANIMATION_ACTION_FIRST;
             std::advance(offset, row + column);
@@ -1144,22 +1144,22 @@ extern "C" u16 SelectHarvestingSpriteAnimation(HarvestSpriteHarvestingCore & cor
         case HARVESTING_RECOVERING: {
             if (core.force_idle_animation != 0) {
                 core.force_idle_animation = 0;
-                return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
+                return gHarvestingSpriteAnimations[HARVEST_ANIMATION_ACTION_FIRST]
                     + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
             }
             if (core.harvest_succeeded != 0)
-                return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_SUCCESS]
+                return gHarvestingSpriteAnimations[HARVEST_ANIMATION_SUCCESS]
                     + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
             u32 alternate = static_cast<u16>(rand()) >> 15;
-            return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ALTERNATE_FIRST + alternate]
+            return gHarvestingSpriteAnimations[HARVEST_ANIMATION_ALTERNATE_FIRST + alternate]
                 + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
         }
         default:
-            return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
+            return gHarvestingSpriteAnimations[HARVEST_ANIMATION_ACTION_FIRST]
                 + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
         }
     default:
-        return gHarvestingSpriteAnimationOffsets[HARVEST_ANIMATION_ACTION_FIRST]
+        return gHarvestingSpriteAnimations[HARVEST_ANIMATION_ACTION_FIRST]
             + core.sprite_variant * SPRITE_GAME_ANIMATION_STRIDE;
     }
 }
@@ -1283,12 +1283,19 @@ HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder 
 
 // The first three entries select the success and alternate result animations.
 // The remaining entries are two rows of four action stages.
-// JP begins this native halfword lookup at a byte-aligned address.  Preserve
-// that physical layout explicitly; the US native code is the decoded caller.
-u16 const gHarvestingSpriteAnimationOffsets[11] ALIGN(1) = {
-        0x0422, 0x0426, 0x042A, 0x041A, 0x042E, 0x0432,
-        0x0436, 0x041E, 0x043A, 0x043E, 0x0442,
-    };
+u16 const gHarvestingSpriteAnimations[11] ALIGN(1) = {
+    ANIMATION_STAID_HARVEST_SUCCESS_LEFT,
+    ANIMATION_STAID_HARVEST_ALTERNATE_LEFT,
+    ANIMATION_STAID_HARVEST_FATIGUE_LEFT,
+    ANIMATION_STAID_HARVEST_REST_0_LEFT,
+    ANIMATION_STAID_HARVEST_REST_1_LEFT,
+    ANIMATION_STAID_HARVEST_REST_2_LEFT,
+    ANIMATION_STAID_HARVEST_REST_3_LEFT,
+    ANIMATION_STAID_HARVEST_PULL_0_LEFT,
+    ANIMATION_STAID_HARVEST_PULL_1_LEFT,
+    ANIMATION_STAID_HARVEST_PULL_2_LEFT,
+    ANIMATION_STAID_HARVEST_PULL_3_LEFT,
+};
 
 u16 const gHarvestingInstructionPortraits[7] ALIGN(2) = {
     TALK_PORTRAIT_STAID_NORMAL,
