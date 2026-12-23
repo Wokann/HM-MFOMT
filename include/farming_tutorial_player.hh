@@ -74,6 +74,14 @@ struct FarmingTutorialPlayerSpriteController : EntitySpriteController {
 };
 
 struct FarmingTutorialPlayer : FarmingTutorialPlayerBase {
+    enum Action {
+        ACTION_IDLE = 0,
+        ACTION_THROW_ITEM = 1,
+        ACTION_USE_ITEM = 2,
+        ACTION_HOLD_ITEM = 3,
+        ACTION_SHOW_TOOL = 4,
+    };
+
     FarmingTutorialPlayer(FarmingTutorialWorldBase * world);
 
     virtual void UpdateWhileSuspended(EntityUpdateContext const & context);

@@ -19,6 +19,14 @@ struct Farmer;
 struct MapTerrainView;
 struct AnimalActor;
 typedef bool (AnimalActor::*AnimalInteractionPredicate)() const;
+
+enum PlayerMovementMode {
+    PLAYER_MOVE_STILL = 0,
+    PLAYER_MOVE_WALK = 1,
+    PLAYER_MOVE_RUN = 2,
+    PLAYER_MOVE_COUNT,
+};
+
 enum PlayerToolActionKind {
     PLAYER_TOOL_ACTION_SICKLE = 0,
     PLAYER_TOOL_ACTION_AXE = 1,

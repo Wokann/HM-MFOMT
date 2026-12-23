@@ -338,7 +338,7 @@ enum { NO_SELECTED_ANIMAL = 100 };
 
 PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
     : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
-      action_state(0), action_timer(0), movement_mode(0), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
+      action_state(0), action_timer(0), movement_mode(PLAYER_MOVE_STILL), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
       tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
       caught_fish(gText_NotAvailable), action_had_effect(0), whistle_targets(0), holding_tool(false),
       tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
@@ -430,7 +430,7 @@ void PlayerActor::ResumeNormalUpdates()
 void PlayerActor::vfunc_A4()
 {
     action_state = 0;
-    movement_mode = 0;
+    movement_mode = PLAYER_MOVE_STILL;
     empty_handed_idle_frames = 0;
 }
 
@@ -924,7 +924,7 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
         }
         }
         if ((slide_direction == direction || slide_distance > MaxSlideBeforeJump) &&
-            map_id == MAP_FARM && player->movement_mode == 2 &&
+            map_id == MAP_FARM && player->movement_mode == PLAYER_MOVE_RUN &&
             CanPlayerLeapFromFarmField(player, *map, direction, bounds)) {
             GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
                 AUDIO_SFX_ENTER_HOT_SPRING);
@@ -1354,22 +1354,22 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 0:
         if (!IsHeldItemEmpty(&player.farmer->held_item)) {
             switch (player.movement_mode) {
-            case 0:
+            case PLAYER_MOVE_STILL:
                 result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
                 break;
-            case 1:
+            case PLAYER_MOVE_WALK:
                 result = ANIMATION_PLAYER_WALK_HOLDING_ITEM;
                 break;
-            case 2:
+            case PLAYER_MOVE_RUN:
                 result = ANIMATION_PLAYER_RUN_HOLDING_ITEM;
                 break;
             }
         } else {
             switch (player.movement_mode) {
-            case 0:
+            case PLAYER_MOVE_STILL:
                 result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
                 break;
-            case 1: {
+            case PLAYER_MOVE_WALK: {
                 u8 pushing = player.animal_push_timeout;
                 i32 movement_animation = ANIMATION_PLAYER_MOVE_ANIMAL;
                 if (!pushing)
@@ -1377,7 +1377,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
                 result = movement_animation;
                 break;
             }
-            case 2: {
+            case PLAYER_MOVE_RUN: {
                 u8 pushing = player.animal_push_timeout;
                 i32 movement_animation = ANIMATION_PLAYER_MOVE_ANIMAL;
                 if (!pushing)
@@ -1502,15 +1502,15 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 7: {
         AActorEntity * companion = static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE));
         switch (player.movement_mode) {
-        case 0:
+        case PLAYER_MOVE_STILL:
             result = 234;
             companion->SetAnimIfChanged(1962);
             break;
-        case 1:
+        case PLAYER_MOVE_WALK:
             result = ANIMATION_PLAYER_RIDING_HORSE_WALK;
             companion->SetAnimIfChanged(1966);
             break;
-        case 2:
+        case PLAYER_MOVE_RUN:
             result = 230;
             companion->SetAnimIfChanged(1970);
             break;
@@ -2583,7 +2583,7 @@ FarmingTutorialPlayerBase::FarmingTutorialPlayerBase(FarmingTutorialWorldBase * 
 }
 
 FarmingTutorialPlayer::FarmingTutorialPlayer(FarmingTutorialWorldBase * world)
-    : FarmingTutorialPlayerBase(world), action(0), show_tool_countdown(0),
+    : FarmingTutorialPlayerBase(world), action(ACTION_IDLE), show_tool_countdown(0),
       graphic(), action_active(false), held_graphic_id(0),
       skip_action_update(false), holding_item(false)
 {
@@ -2621,13 +2621,13 @@ void FarmingTutorialPlayer::UpdateWhileSuspended(
 void FarmingTutorialPlayer::UpdateAction()
 {
     switch (action) {
-    case 0:
+    case ACTION_IDLE:
         action_active = false;
         break;
-    case 1: {
+    case ACTION_THROW_ITEM: {
         graphic.UpdateMotion();
         if (IsAnimationCountdownZero()) {
-            action = 0;
+            action = ACTION_IDLE;
             i32 x = GetQ16X() >> 16;
             i32 y = GetQ16Y() >> 16;
             switch (static_cast<i32>(GetFacing())) {
@@ -2653,23 +2653,23 @@ void FarmingTutorialPlayer::UpdateAction()
         }
         break;
     }
-    case 2:
+    case ACTION_USE_ITEM:
         if (IsAnimationCountdownZero()) {
-            action = 0;
+            action = ACTION_IDLE;
             graphic.visible = 0;
             holding_item = false;
         }
         break;
-    case 3:
+    case ACTION_HOLD_ITEM:
         if (IsAnimationCountdownZero()) {
             graphic.SetPosition(0, 0, 21 << 16);
-            action = 0;
+            action = ACTION_IDLE;
             holding_item = true;
         }
         break;
-    case 4:
+    case ACTION_SHOW_TOOL:
         if (--show_tool_countdown == 0) {
-            action = 0;
+            action = ACTION_IDLE;
             graphic.visible = 0;
         }
         break;
@@ -2682,18 +2682,18 @@ u32 FarmingTutorialPlayer::GetActionAnimation() const
 
     switch (action)
     {
-    case 0:
+    case ACTION_IDLE:
         animation = !holding_item ? ANIMATION_PLAYER_IDLE_EMPTY_HANDED
                                   : ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
         break;
-    case 1:
-    case 2:
+    case ACTION_THROW_ITEM:
+    case ACTION_USE_ITEM:
         animation = ANIMATION_PLAYER_PUT_AWAY_PRESENTED_ITEM;
         break;
-    case 3:
+    case ACTION_HOLD_ITEM:
         animation = ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM;
         break;
-    case 4:
+    case ACTION_SHOW_TOOL:
         animation = ANIMATION_PLAYER_RAISE_ARMS;
         break;
     }
@@ -2716,7 +2716,7 @@ void FarmingTutorialPlayer::ShowHoldingTool(i32 tool_id)
             controller->entity->GetGameObject()->GetObjectIconArchive(), index);
         controller->resource_index = index;
     }
-    action = 4;
+    action = ACTION_SHOW_TOOL;
     show_tool_countdown = 20;
     skip_action_update = true;
     SetAnim((u16)GetActionAnimation());
@@ -2742,7 +2742,7 @@ void FarmingTutorialPlayer::BeginHoldingGraphic(u16 resource_index, bool alterna
             controller->resource_sprite.SetResource(
                 controller->entity->GetGameObject()->GetActorAnimationArchive(), resource_index);
     }
-    action = 3;
+    action = ACTION_HOLD_ITEM;
     switch (static_cast<i32>(GetFacing())) {
     case FACING_LEFT:
         graphic.SetPosition(-(10 << 16), 0, 12 << 16);
@@ -2778,7 +2778,7 @@ void FarmingTutorialPlayer::ThrowHeldItem()
         graphic.SetVelocity(0, 0x1AAAA, 0);
         break;
     }
-    action = 1;
+    action = ACTION_THROW_ITEM;
     skip_action_update = true;
     SetAnim((u16)GetActionAnimation());
     action_active = true;
@@ -2786,7 +2786,7 @@ void FarmingTutorialPlayer::ThrowHeldItem()
 
 void FarmingTutorialPlayer::UseHeldItem()
 {
-    action = 2;
+    action = ACTION_USE_ITEM;
     skip_action_update = true;
     SetAnim((u16)GetActionAnimation());
     action_active = true;
@@ -3309,7 +3309,7 @@ extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
             static_cast<i32>(player->y_speed_q16) >> 16);
         Box * next_bounds = &moved_bounds;
 
-        if (player->movement_mode != 2) {
+        if (player->movement_mode != PLAYER_MOVE_RUN) {
             slot_count = ARRAY_COUNT(gPlayerCollisionEntitySlots);
             collision_slots = gPlayerCollisionEntitySlots;
         } else {
@@ -3444,7 +3444,7 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
         pressed = input->pressed;
     }
 
-    player->movement_mode = 0;
+    player->movement_mode = PLAYER_MOVE_STILL;
     if (!player->condition_action && (pressed & A_BUTTON)) {
         Location target = player->AEntity::GetLocation();
         switch (player->facing) {
@@ -3514,18 +3514,18 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
             u32 const control_scheme = player->save_image->display_options.control_scheme;
             if (control_scheme == 0) {
                 if (!keys.buttons.r) {
-                    player->movement_mode = 1;
+                    player->movement_mode = PLAYER_MOVE_WALK;
                 } else {
-                    player->movement_mode = 2;
+                    player->movement_mode = PLAYER_MOVE_RUN;
                     dx *= 2;
                     dy *= 2;
                 }
             } else if (!keys.buttons.r) {
-                player->movement_mode = 2;
+                player->movement_mode = PLAYER_MOVE_RUN;
                 dx *= 2;
                 dy *= 2;
             } else {
-                player->movement_mode = 1;
+                player->movement_mode = PLAYER_MOVE_WALK;
             }
         }
     }
@@ -4287,7 +4287,7 @@ tile_ready:
 
 extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState * input)
 {
-    u8 footstep_intervals[3];
+    u8 footstep_intervals[PLAYER_MOVE_COUNT];
     HardwareKeySnapshot pressed;
     HardwareKeySnapshot held;
     HeldItem * held_item;
@@ -4383,7 +4383,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         }
     }
 
-    if (player->movement_mode == 0 && static_cast<u8>(IsHeldItemEmpty(held_item))) {
+    if (player->movement_mode == PLAYER_MOVE_STILL && static_cast<u8>(IsHeldItemEmpty(held_item))) {
         {
             u16 elapsed = player->empty_handed_idle_frames;
             u32 idle_limit = 600;
@@ -4402,11 +4402,11 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
 
     u8 movement_or_interval = player->movement_mode;
     switch (movement_or_interval) {
-    case 0:
+    case PLAYER_MOVE_STILL:
         player->footstep_frames = 0;
         break;
-    case 1:
-    case 2:
+    case PLAYER_MOVE_WALK:
+    case PLAYER_MOVE_RUN:
         player->footstep_frames++;
         break;
     }
@@ -4417,7 +4417,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         held.value = input->held;
         pressed.value = input->pressed;
     }
-    player->movement_mode = 0;
+    player->movement_mode = PLAYER_MOVE_STILL;
     u8 const * pressed_bytes = pressed.bytes;
     if (pressed_bytes[0] & A_BUTTON) {
         player->action_state = 1;
@@ -4483,18 +4483,18 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
             u32 const control_scheme = player->save_image->display_options.control_scheme;
             if (control_scheme == 0) {
                 if (!held.buttons.r) {
-                    player->movement_mode = 1;
+                    player->movement_mode = PLAYER_MOVE_WALK;
                 } else {
-                    player->movement_mode = 2;
+                    player->movement_mode = PLAYER_MOVE_RUN;
                     horizontal_step *= 2;
                     vertical_step *= 2;
                 }
             } else if (!held.buttons.r) {
-                player->movement_mode = 2;
+                player->movement_mode = PLAYER_MOVE_RUN;
                 horizontal_step *= 2;
                 vertical_step *= 2;
             } else {
-                player->movement_mode = 1;
+                player->movement_mode = PLAYER_MOVE_WALK;
             }
 
             player->x_speed_q16 = horizontal_step * 0x10000;
@@ -4502,7 +4502,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         }
     }
 
-    memcpy(footstep_intervals, gPlayerFootstepIntervalsByMovementMode, 3);
+    memcpy(footstep_intervals, gPlayerFootstepIntervalsByMovementMode, sizeof(footstep_intervals));
     // Reuse the movement byte local for its footstep interval, as in the Thumb code.
     movement_or_interval = footstep_intervals[player->movement_mode];
     if (movement_or_interval && player->footstep_frames >= movement_or_interval) {
@@ -4522,10 +4522,10 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
 
     bool const advance_pedometer = (player->animation_countdown == 0);
     if (advance_pedometer) {
-        if (player->movement_mode == 1) {
+        if (player->movement_mode == PLAYER_MOVE_WALK) {
             UpdatePlayerPedometer(*player);
             return;
-        } else if (player->movement_mode == 2) {
+        } else if (player->movement_mode == PLAYER_MOVE_RUN) {
             UpdatePlayerPedometer(*player);
             UpdatePlayerPedometer(*player);
         }
@@ -5824,9 +5824,9 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     case 45: {
         if (PLAYER_ANIMATION_FINISHED()) {
-            u32 walk_mode = 0;
+            u32 stopped = PLAYER_MOVE_STILL;
             this->action_state = 7;
-            this->movement_mode = walk_mode;
+            this->movement_mode = stopped;
             FinishPlayerJumpMotion(this);
             ::UpdatePlayerPedometer(*this);
         }
@@ -5839,7 +5839,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         i32 next;
         if (PLAYER_ANIMATION_FINISHED()) {
             this->action_state = 0;
-            this->movement_mode = 0;
+            this->movement_mode = PLAYER_MOVE_STILL;
             FinishPlayerJumpMotion(this);
             {
                 PlayerHeldGraphic * held = &this->held_graphic;
