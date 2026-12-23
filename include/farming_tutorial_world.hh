@@ -23,7 +23,7 @@ struct FarmingTutorialWorldBase : GameObjectBase {
     virtual i32 GetMapPixelWidth(u32 map_id) = 0;
     virtual i32 GetMapPixelHeight(u32 map_id) = 0;
     virtual MapTerrainView GetMapTerrain(u32 map_id) = 0;
-    virtual void vfunc_38(u32 entity_id) = 0;
+    virtual void RebuildEntity(u32 entity_id) = 0;
     virtual void RemoveEntity(u32 index) = 0;
     virtual AEntity * GetEntity(u32 id) = 0;
     virtual AEntity * GetEntity(u32 id) const = 0;
@@ -84,7 +84,7 @@ struct FarmingTutorialWorld : FarmingTutorialWorldBase {
     virtual i32 GetMapPixelWidth(u32 map_id);
     virtual i32 GetMapPixelHeight(u32 map_id);
     virtual MapTerrainView GetMapTerrain(u32 map_id);
-    virtual void vfunc_38(u32 entity_id);
+    virtual void RebuildEntity(u32 entity_id);
     virtual void RemoveEntity(u32 index);
     virtual AEntity * GetEntity(u32 id);
     virtual AEntity * GetEntity(u32 id) const;

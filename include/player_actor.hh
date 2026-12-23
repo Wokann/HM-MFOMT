@@ -189,7 +189,7 @@ struct PlayerActor : PlayerActorBase {
     u8 GetUseOutfitPalette() const;
     u32 IsActionTargetEntityId(u32 entity_id) const;
     bool IsOnOverworld() const;
-    /* vt+3C */ virtual u8 vfunc_3C() const;
+    /* vt+3C */ virtual u8 IsActionActive() const;
     /* vt+40 */ virtual bool IsRidingHorse() const;
     /* vt+44 */ virtual bool IsHoldingTool();
     /* vt+48 */ virtual bool TryShipHeldItem();
@@ -214,12 +214,12 @@ struct PlayerActor : PlayerActorBase {
     // The caller borrows the catch stored on the player.
     /* vt+90 */ virtual FishingCatchResult const * GetCaughtFish();
     // Native byte getter at +0xC1; its gameplay role remains unknown.
-    /* vt+94 */ virtual u8 vfunc_94() const;
+    /* vt+94 */ virtual u8 CanOpenMenu() const;
     // World clock guard, distinct from the player update-suspension byte.
     /* vt+98 */ virtual bool IsClockPausedByAction();
     /* vt+9C */ virtual void SetUpdateSuspended(u8 suspended);
     /* vt+A0 */ virtual u8 GetUpdateSuspended() const;
-    /* vt+A4 */ virtual void vfunc_A4();
+    /* vt+A4 */ virtual void ResetToIdle();
     /* vt+A8 */ virtual void EnterHotSpringBathingState();
     /* vt+AC */ virtual void ExitHotSpringBathingState();
     u32 FindUnblockedTerrainStepX(MapTerrainView const & map, Box const & bounds,
@@ -299,7 +299,7 @@ struct PlayerActor : PlayerActorBase {
     i32 mounting_velocity_x_q16;
     i32 mounting_velocity_y_q16;
     u8 action_active;
-    u8 unk_C1;
+    u8 can_open_menu;
     u8 update_suspended;
     u8 condition_action;
     u8 footstep_frames;

@@ -205,7 +205,7 @@ GameSceneWorld::GameSceneWorld(GameStateSaveImage * save, GameScene * scene,
     data.sprite_effects = nullptr;
     data.sprite_effects = new WorldSpriteEffects(this, data.map->map_data_id);
     for (u32 index = 0; index < ARRAY_COUNT(data.entities); ++index)
-        vfunc_38(index);
+        RebuildEntity(index);
 
     // Keep the weather slot address live across sprite and entity initialization.
     SmartPtr<GameSceneWeatherEffect> GameSceneWorld::* weather_slot = &GameSceneWorld::weather_effect;
@@ -1190,7 +1190,7 @@ EC TimeOfDayPeriod GetWorldTimeOfDayPeriod(GameSceneWorld &, u32 hour)
 
 extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject *, GameStateSaveImage *);
 
-void GameSceneWorld::vfunc_38(u32 entity_id)
+void GameSceneWorld::RebuildEntity(u32 entity_id)
 {
     AEntity ** const slots = data.entities;
     AEntity ** const slot = slots + entity_id;
@@ -2070,7 +2070,7 @@ u32 GameSceneWorld::DigFarmSoil(Location const & location)
     return result;
 }
 
-void GameSceneWorld::vfunc_F4()
+void GameSceneWorld::OnHoeSwingStart()
 {
 }
 
@@ -2552,7 +2552,7 @@ void GameSceneWorld::SowSeedsAt(Location const & location, i32 crop)
     }
 }
 
-void GameSceneWorld::vfunc_E0(Location const & location, RucksackItem & output)
+void GameSceneWorld::PickUpItemAtLocation(Location const & location, RucksackItem & output)
 {
     GameSceneWorld & world = *this;
     GameSceneFarmPlotLocation hit;
@@ -2769,7 +2769,7 @@ void GameSceneWorld::EndTelevisionProgram()
     world.television_sprite = nullptr;
 }
 
-void GameSceneWorld::vfunc_114()
+void GameSceneWorld::ProcessDailyShippingPickup()
 {
     GameSceneWorld & world = *this;
     i32 value = world.save->farm.shipping_bin.GetValueShipped();
@@ -2875,7 +2875,7 @@ void GameSceneWorld::RedrawBlueFeatherShelfAfterPurchase()
     ClearSupermarketBlueFeatherDisplay(world.data.map.value);
 }
 
-void GameSceneWorld::vfunc_104()
+void GameSceneWorld::RefreshFarmhouseStocking()
 {
     GameSceneWorld & world = *this;
     QueueFarmhouseStockingTileRefresh(static_cast<GameSceneSavedMap *>(world.data.map.value));
@@ -3572,7 +3572,7 @@ void GameSceneWorld::AdvanceClockTo(GameTime const & time)
             calendar.source->time.clock_hour,
             calendar.source->time.clock_minute, 0);
     }
-    static_cast<PlayerActor *>(data.entities[ENTITY_PLAYER])->vfunc_A4();
+    static_cast<PlayerActor *>(data.entities[ENTITY_PLAYER])->ResetToIdle();
     if (scene->IsBackgroundMusicActive() && !save->event_state.HasRegisteredEvents())
         UpdateWorldBackgroundAudio(*this);
 
@@ -3871,13 +3871,13 @@ void GameSceneWorld::ShipProduct(Product const & product)
     }
 }
 
-AEntity * GameSceneWorld::vfunc_12C(u32 id)
+AEntity * GameSceneWorld::GetInteractionTarget(u32 id)
 {
     GameObject * world = this;
     return world->GetEntity(id);
 }
 
-AEntity * GameSceneWorld::vfunc_130(u32 id)
+AEntity * GameSceneWorld::ForwardEntityLookup(u32 id)
 {
     GameObject const * world = this;
     return world->GetEntity(id);

@@ -23,7 +23,7 @@ FarmingTutorialWorld::FarmingTutorialWorld(GameSceneWorldMapOwner map)
     data.sprite_effects = nullptr;
     data.sprite_effects = new WorldSpriteEffects(this, data.map->map_data_id);
     for (u32 index = 0; index < ARRAY_COUNT(data.entities); ++index)
-        vfunc_38(index);
+        RebuildEntity(index);
 }
 
 void FarmingTutorialWorld::Update(GameObjectUpdateContext const & input)
@@ -200,7 +200,7 @@ inline FarmingTutorialActor::FarmingTutorialActor(FarmingTutorialWorldBase * wor
 {
 }
 
-void FarmingTutorialWorld::vfunc_38(u32 entity_id)
+void FarmingTutorialWorld::RebuildEntity(u32 entity_id)
 {
     AEntity ** entry = data.entities;
     std::advance(entry, entity_id);

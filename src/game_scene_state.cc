@@ -518,7 +518,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 GameSceneScriptQueues & queues = gCurrentGameSceneScriptController->queues;
                 PlayerActor * player = static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER));
                 if ((phase == 3 || phase == 0) && RequestsEmpty(queues)
-                    && (!ball || !ball->IsInFlight()) && player->vfunc_94()) {
+                    && (!ball || !ball->IsInFlight()) && player->CanOpenMenu()) {
                     u8 const & shoulders = held.bytes[1];
                     if (shoulders & (L_BUTTON >> 8)) {
                         if (pressed & START_BUTTON) {
@@ -806,7 +806,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 state->script_state = 2;
             break;
         case 25:
-            if (!static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))->vfunc_3C())
+            if (!static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))->IsActionActive())
                 state->script_state = 2;
             break;
         case 26:

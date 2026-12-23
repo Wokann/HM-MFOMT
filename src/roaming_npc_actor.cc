@@ -102,10 +102,10 @@ extern "C" u16 const gInnSecondFloorRoamingNpcBehaviorAnimations[] = {
 };
 
 RoamingNpcActor::RoamingNpcActor(GameObject * game_object,
-    ActorLocation * saved_location, u32 animation, u32 unk_3C)
+    ActorLocation * saved_location, u32 animation, u32 interaction_script_id)
     : AActorEntity(game_object, *saved_location, 2, animation),
       saved_location(saved_location), avoidance_box(0, 0),
-      unk_3C(unk_3C), behavior_countdown(0), unk_40(true)
+      interaction_script_id(interaction_script_id), behavior_countdown(0), use_saved_location(true)
 {
 }
 
@@ -235,12 +235,12 @@ void RoamingNpcActor::Update(EntityUpdateContext const & context)
 
 u32 RoamingNpcActor::GetInteractionScriptId()
 {
-    return unk_3C;
+    return interaction_script_id;
 }
 
 void RoamingNpcActor::RefreshVisualController()
 {
-    if (!unk_40)
+    if (!use_saved_location)
         ResetLocation();
     behavior_countdown = 0;
     AEntity::RefreshVisualController();
@@ -249,7 +249,7 @@ void RoamingNpcActor::RefreshVisualController()
 void RoamingNpcActor::ReleaseVisualController()
 {
     AEntity::ReleaseVisualController();
-    unk_40 = false;
+    use_saved_location = false;
 }
 
 Box RoamingNpcActor::GetBox() const

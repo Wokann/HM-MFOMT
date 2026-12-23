@@ -74,7 +74,7 @@ struct PlayerSpriteSlots {
 struct PlayerActorBase : AActorEntity {
     PlayerActorBase(GameObject * world, GameStateSaveImage * save);
 
-    /* vt+3C */ virtual u8 vfunc_3C() const = 0;
+    /* vt+3C */ virtual u8 IsActionActive() const = 0;
     /* vt+40 */ virtual bool IsRidingHorse() const = 0;
     /* vt+44 */ virtual bool IsHoldingTool() = 0;
     /* vt+48 */ virtual bool TryShipHeldItem() = 0;
@@ -98,12 +98,12 @@ struct PlayerActorBase : AActorEntity {
     /* vt+8C */ virtual i32 IsPresentedItemGiftWrapped() = 0;
     /* vt+90 */ virtual FishingCatchResult const * GetCaughtFish() = 0;
     // Native byte getter at +0xC1; its gameplay role remains unknown.
-    /* vt+94 */ virtual u8 vfunc_94() const = 0;
+    /* vt+94 */ virtual u8 CanOpenMenu() const = 0;
     // World clock guard, distinct from the player update-suspension byte.
     /* vt+98 */ virtual bool IsClockPausedByAction() = 0;
     /* vt+9C */ virtual void SetUpdateSuspended(u8 suspended) = 0;
     /* vt+A0 */ virtual u8 GetUpdateSuspended() const = 0;
-    /* vt+A4 */ virtual void vfunc_A4() = 0;
+    /* vt+A4 */ virtual void ResetToIdle() = 0;
     /* vt+A8 */ virtual void EnterHotSpringBathingState() = 0;
     /* vt+AC */ virtual void ExitHotSpringBathingState() = 0;
 };

@@ -29,7 +29,7 @@ struct AnimalActor : AActorEntity {
     void RequestSound(u32 song_id);
 
     /* vt+3C */ virtual void RespondToBell(Location const & origin);
-    /* vt+40 */ virtual void vfunc_40();
+    /* vt+40 */ virtual void StopBeingPushed();
     /* vt+44 */ virtual bool CanBeHit() const;
     /* vt+48 */ virtual bool CanReceiveCowMiraclePotion() const;
     /* vt+4C */ virtual bool CanReceiveSheepMiraclePotion() const;
@@ -100,7 +100,7 @@ struct HorseActor : AnimalActor {
     virtual void Update(EntityUpdateContext const & context);
     virtual void UpdateWhileSuspended(EntityUpdateContext const & context);
     virtual EntityVisualController * CreateVisualController();
-    virtual void vfunc_40();
+    virtual void StopBeingPushed();
     virtual bool CanBeBrushed() const;
     virtual void Brush();
     virtual void RespondToPush(u32 facing, u32 frames);
@@ -154,7 +154,7 @@ struct CowActor : AnimalActor {
     virtual void Update(EntityUpdateContext const & context);
     virtual EntityVisualController * CreateVisualController();
     virtual void RespondToBell(Location const & origin);
-    virtual void vfunc_40();
+    virtual void StopBeingPushed();
     virtual bool CanBeHit() const;
     virtual bool CanReceiveCowMiraclePotion() const;
     virtual bool CanBeBrushed() const;
@@ -186,7 +186,7 @@ struct SheepActor : AnimalActor {
     virtual void Update(EntityUpdateContext const & context);
     virtual EntityVisualController * CreateVisualController();
     virtual void RespondToBell(Location const & origin);
-    virtual void vfunc_40();
+    virtual void StopBeingPushed();
     virtual bool CanBeHit() const;
     virtual bool CanReceiveSheepMiraclePotion() const;
     virtual bool CanBeBrushed() const;

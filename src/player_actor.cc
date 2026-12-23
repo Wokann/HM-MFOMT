@@ -346,7 +346,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
       unk_A4(1), empty_handed_idle_frames(0), presented_item_kind(HELD_ITEM_KIND_NONE),
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
       selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
-      action_active(0), unk_C1(0),
+      action_active(0), can_open_menu(0),
       update_suspended(false), condition_action(0), footstep_frames(0), item_landing_input_delay(0),
       use_outfit_palette(1)
 {
@@ -428,7 +428,7 @@ void PlayerActor::ResumeNormalUpdates()
     StopActorSpriteEffect(*this);
 }
 
-void PlayerActor::vfunc_A4()
+void PlayerActor::ResetToIdle()
 {
     action_state = PLAYER_ACTION_IDLE;
     movement_mode = PLAYER_MOVE_STILL;
@@ -623,7 +623,7 @@ void PlayerActor::Update(EntityUpdateContext const & context)
 
 void PlayerActor::UpdateWhileSuspended(EntityUpdateContext const & context)
 {
-    unk_C1 = 0;
+    can_open_menu = 0;
     if (!update_suspended) {
         if (action_active) {
             UpdateAction(nullptr, false);
@@ -3282,7 +3282,7 @@ extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
             for (u32 animal_slot = ENTITY_FARM_DOG; animal_slot <= ENTITY_BARN_ANIMAL_SLOT_16; animal_slot++) {
                 AnimalActor * animal = static_cast<AnimalActor *>(GetGameWorld(*player)->GetEntity(animal_slot));
                 if (animal)
-                    animal->vfunc_40();
+                    animal->StopBeingPushed();
             }
         } else if (player->animal_push_duration < MaxPushFrames) {
             player->animal_push_duration++;
@@ -4134,7 +4134,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
     default:
     {
         GameObject * current_world = GetGameWorld(*player);
-        AActorEntity * target = static_cast<AActorEntity *>(current_world->vfunc_12C(slot));
+        AActorEntity * target = static_cast<AActorEntity *>(current_world->GetInteractionTarget(slot));
         if (target != nullptr)
             script_id = static_cast<u16>(target->GetInteractionScriptId());
         break;
@@ -4238,7 +4238,7 @@ tile_ready:
             Location * saved = &player->save_image->ball_location;
             Location position(player->AEntity::GetLocation());
             *saved = position;
-            GetGameWorld(*player)->vfunc_38(ENTITY_BALL);
+            GetGameWorld(*player)->RebuildEntity(ENTITY_BALL);
             DogBallEntity * ball = static_cast<DogBallEntity *>(GetGameWorld(*player)->GetEntity(ENTITY_BALL));
             if (ball == nullptr)
                 return;
@@ -4266,7 +4266,7 @@ tile_ready:
         }
         PrimaryActionFieldPickup pickup;
         GameObject * current_world = GetGameWorld(*player);
-        current_world->vfunc_E0(*({
+        current_world->PickUpItemAtLocation(*({
             u32 const map_id = player->location_map;
             // Keep the destination address live across the packed coordinate writes.
             Location * position;
@@ -4447,7 +4447,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
                 for (u32 entity_id = ENTITY_FARM_DOG; entity_id <= ENTITY_BARN_ANIMAL_SLOT_16; entity_id++) {
                     AnimalActor * animal = static_cast<AnimalActor *>(GetGameWorld(*player)->GetEntity(entity_id));
                     if (animal)
-                        animal->vfunc_40();
+                        animal->StopBeingPushed();
                 }
             }
             if (player->facing != direction)
@@ -4671,12 +4671,12 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         --this->item_landing_input_delay;
         input = 0;
     }
-    this->unk_C1 = stopped;
+    this->can_open_menu = stopped;
 
     switch (this->action_state) {
     case PLAYER_ACTION_IDLE:
         ::UpdateIdlePlayerInput(this, input);
-        this->unk_C1 = this->action_state == PLAYER_ACTION_IDLE;
+        this->can_open_menu = this->action_state == PLAYER_ACTION_IDLE;
         break;
     case PLAYER_ACTION_PRIMARY_INPUT:
         ::UpdatePlayerPrimaryActionInput(this, input);
@@ -4686,7 +4686,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     case PLAYER_ACTION_ITEM_SHORTCUT:
         ::UpdatePlayerItemShortcutInput(this, input);
-        this->unk_C1 = this->action_state == PLAYER_ACTION_ITEM_SHORTCUT;
+        this->can_open_menu = this->action_state == PLAYER_ACTION_ITEM_SHORTCUT;
         break;
     case PLAYER_ACTION_RUCKSACK:
         ::UpdatePlayerRucksackInput(this, input);
@@ -4696,7 +4696,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     case PLAYER_ACTION_EMOTE:
         this->UpdateEmoteInput(input);
-        this->unk_C1 = this->action_state == PLAYER_ACTION_EMOTE;
+        this->can_open_menu = this->action_state == PLAYER_ACTION_EMOTE;
         break;
     case PLAYER_ACTION_RIDE_HORSE:
         ::UpdateMountedPlayerInput(this, input);
@@ -4790,7 +4790,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 animal->AddAffection(1);
             }
             GameObject * world = GetGameWorld(*this);
-            world->vfunc_38(ENTITY_FARM_DOG);
+            world->RebuildEntity(ENTITY_FARM_DOG);
             AnimalActor * actor = static_cast<AnimalActor *>(world->GetEntity(ENTITY_FARM_DOG));
             if (actor) {
                 if (this->IsNormalUpdateSuspended())
@@ -4818,7 +4818,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             }
             GameObject * world = GetGameWorld(*this);
             u32 entity_id = chicken_slot + ENTITY_ANIMAL_CHICKEN_SLOT_1;
-            world->vfunc_38(entity_id);
+            world->RebuildEntity(entity_id);
             AnimalActor * actor = static_cast<AnimalActor *>(world->GetEntity(entity_id));
             if (actor) {
                 if (this->IsNormalUpdateSuspended())
@@ -4847,7 +4847,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             Location target(this->location_map, front_x, front_y);
             target_index->SetLocation(target);
             GameObject * world = GetGameWorld(*this);
-            world->vfunc_38(ENTITY_BASKET);
+            world->RebuildEntity(ENTITY_BASKET);
             break;
         }
         }
@@ -4945,7 +4945,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
 
                 GameObject * world = GetGameWorld(*this);
                 AActorEntity * actor = static_cast<AActorEntity *>(
-                    world->vfunc_12C(target_index));
+                    world->GetInteractionTarget(target_index));
                 if (!actor)
                     return;
                 i32 script = actor->GetInteractionScriptId();
@@ -5169,7 +5169,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             this->tool_target.hoe.column = 0;
             this->hoe_coins = 0;
             this->hoe_power_berry = false;
-            GetGameWorld(*this)->vfunc_F4();
+            GetGameWorld(*this)->OnHoeSwingStart();
             this->tool_target.hoe.end_column =
                 ::gPlayerToolEffectReachByChargeLevel[this->tool_charge_level];
             if (this->tool_charge_level <= TOOL_CHARGE_MYSTRILE) {
@@ -6061,9 +6061,9 @@ FishingCatchResult const * PlayerActor::GetCaughtFish()
     return &caught_fish;
 }
 
-u8 PlayerActor::vfunc_94() const
+u8 PlayerActor::CanOpenMenu() const
 {
-    return unk_C1;
+    return can_open_menu;
 }
 
 i32 PlayerActor::IsPresentedItemGiftWrapped()
@@ -6099,7 +6099,7 @@ bool PlayerActor::IsRidingHorse() const
     return riding;
 }
 
-u8 PlayerActor::vfunc_3C() const
+u8 PlayerActor::IsActionActive() const
 {
     return action_active;
 }

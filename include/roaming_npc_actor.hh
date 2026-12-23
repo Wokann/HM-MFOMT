@@ -7,7 +7,7 @@
 struct RoamingNpcActor : AActorEntity
 {
     RoamingNpcActor(GameObject * game_object, ActorLocation * saved_location,
-        u32 animation, u32 unk_3C);
+        u32 animation, u32 interaction_script_id);
     virtual ~RoamingNpcActor();
 
     virtual Box GetBox() const;
@@ -26,9 +26,9 @@ struct RoamingNpcActor : AActorEntity
 
     /* +30 */ ActorLocation * saved_location;
     /* +34 */ Box avoidance_box;
-    /* +3C */ u16 unk_3C;
+    /* +3C */ u16 interaction_script_id;
     /* +3E */ u16 behavior_countdown;
-    /* +40 */ bool unk_40;
+    /* +40 */ bool use_saved_location;
 };
 
 

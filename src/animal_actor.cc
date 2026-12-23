@@ -129,7 +129,7 @@ void AnimalActor::RespondToBell(Location const & origin)
 {
 }
 
-void AnimalActor::vfunc_40()
+void AnimalActor::StopBeingPushed()
 {
 }
 
@@ -1212,7 +1212,7 @@ u32 HorseActor::GetBehavior() const
     }
 }
 
-void HorseActor::vfunc_40()
+void HorseActor::StopBeingPushed()
 {
     if (horse->unk_20 == 2) {
         HorseMovementState command;
@@ -1862,7 +1862,7 @@ void CowActor::RespondToBell(Location const & origin)
     }
 }
 
-void CowActor::vfunc_40()
+void CowActor::StopBeingPushed()
 {
     if (livestock->state == BarnAnimal::STATE_PUSHED) {
         BarnAnimalMovementState command;
@@ -2284,7 +2284,7 @@ void SheepActor::RespondToBell(Location const & origin)
     }
 }
 
-void SheepActor::vfunc_40()
+void SheepActor::StopBeingPushed()
 {
     if (livestock->state == BarnAnimal::STATE_PUSHED) {
         BarnAnimalMovementState command;

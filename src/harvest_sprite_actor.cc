@@ -1324,7 +1324,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
             break;
         case HARVEST_SPRITE_TARGET_HARVEST_PLOT: {
             RucksackItem item;
-            world->vfunc_E0(Location(MAP_FARM, state->GetQ16X() >> 16, state->GetQ16Y() >> 16), item);
+            world->PickUpItemAtLocation(Location(MAP_FARM, state->GetQ16X() >> 16, state->GetQ16Y() >> 16), item);
             if (item.IsEmpty())
                 goto failure;
             switch (item.GetKind())
