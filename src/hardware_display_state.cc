@@ -8,19 +8,19 @@ HardwareDisplayState::HardwareDisplayState()
 {
     volatile u16 zero = 0;
     CpuSet((void const *)&zero, this, CPUSET_SRC_FIXED | CPUSET_16BIT
-        | (offsetof(HardwareDisplayRegisters, unk_56) / sizeof(u16)));
+        | (offsetof(HardwareDisplayRegisters, blend_brightness) / sizeof(u16) + 1));
     this->registers.control.word = DISPCNT_FORCED_BLANK;
     {
         u16 clear = 0;
         u16 identity = 0x100;
-        this->registers.matrix_a[0] = identity;
-        this->registers.matrix_a[1] = clear;
-        this->registers.matrix_a[2] = clear;
-        this->registers.matrix_a[3] = identity;
-        this->registers.matrix_b[0] = identity;
-        this->registers.matrix_b[1] = clear;
-        this->registers.matrix_b[2] = clear;
-        this->registers.matrix_b[3] = identity;
+        this->registers.bg2_matrix[0] = identity;
+        this->registers.bg2_matrix[1] = clear;
+        this->registers.bg2_matrix[2] = clear;
+        this->registers.bg2_matrix[3] = identity;
+        this->registers.bg3_matrix[0] = identity;
+        this->registers.bg3_matrix[1] = clear;
+        this->registers.bg3_matrix[2] = clear;
+        this->registers.bg3_matrix[3] = identity;
     }
 }
 

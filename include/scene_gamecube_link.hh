@@ -314,10 +314,10 @@ struct GameCubeLinkUiCore : HardwareContext, JoyBusLinkProtocol {
     HardwareMusicPlayerSlot music;
     i32 previous_ui_state;
     i32 ui_state;
-    u8 unk_1E0;
+    u8 link_ui_unknown_1;
     // Unclassified RAM, not ROM padding or a recovered text buffer.
-    u8 unk_1E1[0x1FF];
-    u32 unk_3E0;
+    u8 link_ui_unknown_2[0x1FF];
+    u32 link_ui_unknown_3;
     u32 dialogue_phase;
     u32 phase;
     bool phase_changed;

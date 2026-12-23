@@ -57,9 +57,9 @@ struct HardwareKeySnapshot {
 
 struct HardwareInputState {
     u16 held;
-    u16 unk_02;
+    u16 held_high_halfword;
     u16 pressed;
-    u16 unk_06;
+    u16 pressed_high_halfword;
     u16 repeated;
     u16 repeat_delay;
     u16 repeat_interval;

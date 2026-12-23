@@ -171,7 +171,7 @@ struct HardwareDmaQueueAllocator {
     HardwareDmaQueueAllocator() {}
     HardwareDmaQueueAllocator(HardwareDmaQueueAllocator const &) {}
 #else
-    u8 unk_00;
+    u8 empty_allocator;
 #endif
 };
 

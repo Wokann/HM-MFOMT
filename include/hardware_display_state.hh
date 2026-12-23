@@ -72,19 +72,20 @@ struct HardwareDisplayRegisters {
         u16 dispcnt;
     } control;
     u16 status;
-    u8 unk_06[2];
+    u16 vcount;
     u16 background_control[4];
     u16 background_scroll[4][2];
-    u16 matrix_a[4];
-    u8 unk_28[8];
-    u16 matrix_b[4];
-    u8 unk_38[8];
+    i16 bg2_matrix[4];
+    i32 bg2_x;
+    i32 bg2_y;
+    i16 bg3_matrix[4];
+    i32 bg3_x;
+    i32 bg3_y;
     u16 window_horizontal[2];
     u16 window_vertical[2];
     u16 window_inside;
     u16 window_outside;
     u16 mosaic;
-    u16 unk_4E;
     // BLDCNT and BLDALPHA can be queued together as one DMA word.
     union {
         u32 blend_word;
@@ -94,7 +95,6 @@ struct HardwareDisplayRegisters {
         } blend;
     };
     u16 blend_brightness;
-    u16 unk_56;
 };
 
 struct HardwareDisplayState {

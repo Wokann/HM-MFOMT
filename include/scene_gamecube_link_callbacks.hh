@@ -46,7 +46,7 @@ inline u32 GameCubeLinkUiCore::PollRetry()
 
 inline void GameCubeLinkUiCore::EnterRetry()
 {
-    unk_3E0 = 0;
+    link_ui_unknown_3 = 0;
     dialogue_phase = 0;
     SetUiWindowText(&ui, gText_LinkCommunication_DataExchangeFailed);
     ui.ShowPortrait(0x3A);
@@ -107,7 +107,7 @@ inline u32 GameCubeLinkUiCore::PollConfirmation()
 
 inline void GameCubeLinkUiCore::EnterConfirmation()
 {
-    unk_3E0 = 0;
+    link_ui_unknown_3 = 0;
     dialogue_phase = 0;
     SetUiWindowTextAtSpeedWithVariables(&ui,
         gText_LinkCommunication_CannotResendPreviousData, 0, nullptr);

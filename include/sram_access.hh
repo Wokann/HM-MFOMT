@@ -22,7 +22,7 @@ EXTERN_C_END
 // the contents of the context itself remain unknown here.
 struct SramAccess
 {
-    u32 unk_00[2];
+    u32 access_context_words[2];
 #ifdef __cplusplus
     SramAccess();
     static u16 const & GetStatus() { return gSramAccessStatus; }

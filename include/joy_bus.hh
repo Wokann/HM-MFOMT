@@ -29,16 +29,14 @@ struct JoyBusCommand {
     u32 kind;
     u32 phase;
     u32 halfword_index;
-    u32 unk_0C;
+    u32 command_unknown_1; // +0x0C
     void const * buffer;
-    u32 unk_14;
+    u32 command_unknown_2; // +0x14
     u32 halfword_count;
     u16 checksum;
-    u16 unk_1E;
 };
 
 // Verified SDK view through +0x184, not a declaration of the enclosing scene.
-// Undecoded protocol fields keep their offsets rather than guessed meanings.
 struct JoyBusContext {
     u32 state;
     u32 local_code;

@@ -10,10 +10,8 @@ struct HardwareBlendState {
     // Null selects the hardware registers instead of a display-state shadow.
     struct HardwareDisplayState * display;
     i16 step;
-    u16 unk_06;
     u32 mode;
     u8 mosaic_enabled;
-    u8 unk_0d;
     u16 progress;
 #ifdef __cplusplus
     HardwareBlendState(HardwareDisplayState * value)
