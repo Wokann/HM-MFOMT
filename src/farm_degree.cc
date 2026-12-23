@@ -535,7 +535,7 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_BARLEY_AND_DOUG_DISCUSS_JOANNAS_PHONE_CALL_EVENT_STATE) != 0)
         score += 100;
-    if (engine.VarGet(VAR_UNKNOWN_003) != 0)
+    if (engine.VarGet(VAR_EVENT_GUARD_STATE_003) != 0)
         score += 100;
     if (engine.VarGet(VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE) != 0)
         score += 100;
@@ -545,7 +545,7 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE) != 0)
         score += 100;
-    if (engine.VarGet(VAR_UNKNOWN_005) != 0)
+    if (engine.VarGet(VAR_EVENT_GUARD_STATE_005) != 0)
         score += 100;
     if (engine.VarGet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE) != 0)
         score += 100;
@@ -649,7 +649,7 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE) != 0)
         score += 100;
-    if (engine.VarGet(VAR_UNKNOWN_017) != 0)
+    if (engine.VarGet(VAR_EVENT_GUARD_STATE_017) != 0)
         score += 100;
     if (engine.VarGet(VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE) != 0)
         score += 100;
@@ -809,7 +809,7 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_WON_APPLE_SHUFFLE_GAME_INTRODUCED) != 0)
         score += 100;
-    if (engine.VarGet(VAR_UNKNOWN_SLOT_705) != 0)
+    if (engine.VarGet(VAR_FARM_DEGREE_EVENT_FLAG_705) != 0)
         score += 100;
     if (engine.VarGet(VAR_WON_ITEM_SELLING_SERVICE_UNLOCKED) != 0)
         score += 100;

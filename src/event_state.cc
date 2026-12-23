@@ -173,8 +173,8 @@ GameEventState::GameEventState()
     frisbee_tournament_power_berry_obtained = 0;
     days_since_failed_horse_year_evaluation = 0;
     barley_replacement_foal_event_state = 0;
-    unknown_001 = 0;
-    unknown_002 = 0;
+    event_guard_state_001 = 0;
+    event_guard_state_002 = 0;
     festival_day_announcement_event_state = 0;
     player_collapse_recovery_event_state = 0;
     rick_and_popuri_rush_to_sick_lillia_event_state = 0;
@@ -185,13 +185,13 @@ GameEventState::GameEventState()
     popuri_asks_kai_for_necklace_event_state = 0;
     popuri_plans_lillia_birthday_gift_event_state = 0;
     barley_and_doug_discuss_joannas_phone_call_event_state = 0;
-    unknown_003 = 0;
-    unknown_004 = 0;
+    event_guard_state_003 = 0;
+    event_guard_state_004 = 0;
     may_phone_call_with_joanna_event_state = 0;
     saibara_visits_ellen_event_1_state = 0;
     saibara_visits_ellen_event_2_state = 0;
     gray_and_kai_friendship_event_state = 0;
-    unknown_005 = 0;
+    event_guard_state_005 = 0;
     duke_grape_harvest_invitation_event_state = 0;
     told_cliff_about_grape_harvest_job = 0;
     told_gray_about_grape_harvest_job = 0;
@@ -225,7 +225,7 @@ GameEventState::GameEventState()
     ellen_grandfathers_hidden_letter_event_state = 0;
     ellen_knits_stocking_event_state = 0;
     ellen_stocking_yarn_special_response_blocked = 0;
-    unknown_006 = 0;
+    event_guard_state_006 = 0;
     elli_and_stu_play_together_event_state = 0;
     won_offers_to_buy_jeffs_painting_event_state = 0;
     jeff_and_sasha_store_credit_lesson_event_state = 0;
@@ -266,11 +266,11 @@ GameEventState::GameEventState()
     won_vase_purchase_event_state = 0;
     unknown_007 = 0;
     van_introduction_event_state = 0;
-    unknown_008 = 0;
-    unknown_009 = 0;
+    event_guard_state_008 = 0;
+    event_guard_state_009 = 0;
     lou_or_ruby_introduction_event_state = 0;
-    unknown_010 = 0;
-    unknown_011 = 0;
+    event_guard_state_010 = 0;
+    event_guard_state_011 = 0;
     harvest_sprite_tea_party_event_state = 0;
 
     harvest_goddess_first_offering_event_state = 0;
@@ -287,8 +287,8 @@ GameEventState::GameEventState()
     kappa_jewel_exchange_state = 0;
     unknown_013 = 0;
     village_girls_cooking_request_event_state = 0;
-    unknown_014 = 0;
-    unknown_015 = 0;
+    event_guard_state_014 = 0;
+    event_guard_state_015 = 0;
     golden_lumber_anger_dialogue_variant_state = 0;
     golden_lumber_anger_event_today_state = 0;
     jewels_of_truth_exchange_retry_state = 0;
@@ -296,7 +296,7 @@ GameEventState::GameEventState()
     jewels_of_truth_reward_state = 0;
     shooting_star_wish_event_state = 0;
     unknown_016 = 0;
-    unknown_017 = 0;
+    event_guard_state_017 = 0;
 
     achievement_walked_10000_steps_state = 0;
     achievement_walked_100000_steps_state = 0;
@@ -357,11 +357,11 @@ GameEventState::GameEventState()
     gourmet_childbirth_event_state = 0;
     gourmet_child_first_steps_event_state = 0;
     gourmet_child_injury_event_state = 0;
-    unknown_018 = 0;
-    unknown_019 = 0;
-    unknown_020 = 0;
+    event_guard_state_018 = 0;
+    event_guard_state_019 = 0;
+    event_guard_state_020 = 0;
     new_year_rice_cake_festival_event_state = 0;
-    unknown_021 = 0;
+    event_guard_state_021 = 0;
 
     spring_thanksgiving_gift_exchanged_with_karen = 0;
     spring_thanksgiving_gift_exchanged_with_popuri = 0;
@@ -414,7 +414,7 @@ GameEventState::GameEventState()
     harvest_festival_active = FESTIVAL_PHASE_INACTIVE;
     harvest_festival_contributed_ingredient_accepted = 0;
     harvest_festival_session_phase = 0;
-    unknown_022 = 0;
+    daily_reset_event_flag = 0;
     moon_viewing_festival_event_state = 0;
     festival_unknown = 0;
     festival_moon_viewing_partner_index = 0;
@@ -653,7 +653,7 @@ GameEventState::GameEventState()
     mary_cooking_request_state = 0;
     won_purple_heart_apple_mixup_event_completed = 0;
     won_apple_shuffle_game_introduced = 0;
-    unknown_slot_705 = 0;
+    farm_degree_event_flag_705 = 0;
     won_item_selling_service_unlocked = 0;
     hundred_question_quiz_score_reward_received = 0;
     all_seven_rings_completion_state = 0;

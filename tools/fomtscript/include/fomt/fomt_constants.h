@@ -215,7 +215,7 @@ script_var_type(VAR_UNKNOWN_016, Bool);
  * 槽 423 只由 FoMT 每日重置脚本清零；其物理位置位于收获祭会话字段与赏月事件
  * 字段之间，但尚未找到能说明归属的脚本生产者或消费者。清零操作足以证明布尔
  * 表示，却不能仅凭相邻位置命名为收获祭状态，因此只使用跨游戏对应的逻辑未知名。 */
-script_var_type(VAR_UNKNOWN_022, Bool);
+script_var_type(VAR_DAILY_RESET_EVENT_FLAG, Bool);
 script_var_type(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED, Bool);
 script_var_type(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, Bool);
 script_var_type(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, Bool);

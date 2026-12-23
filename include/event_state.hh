@@ -171,8 +171,8 @@ struct GameEventState {
     u32 : 5; // +23 bit 5 through +24 bit 1: untouched padding.
     u32 days_since_failed_horse_year_evaluation : 7;
     u8 barley_replacement_foal_event_state : 2;
-    u8 unknown_001 : 2;
-    u8 unknown_002 : 2;
+    u8 event_guard_state_001 : 2;
+    u8 event_guard_state_002 : 2;
     u32 festival_day_announcement_event_state : 2;
     u8 player_collapse_recovery_event_state : 2;
     u8 rick_and_popuri_rush_to_sick_lillia_event_state : 2;
@@ -183,13 +183,13 @@ struct GameEventState {
     u32 popuri_asks_kai_for_necklace_event_state : 2;
     u32 popuri_plans_lillia_birthday_gift_event_state : 2;
     u32 barley_and_doug_discuss_joannas_phone_call_event_state : 2;
-    u32 unknown_003 : 2;
-    u32 unknown_004 : 2;
+    u32 event_guard_state_003 : 2;
+    u32 event_guard_state_004 : 2;
     u32 may_phone_call_with_joanna_event_state : 2;
     u32 saibara_visits_ellen_event_1_state : 2;
     u32 saibara_visits_ellen_event_2_state : 2;
     u32 gray_and_kai_friendship_event_state : 2;
-    u32 unknown_005 : 2;
+    u32 event_guard_state_005 : 2;
     u32 duke_grape_harvest_invitation_event_state : 2;
     u32 told_cliff_about_grape_harvest_job : 1;
     u32 told_gray_about_grape_harvest_job : 1;
@@ -224,7 +224,7 @@ struct GameEventState {
     u32 ellen_grandfathers_hidden_letter_event_state : 2;
     u32 ellen_knits_stocking_event_state : 2;
     u32 ellen_stocking_yarn_special_response_blocked : 1;
-    u32 unknown_006 : 2;
+    u32 event_guard_state_006 : 2;
     u32 elli_and_stu_play_together_event_state : 2;
     u32 won_offers_to_buy_jeffs_painting_event_state : 2;
     u32 jeff_and_sasha_store_credit_lesson_event_state : 2;
@@ -265,11 +265,11 @@ struct GameEventState {
     u32 won_vase_purchase_event_state : 2;
     u32 unknown_007 : 3;
     u32 van_introduction_event_state : 2;
-    u32 unknown_008 : 2;
-    u32 unknown_009 : 2;
+    u32 event_guard_state_008 : 2;
+    u32 event_guard_state_009 : 2;
     u32 lou_or_ruby_introduction_event_state : 2;
-    u32 unknown_010 : 2;
-    u32 unknown_011 : 2;
+    u32 event_guard_state_010 : 2;
+    u32 event_guard_state_011 : 2;
     u32 harvest_sprite_tea_party_event_state : 2;
 
     u32 harvest_goddess_first_offering_event_state : 2;
@@ -286,8 +286,8 @@ struct GameEventState {
     u32 kappa_jewel_exchange_state : 2;
     u32 unknown_013 : 4;
     u32 village_girls_cooking_request_event_state : 2;
-    u32 unknown_014 : 2;
-    u32 unknown_015 : 2;
+    u32 event_guard_state_014 : 2;
+    u32 event_guard_state_015 : 2;
     u32 golden_lumber_anger_dialogue_variant_state : 2;
     u32 golden_lumber_anger_event_today_state : 2;
     u32 jewels_of_truth_exchange_retry_state : 2;
@@ -295,7 +295,7 @@ struct GameEventState {
     u32 jewels_of_truth_reward_state : 2;
     u32 shooting_star_wish_event_state : 2;
     u32 unknown_016 : 1;
-    u32 unknown_017 : 2;
+    u32 event_guard_state_017 : 2;
 
     u32 achievement_walked_10000_steps_state : 2;
     u32 achievement_walked_100000_steps_state : 2;
@@ -356,11 +356,11 @@ struct GameEventState {
     u32 gourmet_childbirth_event_state : 2;
     u32 gourmet_child_first_steps_event_state : 2;
     u32 gourmet_child_injury_event_state : 2;
-    u32 unknown_018 : 2;
-    u32 unknown_019 : 2;
-    u32 unknown_020 : 2;
+    u32 event_guard_state_018 : 2;
+    u32 event_guard_state_019 : 2;
+    u32 event_guard_state_020 : 2;
     u32 new_year_rice_cake_festival_event_state : 2;
-    u32 unknown_021 : 2;
+    u32 event_guard_state_021 : 2;
 
     u32 spring_thanksgiving_gift_exchanged_with_karen : 1;
     u32 spring_thanksgiving_gift_exchanged_with_popuri : 1;
@@ -413,7 +413,7 @@ struct GameEventState {
     u32 harvest_festival_active : 2;
     u32 harvest_festival_contributed_ingredient_accepted : 1;
     u32 harvest_festival_session_phase : 1;
-    u32 unknown_022 : 1;
+    u32 daily_reset_event_flag : 1;
     u32 moon_viewing_festival_event_state : 2;
     bool festival_unknown : 1;
     u32 festival_moon_viewing_partner_index : 4;
@@ -662,7 +662,7 @@ struct GameEventState {
     u32 mary_cooking_request_state : 2;
     u32 won_purple_heart_apple_mixup_event_completed : 1;
     u32 won_apple_shuffle_game_introduced : 1;
-    u32 unknown_slot_705 : 1;
+    u32 farm_degree_event_flag_705 : 1;
     u32 won_item_selling_service_unlocked : 1;
     u32 hundred_question_quiz_score_reward_received : 1;
     u32 all_seven_rings_completion_state : 1;

@@ -243,7 +243,7 @@ script_var_type(VAR_GAMECUBE_LINK_RESERVED_DIALOGUE_PENDING_68, Bool);
  *
  * 槽 467 是 MFoMT 每日重置表中位于相同节日边界的对应槽。两个地区的脚本均未
  * 暴露其他读写点；其布尔取值域已经证实，但所属事件仍未证实。 */
-script_var_type(VAR_UNKNOWN_022, Bool);
+script_var_type(VAR_DAILY_RESET_EVENT_FLAG, Bool);
 /* MFoMT slots 482, 484, 486, 488, and 490 are five independent two-bit
  * fields in both regional ROMs. Their getters extract exactly two bits and
  * their setters encode the low two input bits while preserving the surrounding
@@ -265,7 +265,7 @@ script_var_type(VAR_UNKNOWN_022, Bool);
  * 两个地区的 697、705 均存为单比特。所属事件仍未知，布尔类型绑定不代表
  * 已经确定其事件语义。 */
 script_var_type(VAR_UNKNOWN_SLOT_697, Bool);
-script_var_type(VAR_UNKNOWN_SLOT_705, Bool);
+script_var_type(VAR_FARM_DEGREE_EVENT_FLAG_705, Bool);
 script_var_type(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED, Bool);
 script_var_type(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, Bool);
 script_var_type(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, Bool);

@@ -83,13 +83,12 @@
  * broader event identity.
  * A complete scan of all four vanilla script sets finds no other semantic
  * event producer for a still-unknown event-range slot. Their apparent repeated
- * reads come only from the shared shop-counter guard, which ORs every candidate
- * event field against value 1 to block shopping while any event is active.
+ * reads come from the shared event guard used by shops, the Teleport Stone
+ * and other interactions. It checks each candidate event field for value 1.
  * FoMT slot 449 has one additional write in both regions: the daily world-state
  * reset clears it to zero together with the surrounding seasonal-event fields.
  * That reset establishes daily event-state storage, but neither it nor the
- * generic guard identifies the owning event, so the slot must remain unknown
- * rather than being named from its neighbors.
+ * generic guard identifies the owning event.
  * FoMT 420 and MFoMT 464 are the Harvest Festival active lifecycle fields.
  * Festival setup writes 1, normal completion or the following daily rollover
  * writes 2, and an aborted pre-judging exit can restore 0.
@@ -103,8 +102,7 @@
  * the same slots to one bit and store them at bit 4 of offsets 0xA0 and 0xC1
  * respectively in the region-specific save substructure. Physical position
  * and reset grouping still do not prove that either stores a festival result.
- * Both targets therefore retain explicit UNKNOWN_SLOT names with a boolean
- * domain.
+ * Both use VAR_DAILY_RESET_EVENT_FLAG with a boolean domain.
  * The four gaps immediately after the special-spouse family blocks are not
  * omitted table entries. FoMT 381-383/385 and MFoMT 411-413/415 each have
  * real two-bit VarGet/VarSet storage handlers. The complete vanilla script
@@ -112,9 +110,8 @@
  * contain no individual writer that establishes their meaning. MFoMT-US
  * Ghidra additionally confirms the packed save fields at 0x21B6-0x21B7,
  * while MFoMT-JP independently retains valid handlers despite its regional
- * save-layout packing difference. They therefore remain explicit unknown
- * slots instead of being mislabeled from the neighboring spouse or festival
- * fields.
+ * save-layout packing difference. Their names describe the guard,
+ * leaving their individual event identities open.
  * Thanksgiving uses different physical layouts in the two games. In FoMT,
  * 386-390 record the five spring gift exchanges, while 438-447 alternate a
  * candidate's winter visit lifecycle with the pending received-gift marker.
@@ -228,7 +225,7 @@
  * 703-704 and 706-707 are Won-event and hundred-question-quiz completion
  * guards. Fields 709-717 record completion of the nine MFoMT television
  * dramas, and 718-720 count large, medium, and small fish in the pond.
- * Slots 697 and 705 have no vanilla script access and retain UNKNOWN_SLOT placeholders.
+ * Scripts do not access slots 697 or 705. The farm degree counts slot 705 for 100 event points.
  * MFoMT 690 is also independently linked to the native recipe writer in both
  * regions: after recording a successful recipe, it compares the number of
  * marked records with the stored recipe-list count and sets the completion
@@ -317,11 +314,11 @@
  * 跟踪共享读写辅助函数后，四版均为一位字段：FoMT 为存档字节 0x217C 的位 7，
  * MFoMT 为字节 0x2195 的位 5。FoMTScript C 的布尔绑定不代表已证实具体事件归属。
  * 对四套原版脚本的完整扫描没有发现其他尚未命名事件区间槽的明确事件生产者。
- * 它们看似大量出现的读取全部来自各商店柜台共用的保护条件：该条件把所有候选
- * 事件字段与数值 1 逐项 OR，用来在任一事件活动时禁止购物。FoMT 的 449 在两个
+ * 商店、飞行石和其他交互使用共同的事件判定，逐项检查候选字段是否为 1。
+ * FoMT 的 449 在两个
  * 地区版本中另有一处写入：每日世界状态重置会把它与附近的季节事件字段一起清零。
  * 该写入能证明它是每日事件状态存储，却仍不能确定具体归属哪个事件；因此它与
- * 通用保护条件都不足以支持按相邻编号命名，该槽仍必须保留未知。
+ * 通用保护条件都不足以支持按相邻编号命名，这里只标明每日清零和事件判定用途。
  * FoMT 420 与 MFoMT 464 是收获祭事件生命周期字段：节日场景初始化时写入 1，
  * 正常结束或随后每日更新时写入 2，评审前中止离场时可以恢复为 0。
  * FoMT 423 与 MFoMT 467 是紧随各自收获祭字段块之后的布尔槽。每日重置脚本会
@@ -330,14 +327,14 @@
  * 原生 VarGet/VarSet 表分别证明 FoMT-US 槽 423 位于存档偏移 0x21A0 的 bit 4，
  * MFoMT-US 槽 467 位于存档偏移 0x21C1 的 bit 4；对应 JP 版本也各自独立将同一槽
  * 限制为一位，并分别写入地区版存档子结构偏移 0xA0、0xC1 的 bit 4。物理位置和
- * 重置分组仍不足以证明其中任一个保存“收获祭结果”。因此两个目标都保留明确的
- * UNKNOWN_SLOT 名称，同时记录其布尔取值域。
+ * 重置分组仍不足以证明其中任一个保存“收获祭结果”。因此两作均使用
+ * VAR_DAILY_RESET_EVENT_FLAG，并保留布尔取值域。
  * 特殊配偶家庭事件块后紧接的四个空缺并不是变量表漏项。FoMT 的 381-383、385
  * 与 MFoMT 的 411-413、415 都有真实的二位宽 VarGet/VarSet 存储处理器；四套
  * 原版脚本只在“任意事件正在进行”的总保护条件中读取这些槽，没有能够证明具体
  * 语义的独立写入点。Ghidra 进一步确认 MFoMT-US 将其打包在存档偏移
  * 0x21B6-0x21B7，而 MFoMT-JP 虽有地区版存档打包差异，也独立保留有效处理器。
- * 因此这些编号继续显式标为未知槽，不能按相邻的配偶或节日字段猜测命名。
+ * 因此只标明事件判定用途，不能按相邻的配偶或节日字段猜测命名。
  * 感恩祭在两个游戏中采用不同的物理布局：FoMT 的 386-390
  * 记录五位候选人的春季送礼，438-447 则按人物交替存放冬季登门事件生命周期与
  * “已经收到礼物、等待回礼”标记；MFoMT 的 421-425 记录五位常规男候选人的
@@ -416,7 +413,7 @@
  * 四项已证实成就、Gourmet 每月午餐／晚餐来访及女孩留宿事件；698-702 是五位
  * 女孩的料理请求状态，703-704、706-707 是 Won 事件及百问测验完成状态。
  * 709-717 记录女孩版九套电视连续剧完结，718-720 保存鱼塘的大、中、小鱼数量。
- * 697、705 没有原版脚本访问，继续保留 UNKNOWN_SLOT 占位而不猜。
+ * 原版脚本未访问 697、705。牧场度计算时，705 置位可得 100 点事件分。
  * MFoMT 的 690 还已在 US／JP 分别追溯到原生料理记录写入方：成功记录料理后，
  * 比较已标记记录数与保存的料理列表总数，相等时设置完成字节；VarGet(690)
  * 读取的就是同一字节。这是保存下来的完成标记，不是每次 VarGet 时重新统计。
@@ -441,16 +438,14 @@
  * 是向河童求婚所需的教堂祝福。673-677 是五组情敌婚礼路由状态，随后 678-681
  * 依次为结婚纪念日累计、赛马／飞盘力量果实领取状态和 Zack 空出货箱建议游标。
  */
-/* Unknown variables whose matching FoMT/MFoMT fields are proven by native
- * table layout and surrounding event anchors use one stable VAR_UNKNOWN_NNN
- * identity. The number is a logical audit identity, not a physical slot;
- * each target branch binds it to that ROM's actual slot. Unrelated or
- * unreferenced fields without a proven match retain VAR_UNKNOWN_SLOT_NNN.
+/* VAR_EVENT_GUARD_STATE_NNN uses the same logical index across games.
+ * The guards test for 1. The scripts do not identify individual producers.
+ * VAR_UNKNOWN_NNN entries have matched storage but no script use.
+ * Slot suffixes denote game-specific indices.
  *
- * 已由原生变量表布局和相邻事件锚点证明男女版对应关系、但尚未确认具体用途的
- * 变量，共用稳定的 VAR_UNKNOWN_NNN 逻辑身份。该编号是审计编号，不是物理槽；
- * 各目标分支仍绑定到对应 ROM 的实际槽。没有可靠对应关系或完全未引用的字段
- * 继续保留 VAR_UNKNOWN_SLOT_NNN。 */
+ * VAR_EVENT_GUARD_STATE_NNN 的逻辑编号在两作共用。脚本只判断是否为 1，
+ * 无法确定具体触发事件。VAR_UNKNOWN_NNN 有对应存储但没有脚本使用，
+ * SLOT 后缀表示各作的实际槽位。 */
 enum VarId
 {
     VAR_YEAR = 0,
@@ -709,8 +704,8 @@ enum VarId
     VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE = 229,
     VAR_DAYS_SINCE_FAILED_HORSE_YEAR_EVALUATION = 230,
     VAR_BARLEY_REPLACEMENT_FOAL_EVENT_STATE = 231,
-    VAR_UNKNOWN_001 = 232,
-    VAR_UNKNOWN_002 = 233,
+    VAR_EVENT_GUARD_STATE_001 = 232,
+    VAR_EVENT_GUARD_STATE_002 = 233,
     VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE = 234,
     VAR_PLAYER_COLLAPSE_RECOVERY_EVENT_STATE = 235,
     VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE = 236,
@@ -721,13 +716,13 @@ enum VarId
     VAR_POPURI_ASKS_KAI_FOR_NECKLACE_EVENT_STATE = 241,
     VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE = 242,
     VAR_BARLEY_AND_DOUG_DISCUSS_JOANNAS_PHONE_CALL_EVENT_STATE = 243,
-    VAR_UNKNOWN_003 = 244,
-    VAR_UNKNOWN_004 = 245,
+    VAR_EVENT_GUARD_STATE_003 = 244,
+    VAR_EVENT_GUARD_STATE_004 = 245,
     VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE = 246,
     VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE = 247,
     VAR_SAIBARA_VISITS_ELLEN_EVENT_2_STATE = 248,
     VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE = 249,
-    VAR_UNKNOWN_005 = 250,
+    VAR_EVENT_GUARD_STATE_005 = 250,
     VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE = 251,
     VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB = 252,
     VAR_TOLD_GRAY_ABOUT_GRAPE_HARVEST_JOB = 253,
@@ -761,7 +756,7 @@ enum VarId
     VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE = 281,
     VAR_ELLEN_KNITS_STOCKING_EVENT_STATE = 282,
     VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED = 283,
-    VAR_UNKNOWN_006 = 284,
+    VAR_EVENT_GUARD_STATE_006 = 284,
     VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE = 285,
     VAR_WON_OFFERS_TO_BUY_JEFFS_PAINTING_EVENT_STATE = 286,
     VAR_JEFF_AND_SASHA_STORE_CREDIT_LESSON_EVENT_STATE = 287,
@@ -801,11 +796,11 @@ enum VarId
     VAR_WON_VASE_PURCHASE_EVENT_STATE = 321,
     VAR_UNKNOWN_007 = 322,
     VAR_VAN_INTRODUCTION_EVENT_STATE = 323,
-    VAR_UNKNOWN_008 = 324,
-    VAR_UNKNOWN_009 = 325,
+    VAR_EVENT_GUARD_STATE_008 = 324,
+    VAR_EVENT_GUARD_STATE_009 = 325,
     VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE = 326,
-    VAR_UNKNOWN_010 = 327,
-    VAR_UNKNOWN_011 = 328,
+    VAR_EVENT_GUARD_STATE_010 = 327,
+    VAR_EVENT_GUARD_STATE_011 = 328,
     VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE = 329,
     VAR_HARVEST_GODDESS_FIRST_OFFERING_EVENT_STATE = 330,
     VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE = 331,
@@ -820,8 +815,8 @@ enum VarId
     VAR_KAPPA_JEWEL_EXCHANGE_STATE = 340,
     VAR_UNKNOWN_013 = 341,
     VAR_VILLAGE_GIRLS_COOKING_REQUEST_EVENT_STATE = 342,
-    VAR_UNKNOWN_014 = 343,
-    VAR_UNKNOWN_015 = 344,
+    VAR_EVENT_GUARD_STATE_014 = 343,
+    VAR_EVENT_GUARD_STATE_015 = 344,
     VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE = 345,
     VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE = 346,
     VAR_JEWELS_OF_TRUTH_EXCHANGE_RETRY_STATE = 347,
@@ -829,7 +824,7 @@ enum VarId
     VAR_JEWELS_OF_TRUTH_REWARD_STATE = 349,
     VAR_SHOOTING_STAR_WISH_EVENT_STATE = 350,
     VAR_UNKNOWN_016 = 351,
-    VAR_UNKNOWN_017 = 352,
+    VAR_EVENT_GUARD_STATE_017 = 352,
     VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE = 353,
     VAR_ACHIEVEMENT_WALKED_100000_STEPS_STATE = 354,
     VAR_ACHIEVEMENT_WALKED_1000000_STEPS_STATE = 355,
@@ -888,11 +883,11 @@ enum VarId
     VAR_GOURMET_CHILDBIRTH_EVENT_STATE = 408,
     VAR_GOURMET_CHILD_FIRST_STEPS_EVENT_STATE = 409,
     VAR_GOURMET_CHILD_INJURY_EVENT_STATE = 410,
-    VAR_UNKNOWN_018 = 411,
-    VAR_UNKNOWN_019 = 412,
-    VAR_UNKNOWN_020 = 413,
+    VAR_EVENT_GUARD_STATE_018 = 411,
+    VAR_EVENT_GUARD_STATE_019 = 412,
+    VAR_EVENT_GUARD_STATE_020 = 413,
     VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE = 414,
-    VAR_UNKNOWN_021 = 415,
+    VAR_EVENT_GUARD_STATE_021 = 415,
     VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN = 416,
     VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI = 417,
     VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY = 418,
@@ -944,7 +939,7 @@ enum VarId
     VAR_HARVEST_FESTIVAL_ACTIVE = 464,
     VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED = 465,
     VAR_HARVEST_FESTIVAL_SESSION_PHASE = 466,
-    VAR_UNKNOWN_022 = 467,
+    VAR_DAILY_RESET_EVENT_FLAG = 467,
     VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE = 468,
     VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX = 469,
     VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE = 470,
@@ -1182,7 +1177,7 @@ enum VarId
     VAR_MARY_COOKING_REQUEST_STATE = 702,
     VAR_WON_PURPLE_HEART_APPLE_MIXUP_EVENT_COMPLETED = 703,
     VAR_WON_APPLE_SHUFFLE_GAME_INTRODUCED = 704,
-    VAR_UNKNOWN_SLOT_705 = 705,
+    VAR_FARM_DEGREE_EVENT_FLAG_705 = 705,
     VAR_WON_ITEM_SELLING_SERVICE_UNLOCKED = 706,
     VAR_HUNDRED_QUESTION_QUIZ_SCORE_REWARD_RECEIVED = 707,
     VAR_ALL_SEVEN_RINGS_COMPLETION_STATE = 708,
