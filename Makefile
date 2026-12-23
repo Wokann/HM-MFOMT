@@ -199,7 +199,7 @@ ALL_DEPS += $(REGION_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
 
 # Bootstrap generated type metadata before scanning headers. Only actual
 # include users acquire a normal dependency on it in their compiler .d file.
-$(ALL_DEPS): | $(UI_GRAPHICS_SIZE_HEADER)
+$(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 
 $(SCRIPT_BUNDLE_STAMP): $(BUILD_RULES) $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
 	@mkdir -p $(SCRIPT_OUTPUT_DIR)

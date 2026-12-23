@@ -1,10 +1,19 @@
 #ifndef INTRO_SCENE_HH
 #define INTRO_SCENE_HH
 
+#include "intro_scene_resource_size.hh"
+
 #if defined(REGION_JP)
-#define INTRO_SCENE_RESOURCE_CAPACITY 0x6B00
-#elif defined(REGION_US)
-#define INTRO_SCENE_RESOURCE_CAPACITY 0x6A00
+#define INTRO_SCENE_RESOURCE_MINIMUM 0x6B00
+#else
+#define INTRO_SCENE_RESOURCE_MINIMUM 0x6A00
+#endif
+
+// Keep the original storage unless a larger archive needs more space.
+#if INTRO_SCENE_RESOURCE_BYTES > INTRO_SCENE_RESOURCE_MINIMUM
+#define INTRO_SCENE_RESOURCE_CAPACITY ((INTRO_SCENE_RESOURCE_BYTES + 3) & ~3)
+#else
+#define INTRO_SCENE_RESOURCE_CAPACITY INTRO_SCENE_RESOURCE_MINIMUM
 #endif
 
 #include "prelude.h"
