@@ -56,7 +56,7 @@ void EventScript_0439_LocationTransition_EnterMineralBeachWithFestivalDispatch(v
         {
             if (var_2 >= 6 && var_2 < 10)
             {
-                JumpToScript(EventScript_0702_FestivalEvent_DogFrisbeeTournament_ScheduleAnnouncement);
+                JumpToScript(EventScript_0702_FestivalEvent_BeachDay_DayAnnouncement_SouthEntrance);
             }
             if (var_2 >= 10 && var_2 < 18)
             {

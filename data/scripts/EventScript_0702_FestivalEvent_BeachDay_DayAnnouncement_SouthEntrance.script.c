@@ -2,9 +2,9 @@
 #include "mfomt_callables.h"
 #include "mfomt_scripts.h"
 
-#include "EventScript_0702_FestivalEvent_DogFrisbeeTournament_ScheduleAnnouncement.h"
+#include "EventScript_0702_FestivalEvent_BeachDay_DayAnnouncement_SouthEntrance.h"
 
-void EventScript_0702_FestivalEvent_DogFrisbeeTournament_ScheduleAnnouncement(void)
+void EventScript_0702_FestivalEvent_BeachDay_DayAnnouncement_SouthEntrance(void)
 {
     int var_0, var_1, var_2;
     ChangeMap(MAP_MINERAL_BEACH, X(260), Y(492));
@@ -30,7 +30,7 @@ void EventScript_0702_FestivalEvent_DogFrisbeeTournament_ScheduleAnnouncement(vo
         OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_THOMAS);
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        ShowTalkMessage(gText_FestivalEvent_DogFrisbeeTournament_ScheduleAnnouncement);
+        ShowTalkMessage(gText_FestivalEvent_BeachDay_DayAnnouncement_SouthEntrance_ThomasAnnouncesStartTimeAndInvitesPlayer);
         CloseTalkWindow();
         VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

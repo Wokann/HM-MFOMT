@@ -1,4 +1,4 @@
-const char gText_FestivalEvent_FrisbeeTournament_OpeningAnnouncement[] =
+const char gText_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance_ThomasAnnouncesStartTimeAndInvitesPlayer[] =
     "やぁ、今日はＡＭ１０：００\r\n"
     "から海岸で海開きが行われるん\r\n"
     "だよ。{Press}\p"

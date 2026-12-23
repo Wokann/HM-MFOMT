@@ -236,7 +236,7 @@ void EventScript_1059_SystemEvent_UseTeleportStone(void)
                 {
                     if (var_2 >= 6 && var_2 < 10)
                     {
-                        JumpToScript(EventScript_0701_FestivalEvent_FrisbeeTournament_OpeningAnnouncement);
+                        JumpToScript(EventScript_0701_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance);
                     }
                     if (var_2 >= 10 && var_2 < 18)
                     {

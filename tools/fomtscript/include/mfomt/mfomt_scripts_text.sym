@@ -6504,15 +6504,15 @@ script_symbols
     },
 
     // Script ID: 0701
-    EventScript_0701_FestivalEvent_FrisbeeTournament_OpeningAnnouncement
+    EventScript_0701_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance
     {
-        gText_FestivalEvent_FrisbeeTournament_OpeningAnnouncement,
+        gText_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance_ThomasAnnouncesStartTimeAndInvitesPlayer,
     },
 
     // Script ID: 0702
-    EventScript_0702_FestivalEvent_DogFrisbeeTournament_ScheduleAnnouncement
+    EventScript_0702_FestivalEvent_BeachDay_DayAnnouncement_SouthEntrance
     {
-        gText_FestivalEvent_DogFrisbeeTournament_ScheduleAnnouncement,
+        gText_FestivalEvent_BeachDay_DayAnnouncement_SouthEntrance_ThomasAnnouncesStartTimeAndInvitesPlayer,
     },
 
     // Script ID: 0703
