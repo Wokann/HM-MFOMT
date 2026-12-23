@@ -569,7 +569,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             }
             break;
         case 12:
-            if (state->talk_window->GetState() == 3) {
+            if (state->talk_window->GetState() == UI_WINDOW_READY) {
                 OfferHelpTopics(state->talk_window.Get(), gText_HelpMenu_Crops, gText_HelpMenu_Animals,
                     gText_HelpMenu_UsefulTips, gText_HelpMenu_Exit);
                 state->script_state = 6;
@@ -577,7 +577,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             break;
         case 6:
             if (!IsScreenFading(state->screen_blend.Get())) {
-                if (state->talk_window->GetState() == 6) {
+                if (state->talk_window->GetState() == UI_WINDOW_CHOICES) {
                     u32 pressed = input.pressed;
                     if (pressed & B_BUTTON) {
                         CloseUiWindow(state->talk_window.Get());
@@ -615,7 +615,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             }
             break;
         case 10:
-            if (state->talk_window->GetState() == 0) {
+            if (state->talk_window->GetState() == UI_WINDOW_HIDDEN) {
                 state->talk_window = nullptr;
                 ShowPauseMenu<6>(state);
                 state->script_state = 1;
@@ -733,27 +733,32 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             break;
         }
         case 14:
-            if (state->talk_window->GetState() == 3)
+            if (state->talk_window->GetState() == UI_WINDOW_READY)
                 state->script_state = 2;
             break;
         case 15:
-            if (state->talk_window->GetState() == 0) {
+            if (state->talk_window->GetState() == UI_WINDOW_HIDDEN) {
                 state->talk_window = nullptr;
                 state->script_state = 2;
             }
             break;
         case 16:
-            if (state->talk_window->GetState() == 3)
+            if (state->talk_window->GetState() == UI_WINDOW_READY)
                 state->script_state = 2;
             break;
         case 17: {
             u32 keys = input.repeated;
             switch (state->talk_window->GetState()) {
-            case 0: case 1: case 2: case 3: case 6:
+            case UI_WINDOW_HIDDEN:
+            case UI_WINDOW_OPENING:
+            case UI_WINDOW_CLOSING:
+            case UI_WINDOW_READY:
+            case UI_WINDOW_CHOICES:
                 state->script_state = 2;
                 gCurrentGameSceneScriptController->script_engine.Push(4);
                 break;
-            case 4: case 5:
+            case UI_WINDOW_PRINTING:
+            case UI_WINDOW_WAITING:
                 if (keys & B_BUTTON) {
                     state->script_state = 2;
                     gCurrentGameSceneScriptController->script_engine.Push(5);
@@ -796,7 +801,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             }
             break;
         case 20:
-            if (state->talk_window->GetState() != 6) {
+            if (state->talk_window->GetState() != UI_WINDOW_CHOICES) {
                 gCurrentGameSceneScriptController->script_engine.Push(state->talk_window->GetChoiceResult());
                 state->script_state = 2;
             }

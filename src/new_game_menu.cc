@@ -617,8 +617,8 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
         case NEW_GAME_MENU_SAVE_CONFIRMATION: {
             UiStateOwner * window = &core->ui_state;
             i32 state = window->GetState();
-            if (state != 3) {
-                if (state == 6)
+            if (state != UI_WINDOW_READY) {
+                if (state == UI_WINDOW_CHOICES)
                     continue;
             }
             if (window->GetChoiceResult() == 1) {
@@ -631,8 +631,8 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
         case NEW_GAME_MENU_LOAD_CONFIRMATION: {
             UiStateOwner * window = &core->ui_state;
             i32 state = window->GetState();
-            if (state != 3) {
-                if (state == 6)
+            if (state != UI_WINDOW_READY) {
+                if (state == UI_WINDOW_CHOICES)
                     continue;
             }
             if (window->GetChoiceResult() == 1) {
@@ -649,7 +649,7 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
             *current_phase = NEW_GAME_MENU_SELECTION;
             continue;
         case NEW_GAME_MENU_NOTICE:
-            if (core->ui_state.GetState() == 5)
+            if (core->ui_state.GetState() == UI_WINDOW_WAITING)
                 continue;
             UpdateNewGameMenuStatusText(core);
             *phase = NEW_GAME_MENU_SELECTION;

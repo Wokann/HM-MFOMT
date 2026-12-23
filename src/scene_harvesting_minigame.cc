@@ -490,7 +490,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             default:
                 CloseUiWindow(core->ui_state.Get());
                 break;
-            case 1:
+            case UI_WINDOW_OPENING:
                 switch (page) {
                 case 0:
                     SetUiWindowPromptChoices(core->ui_state.Get(),
@@ -542,10 +542,10 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                     break;
                 }
                 break;
-            case 4:
-            case 5:
+            case UI_WINDOW_PRINTING:
+            case UI_WINDOW_WAITING:
                 break;
-            case 6:
+            case UI_WINDOW_CHOICES:
                 switch (core->ui_state->GetChoiceResult()) {
                 case 1:
                     if (page == 0)
@@ -566,7 +566,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             }
             break;
         case 4:
-            if (previous_state == 5 && !rested && page == 4)
+            if (previous_state == UI_WINDOW_WAITING && !rested && page == 4)
                 core->ui_state->DisableResume();
             break;
         case 1:
@@ -748,7 +748,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
                 OpenUiWindow(core->ui_state.Get());
             break;
         case 3:
-            if (previous_state == 1) {
+            if (previous_state == UI_WINDOW_OPENING) {
                 SetUiWindowText(core->ui_state.Get(), score_message);
                 core->ui_state->DisableResume();
                 score_pending = false;
@@ -1079,7 +1079,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
                 OpenUiWindow(core->ui_state.Get());
                 break;
             case 3:
-                if (previous_state == 1) {
+                if (previous_state == UI_WINDOW_OPENING) {
                     SetUiWindowText(core->ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_Harvest_ScoreSummary);
                     core->ui_state->DisableResume();

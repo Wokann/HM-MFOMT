@@ -319,7 +319,7 @@ void GameScene::OpenTalkWindow()
         else
             CreateGameTalkWindow<0>(current->talk_window);
     }
-    if (current->talk_window->GetState() != 3) {
+    if (current->talk_window->GetState() != UI_WINDOW_READY) {
         OpenUiWindow(current->talk_window.Get());
         current->script_state = 0x0E;
     }

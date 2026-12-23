@@ -16,6 +16,17 @@
 #include "utility/fixed_str.hh"
 #include "decimal_text.hh"
 
+enum UiWindowPhase
+{
+    UI_WINDOW_HIDDEN,
+    UI_WINDOW_OPENING,
+    UI_WINDOW_CLOSING,
+    UI_WINDOW_READY,
+    UI_WINDOW_PRINTING,
+    UI_WINDOW_WAITING,
+    UI_WINDOW_CHOICES,
+};
+
 struct HardwareInputState;
 struct HardwareSpriteBufferState;
 struct HardwareDisplayState;

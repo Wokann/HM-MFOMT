@@ -78,7 +78,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             else
                 MakeTutorialWindow<0>(talk_window);
         }
-        if (talk_window->GetState() != 3) {
+        if (talk_window->GetState() != UI_WINDOW_READY) {
             OpenUiWindow(talk_window.Get());
             script_state = 2;
         }

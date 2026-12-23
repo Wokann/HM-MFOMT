@@ -37,9 +37,21 @@ struct UiStateByteValue {
     u8 value;
 };
 
+enum UiChoiceLayout
+{
+    UI_CHOICE_LAYOUT_2,
+    UI_CHOICE_LAYOUT_3,
+    UI_CHOICE_LAYOUT_4,
+    UI_CHOICE_LAYOUT_5,
+    UI_CHOICE_LAYOUT_6,
+    UI_CHOICE_LAYOUT_PROMPT_2,
+    UI_CHOICE_LAYOUT_PROMPT_3,
+    UI_CHOICE_LAYOUT_PROMPT_4,
+    UI_TEXT_LAYOUT_VARIANT_COUNT,
+};
+
 enum
 {
-    UI_TEXT_LAYOUT_VARIANT_COUNT = 8,
     UI_TEXT_LAYOUT_SLOT_COUNT = 6,
     UI_NAMEPLATE_TILE_BUFFER_COUNT = 3,
     UI_NAMEPLATE_CHUNK_BYTE_COUNT = 4,
@@ -283,7 +295,7 @@ UiStatePayload::UiStatePayload(u32 background, u32 screen, u32 palette_bank,
     u32 mode, ObjTileCollection const & shared, ObjPaletteCollection const & resources)
     : background(background), screen_block(screen), character_block(screen >> 3),
       first_tile((screen & 7) * 64 + 20), background_palette(palette_bank),
-      mode(mode), state(0), window_animation_frame(0), allow_resume(1),
+      mode(mode), state(UI_WINDOW_HIDDEN), window_animation_frame(0), allow_resume(1),
       palette(resources.Get()), background_state(shared.Get(2)),
       commands(), records(), records_command(records), output(&palette, shared),
       text(), output_command(&output),
@@ -331,17 +343,6 @@ static inline void QueueUiCopy(UiDmaTransferQueue & queue, void const * source,
     }
 }
 
-enum UiWindowPhase
-{
-    UI_WINDOW_HIDDEN,
-    UI_WINDOW_OPENING,
-    UI_WINDOW_CLOSING,
-    UI_WINDOW_READY,
-    UI_WINDOW_PRINTING,
-    UI_WINDOW_WAITING,
-    UI_WINDOW_CHOICES,
-};
-
 enum
 {
     UI_WINDOW_ANIMATION_FRAMES = 9,
@@ -372,13 +373,13 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
         if (window_animation_frame >= UI_WINDOW_ANIMATION_FRAMES) {
             i32 const phase = text.phase;
             switch (phase) {
-            case 0:
+            case UI_TEXT_STREAM_IDLE:
                 state = UI_WINDOW_READY;
                 break;
-            case 1:
+            case UI_TEXT_STREAM_READING:
                 state = UI_WINDOW_PRINTING;
                 break;
-            case 2:
+            case UI_TEXT_STREAM_WAITING:
                 state = UI_WINDOW_WAITING;
                 break;
             }
@@ -399,13 +400,13 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
     case UI_WINDOW_WAITING: {
         i32 text_phase = ::UpdateUiTextStream(&text, &output, &text_input);
         switch (text_phase) {
-        case 0:
+        case UI_TEXT_STREAM_IDLE:
             state = UI_WINDOW_READY;
             break;
-        case 1:
+        case UI_TEXT_STREAM_READING:
             state = UI_WINDOW_PRINTING;
             break;
-        case 2:
+        case UI_TEXT_STREAM_WAITING:
             if (state != UI_WINDOW_WAITING) {
                 ::InitializeIndexedResourceHandle(&choice_handle, &choice_cursor, 0);
                 state = UI_WINDOW_WAITING;
@@ -638,99 +639,99 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
 
 void UiStatePayload::Open()
 {
-    if (state == 0) {
+    if (state == UI_WINDOW_HIDDEN) {
         output.NextPage();
         if (mode != 1)
             commands.HardwareLinkedList::Append(&tile_copy);
         commands.HardwareLinkedList::Append(&window);
         window_animation_frame = 0;
     }
-    if (state < 0)
+    if (state < UI_WINDOW_HIDDEN)
         return;
-    if (state > 2)
+    if (state > UI_WINDOW_CLOSING)
         return;
-    state = 1;
+    state = UI_WINDOW_OPENING;
 }
 
 void UiStatePayload::OpenImmediately()
 {
     Open();
-    state = 3;
+    state = UI_WINDOW_READY;
     window_animation_frame = 9;
 }
 
 extern "C" void BeginUiWindowClose(UiStatePayload * payload)
 {
-    if (payload->state != 0)
+    if (payload->state != UI_WINDOW_HIDDEN)
     {
-        payload->state = 2;
+        payload->state = UI_WINDOW_CLOSING;
     }
 }
 
 extern "C" void CloseUiWindowPayloadImmediately(UiStatePayload * payload)
 {
-    if (payload->state != 0)
+    if (payload->state != UI_WINDOW_HIDDEN)
     {
-        payload->state = 0;
+        payload->state = UI_WINDOW_HIDDEN;
     }
 }
 
 void UiStatePayload::SetText(char const * message, u16 speed,
     ScriptTextVariableStore * variables)
 {
-    if (state >= 0) {
-        if (state <= 2)
+    if (state >= UI_WINDOW_HIDDEN) {
+        if (state <= UI_WINDOW_CLOSING)
             OpenImmediately();
-        else if (state <= 6)
+        else if (state <= UI_WINDOW_CHOICES)
             output.NextPage();
     }
     SetUiTextStreamText(&text, message, variables);
     SetUiTextStreamSpeed(&text, speed);
-    state = 4;
+    state = UI_WINDOW_PRINTING;
 }
 
 void UiStatePayload::SetChoices(char const * first, char const * second,
     char const * third, char const * fourth, char const * fifth, char const * sixth,
     ScriptTextVariableStore * variables)
 {
-    if (state >= 0) {
-        if (state <= 2)
+    if (state >= UI_WINDOW_HIDDEN) {
+        if (state <= UI_WINDOW_CLOSING)
             OpenImmediately();
-        else if (state <= 6)
+        else if (state <= UI_WINDOW_CHOICES)
             output.NextPage();
     }
     // Layouts 0..4 hold two through six choices. Four or more use two columns
     // and the shorter encoded-byte limit. Missing inner slots stay selectable.
-    int layout = 4;
+    int layout = UI_CHOICE_LAYOUT_6;
     u32 limit = 12;
     if (sixth == nullptr) {
-        layout = 3;
+        layout = UI_CHOICE_LAYOUT_5;
         if (fifth == nullptr) {
-            layout = 2;
+            layout = UI_CHOICE_LAYOUT_4;
             if (fourth == nullptr) {
                 limit = 26;
-                layout = 0;
+                layout = UI_CHOICE_LAYOUT_2;
                 if (third != nullptr)
                     ++layout;
             }
         }
     }
     switch (layout) {
-    default: layout = 0;
-    case 4:
+    default: layout = UI_CHOICE_LAYOUT_2;
+    case UI_CHOICE_LAYOUT_6:
         if (sixth == nullptr || strlen(sixth) > limit)
             sixth = &gUiTextLayoutPositionTable.empty_string;
         // Fall through to validate every earlier optional slot.
-    case 3:
+    case UI_CHOICE_LAYOUT_5:
         if (fifth == nullptr || strlen(fifth) > limit)
             fifth = &gUiTextLayoutPositionTable.empty_string;
-    case 2:
+    case UI_CHOICE_LAYOUT_4:
         if (fourth == nullptr || strlen(fourth) > limit)
             fourth = &gUiTextLayoutPositionTable.empty_string;
-    case 1:
+    case UI_CHOICE_LAYOUT_3:
         if (third == nullptr || strlen(third) > limit)
             third = &gUiTextLayoutPositionTable.empty_string;
-    case 0:
+    case UI_CHOICE_LAYOUT_2:
         break;
     }
     if (second == nullptr || strlen(second) > limit)
@@ -738,24 +739,24 @@ void UiStatePayload::SetChoices(char const * first, char const * second,
     if (first == nullptr || strlen(first) > limit)
         first = &gUiTextLayoutPositionTable.empty_string;
     switch (layout) {
-    case 4:
+    case UI_CHOICE_LAYOUT_6:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 6), sixth, variables);
-    case 3:
+    case UI_CHOICE_LAYOUT_5:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 5), fifth, variables);
-    case 2:
+    case UI_CHOICE_LAYOUT_4:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 4), fourth, variables);
-    case 1:
+    case UI_CHOICE_LAYOUT_3:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 3), third, variables);
-    case 0:
+    case UI_CHOICE_LAYOUT_2:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 2), second, variables);
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 1), first, variables);
         break;
     default:
-        layout = 0;
+        layout = UI_CHOICE_LAYOUT_2;
     }
     choice_layout = layout;
     choice_index = 1;
-    state = 6;
+    state = UI_WINDOW_CHOICES;
     InitializeIndexedResourceHandle(&choice_handle,
         &hand_cursor, 0);
 }
@@ -767,24 +768,24 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
     if (prompt == nullptr || strlen(prompt) > 28)
         prompt = &gUiTextLayoutPositionTable.empty_string;
     // Layouts 5..7 reserve the first row for the prompt and hold 2..4 choices.
-    int layout = 7;
+    int layout = UI_CHOICE_LAYOUT_PROMPT_4;
     u32 limit = 12;
     if (fourth == nullptr) {
-        layout = 6;
+        layout = UI_CHOICE_LAYOUT_PROMPT_3;
         if (third == nullptr) {
             limit = 26;
-            layout = 5;
+            layout = UI_CHOICE_LAYOUT_PROMPT_2;
         }
     }
     switch (layout) {
-    default: layout = 5;
-    case 7:
+    default: layout = UI_CHOICE_LAYOUT_PROMPT_2;
+    case UI_CHOICE_LAYOUT_PROMPT_4:
         if (fourth == nullptr || strlen(fourth) > limit)
             fourth = &gUiTextLayoutPositionTable.empty_string;
-    case 6:
+    case UI_CHOICE_LAYOUT_PROMPT_3:
         if (third == nullptr || strlen(third) > limit)
             third = &gUiTextLayoutPositionTable.empty_string;
-    case 5:
+    case UI_CHOICE_LAYOUT_PROMPT_2:
         break;
     }
     if (second == nullptr || strlen(second) > limit)
@@ -795,20 +796,20 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
     UiTextLayoutPosition prompt_position = {0, 0, 0};
     RenderUiChoiceLabel(this, prompt_position, prompt, variables);
     switch (layout) {
-    case 7:
+    case UI_CHOICE_LAYOUT_PROMPT_4:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 4), fourth, variables);
-    case 6:
+    case UI_CHOICE_LAYOUT_PROMPT_3:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 3), third, variables);
-    case 5:
+    case UI_CHOICE_LAYOUT_PROMPT_2:
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 2), second, variables);
         RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 1), first, variables);
         break;
     default:
-        layout = 5;
+        layout = UI_CHOICE_LAYOUT_PROMPT_2;
     }
     choice_layout = layout;
     choice_index = 1;
-    state = 6;
+    state = UI_WINDOW_CHOICES;
     InitializeIndexedResourceHandle(&choice_handle,
         &hand_cursor, 0);
 }
@@ -816,7 +817,7 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
 UiTextLayoutPosition GetUiChoiceLayoutPosition(u32 layout, u32 selection)
 {
     if (layout >= UI_TEXT_LAYOUT_VARIANT_COUNT)
-        layout = 0;
+        layout = UI_CHOICE_LAYOUT_2;
     if (selection - 1 >= UI_TEXT_LAYOUT_SLOT_COUNT)
         selection = 1;
     return gUiTextLayoutPositionTable.positions[layout][selection - 1];
@@ -831,14 +832,14 @@ void RenderUiChoiceLabel(UiStatePayload * payload, UiTextLayoutPosition const & 
     do {
         UiTextInput input;
         phase = UpdateUiTextStream(&payload->text, &payload->output, &input);
-    } while (phase == 1);
+    } while (phase == UI_TEXT_STREAM_READING);
 }
 
 i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
 {
     switch (layout) {
-    case 0:
-    case 5:
+    case UI_CHOICE_LAYOUT_2:
+    case UI_CHOICE_LAYOUT_PROMPT_2:
         if (keys.value & (DPAD_UP | DPAD_DOWN)) {
             switch (selection) {
             case 1: return 2;
@@ -848,7 +849,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             return selection;
         }
         break;
-    case 1:
+    case UI_CHOICE_LAYOUT_3:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
@@ -865,7 +866,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             return selection;
         }
         break;
-    case 6:
+    case UI_CHOICE_LAYOUT_PROMPT_3:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
@@ -886,8 +887,8 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             }
         }
         break;
-    case 2:
-    case 7:
+    case UI_CHOICE_LAYOUT_4:
+    case UI_CHOICE_LAYOUT_PROMPT_4:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
@@ -911,7 +912,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             }
         }
         break;
-    case 3:
+    case UI_CHOICE_LAYOUT_5:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
@@ -938,7 +939,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             }
         }
         break;
-    case 4:
+    case UI_CHOICE_LAYOUT_6:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
@@ -1162,7 +1163,7 @@ u8 UiStateOwner::EnableResume() const
 
 u32 UiStateOwner::GetChoiceResult() const
 {
-    if (value->state == 6)
+    if (value->state == UI_WINDOW_CHOICES)
         return 0;
     return value->choice_index;
 }

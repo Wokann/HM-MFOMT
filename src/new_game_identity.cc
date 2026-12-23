@@ -348,18 +348,18 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
     case 3:
         switch (state)
         {
-        case 4:
-        case 5:
+        case UI_WINDOW_PRINTING:
+        case UI_WINDOW_WAITING:
             break;
         default:
             CloseUiWindow(core->ui_state.Get());
             break;
-        case 1:
+        case UI_WINDOW_OPENING:
             SetUiWindowPromptChoices(core->ui_state.Get(),
                 gText_NewGameIdentity_Confirm, gText_NewGameIdentity_Yes,
                 gText_NewGameIdentity_No, nullptr, nullptr, nullptr);
             break;
-        case 6:
+        case UI_WINDOW_CHOICES:
             switch (core->ui_state->GetChoiceResult())
             {
             case 1:

@@ -818,7 +818,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
             default:
                 CloseUiWindow(ui_state.Get());
                 break;
-            case 1:
+            case UI_WINDOW_OPENING:
                 switch (lesson) {
                 case OfferExplanation:
                     SetUiWindowPromptChoices(
@@ -854,7 +854,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     break;
                 }
                 break;
-            case 6:
+            case UI_WINDOW_CHOICES:
                 switch (ui_state->GetChoiceResult()) {
                 case 1:
                     if (lesson == OfferExplanation)
@@ -885,13 +885,13 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     break;
                 }
                 break;
-            case 4:
-            case 5:
+            case UI_WINDOW_PRINTING:
+            case UI_WINDOW_WAITING:
                 break;
             }
             break;
         case 4:
-            if (lesson == FeedingExample && previous_state == 5) {
+            if (lesson == FeedingExample && previous_state == UI_WINDOW_WAITING) {
                 ++message_pauses;
                 if (!feeding_shown && message_pauses == 2)
                     ui_state->DisableResume();
@@ -1325,7 +1325,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
                 OpenUiWindow(core->ui_state.Get());
             break;
         case 3:
-            if (previous_state == 1) {
+            if (previous_state == UI_WINDOW_OPENING) {
                 SetUiWindowText(core->ui_state.Get(), score_message);
                 core->ui_state->DisableResume();
                 score_pending = false;
@@ -1677,7 +1677,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
             case 6:
                 break;
             case 3:
-                if (previous_window_state == 1) {
+                if (previous_window_state == UI_WINDOW_OPENING) {
                     SetUiWindowText(core->ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary);
                     core->ui_state->DisableResume();

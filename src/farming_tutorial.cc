@@ -57,7 +57,7 @@ SceneTransitionOwner FarmingTutorialScene::Run()
         {
             u32 const keys = GetHardwareCoreState(&state)->input.repeated;
             if ((keys & START_BUTTON) && !IsTutorialFading(screen_blend.Get())
-                && (!talk_window.Get() || (talk_window->GetState() != 1 && talk_window->GetState() != 2))) {
+                && (!talk_window.Get() || (talk_window->GetState() != UI_WINDOW_OPENING && talk_window->GetState() != UI_WINDOW_CLOSING))) {
                 screen_blend->End(0x889, 1, 1);
                 script_state = 1;
             }
@@ -93,24 +93,24 @@ SceneTransitionOwner FarmingTutorialScene::Run()
             break;
         case 2:
             suspend_world = true;
-            if (talk_window->GetState() == 3)
+            if (talk_window->GetState() == UI_WINDOW_READY)
                 script_state = 0;
             break;
         case 3:
             suspend_world = true;
-            if (talk_window->GetState() == 0) {
+            if (talk_window->GetState() == UI_WINDOW_HIDDEN) {
                 talk_window = nullptr;
                 script_state = 0;
             }
             break;
         case 4:
             suspend_world = true;
-            if (talk_window->GetState() == 3)
+            if (talk_window->GetState() == UI_WINDOW_READY)
                 script_state = 0;
             break;
         case 7:
             suspend_world = true;
-            if (talk_window->GetState() != 6) {
+            if (talk_window->GetState() != UI_WINDOW_CHOICES) {
                 Push(talk_window->GetChoiceResult());
                 script_state = 0;
             }

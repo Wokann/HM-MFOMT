@@ -160,7 +160,7 @@ void GameCubeLinkUiCore::Run()
             }
             break;
         case 6:
-            if (ui.GetState() == 3) {
+            if (ui.GetState() == UI_WINDOW_READY) {
                 switch (GetResult()) {
                 case 3:
                     SetUiWindowText(&ui, gText_LinkCommunication_QuitCommunication);
@@ -282,7 +282,7 @@ extern "C" u32 PollConfirmation__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
     u32 result = 0;
     switch (core->dialogue_phase) {
     case 0:
-        if (core->ui.GetState() == 3) {
+        if (core->ui.GetState() == UI_WINDOW_READY) {
             core->dialogue_phase = 1;
             SetUiWindowPromptChoices(&core->ui, gText_LinkCommunication_ProceedQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No,
@@ -290,7 +290,7 @@ extern "C" u32 PollConfirmation__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
         }
         break;
     case 1:
-        if (core->ui.GetState() == 3) {
+        if (core->ui.GetState() == UI_WINDOW_READY) {
             switch (core->ui.GetChoiceResult()) {
             case 1: result = 2; break;
             case 2: result = 3; break;

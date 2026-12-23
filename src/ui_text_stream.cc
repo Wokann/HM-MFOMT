@@ -4,7 +4,7 @@
 #include <string.h>
 
 UiTextStream::UiTextStream()
-    : phase(0), speed(0x100), progress(0), cursor(nullptr),
+    : phase(UI_TEXT_STREAM_IDLE), speed(0x100), progress(0), cursor(nullptr),
       variables(nullptr), replacement_cursor(nullptr) {}
 
 void SetUiTextStreamText(UiTextStream * stream, char const * text,
@@ -14,7 +14,7 @@ void SetUiTextStreamText(UiTextStream * stream, char const * text,
     stream->variables = variables;
     stream->replacement_cursor = nullptr;
     stream->replacement[0] = '\0';
-    stream->phase = text != nullptr;
+    stream->phase = text != nullptr ? UI_TEXT_STREAM_READING : UI_TEXT_STREAM_IDLE;
     stream->progress = 0;
 }
 
@@ -27,11 +27,11 @@ u32 UpdateUiTextStream(UiTextStream * stream, UiTextOutput * output, UiTextInput
 {
     bool fast = false;
     int remaining = AdvanceUiTextStreamClock(stream);
-    if (stream->phase == 2) {
+    if (stream->phase == UI_TEXT_STREAM_WAITING) {
         if (!input->Resume())
             remaining = 0;
         else
-            stream->phase = 1;
+            stream->phase = UI_TEXT_STREAM_READING;
     } else {
         bool enabled = false;
         int requested = input->Fast();
@@ -99,7 +99,7 @@ u32 UpdateUiTextStream(UiTextStream * stream, UiTextOutput * output, UiTextInput
             break;
         case 0x05: // {Press}
             if (input->WaitForInput()) {
-                stream->phase = 2;
+                stream->phase = UI_TEXT_STREAM_WAITING;
                 goto finished;
             }
             continue;
@@ -111,7 +111,7 @@ finished:
     else {
         stream->cursor = cursor;
         if (cursor == nullptr)
-            stream->phase = 0;
+            stream->phase = UI_TEXT_STREAM_IDLE;
     }
     return stream->phase;
 }

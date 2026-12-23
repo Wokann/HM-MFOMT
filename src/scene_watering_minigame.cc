@@ -742,7 +742,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
             default:
                 CloseUiWindow(core->ui_state.Get());
                 break;
-            case 1:
+            case UI_WINDOW_OPENING:
                 switch (page) {
                 case ASK_FOR_INSTRUCTIONS:
                     SetUiWindowPromptChoices(core->ui_state.Get(),
@@ -778,10 +778,10 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                     break;
                 }
                 break;
-            case 4:
-            case 5:
+            case UI_WINDOW_PRINTING:
+            case UI_WINDOW_WAITING:
                 break;
-            case 6: {
+            case UI_WINDOW_CHOICES: {
                 i32 choice = core->ui_state->GetChoiceResult();
                 switch (choice) {
                 case 1:
@@ -1395,7 +1395,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
                 OpenUiWindow(core->ui_state.Get());
             break;
         case 3:
-            if (previous_state == 1)
+            if (previous_state == UI_WINDOW_OPENING)
             {
                 SetUiWindowText(core->ui_state.Get(), message);
                 core->ui_state->DisableResume();
@@ -1937,7 +1937,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
                 OpenUiWindow(core->ui_state.Get());
                 break;
             case 3:
-                if (previous_window_state == 1) {
+                if (previous_window_state == UI_WINDOW_OPENING) {
                     SetUiWindowText(core->ui_state.Get(), gText_HarvestSpriteMiniGame_Watering_ScoreSummary);
                     core->ui_state->DisableResume();
                     core->show_score_summary = previous_window_state;

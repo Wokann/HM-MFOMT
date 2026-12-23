@@ -8,7 +8,13 @@ struct UiTextInput;
 struct UiTextOutput;
 struct ScriptTextVariableStore;
 
-// Native text reader: 0 is idle, 1 reads text and 2 waits for input.
+enum UiTextStreamPhase
+{
+    UI_TEXT_STREAM_IDLE,
+    UI_TEXT_STREAM_READING,
+    UI_TEXT_STREAM_WAITING,
+};
+
 // The parser temporarily switches from cursor to replacement_cursor while
 // consuming a substituted value stored in the inline 32-byte buffer.
 struct UiTextStream

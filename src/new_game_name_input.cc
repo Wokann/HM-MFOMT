@@ -715,17 +715,17 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
             default:
                 CloseUiWindow(core->ui_state);
                 break;
-            case 1:
+            case UI_WINDOW_OPENING:
                 if (core->confirmation_active == 1) {
                     SetUiWindowPromptChoices(core->ui_state,
                         gText_NewGameNameEntry_Confirm, gText_NewGameNameEntry_Yes,
                         gText_NewGameNameEntry_No, nullptr, nullptr, nullptr);
                 }
                 break;
-            case 4:
-            case 5:
+            case UI_WINDOW_PRINTING:
+            case UI_WINDOW_WAITING:
                 break;
-            case 6:
+            case UI_WINDOW_CHOICES:
                 {
                     u32 selection = core->ui_state->GetChoiceResult();
                     switch (selection) {
