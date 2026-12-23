@@ -15,6 +15,12 @@ struct ChickenMovementState {
 
 struct Chicken : public Livestock
 {
+    enum State
+    {
+        STATE_MOVEMENT,
+        STATE_REACTION,
+    };
+
     Chicken(char const * name, ActorLocation const & location, u32 age, u32 days_fed);
     Chicken(ActorLocation const & location, u32 age, u32 days_fed);
 
@@ -26,9 +32,8 @@ struct Chicken : public Livestock
     void SetReaction(AnimalReactionPayload const * param);
     void DayUpdate();
 
-    /* +24 */ u32 unk_24;
+    /* +24 */ u32 state;
     /* +28 */ union {
-        UnkBarnAnimal2C unk_28;
         ChickenMovementState movement;
         AnimalReactionPayload reaction;
     };

@@ -3,7 +3,7 @@
 Horse::Horse(char const * name, ActorLocation const & location, u32 age)
     : Pet(name, location, age)
 {
-    unk_20 = 0;
+    state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
     movement.behavior = 0;
 }
@@ -11,7 +11,7 @@ Horse::Horse(char const * name, ActorLocation const & location, u32 age)
 Horse::Horse(ActorLocation const & location, u32 age)
     : Pet(location, age)
 {
-    unk_20 = 0;
+    state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
     movement.behavior = 0;
 }
@@ -24,25 +24,25 @@ u32 Horse::GetGrowthStage() const
 void Horse::SetMovementState(HorseMovementState const * param)
 {
     movement = *param;
-    unk_20 = 0;
+    state = STATE_MOVEMENT;
 }
 
 void Horse::SetApproachState(AnimalApproachPayload const * param)
 {
     approach = *param;
-    unk_20 = 1;
+    state = STATE_APPROACH;
 }
 
-void Horse::SetPushedState(UnkBarnAnimal2C const *)
+void Horse::SetPushedState(AnimalPushCommand const *)
 {
-    unk_20 = 2;
+    state = STATE_PUSHED;
 }
 
 void Horse::DayUpdate()
 {
     Pet::DayUpdate(false);
 
-    unk_20 = 0;
+    state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
     movement.behavior = 0;
 }

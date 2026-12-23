@@ -992,8 +992,8 @@ void HorseActor::Update(EntityUpdateContext const & context)
                     SetBehavior(6, facing);
                 }
             }
-            switch (static_cast<i32>(saved->unk_20)) {
-            case 0: {
+            switch (static_cast<i32>(saved->state)) {
+            case Horse::STATE_MOVEMENT: {
                 HorseMovementState & movement = saved->movement;
                 u32 remaining = movement.frames_remaining;
                 if (remaining != 0) {
@@ -1025,7 +1025,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                 movement.frames_remaining = remaining;
                 break;
             }
-            case 1: {
+            case Horse::STATE_APPROACH: {
                 AnimalApproachPayload & approach = saved->approach;
                 u32 remaining = approach.frames_remaining;
                 if (remaining != 0)
@@ -1062,7 +1062,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                 SetBehavior(GetBehavior(), facing);
                 break;
             }
-            case 2: {
+            case Horse::STATE_PUSHED: {
                 HorseMovementState & movement = saved->movement;
                 u32 direction = facing;
                 i32 x = GetQ16X() >> 16;
@@ -1200,21 +1200,21 @@ void HorseActor::SetBehavior(u32 behavior, u32 direction)
 
 u32 HorseActor::GetBehavior() const
 {
-    switch (static_cast<i32>(horse->unk_20)) {
+    switch (static_cast<i32>(horse->state)) {
     default:
         return 0;
-    case 0:
+    case Horse::STATE_MOVEMENT:
         return horse->movement.behavior;
-    case 1:
+    case Horse::STATE_APPROACH:
         return 2;
-    case 2:
+    case Horse::STATE_PUSHED:
         return 1;
     }
 }
 
 void HorseActor::StopBeingPushed()
 {
-    if (horse->unk_20 == 2) {
+    if (horse->state == Horse::STATE_PUSHED) {
         HorseMovementState command;
         command.frames_remaining = 180;
         command.behavior = 0;
@@ -1243,8 +1243,8 @@ void HorseActor::RespondToPush(u32 direction, u32 frames)
 {
     if (frames >= 60) {
         SetFacingIfChanged(direction);
-        UnkBarnAnimal2C command;
-        command.unk_00 = 60;
+        AnimalPushCommand command;
+        command.frames_remaining = 60;
         horse->SetPushedState(&command);
         if (!jump_in_progress)
             SetBehavior(GetBehavior(), facing);
@@ -1382,8 +1382,8 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
         bounds.ClipAgainstBox(player->GetBox(), 0);
     if (basket != nullptr && basket->GetMap() == map)
         bounds.ClipAgainstBox(basket->GetBox(), 0);
-    switch (static_cast<i32>(saved->unk_24)) {
-    case 0: {
+    switch (static_cast<i32>(saved->state)) {
+    case Chicken::STATE_MOVEMENT: {
         ChickenMovementState & movement = saved->movement;
         u32 remaining = movement.frames_remaining;
         if (remaining != 0) {
@@ -1415,7 +1415,7 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
         movement.frames_remaining = remaining;
         break;
     }
-    case 1: {
+    case Chicken::STATE_REACTION: {
         AnimalReactionPayload & reaction = saved->reaction;
         u32 remaining = reaction.bits.frames_remaining;
         if (remaining != 0)
@@ -1481,10 +1481,10 @@ void ChickenActor::SetBehavior(u32 behavior, u32 direction)
 
 u32 ChickenActor::GetBehavior() const
 {
-    switch (livestock->unk_24) {
-    case 0:
+    switch (livestock->state) {
+    case Chicken::STATE_MOVEMENT:
         return livestock->movement.behavior;
-    case 1: {
+    case Chicken::STATE_REACTION: {
         return (livestock->movement.behavior & 0x7F) ? 4 : 1;
     }
     default:
@@ -1977,8 +1977,8 @@ void CowActor::RespondToPush(u32 direction, u32 frames)
 {
     if (!livestock->IsPregnant() && frames >= 60) {
         SetFacingIfChanged(direction);
-        UnkBarnAnimal2C command;
-        command.unk_00 = 60;
+        AnimalPushCommand command;
+        command.frames_remaining = 60;
         livestock->SetPushedState(&command);
         SetBehavior(GetBehavior(), facing);
     }
@@ -2401,8 +2401,8 @@ void SheepActor::RespondToPush(u32 direction, u32 frames)
 {
     if (!livestock->IsPregnant() && frames >= 60) {
         SetFacingIfChanged(direction);
-        UnkBarnAnimal2C command;
-        command.unk_00 = 60;
+        AnimalPushCommand command;
+        command.frames_remaining = 60;
         livestock->SetPushedState(&command);
         SetBehavior(GetBehavior(), facing);
     }
@@ -2444,12 +2444,12 @@ EntityVisualController * SheepActor::CreateVisualController()
     return visual;
 }
 
-extern "C" Box func_08024308(i32 x, i32 y)
+extern "C" Box MakeLowAnimalActorBounds(i32 x, i32 y)
 {
     return Box(-7, -4, 7, 5, x, y);
 }
 
-extern "C" Box func_0802431C(i32 x, i32 y)
+extern "C" Box MakeLowAnimalActorBounds_2(i32 x, i32 y)
 {
     return Box(-7, -4, 7, 5, x, y);
 }

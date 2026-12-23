@@ -6,17 +6,17 @@
 Chicken::Chicken(char const * name, ActorLocation const & location, u32 age, u32 days_fed)
     : Livestock(name, location, age, days_fed)
 {
-    unk_24 = 0;
-    unk_28.unk_00 = 0;
-    unk_28.unk_02 = 0;
+    state = STATE_MOVEMENT;
+    movement.frames_remaining = 0;
+    movement.behavior = 0;
 }
 
 Chicken::Chicken(ActorLocation const & location, u32 age, u32 days_fed)
     : Livestock(location, age, days_fed)
 {
-    unk_24 = 0;
-    unk_28.unk_00 = 0;
-    unk_28.unk_02 = 0;
+    state = STATE_MOVEMENT;
+    movement.frames_remaining = 0;
+    movement.behavior = 0;
 }
 
 u32 Chicken::GetGrowthStage() const
@@ -59,13 +59,13 @@ Livestock::ProductRank Chicken::ConsumeProduct()
 void Chicken::SetMovementState(ChickenMovementState const * param)
 {
     movement = *param;
-    unk_24 = 0;
+    state = STATE_MOVEMENT;
 }
 
 void Chicken::SetReaction(AnimalReactionPayload const * param)
 {
     reaction = *param;
-    unk_24 = 1;
+    state = STATE_REACTION;
 }
 
 void Chicken::DayUpdate()

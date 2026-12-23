@@ -80,7 +80,7 @@ void BarnAnimal::SetApproachState(AnimalApproachPayload const * param)
     state = STATE_APPROACH;
 }
 
-void BarnAnimal::SetPushedState(UnkBarnAnimal2C const *)
+void BarnAnimal::SetPushedState(AnimalPushCommand const *)
 {
     state = STATE_PUSHED;
 }

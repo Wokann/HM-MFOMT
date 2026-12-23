@@ -17,16 +17,23 @@ struct HorseMovementState {
 
 struct Horse : public Pet
 {
+    enum State
+    {
+        STATE_MOVEMENT,
+        STATE_APPROACH,
+        STATE_PUSHED,
+    };
+
     Horse(char const * name, ActorLocation const & location, u32 age);
     Horse(ActorLocation const & location, u32 age);
 
     u32 GetGrowthStage() const;
     void SetMovementState(HorseMovementState const * param);
     void SetApproachState(AnimalApproachPayload const * param);
-    void SetPushedState(UnkBarnAnimal2C const * command);
+    void SetPushedState(AnimalPushCommand const * command);
     void DayUpdate();
 
-    /* +20 */ u32 unk_20;
+    /* +20 */ u32 state;
     /* +24 */ union {
         HorseMovementState movement;
         AnimalApproachPayload approach;

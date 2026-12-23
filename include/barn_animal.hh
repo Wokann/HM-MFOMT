@@ -36,7 +36,7 @@ struct BarnAnimal : public Livestock
     void SetMovementState(BarnAnimalMovementState const * param);
     void SetReaction(AnimalReactionPayload const * param);
     void SetApproachState(AnimalApproachPayload const * param);
-    void SetPushedState(UnkBarnAnimal2C const * command);
+    void SetPushedState(AnimalPushCommand const * command);
     void DayUpdate(LivestockDayUpdateInfo const * info);
 
     /* +24 */ bool pregnant : 1;

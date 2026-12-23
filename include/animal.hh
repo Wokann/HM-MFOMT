@@ -6,18 +6,10 @@
 #include "utility/fixed_str.hh"
 #include "actor.hh"
 
-// Shared storage view for the remaining animal state payloads.
-struct UnkBarnAnimal2C
+struct AnimalPushCommand
 {
-    /* +00 */ u16 unk_00;
-    /* +02 */ u8 unk_02;
-    /* +03 */ u8 unk_03;
-};
-
-struct UnkBarnAnimal2C_x2
-{
-    /* +00 */ UnkBarnAnimal2C a;
-    /* +04 */ UnkBarnAnimal2C b;
+    u16 frames_remaining;
+    u8 unused[2];
 };
 
 // A reaction counts down its lifetime, initial retreat and direction refresh.
