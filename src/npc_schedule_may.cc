@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 #include "npc_schedule_may.hh"
 #include "game_state.hh"
 
@@ -17,7 +18,7 @@ extern "C" u32 SelectMaySchedule(GameStateSaveImage const * context)
         return 6;
     if (save.event_state.stu_and_may_schedules_disabled == 1)
         return 0;
-    if (save.clock.weather_today == 0) {
+    if (save.clock.weather_today == WEATHER_SUNNY) {
         if (weekday == 1)
             return 1;
         if (weekday == 3)

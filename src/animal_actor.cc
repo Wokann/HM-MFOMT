@@ -2,6 +2,7 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
 #include "constants/songs.h"
+#include "constants/weather.h"
 #include "animal_actor.hh"
 #include <stdlib.h>
 #include "player_actor.hh"
@@ -1363,11 +1364,11 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
         saved->AddOutdoorMinutes(1);
         u32 current = saved->GetCurrentOutdoorMinutes();
         if (previous < 180 && current >= 180
-            && world.GetClock()->weather_today != 0 && !saved->IsUnhappy())
+            && world.GetClock()->weather_today != WEATHER_SUNNY && !saved->IsUnhappy())
             saved->SetUnhappy();
         if (previous < 240 && current >= 240)
             saved->SetFed();
-        if (previous < 300 && current >= 300 && world.GetClock()->weather_today == 0) {
+        if (previous < 300 && current >= 300 && world.GetClock()->weather_today == WEATHER_SUNNY) {
             if (saved->IsUnhappy() && RandomBelow(100) < 30)
                 saved->ResetUnhappy();
             saved->AddAffection(1);
@@ -1633,13 +1634,13 @@ void CowActor::Update(EntityUpdateContext const & context)
         saved->AddOutdoorMinutes(1);
         u32 current = saved->GetCurrentOutdoorMinutes();
         if (previous < 180 && current >= 180
-            && world.GetClock()->weather_today != 0 && !saved->IsUnhappy())
+            && world.GetClock()->weather_today != WEATHER_SUNNY && !saved->IsUnhappy())
             saved->SetUnhappy();
         if (previous < 240 && current >= 240) {
             if (world.GrazeNearestMatureGrass(Vec2((GetQ16X() >> 16), (GetQ16Y() >> 16))))
                 saved->SetFed();
         }
-        if (previous < 300 && current >= 300 && world.GetClock()->weather_today == 0) {
+        if (previous < 300 && current >= 300 && world.GetClock()->weather_today == WEATHER_SUNNY) {
             if (saved->IsUnhappy() && RandomBelow(100) < 30)
                 saved->ResetUnhappy();
             saved->AddAffection(1);
@@ -2056,13 +2057,13 @@ void SheepActor::Update(EntityUpdateContext const & context)
         saved->AddOutdoorMinutes(1);
         u32 current = saved->GetCurrentOutdoorMinutes();
         if (previous < 180 && current >= 180
-            && world.GetClock()->weather_today != 0 && !saved->IsUnhappy())
+            && world.GetClock()->weather_today != WEATHER_SUNNY && !saved->IsUnhappy())
             saved->SetUnhappy();
         if (previous < 240 && current >= 240) {
             if (world.GrazeNearestMatureGrass(Vec2((GetQ16X() >> 16), (GetQ16Y() >> 16))))
                 saved->SetFed();
         }
-        if (previous < 300 && current >= 300 && world.GetClock()->weather_today == 0) {
+        if (previous < 300 && current >= 300 && world.GetClock()->weather_today == WEATHER_SUNNY) {
             if (saved->IsUnhappy() && RandomBelow(100) < 30)
                 saved->ResetUnhappy();
             saved->AddAffection(1);

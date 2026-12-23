@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 #include "npc_schedule_sasha.hh"
 #include "game_state.hh"
 
@@ -14,7 +15,7 @@ extern "C" u32 SelectSashaSchedule(GameStateSaveImage const * context)
     u8 weekday = date.weekday;
     if (IsNpcScheduleDateListed(season, day))
         return 4;
-    if (save.clock.weather_today == 0) {
+    if (save.clock.weather_today == WEATHER_SUNNY) {
         if (weekday == 2)
             return 3;
         return 1;

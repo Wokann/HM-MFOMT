@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 #include "npc_schedule_basil.hh"
 #include "game_state.hh"
 
@@ -15,7 +16,7 @@ extern "C" u32 SelectBasilSchedule(GameStateSaveImage const * context)
     if (IsNpcScheduleDateListed(season, day))
         return 4;
     if (weekday == 1) {
-        if (save.clock.weather_today == 0)
+        if (save.clock.weather_today == WEATHER_SUNNY)
             return 2;
         return 3;
     }

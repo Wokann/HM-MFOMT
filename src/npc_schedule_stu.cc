@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 #include "npc_schedule_stu.hh"
 #include "game_state.hh"
 
@@ -21,7 +22,7 @@ extern "C" u32 SelectStuSchedule(GameStateSaveImage const * context)
         return 0;
     if (weekday == 1 || weekday == 3)
         return 3;
-    if (save.clock.weather_today == 0)
+    if (save.clock.weather_today == WEATHER_SUNNY)
         return 1;
     return 2;
 }

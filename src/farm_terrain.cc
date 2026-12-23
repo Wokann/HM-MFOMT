@@ -1,3 +1,4 @@
+#include "constants/upgrades.h"
 #include "generated/maps/placements.h"
 #include "farm_terrain.hh"
 #include "farm.hh"
@@ -66,19 +67,19 @@ EC void InitializeFarmTerrain(FieldRenderTileAttributes * destination,
     }
 
     switch (farm.farm_house.GetUpgradeLevel()) {
-    case 0:
+    case FARMHOUSE_UPGRADE_ORIGINAL:
         ApplyMapTerrainPatch(destination, width,
             winter ? gFarmHouseLevel0WinterPatch : gFarmHouseLevel0Patch,
             winter ? PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_0_X : PLACEMENT_FARM_FARMHOUSE_LEVEL_0_X,
             winter ? PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_0_Y : PLACEMENT_FARM_FARMHOUSE_LEVEL_0_Y);
         break;
-    case 1:
+    case FARMHOUSE_UPGRADE_FIRST_EXTENSION:
         ApplyMapTerrainPatch(destination, width,
             winter ? gFarmHouseLevel1WinterPatch : gFarmHouseLevel1Patch,
             winter ? PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_1_X : PLACEMENT_FARM_FARMHOUSE_LEVEL_1_X,
             winter ? PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_1_Y : PLACEMENT_FARM_FARMHOUSE_LEVEL_1_Y);
         break;
-    case 2:
+    case FARMHOUSE_UPGRADE_SECOND_EXTENSION:
         ApplyMapTerrainPatch(destination, width,
             winter ? gFarmHouseLevel2WinterPatch : gFarmHouseLevel2Patch,
             winter ? PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_2_X : PLACEMENT_FARM_FARMHOUSE_LEVEL_2_X,
@@ -86,13 +87,13 @@ EC void InitializeFarmTerrain(FieldRenderTileAttributes * destination,
         break;
     }
     switch (farm.barn.GetUpgradeLevel()) {
-    case 0:
+    case FARM_BUILDING_STANDARD:
         ApplyMapTerrainPatch(destination, width,
             winter ? gBarnLevel0WinterPatch : gBarnLevel0Patch,
             winter ? PLACEMENT_FARM_WINTER_BARN_X : PLACEMENT_FARM_BARN_X,
             winter ? PLACEMENT_FARM_WINTER_BARN_Y : PLACEMENT_FARM_BARN_Y);
         break;
-    case 1:
+    case FARM_BUILDING_UPGRADED:
         ApplyMapTerrainPatch(destination, width,
             winter ? gBarnLevel1WinterPatch : gBarnLevel1Patch,
             winter ? PLACEMENT_FARM_WINTER_BARN_X : PLACEMENT_FARM_BARN_X,
@@ -100,13 +101,13 @@ EC void InitializeFarmTerrain(FieldRenderTileAttributes * destination,
         break;
     }
     switch (farm.coop.GetUpgradeLevel()) {
-    case 0:
+    case FARM_BUILDING_STANDARD:
         ApplyMapTerrainPatch(destination, width,
             winter ? gCoopLevel0WinterPatch : gCoopLevel0Patch,
             winter ? PLACEMENT_FARM_WINTER_COOP_X : PLACEMENT_FARM_COOP_X,
             winter ? PLACEMENT_FARM_WINTER_COOP_Y : PLACEMENT_FARM_COOP_Y);
         break;
-    case 1:
+    case FARM_BUILDING_UPGRADED:
         ApplyMapTerrainPatch(destination, width,
             winter ? gCoopLevel1WinterPatch : gCoopLevel1Patch,
             winter ? PLACEMENT_FARM_WINTER_COOP_X : PLACEMENT_FARM_COOP_X,

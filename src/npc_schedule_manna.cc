@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 #include "npc_schedule_manna.hh"
 #include "game_state.hh"
 
@@ -14,7 +15,7 @@ extern "C" u32 SelectMannaSchedule(GameStateSaveImage const * context)
         return 5;
     if (save.event_state.ann_cliff_rival_wedding_pending)
         return 0;
-    if (save.clock.weather_today == 0) {
+    if (save.clock.weather_today == WEATHER_SUNNY) {
         if (weekday == 6) {
             if (save.event_state.grape_harvest_job_told_cliff == 1
                 && save.event_state.cliff_permanent_winery_job_event_state == 2)

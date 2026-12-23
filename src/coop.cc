@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/upgrades.h"
 #include "coop.hh"
 
 #include "utility/popcnt.hh"
@@ -9,7 +10,7 @@
 #include <new>
 
 Coop::Coop()
-    : upgrade_level(0),
+    : upgrade_level(FARM_BUILDING_STANDARD),
       stored_bushel_count(0),
       has_mayonnaise_maker(false),
       stall_bushels(0),
@@ -90,7 +91,7 @@ u32 Coop::CountChickens() const
 
 u32 Coop::GetIncubatorCapacity() const
 {
-    return upgrade_level == 0 ? COOP_INCUBATOR_CAPACITY_BASIC
+    return upgrade_level == FARM_BUILDING_STANDARD ? COOP_INCUBATOR_CAPACITY_BASIC
                               : COOP_INCUBATOR_CAPACITY_EXPANDED;
 }
 
@@ -160,7 +161,7 @@ char const * Coop::GetLongestLivedChickenName() const
 
 void Coop::Upgrade()
 {
-    if (upgrade_level == 0)
+    if (upgrade_level == FARM_BUILDING_STANDARD)
         upgrade_level += 1;
 }
 

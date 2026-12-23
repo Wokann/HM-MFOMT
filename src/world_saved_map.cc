@@ -6,6 +6,7 @@
 #include "constants/festivals.h"
 #include "constants/maps.h"
 #include "constants/tools.h"
+#include "constants/upgrades.h"
 #include "constants/weather.h"
 #include <algorithm>
 #include "world_palette_tint.hh"
@@ -279,29 +280,29 @@ void GameSceneSavedMap::LoadTilemaps()
     case MAP_DATA_FARM:
         RefreshFarmFieldTiles(this);
         switch (save->farm.farm_house.GetUpgradeLevel()) {
-        case 0:
+        case FARMHOUSE_UPGRADE_ORIGINAL:
             ApplyMapTilePatch(this, gFarmHouseLevel0Patch, PLACEMENT_FARM_FARMHOUSE_LEVEL_0);
             break;
-        case 1:
+        case FARMHOUSE_UPGRADE_FIRST_EXTENSION:
             ApplyMapTilePatch(this, gFarmHouseLevel1Patch, PLACEMENT_FARM_FARMHOUSE_LEVEL_1);
             break;
-        case 2:
+        case FARMHOUSE_UPGRADE_SECOND_EXTENSION:
             ApplyMapTilePatch(this, gFarmHouseLevel2Patch, PLACEMENT_FARM_FARMHOUSE_LEVEL_2);
             break;
         }
         switch (save->farm.barn.GetUpgradeLevel()) {
-        case 0:
+        case FARM_BUILDING_STANDARD:
             ApplyMapTilePatch(this, gBarnLevel0Patch, PLACEMENT_FARM_BARN);
             break;
-        case 1:
+        case FARM_BUILDING_UPGRADED:
             ApplyMapTilePatch(this, gBarnLevel1Patch, PLACEMENT_FARM_BARN);
             break;
         }
         switch (save->farm.coop.GetUpgradeLevel()) {
-        case 0:
+        case FARM_BUILDING_STANDARD:
             ApplyMapTilePatch(this, gCoopLevel0Patch, PLACEMENT_FARM_COOP);
             break;
-        case 1:
+        case FARM_BUILDING_UPGRADED:
             ApplyMapTilePatch(this, gCoopLevel1Patch, PLACEMENT_FARM_COOP);
             break;
         }
@@ -309,29 +310,29 @@ void GameSceneSavedMap::LoadTilemaps()
     case MAP_DATA_FARM_WINTER:
         RefreshFarmFieldTiles(this);
         switch (save->farm.farm_house.GetUpgradeLevel()) {
-        case 0:
+        case FARMHOUSE_UPGRADE_ORIGINAL:
             ApplyMapTilePatch(this, gFarmHouseLevel0WinterPatch, PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_0);
             break;
-        case 1:
+        case FARMHOUSE_UPGRADE_FIRST_EXTENSION:
             ApplyMapTilePatch(this, gFarmHouseLevel1WinterPatch, PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_1);
             break;
-        case 2:
+        case FARMHOUSE_UPGRADE_SECOND_EXTENSION:
             ApplyMapTilePatch(this, gFarmHouseLevel2WinterPatch, PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_2);
             break;
         }
         switch (save->farm.barn.GetUpgradeLevel()) {
-        case 0:
+        case FARM_BUILDING_STANDARD:
             ApplyMapTilePatch(this, gBarnLevel0WinterPatch, PLACEMENT_FARM_WINTER_BARN);
             break;
-        case 1:
+        case FARM_BUILDING_UPGRADED:
             ApplyMapTilePatch(this, gBarnLevel1WinterPatch, PLACEMENT_FARM_WINTER_BARN);
             break;
         }
         switch (save->farm.coop.GetUpgradeLevel()) {
-        case 0:
+        case FARM_BUILDING_STANDARD:
             ApplyMapTilePatch(this, gCoopLevel0WinterPatch, PLACEMENT_FARM_WINTER_COOP);
             break;
-        case 1:
+        case FARM_BUILDING_UPGRADED:
             ApplyMapTilePatch(this, gCoopLevel1WinterPatch, PLACEMENT_FARM_WINTER_COOP);
             break;
         }

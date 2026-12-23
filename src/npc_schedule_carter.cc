@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 #include "npc_schedule_carter.hh"
 #include "game_state.hh"
 
@@ -22,7 +23,7 @@ extern "C" u32 SelectCarterSchedule(GameStateSaveImage const * context)
         return 8;
     if (weekday == 1 || weekday == 3)
         return 1;
-    if (save.clock.weather_today == 0)
+    if (save.clock.weather_today == WEATHER_SUNNY)
         return 2;
     return 1;
 }

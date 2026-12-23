@@ -1,5 +1,6 @@
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/upgrades.h"
 #include "utility/algorithm.hh"
 #include "barn.hh"
 
@@ -10,7 +11,7 @@
 #include <new>
 
 Barn::Barn()
-    : upgrade_level(0),
+    : upgrade_level(FARM_BUILDING_STANDARD),
       stored_bushel_count(0),
       has_cheese_maker(false),
       has_yarn_maker(false),
@@ -276,7 +277,7 @@ char const * Barn::GetLongestLivedSheepName() const
 
 void Barn::Upgrade()
 {
-    if (upgrade_level == 0)
+    if (upgrade_level == FARM_BUILDING_STANDARD)
         upgrade_level += 1;
 }
 

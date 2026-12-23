@@ -1,5 +1,6 @@
 #include "constants/articles.h"
 #include "constants/calendar.h"
+#include "constants/upgrades.h"
 #include "farm_house.hh"
 
 #include <stdlib.h>
@@ -11,7 +12,7 @@ u16 const gFarmHouseBedXPositions[3] = {
 };
 
 FarmHouse::FarmHouse()
-    : upgrade_level(0),
+    : upgrade_level(FARMHOUSE_UPGRADE_ORIGINAL),
       window_style(0),
       mailbox_style(0),
       doghouse_style(0),
@@ -172,7 +173,7 @@ u32 FarmHouse::GetStockingArticleId() const
 
 void FarmHouse::UpgradeHouseLevel()
 {
-    if (upgrade_level < 2)
+    if (upgrade_level < FARMHOUSE_UPGRADE_SECOND_EXTENSION)
         upgrade_level++;
 }
 
@@ -193,37 +194,37 @@ RecordPlayer * FarmHouse::GetRecordPlayer()
 
 void FarmHouse::SetWindowStyle(u32 style_id)
 {
-    if (upgrade_level > 1)
+    if (upgrade_level > FARMHOUSE_UPGRADE_FIRST_EXTENSION)
         window_style = style_id;
 }
 
 void FarmHouse::SetMailboxStyle(u32 style_id)
 {
-    if (upgrade_level > 1)
+    if (upgrade_level > FARMHOUSE_UPGRADE_FIRST_EXTENSION)
         mailbox_style = style_id;
 }
 
 void FarmHouse::SetDoghouseStyle(u32 style_id)
 {
-    if (upgrade_level > 1)
+    if (upgrade_level > FARMHOUSE_UPGRADE_FIRST_EXTENSION)
         doghouse_style = style_id;
 }
 
 void FarmHouse::AddBathroom()
 {
-    if (upgrade_level == 2)
+    if (upgrade_level == FARMHOUSE_UPGRADE_SECOND_EXTENSION)
         has_bathroom = true;
 }
 
 void FarmHouse::AddFridge()
 {
-    if (upgrade_level != 0)
+    if (upgrade_level != FARMHOUSE_UPGRADE_ORIGINAL)
         has_fridge = true;
 }
 
 void FarmHouse::AddShelf()
 {
-    if (upgrade_level != 0)
+    if (upgrade_level != FARMHOUSE_UPGRADE_ORIGINAL)
         has_shelf = true;
 }
 
@@ -234,13 +235,13 @@ void FarmHouse::AddRecordPlayer()
 
 void FarmHouse::AddLargeBed()
 {
-    if (upgrade_level > 1)
+    if (upgrade_level > FARMHOUSE_UPGRADE_FIRST_EXTENSION)
         has_large_bed = true;
 }
 
 void FarmHouse::AddCarpet()
 {
-    if (upgrade_level != 0)
+    if (upgrade_level != FARMHOUSE_UPGRADE_ORIGINAL)
         has_carpet = true;
 }
 
@@ -297,13 +298,13 @@ void FarmHouse::RemoveStocking()
 
 void FarmHouse::LightFireplace()
 {
-    if (upgrade_level > 1 && !fireplace_lighted)
+    if (upgrade_level > FARMHOUSE_UPGRADE_FIRST_EXTENSION && !fireplace_lighted)
         fireplace_lighted = true;
 }
 
 void FarmHouse::AddKitchen()
 {
-    if (upgrade_level != 0 && GetFridge() != nullptr)
+    if (upgrade_level != FARMHOUSE_UPGRADE_ORIGINAL && GetFridge() != nullptr)
         has_kitchen = true;
 }
 

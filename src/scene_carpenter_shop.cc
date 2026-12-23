@@ -1,6 +1,7 @@
 #include "config.h"
 #include "constants/articles.h"
 #include "constants/portraits.h"
+#include "constants/upgrades.h"
 #include "decimal_text.hh"
 #include "utility/algorithm.hh"
 #include "font_decimal.hh"
@@ -49,19 +50,19 @@ i32 CarpenterShopSceneCore::DrawCatalog()
     }
     if (save->farm.GetStoredLumberCount() == Farm::MAX_STORED_LUMBER)
         catalog.PushBack(CARPENTER_BUY_GOLDEN_LUMBER);
-    if (save->farm.farm_house.GetUpgradeLevel() == 0)
+    if (save->farm.farm_house.GetUpgradeLevel() == FARMHOUSE_UPGRADE_ORIGINAL)
         catalog.PushBack(CARPENTER_FIRST_HOUSE_EXTENSION);
-    else if (save->farm.farm_house.GetUpgradeLevel() == 1)
+    else if (save->farm.farm_house.GetUpgradeLevel() == FARMHOUSE_UPGRADE_FIRST_EXTENSION)
         catalog.PushBack(CARPENTER_SECOND_HOUSE_EXTENSION);
     else if (!save->farm.farm_house.HasBathroom())
         catalog.PushBack(CARPENTER_ADD_BATHTUB);
-    if (save->farm.coop.GetUpgradeLevel() == 0)
+    if (save->farm.coop.GetUpgradeLevel() == FARM_BUILDING_STANDARD)
         catalog.PushBack(CARPENTER_EXPAND_COOP);
-    if (save->farm.barn.GetUpgradeLevel() == 0)
+    if (save->farm.barn.GetUpgradeLevel() == FARM_BUILDING_STANDARD)
         catalog.PushBack(CARPENTER_EXPAND_BARN);
     if (!save->HasTownCottage())
         catalog.PushBack(CARPENTER_BUILD_TOWN_COTTAGE);
-    if (save->farm.farm_house.GetUpgradeLevel() == 2) {
+    if (save->farm.farm_house.GetUpgradeLevel() == FARMHOUSE_UPGRADE_SECOND_EXTENSION) {
         catalog.PushBack(CARPENTER_REMODEL_WINDOW);
         catalog.PushBack(CARPENTER_REMODEL_DOGHOUSE);
         catalog.PushBack(CARPENTER_REMODEL_MAILBOX);

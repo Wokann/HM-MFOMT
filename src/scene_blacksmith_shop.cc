@@ -4,6 +4,7 @@
 #include "constants/maps.h"
 #include "constants/portraits.h"
 #include "constants/tools.h"
+#include "constants/upgrades.h"
 #include "font_decimal.hh"
 #include "gbaio.h"
 #include "hardware_blend_owner.hh"
@@ -274,9 +275,9 @@ u32 BlacksmithShopSceneCore::Run()
         catalog.PushBack(BLACKSMITH_SLOT_MILKER);
     if (IsToolUnowned(ITEM_TOOL_CLIPPERS))
         catalog.PushBack(BLACKSMITH_SLOT_CLIPPERS);
-    if (save->farm.coop.GetUpgradeLevel() != 0 && !save->farm.coop.HasMayonnaiseMaker())
+    if (save->farm.coop.GetUpgradeLevel() != FARM_BUILDING_STANDARD && !save->farm.coop.HasMayonnaiseMaker())
         catalog.PushBack(BLACKSMITH_SLOT_MAYONNAISE_MAKER);
-    if (save->farm.barn.GetUpgradeLevel() != 0) {
+    if (save->farm.barn.GetUpgradeLevel() != FARM_BUILDING_STANDARD) {
         if (!save->farm.barn.HasCheeseMaker())
             catalog.PushBack(BLACKSMITH_SLOT_CHEESE_MAKER);
         if (!save->farm.barn.HasYarnMaker())

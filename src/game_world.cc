@@ -37,6 +37,7 @@
 #include "constants/maps.h"
 #include "constants/object_icons.h"
 #include "constants/songs.h"
+#include "constants/upgrades.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
 #include "mfomt_scripts.h"
@@ -614,15 +615,15 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
 
         if (vase_sprite.Get() && GetCurrentMapId() == MAP_FARMHOUSE) {
             switch (save->farm.farm_house.GetUpgradeLevel()) {
-            case 0:
+            case FARMHOUSE_UPGRADE_ORIGINAL:
                 vase_sprite->Draw(sprites, 160 - GetCameraX(), 48 - GetCameraY(),
                     WorldSpritePriorities(2), 0x1FFFFFF);
                 break;
-            case 1:
+            case FARMHOUSE_UPGRADE_FIRST_EXTENSION:
                 vase_sprite->Draw(sprites, 280 - GetCameraX(), 48 - GetCameraY(),
                     WorldSpritePriorities(2), 0x1FFFFFF);
                 break;
-            case 2:
+            case FARMHOUSE_UPGRADE_SECOND_EXTENSION:
                 vase_sprite->Draw(sprites, 344 - GetCameraX(), 48 - GetCameraY(),
                     WorldSpritePriorities(2), 0x1FFFFFF);
                 break;
@@ -3609,7 +3610,7 @@ void RefreshWorldFireplaceSprite(GameSceneWorld & world)
     u32 animation = 0;
     switch (static_cast<i32>(world.GetCurrentMapId())) {
     case MAP_FARMHOUSE:
-        if (world.save->farm.farm_house.GetUpgradeLevel() != 2)
+        if (world.save->farm.farm_house.GetUpgradeLevel() != FARMHOUSE_UPGRADE_SECOND_EXTENSION)
             return;
         animation = world.save->farm.farm_house.IsFireplaceLighted() ? 1 : 0;
         break;
