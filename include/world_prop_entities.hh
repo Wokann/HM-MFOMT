@@ -168,18 +168,6 @@ struct DogBallEntity : AEntity {
         TERRAIN_TILE_SHIFT = 16 + 3,
     };
 
-    // Each carried animation has four facing directions.
-    enum {
-        CARRIED_IDLE = 21,
-        CARRIED_WALK = 25,
-        CARRIED_RUN = 29,
-        CARRIED_PICK_UP_BALL = 33,
-        CARRIED_STATIONARY_4 = 37,
-        CARRIED_STATIONARY_5 = 41,
-        CARRIED_JUMP = 45,
-        NOT_CARRIED = 49,
-    };
-
     DogBallEntity(GameObject * world, Location * saved_location);
     virtual ~DogBallEntity();
     virtual Box GetBox() const;

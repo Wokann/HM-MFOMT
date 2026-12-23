@@ -318,7 +318,8 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
                 Vec2 position(location.x, location.y);
-                data.item_landing_graphic.Reset(GetObjectIconArchive(), 0x1B4, this, position);
+                data.item_landing_graphic.Reset(GetObjectIconArchive(),
+                    ICON_EFFECT_DOG_BALL_LANDING, this, position);
             } else {
                 GameSceneScriptRequest request;
                 QueueScript(

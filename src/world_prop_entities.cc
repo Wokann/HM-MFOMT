@@ -2,6 +2,7 @@
 #include "constants/entities.h"
 #include "constants/events.h"
 #include "constants/maps.h"
+#include "constants/object_icons.h"
 #include "world_prop_entities.hh"
 
 #include "entity_auxiliary_sprites.hh"
@@ -51,7 +52,8 @@ EntityVisualController * CoopEggEntity::CreateVisualController()
 
 CoopEggVisualController::CoopEggVisualController(CoopEggEntity * entity)
     : EntityVisualController(entity),
-      sprite(entity->GetGameObject()->GetObjectIconArchive(), 128, entity->GetGameObject(), 2, 10)
+      sprite(entity->GetGameObject()->GetObjectIconArchive(), ICON_FOOD_REGULAR_QUALITY_EGG,
+          entity->GetGameObject(), 2, 10)
 {
 }
 
@@ -107,7 +109,7 @@ Box ShippingBasketEntity::GetBox() const
 
 ShippingBasketVisualController::ShippingBasketVisualController(ShippingBasketEntity * entity)
     : EntityVisualController(entity),
-      sprite(entity->GetGameObject()->GetObjectIconArchive(), 53, entity->GetGameObject(), 2, 8),
+      sprite(entity->GetGameObject()->GetObjectIconArchive(), ICON_BASKET, entity->GetGameObject(), 2, 8),
       bounce_countdown(0)
 {
 }
@@ -140,7 +142,7 @@ void ShippingBasketVisualController::Draw(EntityDrawContext const & context)
 
 DogBallEntity::DogBallEntity(GameObject * world, Location * saved_location)
     : AEntity(world, *saved_location), saved_location(saved_location), height_q16(0),
-      in_flight(false), carried(false), animation(NOT_CARRIED)
+      in_flight(false), carried(false), animation(ICON_ARTICLE_BALL)
 {
     DogActor * dog = static_cast<DogActor *>(world->GetEntity(ENTITY_FARM_DOG));
     if (dog != 0 && dog->GetMap() == GetMap() && IsDogActorCarryingBall(dog))
@@ -308,27 +310,27 @@ void DogBallEntity::SetCarriedPosition(i32 x_q16, i32 y_q16, u32 dog_animation, 
 
 static inline u32 GetDogBallCarriedAnimationIndex(u32 dog_animation, u32 direction)
 {
-    u32 base = DogBallEntity::CARRIED_IDLE;
+    u32 base = ICON_DOG_BALL_IDLE;
     switch (dog_animation) {
     case ANIMATION_FARM_DOG_IDLE:
         break;
     case ANIMATION_FARM_DOG_WALK:
-        base = DogBallEntity::CARRIED_WALK;
+        base = ICON_DOG_BALL_WALK;
         break;
     case ANIMATION_FARM_DOG_RUN:
-        base = DogBallEntity::CARRIED_RUN;
+        base = ICON_DOG_BALL_RUN;
         break;
     case ANIMATION_FARM_DOG_PICK_UP_BALL:
-        base = DogBallEntity::CARRIED_PICK_UP_BALL;
+        base = ICON_DOG_BALL_PICK_UP_BALL;
         break;
     case ANIMATION_FARM_DOG_STATIONARY_4:
-        base = DogBallEntity::CARRIED_STATIONARY_4;
+        base = ICON_DOG_BALL_STATIONARY_4;
         break;
     case ANIMATION_FARM_DOG_STATIONARY_5:
-        base = DogBallEntity::CARRIED_STATIONARY_5;
+        base = ICON_DOG_BALL_STATIONARY_5;
         break;
     case ANIMATION_FARM_DOG_JUMP:
-        base = DogBallEntity::CARRIED_JUMP;
+        base = ICON_DOG_BALL_JUMP;
         break;
     }
     return base + direction;
@@ -347,13 +349,13 @@ void DogBallEntity::UpdateCarriedAnimation(u32 dog_animation, u32 direction)
 
 void DogBallEntity::StopBeingCarried()
 {
-    if (animation != NOT_CARRIED)
+    if (animation != ICON_ARTICLE_BALL)
     {
         DogBallVisualController * visual =
             static_cast<DogBallVisualController *>(visual_controller.Get());
         if (visual != 0)
-            visual->sprite.SetAnimation(NOT_CARRIED);
-        animation = NOT_CARRIED;
+            visual->sprite.SetAnimation(ICON_ARTICLE_BALL);
+        animation = ICON_ARTICLE_BALL;
     }
     carried = false;
 }
