@@ -148,7 +148,7 @@ $(addprefix $(BUILD)/src/, \
     staff_credits_lifetimes.o town_map_lifetimes.o scene_reference_page_lifetimes.o shop_scene_tables.o \
     game_menu_selection.o scene_gamecube_link_lifetimes.o scene_cooking_lifetimes.o event_state_search.o \
     harvest_sprite_target_search.o scene_calendar_lifetimes.o scene_minigames_lifetimes.o name_entry_lifetimes.o \
-    world_map_command_lifetimes.o farming_tutorial_world_lifetimes.o scene_animal_care_minigame_lifetimes.o scene_chicken_festival_lifetimes.o \
+    world_map_command_lifetimes.o saved_map_tree.o farming_tutorial_world_lifetimes.o scene_animal_care_minigame_lifetimes.o scene_chicken_festival_lifetimes.o \
     scene_harvesting_minigame_lifetimes.o scene_watering_minigame_lifetimes.o game_menu_lifetimes.o farming_tutorial_map_lifetimes.o \
     town_map_transition.o town_map_transition_lifetimes.o scene_menu_transitions.o town_map_selection.o \
     scene_clock_transition.o scene_clock_transition_lifetimes.o game_scene_return.o game_scene_return_lifetimes.o \
@@ -158,7 +158,7 @@ $(addprefix $(BUILD)/src/, \
     hardware_context_commands.o ui_state.o font_draw.o scroll_state.o font_decimal.o scene_minigames.o name_entry.o): CXXFLAGS += -fno-weak
 $(addprefix $(BUILD)/src/, \
     map_clock_status_lifetimes.o entity_visual_controller.o script_engine_base_tables.o \
-    saved_map_tree.o ui_vcount.o resource_sprite_renderer_tables.o scene_sprite_tables.o \
+    ui_vcount.o resource_sprite_renderer_tables.o scene_sprite_tables.o \
     world_map_tables.o shop_common_tables.o \
     game_scene.o game_scene_tables.o game_scene_state.o game_scene_state_tables.o game_world_tables.o \
     game_scene_controller_tables.o game_world.o game_world_interface.o \

@@ -370,6 +370,7 @@ SECTIONS
         src/name_entry_lifetimes.o(.text);
         src/world_map_command_lifetimes.o(.text);
         src/saved_map_tree.o(.text);
+        src/saved_map_tree_init.o(.text);
         src/world_sprite_effect_frames.o(.text);
         src/farming_tutorial_world_lifetimes.o(.text);
         src/scene_animal_care_minigame_lifetimes.o(.text);

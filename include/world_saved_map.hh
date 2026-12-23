@@ -10,7 +10,6 @@ struct FieldPlotRenderData;
 
 #pragma interface "saved_map_tree.hh"
 struct GameSceneSavedMap : GameSceneWorldMap {
-    virtual ~GameSceneSavedMap() asm("DestroySavedWorldMap");
     virtual void Update();
     virtual void Draw(HardwareDmaQueue & queue, HardwareDisplayState & display,
         HardwareLinkedList & commands);

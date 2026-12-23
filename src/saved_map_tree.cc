@@ -56,32 +56,16 @@ extern "C" SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * 
     return SavedMapTreeInsertResult(previous, false);
 }
 
-// Forward the deletion flags to the base without reinstalling the derived vtable.
-extern "C" void DestroyWorldMapBase(GameSceneWorldMap * map, int flags)
-    asm("_._17GameSceneWorldMap");
-
-extern "C" void DestroySavedWorldMap(GameSceneSavedMap * map, int flags)
+inline SavedMapTree::~SavedMapTree()
 {
-    SavedMapTreeState * state = &map->saved_tree.state;
-    if (state->node_count != 0) {
-        EraseSavedMapTreeNodes(state, static_cast<SavedMapTreeNode *>(state->header->parent));
-        state->header->left = state->header;
-        state->header->parent = nullptr;
-        state->header->right = state->header;
-        state->node_count = 0;
+    SavedMapTreeState * tree = &state;
+    if (tree->node_count != 0) {
+        EraseSavedMapTreeNodes(tree, static_cast<SavedMapTreeNode *>(tree->header->parent));
+        tree->header->left = tree->header;
+        tree->header->parent = nullptr;
+        tree->header->right = tree->header;
+        tree->node_count = 0;
     }
-    if (state->header != nullptr)
-        free(state->header);
-    DestroyWorldMapBase(map, flags);
-}
-
-inline SavedMapTreeState::SavedMapTreeState(Allocator const & allocator)
-    : SavedMapTreeAllocation(NodeAllocator(allocator))
-{
-    InitializeRedBlackTree<SavedMapTreeNode>(*this);
-}
-
-SavedMapTree::SavedMapTree()
-    : state()
-{
+    if (tree->header != nullptr)
+        free(tree->header);
 }

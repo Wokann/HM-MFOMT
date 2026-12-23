@@ -68,6 +68,8 @@ struct SavedMapTreeState : SavedMapTreeAllocation {
 
 struct SavedMapTree {
     SavedMapTree();
+    ~SavedMapTree();
+
     u32 next_tile_index;
     u32 next_palette_index;
     SavedMapTreeState state;
