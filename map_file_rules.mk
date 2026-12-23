@@ -45,3 +45,23 @@ $(DOOR_HEADER): $(DOOR_DEFS) $(DOOR_DIRS) $(wildcard $(addsuffix /*.map,$(DOOR_D
 DOOR_INPUTS := $(DOOR_OBJECTS) $(DOOR_OBJECTS:.o=.d) $(filter $(MAP_BUILD)/src/map_graphics.assets.mk,$(MAP_GRAPHICS_DEPS))
 $(DOOR_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(DOOR_INPUTS): $(DOOR_HEADER)
+
+SCENE_DIRS := $(wildcard data/maps/*/scenes)
+SCENE_DEFS := $(wildcard $(addsuffix /*.json,$(SCENE_DIRS)))
+SCENE_TABLES := $(patsubst data/maps/%.json,$(MAP_BUILD)/generated/maps/%.inc,$(SCENE_DEFS))
+SCENE_HEADER := $(MAP_BUILD)/generated/maps/placements.h
+
+$(SCENE_TABLES): $(MAP_BUILD)/generated/maps/%.inc: data/maps/%.json $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) scene $< > $@
+
+$(SCENE_HEADER): $(SCENE_DEFS) $(SCENE_DIRS) $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) placements $(SCENE_DEFS) > $@
+
+SCENE_DATA := $(addprefix $(MAP_BUILD)/src/,field_render_rect_descriptors.o field_render_farm_house_data.o)
+SCENE_CODE := $(addprefix $(MAP_BUILD)/src/,world_map.o world_saved_map.o)
+$(SCENE_DATA) $(SCENE_DATA:.o=.d): $(SCENE_TABLES)
+$(SCENE_CODE) $(SCENE_CODE:.o=.d): $(SCENE_HEADER)
+SCENE_INPUTS := $(SCENE_CODE) $(MAP_BUILD)/src/field_render_farm_house_data.o
+$(SCENE_INPUTS) $(SCENE_INPUTS:.o=.d): private CPPFLAGS += -iquote $(MAP_BUILD)

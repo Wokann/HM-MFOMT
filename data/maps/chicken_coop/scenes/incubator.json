@@ -1,0 +1,12 @@
+{
+    "patches": [
+        {
+            "symbol": "gCoopIncubatorPatch",
+            "sizeTiles": [2, 2],
+            "layers": [null, "gCoopIncubatorTilemapLayer1", null],
+            "terrainAttributes": null,
+            "terrainGrid": null
+        }
+    ],
+    "placements": []
+}

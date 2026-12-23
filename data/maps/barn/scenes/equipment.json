@@ -1,0 +1,39 @@
+{
+    "patches": [
+        {
+            "symbol": "gBarnYarnMakerPatch",
+            "sizeTiles": [3, 5],
+            "layers": ["gBarnYarnMakerTilemapLayer0", "gBarnYarnMakerTilemapLayer1", null],
+            "terrainAttributes": "gBarnYarnMakerTerrainAttributes",
+            "terrainGrid": "gBarnYarnMakerTerrainGrid"
+        },
+        {
+            "symbol": "gBarnCheeseMakerPatch",
+            "sizeTiles": [3, 5],
+            "layers": ["gBarnCheeseMakerTilemapLayer0", "gBarnCheeseMakerTilemapLayer1", null],
+            "terrainAttributes": "gBarnCheeseMakerTerrainAttributes",
+            "terrainGrid": "gBarnCheeseMakerTerrainGrid"
+        },
+        {
+            "symbol": "gBarnFeedTroughPatch",
+            "sizeTiles": [2, 2],
+            "layers": [null, "gBarnFeedTroughTilemapLayer1", null],
+            "terrainAttributes": null,
+            "terrainGrid": null
+        }
+    ],
+    "placements": [
+        {
+            "id": "BARN_UPGRADE_1_CHEESE_MAKER",
+            "layout": "MAP_DATA_BARN_UPGRADE_1",
+            "originTiles": [12, 5],
+            "patches": ["gBarnCheeseMakerPatch"]
+        },
+        {
+            "id": "BARN_UPGRADE_1_YARN_MAKER",
+            "layout": "MAP_DATA_BARN_UPGRADE_1",
+            "originTiles": [8, 5],
+            "patches": ["gBarnYarnMakerPatch"]
+        }
+    ]
+}

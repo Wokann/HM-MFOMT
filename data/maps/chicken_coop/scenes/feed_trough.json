@@ -1,0 +1,12 @@
+{
+    "patches": [
+        {
+            "symbol": "gCoopFeedTroughPatch",
+            "sizeTiles": [2, 2],
+            "layers": [null, "gCoopFeedTroughTilemapLayer1", null],
+            "terrainAttributes": null,
+            "terrainGrid": null
+        }
+    ],
+    "placements": []
+}

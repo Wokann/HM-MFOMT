@@ -1,0 +1,19 @@
+{
+    "patches": [
+        {
+            "symbol": "gMothersHillFrozenLakePatch",
+            "sizeTiles": [42, 40],
+            "layers": [null, null, null],
+            "terrainAttributes": "gMothersHillFrozenLakeTerrainAttributes",
+            "terrainGrid": "gMothersHillFrozenLakeTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "MOTHERS_HILL_MIDDLE_WINTER_FROZEN_LAKE",
+            "layout": "MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER",
+            "originTiles": [32, 32],
+            "patches": ["gMothersHillFrozenLakePatch"]
+        }
+    ]
+}

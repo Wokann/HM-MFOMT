@@ -1,0 +1,58 @@
+{
+    "patches": [
+        {
+            "symbol": "gBeachCottageExteriorPatch",
+            "sizeTiles": [17, 20],
+            "layers": ["gBeachCottageExteriorTilemapLayer0", "gBeachCottageExteriorTilemapLayer1", null],
+            "terrainAttributes": "gBeachCottageExteriorTerrainAttributes",
+            "terrainGrid": "gBeachCottageExteriorTerrainGrid"
+        },
+        {
+            "symbol": "gBeachCottageExteriorWinterPatch",
+            "sizeTiles": [17, 20],
+            "layers": ["gBeachCottageExteriorWinterTilemapLayer0", "gBeachCottageExteriorWinterTilemapLayer1", null],
+            "terrainAttributes": "gBeachCottageExteriorTerrainAttributes",
+            "terrainGrid": "gBeachCottageExteriorTerrainGrid"
+        },
+        {
+            "symbol": "gMineralBeachParasolsPatch",
+            "sizeTiles": [22, 36],
+            "layers": ["gMineralBeachParasolsTilemapLayer0", "gMineralBeachParasolsTilemapLayer1", "gMineralBeachParasolsTilemapLayer2"],
+            "terrainAttributes": "gMineralBeachParasolsTerrainAttributes",
+            "terrainGrid": "gMineralBeachParasolsTerrainGrid"
+        },
+        {
+            "symbol": "gMineralBeachFrisbeeCounterPatch",
+            "sizeTiles": [6, 4],
+            "layers": ["gMineralBeachFrisbeeCounterTilemapLayer0", "gMineralBeachFrisbeeCounterTilemapLayer1", null],
+            "terrainAttributes": "gMineralBeachFrisbeeCounterTerrainAttributes",
+            "terrainGrid": "gMineralBeachFrisbeeCounterTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "MINERAL_BEACH_FRISBEE_COUNTER",
+            "layout": "MAP_DATA_MINERAL_BEACH",
+            "originTiles": [23, 17],
+            "patches": ["gMineralBeachFrisbeeCounterPatch"]
+        },
+        {
+            "id": "MINERAL_BEACH_PARASOLS",
+            "layout": "MAP_DATA_MINERAL_BEACH",
+            "originTiles": [10, 25],
+            "patches": ["gMineralBeachParasolsPatch"]
+        },
+        {
+            "id": "MINERAL_BEACH_COTTAGE_EXTERIOR",
+            "layout": "MAP_DATA_MINERAL_BEACH",
+            "originTiles": [23, 52],
+            "patches": ["gBeachCottageExteriorPatch"]
+        },
+        {
+            "id": "MINERAL_BEACH_WINTER_COTTAGE_EXTERIOR",
+            "layout": "MAP_DATA_MINERAL_BEACH_WINTER",
+            "originTiles": [23, 52],
+            "patches": ["gBeachCottageExteriorWinterPatch"]
+        }
+    ]
+}

@@ -263,10 +263,10 @@ static void CompileLocations(Layouts const & layouts)
 static void CheckLayout(Layouts const & layouts, string const & name, int right, int bottom)
 {
     if (!layouts.count(name))
-        throw std::runtime_error("unknown door layout: " + name);
+        throw std::runtime_error("unknown layout: " + name);
     auto const & layout = layouts.at(name);
     if (right > layout.at("width") || bottom > layout.at("height"))
-        throw std::runtime_error("door extends outside " + name);
+        throw std::runtime_error("rectangle exceeds " + name);
 }
 
 static void WriteTilemaps(string const & directory, string const & id, Json const & door, int cells)
@@ -331,13 +331,102 @@ static void CompileDoor(string const & path, Layouts const & layouts, std::set<s
     }
 }
 
+static string OptionalSymbol(Json const & value)
+{
+    return value.is_null() ? "nullptr" : Symbol(value, "g");
+}
+
+static void CompileScene(Json const & scene)
+{
+    for (auto const & patch : scene.at("patches")) {
+        string name = Symbol(patch.at("symbol"), "g");
+        auto const & size = patch.at("sizeTiles");
+        auto const & layers = patch.at("layers");
+        auto const & grid = patch.at("terrainGrid");
+        auto const & attributes = patch.at("terrainAttributes");
+        if (!size.is_array() || size.size() != 2 || !layers.is_array() || layers.size() != 3
+            || grid.is_null() != attributes.is_null())
+            throw std::runtime_error(name + ": expected dimensions, three layers and paired terrain references");
+
+        bool festival = patch.contains("tiles");
+        std::cout << (festival ? "FestivalMapVisual" : "FieldRenderRectDescriptor")
+                  << " const " << name << " = {\n    " << (festival ? "{ " : "")
+                  << TileValue(size[0], 1, 255) << ", " << TileValue(size[1], 1, 255) << ",\n"
+                  << "    { " << OptionalSymbol(layers[0]) << ", " << OptionalSymbol(layers[1])
+                  << ", " << OptionalSymbol(layers[2]) << " },\n"
+                  << "    " << OptionalSymbol(attributes) << ", " << OptionalSymbol(grid)
+                  << (grid.is_null() ? "" : "[0]");
+        if (festival) {
+            auto const & palettes = patch.at("palettes");
+            if (!palettes.is_array() || palettes.size() != 2)
+                throw std::runtime_error(name + ": expected two palette slots");
+            int first = TileValue(patch.at("firstPaletteBank"), 1, 15);
+            std::cout << " },\n    " << Symbol(patch.at("tiles"), "g") << ", "
+                      << TileValue(patch.at("destinationTile"), 0, 1023) << ",\n"
+                      << "    { " << Symbol(palettes[0], "g") << ", " << OptionalSymbol(palettes[1])
+                      << " }, " << first << ", " << TileValue(patch.at("paletteBankCount"), 1, 16 - first);
+        }
+        std::cout << ",\n};\n\n";
+    }
+}
+
+static void CompilePlacements(Layouts const & layouts, std::vector<Json> const & scenes)
+{
+    std::map<string, Json> sizes;
+    std::set<string> ids;
+    for (auto const & scene : scenes) {
+        for (auto const & patch : scene.at("patches")) {
+            string name = Symbol(patch.at("symbol"), "g");
+            if (!sizes.emplace(name, patch.at("sizeTiles")).second)
+                throw std::runtime_error("duplicate scene patch " + name);
+        }
+    }
+
+    for (auto const & scene : scenes) {
+        for (auto const & placement : scene.at("placements")) {
+            string id = Symbol(placement.at("id"), "");
+            if (!ids.insert(id).second)
+                throw std::runtime_error("duplicate placement " + id);
+            string layout = Symbol(placement.at("layout"), "MAP_DATA_");
+            auto const & origin = placement.at("originTiles");
+            auto const & patches = placement.at("patches");
+            if (!origin.is_array() || origin.size() != 2 || !patches.is_array() || patches.empty())
+                throw std::runtime_error(id + ": expected an origin and at least one patch");
+            int x = TileValue(origin[0], 0, 65535);
+            int y = TileValue(origin[1], 0, 65535);
+            for (auto const & patch : patches) {
+                string name = Symbol(patch, "g");
+                if (!sizes.count(name))
+                    throw std::runtime_error(id + ": unknown patch " + name);
+                auto const & size = sizes.at(name);
+                CheckLayout(layouts, layout, x + TileValue(size.at(0), 1, 255),
+                            y + TileValue(size.at(1), 1, 255));
+            }
+            std::cout << "#define PLACEMENT_" << id << " " << x << ", " << y << "\n";
+        }
+    }
+}
+
 int main(int argc, char ** argv)
 {
     string source = "data/maps/registry.json";
     try {
+        if (argc == 3 && string(argv[1]) == "scene") {
+            source = argv[2];
+            CompileScene(ReadJson(source));
+            return 0;
+        }
         Layouts layouts = ReadLayouts();
         if (argc == 2 && string(argv[1]) == "layouts") {
             CompileLayouts(layouts);
+        } else if (argc >= 2 && string(argv[1]) == "placements") {
+            std::vector<Json> scenes;
+            for (int i = 2; i < argc; ++i) {
+                source = argv[i];
+                scenes.push_back(ReadJson(source));
+            }
+            source = "scene placements";
+            CompilePlacements(layouts, scenes);
         } else if (argc == 2 && string(argv[1]) == "locations") {
             CompileLocations(layouts);
         } else if (argc == 4 && string(argv[1]) == "terrain") {

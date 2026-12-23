@@ -1,3 +1,4 @@
+#include "generated/maps/placements.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/characters.h"
@@ -132,34 +133,34 @@ void GameSceneSavedMap::LoadTilemaps()
     switch (static_cast<i32>(map)) {
     case MAP_MINERAL_BEACH:
         if (events.beach_day_festival_active == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this, gMineralBeachFrisbeeCounterPatch, 23, 17);
+            ApplyMapTilePatch(this, gMineralBeachFrisbeeCounterPatch, PLACEMENT_MINERAL_BEACH_FRISBEE_COUNTER);
         break;
     case MAP_ROSE_SQUARE:
         if (events.new_years_eve_noodle_festival_event_state == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this, gRoseSquareNewYearsEveNoodlesVisual.tile_patch, 19, 17);
+            ApplyMapTilePatch(this, gRoseSquareNewYearsEveNoodlesVisual.tile_patch, PLACEMENT_ROSE_SQUARE_WINTER_NEW_YEARS_EVE_NOODLES);
         if (events.harvest_festival_active == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this, gRoseSquareHarvestFestivalVisual.tile_patch, 22, 16);
+            ApplyMapTilePatch(this, gRoseSquareHarvestFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_HARVEST_FESTIVAL);
         if (events.cooking_festival_active == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, 19, 17);
+            ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_COOKING_FESTIVAL);
         if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, 19, 17);
+            ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_COOKING_FESTIVAL);
         if (events.spring_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
-            ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, 8, 12);
-            ApplyMapTilePatch(this, gRoseSquareHorseRaceVisual.tile_patch, 17, 15);
+            ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
+            ApplyMapTilePatch(this, gRoseSquareHorseRaceVisual.tile_patch, PLACEMENT_ROSE_SQUARE_HORSE_RACE);
         }
         if (events.chicken_festival_active == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this, gRoseSquareChickenFestivalVisual.tile_patch, 23, 23);
+            ApplyMapTilePatch(this, gRoseSquareChickenFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CHICKEN_FESTIVAL);
         if (events.cow_festival_session_state == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, 8, 12);
+            ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
         if (events.fall_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
-            ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, 8, 12);
-            ApplyMapTilePatch(this, gRoseSquareHorseRaceVisual.tile_patch, 17, 15);
+            ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
+            ApplyMapTilePatch(this, gRoseSquareHorseRaceVisual.tile_patch, PLACEMENT_ROSE_SQUARE_HORSE_RACE);
         }
         if (events.sheep_festival_active == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, 8, 12);
+            ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
         if (events.new_year_rice_cake_festival_event_state == FESTIVAL_PHASE_INITIAL) {
-            ApplyMapTilePatch(this, gRoseSquareRiceCakeFestivalVisual.tile_patch, 27, 26);
-            ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, 19, 17);
+            ApplyMapTilePatch(this, gRoseSquareRiceCakeFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_RICE_CAKE_FESTIVAL);
+            ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_COOKING_FESTIVAL);
         }
         break;
     case MAP_SOUTH_SIDE_TOWN:
@@ -169,13 +170,13 @@ void GameSceneSavedMap::LoadTilemaps()
     switch (map_data_id) {
     case MAP_DATA_MINERAL_BEACH:
         if (season == SEASON_SUMMER)
-            ApplyMapTilePatch(this, gMineralBeachParasolsPatch, 10, 25);
+            ApplyMapTilePatch(this, gMineralBeachParasolsPatch, PLACEMENT_MINERAL_BEACH_PARASOLS);
         if (save->HasSeasideCottage())
-            ApplyMapTilePatch(this, gBeachCottageExteriorPatch, 23, 52);
+            ApplyMapTilePatch(this, gBeachCottageExteriorPatch, PLACEMENT_MINERAL_BEACH_COTTAGE_EXTERIOR);
         break;
     case MAP_DATA_MINERAL_BEACH_WINTER:
         if (save->HasSeasideCottage())
-            ApplyMapTilePatch(this, gBeachCottageExteriorWinterPatch, 23, 52);
+            ApplyMapTilePatch(this, gBeachCottageExteriorWinterPatch, PLACEMENT_MINERAL_BEACH_WINTER_COTTAGE_EXTERIOR);
         break;
     case MAP_DATA_AJA_WINERY_2F:
         RefreshWorldDoorPatch(this, DOOR_AJA_WINERY_MANNA_ROOM);
@@ -197,7 +198,7 @@ void GameSceneSavedMap::LoadTilemaps()
     case MAP_DATA_INN_2F:
         if (static_cast<i32>(save->event_state.van_introduction_event_state) == 2
             && save->clock.calendar.GetWeekday().value == DAY_OF_WEEK_WEDNESDAY)
-            ApplyMapTilePatch(this, gInn2FVanCounterPatch, 40, 29);
+            ApplyMapTilePatch(this, gInn2FVanCounterPatch, PLACEMENT_INN_2F_VAN_COUNTER);
         RefreshWorldDoorPatch(this, DOOR_INN_2F_EAST);
         RefreshWorldDoorPatch(this, DOOR_INN_2F_WEST);
         break;
@@ -244,62 +245,62 @@ void GameSceneSavedMap::LoadTilemaps()
         RefreshWorldDoorPatch(this, DOOR_SUPERMARKET_BACK_ROOM);
         switch (save->farmer.rucksack.GetUpgradeLevel()) {
         case Rucksack::LEVEL_0:
-            ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, 33, 20);
+            ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, PLACEMENT_SUPERMARKET_RUCKSACK);
             break;
         case Rucksack::LEVEL_1:
             if (GetDaysSinceFirstRucksackUpgrade(save->farmer) == 7)
-                ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, 33, 20);
+                ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, PLACEMENT_SUPERMARKET_RUCKSACK);
             break;
         }
         if (ShouldDisplaySupermarketBlueFeather(this))
-            ApplyMapTilePatch(this, gSupermarketBlueFeatherDisplayPatch, 33, 23);
+            ApplyMapTilePatch(this, gSupermarketBlueFeatherDisplayPatch, PLACEMENT_SUPERMARKET_BLUE_FEATHER);
         switch (season) {
         case SEASON_SPRING:
-            ApplyMapTilePatch(this, gSupermarketSpringDisplayPatch, 12, 20);
+            ApplyMapTilePatch(this, gSupermarketSpringDisplayPatch, PLACEMENT_SUPERMARKET_SEASONAL);
             break;
         case SEASON_SUMMER:
-            ApplyMapTilePatch(this, gSupermarketSummerDisplayPatch, 12, 20);
+            ApplyMapTilePatch(this, gSupermarketSummerDisplayPatch, PLACEMENT_SUPERMARKET_SEASONAL);
             break;
         case SEASON_FALL:
-            ApplyMapTilePatch(this, gSupermarketFallDisplayPatch, 12, 20);
+            ApplyMapTilePatch(this, gSupermarketFallDisplayPatch, PLACEMENT_SUPERMARKET_SEASONAL);
             break;
         }
         break;
     case MAP_DATA_SOUTH_SIDE_TOWN:
         if (save->HasTownCottage())
-            ApplyMapTilePatch(this, gTownCottageExteriorPatch, 60, 0);
+            ApplyMapTilePatch(this, gTownCottageExteriorPatch, PLACEMENT_SOUTH_SIDE_TOWN_COTTAGE_EXTERIOR);
         break;
     case MAP_DATA_SOUTH_SIDE_TOWN_WINTER:
         if (save->HasTownCottage())
-            ApplyMapTilePatch(this, gTownCottageExteriorWinterPatch, 60, 0);
+            ApplyMapTilePatch(this, gTownCottageExteriorWinterPatch, PLACEMENT_SOUTH_SIDE_TOWN_WINTER_COTTAGE_EXTERIOR);
         break;
     case MAP_DATA_FARM:
         RefreshFarmFieldTiles(this);
         switch (save->farm.farm_house.GetUpgradeLevel()) {
         case 0:
-            ApplyMapTilePatch(this, gFarmHouseLevel0Patch, 26, 3);
+            ApplyMapTilePatch(this, gFarmHouseLevel0Patch, PLACEMENT_FARM_FARMHOUSE_LEVEL_0);
             break;
         case 1:
-            ApplyMapTilePatch(this, gFarmHouseLevel1Patch, 18, 3);
+            ApplyMapTilePatch(this, gFarmHouseLevel1Patch, PLACEMENT_FARM_FARMHOUSE_LEVEL_1);
             break;
         case 2:
-            ApplyMapTilePatch(this, gFarmHouseLevel2Patch, 10, 2);
+            ApplyMapTilePatch(this, gFarmHouseLevel2Patch, PLACEMENT_FARM_FARMHOUSE_LEVEL_2);
             break;
         }
         switch (save->farm.barn.GetUpgradeLevel()) {
         case 0:
-            ApplyMapTilePatch(this, gBarnLevel0Patch, 58, 2);
+            ApplyMapTilePatch(this, gBarnLevel0Patch, PLACEMENT_FARM_BARN);
             break;
         case 1:
-            ApplyMapTilePatch(this, gBarnLevel1Patch, 58, 2);
+            ApplyMapTilePatch(this, gBarnLevel1Patch, PLACEMENT_FARM_BARN);
             break;
         }
         switch (save->farm.coop.GetUpgradeLevel()) {
         case 0:
-            ApplyMapTilePatch(this, gCoopLevel0Patch, 14, 52);
+            ApplyMapTilePatch(this, gCoopLevel0Patch, PLACEMENT_FARM_COOP);
             break;
         case 1:
-            ApplyMapTilePatch(this, gCoopLevel1Patch, 14, 52);
+            ApplyMapTilePatch(this, gCoopLevel1Patch, PLACEMENT_FARM_COOP);
             break;
         }
         break;
@@ -307,106 +308,106 @@ void GameSceneSavedMap::LoadTilemaps()
         RefreshFarmFieldTiles(this);
         switch (save->farm.farm_house.GetUpgradeLevel()) {
         case 0:
-            ApplyMapTilePatch(this, gFarmHouseLevel0WinterPatch, 26, 3);
+            ApplyMapTilePatch(this, gFarmHouseLevel0WinterPatch, PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_0);
             break;
         case 1:
-            ApplyMapTilePatch(this, gFarmHouseLevel1WinterPatch, 18, 3);
+            ApplyMapTilePatch(this, gFarmHouseLevel1WinterPatch, PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_1);
             break;
         case 2:
-            ApplyMapTilePatch(this, gFarmHouseLevel2WinterPatch, 10, 2);
+            ApplyMapTilePatch(this, gFarmHouseLevel2WinterPatch, PLACEMENT_FARM_WINTER_FARMHOUSE_LEVEL_2);
             break;
         }
         switch (save->farm.barn.GetUpgradeLevel()) {
         case 0:
-            ApplyMapTilePatch(this, gBarnLevel0WinterPatch, 58, 2);
+            ApplyMapTilePatch(this, gBarnLevel0WinterPatch, PLACEMENT_FARM_WINTER_BARN);
             break;
         case 1:
-            ApplyMapTilePatch(this, gBarnLevel1WinterPatch, 58, 2);
+            ApplyMapTilePatch(this, gBarnLevel1WinterPatch, PLACEMENT_FARM_WINTER_BARN);
             break;
         }
         switch (save->farm.coop.GetUpgradeLevel()) {
         case 0:
-            ApplyMapTilePatch(this, gCoopLevel0WinterPatch, 14, 52);
+            ApplyMapTilePatch(this, gCoopLevel0WinterPatch, PLACEMENT_FARM_WINTER_COOP);
             break;
         case 1:
-            ApplyMapTilePatch(this, gCoopLevel1WinterPatch, 14, 52);
+            ApplyMapTilePatch(this, gCoopLevel1WinterPatch, PLACEMENT_FARM_WINTER_COOP);
             break;
         }
         break;
     case MAP_DATA_FARMHOUSE: {
-        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, 25, 15);
+        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_CLOCK_MENU);
         RecordPlayer const * record = static_cast<FarmHouse const &>(save->farm.farm_house).GetRecordPlayer();
         if (record) {
             if (record->HasAlbum())
-                ApplyMapTilePatch(this, gFarmHouseRecordPlayerWithAlbumPatch, 1, 17);
+                ApplyMapTilePatch(this, gFarmHouseRecordPlayerWithAlbumPatch, PLACEMENT_FARMHOUSE_RECORD_PLAYER);
             else
-                ApplyMapTilePatch(this, gFarmHouseRecordPlayerEmptyPatch, 1, 17);
+                ApplyMapTilePatch(this, gFarmHouseRecordPlayerEmptyPatch, PLACEMENT_FARMHOUSE_RECORD_PLAYER);
         } else {
-            ApplyMapTilePatch(this, gFarmHouseRecordPlayerAbsentPatch, 1, 17);
+            ApplyMapTilePatch(this, gFarmHouseRecordPlayerAbsentPatch, PLACEMENT_FARMHOUSE_RECORD_PLAYER);
         }
         if (save->farm.farm_house.HasVase())
-            ApplyMapTilePatch(this, gFarmHouseVasePatch, 19, 6);
+            ApplyMapTilePatch(this, gFarmHouseVasePatch, PLACEMENT_FARMHOUSE_VASE);
         if (save->farm.farm_house.HasMirror())
-            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, 8, 2);
+            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, PLACEMENT_FARMHOUSE_MIRROR);
         if (save->farm.farm_house.HasClock())
-            ApplyMapTilePatch(this, gFarmHouseClockPatch, 5, 3);
+            ApplyMapTilePatch(this, gFarmHouseClockPatch, PLACEMENT_FARMHOUSE_CLOCK);
         break;
     }
     case MAP_DATA_FARMHOUSE_UPGRADE_1: {
-        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, 40, 15);
+        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_CLOCK_MENU);
         if (save->farm.farm_house.HasKitchen())
-            ApplyMapTilePatch(this, gFarmHouseKitchenPatch, 2, 1);
+            ApplyMapTilePatch(this, gFarmHouseKitchenPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_KITCHEN);
         if (static_cast<FarmHouse const &>(save->farm.farm_house).GetFridge())
-            ApplyMapTilePatch(this, gFarmHouseCookingRestorePatch, 11, 3);
+            ApplyMapTilePatch(this, gFarmHouseCookingRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_COOKING);
         if (static_cast<FarmHouse const &>(save->farm.farm_house).GetShelf())
-            ApplyMapTilePatch(this, gFarmHouseRecipeRestorePatch, 15, 2);
+            ApplyMapTilePatch(this, gFarmHouseRecipeRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_RECIPE);
         RecordPlayer const * record = static_cast<FarmHouse const &>(save->farm.farm_house).GetRecordPlayer();
         if (record) {
             if (record->HasAlbum())
-                ApplyMapTilePatch(this, gFarmHouseRecordPlayerWithAlbumPatch, 16, 17);
+                ApplyMapTilePatch(this, gFarmHouseRecordPlayerWithAlbumPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_RECORD_PLAYER);
             else
-                ApplyMapTilePatch(this, gFarmHouseRecordPlayerEmptyPatch, 16, 17);
+                ApplyMapTilePatch(this, gFarmHouseRecordPlayerEmptyPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_RECORD_PLAYER);
         } else {
-            ApplyMapTilePatch(this, gFarmHouseRecordPlayerAbsentPatch, 16, 17);
+            ApplyMapTilePatch(this, gFarmHouseRecordPlayerAbsentPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_RECORD_PLAYER);
         }
         if (save->farm.farm_house.HasCarpet())
-            ApplyMapTilePatch(this, gFarmHouseCarpetPatch, 23, 10);
+            ApplyMapTilePatch(this, gFarmHouseCarpetPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_CARPET);
         if (save->farm.farm_house.HasVase())
-            ApplyMapTilePatch(this, gFarmHouseVasePatch, 34, 6);
+            ApplyMapTilePatch(this, gFarmHouseVasePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_VASE);
         if (save->farm.farm_house.HasMirror())
-            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, 23, 2);
+            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_MIRROR);
         if (save->farm.farm_house.HasClock())
-            ApplyMapTilePatch(this, gFarmHouseClockPatch, 20, 3);
+            ApplyMapTilePatch(this, gFarmHouseClockPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_CLOCK);
         break;
     }
     case MAP_DATA_FARMHOUSE_UPGRADE_2: {
-        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, 54, 15);
+        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_CLOCK_MENU);
         if (save->farm.farm_house.HasKitchen())
-            ApplyMapTilePatch(this, gFarmHouseKitchenPatch, 10, 1);
+            ApplyMapTilePatch(this, gFarmHouseKitchenPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_KITCHEN);
         if (static_cast<FarmHouse const &>(save->farm.farm_house).GetFridge())
-            ApplyMapTilePatch(this, gFarmHouseCookingRestorePatch, 19, 3);
+            ApplyMapTilePatch(this, gFarmHouseCookingRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_COOKING);
         if (static_cast<FarmHouse const &>(save->farm.farm_house).GetShelf())
-            ApplyMapTilePatch(this, gFarmHouseRecipeRestorePatch, 23, 2);
+            ApplyMapTilePatch(this, gFarmHouseRecipeRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_RECIPE);
         RecordPlayer const * record = static_cast<FarmHouse const &>(save->farm.farm_house).GetRecordPlayer();
         if (record) {
             if (record->HasAlbum())
-                ApplyMapTilePatch(this, gFarmHouseRecordPlayerWithAlbumPatch, 24, 17);
+                ApplyMapTilePatch(this, gFarmHouseRecordPlayerWithAlbumPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_RECORD_PLAYER);
             else
-                ApplyMapTilePatch(this, gFarmHouseRecordPlayerEmptyPatch, 24, 17);
+                ApplyMapTilePatch(this, gFarmHouseRecordPlayerEmptyPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_RECORD_PLAYER);
         } else {
-            ApplyMapTilePatch(this, gFarmHouseRecordPlayerAbsentPatch, 24, 17);
+            ApplyMapTilePatch(this, gFarmHouseRecordPlayerAbsentPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_RECORD_PLAYER);
         }
-        ApplyMapTilePatch(this, gFarmHouseFireplacePatch, 4, 1);
+        ApplyMapTilePatch(this, gFarmHouseFireplacePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_FIREPLACE);
         if (save->farm.farm_house.HasLargeBed())
-            ApplyMapTilePatch(this, gFarmHouseLargeBedPatch, 52, 5);
+            ApplyMapTilePatch(this, gFarmHouseLargeBedPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_LARGE_BED);
         if (save->farm.farm_house.HasCarpet())
-            ApplyMapTilePatch(this, gFarmHouseCarpetPatch, 31, 10);
+            ApplyMapTilePatch(this, gFarmHouseCarpetPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_CARPET);
         if (save->farm.farm_house.HasVase())
-            ApplyMapTilePatch(this, gFarmHouseVasePatch, 42, 6);
+            ApplyMapTilePatch(this, gFarmHouseVasePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_VASE);
         if (save->farm.farm_house.HasMirror())
-            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, 31, 2);
+            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_MIRROR);
         if (save->farm.farm_house.HasClock())
-            ApplyMapTilePatch(this, gFarmHouseClockPatch, 28, 3);
+            ApplyMapTilePatch(this, gFarmHouseClockPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_CLOCK);
         if (save->farm.farm_house.HasBathroom())
             RefreshWorldDoorPatch(this, DOOR_FARMHOUSE_BATHROOM);
         break;
@@ -426,7 +427,7 @@ void GameSceneSavedMap::LoadTilemaps()
             if (coop.HasBushelForEnt(index))
                 RefreshCoopFeedTrough(this, index);
         if (coop.method_0800C5C4())
-            ApplyMapTilePatch(this, gCoopMayonnaiseMakerPatch, 2, 5);
+            ApplyMapTilePatch(this, gCoopMayonnaiseMakerPatch, PLACEMENT_CHICKEN_COOP_UPGRADE_1_MAYONNAISE_MAKER);
         if (save->farm.coop.IsIncubatorOccupied(0))
             RefreshWorldMapCoopIncubator(this, 0);
         if (save->farm.coop.IsIncubatorOccupied(1))
@@ -452,19 +453,19 @@ void GameSceneSavedMap::LoadTilemaps()
             if (barn.HasBushelForPregnancyStall(index))
                 RefreshBarnFeedTrough(this, index + 16);
         if (barn.method_0800CF00())
-            ApplyMapTilePatch(this, gBarnCheeseMakerPatch, 12, 5);
+            ApplyMapTilePatch(this, gBarnCheeseMakerPatch, PLACEMENT_BARN_UPGRADE_1_CHEESE_MAKER);
         if (barn.method_0800CF08())
-            ApplyMapTilePatch(this, gBarnYarnMakerPatch, 8, 5);
+            ApplyMapTilePatch(this, gBarnYarnMakerPatch, PLACEMENT_BARN_UPGRADE_1_YARN_MAKER);
         break;
     }
     case MAP_DATA_MOTHERS_HILL_MIDDLE:
         if (save->HasMountainCottage())
-            ApplyMapTilePatch(this, gMountainCottageExteriorPatch, 36, 2);
+            ApplyMapTilePatch(this, gMountainCottageExteriorPatch, PLACEMENT_MOTHERS_HILL_MIDDLE_COTTAGE_EXTERIOR);
         break;
     case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER:
-        ApplyMapTilePatch(this, gMothersHillFrozenLakePatch, 32, 32);
+        ApplyMapTilePatch(this, gMothersHillFrozenLakePatch, PLACEMENT_MOTHERS_HILL_MIDDLE_WINTER_FROZEN_LAKE);
         if (save->HasMountainCottage())
-            ApplyMapTilePatch(this, gMountainCottageExteriorWinterPatch, 36, 2);
+            ApplyMapTilePatch(this, gMountainCottageExteriorWinterPatch, PLACEMENT_MOTHERS_HILL_MIDDLE_WINTER_COTTAGE_EXTERIOR);
         break;
     }
     RebuildSavedMapFieldItemGraphics(this);
@@ -1265,13 +1266,13 @@ EC void RefreshWorldDoorPatch(GameSceneSavedMap * map, u32 index)
 
 EC void ClearSupermarketRucksackDisplay(GameSceneWorldMap * map)
 {
-    ApplyMapTilePatch(map, gSupermarketEmptyItemDisplayPatch, 0x21, 0x14);
+    ApplyMapTilePatch(map, gSupermarketEmptyItemDisplayPatch, PLACEMENT_SUPERMARKET_RUCKSACK);
     map->view_changed = true;
 }
 
 EC void ClearSupermarketBlueFeatherDisplay(GameSceneWorldMap * map)
 {
-    ApplyMapTilePatch(map, gSupermarketEmptyItemDisplayPatch, 0x21, 0x17);
+    ApplyMapTilePatch(map, gSupermarketEmptyItemDisplayPatch, PLACEMENT_SUPERMARKET_BLUE_FEATHER);
     map->view_changed = true;
 }
 

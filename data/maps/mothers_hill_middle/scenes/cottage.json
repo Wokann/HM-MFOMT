@@ -1,0 +1,32 @@
+{
+    "patches": [
+        {
+            "symbol": "gMountainCottageExteriorPatch",
+            "sizeTiles": [17, 15],
+            "layers": ["gMountainCottageExteriorTilemapLayer0", "gMountainCottageExteriorTilemapLayer1", "gMountainCottageExteriorTilemapLayer2"],
+            "terrainAttributes": "gMountainCottageExteriorTerrainAttributes",
+            "terrainGrid": "gMountainCottageExteriorTerrainGrid"
+        },
+        {
+            "symbol": "gMountainCottageExteriorWinterPatch",
+            "sizeTiles": [17, 15],
+            "layers": ["gMountainCottageExteriorWinterTilemapLayer0", "gMountainCottageExteriorWinterTilemapLayer1", "gMountainCottageExteriorWinterTilemapLayer2"],
+            "terrainAttributes": "gMountainCottageExteriorTerrainAttributes",
+            "terrainGrid": "gMountainCottageExteriorTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "MOTHERS_HILL_MIDDLE_COTTAGE_EXTERIOR",
+            "layout": "MAP_DATA_MOTHERS_HILL_MIDDLE",
+            "originTiles": [36, 2],
+            "patches": ["gMountainCottageExteriorPatch"]
+        },
+        {
+            "id": "MOTHERS_HILL_MIDDLE_WINTER_COTTAGE_EXTERIOR",
+            "layout": "MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER",
+            "originTiles": [36, 2],
+            "patches": ["gMountainCottageExteriorWinterPatch"]
+        }
+    ]
+}

@@ -1,3 +1,4 @@
+#include "generated/maps/placements.h"
 #include "constants/animals.h"
 #include "constants/calendar.h"
 #include "constants/maps.h"
@@ -606,13 +607,13 @@ EC void PrepareWorldMapClockMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, 0x19, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, PLACEMENT_FARMHOUSE_CLOCK_MENU);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, 0x28, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_CLOCK_MENU);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, 0x36, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_CLOCK_MENU);
         break;
     }
     map->view_changed = true;
@@ -622,13 +623,13 @@ EC void RestoreWorldMapAfterClockMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, 0x19, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_CLOCK_MENU);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, 0x28, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_CLOCK_MENU);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, 0x36, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_CLOCK_MENU);
         break;
     }
     map->view_changed = true;
@@ -638,10 +639,10 @@ EC void PrepareWorldMapCookingMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseCookingMenuPatch, 0xB, 3);
+        ApplyMapTilePatch(map, gFarmHouseCookingMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_COOKING);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseCookingMenuPatch, 0x13, 3);
+        ApplyMapTilePatch(map, gFarmHouseCookingMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_COOKING);
         break;
     }
     map->view_changed = true;
@@ -651,10 +652,10 @@ EC void RestoreWorldMapAfterCookingMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseCookingRestorePatch, 0xB, 3);
+        ApplyMapTilePatch(map, gFarmHouseCookingRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_COOKING);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseCookingRestorePatch, 0x13, 3);
+        ApplyMapTilePatch(map, gFarmHouseCookingRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_COOKING);
         break;
     }
     map->view_changed = true;
@@ -664,10 +665,10 @@ EC void PrepareWorldMapRecipeMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseRecipeMenuPatch, 0xF, 2);
+        ApplyMapTilePatch(map, gFarmHouseRecipeMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_RECIPE);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseRecipeMenuPatch, 0x17, 2);
+        ApplyMapTilePatch(map, gFarmHouseRecipeMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_MIRROR);
         break;
     }
     map->view_changed = true;
@@ -677,10 +678,10 @@ EC void RestoreWorldMapAfterRecipeMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseRecipeRestorePatch, 0xF, 2);
+        ApplyMapTilePatch(map, gFarmHouseRecipeRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_RECIPE);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseRecipeRestorePatch, 0x17, 2);
+        ApplyMapTilePatch(map, gFarmHouseRecipeRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_MIRROR);
         break;
     }
     map->view_changed = true;
@@ -690,13 +691,13 @@ EC void ShowWorldMapEmptyRecordPlayer(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, 1, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, PLACEMENT_FARMHOUSE_RECORD_PLAYER);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, 0x10, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_RECORD_PLAYER);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, 0x18, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_RECORD_PLAYER);
         break;
     default:
         return;
@@ -708,13 +709,13 @@ EC void ShowWorldMapRecordPlayerWithAlbum(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, 1, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, PLACEMENT_FARMHOUSE_RECORD_PLAYER);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, 0x10, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_RECORD_PLAYER);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, 0x18, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_RECORD_PLAYER);
         break;
     default:
         return;

@@ -1,0 +1,19 @@
+{
+    "patches": [
+        {
+            "symbol": "gInn2FVanCounterPatch",
+            "sizeTiles": [3, 4],
+            "layers": ["gInn2FVanCounterTilemapLayer0", "gInn2FVanCounterTilemapLayer1", null],
+            "terrainAttributes": "gInn2FVanCounterTerrainAttributes",
+            "terrainGrid": "gInn2FVanCounterTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "INN_2F_VAN_COUNTER",
+            "layout": "MAP_DATA_INN_2F",
+            "originTiles": [40, 29],
+            "patches": ["gInn2FVanCounterPatch"]
+        }
+    ]
+}

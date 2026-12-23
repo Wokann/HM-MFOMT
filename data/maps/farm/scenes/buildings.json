@@ -1,0 +1,164 @@
+{
+    "patches": [
+        {
+            "symbol": "gFarmHouseLevel0Patch",
+            "sizeTiles": [8, 13],
+            "layers": ["gFarmHouseLevel0PatchTilemapLayer0", "gFarmHouseLevel0PatchTilemapLayer1", null],
+            "terrainAttributes": "gFarmHouseLevel0PatchTerrainAttributes",
+            "terrainGrid": "gFarmHouseLevel0PatchTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseLevel0WinterPatch",
+            "sizeTiles": [8, 12],
+            "layers": ["gFarmHouseLevel0WinterPatchTilemapLayer0", "gFarmHouseLevel0WinterPatchTilemapLayer1", null],
+            "terrainAttributes": "gFarmHouseLevel0PatchTerrainAttributes",
+            "terrainGrid": "gFarmHouseLevel0PatchTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseLevel1Patch",
+            "sizeTiles": [16, 13],
+            "layers": ["gFarmHouseLevel1PatchTilemapLayer0", "gFarmHouseLevel1PatchTilemapLayer1", null],
+            "terrainAttributes": "gFarmHouseLevel1PatchTerrainAttributes",
+            "terrainGrid": "gFarmHouseLevel1PatchTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseLevel1WinterPatch",
+            "sizeTiles": [16, 12],
+            "layers": ["gFarmHouseLevel1WinterPatchTilemapLayer0", "gFarmHouseLevel1WinterPatchTilemapLayer1", null],
+            "terrainAttributes": "gFarmHouseLevel1PatchTerrainAttributes",
+            "terrainGrid": "gFarmHouseLevel1PatchTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseLevel2Patch",
+            "sizeTiles": [24, 13],
+            "layers": ["gFarmHouseLevel2PatchTilemapLayer0", "gFarmHouseLevel2PatchTilemapLayer1", null],
+            "terrainAttributes": "gFarmHouseLevel2PatchTerrainAttributes",
+            "terrainGrid": "gFarmHouseLevel2PatchTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseLevel2WinterPatch",
+            "sizeTiles": [24, 13],
+            "layers": ["gFarmHouseLevel2WinterPatchTilemapLayer0", "gFarmHouseLevel2WinterPatchTilemapLayer1", null],
+            "terrainAttributes": "gFarmHouseLevel2PatchTerrainAttributes",
+            "terrainGrid": "gFarmHouseLevel2PatchTerrainGrid"
+        },
+        {
+            "symbol": "gBarnLevel0Patch",
+            "sizeTiles": [12, 14],
+            "layers": ["gBarnLevel0PatchTilemapLayer0", "gBarnLevel0PatchTilemapLayer1", null],
+            "terrainAttributes": "gBarnLevel0PatchTerrainAttributes",
+            "terrainGrid": "gBarnLevel0PatchTerrainGrid"
+        },
+        {
+            "symbol": "gBarnLevel0WinterPatch",
+            "sizeTiles": [12, 13],
+            "layers": ["gBarnLevel0WinterPatchTilemapLayer0", "gBarnLevel0WinterPatchTilemapLayer1", null],
+            "terrainAttributes": "gBarnLevel0PatchTerrainAttributes",
+            "terrainGrid": "gBarnLevel0PatchTerrainGrid"
+        },
+        {
+            "symbol": "gBarnLevel1Patch",
+            "sizeTiles": [22, 14],
+            "layers": ["gBarnLevel1PatchTilemapLayer0", "gBarnLevel1PatchTilemapLayer1", null],
+            "terrainAttributes": "gBarnLevel1PatchTerrainAttributes",
+            "terrainGrid": "gBarnLevel1PatchTerrainGrid"
+        },
+        {
+            "symbol": "gBarnLevel1WinterPatch",
+            "sizeTiles": [22, 13],
+            "layers": ["gBarnLevel1WinterPatchTilemapLayer0", "gBarnLevel1WinterPatchTilemapLayer1", null],
+            "terrainAttributes": "gBarnLevel1PatchTerrainAttributes",
+            "terrainGrid": "gBarnLevel1PatchTerrainGrid"
+        },
+        {
+            "symbol": "gCoopLevel0Patch",
+            "sizeTiles": [9, 14],
+            "layers": ["gCoopLevel0PatchTilemapLayer0", "gCoopLevel0PatchTilemapLayer1", "gCoopLevel0PatchTilemapLayer2"],
+            "terrainAttributes": "gCoopLevel0PatchTerrainAttributes",
+            "terrainGrid": "gCoopLevel0PatchTerrainGrid"
+        },
+        {
+            "symbol": "gCoopLevel0WinterPatch",
+            "sizeTiles": [9, 13],
+            "layers": ["gCoopLevel0WinterPatchTilemapLayer0", "gCoopLevel0WinterPatchTilemapLayer1", "gCoopLevel0WinterPatchTilemapLayer2"],
+            "terrainAttributes": "gCoopLevel0PatchTerrainAttributes",
+            "terrainGrid": "gCoopLevel0PatchTerrainGrid"
+        },
+        {
+            "symbol": "gCoopLevel1Patch",
+            "sizeTiles": [17, 14],
+            "layers": ["gCoopLevel1PatchTilemapLayer0", "gCoopLevel1PatchTilemapLayer1", "gCoopLevel1PatchTilemapLayer2"],
+            "terrainAttributes": "gCoopLevel1PatchTerrainAttributes",
+            "terrainGrid": "gCoopLevel1PatchTerrainGrid"
+        },
+        {
+            "symbol": "gCoopLevel1WinterPatch",
+            "sizeTiles": [17, 13],
+            "layers": ["gCoopLevel1WinterPatchTilemapLayer0", "gCoopLevel1WinterPatchTilemapLayer1", "gCoopLevel1WinterPatchTilemapLayer2"],
+            "terrainAttributes": "gCoopLevel1PatchTerrainAttributes",
+            "terrainGrid": "gCoopLevel1PatchTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "FARM_FARMHOUSE_LEVEL_0",
+            "layout": "MAP_DATA_FARM",
+            "originTiles": [26, 3],
+            "patches": ["gFarmHouseLevel0Patch"]
+        },
+        {
+            "id": "FARM_FARMHOUSE_LEVEL_1",
+            "layout": "MAP_DATA_FARM",
+            "originTiles": [18, 3],
+            "patches": ["gFarmHouseLevel1Patch"]
+        },
+        {
+            "id": "FARM_FARMHOUSE_LEVEL_2",
+            "layout": "MAP_DATA_FARM",
+            "originTiles": [10, 2],
+            "patches": ["gFarmHouseLevel2Patch"]
+        },
+        {
+            "id": "FARM_BARN",
+            "layout": "MAP_DATA_FARM",
+            "originTiles": [58, 2],
+            "patches": ["gBarnLevel0Patch", "gBarnLevel1Patch"]
+        },
+        {
+            "id": "FARM_COOP",
+            "layout": "MAP_DATA_FARM",
+            "originTiles": [14, 52],
+            "patches": ["gCoopLevel0Patch", "gCoopLevel1Patch"]
+        },
+        {
+            "id": "FARM_WINTER_FARMHOUSE_LEVEL_0",
+            "layout": "MAP_DATA_FARM_WINTER",
+            "originTiles": [26, 3],
+            "patches": ["gFarmHouseLevel0WinterPatch"]
+        },
+        {
+            "id": "FARM_WINTER_FARMHOUSE_LEVEL_1",
+            "layout": "MAP_DATA_FARM_WINTER",
+            "originTiles": [18, 3],
+            "patches": ["gFarmHouseLevel1WinterPatch"]
+        },
+        {
+            "id": "FARM_WINTER_FARMHOUSE_LEVEL_2",
+            "layout": "MAP_DATA_FARM_WINTER",
+            "originTiles": [10, 2],
+            "patches": ["gFarmHouseLevel2WinterPatch"]
+        },
+        {
+            "id": "FARM_WINTER_BARN",
+            "layout": "MAP_DATA_FARM_WINTER",
+            "originTiles": [58, 2],
+            "patches": ["gBarnLevel0WinterPatch", "gBarnLevel1WinterPatch"]
+        },
+        {
+            "id": "FARM_WINTER_COOP",
+            "layout": "MAP_DATA_FARM_WINTER",
+            "originTiles": [14, 52],
+            "patches": ["gCoopLevel0WinterPatch", "gCoopLevel1WinterPatch"]
+        }
+    ]
+}

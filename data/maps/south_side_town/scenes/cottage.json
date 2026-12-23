@@ -1,0 +1,32 @@
+{
+    "patches": [
+        {
+            "symbol": "gTownCottageExteriorPatch",
+            "sizeTiles": [14, 16],
+            "layers": ["gTownCottageExteriorTilemapLayer0", "gTownCottageExteriorTilemapLayer1", null],
+            "terrainAttributes": "gTownCottageExteriorTerrainAttributes",
+            "terrainGrid": "gTownCottageExteriorTerrainGrid"
+        },
+        {
+            "symbol": "gTownCottageExteriorWinterPatch",
+            "sizeTiles": [14, 16],
+            "layers": ["gTownCottageExteriorWinterTilemapLayer0", "gTownCottageExteriorWinterTilemapLayer1", null],
+            "terrainAttributes": "gTownCottageExteriorTerrainAttributes",
+            "terrainGrid": "gTownCottageExteriorTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "SOUTH_SIDE_TOWN_COTTAGE_EXTERIOR",
+            "layout": "MAP_DATA_SOUTH_SIDE_TOWN",
+            "originTiles": [60, 0],
+            "patches": ["gTownCottageExteriorPatch"]
+        },
+        {
+            "id": "SOUTH_SIDE_TOWN_WINTER_COTTAGE_EXTERIOR",
+            "layout": "MAP_DATA_SOUTH_SIDE_TOWN_WINTER",
+            "originTiles": [60, 0],
+            "patches": ["gTownCottageExteriorWinterPatch"]
+        }
+    ]
+}

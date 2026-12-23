@@ -1,0 +1,268 @@
+{
+    "patches": [
+        {
+            "symbol": "gFarmHouseClockMenuPatch",
+            "sizeTiles": [4, 6],
+            "layers": [null, "gFarmhouseClockMenuTilemapLayer1", "gFarmhouseClockMenuTilemapLayer2"],
+            "terrainAttributes": "gFarmhouseClockMenuTerrainAttributes",
+            "terrainGrid": "gFarmhouseClockMenuTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseClockRestorePatch",
+            "sizeTiles": [4, 6],
+            "layers": [null, "gFarmhouseClockRestoreTilemapLayer1", "gFarmhouseClockRestoreTilemapLayer2"],
+            "terrainAttributes": "gFarmhouseClockRestoreTerrainAttributes",
+            "terrainGrid": "gFarmhouseClockRestoreTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseCookingMenuPatch",
+            "sizeTiles": [4, 6],
+            "layers": ["gFarmhouseCookingMenuTilemapLayer0", "gFarmhouseCookingMenuTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseCookingMenuTerrainAttributes",
+            "terrainGrid": "gFarmhouseCookingMenuTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseCookingRestorePatch",
+            "sizeTiles": [4, 6],
+            "layers": ["gFarmhouseCookingRestoreTilemapLayer0", "gFarmhouseCookingRestoreTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseCookingRestoreTerrainAttributes",
+            "terrainGrid": "gFarmhouseCookingRestoreTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseRecipeMenuPatch",
+            "sizeTiles": [4, 7],
+            "layers": ["gFarmhouseRecipeMenuTilemapLayer0", "gFarmhouseRecipeMenuTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseRecipeMenuTerrainAttributes",
+            "terrainGrid": "gFarmhouseRecipeMenuTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseRecipeRestorePatch",
+            "sizeTiles": [4, 7],
+            "layers": ["gFarmhouseRecipeRestoreTilemapLayer0", "gFarmhouseRecipeRestoreTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseRecipeRestoreTerrainAttributes",
+            "terrainGrid": "gFarmhouseRecipeRestoreTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseRecordPlayerAbsentPatch",
+            "sizeTiles": [4, 3],
+            "layers": [null, "gFarmhouseRecordPlayerAbsentTilemapLayer1", "gFarmhouseRecordPlayerAbsentTilemapLayer2"],
+            "terrainAttributes": "gFarmhouseRecordPlayerAbsentTerrainAttributes",
+            "terrainGrid": "gFarmhouseRecordPlayerAbsentTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseRecordPlayerWithAlbumPatch",
+            "sizeTiles": [4, 3],
+            "layers": [null, "gFarmhouseRecordPlayerWithAlbumTilemapLayer1", "gFarmhouseRecordPlayerWithAlbumTilemapLayer2"],
+            "terrainAttributes": "gFarmhouseRecordPlayerWithAlbumTerrainAttributes",
+            "terrainGrid": "gFarmhouseRecordPlayerWithAlbumTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseRecordPlayerEmptyPatch",
+            "sizeTiles": [4, 3],
+            "layers": [null, "gFarmhouseRecordPlayerEmptyTilemapLayer1", "gFarmhouseRecordPlayerEmptyTilemapLayer2"],
+            "terrainAttributes": "gFarmhouseRecordPlayerEmptyTerrainAttributes",
+            "terrainGrid": "gFarmhouseRecordPlayerEmptyTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseKitchenPatch",
+            "sizeTiles": [10, 15],
+            "layers": ["gFarmhouseKitchenTilemapLayer0", "gFarmhouseKitchenTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseKitchenTerrainAttributes",
+            "terrainGrid": "gFarmhouseKitchenTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseFireplacePatch",
+            "sizeTiles": [6, 8],
+            "layers": [null, "gFarmhouseFireplaceTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseFireplaceTerrainAttributes",
+            "terrainGrid": "gFarmhouseFireplaceTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseLargeBedPatch",
+            "sizeTiles": [6, 8],
+            "layers": [null, "gFarmhouseLargeBedTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseLargeBedTerrainAttributes",
+            "terrainGrid": "gFarmhouseLargeBedTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseCarpetPatch",
+            "sizeTiles": [12, 10],
+            "layers": ["gFarmhouseCarpetTilemapLayer0", null, null],
+            "terrainAttributes": null,
+            "terrainGrid": null
+        },
+        {
+            "symbol": "gFarmHouseVasePatch",
+            "sizeTiles": [2, 3],
+            "layers": [null, "gFarmhouseVaseTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseVaseTerrainAttributes",
+            "terrainGrid": "gFarmhouseVaseTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseMirrorPatch",
+            "sizeTiles": [3, 4],
+            "layers": ["gFarmhouseMirrorTilemapLayer0", null, null],
+            "terrainAttributes": "gFarmhouseMirrorTerrainAttributes",
+            "terrainGrid": "gFarmhouseMirrorTerrainGrid"
+        },
+        {
+            "symbol": "gFarmHouseClockPatch",
+            "sizeTiles": [3, 6],
+            "layers": [null, "gFarmhouseClockTilemapLayer1", null],
+            "terrainAttributes": "gFarmhouseClockTerrainAttributes",
+            "terrainGrid": "gFarmhouseClockTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "FARMHOUSE_CLOCK_MENU",
+            "layout": "MAP_DATA_FARMHOUSE",
+            "originTiles": [25, 15],
+            "patches": ["gFarmHouseClockRestorePatch", "gFarmHouseClockMenuPatch"]
+        },
+        {
+            "id": "FARMHOUSE_RECORD_PLAYER",
+            "layout": "MAP_DATA_FARMHOUSE",
+            "originTiles": [1, 17],
+            "patches": ["gFarmHouseRecordPlayerWithAlbumPatch", "gFarmHouseRecordPlayerEmptyPatch", "gFarmHouseRecordPlayerAbsentPatch"]
+        },
+        {
+            "id": "FARMHOUSE_VASE",
+            "layout": "MAP_DATA_FARMHOUSE",
+            "originTiles": [19, 6],
+            "patches": ["gFarmHouseVasePatch"]
+        },
+        {
+            "id": "FARMHOUSE_MIRROR",
+            "layout": "MAP_DATA_FARMHOUSE",
+            "originTiles": [8, 2],
+            "patches": ["gFarmHouseMirrorPatch"]
+        },
+        {
+            "id": "FARMHOUSE_CLOCK",
+            "layout": "MAP_DATA_FARMHOUSE",
+            "originTiles": [5, 3],
+            "patches": ["gFarmHouseClockPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_CLOCK_MENU",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [40, 15],
+            "patches": ["gFarmHouseClockRestorePatch", "gFarmHouseClockMenuPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_KITCHEN",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [2, 1],
+            "patches": ["gFarmHouseKitchenPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_COOKING",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [11, 3],
+            "patches": ["gFarmHouseCookingRestorePatch", "gFarmHouseCookingMenuPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_RECIPE",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [15, 2],
+            "patches": ["gFarmHouseRecipeRestorePatch", "gFarmHouseRecipeMenuPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_RECORD_PLAYER",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [16, 17],
+            "patches": ["gFarmHouseRecordPlayerWithAlbumPatch", "gFarmHouseRecordPlayerEmptyPatch", "gFarmHouseRecordPlayerAbsentPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_CARPET",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [23, 10],
+            "patches": ["gFarmHouseCarpetPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_VASE",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [34, 6],
+            "patches": ["gFarmHouseVasePatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_MIRROR",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [23, 2],
+            "patches": ["gFarmHouseMirrorPatch", "gFarmHouseRecipeMenuPatch", "gFarmHouseRecipeRestorePatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_1_CLOCK",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+            "originTiles": [20, 3],
+            "patches": ["gFarmHouseClockPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_CLOCK_MENU",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [54, 15],
+            "patches": ["gFarmHouseClockRestorePatch", "gFarmHouseClockMenuPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_KITCHEN",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [10, 1],
+            "patches": ["gFarmHouseKitchenPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_COOKING",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [19, 3],
+            "patches": ["gFarmHouseCookingRestorePatch", "gFarmHouseCookingMenuPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_RECIPE",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [23, 2],
+            "patches": ["gFarmHouseRecipeRestorePatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_RECORD_PLAYER",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [24, 17],
+            "patches": ["gFarmHouseRecordPlayerWithAlbumPatch", "gFarmHouseRecordPlayerEmptyPatch", "gFarmHouseRecordPlayerAbsentPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_FIREPLACE",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [4, 1],
+            "patches": ["gFarmHouseFireplacePatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_LARGE_BED",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [52, 5],
+            "patches": ["gFarmHouseLargeBedPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_CARPET",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [31, 10],
+            "patches": ["gFarmHouseCarpetPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_VASE",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [42, 6],
+            "patches": ["gFarmHouseVasePatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_MIRROR",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [31, 2],
+            "patches": ["gFarmHouseMirrorPatch"]
+        },
+        {
+            "id": "FARMHOUSE_UPGRADE_2_CLOCK",
+            "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+            "originTiles": [28, 3],
+            "patches": ["gFarmHouseClockPatch"]
+        }
+    ]
+}

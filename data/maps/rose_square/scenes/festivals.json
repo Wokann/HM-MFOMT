@@ -1,0 +1,132 @@
+{
+    "patches": [
+        {
+            "symbol": "gRoseSquareContestReceptionVisual",
+            "sizeTiles": [6, 4],
+            "layers": ["gRoseSquareContestReceptionTilemapLayer0", "gRoseSquareContestReceptionTilemapLayer1", null],
+            "terrainAttributes": "gRoseSquareContestReceptionTerrainAttributes",
+            "terrainGrid": "gRoseSquareContestReceptionTerrainGrid",
+            "tiles": "gRoseSquareContestReceptionTilesLz",
+            "destinationTile": 384,
+            "palettes": ["gRoseSquareContestReceptionPalette0", null],
+            "firstPaletteBank": 10,
+            "paletteBankCount": 1
+        },
+        {
+            "symbol": "gRoseSquareCookingFestivalVisual",
+            "sizeTiles": [21, 5],
+            "layers": ["gRoseSquareCookingFestivalTilemapLayer0", "gRoseSquareCookingFestivalTilemapLayer1", null],
+            "terrainAttributes": "gRoseSquareFestivalCounterTerrainAttributes",
+            "terrainGrid": "gRoseSquareFestivalCounterTerrainGrid",
+            "tiles": "gRoseSquareCookingFestivalTilesLz",
+            "destinationTile": 448,
+            "palettes": ["gRoseSquareCookingFestivalPalette0", "gRoseSquareCookingFestivalPalette1"],
+            "firstPaletteBank": 9,
+            "paletteBankCount": 3
+        },
+        {
+            "symbol": "gRoseSquareNewYearsEveNoodlesVisual",
+            "sizeTiles": [21, 5],
+            "layers": ["gRoseSquareNewYearsEveNoodlesTilemapLayer0", "gRoseSquareNewYearsEveNoodlesTilemapLayer1", null],
+            "terrainAttributes": "gRoseSquareFestivalCounterTerrainAttributes",
+            "terrainGrid": "gRoseSquareFestivalCounterTerrainGrid",
+            "tiles": "gRoseSquareNewYearsEveNoodlesTilesLz",
+            "destinationTile": 448,
+            "palettes": ["gRoseSquareNewYearsEveNoodlesPalette0", "gRoseSquareNewYearsEveNoodlesPalette1"],
+            "firstPaletteBank": 9,
+            "paletteBankCount": 3
+        },
+        {
+            "symbol": "gRoseSquareChickenFestivalVisual",
+            "sizeTiles": [13, 12],
+            "layers": ["gRoseSquareChickenFestivalTilemapLayer0", "gRoseSquareChickenFestivalTilemapLayer1", null],
+            "terrainAttributes": "gRoseSquareChickenFestivalTerrainAttributes",
+            "terrainGrid": "gRoseSquareChickenFestivalTerrainGrid",
+            "tiles": "gRoseSquareChickenFestivalTilesLz",
+            "destinationTile": 512,
+            "palettes": ["gRoseSquareChickenFestivalPalette0", null],
+            "firstPaletteBank": 7,
+            "paletteBankCount": 1
+        },
+        {
+            "symbol": "gRoseSquareHorseRaceVisual",
+            "sizeTiles": [24, 27],
+            "layers": ["gRoseSquareHorseRaceTilemapLayer0", "gRoseSquareHorseRaceTilemapLayer1", null],
+            "terrainAttributes": "gRoseSquareHorseRaceTerrainAttributes",
+            "terrainGrid": "gRoseSquareHorseRaceTerrainGrid",
+            "tiles": "gRoseSquareHorseRaceTilesLz",
+            "destinationTile": 512,
+            "palettes": ["gRoseSquareHorseRacePalette0", null],
+            "firstPaletteBank": 7,
+            "paletteBankCount": 3
+        },
+        {
+            "symbol": "gRoseSquareRiceCakeFestivalVisual",
+            "sizeTiles": [4, 5],
+            "layers": ["gRoseSquareRiceCakeFestivalTilemapLayer0", "gRoseSquareRiceCakeFestivalTilemapLayer1", null],
+            "terrainAttributes": "gRoseSquareRiceCakeFestivalTerrainAttributes",
+            "terrainGrid": "gRoseSquareRiceCakeFestivalTerrainGrid",
+            "tiles": "gRoseSquareRiceCakeFestivalTilesLz",
+            "destinationTile": 544,
+            "palettes": ["gRoseSquareRiceCakeFestivalPalette0", "gRoseSquareRiceCakeFestivalPalette1"],
+            "firstPaletteBank": 7,
+            "paletteBankCount": 1
+        },
+        {
+            "symbol": "gRoseSquareHarvestFestivalVisual",
+            "sizeTiles": [12, 12],
+            "layers": ["gRoseSquareHarvestFestivalTilemapLayer0", "gRoseSquareHarvestFestivalTilemapLayer1", null],
+            "terrainAttributes": "gRoseSquareHarvestFestivalTerrainAttributes",
+            "terrainGrid": "gRoseSquareHarvestFestivalTerrainGrid",
+            "tiles": "gRoseSquareHarvestFestivalTilesLz",
+            "destinationTile": 512,
+            "palettes": ["gRoseSquareHarvestFestivalPalette0", null],
+            "firstPaletteBank": 7,
+            "paletteBankCount": 4
+        }
+    ],
+    "placements": [
+        {
+            "id": "ROSE_SQUARE_WINTER_NEW_YEARS_EVE_NOODLES",
+            "layout": "MAP_DATA_ROSE_SQUARE_WINTER",
+            "originTiles": [19, 17],
+            "patches": ["gRoseSquareNewYearsEveNoodlesVisual"]
+        },
+        {
+            "id": "ROSE_SQUARE_HARVEST_FESTIVAL",
+            "layout": "MAP_DATA_ROSE_SQUARE",
+            "originTiles": [22, 16],
+            "patches": ["gRoseSquareHarvestFestivalVisual"]
+        },
+        {
+            "id": "ROSE_SQUARE_COOKING_FESTIVAL",
+            "layout": "MAP_DATA_ROSE_SQUARE",
+            "originTiles": [19, 17],
+            "patches": ["gRoseSquareCookingFestivalVisual"]
+        },
+        {
+            "id": "ROSE_SQUARE_CONTEST_RECEPTION",
+            "layout": "MAP_DATA_ROSE_SQUARE",
+            "originTiles": [8, 12],
+            "patches": ["gRoseSquareContestReceptionVisual"]
+        },
+        {
+            "id": "ROSE_SQUARE_HORSE_RACE",
+            "layout": "MAP_DATA_ROSE_SQUARE",
+            "originTiles": [17, 15],
+            "patches": ["gRoseSquareHorseRaceVisual"]
+        },
+        {
+            "id": "ROSE_SQUARE_CHICKEN_FESTIVAL",
+            "layout": "MAP_DATA_ROSE_SQUARE",
+            "originTiles": [23, 23],
+            "patches": ["gRoseSquareChickenFestivalVisual"]
+        },
+        {
+            "id": "ROSE_SQUARE_RICE_CAKE_FESTIVAL",
+            "layout": "MAP_DATA_ROSE_SQUARE",
+            "originTiles": [27, 26],
+            "patches": ["gRoseSquareRiceCakeFestivalVisual"]
+        }
+    ]
+}

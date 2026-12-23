@@ -1,0 +1,19 @@
+{
+    "patches": [
+        {
+            "symbol": "gCoopMayonnaiseMakerPatch",
+            "sizeTiles": [3, 5],
+            "layers": ["gCoopMayonnaiseMakerTilemapLayer0", "gCoopMayonnaiseMakerTilemapLayer1", null],
+            "terrainAttributes": "gCoopMayonnaiseMakerTerrainAttributes",
+            "terrainGrid": "gCoopMayonnaiseMakerTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "CHICKEN_COOP_UPGRADE_1_MAYONNAISE_MAKER",
+            "layout": "MAP_DATA_CHICKEN_COOP_UPGRADE_1",
+            "originTiles": [2, 5],
+            "patches": ["gCoopMayonnaiseMakerPatch"]
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "patches": [
+        {
+            "symbol": "gSupermarketRucksackDisplayPatch",
+            "sizeTiles": [2, 3],
+            "layers": [null, "gSupermarketRucksackDisplayTilemapLayer1", null],
+            "terrainAttributes": "gSupermarketRucksackDisplayTerrainAttributes",
+            "terrainGrid": "gSupermarketRucksackDisplayTerrainGrid"
+        },
+        {
+            "symbol": "gSupermarketBlueFeatherDisplayPatch",
+            "sizeTiles": [2, 3],
+            "layers": [null, "gSupermarketBlueFeatherDisplayTilemapLayer1", null],
+            "terrainAttributes": "gSupermarketBlueFeatherDisplayTerrainAttributes",
+            "terrainGrid": "gSupermarketBlueFeatherDisplayTerrainGrid"
+        },
+        {
+            "symbol": "gSupermarketEmptyItemDisplayPatch",
+            "sizeTiles": [2, 3],
+            "layers": [null, "gSupermarketEmptyItemDisplayTilemap", null],
+            "terrainAttributes": "gFieldRenderBlockedTileAttributes",
+            "terrainGrid": "gFieldRenderBlockedPatchIndices"
+        },
+        {
+            "symbol": "gSupermarketSpringDisplayPatch",
+            "sizeTiles": [9, 5],
+            "layers": [null, "gSupermarketSpringDisplayTilemapLayer1", null],
+            "terrainAttributes": "gSupermarketSpringDisplayTerrainAttributes",
+            "terrainGrid": "gSupermarketSpringDisplayTerrainGrid"
+        },
+        {
+            "symbol": "gSupermarketSummerDisplayPatch",
+            "sizeTiles": [9, 5],
+            "layers": [null, "gSupermarketSummerDisplayTilemapLayer1", null],
+            "terrainAttributes": "gSupermarketSummerDisplayTerrainAttributes",
+            "terrainGrid": "gSupermarketSummerDisplayTerrainGrid"
+        },
+        {
+            "symbol": "gSupermarketFallDisplayPatch",
+            "sizeTiles": [9, 5],
+            "layers": [null, "gSupermarketFallDisplayTilemapLayer1", null],
+            "terrainAttributes": "gSupermarketFallDisplayTerrainAttributes",
+            "terrainGrid": "gSupermarketFallDisplayTerrainGrid"
+        }
+    ],
+    "placements": [
+        {
+            "id": "SUPERMARKET_RUCKSACK",
+            "layout": "MAP_DATA_SUPERMARKET",
+            "originTiles": [33, 20],
+            "patches": ["gSupermarketRucksackDisplayPatch", "gSupermarketEmptyItemDisplayPatch"]
+        },
+        {
+            "id": "SUPERMARKET_BLUE_FEATHER",
+            "layout": "MAP_DATA_SUPERMARKET",
+            "originTiles": [33, 23],
+            "patches": ["gSupermarketBlueFeatherDisplayPatch", "gSupermarketEmptyItemDisplayPatch"]
+        },
+        {
+            "id": "SUPERMARKET_SEASONAL",
+            "layout": "MAP_DATA_SUPERMARKET",
+            "originTiles": [12, 20],
+            "patches": ["gSupermarketSpringDisplayPatch", "gSupermarketSummerDisplayPatch", "gSupermarketFallDisplayPatch"]
+        }
+    ]
+}
