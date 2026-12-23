@@ -15,7 +15,7 @@ extern "C" u32 SelectWonSchedule(GameStateSaveImage const * context)
     if (spouse == ENTITY_WON) {
         if (save.clock.weather_today == WEATHER_TYPHOON || save.clock.weather_today == WEATHER_SNOWSTORM)
             return 2;
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+        if (IsNpcScheduleDateListed(season, day)) {
             if (season == SEASON_FALL && day == DAY_13)
                 return 3;
             return 4;

@@ -18,7 +18,7 @@ extern "C" u32 SelectStuSchedule(GameStateSaveImage const * context)
     if (season == 2 && day == 30
         && save.event_state.pumpkin_festival_stu_treat_visit_state != 2)
         return 5;
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 4;
     if (save.event_state.stu_and_may_schedules_disabled == 1)
         return 0;

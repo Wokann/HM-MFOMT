@@ -13,7 +13,7 @@ extern "C" u32 SelectMannaSchedule(GameStateSaveImage const * context)
     season = date.season;
     day = date.day;
     weekday = date.weekday;
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 5;
     if (save.event_state.ann_and_cliff_rival_wedding_routing_state)
         return 0;

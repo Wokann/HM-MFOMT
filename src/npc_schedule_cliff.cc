@@ -16,7 +16,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
     u8 weekday = date.weekday;
     u32 spouse = save.npcs.GetSpouseCharacterId();
     if (spouse == ENTITY_CLIFF) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+        if (IsNpcScheduleDateListed(season, day)) {
             if (season == SEASON_FALL && day == DAY_13)
                 return 7;
             return 10;
@@ -31,13 +31,13 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
     }
     if (save.npcs.cliff.GetRivalEventCount() > 4) {
         if (save.event_state.told_cliff_about_grape_harvest_job) {
-            if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+            if (IsNpcScheduleDateListed(season, day))
                 return 4;
             if (weekday == DAY_OF_WEEK_SATURDAY)
                 return 3;
             return 2;
         }
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 4;
         return 1;
     }
@@ -45,7 +45,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
         || save.event_state.cliff_leaves_mineral_town_event_state == 1) {
         if (!save.event_state.told_cliff_about_grape_harvest_job)
             return 0;
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+        if (IsNpcScheduleDateListed(season, day)) {
             if ((spouse == 0 || spouse == ENTITY_CLIFF) && season == SEASON_FALL && day == DAY_13)
                 return 8;
             return 4;
@@ -65,7 +65,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
     }
     if (save.event_state.cliff_collapse_followup_event_state == 1)
         return 13;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+    if (IsNpcScheduleDateListed(season, day)) {
         if ((spouse == 0 || spouse == ENTITY_CLIFF) && season == SEASON_FALL && day == DAY_13)
             return 8;
         return 4;

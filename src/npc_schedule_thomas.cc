@@ -23,7 +23,7 @@ extern "C" u32 SelectThomasSchedule(GameStateSaveImage const * context)
             return 7;
         return 0;
     }
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 6;
     if (weekday == DAY_OF_WEEK_SATURDAY)
     {

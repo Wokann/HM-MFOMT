@@ -15,7 +15,7 @@ extern "C" u32 SelectRickSchedule(GameStateSaveImage const * context)
     u8 weekday = date.weekday;
     u32 spouse = save.npcs.GetSpouseCharacterId();
     if (spouse == ENTITY_RICK) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+        if (IsNpcScheduleDateListed(season, day)) {
             if (season == SEASON_FALL && day == DAY_13)
                 return 6;
             return 10;
@@ -33,7 +33,7 @@ extern "C" u32 SelectRickSchedule(GameStateSaveImage const * context)
         return 13;
     }
     if (save.npcs.rick.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 4;
         if (weekday == DAY_OF_WEEK_TUESDAY)
             return 3;
@@ -42,7 +42,7 @@ extern "C" u32 SelectRickSchedule(GameStateSaveImage const * context)
         return 2;
     }
     if (spouse != 0 && spouse != ENTITY_RICK) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 4;
         if (save.event_state.rick_and_karen_rival_wedding_routing_state)
             return 0;
@@ -52,7 +52,7 @@ extern "C" u32 SelectRickSchedule(GameStateSaveImage const * context)
             return 1;
         return 2;
     }
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+    if (IsNpcScheduleDateListed(season, day)) {
         if (season == SEASON_FALL && day == DAY_13)
             return 7;
         return 4;

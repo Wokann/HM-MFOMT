@@ -10,7 +10,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
     u8 season = date.season;
     u8 day = date.day;
     u8 weekday = date.weekday;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 3;
     if (save->event_state.elli_and_doctor_rival_wedding_routing_state)
         return 0;

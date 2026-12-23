@@ -16,7 +16,7 @@ extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
     u32 spouse = save.npcs.GetSpouseCharacterId();
     u32 count = save.npcs.gray.GetRivalEventCount();
     if (spouse == ENTITY_GRAY) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+        if (IsNpcScheduleDateListed(season, day)) {
             if (season == SEASON_FALL && day == DAY_13)
                 return 11;
             return 14;
@@ -28,7 +28,7 @@ extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
         return 16;
     }
     if (save.npcs.gray.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 9;
         if (weekday == DAY_OF_WEEK_THURSDAY) {
             if (save.clock.weather_today == WEATHER_RAIN || save.clock.weather_today == WEATHER_SNOW)
@@ -37,7 +37,7 @@ extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
         }
         return 5;
     }
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+    if (IsNpcScheduleDateListed(season, day)) {
         if (spouse != 0 && spouse != ENTITY_DOCTOR)
             return 8;
         if (season == SEASON_FALL && day == DAY_13)

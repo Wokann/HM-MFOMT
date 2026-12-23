@@ -15,7 +15,7 @@ extern "C" u32 SelectDougSchedule(GameStateSaveImage const * context)
     GameDayDate date(save.clock.calendar);
     season = date.season;
     day = date.day;
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 2;
     spouse = save.npcs.GetSpouseCharacterId();
     if (season == 2 && day == 5 && spouse != 25)

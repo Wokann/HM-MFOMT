@@ -13,7 +13,7 @@ extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
     if (child != nullptr) {
         if (child->GetAgeDays() <= 59)
             return 1;
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 3;
         return 2;
     }

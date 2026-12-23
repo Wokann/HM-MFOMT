@@ -15,7 +15,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
     u8 weekday = date.weekday;
     u32 spouse = save.npcs.GetSpouseCharacterId();
     if (spouse == ENTITY_DOCTOR) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+        if (IsNpcScheduleDateListed(season, day)) {
             if (season == SEASON_FALL && day == DAY_13)
                 return 2;
             return 5;
@@ -33,7 +33,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
     }
 
     if (save.npcs.doctor.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 6;
         if (weekday == DAY_OF_WEEK_WEDNESDAY) {
             if (save.clock.weather_today == WEATHER_SUNNY)
@@ -44,7 +44,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
             return 13;
         }
     } else if (spouse != 0 && spouse != ENTITY_DOCTOR) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 6;
         if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
             return 0;
@@ -55,7 +55,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
         }
         return 13;
     } else {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))) {
+        if (IsNpcScheduleDateListed(season, day)) {
             if (season == SEASON_FALL && day == DAY_13)
                 return 3;
             return 6;

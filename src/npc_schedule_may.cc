@@ -13,7 +13,7 @@ extern "C" u32 SelectMaySchedule(GameStateSaveImage const * context)
     season = date.season;
     day = date.day;
     weekday = date.weekday;
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 5;
     if (season == 2 && day == 30
         && save.event_state.pumpkin_festival_may_treat_visit_state != 2)

@@ -89,7 +89,6 @@ struct GameDayDate
     u8 weekday;
 };
 
-extern "C" u32 IsNpcScheduleDateListed(u32 season, u32 day);
-
+extern "C" bool IsNpcScheduleDateListed(u32 season, u32 day);
 
 #endif // NPC_SCHEDULE_HH

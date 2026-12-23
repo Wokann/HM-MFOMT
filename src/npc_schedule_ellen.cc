@@ -9,7 +9,7 @@ extern "C" u32 SelectEllenSchedule(GameStateSaveImage const * context)
     if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
         return 0;
     GameDayDate date(save.clock.calendar);
-    if ((u8)IsNpcScheduleDateListed(date.season, date.day))
+    if (IsNpcScheduleDateListed(date.season, date.day))
         return 2;
     return 1;
 }

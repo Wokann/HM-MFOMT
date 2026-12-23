@@ -15,7 +15,7 @@ extern "C" u32 SelectAnnaSchedule(GameStateSaveImage const * context)
     season = date.season;
     day = date.day;
     weekday = date.weekday;
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 5;
     if (weekday == 1)
     {

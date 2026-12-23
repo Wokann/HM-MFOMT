@@ -21,7 +21,7 @@ extern "C" u32 SelectCarterSchedule(GameStateSaveImage const * context)
     weekday = date.weekday;
     if (season == 2 && day == 3)
         return 9;
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 8;
     if (weekday == 1 || weekday == 3)
         return 1;

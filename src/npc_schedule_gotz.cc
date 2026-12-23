@@ -13,7 +13,7 @@ extern "C" u32 SelectGotzSchedule(GameStateSaveImage const * context)
     u8 season = date.season;
     u8 day = date.day;
     u8 weekday = date.weekday;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 5;
 
     u32 weather = save.clock.weather_today;

@@ -13,13 +13,13 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
     u8 day = date.day;
     u8 weekday = date.weekday;
     if (save.npcs.rick.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 9;
         if (weekday == DAY_OF_WEEK_SUNDAY)
             return 7;
         return 6;
     }
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 8;
     if (save.event_state.rick_and_karen_rival_wedding_routing_state)
         return 0;

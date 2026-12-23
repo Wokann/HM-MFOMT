@@ -19,7 +19,7 @@ extern "C" u32 SelectLilliaSchedule(GameStateSaveImage const * context)
     day = date.day;
     weekday = date.weekday;
 
-    if (IsNpcScheduleDateListed(season, day) << 0x18)
+    if (IsNpcScheduleDateListed(season, day))
         return 3;
 
     if (weekday == 0)

@@ -17,7 +17,7 @@ extern "C" u32 SelectSaibaraSchedule(GameStateSaveImage const * context)
     season = date.season;
     day = date.day;
     weekday = date.weekday;
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 4;
     saibara = &save.npcs.saibara;
     if (saibara->GetOrder() != 0 && !saibara->IsOrderComplete())

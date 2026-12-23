@@ -13,7 +13,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
     u8 day = date.day;
     u8 weekday = date.weekday;
     if (save.npcs.gray.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 8;
         if (weekday == DAY_OF_WEEK_THURSDAY) {
             if (save.clock.weather_today == WEATHER_RAIN || save.clock.weather_today == WEATHER_SNOW)
@@ -22,7 +22,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
         }
         return 4;
     }
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 7;
     if (save.event_state.mary_and_gray_rival_wedding_routing_state)
         return 0;

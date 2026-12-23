@@ -95,7 +95,7 @@ u8 const gNpcFestivalScheduleDates[] ALIGN(1) = {
     DATE_YEAR_END_GATHERING,
 };
 
-extern "C" u32 IsNpcScheduleDateListed(u32 season, u32 day)
+extern "C" bool IsNpcScheduleDateListed(u32 season, u32 day)
 {
     // The caller supplies a one-based day.
     u32 key = season * 30 - 1;
@@ -106,7 +106,6 @@ extern "C" u32 IsNpcScheduleDateListed(u32 season, u32 day)
     u8 const * found = std::lower_bound(first, end, key, UnsignedByteLess());
     return found != end && !(key < *found);
 }
-
 
 void Npc::InitializeSchedule(ScheduleInfo const & info, GameStateSaveImage const * context)
 {
