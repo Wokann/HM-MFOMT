@@ -12,6 +12,13 @@ enum MineKind
 enum MineSpecialFloor
 {
     MINE_UNDERGROUND_LAKE_FLOOR = 9,
+    MINE_BOTTOM_FLOOR = 255,
+};
+
+enum MineFloorInterval
+{
+    MINE_LARGE_FLOOR_INTERVAL = 5,
+    MINE_MEDIUM_FLOOR_INTERVAL = 3,
 };
 
 #endif // GUARD_CONSTANTS_MINES_H

@@ -2,7 +2,7 @@
 #define MINE_ITEM_CODES_H
 
 // Mine-local codes stored in cells and returned by the mine actions.
-// The actor dispatch uses the same integer constants in its Thumb jump table.
+// The player action handler dispatches these codes before granting an item.
 #define MINE_ITEM_NONE 0
 #define MINE_ITEM_DOWN_LADDER 1
 #define MINE_ITEM_MONEY 2

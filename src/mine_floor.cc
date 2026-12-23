@@ -280,7 +280,7 @@ u32 MineFloorState::GetSpringRockTableIndex(u32 floor) const
     case 202:
     case 222:
         result = SPRING_ROCK_ROW_GODDESS_JEWEL_FLOORS; break;
-    case 255: result = SPRING_ROCK_ROW_B255; break;
+    case MINE_BOTTOM_FLOOR: result = SPRING_ROCK_ROW_B255; break;
     default:
         result = floor;
         if (floor > 10) {
@@ -401,7 +401,7 @@ u32 MineFloorState::GetLakeBuriedItemTableIndex(u32 floor) const
             break;
 
         row = LAKE_BURIED_ROW_B255;
-        if (floor == 255)
+        if (floor == MINE_BOTTOM_FLOOR)
             break;
 
         row = LAKE_BURIED_ROW_B80_B254;
@@ -425,7 +425,7 @@ u32 MineFloorState::GetLakeRockTableIndex(u32 floor) const
 {
     switch (floor)
     {
-    case 255:
+    case MINE_BOTTOM_FLOOR:
         return LAKE_ROCK_ROW_B255;
     case 30:
     case 70:
@@ -775,7 +775,7 @@ u32 MineFloorState::ProcessItemCode(u32 code, GameStateSaveImage & game)
                     collection_blocked = true;
                 }
                 break;
-            case 255:
+            case MINE_BOTTOM_FLOOR:
                 if (found_kappa_jewel_b255 == false) {
                     found_kappa_jewel_b255 = true;
                 } else {

@@ -20,9 +20,9 @@ u32 SelectMapDataId(i32 map, u32 season, u32 house, u32 coop, u32 barn)
             return MAP_DATA_MINE_STARTING_FLOOR;
         if (floor == MINE_UNDERGROUND_LAKE_FLOOR && mine_kind == MINE_LAKE)
             return MAP_DATA_LAKE_MINE_UNDERGROUND_LAKE;
-        if (floor % 5 == 0)
+        if (floor % MINE_LARGE_FLOOR_INTERVAL == 0)
             return MAP_DATA_MINE_FLOOR_MULTIPLE_OF_FIVE;
-        if (floor % 3 == 0)
+        if (floor % MINE_MEDIUM_FLOOR_INTERVAL == 0)
             return MAP_DATA_MINE_FLOOR_MULTIPLE_OF_THREE;
         return MAP_DATA_MINE_STANDARD_FLOOR;
     }
