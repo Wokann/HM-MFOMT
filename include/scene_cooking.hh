@@ -179,7 +179,6 @@ enum CookingDialoguePhase {
 };
 
 enum {
-    COOKING_FADE_STEP = 0x889,
     COOKING_DURATION_FRAMES = 120,
 };
 

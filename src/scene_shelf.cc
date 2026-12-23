@@ -774,7 +774,7 @@ void ShelfSceneCore::Run()
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&this->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));
-    blend.Begin(0x889, 1, 1);
+    blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     bool finished = false;
     for (;;)
@@ -885,7 +885,7 @@ void ShelfSceneCore::Run()
                     else if (!blend.IsQueued())
                     {
                         finished = true;
-                        blend.End(0x889, 1, 1);
+                        blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         GetHardwareCommandList(&this->state)->Append(blend.object);
                     }
                 }

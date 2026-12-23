@@ -259,8 +259,8 @@ SceneTransitionOwner HorseRaceCore::Run()
         LoadHorseRaceTicketControls(this);
         {
             HardwareBlendObject & fade = *blend.object;
-            i16 step = 0x889;
-            fade.blend.Begin(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
     }
@@ -396,8 +396,8 @@ SceneTransitionOwner HorseRaceCore::Run()
         case 10:
             {
                 HardwareBlendObject & fade = *blend.object;
-                i16 step = 0x889;
-                fade.blend.End(step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&this->state)->Append(blend.object);
             ++phase;
@@ -437,8 +437,8 @@ SceneTransitionOwner HorseRaceCore::Run()
     music_0.Start(AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME);
     {
         HardwareBlendObject & fade = *blend.object;
-        i16 step = 0x889;
-        fade.blend.Begin(step, 1, 1);
+        i16 step = BLEND_STEP_NORMAL;
+        fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
     }
     GetHardwareCommandList(&this->state)->Append(blend.object);
     while (phase != 29)
@@ -555,8 +555,8 @@ SceneTransitionOwner HorseRaceCore::Run()
         case 27:
             {
                 HardwareBlendObject & fade = *blend.object;
-                i16 step = 0x889;
-                fade.blend.End(step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&this->state)->Append(blend.object);
             ++phase;
@@ -583,8 +583,8 @@ SceneTransitionOwner HorseRaceCore::Run()
     payout_remaining = runners[finishing_order[0]].ticket_count * runners[finishing_order[0]].odds;
     {
         HardwareBlendObject & fade = *blend.object;
-        i16 step = 0x889;
-        fade.blend.Begin(step, 1, 1);
+        i16 step = BLEND_STEP_NORMAL;
+        fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
     }
     GetHardwareCommandList(&this->state)->Append(blend.object);
     while (phase != 36)
@@ -663,8 +663,8 @@ SceneTransitionOwner HorseRaceCore::Run()
         case 34:
             {
                 HardwareBlendObject & fade = *blend.object;
-                i16 step = 0x889;
-                fade.blend.End(step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&this->state)->Append(blend.object);
             ++phase;

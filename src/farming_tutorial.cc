@@ -58,7 +58,7 @@ SceneTransitionOwner FarmingTutorialScene::Run()
             u32 const keys = GetHardwareCoreState(&state)->input.repeated;
             if ((keys & START_BUTTON) && !IsTutorialFading(screen_blend.Get())
                 && (!talk_window.Get() || (talk_window->GetState() != UI_WINDOW_OPENING && talk_window->GetState() != UI_WINDOW_CLOSING))) {
-                screen_blend->End(0x889, 1, 1);
+                screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                 script_state = 1;
             }
         }

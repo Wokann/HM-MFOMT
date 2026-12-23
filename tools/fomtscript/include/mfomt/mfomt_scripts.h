@@ -1107,7 +1107,7 @@ enum
     /* 0x0441 */ EventScript_1089_NPCEvent_Stu_DialogueAndGiftResponses,
     /* 0x0442 */ EventScript_1090_NPCEvent_Duke_DialogueAndGiftResponses,
     /* 0x0443 */ EventScript_1091_NPCEvent_Manna_DialogueAndGiftResponses,
-    /* 0x0444 */ EventScript_1092_NPCEvent_Van_DialogueAndGiftResponses,
+    /* BLEND_STEP_SLOW */ EventScript_1092_NPCEvent_Van_DialogueAndGiftResponses,
     /* 0x0445 */ EventScript_1093_NPCEvent_Harris_DialogueAndGiftResponses,
     /* 0x0446 */ EventScript_1094_NPCEvent_Carter_DialogueAndGiftResponses,
     /* 0x0447 */ EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses,

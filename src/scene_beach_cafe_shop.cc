@@ -139,7 +139,7 @@ void BeachCafeShopSceneCore::Run()
     BlendPointer * blend_slot = new (shared_slot) BlendPointer;
     // Form the pointer slot before assigning the blend object to it.
     *blend_slot = blend;
-    blend->Begin(SHOP_FADE_STEP, 1, 1);
+    blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(*blend_slot);
     bool closing = false;
     {
@@ -263,7 +263,7 @@ void BeachCafeShopSceneCore::Run()
                 if (this->dialog_state == UI_WINDOW_READY)
                 {
                     closing = true;
-                    active_blend->blend.End(SHOP_FADE_STEP, 1, 1);
+                    active_blend->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&this->state)->Append(active_blend);
                 }
                 break;

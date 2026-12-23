@@ -129,7 +129,7 @@ void InnShopSceneCore::Run()
     HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
     BlendPointer * owner = new (preview_storage) BlendPointer;
     *owner = fade;
-    BeginHardwareBlend(&fade->blend, SHOP_FADE_STEP, 1, 1);
+    BeginHardwareBlend(&fade->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(*owner);
 
     bool closing = false;
@@ -224,7 +224,7 @@ void InnShopSceneCore::Run()
             case INN_LEAVE:
                 if (dialog_state == UI_WINDOW_READY) {
                     closing = true;
-                    EndHardwareBlend(&active->blend, SHOP_FADE_STEP, 1, 1);
+                    EndHardwareBlend(&active->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(*active_slot);
                 }
                 break;

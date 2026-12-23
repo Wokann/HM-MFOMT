@@ -284,8 +284,8 @@ void CarpenterShopSceneCore::Run()
     }
 
     CarpenterShopSelection selection(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    i16 const fade_step = SHOP_FADE_STEP;
-    selection.fade.Begin(fade_step, 1, 1);
+    i16 const fade_step = BLEND_STEP_NORMAL;
+    selection.fade.Begin(fade_step, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(selection.fade.object);
 
     // Reuse the balance across the purchase and construction checks.
@@ -773,7 +773,7 @@ void CarpenterShopSceneCore::Run()
             if (dialog_state == UI_WINDOW_READY && !selection.fade.IsQueued()) {
                 phase = CARPENTER_SELECT_PRODUCT;
                 finished = true;
-                selection.fade.End(fade_step, 1, 1);
+                selection.fade.End(fade_step, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&state)->Append(selection.fade.object);
             }
             break;

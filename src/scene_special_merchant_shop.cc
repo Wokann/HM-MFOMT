@@ -141,7 +141,7 @@ void SpecialMerchantShopSceneCore::Run()
     UpdateDescription(catalog[selected_row]);
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    blend.Begin(SHOP_FADE_STEP, 1, 1);
+    blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(blend.object);
     u32 exiting = 0;
     SpecialMerchantShopCatalogEntry entry;
@@ -310,7 +310,7 @@ void SpecialMerchantShopSceneCore::Run()
             case SPECIAL_MERCHANT_LEAVE:
                 if (dialog_state == UI_WINDOW_READY && !blend.IsQueued()) {
                     exiting = 1;
-                    blend.End(SHOP_FADE_STEP, 1, 1);
+                    blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(blend.object);
                 }
                 break;

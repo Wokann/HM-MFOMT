@@ -210,8 +210,8 @@ SceneTransitionOwner FrisbeeCore::Run()
             dog_action_phase = FRISBEE_DOG_WAIT_FOR_THROW;
 
             HardwareBlendObject * effect = fade.object;
-            i16 step = 0x889;
-            effect->blend.Begin(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            effect->blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&state)->Append(fade.object);
             break;
         }
@@ -463,8 +463,8 @@ SceneTransitionOwner FrisbeeCore::Run()
 
         case FRISBEE_ROUND_CLOSE: {
             HardwareBlendObject * effect = fade.object;
-            i16 step = 0x889;
-            effect->blend.End(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            effect->blend.End(step, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&state)->Append(fade.object);
             round_phase++;
             break;

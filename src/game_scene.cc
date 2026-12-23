@@ -515,18 +515,18 @@ void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_
     GameSceneState * current = state;
     u32 mode, mosaic;
     switch (style) {
-    case SCREEN_FADE_STYLE_BLACK: mode = 2; mosaic = 0; break;
-    case SCREEN_FADE_STYLE_WHITE: mode = 1; mosaic = 0; break;
-    case SCREEN_FADE_STYLE_BLACK_MOSAIC: mode = 2; mosaic = 1; break;
-    case SCREEN_FADE_STYLE_WHITE_MOSAIC: mode = 1; mosaic = 1; break;
-    case SCREEN_FADE_STYLE_MOSAIC: mode = 0; mosaic = 1; break;
+    case SCREEN_FADE_STYLE_BLACK: mode = BLEND_MODE_DARKEN; mosaic = 0; break;
+    case SCREEN_FADE_STYLE_WHITE: mode = BLEND_MODE_LIGHTEN; mosaic = 0; break;
+    case SCREEN_FADE_STYLE_BLACK_MOSAIC: mode = BLEND_MODE_DARKEN; mosaic = 1; break;
+    case SCREEN_FADE_STYLE_WHITE_MOSAIC: mode = BLEND_MODE_LIGHTEN; mosaic = 1; break;
+    case SCREEN_FADE_STYLE_MOSAIC: mode = BLEND_MODE_NONE; mosaic = 1; break;
     default: return;
     }
     i16 step;
     switch (speed) {
-    case SCREEN_FADE_SPEED_FAST: step = 0x1112; break;
-    case SCREEN_FADE_SPEED_NORMAL: step = 0x0889; break;
-    case SCREEN_FADE_SPEED_SLOW: step = 0x0444; break;
+    case SCREEN_FADE_SPEED_FAST: step = BLEND_STEP_FAST; break;
+    case SCREEN_FADE_SPEED_NORMAL: step = BLEND_STEP_NORMAL; break;
+    case SCREEN_FADE_SPEED_SLOW: step = BLEND_STEP_SLOW; break;
     default: return;
     }
     // Start the original direction-specific controller and wait state.
@@ -534,7 +534,7 @@ void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_
         EndHardwareBlend(current->screen_blend.Get(), step, mode, mosaic);
         current->script_state = 0x12;
         current->world_display_hidden = 0;
-        current->fade_uses_black = mode == 2;
+        current->fade_uses_black = mode == BLEND_MODE_DARKEN;
     } else {
         // The third callable uses this same path but suppresses the hook.
         if (call_scene_hook != 0)
@@ -542,13 +542,13 @@ void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_
         BeginHardwareBlend(current->screen_blend.Get(), step, mode, mosaic);
         current->script_state = 0x13;
         current->world_display_hidden = fade_out;
-        current->fade_uses_black = mode == 2;
+        current->fade_uses_black = mode == BLEND_MODE_DARKEN;
         // Keep native halfword writes: these are the DISPCNT and BLDCNT
         // shadows, not an unrelated scene flag word or a 32-bit update.
         WriteHardwareDisplayHalfword(current->display.registers.control.dispcnt,
             ReadHardwareDisplayHalfword(current->display.registers.control.dispcnt)
                 | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
-        if (mode == 1)
+        if (mode == BLEND_MODE_LIGHTEN)
             WriteHardwareDisplayHalfword(current->display.registers.blend.control,
                 ReadHardwareDisplayHalfword(current->display.registers.blend.control) | BLDCNT_EFFECT_LIGHTEN);
         else

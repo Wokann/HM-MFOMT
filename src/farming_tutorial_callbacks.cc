@@ -1,4 +1,5 @@
 #pragma implementation "farming_tutorial.hh"
+#include "constants/display.h"
 #include "constants/entities.h"
 #include "mfomt_callables.h"
 #include "constants/maps.h"
@@ -272,24 +273,24 @@ inline int FarmingTutorialScene::OnCall(int id)
         u32 mosaic;
         // Invalid parameters yield without starting a fade. Keep the common exit local.
         switch (effect) {
-        case 0:
-            mode = 2;
+        case SCREEN_FADE_STYLE_BLACK:
+            mode = BLEND_MODE_DARKEN;
             mosaic = 0;
             break;
-        case 1:
-            mode = 1;
+        case SCREEN_FADE_STYLE_WHITE:
+            mode = BLEND_MODE_LIGHTEN;
             mosaic = 0;
             break;
-        case 2:
-            mode = 2;
+        case SCREEN_FADE_STYLE_BLACK_MOSAIC:
+            mode = BLEND_MODE_DARKEN;
             mosaic = 1;
             break;
-        case 3:
-            mode = 1;
+        case SCREEN_FADE_STYLE_WHITE_MOSAIC:
+            mode = BLEND_MODE_LIGHTEN;
             mosaic = 1;
             break;
-        case 4:
-            mode = 0;
+        case SCREEN_FADE_STYLE_MOSAIC:
+            mode = BLEND_MODE_NONE;
             mosaic = 1;
             break;
         default:
@@ -297,14 +298,14 @@ inline int FarmingTutorialScene::OnCall(int id)
         }
         i32 step;
         switch (speed) {
-        case 0:
-            step = 0x1112;
+        case SCREEN_FADE_SPEED_FAST:
+            step = BLEND_STEP_FAST;
             break;
-        case 1:
-            step = 0x889;
+        case SCREEN_FADE_SPEED_NORMAL:
+            step = BLEND_STEP_NORMAL;
             break;
-        case 2:
-            step = 0x444;
+        case SCREEN_FADE_SPEED_SLOW:
+            step = BLEND_STEP_SLOW;
             break;
         default:
             goto finish_fade_out;
@@ -312,7 +313,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         screen_blend->End(step, mode, mosaic);
         script_state = 5;
         world_hidden = 0;
-        fade_to_black = mode == 2;
+        fade_to_black = mode == BLEND_MODE_DARKEN;
     finish_fade_out:
         return SCRIPT_YIELD;
     }
@@ -325,24 +326,24 @@ inline int FarmingTutorialScene::OnCall(int id)
         u32 mosaic;
         // Invalid parameters yield without starting a fade. Keep the common exit local.
         switch (effect) {
-        case 0:
-            mode = 2;
+        case SCREEN_FADE_STYLE_BLACK:
+            mode = BLEND_MODE_DARKEN;
             mosaic = 0;
             break;
-        case 1:
-            mode = 1;
+        case SCREEN_FADE_STYLE_WHITE:
+            mode = BLEND_MODE_LIGHTEN;
             mosaic = 0;
             break;
-        case 2:
-            mode = 2;
+        case SCREEN_FADE_STYLE_BLACK_MOSAIC:
+            mode = BLEND_MODE_DARKEN;
             mosaic = 1;
             break;
-        case 3:
-            mode = 1;
+        case SCREEN_FADE_STYLE_WHITE_MOSAIC:
+            mode = BLEND_MODE_LIGHTEN;
             mosaic = 1;
             break;
-        case 4:
-            mode = 0;
+        case SCREEN_FADE_STYLE_MOSAIC:
+            mode = BLEND_MODE_NONE;
             mosaic = 1;
             break;
         default:
@@ -350,14 +351,14 @@ inline int FarmingTutorialScene::OnCall(int id)
         }
         i32 step;
         switch (speed) {
-        case 0:
-            step = 0x1112;
+        case SCREEN_FADE_SPEED_FAST:
+            step = BLEND_STEP_FAST;
             break;
-        case 1:
-            step = 0x889;
+        case SCREEN_FADE_SPEED_NORMAL:
+            step = BLEND_STEP_NORMAL;
             break;
-        case 2:
-            step = 0x444;
+        case SCREEN_FADE_SPEED_SLOW:
+            step = BLEND_STEP_SLOW;
             break;
         default:
             goto finish_fade_in;
@@ -365,13 +366,13 @@ inline int FarmingTutorialScene::OnCall(int id)
         screen_blend->Begin(step, mode, mosaic);
         script_state = 6;
         world_hidden = 0;
-        fade_to_black = mode == 2;
+        fade_to_black = mode == BLEND_MODE_DARKEN;
         {
             HardwareCoreState * const * hardware = &state;
             u16 * control = &GetHardwareDisplayState(hardware)->registers.control.dispcnt;
             *control = GetHardwareDisplayState(hardware)->registers.control.dispcnt
                 | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON;
-            if (mode == 1) {
+            if (mode == BLEND_MODE_LIGHTEN) {
                 u16 * blend = &GetHardwareDisplayState(hardware)->registers.blend.control;
                 *blend = GetHardwareDisplayState(hardware)->registers.blend.control
                     | BLDCNT_EFFECT_LIGHTEN;

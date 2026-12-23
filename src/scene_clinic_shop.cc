@@ -90,7 +90,7 @@ void ClinicShopSceneCore::Run()
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
     SmartPtr<HardwareBlendObject> fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    fade->Begin(SHOP_FADE_STEP, 1, 1);
+    fade->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(fade.Get());
     bool closing = false;
 
@@ -243,8 +243,8 @@ receipt:
                     if (!fade->IsLinked()) {
                         phase = CLINIC_BROWSE_MEDICINE;
                         closing = true;
-                        i16 step = SHOP_FADE_STEP;
-                        fade->blend.End(step, 1, 1);
+                        i16 step = BLEND_STEP_NORMAL;
+                        fade->blend.End(step, BLEND_MODE_LIGHTEN, 1);
                         GetHardwareCommandList(&state)->Append(fade.Get());
                     }
                 }

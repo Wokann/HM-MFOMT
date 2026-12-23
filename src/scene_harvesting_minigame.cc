@@ -67,7 +67,7 @@ SceneTransitionOwner HarvestSpriteHarvestingCore::Run()
     HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
-    blend.object->Begin(SPRITE_GAME_BLEND_STEP, 1, 1);
+    blend.object->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
@@ -97,8 +97,8 @@ SceneTransitionOwner HarvestSpriteHarvestingCore::Run()
     if (!blend.object->IsLinked()) {
         {
             HardwareBlendObject & fade = *blend.object;
-            i16 step = SPRITE_GAME_BLEND_STEP;
-            fade.blend.End(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
     }
@@ -466,7 +466,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 OpenUiWindow(core->ui_state.Get());
                 if (page == HARVESTING_LESSON_ASK_TO_REPEAT) {
                     if (!core->blend.IsQueued()) {
-                        core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1);
+                        core->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         GetHardwareCommandList(&core->state)->Append(core->blend.object);
                     }
                     while (core->blend.IsQueued()) {
@@ -474,8 +474,8 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                         DrawHarvestingMinigameFrame(core);
                     }
                     HardwareBlendObject * fade = core->blend.object;
-                    i16 step = SPRITE_GAME_BLEND_STEP;
-                    fade->Begin(step, 1, 1);
+                    i16 step = BLEND_STEP_NORMAL;
+                    fade->Begin(step, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&core->state)->Append(core->blend.object);
                 }
             }

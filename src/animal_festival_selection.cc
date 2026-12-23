@@ -551,7 +551,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         *reg = *flags;
     }
     blend_slot.object = new HardwareBlendObject(GetHardwareDisplayState(&core->state));
-    BeginHardwareBlend(&blend_slot.object->blend, 0x889, 1, 1);
+    BeginHardwareBlend(&blend_slot.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(blend_slot.object);
     leaving = false;
     for (;;) {
@@ -957,8 +957,8 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 core->result.animal_index = -1;
                 leaving = true;
                 HardwareBlendObject * fade = blend_slot.object;
-                i32 step = 0x889;
-                EndHardwareBlend(&fade->blend, step, 1, 1);
+                i32 step = BLEND_STEP_NORMAL;
+                EndHardwareBlend(&fade->blend, step, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&core->state)->Append(blend_slot.object);
             }
             break;
@@ -968,8 +968,8 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 core->result.animal_index = *(core->selected_row + core->animal_slots.slots);
                 leaving = true;
                 HardwareBlendObject * fade = blend_slot.object;
-                i32 step = 0x889;
-                EndHardwareBlend(&fade->blend, step, 1, 1);
+                i32 step = BLEND_STEP_NORMAL;
+                EndHardwareBlend(&fade->blend, step, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&core->state)->Append(blend_slot.object);
                 core->phase = FESTIVAL_SELECTION_FADING_OUT;
             }

@@ -262,38 +262,38 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         state->game_object->ResumeUpdates();
         state->time_window = new MapClockStatusHudWidget(0, 31, 0, 1);
         InitializeSceneClock(state, false);
-        state->screen_blend->Begin(0x889, 1, 1);
+        state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_FARM_STATUS_MENU:
         state->script_state = 1;
         ShowPauseMenu<4>(state);
-        state->screen_blend->Begin(0x889, 1, 1);
+        state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_RECORDS_MENU:
         state->script_state = 1;
         ShowPauseMenu<5>(state);
-        state->screen_blend->Begin(0x889, 1, 1);
+        state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_RUCKSACK_MENU:
         state->script_state = 1;
         ShowPauseMenu<1>(state);
-        state->screen_blend->Begin(0x889, 1, 1);
+        state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_CLOCK_MENU:
         state->script_state = 1;
         state->game_object->ResumeUpdates();
         ShowPauseMenu<0>(state);
-        state->screen_blend->Begin(0x889, 1, 1);
+        state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_TOWN_MAP_MENU:
         state->script_state = 1;
         ShowPauseMenu<2>(state);
-        state->screen_blend->Begin(0x889, 1, 1);
+        state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_FARM_MAP_MENU:
         state->script_state = 1;
         ShowPauseMenu<3>(state);
-        state->screen_blend->Begin(0x889, 1, 1);
+        state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::RESUME_HELP_MENU:
         state->script_state = 6;
@@ -301,7 +301,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         OpenUiWindowImmediately(state->talk_window.Get());
         OfferHelpTopics(state->talk_window.Get(), gText_HelpMenu_Crops, gText_HelpMenu_Animals,
             gText_HelpMenu_UsefulTips, gText_HelpMenu_Exit);
-        state->screen_blend->Begin(0x889, 1, 1);
+        state->screen_blend->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
         break;
     case Request::AFTER_FARM_INHERITANCE_FLASHBACK:
         {
@@ -492,17 +492,17 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     if (shoulders & (L_BUTTON >> 8)) {
                         if (pressed & START_BUTTON) {
                             state->script_state = 4;
-                            state->screen_blend->End(0x889, 1, 1);
+                            state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         } else if (pressed & SELECT_BUTTON) {
                             state->script_state = 5;
-                            state->screen_blend->End(0x889, 1, 1);
+                            state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         }
                     } else if (!state->save->scripted_npc_control && (pressed & START_BUTTON)) {
                         state->time_window->Close();
                         state->script_state = 7;
                     } else if (pressed & SELECT_BUTTON) {
                         state->script_state = 3;
-                        state->screen_blend->End(0x889, 1, 1);
+                        state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     }
                 }
             }
@@ -555,21 +555,21 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 } else {
                     switch (static_cast<i32>(state->talk_window->GetChoiceResult())) {
                     case 1: {
-                        state->screen_blend->End(0x889, 1, 1);
+                        state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         state->script_state = 11;
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new FarmingTutorialTransition(next, FARMING_TUTORIAL_CROPS);
                         break;
                     }
                     case 2: {
-                        state->screen_blend->End(0x889, 1, 1);
+                        state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         state->script_state = 11;
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new FarmingTutorialTransition(next, FARMING_TUTORIAL_ANIMALS);
                         break;
                     }
                     case 3: {
-                        state->screen_blend->End(0x889, 1, 1);
+                        state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         state->script_state = 11;
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_HELP_MENU);
                         state->pending_transition = new ReferencePageTransition(next, state->save, REFERENCE_PAGE_USEFUL_CONTROLS);
@@ -647,7 +647,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     }
                     if (!help) {
                         state->pause_menu_selector->DisableInput();
-                        state->screen_blend->End(0x889, 1, 1);
+                        state->screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         state->script_state = 9;
                     }
                 } else if (((pressed << 28) >> 31) + ((pressed << 30) >> 31)) {

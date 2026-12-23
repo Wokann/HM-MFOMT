@@ -429,8 +429,8 @@ i32 YodelRanchShopSceneCore::Run()
         GetHardwareDisplayState(&state)->SetBlendControl(control = BLDCNT_TGT1_ALL);
     }
     LivestockShopSelection selection(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    const i16 fade_step = SHOP_FADE_STEP;
-    selection.fade.Begin(fade_step, 1, 1);
+    const i16 fade_step = BLEND_STEP_NORMAL;
+    selection.fade.Begin(fade_step, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(selection.fade.object);
 
     bool leaving = false;
@@ -841,8 +841,8 @@ i32 YodelRanchShopSceneCore::Run()
                         naming_animal_kind = 0;
                         HardwareBlendObject * fade = selection.fade.object;
                         // Load the blend object before the fade step.
-                        u32 step = SHOP_FADE_STEP;
-                        fade->blend.End(step, 1, 1);
+                        u32 step = BLEND_STEP_NORMAL;
+                        fade->blend.End(step, BLEND_MODE_LIGHTEN, 1);
                         GetHardwareCommandList(&state)->Append(selection.fade.object);
                         phase = LIVESTOCK_START_NAMING;
                         naming_animal_index = slot;
@@ -856,8 +856,8 @@ i32 YodelRanchShopSceneCore::Run()
                         naming_animal_kind = 1;
                         HardwareBlendObject * fade = selection.fade.object;
                         // Load the blend object before the fade step.
-                        u32 step = SHOP_FADE_STEP;
-                        fade->blend.End(step, 1, 1);
+                        u32 step = BLEND_STEP_NORMAL;
+                        fade->blend.End(step, BLEND_MODE_LIGHTEN, 1);
                         GetHardwareCommandList(&state)->Append(selection.fade.object);
                         phase = LIVESTOCK_START_NAMING;
                         naming_animal_index = slot;
@@ -938,7 +938,7 @@ i32 YodelRanchShopSceneCore::Run()
             case LIVESTOCK_CLOSE:
                 if (dialog_state == UI_WINDOW_READY && !selection.fade.IsQueued()) {
                     leaving = true;
-                    selection.fade.End(fade_step, 1, 1);
+                    selection.fade.End(fade_step, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(selection.fade.object);
                 }
                 break;

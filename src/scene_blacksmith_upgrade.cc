@@ -261,7 +261,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    blend.Begin(SHOP_FADE_STEP, 1, 1);
+    blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(blend.object);
     i32 price = 0;
     u32 days = 0;
@@ -601,8 +601,8 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                             tool_id = (tool_id >> 3) * 8;
                         // Fetch the fade object before loading the step on the order path.
                         HardwareBlendObject * fade = blend.object;
-                        i16 step = SHOP_FADE_STEP;
-                        fade->blend.End(step, 1, 1);
+                        i16 step = BLEND_STEP_NORMAL;
+                        fade->blend.End(step, BLEND_MODE_LIGHTEN, 1);
                         GetHardwareCommandList(&state)->Append(blend.object);
                         phase = BLACKSMITH_UPGRADE_LEAVE_WITH_ORDER;
                     }
@@ -634,8 +634,8 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
         case BLACKSMITH_UPGRADE_LEAVE_WITHOUT_ORDER:
             if (ui_update_state == UI_WINDOW_READY && !blend.IsQueued()) {
                 finished = true;
-                i16 step = SHOP_FADE_STEP;
-                blend.End(step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                blend.End(step, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&state)->Append(blend.object);
             }
             break;

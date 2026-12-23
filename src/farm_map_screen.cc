@@ -28,7 +28,7 @@ void FarmMapScreenCore::FadeIn()
 {
     GetHardwareDisplayState(&this->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendObject blend(GetHardwareDisplayState(&this->state));
-    blend.blend.Begin(0x889, 1, 1);
+    blend.blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(&blend);
     while (blend.IsLinked()) {
         RenderMarkers();
@@ -40,7 +40,7 @@ void FarmMapScreenCore::FadeOut()
 {
     GetHardwareDisplayState(&this->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendObject blend(GetHardwareDisplayState(&this->state));
-    blend.blend.End(0x889, 1, 1);
+    blend.blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(&blend);
     while (blend.IsLinked()) {
         RenderMarkers();

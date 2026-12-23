@@ -302,7 +302,7 @@ i32 PoultryFarmShopSceneCore::Run()
     }
     PoultryShopOrder order(new HardwareBlendObject(GetHardwareDisplayState(&state)));
 
-    order.blend.Begin(SHOP_FADE_STEP, 1, 1);
+    order.blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(order.blend.object);
     bool closing = false;
     u32 available;
@@ -578,8 +578,8 @@ i32 PoultryFarmShopSceneCore::Run()
                     i32 result = save->farm.coop.InsertChicken(chicken);
                     HardwareBlendObject * fade = order.blend.object;
                     // Keep the fade receiver ahead of the step literal in the naming path.
-                    u32 step = SHOP_FADE_STEP;
-                    fade->blend.End(step, 1, 1);
+                    u32 step = BLEND_STEP_NORMAL;
+                    fade->blend.End(step, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(order.blend.object);
                     phase = POULTRY_START_NAMING;
                     naming_chicken_index = result;
@@ -651,7 +651,7 @@ i32 PoultryFarmShopSceneCore::Run()
             case POULTRY_CLOSE:
                 if (dialog_state == UI_WINDOW_READY && !order.blend.IsQueued()) {
                     closing = true;
-                    order.blend.End(SHOP_FADE_STEP, 1, 1);
+                    order.blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(order.blend.object);
                 }
                 break;

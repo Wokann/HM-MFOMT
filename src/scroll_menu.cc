@@ -126,7 +126,7 @@ void RunScrollMenu(ScrollMenu * menu)
 {
     GetHardwareDisplayState(&menu->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendObject blend(GetHardwareDisplayState(&menu->state));
-    blend.blend.Begin(0x889, 1, 1);
+    blend.blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&menu->state)->Append(&blend);
     u32 exiting = 0;
     i32 position = GetScrollMenuPosition(menu) << 4;
@@ -143,11 +143,11 @@ void RunScrollMenu(ScrollMenu * menu)
                 return;
             if (pressed & B_BUTTON) {
                 exiting = 1;
-                blend.blend.End(0x889, 1, 1);
+                blend.blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&menu->state)->Append(&blend);
             } else if (menu->allow_select_exit && (pressed & SELECT_BUTTON)) {
                 exiting = 1;
-                blend.blend.End(0x889, 1, 1);
+                blend.blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&menu->state)->Append(&blend);
             }
         }

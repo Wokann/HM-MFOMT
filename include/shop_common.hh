@@ -27,7 +27,6 @@ enum {
     SHOP_PRICE_COLUMN = 25,
     SHOP_PRICE_FIRST_TILE = 0xA0,
     SHOP_QUANTITY_SELECTOR_COLUMN = 5,
-    SHOP_FADE_STEP = 0x889,
 };
 
 struct GameStateSaveImage;

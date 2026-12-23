@@ -74,8 +74,8 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
     BuildBirthdayInputGlyphs(core);
     {
         HardwareBlendObject & fade = *blend.object;
-        i16 step = 0x889;
-        fade.blend.Begin(step, 1, 1);
+        i16 step = BLEND_STEP_NORMAL;
+        fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
     }
     GetHardwareCommandList(&core->state)->Append(blend.object);
 
@@ -133,8 +133,8 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
         case BIRTHDAY_INPUT_START_CLOSING:
             {
                 HardwareBlendObject & fade = *blend.object;
-                i16 step = 0x889;
-                fade.blend.End(step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&core->state)->Append(blend.object);
             ++core->step;

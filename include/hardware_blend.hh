@@ -5,6 +5,17 @@
 
 #include "rgb5_blend_weights.h"
 
+enum HardwareBlendMode {
+    BLEND_MODE_NONE = 0,
+    BLEND_MODE_LIGHTEN = 1,
+    BLEND_MODE_DARKEN = 2,
+};
+
+enum HardwareBlendStep {
+    BLEND_STEP_FAST = 0x1112,
+    BLEND_STEP_NORMAL = 0x0889,
+    BLEND_STEP_SLOW = 0x0444,
+};
 
 struct HardwareBlendState {
     // Null selects the hardware registers instead of a display-state shadow.
@@ -15,7 +26,7 @@ struct HardwareBlendState {
     u16 progress;
 #ifdef __cplusplus
     HardwareBlendState(HardwareDisplayState * value)
-        : display(value), step(0), mode(0), mosaic_enabled(0), progress(0) {}
+        : display(value), step(0), mode(BLEND_MODE_NONE), mosaic_enabled(0), progress(0) {}
 #endif
 };
 

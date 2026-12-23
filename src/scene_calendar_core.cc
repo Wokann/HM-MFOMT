@@ -103,7 +103,7 @@ SceneTransitionOwner CalendarSceneCore::Run()
     HardwareDisplayRegisterValue mask(BLDCNT_TGT1_ALL);
     display->SetBlendControl(mask);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    blend.object->blend.Begin(0x889, 1, 1);
+    blend.object->blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(blend.object);
     dialogue_phase = 2;
     phase = 0;
@@ -173,8 +173,8 @@ SceneTransitionOwner CalendarSceneCore::Run()
         case 3:
             {
                 HardwareBlendObject * active = blend.object;
-                i32 speed = 0x889;
-                active->blend.End(speed, 1, 1);
+                i32 speed = BLEND_STEP_NORMAL;
+                active->blend.End(speed, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&state)->Append(blend.object);
             phase = 4;

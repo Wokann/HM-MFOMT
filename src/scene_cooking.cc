@@ -192,7 +192,7 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    blend.Begin(COOKING_FADE_STEP, 1, 1);
+    blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
     DrawCookingRecipeListPage(core);
     bool finished = false;
@@ -261,8 +261,8 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
             break;
         case COOKING_BOOK_FADE_OUT: {
             HardwareBlendObject * command = blend.object;
-            i16 fade_step = COOKING_FADE_STEP;
-            EndHardwareBlend(&command->blend, fade_step, 1, 1);
+            i16 fade_step = BLEND_STEP_NORMAL;
+            EndHardwareBlend(&command->blend, fade_step, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&core->state)->Append(blend.object);
             phase = COOKING_BOOK_WAIT_FOR_EXIT;
             break;
@@ -391,8 +391,8 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
     HardwareBlendObject * effect = new HardwareBlendObject(GetHardwareDisplayState(&core->state));
     HardwareBlendOwner blend(effect);
     {
-        i16 step = COOKING_FADE_STEP;
-        BeginHardwareBlend(&effect->blend, step, 1, 1);
+        i16 step = BLEND_STEP_NORMAL;
+        BeginHardwareBlend(&effect->blend, step, BLEND_MODE_LIGHTEN, 1);
     }
     AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
     core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
@@ -436,8 +436,8 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
         case COOKING_STORED_FADE_OUT_FOR_COOKING:
             {
                 HardwareBlendObject * effect = blend.object;
-                i16 step = COOKING_FADE_STEP;
-                EndHardwareBlend(&effect->blend, step, 2, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                EndHardwareBlend(&effect->blend, step, BLEND_MODE_DARKEN, 1);
             }
             AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
             stage = COOKING_STORED_WAIT_FOR_FADE_OUT;
@@ -459,8 +459,8 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
                 draw_markers = false;
                 {
                     HardwareBlendObject * effect = blend.object;
-                    i16 step = COOKING_FADE_STEP;
-                    BeginHardwareBlend(&effect->blend, step, 2, 1);
+                    i16 step = BLEND_STEP_NORMAL;
+                    BeginHardwareBlend(&effect->blend, step, BLEND_MODE_DARKEN, 1);
                 }
                 AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
                 stage = COOKING_STORED_WAIT_FOR_REVEAL;
@@ -521,8 +521,8 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
             SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
             {
                 HardwareBlendObject * effect = blend.object;
-                i16 step = COOKING_FADE_STEP;
-                EndHardwareBlend(&effect->blend, step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                EndHardwareBlend(&effect->blend, step, BLEND_MODE_LIGHTEN, 1);
             }
             AppendCookingBlend(GetHardwareCommandList(&core->state), blend.object);
             stage = COOKING_STORED_WAIT_FOR_EXIT;
@@ -554,7 +554,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    blend.object->blend.Begin(COOKING_FADE_STEP, 1, 1);
+    blend.object->blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
     i32 column = 0;
     i32 row = 0;
@@ -725,8 +725,8 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
         }
         case COOKING_UTENSIL_FADE_OUT: {
             HardwareBlendObject * effect = blend.object;
-            i16 step = COOKING_FADE_STEP;
-            effect->blend.End(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            effect->blend.End(step, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&core->state)->Append(blend.object);
             state = COOKING_UTENSIL_WAIT_FOR_EXIT;
             break;
@@ -769,8 +769,8 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
     i32 last_selection = -1;
     core->cursor_y = 200;
     HardwareBlendObject * fade = blend.object;
-    i16 fade_step = COOKING_FADE_STEP;
-    fade->blend.Begin(fade_step, 1, 1);
+    i16 fade_step = BLEND_STEP_NORMAL;
+    fade->blend.Begin(fade_step, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
     core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
     bool finished = false;
@@ -1036,8 +1036,8 @@ clear_description:
             break;
         case COOKING_INGREDIENT_FADE_OUT: {
             HardwareBlendObject * closing = blend.object;
-            i16 step = COOKING_FADE_STEP;
-            closing->blend.End(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            closing->blend.End(step, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&core->state)->Append(blend.object);
             state = COOKING_INGREDIENT_WAIT_FOR_EXIT;
             break;
@@ -1269,7 +1269,7 @@ extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore * core)
         GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     }
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    blend.Begin(COOKING_FADE_STEP, 1, 1);
+    blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
     core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
 
@@ -1302,8 +1302,8 @@ extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore * core)
         case COOKING_PREVIEW_FADE_OUT:
             {
                 HardwareBlendObject * command = blend.object;
-                i16 step = COOKING_FADE_STEP;
-                EndHardwareBlend(&command->blend, step, 2, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                EndHardwareBlend(&command->blend, step, BLEND_MODE_DARKEN, 1);
             }
             GetHardwareCommandList(&core->state)->Append(blend.object);
             phase = COOKING_PREVIEW_WAIT_FOR_FADE_OUT;
@@ -1324,8 +1324,8 @@ extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore * core)
                 draw_markers = false;
                 {
                     HardwareBlendObject * command = blend.object;
-                    i16 step = COOKING_FADE_STEP;
-                    BeginHardwareBlend(&command->blend, step, 2, 1);
+                    i16 step = BLEND_STEP_NORMAL;
+                    BeginHardwareBlend(&command->blend, step, BLEND_MODE_DARKEN, 1);
                 }
                 GetHardwareCommandList(&core->state)->Append(blend.object);
                 phase = COOKING_PREVIEW_REVEAL_RESULT;
@@ -1348,8 +1348,8 @@ extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore * core)
         case COOKING_PREVIEW_HIDE_RESULT:
             {
                 HardwareBlendObject * command = blend.object;
-                i16 step = COOKING_FADE_STEP;
-                EndHardwareBlend(&command->blend, step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                EndHardwareBlend(&command->blend, step, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&core->state)->Append(blend.object);
             phase = COOKING_PREVIEW_WAIT_FOR_EXIT;
@@ -1580,7 +1580,7 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    blend.object->blend.Begin(COOKING_FADE_STEP, 1, 1);
+    blend.object->blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(blend.object);
     core->dialogue_phase = COOKING_DIALOGUE_CLOSED;
     bool finished = false;
@@ -1619,7 +1619,7 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
             break;
         case COOKING_COMPARE_FADE_OUT:
             SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
-            blend.object->blend.End(COOKING_FADE_STEP, 1, 1);
+            blend.object->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&core->state)->Append(blend.object);
             state = COOKING_COMPARE_WAIT_FOR_EXIT;
             break;

@@ -298,7 +298,7 @@ extern u16 const gWateringMinigameBgPalettes[];
 // This backward branch reloads the blend owner inside the wait.
 #define RESTART_WATERING_PREVIEW(core, lesson, next_frame, resume_frame) { \
     if (!core->blend.IsQueued()) { \
-        core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1); \
+        core->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1); \
         GetHardwareCommandList(&core->state)->Append(core->blend.object); \
     } \
     u32 fading_out; \
@@ -321,8 +321,8 @@ extern u16 const gWateringMinigameBgPalettes[];
             goto wait_out_##lesson; \
     } \
     HardwareBlendObject * fade_in = core->blend.object; \
-    i16 step = SPRITE_GAME_BLEND_STEP; \
-    fade_in->blend.Begin(step, 1, 1); \
+    i16 step = BLEND_STEP_NORMAL; \
+    fade_in->blend.Begin(step, BLEND_MODE_LIGHTEN, 1); \
     GetHardwareCommandList(&core->state)->Append(core->blend.object); \
     core->sprite_x = 120; \
     core->sprite_y = 81; \

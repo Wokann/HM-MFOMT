@@ -45,7 +45,7 @@ void GameCubeLinkUiCore::Run()
     WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
         REG_BASE + REG_OFFSET_BLDCNT, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));
-    blend.object->blend.Begin(0x889, 1, 1);
+    blend.object->blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     bool finished = false;
     do {
@@ -185,8 +185,8 @@ void GameCubeLinkUiCore::Run()
                 finished = true;
                 {
                     HardwareBlendObject & fade = *blend.object;
-                    i16 step = 0x889;
-                    fade.blend.End(step, 1, 1);
+                    i16 step = BLEND_STEP_NORMAL;
+                    fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
                 }
                 GetHardwareCommandList(&this->state)->Append(blend.object);
                 SetPhase(8);

@@ -64,7 +64,7 @@ SceneTransitionOwner RunNameInputCore(NewGameNameInputCore * core)
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
     HardwareBlendObject fade(GetHardwareDisplayState(&core->state));
-    fade.blend.Begin(0x889, 1, 1);
+    fade.blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(&fade);
     while (bool queued = (fade.previous_slot != nullptr))
         UpdateHardwareFrame(core);
@@ -80,7 +80,7 @@ SceneTransitionOwner RunNameInputCore(NewGameNameInputCore * core)
         UpdateNameInputConfirmation(core);
         UpdateHardwareFrame(core);
     }
-    fade.blend.End(0x889, 1, 1);
+    fade.blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     // Re-enqueue the same stack command for the exit blend.
     GetHardwareCommandList(&core->state)->Append(&fade);
     while (bool queued = (fade.previous_slot != nullptr))

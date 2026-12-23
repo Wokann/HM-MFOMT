@@ -195,8 +195,8 @@ void WonShopSceneCore::Run()
     }
     HardwareBlendOwner fade(new HardwareBlendObject(
         GetHardwareDisplayState(&state)));
-    const i16 fade_step = SHOP_FADE_STEP;
-    fade.Begin(fade_step, 1, 1);
+    const i16 fade_step = BLEND_STEP_NORMAL;
+    fade.Begin(fade_step, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(fade.object);
 
     bool leaving = false;
@@ -416,7 +416,7 @@ void WonShopSceneCore::Run()
                 if (dialog_state == UI_WINDOW_READY && !fade.IsQueued()) {
                     phase = WON_SHOP_PHASE_BROWSE;
                     leaving = true;
-                    fade.End(fade_step, 1, 1);
+                    fade.End(fade_step, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(fade.object);
                 }
                 break;

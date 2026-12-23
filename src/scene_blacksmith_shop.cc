@@ -293,8 +293,8 @@ u32 BlacksmithShopSceneCore::Run()
     HardwareDisplayRegisterValue control;
     GetHardwareDisplayState(&state)->SetBlendControl(control = BLDCNT_TGT1_ALL);
     HardwareBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    const i16 fade_step = SHOP_FADE_STEP;
-    fade.Begin(fade_step, 1, 1);
+    const i16 fade_step = BLEND_STEP_NORMAL;
+    fade.Begin(fade_step, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(fade.object);
 
     bool leaving = false;
@@ -510,7 +510,7 @@ u32 BlacksmithShopSceneCore::Run()
             open_upgrade_menu:
                 HardwareBlendObject * blend = fade.object;
                 i32 step = fade_step;
-                blend->blend.End(step, 1, 1);
+                blend->blend.End(step, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&state)->Append(fade.object);
                 phase = BLACKSMITH_OPEN_UPGRADE_MENU;
                 break;
@@ -593,7 +593,7 @@ u32 BlacksmithShopSceneCore::Run()
             case BLACKSMITH_CLOSE_SHOP:
                 if (dialog_state == UI_WINDOW_READY && !fade.object->IsLinked()) {
                     leaving = true;
-                    fade.End(fade_step, 1, 1);
+                    fade.End(fade_step, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(fade.object);
                 }
                 break;

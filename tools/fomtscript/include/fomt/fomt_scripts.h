@@ -1107,7 +1107,7 @@ enum
     /* 0x0441 */ EventScript_1089_FestivalEvent_SpringHorseRace_SpectatorDialogue_Doug,
     /* 0x0442 */ EventScript_1090_FestivalEvent_SpringHorseRace_SpectatorDialogue_Ann,
     /* 0x0443 */ EventScript_1091_FestivalEvent_SpringHorseRace_SpectatorDialogue_Thomas,
-    /* 0x0444 */ EventScript_1092_FestivalEvent_SpringHorseRace_SpectatorDialogue_Duke,
+    /* BLEND_STEP_SLOW */ EventScript_1092_FestivalEvent_SpringHorseRace_SpectatorDialogue_Duke,
     /* 0x0445 */ EventScript_1093_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna,
     /* 0x0446 */ EventScript_1094_FestivalEvent_SpringHorseRace_SpectatorDialogue_Harris,
     /* 0x0447 */ EventScript_1095_FestivalEvent_SpringHorseRace_SpectatorDialogue_Saibara,

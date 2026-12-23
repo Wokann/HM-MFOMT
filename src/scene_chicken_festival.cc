@@ -392,8 +392,8 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
         }
         if (!faded_in) {
             HardwareBlendObject * effect = blend.object;
-            i16 step = 0x889;
-            effect->blend.Begin(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            effect->blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&this->state)->Append(blend.object);
             faded_in = true;
         }
@@ -755,7 +755,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
             UpdateHardwareInput(&state);
             u32 keys = GetHardwareRepeatedKeys(&state);
             if (first_frame) {
-                fade->Begin(0x889, 1, 1);
+                fade->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&state)->Append(fade->object);
                 first_frame = false;
             }
@@ -768,7 +768,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
                 HardwareBlendOwner * exit_blend = &blend + (index - 1);
                 if (!exit_blend->IsQueued()) {
                     finishing = true;
-                    exit_blend->End(0x889, 1, 1);
+                    exit_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(exit_blend->object);
                 }
             }
@@ -1328,7 +1328,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
             case UI_WINDOW_HIDDEN:
                 if (message_step >= CHICKEN_RESULT_FINISHED) {
                     fading_out = true;
-                    blend.End(0x889, 1, 1);
+                    blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&this->state)->Append(blend.object);
                     if (slots[1].ring_boundary_result < 0) {
                         if (round_index < CHICKEN_ROUND_FINAL) {

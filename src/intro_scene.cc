@@ -172,7 +172,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
 
     HardwareBlendOwner owner(new HardwareBlendObject(
         GetHardwareDisplayState(&core->state)));
-    BeginHardwareBlend(&owner.object->blend, 0x889, 1, 0);
+    BeginHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 0);
     GetHardwareCommandList(&core->state)->Append(owner.object);
     core->startup_phase = 0;
     core->music_players[0].Start(AUDIO_UNUSED_SLOT_000);
@@ -198,7 +198,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
                 core->startup_hold_frames = 0;
             if (core->startup_hold_frames <= 0)
             {
-                EndHardwareBlend(&owner.object->blend, 0x889, 1, 0);
+                EndHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 0);
                 GetHardwareCommandList(&core->state)->Append(owner.object);
                 core->startup_phase = 2;
             }
@@ -234,7 +234,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendOwner owner(new HardwareBlendObject(
         GetHardwareDisplayState(&core->state)));
-    BeginHardwareBlend(&owner.object->blend, 0x889, 1, 0);
+    BeginHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 0);
     GetHardwareCommandList(&core->state)->Append(owner.object);
     core->music_players[0].Start(AUDIO_BGM_TITLE_SCREEN);
     core->sprite_matrix.pa = 0x400;
@@ -447,8 +447,8 @@ int RunIntroSceneSequence(IntroSceneCore * core)
         case 15:
         {
             HardwareBlendObject * object = owner.object;
-            i16 step = 0x889;
-            EndHardwareBlend(&object->blend, step, 1, 0);
+            i16 step = BLEND_STEP_NORMAL;
+            EndHardwareBlend(&object->blend, step, BLEND_MODE_LIGHTEN, 0);
             GetHardwareCommandList(&core->state)->Append(owner.object);
             core->startup_phase = 16;
             break;

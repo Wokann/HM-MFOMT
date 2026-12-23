@@ -30,7 +30,7 @@ void FadeInTownMap(TownMapUiCore * core)
 {
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
-    blend.blend.Begin(0x889, 1, 1);
+    blend.blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(&blend);
     while (blend.IsLinked()) {
         DrawTownMap(core);
@@ -42,7 +42,7 @@ void FadeOutTownMap(TownMapUiCore * core)
 {
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
-    blend.blend.End(0x889, 1, 1);
+    blend.blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(&blend);
     while (blend.IsLinked()) {
         DrawTownMap(core);

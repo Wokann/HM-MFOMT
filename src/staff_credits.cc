@@ -49,8 +49,8 @@ SceneTransitionOwner StaffCreditsCore::Run()
     music_player_0.Start(AUDIO_BGM_CREDITS);
     {
         HardwareBlendObject & fade = *blend.object;
-        i16 step = 0x889;
-        fade.blend.Begin(step, 1, 0);
+        i16 step = BLEND_STEP_NORMAL;
+        fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 0);
     }
     GetHardwareCommandList(&this->state)->Append(blend.object);
     i32 finished = 0;
@@ -107,8 +107,8 @@ SceneTransitionOwner StaffCreditsCore::Run()
         case 5:
             {
                 HardwareBlendObject & fade = *blend.object;
-                i16 step = 0x889;
-                fade.blend.End(step, 1, 0);
+                i16 step = BLEND_STEP_NORMAL;
+                fade.blend.End(step, BLEND_MODE_LIGHTEN, 0);
             }
             GetHardwareCommandList(&this->state)->Append(blend.object);
             phase = 6;

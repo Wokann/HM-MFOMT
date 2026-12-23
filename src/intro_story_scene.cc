@@ -29,7 +29,7 @@ IntroStorySceneCore::IntroStorySceneCore(GameStateSaveImage * saved)
 static inline void FadeInIntroStory(IntroStorySceneCore * core, HardwareBlendOwner const & blend, u32 mode)
 {
     HardwareBlendObject * fade = blend.object;
-    i16 step = STORY_FADE_STEP;
+    i16 step = BLEND_STEP_NORMAL;
     fade->blend.Begin(step, mode, 0);
     GetHardwareCommandList(&core->state)->Append(blend.object);
 }
@@ -38,7 +38,7 @@ static inline void FadeOutIntroStory(IntroStorySceneCore * core, HardwareBlendOw
     u32 mode, u32 mosaic)
 {
     HardwareBlendObject * fade = blend.object;
-    i16 step = STORY_FADE_STEP;
+    i16 step = BLEND_STEP_NORMAL;
     fade->blend.End(step, mode, mosaic);
     GetHardwareCommandList(&core->state)->Append(blend.object);
 }
@@ -55,7 +55,7 @@ SceneTransitionOwner RunIntroStorySceneCore(IntroStorySceneCore * core)
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
     InitializeIntroStoryGraphics(core);
     core->music_player_0.Start(AUDIO_BGM_CHILDHOOD);
-    FadeInIntroStory(core, blend, STORY_FADE_WHITE);
+    FadeInIntroStory(core, blend, BLEND_MODE_LIGHTEN);
     core->transition_phase = STORY_WAIT_FOR_FADE_IN;
 
     do {
@@ -64,7 +64,7 @@ SceneTransitionOwner RunIntroStorySceneCore(IntroStorySceneCore * core)
 
         switch (core->transition_phase) {
         case STORY_FADE_IN_FROM_BLACK:
-            FadeInIntroStory(core, blend, STORY_FADE_BLACK);
+            FadeInIntroStory(core, blend, BLEND_MODE_DARKEN);
             core->transition_phase = STORY_WAIT_FOR_FADE_IN;
             break;
         case STORY_WAIT_BEFORE_FADE_IN:
@@ -72,7 +72,7 @@ SceneTransitionOwner RunIntroStorySceneCore(IntroStorySceneCore * core)
                 core->transition_phase = STORY_FADE_IN_FROM_WHITE;
             break;
         case STORY_FADE_IN_FROM_WHITE:
-            FadeInIntroStory(core, blend, STORY_FADE_WHITE);
+            FadeInIntroStory(core, blend, BLEND_MODE_LIGHTEN);
             core->transition_phase = STORY_WAIT_FOR_FADE_IN;
             break;
         case STORY_WAIT_FOR_FADE_IN:
@@ -140,12 +140,12 @@ SceneTransitionOwner RunIntroStorySceneCore(IntroStorySceneCore * core)
             if (core->scene_step <= STORY_SCENE_LETTER_PROMISE) {
                 if (core->scene_step >= STORY_SCENE_CHILD_CALLS
                     && core->scene_step <= STORY_SCENE_OLD_MAN_FAREWELL)
-                    FadeOutIntroStory(core, blend, STORY_FADE_WHITE, 0);
+                    FadeOutIntroStory(core, blend, BLEND_MODE_LIGHTEN, 0);
                 else
-                    FadeOutIntroStory(core, blend, STORY_FADE_BLACK, 0);
+                    FadeOutIntroStory(core, blend, BLEND_MODE_DARKEN, 0);
                 core->transition_phase = STORY_PREPARE_PICTURE;
             } else {
-                FadeOutIntroStory(core, blend, STORY_FADE_WHITE, 1);
+                FadeOutIntroStory(core, blend, BLEND_MODE_LIGHTEN, 1);
                 core->transition_phase = STORY_WAIT_FOR_EXIT;
             }
             // Fall through so a completed fade can load the next picture this frame.

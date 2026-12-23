@@ -87,7 +87,7 @@ void WineryShopSceneCore::Run()
 
     HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
     BlendPointer * owner = new (storage) BlendPointer(fade);
-    fade->blend.Begin(SHOP_FADE_STEP, 1, 1);
+    fade->blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(*owner);
 
     bool exiting = false;
@@ -248,8 +248,8 @@ void WineryShopSceneCore::Run()
 
                     exiting = true;
                     // Load the fade step before preparing the two mode arguments.
-                    u32 step = SHOP_FADE_STEP;
-                    closing->blend.End(step, 1, 1);
+                    u32 step = BLEND_STEP_NORMAL;
+                    closing->blend.End(step, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(*slot);
                 }
                 break;

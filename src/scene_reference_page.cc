@@ -111,8 +111,8 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
             InitializeReferenceBookList(this);
             {
                 HardwareBlendObject & fade = *blend.object;
-                i16 step = 0x889;
-                fade.blend.Begin(step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&this->state)->Append(blend.object);
             bool leave_page = false;
@@ -195,8 +195,8 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
                 case LIST_FADE_OUT:
                     {
                         HardwareBlendObject & fade = *blend.object;
-                        i16 step = 0x889;
-                        fade.blend.End(step, 1, 1);
+                        i16 step = BLEND_STEP_NORMAL;
+                        fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
                     }
                     GetHardwareCommandList(&this->state)->Append(blend.object);
                     phase = LIST_WAIT_FADE_OUT;
@@ -224,8 +224,8 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
         InitializeReferenceArticle(this);
         {
             HardwareBlendObject & fade = *blend.object;
-            i16 step = 0x889;
-            fade.blend.Begin(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
         bool leave_article = false;
@@ -316,8 +316,8 @@ SceneTransitionOwner ReferencePageSceneCore::Run()
             case ARTICLE_FADE_OUT:
                 {
                     HardwareBlendObject & fade = *blend.object;
-                    i16 step = 0x889;
-                    fade.blend.End(step, 1, 1);
+                    i16 step = BLEND_STEP_NORMAL;
+                    fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
                 }
                 GetHardwareCommandList(&this->state)->Append(blend.object);
                 phase = ARTICLE_WAIT_FADE_OUT;

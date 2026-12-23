@@ -67,12 +67,12 @@ bool HardwareBlendController::Update()
     if (step != 0)
     {
         u16 progress = state->progress;
-        if (state->mode != 0)
+        if (state->mode != BLEND_MODE_NONE)
         {
             u32 effect = 0;
-            if (state->mode != 1)
+            if (state->mode != BLEND_MODE_LIGHTEN)
             {
-                if (state->mode == 2)
+                if (state->mode == BLEND_MODE_DARKEN)
                     effect = BLDCNT_EFFECT_DARKEN;
             }
             else

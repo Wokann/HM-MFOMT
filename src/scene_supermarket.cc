@@ -149,7 +149,7 @@ void SupermarketSceneCore::Run()
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
     SmartPtr<HardwareBlendObject> fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    fade->Begin(SHOP_FADE_STEP, 1, 1);
+    fade->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(fade.Get());
     bool closing = false;
 
@@ -309,8 +309,8 @@ void SupermarketSceneCore::Run()
         case SUPERMARKET_CONFIRM_SEED_SHOP_EXIT:
             if (dialog_state == UI_WINDOW_READY && !fade->IsLinked()) {
                 closing = true;
-                i16 step = SHOP_FADE_STEP;
-                fade->blend.End(step, 1, 1);
+                i16 step = BLEND_STEP_NORMAL;
+                fade->blend.End(step, BLEND_MODE_LIGHTEN, 1);
                 GetHardwareCommandList(&state)->Append(fade.Get());
             }
             break;
@@ -390,7 +390,7 @@ void SupermarketPurchaseSceneCore::Run()
         u8 aggregate_storage[0];
     } command;
     command.object = new HardwareBlendObject(GetHardwareDisplayState(&state));
-    command.object->blend.Begin(SHOP_FADE_STEP, 1, 1);
+    command.object->blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(command.object);
     bool closing = false;
 
@@ -505,7 +505,7 @@ deliver_food:
                 if (dialog_state == UI_WINDOW_READY) {
                     *current_phase = SUPERMARKET_FADE_OUT_FOOD_PURCHASE;
                     closing = true;
-                    fade->blend.End(SHOP_FADE_STEP, 1, 1);
+                    fade->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&state)->Append(fade);
                 }
                 break;
