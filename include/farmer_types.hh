@@ -65,7 +65,7 @@ struct Farmer
     bool owns_dog_ball : 1;
     u32 stamina : 8;
     u32 unk_44_0F : 8; /* fatigue? */
-    u32 unk_44_17 : 8;
+    u32 watering_can_water : 8;
     u32 step_count : 30;
     u32 unk_48_1D : 3;
     u32 consecutive_zero_fatigue_days : 7; // Raw fatigue is zero at the daily update.
@@ -89,7 +89,7 @@ EC unsigned int GetFarmerMaxStamina(Farmer const & self);
 EC unsigned int GetFarmerPowerBerryCount(Farmer const & self);
 EC bool HasFarmerMysticBerry(Farmer const & self);
 EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx);
-EC unsigned int func_0800E94C(Farmer const & self);
+EC unsigned int GetWateringCanWater(Farmer const & self);
 EC unsigned int GetFarmerConsecutiveZeroFatigueDays(Farmer const & self);
 EC unsigned int GetDeepestMineFloor(Farmer const & self);
 EC unsigned int func_0800E988(Farmer const & self);
@@ -110,8 +110,8 @@ EC unsigned int CycleFarmerItemBackward(Farmer & self);
 EC unsigned int CycleFarmerItemForward(Farmer & self);
 EC unsigned int CycleFarmerToolBackward(Farmer & self);
 EC unsigned int CycleFarmerToolForward(Farmer & self);
-EC void func_0800ED3C(Farmer & self, unsigned int arg_1);
-EC void func_0800ED54(Farmer & self, int arg_1);
+EC void SetWateringCanWater(Farmer & self, unsigned int amount);
+EC void ConsumeWateringCanWater(Farmer & self, int amount);
 EC bool func_0800EE2C(Farmer & self);
 EC void UpdateFarmerDailyCounters(Farmer & self);
 EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor);

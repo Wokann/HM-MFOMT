@@ -768,7 +768,7 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
 #endif
         while (*description)
             output.AppendByte(*description++);
-        FormatMenuDecimal(func_0800E94C(core->save->farmer), number, 3);
+        FormatMenuDecimal(GetWateringCanWater(core->save->farmer), number, 3);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
         ((output += gText_ToolStatus_RemainingSquaresPrefix) += number)
             += gText_ToolStatus_RemainingSquaresSuffix;
@@ -779,7 +779,7 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
     } else if ((id >= ITEM_TOOL_WATERING_CAN_COPPER && id <= ITEM_TOOL_WATERING_CAN_MYSTRILE)
         || id == ITEM_TOOL_WATERING_CAN_BLESSED || id == ITEM_TOOL_WATERING_CAN_MYTHIC) {
         char number[8];
-        FormatMenuDecimal(func_0800E94C(core->save->farmer), number, 3);
+        FormatMenuDecimal(GetWateringCanWater(core->save->farmer), number, 3);
         char const * const & description = tool.GetDesc();
         FixedStr<99> & text = (output += description);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)

@@ -863,7 +863,7 @@ Farmer::Farmer(Farmer const & other)
       owns_dog_ball(other.owns_dog_ball),
       stamina(other.stamina),
       unk_44_0F(other.unk_44_0F),
-      unk_44_17(other.unk_44_17),
+      watering_can_water(other.watering_can_water),
       step_count(other.step_count),
       unk_48_1D(other.unk_48_1D),
       consecutive_zero_fatigue_days(other.consecutive_zero_fatigue_days),

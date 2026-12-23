@@ -3128,7 +3128,7 @@ void PlayerActor::InitializeToolCharge()
             world->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_WATER_SPLASH);
             return;
         }
-        if (func_0800E94C(*farmer) != 0) {
+        if (GetWateringCanWater(*farmer) != 0) {
             tool_action_kind = PLAYER_TOOL_ACTION_WATERING_CAN;
         } else {
             tool_action_kind = PLAYER_TOOL_ACTION_NONE;
@@ -5677,12 +5677,12 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             this->action_state = 0;
             {
                 u32 capacity = this->GetMaxWateringCanCapacity();
-                ::func_0800ED3C(*this->farmer, capacity);
+                ::SetWateringCanWater(*this->farmer, capacity);
             }
         }
         break;
     case 26: {
-        if (::func_0800E94C(*this->farmer) == 0) {
+        if (::GetWateringCanWater(*this->farmer) == 0) {
             AwardPlayerToolExperience(*this, 4);
             this->action_state = 0;
             return;
@@ -5700,7 +5700,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                        (this->y_q16 >> 16) + water_offset.y * 16)))
                 != 0);
 
-        ::func_0800ED54(*this->farmer, 1);
+        ::ConsumeWateringCanWater(*this->farmer, 1);
         if (++this->tool_target.rectangle.row != this->tool_target.rectangle.rows)
             return;
         if (++this->tool_target.rectangle.column == this->tool_target.rectangle.columns) {

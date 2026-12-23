@@ -13,7 +13,7 @@ Farmer::Farmer(char const * player_name, GameDate const & birth_date)
       owns_dog_ball(0),
       stamina(150),
       unk_44_0F(0),
-      unk_44_17(0),
+      watering_can_water(0),
       step_count(0),
       unk_48_1D(0),
       consecutive_zero_fatigue_days(0),
@@ -202,9 +202,9 @@ bool Farmer::HasDogBall() const
     return owns_dog_ball;
 }
 
-EC unsigned int func_0800E94C(Farmer const & self)
+EC unsigned int GetWateringCanWater(Farmer const & self)
 {
-    return self.unk_44_17;
+    return self.watering_can_water;
 }
 
 u32 Farmer::GetStepCount() const
@@ -440,21 +440,21 @@ void Farmer::ClearDogBallOwnership()
     owns_dog_ball = false;
 }
 
-EC void func_0800ED3C(Farmer & self, unsigned int arg_1)
+EC void SetWateringCanWater(Farmer & self, unsigned int amount)
 {
-    self.unk_44_17 = arg_1;
+    self.watering_can_water = amount;
 }
 
-EC void func_0800ED54(Farmer & self, int arg_1)
+EC void ConsumeWateringCanWater(Farmer & self, int amount)
 {
-    int r2 = self.unk_44_17 - arg_1;
+    int remaining = self.watering_can_water - amount;
 
-    if (r2 < 0)
-        r2 = 0;
-    else if (r2 >= 0xFF)
-        r2 = 0xFF;
+    if (remaining < 0)
+        remaining = 0;
+    else if (remaining >= 0xFF)
+        remaining = 0xFF;
 
-    self.unk_44_17 = r2;
+    self.watering_can_water = remaining;
 }
 
 void Farmer::RecordPedometerStep()
