@@ -3,6 +3,27 @@
 
 #include "field.hh"
 
+enum {
+    FIELD_PLOT_TYPE_COUNT = FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT + 1,
+    FIELD_CROP_COUNT = FIELD_PLOT_PASTURE_GRASS + 1,
+    FIELD_GROWTH_DAY_COUNT = 21,
+    FIELD_NO_HARVEST_ITEM = 0xFF,
+};
+
+// Each growth stage has four variants for adjoining grass above and below.
+enum FieldGrassVariant {
+    FIELD_GRASS_GROWING_2 = 0,
+    FIELD_GRASS_GROWING_3 = 4,
+    FIELD_GRASS_MATURE = 8,
+    FIELD_GRASS_CUT = 12,
+};
+
+enum FieldGrassConnection {
+    FIELD_GRASS_JOIN_ABOVE = 1,
+    FIELD_GRASS_JOIN_BELOW = 2,
+    FIELD_GRASS_JOIN_BOTH = 3,
+};
+
 struct FieldPlotTypeDefinition
 {
     /* +00 */ FieldPlotRenderData const * render_variants;
@@ -27,10 +48,10 @@ struct FieldPlotWeatherRule
     u8 seed_loss_weight;
 };
 
-extern FieldPlotWeatherRule const gFieldPlotOrdinaryWeatherRules[4][2];
+extern FieldPlotWeatherRule const gFieldPlotOrdinaryWeatherRules[NUM_SEASONS][2];
 extern FieldPlotWeatherRule const gFieldPlotTyphoonRules;
 extern FieldPlotWeatherRule const gFieldPlotSnowstormRules;
-extern u32 const gFieldPlotGrowthStageTransitions[21][21];
-extern FieldPlotTypeDefinition const gFieldPlotTypeDefinitions[39];
+extern u32 const gFieldPlotGrowthStageTransitions[FIELD_CROP_COUNT][FIELD_GROWTH_DAY_COUNT];
+extern FieldPlotTypeDefinition const gFieldPlotTypeDefinitions[FIELD_PLOT_TYPE_COUNT];
 
 #endif // FIELD_DATA_HH

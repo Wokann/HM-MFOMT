@@ -455,7 +455,7 @@ RucksackItem FieldPlot::PickUpContents()
             break;
 
         case FIELD_STAGE_OBJECT:
-            if (gFieldPlotTypeDefinitions[contents_type].result_item_id != 0xFF)
+            if (gFieldPlotTypeDefinitions[contents_type].result_item_id != FIELD_NO_HARVEST_ITEM)
             {
                 contents_stage = FIELD_STAGE_EMPTY;
             }
@@ -468,7 +468,7 @@ RucksackItem FieldPlot::PickUpContents()
 
     fu16 id = gFieldPlotTypeDefinitions[GetContentsType()].result_item_id;
 
-    if (id == 0xFF)
+    if (id == FIELD_NO_HARVEST_ITEM)
         return RucksackItem();
 
     if (GetContentsType() < FIELD_PLOT_MOON_DROP)
@@ -1106,22 +1106,22 @@ FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, 
     }
     else if (static_cast<int>(contents_stage) == FIELD_STAGE_CUT_GRASS)
     {
-        variant_index = 0x0C;
+        variant_index = FIELD_GRASS_CUT;
     }
     else
     {
         switch (static_cast<int>(contents_stage))
         {
             case FIELD_STAGE_GROWING_2:
-                variant_index = 0;
+                variant_index = FIELD_GRASS_GROWING_2;
                 break;
 
             case FIELD_STAGE_GROWING_3:
-                variant_index = 4;
+                variant_index = FIELD_GRASS_GROWING_3;
                 break;
 
             case FIELD_STAGE_MATURE:
-                variant_index = 8;
+                variant_index = FIELD_GRASS_MATURE;
                 break;
         }
 
@@ -1135,7 +1135,7 @@ FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, 
                 static_cast<int>(above->contents_stage) == FIELD_STAGE_CUT_GRASS ||
                 static_cast<int>(above->contents_stage) < static_cast<int>(contents_stage)))
             {
-                variant_index = variant_index + 1;
+                variant_index += FIELD_GRASS_JOIN_ABOVE;
             }
         }
         else
@@ -1145,11 +1145,11 @@ FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, 
                 static_cast<int>(above->contents_stage) == FIELD_STAGE_CUT_GRASS ||
                 static_cast<int>(above->contents_stage) < static_cast<int>(contents_stage))
             {
-                variant_index = variant_index + 2;
+                variant_index += FIELD_GRASS_JOIN_BELOW;
             }
             else
             {
-                variant_index = variant_index + 3;
+                variant_index += FIELD_GRASS_JOIN_BOTH;
             }
         }
     }
