@@ -303,7 +303,7 @@ struct GameScene : AScene {
     void CloseDoor(i32 door_index);
     void RedrawRucksackShelfAfterPurchase();
     void RedrawBlueFeatherShelfAfterPurchase();
-    void func_08016C10();
+    void RefreshFarmhouseStocking();
     void CreateNewYearSunriseEffect();
     void PlayNewYearSunriseEffect();
     void DestroyNewYearSunriseEffect();

@@ -116,7 +116,7 @@ static inline ActorLocation InitialNpcLocation()
 
 NpcCollection::NpcCollection()
     : church_visit_count(0), church_visited_today(false), beach_cafe_orders(0), blacksmith_purchases(0),
-      average_friendship_bonus_stage(0), has_child(false), unk_03_2(0),
+      average_friendship_bonus_stage(0), has_child(false), zack_empty_bin_advice_cycle(0),
       wedding_date(),
       lillia(InitialNpcLocation()),
       rick(InitialNpcLocation()),
@@ -334,14 +334,14 @@ Child const * NpcCollection::GetChild() const
 
 #if defined(REGION_JP)
 
-u32 NpcCollection::GetUnk03_2() const
+u32 NpcCollection::GetZackEmptyBinAdviceCycle() const
 {
-    return unk_03_2;
+    return zack_empty_bin_advice_cycle;
 }
 
-void NpcCollection::SetUnk03_2(u32 value)
+void NpcCollection::SetZackEmptyBinAdviceCycle(u32 value)
 {
-    unk_03_2 = value;
+    zack_empty_bin_advice_cycle = value;
 }
 
 ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const
@@ -356,14 +356,14 @@ ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const
 
 #elif defined(REGION_US)
 
-u32 NpcCollection::GetUnk03_2() const
+u32 NpcCollection::GetZackEmptyBinAdviceCycle() const
 {
-    return unk_03_2;
+    return zack_empty_bin_advice_cycle;
 }
 
-void NpcCollection::SetUnk03_2(u32 value)
+void NpcCollection::SetZackEmptyBinAdviceCycle(u32 value)
 {
-    unk_03_2 = value;
+    zack_empty_bin_advice_cycle = value;
 }
 
 ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const

@@ -11,7 +11,7 @@ EC GameSceneWorldInstanceOwner CreateGameWorld(GameStateSaveImage * save, GameSc
         GameSceneWorldMapOwner(new GameSceneSavedMap(save)), update_audio));
 }
 
-EC IndexedResourceArchive * func_0801FBDC(GameSceneWorld & world)
+EC IndexedResourceArchive * GetWorldBeachHouseSpriteArchive(GameSceneWorld & world)
 {
     return &world.data.beach_house_sprite_archive;
 }
@@ -45,12 +45,12 @@ EC IndexedResourceArchive * GetWorldMapSpriteArchive(GameSceneWorld & world)
     return world.data.GetMapSpriteArchive();
 }
 
-EC IndexedResourceArchive * func_0801FC24(GameSceneWorld & world)
+EC IndexedResourceArchive * GetWorldRainArchive(GameSceneWorld & world)
 {
     return &world.data.rain_archive;
 }
 
-EC IndexedResourceArchive * func_0801FC30(GameSceneWorld & world)
+EC IndexedResourceArchive * GetWorldSnowArchive(GameSceneWorld & world)
 {
     return &world.data.snow_archive;
 }
@@ -90,12 +90,12 @@ EC void ClearWorldWeatherEffect(GameSceneWorld & world)
     world.weather_effect = nullptr;
 }
 
-EC GameSceneWorldMap * func_0801FC9C(GameSceneWorld & world)
+EC GameSceneWorldMap * GetWorldMapPointer(GameSceneWorld & world)
 {
     return world.data.map.value;
 }
 
-EC GameSceneWorldMap * func_0801FCA0(GameSceneWorld & world)
+EC GameSceneWorldMap * GetWorldMapPointer_2(GameSceneWorld & world)
 {
     return world.data.map.value;
 }

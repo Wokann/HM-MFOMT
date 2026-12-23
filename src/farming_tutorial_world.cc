@@ -291,12 +291,12 @@ extern "C" SmartPtr<FarmingTutorialWorldBase> CreateFarmingTutorialWorld()
     return SmartPtr<FarmingTutorialWorldBase>(new FarmingTutorialWorld(GameSceneWorldMapOwner(map)));
 }
 
-extern "C" GameSceneWorldMap * func_080AD774(FarmingTutorialWorld * world)
+extern "C" GameSceneWorldMap * GetTutorialWorldMapPointer(FarmingTutorialWorld * world)
 {
     return world->data.map.value;
 }
 
-extern "C" GameSceneWorldMap * func_080AD778(FarmingTutorialWorld * world)
+extern "C" GameSceneWorldMap * GetTutorialWorldMapPointer_2(FarmingTutorialWorld * world)
 {
     return world->data.map.value;
 }
@@ -410,7 +410,7 @@ void FarmingTutorialWorld::StartShipmentBoxDepositAnimation()
     StartWorldMapShipmentBoxAnimation(data.map.value);
 }
 
-extern "C" IndexedResourceArchive * func_080AD9DC(FarmingTutorialWorld * world)
+extern "C" IndexedResourceArchive * GetTutorialWorldBeachHouseSpriteArchive(FarmingTutorialWorld * world)
 {
     return &world->data.beach_house_sprite_archive;
 }
@@ -435,17 +435,17 @@ IndexedResourceArchive * FarmingTutorialWorld::GetNewYearSunriseArchive()
     return &data.new_year_sunrise_archive;
 }
 
-extern "C" IndexedResourceArchive * func_080ADA18(FarmingTutorialWorld * world)
+extern "C" IndexedResourceArchive * GetTutorialWorldMapSpriteArchive(FarmingTutorialWorld * world)
 {
     return &world->data.map_sprite_archive;
 }
 
-extern "C" IndexedResourceArchive * func_080ADA24(FarmingTutorialWorld * world)
+extern "C" IndexedResourceArchive * GetTutorialWorldRainArchive(FarmingTutorialWorld * world)
 {
     return &world->data.rain_archive;
 }
 
-extern "C" IndexedResourceArchive * func_080ADA30(FarmingTutorialWorld * world)
+extern "C" IndexedResourceArchive * GetTutorialWorldSnowArchive(FarmingTutorialWorld * world)
 {
     return &world->data.snow_archive;
 }

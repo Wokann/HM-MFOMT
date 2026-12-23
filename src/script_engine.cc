@@ -3424,7 +3424,7 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_STOCKING_ARTICLE_ID:
         return engine->save->farm.farm_house.GetStockingArticleId();
     case VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE:
-        return engine->save->npcs.GetUnk03_2();
+        return engine->save->npcs.GetZackEmptyBinAdviceCycle();
     case VAR_CHILD_AGE_DAYS: {
         Child * child = engine->save->npcs.GetChild();
         if (child == nullptr)
@@ -4901,15 +4901,15 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_HAS_STOCKING:
         save->farm.farm_house.AddStocking();
         if (scene != nullptr)
-            scene->func_08016C10();
+            scene->RefreshFarmhouseStocking();
         break;
     case VAR_STOCKING_ARTICLE_ID:
         save->farm.farm_house.SetStockingArticleId(value);
         if (scene != nullptr)
-            scene->func_08016C10();
+            scene->RefreshFarmhouseStocking();
         break;
     case VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE:
-        save->npcs.SetUnk03_2(value);
+        save->npcs.SetZackEmptyBinAdviceCycle(value);
         break;
     case VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT:
         save->event_state.spring_festival_horse_race_result = value;

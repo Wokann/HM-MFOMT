@@ -1902,7 +1902,7 @@ void GameScene::RedrawBlueFeatherShelfAfterPurchase()
     state->game_object->RedrawBlueFeatherShelfAfterPurchase();
 }
 
-void GameScene::func_08016C10()
+void GameScene::RefreshFarmhouseStocking()
 {
     state->game_object->RefreshFarmhouseStocking();
 }
