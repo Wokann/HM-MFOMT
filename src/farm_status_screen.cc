@@ -72,62 +72,54 @@ static inline FixedStr<22> FarmStatusTitle(GameStateSaveImage const & image)
     return title += gText_FarmStatus_OverviewTitle;
 }
 
+#if defined(REGION_JP)
+static char const * const sBirdUnit = gText_FarmStatus_CounterBirds;
+static char const * const sHeadUnit = gText_FarmStatus_CounterHeads;
+static char const * const sAnimalUnit = gText_FarmStatus_CounterAnimals;
+static char const * const sSheetUnit = gText_FarmStatus_CounterSheets;
+static char const * const sPieceUnit = gText_FarmStatus_CounterPieces;
+static char const * const sLumberUnit = gText_FarmStatus_CounterLongObjects;
+#elif defined(REGION_US)
+static char const * const sBirdUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sHeadUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sAnimalUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sSheetUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sPieceUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sLumberUnit = gText_FarmStatus_CountFieldPadding;
+#endif
+
 FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSaveImage * image)
     : ScrollMenuPage(owner, image, 64, FarmStatusTitle(*image))
 {
     ScrollState * view = scroll.Get();
 
-#if defined(REGION_JP)
-#define BIRD_UNIT gText_FarmStatus_CounterBirds
-#define HEAD_UNIT gText_FarmStatus_CounterHeads
-#define ANIMAL_UNIT gText_FarmStatus_CounterAnimals
-#define SHEET_UNIT gText_FarmStatus_CounterSheets
-#define PIECE_UNIT gText_FarmStatus_CounterPieces
-#define LUMBER_UNIT gText_FarmStatus_CounterLongObjects
-#elif defined(REGION_US)
-#define BIRD_UNIT gText_FarmStatus_CountFieldPadding
-#define HEAD_UNIT gText_FarmStatus_CountFieldPadding
-#define ANIMAL_UNIT gText_FarmStatus_CountFieldPadding
-#define SHEET_UNIT gText_FarmStatus_CountFieldPadding
-#define PIECE_UNIT gText_FarmStatus_CountFieldPadding
-#define LUMBER_UNIT gText_FarmStatus_CountFieldPadding
-#endif
-
     // Keep the first counter buffer separate from its tile index in agbcp.
     UiTextTileBuffer<2> & birds = bird_count_label;
     i32 bird_tile = 0x38;
-    birds.DrawLabel(BIRD_UNIT);
+    birds.DrawLabel(sBirdUnit);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), birds.TileData(),
         BG_VRAM_TILES[bird_tile], birds.TileBytes());
 
     i32 head_tile = 0x3C;
-    head_count_label.DrawLabel(HEAD_UNIT);
+    head_count_label.DrawLabel(sHeadUnit);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), head_count_label.TileData(),
         BG_VRAM_TILES[head_tile], head_count_label.TileBytes());
-    animal_count_label.DrawLabel(ANIMAL_UNIT);
+    animal_count_label.DrawLabel(sAnimalUnit);
     i32 animal_tile = 0x40;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), animal_count_label.TileData(),
         BG_VRAM_TILES[animal_tile], animal_count_label.TileBytes());
-    sheet_count_label.DrawLabel(SHEET_UNIT);
+    sheet_count_label.DrawLabel(sSheetUnit);
     i32 sheet_tile = 0x44;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), sheet_count_label.TileData(),
         BG_VRAM_TILES[sheet_tile], sheet_count_label.TileBytes());
-    piece_count_label.DrawLabel(PIECE_UNIT);
+    piece_count_label.DrawLabel(sPieceUnit);
     i32 piece_tile = 0x48;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), piece_count_label.TileData(),
         BG_VRAM_TILES[piece_tile], piece_count_label.TileBytes());
-    lumber_count_label.DrawLabel(LUMBER_UNIT);
+    lumber_count_label.DrawLabel(sLumberUnit);
     i32 lumber_tile = 0x4C;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), lumber_count_label.TileData(),
         BG_VRAM_TILES[lumber_tile], lumber_count_label.TileBytes());
-
-#undef BIRD_UNIT
-#undef HEAD_UNIT
-#undef ANIMAL_UNIT
-#undef SHEET_UNIT
-#undef PIECE_UNIT
-#undef LUMBER_UNIT
-
     gold_unit.DrawLabel(gText_FarmStatus_GoldUnit);
     i32 gold_tile = 0x50;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gold_unit.TileData(),
