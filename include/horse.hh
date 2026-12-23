@@ -15,6 +15,17 @@ struct HorseMovementState {
     u32 movement_high_byte : 8;
 };
 
+enum HorseBehavior {
+    HORSE_BEHAVIOR_IDLE,
+    HORSE_BEHAVIOR_WALK,
+    HORSE_BEHAVIOR_RUN,
+    HORSE_BEHAVIOR_STATIONARY_3,
+    HORSE_BEHAVIOR_SLEEP,
+    HORSE_BEHAVIOR_STATIONARY_5,
+    HORSE_BEHAVIOR_JUMP,
+    HORSE_BEHAVIOR_COUNT,
+};
+
 struct Horse : public Pet
 {
     enum { ADULT_AGE_DAYS = 120 };

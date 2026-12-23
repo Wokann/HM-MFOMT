@@ -14,6 +14,17 @@ struct BarnAnimalMovementState
     u8 movement_high_byte;
 };
 
+enum BarnAnimalBehavior {
+    BARN_ANIMAL_BEHAVIOR_IDLE,
+    BARN_ANIMAL_BEHAVIOR_WALK,
+    BARN_ANIMAL_BEHAVIOR_STATIONARY_2,
+    BARN_ANIMAL_BEHAVIOR_REST,
+    BARN_ANIMAL_BEHAVIOR_SLEEP,
+    BARN_ANIMAL_BEHAVIOR_STATIONARY_5,
+    BARN_ANIMAL_BEHAVIOR_RETREAT,
+    BARN_ANIMAL_BEHAVIOR_COUNT,
+};
+
 struct BarnAnimal : public Livestock
 {
     enum State

@@ -8,7 +8,7 @@ Chicken::Chicken(char const * name, ActorLocation const & location, u32 age, u32
 {
     state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
-    movement.behavior = 0;
+    movement.behavior = CHICKEN_BEHAVIOR_IDLE;
 }
 
 Chicken::Chicken(ActorLocation const & location, u32 age, u32 days_fed)
@@ -16,7 +16,7 @@ Chicken::Chicken(ActorLocation const & location, u32 age, u32 days_fed)
 {
     state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
-    movement.behavior = 0;
+    movement.behavior = CHICKEN_BEHAVIOR_IDLE;
 }
 
 u32 Chicken::GetGrowthStage() const

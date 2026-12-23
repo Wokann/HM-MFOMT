@@ -5,7 +5,7 @@ Horse::Horse(char const * name, ActorLocation const & location, u32 age)
 {
     state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
-    movement.behavior = 0;
+    movement.behavior = HORSE_BEHAVIOR_IDLE;
 }
 
 Horse::Horse(ActorLocation const & location, u32 age)
@@ -13,7 +13,7 @@ Horse::Horse(ActorLocation const & location, u32 age)
 {
     state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
-    movement.behavior = 0;
+    movement.behavior = HORSE_BEHAVIOR_IDLE;
 }
 
 u32 Horse::GetGrowthStage() const
@@ -44,5 +44,5 @@ void Horse::DayUpdate()
 
     state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
-    movement.behavior = 0;
+    movement.behavior = HORSE_BEHAVIOR_IDLE;
 }

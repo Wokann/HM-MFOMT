@@ -13,6 +13,15 @@ struct ChickenMovementState {
     u8 movement_high_byte;
 };
 
+enum ChickenBehavior {
+    CHICKEN_BEHAVIOR_IDLE,
+    CHICKEN_BEHAVIOR_WALK,
+    CHICKEN_BEHAVIOR_STATIONARY_2,
+    CHICKEN_BEHAVIOR_REST,
+    CHICKEN_BEHAVIOR_RETREAT,
+    CHICKEN_BEHAVIOR_COUNT,
+};
+
 struct Chicken : public Livestock
 {
     enum { ADULT_AGE_DAYS = 7 };

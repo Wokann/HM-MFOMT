@@ -8,7 +8,7 @@ BarnAnimal::BarnAnimal(char const * name, ActorLocation const & location, u32 ag
     days_pregnant_healthy = 0;
     state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
-    movement.behavior = 0;
+    movement.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
 }
 
 BarnAnimal::BarnAnimal(ActorLocation const & location, u32 age, u32 days_fed)
@@ -19,7 +19,7 @@ BarnAnimal::BarnAnimal(ActorLocation const & location, u32 age, u32 days_fed)
     days_pregnant_healthy = 0;
     state = STATE_MOVEMENT;
     movement.frames_remaining = 0;
-    movement.behavior = 0;
+    movement.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
 }
 
 bool BarnAnimal::IsPregnant() const

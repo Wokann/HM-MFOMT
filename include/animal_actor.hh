@@ -1,7 +1,10 @@
 #ifndef ANIMAL_ACTOR_HH
 #define ANIMAL_ACTOR_HH
 
+#include "barn_animal.hh"
+#include "chicken.hh"
 #include "dog.hh"
+#include "horse.hh"
 #include "entity_actor.hh"
 #include "livestock.hh"
 
@@ -9,14 +12,14 @@ extern char const gCppRuntimeError_AnimalData[];
 extern char const gText_AnimalDataFallbackNone[];
 extern ActorBehaviorTiming const gDogBehaviorTimings[2][2][DOG_BEHAVIOR_COUNT];
 extern u16 const gDogBehaviorAnimations[2][DOG_BEHAVIOR_COUNT];
-extern ActorBehaviorTiming const gHorseBehaviorTimings[2][2][7];
-extern u16 const gHorseBehaviorAnimations[2][7];
-extern ActorBehaviorTiming const gChickenBehaviorTimings[2][2][2][5];
-extern u16 const gChickenBehaviorAnimations[2][5];
-extern ActorBehaviorTiming const gCowBehaviorTimings[2][4][2][7];
-extern u16 const gCowBehaviorAnimations[4][7];
-extern ActorBehaviorTiming const gSheepBehaviorTimings[2][4][2][7];
-extern u16 const gSheepBehaviorAnimations[4][7];
+extern ActorBehaviorTiming const gHorseBehaviorTimings[2][2][HORSE_BEHAVIOR_COUNT];
+extern u16 const gHorseBehaviorAnimations[2][HORSE_BEHAVIOR_COUNT];
+extern ActorBehaviorTiming const gChickenBehaviorTimings[2][2][2][CHICKEN_BEHAVIOR_COUNT];
+extern u16 const gChickenBehaviorAnimations[2][CHICKEN_BEHAVIOR_COUNT];
+extern ActorBehaviorTiming const gCowBehaviorTimings[2][4][2][BARN_ANIMAL_BEHAVIOR_COUNT];
+extern u16 const gCowBehaviorAnimations[4][BARN_ANIMAL_BEHAVIOR_COUNT];
+extern ActorBehaviorTiming const gSheepBehaviorTimings[2][4][2][BARN_ANIMAL_BEHAVIOR_COUNT];
+extern u16 const gSheepBehaviorAnimations[4][BARN_ANIMAL_BEHAVIOR_COUNT];
 
 #pragma interface "animal_actor.hh"
 

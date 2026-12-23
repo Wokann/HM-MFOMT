@@ -30,14 +30,14 @@ static inline u32 GetBarnAnimalBehavior(BarnAnimal const & animal)
 {
     switch (static_cast<i32>(animal.state)) {
     default:
-        return 0;
+        return BARN_ANIMAL_BEHAVIOR_IDLE;
     case BarnAnimal::STATE_MOVEMENT:
         return animal.movement.behavior;
     case BarnAnimal::STATE_REACTION:
-        return animal.reaction.bits.retreat_frames ? 6 : 1;
+        return animal.reaction.bits.retreat_frames ? BARN_ANIMAL_BEHAVIOR_RETREAT : BARN_ANIMAL_BEHAVIOR_WALK;
     case BarnAnimal::STATE_APPROACH:
     case BarnAnimal::STATE_PUSHED:
-        return 1;
+        return BARN_ANIMAL_BEHAVIOR_WALK;
     }
 }
 
@@ -932,7 +932,7 @@ void HorseActor::PauseMovement(u32 frames)
 {
     HorseMovementState command;
     command.frames_remaining = frames;
-    command.behavior = 0;
+    command.behavior = HORSE_BEHAVIOR_IDLE;
     horse->SetMovementState(&command);
     SetBehavior(GetBehavior(), facing);
 }
@@ -989,7 +989,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                     jump_target_x = next_x;
                     jump_target_y = next_y;
                     jump_in_progress = true;
-                    SetBehavior(6, facing);
+                    SetBehavior(HORSE_BEHAVIOR_JUMP, facing);
                 }
             }
             switch (static_cast<i32>(saved->state)) {
@@ -1012,7 +1012,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                     u32 night = hour - 6 > 14;
                     u32 stage = saved->GetGrowthStage();
                     ActorBehaviorTiming const * table = gHorseBehaviorTimings[night][stage];
-                    u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
+                    u32 behavior = SelectActorBehaviorTimingIndex(table, HORSE_BEHAVIOR_COUNT);
                     ActorBehaviorTiming const & timing = table[behavior];
                     remaining = timing.SelectDuration(60);
                     u32 direction = facing;
@@ -1044,7 +1044,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                                 && abs(approach.last_target_y - y) < 16)) {
                                 u32 direction = GetFacing();
                                 direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
-                                SetBehavior(2, direction);
+                                SetBehavior(HORSE_BEHAVIOR_RUN, direction);
                                 retarget = RandomBelow(30) + 1;
                                 approach.last_target_x = target_x;
                                 approach.last_target_y = target_y;
@@ -1057,7 +1057,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                 }
                 HorseMovementState movement;
                 movement.frames_remaining = 180;
-                movement.behavior = 0;
+                movement.behavior = HORSE_BEHAVIOR_IDLE;
                 saved->SetMovementState(&movement);
                 SetBehavior(GetBehavior(), facing);
                 break;
@@ -1083,7 +1083,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                 else {
                     HorseMovementState next;
                     next.frames_remaining = 180;
-                    next.behavior = 0;
+                    next.behavior = HORSE_BEHAVIOR_IDLE;
                     saved->SetMovementState(&next);
                     SetBehavior(GetBehavior(), facing);
                 }
@@ -1123,7 +1123,7 @@ void HorseActor::BeginRiding()
     if (growth == ANIMAL_PET_GROWTH_STAGE_ADULT) {
         HorseMovementState command;
         command.frames_remaining = 120;
-        command.behavior = 0;
+        command.behavior = HORSE_BEHAVIOR_IDLE;
         horse->SetMovementState(&command);
         SetBehavior(GetBehavior(), facing);
         rider_mounted = true;
@@ -1136,7 +1136,7 @@ void HorseActor::EndRiding()
     rider_mounted = 0;
     HorseMovementState command;
     command.frames_remaining = 120;
-    command.behavior = 0;
+    command.behavior = HORSE_BEHAVIOR_IDLE;
     horse->SetMovementState(&command);
     SetBehavior(GetBehavior(), facing);
 }
@@ -1150,16 +1150,16 @@ i32 HorseActor::GetBehaviorMoveSpeed(u32 behavior) const
 {
     switch (behavior) {
     default:
-    case 0:
-    case 3:
-    case 4:
-    case 5:
+    case HORSE_BEHAVIOR_IDLE:
+    case HORSE_BEHAVIOR_STATIONARY_3:
+    case HORSE_BEHAVIOR_SLEEP:
+    case HORSE_BEHAVIOR_STATIONARY_5:
         return 0;
-    case 1:
+    case HORSE_BEHAVIOR_WALK:
         return 0x8000;
-    case 2:
+    case HORSE_BEHAVIOR_RUN:
         return 0x10000;
-    case 6: {
+    case HORSE_BEHAVIOR_JUMP: {
         Box const & box = GetBox();
         i32 distance = 16;
         switch (static_cast<i32>(facing)) {
@@ -1181,15 +1181,15 @@ i32 HorseActor::GetBehaviorMoveSpeed(u32 behavior) const
 
 void HorseActor::SetBehavior(u32 behavior, u32 direction)
 {
-    if (behavior != 6 && jump_in_progress)
-        behavior = 6;
+    if (behavior != HORSE_BEHAVIOR_JUMP && jump_in_progress)
+        behavior = HORSE_BEHAVIOR_JUMP;
     SetAnimIfChanged(GetBehaviorAnimation(behavior));
     SetFacingIfChanged(direction);
     SetMovementSpeed(GetBehaviorMoveSpeed(behavior));
     if (behavior != last_behavior && !rider_mounted) {
         i32 effect = -1;
-        if (behavior == 4)
-            effect = 8;
+        if (behavior == HORSE_BEHAVIOR_SLEEP)
+            effect = ENTITY_EMOTE_SLEEP;
         if (effect >= 0)
             StartActorSpriteEffect(*this, effect, true);
         else
@@ -1202,13 +1202,13 @@ u32 HorseActor::GetBehavior() const
 {
     switch (static_cast<i32>(horse->state)) {
     default:
-        return 0;
+        return HORSE_BEHAVIOR_IDLE;
     case Horse::STATE_MOVEMENT:
         return horse->movement.behavior;
     case Horse::STATE_APPROACH:
-        return 2;
+        return HORSE_BEHAVIOR_RUN;
     case Horse::STATE_PUSHED:
-        return 1;
+        return HORSE_BEHAVIOR_WALK;
     }
 }
 
@@ -1217,7 +1217,7 @@ void HorseActor::StopBeingPushed()
     if (horse->state == Horse::STATE_PUSHED) {
         HorseMovementState command;
         command.frames_remaining = 180;
-        command.behavior = 0;
+        command.behavior = HORSE_BEHAVIOR_IDLE;
         horse->SetMovementState(&command);
         if (!jump_in_progress)
             SetBehavior(GetBehavior(), facing);
@@ -1313,8 +1313,8 @@ EntityVisualController * HorseActor::CreateVisualController()
 {
     HorseSpriteController * controller = new HorseSpriteController(this, horse->GetGrowthStage());
     EntityVisualController * visual = controller;
-    if (last_behavior == 4)
-        StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+    if (last_behavior == HORSE_BEHAVIOR_SLEEP)
+        StartEntitySpriteEffect(controller, ENTITY_EMOTE_SLEEP, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return visual;
 }
 
@@ -1335,7 +1335,7 @@ void ChickenActor::PauseMovement(u32 frames)
 {
     ChickenMovementState command;
     command.frames_remaining = frames;
-    command.behavior = 0;
+    command.behavior = CHICKEN_BEHAVIOR_IDLE;
     livestock->SetMovementState(&command);
     SetBehavior(GetBehavior(), facing);
 }
@@ -1402,7 +1402,7 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
             u32 night = hour - 6 > 14;
             u32 growth = saved->GetGrowthStage();
             ActorBehaviorTiming const * table = gChickenBehaviorTimings[night][growth][saved->IsSick()];
-            u32 behavior = SelectActorBehaviorTimingIndex(table, 5);
+            u32 behavior = SelectActorBehaviorTimingIndex(table, CHICKEN_BEHAVIOR_COUNT);
             ActorBehaviorTiming const & timing = table[behavior];
             remaining = timing.SelectDuration(60);
             u32 direction = facing;
@@ -1435,7 +1435,7 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
                     i32 y = GetQ16Y() >> 16;
                     i32 target_x = target->GetQ16X() >> 16;
                     i32 target_y = target->GetQ16Y() >> 16;
-                    u32 behavior = retreat ? 4 : 1;
+                    u32 behavior = retreat ? CHICKEN_BEHAVIOR_RETREAT : CHICKEN_BEHAVIOR_WALK;
                     u32 direction = GetFacing();
                     direction = SelectRetreatFacing(x, y, target_x, target_y, bounds, direction);
                     SetBehavior(behavior, direction);
@@ -1449,7 +1449,7 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
         }
         ChickenMovementState command;
         command.frames_remaining = 180;
-        command.behavior = 0;
+        command.behavior = CHICKEN_BEHAVIOR_IDLE;
         saved->SetMovementState(&command);
         SetBehavior(GetBehavior(), facing);
         break;
@@ -1465,11 +1465,12 @@ void ChickenActor::SetBehavior(u32 behavior, u32 direction)
     SetMovementSpeed(GetBehaviorMoveSpeed(behavior));
     if (behavior != last_behavior) {
         i32 effect = -1;
-        u32 sleeping_behavior = livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK ? 0 : 3;
+        u32 sleeping_behavior = livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK
+            ? CHICKEN_BEHAVIOR_IDLE : CHICKEN_BEHAVIOR_REST;
         if (behavior == sleeping_behavior) {
             u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
             if (hour < 6 || hour > 20)
-                effect = 8;
+                effect = ENTITY_EMOTE_SLEEP;
         }
         if (effect >= 0)
             StartActorSpriteEffect(*this, effect, true);
@@ -1485,10 +1486,10 @@ u32 ChickenActor::GetBehavior() const
     case Chicken::STATE_MOVEMENT:
         return livestock->movement.behavior;
     case Chicken::STATE_REACTION: {
-        return (livestock->movement.behavior & 0x7F) ? 4 : 1;
+        return (livestock->movement.behavior & 0x7F) ? CHICKEN_BEHAVIOR_RETREAT : CHICKEN_BEHAVIOR_WALK;
     }
     default:
-        return 0;
+        return CHICKEN_BEHAVIOR_IDLE;
     }
 }
 
@@ -1500,7 +1501,7 @@ u32 ChickenActor::GetBehaviorAnimation(u32 behavior) const
 i32 ChickenActor::GetBehaviorMoveSpeed(u32 behavior) const
 {
     switch (behavior) {
-    case 1:
+    case CHICKEN_BEHAVIOR_WALK:
         return 0x8000;
     default:
         return 0;
@@ -1589,11 +1590,12 @@ EntityVisualController * ChickenActor::CreateVisualController()
     u32 growth = livestock->GetGrowthStage();
     EntitySpriteController * controller = new EntitySpriteController(this, 2, 9,
         GetChickenAuxRenderProfile(growth), GetChickenEffectOffsetKind(growth), 0, false);
-    u32 sleeping_behavior = livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK ? 0 : 3;
+    u32 sleeping_behavior = livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK
+        ? CHICKEN_BEHAVIOR_IDLE : CHICKEN_BEHAVIOR_REST;
     if (last_behavior == sleeping_behavior) {
         u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
         if (hour < 6 || hour > 20) {
-            StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+            StartEntitySpriteEffect(controller, ENTITY_EMOTE_SLEEP, ENTITY_SPRITE_EFFECT_PERSISTENT);
         }
     }
     return controller;
@@ -1616,7 +1618,7 @@ void CowActor::PauseMovement(u32 frames)
 {
     BarnAnimalMovementState command;
     command.frames_remaining = frames;
-    command.behavior = 0;
+    command.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
     livestock->SetMovementState(&command);
     SetBehavior(GetBehavior(), facing);
 }
@@ -1670,10 +1672,10 @@ void CowActor::Update(EntityUpdateContext const & context)
         } else if (IsAnimationComplete()) {
             u32 hour = world.GetClock()->calendar.time.clock_hour;
             u32 night = hour - 6 > 14;
-            ActorBehaviorTiming const (*profile)[2][7] = gCowBehaviorTimings[night];
+            ActorBehaviorTiming const (*profile)[2][BARN_ANIMAL_BEHAVIOR_COUNT] = gCowBehaviorTimings[night];
             i32 sick = saved->IsSick();
             ActorBehaviorTiming const * table = profile[saved->IsPregnant() ? 3 : saved->GetGrowthStage()][sick];
-            u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
+            u32 behavior = SelectActorBehaviorTimingIndex(table, BARN_ANIMAL_BEHAVIOR_COUNT);
             ActorBehaviorTiming const & timing = table[behavior];
             remaining = timing.SelectDuration(60);
             u32 direction = facing;
@@ -1706,7 +1708,7 @@ void CowActor::Update(EntityUpdateContext const & context)
                     i32 y = (GetQ16Y() >> 16);
                     i32 target_x = (target->GetQ16X() >> 16);
                     i32 target_y = (target->GetQ16Y() >> 16);
-                    u32 behavior = retreat ? 6 : 1;
+                    u32 behavior = retreat ? BARN_ANIMAL_BEHAVIOR_RETREAT : BARN_ANIMAL_BEHAVIOR_WALK;
                     u32 direction = GetFacing();
                     direction = SelectRetreatFacing(x, y, target_x, target_y, bounds, direction);
                     SetBehavior(behavior, direction);
@@ -1720,7 +1722,7 @@ void CowActor::Update(EntityUpdateContext const & context)
         }
         BarnAnimalMovementState movement;
         movement.frames_remaining = 180;
-        movement.behavior = 0;
+        movement.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
         saved->SetMovementState(&movement);
         SetBehavior(GetBehavior(), facing);
         break;
@@ -1743,7 +1745,7 @@ void CowActor::Update(EntityUpdateContext const & context)
                     && abs(approach.last_target_y - y) < 16)) {
                     u32 direction = GetFacing();
                     direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
-                    SetBehavior(1, direction);
+                    SetBehavior(BARN_ANIMAL_BEHAVIOR_WALK, direction);
                     retarget = RandomBelow(30) + 1;
                     approach.last_target_x = target_x;
                     approach.last_target_y = target_y;
@@ -1755,7 +1757,7 @@ void CowActor::Update(EntityUpdateContext const & context)
         }
         BarnAnimalMovementState movement;
         movement.frames_remaining = 180;
-        movement.behavior = 0;
+        movement.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
         saved->SetMovementState(&movement);
         SetBehavior(GetBehavior(), facing);
         break;
@@ -1785,7 +1787,7 @@ void CowActor::Update(EntityUpdateContext const & context)
         else {
             BarnAnimalMovementState next;
             next.frames_remaining = 180;
-            next.behavior = 0;
+            next.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
             saved->SetMovementState(&next);
             SetBehavior(GetBehavior(), facing);
         }
@@ -1803,8 +1805,8 @@ void CowActor::SetBehavior(u32 behavior, u32 direction)
     SetMovementSpeed(GetBehaviorMoveSpeed(behavior));
     if (behavior != last_behavior) {
         i32 effect = -1;
-        if (behavior == 4)
-            effect = 8;
+        if (behavior == BARN_ANIMAL_BEHAVIOR_SLEEP)
+            effect = ENTITY_EMOTE_SLEEP;
         if (effect >= 0)
             StartActorSpriteEffect(*this, effect, true);
         else
@@ -1829,7 +1831,7 @@ u32 CowActor::GetBehaviorAnimation(u32 behavior) const
 i32 CowActor::GetBehaviorMoveSpeed(u32 behavior) const
 {
     switch (behavior) {
-    case 1:
+    case BARN_ANIMAL_BEHAVIOR_WALK:
         return 0x8000;
     default:
         return 0;
@@ -1867,7 +1869,7 @@ void CowActor::StopBeingPushed()
     if (livestock->state == BarnAnimal::STATE_PUSHED) {
         BarnAnimalMovementState command;
         command.frames_remaining = 180;
-        command.behavior = 0;
+        command.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
         livestock->SetMovementState(&command);
         SetBehavior(GetBehavior(), facing);
     }
@@ -2017,8 +2019,8 @@ EntityVisualController * CowActor::CreateVisualController()
     EntitySpriteController * controller = new EntitySpriteController(this, 4, 12,
         GetCowAuxRenderProfile(growth), GetCowEffectOffsetKind(growth), 0, false);
     EntityVisualController * visual = controller;
-    if (last_behavior == 4)
-        StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+    if (last_behavior == BARN_ANIMAL_BEHAVIOR_SLEEP)
+        StartEntitySpriteEffect(controller, ENTITY_EMOTE_SLEEP, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return visual;
 }
 
@@ -2039,7 +2041,7 @@ void SheepActor::PauseMovement(u32 frames)
 {
     BarnAnimalMovementState command;
     command.frames_remaining = frames;
-    command.behavior = 0;
+    command.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
     livestock->SetMovementState(&command);
     SetBehavior(GetBehavior(), facing);
 }
@@ -2093,10 +2095,10 @@ void SheepActor::Update(EntityUpdateContext const & context)
         } else if (IsAnimationComplete()) {
             u32 hour = world.GetClock()->calendar.time.clock_hour;
             u32 night = hour - 6 > 14;
-            ActorBehaviorTiming const (*profile)[2][7] = gSheepBehaviorTimings[night];
+            ActorBehaviorTiming const (*profile)[2][BARN_ANIMAL_BEHAVIOR_COUNT] = gSheepBehaviorTimings[night];
             i32 sick = saved->IsSick();
             ActorBehaviorTiming const * table = profile[saved->IsPregnant() ? 3 : saved->IsSheared() ? 2 : saved->GetGrowthStage()][sick];
-            u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
+            u32 behavior = SelectActorBehaviorTimingIndex(table, BARN_ANIMAL_BEHAVIOR_COUNT);
             ActorBehaviorTiming const & timing = table[behavior];
             remaining = timing.SelectDuration(60);
             u32 direction = facing;
@@ -2129,7 +2131,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
                     i32 y = (GetQ16Y() >> 16);
                     i32 target_x = (target->GetQ16X() >> 16);
                     i32 target_y = (target->GetQ16Y() >> 16);
-                    u32 behavior = retreat ? 6 : 1;
+                    u32 behavior = retreat ? BARN_ANIMAL_BEHAVIOR_RETREAT : BARN_ANIMAL_BEHAVIOR_WALK;
                     u32 direction = GetFacing();
                     direction = SelectRetreatFacing(x, y, target_x, target_y, bounds, direction);
                     SetBehavior(behavior, direction);
@@ -2143,7 +2145,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
         }
         BarnAnimalMovementState movement;
         movement.frames_remaining = 180;
-        movement.behavior = 0;
+        movement.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
         saved->SetMovementState(&movement);
         SetBehavior(GetBehavior(), facing);
         break;
@@ -2166,7 +2168,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
                     && abs(approach.last_target_y - y) < 16)) {
                     u32 direction = GetFacing();
                     direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
-                    SetBehavior(1, direction);
+                    SetBehavior(BARN_ANIMAL_BEHAVIOR_WALK, direction);
                     retarget = RandomBelow(30) + 1;
                     approach.last_target_x = target_x;
                     approach.last_target_y = target_y;
@@ -2178,7 +2180,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
         }
         BarnAnimalMovementState movement;
         movement.frames_remaining = 180;
-        movement.behavior = 0;
+        movement.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
         saved->SetMovementState(&movement);
         SetBehavior(GetBehavior(), facing);
         break;
@@ -2208,7 +2210,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
         else {
             BarnAnimalMovementState next;
             next.frames_remaining = 180;
-            next.behavior = 0;
+            next.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
             saved->SetMovementState(&next);
             SetBehavior(GetBehavior(), facing);
         }
@@ -2226,8 +2228,8 @@ void SheepActor::SetBehavior(u32 behavior, u32 direction)
     SetMovementSpeed(GetBehaviorMoveSpeed(behavior));
     if (behavior != last_behavior) {
         i32 effect = -1;
-        if (behavior == 4)
-            effect = 8;
+        if (behavior == BARN_ANIMAL_BEHAVIOR_SLEEP)
+            effect = ENTITY_EMOTE_SLEEP;
         if (effect >= 0)
             StartActorSpriteEffect(*this, effect, true);
         else
@@ -2252,7 +2254,7 @@ u32 SheepActor::GetBehaviorAnimation(u32 behavior) const
 i32 SheepActor::GetBehaviorMoveSpeed(u32 behavior) const
 {
     switch (behavior) {
-    case 1:
+    case BARN_ANIMAL_BEHAVIOR_WALK:
         return 0x8000;
     default:
         return 0;
@@ -2289,7 +2291,7 @@ void SheepActor::StopBeingPushed()
     if (livestock->state == BarnAnimal::STATE_PUSHED) {
         BarnAnimalMovementState command;
         command.frames_remaining = 180;
-        command.behavior = 0;
+        command.behavior = BARN_ANIMAL_BEHAVIOR_IDLE;
         livestock->SetMovementState(&command);
         SetBehavior(GetBehavior(), facing);
     }
@@ -2439,8 +2441,8 @@ EntityVisualController * SheepActor::CreateVisualController()
     EntitySpriteController * controller = new EntitySpriteController(this, 4, 11,
         GetSheepAuxRenderProfile(growth), GetSheepEffectOffsetKind(growth), 0, false);
     EntityVisualController * visual = controller;
-    if (last_behavior == 4)
-        StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+    if (last_behavior == BARN_ANIMAL_BEHAVIOR_SLEEP)
+        StartEntitySpriteEffect(controller, ENTITY_EMOTE_SLEEP, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return visual;
 }
 
@@ -2535,7 +2537,7 @@ u16 const gDogBehaviorAnimations[2][DOG_BEHAVIOR_COUNT] ALIGN(1) = {
     },
 };
 
-ActorBehaviorTiming const gHorseBehaviorTimings[2][2][7] ALIGN(1) = {
+ActorBehaviorTiming const gHorseBehaviorTimings[2][2][HORSE_BEHAVIOR_COUNT] ALIGN(1) = {
     {
         {
             { 20, 1, 1, 0 },
@@ -2578,12 +2580,28 @@ ActorBehaviorTiming const gHorseBehaviorTimings[2][2][7] ALIGN(1) = {
     }
 };
 
-u16 const gHorseBehaviorAnimations[2][7] ALIGN(1) = {
-    { 0x07CA, 0x07CE, 0x07D2, 0x07D6, 0x07DA, 0x07DE, 0x07C2 },
-    { 0x07AA, 0x07AE, 0x07B2, 0x07B6, 0x07BA, 0x07BE, 0x07C2 },
+u16 const gHorseBehaviorAnimations[2][HORSE_BEHAVIOR_COUNT] ALIGN(1) = {
+    {
+        ANIMATION_FOAL_IDLE,
+        ANIMATION_FOAL_WALK,
+        ANIMATION_FOAL_RUN,
+        ANIMATION_FOAL_STATIONARY_3,
+        ANIMATION_FOAL_SLEEP,
+        ANIMATION_FOAL_STATIONARY_5,
+        ANIMATION_FARM_HORSE_JUMP,
+    },
+    {
+        ANIMATION_FARM_HORSE_IDLE,
+        ANIMATION_FARM_HORSE_WALK,
+        ANIMATION_FARM_HORSE_RUN,
+        ANIMATION_FARM_HORSE_STATIONARY_3,
+        ANIMATION_FARM_HORSE_SLEEP,
+        ANIMATION_FARM_HORSE_STATIONARY_5,
+        ANIMATION_FARM_HORSE_JUMP,
+    },
 };
 
-ActorBehaviorTiming const gChickenBehaviorTimings[2][2][2][5] = {
+ActorBehaviorTiming const gChickenBehaviorTimings[2][2][2][CHICKEN_BEHAVIOR_COUNT] = {
     {
         {
             {
@@ -2654,12 +2672,24 @@ ActorBehaviorTiming const gChickenBehaviorTimings[2][2][2][5] = {
     },
 };
 
-u16 const gChickenBehaviorAnimations[2][5] = {
-    { 0x0765, 0x0769, 0x0765, 0x0765, 0x0765 },
-    { 0x074C, 0x0750, 0x0754, 0x075C, 0x0758 },
+u16 const gChickenBehaviorAnimations[2][CHICKEN_BEHAVIOR_COUNT] = {
+    {
+        ANIMATION_CHICK_IDLE,
+        ANIMATION_CHICK_WALK,
+        ANIMATION_CHICK_IDLE,
+        ANIMATION_CHICK_IDLE,
+        ANIMATION_CHICK_IDLE,
+    },
+    {
+        ANIMATION_CHICKEN_IDLE,
+        ANIMATION_CHICKEN_WALK,
+        ANIMATION_CHICKEN_STATIONARY_2,
+        ANIMATION_CHICKEN_REST,
+        ANIMATION_CHICKEN_RETREAT,
+    },
 };
 
-ActorBehaviorTiming const gCowBehaviorTimings[2][4][2][7] = {
+ActorBehaviorTiming const gCowBehaviorTimings[2][4][2][BARN_ANIMAL_BEHAVIOR_COUNT] = {
     {
         {
             {
@@ -2826,14 +2856,46 @@ ActorBehaviorTiming const gCowBehaviorTimings[2][4][2][7] = {
     }
 };
 
-u16 const gCowBehaviorAnimations[4][7] = {
-    { 0x0314, 0x0318, 0x031C, 0x0320, 0x0324, 0x0328, 0x032C },
-    { 0x02E0, 0x02E4, 0x02E8, 0x02EC, 0x02F0, 0x02F4, 0x02F8 },
-    { 0x02C4, 0x02C8, 0x02CC, 0x02D0, 0x02D4, 0x02D8, 0x02DC },
-    { 0x02FC, 0x02C8, 0x0300, 0x0304, 0x0308, 0x030C, 0x0310 },
+u16 const gCowBehaviorAnimations[4][BARN_ANIMAL_BEHAVIOR_COUNT] = {
+    {
+        ANIMATION_CALF_IDLE,
+        ANIMATION_CALF_WALK,
+        ANIMATION_CALF_STATIONARY_2,
+        ANIMATION_CALF_REST,
+        ANIMATION_CALF_SLEEP,
+        ANIMATION_CALF_STATIONARY_5,
+        ANIMATION_CALF_RETREAT,
+    },
+    {
+        ANIMATION_YOUNG_COW_IDLE,
+        ANIMATION_YOUNG_COW_WALK,
+        ANIMATION_YOUNG_COW_STATIONARY_2,
+        ANIMATION_YOUNG_COW_REST,
+        ANIMATION_YOUNG_COW_SLEEP,
+        ANIMATION_YOUNG_COW_STATIONARY_5,
+        ANIMATION_YOUNG_COW_RETREAT,
+    },
+    {
+        ANIMATION_COW_IDLE,
+        ANIMATION_COW_WALK,
+        ANIMATION_COW_STATIONARY_2,
+        ANIMATION_COW_REST,
+        ANIMATION_COW_SLEEP,
+        ANIMATION_COW_STATIONARY_5,
+        ANIMATION_COW_RETREAT,
+    },
+    {
+        ANIMATION_COW_PREGNANT_IDLE,
+        ANIMATION_COW_WALK,
+        ANIMATION_COW_PREGNANT_STATIONARY_2,
+        ANIMATION_COW_PREGNANT_REST,
+        ANIMATION_COW_PREGNANT_SLEEP,
+        ANIMATION_COW_PREGNANT_STATIONARY_5,
+        ANIMATION_COW_PREGNANT_RETREAT,
+    },
 };
 
-ActorBehaviorTiming const gSheepBehaviorTimings[2][4][2][7] = {
+ActorBehaviorTiming const gSheepBehaviorTimings[2][4][2][BARN_ANIMAL_BEHAVIOR_COUNT] = {
     {
         {
             {
@@ -3000,9 +3062,41 @@ ActorBehaviorTiming const gSheepBehaviorTimings[2][4][2][7] = {
     }
 };
 
-u16 const gSheepBehaviorAnimations[4][7] = {
-    { 0x09B5, 0x09B9, 0x09BD, 0x09C1, 0x09C5, 0x09C9, 0x09CD },
-    { 0x0965, 0x0969, 0x096D, 0x0971, 0x0975, 0x0979, 0x097D },
-    { 0x0981, 0x0985, 0x0989, 0x098D, 0x0991, 0x0995, 0x0999 },
-    { 0x099D, 0x0969, 0x09A1, 0x09A5, 0x09A9, 0x09AD, 0x09B1 },
+u16 const gSheepBehaviorAnimations[4][BARN_ANIMAL_BEHAVIOR_COUNT] = {
+    {
+        ANIMATION_LAMB_IDLE,
+        ANIMATION_LAMB_WALK,
+        ANIMATION_LAMB_STATIONARY_2,
+        ANIMATION_LAMB_REST,
+        ANIMATION_LAMB_SLEEP,
+        ANIMATION_LAMB_STATIONARY_5,
+        ANIMATION_LAMB_RETREAT,
+    },
+    {
+        ANIMATION_SHEEP_IDLE,
+        ANIMATION_SHEEP_WALK,
+        ANIMATION_SHEEP_STATIONARY_2,
+        ANIMATION_SHEEP_REST,
+        ANIMATION_SHEEP_SLEEP,
+        ANIMATION_SHEEP_STATIONARY_5,
+        ANIMATION_SHEEP_RETREAT,
+    },
+    {
+        ANIMATION_SHEEP_SHEARED_IDLE,
+        ANIMATION_SHEEP_SHEARED_WALK,
+        ANIMATION_SHEEP_SHEARED_STATIONARY_2,
+        ANIMATION_SHEEP_SHEARED_REST,
+        ANIMATION_SHEEP_SHEARED_SLEEP,
+        ANIMATION_SHEEP_SHEARED_STATIONARY_5,
+        ANIMATION_SHEEP_SHEARED_RETREAT,
+    },
+    {
+        ANIMATION_SHEEP_PREGNANT_IDLE,
+        ANIMATION_SHEEP_WALK,
+        ANIMATION_SHEEP_PREGNANT_STATIONARY_2,
+        ANIMATION_SHEEP_PREGNANT_REST,
+        ANIMATION_SHEEP_PREGNANT_SLEEP,
+        ANIMATION_SHEEP_PREGNANT_STATIONARY_5,
+        ANIMATION_SHEEP_PREGNANT_RETREAT,
+    },
 };
