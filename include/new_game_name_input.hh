@@ -54,10 +54,7 @@ struct NewGameNameInputScene : AScene {
     NewGameNameInputCore * core;
 };
 
-// The keyboard scene owns eight two-tile-high, 30-tile-wide text buffers,
-// followed by the current name and optional prompt buffers.
-// Construction and the drawing/upload consumers confirm this physical order.
-// Remaining control fields keep their unknown names; name is RAM storage.
+// Each keyboard buffer covers 30 by 2 tiles. The name and optional prompt follow.
 struct NewGameNameInputCore : HardwareContext {
     NewGameNameInputCore(char const * prompt, char const * initial_name);
     virtual ~NewGameNameInputCore();
