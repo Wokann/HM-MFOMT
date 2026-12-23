@@ -41,17 +41,10 @@ NewGameBirthdayInputCore::NewGameBirthdayInputCore(GameDate initial_date)
     dialogue_state = 2;
     switch (birthday.season)
     {
-#if defined(LANGUAGE_JP)
     case SEASON_SPRING: season_column = 0; break;
-    case SEASON_SUMMER: season_column = 1; break;
-    case SEASON_FALL: season_column = 2; break;
-    case SEASON_WINTER: season_column = 3; break;
-#elif defined(LANGUAGE_US)
-    case SEASON_SPRING: season_column = 0; break;
-    case SEASON_SUMMER: season_column = 4; break;
-    case SEASON_FALL: season_column = 8; break;
-    case SEASON_WINTER: season_column = 12; break;
-#endif
+    case SEASON_SUMMER: season_column = BIRTHDAY_SUMMER_COLUMN; break;
+    case SEASON_FALL: season_column = BIRTHDAY_FALL_COLUMN; break;
+    case SEASON_WINTER: season_column = BIRTHDAY_WINTER_COLUMN; break;
     }
     day = birthday.day + 1;
     cursor_column = season_column;
@@ -113,13 +106,8 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
                     switch (core->season_column)
                     {
                     case 0: season = SEASON_SPRING; break;
-#if defined(LANGUAGE_JP)
-                    case 1: season = SEASON_SUMMER; break;
-                    case 2: season = SEASON_FALL; break;
-#elif defined(LANGUAGE_US)
-                    case 4: season = SEASON_SUMMER; break;
-                    case 8: season = SEASON_FALL; break;
-#endif
+                    case BIRTHDAY_SUMMER_COLUMN: season = SEASON_SUMMER; break;
+                    case BIRTHDAY_FALL_COLUMN: season = SEASON_FALL; break;
                     default: season = SEASON_WINTER; break;
                     }
                     core->birthday = BirthdayDateFromDisplayedDay(season, core->day);
@@ -234,7 +222,7 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
         core->cursor_column--;
         if (core->cursor_row == 0) {
             if (core->cursor_column < 0)
-                core->cursor_column = 3;
+                core->cursor_column = BIRTHDAY_WINTER_COLUMN;
         } else if (core->cursor_column < 0) {
             core->cursor_row--;
             if (core->cursor_row <= 0) {
@@ -245,9 +233,9 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
         }
 #elif defined(LANGUAGE_US)
         if (core->cursor_row == 0) {
-            core->cursor_column -= 4;
+            core->cursor_column -= BIRTHDAY_SEASON_STEP;
             if (core->cursor_column < 0)
-                core->cursor_column = 12;
+                core->cursor_column = BIRTHDAY_WINTER_COLUMN;
         } else {
             core->cursor_column -= 2;
             if (core->cursor_column < 0) {
@@ -265,7 +253,7 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 #if defined(LANGUAGE_JP)
         core->cursor_column++;
         if (core->cursor_row == 0) {
-            if (core->cursor_column > 3)
+            if (core->cursor_column > BIRTHDAY_WINTER_COLUMN)
                 core->cursor_column = 0;
         } else if (core->cursor_row == 5) {
             if (core->cursor_column > 1) {
@@ -278,8 +266,8 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
         }
 #elif defined(LANGUAGE_US)
         if (core->cursor_row == 0) {
-            core->cursor_column += 4;
-            if (core->cursor_column > 12)
+            core->cursor_column += BIRTHDAY_SEASON_STEP;
+            if (core->cursor_column > BIRTHDAY_WINTER_COLUMN)
                 core->cursor_column = 0;
         } else {
             core->cursor_column += 2;
@@ -317,25 +305,25 @@ void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
     {
         core->season_column = core->cursor_column;
 #if defined(REGION_JP)
-        core->glyphs[0].glyph_index = core->cursor_column + 10;
+        core->glyphs[0].glyph_index = core->cursor_column + BIRTHDAY_FIRST_SEASON;
 #elif defined(REGION_US)
         switch (core->season_column)
         {
         case 0:
-            for (int index = 0; index < 6; ++index)
-                core->glyphs[index].glyph_index = index + 10;
+            for (int index = 0; index < BIRTHDAY_SEASON_CODES; ++index)
+                core->glyphs[index].glyph_index = index + BIRTHDAY_FIRST_SEASON;
             break;
-        case 4:
-            for (int index = 0; index < 6; ++index)
-                core->glyphs[index].glyph_index = index + 16;
+        case BIRTHDAY_SUMMER_COLUMN:
+            for (int index = 0; index < BIRTHDAY_SEASON_CODES; ++index)
+                core->glyphs[index].glyph_index = index + BIRTHDAY_SUMMER_GLYPH;
             break;
-        case 8:
-            for (int index = 0; index < 6; ++index)
-                core->glyphs[index].glyph_index = index + 22;
+        case BIRTHDAY_FALL_COLUMN:
+            for (int index = 0; index < BIRTHDAY_SEASON_CODES; ++index)
+                core->glyphs[index].glyph_index = index + BIRTHDAY_FALL_GLYPH;
             break;
         default:
-            for (int index = 0; index < 6; ++index)
-                core->glyphs[index].glyph_index = index + 28;
+            for (int index = 0; index < BIRTHDAY_SEASON_CODES; ++index)
+                core->glyphs[index].glyph_index = index + BIRTHDAY_WINTER_GLYPH;
             break;
         }
 #endif
@@ -344,9 +332,9 @@ void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
     {
         i8 const & column = core->cursor_column;
 #if defined(LANGUAGE_JP)
-        core->day = (core->cursor_row - 1) * 7 + static_cast<u8>(column) + 1;
+        core->day = (core->cursor_row - 1) * DAYS_PER_WEEK + static_cast<u8>(column) + 1;
 #elif defined(LANGUAGE_US)
-        core->day = column / 2 + (core->cursor_row - 1) * 7 + 1;
+        core->day = column / 2 + (core->cursor_row - 1) * DAYS_PER_WEEK + 1;
 #endif
         i32 day_digits[2];
         day_digits[0] = static_cast<i8>(core->day % 10);
@@ -392,11 +380,11 @@ bool CancelBirthdayInputSelection(NewGameBirthdayInputCore * core)
             core->cursor_column = core->saved_season_column;
             core->cursor_row = 0;
 #if defined(REGION_JP)
-            core->glyphs[1].glyph_index = 19;
-            core->glyphs[2].glyph_index = 19;
+            core->glyphs[1].glyph_index = BIRTHDAY_PLACEHOLDER;
+            core->glyphs[2].glyph_index = BIRTHDAY_PLACEHOLDER;
 #elif defined(REGION_US)
-            core->glyphs[6].glyph_index = 34;
-            core->glyphs[7].glyph_index = 34;
+            core->glyphs[6].glyph_index = BIRTHDAY_PLACEHOLDER;
+            core->glyphs[7].glyph_index = BIRTHDAY_PLACEHOLDER;
 #endif
         } else cancelled = true;
     }
@@ -486,25 +474,25 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
     core->glyph_count = 0;
 #if defined(REGION_JP)
     int title[3];
-    title[0] = core->season_column + 10;
+    title[0] = core->season_column + BIRTHDAY_FIRST_SEASON;
 #elif defined(REGION_US)
     int title[8];
     switch (core->season_column) {
     case 0: {
-        for (int i = 0; i < 6; ++i)
-            title[i] = i + 10;
+        for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
+            title[i] = i + BIRTHDAY_FIRST_SEASON;
     } break;
-    case 4: {
-        for (int i = 0; i < 6; ++i)
-            title[i] = i + 16;
+    case BIRTHDAY_SUMMER_COLUMN: {
+        for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
+            title[i] = i + BIRTHDAY_SUMMER_GLYPH;
     } break;
-    case 8: {
-        for (int i = 0; i < 6; ++i)
-            title[i] = i + 22;
+    case BIRTHDAY_FALL_COLUMN: {
+        for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
+            title[i] = i + BIRTHDAY_FALL_GLYPH;
     } break;
     default: {
-        for (int i = 0; i < 6; ++i)
-            title[i] = i + 28;
+        for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
+            title[i] = i + BIRTHDAY_WINTER_GLYPH;
     } break;
     }
 #endif
@@ -515,23 +503,23 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
     AppendBirthdayInputGlyph(core, 192, 8, title[1], 1);
     AppendBirthdayInputGlyph(core, 208, 8, title[2], 1);
     for (int i = 0; i < 3; ++i)
-        AppendBirthdayInputGlyph(core, 80 + i * 16, 8, i + 14, 1);
-    AppendBirthdayInputGlyph(core, 160, 8, 17, 1);
-    AppendBirthdayInputGlyph(core, 176, 8, 18, 1);
-    AppendBirthdayInputGlyph(core, 224, 8, 16, 1);
+        AppendBirthdayInputGlyph(core, 80 + i * 16, 8, i + BIRTHDAY_CAPTION_START, 1);
+    AppendBirthdayInputGlyph(core, 160, 8, BIRTHDAY_MONTH_LABEL, 1);
+    AppendBirthdayInputGlyph(core, 176, 8, BIRTHDAY_MONTH_LABEL + 1, 1);
+    AppendBirthdayInputGlyph(core, 224, 8, BIRTHDAY_DAY_LABEL, 1);
     for (int i = 0; i < 4; ++i)
-        AppendBirthdayInputGlyph(core, 18 + i * 34, 40, i + 10, 3);
+        AppendBirthdayInputGlyph(core, 18 + i * 34, 40, i + BIRTHDAY_FIRST_SEASON, 3);
 #elif defined(REGION_US)
     title[6] = static_cast<i8>(core->day / 10) == 0 ? BIRTHDAY_BLANK_GLYPH : static_cast<i8>(core->day / 10);
     title[7] = static_cast<i8>(core->day % 10);
-    for (int i = 0; i < 6; ++i)
+    for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
         AppendBirthdayInputGlyph(core, 120 + i * 8, 8, title[i], 1);
     AppendBirthdayInputGlyph(core, 192, 8, title[6], 1);
     AppendBirthdayInputGlyph(core, 200, 8, title[7], 1);
 #endif
     u8 day = 1;
     for (int row = 0; row < 5; ++row) {
-        for (int column = 0; column < 7; ++column) {
+        for (int column = 0; column < DAYS_PER_WEEK; ++column) {
 #if defined(LANGUAGE_JP)
             if (day > 9) AppendBirthdayInputGlyph(core, column * 34 + 2, row * 18 + 64, static_cast<u8>(day / 10u), 3);
             AppendBirthdayInputGlyph(core, column * 34 + 18, row * 18 + 64, static_cast<u8>(day % 10u), 3);
@@ -540,18 +528,18 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
             AppendBirthdayInputGlyph(core, column * 32 + 24, row * 18 + 64, static_cast<u8>(day % 10u), 3);
 #endif
             ++day;
-            if (day > 30) break;
+            if (day > DAYS_PER_SEASON) break;
         }
     }
 #if defined(LANGUAGE_US)
-    for (int i = 0; i < 6; ++i)
-        AppendBirthdayInputGlyph(core, i * 8, 40, i + 10, 3);
-    for (int i = 0; i < 6; ++i)
-        AppendBirthdayInputGlyph(core, i * 8 + 64, 40, i + 16, 3);
-    for (int i = 0; i < 6; ++i)
-        AppendBirthdayInputGlyph(core, i * 8 + 128, 40, i + 22, 3);
-    for (int i = 0; i < 6; ++i)
-        AppendBirthdayInputGlyph(core, i * 8 + 192, 40, i + 28, 3);
+    for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
+        AppendBirthdayInputGlyph(core, i * 8, 40, i + BIRTHDAY_FIRST_SEASON, 3);
+    for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
+        AppendBirthdayInputGlyph(core, i * 8 + 64, 40, i + BIRTHDAY_SUMMER_GLYPH, 3);
+    for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
+        AppendBirthdayInputGlyph(core, i * 8 + 128, 40, i + BIRTHDAY_FALL_GLYPH, 3);
+    for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
+        AppendBirthdayInputGlyph(core, i * 8 + 192, 40, i + BIRTHDAY_WINTER_GLYPH, 3);
     int const caption_end = ARRAY_COUNT(gNewGameBirthdayInputGlyphs);
     for (int i = 0; i < caption_end - BIRTHDAY_CAPTION_START; ++i) {
         AppendBirthdayInputGlyph(core, i * 8 + 8, 8, i + BIRTHDAY_CAPTION_START, 3);
