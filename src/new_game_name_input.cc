@@ -698,7 +698,7 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
         HardwareInterruptList * manager = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
         switch (ui->Update(&state->input, sprites, display, links, manager, music)) {
-        case 0:
+        case UI_WINDOW_HIDDEN:
             if (core->resume_editing_pending) {
                 core->confirmation_active = 0;
                 core->resume_editing_pending = 0;
@@ -710,7 +710,7 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
             }
             OpenUiWindow(core->ui_state);
             break;
-        case 3:
+        case UI_WINDOW_READY:
             switch (previous_state) {
             default:
                 CloseUiWindow(core->ui_state);
@@ -740,11 +740,11 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
                 break;
             }
             break;
-        case 1:
-        case 2:
-        case 4:
-        case 5:
-        case 6:
+        case UI_WINDOW_OPENING:
+        case UI_WINDOW_CLOSING:
+        case UI_WINDOW_PRINTING:
+        case UI_WINDOW_WAITING:
+        case UI_WINDOW_CHOICES:
             break;
         }
     }

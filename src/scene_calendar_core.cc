@@ -202,7 +202,7 @@ void CalendarSceneCore::UpdateDialogue()
     HardwareMusicPlayerSlot * music = &music_player_1;
     switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
     {
-    case 0:
+    case UI_WINDOW_HIDDEN:
         if (dialogue_phase == 0)
         {
             OpenUiWindowImmediately(ui.Get());
@@ -211,10 +211,10 @@ void CalendarSceneCore::UpdateDialogue()
         else
             dialogue_phase = 2;
         break;
-    case 1:
-    case 2:
+    case UI_WINDOW_OPENING:
+    case UI_WINDOW_CLOSING:
         break;
-    case 3:
+    case UI_WINDOW_READY:
         if (dialogue_phase == 5)
         {
             CloseUiWindowImmediately(ui.Get());
@@ -332,9 +332,9 @@ void CalendarSceneCore::UpdateDialogue()
             }
         }
         break;
-    case 4:
-    case 5:
-    case 6:
+    case UI_WINDOW_PRINTING:
+    case UI_WINDOW_WAITING:
+    case UI_WINDOW_CHOICES:
         break;
     }
 }

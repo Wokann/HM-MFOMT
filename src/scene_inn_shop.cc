@@ -67,7 +67,6 @@ enum {
     LastLunchHour = 17,
     PriceFirstTile = 160,
     InnFadeStep = 0x889,
-    InnNoticeComplete = 3,
 };
 
 } // namespace
@@ -224,7 +223,7 @@ void InnShopSceneCore::Run()
                 break;
 
             case ShowOrderNotice:
-                if (dialog_state == InnNoticeComplete) {
+                if (dialog_state == UI_WINDOW_READY) {
                     if (has_ordered) {
                         phase = LeaveInnShop;
                     } else {
@@ -252,7 +251,7 @@ void InnShopSceneCore::Run()
             }
 
             case LeaveInnShop:
-                if (dialog_state == InnNoticeComplete) {
+                if (dialog_state == UI_WINDOW_READY) {
                     closing = true;
                     EndHardwareBlend(&active->blend, InnFadeStep, 1, 1);
                     GetHardwareCommandList(&state)->Append(*active_slot);

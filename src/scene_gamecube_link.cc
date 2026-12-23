@@ -97,7 +97,7 @@ void GameCubeLinkUiCore::Run()
             SetPhase(1);
             break;
         case 1:
-            if (ui_state == 3)
+            if (ui_state == UI_WINDOW_READY)
                 SetPhase(2);
             break;
         case 2:
@@ -107,7 +107,7 @@ void GameCubeLinkUiCore::Run()
             SetPhase(3);
             break;
         case 3:
-            if (ui_state == 3) {
+            if (ui_state == UI_WINDOW_READY) {
                 switch (ui.GetChoiceResult()) {
                 case 1:
                     SetPhase(4);
@@ -180,7 +180,7 @@ void GameCubeLinkUiCore::Run()
             }
             break;
         case 7:
-            if (ui_state == 3) {
+            if (ui_state == UI_WINDOW_READY) {
                 ResetJoyBusLinkRegisters();
                 finished = true;
                 {

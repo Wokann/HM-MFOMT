@@ -464,7 +464,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
         HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
         switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music)) {
-        case 0:
+        case UI_WINDOW_HIDDEN:
             if (page == 8) {
                 core->phase = 1;
             } else {
@@ -485,7 +485,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 }
             }
             break;
-        case 3:
+        case UI_WINDOW_READY:
             switch (previous_state) {
             default:
                 CloseUiWindow(core->ui_state.Get());
@@ -565,14 +565,14 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 break;
             }
             break;
-        case 4:
+        case UI_WINDOW_PRINTING:
             if (previous_state == UI_WINDOW_WAITING && !rested && page == 4)
                 core->ui_state->DisableResume();
             break;
-        case 1:
-        case 2:
-        case 5:
-        case 6:
+        case UI_WINDOW_OPENING:
+        case UI_WINDOW_CLOSING:
+        case UI_WINDOW_WAITING:
+        case UI_WINDOW_CHOICES:
             break;
         }
 
@@ -741,24 +741,24 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
 
         switch (next_state) {
-        case 0:
+        case UI_WINDOW_HIDDEN:
             if (!score_pending)
                 core->phase = 2;
             else
                 OpenUiWindow(core->ui_state.Get());
             break;
-        case 3:
+        case UI_WINDOW_READY:
             if (previous_state == UI_WINDOW_OPENING) {
                 SetUiWindowText(core->ui_state.Get(), score_message);
                 core->ui_state->DisableResume();
                 score_pending = false;
             }
             break;
-        case 1:
-        case 2:
-        case 4:
-        case 5:
-        case 6:
+        case UI_WINDOW_OPENING:
+        case UI_WINDOW_CLOSING:
+        case UI_WINDOW_PRINTING:
+        case UI_WINDOW_WAITING:
+        case UI_WINDOW_CHOICES:
             break;
         }
 
@@ -1075,10 +1075,10 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
             HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
             HardwareMusicPlayerSlot * music = &core->music_player_1;
             switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music)) {
-            case 0:
+            case UI_WINDOW_HIDDEN:
                 OpenUiWindow(core->ui_state.Get());
                 break;
-            case 3:
+            case UI_WINDOW_READY:
                 if (previous_state == UI_WINDOW_OPENING) {
                     SetUiWindowText(core->ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_Harvest_ScoreSummary);
@@ -1086,11 +1086,11 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
                     core->show_score_summary = previous_state;
                 }
                 break;
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 6:
+            case UI_WINDOW_OPENING:
+            case UI_WINDOW_CLOSING:
+            case UI_WINDOW_PRINTING:
+            case UI_WINDOW_WAITING:
+            case UI_WINDOW_CHOICES:
                 break;
             }
             switch (static_cast<i32>(core->result_stage)) {

@@ -686,7 +686,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case CLOSE_REMODEL_MESSAGE:
-            if (dialog_state == 3) {
+            if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
                 phase = SELECT_REMODEL;
                 previous_selected_row = -1;
@@ -694,7 +694,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case CLOSE_MAIN_MESSAGE:
-            if (dialog_state == 3) {
+            if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
                 phase = SELECT_PRODUCT;
                 previous_selected_row = -1;
@@ -702,7 +702,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case REBUILD_MAIN_CATALOG:
-            if (dialog_state == 3) {
+            if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
                 phase = SELECT_PRODUCT;
 
@@ -715,7 +715,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case OFFER_CONSTRUCTION:
-            if (dialog_state == 3) {
+            if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
                 if (catalog[selected_row] == CARPENTER_BUILD_TOWN_COTTAGE)
                     SetUiWindowChoices(&dialog, gText_Carpenter_Build, gText_Carpenter_DontBuild,
@@ -728,7 +728,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case CONFIRM_CONSTRUCTION:
-            if (dialog_state == 3) {
+            if (dialog_state == UI_WINDOW_READY) {
                 switch (dialog.GetChoiceResult()) {
                 case 1: {
                     CarpenterCatalogEntry * entry = &selection.entry;
@@ -762,7 +762,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case OFFER_REMODEL:
-            if (dialog_state == 3) {
+            if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
                 SetUiWindowChoices(&dialog, gText_Carpenter_Upgrade, gText_Carpenter_DontUpgrade,
                     nullptr, nullptr, nullptr, nullptr, nullptr);
@@ -771,7 +771,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case CONFIRM_REMODEL:
-            if (dialog_state == 3) {
+            if (dialog_state == UI_WINDOW_READY) {
                 switch (dialog.GetChoiceResult()) {
                 case 1: {
                     CarpenterCatalogEntry * entry = &selection.entry;
@@ -799,7 +799,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case OFFER_MORE:
-            if (dialog_state == 3) {
+            if (dialog_state == UI_WINDOW_READY) {
                 SetShopMessageText(this, gText_Carpenter_NeedAnythingMore);
                 dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                 phase = CLOSE_MAIN_MESSAGE;
@@ -807,7 +807,7 @@ void CarpenterShopSceneCore::Run()
             break;
 
         case LEAVE_SHOP:
-            if (dialog_state == 3 && !selection.fade.IsQueued()) {
+            if (dialog_state == UI_WINDOW_READY && !selection.fade.IsQueued()) {
                 phase = SELECT_PRODUCT;
                 finished = true;
                 selection.fade.End(fade_step, 1, 1);

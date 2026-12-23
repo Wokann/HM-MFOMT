@@ -346,14 +346,14 @@ void WonShopSceneCore::Run()
                 break;
             }
             case WON_SHOP_PHASE_AFTER_PURCHASE:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_WonShop_NoAdditionalPurchase);
                     dialog.ShowPortrait(TALK_PORTRAIT_WON_NORMAL);
                     phase = WON_SHOP_PHASE_RETURN_AFTER_MESSAGE;
                 }
                 break;
             case WON_SHOP_PHASE_RETURN_AFTER_MESSAGE:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     HideUiWindowPortrait(&dialog);
                     phase = WON_SHOP_PHASE_BROWSE;
                     previous_selected_row = -1;
@@ -419,7 +419,7 @@ void WonShopSceneCore::Run()
                 break;
             }
             case WON_SHOP_PHASE_LEAVE_AFTER_MESSAGE:
-                if (dialog_state == 3 && !fade.IsQueued()) {
+                if (dialog_state == UI_WINDOW_READY && !fade.IsQueued()) {
                     phase = WON_SHOP_PHASE_BROWSE;
                     leaving = true;
                     fade.End(fade_step, 1, 1);

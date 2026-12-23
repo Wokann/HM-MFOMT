@@ -393,7 +393,7 @@ extern "C" void UpdateMenuCursorRendering(GameSceneMenuCursorData * data)
     data->sprite.y = position.y;
     IndexedResourceSpriteParameters parameters;
     if (data->sprite.visible) {
-        if (data->core->ui_update_state == 3)
+        if (data->core->ui_update_state == UI_WINDOW_READY)
             UpdateIndexedResourceHandle(&data->sprite.handle);
         IndexedResourceGroupResult group = data->sprite.handle.GetGroupData();
         parameters = data->sprite.parameters;
@@ -561,7 +561,7 @@ extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
     data->lower_arrow.visible = 1;
     IndexedResourceSpriteParameters parameters;
     if (data->upper_arrow.visible) {
-        if (data->core->ui_update_state == 3)
+        if (data->core->ui_update_state == UI_WINDOW_READY)
             UpdateIndexedResourceHandle(&data->upper_arrow.handle);
         IndexedResourceGroupResult group = data->upper_arrow.handle.GetGroupData();
         parameters = data->upper_arrow.parameters;
@@ -577,7 +577,7 @@ extern "C" void UpdateMenuTilemapRendering(GameSceneMenuTilemapData * data)
             OBJ_VRAM_TILES[data->upper_arrow_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
     if (data->lower_arrow.visible) {
-        if (data->core->ui_update_state == 3)
+        if (data->core->ui_update_state == UI_WINDOW_READY)
             UpdateIndexedResourceHandle(&data->lower_arrow.handle);
         IndexedResourceGroupResult group = data->lower_arrow.handle.GetGroupData();
         parameters = data->lower_arrow.parameters;
@@ -673,7 +673,7 @@ extern "C" void UpdateMenuSpriteRendering(GameSceneMenuSpriteData * data)
     if (!data->sprite.visible)
         return;
 
-    if (data->core->ui_update_state == 3)
+    if (data->core->ui_update_state == UI_WINDOW_READY)
         UpdateIndexedResourceHandle(&data->sprite.handle);
     IndexedResourceGroupResult group = data->sprite.handle.GetGroupData();
     IndexedResourceSpriteParameters parameters;

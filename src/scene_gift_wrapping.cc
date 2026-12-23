@@ -368,7 +368,7 @@ void GiftWrappingSceneCore::Run()
                 UpdateDescription(cursor->selection);
             break;
         case 1:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 switch (ui.GetChoiceResult())
                 {
@@ -388,7 +388,7 @@ void GiftWrappingSceneCore::Run()
             }
             break;
         case 2:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 HideUiWindowPortrait(&ui);
                 if (leave)

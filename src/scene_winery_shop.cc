@@ -185,7 +185,7 @@ void WineryShopSceneCore::Run()
                 break;
 
             case ReturnAfterMessage:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     HideUiWindowPortrait(&dialog);
                     phase = BrowseCatalog;
                     previous_selected_row = -1;
@@ -241,7 +241,7 @@ void WineryShopSceneCore::Run()
                 break;
 
             case AfterPurchase:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_WineryShop_PurchaseMorePrompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                     phase = ReturnAfterMessage;
@@ -249,7 +249,7 @@ void WineryShopSceneCore::Run()
                 break;
 
             case LeaveAfterMessage:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     // Keep the slot address across the final fade and queue calls.
                     BlendPointer * slot = reinterpret_cast<BlendPointer *>(storage);
                     HardwareBlendObject * closing = *slot;

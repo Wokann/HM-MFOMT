@@ -48,8 +48,6 @@ enum PoultryProduct {
     POULTRY_PRODUCT_COUNT
 };
 
-enum { POULTRY_NOTICE_COMPLETE = 3 };
-
 PoultryFarmShopSceneCore::PoultryFarmShopSceneCore(GameStateSaveImage * image, u32 input)
     : ShopScreenCore(image), phase(input == 0 ? POULTRY_BROWSE : POULTRY_NAMED_CHICKEN), has_purchased(0),
       description(gText_PoultryShop_PageBreak)
@@ -592,7 +590,7 @@ i32 PoultryFarmShopSceneCore::Run()
                 break;
 
             case POULTRY_BUY_CHICKEN:
-                if (dialog_state == POULTRY_NOTICE_COMPLETE) {
+                if (dialog_state == UI_WINDOW_READY) {
                     PoultryShopCatalogEntry & entry = order.entry;
                     entry = gPoultryShopCatalog[catalog[selected_row]];
                     SubtractMoneyFromAccount(&save->money_account, entry.price);
@@ -618,13 +616,13 @@ i32 PoultryFarmShopSceneCore::Run()
                 break;
 
             case POULTRY_PURCHASED:
-                if (dialog_state == POULTRY_NOTICE_COMPLETE) {
+                if (dialog_state == UI_WINDOW_READY) {
                     ShowPoultryMessage(this, gText_PoultryShop_PurchaseMorePrompt);
                 }
                 break;
 
             case POULTRY_MESSAGE:
-                if (dialog_state == POULTRY_NOTICE_COMPLETE) {
+                if (dialog_state == UI_WINDOW_READY) {
                     previous_selected_row = -1;
                     HideUiWindowPortrait(&dialog);
                     phase = POULTRY_BROWSE;
@@ -632,7 +630,7 @@ i32 PoultryFarmShopSceneCore::Run()
                 break;
 
             case POULTRY_SOLD:
-                if (dialog_state == POULTRY_NOTICE_COMPLETE) {
+                if (dialog_state == UI_WINDOW_READY) {
                     ClearScrollBuffer(scroll.Get());
                     row_count = DrawCatalog();
                     scroll_y = 0;
@@ -646,7 +644,7 @@ i32 PoultryFarmShopSceneCore::Run()
                 break;
 
             case POULTRY_CONFIRM_SALE:
-                if (dialog_state == POULTRY_NOTICE_COMPLETE) {
+                if (dialog_state == UI_WINDOW_READY) {
                     u32 choice = dialog.GetChoiceResult();
                     switch (choice) {
                     case 1: {
@@ -673,7 +671,7 @@ i32 PoultryFarmShopSceneCore::Run()
                 break;
 
             case POULTRY_CLOSE:
-                if (dialog_state == POULTRY_NOTICE_COMPLETE && !order.blend.IsQueued()) {
+                if (dialog_state == UI_WINDOW_READY && !order.blend.IsQueued()) {
                     closing = true;
                     order.blend.End(0x889, 1, 1);
                     GetHardwareCommandList(&state)->Append(order.blend.object);

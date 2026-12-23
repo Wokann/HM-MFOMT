@@ -889,14 +889,14 @@ void RefrigeratorSceneCore::Run()
                 UpdateDescription(cursor->selection);
             break;
         case 1:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 SetUiWindowChoices(&ui, gText_Fridge_Yes, gText_Fridge_No, nullptr, nullptr, nullptr, nullptr, nullptr);
                 phase = 2;
             }
             break;
         case 2:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 switch (ui.GetChoiceResult())
                 {
@@ -912,7 +912,7 @@ void RefrigeratorSceneCore::Run()
             }
             break;
         case 3:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 if (ui.GetChoiceResult() == 1)
                     DiscardItem(cursor->selection);
@@ -921,7 +921,7 @@ void RefrigeratorSceneCore::Run()
             }
             break;
         case 4:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 UpdateDescription(cursor->selection);
                 phase = 0;

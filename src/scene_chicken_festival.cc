@@ -249,13 +249,13 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                 HardwareInterruptList * interrupts = GetHardwareInterruptList(&this->state);
                 HardwareMusicPlayerSlot * music = &music_player_1;
                 switch (window->Update(input, sprites, display, commands, interrupts, music)) {
-                case 0:
+                case UI_WINDOW_HIDDEN:
                     if (unk_B33[1])
                         phase = 2;
                     else
                         OpenUiWindow(ui_state.Get());
                     break;
-                case 3:
+                case UI_WINDOW_READY:
                     switch (previous_state) {
                     default:
                         CloseUiWindow(ui_state.Get());
@@ -310,11 +310,11 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                         break;
                     }
                     // Fall through to advance the announcement timer.
-                case 1:
-                case 2:
-                case 4:
-                case 5:
-                case 6:
+                case UI_WINDOW_OPENING:
+                case UI_WINDOW_CLOSING:
+                case UI_WINDOW_PRINTING:
+                case UI_WINDOW_WAITING:
+                case UI_WINDOW_CHOICES:
                     if (timer <= 119)
                         ++timer;
                     if (timer == 120) {
@@ -1338,7 +1338,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                 phase = 0;
         } else {
             switch (state) {
-            case 0:
+            case UI_WINDOW_HIDDEN:
                 if (message_step >= 2) {
                     fading_out = true;
                     blend.End(0x889, 1, 1);
@@ -1357,7 +1357,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                     OpenUiWindow(dialogue.Get());
                 }
                 break;
-            case 3:
+            case UI_WINDOW_READY:
                 if (previous_state != UI_WINDOW_OPENING) {
                     CloseUiWindow(dialogue.Get());
                 } else {
@@ -2230,7 +2230,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
     HardwareMusicPlayerSlot * music = &core->music_player_1;
     switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
     {
-    case 0:
+    case UI_WINDOW_HIDDEN:
         if (core->unk_B33[1])
             core->phase = 2;
         else
@@ -2240,7 +2240,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             OpenUiWindow(core->ui_state.Get());
         }
         break;
-    case 3:
+    case UI_WINDOW_READY:
         switch (previous_state)
         {
         default:
@@ -2294,11 +2294,11 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             break;
         }
         // Continue the inter-round timing even when no instruction changed.
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-    case 6:
+    case UI_WINDOW_OPENING:
+    case UI_WINDOW_CLOSING:
+    case UI_WINDOW_PRINTING:
+    case UI_WINDOW_WAITING:
+    case UI_WINDOW_CHOICES:
         if (timer <= 119)
             ++timer;
         if (timer == 120)

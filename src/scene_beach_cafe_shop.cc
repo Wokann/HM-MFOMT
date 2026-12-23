@@ -237,7 +237,7 @@ void BeachCafeShopSceneCore::Run()
                 break;
 
             case BEACH_CAFE_DIALOGUE:
-                if (this->dialog_state == 3)
+                if (this->dialog_state == UI_WINDOW_READY)
                 {
                     if (this->has_ordered)
                     {
@@ -269,7 +269,7 @@ void BeachCafeShopSceneCore::Run()
             }
 
             case BEACH_CAFE_CLOSING:
-                if (this->dialog_state == 3)
+                if (this->dialog_state == UI_WINDOW_READY)
                 {
                     closing = true;
                     active_blend->blend.End(BeachCafeFadeStep, 1, 1);

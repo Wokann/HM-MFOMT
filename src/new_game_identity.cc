@@ -78,7 +78,7 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
             break;
         case 1:
             UpdateNewGameIdentityDialog(core);
-            if (core->unk_1A74 != 0)
+            if (core->confirmation_closed != 0)
                 phase = 2;
             break;
         case 2:
@@ -102,8 +102,8 @@ void BlankNewGameIdentityDisplay(NewGameIdentityCore * core)
 
 void ResetNewGameIdentityControl(NewGameIdentityCore * core)
 {
-    core->unk_1A75 = 0;
-    core->unk_1A74 = 0;
+    core->choice_made = 0;
+    core->confirmation_closed = 0;
 }
 
 // Reload the old range after allocation. Holding it across the allocator
@@ -325,7 +325,7 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
 
 void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
 {
-    int state = core->ui_state->GetState();
+    int previous_state = core->ui_state->GetState();
     UiStateOwner * owner = core->ui_state.Get();
     HardwareCoreState * hardware = static_cast<HardwareCoreState *>(
         GetHardwareCoreState(&core->state));
@@ -336,17 +336,17 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
     HardwareLinkedList * links = GetHardwareCommandList(&core->state);
     HardwareInterruptList * manager = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music;
-    int action = owner->Update(&hardware->input, sprites, display, links, manager, music);
+    int window_state = owner->Update(&hardware->input, sprites, display, links, manager, music);
 
-    switch (action)
+    switch (window_state)
     {
-    case 0:
-        if (core->unk_1A75 != 0)
-            core->unk_1A74 = 1;
+    case UI_WINDOW_HIDDEN:
+        if (core->choice_made != 0)
+            core->confirmation_closed = 1;
         OpenUiWindow(core->ui_state.Get());
         break;
-    case 3:
-        switch (state)
+    case UI_WINDOW_READY:
+        switch (previous_state)
         {
         case UI_WINDOW_PRINTING:
         case UI_WINDOW_WAITING:
@@ -363,11 +363,11 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
             switch (core->ui_state->GetChoiceResult())
             {
             case 1:
-                core->unk_1A75 = 1;
+                core->choice_made = 1;
                 core->confirmed = 1;
                 break;
             case 2:
-                core->unk_1A75 = 1;
+                core->choice_made = 1;
                 core->confirmed = 0;
                 break;
             case 0:
@@ -380,11 +380,11 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
             break;
         }
         break;
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-    case 6:
+    case UI_WINDOW_OPENING:
+    case UI_WINDOW_CLOSING:
+    case UI_WINDOW_PRINTING:
+    case UI_WINDOW_WAITING:
+    case UI_WINDOW_CHOICES:
         break;
     }
 }

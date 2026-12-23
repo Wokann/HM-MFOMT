@@ -55,7 +55,6 @@ enum {
     PriceFirstTile = 160,
     QuantitySelectorColumn = 5,
     ClinicFadeStep = 0x889,
-    ClinicNoticeComplete = 3,
 };
 
 } // namespace
@@ -205,7 +204,7 @@ void ClinicShopSceneCore::Run()
                 break;
 
             case OfferMoreMedicine:
-                if (dialog_state == ClinicNoticeComplete) {
+                if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_Clinic_PurchaseMorePrompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                     phase = DismissClinicNotice;
@@ -213,7 +212,7 @@ void ClinicShopSceneCore::Run()
                 break;
 
             case DismissClinicNotice:
-                if (dialog_state == ClinicNoticeComplete) {
+                if (dialog_state == UI_WINDOW_READY) {
                     HideUiWindowPortrait(&dialog);
                     phase = BrowseMedicine;
                     previous_selected_row = -1;
@@ -266,7 +265,7 @@ receipt:
                 break;
 
             case ConfirmClinicExit:
-                if (dialog_state == ClinicNoticeComplete) {
+                if (dialog_state == UI_WINDOW_READY) {
                     if (!fade->IsLinked()) {
                         phase = BrowseMedicine;
                         closing = true;

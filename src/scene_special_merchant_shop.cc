@@ -276,13 +276,13 @@ void SpecialMerchantShopSceneCore::Run()
                 break;
             }
             case SPECIAL_MERCHANT_WAIT_FOR_RECEIPT:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_SpecialMerchantShop_PurchaseMorePrompt);
                     phase = SPECIAL_MERCHANT_WAIT_FOR_DIALOG;
                 }
                 break;
             case SPECIAL_MERCHANT_WAIT_FOR_DIALOG:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     HideUiWindowPortrait(&dialog);
                     phase = SPECIAL_MERCHANT_BROWSE;
                     previous_selected_row = -1;
@@ -317,7 +317,7 @@ void SpecialMerchantShopSceneCore::Run()
                     quantity_selector.Update();
                 break;
             case SPECIAL_MERCHANT_LEAVE:
-                if (dialog_state == 3 && !blend.IsQueued()) {
+                if (dialog_state == UI_WINDOW_READY && !blend.IsQueued()) {
                     exiting = 1;
                     blend.End(0x889, 1, 1);
                     GetHardwareCommandList(&state)->Append(blend.object);

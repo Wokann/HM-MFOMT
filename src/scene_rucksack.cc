@@ -584,7 +584,7 @@ void RucksackMenuCore::Run()
                 UpdateDescription(cursor->selection);
             break;
         case 1:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 if (ui.GetChoiceResult() == 1)
                     DiscardItem(cursor->selection);
@@ -593,7 +593,7 @@ void RucksackMenuCore::Run()
             }
             break;
         case 2:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 UpdateDescription(previous);
                 phase = 0;

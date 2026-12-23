@@ -613,7 +613,7 @@ void UpdateFrisbeeDialogue(FrisbeeCore * core)
 
     HardwareMusicPlayerSlot * const music = &core->music_player_1;
     switch (window->Update(input, sprites, display, links, interrupts, music)) {
-    case 0:
+    case UI_WINDOW_HIDDEN:
         if (core->dialogue_phase == DIALOGUE_REQUEST_WINDOW) {
             OpenUiWindow(core->ui_state.Get());
             core->dialogue_phase = DIALOGUE_QUEUE_MESSAGE;
@@ -621,7 +621,7 @@ void UpdateFrisbeeDialogue(FrisbeeCore * core)
             core->dialogue_phase = DIALOGUE_FINISHED;
         }
         break;
-    case 3:
+    case UI_WINDOW_READY:
         if (core->dialogue_phase == DIALOGUE_MESSAGE_COMPLETE) {
             CloseUiWindow(core->ui_state.Get());
             core->dialogue_phase = DIALOGUE_CLOSE_WINDOW;
@@ -709,11 +709,11 @@ void UpdateFrisbeeDialogue(FrisbeeCore * core)
             }
         }
         break;
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-    case 6:
+    case UI_WINDOW_OPENING:
+    case UI_WINDOW_CLOSING:
+    case UI_WINDOW_PRINTING:
+    case UI_WINDOW_WAITING:
+    case UI_WINDOW_CHOICES:
         break;
     }
 }

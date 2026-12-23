@@ -813,7 +813,7 @@ void UpdateShopScreenDisplay(ShopScreenCore * shop)
     HardwareMusicPlayerSlot * music = &shop->music;
     shop->dialog_state = dialog.Update(input, sprites, display, commands, interrupts, music);
 
-    animate = shop->dialog_state == 3 && !shop->quantity_selector.IsActive();
+    animate = shop->dialog_state == UI_WINDOW_READY && !shop->quantity_selector.IsActive();
 
     if (shop->rows.count) {
         u32 i = 0;

@@ -587,7 +587,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             break;
         }
         case DISPLAY_CONFIRMATION:
-            if (ui_update_state == 3) {
+            if (ui_update_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&ui);
                 SetUiWindowChoices(&ui, gText_BlacksmithUpgrade_ResultYes,
                     gText_BlacksmithUpgrade_ResultNo, nullptr, nullptr, nullptr, nullptr, nullptr);
@@ -595,7 +595,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             }
             break;
         case WAIT_FOR_ANSWER:
-            if (ui_update_state == 3) {
+            if (ui_update_state == UI_WINDOW_READY) {
                 switch (ui.GetChoiceResult()) {
                 case 1:
                     if (confirm_downgrade) {
@@ -627,7 +627,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             }
             break;
         case CLOSE_MESSAGE:
-            if (ui_update_state == 3) {
+            if (ui_update_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&ui);
                 UpdateDescription(cursor->selection);
                 phase = SELECT_ITEMS;
@@ -642,7 +642,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             // Fall through while the blend is still queued.
         }
         case LEAVE_WITHOUT_ORDER:
-            if (ui_update_state == 3 && !blend.IsQueued()) {
+            if (ui_update_state == UI_WINDOW_READY && !blend.IsQueued()) {
                 finished = true;
                 i16 step = 0x889;
                 blend.End(step, 1, 1);

@@ -637,7 +637,7 @@ void ToolChestSceneCore::Run()
                 UpdateDescription(cursor->selection);
             break;
         case 1:
-            if (ui_update_state == 3)
+            if (ui_update_state == UI_WINDOW_READY)
             {
                 UpdateDescription(previous);
                 phase = 0;

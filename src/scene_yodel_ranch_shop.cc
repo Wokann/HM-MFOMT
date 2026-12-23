@@ -837,7 +837,7 @@ i32 YodelRanchShopSceneCore::Run()
                 break;
             }
             case LIVESTOCK_BUY_ANIMAL:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     LivestockShopCatalogEntry & item = selection.entry;
                     item = gLivestockShopCatalog[catalog[selected_row]];
                     SubtractMoneyFromAccount(&save->money_account, item.price);
@@ -885,21 +885,21 @@ i32 YodelRanchShopSceneCore::Run()
                 phase = LIVESTOCK_PURCHASED;
                 break;
             case LIVESTOCK_PURCHASED:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_LivestockShop_PurchaseMorePrompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                     phase = LIVESTOCK_MESSAGE;
                 }
                 break;
             case LIVESTOCK_MESSAGE:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     previous_selected_row = -1;
                     HideUiWindowPortrait(&dialog);
                     phase = LIVESTOCK_BROWSE;
                 }
                 break;
             case LIVESTOCK_SOLD:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     ClearScrollBuffer(scroll.Get());
                     row = DrawCatalog();
                     scroll_y = 0;
@@ -914,7 +914,7 @@ i32 YodelRanchShopSceneCore::Run()
                 }
                 break;
             case LIVESTOCK_CONFIRM_SALE:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     switch (dialog.GetChoiceResult()) {
                     case 1: {
                         // Take a copy before crediting the account and removing the animal.
@@ -949,7 +949,7 @@ i32 YodelRanchShopSceneCore::Run()
                 }
                 break;
             case LIVESTOCK_CLOSE:
-                if (dialog_state == 3 && !selection.fade.IsQueued()) {
+                if (dialog_state == UI_WINDOW_READY && !selection.fade.IsQueued()) {
                     leaving = true;
                     selection.fade.End(fade_step, 1, 1);
                     GetHardwareCommandList(&state)->Append(selection.fade.object);

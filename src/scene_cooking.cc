@@ -1667,15 +1667,15 @@ extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_reci
 extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
 {
     switch (core->ui_update_state) {
-    case 0:
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-    case 6:
+    case UI_WINDOW_HIDDEN:
+    case UI_WINDOW_OPENING:
+    case UI_WINDOW_CLOSING:
+    case UI_WINDOW_PRINTING:
+    case UI_WINDOW_WAITING:
+    case UI_WINDOW_CHOICES:
     default:
         break;
-    case 3:
+    case UI_WINDOW_READY:
         if (core->dialogue_phase == 0) {
             core->dialogue_phase = 3;
         } else if (core->dialogue_phase == 5) {

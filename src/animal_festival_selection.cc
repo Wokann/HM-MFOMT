@@ -754,7 +754,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             break;
         }
         case FESTIVAL_SELECTION_SHOW_ELIGIBILITY:
-            if (response != 3)
+            if (response != UI_WINDOW_READY)
                 break;
             switch (core->eligibility) {
             case FESTIVAL_SELECTION_ELIGIBLE:
@@ -822,14 +822,14 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             }
             break;
         case FESTIVAL_SELECTION_DISMISS_INELIGIBLE:
-            if (response != 3)
+            if (response != UI_WINDOW_READY)
                 break;
             core->eligibility = FESTIVAL_SELECTION_UNCHECKED;
             core->phase = FESTIVAL_SELECTION_BROWSE;
             CloseUiWindow(&core->ui);
             break;
         case FESTIVAL_SELECTION_CONFIRM_ANIMAL: {
-            if (response != 3)
+            if (response != UI_WINDOW_READY)
                 break;
             char const * const chicken_accepted = gText_AnimalContest_ChickenEntryAccepted;
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -880,7 +880,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             break;
         }
         case FESTIVAL_SELECTION_ASK_TO_CANCEL: {
-            if (response != 3)
+            if (response != UI_WINDOW_READY)
                 break;
             char const * const chicken_question = gText_AnimalContest_ChickenEntryDeclinedQuestion;
 #if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
@@ -908,7 +908,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             break;
         }
         case FESTIVAL_SELECTION_CONFIRM_CANCEL:
-            if (response != 3)
+            if (response != UI_WINDOW_READY)
                 break;
             switch (core->kind) {
             case FESTIVAL_ANIMAL_CHICKEN:
@@ -950,13 +950,13 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             }
             break;
         case FESTIVAL_SELECTION_DISMISS_RETRY:
-            if (response == 3) {
+            if (response == UI_WINDOW_READY) {
                 core->phase = FESTIVAL_SELECTION_BROWSE;
                 CloseUiWindow(&core->ui);
             }
             break;
         case FESTIVAL_SELECTION_FINISH_CANCELLED:
-            if (response == 3) {
+            if (response == UI_WINDOW_READY) {
                 core->phase = FESTIVAL_SELECTION_FADING_OUT;
                 CloseUiWindow(&core->ui);
                 core->result.kind = core->kind;
@@ -969,7 +969,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             }
             break;
         case FESTIVAL_SELECTION_FINISH_ACCEPTED:
-            if (response == 3) {
+            if (response == UI_WINDOW_READY) {
                 core->result.kind = core->kind;
                 core->result.animal_index = *(core->selected_row + core->animal_slots.slots);
                 leaving = true;
@@ -994,7 +994,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         else
             core->up_arrow.visible = 1;
         animate = false;
-        if (response == 0)
+        if (response == UI_WINDOW_HIDDEN)
             animate = true;
         if (core->cursor.visible) {
             if (animate)

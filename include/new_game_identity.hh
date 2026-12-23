@@ -65,8 +65,8 @@ struct NewGameIdentityCore : HardwareContext {
     GameSceneTalkWindowOwner ui_state;
     HardwareMusicPlayerSlot music;
     FixedStr<15> fields[NEW_GAME_IDENTITY_FIELD_COUNT];
-    u8 unk_1A74;
-    u8 unk_1A75;
+    u8 confirmation_closed;
+    u8 choice_made;
     u8 confirmed;
     u8 unk_1A77;
 };

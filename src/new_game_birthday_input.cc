@@ -160,7 +160,7 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
     HardwareInterruptList * manager = GetHardwareInterruptList(&core->state);
     HardwareMusicPlayerSlot * music = &core->music_player_1;
     switch (ui->Update(&state->input, sprites, display, links, manager, music)) {
-    case 0:
+    case UI_WINDOW_HIDDEN:
         if (core->dialogue_state == 0) {
             OpenUiWindow(core->ui_state.Get());
             core->dialogue_state = 3;
@@ -168,7 +168,7 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
             core->dialogue_state = 2;
         }
         break;
-    case 3:
+    case UI_WINDOW_READY:
         if (core->dialogue_state == 5) {
             CloseUiWindow(core->ui_state.Get());
             core->dialogue_state = 1;
@@ -184,11 +184,11 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
             core->dialogue_state = 4;
         }
         break;
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-    case 6:
+    case UI_WINDOW_OPENING:
+    case UI_WINDOW_CLOSING:
+    case UI_WINDOW_PRINTING:
+    case UI_WINDOW_WAITING:
+    case UI_WINDOW_CHOICES:
         break;
     }
 }

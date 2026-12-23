@@ -68,7 +68,6 @@ enum {
     SeedPriceFirstTile = 160,
     QuantitySelectorColumn = 5,
     SeedShopFadeStep = 0x889,
-    SeedShopNoticeComplete = 3,
 };
 
 inline void ShowSeedShopMessage(ShopScreenCore * shop, char const * text, u32 portrait)
@@ -260,14 +259,14 @@ void SupermarketSceneCore::Run()
         }
 
         case OfferMoreSeeds:
-            if (dialog_state == SeedShopNoticeComplete) {
+            if (dialog_state == UI_WINDOW_READY) {
                 ShowSeedShopMessage(this, gText_Supermarket_PurchaseMorePrompt, TALK_PORTRAIT_JEFF_NORMAL);
                 phase = DismissSeedNotice;
             }
             break;
 
         case DismissSeedNotice:
-            if (dialog_state == SeedShopNoticeComplete) {
+            if (dialog_state == UI_WINDOW_READY) {
                 HideUiWindowPortrait(&dialog);
                 phase = BrowseSeeds;
                 previous_selected_row = -1;
@@ -339,7 +338,7 @@ void SupermarketSceneCore::Run()
             break;
 
         case ConfirmSeedShopExit:
-            if (dialog_state == SeedShopNoticeComplete && !fade->IsLinked()) {
+            if (dialog_state == UI_WINDOW_READY && !fade->IsLinked()) {
                 closing = true;
                 i16 step = SeedShopFadeStep;
                 fade->blend.End(step, 1, 1);
@@ -544,7 +543,7 @@ deliver_food:
                 }
                 break;
             case ShowFoodPurchaseReceipt:
-                if (dialog_state == SeedShopNoticeComplete) {
+                if (dialog_state == UI_WINDOW_READY) {
                     *current_phase = FadeOutFoodPurchase;
                     closing = true;
                     fade->blend.End(SeedShopFadeStep, 1, 1);

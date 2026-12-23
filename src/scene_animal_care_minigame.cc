@@ -744,7 +744,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
         }
 
         switch (window_state) {
-        case 0:
+        case UI_WINDOW_HIDDEN:
             if (lesson == StartMessage)
                 phase = 1;
             else if (lesson == MissedFeeds) {
@@ -813,7 +813,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 }
             }
             break;
-        case 3:
+        case UI_WINDOW_READY:
             switch (previous_state) {
             default:
                 CloseUiWindow(ui_state.Get());
@@ -890,15 +890,15 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 break;
             }
             break;
-        case 4:
+        case UI_WINDOW_PRINTING:
             if (lesson == FeedingExample && previous_state == UI_WINDOW_WAITING) {
                 ++message_pauses;
                 if (!feeding_shown && message_pauses == 2)
                     ui_state->DisableResume();
             }
             break;
-        case 5:
-        case 6:
+        case UI_WINDOW_WAITING:
+        case UI_WINDOW_CHOICES:
             break;
         }
 
@@ -1318,24 +1318,24 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
         u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
 
         switch (next_state) {
-        case 0:
+        case UI_WINDOW_HIDDEN:
             if (!score_pending)
                 core->phase = 2;
             else
                 OpenUiWindow(core->ui_state.Get());
             break;
-        case 3:
+        case UI_WINDOW_READY:
             if (previous_state == UI_WINDOW_OPENING) {
                 SetUiWindowText(core->ui_state.Get(), score_message);
                 core->ui_state->DisableResume();
                 score_pending = false;
             }
             // Fall through to the timeout while the window is active.
-        case 1:
-        case 2:
-        case 4:
-        case 5:
-        case 6:
+        case UI_WINDOW_OPENING:
+        case UI_WINDOW_CLOSING:
+        case UI_WINDOW_PRINTING:
+        case UI_WINDOW_WAITING:
+        case UI_WINDOW_CHOICES:
             if (++elapsed_frames > 120) {
                 core->ui_state->EnableResume();
                 CloseUiWindow(core->ui_state.Get());
@@ -1667,16 +1667,16 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                 state = window->Update(input, sprites, display, commands, interrupts, music);
             }
             switch (state) {
-            case 0:
+            case UI_WINDOW_HIDDEN:
                 OpenUiWindow(core->ui_state.Get());
                 break;
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 6:
+            case UI_WINDOW_OPENING:
+            case UI_WINDOW_CLOSING:
+            case UI_WINDOW_PRINTING:
+            case UI_WINDOW_WAITING:
+            case UI_WINDOW_CHOICES:
                 break;
-            case 3:
+            case UI_WINDOW_READY:
                 if (previous_window_state == UI_WINDOW_OPENING) {
                     SetUiWindowText(core->ui_state.Get(),
                                     gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary);

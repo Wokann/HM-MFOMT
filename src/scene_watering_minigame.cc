@@ -695,7 +695,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
         HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
         switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music)) {
-        case 0:
+        case UI_WINDOW_HIDDEN:
             if (page == START_GAME) {
                 core->phase = WATERING_TARGET_SCORE;
             } else if (page == MISTAKE_DEMO) {
@@ -737,7 +737,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                     ++page;
             }
             break;
-        case 3:
+        case UI_WINDOW_READY:
             switch (previous_state) {
             default:
                 CloseUiWindow(core->ui_state.Get());
@@ -809,11 +809,11 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
             }
             }
             break;
-        case 1:
-        case 2:
-        case 4:
-        case 5:
-        case 6:
+        case UI_WINDOW_OPENING:
+        case UI_WINDOW_CLOSING:
+        case UI_WINDOW_PRINTING:
+        case UI_WINDOW_WAITING:
+        case UI_WINDOW_CHOICES:
             break;
         }
 
@@ -1388,13 +1388,13 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
         switch (next_state)
         {
-        case 0:
+        case UI_WINDOW_HIDDEN:
             if (pending_score == 0)
                 core->phase = WATERING_DEMONSTRATION;
             else
                 OpenUiWindow(core->ui_state.Get());
             break;
-        case 3:
+        case UI_WINDOW_READY:
             if (previous_state == UI_WINDOW_OPENING)
             {
                 SetUiWindowText(core->ui_state.Get(), message);
@@ -1402,11 +1402,11 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
                 pending_score = 0;
             }
             // Fall through to the window timeout.
-        case 1:
-        case 2:
-        case 4:
-        case 5:
-        case 6:
+        case UI_WINDOW_OPENING:
+        case UI_WINDOW_CLOSING:
+        case UI_WINDOW_PRINTING:
+        case UI_WINDOW_WAITING:
+        case UI_WINDOW_CHOICES:
             if (++elapsed_frames > 120)
             {
                 core->ui_state->EnableResume();
@@ -1933,21 +1933,21 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
             HardwareInterruptList * events = GetHardwareInterruptList(&core->state);
             HardwareMusicPlayerSlot * music = &core->music_player_1;
             switch (dialog->Update(input, sprites, display, commands, events, music)) {
-            case 0:
+            case UI_WINDOW_HIDDEN:
                 OpenUiWindow(core->ui_state.Get());
                 break;
-            case 3:
+            case UI_WINDOW_READY:
                 if (previous_window_state == UI_WINDOW_OPENING) {
                     SetUiWindowText(core->ui_state.Get(), gText_HarvestSpriteMiniGame_Watering_ScoreSummary);
                     core->ui_state->DisableResume();
                     core->show_score_summary = previous_window_state;
                 }
                 break;
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 6:
+            case UI_WINDOW_OPENING:
+            case UI_WINDOW_CLOSING:
+            case UI_WINDOW_PRINTING:
+            case UI_WINDOW_WAITING:
+            case UI_WINDOW_CHOICES:
                 break;
             }
             switch (static_cast<i32>(core->result_phase)) {

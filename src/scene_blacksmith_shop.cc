@@ -407,27 +407,27 @@ u32 BlacksmithShopSceneCore::Run()
                 break;
             }
             case BLACKSMITH_AFTER_TOOL_PURCHASE:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_Blacksmith_PurchaseMore);
                     dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                     phase = BLACKSMITH_RETURN_TO_CATALOG;
                 }
                 break;
             case BLACKSMITH_AFTER_DECLINING_ORDER:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_Blacksmith_PurchaseMore);
                     phase = BLACKSMITH_RETURN_TO_CATALOG;
                 }
                 break;
             case BLACKSMITH_RETURN_TO_CATALOG:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     HideUiWindowPortrait(&dialog);
                     phase = BLACKSMITH_BROWSE;
                     previous_selected_row = -1;
                 }
                 break;
             case BLACKSMITH_OFFER_CRAFT_ORDER:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     SetUiWindowChoices(&dialog, gText_Blacksmith_MakeIt,
                         gText_Blacksmith_DontMakeIt, nullptr, nullptr, nullptr, nullptr, nullptr);
                     HideUiWindowPortrait(&dialog);
@@ -435,7 +435,7 @@ u32 BlacksmithShopSceneCore::Run()
                 }
                 break;
             case BLACKSMITH_READ_CRAFT_CHOICE:
-                if (dialog_state == 3) {
+                if (dialog_state == UI_WINDOW_READY) {
                     switch (dialog.GetChoiceResult()) {
                     case 1:
                         SetShopMessageText(this, gText_Blacksmith_StartWork);
@@ -477,7 +477,7 @@ u32 BlacksmithShopSceneCore::Run()
             case BLACKSMITH_UNUSED_PHASE:
                 break;
             case BLACKSMITH_CHECK_UPGRADE_ITEMS: {
-                if (dialog_state != 3)
+                if (dialog_state != UI_WINDOW_READY)
                     break;
                 if (save->farmer.held_tool.IsEmpty()
                     || save->farmer.held_tool.GetTool().GetId() > ITEM_TOOL_FISHING_ROD_MYTHIC) {
@@ -607,7 +607,7 @@ u32 BlacksmithShopSceneCore::Run()
                 break;
             }
             case BLACKSMITH_CLOSE_SHOP:
-                if (dialog_state == 3 && !fade.object->IsLinked()) {
+                if (dialog_state == UI_WINDOW_READY && !fade.object->IsLinked()) {
                     leaving = true;
                     fade.End(fade_step, 1, 1);
                     GetHardwareCommandList(&state)->Append(fade.object);
