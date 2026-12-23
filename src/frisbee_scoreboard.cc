@@ -7,7 +7,8 @@
 FrisbeeScoreboardCore::FrisbeeScoreboardCore(GameStateSaveImage * image)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)),
       save(image), music_player(2), arrow_archive(&gUiNavigationArrowArchive),
-      up_arrow(&arrow_archive, 0), down_arrow(&arrow_archive, 1),
+      up_arrow(&arrow_archive, NAVIGATION_ARROW_UP),
+      down_arrow(&arrow_archive, NAVIGATION_ARROW_DOWN),
       sprite_tiles(4), scroll_y(0)
 {
 }

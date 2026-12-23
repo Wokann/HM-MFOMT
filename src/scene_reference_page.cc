@@ -41,7 +41,8 @@ extern template u32 * std::__lower_bound(
 ReferencePageSceneCore::ReferencePageSceneCore(GameStateSaveImage * image, i32 page)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image), music(1),
       title(), arrow_archive(&gUiNavigationArrowArchive), cursor_archive(&gUiHandCursorArchive),
-      up_arrow(&arrow_archive, 0), down_arrow(&arrow_archive, 1),
+      up_arrow(&arrow_archive, NAVIGATION_ARROW_UP),
+      down_arrow(&arrow_archive, NAVIGATION_ARROW_DOWN),
       cursor(&cursor_archive, 0), arrow_tiles(4), arrow_palette(),
       title_sprite_tiles(6), title_sprite_palette(), cursor_tiles(2), cursor_palette(),
       starred_lines()

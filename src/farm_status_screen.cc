@@ -1391,12 +1391,12 @@ void FarmStatusScreenCore::ChangePage(i32 direction)
     pages[selected_page].scroll_position = GetScrollMenuPosition(this);
     ClearScrollMenuPage(this);
     switch (direction) {
-    case 0:
+    case NEXT_PAGE:
         ++selected_page;
         if (selected_page == pages.count)
             selected_page = 0;
         break;
-    case 1:
+    case PREVIOUS_PAGE:
     {
         u32 previous = selected_page;
         if (previous == 0)

@@ -28,6 +28,20 @@ struct IndexedResourceEntry
     u16 metric;
 };
 
+enum NavigationArrowId
+{
+    NAVIGATION_ARROW_UP,
+    NAVIGATION_ARROW_DOWN,
+    NAVIGATION_ARROW_RIGHT,
+    NAVIGATION_ARROW_LEFT,
+};
+
+enum ShopQuantityArrowId
+{
+    SHOP_QUANTITY_ARROW_UP,
+    SHOP_QUANTITY_ARROW_DOWN,
+};
+
 // Each resource defines its own array sizes. Only the loader needs the byte layout.
 EXTERN_C
 extern struct ActorsArchive const gActorIndexedResourceArchive;

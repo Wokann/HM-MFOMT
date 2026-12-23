@@ -15,8 +15,10 @@ inline ScrollMenuSprite::ScrollMenuSprite(IndexedResourceProvider * provider, u3
 
 ScrollMenu::ScrollMenu(u8 select_exit)
     : HardwareContext(), page(nullptr), archive(&gUiNavigationArrowArchive),
-      scroll_up(&archive, 0, 232, 24), scroll_down(&archive, 1, 232, 152),
-      next_page(&archive, 2, 232, 8), previous_page(&archive, 3, 0, 8),
+      scroll_up(&archive, NAVIGATION_ARROW_UP, 232, 24),
+      scroll_down(&archive, NAVIGATION_ARROW_DOWN, 232, 152),
+      next_page(&archive, NAVIGATION_ARROW_RIGHT, 232, 8),
+      previous_page(&archive, NAVIGATION_ARROW_LEFT, 0, 8),
       allow_select_exit(select_exit)
 {
     EnableHardwareForcedBlank(this);
@@ -185,7 +187,7 @@ void RunScrollMenu(ScrollMenu * menu)
             u32 const right = repeated.value << 27;
             u32 const left = repeated.value << 26;
             if ((right >> 31) != (left >> 31)) {
-                menu->ChangePage(!repeated.buttons.right);
+                menu->ChangePage(repeated.buttons.right ? ScrollMenu::NEXT_PAGE : ScrollMenu::PREVIOUS_PAGE);
                 position = GetScrollMenuPosition(menu) << 4;
             }
         }

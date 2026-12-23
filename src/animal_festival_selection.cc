@@ -23,7 +23,8 @@ FestivalAnimalSelectionCore::FestivalAnimalSelectionCore(SceneTransitionOwner ne
     GameStateSaveImage * image, i32 animal_kind)
     : continuation(next), save(image), kind(animal_kind), result(), scroll(), scroll_position(0),
       arrow_archive(&gUiNavigationArrowArchive), cursor_archive(&gUiHandCursorArchive),
-      up_arrow(&arrow_archive, 0), down_arrow(&arrow_archive, 1), cursor(&cursor_archive),
+      up_arrow(&arrow_archive, NAVIGATION_ARROW_UP),
+      down_arrow(&arrow_archive, NAVIGATION_ARROW_DOWN), cursor(&cursor_archive),
       ui(0, 29, 0, 0, ObjTileCollection(), ObjPaletteCollection()),
       eligibility(FESTIVAL_SELECTION_UNCHECKED), animal_slots(), selected_row(0),
       cursor_tiles(1), arrow_tiles(2), music(1), phase(FESTIVAL_SELECTION_BROWSE)

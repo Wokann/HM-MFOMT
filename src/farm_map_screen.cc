@@ -534,8 +534,10 @@ static inline void AddFarmMapLocation(FarmMapScreenCore * map, Location location
 inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTransitionOwner next)
     : save(image), continuation(next), scroll_y(0), scroll_x(0),
       arrow_archive(&gUiNavigationArrowArchive),
-      up_arrow(&arrow_archive, 0, 0x100), down_arrow(&arrow_archive, 1, 0x100),
-      right_arrow(&arrow_archive, 2, 0x100), left_arrow(&arrow_archive, 3, 0x100),
+      up_arrow(&arrow_archive, NAVIGATION_ARROW_UP, 0x100),
+      down_arrow(&arrow_archive, NAVIGATION_ARROW_DOWN, 0x100),
+      right_arrow(&arrow_archive, NAVIGATION_ARROW_RIGHT, 0x100),
+      left_arrow(&arrow_archive, NAVIGATION_ARROW_LEFT, 0x100),
       marker_archive(&gFarmStatusMapIndexedResourceArchive),
       markers(MapMarkers::Allocator())
 {

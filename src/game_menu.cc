@@ -497,7 +497,8 @@ GameSceneMenuTilemapData::GameSceneMenuTilemapData(GameSceneMenuCorePrefix * own
     : core(owner),
       upper_arrow_tiles(2), lower_arrow_tiles(2), arrow_palette(),
       archive(&gUiNavigationArrowArchive),
-      upper_arrow(&archive, 0, 0x100), lower_arrow(&archive, 1, 0x100), page_index(0), commands()
+      upper_arrow(&archive, NAVIGATION_ARROW_UP, 0x100),
+      lower_arrow(&archive, NAVIGATION_ARROW_DOWN, 0x100), page_index(0), commands()
 {
 }
 

@@ -28,7 +28,8 @@ HorseRaceMedalExchangeCore::HorseRaceMedalExchangeCore(GameStateSaveImage * imag
           ObjTileCollection(), ObjPaletteCollection())),
       music_1(1), music_0(0), music_2(2), arrow_archive(&gUiNavigationArrowArchive),
       cursor_archive(&gUiHandCursorArchive),
-      up_arrow(&arrow_archive, 0), down_arrow(&arrow_archive, 1),
+      up_arrow(&arrow_archive, NAVIGATION_ARROW_UP),
+      down_arrow(&arrow_archive, NAVIGATION_ARROW_DOWN),
       cursor(&cursor_archive, 0), glyph_tiles(7), glyph_palette(),
       arrow_tiles(4), arrow_palette(), cursor_tiles(2), cursor_palette()
 {

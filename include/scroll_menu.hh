@@ -108,8 +108,13 @@ struct ScrollMenuSprite
 
 struct ScrollMenu : HardwareContext
 {
+    enum PageDirection
+    {
+        NEXT_PAGE,
+        PREVIOUS_PAGE,
+    };
+
     ScrollMenu(u8 allow_select_exit);
-    // RunScrollMenu dispatches left/right as 0/1 through virtual slot 0x0C.
     virtual void ChangePage(i32 direction) = 0;
 
     ScrollMenuPageOwner page;
