@@ -53,6 +53,22 @@ struct ChickenFestivalSlot {
         ATTACKING,
     };
 
+    enum Action {
+        ACTION_AI_MOVEMENT,
+        ACTION_REST,
+        ACTION_ALTERNATE_REST,
+        ACTION_IDLE,
+    };
+
+    enum Reaction {
+        REACTION_NONE,
+        REACTION_MISS,
+        REACTION_HIT_TARGET,
+        REACTION_WON_CLASH,
+        REACTION_GOT_HIT,
+        REACTION_LOST_CLASH,
+    };
+
     enum Direction {
         DIRECTION_UP = 0,
         DIRECTION_RIGHT = 1,
@@ -66,7 +82,7 @@ struct ChickenFestivalSlot {
     u32 direction;                /* +0x08 */
     u32 cached_direction;         /* +0x0C */
     u32 action_choice;            /* +0x10 */
-    u32 flags;                    /* +0x14 */
+    u32 reaction;                 /* +0x14 */
     i32 ring_boundary_result;      /* +0x18 */
     u8 attack_frame;              /* +0x1C */
     u8 attack_check_timer;        /* +0x1D */
@@ -79,11 +95,13 @@ struct ChickenFestivalSlot {
     u8 ai_turn_ticks;             /* +0x27 */
     u8 ai_action_ticks;           /* +0x28 */
     u8 sprite_priority;           /* +0x29 */
-    u16 sprite_y_q8;              /* +0x2A, state 5 sprite Y */
-    u8 unk_2C[3];                 /* +0x2C, +0x2D used by the phase updater */
-    u8 unk_2F;                    /* +0x2F */
-    u8 unk_30;                    /* +0x30 */
-    u8 unk_31;                    /* +0x31 */
+    u16 sprite_y_q8;              /* +0x2A, attack sprite Y */
+    u8 round_sprite_timer_active; /* +0x2C */
+    u8 attack_active;             /* +0x2D */
+    u8 reaction_active;           /* +0x2E */
+    u8 won_last_attack;           /* +0x2F */
+    u8 allow_action_choice;       /* +0x30 */
+    u8 graphics_dirty;            /* +0x31 */
     ChickenFestivalSlotPresentation presentation; /* +0x32 */
 };
 
@@ -108,6 +126,13 @@ struct ChickenFestivalMinigameScene : AScene {
 // Native allocation and constructor/destructor accesses verify this layout.
 // Unrecovered fields remain RAM storage, not fabricated semantic objects.
 struct ChickenFestivalMinigameCore : HardwareContext {
+    enum RoundPhase {
+        ROUND_PREVIEW,
+        ROUND_INTRODUCTION,
+        ROUND_ACTIVE,
+        ROUND_RESULT,
+    };
+
     ChickenFestivalMinigameCore(ChickenFestivalEntrant const & entrant);
     bool HasWon() const;
     SceneTransitionOwner Run();
@@ -196,10 +221,12 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     bool won;
     u8 paused;
     bool finished;
-    u8 unk_B33[0xB35 - 0xB33];
+    u8 show_instructions;         /* +0xB33 */
+    u8 introduction_finished;     /* +0xB34 */
     char name_part[5];
     u8 opponent_response_ticks;        /* +0xB3A */
-    u8 unk_B3B[2];            /* +0xB3B */
+    u8 demonstration_frame;       /* +0xB3B */
+    u8 instruction_page;          /* +0xB3C */
     u8 opponent_indices[3];   /* +0xB3D */
     // The arena renderer resolves a new animation when a requested frame changes.
     u32 round_sprite_frames[2];        /* +0xB40 */
@@ -212,18 +239,17 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     u8 ai_turn_interval;       /* +0xB5B */
     u8 cone_radii[2];            /* +0xB5C */
     u8 default_movement_step;    /* +0xB5E */
-    u8 unk_B5F;
-    u16 unk_B60;
-    u16 unk_B62;
-    u16 unk_B64;
-    u16 unk_B66;
-    u16 unk_B68;
+    u16 miss_step;
+    u16 successful_attack_step;
+    u16 knockback_step;
+    u16 initial_hit_step;
+    u16 clash_knockback_step;
     ChickenFestivalResponseThresholds response_thresholds[4]; /* +0xB6A */
     u16 cone_half_angle;        /* +0xB72 */
-    u8 unk_B74;
-    u8 unk_B75;
-    u8 unk_B76;
-    u8 unk_B77;
+    u8 hit_duration;
+    u8 miss_duration;
+    u8 clash_win_duration;
+    u8 clash_loss_duration;
 };
 
 extern "C" void UpdateChickenFestivalOpponentResponse(ChickenFestivalMinigameCore *);
