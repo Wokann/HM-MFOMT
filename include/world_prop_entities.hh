@@ -173,9 +173,9 @@ struct DogBallEntity : AEntity {
         CARRIED_IDLE = 21,
         CARRIED_WALK = 25,
         CARRIED_RUN = 29,
-        CARRIED_GROUP_3 = 33,
-        CARRIED_GROUP_4 = 37,
-        CARRIED_GROUP_5 = 41,
+        CARRIED_PICK_UP_BALL = 33,
+        CARRIED_STATIONARY_4 = 37,
+        CARRIED_STATIONARY_5 = 41,
         CARRIED_JUMP = 45,
         NOT_CARRIED = 49,
     };

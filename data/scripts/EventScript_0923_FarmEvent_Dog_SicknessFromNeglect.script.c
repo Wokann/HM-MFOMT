@@ -27,7 +27,7 @@ void EventScript_0923_FarmEvent_Dog_SicknessFromNeglect(void)
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     PreparePlayerForScriptedAnimation();
     SetEntityPosition(ENTITY_FARM_DOG, X(262), Y(124), FACING_RIGHT);
-    SetEntityAnimation(ENTITY_FARM_DOG, ANIMATION_FARM_DOG_SICK_IDLE);
+    SetEntityAnimation(ENTITY_FARM_DOG, ANIMATION_FARM_DOG_SLEEP);
     SetEntityPosition(ENTITY_DOCTOR, X(248), Y(88), FACING_DOWN);
     SetEntityAnimation(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -69,7 +69,7 @@ void EventScript_0923_FarmEvent_Dog_SicknessFromNeglect(void)
             SetEntityPosition(ENTITY_FARM_DOG, X(360), Y(112), FACING_LEFT);
             break;
     }
-    SetEntityAnimation(ENTITY_FARM_DOG, ANIMATION_FARM_DOG_SICK_IDLE);
+    SetEntityAnimation(ENTITY_FARM_DOG, ANIMATION_FARM_DOG_SLEEP);
     JumpToScript(EventScript_1054_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing);
     return;
 }

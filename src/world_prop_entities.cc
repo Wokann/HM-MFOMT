@@ -318,14 +318,14 @@ static inline u32 GetDogBallCarriedAnimationIndex(u32 dog_animation, u32 directi
     case ANIMATION_FARM_DOG_RUN:
         base = DogBallEntity::CARRIED_RUN;
         break;
-    case ANIMATION_ID_0872:
-        base = DogBallEntity::CARRIED_GROUP_3;
+    case ANIMATION_FARM_DOG_PICK_UP_BALL:
+        base = DogBallEntity::CARRIED_PICK_UP_BALL;
         break;
-    case ANIMATION_ID_0876:
-        base = DogBallEntity::CARRIED_GROUP_4;
+    case ANIMATION_FARM_DOG_STATIONARY_4:
+        base = DogBallEntity::CARRIED_STATIONARY_4;
         break;
-    case ANIMATION_ID_0880:
-        base = DogBallEntity::CARRIED_GROUP_5;
+    case ANIMATION_FARM_DOG_STATIONARY_5:
+        base = DogBallEntity::CARRIED_STATIONARY_5;
         break;
     case ANIMATION_FARM_DOG_JUMP:
         base = DogBallEntity::CARRIED_JUMP;

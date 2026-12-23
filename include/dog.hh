@@ -6,6 +6,23 @@
 
 #include "pet.hh"
 
+enum DogBehavior {
+    DOG_BEHAVIOR_IDLE,
+    DOG_BEHAVIOR_WALK,
+    DOG_BEHAVIOR_RUN,
+    DOG_BEHAVIOR_PICK_UP_BALL,
+    DOG_BEHAVIOR_STATIONARY_4,
+    DOG_BEHAVIOR_STATIONARY_5,
+    DOG_BEHAVIOR_STATIONARY_6,
+    DOG_BEHAVIOR_STATIONARY_7,
+    DOG_BEHAVIOR_SLEEP,
+    DOG_BEHAVIOR_STATIONARY_9,
+    DOG_BEHAVIOR_STATIONARY_10,
+    DOG_BEHAVIOR_ATTACK,
+    DOG_BEHAVIOR_JUMP,
+    DOG_BEHAVIOR_COUNT,
+};
+
 // These four- and eight-byte payloads share the dog's saved state storage.
 struct DogMovementState {
     u16 frames_remaining;

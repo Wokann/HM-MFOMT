@@ -254,9 +254,9 @@ void DogActor::PauseMovement(u32 frames)
         DropBall();
     DogMovementState command;
     command.frames_remaining = frames;
-    command.behavior = 0;
+    command.behavior = DOG_BEHAVIOR_IDLE;
     dog->SetMovementState(&command);
-    SetBehavior(0, facing);
+    SetBehavior(DOG_BEHAVIOR_IDLE, facing);
 }
 
 bool IsDogActorCarryingBall(DogActor const * actor)
@@ -340,7 +340,7 @@ void DogActor::UpdateBehavior()
                 jump_target_x = next_x;
                 jump_target_y = next_y;
                 jump_in_progress = true;
-                SetBehavior(12, facing);
+                SetBehavior(DOG_BEHAVIOR_JUMP, facing);
                 if (saved->state == Dog::STATE_RETURN_BALL) {
                     if (ball != nullptr || (ball = static_cast<DogBallEntity *>(world.GetEntity(ENTITY_BALL))) != nullptr) {
                         if (ball->GetMap() == map)
@@ -381,7 +381,7 @@ void DogActor::UpdateBehavior()
                 u32 night = hour - 6 > 14;
                 u32 stage = saved->GetGrowthStage();
                 ActorBehaviorTiming const * table = gDogBehaviorTimings[night][stage];
-                u32 behavior = SelectActorBehaviorTimingIndex(table, 13);
+                u32 behavior = SelectActorBehaviorTimingIndex(table, DOG_BEHAVIOR_COUNT);
                 ActorBehaviorTiming const & timing = table[behavior];
                 remaining = timing.SelectDuration(60);
                 u32 direction = facing;
@@ -417,7 +417,7 @@ void DogActor::UpdateBehavior()
                         && abs(approach.last_target_y - y) < 16)) {
                         u32 direction = GetFacing();
                         direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
-                        SetBehavior(2, direction);
+                        SetBehavior(DOG_BEHAVIOR_RUN, direction);
                         retarget = RandomBelow(30) + 1;
                         approach.last_target_x = target_x;
                         approach.last_target_y = target_y;
@@ -429,7 +429,7 @@ void DogActor::UpdateBehavior()
             }
             DogMovementState command;
             command.frames_remaining = 180;
-            command.behavior = 0;
+            command.behavior = DOG_BEHAVIOR_IDLE;
             saved->SetMovementState(&command);
             SetBehavior(GetBehavior(), facing);
             break;
@@ -464,7 +464,7 @@ void DogActor::UpdateBehavior()
                     i32 target_y = target->GetQ16Y() >> 16;
                     u32 direction = GetFacing();
                     direction = SelectRetreatFacing(x, y, target_x, target_y, bounds, direction);
-                    SetBehavior(2, direction);
+                    SetBehavior(DOG_BEHAVIOR_RUN, direction);
                     retarget = RandomBelow(30) + 1;
                 }
                 reaction.bits.frames_remaining = remaining;
@@ -474,7 +474,7 @@ void DogActor::UpdateBehavior()
                 StopActorSpriteEffect(*this);
                 DogMovementState command;
                 command.frames_remaining = 180;
-                command.behavior = 0;
+                command.behavior = DOG_BEHAVIOR_IDLE;
                 saved->SetMovementState(&command);
                 SetBehavior(GetBehavior(), facing);
             }
@@ -505,7 +505,7 @@ void DogActor::UpdateBehavior()
                             && abs(approach.last_target_y - y) < 8)) {
                             u32 direction = GetFacing();
                             direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
-                            SetBehavior(2, direction);
+                            SetBehavior(DOG_BEHAVIOR_RUN, direction);
                             retarget = RandomBelow(30) + 1;
                             approach.last_target_x = target_x;
                             approach.last_target_y = target_y;
@@ -530,7 +530,7 @@ void DogActor::UpdateBehavior()
             }
             DogMovementState command;
             command.frames_remaining = 180;
-            command.behavior = 0;
+            command.behavior = DOG_BEHAVIOR_IDLE;
             saved->SetMovementState(&command);
             SetBehavior(GetBehavior(), facing);
             break;
@@ -558,7 +558,7 @@ void DogActor::UpdateBehavior()
             RequestSound(AUDIO_SFX_MENU_CANCEL_DUPLICATE);
             DogMovementState command;
             command.frames_remaining = 180;
-            command.behavior = 0;
+            command.behavior = DOG_BEHAVIOR_IDLE;
             saved->SetMovementState(&command);
             SetBehavior(GetBehavior(), facing);
             break;
@@ -588,7 +588,7 @@ void DogActor::UpdateBehavior()
                             && abs(approach.last_target_y - y) < 16)) {
                             u32 direction = GetFacing();
                             direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
-                            SetBehavior(2, direction);
+                            SetBehavior(DOG_BEHAVIOR_RUN, direction);
                             ball->UpdateCarriedAnimation(anim_id, facing);
                             retarget = RandomBelow(30) + 1;
                             approach.last_target_x = target_x;
@@ -611,7 +611,7 @@ void DogActor::UpdateBehavior()
             DropBall();
             DogMovementState command;
             command.frames_remaining = 180;
-            command.behavior = 0;
+            command.behavior = DOG_BEHAVIOR_IDLE;
             saved->SetMovementState(&command);
             SetBehavior(GetBehavior(), facing);
             break;
@@ -640,7 +640,7 @@ void DogActor::UpdateBehavior()
                         if (draw < 251 - saved->GetAdequacy()) {
                             DogMovementState command;
                             command.frames_remaining = static_cast<u16>(RandomBelow(180));
-                            command.behavior = 0;
+                            command.behavior = DOG_BEHAVIOR_IDLE;
                             saved->SetMovementState(&command);
                             SetBehavior(GetBehavior(), facing);
                             break;
@@ -653,13 +653,13 @@ void DogActor::UpdateBehavior()
                     if (remaining == 0) {
                         u32 direction = GetFacing();
                         direction = SelectApproachFacing(x, y, target_x, target_y, bounds, direction);
-                        SetBehavior(2, direction);
+                        SetBehavior(DOG_BEHAVIOR_RUN, direction);
                         remaining = RandomBelow(30) + 1;
                     }
                     attack.retarget_frames = remaining;
                 } else {
                     RequestSound(AUDIO_SFX_DOG_INTERACTION);
-                    SetBehavior(11, facing);
+                    SetBehavior(DOG_BEHAVIOR_ATTACK, facing);
                     attack.attack_animation_active = 1;
                     attack.retarget_frames = 36;
                 }
@@ -667,7 +667,7 @@ void DogActor::UpdateBehavior()
             }
             DogMovementState command;
             command.frames_remaining = 180;
-            command.behavior = 0;
+            command.behavior = DOG_BEHAVIOR_IDLE;
             saved->SetMovementState(&command);
             SetBehavior(GetBehavior(), facing);
             break;
@@ -696,22 +696,22 @@ i32 DogActor::GetBehaviorMoveSpeed(u32 behavior) const
 {
     switch (behavior) {
     default:
-    case 0:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
+    case DOG_BEHAVIOR_IDLE:
+    case DOG_BEHAVIOR_PICK_UP_BALL:
+    case DOG_BEHAVIOR_STATIONARY_4:
+    case DOG_BEHAVIOR_STATIONARY_5:
+    case DOG_BEHAVIOR_STATIONARY_6:
+    case DOG_BEHAVIOR_STATIONARY_7:
+    case DOG_BEHAVIOR_SLEEP:
+    case DOG_BEHAVIOR_STATIONARY_9:
+    case DOG_BEHAVIOR_STATIONARY_10:
+    case DOG_BEHAVIOR_ATTACK:
         return 0;
-    case 1:
+    case DOG_BEHAVIOR_WALK:
         return 0x8000;
-    case 2:
+    case DOG_BEHAVIOR_RUN:
         return 0x10000;
-    case 12: {
+    case DOG_BEHAVIOR_JUMP: {
         Box const & box = GetBox();
         i32 distance = 16;
         switch (static_cast<i32>(facing)) {
@@ -733,15 +733,15 @@ i32 DogActor::GetBehaviorMoveSpeed(u32 behavior) const
 
 void DogActor::SetBehavior(u32 behavior, u32 direction)
 {
-    if (behavior != 12 && jump_in_progress)
-        behavior = 12;
+    if (behavior != DOG_BEHAVIOR_JUMP && jump_in_progress)
+        behavior = DOG_BEHAVIOR_JUMP;
     SetAnimIfChanged(GetBehaviorAnimation(behavior));
     SetFacingIfChanged(direction);
     SetMovementSpeed(GetBehaviorMoveSpeed(behavior));
     if (behavior != last_behavior) {
         i32 effect = -1;
-        if (behavior == 8)
-            effect = 8;
+        if (behavior == DOG_BEHAVIOR_SLEEP)
+            effect = ENTITY_EMOTE_SLEEP;
         if (effect >= 0)
             StartActorSpriteEffect(*this, effect, true);
         else
@@ -755,16 +755,16 @@ u32 DogActor::GetBehavior() const
     switch (dog->state) {
     default:
     case Dog::STATE_PICK_UP_BALL:
-        return 3;
+        return DOG_BEHAVIOR_PICK_UP_BALL;
     case Dog::STATE_MOVEMENT:
         return dog->state_data.movement.behavior;
     case Dog::STATE_APPROACH:
     case Dog::STATE_REACTION:
     case Dog::STATE_CHASE_BALL:
     case Dog::STATE_RETURN_BALL:
-        return 2;
+        return DOG_BEHAVIOR_RUN;
     case Dog::STATE_ATTACK: {
-        return dog->state_data.attack.attack_animation_active ? 11 : 2;
+        return dog->state_data.attack.attack_animation_active ? DOG_BEHAVIOR_ATTACK : DOG_BEHAVIOR_RUN;
     }
     }
 }
@@ -906,8 +906,8 @@ EntityVisualController * DogActor::CreateVisualController()
     EntitySpriteController * controller = new EntitySpriteController(this, 2, 6,
         GetDogAuxRenderProfile(growth), GetDogEffectOffsetKind(growth), 0, false);
     EntityVisualController * visual = controller;
-    if (last_behavior == 8)
-        StartEntitySpriteEffect(controller, 8, ENTITY_SPRITE_EFFECT_PERSISTENT);
+    if (last_behavior == DOG_BEHAVIOR_SLEEP)
+        StartEntitySpriteEffect(controller, ENTITY_EMOTE_SLEEP, ENTITY_SPRITE_EFFECT_PERSISTENT);
     return visual;
 }
 
@@ -2466,7 +2466,7 @@ EC Box MakeAnimalActorBounds(i32 x, i32 y)
 
 #include FOMT_TEXT_INCLUDE(animal_actor.cc)
 
-ActorBehaviorTiming const gDogBehaviorTimings[2][2][13] ALIGN(1)
+ActorBehaviorTiming const gDogBehaviorTimings[2][2][DOG_BEHAVIOR_COUNT] ALIGN(1)
     = {
     {
         {
@@ -2502,14 +2502,36 @@ ActorBehaviorTiming const gDogBehaviorTimings[2][2][13] ALIGN(1)
     },
 };
 
-u16 const gDogBehaviorAnimations[2][13] ALIGN(1) = {
+u16 const gDogBehaviorAnimations[2][DOG_BEHAVIOR_COUNT] ALIGN(1) = {
     {
-        0x03D2, 0x03D6, 0x03DA, 0x03DE, 0x03E2, 0x03E6, 0x03EA,
-        0x03EE, 0x03F2, 0x03F6, 0x03FA, 0x0394, 0x0399,
+        ANIMATION_FARM_DOG_PUPPY_IDLE,
+        ANIMATION_FARM_DOG_PUPPY_WALK,
+        ANIMATION_FARM_DOG_PUPPY_RUN,
+        ANIMATION_FARM_DOG_PUPPY_PICK_UP_BALL,
+        ANIMATION_FARM_DOG_PUPPY_STATIONARY_4,
+        ANIMATION_FARM_DOG_PUPPY_STATIONARY_5,
+        ANIMATION_FARM_DOG_PUPPY_STATIONARY_6,
+        ANIMATION_FARM_DOG_PUPPY_STATIONARY_7,
+        ANIMATION_FARM_DOG_PUPPY_SLEEP,
+        ANIMATION_FARM_DOG_PUPPY_STATIONARY_9,
+        ANIMATION_FARM_DOG_PUPPY_STATIONARY_10,
+        ANIMATION_FARM_DOG_ATTACK,
+        ANIMATION_FARM_DOG_JUMP,
     },
     {
-        0x035C, 0x0360, 0x0364, 0x0368, 0x036C, 0x0370, 0x0374,
-        0x0378, 0x037C, 0x0380, 0x0384, 0x0394, 0x0399,
+        ANIMATION_FARM_DOG_IDLE,
+        ANIMATION_FARM_DOG_WALK,
+        ANIMATION_FARM_DOG_RUN,
+        ANIMATION_FARM_DOG_PICK_UP_BALL,
+        ANIMATION_FARM_DOG_STATIONARY_4,
+        ANIMATION_FARM_DOG_STATIONARY_5,
+        ANIMATION_FARM_DOG_STATIONARY_6,
+        ANIMATION_FARM_DOG_STATIONARY_7,
+        ANIMATION_FARM_DOG_SLEEP,
+        ANIMATION_FARM_DOG_STATIONARY_9,
+        ANIMATION_FARM_DOG_STATIONARY_10,
+        ANIMATION_FARM_DOG_ATTACK,
+        ANIMATION_FARM_DOG_JUMP,
     },
 };
 

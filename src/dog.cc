@@ -8,7 +8,7 @@ Dog::Dog(char const * name)
     frisbee_throws_today = 0;
     frisbee_gauge_limit = 10;
     state_data.movement.frames_remaining = 0;
-    state_data.movement.behavior = 0;
+    state_data.movement.behavior = DOG_BEHAVIOR_IDLE;
 }
 
 Dog::Dog()
@@ -19,7 +19,7 @@ Dog::Dog()
     frisbee_throws_today = 0;
     frisbee_gauge_limit = 0;
     state_data.movement.frames_remaining = 0;
-    state_data.movement.behavior = 0;
+    state_data.movement.behavior = DOG_BEHAVIOR_IDLE;
 }
 
 u32 Dog::GetGrowthStage() const
