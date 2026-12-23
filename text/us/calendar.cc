@@ -4,7 +4,7 @@ char const gText_Calendar_SeasonNames[4][CALENDAR_SEASON_NAME_WIDTH] ALIGN(1) = 
     "Spring",
     "Summer",
     "Fall  ",
-    "Winter"
+    "Winter",
 };
 
 char const gText_Calendar_None[] ALIGN(4) =
@@ -17,5 +17,5 @@ char const gText_Calendar_WeekdayNames[7][CALENDAR_WEEKDAY_NAME_WIDTH] ALIGN(1) 
     "Wed.",
     "Thu.",
     "Fri.",
-    "Sat."
+    "Sat.",
 };

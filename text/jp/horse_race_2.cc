@@ -115,10 +115,8 @@ char const gText_HorseRace_MedalExchangeExplanation[] =
     "替えることが出来ないから、\r\n"
     "忘れないようにね。{Press}";
 
-typedef unsigned short u16;
-
 u16 const gHorseRaceTicketCharacterCodes[] = {
-    "０１２３４５６７８９枚倍Ｇ現在のメダル数"
+    "０１２３４５６７８９枚倍Ｇ現在のメダル数",
 };
 
 char const gText_HorseRace_TicketPurchaseTitle[] =

@@ -38,7 +38,7 @@ char const gText_FrisbeeScoreboard_ContestantNames
 
 // The display reads thirteen codes; keep the original forty-byte bound.
 u16 const gFrisbeeScoreboardCharacterCodes[20] = {
-    "０１２３４５６７８９．ｍ位"
+    "０１２３４５６７８９．ｍ位",
 };
 
 char const gText_Frisbee_TournamentScoreboard[] =

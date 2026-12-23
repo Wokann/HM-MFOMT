@@ -118,10 +118,8 @@ char const gText_HorseRace_MedalExchangeExplanation[] =
     "Just remember, you can\r\n"
     "only do it here.{Press}";
 
-typedef unsigned short u16;
-
 u16 const gHorseRaceTicketCharacterCodes[] = {
-    "0123456789 xGYour medals"
+    "0123456789 xGYour medals",
 };
 
 char const gText_HorseRace_TicketPurchaseTitle[] =

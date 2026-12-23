@@ -36,7 +36,7 @@ char const gText_FrisbeeScoreboard_ContestantNames
 };
 
 u16 const gFrisbeeScoreboardCharacterCodes[21] = {
-    "0123456789.m#"
+    "0123456789.m#",
 };
 
 char const gText_Frisbee_TournamentScoreboard[] =
