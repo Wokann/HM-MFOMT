@@ -146,6 +146,7 @@ extern char const gText_Cooking_UseTheseIngredients[];
 extern char const gText_Cooking_RestartIngredients[];
 extern char const gText_Cooking_RestartUtensils[];
 extern char const gText_Cooking_Recipe_MakeThis[];
+extern char const gText_Cooking_Recipe_LeaveAsIs[];
 extern char const gText_Cooking_Recipe_ViewCurrent[];
 extern char const gText_Cooking_Recipe_ListTitle[];
 extern char const gText_Cooking_Recipe_Utensils[];
@@ -170,8 +171,6 @@ extern char const gText_Cooking_ResultFailure[];
 extern char const gText_Cooking_ResultSuccessNewRecipe[];
 extern char const gText_Cooking_ResultSuccess[];
 extern char const gText_Cooking_ResultComparison[];
-
-extern char const gText_Cooking_Recipe_LeaveAsIs[];
 
 inline UiTextSubstitution CookingTextVariables::Lookup(u32 code)
 {
