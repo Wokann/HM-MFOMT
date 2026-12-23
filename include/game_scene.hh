@@ -135,7 +135,7 @@ struct GameSceneResumeRequest {
     };
     i32 kind;
     union {
-        u8 unk_04[8];
+        u8 payload_bytes[8];
         GameSceneTownMapSelection town_map_selection;
         i32 gamecube_link_result;
         bool harvest_sprite_minigame_succeeded;

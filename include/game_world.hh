@@ -33,7 +33,7 @@ struct PACKED FarmMoleStatus {
 
     u8 state : 2;
     u8 phase : 2;
-    u8 unk_01_04 : 4;
+    u8 status_unknown : 4;
 };
 
 struct FarmMoleTile {
@@ -48,7 +48,6 @@ struct FarmMoleState {
 
     u8 remaining_frames;
     FarmMoleStatus status;
-    u8 unk_02[2];
     FarmMoleTile tile;
     SmartPtr<GameSceneIndexedSprite> sprite;
 };

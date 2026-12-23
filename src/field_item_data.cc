@@ -97,9 +97,9 @@ FieldItemInstance FieldItemState::GetRecord(u32 index) const
     switch (result.kind)
     {
     case FIELD_ITEM_LARGE_STONE:
-    case FIELD_ITEM_STUMP: result.unk_0C = 1; break;
-    case FIELD_ITEM_HUGE_STONE: result.unk_0C = 2; break;
-    default: result.unk_0C = 0; break;
+    case FIELD_ITEM_STUMP: result.obstacle_kind = FieldItemInstance::OBSTACLE_STUMP; break;
+    case FIELD_ITEM_HUGE_STONE: result.obstacle_kind = FieldItemInstance::OBSTACLE_HUGE_STONE; break;
+    default: result.obstacle_kind = FieldItemInstance::OBSTACLE_DEFAULT; break;
     }
     return result;
 }

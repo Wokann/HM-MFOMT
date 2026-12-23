@@ -343,7 +343,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
       tool_charge_level(TOOL_CHARGE_IRON), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
       caught_fish(gText_NotAvailable), action_had_effect(0), whistle_targets(0), holding_tool(false),
       tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
-      unk_A4(1), empty_handed_idle_frames(0), presented_item_kind(HELD_ITEM_KIND_NONE),
+      show_held_graphic(1), empty_handed_idle_frames(0), presented_item_kind(HELD_ITEM_KIND_NONE),
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
       selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
       action_active(0), can_open_menu(0),
@@ -1821,7 +1821,7 @@ void PlayerActor::ClearHeldItem()
 
 bool PlayerActor::SetHeldItem(RucksackItem const & item, bool wrapped)
 {
-    unk_A4 = 1;
+    show_held_graphic = 1;
     if (!IsHeldItemEmpty(&save_image->farmer.held_item))
         return false;
     action_active = 1;
@@ -1832,7 +1832,7 @@ bool PlayerActor::SetHeldItem(RucksackItem const & item, bool wrapped)
 
 bool PlayerActor::GiveBasket()
 {
-    unk_A4 = 1;
+    show_held_graphic = 1;
     if (!IsHeldItemEmpty(&save_image->farmer.held_item))
         return false;
     action_active = 1;
@@ -1843,14 +1843,14 @@ bool PlayerActor::GiveBasket()
 
 void PlayerActor::PrepareForScriptedAnimation()
 {
-    unk_A4 = 0;
+    show_held_graphic = 0;
     held_graphic.state = 0;
     SetAnim(0x192);
 }
 
 void PlayerActor::RestoreAfterScriptedAnimation()
 {
-    unk_A4 = 1;
+    show_held_graphic = 1;
     RefreshHeldItemGraphic();
     if (!IsHeldItemEmpty(&farmer->held_item)) {
         GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
@@ -1881,7 +1881,7 @@ void PlayerActor::RestoreAfterScriptedAnimation()
 
 void PlayerActor::ShowHoldingTool(i32 tool_id)
 {
-    unk_A4 = 1;
+    show_held_graphic = 1;
     PlayerHeldGraphic & graphic = held_graphic;
     graphic.state = 1;
     graphic.shadow_visible = false;
@@ -1900,7 +1900,7 @@ void PlayerActor::ShowHoldingTool(i32 tool_id)
 
 void PlayerActor::EatFood(Food const & food)
 {
-    unk_A4 = 1;
+    show_held_graphic = 1;
     PlayerHeldGraphic & graphic = held_graphic;
     graphic.state = 1;
     graphic.shadow_visible = false;
@@ -2486,7 +2486,7 @@ void PlayerSpriteController::Draw(EntityDrawContext const & context)
     GameSceneSpriteDrawContext sprites(context.queue, context.buffer);
     u32 layer = GetActorSpritePriorityMode(map, pixel_x, pixel_y);
     priority_mode = layer;
-    if (player->IsHoldingActorGraphic() && player->unk_A4) {
+    if (player->IsHoldingActorGraphic() && player->show_held_graphic) {
         PlayerHeldGraphic const & graphic = player->held_graphic;
         i32 x = ((player_x + graphic.x_offset) >> 16) - context.camera_x;
         i32 ground_y = player_y + graphic.y_offset;

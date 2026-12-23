@@ -37,7 +37,6 @@ struct WorldSpriteEffectInstance {
     bool active;
     u8 lifetime;
     u8 kind;
-    u8 unk_07;
 };
 
 struct WorldSpriteEffectsState {

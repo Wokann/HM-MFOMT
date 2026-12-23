@@ -10,7 +10,7 @@
 struct ChickenMovementState {
     u16 frames_remaining;
     u8 behavior;
-    u8 unknown_high_byte;
+    u8 movement_high_byte;
 };
 
 struct Chicken : public Livestock

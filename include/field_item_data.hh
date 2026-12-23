@@ -8,7 +8,13 @@ struct Box;
 
 struct FieldItemInstance : FieldItemRecord
 {
-    u32 unk_0C;
+    enum ObstacleKind {
+        OBSTACLE_DEFAULT,
+        OBSTACLE_STUMP,
+        OBSTACLE_HUGE_STONE
+    };
+
+    u32 obstacle_kind;
 };
 
 // Packed whole-byte bitfields preserve the original read/modify/write behavior.

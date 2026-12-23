@@ -10,18 +10,18 @@
 struct DogMovementState {
     u16 frames_remaining;
     u8 behavior;
-    u8 unk_03;
+    u8 movement_high_byte;
 };
 
 struct DogBallPickupState {
     u16 frames_remaining;
-    u16 unk_02;
+    u16 pickup_high_halfword;
 };
 
 struct DogAttackState {
     u16 retarget_frames;
     u8 attack_animation_active;
-    u8 unk_03;
+    u8 attack_high_byte;
 };
 
 struct Dog : public Pet

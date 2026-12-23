@@ -12,7 +12,7 @@
 struct HorseMovementState {
     u32 frames_remaining : 16;
     u32 behavior : 8;
-    u32 unknown_high_byte : 8;
+    u32 movement_high_byte : 8;
 };
 
 struct Horse : public Pet

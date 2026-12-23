@@ -228,7 +228,7 @@ struct PlayerActor : PlayerActorBase {
         i32 step, u32 max_steps);
     u32 GetMaxWateringCanCapacity() const;
 
-    u8 unk_30[4];
+    u8 actor_unknown[4];
     GameStateSaveImage * save_image;
     Farmer * farmer;
     inline bool IsHoldingActorGraphic() const;
@@ -278,7 +278,7 @@ struct PlayerActor : PlayerActorBase {
     // Destination along the facing axis for the farm-field jump.
     i16 field_jump_landing_pixel;
     PlayerHeldGraphic held_graphic;
-    u8 unk_A4;
+    u8 show_held_graphic;
     u16 empty_handed_idle_frames;
     i32 presented_item_kind;
     i32 presented_item_id;
@@ -326,8 +326,8 @@ struct PlayerToolActionParameters
     u16 sound;
     i8 stamina_delta;
     i8 cursed_stamina_delta;
-    u8 unk_06;
-    u8 unk_07;
+    u8 tool_unknown_1;
+    u8 tool_unknown_2;
 };
 
 extern "C" char const gText_NotAvailable[];

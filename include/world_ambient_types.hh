@@ -11,7 +11,6 @@ struct WorldAmbientSavedState {
     /* +06 */ i16 y;
     /* +08 */ i8 perch_index : 4;
     i8 next_perch_index : 4;
-    u8 unk_09[3];
 };
 
 // Each ambient actor saves its kind and location state. Empty entries
@@ -20,7 +19,7 @@ struct GameStateActorRecord {
     GameStateActorRecord() : kind(0) {}
 
     /* +00 */ u32 kind : 4;
-    u32 unk_00 : 28;
+    u32 kind_unknown : 28;
     /* +04 */ WorldAmbientSavedState state;
 };
 

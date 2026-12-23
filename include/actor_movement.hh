@@ -19,7 +19,7 @@ struct ActorBehaviorTiming
     u8 weight;
     u8 base_duration;
     u8 random_duration;
-    u8 unknown;
+    u8 timing_high_byte;
 
     u32 SelectDuration(u32 frames_per_unit) const
     {

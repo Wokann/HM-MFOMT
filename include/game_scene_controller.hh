@@ -18,7 +18,7 @@ union GameScenePreservedClock {
     struct Fields {
         u16 clock_hour : 5;
         u16 clock_minute : 6;
-        u16 unk_11 : 5;
+        u16 clock_unknown : 5;
     } fields;
     u16 encoded;
     GameScenePreservedClock()

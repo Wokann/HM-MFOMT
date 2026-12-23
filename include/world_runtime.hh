@@ -42,7 +42,6 @@ struct GameScenePaletteSlot {
     u8 palette_bank;
     i8 resource_index;
     bool uploaded;
-    u8 unk_0B;
 };
 
 // Retained entries own their hardware handles independently of the cache counters.
