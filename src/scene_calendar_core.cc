@@ -1,4 +1,3 @@
-#include "graphics/calendar_interface_layout.h"
 #include "constants/calendar.h"
 #include "constants/songs.h"
 #include <algorithm>
@@ -105,35 +104,35 @@ SceneTransitionOwner CalendarSceneCore::Run()
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&state)));
     blend.object->blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&state)->Append(blend.object);
-    dialogue_phase = 2;
-    phase = 0;
+    dialogue_phase = CALENDAR_DIALOGUE_CLOSED;
+    phase = CALENDAR_PHASE_WAIT_FOR_FADE_IN;
     u32 finished = 0;
     do {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&state);
         switch (phase) {
-        case 0: {
+        case CALENDAR_PHASE_WAIT_FOR_FADE_IN: {
             if (!blend.IsQueued())
-                phase = 1;
+                phase = CALENDAR_PHASE_SELECT_DAY;
             break;
         }
-        case 1: {
+        case CALENDAR_PHASE_SELECT_DAY: {
             i32 valid = 0;
             do {
                 if (static_cast<u16>(GetHardwareRepeatedKeys(&state)) & DPAD_RIGHT) {
                     // Keep the byte update and the wraparound assignment separate.
-                    u8 const next_column = AdvanceCalendarCursor(cursor_column, 6);
+                    u8 const next_column = AdvanceCalendarCursor(cursor_column, DAY_OF_WEEK_SATURDAY);
                     cursor_column = next_column;
                     music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u16>(GetHardwareRepeatedKeys(&state)) & DPAD_LEFT) {
-                    u8 const next_column = cursor_column != 0 ? --cursor_column : 6;
+                    u8 const next_column = cursor_column != 0 ? --cursor_column : DAY_OF_WEEK_SATURDAY;
                     cursor_column = next_column;
                     music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u16>(GetHardwareRepeatedKeys(&state)) & DPAD_DOWN) {
-                    cursor_row = AdvanceCalendarCursor(cursor_row, 5);
+                    cursor_row = AdvanceCalendarCursor(cursor_row, CALENDAR_WEEK_ROWS - 1);
                     music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u16>(GetHardwareRepeatedKeys(&state)) & DPAD_UP) {
-                    u8 const next_row = cursor_row != 0 ? --cursor_row : 5;
+                    u8 const next_row = cursor_row != 0 ? --cursor_row : CALENDAR_WEEK_ROWS - 1;
                     cursor_row = next_row;
                     music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 }
@@ -141,11 +140,11 @@ SceneTransitionOwner CalendarSceneCore::Run()
                     valid = 1;
             } while (!valid);
             if (static_cast<u16>(GetHardwarePressedKeys(&state)) & A_BUTTON) {
-                selected_event = 99;
-                for (i32 index = 1; index < 10; ++index) {
+                selected_event = CALENDAR_EVENT_NO_PLANS;
+                for (i32 index = 1; index < CALENDAR_EVENT_CAPACITY; ++index) {
                     // Test the signed empty marker before comparing the two cell coordinates.
                     i8 const event_id = events[index].event_id;
-                    if (event_id != -1
+                    if (event_id != CALENDAR_EVENT_UNUSED
                         && events[index].icon.column == cursor_column
                         && events[index].position.row == cursor_row) {
                         text_variables.day = events[index].day;
@@ -154,32 +153,32 @@ SceneTransitionOwner CalendarSceneCore::Run()
                         break;
                     }
                 }
-                dialogue_phase = 0;
-                phase = 2;
+                dialogue_phase = CALENDAR_DIALOGUE_OPEN;
+                phase = CALENDAR_PHASE_WAIT_FOR_DIALOGUE;
             } else {
                 i32 cancel = 0;
                 if ((static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON)
                     || (static_cast<u16>(GetHardwarePressedKeys(&state)) & START_BUTTON))
                     cancel = 1;
                 if (cancel)
-                    phase = 3;
+                    phase = CALENDAR_PHASE_START_FADE_OUT;
             }
             break;
         }
-        case 2:
-            if (dialogue_phase == 2)
-                phase = 1;
+        case CALENDAR_PHASE_WAIT_FOR_DIALOGUE:
+            if (dialogue_phase == CALENDAR_DIALOGUE_CLOSED)
+                phase = CALENDAR_PHASE_SELECT_DAY;
             break;
-        case 3:
+        case CALENDAR_PHASE_START_FADE_OUT:
             {
                 HardwareBlendObject * active = blend.object;
                 i32 speed = BLEND_STEP_NORMAL;
                 active->blend.End(speed, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&state)->Append(blend.object);
-            phase = 4;
+            phase = CALENDAR_PHASE_WAIT_FOR_FADE_OUT;
             break;
-        case 4: {
+        case CALENDAR_PHASE_WAIT_FOR_FADE_OUT: {
             if (!blend.IsQueued())
                 finished = 1;
             break;
@@ -203,114 +202,114 @@ void CalendarSceneCore::UpdateDialogue()
     switch (window->Update(&hardware->input, sprites, display, commands, interrupts, music))
     {
     case UI_WINDOW_HIDDEN:
-        if (dialogue_phase == 0)
+        if (dialogue_phase == CALENDAR_DIALOGUE_OPEN)
         {
             OpenUiWindowImmediately(ui.Get());
-            dialogue_phase = 3;
+            dialogue_phase = CALENDAR_DIALOGUE_SHOW_MESSAGE;
         }
         else
-            dialogue_phase = 2;
+            dialogue_phase = CALENDAR_DIALOGUE_CLOSED;
         break;
     case UI_WINDOW_OPENING:
     case UI_WINDOW_CLOSING:
         break;
     case UI_WINDOW_READY:
-        if (dialogue_phase == 5)
+        if (dialogue_phase == CALENDAR_DIALOGUE_WAIT_FOR_DISMISSAL)
         {
             CloseUiWindowImmediately(ui.Get());
-            dialogue_phase = 1;
+            dialogue_phase = CALENDAR_DIALOGUE_CLOSING;
         }
-        else if (dialogue_phase == 3)
+        else if (dialogue_phase == CALENDAR_DIALOGUE_SHOW_MESSAGE)
         {
-            dialogue_phase = 5;
+            dialogue_phase = CALENDAR_DIALOGUE_WAIT_FOR_DISMISSAL;
             switch (selected_event)
             {
-            case 0:
+            case CALENDAR_EVENT_NEW_YEAR_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_NewYearFestival, 0,
                     &text_variables);
                 break;
-            case 1:
+            case CALENDAR_EVENT_SPRING_THANKSGIVING:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_SpringThanksgiving, 0,
                     &text_variables);
                 break;
-            case 2:
+            case CALENDAR_EVENT_SPRING_HORSE_RACE:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_SpringHorseRace, 0,
                     &text_variables);
                 break;
-            case 3:
+            case CALENDAR_EVENT_COOKING_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_CookingFestival, 0,
                     &text_variables);
                 break;
-            case 4:
+            case CALENDAR_EVENT_BEACH_DAY:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_BeachDay, 0,
                     &text_variables);
                 break;
-            case 5:
+            case CALENDAR_EVENT_CHICKEN_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_ChickenFestival, 0,
                     &text_variables);
                 break;
-            case 6:
+            case CALENDAR_EVENT_COW_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_CowFestival, 0,
                     &text_variables);
                 break;
-            case 7:
+            case CALENDAR_EVENT_FIREWORKS_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_FireworksFestival, 0,
                     &text_variables);
                 break;
-            case 8:
+            case CALENDAR_EVENT_MUSIC_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_MusicFestival, 0,
                     &text_variables);
                 break;
-            case 9:
+            case CALENDAR_EVENT_HARVEST_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_HarvestFestival, 0,
                     &text_variables);
                 break;
-            case 10:
+            case CALENDAR_EVENT_FULL_MOON_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_FullMoonFestival, 0,
                     &text_variables);
                 break;
-            case 11:
+            case CALENDAR_EVENT_FALL_HORSE_RACE:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_FallHorseRace, 0,
                     &text_variables);
                 break;
-            case 12:
+            case CALENDAR_EVENT_SHEEP_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_SheepFestival, 0,
                     &text_variables);
                 break;
-            case 13:
+            case CALENDAR_EVENT_PUMPKIN_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_PumpkinFestival, 0,
                     &text_variables);
                 break;
-            case 14:
+            case CALENDAR_EVENT_WINTER_THANKSGIVING:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_WinterThanksgiving, 0,
                     &text_variables);
                 break;
-            case 15:
+            case CALENDAR_EVENT_STARRY_NIGHT_FESTIVAL:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_StarryNightFestival, 0,
                     &text_variables);
                 break;
-            case 16:
+            case CALENDAR_EVENT_YEAR_END_GATHERING:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_YearEndGathering, 0,
                     &text_variables);
                 break;
-            case 17:
+            case CALENDAR_EVENT_WEDDING:
                 {
                     NpcCollection const & npcs = image->npcs;
                     text_variables.partner_name = npcs.GetCharacterName(npcs.GetPartnerCharacterId());
@@ -319,7 +318,7 @@ void CalendarSceneCore::UpdateDialogue()
                     gText_Calendar_Festival_Marriage, 0,
                     &text_variables);
                 break;
-            case 18:
+            case CALENDAR_EVENT_WEDDING_ANNIVERSARY:
                 SetUiWindowTextAtSpeedWithVariables(ui.Get(),
                     gText_Calendar_Festival_WeddingAnniversary, 0,
                     &text_variables);
@@ -396,7 +395,7 @@ void CalendarSceneCore::LoadGraphics()
         OBJ_PLTT_BANKS[saturday_palette.GetIndex()], group.palettes.GetByteCount());
 
     i32 tile_offset = 0;
-    for (i32 index = 0; index < 22; ++index) {
+    for (i32 index = 0; index < CALENDAR_GLYPH_COUNT; ++index) {
         ResolveIndexedResourceHandle(&glyph_sprite.resource, index);
         group = glyph_sprite.resource.GetGroupData();
         glyph_tile_offsets[index] = tile_offset;
@@ -410,7 +409,7 @@ void CalendarSceneCore::LoadGraphics()
     CopyHardwareDma3(group.palettes.GetData(),
         OBJ_PLTT_BANKS[marker_palette.GetIndex()], group.palettes.GetByteCount());
     tile_offset = 0;
-    for (i32 index = 0; index < 4; ++index) {
+    for (i32 index = 0; index < CALENDAR_MARKER_COUNT; ++index) {
         ResolveIndexedResourceHandle(&marker_sprite.resource, index);
         group = marker_sprite.resource.GetGroupData();
         marker_tile_offsets[index] = tile_offset;
@@ -433,16 +432,16 @@ void CalendarSceneCore::BuildMonthGrid()
         i32 row_offset = line * 8;
         i32 const next = line + 1;
         row_offset -= line;
-        grid_offset = 6;
+        grid_offset = DAYS_PER_WEEK - 1;
         uptr cell = row_offset + cells + grid_offset;
         do {
             *reinterpret_cast<u8 *>(cell) = blank;
             --cell;
         } while (--grid_offset >= 0);
         line = next;
-    } while (line < 6);
-    for (i32 index = 0; index < 10; ++index)
-        events[index].event_id = -1;
+    } while (line < CALENDAR_WEEK_ROWS);
+    for (i32 index = 0; index < CALENDAR_EVENT_CAPACITY; ++index)
+        events[index].event_id = CALENDAR_EVENT_UNUSED;
 
     i32 row;
     i32 event_index;
@@ -450,7 +449,7 @@ void CalendarSceneCore::BuildMonthGrid()
 
     // Each 30-day season advances the first weekday by two columns.
     grid_offset = year * 4 + season;
-    i32 column = (grid_offset * 2) % 7;
+    i32 column = (grid_offset * 2) % DAYS_PER_WEEK;
     CalendarFestivalDate const * festivals = gCalendarFestivalDates;
     row = 0;
     event_index = 1;
@@ -464,7 +463,7 @@ void CalendarSceneCore::BuildMonthGrid()
             cursor_row = row;
         }
 
-        for (i32 festival = 0; festival < 17; ++festival) {
+        for (i32 festival = 0; festival < CALENDAR_FESTIVAL_COUNT; ++festival) {
             i32 offset = festival * static_cast<i32>(sizeof(CalendarFestivalDate));
             if (festivals[festival].season != season)
                 continue;
@@ -476,7 +475,7 @@ void CalendarSceneCore::BuildMonthGrid()
                 base[field] = festival;
                 field = row;
                 events[event_index].day = day;
-                events[event_index].icon.index = 1;
+                events[event_index].icon.index = CALENDAR_MARKER_FESTIVAL;
                 events[event_index].icon.column = column;
                 events[event_index].position.row = row;
 
@@ -492,11 +491,11 @@ void CalendarSceneCore::BuildMonthGrid()
         i32 this_year = year;
         if (this_year != -1 && season == wedding_season && day == wedding_day) {
             if (this_year == wedding_year) {
-                events[event_index].event_id = 17;
-                events[event_index].icon.index = 2;
+                events[event_index].event_id = CALENDAR_EVENT_WEDDING;
+                events[event_index].icon.index = CALENDAR_MARKER_WEDDING;
             } else {
-                events[event_index].event_id = 18;
-                events[event_index].icon.index = 3;
+                events[event_index].event_id = CALENDAR_EVENT_WEDDING_ANNIVERSARY;
+                events[event_index].icon.index = CALENDAR_MARKER_WEDDING_ANNIVERSARY;
             }
             events[event_index].day = day;
             events[event_index].icon.column = column;
@@ -504,12 +503,12 @@ void CalendarSceneCore::BuildMonthGrid()
             ++event_index;
         }
         ++column;
-        if (column > 6) {
+        if (column > DAY_OF_WEEK_SATURDAY) {
             column = 0;
             ++row;
         }
         day = static_cast<u8>(day + 1);
-    } while (static_cast<u32>(day) <= 30);
+    } while (static_cast<u32>(day) <= DAYS_PER_SEASON);
 }
 
 void CalendarSceneCore::Draw()
@@ -527,9 +526,9 @@ void CalendarSceneCore::Draw()
     parameters.mosaic = 1;
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&this->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
-    for (i32 index = 0; index < 10; ++index) {
+    for (i32 index = 0; index < CALENDAR_EVENT_CAPACITY; ++index) {
         CalendarEventMarker const & event = events[index];
-        if (event.event_id != -1) {
+        if (event.event_id != CALENDAR_EVENT_UNUSED) {
             CalendarEventMarker::Position const & position = event.position;
             CalendarEventMarker::Icon const & icon = event.icon;
             ResolveIndexedResourceHandle(&marker_sprite.resource, icon.index);
@@ -549,26 +548,26 @@ void CalendarSceneCore::Draw()
     i16 display_year = year + 1;
     if (display_year > 200)
         display_year = 200;
-    DrawNumber(17, 1, display_year, 3, 0);
-    DrawGlyph(65, 2, CALENDAR_YEAR_LABEL, 0);
-    DrawGlyph(128, 2, season + CALENDAR_SPRING_LABEL, 0);
+    DrawNumber(17, 1, display_year, 3, CALENDAR_PALETTE_WEEKDAY);
+    DrawGlyph(65, 2, CALENDAR_YEAR_LABEL, CALENDAR_PALETTE_WEEKDAY);
+    DrawGlyph(128, 2, season + CALENDAR_SPRING_LABEL, CALENDAR_PALETTE_WEEKDAY);
     i32 x = CALENDAR_WEEKDAY_X;
-    for (i32 column = 0; column < 7; x += CALENDAR_COLUMN_WIDTH, ++column) {
-        i32 palette = 0;
-        if (column == 0)
-            palette = 1;
-        else if (column == 6)
-            palette = 2;
+    for (i32 column = 0; column < DAYS_PER_WEEK; x += CALENDAR_COLUMN_WIDTH, ++column) {
+        i32 palette = CALENDAR_PALETTE_WEEKDAY;
+        if (column == DAY_OF_WEEK_SUNDAY)
+            palette = CALENDAR_PALETTE_SUNDAY;
+        else if (column == DAY_OF_WEEK_SATURDAY)
+            palette = CALENDAR_PALETTE_SATURDAY;
         DrawGlyph(x, CALENDAR_WEEKDAY_Y, column + CALENDAR_SUNDAY_LABEL, palette);
     }
-    for (i32 row = 0; row < 6; ++row) {
-        for (i32 column = 0; column < 7; ++column) {
+    for (i32 row = 0; row < CALENDAR_WEEK_ROWS; ++row) {
+        for (i32 column = 0; column < DAYS_PER_WEEK; ++column) {
             if (days[row][column] != 0) {
-                i32 palette = 0;
-                if (column == 0)
-                    palette = 1;
-                else if (column == 6)
-                    palette = 2;
+                i32 palette = CALENDAR_PALETTE_WEEKDAY;
+                if (column == DAY_OF_WEEK_SUNDAY)
+                    palette = CALENDAR_PALETTE_SUNDAY;
+                else if (column == DAY_OF_WEEK_SATURDAY)
+                    palette = CALENDAR_PALETTE_SATURDAY;
                 DrawNumber(CALENDAR_DAY_X + column * CALENDAR_COLUMN_WIDTH,
                     CALENDAR_DAY_Y + row * CALENDAR_ROW_HEIGHT, days[row][column], 2, palette);
             }
@@ -624,13 +623,13 @@ void CalendarSceneCore::DrawGlyph(i32 x, i32 y, i32 glyph, i32 palette)
     u32 first_tile = glyph_tiles.GetTileIndex();
     parameters.tile_offset = glyph_tile_offsets[glyph] + first_tile;
     switch (palette) {
-    case 0:
+    case CALENDAR_PALETTE_WEEKDAY:
         parameters.palette_offset = weekday_palette.GetIndex();
         break;
-    case 1:
+    case CALENDAR_PALETTE_SUNDAY:
         parameters.palette_offset = sunday_palette.GetIndex();
         break;
-    case 2:
+    case CALENDAR_PALETTE_SATURDAY:
         parameters.palette_offset = saturday_palette.GetIndex();
         break;
     }
@@ -645,7 +644,7 @@ void CalendarSceneCore::DrawGlyph(i32 x, i32 y, i32 glyph, i32 palette)
 #include FOMT_TEXT_INCLUDE(scene_calendar_core_1.cc)
 
 // The native calendar scans 17 season/day pairs at this byte-aligned boundary.
-CalendarFestivalDate const gCalendarFestivalDates[] ALIGN(1) = {
+CalendarFestivalDate const gCalendarFestivalDates[CALENDAR_FESTIVAL_COUNT] ALIGN(1) = {
     { SEASON_OF(DATE_NEW_YEAR_FESTIVAL),     DAY_OF(DATE_NEW_YEAR_FESTIVAL)     },
     { SEASON_OF(DATE_SPRING_THANKSGIVING),   DAY_OF(DATE_SPRING_THANKSGIVING)   },
     { SEASON_OF(DATE_SPRING_HORSE_RACE),     DAY_OF(DATE_SPRING_HORSE_RACE)     },

@@ -1,6 +1,8 @@
 #ifndef SCENE_CALENDAR_CORE_HH
 #define SCENE_CALENDAR_CORE_HH
 
+#include "constants/calendar.h"
+#include "graphics/calendar_interface_layout.h"
 #include "scene.hh"
 
 #include "unknown_types.hh"
@@ -30,6 +32,59 @@ struct CalendarSprite {
 
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
+};
+
+enum CalendarPhase {
+    CALENDAR_PHASE_WAIT_FOR_FADE_IN = 0,
+    CALENDAR_PHASE_SELECT_DAY = 1,
+    CALENDAR_PHASE_WAIT_FOR_DIALOGUE = 2,
+    CALENDAR_PHASE_START_FADE_OUT = 3,
+    CALENDAR_PHASE_WAIT_FOR_FADE_OUT = 4,
+};
+
+enum CalendarDialoguePhase {
+    CALENDAR_DIALOGUE_OPEN = 0,
+    CALENDAR_DIALOGUE_CLOSING = 1,
+    CALENDAR_DIALOGUE_CLOSED = 2,
+    CALENDAR_DIALOGUE_SHOW_MESSAGE = 3,
+    CALENDAR_DIALOGUE_WAIT_FOR_DISMISSAL = 5,
+};
+
+enum CalendarEventId {
+    CALENDAR_EVENT_UNUSED = -1,
+    CALENDAR_EVENT_NEW_YEAR_FESTIVAL = 0,
+    CALENDAR_EVENT_SPRING_THANKSGIVING = 1,
+    CALENDAR_EVENT_SPRING_HORSE_RACE = 2,
+    CALENDAR_EVENT_COOKING_FESTIVAL = 3,
+    CALENDAR_EVENT_BEACH_DAY = 4,
+    CALENDAR_EVENT_CHICKEN_FESTIVAL = 5,
+    CALENDAR_EVENT_COW_FESTIVAL = 6,
+    CALENDAR_EVENT_FIREWORKS_FESTIVAL = 7,
+    CALENDAR_EVENT_MUSIC_FESTIVAL = 8,
+    CALENDAR_EVENT_HARVEST_FESTIVAL = 9,
+    CALENDAR_EVENT_FULL_MOON_FESTIVAL = 10,
+    CALENDAR_EVENT_FALL_HORSE_RACE = 11,
+    CALENDAR_EVENT_SHEEP_FESTIVAL = 12,
+    CALENDAR_EVENT_PUMPKIN_FESTIVAL = 13,
+    CALENDAR_EVENT_WINTER_THANKSGIVING = 14,
+    CALENDAR_EVENT_STARRY_NIGHT_FESTIVAL = 15,
+    CALENDAR_EVENT_YEAR_END_GATHERING = 16,
+    CALENDAR_EVENT_WEDDING = 17,
+    CALENDAR_EVENT_WEDDING_ANNIVERSARY = 18,
+    CALENDAR_EVENT_NO_PLANS = 99,
+};
+
+enum {
+    CALENDAR_WEEK_ROWS = 6,
+    CALENDAR_EVENT_CAPACITY = 10,
+    CALENDAR_FESTIVAL_COUNT = CALENDAR_EVENT_YEAR_END_GATHERING + 1,
+};
+
+enum CalendarMarkerIndex {
+    CALENDAR_MARKER_FESTIVAL = 1,
+    CALENDAR_MARKER_WEDDING = 2,
+    CALENDAR_MARKER_WEDDING_ANNIVERSARY = 3,
+    CALENDAR_MARKER_COUNT = 4,
 };
 
 // Four-byte records consumed by month-grid selection and marker drawing.
@@ -73,8 +128,8 @@ struct CalendarSceneCore : HardwareContext {
     CalendarSprite marker_sprite;
     CalendarSprite cursor_sprite;
     // Digits, year/season labels and weekday labels share this glyph archive.
-    u16 glyph_tile_offsets[22];
-    u16 marker_tile_offsets[4];
+    u16 glyph_tile_offsets[CALENDAR_GLYPH_COUNT];
+    u16 marker_tile_offsets[CALENDAR_MARKER_COUNT];
     ObjTileCollectionEntry glyph_tiles;
     ObjPaletteCollectionEntry weekday_palette;
     ObjPaletteCollectionEntry sunday_palette;
@@ -83,7 +138,7 @@ struct CalendarSceneCore : HardwareContext {
     ObjPaletteCollectionEntry marker_palette;
     ObjTileCollectionEntry cursor_tiles;
     ObjPaletteCollectionEntry cursor_palette;
-    u8 days[6][7];
+    u8 days[CALENDAR_WEEK_ROWS][DAYS_PER_WEEK];
     GameDate date;
     i16 year;
     i16 season;
@@ -92,7 +147,7 @@ struct CalendarSceneCore : HardwareContext {
     i16 wedding_year;
     i16 wedding_season;
     i16 wedding_day;
-    CalendarEventMarker events[10];
+    CalendarEventMarker events[CALENDAR_EVENT_CAPACITY];
     i16 phase;
     i8 dialogue_phase;
     u16 selected_event;
@@ -106,7 +161,7 @@ struct PACKED CalendarFestivalDate
     u8 day;
 };
 
-extern CalendarFestivalDate const gCalendarFestivalDates[];
+extern CalendarFestivalDate const gCalendarFestivalDates[CALENDAR_FESTIVAL_COUNT];
 extern char const gText_Calendar_Spring[];
 extern char const gText_Calendar_Summer[];
 extern char const gText_Calendar_Autumn[];
