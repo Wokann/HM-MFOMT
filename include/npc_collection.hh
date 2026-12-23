@@ -87,54 +87,58 @@ struct NpcCollection
     NpcCollection();
     NpcCollection(NpcCollection const & other);
 
+    // The child's name comes from the save. Invalid IDs share the empty string.
     char const * GetCharacterName(u32 character_id) const;
     GameDate GetCharacterBirthday(u32 character_id, GameDate const & player_birthday) const;
+    ActorLocation GetNpcLocation(u32 character_id) const;
+
     Npc const * GetNpc(u32 character_id) const;
     Npc * GetNpc(u32 character_id);
-    HarvestSprite const * GetHarvestSpriteByCharacterId(u32 character_id) const;
-    HarvestSprite * GetHarvestSpriteByCharacterId(u32 character_id);
-    ActorLocation GetNpcLocation(u32 character_id) const;
     MarriageCandidate const * GetMarriageCandidate(u32 character_id) const;
     MarriageCandidate * GetMarriageCandidate(u32 character_id);
+    HarvestSprite const * GetHarvestSpriteByCharacterId(u32 character_id) const;
+    HarvestSprite * GetHarvestSpriteByCharacterId(u32 character_id);
     HarvestSprite * GetHarvestSpriteByIndex(u32 index);
     HarvestSprite const * GetHarvestSpriteByIndex(u32 index) const;
 
-    // Preserve the native candidate priority and the two distinct event counts.
-    // A zero result means no matching candidate, not the player.
+    // Zero means no matching candidate for either lookup.
     u32 GetPartnerCharacterId() const;
     u32 GetSpouseCharacterId() const;
-    void InitializeSchedules(GameStateSaveImage const & state);
-
-    void DayUpdate(GameStateClock const & clock, GameEventState const & events,
-        Farmer const & farmer, Farm const & farm);
+    bool IsMarried() const;
+    WeddingDate const & GetWeddingDate() const;
+    void SetWeddingDate(WeddingDate const & date);
 
     Child * GetChild();
     Child const * GetChild() const;
-
-    bool IsMarried() const;
-    bool HasRequiredVillagerFriendship() const;
-    u32 GetUnk03_2() const;
-    void SetUnk03_2(u32 value);
-    u32 GetChurchVisitCount() const;
-    u32 GetBeachCafeOrders() const;
-    u32 GetBlacksmithPurchases() const;
-    void RecordChurchVisit();
-    void AddBeachCafeOrders(u32 count);
-    void AddBlacksmithPurchases(u32 count);
     void CreateChild(GameDate const & date);
+
+    // Require 250 friendship except for Cliff, Kai, Gourmet, Kappa and the child.
+    bool HasRequiredVillagerFriendship() const;
     void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
 
+    u32 GetUnk03_2() const;
+    void SetUnk03_2(u32 value);
+
+    u32 GetChurchVisitCount() const;
+    void RecordChurchVisit();
+    u32 GetBeachCafeOrders() const;
+    void AddBeachCafeOrders(u32 count);
+    u32 GetBlacksmithPurchases() const;
+    void AddBlacksmithPurchases(u32 count);
+
+    // South-town slots 1 and 2 select their entries; all other values use 0.
     ActorLocation const * GetSouthTownNpcLocation1(u32 slot) const;
-    ActorLocation const * GetSouthTownNpcLocation2(u32 slot) const;
-    ActorLocation const * GetYodelRanchHouseNpcLocation() const;
-    ActorLocation const * GetInnSecondFloorNpcLocation() const;
     ActorLocation * GetSouthTownNpcLocation1(u32 slot);
+    ActorLocation const * GetSouthTownNpcLocation2(u32 slot) const;
     ActorLocation * GetSouthTownNpcLocation2(u32 slot);
+    ActorLocation const * GetYodelRanchHouseNpcLocation() const;
     ActorLocation * GetYodelRanchHouseNpcLocation();
+    ActorLocation const * GetInnSecondFloorNpcLocation() const;
     ActorLocation * GetInnSecondFloorNpcLocation();
 
-    void SetWeddingDate(WeddingDate const & date);
-    WeddingDate const & GetWeddingDate() const;
+    void InitializeSchedules(GameStateSaveImage const & state);
+    void DayUpdate(GameStateClock const & clock, GameEventState const & events,
+        Farmer const & farmer, Farm const & farm);
 
     /* +000 */ u32 church_visit_count : 6;
     /* +000 */ bool church_visited_today : 1;
