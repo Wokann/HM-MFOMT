@@ -300,33 +300,33 @@ const u8 gAnimalFestivalIcon09Tiles[] = INCBIN_U8("graphics/others/festival_chic
 
 const u16 gAnimalFestivalIcon09Palette[] = INCBIN_U16("graphics/others/festival_chicken/icon_09.gbapal");
 
-const u8 gRecordsMinigameTask00Tiles[] = INCBIN_U8("graphics/others/records_minigame_icons/task_00.4bpp");
+const u8 gHarvestSpriteStaidIconTiles[] = INCBIN_U8("graphics/others/harvest_sprite_icons/staid.4bpp");
 
-const u16 gRecordsMinigameTask00Palette[] = INCBIN_U16("graphics/others/records_minigame_icons/task_00.gbapal");
+const u16 gHarvestSpriteStaidIconPalette[] = INCBIN_U16("graphics/others/harvest_sprite_icons/staid.gbapal");
 
-const u8 gRecordsMinigameTask01Tiles[] = INCBIN_U8("graphics/others/records_minigame_icons/task_01.4bpp");
+const u8 gHarvestSpriteTimidIconTiles[] = INCBIN_U8("graphics/others/harvest_sprite_icons/timid.4bpp");
 
-const u16 gRecordsMinigameTask01Palette[] = INCBIN_U16("graphics/others/records_minigame_icons/task_01.gbapal");
+const u16 gHarvestSpriteTimidIconPalette[] = INCBIN_U16("graphics/others/harvest_sprite_icons/timid.gbapal");
 
-const u8 gRecordsMinigameTask02Tiles[] = INCBIN_U8("graphics/others/records_minigame_icons/task_02.4bpp");
+const u8 gHarvestSpriteNappyIconTiles[] = INCBIN_U8("graphics/others/harvest_sprite_icons/nappy.4bpp");
 
-const u16 gRecordsMinigameTask02Palette[] = INCBIN_U16("graphics/others/records_minigame_icons/task_02.gbapal");
+const u16 gHarvestSpriteNappyIconPalette[] = INCBIN_U16("graphics/others/harvest_sprite_icons/nappy.gbapal");
 
-const u8 gRecordsMinigameTask03Tiles[] = INCBIN_U8("graphics/others/records_minigame_icons/task_03.4bpp");
+const u8 gHarvestSpriteBoldIconTiles[] = INCBIN_U8("graphics/others/harvest_sprite_icons/bold.4bpp");
 
-const u16 gRecordsMinigameTask03Palette[] = INCBIN_U16("graphics/others/records_minigame_icons/task_03.gbapal");
+const u16 gHarvestSpriteBoldIconPalette[] = INCBIN_U16("graphics/others/harvest_sprite_icons/bold.gbapal");
 
-const u8 gRecordsMinigameTask04Tiles[] = INCBIN_U8("graphics/others/records_minigame_icons/task_04.4bpp");
+const u8 gHarvestSpriteChefIconTiles[] = INCBIN_U8("graphics/others/harvest_sprite_icons/chef.4bpp");
 
-const u16 gRecordsMinigameTask04Palette[] = INCBIN_U16("graphics/others/records_minigame_icons/task_04.gbapal");
+const u16 gHarvestSpriteChefIconPalette[] = INCBIN_U16("graphics/others/harvest_sprite_icons/chef.gbapal");
 
-const u8 gRecordsMinigameTask05Tiles[] = INCBIN_U8("graphics/others/records_minigame_icons/task_05.4bpp");
+const u8 gHarvestSpriteAquaIconTiles[] = INCBIN_U8("graphics/others/harvest_sprite_icons/aqua.4bpp");
 
-const u16 gRecordsMinigameTask05Palette[] = INCBIN_U16("graphics/others/records_minigame_icons/task_05.gbapal");
+const u16 gHarvestSpriteAquaIconPalette[] = INCBIN_U16("graphics/others/harvest_sprite_icons/aqua.gbapal");
 
-const u8 gRecordsMinigameTask06Tiles[] = INCBIN_U8("graphics/others/records_minigame_icons/task_06.4bpp");
+const u8 gHarvestSpriteHoggyIconTiles[] = INCBIN_U8("graphics/others/harvest_sprite_icons/hoggy.4bpp");
 
-const u16 gRecordsMinigameTask06Palette[] = INCBIN_U16("graphics/others/records_minigame_icons/task_06.gbapal");
+const u16 gHarvestSpriteHoggyIconPalette[] = INCBIN_U16("graphics/others/harvest_sprite_icons/hoggy.gbapal");
 
 const u8 gFarmStatusCowCountIconTiles[] = INCBIN_U8("graphics/others/farm_status_creature_icons/icon_00.4bpp");
 

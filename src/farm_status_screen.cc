@@ -738,38 +738,38 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
         icon.y = row * 8;
         switch (index) {
         default:
-            icon.tiles = gRecordsMinigameTask04Tiles;
-            icon.palette = gRecordsMinigameTask04Palette;
+            icon.tiles = gHarvestSpriteChefIconTiles;
+            icon.palette = gHarvestSpriteChefIconPalette;
             character = ENTITY_CHEF;
             break;
         case HARVEST_SPRITE_NAPPY:
-            icon.tiles = gRecordsMinigameTask02Tiles;
-            icon.palette = gRecordsMinigameTask02Palette;
+            icon.tiles = gHarvestSpriteNappyIconTiles;
+            icon.palette = gHarvestSpriteNappyIconPalette;
             character = ENTITY_NAPPY;
             break;
         case HARVEST_SPRITE_TIMID:
-            icon.tiles = gRecordsMinigameTask01Tiles;
-            icon.palette = gRecordsMinigameTask01Palette;
+            icon.tiles = gHarvestSpriteTimidIconTiles;
+            icon.palette = gHarvestSpriteTimidIconPalette;
             character = ENTITY_TIMID;
             break;
         case HARVEST_SPRITE_HOGGY:
-            icon.tiles = gRecordsMinigameTask06Tiles;
-            icon.palette = gRecordsMinigameTask06Palette;
+            icon.tiles = gHarvestSpriteHoggyIconTiles;
+            icon.palette = gHarvestSpriteHoggyIconPalette;
             character = ENTITY_HOGGY;
             break;
         case HARVEST_SPRITE_STAID:
-            icon.tiles = gRecordsMinigameTask00Tiles;
-            icon.palette = gRecordsMinigameTask00Palette;
+            icon.tiles = gHarvestSpriteStaidIconTiles;
+            icon.palette = gHarvestSpriteStaidIconPalette;
             character = ENTITY_STAID;
             break;
         case HARVEST_SPRITE_BOLD:
-            icon.tiles = gRecordsMinigameTask03Tiles;
-            icon.palette = gRecordsMinigameTask03Palette;
+            icon.tiles = gHarvestSpriteBoldIconTiles;
+            icon.palette = gHarvestSpriteBoldIconPalette;
             character = ENTITY_BOLD;
             break;
         case HARVEST_SPRITE_AQUA:
-            icon.tiles = gRecordsMinigameTask05Tiles;
-            icon.palette = gRecordsMinigameTask05Palette;
+            icon.tiles = gHarvestSpriteAquaIconTiles;
+            icon.palette = gHarvestSpriteAquaIconPalette;
             character = ENTITY_AQUA;
             break;
         }

@@ -423,9 +423,9 @@ static inline void AddMoleIcon(RecordsScreenPage * page, i32 y, IndexedResourceG
         mole.tiles.GetData()->bytes, mole.palettes.GetData()->colors);
 }
 
-static inline void AppendBestSprite(RecordsScreenPage * page, i32 y, u32 index)
+static inline void AppendBestHarvestSpriteIcon(RecordsScreenPage * page, i32 y, u32 index)
 {
-    RecordsScreenTaskResourcePair const & pair = gRecordsScreenMinigameTaskResources[index];
+    HarvestSpriteIcon const & pair = gHarvestSpriteIcons[index];
     AppendRecordsScreenSpriteRow(page, 16, y, pair.tiles, pair.palette);
 }
 
@@ -473,21 +473,21 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     Fill2DGfxTilemapRect(&state->rows[row][2], TEXT_TILE, mini_game_heading.TileWidth, 2, 0, 32);
     row += 2;
 
-    AppendBestSprite(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_HARVEST));
+    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_HARVEST));
     Fill2DGfxTilemapRect(&state->rows[row][4], HARVEST_TILE, harvest_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetHarvestingMinigameRecord(),
         &state->rows[row][25], NUMBER_TILE, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[row][26], COUNT_SUFFIX_TILE, count_suffix.TileWidth, 2, 0, 32);
     row += 2;
 
-    AppendBestSprite(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_ANIMALS));
+    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_ANIMALS));
     Fill2DGfxTilemapRect(&state->rows[row][4], ANIMAL_CARE_TILE, animal_care_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetAnimalCareMinigameRecord(),
         &state->rows[row][25], NUMBER_TILE, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[row][26], COUNT_SUFFIX_TILE, count_suffix.TileWidth, 2, 0, 32);
     row += 2;
 
-    AppendBestSprite(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_WATER));
+    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_WATER));
     Fill2DGfxTilemapRect(&state->rows[row][4], WATERING_TILE, watering_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetWateringMinigameRecord(),
         &state->rows[row][25], NUMBER_TILE, 0, 32);
@@ -907,23 +907,19 @@ extern "C" void AppendRecordsScreenGroupSpriteRow(RecordsScreenPage * page, i32 
 
 extern "C" void AppendRecordsScreenMinigameSpriteRow(RecordsScreenPage * page, i32 x, i32 y, u32 index, u32 extra)
 {
-    RecordsScreenTaskResourcePair const * pair =
-        &gRecordsScreenMinigameTaskResources[index];
+    HarvestSpriteIcon const * pair = &gHarvestSpriteIcons[index];
     AppendRecordsScreenSpriteRow(page, x, y, pair->tiles, pair->palette);
 }
 
 #include FOMT_TEXT_INCLUDE(records_screen.cc)
 
-// Records-screen callers select entries from this two-word resource table.
-// Every row points to a raw 16x16 4bpp icon and its immediately associated
-// sixteen-colour BGR555 palette.  The physical resource order remains in ROM
-// order; this table is the runtime presentation order.
-RecordsScreenTaskResourcePair const gRecordsScreenMinigameTaskResources[] = {
-    { gRecordsMinigameTask00Tiles, gRecordsMinigameTask00Palette },
-    { gRecordsMinigameTask02Tiles, gRecordsMinigameTask02Palette },
-    { gRecordsMinigameTask03Tiles, gRecordsMinigameTask03Palette },
-    { gRecordsMinigameTask04Tiles, gRecordsMinigameTask04Palette },
-    { gRecordsMinigameTask05Tiles, gRecordsMinigameTask05Palette },
-    { gRecordsMinigameTask06Tiles, gRecordsMinigameTask06Palette },
-    { gRecordsMinigameTask01Tiles, gRecordsMinigameTask01Palette },
+// Icons are indexed by NPC slot, independently of their storage order.
+HarvestSpriteIcon const gHarvestSpriteIcons[HARVEST_SPRITE_COUNT] = {
+    { gHarvestSpriteStaidIconTiles, gHarvestSpriteStaidIconPalette },
+    { gHarvestSpriteNappyIconTiles, gHarvestSpriteNappyIconPalette },
+    { gHarvestSpriteBoldIconTiles, gHarvestSpriteBoldIconPalette },
+    { gHarvestSpriteChefIconTiles, gHarvestSpriteChefIconPalette },
+    { gHarvestSpriteAquaIconTiles, gHarvestSpriteAquaIconPalette },
+    { gHarvestSpriteHoggyIconTiles, gHarvestSpriteHoggyIconPalette },
+    { gHarvestSpriteTimidIconTiles, gHarvestSpriteTimidIconPalette },
 };

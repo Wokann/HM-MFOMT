@@ -339,28 +339,28 @@ struct OtherRecordsPage : RecordsScreenPage {
     UiTextTileBuffer<SHEEP_NAME_WIDTH> sheep_name;
 };
 
-struct RecordsScreenTaskResourcePair
+struct HarvestSpriteIcon
 {
     u8 const *tiles;
     u16 const *palette;
 };
 
-extern u8 const gRecordsMinigameTask00Tiles[];
-extern u16 const gRecordsMinigameTask00Palette[];
-extern u8 const gRecordsMinigameTask01Tiles[];
-extern u16 const gRecordsMinigameTask01Palette[];
-extern u8 const gRecordsMinigameTask02Tiles[];
-extern u16 const gRecordsMinigameTask02Palette[];
-extern u8 const gRecordsMinigameTask03Tiles[];
-extern u16 const gRecordsMinigameTask03Palette[];
-extern u8 const gRecordsMinigameTask04Tiles[];
-extern u16 const gRecordsMinigameTask04Palette[];
-extern u8 const gRecordsMinigameTask05Tiles[];
-extern u16 const gRecordsMinigameTask05Palette[];
-extern u8 const gRecordsMinigameTask06Tiles[];
-extern u16 const gRecordsMinigameTask06Palette[];
+extern u8 const gHarvestSpriteStaidIconTiles[];
+extern u16 const gHarvestSpriteStaidIconPalette[];
+extern u8 const gHarvestSpriteTimidIconTiles[];
+extern u16 const gHarvestSpriteTimidIconPalette[];
+extern u8 const gHarvestSpriteNappyIconTiles[];
+extern u16 const gHarvestSpriteNappyIconPalette[];
+extern u8 const gHarvestSpriteBoldIconTiles[];
+extern u16 const gHarvestSpriteBoldIconPalette[];
+extern u8 const gHarvestSpriteChefIconTiles[];
+extern u16 const gHarvestSpriteChefIconPalette[];
+extern u8 const gHarvestSpriteAquaIconTiles[];
+extern u16 const gHarvestSpriteAquaIconPalette[];
+extern u8 const gHarvestSpriteHoggyIconTiles[];
+extern u16 const gHarvestSpriteHoggyIconPalette[];
 
-extern RecordsScreenTaskResourcePair const gRecordsScreenMinigameTaskResources[];
+extern HarvestSpriteIcon const gHarvestSpriteIcons[HARVEST_SPRITE_COUNT];
 
 extern char const gText_Records_FarmDegree[];
 extern char const gText_Records_DegreeSuffix[];
