@@ -1,4 +1,4 @@
-const char gText_FestivalEvent_MoonViewing_Closing[] =
+const char gText_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing_Reminder[] =
     "草競馬が終わってみんな\r\n"
     "帰ったよ。{Press}\p"
     "メダルを景品に替えるなら\r\n"

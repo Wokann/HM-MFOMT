@@ -1343,7 +1343,7 @@ enum
     /* 0x052D */ EventScript_1325_FestivalEvent_FallHorseRace_Invitation,
     /* 0x052E */ EventScript_1326_FestivalEvent_FallHorseRace_Opening,
     /* 0x052F */ EventScript_1327_FestivalEvent_FallHorseRace_Competition,
-    /* 0x0530 */ EventScript_1328_FestivalEvent_MoonViewing_Closing,
+    /* 0x0530 */ EventScript_1328_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing,
     /* 0x0531 */ EventScript_1329_FestivalEvent_FallHorseRace_SpectatorDialogue_Rick,
     /* 0x0532 */ EventScript_1330_FestivalEvent_HorseRacePreRaceDialogue_Lillia,
     /* 0x0533 */ EventScript_1331_FestivalEvent_FallHorseRace_SpectatorDialogue_Zack,

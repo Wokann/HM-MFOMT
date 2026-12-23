@@ -125,7 +125,7 @@ void EventScript_1015_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall(void
 #if defined(REGION_JP)
     ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctor);
 #elif defined(REGION_US)
-    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctorAgain);
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctor_2);
 #endif
     CloseTalkWindow();
     SetEntityFacing(ENTITY_DOCTOR, FACING_DOWN);

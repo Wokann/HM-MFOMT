@@ -2,9 +2,9 @@
 #include "mfomt_callables.h"
 #include "mfomt_scripts.h"
 
-#include "EventScript_1328_FestivalEvent_MoonViewing_Closing.h"
+#include "EventScript_1328_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing.h"
 
-void EventScript_1328_FestivalEvent_MoonViewing_Closing(void)
+void EventScript_1328_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing(void)
 {
     if (HasMetNpc(ENTITY_THOMAS) == FALSE)
     {
@@ -14,7 +14,7 @@ void EventScript_1328_FestivalEvent_MoonViewing_Closing(void)
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    ShowTalkMessage(gText_FestivalEvent_MoonViewing_Closing);
+    ShowTalkMessage(gText_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing_Reminder);
     CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {

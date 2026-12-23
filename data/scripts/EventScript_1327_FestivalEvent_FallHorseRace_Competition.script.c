@@ -24,5 +24,5 @@ void EventScript_1327_FestivalEvent_FallHorseRace_Competition(void)
     {
         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
-    SetEntityEventScript(ENTITY_THOMAS, EventScript_1328_FestivalEvent_MoonViewing_Closing);
+    SetEntityEventScript(ENTITY_THOMAS, EventScript_1328_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing);
 }

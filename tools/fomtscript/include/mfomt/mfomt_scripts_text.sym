@@ -10403,7 +10403,7 @@ script_symbols
         gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_ElliRemindsDoctorToReturnToClinic,
         gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_DoctorAgreesAndTellsEllenToTakeCare,
         #if defined(REGION_US)
-            gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctorAgain,
+            gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctor_2,
         #endif
     },
 
@@ -18488,9 +18488,9 @@ script_symbols
     },
 
     // Script ID: 1328
-    EventScript_1328_FestivalEvent_MoonViewing_Closing
+    EventScript_1328_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing
     {
-        gText_FestivalEvent_MoonViewing_Closing,
+        gText_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing_Reminder,
     },
 
     // Script ID: 1329
