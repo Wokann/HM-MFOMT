@@ -276,8 +276,8 @@ u32 SouthTownRoamingNpc1::SelectNextBehavior()
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 5, behavior);
     u32 duration = timing.SelectDuration(60);
-    u32 relative = RandomBelow(4);
-    if (relative != 0 && relative != 3) {
+    u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+    if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK) {
         i32 new_facing = GetRelativeFacing(GetFacing(), relative);
         SetFacingIfChanged(new_facing);
     }
@@ -336,8 +336,8 @@ u32 SouthTownRoamingNpc2::SelectNextBehavior()
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 7, behavior);
     u32 duration = timing.SelectDuration(60);
-    u32 relative = RandomBelow(4);
-    if (relative != 0 && relative != 3) {
+    u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+    if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK) {
         i32 new_facing = GetRelativeFacing(GetFacing(), relative);
         SetFacingIfChanged(new_facing);
     }
@@ -396,8 +396,8 @@ u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 13, behavior);
     u32 duration = timing.SelectDuration(60);
-    u32 relative = RandomBelow(4);
-    if (relative != 0 && relative != 3) {
+    u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+    if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK) {
         i32 new_facing = GetRelativeFacing(GetFacing(), relative);
         SetFacingIfChanged(new_facing);
     }
@@ -455,8 +455,8 @@ u32 InnSecondFloorRoamingNpc::SelectNextBehavior()
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 3, behavior);
     u32 duration = timing.SelectDuration(60);
-    u32 relative = RandomBelow(4);
-    if (relative != 0 && relative != 3) {
+    u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+    if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK) {
         i32 new_facing = GetRelativeFacing(GetFacing(), relative);
         SetFacingIfChanged(new_facing);
     }

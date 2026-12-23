@@ -116,7 +116,7 @@ u32 UpdateWorldAmbientMotion(WorldAmbientSprite * self,
     self->sprite.UpdateAnimation();
     if (--motion->direction_ticks < 0) {
         i16 relative = RandomBelow(3);
-        if (relative == 3)
+        if (relative == RELATIVE_BACK)
             motion->state = 0;
         else {
             motion->state = 1;

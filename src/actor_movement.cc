@@ -5,36 +5,35 @@
 
 extern "C" i32 GetRelativeFacing(i32 facing, i32 relative)
 {
-    // Relative order is forward, left, right, back. Invalid relative values
-    // intentionally fall through to the next outer case, as in the original.
+    // Invalid relative values fall through to the next absolute direction.
     switch (facing) {
     case FACING_DOWN:
         switch (relative) {
-        case 0: return FACING_DOWN;
-        case 1: return FACING_RIGHT;
-        case 2: return FACING_LEFT;
-        case 3: return FACING_UP;
+        case RELATIVE_FORWARD: return FACING_DOWN;
+        case RELATIVE_LEFT: return FACING_RIGHT;
+        case RELATIVE_RIGHT: return FACING_LEFT;
+        case RELATIVE_BACK: return FACING_UP;
         }
     case FACING_UP:
         switch (relative) {
-        case 0: return FACING_UP;
-        case 1: return FACING_LEFT;
-        case 2: return FACING_RIGHT;
-        case 3: return FACING_DOWN;
+        case RELATIVE_FORWARD: return FACING_UP;
+        case RELATIVE_LEFT: return FACING_LEFT;
+        case RELATIVE_RIGHT: return FACING_RIGHT;
+        case RELATIVE_BACK: return FACING_DOWN;
         }
     case FACING_LEFT:
         switch (relative) {
-        case 0: return FACING_LEFT;
-        case 1: return FACING_DOWN;
-        case 2: return FACING_UP;
-        case 3: return FACING_RIGHT;
+        case RELATIVE_FORWARD: return FACING_LEFT;
+        case RELATIVE_LEFT: return FACING_DOWN;
+        case RELATIVE_RIGHT: return FACING_UP;
+        case RELATIVE_BACK: return FACING_RIGHT;
         }
     case FACING_RIGHT:
         switch (relative) {
-        case 0: return FACING_RIGHT;
-        case 1: return FACING_UP;
-        case 2: return FACING_DOWN;
-        case 3: return FACING_LEFT;
+        case RELATIVE_FORWARD: return FACING_RIGHT;
+        case RELATIVE_LEFT: return FACING_UP;
+        case RELATIVE_RIGHT: return FACING_DOWN;
+        case RELATIVE_BACK: return FACING_LEFT;
         }
     }
     return facing;
@@ -170,10 +169,10 @@ extern "C" i32 SelectApproachFacing(i32 x, i32 y, i32 target_x, i32 target_y,
         axis_bias = 1;
     else if (abs_x * 3 < abs_y * 2)
         axis_bias = -1;
-    i32 choices[4];
+    i32 choices[RELATIVE_FACING_COUNT];
     i32 best_score = 0x7FFFFFFF;
     u32 choice_count = 0;
-    for (i32 next_relative = 0; next_relative < 4; ++next_relative) {
+    for (i32 next_relative = RELATIVE_FORWARD; next_relative < RELATIVE_FACING_COUNT; ++next_relative) {
         i32 relative = next_relative;
         i32 direction = GetRelativeFacing(facing, relative);
         bool wrong_direction = true;
@@ -205,10 +204,10 @@ extern "C" i32 SelectApproachFacing(i32 x, i32 y, i32 target_x, i32 target_y,
         i32 penalty = blocked ? 8 : 0;
         i32 order_penalty;
         switch (relative) {
-        case 0: order_penalty = 0; break;
-        case 1:
-        case 2: order_penalty = 1; break;
-        case 3:
+        case RELATIVE_FORWARD: order_penalty = 0; break;
+        case RELATIVE_LEFT:
+        case RELATIVE_RIGHT: order_penalty = 1; break;
+        case RELATIVE_BACK:
         default: order_penalty = 2; break;
         }
         i32 score = penalty + (dominant_axis ? sign * 2 : sign) + order_penalty;
@@ -235,10 +234,10 @@ extern "C" i32 SelectRetreatFacing(i32 x, i32 y, i32 target_x, i32 target_y,
         axis_bias = 1;
     else if (abs_x * 3 < abs_y * 2)
         axis_bias = -1;
-    i32 choices[4];
+    i32 choices[RELATIVE_FACING_COUNT];
     i32 best_score = 0x7FFFFFFF;
     u32 choice_count = 0;
-    for (i32 next_relative = 0; next_relative < 4; ++next_relative) {
+    for (i32 next_relative = RELATIVE_FORWARD; next_relative < RELATIVE_FACING_COUNT; ++next_relative) {
         i32 relative = next_relative;
         i32 direction = GetRelativeFacing(facing, relative);
         bool wrong_direction = true;
@@ -270,10 +269,10 @@ extern "C" i32 SelectRetreatFacing(i32 x, i32 y, i32 target_x, i32 target_y,
         i32 penalty = blocked ? 8 : 0;
         i32 order_penalty;
         switch (relative) {
-        case 0: order_penalty = 0; break;
-        case 1:
-        case 2: order_penalty = 1; break;
-        case 3:
+        case RELATIVE_FORWARD: order_penalty = 0; break;
+        case RELATIVE_LEFT:
+        case RELATIVE_RIGHT: order_penalty = 1; break;
+        case RELATIVE_BACK:
         default: order_penalty = 2; break;
         }
         i32 score = penalty + (dominant_axis ? sign * 2 : sign) + order_penalty;

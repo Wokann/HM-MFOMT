@@ -385,8 +385,8 @@ void DogActor::UpdateBehavior()
                 ActorBehaviorTiming const & timing = table[behavior];
                 remaining = timing.SelectDuration(60);
                 u32 direction = facing;
-                u32 relative = RandomBelow(4);
-                if (relative != 0 && relative != 3)
+                u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+                if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK)
                     direction = GetRelativeFacing(direction, relative);
                 movement.behavior = behavior;
                 SetBehavior(behavior, direction);
@@ -1016,8 +1016,8 @@ void HorseActor::Update(EntityUpdateContext const & context)
                     ActorBehaviorTiming const & timing = table[behavior];
                     remaining = timing.SelectDuration(60);
                     u32 direction = facing;
-                    u32 relative = RandomBelow(4);
-                    if (relative != 0 && relative != 3)
+                    u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+                    if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK)
                         direction = GetRelativeFacing(direction, relative);
                     movement.behavior = behavior;
                     SetBehavior(behavior, direction);
@@ -1406,8 +1406,8 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
             ActorBehaviorTiming const & timing = table[behavior];
             remaining = timing.SelectDuration(60);
             u32 direction = facing;
-            u32 relative = RandomBelow(4);
-            if (relative != 0 && relative != 3)
+            u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+            if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK)
                 direction = GetRelativeFacing(direction, relative);
             SetBehavior(behavior, direction);
             movement.behavior = behavior;
@@ -1677,8 +1677,8 @@ void CowActor::Update(EntityUpdateContext const & context)
             ActorBehaviorTiming const & timing = table[behavior];
             remaining = timing.SelectDuration(60);
             u32 direction = facing;
-            u32 relative = RandomBelow(4);
-            if (relative != 0 && relative != 3)
+            u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+            if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK)
                 direction = GetRelativeFacing(direction, relative);
             SetBehavior(behavior, direction);
             movement.behavior = behavior;
@@ -2100,8 +2100,8 @@ void SheepActor::Update(EntityUpdateContext const & context)
             ActorBehaviorTiming const & timing = table[behavior];
             remaining = timing.SelectDuration(60);
             u32 direction = facing;
-            u32 relative = RandomBelow(4);
-            if (relative != 0 && relative != 3)
+            u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
+            if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK)
                 direction = GetRelativeFacing(direction, relative);
             SetBehavior(behavior, direction);
             movement.behavior = behavior;

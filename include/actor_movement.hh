@@ -5,6 +5,15 @@
 #include "map_terrain.hh"
 #include "random.hh"
 
+enum RelativeFacing
+{
+    RELATIVE_FORWARD,
+    RELATIVE_LEFT,
+    RELATIVE_RIGHT,
+    RELATIVE_BACK,
+    RELATIVE_FACING_COUNT
+};
+
 struct ActorBehaviorTiming
 {
     u8 weight;
@@ -175,7 +184,6 @@ struct TerrainMovementBounds
 
 EXTERN_C
 
-// Relative order: forward, actor-left, actor-right, back.
 // Preserve the original switch fallthrough for values outside 0..3.
 i32 GetRelativeFacing(i32 facing, i32 relative);
 
