@@ -250,6 +250,7 @@ void ClearSceneDialogueNameplate(GameSceneState * state);
 
 EXTERN_C_END
 
+// Actor slots also update facing. Other entities only receive a location.
 void RelocateEntityToMap(GameSceneState * current, i32 entity_id, u32 map,
     i32 x, i32 y, u32 facing);
 
