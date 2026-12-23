@@ -86,68 +86,116 @@ extern "C" u32 const gRunningPlayerCollisionEntitySlots[] ALIGN(1) = {
 };
 
 extern "C" u16 const gPlayerToolChargeAnimations[CHARGEABLE_TOOL_COUNT][TOOL_CHARGE_COUNT] ALIGN(1) = {
-    { 0x0166, 0x016A, 0x016E, 0x0172, 0x0176, 0x017A, 0x017E },
-    { 0x001A, 0x001E, 0x0022, 0x0026, 0x002A, 0x002E, 0x0032 },
-    { 0x01CE, 0x01D2, 0x01D6, 0x01DA, 0x01DE, 0x01E2, 0x01E6 },
-    { 0x00C2, 0x00C6, 0x00CA, 0x00CE, 0x00D2, 0x00D6, 0x00DA },
-    { 0x009E, 0x00A2, 0x00A6, 0x00AA, 0x00AE, 0x00B2, 0x00B6 },
-    { 0x0052, 0x0056, 0x005A, 0x005E, 0x0062, 0x0066, 0x006A },
+    {
+        ANIMATION_PLAYER_SICKLE_PREPARE,
+        ANIMATION_PLAYER_SICKLE_CHARGE_STAGE_1,
+        ANIMATION_PLAYER_SICKLE_CHARGE_STAGE_2,
+        ANIMATION_PLAYER_SICKLE_CHARGE_STAGE_3,
+        ANIMATION_PLAYER_SICKLE_CHARGE_STAGE_4,
+        ANIMATION_PLAYER_SICKLE_CHARGE_STAGE_5,
+        ANIMATION_PLAYER_SICKLE_CHARGE_STAGE_6,
+    },
+    {
+        ANIMATION_PLAYER_AXE_PREPARE,
+        ANIMATION_PLAYER_AXE_CHARGE_STAGE_1,
+        ANIMATION_PLAYER_AXE_CHARGE_STAGE_2,
+        ANIMATION_PLAYER_AXE_CHARGE_STAGE_3,
+        ANIMATION_PLAYER_AXE_CHARGE_STAGE_4,
+        ANIMATION_PLAYER_AXE_CHARGE_STAGE_5,
+        ANIMATION_PLAYER_AXE_CHARGE_STAGE_6,
+    },
+    {
+        ANIMATION_PLAYER_WATERING_CAN_PREPARE,
+        ANIMATION_PLAYER_WATERING_CAN_CHARGE_STAGE_1,
+        ANIMATION_PLAYER_WATERING_CAN_CHARGE_STAGE_2,
+        ANIMATION_PLAYER_WATERING_CAN_CHARGE_STAGE_3,
+        ANIMATION_PLAYER_WATERING_CAN_CHARGE_STAGE_4,
+        ANIMATION_PLAYER_WATERING_CAN_CHARGE_STAGE_5,
+        ANIMATION_PLAYER_WATERING_CAN_CHARGE_STAGE_6,
+    },
+    {
+        ANIMATION_PLAYER_HOE_PREPARE,
+        ANIMATION_PLAYER_HOE_CHARGE_STAGE_1,
+        ANIMATION_PLAYER_HOE_CHARGE_STAGE_2,
+        ANIMATION_PLAYER_HOE_CHARGE_STAGE_3,
+        ANIMATION_PLAYER_HOE_CHARGE_STAGE_4,
+        ANIMATION_PLAYER_HOE_CHARGE_STAGE_5,
+        ANIMATION_PLAYER_HOE_CHARGE_STAGE_6,
+    },
+    {
+        ANIMATION_PLAYER_HAMMER_PREPARE,
+        ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_1,
+        ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_2,
+        ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_3,
+        ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_4,
+        ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_5,
+        ANIMATION_PLAYER_HAMMER_CHARGE_STAGE_6,
+    },
+    {
+        ANIMATION_PLAYER_FISHING_ROD_CHARGE_STAGE_1,
+        ANIMATION_PLAYER_FISHING_ROD_CHARGE_STAGE_2,
+        ANIMATION_PLAYER_FISHING_ROD_CHARGE_STAGE_3,
+        ANIMATION_PLAYER_FISHING_ROD_CHARGE_STAGE_4,
+        ANIMATION_PLAYER_FISHING_ROD_CHARGE_STAGE_5,
+        ANIMATION_PLAYER_FISHING_ROD_CHARGE_STAGE_6,
+        ANIMATION_PLAYER_FISHING_ROD_CHARGE_STAGE_7,
+    },
 };
 
 extern "C" PlayerToolActionParameters const gPlayerToolActionParameters[CHARGEABLE_TOOL_COUNT][TOOL_CHARGE_COUNT] ALIGN(1) = {
     {
-        { 0x018A, 0x006F, -2, -10, 0x00, 0x00 },
-        { 0x018A, 0x0070, -3, -15, 0x00, 0x00 },
-        { 0x018A, 0x0071, -5, -25, 0x00, 0x00 },
-        { 0x0186, 0x0072, -7, -35, 0x00, 0x00 },
-        { 0x0182, 0x0073, -10, -50, 0x00, 0x00 },
-        { 0x0182, 0x0074, -20, -100, 0x00, 0x00 },
-        { 0x0182, 0x0075, -35, 0, 0x00, 0x00 },
+        { ANIMATION_PLAYER_SICKLE_SWING, 0x006F, -2, -10, 0x00, 0x00 },
+        { ANIMATION_PLAYER_SICKLE_SWING, 0x0070, -3, -15, 0x00, 0x00 },
+        { ANIMATION_PLAYER_SICKLE_SWING, 0x0071, -5, -25, 0x00, 0x00 },
+        { ANIMATION_PLAYER_SICKLE_FINAL_SWING, 0x0072, -7, -35, 0x00, 0x00 },
+        { ANIMATION_PLAYER_SICKLE_CHARGED_SWING, 0x0073, -10, -50, 0x00, 0x00 },
+        { ANIMATION_PLAYER_SICKLE_CHARGED_SWING, 0x0074, -20, -100, 0x00, 0x00 },
+        { ANIMATION_PLAYER_SICKLE_CHARGED_SWING, 0x0075, -35, 0, 0x00, 0x00 },
     },
     {
-        { 0x0036, 0x0084, -2, -10, 0x00, 0x00 },
-        { 0x0036, 0x0085, -4, -20, 0x00, 0x00 },
-        { 0x0036, 0x0086, -5, -25, 0x00, 0x00 },
-        { 0x003A, 0x0087, -8, -40, 0x00, 0x00 },
-        { 0x003A, 0x0088, -10, -50, 0x00, 0x00 },
-        { 0x003A, 0x0089, -20, -100, 0x00, 0x00 },
-        { 0x003A, 0x008A, -10, 0, 0x00, 0x00 },
+        { ANIMATION_PLAYER_AXE_SWING, 0x0084, -2, -10, 0x00, 0x00 },
+        { ANIMATION_PLAYER_AXE_SWING, 0x0085, -4, -20, 0x00, 0x00 },
+        { ANIMATION_PLAYER_AXE_SWING, 0x0086, -5, -25, 0x00, 0x00 },
+        { ANIMATION_PLAYER_AXE_CHARGED_SWING, 0x0087, -8, -40, 0x00, 0x00 },
+        { ANIMATION_PLAYER_AXE_CHARGED_SWING, 0x0088, -10, -50, 0x00, 0x00 },
+        { ANIMATION_PLAYER_AXE_CHARGED_SWING, 0x0089, -20, -100, 0x00, 0x00 },
+        { ANIMATION_PLAYER_AXE_CHARGED_SWING, 0x008A, -10, 0, 0x00, 0x00 },
     },
     {
-        { 0x01EE, 0x008B, -2, -10, 0x00, 0x00 },
-        { 0x01F6, 0x008C, -4, -20, 0x00, 0x00 },
-        { 0x01F6, 0x008D, -6, -30, 0x00, 0x00 },
-        { 0x01F6, 0x008E, -8, -40, 0x00, 0x00 },
-        { 0x01F6, 0x008F, -10, -50, 0x00, 0x00 },
-        { 0x01F2, 0x0090, -20, -100, 0x00, 0x00 },
-        { 0x01F2, 0x0091, -30, 0, 0x00, 0x00 },
+        { ANIMATION_PLAYER_WATERING_CAN_POUR, 0x008B, -2, -10, 0x00, 0x00 },
+        { ANIMATION_PLAYER_WATERING_CAN_MAX_CHARGE_POUR, 0x008C, -4, -20, 0x00, 0x00 },
+        { ANIMATION_PLAYER_WATERING_CAN_MAX_CHARGE_POUR, 0x008D, -6, -30, 0x00, 0x00 },
+        { ANIMATION_PLAYER_WATERING_CAN_MAX_CHARGE_POUR, 0x008E, -8, -40, 0x00, 0x00 },
+        { ANIMATION_PLAYER_WATERING_CAN_MAX_CHARGE_POUR, 0x008F, -10, -50, 0x00, 0x00 },
+        { ANIMATION_PLAYER_WATERING_CAN_CHARGED_POUR, 0x0090, -20, -100, 0x00, 0x00 },
+        { ANIMATION_PLAYER_WATERING_CAN_CHARGED_POUR, 0x0091, -30, 0, 0x00, 0x00 },
     },
     {
-        { 0x00DE, 0x0076, -2, -10, 0x00, 0x00 },
-        { 0x00DE, 0x0077, -3, -15, 0x00, 0x00 },
-        { 0x00DE, 0x0078, -4, -20, 0x00, 0x00 },
-        { 0x00DE, 0x0079, -5, -25, 0x00, 0x00 },
-        { 0x00DE, 0x007A, -7, -35, 0x00, 0x00 },
-        { 0x00DE, 0x007B, -10, -100, 0x00, 0x00 },
-        { 0x00DE, 0x007C, -40, 0, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HOE_SWING, 0x0076, -2, -10, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HOE_SWING, 0x0077, -3, -15, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HOE_SWING, 0x0078, -4, -20, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HOE_SWING, 0x0079, -5, -25, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HOE_SWING, 0x007A, -7, -35, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HOE_SWING, 0x007B, -10, -100, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HOE_SWING, 0x007C, -40, 0, 0x00, 0x00 },
     },
     {
-        { 0x00BA, 0x007D, -2, -10, 0x00, 0x00 },
-        { 0x00BA, 0x007E, -4, -20, 0x00, 0x00 },
-        { 0x00BA, 0x007F, -5, -25, 0x00, 0x00 },
-        { 0x00BE, 0x0080, -8, -40, 0x00, 0x00 },
-        { 0x00BE, 0x0081, -10, -50, 0x00, 0x00 },
-        { 0x00BE, 0x0082, -15, -100, 0x00, 0x00 },
-        { 0x00BE, 0x0083, -20, 0, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HAMMER_SWING, 0x007D, -2, -10, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HAMMER_SWING, 0x007E, -4, -20, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HAMMER_SWING, 0x007F, -5, -25, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HAMMER_CHARGED_SWING, 0x0080, -8, -40, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HAMMER_CHARGED_SWING, 0x0081, -10, -50, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HAMMER_CHARGED_SWING, 0x0082, -15, -100, 0x00, 0x00 },
+        { ANIMATION_PLAYER_HAMMER_CHARGED_SWING, 0x0083, -20, 0, 0x00, 0x00 },
     },
     {
-        { 0x007A, 0x0095, -2, -2, 0x00, 0x00 },
-        { 0x007A, 0x0096, -2, -2, 0x00, 0x00 },
-        { 0x007A, 0x0097, -2, -2, 0x00, 0x00 },
-        { 0x007A, 0x0098, -2, -2, 0x00, 0x00 },
-        { 0x007A, 0x0099, -2, -2, 0x00, 0x00 },
-        { 0x007A, 0x009A, -2, -2, 0x00, 0x00 },
-        { 0x007A, 0x009B, -2, -2, 0x00, 0x00 },
+        { ANIMATION_PLAYER_FISHING_ROD_CAST, 0x0095, -2, -2, 0x00, 0x00 },
+        { ANIMATION_PLAYER_FISHING_ROD_CAST, 0x0096, -2, -2, 0x00, 0x00 },
+        { ANIMATION_PLAYER_FISHING_ROD_CAST, 0x0097, -2, -2, 0x00, 0x00 },
+        { ANIMATION_PLAYER_FISHING_ROD_CAST, 0x0098, -2, -2, 0x00, 0x00 },
+        { ANIMATION_PLAYER_FISHING_ROD_CAST, 0x0099, -2, -2, 0x00, 0x00 },
+        { ANIMATION_PLAYER_FISHING_ROD_CAST, 0x009A, -2, -2, 0x00, 0x00 },
+        { ANIMATION_PLAYER_FISHING_ROD_CAST, 0x009B, -2, -2, 0x00, 0x00 },
     },
 };
 
@@ -1417,7 +1465,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         break;
     }
     case PLAYER_ACTION_PUT_DOWN:
-        result = 310;
+        result = ANIMATION_PLAYER_PUT_DOWN;
         break;
     case PLAYER_ACTION_THROW_ITEM:
     case PLAYER_ACTION_THROW_DOG_BALL:
@@ -1431,10 +1479,10 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         result = ANIMATION_PLAYER_DRINK;
         break;
     case PLAYER_ACTION_CYCLE_PUT_AWAY:
-        result = 318;
+        result = ANIMATION_PLAYER_CYCLE_PUT_AWAY;
         break;
     case PLAYER_ACTION_CYCLE_TAKE_OUT:
-        result = 322;
+        result = ANIMATION_PLAYER_CYCLE_TAKE_OUT;
         break;
     case PLAYER_ACTION_USE_TOOL: {
         result = player.tool_action_animation;
@@ -1457,7 +1505,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
             i32 remaining = player.tool_target.spiral.swing_limit - player.tool_target.spiral.swing_step;
             result = ANIMATION_PLAYER_SICKLE_CHARGED_SWING;
             if (remaining == 1)
-                result += 4;
+                result = ANIMATION_PLAYER_SICKLE_FINAL_SWING;
             player.tool_icon_override =
                 player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         }
@@ -1484,42 +1532,42 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         break;
     }
     case PLAYER_ACTION_WHISTLE:
-        result = 506;
+        result = ANIMATION_PLAYER_WHISTLE;
         break;
     case PLAYER_ACTION_START_EMOTE:
-        result = 406;
+        result = ANIMATION_PLAYER_START_EMOTE;
         break;
     case PLAYER_ACTION_EMOTE:
-        result = 274;
+        result = ANIMATION_PLAYER_EMOTE;
         break;
     case PLAYER_ACTION_END_EMOTE:
-        result = 278;
+        result = ANIMATION_PLAYER_END_EMOTE;
         break;
     case PLAYER_ACTION_RIDE_HORSE: {
         AActorEntity * companion = static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE));
         switch (player.movement_mode) {
         case PLAYER_MOVE_STILL:
-            result = 234;
-            companion->SetAnimIfChanged(1962);
+            result = ANIMATION_PLAYER_RIDING_HORSE_IDLE;
+            companion->SetAnimIfChanged(ANIMATION_FARM_HORSE_IDLE);
             break;
         case PLAYER_MOVE_WALK:
             result = ANIMATION_PLAYER_RIDING_HORSE_WALK;
-            companion->SetAnimIfChanged(1966);
+            companion->SetAnimIfChanged(ANIMATION_FARM_HORSE_WALK);
             break;
         case PLAYER_MOVE_RUN:
-            result = 230;
-            companion->SetAnimIfChanged(1970);
+            result = ANIMATION_PLAYER_RIDING_HORSE_RUN;
+            companion->SetAnimIfChanged(ANIMATION_FARM_HORSE_RUN);
             break;
         }
         break;
     }
     case PLAYER_ACTION_MOUNT_HORSE:
-        result = 346;
-        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1962);
+        result = ANIMATION_PLAYER_MOUNT_HORSE;
+        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(ANIMATION_FARM_HORSE_IDLE);
         break;
     case PLAYER_ACTION_DISMOUNT_HORSE:
-        result = 154;
-        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1962);
+        result = ANIMATION_PLAYER_DISMOUNT_HORSE;
+        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(ANIMATION_FARM_HORSE_IDLE);
         break;
     case PLAYER_CONDITION_STAMINA_HALF:
         result = ANIMATION_PLAYER_SWEAT;
@@ -1528,7 +1576,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         result = ANIMATION_PLAYER_BACK_PAIN;
         break;
     case PLAYER_CONDITION_STAMINA_TWENTIETH:
-        result = 254;
+        result = ANIMATION_PLAYER_STAMINA_TWENTIETH;
         break;
     case PLAYER_CONDITION_STAMINA_EMPTY:
         result = ANIMATION_PLAYER_COLLAPSE;
@@ -1545,17 +1593,17 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         break;
     case PLAYER_ACTION_JUMP: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
-        result = 330;
+        result = ANIMATION_PLAYER_JUMP;
         if (empty)
             result -= 64;
         break;
     }
     case PLAYER_ACTION_JUMP_ON_HORSE:
-        result = 226;
-        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1986);
+        result = ANIMATION_PLAYER_RIDING_HORSE_JUMP;
+        static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(ANIMATION_FARM_HORSE_JUMP);
         break;
     case PLAYER_ACTION_EMPTY_BASKET:
-        result = 62;
+        result = ANIMATION_PLAYER_EMPTY_BASKET;
         break;
     case PLAYER_ACTION_PICK_UP:
     case PLAYER_ACTION_SHOW_CATCH:
@@ -1592,7 +1640,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         break;
     }
     case PLAYER_ACTION_HOT_SPRING:
-        result = player.action_timer ? ANIMATION_PLAYER_BATHE_IN_HOT_SPRING : 246;
+        result = player.action_timer ? ANIMATION_PLAYER_BATHE_IN_HOT_SPRING : ANIMATION_PLAYER_HOT_SPRING_IDLE;
         break;
     }
     player.use_outfit_palette = 1;
@@ -1839,7 +1887,7 @@ void PlayerActor::PrepareForScriptedAnimation()
 {
     show_held_graphic = 0;
     held_graphic.state = 0;
-    SetAnim(0x192);
+    SetAnim(ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
 }
 
 void PlayerActor::RestoreAfterScriptedAnimation()
