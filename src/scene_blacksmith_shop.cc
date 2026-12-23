@@ -113,7 +113,7 @@ void BlacksmithShopSceneCore::DrawCatalog()
         u32 & selected = catalog[index];
         BlacksmithCatalogEntry entry = gBlacksmithCatalog[selected];
         u32 first_tile = label_base + selected * (label_width * label_height);
-        if (entry.entry_kind == 1) {
+        if (entry.entry_kind == BLACKSMITH_ENTRY_TOOL) {
             DrawMenuDecimal(entry.price, &scroll->rows[row][price_column],
                 price_tile, 0, map_stride);
             Fill2DGfxTilemapRect(&scroll->rows[row][icon_column], icon_tile, 2, 2, 0, map_stride);
@@ -137,7 +137,7 @@ void BlacksmithShopSceneCore::DrawCatalog()
             DmaTransferDescriptor const * descriptor = &upload;
             queue->PushBack(*descriptor);
 
-            if (entry.entry_kind == 0)
+            if (entry.entry_kind == BLACKSMITH_ENTRY_UPGRADE)
                 Fill2DGfxTilemapRect(&scroll->rows[row][upgrade_column],
                     static_cast<u16>(first_tile), label_width, label_height, 0, map_stride);
             else
@@ -146,25 +146,25 @@ void BlacksmithShopSceneCore::DrawCatalog()
         }
 
         switch (entry.entry_kind) {
-        case 1: {
+        case BLACKSMITH_ENTRY_TOOL: {
             Tool tool(entry.selection_id);
             AppendResourceRow(tool.GetIconId(), 16, row * 8, &gCommonIndexedResourceArchive);
             break;
         }
-        case 2: {
+        case BLACKSMITH_ENTRY_ARTICLE: {
             Article article(entry.selection_id);
             AppendResourceRow(article.GetIconId(), 16, row * 8, &gCommonIndexedResourceArchive);
             break;
         }
-        case 3:
-            if (entry.selection_id == 4)
+        case BLACKSMITH_ENTRY_MAKER:
+            if (entry.selection_id == BLACKSMITH_SLOT_MAYONNAISE_MAKER)
                 AppendResourceRow(0, 16, row * 8, &gBlacksmithMayonnaiseMakerArchive);
-            if (entry.selection_id == 5)
+            if (entry.selection_id == BLACKSMITH_SLOT_CHEESE_MAKER)
                 AppendResourceRow(0, 16, row * 8, &gBlacksmithCheeseMakerArchive);
-            if (entry.selection_id == 6)
+            if (entry.selection_id == BLACKSMITH_SLOT_YARN_MAKER)
                 AppendResourceRow(0, 16, row * 8, &gBlacksmithYarnMakerArchive);
             break;
-        case 0:
+        case BLACKSMITH_ENTRY_UPGRADE:
             DrawToolIcon(ITEM_TOOL_SICKLE_IRON, 2, row);
             DrawToolIcon(ITEM_TOOL_HOE_IRON, 4, row);
             DrawToolIcon(ITEM_TOOL_AXE_IRON, 6, row);
@@ -230,15 +230,15 @@ void BlacksmithShopSceneCore::UpdateDescription(u32 selection)
     BlacksmithCatalogEntry entry = gBlacksmithCatalog[selection];
     switch (entry.entry_kind)
     {
-    case 1:
+    case BLACKSMITH_ENTRY_TOOL:
     {
         Tool tool(gBlacksmithCatalog[selection].selection_id);
         SetShopDescriptionText(this, tool.GetDesc());
         break;
     }
-    case 0:
-    case 2:
-    case 3:
+    case BLACKSMITH_ENTRY_UPGRADE:
+    case BLACKSMITH_ENTRY_ARTICLE:
+    case BLACKSMITH_ENTRY_MAKER:
         SetShopDescriptionText(this, entry.detail_text);
         break;
     }
@@ -267,25 +267,25 @@ u32 BlacksmithShopSceneCore::Run()
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
 
-    catalog.PushBack(0);
+    catalog.PushBack(BLACKSMITH_SLOT_TOOL_UPGRADE);
     if (IsToolUnowned(ITEM_TOOL_BRUSH))
-        catalog.PushBack(1);
+        catalog.PushBack(BLACKSMITH_SLOT_BRUSH);
     if (IsToolUnowned(ITEM_TOOL_MILKER))
-        catalog.PushBack(2);
+        catalog.PushBack(BLACKSMITH_SLOT_MILKER);
     if (IsToolUnowned(ITEM_TOOL_CLIPPER_OR_CLIPPERS))
-        catalog.PushBack(3);
+        catalog.PushBack(BLACKSMITH_SLOT_CLIPPERS);
     if (save->farm.coop.GetUpgradeLevel() != 0 && !save->farm.coop.HasMayonnaiseMaker())
-        catalog.PushBack(4);
+        catalog.PushBack(BLACKSMITH_SLOT_MAYONNAISE_MAKER);
     if (save->farm.barn.GetUpgradeLevel() != 0) {
         if (!save->farm.barn.HasCheeseMaker())
-            catalog.PushBack(5);
+            catalog.PushBack(BLACKSMITH_SLOT_CHEESE_MAKER);
         if (!save->farm.barn.HasYarnMaker())
-            catalog.PushBack(6);
+            catalog.PushBack(BLACKSMITH_SLOT_YARN_MAKER);
     }
-    catalog.PushBack(7);
-    catalog.PushBack(8);
-    catalog.PushBack(9);
-    catalog.PushBack(10);
+    catalog.PushBack(BLACKSMITH_SLOT_NECKLACE);
+    catalog.PushBack(BLACKSMITH_SLOT_EARRINGS);
+    catalog.PushBack(BLACKSMITH_SLOT_BRACELET);
+    catalog.PushBack(BLACKSMITH_SLOT_BROOCH);
     DrawCatalog();
     UpdateDescription(catalog[selected_row]);
 
@@ -312,14 +312,14 @@ u32 BlacksmithShopSceneCore::Run()
                     u32 selection = catalog[selected_row];
                     entry = gBlacksmithCatalog[selection];
                     switch (selection) {
-                    case 0:
+                    case BLACKSMITH_SLOT_TOOL_UPGRADE:
                         SetShopMessageText(this, gText_Blacksmith_SelectToolAndOre);
                         dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                         phase = BLACKSMITH_CHECK_UPGRADE_ITEMS;
                         break;
-                    case 1:
-                    case 2:
-                    case 3: {
+                    case BLACKSMITH_SLOT_BRUSH:
+                    case BLACKSMITH_SLOT_MILKER:
+                    case BLACKSMITH_SLOT_CLIPPERS: {
                         bool const insufficient_funds = (entry.price > save->money_account.GetBalance());
                         if (insufficient_funds) {
                             SetShopMessageText(this, gText_Blacksmith_InsufficientGold);
@@ -339,15 +339,15 @@ u32 BlacksmithShopSceneCore::Run()
                         }
                         break;
                     }
-                    case 4:
-                    case 5:
-                    case 6:
+                    case BLACKSMITH_SLOT_MAYONNAISE_MAKER:
+                    case BLACKSMITH_SLOT_CHEESE_MAKER:
+                    case BLACKSMITH_SLOT_YARN_MAKER:
                         PrepareCraftOrder(ITEM_ARTICLE_ADAMANTITE, entry.price);
                         break;
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
+                    case BLACKSMITH_SLOT_NECKLACE:
+                    case BLACKSMITH_SLOT_EARRINGS:
+                    case BLACKSMITH_SLOT_BRACELET:
+                    case BLACKSMITH_SLOT_BROOCH:
                         PrepareCraftOrder(ITEM_ARTICLE_ORICHALC, entry.price);
                         break;
                     }
@@ -425,25 +425,25 @@ u32 BlacksmithShopSceneCore::Run()
                         SetShopMessageText(this, gText_Blacksmith_StartWork);
                         dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                         switch (catalog[selected_row]) {
-                        case 4:
+                        case BLACKSMITH_SLOT_MAYONNAISE_MAKER:
                             save->npcs.saibara.PlaceOrder(BLACKSMITH_ORDER_MAYONNAISE_MAKER, work_days);
                             break;
-                        case 5:
+                        case BLACKSMITH_SLOT_CHEESE_MAKER:
                             save->npcs.saibara.PlaceOrder(BLACKSMITH_ORDER_CHEESE_MAKER, work_days);
                             break;
-                        case 6:
+                        case BLACKSMITH_SLOT_YARN_MAKER:
                             save->npcs.saibara.PlaceOrder(BLACKSMITH_ORDER_YARN_MAKER, work_days);
                             break;
-                        case 7:
+                        case BLACKSMITH_SLOT_NECKLACE:
                             save->npcs.saibara.PlaceOrder(BLACKSMITH_ORDER_NECKLACE, work_days);
                             break;
-                        case 8:
+                        case BLACKSMITH_SLOT_EARRINGS:
                             save->npcs.saibara.PlaceOrder(BLACKSMITH_ORDER_EARRINGS, work_days);
                             break;
-                        case 9:
+                        case BLACKSMITH_SLOT_BRACELET:
                             save->npcs.saibara.PlaceOrder(BLACKSMITH_ORDER_BRACELET, work_days);
                             break;
-                        case 10:
+                        case BLACKSMITH_SLOT_BROOCH:
                             save->npcs.saibara.PlaceOrder(BLACKSMITH_ORDER_BROOCH, work_days);
                             break;
                         }
@@ -636,17 +636,28 @@ SceneTransitionOwner BlacksmithShopScene::Run()
 #include FOMT_TEXT_INCLUDE(scene_blacksmith_shop_1.cc)
 
 BlacksmithCatalogEntry const gBlacksmithCatalog[] = {
-    { 0                            , gText_Blacksmith_ToolUpgradeMenuLabel, 0    , 0, gText_Blacksmith_ToolUpgradeTitle },
-    { ITEM_TOOL_BRUSH              , gText_Blacksmith_Empty               , 800  , 1, gText_Blacksmith_Empty },
-    { ITEM_TOOL_MILKER             , gText_Blacksmith_Empty               , 2000 , 1, gText_Blacksmith_Empty },
-    { ITEM_TOOL_CLIPPER_OR_CLIPPERS, gText_Blacksmith_Empty               , 1800 , 1, gText_Blacksmith_Empty },
-    { 4                            , gText_Blacksmith_MakeMayonnaiseMaker , 20000, 3, gText_Blacksmith_CostAdamantite },
-    { 5                            , gText_Blacksmith_MakeCheeseMaker     , 20000, 3, gText_Blacksmith_CostAdamantite },
-    { 6                            , gText_Blacksmith_MakeYarnMaker       , 20000, 3, gText_Blacksmith_CostAdamantite },
-    { ITEM_ARTICLE_NECKLACE        , gText_Blacksmith_MakeNecklace        , 1000 , 2, gText_Blacksmith_CostOrichalc },
-    { ITEM_ARTICLE_EARRINGS        , gText_Blacksmith_MakeEarrings        , 1000 , 2, gText_Blacksmith_CostOrichalc },
-    { ITEM_ARTICLE_BRACELET        , gText_Blacksmith_MakeBracelet        , 1000 , 2, gText_Blacksmith_CostOrichalc },
-    { ITEM_ARTICLE_BROOCH          , gText_Blacksmith_MakeBroach          , 1000 , 2, gText_Blacksmith_CostOrichalc },
+    { BLACKSMITH_SLOT_TOOL_UPGRADE, gText_Blacksmith_ToolUpgradeMenuLabel, 0,
+        BLACKSMITH_ENTRY_UPGRADE, gText_Blacksmith_ToolUpgradeTitle },
+    { ITEM_TOOL_BRUSH, gText_Blacksmith_Empty, 800,
+        BLACKSMITH_ENTRY_TOOL, gText_Blacksmith_Empty },
+    { ITEM_TOOL_MILKER, gText_Blacksmith_Empty, 2000,
+        BLACKSMITH_ENTRY_TOOL, gText_Blacksmith_Empty },
+    { ITEM_TOOL_CLIPPER_OR_CLIPPERS, gText_Blacksmith_Empty, 1800,
+        BLACKSMITH_ENTRY_TOOL, gText_Blacksmith_Empty },
+    { BLACKSMITH_SLOT_MAYONNAISE_MAKER, gText_Blacksmith_MakeMayonnaiseMaker, 20000,
+        BLACKSMITH_ENTRY_MAKER, gText_Blacksmith_CostAdamantite },
+    { BLACKSMITH_SLOT_CHEESE_MAKER, gText_Blacksmith_MakeCheeseMaker, 20000,
+        BLACKSMITH_ENTRY_MAKER, gText_Blacksmith_CostAdamantite },
+    { BLACKSMITH_SLOT_YARN_MAKER, gText_Blacksmith_MakeYarnMaker, 20000,
+        BLACKSMITH_ENTRY_MAKER, gText_Blacksmith_CostAdamantite },
+    { ITEM_ARTICLE_NECKLACE, gText_Blacksmith_MakeNecklace, 1000,
+        BLACKSMITH_ENTRY_ARTICLE, gText_Blacksmith_CostOrichalc },
+    { ITEM_ARTICLE_EARRINGS, gText_Blacksmith_MakeEarrings, 1000,
+        BLACKSMITH_ENTRY_ARTICLE, gText_Blacksmith_CostOrichalc },
+    { ITEM_ARTICLE_BRACELET, gText_Blacksmith_MakeBracelet, 1000,
+        BLACKSMITH_ENTRY_ARTICLE, gText_Blacksmith_CostOrichalc },
+    { ITEM_ARTICLE_BROOCH, gText_Blacksmith_MakeBroach, 1000,
+        BLACKSMITH_ENTRY_ARTICLE, gText_Blacksmith_CostOrichalc },
 };
 
 #include FOMT_TEXT_INCLUDE(scene_blacksmith_shop_2.cc)

@@ -24,6 +24,28 @@ enum BlacksmithShopPhase {
     BLACKSMITH_OPEN_UPGRADE_MENU,
 };
 
+enum BlacksmithCatalogSlot {
+    BLACKSMITH_SLOT_TOOL_UPGRADE = 0,
+    BLACKSMITH_SLOT_BRUSH = 1,
+    BLACKSMITH_SLOT_MILKER = 2,
+    BLACKSMITH_SLOT_CLIPPERS = 3,
+    BLACKSMITH_SLOT_MAYONNAISE_MAKER = 4,
+    BLACKSMITH_SLOT_CHEESE_MAKER = 5,
+    BLACKSMITH_SLOT_YARN_MAKER = 6,
+    BLACKSMITH_SLOT_NECKLACE = 7,
+    BLACKSMITH_SLOT_EARRINGS = 8,
+    BLACKSMITH_SLOT_BRACELET = 9,
+    BLACKSMITH_SLOT_BROOCH = 10,
+    BLACKSMITH_SLOT_COUNT = 11,
+};
+
+enum BlacksmithEntryKind {
+    BLACKSMITH_ENTRY_UPGRADE = 0,
+    BLACKSMITH_ENTRY_TOOL = 1,
+    BLACKSMITH_ENTRY_ARTICLE = 2,
+    BLACKSMITH_ENTRY_MAKER = 3,
+};
+
 #pragma interface "scene_blacksmith_shop.hh"
 
 typedef UiTextTileBuffer<24> BlacksmithShopLabelTiles;
@@ -67,7 +89,7 @@ struct BlacksmithShopSceneCore : ShopScreenCore {
 
     i32 phase;
     bool has_purchased;
-    BlacksmithShopLabelTiles label_tiles[11];
+    BlacksmithShopLabelTiles label_tiles[BLACKSMITH_SLOT_COUNT];
     u32 tool_id;
     u32 ore_id;
     u32 order_price;
@@ -87,9 +109,7 @@ extern char const gText_Blacksmith_MakeEarrings[];
 extern char const gText_Blacksmith_MakeBracelet[];
 extern char const gText_Blacksmith_MakeBroach[];
 
-// The original directory is eleven contiguous 20-byte entries. Selection
-// identifiers are interpreted by entry_kind: only kind 1 is passed to ToolUi;
-// the maker codes 4–6 are intentionally retained as their original values.
+// Tools and articles use item IDs. Makers use their catalog slots.
 struct BlacksmithCatalogEntry
 {
     u32 selection_id;

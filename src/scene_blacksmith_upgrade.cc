@@ -194,11 +194,11 @@ u32 BlacksmithShopResultSceneCore::CompareUpgradeLevel(u32 tool_id, u32 ore_id) 
         break;
     }
     if (current_level == target_level)
-        result = 1;
+        result = BLACKSMITH_LEVEL_UNCHANGED;
     else if (current_level > target_level)
-        result = 2;
+        result = BLACKSMITH_LEVEL_DOWNGRADE;
     else if (current_level < target_level)
-        result = 3;
+        result = BLACKSMITH_LEVEL_UPGRADE;
     return result;
 }
 
@@ -498,19 +498,19 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                 phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
             } else {
                 switch (CompareUpgradeLevel(tool_id, ore_id)) {
-                case 1:
+                case BLACKSMITH_LEVEL_UNCHANGED:
                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_AlreadyUpgradedWithOre);
                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                     ore_sprite->Hide();
                     phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                     break;
-                case 2:
+                case BLACKSMITH_LEVEL_DOWNGRADE:
                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_DowngradeConfirmation);
                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                     confirm_downgrade = true;
                     phase = BLACKSMITH_UPGRADE_DISPLAY_CONFIRMATION;
                     break;
-                case 3:
+                case BLACKSMITH_LEVEL_UPGRADE:
                     phase = BLACKSMITH_UPGRADE_DISPLAY_WORK_ORDER;
                     break;
                 }

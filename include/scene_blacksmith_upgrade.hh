@@ -23,6 +23,12 @@ enum BlacksmithUpgradePhase {
     BLACKSMITH_UPGRADE_LEAVE_WITHOUT_ORDER,
 };
 
+enum BlacksmithLevelComparison {
+    BLACKSMITH_LEVEL_UNCHANGED = 1,
+    BLACKSMITH_LEVEL_DOWNGRADE = 2,
+    BLACKSMITH_LEVEL_UPGRADE = 3,
+};
+
 #pragma interface "scene_blacksmith_upgrade.hh"
 
 struct Rucksack;
