@@ -287,7 +287,7 @@ void m4aSoundInit(void)
     {
         struct MusicPlayer * music_player = gMusicPlayerTable[i].music_player;
         MPlayOpen(music_player, gMusicPlayerTable[i].track, gMusicPlayerTable[i].num_tracks);
-        music_player->unk_B = gMusicPlayerTable[i].unk_A;
+        music_player->check_priority = gMusicPlayerTable[i].check_priority;
         music_player->mem_acc_area = gMPlayMemAccArea;
     }
 }
@@ -302,7 +302,7 @@ void m4aSongNumStart(u16 n)
     struct MusicPlayerEnt const * music_player_table = gMusicPlayerTable;
     struct SongEnt const * song_table = gSongTable;
     struct SongEnt const * song_ent = song_table + n;
-    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->ms;
+    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->player_index;
 
     m4aMPlayStart(music_player_ent->music_player, song_ent->song);
 }
@@ -312,7 +312,7 @@ void m4aSongNumStartOrChange(u16 n)
     struct MusicPlayerEnt const * music_player_table = gMusicPlayerTable;
     struct SongEnt const * song_table = gSongTable;
     struct SongEnt const * song_ent = song_table + n;
-    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->ms;
+    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->player_index;
 
     if (music_player_ent->music_player->song != song_ent->song)
     {
@@ -333,7 +333,7 @@ void m4aSongNumStartOrContinue(u16 n)
     struct MusicPlayerEnt const * music_player_table = gMusicPlayerTable;
     struct SongEnt const * song_table = gSongTable;
     struct SongEnt const * song_ent = song_table + n;
-    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->ms;
+    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->player_index;
 
     if (music_player_ent->music_player->song != song_ent->song)
         m4aMPlayStart(music_player_ent->music_player, song_ent->song);
@@ -348,7 +348,7 @@ void m4aSongNumStop(u16 n)
     struct MusicPlayerEnt const * music_player_table = gMusicPlayerTable;
     struct SongEnt const * song_table = gSongTable;
     struct SongEnt const * song_ent = song_table + n;
-    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->ms;
+    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->player_index;
 
     if (music_player_ent->music_player->song == song_ent->song)
         m4aMPlayStop(music_player_ent->music_player);
@@ -359,7 +359,7 @@ void m4aSongNumContinue(u16 n)
     struct MusicPlayerEnt const * music_player_table = gMusicPlayerTable;
     struct SongEnt const * song_table = gSongTable;
     struct SongEnt const * song_ent = song_table + n;
-    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->ms;
+    struct MusicPlayerEnt const * music_player_ent = music_player_table + song_ent->player_index;
 
     if (music_player_ent->music_player->song == song_ent->song)
         MPlayContinue(music_player_ent->music_player);
@@ -770,15 +770,15 @@ void MPlayOpen(struct MusicPlayer * music_player, struct MusicPlayerTrack * trac
 void m4aMPlayStart(struct MusicPlayer * music_player, struct Song * song_header)
 {
     int i;
-    u8 unk_B;
+    u8 check_priority;
     struct MusicPlayerTrack * track;
 
     if (music_player->ident != ID_NUMBER)
         return;
 
-    unk_B = music_player->unk_B;
+    check_priority = music_player->check_priority;
 
-    if (!unk_B ||
+    if (!check_priority ||
         ((!music_player->song || !(music_player->tracks[0].flags & MPT_FLG_START)) &&
          ((music_player->status & MUSICPLAYER_STATUS_TRACK) == 0 || (music_player->status & MUSICPLAYER_STATUS_PAUSE))) ||
         (music_player->priority <= song_header->priority))

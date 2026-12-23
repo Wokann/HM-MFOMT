@@ -184,9 +184,7 @@
     struct_field O_MusicPlayerTrack_ToneData_decay, 1
     struct_field O_MusicPlayerTrack_ToneData_sustain, 1
     struct_field O_MusicPlayerTrack_ToneData_release, 1
-    struct_field O_MusicPlayerTrack_gap, 10
-    struct_field O_MusicPlayerTrack_unk_3A, 2
-    struct_field O_MusicPlayerTrack_unk_3C, 4
+    struct_field O_MusicPlayerTrack_gap, 16
     struct_field O_MusicPlayerTrack_cmd_ptr, 4
     struct_field O_MusicPlayerTrack_pattern_stack, 12
     struct_field MusicPlayerTrack_size, 0
@@ -199,7 +197,7 @@
     struct_field O_MusicPlayer_track_count, 1
     struct_field O_MusicPlayer_priority, 1
     struct_field O_MusicPlayer_cmd, 1
-    struct_field O_MusicPlayer_unk_B, 1
+    struct_field O_MusicPlayer_check_priority, 1
     struct_field O_MusicPlayer_clock, 4
     struct_field O_MusicPlayer_gap, 8
     struct_field O_MusicPlayer_mem_acc_area, 4
@@ -263,18 +261,18 @@
 
     .popsection
 
-    .macro song label:req, music_player:req, unknown:req
+    .macro song label:req, player_index:req, player_index_copy:req
     .4byte \label
-    .2byte \music_player
-    .2byte \unknown
+    .2byte \player_index
+    .2byte \player_index_copy
     .endm
 
-    .macro music_player info_struct:req, track_struct:req, num_tracks:req, unknown:req
+    .macro music_player info_struct:req, track_struct:req, num_tracks:req, check_priority:req
     .4byte \info_struct
     .4byte \track_struct
     .byte \num_tracks
     .space 1  @ Padding
-    .2byte \unknown
+    .2byte \check_priority
     .endm
 
     .endif @ !_M4A_S

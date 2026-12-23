@@ -306,9 +306,7 @@ struct MusicPlayerTrack
     /* +1F */ u8 pseudo_echo_length;
     /* +20 */ struct SoundChannel * chan;
     /* +24 */ struct ToneData tone;
-    /* +30 */ u8 gap[10];
-    /* +3A */ u16 unk_3A;
-    /* +3C */ u32 unk_3C;
+    /* +30 */ u8 gap[16];
     /* +40 */ u8 * cmd_ptr;
     /* +44 */ u8 * pattern_stack[3];
 };
@@ -342,7 +340,7 @@ struct MusicPlayer
     /* +08 */ u8 track_count;
     /* +09 */ u8 priority;
     /* +0A */ u8 cmd;
-    /* +0B */ u8 unk_B;
+    /* +0B */ u8 check_priority;
     /* +0C */ u32 clock;
     /* +10 */ u8 gap[8];
     /* +18 */ u8 * mem_acc_area;
@@ -365,14 +363,14 @@ struct MusicPlayerEnt
     /* +00 */ struct MusicPlayer * music_player;
     /* +04 */ struct MusicPlayerTrack * track;
     /* +08 */ u8 num_tracks;
-    /* +0A */ u16 unk_A;
+    /* +0A */ u16 check_priority;
 };
 
 struct SongEnt
 {
     /* +00 */ struct Song * song;
-    /* +04 */ u16 ms;
-    /* +06 */ u16 me;
+    /* +04 */ u16 player_index;
+    /* +06 */ u16 player_index_copy;
 };
 
 extern struct MusicPlayerEnt const gMusicPlayerTable[];

@@ -177,7 +177,7 @@ void DecreaseSoundValue(u32 * value)
 
 HardwareMusicPlayerSlot GetHardwareSongPlayerSlot(u16 song_id)
 {
-    return HardwareMusicPlayerSlot(static_cast<u8>(gSongTable[song_id].ms));
+    return HardwareMusicPlayerSlot(static_cast<u8>(gSongTable[song_id].player_index));
 }
 
 u8 GetHardwareSongTrackCount(u16 song_id)
