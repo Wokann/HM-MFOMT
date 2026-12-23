@@ -12,13 +12,35 @@ extern u8 const gDoctorLoveThresholds[];
 extern u8 const gGrayLoveThresholds[];
 extern u8 const gAverageFriendshipLoveThresholds[];
 
+// Event counts advance to these stages when a script completes.
+enum PlayerRomanceStage
+{
+    PLAYER_ROMANCE_NONE = 0,
+    PLAYER_ROMANCE_BLACK_HEART = 1,
+    PLAYER_ROMANCE_PURPLE_HEART = 2,
+    PLAYER_ROMANCE_BLUE_HEART = 3,
+    PLAYER_ROMANCE_YELLOW_HEART = 4,
+    PLAYER_ROMANCE_PROPOSAL = 5,
+    PLAYER_ROMANCE_MARRIED = 6,
+};
+
+enum RivalRomanceStage
+{
+    RIVAL_ROMANCE_NONE = 0,
+    RIVAL_ROMANCE_EVENT_1 = 1,
+    RIVAL_ROMANCE_EVENT_2 = 2,
+    RIVAL_ROMANCE_EVENT_3 = 3,
+    RIVAL_ROMANCE_EVENT_4 = 4,
+    RIVAL_ROMANCE_MARRIED = 5,
+};
+
 struct MarriageCandidate : public Npc
 {
     MarriageCandidate(ActorLocation const & location);
 
     u32 GetLove() const;
     u32 GetPlayerEventCount() const;
-    u32 GetDaysSincePlayerEvent_bugged() const;
+    u32 GetRivalDaysForPlayerEvent() const;
     u32 GetRivalEventCount() const;
     u32 GetDaysSinceRivalEvent() const;
     u32 GetLoveBonusStage() const;

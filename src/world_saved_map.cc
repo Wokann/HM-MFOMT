@@ -1299,7 +1299,7 @@ bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map)
     for (u32 index = 0; index < ARRAY_COUNT(candidates); ++index) {
         MarriageCandidate const * candidate = npcs.GetMarriageCandidate(candidates[index]);
         if (candidate && candidate->GetLove() >= LOVE_HEART_ORANGE_MIN
-            && candidate->GetRivalEventCount() <= 3)
+            && candidate->GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_3)
             return true;
     }
     return false;

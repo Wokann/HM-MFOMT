@@ -29,7 +29,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
             return 11;
         return 12;
     }
-    if (save.npcs.cliff.GetRivalEventCount() > 4) {
+    if (save.npcs.cliff.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (save.event_state.told_cliff_about_grape_harvest_job) {
             if (IsNpcScheduleDateListed(season, day))
                 return 4;

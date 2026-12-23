@@ -206,19 +206,19 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
             : static_cast<char const *>(core->farm_description);
         break;
     case 10:
-        if (core->show_alternate_text && core->save->npcs.gray.GetRivalEventCount() > 4)
+        if (core->show_alternate_text && core->save->npcs.gray.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4)
             text = gText_TownMap_LibraryOpeningHours;
         else
             text = core->show_alternate_text ? gTownMapHotspots[10].alternate_text : gTownMapHotspots[10].primary_text;
         break;
     case 21:
-        if (!core->show_alternate_text && core->save->npcs.kai.GetPlayerEventCount() > 4)
+        if (!core->show_alternate_text && core->save->npcs.kai.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART)
             text = gText_TownMap_KaiSeasideLodgeDescription_2;
         else
             text = core->show_alternate_text ? gTownMapHotspots[hotspot].alternate_text : gTownMapHotspots[hotspot].primary_text;
         break;
     case 33:
-        if (!core->show_alternate_text && core->save->npcs.kai.GetPlayerEventCount() > 4)
+        if (!core->show_alternate_text && core->save->npcs.kai.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART)
             text = gText_TownMap_MineralBeachDescription_2;
         else
             text = core->show_alternate_text ? gTownMapHotspots[hotspot].alternate_text : gTownMapHotspots[hotspot].primary_text;

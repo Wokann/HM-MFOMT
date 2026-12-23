@@ -12,7 +12,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
     u8 season = date.season;
     u8 day = date.day;
     u8 weekday = date.weekday;
-    if (save.npcs.gray.GetRivalEventCount() > 4) {
+    if (save.npcs.gray.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (IsNpcScheduleDateListed(season, day))
             return 8;
         if (weekday == DAY_OF_WEEK_THURSDAY) {

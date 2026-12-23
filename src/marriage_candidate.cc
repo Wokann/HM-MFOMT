@@ -31,9 +31,9 @@ MarriageCandidate::MarriageCandidate(ActorLocation const & location)
     : Npc(location)
 {
     love = 0;
-    player_events = 0;
+    player_events = PLAYER_ROMANCE_NONE;
     days_since_player_event = 0;
-    rival_events = 0;
+    rival_events = RIVAL_ROMANCE_NONE;
     days_since_rival_event = 0;
     love_bonus_stage = 0;
 }
@@ -48,7 +48,8 @@ u32 MarriageCandidate::GetPlayerEventCount() const
     return player_events;
 }
 
-u32 MarriageCandidate::GetDaysSincePlayerEvent_bugged() const
+// The player-event timer query also reads the rival counter.
+u32 MarriageCandidate::GetRivalDaysForPlayerEvent() const
 {
     return days_since_rival_event;
 }
@@ -93,7 +94,7 @@ void MarriageCandidate::SetLove(int amount)
 
 void MarriageCandidate::PlayerEventUpdate()
 {
-    if (player_events < 6)
+    if (player_events < PLAYER_ROMANCE_MARRIED)
     {
         player_events++;
         days_since_player_event = 0;
@@ -102,7 +103,7 @@ void MarriageCandidate::PlayerEventUpdate()
 
 void MarriageCandidate::RivalEventUpdate()
 {
-    if (rival_events < 5)
+    if (rival_events < RIVAL_ROMANCE_MARRIED)
     {
         rival_events++;
         days_since_rival_event = 0;
@@ -129,7 +130,7 @@ void MarriageCandidate::DayUpdate(bool decay_love, u32 decay_roll)
 
     if (decay_love)
     {
-        if (player_events > 5)
+        if (player_events > PLAYER_ROMANCE_PROPOSAL)
         {
             if (4 < GetDaysSinceLastSpoken() && (rand() % 100) < 10)
                 SubtractLove(1000);

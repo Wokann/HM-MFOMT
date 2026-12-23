@@ -380,27 +380,27 @@ ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const
 
 u32 NpcCollection::GetPartnerCharacterId() const
 {
-    if (rick.GetPlayerEventCount() > 4) return ENTITY_RICK;
-    if (gray.GetPlayerEventCount() > 4) return ENTITY_GRAY;
-    if (doctor.GetPlayerEventCount() > 4) return ENTITY_DOCTOR;
-    if (cliff.GetPlayerEventCount() > 4) return ENTITY_CLIFF;
-    if (kai.GetPlayerEventCount() > 4) return ENTITY_KAI;
-    if (won.GetPlayerEventCount() > 4) return ENTITY_WON;
-    if (gourmet.GetPlayerEventCount() > 4) return ENTITY_GOURMET;
-    if (kappa.GetPlayerEventCount() > 4) return ENTITY_KAPPA;
+    if (rick.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_RICK;
+    if (gray.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_GRAY;
+    if (doctor.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_DOCTOR;
+    if (cliff.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_CLIFF;
+    if (kai.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_KAI;
+    if (won.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_WON;
+    if (gourmet.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_GOURMET;
+    if (kappa.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_KAPPA;
     return 0;
 }
 
 u32 NpcCollection::GetSpouseCharacterId() const
 {
-    if (rick.GetPlayerEventCount() > 5) return ENTITY_RICK;
-    if (gray.GetPlayerEventCount() > 5) return ENTITY_GRAY;
-    if (doctor.GetPlayerEventCount() > 5) return ENTITY_DOCTOR;
-    if (cliff.GetPlayerEventCount() > 5) return ENTITY_CLIFF;
-    if (kai.GetPlayerEventCount() > 5) return ENTITY_KAI;
-    if (won.GetPlayerEventCount() > 5) return ENTITY_WON;
-    if (gourmet.GetPlayerEventCount() > 5) return ENTITY_GOURMET;
-    if (kappa.GetPlayerEventCount() > 5) return ENTITY_KAPPA;
+    if (rick.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_RICK;
+    if (gray.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_GRAY;
+    if (doctor.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_DOCTOR;
+    if (cliff.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_CLIFF;
+    if (kai.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_KAI;
+    if (won.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_WON;
+    if (gourmet.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_GOURMET;
+    if (kappa.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_KAPPA;
     return 0;
 }
 
@@ -652,7 +652,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     bool married = spouse != 0;
     lillia.DayUpdate(rand() % 100);
     rick.DayUpdate(married, rand() % 100);
-    if (kai.GetRivalEventCount() <= 4 || clock.calendar.date.season == SEASON_SUMMER)
+    if (kai.GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_4 || clock.calendar.date.season == SEASON_SUMMER)
         popuri.DayUpdate(rand() % 100);
     barley.DayUpdate(rand() % 100);
     may.DayUpdate(rand() % 100);

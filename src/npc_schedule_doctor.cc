@@ -32,7 +32,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
         return 10;
     }
 
-    if (save.npcs.doctor.GetRivalEventCount() > 4) {
+    if (save.npcs.doctor.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (IsNpcScheduleDateListed(season, day))
             return 6;
         if (weekday == DAY_OF_WEEK_WEDNESDAY) {

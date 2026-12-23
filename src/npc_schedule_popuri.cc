@@ -12,7 +12,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
     u8 season = date.season;
     u8 day = date.day;
     u8 weekday = date.weekday;
-    if (save.npcs.kai.GetRivalEventCount() > 4) {
+    if (save.npcs.kai.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (season != SEASON_SUMMER)
             return 0;
         if (IsNpcScheduleDateListed(SEASON_SUMMER, day))

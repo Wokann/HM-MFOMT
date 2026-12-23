@@ -12,7 +12,7 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
     u8 season = date.season;
     u8 day = date.day;
     u8 weekday = date.weekday;
-    if (save.npcs.rick.GetRivalEventCount() > 4) {
+    if (save.npcs.rick.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (IsNpcScheduleDateListed(season, day))
             return 9;
         if (weekday == DAY_OF_WEEK_SUNDAY)
