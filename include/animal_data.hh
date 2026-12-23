@@ -18,9 +18,6 @@ struct FarmHouseEntityPosition
 };
 
 extern FarmHouseDrawTilePosition const gFarmHouseUpgradeDrawPositions[];
-extern FarmHouseEntityPosition const gFarmHouseOriginalRelocationPositions[];
-extern FarmHouseEntityPosition const gFarmHouseFirstExtensionRelocationPositions[];
-extern FarmHouseEntityPosition const gFarmHouseSecondExtensionRelocationPositions[];
 
 extern u32 const gWorldSubminuteTickEntitySlots[];
 extern u32 const gWorldMinuteTickEntitySlots[];

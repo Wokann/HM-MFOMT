@@ -129,3 +129,14 @@ FARM_MAP_INPUTS := $(MAP_BUILD)/src/farm_map_screen.o $(MAP_BUILD)/src/farm_map_
 $(TOWN_MAP_INPUTS) $(FARM_MAP_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
 $(TOWN_MAP_INPUTS): $(TOWN_MAP_TABLES)
 $(FARM_MAP_INPUTS): $(FARM_MAP_TABLES)
+
+RELOCATION_TABLE := $(MAP_BUILD)/generated/maps/farmhouse/relocation
+$(RELOCATION_TABLE).hh $(RELOCATION_TABLE).inc: data/maps/farmhouse/relocation.json $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) relocation $< $(suffix $@) > $@
+
+HOUSE_DATA_INPUTS := $(MAP_BUILD)/src/animal_data.o $(MAP_BUILD)/src/animal_data.d
+HOUSE_READERS := $(MAP_BUILD)/src/game_world.o $(MAP_BUILD)/src/game_world.d
+$(HOUSE_DATA_INPUTS) $(HOUSE_READERS): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(HOUSE_DATA_INPUTS) $(HOUSE_READERS): $(RELOCATION_TABLE).hh
+$(HOUSE_DATA_INPUTS): $(RELOCATION_TABLE).inc

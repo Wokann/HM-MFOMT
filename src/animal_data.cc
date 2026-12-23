@@ -1,4 +1,5 @@
 #include "animal_data.hh"
+#include "generated/maps/farmhouse/relocation.hh"
 #include "constants/entities.h"
 
 #include FOMT_TEXT_INCLUDE(animal_data.cc)
@@ -9,7 +10,7 @@ FarmHouseDrawTilePosition const gFarmHouseUpgradeDrawPositions[] ALIGN(1) = {
     { 38, 4 },
 };
 
-#include "data/maps/farm/house_relocation_positions.inc"
+#include "generated/maps/farmhouse/relocation.inc"
 
 // World time update collects entity pointers using these u32 slot indices.
 // Its two native loops currently consume exactly 10 and 36 entries; extending

@@ -21,6 +21,7 @@
 #include "game_state.hh"
 #include "field_item_data.hh"
 #include "animal_data.hh"
+#include "generated/maps/farmhouse/relocation.hh"
 #include "field_render_rect_descriptors.hh"
 #include "field_render_farm_house_data.hh"
 #include "field_render_resource_data.hh"
@@ -3255,15 +3256,15 @@ EC void RepositionBlockedFarmHouseEntities(GameSceneWorld & world)
     switch (map_data_id) {
     case MAP_DATA_FARMHOUSE:
         positions = gFarmHouseOriginalRelocationPositions;
-        position_count = 5;
+        position_count = ARRAY_COUNT(gFarmHouseOriginalRelocationPositions);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
         positions = gFarmHouseFirstExtensionRelocationPositions;
-        position_count = 6;
+        position_count = ARRAY_COUNT(gFarmHouseFirstExtensionRelocationPositions);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
         positions = gFarmHouseSecondExtensionRelocationPositions;
-        position_count = 6;
+        position_count = ARRAY_COUNT(gFarmHouseSecondExtensionRelocationPositions);
         break;
     default:
         return;
