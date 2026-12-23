@@ -2,6 +2,7 @@
 #define GAME_SCENE_ACTIONS_HH
 
 #include "constants/entities.h"
+#include "constants/festivals.h"
 #include "constants/maps.h"
 #include "constants/vars.h"
 #include "prelude.h"
@@ -41,7 +42,7 @@ static inline void MoveSceneEntity(GameSceneState * current, i32 entity_id,
      && !(scene)->save->event_state.IsActiveRomanceEvent(VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE) \
      && !(scene)->save->event_state.IsActiveRomanceEvent(VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE) \
      && !(scene)->save->event_state.IsActiveRomanceEvent(VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE) \
-     && (scene)->save->event_state.music_festival_phase != 1 \
+     && (scene)->save->event_state.music_festival_phase != FESTIVAL_PHASE_INITIAL \
      && !(scene)->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_BLACK_HEART_EVENT_STATE) \
      && !(scene)->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_PURPLE_HEART_EVENT_STATE) \
      && !(scene)->save->event_state.IsActiveRomanceEvent(VAR_CLIFF_BLUE_HEART_EVENT_STATE) \
