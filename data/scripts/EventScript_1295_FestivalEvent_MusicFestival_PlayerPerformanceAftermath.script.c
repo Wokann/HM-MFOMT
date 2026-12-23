@@ -95,6 +95,6 @@ void EventScript_1295_FestivalEvent_MusicFestival_PlayerPerformanceAftermath(voi
     ClearEntityEventScript(ENTITY_JEFF);
     ClearEntityEventScript(ENTITY_SASHA);
     ClearEntityEventScript(ENTITY_STU);
-    VarSet(VAR_MUSIC_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+    VarSet(VAR_MUSIC_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

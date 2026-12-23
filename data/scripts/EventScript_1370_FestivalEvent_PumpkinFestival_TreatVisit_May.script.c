@@ -7,7 +7,7 @@
 void EventScript_1370_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
 {
     int var_0, var_1;
-    VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     switch (GetPlayerHeldItemKind())
     {
         case HELD_ITEM_KIND_FOOD:
@@ -49,7 +49,7 @@ void EventScript_1370_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_TodayIsThePumpkinFestivalYou);
         CloseTalkWindow();
-        VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+        VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     else
     {
@@ -60,7 +60,7 @@ void EventScript_1370_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
             SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_ImWaiting);
             CloseTalkWindow();
-            VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+            VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
         }
         else
         {
@@ -85,7 +85,7 @@ void EventScript_1370_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
                 WaitForEntityMovement(ENTITY_MAY);
                 SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
                 MoveEntityOffMap(ENTITY_MAY);
-                VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 RefreshAllNpcSchedules();
             }
             else
@@ -93,7 +93,7 @@ void EventScript_1370_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
                 SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_ThisIsntATreat);
                 CloseTalkWindow();
-                VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+                VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
             }
         }
     }

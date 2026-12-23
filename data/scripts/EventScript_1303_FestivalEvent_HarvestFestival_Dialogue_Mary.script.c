@@ -17,7 +17,7 @@ void EventScript_1303_FestivalEvent_HarvestFestival_Dialogue_Mary(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Mary_ThereAreSomeThingsYouShould);

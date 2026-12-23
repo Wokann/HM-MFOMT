@@ -17,7 +17,7 @@ void EventScript_1299_FestivalEvent_HarvestFestival_Dialogue_Karen(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAREN);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Karen_ItWasntMeIDecidedNot);

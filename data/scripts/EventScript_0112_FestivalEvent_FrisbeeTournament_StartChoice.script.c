@@ -9,7 +9,7 @@ void EventScript_0112_FestivalEvent_FrisbeeTournament_StartChoice(void)
     int var_0, var_1, var_2;
     var_1 = VarGet(VAR_HOUR);
     var_2 = VarGet(VAR_MINUTE);
-    if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL && !(var_1 == 18 && var_2 == 1))
+    if (VarGet(VAR_BEACH_DAY_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL && !(var_1 == 18 && var_2 == 1))
     {
         if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
         {

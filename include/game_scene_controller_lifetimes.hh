@@ -12,7 +12,7 @@ inline GameSceneScriptController::GameSceneScriptController(char const * farm_na
     char const * player_name, GameDate birthday, char const * dog_name)
     : save(new GameStateSaveImage(farm_name, player_name, birthday, dog_name)),
       script_engine(save.get()), is_new_game(1),
-      cooking_festival_player_dish_id(ITEM_FOOD_NONE)
+      cooking_festival_player_food_id(ITEM_FOOD_NONE)
 {
     gCurrentGameSceneScriptController = this;
 }

@@ -35,7 +35,7 @@ void EventScript_1211_FestivalEvent_FrisbeeTournament_Opening(void)
     }
     EnableScriptedNpcControl();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_BEACH_DAY_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
     SetEntityEventScript(ENTITY_THOMAS, EventScript_1215_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Thomas);
     SetEntityEventScript(ENTITY_JEFF, EventScript_1213_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Jeff);
     SetEntityEventScript(ENTITY_SASHA, EventScript_1214_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha);

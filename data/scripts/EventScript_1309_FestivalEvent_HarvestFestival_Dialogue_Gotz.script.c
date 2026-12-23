@@ -17,7 +17,7 @@ void EventScript_1309_FestivalEvent_HarvestFestival_Dialogue_Gotz(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_GOTZ);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Gotz_ItDoesntMatterWhatItTastes);

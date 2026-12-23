@@ -40,7 +40,7 @@ void EventScript_1321_FestivalEvent_HarvestFestival_CookingSequence(void)
     WaitFrames(24);
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     WaitFrames(60);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == FALSE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == FALSE)
     {
         ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_GOOD, FALSE);
         WaitFrames(60 * 4);

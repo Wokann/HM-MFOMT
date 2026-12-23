@@ -24,7 +24,7 @@ void EventScript_0380_LocationTransition_EnterEllenHouseWithEventDispatch(void)
         {
             if (var_1 == SEASON_WINTER && var_2 == DAY_24)
             {
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_ELLI_HOUSEHOLD)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_ELLI_HOUSEHOLD)
                 {
                     if (var_3 >= 18)
                     {
@@ -80,7 +80,7 @@ void EventScript_0380_LocationTransition_EnterEllenHouseWithEventDispatch(void)
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_ELLEN_HOUSE, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
-            if (var_1 == SEASON_WINTER && var_2 == DAY_24 && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_ELLI_HOUSEHOLD)
+            if (var_1 == SEASON_WINTER && var_2 == DAY_24 && VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_ELLI_HOUSEHOLD)
             {
                 if (var_3 >= 18)
                 {

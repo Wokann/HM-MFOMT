@@ -562,8 +562,8 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
 
     Horse * horse = save->farm.GetHorse();
     if (horse != nullptr
-        && !save->event_state.festival_horse_race_player_entry_selected
-        && !save->event_state.fall_festival_horse_race_player_entry_selected)
+        && !save->event_state.spring_horse_race_player_entry_selected
+        && !save->event_state.fall_horse_race_player_entry_selected)
         AddFarmMapLocation(this, horse->GetLocation(), 4);
 
     // Explicit skips keep the carried-item paths out of the location lookups.

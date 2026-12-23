@@ -13,7 +13,7 @@ void EventScript_0115_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
     var_3 = VarGet(VAR_MINUTE);
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        if (VarGet(VAR_FIREWORKS_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+        if (VarGet(VAR_FIREWORKS_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
         {
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
@@ -74,7 +74,7 @@ void EventScript_0115_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
                 }
             }
         }
-        if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+        if (VarGet(VAR_BEACH_DAY_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
         {
             if (!(var_2 == 18 && var_3 == 1))
             {
@@ -103,7 +103,7 @@ void EventScript_0115_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
                 ShowTalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_BeachDayFestivalConcludesAndReturnsPlayerToWork);
                 CloseTalkWindow();
                 DisableScriptedNpcControl();
-                VarSet(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                VarSet(VAR_BEACH_DAY_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                 ClearContestAnimal(ANIMAL_KIND_DOG);
                 VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FALSE);
                 ClearEntityEventScript(ENTITY_THOMAS);

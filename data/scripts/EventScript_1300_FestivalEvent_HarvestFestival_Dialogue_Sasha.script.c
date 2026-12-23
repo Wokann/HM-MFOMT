@@ -17,7 +17,7 @@ void EventScript_1300_FestivalEvent_HarvestFestival_Dialogue_Sasha(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_SASHA);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_SASHA_AFRAID);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Sasha_IBetItsKarensFaultAgain);

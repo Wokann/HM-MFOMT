@@ -89,7 +89,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
             {
                 case PROMPT_CHOICE_OPTION_1:
                     CloseTalkWindow();
-                    VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_RICK);
+                    VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_RICK);
                     var_6 = 1;
                     break;
                 case PROMPT_CHOICE_OPTION_2:
@@ -97,7 +97,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                     break;
             }
         }
-        if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+        if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_NONE)
         {
             if (var_3 == TRUE)
             {
@@ -120,7 +120,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 {
                     case PROMPT_CHOICE_OPTION_1:
                         CloseTalkWindow();
-                        VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_CLIFF);
+                        VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_CLIFF);
                         var_6 = 1;
                         break;
                     case PROMPT_CHOICE_OPTION_2:
@@ -129,7 +129,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 }
             }
         }
-        if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+        if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_NONE)
         {
             if (var_4 == TRUE)
             {
@@ -145,7 +145,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 {
                     case PROMPT_CHOICE_OPTION_1:
                         CloseTalkWindow();
-                        VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_GRAY);
+                        VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_GRAY);
                         var_6 = 1;
                         break;
                     case PROMPT_CHOICE_OPTION_2:
@@ -154,7 +154,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 }
             }
         }
-        if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+        if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_NONE)
         {
             if (var_5 == TRUE)
             {
@@ -170,7 +170,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 {
                     case PROMPT_CHOICE_OPTION_1:
                         CloseTalkWindow();
-                        VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_DOCTOR);
+                        VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_DOCTOR);
                         var_6 = 1;
                         break;
                     case PROMPT_CHOICE_OPTION_2:
@@ -179,7 +179,7 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 }
             }
         }
-        if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+        if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_NONE)
         {
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);

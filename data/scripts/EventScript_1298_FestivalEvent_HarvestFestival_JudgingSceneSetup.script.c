@@ -43,5 +43,5 @@ void EventScript_1298_FestivalEvent_HarvestFestival_JudgingSceneSetup(void)
     SetEntityEventScript(ENTITY_SASHA, EventScript_1300_FestivalEvent_HarvestFestival_Dialogue_Sasha);
     SetEntityEventScript(ENTITY_ANNA, EventScript_1304_FestivalEvent_HarvestFestival_Dialogue_Anna);
     SetEntityEventScript(ENTITY_MANNA, EventScript_1307_FestivalEvent_HarvestFestival_Dialogue_Manna);
-    VarSet(VAR_HARVEST_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_HARVEST_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
 }

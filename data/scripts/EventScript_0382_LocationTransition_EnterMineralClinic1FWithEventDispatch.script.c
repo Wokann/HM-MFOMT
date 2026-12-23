@@ -30,7 +30,7 @@ void EventScript_0382_LocationTransition_EnterMineralClinic1FWithEventDispatch(v
             {
                 if (var_1 == SEASON_WINTER && var_2 == DAY_24)
                 {
-                    if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_DOCTOR)
+                    if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_DOCTOR)
                     {
                         if (var_4 >= 18)
                         {
@@ -72,7 +72,7 @@ void EventScript_0382_LocationTransition_EnterMineralClinic1FWithEventDispatch(v
             SetEntityPosition(ENTITY_PLAYER, X(184), Y(320), FACING_UP);
             if (var_1 == SEASON_WINTER && var_2 == DAY_24 && var_4 >= 18)
             {
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_DOCTOR)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_DOCTOR)
                 {
                     JumpToScript(EventScript_1386_FestivalEvent_StarryNight_WithDoctorClosing);
                 }

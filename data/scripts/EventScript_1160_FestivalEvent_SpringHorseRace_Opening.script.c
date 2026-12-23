@@ -60,7 +60,7 @@ void EventScript_1160_FestivalEvent_SpringHorseRace_Opening(void)
     }
     EnableScriptedNpcControl();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_SPRING_HORSE_RACE_PHASE, FESTIVAL_PHASE_INITIAL);
     SetEntityEventScript(ENTITY_RICK, EventScript_1163_FestivalEvent_SpringHorseRace_SpectatorDialogue_Rick);
     SetEntityEventScript(ENTITY_POPURI, EventScript_1164_FestivalEvent_SpringHorseRace_SpectatorDialogue_Popuri);
     SetEntityEventScript(ENTITY_BARLEY, EventScript_1177_FestivalEvent_SpringHorseRace_SpectatorDialogue_Barley);

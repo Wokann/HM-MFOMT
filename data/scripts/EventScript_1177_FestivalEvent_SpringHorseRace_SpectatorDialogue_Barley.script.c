@@ -11,7 +11,7 @@ void EventScript_1177_FestivalEvent_SpringHorseRace_SpectatorDialogue_Barley(voi
         MarkNpcSpokenTo(ENTITY_BARLEY);
     }
     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
+    if (VarGet(VAR_SPRING_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);

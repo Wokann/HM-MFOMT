@@ -52,7 +52,7 @@ void EventScript_0439_LocationTransition_EnterMineralBeachWithFestivalDispatch(v
         ChangeMap(MAP_MINERAL_BEACH, X(260), Y(504));
         SetEntityPosition(ENTITY_PLAYER, X(260), Y(504), FACING_DOWN);
         PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-        if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_01)
+        if (VarGet(VAR_BEACH_DAY_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_01)
         {
             if (var_2 >= 6 && var_2 < 10)
             {
@@ -60,7 +60,7 @@ void EventScript_0439_LocationTransition_EnterMineralBeachWithFestivalDispatch(v
             }
             if (var_2 >= 10 && var_2 < 18)
             {
-                VarSet(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                VarSet(VAR_BEACH_DAY_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
                 JumpToScript(EventScript_1211_FestivalEvent_FrisbeeTournament_Opening);
             }
         }

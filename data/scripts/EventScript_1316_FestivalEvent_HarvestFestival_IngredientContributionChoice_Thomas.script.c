@@ -176,7 +176,7 @@ void EventScript_1316_FestivalEvent_HarvestFestival_IngredientContributionChoice
                                 case ITEM_FOOD_FISH_STICKS:
                                 case ITEM_FOOD_CANDIED_POTATO:
                                 case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
-                                    VarSet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED, FALSE);
+                                    VarSet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED, FALSE);
                                     break;
                                 case ITEM_FOOD_MAYONNAISE_S:
                                 case ITEM_FOOD_MAYONNAISE_M:
@@ -220,7 +220,7 @@ void EventScript_1316_FestivalEvent_HarvestFestival_IngredientContributionChoice
                                 case ITEM_FOOD_FAILED_BREAD:
                                 case ITEM_FOOD_FAILED_NOODLES:
                                 case ITEM_FOOD_PANCAKES:
-                                    VarSet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED, TRUE);
+                                    VarSet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED, TRUE);
                                     break;
                             }
                             break;

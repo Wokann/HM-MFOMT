@@ -11,7 +11,7 @@ void EventScript_1333_FestivalEvent_FallHorseRace_SpectatorDialogue_Doug(void)
         MarkNpcSpokenTo(ENTITY_DOUG);
     }
     SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
+    if (VarGet(VAR_FALL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);

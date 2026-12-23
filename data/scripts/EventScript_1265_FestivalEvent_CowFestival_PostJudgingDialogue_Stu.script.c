@@ -20,7 +20,7 @@ void EventScript_1265_FestivalEvent_CowFestival_PostJudgingDialogue_Stu(void)
     }
     else
     {
-        if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
+        if (VarGet(VAR_COW_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);

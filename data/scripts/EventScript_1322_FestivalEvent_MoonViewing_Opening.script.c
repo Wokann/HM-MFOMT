@@ -6,7 +6,7 @@ void EventScript_1322_FestivalEvent_MoonViewing_Opening(void)
 {
     int var_0, var_1;
     VarSet(VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-    switch (VarGet(VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX))
+    switch (VarGet(VAR_MOON_VIEWING_FESTIVAL_PARTNER))
     {
         case FESTIVAL_MOON_VIEWING_PARTNER_RICK:
             var_0 = ENTITY_RICK;

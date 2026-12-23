@@ -22,7 +22,7 @@ void EventScript_0537_LocationTransition_EnterBlacksmithWithEventDispatch(void)
         {
             if (var_1 == SEASON_WINTER && var_2 == DAY_24)
             {
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_GRAY)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_GRAY)
                 {
                     if (var_3 >= 18)
                     {
@@ -122,7 +122,7 @@ void EventScript_0537_LocationTransition_EnterBlacksmithWithEventDispatch(void)
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
             if (var_1 == SEASON_WINTER && var_2 == DAY_24 && var_3 >= 18)
             {
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_GRAY)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_GRAY)
                 {
                     JumpToScript(EventScript_1391_FestivalEvent_StarryNight_WithGray);
                 }

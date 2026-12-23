@@ -54,9 +54,9 @@ GameScenePreservedPlayerLocation * GetScenePreservedPlayerLocation(void)
     return &controller->preserved_player_location;
 }
 
-u32 * GetCookingFestivalPlayerDishIdAddress(void)
+u32 * GetCookingFestivalPlayerFoodIdAddress(void)
 {
-    return &gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
+    return &gCurrentGameSceneScriptController->cooking_festival_player_food_id;
 }
 
 u32 GetSceneControllerConstant25(void)

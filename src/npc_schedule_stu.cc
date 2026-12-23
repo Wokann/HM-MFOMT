@@ -13,7 +13,7 @@ extern "C" u32 SelectStuSchedule(GameStateSaveImage const * context)
     u8 day = date.day;
     u8 weekday = date.weekday;
     if (season == 2 && day == 30
-        && save.event_state.pumpkin_festival_stu_treat_visit_state != 2)
+        && save.event_state.pumpkin_festival_stu_treat_visit_event_state != 2)
         return 5;
     if (IsNpcScheduleDateListed(season, day))
         return 4;

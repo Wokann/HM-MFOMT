@@ -102,6 +102,6 @@ void EventScript_1382_FestivalEvent_StarryNight_WithPopuriFamily(void)
     RemoveEventIcon(EVENT_ICON_SLOT_0);
     RemoveEventIcon(EVENT_ICON_SLOT_1);
     VarSet(VAR_STARRY_NIGHT_POPURI_HOUSEHOLD_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_NONE);
+    VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_NONE);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

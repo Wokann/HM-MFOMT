@@ -15,7 +15,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
     var_3 = VarGet(VAR_MINUTE);
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_RIGHT)
     {
-        if (VarGet(VAR_COOKING_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+        if (VarGet(VAR_COOKING_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
         {
             if (WasNpcSpokenToToday(ENTITY_GOURMET) == FALSE)
             {
@@ -29,7 +29,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
             else
             {
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                VarSet(VAR_COOKING_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                VarSet(VAR_COOKING_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                 ClearEntityEventScript(ENTITY_THOMAS);
                 ClearEntityEventScript(ENTITY_DOCTOR);
                 ClearEntityEventScript(ENTITY_CARTER);
@@ -66,12 +66,12 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
             }
             else
             {
-                if (VarGet(VAR_HARVEST_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                if (VarGet(VAR_HARVEST_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
                 {
                     if (VarGet(VAR_HARVEST_FESTIVAL_SESSION_PHASE) == HARVEST_FESTIVAL_SESSION_JUDGING_STARTED)
                     {
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                        VarSet(VAR_HARVEST_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                        VarSet(VAR_HARVEST_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                         ClearEntityEventScript(ENTITY_THOMAS);
                         ClearEntityEventScript(ENTITY_ELLI);
                         ClearEntityEventScript(ENTITY_CARTER);
@@ -93,7 +93,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                     }
                     else
                     {
-                        VarSet(VAR_HARVEST_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INACTIVE);
+                        VarSet(VAR_HARVEST_FESTIVAL_PHASE, FESTIVAL_PHASE_INACTIVE);
                         ClearEntityEventScript(ENTITY_THOMAS);
                         ClearEntityEventScript(ENTITY_ELLI);
                         ClearEntityEventScript(ENTITY_CARTER);
@@ -140,7 +140,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                         }
                         else
                         {
-                            if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                            if (VarGet(VAR_SPRING_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INITIAL)
                             {
                                 if (!(var_2 == 18 && var_3 == 1))
                                 {
@@ -158,9 +158,9 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                     ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
                                     CloseTalkWindow();
                                     DisableScriptedNpcControl();
-                                    VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                                    VarSet(VAR_SPRING_HORSE_RACE_PHASE, FESTIVAL_PHASE_ADVANCED);
                                     ClearContestAnimal(ANIMAL_KIND_HORSE);
-                                    VarSet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
+                                    VarSet(VAR_SPRING_HORSE_RACE_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                                     ClearEntityEventScript(ENTITY_RICK);
                                     ClearEntityEventScript(ENTITY_POPURI);
                                     ClearEntityEventScript(ENTITY_BARLEY);
@@ -184,7 +184,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                             }
                             else
                             {
-                                if (VarGet(VAR_CHICKEN_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                if (VarGet(VAR_CHICKEN_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
                                 {
                                     if (!(var_2 == 18 && var_3 == 1))
                                     {
@@ -210,7 +210,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                         ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
                                         CloseTalkWindow();
                                         DisableScriptedNpcControl();
-                                        VarSet(VAR_CHICKEN_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                                        VarSet(VAR_CHICKEN_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                                         ClearContestAnimal(ANIMAL_KIND_CHICKEN);
                                         VarSet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                                         ClearEntityEventScript(ENTITY_RICK);
@@ -228,7 +228,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_COW_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INITIAL)
+                                    if (VarGet(VAR_COW_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
                                     {
                                         if (!(var_2 == 18 && var_3 == 1))
                                         {
@@ -246,7 +246,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                             ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
                                             CloseTalkWindow();
                                             DisableScriptedNpcControl();
-                                            VarSet(VAR_COW_FESTIVAL_SESSION_STATE, FESTIVAL_PHASE_ADVANCED);
+                                            VarSet(VAR_COW_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                                             ClearContestAnimal(ANIMAL_KIND_COW);
                                             VarSet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                                             ClearEntityEventScript(ENTITY_RICK);
@@ -274,7 +274,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                        if (VarGet(VAR_FALL_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INITIAL)
                                         {
                                             if (!(var_2 == 18 && var_3 == 1))
                                             {
@@ -292,9 +292,9 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                                 ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
                                                 CloseTalkWindow();
                                                 DisableScriptedNpcControl();
-                                                VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                                                VarSet(VAR_FALL_HORSE_RACE_PHASE, FESTIVAL_PHASE_ADVANCED);
                                                 ClearContestAnimal(ANIMAL_KIND_HORSE);
-                                                VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
+                                                VarSet(VAR_FALL_HORSE_RACE_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                                                 ClearEntityEventScript(ENTITY_THOMAS);
                                                 ClearEntityEventScript(ENTITY_BARLEY);
                                                 ClearEntityEventScript(ENTITY_SAIBARA);
@@ -318,7 +318,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_SHEEP_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                            if (VarGet(VAR_SHEEP_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
                                             {
                                                 if (!(var_2 == 18 && var_3 == 1))
                                                 {
@@ -336,7 +336,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                                     ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
                                                     CloseTalkWindow();
                                                     DisableScriptedNpcControl();
-                                                    VarSet(VAR_SHEEP_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                                                    VarSet(VAR_SHEEP_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                                                     ClearContestAnimal(ANIMAL_KIND_SHEEP);
                                                     VarSet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                                                     ClearEntityEventScript(ENTITY_RICK);
@@ -392,7 +392,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
             var_4 = VarGet(VAR_DAY_OF_WEEK);
             var_5 = VarGet(VAR_WEATHER_TODAY);
             var_6 = VarGet(VAR_YEAR);
-            if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_01)
+            if (VarGet(VAR_BEACH_DAY_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_01)
             {
                 if (var_2 >= 6 && var_2 < 10)
                 {
@@ -400,17 +400,17 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                 }
                 if (var_2 >= 10 && var_2 < 18)
                 {
-                    VarSet(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                    VarSet(VAR_BEACH_DAY_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
                     JumpToScript(EventScript_1211_FestivalEvent_FrisbeeTournament_Opening);
                 }
             }
             else
             {
-                if (VarGet(VAR_FIREWORKS_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_24)
+                if (VarGet(VAR_FIREWORKS_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_24)
                 {
                     if (var_2 >= 18 && var_2 < 21)
                     {
-                        VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                        VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
                         JumpToScript(EventScript_1271_FestivalEvent_FireworksFestival_Opening);
                     }
                 }

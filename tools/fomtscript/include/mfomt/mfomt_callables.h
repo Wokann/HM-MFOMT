@@ -1409,7 +1409,7 @@ int VarGet(VarId var_id);
  * VAR_WEDDING_SEASON and VAR_WEDDING_DAY are read-only through VarSet in all
  * four targets: their entries skip storage. Marriage progression updates the
  * packed wedding date through a separate native path.
- * VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID also has no storage setter or
+ * VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID also has no storage setter or
  * change notification in any target; VarSet cannot select the submitted dish.
  * Some event-state IDs also run post-write processing when their stored value
  * changes: 1 registers the ID in a deduplicated list
@@ -1430,7 +1430,7 @@ int VarGet(VarId var_id);
  * 写入零不能将其清除。
  * 四版的 VAR_WEDDING_SEASON 和 VAR_WEDDING_DAY 均不能通过 VarSet 写入：
  * 对应入口跳过存储操作，婚姻进度通过另一条原生路径更新打包的婚礼日期。
- * 四版的 VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID 也没有存储写入或变化通知，
+ * 四版的 VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID 也没有存储写入或变化通知，
  * 不能通过 VarSet 选择提交的料理。
  * 部分事件状态 ID 在实际存储值变化后还会执行后处理：1 将 ID 登记到最多三个成员的
  * 去重列表，0 或 2 则移除该 ID，保留其余成员顺序。登记还可能调用与
@@ -4816,7 +4816,7 @@ FestivalMoonViewingPartner SelectMoonViewingPartnerAlias(void);
  * For eligible food, score = stamina gain - fatigue gain, including the
  * food instance's signed bonuses. Each theme uses its own four thresholds;
  * a rating requires strictly exceeding its threshold, not merely equaling it.
- * Also updates VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID: empty/non-food hands
+ * Also updates VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID: empty/non-food hands
  * record ITEM_FOOD_NONE; a valid held food records its ID before category/rating
  * evaluation, even if that dish subsequently receives an ineligible rating.
  *
@@ -4827,7 +4827,7 @@ FestivalMoonViewingPartner SelectMoonViewingPartnerAlias(void);
  * 对符合类别的食品，分数为体力回复量减去疲劳变化量，包含该食品实例的有符号
  * 附加修正值。每种主题有各自的四档阈值；必须严格大于阈值才能进入该档，
  * 恰好等于阈值时进入下一档。
- * 同时更新 VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID：空手或非食品时记录
+ * 同时更新 VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID：空手或非食品时记录
  * ITEM_FOOD_NONE；有效的手持食品在类别及评分判断前便记录其 ID，即使随后评分
  * 为不合格，也不代表该变量会恢复为 ITEM_FOOD_NONE。
  */

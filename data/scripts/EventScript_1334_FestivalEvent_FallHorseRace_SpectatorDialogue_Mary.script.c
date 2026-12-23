@@ -13,7 +13,7 @@ void EventScript_1334_FestivalEvent_FallHorseRace_SpectatorDialogue_Mary(void)
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
-    if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
+    if (VarGet(VAR_FALL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
         ShowTalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Mary_ImGoingToBetTodayBut);

@@ -8,7 +8,7 @@ void EventScript_0541_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard(void)
 {
     int var_0, var_1;
     script_nodisc(var_1 = 1);
-    switch (VarGet(VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX))
+    switch (VarGet(VAR_MOON_VIEWING_FESTIVAL_PARTNER))
     {
         case FESTIVAL_MOON_VIEWING_PARTNER_RICK:
             var_0 = ENTITY_RICK;

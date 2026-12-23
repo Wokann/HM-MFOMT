@@ -1216,8 +1216,8 @@ void GameSceneWorld::RebuildEntity(u32 entity_id)
             break;
         }
         case ENTITY_FARM_HORSE:
-            if (!save->event_state.festival_horse_race_player_entry_selected &&
-                !save->event_state.fall_festival_horse_race_player_entry_selected)
+            if (!save->event_state.spring_horse_race_player_entry_selected &&
+                !save->event_state.fall_horse_race_player_entry_selected)
                 if (Horse * horse = save->farm.GetHorse())
                     entity = new HorseActor(this, horse);
             break;

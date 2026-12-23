@@ -7,7 +7,7 @@
 void EventScript_1155_FestivalEvent_WinterThanksgiving_GiftVisit_Doctor(void)
 {
     int var_0;
-    if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_DOCTOR) == TRUE)
+    if (VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_DOCTOR) == TRUE)
     {
         var_0 = GetEntityFacing(ENTITY_DOCTOR);
         SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
@@ -20,7 +20,7 @@ void EventScript_1155_FestivalEvent_WinterThanksgiving_GiftVisit_Doctor(void)
         SetEntityFacing(ENTITY_DOCTOR, var_0);
         return;
     }
-    VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_DOCTOR, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_THANKSGIVING_DOCTOR_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     var_0 = GetEntityFacing(ENTITY_DOCTOR);
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     OpenTalkWindow();
@@ -82,17 +82,17 @@ void EventScript_1155_FestivalEvent_WinterThanksgiving_GiftVisit_Doctor(void)
                 SetPlayerHeldWrappedFood(ITEM_FOOD_COOKIES);
             }
         }
-        VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_DOCTOR, TRUE);
+        VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_DOCTOR, TRUE);
         VarSet(VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_DOCTOR, FALSE);
         AddMarriageCandidateLove(ENTITY_DOCTOR, 1000);
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
-        VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_DOCTOR, EVENT_LIFECYCLE_COMPLETED);
+        VarSet(VAR_THANKSGIVING_DOCTOR_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     }
     else
     {
         ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Doctor_ThereIsSomethingIWantWant);
         CloseTalkWindow();
-        VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_DOCTOR, EVENT_LIFECYCLE_NOT_STARTED);
+        VarSet(VAR_THANKSGIVING_DOCTOR_GIFT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     SetEntityFacing(ENTITY_DOCTOR, var_0);
     MarkNpcSpokenTo(ENTITY_DOCTOR);

@@ -17,7 +17,7 @@ void EventScript_1304_FestivalEvent_HarvestFestival_Dialogue_Anna(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANNA);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_ANNA_AFRAID);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Anna_CommentsAfterAcceptedPlayerContribution);

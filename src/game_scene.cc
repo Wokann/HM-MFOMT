@@ -1857,8 +1857,8 @@ i32 GameScene::GetContestAnimalIndex(i32 animal_kind)
     i32 result;
     switch (animal_kind) {
     case ANIMAL_KIND_HORSE:
-        if (current->save->event_state.festival_horse_race_player_entry_selected
-            || current->save->event_state.fall_festival_horse_race_player_entry_selected)
+        if (current->save->event_state.spring_horse_race_player_entry_selected
+            || current->save->event_state.fall_horse_race_player_entry_selected)
             result = ANIMAL_SLOT_1;
         else
             result = ANIMAL_SLOT_NOT_SELECTED;

@@ -516,7 +516,7 @@ void EventScript_1086_NPCEvent_Won_DialogueAndGiftResponses(void)
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
-                                if (VarGet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_WON) == EVENT_LIFECYCLE_NOT_STARTED)
+                                if (VarGet(VAR_THANKSGIVING_WON_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                 {
                                     ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_WinterThanksgivingWithoutPriorSpringGiftResponse);
                                 }
@@ -524,7 +524,7 @@ void EventScript_1086_NPCEvent_Won_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_WinterThanksgivingAfterPriorSpringGiftResponse);
                                     CloseTalkWindow();
-                                    VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_WON, EVENT_LIFECYCLE_NOT_STARTED);
+                                    VarSet(VAR_THANKSGIVING_WON_GIFT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
                                 }
                                 CloseTalkWindow();
                             }

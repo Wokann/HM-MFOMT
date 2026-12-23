@@ -229,7 +229,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                             var_0 = NPC_INTERACTION_HATED_GIFT;
                             break;
                         case ITEM_FOOD_COOKIES:
-                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI) == FALSE)
+                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI) == FALSE)
                             {
                                 var_0 = NPC_INTERACTION_THANKSGIVING_GIFT;
                             }
@@ -250,7 +250,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                             }
                             break;
                         case ITEM_FOOD_CHOCOLATE_COOKIES:
-                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI) == FALSE)
+                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI) == FALSE)
                             {
                                 var_0 = NPC_INTERACTION_THANKSGIVING_GIFT;
                             }
@@ -580,7 +580,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                 ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedUnexpectedContextWhyAmIHereResponse);
                             }
                             CloseTalkWindow();
-                            VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI, TRUE);
+                            VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI, TRUE);
                         }
                         else
                         {
@@ -599,7 +599,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-                                    if (VarGet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_KAI) == EVENT_LIFECYCLE_NOT_STARTED)
+                                    if (VarGet(VAR_THANKSGIVING_KAI_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                     {
                                         ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedUnexpectedContextWhyAmIHereResponse);
                                     }
@@ -607,7 +607,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedUnexpectedContextWhyAmIHereResponse);
                                         CloseTalkWindow();
-                                        VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_KAI, EVENT_LIFECYCLE_NOT_STARTED);
+                                        VarSet(VAR_THANKSGIVING_KAI_GIFT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
                                     }
                                 }
                             }
@@ -812,7 +812,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_RICK_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_CLIFF_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_GRAY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DOCTOR_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetMarriageCandidateLove(ENTITY_KAI) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_KAI_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_RICK_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_CLIFF_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_GRAY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DOCTOR_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetMarriageCandidateLove(ENTITY_KAI) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_KAI_INVITATION_HANDLED) == FALSE && VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_NONE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
                     ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedUnexpectedContextWhyAmIHereResponse);
@@ -824,7 +824,7 @@ void EventScript_1095_NPCEvent_Kai_DialogueAndGiftResponses(void)
                             ShowTalkHeartIndicator(ENTITY_KAI);
                             ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_StarryNightInvitationAcceptedResponse);
                             CloseTalkWindow();
-                            VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_KAI);
+                            VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_KAI);
                             VarSet(VAR_STARRY_NIGHT_KAI_INVITATION_HANDLED, TRUE);
                             break;
                         case CHOICE_OPTION_2:

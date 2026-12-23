@@ -17,7 +17,7 @@ void EventScript_1305_FestivalEvent_HarvestFestival_Dialogue_Thomas(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Thomas_CommentsAfterAcceptedPlayerContribution);

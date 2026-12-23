@@ -57,7 +57,7 @@ void GameSceneSavedMap::Update()
     GameSceneWorldMap::Update();
     GameStateSaveImage * save = this->save;
     if (this->map == MAP_ROSE_SQUARE
-        && static_cast<i32>(save->event_state.harvest_festival_active) == FESTIVAL_PHASE_INITIAL) {
+        && static_cast<i32>(save->event_state.harvest_festival_phase) == FESTIVAL_PHASE_INITIAL) {
         this->harvest_festival_soup_animation.Tick(gRoseSquareHarvestFestivalSoupAnimation);
         this->harvest_festival_fire_animation.Tick(gRoseSquareHarvestFestivalFireAnimation);
     }
@@ -83,7 +83,7 @@ void GameSceneSavedMap::Draw(HardwareDmaQueue & queue,
         }
         break;
     case MAP_ROSE_SQUARE:
-        if (static_cast<i32>(save->event_state.harvest_festival_active) == FESTIVAL_PHASE_INITIAL) {
+        if (static_cast<i32>(save->event_state.harvest_festival_phase) == FESTIVAL_PHASE_INITIAL) {
             QueueMapAnimationFrame(this->harvest_festival_soup_animation, this,
                 gRoseSquareHarvestFestivalSoupAnimation, queue);
             QueueMapAnimationFrame(this->harvest_festival_fire_animation, this,
@@ -132,31 +132,31 @@ void GameSceneSavedMap::LoadTilemaps()
     GameEventState const & events = save->event_state;
     switch (static_cast<i32>(map)) {
     case MAP_MINERAL_BEACH:
-        if (events.beach_day_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.beach_day_festival_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gMineralBeachFrisbeeCounterPatch, PLACEMENT_MINERAL_BEACH_FRISBEE_COUNTER);
         break;
     case MAP_ROSE_SQUARE:
         if (events.new_years_eve_noodle_festival_event_state == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareNewYearsEveNoodlesVisual.tile_patch, PLACEMENT_ROSE_SQUARE_WINTER_NEW_YEARS_EVE_NOODLES);
-        if (events.harvest_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.harvest_festival_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareHarvestFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_HARVEST_FESTIVAL);
-        if (events.cooking_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_COOKING_FESTIVAL);
         if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_COOKING_FESTIVAL);
-        if (events.spring_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
+        if (events.spring_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
             ApplyMapTilePatch(this, gRoseSquareHorseRaceVisual.tile_patch, PLACEMENT_ROSE_SQUARE_HORSE_RACE);
         }
-        if (events.chicken_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.chicken_festival_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareChickenFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CHICKEN_FESTIVAL);
-        if (events.cow_festival_session_state == FESTIVAL_PHASE_INITIAL)
+        if (events.cow_festival_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
-        if (events.fall_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
+        if (events.fall_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
             ApplyMapTilePatch(this, gRoseSquareHorseRaceVisual.tile_patch, PLACEMENT_ROSE_SQUARE_HORSE_RACE);
         }
-        if (events.sheep_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.sheep_festival_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
         if (events.new_year_rice_cake_festival_event_state == FESTIVAL_PHASE_INITIAL) {
             ApplyMapTilePatch(this, gRoseSquareRiceCakeFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_RICE_CAKE_FESTIVAL);
@@ -732,25 +732,25 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
     case MAP_ROSE_SQUARE:
         if (events.new_years_eve_noodle_festival_event_state == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareNewYearsEveNoodlesVisual);
-        if (events.harvest_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.harvest_festival_phase == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareHarvestFestivalVisual);
-        if (events.cooking_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_phase == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareCookingFestivalVisual);
         if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareCookingFestivalVisual);
-        if (events.spring_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
+        if (events.spring_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
             UnpackFestivalBgTiles(gRoseSquareHorseRaceVisual);
         }
-        if (events.chicken_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.chicken_festival_phase == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareChickenFestivalVisual);
-        if (events.cow_festival_session_state == FESTIVAL_PHASE_INITIAL)
+        if (events.cow_festival_phase == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
-        if (events.fall_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
+        if (events.fall_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
             UnpackFestivalBgTiles(gRoseSquareHorseRaceVisual);
         }
-        if (events.sheep_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.sheep_festival_phase == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
         if (events.new_year_rice_cake_festival_event_state == FESTIVAL_PHASE_INITIAL) {
             UnpackFestivalBgTiles(gRoseSquareRiceCakeFestivalVisual);
@@ -1051,25 +1051,25 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
     if (map == MAP_ROSE_SQUARE) {
         if (events.new_years_eve_noodle_festival_event_state == FESTIVAL_PHASE_INITIAL)
             CopyTimedFestivalPalette(this, index, period, gRoseSquareNewYearsEveNoodlesVisual);
-        if (events.harvest_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.harvest_festival_phase == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareHarvestFestivalVisual);
-        if (events.cooking_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_phase == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareCookingFestivalVisual);
         if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareCookingFestivalVisual);
-        if (events.spring_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
+        if (events.spring_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);
             CopyFestivalPalette(this, index, gRoseSquareHorseRaceVisual);
         }
-        if (events.chicken_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.chicken_festival_phase == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareChickenFestivalVisual);
-        if (events.cow_festival_session_state == FESTIVAL_PHASE_INITIAL)
+        if (events.cow_festival_phase == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);
-        if (events.fall_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
+        if (events.fall_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);
             CopyFestivalPalette(this, index, gRoseSquareHorseRaceVisual);
         }
-        if (events.sheep_festival_active == FESTIVAL_PHASE_INITIAL)
+        if (events.sheep_festival_phase == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);
         if (events.new_year_rice_cake_festival_event_state == FESTIVAL_PHASE_INITIAL) {
             CopyTimedFestivalPalette(this, index, period, gRoseSquareRiceCakeFestivalVisual);

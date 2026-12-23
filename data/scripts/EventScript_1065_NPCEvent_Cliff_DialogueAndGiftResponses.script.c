@@ -228,7 +228,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                             var_0 = NPC_INTERACTION_HATED_GIFT;
                             break;
                         case ITEM_FOOD_COOKIES:
-                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF) == FALSE)
+                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF) == FALSE)
                             {
                                 var_0 = NPC_INTERACTION_THANKSGIVING_GIFT;
                             }
@@ -249,7 +249,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                             }
                             break;
                         case ITEM_FOOD_CHOCOLATE_COOKIES:
-                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF) == FALSE)
+                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF) == FALSE)
                             {
                                 var_0 = NPC_INTERACTION_THANKSGIVING_GIFT;
                             }
@@ -573,7 +573,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_SpringThanksgivingNonPlayerSpouseGiftResponse);
                             }
                             CloseTalkWindow();
-                            VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF, TRUE);
+                            VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF, TRUE);
                         }
                         else
                         {
@@ -592,7 +592,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-                                    if (VarGet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_CLIFF) == EVENT_LIFECYCLE_NOT_STARTED)
+                                    if (VarGet(VAR_THANKSGIVING_CLIFF_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                     {
                                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_WinterThanksgivingWithoutPriorSpringGiftResponse);
                                     }
@@ -600,7 +600,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_WinterThanksgivingAfterPriorSpringGiftResponse);
                                         CloseTalkWindow();
-                                        VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_CLIFF, EVENT_LIFECYCLE_NOT_STARTED);
+                                        VarSet(VAR_THANKSGIVING_CLIFF_GIFT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
                                     }
                                 }
                             }
@@ -820,7 +820,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_RICK_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_CLIFF_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_GRAY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DOCTOR_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetMarriageCandidateLove(ENTITY_CLIFF) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_CLIFF_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+                    if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_RICK_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_CLIFF_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_GRAY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DOCTOR_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetMarriageCandidateLove(ENTITY_CLIFF) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_CLIFF_INVITATION_HANDLED) == FALSE && VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_NONE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_InvitesPlayerToStarryNightFestival);
@@ -839,7 +839,7 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_StarryNightInvitationAcceptedMeetAtInn);
                                 }
                                 CloseTalkWindow();
-                                VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_CLIFF);
+                                VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_CLIFF);
                                 VarSet(VAR_STARRY_NIGHT_CLIFF_INVITATION_HANDLED, TRUE);
                                 break;
                             case CHOICE_OPTION_2:

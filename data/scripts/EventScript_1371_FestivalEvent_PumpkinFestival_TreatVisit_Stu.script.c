@@ -7,7 +7,7 @@
 void EventScript_1371_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
 {
     int var_0, var_1;
-    VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     switch (GetPlayerHeldItemKind())
     {
         case HELD_ITEM_KIND_FOOD:
@@ -49,7 +49,7 @@ void EventScript_1371_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_TodayIsThePumpkinFestivalYou);
         CloseTalkWindow();
-        VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+        VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     else
     {
@@ -60,7 +60,7 @@ void EventScript_1371_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_HurryUpAndGiveMeSome);
             CloseTalkWindow();
-            VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+            VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
         }
         else
         {
@@ -86,7 +86,7 @@ void EventScript_1371_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
                 WaitForEntityMovement(ENTITY_STU);
                 SetEntityAnimation(ENTITY_STU, ANIMATION_STU_IDLE);
                 MoveEntityOffMap(ENTITY_STU);
-                VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 RefreshAllNpcSchedules();
             }
             else
@@ -95,7 +95,7 @@ void EventScript_1371_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
                 SetTalkPortrait(TALK_PORTRAIT_STU_ANGRY);
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_YouCantFoolMeThisIsnt);
                 CloseTalkWindow();
-                VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+                VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
             }
         }
     }

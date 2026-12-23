@@ -24,7 +24,7 @@ void EventScript_0383_LocationTransition_EnterInn1FWithEventDispatch(void)
         {
             if (var_1 == SEASON_WINTER && var_2 == DAY_24)
             {
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_ANN_HOUSEHOLD)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_ANN_HOUSEHOLD)
                 {
                     if (var_4 >= 18)
                     {
@@ -33,7 +33,7 @@ void EventScript_0383_LocationTransition_EnterInn1FWithEventDispatch(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_CLIFF && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
+                    if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_CLIFF && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                     {
                         var_0 = TRUE;
                     }
@@ -76,11 +76,11 @@ void EventScript_0383_LocationTransition_EnterInn1FWithEventDispatch(void)
             SetEntityPosition(ENTITY_PLAYER, X(184), Y(320), FACING_UP);
             if (var_1 == SEASON_WINTER && var_2 == DAY_24 && var_4 >= 18)
             {
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_ANN_HOUSEHOLD)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_ANN_HOUSEHOLD)
                 {
                     JumpToScript(EventScript_1385_FestivalEvent_StarryNight_WithAnnFamily);
                 }
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_CLIFF)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_CLIFF)
                 {
                     JumpToScript(EventScript_1384_FestivalEvent_StarryNight_WithCliff);
                 }

@@ -41,7 +41,7 @@ void EventScript_0699_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
     }
     else
     {
-        if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_18)
+        if (VarGet(VAR_SPRING_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_18)
         {
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_THOMAS);
@@ -57,7 +57,7 @@ void EventScript_0699_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
         }
         else
         {
-            if (VarGet(VAR_COOKING_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_22)
+            if (VarGet(VAR_COOKING_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_22)
             {
                 OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
@@ -73,7 +73,7 @@ void EventScript_0699_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
             }
             else
             {
-                if (VarGet(VAR_CHICKEN_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_07)
+                if (VarGet(VAR_CHICKEN_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_07)
                 {
                     OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
@@ -89,7 +89,7 @@ void EventScript_0699_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_COW_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_20)
+                    if (VarGet(VAR_COW_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_20)
                     {
                         OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
@@ -105,7 +105,7 @@ void EventScript_0699_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                     }
                     else
                     {
-                        if (VarGet(VAR_HARVEST_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_09)
+                        if (VarGet(VAR_HARVEST_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_09)
                         {
                             OpenTalkWindow();
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
@@ -121,7 +121,7 @@ void EventScript_0699_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                         }
                         else
                         {
-                            if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_18)
+                            if (VarGet(VAR_FALL_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_18)
                             {
                                 OpenTalkWindow();
                                 SetTalkNameplateCharacter(ENTITY_THOMAS);
@@ -137,7 +137,7 @@ void EventScript_0699_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                             }
                             else
                             {
-                                if (VarGet(VAR_SHEEP_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_21)
+                                if (VarGet(VAR_SHEEP_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_21)
                                 {
                                     OpenTalkWindow();
                                     SetTalkNameplateCharacter(ENTITY_THOMAS);

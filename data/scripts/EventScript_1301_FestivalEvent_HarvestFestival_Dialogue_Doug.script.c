@@ -17,7 +17,7 @@ void EventScript_1301_FestivalEvent_HarvestFestival_Dialogue_Doug(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Doug_ThatsStrangeITastedItA);

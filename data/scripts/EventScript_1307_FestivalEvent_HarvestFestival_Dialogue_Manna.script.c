@@ -17,7 +17,7 @@ void EventScript_1307_FestivalEvent_HarvestFestival_Dialogue_Manna(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MANNA);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
         ShowSlowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Manna_PlayerDoYouHaveAnyWater);

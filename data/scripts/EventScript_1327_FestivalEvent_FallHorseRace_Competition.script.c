@@ -16,7 +16,7 @@ void EventScript_1327_FestivalEvent_FallHorseRace_Competition(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT) == FESTIVAL_HORSE_RACE_RESULT_WON)
+    if (VarGet(VAR_FALL_HORSE_RACE_RESULT) == FESTIVAL_HORSE_RACE_RESULT_WON)
     {
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }

@@ -30,7 +30,7 @@ void EventScript_0532_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
             {
                 if (var_1 == SEASON_WINTER && var_2 == DAY_24)
                 {
-                    if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_POPURI_HOUSEHOLD || VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_RICK)
+                    if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_POPURI_HOUSEHOLD || VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_RICK)
                     {
                         if (var_4 >= 18)
                         {
@@ -155,11 +155,11 @@ void EventScript_0532_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
             if (var_1 == SEASON_WINTER && var_2 == DAY_24 && var_4 >= 18)
             {
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_POPURI_HOUSEHOLD)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_POPURI_HOUSEHOLD)
                 {
                     JumpToScript(EventScript_1382_FestivalEvent_StarryNight_WithPopuriFamily);
                 }
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_RICK)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_RICK)
                 {
                     JumpToScript(EventScript_1388_FestivalEvent_StarryNight_WithRickFamily);
                 }

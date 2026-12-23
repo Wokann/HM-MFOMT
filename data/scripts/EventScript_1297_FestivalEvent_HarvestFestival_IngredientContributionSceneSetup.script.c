@@ -53,5 +53,5 @@ void EventScript_1297_FestivalEvent_HarvestFestival_IngredientContributionSceneS
     SetEntityEventScript(ENTITY_SASHA, EventScript_1311_FestivalEvent_HarvestFestival_PreCookingDialogue_Sasha);
     SetEntityEventScript(ENTITY_ANNA, EventScript_1315_FestivalEvent_HarvestFestival_PreCookingDialogue_Anna);
     SetEntityEventScript(ENTITY_MANNA, EventScript_1318_FestivalEvent_HarvestFestival_PreCookingDialogue_Manna);
-    VarSet(VAR_HARVEST_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_HARVEST_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
 }

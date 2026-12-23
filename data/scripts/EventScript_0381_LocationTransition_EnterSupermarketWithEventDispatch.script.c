@@ -23,7 +23,7 @@ void EventScript_0381_LocationTransition_EnterSupermarketWithEventDispatch(void)
         {
             if (var_1 == SEASON_WINTER && var_2 == DAY_24)
             {
-                if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_KAREN_HOUSEHOLD)
+                if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_KAREN_HOUSEHOLD)
                 {
                     if (var_4 >= 18)
                     {
@@ -86,7 +86,7 @@ void EventScript_0381_LocationTransition_EnterSupermarketWithEventDispatch(void)
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_SUPERMARKET, X(144), Y(320));
             SetEntityPosition(ENTITY_PLAYER, X(144), Y(320), FACING_UP);
-            if (var_1 == SEASON_WINTER && var_2 == DAY_24 && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_KAREN_HOUSEHOLD)
+            if (var_1 == SEASON_WINTER && var_2 == DAY_24 && VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_KAREN_HOUSEHOLD)
             {
                 if (var_4 >= 18)
                 {

@@ -7,7 +7,7 @@
 void EventScript_1157_FestivalEvent_WinterThanksgiving_GiftVisit_Gray(void)
 {
     int var_0;
-    if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_GRAY) == TRUE)
+    if (VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_GRAY) == TRUE)
     {
         var_0 = GetEntityFacing(ENTITY_GRAY);
         SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
@@ -20,7 +20,7 @@ void EventScript_1157_FestivalEvent_WinterThanksgiving_GiftVisit_Gray(void)
         SetEntityFacing(ENTITY_GRAY, var_0);
         return;
     }
-    VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_GRAY, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_THANKSGIVING_GRAY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     var_0 = GetEntityFacing(ENTITY_GRAY);
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     OpenTalkWindow();
@@ -82,17 +82,17 @@ void EventScript_1157_FestivalEvent_WinterThanksgiving_GiftVisit_Gray(void)
                 SetPlayerHeldWrappedFood(ITEM_FOOD_COOKIES);
             }
         }
-        VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_GRAY, TRUE);
+        VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_GRAY, TRUE);
         VarSet(VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_GRAY, FALSE);
         AddMarriageCandidateLove(ENTITY_GRAY, 1000);
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
-        VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_GRAY, EVENT_LIFECYCLE_COMPLETED);
+        VarSet(VAR_THANKSGIVING_GRAY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     }
     else
     {
         ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Gray_ThereIsSomethingIWantWant);
         CloseTalkWindow();
-        VarSet(VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_GRAY, EVENT_LIFECYCLE_NOT_STARTED);
+        VarSet(VAR_THANKSGIVING_GRAY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     SetEntityFacing(ENTITY_GRAY, var_0);
     MarkNpcSpokenTo(ENTITY_GRAY);

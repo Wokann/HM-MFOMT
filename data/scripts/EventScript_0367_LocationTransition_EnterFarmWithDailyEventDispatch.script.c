@@ -382,9 +382,9 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
         var_3 = VarGet(VAR_DAY_OF_WEEK);
         var_5 = VarGet(VAR_WEATHER_TODAY);
         var_6 = VarGet(VAR_YEAR);
-        if (VarGet(VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_SPRING && var_2 == DAY_17 && (var_4 >= 6 && var_4 < 12))
+        if (VarGet(VAR_SPRING_HORSE_RACE_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_SPRING && var_2 == DAY_17 && (var_4 >= 6 && var_4 < 12))
         {
-            VarSet(VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
+            VarSet(VAR_SPRING_HORSE_RACE_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
             JumpToScript(EventScript_1159_FestivalEvent_HorseRace_EntryInvitation);
         }
         else
@@ -431,9 +431,9 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_FALL && var_2 == DAY_17 && (var_4 >= 6 && var_4 < 12))
+                                    if (VarGet(VAR_FALL_HORSE_RACE_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_FALL && var_2 == DAY_17 && (var_4 >= 6 && var_4 < 12))
                                     {
-                                        VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
+                                        VarSet(VAR_FALL_HORSE_RACE_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
                                         JumpToScript(EventScript_1325_FestivalEvent_FallHorseRace_Invitation);
                                     }
                                     else

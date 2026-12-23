@@ -30,7 +30,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
         }
         else
         {
-            if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_18)
+            if (VarGet(VAR_SPRING_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_18)
             {
                 if (var_2 >= 6 && var_2 < 10)
                 {
@@ -40,7 +40,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                 {
                     if (var_2 >= 10 && var_2 < 18)
                     {
-                        VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                        VarSet(VAR_SPRING_HORSE_RACE_PHASE, FESTIVAL_PHASE_INITIAL);
                         JumpToScript(EventScript_1160_FestivalEvent_SpringHorseRace_Opening);
                     }
                 }
@@ -49,7 +49,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
             {
                 if (var_0 == SEASON_SPRING && var_1 == DAY_22)
                 {
-                    if (VarGet(VAR_COOKING_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE)
+                    if (VarGet(VAR_COOKING_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE)
                     {
                         if (var_2 >= 6 && var_2 < 10)
                         {
@@ -59,7 +59,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                         {
                             if (var_2 >= 10 && var_2 < 12)
                             {
-                                VarSet(VAR_COOKING_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                                VarSet(VAR_COOKING_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
                                 JumpToScript(EventScript_1180_FestivalEvent_CookingFestival_Opening);
                             }
                         }
@@ -68,7 +68,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                     {
                         if (var_2 >= 12 && var_2 < 18)
                         {
-                            if (VarGet(VAR_COOKING_FESTIVAL_ACTIVE) != FESTIVAL_PHASE_ADVANCED)
+                            if (VarGet(VAR_COOKING_FESTIVAL_PHASE) != FESTIVAL_PHASE_ADVANCED)
                             {
                                 if (VarGet(VAR_YEAR) <= 5)
                                 {
@@ -100,7 +100,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                 }
                 else
                 {
-                    if (VarGet(VAR_CHICKEN_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_07)
+                    if (VarGet(VAR_CHICKEN_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_07)
                     {
                         if (var_2 >= 6 && var_2 < 10)
                         {
@@ -110,14 +110,14 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                         {
                             if (var_2 >= 10 && var_2 < 18)
                             {
-                                VarSet(VAR_CHICKEN_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                                VarSet(VAR_CHICKEN_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
                                 JumpToScript(EventScript_1241_FestivalEvent_ChickenFestival_OpeningScene);
                             }
                         }
                     }
                     else
                     {
-                        if (VarGet(VAR_COW_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_20)
+                        if (VarGet(VAR_COW_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_20)
                         {
                             if (var_2 >= 6 && var_2 < 10)
                             {
@@ -127,14 +127,14 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                             {
                                 if (var_2 >= 10 && var_2 < 18)
                                 {
-                                    VarSet(VAR_COW_FESTIVAL_SESSION_STATE, FESTIVAL_PHASE_INITIAL);
+                                    VarSet(VAR_COW_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
                                     JumpToScript(EventScript_1245_FestivalEvent_CowFestival_Opening);
                                 }
                             }
                         }
                         else
                         {
-                            if (VarGet(VAR_HARVEST_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_09)
+                            if (VarGet(VAR_HARVEST_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_09)
                             {
                                 if (var_2 >= 6 && var_2 < 10)
                                 {
@@ -144,14 +144,14 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                                 {
                                     if (var_2 >= 10 && var_2 < 18)
                                     {
-                                        VarSet(VAR_HARVEST_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                                        VarSet(VAR_HARVEST_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
                                         JumpToScript(EventScript_1297_FestivalEvent_HarvestFestival_IngredientContributionSceneSetup);
                                     }
                                 }
                             }
                             else
                             {
-                                if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_18)
+                                if (VarGet(VAR_FALL_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_18)
                                 {
                                     if (var_2 >= 6 && var_2 < 10)
                                     {
@@ -161,14 +161,14 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                                     {
                                         if (var_2 >= 10 && var_2 < 18)
                                         {
-                                            VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                                            VarSet(VAR_FALL_HORSE_RACE_PHASE, FESTIVAL_PHASE_INITIAL);
                                             JumpToScript(EventScript_1326_FestivalEvent_FallHorseRace_Opening);
                                         }
                                     }
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_SHEEP_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_21)
+                                    if (VarGet(VAR_SHEEP_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_21)
                                     {
                                         if (var_2 >= 6 && var_2 < 10)
                                         {
@@ -178,7 +178,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                                         {
                                             if (var_2 >= 10 && var_2 < 18)
                                             {
-                                                VarSet(VAR_SHEEP_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+                                                VarSet(VAR_SHEEP_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
                                                 JumpToScript(EventScript_1346_FestivalEvent_SheepFestival_Opening);
                                             }
                                         }

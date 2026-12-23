@@ -17,7 +17,7 @@ void EventScript_1308_FestivalEvent_HarvestFestival_Dialogue_Carter(void)
     }
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Carter_ThisKindOfThingIsWhat);

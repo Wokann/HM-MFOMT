@@ -200,6 +200,6 @@ void EventScript_1272_FestivalEvent_FireworksFestival_PartnerDialogueAndClosing(
     ClearEntityEventScript(ENTITY_MARY);
     ClearEntityEventScript(ENTITY_RICK);
     ClearEntityEventScript(ENTITY_POPURI);
-    VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+    VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
     JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

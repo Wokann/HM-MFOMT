@@ -1747,11 +1747,11 @@ int ScriptEngine::OnCall(int id)
         switch (held.GetKind()) {
         default:
         no_cooking_entry:
-            gCurrentGameSceneScriptController->cooking_festival_player_dish_id = ITEM_FOOD_NONE;
+            gCurrentGameSceneScriptController->cooking_festival_player_food_id = ITEM_FOOD_NONE;
             break;
         case HELD_ITEM_KIND_FOOD: {
             Food const & food = GetHeldFood(&held);
-            u32 & entered_dish = gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
+            u32 & entered_dish = gCurrentGameSceneScriptController->cooking_festival_player_food_id;
             entered_dish = food.GetId();
             u32 category = save->event_state.cooking_festival_dish_category;
             bool eligible = false;
@@ -3507,8 +3507,8 @@ int ScriptEngine::VarGet(u32 variable_id)
             return horse->GetAffection();
         return 0;
     }
-    case VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID:
-        return gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
+    case VAR_COOKING_FESTIVAL_PLAYER_FOOD_ID:
+        return gCurrentGameSceneScriptController->cooking_festival_player_food_id;
     case VAR_COOKED_EVERY_RECIPE_ACHIEVEMENT_RECORDED:
         return engine->save->cooking_recipes.IsCookingAchievementRecorded();
     case VAR_SAVED_ONE_BILLION_G_ACHIEVEMENT_RECORDED: {
@@ -4280,46 +4280,46 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_elli;
     case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ANN:
         return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_ann;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_RICK:
-        return engine->save->event_state.thanksgiving_gift_exchanged_with_rick;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI:
-        return engine->save->event_state.thanksgiving_gift_exchanged_with_kai;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_GRAY:
-        return engine->save->event_state.thanksgiving_gift_exchanged_with_gray;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_DOCTOR:
-        return engine->save->event_state.thanksgiving_gift_exchanged_with_doctor;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF:
-        return engine->save->event_state.thanksgiving_gift_exchanged_with_cliff;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_WON:
-        return engine->save->event_state.thanksgiving_gift_exchanged_with_won;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_GOURMET:
-        return engine->save->event_state.thanksgiving_gift_exchanged_with_gourmet;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_RICK:
-        return engine->save->event_state.thanksgiving_gift_interaction_state_with_rick;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_KAI:
-        return engine->save->event_state.thanksgiving_gift_interaction_state_with_kai;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_GRAY:
-        return engine->save->event_state.thanksgiving_gift_interaction_state_with_gray;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_DOCTOR:
-        return engine->save->event_state.thanksgiving_gift_interaction_state_with_doctor;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_CLIFF:
-        return engine->save->event_state.thanksgiving_gift_interaction_state_with_cliff;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_WON:
-        return engine->save->event_state.thanksgiving_gift_interaction_state_with_won;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_GOURMET:
-        return engine->save->event_state.thanksgiving_gift_interaction_state_with_gourmet;
-    case VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE:
-        return engine->save->event_state.festival_horse_race_invitation_event_state;
-    case VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED:
-        return engine->save->event_state.festival_horse_race_player_entry_selected;
-    case VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
-        return engine->save->event_state.spring_festival_horse_race_festival_active;
-    case VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT:
-        return engine->save->event_state.spring_festival_horse_race_result;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_RICK:
+        return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_rick;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI:
+        return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_kai;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_GRAY:
+        return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_gray;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_DOCTOR:
+        return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_doctor;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF:
+        return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_cliff;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_WON:
+        return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_won;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_GOURMET:
+        return engine->save->event_state.spring_thanksgiving_gift_exchanged_with_gourmet;
+    case VAR_THANKSGIVING_RICK_GIFT_EVENT_STATE:
+        return engine->save->event_state.thanksgiving_rick_gift_event_state;
+    case VAR_THANKSGIVING_KAI_GIFT_EVENT_STATE:
+        return engine->save->event_state.thanksgiving_kai_gift_event_state;
+    case VAR_THANKSGIVING_GRAY_GIFT_EVENT_STATE:
+        return engine->save->event_state.thanksgiving_gray_gift_event_state;
+    case VAR_THANKSGIVING_DOCTOR_GIFT_EVENT_STATE:
+        return engine->save->event_state.thanksgiving_doctor_gift_event_state;
+    case VAR_THANKSGIVING_CLIFF_GIFT_EVENT_STATE:
+        return engine->save->event_state.thanksgiving_cliff_gift_event_state;
+    case VAR_THANKSGIVING_WON_GIFT_EVENT_STATE:
+        return engine->save->event_state.thanksgiving_won_gift_event_state;
+    case VAR_THANKSGIVING_GOURMET_GIFT_EVENT_STATE:
+        return engine->save->event_state.thanksgiving_gourmet_gift_event_state;
+    case VAR_SPRING_HORSE_RACE_INVITATION_EVENT_STATE:
+        return engine->save->event_state.spring_horse_race_invitation_event_state;
+    case VAR_SPRING_HORSE_RACE_PLAYER_ENTRY_SELECTED:
+        return engine->save->event_state.spring_horse_race_player_entry_selected;
+    case VAR_SPRING_HORSE_RACE_PHASE:
+        return engine->save->event_state.spring_horse_race_phase;
+    case VAR_SPRING_HORSE_RACE_RESULT:
+        return engine->save->event_state.spring_horse_race_result;
     case VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE:
         return engine->save->event_state.cooking_festival_invitation_event_state;
-    case VAR_COOKING_FESTIVAL_ACTIVE:
-        return engine->save->event_state.cooking_festival_active;
+    case VAR_COOKING_FESTIVAL_PHASE:
+        return engine->save->event_state.cooking_festival_phase;
     case VAR_COOKING_FESTIVAL_DISH_CATEGORY:
         return engine->save->event_state.cooking_festival_dish_category;
     case VAR_COOKING_FESTIVAL_COMPLETED:
@@ -4332,72 +4332,72 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.frisbee_tournament_invitation_event_state;
     case VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED:
         return engine->save->event_state.frisbee_tournament_player_dog_entry_selected;
-    case VAR_BEACH_DAY_FESTIVAL_ACTIVE:
-        return engine->save->event_state.beach_day_festival_active;
+    case VAR_BEACH_DAY_FESTIVAL_PHASE:
+        return engine->save->event_state.beach_day_festival_phase;
     case VAR_FRISBEE_TOURNAMENT_RESULT:
         return engine->save->event_state.frisbee_tournament_result;
     case VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE:
         return engine->save->event_state.chicken_festival_invitation_event_state;
     case VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED:
         return engine->save->event_state.chicken_festival_player_entry_selected;
-    case VAR_CHICKEN_FESTIVAL_ACTIVE:
-        return engine->save->event_state.chicken_festival_active;
+    case VAR_CHICKEN_FESTIVAL_PHASE:
+        return engine->save->event_state.chicken_festival_phase;
     case VAR_CHICKEN_FESTIVAL_RESULT:
         return engine->save->event_state.chicken_festival_result;
     case VAR_COW_FESTIVAL_INVITATION_EVENT_STATE:
         return engine->save->event_state.cow_festival_invitation_event_state;
     case VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED:
         return engine->save->event_state.cow_festival_player_entry_selected;
-    case VAR_COW_FESTIVAL_SESSION_STATE:
-        return engine->save->event_state.cow_festival_session_state;
-    case VAR_COW_FESTIVAL_PLAYER_RESULT:
-        return engine->save->event_state.cow_festival_player_result;
-    case VAR_FIREWORKS_FESTIVAL_ACTIVE:
-        return engine->save->event_state.fireworks_festival_active;
+    case VAR_COW_FESTIVAL_PHASE:
+        return engine->save->event_state.cow_festival_phase;
+    case VAR_COW_FESTIVAL_RESULT:
+        return engine->save->event_state.cow_festival_result;
+    case VAR_FIREWORKS_FESTIVAL_PHASE:
+        return engine->save->event_state.fireworks_festival_phase;
     case VAR_FIREWORKS_FESTIVAL_PARTNER:
         return engine->save->event_state.fireworks_festival_partner;
     case VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE:
         return engine->save->event_state.music_festival_invitation_event_state;
     case VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED:
         return engine->save->event_state.music_festival_player_performance_accepted;
-    case VAR_MUSIC_FESTIVAL_ACTIVE:
-        return engine->save->event_state.music_festival_active;
+    case VAR_MUSIC_FESTIVAL_PHASE:
+        return engine->save->event_state.music_festival_phase;
     case VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE:
         return engine->save->event_state.harvest_festival_invitation_event_state;
-    case VAR_HARVEST_FESTIVAL_ACTIVE:
-        return engine->save->event_state.harvest_festival_active;
-    case VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED:
-        return engine->save->event_state.harvest_festival_contributed_ingredient_accepted;
+    case VAR_HARVEST_FESTIVAL_PHASE:
+        return engine->save->event_state.harvest_festival_phase;
+    case VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED:
+        return engine->save->event_state.harvest_festival_ingredient_accepted;
     case VAR_HARVEST_FESTIVAL_SESSION_PHASE:
         return engine->save->event_state.harvest_festival_session_phase;
     case VAR_DAILY_RESET_EVENT_FLAG:
         return engine->save->event_state.daily_reset_event_flag;
     case VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE:
         return engine->save->event_state.moon_viewing_festival_event_state;
-    case VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX:
-        return engine->save->event_state.festival_moon_viewing_partner_index;
-    case VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE:
-        return engine->save->event_state.fall_festival_horse_race_invitation_event_state;
-    case VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED:
-        return engine->save->event_state.fall_festival_horse_race_player_entry_selected;
-    case VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
-        return engine->save->event_state.fall_festival_horse_race_festival_active;
-    case VAR_FALL_FESTIVAL_HORSE_RACE_RESULT:
-        return engine->save->event_state.fall_festival_horse_race_result;
+    case VAR_MOON_VIEWING_FESTIVAL_PARTNER:
+        return engine->save->event_state.moon_viewing_festival_partner;
+    case VAR_FALL_HORSE_RACE_INVITATION_EVENT_STATE:
+        return engine->save->event_state.fall_horse_race_invitation_event_state;
+    case VAR_FALL_HORSE_RACE_PLAYER_ENTRY_SELECTED:
+        return engine->save->event_state.fall_horse_race_player_entry_selected;
+    case VAR_FALL_HORSE_RACE_PHASE:
+        return engine->save->event_state.fall_horse_race_phase;
+    case VAR_FALL_HORSE_RACE_RESULT:
+        return engine->save->event_state.fall_horse_race_result;
     case VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE:
         return engine->save->event_state.sheep_festival_invitation_event_state;
     case VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED:
         return engine->save->event_state.sheep_festival_player_entry_selected;
-    case VAR_SHEEP_FESTIVAL_ACTIVE:
-        return engine->save->event_state.sheep_festival_active;
+    case VAR_SHEEP_FESTIVAL_PHASE:
+        return engine->save->event_state.sheep_festival_phase;
     case VAR_SHEEP_FESTIVAL_RESULT:
         return engine->save->event_state.sheep_festival_result;
-    case VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE:
-        return engine->save->event_state.pumpkin_festival_may_treat_visit_state;
-    case VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE:
-        return engine->save->event_state.pumpkin_festival_stu_treat_visit_state;
-    case VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE:
-        return engine->save->event_state.pumpkin_festival_popuri_treat_visit_state;
+    case VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_EVENT_STATE:
+        return engine->save->event_state.pumpkin_festival_may_treat_visit_event_state;
+    case VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_EVENT_STATE:
+        return engine->save->event_state.pumpkin_festival_stu_treat_visit_event_state;
+    case VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_EVENT_STATE:
+        return engine->save->event_state.pumpkin_festival_popuri_treat_visit_event_state;
     case VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE:
         return engine->save->event_state.pumpkin_festival_farmhouse_spouse_event_state;
     case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_POPURI_GIFT:
@@ -4438,8 +4438,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.winter_thanksgiving_gift_given_to_gourmet;
     case VAR_STARRY_NIGHT_INVITATION_MAIL_DELIVERY_EVENT_STATE:
         return engine->save->event_state.starry_night_invitation_mail_delivery_event_state;
-    case VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX:
-        return engine->save->event_state.festival_starry_night_host_index;
+    case VAR_STARRY_NIGHT_HOST:
+        return engine->save->event_state.starry_night_host;
     case VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED:
         return engine->save->event_state.starry_night_popuri_invitation_handled;
     case VAR_STARRY_NIGHT_ANN_INVITATION_HANDLED:
@@ -4945,8 +4945,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
                 scene->ClearContestAnimal(ANIMAL_KIND_DOG);
         }
         break;
-    case VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED:
-        save->event_state.festival_horse_race_player_entry_selected = value;
+    case VAR_SPRING_HORSE_RACE_PLAYER_ENTRY_SELECTED:
+        save->event_state.spring_horse_race_player_entry_selected = value;
         if (value != 0) {
             if (scene != nullptr)
                 scene->SetContestAnimal(ANIMAL_KIND_HORSE, ANIMAL_SLOT_1);
@@ -4955,8 +4955,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
                 scene->ClearContestAnimal(ANIMAL_KIND_HORSE);
         }
         break;
-    case VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED:
-        save->event_state.fall_festival_horse_race_player_entry_selected = value;
+    case VAR_FALL_HORSE_RACE_PLAYER_ENTRY_SELECTED:
+        save->event_state.fall_horse_race_player_entry_selected = value;
         if (value != 0) {
             if (scene != nullptr)
                 scene->SetContestAnimal(ANIMAL_KIND_HORSE, ANIMAL_SLOT_1);
@@ -4978,8 +4978,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE:
         save->npcs.SetZackEmptyBinAdviceCycle(value);
         break;
-    case VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT:
-        save->event_state.spring_festival_horse_race_result = value;
+    case VAR_SPRING_HORSE_RACE_RESULT:
+        save->event_state.spring_horse_race_result = value;
         if (value != 0 && scene != nullptr) {
             i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_HORSE);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_HORSE, index);
@@ -5005,8 +5005,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
                 animal->SetFestivalWinner();
         }
         break;
-    case VAR_COW_FESTIVAL_PLAYER_RESULT:
-        save->event_state.cow_festival_player_result = value;
+    case VAR_COW_FESTIVAL_RESULT:
+        save->event_state.cow_festival_result = value;
         if (value != 0 && scene != nullptr) {
             i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_COW);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_COW, index);
@@ -5014,8 +5014,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
                 animal->SetFestivalWinner();
         }
         break;
-    case VAR_FALL_FESTIVAL_HORSE_RACE_RESULT:
-        save->event_state.fall_festival_horse_race_result = value;
+    case VAR_FALL_HORSE_RACE_RESULT:
+        save->event_state.fall_horse_race_result = value;
         if (value != 0 && scene != nullptr) {
             i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_HORSE);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_HORSE, index);
@@ -6154,59 +6154,59 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ANN:
         save->event_state.spring_thanksgiving_gift_exchanged_with_ann = value;
         break;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_RICK:
-        save->event_state.thanksgiving_gift_exchanged_with_rick = value;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_RICK:
+        save->event_state.spring_thanksgiving_gift_exchanged_with_rick = value;
         break;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI:
-        save->event_state.thanksgiving_gift_exchanged_with_kai = value;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_KAI:
+        save->event_state.spring_thanksgiving_gift_exchanged_with_kai = value;
         break;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_GRAY:
-        save->event_state.thanksgiving_gift_exchanged_with_gray = value;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_GRAY:
+        save->event_state.spring_thanksgiving_gift_exchanged_with_gray = value;
         break;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_DOCTOR:
-        save->event_state.thanksgiving_gift_exchanged_with_doctor = value;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_DOCTOR:
+        save->event_state.spring_thanksgiving_gift_exchanged_with_doctor = value;
         break;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF:
-        save->event_state.thanksgiving_gift_exchanged_with_cliff = value;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_CLIFF:
+        save->event_state.spring_thanksgiving_gift_exchanged_with_cliff = value;
         break;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_WON:
-        save->event_state.thanksgiving_gift_exchanged_with_won = value;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_WON:
+        save->event_state.spring_thanksgiving_gift_exchanged_with_won = value;
         break;
-    case VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_GOURMET:
-        save->event_state.thanksgiving_gift_exchanged_with_gourmet = value;
+    case VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_GOURMET:
+        save->event_state.spring_thanksgiving_gift_exchanged_with_gourmet = value;
         break;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_RICK:
-        save->event_state.thanksgiving_gift_interaction_state_with_rick = value;
+    case VAR_THANKSGIVING_RICK_GIFT_EVENT_STATE:
+        save->event_state.thanksgiving_rick_gift_event_state = value;
         break;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_KAI:
-        save->event_state.thanksgiving_gift_interaction_state_with_kai = value;
+    case VAR_THANKSGIVING_KAI_GIFT_EVENT_STATE:
+        save->event_state.thanksgiving_kai_gift_event_state = value;
         break;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_GRAY:
-        save->event_state.thanksgiving_gift_interaction_state_with_gray = value;
+    case VAR_THANKSGIVING_GRAY_GIFT_EVENT_STATE:
+        save->event_state.thanksgiving_gray_gift_event_state = value;
         break;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_DOCTOR:
-        save->event_state.thanksgiving_gift_interaction_state_with_doctor = value;
+    case VAR_THANKSGIVING_DOCTOR_GIFT_EVENT_STATE:
+        save->event_state.thanksgiving_doctor_gift_event_state = value;
         break;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_CLIFF:
-        save->event_state.thanksgiving_gift_interaction_state_with_cliff = value;
+    case VAR_THANKSGIVING_CLIFF_GIFT_EVENT_STATE:
+        save->event_state.thanksgiving_cliff_gift_event_state = value;
         break;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_WON:
-        save->event_state.thanksgiving_gift_interaction_state_with_won = value;
+    case VAR_THANKSGIVING_WON_GIFT_EVENT_STATE:
+        save->event_state.thanksgiving_won_gift_event_state = value;
         break;
-    case VAR_THANKSGIVING_GIFT_INTERACTION_STATE_WITH_GOURMET:
-        save->event_state.thanksgiving_gift_interaction_state_with_gourmet = value;
+    case VAR_THANKSGIVING_GOURMET_GIFT_EVENT_STATE:
+        save->event_state.thanksgiving_gourmet_gift_event_state = value;
         break;
-    case VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE:
-        save->event_state.festival_horse_race_invitation_event_state = value;
+    case VAR_SPRING_HORSE_RACE_INVITATION_EVENT_STATE:
+        save->event_state.spring_horse_race_invitation_event_state = value;
         break;
-    case VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
-        save->event_state.spring_festival_horse_race_festival_active = value;
+    case VAR_SPRING_HORSE_RACE_PHASE:
+        save->event_state.spring_horse_race_phase = value;
         break;
     case VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE:
         save->event_state.cooking_festival_invitation_event_state = value;
         break;
-    case VAR_COOKING_FESTIVAL_ACTIVE:
-        save->event_state.cooking_festival_active = value;
+    case VAR_COOKING_FESTIVAL_PHASE:
+        save->event_state.cooking_festival_phase = value;
         break;
     case VAR_COOKING_FESTIVAL_DISH_CATEGORY:
         save->event_state.cooking_festival_dish_category = value;
@@ -6223,8 +6223,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE:
         save->event_state.frisbee_tournament_invitation_event_state = value;
         break;
-    case VAR_BEACH_DAY_FESTIVAL_ACTIVE:
-        save->event_state.beach_day_festival_active = value;
+    case VAR_BEACH_DAY_FESTIVAL_PHASE:
+        save->event_state.beach_day_festival_phase = value;
         break;
     case VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE:
         save->event_state.chicken_festival_invitation_event_state = value;
@@ -6232,8 +6232,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED:
         save->event_state.chicken_festival_player_entry_selected = value;
         break;
-    case VAR_CHICKEN_FESTIVAL_ACTIVE:
-        save->event_state.chicken_festival_active = value;
+    case VAR_CHICKEN_FESTIVAL_PHASE:
+        save->event_state.chicken_festival_phase = value;
         break;
     case VAR_COW_FESTIVAL_INVITATION_EVENT_STATE:
         save->event_state.cow_festival_invitation_event_state = value;
@@ -6241,11 +6241,11 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED:
         save->event_state.cow_festival_player_entry_selected = value;
         break;
-    case VAR_COW_FESTIVAL_SESSION_STATE:
-        save->event_state.cow_festival_session_state = value;
+    case VAR_COW_FESTIVAL_PHASE:
+        save->event_state.cow_festival_phase = value;
         break;
-    case VAR_FIREWORKS_FESTIVAL_ACTIVE:
-        save->event_state.fireworks_festival_active = value;
+    case VAR_FIREWORKS_FESTIVAL_PHASE:
+        save->event_state.fireworks_festival_phase = value;
         break;
     case VAR_FIREWORKS_FESTIVAL_PARTNER:
         save->event_state.fireworks_festival_partner = value;
@@ -6256,17 +6256,17 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED:
         save->event_state.music_festival_player_performance_accepted = value;
         break;
-    case VAR_MUSIC_FESTIVAL_ACTIVE:
-        save->event_state.music_festival_active = value;
+    case VAR_MUSIC_FESTIVAL_PHASE:
+        save->event_state.music_festival_phase = value;
         break;
     case VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE:
         save->event_state.harvest_festival_invitation_event_state = value;
         break;
-    case VAR_HARVEST_FESTIVAL_ACTIVE:
-        save->event_state.harvest_festival_active = value;
+    case VAR_HARVEST_FESTIVAL_PHASE:
+        save->event_state.harvest_festival_phase = value;
         break;
-    case VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED:
-        save->event_state.harvest_festival_contributed_ingredient_accepted = value;
+    case VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED:
+        save->event_state.harvest_festival_ingredient_accepted = value;
         break;
     case VAR_HARVEST_FESTIVAL_SESSION_PHASE:
         save->event_state.harvest_festival_session_phase = value;
@@ -6277,14 +6277,14 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE:
         save->event_state.moon_viewing_festival_event_state = value;
         break;
-    case VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX:
-        save->event_state.festival_moon_viewing_partner_index = value;
+    case VAR_MOON_VIEWING_FESTIVAL_PARTNER:
+        save->event_state.moon_viewing_festival_partner = value;
         break;
-    case VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE:
-        save->event_state.fall_festival_horse_race_invitation_event_state = value;
+    case VAR_FALL_HORSE_RACE_INVITATION_EVENT_STATE:
+        save->event_state.fall_horse_race_invitation_event_state = value;
         break;
-    case VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
-        save->event_state.fall_festival_horse_race_festival_active = value;
+    case VAR_FALL_HORSE_RACE_PHASE:
+        save->event_state.fall_horse_race_phase = value;
         break;
     case VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE:
         save->event_state.sheep_festival_invitation_event_state = value;
@@ -6292,17 +6292,17 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED:
         save->event_state.sheep_festival_player_entry_selected = value;
         break;
-    case VAR_SHEEP_FESTIVAL_ACTIVE:
-        save->event_state.sheep_festival_active = value;
+    case VAR_SHEEP_FESTIVAL_PHASE:
+        save->event_state.sheep_festival_phase = value;
         break;
-    case VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE:
-        save->event_state.pumpkin_festival_may_treat_visit_state = value;
+    case VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_EVENT_STATE:
+        save->event_state.pumpkin_festival_may_treat_visit_event_state = value;
         break;
-    case VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE:
-        save->event_state.pumpkin_festival_stu_treat_visit_state = value;
+    case VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_EVENT_STATE:
+        save->event_state.pumpkin_festival_stu_treat_visit_event_state = value;
         break;
-    case VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE:
-        save->event_state.pumpkin_festival_popuri_treat_visit_state = value;
+    case VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_EVENT_STATE:
+        save->event_state.pumpkin_festival_popuri_treat_visit_event_state = value;
         break;
     case VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE:
         save->event_state.pumpkin_festival_farmhouse_spouse_event_state = value;
@@ -6364,8 +6364,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_STARRY_NIGHT_INVITATION_MAIL_DELIVERY_EVENT_STATE:
         save->event_state.starry_night_invitation_mail_delivery_event_state = value;
         break;
-    case VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX:
-        save->event_state.festival_starry_night_host_index = value;
+    case VAR_STARRY_NIGHT_HOST:
+        save->event_state.starry_night_host = value;
         break;
     case VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED:
         save->event_state.starry_night_popuri_invitation_handled = value;
@@ -7334,30 +7334,30 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_EVENT_GUARD_STATE_019:
     case VAR_EVENT_GUARD_STATE_020:
     case VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE:
-    case VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE:
-    case VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
+    case VAR_SPRING_HORSE_RACE_INVITATION_EVENT_STATE:
+    case VAR_SPRING_HORSE_RACE_PHASE:
     case VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE:
-    case VAR_COOKING_FESTIVAL_ACTIVE:
+    case VAR_COOKING_FESTIVAL_PHASE:
     case VAR_COOKING_FESTIVAL_COMPLETED:
     case VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE:
-    case VAR_BEACH_DAY_FESTIVAL_ACTIVE:
+    case VAR_BEACH_DAY_FESTIVAL_PHASE:
     case VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE:
-    case VAR_CHICKEN_FESTIVAL_ACTIVE:
+    case VAR_CHICKEN_FESTIVAL_PHASE:
     case VAR_COW_FESTIVAL_INVITATION_EVENT_STATE:
-    case VAR_COW_FESTIVAL_SESSION_STATE:
-    case VAR_FIREWORKS_FESTIVAL_ACTIVE:
+    case VAR_COW_FESTIVAL_PHASE:
+    case VAR_FIREWORKS_FESTIVAL_PHASE:
     case VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE:
-    case VAR_MUSIC_FESTIVAL_ACTIVE:
+    case VAR_MUSIC_FESTIVAL_PHASE:
     case VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE:
-    case VAR_HARVEST_FESTIVAL_ACTIVE:
+    case VAR_HARVEST_FESTIVAL_PHASE:
     case VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE:
-    case VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE:
-    case VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE:
+    case VAR_FALL_HORSE_RACE_INVITATION_EVENT_STATE:
+    case VAR_FALL_HORSE_RACE_PHASE:
     case VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE:
-    case VAR_SHEEP_FESTIVAL_ACTIVE:
-    case VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE:
-    case VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE:
-    case VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE:
+    case VAR_SHEEP_FESTIVAL_PHASE:
+    case VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_EVENT_STATE:
+    case VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_EVENT_STATE:
+    case VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_EVENT_STATE:
     case VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE:
     case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_POPURI_GIFT:
     case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_ANN_GIFT:

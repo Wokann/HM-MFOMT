@@ -15,7 +15,7 @@ void EventScript_1284_FestivalEvent_MusicFestival_EntryCheck_Carter(void)
         CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_CARTER);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        VarSet(VAR_MUSIC_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+        VarSet(VAR_MUSIC_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
         JumpToScript(EventScript_1285_FestivalEvent_MusicFestival_Opening);
     }
     else
@@ -24,6 +24,6 @@ void EventScript_1284_FestivalEvent_MusicFestival_EntryCheck_Carter(void)
         ShowTalkMessage(gText_FestivalEvent_MusicFestival_EntryCheck_Carter_ImSorryButYouCantBring);
         CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_CARTER);
-        VarSet(VAR_MUSIC_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INACTIVE);
+        VarSet(VAR_MUSIC_FESTIVAL_PHASE, FESTIVAL_PHASE_INACTIVE);
     }
 }
