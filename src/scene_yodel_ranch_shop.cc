@@ -787,9 +787,11 @@ i32 YodelRanchShopSceneCore::Run()
                     save->farmer.held_tool = ToolStack(Tool(ITEM_TOOL_BELL), 1);
                     SetShopMessageText(this, gText_LivestockShop_PurchaseComplete);
                 } else {
-                    // Keep the catalog entry address live through the held-tool test.
-                    asm("" : : "r"(bell));
-                    if (save->farmer.rucksack.GetAvailableSpaceForTool(ITEM_TOOL_BELL)) {
+                    // The narrowed price has a zero high half. This keeps the bell
+                    // entry live through the held-tool check without moving the bag.
+                    Rucksack * bag = &save->farmer.rucksack;
+                    bag += static_cast<u16>(bell->price) >> 16;
+                    if (bag->GetAvailableSpaceForTool(ITEM_TOOL_BELL)) {
                         save->farmer.rucksack.AddAmountOfTool(ITEM_TOOL_BELL, 1);
                         SetShopMessageText(this, gText_LivestockShop_PurchaseComplete);
                     } else if (!save->farm.farm_house.tool_chest.GetAvailableSpaceFor(ITEM_TOOL_BELL)) {
