@@ -39,9 +39,9 @@ void GameCubeLinkUiCore::Run()
     OpenUiWindow(&ui);
     ui.ShowPortrait(0x38);
     SetUiWindowNameplate(&ui, save->npcs.GetCharacterName(ENTITY_HARVEST_GODDESS));
-    ExchangeInterruptHandler(7, HandleJoyBusInterrupt);
-    AcknowledgeAndEnableInterrupts(0x80);
-    SetInterruptNestingMask(0, 0x80);
+    ExchangeInterruptHandler(IRQ_INDEX_SERIAL, HandleJoyBusInterrupt);
+    AcknowledgeAndEnableInterrupts(INTR_FLAG_SERIAL);
+    SetInterruptNestingMask(IRQ_INDEX_VBLANK, INTR_FLAG_SERIAL);
     WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
         REG_BASE + REG_OFFSET_BLDCNT, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));

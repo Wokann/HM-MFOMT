@@ -57,7 +57,7 @@ ShopScreenCore::ShopScreenCore(GameStateSaveImage * image)
 
 ShopScreenCore::~ShopScreenCore()
 {
-    SetInterruptNestingMask(0, interrupt_mask);
+    SetInterruptNestingMask(IRQ_INDEX_VBLANK, interrupt_mask);
 }
 
 void DrawShopMoney(ShopScreenCore * shop)
@@ -153,7 +153,7 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
         status = (23 << 8) | status;
     }
     AcknowledgeAndEnableInterrupts(INTR_FLAG_VCOUNT);
-    shop->interrupt_mask = SetInterruptNestingMask(0, INTR_FLAG_VCOUNT);
+    shop->interrupt_mask = SetInterruptNestingMask(IRQ_INDEX_VBLANK, INTR_FLAG_VCOUNT);
     shop->up_arrow.x = 232;
     shop->up_arrow.y = 24;
     shop->down_arrow.x = 232;

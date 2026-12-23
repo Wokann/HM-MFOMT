@@ -15,7 +15,7 @@ void AgbMain(void)
 {
     REG_WAITCNT = WAITCNT_WS0_N_3 | WAITCNT_WS0_S_1 | WAITCNT_PREFETCH_ENABLE;
     InitializeInterrupts();
-    ExchangeInterruptHandler(IRQ_INDEX_CARTRIDGE, HandleGamePakInterrupt);
+    ExchangeInterruptHandler(IRQ_INDEX_GAMEPAK, HandleGamePakInterrupt);
     AcknowledgeAndEnableInterrupts(INTR_FLAG_GAMEPAK);
 
     SramAccess save;

@@ -84,7 +84,7 @@ GameScene::GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & 
 {
     GameSceneState * core = new GameSceneState(this, image, request);
     u16 status = core->display.registers.status;
-    status |= 8;
+    status |= DISPSTAT_VBLANK_INTR;
     core->display.registers.status = status;
     REG_DISPSTAT = status;
     state = core;
@@ -99,7 +99,7 @@ GameScene::GameScene(GameStateSaveImage * image)
     GameSceneState * core = new GameSceneState(this, image,
         GameSceneResumeRequest(GameSceneResumeRequest::DEFAULT_SCENE_ENTRY));
     u16 status = core->display.registers.status;
-    status |= 8;
+    status |= DISPSTAT_VBLANK_INTR;
     core->display.registers.status = status;
     REG_DISPSTAT = status;
     state = core;

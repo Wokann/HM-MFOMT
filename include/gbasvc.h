@@ -20,6 +20,7 @@ enum
 
 enum
 {
+    CPUSET_COUNT_MASK = 0x001FFFFF,
     CPUSET_SRC_FIXED = 0x01000000,
     CPUSET_32BIT = 0x04000000,
     CPUSET_16BIT = 0x00000000,
@@ -69,16 +70,16 @@ enum
 // svc 19 */ void SoundBiasSet(void);
 // ...
 
-#define CPU_FILL(value, dest, size, bit)                                                                                                                       \
-    {                                                                                                                                                          \
-        u##bit volatile tmp = (u##bit volatile)value;                                                                                                          \
-        CpuSet((void *)&tmp, dest, CPUSET_##bit##BIT | CPUSET_SRC_FIXED | ((size) / (bit / 8) & 0x1FFFFF));                                                    \
+#define CPU_FILL(value, dest, size, bit) \
+    { \
+        u##bit volatile tmp = (u##bit volatile)value; \
+        CpuSet((void *)&tmp, dest, CPUSET_##bit##BIT | CPUSET_SRC_FIXED | ((size) / (bit / 8) & CPUSET_COUNT_MASK)); \
     }
 
 #define CpuFill16(value, dest, size) CPU_FILL(value, dest, size, 16)
 #define CpuFill32(value, dest, size) CPU_FILL(value, dest, size, 32)
 
-#define CPU_COPY(src, dest, size, bit) CpuSet(src, dest, CPUSET_##bit##BIT | ((size) / (bit / 8) & 0x1FFFFF))
+#define CPU_COPY(src, dest, size, bit) CpuSet(src, dest, CPUSET_##bit##BIT | ((size) / (bit / 8) & CPUSET_COUNT_MASK))
 
 #define CpuCopy16(src, dest, size) CPU_COPY(src, dest, size, 16)
 #define CpuCopy32(src, dest, size) CPU_COPY(src, dest, size, 32)

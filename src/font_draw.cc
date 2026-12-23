@@ -159,7 +159,7 @@ void Clear2DGfxBuffer(u32 size, void *buffer, u32 color)
 
     u32 fill_color = color_word;
     CpuFastSet(&fill_color, buffer,
-        CPUSET_SRC_FIXED | ((temporary >> 2) & 0x1FFFFF));
+        CPUSET_SRC_FIXED | ((temporary >> 2) & CPUSET_COUNT_MASK));
 }
 
 void Clear2DGfxBufferRect(u32 size, void *buffer, u32 x, u32 y, u32 rect_width,
@@ -176,7 +176,7 @@ void Clear2DGfxBufferRect(u32 size, void *buffer, u32 x, u32 y, u32 rect_width,
         u32 byte_count = width * (height << 5);
         fill_color = color_word;
         CpuFastSet(&fill_color, buffer,
-            CPUSET_SRC_FIXED | ((byte_count >> 2) & 0x1FFFFF));
+            CPUSET_SRC_FIXED | ((byte_count >> 2) & CPUSET_COUNT_MASK));
     }
     // The native early limits are tile counts; subsequent clipping and
     // alignment tests use pixel coordinates.
@@ -196,7 +196,7 @@ void Clear2DGfxBufferRect(u32 size, void *buffer, u32 x, u32 y, u32 rect_width,
             {
                 fill_color = color_word;
                 CpuFastSet(&fill_color, destination,
-                    CPUSET_SRC_FIXED | (((((rect_width >> 3) << 5) >> 2)) & 0x1FFFFF));
+                    CPUSET_SRC_FIXED | (((((rect_width >> 3) << 5) >> 2)) & CPUSET_COUNT_MASK));
                 destination += width * 32;
             } while (--rect_height != 0);
         }
@@ -302,7 +302,7 @@ void Copy2DGfxBuffer(u32 size, void *destination, void const *source)
 
     word_count <<= 5;
     word_count >>= 2;
-    word_count &= 0x1FFFFF;
+    word_count &= CPUSET_COUNT_MASK;
     CpuFastSet(source, destination, word_count);
 }
 

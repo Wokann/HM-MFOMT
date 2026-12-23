@@ -1,7 +1,7 @@
 #include "interrupt_table.h"
 
-u16 gInterruptNestingMasks[16];
-InterruptHandler gInterruptHandlers[16];
+u16 gInterruptNestingMasks[IRQ_TABLE_CAPACITY];
+InterruptHandler gInterruptHandlers[IRQ_TABLE_CAPACITY];
 
 static inline void * GetInterruptTableEntry(void * table, u32 index, ptrdiff_t entry_size)
 {

@@ -250,8 +250,12 @@ static u32 (* const OBJ_VRAM_TILES)[TILE_SIZE_4BPP / sizeof(u32)] =
 #define WIN_ALL (WIN_BG0 | WIN_BG1 | WIN_BG2 | WIN_BG3 | WIN_OBJ | WIN_COLOR_EFFECT)
 
 // DISPSTAT
+#define DISPSTAT_VBLANK (1 << 0)
 #define DISPSTAT_HBLANK (1 << 1)
+#define DISPSTAT_VCOUNT (1 << 2)
 #define DISPSTAT_VBLANK_INTR (1 << 3)
+#define DISPSTAT_HBLANK_INTR (1 << 4)
+#define DISPSTAT_VCOUNT_INTR (1 << 5)
 
 // BGCNT
 #define BGCNT_PRIORITY(n) (n)
@@ -296,8 +300,17 @@ static u32 (* const OBJ_VRAM_TILES)[TILE_SIZE_4BPP / sizeof(u32)] =
 
 // IE / IF
 #define INTR_FLAG_VBLANK (1 << 0)
+#define INTR_FLAG_HBLANK (1 << 1)
 #define INTR_FLAG_VCOUNT (1 << 2)
+#define INTR_FLAG_TIMER_0 (1 << 3)
+#define INTR_FLAG_TIMER_1 (1 << 4)
+#define INTR_FLAG_TIMER_2 (1 << 5)
+#define INTR_FLAG_TIMER_3 (1 << 6)
 #define INTR_FLAG_SERIAL (1 << 7)
+#define INTR_FLAG_DMA_0 (1 << 8)
+#define INTR_FLAG_DMA_1 (1 << 9)
+#define INTR_FLAG_DMA_2 (1 << 10)
+#define INTR_FLAG_DMA_3 (1 << 11)
 #define INTR_FLAG_KEYPAD (1 << 12)
 #define INTR_FLAG_GAMEPAK (1 << 13)
 
