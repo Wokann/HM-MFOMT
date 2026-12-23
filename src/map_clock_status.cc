@@ -190,9 +190,9 @@ static inline void WriteCalendarTens(MapClockStatusHudData * state, u32 index, i
 
 static inline void WriteCalendarWeekday(MapClockStatusHudData * state, u32 weekday)
 {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     state->time_tiles.SetTile(MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE, GetMapClockStatusGlyph(weekday + CLOCK_WEEKDAYS));
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     u32 tiles[3];
     switch (weekday) {
     default:
@@ -218,11 +218,11 @@ static inline void WriteCalendarHour(MapClockStatusHudData * state, u32 hour)
     if (hour <= 11)
         meridiem = CLOCK_HOUR_LABEL;
     state->date_tiles.SetTile(4, GetMapClockStatusGlyph(meridiem));
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     u32 display_hour = hour;
     if (display_hour > 11)
         display_hour -= 12;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     u32 display_hour = 12;
     if (hour != 12) {
         display_hour = hour;

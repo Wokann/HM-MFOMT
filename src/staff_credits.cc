@@ -18,9 +18,9 @@ StaffCreditsCore::StaffCreditsCore()
       music_player_0(0), music_player_1(1)
 {
     text_buffer.Clear();
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     picture_scroll_y = static_cast<u16>(-112);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     picture_scroll_y = 256;
 #endif
     text_scroll_y = 0;
@@ -74,9 +74,9 @@ SceneTransitionOwner StaffCreditsCore::Run()
             text_scroll_y = phase_counter >> 16;
             if (previous_text_row_y != (text_scroll_y & 0xFFF0))
                 DrawStaffCreditsText(this);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
             if (text_row_index > 148) {
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             if (text_row_index > 138) {
 #endif
                 picture_scroll_q16 = static_cast<u32>(picture_scroll_y) << 16;
@@ -91,9 +91,9 @@ SceneTransitionOwner StaffCreditsCore::Run()
                 DrawStaffCreditsText(this);
             picture_scroll_q16 += 0x8000;
             picture_scroll_y = picture_scroll_q16 >> 16;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
             if (picture_scroll_y == 0) {
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             if (picture_scroll_y == 512) {
 #endif
                 phase_counter = 300;
@@ -173,9 +173,9 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[3][BG_CHAR_SIZE - TILE_SIZE_4BPP], TILE_SIZE_4BPP);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[29], BG_SCREEN_SIZE);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[25], BG_SCREEN_SIZE);
 #endif
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
@@ -183,9 +183,9 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
     {
         u16 & control = GetHardwareDisplayState(state_slot)->registers.control.dispcnt;
         u16 & value = work.display_value;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON;
 #endif
         control = value;
@@ -194,9 +194,9 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
     {
         u16 & control = GetHardwareDisplayState(state_slot)->registers.background_control[2];
         u16 & value = work.display_value;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         value = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         value = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(25) | BGCNT_SIZE(2);
 #endif
         control = value;
@@ -211,9 +211,9 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 
     Unpack(gSharedSceneBackgroundTiles, BG_CHAR_BLOCKS[2]);
     CopyHardwareDma3(gSharedSceneBackgroundPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     Unpack(gSharedSceneBackgroundLayer1Tilemap, BG_SCREEN_BLOCKS[29]);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     Unpack(gSharedSceneBackgroundLayer0Tilemap, BG_SCREEN_BLOCKS[25]);
 #endif
     volatile u16 * const bg_palette = BG_PLTT_BANKS[0];

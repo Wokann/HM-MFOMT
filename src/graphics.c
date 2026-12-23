@@ -198,7 +198,7 @@ const u16 gIntroSceneStartupPaletteBanks[] = INCBIN_U16("graphics/others/intro_s
 const u8 gSharedSceneBackgroundTiles[] = INCBIN_U8("graphics/others/intro_credits_background/credits_background_tiles.4bpp.lz");
 const u16 gSharedSceneBackgroundPalette[] = INCBIN_U16("graphics/others/intro_credits_background/credits_background_tiles.gbapal");
 const u8 gSharedSceneBackgroundLayer1Tilemap[] = INCBIN_U8("graphics/others/intro_credits_background/credits_background_layer_1.map.lz");
-#if !defined(REGION_JP)
+#if !defined(LANGUAGE_JP)
 const u8 gSharedSceneBackgroundLayer0Tilemap[] = INCBIN_U8("graphics/others/intro_credits_background/credits_background_layer_0.map.lz");
 #endif
 
@@ -533,7 +533,7 @@ const u16 gTownMapTownCottageWinterTilemap[] = INCBIN_U16("graphics/others/town_
 
 const u8 gMapClockStatusGlyphTiles[] = INCBIN_U8(
     "graphics/others/clock_font/clock_status_glyphs.4bpp"
-#if defined(REGION_US)
+#if defined(LANGUAGE_US)
     , "graphics/others/clock_font/tail.bin"
 #endif
 );
