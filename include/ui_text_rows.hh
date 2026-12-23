@@ -113,7 +113,6 @@ enum { MENU_TEXT_SHAPE = ST_OAM_SQUARE, MENU_TEXT_SIZE = ST_OAM_SIZE_1, MENU_TEX
 enum { MENU_TEXT_SHAPE = ST_OAM_V_RECTANGLE, MENU_TEXT_SIZE = ST_OAM_SIZE_0, MENU_TEXT_TILE_WIDTH = 1 };
 #endif
 
-
 // Dialogue output owns three rows of seven glyph buffers.
 struct UiTextRowEntry
 {

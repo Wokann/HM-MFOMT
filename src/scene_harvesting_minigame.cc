@@ -17,7 +17,6 @@
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
 
-
 extern HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder;
 
 HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvestingSetup const & setup)

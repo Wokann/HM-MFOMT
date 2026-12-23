@@ -92,7 +92,6 @@ GameScene::GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & 
     controller->script_engine.SetScene(this);
 }
 
-
 #if defined(REGION_US)
 GameScene::GameScene(GameStateSaveImage * image)
 {
@@ -1883,8 +1882,6 @@ i32 GameScene::GetContestAnimalIndex(i32 animal_kind)
     }
     return result;
 }
-
-
 
 void GameScene::OpenDoor(i32 door_index)
 {

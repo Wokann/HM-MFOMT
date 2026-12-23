@@ -22,7 +22,6 @@ struct GameEventVariableList {
     u16 values[3];
 };
 
-
 enum RingIndex {
     RING_ANNIVERSARY,
     RING_TEN_MILLION_STEPS,

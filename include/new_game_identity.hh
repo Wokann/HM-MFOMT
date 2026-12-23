@@ -1,7 +1,6 @@
 #ifndef NEW_GAME_IDENTITY_HH
 #define NEW_GAME_IDENTITY_HH
 
-
 // Values and captions occupy two tile rows per field.
 #define NEW_GAME_IDENTITY_FIELD_COUNT 4
 #define NEW_GAME_IDENTITY_TILE_HEIGHT 2
@@ -23,7 +22,6 @@
 typedef UiTextTileBuffer<NEW_GAME_IDENTITY_VALUE_WIDTH, NEW_GAME_IDENTITY_TILE_HEIGHT> NewGameIdentityValueBuffer;
 typedef UiTextTileBuffer<NEW_GAME_IDENTITY_LABEL_WIDTH, NEW_GAME_IDENTITY_TILE_HEIGHT> NewGameIdentityLabelBuffer;
 
-
 // Physical field order: player name, birthday, farm name, dog name. Native
 // construction bounds each byte string to 15 bytes plus its terminator;
 // InitializeNewGameIdentityScreen renders these four values in this order.
@@ -33,7 +31,6 @@ enum NewGameIdentityField {
     NEW_GAME_IDENTITY_FARM_NAME,
     NEW_GAME_IDENTITY_DOG_NAME,
 };
-
 
 #pragma interface "new_game_identity.hh"
 struct NewGameIdentityCore;
@@ -72,7 +69,6 @@ struct NewGameIdentityCore : HardwareContext {
     u8 confirmed;
     u8 unk_1A77;
 };
-
 
 EXTERN_C
 

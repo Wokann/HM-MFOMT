@@ -69,7 +69,6 @@ struct ALIGN(4) WeddingDate
     u32 GetYear() const { return EncodedGameYear(encoded_year).GetYear(); }
 };
 
-
 // Saved at GameStateSaveImage +0x1CE4. The character-ID resolver independently
 // verifies these named members; construction order follows physical storage.
 struct GameStateSaveImage;

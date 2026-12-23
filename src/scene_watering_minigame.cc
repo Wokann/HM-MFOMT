@@ -17,7 +17,6 @@
 #include "hardware_context.hh"
 #include "thumb_register_scope.h"
 
-
 enum WateringMinigamePhase {
     WATERING_INSTRUCTIONS = 0,
     WATERING_TARGET_SCORE = 1,

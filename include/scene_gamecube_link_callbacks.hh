@@ -1,7 +1,6 @@
 #ifndef SCENE_GAMECUBE_LINK_CALLBACKS_HH
 #define SCENE_GAMECUBE_LINK_CALLBACKS_HH
 
-
 #include "scene_gamecube_link.hh"
 
 #pragma interface "scene_gamecube_link_callbacks.hh"
@@ -11,8 +10,6 @@ inline JoyBusLinkProtocol::JoyBusLinkProtocol()
     InitializeJoyBusContext(&context);
     SetMode(0);
 }
-
-
 
 inline void GameCubeLinkUiCore::SetPhase(u32 next)
 {
@@ -153,6 +150,5 @@ inline u32 GameCubeLinkUiCore::GetHeldKeys()
 {
     return ::GetHardwareHeldKeys(&this->state);
 }
-
 
 #endif // SCENE_GAMECUBE_LINK_CALLBACKS_HH

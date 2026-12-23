@@ -566,7 +566,6 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
         return InsertSheep(new_sheep);
     }
 
-
     return -1;
 }
 

@@ -16,7 +16,6 @@
 #include "hardware_dma_queue.hh"
 #include "hardware_dma.hh"
 
-
 extern HarvestSpriteInstructionPortraitOrder const gAnimalCareInstructionPortraitOrder;
 
 HarvestSpriteAnimalCareCore::HarvestSpriteAnimalCareCore(HarvestSpriteAnimalCareSetup const & setup)
