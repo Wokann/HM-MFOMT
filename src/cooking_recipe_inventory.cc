@@ -25,7 +25,7 @@ void CookingRecipeInventory::CopyRecipe(CookingRecipeRecord * output, u32 index)
     output->recipe_id = source.recipe_id;
     output->utensil_mask = source.utensil_mask;
     output->learned = source.learned;
-    for (int ingredient = 0; ingredient < 8; ++ingredient)
+    for (int ingredient = 0; ingredient < COOKING_INGREDIENT_SLOTS; ++ingredient)
         output->ingredients[ingredient] = source.ingredients[ingredient];
 }
 
@@ -36,7 +36,7 @@ void CookingRecipeInventory::LearnRecipe(CookingRecipeRecord const * recipe)
         if (stored->recipe_id == recipe->recipe_id) {
             stored->learned = true;
             stored->utensil_mask = recipe->utensil_mask;
-            for (int ingredient = 0; ingredient < 8; ++ingredient)
+            for (int ingredient = 0; ingredient < COOKING_INGREDIENT_SLOTS; ++ingredient)
                 stored->ingredients[ingredient] = recipe->ingredients[ingredient];
             if (CountLearnedRecipes() == record_count)
                 MarkAllRecipesLearned();

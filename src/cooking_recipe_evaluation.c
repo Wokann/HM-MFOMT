@@ -1,9 +1,4 @@
 #include "cooking_recipe.hh"
-#include "constants/food.h"
-
-#define INGREDIENT_COUNT ((i32)ARRAY_COUNT(((CookingRecipeRecord const *)0)->ingredients))
-#define UTENSIL_COUNT 12
-#define INGREDIENT_GRADE_SPAN 5
 
 static inline i16 CountRemainingIngredients(u16 const * ingredients)
 {
@@ -11,7 +6,7 @@ static inline i16 CountRemainingIngredients(u16 const * ingredients)
     i32 slot;
     u16 const * ingredient = ingredients;
 
-    for (slot = 0; slot < INGREDIENT_COUNT; ++slot)
+    for (slot = 0; slot < COOKING_INGREDIENT_SLOTS; ++slot)
     {
         if (*ingredient != 0)
         {
@@ -26,7 +21,7 @@ static inline i16 CountRemainingIngredients(u16 const * ingredients)
 
 CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe)
 {
-    u16 ingredients[INGREDIENT_COUNT];
+    u16 ingredients[COOKING_INGREDIENT_SLOTS];
     CookingRecipeEvaluation result;
     CookingRecipeDefinition const * definition = gCookingRecipeDefinitions;
     u16 const * recipe_ingredients;
@@ -52,7 +47,7 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
         // Each rule consumes its own copy of the selected ingredients.
         {
             i32 slot;
-            for (slot = 0; slot < INGREDIENT_COUNT; ++slot)
+            for (slot = 0; slot < COOKING_INGREDIENT_SLOTS; ++slot)
                 ingredients[slot] = recipe_ingredients[slot];
         }
 
@@ -70,7 +65,7 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
         {
             i32 index;
 
-            for (index = 0; index < UTENSIL_COUNT; ++index)
+            for (index = 0; index < COOKING_UTENSIL_BITS; ++index)
             {
                 mask = (1u << index) & definition->utensil_requirements;
                 if (mask != 0)
@@ -112,9 +107,10 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
             {
             case COOKING_INGREDIENT_ANY_EGG: {
                 i32 slot;
-                for (slot = 0; slot < INGREDIENT_COUNT; ++slot)
+                for (slot = 0; slot < COOKING_INGREDIENT_SLOTS; ++slot)
                 {
-                    if ((u16)(ingredients[slot] - (ITEM_FOOD_REGULAR_QUALITY_EGG + 1)) <= INGREDIENT_GRADE_SPAN)
+                    if ((u16)(ingredients[slot] - (ITEM_FOOD_REGULAR_QUALITY_EGG + 1))
+                        <= ITEM_FOOD_X_EGG - ITEM_FOOD_REGULAR_QUALITY_EGG)
                     {
                         matched_slot = slot;
                         break;
@@ -124,9 +120,10 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
             }
             case COOKING_INGREDIENT_ANY_MILK: {
                 i32 slot;
-                for (slot = 0; slot < INGREDIENT_COUNT; ++slot)
+                for (slot = 0; slot < COOKING_INGREDIENT_SLOTS; ++slot)
                 {
-                    if ((u16)(ingredients[slot] - (ITEM_FOOD_MILK_S + 1)) <= INGREDIENT_GRADE_SPAN)
+                    if ((u16)(ingredients[slot] - (ITEM_FOOD_MILK_S + 1))
+                        <= ITEM_FOOD_MILK_X - ITEM_FOOD_MILK_S)
                     {
                         matched_slot = slot;
                         break;
@@ -136,9 +133,10 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
             }
             case COOKING_INGREDIENT_ANY_CHEESE: {
                 i32 slot;
-                for (slot = 0; slot < INGREDIENT_COUNT; ++slot)
+                for (slot = 0; slot < COOKING_INGREDIENT_SLOTS; ++slot)
                 {
-                    if ((u16)(ingredients[slot] - (ITEM_FOOD_CHEESE_S + 1)) <= INGREDIENT_GRADE_SPAN)
+                    if ((u16)(ingredients[slot] - (ITEM_FOOD_CHEESE_S + 1))
+                        <= ITEM_FOOD_CHEESE_X - ITEM_FOOD_CHEESE_S)
                     {
                         matched_slot = slot;
                         break;
@@ -148,9 +146,10 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
             }
             case COOKING_INGREDIENT_ANY_MAYONNAISE: {
                 i32 slot;
-                for (slot = 0; slot < INGREDIENT_COUNT; ++slot)
+                for (slot = 0; slot < COOKING_INGREDIENT_SLOTS; ++slot)
                 {
-                    if ((u16)(ingredients[slot] - (ITEM_FOOD_MAYONNAISE_S + 1)) <= INGREDIENT_GRADE_SPAN)
+                    if ((u16)(ingredients[slot] - (ITEM_FOOD_MAYONNAISE_S + 1))
+                        <= ITEM_FOOD_MAYONNAISE_X - ITEM_FOOD_MAYONNAISE_S)
                     {
                         matched_slot = slot;
                         break;
@@ -176,7 +175,7 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
                     }
                     ++ingredient;
                     ++slot;
-                } while (slot < INGREDIENT_COUNT);
+                } while (slot < COOKING_INGREDIENT_SLOTS);
                 break;
             }
             }
@@ -202,7 +201,7 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
             {
                 i32 bonus_slot;
 
-                for (bonus_slot = 0; bonus_slot < INGREDIENT_COUNT; ++bonus_slot)
+                for (bonus_slot = 0; bonus_slot < COOKING_INGREDIENT_SLOTS; ++bonus_slot)
                 {
                     ingredient = &ingredients[bonus_slot];
                     if (*ingredient == ingredient_bonus->key)

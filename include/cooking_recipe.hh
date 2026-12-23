@@ -7,6 +7,14 @@
 #include "item.hh"
 #endif
 
+enum {
+    COOKING_INGREDIENT_SLOTS = 8,
+    COOKING_SEASONING_FIRST_BIT = 7,
+    COOKING_SEASONING_COUNT = 5,
+    COOKING_UTENSIL_BITS = COOKING_SEASONING_FIRST_BIT + COOKING_SEASONING_COUNT,
+    COOKING_ARTICLE_BASE = ITEM_FOOD_NONE + 1,
+};
+
 enum CookingUtensilMask
 {
     COOKING_UTENSIL_KNIFE         = 0x001,
@@ -16,7 +24,14 @@ enum CookingUtensilMask
     COOKING_UTENSIL_WHISK         = 0x010,
     COOKING_UTENSIL_ROLLING_PIN   = 0x020,
     COOKING_UTENSIL_OVEN          = 0x040,
-    COOKING_UTENSIL_SEASONING_SET = 0xF80,
+    COOKING_UTENSIL_SUGAR         = 0x080,
+    COOKING_UTENSIL_SALT          = 0x100,
+    COOKING_UTENSIL_VINEGAR       = 0x200,
+    COOKING_UTENSIL_SOY_SAUCE     = 0x400,
+    COOKING_UTENSIL_MISO          = 0x800,
+    COOKING_UTENSIL_SEASONING_SET = COOKING_UTENSIL_SUGAR | COOKING_UTENSIL_SALT
+                                  | COOKING_UTENSIL_VINEGAR | COOKING_UTENSIL_SOY_SAUCE
+                                  | COOKING_UTENSIL_MISO,
 };
 
 // This recipe flag requires exactly one of the frying pan and the oven.
@@ -32,9 +47,8 @@ enum CookingUtensilMask
 #define COOKING_INGREDIENT_ITEM_MASK      0x0FFF
 #define COOKING_INGREDIENT_OR_NEXT        0x8000
 
-// Saved at GameStateSaveImage +0x2250. The low twelve bits select utensils;
-// bit twelve records that this recipe has been learned. The remaining three
-// bits are unknown and must survive construction, copying and updates.
+// Bits 0..11 select utensils. Bit 12 records that this recipe has been learned.
+// Preserve the other three bits when updating the record.
 typedef struct CookingRecipeRecord
 {
 #ifdef __cplusplus
@@ -42,8 +56,8 @@ typedef struct CookingRecipeRecord
 #endif
 
     u16 recipe_id; // One-based food/article result ID, not an ItemFoodId.
-    u16 ingredients[8];
-    u32 utensil_mask : 12;
+    u16 ingredients[COOKING_INGREDIENT_SLOTS];
+    u32 utensil_mask : COOKING_UTENSIL_BITS;
     u32 learned : 1;
     u32 : 3;
 } CookingRecipeRecord;
@@ -61,7 +75,7 @@ inline CookingRecipeRecord::CookingRecipeRecord()
 // CookingRecipeRecord: only its first eight bytes have identified fields.
 typedef struct CookingRecipeEvaluation
 {
-    u16 recipe_id; // One-based food result; zero means no matching recipe.
+    u16 recipe_id; // Food or article code; zero means no matching recipe.
     i16 stamina_bonus;
     i16 fatigue_bonus;
     u16 utensil_mask;
