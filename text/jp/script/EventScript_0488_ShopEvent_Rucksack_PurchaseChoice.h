@@ -14,7 +14,7 @@ const char gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy[] =
 const char gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks[] =
     "ありがとうございました。{Press}";
 
-const char gText_ShopEvent_Rucksack_PurchaseChoice_AreYouSureNow[] =
+const char gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation[] =
     "あれ…　いいの？{Press}";
 
 const char gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForSmallRucksack[] =
@@ -25,7 +25,7 @@ const char gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForSmallRucks
 const char gText_ShopEvent_Rucksack_PurchaseChoice_LargeRucksackPrice[] =
     "大きいリュックは５０００Ｇ。";
 
-const char gText_ShopEvent_Rucksack_PurchaseChoice_ReallyAreYouSure[] =
+const char gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation_2[] =
     "あれ…いいの？{Press}";
 
 const char gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForLargeRucksack[] =

@@ -14,7 +14,7 @@ const char gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy[] =
 const char gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks[] =
     "Thanks very much.{Press}";
 
-const char gText_ShopEvent_Rucksack_PurchaseChoice_AreYouSureNow[] =
+const char gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation[] =
     "Are you sure now?{Press}";
 
 const char gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForSmallRucksack[] =
@@ -25,7 +25,7 @@ const char gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForSmallRucks
 const char gText_ShopEvent_Rucksack_PurchaseChoice_LargeRucksackPrice[] =
     "Large Rucksacks are 5,000G.";
 
-const char gText_ShopEvent_Rucksack_PurchaseChoice_ReallyAreYouSure[] =
+const char gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation_2[] =
     "Really? Are you sure?{Press}";
 
 const char gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForLargeRucksack[] =

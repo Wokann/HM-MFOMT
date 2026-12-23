@@ -1259,16 +1259,16 @@ script_symbols
     EventScript_0114_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch
     {
         gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_WhereAreYouGoingTheFireworks,
-        gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_ZackBlocksExitBeforeFrisbeeTournament,
-        gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_FrisbeeTournamentConcludesAndReturnsPlayerToWork,
+        gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_ZackBlocksExitBeforeBeachDayFestival,
+        gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_BeachDayFestivalConcludesAndReturnsPlayerToWork,
     },
 
     // Script ID: 0115
     EventScript_0115_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup
     {
         gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_RickBlocksExitBeforeFireworksFestival,
-        gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_ZackBlocksExitBeforeFrisbeeTournament,
-        gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_FrisbeeTournamentConcludesAndReturnsPlayerToWork,
+        gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_ZackBlocksExitBeforeBeachDayFestival,
+        gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_BeachDayFestivalConcludesAndReturnsPlayerToWork,
     },
 
     // Script ID: 0116
@@ -4398,7 +4398,7 @@ script_symbols
     // Script ID: 0482
     EventScript_0482_ShopEvent_Supermarket_CurryPowderPurchase
     {
-        gText_ShopEvent_Supermarket_CurryPowderPurchase_WelcomeCurryPowderIs100GEach,
+        gText_ShopEvent_Supermarket_CurryPowderPurchase_CurryPowderPriceAndQuantityPrompt,
         gText_ShopEvent_Supermarket_CurryPowderPurchase_TooBadButYourHandsAre,
         gText_ShopEvent_Supermarket_CurryPowderPurchase_TooBadButYouDontHave,
     },
@@ -4454,10 +4454,10 @@ script_symbols
         gText_ShopEvent_Rucksack_PurchaseChoice_Buy,
         gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy,
         gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks,
-        gText_ShopEvent_Rucksack_PurchaseChoice_AreYouSureNow,
+        gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation,
         gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForSmallRucksack,
         gText_ShopEvent_Rucksack_PurchaseChoice_LargeRucksackPrice,
-        gText_ShopEvent_Rucksack_PurchaseChoice_ReallyAreYouSure,
+        gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation_2,
         gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForLargeRucksack,
         gText_ShopEvent_Rucksack_PurchaseChoice_WereAllOutOfRucksacks,
     },
@@ -4491,7 +4491,7 @@ script_symbols
         gText_ShopEvent_Clinic_ExaminationChoice_NoThanks,
         gText_ShopEvent_Clinic_ExaminationChoice_ImGoingToBeginTheExamination,
         gText_ShopEvent_Clinic_ExaminationChoice_HmmCouldItBeNoVery,
-        gText_ShopEvent_Clinic_ExaminationChoice_OkayTheExamIsOverHeres,
+        gText_ShopEvent_Clinic_ExaminationChoice_OKTheExamIsOverHeres,
         gText_ShopEvent_Clinic_ExaminationChoice_TheBabyMightComeVerySoon,
         gText_ShopEvent_Clinic_ExaminationChoice_PregnancyExaminationResult,
         gText_ShopEvent_Clinic_ExaminationChoice_ShesStartingToShowButIt,
@@ -4599,7 +4599,7 @@ script_symbols
         gText_ShopEvent_Blacksmith_OrderCounter_CompletedAccessoryHeldUntilHandsHaveSpace,
         gText_ShopEvent_Blacksmith_OrderCounter_WhatWouldYouLikeTodayI,
         #if defined(REGION_US)
-            gText_ShopEvent_Blacksmith_OrderCounter_Counters,
+            gText_ShopEvent_Blacksmith_OrderCounter_Counter_2,
         #endif
     },
 
@@ -4927,7 +4927,7 @@ script_symbols
     {
         script_local_type(var_2, Bool),
         gText_TV_EntertainmentChannel_SilentPause,
-        gText_TV_EntertainmentChannel_LateNightNoProgramSeparator,
+        gText_TV_EntertainmentChannel_LateNightOffAirDashPattern,
         gText_TV_EntertainmentChannel_PlayerScoreHeading,
         gText_TV_EntertainmentChannel_Plus1,
         gText_TV_EntertainmentChannel_Minus1,

@@ -18,7 +18,7 @@ void EventScript_0482_ShopEvent_Supermarket_CurryPowderPurchase(void)
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        ShowTalkMessage(gText_ShopEvent_Supermarket_CurryPowderPurchase_WelcomeCurryPowderIs100GEach);
+        ShowTalkMessage(gText_ShopEvent_Supermarket_CurryPowderPurchase_CurryPowderPriceAndQuantityPrompt);
         if (GetMoney() >= 50)
         {
             if (CanStoreFood(ITEM_FOOD_CURRY_POWDER) == TRUE)

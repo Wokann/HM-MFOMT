@@ -21,7 +21,7 @@ const char gText_ShopEvent_Clinic_ExaminationChoice_HmmCouldItBeNoVery[] =
     "...Could it be?....No...{Press}\r\n"
     "...Very interesting...{Press}\p";
 
-const char gText_ShopEvent_Clinic_ExaminationChoice_OkayTheExamIsOverHeres[] =
+const char gText_ShopEvent_Clinic_ExaminationChoice_OKTheExamIsOverHeres[] =
     "Okay, the exam is over!\r\n"
     "Here's the news.{Press}\p";
 

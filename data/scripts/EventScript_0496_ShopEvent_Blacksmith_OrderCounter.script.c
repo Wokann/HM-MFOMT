@@ -324,7 +324,7 @@ void EventScript_0496_ShopEvent_Blacksmith_OrderCounter(void)
 #if defined(REGION_JP)
             ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter);
 #elif defined(REGION_US)
-            ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counters);
+            ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter_2);
 #endif
         }
     }
@@ -334,7 +334,7 @@ void EventScript_0496_ShopEvent_Blacksmith_OrderCounter(void)
 #if defined(REGION_JP)
         ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter);
 #elif defined(REGION_US)
-        ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counters);
+        ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter_2);
 #endif
     }
     CloseTalkWindow();

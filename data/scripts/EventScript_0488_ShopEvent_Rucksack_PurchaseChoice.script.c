@@ -42,7 +42,7 @@ void EventScript_0488_ShopEvent_Rucksack_PurchaseChoice(void)
                         break;
                     case PROMPT_CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                        ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_AreYouSureNow);
+                        ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation);
                         break;
                 }
             }
@@ -78,7 +78,7 @@ void EventScript_0488_ShopEvent_Rucksack_PurchaseChoice(void)
                             break;
                         case PROMPT_CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                            ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_ReallyAreYouSure);
+                            ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation_2);
                             break;
                     }
                 }

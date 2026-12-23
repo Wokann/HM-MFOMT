@@ -1,4 +1,4 @@
-const char gText_ShopEvent_Supermarket_CurryPowderPurchase_WelcomeCurryPowderIs100GEach[] =
+const char gText_ShopEvent_Supermarket_CurryPowderPurchase_CurryPowderPriceAndQuantityPrompt[] =
     "Welcome!\r\n"
     "Curry Powder is 100G each.\r\n"
     "How many do you want?{Press}\p";

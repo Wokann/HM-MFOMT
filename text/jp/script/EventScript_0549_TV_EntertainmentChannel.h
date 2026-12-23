@@ -3,7 +3,7 @@ const char gText_TV_EntertainmentChannel_SilentPause[] =
     "……………………………………\r\n"
     "……………………………………{Press}";
 
-const char gText_TV_EntertainmentChannel_LateNightNoProgramSeparator[] =
+const char gText_TV_EntertainmentChannel_LateNightOffAirDashPattern[] =
     "－－－－－－－－－－－－－－\r\n"
     "－－－－－－－－－－－－－－\r\n"
     "－－－－－－－－－－－－－－{Press}";

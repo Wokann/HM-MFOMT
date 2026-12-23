@@ -56,7 +56,7 @@ void EventScript_0492_ShopEvent_Clinic_ExaminationChoice(void)
                         }
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-                        ShowTalkMessage(gText_ShopEvent_Clinic_ExaminationChoice_OkayTheExamIsOverHeres);
+                        ShowTalkMessage(gText_ShopEvent_Clinic_ExaminationChoice_OKTheExamIsOverHeres);
                         if (VarGet(VAR_KAI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_CLIFF_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_DOCTOR_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GRAY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAPPA_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_WON_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GOURMET_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                         {
                             if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_BIRTH_IMMINENT_START)

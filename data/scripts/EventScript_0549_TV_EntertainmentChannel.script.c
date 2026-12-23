@@ -25,7 +25,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
             if (VarGet(VAR_HOUR) < 6)
             {
                 SetTelevisionProgram(TELEVISION_PROGRAM_LATE_NIGHT);
-                var_1 = ShowTelevisionMessage(gText_TV_EntertainmentChannel_LateNightNoProgramSeparator);
+                var_1 = ShowTelevisionMessage(gText_TV_EntertainmentChannel_LateNightOffAirDashPattern);
             }
             else
             {

@@ -79,7 +79,7 @@ void EventScript_0114_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                         OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
                                         SetTalkNameplateCharacter(ENTITY_ZACK);
-                                        ShowTalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_ZackBlocksExitBeforeFrisbeeTournament);
+                                        ShowTalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_ZackBlocksExitBeforeBeachDayFestival);
                                         CloseTalkWindow();
                                         var_5 = 0;
                                     }
@@ -96,7 +96,7 @@ void EventScript_0114_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                             AddNpcFriendship(ENTITY_ZACK, 20);
                                         }
                                         OpenTalkWindow();
-                                        ShowTalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_FrisbeeTournamentConcludesAndReturnsPlayerToWork);
+                                        ShowTalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_BeachDayFestivalConcludesAndReturnsPlayerToWork);
                                         CloseTalkWindow();
                                         DisableScriptedNpcControl();
                                         VarSet(VAR_FRISBEE_TOURNAMENT_SESSION_STATE, FESTIVAL_PHASE_ADVANCED);
