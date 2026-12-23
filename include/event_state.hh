@@ -387,9 +387,9 @@ struct GameEventState {
     u32 spring_horse_race_phase : 2;
     u32 spring_horse_race_result : 1;
     u32 cooking_festival_invitation_event_state : 2;
-    u32 cooking_festival_phase : 2;
+    u32 cooking_festival_opening_phase : 2;
     u32 cooking_festival_dish_category : 3;
-    u32 cooking_festival_completed : 2;
+    u32 cooking_festival_judging_phase : 2;
     u32 cooking_festival_player_entered : 1;
     u32 cooking_festival_player_dish_rating : 3;
     u32 frisbee_tournament_invitation_event_state : 2;

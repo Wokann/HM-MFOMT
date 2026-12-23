@@ -39,7 +39,7 @@ void EventScript_1210_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
         MoveEntityYTo(ENTITY_ZACK, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_ZACK);
         MoveEntityOffMap(ENTITY_ZACK);
-        VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FALSE);
+        VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
         VarSet(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
     }
     else
@@ -73,7 +73,7 @@ void EventScript_1210_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
                     }
                 }
                 MoveEntityOffMap(ENTITY_FARM_DOG);
-                VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, TRUE);
+                VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_SELECTED);
                 SetContestAnimal(ANIMAL_KIND_DOG, ANIMAL_SLOT_1);
                 SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(212), Y(145), FACING_UP);
                 SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_SMALL_ANIMAL);
@@ -126,7 +126,7 @@ void EventScript_1210_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
                 MoveEntityYTo(ENTITY_ZACK, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_ZACK);
                 MoveEntityOffMap(ENTITY_ZACK);
-                VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FALSE);
+                VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                 VarSet(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
                 break;
         }

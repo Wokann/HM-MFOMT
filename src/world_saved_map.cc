@@ -142,9 +142,9 @@ void GameSceneSavedMap::LoadTilemaps()
             ApplyMapTilePatch(this, gRoseSquareNewYearsEveNoodlesVisual.tile_patch, PLACEMENT_ROSE_SQUARE_WINTER_NEW_YEARS_EVE_NOODLES);
         if (events.harvest_festival_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareHarvestFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_HARVEST_FESTIVAL);
-        if (events.cooking_festival_phase == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_opening_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_COOKING_FESTIVAL);
-        if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_judging_phase == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, PLACEMENT_ROSE_SQUARE_COOKING_FESTIVAL);
         if (events.spring_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, PLACEMENT_ROSE_SQUARE_CONTEST_RECEPTION);
@@ -703,9 +703,9 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
             UnpackFestivalBgTiles(gRoseSquareNewYearsEveNoodlesVisual);
         if (events.harvest_festival_phase == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareHarvestFestivalVisual);
-        if (events.cooking_festival_phase == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_opening_phase == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareCookingFestivalVisual);
-        if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_judging_phase == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareCookingFestivalVisual);
         if (events.spring_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
@@ -1022,9 +1022,9 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
             CopyTimedFestivalPalette(this, index, period, gRoseSquareNewYearsEveNoodlesVisual);
         if (events.harvest_festival_phase == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareHarvestFestivalVisual);
-        if (events.cooking_festival_phase == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_opening_phase == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareCookingFestivalVisual);
-        if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_judging_phase == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareCookingFestivalVisual);
         if (events.spring_horse_race_phase == FESTIVAL_PHASE_INITIAL) {
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);

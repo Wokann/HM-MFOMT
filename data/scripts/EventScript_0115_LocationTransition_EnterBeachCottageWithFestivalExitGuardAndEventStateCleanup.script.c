@@ -105,7 +105,7 @@ void EventScript_0115_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
                 DisableScriptedNpcControl();
                 VarSet(VAR_BEACH_DAY_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                 ClearContestAnimal(ANIMAL_KIND_DOG);
-                VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FALSE);
+                VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                 ClearEntityEventScript(ENTITY_THOMAS);
                 ClearEntityEventScript(ENTITY_JEFF);
                 ClearEntityEventScript(ENTITY_SASHA);

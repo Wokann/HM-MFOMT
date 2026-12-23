@@ -15,7 +15,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
     var_3 = VarGet(VAR_MINUTE);
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_RIGHT)
     {
-        if (VarGet(VAR_COOKING_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
+        if (VarGet(VAR_COOKING_FESTIVAL_OPENING_PHASE) == FESTIVAL_PHASE_INITIAL)
         {
             if (WasNpcSpokenToToday(ENTITY_GOURMET) == FALSE)
             {
@@ -29,7 +29,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
             else
             {
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                VarSet(VAR_COOKING_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
+                VarSet(VAR_COOKING_FESTIVAL_OPENING_PHASE, FESTIVAL_PHASE_ADVANCED);
                 ClearEntityEventScript(ENTITY_THOMAS);
                 ClearEntityEventScript(ENTITY_DOCTOR);
                 ClearEntityEventScript(ENTITY_CARTER);
@@ -55,7 +55,7 @@ void EventScript_0418_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
         }
         else
         {
-            if (VarGet(VAR_COOKING_FESTIVAL_COMPLETED) == FESTIVAL_PHASE_INITIAL)
+            if (VarGet(VAR_COOKING_FESTIVAL_JUDGING_PHASE) == FESTIVAL_PHASE_INITIAL)
             {
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);

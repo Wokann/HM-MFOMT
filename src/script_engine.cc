@@ -4321,12 +4321,12 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.spring_horse_race_result;
     case VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE:
         return engine->save->event_state.cooking_festival_invitation_event_state;
-    case VAR_COOKING_FESTIVAL_PHASE:
-        return engine->save->event_state.cooking_festival_phase;
+    case VAR_COOKING_FESTIVAL_OPENING_PHASE:
+        return engine->save->event_state.cooking_festival_opening_phase;
     case VAR_COOKING_FESTIVAL_DISH_CATEGORY:
         return engine->save->event_state.cooking_festival_dish_category;
-    case VAR_COOKING_FESTIVAL_COMPLETED:
-        return engine->save->event_state.cooking_festival_completed;
+    case VAR_COOKING_FESTIVAL_JUDGING_PHASE:
+        return engine->save->event_state.cooking_festival_judging_phase;
     case VAR_COOKING_FESTIVAL_PLAYER_ENTERED:
         return engine->save->event_state.cooking_festival_player_entered;
     case VAR_COOKING_FESTIVAL_PLAYER_DISH_RATING:
@@ -6208,14 +6208,14 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE:
         save->event_state.cooking_festival_invitation_event_state = value;
         break;
-    case VAR_COOKING_FESTIVAL_PHASE:
-        save->event_state.cooking_festival_phase = value;
+    case VAR_COOKING_FESTIVAL_OPENING_PHASE:
+        save->event_state.cooking_festival_opening_phase = value;
         break;
     case VAR_COOKING_FESTIVAL_DISH_CATEGORY:
         save->event_state.cooking_festival_dish_category = value;
         break;
-    case VAR_COOKING_FESTIVAL_COMPLETED:
-        save->event_state.cooking_festival_completed = value;
+    case VAR_COOKING_FESTIVAL_JUDGING_PHASE:
+        save->event_state.cooking_festival_judging_phase = value;
         break;
     case VAR_COOKING_FESTIVAL_PLAYER_ENTERED:
         save->event_state.cooking_festival_player_entered = value;
@@ -7340,8 +7340,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_SPRING_HORSE_RACE_INVITATION_EVENT_STATE:
     case VAR_SPRING_HORSE_RACE_PHASE:
     case VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE:
-    case VAR_COOKING_FESTIVAL_PHASE:
-    case VAR_COOKING_FESTIVAL_COMPLETED:
+    case VAR_COOKING_FESTIVAL_OPENING_PHASE:
+    case VAR_COOKING_FESTIVAL_JUDGING_PHASE:
     case VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE:
     case VAR_BEACH_DAY_FESTIVAL_PHASE:
     case VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE:

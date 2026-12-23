@@ -49,7 +49,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
             {
                 if (var_0 == SEASON_SPRING && var_1 == DAY_22)
                 {
-                    if (VarGet(VAR_COOKING_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE)
+                    if (VarGet(VAR_COOKING_FESTIVAL_OPENING_PHASE) == FESTIVAL_PHASE_INACTIVE)
                     {
                         if (var_2 >= 6 && var_2 < 10)
                         {
@@ -59,16 +59,16 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                         {
                             if (var_2 >= 10 && var_2 < 12)
                             {
-                                VarSet(VAR_COOKING_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
+                                VarSet(VAR_COOKING_FESTIVAL_OPENING_PHASE, FESTIVAL_PHASE_INITIAL);
                                 JumpToScript(EventScript_1180_FestivalEvent_CookingFestival_Opening);
                             }
                         }
                     }
-                    if (VarGet(VAR_COOKING_FESTIVAL_COMPLETED) == FESTIVAL_PHASE_INACTIVE)
+                    if (VarGet(VAR_COOKING_FESTIVAL_JUDGING_PHASE) == FESTIVAL_PHASE_INACTIVE)
                     {
                         if (var_2 >= 12 && var_2 < 18)
                         {
-                            if (VarGet(VAR_COOKING_FESTIVAL_PHASE) != FESTIVAL_PHASE_ADVANCED)
+                            if (VarGet(VAR_COOKING_FESTIVAL_OPENING_PHASE) != FESTIVAL_PHASE_ADVANCED)
                             {
                                 if (VarGet(VAR_YEAR) <= 5)
                                 {
@@ -93,7 +93,7 @@ void EventScript_0388_LocationTransition_EnterRoseSquareFromTownNorthWithFestiva
                                         break;
                                 }
                             }
-                            VarSet(VAR_COOKING_FESTIVAL_COMPLETED, FESTIVAL_PHASE_INITIAL);
+                            VarSet(VAR_COOKING_FESTIVAL_JUDGING_PHASE, FESTIVAL_PHASE_INITIAL);
                             JumpToScript(EventScript_1194_FestivalEvent_CookingFestival_JudgingSceneSetup);
                         }
                     }

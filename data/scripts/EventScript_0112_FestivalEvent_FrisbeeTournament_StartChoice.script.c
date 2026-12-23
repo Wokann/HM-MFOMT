@@ -33,7 +33,7 @@ void EventScript_0112_FestivalEvent_FrisbeeTournament_StartChoice(void)
                     CloseTalkWindow();
                     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                    if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == TRUE)
+                    if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_SELECTED)
                     {
                         VarSet(VAR_FRISBEE_TOURNAMENT_RESULT, RunFrisbeeGame(FESTIVAL_FRISBEE_MODE_CONTEST));
                         if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_WON)

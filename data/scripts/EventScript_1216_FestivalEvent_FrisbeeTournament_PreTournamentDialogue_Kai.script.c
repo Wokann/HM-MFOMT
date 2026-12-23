@@ -12,7 +12,7 @@ void EventScript_1216_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Kai(
     }
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     OpenTalkWindow();
-    if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FALSE)
+    if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
         SetTalkNameplateCharacter(ENTITY_KAI);

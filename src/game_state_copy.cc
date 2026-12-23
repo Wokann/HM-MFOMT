@@ -395,9 +395,9 @@ GameEventState::GameEventState(GameEventState const & other)
     spring_horse_race_phase = other.spring_horse_race_phase;
     spring_horse_race_result = other.spring_horse_race_result;
     cooking_festival_invitation_event_state = other.cooking_festival_invitation_event_state;
-    cooking_festival_phase = other.cooking_festival_phase;
+    cooking_festival_opening_phase = other.cooking_festival_opening_phase;
     cooking_festival_dish_category = other.cooking_festival_dish_category;
-    cooking_festival_completed = other.cooking_festival_completed;
+    cooking_festival_judging_phase = other.cooking_festival_judging_phase;
     cooking_festival_player_entered = other.cooking_festival_player_entered;
     cooking_festival_player_dish_rating = other.cooking_festival_player_dish_rating;
     frisbee_tournament_invitation_event_state = other.frisbee_tournament_invitation_event_state;

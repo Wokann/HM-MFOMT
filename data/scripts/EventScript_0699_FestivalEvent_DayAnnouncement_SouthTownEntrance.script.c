@@ -57,7 +57,7 @@ void EventScript_0699_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
         }
         else
         {
-            if (VarGet(VAR_COOKING_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_22)
+            if (VarGet(VAR_COOKING_FESTIVAL_OPENING_PHASE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_22)
             {
                 OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
