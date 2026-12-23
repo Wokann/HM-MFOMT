@@ -289,9 +289,9 @@ void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resou
         if (position == nullptr)
             position = &area->marker_position;
     } else if (map - MAP_SPRING_MINE_FLOOR_0 <= MAP_SPRING_MINE_FLOOR_255 - MAP_SPRING_MINE_FLOOR_0) {
-        position = &gTownMapAreaLookupFallback_03ATo139.marker_position;
+        position = &gTownMapAreaLookupFallback_SpringMine.marker_position;
     } else if (map - MAP_LAKE_MINE_FLOOR_0 <= MAP_LAKE_MINE_FLOOR_255 - MAP_LAKE_MINE_FLOOR_0) {
-        position = &gTownMapAreaLookupFallback_13ATo239.marker_position;
+        position = &gTownMapAreaLookupFallback_LakeMine.marker_position;
     }
     if (position == nullptr)
         return;

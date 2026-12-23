@@ -1,6 +1,7 @@
 #ifndef TOWN_MAP_HH
 #define TOWN_MAP_HH
 
+#include "constants/maps.h"
 #include "prelude.h"
 #include "red_black_tree.hh"
 #include "allocation_failure.hh"
@@ -47,7 +48,7 @@ struct TownMapAreaBounds
 enum
 {
     TOWN_MAP_HOTSPOT_COUNT = 40,
-    TOWN_MAP_AREA_LOOKUP_COUNT = 0x3A,
+    TOWN_MAP_AREA_LOOKUP_COUNT = MAP_SPRING_MINE_FLOOR_0,
 };
 
 struct TownMapAreaLookup
@@ -59,8 +60,8 @@ struct TownMapAreaLookup
 extern TownMapHotspot const gTownMapHotspots[TOWN_MAP_HOTSPOT_COUNT];
 extern u16 const gTownMapResourceIds[];
 extern TownMapAreaLookup const gTownMapAreaLookup[TOWN_MAP_AREA_LOOKUP_COUNT];
-extern TownMapAreaLookup const gTownMapAreaLookupFallback_03ATo139;
-extern TownMapAreaLookup const gTownMapAreaLookupFallback_13ATo239;
+extern TownMapAreaLookup const gTownMapAreaLookupFallback_SpringMine;
+extern TownMapAreaLookup const gTownMapAreaLookupFallback_LakeMine;
 
 void CopyBgMap30x13(void const *, u32 map_block, u16 const * source);
 
