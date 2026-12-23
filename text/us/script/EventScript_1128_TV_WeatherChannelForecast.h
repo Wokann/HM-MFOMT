@@ -34,7 +34,7 @@ const char gText_TV_WeatherChannelForecast_SpringRain[] =
     "the morning and not stop\r\n"
     "all day. {Press}";
 
-const char gText_TV_WeatherChannelForecast_NoSignalTyphoonWarmSeason[] =
+const char gText_TV_WeatherChannelForecast_NoSignalTyphoon[] =
     "Typhoon!{Press}";
 
 const char gText_TV_WeatherChannelForecast_SummerToFallClear[] =
@@ -47,13 +47,13 @@ const char gText_TV_WeatherChannelForecast_SummerToFallRain[] =
     "Morning will bring rain, and\r\n"
     "it will be a cold day.{Press}";
 
-const char gText_TV_WeatherChannelForecast_SummerRain[] =
+const char gText_TV_WeatherChannelForecast_SpringToSummerRain_2[] =
     "Heavy thunder and lightning!\r\n"
     "Tonight will be cloudy, \r\n"
     "with rain falling all day \r\n"
     "tomorrow. {Press}";
 
-const char gText_TV_WeatherChannelForecast_SummerTyphoon[] =
+const char gText_TV_WeatherChannelForecast_SpringToSummerTyphoon_2[] =
     "This is tomorrow's forecast!\r\n"
     "A typhoon will be passing\r\n"
     "through so lock down all\r\n"
@@ -68,7 +68,7 @@ const char gText_TV_WeatherChannelForecast_FallToWinterClear[] =
 const char gText_TV_WeatherChannelForecast_NoSignalRain[] =
     "Rain!{Press}";
 
-const char gText_TV_WeatherChannelForecast_NoSignalTyphoonColdSeason[] =
+const char gText_TV_WeatherChannelForecast_NoSignalTyphoon_2[] =
     "Typhoon! {Press}";
 
 const char gText_TV_WeatherChannelForecast_WinterSnow[] =

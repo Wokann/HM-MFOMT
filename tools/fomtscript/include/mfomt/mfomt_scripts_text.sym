@@ -2912,16 +2912,16 @@ script_symbols
     // Script ID: 0327
     EventScript_0327_SystemMenu_RecipeBook
     {
-        gText_SystemMenu_RecipeBook_KitchenRequired,
-        gText_SystemMenu_RecipeBook_MenuPage1SixChoiceLayout,
+        gText_SystemMenu_RecipeBook_KitchenAcquisitionOption,
+        gText_SystemMenu_RecipeBook_MenuPage1,
         gText_SystemMenu_RecipeBook_Exit,
         #if defined(REGION_US)
-            gText_SystemMenu_RecipeBook_MenuPage1FourOrFiveChoiceLayout,
-            gText_SystemMenu_RecipeBook_MenuPage2FourOrFiveChoiceLayout,
-            gText_SystemMenu_RecipeBook_MenuPage3FiveChoiceLayout,
+            gText_SystemMenu_RecipeBook_MenuPage1_2,
+            gText_SystemMenu_RecipeBook_MenuPage2_2,
+            gText_SystemMenu_RecipeBook_MenuPage3_2,
         #endif
-        gText_SystemMenu_RecipeBook_MenuPage2SixChoiceLayout,
-        gText_SystemMenu_RecipeBook_MenuPage3SixChoiceLayout,
+        gText_SystemMenu_RecipeBook_MenuPage2,
+        gText_SystemMenu_RecipeBook_MenuPage3,
         gText_SystemMenu_RecipeBook_MenuPage4,
     },
 
@@ -15718,17 +15718,17 @@ script_symbols
         gText_TV_WeatherChannelForecast_NoSignalSnowstorm,
         gText_TV_WeatherChannelForecast_SpringClear,
         gText_TV_WeatherChannelForecast_SpringRain,
-        gText_TV_WeatherChannelForecast_NoSignalTyphoonWarmSeason,
+        gText_TV_WeatherChannelForecast_NoSignalTyphoon,
         gText_TV_WeatherChannelForecast_SummerToFallClear,
         gText_TV_WeatherChannelForecast_SummerToFallRain,
         #if defined(REGION_US)
-            gText_TV_WeatherChannelForecast_SummerRain,
-            gText_TV_WeatherChannelForecast_SummerTyphoon,
+            gText_TV_WeatherChannelForecast_SpringToSummerRain_2,
+            gText_TV_WeatherChannelForecast_SpringToSummerTyphoon_2,
         #endif
         gText_TV_WeatherChannelForecast_FallToWinterClear,
         gText_TV_WeatherChannelForecast_NoSignalRain,
         #if defined(REGION_US)
-            gText_TV_WeatherChannelForecast_NoSignalTyphoonColdSeason,
+            gText_TV_WeatherChannelForecast_NoSignalTyphoon_2,
         #endif
         gText_TV_WeatherChannelForecast_WinterSnow,
         gText_TV_WeatherChannelForecast_WinterSnowstorm,
@@ -15744,7 +15744,7 @@ script_symbols
         gText_TV_EntertainmentChannelWeatherForecast_NoSignalSnowstorm,
         gText_TV_EntertainmentChannelWeatherForecast_SpringClear,
         gText_TV_EntertainmentChannelWeatherForecast_SpringRain,
-        gText_TV_EntertainmentChannelWeatherForecast_NoSignalTyphoonWarmSeason,
+        gText_TV_EntertainmentChannelWeatherForecast_NoSignalTyphoon,
         gText_TV_EntertainmentChannelWeatherForecast_SummerToFallClear,
         gText_TV_EntertainmentChannelWeatherForecast_SummerToFallRain,
         #if defined(REGION_JP)
@@ -15753,16 +15753,14 @@ script_symbols
         gText_TV_EntertainmentChannelWeatherForecast_FallToWinterClear,
         gText_TV_EntertainmentChannelWeatherForecast_NoSignalRain,
         #if defined(REGION_US)
-            gText_TV_EntertainmentChannelWeatherForecast_NoSignalTyphoonColdSeason,
+            gText_TV_EntertainmentChannelWeatherForecast_NoSignalTyphoon_2,
         #endif
-        gText_TV_EntertainmentChannelWeatherForecast_WinterClear,
+        gText_TV_EntertainmentChannelWeatherForecast_WinterSnow,
+        gText_TV_EntertainmentChannelWeatherForecast_WinterSnowstorm,
         #if defined(REGION_US)
-            gText_TV_EntertainmentChannelWeatherForecast_FallToWinterSnowstorm,
-            gText_TV_EntertainmentChannelWeatherForecast_WinterRain,
-            gText_TV_EntertainmentChannelWeatherForecast_WinterSnow,
-            gText_TV_EntertainmentChannelWeatherForecast_WinterSnowstorm,
-        #elif defined(REGION_JP)
-            gText_TV_EntertainmentChannelWeatherForecast_FallToWinterOrWinterSnowstorm,
+            gText_TV_EntertainmentChannelWeatherForecast_SpringRain_2,
+            gText_TV_EntertainmentChannelWeatherForecast_WinterSnow_2,
+            gText_TV_EntertainmentChannelWeatherForecast_WinterSnowstorm_2,
         #endif
     },
 

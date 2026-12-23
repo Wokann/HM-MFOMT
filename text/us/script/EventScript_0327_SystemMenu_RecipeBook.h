@@ -1,25 +1,25 @@
-const char gText_SystemMenu_RecipeBook_KitchenRequired[] =
+const char gText_SystemMenu_RecipeBook_KitchenAcquisitionOption[] =
     "Get Kitchen";
 
-const char gText_SystemMenu_RecipeBook_MenuPage1SixChoiceLayout[] =
+const char gText_SystemMenu_RecipeBook_MenuPage1[] =
     "Recipe Book 1";
 
 const char gText_SystemMenu_RecipeBook_Exit[] =
     "Exit";
 
-const char gText_SystemMenu_RecipeBook_MenuPage1FourOrFiveChoiceLayout[] =
+const char gText_SystemMenu_RecipeBook_MenuPage1_2[] =
     "Recipe Book1";
 
-const char gText_SystemMenu_RecipeBook_MenuPage2FourOrFiveChoiceLayout[] =
+const char gText_SystemMenu_RecipeBook_MenuPage2_2[] =
     "Recipe Book2";
 
-const char gText_SystemMenu_RecipeBook_MenuPage3FiveChoiceLayout[] =
+const char gText_SystemMenu_RecipeBook_MenuPage3_2[] =
     "Recipe Book3";
 
-const char gText_SystemMenu_RecipeBook_MenuPage2SixChoiceLayout[] =
+const char gText_SystemMenu_RecipeBook_MenuPage2[] =
     "Recipe Book 2";
 
-const char gText_SystemMenu_RecipeBook_MenuPage3SixChoiceLayout[] =
+const char gText_SystemMenu_RecipeBook_MenuPage3[] =
     "Recipe Book 3";
 
 const char gText_SystemMenu_RecipeBook_MenuPage4[] =

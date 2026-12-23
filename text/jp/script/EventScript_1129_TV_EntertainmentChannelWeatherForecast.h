@@ -31,7 +31,7 @@ const char gText_TV_EntertainmentChannelWeatherForecast_SpringRain[] =
     "朝から雨になって、一日中　　\r\n"
     "降り続けるもようっちょ！{Press}";
 
-const char gText_TV_EntertainmentChannelWeatherForecast_NoSignalTyphoonWarmSeason[] =
+const char gText_TV_EntertainmentChannelWeatherForecast_NoSignalTyphoon[] =
     "台風！{Press}";
 
 const char gText_TV_EntertainmentChannelWeatherForecast_SummerToFallClear[] =
@@ -58,13 +58,13 @@ const char gText_TV_EntertainmentChannelWeatherForecast_FallToWinterClear[] =
 const char gText_TV_EntertainmentChannelWeatherForecast_NoSignalRain[] =
     "雨！{Press}";
 
-const char gText_TV_EntertainmentChannelWeatherForecast_WinterClear[] =
+const char gText_TV_EntertainmentChannelWeatherForecast_WinterSnow[] =
     "明日の天気予報っちょ！　　　\r\n"
     "雪が降るっちょ！　　　　　　\r\n"
     "カゼなんかひかないように気を\r\n"
     "つけるっちょ！{Press}";
 
-const char gText_TV_EntertainmentChannelWeatherForecast_FallToWinterOrWinterSnowstorm[] =
+const char gText_TV_EntertainmentChannelWeatherForecast_WinterSnowstorm[] =
     "明日の天気予報っちょ！　　　\r\n"
     "大雪になるっちょ！　　　　　\r\n"
     "みんな戸締りは厳重にっちょ！\r\n"
