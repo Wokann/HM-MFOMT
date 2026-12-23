@@ -3,7 +3,6 @@
 #include "constants/entities.h"
 #include "constants/events.h"
 #include "constants/object_icons.h"
-#include "constants/tools.h"
 #include "farm_status_graphics.h"
 #include "farm_status_screen.hh"
 
@@ -683,11 +682,6 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), not_assigned.TileData(),
         BG_VRAM_TILES[idle_tile], not_assigned.TileBytes());
 
-#if defined(LANGUAGE_JP)
-    enum { BAR_TILE = 0x80, REMAINING_COLUMN = 19, DAYS_COLUMN = 24, UNIT_COLUMN = 25 };
-#elif defined(LANGUAGE_US)
-    enum { BAR_TILE = 0x9C, REMAINING_COLUMN = 24, DAYS_COLUMN = 19, UNIT_COLUMN = 21 };
-#endif
     i32 heart_tile = 0x6C;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconTiles,
         BG_VRAM_TILES[heart_tile], 4 * TILE_SIZE_4BPP);
@@ -715,15 +709,15 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
         BG_VRAM_TILES[animals_job_tile], 4 * TILE_SIZE_4BPP);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteCakeIconPalette,
         BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
-    i32 watering_bar_tile = BAR_TILE;
+    i32 watering_bar_tile = FARM_STATUS_FIRST_BAR_TILE;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles09C,
-        BG_VRAM_TILES[watering_bar_tile], 9 * TILE_SIZE_4BPP);
-    i32 harvest_bar_tile = BAR_TILE + 9;
+        BG_VRAM_TILES[watering_bar_tile], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
+    i32 harvest_bar_tile = FARM_STATUS_FIRST_BAR_TILE + FARM_STATUS_BAR_TILE_COUNT;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles0A5,
-        BG_VRAM_TILES[harvest_bar_tile], 9 * TILE_SIZE_4BPP);
-    i32 animals_bar_tile = BAR_TILE + 18;
+        BG_VRAM_TILES[harvest_bar_tile], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
+    i32 animals_bar_tile = FARM_STATUS_FIRST_BAR_TILE + 2 * FARM_STATUS_BAR_TILE_COUNT;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles0AE,
-        BG_VRAM_TILES[animals_bar_tile], 9 * TILE_SIZE_4BPP);
+        BG_VRAM_TILES[animals_bar_tile], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesPagePalette,
         BG_PLTT_BANKS[3], PLTT_SIZE_4BPP);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconTiles,
@@ -878,19 +872,6 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
 {
     ScrollState * view = scroll.Get();
 
-#if defined(LANGUAGE_JP)
-    // The Japanese sign follows the two visible columns, even in a wider tile buffer.
-    enum { SIGN_COLUMN = 5 };
-#elif defined(LANGUAGE_US)
-    enum { SIGN_COLUMN = 9 };
-#endif
-#if defined(LANGUAGE_JP)
-    enum { INCOME_BAR_TILE = 0x80 };
-#elif defined(LANGUAGE_US)
-    enum { INCOME_BAR_TILE = 0x9C };
-#endif
-    enum { EXPENSE_BAR_TILE = INCOME_BAR_TILE + 9 };
-
     i32 day_tile = 0x38;
     day_unit.DrawLabel(gText_FarmStatus_DayUnit);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), day_unit.TileData(),
@@ -908,40 +889,35 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), minus_sign.TileData(),
         BG_VRAM_TILES[minus_tile], minus_sign.TileBytes());
 
-    i32 season_tile = 0x48;
+    i32 season_tile = SEASON_TILE;
     spring.DrawLabel(gText_FarmStatus_Spring);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), spring.TileData(),
         BG_VRAM_TILES[season_tile], spring.TileBytes());
-    i32 summer_tile = 0x48 + SEASON_LABEL_WIDTH * 2;
+    i32 summer_tile = SEASON_TILE + SEASON_LABEL_WIDTH * 2;
     summer.DrawLabel(gText_FarmStatus_Summer);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), summer.TileData(),
         BG_VRAM_TILES[summer_tile], summer.TileBytes());
-    i32 autumn_tile = 0x48 + SEASON_LABEL_WIDTH * 4;
+    i32 autumn_tile = SEASON_TILE + SEASON_LABEL_WIDTH * 4;
     autumn.DrawLabel(gText_FarmStatus_Autumn);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), autumn.TileData(),
         BG_VRAM_TILES[autumn_tile], autumn.TileBytes());
-    i32 winter_tile = 0x48 + SEASON_LABEL_WIDTH * 6;
+    i32 winter_tile = SEASON_TILE + SEASON_LABEL_WIDTH * 6;
     winter.DrawLabel(gText_FarmStatus_Winter);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), winter.TileData(),
         BG_VRAM_TILES[winter_tile], winter.TileBytes());
 
 #ifdef UNIFY_REGIONS
-    enum { YEAR_TILE = 0x48 + 8 * SEASON_LABEL_WIDTH, INCOME_TILE = YEAR_TILE + 8,
-           EXPENSE_TILE = INCOME_TILE + 2 * INCOME_LABEL_WIDTH };
-    i32 month_tile = EXPENSE_BAR_TILE + 9;
+    i32 month_tile = MONTH_TILE;
     if (*gText_FarmStatus_MonthSuffix) {
         month.DrawLabel(gText_FarmStatus_MonthSuffix);
         InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
             BG_VRAM_TILES[month_tile], month.TileBytes());
     }
 #elif defined(REGION_JP)
-    i32 month_tile = 0x58;
+    i32 month_tile = MONTH_TILE;
     month.DrawLabel(gText_FarmStatus_MonthSuffix);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
         BG_VRAM_TILES[month_tile], month.TileBytes());
-    enum { YEAR_TILE = 0x60, INCOME_TILE = 0x68, EXPENSE_TILE = 0x70 };
-#elif defined(REGION_US)
-    enum { YEAR_TILE = 0x78, INCOME_TILE = 0x80, EXPENSE_TILE = 0x8C };
 #endif
     i32 year_tile = YEAR_TILE;
     year.DrawLabel(gText_FarmStatus_YearLabel);
@@ -963,9 +939,9 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gUiNumberGlyphTiles,
         BG_VRAM_TILES[0x150], 13 * TILE_SIZE_4BPP);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsTiles09C,
-        BG_VRAM_TILES[INCOME_BAR_TILE], 9 * TILE_SIZE_4BPP);
+        BG_VRAM_TILES[INCOME_BAR_TILE], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsTiles0A5,
-        BG_VRAM_TILES[EXPENSE_BAR_TILE], 9 * TILE_SIZE_4BPP);
+        BG_VRAM_TILES[EXPENSE_BAR_TILE], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsPagePalette,
         BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconTiles,
@@ -1015,11 +991,6 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     else
         DrawDecimalToTilemap(10000, &view->rows[row + 1][9], 0x150, 0, 32);
 
-#if defined(LANGUAGE_JP)
-    enum { LABEL_ROW = 1, INCOME_COLUMN = 12, EXPENSE_COLUMN = 20 };
-#elif defined(LANGUAGE_US)
-    enum { LABEL_ROW = 0, INCOME_COLUMN = 10, EXPENSE_COLUMN = 18 };
-#endif
     Fill2DGfxTilemapRect(&view->rows[row + LABEL_ROW][INCOME_COLUMN],
         static_cast<u16>(income_tile), INCOME_LABEL_WIDTH, 2, 0, 32);
     Fill2DGfxTilemapRect(&view->rows[row + LABEL_ROW][EXPENSE_COLUMN],
@@ -1179,25 +1150,20 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
         BG_VRAM_TILES[mystrile_level], TILE_SIZE_4BPP);
 
     i32 bar_palette = 2;
-#if defined(LANGUAGE_JP)
-    enum { BAR_TILE = 0x80 };
-#elif defined(LANGUAGE_US)
-    enum { BAR_TILE = 0x9C };
-#endif
-    i32 copper_bar = BAR_TILE;
+    i32 copper_bar = FARM_STATUS_FIRST_BAR_TILE;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles09C,
-        BG_VRAM_TILES[copper_bar], 9 * TILE_SIZE_4BPP);
+        BG_VRAM_TILES[copper_bar], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsPagePalette,
         BG_PLTT_BANKS[bar_palette], PLTT_SIZE_4BPP);
-    i32 silver_bar = BAR_TILE + 9;
+    i32 silver_bar = FARM_STATUS_FIRST_BAR_TILE + FARM_STATUS_BAR_TILE_COUNT;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0A5,
-        BG_VRAM_TILES[silver_bar], 9 * TILE_SIZE_4BPP);
-    i32 gold_bar = BAR_TILE + 18;
+        BG_VRAM_TILES[silver_bar], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
+    i32 gold_bar = FARM_STATUS_FIRST_BAR_TILE + 2 * FARM_STATUS_BAR_TILE_COUNT;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0AE,
-        BG_VRAM_TILES[gold_bar], 9 * TILE_SIZE_4BPP);
-    i32 mystrile_bar = BAR_TILE + 27;
+        BG_VRAM_TILES[gold_bar], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
+    i32 mystrile_bar = FARM_STATUS_FIRST_BAR_TILE + 3 * FARM_STATUS_BAR_TILE_COUNT;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0B7,
-        BG_VRAM_TILES[mystrile_bar], 9 * TILE_SIZE_4BPP);
+        BG_VRAM_TILES[mystrile_bar], FARM_STATUS_BAR_TILE_COUNT * TILE_SIZE_4BPP);
 
     bool const has_rod = (save_image->event_state.zack_gives_fishing_rod_event_state
         == EVENT_LIFECYCLE_COMPLETED);
@@ -1285,14 +1251,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             sprites.PushBack(icon);
         }
 
-        enum {
-            COPPER_EXP = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER,
-            SILVER_EXP = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER,
-            GOLD_EXP = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD,
-            MYSTRILE_EXP = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC,
-        };
-
-        if (experience == MYSTRILE_EXP) {
+        if (experience == ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC) {
             for (u32 tile = 0; tile < 15; ++tile)
                 Fill2DGfxTilemapRect(&view->rows[row][5 + tile],
                     static_cast<u16>(mystrile_bar + 8), 1, 1, static_cast<u16>(bar_palette), 32);
@@ -1300,13 +1259,15 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(offer_tile), 8, 2, 0, 32);
             else if (HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
-        } else if (experience >= GOLD_EXP) {
+        } else if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD) {
             // agbcp assigns the long division result at a different depth in JP.
             u32 pixels;
 #if defined(REGION_JP)
-            THUMB_REGISTER_SCOPE(2, pixels = (experience - GOLD_EXP) * 120 / (MYSTRILE_EXP - GOLD_EXP));
+            THUMB_REGISTER_SCOPE(2, pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD) * 120
+                / GOLD_TO_MYSTRILE_EXPERIENCE);
 #elif defined(REGION_US)
-            THUMB_REGISTER_SCOPE(5, pixels = (experience - GOLD_EXP) * 120 / (MYSTRILE_EXP - GOLD_EXP));
+            THUMB_REGISTER_SCOPE(5, pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD) * 120
+                / GOLD_TO_MYSTRILE_EXPERIENCE);
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, mystrile_bar, bar_palette);
             if (level < Farmer::ToolLevel::LEVEL_GOLD && !HasPendingToolUpgrade(tool))
@@ -1315,17 +1276,18 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
             else if (level == Farmer::ToolLevel::LEVEL_GOLD && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
-                DrawMenuDecimal((experience - GOLD_EXP) * 100 / (MYSTRILE_EXP - GOLD_EXP),
+                DrawMenuDecimal((experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD) * 100
+                    / GOLD_TO_MYSTRILE_EXPERIENCE,
                     digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
             }
-        } else if (experience >= SILVER_EXP) {
+        } else if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER) {
             u32 pixels;
 #if defined(REGION_JP)
-            pixels = (experience - SILVER_EXP) / 150;
+            pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER) / 150;
 #elif defined(REGION_US)
             // Keep the bar length live across the tile fills in agbcp.
-            THUMB_REGISTER_SCOPE(2, pixels = (experience - SILVER_EXP) / 150);
+            THUMB_REGISTER_SCOPE(2, pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER) / 150);
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, gold_bar, bar_palette);
             if (level < Farmer::ToolLevel::LEVEL_SILVER && !HasPendingToolUpgrade(tool))
@@ -1334,16 +1296,16 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
             else if (level == Farmer::ToolLevel::LEVEL_SILVER && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
-                DrawMenuDecimal((experience - SILVER_EXP) / 180, digits, 0x120, 0, 32);
+                DrawMenuDecimal((experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER) / 180, digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
             }
-        } else if (experience >= COPPER_EXP) {
+        } else if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER) {
             u32 pixels;
 #if defined(REGION_JP)
-            pixels = (experience - COPPER_EXP) / 100;
+            pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER) / 100;
 #elif defined(REGION_US)
             // Keep the bar length live across the tile fills in agbcp.
-            THUMB_REGISTER_SCOPE(2, pixels = (experience - COPPER_EXP) / 100);
+            THUMB_REGISTER_SCOPE(2, pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER) / 100);
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, silver_bar, bar_palette);
             if (level < Farmer::ToolLevel::LEVEL_COPPER && !HasPendingToolUpgrade(tool))
@@ -1352,7 +1314,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
             else if (level == Farmer::ToolLevel::LEVEL_COPPER && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
-                DrawMenuDecimal((experience - COPPER_EXP) / 120, digits, 0x120, 0, 32);
+                DrawMenuDecimal((experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER) / 120, digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
             }
         } else {
@@ -1371,17 +1333,17 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             }
         }
 
-        if (experience >= COPPER_EXP) {
+        if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER) {
             i32 next = row + 1;
             Fill2DGfxTilemapRect(&view->rows[next][5],
                 static_cast<u16>(copper_level), 1, 1, static_cast<u16>(level_palette), 32);
-            if (experience >= SILVER_EXP) {
+            if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER) {
                 Fill2DGfxTilemapRect(&view->rows[next][6],
                     static_cast<u16>(silver_level), 1, 1, static_cast<u16>(level_palette), 32);
-                if (experience >= GOLD_EXP) {
+                if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD) {
                     Fill2DGfxTilemapRect(&view->rows[next][7],
                         static_cast<u16>(gold_level), 1, 1, static_cast<u16>(level_palette), 32);
-                    if (experience == MYSTRILE_EXP)
+                    if (experience == ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC)
                         Fill2DGfxTilemapRect(&view->rows[next][8],
                             static_cast<u16>(mystrile_level), 1, 1, static_cast<u16>(level_palette), 32);
                 }

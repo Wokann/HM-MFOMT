@@ -2,6 +2,7 @@
 #define FARM_STATUS_SCREEN_HH
 
 #include "config.h"
+#include "constants/tools.h"
 #include "prelude.h"
 
 #include "scene.hh"
@@ -83,6 +84,7 @@ struct FarmStatusScreenCore : ScrollMenu {
         PAGE_HARVEST_SPRITES,
         PAGE_EARNINGS,
         PAGE_TOOLS,
+        PAGE_COUNT,
     };
 
     FarmStatusScreenCore(GameStateSaveImage * image, u8 select_exit);
@@ -94,7 +96,7 @@ struct FarmStatusScreenCore : ScrollMenu {
     bool HasChickens() const;
 
     GameStateSaveImage * save;
-    FarmStatusEntries<FarmStatusPageEntry, 7> pages;
+    FarmStatusEntries<FarmStatusPageEntry, PAGE_COUNT> pages;
     u32 selected_page;
 };
 
@@ -171,6 +173,15 @@ struct FarmStatusSheepPage : FarmStatusAnimalPage {
     FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage * image);
 };
 
+enum {
+    FARM_STATUS_BAR_TILE_COUNT = 9,
+#if defined(LANGUAGE_JP)
+    FARM_STATUS_FIRST_BAR_TILE = 0x80,
+#elif defined(LANGUAGE_US)
+    FARM_STATUS_FIRST_BAR_TILE = 0x9C,
+#endif
+};
+
 struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
     FarmStatusHarvestSpritesPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual inline u32 Draw()
@@ -205,6 +216,11 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
         return 1;
     }
     enum { DAYS_REMAINING_WIDTH = 4, WORK_ASSIGNMENT_WIDTH = 8 };
+#if defined(LANGUAGE_JP)
+    enum { REMAINING_COLUMN = 19, DAYS_COLUMN = 24, UNIT_COLUMN = 25 };
+#elif defined(LANGUAGE_US)
+    enum { REMAINING_COLUMN = 24, DAYS_COLUMN = 19, UNIT_COLUMN = 21 };
+#endif
     UiTextTileBuffer<2> day_unit;
     UiTextTileBuffer<DAYS_REMAINING_WIDTH> days_remaining;
     UiTextTileBuffer<WORK_ASSIGNMENT_WIDTH> work_assignment;
@@ -290,6 +306,27 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
     enum { SEASON_LABEL_WIDTH = 6, INCOME_LABEL_WIDTH = 6, EXPENSE_LABEL_WIDTH = 8 };
     UiTextTileBuffer<4> year;
 #endif
+#if defined(LANGUAGE_JP)
+    enum { SIGN_COLUMN = 5, LABEL_ROW = 1, INCOME_COLUMN = 12, EXPENSE_COLUMN = 20 };
+#elif defined(LANGUAGE_US)
+    enum { SIGN_COLUMN = 9, LABEL_ROW = 0, INCOME_COLUMN = 10, EXPENSE_COLUMN = 18 };
+#endif
+    enum {
+        SEASON_TILE = 0x48,
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+        MONTH_TILE = SEASON_TILE + 8 * SEASON_LABEL_WIDTH,
+        YEAR_TILE = MONTH_TILE + 8,
+#else
+        YEAR_TILE = SEASON_TILE + 8 * SEASON_LABEL_WIDTH,
+#endif
+        INCOME_TILE = YEAR_TILE + 8,
+        EXPENSE_TILE = INCOME_TILE + 2 * INCOME_LABEL_WIDTH,
+        INCOME_BAR_TILE = FARM_STATUS_FIRST_BAR_TILE,
+        EXPENSE_BAR_TILE = INCOME_BAR_TILE + FARM_STATUS_BAR_TILE_COUNT,
+#ifdef UNIFY_REGIONS
+        MONTH_TILE = EXPENSE_BAR_TILE + FARM_STATUS_BAR_TILE_COUNT,
+#endif
+    };
     UiTextTileBuffer<SEASON_LABEL_WIDTH> spring;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> summer;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn;
@@ -313,6 +350,10 @@ struct FarmStatusToolsPage : ScrollMenuPage {
         ScrollMenuPage::Draw();
         return 1;
     }
+    enum {
+        GOLD_TO_MYSTRILE_EXPERIENCE = ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC
+            - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD,
+    };
     UiTextTileBuffer<2> percent_sign;
     UiTextTileBuffer<6> upgrade_status_label;
     UiTextTileBuffer<8> upgrade_offer_label;
