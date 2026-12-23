@@ -473,21 +473,21 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     Fill2DGfxTilemapRect(&state->rows[row][2], TEXT_TILE, mini_game_heading.TileWidth, 2, 0, 32);
     row += 2;
 
-    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_HARVEST));
+    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HARVEST_SPRITE_TASK_HARVEST));
     Fill2DGfxTilemapRect(&state->rows[row][4], HARVEST_TILE, harvest_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetHarvestingMinigameRecord(),
         &state->rows[row][25], NUMBER_TILE, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[row][26], COUNT_SUFFIX_TILE, count_suffix.TileWidth, 2, 0, 32);
     row += 2;
 
-    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_ANIMALS));
+    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HARVEST_SPRITE_TASK_ANIMALS));
     Fill2DGfxTilemapRect(&state->rows[row][4], ANIMAL_CARE_TILE, animal_care_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetAnimalCareMinigameRecord(),
         &state->rows[row][25], NUMBER_TILE, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[row][26], COUNT_SUFFIX_TILE, count_suffix.TileWidth, 2, 0, 32);
     row += 2;
 
-    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HarvestSprite::TASK_WATER));
+    AppendBestHarvestSpriteIcon(this, row * 8, GetBestMinigameSprite(HARVEST_SPRITE_TASK_WATER));
     Fill2DGfxTilemapRect(&state->rows[row][4], WATERING_TILE, watering_label.TileWidth, 2, 0, 32);
     DrawMenuDecimal(save_image->GetWateringMinigameRecord(),
         &state->rows[row][25], NUMBER_TILE, 0, 32);
@@ -816,14 +816,14 @@ EC void AppendRecordsScreenSpriteRow(RecordsScreenPage * page, i32 x, i32 y,
     page->sprites.PushBack(row);
 }
 
-u32 RecordsScreenPage::GetBestMinigameSprite(HarvestSprite::Task task) const
+u32 RecordsScreenPage::GetBestMinigameSprite(HarvestSpriteTask task) const
 {
     u32 experience = 0;
     u32 best = HARVEST_SPRITE_STAID;
     for (i32 i = 0; i < HARVEST_SPRITE_COUNT; ++i) {
         HarvestSprite const * sprite = save_image->npcs.GetHarvestSpriteByIndex(i);
         if (sprite != nullptr) {
-            u32 current = sprite->GetMinigameExp(task);
+            u32 current = sprite->GetMinigameExperience(task);
             if (experience < current) {
                 best = i;
                 experience = current;

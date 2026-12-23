@@ -644,11 +644,11 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
 }
 
 static inline void DrawHarvestSpriteSkill(ScrollState * view, i32 row, i32 offset,
-    HarvestSprite const & sprite, HarvestSprite::Task task, u32 symbol, u32 bar)
+    HarvestSprite const & sprite, HarvestSpriteTask task, u32 symbol, u32 bar)
 {
     i32 tile = 0;
     Fill2DGfxTilemapRect(&view->rows[row + offset][4], static_cast<u16>(symbol), 1, 1, 2, 32);
-    i32 pixels = sprite.GetTaskExp(task) * 80 / 255;
+    i32 pixels = sprite.GetTaskExperience(task) * 80 / HARVEST_SPRITE_TASK_EXPERIENCE_MAX;
     for (; tile < pixels / 8; ++tile)
         Fill2DGfxTilemapRect(&view->rows[row + offset][tile + 5],
             static_cast<u16>(bar + 8), 1, 1, 3, 32);
@@ -794,15 +794,15 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
         icon.x = 120;
         icon.tiles = gFarmStatusHarvestSpriteTaskIconTiles;
         icon.palette = gFarmStatusHarvestSpriteTaskIconPalette;
-        DrawHarvestSpriteSkill(view, row, 3, *sprite, HarvestSprite::TASK_WATER, watering_tile,
+        DrawHarvestSpriteSkill(view, row, 3, *sprite, HARVEST_SPRITE_TASK_WATER, watering_tile,
             watering_bar_tile);
         icon.y = (row + 3) * 8 + 1;
         task_markers.PushBack(icon);
-        DrawHarvestSpriteSkill(view, row, 4, *sprite, HarvestSprite::TASK_HARVEST, harvest_tile,
+        DrawHarvestSpriteSkill(view, row, 4, *sprite, HARVEST_SPRITE_TASK_HARVEST, harvest_tile,
             harvest_bar_tile);
         icon.y = (row + 4) * 8 + 1;
         task_markers.PushBack(icon);
-        DrawHarvestSpriteSkill(view, row, 5, *sprite, HarvestSprite::TASK_ANIMALS, animals_tile,
+        DrawHarvestSpriteSkill(view, row, 5, *sprite, HARVEST_SPRITE_TASK_ANIMALS, animals_tile,
             animals_bar_tile);
         icon.y = (row + 5) * 8 + 1;
         task_markers.PushBack(icon);
@@ -812,7 +812,7 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
 
         // Keep the day counter in each job branch to preserve its argument order in agbcp.
         switch (sprite->GetCurrentTask()) {
-        case HarvestSprite::TASK_WATER:
+        case HARVEST_SPRITE_TASK_WATER:
             Fill2DGfxTilemapRect(&view->rows[row + 4][17],
                 static_cast<u16>(watering_job_tile), 2, 2, 2, 32);
             Fill2DGfxTilemapRect(&view->rows[row + 4][REMAINING_COLUMN],
@@ -822,7 +822,7 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
             Fill2DGfxTilemapRect(&view->rows[row + 4][UNIT_COLUMN],
                 static_cast<u16>(day_tile), 2, 2, 0, 32);
             break;
-        case HarvestSprite::TASK_HARVEST:
+        case HARVEST_SPRITE_TASK_HARVEST:
             Fill2DGfxTilemapRect(&view->rows[row + 4][17],
                 static_cast<u16>(harvest_job_tile), 2, 2, 2, 32);
             Fill2DGfxTilemapRect(&view->rows[row + 4][REMAINING_COLUMN],
@@ -832,7 +832,7 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
             Fill2DGfxTilemapRect(&view->rows[row + 4][UNIT_COLUMN],
                 static_cast<u16>(day_tile), 2, 2, 0, 32);
             break;
-        case HarvestSprite::TASK_ANIMALS:
+        case HARVEST_SPRITE_TASK_ANIMALS:
             Fill2DGfxTilemapRect(&view->rows[row + 4][17],
                 static_cast<u16>(animals_job_tile), 2, 2, 2, 32);
             Fill2DGfxTilemapRect(&view->rows[row + 4][REMAINING_COLUMN],
@@ -842,7 +842,7 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
             Fill2DGfxTilemapRect(&view->rows[row + 4][UNIT_COLUMN],
                 static_cast<u16>(day_tile), 2, 2, 0, 32);
             break;
-        case HarvestSprite::TASK_NONE:
+        case HARVEST_SPRITE_TASK_NONE:
             Fill2DGfxTilemapRect(&view->rows[row + 4][17],
                 static_cast<u16>(idle_tile), 12, 2, 0, 32);
             break;

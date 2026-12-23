@@ -1,18 +1,13 @@
 #ifndef GUARD_CONSTANTS_HARVEST_SPRITES_H
 #define GUARD_CONSTANTS_HARVEST_SPRITES_H
 
-/* Harvest Sprite work-contract duration in days. Vanilla hiring dialogue offers
- * one day, three days, or one week. The engine stores a numeric day count, so
- * other integer durations remain valid and are emitted numerically.
- *
- * 小矮人工作委托的天数。原版雇佣对话提供一天、三天或一周；引擎实际保存数字
- * 天数，因此其他整数时长仍然有效，并保持数字形式输出。
- */
+/* The hiring dialogue offers three durations. The save stores days remaining in three bits.
+ * 雇佣对话提供三种时长，存档使用三位记录剩余工作天数。 */
 enum HarvestSpriteWorkDays
 {
-    HARVEST_SPRITE_WORK_DAYS_ONE_DAY = 1,
-    HARVEST_SPRITE_WORK_DAYS_THREE_DAYS = 3,
-    HARVEST_SPRITE_WORK_DAYS_ONE_WEEK = 7,
+    HARVEST_SPRITE_WORK_ONE_DAY = 1,
+    HARVEST_SPRITE_WORK_THREE_DAYS = 3,
+    HARVEST_SPRITE_WORK_ONE_WEEK = 7,
 };
 
 /* Harvest Sprite experience in one work category. Vanilla dialogue divides the
@@ -29,11 +24,8 @@ enum HarvestSpriteTaskExperience
     HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX = 150,
 };
 
-/* Harvest Sprite task values are shared by all four targets. The order is
- * confirmed by the engine Task enum and by each ROM's hiring dialogue.
- *
- * 四个目标版本共用的小矮人工作类型。其顺序已经由引擎 Task 枚举和各 ROM 的
- * 雇佣对话共同确认。 */
+/* The first three tasks index both experience arrays. NONE denotes an idle sprite.
+ * 前三项用于索引工作和小游戏经验数组，NONE 表示未受雇。 */
 enum HarvestSpriteTask
 {
     HARVEST_SPRITE_TASK_HARVEST = 0,

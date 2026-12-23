@@ -768,19 +768,19 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptWateringFor1Day);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptWateringFor3Days);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptWateringFor1Week);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -796,19 +796,19 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptHarvestingFor3Days);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -828,19 +828,19 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptAnimalCareFor1Day);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptAnimalCareFor3Days);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                                     ShowTalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptAnimalCareFor1Week);
-                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_BOLD, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -1101,7 +1101,7 @@ void EventScript_1071_NPCEvent_Bold_DialogueAndWorkChoices(void)
                                 break;
                         }
                     }
-                    if (GetHarvestSpriteWorkDaysLeft(ENTITY_BOLD) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
+                    if (GetHarvestSpriteWorkDaysLeft(ENTITY_BOLD) > HARVEST_SPRITE_WORK_ONE_DAY)
                     {
                         CloseTalkWindow();
                         OpenTalkWindow();

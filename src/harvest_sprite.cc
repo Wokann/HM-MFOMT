@@ -25,23 +25,23 @@ extern "C" HarvestSpriteHutPosition const gHarvestSpriteHutPositions[HARVEST_SPR
 HarvestSprite::HarvestSprite(ActorLocation const & location)
     : Npc(location)
 {
-    current_task = TASK_NONE;
+    current_task = HARVEST_SPRITE_TASK_NONE;
     work_days_left = 0;
     played_minigame = false;
     work_state = WORK_AT_HUT;
 
-    task_exp[0] = 0;
-    task_exp[1] = 0;
-    task_exp[2] = 0;
+    task_experience[HARVEST_SPRITE_TASK_HARVEST] = 0;
+    task_experience[HARVEST_SPRITE_TASK_WATER] = 0;
+    task_experience[HARVEST_SPRITE_TASK_ANIMALS] = 0;
 
-    minigame_exp[0] = 0;
-    minigame_exp[1] = 0;
-    minigame_exp[2] = 0;
+    minigame_experience[HARVEST_SPRITE_TASK_HARVEST] = 0;
+    minigame_experience[HARVEST_SPRITE_TASK_WATER] = 0;
+    minigame_experience[HARVEST_SPRITE_TASK_ANIMALS] = 0;
 }
 
-HarvestSprite::Task HarvestSprite::GetCurrentTask() const
+HarvestSpriteTask HarvestSprite::GetCurrentTask() const
 {
-    return static_cast<HarvestSprite::Task>(current_task);
+    return current_task;
 }
 
 u32 HarvestSprite::GetWorkDaysLeft() const
@@ -49,10 +49,10 @@ u32 HarvestSprite::GetWorkDaysLeft() const
     return work_days_left;
 }
 
-u32 HarvestSprite::GetTaskExp(HarvestSprite::Task task) const
+u32 HarvestSprite::GetTaskExperience(HarvestSpriteTask task) const
 {
-    if (task >= 0 && task < NUM_TASKS)
-        return task_exp[task];
+    if (task >= 0 && task < HARVEST_SPRITE_TASK_NONE)
+        return task_experience[task];
     else
         return 0;
 }
@@ -62,31 +62,30 @@ bool HarvestSprite::HasPlayedMinigameToday() const
     return played_minigame;
 }
 
-u32 HarvestSprite::GetMinigameExp(HarvestSprite::Task task) const
+u32 HarvestSprite::GetMinigameExperience(HarvestSpriteTask task) const
 {
-    if (task >= 0 && task < NUM_TASKS)
-        return minigame_exp[task];
+    if (task >= 0 && task < HARVEST_SPRITE_TASK_NONE)
+        return minigame_experience[task];
     else
         return 0;
 }
 
-void HarvestSprite::AddTaskExp(HarvestSprite::Task task, int amount)
+void HarvestSprite::AddTaskExperience(HarvestSpriteTask task, int amount)
 {
-    if (task >= 0 && task < NUM_TASKS)
+    if (task >= 0 && task < HARVEST_SPRITE_TASK_NONE)
     {
-        u32 total = task_exp[task] + amount;
+        u32 total = task_experience[task] + amount;
 
-        // Clamps the value between 0 and 255
-        if ((int)total < 0)
+        if (static_cast<int>(total) < 0)
             total = 0;
-        else if (total > 255)
-            total = 255;
+        else if (total > HARVEST_SPRITE_TASK_EXPERIENCE_MAX)
+            total = HARVEST_SPRITE_TASK_EXPERIENCE_MAX;
 
-        task_exp[task] = total;
+        task_experience[task] = total;
     }
 }
 
-void HarvestSprite::StartTask(HarvestSprite::Task task, int days)
+void HarvestSprite::StartTask(HarvestSpriteTask task, int days)
 {
     current_task = task;
     work_days_left = days;
@@ -94,31 +93,31 @@ void HarvestSprite::StartTask(HarvestSprite::Task task, int days)
 
 void HarvestSprite::EndTaskAfterToday()
 {
-    work_days_left = 1;
+    work_days_left = HARVEST_SPRITE_WORK_ONE_DAY;
 }
 
-void HarvestSprite::SetPlayedMinigame(HarvestSprite::Task task, bool succeeded)
+void HarvestSprite::SetPlayedMinigame(HarvestSpriteTask task, bool succeeded)
 {
     played_minigame = true;
 
-    if (succeeded && minigame_exp[task] != 31)
-        minigame_exp[task]++;
+    if (succeeded && minigame_experience[task] != HARVEST_SPRITE_MINIGAME_EXPERIENCE_MAX)
+        minigame_experience[task]++;
 
-    int task_exp;
+    int experience_delta;
 
-    if (minigame_exp[task] < 6)
-        task_exp = 1;
-    else if (minigame_exp[task] < 11)
-        task_exp = 2;
-    else if (minigame_exp[task] < 17)
-        task_exp = 3;
+    if (minigame_experience[task] < 6)
+        experience_delta = 1;
+    else if (minigame_experience[task] < 11)
+        experience_delta = 2;
+    else if (minigame_experience[task] < 17)
+        experience_delta = 3;
     else
-        task_exp = 4;
+        experience_delta = 4;
 
     if (!succeeded)
-        task_exp = -task_exp;
+        experience_delta = -experience_delta;
 
-    AddTaskExp(task, task_exp);
+    AddTaskExperience(task, experience_delta);
     AddFriendship(1);
 }
 
@@ -129,7 +128,7 @@ void HarvestSprite::TaskDayUpdate()
         work_days_left--;
 
         if (work_days_left == 0)
-            current_task = TASK_NONE;
+            current_task = HARVEST_SPRITE_TASK_NONE;
 
         SubtractFriendship(2);
     }

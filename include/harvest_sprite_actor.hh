@@ -53,7 +53,7 @@ struct HarvestSpriteActor : AActorEntity {
 
 
 extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm,
-    GameObject * world, Location const & location, HarvestSprite::Task task,
+    GameObject * world, Location const & location, HarvestSpriteTask task,
     HarvestSpriteWorkTarget const * entries);
 
 // Resolve fixed work locations or the current map of the selected target entity.

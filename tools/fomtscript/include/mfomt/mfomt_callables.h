@@ -3520,12 +3520,12 @@ Bool HasHarvestSpriteMinigameExperience(
  * Assigns work to a Harvest Sprite.
  * Parameters: sprite_id is the sprite's ENTITY_* ID; task is a working
  * HARVEST_SPRITE_TASK_* value; days is the assignment duration. Vanilla
- * dialogue passes HARVEST_SPRITE_WORK_DAYS_ONE_DAY, THREE_DAYS, or ONE_WEEK.
+ * dialogue passes HARVEST_SPRITE_WORK_ONE_DAY, THREE_DAYS, or ONE_WEEK.
  *
  * 为指定小矮人安排工作。
  * 参数：sprite_id 为该小矮人的 ENTITY_* ID；task 为实际工作用的
  * HARVEST_SPRITE_TASK_*；days 为委托天数。原版雇佣对话传入
- * HARVEST_SPRITE_WORK_DAYS_ONE_DAY、THREE_DAYS 或 ONE_WEEK。
+ * HARVEST_SPRITE_WORK_ONE_DAY、THREE_DAYS 或 ONE_WEEK。
  */
 void StartHarvestSpriteTask(
     EntityId sprite_id,

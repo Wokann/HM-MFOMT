@@ -154,9 +154,9 @@ u32 GetFarmDegreePeopleScore(FarmDegree const * degree)
         else if (degree->game->npcs.GetChild() != nullptr)
             score += (degree->game->npcs.GetNpc(ENTITY_CHILD)->GetFriendship() - 50) * 10;
         if (id >= ENTITY_STAID) {
-            score += (degree->game->npcs.GetHarvestSpriteByCharacterId(id)->GetTaskExp(HarvestSprite::TASK_HARVEST)
-                    + degree->game->npcs.GetHarvestSpriteByCharacterId(id)->GetTaskExp(HarvestSprite::TASK_WATER)
-                    + degree->game->npcs.GetHarvestSpriteByCharacterId(id)->GetTaskExp(HarvestSprite::TASK_ANIMALS)) * 10;
+            score += (degree->game->npcs.GetHarvestSpriteByCharacterId(id)->GetTaskExperience(HARVEST_SPRITE_TASK_HARVEST)
+                    + degree->game->npcs.GetHarvestSpriteByCharacterId(id)->GetTaskExperience(HARVEST_SPRITE_TASK_WATER)
+                    + degree->game->npcs.GetHarvestSpriteByCharacterId(id)->GetTaskExperience(HARVEST_SPRITE_TASK_ANIMALS)) * 10;
         }
         MarriageCandidate const * bachelor = degree->game->npcs.GetMarriageCandidate(id);
         if (bachelor != nullptr) {

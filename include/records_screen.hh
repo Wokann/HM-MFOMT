@@ -103,7 +103,7 @@ struct RecordsScreenPage : ScrollMenuPage {
     virtual ~RecordsScreenPage();
     virtual u32 Draw();
 
-    u32 GetBestMinigameSprite(HarvestSprite::Task task) const;
+    u32 GetBestMinigameSprite(HarvestSpriteTask task) const;
 
     RecordsScreenTextRow text_rows[120];
     RecordsScreenTextTileBuffer text_buffers[8];

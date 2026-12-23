@@ -1,6 +1,7 @@
 #ifndef HARVEST_SPRITE_HH
 #define HARVEST_SPRITE_HH
 
+#include "constants/harvest_sprites.h"
 #include "prelude.h"
 
 #include "npc.hh"
@@ -15,6 +16,12 @@ enum HarvestSpriteIndex {
     HARVEST_SPRITE_HOGGY = 5,
     HARVEST_SPRITE_TIMID = 6,
     HARVEST_SPRITE_COUNT,
+};
+
+enum {
+    HARVEST_SPRITE_TASK_COUNT = HARVEST_SPRITE_TASK_NONE,
+    HARVEST_SPRITE_TASK_EXPERIENCE_MAX = 255,
+    HARVEST_SPRITE_MINIGAME_EXPERIENCE_MAX = 31,
 };
 
 enum HarvestSpriteWorkTargetKind {
@@ -71,27 +78,17 @@ struct HarvestSprite : public Npc
         WORK_RETURNING_HOME,
     };
 
-    enum Task
-    {
-        TASK_HARVEST,
-        TASK_WATER,
-        TASK_ANIMALS,
-        TASK_NONE,
-
-        NUM_TASKS = TASK_NONE,
-    };
-
     HarvestSprite(ActorLocation const & location);
 
-    Task GetCurrentTask(void) const;
+    HarvestSpriteTask GetCurrentTask(void) const;
     u32 GetWorkDaysLeft(void) const;
-    u32 GetTaskExp(Task task) const;
+    u32 GetTaskExperience(HarvestSpriteTask task) const;
     bool HasPlayedMinigameToday(void) const;
-    u32 GetMinigameExp(Task task) const;
-    void AddTaskExp(Task task, int amount);
-    void StartTask(Task task, int days);
+    u32 GetMinigameExperience(HarvestSpriteTask task) const;
+    void AddTaskExperience(HarvestSpriteTask task, int amount);
+    void StartTask(HarvestSpriteTask task, int days);
     void EndTaskAfterToday(void);
-    void SetPlayedMinigame(Task task, bool succeeded);
+    void SetPlayedMinigame(HarvestSpriteTask task, bool succeeded);
     void TaskDayUpdate(void);
     void DayUpdate(void);
     // Native callers pass opaque stack data. These setters do not read it;
@@ -103,9 +100,9 @@ struct HarvestSprite : public Npc
     void SetPostTaskDelayState(HarvestSpriteWorkStateData const & data);
     void SetReturningHomeState(void const *);
 
-    /* +14 */ u8 task_exp[3];
-    /* +17 */ u8 minigame_exp[3];
-    /* +1A */ u32 current_task : 2;
+    /* +14 */ u8 task_experience[HARVEST_SPRITE_TASK_COUNT];
+    /* +17 */ u8 minigame_experience[HARVEST_SPRITE_TASK_COUNT];
+    /* +1A */ HarvestSpriteTask current_task : 2;
     /* +1A */ u32 work_days_left : 3;
     /* +1A */ bool played_minigame : 1;
     /* +1C */ u32 work_state;

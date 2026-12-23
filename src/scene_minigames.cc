@@ -54,11 +54,11 @@ SceneTransitionOwner HarvestSpriteAnimalCareScene::Run()
     case ENTITY_TIMID: setup.sprite_variant = SPRITE_GAME_TIMID; break;
     }
     HarvestSprite * sprite = save->npcs.GetHarvestSpriteByCharacterId(sprite_id);
-    setup.experience = sprite->GetMinigameExp(HarvestSprite::TASK_ANIMALS);
+    setup.experience = sprite->GetMinigameExperience(HARVEST_SPRITE_TASK_ANIMALS);
     HarvestSpriteAnimalCareUiScene ui(setup);
     ui.Run();
     bool succeeded = ui.Succeeded();
-    sprite->SetPlayedMinigame(HarvestSprite::TASK_ANIMALS, succeeded);
+    sprite->SetPlayedMinigame(HARVEST_SPRITE_TASK_ANIMALS, succeeded);
     static_cast<ReturnToGameScene *>(continuation.get())->request.harvest_sprite_minigame_succeeded = succeeded;
     save->UpdateAnimalCareMinigameRecord(ui.GetScore());
     return SceneTransitionOwner(continuation.release());
@@ -78,11 +78,11 @@ SceneTransitionOwner HarvestSpriteHarvestingScene::Run()
     case ENTITY_TIMID: setup.sprite_variant = SPRITE_GAME_TIMID; break;
     }
     HarvestSprite * sprite = save->npcs.GetHarvestSpriteByCharacterId(sprite_id);
-    setup.experience = sprite->GetMinigameExp(HarvestSprite::TASK_HARVEST);
+    setup.experience = sprite->GetMinigameExperience(HARVEST_SPRITE_TASK_HARVEST);
     HarvestSpriteHarvestingUiScene ui(setup);
     ui.Run();
     bool succeeded = ui.Succeeded();
-    sprite->SetPlayedMinigame(HarvestSprite::TASK_HARVEST, succeeded);
+    sprite->SetPlayedMinigame(HARVEST_SPRITE_TASK_HARVEST, succeeded);
     static_cast<ReturnToGameScene *>(continuation.get())->request.harvest_sprite_minigame_succeeded = succeeded;
     save->UpdateHarvestingMinigameRecord(ui.GetScore());
     return SceneTransitionOwner(continuation.release());
@@ -102,11 +102,11 @@ SceneTransitionOwner HarvestSpriteWateringScene::Run()
     case ENTITY_TIMID: setup.sprite_variant = SPRITE_GAME_TIMID; break;
     }
     HarvestSprite * sprite = save->npcs.GetHarvestSpriteByCharacterId(sprite_id);
-    setup.experience = sprite->GetMinigameExp(HarvestSprite::TASK_WATER);
+    setup.experience = sprite->GetMinigameExperience(HARVEST_SPRITE_TASK_WATER);
     HarvestSpriteWateringUiScene ui(setup);
     ui.Run();
     bool succeeded = ui.Succeeded();
-    sprite->SetPlayedMinigame(HarvestSprite::TASK_WATER, succeeded);
+    sprite->SetPlayedMinigame(HARVEST_SPRITE_TASK_WATER, succeeded);
     static_cast<ReturnToGameScene *>(continuation.get())->request.harvest_sprite_minigame_succeeded = succeeded;
     save->UpdateWateringMinigameRecord(ui.GetScore());
     return SceneTransitionOwner(continuation.release());

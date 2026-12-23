@@ -527,13 +527,13 @@ static inline bool CanSellPlotContents(FieldPlot const & cell)
 }
 
 extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, GameObject * world,
-    Location const & origin, HarvestSprite::Task task, HarvestSpriteWorkTarget const * reservations)
+    Location const & origin, HarvestSpriteTask task, HarvestSpriteWorkTarget const * reservations)
 {
     HarvestSpriteWorkTarget result;
     i32 x = origin.x;
     i32 y = origin.y;
     switch (task) {
-    case HarvestSprite::TASK_HARVEST: {
+    case HARVEST_SPRITE_TASK_HARVEST: {
         u32 best_distance = 0;
         u32 row = 0;
         Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> * grid;
@@ -564,7 +564,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
         } while (row < Farm::FIELD_HEIGHT);
         break;
     }
-    case HarvestSprite::TASK_WATER: {
+    case HARVEST_SPRITE_TASK_WATER: {
         u32 best_distance = 0;
         u32 row = 0;
         Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> * grid = &farm->field;
@@ -597,7 +597,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
         } while (row < Farm::FIELD_HEIGHT);
         break;
     }
-    case HarvestSprite::TASK_ANIMALS: {
+    case HARVEST_SPRITE_TASK_ANIMALS: {
         Vec2 const & barn_exit = Farm::GetBarnExitPosition();
         Vec2 const & coop_exit = Farm::GetCoopExitPosition();
         Vec2 const & barn_entry = Barn::GetEntrancePosition();
@@ -877,7 +877,7 @@ HarvestSpriteActor::HarvestSpriteActor(GameObject * world, u32 index,
     case HarvestSprite::WORK_APPROACHING_TARGET: {
         behavior = HARVEST_SPRITE_BEHAVIOR_WALK;
         HarvestSprite * sprite = harvest_sprite;
-        speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExp(sprite->GetCurrentTask()));
+        speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExperience(sprite->GetCurrentTask()));
         break;
     }
     case HarvestSprite::WORK_ENTERING_FARM:
@@ -976,7 +976,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
     case HarvestSprite::WORK_AT_HUT:
         if (!context.minute_advanced)
             break;
-        if (sprite->GetCurrentTask() == HarvestSprite::TASK_NONE)
+        if (sprite->GetCurrentTask() == HARVEST_SPRITE_TASK_NONE)
             break;
         if (sprite->GetWorkDaysLeft() == 0)
             break;
@@ -1132,7 +1132,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                 AttemptHarvestSpriteWork(this);
                 break;
             }
-            i32 speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExp(sprite->GetCurrentTask()));
+            i32 speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExperience(sprite->GetCurrentTask()));
             i32 dx = destination.x - x;
             i32 dy = destination.y - y;
             i32 distance = (AbsoluteValue(dx) + AbsoluteValue(dy)) / 2;
@@ -1292,7 +1292,7 @@ extern "C" void AttemptHarvestSpriteWork(HarvestSpriteActor * state)
     HarvestSpriteWorkStateData data;
     data.frames_remaining = RandomBelow(180);
     data.wander_behavior = HARVEST_SPRITE_BEHAVIOR_IDLE;
-    u32 experience = state->harvest_sprite->GetTaskExp(
+    u32 experience = state->harvest_sprite->GetTaskExperience(
         state->harvest_sprite->GetCurrentTask());
     data.wander_cycles_until_target = (RandomBelow(256 - experience) >> 6) + 2;
     state->harvest_sprite->SetWorkMovementState(data);
@@ -1338,14 +1338,14 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
         StartHarvestSpriteEffect(visual, state->entry_index, position.x, position.y);
     }
 
-    HarvestSprite::Task task;
+    HarvestSpriteTask task;
     switch (target.kind)
     {
         case HARVEST_SPRITE_TARGET_NONE:
             goto failure;
         case HARVEST_SPRITE_TARGET_WATER_PLOT:
             world->WaterFarmSoil(Location(MAP_FARM, state->GetQ16X() >> 16, state->GetQ16Y() >> 16));
-            task = HarvestSprite::TASK_WATER;
+            task = HARVEST_SPRITE_TASK_WATER;
             break;
         case HARVEST_SPRITE_TARGET_HARVEST_PLOT: {
             RucksackItem item;
@@ -1363,26 +1363,26 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
                 default:
                     goto failure;
             }
-            task = HarvestSprite::TASK_HARVEST;
+            task = HARVEST_SPRITE_TASK_HARVEST;
             break;
         }
         case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
             state->farm->coop.SubtractStoredBushels(1);
             state->farm->coop.SetBushelForStall(target.x_or_index);
             world->RefreshChickenFeedTrough(target.x_or_index);
-            task = HarvestSprite::TASK_ANIMALS;
+            task = HARVEST_SPRITE_TASK_ANIMALS;
             break;
         case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH:
             state->farm->barn.SubtractStoredBushels(1);
             state->farm->barn.SetBushelForStall(target.x_or_index);
             world->RefreshBarnFeedTrough(target.x_or_index);
-            task = HarvestSprite::TASK_ANIMALS;
+            task = HARVEST_SPRITE_TASK_ANIMALS;
             break;
         case HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH:
             state->farm->barn.SubtractStoredBushels(1);
             state->farm->barn.SetBushelForPregnancyStall(target.x_or_index);
             world->RefreshBarnFeedTrough(target.x_or_index + Barn::MAX_CAPACITY);
-            task = HarvestSprite::TASK_ANIMALS;
+            task = HARVEST_SPRITE_TASK_ANIMALS;
             break;
         case HARVEST_SPRITE_TARGET_BARN_ANIMAL: {
             u32 entity_id = target.x_or_index + ENTITY_BARN_ANIMAL_SLOT_1;
@@ -1402,7 +1402,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
                 world->ShipProduct(Product(Article(article)));
             }
             entity->PauseMovement(60);
-            task = HarvestSprite::TASK_ANIMALS;
+            task = HARVEST_SPRITE_TASK_ANIMALS;
             break;
         }
         case HARVEST_SPRITE_TARGET_CHICKEN: {
@@ -1413,7 +1413,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
             if (entity->CanBeBrushed())
                 entity->Brush();
             entity->PauseMovement(60);
-            task = HarvestSprite::TASK_ANIMALS;
+            task = HARVEST_SPRITE_TASK_ANIMALS;
             break;
         }
         case HARVEST_SPRITE_TARGET_EGG: {
@@ -1425,7 +1425,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
             GetGameWorld(*state)->RemoveEntity(entity_id);
             state->farm->coop.RemoveEgg(target.x_or_index);
             world->ShipProduct(Product(Food(food)));
-            task = HarvestSprite::TASK_ANIMALS;
+            task = HARVEST_SPRITE_TASK_ANIMALS;
             break;
         }
         default:
@@ -1434,10 +1434,10 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
             return false;
     }
 
-    u8 experience_chances[HarvestSprite::NUM_TASKS];
+    u8 experience_chances[HARVEST_SPRITE_TASK_COUNT];
     memcpy(experience_chances, gHarvestSpriteWorkExperienceChances, sizeof(experience_chances));
-    if (task != HarvestSprite::TASK_NONE && RandomBelow(200) < experience_chances[task])
-        state->harvest_sprite->AddTaskExp(task, 1);
+    if (task != HARVEST_SPRITE_TASK_NONE && RandomBelow(200) < experience_chances[task])
+        state->harvest_sprite->AddTaskExperience(task, 1);
     return true;
 }
 

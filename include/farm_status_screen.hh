@@ -227,7 +227,7 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
     UiTextTileBuffer<WORK_ASSIGNMENT_WIDTH> work_assignment;
     UiTextTileBuffer<12> not_assigned;
     UiTextTileBuffer<12> name_tiles[HARVEST_SPRITE_COUNT];
-    FarmStatusEntries<ScrollMenuSpriteRow, HARVEST_SPRITE_COUNT * HarvestSprite::NUM_TASKS> task_markers;
+    FarmStatusEntries<ScrollMenuSpriteRow, HARVEST_SPRITE_COUNT * HARVEST_SPRITE_TASK_COUNT> task_markers;
 };
 
 struct FarmStatusEarningsPage : ScrollMenuPage {
