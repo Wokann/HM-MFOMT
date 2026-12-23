@@ -1,12 +1,7 @@
 #ifndef GUARD_CONSTANTS_FESTIVALS_H
 #define GUARD_CONSTANTS_FESTIVALS_H
 
-/* Livestock-family selectors used specifically by the festival-entry screen.
- * This domain differs from AnimalKind: chicken is zero here, followed by
- * cow and sheep. All four ROM script sets use the same order.
- *
- * 祭典参赛选择界面专用的家畜类别。该编号域不同于 AnimalKind：鸡为 0，
- * 随后是牛和羊；四套 ROM 脚本使用相同顺序。 */
+/* The entry screen numbers chickens first, independently of AnimalKind. 报名界面单独编号，鸡排在首位。 */
 enum FestivalAnimalKind
 {
     FESTIVAL_ANIMAL_CHICKEN = 0,
@@ -14,24 +9,14 @@ enum FestivalAnimalKind
     FESTIVAL_ANIMAL_SHEEP = 2,
 };
 
-/* Horse-race interface modes confirmed by the race-start and betting branches
- * in all four ROM script sets.
- *
- * 四套 ROM 的正式开赛与下注分支共同确认的赛马界面模式。 */
+/* Betting and competing use the same race screen. 投注和参赛共用赛马界面。 */
 enum FestivalHorseRaceMode
 {
     FESTIVAL_HORSE_RACE_MODE_BETTING = 0,
     FESTIVAL_HORSE_RACE_MODE_COMPETE = 1,
 };
 
-/* Results returned by the horse-race interface in both betting and player-
- * competition modes. All four event scripts dispatch the same four values:
- * -1 cancels the interface, 0 closes without a race result, 1 reports a player
- * victory, and 2 reports a player loss.
- *
- * 赛马界面在投注及玩家参赛模式下返回的结果。四个版本的事件脚本都分派相同的
- * 四个值：-1 表示取消界面，0 表示未产生比赛结果便关闭，1 表示玩家获胜，2 表示
- * 玩家落败。 */
+/* Both race modes return these values to the host script. 两种赛马模式都将以下结果返回给主持人脚本。 */
 enum FestivalHorseRaceInterfaceResult
 {
     FESTIVAL_HORSE_RACE_INTERFACE_CANCELLED = -1,
@@ -40,20 +25,14 @@ enum FestivalHorseRaceInterfaceResult
     FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_LOST = 2,
 };
 
-/* Horse-race entry generation modes confirmed by the invitation choice and
- * daily race-state reset scripts in all four targets.
- *
- * 四个目标的参赛邀请选项及每日赛马状态重置脚本共同确认的参赛阵容生成模式。 */
+/* The invitation determines whether to include the player's horse. 邀请结果决定参赛名单是否包含玩家的马。 */
 enum FestivalHorseRaceEntryMode
 {
     FESTIVAL_HORSE_RACE_ENTRIES_NPC_ONLY = 0,
     FESTIVAL_HORSE_RACE_ENTRIES_INCLUDE_PLAYER_HORSE = 1,
 };
 
-/* Dog-frisbee interface modes confirmed by the beach practice and festival
- * contest scripts in all four targets.
- *
- * 四个目标的海滩自由练习与祭典比赛脚本共同确认的爱犬飞盘界面模式。 */
+/* Beach practice and the festival contest share the frisbee game. 海滩练习和飞盘大赛共用同一个小游戏。 */
 enum FestivalFrisbeeMode
 {
     FESTIVAL_FRISBEE_MODE_PRACTICE = 0,
@@ -113,15 +92,7 @@ enum FestivalFireworksPartner
     FESTIVAL_FIREWORKS_PARTNER_DOCTOR = 5,
 };
 
-/* Festival invitation variables use the same 0/1/2 lifecycle in all four
- * targets: the dispatcher writes 1 before calling the home invitation scene,
- * and that scene writes 2 after the visitor leaves regardless of whether the
- * player enters an animal. Animal-entry variables are separate booleans; 1
- * means the player's selected animal was registered for that contest.
- *
- * 四个目标版本的节日邀请变量都使用同一套 0/1/2 生命周期：派发器在调用上门
- * 邀请场景前写入 1，来访者离开后场景写入 2，与玩家是否报名动物无关。动物报名
- * 变量是独立布尔值；1 表示玩家选定的动物已经登记参加该项比赛。 */
+/* The visit ends even if the player declines to enter. 玩家拒绝报名时，来访事件也会结束。 */
 enum FestivalInvitationState
 {
     FESTIVAL_INVITATION_NOT_TRIGGERED = 0,
@@ -129,24 +100,14 @@ enum FestivalInvitationState
     FESTIVAL_INVITATION_COMPLETED = 2,
 };
 
-/* Binary festival-entry selection state shared by all four targets. Festival
- * registration scripts clear it before selection and set it only after the
- * chosen animal has been registered successfully.
- *
- * 四个目标共用的二态节日报名选择状态。节日报名脚本会在选择前清零，并且只在
- * 所选动物成功登记后将其设为已选择。 */
+/* Registration sets this flag after an animal is selected. 报名时选定参赛动物后置位。 */
 enum FestivalEntrySelection
 {
     FESTIVAL_PLAYER_ENTRY_NOT_SELECTED = 0,
     FESTIVAL_PLAYER_ENTRY_SELECTED = 1,
 };
 
-/* Horse-race result state shared by the spring and fall race fields. The
- * festival host writes 1 only for the winning result branch and clears the
- * field to 0 for every non-winning/reset branch in all four script sets.
- *
- * 春、秋赛马结果字段共用的状态。四套脚本中，节日主持人仅在获胜分支写入 1，
- * 所有未获胜及重置分支均写入 0。 */
+/* Both seasons record only whether the player won. 春秋赛马只记录玩家是否获胜。 */
 enum FestivalHorseRaceResult
 {
     FESTIVAL_HORSE_RACE_RESULT_NOT_WON = 0,

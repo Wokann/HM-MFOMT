@@ -387,7 +387,7 @@ GameEventState::GameEventState()
     spring_horse_race_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     spring_horse_race_player_entry_selected = FESTIVAL_PLAYER_ENTRY_NOT_SELECTED;
     spring_horse_race_phase = FESTIVAL_PHASE_INACTIVE;
-    spring_horse_race_result = 0;
+    spring_horse_race_result = FESTIVAL_HORSE_RACE_RESULT_NOT_WON;
     cooking_festival_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     cooking_festival_opening_phase = FESTIVAL_PHASE_INACTIVE;
     cooking_festival_dish_category = 0;
@@ -397,17 +397,17 @@ GameEventState::GameEventState()
     frisbee_tournament_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     frisbee_tournament_player_dog_entry_selected = FESTIVAL_PLAYER_ENTRY_NOT_SELECTED;
     beach_day_festival_phase = FESTIVAL_PHASE_INACTIVE;
-    frisbee_tournament_result = 0;
+    frisbee_tournament_result = FESTIVAL_CONTEST_RESULT_NOT_WON;
     chicken_festival_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     chicken_festival_player_entry_selected = FESTIVAL_PLAYER_ENTRY_NOT_SELECTED;
     chicken_festival_phase = FESTIVAL_PHASE_INACTIVE;
-    chicken_festival_result = 0;
+    chicken_festival_result = FESTIVAL_CONTEST_RESULT_NOT_WON;
     cow_festival_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     cow_festival_player_entry_selected = FESTIVAL_PLAYER_ENTRY_NOT_SELECTED;
     cow_festival_phase = FESTIVAL_PHASE_INACTIVE;
-    cow_festival_result = 0;
+    cow_festival_result = FESTIVAL_CONTEST_RESULT_NOT_WON;
     fireworks_festival_phase = FESTIVAL_PHASE_INACTIVE;
-    fireworks_festival_partner = 0;
+    fireworks_festival_partner = FESTIVAL_FIREWORKS_PARTNER_NONE;
     music_festival_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     music_festival_player_performance_accepted = 0;
     music_festival_phase = FESTIVAL_PHASE_INACTIVE;
@@ -423,11 +423,11 @@ GameEventState::GameEventState()
     fall_horse_race_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     fall_horse_race_player_entry_selected = FESTIVAL_PLAYER_ENTRY_NOT_SELECTED;
     fall_horse_race_phase = FESTIVAL_PHASE_INACTIVE;
-    fall_horse_race_result = 0;
+    fall_horse_race_result = FESTIVAL_HORSE_RACE_RESULT_NOT_WON;
     sheep_festival_invitation_event_state = FESTIVAL_INVITATION_NOT_TRIGGERED;
     sheep_festival_player_entry_selected = FESTIVAL_PLAYER_ENTRY_NOT_SELECTED;
     sheep_festival_phase = FESTIVAL_PHASE_INACTIVE;
-    sheep_festival_result = 0;
+    sheep_festival_result = FESTIVAL_CONTEST_RESULT_NOT_WON;
     pumpkin_festival_may_treat_visit_event_state = 0;
     pumpkin_festival_stu_treat_visit_event_state = 0;
     pumpkin_festival_popuri_treat_visit_event_state = 0;
@@ -453,7 +453,7 @@ GameEventState::GameEventState()
     winter_thanksgiving_gift_given_to_gourmet = 0;
     starry_night_invitation_mail_delivery_event_state = 0;
 
-    starry_night_host = 0;
+    starry_night_host = STARRY_NIGHT_HOST_NONE;
     starry_night_popuri_household_event_state = 0;
     starry_night_ann_household_event_state = 0;
     starry_night_elli_household_event_state = 0;
