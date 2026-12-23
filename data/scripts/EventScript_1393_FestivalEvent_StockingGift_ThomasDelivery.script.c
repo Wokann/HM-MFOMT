@@ -96,7 +96,7 @@ void EventScript_1393_FestivalEvent_StockingGift_ThomasDelivery(void)
     MarkNpcSpokenTo(ENTITY_THOMAS);
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    if (VarGet(VAR_HAS_STOCKING) == FALSE)
+    if (VarGet(VAR_FARMHOUSE_HAS_STOCKING) == FALSE)
     {
         ShowTalkMessage(gText_FestivalEvent_StockingGift_ThomasDelivery_NoStockingInstalled);
         CloseTalkWindow();
@@ -105,7 +105,7 @@ void EventScript_1393_FestivalEvent_StockingGift_ThomasDelivery(void)
     }
     else
     {
-        if (VarGet(VAR_STOCKING_ARTICLE_ID) == ITEM_ARTICLE_NONE)
+        if (VarGet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID) == ITEM_ARTICLE_NONE)
         {
             ShowTalkMessage(gText_FestivalEvent_StockingGift_ThomasDelivery_GiftPlacedInEmptyStocking);
             CloseTalkWindow();
@@ -114,19 +114,19 @@ void EventScript_1393_FestivalEvent_StockingGift_ThomasDelivery(void)
             {
                 case THOMAS_STOCKING_GIFT_NONE:
                 case THOMAS_STOCKING_GIFT_MYSTRILE:
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_MYSTRILE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_MYSTRILE);
                     break;
                 case THOMAS_STOCKING_GIFT_ORICHALC:
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_ORICHALC);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_ORICHALC);
                     break;
                 case THOMAS_STOCKING_GIFT_MOON_STONE:
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_MOON_STONE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_MOON_STONE);
                     break;
                 case THOMAS_STOCKING_GIFT_SAND_ROSE:
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_SAND_ROSE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_SAND_ROSE);
                     break;
                 case THOMAS_STOCKING_GIFT_ALEXANDRITE:
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_ALEXANDRITE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_ALEXANDRITE);
                     break;
             }
             VarSet(VAR_THOMAS_STOCKING_GIFT_SELECTION, THOMAS_STOCKING_GIFT_NONE);

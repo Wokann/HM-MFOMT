@@ -7,7 +7,7 @@
 void EventScript_0164_LocationInteraction_InspectEmptyLumberStorage(void)
 {
     int var_0;
-    var_0 = VarGet(VAR_STORED_LUMBER);
+    var_0 = VarGet(VAR_FARM_STORED_LUMBER);
     if (IsPlayerRidingHorse())
     {
         OpenTalkWindow();
@@ -26,7 +26,7 @@ void EventScript_0164_LocationInteraction_InspectEmptyLumberStorage(void)
         else
         {
             SetPlayerHeldArticle(ITEM_ARTICLE_LUMBER);
-            VarSet(VAR_STORED_LUMBER, var_0 - 1);
+            VarSet(VAR_FARM_STORED_LUMBER, var_0 - 1);
         }
     }
     else
@@ -40,7 +40,7 @@ void EventScript_0164_LocationInteraction_InspectEmptyLumberStorage(void)
             else
             {
                 UsePlayerHeldItem();
-                VarSet(VAR_STORED_LUMBER, var_0 + 1);
+                VarSet(VAR_FARM_STORED_LUMBER, var_0 + 1);
             }
         }
         else

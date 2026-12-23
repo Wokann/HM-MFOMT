@@ -9,7 +9,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
     int var_0, var_1, var_2, var_3;
     if (VarGet(VAR_FARMHOUSE_UPGRADE_LEVEL) == FARMHOUSE_UPGRADE_ORIGINAL)
     {
-        if (VarGet(VAR_HAS_CLOCK) == FALSE || VarGet(VAR_HAS_MIRROR) == FALSE)
+        if (VarGet(VAR_FARMHOUSE_HAS_CLOCK) == FALSE || VarGet(VAR_FARMHOUSE_HAS_MIRROR) == FALSE)
         {
             switch (VarGet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS))
             {
@@ -17,7 +17,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                 case 2:
                 case 4:
                 case 6:
-                    if (VarGet(VAR_HAS_CLOCK) == TRUE)
+                    if (VarGet(VAR_FARMHOUSE_HAS_CLOCK) == TRUE)
                     {
                         var_1 = 1;
                     }
@@ -30,7 +30,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                 case 3:
                 case 5:
                 case 7:
-                    if (VarGet(VAR_HAS_MIRROR) == TRUE)
+                    if (VarGet(VAR_FARMHOUSE_HAS_MIRROR) == TRUE)
                     {
                         var_1 = 0;
                     }
@@ -48,7 +48,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
     }
     else
     {
-        if (VarGet(VAR_HAS_REFRIGERATOR) == FALSE || VarGet(VAR_HAS_SHELF) == FALSE)
+        if (VarGet(VAR_FARMHOUSE_HAS_REFRIGERATOR) == FALSE || VarGet(VAR_FARMHOUSE_HAS_SHELF) == FALSE)
         {
             switch (VarGet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS))
             {
@@ -56,7 +56,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                 case 2:
                 case 4:
                 case 6:
-                    if (VarGet(VAR_HAS_REFRIGERATOR) == TRUE)
+                    if (VarGet(VAR_FARMHOUSE_HAS_REFRIGERATOR) == TRUE)
                     {
                         var_1 = 3;
                     }
@@ -69,7 +69,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                 case 3:
                 case 5:
                 case 7:
-                    if (VarGet(VAR_HAS_SHELF) == TRUE)
+                    if (VarGet(VAR_FARMHOUSE_HAS_SHELF) == TRUE)
                     {
                         var_1 = 2;
                     }
@@ -82,54 +82,54 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
         }
         else
         {
-            if (VarGet(VAR_HAS_KITCHEN) == FALSE)
+            if (VarGet(VAR_FARMHOUSE_HAS_KITCHEN) == FALSE)
             {
                 var_1 = 4;
             }
             else
             {
-                if (VarGet(VAR_HAS_KITCHEN_KNIFE) == FALSE || VarGet(VAR_HAS_KITCHEN_FRYING_PAN) == FALSE || VarGet(VAR_HAS_KITCHEN_POT) == FALSE || VarGet(VAR_HAS_KITCHEN_MIXER) == FALSE || VarGet(VAR_HAS_KITCHEN_WHISK) == FALSE || VarGet(VAR_HAS_KITCHEN_ROLLING_PIN) == FALSE || VarGet(VAR_HAS_KITCHEN_OVEN) == FALSE || VarGet(VAR_HAS_KITCHEN_SEASONING_SET) == FALSE)
+                if (VarGet(VAR_KITCHEN_HAS_KNIFE) == FALSE || VarGet(VAR_KITCHEN_HAS_FRYING_PAN) == FALSE || VarGet(VAR_KITCHEN_HAS_POT) == FALSE || VarGet(VAR_KITCHEN_HAS_MIXER) == FALSE || VarGet(VAR_KITCHEN_HAS_WHISK) == FALSE || VarGet(VAR_KITCHEN_HAS_ROLLING_PIN) == FALSE || VarGet(VAR_KITCHEN_HAS_OVEN) == FALSE || VarGet(VAR_KITCHEN_HAS_SEASONING_SET) == FALSE)
                 {
                     switch (VarGet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS))
                     {
                         case 0:
-                            if (VarGet(VAR_HAS_KITCHEN_KNIFE) == FALSE)
+                            if (VarGet(VAR_KITCHEN_HAS_KNIFE) == FALSE)
                             {
                                 var_1 = 7;
                             }
                             else
                             {
-                                if (VarGet(VAR_HAS_KITCHEN_FRYING_PAN) == FALSE)
+                                if (VarGet(VAR_KITCHEN_HAS_FRYING_PAN) == FALSE)
                                 {
                                     var_1 = 8;
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_HAS_KITCHEN_POT) == FALSE)
+                                    if (VarGet(VAR_KITCHEN_HAS_POT) == FALSE)
                                     {
                                         var_1 = 9;
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_HAS_KITCHEN_MIXER) == FALSE)
+                                        if (VarGet(VAR_KITCHEN_HAS_MIXER) == FALSE)
                                         {
                                             var_1 = 10;
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_HAS_KITCHEN_WHISK) == FALSE)
+                                            if (VarGet(VAR_KITCHEN_HAS_WHISK) == FALSE)
                                             {
                                                 var_1 = 11;
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_HAS_KITCHEN_ROLLING_PIN) == FALSE)
+                                                if (VarGet(VAR_KITCHEN_HAS_ROLLING_PIN) == FALSE)
                                                 {
                                                     var_1 = 12;
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_HAS_KITCHEN_OVEN) == FALSE)
+                                                    if (VarGet(VAR_KITCHEN_HAS_OVEN) == FALSE)
                                                     {
                                                         var_1 = 13;
                                                     }
@@ -145,43 +145,43 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             }
                             break;
                         case 1:
-                            if (VarGet(VAR_HAS_KITCHEN_FRYING_PAN) == FALSE)
+                            if (VarGet(VAR_KITCHEN_HAS_FRYING_PAN) == FALSE)
                             {
                                 var_1 = 8;
                             }
                             else
                             {
-                                if (VarGet(VAR_HAS_KITCHEN_POT) == FALSE)
+                                if (VarGet(VAR_KITCHEN_HAS_POT) == FALSE)
                                 {
                                     var_1 = 9;
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_HAS_KITCHEN_MIXER) == FALSE)
+                                    if (VarGet(VAR_KITCHEN_HAS_MIXER) == FALSE)
                                     {
                                         var_1 = 10;
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_HAS_KITCHEN_WHISK) == FALSE)
+                                        if (VarGet(VAR_KITCHEN_HAS_WHISK) == FALSE)
                                         {
                                             var_1 = 11;
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_HAS_KITCHEN_ROLLING_PIN) == FALSE)
+                                            if (VarGet(VAR_KITCHEN_HAS_ROLLING_PIN) == FALSE)
                                             {
                                                 var_1 = 12;
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_HAS_KITCHEN_OVEN) == FALSE)
+                                                if (VarGet(VAR_KITCHEN_HAS_OVEN) == FALSE)
                                                 {
                                                     var_1 = 13;
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_HAS_KITCHEN_SEASONING_SET) == FALSE)
+                                                    if (VarGet(VAR_KITCHEN_HAS_SEASONING_SET) == FALSE)
                                                     {
                                                         var_1 = 14;
                                                     }
@@ -197,43 +197,43 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             }
                             break;
                         case 2:
-                            if (VarGet(VAR_HAS_KITCHEN_POT) == FALSE)
+                            if (VarGet(VAR_KITCHEN_HAS_POT) == FALSE)
                             {
                                 var_1 = 9;
                             }
                             else
                             {
-                                if (VarGet(VAR_HAS_KITCHEN_MIXER) == FALSE)
+                                if (VarGet(VAR_KITCHEN_HAS_MIXER) == FALSE)
                                 {
                                     var_1 = 10;
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_HAS_KITCHEN_WHISK) == FALSE)
+                                    if (VarGet(VAR_KITCHEN_HAS_WHISK) == FALSE)
                                     {
                                         var_1 = 11;
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_HAS_KITCHEN_ROLLING_PIN) == FALSE)
+                                        if (VarGet(VAR_KITCHEN_HAS_ROLLING_PIN) == FALSE)
                                         {
                                             var_1 = 12;
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_HAS_KITCHEN_OVEN) == FALSE)
+                                            if (VarGet(VAR_KITCHEN_HAS_OVEN) == FALSE)
                                             {
                                                 var_1 = 13;
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_HAS_KITCHEN_SEASONING_SET) == FALSE)
+                                                if (VarGet(VAR_KITCHEN_HAS_SEASONING_SET) == FALSE)
                                                 {
                                                     var_1 = 14;
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_HAS_KITCHEN_KNIFE) == FALSE)
+                                                    if (VarGet(VAR_KITCHEN_HAS_KNIFE) == FALSE)
                                                     {
                                                         var_1 = 7;
                                                     }
@@ -249,43 +249,43 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             }
                             break;
                         case 3:
-                            if (VarGet(VAR_HAS_KITCHEN_MIXER) == FALSE)
+                            if (VarGet(VAR_KITCHEN_HAS_MIXER) == FALSE)
                             {
                                 var_1 = 10;
                             }
                             else
                             {
-                                if (VarGet(VAR_HAS_KITCHEN_WHISK) == FALSE)
+                                if (VarGet(VAR_KITCHEN_HAS_WHISK) == FALSE)
                                 {
                                     var_1 = 11;
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_HAS_KITCHEN_ROLLING_PIN) == FALSE)
+                                    if (VarGet(VAR_KITCHEN_HAS_ROLLING_PIN) == FALSE)
                                     {
                                         var_1 = 12;
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_HAS_KITCHEN_OVEN) == FALSE)
+                                        if (VarGet(VAR_KITCHEN_HAS_OVEN) == FALSE)
                                         {
                                             var_1 = 13;
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_HAS_KITCHEN_SEASONING_SET) == FALSE)
+                                            if (VarGet(VAR_KITCHEN_HAS_SEASONING_SET) == FALSE)
                                             {
                                                 var_1 = 14;
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_HAS_KITCHEN_KNIFE) == FALSE)
+                                                if (VarGet(VAR_KITCHEN_HAS_KNIFE) == FALSE)
                                                 {
                                                     var_1 = 7;
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_HAS_KITCHEN_FRYING_PAN) == FALSE)
+                                                    if (VarGet(VAR_KITCHEN_HAS_FRYING_PAN) == FALSE)
                                                     {
                                                         var_1 = 8;
                                                     }
@@ -301,43 +301,43 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             }
                             break;
                         case 4:
-                            if (VarGet(VAR_HAS_KITCHEN_WHISK) == FALSE)
+                            if (VarGet(VAR_KITCHEN_HAS_WHISK) == FALSE)
                             {
                                 var_1 = 11;
                             }
                             else
                             {
-                                if (VarGet(VAR_HAS_KITCHEN_ROLLING_PIN) == FALSE)
+                                if (VarGet(VAR_KITCHEN_HAS_ROLLING_PIN) == FALSE)
                                 {
                                     var_1 = 12;
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_HAS_KITCHEN_OVEN) == FALSE)
+                                    if (VarGet(VAR_KITCHEN_HAS_OVEN) == FALSE)
                                     {
                                         var_1 = 13;
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_HAS_KITCHEN_SEASONING_SET) == FALSE)
+                                        if (VarGet(VAR_KITCHEN_HAS_SEASONING_SET) == FALSE)
                                         {
                                             var_1 = 14;
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_HAS_KITCHEN_KNIFE) == FALSE)
+                                            if (VarGet(VAR_KITCHEN_HAS_KNIFE) == FALSE)
                                             {
                                                 var_1 = 7;
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_HAS_KITCHEN_FRYING_PAN) == FALSE)
+                                                if (VarGet(VAR_KITCHEN_HAS_FRYING_PAN) == FALSE)
                                                 {
                                                     var_1 = 8;
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_HAS_KITCHEN_POT) == FALSE)
+                                                    if (VarGet(VAR_KITCHEN_HAS_POT) == FALSE)
                                                     {
                                                         var_1 = 9;
                                                     }
@@ -353,43 +353,43 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             }
                             break;
                         case 5:
-                            if (VarGet(VAR_HAS_KITCHEN_ROLLING_PIN) == FALSE)
+                            if (VarGet(VAR_KITCHEN_HAS_ROLLING_PIN) == FALSE)
                             {
                                 var_1 = 12;
                             }
                             else
                             {
-                                if (VarGet(VAR_HAS_KITCHEN_OVEN) == FALSE)
+                                if (VarGet(VAR_KITCHEN_HAS_OVEN) == FALSE)
                                 {
                                     var_1 = 13;
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_HAS_KITCHEN_SEASONING_SET) == FALSE)
+                                    if (VarGet(VAR_KITCHEN_HAS_SEASONING_SET) == FALSE)
                                     {
                                         var_1 = 14;
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_HAS_KITCHEN_KNIFE) == FALSE)
+                                        if (VarGet(VAR_KITCHEN_HAS_KNIFE) == FALSE)
                                         {
                                             var_1 = 7;
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_HAS_KITCHEN_FRYING_PAN) == FALSE)
+                                            if (VarGet(VAR_KITCHEN_HAS_FRYING_PAN) == FALSE)
                                             {
                                                 var_1 = 8;
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_HAS_KITCHEN_POT) == FALSE)
+                                                if (VarGet(VAR_KITCHEN_HAS_POT) == FALSE)
                                                 {
                                                     var_1 = 9;
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_HAS_KITCHEN_MIXER) == FALSE)
+                                                    if (VarGet(VAR_KITCHEN_HAS_MIXER) == FALSE)
                                                     {
                                                         var_1 = 10;
                                                     }
@@ -405,43 +405,43 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             }
                             break;
                         case 6:
-                            if (VarGet(VAR_HAS_KITCHEN_OVEN) == FALSE)
+                            if (VarGet(VAR_KITCHEN_HAS_OVEN) == FALSE)
                             {
                                 var_1 = 13;
                             }
                             else
                             {
-                                if (VarGet(VAR_HAS_KITCHEN_SEASONING_SET) == FALSE)
+                                if (VarGet(VAR_KITCHEN_HAS_SEASONING_SET) == FALSE)
                                 {
                                     var_1 = 14;
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_HAS_KITCHEN_KNIFE) == FALSE)
+                                    if (VarGet(VAR_KITCHEN_HAS_KNIFE) == FALSE)
                                     {
                                         var_1 = 7;
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_HAS_KITCHEN_FRYING_PAN) == FALSE)
+                                        if (VarGet(VAR_KITCHEN_HAS_FRYING_PAN) == FALSE)
                                         {
                                             var_1 = 8;
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_HAS_KITCHEN_POT) == FALSE)
+                                            if (VarGet(VAR_KITCHEN_HAS_POT) == FALSE)
                                             {
                                                 var_1 = 9;
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_HAS_KITCHEN_MIXER) == FALSE)
+                                                if (VarGet(VAR_KITCHEN_HAS_MIXER) == FALSE)
                                                 {
                                                     var_1 = 10;
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_HAS_KITCHEN_WHISK) == FALSE)
+                                                    if (VarGet(VAR_KITCHEN_HAS_WHISK) == FALSE)
                                                     {
                                                         var_1 = 11;
                                                     }
@@ -457,43 +457,43 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             }
                             break;
                         case 7:
-                            if (VarGet(VAR_HAS_KITCHEN_SEASONING_SET) == FALSE)
+                            if (VarGet(VAR_KITCHEN_HAS_SEASONING_SET) == FALSE)
                             {
                                 var_1 = 14;
                             }
                             else
                             {
-                                if (VarGet(VAR_HAS_KITCHEN_KNIFE) == FALSE)
+                                if (VarGet(VAR_KITCHEN_HAS_KNIFE) == FALSE)
                                 {
                                     var_1 = 7;
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_HAS_KITCHEN_FRYING_PAN) == FALSE)
+                                    if (VarGet(VAR_KITCHEN_HAS_FRYING_PAN) == FALSE)
                                     {
                                         var_1 = 8;
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_HAS_KITCHEN_POT) == FALSE)
+                                        if (VarGet(VAR_KITCHEN_HAS_POT) == FALSE)
                                         {
                                             var_1 = 9;
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_HAS_KITCHEN_MIXER) == FALSE)
+                                            if (VarGet(VAR_KITCHEN_HAS_MIXER) == FALSE)
                                             {
                                                 var_1 = 10;
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_HAS_KITCHEN_WHISK) == FALSE)
+                                                if (VarGet(VAR_KITCHEN_HAS_WHISK) == FALSE)
                                                 {
                                                     var_1 = 11;
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_HAS_KITCHEN_ROLLING_PIN) == FALSE)
+                                                    if (VarGet(VAR_KITCHEN_HAS_ROLLING_PIN) == FALSE)
                                                     {
                                                         var_1 = 12;
                                                     }
@@ -512,7 +512,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_HAS_CLOCK) == FALSE || VarGet(VAR_HAS_MIRROR) == FALSE)
+                    if (VarGet(VAR_FARMHOUSE_HAS_CLOCK) == FALSE || VarGet(VAR_FARMHOUSE_HAS_MIRROR) == FALSE)
                     {
                         switch (VarGet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS))
                         {
@@ -520,7 +520,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             case 2:
                             case 4:
                             case 6:
-                                if (VarGet(VAR_HAS_CLOCK) == TRUE)
+                                if (VarGet(VAR_FARMHOUSE_HAS_CLOCK) == TRUE)
                                 {
                                     var_1 = 1;
                                 }
@@ -533,7 +533,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                             case 3:
                             case 5:
                             case 7:
-                                if (VarGet(VAR_HAS_MIRROR) == TRUE)
+                                if (VarGet(VAR_FARMHOUSE_HAS_MIRROR) == TRUE)
                                 {
                                     var_1 = 0;
                                 }
@@ -552,7 +552,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                         }
                         else
                         {
-                            if (VarGet(VAR_HAS_CARPET) == FALSE || VarGet(VAR_HAS_LARGE_BED) == FALSE)
+                            if (VarGet(VAR_FARMHOUSE_HAS_CARPET) == FALSE || VarGet(VAR_FARMHOUSE_HAS_LARGE_BED) == FALSE)
                             {
                                 switch (VarGet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS))
                                 {
@@ -560,7 +560,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                                     case 2:
                                     case 4:
                                     case 6:
-                                        if (VarGet(VAR_HAS_CARPET) == TRUE)
+                                        if (VarGet(VAR_FARMHOUSE_HAS_CARPET) == TRUE)
                                         {
                                             var_1 = 6;
                                         }
@@ -573,7 +573,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                                     case 3:
                                     case 5:
                                     case 7:
-                                        if (VarGet(VAR_HAS_LARGE_BED) == TRUE)
+                                        if (VarGet(VAR_FARMHOUSE_HAS_LARGE_BED) == TRUE)
                                         {
                                             var_1 = 5;
                                         }

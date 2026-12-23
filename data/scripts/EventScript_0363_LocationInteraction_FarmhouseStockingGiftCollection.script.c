@@ -6,9 +6,9 @@
 
 void EventScript_0363_LocationInteraction_FarmhouseStockingGiftCollection(void)
 {
-    if (VarGet(VAR_HAS_STOCKING) == TRUE)
+    if (VarGet(VAR_FARMHOUSE_HAS_STOCKING) == TRUE)
     {
-        switch (VarGet(VAR_STOCKING_ARTICLE_ID))
+        switch (VarGet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID))
         {
             case ITEM_ARTICLE_NONE:
                 OpenTalkWindow();
@@ -27,7 +27,7 @@ void EventScript_0363_LocationInteraction_FarmhouseStockingGiftCollection(void)
                     OpenTalkWindow();
                     ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsMystrile);
                     CloseTalkWindow();
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
@@ -48,7 +48,7 @@ void EventScript_0363_LocationInteraction_FarmhouseStockingGiftCollection(void)
                     OpenTalkWindow();
                     ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsOrichalc);
                     CloseTalkWindow();
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
@@ -69,7 +69,7 @@ void EventScript_0363_LocationInteraction_FarmhouseStockingGiftCollection(void)
                     OpenTalkWindow();
                     ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsAMoonStone);
                     CloseTalkWindow();
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
@@ -90,7 +90,7 @@ void EventScript_0363_LocationInteraction_FarmhouseStockingGiftCollection(void)
                     OpenTalkWindow();
                     ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsSandRose);
                     CloseTalkWindow();
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
@@ -111,7 +111,7 @@ void EventScript_0363_LocationInteraction_FarmhouseStockingGiftCollection(void)
                     OpenTalkWindow();
                     ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsAlexandrite);
                     CloseTalkWindow();
-                    VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
+                    VarSet(VAR_FARMHOUSE_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {

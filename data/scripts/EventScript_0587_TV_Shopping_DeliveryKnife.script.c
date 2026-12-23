@@ -52,7 +52,7 @@ void EventScript_0587_TV_Shopping_DeliveryKnife(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_KITCHEN_KNIFE, TRUE);
+    VarSet(VAR_KITCHEN_HAS_KNIFE, TRUE);
     VarSet(VAR_TV_SHOPPING_KNIFE_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

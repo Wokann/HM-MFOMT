@@ -339,7 +339,7 @@ void EventScript_0933_MinigameEvent_Won_LotteryDrawing(void)
             }
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             WaitFrames(60);
-            if (VarGet(VAR_HAS_RECORD_PLAYER) == FALSE)
+            if (VarGet(VAR_FARMHOUSE_HAS_RECORD_PLAYER) == FALSE)
             {
                 OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_WON);

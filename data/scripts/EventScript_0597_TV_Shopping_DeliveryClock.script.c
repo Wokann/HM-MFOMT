@@ -52,7 +52,7 @@ void EventScript_0597_TV_Shopping_DeliveryClock(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_CLOCK, TRUE);
+    VarSet(VAR_FARMHOUSE_HAS_CLOCK, TRUE);
     VarSet(VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

@@ -34,7 +34,7 @@ void EventScript_0821_NPCEvent_Won_VasePurchase(void)
             ShowTalkMessage(gText_NPCEvent_Won_VasePurchase_WonClaimsVaseIsRareMingDynastyPiece);
             SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
             ShowTalkMessage(gText_NPCEvent_Won_VasePurchase_WonSaysPlayerMustSupplyFlowers);
-            VarSet(VAR_HAS_VASE, TRUE);
+            VarSet(VAR_FARMHOUSE_HAS_VASE, TRUE);
             SubtractMoney(5000);
             AddMarriageCandidateLove(ENTITY_WON, 3000);
             break;

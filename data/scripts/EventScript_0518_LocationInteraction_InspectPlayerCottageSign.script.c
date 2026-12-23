@@ -7,7 +7,7 @@
 void EventScript_0518_LocationInteraction_InspectPlayerCottageSign(void)
 {
     OpenTalkWindow();
-    if (VarGet(VAR_HAS_TOWN_COTTAGE) == TRUE)
+    if (VarGet(VAR_COTTAGE_TOWN_OWNED) == TRUE)
     {
         ShowInstantTalkMessage(gText_LocationInteraction_InspectPlayerCottageSign_CottageSign);
     }

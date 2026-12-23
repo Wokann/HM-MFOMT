@@ -52,7 +52,7 @@ void EventScript_0591_TV_Shopping_DeliveryWhisk(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_KITCHEN_WHISK, TRUE);
+    VarSet(VAR_KITCHEN_HAS_WHISK, TRUE);
     VarSet(VAR_TV_SHOPPING_WHISK_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

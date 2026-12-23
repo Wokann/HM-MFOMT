@@ -52,7 +52,7 @@ void EventScript_0592_TV_Shopping_DeliveryRollingPin(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_KITCHEN_ROLLING_PIN, TRUE);
+    VarSet(VAR_KITCHEN_HAS_ROLLING_PIN, TRUE);
     VarSet(VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

@@ -52,7 +52,7 @@ void EventScript_0588_TV_Shopping_DeliveryFryingPan(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_KITCHEN_FRYING_PAN, TRUE);
+    VarSet(VAR_KITCHEN_HAS_FRYING_PAN, TRUE);
     VarSet(VAR_TV_SHOPPING_FRYING_PAN_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

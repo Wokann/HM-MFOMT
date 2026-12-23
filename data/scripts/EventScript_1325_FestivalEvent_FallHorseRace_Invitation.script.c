@@ -18,7 +18,7 @@ void EventScript_1325_FestivalEvent_FallHorseRace_Invitation(void)
     SetEntityPosition(ENTITY_THOMAS, X(228), Y(145), FACING_UP);
     SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    if (VarGet(VAR_HAS_HORSE) == FALSE)
+    if (VarGet(VAR_HORSE_PRESENT) == FALSE)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);

@@ -68,7 +68,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_RICK_FINAL_RIVAL_EVENT) >= 7)
+                                        if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_RICK_FINAL_RIVAL_EVENT_DAYS) >= 7)
                                         {
                                             if (GetNpcFriendship(ENTITY_KAREN) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                             {
@@ -85,7 +85,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_KAI_FINAL_RIVAL_EVENT) >= 7)
+                                            if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAI_FINAL_RIVAL_EVENT_DAYS) >= 7)
                                             {
                                                 if (GetNpcFriendship(ENTITY_POPURI) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                 {
@@ -102,7 +102,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_CLIFF_FINAL_RIVAL_EVENT) >= 7)
+                                                if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_CLIFF_FINAL_RIVAL_EVENT_DAYS) >= 7)
                                                 {
                                                     if (GetNpcFriendship(ENTITY_ANN) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                     {
@@ -119,7 +119,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_GRAY_FINAL_RIVAL_EVENT) >= 7)
+                                                    if (VarGet(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_GRAY_FINAL_RIVAL_EVENT_DAYS) >= 7)
                                                     {
                                                         if (GetNpcFriendship(ENTITY_MARY) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                         {
@@ -136,7 +136,7 @@ void EventScript_1051_SystemEvent_ScheduleDailyEvents(void)
                                                     }
                                                     else
                                                     {
-                                                        if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_DOCTOR_FINAL_RIVAL_EVENT) >= 7)
+                                                        if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DOCTOR_FINAL_RIVAL_EVENT_DAYS) >= 7)
                                                         {
                                                             if (GetNpcFriendship(ENTITY_ELLI) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                             {

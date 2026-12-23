@@ -52,7 +52,7 @@ void EventScript_0593_TV_Shopping_DeliveryOven(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_KITCHEN_OVEN, TRUE);
+    VarSet(VAR_KITCHEN_HAS_OVEN, TRUE);
     VarSet(VAR_TV_SHOPPING_OVEN_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

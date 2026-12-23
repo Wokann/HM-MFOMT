@@ -12,7 +12,7 @@ void EventScript_0377_CollectibleEvent_TownNorthStreetLampJewelOfTruth(void)
     }
     else
     {
-        if (VarGet(VAR_HAS_SHELF) == TRUE)
+        if (VarGet(VAR_FARMHOUSE_HAS_SHELF) == TRUE)
         {
             if (IsPlayerHoldingNothing() == TRUE)
             {

@@ -202,7 +202,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_GOLDEN_LUMBER_ON_FARM);
                     VarSet(VAR_GAMECUBE_LINK_GOLDEN_LUMBER_ON_FARM_MILESTONE_RECORDED, TRUE);
                 }
-                if (VarGet(VAR_HAS_MOUNTAIN_COTTAGE) == TRUE && VarGet(VAR_HAS_MOUNTAIN_COTTAGE) == TRUE && VarGet(VAR_HAS_SEASIDE_COTTAGE) == TRUE && VarGet(VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED) == FALSE)
+                if (VarGet(VAR_COTTAGE_MOUNTAIN_OWNED) == TRUE && VarGet(VAR_COTTAGE_MOUNTAIN_OWNED) == TRUE && VarGet(VAR_COTTAGE_SEASIDE_OWNED) == TRUE && VarGet(VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED) == FALSE)
                 {
                     SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_MOUNTAIN_AND_SEASIDE_COTTAGES_BUILT);
                     VarSet(VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED, TRUE);
@@ -1230,7 +1230,7 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                         }
                     }
                 }
-                if (VarGet(VAR_HAS_SEASIDE_COTTAGE) == FALSE)
+                if (VarGet(VAR_COTTAGE_SEASIDE_OWNED) == FALSE)
                 {
                     if (VarGet(VAR_GAMECUBE_LINK_LEVEL) == 158)
                     {

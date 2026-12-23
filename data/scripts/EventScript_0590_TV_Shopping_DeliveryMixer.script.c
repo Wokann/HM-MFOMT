@@ -52,7 +52,7 @@ void EventScript_0590_TV_Shopping_DeliveryMixer(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_KITCHEN_MIXER, TRUE);
+    VarSet(VAR_KITCHEN_HAS_MIXER, TRUE);
     VarSet(VAR_TV_SHOPPING_MIXER_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

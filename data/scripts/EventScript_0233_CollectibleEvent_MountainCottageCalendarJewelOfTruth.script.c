@@ -14,7 +14,7 @@ void EventScript_0233_CollectibleEvent_MountainCottageCalendarJewelOfTruth(void)
     }
     else
     {
-        if (VarGet(VAR_HAS_SHELF) == TRUE)
+        if (VarGet(VAR_FARMHOUSE_HAS_SHELF) == TRUE)
         {
             if (IsPlayerHoldingNothing() == TRUE)
             {

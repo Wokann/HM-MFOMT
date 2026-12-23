@@ -52,7 +52,7 @@ void EventScript_0594_TV_Shopping_DeliverySeasoningSet(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_KITCHEN_SEASONING_SET, TRUE);
+    VarSet(VAR_KITCHEN_HAS_SEASONING_SET, TRUE);
     VarSet(VAR_TV_SHOPPING_SEASONING_SET_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

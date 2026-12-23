@@ -52,7 +52,7 @@ void EventScript_0585_TV_Shopping_DeliveryCarpet(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_CARPET, TRUE);
+    VarSet(VAR_FARMHOUSE_HAS_CARPET, TRUE);
     VarSet(VAR_TV_SHOPPING_CARPET_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }

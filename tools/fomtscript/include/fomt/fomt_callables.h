@@ -1950,7 +1950,7 @@ void ObtainPowerBerry(void);
  * Its Farmer-state helper sets a single flag; it does not increment
  * the Power Berry count or restore stamina. Repeating it leaves that flag set
  * rather than stacking another numerical bonus.
- * Read the acquired state with VarGet(VAR_HAS_MYSTIC_BERRY). This is the
+ * Read the acquired state with VarGet(VAR_PLAYER_HAS_MYSTIC_BERRY). This is the
  * Farmer flag, separate from the Kappa reward event's progression state;
  * VarSet cannot write this read-only variable ID.
  *
@@ -1958,7 +1958,7 @@ void ObtainPowerBerry(void);
  * 参数：无。该唯一奖励是否已经领取，仍由调用事件另行记录。
  * 其 Farmer 状态辅助函数仅设置一个标志位，不增加力量果实计数，也不恢复体力。
  * 重复调用只是保持该标志已设置，并不会叠加新的数值奖励。
- * 用 VarGet(VAR_HAS_MYSTIC_BERRY) 读取取得状态；这是 Farmer 的标志，
+ * 用 VarGet(VAR_PLAYER_HAS_MYSTIC_BERRY) 读取取得状态；这是 Farmer 的标志，
  * 与河童奖励事件的进度状态不同。该变量编号只读，不能通过 VarSet 写入。
  */
 void ObtainMysticBerry(void);

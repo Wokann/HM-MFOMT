@@ -62,7 +62,7 @@ void EventScript_0758_NPCEvent_Ellen_KnitsStarryNightStocking(void)
     SetGameTime(18, 0);
     AddNpcFriendship(ENTITY_ELLEN, 20);
     MarkNpcSpokenTo(ENTITY_ELLEN);
-    VarSet(VAR_HAS_STOCKING, TRUE);
+    VarSet(VAR_FARMHOUSE_HAS_STOCKING, TRUE);
     VarSet(VAR_ELLEN_KNITS_STOCKING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
 }

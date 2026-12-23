@@ -7,7 +7,7 @@
 void EventScript_0360_LocationInteraction_RecordPlayer(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5;
-    if (VarGet(VAR_HAS_RECORD_PLAYER) == TRUE)
+    if (VarGet(VAR_FARMHOUSE_HAS_RECORD_PLAYER) == TRUE)
     {
         var_3 = FALSE;
         var_5 = FALSE;

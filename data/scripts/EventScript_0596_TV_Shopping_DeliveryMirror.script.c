@@ -52,7 +52,7 @@ void EventScript_0596_TV_Shopping_DeliveryMirror(void)
     MoveEntityOffMap(ENTITY_ZACK);
     MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
-    VarSet(VAR_HAS_MIRROR, TRUE);
+    VarSet(VAR_FARMHOUSE_HAS_MIRROR, TRUE);
     VarSet(VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;
 }
