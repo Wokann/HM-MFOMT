@@ -1,79 +1,108 @@
 {
     "attributesSymbol": "gMapBlacksmithTerrainAttributes",
     "gridSymbol": "gMapBlacksmithTerrainGrid",
-    "grid": "terrain.bin",
-    "attributes": [
-        {
+    "attributes": {
+        "0": {
             "blocksMovement": false,
             "water": false,
             "step": null,
             "interact": null
         },
-        {
+        "1": {
             "blocksMovement": false,
             "water": false,
             "step": "EventScript_0528_LocationTransition_ExitBlacksmithWithEventStateCleanupAndDispatch",
             "interact": null
         },
-        {
+        "2": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": null
         },
-        {
+        "3": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0496_ShopEvent_Blacksmith_OrderCounter"
         },
-        {
+        "4": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0520_LocationInteraction_InspectBlacksmithBed"
         },
-        {
+        "5": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0521_LocationInteraction_InspectBlacksmithBookshelf"
         },
-        {
+        "6": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0523_LocationInteraction_InspectBlacksmithSmeltingFurnace"
         },
-        {
+        "7": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0524_LocationInteraction_InspectBlacksmithHammer"
         },
-        {
+        "8": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0525_LocationInteraction_InspectBlacksmithShovel"
         },
-        {
+        "9": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0526_LocationInteraction_InspectBlacksmithStove"
         },
-        {
+        "10": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0527_LocationInteraction_InspectBlacksmithTable"
         },
-        {
+        "11": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0529_LocationInteraction_InspectBlacksmithWaterTrough"
         }
+    },
+    "grid": [
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  8,  8,  2,  2,  2,  2,  2,  2,  2,  2,  7,  7,  2,  2,  5,  5,  5,  5,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  8,  8,  9,  9,  9,  9,  2, 11, 11, 11,  7,  7,  2,  2,  5,  5,  5,  5,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  0,  0,  0,  8,  8,  9,  9,  9,  9,  0, 11, 11, 11,  7,  7,  0,  2,  5,  5,  5,  5,  0,  0,  0,  4,  4,  4,  4,  2],
+        [ 2,  0,  0,  0,  0,  0,  9,  9,  9,  9,  0, 11, 11, 11,  0,  0,  0,  2,  0,  0,  0,  0,  0,  0,  0,  4,  4,  4,  4,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  0,  0,  0,  0,  0,  0,  0,  4,  4,  4,  4,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  6,  6,  6,  6, 10, 10,  0,  0,  0,  0,  2,  2,  2,  2,  0,  0,  0,  2,  2,  2,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  6,  6,  6,  6, 10, 10,  0,  0,  0,  0,  2,  2,  2,  2,  0,  0,  0,  2,  2,  2,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  6,  6,  6,  6, 10, 10,  3,  3,  3,  3,  2,  2,  2,  2,  0,  0,  0,  2,  2,  2,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  3,  3,  3,  3,  2,  2,  2,  2,  0,  0,  0,  2,  2,  2,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  2,  2,  2,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  2,  2,  2,  0,  0,  0,  2,  2,  2,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  1,  1,  1,  1,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2]
     ]
 }

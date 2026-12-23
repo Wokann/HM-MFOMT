@@ -1,10 +1,11 @@
-#include <map>
 #include <fstream>
 #include <iostream>
+#include <map>
 #include <regex>
 #include <set>
 #include <stdexcept>
 #include <string>
+#include <vector>
 #include "nlohmann/json.hpp"
 
 using Json = nlohmann::json;
@@ -46,7 +47,16 @@ static Json ReadJson(string const & path)
     if (!input)
         throw std::runtime_error("cannot open " + path);
     try {
-        return Json::parse(input);
+        std::vector<std::set<string>> keys;
+        return Json::parse(input, [&](int, Json::parse_event_t event, Json & value) {
+            if (event == Json::parse_event_t::object_start)
+                keys.emplace_back();
+            else if (event == Json::parse_event_t::object_end)
+                keys.pop_back();
+            else if (event == Json::parse_event_t::key && !keys.back().insert(value.get<string>()).second)
+                throw std::runtime_error(path + ": duplicate key " + value.dump());
+            return true;
+        });
     } catch (Json::exception const & error) {
         throw std::runtime_error(path + ": " + error.what());
     }
@@ -99,35 +109,34 @@ static void CompileTerrain(Layouts const & layouts, string const & source, strin
         throw std::runtime_error("terrain has no registered layout");
 
     auto const & attributes = terrain.at("attributes");
-    if (!attributes.is_array() || attributes.empty() || attributes.size() > 256)
+    if (!attributes.is_object() || attributes.empty() || attributes.size() > 256)
         throw std::runtime_error("expected 1 to 256 terrain attributes");
     std::cout << "FieldRenderTileAttributes const " << Symbol(terrain.at("attributesSymbol"), "g") << "[] = {\n";
-    for (auto const & field : attributes) {
+    for (size_t i = 0; i < attributes.size(); ++i) {
+        string key = std::to_string(i);
+        if (!attributes.contains(key))
+            throw std::runtime_error("missing terrain attribute " + key);
+        auto const & field = attributes.at(key);
         std::cout << std::boolalpha << "    { { " << field.at("blocksMovement").get<bool>()
                   << ", " << field.at("water").get<bool>() << ", " << Script(field.at("step"))
                   << ", " << Script(field.at("interact")) << " } },\n";
     }
     std::cout << "};\n\n";
 
-    string file = terrain.at("grid").get<string>();
-    if (terrain.contains("regionalGrids") && terrain.at("regionalGrids").contains(region))
-        file = terrain.at("regionalGrids").at(region).get<string>();
-    if (!std::regex_match(file, std::regex("[a-zA-Z0-9_.-]+[.]bin")))
-        throw std::runtime_error("expected a local terrain grid filename");
-    string path = source.substr(0, source.rfind('/') + 1) + file;
-    std::ifstream input(path, std::ios::binary);
-    if (!input)
-        throw std::runtime_error("cannot open " + path);
-    string grid((std::istreambuf_iterator<char>(input)), {});
-    if (grid.size() != static_cast<size_t>(width * height))
-        throw std::runtime_error(path + ": grid size does not match layout");
+    Json const & grid = terrain.contains("regionalGrids") && terrain.at("regionalGrids").contains(region)
+        ? terrain.at("regionalGrids").at(region) : terrain.at("grid");
+    if (!grid.is_array() || grid.size() != static_cast<size_t>(height))
+        throw std::runtime_error("terrain row count does not match layout height");
     std::cout << "u8 const " << Symbol(terrain.at("gridSymbol"), "g") << "[][" << width << "] ALIGN(4) = {\n";
     for (int y = 0; y < height; ++y) {
+        auto const & row = grid.at(y);
+        if (!row.is_array() || row.size() != static_cast<size_t>(width))
+            throw std::runtime_error("terrain width mismatch at row " + std::to_string(y));
         std::cout << "    { ";
         for (int x = 0; x < width; ++x) {
-            unsigned id = static_cast<unsigned char>(grid[y * width + x]);
-            if (id >= attributes.size())
-                throw std::runtime_error(path + ": invalid attribute at " + std::to_string(x) + ", " + std::to_string(y));
+            auto const & id = row.at(x);
+            if (!id.is_number_integer() || id < 0 || id >= attributes.size())
+                throw std::runtime_error("invalid attribute at " + std::to_string(x) + ", " + std::to_string(y));
             std::cout << id << (x + 1 == width ? " },\n" : ", ");
         }
     }

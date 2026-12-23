@@ -1,91 +1,120 @@
 {
     "attributesSymbol": "gMapYodelRanchHouse1FTerrainAttributes",
     "gridSymbol": "gMapYodelRanchHouse1FTerrainGrid",
-    "grid": "terrain.bin",
-    "attributes": [
-        {
+    "attributes": {
+        "0": {
             "blocksMovement": false,
             "water": false,
             "step": null,
             "interact": null
         },
-        {
+        "1": {
             "blocksMovement": false,
             "water": false,
             "step": "EventScript_0568_LocationTransition_ExitYodelRanchHouse",
             "interact": null
         },
-        {
+        "2": {
             "blocksMovement": false,
             "water": false,
             "step": "EventScript_0569_LocationTransition_EnterSouthSideTownWithAccessGuard",
             "interact": null
         },
-        {
+        "3": {
             "blocksMovement": false,
             "water": false,
             "step": "EventScript_0570_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess",
             "interact": null
         },
-        {
+        "4": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": null
         },
-        {
+        "5": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0498_ShopEvent_YodelRanch_Counter"
         },
-        {
+        "6": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0561_LocationInteraction_InspectYodelRanchHouse1FChair"
         },
-        {
+        "7": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0562_LocationInteraction_InspectYodelRanchHouse1FClock"
         },
-        {
+        "8": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0563_LocationInteraction_InspectYodelRanchHouse1FKitchen"
         },
-        {
+        "9": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0564_LocationInteraction_InspectYodelRanchHouse1FRefrigerator"
         },
-        {
+        "10": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0565_LocationInteraction_InspectYodelRanchHouse1FKitchenCabinet"
         },
-        {
+        "11": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0566_LocationInteraction_InspectYodelRanchHouse1FShelf"
         },
-        {
+        "12": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0567_LocationInteraction_InspectYodelRanchHouse1FTable"
         },
-        {
+        "13": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0571_LocationInteraction_InspectYodelRanchHouse1FWoodBox"
         }
+    },
+    "grid": [
+        [ 4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4, 10, 10, 10, 10, 11, 11, 11, 11,  4,  7,  7,  4,  4,  4,  4,  4,  4],
+        [ 4,  8,  8,  8,  8,  8,  8,  8,  8,  9,  9,  9,  4, 10, 10, 10, 10, 11, 11, 11, 11,  4,  7,  7,  4,  4,  4,  4,  4,  4],
+        [ 4,  8,  8,  8,  8,  8,  8,  8,  8,  9,  9,  9,  4, 10, 10, 10, 10, 11, 11, 11, 11,  0,  7,  7,  4,  4,  4,  4,  4,  4],
+        [ 4,  8,  8,  8,  8,  8,  8,  8,  8,  9,  9,  9,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 12, 12, 12, 12, 12, 12,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4,  0,  0,  0,  0,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0, 12, 12, 12, 12, 12, 12,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4,  0,  0,  0,  0,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0, 12, 12, 12, 12, 12, 12,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4, 13, 13,  0,  0,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0, 12, 12, 12, 12, 12, 12,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4, 13, 13,  0,  0,  0,  0,  4,  0,  0,  0,  0,  0,  0,  0,  0, 12,  6,  6,  6,  6, 12,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4, 13, 13,  0,  0,  0,  0,  4,  0,  0,  0,  5,  5,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4],
+        [ 4, 13, 13,  0,  0,  0,  0,  4,  0,  0,  0,  5,  5,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4,  3,  3,  3,  3,  4],
+        [ 4, 13, 13,  0,  0,  0,  0,  4,  0,  0,  0,  5,  5,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4],
+        [ 4,  0,  0,  0,  0,  0,  0,  4,  0,  0,  0,  5,  5,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4],
+        [ 4,  0,  0,  0,  0,  0,  0,  4,  0,  0,  0,  5,  5,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  4],
+        [ 4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  0,  0,  0,  0,  4,  4,  4,  4,  4,  4,  4],
+        [ 4,  4,  4,  2,  2,  2,  2,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  1,  1,  1,  1,  4,  4,  4,  4,  4,  4,  4]
     ]
 }

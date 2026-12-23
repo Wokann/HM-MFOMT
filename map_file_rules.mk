@@ -19,8 +19,6 @@ $(TERRAIN_TABLES): $(MAP_BUILD)/generated/maps/%.inc: data/maps/%.json $(MAP_LAY
 	@mkdir -p $(@D)
 	$(MAPCOMPILER) terrain $< $(or $(REGION_DIR),$(REGION)) > $@
 
-$(foreach file,$(TERRAIN_DEFS),$(eval $(patsubst data/maps/%.json,$(MAP_BUILD)/generated/maps/%.inc,$(file)): $(wildcard $(dir $(file))*.bin)))
-
 $(MAP_BUILD)/src/map_terrain.o $(MAP_BUILD)/src/map_terrain.d: $(TERRAIN_TABLES)
 
 MAP_LOCATIONS := $(MAP_BUILD)/generated/maps/locations.inc

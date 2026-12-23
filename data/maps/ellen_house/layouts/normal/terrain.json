@@ -1,79 +1,108 @@
 {
     "attributesSymbol": "gMapEllenHouseTerrainAttributes",
     "gridSymbol": "gMapEllenHouseTerrainGrid",
-    "grid": "terrain.bin",
-    "attributes": [
-        {
+    "attributes": {
+        "0": {
             "blocksMovement": false,
             "water": false,
             "step": null,
             "interact": null
         },
-        {
+        "1": {
             "blocksMovement": false,
             "water": false,
             "step": "EventScript_0197_LocationTransition_ExitEllenHouseWithEventStateCleanup",
             "interact": null
         },
-        {
+        "2": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": null
         },
-        {
+        "3": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0189_LocationInteraction_InspectEllenHouseBed"
         },
-        {
+        "4": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0191_LocationInteraction_InspectEllenHouseChair"
         },
-        {
+        "5": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0192_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen"
         },
-        {
+        "6": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0193_LocationInteraction_InspectEllenHousePlant"
         },
-        {
+        "7": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0194_LocationInteraction_InspectEllenHouseRefrigerator"
         },
-        {
+        "8": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0195_LocationInteraction_InspectEllenHouseKitchenCabinet"
         },
-        {
+        "9": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0196_LocationInteraction_InspectEllenHouseTable"
         },
-        {
+        "10": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0198_LocationInteraction_InspectEllenHouseVase"
         },
-        {
+        "11": {
             "blocksMovement": true,
             "water": false,
             "step": null,
             "interact": "EventScript_0200_LocationInteraction_InspectEllenHouseAndSupermarketResidenceBookshelf"
         }
+    },
+    "grid": [
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  8,  8,  8,  8,  8,  6,  6, 11, 11, 11, 11,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  5,  5,  5,  5,  5,  5,  5,  7,  7,  7,  8,  8,  8,  8,  8,  6,  6, 11, 11, 11, 11,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  5,  5,  5,  5,  5,  5,  5,  7,  7,  7,  8,  8,  8,  8,  8,  6,  6, 11, 11, 11, 11,  0,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  5,  5,  5,  5,  5,  5,  5,  7,  7,  7,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  3,  3,  3,  3,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  3,  3,  3,  3,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  3,  3,  3,  3,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  3,  3,  3,  3,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 10, 10,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  9,  9,  9,  9,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 10, 10,  2],
+        [ 2,  0,  0,  0,  0,  0,  4,  9,  9,  9,  9,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 10, 10,  2],
+        [ 2,  0,  0,  0,  0,  0,  4,  9,  9,  9,  9,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  4,  9,  9,  9,  9,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  2,  2],
+        [ 2,  0,  0,  0,  0,  0,  4,  9,  9,  9,  9,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  3,  3,  3,  3,  3,  3,  2],
+        [ 2,  0,  0,  0,  0,  0,  4,  9,  9,  9,  9,  4,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  3,  3,  3,  3,  3,  3,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  3,  3,  3,  3,  3,  3,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2],
+        [ 2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2],
+        [ 2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  1,  1,  1,  1,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2]
     ]
 }
