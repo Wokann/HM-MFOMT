@@ -161,7 +161,7 @@ NpcCollection::NpcCollection()
       timid(InitialNpcLocation())
 {
     days_since_pregnancy_event = 0;
-    spouse_continues_family_work = 0;
+    script_variable_053 = 0;
     // The remaining state bits, child walking bit and object padding are not cleared.
 }
 

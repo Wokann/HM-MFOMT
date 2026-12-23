@@ -780,7 +780,7 @@ NpcCollection::NpcCollection(NpcCollection const & other)
       timid(other.timid),
       work_targets(other.work_targets),
       days_since_pregnancy_event(other.days_since_pregnancy_event),
-      spouse_continues_family_work(other.spouse_continues_family_work)
+      script_variable_053(other.script_variable_053)
 {
 }
 

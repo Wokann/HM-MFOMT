@@ -3493,7 +3493,7 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_WEDDING_DAY:
         return engine->save->npcs.GetWeddingDate().date.GetDay() + 1;
     case VAR_UNKNOWN_SLOT_053:
-        return engine->save->npcs.spouse_continues_family_work;
+        return engine->save->npcs.script_variable_053;
     case VAR_HAS_HORSE:
         return engine->save->farm.GetHorse() != nullptr;
     case VAR_HORSE_GROWTH_STAGE: {
@@ -4856,7 +4856,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         break;
     }
     case VAR_UNKNOWN_SLOT_053:
-        save->npcs.spouse_continues_family_work = value != 0;
+        save->npcs.script_variable_053 = value != 0;
         break;
     case VAR_CHILD_CAN_WALK: {
         Child * child = save->npcs.GetChild();
