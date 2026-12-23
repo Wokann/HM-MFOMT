@@ -614,7 +614,8 @@ void PlayerActor::Update(EntityUpdateContext const & context)
         }
         if (!held_tool.IsEmpty()) {
             Tool const kappa = held_tool.GetTool();
-            if (kappa.GetId() == ITEM_TOOL_GEM_KAPPA && func_0800EE2C(save_image->farmer))
+            if (kappa.GetId() == ITEM_TOOL_GEM_KAPPA
+                && AdvanceKappaGemRecoveryTimer(save_image->farmer))
                 ChangeStaminaAndFatigue(0, -1);
         }
     }

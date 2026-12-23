@@ -33,7 +33,8 @@ struct Farmer
 
     enum
     {
-        MAX_COUNT_STEPS = 1000000000
+        MAX_COUNT_STEPS = 1000000000,
+        KAPPA_GEM_RECOVERY_MINUTES = 5
     };
 
     Farmer(char const * player_name, GameDate const & birth_date);
@@ -60,14 +61,14 @@ struct Farmer
     ActorLocation location;
     ToolLevel unk_2C[6]; /* tool level */
     u32 num_power_berries : 4;
-    bool unk_44_04 : 1; /* ate_mysterious_berry? */
+    bool has_mystic_berry : 1;
     bool owns_shipping_basket : 1;
     bool owns_dog_ball : 1;
     u32 stamina : 8;
-    u32 unk_44_0F : 8; /* fatigue? */
+    u32 fatigue_half_units : 8;
     u32 watering_can_water : 8;
     u32 step_count : 30;
-    u32 unk_48_1D : 3;
+    u32 kappa_gem_minutes : 3;
     u32 consecutive_zero_fatigue_days : 7; // Raw fatigue is zero at the daily update.
     u32 deepest_mine_floor : 8;
     u32 mole_hit_count : 30;
@@ -99,7 +100,7 @@ EC bool IsFarmerOutfitRefreshPending(Farmer const & self);
 EC void AdjustFarmerStamina(Farmer & self, int increase);
 EC void ReduceFarmerStamina(Farmer & self, int decrease);
 EC void RestoreFarmerStamina(Farmer & self);
-EC void AdjustFarmerFatigue(Farmer & self, int arg_1);
+EC void AdjustFarmerFatigue(Farmer & self, int delta);
 EC void ReduceFarmerFatigue(Farmer & self, int decrease);
 EC void ClearFarmerFatigue(Farmer & self);
 EC void MarkFarmerMysticBerryObtained(Farmer & self);
@@ -112,7 +113,7 @@ EC unsigned int CycleFarmerToolBackward(Farmer & self);
 EC unsigned int CycleFarmerToolForward(Farmer & self);
 EC void SetWateringCanWater(Farmer & self, unsigned int amount);
 EC void ConsumeWateringCanWater(Farmer & self, int amount);
-EC bool func_0800EE2C(Farmer & self);
+EC bool AdvanceKappaGemRecoveryTimer(Farmer & self);
 EC void UpdateFarmerDailyCounters(Farmer & self);
 EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor);
 EC void RecordFarmerMoleHit(Farmer & self);

@@ -8,14 +8,14 @@ Farmer::Farmer(char const * player_name, GameDate const & birth_date)
       birthday(birth_date),
       location(Location(2, 0, 0), 0),
       num_power_berries(0),
-      unk_44_04(0),
+      has_mystic_berry(0),
       owns_shipping_basket(0),
       owns_dog_ball(0),
       stamina(150),
-      unk_44_0F(0),
+      fatigue_half_units(0),
       watering_can_water(0),
       step_count(0),
-      unk_48_1D(0),
+      kappa_gem_minutes(0),
       consecutive_zero_fatigue_days(0),
       deepest_mine_floor(0),
       mole_hit_count(0),
@@ -47,12 +47,12 @@ EC unsigned int GetFarmerStamina(Farmer const & self)
 
 EC unsigned int GetFarmerFatigue(Farmer const & self)
 {
-    return self.unk_44_0F / 2;
+    return self.fatigue_half_units / 2;
 }
 
 EC bool IsFarmerFatigueMaxed(Farmer const & self)
 {
-    return self.unk_44_0F >= 200;
+    return self.fatigue_half_units >= 200;
 }
 
 EC unsigned int GetFarmerMaxStamina(Farmer const & self)
@@ -67,7 +67,7 @@ EC unsigned int GetFarmerPowerBerryCount(Farmer const & self)
 
 EC bool HasFarmerMysticBerry(Farmer const & self)
 {
-    return self.unk_44_04;
+    return self.has_mystic_berry;
 }
 
 EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx)
@@ -269,23 +269,22 @@ EC void RestoreFarmerStamina(Farmer & self)
     self.stamina = GetFarmerMaxStamina(self);
 }
 
-EC void AdjustFarmerFatigue(Farmer & self, int arg_1)
+EC void AdjustFarmerFatigue(Farmer & self, int delta)
 {
-    if (arg_1 > 0)
+    if (delta > 0)
     {
-        if (!self.unk_44_04)
+        if (!self.has_mystic_berry)
         {
-            arg_1 = arg_1 * 2;
+            delta = delta * 2;
         }
 
-        self.unk_44_0F = (fu8)Min<u32 const &>(self.unk_44_0F + arg_1, 200);
+        self.fatigue_half_units = (fu8)Min<u32 const &>(self.fatigue_half_units + delta, 200);
     }
-    else if (arg_1 < 0)
+    else if (delta < 0)
     {
-        arg_1 = arg_1 * 2;
+        delta = delta * 2;
 
-        /* - -arg_1? */
-        self.unk_44_0F = self.unk_44_0F > -arg_1 ? self.unk_44_0F - -arg_1 : 0;
+        self.fatigue_half_units = self.fatigue_half_units > -delta ? self.fatigue_half_units - (-delta) : 0;
     }
 }
 
@@ -296,12 +295,12 @@ EC void ReduceFarmerFatigue(Farmer & self, int decrease)
 
 EC void ClearFarmerFatigue(Farmer & self)
 {
-    self.unk_44_0F = 0;
+    self.fatigue_half_units = 0;
 }
 
 EC void MarkFarmerMysticBerryObtained(Farmer & self)
 {
-    self.unk_44_04 = true;
+    self.has_mystic_berry = true;
 }
 
 EC void AddFarmerPowerBerry(Farmer & self)
@@ -471,19 +470,19 @@ void Farmer::RecordPedometerStep()
     }
 }
 
-EC bool func_0800EE2C(Farmer & self)
+EC bool AdvanceKappaGemRecoveryTimer(Farmer & self)
 {
-    bool wrap_around = (++self.unk_48_1D) > 4;
+    bool const recovery_due = (++self.kappa_gem_minutes >= Farmer::KAPPA_GEM_RECOVERY_MINUTES);
 
-    if (wrap_around)
-        self.unk_48_1D = 0;
+    if (recovery_due)
+        self.kappa_gem_minutes = 0;
 
-    return wrap_around;
+    return recovery_due;
 }
 
 EC void UpdateFarmerDailyCounters(Farmer & self)
 {
-    if (self.unk_44_0F == 0)
+    if (self.fatigue_half_units == 0)
     {
         if (self.consecutive_zero_fatigue_days < 0x7F)
         {
