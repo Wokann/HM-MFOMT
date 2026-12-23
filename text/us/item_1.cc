@@ -339,7 +339,7 @@ char const gText_Item_Tool_MythicWateringCan_Description[] =
 char const gText_Item_Tool_FishingRod_Name[] =
     "Fishing Rod";
 
-extern char const gText_Item_Tool_FishingRod_Description[] =
+char const gText_Item_Tool_FishingRod_Description[] =
     "Fishing Rod\r\n"
     "For fishing.";
 
@@ -546,14 +546,14 @@ char const gText_Item_Tool_GrassSeeds_Description[] =
 char const gText_Item_Tool_MoonDropSeeds_Name[] =
     "Moon Drop Seeds";
 
-extern char const gText_Item_Tool_MoonDropSeeds_Description[] =
+char const gText_Item_Tool_MoonDropSeeds_Description[] =
     "Moon Drop Seeds\r\n"
     "Plant in Spring.\r\n";
 
 char const gText_Item_Tool_PinkCatSeeds_Name[] =
     "Pink Cat Seeds";
 
-extern char const gText_Item_Tool_PinkCatSeeds_Description[] =
+char const gText_Item_Tool_PinkCatSeeds_Description[] =
     "Pink Cat Seeds\r\n"
     "Plant in Summer.\r\n";
 

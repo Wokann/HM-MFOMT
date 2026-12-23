@@ -35,7 +35,7 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_Encouragement[] =
     "for your Chicken and\r\n"
     "you'll be victorious!{Press}";
 
-extern char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge[] =
+char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionAtRingEdge[] =
     "\p"
     "Do a good job of rooting\r\n"
     "for your Chicken and\r\n"

@@ -323,7 +323,7 @@ char const gText_Item_Food_CheeseX_Description[] =
 char const gText_Item_Food_Apple_Name[] =
     "Apple";
 
-extern char const gText_Item_Food_Apple_Description[] =
+char const gText_Item_Food_Apple_Description[] =
     "Apple\r\n"
     "Grows on Apple Trees.\r\n"
     "Can be eaten or shipped.";
@@ -528,10 +528,10 @@ char const gText_Item_Food_Oil_Description[] =
     "May be eaten as is,\r\n"
     "or used for cooking.";
 
-extern char const gText_Item_Food_Flour_Name[] =
+char const gText_Item_Food_Flour_Name[] =
     "Flour";
 
-extern char const gText_Item_Food_Flour_Description[] =
+char const gText_Item_Food_Flour_Description[] =
     "Flour\r\n"
     "May be eaten as is,\r\n"
     "or used for cooking.";
@@ -691,7 +691,7 @@ char const gText_Item_Food_VegetableJuice_Description[] =
 char const gText_Item_Food_MixedJuice_Name[] =
     "Mixed Juice";
 
-extern char const gText_Item_Food_MixedJuice_Description[] =
+char const gText_Item_Food_MixedJuice_Description[] =
     "Mixed Juice\r\n"
     "A drink made with fruits.\r\n"
     "To drink or use as a gift.";
@@ -803,7 +803,7 @@ char const gText_Item_Food_BakedCorn_Description[] =
 char const gText_Item_Food_PineappleJuice_Name[] =
     "Pineapple Juice";
 
-extern char const gText_Item_Food_PineappleJuice_Description[] =
+char const gText_Item_Food_PineappleJuice_Description[] =
     "Pineapple Juice\r\n"
     "Freshly squeezed Pinapple.\r\n"
     "To drink or use as a gift.";
@@ -936,10 +936,10 @@ char const gText_Item_Food_AppleJam_Description[] =
     "Made with fresh Apples.\r\n"
     "To eat or use as a gift.";
 
-extern char const gText_Item_Food_BakedApple_Name[] =
+char const gText_Item_Food_BakedApple_Name[] =
     "Apple Souffle?";
 
-extern char const gText_Item_Food_BakedApple_Description[] =
+char const gText_Item_Food_BakedApple_Description[] =
     "Apple Souffle\r\n"
     "Made with fresh Apples.\r\n"
     "To eat or use as a gift.";
@@ -984,10 +984,10 @@ char const gText_Item_Food_JamBun_Description[] =
     "Made with Jam and Bread.\r\n"
     "To eat or use as a gift.";
 
-extern char const gText_Item_Food_DinnerRoll_Name[] =
+char const gText_Item_Food_DinnerRoll_Name[] =
     "Dinner Roll";
 
-extern char const gText_Item_Food_DinnerRoll_Description[] =
+char const gText_Item_Food_DinnerRoll_Description[] =
     "Dinner Roll\r\n"
     "Made with Bread and Butter.\r\n"
     "To eat or use as a gift.";
@@ -1195,7 +1195,7 @@ char const gText_Item_Food_MountainStew_Description[] =
 char const gText_Item_Food_MoonDumplings_Name[] =
     "Moon Dumplings";
 
-extern char const gText_Item_Food_MoonDumplings_Description[] =
+char const gText_Item_Food_MoonDumplings_Description[] =
     "Moon Dumplings\r\n"
     "Roasted veggies on a stick.\r\n"
     "To eat or use as a gift.";
