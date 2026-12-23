@@ -698,56 +698,56 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             ++days_since_pregnancy_event;
     }
 
-    if (rick.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_RICK)) {
-        if (farm.coop.CountChickens() == 8) {
+    if (rick.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_RICK)) {
+        if (farm.coop.CountChickens() == Coop::MAX_CAPACITY) {
             u32 affection = 0;
-            for (u32 slot = 0; slot < 8; ++slot) {
+            for (u32 slot = 0; slot < Coop::MAX_CAPACITY; ++slot) {
                 Chicken const * chicken = farm.coop.GetChicken(slot);
                 if (chicken != nullptr)
                     affection += chicken->GetAffection();
             }
-            affection /= 8;
-            while (rick.GetLoveBonusStage() <= 4
-                && affection >= gRickLoveThresholds[rick.GetLoveBonusStage()]) {
-                rick.AddLove(2500);
+            affection /= Coop::MAX_CAPACITY;
+            while (rick.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+                && affection >= gLoveBonusThresholdsAverageChickenAffection[rick.GetLoveBonusStage()]) {
+                rick.AddLove(LOVE_BONUS_PER_STAGE);
                 rick.AdvanceLoveBonusStage();
             }
         }
     }
-    if (cliff.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_CLIFF)) {
+    if (cliff.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_CLIFF)) {
         u32 value = church_visit_count;
-        while (cliff.GetLoveBonusStage() <= 4
-            && value >= gCliffLoveThresholds[cliff.GetLoveBonusStage()]) {
-            cliff.AddLove(2500);
+        while (cliff.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+            && value >= gLoveBonusThresholdsChurchVisits[cliff.GetLoveBonusStage()]) {
+            cliff.AddLove(LOVE_BONUS_PER_STAGE);
             cliff.AdvanceLoveBonusStage();
         }
     }
-    if (kai.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_KAI)) {
+    if (kai.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_KAI)) {
         u32 value = beach_cafe_orders;
-        while (kai.GetLoveBonusStage() <= 4
-            && value >= gKaiLoveThresholds[kai.GetLoveBonusStage()]) {
-            kai.AddLove(2500);
+        while (kai.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+            && value >= gLoveBonusThresholdsBeachCafeOrders[kai.GetLoveBonusStage()]) {
+            kai.AddLove(LOVE_BONUS_PER_STAGE);
             kai.AdvanceLoveBonusStage();
         }
     }
-    if (doctor.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_DOCTOR)) {
+    if (doctor.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_DOCTOR)) {
         u32 value = GetFarmerConsecutiveZeroFatigueDays(farmer);
-        while (doctor.GetLoveBonusStage() <= 4
-            && value >= gDoctorLoveThresholds[doctor.GetLoveBonusStage()]) {
-            doctor.AddLove(2500);
+        while (doctor.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+            && value >= gLoveBonusThresholdsConsecutiveZeroFatigueDays[doctor.GetLoveBonusStage()]) {
+            doctor.AddLove(LOVE_BONUS_PER_STAGE);
             doctor.AdvanceLoveBonusStage();
         }
     }
-    if (gray.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_GRAY)) {
+    if (gray.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_GRAY)) {
         u32 value = blacksmith_purchases;
-        while (gray.GetLoveBonusStage() <= 4
-            && value >= gGrayLoveThresholds[gray.GetLoveBonusStage()]) {
-            gray.AddLove(2500);
+        while (gray.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+            && value >= gLoveBonusThresholdsBlacksmithPurchases[gray.GetLoveBonusStage()]) {
+            gray.AddLove(LOVE_BONUS_PER_STAGE);
             gray.AdvanceLoveBonusStage();
         }
     }
 
-    if (average_friendship_bonus_stage <= 4) {
+    if (average_friendship_bonus_stage < LOVE_BONUS_STAGE_COUNT) {
         u32 friendship = 0;
         u32 count = 0;
         for (u32 id = 0; id <= ENTITY_TIMID; ++id) {
@@ -758,16 +758,16 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             }
         }
         u32 average = friendship / count;
-        while (average_friendship_bonus_stage <= 4
-            && average >= gAverageFriendshipLoveThresholds[average_friendship_bonus_stage]) {
-            if (!married || spouse == ENTITY_RICK) rick.AddLove(2500);
-            if (!married || spouse == ENTITY_CLIFF) cliff.AddLove(2500);
-            if (!married || spouse == ENTITY_DOCTOR) doctor.AddLove(2500);
-            if (!married || spouse == ENTITY_KAI) kai.AddLove(2500);
-            if (!married || spouse == ENTITY_GRAY) gray.AddLove(2500);
-            if (!married || spouse == ENTITY_KAPPA) kappa.AddLove(2500);
-            if (!married || spouse == ENTITY_GOURMET) gourmet.AddLove(2500);
-            if (!married || spouse == ENTITY_WON) won.AddLove(2500);
+        while (average_friendship_bonus_stage < LOVE_BONUS_STAGE_COUNT
+            && average >= gLoveBonusThresholdsAverageFriendship[average_friendship_bonus_stage]) {
+            if (!married || spouse == ENTITY_RICK) rick.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_CLIFF) cliff.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_DOCTOR) doctor.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_KAI) kai.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_GRAY) gray.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_KAPPA) kappa.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_GOURMET) gourmet.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_WON) won.AddLove(LOVE_BONUS_PER_STAGE);
             ++average_friendship_bonus_stage;
         }
     }

@@ -1,16 +1,39 @@
 #ifndef MARRIAGE_CANDIDATE_HH
 #define MARRIAGE_CANDIDATE_HH
 
+#include "constants/characters.h"
 #include "prelude.h"
 
 #include "npc.hh"
 
-extern u8 const gRickLoveThresholds[];
-extern u8 const gCliffLoveThresholds[];
-extern u8 const gKaiLoveThresholds[];
-extern u8 const gDoctorLoveThresholds[];
-extern u8 const gGrayLoveThresholds[];
-extern u8 const gAverageFriendshipLoveThresholds[];
+enum LoveHeartColor
+{
+    LOVE_HEART_BLACK,
+    LOVE_HEART_PURPLE,
+    LOVE_HEART_BLUE,
+    LOVE_HEART_GREEN,
+    LOVE_HEART_YELLOW,
+    LOVE_HEART_ORANGE,
+    LOVE_HEART_RED,
+};
+
+enum
+{
+    LOVE_BONUS_STAGE_COUNT = 5,
+    LOVE_BONUS_PER_STAGE = 2500,
+    LOVE_DAILY_CONVERSATION_GAIN = 200,
+    LOVE_MISSED_CONVERSATION_LOSS = 200,
+    LOVE_UNMARRIED_DECAY = 100,
+    LOVE_MARRIED_DECAY = 1000,
+    ROMANCE_EVENT_DAY_LIMIT = 7,
+};
+
+extern u8 const gLoveBonusThresholdsAverageChickenAffection[LOVE_BONUS_STAGE_COUNT];
+extern u8 const gLoveBonusThresholdsChurchVisits[LOVE_BONUS_STAGE_COUNT];
+extern u8 const gLoveBonusThresholdsBeachCafeOrders[LOVE_BONUS_STAGE_COUNT];
+extern u8 const gLoveBonusThresholdsConsecutiveZeroFatigueDays[LOVE_BONUS_STAGE_COUNT];
+extern u8 const gLoveBonusThresholdsBlacksmithPurchases[LOVE_BONUS_STAGE_COUNT];
+extern u8 const gLoveBonusThresholdsAverageFriendship[LOVE_BONUS_STAGE_COUNT];
 
 // Event counts advance to these stages when a script completes.
 enum PlayerRomanceStage

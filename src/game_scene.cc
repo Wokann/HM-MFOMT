@@ -430,14 +430,14 @@ void GameScene::TalkShowHeartIndicator(u32 id)
         MarriageCandidate * candidate = current->save->npcs.GetMarriageCandidate(id);
         if (candidate != nullptr) {
             u32 love = candidate->GetLove();
-            u32 heart;
-            if (love >= LOVE_HEART_RED_MIN) heart = 6;
-            else if (love >= LOVE_HEART_ORANGE_MIN) heart = 5;
-            else if (love >= LOVE_HEART_YELLOW_MIN) heart = 4;
-            else if (love >= LOVE_HEART_GREEN_MIN) heart = 3;
-            else if (love >= LOVE_HEART_BLUE_MIN) heart = 2;
-            else if (love >= LOVE_HEART_PURPLE_MIN) heart = 1;
-            else heart = 0;
+            LoveHeartColor heart;
+            if (love >= LOVE_HEART_RED_MIN) heart = LOVE_HEART_RED;
+            else if (love >= LOVE_HEART_ORANGE_MIN) heart = LOVE_HEART_ORANGE;
+            else if (love >= LOVE_HEART_YELLOW_MIN) heart = LOVE_HEART_YELLOW;
+            else if (love >= LOVE_HEART_GREEN_MIN) heart = LOVE_HEART_GREEN;
+            else if (love >= LOVE_HEART_BLUE_MIN) heart = LOVE_HEART_BLUE;
+            else if (love >= LOVE_HEART_PURPLE_MIN) heart = LOVE_HEART_PURPLE;
+            else heart = LOVE_HEART_BLACK;
             current->talk_window->ShowHeartIndicator(heart);
         }
     }

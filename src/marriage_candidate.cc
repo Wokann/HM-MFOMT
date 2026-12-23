@@ -3,28 +3,28 @@
 #include <stdlib.h> // rand
 
 // Each row is indexed by the five-stage counter in NpcCollection::DayUpdate.
-u8 const gRickLoveThresholds[] = {
-    0x96, 0xB4, 0xD2, 0xE6, 0xFF,
+u8 const gLoveBonusThresholdsAverageChickenAffection[] = {
+    150, 180, 210, 230, 255,
 };
 
-u8 const gCliffLoveThresholds[] = {
-    0x0A, 0x14, 0x1E, 0x28, 0x32,
+u8 const gLoveBonusThresholdsChurchVisits[] = {
+    10, 20, 30, 40, 50,
 };
 
-u8 const gKaiLoveThresholds[] = {
-    0x05, 0x0A, 0x0F, 0x14, 0x19,
+u8 const gLoveBonusThresholdsBeachCafeOrders[] = {
+    5, 10, 15, 20, 25,
 };
 
-u8 const gDoctorLoveThresholds[] = {
-    0x0F, 0x1E, 0x2D, 0x3C, 0x4B,
+u8 const gLoveBonusThresholdsConsecutiveZeroFatigueDays[] = {
+    15, 30, 45, 60, 75,
 };
 
-u8 const gGrayLoveThresholds[] = {
-    0x0F, 0x19, 0x23, 0x2D, 0x37,
+u8 const gLoveBonusThresholdsBlacksmithPurchases[] = {
+    15, 25, 35, 45, 55,
 };
 
-u8 const gAverageFriendshipLoveThresholds[] = {
-    0x5A, 0x82, 0xAA, 0xD2, 0xFA,
+u8 const gLoveBonusThresholdsAverageFriendship[] = {
+    90, 130, 170, 210, 250,
 };
 
 MarriageCandidate::MarriageCandidate(ActorLocation const & location)
@@ -73,11 +73,10 @@ void MarriageCandidate::AddLove(int amount)
 {
     u32 total = love + amount;
 
-    // Clamps the value between 0 and 0xFFFF
     if ((int)total < 0)
         total = 0;
-    else if (0xFFFF < total)
-        total = 0xFFFF;
+    else if (LOVE_MAX < total)
+        total = LOVE_MAX;
 
     love = total;
 }
@@ -112,7 +111,7 @@ void MarriageCandidate::RivalEventUpdate()
 
 void MarriageCandidate::AdvanceLoveBonusStage()
 {
-    if (love_bonus_stage < 5)
+    if (love_bonus_stage < LOVE_BONUS_STAGE_COUNT)
     {
         love_bonus_stage++;
     }
@@ -121,29 +120,29 @@ void MarriageCandidate::AdvanceLoveBonusStage()
 void MarriageCandidate::DayUpdate(bool decay_love, u32 decay_roll)
 {
     if (HasBeenSpokenToToday())
-        AddLove(200);
+        AddLove(LOVE_DAILY_CONVERSATION_GAIN);
 
     Npc::DayUpdate(decay_roll);
 
     if (GetDaysSinceLastSpoken() != 0 && decay_roll < 10)
-        SubtractLove(200);
+        SubtractLove(LOVE_MISSED_CONVERSATION_LOSS);
 
     if (decay_love)
     {
         if (player_events > PLAYER_ROMANCE_PROPOSAL)
         {
             if (4 < GetDaysSinceLastSpoken() && (rand() % 100) < 10)
-                SubtractLove(1000);
+                SubtractLove(LOVE_MARRIED_DECAY);
         }
         else
         {
-            SubtractLove(100);
+            SubtractLove(LOVE_UNMARRIED_DECAY);
         }
     }
 
-    if (days_since_player_event < 7)
+    if (days_since_player_event < ROMANCE_EVENT_DAY_LIMIT)
         days_since_player_event++;
 
-    if (days_since_rival_event < 7)
+    if (days_since_rival_event < ROMANCE_EVENT_DAY_LIMIT)
         days_since_rival_event++;
 }
