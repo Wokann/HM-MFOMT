@@ -63,9 +63,9 @@ extern u8 const gFrisbeeThrowPassedRollOutcomes[12][11] ALIGN(1) = {
 
 // Both native resource-selection readers load these IDs with LDRH.
 extern u16 const gFrisbeeContestMarkerAnimations[] ALIGN(2) = {
-    ANIMATION_FRISBEE_CONTEST_MARKER_0_UP,
-    ANIMATION_FRISBEE_CONTEST_MARKER_1_UP,
-    ANIMATION_FRISBEE_CONTEST_MARKER_2_UP,
+    ANIMATION_FESTIVAL_CONTESTANT_0_WIN_UP,
+    ANIMATION_FESTIVAL_CONTESTANT_1_WIN_UP,
+    ANIMATION_FESTIVAL_CONTESTANT_2_WIN_UP,
 };
 
 extern u8 const gAnimalFestivalRewardChanceWeights[] ALIGN(1) = {
@@ -116,7 +116,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       interface_sprite(&interface_archive, 0), direction_arrow_sprite(&direction_arrow_archive, 0),
       shadow_sprite(&actor_archive, ANIMATION_SHADOW_SMALL_ANIMAL), disc_sprite(&common_archive, 204),
       dog_dust_sprite(&dust_puff_archive, 1), disc_landing_sprite(&dust_puff_archive, 2),
-      contest_marker_sprite(&actor_archive, ANIMATION_FRISBEE_CONTEST_MARKER_1_UP),
+      contest_marker_sprite(&actor_archive, ANIMATION_FESTIVAL_CONTESTANT_1_WIN_UP),
       emotion_bubble_sprite(&emotion_bubble_archive, 2),
       reward_sprite(&common_archive, 170),
       tiles_468(4), palette_470(), interface_sprite_tiles(7), interface_sprite_palette(),

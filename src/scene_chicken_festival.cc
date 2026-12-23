@@ -227,7 +227,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
     }
 
     cached_round_sprite_frames[0] = cached_round_sprite_frames[1] = round_sprite_frames[0] =
-        round_sprite_frames[1] = 1;
+        round_sprite_frames[1] = CHICKEN_CONTESTANT_WATCH;
     cached_match_sprite_frame = match_sprite_frame = 0;
     LoadChickenFestivalArenaSprites(this, arena_tile_index);
 
@@ -409,16 +409,16 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
     switch (core->instruction_page)
     {
     case CHICKEN_INSTRUCTION_INTRODUCTION:
-        core->round_sprite_frames[0] = 0;
-        core->round_sprite_frames[1] = 1;
+        core->round_sprite_frames[0] = CHICKEN_CONTESTANT_IDLE;
+        core->round_sprite_frames[1] = CHICKEN_CONTESTANT_WATCH;
         break;
     case CHICKEN_INSTRUCTION_RULES:
         core->slots[0].state = ChickenFestivalSlot::IDLE;
         core->slots[0].direction = ChickenFestivalSlot::DIRECTION_DOWN;
         core->demonstration_frame = 0;
         core->slots[0].attack_frame = 0;
-        core->round_sprite_frames[0] = 1;
-        core->round_sprite_frames[1] = 1;
+        core->round_sprite_frames[0] = CHICKEN_CONTESTANT_WATCH;
+        core->round_sprite_frames[1] = CHICKEN_CONTESTANT_WATCH;
         core->chicken_audio.StartIfChangedOrPaused(AUDIO_SFX_CHICKEN_CLUCK);
         break;
     case CHICKEN_INSTRUCTION_ENCOURAGEMENT:
@@ -430,14 +430,14 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         }
         if (core->demonstration_frame <= 59)
         {
-            core->round_sprite_frames[0] = 2;
+            core->round_sprite_frames[0] = CHICKEN_CONTESTANT_CHEER;
             ++core->slots[0].attack_frame;
             core->slots[0].state = ChickenFestivalSlot::ATTACKING;
             core->slots[1].state = ChickenFestivalSlot::HIT;
         }
         else if (core->demonstration_frame <= 179)
         {
-            core->round_sprite_frames[0] = 1;
+            core->round_sprite_frames[0] = CHICKEN_CONTESTANT_WATCH;
             core->slots[0].state = ChickenFestivalSlot::MOVING;
             core->slots[1].state = ChickenFestivalSlot::MOVING;
             core->slots[1].movement_step = core->knockback_step;
@@ -475,14 +475,14 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
             core->chicken_audio.Start(AUDIO_SFX_CHICKEN_SQUAWK);
         if (core->demonstration_frame <= 59)
         {
-            core->round_sprite_frames[0] = 2;
+            core->round_sprite_frames[0] = CHICKEN_CONTESTANT_CHEER;
             ++core->slots[0].attack_frame;
             core->slots[0].state = ChickenFestivalSlot::ATTACKING;
         }
         else if (core->demonstration_frame <= 179)
         {
             core->slots[0].state = ChickenFestivalSlot::MOVING;
-            core->round_sprite_frames[0] = 1;
+            core->round_sprite_frames[0] = CHICKEN_CONTESTANT_WATCH;
         }
         else
             core->demonstration_frame = 180;
@@ -513,7 +513,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         }
         core->slots[0].direction = ChickenFestivalSlot::DIRECTION_DOWN;
         core->slots[1].direction = ChickenFestivalSlot::DIRECTION_UP;
-        core->round_sprite_frames[0] = 0;
+        core->round_sprite_frames[0] = CHICKEN_CONTESTANT_IDLE;
         break;
     }
     ++core->demonstration_frame;
@@ -1216,7 +1216,7 @@ extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * cor
 
     LoadChickenFestivalParticipantGraphic(core, 0);
     LoadChickenFestivalParticipantGraphic(core, 1);
-    core->round_sprite_frames[0] = core->round_sprite_frames[1] = 1;
+    core->round_sprite_frames[0] = core->round_sprite_frames[1] = CHICKEN_CONTESTANT_WATCH;
     core->match_sprite_frame = 0;
 
     switch (core->round_index) {
@@ -1356,8 +1356,8 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                         break;
                     case CHICKEN_RESULT_WINNER:
                         round_audio.Stop();
-                        round_sprite_frames[0] = 0;
-                        round_sprite_frames[1] = 1;
+                        round_sprite_frames[0] = CHICKEN_CONTESTANT_IDLE;
+                        round_sprite_frames[1] = CHICKEN_CONTESTANT_WATCH;
                         match_sprite_frame = 0;
                         winner_message += gText_HarvestSpriteMiniGame_ChickenFestival_WinnerSuffix;
                         SetUiWindowText(dialogue.Get(), winner_message);
@@ -2421,8 +2421,8 @@ extern "C" void CheckChickenFestivalRoundWinner(ChickenFestivalMinigameCore * se
         self->slots[0].position.y += 0x300;
 
         self->phase = ChickenFestivalMinigameCore::ROUND_RESULT;
-        self->round_sprite_frames[0] = 0;
-        self->round_sprite_frames[1] = 3;
+        self->round_sprite_frames[0] = CHICKEN_CONTESTANT_IDLE;
+        self->round_sprite_frames[1] = CHICKEN_CONTESTANT_WIN;
         self->match_sprite_frame = 1;
     }
     else if (self->slots[1].ring_boundary_result < 0)
@@ -2435,8 +2435,8 @@ extern "C" void CheckChickenFestivalRoundWinner(ChickenFestivalMinigameCore * se
         self->slots[1].position.y += 0x300;
 
         self->phase = ChickenFestivalMinigameCore::ROUND_RESULT;
-        self->round_sprite_frames[1] = 1;
-        self->round_sprite_frames[0] = 3;
+        self->round_sprite_frames[1] = CHICKEN_CONTESTANT_WATCH;
+        self->round_sprite_frames[0] = CHICKEN_CONTESTANT_WIN;
         self->match_sprite_frame = 1;
     }
 }
@@ -2968,10 +2968,38 @@ SceneTransitionOwner ChickenFestivalMinigameScene::Run()
 // then adds one of these four byte offsets to the selected u16 value.  JP
 // places the table at a two-byte (rather than four-byte) boundary.
 u16 const gChickenFestivalParticipantAnimations[4][6] ALIGN(2) = {
-    { 0x074C, 0x0750, 0x0754, 0x0758, 0x075C, 0x0760 },
-    { 0x071A, 0x071E, 0x0722, 0x0726, 0x072A, 0x072E },
-    { 0x0733, 0x0737, 0x073B, 0x073F, 0x0743, 0x0747 },
-    { 0x0701, 0x0705, 0x0709, 0x070D, 0x0711, 0x0715 },
+    {
+        ANIMATION_CHICKEN_IDLE,
+        ANIMATION_CHICKEN_WALK,
+        ANIMATION_CHICKEN_WAITING,
+        ANIMATION_CHICKEN_RETREAT,
+        ANIMATION_CHICKEN_REST,
+        ANIMATION_CHICKEN_HUNGRY,
+    },
+    {
+        ANIMATION_CHICKEN_FIRST_ROUND_IDLE,
+        ANIMATION_CHICKEN_FIRST_ROUND_WALK,
+        ANIMATION_CHICKEN_FIRST_ROUND_WAITING,
+        ANIMATION_CHICKEN_FIRST_ROUND_RETREAT,
+        ANIMATION_CHICKEN_FIRST_ROUND_REST,
+        ANIMATION_CHICKEN_FIRST_ROUND_ATTACK,
+    },
+    {
+        ANIMATION_CHICKEN_SEMIFINAL_ROUND_IDLE,
+        ANIMATION_CHICKEN_SEMIFINAL_ROUND_WALK,
+        ANIMATION_CHICKEN_SEMIFINAL_ROUND_WAITING,
+        ANIMATION_CHICKEN_SEMIFINAL_ROUND_RETREAT,
+        ANIMATION_CHICKEN_SEMIFINAL_ROUND_REST,
+        ANIMATION_CHICKEN_SEMIFINAL_ROUND_ATTACK,
+    },
+    {
+        ANIMATION_CHICKEN_FINAL_ROUND_IDLE,
+        ANIMATION_CHICKEN_FINAL_ROUND_WALK,
+        ANIMATION_CHICKEN_FINAL_ROUND_WAITING,
+        ANIMATION_CHICKEN_FINAL_ROUND_RETREAT,
+        ANIMATION_CHICKEN_FINAL_ROUND_REST,
+        ANIMATION_CHICKEN_FINAL_ROUND_ATTACK,
+    },
 };
 
 u8 const gChickenFestivalDirectionOffsets[4] = {
@@ -2980,9 +3008,6 @@ u8 const gChickenFestivalDirectionOffsets[4] = {
 
 #include FOMT_TEXT_INCLUDE(scene_chicken_festival_2.cc)
 
-// These tables are read by the native Chicken Festival routines in this module.
-// Their dimensions follow the actual indexed loads; gameplay meanings that
-// remain unproven keep their gUnk names.
 ChickenFestivalDecorationPosition const gChickenFestivalArenaDecorationPositions[8] = {
     {  75,  40 },
     { 200, 114 },
@@ -2995,16 +3020,42 @@ ChickenFestivalDecorationPosition const gChickenFestivalArenaDecorationPositions
 };
 
 u16 const gChickenFestivalArenaAnimations[5] ALIGN(2) = {
-    0x09F5, 0x07E4, 0x08FE, 0x023C, 0x0A46,
+    ANIMATION_SAIBARA_IDLE,
+    ANIMATION_DOUG_IDLE_LEFT,
+    ANIMATION_DUKE_IDLE_LEFT,
+    ANIMATION_POPURI_IDLE_UP,
+    ANIMATION_BARLEY_IDLE_RIGHT,
 };
 u16 const gChickenFestivalRoundAnimations[4][4] ALIGN(2) = {
-    { 0x0192, 0x01CA, 0x019A, 0x01C2 },
-    { 0x0665, 0x0661, 0x065D, 0x0665 },
-    { 0x0671, 0x066D, 0x0669, 0x0671 },
-    { 0x0659, 0x0655, 0x0651, 0x0659 },
+    {
+        ANIMATION_PLAYER_IDLE_EMPTY_HANDED,
+        ANIMATION_PLAYER_CHICKEN_FESTIVAL_WATCH,
+        ANIMATION_PLAYER_CHICKEN_FESTIVAL_CHEER,
+        ANIMATION_PLAYER_CHICKEN_FESTIVAL_WIN,
+    },
+    {
+        ANIMATION_FESTIVAL_CONTESTANT_1_WIN_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_1_WATCH_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_1_CHEER_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_1_WIN_UP,
+    },
+    {
+        ANIMATION_FESTIVAL_CONTESTANT_2_WIN_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_2_WATCH_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_2_CHEER_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_2_WIN_UP,
+    },
+    {
+        ANIMATION_FESTIVAL_CONTESTANT_0_WIN_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_0_WATCH_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_0_CHEER_UP,
+        ANIMATION_FESTIVAL_CONTESTANT_0_WIN_UP,
+    },
 };
 u16 const gChickenFestivalMatchAnimations[3] ALIGN(2) = {
-    0x0216, 0x0222, 0,
+    ANIMATION_RICK_IDLE_RIGHT,
+    ANIMATION_RICK_CHICKEN_FESTIVAL_SIGNAL_RIGHT,
+    0,
 };
 
 ChickenFestivalDecorationPosition const gChickenFestivalResultDecorationPositions[8] = {

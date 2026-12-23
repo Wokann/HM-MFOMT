@@ -143,6 +143,14 @@ enum ChickenFestivalRound
     CHICKEN_ROUND_FINAL,
 };
 
+enum ChickenFestivalContestantPose
+{
+    CHICKEN_CONTESTANT_IDLE,
+    CHICKEN_CONTESTANT_WATCH,
+    CHICKEN_CONTESTANT_CHEER,
+    CHICKEN_CONTESTANT_WIN,
+};
+
 enum ChickenFestivalInstruction
 {
     CHICKEN_INSTRUCTION_INTRODUCTION = 1,
