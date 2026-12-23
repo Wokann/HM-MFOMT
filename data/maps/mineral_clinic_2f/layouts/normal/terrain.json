@@ -1,0 +1,79 @@
+{
+    "attributesSymbol": "gMapMineralClinic2FTerrainAttributes",
+    "gridSymbol": "gMapMineralClinic2FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0259_LocationTransition_Clinic2FTo1F",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0250_LocationInteraction_InspectClinic2FWestBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0251_LocationInteraction_InspectClinic2FBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0252_LocationInteraction_InspectDesk"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0253_LocationInteraction_InspectClinic2FSofa"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0254_LocationInteraction_InspectClinic2FWestTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0255_LocationInteraction_InspectClinic2FPlant"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0256_LocationInteraction_InspectClinic2FEastBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0257_LocationInteraction_InspectClinic2FEastTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0258_LocationInteraction_InspectClinic2FShelf"
+        }
+    ]
+}

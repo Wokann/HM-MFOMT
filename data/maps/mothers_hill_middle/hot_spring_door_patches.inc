@@ -1,27 +1,25 @@
 FieldRenderRectDescriptor const gHotSpringEntranceDoorClosedPatch = {
-    0x04, 0x04,
-    { nullptr, gMapHotSpringEntranceDoorClosedTilemap, nullptr },
+    DOOR_HOT_SPRING_ENTRANCE_SIZE,
+    DOOR_HOT_SPRING_ENTRANCE_LAYERS(gMapHotSpringEntranceDoorClosedTilemap),
     nullptr,
     nullptr,
 };
 
 FieldRenderRectDescriptor const gHotSpringEntranceDoorOpenPatch = {
-    0x04, 0x04,
-    { nullptr, gMapHotSpringEntranceDoorOpenTilemap, nullptr },
-    nullptr,
-    nullptr,
+    DOOR_HOT_SPRING_ENTRANCE_SIZE,
+    DOOR_HOT_SPRING_ENTRANCE_LAYERS(gMapHotSpringEntranceDoorOpenTilemap),
+    DOOR_HOT_SPRING_ENTRANCE_OPEN_TERRAIN,
 };
 
 FieldRenderRectDescriptor const gHotSpringEntranceDoorWinterClosedPatch = {
-    0x04, 0x04,
-    { nullptr, gMapHotSpringEntranceDoorWinterClosedTilemap, nullptr },
+    DOOR_HOT_SPRING_ENTRANCE_SIZE,
+    DOOR_HOT_SPRING_ENTRANCE_LAYERS(gMapHotSpringEntranceDoorWinterClosedTilemap),
     nullptr,
     nullptr,
 };
 
 FieldRenderRectDescriptor const gHotSpringEntranceDoorWinterOpenPatch = {
-    0x04, 0x04,
-    { nullptr, gMapHotSpringEntranceDoorWinterOpenTilemap, nullptr },
-    nullptr,
-    nullptr,
+    DOOR_HOT_SPRING_ENTRANCE_SIZE,
+    DOOR_HOT_SPRING_ENTRANCE_LAYERS(gMapHotSpringEntranceDoorWinterOpenTilemap),
+    DOOR_HOT_SPRING_ENTRANCE_OPEN_TERRAIN,
 };

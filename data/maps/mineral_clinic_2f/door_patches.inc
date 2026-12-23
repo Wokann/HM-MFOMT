@@ -1,27 +1,25 @@
 FieldRenderRectDescriptor const gClinicElliRoomDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapClinicElliRoomDoorClosedTilemap, nullptr },
+    DOOR_CLINIC_ELLI_ROOM_SIZE,
+    DOOR_CLINIC_ELLI_ROOM_LAYERS(gMapClinicElliRoomDoorClosedTilemap),
     gMapClinicElliRoomDoorClosedTerrainAttributes,
-    gMapClinicElliRoomDoorClosedTerrainGrid[0],
+    gMapClinicElliRoomDoorClosedTerrainGrid,
 };
 
 FieldRenderRectDescriptor const gClinicElliRoomDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapClinicElliRoomDoorOpenTilemap, nullptr },
-    gFieldRenderClearTileAttributes,
-    gFieldRenderClearPatchIndices[0],
+    DOOR_CLINIC_ELLI_ROOM_SIZE,
+    DOOR_CLINIC_ELLI_ROOM_LAYERS(gMapClinicElliRoomDoorOpenTilemap),
+    DOOR_CLINIC_ELLI_ROOM_OPEN_TERRAIN,
 };
 
 FieldRenderRectDescriptor const gClinicDoctorRoomDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapClinicDoctorRoomDoorClosedTilemap, nullptr },
+    DOOR_CLINIC_DOCTOR_ROOM_SIZE,
+    DOOR_CLINIC_DOCTOR_ROOM_LAYERS(gMapClinicDoctorRoomDoorClosedTilemap),
     gMapClinicDoctorRoomDoorClosedTerrainAttributes,
-    gMapClinicDoctorRoomDoorClosedTerrainGrid[0],
+    gMapClinicDoctorRoomDoorClosedTerrainGrid,
 };
 
 FieldRenderRectDescriptor const gClinicDoctorRoomDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapClinicDoctorRoomDoorOpenTilemap, nullptr },
-    gFieldRenderClearTileAttributes,
-    gFieldRenderClearPatchIndices[0],
+    DOOR_CLINIC_DOCTOR_ROOM_SIZE,
+    DOOR_CLINIC_DOCTOR_ROOM_LAYERS(gMapClinicDoctorRoomDoorOpenTilemap),
+    DOOR_CLINIC_DOCTOR_ROOM_OPEN_TERRAIN,
 };

@@ -1,0 +1,91 @@
+{
+    "attributesSymbol": "gMapYodelRanchHouse1FTerrainAttributes",
+    "gridSymbol": "gMapYodelRanchHouse1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0568_LocationTransition_ExitYodelRanchHouse",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0569_LocationTransition_EnterSouthSideTownWithAccessGuard",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0570_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0498_ShopEvent_YodelRanch_Counter"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0561_LocationInteraction_InspectYodelRanchHouse1FChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0562_LocationInteraction_InspectYodelRanchHouse1FClock"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0563_LocationInteraction_InspectYodelRanchHouse1FKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0564_LocationInteraction_InspectYodelRanchHouse1FRefrigerator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0565_LocationInteraction_InspectYodelRanchHouse1FKitchenCabinet"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0566_LocationInteraction_InspectYodelRanchHouse1FShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0567_LocationInteraction_InspectYodelRanchHouse1FTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0571_LocationInteraction_InspectYodelRanchHouse1FWoodBox"
+        }
+    ]
+}

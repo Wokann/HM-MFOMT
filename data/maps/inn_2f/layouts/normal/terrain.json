@@ -1,0 +1,73 @@
+{
+    "attributesSymbol": "gMapInn2FTerrainAttributes",
+    "gridSymbol": "gMapInn2FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0293_LocationTransition_Inn2FTo1FWithEventStateCleanup",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0285_LocationInteraction_InspectInn2FWestBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0286_LocationInteraction_InspectInn2FWestChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0287_LocationInteraction_InspectInn2FWestTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0288_LocationInteraction_InspectInn2FWestVase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0289_LocationInteraction_InspectInn2FEastBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0290_LocationInteraction_InspectInn2FEastChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0291_LocationInteraction_InspectInn2FEastTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0292_LocationInteraction_InspectInn2FEastVase"
+        }
+    ]
+}

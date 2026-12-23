@@ -1,0 +1,67 @@
+{
+    "attributesSymbol": "gMapBasilHouse2FTerrainAttributes",
+    "gridSymbol": "gMapBasilHouse2FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0306_LocationInteraction_InspectBasilHouse2FPlant"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0309_LocationTransition_BasilHouse2FTo1F",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0303_LocationInteraction_InspectBasilHouse2FBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0304_LocationInteraction_InspectBasilHouse2FBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0305_LocationInteraction_InspectBasilHouse2FTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0306_LocationInteraction_InspectBasilHouse2FPlant"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0307_LocationInteraction_InspectBasilHouse2FShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0308_LocationInteraction_InspectBasilHouse2FFireplace"
+        }
+    ]
+}

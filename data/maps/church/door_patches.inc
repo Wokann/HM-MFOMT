@@ -1,27 +1,25 @@
 FieldRenderRectDescriptor const gChurchBackDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapChurchBackDoorClosedTilemap, nullptr },
+    DOOR_CHURCH_BACK_SIZE,
+    DOOR_CHURCH_BACK_LAYERS(gMapChurchBackDoorClosedTilemap),
     gMapChurchBackDoorClosedTerrainAttributes,
-    gMapChurchBackDoorClosedTerrainGrid[0],
+    gMapChurchBackDoorClosedTerrainGrid,
 };
 
 FieldRenderRectDescriptor const gChurchBackDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapChurchBackDoorOpenTilemap, nullptr },
-    gFieldRenderClearTileAttributes,
-    gFieldRenderClearPatchIndices[0],
+    DOOR_CHURCH_BACK_SIZE,
+    DOOR_CHURCH_BACK_LAYERS(gMapChurchBackDoorOpenTilemap),
+    DOOR_CHURCH_BACK_OPEN_TERRAIN,
 };
 
 FieldRenderRectDescriptor const gChurchConfessionalDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapChurchConfessionalDoorClosedTilemap, nullptr },
+    DOOR_CHURCH_CONFESSIONAL_SIZE,
+    DOOR_CHURCH_CONFESSIONAL_LAYERS(gMapChurchConfessionalDoorClosedTilemap),
     gMapChurchConfessionalDoorClosedTerrainAttributes,
-    gMapChurchConfessionalDoorClosedTerrainGrid[0],
+    gMapChurchConfessionalDoorClosedTerrainGrid,
 };
 
 FieldRenderRectDescriptor const gChurchConfessionalDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapChurchConfessionalDoorOpenTilemap, nullptr },
-    gFieldRenderClearTileAttributes,
-    gFieldRenderClearPatchIndices[0],
+    DOOR_CHURCH_CONFESSIONAL_SIZE,
+    DOOR_CHURCH_CONFESSIONAL_LAYERS(gMapChurchConfessionalDoorOpenTilemap),
+    DOOR_CHURCH_CONFESSIONAL_OPEN_TERRAIN,
 };

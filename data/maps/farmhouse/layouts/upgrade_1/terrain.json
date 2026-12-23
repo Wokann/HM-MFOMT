@@ -1,0 +1,85 @@
+{
+    "attributesSymbol": "gMapFarmhouseUpgrade1TerrainAttributes",
+    "gridSymbol": "gMapFarmhouseUpgrade1TerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0351_LocationInteraction_FarmhouseBedSleepForDayChoice"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0353_SystemMenu_Bookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0354_LocationInteraction_OpenFarmhouseCalendar"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0355_LocationInteraction_InspectUpgradedFarmhouseChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0357_LocationInteraction_OpenFarmhouseClock"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0360_LocationInteraction_RecordPlayer"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0363_LocationInteraction_FarmhouseStockingGiftCollection"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0364_LocationInteraction_InspectFarmhouseTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0365_TV_MainMenuAndProgramDispatcher"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0366_SystemMenu_OpenToolChestWithRareOuchMessage"
+        }
+    ]
+}

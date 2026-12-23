@@ -842,7 +842,7 @@ SECTIONS
     ALIGN(4)
     {
         src/farm_map_graphics.o(.rodata);
-        src/opening_map_graphics.o(.rodata);
+        src/map_graphics.o(.rodata);
         src/graphics.o(.rodata);
     } > ROM = 0x00
 

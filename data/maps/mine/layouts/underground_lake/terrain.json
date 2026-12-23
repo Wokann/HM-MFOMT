@@ -1,0 +1,25 @@
+{
+    "attributesSymbol": "gMapLakeMineUndergroundLakeTerrainAttributes",
+    "gridSymbol": "gMapLakeMineUndergroundLakeTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0410_LocationTransition_EnterLakeMineEntrance",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        }
+    ]
+}

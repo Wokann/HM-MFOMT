@@ -1,0 +1,32 @@
+{
+  "door": "DOOR_HOT_SPRING_ENTRANCE",
+  "layout": "MAP_DATA_MOTHERS_HILL_MIDDLE",
+  "originTiles": [
+    105,
+    62
+  ],
+  "sizeTiles": [
+    4,
+    4
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "entrance.closed.map",
+    "terrain": "preserve"
+  },
+  "open": {
+    "tilemap": "entrance.open.map",
+    "terrain": "preserve"
+  },
+  "winter": {
+    "layout": "MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER",
+    "closed": {
+      "tilemap": "entrance.winter.closed.map",
+      "terrain": "preserve"
+    },
+    "open": {
+      "tilemap": "entrance.winter.open.map",
+      "terrain": "preserve"
+    }
+  }
+}

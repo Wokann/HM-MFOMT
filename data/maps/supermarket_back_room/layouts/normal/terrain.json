@@ -1,0 +1,103 @@
+{
+    "attributesSymbol": "gMapSupermarketBackRoomTerrainAttributes",
+    "gridSymbol": "gMapSupermarketBackRoomTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0199_LocationInteraction_InspectSupermarketResidenceBed"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0210_LocationTransition_SupermarketResidenceToShopFloor",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0192_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0199_LocationInteraction_InspectSupermarketResidenceBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0200_LocationInteraction_InspectEllenHouseAndSupermarketResidenceBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0201_LocationInteraction_InspectSupermarketResidenceChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0202_LocationInteraction_InspectSupermarketResidenceNorthwestTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0203_LocationInteraction_InspectTrashBasket"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0204_LocationInteraction_InspectSupermarketResidenceKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0205_LocationInteraction_InspectSupermarketResidenceLamp"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0206_LocationInteraction_InspectKappaPainting"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0207_LocationInteraction_InspectSupermarketResidenceRefrigerator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0208_LocationInteraction_InspectSupermarketResidenceBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0209_LocationInteraction_InspectSupermarketResidenceSoutheastTable"
+        }
+    ]
+}

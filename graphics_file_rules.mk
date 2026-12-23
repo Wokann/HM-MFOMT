@@ -193,9 +193,9 @@ graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp \
 $(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
 
 MAP_DATA_SOURCE_DIR := graphics/maps
-MAP_GRAPHICS_OBJECTS := $(BUILD)/src/graphics.o $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/opening_map_graphics.o
+MAP_GRAPHICS_OBJECTS := $(BUILD)/src/farm_map_graphics.o $(BUILD)/src/map_graphics.o $(BUILD)/src/graphics.o
 ifeq ($(REGION),jp)
-MAP_GRAPHICS_OBJECTS += $(BUILD)/src/graphics_extend.jp.o $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
+MAP_GRAPHICS_OBJECTS += $(BUILD)/src/opening_map_graphics.jp.o $(BUILD)/src/graphics_extend.jp.o $(BUILD)/src/player_outfit_palettes.jp.o $(BUILD)/src/player_fatigue_palettes.jp.o
 endif
 GRAPHICS_CC_OBJECTS := $(BUILD)/src/farm_map_screen.o
 GRAPHICS_CC_DEPS := $(GRAPHICS_CC_OBJECTS:.o=.assets.mk)

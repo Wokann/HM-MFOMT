@@ -1,0 +1,9 @@
+{
+    "map": "MAP_FARMHOUSE",
+    "layout": "MAP_DATA_FARMHOUSE",
+    "upgrade": "house",
+    "levels": {
+        "1": "MAP_DATA_FARMHOUSE_UPGRADE_1",
+        "2": "MAP_DATA_FARMHOUSE_UPGRADE_2"
+    }
+}

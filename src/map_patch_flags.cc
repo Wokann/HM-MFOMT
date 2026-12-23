@@ -2,64 +2,65 @@
 #include <bitset>
 #include "map_patch_flags.hh"
 #include "field_render_rect_descriptors.hh"
+#include "generated/maps/doors.h"
 
 
 MapDoorPatch const gMapDoorPatches[MapPatchFlags::DOOR_COUNT] = {
     /* DOOR_AJA_WINERY_MANNA_ROOM */ {
         &gAjaWineryMannaRoomDoorClosedPatch,
-        &gAjaWineryMannaRoomDoorOpenPatch, 0x15, 0x0C,
+        &gAjaWineryMannaRoomDoorOpenPatch, DOOR_AJA_WINERY_MANNA_ROOM_ORIGIN,
     },
     /* DOOR_INN_BACK_ROOM */ {
         &gInnBackRoomDoorClosedPatch,
-        &gInnBackRoomDoorOpenPatch, 0x0A, 0x02,
+        &gInnBackRoomDoorOpenPatch, DOOR_INN_BACK_ROOM_ORIGIN,
     },
     /* DOOR_INN_DOUG_ROOM */ {
         &gInnDougRoomDoorClosedPatch,
-        &gInnDougRoomDoorOpenPatch, 0x24, 0x1B,
+        &gInnDougRoomDoorOpenPatch, DOOR_INN_DOUG_ROOM_ORIGIN,
     },
     /* DOOR_INN_ANN_ROOM */ {
         &gInnAnnRoomDoorClosedPatch,
-        &gInnAnnRoomDoorOpenPatch, 0x15, 0x1B,
+        &gInnAnnRoomDoorOpenPatch, DOOR_INN_ANN_ROOM_ORIGIN,
     },
     /* DOOR_INN_2F_EAST */ {
         &gInn2FEastDoorClosedPatch,
-        &gInn2FEastDoorOpenPatch, 0x21, 0x19,
+        &gInn2FEastDoorOpenPatch, DOOR_INN_2F_EAST_ORIGIN,
     },
     /* DOOR_INN_2F_WEST */ {
         &gInn2FWestDoorClosedPatch,
-        &gInn2FWestDoorOpenPatch, 0x0B, 0x19,
+        &gInn2FWestDoorOpenPatch, DOOR_INN_2F_WEST_ORIGIN,
     },
     /* DOOR_CLINIC_ELLI_ROOM */ {
         &gClinicElliRoomDoorClosedPatch,
-        &gClinicElliRoomDoorOpenPatch, 0x1F, 0x10,
+        &gClinicElliRoomDoorOpenPatch, DOOR_CLINIC_ELLI_ROOM_ORIGIN,
     },
     /* DOOR_CLINIC_DOCTOR_ROOM */ {
         &gClinicDoctorRoomDoorClosedPatch,
-        &gClinicDoctorRoomDoorOpenPatch, 0x05, 0x10,
+        &gClinicDoctorRoomDoorOpenPatch, DOOR_CLINIC_DOCTOR_ROOM_ORIGIN,
     },
     /* DOOR_SAIBARA_PRIVATE_ROOM */ {
         &gSaibaraPrivateRoomDoorClosedPatch,
-        &gSaibaraPrivateRoomDoorOpenPatch, 0x15, 0x0E,
+        &gSaibaraPrivateRoomDoorOpenPatch, DOOR_SAIBARA_PRIVATE_ROOM_ORIGIN,
     },
     /* DOOR_SUPERMARKET_BACK_ROOM */ {
         &gSupermarketBackRoomDoorClosedPatch,
-        &gSupermarketBackRoomDoorOpenPatch, 0x0B, 0x02,
+        &gSupermarketBackRoomDoorOpenPatch, DOOR_SUPERMARKET_BACK_ROOM_ORIGIN,
     },
     /* DOOR_CHURCH_BACK */ {
         &gChurchBackDoorClosedPatch,
-        &gChurchBackDoorOpenPatch, 0x25, 0x02,
+        &gChurchBackDoorOpenPatch, DOOR_CHURCH_BACK_ORIGIN,
     },
     /* DOOR_CHURCH_CONFESSIONAL */ {
         &gChurchConfessionalDoorClosedPatch,
-        &gChurchConfessionalDoorOpenPatch, 0x06, 0x02,
+        &gChurchConfessionalDoorOpenPatch, DOOR_CHURCH_CONFESSIONAL_ORIGIN,
     },
     /* DOOR_FARMHOUSE_BATHROOM */ {
         &gFarmHouseBathroomDoorClosedPatch,
-        &gFarmHouseBathroomDoorOpenPatch, 0x01, 0x02,
+        &gFarmHouseBathroomDoorOpenPatch, DOOR_FARMHOUSE_BATHROOM_ORIGIN,
     },
     /* DOOR_HOT_SPRING_ENTRANCE */ {
         &gHotSpringEntranceDoorClosedPatch,
-        &gHotSpringEntranceDoorOpenPatch, 0x69, 0x3E,
+        &gHotSpringEntranceDoorOpenPatch, DOOR_HOT_SPRING_ENTRANCE_ORIGIN,
     },
 };
 

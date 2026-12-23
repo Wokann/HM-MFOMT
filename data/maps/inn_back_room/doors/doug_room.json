@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_INN_DOUG_ROOM",
+  "layout": "MAP_DATA_INN_BACK_ROOM",
+  "originTiles": [
+    36,
+    27
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "doug_room.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0268_LocationInteraction_InnDougRoomLocked"
+  },
+  "open": {
+    "tilemap": "doug_room.open.map",
+    "terrain": "clear"
+  }
+}

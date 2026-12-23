@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmAnimalBuildingsTilesLz",
+    "palettes": [
+        "gMapFarmAnimalBuildingsPaletteLz",
+        "gMapFarmAnimalBuildingsPaletteLz"
+    ],
+    "layers": [
+        "gMapHorseStableTilemapLayer0Lz",
+        "gMapHorseStableTilemapLayer1Lz",
+        "gMapHorseStableTilemapLayer2Lz"
+    ],
+    "terrain": "horse_stable/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

@@ -843,6 +843,7 @@ SECTIONS
     ALIGN(4)
     {
         src/farm_map_graphics.o(.rodata);
+        src/map_graphics.o(.rodata);
         src/graphics.o(.rodata);
     } > ROM = 0x00
 
@@ -863,7 +864,7 @@ SECTIONS
     {
         src/graphics_extend.jp.o(.rodata);
         src/player_outfit_palettes.jp.o(.rodata);
-        src/opening_map_graphics.o(.rodata);
+        src/opening_map_graphics.jp.o(.rodata);
         src/player_fatigue_palettes.jp.o(.rodata);
     } > ROM = 0x00
 

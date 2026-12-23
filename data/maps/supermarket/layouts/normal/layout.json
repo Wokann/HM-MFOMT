@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapSupermarketTilesLz",
+    "palettes": [
+        "gMapSupermarketPaletteLz",
+        "gMapSupermarketPaletteLz"
+    ],
+    "layers": [
+        "gMapSupermarketTilemapLayer0Lz",
+        "gMapSupermarketTilemapLayer1Lz",
+        "gMapSupermarketTilemapLayer2Lz"
+    ],
+    "terrain": "supermarket/layouts/normal/terrain.json",
+    "width": 36,
+    "height": 42,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

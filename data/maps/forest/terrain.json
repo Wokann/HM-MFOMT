@@ -1,0 +1,61 @@
+{
+    "attributesSymbol": "gMapForestTerrainAttributes",
+    "gridSymbol": "gMapForestTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0184_LocationTransition_EnterMothersHillMiddleEastPath",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0185_LocationTransition_EnterMothersHillMiddleSouthPathWithDoctorEventDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0186_LocationTransition_EnterFarmFromForest",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0187_LocationTransition_EnterTownSouthFromFarm",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0183_LocationInteraction_InspectTree"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0188_LocationTransition_EnterGotzHouseWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0503_LocationInteraction_InspectGotzHouseBusinessHoursSign"
+        }
+    ]
+}

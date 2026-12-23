@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_INN_ANN_ROOM",
+  "layout": "MAP_DATA_INN_BACK_ROOM",
+  "originTiles": [
+    21,
+    27
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "ann_room.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0267_LocationInteraction_InnAnnRoomLocked"
+  },
+  "open": {
+    "tilemap": "ann_room.open.map",
+    "terrain": "clear"
+  }
+}

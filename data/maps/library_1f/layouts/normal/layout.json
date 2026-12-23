@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapLibraryAndBasilHouseTilesLz",
+    "palettes": [
+        "gMapLibraryAndBasilHousePaletteLz",
+        "gMapLibraryAndBasilHousePaletteLz"
+    ],
+    "layers": [
+        "gMapLibrary1FTilemapLayer0Lz",
+        "gMapLibrary1FTilemapLayer1Lz",
+        "gMapLibrary1FTilemapLayer2Lz"
+    ],
+    "terrain": "library_1f/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

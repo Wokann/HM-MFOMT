@@ -1,0 +1,19 @@
+{
+    "attributesSymbol": "gMapMineFloorMultipleOfThreeTerrainAttributes",
+    "gridSymbol": "gMapMineFloorMultipleOfThreeTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        }
+    ]
+}

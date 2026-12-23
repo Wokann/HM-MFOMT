@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_AJA_WINERY_MANNA_ROOM",
+  "layout": "MAP_DATA_AJA_WINERY_2F",
+  "originTiles": [
+    21,
+    12
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "manna_room.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0404_LocationInteraction_AjaWineryMannaRoomLocked"
+  },
+  "open": {
+    "tilemap": "manna_room.open.map",
+    "terrain": "clear"
+  }
+}

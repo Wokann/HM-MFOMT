@@ -1,0 +1,31 @@
+{
+    "attributesSymbol": "gMapMothersHillSummitTerrainAttributes",
+    "gridSymbol": "gMapMothersHillSummitTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0541_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": "EventScript_0541_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard",
+            "interact": null
+        }
+    ]
+}

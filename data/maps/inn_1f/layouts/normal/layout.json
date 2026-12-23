@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapInnTilesLz",
+    "palettes": [
+        "gMapInnPaletteLz",
+        "gMapInnPaletteLz"
+    ],
+    "layers": [
+        "gMapInn1FTilemapLayer0Lz",
+        "gMapInn1FTilemapLayer1Lz",
+        "gMapInn1FTilemapLayer2Lz"
+    ],
+    "terrain": "inn_1f/layouts/normal/terrain.json",
+    "width": 46,
+    "height": 42,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

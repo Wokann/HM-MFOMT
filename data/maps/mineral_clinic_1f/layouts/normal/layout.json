@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapClinicAndChurchTilesLz",
+    "palettes": [
+        "gMapClinicAndChurchPaletteLz",
+        "gMapClinicAndChurchPaletteLz"
+    ],
+    "layers": [
+        "gMapMineralClinic1FTilemapLayer0Lz",
+        "gMapMineralClinic1FTilemapLayer1Lz",
+        "gMapMineralClinic1FTilemapLayer2Lz"
+    ],
+    "terrain": "mineral_clinic_1f/layouts/normal/terrain.json",
+    "width": 46,
+    "height": 42,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

@@ -1,0 +1,67 @@
+{
+    "attributesSymbol": "gMapChurchTerrainAttributes",
+    "gridSymbol": "gMapChurchTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0144_LocationTransition_EnterBehindChurchWithAccessGuard"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0147_LocationInteraction_ChurchConfessional"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0151_LocationTransition_ExitChurchWithEventStateCleanupAndMusicFestivalGuard",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0145_LocationInteraction_InspectCandlesticks"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0146_LocationInteraction_InspectChurchChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0148_LocationInteraction_InspectOrgan"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0149_LocationInteraction_InspectChurchTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0152_LocationInteraction_InspectChurchWindow"
+        }
+    ]
+}

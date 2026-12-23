@@ -1,0 +1,79 @@
+{
+    "attributesSymbol": "gMapBlacksmithTerrainAttributes",
+    "gridSymbol": "gMapBlacksmithTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0528_LocationTransition_ExitBlacksmithWithEventStateCleanupAndDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0496_ShopEvent_Blacksmith_OrderCounter"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0520_LocationInteraction_InspectBlacksmithBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0521_LocationInteraction_InspectBlacksmithBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0523_LocationInteraction_InspectBlacksmithSmeltingFurnace"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0524_LocationInteraction_InspectBlacksmithHammer"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0525_LocationInteraction_InspectBlacksmithShovel"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0526_LocationInteraction_InspectBlacksmithStove"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0527_LocationInteraction_InspectBlacksmithTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0529_LocationInteraction_InspectBlacksmithWaterTrough"
+        }
+    ]
+}

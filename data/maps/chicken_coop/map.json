@@ -1,0 +1,8 @@
+{
+    "map": "MAP_CHICKEN_COOP",
+    "layout": "MAP_DATA_CHICKEN_COOP",
+    "upgrade": "coop",
+    "levels": {
+        "1": "MAP_DATA_CHICKEN_COOP_UPGRADE_1"
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "attributesSymbol": "gMapMayorHouseTerrainAttributes",
+    "gridSymbol": "gMapMayorHouseTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0347_LocationTransition_ExitMayorHouse",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0339_LocationInteraction_InspectMayorHouseBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0340_LocationInteraction_InspectMayorHouseBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0341_LocationInteraction_InspectMayorHouseChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0342_LocationInteraction_InspectMayorHouseClock"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0343_LocationInteraction_InspectMayorHouseKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0344_CollectibleEvent_MayorHouseRefrigeratorJewelOfTruth"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0345_LocationInteraction_InspectMayorHouseKitchenCabinet"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0346_LocationInteraction_InspectMayorHouseTable"
+        }
+    ]
+}

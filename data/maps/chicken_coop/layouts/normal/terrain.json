@@ -1,0 +1,73 @@
+{
+    "attributesSymbol": "gMapChickenCoopTerrainAttributes",
+    "gridSymbol": "gMapChickenCoopTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0231_LocationTransition_ExitChickenCoop",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0218_LocationInteraction_InspectChickenCoopChickenSlot01FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0219_LocationInteraction_InspectChickenCoopChickenSlot02FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0220_LocationInteraction_InspectChickenCoopChickenSlot03FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0221_LocationInteraction_InspectChickenCoopChickenSlot04FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0226_LocationInteraction_InspectChickenCoopFeedStorageEmptyNotice"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0227_LocationInteraction_InspectChickenCoopSouthIncubator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0230_LocationInteraction_InspectChickenFeedStockpile"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0473_LocationInteraction_InspectShipmentBoxInstructions"
+        }
+    ]
+}

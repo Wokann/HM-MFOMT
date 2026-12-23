@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmAndTutorialTilesLz",
+    "palettes": [
+        "gMapFarmDayAndTutorialPaletteLz",
+        "gMapFarmDayAndTutorialPaletteLz"
+    ],
+    "layers": [
+        "gMapTutorialCropFieldTilemapLayer0Lz",
+        "gMapTutorialCropFieldTilemapLayer1Lz",
+        null
+    ],
+    "terrain": "tutorial_crop_field/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 20,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

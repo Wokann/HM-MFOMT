@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_CHURCH_CONFESSIONAL",
+  "layout": "MAP_DATA_CHURCH",
+  "originTiles": [
+    6,
+    2
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "confessional.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0147_LocationInteraction_ChurchConfessional"
+  },
+  "open": {
+    "tilemap": "confessional.open.map",
+    "terrain": "clear"
+  }
+}

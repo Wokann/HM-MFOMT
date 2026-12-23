@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_SUPERMARKET_BACK_ROOM",
+  "layout": "MAP_DATA_SUPERMARKET",
+  "originTiles": [
+    11,
+    2
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "back_room.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0214_LocationTransition_EnterSupermarketBackRoomWithAccessGuard"
+  },
+  "open": {
+    "tilemap": "back_room.open.map",
+    "terrain": "clear"
+  }
+}

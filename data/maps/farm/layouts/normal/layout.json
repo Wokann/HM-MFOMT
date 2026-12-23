@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmAndTutorialTilesLz",
+    "palettes": [
+        "gMapFarmDayAndTutorialPaletteLz",
+        "gMapFarmNightPaletteLz"
+    ],
+    "layers": [
+        "gMapFarmTilemapLayer0Lz",
+        "gMapFarmTilemapLayer1Lz",
+        "gMapFarmTilemapLayer2Lz"
+    ],
+    "terrain": "farm/terrain.json",
+    "width": 128,
+    "height": 88,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

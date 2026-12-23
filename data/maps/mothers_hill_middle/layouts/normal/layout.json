@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapMothersHillMiddleTilesLz",
+    "palettes": [
+        "gMapMothersHillMiddleDayPaletteLz",
+        "gMapMothersHillMiddleNightPaletteLz"
+    ],
+    "layers": [
+        "gMapMothersHillMiddleTilemapLayer0Lz",
+        "gMapMothersHillMiddleTilemapLayer1Lz",
+        "gMapMothersHillMiddleTilemapLayer2Lz"
+    ],
+    "terrain": "mothers_hill_middle/terrain.json",
+    "width": 150,
+    "height": 100,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

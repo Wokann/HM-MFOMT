@@ -1,0 +1,8 @@
+{
+    "map": "MAP_BARN",
+    "layout": "MAP_DATA_BARN",
+    "upgrade": "barn",
+    "levels": {
+        "1": "MAP_DATA_BARN_UPGRADE_1"
+    }
+}

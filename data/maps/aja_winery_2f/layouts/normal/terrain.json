@@ -1,0 +1,67 @@
+{
+    "attributesSymbol": "gMapAjaWinery2FTerrainAttributes",
+    "gridSymbol": "gMapAjaWinery2FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0401_LocationInteraction_InspectAjaWinery2FBed"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0408_LocationTransition_AjaWinery2FTo1F",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0401_LocationInteraction_InspectAjaWinery2FBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0402_LocationInteraction_InspectAjaWinery2FBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0403_LocationInteraction_InspectAjaWinery2FChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0405_LocationInteraction_InspectAjaWinery2FMountainPainting"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0406_LocationInteraction_InspectAjaWinery2FPlant"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0407_LocationInteraction_InspectAjaWinery2FTable"
+        }
+    ]
+}

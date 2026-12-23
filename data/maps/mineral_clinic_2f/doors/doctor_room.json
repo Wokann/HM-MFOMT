@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_CLINIC_DOCTOR_ROOM",
+  "layout": "MAP_DATA_MINERAL_CLINIC_2F",
+  "originTiles": [
+    5,
+    16
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "doctor_room.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0248_LocationInteraction_ClinicDoctorRoomLocked"
+  },
+  "open": {
+    "tilemap": "doctor_room.open.map",
+    "terrain": "clear"
+  }
+}

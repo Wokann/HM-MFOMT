@@ -1,0 +1,79 @@
+{
+    "attributesSymbol": "gMapEllenHouseTerrainAttributes",
+    "gridSymbol": "gMapEllenHouseTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0197_LocationTransition_ExitEllenHouseWithEventStateCleanup",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0189_LocationInteraction_InspectEllenHouseBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0191_LocationInteraction_InspectEllenHouseChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0192_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0193_LocationInteraction_InspectEllenHousePlant"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0194_LocationInteraction_InspectEllenHouseRefrigerator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0195_LocationInteraction_InspectEllenHouseKitchenCabinet"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0196_LocationInteraction_InspectEllenHouseTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0198_LocationInteraction_InspectEllenHouseVase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0200_LocationInteraction_InspectEllenHouseAndSupermarketResidenceBookshelf"
+        }
+    ]
+}

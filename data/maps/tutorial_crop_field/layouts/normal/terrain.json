@@ -1,0 +1,19 @@
+{
+    "attributesSymbol": "gMapTutorialCropFieldTerrainAttributes",
+    "gridSymbol": "gMapTutorialCropFieldTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": true,
+            "step": null,
+            "interact": null
+        }
+    ]
+}

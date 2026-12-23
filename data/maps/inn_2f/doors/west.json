@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_INN_2F_WEST",
+  "layout": "MAP_DATA_INN_2F",
+  "originTiles": [
+    11,
+    25
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "west.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0283_LocationInteraction_OpenInnDoorEntity05"
+  },
+  "open": {
+    "tilemap": "west.open.map",
+    "terrain": "clear"
+  }
+}

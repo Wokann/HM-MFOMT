@@ -1,0 +1,49 @@
+MAP_LAYOUTS := data/maps/registry.json \
+    $(wildcard data/maps/*/layouts/*/layout.json data/maps/*/layouts/*/ data/maps/*/layouts/ data/maps/*/) data/maps
+MAP_LAYOUT_TABLE := $(MAP_BUILD)/generated/maps/layouts.inc
+
+$(MAP_LAYOUT_TABLE): $(MAP_LAYOUTS) include/map_selection.h $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) layouts > $@
+
+MAP_LAYOUT_INPUTS := $(MAP_BUILD)/src/map_data.o $(MAP_BUILD)/src/map_data.d
+$(MAP_LAYOUT_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(MAP_LAYOUT_INPUTS): $(MAP_LAYOUT_TABLE)
+
+TERRAIN_DEFS := $(wildcard data/maps/*/terrain.json data/maps/*/layouts/*/terrain.json)
+TERRAIN_TABLES := $(patsubst data/maps/%.json,$(MAP_BUILD)/generated/maps/%.inc,$(TERRAIN_DEFS))
+
+$(MAP_LAYOUT_TABLE): $(TERRAIN_DEFS)
+
+$(TERRAIN_TABLES): $(MAP_BUILD)/generated/maps/%.inc: data/maps/%.json $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) terrain $< $(or $(REGION_DIR),$(REGION)) > $@
+
+$(foreach file,$(TERRAIN_DEFS),$(eval $(patsubst data/maps/%.json,$(MAP_BUILD)/generated/maps/%.inc,$(file)): $(wildcard $(dir $(file))*.bin)))
+
+$(MAP_BUILD)/src/map_terrain.o $(MAP_BUILD)/src/map_terrain.d: $(TERRAIN_TABLES)
+
+MAP_LOCATIONS := $(MAP_BUILD)/generated/maps/locations.inc
+
+$(MAP_LOCATIONS): $(wildcard data/maps/*/map.json) $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) locations > $@
+
+MAP_SELECTION_INPUTS := $(MAP_BUILD)/src/map_selection.o $(MAP_BUILD)/src/map_selection.d
+$(MAP_SELECTION_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(MAP_SELECTION_INPUTS): $(MAP_LOCATIONS)
+
+DOOR_DIRS := $(wildcard data/maps/*/doors)
+DOOR_DEFS := $(wildcard $(addsuffix /*.json,$(DOOR_DIRS)))
+DOOR_HEADER := $(MAP_BUILD)/generated/maps/doors.h
+DOOR_OBJECTS := $(addprefix $(MAP_BUILD)/src/,map_graphics.o map_terrain.o field_render_rect_descriptors.o map_patch_flags.o)
+
+# Track each source directory as well, so renamed or removed door files invalidate the header.
+$(DOOR_HEADER): $(DOOR_DEFS) $(DOOR_DIRS) $(wildcard $(addsuffix /*.map,$(DOOR_DIRS))) \
+                $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) $(DOOR_DEFS) > $@
+
+DOOR_INPUTS := $(DOOR_OBJECTS) $(DOOR_OBJECTS:.o=.d) $(filter $(MAP_BUILD)/src/map_graphics.assets.mk,$(MAP_GRAPHICS_DEPS))
+$(DOOR_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(DOOR_INPUTS): $(DOOR_HEADER)

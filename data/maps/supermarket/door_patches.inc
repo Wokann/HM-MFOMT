@@ -1,13 +1,12 @@
 FieldRenderRectDescriptor const gSupermarketBackRoomDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapSupermarketBackRoomDoorClosedTilemap, nullptr },
+    DOOR_SUPERMARKET_BACK_ROOM_SIZE,
+    DOOR_SUPERMARKET_BACK_ROOM_LAYERS(gMapSupermarketBackRoomDoorClosedTilemap),
     gMapSupermarketBackRoomDoorClosedTerrainAttributes,
-    gMapSupermarketBackRoomDoorClosedTerrainGrid[0],
+    gMapSupermarketBackRoomDoorClosedTerrainGrid,
 };
 
 FieldRenderRectDescriptor const gSupermarketBackRoomDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapSupermarketBackRoomDoorOpenTilemap, nullptr },
-    gFieldRenderClearTileAttributes,
-    gFieldRenderClearPatchIndices[0],
+    DOOR_SUPERMARKET_BACK_ROOM_SIZE,
+    DOOR_SUPERMARKET_BACK_ROOM_LAYERS(gMapSupermarketBackRoomDoorOpenTilemap),
+    DOOR_SUPERMARKET_BACK_ROOM_OPEN_TERRAIN,
 };

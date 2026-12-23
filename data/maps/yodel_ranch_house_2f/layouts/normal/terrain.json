@@ -1,0 +1,61 @@
+{
+    "attributesSymbol": "gMapYodelRanchHouse2FTerrainAttributes",
+    "gridSymbol": "gMapYodelRanchHouse2FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0577_LocationTransition_YodelRanchHouse2FTo1F",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0572_LocationInteraction_InspectYodelRanchHouse2FBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0573_LocationInteraction_InspectYodelRanchHouse2FBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0574_LocationInteraction_InspectYodelRanchHouse2FChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0575_LocationInteraction_InspectYodelRanchHouse2FShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0576_LocationInteraction_InspectYodelRanchHouse2FDesk"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0578_LocationInteraction_InspectYodelRanchHouse2FVase"
+        }
+    ]
+}

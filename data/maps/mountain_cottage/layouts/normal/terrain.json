@@ -1,0 +1,61 @@
+{
+    "attributesSymbol": "gMapMountainCottageTerrainAttributes",
+    "gridSymbol": "gMapMountainCottageTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0237_LocationTransition_EnterMothersHillMiddleWithWeatherCheck",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0232_SystemMenu_ConfirmSleepForDay"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0233_CollectibleEvent_MountainCottageCalendarJewelOfTruth"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0234_LocationInteraction_InspectMountainCottageClock"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0235_LocationInteraction_OpenMountainCottageClock"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0236_LocationInteraction_InspectMountainAndBeachCottageTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0540_LocationInteraction_Fireplace"
+        }
+    ]
+}

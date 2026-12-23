@@ -1,27 +1,25 @@
 FieldRenderRectDescriptor const gInnDougRoomDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapInnDougRoomDoorClosedTilemap, nullptr },
+    DOOR_INN_DOUG_ROOM_SIZE,
+    DOOR_INN_DOUG_ROOM_LAYERS(gMapInnDougRoomDoorClosedTilemap),
     gMapInnDougRoomDoorClosedTerrainAttributes,
-    gMapInnDougRoomDoorClosedTerrainGrid[0],
+    gMapInnDougRoomDoorClosedTerrainGrid,
 };
 
 FieldRenderRectDescriptor const gInnDougRoomDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapInnDougRoomDoorOpenTilemap, nullptr },
-    gFieldRenderClearTileAttributes,
-    gFieldRenderClearPatchIndices[0],
+    DOOR_INN_DOUG_ROOM_SIZE,
+    DOOR_INN_DOUG_ROOM_LAYERS(gMapInnDougRoomDoorOpenTilemap),
+    DOOR_INN_DOUG_ROOM_OPEN_TERRAIN,
 };
 
 FieldRenderRectDescriptor const gInnAnnRoomDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapInnAnnRoomDoorClosedTilemap, nullptr },
+    DOOR_INN_ANN_ROOM_SIZE,
+    DOOR_INN_ANN_ROOM_LAYERS(gMapInnAnnRoomDoorClosedTilemap),
     gMapInnAnnRoomDoorClosedTerrainAttributes,
-    gMapInnAnnRoomDoorClosedTerrainGrid[0],
+    gMapInnAnnRoomDoorClosedTerrainGrid,
 };
 
 FieldRenderRectDescriptor const gInnAnnRoomDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapInnAnnRoomDoorOpenTilemap, nullptr },
-    gFieldRenderClearTileAttributes,
-    gFieldRenderClearPatchIndices[0],
+    DOOR_INN_ANN_ROOM_SIZE,
+    DOOR_INN_ANN_ROOM_LAYERS(gMapInnAnnRoomDoorOpenTilemap),
+    DOOR_INN_ANN_ROOM_OPEN_TERRAIN,
 };

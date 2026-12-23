@@ -1,0 +1,37 @@
+{
+    "attributesSymbol": "gMapBehindChurchTerrainAttributes",
+    "gridSymbol": "gMapBehindChurchTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0369_LocationTransition_EnterChurchRearDoor",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0370_LocationTransition_ExitChurchFrontDoor",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0371_LocationTransition_EnterHarvestSpritesHutWithAccessGuard"
+        }
+    ]
+}

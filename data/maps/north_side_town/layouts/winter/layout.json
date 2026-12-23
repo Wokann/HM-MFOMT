@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapNorthSideTownWinterTilesLz",
+    "palettes": [
+        "gMapNorthSideTownWinterDayPaletteLz",
+        "gMapNorthSideTownWinterNightPaletteLz"
+    ],
+    "layers": [
+        "gMapNorthSideTownWinterTilemapLayer0Lz",
+        "gMapNorthSideTownWinterTilemapLayer1Lz",
+        "gMapNorthSideTownWinterTilemapLayer2Lz"
+    ],
+    "terrain": "north_side_town/terrain.json",
+    "width": 176,
+    "height": 88,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

@@ -1,6 +1,7 @@
 #include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/characters.h"
+#include "constants/doors.h"
 #include "constants/festivals.h"
 #include "constants/maps.h"
 #include "constants/tools.h"
@@ -177,28 +178,28 @@ void GameSceneSavedMap::LoadTilemaps()
             ApplyMapTilePatch(this, gBeachCottageExteriorWinterPatch, 23, 52);
         break;
     case MAP_DATA_AJA_WINERY_2F:
-        RefreshWorldDoorPatch(this, 0);
+        RefreshWorldDoorPatch(this, DOOR_AJA_WINERY_MANNA_ROOM);
         break;
     case MAP_DATA_INN_1F:
-        RefreshWorldDoorPatch(this, 1);
+        RefreshWorldDoorPatch(this, DOOR_INN_BACK_ROOM);
         break;
     case MAP_DATA_INN_BACK_ROOM:
-        RefreshWorldDoorPatch(this, 2);
-        RefreshWorldDoorPatch(this, 3);
+        RefreshWorldDoorPatch(this, DOOR_INN_DOUG_ROOM);
+        RefreshWorldDoorPatch(this, DOOR_INN_ANN_ROOM);
         break;
     case MAP_DATA_MINERAL_CLINIC_2F:
-        RefreshWorldDoorPatch(this, 6);
-        RefreshWorldDoorPatch(this, 7);
+        RefreshWorldDoorPatch(this, DOOR_CLINIC_ELLI_ROOM);
+        RefreshWorldDoorPatch(this, DOOR_CLINIC_DOCTOR_ROOM);
         break;
     case MAP_DATA_BLACKSMITH:
-        RefreshWorldDoorPatch(this, 8);
+        RefreshWorldDoorPatch(this, DOOR_SAIBARA_PRIVATE_ROOM);
         break;
     case MAP_DATA_INN_2F:
         if (static_cast<i32>(save->event_state.van_introduction_event_state) == 2
             && save->clock.calendar.GetWeekday().value == DAY_OF_WEEK_WEDNESDAY)
             ApplyMapTilePatch(this, gInn2FVanCounterPatch, 40, 29);
-        RefreshWorldDoorPatch(this, 4);
-        RefreshWorldDoorPatch(this, 5);
+        RefreshWorldDoorPatch(this, DOOR_INN_2F_EAST);
+        RefreshWorldDoorPatch(this, DOOR_INN_2F_WEST);
         break;
     case MAP_DATA_MINE_STARTING_FLOOR:
     case MAP_DATA_MINE_FLOOR_MULTIPLE_OF_FIVE:
@@ -236,11 +237,11 @@ void GameSceneSavedMap::LoadTilemaps()
         break;
     }
     case MAP_DATA_CHURCH:
-        RefreshWorldDoorPatch(this, 10);
-        RefreshWorldDoorPatch(this, 11);
+        RefreshWorldDoorPatch(this, DOOR_CHURCH_BACK);
+        RefreshWorldDoorPatch(this, DOOR_CHURCH_CONFESSIONAL);
         break;
     case MAP_DATA_SUPERMARKET:
-        RefreshWorldDoorPatch(this, 9);
+        RefreshWorldDoorPatch(this, DOOR_SUPERMARKET_BACK_ROOM);
         switch (save->farmer.rucksack.GetUpgradeLevel()) {
         case Rucksack::LEVEL_0:
             ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, 33, 20);
@@ -407,7 +408,7 @@ void GameSceneSavedMap::LoadTilemaps()
         if (save->farm.farm_house.HasClock())
             ApplyMapTilePatch(this, gFarmHouseClockPatch, 28, 3);
         if (save->farm.farm_house.HasBathroom())
-            RefreshWorldDoorPatch(this, 12);
+            RefreshWorldDoorPatch(this, DOOR_FARMHOUSE_BATHROOM);
         break;
     }
     case MAP_DATA_CHICKEN_COOP: {

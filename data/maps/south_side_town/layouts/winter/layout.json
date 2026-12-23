@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapSouthSideTownWinterTilesLz",
+    "palettes": [
+        "gMapSouthSideTownWinterDayPaletteLz",
+        "gMapSouthSideTownWinterNightPaletteLz"
+    ],
+    "layers": [
+        "gMapSouthSideTownWinterTilemapLayer0Lz",
+        "gMapSouthSideTownWinterTilemapLayer1Lz",
+        "gMapSouthSideTownWinterTilemapLayer2Lz"
+    ],
+    "terrain": "south_side_town/terrain.json",
+    "width": 173,
+    "height": 64,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

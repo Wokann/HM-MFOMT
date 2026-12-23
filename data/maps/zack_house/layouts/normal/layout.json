@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapSupermarketBackRoomKaiRestaurantAndZackHouseTilesLz",
+    "palettes": [
+        "gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz",
+        "gMapSupermarketBackRoomKaiRestaurantAndZackHousePaletteLz"
+    ],
+    "layers": [
+        "gMapZackHouseTilemapLayer0Lz",
+        "gMapZackHouseTilemapLayer1Lz",
+        "gMapZackHouseTilemapLayer2Lz"
+    ],
+    "terrain": "zack_house/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

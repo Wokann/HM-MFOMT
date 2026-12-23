@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapMineFloorsTilesLz",
+    "palettes": [
+        "gMapMineFloorsPaletteLz",
+        "gMapMineFloorsPaletteLz"
+    ],
+    "layers": [
+        "gMapMineStandardFloorTilemapLayer0Lz",
+        "gMapMineStandardFloorTilemapLayer1Lz",
+        "gMapMineStandardFloorTilemapLayer2Lz"
+    ],
+    "terrain": "mine/layouts/standard_floor/terrain.json",
+    "width": 30,
+    "height": 26,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

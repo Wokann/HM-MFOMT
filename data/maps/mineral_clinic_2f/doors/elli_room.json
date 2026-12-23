@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_CLINIC_ELLI_ROOM",
+  "layout": "MAP_DATA_MINERAL_CLINIC_2F",
+  "originTiles": [
+    31,
+    16
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "elli_room.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0249_LocationInteraction_ClinicElliRoomLocked"
+  },
+  "open": {
+    "tilemap": "elli_room.open.map",
+    "terrain": "clear"
+  }
+}

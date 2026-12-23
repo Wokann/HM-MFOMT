@@ -1,0 +1,97 @@
+{
+    "attributesSymbol": "gMapLibrary2FTerrainAttributes",
+    "gridSymbol": "gMapLibrary2FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0316_LocationTransition_Library2FTo1F",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0310_LocationInteraction_InspectLibraryChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0312_LocationInteraction_InspectLibraryTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0322_SystemMenu_ReferenceGuide_ShowMines"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0323_SystemMenu_ReferenceGuide_ShowFishing"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0324_SystemMenu_ReferenceGuide_ShowCaringForAnimals"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0325_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0326_SystemMenu_TelephoneDirectory"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0327_SystemMenu_RecipeBook"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0328_SystemMenu_ReferenceGuide_ShowUsingTools"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0329_LocationInteraction_InspectLibrary2FWestBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0330_LocationInteraction_InspectLibrary2FEastBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0331_CollectibleEvent_Library2FBookshelfJewelOfTruth"
+        }
+    ]
+}

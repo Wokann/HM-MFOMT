@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_SAIBARA_PRIVATE_ROOM",
+  "layout": "MAP_DATA_BLACKSMITH",
+  "originTiles": [
+    21,
+    14
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "private_room.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0522_LocationInteraction_SaibaraPrivateRoomDoor"
+  },
+  "open": {
+    "tilemap": "private_room.open.map",
+    "terrain": "clear"
+  }
+}

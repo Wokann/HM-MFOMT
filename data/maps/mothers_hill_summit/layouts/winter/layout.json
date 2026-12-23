@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapMothersHillSummitWinterTilesLz",
+    "palettes": [
+        "gMapMothersHillSummitWinterDayPaletteLz",
+        "gMapMothersHillSummitWinterNightPaletteLz"
+    ],
+    "layers": [
+        "gMapMothersHillSummitWinterTilemapLayer0Lz",
+        "gMapMothersHillSummitWinterTilemapLayer1Lz",
+        "gMapMothersHillSummitWinterTilemapLayer2Lz"
+    ],
+    "terrain": "mothers_hill_summit/terrain.json",
+    "width": 60,
+    "height": 60,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

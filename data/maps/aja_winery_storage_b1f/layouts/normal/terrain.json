@@ -1,0 +1,49 @@
+{
+    "attributesSymbol": "gMapAjaWineryStorageB1FTerrainAttributes",
+    "gridSymbol": "gMapAjaWineryStorageB1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0431_LocationTransition_AjaWineryStorageB1FTo1F",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0427_LocationInteraction_InspectLargeBarrel"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0428_LocationInteraction_InspectAjaWineryBasementBarrelShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0429_LocationInteraction_InspectWineRack"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0430_LocationInteraction_InspectAjaWineryBasementShelf"
+        }
+    ]
+}

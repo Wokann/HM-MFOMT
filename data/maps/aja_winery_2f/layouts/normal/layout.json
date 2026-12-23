@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapAjaWineryTilesLz",
+    "palettes": [
+        "gMapAjaWineryPaletteLz",
+        "gMapAjaWineryPaletteLz"
+    ],
+    "layers": [
+        "gMapAjaWinery2FTilemapLayer0Lz",
+        "gMapAjaWinery2FTilemapLayer1Lz",
+        "gMapAjaWinery2FTilemapLayer2Lz"
+    ],
+    "terrain": "aja_winery_2f/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

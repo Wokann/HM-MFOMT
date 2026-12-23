@@ -1,0 +1,85 @@
+{
+    "attributesSymbol": "gMapPoultryFarmHouse1FTerrainAttributes",
+    "gridSymbol": "gMapPoultryFarmHouse1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0131_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0132_LocationTransition_ExitPoultryFarmHouse",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0124_LocationInteraction_InspectLilliaHouse1FChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0125_LocationInteraction_InspectLilliaHouse1FKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0126_LocationInteraction_InspectLilliaHouse1FRefrigerator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0127_LocationInteraction_InspectLilliaHouse1FKitchenCabinet"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0128_LocationInteraction_InspectLilliaHouse1FSofa"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0129_LocationInteraction_InspectLilliaHouse1FFireplace"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0130_LocationInteraction_InspectLilliaHouse1FTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0133_LocationInteraction_InspectLilliaHouse1FWoodBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0475_NPCEvent_Lillia_ShopCounter"
+        }
+    ]
+}

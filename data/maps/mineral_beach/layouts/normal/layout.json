@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapMineralBeachTilesLz",
+    "palettes": [
+        "gMapMineralBeachDayPaletteLz",
+        "gMapMineralBeachNightPaletteLz"
+    ],
+    "layers": [
+        "gMapMineralBeachTilemapLayer0Lz",
+        "gMapMineralBeachTilemapLayer1Lz",
+        "gMapMineralBeachTilemapLayer2Lz"
+    ],
+    "terrain": "mineral_beach/terrain.json",
+    "width": 64,
+    "height": 80,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

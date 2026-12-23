@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmWinterTilesLz",
+    "palettes": [
+        "gMapFarmWinterDayPaletteLz",
+        "gMapFarmWinterNightPaletteLz"
+    ],
+    "layers": [
+        "gMapFarmWinterTilemapLayer0Lz",
+        "gMapFarmWinterTilemapLayer1Lz",
+        "gMapFarmWinterTilemapLayer2Lz"
+    ],
+    "terrain": "farm/terrain.json",
+    "width": 128,
+    "height": 88,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

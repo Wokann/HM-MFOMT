@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapClinicAndChurchTilesLz",
+    "palettes": [
+        "gMapClinicAndChurchPaletteLz",
+        "gMapClinicAndChurchPaletteLz"
+    ],
+    "layers": [
+        "gMapChurchTilemapLayer0Lz",
+        "gMapChurchTilemapLayer1Lz",
+        "gMapChurchTilemapLayer2Lz"
+    ],
+    "terrain": "church/layouts/normal/terrain.json",
+    "width": 46,
+    "height": 42,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

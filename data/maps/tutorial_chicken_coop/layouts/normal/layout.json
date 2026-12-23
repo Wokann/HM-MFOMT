@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmAnimalBuildingsTilesLz",
+    "palettes": [
+        "gMapFarmAnimalBuildingsPaletteLz",
+        "gMapFarmAnimalBuildingsPaletteLz"
+    ],
+    "layers": [
+        "gMapTutorialChickenCoopTilemapLayer0Lz",
+        "gMapTutorialChickenCoopTilemapLayer1Lz",
+        null
+    ],
+    "terrain": null,
+    "width": 30,
+    "height": 20,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

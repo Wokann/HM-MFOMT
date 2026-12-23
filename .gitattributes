@@ -4,6 +4,7 @@ charmap.txt whitespace=-trailing-space
 # Native GBA tile payloads are opaque binary source resources.
 *.4bpp binary
 graphics/**/*.map binary
+data/maps/**/*.map binary
 *.bin binary
 *.mid binary
 *.pcm binary

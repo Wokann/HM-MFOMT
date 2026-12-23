@@ -1,0 +1,67 @@
+{
+    "attributesSymbol": "gMapHarvestSpritesHutTerrainAttributes",
+    "gridSymbol": "gMapHarvestSpritesHutTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0332_LocationInteraction_InspectHarvestSpritesHutBed"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0338_LocationTransition_ExitHarvestSpritesHut",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0332_LocationInteraction_InspectHarvestSpritesHutBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0333_LocationInteraction_InspectHarvestSpritesHutChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0334_LocationInteraction_InspectHarvestSpritesHutKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0335_LocationInteraction_InspectHarvestSpritesHutPlant"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0336_LocationInteraction_InspectHarvestSpritesHutShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0337_LocationInteraction_InspectHarvestSpritesHutTable"
+        }
+    ]
+}

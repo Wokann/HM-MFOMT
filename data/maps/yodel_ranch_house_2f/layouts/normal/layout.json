@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapYodelRanchHouseTilesLz",
+    "palettes": [
+        "gMapYodelRanchHousePaletteLz",
+        "gMapYodelRanchHousePaletteLz"
+    ],
+    "layers": [
+        "gMapYodelRanchHouse2FTilemapLayer0Lz",
+        "gMapYodelRanchHouse2FTilemapLayer1Lz",
+        "gMapYodelRanchHouse2FTilemapLayer2Lz"
+    ],
+    "terrain": "yodel_ranch_house_2f/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

@@ -1,0 +1,121 @@
+{
+    "attributesSymbol": "gMapSouthSideTownTerrainAttributes",
+    "gridSymbol": "gMapSouthSideTownTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0533_LocationTransition_EnterFarmNorth",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0534_LocationTransition_EnterForestWithCharacterEventDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0535_LocationTransition_EnterTownNorthFromForest",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0536_LocationTransition_EnterRoseSquareWithFestivalAndCharacterEventDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": true,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0513_LocationInteraction_InspectPoultryFarmBusinessHoursSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0514_LocationInteraction_InspectNorthSideOfMineralTownSouth"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0515_LocationInteraction_InspectPoultryFarmYodelFarmForest"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0516_LocationInteraction_InspectRoseSquareSouthSideOfMineral"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0517_LocationInteraction_InspectBlacksmithBusinessHoursSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0518_LocationInteraction_InspectPlayerCottageSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0519_LocationInteraction_InspectYodelRanchBusinessHoursSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0530_LocationTransition_EnterYodelRanchHouse"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0531_LocationInteraction_InspectTownSouthMailbox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0532_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0537_LocationTransition_EnterBlacksmithWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0539_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard"
+        }
+    ]
+}

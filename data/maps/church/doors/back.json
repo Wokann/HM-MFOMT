@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_CHURCH_BACK",
+  "layout": "MAP_DATA_CHURCH",
+  "originTiles": [
+    37,
+    2
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "back.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0144_LocationTransition_EnterBehindChurchWithAccessGuard"
+  },
+  "open": {
+    "tilemap": "back.open.map",
+    "terrain": "clear"
+  }
+}

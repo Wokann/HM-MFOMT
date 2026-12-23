@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapBehindChurchAndForestWinterTilesLz",
+    "palettes": [
+        "gMapBehindChurchAndForestWinterDayPaletteLz",
+        "gMapBehindChurchAndForestWinterNightPaletteLz"
+    ],
+    "layers": [
+        "gMapForestWinterTilemapLayer0Lz",
+        "gMapForestWinterTilemapLayer1Lz",
+        "gMapForestWinterTilemapLayer2Lz"
+    ],
+    "terrain": "forest/terrain.json",
+    "width": 128,
+    "height": 64,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

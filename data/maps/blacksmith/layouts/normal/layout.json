@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapBlacksmithAndGotzHouseTilesLz",
+    "palettes": [
+        "gMapBlacksmithAndGotzHousePaletteLz",
+        "gMapBlacksmithAndGotzHousePaletteLz"
+    ],
+    "layers": [
+        "gMapBlacksmithTilemapLayer0Lz",
+        "gMapBlacksmithTilemapLayer1Lz",
+        "gMapBlacksmithTilemapLayer2Lz"
+    ],
+    "terrain": "blacksmith/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

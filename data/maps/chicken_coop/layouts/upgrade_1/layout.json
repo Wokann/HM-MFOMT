@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmAnimalBuildingsTilesLz",
+    "palettes": [
+        "gMapFarmAnimalBuildingsPaletteLz",
+        "gMapFarmAnimalBuildingsPaletteLz"
+    ],
+    "layers": [
+        "gMapChickenCoopUpgrade1TilemapLayer0Lz",
+        "gMapChickenCoopUpgrade1TilemapLayer1Lz",
+        "gMapChickenCoopUpgrade1TilemapLayer2Lz"
+    ],
+    "terrain": "chicken_coop/layouts/upgrade_1/terrain.json",
+    "width": 42,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

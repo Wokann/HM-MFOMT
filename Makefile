@@ -34,6 +34,8 @@ ASFLAGS := -mcpu=arm7tdmi --defsym REGION_$(LANGUAGE)=1
 
 include make_tools.mk
 include graphics_file_rules.mk
+MAP_BUILD := $(BUILD)
+include map_file_rules.mk
 MID_SUBDIR := sound/songs/midi
 MID_BUILDDIR := $(BUILD)/$(MID_SUBDIR)
 include audio_rules.mk
@@ -43,7 +45,7 @@ all: $(ROM).gba
 
 $(REGIONS): | $(filter-out build/% $(foreach ext,4bpp gbapal map.lz 4bpp.lz,%.jp.$(ext) %.us.$(ext)),$(MAP_GRAPHICS)) \
     $(ALL_MID_ASM) $(DIRECT_SOUND_BINS) $(INTRO_MAPS) \
-    $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS)
+    $(INTRO_STORY_GRAPHICS) $(FONT_COMMON) $(UI_BORDER) $(FOMTSCRIPT) $(TEXT_TOOLS) $(MAPCOMPILER)
 	@$(MAKE) REGION=$@ all
 
 compare: all

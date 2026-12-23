@@ -1,0 +1,121 @@
+{
+    "attributesSymbol": "gMapFarmTerrainAttributes",
+    "gridSymbol": "gMapFarmTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0175_LocationTransition_ExitFarmWithHeldAnimalRestriction",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0181_LocationTransition_ExitFarmWithRidingRestrictionAndKaiReturnDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": true,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": true,
+            "step": null,
+            "interact": "EventScript_0165_FarmEvent_FishPond_DepositOrWithdrawFish"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0162_LocationInteraction_InspectBeehive"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0163_CollectibleEvent_FarmDoghouseJewelOfTruth"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0164_LocationInteraction_InspectEmptyLumberStorage"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0166_LocationInteraction_CheckMailboxAndReceiveLetters"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0168_LocationInteraction_InspectStable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0169_LocationInteraction_InspectStoredLumber"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0170_LocationInteraction_InspectFishPond"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0171_LocationInteraction_InspectShipmentBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0172_LocationInteraction_InspectFarmFodderStorageAmount"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0173_LocationInteraction_InspectWaterMill"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0174_LocationTransition_EnterHorseStable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0182_LocationInteraction_Farm_UseWaterMill"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0473_LocationInteraction_InspectShipmentBoxInstructions"
+        }
+    ]
+}

@@ -1,13 +1,12 @@
 FieldRenderRectDescriptor const gSaibaraPrivateRoomDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapSaibaraPrivateRoomDoorClosedTilemap, nullptr },
+    DOOR_SAIBARA_PRIVATE_ROOM_SIZE,
+    DOOR_SAIBARA_PRIVATE_ROOM_LAYERS(gMapSaibaraPrivateRoomDoorClosedTilemap),
     gMapSaibaraPrivateRoomDoorClosedTerrainAttributes,
-    gMapSaibaraPrivateRoomDoorClosedTerrainGrid[0],
+    gMapSaibaraPrivateRoomDoorClosedTerrainGrid,
 };
 
 FieldRenderRectDescriptor const gSaibaraPrivateRoomDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapSaibaraPrivateRoomDoorOpenTilemap, nullptr },
-    gFieldRenderClearTileAttributes,
-    gFieldRenderClearPatchIndices[0],
+    DOOR_SAIBARA_PRIVATE_ROOM_SIZE,
+    DOOR_SAIBARA_PRIVATE_ROOM_LAYERS(gMapSaibaraPrivateRoomDoorOpenTilemap),
+    DOOR_SAIBARA_PRIVATE_ROOM_OPEN_TERRAIN,
 };

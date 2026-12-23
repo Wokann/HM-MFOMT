@@ -111,15 +111,14 @@ FieldRenderRectDescriptor const gFarmHouseClockPatch = {
 };
 
 FieldRenderRectDescriptor const gFarmHouseBathroomDoorOpenPatch = {
-    0x03, 0x05,
-    { nullptr, gMapFarmhouseBathroomDoorOpenTilemap, nullptr },
-    nullptr,
-    nullptr,
+    DOOR_FARMHOUSE_BATHROOM_SIZE,
+    DOOR_FARMHOUSE_BATHROOM_LAYERS(gMapFarmhouseBathroomDoorOpenTilemap),
+    DOOR_FARMHOUSE_BATHROOM_OPEN_TERRAIN,
 };
 
 FieldRenderRectDescriptor const gFarmHouseBathroomDoorClosedPatch = {
-    0x03, 0x05,
-    { nullptr, gMapFarmhouseBathroomDoorClosedTilemap, nullptr },
+    DOOR_FARMHOUSE_BATHROOM_SIZE,
+    DOOR_FARMHOUSE_BATHROOM_LAYERS(gMapFarmhouseBathroomDoorClosedTilemap),
     gMapFarmhouseBathroomDoorClosedTerrainAttributes,
-    gMapFarmhouseBathroomDoorClosedTerrainGrid[0],
+    gMapFarmhouseBathroomDoorClosedTerrainGrid,
 };

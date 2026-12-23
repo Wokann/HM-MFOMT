@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmhouseTilesLz",
+    "palettes": [
+        "gMapFarmhousePaletteLz",
+        "gMapFarmhousePaletteLz"
+    ],
+    "layers": [
+        "gMapFarmhouseTilemapLayer0Lz",
+        "gMapFarmhouseTilemapLayer1Lz",
+        "gMapFarmhouseTilemapLayer2Lz"
+    ],
+    "terrain": "farmhouse/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

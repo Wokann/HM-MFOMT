@@ -1,0 +1,25 @@
+{
+    "attributesSymbol": "gMapMineStartingFloorTerrainAttributes",
+    "gridSymbol": "gMapMineStartingFloorTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0348_MineEvent_ReturnToMothersHillDispatcher",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        }
+    ]
+}

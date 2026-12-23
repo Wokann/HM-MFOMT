@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapRoseSquareTilesLz",
+    "palettes": [
+        "gMapRoseSquareDayPaletteLz",
+        "gMapRoseSquareNightPaletteLz"
+    ],
+    "layers": [
+        "gMapRoseSquareTilemapLayer0Lz",
+        "gMapRoseSquareTilemapLayer1Lz",
+        "gMapRoseSquareTilemapLayer2Lz"
+    ],
+    "terrain": "rose_square/terrain.json",
+    "width": 60,
+    "height": 56,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

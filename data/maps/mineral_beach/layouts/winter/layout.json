@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapMineralBeachWinterTilesLz",
+    "palettes": [
+        "gMapMineralBeachWinterDayPaletteLz",
+        "gMapMineralBeachWinterNightPaletteLz"
+    ],
+    "layers": [
+        "gMapMineralBeachWinterTilemapLayer0Lz",
+        "gMapMineralBeachWinterTilemapLayer1Lz",
+        "gMapMineralBeachWinterTilemapLayer2Lz"
+    ],
+    "terrain": "mineral_beach/terrain.json",
+    "width": 64,
+    "height": 80,
+    "environment": "MAP_ENVIRONMENT_OUTDOOR_RULES"
+}

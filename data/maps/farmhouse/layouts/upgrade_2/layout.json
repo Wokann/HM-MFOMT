@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmhouseTilesLz",
+    "palettes": [
+        "gMapFarmhousePaletteLz",
+        "gMapFarmhousePaletteLz"
+    ],
+    "layers": [
+        "gMapFarmhouseUpgrade2TilemapLayer0Lz",
+        "gMapFarmhouseUpgrade2TilemapLayer1Lz",
+        "gMapFarmhouseUpgrade2TilemapLayer2Lz"
+    ],
+    "terrain": "farmhouse/layouts/upgrade_2/terrain.json",
+    "width": 59,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

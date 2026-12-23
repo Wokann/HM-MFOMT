@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapFarmAnimalBuildingsTilesLz",
+    "palettes": [
+        "gMapFarmAnimalBuildingsPaletteLz",
+        "gMapFarmAnimalBuildingsPaletteLz"
+    ],
+    "layers": [
+        "gMapBarnUpgrade1TilemapLayer0Lz",
+        "gMapBarnUpgrade1TilemapLayer1Lz",
+        "gMapBarnUpgrade1TilemapLayer2Lz"
+    ],
+    "terrain": "barn/layouts/upgrade_1/terrain.json",
+    "width": 76,
+    "height": 36,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

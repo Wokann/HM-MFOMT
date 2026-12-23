@@ -1,0 +1,22 @@
+{
+  "door": "DOOR_FARMHOUSE_BATHROOM",
+  "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
+  "originTiles": [
+    1,
+    2
+  ],
+  "sizeTiles": [
+    3,
+    5
+  ],
+  "layer": 1,
+  "closed": {
+    "tilemap": "bathroom.closed.map",
+    "terrain": "blocked",
+    "interact": "EventScript_0350_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice"
+  },
+  "open": {
+    "tilemap": "bathroom.open.map",
+    "terrain": "preserve"
+  }
+}

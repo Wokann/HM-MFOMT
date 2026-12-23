@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapMineFloorsTilesLz",
+    "palettes": [
+        "gMapMineFloorsPaletteLz",
+        "gMapMineFloorsPaletteLz"
+    ],
+    "layers": [
+        "gMapMineFloorMultipleOfThreeTilemapLayer0Lz",
+        "gMapMineFloorMultipleOfThreeTilemapLayer1Lz",
+        "gMapMineFloorMultipleOfThreeTilemapLayer2Lz"
+    ],
+    "terrain": "mine/layouts/floor_multiple_of_three/terrain.json",
+    "width": 30,
+    "height": 42,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}

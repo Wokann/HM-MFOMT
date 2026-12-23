@@ -1,0 +1,16 @@
+{
+    "tiles": "gMapMayorAndEllenHousesTilesLz",
+    "palettes": [
+        "gMapMayorAndEllenHousesPaletteLz",
+        "gMapMayorAndEllenHousesPaletteLz"
+    ],
+    "layers": [
+        "gMapMayorHouseTilemapLayer0Lz",
+        "gMapMayorHouseTilemapLayer1Lz",
+        "gMapMayorHouseTilemapLayer2Lz"
+    ],
+    "terrain": "mayor_house/layouts/normal/terrain.json",
+    "width": 30,
+    "height": 28,
+    "environment": "MAP_ENVIRONMENT_INDOOR_RULES"
+}
