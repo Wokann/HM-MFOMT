@@ -5630,17 +5630,9 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         world->SpawnPendingFarmMoles();
         return;
     }
-    // Evaluate the countdown locally in these action cases to preserve the Thumb spill order.
-#define PLAYER_ANIMATION_FINISHED() \
-    ({ \
-        bool finished = false; \
-        if (this->animation_countdown == 0) \
-            finished = true; \
-        finished; \
-    })
     case 28: {
         if (this->tool_target.spiral.swing_step != this->tool_target.spiral.swing_limit
-            && PLAYER_ANIMATION_FINISHED())
+            && this->IsAnimationCountdownZero())
             ++this->tool_target.spiral.swing_step;
         u8 const * ranks = this->tool_target.spiral.ranks;
         u8 const * ranks_end = ranks + 15 * 15;
@@ -5660,7 +5652,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         if (this->tool_target.spiral.last_rank <= this->tool_target.spiral.rank) {
             AwardPlayerToolExperience(*this, 1);
-            if (PLAYER_ANIMATION_FINISHED())
+            if (this->IsAnimationCountdownZero())
                 this->action_state = 0;
             else
                 this->action_state = 0x1d;
@@ -5669,9 +5661,17 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         return;
     }
     case 29:
-        if (PLAYER_ANIMATION_FINISHED())
+        if (this->IsAnimationCountdownZero())
             this->action_state = 0;
         break;
+    // Evaluate the countdown locally in these action cases to preserve the Thumb spill order.
+#define PLAYER_ANIMATION_FINISHED() \
+    ({ \
+        bool finished = false; \
+        if (this->animation_countdown == 0) \
+            finished = true; \
+        finished; \
+    })
     case 27:
         if (PLAYER_ANIMATION_FINISHED()) {
             this->action_state = 0;
