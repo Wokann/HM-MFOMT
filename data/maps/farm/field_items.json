@@ -1,0 +1,16 @@
+{
+    "fall": {
+        "FIELD_ITEM_FALL_SLOT_33": {
+            "item": "FIELD_ITEM_APPLE",
+            "positionPixels": [96, 376]
+        },
+        "FIELD_ITEM_FALL_SLOT_34": {
+            "item": "FIELD_ITEM_APPLE",
+            "positionPixels": [126, 392]
+        },
+        "FIELD_ITEM_FALL_SLOT_35": {
+            "item": "FIELD_ITEM_APPLE",
+            "positionPixels": [156, 376]
+        }
+    }
+}

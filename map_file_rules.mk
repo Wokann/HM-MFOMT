@@ -67,3 +67,15 @@ SCENE_INPUTS := $(SCENE_CODE) $(MAP_BUILD)/src/field_render_farm_house_data.o
 SCENE_ASSET_DEPS := $(filter $(MAP_BUILD)/src/field_render_farm_house_data.assets.mk,$(MAP_GRAPHICS_DEPS))
 $(SCENE_ASSET_DEPS): $(SCENE_TABLES)
 $(SCENE_INPUTS) $(SCENE_INPUTS:.o=.d) $(SCENE_ASSET_DEPS): private CPPFLAGS += -iquote $(MAP_BUILD)
+
+FIELD_ITEM_SOURCES := $(wildcard data/maps/*/field_items.json)
+FIELD_ITEM_TABLE := $(MAP_BUILD)/generated/maps/field_items.inc
+
+$(FIELD_ITEM_TABLE): $(FIELD_ITEM_SOURCES) $(wildcard data/maps/*/map.json) $(MAP_LAYOUTS) \
+                     include/field_item_records.h $(MAPCOMPILER) map_file_rules.mk
+	@mkdir -p $(@D)
+	$(MAPCOMPILER) field-items $(FIELD_ITEM_SOURCES) > $@
+
+FIELD_ITEM_INPUTS := $(MAP_BUILD)/src/field_item_records.o $(MAP_BUILD)/src/field_item_records.d
+$(FIELD_ITEM_INPUTS): private CPPFLAGS += -iquote $(MAP_BUILD)
+$(FIELD_ITEM_INPUTS): $(FIELD_ITEM_TABLE)

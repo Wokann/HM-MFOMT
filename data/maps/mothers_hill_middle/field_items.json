@@ -1,0 +1,306 @@
+{
+    "spring": {
+        "FIELD_ITEM_SPRING_SLOT_00": {
+            "item": "FIELD_ITEM_MOON_DROP",
+            "positionPixels": [232, 136]
+        },
+        "FIELD_ITEM_SPRING_SLOT_01": {
+            "item": "FIELD_ITEM_MOON_DROP",
+            "positionPixels": [248, 168]
+        },
+        "FIELD_ITEM_SPRING_SLOT_02": {
+            "item": "FIELD_ITEM_MOON_DROP",
+            "positionPixels": [248, 200]
+        },
+        "FIELD_ITEM_SPRING_SLOT_03": {
+            "item": "FIELD_ITEM_MOON_DROP",
+            "positionPixels": [264, 232]
+        },
+        "FIELD_ITEM_SPRING_SLOT_04": {
+            "item": "FIELD_ITEM_MOON_DROP",
+            "positionPixels": [280, 216]
+        },
+        "FIELD_ITEM_SPRING_SLOT_05": {
+            "item": "FIELD_ITEM_MOON_DROP",
+            "positionPixels": [736, 336]
+        },
+        "FIELD_ITEM_SPRING_SLOT_06": {
+            "item": "FIELD_ITEM_MOON_DROP",
+            "positionPixels": [720, 352]
+        },
+        "FIELD_ITEM_SPRING_SLOT_07": {
+            "item": "FIELD_ITEM_MOON_DROP",
+            "positionPixels": [736, 384]
+        },
+        "FIELD_ITEM_SPRING_SLOT_10": {
+            "item": "FIELD_ITEM_TOY",
+            "positionPixels": [304, 232]
+        },
+        "FIELD_ITEM_SPRING_SLOT_11": {
+            "item": "FIELD_ITEM_TOY",
+            "positionPixels": [336, 248]
+        },
+        "FIELD_ITEM_SPRING_SLOT_12": {
+            "item": "FIELD_ITEM_TOY",
+            "positionPixels": [368, 232]
+        },
+        "FIELD_ITEM_SPRING_SLOT_13": {
+            "item": "FIELD_ITEM_TOY",
+            "positionPixels": [728, 304]
+        },
+        "FIELD_ITEM_SPRING_SLOT_14": {
+            "item": "FIELD_ITEM_TOY",
+            "positionPixels": [736, 408]
+        },
+        "FIELD_ITEM_SPRING_SLOT_15": {
+            "item": "FIELD_ITEM_TOY",
+            "positionPixels": [704, 312]
+        },
+        "FIELD_ITEM_SPRING_SLOT_16": {
+            "item": "FIELD_ITEM_BAMBOO_SHOOT",
+            "positionPixels": [184, 536]
+        },
+        "FIELD_ITEM_SPRING_SLOT_17": {
+            "item": "FIELD_ITEM_BAMBOO_SHOOT",
+            "positionPixels": [224, 568]
+        },
+        "FIELD_ITEM_SPRING_SLOT_18": {
+            "item": "FIELD_ITEM_BAMBOO_SHOOT",
+            "positionPixels": [488, 616]
+        },
+        "FIELD_ITEM_SPRING_SLOT_23": {
+            "item": "FIELD_ITEM_BLUE_GRASS",
+            "positionPixels": [1080, 528]
+        }
+    },
+    "summer": {
+        "FIELD_ITEM_SUMMER_SLOT_00": {
+            "item": "FIELD_ITEM_WILD_GRAPES",
+            "positionPixels": [192, 464]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_02": {
+            "item": "FIELD_ITEM_BLUE_GRASS",
+            "positionPixels": [1080, 528]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_05": {
+            "item": "FIELD_ITEM_GREEN_GRASS",
+            "positionPixels": [152, 496]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_06": {
+            "item": "FIELD_ITEM_GREEN_GRASS",
+            "positionPixels": [424, 608]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_07": {
+            "item": "FIELD_ITEM_GREEN_GRASS",
+            "positionPixels": [1112, 416]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_08": {
+            "item": "FIELD_ITEM_RED_GRASS",
+            "positionPixels": [632, 608]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_09": {
+            "item": "FIELD_ITEM_RED_GRASS",
+            "positionPixels": [912, 360]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_10": {
+            "item": "FIELD_ITEM_RED_GRASS",
+            "positionPixels": [1048, 424]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_13": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [232, 512]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_14": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [248, 136]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_15": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [248, 184]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_16": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [264, 216]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_17": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [280, 200]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_18": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [312, 216]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_19": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [312, 192]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_20": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [336, 232]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_21": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [352, 248]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_22": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [696, 288]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_23": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [728, 320]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_24": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [736, 360]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_25": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [736, 424]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_26": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [1024, 568]
+        },
+        "FIELD_ITEM_SUMMER_SLOT_27": {
+            "item": "FIELD_ITEM_PINK_CAT",
+            "positionPixels": [1064, 512]
+        }
+    },
+    "fall": {
+        "FIELD_ITEM_FALL_SLOT_00": {
+            "item": "FIELD_ITEM_MUSHROOM",
+            "positionPixels": [664, 48]
+        },
+        "FIELD_ITEM_FALL_SLOT_03": {
+            "item": "FIELD_ITEM_TRUFFLE",
+            "positionPixels": [256, 312]
+        },
+        "FIELD_ITEM_FALL_SLOT_08": {
+            "item": "FIELD_ITEM_GREEN_GRASS",
+            "positionPixels": [152, 496]
+        },
+        "FIELD_ITEM_FALL_SLOT_09": {
+            "item": "FIELD_ITEM_GREEN_GRASS",
+            "positionPixels": [424, 608]
+        },
+        "FIELD_ITEM_FALL_SLOT_10": {
+            "item": "FIELD_ITEM_GREEN_GRASS",
+            "positionPixels": [1112, 416]
+        },
+        "FIELD_ITEM_FALL_SLOT_11": {
+            "item": "FIELD_ITEM_RED_GRASS",
+            "positionPixels": [632, 608]
+        },
+        "FIELD_ITEM_FALL_SLOT_12": {
+            "item": "FIELD_ITEM_RED_GRASS",
+            "positionPixels": [912, 360]
+        },
+        "FIELD_ITEM_FALL_SLOT_13": {
+            "item": "FIELD_ITEM_RED_GRASS",
+            "positionPixels": [1048, 424]
+        },
+        "FIELD_ITEM_FALL_SLOT_16": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [256, 48]
+        },
+        "FIELD_ITEM_FALL_SLOT_17": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [232, 112]
+        },
+        "FIELD_ITEM_FALL_SLOT_18": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [208, 192]
+        },
+        "FIELD_ITEM_FALL_SLOT_19": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [216, 216]
+        },
+        "FIELD_ITEM_FALL_SLOT_20": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [320, 248]
+        },
+        "FIELD_ITEM_FALL_SLOT_21": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [368, 208]
+        },
+        "FIELD_ITEM_FALL_SLOT_22": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [384, 224]
+        },
+        "FIELD_ITEM_FALL_SLOT_23": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [400, 192]
+        },
+        "FIELD_ITEM_FALL_SLOT_24": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [424, 192]
+        },
+        "FIELD_ITEM_FALL_SLOT_25": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [592, 48]
+        },
+        "FIELD_ITEM_FALL_SLOT_26": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [624, 88]
+        },
+        "FIELD_ITEM_FALL_SLOT_27": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [672, 152]
+        },
+        "FIELD_ITEM_FALL_SLOT_28": {
+            "item": "FIELD_ITEM_MAGIC_BLUE",
+            "positionPixels": [624, 208]
+        }
+    },
+    "shared": {
+        "FIELD_ITEM_SHARED_SLOT_00": {
+            "item": "FIELD_ITEM_LARGE_STONE",
+            "positionPixels": [440, 176]
+        },
+        "FIELD_ITEM_SHARED_SLOT_01": {
+            "item": "FIELD_ITEM_LARGE_STONE",
+            "positionPixels": [64, 328]
+        },
+        "FIELD_ITEM_SHARED_SLOT_02": {
+            "item": "FIELD_ITEM_LARGE_STONE",
+            "positionPixels": [8, 488]
+        },
+        "FIELD_ITEM_SHARED_SLOT_03": {
+            "item": "FIELD_ITEM_LARGE_STONE",
+            "positionPixels": [376, 744]
+        },
+        "FIELD_ITEM_SHARED_SLOT_04": {
+            "item": "FIELD_ITEM_LARGE_STONE",
+            "positionPixels": [720, 440]
+        },
+        "FIELD_ITEM_SHARED_SLOT_05": {
+            "item": "FIELD_ITEM_STUMP",
+            "positionPixels": [1088, 488]
+        },
+        "FIELD_ITEM_SHARED_SLOT_06": {
+            "item": "FIELD_ITEM_STUMP",
+            "positionPixels": [1032, 528]
+        },
+        "FIELD_ITEM_SHARED_SLOT_07": {
+            "item": "FIELD_ITEM_STUMP",
+            "positionPixels": [392, 592]
+        },
+        "FIELD_ITEM_SHARED_SLOT_13": {
+            "item": "FIELD_ITEM_HUGE_STONE",
+            "positionPixels": [264, 328]
+        },
+        "FIELD_ITEM_SHARED_SLOT_14": {
+            "item": "FIELD_ITEM_HUGE_STONE",
+            "positionPixels": [640, 664]
+        },
+        "FIELD_ITEM_SHARED_SLOT_18": {
+            "item": "FIELD_ITEM_BRANCHES",
+            "positionPixels": [648, 64]
+        },
+        "FIELD_ITEM_SHARED_SLOT_19": {
+            "item": "FIELD_ITEM_BRANCHES",
+            "positionPixels": [576, 592]
+        }
+    }
+}

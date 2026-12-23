@@ -1,0 +1,26 @@
+{
+    "fall": {
+        "FIELD_ITEM_FALL_SLOT_02": {
+            "item": "FIELD_ITEM_MUSHROOM",
+            "positionPixels": [56, 288]
+        },
+        "FIELD_ITEM_FALL_SLOT_04": {
+            "item": "FIELD_ITEM_TRUFFLE",
+            "positionPixels": [320, 160]
+        },
+        "FIELD_ITEM_FALL_SLOT_05": {
+            "item": "FIELD_ITEM_TRUFFLE",
+            "positionPixels": [136, 40]
+        },
+        "FIELD_ITEM_FALL_SLOT_07": {
+            "item": "FIELD_ITEM_POISONOUS_MUSHROOM",
+            "positionPixels": [32, 128]
+        }
+    },
+    "winter": {
+        "FIELD_ITEM_WINTER_SLOT_01": {
+            "item": "FIELD_ITEM_WHITE_GRASS",
+            "positionPixels": [72, 96]
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "summer": {
+        "FIELD_ITEM_SUMMER_SLOT_12": {
+            "item": "FIELD_ITEM_RED_GRASS",
+            "positionPixels": [1064, 112]
+        }
+    },
+    "fall": {
+        "FIELD_ITEM_FALL_SLOT_15": {
+            "item": "FIELD_ITEM_RED_GRASS",
+            "positionPixels": [1064, 112]
+        }
+    }
+}

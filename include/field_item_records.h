@@ -29,7 +29,7 @@ enum FieldItemKind
     FIELD_ITEM_STUMP = 0x15,
 };
 
-// Keep these slot values and range endpoints in sync with gFieldItemRecords when adding or removing rows.
+// Each slot is assigned once in data/maps/<location>/field_items.json.
 // END is exclusive. Slot values also determine the saved availability and resource indices.
 #define FIELD_ITEM_RECORD_SPRING_BEGIN      0x00                                       /* 0x00 */
 #define FIELD_ITEM_SPRING_SLOT_00           FIELD_ITEM_RECORD_SPRING_BEGIN             /* 0x00 */
