@@ -809,7 +809,7 @@ u32 GetFarmDegreeEventsScore(FarmDegree const * degree)
         score += 100;
     if (engine.VarGet(VAR_WON_APPLE_SHUFFLE_GAME_INTRODUCED) != 0)
         score += 100;
-    if (engine.VarGet(VAR_FARM_DEGREE_EVENT_FLAG_705) != 0)
+    if (engine.VarGet(VAR_FARM_DEGREE_EVENT_FLAG) != 0)
         score += 100;
     if (engine.VarGet(VAR_WON_ITEM_SELLING_SERVICE_UNLOCKED) != 0)
         score += 100;

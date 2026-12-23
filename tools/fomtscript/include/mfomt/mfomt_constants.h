@@ -203,9 +203,9 @@ script_var_type(VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED, Bool);
  * 证据足以在两个地区采用保守行为名 VAR_STU_AND_MAY_SCHEDULES_DISABLED。其生产者和
  * 剧情目的仍未知，名称有意不把它归入猜测的事件；槽 94、96、115 继续保持未知。 */
 script_var_type(VAR_STU_AND_MAY_SCHEDULES_DISABLED, Bool);
-script_var_type(VAR_UNKNOWN_SLOT_094, Bool);
-script_var_type(VAR_UNKNOWN_SLOT_096, Bool);
-script_var_type(VAR_UNKNOWN_SLOT_115, Bool);
+script_var_type(VAR_CLIFF_UNKNOWN_AFTER_PURPLE_HEART, Bool);
+script_var_type(VAR_CLIFF_UNKNOWN_AFTER_BLUE_HEART, Bool);
+script_var_type(VAR_DOCTOR_UNKNOWN_AFTER_BLUE_HEART, Bool);
 /* MFoMT slots 351 and 352 occupy save byte 0x21A7 bit 3 and bits 4-5 in both
  * regional ROMs. The only direct native reference to the same byte outside
  * the variable accessor cluster extracts bits 1-2 instead; that is the
@@ -217,7 +217,7 @@ script_var_type(VAR_UNKNOWN_SLOT_115, Bool);
  * 位 4-5。变量访问器代码簇之外唯一直接引用同一字节的原生代码实际提取位 1-2；
  * 那是已独立命名的槽 350 流星愿望选择值。两个未知槽均没有原版事件脚本消费者；
  * 槽 351 具有精确布尔域，槽 352 则有意保持为无类型的两比特值。 */
-script_var_type(VAR_UNKNOWN_016, Bool);
+script_var_type(VAR_EVENT_UNKNOWN_AFTER_SHOOTING_STAR_WISH, Bool);
 /* MFoMT slots 584 through 591 are the reserved tail of the GameCube-link
  * dialogue-pending range. The link-update script maps received milestone IDs
  * 39 through 60 one-to-one onto pending variables 562 through 583; the next
@@ -264,8 +264,8 @@ script_var_type(VAR_DAILY_RESET_EVENT_FLAG, Bool);
  *
  * 两个地区的 697、705 均存为单比特。所属事件仍未知，布尔类型绑定不代表
  * 已经确定其事件语义。 */
-script_var_type(VAR_UNKNOWN_SLOT_697, Bool);
-script_var_type(VAR_FARM_DEGREE_EVENT_FLAG_705, Bool);
+script_var_type(VAR_EVENT_UNKNOWN_AFTER_GIRLS_SLEEP_OVER, Bool);
+script_var_type(VAR_FARM_DEGREE_EVENT_FLAG, Bool);
 script_var_type(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED, Bool);
 script_var_type(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, Bool);
 script_var_type(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, Bool);

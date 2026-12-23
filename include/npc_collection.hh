@@ -194,7 +194,7 @@ struct NpcCollection
     /* +41C */ HarvestSprite timid;
     /* +440 */ WorkTargets work_targets;
     /* +478 */ u32 days_since_pregnancy_event;
-    /* +47C */ u8 script_variable_053;
+    /* +47C */ u8 npc_roster_tail_byte;
 };
 
 // ROM birthday bytes use season in bits 0-1 and a one-based day in bits 2-6.

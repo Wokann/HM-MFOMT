@@ -73,15 +73,15 @@ struct GameEventState {
     u32 stu_and_may_schedules_disabled : 1;
     u32 kai_yellow_heart_event_choice : 1;
     u32 kai_nickname_event_state : 2;
-    u32 unknown_slot_094 : 1;
-    u32 unknown_slot_096 : 1;
+    u32 cliff_unknown_after_purple_heart : 1;
+    u32 cliff_unknown_after_blue_heart : 1;
     u32 cliff_yellow_heart_event_choice : 1;
     u32 cliff_nickname_event_state : 2;
     u32 gray_purple_heart_event_choice : 1;
     u32 gray_yellow_heart_event_choice : 1;
     u32 gray_nickname_event_state : 2;
     u32 doctor_black_heart_event_choice : 1;
-    u32 unknown_slot_115 : 1;
+    u32 doctor_unknown_after_blue_heart : 1;
     u32 doctor_yellow_heart_event_choice : 1;
     u32 doctor_nickname_event_state : 2;
 
@@ -263,7 +263,7 @@ struct GameEventState {
     u32 won_introduction_event_state : 2;
     u32 won_apple_challenge_event_state : 2;
     u32 won_vase_purchase_event_state : 2;
-    u32 unknown_007 : 3;
+    u32 event_unknown_after_won_vase_purchase : 3;
     u32 van_introduction_event_state : 2;
     u32 event_guard_state_008 : 2;
     u32 event_guard_state_009 : 2;
@@ -277,14 +277,14 @@ struct GameEventState {
     u32 harvest_goddess_chosen_as_favorite_value : 3;
     u32 harvest_goddess_ten_offerings_power_berry_state : 2;
     u32 harvest_goddess_jewel_exchange_state : 2;
-    u32 unknown_012 : 4;
+    u32 event_unknown_after_goddess_jewel_exchange : 4;
     u32 kappa_first_cucumber_offering_state : 2;
     u32 collect_power_berry_event_state : 2;
     u32 kappa_mystic_berry_reward_state : 2;
     u32 kappa_daily_appearance_event_state : 2;
     u32 unmapped_kappa_event_flag : 1;
     u32 kappa_jewel_exchange_state : 2;
-    u32 unknown_013 : 4;
+    u32 event_unknown_after_kappa_jewel_exchange : 4;
     u32 village_girls_cooking_request_event_state : 2;
     u32 event_guard_state_014 : 2;
     u32 event_guard_state_015 : 2;
@@ -294,7 +294,7 @@ struct GameEventState {
     u32 jewels_of_truth_found_count : 4;
     u32 jewels_of_truth_reward_state : 2;
     u32 shooting_star_wish_event_state : 2;
-    u32 unknown_016 : 1;
+    u32 event_unknown_after_shooting_star_wish : 1;
     u32 event_guard_state_017 : 2;
 
     u32 achievement_walked_10000_steps_state : 2;
@@ -430,16 +430,16 @@ struct GameEventState {
     u32 pumpkin_festival_stu_treat_visit_state : 2;
     u32 pumpkin_festival_popuri_treat_visit_state : 2;
     u32 pumpkin_festival_farmhouse_spouse_event_state : 2;
-    u32 unknown_slot_482 : 2;
+    u32 winter_thanksgiving_unknown_before_popuri_gift : 2;
 
     u32 winter_thanksgiving_gift_given_to_popuri : 1;
-    u32 unknown_slot_484 : 2;
+    u32 winter_thanksgiving_unknown_before_ann_gift : 2;
     u32 winter_thanksgiving_gift_given_to_ann : 1;
-    u32 unknown_slot_486 : 2;
+    u32 winter_thanksgiving_unknown_before_elli_gift : 2;
     u32 winter_thanksgiving_gift_given_to_elli : 1;
-    u32 unknown_slot_488 : 2;
+    u32 winter_thanksgiving_unknown_before_karen_gift : 2;
     u32 winter_thanksgiving_gift_given_to_karen : 1;
-    u32 unknown_slot_490 : 2;
+    u32 winter_thanksgiving_unknown_before_mary_gift : 2;
     u32 winter_thanksgiving_gift_given_to_mary : 1;
     u32 winter_thanksgiving_farmhouse_spouse_gift_event_state : 2;
     u32 winter_thanksgiving_gift_given_to_kai : 1;
@@ -592,10 +592,10 @@ struct GameEventState {
     u32 gamecube_link_lou_or_ruby_recipe_unlocks_pending : 4;
     u32 gamecube_link_van_introduction_available : 1;
     u32 gamecube_link_lou_or_ruby_introduction_available : 1;
-    u32 gamecube_link_vacation_villa_milestone_recorded : 1;
-    u32 gamecube_link_all_villagers_max_friendship_milestone_recorded : 1;
+    u32 gamecube_link_hundred_million_g_milestone_recorded : 1;
+    u32 gamecube_link_villager_friendship_milestone_recorded : 1;
     u32 gamecube_link_all_crops_shipped_milestone_recorded : 1;
-    u32 gamecube_link_all_farm_animals_max_affection_milestone_recorded : 1;
+    u32 gamecube_link_farm_animal_affection_milestone_recorded : 1;
     u32 gamecube_link_all_minerals_shipped_milestone_recorded : 1;
     u32 gamecube_link_all_fish_species_caught_milestone_recorded : 1;
     u32 gamecube_link_one_million_steps_milestone_recorded : 1;
@@ -654,7 +654,7 @@ struct GameEventState {
     u32 gourmet_dinner_visit_occurred_this_month : 1;
 
     u32 girls_sleep_over_event_completed : 1;
-    u32 unknown_slot_697 : 1;
+    u32 event_unknown_after_girls_sleep_over : 1;
     u32 popuri_cooking_request_state : 2;
     u32 ann_cooking_request_state : 2;
     u32 elli_cooking_request_state : 2;
@@ -662,7 +662,7 @@ struct GameEventState {
     u32 mary_cooking_request_state : 2;
     u32 won_purple_heart_apple_mixup_event_completed : 1;
     u32 won_apple_shuffle_game_introduced : 1;
-    u32 farm_degree_event_flag_705 : 1;
+    u32 farm_degree_event_flag : 1;
     u32 won_item_selling_service_unlocked : 1;
     u32 hundred_question_quiz_score_reward_received : 1;
     u32 all_seven_rings_completion_state : 1;

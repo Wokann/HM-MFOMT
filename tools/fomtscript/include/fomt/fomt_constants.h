@@ -205,7 +205,7 @@ script_var_type(VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED, Bool);
  * getter 只提取一位，setter 将输入与 1 相与并保留其余全部位。同一字节唯一的
  * 非通用原生访问读取的是 bits 3-4，原版脚本也没有揭示 bit 5 的归属。因此其
  * 取值域可确定为布尔，但语义名称仍必须保持未知。 */
-script_var_type(VAR_UNKNOWN_016, Bool);
+script_var_type(VAR_EVENT_UNKNOWN_AFTER_SHOOTING_STAR_WISH, Bool);
 /* Slot 423 is written only by the FoMT daily-reset script, which clears it
  * between the Harvest Festival session field and the Moon Viewing event
  * field. No script-side producer or consumer identifies its ownership. The

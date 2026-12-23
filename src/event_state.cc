@@ -76,15 +76,15 @@ GameEventState::GameEventState()
     stu_and_may_schedules_disabled = 0;
     kai_yellow_heart_event_choice = 0;
     kai_nickname_event_state = 0;
-    unknown_slot_094 = 0;
-    unknown_slot_096 = 0;
+    cliff_unknown_after_purple_heart = 0;
+    cliff_unknown_after_blue_heart = 0;
     cliff_yellow_heart_event_choice = 0;
     cliff_nickname_event_state = 0;
     gray_purple_heart_event_choice = 0;
     gray_yellow_heart_event_choice = 0;
     gray_nickname_event_state = 0;
     doctor_black_heart_event_choice = 0;
-    unknown_slot_115 = 0;
+    doctor_unknown_after_blue_heart = 0;
     doctor_yellow_heart_event_choice = 0;
     doctor_nickname_event_state = 0;
 
@@ -264,7 +264,7 @@ GameEventState::GameEventState()
     won_introduction_event_state = 0;
     won_apple_challenge_event_state = 0;
     won_vase_purchase_event_state = 0;
-    unknown_007 = 0;
+    event_unknown_after_won_vase_purchase = 0;
     van_introduction_event_state = 0;
     event_guard_state_008 = 0;
     event_guard_state_009 = 0;
@@ -278,14 +278,14 @@ GameEventState::GameEventState()
     harvest_goddess_chosen_as_favorite_value = 0;
     harvest_goddess_ten_offerings_power_berry_state = 0;
     harvest_goddess_jewel_exchange_state = 0;
-    unknown_012 = 0;
+    event_unknown_after_goddess_jewel_exchange = 0;
     kappa_first_cucumber_offering_state = 0;
     collect_power_berry_event_state = 0;
     kappa_mystic_berry_reward_state = 0;
     kappa_daily_appearance_event_state = 0;
     unmapped_kappa_event_flag = 0;
     kappa_jewel_exchange_state = 0;
-    unknown_013 = 0;
+    event_unknown_after_kappa_jewel_exchange = 0;
     village_girls_cooking_request_event_state = 0;
     event_guard_state_014 = 0;
     event_guard_state_015 = 0;
@@ -295,7 +295,7 @@ GameEventState::GameEventState()
     jewels_of_truth_found_count = 0;
     jewels_of_truth_reward_state = 0;
     shooting_star_wish_event_state = 0;
-    unknown_016 = 0;
+    event_unknown_after_shooting_star_wish = 0;
     event_guard_state_017 = 0;
 
     achievement_walked_10000_steps_state = 0;
@@ -431,16 +431,16 @@ GameEventState::GameEventState()
     pumpkin_festival_stu_treat_visit_state = 0;
     pumpkin_festival_popuri_treat_visit_state = 0;
     pumpkin_festival_farmhouse_spouse_event_state = 0;
-    unknown_slot_482 = 0;
+    winter_thanksgiving_unknown_before_popuri_gift = 0;
 
     winter_thanksgiving_gift_given_to_popuri = 0;
-    unknown_slot_484 = 0;
+    winter_thanksgiving_unknown_before_ann_gift = 0;
     winter_thanksgiving_gift_given_to_ann = 0;
-    unknown_slot_486 = 0;
+    winter_thanksgiving_unknown_before_elli_gift = 0;
     winter_thanksgiving_gift_given_to_elli = 0;
-    unknown_slot_488 = 0;
+    winter_thanksgiving_unknown_before_karen_gift = 0;
     winter_thanksgiving_gift_given_to_karen = 0;
-    unknown_slot_490 = 0;
+    winter_thanksgiving_unknown_before_mary_gift = 0;
     winter_thanksgiving_gift_given_to_mary = 0;
     winter_thanksgiving_farmhouse_spouse_gift_event_state = 0;
     winter_thanksgiving_gift_given_to_kai = 0;
@@ -583,10 +583,10 @@ GameEventState::GameEventState()
     gamecube_link_lou_or_ruby_recipe_unlocks_pending = 0;
     gamecube_link_van_introduction_available = 0;
     gamecube_link_lou_or_ruby_introduction_available = 0;
-    gamecube_link_vacation_villa_milestone_recorded = 0;
-    gamecube_link_all_villagers_max_friendship_milestone_recorded = 0;
+    gamecube_link_hundred_million_g_milestone_recorded = 0;
+    gamecube_link_villager_friendship_milestone_recorded = 0;
     gamecube_link_all_crops_shipped_milestone_recorded = 0;
-    gamecube_link_all_farm_animals_max_affection_milestone_recorded = 0;
+    gamecube_link_farm_animal_affection_milestone_recorded = 0;
     gamecube_link_all_minerals_shipped_milestone_recorded = 0;
     gamecube_link_all_fish_species_caught_milestone_recorded = 0;
     gamecube_link_one_million_steps_milestone_recorded = 0;
@@ -645,7 +645,7 @@ GameEventState::GameEventState()
     gourmet_dinner_visit_occurred_this_month = 0;
 
     girls_sleep_over_event_completed = 0;
-    unknown_slot_697 = 0;
+    event_unknown_after_girls_sleep_over = 0;
     popuri_cooking_request_state = 0;
     ann_cooking_request_state = 0;
     elli_cooking_request_state = 0;
@@ -653,7 +653,7 @@ GameEventState::GameEventState()
     mary_cooking_request_state = 0;
     won_purple_heart_apple_mixup_event_completed = 0;
     won_apple_shuffle_game_introduced = 0;
-    farm_degree_event_flag_705 = 0;
+    farm_degree_event_flag = 0;
     won_item_selling_service_unlocked = 0;
     hundred_question_quiz_score_reward_received = 0;
     all_seven_rings_completion_state = 0;

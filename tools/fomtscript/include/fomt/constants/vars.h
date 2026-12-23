@@ -32,13 +32,13 @@
  * records whether Ann, Karen, or Popuri
  * continues helping her family business after marriage; MFoMT retains a
  * native field at the corresponding slot but lacks equivalent script evidence
- * and therefore keeps that ID as an explicit UNKNOWN_SLOT placeholder.
+ * and names only the roster byte accessed by this ID.
  * The named heart-event fields below come from the actual event writers rather
  * than an assumed contiguous layout: every symbol is written by the matching
  * black/purple/blue/yellow-heart, proposal, wedding, or nickname script in
  * both regions. Separate `*_CHOICE` fields are named only where that script
  * demonstrably stores the player's branch result. Unproven gaps deliberately
- * remain explicit UNKNOWN_SLOT placeholders. In particular, MFoMT 86, 94,
+ * remain explicit unknown fields. In particular, MFoMT 86, 94,
  * 96, and 115 have no access in either regional script set; the adjacent Kai,
  * Cliff, and Doctor events do not persist choices there. MFoMT-US/JP Ghidra
  * VarGet tables independently confirm every physical slot from 72 through 120.
@@ -242,7 +242,7 @@
  * Fields 483, 485, 487, 489, 491, and 493-499 record the player's Winter
  * Thanksgiving gift interaction with Popuri, Ann, Elli, Karen, Mary, Kai,
  * Cliff, Doctor, Rick, Gray, Won, and Gourmet in that physical order; the
- * unused gaps remain explicit UNKNOWN_SLOT entries. The shipped Kai dialogue
+ * unused gaps remain explicit unknown fields. The shipped Kai dialogue
  * checks Karen's 489 field while selecting its special chocolate response but correctly writes
  * Kai's 493 field afterward. This cross-read is preserved as an original game
  * behavior and is not used to merge the two symbols.
@@ -281,10 +281,10 @@
  * 槽。FoMT 源码确认字段契约，MFoMT-US/JP 原生分发表又分别确认人物顺序、重复
  * getter 行为和动物字段偏移。FoMT 的编号 53 记录 Ann、Karen 或 Popuri
  * 婚后是否继续帮助各自的家庭生意；MFoMT 对应位置虽有原生字段，却没有等价的
- * 脚本证据，因此女孩版仍故意保留明确的 UNKNOWN_SLOT 占位。下方爱情事件字段来自实际写入脚本，
+ * 脚本证据，因此女孩版仅标明名册尾部字节。下方爱情事件字段来自实际写入脚本，
  * 而不是假定连续布局：每个符号都能在两个地区版本对应的黑心、紫心、蓝心、黄心、
  * 求婚、婚礼或昵称脚本中找到写入点。只有脚本明确另存玩家分支结果时才命名
- * `*_CHOICE` 字段，未证实的间隙继续保留 UNKNOWN_SLOT 占位。具体而言，MFoMT
+ * `*_CHOICE` 字段，未证实的间隙继续保留 未知字段。具体而言，MFoMT
  * 的 86、94、96、115 在 US/JP 两套脚本中均无访问；相邻的 Kai、Cliff、Doctor
  * 事件也没有在这些位置保存选择。MFoMT-US/JP 的 Ghidra VarGet 表又分别确认了
  * 72 到 120 的全部物理槽位。五组竞争情侣也由四个实际事件写入点
@@ -315,8 +315,7 @@
  * MFoMT 为字节 0x2195 的位 5。FoMTScript C 的布尔绑定不代表已证实具体事件归属。
  * 对四套原版脚本的完整扫描没有发现其他尚未命名事件区间槽的明确事件生产者。
  * 商店、飞行石和其他交互使用共同的事件判定，逐项检查候选字段是否为 1。
- * FoMT 的 449 在两个
- * 地区版本中另有一处写入：每日世界状态重置会把它与附近的季节事件字段一起清零。
+ * FoMT 的 449 另有一处写入，每日重置会将它与附近的季节事件字段一起清零。
  * 该写入能证明它是每日事件状态存储，却仍不能确定具体归属哪个事件；因此它与
  * 通用保护条件都不足以支持按相邻编号命名，这里只标明每日清零和事件判定用途。
  * FoMT 420 与 MFoMT 464 是收获祭事件生命周期字段：节日场景初始化时写入 1，
@@ -425,7 +424,7 @@
  * 2=完成状态。
  * 483、485、487、489、491 及 493-499 按物理顺序记录玩家在冬季感恩节与
  * Popuri、Ann、Elli、Karen、Mary、Kai、Cliff、Doctor、Rick、Gray、Won、
- * Gourmet 的送礼互动；未使用间隙继续保留显式 UNKNOWN_SLOT。原版 Kai 对话在
+ * Gourmet 的送礼互动；未使用间隙继续保留未知字段。原版 Kai 对话在
  * 选择巧克力专用回应时读取了 Karen 的 489，但随后会正确写入 Kai 的 493。
  * 这是保留的原版交叉读取行为，
  * 不能据此把两个符号合并。
@@ -440,12 +439,12 @@
  */
 /* VAR_EVENT_GUARD_STATE_NNN uses the same logical index across games.
  * The guards test for 1. The scripts do not identify individual producers.
- * VAR_UNKNOWN_NNN entries have matched storage but no script use.
- * Slot suffixes denote game-specific indices.
+ * AFTER names identify storage order only, not ownership by the preceding event.
+ * BEFORE names follow the same convention.
  *
  * VAR_EVENT_GUARD_STATE_NNN 的逻辑编号在两作共用。脚本只判断是否为 1，
- * 无法确定具体触发事件。VAR_UNKNOWN_NNN 有对应存储但没有脚本使用，
- * SLOT 后缀表示各作的实际槽位。 */
+ * 无法确定具体触发事件。AFTER 仅表示存储位置，不表示属于前一个事件。
+ * BEFORE 同样仅用于说明相对位置。 */
 enum VarId
 {
     VAR_YEAR = 0,
@@ -773,7 +772,7 @@ enum VarId
     VAR_WON_INTRODUCTION_EVENT_STATE = 311,
     VAR_WON_APPLE_CHALLENGE_EVENT_STATE = 312,
     VAR_WON_VASE_PURCHASE_EVENT_STATE = 313,
-    VAR_UNKNOWN_007 = 314,
+    VAR_EVENT_UNKNOWN_AFTER_WON_VASE_PURCHASE = 314,
     VAR_VAN_INTRODUCTION_EVENT_STATE = 315,
     VAR_EVENT_GUARD_STATE_008 = 316,
     VAR_EVENT_GUARD_STATE_009 = 317,
@@ -786,14 +785,14 @@ enum VarId
     VAR_HARVEST_GODDESS_CHOSEN_AS_FAVORITE_VALUE = 324,
     VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE = 325,
     VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE = 326,
-    VAR_UNKNOWN_012 = 327,
+    VAR_EVENT_UNKNOWN_AFTER_GODDESS_JEWEL_EXCHANGE = 327,
     VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE = 328,
     VAR_COLLECT_POWER_BERRY_EVENT_STATE = 329,
     VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE = 330,
     VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE = 331,
     VAR_KAPPA_JEWEL_EXCHANGE_STATE = 332,
-    VAR_UNKNOWN_013 = 333,
-    VAR_EVENT_GUARD_SLOT_334 = 334,
+    VAR_EVENT_UNKNOWN_AFTER_KAPPA_JEWEL_EXCHANGE = 333,
+    VAR_EVENT_GUARD_AFTER_KAPPA_JEWEL_EXCHANGE = 334,
     VAR_EVENT_GUARD_STATE_014 = 335,
     VAR_EVENT_GUARD_STATE_015 = 336,
     VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE = 337,
@@ -802,7 +801,7 @@ enum VarId
     VAR_JEWELS_OF_TRUTH_FOUND_COUNT = 340,
     VAR_JEWELS_OF_TRUTH_REWARD_STATE = 341,
     VAR_SHOOTING_STAR_WISH_EVENT_STATE = 342,
-    VAR_UNKNOWN_016 = 343,
+    VAR_EVENT_UNKNOWN_AFTER_SHOOTING_STAR_WISH = 343,
     VAR_EVENT_GUARD_STATE_017 = 344,
     VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE = 345,
     VAR_ACHIEVEMENT_WALKED_100000_STEPS_STATE = 346,

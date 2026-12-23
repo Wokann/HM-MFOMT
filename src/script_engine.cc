@@ -3492,8 +3492,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->npcs.GetWeddingDate().date.GetSeason();
     case VAR_WEDDING_DAY:
         return engine->save->npcs.GetWeddingDate().date.GetDay() + 1;
-    case VAR_UNKNOWN_SLOT_053:
-        return engine->save->npcs.script_variable_053;
+    case VAR_NPC_ROSTER_TAIL_BYTE:
+        return engine->save->npcs.npc_roster_tail_byte;
     case VAR_HAS_HORSE:
         return engine->save->farm.GetHorse() != nullptr;
     case VAR_HORSE_GROWTH_STAGE: {
@@ -3671,10 +3671,10 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.stu_and_may_schedules_disabled;
     case VAR_KAI_YELLOW_HEART_EVENT_CHOICE:
         return engine->save->event_state.kai_yellow_heart_event_choice;
-    case VAR_UNKNOWN_SLOT_094:
-        return engine->save->event_state.unknown_slot_094;
-    case VAR_UNKNOWN_SLOT_096:
-        return engine->save->event_state.unknown_slot_096;
+    case VAR_CLIFF_UNKNOWN_AFTER_PURPLE_HEART:
+        return engine->save->event_state.cliff_unknown_after_purple_heart;
+    case VAR_CLIFF_UNKNOWN_AFTER_BLUE_HEART:
+        return engine->save->event_state.cliff_unknown_after_blue_heart;
     case VAR_CLIFF_YELLOW_HEART_EVENT_CHOICE:
         return engine->save->event_state.cliff_yellow_heart_event_choice;
     case VAR_GRAY_PURPLE_HEART_EVENT_CHOICE:
@@ -3683,8 +3683,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.gray_yellow_heart_event_choice;
     case VAR_DOCTOR_BLACK_HEART_EVENT_CHOICE:
         return engine->save->event_state.doctor_black_heart_event_choice;
-    case VAR_UNKNOWN_SLOT_115:
-        return engine->save->event_state.unknown_slot_115;
+    case VAR_DOCTOR_UNKNOWN_AFTER_BLUE_HEART:
+        return engine->save->event_state.doctor_unknown_after_blue_heart;
     case VAR_DOCTOR_YELLOW_HEART_EVENT_CHOICE:
         return engine->save->event_state.doctor_yellow_heart_event_choice;
     case VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED:
@@ -4027,8 +4027,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.won_apple_challenge_event_state;
     case VAR_WON_VASE_PURCHASE_EVENT_STATE:
         return engine->save->event_state.won_vase_purchase_event_state;
-    case VAR_UNKNOWN_007:
-        return engine->save->event_state.unknown_007;
+    case VAR_EVENT_UNKNOWN_AFTER_WON_VASE_PURCHASE:
+        return engine->save->event_state.event_unknown_after_won_vase_purchase;
     case VAR_VAN_INTRODUCTION_EVENT_STATE:
         return engine->save->event_state.van_introduction_event_state;
     case VAR_EVENT_GUARD_STATE_008:
@@ -4053,8 +4053,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.harvest_goddess_ten_offerings_power_berry_state;
     case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE:
         return engine->save->event_state.harvest_goddess_jewel_exchange_state;
-    case VAR_UNKNOWN_012:
-        return engine->save->event_state.unknown_012;
+    case VAR_EVENT_UNKNOWN_AFTER_GODDESS_JEWEL_EXCHANGE:
+        return engine->save->event_state.event_unknown_after_goddess_jewel_exchange;
     case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE:
         return engine->save->event_state.kappa_first_cucumber_offering_state;
     case VAR_COLLECT_POWER_BERRY_EVENT_STATE:
@@ -4065,8 +4065,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.kappa_daily_appearance_event_state;
     case VAR_KAPPA_JEWEL_EXCHANGE_STATE:
         return engine->save->event_state.kappa_jewel_exchange_state;
-    case VAR_UNKNOWN_013:
-        return engine->save->event_state.unknown_013;
+    case VAR_EVENT_UNKNOWN_AFTER_KAPPA_JEWEL_EXCHANGE:
+        return engine->save->event_state.event_unknown_after_kappa_jewel_exchange;
     case VAR_VILLAGE_GIRLS_COOKING_REQUEST_EVENT_STATE:
         return engine->save->event_state.village_girls_cooking_request_event_state;
     case VAR_EVENT_GUARD_STATE_014:
@@ -4085,8 +4085,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.jewels_of_truth_reward_state;
     case VAR_SHOOTING_STAR_WISH_EVENT_STATE:
         return engine->save->event_state.shooting_star_wish_event_state;
-    case VAR_UNKNOWN_016:
-        return engine->save->event_state.unknown_016;
+    case VAR_EVENT_UNKNOWN_AFTER_SHOOTING_STAR_WISH:
+        return engine->save->event_state.event_unknown_after_shooting_star_wish;
     case VAR_EVENT_GUARD_STATE_017:
         return engine->save->event_state.event_guard_state_017;
     case VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE:
@@ -4333,24 +4333,24 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.pumpkin_festival_popuri_treat_visit_state;
     case VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE:
         return engine->save->event_state.pumpkin_festival_farmhouse_spouse_event_state;
-    case VAR_UNKNOWN_SLOT_482:
-        return engine->save->event_state.unknown_slot_482;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_POPURI_GIFT:
+        return engine->save->event_state.winter_thanksgiving_unknown_before_popuri_gift;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_POPURI:
         return engine->save->event_state.winter_thanksgiving_gift_given_to_popuri;
-    case VAR_UNKNOWN_SLOT_484:
-        return engine->save->event_state.unknown_slot_484;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_ANN_GIFT:
+        return engine->save->event_state.winter_thanksgiving_unknown_before_ann_gift;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_ANN:
         return engine->save->event_state.winter_thanksgiving_gift_given_to_ann;
-    case VAR_UNKNOWN_SLOT_486:
-        return engine->save->event_state.unknown_slot_486;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_ELLI_GIFT:
+        return engine->save->event_state.winter_thanksgiving_unknown_before_elli_gift;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_ELLI:
         return engine->save->event_state.winter_thanksgiving_gift_given_to_elli;
-    case VAR_UNKNOWN_SLOT_488:
-        return engine->save->event_state.unknown_slot_488;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_KAREN_GIFT:
+        return engine->save->event_state.winter_thanksgiving_unknown_before_karen_gift;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_KAREN:
         return engine->save->event_state.winter_thanksgiving_gift_given_to_karen;
-    case VAR_UNKNOWN_SLOT_490:
-        return engine->save->event_state.unknown_slot_490;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_MARY_GIFT:
+        return engine->save->event_state.winter_thanksgiving_unknown_before_mary_gift;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_MARY:
         return engine->save->event_state.winter_thanksgiving_gift_given_to_mary;
     case VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE:
@@ -4568,13 +4568,13 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_GAMECUBE_LINK_LOU_OR_RUBY_INTRODUCTION_AVAILABLE:
         return engine->save->event_state.gamecube_link_lou_or_ruby_introduction_available;
     case VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED:
-        return engine->save->event_state.gamecube_link_vacation_villa_milestone_recorded;
+        return engine->save->event_state.gamecube_link_hundred_million_g_milestone_recorded;
     case VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED:
-        return engine->save->event_state.gamecube_link_all_villagers_max_friendship_milestone_recorded;
+        return engine->save->event_state.gamecube_link_villager_friendship_milestone_recorded;
     case VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED:
         return engine->save->event_state.gamecube_link_all_crops_shipped_milestone_recorded;
     case VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED:
-        return engine->save->event_state.gamecube_link_all_farm_animals_max_affection_milestone_recorded;
+        return engine->save->event_state.gamecube_link_farm_animal_affection_milestone_recorded;
     case VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED:
         return engine->save->event_state.gamecube_link_all_minerals_shipped_milestone_recorded;
     case VAR_GAMECUBE_LINK_ALL_FISH_SPECIES_CAUGHT_MILESTONE_RECORDED:
@@ -4759,8 +4759,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.won_purple_heart_apple_mixup_event_completed;
     case VAR_WON_APPLE_SHUFFLE_GAME_INTRODUCED:
         return engine->save->event_state.won_apple_shuffle_game_introduced;
-    case VAR_FARM_DEGREE_EVENT_FLAG_705:
-        return engine->save->event_state.farm_degree_event_flag_705;
+    case VAR_FARM_DEGREE_EVENT_FLAG:
+        return engine->save->event_state.farm_degree_event_flag;
     case VAR_WON_ITEM_SELLING_SERVICE_UNLOCKED:
         return engine->save->event_state.won_item_selling_service_unlocked;
     case VAR_HUNDRED_QUESTION_QUIZ_SCORE_REWARD_RECEIVED:
@@ -4787,8 +4787,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.tv_fairy_and_me_her_story_completed;
     case VAR_GIRLS_SLEEP_OVER_EVENT_COMPLETED:
         return engine->save->event_state.girls_sleep_over_event_completed;
-    case VAR_UNKNOWN_SLOT_697:
-        return engine->save->event_state.unknown_slot_697;
+    case VAR_EVENT_UNKNOWN_AFTER_GIRLS_SLEEP_OVER:
+        return engine->save->event_state.event_unknown_after_girls_sleep_over;
     case VAR_POPURI_COOKING_REQUEST_STATE:
         return engine->save->event_state.popuri_cooking_request_state;
     case VAR_ANN_COOKING_REQUEST_STATE:
@@ -4855,8 +4855,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
             save->farm.coop.SubtractStoredBushels(0u - static_cast<u32>(delta));
         break;
     }
-    case VAR_UNKNOWN_SLOT_053:
-        save->npcs.script_variable_053 = value != 0;
+    case VAR_NPC_ROSTER_TAIL_BYTE:
+        save->npcs.npc_roster_tail_byte = value != 0;
         break;
     case VAR_CHILD_CAN_WALK: {
         Child * child = save->npcs.GetChild();
@@ -5207,11 +5207,11 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_KAI_YELLOW_HEART_EVENT_CHOICE:
         save->event_state.kai_yellow_heart_event_choice = value;
         break;
-    case VAR_UNKNOWN_SLOT_094:
-        save->event_state.unknown_slot_094 = value;
+    case VAR_CLIFF_UNKNOWN_AFTER_PURPLE_HEART:
+        save->event_state.cliff_unknown_after_purple_heart = value;
         break;
-    case VAR_UNKNOWN_SLOT_096:
-        save->event_state.unknown_slot_096 = value;
+    case VAR_CLIFF_UNKNOWN_AFTER_BLUE_HEART:
+        save->event_state.cliff_unknown_after_blue_heart = value;
         break;
     case VAR_CLIFF_YELLOW_HEART_EVENT_CHOICE:
         save->event_state.cliff_yellow_heart_event_choice = value;
@@ -5225,8 +5225,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_DOCTOR_BLACK_HEART_EVENT_CHOICE:
         save->event_state.doctor_black_heart_event_choice = value;
         break;
-    case VAR_UNKNOWN_SLOT_115:
-        save->event_state.unknown_slot_115 = value;
+    case VAR_DOCTOR_UNKNOWN_AFTER_BLUE_HEART:
+        save->event_state.doctor_unknown_after_blue_heart = value;
         break;
     case VAR_DOCTOR_YELLOW_HEART_EVENT_CHOICE:
         save->event_state.doctor_yellow_heart_event_choice = value;
@@ -5741,8 +5741,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_WON_VASE_PURCHASE_EVENT_STATE:
         save->event_state.won_vase_purchase_event_state = value;
         break;
-    case VAR_UNKNOWN_007:
-        save->event_state.unknown_007 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_WON_VASE_PURCHASE:
+        save->event_state.event_unknown_after_won_vase_purchase = value;
         break;
     case VAR_VAN_INTRODUCTION_EVENT_STATE:
         save->event_state.van_introduction_event_state = value;
@@ -5780,8 +5780,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE:
         save->event_state.harvest_goddess_jewel_exchange_state = value;
         break;
-    case VAR_UNKNOWN_012:
-        save->event_state.unknown_012 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_GODDESS_JEWEL_EXCHANGE:
+        save->event_state.event_unknown_after_goddess_jewel_exchange = value;
         break;
     case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE:
         save->event_state.kappa_first_cucumber_offering_state = value;
@@ -5798,8 +5798,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_KAPPA_JEWEL_EXCHANGE_STATE:
         save->event_state.kappa_jewel_exchange_state = value;
         break;
-    case VAR_UNKNOWN_013:
-        save->event_state.unknown_013 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_KAPPA_JEWEL_EXCHANGE:
+        save->event_state.event_unknown_after_kappa_jewel_exchange = value;
         break;
     case VAR_VILLAGE_GIRLS_COOKING_REQUEST_EVENT_STATE:
         save->event_state.village_girls_cooking_request_event_state = value;
@@ -5828,8 +5828,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_SHOOTING_STAR_WISH_EVENT_STATE:
         save->event_state.shooting_star_wish_event_state = value;
         break;
-    case VAR_UNKNOWN_016:
-        save->event_state.unknown_016 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_SHOOTING_STAR_WISH:
+        save->event_state.event_unknown_after_shooting_star_wish = value;
         break;
     case VAR_EVENT_GUARD_STATE_017:
         save->event_state.event_guard_state_017 = value;
@@ -6173,32 +6173,32 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE:
         save->event_state.pumpkin_festival_farmhouse_spouse_event_state = value;
         break;
-    case VAR_UNKNOWN_SLOT_482:
-        save->event_state.unknown_slot_482 = value;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_POPURI_GIFT:
+        save->event_state.winter_thanksgiving_unknown_before_popuri_gift = value;
         break;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_POPURI:
         save->event_state.winter_thanksgiving_gift_given_to_popuri = value;
         break;
-    case VAR_UNKNOWN_SLOT_484:
-        save->event_state.unknown_slot_484 = value;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_ANN_GIFT:
+        save->event_state.winter_thanksgiving_unknown_before_ann_gift = value;
         break;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_ANN:
         save->event_state.winter_thanksgiving_gift_given_to_ann = value;
         break;
-    case VAR_UNKNOWN_SLOT_486:
-        save->event_state.unknown_slot_486 = value;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_ELLI_GIFT:
+        save->event_state.winter_thanksgiving_unknown_before_elli_gift = value;
         break;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_ELLI:
         save->event_state.winter_thanksgiving_gift_given_to_elli = value;
         break;
-    case VAR_UNKNOWN_SLOT_488:
-        save->event_state.unknown_slot_488 = value;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_KAREN_GIFT:
+        save->event_state.winter_thanksgiving_unknown_before_karen_gift = value;
         break;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_KAREN:
         save->event_state.winter_thanksgiving_gift_given_to_karen = value;
         break;
-    case VAR_UNKNOWN_SLOT_490:
-        save->event_state.unknown_slot_490 = value;
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_MARY_GIFT:
+        save->event_state.winter_thanksgiving_unknown_before_mary_gift = value;
         break;
     case VAR_WINTER_THANKSGIVING_GIFT_GIVEN_TO_MARY:
         save->event_state.winter_thanksgiving_gift_given_to_mary = value;
@@ -6525,16 +6525,16 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         save->event_state.gamecube_link_lou_or_ruby_introduction_available = value;
         break;
     case VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED:
-        save->event_state.gamecube_link_vacation_villa_milestone_recorded = value;
+        save->event_state.gamecube_link_hundred_million_g_milestone_recorded = value;
         break;
     case VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED:
-        save->event_state.gamecube_link_all_villagers_max_friendship_milestone_recorded = value;
+        save->event_state.gamecube_link_villager_friendship_milestone_recorded = value;
         break;
     case VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED:
         save->event_state.gamecube_link_all_crops_shipped_milestone_recorded = value;
         break;
     case VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED:
-        save->event_state.gamecube_link_all_farm_animals_max_affection_milestone_recorded = value;
+        save->event_state.gamecube_link_farm_animal_affection_milestone_recorded = value;
         break;
     case VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED:
         save->event_state.gamecube_link_all_minerals_shipped_milestone_recorded = value;
@@ -6812,8 +6812,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_WON_APPLE_SHUFFLE_GAME_INTRODUCED:
         save->event_state.won_apple_shuffle_game_introduced = value;
         break;
-    case VAR_FARM_DEGREE_EVENT_FLAG_705:
-        save->event_state.farm_degree_event_flag_705 = value;
+    case VAR_FARM_DEGREE_EVENT_FLAG:
+        save->event_state.farm_degree_event_flag = value;
         break;
     case VAR_WON_ITEM_SELLING_SERVICE_UNLOCKED:
         save->event_state.won_item_selling_service_unlocked = value;
@@ -6854,8 +6854,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_GIRLS_SLEEP_OVER_EVENT_COMPLETED:
         save->event_state.girls_sleep_over_event_completed = value;
         break;
-    case VAR_UNKNOWN_SLOT_697:
-        save->event_state.unknown_slot_697 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_GIRLS_SLEEP_OVER:
+        save->event_state.event_unknown_after_girls_sleep_over = value;
         break;
     case VAR_POPURI_COOKING_REQUEST_STATE:
         save->event_state.popuri_cooking_request_state = value;
@@ -7225,11 +7225,11 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE:
     case VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE:
     case VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE:
-    case VAR_UNKNOWN_SLOT_482:
-    case VAR_UNKNOWN_SLOT_484:
-    case VAR_UNKNOWN_SLOT_486:
-    case VAR_UNKNOWN_SLOT_488:
-    case VAR_UNKNOWN_SLOT_490:
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_POPURI_GIFT:
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_ANN_GIFT:
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_ELLI_GIFT:
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_KAREN_GIFT:
+    case VAR_WINTER_THANKSGIVING_UNKNOWN_BEFORE_MARY_GIFT:
     case VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE:
     case VAR_STARRY_NIGHT_INVITATION_MAIL_DELIVERY_EVENT_STATE:
     case VAR_STARRY_NIGHT_POPURI_HOUSEHOLD_EVENT_STATE:
