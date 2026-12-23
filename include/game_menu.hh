@@ -8,15 +8,29 @@
 #include "game_menu_command_queue.hh"
 
 #include "game_menu_panels.hh"
-// Target selection indices: left header 0, left cells 1..8,
-// right header 9 and right cells 10..17.
+
+// Each panel has a header followed by two rows of four cells.
+enum {
+    MENU_GRID_COLUMNS = 4,
+    MENU_GRID_CELLS_PER_PANEL = 2 * MENU_GRID_COLUMNS,
+    MENU_GRID_LEFT_HEADER = 0,
+    MENU_GRID_LEFT_FIRST = MENU_GRID_LEFT_HEADER + 1,
+    MENU_GRID_LEFT_TOP_END = MENU_GRID_LEFT_HEADER + MENU_GRID_COLUMNS,
+    MENU_GRID_LEFT_LAST = MENU_GRID_LEFT_HEADER + MENU_GRID_CELLS_PER_PANEL,
+    MENU_GRID_RIGHT_HEADER = MENU_GRID_LEFT_LAST + 1,
+    MENU_GRID_RIGHT_FIRST = MENU_GRID_RIGHT_HEADER + 1,
+    MENU_GRID_RIGHT_TOP_END = MENU_GRID_RIGHT_HEADER + MENU_GRID_COLUMNS,
+    MENU_GRID_RIGHT_LAST = MENU_GRID_RIGHT_HEADER + MENU_GRID_CELLS_PER_PANEL,
+    MENU_GRID_SIZE = MENU_GRID_RIGHT_LAST + 1,
+};
+
 struct MenuGridNavigation {
     i32 up;
     i32 down;
     i32 left;
     i32 right;
 };
-extern MenuGridNavigation const gMenuGridNavigation[18];
+extern MenuGridNavigation const gMenuGridNavigation[MENU_GRID_SIZE];
 
 extern char const gText_ToolStatus_GemOfTruth[];
 extern char const gText_ToolStatus_EnergyLabel[];

@@ -18,13 +18,13 @@
 inline void GameSceneMenuCursorData::RefreshBounds()
 {
     left_limit = core->left_panel->item_count;
-    right_limit = core->right_panel->item_count + 9;
+    right_limit = core->right_panel->item_count + MENU_GRID_RIGHT_HEADER;
 }
 
 GameSceneMenuCorePrefix::GameSceneMenuCorePrefix(GameStateSaveImage * image)
     : save(image), music(1),
       archive(&gMenuSelectionHighlightArchive),
-      resource_state(&archive, 0, 0x100), left_panel(), right_panel(),
+      resource_state(&archive, 0, ANIMATION_STEP_NORMAL), left_panel(), right_panel(),
       ui(0, 29, 0, 0, ObjTileCollection(), ObjPaletteCollection())
 {
 }
@@ -114,7 +114,7 @@ extern "C" void GetMenuGridTilePositionAfterFirst(MenuGridPosition * out, u32 un
 
 GameSceneMenuCursorData::GameSceneMenuCursorData(GameSceneMenuCorePrefix * owner, u32 input)
     : core(owner), selection(input), previous(input), state(2), resource(),
-      archive(&gUiHandCursorArchive), sprite(&archive, 0, 0x100)
+      archive(&gUiHandCursorArchive), sprite(&archive, 0, ANIMATION_STEP_NORMAL)
 {
     RefreshBounds();
 }
@@ -123,37 +123,37 @@ i32 GameSceneMenuCursorData::MoveUp()
 {
     RefreshBounds();
     i32 next = gMenuGridNavigation[selection].up;
-    if (selection == 0)
+    if (selection == MENU_GRID_LEFT_HEADER)
     {
-        if (previous != 9)
+        if (previous != MENU_GRID_RIGHT_HEADER)
         {
-            u32 column = previous - 5;
-            next = previous + 4;
-            if (column <= 3)
+            u32 column = previous - (MENU_GRID_LEFT_TOP_END + 1);
+            next = previous + MENU_GRID_COLUMNS;
+            if (column < MENU_GRID_COLUMNS)
                 next = previous;
         }
     }
-    else if (selection == 9 && previous != 0)
+    else if (selection == MENU_GRID_RIGHT_HEADER && previous != MENU_GRID_LEFT_HEADER)
     {
-        u32 column = previous - 14;
-        next = previous + 4;
-        if (column <= 3)
+        u32 column = previous - (MENU_GRID_RIGHT_TOP_END + 1);
+        next = previous + MENU_GRID_COLUMNS;
+        if (column < MENU_GRID_COLUMNS)
             next = previous;
     }
     i32 old;
-    if (next <= 8)
+    if (next <= MENU_GRID_LEFT_LAST)
     {
         old = selection;
-        if (next == 0 && core->left_panel->show_header == 0)
-            next = old + 4;
+        if (next == MENU_GRID_LEFT_HEADER && core->left_panel->show_header == 0)
+            next = old + MENU_GRID_COLUMNS;
         while (next > left_limit)
             next = gMenuGridNavigation[next].up;
     }
     else
     {
         old = selection;
-        if (next == 9 && core->right_panel->show_header == 0)
-            next = old + 4;
+        if (next == MENU_GRID_RIGHT_HEADER && core->right_panel->show_header == 0)
+            next = old + MENU_GRID_COLUMNS;
         while (next > right_limit)
             next = gMenuGridNavigation[next].up;
     }
@@ -169,59 +169,59 @@ i32 GameSceneMenuCursorData::MoveDown()
 {
     RefreshBounds();
     i32 next = gMenuGridNavigation[selection].down;
-    if (selection == 0)
+    if (selection == MENU_GRID_LEFT_HEADER)
     {
-        if (previous != 9)
+        if (previous != MENU_GRID_RIGHT_HEADER)
         {
-            u32 column = previous - 1;
-            next = previous - 4;
-            if (column <= 3)
+            u32 column = previous - MENU_GRID_LEFT_FIRST;
+            next = previous - MENU_GRID_COLUMNS;
+            if (column < MENU_GRID_COLUMNS)
                 next = previous;
         }
     }
-    else if (selection == 9 && previous != 0)
+    else if (selection == MENU_GRID_RIGHT_HEADER && previous != MENU_GRID_LEFT_HEADER)
     {
-        u32 column = previous - 10;
-        next = previous - 4;
-        if (column <= 3)
+        u32 column = previous - MENU_GRID_RIGHT_FIRST;
+        next = previous - MENU_GRID_COLUMNS;
+        if (column < MENU_GRID_COLUMNS)
             next = previous;
     }
     i32 old;
-    if (next <= 8)
+    if (next <= MENU_GRID_LEFT_LAST)
     {
         old = selection;
-        if (next == 0)
+        if (next == MENU_GRID_LEFT_HEADER)
         {
             u8 header = core->left_panel->show_header;
             if (header == 0)
-                next = old - 4;
+                next = old - MENU_GRID_COLUMNS;
         }
         while (next > left_limit)
         {
             next = gMenuGridNavigation[next].down;
-            if (next == 0) {
+            if (next == MENU_GRID_LEFT_HEADER) {
                 // Keep the header offset local to the wrap check.
                 u8 const GameMenuTilemapPanel::*header_flag = &GameMenuTilemapPanel::show_header;
-                next = (core->left_panel.Get()->*header_flag) ? 0 : old;
+                next = (core->left_panel.Get()->*header_flag) ? MENU_GRID_LEFT_HEADER : old;
             }
         }
     }
     else
     {
         old = selection;
-        if (next == 9)
+        if (next == MENU_GRID_RIGHT_HEADER)
         {
             u8 header = core->right_panel->show_header;
             if (header == 0)
-                next = old - 4;
+                next = old - MENU_GRID_COLUMNS;
         }
         while (next > right_limit)
         {
             next = gMenuGridNavigation[next].down;
-            if (next == 9) {
+            if (next == MENU_GRID_RIGHT_HEADER) {
                 // Keep the header offset local to the wrap check.
                 u8 const GameMenuSpritePanel::*header_flag = &GameMenuSpritePanel::show_header;
-                next = (core->right_panel.value->*header_flag) ? 9 : old;
+                next = (core->right_panel.value->*header_flag) ? MENU_GRID_RIGHT_HEADER : old;
             }
         }
     }
@@ -237,9 +237,9 @@ i32 GameSceneMenuCursorData::MoveLeft()
 {
     RefreshBounds();
     i32 next = gMenuGridNavigation[selection].left;
-    if (next <= 8)
+    if (next <= MENU_GRID_LEFT_LAST)
     {
-        if (next == 0)
+        if (next == MENU_GRID_LEFT_HEADER)
         {
             u8 header = core->left_panel->show_header;
             if (header == 0)
@@ -249,34 +249,34 @@ i32 GameSceneMenuCursorData::MoveLeft()
         {
             while (next > left_limit)
             {
-                if (left_limit <= 4)
+                if (left_limit <= MENU_GRID_LEFT_TOP_END)
                     next = left_limit;
                 else
                     next = gMenuGridNavigation[next].left;
             }
         }
-        if (next == 4 && previous == left_limit && previous > 4)
+        if (next == MENU_GRID_LEFT_TOP_END && previous == left_limit && previous > MENU_GRID_LEFT_TOP_END)
             next = previous;
     }
     else
     {
-        if (next == 9)
+        if (next == MENU_GRID_RIGHT_HEADER)
         {
             u8 header = core->right_panel->show_header;
             if (header == 0)
-                next = 0;
+                next = MENU_GRID_LEFT_HEADER;
         }
         else
         {
             while (next > right_limit)
             {
-                if (right_limit <= 13)
+                if (right_limit <= MENU_GRID_RIGHT_TOP_END)
                     next = right_limit;
                 else
                     next = gMenuGridNavigation[next].left;
             }
         }
-        if (next == 13 && previous == right_limit && previous > 13)
+        if (next == MENU_GRID_RIGHT_TOP_END && previous == right_limit && previous > MENU_GRID_RIGHT_TOP_END)
             next = previous;
     }
     if (next != selection)
@@ -295,17 +295,17 @@ i32 GameSceneMenuCursorData::MoveRight()
     // the comparison or merging the two separate branches that select cell 1.
     char const * right_column = reinterpret_cast<char const *>(&gMenuGridNavigation)
         + offsetof(MenuGridNavigation, right);
-    if (next <= 8)
+    if (next <= MENU_GRID_LEFT_LAST)
     {
-        if (next == 0)
+        if (next == MENU_GRID_LEFT_HEADER)
         {
             if (core->left_panel->show_header == 0)
-                next = 9;
+                next = MENU_GRID_RIGHT_HEADER;
         }
         else if (next > left_limit)
         {
-            if (selection == 17)
-                next = 1;
+            if (selection == MENU_GRID_RIGHT_LAST)
+                next = MENU_GRID_LEFT_FIRST;
             else
             {
                 goto check_left;
@@ -314,7 +314,7 @@ i32 GameSceneMenuCursorData::MoveRight()
                     next = *reinterpret_cast<i32 const *>(
                         right_column + next * sizeof(MenuGridNavigation));
                 check_left:
-                    if (next > 8)
+                    if (next > MENU_GRID_LEFT_LAST)
                         break;
                 }
             }
@@ -322,15 +322,15 @@ i32 GameSceneMenuCursorData::MoveRight()
     }
     else
     {
-        if (next == 9)
+        if (next == MENU_GRID_RIGHT_HEADER)
         {
             if (core->right_panel->show_header == 0)
-                next = 0;
+                next = MENU_GRID_LEFT_HEADER;
         }
         else if (next > right_limit)
         {
-            if (right_limit <= 13)
-                next = 1;
+            if (right_limit <= MENU_GRID_RIGHT_TOP_END)
+                next = MENU_GRID_LEFT_FIRST;
             else
             {
                 goto check_right;
@@ -339,14 +339,14 @@ i32 GameSceneMenuCursorData::MoveRight()
                     next = *reinterpret_cast<i32 const *>(
                         right_column + next * sizeof(MenuGridNavigation));
                 check_right:
-                    if (next <= 8)
+                    if (next <= MENU_GRID_LEFT_LAST)
                         break;
                 }
             }
         }
     }
-    if (next == 10 && previous == 14)
-        next = 14;
+    if (next == MENU_GRID_RIGHT_FIRST && previous == MENU_GRID_RIGHT_TOP_END + 1)
+        next = MENU_GRID_RIGHT_TOP_END + 1;
     if (next != selection)
     {
         previous = selection;
@@ -357,8 +357,8 @@ i32 GameSceneMenuCursorData::MoveRight()
 
 i32 GameSceneMenuCursorData::SwitchPanel()
 {
-    i32 next = 10;
-    if (selection < 9)
+    i32 next = MENU_GRID_RIGHT_FIRST;
+    if (selection < MENU_GRID_RIGHT_HEADER)
     {
         if (core->right_panel.value == nullptr)
             next = selection;
@@ -366,7 +366,7 @@ i32 GameSceneMenuCursorData::SwitchPanel()
     else
     {
         GameMenuPanel * destination = core->left_panel.Get();
-        next = 1;
+        next = MENU_GRID_LEFT_FIRST;
         if (destination == nullptr)
             next = selection;
     }
@@ -418,21 +418,21 @@ MenuGridPosition GameSceneMenuCorePrefix::GetCursorPosition(i32 index) const
 {
     MenuGridPosition position;
     switch (index) {
-    case 0:
+    case MENU_GRID_LEFT_HEADER:
         if (left_panel.Get() != nullptr)
             position = GetMenuGridLeftHeaderPosition(left_panel.Get());
         break;
-    case 9:
+    case MENU_GRID_RIGHT_HEADER:
         if (right_panel.value != nullptr)
             position = GetMenuGridRightHeaderPosition(right_panel.value);
         break;
     default:
-        if (index <= 8) {
+        if (index <= MENU_GRID_LEFT_LAST) {
             if (left_panel.Get() != nullptr)
-                position = GetMenuGridLeftCellPosition(left_panel.Get(), index - 1);
+                position = GetMenuGridLeftCellPosition(left_panel.Get(), index - MENU_GRID_LEFT_FIRST);
         } else {
             if (right_panel.value != nullptr)
-                position = GetMenuGridRightCellPosition(right_panel.value, index - 10);
+                position = GetMenuGridRightCellPosition(right_panel.value, index - MENU_GRID_RIGHT_FIRST);
         }
         break;
     }
@@ -442,10 +442,10 @@ MenuGridPosition GameSceneMenuCorePrefix::GetCursorPosition(i32 index) const
 i32 GameSceneMenuCorePrefix::GetItemIndex(i32 selection, i32 page) const
 {
     i32 offset;
-    if (selection <= 8)
-        offset = (page << 3) - 1;
+    if (selection <= MENU_GRID_LEFT_LAST)
+        offset = page * MENU_GRID_CELLS_PER_PANEL - MENU_GRID_LEFT_FIRST;
     else
-        offset = (page << 3) - 10;
+        offset = page * MENU_GRID_CELLS_PER_PANEL - MENU_GRID_RIGHT_FIRST;
     return selection + offset;
 }
 
@@ -629,8 +629,8 @@ extern "C" u32 RetreatStorageMenuPage(GameSceneMenuTilemapData * data)
 GameSceneMenuSpriteData::GameSceneMenuSpriteData(GameSceneMenuCorePrefix * owner)
     : core(owner),
       archive(&gMenuSelectionHighlightArchive),
-      sprite(&archive, 1, 0x100), state(4), resource(),
-      highlighted_slot(18), highlighted_page(0), highlight_visible(0)
+      sprite(&archive, 1, ANIMATION_STEP_NORMAL), state(4), resource(),
+      highlighted_slot(MENU_GRID_SIZE), highlighted_page(0), highlight_visible(0)
 {
 }
 
@@ -654,7 +654,7 @@ void GameSceneMenuSpriteData::Hide()
 {
     highlight_visible = 0;
     sprite.visible = 0;
-    highlighted_slot = 18;
+    highlighted_slot = MENU_GRID_SIZE;
     highlighted_page = 0;
 }
 
@@ -665,7 +665,7 @@ extern "C" void UpdateMenuSpriteRendering(GameSceneMenuSpriteData * data)
         if (tilemap != nullptr) {
             u32 const & highlighted_page = data->highlighted_page;
             u32 const current_page = tilemap->page_index;
-            if (highlighted_page != current_page && static_cast<i32>(data->highlighted_slot) > 9)
+            if (highlighted_page != current_page && static_cast<i32>(data->highlighted_slot) > MENU_GRID_RIGHT_HEADER)
                 data->sprite.visible = 0;
             else
                 data->sprite.visible = 1;
@@ -911,7 +911,7 @@ char const * FormatMenuRucksackItemDescription(GameSceneMenuCorePrefix *, FixedS
 }
 
 // Selection targets in up, down, left, right order.
-MenuGridNavigation const gMenuGridNavigation[18] = {
+MenuGridNavigation const gMenuGridNavigation[MENU_GRID_SIZE] = {
     { 5, 1, 9, 9 },
     { 0, 5, 13, 2 },
     { 0, 6, 1, 3 },

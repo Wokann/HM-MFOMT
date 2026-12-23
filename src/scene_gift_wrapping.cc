@@ -120,16 +120,16 @@ void GiftWrappingSceneCore::UpdateDescription(i32 selection)
     item_description[0] = '\0';
     switch (selection)
     {
-    case 0:
+    case MENU_GRID_LEFT_HEADER:
         if (!held_tool->IsEmpty())
             text = FormatMenuToolDescription(this, item_description, held_tool->GetTool(), 1);
         break;
-    case 9:
+    case MENU_GRID_RIGHT_HEADER:
         if (!IsHeldItemEmpty(held_item))
             text = FormatMenuHeldItemDescription(this, item_description, held_item);
         break;
     default:
-        if (selection <= 8)
+        if (selection <= MENU_GRID_LEFT_LAST)
         {
             if (!rucksack->GetToolAt(GetItemIndex(selection, 0)).IsEmpty())
                 text = FormatMenuToolDescription(this, item_description,
@@ -151,7 +151,7 @@ void GiftWrappingSceneCore::UpdateDescription(i32 selection)
 
 void GiftWrappingSceneCore::BeginWrap(i32 selection)
 {
-    if (selection == 0)
+    if (selection == MENU_GRID_LEFT_HEADER)
     {
         if (held_tool->IsEmpty())
             music.Start(AUDIO_SFX_ERROR);
@@ -163,7 +163,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             music.Start(AUDIO_SFX_ERROR);
         }
     }
-    else if (selection <= 8)
+    else if (selection <= MENU_GRID_LEFT_LAST)
     {
         ToolStack tool = rucksack->GetToolAt(GetItemIndex(selection, 0));
         if (tool.IsEmpty())
@@ -176,7 +176,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             music.Start(AUDIO_SFX_ERROR);
         }
     }
-    else if (selection == 9)
+    else if (selection == MENU_GRID_RIGHT_HEADER)
     {
         if (IsHeldItemEmpty(held_item))
         {
@@ -272,7 +272,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
 
 void GiftWrappingSceneCore::WrapItem(i32 selection)
 {
-    if (selection == 9)
+    if (selection == MENU_GRID_RIGHT_HEADER)
     {
         TryWrapHeldItem(held_item);
         right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, ICON_WRAPPED_GIFT, 1);
@@ -301,7 +301,7 @@ void GiftWrappingSceneCore::Run()
             GetHardwareCommandList(&this->state), count, gText_GiftWrap_Items, true);
     right_panel->DrawFrame();
     DrawItems(count);
-    cursor = new GameSceneMenuCursorData(this, 1);
+    cursor = new GameSceneMenuCursorData(this, MENU_GRID_LEFT_FIRST);
     sprite = new GameSceneMenuSpriteData(this);
     UpdateDescription(cursor->selection);
     HardwareDisplayRegisterValue display_value;

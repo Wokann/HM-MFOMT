@@ -29,8 +29,8 @@ RucksackMenuCore::~RucksackMenuCore() {}
 bool RucksackMenuCore::ExchangeHeldSlot(i32 selection)
 {
     bool success = true;
-    if (selection != 9 && selection != 0) {
-        if (selection <= 8) {
+    if (selection != MENU_GRID_RIGHT_HEADER && selection != MENU_GRID_LEFT_HEADER) {
+        if (selection <= MENU_GRID_LEFT_LAST) {
             if (held_tool->IsEmpty()) {
                 GameMenuItemIcon icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
                 if (!IsMenuItemIconEmpty(&icon)) {
@@ -125,9 +125,9 @@ bool RucksackMenuCore::ExchangeHeldSlot(i32 selection)
 bool RucksackMenuCore::MoveSlot(i32 source, i32 destination)
 {
     bool success = true;
-    if (destination == 0 || destination == 9) {
+    if (destination == MENU_GRID_LEFT_HEADER || destination == MENU_GRID_RIGHT_HEADER) {
         success = ExchangeHeldSlot(source);
-    } else if (source == 0) {
+    } else if (source == MENU_GRID_LEFT_HEADER) {
         if (held_tool->IsEmpty()) {
             GameMenuItemIcon icon = *left_panel->GetCellIcon(GetItemIndex(destination, 0));
             if (!IsMenuItemIconEmpty(&icon)) {
@@ -176,9 +176,9 @@ bool RucksackMenuCore::MoveSlot(i32 source, i32 destination)
                 *held_tool = ToolStack();
             }
         }
-    } else if (source == 9) {
+    } else if (source == MENU_GRID_RIGHT_HEADER) {
         success = ExchangeHeldSlot(destination);
-    } else if (source <= 8) {
+    } else if (source <= MENU_GRID_LEFT_LAST) {
         ToolStack item = rucksack->GetToolAt(GetItemIndex(source, 0));
         ToolStack target = rucksack->GetToolAt(GetItemIndex(destination, 0));
         GameMenuItemIcon source_icon = *left_panel->GetCellIcon(GetItemIndex(source, 0));
@@ -220,7 +220,7 @@ bool RucksackMenuCore::MoveSlot(i32 source, i32 destination)
             left_panel->SetCellIcon(GetItemIndex(destination, 0), source_icon.GetTiles(),
                 source_icon.GetPalette(), GetMenuItemIconQuantity(&source_icon));
         }
-    } else if (source == 9) {
+    } else if (source == MENU_GRID_RIGHT_HEADER) {
         // The original rechecks the item header at the column boundary.
         success = ExchangeHeldSlot(destination);
     } else {
@@ -251,9 +251,9 @@ bool RucksackMenuCore::MoveSlot(i32 source, i32 destination)
 
 void RucksackMenuCore::BeginDiscard(i32 selection)
 {
-    if (selection <= 8) {
+    if (selection <= MENU_GRID_LEFT_LAST) {
         GameMenuItemIcon const * icon;
-        if (selection == 0)
+        if (selection == MENU_GRID_LEFT_HEADER)
             icon = left_panel->GetHeaderIcon();
         else
             icon = left_panel->GetCellIcon(GetItemIndex(selection, 0));
@@ -263,7 +263,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             phase = 2;
             music.Start(AUDIO_SFX_ERROR);
         }
-    } else if (selection == 9) {
+    } else if (selection == MENU_GRID_RIGHT_HEADER) {
         if (IsHeldItemEmpty(held_item))
             return;
         switch (held_item->GetKind()) {
@@ -317,7 +317,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
 
 void RucksackMenuCore::DiscardItem(i32 selection)
 {
-    if (selection == 9)
+    if (selection == MENU_GRID_RIGHT_HEADER)
     {
         if (this->held_item->GetKind() == 1)
         {
@@ -436,16 +436,16 @@ void RucksackMenuCore::UpdateDescription(i32 selection)
     char const * text = nullptr;
     item_description[0] = '\0';
     switch (selection) {
-    case 0:
+    case MENU_GRID_LEFT_HEADER:
         if (!held_tool->IsEmpty())
             text = FormatMenuToolDescription(this, item_description, held_tool->GetTool(), 1);
         break;
-    case 9:
+    case MENU_GRID_RIGHT_HEADER:
         if (!IsHeldItemEmpty(held_item))
             text = FormatMenuHeldItemDescription(this, item_description, held_item);
         break;
     default:
-        if (selection <= 8) {
+        if (selection <= MENU_GRID_LEFT_LAST) {
             if (!rucksack->GetToolAt(GetItemIndex(selection, 0)).IsEmpty())
                 text = FormatMenuToolDescription(this, item_description,
                     rucksack->GetToolAt(GetItemIndex(selection, 0)).GetTool(), 0);
@@ -480,7 +480,7 @@ void RucksackMenuCore::Run()
         count, gText_HomeStorage_CategoryItems, true);
     right_panel->DrawFrame();
     DrawItems(count);
-    cursor = new GameSceneMenuCursorData(this, 1);
+    cursor = new GameSceneMenuCursorData(this, MENU_GRID_LEFT_FIRST);
     sprite = new GameSceneMenuSpriteData(this);
     UpdateDescription(cursor->selection);
     HardwareDisplayRegisterValue display_value;
@@ -551,8 +551,8 @@ void RucksackMenuCore::Run()
                             else
                                 music.Start(AUDIO_SFX_ERROR);
                         }
-                        else if ((cursor->selection <= 8 && static_cast<i32>(sprite->GetHighlightedSlot()) > 8)
-                            || (cursor->selection > 8 && static_cast<i32>(sprite->GetHighlightedSlot()) <= 8))
+                        else if ((cursor->selection <= MENU_GRID_LEFT_LAST && static_cast<i32>(sprite->GetHighlightedSlot()) > MENU_GRID_LEFT_LAST)
+                            || (cursor->selection > MENU_GRID_LEFT_LAST && static_cast<i32>(sprite->GetHighlightedSlot()) <= MENU_GRID_LEFT_LAST))
                             music.Start(AUDIO_SFX_ERROR);
                         else
                         {

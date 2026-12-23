@@ -85,8 +85,8 @@ void RefrigeratorSceneCore::DrawRucksackItems(u32 count)
 
 void RefrigeratorSceneCore::DrawFridgePage(u32 page)
 {
-    for (u32 slot = 0; slot < 8; ++slot) {
-        FoodStack stack = *fridge->GetFoodStackAt(page * 8 + slot);
+    for (u32 slot = 0; slot < MENU_GRID_CELLS_PER_PANEL; ++slot) {
+        FoodStack stack = *fridge->GetFoodStackAt(page * MENU_GRID_CELLS_PER_PANEL + slot);
         if (!stack.IsEmpty()) {
             u16 icon = stack.GetFood().GetIconId();
             u32 amount = stack.GetAmount();
@@ -111,16 +111,16 @@ void RefrigeratorSceneCore::UpdateDescription(i32 selection)
 {
     char const * text = nullptr;
     item_description[0] = '\0';
-    if (selection == 0) {
+    if (selection == MENU_GRID_LEFT_HEADER) {
         if (!IsHeldItemEmpty(held_item))
             text = FormatMenuHeldItemDescription(this, item_description, held_item);
-    } else if (selection <= 8) {
+    } else if (selection <= MENU_GRID_LEFT_LAST) {
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (!item.IsEmpty())
             text = FormatMenuRucksackItemDescription(this, item_description, item);
     } else {
         u32 page = tilemap->page_index;
-        u32 index = page * 8 + GetItemIndex(selection, 0);
+        u32 index = page * MENU_GRID_CELLS_PER_PANEL + GetItemIndex(selection, 0);
         if (!fridge->GetFoodStackAt(index)->IsEmpty()) {
             Food item = fridge->GetFoodStackAt(index)->GetFood();
             text = item.GetDesc();
@@ -135,8 +135,8 @@ void RefrigeratorSceneCore::UpdateDescription(i32 selection)
 bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
 {
     bool result = true;
-    if (selection != 0) {
-        if (selection <= 8) {
+    if (selection != MENU_GRID_LEFT_HEADER) {
+        if (selection <= MENU_GRID_LEFT_LAST) {
             if (IsHeldItemEmpty(held_item)) {
                 GameMenuItemIcon icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
                 if (!IsMenuItemIconEmpty(&icon)) {
@@ -250,15 +250,14 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
 
 bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
 {
-    i32 const LAST_BAG_SLOT = 8;
     bool success = true;
 
     // Slot zero is the held item. Storage slots follow the rucksack.
     // Compare item kinds as integers to retain the direct Thumb branches.
-    if (destination_selection == 0) {
+    if (destination_selection == MENU_GRID_LEFT_HEADER) {
         success = ExchangeHeldItem(source_selection, sprite->GetHighlightedPage());
-    } else if (source_selection == 0) {
-        if (destination_selection <= LAST_BAG_SLOT) {
+    } else if (source_selection == MENU_GRID_LEFT_HEADER) {
+        if (destination_selection <= MENU_GRID_LEFT_LAST) {
             ExchangeHeldItem(destination_selection, 0);
         } else if (IsHeldItemEmpty(held_item)) {
             ExchangeHeldItem(destination_selection, tilemap->page_index);
@@ -304,8 +303,8 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                 }
             }
         }
-    } else if (source_selection <= LAST_BAG_SLOT) {
-        if (destination_selection <= LAST_BAG_SLOT) {
+    } else if (source_selection <= MENU_GRID_LEFT_LAST) {
+        if (destination_selection <= MENU_GRID_LEFT_LAST) {
             GameMenuItemIcon source_icon = *left_panel->GetCellIcon(GetItemIndex(source_selection, 0));
             GameMenuItemIcon destination_icon = *left_panel->GetCellIcon(GetItemIndex(destination_selection, 0));
             RucksackItem first = rucksack->GetItemAt(GetItemIndex(source_selection, 0));
@@ -407,7 +406,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
         // The cursor may have changed pages since the source was selected.
         i32 source = GetItemIndex(source_selection, sprite->GetHighlightedPage());
 
-        if (destination_selection <= LAST_BAG_SLOT) {
+        if (destination_selection <= MENU_GRID_LEFT_LAST) {
             FoodStack stack = *fridge->GetFoodStackAt(source);
             RucksackItem item = rucksack->GetItemAt(GetItemIndex(destination_selection, 0));
 
@@ -542,7 +541,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
 
 void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
 {
-    if (source == 0) {
+    if (source == MENU_GRID_LEFT_HEADER) {
         Food item = GetHeldFood(held_item);
         u32 index = GetItemIndex(destination, tilemap->page_index);
         FoodStack stack = *fridge->GetFoodStackAt(index);
@@ -570,7 +569,7 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
 
             right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
         }
-    } else if (source <= 8) {
+    } else if (source <= MENU_GRID_LEFT_LAST) {
         Food item = rucksack->GetItemAt(GetItemIndex(source, 0)).GetFood();
         u32 index = GetItemIndex(destination, tilemap->page_index);
         FoodStack stack = *fridge->GetFoodStackAt(index);
@@ -599,10 +598,10 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
         }
     } else {
         if (source == destination)
-            destination = 0;
+            destination = MENU_GRID_LEFT_HEADER;
         u32 index = GetItemIndex(source, sprite->GetHighlightedPage());
         FoodStack stack = *fridge->GetFoodStackAt(index);
-        if (destination == 0) {
+        if (destination == MENU_GRID_LEFT_HEADER) {
             Food previous = GetHeldFood(held_item);
             if (!stack.IsEmpty()) {
                 Food item = fridge->GetFoodStackAt(index)->GetFood();
@@ -660,7 +659,7 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
 
 void RefrigeratorSceneCore::BeginDiscard(i32 selection)
 {
-    if (selection == 0) {
+    if (selection == MENU_GRID_LEFT_HEADER) {
         if (IsHeldItemEmpty(held_item))
             return;
         switch (held_item->GetKind()) {
@@ -688,7 +687,7 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
             music.Start(AUDIO_SFX_ERROR);
             break;
         }
-    } else if (selection <= 8) {
+    } else if (selection <= MENU_GRID_LEFT_LAST) {
         GameMenuItemIcon const & icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
         if (IsMenuItemIconEmpty(&icon))
             return;
@@ -721,12 +720,12 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
 
 void RefrigeratorSceneCore::DiscardItem(i32 selection)
 {
-    if (selection == 0)
+    if (selection == MENU_GRID_LEFT_HEADER)
     {
         ClearHeldItem(held_item);
         left_panel->ClearHeaderIcon();
     }
-    else if (selection <= 8)
+    else if (selection <= MENU_GRID_LEFT_LAST)
     {
         RucksackItem item =
             rucksack->ExtractItemAt(GetItemIndex(selection, 0));
@@ -756,12 +755,12 @@ void RefrigeratorSceneCore::Run()
     right_panel = new GameMenuSpritePanel(
         GetHardwareDmaQueue(&this->state),
         GetHardwareCommandList(&this->state),
-        8, gText_Fridge_Title, false);
+        MENU_GRID_CELLS_PER_PANEL, gText_Fridge_Title, false);
     right_panel->DrawFrame();
     tilemap = new GameSceneMenuTilemapData(this);
     DrawFridgePage(tilemap->page_index);
     InitializeStorageMenuPageDisplay(tilemap.Get());
-    cursor = new GameSceneMenuCursorData(this, 1);
+    cursor = new GameSceneMenuCursorData(this, MENU_GRID_LEFT_FIRST);
     sprite = new GameSceneMenuSpriteData(this);
     UpdateDescription(cursor->selection);
     HardwareDisplayRegisterValue display_value;
@@ -785,9 +784,9 @@ void RefrigeratorSceneCore::Run()
         case 0:
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
-                if (cursor->selection > 9)
+                if (cursor->selection > MENU_GRID_RIGHT_HEADER)
                 {
-                    if (cursor->selection <= 13)
+                    if (cursor->selection <= MENU_GRID_RIGHT_TOP_END)
                         ShowPreviousPage();
                 }
                 cursor->MoveUp();
@@ -795,7 +794,7 @@ void RefrigeratorSceneCore::Run()
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
             {
-                if (cursor->selection > 13)
+                if (cursor->selection > MENU_GRID_RIGHT_TOP_END)
                     ShowNextPage();
                 cursor->MoveDown();
                 music.Start(AUDIO_SFX_MENU_CURSOR);
@@ -825,7 +824,7 @@ void RefrigeratorSceneCore::Run()
                 {
                     if (!sprite->highlight_visible)
                     {
-                        if (cursor->selection <= 8)
+                        if (cursor->selection <= MENU_GRID_LEFT_LAST)
                             sprite->Show(cursor->selection, 0);
                         else
                             sprite->Show(cursor->selection, tilemap->page_index);
@@ -835,7 +834,7 @@ void RefrigeratorSceneCore::Run()
                         i32 selection = cursor->selection;
                         if (selection == static_cast<i32>(sprite->GetHighlightedSlot()))
                         {
-                            if (static_cast<i32>(sprite->GetHighlightedSlot()) > 9)
+                            if (static_cast<i32>(sprite->GetHighlightedSlot()) > MENU_GRID_RIGHT_HEADER)
                             {
                                 u32 page = tilemap->page_index;
                                 if (page != sprite->GetHighlightedPage())

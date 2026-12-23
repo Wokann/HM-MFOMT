@@ -85,8 +85,8 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
 
 void ShelfSceneCore::DrawShelfPage(u32 page)
 {
-    for (u32 slot = 0; slot < 8; ++slot) {
-        ArticleStack stack = *shelf->GetArticleStackAt(page * 8 + slot);
+    for (u32 slot = 0; slot < MENU_GRID_CELLS_PER_PANEL; ++slot) {
+        ArticleStack stack = *shelf->GetArticleStackAt(page * MENU_GRID_CELLS_PER_PANEL + slot);
         if (!stack.IsEmpty()) {
             u16 icon = stack.GetArticle().GetIconId();
             u32 amount = stack.GetAmount();
@@ -111,16 +111,16 @@ void ShelfSceneCore::UpdateDescription(i32 selection)
 {
     char const * text = nullptr;
     item_description[0] = '\0';
-    if (selection == 0) {
+    if (selection == MENU_GRID_LEFT_HEADER) {
         if (!IsHeldItemEmpty(held_item))
             text = FormatMenuHeldItemDescription(this, item_description, held_item);
-    } else if (selection <= 8) {
+    } else if (selection <= MENU_GRID_LEFT_LAST) {
         RucksackItem item = rucksack->GetItemAt(GetItemIndex(selection, 0));
         if (!item.IsEmpty())
             text = FormatMenuRucksackItemDescription(this, item_description, item);
     } else {
         u32 page = tilemap->page_index;
-        u32 index = page * 8 + GetItemIndex(selection, 0);
+        u32 index = page * MENU_GRID_CELLS_PER_PANEL + GetItemIndex(selection, 0);
         if (!shelf->GetArticleStackAt(index)->IsEmpty()) {
             Article item = shelf->GetArticleStackAt(index)->GetArticle();
             text = item.GetDesc();
@@ -135,8 +135,8 @@ void ShelfSceneCore::UpdateDescription(i32 selection)
 bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
 {
     bool result = true;
-    if (selection != 0) {
-        if (selection <= 8) {
+    if (selection != MENU_GRID_LEFT_HEADER) {
+        if (selection <= MENU_GRID_LEFT_LAST) {
             if (IsHeldItemEmpty(held_item)) {
                 GameMenuItemIcon icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
                 if (!IsMenuItemIconEmpty(&icon)) {
@@ -250,15 +250,14 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
 
 bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
 {
-    i32 const LAST_BAG_SLOT = 8;
     bool success = true;
 
     // Slot zero is the held item. Storage slots follow the rucksack.
     // Compare item kinds as integers to retain the direct Thumb branches.
-    if (destination_selection == 0) {
+    if (destination_selection == MENU_GRID_LEFT_HEADER) {
         success = ExchangeHeldItem(source_selection, sprite->GetHighlightedPage());
-    } else if (source_selection == 0) {
-        if (destination_selection <= LAST_BAG_SLOT) {
+    } else if (source_selection == MENU_GRID_LEFT_HEADER) {
+        if (destination_selection <= MENU_GRID_LEFT_LAST) {
             ExchangeHeldItem(destination_selection, 0);
         } else if (IsHeldItemEmpty(held_item)) {
             ExchangeHeldItem(destination_selection, tilemap->page_index);
@@ -304,8 +303,8 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                 }
             }
         }
-    } else if (source_selection <= LAST_BAG_SLOT) {
-        if (destination_selection <= LAST_BAG_SLOT) {
+    } else if (source_selection <= MENU_GRID_LEFT_LAST) {
+        if (destination_selection <= MENU_GRID_LEFT_LAST) {
             GameMenuItemIcon source_icon = *left_panel->GetCellIcon(GetItemIndex(source_selection, 0));
             GameMenuItemIcon destination_icon = *left_panel->GetCellIcon(GetItemIndex(destination_selection, 0));
             RucksackItem first = rucksack->GetItemAt(GetItemIndex(source_selection, 0));
@@ -407,7 +406,7 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
         // The cursor may have changed pages since the source was selected.
         i32 source = GetItemIndex(source_selection, sprite->GetHighlightedPage());
 
-        if (destination_selection <= LAST_BAG_SLOT) {
+        if (destination_selection <= MENU_GRID_LEFT_LAST) {
             ArticleStack stack = *shelf->GetArticleStackAt(source);
             RucksackItem item = rucksack->GetItemAt(GetItemIndex(destination_selection, 0));
 
@@ -542,7 +541,7 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
 
 void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
 {
-    if (source == 0) {
+    if (source == MENU_GRID_LEFT_HEADER) {
         Article item = held_item->GetArticle();
         u32 index = GetItemIndex(destination, tilemap->page_index);
         ArticleStack stack = *shelf->GetArticleStackAt(index);
@@ -570,7 +569,7 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
 
             right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
         }
-    } else if (source <= 8) {
+    } else if (source <= MENU_GRID_LEFT_LAST) {
         Article item = rucksack->GetItemAt(GetItemIndex(source, 0)).GetArticle();
         u32 index = GetItemIndex(destination, tilemap->page_index);
         ArticleStack stack = *shelf->GetArticleStackAt(index);
@@ -599,10 +598,10 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
         }
     } else {
         if (source == destination)
-            destination = 0;
+            destination = MENU_GRID_LEFT_HEADER;
         u32 index = GetItemIndex(source, sprite->GetHighlightedPage());
         ArticleStack stack = *shelf->GetArticleStackAt(index);
-        if (destination == 0) {
+        if (destination == MENU_GRID_LEFT_HEADER) {
             Article previous = held_item->GetArticle();
             if (!stack.IsEmpty()) {
                 Article item = shelf->GetArticleStackAt(index)->GetArticle();
@@ -660,7 +659,7 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
 
 void ShelfSceneCore::BeginDiscard(i32 selection)
 {
-    if (selection == 0) {
+    if (selection == MENU_GRID_LEFT_HEADER) {
         if (IsHeldItemEmpty(held_item))
             return;
         switch (held_item->GetKind()) {
@@ -688,7 +687,7 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
             music.Start(AUDIO_SFX_ERROR);
             break;
         }
-    } else if (selection <= 8) {
+    } else if (selection <= MENU_GRID_LEFT_LAST) {
         GameMenuItemIcon const & icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
         if (IsMenuItemIconEmpty(&icon))
             return;
@@ -729,12 +728,12 @@ void ShelfSceneCore::BeginDiscard(i32 selection)
 
 void ShelfSceneCore::DiscardItem(i32 selection)
 {
-    if (selection == 0)
+    if (selection == MENU_GRID_LEFT_HEADER)
     {
         ClearHeldItem(held_item);
         left_panel->ClearHeaderIcon();
     }
-    else if (selection <= 8)
+    else if (selection <= MENU_GRID_LEFT_LAST)
     {
         RucksackItem item =
             rucksack->ExtractItemAt(GetItemIndex(selection, 0));
@@ -764,12 +763,12 @@ void ShelfSceneCore::Run()
     right_panel = new GameMenuSpritePanel(
         GetHardwareDmaQueue(&this->state),
         GetHardwareCommandList(&this->state),
-        8, gText_Shelf_Title, false);
+        MENU_GRID_CELLS_PER_PANEL, gText_Shelf_Title, false);
     right_panel->DrawFrame();
     tilemap = new GameSceneMenuTilemapData(this);
     DrawShelfPage(tilemap->page_index);
     InitializeStorageMenuPageDisplay(tilemap.Get());
-    cursor = new GameSceneMenuCursorData(this, 1);
+    cursor = new GameSceneMenuCursorData(this, MENU_GRID_LEFT_FIRST);
     sprite = new GameSceneMenuSpriteData(this);
     UpdateDescription(cursor->selection);
     HardwareDisplayRegisterValue display_value;
@@ -793,9 +792,9 @@ void ShelfSceneCore::Run()
         case 0:
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
-                if (cursor->selection > 9)
+                if (cursor->selection > MENU_GRID_RIGHT_HEADER)
                 {
-                    if (cursor->selection <= 13)
+                    if (cursor->selection <= MENU_GRID_RIGHT_TOP_END)
                         ShowPreviousPage();
                 }
                 cursor->MoveUp();
@@ -803,7 +802,7 @@ void ShelfSceneCore::Run()
             }
             else if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_DOWN))
             {
-                if (cursor->selection > 13)
+                if (cursor->selection > MENU_GRID_RIGHT_TOP_END)
                     ShowNextPage();
                 cursor->MoveDown();
                 music.Start(AUDIO_SFX_MENU_CURSOR);
@@ -833,7 +832,7 @@ void ShelfSceneCore::Run()
                 {
                     if (!sprite->highlight_visible)
                     {
-                        if (cursor->selection <= 8)
+                        if (cursor->selection <= MENU_GRID_LEFT_LAST)
                             sprite->Show(cursor->selection, 0);
                         else
                             sprite->Show(cursor->selection, tilemap->page_index);
@@ -843,7 +842,7 @@ void ShelfSceneCore::Run()
                         i32 selection = cursor->selection;
                         if (selection == static_cast<i32>(sprite->GetHighlightedSlot()))
                         {
-                            if (static_cast<i32>(sprite->GetHighlightedSlot()) > 9)
+                            if (static_cast<i32>(sprite->GetHighlightedSlot()) > MENU_GRID_RIGHT_HEADER)
                             {
                                 u32 page = tilemap->page_index;
                                 if (page != sprite->GetHighlightedPage())

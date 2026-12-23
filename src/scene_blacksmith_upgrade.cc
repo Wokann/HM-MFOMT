@@ -121,16 +121,16 @@ void BlacksmithShopResultSceneCore::UpdateDescription(i32 selection)
     char const * text = nullptr;
     item_description[0] = '\0';
     switch (selection) {
-    case 0:
+    case MENU_GRID_LEFT_HEADER:
         if (!held_tool->IsEmpty())
             text = FormatMenuToolDescription(this, item_description, held_tool->GetTool(), 1);
         break;
-    case 9:
+    case MENU_GRID_RIGHT_HEADER:
         if (!IsHeldItemEmpty(held_item))
             text = FormatMenuHeldItemDescription(this, item_description, held_item);
         break;
     default:
-        if (selection <= 8) {
+        if (selection <= MENU_GRID_LEFT_LAST) {
             if (!rucksack->GetToolAt(GetItemIndex(selection, 0)).IsEmpty())
                 text = FormatMenuToolDescription(this, item_description,
                     rucksack->GetToolAt(GetItemIndex(selection, 0)).GetTool(), 0);
@@ -254,7 +254,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
         count, gText_BlacksmithUpgrade_Items, true);
     right_panel->DrawFrame();
     DrawItems(count);
-    cursor = new GameSceneMenuCursorData(this, 1);
+    cursor = new GameSceneMenuCursorData(this, MENU_GRID_LEFT_FIRST);
     sprite = new GameSceneMenuSpriteData(this);
     ore_sprite = new GameSceneMenuSpriteData(this);
     UpdateDescription(cursor->selection);
@@ -311,9 +311,9 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                 } else if (static_cast<u8>(GetHardwarePressedKeys(&state) & A_BUTTON)) {
                     if (!sprite->highlight_visible) {
                         i32 selection = cursor->selection;
-                        if (selection > 8) {
+                        if (selection > MENU_GRID_LEFT_LAST) {
                             bool empty = true;
-                            if (selection == 9)
+                            if (selection == MENU_GRID_RIGHT_HEADER)
                                 empty = IsHeldItemEmpty(held_item) != 0;
                             else if (!rucksack->GetItemAt(GetItemIndex(selection, 0)).IsEmpty())
                                 empty = false;
@@ -323,7 +323,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                 music.Start(AUDIO_SFX_ERROR);
                                 phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                             }
-                        } else if (selection == 0) {
+                        } else if (selection == MENU_GRID_LEFT_HEADER) {
                             if (!held_tool->IsEmpty()) {
                                 if (held_tool->GetTool().GetId() <= ITEM_TOOL_FISHING_ROD_MYTHIC) {
                                     if (IsCursedTool(held_tool->GetTool())) {
@@ -386,9 +386,9 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                         i32 const current_selection = cursor->selection;
                         if (current_selection != static_cast<i32>(sprite->GetHighlightedSlot())) {
                             i32 selection = cursor->selection;
-                            if (selection <= 8) {
+                            if (selection <= MENU_GRID_LEFT_LAST) {
                                 bool occupied = false;
-                                if (selection == 0) {
+                                if (selection == MENU_GRID_LEFT_HEADER) {
                                     if (!held_tool->IsEmpty())
                                         occupied = true;
                                 } else if (!rucksack->GetToolAt(GetItemIndex(selection, 0)).IsEmpty()) {
@@ -400,7 +400,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     music.Start(AUDIO_SFX_ERROR);
                                     phase = BLACKSMITH_UPGRADE_CLOSE_MESSAGE;
                                 }
-                            } else if (selection == 9) {
+                            } else if (selection == MENU_GRID_RIGHT_HEADER) {
                                 if (!IsHeldItemEmpty(held_item)) {
                                     if (held_item->GetKind() == HELD_ITEM_KIND_ARTICLE
                                         && IsUpgradeOre(held_item->GetArticle())) {
@@ -593,7 +593,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                         confirm_downgrade = false;
                         phase = BLACKSMITH_UPGRADE_DISPLAY_WORK_ORDER;
                     } else {
-                        if (sprite->GetHighlightedSlot() == 0)
+                        if (sprite->GetHighlightedSlot() == MENU_GRID_LEFT_HEADER)
                             held_tool->SubtractAmount(1);
                         else
                             rucksack->GetToolAt(GetItemIndex(sprite->GetHighlightedSlot(), 0))
