@@ -43,11 +43,12 @@ extern i16 const gFontSingleByteGlyphIndices[256];
 extern FontDoubleWidthGlyph const gFontDoubleWidthGlyphData[];
 extern i16 const gFontShiftJisGlyphIndices[7938];
 
-#if defined(REGION_JP)
-extern FontDoubleWidthGlyph const gFontSpecialGlyph81CD;
-#elif defined(REGION_US)
+#if defined(LANGUAGE_US)
 extern FontSingleWidthGlyph const gFontSpecialGlyphBlocks[14];
 extern FontSingleWidthGlyph const gFontSpecialGlyphC3;
+#endif
+#if defined(LANGUAGE_JP)
+extern FontDoubleWidthGlyph const gFontSpecialGlyph81CD;
 #endif
 
 #ifdef __cplusplus

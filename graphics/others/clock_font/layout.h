@@ -12,7 +12,7 @@ enum {
     CLOCK_HOUR_LABEL = 28,
 };
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define CLOCK_WEEKDAY_WIDTH 1
 enum {
     CLOCK_WEEKDAYS = 21,
@@ -20,7 +20,7 @@ enum {
     CLOCK_WEEKDAY_RIGHT = 20,
     MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE = 2,
 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 #define CLOCK_WEEKDAY_WIDTH 3
 enum {
     CLOCK_WEEKDAYS = 96,

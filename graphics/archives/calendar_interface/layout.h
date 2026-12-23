@@ -2,9 +2,9 @@
 #define CALENDAR_INTERFACE_LAYOUT_H
 
 enum {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     CALENDAR_WEEKDAY_X = 10,
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     CALENDAR_WEEKDAY_X = 6,
 #endif
     CALENDAR_WEEKDAY_Y    = 21,

@@ -2,9 +2,9 @@
 #define FESTIVAL_CHICKEN_ROUND_LABEL_LAYOUT_H
 
 enum {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     CHICKEN_ROUND_LABEL_Y = 8,
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     CHICKEN_ROUND_LABEL_Y = 10,
 #endif
     CHICKEN_ROUND_LABEL_X = 96,

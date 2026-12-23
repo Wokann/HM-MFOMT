@@ -18,9 +18,9 @@ const struct EmotionBubblesArchive
     u32 palettes[INCBIN_SIZE(EMOTION_BUBBLES_PALETTE_FILES) / sizeof(u32)];
     u32 auxiliary_count;
     u32 frame_count;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     struct IndexedResourceEntry frames[46];
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     struct IndexedResourceEntry frames[43];
 #endif
 } gCharacterEmotionBubbleArchive = {
@@ -36,10 +36,10 @@ const struct EmotionBubblesArchive
         { 4, 23 },
         { 1, 27 },
         { 6, 28 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 6, 34 },
         { 6, 40 },
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         { 5, 34 },
         { 4, 39 },
 #endif
@@ -125,27 +125,27 @@ const struct EmotionBubblesArchive
         { 22, 20 },
         { 21, 20 },
         { 20,  9 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 23,  8 },
 #endif
         { 24, 40 },
         { 25, 40 },
         { 26, 40 },
         { 27, 40 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 28, 59 },
         { 23,  8 },
         { 25, 40 },
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         { 30, 40 },
         { 28, 40 },
 #endif
         { 29, 40 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 26, 40 },
         { 27, 40 },
         { 28, 59 },
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         { 27, 40 },
         { 30, 40 },
 #endif
