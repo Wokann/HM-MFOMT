@@ -105,11 +105,11 @@ void HarvestSprite::SetPlayedMinigame(HarvestSpriteTask task, bool succeeded)
 
     int experience_delta;
 
-    if (minigame_experience[task] < 6)
+    if (minigame_experience[task] < SPRITE_GAME_LEVEL_3_MIN_WINS)
         experience_delta = 1;
-    else if (minigame_experience[task] < 11)
+    else if (minigame_experience[task] < SPRITE_GAME_LEVEL_5_MIN_WINS)
         experience_delta = 2;
-    else if (minigame_experience[task] < 17)
+    else if (minigame_experience[task] < SPRITE_GAME_LEVEL_7_MIN_WINS)
         experience_delta = 3;
     else
         experience_delta = 4;

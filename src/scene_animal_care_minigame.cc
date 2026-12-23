@@ -9,6 +9,7 @@
 #include "constants/portraits.h"
 #include "constants/songs.h"
 #include "scene_animal_care_minigame.hh"
+#include "harvest_sprite.hh"
 #include "harvest_sprite_minigame_graphics.hh"
 #include "hardware_display_state.hh"
 #include "gbaio.h"
@@ -594,19 +595,19 @@ void HarvestSpriteAnimalCareCore::ConfigureDifficulty()
 {
     HarvestSpriteInstructionPortraitOrder order = gAnimalCareInstructionPortraitOrder;
     instruction_portrait_index = order.by_sprite_variant[sprite_variant];
-    if (experience <= 2)
+    if (experience < SPRITE_GAME_LEVEL_2_MIN_WINS)
         target_score = 10;
-    else if (experience >= 3 && experience <= 5)
+    else if (experience >= SPRITE_GAME_LEVEL_2_MIN_WINS && experience < SPRITE_GAME_LEVEL_3_MIN_WINS)
         target_score = 15;
-    else if (experience >= 6 && experience <= 8)
+    else if (experience >= SPRITE_GAME_LEVEL_3_MIN_WINS && experience < SPRITE_GAME_LEVEL_4_MIN_WINS)
         target_score = 20;
-    else if (experience >= 9 && experience <= 10)
+    else if (experience >= SPRITE_GAME_LEVEL_4_MIN_WINS && experience < SPRITE_GAME_LEVEL_5_MIN_WINS)
         target_score = 30;
-    else if (experience >= 11 && experience <= 13)
+    else if (experience >= SPRITE_GAME_LEVEL_5_MIN_WINS && experience < SPRITE_GAME_LEVEL_6_MIN_WINS)
         target_score = 35;
-    else if (experience >= 14 && experience <= 16)
+    else if (experience >= SPRITE_GAME_LEVEL_6_MIN_WINS && experience < SPRITE_GAME_LEVEL_7_MIN_WINS)
         target_score = 45;
-    else if (experience >= 17 && experience <= 19)
+    else if (experience >= SPRITE_GAME_LEVEL_7_MIN_WINS && experience < SPRITE_GAME_LEVEL_8_MIN_WINS)
         target_score = 55;
     else
         target_score = 60;

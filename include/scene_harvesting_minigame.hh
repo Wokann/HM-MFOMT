@@ -3,7 +3,7 @@
 
 #include "config.h"
 #include "hardware_blend_owner.hh"
-#include "scene.hh"
+#include "scene_minigames.hh"
 #include "ui_state.hh"
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
@@ -79,7 +79,7 @@ enum HarvestingAnimation {
 };
 
 struct HarvestSpriteHarvestingSetup {
-    HarvestSpriteHarvestingSetup() : sprite_variant(4), experience(18) {}
+    HarvestSpriteHarvestingSetup() : sprite_variant(SPRITE_GAME_CHEF), experience(18) {}
     u32 sprite_variant;
     u8 experience;
 };

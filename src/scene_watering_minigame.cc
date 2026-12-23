@@ -6,6 +6,7 @@
 #include "obj_palette_collection.hh"
 #include "prelude.h"
 #include "scene_watering_minigame.hh"
+#include "harvest_sprite.hh"
 #include "harvest_sprite_minigame_graphics.hh"
 #include "hardware_input.hh"
 #include <string.h>
@@ -455,7 +456,7 @@ struct WateringMinigameDifficulty {
     u16 finish_wait;
 };
 
-extern WateringMinigameDifficulty const gWateringMinigameDifficulties[8] ALIGN(4) = {
+extern WateringMinigameDifficulty const gWateringMinigameDifficulties[SPRITE_GAME_LEVEL_COUNT] ALIGN(4) = {
     { 60,  3, 120 },
     { 60,  4, 120 },
     { 50,  5,  90 },
@@ -509,19 +510,19 @@ void HarvestSpriteWateringCore::ConfigureDifficulty()
 {
     HarvestSpriteInstructionPortraitOrder order = gWateringInstructionPortraitOrder;
     instruction_portrait_index = order.by_sprite_variant[sprite_variant];
-    if (experience <= 2)
+    if (experience < SPRITE_GAME_LEVEL_2_MIN_WINS)
         difficulty_index = 0;
-    else if (experience >= 3 && experience <= 5)
+    else if (experience >= SPRITE_GAME_LEVEL_2_MIN_WINS && experience < SPRITE_GAME_LEVEL_3_MIN_WINS)
         difficulty_index = 1;
-    else if (experience >= 6 && experience <= 8)
+    else if (experience >= SPRITE_GAME_LEVEL_3_MIN_WINS && experience < SPRITE_GAME_LEVEL_4_MIN_WINS)
         difficulty_index = 2;
-    else if (experience >= 9 && experience <= 10)
+    else if (experience >= SPRITE_GAME_LEVEL_4_MIN_WINS && experience < SPRITE_GAME_LEVEL_5_MIN_WINS)
         difficulty_index = 3;
-    else if (experience >= 11 && experience <= 13)
+    else if (experience >= SPRITE_GAME_LEVEL_5_MIN_WINS && experience < SPRITE_GAME_LEVEL_6_MIN_WINS)
         difficulty_index = 4;
-    else if (experience >= 14 && experience <= 16)
+    else if (experience >= SPRITE_GAME_LEVEL_6_MIN_WINS && experience < SPRITE_GAME_LEVEL_7_MIN_WINS)
         difficulty_index = 5;
-    else if (experience >= 17 && experience <= 19)
+    else if (experience >= SPRITE_GAME_LEVEL_7_MIN_WINS && experience < SPRITE_GAME_LEVEL_8_MIN_WINS)
         difficulty_index = 6;
     else
         difficulty_index = 7;

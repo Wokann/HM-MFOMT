@@ -24,6 +24,18 @@ enum {
     HARVEST_SPRITE_MINIGAME_EXPERIENCE_MAX = 31,
 };
 
+// A win counts toward the next difficulty and the current task experience change.
+enum {
+    SPRITE_GAME_LEVEL_2_MIN_WINS = 3,
+    SPRITE_GAME_LEVEL_3_MIN_WINS = 6,
+    SPRITE_GAME_LEVEL_4_MIN_WINS = 9,
+    SPRITE_GAME_LEVEL_5_MIN_WINS = 11,
+    SPRITE_GAME_LEVEL_6_MIN_WINS = 14,
+    SPRITE_GAME_LEVEL_7_MIN_WINS = 17,
+    SPRITE_GAME_LEVEL_8_MIN_WINS = 20,
+    SPRITE_GAME_LEVEL_COUNT = 8,
+};
+
 enum HarvestSpriteWorkTargetKind {
     HARVEST_SPRITE_TARGET_NONE = 0,
     HARVEST_SPRITE_TARGET_WATER_PLOT = 1,

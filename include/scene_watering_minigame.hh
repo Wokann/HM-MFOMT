@@ -3,7 +3,7 @@
 
 #include "config.h"
 #include "hardware_blend_owner.hh"
-#include "scene.hh"
+#include "scene_minigames.hh"
 #include "ui_state.hh"
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
@@ -87,7 +87,7 @@ struct WateringMinigameCellPosition {
 };
 
 struct HarvestSpriteWateringSetup {
-    HarvestSpriteWateringSetup() : sprite_variant(3), experience(15) {}
+    HarvestSpriteWateringSetup() : sprite_variant(SPRITE_GAME_BOLD), experience(15) {}
     u32 sprite_variant;
     u8 experience;
 };

@@ -3,7 +3,7 @@
 
 #include "config.h"
 #include "hardware_blend_owner.hh"
-#include "scene.hh"
+#include "scene_minigames.hh"
 #include "ui_state.hh"
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
@@ -50,7 +50,7 @@ enum {
 };
 
 struct HarvestSpriteAnimalCareSetup {
-    HarvestSpriteAnimalCareSetup() : sprite_variant(2), experience(18) {}
+    HarvestSpriteAnimalCareSetup() : sprite_variant(SPRITE_GAME_NAPPY), experience(18) {}
     u32 sprite_variant;
     u8 experience;
 };
