@@ -424,7 +424,7 @@ Product::Product(Food food)
 
     u32 food_id = food.GetId();
 
-    for (int i = 0; i < PRODUCT_NONE; i++)
+    for (int i = 0; i < NUM_PRODUCTS; i++)
     {
         ProductInfo const * info = gProductInfo + i;
 
@@ -442,7 +442,7 @@ Product::Product(Article article)
 
     u32 article_id = article.GetId();
 
-    for (int i = 0; i < PRODUCT_NONE; ++i)
+    for (int i = 0; i < NUM_PRODUCTS; ++i)
     {
         ProductInfo const * info = gProductInfo + i;
 

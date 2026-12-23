@@ -554,14 +554,14 @@ SupermarketCatalogEntry const gSupermarketCropSeedCatalog[] = {
 #include FOMT_TEXT_INCLUDE(scene_supermarket_1.cc)
 
 SupermarketCatalogEntry const gSupermarketFoodCatalog[] = {
-    { ITEM_FOOD_RICE_BALL               , 100 },
-    { ITEM_FOOD_BREAD                   , 100 },
-    { ITEM_FOOD_OIL                     , 50  },
-    { ITEM_FOOD_FLOUR                   , 50  },
-    { ITEM_FOOD_CURRY_POWDER            , 50  },
+    { ITEM_FOOD_RICE_BALL     , 100 },
+    { ITEM_FOOD_BREAD         , 100 },
+    { ITEM_FOOD_OIL           , 50  },
+    { ITEM_FOOD_FLOUR         , 50  },
+    { ITEM_FOOD_CURRY_POWDER  , 50  },
     { ITEM_FOOD_DUMPLING_FLOUR, 100 },
-    { ITEM_FOOD_CHOCOLATE               , 100 },
-    { 0                                 , 0   }, // Retained zero entry; the purchase routine indexes the table directly.
+    { ITEM_FOOD_CHOCOLATE     , 100 },
+    { 0                       , 0   }, // Retained zero entry; the purchase routine indexes the table directly.
 };
 
 #include FOMT_TEXT_INCLUDE(scene_supermarket_2.cc)

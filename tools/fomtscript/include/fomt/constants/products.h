@@ -1,24 +1,7 @@
 #ifndef GUARD_CONSTANTS_PRODUCTS_H
 #define GUARD_CONSTANTS_PRODUCTS_H
 
-/* Complete shipping-product ID table. This domain is distinct from
- * ItemFoodId and ItemArticleId: it indexes the ShippingBin statistics array.
- * FoMT data/item/product.def defines 103 contiguous entries, and all four ROM
- * handlers index matching 0x00-0x66 arrays directly. The complete packed
- * product records were checked at ROM
- * offsets FoMT-US 0x0F0348, FoMT-JP 0x0EFBAC, MFoMT-US 0x0F8B40, and
- * MFoMT-JP 0x0F8B1C. Every type/item pair agrees; FoMT-JP only changes the
- * prices of product slots 0x3D and 0x3F. Symbols therefore follow the physical
- * product semantics independently verified from each ROM rather than relying
- * on labels from an unverified external source tree.
- *
- * 完整的出货产品 ID 表。该编号域不同于 ItemFoodId 和 ItemArticleId，它直接
- * 索引 ShippingBin 的统计数组。FoMT 的 data/item/product.def 定义了 103 个
- * 连续项目；四个 ROM 的处理函数也直接索引相应的 0x00-0x66 数组。完整压缩
- * 产品记录已在 FoMT-US 0x0F0348、FoMT-JP
- * 0x0EFBAC、MFoMT-US 0x0F8B40、MFoMT-JP 0x0F8B1C 处逐项核对；所有类型/物品
- * 配对一致，只有 FoMT-JP 调整了产品槽 0x3D 与 0x3F 的价格。因此符号以四个 ROM
- * 分别验证的物理产品语义为准，不依赖尚未确认身份的外部源码树标签。 */
+// Shared indices into gProductInfo and ShippingBin::product_stats.
 enum ProductId
 {
     PRODUCT_TURNIP = 0x00,
@@ -87,7 +70,7 @@ enum ProductId
     PRODUCT_LARGE_FISH = 0x3F,
     PRODUCT_PIRATE_TREASURE = 0x40,
     PRODUCT_FOSSIL_OF_FISH = 0x41,
-    PRODUCT_RED_MAGIC_GRASS = 0x42,
+    PRODUCT_FLOWER_MAGIC_RED = 0x42,
     PRODUCT_WOOL_S = 0x43,
     PRODUCT_WOOL_M = 0x44,
     PRODUCT_WOOL_L = 0x45,

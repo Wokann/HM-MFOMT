@@ -567,7 +567,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
                                             {
                                                 CloseTalkWindow();
                                                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                                OpenSupermarketPurchase(SUPERMARKET_ITEM_DUMPLING_POWDER);
+                                                OpenSupermarketPurchase(SUPERMARKET_ITEM_DUMPLING_FLOUR);
                                                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                                 var_5 = 1;
                                             }
