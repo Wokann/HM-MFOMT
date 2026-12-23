@@ -86,7 +86,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             break;
         }
         case HELD_ITEM_KIND_DOG:
-            if (save->dog.GetGrowthStage() == 0)
+            if (save->dog.GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_YOUNG)
                 right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_FARM_DOG_PUPPY_HELD, 1);
             else
                 right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_FARM_DOG_HELD, 1);
@@ -97,7 +97,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             Chicken * chicken = save->farm.coop.GetChicken(slot);
             if (chicken != nullptr)
             {
-                if (chicken->GetGrowthStage() == 0)
+                if (chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
                     right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICK_HELD, 1);
                 else
                     right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);

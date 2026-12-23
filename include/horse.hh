@@ -17,6 +17,8 @@ struct HorseMovementState {
 
 struct Horse : public Pet
 {
+    enum { ADULT_AGE_DAYS = 120 };
+
     enum State
     {
         STATE_MOVEMENT,

@@ -21,7 +21,7 @@ Chicken::Chicken(ActorLocation const & location, u32 age, u32 days_fed)
 
 u32 Chicken::GetGrowthStage() const
 {
-    if (GetAge() < 7)
+    if (GetAge() < ADULT_AGE_DAYS)
         return ANIMAL_CHICKEN_GROWTH_STAGE_CHICK;
     else
         return ANIMAL_CHICKEN_GROWTH_STAGE_ADULT;

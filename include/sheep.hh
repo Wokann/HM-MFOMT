@@ -8,6 +8,12 @@
 
 struct Sheep : public BarnAnimal
 {
+    enum
+    {
+        ADULT_FEEDING_DAYS = 14,
+        ADULT_AGE_DAYS = 20,
+    };
+
     Sheep(char const * name, ActorLocation const & location, u32 age, u32 days_fed);
     Sheep(ActorLocation const & location, u32 age, u32 days_fed);
     Sheep(Sheep const & other);

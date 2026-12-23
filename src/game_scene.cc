@@ -1285,7 +1285,7 @@ void GameScene::CreateFarmHorse(i32 skip_creation, i32 age_stage, i32 map, i32 x
     if (skip_creation == FALSE) {
         Farm & farm = current->save->farm;
         farm.SetHorse(Horse(ActorLocation(Location(map, x, y), skip_creation),
-            static_cast<u32>(age_stage) * 120));
+            static_cast<u32>(age_stage) * Horse::ADULT_AGE_DAYS));
         current->game_object->RebuildEntity(ENTITY_FARM_HORSE);
         AActorEntity * horse = static_cast<AActorEntity *>(current->game_object->GetEntity(ENTITY_FARM_HORSE));
         if (horse != nullptr && !horse->IsNormalUpdateSuspended())

@@ -20,9 +20,9 @@ u32 Cow::GetGrowthStage() const
     u32 days_fed = GetDaysFed();
     u32 age = GetAge();
 
-    if (days_fed < 14 && age < 20)
+    if (days_fed < YOUNG_FEEDING_DAYS && age < YOUNG_AGE_DAYS)
         return ANIMAL_COW_GROWTH_STAGE_CALF;
-    else if (days_fed < 21 && age < 34)
+    else if (days_fed < ADULT_FEEDING_DAYS && age < ADULT_AGE_DAYS)
         return ANIMAL_COW_GROWTH_STAGE_YOUNG;
     else
         return ANIMAL_COW_GROWTH_STAGE_ADULT;

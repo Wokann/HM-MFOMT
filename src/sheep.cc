@@ -20,7 +20,7 @@ u32 Sheep::GetGrowthStage() const
     u32 days_fed = GetDaysFed();
     u32 age = GetAge();
 
-    if (days_fed < 14 && age < 20)
+    if (days_fed < ADULT_FEEDING_DAYS && age < ADULT_AGE_DAYS)
         return ANIMAL_SHEEP_GROWTH_STAGE_LAMB;
     else
         return ANIMAL_SHEEP_GROWTH_STAGE_ADULT;

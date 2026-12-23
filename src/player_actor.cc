@@ -4810,7 +4810,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                         if (first_interaction)
                             ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_HEART, false);
                         HardwareMusicPlayerSlot * sound = FindPlayerActionSoundSlot(world);
-                        i32 sequence = animal->GetGrowthStage() == 1
+                        i32 sequence = animal->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT
                             ? AUDIO_SFX_CHICKEN_CLUCK : AUDIO_SFX_CHICK_CHIRP;
                         sound->Start(sequence);
                     }

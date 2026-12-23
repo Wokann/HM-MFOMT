@@ -740,7 +740,7 @@ int ScriptEngine::OnCall(int id)
         if (!IsHeldItemEmpty(&item) && item.GetKind() == HELD_ITEM_KIND_CHICKEN)
             engine->stack.Push(GetHeldChickenSlot(&item));
         else
-            engine->stack.Push(-1);
+            engine->stack.Push(ANIMAL_CHICKEN_SLOT_NONE);
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::UsePlayerHeldItem: {

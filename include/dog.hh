@@ -26,6 +26,8 @@ struct DogAttackState {
 
 struct Dog : public Pet
 {
+    enum { ADULT_AGE_DAYS = 60 };
+
     enum State
     {
         STATE_MOVEMENT,
