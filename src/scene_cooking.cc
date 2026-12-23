@@ -2031,7 +2031,10 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
 
 extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, CookingRecipeRecord const &)
 {
-    InitializeGameMenuDisplay(core);
+    // Keep the scene pointer in a low Thumb register across the US glyph loop.
+    do {
+        InitializeGameMenuDisplay(core);
+    } while (0);
     core->left_panel = nullptr;
     core->left_panel = new GameMenuTilemapPanel(
         GetHardwareDmaQueue(&core->state),
@@ -2080,8 +2083,6 @@ extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, Cooki
         }
     }
 #elif defined(REGION_US)
-    // Keep the scene pointer in a low Thumb register through the glyph loop.
-    asm("" : : "l"(core));
     for (row = 0; row < 5;) {
         i32 next_row;
         for (i32 column = 0; column < 10; ++column) {
