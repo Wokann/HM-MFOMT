@@ -1,13 +1,14 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 #include "graphics/archive_files.h"
+#include "graphics/minigame_frisbee_interface_layout.h"
 
 const struct MinigameFrisbeeInterfaceArchive
 {
     u32 selection_count;
-    struct IndexedResourceArchiveEntry selections[27];
+    struct IndexedResourceArchiveEntry selections[FRISBEE_INTERFACE_GROUP_COUNT];
     u32 group_count;
-    struct IndexedResourceArchiveGroupDescriptor groups[27];
+    struct IndexedResourceArchiveGroupDescriptor groups[FRISBEE_INTERFACE_GROUP_COUNT];
     u32 sprite_count;
     struct HardwareSpriteOamRecord sprites[6];
     u32 tile_count;
@@ -16,7 +17,7 @@ const struct MinigameFrisbeeInterfaceArchive
     u32 palettes[INCBIN_SIZE(MINIGAME_FRISBEE_INTERFACE_PALETTE_FILES) / sizeof(u32)];
     u32 auxiliary_count;
     u32 frame_count;
-    struct IndexedResourceEntry frames[27];
+    struct IndexedResourceEntry frames[FRISBEE_INTERFACE_GROUP_COUNT];
 } gFrisbeeInterfaceSpriteArchive = {
     .selection_count = ARRAY_COUNT(gFrisbeeInterfaceSpriteArchive.selections),
     .selections = {

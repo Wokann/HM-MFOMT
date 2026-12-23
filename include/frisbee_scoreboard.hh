@@ -13,6 +13,18 @@
 #include "obj_palette_pool.hh"
 #include "obj_tile_collection.hh"
 
+enum FrisbeeScoreboardPhase {
+    FRISBEE_SCOREBOARD_WAIT_FOR_FADE_IN,
+    FRISBEE_SCOREBOARD_SCROLL,
+    FRISBEE_SCOREBOARD_START_FADE_OUT,
+    FRISBEE_SCOREBOARD_WAIT_FOR_FADE_OUT,
+};
+
+enum {
+    FRISBEE_SCOREBOARD_SCROLL_STEP = 4,
+    FRISBEE_SCOREBOARD_MAX_SCROLL = 32,
+};
+
 enum {
 #if defined(REGION_JP)
     FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH = 13,

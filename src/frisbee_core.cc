@@ -1,5 +1,4 @@
 #include <stddef.h>
-#include "graphics/minigame_frisbee_interface_layout.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/characters.h"
@@ -23,7 +22,7 @@
 #include "obj_palette_collection.hh"
 
 // Rows are 50-point affection bands. Columns are daily throws capped at five.
-extern u8 const gFrisbeePracticeRefusalChance[5][6] ALIGN(1) = {
+extern u8 const gFrisbeePracticeRefusalChance[FRISBEE_AFFECTION_BAND_COUNT][FRISBEE_PRACTICE_THROW_CAP + 1] ALIGN(1) = {
     {   0,  50, 100, 100, 100, 100 },
     {   0,  10, 100, 100, 100, 100 },
     {   0,   0,  50, 100, 100, 100 },
@@ -32,7 +31,7 @@ extern u8 const gFrisbeePracticeRefusalChance[5][6] ALIGN(1) = {
 };
 
 // Rows are eight-pixel cursor bands. Columns are 25-point dog skill bands.
-extern u8 const gFrisbeeThrowFailedRollOutcomes[12][11] ALIGN(1) = {
+extern u8 const gFrisbeeThrowFailedRollOutcomes[FRISBEE_CURSOR_BAND_COUNT][FRISBEE_SKILL_BAND_COUNT] ALIGN(1) = {
     { 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3 },
     { 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3 },
     { 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3 },
@@ -47,7 +46,7 @@ extern u8 const gFrisbeeThrowFailedRollOutcomes[12][11] ALIGN(1) = {
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
 };
 
-extern u8 const gFrisbeeThrowPassedRollOutcomes[12][11] ALIGN(1) = {
+extern u8 const gFrisbeeThrowPassedRollOutcomes[FRISBEE_CURSOR_BAND_COUNT][FRISBEE_SKILL_BAND_COUNT] ALIGN(1) = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 },
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2 },
     { 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2 },
@@ -136,7 +135,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
     first_throw_distance = 0;
     second_throw_distance = 0;
     last_distance = save->dog.frisbee_record;
-    visible_distance_flags = 7;
+    visible_distance_flags = FRISBEE_DISTANCE_ALL;
     distance_flash_mask = 0;
     distance_flash_timer = 0;
     round_throw_count = 0;
@@ -195,7 +194,7 @@ SceneTransitionOwner FrisbeeCore::Run()
             dog_movement_flags = 0;
             dog_animation_id = ANIMATION_FARM_DOG_IDLE_RIGHT;
             course_scroll_x = 0;
-            power_gauge_cursor_y = 143;
+            power_gauge_cursor_y = FRISBEE_GAUGE_BOTTOM_Y;
             best_distance = 0;
             if (restart == FRISBEE_RUN_RESTART_AFTER_EXPLANATION) {
                 UpdatePowerGauge(dog_gauge_limit);
@@ -302,7 +301,7 @@ SceneTransitionOwner FrisbeeCore::Run()
         case FRISBEE_ROUND_START_COUNTDOWN:
             if (--countdown_frames < 0) {
                 music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
-                power_gauge_cursor_y = 143;
+                power_gauge_cursor_y = FRISBEE_GAUGE_BOTTOM_Y;
                 countdown_frames = 60;
                 round_banner = FRISBEE_ROUND_BANNER_START;
                 round_phase++;
@@ -377,12 +376,12 @@ SceneTransitionOwner FrisbeeCore::Run()
                 if (best_distance > last_distance)
                     last_distance = best_distance;
                 if (!contest) {
-                    distance_flash_mask = 1;
+                    distance_flash_mask = FRISBEE_DISTANCE_PRACTICE;
                 } else if (round_throw_count == 0) {
-                    distance_flash_mask = 2;
+                    distance_flash_mask = FRISBEE_DISTANCE_FIRST_THROW;
                     first_throw_distance = best_distance;
                 } else {
-                    distance_flash_mask = 4;
+                    distance_flash_mask = FRISBEE_DISTANCE_SECOND_THROW;
                     second_throw_distance = best_distance;
                 }
                 distance_flash_timer = 0;
@@ -392,7 +391,7 @@ SceneTransitionOwner FrisbeeCore::Run()
 
         case FRISBEE_ROUND_HOLD_DISTANCE:
             if (--countdown_frames < 0) {
-                visible_distance_flags = 7;
+                visible_distance_flags = FRISBEE_DISTANCE_ALL;
                 distance_flash_mask = 0;
                 dialogue_phase = FRISBEE_DIALOGUE_REQUEST_WINDOW;
                 round_phase = FRISBEE_ROUND_RECORD_THROW;
@@ -752,9 +751,9 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             }
             core->power_gauge_cursor_y -=
                 (core->power_gauge_velocity >> 16);
-            if (core->power_gauge_cursor_y < 48)
+            if (core->power_gauge_cursor_y < FRISBEE_GAUGE_TOP_Y)
             {
-                core->power_gauge_cursor_y = 143;
+                core->power_gauge_cursor_y = FRISBEE_GAUGE_BOTTOM_Y;
                 core->power_gauge_velocity = 0x4000;
                 core->power_gauge_acceleration = 0x1000;
                 core->power_gauge_sweep_count++;
@@ -766,15 +765,15 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 i16 sweep_distance;
                 if (previous_y < core->power_gauge_cursor_y)
                 {
-                    new_y = 48;
+                    new_y = FRISBEE_GAUGE_TOP_Y;
                 }
                 sweep_distance = previous_y - new_y;
                 if (sweep_distance > 1)
                 {
                     new_y = new_y + (rand() >> 8) % sweep_distance;
-                    if (new_y < 48)
+                    if (new_y < FRISBEE_GAUGE_TOP_Y)
                     {
-                        new_y = 48;
+                        new_y = FRISBEE_GAUGE_TOP_Y;
                     }
                 }
                 core->power_gauge_cursor_y = new_y;
@@ -796,14 +795,14 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                 {
                     core->disc_x = 0x500000;
                     core->disc_y = 0x440000;
-                    if (core->power_gauge_cursor_y == 48)
+                    if (core->power_gauge_cursor_y == FRISBEE_GAUGE_TOP_Y)
                     {
                         core->throw_distance = 999;
                     }
                     else
                     {
                         core->throw_distance =
-                            (143 - core->power_gauge_cursor_y) * 10 + (rand() >> 8) % 10;
+                            (FRISBEE_GAUGE_BOTTOM_Y - core->power_gauge_cursor_y) * 10 + (rand() >> 8) % 10;
                     }
                     core->throw_outcome = static_cast<i16>(SelectFrisbeeThrowResult(core));
                     i32 disc_travel_margin;
@@ -1443,23 +1442,23 @@ extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
     if (!core->contest) {
         u16 affection_band;
         if (core->dog_affection != 0)
-            affection_band = __divsi3(core->dog_affection - 1, 50);
+            affection_band = __divsi3(core->dog_affection - 1, FRISBEE_AFFECTION_BAND_WIDTH);
         else
             affection_band = 0;
 
         cursor_band = affection_band;
         u8 daily_throws = core->daily_throw_count;
-        u32 throw_band = 5;
-        if (daily_throws <= 5)
+        u32 throw_band = FRISBEE_PRACTICE_THROW_CAP;
+        if (daily_throws <= FRISBEE_PRACTICE_THROW_CAP)
             throw_band = daily_throws;
         i32 refusal = gFrisbeePracticeRefusalChance[(i16)cursor_band][throw_band];
         if (refusal > __modsi3(rand(), 100)) {
-            core->daily_throw_count = 5;
+            core->daily_throw_count = FRISBEE_PRACTICE_THROW_CAP;
             return FRISBEE_THROW_REFUSED;
         }
     }
 
-    if (core->power_gauge_cursor_y == 143)
+    if (core->power_gauge_cursor_y == FRISBEE_GAUGE_BOTTOM_Y)
         return FRISBEE_THROW_MINIMUM_POWER;
 
     i32 cursor = core->power_gauge_cursor_y;
@@ -1478,7 +1477,7 @@ extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
     else
         success = 0;
 
-    cursor_band = (core->power_gauge_cursor_y - 48) / 8;
+    cursor_band = (core->power_gauge_cursor_y - FRISBEE_GAUGE_TOP_Y) / FRISBEE_CURSOR_BAND_HEIGHT;
     u16 skill_band;
     if (core->dog_gauge_limit != 0)
         skill_band = __divsi3(core->dog_gauge_limit - 1, FRISBEE_GAUGE_TIER_WIDTH) + 1;
@@ -1565,7 +1564,7 @@ void FrisbeeCore::UpdatePowerGauge(i32 power)
     while (power > 0) {
         background_tilemap[row][2] = 0x3046;
         background_tilemap[row][3] = 0x3047;
-        power -= 25;
+        power -= FRISBEE_GAUGE_TIER_WIDTH;
         --row;
     }
     power_gauge_endpoint_y = row * 8 + 8;
@@ -2132,23 +2131,23 @@ EC void DrawFrisbeeDistance(FrisbeeCore * core, i32 x, i32 y, i32 distance, u32 
 EC void DrawFrisbeeDistanceInterface(FrisbeeCore * core)
 {
     DrawFrisbeeDistance(core, 8, 12, core->best_distance, false);
-    DrawFrisbeeInterfaceSprite(core, 64, 20, 11);
+    DrawFrisbeeInterfaceSprite(core, 64, 20, FRISBEE_INTERFACE_METERS);
     if (!core->contest) {
-        if (core->visible_distance_flags & 1) {
-            DrawFrisbeeInterfaceSprite(core, FRISBEE_DISTANCE_X, FRISBEE_DISTANCE_Y, 26);
+        if (core->visible_distance_flags & FRISBEE_DISTANCE_PRACTICE) {
+            DrawFrisbeeInterfaceSprite(core, FRISBEE_DISTANCE_X, FRISBEE_DISTANCE_Y, FRISBEE_INTERFACE_PRACTICE_THROW);
             DrawFrisbeeDistance(core, 192, 16, core->last_distance, true);
-            DrawFrisbeeInterfaceSprite(core, 224, 16, 23);
+            DrawFrisbeeInterfaceSprite(core, 224, 16, FRISBEE_INTERFACE_COMPACT_METERS);
         }
     } else {
-        if (core->visible_distance_flags & 2) {
-            DrawFrisbeeInterfaceSprite(core, 160, 8, 24);
+        if (core->visible_distance_flags & FRISBEE_DISTANCE_FIRST_THROW) {
+            DrawFrisbeeInterfaceSprite(core, 160, 8, FRISBEE_INTERFACE_FIRST_THROW);
             DrawFrisbeeDistance(core, 192, 8, core->first_throw_distance, true);
-            DrawFrisbeeInterfaceSprite(core, 224, 8, 23);
+            DrawFrisbeeInterfaceSprite(core, 224, 8, FRISBEE_INTERFACE_COMPACT_METERS);
         }
-        if (core->visible_distance_flags & 4) {
-            DrawFrisbeeInterfaceSprite(core, 160, 24, 25);
+        if (core->visible_distance_flags & FRISBEE_DISTANCE_SECOND_THROW) {
+            DrawFrisbeeInterfaceSprite(core, 160, 24, FRISBEE_INTERFACE_SECOND_THROW);
             DrawFrisbeeDistance(core, 192, 22, core->second_throw_distance, true);
-            DrawFrisbeeInterfaceSprite(core, 224, 22, 23);
+            DrawFrisbeeInterfaceSprite(core, 224, 22, FRISBEE_INTERFACE_COMPACT_METERS);
         }
     }
     ++core->distance_flash_timer;
@@ -2163,7 +2162,8 @@ EC void DrawFrisbeeDistance(FrisbeeCore * core, i32 x, i32 y, i32 distance, u32 
         u32 first_digit;
         i32 advance;
     };
-    const DigitLayout layout = { compact ? 12 : 0, compact == 0 ? 16 : 8 };
+    const DigitLayout layout = { compact ? FRISBEE_INTERFACE_FIRST_COMPACT_DIGIT : FRISBEE_INTERFACE_FIRST_DIGIT,
+        compact == 0 ? 16 : 8 };
     const u32 first_digit = layout.first_digit;
     const i32 advance = layout.advance;
 
@@ -2174,7 +2174,7 @@ EC void DrawFrisbeeDistance(FrisbeeCore * core, i32 x, i32 y, i32 distance, u32 
         distance -= digit * divisor;
         divisor /= 10;
         if (divisor == 1) {
-            DrawFrisbeeInterfaceSprite(core, x, y + advance, first_digit + 10);
+            DrawFrisbeeInterfaceSprite(core, x, y + advance, first_digit + FRISBEE_INTERFACE_DECIMAL_OFFSET);
             x += 8;
         }
     } while (divisor > 0);

@@ -2,6 +2,8 @@
 #define FRISBEE_CORE_HH
 
 #include "scene.hh"
+#include "animal_festival_ranking.hh"
+#include "graphics/minigame_frisbee_interface_layout.h"
 
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
@@ -11,8 +13,23 @@
 #include "smart_ptr.hh"
 #include "item.hh"
 
-// The uploaded interface archive has one tile offset per sprite group.
-#define FRISBEE_INTERFACE_GROUP_COUNT 27
+enum {
+    FRISBEE_DISTANCE_PRACTICE = 1,
+    FRISBEE_DISTANCE_FIRST_THROW = 2,
+    FRISBEE_DISTANCE_SECOND_THROW = 4,
+    FRISBEE_DISTANCE_ALL = FRISBEE_DISTANCE_PRACTICE | FRISBEE_DISTANCE_FIRST_THROW | FRISBEE_DISTANCE_SECOND_THROW,
+};
+
+enum {
+    FRISBEE_GAUGE_TOP_Y = 48,
+    FRISBEE_GAUGE_BOTTOM_Y = 143,
+    FRISBEE_CURSOR_BAND_HEIGHT = 8,
+    FRISBEE_CURSOR_BAND_COUNT = (FRISBEE_GAUGE_BOTTOM_Y - FRISBEE_GAUGE_TOP_Y + 1) / FRISBEE_CURSOR_BAND_HEIGHT,
+    FRISBEE_SKILL_BAND_COUNT = FRISBEE_GAUGE_TIER_COUNT + 1, // Includes zero skill.
+    FRISBEE_AFFECTION_BAND_WIDTH = 50,
+    FRISBEE_AFFECTION_BAND_COUNT = 5,
+    FRISBEE_PRACTICE_THROW_CAP = 5,
+};
 
 enum FrisbeeRoundBanner {
     FRISBEE_ROUND_BANNER_NONE,
@@ -139,9 +156,9 @@ enum FrisbeeFailedRoll {
 };
 
 // Native throw results indexed by the gauge and the dog's saved values.
-extern u8 const gFrisbeePracticeRefusalChance[5][6];
-extern u8 const gFrisbeeThrowFailedRollOutcomes[12][11];
-extern u8 const gFrisbeeThrowPassedRollOutcomes[12][11];
+extern u8 const gFrisbeePracticeRefusalChance[FRISBEE_AFFECTION_BAND_COUNT][FRISBEE_PRACTICE_THROW_CAP + 1];
+extern u8 const gFrisbeeThrowFailedRollOutcomes[FRISBEE_CURSOR_BAND_COUNT][FRISBEE_SKILL_BAND_COUNT];
+extern u8 const gFrisbeeThrowPassedRollOutcomes[FRISBEE_CURSOR_BAND_COUNT][FRISBEE_SKILL_BAND_COUNT];
 extern u16 const gFrisbeeContestMarkerAnimations[];
 extern u8 const gAnimalFestivalRewardChanceWeights[];
 extern u32 const gAnimalFestivalRewardArticleIds[];

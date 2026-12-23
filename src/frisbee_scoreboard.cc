@@ -31,24 +31,24 @@ SceneTransitionOwner FrisbeeScoreboardCore::Run()
         fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
     }
     GetHardwareCommandList(&this->state)->Append(blend.object);
-    phase = 0;
+    phase = FRISBEE_SCOREBOARD_WAIT_FOR_FADE_IN;
     bool finished = false;
     do {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&this->state);
         switch (phase) {
-        case 0:
+        case FRISBEE_SCOREBOARD_WAIT_FOR_FADE_IN:
             if (!blend.IsQueued())
-                phase = 1;
+                phase = FRISBEE_SCOREBOARD_SCROLL;
             break;
-        case 1: {
+        case FRISBEE_SCOREBOARD_SCROLL: {
             u8 down = GetHardwareHeldKeys(&this->state) & DPAD_DOWN;
             if (down) {
-                scroll_y += 4;
-                if (scroll_y > 32)
-                    scroll_y = 32;
+                scroll_y += FRISBEE_SCOREBOARD_SCROLL_STEP;
+                if (scroll_y > FRISBEE_SCOREBOARD_MAX_SCROLL)
+                    scroll_y = FRISBEE_SCOREBOARD_MAX_SCROLL;
             } else if (static_cast<u8>(GetHardwareHeldKeys(&this->state) & DPAD_UP)) {
-                scroll_y -= 4;
+                scroll_y -= FRISBEE_SCOREBOARD_SCROLL_STEP;
                 if (scroll_y < 0)
                     scroll_y = 0;
             }
@@ -56,22 +56,22 @@ SceneTransitionOwner FrisbeeScoreboardCore::Run()
                 || static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON);
             if (exit_requested) {
                 music_player.Start(AUDIO_SFX_MENU_CANCEL);
-                phase = 2;
+                phase = FRISBEE_SCOREBOARD_START_FADE_OUT;
             }
             HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
             display->registers.background_scroll[1][1] = display_value.value = scroll_y;
             break;
         }
-        case 2:
+        case FRISBEE_SCOREBOARD_START_FADE_OUT:
             {
                 HardwareBlendObject & fade = *blend.object;
                 i16 step = BLEND_STEP_NORMAL;
                 fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
             }
             GetHardwareCommandList(&this->state)->Append(blend.object);
-            phase = 3;
+            phase = FRISBEE_SCOREBOARD_WAIT_FOR_FADE_OUT;
             break;
-        case 3:
+        case FRISBEE_SCOREBOARD_WAIT_FOR_FADE_OUT:
             if (!blend.IsQueued())
                 finished = true;
             break;
@@ -336,7 +336,7 @@ void FrisbeeScoreboardCore::UpdateArrows()
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&this->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
-    if (scroll_y < 32) {
+    if (scroll_y < FRISBEE_SCOREBOARD_MAX_SCROLL) {
         UpdateIndexedResourceHandle(&down_arrow.resource);
         group = down_arrow.resource.GetGroupData();
         parameters = down_arrow.parameters;
