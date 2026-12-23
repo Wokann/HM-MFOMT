@@ -5,6 +5,6 @@
 
 // Native marriage-condition code traverses these EntityId values in
 // this fixed order.
-extern u32 const gMarriageCandidateCharacterIds[];
+extern u32 const gMarriageCandidateCharacterIds[8];
 
 #endif // MARRIAGE_CANDIDATE_DATA_HH

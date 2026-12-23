@@ -10,7 +10,7 @@ struct GameSceneWorldMap;
 
 // agbcp pads an ordinary two-u8 aggregate. The ROM stores each range in two
 // bytes, so keep the necessary layout constraint directly at the type.
-struct __attribute__((packed)) FieldRenderSeasonalRecordRange
+struct PACKED FieldRenderSeasonalRecordRange
 {
     u8 first_record_index;
     u8 past_last_record_index;
@@ -53,12 +53,31 @@ enum SavedMapArchiveGroup {
 
 enum {
     SOUTH_TOWN_SUMMER_TILE_COPY_COUNT = 4,
+    FARM_BASE_PALETTE_BANK = 8,
+    FARM_SEASONAL_PALETTE_BANK = 11,
+    FOREST_SEASONAL_PALETTE_BANK = 6,
     TOWN_SEASONAL_PALETTE_BANK = 11,
     ELLEN_HOUSE_SEASONAL_PALETTE_BANK = 11,
     FARMHOUSE_KITCHEN_KNIFE_PALETTE_BANK = 10,
     FARMHOUSE_KITCHEN_OVEN_PALETTE_BANK = 11,
     FARMHOUSE_KITCHEN_MIXER_PALETTE_BANK = 12,
     FARMHOUSE_KITCHEN_SEASONING_SET_PALETTE_BANK = 13,
+};
+
+enum {
+    FIELD_ITEM_FIRST_TILE_MOTHERS_HILL_MIDDLE = 0x3C8,
+    FIELD_ITEM_FIRST_TILE_MOTHERS_HILL_MIDDLE_WINTER = 0x3E4,
+    FIELD_ITEM_FIRST_TILE_MINERAL_BEACH = 0x2C0,
+    FIELD_ITEM_FIRST_TILE_NORTH_SIDE_TOWN = 0x3E6,
+    FIELD_ITEM_FIRST_TILE_FOREST_AND_CHURCH = 0x3E0,
+    FIELD_ITEM_FIRST_TILE_FOREST_AND_CHURCH_WINTER = 0x2B4,
+    FIELD_ITEM_FIRST_PALETTE_BANK = 9,
+    FIELD_ITEM_FIRST_PALETTE_BANK_NORTH_SIDE_TOWN = 12,
+};
+
+enum {
+    FARM_MAP_WIDTH_TILES = 128,
+    FARM_MAP_HEIGHT_TILES = 88,
 };
 
 // The autumn farm already includes the apple tiles and palette.
@@ -71,8 +90,8 @@ enum {
 // Both the farm and the tutorial crop field load these BG tile ranges.
 enum {
     FARM_FIELD_BASE_TILE = 766,
-    FARM_FIELD_DETAIL_TILE = 881,
     FARM_FIELD_BASE_TILE_COUNT = 115,
+    FARM_FIELD_DETAIL_TILE = FARM_FIELD_BASE_TILE + FARM_FIELD_BASE_TILE_COUNT,
     FARM_FIELD_DETAIL_TILE_COUNT = 143,
 };
 
@@ -83,7 +102,7 @@ extern u16 const gFarmDayPalette[];
 extern u16 const gFarmSpringPalette[];
 
 u16 GetSavedMapFieldItemArchiveSelection(FieldItemKind kind, u8 use_night_palette);
-void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination);
+void CopyFarmMapTileAttributes(GameSceneWorldMap * map, void * destination);
 u8 GetWorldMapEnvironment(GameSceneWorldMap * map);
 EXTERN_C_END
 

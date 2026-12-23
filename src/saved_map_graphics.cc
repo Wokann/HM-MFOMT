@@ -5,11 +5,11 @@
 #include "field_item_data.hh"
 
 FieldRenderSeasonalRecordRange const gFieldRenderSeasonalRecordRanges[NUM_SEASONS] = {
-        { FIELD_ITEM_RECORD_SPRING_BEGIN, FIELD_ITEM_RECORD_SPRING_END },
-        { FIELD_ITEM_RECORD_SUMMER_BEGIN, FIELD_ITEM_RECORD_SUMMER_END },
-        { FIELD_ITEM_RECORD_FALL_BEGIN, FIELD_ITEM_RECORD_FALL_END },
-        { FIELD_ITEM_RECORD_WINTER_BEGIN, FIELD_ITEM_RECORD_WINTER_END },
-    };
+    { FIELD_ITEM_RECORD_SPRING_BEGIN, FIELD_ITEM_RECORD_SPRING_END },
+    { FIELD_ITEM_RECORD_SUMMER_BEGIN, FIELD_ITEM_RECORD_SUMMER_END },
+    { FIELD_ITEM_RECORD_FALL_BEGIN, FIELD_ITEM_RECORD_FALL_END },
+    { FIELD_ITEM_RECORD_WINTER_BEGIN, FIELD_ITEM_RECORD_WINTER_END },
+};
 
 // The tile loader and daytime palettes use the first selection.
 // The nighttime palette loader uses the second.
@@ -40,6 +40,7 @@ u16 const gSavedMapFieldItemArchiveSelections[FIELD_ITEM_TOY + 1][2] = {
 #include "world_saved_map.hh"
 #include "game_state.hh"
 #include "map_data.hh"
+#include "map_terrain.hh"
 #include "map_selection.h"
 #include "hardware_dma.hh"
 
@@ -57,13 +58,14 @@ u32 GameSceneSavedMap::SelectMapData()
     return SelectMapDataId(this->map, season, house, coop, barn);
 }
 
-void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination)
+void CopyFarmMapTileAttributes(GameSceneWorldMap * map, void * destination)
 {
     if (destination == 0)
         return;
     if (map->map != MAP_FARM)
         return;
-    CopyHardwareDma3(map->tile_attributes, (void *)destination, 0xB000);
+    CopyHardwareDma3(map->tile_attributes, destination,
+        FARM_MAP_WIDTH_TILES * FARM_MAP_HEIGHT_TILES * sizeof(*map->tile_attributes));
 }
 
 u8 GetWorldMapEnvironment(GameSceneWorldMap * map)

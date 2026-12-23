@@ -888,22 +888,22 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
     switch (map_data_id) {
     case MAP_DATA_FARM:
         if (period != TIME_OF_DAY_PERIOD_NIGHT)
-            CopyHardwareDma3(gFarmDayPalette, time_palette_buffers[index] + 8,
+            CopyHardwareDma3(gFarmDayPalette, time_palette_buffers[index] + FARM_BASE_PALETTE_BANK,
                 3 * sizeof(IndexedResourcePaletteBank));
         else
-            CopyHardwareDma3(gFarmNightPalette, time_palette_buffers[index] + 8,
+            CopyHardwareDma3(gFarmNightPalette, time_palette_buffers[index] + FARM_BASE_PALETTE_BANK,
                 3 * sizeof(IndexedResourcePaletteBank));
         switch (season) {
         case SEASON_SPRING:
-            CopyHardwareDma3(gFarmSpringPalette, time_palette_buffers[index] + 11,
+            CopyHardwareDma3(gFarmSpringPalette, time_palette_buffers[index] + FARM_SEASONAL_PALETTE_BANK,
                 4 * sizeof(IndexedResourcePaletteBank));
             break;
         case SEASON_SUMMER:
-            CopyHardwareDma3(gFarmSummerPalette, time_palette_buffers[index] + 11,
+            CopyHardwareDma3(gFarmSummerPalette, time_palette_buffers[index] + FARM_SEASONAL_PALETTE_BANK,
                 4 * sizeof(IndexedResourcePaletteBank));
             break;
         case SEASON_FALL:
-            CopyHardwareDma3(gFarmFallPalette, time_palette_buffers[index] + 11,
+            CopyHardwareDma3(gFarmFallPalette, time_palette_buffers[index] + FARM_SEASONAL_PALETTE_BANK,
                 4 * sizeof(IndexedResourcePaletteBank));
             break;
         }
@@ -913,11 +913,11 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
             IndexedResourcePaletteBank ** destination = &buffers[index];
             Rgb5BlendWeights weights;
             weights.Set(10, 20);
-            BlendFarmPalette(*destination, weights, 9, GameSceneWorldMap::TIME_PALETTE_BANK_COUNT);
+            BlendFarmPalette(*destination, weights, FARM_BASE_PALETTE_BANK + 1, GameSceneWorldMap::TIME_PALETTE_BANK_COUNT);
         }
         break;
     case MAP_DATA_FARM_WINTER:
-        CopyHardwareDma3(gFarmWinterPalette, time_palette_buffers[index] + 8,
+        CopyHardwareDma3(gFarmWinterPalette, time_palette_buffers[index] + FARM_BASE_PALETTE_BANK,
             3 * sizeof(IndexedResourcePaletteBank));
         if (period == TIME_OF_DAY_PERIOD_NIGHT) {
             // Resolve the destination slot before loading the bank and the blend weights.
@@ -925,29 +925,29 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
             IndexedResourcePaletteBank ** destination = &buffers[index];
             Rgb5BlendWeights weights;
             weights.Set(10, 20);
-            BlendFarmPalette(*destination, weights, 8, GameSceneWorldMap::TIME_PALETTE_BANK_COUNT);
+            BlendFarmPalette(*destination, weights, FARM_BASE_PALETTE_BANK, GameSceneWorldMap::TIME_PALETTE_BANK_COUNT);
         }
         break;
     case MAP_DATA_FOREST:
         if (period != TIME_OF_DAY_PERIOD_NIGHT) {
             switch (season) {
             case SEASON_SPRING:
-                CopyHardwareDma3(gForestSpringDayPalette, time_palette_buffers[index] + 6,
+                CopyHardwareDma3(gForestSpringDayPalette, time_palette_buffers[index] + FOREST_SEASONAL_PALETTE_BANK,
                     sizeof(IndexedResourcePaletteBank));
                 break;
             case SEASON_FALL:
-                CopyHardwareDma3(gForestFallDayPalette, time_palette_buffers[index] + 6,
+                CopyHardwareDma3(gForestFallDayPalette, time_palette_buffers[index] + FOREST_SEASONAL_PALETTE_BANK,
                     sizeof(IndexedResourcePaletteBank));
                 break;
             }
         } else {
             switch (season) {
             case SEASON_SPRING:
-                CopyHardwareDma3(gForestSpringNightPalette, time_palette_buffers[index] + 6,
+                CopyHardwareDma3(gForestSpringNightPalette, time_palette_buffers[index] + FOREST_SEASONAL_PALETTE_BANK,
                     sizeof(IndexedResourcePaletteBank));
                 break;
             case SEASON_FALL:
-                CopyHardwareDma3(gForestFallNightPalette, time_palette_buffers[index] + 6,
+                CopyHardwareDma3(gForestFallNightPalette, time_palette_buffers[index] + FOREST_SEASONAL_PALETTE_BANK,
                     sizeof(IndexedResourcePaletteBank));
                 break;
             }
@@ -1233,7 +1233,7 @@ bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map)
         || image->farm.farm_house.tool_chest.GetFirstSlotWith(ITEM_TOOL_BLUE_FEATHER) != u32(-1);
     if (owns_feather)
         return false;
-    u32 candidates[8];
+    u32 candidates[ARRAY_COUNT(gMarriageCandidateCharacterIds)];
     memcpy(candidates, gMarriageCandidateCharacterIds, sizeof(candidates));
     for (u32 index = 0; index < ARRAY_COUNT(candidates); ++index) {
         MarriageCandidate const * candidate = npcs.GetMarriageCandidate(candidates[index]);
@@ -1377,24 +1377,30 @@ EC void RebuildSavedMapFieldItemGraphics(GameSceneSavedMap * map)
     i32 season = GetCalendarEffectiveSeason(map->save->clock.calendar);
     switch (map->map_data_id) {
     case MAP_DATA_MOTHERS_HILL_MIDDLE:
-        ResetSavedMapTree(&map->saved_tree, 0x3C8, 9);
+        ResetSavedMapTree(&map->saved_tree, FIELD_ITEM_FIRST_TILE_MOTHERS_HILL_MIDDLE,
+            FIELD_ITEM_FIRST_PALETTE_BANK);
         break;
     case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER:
-        ResetSavedMapTree(&map->saved_tree, 0x3E4, 9);
+        ResetSavedMapTree(&map->saved_tree, FIELD_ITEM_FIRST_TILE_MOTHERS_HILL_MIDDLE_WINTER,
+            FIELD_ITEM_FIRST_PALETTE_BANK);
         break;
     case MAP_DATA_MINERAL_BEACH:
-        ResetSavedMapTree(&map->saved_tree, 0x2C0, 9);
+        ResetSavedMapTree(&map->saved_tree, FIELD_ITEM_FIRST_TILE_MINERAL_BEACH,
+            FIELD_ITEM_FIRST_PALETTE_BANK);
         break;
     case MAP_DATA_NORTH_SIDE_TOWN:
-        ResetSavedMapTree(&map->saved_tree, 0x3E6, 12);
+        ResetSavedMapTree(&map->saved_tree, FIELD_ITEM_FIRST_TILE_NORTH_SIDE_TOWN,
+            FIELD_ITEM_FIRST_PALETTE_BANK_NORTH_SIDE_TOWN);
         break;
     case MAP_DATA_BEHIND_CHURCH:
     case MAP_DATA_FOREST:
-        ResetSavedMapTree(&map->saved_tree, 0x3E0, 9);
+        ResetSavedMapTree(&map->saved_tree, FIELD_ITEM_FIRST_TILE_FOREST_AND_CHURCH,
+            FIELD_ITEM_FIRST_PALETTE_BANK);
         break;
     case MAP_DATA_BEHIND_CHURCH_WINTER:
     case MAP_DATA_FOREST_WINTER:
-        ResetSavedMapTree(&map->saved_tree, 0x2B4, 9);
+        ResetSavedMapTree(&map->saved_tree, FIELD_ITEM_FIRST_TILE_FOREST_AND_CHURCH_WINTER,
+            FIELD_ITEM_FIRST_PALETTE_BANK);
         break;
     case MAP_DATA_FARM:
         ResetSavedMapTree(&map->saved_tree, 0, 0);
