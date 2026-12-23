@@ -465,25 +465,25 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
         }
         case CHECK_EXPERIENCE: {
             u32 needed = 0;
-            i32 experience_slot = 1;
+            i32 experience_slot = Farmer::TOOL_SLOT_SICKLE;
             switch (tool_id >> 3) {
             case ITEM_TOOL_SICKLE_IRON >> 3:
-                experience_slot = 1;
+                experience_slot = Farmer::TOOL_SLOT_SICKLE;
                 break;
             case ITEM_TOOL_HOE_IRON >> 3:
-                experience_slot = 0;
+                experience_slot = Farmer::TOOL_SLOT_HOE;
                 break;
             case ITEM_TOOL_AXE_IRON >> 3:
-                experience_slot = 2;
+                experience_slot = Farmer::TOOL_SLOT_AXE;
                 break;
             case ITEM_TOOL_HAMMER_IRON >> 3:
-                experience_slot = 3;
+                experience_slot = Farmer::TOOL_SLOT_HAMMER;
                 break;
             case ITEM_TOOL_WATERING_CAN_IRON >> 3:
-                experience_slot = 4;
+                experience_slot = Farmer::TOOL_SLOT_WATERING_CAN;
                 break;
             case ITEM_TOOL_FISHING_ROD_IRON >> 3:
-                experience_slot = 5;
+                experience_slot = Farmer::TOOL_SLOT_FISHING_ROD;
                 break;
             }
             switch (ore_id) {

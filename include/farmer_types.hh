@@ -12,23 +12,35 @@
 
 struct Farmer
 {
+    // The save stores the hoe before the sickle. Script tool kinds start with the sickle.
+    enum ToolSlot
+    {
+        TOOL_SLOT_HOE,
+        TOOL_SLOT_SICKLE,
+        TOOL_SLOT_AXE,
+        TOOL_SLOT_HAMMER,
+        TOOL_SLOT_WATERING_CAN,
+        TOOL_SLOT_FISHING_ROD,
+        TOOL_SLOT_COUNT,
+    };
+
     struct ToolLevel
     {
         enum
         {
-            LEVEL_0,
-            LEVEL_1,
-            LEVEL_2,
-            LEVEL_3,
-            LEVEL_4,
-            LEVEL_5,
+            LEVEL_IRON,
+            LEVEL_COPPER,
+            LEVEL_SILVER,
+            LEVEL_GOLD,
+            LEVEL_MYSTRILE,
+            LEVEL_MYTHIC,
         };
 
         ToolLevel();
 
-        u32 unk_000 : 16;
-        u32 unk_010 : 3;
-        u32 unk_013 : 3;
+        u32 experience : 16;
+        u32 level : 3;
+        u32 pending_level : 3;
     };
 
     enum
@@ -59,7 +71,7 @@ struct Farmer
     FixedStr<12> spouse_nickname;
     GameDate birthday;
     ActorLocation location;
-    ToolLevel unk_2C[6]; /* tool level */
+    ToolLevel tool_levels[TOOL_SLOT_COUNT];
     u32 num_power_berries : 4;
     bool has_mystic_berry : 1;
     bool owns_shipping_basket : 1;
@@ -89,7 +101,7 @@ EC bool IsFarmerFatigueMaxed(Farmer const & self);
 EC unsigned int GetFarmerMaxStamina(Farmer const & self);
 EC unsigned int GetFarmerPowerBerryCount(Farmer const & self);
 EC bool HasFarmerMysticBerry(Farmer const & self);
-EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx);
+EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int slot);
 EC unsigned int GetWateringCanWater(Farmer const & self);
 EC unsigned int GetFarmerConsecutiveZeroFatigueDays(Farmer const & self);
 EC unsigned int GetDeepestMineFloor(Farmer const & self);
@@ -105,7 +117,7 @@ EC void ReduceFarmerFatigue(Farmer & self, int decrease);
 EC void ClearFarmerFatigue(Farmer & self);
 EC void MarkFarmerMysticBerryObtained(Farmer & self);
 EC void AddFarmerPowerBerry(Farmer & self);
-EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int idx);
+EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int slot);
 EC void SetFarmerLocation(Farmer & self, ActorLocation const & location);
 EC unsigned int CycleFarmerItemBackward(Farmer & self);
 EC unsigned int CycleFarmerItemForward(Farmer & self);
@@ -124,8 +136,8 @@ EC void ClearFarmerOutfitRefresh(Farmer & self);
 EC unsigned int GetToolUpgradeExperience(Farmer::ToolLevel const & self);
 EC unsigned int GetToolUpgradeLevel(Farmer::ToolLevel const & self);
 EC bool HasPendingToolUpgrade(Farmer::ToolLevel const & self);
-EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int arg_1);
-EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int arg_1);
+EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int amount);
+EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int level);
 EC void ApplyPendingToolUpgrade(Farmer::ToolLevel & self);
 
 #endif // FARMER_TYPES_HH

@@ -2033,7 +2033,7 @@ int ScriptEngine::OnCall(int id)
                 case BLACKSMITH_ORDER_SICKLE_MYTHIC: tool = ITEM_TOOL_SICKLE_MYTHIC; break;
                 }
             } else {
-                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 1));
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_SICKLE));
                 tool = ITEM_TOOL_SICKLE_IRON;
             }
             break;
@@ -2052,7 +2052,7 @@ int ScriptEngine::OnCall(int id)
                 case BLACKSMITH_ORDER_HOE_MYTHIC: tool = ITEM_TOOL_HOE_MYTHIC; break;
                 }
             } else {
-                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 0));
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_HOE));
                 tool = ITEM_TOOL_HOE_IRON;
             }
             break;
@@ -2071,7 +2071,7 @@ int ScriptEngine::OnCall(int id)
                 case BLACKSMITH_ORDER_AXE_MYTHIC: tool = ITEM_TOOL_AXE_MYTHIC; break;
                 }
             } else {
-                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 2));
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_AXE));
                 tool = ITEM_TOOL_AXE_IRON;
             }
             break;
@@ -2090,7 +2090,7 @@ int ScriptEngine::OnCall(int id)
                 case BLACKSMITH_ORDER_HAMMER_MYTHIC: tool = ITEM_TOOL_HAMMER_MYTHIC; break;
                 }
             } else {
-                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 3));
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_HAMMER));
                 tool = ITEM_TOOL_HAMMER_IRON;
             }
             break;
@@ -2109,7 +2109,7 @@ int ScriptEngine::OnCall(int id)
                 case BLACKSMITH_ORDER_WATERING_CAN_MYTHIC: tool = ITEM_TOOL_WATERING_CAN_MYTHIC; break;
                 }
             } else {
-                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 4));
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_WATERING_CAN));
                 tool = ITEM_TOOL_WATERING_CAN_IRON;
             }
             break;
@@ -2128,7 +2128,7 @@ int ScriptEngine::OnCall(int id)
                 case BLACKSMITH_ORDER_FISHING_ROD_MYTHIC: tool = ITEM_TOOL_FISHING_ROD_MYTHIC; break;
                 }
             } else {
-                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, 5));
+                ApplyPendingToolUpgrade(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_FISHING_ROD));
                 tool = ITEM_TOOL_FISHING_ROD_IRON;
             }
             break;
@@ -3143,22 +3143,22 @@ int ScriptEngine::OnCall(int id)
         u32 experience = 0;
         switch (kind) {
         case ITEM_TOOL_KIND_SICKLE:
-            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, 1));
+            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_SICKLE));
             break;
         case ITEM_TOOL_KIND_HOE:
-            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, 0));
+            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_HOE));
             break;
         case ITEM_TOOL_KIND_AXE:
-            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, 2));
+            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_AXE));
             break;
         case ITEM_TOOL_KIND_HAMMER:
-            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, 3));
+            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_HAMMER));
             break;
         case ITEM_TOOL_KIND_WATERING_CAN:
-            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, 4));
+            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_WATERING_CAN));
             break;
         case ITEM_TOOL_KIND_FISHING_ROD:
-            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, 5));
+            experience = GetToolUpgradeExperience(GetMutableFarmerToolLevel(engine->save->farmer, Farmer::TOOL_SLOT_FISHING_ROD));
             break;
         }
         engine->stack.Push(experience);

@@ -4561,10 +4561,10 @@ static inline Tool GetCurrentPlayerTool(PlayerActor const & player)
     return player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool());
 }
 
-static inline void AwardPlayerToolExperience(PlayerActor & player, i32 category)
+static inline void AwardPlayerToolExperience(PlayerActor & player, i32 slot)
 {
     if (!player.save_image->scripted_npc_control) {
-        Farmer::ToolLevel & level = ::GetMutableFarmerToolLevel(*player.farmer, category);
+        Farmer::ToolLevel & level = ::GetMutableFarmerToolLevel(*player.farmer, slot);
         ::AddToolUpgradeExperience(level, player.action_had_effect ? 100 : 50);
     }
 }
@@ -5100,7 +5100,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->action_had_effect = GetGameWorld(*this)->UseAxeAtLocation(
                     Location(this->location_map, front_x, front_y), this->tool_charge_level);
             }
-            AwardPlayerToolExperience(*this, 2);
+            AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_AXE);
             this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
@@ -5162,7 +5162,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 u32 mined_item;
                 this->action_had_effect = GetGameWorld(*this)->DigMineSoil(
                     Location(this->location_map, front_x, front_y), mined_item);
-                AwardPlayerToolExperience(*this, 0);
+                AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_HOE);
                 ::GivePlayerMineItem(this, mined_item);
                 return;
             }
@@ -5201,7 +5201,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 u32 mined_item;
                 this->action_had_effect = GetGameWorld(*this)->BreakMineRock(
                     Location(this->location_map, front_x, front_y), mined_item);
-                AwardPlayerToolExperience(*this, 3);
+                AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_HAMMER);
                 ::GivePlayerMineItem(this, mined_item);
                 return;
             }
@@ -5229,7 +5229,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->action_had_effect = GetGameWorld(*this)->UseHammerAtLocation(
                     Location(this->location_map, front_x, front_y), this->tool_charge_level);
             }
-            AwardPlayerToolExperience(*this, 3);
+            AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_HAMMER);
             this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
@@ -5506,7 +5506,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (!this->IsAnimationCountdownZero())
             return;
         this->HideHeldGraphic();
-        AwardPlayerToolExperience(*this, 5);
+        AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_FISHING_ROD);
         if (HasPlayerCaughtFish(this->caught_fish)) {
             if (this->caught_fish.power_berry) {
                 this->ObtainPowerBerry();
@@ -5615,7 +5615,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         ++this->tool_target.hoe.column;
         if (this->tool_target.hoe.column != this->tool_target.hoe.end_column)
             return;
-        AwardPlayerToolExperience(*this, 0);
+        AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_HOE);
         if (this->hoe_power_berry)
             this->ObtainPowerBerry();
         else if (this->hoe_coins)
@@ -5646,7 +5646,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 | (GetGameWorld(*this)->UseSickleAtLocation(target) != 0);
         }
         if (this->tool_target.spiral.last_rank <= this->tool_target.spiral.rank) {
-            AwardPlayerToolExperience(*this, 1);
+            AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_SICKLE);
             if (this->IsAnimationCountdownZero())
                 this->action_state = PLAYER_ACTION_IDLE;
             else
@@ -5678,7 +5678,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     case PLAYER_ACTION_WATER_SOIL: {
         if (::GetWateringCanWater(*this->farmer) == 0) {
-            AwardPlayerToolExperience(*this, 4);
+            AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_WATERING_CAN);
             this->action_state = PLAYER_ACTION_IDLE;
             return;
         }
@@ -5699,7 +5699,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (++this->tool_target.rectangle.row != this->tool_target.rectangle.rows)
             return;
         if (++this->tool_target.rectangle.column == this->tool_target.rectangle.columns) {
-            AwardPlayerToolExperience(*this, 4);
+            AwardPlayerToolExperience(*this, Farmer::TOOL_SLOT_WATERING_CAN);
             this->action_state = PLAYER_ACTION_IDLE;
         } else
             this->tool_target.rectangle.row = 0;

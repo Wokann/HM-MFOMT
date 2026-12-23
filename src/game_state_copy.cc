@@ -856,7 +856,7 @@ Farmer::Farmer(Farmer const & other)
       spouse_nickname(other.spouse_nickname),
       birthday(other.birthday),
       location(other.location),
-      unk_2C(other.unk_2C),
+      tool_levels(other.tool_levels),
       num_power_berries(other.num_power_berries),
       has_mystic_berry(other.has_mystic_berry),
       owns_shipping_basket(other.owns_shipping_basket),

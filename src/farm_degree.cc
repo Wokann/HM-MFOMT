@@ -2,7 +2,6 @@
 #include "game_scene_controller.hh"
 #include "game_state.hh"
 #include "constants/entities.h"
-#include "constants/tools.h"
 #include "constants/vars.h"
 #include "time_of_day.hh"
 
@@ -282,12 +281,12 @@ u32 GetFarmDegreeToolsScore(FarmDegree const * degree)
     if (degree->game->farmer.HasShippingBasket())
         score += 3000;
     score += degree->game->farmer.rucksack.GetUpgradeLevel() * 2000;
-    score += (GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, ITEM_TOOL_KIND_SICKLE))
-            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, ITEM_TOOL_KIND_HOE))
-            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, ITEM_TOOL_KIND_AXE))
-            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, ITEM_TOOL_KIND_HAMMER))
-            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, ITEM_TOOL_KIND_WATERING_CAN))
-            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, ITEM_TOOL_KIND_FISHING_ROD))) / 5;
+    score += (GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, Farmer::TOOL_SLOT_HOE))
+            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, Farmer::TOOL_SLOT_SICKLE))
+            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, Farmer::TOOL_SLOT_AXE))
+            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, Farmer::TOOL_SLOT_HAMMER))
+            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, Farmer::TOOL_SLOT_WATERING_CAN))
+            + GetToolUpgradeExperience(GetFarmerToolLevel(degree->game->farmer, Farmer::TOOL_SLOT_FISHING_ROD))) / 5;
     score /= 100;
     if (score > 1000)
         score = 1000;

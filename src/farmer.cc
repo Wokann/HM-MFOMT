@@ -70,9 +70,9 @@ EC bool HasFarmerMysticBerry(Farmer const & self)
     return self.has_mystic_berry;
 }
 
-EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int idx)
+EC Farmer::ToolLevel const & GetFarmerToolLevel(Farmer const & self, unsigned int slot)
 {
-    return self.unk_2C[idx];
+    return self.tool_levels[slot];
 }
 
 Tool Farmer::GetUpgradedTool(Tool tool) const
@@ -82,102 +82,102 @@ Tool Farmer::GetUpgradedTool(Tool tool) const
     switch (result.GetId())
     {
         case ITEM_TOOL_SICKLE_IRON:
-            switch (GetToolUpgradeLevel(unk_2C[1]))
+            switch (GetToolUpgradeLevel(tool_levels[Farmer::TOOL_SLOT_SICKLE]))
             {
-                case Farmer::ToolLevel::LEVEL_1:
+                case Farmer::ToolLevel::LEVEL_COPPER:
                     return Tool(ITEM_TOOL_SICKLE_COPPER);
-                case Farmer::ToolLevel::LEVEL_2:
+                case Farmer::ToolLevel::LEVEL_SILVER:
                     return Tool(ITEM_TOOL_SICKLE_SILVER);
-                case Farmer::ToolLevel::LEVEL_3:
+                case Farmer::ToolLevel::LEVEL_GOLD:
                     return Tool(ITEM_TOOL_SICKLE_GOLD);
-                case Farmer::ToolLevel::LEVEL_4:
+                case Farmer::ToolLevel::LEVEL_MYSTRILE:
                     return Tool(ITEM_TOOL_SICKLE_MYSTRILE);
-                case Farmer::ToolLevel::LEVEL_5:
+                case Farmer::ToolLevel::LEVEL_MYTHIC:
                     return Tool(ITEM_TOOL_SICKLE_MYTHIC);
             }
 
             break;
 
         case ITEM_TOOL_HOE_IRON:
-            switch (GetToolUpgradeLevel(unk_2C[0]))
+            switch (GetToolUpgradeLevel(tool_levels[Farmer::TOOL_SLOT_HOE]))
             {
-                case Farmer::ToolLevel::LEVEL_1:
+                case Farmer::ToolLevel::LEVEL_COPPER:
                     return Tool(ITEM_TOOL_HOE_COPPER);
-                case Farmer::ToolLevel::LEVEL_2:
+                case Farmer::ToolLevel::LEVEL_SILVER:
                     return Tool(ITEM_TOOL_HOE_SILVER);
-                case Farmer::ToolLevel::LEVEL_3:
+                case Farmer::ToolLevel::LEVEL_GOLD:
                     return Tool(ITEM_TOOL_HOE_GOLD);
-                case Farmer::ToolLevel::LEVEL_4:
+                case Farmer::ToolLevel::LEVEL_MYSTRILE:
                     return Tool(ITEM_TOOL_HOE_MYSTRILE);
-                case Farmer::ToolLevel::LEVEL_5:
+                case Farmer::ToolLevel::LEVEL_MYTHIC:
                     return Tool(ITEM_TOOL_HOE_MYTHIC);
             }
 
             break;
 
         case ITEM_TOOL_AXE_IRON:
-            switch (GetToolUpgradeLevel(unk_2C[2]))
+            switch (GetToolUpgradeLevel(tool_levels[Farmer::TOOL_SLOT_AXE]))
             {
-                case Farmer::ToolLevel::LEVEL_1:
+                case Farmer::ToolLevel::LEVEL_COPPER:
                     return Tool(ITEM_TOOL_AXE_COPPER);
-                case Farmer::ToolLevel::LEVEL_2:
+                case Farmer::ToolLevel::LEVEL_SILVER:
                     return Tool(ITEM_TOOL_AXE_SILVER);
-                case Farmer::ToolLevel::LEVEL_3:
+                case Farmer::ToolLevel::LEVEL_GOLD:
                     return Tool(ITEM_TOOL_AXE_GOLD);
-                case Farmer::ToolLevel::LEVEL_4:
+                case Farmer::ToolLevel::LEVEL_MYSTRILE:
                     return Tool(ITEM_TOOL_AXE_MYSTRILE);
-                case Farmer::ToolLevel::LEVEL_5:
+                case Farmer::ToolLevel::LEVEL_MYTHIC:
                     return Tool(ITEM_TOOL_AXE_MYTHIC);
             }
 
             break;
 
         case ITEM_TOOL_HAMMER_IRON:
-            switch (GetToolUpgradeLevel(unk_2C[3]))
+            switch (GetToolUpgradeLevel(tool_levels[Farmer::TOOL_SLOT_HAMMER]))
             {
-                case Farmer::ToolLevel::LEVEL_1:
+                case Farmer::ToolLevel::LEVEL_COPPER:
                     return Tool(ITEM_TOOL_HAMMER_COPPER);
-                case Farmer::ToolLevel::LEVEL_2:
+                case Farmer::ToolLevel::LEVEL_SILVER:
                     return Tool(ITEM_TOOL_HAMMER_SILVER);
-                case Farmer::ToolLevel::LEVEL_3:
+                case Farmer::ToolLevel::LEVEL_GOLD:
                     return Tool(ITEM_TOOL_HAMMER_GOLD);
-                case Farmer::ToolLevel::LEVEL_4:
+                case Farmer::ToolLevel::LEVEL_MYSTRILE:
                     return Tool(ITEM_TOOL_HAMMER_MYSTRILE);
-                case Farmer::ToolLevel::LEVEL_5:
+                case Farmer::ToolLevel::LEVEL_MYTHIC:
                     return Tool(ITEM_TOOL_HAMMER_MYTHIC);
             }
 
             break;
 
         case ITEM_TOOL_WATERING_CAN_IRON:
-            switch (GetToolUpgradeLevel(unk_2C[4]))
+            switch (GetToolUpgradeLevel(tool_levels[Farmer::TOOL_SLOT_WATERING_CAN]))
             {
-                case Farmer::ToolLevel::LEVEL_1:
+                case Farmer::ToolLevel::LEVEL_COPPER:
                     return Tool(ITEM_TOOL_WATERING_CAN_COPPER);
-                case Farmer::ToolLevel::LEVEL_2:
+                case Farmer::ToolLevel::LEVEL_SILVER:
                     return Tool(ITEM_TOOL_WATERING_CAN_SILVER);
-                case Farmer::ToolLevel::LEVEL_3:
+                case Farmer::ToolLevel::LEVEL_GOLD:
                     return Tool(ITEM_TOOL_WATERING_CAN_GOLD);
-                case Farmer::ToolLevel::LEVEL_4:
+                case Farmer::ToolLevel::LEVEL_MYSTRILE:
                     return Tool(ITEM_TOOL_WATERING_CAN_MYSTRILE);
-                case Farmer::ToolLevel::LEVEL_5:
+                case Farmer::ToolLevel::LEVEL_MYTHIC:
                     return Tool(ITEM_TOOL_WATERING_CAN_MYTHIC);
             }
 
             break;
 
         case ITEM_TOOL_FISHING_ROD_IRON:
-            switch (GetToolUpgradeLevel(unk_2C[5]))
+            switch (GetToolUpgradeLevel(tool_levels[Farmer::TOOL_SLOT_FISHING_ROD]))
             {
-                case Farmer::ToolLevel::LEVEL_1:
+                case Farmer::ToolLevel::LEVEL_COPPER:
                     return Tool(ITEM_TOOL_FISHING_ROD_COPPER);
-                case Farmer::ToolLevel::LEVEL_2:
+                case Farmer::ToolLevel::LEVEL_SILVER:
                     return Tool(ITEM_TOOL_FISHING_ROD_SILVER);
-                case Farmer::ToolLevel::LEVEL_3:
+                case Farmer::ToolLevel::LEVEL_GOLD:
                     return Tool(ITEM_TOOL_FISHING_ROD_GOLD);
-                case Farmer::ToolLevel::LEVEL_4:
+                case Farmer::ToolLevel::LEVEL_MYSTRILE:
                     return Tool(ITEM_TOOL_FISHING_ROD_MYSTRILE);
-                case Farmer::ToolLevel::LEVEL_5:
+                case Farmer::ToolLevel::LEVEL_MYTHIC:
                     return Tool(ITEM_TOOL_FISHING_ROD_MYTHIC);
             }
 
@@ -312,9 +312,9 @@ EC void AddFarmerPowerBerry(Farmer & self)
     }
 }
 
-EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int idx)
+EC Farmer::ToolLevel & GetMutableFarmerToolLevel(Farmer & self, int slot)
 {
-    return self.unk_2C[idx];
+    return self.tool_levels[slot];
 }
 
 EC void SetFarmerLocation(Farmer & self, ActorLocation const & location)
@@ -537,39 +537,39 @@ EC void ClearFarmerOutfitRefresh(Farmer & self)
 }
 
 Farmer::ToolLevel::ToolLevel()
-    : unk_000(0), unk_010(0), unk_013(unk_010)
+    : experience(0), level(LEVEL_IRON), pending_level(level)
 {
 }
 
 EC unsigned int GetToolUpgradeExperience(Farmer::ToolLevel const & self)
 {
-    return self.unk_000;
+    return self.experience;
 }
 
 EC unsigned int GetToolUpgradeLevel(Farmer::ToolLevel const & self)
 {
-    return self.unk_010;
+    return self.level;
 }
 
 EC bool HasPendingToolUpgrade(Farmer::ToolLevel const & self)
 {
-    return self.unk_013 != self.unk_010;
+    return self.pending_level != self.level;
 }
 
-EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int arg_1)
+EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int amount)
 {
-    self.unk_000 = Min<u32 const &>(self.unk_000 + arg_1, 0xFFFF);
+    self.experience = Min<u32 const &>(self.experience + amount, 0xFFFF);
 }
 
-EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int arg_1)
+EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int level)
 {
-    if (self.unk_010 != arg_1)
+    if (self.level != level)
     {
-        self.unk_013 = arg_1;
+        self.pending_level = level;
     }
 }
 
 EC void ApplyPendingToolUpgrade(Farmer::ToolLevel & self)
 {
-    self.unk_010 = self.unk_013;
+    self.level = self.pending_level;
 }

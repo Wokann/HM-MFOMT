@@ -556,26 +556,26 @@ u32 BlacksmithShopSceneCore::Run()
                 }
                 u32 order = kind * 5 + tier + 1;
                 save->npcs.saibara.PlaceOrder(order, work_days);
-                u32 farmer_tool = 1;
+                u32 farmer_tool = Farmer::TOOL_SLOT_SICKLE;
                 // Re-read the tool kind after placing the order.
                 switch (tool_id >> 3) {
                 case ITEM_TOOL_KIND_SICKLE:
-                    farmer_tool = 1;
+                    farmer_tool = Farmer::TOOL_SLOT_SICKLE;
                     break;
                 case ITEM_TOOL_KIND_HOE:
-                    farmer_tool = 0;
+                    farmer_tool = Farmer::TOOL_SLOT_HOE;
                     break;
                 case ITEM_TOOL_KIND_AXE:
-                    farmer_tool = 2;
+                    farmer_tool = Farmer::TOOL_SLOT_AXE;
                     break;
                 case ITEM_TOOL_KIND_HAMMER:
-                    farmer_tool = 3;
+                    farmer_tool = Farmer::TOOL_SLOT_HAMMER;
                     break;
                 case ITEM_TOOL_KIND_WATERING_CAN:
-                    farmer_tool = 4;
+                    farmer_tool = Farmer::TOOL_SLOT_WATERING_CAN;
                     break;
                 case ITEM_TOOL_KIND_FISHING_ROD:
-                    farmer_tool = 5;
+                    farmer_tool = Farmer::TOOL_SLOT_FISHING_ROD;
                     break;
                 }
                 if ((tool_id & 7) == 0)
