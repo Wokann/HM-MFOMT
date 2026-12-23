@@ -123,7 +123,6 @@ struct IntroSceneCore : HardwareContext
     i8 unk_6C6C;
     i8 unk_6C6D;
     i8 continuation;
-    u8 unk_6C6F;
     ObjTilePoolOwner state_reservation;
     ObjPalettePoolOwner pool_reservation;
     IntroSceneHardwareStateHandle state_handle_6C78;

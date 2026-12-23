@@ -69,7 +69,6 @@ struct NewGameMenuCore : HardwareContext {
     NewGameMenuSpriteAttributes selector_attributes;
     u32 active_row;
     u8 choices[6];
-    u8 unk_8A[2];
     NewGameMenuPhase phase;
     SramAccess sram;
     NewGameMenuSaveSlotStatus save_slot_status[2];

@@ -212,7 +212,6 @@ struct GameSceneState {
     HardwareMusicPlayerSlot music_player_4;
     GameSceneSongPlayerPool song_players;
     u16 wait_frames;
-    u16 unk_E2;
     AActorEntity * waiting_entity;
     u8 world_display_hidden;
     u8 fade_uses_black;

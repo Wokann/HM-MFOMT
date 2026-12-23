@@ -83,7 +83,6 @@ struct DogActor : AnimalActor {
     i16 jump_target_y;
     bool jump_in_progress;
     u8 last_behavior;
-    u8 unk_42[2];
 };
 
 
@@ -144,7 +143,6 @@ struct ChickenActor : AnimalActor {
 
     Chicken * livestock;
     u8 last_behavior;
-    u8 unk_39[3];
 };
 
 
@@ -176,7 +174,6 @@ struct CowActor : AnimalActor {
 
     Cow * livestock;
     u8 last_behavior;
-    u8 unk_39[3];
 };
 
 
@@ -208,7 +205,6 @@ struct SheepActor : AnimalActor {
 
     Sheep * livestock;
     u8 last_behavior;
-    u8 unk_39[3];
 };
 
 

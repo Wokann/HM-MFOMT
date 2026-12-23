@@ -74,7 +74,6 @@ struct GameSceneWorldMap {
     u8 tiles_changed;
     bool view_changed;
     bool time_palette_changed;
-    u8 unk_2B;
     FieldRenderTileAttributes * tile_attributes;
     // Each animated part of a map keeps its own frame and elapsed time.
     MapTilePatchAnimationState farm_river_animation;
@@ -88,7 +87,6 @@ struct GameSceneWorldMap {
     MapTilePatchAnimationState lake_mine_water_animation;
     MapTilePatchAnimationState church_side_wall_animation;
     u8 shipment_box_animation_frames;
-    u8 unk_59[3];
     MapViewportTilemapCommand viewport_command;
     i32 step_x_q16;
     i32 step_y_q16;

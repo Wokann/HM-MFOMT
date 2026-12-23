@@ -240,9 +240,7 @@ struct PlayerActor : PlayerActorBase {
     u8 tool_charge_level;
     u8 tool_charge_count;
     u8 tool_charge_frames;
-    u8 unk_43;
     u16 tool_action_animation;
-    u8 unk_46[2];
     // Only the active tool uses its targeting view.
     union ToolTarget {
         struct {
@@ -269,23 +267,18 @@ struct PlayerActor : PlayerActorBase {
     } tool_target;
     u16 hoe_coins;
     bool hoe_power_berry;
-    u8 unk_53;
     u16 fishing_elapsed_frames;
-    u8 unk_56[2];
     FishingAttemptParameters fishing_attempt;
     FishingCatchResult caught_fish;
     bool action_had_effect;
     u8 whistle_targets;
     bool holding_tool;
     u16 tool_icon_override;
-    u8 unk_7E[2];
     i32 action_move_speed_q16;
     // Destination along the facing axis for the farm-field jump.
     i16 field_jump_landing_pixel;
-    u8 unk_86[2];
     PlayerHeldGraphic held_graphic;
     u8 unk_A4;
-    u8 unk_A5;
     u16 empty_handed_idle_frames;
     i32 presented_item_kind;
     i32 presented_item_id;
@@ -294,7 +287,6 @@ struct PlayerActor : PlayerActorBase {
     u8 selected_animal_entity_id;
     u8 animal_push_timeout;
     u8 animal_push_duration;
-    u8 unk_B5[0xB8 - 0xB5];
     // Reapply this velocity until the mounting animation finishes.
     i32 mounting_velocity_x_q16;
     i32 mounting_velocity_y_q16;

@@ -173,7 +173,6 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 cursor_row;
     i8 cell_offset_x;
     i8 cell_offset_y;
-    u8 unk_8BA[2];
     i32 motion_state;
     u32 watering_motion_state;
     u8 direction_changed;
@@ -190,7 +189,6 @@ struct HarvestSpriteWateringCore : HardwareContext {
     u8 total_watering_attempt_count;
     u8 watering_attempt_count;
     u8 ordered_watering_count;
-    u8 unk_971[3];
     i32 score;
     u8 mistake_count;
     u8 watering_frame;

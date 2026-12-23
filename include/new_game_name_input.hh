@@ -76,7 +76,6 @@ struct NewGameNameInputCore : HardwareContext {
     // The choice is applied after the dialogue has closed.
     u8 resume_editing_pending;
     u8 accept_name_pending;
-    u8 unk_after_choice_flags[2];
     u32 confirmation_active;
 };
 

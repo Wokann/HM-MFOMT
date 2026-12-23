@@ -204,17 +204,14 @@ struct GameSceneWorld : GameObject {
     GameSceneWorldData data;
     GameStateSaveImage * save;
     u8 updates_suspended;
-    u8 unk_103D[3];
     WorldCalendarSource calendar;
     i32 time_of_day_period;
     u8 time_palette_blend;
-    u8 unk_104D[3];
     FieldRenderTileAttributes * farm_tile_attributes;
     GameScene * scene;
     SmartPtr<GameSceneIndexedSprite> television_sprite;
     SmartPtr<GameSceneIndexedSprite> fireplace_sprite;
     u8 fireplace_animation_pending;
-    u8 unk_1061[3];
     SmartPtr<GameSceneIndexedSprite> beach_house_sprite;
     SmartPtr<GameSceneGroupSprite> vase_sprite;
     SmartPtr<GameSceneIndexedSprite> hill_seasonal_sprites[2];

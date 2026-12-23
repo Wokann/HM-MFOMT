@@ -117,7 +117,6 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     u8 harvested_count;
     u8 mistake_count;
     u8 target_score;
-    u8 unk_601[3];
     i32 score;
     u8 result_sprite_x;
     u8 action_active;
@@ -130,7 +129,6 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     bool succeeded;
     u8 instruction_fatigue_animation;
     u8 instruction_success_animation;
-    u8 unk_613;
     u32 sprite_variant;
     u32 instruction_portrait_index;
     u8 experience;

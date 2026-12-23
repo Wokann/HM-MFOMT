@@ -147,7 +147,6 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u16 wait_intervals[5];
     u16 chicken_phase_frames[5];
     u8 feed_action_frames;               /* +0x8FA */
-    u8 unk_8FB;               /* +0x8FB */
     u16 chicken_reentry_frames[5];
     u8 counters[5];           /* +0x906, counts up to 0x3C */
     u8 seconds_remaining;
@@ -155,7 +154,6 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 feeds_counted;
     u8 feeding_mistakes;
     u8 target_score;
-    u8 unk_90F;
     i32 score;
     u8 feed_action_ready;               /* +0x914 */
     bool needs_wait_interval[5];
@@ -166,7 +164,6 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 show_score_summary;
     u8 show_result_sprite;
     bool succeeded;
-    u8 unk_92D[0x930 - 0x92D];
     u32 sprite_variant;
     u32 instruction_portrait_index;
     u8 experience;

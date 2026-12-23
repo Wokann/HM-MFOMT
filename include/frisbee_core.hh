@@ -159,7 +159,6 @@ struct FrisbeeCore : HardwareContext {
     u8 background_animation_tick;
     // Loaded by the background initializer and copied to BG screen block30.
     u16 background_tilemap[20][32];
-    u8 unk_225A[2];
     u32 round_banner;
     u32 loaded_round_banner;
     i16 dog_gauge_limit;
@@ -199,13 +198,11 @@ struct FrisbeeCore : HardwareContext {
     u8 visible_distance_flags;
     u8 distance_flash_mask;
     u8 distance_flash_timer;
-    u8 unk_22CF;
     i32 power_gauge_velocity;
     i32 power_gauge_acceleration;
     i16 power_gauge_cursor_y;
     i16 previous_power_gauge_cursor_y;
     u8 power_gauge_endpoint_y;
-    u8 unk_22DD;
     i16 power_gauge_sweep_count;
     FrisbeeContestMarker contest_markers[16];
     u8 throw_animation_groups;
@@ -214,13 +211,11 @@ struct FrisbeeCore : HardwareContext {
     bool contest;
     u8 round_throw_count;
     u8 daily_throw_count;
-    u8 unk_2327;
     i16 round_phase;
     i16 round_action_phase;
     i16 dialogue_phase;
     i16 dialogue_choice;
     u16 course_scroll_x;
-    u8 unk_2332[2];
     u32 interface_sprite_tile_offsets[FRISBEE_INTERFACE_GROUP_COUNT];
     FrisbeeTextVariables text_variables;
 };
