@@ -3037,14 +3037,14 @@ void GameSceneWorld::RecoverWorldEntitiesForNewDay()
             case ENTITY_BARN_ANIMAL_SLOT_15:
             case ENTITY_BARN_ANIMAL_SLOT_16:
             case ENTITY_BASKET:
-            case COOP_EGG_ENTITY_SLOT_1:
-            case COOP_EGG_ENTITY_SLOT_2:
-            case COOP_EGG_ENTITY_SLOT_3:
-            case COOP_EGG_ENTITY_SLOT_4:
-            case COOP_EGG_ENTITY_SLOT_5:
-            case COOP_EGG_ENTITY_SLOT_6:
-            case COOP_EGG_ENTITY_SLOT_7:
-            case COOP_EGG_ENTITY_SLOT_8:
+            case ENTITY_COOP_EGG_SLOT_1:
+            case ENTITY_COOP_EGG_SLOT_2:
+            case ENTITY_COOP_EGG_SLOT_3:
+            case ENTITY_COOP_EGG_SLOT_4:
+            case ENTITY_COOP_EGG_SLOT_5:
+            case ENTITY_COOP_EGG_SLOT_6:
+            case ENTITY_COOP_EGG_SLOT_7:
+            case ENTITY_COOP_EGG_SLOT_8:
             {
                 u32 entity_map = entity->location_map;
                 if (entity_map == MAP_NONE)
@@ -3130,18 +3130,18 @@ void GameSceneWorld::RecoverWorldEntitiesForNewDay()
                     }
                 }
                 break;
-            case COOP_EGG_ENTITY_SLOT_1:
-            case COOP_EGG_ENTITY_SLOT_2:
-            case COOP_EGG_ENTITY_SLOT_3:
-            case COOP_EGG_ENTITY_SLOT_4:
-            case COOP_EGG_ENTITY_SLOT_5:
-            case COOP_EGG_ENTITY_SLOT_6:
-            case COOP_EGG_ENTITY_SLOT_7:
-            case COOP_EGG_ENTITY_SLOT_8:
+            case ENTITY_COOP_EGG_SLOT_1:
+            case ENTITY_COOP_EGG_SLOT_2:
+            case ENTITY_COOP_EGG_SLOT_3:
+            case ENTITY_COOP_EGG_SLOT_4:
+            case ENTITY_COOP_EGG_SLOT_5:
+            case ENTITY_COOP_EGG_SLOT_6:
+            case ENTITY_COOP_EGG_SLOT_7:
+            case ENTITY_COOP_EGG_SLOT_8:
                 if (entity)
                 {
                     RemoveEntity(slot_id);
-                    save->farm.coop.RemoveEgg(slot_id - COOP_EGG_ENTITY_SLOT_1);
+                    save->farm.coop.RemoveEgg(slot_id - ENTITY_COOP_EGG_SLOT_1);
                 }
                 break;
             case ENTITY_BARN_ANIMAL_SLOT_1:
@@ -3249,14 +3249,14 @@ EC void RepositionBlockedFarmHouseEntities(GameSceneWorld & world)
         case ENTITY_ANIMAL_CHICKEN_SLOT_8:
         case ENTITY_BASKET:
         case ENTITY_BALL:
-        case COOP_EGG_ENTITY_SLOT_1:
-        case COOP_EGG_ENTITY_SLOT_2:
-        case COOP_EGG_ENTITY_SLOT_3:
-        case COOP_EGG_ENTITY_SLOT_4:
-        case COOP_EGG_ENTITY_SLOT_5:
-        case COOP_EGG_ENTITY_SLOT_6:
-        case COOP_EGG_ENTITY_SLOT_7:
-        case COOP_EGG_ENTITY_SLOT_8:
+        case ENTITY_COOP_EGG_SLOT_1:
+        case ENTITY_COOP_EGG_SLOT_2:
+        case ENTITY_COOP_EGG_SLOT_3:
+        case ENTITY_COOP_EGG_SLOT_4:
+        case ENTITY_COOP_EGG_SLOT_5:
+        case ENTITY_COOP_EGG_SLOT_6:
+        case ENTITY_COOP_EGG_SLOT_7:
+        case ENTITY_COOP_EGG_SLOT_8:
             if (entity->GetMap() == MAP_FARMHOUSE) {
                 Box bounds = entity->GetBox();
                 if (IsMapTerrainBoxBlocked(terrain, bounds))
@@ -3287,17 +3287,17 @@ EC void RepositionBlockedFarmHouseEntities(GameSceneWorld & world)
                 entity->SetLocation(MAP_FARMHOUSE, position.x, position.y);
             }
             break;
-        case COOP_EGG_ENTITY_SLOT_1:
-        case COOP_EGG_ENTITY_SLOT_2:
-        case COOP_EGG_ENTITY_SLOT_3:
-        case COOP_EGG_ENTITY_SLOT_4:
-        case COOP_EGG_ENTITY_SLOT_5:
-        case COOP_EGG_ENTITY_SLOT_6:
-        case COOP_EGG_ENTITY_SLOT_7:
-        case COOP_EGG_ENTITY_SLOT_8:
+        case ENTITY_COOP_EGG_SLOT_1:
+        case ENTITY_COOP_EGG_SLOT_2:
+        case ENTITY_COOP_EGG_SLOT_3:
+        case ENTITY_COOP_EGG_SLOT_4:
+        case ENTITY_COOP_EGG_SLOT_5:
+        case ENTITY_COOP_EGG_SLOT_6:
+        case ENTITY_COOP_EGG_SLOT_7:
+        case ENTITY_COOP_EGG_SLOT_8:
             if (entity != nullptr) {
                 world.RemoveEntity(entity_id);
-                world.save->farm.coop.RemoveEgg(entity_id - COOP_EGG_ENTITY_SLOT_1);
+                world.save->farm.coop.RemoveEgg(entity_id - ENTITY_COOP_EGG_SLOT_1);
             }
             break;
         }
@@ -3347,7 +3347,7 @@ extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world)
 struct WorldClockEntityList
 {
     u32 count;
-    AEntity * entities[100];
+    AEntity * entities[WORLD_ENTITY_SLOT_COUNT];
 };
 
 static inline void AppendClockCatchupEntity(WorldClockEntityList * list, AEntity * entity)

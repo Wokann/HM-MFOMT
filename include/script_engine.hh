@@ -26,8 +26,6 @@ enum MoonViewingCandidateIndex
     MOON_VIEWING_CANDIDATE_COUNT,
 };
 
-enum { MOON_VIEWING_NO_PARTNER_ENTITY = 100 };
-
 #pragma interface "script_engine.hh"
 
 struct ScriptEngine : public AScriptEngine

@@ -36,6 +36,7 @@
 #include <string.h>
 #include "game_scene.hh"
 #include "game_scene_state.hh"
+#include "world_runtime.hh"
 #include "game_scene_actions.hh"
 #include "game_scene_script_queue.hh"
 #include "farmer.hh"
@@ -305,11 +306,10 @@ extern "C" Vec2 GetTerrainEscapeOffset(MapTerrainView const & map, Box const & b
 {
     bool probe_result = IsMapTerrainBoxBlocked(map, box);
     if (probe_result) {
-        enum { TILE_PIXELS = 8 };
-        i32 const up = ~((box.y2 - 1) & (TILE_PIXELS - 1));
-        i32 const down = TILE_PIXELS - (box.y1 & (TILE_PIXELS - 1));
-        i32 const left = ~((box.x2 - 1) & (TILE_PIXELS - 1));
-        i32 const right = TILE_PIXELS - (box.x1 & (TILE_PIXELS - 1));
+        i32 const up = ~((box.y2 - 1) & (PLAYER_TERRAIN_TILE_PIXELS - 1));
+        i32 const down = PLAYER_TERRAIN_TILE_PIXELS - (box.y1 & (PLAYER_TERRAIN_TILE_PIXELS - 1));
+        i32 const left = ~((box.x2 - 1) & (PLAYER_TERRAIN_TILE_PIXELS - 1));
+        i32 const right = PLAYER_TERRAIN_TILE_PIXELS - (box.x1 & (PLAYER_TERRAIN_TILE_PIXELS - 1));
 
         if (!IsMapTerrainBoxBlocked(map, box.Moved(0, up)))
             return Vec2(0, up);
@@ -335,8 +335,6 @@ extern "C" Vec2 GetTerrainEscapeOffset(MapTerrainView const & map, Box const & b
 
 extern "C" void PlayerActorConstructionHook(PlayerActor * self);
 
-enum { NO_SELECTED_ANIMAL = 100 };
-
 PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
     : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
       action_state(PLAYER_ACTION_IDLE), action_timer(0), movement_mode(PLAYER_MOVE_STILL), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
@@ -345,7 +343,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
       tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
       show_held_graphic(1), empty_handed_idle_frames(0), presented_item_kind(HELD_ITEM_KIND_NONE),
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
-      selected_animal_entity_id(NO_SELECTED_ANIMAL), animal_push_timeout(0), animal_push_duration(0),
+      selected_animal_entity_id(WORLD_ENTITY_SLOT_COUNT), animal_push_timeout(0), animal_push_duration(0),
       action_active(0), can_open_menu(0),
       update_suspended(false), condition_action(0), footstep_frames(0), item_landing_input_delay(0),
       use_outfit_palette(1)
@@ -468,10 +466,8 @@ static inline void MoveTerrainProbeBoxY(Box & box, i32 step)
 extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player);
 
 struct PlayerStepCorners {
-    enum { CAPACITY = 4 };
-
     u32 count;
-    u8 storage[CAPACITY * sizeof(Vec2)] ALIGN(__alignof__(Vec2));
+    u8 storage[PLAYER_STEP_CORNER_COUNT * sizeof(Vec2)] ALIGN(__alignof__(Vec2));
 
     Vec2 * Begin()
     {
@@ -485,7 +481,7 @@ struct PlayerStepCorners {
 
     void Append(Vec2 const & corner)
     {
-        if (count < CAPACITY) {
+        if (count < PLAYER_STEP_CORNER_COUNT) {
             Vec2 * slot = End();
             std::construct(slot, corner);
             ++count;
@@ -498,7 +494,7 @@ struct PlayerUpdateFrame {
     MapTerrainView terrain_result;
     Box returned_box;
     Box bounds;
-    u8 corner_inputs[8][sizeof(Vec2)] ALIGN(__alignof__(Vec2));
+    u8 corner_inputs[PLAYER_STEP_CORNER_COUNT * 2][sizeof(Vec2)] ALIGN(__alignof__(Vec2));
     GameSceneScriptRequest request;
 
     explicit PlayerUpdateFrame(PlayerActor const & player)
@@ -764,8 +760,6 @@ static inline void SetTerrainSlideBox(i32 x1, i32 y1, i32 x2, i32 y2,
 
 extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction, i32 distance)
 {
-    enum { MaxSlideProbe = 8, MaxSlideBeforeJump = 3 };
-
     i32 clipped;
     // Keep the probe boxes in the original Thumb stack order.
     Box leading_probe;
@@ -873,9 +867,9 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
         switch (direction) {
         case FACING_DOWN:
         case FACING_UP: {
-            u32 across_left = player->FindUnblockedTerrainStepX(*map, leading_probe, -1, MaxSlideProbe);
+            u32 across_left = player->FindUnblockedTerrainStepX(*map, leading_probe, -1, PLAYER_SLIDE_PROBE_PIXELS);
             slide_distance = across_left;
-            if (across_left <= MaxSlideProbe) {
+            if (across_left <= PLAYER_SLIDE_PROBE_PIXELS) {
                 i32 left_offset = -static_cast<i32>(across_left);
                 // Keep the collision-box source and offsets in the original registers.
                 THUMB_REGISTER_SCOPE(2, {
@@ -888,9 +882,9 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
                     break;
                 }
             }
-            u32 across_right = player->FindUnblockedTerrainStepX(*map, leading_probe, 1, MaxSlideProbe);
+            u32 across_right = player->FindUnblockedTerrainStepX(*map, leading_probe, 1, PLAYER_SLIDE_PROBE_PIXELS);
             slide_distance = across_right;
-            if (across_right <= MaxSlideProbe) {
+            if (across_right <= PLAYER_SLIDE_PROBE_PIXELS) {
                 Box const & source = bounds;
                 SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
                     slide_distance, 0, right_probe);
@@ -901,9 +895,9 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
         }
         case FACING_LEFT:
         case FACING_RIGHT: {
-            u32 across_up = player->FindUnblockedTerrainStepY(*map, leading_probe, -1, MaxSlideProbe);
+            u32 across_up = player->FindUnblockedTerrainStepY(*map, leading_probe, -1, PLAYER_SLIDE_PROBE_PIXELS);
             slide_distance = across_up;
-            if (across_up <= MaxSlideProbe) {
+            if (across_up <= PLAYER_SLIDE_PROBE_PIXELS) {
                 i32 up_offset = -static_cast<i32>(across_up);
                 Box const & source = bounds;
                 SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
@@ -913,9 +907,9 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
                     break;
                 }
             }
-            u32 across_down = player->FindUnblockedTerrainStepY(*map, leading_probe, 1, MaxSlideProbe);
+            u32 across_down = player->FindUnblockedTerrainStepY(*map, leading_probe, 1, PLAYER_SLIDE_PROBE_PIXELS);
             slide_distance = across_down;
-            if (across_down <= MaxSlideProbe) {
+            if (across_down <= PLAYER_SLIDE_PROBE_PIXELS) {
                 Box const & source = bounds;
                 SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
                     0, slide_distance, lower_probe);
@@ -925,7 +919,7 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
             break;
         }
         }
-        if ((slide_direction == direction || slide_distance > MaxSlideBeforeJump) &&
+        if ((slide_direction == direction || slide_distance > PLAYER_MAX_SLIDE_BEFORE_JUMP) &&
             map_id == MAP_FARM && player->movement_mode == PLAYER_MOVE_RUN &&
             CanPlayerLeapFromFarmField(player, *map, direction, bounds)) {
             GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
@@ -2046,14 +2040,6 @@ void PlayerActor::HideHeldGraphic()
     held_graphic.state = 0;
 }
 
-enum HeldItemPlacement
-{
-    HELD_ITEM_PLACEMENT_THROW,
-    HELD_ITEM_PLACEMENT_SET_DOWN,
-    HELD_ITEM_PLACEMENT_KEEP_HELD,
-    HELD_ITEM_PLACEMENT_THROW_DOG_BALL,
-};
-
 extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
 {
     HeldItem const * held_item = &player->farmer->held_item;
@@ -2216,7 +2202,7 @@ void PlayerActor::SelectNearestAnimal(AnimalInteractionPredicate predicate)
     i32 y = y_q16 >> 16;
     Box bounds_value = ActorBounds(GetActorInteractionBounds(*this, facing));
     Box & bounds = bounds_value;
-    u32 nearest = NO_SELECTED_ANIMAL;
+    u32 nearest = WORLD_ENTITY_SLOT_COUNT;
     i32 nearest_distance = 0;
     for (u32 id = ENTITY_FARM_DOG; id <= ENTITY_BARN_ANIMAL_SLOT_16; ++id) {
         u32 candidate_id = id;
@@ -2225,7 +2211,7 @@ void PlayerActor::SelectNearestAnimal(AnimalInteractionPredicate predicate)
             && bounds.Overlaps(animal->GetBox())
             && (predicate == nullptr || (animal->*predicate)())) {
             i32 distance = SquaredPixelDistance(*animal, x, y);
-            if (nearest == NO_SELECTED_ANIMAL || nearest_distance > distance) {
+            if (nearest == WORLD_ENTITY_SLOT_COUNT || nearest_distance > distance) {
                 nearest = candidate_id;
                 nearest_distance = distance;
             }
@@ -3267,7 +3253,6 @@ void PlayerActor::InitializeToolCharge()
 
 extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
 {
-    enum { MaxPushFrames = 90, PushTimeout = 8 };
     GameObject * world;
     u32 map_id, can_push, facing, push_duration, slot_count;
     u32 const * collision_slots;
@@ -3284,7 +3269,7 @@ extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
                 if (animal)
                     animal->StopBeingPushed();
             }
-        } else if (player->animal_push_duration < MaxPushFrames) {
+        } else if (player->animal_push_duration < PLAYER_ANIMAL_PUSH_MAX_FRAMES) {
             player->animal_push_duration++;
         }
     } else if (player->animal_push_duration) {
@@ -3323,7 +3308,7 @@ extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
                     player->y_speed_q16 = 0;
                     if (can_push && IsAnimalEntitySlot(slot)) {
                         static_cast<AnimalActor *>(nearby[0])->RespondToPush(facing, push_duration);
-                        player->animal_push_timeout = PushTimeout;
+                        player->animal_push_timeout = PLAYER_ANIMAL_PUSH_TIMEOUT;
                     }
                 }
             }
@@ -3410,8 +3395,6 @@ u32 PlayerActor::SelectActionAnimation()
     return SelectPlayerActionAnimation(*this);
 }
 
-enum { InteractionDistance = 16 };
-
 static inline FieldRenderTileAttributes const * FindInteractionTile(
     MapTerrainView const & terrain, u32 x, u32 y)
 {
@@ -3444,16 +3427,16 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
         Location target = player->AEntity::GetLocation();
         switch (player->facing) {
         case FACING_UP:
-            target.y -= InteractionDistance;
+            target.y -= PLAYER_INTERACTION_DISTANCE;
             break;
         case FACING_DOWN:
-            target.y += InteractionDistance;
+            target.y += PLAYER_INTERACTION_DISTANCE;
             break;
         case FACING_LEFT:
-            target.x -= InteractionDistance;
+            target.x -= PLAYER_INTERACTION_DISTANCE;
             break;
         case FACING_RIGHT:
-            target.x += InteractionDistance;
+            target.x += PLAYER_INTERACTION_DISTANCE;
             break;
         }
 
@@ -3870,12 +3853,6 @@ static inline void RemovePickedUpAnimal(GameObject & world, u32 slot)
 
 extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInputState * input)
 {
-    enum {
-        FirstEggSlot = 76,
-        LastEggSlot = FirstEggSlot + Coop::MAX_CAPACITY - 1,
-        NoOverlappingEntity = 100,
-        MountingFrames = 24,
-    };
     Location origin;
 
     // Reserve a reusable stack slot for mutually exclusive terrain and pickup temporaries.
@@ -3985,9 +3962,9 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                     break;
                 }
                 i32 player_x = player->x_q16;
-                player->mounting_velocity_x_q16 = (horse_x - player_x) / MountingFrames;
+                player->mounting_velocity_x_q16 = (horse_x - player_x) / PLAYER_HORSE_MOUNT_FRAMES;
                 i32 player_y = player->y_q16;
-                player->mounting_velocity_y_q16 = (horse_y - player_y) / MountingFrames;
+                player->mounting_velocity_y_q16 = (horse_y - player_y) / PLAYER_HORSE_MOUNT_FRAMES;
                 player->x_speed_q16 = player->mounting_velocity_x_q16;
                 player->y_speed_q16 = player->mounting_velocity_y_q16;
                 handled = 1;
@@ -4087,18 +4064,18 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         break;
     }
 
-    case FirstEggSlot:
-    case FirstEggSlot + 1:
-    case FirstEggSlot + 2:
-    case FirstEggSlot + 3:
-    case FirstEggSlot + 4:
-    case FirstEggSlot + 5:
-    case FirstEggSlot + 6:
-    case LastEggSlot:
+    case ENTITY_COOP_EGG_SLOT_1:
+    case ENTITY_COOP_EGG_SLOT_2:
+    case ENTITY_COOP_EGG_SLOT_3:
+    case ENTITY_COOP_EGG_SLOT_4:
+    case ENTITY_COOP_EGG_SLOT_5:
+    case ENTITY_COOP_EGG_SLOT_6:
+    case ENTITY_COOP_EGG_SLOT_7:
+    case ENTITY_COOP_EGG_SLOT_8:
     {
         if (!IsHeldItemEmpty(&player->farmer->held_item))
             break;
-        u32 egg_slot = slot - FirstEggSlot;
+        u32 egg_slot = slot - ENTITY_COOP_EGG_SLOT_1;
         Coop::Egg const * egg = player->save_image->farm.coop.GetEgg(egg_slot);
         if (egg == nullptr)
             break;
@@ -4129,7 +4106,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         return;
     }
 
-    case NoOverlappingEntity:
+    case WORLD_ENTITY_SLOT_COUNT:
         break;
     default:
     {
@@ -4161,16 +4138,16 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         goto tile_ready;
 
 tile_up:
-        point.y -= InteractionDistance;
+        point.y -= PLAYER_INTERACTION_DISTANCE;
         goto tile_ready;
 tile_down:
-        point.y += InteractionDistance;
+        point.y += PLAYER_INTERACTION_DISTANCE;
         goto tile_ready;
 tile_left:
-        point.x -= InteractionDistance;
+        point.x -= PLAYER_INTERACTION_DISTANCE;
         goto tile_ready;
 tile_right:
-        point.x += InteractionDistance;
+        point.x += PLAYER_INTERACTION_DISTANCE;
 tile_ready:
         u32 map_id = player->location_map;
         GameObject * current_world = GetGameWorld(*player);
@@ -4252,16 +4229,16 @@ tile_ready:
         i32 y = player->y_q16 >> 16;
         switch (player->facing) {
         case FACING_UP:
-            y -= InteractionDistance;
+            y -= PLAYER_INTERACTION_DISTANCE;
             break;
         case FACING_DOWN:
-            y += InteractionDistance;
+            y += PLAYER_INTERACTION_DISTANCE;
             break;
         case FACING_LEFT:
-            x -= InteractionDistance;
+            x -= PLAYER_INTERACTION_DISTANCE;
             break;
         case FACING_RIGHT:
-            x += InteractionDistance;
+            x += PLAYER_INTERACTION_DISTANCE;
             break;
         }
         PrimaryActionFieldPickup pickup;
@@ -4887,25 +4864,24 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         }
         ::ClearHeldItem(&this->farmer->held_item);
-        if (this->presented_item_kind == 1 && this->presented_item_id == 0x35)
+        if (this->presented_item_kind == HELD_ITEM_KIND_ARTICLE && this->presented_item_id == ITEM_ARTICLE_BALL)
             this->farmer->ClearDogBallOwnership();
         this->HideHeldGraphic();
-        enum { DROP_DISTANCE = 20 };
         i32 front_x = x_q16 >> 16;
         i32 front_y = y_q16 >> 16;
         u8 dir = facing;
         switch (dir) {
         case FACING_DOWN:
-            front_y += DROP_DISTANCE;
+            front_y += PLAYER_ITEM_DROP_DISTANCE;
             break;
         case FACING_UP:
-            front_y -= DROP_DISTANCE;
+            front_y -= PLAYER_ITEM_DROP_DISTANCE;
             break;
         case FACING_LEFT:
-            front_x -= DROP_DISTANCE;
+            front_x -= PLAYER_ITEM_DROP_DISTANCE;
             break;
         case FACING_RIGHT:
-            front_x += DROP_DISTANCE;
+            front_x += PLAYER_ITEM_DROP_DISTANCE;
             break;
         }
         Location target(this->location_map, front_x, front_y);
@@ -5659,16 +5635,8 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (this->IsAnimationCountdownZero())
             this->action_state = PLAYER_ACTION_IDLE;
         break;
-    // Evaluate the countdown locally in these action cases to preserve the Thumb spill order.
-#define PLAYER_ANIMATION_FINISHED() \
-    ({ \
-        bool finished = false; \
-        if (this->animation_countdown == 0) \
-            finished = true; \
-        finished; \
-    })
     case PLAYER_ACTION_REFILL_WATERING_CAN:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             this->action_state = PLAYER_ACTION_IDLE;
             {
                 u32 capacity = this->GetMaxWateringCanCapacity();
@@ -5712,7 +5680,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         break;
     case PLAYER_ACTION_WHISTLE: {
-        if (!PLAYER_ANIMATION_FINISHED())
+        if (!PLAYER_ANIMATION_FINISHED(this))
             break;
         GameObject * game = GetGameWorld(*this);
         Location position = this->GetLocation();
@@ -5735,28 +5703,28 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     }
     case PLAYER_ACTION_STORE_ITEM:
-        if (PLAYER_ANIMATION_FINISHED())
+        if (PLAYER_ANIMATION_FINISHED(this))
             this->action_state = PLAYER_ACTION_RUCKSACK;
         break;
     case PLAYER_ACTION_CYCLE_PUT_AWAY:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             this->RefreshHeldItemGraphic();
             this->action_state = PLAYER_ACTION_CYCLE_TAKE_OUT;
             FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
         }
         break;
     case PLAYER_ACTION_CYCLE_TAKE_OUT:
-        if (PLAYER_ANIMATION_FINISHED())
+        if (PLAYER_ANIMATION_FINISHED(this))
             this->action_state = PLAYER_ACTION_RUCKSACK;
         break;
     case PLAYER_ACTION_START_EMOTE:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             this->action_state = PLAYER_ACTION_EMOTE;
             ::StartActorSpriteEffect(*this, 8, 1);
         }
         break;
     case PLAYER_ACTION_MOUNT_HORSE: {
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             HorseActor * horse = static_cast<HorseActor *>(
                 GetGameWorld(*this)->GetEntity(ENTITY_FARM_HORSE));
             this->x_q16 = horse->x_q16;
@@ -5774,7 +5742,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     }
     case PLAYER_ACTION_DISMOUNT_HORSE:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             HorseActor * horse = static_cast<HorseActor *>(
                 GetGameWorld(*this)->GetEntity(ENTITY_FARM_HORSE));
             horse->EndRiding();
@@ -5782,7 +5750,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         break;
     case PLAYER_ACTION_PICK_UP:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             i32 center;
             this->action_state = (center = 0);
             this->held_graphic.SetPosition(center, center, 0x150000);
@@ -5792,7 +5760,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     case PLAYER_ACTION_EAT:
     case PLAYER_ACTION_DRINK:
     case PLAYER_ACTION_END_EMOTE:
-        if (PLAYER_ANIMATION_FINISHED())
+        if (PLAYER_ANIMATION_FINISHED(this))
             this->action_state = PLAYER_ACTION_IDLE;
         break;
     case PLAYER_CONDITION_STAMINA_HALF:
@@ -5801,11 +5769,11 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     case PLAYER_CONDITION_STAMINA_EMPTY:
     case PLAYER_CONDITION_FATIGUE_HALF:
     case PLAYER_CONDITION_FATIGUE_HIGH:
-        if (PLAYER_ANIMATION_FINISHED())
+        if (PLAYER_ANIMATION_FINISHED(this))
             this->RestoreAfterScriptedAnimation();
         break;
     case PLAYER_CONDITION_FATIGUE_MAX:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             i32 event_context = 0;
             this->action_state = PLAYER_ACTION_WAIT_FOR_RECOVERY;
             {
@@ -5818,7 +5786,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         break;
     case PLAYER_ACTION_JUMP_ON_HORSE: {
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             u32 stopped = PLAYER_MOVE_STILL;
             this->action_state = PLAYER_ACTION_RIDE_HORSE;
             this->movement_mode = stopped;
@@ -5832,7 +5800,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     }
     case PLAYER_ACTION_JUMP: {
         i32 next;
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             this->action_state = PLAYER_ACTION_IDLE;
             this->movement_mode = PLAYER_MOVE_STILL;
             FinishPlayerJumpMotion(this);
@@ -5887,7 +5855,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     }
     case PLAYER_ACTION_EMPTY_BASKET:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             this->RefreshHeldItemGraphic();
             this->action_state = PLAYER_ACTION_IDLE;
         }
@@ -5907,7 +5875,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         break;
     case PLAYER_ACTION_RECEIVE_MONEY:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             this->action_state = PLAYER_ACTION_SHOW_MONEY;
             this->action_timer = 30;
         }
@@ -5921,11 +5889,11 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         break;
     case PLAYER_ACTION_STORE_MONEY:
-        if (PLAYER_ANIMATION_FINISHED())
+        if (PLAYER_ANIMATION_FINISHED(this))
             this->action_state = PLAYER_ACTION_IDLE;
         break;
     case PLAYER_ACTION_RAISE_FOOD:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             this->action_state = PLAYER_ACTION_HOLD_FOOD;
             this->action_timer = 30;
         }
@@ -5938,7 +5906,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         break;
     case PLAYER_ACTION_RAISE_DRINK:
-        if (PLAYER_ANIMATION_FINISHED()) {
+        if (PLAYER_ANIMATION_FINISHED(this)) {
             this->action_state = PLAYER_ACTION_HOLD_DRINK;
             this->action_timer = 30;
         }
@@ -5978,7 +5946,6 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         this->action_state = PLAYER_ACTION_IDLE;
         break;
     }
-#undef PLAYER_ANIMATION_FINISHED
     case PLAYER_ACTION_WAIT_FOR_RECOVERY:
         stopped = 0;
         break;

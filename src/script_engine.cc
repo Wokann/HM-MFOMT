@@ -20,6 +20,7 @@
 #include "game_scene_controller.hh"
 #include "game_scene.hh"
 #include "game_scene_state.hh"
+#include "world_runtime.hh"
 #include "game_state_types.hh"
 #include <string.h>
 #include "thomas_stocking.hh"
@@ -1676,7 +1677,7 @@ int ScriptEngine::OnCall(int id)
     }
     case ScriptCall::SelectMoonViewingPartnerAlias:
     case ScriptCall::SelectMoonViewingPartner: {
-        u32 partner = MOON_VIEWING_NO_PARTNER_ENTITY;
+        u32 partner = WORLD_ENTITY_SLOT_COUNT;
         if (engine->save->npcs.GetSpouseCharacterId() == 0) {
             u16 love[MOON_VIEWING_CANDIDATE_COUNT];
             if (engine->save->npcs.kai.GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_4)
@@ -1727,7 +1728,7 @@ int ScriptEngine::OnCall(int id)
             case ENTITY_CLIFF: partner = ENTITY_CLIFF; break;
             }
         }
-        if (partner == MOON_VIEWING_NO_PARTNER_ENTITY)
+        if (partner == WORLD_ENTITY_SLOT_COUNT)
             partner = ENTITY_RICK;
         switch (partner) {
         case ENTITY_RICK:

@@ -406,7 +406,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
         world->GetEntity(chicken_id);
         ++chicken_id;
     } while (chicken_id <= ENTITY_ANIMAL_CHICKEN_SLOT_8);
-    u32 egg_id = COOP_EGG_ENTITY_SLOT_1;
+    u32 egg_id = ENTITY_COOP_EGG_SLOT_1;
     do
     {
         AEntity const * egg = world->GetEntity(egg_id);
@@ -422,7 +422,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                 HarvestSpriteWorkTarget & candidate =
                     *new (InPlace, candidate_storage) HarvestSpriteWorkTarget;
                 candidate.kind = HARVEST_SPRITE_TARGET_EGG;
-                candidate.x_or_index = static_cast<u8>(egg_id - COOP_EGG_ENTITY_SLOT_1);
+                candidate.x_or_index = static_cast<u8>(egg_id - ENTITY_COOP_EGG_SLOT_1);
                 if (!HasHarvestSpriteWorkTarget(reservations, candidate))
                 {
                     result = candidate;
@@ -431,7 +431,7 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
             }
         }
         ++egg_id;
-    } while (egg_id <= COOP_EGG_ENTITY_SLOT_8);
+    } while (egg_id <= ENTITY_COOP_EGG_SLOT_8);
     return result;
 }
 
@@ -694,7 +694,7 @@ extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const
     }
     case HARVEST_SPRITE_TARGET_EGG:
     {
-        u32 const entity_id = target->x_or_index + COOP_EGG_ENTITY_SLOT_1;
+        u32 const entity_id = target->x_or_index + ENTITY_COOP_EGG_SLOT_1;
         return world->GetEntity(entity_id) != nullptr;
     }
     }
@@ -723,7 +723,7 @@ extern "C" u32 GetHarvestSpriteWorkTargetMap(HarvestSpriteWorkTarget const * tar
         break;
     case HARVEST_SPRITE_TARGET_EGG:
         entity_id = target->x_or_index;
-        entity_id += COOP_EGG_ENTITY_SLOT_1;
+        entity_id += ENTITY_COOP_EGG_SLOT_1;
         break;
     default:
     case HARVEST_SPRITE_TARGET_NONE:
@@ -766,7 +766,7 @@ extern "C" Vec2 GetHarvestSpriteWorkTargetPosition(
         return GetHarvestSpriteTargetEntityPosition(world,
             ENTITY_ANIMAL_CHICKEN_SLOT_1 + target->x_or_index);
     case HARVEST_SPRITE_TARGET_EGG:
-        return GetHarvestSpriteTargetEntityPosition(world, COOP_EGG_ENTITY_SLOT_1 + target->x_or_index);
+        return GetHarvestSpriteTargetEntityPosition(world, ENTITY_COOP_EGG_SLOT_1 + target->x_or_index);
     }
 }
 
@@ -1385,7 +1385,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
             break;
         }
         case HARVEST_SPRITE_TARGET_EGG: {
-            u32 entity_id = target.x_or_index + COOP_EGG_ENTITY_SLOT_1;
+            u32 entity_id = target.x_or_index + ENTITY_COOP_EGG_SLOT_1;
             Coop::Egg const * egg = static_cast<Coop const &>(state->farm->coop).GetEgg(target.x_or_index);
             if (egg == nullptr)
                 goto failure;

@@ -11,6 +11,9 @@
 #include "smart_ptr.hh"
 
 
+// Entity lookups return the slot count when there is no match.
+enum { WORLD_ENTITY_SLOT_COUNT = 100 };
+
 struct AEntity;
 struct GameObject;
 struct GameSceneWorld;
@@ -155,7 +158,7 @@ struct WorldItemLandingGraphic {
 // Destruction releases entities first, then the owned members in reverse order.
 struct GameSceneWorldData {
     GameSceneWorldMapOwner map;
-    AEntity * entities[100];
+    AEntity * entities[WORLD_ENTITY_SLOT_COUNT];
     u32 entity_draw_cursor;
     GameScenePaletteCache palette_cache;
     IndexedResourceArchive actor_archive;

@@ -20,6 +20,34 @@ struct MapTerrainView;
 struct AnimalActor;
 typedef bool (AnimalActor::*AnimalInteractionPredicate)() const;
 
+enum {
+    PLAYER_STEP_CORNER_COUNT = 4,
+    PLAYER_TERRAIN_TILE_PIXELS = 8,
+    PLAYER_SLIDE_PROBE_PIXELS = 8,
+    PLAYER_MAX_SLIDE_BEFORE_JUMP = 3,
+    PLAYER_ANIMAL_PUSH_MAX_FRAMES = 90,
+    PLAYER_ANIMAL_PUSH_TIMEOUT = 8,
+    PLAYER_HORSE_MOUNT_FRAMES = 24,
+    PLAYER_INTERACTION_DISTANCE = 16,
+    PLAYER_ITEM_DROP_DISTANCE = 20,
+};
+
+// Keep the countdown test local to the action to preserve Thumb spill order.
+#define PLAYER_ANIMATION_FINISHED(actor) \
+    ({ \
+        bool finished = false; \
+        if ((actor)->animation_countdown == 0) \
+            finished = true; \
+        finished; \
+    })
+
+enum HeldItemPlacement {
+    HELD_ITEM_PLACEMENT_THROW,
+    HELD_ITEM_PLACEMENT_SET_DOWN,
+    HELD_ITEM_PLACEMENT_KEEP_HELD,
+    HELD_ITEM_PLACEMENT_THROW_DOG_BALL,
+};
+
 enum PlayerMovementMode {
     PLAYER_MOVE_STILL = 0,
     PLAYER_MOVE_WALK = 1,
