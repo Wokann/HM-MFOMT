@@ -7,26 +7,24 @@ FieldItemState::FieldItemState() {}
 
 void FieldItemState::Reset()
 {
-    for (int i = 0; i <= 6; ++i)
+    for (int i = 0; i < AVAILABILITY_BYTES; ++i)
         availability[i].bits = 0xFF;
 
-    const u32 largeStoneOrStumpResource = 6;
-    const u32 hugeStoneResource = 1;
-    resource_60 = largeStoneOrStumpResource;
-    resource_61 = largeStoneOrStumpResource;
-    resource_62 = largeStoneOrStumpResource;
-    resource_63 = largeStoneOrStumpResource;
-    resource_64 = largeStoneOrStumpResource;
-    resource_65 = largeStoneOrStumpResource;
-    resource_66 = largeStoneOrStumpResource;
-    resource_67 = largeStoneOrStumpResource;
-    resource_68 = largeStoneOrStumpResource;
-    resource_69 = largeStoneOrStumpResource;
-    resource_6A = largeStoneOrStumpResource;
-    resource_6B = largeStoneOrStumpResource;
-    resource_6C = largeStoneOrStumpResource;
-    resource_6D = hugeStoneResource;
-    resource_6E = hugeStoneResource;
+    shared_durability_00 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_01 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_02 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_03 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_04 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_05 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_06 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_07 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_08 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_09 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_10 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_11 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_12 = LARGE_STONE_OR_STUMP_DURABILITY;
+    shared_durability_13 = HUGE_STONE_DURABILITY;
+    shared_durability_14 = HUGE_STONE_DURABILITY;
 }
 
 RucksackItem FieldItemState::PickUp(u32 map, Box const & area, int season)
@@ -97,7 +95,7 @@ FieldItemInstance FieldItemState::GetRecord(u32 index) const
     switch (result.kind)
     {
     case FIELD_ITEM_LARGE_STONE:
-    case FIELD_ITEM_STUMP: result.obstacle_kind = FieldItemInstance::OBSTACLE_STUMP; break;
+    case FIELD_ITEM_STUMP: result.obstacle_kind = FieldItemInstance::OBSTACLE_LARGE_STONE_OR_STUMP; break;
     case FIELD_ITEM_HUGE_STONE: result.obstacle_kind = FieldItemInstance::OBSTACLE_HUGE_STONE; break;
     default: result.obstacle_kind = FieldItemInstance::OBSTACLE_DEFAULT; break;
     }
@@ -184,142 +182,142 @@ bool FieldItemState::IsAvailable(u32 index, int season) const
     return (availability[bit >> 3].bits >> (bit & 7)) & 1;
 }
 
-u32 FieldItemState::GetResourceValue(u32 index) const
+u32 FieldItemState::GetObstacleDurability(u32 index) const
 {
     u32 value = 0;
     if (index >= FIELD_ITEM_RECORD_SHARED_BEGIN)
     {
         switch (index)
         {
-        case FIELD_ITEM_SHARED_SLOT_00: value = resource_60; break;
-        case FIELD_ITEM_SHARED_SLOT_01: value = resource_61; break;
-        case FIELD_ITEM_SHARED_SLOT_02: value = resource_62; break;
-        case FIELD_ITEM_SHARED_SLOT_03: value = resource_63; break;
-        case FIELD_ITEM_SHARED_SLOT_04: value = resource_64; break;
-        case FIELD_ITEM_SHARED_SLOT_05: value = resource_65; break;
-        case FIELD_ITEM_SHARED_SLOT_06: value = resource_66; break;
-        case FIELD_ITEM_SHARED_SLOT_07: value = resource_67; break;
-        case FIELD_ITEM_SHARED_SLOT_08: value = resource_68; break;
-        case FIELD_ITEM_SHARED_SLOT_09: value = resource_69; break;
-        case FIELD_ITEM_SHARED_SLOT_10: value = resource_6A; break;
-        case FIELD_ITEM_SHARED_SLOT_11: value = resource_6B; break;
-        case FIELD_ITEM_SHARED_SLOT_12: value = resource_6C; break;
-        case FIELD_ITEM_SHARED_SLOT_13: value = resource_6D; break;
-        case FIELD_ITEM_SHARED_SLOT_14: value = resource_6E; break;
+        case FIELD_ITEM_SHARED_SLOT_00: value = shared_durability_00; break;
+        case FIELD_ITEM_SHARED_SLOT_01: value = shared_durability_01; break;
+        case FIELD_ITEM_SHARED_SLOT_02: value = shared_durability_02; break;
+        case FIELD_ITEM_SHARED_SLOT_03: value = shared_durability_03; break;
+        case FIELD_ITEM_SHARED_SLOT_04: value = shared_durability_04; break;
+        case FIELD_ITEM_SHARED_SLOT_05: value = shared_durability_05; break;
+        case FIELD_ITEM_SHARED_SLOT_06: value = shared_durability_06; break;
+        case FIELD_ITEM_SHARED_SLOT_07: value = shared_durability_07; break;
+        case FIELD_ITEM_SHARED_SLOT_08: value = shared_durability_08; break;
+        case FIELD_ITEM_SHARED_SLOT_09: value = shared_durability_09; break;
+        case FIELD_ITEM_SHARED_SLOT_10: value = shared_durability_10; break;
+        case FIELD_ITEM_SHARED_SLOT_11: value = shared_durability_11; break;
+        case FIELD_ITEM_SHARED_SLOT_12: value = shared_durability_12; break;
+        case FIELD_ITEM_SHARED_SLOT_13: value = shared_durability_13; break;
+        case FIELD_ITEM_SHARED_SLOT_14: value = shared_durability_14; break;
         }
     }
     return value;
 }
 
-void FieldItemState::DecreaseResourceValue(u32 index, i32 amount)
+void FieldItemState::ReduceObstacleDurability(u32 index, i32 amount)
 {
     if (index >= FIELD_ITEM_RECORD_SHARED_BEGIN)
     {
         switch (index)
         {
         case FIELD_ITEM_SHARED_SLOT_00: {
-            i32 value = resource_60 - amount;
+            i32 value = shared_durability_00 - amount;
             if (value < 0)
                 value = 0;
-            resource_60 = value;
+            shared_durability_00 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_01: {
-            i32 value = resource_61 - amount;
+            i32 value = shared_durability_01 - amount;
             if (value < 0)
                 value = 0;
-            resource_61 = value;
+            shared_durability_01 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_02: {
-            i32 value = resource_62 - amount;
+            i32 value = shared_durability_02 - amount;
             if (value < 0)
                 value = 0;
-            resource_62 = value;
+            shared_durability_02 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_03: {
-            i32 value = resource_63 - amount;
+            i32 value = shared_durability_03 - amount;
             if (value < 0)
                 value = 0;
-            resource_63 = value;
+            shared_durability_03 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_04: {
-            i32 value = resource_64 - amount;
+            i32 value = shared_durability_04 - amount;
             if (value < 0)
                 value = 0;
-            resource_64 = value;
+            shared_durability_04 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_05: {
-            i32 value = resource_65 - amount;
+            i32 value = shared_durability_05 - amount;
             if (value < 0)
                 value = 0;
-            resource_65 = value;
+            shared_durability_05 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_06: {
-            i32 value = resource_66 - amount;
+            i32 value = shared_durability_06 - amount;
             if (value < 0)
                 value = 0;
-            resource_66 = value;
+            shared_durability_06 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_07: {
-            i32 value = resource_67 - amount;
+            i32 value = shared_durability_07 - amount;
             if (value < 0)
                 value = 0;
-            resource_67 = value;
+            shared_durability_07 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_08: {
-            i32 value = resource_68 - amount;
+            i32 value = shared_durability_08 - amount;
             if (value < 0)
                 value = 0;
-            resource_68 = value;
+            shared_durability_08 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_09: {
-            i32 value = resource_69 - amount;
+            i32 value = shared_durability_09 - amount;
             if (value < 0)
                 value = 0;
-            resource_69 = value;
+            shared_durability_09 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_10: {
-            i32 value = resource_6A - amount;
+            i32 value = shared_durability_10 - amount;
             if (value < 0)
                 value = 0;
-            resource_6A = value;
+            shared_durability_10 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_11: {
-            i32 value = resource_6B - amount;
+            i32 value = shared_durability_11 - amount;
             if (value < 0)
                 value = 0;
-            resource_6B = value;
+            shared_durability_11 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_12: {
-            i32 value = resource_6C - amount;
+            i32 value = shared_durability_12 - amount;
             if (value < 0)
                 value = 0;
-            resource_6C = value;
+            shared_durability_12 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_13: {
-            i32 value = resource_6D - amount;
+            i32 value = shared_durability_13 - amount;
             if (value < 0)
                 value = 0;
-            resource_6D = value;
+            shared_durability_13 = value;
             break;
         }
         case FIELD_ITEM_SHARED_SLOT_14: {
-            i32 value = resource_6E - amount;
+            i32 value = shared_durability_14 - amount;
             if (value < 0)
                 value = 0;
-            resource_6E = value;
+            shared_durability_14 = value;
             break;
         }
         }

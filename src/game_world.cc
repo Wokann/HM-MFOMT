@@ -117,30 +117,30 @@ EC bool ApplyToolHitToFieldItem(Farm & farm, FieldItemState & items, u32 index, 
     i32 power, bool hammer, GameSceneFieldItemToolResult & result)
 {
     FieldItemInstance const & record = items.GetRecord(index);
-    i32 minimum = 0;
-    i32 remaining;
+    i32 resistance = 0;
+    i32 damage;
     if (hammer) {
         switch (record.kind) {
-        case FIELD_ITEM_LARGE_STONE: minimum = 2; break;
-        case FIELD_ITEM_HUGE_STONE: minimum = 7; break;
+        case FIELD_ITEM_LARGE_STONE: resistance = 2; break;
+        case FIELD_ITEM_HUGE_STONE: resistance = 7; break;
         default: goto failure;
         }
     } else {
         switch (record.kind) {
         case FIELD_ITEM_BRANCHES: break;
-        case FIELD_ITEM_STUMP: minimum = 1; break;
+        case FIELD_ITEM_STUMP: resistance = 1; break;
         default: goto failure;
         }
     }
 
     // A valid target is accepted even if this hit does not remove it.
     result.rejected = false;
-    remaining = power - minimum;
-    if (remaining <= 0)
+    damage = power - resistance;
+    if (damage <= 0)
         goto failure;
     if (record.kind != FIELD_ITEM_BRANCHES)
-        items.DecreaseResourceValue(index, remaining);
-    if (record.kind != FIELD_ITEM_BRANCHES && items.GetResourceValue(index) != 0)
+        items.ReduceObstacleDurability(index, damage);
+    if (record.kind != FIELD_ITEM_BRANCHES && items.GetObstacleDurability(index) != 0)
         goto failure;
 
     items.ClearAvailability(index, season);
