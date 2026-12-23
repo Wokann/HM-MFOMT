@@ -14,6 +14,7 @@
 #include "ui_state.hh"
 #include "utility/fixed_str.hh"
 
+#include "new_game_data.hh"
 #include "new_game_ui.hh"
 
 // The save menu keeps one bounded 127-byte string per slot.
@@ -36,6 +37,11 @@ enum NewGameMenuPhase
     NEW_GAME_MENU_NOTICE,
 };
 
+enum NewGameDisplayOptionBit {
+    NEW_GAME_SHOW_CLOCK_BIT = 1,
+    NEW_GAME_SHOW_PORTRAIT_BIT = 2,
+    NEW_GAME_SHOW_NAMEPLATE_BIT = 3,
+};
 
 #pragma interface "new_game_menu.hh"
 struct NewGameMenuCore;
@@ -68,7 +74,7 @@ struct NewGameMenuCore : HardwareContext {
     IndexedResourceHandle selector_resource;
     NewGameMenuSpriteAttributes selector_attributes;
     u32 active_row;
-    u8 choices[6];
+    u8 choices[NEW_GAME_ROW_COUNT];
     NewGameMenuPhase phase;
     SramAccess sram;
     NewGameMenuSaveSlotStatus save_slot_status[2];
@@ -126,9 +132,7 @@ SceneTransitionOwner RunNewGameMenuCore(struct NewGameMenuCore * core);
 
 EXTERN_C_END
 
-#include "new_game_data.hh"
-
-extern NewGameMenuLabelRow const gNewGameMenuLabels[6];
+extern NewGameMenuLabelRow const gNewGameMenuLabels[NEW_GAME_ROW_COUNT];
 
 extern char const gText_NewGameMenu_Diary[];
 extern char const gText_NewGameMenu_Save[];

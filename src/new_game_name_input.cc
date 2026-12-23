@@ -263,8 +263,7 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
         QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
             core->keyboard_buffers[i].TileData(), BG_CHAR_BLOCKS[0] + i * bytes, bytes);
     }
-    enum { Buttons = NEW_GAME_NAME_INPUT_KEYBOARD_BUFFER_COUNT - 1 };
-    core->keyboard_buffers[Buttons].Clear();
+    core->keyboard_buffers[NEW_GAME_NAME_INPUT_BUTTON_BUFFER].Clear();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
     char const * const page2_buttons = gText_NewGameNameEntry_Page2Buttons;
     char const * const page3_buttons = gText_NewGameNameEntry_Page3Buttons;
@@ -274,17 +273,19 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
 #endif
     switch (static_cast<i32>(core->keyboard_page)) {
     case 0:
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_Page1Buttons);
+        core->keyboard_buffers[NEW_GAME_NAME_INPUT_BUTTON_BUFFER].DrawString(24, 0,
+            gText_NewGameNameEntry_Page1Buttons);
         break;
     case 1:
-        core->keyboard_buffers[Buttons].DrawString(24, 0, page2_buttons);
+        core->keyboard_buffers[NEW_GAME_NAME_INPUT_BUTTON_BUFFER].DrawString(24, 0, page2_buttons);
         break;
     case 2:
-        core->keyboard_buffers[Buttons].DrawString(24, 0, page3_buttons);
+        core->keyboard_buffers[NEW_GAME_NAME_INPUT_BUTTON_BUFFER].DrawString(24, 0, page3_buttons);
         break;
     }
     QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
-        core->keyboard_buffers[Buttons].TileData(), BG_CHAR_BLOCKS[0] + Buttons * bytes, bytes);
+        core->keyboard_buffers[NEW_GAME_NAME_INPUT_BUTTON_BUFFER].TileData(),
+        BG_CHAR_BLOCKS[0] + NEW_GAME_NAME_INPUT_BUTTON_BUFFER * bytes, bytes);
     core->keyboard_redraw_pending = 0;
 }
 

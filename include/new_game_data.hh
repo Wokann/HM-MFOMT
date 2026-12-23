@@ -11,6 +11,16 @@
 
 #include "prelude.h"
 
+enum NewGameMenuRow {
+    NEW_GAME_ROW_DIARY,
+    NEW_GAME_ROW_SAVE_SLOT,
+    NEW_GAME_ROW_CONTROLS,
+    NEW_GAME_ROW_CLOCK,
+    NEW_GAME_ROW_PORTRAIT,
+    NEW_GAME_ROW_NAMEPLATE,
+    NEW_GAME_ROW_COUNT,
+};
+
 // The renderer advances by one three-pointer row and draws its labels at
 // X=16, 128 and 192. Keep the original regional text-pointer reuse.
 struct NewGameMenuLabelRow

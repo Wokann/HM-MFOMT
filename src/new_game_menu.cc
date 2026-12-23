@@ -6,13 +6,13 @@
 
 // Six native rows, each with a label and its two choices. JP shares the numbered
 // choices with the control row; overseas ROMs have distinct control text.
-extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
+extern NewGameMenuLabelRow const gNewGameMenuLabels[NEW_GAME_ROW_COUNT] = {
     { gText_NewGameMenu_Diary          , gText_NewGameMenu_Save          , gText_NewGameMenu_Load },
     { gText_NewGameMenu_Blank          , gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2 },
 #if defined(REGION_JP) && !defined(UNIFY_REGIONS)
-    { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2},
+    { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2 },
 #elif defined(UNIFY_REGIONS) || defined(REGION_US)
-    { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ControlOption1, gText_NewGameMenu_ControlOption2},
+    { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ControlOption1, gText_NewGameMenu_ControlOption2 },
 #endif
     { gText_NewGameMenu_ClockDisplay   , gText_NewGameMenu_Yes           , gText_NewGameMenu_No },
     { gText_NewGameMenu_FaceDisplay    , gText_NewGameMenu_Yes           , gText_NewGameMenu_No },
@@ -155,7 +155,7 @@ void RenderNewGameMenuLabelTiles(NewGameMenuCore *)
             screen[y + 1][x] = tile++;
     }
     buffer.Clear();
-    for (u32 row = 0; row < 6; ++row) {
+    for (u32 row = 0; row < NEW_GAME_ROW_COUNT; ++row) {
         NewGameMenuLabelRow const & labels = gNewGameMenuLabels[row];
         buffer.DrawString(16, row * 16, labels.label);
         buffer.DrawString(128, row * 16, labels.left_choice);
@@ -170,7 +170,7 @@ void SubmitNewGameMenuChoiceSprite(NewGameMenuCore * core, u32 row,
 {
     attributes.bits.y += 8 + (row * 2 + 1) * 8;
     attributes.bits.x += core->choices[row] != 0 ? 192 : 128;
-    if (row == 1 && core->active_row != 1)
+    if (row == NEW_GAME_ROW_SAVE_SLOT && core->active_row != NEW_GAME_ROW_SAVE_SLOT)
         attributes.bits.affine_mode = 2;
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
@@ -181,43 +181,43 @@ void SubmitNewGameMenuChoiceSprite(NewGameMenuCore * core, u32 row,
 void SubmitNewGameMenuCursorSprite(NewGameMenuCore * core, u32 row,
     NewGameMenuSpriteAttributes const initial)
 {
-    if (row == 1)
-        row = 0;
+    if (row == NEW_GAME_ROW_SAVE_SLOT)
+        row = NEW_GAME_ROW_DIARY;
     NewGameMenuSpriteAttributes attributes = initial;
     attributes.bits.y += 8 + (row * 2 + 1) * 8;
     attributes.bits.x += 16;
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(
         &core->state);
-    StoreMenuSpriteAttributes(buffer, 6, attributes);
+    StoreMenuSpriteAttributes(buffer, NEW_GAME_ROW_COUNT, attributes);
 }
 
 void UpdateNewGameMenuStatusText(NewGameMenuCore * core)
 {
     char const * text = nullptr;
     switch (core->active_row) {
-    case 0:
-        text = core->choices[0] != 0 ? gText_NewGameStatus_ReadDiary :
+    case NEW_GAME_ROW_DIARY:
+        text = core->choices[NEW_GAME_ROW_DIARY] != 0 ? gText_NewGameStatus_ReadDiary :
             gText_NewGameStatus_WriteDiary;
         break;
-    case 1: {
-        bool empty = core->save_slot_status[core->choices[1]].IsEmpty();
+    case NEW_GAME_ROW_SAVE_SLOT: {
+        bool empty = core->save_slot_status[core->choices[NEW_GAME_ROW_SAVE_SLOT]].IsEmpty();
         if (!empty)
-            text = core->save_slot_status[core->choices[1]].Data();
+            text = core->save_slot_status[core->choices[NEW_GAME_ROW_SAVE_SLOT]].Data();
         else
             text = gText_NewGameStatus_NoSavedData;
         break;
     }
-    case 2:
+    case NEW_GAME_ROW_CONTROLS:
         text = gText_NewGameHelp_Controls;
         break;
-    case 3:
+    case NEW_GAME_ROW_CLOCK:
         text = gText_NewGameHelp_ClockDisplay;
         break;
-    case 4:
+    case NEW_GAME_ROW_PORTRAIT:
         text = gText_NewGameHelp_FaceDisplay;
         break;
-    case 5:
+    case NEW_GAME_ROW_NAMEPLATE:
         text = gText_NewGameHelp_NameDisplay;
         break;
     }
@@ -230,7 +230,7 @@ void UpdateNewGameMenuStatusText(NewGameMenuCore * core)
 bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
 {
     if (core->current_save != nullptr) {
-        u32 slot = core->choices[1];
+        u32 slot = core->choices[NEW_GAME_ROW_SAVE_SLOT];
         u32 offset = GetSramSaveSlotOffset(&core->sram, slot);
         u32 attempts = 3;
         do {
@@ -257,7 +257,7 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
 
 bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
 {
-    u32 slot = core->choices[1];
+    u32 slot = core->choices[NEW_GAME_ROW_SAVE_SLOT];
     u32 offset = GetSramSaveSlotOffset(&core->sram, slot);
     u32 status = 0;
     u32 attempts = 3;
@@ -287,29 +287,23 @@ bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
     return false;
 }
 
-enum NewGameDisplayOptionBit {
-    CLOCK_DISPLAY_BIT = 1,
-    PORTRAIT_DISPLAY_BIT = 2,
-    NAMEPLATE_DISPLAY_BIT = 3,
-};
-
 // The running scene and the title menu read their options from different owners.
 static inline void ApplyDisplayOptions(NewGameMenuCore * core, GameDisplayOptions const & display)
 {
     NewGameMenuSpriteAttributes const & sprite = core->option_attributes;
-    core->choices[2] = (display.control_scheme == true);
-    SubmitNewGameMenuChoiceSprite(core, 2, sprite);
+    core->choices[NEW_GAME_ROW_CONTROLS] = (display.control_scheme == true);
+    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_CONTROLS, sprite);
 
-    core->choices[3] = (display.show_clock == false);
-    SubmitNewGameMenuChoiceSprite(core, 3, sprite);
-    core->choices[4] = (display.show_portrait == false);
-    SubmitNewGameMenuChoiceSprite(core, 4, sprite);
-    core->choices[5] = (display.show_nameplate == false);
-    SubmitNewGameMenuChoiceSprite(core, 5, sprite);
+    core->choices[NEW_GAME_ROW_CLOCK] = (display.show_clock == false);
+    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_CLOCK, sprite);
+    core->choices[NEW_GAME_ROW_PORTRAIT] = (display.show_portrait == false);
+    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_PORTRAIT, sprite);
+    core->choices[NEW_GAME_ROW_NAMEPLATE] = (display.show_nameplate == false);
+    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_NAMEPLATE, sprite);
 }
 
 NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner next)
-    : HardwareContext(HardwareSpriteBufferParameters(7, 0)),
+    : HardwareContext(HardwareSpriteBufferParameters(NEW_GAME_ROW_COUNT + 1, 0)),
       current_save(save),
       continuation(next),
       ui_state(0, 31, 15, 0, ObjTileCollection(), ObjPaletteCollection()),
@@ -319,7 +313,7 @@ NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner
       state_entry(2),
       option_attributes(),
       selector_resource(&resources, 0, 256),
-      active_row(0),
+      active_row(NEW_GAME_ROW_DIARY),
       phase(NEW_GAME_MENU_SELECTION)
 {
     IndexedResourceGroupResult group = resources.IndexedResourceArchive::GetGroupData(0);
@@ -352,14 +346,14 @@ NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner
 
     u32 last_save_slot = GetLastUsedSramSaveSlot(&sram);
     if (current_save != nullptr) {
-        choices[0] = 0;
-        choices[1] = last_save_slot != 0;
+        choices[NEW_GAME_ROW_DIARY] = 0;
+        choices[NEW_GAME_ROW_SAVE_SLOT] = last_save_slot != 0;
         ApplyDisplayOptions(this, current_save->display_options);
     } else {
-        active_row = 1;
-        choices[0] = 1;
-        choices[1] = last_save_slot != 0;
-        ApplyDisplayOptions(this, saved_display_options[choices[1]]);
+        active_row = NEW_GAME_ROW_SAVE_SLOT;
+        choices[NEW_GAME_ROW_DIARY] = 1;
+        choices[NEW_GAME_ROW_SAVE_SLOT] = last_save_slot != 0;
+        ApplyDisplayOptions(this, saved_display_options[choices[NEW_GAME_ROW_SAVE_SLOT]]);
     }
 }
 
@@ -399,7 +393,7 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
         PLTT_SIZE_4BPP);
 
     u32 row;
-    for (row = 0; row <= 5; row++)
+    for (row = 0; row < NEW_GAME_ROW_COUNT; row++)
         SubmitNewGameMenuChoiceSprite(core, row, core->option_attributes);
     RunNewGameMenuOpeningBlend(core);
 
@@ -430,18 +424,17 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
             }
 
             u32 const key_high = MenuKeyHighHalf(keys);
-            enum { FirstOptionRow = 2 };
-            u32 first_option = FirstOptionRow + key_high;
+            u32 first_option = NEW_GAME_ROW_CONTROLS + key_high;
             u8 cancel = static_cast<u8>(keys & B_BUTTON);
             if (cancel) {
                 if (core->current_save) {
-                    if (core->active_row != 1)
+                    if (core->active_row != NEW_GAME_ROW_SAVE_SLOT)
                         break;
                     core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
-                    core->active_row = 0;
+                    core->active_row = NEW_GAME_ROW_DIARY;
                     UpdateNewGameMenuStatusText(core);
-                    SubmitNewGameMenuChoiceSprite(core, 1, core->option_attributes);
-                    SubmitNewGameMenuChoiceSprite(core, 0, core->selector_attributes);
+                    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_SAVE_SLOT, core->option_attributes);
+                    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_DIARY, core->selector_attributes);
                     continue;
                 }
                 core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
@@ -452,19 +445,19 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
             choice_mask = A_BUTTON + MenuKeyHighHalf(keys >> 1);
             if (keys & A_BUTTON) {
                 i32 active_row = core->active_row;
-                if (active_row == 0) {
-                    core->active_row = 1;
-                    SubmitNewGameMenuChoiceSprite(core, 0, core->option_attributes);
-                    SubmitNewGameMenuChoiceSprite(core, 1, core->selector_attributes);
+                if (active_row == NEW_GAME_ROW_DIARY) {
+                    core->active_row = NEW_GAME_ROW_SAVE_SLOT;
+                    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_DIARY, core->option_attributes);
+                    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_SAVE_SLOT, core->selector_attributes);
                     UpdateNewGameMenuStatusText(core);
                     core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                     continue;
                 }
-                if (active_row != 1)
+                if (active_row != NEW_GAME_ROW_SAVE_SLOT)
                     continue;
 
-                u8 slot = core->choices[1];
-                u8 read_diary = core->choices[0];
+                u8 slot = core->choices[NEW_GAME_ROW_SAVE_SLOT];
+                u8 read_diary = core->choices[NEW_GAME_ROW_DIARY];
                 if (read_diary) {
                     if (core->save_slot_status[slot].IsEmpty() != choice_mask) {
                         SetUiWindowPromptChoices(&core->ui_state, gText_NewGameSave_LoadPrompt,
@@ -503,17 +496,17 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                 u32 * active_row = &core->active_row;
                 if (save) {
                     switch (*active_row) {
-                    case 0:
-                    case 1:
+                    case NEW_GAME_ROW_DIARY:
+                    case NEW_GAME_ROW_SAVE_SLOT:
                         UpdateNewGameMenuStatusText(core);
                         break;
-                    case 2: {
+                    case NEW_GAME_ROW_CONTROLS: {
                         GameStateSaveImage * current = core->current_save;
                         u32 enabled = (choice != 0);
                         current->display_options.control_scheme = enabled;
                         break;
                     }
-                    case 3: {
+                    case NEW_GAME_ROW_CLOCK: {
                         GameStateSaveImage * current = core->current_save;
                         u32 enabled = 1;
                         if (choice)
@@ -521,7 +514,7 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                         current->display_options.show_clock = enabled;
                         break;
                     }
-                    case 4: {
+                    case NEW_GAME_ROW_PORTRAIT: {
                         GameStateSaveImage * current = core->current_save;
                         u32 enabled = 1;
                         if (choice)
@@ -529,7 +522,7 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                         current->display_options.show_portrait = enabled;
                         break;
                     }
-                    case 5: {
+                    case NEW_GAME_ROW_NAMEPLATE: {
                         GameStateSaveImage * current = core->current_save;
                         u32 enabled = 1;
                         if (choice)
@@ -541,7 +534,7 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                 } else {
                     UpdateNewGameMenuStatusText(core);
 
-                    u32 slot = core->choices[1];
+                    u32 slot = core->choices[NEW_GAME_ROW_SAVE_SLOT];
                     // Form the slot stride before adding the saved options offset.
                     u32 const offset = slot * sizeof(GameDisplayOptions);
                     uptr address = offset + reinterpret_cast<uptr>(core);
@@ -556,26 +549,26 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                             // Keep the initializer's row counter live on this path.
                             row = 7;
                         }
-                        core->choices[2] = control_choice;
+                        core->choices[NEW_GAME_ROW_CONTROLS] = control_choice;
                     }
-                    SubmitNewGameMenuChoiceSprite(core, 2, core->option_attributes);
+                    SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_CONTROLS, core->option_attributes);
 
                     // The byte store discards the high copy of hidden. Multiplication keeps
                     // agbcp from folding the XOR and AND into a single BIC.
                     {
-                        u32 const hidden = (*flags >> CLOCK_DISPLAY_BIT) ^ choice_mask;
-                        core->choices[3] = (hidden & choice_mask) | (hidden * 0x100);
-                        SubmitNewGameMenuChoiceSprite(core, 3, core->option_attributes);
+                        u32 const hidden = (*flags >> NEW_GAME_SHOW_CLOCK_BIT) ^ choice_mask;
+                        core->choices[NEW_GAME_ROW_CLOCK] = (hidden & choice_mask) | (hidden * 0x100);
+                        SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_CLOCK, core->option_attributes);
                     }
                     {
-                        u32 const hidden = (*flags >> PORTRAIT_DISPLAY_BIT) ^ choice_mask;
-                        core->choices[4] = (hidden & choice_mask) | (hidden * 0x100);
-                        SubmitNewGameMenuChoiceSprite(core, 4, core->option_attributes);
+                        u32 const hidden = (*flags >> NEW_GAME_SHOW_PORTRAIT_BIT) ^ choice_mask;
+                        core->choices[NEW_GAME_ROW_PORTRAIT] = (hidden & choice_mask) | (hidden * 0x100);
+                        SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_PORTRAIT, core->option_attributes);
                     }
                     {
-                        u32 const hidden = (*flags >> NAMEPLATE_DISPLAY_BIT) ^ choice_mask;
-                        core->choices[5] = (hidden & choice_mask) | (hidden * 0x100);
-                        SubmitNewGameMenuChoiceSprite(core, 5, core->option_attributes);
+                        u32 const hidden = (*flags >> NEW_GAME_SHOW_NAMEPLATE_BIT) ^ choice_mask;
+                        core->choices[NEW_GAME_ROW_NAMEPLATE] = (hidden & choice_mask) | (hidden * 0x100);
+                        SubmitNewGameMenuChoiceSprite(core, NEW_GAME_ROW_NAMEPLATE, core->option_attributes);
                     }
                 }
                 SubmitNewGameMenuChoiceSprite(core, *active_row, core->selector_attributes);
@@ -593,17 +586,17 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                 next = static_cast<u8>(next);
                 u32 * active_row = &core->active_row;
                 if (next) {
-                    if (previous == 0)
+                    if (previous == NEW_GAME_ROW_DIARY)
                         next = static_cast<u8>(first_option);
                     else
-                        next = previous == 5 ? 0 : previous + 1;
+                        next = previous == NEW_GAME_ROW_NAMEPLATE ? NEW_GAME_ROW_DIARY : previous + 1;
                 } else {
-                    if (previous == FirstOptionRow)
-                        next = 0;
-                    else if (previous == 1)
-                        next = 5 + MenuKeyHighHalf(keys >> 10);
+                    if (previous == NEW_GAME_ROW_CONTROLS)
+                        next = NEW_GAME_ROW_DIARY;
+                    else if (previous == NEW_GAME_ROW_SAVE_SLOT)
+                        next = NEW_GAME_ROW_NAMEPLATE + MenuKeyHighHalf(keys >> 10);
                     else
-                        next = previous == 0 ? 5 : previous - 1;
+                        next = previous == NEW_GAME_ROW_DIARY ? NEW_GAME_ROW_NAMEPLATE : previous - 1;
                 }
                 *active_row = next;
                 SubmitNewGameMenuChoiceSprite(core, previous, core->option_attributes);
