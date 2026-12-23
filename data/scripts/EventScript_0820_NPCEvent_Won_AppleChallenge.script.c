@@ -57,28 +57,28 @@ void EventScript_0820_NPCEvent_Won_AppleChallenge(void)
     var_0 = ShowTalkPromptWith4Choices(gText_NPCEvent_Won_AppleChallenge_AppleSelectionPrompt, gText_NPCEvent_Won_AppleChallenge_SelectSUGDWApple, gText_NPCEvent_Won_AppleChallenge_SelectHMSGBApple, gText_NPCEvent_Won_AppleChallenge_SelectAEPFEApple, gText_NPCEvent_Won_AppleChallenge_DeclineApplePurchase);
     switch (var_0)
     {
-        case PROMPT_CHOICE_OPTION_1:
+        case CHOICE_OPTION_1:
             ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonThanksPlayerForBuyingApple);
             CloseTalkWindow();
             SetPlayerHeldFood(ITEM_FOOD_SUGDW_APPLE);
             SubtractMoney(500);
             AddMarriageCandidateLove(ENTITY_WON, 3000);
             break;
-        case PROMPT_CHOICE_OPTION_2:
+        case CHOICE_OPTION_2:
             ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonThanksPlayerForBuyingApple);
             CloseTalkWindow();
             SetPlayerHeldFood(ITEM_FOOD_HMSGB_APPLE);
             SubtractMoney(500);
             AddMarriageCandidateLove(ENTITY_WON, 3000);
             break;
-        case PROMPT_CHOICE_OPTION_3:
+        case CHOICE_OPTION_3:
             ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonThanksPlayerForBuyingApple);
             CloseTalkWindow();
             SetPlayerHeldFood(ITEM_FOOD_AEPFE_APPLE);
             SubtractMoney(500);
             AddMarriageCandidateLove(ENTITY_WON, 3000);
             break;
-        case PROMPT_CHOICE_OPTION_4:
+        case CHOICE_OPTION_4:
             SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
             SetTalkNameplateCharacter(ENTITY_WON);
             ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonMocksPlayerForLacking500G);

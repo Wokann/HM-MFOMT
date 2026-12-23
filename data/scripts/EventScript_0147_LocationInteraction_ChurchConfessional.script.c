@@ -72,7 +72,7 @@ void EventScript_0147_LocationInteraction_ChurchConfessional(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalFeePrompt, gText_LocationInteraction_ChurchConfessional_ChoicePayRemovalFee, gText_LocationInteraction_ChurchConfessional_ChoiceDeclineRemoval);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 1000)
                                 {
                                     ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalPrayer);
@@ -95,7 +95,7 @@ void EventScript_0147_LocationInteraction_ChurchConfessional(void)
                                     var_2 = TRUE;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalConfirmationPrompt);
                                 var_2 = TRUE;
                                 break;

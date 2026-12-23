@@ -255,7 +255,7 @@ void EventScript_0350_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
     OpenTalkWindow();
     var_0 = ShowTalkPromptWith2Choices(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_ChoiceTakeBath, gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Yes, gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_No);
     CloseTalkWindow();
-    if (var_0 == PROMPT_CHOICE_OPTION_2)
+    if (var_0 == CHOICE_OPTION_2)
     {
         return;
     }

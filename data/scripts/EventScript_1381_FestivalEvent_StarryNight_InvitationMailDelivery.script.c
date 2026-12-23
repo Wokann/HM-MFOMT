@@ -87,12 +87,12 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
             var_0 = ShowTalkPromptWith2Choices(gText_FestivalEvent_StarryNight_InvitationMailDelivery_WhatShouldIDo, gText_FestivalEvent_StarryNight_InvitationMailDelivery_ThisIsTheOne, gText_FestivalEvent_StarryNight_InvitationMailDelivery_Reject);
             switch (var_0)
             {
-                case PROMPT_CHOICE_OPTION_1:
+                case CHOICE_OPTION_1:
                     CloseTalkWindow();
                     VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_RICK);
                     var_6 = 1;
                     break;
-                case PROMPT_CHOICE_OPTION_2:
+                case CHOICE_OPTION_2:
                     ShowTalkMessage(gText_FestivalEvent_StarryNight_InvitationMailDelivery_ISeeLeaveItToMe);
                     break;
             }
@@ -118,12 +118,12 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 var_0 = ShowTalkPromptWith2Choices(gText_FestivalEvent_StarryNight_InvitationMailDelivery_WhatShouldIDo, gText_FestivalEvent_StarryNight_InvitationMailDelivery_ThisIsTheOne, gText_FestivalEvent_StarryNight_InvitationMailDelivery_Reject);
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         CloseTalkWindow();
                         VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_CLIFF);
                         var_6 = 1;
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         ShowTalkMessage(gText_FestivalEvent_StarryNight_InvitationMailDelivery_ISeeLeaveItToMe);
                         break;
                 }
@@ -143,12 +143,12 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 var_0 = ShowTalkPromptWith2Choices(gText_FestivalEvent_StarryNight_InvitationMailDelivery_WhatShouldIDo, gText_FestivalEvent_StarryNight_InvitationMailDelivery_ThisIsTheOne, gText_FestivalEvent_StarryNight_InvitationMailDelivery_Reject);
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         CloseTalkWindow();
                         VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_GRAY);
                         var_6 = 1;
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         ShowTalkMessage(gText_FestivalEvent_StarryNight_InvitationMailDelivery_ISeeLeaveItToMe);
                         break;
                 }
@@ -168,12 +168,12 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
                 var_0 = ShowTalkPromptWith2Choices(gText_FestivalEvent_StarryNight_InvitationMailDelivery_WhatShouldIDo, gText_FestivalEvent_StarryNight_InvitationMailDelivery_ThisIsTheOne, gText_FestivalEvent_StarryNight_InvitationMailDelivery_Reject);
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         CloseTalkWindow();
                         VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_DOCTOR);
                         var_6 = 1;
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         ShowTalkMessage(gText_FestivalEvent_StarryNight_InvitationMailDelivery_ISeeLeaveItToMe);
                         break;
                 }
@@ -187,11 +187,11 @@ void EventScript_1381_FestivalEvent_StarryNight_InvitationMailDelivery(void)
             var_0 = ShowTalkPromptWith2Choices(gText_FestivalEvent_StarryNight_InvitationMailDelivery_DeclineInvitationThisYear, gText_FestivalEvent_StarryNight_InvitationMailDelivery_Yes, gText_FestivalEvent_StarryNight_InvitationMailDelivery_No);
             switch (var_0)
             {
-                case PROMPT_CHOICE_OPTION_1:
+                case CHOICE_OPTION_1:
                     ShowTalkMessage(gText_FestivalEvent_StarryNight_InvitationMailDelivery_ISeeLeaveItToMe);
                     var_6 = 10;
                     break;
-                case PROMPT_CHOICE_OPTION_2:
+                case CHOICE_OPTION_2:
                     var_6 = 0;
                     break;
             }

@@ -25,7 +25,7 @@ void EventScript_0479_ShopEvent_Supermarket_BlueFeatherPurchase(void)
                 var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Supermarket_BlueFeatherPurchase_TheBlueFeatherIs1000G, gText_ShopEvent_Supermarket_BlueFeatherPurchase_Buy, gText_ShopEvent_Supermarket_BlueFeatherPurchase_DontBuy);
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         if (GetPlayerHeldToolStackCount() == NEG(-ITEM_TOOL_STACK_NOT_PRESENT))
                         {
                             SetPlayerHeldTool(ITEM_TOOL_BLUE_FEATHER, 1);
@@ -76,7 +76,7 @@ void EventScript_0479_ShopEvent_Supermarket_BlueFeatherPurchase(void)
                             }
                         }
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                         ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ReallyAreYouSure);
                         break;

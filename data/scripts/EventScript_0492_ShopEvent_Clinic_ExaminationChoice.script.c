@@ -29,7 +29,7 @@ void EventScript_0492_ShopEvent_Clinic_ExaminationChoice(void)
             var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Clinic_ExaminationChoice_ExaminationPrice, gText_ShopEvent_Clinic_ExaminationChoice_PleaseExamineMe, gText_ShopEvent_Clinic_ExaminationChoice_NoThanks);
             switch (var_0)
             {
-                case PROMPT_CHOICE_OPTION_1:
+                case CHOICE_OPTION_1:
                     if (GetMoney() >= 10)
                     {
                         SubtractMoney(10);
@@ -265,7 +265,7 @@ void EventScript_0492_ShopEvent_Clinic_ExaminationChoice(void)
                         ShowTalkMessage(gText_ShopEvent_Clinic_ExaminationChoice_TooBadButYouDontHave);
                     }
                     break;
-                case PROMPT_CHOICE_OPTION_2:
+                case CHOICE_OPTION_2:
                     ShowTalkMessage(gText_ShopEvent_Clinic_ExaminationChoice_YourePositiveNowWellIfYou);
                     break;
             }

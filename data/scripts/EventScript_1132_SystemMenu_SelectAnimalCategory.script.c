@@ -12,13 +12,13 @@ void EventScript_1132_SystemMenu_SelectAnimalCategory(void)
     CloseTalkWindow();
     switch (var_0)
     {
-        case PROMPT_CHOICE_OPTION_1:
+        case CHOICE_OPTION_1:
             JumpToScript(EventScript_1134_TutorialEvent_ChickenCareInstructions);
             break;
-        case PROMPT_CHOICE_OPTION_2:
+        case CHOICE_OPTION_2:
             JumpToScript(EventScript_1133_TutorialEvent_CowCareInstructions);
             break;
-        case PROMPT_CHOICE_OPTION_3:
+        case CHOICE_OPTION_3:
             JumpToScript(EventScript_1135_TutorialEvent_SheepCareInstructions);
             break;
     }

@@ -2,6 +2,7 @@
 #include "config.h"
 #include "obj_palette_collection.hh"
 #include "gbaio.h"
+#include "constants/dialogue.h"
 #include "constants/songs.h"
 #include "hardware_display_state.hh"
 #include "hardware_input.hh"
@@ -695,22 +696,22 @@ void UiStatePayload::SetChoices(char const * first, char const * second,
         first = &gUiTextLayoutPositionTable.empty_string;
     switch (layout) {
     case UI_CHOICE_LAYOUT_6:
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 6), sixth, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_6), sixth, variables);
     case UI_CHOICE_LAYOUT_5:
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 5), fifth, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_5), fifth, variables);
     case UI_CHOICE_LAYOUT_4:
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 4), fourth, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_4), fourth, variables);
     case UI_CHOICE_LAYOUT_3:
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 3), third, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_3), third, variables);
     case UI_CHOICE_LAYOUT_2:
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 2), second, variables);
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 1), first, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_2), second, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_1), first, variables);
         break;
     default:
         layout = UI_CHOICE_LAYOUT_2;
     }
     choice_layout = layout;
-    choice_index = 1;
+    choice_index = CHOICE_OPTION_1;
     state = UI_WINDOW_CHOICES;
     InitializeIndexedResourceHandle(&choice_handle,
         &hand_cursor, 0);
@@ -752,18 +753,18 @@ void UiStatePayload::SetPromptChoices(char const * prompt, char const * first,
     RenderUiChoiceLabel(this, prompt_position, prompt, variables);
     switch (layout) {
     case UI_CHOICE_LAYOUT_PROMPT_4:
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 4), fourth, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_4), fourth, variables);
     case UI_CHOICE_LAYOUT_PROMPT_3:
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 3), third, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_3), third, variables);
     case UI_CHOICE_LAYOUT_PROMPT_2:
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 2), second, variables);
-        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, 1), first, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_2), second, variables);
+        RenderUiChoiceLabel(this, GetUiChoiceLayoutPosition(layout, CHOICE_OPTION_1), first, variables);
         break;
     default:
         layout = UI_CHOICE_LAYOUT_PROMPT_2;
     }
     choice_layout = layout;
-    choice_index = 1;
+    choice_index = CHOICE_OPTION_1;
     state = UI_WINDOW_CHOICES;
     InitializeIndexedResourceHandle(&choice_handle,
         &hand_cursor, 0);
@@ -774,7 +775,7 @@ UiTextLayoutPosition GetUiChoiceLayoutPosition(u32 layout, u32 selection)
     if (layout >= UI_CHOICE_LAYOUT_COUNT)
         layout = UI_CHOICE_LAYOUT_2;
     if (selection - 1 >= UI_CHOICE_SLOT_COUNT)
-        selection = 1;
+        selection = CHOICE_OPTION_1;
     return gUiTextLayoutPositionTable.positions[layout][selection - 1];
 }
 
@@ -797,8 +798,8 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
     case UI_CHOICE_LAYOUT_PROMPT_2:
         if (keys.value & (DPAD_UP | DPAD_DOWN)) {
             switch (selection) {
-            case 1: return 2;
-            case 2: return 1;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_1;
             }
         } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             return selection;
@@ -807,15 +808,15 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
     case UI_CHOICE_LAYOUT_3:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
-            case 1: return 2;
-            case 2: return 3;
-            case 3: return 1;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_1;
             }
         } else if (keys.value & DPAD_UP) {
             switch (selection) {
-            case 1: return 3;
-            case 2: return 1;
-            case 3: return 2;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_2;
             }
         } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             return selection;
@@ -824,21 +825,21 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
     case UI_CHOICE_LAYOUT_PROMPT_3:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
-            case 1: return 2;
-            case 2: return 1;
-            case 3: return 2;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_2;
             }
         } else if (keys.value & DPAD_UP) {
             switch (selection) {
-            case 1: return 2;
-            case 2: return 1;
-            case 3: return 2;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_2;
             }
         } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             switch (selection) {
-            case 1: return 3;
-            case 2: return 3;
-            case 3: return 1;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_1;
             }
         }
         break;
@@ -846,86 +847,86 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
     case UI_CHOICE_LAYOUT_PROMPT_4:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
-            case 1: return 2;
-            case 2: return 1;
-            case 3: return 4;
-            case 4: return 3;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_4;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_3;
             }
         } else if (keys.value & DPAD_UP) {
             switch (selection) {
-            case 1: return 2;
-            case 2: return 1;
-            case 3: return 4;
-            case 4: return 3;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_4;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_3;
             }
         } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             switch (selection) {
-            case 1: return 3;
-            case 2: return 4;
-            case 3: return 1;
-            case 4: return 2;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_4;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_2;
             }
         }
         break;
     case UI_CHOICE_LAYOUT_5:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
-            case 1: return 2;
-            case 2: return 3;
-            case 3: return 1;
-            case 4: return 5;
-            case 5: return 4;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_5;
+            case CHOICE_OPTION_5: return CHOICE_OPTION_4;
             }
         } else if (keys.value & DPAD_UP) {
             switch (selection) {
-            case 1: return 3;
-            case 2: return 1;
-            case 3: return 2;
-            case 4: return 5;
-            case 5: return 4;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_5;
+            case CHOICE_OPTION_5: return CHOICE_OPTION_4;
             }
         } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             switch (selection) {
-            case 1: return 4;
-            case 2: return 5;
-            case 3: return 5;
-            case 4: return 1;
-            case 5: return 2;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_4;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_5;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_5;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_5: return CHOICE_OPTION_2;
             }
         }
         break;
     case UI_CHOICE_LAYOUT_6:
         if (keys.value & DPAD_DOWN) {
             switch (selection) {
-            case 1: return 2;
-            case 2: return 3;
-            case 3: return 1;
-            case 4: return 5;
-            case 5: return 6;
-            case 6: return 4;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_5;
+            case CHOICE_OPTION_5: return CHOICE_OPTION_6;
+            case CHOICE_OPTION_6: return CHOICE_OPTION_4;
             }
         } else if (keys.value & DPAD_UP) {
             switch (selection) {
-            case 1: return 3;
-            case 2: return 1;
-            case 3: return 2;
-            case 4: return 6;
-            case 5: return 4;
-            case 6: return 5;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_3;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_6;
+            case CHOICE_OPTION_5: return CHOICE_OPTION_4;
+            case CHOICE_OPTION_6: return CHOICE_OPTION_5;
             }
         } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             switch (selection) {
-            case 1: return 4;
-            case 2: return 5;
-            case 3: return 6;
-            case 4: return 1;
-            case 5: return 2;
-            case 6: return 3;
+            case CHOICE_OPTION_1: return CHOICE_OPTION_4;
+            case CHOICE_OPTION_2: return CHOICE_OPTION_5;
+            case CHOICE_OPTION_3: return CHOICE_OPTION_6;
+            case CHOICE_OPTION_4: return CHOICE_OPTION_1;
+            case CHOICE_OPTION_5: return CHOICE_OPTION_2;
+            case CHOICE_OPTION_6: return CHOICE_OPTION_3;
             }
         }
         break;
     }
-    return 1;
+    return CHOICE_OPTION_1;
 }
 
 void UiStatePayload::ShowPortrait(u32 index)

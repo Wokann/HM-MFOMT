@@ -76,10 +76,10 @@ void EventScript_1112_TV_HarvestGoddessNumberGuessing(void)
             }
             switch (var_0)
             {
-                case PROMPT_CHOICE_OPTION_1:
+                case CHOICE_OPTION_1:
                     var_5 = TRUE;
                     break;
-                case PROMPT_CHOICE_OPTION_2:
+                case CHOICE_OPTION_2:
                     var_5 = FALSE;
                     break;
             }

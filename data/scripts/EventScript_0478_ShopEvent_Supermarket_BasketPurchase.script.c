@@ -25,7 +25,7 @@ void EventScript_0478_ShopEvent_Supermarket_BasketPurchase(void)
                 var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Supermarket_BasketPurchase_BasketPrice, gText_ShopEvent_Supermarket_BasketPurchase_Buy, gText_ShopEvent_Supermarket_BasketPurchase_DontBuy);
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         if (IsPlayerHoldingNothing() == TRUE)
                         {
                             ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ThankYouVeryMuch);
@@ -47,7 +47,7 @@ void EventScript_0478_ShopEvent_Supermarket_BasketPurchase(void)
                             ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_YouAreAlreadyHoldingTooMuch);
                         }
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                         ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ReallyAreYouSure);
                         break;

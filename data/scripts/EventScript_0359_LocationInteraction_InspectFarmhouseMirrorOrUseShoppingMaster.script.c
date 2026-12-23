@@ -39,7 +39,7 @@ void EventScript_0359_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMas
             }
             OpenTalkWindow();
             var_2 = ShowTalkPromptWith2Choices(gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Change, gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Yes, gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_No);
-            if (var_2 == PROMPT_CHOICE_OPTION_1)
+            if (var_2 == CHOICE_OPTION_1)
             {
                 if (IsPlayerHoldingNothing() == FALSE)
                 {

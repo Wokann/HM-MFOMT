@@ -164,7 +164,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                     var_2 = ShowTalkPromptWith4Choices(gText_TV_MainMenuAndProgramDispatcher_JapaneseMyDearPrincessEpisodeTitle, gText_TV_MainMenuAndProgramDispatcher_Plus1, gText_TV_MainMenuAndProgramDispatcher_Minus1, gText_TV_MainMenuAndProgramDispatcher_WatchTV, gText_TV_MainMenuAndProgramDispatcher_TurnOffTV);
                                                     switch (var_2)
                                                     {
-                                                        case PROMPT_CHOICE_OPTION_1:
+                                                        case CHOICE_OPTION_1:
                                                             if (VarGet(VAR_TV_MY_DEAR_PRINCESS_EPISODE_INDEX) == 33)
                                                             {
                                                                 VarSet(VAR_TV_MY_DEAR_PRINCESS_EPISODE_INDEX, 0);
@@ -175,7 +175,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_2:
+                                                        case CHOICE_OPTION_2:
                                                             if (VarGet(VAR_TV_MY_DEAR_PRINCESS_EPISODE_INDEX) == 0)
                                                             {
                                                                 VarSet(VAR_TV_MY_DEAR_PRINCESS_EPISODE_INDEX, 33);
@@ -186,10 +186,10 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_3:
+                                                        case CHOICE_OPTION_3:
                                                             var_3 = TRUE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_4:
+                                                        case CHOICE_OPTION_4:
                                                             EndTelevisionProgram();
                                                             CloseTalkWindow();
                                                             return;
@@ -232,7 +232,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
 #endif
                                                     switch (var_2)
                                                     {
-                                                        case PROMPT_CHOICE_OPTION_1:
+                                                        case CHOICE_OPTION_1:
                                                             if (VarGet(VAR_TV_FISHING_HOUR_SEGMENT_INDEX) == 3)
                                                             {
                                                                 VarSet(VAR_TV_FISHING_HOUR_SEGMENT_INDEX, 0);
@@ -243,7 +243,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_2:
+                                                        case CHOICE_OPTION_2:
                                                             if (VarGet(VAR_TV_FISHING_HOUR_SEGMENT_INDEX) == 0)
                                                             {
                                                                 VarSet(VAR_TV_FISHING_HOUR_SEGMENT_INDEX, 3);
@@ -254,10 +254,10 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_3:
+                                                        case CHOICE_OPTION_3:
                                                             var_3 = TRUE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_4:
+                                                        case CHOICE_OPTION_4:
                                                             EndTelevisionProgram();
                                                             CloseTalkWindow();
                                                             return;
@@ -323,7 +323,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
 #endif
                                                     switch (var_2)
                                                     {
-                                                        case PROMPT_CHOICE_OPTION_1:
+                                                        case CHOICE_OPTION_1:
                                                             if (VarGet(VAR_TV_DUELING_CHEFS_EPISODE_INDEX) == 11)
                                                             {
                                                                 VarSet(VAR_TV_DUELING_CHEFS_EPISODE_INDEX, 0);
@@ -334,7 +334,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_2:
+                                                        case CHOICE_OPTION_2:
                                                             if (VarGet(VAR_TV_DUELING_CHEFS_EPISODE_INDEX) == 0)
                                                             {
                                                                 VarSet(VAR_TV_DUELING_CHEFS_EPISODE_INDEX, 11);
@@ -345,10 +345,10 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_3:
+                                                        case CHOICE_OPTION_3:
                                                             var_3 = TRUE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_4:
+                                                        case CHOICE_OPTION_4:
                                                             EndTelevisionProgram();
                                                             CloseTalkWindow();
                                                             return;
@@ -495,7 +495,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
 #endif
                                                     switch (var_2)
                                                     {
-                                                        case PROMPT_CHOICE_OPTION_1:
+                                                        case CHOICE_OPTION_1:
                                                             if (VarGet(VAR_TV_AARON_CHANGES_EPISODE_INDEX) == 38)
                                                             {
                                                                 VarSet(VAR_TV_AARON_CHANGES_EPISODE_INDEX, 0);
@@ -506,7 +506,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_2:
+                                                        case CHOICE_OPTION_2:
                                                             if (VarGet(VAR_TV_AARON_CHANGES_EPISODE_INDEX) == 0)
                                                             {
                                                                 VarSet(VAR_TV_AARON_CHANGES_EPISODE_INDEX, 38);
@@ -517,10 +517,10 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_3:
+                                                        case CHOICE_OPTION_3:
                                                             var_3 = TRUE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_4:
+                                                        case CHOICE_OPTION_4:
                                                             EndTelevisionProgram();
                                                             CloseTalkWindow();
                                                             return;
@@ -548,7 +548,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
 #endif
                                                     switch (var_2)
                                                     {
-                                                        case PROMPT_CHOICE_OPTION_1:
+                                                        case CHOICE_OPTION_1:
                                                             if (VarGet(VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX) == 24)
                                                             {
                                                                 VarSet(VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX, 0);
@@ -559,7 +559,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_2:
+                                                        case CHOICE_OPTION_2:
                                                             if (VarGet(VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX) == 0)
                                                             {
                                                                 VarSet(VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX, 24);
@@ -570,10 +570,10 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_3:
+                                                        case CHOICE_OPTION_3:
                                                             var_3 = TRUE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_4:
+                                                        case CHOICE_OPTION_4:
                                                             EndTelevisionProgram();
                                                             CloseTalkWindow();
                                                             return;
@@ -601,7 +601,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
 #endif
                                                     switch (var_2)
                                                     {
-                                                        case PROMPT_CHOICE_OPTION_1:
+                                                        case CHOICE_OPTION_1:
                                                             if (VarGet(VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX) == 47)
                                                             {
                                                                 VarSet(VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX, 0);
@@ -612,7 +612,7 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_2:
+                                                        case CHOICE_OPTION_2:
                                                             if (VarGet(VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX) == 0)
                                                             {
                                                                 VarSet(VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX, 47);
@@ -623,10 +623,10 @@ void EventScript_0365_TV_MainMenuAndProgramDispatcher(void)
                                                             }
                                                             var_3 = FALSE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_3:
+                                                        case CHOICE_OPTION_3:
                                                             var_3 = TRUE;
                                                             break;
-                                                        case PROMPT_CHOICE_OPTION_4:
+                                                        case CHOICE_OPTION_4:
                                                             EndTelevisionProgram();
                                                             CloseTalkWindow();
                                                             return;

@@ -40,11 +40,11 @@ void EventScript_0368_LocationInteraction_FarmhouseVaseFlowerDiscardChoice(void)
                 CloseTalkWindow();
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         UsePlayerHeldItem();
                         SetVaseArticleId(var_2);
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         return;
                     script_dead_jump:
                 }

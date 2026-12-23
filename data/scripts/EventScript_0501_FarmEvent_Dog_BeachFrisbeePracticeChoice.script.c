@@ -54,12 +54,12 @@ void EventScript_0501_FarmEvent_Dog_BeachFrisbeePracticeChoice(void)
             CloseTalkWindow();
             switch (var_0)
             {
-                case PROMPT_CHOICE_OPTION_1:
+                case CHOICE_OPTION_1:
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     RunFrisbeeGame(FESTIVAL_FRISBEE_MODE_PRACTICE);
                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     break;
-                case PROMPT_CHOICE_OPTION_2:
+                case CHOICE_OPTION_2:
                     break;
             }
         }

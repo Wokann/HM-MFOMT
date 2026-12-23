@@ -979,7 +979,7 @@ void ShowInstantTalkMessage(const char *message);
  * 参数：prompt 为前置提示；option_1、option_2 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 或 2）。
  */
-PromptChoiceResult ShowTalkPromptWith2Choices(
+ChoiceResult ShowTalkPromptWith2Choices(
     const char *prompt,
     const char *option_1,
     const char *option_2
@@ -994,7 +994,7 @@ PromptChoiceResult ShowTalkPromptWith2Choices(
  * 参数：prompt 为前置提示；option_1 至 option_3 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 至 3）。
  */
-PromptChoiceResult ShowTalkPromptWith3Choices(
+ChoiceResult ShowTalkPromptWith3Choices(
     const char *prompt,
     const char *option_1,
     const char *option_2,
@@ -1010,7 +1010,7 @@ PromptChoiceResult ShowTalkPromptWith3Choices(
  * 参数：prompt 为前置提示；option_1 至 option_4 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 至 4）。
  */
-PromptChoiceResult ShowTalkPromptWith4Choices(
+ChoiceResult ShowTalkPromptWith4Choices(
     const char *prompt,
     const char *option_1,
     const char *option_2,

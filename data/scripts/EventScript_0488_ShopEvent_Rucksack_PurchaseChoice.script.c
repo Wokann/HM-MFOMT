@@ -25,7 +25,7 @@ void EventScript_0488_ShopEvent_Rucksack_PurchaseChoice(void)
                 var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Rucksack_PurchaseChoice_SmallRucksackPrice, gText_ShopEvent_Rucksack_PurchaseChoice_Buy, gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy);
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks);
                         SubtractMoney(3000);
                         RedrawRucksackShelfAfterPurchase();
@@ -40,7 +40,7 @@ void EventScript_0488_ShopEvent_Rucksack_PurchaseChoice(void)
                             VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                         }
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                         ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation);
                         break;
@@ -61,7 +61,7 @@ void EventScript_0488_ShopEvent_Rucksack_PurchaseChoice(void)
                     var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Rucksack_PurchaseChoice_LargeRucksackPrice, gText_ShopEvent_Rucksack_PurchaseChoice_Buy, gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy);
                     switch (var_0)
                     {
-                        case PROMPT_CHOICE_OPTION_1:
+                        case CHOICE_OPTION_1:
                             ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks);
                             SubtractMoney(5000);
                             RedrawRucksackShelfAfterPurchase();
@@ -76,7 +76,7 @@ void EventScript_0488_ShopEvent_Rucksack_PurchaseChoice(void)
                                 VarSet(VAR_SHOP_PURCHASE_CYCLE_COUNT, VarGet(VAR_SHOP_PURCHASE_CYCLE_COUNT) + 1);
                             }
                             break;
-                        case PROMPT_CHOICE_OPTION_2:
+                        case CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                             ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation_2);
                             break;

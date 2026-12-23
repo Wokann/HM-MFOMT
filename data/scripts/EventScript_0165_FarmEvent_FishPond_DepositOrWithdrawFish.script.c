@@ -27,19 +27,19 @@ void EventScript_0165_FarmEvent_FishPond_DepositOrWithdrawFish(void)
             CloseTalkWindow();
             switch (var_0)
             {
-                case PROMPT_CHOICE_OPTION_1:
+                case CHOICE_OPTION_1:
                     var_1 = VAR_FISH_POND_LARGE_FISH_COUNT;
                     var_2 = ITEM_FOOD_LARGE_FISH;
                     break;
-                case PROMPT_CHOICE_OPTION_2:
+                case CHOICE_OPTION_2:
                     var_1 = VAR_FISH_POND_MEDIUM_FISH_COUNT;
                     var_2 = ITEM_FOOD_MEDIUM_FISH;
                     break;
-                case PROMPT_CHOICE_OPTION_3:
+                case CHOICE_OPTION_3:
                     var_1 = VAR_FISH_POND_SMALL_FISH_COUNT;
                     var_2 = ITEM_FOOD_SMALL_FISH;
                     break;
-                case PROMPT_CHOICE_OPTION_4:
+                case CHOICE_OPTION_4:
                     return;
                 script_dead_jump:
             }

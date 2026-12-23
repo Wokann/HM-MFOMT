@@ -105,7 +105,7 @@ void EventScript_1092_NPCEvent_Van_DialogueAndGiftResponses(void)
                 var_4 = ShowTalkPromptWith2Choices(gText_NPCEvent_Van_DialogueAndGiftResponses_SpecialOfferPurchasePrompt, gText_NPCEvent_Van_DialogueAndGiftResponses_SpecialOfferPurchaseChoiceBuy, gText_NPCEvent_Van_DialogueAndGiftResponses_SpecialOfferPurchaseChoiceDecline);
                 switch (var_4)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         ShowTalkMessage(gText_NPCEvent_Van_DialogueAndGiftResponses_SharedSpecialOfferPurchaseAcceptedOrNeutralGiftResponse);
                         CloseTalkWindow();
                         PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
@@ -145,7 +145,7 @@ void EventScript_1092_NPCEvent_Van_DialogueAndGiftResponses(void)
                                 break;
                         }
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_VAN_AFRAID);
                         ShowTalkMessage(gText_NPCEvent_Van_DialogueAndGiftResponses_SpecialOfferPurchaseDeclined);
                         break;

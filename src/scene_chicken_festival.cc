@@ -283,7 +283,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                         break;
                     case UI_WINDOW_CHOICES:
                         switch (ui_state->GetChoiceResult()) {
-                        case PROMPT_CHOICE_OPTION_1:
+                        case CHOICE_OPTION_1:
                             switch (round_index) {
                             case CHICKEN_ROUND_FIRST:
                                 SetUiWindowText(
@@ -304,7 +304,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                             ui_state->DisableResume();
                             timer = 0;
                             break;
-                        case PROMPT_CHOICE_OPTION_2:
+                        case CHOICE_OPTION_2:
                             show_instructions = 1;
                             break;
                         }
@@ -2257,7 +2257,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
         case UI_WINDOW_CHOICES:
             switch (core->ui_state->GetChoiceResult())
             {
-            case PROMPT_CHOICE_OPTION_1:
+            case CHOICE_OPTION_1:
                 switch (core->round_index)
                 {
                 case CHICKEN_ROUND_FIRST:
@@ -2273,7 +2273,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 core->ui_state->DisableResume();
                 timer = 0;
                 break;
-            case PROMPT_CHOICE_OPTION_2:
+            case CHOICE_OPTION_2:
                 core->instruction_page = CHICKEN_INSTRUCTION_INTRODUCTION;
                 core->show_instructions = 1;
                 break;

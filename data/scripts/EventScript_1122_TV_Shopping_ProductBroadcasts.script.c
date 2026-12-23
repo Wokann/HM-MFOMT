@@ -726,7 +726,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                         var_2 = ShowTalkPromptWith4Choices(gText_TV_Shopping_SharedStEmeraldAcademyFileCaption, gText_TV_Shopping_SharedIncrementChoice, gText_TV_Shopping_SharedDecrementChoice, gText_TV_Shopping_SharedWatchTelevisionChoice, gText_TV_Shopping_SharedTurnOffTelevisionChoice);
                         switch (var_2)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (VarGet(VAR_TV_ST_EMERALD_ACADEMY_EPISODE_INDEX) == 9)
                                 {
                                     VarSet(VAR_TV_ST_EMERALD_ACADEMY_EPISODE_INDEX, 0);
@@ -737,7 +737,7 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                                 }
                                 var_3 = FALSE;
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 if (VarGet(VAR_TV_ST_EMERALD_ACADEMY_EPISODE_INDEX) == 0)
                                 {
                                     VarSet(VAR_TV_ST_EMERALD_ACADEMY_EPISODE_INDEX, 9);
@@ -748,10 +748,10 @@ void EventScript_1122_TV_Shopping_ProductBroadcasts(void)
                                 }
                                 var_3 = FALSE;
                                 break;
-                            case PROMPT_CHOICE_OPTION_3:
+                            case CHOICE_OPTION_3:
                                 var_3 = TRUE;
                                 break;
-                            case PROMPT_CHOICE_OPTION_4:
+                            case CHOICE_OPTION_4:
                                 EndTelevisionProgram();
                                 CloseTalkWindow();
                                 return;

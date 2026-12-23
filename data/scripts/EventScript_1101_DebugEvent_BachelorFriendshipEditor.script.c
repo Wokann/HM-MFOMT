@@ -36,19 +36,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_KaiLoveValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_DecreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_KAI, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_KAI, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -75,19 +75,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_CliffLoveValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_DecreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_CLIFF, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_CLIFF, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -114,19 +114,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_DoctorLoveValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_DecreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_DOCTOR, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_DOCTOR, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -153,19 +153,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_RickLoveValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_DecreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_RICK, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_RICK, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -192,19 +192,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_GrayLoveValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_DecreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_GRAY, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_GRAY, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -251,19 +251,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_KappaLoveValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_DecreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_KAPPA, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_KAPPA, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -290,19 +290,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_WonLoveValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_DecreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_WON, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_WON, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -329,19 +329,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_GourmetLoveValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_DecreaseLoveBy1000, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_GOURMET, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_GOURMET, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -390,19 +390,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_LilliaFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_LILLIA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_LILLIA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -420,19 +420,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_RickFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_RICK, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_RICK, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -454,19 +454,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_PopuriFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_POPURI, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_POPURI, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -484,19 +484,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_KaiFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_KAI, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_KAI, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -525,19 +525,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_DoctorFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_DOCTOR, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_DOCTOR, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -555,19 +555,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_ElliFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ELLI, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ELLI, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -589,19 +589,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_StuFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_STU, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_STU, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -619,19 +619,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_EllenFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ELLEN, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ELLEN, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -660,19 +660,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_KarenFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_KAREN, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_KAREN, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -690,19 +690,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_JeffFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_JEFF, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_JEFF, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -724,19 +724,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_SashaFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_SASHA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_SASHA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -769,19 +769,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_BarleyFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_BARLEY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_BARLEY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -799,19 +799,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_MayFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_MAY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_MAY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -833,19 +833,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_SaibaraFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_SAIBARA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_SAIBARA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -863,19 +863,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_GrayFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_GRAY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_GRAY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -904,19 +904,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_DukeFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_DUKE, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_DUKE, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -934,19 +934,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_MannaFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_MANNA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_MANNA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -968,19 +968,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_ThomasFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_THOMAS, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_THOMAS, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -998,19 +998,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_HarrisFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_HARRIS, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_HARRIS, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1039,19 +1039,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_BasilFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_BASIL, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_BASIL, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1069,19 +1069,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_AnnaFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ANNA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ANNA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1103,19 +1103,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_MaryFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_MARY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_MARY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1133,19 +1133,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_CarterFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_CARTER, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_CARTER, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1174,19 +1174,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_DougFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_DOUG, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_DOUG, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1204,19 +1204,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_AnnFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ANN, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ANN, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1238,19 +1238,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_CliffFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_CLIFF, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_CLIFF, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1283,19 +1283,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_WonFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_WON, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_WON, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1313,19 +1313,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_GourmetFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_GOURMET, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_GOURMET, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1347,19 +1347,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_GotzFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_GOTZ, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_GOTZ, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1377,19 +1377,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_ZackFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ZACK, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ZACK, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1418,19 +1418,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_HarvestGoddessFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_HARVEST_GODDESS, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_HARVEST_GODDESS, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1448,19 +1448,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_StaidFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_STAID, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_STAID, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1482,19 +1482,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_NappyFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_NAPPY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_NAPPY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1512,19 +1512,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_BoldFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_BOLD, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_BOLD, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1553,19 +1553,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_ChefFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_CHEF, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_CHEF, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1583,19 +1583,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_AquaFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_AQUA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_AQUA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1617,19 +1617,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_HoggyFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_HOGGY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_HOGGY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1647,19 +1647,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_TimidFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_TIMID, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_TIMID, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1688,19 +1688,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_VanFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_VAN, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_VAN, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1718,19 +1718,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_LouOrRubyFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_LOU_OR_RUBY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_LOU_OR_RUBY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1752,19 +1752,19 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_BachelorFriendshipEditor_ChildFriendshipValueDisplay, gText_DebugEvent_BachelorFriendshipEditor_IncreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_DecreaseFriendshipBy10, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_CHILD, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_CHILD, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;

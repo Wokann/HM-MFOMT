@@ -35,7 +35,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                 var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_PhoneCallCostPrompt, gText_TV_Shopping_PhoneOrder_ChoiceMakePhoneCall, gText_TV_Shopping_PhoneOrder_ChoiceCancelPhoneCall);
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         if (GetMoney() >= 10)
                         {
                             SubtractMoney(10);
@@ -47,7 +47,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                             return;
                         }
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         CloseTalkWindow();
                         return;
                     script_dead_jump:
@@ -60,7 +60,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_ClockMenuEntry, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 2000)
                                 {
                                     SubtractMoney(2000);
@@ -71,7 +71,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -81,7 +81,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_MirrorPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 1000)
                                 {
                                     SubtractMoney(1000);
@@ -92,7 +92,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -102,7 +102,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_RefrigeratorPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 2500)
                                 {
                                     SubtractMoney(2500);
@@ -113,7 +113,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -123,7 +123,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_ShelfPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 2500)
                                 {
                                     SubtractMoney(2500);
@@ -134,7 +134,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -144,7 +144,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_KitchenPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 4000)
                                 {
                                     SubtractMoney(4000);
@@ -155,7 +155,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -165,7 +165,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_CarpetPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 5000)
                                 {
                                     SubtractMoney(5000);
@@ -176,7 +176,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -186,7 +186,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_BigBedPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 10000)
                                 {
                                     SubtractMoney(10000);
@@ -197,7 +197,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -207,7 +207,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_KnifePurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 1500)
                                 {
                                     SubtractMoney(1500);
@@ -218,7 +218,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -228,7 +228,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_FryingPanPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 1200)
                                 {
                                     SubtractMoney(1200);
@@ -239,7 +239,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -249,7 +249,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_PotPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 1000)
                                 {
                                     SubtractMoney(1000);
@@ -260,7 +260,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -270,7 +270,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_MixerPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 1200)
                                 {
                                     SubtractMoney(1200);
@@ -281,7 +281,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -291,7 +291,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_WhiskPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 500)
                                 {
                                     SubtractMoney(500);
@@ -302,7 +302,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -312,7 +312,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_RollingPinPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 750)
                                 {
                                     SubtractMoney(750);
@@ -323,7 +323,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -333,7 +333,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_OvenPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 2500)
                                 {
                                     SubtractMoney(2500);
@@ -344,7 +344,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -354,7 +354,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_SeasoningSetPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 2500)
                                 {
                                     SubtractMoney(2500);
@@ -365,7 +365,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }
@@ -375,7 +375,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                         var_0 = ShowTalkPromptWith2Choices(gText_TV_Shopping_PhoneOrder_PowerBerryPurchaseOption, gText_TV_Shopping_PhoneOrder_ChoiceBuyItem, gText_TV_Shopping_PhoneOrder_ChoiceDeclinePurchase);
                         switch (var_0)
                         {
-                            case PROMPT_CHOICE_OPTION_1:
+                            case CHOICE_OPTION_1:
                                 if (GetMoney() >= 10000)
                                 {
                                     SubtractMoney(10000);
@@ -386,7 +386,7 @@ void EventScript_0294_TV_Shopping_PhoneOrder(void)
                                     var_1 = TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS;
                                 }
                                 break;
-                            case PROMPT_CHOICE_OPTION_2:
+                            case CHOICE_OPTION_2:
                                 var_1 = TV_SHOPPING_PHONE_ORDER_DECLINED;
                                 break;
                         }

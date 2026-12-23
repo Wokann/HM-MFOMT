@@ -43,7 +43,7 @@ void EventScript_1282_FestivalEvent_FireworksFestival_Invitation_Gray(void)
             var_0 = ShowTalkPromptWith2Choices(gText_FestivalEvent_FireworksFestival_Invitation_Gray_LetsWatchThemTogether, gText_FestivalEvent_FireworksFestival_Invitation_Gray_Ask, gText_FestivalEvent_FireworksFestival_Invitation_Gray_DontAsk);
             switch (var_0)
             {
-                case PROMPT_CHOICE_OPTION_1:
+                case CHOICE_OPTION_1:
                     CloseTalkWindow();
                     VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_GRAY);
                     OpenTalkWindow();
@@ -55,7 +55,7 @@ void EventScript_1282_FestivalEvent_FireworksFestival_Invitation_Gray(void)
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     JumpToScript(EventScript_1272_FestivalEvent_FireworksFestival_PartnerDialogueAndClosing);
                     break;
-                case PROMPT_CHOICE_OPTION_2:
+                case CHOICE_OPTION_2:
                     CloseTalkWindow();
                     break;
             }

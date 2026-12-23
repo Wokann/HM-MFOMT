@@ -61,7 +61,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                 var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_PlayerScoreHeading, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
                                                 switch (var_0)
                                                 {
-                                                    case PROMPT_CHOICE_OPTION_1:
+                                                    case CHOICE_OPTION_1:
                                                         if (VarGet(VAR_TV_MINE_RESEARCH_GROUP_EPISODE_INDEX) == 12)
                                                         {
                                                             VarSet(VAR_TV_MINE_RESEARCH_GROUP_EPISODE_INDEX, 0);
@@ -72,7 +72,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_2:
+                                                    case CHOICE_OPTION_2:
                                                         if (VarGet(VAR_TV_MINE_RESEARCH_GROUP_EPISODE_INDEX) == 0)
                                                         {
                                                             VarSet(VAR_TV_MINE_RESEARCH_GROUP_EPISODE_INDEX, 12);
@@ -83,10 +83,10 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_3:
+                                                    case CHOICE_OPTION_3:
                                                         var_2 = TRUE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_4:
+                                                    case CHOICE_OPTION_4:
                                                         EndTelevisionProgram();
                                                         CloseTalkWindow();
                                                         return;
@@ -125,7 +125,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                 }
                                                 switch (var_0)
                                                 {
-                                                    case PROMPT_CHOICE_OPTION_1:
+                                                    case CHOICE_OPTION_1:
                                                         if (VarGet(VAR_TV_FAIRY_AND_ME_HIS_STORY_EPISODE_INDEX) == 37)
                                                         {
                                                             VarSet(VAR_TV_FAIRY_AND_ME_HIS_STORY_EPISODE_INDEX, 0);
@@ -136,7 +136,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_2:
+                                                    case CHOICE_OPTION_2:
                                                         if (VarGet(VAR_TV_FAIRY_AND_ME_HIS_STORY_EPISODE_INDEX) == 0)
                                                         {
                                                             VarSet(VAR_TV_FAIRY_AND_ME_HIS_STORY_EPISODE_INDEX, 37);
@@ -147,10 +147,10 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_3:
+                                                    case CHOICE_OPTION_3:
                                                         var_2 = TRUE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_4:
+                                                    case CHOICE_OPTION_4:
                                                         EndTelevisionProgram();
                                                         CloseTalkWindow();
                                                         return;
@@ -189,7 +189,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                 }
                                                 switch (var_0)
                                                 {
-                                                    case PROMPT_CHOICE_OPTION_1:
+                                                    case CHOICE_OPTION_1:
                                                         if (VarGet(VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX) == 37)
                                                         {
                                                             VarSet(VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX, 0);
@@ -200,7 +200,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_2:
+                                                    case CHOICE_OPTION_2:
                                                         if (VarGet(VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX) == 0)
                                                         {
                                                             VarSet(VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX, 37);
@@ -211,10 +211,10 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_3:
+                                                    case CHOICE_OPTION_3:
                                                         var_2 = TRUE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_4:
+                                                    case CHOICE_OPTION_4:
                                                         EndTelevisionProgram();
                                                         CloseTalkWindow();
                                                         return;
@@ -364,7 +364,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
 #endif
                                                 switch (var_0)
                                                 {
-                                                    case PROMPT_CHOICE_OPTION_1:
+                                                    case CHOICE_OPTION_1:
                                                         if (VarGet(VAR_TV_MINERAL_TOWN_FRIENDS_PROFILE_INDEX) == 39)
                                                         {
                                                             VarSet(VAR_TV_MINERAL_TOWN_FRIENDS_PROFILE_INDEX, 0);
@@ -375,7 +375,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_2:
+                                                    case CHOICE_OPTION_2:
                                                         if (VarGet(VAR_TV_MINERAL_TOWN_FRIENDS_PROFILE_INDEX) == 0)
                                                         {
                                                             VarSet(VAR_TV_MINERAL_TOWN_FRIENDS_PROFILE_INDEX, 39);
@@ -386,10 +386,10 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_3:
+                                                    case CHOICE_OPTION_3:
                                                         var_2 = TRUE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_4:
+                                                    case CHOICE_OPTION_4:
                                                         EndTelevisionProgram();
                                                         CloseTalkWindow();
                                                         return;
@@ -417,7 +417,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
 #endif
                                                 switch (var_0)
                                                 {
-                                                    case PROMPT_CHOICE_OPTION_1:
+                                                    case CHOICE_OPTION_1:
                                                         if (VarGet(VAR_TV_CARD_COLLECTOR_CHISATO_EPISODE_INDEX) == 11)
                                                         {
                                                             VarSet(VAR_TV_CARD_COLLECTOR_CHISATO_EPISODE_INDEX, 0);
@@ -428,7 +428,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_2:
+                                                    case CHOICE_OPTION_2:
                                                         if (VarGet(VAR_TV_CARD_COLLECTOR_CHISATO_EPISODE_INDEX) == 0)
                                                         {
                                                             VarSet(VAR_TV_CARD_COLLECTOR_CHISATO_EPISODE_INDEX, 11);
@@ -439,10 +439,10 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_3:
+                                                    case CHOICE_OPTION_3:
                                                         var_2 = TRUE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_4:
+                                                    case CHOICE_OPTION_4:
                                                         EndTelevisionProgram();
                                                         CloseTalkWindow();
                                                         return;
@@ -470,7 +470,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
 #endif
                                                 switch (var_0)
                                                 {
-                                                    case PROMPT_CHOICE_OPTION_1:
+                                                    case CHOICE_OPTION_1:
                                                         if (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) == 19)
                                                         {
                                                             VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, 0);
@@ -481,7 +481,7 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_2:
+                                                    case CHOICE_OPTION_2:
                                                         if (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) == 0)
                                                         {
                                                             VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, 19);
@@ -492,10 +492,10 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         }
                                                         var_2 = FALSE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_3:
+                                                    case CHOICE_OPTION_3:
                                                         var_2 = TRUE;
                                                         break;
-                                                    case PROMPT_CHOICE_OPTION_4:
+                                                    case CHOICE_OPTION_4:
                                                         EndTelevisionProgram();
                                                         CloseTalkWindow();
                                                         return;

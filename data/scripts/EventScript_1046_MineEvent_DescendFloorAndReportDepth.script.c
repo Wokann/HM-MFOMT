@@ -12,7 +12,7 @@ void EventScript_1046_MineEvent_DescendFloorAndReportDepth(void)
     CloseTalkWindow();
     switch (var_0)
     {
-        case PROMPT_CHOICE_OPTION_1:
+        case CHOICE_OPTION_1:
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             DescendMineFloor();
             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -114,7 +114,7 @@ void EventScript_1046_MineEvent_DescendFloorAndReportDepth(void)
                 }
             }
             break;
-        case PROMPT_CHOICE_OPTION_2:
+        case CHOICE_OPTION_2:
             break;
     }
 }

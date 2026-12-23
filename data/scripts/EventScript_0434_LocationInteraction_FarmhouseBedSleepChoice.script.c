@@ -14,7 +14,7 @@ void EventScript_0434_LocationInteraction_FarmhouseBedSleepChoice(void)
         CloseTalkWindow();
         switch (var_0)
         {
-            case PROMPT_CHOICE_OPTION_1:
+            case CHOICE_OPTION_1:
                 PreparePlayerForScriptedAnimation();
                 if (Y(GetEntityY(ENTITY_PLAYER)) != Y(76))
                 {
@@ -43,7 +43,7 @@ void EventScript_0434_LocationInteraction_FarmhouseBedSleepChoice(void)
                 ChangePlayerStaminaAndFatigue(50, NEG(5));
                 JumpToScript(EventScript_1056_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                 break;
-            case PROMPT_CHOICE_OPTION_2:
+            case CHOICE_OPTION_2:
                 break;
         }
     }
