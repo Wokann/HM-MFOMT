@@ -11,7 +11,7 @@ struct BarnAnimalMovementState
 {
     u16 frames_remaining;
     u8 behavior;
-    u8 unknown_03;
+    u8 movement_high_byte;
 };
 
 struct BarnAnimal : public Livestock

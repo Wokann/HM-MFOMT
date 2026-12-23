@@ -8,7 +8,7 @@ GameStateSaveImage::GameStateSaveImage(GameStateSaveImage const & other)
       owns_seaside_cottage(other.owns_seaside_cottage),
       obtained_mythic_tool(other.obtained_mythic_tool),
       offered_small_fish_at_beach(other.offered_small_fish_at_beach),
-      save_flags_unknown(other.save_flags_unknown),
+      preserved_save_flags(other.preserved_save_flags),
       sprite_harvesting_record(other.sprite_harvesting_record),
       sprite_animal_care_record(other.sprite_animal_care_record),
       sprite_watering_record(other.sprite_watering_record),
@@ -289,7 +289,7 @@ GameEventState::GameEventState(GameEventState const & other)
     collect_power_berry_event_state = other.collect_power_berry_event_state;
     kappa_mystic_berry_reward_state = other.kappa_mystic_berry_reward_state;
     kappa_daily_appearance_event_state = other.kappa_daily_appearance_event_state;
-    kappa_event_unknown = other.kappa_event_unknown;
+    unmapped_kappa_event_flag = other.unmapped_kappa_event_flag;
     kappa_jewel_exchange_state = other.kappa_jewel_exchange_state;
     unknown_013 = other.unknown_013;
     village_girls_cooking_request_event_state = other.village_girls_cooking_request_event_state;
@@ -331,8 +331,8 @@ GameEventState::GameEventState(GameEventState const & other)
         other.achievement_collected_every_spring_mine_item_state;
     achievement_collected_every_lake_mine_item_state = other.achievement_collected_every_lake_mine_item_state;
 
-    family_event_unknown_1 = other.family_event_unknown_1;
-    family_event_unknown_2 = other.family_event_unknown_2;
+    unmapped_family_event_state_1 = other.unmapped_family_event_state_1;
+    unmapped_family_event_state_2 = other.unmapped_family_event_state_2;
     kappa_anniversary_and_birthday_event_state = other.kappa_anniversary_and_birthday_event_state;
     kappa_fiftieth_anniversary_gift_event_state = other.kappa_fiftieth_anniversary_gift_event_state;
     kappa_family_event_child_stage_1_state = other.kappa_family_event_child_stage_1_state;
@@ -342,8 +342,8 @@ GameEventState::GameEventState(GameEventState const & other)
     kappa_childbirth_event_state = other.kappa_childbirth_event_state;
     kappa_child_first_steps_event_state = other.kappa_child_first_steps_event_state;
     kappa_child_injury_event_state = other.kappa_child_injury_event_state;
-    family_event_unknown_3 = other.family_event_unknown_3;
-    family_event_unknown_4 = other.family_event_unknown_4;
+    unmapped_family_event_state_3 = other.unmapped_family_event_state_3;
+    unmapped_family_event_state_4 = other.unmapped_family_event_state_4;
     won_anniversary_and_birthday_event_state = other.won_anniversary_and_birthday_event_state;
     won_fiftieth_anniversary_gift_event_state = other.won_fiftieth_anniversary_gift_event_state;
     won_family_event_child_stage_1_state = other.won_family_event_child_stage_1_state;
@@ -353,8 +353,8 @@ GameEventState::GameEventState(GameEventState const & other)
     won_childbirth_event_state = other.won_childbirth_event_state;
     won_child_first_steps_event_state = other.won_child_first_steps_event_state;
     won_child_injury_event_state = other.won_child_injury_event_state;
-    family_event_unknown_5 = other.family_event_unknown_5;
-    family_event_unknown_6 = other.family_event_unknown_6;
+    unmapped_family_event_state_5 = other.unmapped_family_event_state_5;
+    unmapped_family_event_state_6 = other.unmapped_family_event_state_6;
     gourmet_anniversary_and_birthday_event_state = other.gourmet_anniversary_and_birthday_event_state;
     gourmet_fiftieth_anniversary_gift_event_state = other.gourmet_fiftieth_anniversary_gift_event_state;
     gourmet_family_event_child_stage_1_state = other.gourmet_family_event_child_stage_1_state;
@@ -423,7 +423,7 @@ GameEventState::GameEventState(GameEventState const & other)
     harvest_festival_session_phase = other.harvest_festival_session_phase;
     daily_reset_event_flag = other.daily_reset_event_flag;
     moon_viewing_festival_event_state = other.moon_viewing_festival_event_state;
-    festival_unknown = other.festival_unknown;
+    unmapped_festival_flag = other.unmapped_festival_flag;
     festival_moon_viewing_partner_index = other.festival_moon_viewing_partner_index;
 
     fall_festival_horse_race_invitation_event_state = other.fall_festival_horse_race_invitation_event_state;
@@ -680,8 +680,8 @@ GameEventState::GameEventState(GameEventState const & other)
     shop_purchase_count_cyclic = other.shop_purchase_count_cyclic;
     queen_of_the_night_offerings_toward_pressed_flower =
         other.queen_of_the_night_offerings_toward_pressed_flower;
-    event_flag_unknown_1 = other.event_flag_unknown_1;
-    event_flag_unknown_2 = other.event_flag_unknown_2;
+    unmapped_event_flag_1 = other.unmapped_event_flag_1;
+    unmapped_event_flag_2 = other.unmapped_event_flag_2;
     harvest_goddess_rock_paper_scissors_100_win_achievement_recorded =
         other.harvest_goddess_rock_paper_scissors_100_win_achievement_recorded;
     harvest_goddess_number_guessing_100_win_achievement_recorded =

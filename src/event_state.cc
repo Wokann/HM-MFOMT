@@ -283,7 +283,7 @@ GameEventState::GameEventState()
     collect_power_berry_event_state = 0;
     kappa_mystic_berry_reward_state = 0;
     kappa_daily_appearance_event_state = 0;
-    kappa_event_unknown = 0;
+    unmapped_kappa_event_flag = 0;
     kappa_jewel_exchange_state = 0;
     unknown_013 = 0;
     village_girls_cooking_request_event_state = 0;
@@ -324,8 +324,8 @@ GameEventState::GameEventState()
     achievement_collected_every_spring_mine_item_state = 0;
     achievement_collected_every_lake_mine_item_state = 0;
 
-    family_event_unknown_1 = 0;
-    family_event_unknown_2 = 0;
+    unmapped_family_event_state_1 = 0;
+    unmapped_family_event_state_2 = 0;
     kappa_anniversary_and_birthday_event_state = 0;
     kappa_fiftieth_anniversary_gift_event_state = 0;
     kappa_family_event_child_stage_1_state = 0;
@@ -335,8 +335,8 @@ GameEventState::GameEventState()
     kappa_childbirth_event_state = 0;
     kappa_child_first_steps_event_state = 0;
     kappa_child_injury_event_state = 0;
-    family_event_unknown_3 = 0;
-    family_event_unknown_4 = 0;
+    unmapped_family_event_state_3 = 0;
+    unmapped_family_event_state_4 = 0;
     won_anniversary_and_birthday_event_state = 0;
     won_fiftieth_anniversary_gift_event_state = 0;
     won_family_event_child_stage_1_state = 0;
@@ -346,8 +346,8 @@ GameEventState::GameEventState()
     won_childbirth_event_state = 0;
     won_child_first_steps_event_state = 0;
     won_child_injury_event_state = 0;
-    family_event_unknown_5 = 0;
-    family_event_unknown_6 = 0;
+    unmapped_family_event_state_5 = 0;
+    unmapped_family_event_state_6 = 0;
     gourmet_anniversary_and_birthday_event_state = 0;
     gourmet_fiftieth_anniversary_gift_event_state = 0;
     gourmet_family_event_child_stage_1_state = 0;
@@ -416,7 +416,7 @@ GameEventState::GameEventState()
     harvest_festival_session_phase = 0;
     daily_reset_event_flag = 0;
     moon_viewing_festival_event_state = 0;
-    festival_unknown = 0;
+    unmapped_festival_flag = 0;
     festival_moon_viewing_partner_index = 0;
 
     fall_festival_horse_race_invitation_event_state = 0;
@@ -637,8 +637,8 @@ GameEventState::GameEventState()
     cooking_festival_wins = 0;
     shop_purchase_count_cyclic = 0;
     queen_of_the_night_offerings_toward_pressed_flower = 0;
-    event_flag_unknown_1 = 0;
-    event_flag_unknown_2 = 0;
+    unmapped_event_flag_1 = 0;
+    unmapped_event_flag_2 = 0;
     harvest_goddess_rock_paper_scissors_100_win_achievement_recorded = 0;
     harvest_goddess_number_guessing_100_win_achievement_recorded = 0;
     gourmet_lunch_visit_occurred_this_month = 0;

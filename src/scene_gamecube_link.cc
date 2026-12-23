@@ -14,7 +14,7 @@ GameCubeLinkUiCore::GameCubeLinkUiCore(GameStateSaveImage * image)
     : result(GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED),
       data(new GameCubeLinkSaveData(image)), save(image),
       ui(0, 29, 0, 0, ObjTileCollection(), ObjPaletteCollection()),
-      music(1), link_ui_unknown_1(0), phase(0), phase_changed(true)
+      music(1), link_ui_initial_byte(0), phase(0), phase_changed(true)
 {
 }
 
