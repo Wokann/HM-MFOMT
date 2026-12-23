@@ -6,7 +6,7 @@
 #if defined(REGION_JP)
 #define INTRO_SCENE_RESOURCE_MINIMUM 0x6B00
 #define INTRO_SCENE_REPEAT_8(step) step step step step step step step step
-#else
+#elif defined(REGION_US)
 #define INTRO_SCENE_RESOURCE_MINIMUM 0x6A00
 #endif
 
@@ -46,6 +46,83 @@ union IntroSceneResourceFlags
     } bits;
 };
 
+
+enum IntroResourceIndex {
+    INTRO_RESOURCE_PLAYER = 0,
+    INTRO_RESOURCE_DOG = 1,
+    INTRO_RESOURCE_HORSE = 2,
+    INTRO_RESOURCE_COW = 3,
+    INTRO_RESOURCE_SHEEP = 4,
+    INTRO_RESOURCE_LEFT_CHICKEN = 5,
+    INTRO_RESOURCE_RIGHT_CHICKEN = 6,
+    INTRO_RESOURCE_SHADOW = 7,
+    INTRO_RESOURCE_LOGO = 8,
+    INTRO_RESOURCE_SUBTITLE = 9,
+    INTRO_RESOURCE_NEW_GAME = 10,
+    INTRO_RESOURCE_CONTINUE = 11,
+    INTRO_RESOURCE_COPYRIGHT = 12,
+    INTRO_RESOURCE_CURSOR = 13,
+    INTRO_RESOURCE_COUNT,
+};
+
+enum IntroRunState {
+    INTRO_RUN_SPLASH = 0,
+    INTRO_RUN_TITLE = 1,
+};
+
+enum IntroPhase {
+    INTRO_PHASE_SPLASH_FADE_IN = 0,
+    INTRO_PHASE_SPLASH_HOLD = 1,
+    INTRO_PHASE_SPLASH_FADE_OUT = 2,
+    INTRO_PHASE_TITLE_FADE_IN = 3,
+    INTRO_PHASE_PLAYER_ENTRANCE = 4,
+    INTRO_PHASE_LOOK_AROUND = 5,
+    INTRO_PHASE_WHISTLE = 6,
+    INTRO_PHASE_DOG_ENTRANCE = 7,
+    INTRO_PHASE_CELEBRATE = 8,
+    INTRO_PHASE_DROP_LOGO = 9,
+    INTRO_PHASE_ZOOM_LOGO = 10,
+    INTRO_PHASE_SKIP_ANIMATION = 11,
+    INTRO_PHASE_PREPARE_MENU = 12,
+    INTRO_PHASE_SELECT_OPTION = 13,
+    INTRO_PHASE_CONFIRM_OPTION = 14,
+    INTRO_PHASE_START_FADE_OUT = 15,
+    INTRO_PHASE_WAIT_FADE_OUT = 16,
+};
+
+enum IntroDogBarkState {
+    INTRO_BARK_IDLE = 0,
+    INTRO_BARK_START = 1,
+    INTRO_BARK_REPEAT = 2,
+    INTRO_BARK_FINISH = 3,
+};
+
+enum IntroLivestockMotion {
+    INTRO_LIVESTOCK_IDLE = 0,
+    INTRO_LIVESTOCK_APPROACH = 1,
+    INTRO_LIVESTOCK_SETTLE = 2,
+};
+
+enum IntroChickenMotion {
+    INTRO_CHICKENS_HIDDEN = 0,
+    INTRO_CHICKENS_SPREAD = 1,
+    INTRO_CHICKENS_CONVERGE = 2,
+    INTRO_CHICKENS_LAND = 3,
+    INTRO_CHICKENS_WAIT = 4,
+    INTRO_CHICKENS_IDLE = 5,
+    INTRO_CHICKENS_SKIP_TO_LANDING = 9,
+};
+
+enum IntroShadowType {
+    INTRO_SHADOW_SMALL_ANIMAL = 0,
+    INTRO_SHADOW_DEFAULT = 1,
+    INTRO_SHADOW_LIVESTOCK = 2,
+};
+
+enum IntroMenuChoice {
+    INTRO_MENU_NEW_GAME = 0,
+    INTRO_MENU_CONTINUE = 1,
+};
 
 struct IntroSceneResourceState
 {
@@ -112,7 +189,7 @@ struct IntroSceneCore : HardwareContext
     IndexedResourceArchive intro_archive;
     IndexedResourceArchive small_archive;
     IndexedResourceArchive actor_archive;
-    IntroSceneResourceState resources[14];
+    IntroSceneResourceState resources[INTRO_RESOURCE_COUNT];
     // Resource 9 follows resource 8's OBJ tiles: initialization stores the
     // first upload's byte count / 32, and drawing uses it as the tile index.
     // Preserve the following untouched bytes; the native store is a halfword.
@@ -121,33 +198,33 @@ struct IntroSceneCore : HardwareContext
     // The frame renderer writes these four signed coefficients to OAM
     // matrix 0. The sequence changes its diagonal from 0x400 to 0x100.
     IndexedResourceSpriteMatrix sprite_matrix;
-    i8 paired_actor_motion_phase;
+    i8 chicken_motion;
     i8 title_option_count;
-    i8 continuation;
+    i8 menu_choice;
     ObjTilePoolOwner state_reservation;
     ObjPalettePoolOwner pool_reservation;
-    IntroSceneHardwareStateHandle state_handle_6C78;
-    IntroSceneHardwarePoolHandle pool_handle_6C80;
-    IntroSceneHardwareStateHandle state_handle_6C88;
-    IntroSceneHardwarePoolHandle pool_handle_6C90;
-    IntroSceneHardwareStateHandle state_handle_6C98;
-    IntroSceneHardwarePoolHandle pool_handle_6CA0;
-    IntroSceneHardwareStateHandle state_handle_6CA8;
-    IntroSceneHardwareStateHandle state_handle_6CB0;
-    IntroSceneHardwarePoolHandle pool_handle_6CB8;
-    IntroSceneHardwareStateHandle state_handle_6CC0;
-    IntroSceneHardwarePoolHandle pool_handle_6CC8;
-    IntroSceneHardwareStateHandle state_handle_6CD0;
-    IntroSceneHardwareStateHandle state_handle_6CD8;
-    IntroSceneHardwareStateHandle state_handle_6CE0;
-    IntroSceneHardwarePoolHandle pool_handle_6CE8;
-    IntroSceneHardwareStateHandle state_handle_6CF0;
-    IntroSceneHardwareStateHandle state_handle_6CF8;
-    IntroSceneHardwarePoolHandle pool_handle_6D00;
-    IntroSceneHardwareStateHandle state_handle_6D08;
-    IntroSceneHardwarePoolHandle pool_handle_6D10;
-    IntroSceneHardwareStateHandle state_handle_6D18;
-    IntroSceneHardwarePoolHandle pool_handle_6D20;
+    IntroSceneHardwareStateHandle player_tiles;
+    IntroSceneHardwarePoolHandle player_palette;
+    IntroSceneHardwareStateHandle horse_tiles;
+    IntroSceneHardwarePoolHandle horse_palette;
+    IntroSceneHardwareStateHandle cow_tiles;
+    IntroSceneHardwarePoolHandle cow_palette;
+    IntroSceneHardwareStateHandle sheep_tiles;
+    IntroSceneHardwareStateHandle dog_tiles;
+    IntroSceneHardwarePoolHandle dog_palette;
+    IntroSceneHardwareStateHandle chicken_tiles;
+    IntroSceneHardwarePoolHandle sheep_chicken_palette;
+    IntroSceneHardwareStateHandle small_animal_shadow_tiles;
+    IntroSceneHardwareStateHandle default_shadow_tiles;
+    IntroSceneHardwareStateHandle livestock_shadow_tiles;
+    IntroSceneHardwarePoolHandle shadow_palette;
+    IntroSceneHardwareStateHandle new_game_tiles;
+    IntroSceneHardwareStateHandle continue_tiles;
+    IntroSceneHardwarePoolHandle menu_palette;
+    IntroSceneHardwareStateHandle copyright_tiles;
+    IntroSceneHardwarePoolHandle copyright_palette;
+    IntroSceneHardwareStateHandle cursor_tiles;
+    IntroSceneHardwarePoolHandle cursor_palette;
     u32 run_state;
     i32 startup_hold_frames;
     u16 background_scroll_x;
@@ -180,7 +257,7 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core);
 // Update resource playback, refresh changed OBJ data through the DMA queue,
 // and submit the opening scene's sprites. JP also submits resource 9.
 void RenderIntroSceneFrame(IntroSceneCore * core);
-void SubmitIntroSceneSprite(IntroSceneCore * core, int x, int y, int type);
+void SubmitIntroSceneShadow(IntroSceneCore * core, int x, int y, int shadow_type);
 SceneTransitionOwner RunIntroSceneCore(IntroSceneCore * core);
 
 EXTERN_C_END

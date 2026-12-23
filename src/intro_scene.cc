@@ -88,53 +88,61 @@ IntroSceneCore * ConstructIntroSceneCore(void * object)
     new (InPlace, small) IndexedResourceArchive(&gIntroSceneSmallIndexedArchive);
     IndexedResourceArchive * actors = &core->actor_archive;
     new (InPlace, actors) IndexedResourceArchive(&gActorIndexedResourceArchive);
-    InitializeIntroSceneResourceState(&core->resources[0], actors, 0x160);
-    InitializeIntroSceneResourceState(&core->resources[1], actors, 0x366);
-    InitializeIntroSceneResourceState(&core->resources[2], actors, 0x7B8);
-    InitializeIntroSceneResourceState(&core->resources[3], actors, 0x2CA);
-    InitializeIntroSceneResourceState(&core->resources[4], actors, 0x96C);
-    InitializeIntroSceneResourceState(&core->resources[5], actors, 0x760);
-    InitializeIntroSceneResourceState(&core->resources[6], actors, 0x760);
-    InitializeIntroSceneResourceState(&core->resources[7], actors, ANIMATION_SHADOW_SMALL_ANIMAL);
-    InitializeIntroSceneResourceState(&core->resources[8], intro, TITLE_LOGO);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_PLAYER], actors,
+        ANIMATION_PLAYER_RUN_EMPTY_HANDED_LEFT);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_DOG], actors,
+        ANIMATION_FARM_DOG_RUN_LEFT);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_HORSE], actors,
+        ANIMATION_FARM_HORSE_STATIONARY_3_LEFT);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_COW], actors,
+        ANIMATION_COW_WALK_LEFT);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_SHEEP], actors,
+        ANIMATION_SHEEP_WALK_RIGHT);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_LEFT_CHICKEN], actors,
+        ANIMATION_CHICKEN_HUNGRY);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_RIGHT_CHICKEN], actors,
+        ANIMATION_CHICKEN_HUNGRY);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_SHADOW], actors,
+        ANIMATION_SHADOW_SMALL_ANIMAL);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_LOGO], intro, TITLE_LOGO);
 #if TITLE_HAS_SUBTITLE
-    InitializeIntroSceneResourceState(&core->resources[9], intro, TITLE_SUBTITLE);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_SUBTITLE], intro, TITLE_SUBTITLE);
 #else
-    InitializeIntroSceneResourceState(&core->resources[9], intro, TITLE_LOGO);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_SUBTITLE], intro, TITLE_LOGO);
 #endif
-    InitializeIntroSceneResourceState(&core->resources[10], intro, TITLE_NEW_GAME);
-    InitializeIntroSceneResourceState(&core->resources[11], intro, TITLE_CONTINUE);
-    InitializeIntroSceneResourceState(&core->resources[12], intro, TITLE_COPYRIGHT);
-    InitializeIntroSceneResourceState(&core->resources[13], small, 0);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_NEW_GAME], intro, TITLE_NEW_GAME);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_CONTINUE], intro, TITLE_CONTINUE);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_COPYRIGHT], intro, TITLE_COPYRIGHT);
+    InitializeIntroSceneResourceState(&core->resources[INTRO_RESOURCE_CURSOR], small, 0);
     InitializeIntroSceneHardwareStateReservation(&core->state_reservation, 0, 0x300);
     new (InPlace, &core->pool_reservation) ObjPalettePoolOwner();
     core->pool_reservation.Reserve(9, 7);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6C78, 4);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6C80);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6C88, 4);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6C90);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6C98, 4);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6CA0);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6CA8, 4);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6CB0, 2);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6CB8);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6CC0, 2);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6CC8);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6CD0, 1);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6CD8, 1);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6CE0, 3);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6CE8);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6CF0, 5);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6CF8, 5);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6D00);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6D08, 6);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6D10);
-    InitializeIntroSceneHardwareStateHandle(&core->state_handle_6D18, 2);
-    InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6D20);
-    core->run_state = 0;
+    InitializeIntroSceneHardwareStateHandle(&core->player_tiles, 4);
+    InitializeIntroSceneHardwarePoolHandle(&core->player_palette);
+    InitializeIntroSceneHardwareStateHandle(&core->horse_tiles, 4);
+    InitializeIntroSceneHardwarePoolHandle(&core->horse_palette);
+    InitializeIntroSceneHardwareStateHandle(&core->cow_tiles, 4);
+    InitializeIntroSceneHardwarePoolHandle(&core->cow_palette);
+    InitializeIntroSceneHardwareStateHandle(&core->sheep_tiles, 4);
+    InitializeIntroSceneHardwareStateHandle(&core->dog_tiles, 2);
+    InitializeIntroSceneHardwarePoolHandle(&core->dog_palette);
+    InitializeIntroSceneHardwareStateHandle(&core->chicken_tiles, 2);
+    InitializeIntroSceneHardwarePoolHandle(&core->sheep_chicken_palette);
+    InitializeIntroSceneHardwareStateHandle(&core->small_animal_shadow_tiles, 1);
+    InitializeIntroSceneHardwareStateHandle(&core->default_shadow_tiles, 1);
+    InitializeIntroSceneHardwareStateHandle(&core->livestock_shadow_tiles, 3);
+    InitializeIntroSceneHardwarePoolHandle(&core->shadow_palette);
+    InitializeIntroSceneHardwareStateHandle(&core->new_game_tiles, 5);
+    InitializeIntroSceneHardwareStateHandle(&core->continue_tiles, 5);
+    InitializeIntroSceneHardwarePoolHandle(&core->menu_palette);
+    InitializeIntroSceneHardwareStateHandle(&core->copyright_tiles, 6);
+    InitializeIntroSceneHardwarePoolHandle(&core->copyright_palette);
+    InitializeIntroSceneHardwareStateHandle(&core->cursor_tiles, 2);
+    InitializeIntroSceneHardwarePoolHandle(&core->cursor_palette);
+    core->run_state = INTRO_RUN_SPLASH;
     core->startup_hold_frames = 0;
     core->title_option_count = 0;
-    core->continuation = 0;
+    core->menu_choice = INTRO_MENU_NEW_GAME;
     return core;
 }
 
@@ -145,20 +153,20 @@ SceneTransitionOwner RunIntroSceneCore(IntroSceneCore * core)
     {
         switch (core->run_state)
         {
-        case 0:
+        case INTRO_RUN_SPLASH:
             StartIntroSceneCore(core);
-            core->run_state = 1;
+            core->run_state = INTRO_RUN_TITLE;
             break;
-        case 1:
+        case INTRO_RUN_TITLE:
             if (RunIntroSceneSequence(core) == 1)
                 goto choose_continuation;
-            core->run_state = 0;
+            core->run_state = INTRO_RUN_SPLASH;
             break;
         }
     } while (!finished);
 
 choose_continuation:
-    if (core->continuation == 0)
+    if (core->menu_choice == INTRO_MENU_NEW_GAME)
         return SceneTransitionOwner(new IntroNameEntryTransition);
     else
         return SceneTransitionOwner(new IntroMenuTransition);
@@ -174,7 +182,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
         GetHardwareDisplayState(&core->state)));
     BeginHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 0);
     GetHardwareCommandList(&core->state)->Append(owner.object);
-    core->startup_phase = 0;
+    core->startup_phase = INTRO_PHASE_SPLASH_FADE_IN;
     core->music_players[0].Start(AUDIO_UNUSED_SLOT_000);
 
     bool finished = false;
@@ -184,14 +192,14 @@ void StartIntroSceneCore(IntroSceneCore * core)
         UpdateHardwareInput(&core->state);
         switch (core->startup_phase)
         {
-        case 0:
+        case INTRO_PHASE_SPLASH_FADE_IN:
             if (!owner.IsQueued())
             {
                 core->startup_hold_frames = 120;
-                core->startup_phase = 1;
+                core->startup_phase = INTRO_PHASE_SPLASH_HOLD;
             }
             break;
-        case 1:
+        case INTRO_PHASE_SPLASH_HOLD:
             --core->startup_hold_frames;
             // START skips the hold, but both fades still run to completion.
             if (static_cast<u16>(GetHardwarePressedKeys(&core->state) & START_BUTTON))
@@ -200,10 +208,10 @@ void StartIntroSceneCore(IntroSceneCore * core)
             {
                 EndHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 0);
                 GetHardwareCommandList(&core->state)->Append(owner.object);
-                core->startup_phase = 2;
+                core->startup_phase = INTRO_PHASE_SPLASH_FADE_OUT;
             }
             break;
-        case 2:
+        case INTRO_PHASE_SPLASH_FADE_OUT:
             if (!owner.IsQueued())
                 finished = true;
             break;
@@ -241,15 +249,15 @@ int RunIntroSceneSequence(IntroSceneCore * core)
     core->sprite_matrix.pb = 0;
     core->sprite_matrix.pc = 0;
     core->sprite_matrix.pd = 0x400;
-    core->startup_phase = 3;
+    core->startup_phase = INTRO_PHASE_TITLE_FADE_IN;
     core->background_scroll_x = 224;
     core->title_option_count = 0;
-    core->paired_actor_motion_phase = 0;
+    core->chicken_motion = INTRO_CHICKENS_HIDDEN;
 
-    i8 countdown = 0;
-    i16 left_state = 0;
-    i16 right_state = 0;
-    i16 sound_state = 0;
+    i8 chicken_idle_countdown = 0;
+    i16 cow_motion = INTRO_LIVESTOCK_IDLE;
+    i16 sheep_motion = INTRO_LIVESTOCK_IDLE;
+    i16 dog_bark = INTRO_BARK_IDLE;
     bool skipped = false, reset_pending = false, confirmed = false, finished = false;
     do
     {
@@ -264,130 +272,140 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                 || static_cast<u16>(GetHardwarePressedKeys(&core->state) & START_BUTTON))
                 pressed = true;
             if (pressed)
-                core->startup_phase = 11;
+                core->startup_phase = INTRO_PHASE_SKIP_ANIMATION;
         }
 
         switch (core->startup_phase)
         {
-        case 3:
+        case INTRO_PHASE_TITLE_FADE_IN:
             if (!owner.IsQueued())
-                core->startup_phase = 4;
+                core->startup_phase = INTRO_PHASE_PLAYER_ENTRANCE;
             break;
-        case 4:
+        case INTRO_PHASE_PLAYER_ENTRANCE:
             if (static_cast<i16>(--core->background_scroll_x) < 0)
                 core->background_scroll_x = 0;
-            core->resources[0].x -= 0xB000;
-            if (core->resources[0].x <= 0x6FFFFF)
-                core->resources[0].x = 0x700000;
-            if (static_cast<i16>(core->background_scroll_x) == 0 && core->resources[0].x == 0x700000)
+            core->resources[INTRO_RESOURCE_PLAYER].x -= 0xB000;
+            if (core->resources[INTRO_RESOURCE_PLAYER].x <= 0x6FFFFF)
+                core->resources[INTRO_RESOURCE_PLAYER].x = 0x700000;
+            if (static_cast<i16>(core->background_scroll_x) == 0 && core->resources[INTRO_RESOURCE_PLAYER].x == 0x700000)
             {
-                ResolveIndexedResourceHandle(&core->resources[0].handle, 0x194);
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+                    ANIMATION_PLAYER_IDLE_EMPTY_HANDED_LEFT);
                 core->startup_hold_frames = 90;
-                core->startup_phase = 5;
+                core->startup_phase = INTRO_PHASE_LOOK_AROUND;
             }
             break;
-        case 5:
+        case INTRO_PHASE_LOOK_AROUND:
             --core->startup_hold_frames;
             switch (core->startup_hold_frames)
             {
             case 60:
-                ResolveIndexedResourceHandle(&core->resources[0].handle, 0x192);
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+                    ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 break;
             case 30:
-                ResolveIndexedResourceHandle(&core->resources[0].handle, 0x195);
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+                    ANIMATION_PLAYER_IDLE_EMPTY_HANDED_RIGHT);
                 break;
             }
             if (core->startup_hold_frames <= 0)
             {
-                ResolveIndexedResourceHandle(&core->resources[0].handle, 0x1FD);
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+                    ANIMATION_PLAYER_WHISTLE_RIGHT);
                 core->music_players[1].Start(AUDIO_SFX_PLAYER_WHISTLE);
-                core->startup_phase = 6;
+                core->startup_phase = INTRO_PHASE_WHISTLE;
             }
             break;
-        case 6:
-            if (core->resources[0].flags.bits.wrapped < 0)
+        case INTRO_PHASE_WHISTLE:
+            if (core->resources[INTRO_RESOURCE_PLAYER].flags.bits.wrapped < 0)
             {
-                ResolveIndexedResourceHandle(&core->resources[0].handle, 0x195);
-                right_state = left_state = 1;
-                core->startup_phase = 7;
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+                    ANIMATION_PLAYER_IDLE_EMPTY_HANDED_RIGHT);
+                sheep_motion = cow_motion = INTRO_LIVESTOCK_APPROACH;
+                core->startup_phase = INTRO_PHASE_DOG_ENTRANCE;
             }
             break;
-        case 7:
-            core->resources[1].x -= 0x14000;
-            if (core->resources[1].x <= 0x800000)
+        case INTRO_PHASE_DOG_ENTRANCE:
+            core->resources[INTRO_RESOURCE_DOG].x -= 0x14000;
+            if (core->resources[INTRO_RESOURCE_DOG].x <= 0x800000)
             {
                 core->startup_hold_frames = 60;
-                ResolveIndexedResourceHandle(&core->resources[0].handle, 0x1C2);
-                sound_state = 1;
-                core->resources[1].x = 0x800000;
-                core->startup_phase = 8;
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+                    ANIMATION_PLAYER_CHICKEN_FESTIVAL_WIN);
+                dog_bark = INTRO_BARK_START;
+                core->resources[INTRO_RESOURCE_DOG].x = 0x800000;
+                core->startup_phase = INTRO_PHASE_CELEBRATE;
             }
             break;
-        case 8:
+        case INTRO_PHASE_CELEBRATE:
             if (--core->startup_hold_frames <= 0)
-                core->startup_phase = 9;
+                core->startup_phase = INTRO_PHASE_DROP_LOGO;
             break;
-        case 9:
-            core->resources[8].y += 0x18000;
-            if (core->resources[8].y >= 0)
+        case INTRO_PHASE_DROP_LOGO:
+            core->resources[INTRO_RESOURCE_LOGO].y += 0x18000;
+            if (core->resources[INTRO_RESOURCE_LOGO].y >= 0)
             {
-                core->resources[8].y = 0;
-                core->paired_actor_motion_phase = 1;
+                core->resources[INTRO_RESOURCE_LOGO].y = 0;
+                core->chicken_motion = INTRO_CHICKENS_SPREAD;
                 reset_pending = true;
-                sound_state = 3;
-                core->startup_phase = 10;
+                dog_bark = INTRO_BARK_FINISH;
+                core->startup_phase = INTRO_PHASE_ZOOM_LOGO;
             }
             break;
-        case 10:
+        case INTRO_PHASE_ZOOM_LOGO:
             core->sprite_matrix.pa -= 16;
             core->sprite_matrix.pd -= 16;
             if (core->sprite_matrix.pa == 0x100)
             {
                 skipped = true;
-                core->startup_phase = 12;
+                core->startup_phase = INTRO_PHASE_PREPARE_MENU;
             }
             break;
-        case 11:
+        case INTRO_PHASE_SKIP_ANIMATION:
             core->background_scroll_x = 0;
-            core->resources[0].x = 0x700000;
-            ResolveIndexedResourceHandle(&core->resources[0].handle, 0x192);
-            ResolveIndexedResourceHandle(&core->resources[1].handle, 0x35C);
-            core->resources[1].x = 0x800000;
+            core->resources[INTRO_RESOURCE_PLAYER].x = 0x700000;
+            ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+                ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_DOG].handle,
+                ANIMATION_FARM_DOG_IDLE);
+            core->resources[INTRO_RESOURCE_DOG].x = 0x800000;
             reset_pending = false;
-            sound_state = 0;
-            right_state = left_state = 2;
-            core->paired_actor_motion_phase = 9;
-            core->resources[8].y = 0;
+            dog_bark = INTRO_BARK_IDLE;
+            sheep_motion = cow_motion = INTRO_LIVESTOCK_SETTLE;
+            core->chicken_motion = INTRO_CHICKENS_SKIP_TO_LANDING;
+            core->resources[INTRO_RESOURCE_LOGO].y = 0;
             core->sprite_matrix.pa = 0x100;
             core->sprite_matrix.pd = 0x100;
             skipped = true;
-            core->startup_phase = 12;
+            core->startup_phase = INTRO_PHASE_PREPARE_MENU;
             break;
-        case 12:
+        case INTRO_PHASE_PREPARE_MENU:
         {
             SramAccess access;
             if (GetSramSaveSlotMask(&access) == 0)
             {
                 core->title_option_count = 1;
-                core->continuation = 0;
-                core->resources[10].x = TITLE_SINGLE_ITEM_X * 65536;
-                ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME_SELECTED);
-                core->resources[13].x = TITLE_SINGLE_ITEM_X * 65536;
+                core->menu_choice = INTRO_MENU_NEW_GAME;
+                core->resources[INTRO_RESOURCE_NEW_GAME].x = TITLE_SINGLE_ITEM_X * 65536;
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_NEW_GAME].handle,
+                    TITLE_NEW_GAME_SELECTED);
+                core->resources[INTRO_RESOURCE_CURSOR].x = TITLE_SINGLE_ITEM_X * 65536;
             }
             else
             {
                 core->title_option_count = 2;
-                core->continuation = 1;
-                core->resources[10].x = TITLE_NEW_GAME_X * 65536;
-                core->resources[11].x = TITLE_CONTINUE_X * 65536;
-                ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE_SELECTED);
-                core->resources[13].x = TITLE_CONTINUE_X * 65536;
+                core->menu_choice = INTRO_MENU_CONTINUE;
+                core->resources[INTRO_RESOURCE_NEW_GAME].x = TITLE_NEW_GAME_X * 65536;
+                core->resources[INTRO_RESOURCE_CONTINUE].x = TITLE_CONTINUE_X * 65536;
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_CONTINUE].handle,
+                    TITLE_CONTINUE_SELECTED);
+                core->resources[INTRO_RESOURCE_CURSOR].x = TITLE_CONTINUE_X * 65536;
             }
             core->startup_hold_frames = 0x924;
-            core->startup_phase = 13;
+            core->startup_phase = INTRO_PHASE_SELECT_OPTION;
             break;
         }
-        case 13:
+        case INTRO_PHASE_SELECT_OPTION:
         {
             if (core->title_option_count == 2)
             {
@@ -397,18 +415,22 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                     moved = true;
                 if (moved)
                 {
-                    core->continuation ^= 1;
-                    if (core->continuation == 0)
+                    core->menu_choice ^= 1;
+                    if (core->menu_choice == INTRO_MENU_NEW_GAME)
                     {
-                        ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME_SELECTED);
-                        ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE);
-                        core->resources[13].x = TITLE_NEW_GAME_X * 65536;
+                        ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_NEW_GAME].handle,
+                            TITLE_NEW_GAME_SELECTED);
+                        ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_CONTINUE].handle,
+                            TITLE_CONTINUE);
+                        core->resources[INTRO_RESOURCE_CURSOR].x = TITLE_NEW_GAME_X * 65536;
                     }
                     else
                     {
-                        ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME);
-                        ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE_SELECTED);
-                        core->resources[13].x = TITLE_CONTINUE_X * 65536;
+                        ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_NEW_GAME].handle,
+                            TITLE_NEW_GAME);
+                        ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_CONTINUE].handle,
+                            TITLE_CONTINUE_SELECTED);
+                        core->resources[INTRO_RESOURCE_CURSOR].x = TITLE_CONTINUE_X * 65536;
                     }
                     core->startup_hold_frames = 0x708;
                     core->music_players[1].Start(AUDIO_SFX_MENU_CURSOR);
@@ -421,142 +443,153 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                 pressed = true;
             if (pressed)
             {
-                if (core->continuation == 0)
+                if (core->menu_choice == INTRO_MENU_NEW_GAME)
                 {
-                    ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME_PRESSED);
+                    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_NEW_GAME].handle,
+                        TITLE_NEW_GAME_PRESSED);
                 }
                 else
                 {
-                    ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE_PRESSED);
+                    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_CONTINUE].handle,
+                        TITLE_CONTINUE_PRESSED);
                 }
                 core->startup_hold_frames = 60;
                 core->music_players[1].Start(AUDIO_SFX_MENU_CONFIRM);
-                core->startup_phase = 14;
+                core->startup_phase = INTRO_PHASE_CONFIRM_OPTION;
             }
             else if (--core->startup_hold_frames <= 0)
-                core->startup_phase = 15;
+                core->startup_phase = INTRO_PHASE_START_FADE_OUT;
             break;
         }
-        case 14:
+        case INTRO_PHASE_CONFIRM_OPTION:
             if (--core->startup_hold_frames <= 0)
             {
                 confirmed = true;
-                core->startup_phase = 15;
+                core->startup_phase = INTRO_PHASE_START_FADE_OUT;
             }
             break;
-        case 15:
+        case INTRO_PHASE_START_FADE_OUT:
         {
             HardwareBlendObject * object = owner.object;
             i16 step = BLEND_STEP_NORMAL;
             EndHardwareBlend(&object->blend, step, BLEND_MODE_LIGHTEN, 0);
             GetHardwareCommandList(&core->state)->Append(owner.object);
-            core->startup_phase = 16;
+            core->startup_phase = INTRO_PHASE_WAIT_FADE_OUT;
             break;
         }
-        case 16:
+        case INTRO_PHASE_WAIT_FADE_OUT:
             if (!owner.IsQueued())
                 finished = true;
             break;
         }
 
-        if (reset_pending && core->resources[0].flags.bits.wrapped < 0)
+        if (reset_pending && core->resources[INTRO_RESOURCE_PLAYER].flags.bits.wrapped < 0)
         {
-            ResolveIndexedResourceHandle(&core->resources[0].handle, 0x192);
+            ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+                ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             reset_pending = false;
         }
 
-        switch (sound_state)
+        switch (dog_bark)
         {
-        case 1:
-            ResolveIndexedResourceHandle(&core->resources[1].handle, 0x394);
+        case INTRO_BARK_START:
+            ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_DOG].handle,
+                ANIMATION_FARM_DOG_ATTACK);
             core->music_players[1].Start(AUDIO_SFX_DOG_BARK);
-            sound_state = 2;
+            dog_bark = INTRO_BARK_REPEAT;
             break;
-        case 2:
-            if (core->resources[1].flags.bits.wrapped < 0)
+        case INTRO_BARK_REPEAT:
+            if (core->resources[INTRO_RESOURCE_DOG].flags.bits.wrapped < 0)
                 core->music_players[1].StartIfChangedOrPaused(AUDIO_SFX_DOG_BARK);
             break;
-        case 3:
-            if (core->resources[1].flags.bits.wrapped < 0)
+        case INTRO_BARK_FINISH:
+            if (core->resources[INTRO_RESOURCE_DOG].flags.bits.wrapped < 0)
             {
-                ResolveIndexedResourceHandle(&core->resources[1].handle, 0x35C);
-                sound_state = 0;
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_DOG].handle,
+                    ANIMATION_FARM_DOG_IDLE);
+                dog_bark = INTRO_BARK_IDLE;
             }
             break;
         }
 
-        switch (left_state)
+        switch (cow_motion)
         {
-        case 1:
-            if (core->resources[3].x > 0xBC0000)
+        case INTRO_LIVESTOCK_APPROACH:
+            if (core->resources[INTRO_RESOURCE_COW].x > 0xBC0000)
             {
-                core->resources[3].x -= 0x6000;
+                core->resources[INTRO_RESOURCE_COW].x -= 0x6000;
                 break;
             }
-            // Reaching the target enters the same finalization as state 2.
-        case 2:
-            ResolveIndexedResourceHandle(&core->resources[3].handle, 0x2CE);
-            core->resources[3].x = 0xBC0000;
-            left_state = 0;
+            // Fall through to the stationary pose.
+        case INTRO_LIVESTOCK_SETTLE:
+            ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_COW].handle,
+                ANIMATION_COW_STATIONARY_2_LEFT);
+            core->resources[INTRO_RESOURCE_COW].x = 0xBC0000;
+            cow_motion = INTRO_LIVESTOCK_IDLE;
             break;
         }
 
-        switch (right_state)
+        switch (sheep_motion)
         {
-        case 1:
-            if (core->resources[4].x <= 0x3FFFFF)
+        case INTRO_LIVESTOCK_APPROACH:
+            if (core->resources[INTRO_RESOURCE_SHEEP].x <= 0x3FFFFF)
             {
-                core->resources[4].x += 0x8000;
+                core->resources[INTRO_RESOURCE_SHEEP].x += 0x8000;
                 break;
             }
-            // Reaching the target enters the same finalization as state 2.
-        case 2:
-            ResolveIndexedResourceHandle(&core->resources[4].handle, 0x970);
-            core->resources[4].x = 0x400000;
-            right_state = 0;
+            // Fall through to the stationary pose.
+        case INTRO_LIVESTOCK_SETTLE:
+            ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHEEP].handle,
+                ANIMATION_SHEEP_STATIONARY_2_RIGHT);
+            core->resources[INTRO_RESOURCE_SHEEP].x = 0x400000;
+            sheep_motion = INTRO_LIVESTOCK_IDLE;
             break;
         }
 
-        switch (core->paired_actor_motion_phase)
+        switch (core->chicken_motion)
         {
-        case 1:
-            core->resources[5].y += 0x10000;
-            core->resources[6].y = core->resources[5].y;
-            core->resources[5].x -= 0x10000;
-            core->resources[6].x += 0x10000;
-            if (core->resources[5].y > 0x5FFFFF)
-                core->paired_actor_motion_phase = 2;
+        case INTRO_CHICKENS_SPREAD:
+            core->resources[INTRO_RESOURCE_LEFT_CHICKEN].y += 0x10000;
+            core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].y = core->resources[INTRO_RESOURCE_LEFT_CHICKEN].y;
+            core->resources[INTRO_RESOURCE_LEFT_CHICKEN].x -= 0x10000;
+            core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].x += 0x10000;
+            if (core->resources[INTRO_RESOURCE_LEFT_CHICKEN].y > 0x5FFFFF)
+                core->chicken_motion = INTRO_CHICKENS_CONVERGE;
             break;
-        case 2:
-            core->resources[5].y += 0x10000;
-            core->resources[6].y = core->resources[5].y;
-            core->resources[5].x += 0x10000;
-            core->resources[6].x -= 0x10000;
-            if (core->resources[5].y <= 0x93FFFF)
+        case INTRO_CHICKENS_CONVERGE:
+            core->resources[INTRO_RESOURCE_LEFT_CHICKEN].y += 0x10000;
+            core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].y = core->resources[INTRO_RESOURCE_LEFT_CHICKEN].y;
+            core->resources[INTRO_RESOURCE_LEFT_CHICKEN].x += 0x10000;
+            core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].x -= 0x10000;
+            if (core->resources[INTRO_RESOURCE_LEFT_CHICKEN].y <= 0x93FFFF)
                 break;
-            core->paired_actor_motion_phase = 3;
+            core->chicken_motion = INTRO_CHICKENS_LAND;
             // Start the hold immediately when this movement completes.
-        case 3:
-        case 9:
-            core->resources[5].x = 0x1C0000;
-            core->resources[6].x = 0xD40000;
-            core->resources[6].y = core->resources[5].y = 0x940000;
-            if (core->paired_actor_motion_phase == 3)
-                countdown = 30;
+        case INTRO_CHICKENS_LAND:
+        case INTRO_CHICKENS_SKIP_TO_LANDING:
+            core->resources[INTRO_RESOURCE_LEFT_CHICKEN].x = 0x1C0000;
+            core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].x = 0xD40000;
+            core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].y = core->resources[INTRO_RESOURCE_LEFT_CHICKEN].y = 0x940000;
+            if (core->chicken_motion == INTRO_CHICKENS_LAND)
+                chicken_idle_countdown = 30;
             else
             {
-                ResolveIndexedResourceHandle(&core->resources[5].handle, 0x74C);
-                ResolveIndexedResourceHandle(&core->resources[6].handle, 0x74C);
-                countdown = 0;
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_LEFT_CHICKEN].handle,
+                    ANIMATION_CHICKEN_IDLE);
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].handle,
+                    ANIMATION_CHICKEN_IDLE);
+                chicken_idle_countdown = 0;
             }
-            core->paired_actor_motion_phase = 4;
+            core->chicken_motion = INTRO_CHICKENS_WAIT;
             // The first countdown tick belongs to the same frame.
-        case 4:
-            if (--countdown < 0)
+        case INTRO_CHICKENS_WAIT:
+            if (--chicken_idle_countdown < 0)
             {
-                ResolveIndexedResourceHandle(&core->resources[5].handle, 0x74C);
-                ResolveIndexedResourceHandle(&core->resources[6].handle, 0x74C);
-                core->paired_actor_motion_phase = 5;
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_LEFT_CHICKEN].handle,
+                    ANIMATION_CHICKEN_IDLE);
+                ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].handle,
+                    ANIMATION_CHICKEN_IDLE);
+                core->chicken_motion = INTRO_CHICKENS_IDLE;
             }
             break;
         }
@@ -645,119 +678,127 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
 
     IndexedResourceGroupResult group(0, 0, 0, 0, 0, 0, 0, 0);
-    group = core->resources[8].handle.GetGroupData();
+    group = core->resources[INTRO_RESOURCE_LOGO].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData() + 9, OBJ_PLTT_BANKS[9], 7 * PLTT_SIZE_4BPP);
     CopyHardwareDma3(group.tiles.GetData(), OBJ_VRAM_TILES[0], group.tiles.GetByteCount());
     core->resource9_tile_index = group.tiles.GetByteCount() / TILE_SIZE_4BPP;
-    core->resources[8].x = TITLE_CENTER_X * 65536;
-    core->resources[8].y = TITLE_LOGO_START_Y * 65536;
-    group = core->resources[9].handle.GetGroupData();
+    core->resources[INTRO_RESOURCE_LOGO].x = TITLE_CENTER_X * 65536;
+    core->resources[INTRO_RESOURCE_LOGO].y = TITLE_LOGO_START_Y * 65536;
+    group = core->resources[INTRO_RESOURCE_SUBTITLE].handle.GetGroupData();
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[core->resource9_tile_index],
         group.tiles.GetByteCount());
-    core->resources[9].x = TITLE_CENTER_X * 65536;
-    core->resources[9].y = TITLE_SUBTITLE_Y * 65536;
+    core->resources[INTRO_RESOURCE_SUBTITLE].x = TITLE_CENTER_X * 65536;
+    core->resources[INTRO_RESOURCE_SUBTITLE].y = TITLE_SUBTITLE_Y * 65536;
 
-    ResolveIndexedResourceHandle(&core->resources[0].handle, 0x160);
-    group = core->resources[0].handle.GetGroupData();
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
+        ANIMATION_PLAYER_RUN_EMPTY_HANDED_LEFT);
+    group = core->resources[INTRO_RESOURCE_PLAYER].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6C80)],
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->player_palette)],
         group.palettes.GetByteCount());
-    core->resources[0].x = 264 * 65536;
-    core->resources[0].y = 148 * 65536;
+    core->resources[INTRO_RESOURCE_PLAYER].x = 264 * 65536;
+    core->resources[INTRO_RESOURCE_PLAYER].y = 148 * 65536;
 
-    ResolveIndexedResourceHandle(&core->resources[1].handle, 0x366);
-    group = core->resources[1].handle.GetGroupData();
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_DOG].handle,
+        ANIMATION_FARM_DOG_RUN_LEFT);
+    group = core->resources[INTRO_RESOURCE_DOG].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6CB8)],
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->dog_palette)],
         group.palettes.GetByteCount());
-    core->resources[1].x = 264 * 65536;
-    core->resources[1].y = 148 * 65536;
+    core->resources[INTRO_RESOURCE_DOG].x = 264 * 65536;
+    core->resources[INTRO_RESOURCE_DOG].y = 148 * 65536;
 
-    group = core->resources[2].handle.GetGroupData();
+    group = core->resources[INTRO_RESOURCE_HORSE].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6C90)],
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->horse_palette)],
         group.palettes.GetByteCount());
-    core->resources[2].x = 40 * 65536;
-    core->resources[2].y = 84 * 65536;
+    core->resources[INTRO_RESOURCE_HORSE].x = 40 * 65536;
+    core->resources[INTRO_RESOURCE_HORSE].y = 84 * 65536;
 
-    ResolveIndexedResourceHandle(&core->resources[3].handle, 0x2CA);
-    group = core->resources[3].handle.GetGroupData();
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_COW].handle, ANIMATION_COW_WALK_LEFT);
+    group = core->resources[INTRO_RESOURCE_COW].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6CA0)],
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->cow_palette)],
         group.palettes.GetByteCount());
-    core->resources[3].x = 272 * 65536;
-    core->resources[3].y = 148 * 65536;
+    core->resources[INTRO_RESOURCE_COW].x = 272 * 65536;
+    core->resources[INTRO_RESOURCE_COW].y = 148 * 65536;
 
-    ResolveIndexedResourceHandle(&core->resources[4].handle, 0x96C);
-    group = core->resources[4].handle.GetGroupData();
-    core->resources[4].x = -16 * 65536;
-    core->resources[4].y = 148 * 65536;
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHEEP].handle,
+        ANIMATION_SHEEP_WALK_RIGHT);
+    group = core->resources[INTRO_RESOURCE_SHEEP].handle.GetGroupData();
+    core->resources[INTRO_RESOURCE_SHEEP].x = -16 * 65536;
+    core->resources[INTRO_RESOURCE_SHEEP].y = 148 * 65536;
 
-    ResolveIndexedResourceHandle(&core->resources[5].handle, 0x760);
-    ResolveIndexedResourceHandle(&core->resources[6].handle, 0x760);
-    group = core->resources[5].handle.GetGroupData();
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_LEFT_CHICKEN].handle,
+        ANIMATION_CHICKEN_HUNGRY);
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].handle,
+        ANIMATION_CHICKEN_HUNGRY);
+    group = core->resources[INTRO_RESOURCE_LEFT_CHICKEN].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6CC8)],
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->sheep_chicken_palette)],
         group.palettes.GetByteCount());
-    core->resources[5].x = 40 * 65536;
-    core->resources[5].y = 32 * 65536;
-    core->resources[6].x = 200 * 65536;
-    core->resources[6].y = 32 * 65536;
+    core->resources[INTRO_RESOURCE_LEFT_CHICKEN].x = 40 * 65536;
+    core->resources[INTRO_RESOURCE_LEFT_CHICKEN].y = 32 * 65536;
+    core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].x = 200 * 65536;
+    core->resources[INTRO_RESOURCE_RIGHT_CHICKEN].y = 32 * 65536;
 
-    ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_SMALL_ANIMAL);
-    group = core->resources[7].handle.GetGroupData();
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHADOW].handle,
+        ANIMATION_SHADOW_SMALL_ANIMAL);
+    group = core->resources[INTRO_RESOURCE_SHADOW].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6CE8)],
-        group.palettes.GetByteCount());
-    CopyHardwareDma3(group.tiles.GetData(),
-        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CD0)],
-        group.tiles.GetByteCount());
-    ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_DEFAULT);
-    group = core->resources[7].handle.GetGroupData();
-    CopyHardwareDma3(group.tiles.GetData(),
-        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CD8)],
-        group.tiles.GetByteCount());
-    ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_LIVESTOCK);
-    group = core->resources[7].handle.GetGroupData();
-    CopyHardwareDma3(group.tiles.GetData(),
-        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CE0)],
-        group.tiles.GetByteCount());
-
-    ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME);
-    group = core->resources[10].handle.GetGroupData();
-    CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6D00)],
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->shadow_palette)],
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
-        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CF0)],
+        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->small_animal_shadow_tiles)],
         group.tiles.GetByteCount());
-    core->resources[10].y = TITLE_MENU_Y * 65536;
-    ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE);
-    group = core->resources[11].handle.GetGroupData();
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHADOW].handle,
+        ANIMATION_SHADOW_DEFAULT);
+    group = core->resources[INTRO_RESOURCE_SHADOW].handle.GetGroupData();
     CopyHardwareDma3(group.tiles.GetData(),
-        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CF8)],
+        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->default_shadow_tiles)],
         group.tiles.GetByteCount());
-    core->resources[11].y = TITLE_MENU_Y * 65536;
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHADOW].handle,
+        ANIMATION_SHADOW_LIVESTOCK);
+    group = core->resources[INTRO_RESOURCE_SHADOW].handle.GetGroupData();
+    CopyHardwareDma3(group.tiles.GetData(),
+        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->livestock_shadow_tiles)],
+        group.tiles.GetByteCount());
 
-    group = core->resources[12].handle.GetGroupData();
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_NEW_GAME].handle, TITLE_NEW_GAME);
+    group = core->resources[INTRO_RESOURCE_NEW_GAME].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6D10)],
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->menu_palette)],
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
-        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6D08)],
+        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->new_game_tiles)],
         group.tiles.GetByteCount());
-    core->resources[12].x = TITLE_CENTER_X * 65536;
-    core->resources[12].y = TITLE_COPYRIGHT_Y * 65536;
+    core->resources[INTRO_RESOURCE_NEW_GAME].y = TITLE_MENU_Y * 65536;
+    ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_CONTINUE].handle, TITLE_CONTINUE);
+    group = core->resources[INTRO_RESOURCE_CONTINUE].handle.GetGroupData();
+    CopyHardwareDma3(group.tiles.GetData(),
+        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->continue_tiles)],
+        group.tiles.GetByteCount());
+    core->resources[INTRO_RESOURCE_CONTINUE].y = TITLE_MENU_Y * 65536;
+
+    group = core->resources[INTRO_RESOURCE_COPYRIGHT].handle.GetGroupData();
+    CopyHardwareDma3(group.palettes.GetData(),
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->copyright_palette)],
+        group.palettes.GetByteCount());
+    CopyHardwareDma3(group.tiles.GetData(),
+        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->copyright_tiles)],
+        group.tiles.GetByteCount());
+    core->resources[INTRO_RESOURCE_COPYRIGHT].x = TITLE_CENTER_X * 65536;
+    core->resources[INTRO_RESOURCE_COPYRIGHT].y = TITLE_COPYRIGHT_Y * 65536;
 
     group = core->small_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
-        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6D20)],
+        OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->cursor_palette)],
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
-        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6D18)],
+        OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->cursor_tiles)],
         group.tiles.GetByteCount());
-    core->resources[13].y = TITLE_CURSOR_Y * 65536;
+    core->resources[INTRO_RESOURCE_CURSOR].y = TITLE_CURSOR_Y * 65536;
 
     // agbcp sizes its GCSE table before deleting these counter updates.
     // The larger JP title buffer shifts the resource handles by 0x100.
@@ -785,59 +826,67 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
 {
     IndexedResourceSpriteParameters parameters;
     IndexedResourceGroupResult group(0, 0, 0, 0, 0, 0, 0, 0);
-    core->resources[0].flags.raw = UpdateIndexedResourceHandle(&core->resources[0].handle).value;
-    core->resources[1].flags.raw = UpdateIndexedResourceHandle(&core->resources[1].handle).value;
-    core->resources[2].flags.raw = UpdateIndexedResourceHandle(&core->resources[2].handle).value;
-    core->resources[3].flags.raw = UpdateIndexedResourceHandle(&core->resources[3].handle).value;
-    core->resources[4].flags.raw = UpdateIndexedResourceHandle(&core->resources[4].handle).value;
-    core->resources[5].flags.raw = UpdateIndexedResourceHandle(&core->resources[5].handle).value;
+    core->resources[INTRO_RESOURCE_PLAYER].flags.raw =
+        UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle).value;
+    core->resources[INTRO_RESOURCE_DOG].flags.raw =
+        UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_DOG].handle).value;
+    core->resources[INTRO_RESOURCE_HORSE].flags.raw =
+        UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_HORSE].handle).value;
+    core->resources[INTRO_RESOURCE_COW].flags.raw =
+        UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_COW].handle).value;
+    core->resources[INTRO_RESOURCE_SHEEP].flags.raw =
+        UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHEEP].handle).value;
+    core->resources[INTRO_RESOURCE_LEFT_CHICKEN].flags.raw =
+        UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_LEFT_CHICKEN].handle).value;
 
     if (core->title_option_count != 0)
     {
-        group = core->resources[12].handle.GetGroupData();
-        parameters.x = GetIntroScenePixelX(core->resources[12]);
-        parameters.y = GetIntroScenePixelY(core->resources[12]);
+        group = core->resources[INTRO_RESOURCE_COPYRIGHT].handle.GetGroupData();
+        parameters.x = GetIntroScenePixelX(core->resources[INTRO_RESOURCE_COPYRIGHT]);
+        parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_COPYRIGHT]);
         parameters.priority = 0;
-        parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6D08);
-        parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6D10);
+        parameters.tile_offset = GetIntroSceneTileIndex(core->copyright_tiles);
+        parameters.palette_offset = GetIntroScenePaletteIndex(core->copyright_palette);
         parameters.mosaic = 1;
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
 
-        core->resources[10].flags.raw = UpdateIndexedResourceHandle(&core->resources[10].handle).value;
-        group = core->resources[10].handle.GetGroupData();
-        parameters.x = GetIntroScenePixelX(core->resources[10]);
-        parameters.y = GetIntroScenePixelY(core->resources[10]);
-        parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CF0);
-        parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6D00);
+        core->resources[INTRO_RESOURCE_NEW_GAME].flags.raw =
+            UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_NEW_GAME].handle).value;
+        group = core->resources[INTRO_RESOURCE_NEW_GAME].handle.GetGroupData();
+        parameters.x = GetIntroScenePixelX(core->resources[INTRO_RESOURCE_NEW_GAME]);
+        parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_NEW_GAME]);
+        parameters.tile_offset = GetIntroSceneTileIndex(core->new_game_tiles);
+        parameters.palette_offset = GetIntroScenePaletteIndex(core->menu_palette);
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
 
         if (core->title_option_count == 2)
         {
-            core->resources[11].flags.raw = UpdateIndexedResourceHandle(&core->resources[11].handle).value;
-            group = core->resources[11].handle.GetGroupData();
-            parameters.x = GetIntroScenePixelX(core->resources[11]);
-            parameters.y = GetIntroScenePixelY(core->resources[11]);
-            parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CF8);
-            parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6D00);
+            core->resources[INTRO_RESOURCE_CONTINUE].flags.raw =
+                UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_CONTINUE].handle).value;
+            group = core->resources[INTRO_RESOURCE_CONTINUE].handle.GetGroupData();
+            parameters.x = GetIntroScenePixelX(core->resources[INTRO_RESOURCE_CONTINUE]);
+            parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_CONTINUE]);
+            parameters.tile_offset = GetIntroSceneTileIndex(core->continue_tiles);
+            parameters.palette_offset = GetIntroScenePaletteIndex(core->menu_palette);
             DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
         }
 
-        UpdateIndexedResourceHandle(&core->resources[13].handle);
-        group = core->resources[13].handle.GetGroupData();
-        parameters.x = GetIntroScenePixelX(core->resources[13]);
-        parameters.y = GetIntroScenePixelY(core->resources[13]);
-        parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6D18);
-        parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6D20);
+        UpdateIndexedResourceHandle(&core->resources[INTRO_RESOURCE_CURSOR].handle);
+        group = core->resources[INTRO_RESOURCE_CURSOR].handle.GetGroupData();
+        parameters.x = GetIntroScenePixelX(core->resources[INTRO_RESOURCE_CURSOR]);
+        parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_CURSOR]);
+        parameters.tile_offset = GetIntroSceneTileIndex(core->cursor_tiles);
+        parameters.palette_offset = GetIntroScenePaletteIndex(core->cursor_palette);
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
     }
 
-    group = core->resources[8].handle.GetGroupData();
-    parameters.x = GetIntroScenePixelX(core->resources[8]);
-    parameters.y = GetIntroScenePixelY(core->resources[8]);
+    group = core->resources[INTRO_RESOURCE_LOGO].handle.GetGroupData();
+    parameters.x = GetIntroScenePixelX(core->resources[INTRO_RESOURCE_LOGO]);
+    parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_LOGO]);
     parameters.priority = 0;
     parameters.tile_offset = 0;
     parameters.palette_offset = 0;
@@ -845,7 +894,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
 
-    if (core->startup_phase > 9)
+    if (core->startup_phase > INTRO_PHASE_DROP_LOGO)
     {
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         IndexedResourceSpriteMatrix const & matrix = core->sprite_matrix;
@@ -854,9 +903,9 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         sprites[1].words.affine_coefficient = matrix.pb;
         sprites[2].words.affine_coefficient = matrix.pc;
         sprites[3].words.affine_coefficient = matrix.pd;
-        group = core->resources[9].handle.GetGroupData();
-        parameters.x = GetIntroScenePixelX(core->resources[9]);
-        parameters.y = GetIntroScenePixelY(core->resources[9]);
+        group = core->resources[INTRO_RESOURCE_SUBTITLE].handle.GetGroupData();
+        parameters.x = GetIntroScenePixelX(core->resources[INTRO_RESOURCE_SUBTITLE]);
+        parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_SUBTITLE]);
         parameters.priority = 0;
         parameters.tile_offset = core->resource9_tile_index;
         parameters.palette_offset = 0;
@@ -872,148 +921,151 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
 #endif
     }
 
-    group = core->resources[0].handle.GetGroupData();
-    parameters.x = (GetIntroScenePixelX(core->resources[0]));
-    parameters.y = GetIntroScenePixelY(core->resources[0]);
+    group = core->resources[INTRO_RESOURCE_PLAYER].handle.GetGroupData();
+    parameters.x = (GetIntroScenePixelX(core->resources[INTRO_RESOURCE_PLAYER]));
+    parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_PLAYER]);
     parameters.priority = 0;
-    parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6C78);
-    parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6C80);
+    parameters.tile_offset = GetIntroSceneTileIndex(core->player_tiles);
+    parameters.palette_offset = GetIntroScenePaletteIndex(core->player_palette);
     parameters.affine_mode = ST_OAM_AFFINE_NONE;
     parameters.mosaic = 1;
-    if (core->resources[0].flags.bits.group_changed < 0)
+    if (core->resources[INTRO_RESOURCE_PLAYER].flags.bits.group_changed < 0)
     {
         QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6C78), 0,
+            group.tiles.GetData(), GetIntroSceneTileIndex(core->player_tiles), 0,
             group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
-    SubmitIntroSceneSprite(core, parameters.x, parameters.y, 1);
+    SubmitIntroSceneShadow(core, parameters.x, parameters.y, INTRO_SHADOW_DEFAULT);
 
-    group = core->resources[1].handle.GetGroupData();
-    parameters.x = (GetIntroScenePixelX(core->resources[1]));
-    parameters.y = GetIntroScenePixelY(core->resources[1]);
+    group = core->resources[INTRO_RESOURCE_DOG].handle.GetGroupData();
+    parameters.x = (GetIntroScenePixelX(core->resources[INTRO_RESOURCE_DOG]));
+    parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_DOG]);
     parameters.priority = 0;
-    parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CB0);
-    parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6CB8);
+    parameters.tile_offset = GetIntroSceneTileIndex(core->dog_tiles);
+    parameters.palette_offset = GetIntroScenePaletteIndex(core->dog_palette);
     parameters.mosaic = 1;
-    if (core->resources[1].flags.bits.group_changed < 0)
+    if (core->resources[INTRO_RESOURCE_DOG].flags.bits.group_changed < 0)
     {
         QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6CB0), 0,
+            group.tiles.GetData(), GetIntroSceneTileIndex(core->dog_tiles), 0,
             group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
-    SubmitIntroSceneSprite(core, parameters.x, parameters.y, 0);
+    SubmitIntroSceneShadow(core, parameters.x, parameters.y, INTRO_SHADOW_SMALL_ANIMAL);
 
-    if (core->paired_actor_motion_phase != 0)
+    if (core->chicken_motion != INTRO_CHICKENS_HIDDEN)
     {
 
-        group = core->resources[5].handle.GetGroupData();
-        parameters.x = (GetIntroScenePixelX(core->resources[5]));
-        parameters.y = GetIntroScenePixelY(core->resources[5]);
+        group = core->resources[INTRO_RESOURCE_LEFT_CHICKEN].handle.GetGroupData();
+        parameters.x = (GetIntroScenePixelX(core->resources[INTRO_RESOURCE_LEFT_CHICKEN]));
+        parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_LEFT_CHICKEN]);
         parameters.priority = 0;
-        parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CC0);
-        parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6CC8);
+        parameters.tile_offset = GetIntroSceneTileIndex(core->chicken_tiles);
+        parameters.palette_offset = GetIntroScenePaletteIndex(core->sheep_chicken_palette);
         parameters.mosaic = 1;
-        if (core->resources[5].flags.bits.group_changed < 0)
+        if (core->resources[INTRO_RESOURCE_LEFT_CHICKEN].flags.bits.group_changed < 0)
         {
             QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6CC0), 0,
+                group.tiles.GetData(), GetIntroSceneTileIndex(core->chicken_tiles), 0,
                 group.tiles.GetByteCount());
         }
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         if (parameters.y == 148)
-            SubmitIntroSceneSprite(core, parameters.x, 148, 0);
+            SubmitIntroSceneShadow(core, parameters.x, 148, INTRO_SHADOW_SMALL_ANIMAL);
 
-        parameters.x = GetIntroScenePixelX(core->resources[6]);
-        parameters.y = GetIntroScenePixelY(core->resources[6]);
+        parameters.x = GetIntroScenePixelX(core->resources[INTRO_RESOURCE_RIGHT_CHICKEN]);
+        parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_RIGHT_CHICKEN]);
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
         if (parameters.y == 148)
-            SubmitIntroSceneSprite(core, parameters.x, 148, 0);
+            SubmitIntroSceneShadow(core, parameters.x, 148, INTRO_SHADOW_SMALL_ANIMAL);
     }
 
-    group = core->resources[2].handle.GetGroupData();
-    parameters.x = (GetIntroScenePixelX(core->resources[2])) - core->background_scroll_x;
-    parameters.y = GetIntroScenePixelY(core->resources[2]);
+    group = core->resources[INTRO_RESOURCE_HORSE].handle.GetGroupData();
+    parameters.x = (GetIntroScenePixelX(core->resources[INTRO_RESOURCE_HORSE])) - core->background_scroll_x;
+    parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_HORSE]);
     parameters.priority = 0;
-    parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6C88);
-    parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6C90);
+    parameters.tile_offset = GetIntroSceneTileIndex(core->horse_tiles);
+    parameters.palette_offset = GetIntroScenePaletteIndex(core->horse_palette);
     parameters.mosaic = 1;
-    if (core->resources[2].flags.bits.group_changed < 0)
+    if (core->resources[INTRO_RESOURCE_HORSE].flags.bits.group_changed < 0)
     {
         QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6C88), 0,
+            group.tiles.GetData(), GetIntroSceneTileIndex(core->horse_tiles), 0,
             group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
-    SubmitIntroSceneSprite(core, parameters.x, parameters.y, 2);
+    SubmitIntroSceneShadow(core, parameters.x, parameters.y, INTRO_SHADOW_LIVESTOCK);
 
-    group = core->resources[3].handle.GetGroupData();
-    parameters.x = (GetIntroScenePixelX(core->resources[3]));
-    parameters.y = GetIntroScenePixelY(core->resources[3]);
+    group = core->resources[INTRO_RESOURCE_COW].handle.GetGroupData();
+    parameters.x = (GetIntroScenePixelX(core->resources[INTRO_RESOURCE_COW]));
+    parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_COW]);
     parameters.priority = 0;
-    parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6C98);
-    parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6CA0);
+    parameters.tile_offset = GetIntroSceneTileIndex(core->cow_tiles);
+    parameters.palette_offset = GetIntroScenePaletteIndex(core->cow_palette);
     parameters.mosaic = 1;
-    if (core->resources[3].flags.bits.group_changed < 0)
+    if (core->resources[INTRO_RESOURCE_COW].flags.bits.group_changed < 0)
     {
         QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6C98), 0,
+            group.tiles.GetData(), GetIntroSceneTileIndex(core->cow_tiles), 0,
             group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
-    SubmitIntroSceneSprite(core, parameters.x, parameters.y, 2);
+    SubmitIntroSceneShadow(core, parameters.x, parameters.y, INTRO_SHADOW_LIVESTOCK);
 
-    group = core->resources[4].handle.GetGroupData();
-    parameters.x = (GetIntroScenePixelX(core->resources[4]));
-    parameters.y = GetIntroScenePixelY(core->resources[4]);
+    group = core->resources[INTRO_RESOURCE_SHEEP].handle.GetGroupData();
+    parameters.x = (GetIntroScenePixelX(core->resources[INTRO_RESOURCE_SHEEP]));
+    parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_SHEEP]);
     parameters.priority = 0;
-    parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CA8);
-    parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6CC8);
+    parameters.tile_offset = GetIntroSceneTileIndex(core->sheep_tiles);
+    parameters.palette_offset = GetIntroScenePaletteIndex(core->sheep_chicken_palette);
     parameters.mosaic = 1;
-    if (core->resources[4].flags.bits.group_changed < 0)
+    if (core->resources[INTRO_RESOURCE_SHEEP].flags.bits.group_changed < 0)
     {
         QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), GetIntroSceneTileIndex(core->state_handle_6CA8), 0,
+            group.tiles.GetData(), GetIntroSceneTileIndex(core->sheep_tiles), 0,
             group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
-    SubmitIntroSceneSprite(core, parameters.x, parameters.y, 2);
+    SubmitIntroSceneShadow(core, parameters.x, parameters.y, INTRO_SHADOW_LIVESTOCK);
 }
 
-void SubmitIntroSceneSprite(IntroSceneCore * core, int x, int y, int type)
+void SubmitIntroSceneShadow(IntroSceneCore * core, int x, int y, int shadow_type)
 {
     IntroSceneSpriteParameters parameters;
-    switch (type)
+    switch (shadow_type)
     {
-    case 0:
-        ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_SMALL_ANIMAL);
-        parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CD0);
+    case INTRO_SHADOW_SMALL_ANIMAL:
+        ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHADOW].handle,
+            ANIMATION_SHADOW_SMALL_ANIMAL);
+        parameters.tile_offset = GetIntroSceneTileIndex(core->small_animal_shadow_tiles);
         break;
-    case 1:
-        ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_DEFAULT);
-        parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CD8);
+    case INTRO_SHADOW_DEFAULT:
+        ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHADOW].handle,
+            ANIMATION_SHADOW_DEFAULT);
+        parameters.tile_offset = GetIntroSceneTileIndex(core->default_shadow_tiles);
         break;
-    case 2:
-        ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_LIVESTOCK);
-        parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CE0);
+    case INTRO_SHADOW_LIVESTOCK:
+        ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_SHADOW].handle,
+            ANIMATION_SHADOW_LIVESTOCK);
+        parameters.tile_offset = GetIntroSceneTileIndex(core->livestock_shadow_tiles);
         break;
     }
 
     IndexedResourceGroupResult & group = parameters.group;
-    IndexedResourceHandle const & handle = core->resources[7].handle;
+    IndexedResourceHandle const & handle = core->resources[INTRO_RESOURCE_SHADOW].handle;
     group = handle.GetGroupData();
     parameters.x = x;
     parameters.y = y;
     parameters.priority = 0;
-    parameters.palette_offset = GetIntroScenePaletteIndex(core->pool_handle_6CE8);
+    parameters.palette_offset = GetIntroScenePaletteIndex(core->shadow_palette);
     parameters.mosaic = 1;
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
