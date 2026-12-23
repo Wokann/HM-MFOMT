@@ -20,13 +20,13 @@ extern "C" u16 const gWildDogMotionAnimations[] = {
 
 u32 FindNearestWildDogTarget(GameObject * world, u32 map, i32 x, i32 y)
 {
-    u32 nearest = 100;
+    u32 nearest = WILD_DOG_NO_TARGET;
     i32 nearest_distance = 0;
     for (i32 id = ENTITY_ANIMAL_CHICKEN_SLOT_1; id <= ENTITY_BARN_ANIMAL_SLOT_16; ++id) {
         AnimalActor * animal = static_cast<AnimalActor *>(world->GetEntity(id));
         if (animal != nullptr && animal->GetMap() == map && animal->CanBeAttackedByWildDog()) {
             i32 distance = SquaredPixelDistance(*animal, x, y);
-            if (nearest == 100 || nearest_distance > distance) {
+            if (nearest == WILD_DOG_NO_TARGET || nearest_distance > distance) {
                 nearest = id;
                 nearest_distance = distance;
             }
@@ -49,16 +49,16 @@ bool IsWildDogExitCorridor(i32 x, i32 y)
         return true;
 }
 
-void WildDogState0::Update(WildDogActor * actor, ActorMovementBounds * bounds)
+void WildDogInactiveBehavior::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
 }
 
-u32 WildDogState0::GetMotion(WildDogActor const * actor) const
+u32 WildDogInactiveBehavior::GetMotion(WildDogActor const * actor) const
 {
-    return 0;
+    return WILD_DOG_MOTION_IDLE;
 }
 
-void WildDogState1::Update(WildDogActor * actor, ActorMovementBounds * bounds)
+void WildDogDepartureBehavior::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
     WildDogRuntimeData * saved = actor->saved_model;
     WildDogDepartureState & state = saved->departure;
@@ -91,21 +91,21 @@ void WildDogState1::Update(WildDogActor * actor, ActorMovementBounds * bounds)
     }
 }
 
-u32 WildDogState1::GetMotion(WildDogActor const * actor) const
+u32 WildDogDepartureBehavior::GetMotion(WildDogActor const * actor) const
 {
-    return 1;
+    return WILD_DOG_MOTION_WALK;
 }
 
 static inline void SelectNextWildDogState(WildDogActor * actor)
 {
     WildDogRuntimeData * saved = actor->saved_model;
-    u32 target = 100;
+    u32 target = WILD_DOG_NO_TARGET;
     if (GetWildDogAttackStamina(*saved) != 0)
         target = FindNearestWildDogTarget(GetGameWorld(*actor), actor->GetMap(),
             actor->GetQ16X() >> 16, actor->GetQ16Y() >> 16);
     else
         actor->RequestSound(0xAA);
-    if (target != 100) {
+    if (target != WILD_DOG_NO_TARGET) {
         if (RandomBelow(100) < 70) {
             WildDogChaseState state;
             state.frames_remaining = 0;
@@ -126,7 +126,7 @@ static inline void SelectNextWildDogState(WildDogActor * actor)
     }
 }
 
-void WildDogState2::Update(WildDogActor * actor, ActorMovementBounds * bounds)
+void WildDogChaseBehavior::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
     WildDogRuntimeData * saved = actor->saved_model;
     WildDogChaseState & state = saved->chase;
@@ -174,7 +174,7 @@ void WildDogState2::Update(WildDogActor * actor, ActorMovementBounds * bounds)
     SelectNextWildDogState(actor);
 }
 
-void WildDogState3::Update(WildDogActor * actor, ActorMovementBounds * bounds)
+void WildDogAttackBehavior::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
     WildDogRuntimeData * saved = actor->saved_model;
     WildDogAttackState & state = saved->attack;
@@ -188,7 +188,7 @@ void WildDogState3::Update(WildDogActor * actor, ActorMovementBounds * bounds)
             i32 x = actor->GetQ16X() >> 16;
             i32 y = actor->GetQ16Y() >> 16;
             u32 target = FindNearestWildDogTarget(world, map, x, y);
-            if (target == 100)
+            if (target == WILD_DOG_NO_TARGET)
                 target = state.target_entity;
             AnimalActor * animal = static_cast<AnimalActor *>(world->GetEntity(target));
             if (animal != nullptr && animal->GetMap() == map && animal->CanBeAttackedByWildDog()) {
@@ -208,12 +208,12 @@ void WildDogState3::Update(WildDogActor * actor, ActorMovementBounds * bounds)
     state.frames_remaining = remaining;
 }
 
-u32 WildDogState3::GetMotion(WildDogActor const * actor) const
+u32 WildDogAttackBehavior::GetMotion(WildDogActor const * actor) const
 {
-    return actor->saved_model->attack.attacking ? 3 : 0;
+    return actor->saved_model->attack.attacking ? WILD_DOG_MOTION_ATTACK : WILD_DOG_MOTION_IDLE;
 }
 
-void WildDogState4::Update(WildDogActor * actor, ActorMovementBounds * bounds)
+void WildDogReactionBehavior::Update(WildDogActor * actor, ActorMovementBounds * bounds)
 {
     AnimalReactionPayload & state = actor->saved_model->reaction;
     GameObject & world = *GetGameWorld(*actor);
@@ -250,19 +250,19 @@ void WildDogState4::Update(WildDogActor * actor, ActorMovementBounds * bounds)
     SelectNextWildDogState(actor);
 }
 
-u32 WildDogState4::GetMotion(WildDogActor const * actor) const
+u32 WildDogReactionBehavior::GetMotion(WildDogActor const * actor) const
 {
-    return 2;
+    return WILD_DOG_MOTION_RUN;
 }
 
 WildDogActor::WildDogActor(GameObject * world, WildDogRuntimeData * saved)
     : AnimalActor(world, saved->GetLocation(), 0xA1B), saved_model(saved)
 {
-    behaviors[0] = new WildDogState0();
-    behaviors[1] = new WildDogState1();
-    behaviors[2] = new WildDogState2();
-    behaviors[3] = new WildDogState3();
-    behaviors[4] = new WildDogState4();
+    behaviors[WILD_DOG_STATE_INACTIVE] = new WildDogInactiveBehavior();
+    behaviors[WILD_DOG_STATE_DEPARTURE] = new WildDogDepartureBehavior();
+    behaviors[WILD_DOG_STATE_CHASE] = new WildDogChaseBehavior();
+    behaviors[WILD_DOG_STATE_ATTACK] = new WildDogAttackBehavior();
+    behaviors[WILD_DOG_STATE_REACTION] = new WildDogReactionBehavior();
 
     u32 motion = behaviors[saved_model->behavior_state]->GetMotion(this);
 
@@ -296,7 +296,7 @@ void WildDogActor::Update(EntityUpdateContext const & context)
             && clock->weather_today == WEATHER_SUNNY) {
             Vec2 position = RandomBelow(2) != 0 ? Vec2(264, 720) : Vec2(340, -16);
             u32 target = FindNearestWildDogTarget(world, MAP_FARM, position.x, position.y);
-            if (target != 100 && RandomBelow(100) < 15) {
+            if (target != WILD_DOG_NO_TARGET && RandomBelow(100) < 15) {
                 Location const location(MAP_FARM, position.x, position.y);
                 ActorLocation const actor_location(location, 1);
                 SetLocation(actor_location);
@@ -355,12 +355,12 @@ u32 GetWildDogMotionAnimation(WildDogActor const * actor, u32 motion)
 i32 GetWildDogMotionSpeed(WildDogActor const * actor, u32 motion)
 {
     switch (motion) {
-    case 1:
+    case WILD_DOG_MOTION_WALK:
         return ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME;
-    case 2:
+    case WILD_DOG_MOTION_RUN:
         return ENTITY_MOVE_SPEED_Q16_1_PIXEL_PER_FRAME;
-    case 0:
-    case 3:
+    case WILD_DOG_MOTION_IDLE:
+    case WILD_DOG_MOTION_ATTACK:
     case 4:
     default:
         return 0;
@@ -412,9 +412,9 @@ void WildDogActor::ReactToDogAttack()
     RequestSound(0xAA);
 }
 
-u32 WildDogState2::GetMotion(WildDogActor const * actor) const
+u32 WildDogChaseBehavior::GetMotion(WildDogActor const * actor) const
 {
-    return 2;
+    return WILD_DOG_MOTION_RUN;
 }
 
 WildDogBehavior * GetCurrentWildDogBehavior(WildDogActor const * actor)

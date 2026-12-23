@@ -11,6 +11,16 @@ struct ActorMovementBounds;
 struct WildDogRuntimeData;
 struct WildDogActor;
 
+enum { WILD_DOG_NO_TARGET = 100 };
+
+enum WildDogMotion
+{
+    WILD_DOG_MOTION_IDLE,
+    WILD_DOG_MOTION_WALK,
+    WILD_DOG_MOTION_RUN,
+    WILD_DOG_MOTION_ATTACK,
+};
+
 // Behavior objects only contain their vptr. Native ownership frees them
 // directly; there is no virtual destructor slot in these four-word tables.
 struct WildDogBehavior {
@@ -39,31 +49,31 @@ struct WildDogActor : AnimalActor {
 };
 
 // Indexed by saved state +0x0C; the number is the native state ID.
-struct WildDogState0 : WildDogBehavior {
+struct WildDogInactiveBehavior : WildDogBehavior {
     virtual void Update(WildDogActor * actor, ActorMovementBounds * bounds);
     virtual u32 GetMotion(WildDogActor const * actor) const;
 };
 
 // Indexed by saved state +0x0C; the number is the native state ID.
-struct WildDogState1 : WildDogBehavior {
+struct WildDogDepartureBehavior : WildDogBehavior {
     virtual void Update(WildDogActor * actor, ActorMovementBounds * bounds);
     virtual u32 GetMotion(WildDogActor const * actor) const;
 };
 
 // Indexed by saved state +0x0C; the number is the native state ID.
-struct WildDogState2 : WildDogBehavior {
+struct WildDogChaseBehavior : WildDogBehavior {
     virtual void Update(WildDogActor * actor, ActorMovementBounds * bounds);
     virtual u32 GetMotion(WildDogActor const * actor) const;
 };
 
 // Indexed by saved state +0x0C; the number is the native state ID.
-struct WildDogState3 : WildDogBehavior {
+struct WildDogAttackBehavior : WildDogBehavior {
     virtual void Update(WildDogActor * actor, ActorMovementBounds * bounds);
     virtual u32 GetMotion(WildDogActor const * actor) const;
 };
 
 // Indexed by saved state +0x0C; the number is the native state ID.
-struct WildDogState4 : WildDogBehavior {
+struct WildDogReactionBehavior : WildDogBehavior {
     virtual void Update(WildDogActor * actor, ActorMovementBounds * bounds);
     virtual u32 GetMotion(WildDogActor const * actor) const;
 };
