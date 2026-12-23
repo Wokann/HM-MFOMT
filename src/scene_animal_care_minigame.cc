@@ -42,7 +42,7 @@ HarvestSpriteAnimalCareCore::HarvestSpriteAnimalCareCore(HarvestSpriteAnimalCare
       golden_swirl_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       feed_cursor_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       feed_marker_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      sprite_7BC_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      unused_sprite_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       reaction_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       music_player_0(0),
       music_player_1(1),
@@ -250,10 +250,10 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     core->feed_marker_parameters->mosaic = 1;
     core->feed_marker_parameters->y = 64;
 
-    u32 slot_positions[5];
+    u32 slot_positions[ANIMAL_CARE_SLOT_COUNT];
     memcpy(slot_positions, gAnimalCareInitialSpriteXPositions, sizeof(slot_positions));
     i32 i;
-    for (i = 0; i < 5; ++i) {
+    for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         IndexedResourceSpriteParameters * marker = new IndexedResourceSpriteParameters;
         // Staging the mosaic halfword keeps the slot base ahead of the tile handle in Thumb code.
         u16 mosaic[1] = { 1 };
@@ -268,9 +268,9 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
         core->slot_marker_parameters[i]->x = positions[i];
     }
 
-    AnimalCareSpritePosition sprite_layout[5];
+    AnimalCareSpritePosition sprite_layout[ANIMAL_CARE_SLOT_COUNT];
     memcpy(sprite_layout, gAnimalCareInitialFeedPositions, sizeof(sprite_layout));
-    for (i = 0; i < 5; ++i) {
+    for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         IndexedResourceHandle * handle = new IndexedResourceHandle(core->feed_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->feed_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
@@ -284,7 +284,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
         core->feed_parameters[i]->mosaic = 1;
     }
 
-    for (i = 0; i < 5; ++i) {
+    for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         IndexedResourceHandle * handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->chicken_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
@@ -299,7 +299,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
         core->chicken_parameters[i]->mosaic = 1;
     }
 
-    for (i = 0; i < 5; ++i) {
+    for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         IndexedResourceHandle * handle =
             new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, ANIMATION_STEP_NORMAL);
         core->emotion_bubble_handles[i] = handle;
@@ -374,7 +374,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
 
     {
         SmartPtr<IndexedResourceSpriteParameters> * parameters = core->emotion_bubble_parameters;
-        for (i = 0; i < 5; ++i) {
+        for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
 
             parameters[i]->y = core->chicken_y[i] - 24;
             if (core->timers[i]) {
@@ -422,7 +422,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
 
     {
         SmartPtr<IndexedResourceSpriteParameters> * parameters = core->chicken_parameters;
-        for (i = 0; i < 5; ++i) {
+        for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
 
             parameters[i]->y = core->chicken_y[i];
             if (static_cast<u32>(core->chicken_phases[i]) - ANIMAL_CARE_CHICKEN_OUTSIDE > 1) {
@@ -471,14 +471,14 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         core->feed_marker_group.sprites.Data(),
         core->feed_marker_group.sprites.Count(), core->feed_marker_parameters.Get());
-    for (i = 0; i < 5; ++i) {
+    for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         core->slot_marker_parameters[i]->y = core->chicken_y[i];
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             core->feed_marker_group.sprites.Data(),
             core->feed_marker_group.sprites.Count(), core->slot_marker_parameters[i].Get());
     }
 
-    for (i = 0; i < 5; ++i) {
+    for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         if (core->feed_states[i] == ANIMAL_CARE_FEED_HIDDEN)
             continue;
         ResolveIndexedResourceHandle(core->feed_handles[i].Get(),
@@ -524,10 +524,10 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
     }
 }
 
-u32 const gAnimalCareInitialSpriteXPositions[5] = {
+u32 const gAnimalCareInitialSpriteXPositions[ANIMAL_CARE_SLOT_COUNT] = {
     72, 96, 120, 144, 168,
 };
-AnimalCareSpritePosition const gAnimalCareInitialFeedPositions[5] = {
+AnimalCareSpritePosition const gAnimalCareInitialFeedPositions[ANIMAL_CARE_SLOT_COUNT] = {
     {  72, 94 },
     {  96, 94 },
     { 120, 94 },
@@ -576,7 +576,7 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
 extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 {
     core->feed_cursor_handle->SetPlaybackStep(0);
-    for (i32 i = 0; i < 5; ++i) {
+    for (i32 i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         core->chicken_handles[i]->SetPlaybackStep(0);
         core->emotion_bubble_handles[i]->SetPlaybackStep(0);
     }
@@ -584,10 +584,10 @@ extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 
 extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 {
-    core->feed_cursor_handle->SetPlaybackStep(0x100);
-    for (i32 i = 0; i < 5; ++i) {
-        core->chicken_handles[i]->SetPlaybackStep(0x100);
-        core->emotion_bubble_handles[i]->SetPlaybackStep(0x100);
+    core->feed_cursor_handle->SetPlaybackStep(ANIMATION_STEP_NORMAL);
+    for (i32 i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
+        core->chicken_handles[i]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
+        core->emotion_bubble_handles[i]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
     }
 }
 
@@ -616,7 +616,7 @@ void HarvestSpriteAnimalCareCore::ConfigureDifficulty()
 void HarvestSpriteAnimalCareCore::ResetState()
 {
     sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
-    for (i32 i = 0; i < 5; ++i) {
+    for (i32 i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         chicken_phases[i] = ANIMAL_CARE_CHICKEN_IDLE;
         feed_states[i] = ANIMAL_CARE_FEED_IDLE;
         timers[i] = 0;
@@ -648,22 +648,22 @@ void HarvestSpriteAnimalCareCore::ResetState()
 extern "C" u16 GetAnimalCareInstructionPortrait(HarvestSpriteAnimalCareCore const *);
 extern "C" void UpdateAnimalCareFeedSlotIndex(HarvestSpriteAnimalCareCore *);
 
-extern i32 const gAnimalCareTutorialHungerDelays[5];
-extern i32 const gAnimalCareTutorialFeedingOrder[5];
+extern i32 const gAnimalCareTutorialHungerDelays[ANIMAL_CARE_SLOT_COUNT];
+extern i32 const gAnimalCareTutorialFeedingOrder[ANIMAL_CARE_SLOT_COUNT];
 
 void HarvestSpriteAnimalCareCore::RunInstructions()
 {
     i32 lesson = ANIMAL_CARE_LESSON_OFFER_EXPLANATION;
     i32 message_pauses = 0;
     i32 frame = 0;
-    i32 wait_frames[5];
-    i32 counters[5];
-    u8 fed[5];
-    i32 hunger_delays[5];
-    i32 feeding_order[5];
+    i32 wait_frames[ANIMAL_CARE_SLOT_COUNT];
+    i32 counters[ANIMAL_CARE_SLOT_COUNT];
+    u8 fed[ANIMAL_CARE_SLOT_COUNT];
+    i32 hunger_delays[ANIMAL_CARE_SLOT_COUNT];
+    i32 feeding_order[ANIMAL_CARE_SLOT_COUNT];
     i32 slot;
 
-    for (slot = 0; slot < 5; ++slot) {
+    for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
         counters[slot] = 0;
         fed[slot] = 0;
     }
@@ -727,7 +727,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     OpenUiWindow(ui_state.Get());
                     lesson = ANIMAL_CARE_LESSON_TIMED_FEEDS;
                     frame = 0;
-                    for (slot = 0; slot < 5; ++slot) {
+                    for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                         chicken_phases[slot] = ANIMAL_CARE_CHICKEN_WAITING;
                         chicken_graphics_dirty[slot] = 1;
                     }
@@ -765,7 +765,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     ++lesson;
                     frame = 0;
                     if (lesson != ANIMAL_CARE_LESSON_INTRODUCTION && lesson != ANIMAL_CARE_LESSON_START_MESSAGE) {
-                        for (slot = 0; slot < 5; ++slot) {
+                        for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_WAITING;
                             chicken_graphics_dirty[slot] = 1;
                         }
@@ -774,10 +774,10 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 if (lesson == ANIMAL_CARE_LESSON_MISSED_FEEDS) {
                     {
                         u32 variation = 60;
-                        for (slot = 0; slot < 5; ++slot)
+                        for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot)
                             wait_frames[slot] = ((variation * static_cast<u16>(rand())) >> 16) + 120;
                     }
-                    for (slot = 0; slot < 5; ++slot)
+                    for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot)
                         feed_states[slot] = ANIMAL_CARE_FEED_IDLE;
                     sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                     animation_dirty = 1;
@@ -843,7 +843,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         lesson = ANIMAL_CARE_LESSON_OPEN_INTRODUCTION;
                         message_pauses = 0;
                         frame = 0;
-                        for (slot = 0; slot < 5; ++slot) {
+                        for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                             counters[slot] = 0;
                             fed[slot] = 0;
                         }
@@ -965,7 +965,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
         // In the first example, wait for all five chickens before moving the cursor.
         case ANIMAL_CARE_LESSON_MISSED_FEEDS:
             if (show_missed_feeds) {
-                for (slot = 0; slot < 5; ++slot) {
+                for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                     switch (chicken_phases[slot]) {
                     case ANIMAL_CARE_CHICKEN_WAITING:
                         if (++counters[slot] == (wait_frames[slot] >> 1)) {
@@ -1064,7 +1064,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                 }
                 first_finished = 1;
-                for (slot = 0; slot < 5; ++slot) {
+                for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                     if (static_cast<i32>(chicken_phases[slot]) != ANIMAL_CARE_CHICKEN_IDLE) {
                         first_finished = 0;
                         break;
@@ -1089,10 +1089,10 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     animation_dirty = 1;
                     feeding_pause = 0;
 
-                    for (slot = 0; slot < 5; ++slot)
+                    for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot)
                         fed[slot] = 0;
                 }
-                for (slot = 0; slot < 5; ++slot) {
+                for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                     switch (chicken_phases[slot]) {
                     case ANIMAL_CARE_CHICKEN_WAITING:
                         if (++counters[slot] == wait_frames[slot]) {
@@ -1190,7 +1190,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     break;
                 }
                 second_finished = 1;
-                for (slot = 0; slot < 5; ++slot) {
+                for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                     if (static_cast<i32>(chicken_phases[slot]) != ANIMAL_CARE_CHICKEN_IDLE) {
                         second_finished = 0;
                         break;
@@ -1994,11 +1994,11 @@ HarvestSpriteInstructionPortraitOrder const gAnimalCareInstructionPortraitOrder 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
-i32 const gAnimalCareTutorialHungerDelays[5] = {
+i32 const gAnimalCareTutorialHungerDelays[ANIMAL_CARE_SLOT_COUNT] = {
     60, 30, 60, 30, 60,
 };
 
-i32 const gAnimalCareTutorialFeedingOrder[5] = {
+i32 const gAnimalCareTutorialFeedingOrder[ANIMAL_CARE_SLOT_COUNT] = {
     4, 0, 2, 1, 3,
 };
 
@@ -2007,7 +2007,7 @@ i32 const gAnimalCareTutorialFeedingOrder[5] = {
 #endif
 
 // Horizontal positions of the five feeding slots.
-u8 const gAnimalCareFeedSlotXPositions[5] = {
+u8 const gAnimalCareFeedSlotXPositions[ANIMAL_CARE_SLOT_COUNT] = {
     72, 96, 120, 144, 168,
 };
 
@@ -2017,11 +2017,11 @@ u16 const gAnimalCareSpriteAnimations[ANIMAL_CARE_SPRITE_MOTION_COUNT] = {
     ANIMATION_STAID_FEED_WALK_RIGHT,
     ANIMATION_STAID_FEED_THROW,
 };
-u16 const gAnimalCareFeedResourceIndices[3] = {
+u16 const gAnimalCareFeedResourceIndices[ANIMAL_CARE_FEED_STATE_COUNT] = {
     1, 0, 0,
 };
 // The draw loop skips the outside and reentry-delay phases.
-u16 const gAnimalCareChickenResourceIndices[5] = {
+u16 const gAnimalCareChickenResourceIndices[ANIMAL_CARE_VISIBLE_PHASE_COUNT] = {
     ANIMATION_CHICKEN_IDLE_UP,
     ANIMATION_CHICKEN_WAITING_UP,
     ANIMATION_CHICKEN_HUNGRY_UP,

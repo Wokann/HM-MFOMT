@@ -42,6 +42,7 @@ enum AnimalCareLesson {
 };
 
 enum {
+    ANIMAL_CARE_SLOT_COUNT = 5,
     ANIMAL_CARE_NUM_SCORE_ROWS = 3,
     ANIMAL_CARE_TILES_PER_SCORE_ROW = UiTextTileBuffer<4>::TileCount,
     ANIMAL_CARE_MAX_DISPLAYED_SCORE = 99,
@@ -100,12 +101,14 @@ enum AnimalCareChickenPhase {
     ANIMAL_CARE_CHICKEN_LEAVING = 4,
     ANIMAL_CARE_CHICKEN_OUTSIDE = 5,
     ANIMAL_CARE_CHICKEN_REENTRY_DELAY = 6,
+    ANIMAL_CARE_VISIBLE_PHASE_COUNT = ANIMAL_CARE_CHICKEN_OUTSIDE,
 };
 
 enum AnimalCareFeedState {
     ANIMAL_CARE_FEED_IDLE = 0,
     ANIMAL_CARE_FEED_REQUESTED = 1,
     ANIMAL_CARE_FEED_HIDDEN = 2,
+    ANIMAL_CARE_FEED_STATE_COUNT,
 };
 
 // The native constructor calls HardwareContext, stores this class's vptr at
@@ -155,19 +158,19 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     SmartPtr<IndexedResourceHandle> feed_marker_handle;
     SmartPtr<IndexedResourceSpriteParameters> feed_marker_parameters;
     IndexedResourceGroupResult feed_marker_group;
-    SmartPtr<IndexedResourceHandle> feed_handles[5];
-    SmartPtr<IndexedResourceSpriteParameters> feed_parameters[5];
-    IndexedResourceGroupResult feed_groups[5];
-    SmartPtr<IndexedResourceHandle> chicken_handles[5];
-    SmartPtr<IndexedResourceSpriteParameters> chicken_parameters[5];
-    IndexedResourceGroupResult chicken_groups[5];
-    SmartPtr<IndexedResourceSpriteParameters> slot_marker_parameters[5];
-    SmartPtr<IndexedResourceHandle> emotion_bubble_handles[5];
-    SmartPtr<IndexedResourceSpriteParameters> emotion_bubble_parameters[5];
-    IndexedResourceGroupResult emotion_bubble_groups[5];
-    SmartPtr<IndexedResourceHandle> sprite_7BC_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_7BC_parameters;
-    IndexedResourceGroupResult sprite_7BC_group;
+    SmartPtr<IndexedResourceHandle> feed_handles[ANIMAL_CARE_SLOT_COUNT];
+    SmartPtr<IndexedResourceSpriteParameters> feed_parameters[ANIMAL_CARE_SLOT_COUNT];
+    IndexedResourceGroupResult feed_groups[ANIMAL_CARE_SLOT_COUNT];
+    SmartPtr<IndexedResourceHandle> chicken_handles[ANIMAL_CARE_SLOT_COUNT];
+    SmartPtr<IndexedResourceSpriteParameters> chicken_parameters[ANIMAL_CARE_SLOT_COUNT];
+    IndexedResourceGroupResult chicken_groups[ANIMAL_CARE_SLOT_COUNT];
+    SmartPtr<IndexedResourceSpriteParameters> slot_marker_parameters[ANIMAL_CARE_SLOT_COUNT];
+    SmartPtr<IndexedResourceHandle> emotion_bubble_handles[ANIMAL_CARE_SLOT_COUNT];
+    SmartPtr<IndexedResourceSpriteParameters> emotion_bubble_parameters[ANIMAL_CARE_SLOT_COUNT];
+    IndexedResourceGroupResult emotion_bubble_groups[ANIMAL_CARE_SLOT_COUNT];
+    SmartPtr<IndexedResourceHandle> unused_sprite_handle;
+    SmartPtr<IndexedResourceSpriteParameters> unused_sprite_parameters;
+    IndexedResourceGroupResult unused_sprite_group;
     SmartPtr<IndexedResourceHandle> reaction_handle;
     SmartPtr<IndexedResourceSpriteParameters> reaction_parameters;
     IndexedResourceGroupResult reaction_group;
@@ -182,18 +185,18 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u32 animations_paused;
     u32 result_phase;
     i32 sprite_motion;        /* +0x844 */
-    AnimalCareChickenPhase chicken_phases[5];
-    i32 timers[5];            /* +0x85C, state timer per slot (1..2 means running) */
-    AnimalCareFeedState feed_states[5];
-    u32 feed_slot_index;          /* +0x884, feeding slot index (5 = none) */
+    AnimalCareChickenPhase chicken_phases[ANIMAL_CARE_SLOT_COUNT];
+    i32 timers[ANIMAL_CARE_SLOT_COUNT]; // state timer per slot (1..2 means running)
+    AnimalCareFeedState feed_states[ANIMAL_CARE_SLOT_COUNT];
+    u32 feed_slot_index; // feeding slot index (5 = none)
     AnimalCareMinigameTileHandles tiles;
-    u8 feed_cursor_x;           /* +0x8E0, horizontal position of the feeding cursor */
-    u8 chicken_y[5];
-    u16 wait_intervals[5];
-    u16 chicken_phase_frames[5];
+    u8 feed_cursor_x; // horizontal position of the feeding cursor
+    u8 chicken_y[ANIMAL_CARE_SLOT_COUNT];
+    u16 wait_intervals[ANIMAL_CARE_SLOT_COUNT];
+    u16 chicken_phase_frames[ANIMAL_CARE_SLOT_COUNT];
     u8 feed_action_frames;               /* +0x8FA */
-    u16 chicken_reentry_frames[5];
-    u8 counters[5];           /* +0x906, counts up to 0x3C */
+    u16 chicken_reentry_frames[ANIMAL_CARE_SLOT_COUNT];
+    u8 counters[ANIMAL_CARE_SLOT_COUNT]; // counts up to 0x3C
     u8 seconds_remaining;
     // The round subtracts the five initial arrivals before displaying the count.
     u8 feeds_counted;
@@ -201,10 +204,10 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 target_score;
     i32 score;
     u8 feed_action_ready;               /* +0x914 */
-    bool needs_wait_interval[5];
-    u8 chicken_graphics_dirty[5];
-    u8 phase_flags[5];        /* +0x91F, set when a counter wraps */
-    u8 feed_count_pending[5];
+    bool needs_wait_interval[ANIMAL_CARE_SLOT_COUNT];
+    u8 chicken_graphics_dirty[ANIMAL_CARE_SLOT_COUNT];
+    u8 phase_flags[ANIMAL_CARE_SLOT_COUNT]; // set when a counter wraps
+    u8 feed_count_pending[ANIMAL_CARE_SLOT_COUNT];
     u8 animation_dirty;
     u8 show_score_summary;
     u8 show_result_sprite;
@@ -219,8 +222,8 @@ struct AnimalCareSpritePosition {
     u32 y;
 };
 
-extern u32 const gAnimalCareInitialSpriteXPositions[5];
-extern AnimalCareSpritePosition const gAnimalCareInitialFeedPositions[5];
+extern u32 const gAnimalCareInitialSpriteXPositions[ANIMAL_CARE_SLOT_COUNT];
+extern AnimalCareSpritePosition const gAnimalCareInitialFeedPositions[ANIMAL_CARE_SLOT_COUNT];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Yes[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_No[];
@@ -235,7 +238,7 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Start[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreSummary[];
-extern u8 const gAnimalCareFeedSlotXPositions[5];
+extern u8 const gAnimalCareFeedSlotXPositions[ANIMAL_CARE_SLOT_COUNT];
 extern u16 const gAnimalCareSpriteAnimations[ANIMAL_CARE_SPRITE_MOTION_COUNT];
 
 extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i32 frame);
@@ -246,8 +249,8 @@ extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 
 extern "C" u16 GetAnimalCareSpriteResourceIndex(HarvestSpriteAnimalCareCore * self);
-extern u16 const gAnimalCareFeedResourceIndices[3];
-extern u16 const gAnimalCareChickenResourceIndices[5];
+extern u16 const gAnimalCareFeedResourceIndices[ANIMAL_CARE_FEED_STATE_COUNT];
+extern u16 const gAnimalCareChickenResourceIndices[ANIMAL_CARE_VISIBLE_PHASE_COUNT];
 extern u16 const gAnimalCareTimerResourceIndices[3];
 extern u16 const gAnimalCareInstructionPortraits[7];
 

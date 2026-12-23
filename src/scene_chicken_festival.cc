@@ -2353,14 +2353,14 @@ extern "C" void ToggleChickenFestivalPauseOnStart(ChickenFestivalMinigameCore * 
     {
         self->paused = 0;
 
-        self->participant_handles[0]->SetPlaybackStep(0x100);
-        self->participant_handles[1]->SetPlaybackStep(0x100);
+        self->participant_handles[0]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
+        self->participant_handles[1]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
 
-        self->round_sprite_handles[0]->SetPlaybackStep(0x100);
-        self->round_sprite_handles[1]->SetPlaybackStep(0x100);
+        self->round_sprite_handles[0]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
+        self->round_sprite_handles[1]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
 
-        self->effect_handles[0]->SetPlaybackStep(0x100);
-        self->effect_handles[1]->SetPlaybackStep(0x100);
+        self->effect_handles[0]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
+        self->effect_handles[1]->SetPlaybackStep(ANIMATION_STEP_NORMAL);
     }
     else
     {

@@ -53,9 +53,16 @@ enum WateringDemonstrationState {
 };
 
 enum {
-    WATERING_EMOTION_PALETTE = 8,
+    WATERING_ROUND_BANNER_PALETTE = 3,
     WATERING_CELL_EFFECT_PALETTE = 4,
+    WATERING_SEEDLING_PALETTE = 5,
+    WATERING_SOIL_PALETTE = 6,
+    WATERING_GOLDEN_SWIRL_PALETTE = 7,
+    WATERING_EMOTION_PALETTE = 8,
+    WATERING_RESULT_BANNER_PALETTE = 9,
+    WATERING_SHADOW_PALETTE = 10,
     WATERING_PLAYER_PALETTE = 12,
+    WATERING_RESULT_ACTOR_PALETTE = 4,
 };
 
 enum WateringLesson {
@@ -73,12 +80,6 @@ enum WateringLesson {
 enum {
     WATERING_TIME_UP_FRAMES = 180,
     WATERING_ROUND_SECONDS = 25,
-};
-
-enum {
-    WATERING_RESULT_BANNER_PALETTE = 9,
-    WATERING_RESULT_ACTOR_PALETTE = 4,
-    WATERING_SEEDLING_PALETTE = 5,
 };
 
 struct WateringMinigameCellPosition {
@@ -148,12 +149,17 @@ struct HarvestSpriteWateringCore : HardwareContext {
     };
 
     enum MotionState {
+        MOTION_IDLE_LEFT,
+        MOTION_IDLE_RIGHT,
+        MOTION_IDLE_UP,
+        MOTION_IDLE_DOWN,
         MOTION_LEFT = 4,
         MOTION_RIGHT = 5,
         MOTION_UP = 6,
         MOTION_DOWN = 7,
         MOTION_WATER = 8,
         MOTION_WATER_MISS = 9,
+        MOTION_COUNT,
     };
 
     HarvestSpriteWateringCore(HarvestSpriteWateringSetup const & setup);
@@ -189,40 +195,40 @@ struct HarvestSpriteWateringCore : HardwareContext {
     SmartPtr<IndexedResourceHandle> round_banner_handle;
     SmartPtr<IndexedResourceSpriteParameters> round_banner_parameters;
     IndexedResourceGroupResult round_banner_group;
-    SmartPtr<IndexedResourceHandle> sprite_578_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_578_parameters;
-    IndexedResourceGroupResult sprite_578_group;
-    SmartPtr<IndexedResourceHandle> sprite_5A0_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_5A0_parameters;
-    IndexedResourceGroupResult sprite_5A0_group;
+    SmartPtr<IndexedResourceHandle> golden_swirl_handle;
+    SmartPtr<IndexedResourceSpriteParameters> golden_swirl_parameters;
+    IndexedResourceGroupResult golden_swirl_group;
+    SmartPtr<IndexedResourceHandle> player_handle;
+    SmartPtr<IndexedResourceSpriteParameters> player_parameters;
+    IndexedResourceGroupResult player_group;
     SmartPtr<IndexedResourceHandle> actor_shadow_handle;
     SmartPtr<IndexedResourceSpriteParameters> actor_shadow_parameters;
     IndexedResourceGroupResult actor_shadow_group;
-    SmartPtr<IndexedResourceHandle> sprite_5F0_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_5F0_parameters;
-    IndexedResourceGroupResult sprite_5F0_group;
-    SmartPtr<IndexedResourceHandle> sprites_618_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprites_618_parameters[25];
-    IndexedResourceGroupResult sprites_618_group;
-    SmartPtr<IndexedResourceHandle> sprites_6A0_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprites_6A0_parameters[25];
-    IndexedResourceGroupResult sprites_6A0_group;
-    SmartPtr<IndexedResourceHandle> sprite_728_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_728_parameters;
-    IndexedResourceGroupResult sprite_728_group;
+    SmartPtr<IndexedResourceHandle> cell_effect_handle;
+    SmartPtr<IndexedResourceSpriteParameters> cell_effect_parameters;
+    IndexedResourceGroupResult cell_effect_group;
+    SmartPtr<IndexedResourceHandle> soil_handle;
+    SmartPtr<IndexedResourceSpriteParameters> soil_parameters[GRID_CELL_COUNT];
+    IndexedResourceGroupResult soil_group;
+    SmartPtr<IndexedResourceHandle> seedling_handle;
+    SmartPtr<IndexedResourceSpriteParameters> seedling_parameters[GRID_CELL_COUNT];
+    IndexedResourceGroupResult seedling_group;
+    SmartPtr<IndexedResourceHandle> emotion_bubble_handle;
+    SmartPtr<IndexedResourceSpriteParameters> emotion_bubble_parameters;
+    IndexedResourceGroupResult emotion_bubble_group;
     SmartPtr<IndexedResourceHandle> result_banner_handle;
     SmartPtr<IndexedResourceSpriteParameters> result_banner_parameters;
     IndexedResourceGroupResult result_banner_group;
     HardwareSpriteOamEntry result_sprites[4];
-    SmartPtr<IndexedResourceHandle> sprite_798_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_798_parameters;
-    IndexedResourceGroupResult sprite_798_group;
-    SmartPtr<IndexedResourceHandle> sprite_7C0_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_7C0_parameters;
-    IndexedResourceGroupResult sprite_7C0_group;
-    SmartPtr<IndexedResourceHandle> sprite_7E8_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_7E8_parameters;
-    IndexedResourceGroupResult sprite_7E8_group;
+    SmartPtr<IndexedResourceHandle> result_actor_handle;
+    SmartPtr<IndexedResourceSpriteParameters> result_actor_parameters;
+    IndexedResourceGroupResult result_actor_group;
+    SmartPtr<IndexedResourceHandle> result_seedling_handle;
+    SmartPtr<IndexedResourceSpriteParameters> result_seedling_parameters;
+    IndexedResourceGroupResult result_seedling_group;
+    SmartPtr<IndexedResourceHandle> result_emotion_bubble_handle;
+    SmartPtr<IndexedResourceSpriteParameters> result_emotion_bubble_parameters;
+    IndexedResourceGroupResult result_emotion_bubble_group;
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_1;
     HardwareMusicPlayerSlot music_player_2;
@@ -287,7 +293,7 @@ extern char const gText_HarvestSpriteMiniGame_Watering_Start[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[];
-extern u16 const gWateringSpriteAnimations[10];
+extern u16 const gWateringSpriteAnimations[HarvestSpriteWateringCore::MOTION_COUNT];
 extern u16 const gWateringInstructionPortraits[7];
 
 extern u8 const gWateringMinigameBg2TilemapLz[];
