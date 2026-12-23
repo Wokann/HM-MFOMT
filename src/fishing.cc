@@ -530,7 +530,7 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
                     level = -value;
                 // Subtract in the high byte to retain the unsigned wrap before the signed comparison.
                 level = ((static_cast<u32>(level) << 24) + (255u << 24)) >> 24;
-                if (charge_level == 6 || level == 7)
+                if (charge_level == TOOL_CHARGE_MYTHIC || level == TOOL_CHARGE_COUNT)
                     level = charge_level;
                 if (charge_level != static_cast<i8>(level))
                     continue;

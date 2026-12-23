@@ -44,6 +44,7 @@ enum PlayerToolActionKind {
     PLAYER_TOOL_ACTION_MEDICINE = 13,
     PLAYER_TOOL_ACTION_SPECIAL = 14,
     PLAYER_TOOL_ACTION_NONE = 15,
+    CHARGEABLE_TOOL_COUNT = PLAYER_TOOL_ACTION_FISHING_ROD + 1,
 };
 
 enum PlayerActionState {
@@ -340,8 +341,8 @@ struct PlayerToolActionParameters
 extern "C" char const gText_NotAvailable[];
 extern "C" u32 const gPlayerCollisionEntitySlots[];
 extern "C" u32 const gRunningPlayerCollisionEntitySlots[];
-extern "C" u16 const gPlayerToolChargeAnimations[6][7];
-extern "C" PlayerToolActionParameters const gPlayerToolActionParameters[6][7];
+extern "C" u16 const gPlayerToolChargeAnimations[CHARGEABLE_TOOL_COUNT][TOOL_CHARGE_COUNT];
+extern "C" PlayerToolActionParameters const gPlayerToolActionParameters[CHARGEABLE_TOOL_COUNT][TOOL_CHARGE_COUNT];
 extern "C" AnimalInteractionPredicate const gAnimalToolHitPredicate;
 extern "C" u8 const gPlayerToolEffectReachByChargeLevel[];
 extern "C" u8 const gPlayerFootstepIntervalsByMovementMode[];

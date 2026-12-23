@@ -46,6 +46,18 @@ extern ArticleInfo const gArticleInfo[];
 extern ProductInfo const gProductInfo[];
 extern ToolInfo const gToolInfo[];
 
+enum ToolChargeLevel
+{
+    TOOL_CHARGE_IRON = 0,
+    TOOL_CHARGE_COPPER = 1,
+    TOOL_CHARGE_SILVER = 2,
+    TOOL_CHARGE_GOLD = 3,
+    TOOL_CHARGE_MYSTRILE = 4,
+    TOOL_CHARGE_CURSED_OR_BLESSED = 5,
+    TOOL_CHARGE_MYTHIC = 6,
+    TOOL_CHARGE_COUNT,
+};
+
 struct PACKED Tool
 {
     Tool(u32 id);
