@@ -429,10 +429,11 @@ extern "C" FishingAttemptParameters GetFishingAttemptParameters(Location const &
         case FISHING_AREA_SEA:
         case FISHING_AREA_LAKE_MINE_ENTRANCE:
         case FISHING_AREA_HOT_SPRING:
-            reaction_units = sample % 6 + 5;
+            reaction_units = sample % (FISHING_REACTION_MAX_UNITS - FISHING_REACTION_MIN_UNITS + 1)
+                + FISHING_REACTION_MIN_UNITS;
             break;
         }
-        result.reaction_window_frames = reaction_units * 6;
+        result.reaction_window_frames = reaction_units * FISHING_REACTION_UNIT_FRAMES;
     }
     return result;
 }
@@ -547,7 +548,7 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
         } else {
             // Draw 70:30 only when both pools contain a candidate.
             if (primary_count > 0 && secondary_count > 0) {
-                if ((rand() >> 8) % 100 < 70)
+                if ((rand() >> 8) % 100 < FISHING_PRIMARY_POOL_PERCENT)
                     secondary_count = 0;
                 else
                     primary_count = 0;
@@ -591,7 +592,7 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
                             break;
                         }
                     }
-                    if (learned <= 2)
+                    if (learned < FISHING_HUCHEN_REQUIRED_RECIPES)
                         selected = -1;
                 }
                 break;
@@ -619,7 +620,7 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
                         shipped += save->farm.shipping_bin.GetAmountShipped(PRODUCT_MEDIUM_FISH);
                     if (save->farm.shipping_bin.IsDisplayEnabled(PRODUCT_LARGE_FISH))
                         shipped += save->farm.shipping_bin.GetAmountShipped(PRODUCT_LARGE_FISH);
-                    if (shipped <= 199)
+                    if (shipped < FISHING_CARP_REQUIRED_SHIPMENTS)
                         selected = -1;
                 }
                 break;
@@ -636,7 +637,7 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
                         ++other_kings;
                     if (save->fishing_records.GetCatchCount(FISHING_RECORD_SQUID) != 0)
                         ++other_kings;
-                    if (other_kings <= 4)
+                    if (other_kings < FISHING_COELACANTH_REQUIRED_KINGS)
                         selected = -1;
                 }
                 break;
@@ -671,9 +672,9 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
         if (range > 0)
             result.size += (rand() >> 8) % (range + 1);
         u32 food = ITEM_FOOD_LARGE_FISH;
-        if (result.size <= 25)
+        if (result.size <= FISHING_SMALL_FISH_MAX_CM)
             food = ITEM_FOOD_SMALL_FISH;
-        else if (result.size <= 49)
+        else if (result.size <= FISHING_MEDIUM_FISH_MAX_CM)
             food = ITEM_FOOD_MEDIUM_FISH;
         result.item = RucksackItem(Food(food));
         result.name = save->fishing_records.GetName(selected);

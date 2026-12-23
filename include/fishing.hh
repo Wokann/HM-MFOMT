@@ -28,8 +28,19 @@ enum FishingCatchCategory {
     FISHING_CATCH_CATEGORY_COUNT,
 };
 
-// Ordinary fish form the largest candidate pool.
 enum {
+    FISHING_REACTION_UNIT_FRAMES = 6,
+    FISHING_REACTION_MIN_UNITS = 5,
+    FISHING_REACTION_MAX_UNITS = 10,
+    FISHING_PRIMARY_POOL_PERCENT = 70,
+
+    FISHING_SMALL_FISH_MAX_CM = 25,
+    FISHING_MEDIUM_FISH_MAX_CM = 49,
+    FISHING_HUCHEN_REQUIRED_RECIPES = 3,
+    FISHING_CARP_REQUIRED_SHIPMENTS = 200,
+    FISHING_COELACANTH_REQUIRED_KINGS = 5,
+
+    // Ordinary fish form the largest candidate pool.
     FISHING_CATCH_POOL_CAPACITY = FISHING_RECORD_LAKE_SMELT - FISHING_RECORD_ROCK_TROUT + 1,
 };
 
@@ -63,7 +74,7 @@ struct FishingCatchResult {
 // The old ARM ABI rounds these 30 bytes to 32; the tail is padding.
 // Each seasonal row selects one of seven fishing areas: zero excludes a catch,
 // abs(value) - 1 selects the rod level, and the sign selects the 70/30 pool.
-// Level 7 in a row accepts any charge; mythic charge 6 accepts every level.
+// A magnitude of 8 accepts any charge. Mythic charge accepts all nonzero entries.
 struct FishingCatchConfiguration {
     u8 minimum_size;
     u8 maximum_size;
@@ -79,6 +90,5 @@ extern u32 const gFishingCatchArticleIds[FISHING_RECORD_BOOTS + 1];
 extern u16 const gFishingBiteDelaySeconds[FISHING_AREA_COUNT][FISHING_BITE_PERIOD_COUNT];
 extern i8 const gFishingCatchCategoryWeights[FISHING_AREA_COUNT][FISHING_CATCH_CATEGORY_COUNT];
 extern FishingCatchConfiguration const gFishingCatchConfigurations[FISHING_RECORD_COUNT];
-
 
 #endif // FISHING_HH
