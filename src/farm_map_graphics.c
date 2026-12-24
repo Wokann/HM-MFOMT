@@ -116,7 +116,7 @@ const u16 gFarmMapBarnLevel0AlternateTilemap[] ALIGN(4) = INCBIN_U16("graphics/o
 
 #include "graphics/archives/dialogue_portraits/dialogue_portraits.c"
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u16 gPlayerOutfitPinkPalette[] =
     INCBIN_U16("graphics/archives/actors/player_outfit_pink.gbapal");
 

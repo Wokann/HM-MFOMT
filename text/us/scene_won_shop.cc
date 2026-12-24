@@ -47,7 +47,7 @@ char const gText_WonShop_NoAdditionalPurchase[] =
     "Sure you don't want to\r\n"
     "buy anything else?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_WonShop_Delivery_2[] =
     "Thanks any time!\r\n"
     "Ach! You can't fit anything\r\n"
@@ -56,7 +56,7 @@ char const gText_WonShop_Delivery_2[] =
     "No worries, no worries!{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_WonShop_DeliveryMultiple_2[] =
     "Thanks any time!\r\n"
     "Ach! Some won't fit into\r\n"

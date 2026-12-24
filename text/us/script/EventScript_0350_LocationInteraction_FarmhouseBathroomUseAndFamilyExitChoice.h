@@ -26,7 +26,7 @@ const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Sha
     "Hey {PlayerNickname},\r\n"
     "Where are you going?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_GourmetFamilyEventExitQuestion[] =
     "{PlayerNickname}, where are\r\n"
     "you going?{Press}";

@@ -186,7 +186,7 @@ void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size,
     gJoyBusContext->transferred_halfwords = 0;
 }
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
 
 void QueueJoyBusWordExchange(void)
 {
@@ -254,7 +254,7 @@ static u32 GetJoyBusTransferPercent(void)
     return gJoyBusContext->reported_halfwords * 100 / gJoyBusContext->total_halfwords;
 }
 
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
 
 void QueueJoyBusWordExchange(void)
 {
@@ -564,7 +564,7 @@ void ResetJoyBusCommandResult(void)
     gJoyBusContext->result = JOY_BUS_RESULT_OK;
 }
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
 
 void InterruptJoyBusCommand(u32 result)
 {
@@ -573,7 +573,7 @@ void InterruptJoyBusCommand(u32 result)
     gJoyBusContext->handling_suspended = 0;
 }
 
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
 
 void InterruptJoyBusCommand(u32 result)
 {

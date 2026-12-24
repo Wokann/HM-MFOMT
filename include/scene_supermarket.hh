@@ -113,7 +113,7 @@ extern char const gText_Supermarket_FoodDelivery[];
 extern char const gText_Supermarket_FoodPurchaseConfirmation[];
 
 extern char const gText_Supermarket_DeliveryPartial[];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_Supermarket_FoodDelivery_2[];
 #endif
 

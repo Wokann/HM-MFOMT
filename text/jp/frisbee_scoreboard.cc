@@ -1,6 +1,6 @@
 #include "frisbee_scoreboard.hh"
 
-// One-based contestant IDs select fixed thirteen-byte encoded rows.
+// One-based contestant IDs select fixed-width encoded rows.
 char const gText_FrisbeeScoreboard_ContestantNames
     [FRISBEE_SCOREBOARD_CONTESTANT_COUNT]
     [FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH] ALIGN(1) = {

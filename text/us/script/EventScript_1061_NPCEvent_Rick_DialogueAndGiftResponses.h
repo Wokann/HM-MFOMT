@@ -56,7 +56,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseLikedGift
     "That's nice.\r\n"
     "Thank you.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
     "Oh, is it for me?\r\n"
     "Thank you.{Press}";
@@ -635,7 +635,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytime
     "in a while from work.\r\n"
     "I'm still young, you know?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHousePregnancyFirstConversation[] =
     "Hey, {PlayerNickname}.\r\n"
     "Shopping?{Press}\p"
@@ -652,7 +652,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmH
     "Hi, {PlayerNickname}.\r\n"
     "What's the matter?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseAfterChildbirthRepeatConversation[] =
     "I thought something\r\n"
     "happened to {ChildName}.\r\n"
@@ -679,7 +679,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_NothingCanYouGoHomeNow[]
     "now then?\r\n"
     "I'm busy.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseYellowHeartFirstConversation[] =
     "Hi. What's up?\r\n"
     "Did you come to see the\r\n"

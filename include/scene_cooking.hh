@@ -302,7 +302,7 @@ extern char const gText_FatigueRecoveryStatus[18][29];
 extern char const gText_Cooking_SeasoningSet[];
 extern char const gText_Cooking_CompleteUtensilSelection[];
 extern char const gText_Cooking_WrappedGiftDescription[];
-#if defined(REGION_US) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_US) && !defined(I18N)
 extern char const gText_Cooking_WrappedGiftPrefix[];
 #endif
 extern char const gText_Cooking_FollowRecipe[];
@@ -320,26 +320,31 @@ extern char const gText_Cooking_Recipe_Utensils[];
 extern char const gText_Cooking_Recipe_Ingredients[];
 extern char const gText_Cooking_Recipe_IngredientsRequired[];
 extern char const gText_Cooking_Recipe_Empty[];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_Cooking_Recipe_Rewrite[];
 extern char const gText_Cooking_Recipe_LeaveAsIs_2[];
 extern char const gText_Cooking_Recipe_ViewNew[];
 extern char const gText_Cooking_Recipe_UseIngredients[];
 #endif
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_Cooking_Recipe_StorageItems[];
 extern char const gText_Cooking_Recipe_StorageFridge[];
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
 extern char const gText_Cooking_Recipe_StorageHeader[];
 #endif
-#if defined(LANGUAGE_JP)
-extern char const gText_Cooking_Recipe_SelectionNames[13][11];
-#elif defined(UNIFY_REGIONS)
-extern char const gText_Cooking_Recipe_SelectionNames[13][12];
+
+#if defined(LANGUAGE_JP) && !defined(I18N)
+#define COOKING_SELECTION_NAME_WIDTH 11
+#else
+#define COOKING_SELECTION_NAME_WIDTH 12
+#endif
+
+#if defined(I18N) || defined(LANGUAGE_JP)
+extern char const gText_Cooking_Recipe_SelectionNames[13][COOKING_SELECTION_NAME_WIDTH];
 #elif defined(LANGUAGE_US)
 struct CookingRecipeStorageLabels {
     char fridge[13];
-    char selection_names[13][12];
+    char selection_names[13][COOKING_SELECTION_NAME_WIDTH];
 };
 extern CookingRecipeStorageLabels const gText_Cooking_Recipe_StorageHeader;
 #endif

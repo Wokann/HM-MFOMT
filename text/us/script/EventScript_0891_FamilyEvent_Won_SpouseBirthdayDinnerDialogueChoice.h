@@ -21,7 +21,7 @@ const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_YourBirthday
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{ChildName}'s birthday";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_ChoiceChildBirthday[] =
     "{ChildName}'s birthday";
 #endif

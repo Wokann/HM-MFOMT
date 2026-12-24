@@ -82,7 +82,7 @@ extern char const gText_BlacksmithUpgrade_EmptyDescription[];
 extern char const gText_BlacksmithUpgrade_WorkOrderPrefix[];
 extern char const gText_BlacksmithUpgrade_WorkOrderGoldSuffix[];
 extern char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix[];
-#if defined(REGION_US) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_US) && !defined(I18N)
 extern char const gText_BlacksmithUpgrade_WorkOrderDaysPrefix[];
 extern char const gText_BlacksmithUpgrade_WorkOrderConfirmation[];
 #endif

@@ -49,7 +49,7 @@ std::optional<std::string> condition(const std::vector<Region> &regions,
     {
         if (!result.empty())
             result += " || ";
-        result += "defined(REGION_" + regions[index].first + ")";
+        result += "defined(LANGUAGE_" + regions[index].first + ")";
     }
     return result;
 }

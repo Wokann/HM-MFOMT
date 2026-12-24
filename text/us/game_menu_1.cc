@@ -25,7 +25,7 @@ char const gText_ToolStatus_PedometerLabel[] =
 char const gText_ToolStatus_PedometerStepsSuffix[] =
     " steps";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_ToolStatus_DescriptionQuoteOpen[] =
     "";
 

@@ -112,7 +112,7 @@ bool IsMacroNameContinue(char value)
     return value == '_' || std::isalnum(static_cast<unsigned char>(value)) != 0;
 }
 
-std::set<std::string> RegionDefines(const std::string &region)
+std::set<std::string> CharmapDefines(const std::string &region)
 {
     std::string normalized;
     normalized.reserve(region.size());
@@ -122,7 +122,7 @@ std::set<std::string> RegionDefines(const std::string &region)
     if (normalized != "JP" && normalized != "US" && normalized != "EU" && normalized != "DE")
         throw std::runtime_error("unsupported charmap region '" + region
             + "'; expected JP, US, EU, or DE");
-    return { "REGION_" + normalized };
+    return { "LANGUAGE_" + normalized, "ROM_REGION_" + normalized };
 }
 
 std::string LineError(std::size_t number, const std::string &message)
@@ -2385,13 +2385,13 @@ void SelfTest()
         "unknown bytes do not round-trip as escapes");
     const std::string regional_map =
         "# ordinary map comment\n"
-        "#if defined(REGION_US) || defined(REGION_EU)\n"
+        "#if defined(LANGUAGE_US) || defined(LANGUAGE_EU)\n"
         "B1=U\n"
-        "#elif defined(REGION_JP)\n"
+        "#elif defined(LANGUAGE_JP)\n"
         "B1=J\n"
         "#endif\n";
-    const Charmap us_map = Charmap::Parse(regional_map, RegionDefines("US"));
-    const Charmap jp_map = Charmap::Parse(regional_map, RegionDefines("JP"));
+    const Charmap us_map = Charmap::Parse(regional_map, CharmapDefines("US"));
+    const Charmap jp_map = Charmap::Parse(regional_map, CharmapDefines("JP"));
     Require(us_map.EncodeText("U") == Bytes{0xB1}
             && jp_map.EncodeText("J") == Bytes{0xB1},
         "regional charmap conditionals did not select the requested mapping");
@@ -2688,19 +2688,19 @@ int Run(int argc, char **argv)
         return 0;
     }
     if (argc == 4 && std::string(argv[1]) == "validate") {
-        const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), RegionDefines(argv[3]));
+        const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), CharmapDefines(argv[3]));
         std::cout << "fomt-text: " << charmap.EntryCount() << " charmap entries validated\n";
         return 0;
     }
     if (argc == 6 && std::string(argv[1]) == "staff-credits") {
         const std::string region = argv[3];
-        const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), RegionDefines(region));
+        const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), CharmapDefines(region));
         WriteTextFile(argv[5], CompileStaffCredits(ReadTextFile(argv[4]), charmap));
         return 0;
     }
     if (argc == 6 && std::string(argv[1]) == "staff-credits-decode") {
         const std::string region = argv[3];
-        const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), RegionDefines(region));
+        const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), CharmapDefines(region));
         WriteTextFile(argv[5], DecompileStaffCredits(region, ReadBinaryFile(argv[4]), charmap));
         return 0;
     }
@@ -2708,7 +2708,7 @@ int Run(int argc, char **argv)
     if (argc != 6 && !(argc == 7 && command == "source"))
         throw std::runtime_error(Usage());
 
-    const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), RegionDefines(argv[3]));
+    const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), CharmapDefines(argv[3]));
     const std::filesystem::path input = argv[4];
     const std::filesystem::path output = argv[5];
     if (command == "encode") {

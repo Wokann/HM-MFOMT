@@ -37,9 +37,9 @@ void EventScript_1347_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick(void)
         }
         else
         {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_LookingForwardToPlayersSheepEntry);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_YoureGoingToEnterASheep);
 #endif
         }

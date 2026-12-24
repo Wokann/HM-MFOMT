@@ -24,7 +24,7 @@ const char gText_LoveEvent_Rick_Nickname_RickConfirmsSelectedNickname[] =
     "I love you, {PlayerNickname}\r\n"
     "How does that sound?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LoveEvent_Rick_Nickname_RickConfirmsChickyNickname[] =
     "I love you, {PlayerNickname}\r\n"
     "How does that sound?{Press}";

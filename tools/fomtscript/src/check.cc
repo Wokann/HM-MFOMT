@@ -161,7 +161,7 @@ void preprocessing_and_encoding()
 #define SUM(a,b) ((a) + (b))
 #define ALIAS SUM
 #define RECURSIVE RECURSIVE
-#if defined(REGION_JP) && (0 && 1 / 0 || 1)
+#if defined(LANGUAGE_JP) && (0 && 1 / 0 || 1)
 typedef enum Result { VALUE = ALIAS(SUM(1, 2), 4), } Result;
 #else
 invalid
@@ -178,7 +178,7 @@ invalid
                 enums.integer_constant("SECOND") == 7,
             "ordinary enum values or semantic names changed");
     auto map = Charmap::parse(preprocess_charmap(
-        "# comment\r\n#if defined(REGION_JP)\r\n8140=　\r\n#else\r\n20= \r\n#endif\r\n", options));
+        "# comment\r\n#if defined(LANGUAGE_JP)\r\n8140=　\r\n#else\r\n20= \r\n#endif\r\n", options));
     require(map.encode_text("　") == Bytes({0x81, 0x40}), "regional charmap changed");
     auto ambiguous = Charmap::parse("FA40=same\nFA41=same\n");
     require(!ambiguous.decode_one(Bytes{0xFA, 0x41}), "ambiguous bytes printed as canonical text");
@@ -194,7 +194,7 @@ void source_mapping()
     auto source = std::string(R"(#if 0
 #include "test.h"
 #endif
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define THRESHOLD 12
 #else
 #define THRESHOLD 24

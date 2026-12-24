@@ -382,7 +382,7 @@ extern u16 const gChickenFestivalParticipantAnimations[4][6];
 extern u8 const gChickenFestivalDirectionOffsets[4];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[];
-#if defined(UNIFY_REGIONS) || defined(REGION_US)
+#if defined(I18N) || defined(LANGUAGE_US)
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_Introduction[];

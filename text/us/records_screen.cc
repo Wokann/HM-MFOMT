@@ -97,7 +97,7 @@ char const gText_Records_MineDepth[] =
     "Lowest Level in Mine      ";
 
 char const gText_Records_BelowGround[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "";
 #else
     "    ";
@@ -109,7 +109,7 @@ char const gText_Records_FloorUnit[] =
 char const gText_Records_MolesWhacked[] =
     "Number of moles whacked ";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Records_MiniGameSuffix[] =
     "  ";
 

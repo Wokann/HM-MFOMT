@@ -67,7 +67,7 @@ struct UiTextTileBuffer {
 
     void DrawLabel(char const * text)
     {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         // A label owns the whole cell. Short translations need no padding.
         Clear();
 #endif
@@ -99,9 +99,9 @@ struct UiTextTileBuffer {
     u32 tiles[TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
 };
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 typedef UiTextTileBuffer<2> UiMenuGlyphCell;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 typedef UiTextTileBuffer<1> UiMenuGlyphCell;
 #endif
 
@@ -111,14 +111,14 @@ typedef UiTextTileBuffer<2> UiSpriteGlyphBuffer;
 typedef UiTextTileBuffer<1> UiSpriteGlyphBuffer;
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 void DrawUiSpriteText(u32 first_tile, u32 columns, char const * text);
 #endif
 
 // Menu headings use 16x16 sprites for full-width or mixed text, 8x16 otherwise.
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 enum { MENU_TEXT_SHAPE = ST_OAM_SQUARE, MENU_TEXT_SIZE = ST_OAM_SIZE_1, MENU_TEXT_TILE_WIDTH = 2 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 enum { MENU_TEXT_SHAPE = ST_OAM_V_RECTANGLE, MENU_TEXT_SIZE = ST_OAM_SIZE_0, MENU_TEXT_TILE_WIDTH = 1 };
 #endif
 

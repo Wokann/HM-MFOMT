@@ -39,9 +39,9 @@ void EventScript_0476_ShopEvent_Won_LotteryAndShopChoice(void)
                             JumpToScript(EventScript_0933_MinigameEvent_Won_LotteryDrawing);
                             break;
                         case CHOICE_OPTION_2:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             ShowTalkMessage(gText_ShopEvent_Won_LotteryAndShopChoice_KeepsRaffleTicketForLater);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                             ShowTalkMessage(gText_ShopEvent_Won_LotteryAndShopChoice_SharedKeepsRaffleTicketOrDeclinesAppleChallenge);
 #endif
                             CloseTalkWindow();
@@ -90,9 +90,9 @@ void EventScript_0476_ShopEvent_Won_LotteryAndShopChoice(void)
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_ShopEvent_Won_LotteryAndShopChoice_DeclinesAppleChallengeForNow);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_ShopEvent_Won_LotteryAndShopChoice_SharedKeepsRaffleTicketOrDeclinesAppleChallenge);
 #endif
                                 CloseTalkWindow();

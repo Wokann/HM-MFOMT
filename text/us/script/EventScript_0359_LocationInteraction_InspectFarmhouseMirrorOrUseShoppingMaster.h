@@ -205,7 +205,7 @@ const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_O
     "your rucksack, so come\r\n"
     "back later.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_FinishedOrderHeldUntilRucksackHasSpace[] =
     "The {Var1} is\r\n"
     "ready...{Press}\p"
@@ -255,7 +255,7 @@ const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_F
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Oil[] =
     "Oil";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 #ifndef BUGFIX
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_InsufficientFundsForPurchase[] =
     "と思ったけどお金が足りない…{Press}";
@@ -331,7 +331,7 @@ const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_D
     "It's getting dark.\r\n"
     "I should call it a day.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NightMirrorGreeting[] =
     "Good evening.\r\n"
     "{Press}";
@@ -356,7 +356,7 @@ const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_I
     "in a Typhoon.\r\n"
     "I guess I'll go to bed.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_VeryWindyIsMyHouseGoing[] =
     "Very windy.\r\n"
     "Is my house going to be\r\n"
@@ -373,7 +373,7 @@ const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_S
     "go anywhere.\r\n"
     "I guess I'll go to bed.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_VeryWindyIsMyHouseGoing[] =
     "Very windy.\r\n"
     "Is my house going to be\r\n"

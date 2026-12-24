@@ -14,10 +14,10 @@ extern char const gText_AnimalMemorial_PassedAway[];
 extern char const gText_AnimalMemorial_NamesIntro[];
 extern char const gText_AnimalMemorial_PrayerIntro[];
 extern char const gText_AnimalMemorial_PrayerEnding[];
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
 extern char const gText_AnimalMemorial_PassedNaturalLife[];
 #endif
-#if defined(REGION_US) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_US) && !defined(I18N)
 extern char const gText_AnimalMemorial_Header_2[];
 extern char const gText_AnimalMemorial_FarmSuffix_2[];
 extern char const gText_AnimalMemorial_NamesIntro_2[];
@@ -42,7 +42,7 @@ struct GameSceneResumeRequest {
     enum Kind {
         NEW_GAME = 0,
         RESUME_FIELD = 1,
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
         DEFAULT_SCENE_ENTRY,
 #endif
         RESUME_DIARY_MENU,
@@ -132,7 +132,7 @@ enum RandomMealSlot {
 
 struct GameScene : AScene {
     GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & request);
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
     explicit GameScene(GameStateSaveImage * image);
 #endif
     virtual ~GameScene();

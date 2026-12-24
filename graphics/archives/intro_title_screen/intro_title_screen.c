@@ -172,14 +172,14 @@ const struct IntroTitleScreenArchive
 #if defined(LANGUAGE_US)
         { .x = 41, .y = -6, .tile_index = 20 },
 #endif
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
         { .x = -83, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = -51, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
         { .x = -19, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 16 },
         { .x = 13, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 24 },
         { .x = 45, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 32 },
         { .x = 77, .shape = ST_OAM_V_RECTANGLE, .tile_index = 40 },
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
         { .x = -104, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = -72, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
         { .x = -40, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 16 },

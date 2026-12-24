@@ -119,7 +119,7 @@ u32 GetLastUsedSramSaveSlot(SramAccess *source)
     return value;
 }
 
-// The persisted signature and its physically adjacent runtime strings are
-// region-owned text.  Keeping the include here preserves their exact ROM
-// order after the SRAM routines above.
-#include FOMT_BASE_TEXT_INCLUDE(sram_image.cc)
+// Persisted SRAM image signature; its explicit bound is part of the format.
+char const gSramImageSignature[32] =
+    // "GBA牧場物語のSRAMイメージ 00000"
+    "\x47\x42\x41\x96\x71\x8F\xEA\x95\xA8\x8C\xEA\x82\xCC\x53\x52\x41\x4D\x83\x43\x83\x81\x81\x5B\x83\x57\x20\x30\x30\x30\x30\x30";

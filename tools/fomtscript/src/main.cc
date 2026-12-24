@@ -159,6 +159,9 @@ Arguments arguments(const std::vector<std::string> &input)
         else
             result.positional.push_back(item);
     }
+    for (auto &flag : result.defines)
+        if (flag.find("REGION_") == 0)
+            flag = "ROM_" + flag;
     return result;
 }
 void help()
@@ -196,6 +199,8 @@ Options options(const std::vector<std::string> &defines)
     Options result;
     for (auto &d : defines)
         result.define(d);
+    if (auto target = selected_target(result))
+        define_target(result, *target);
     return result;
 }
 std::optional<Charmap> charmap(const Arguments &args, const Options &opts)
@@ -776,7 +781,7 @@ void decompile(const Arguments &args)
     if (args.flag("script-c"))
     {
         auto split = target->find('_');
-        includes = "#define GAME_" + target->substr(0, split) + "\n#define REGION_" +
+        includes = "#define GAME_" + target->substr(0, split) + "\n#define ROM_REGION_" +
                    target->substr(split + 1) + "\n";
         if (destination)
         {

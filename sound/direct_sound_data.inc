@@ -168,7 +168,7 @@ DirectSoundWaveData_032:
 DirectSoundWaveData_033:
     .incbin "sound/direct_sound_samples/wave_033.bin"
 
-.ifdef REGION_US
+.ifdef ROM_REGION_US
     .align 2, 0
     .global DirectSoundWaveData_106
 DirectSoundWaveData_106:
@@ -545,7 +545,7 @@ DirectSoundWaveData_104:
 DirectSoundWaveData_105:
     .incbin "sound/direct_sound_samples/wave_105.bin"
 
-.ifdef REGION_US
+.ifdef ROM_REGION_US
     .align 2, 0
     .global DirectSoundWaveData_109
 DirectSoundWaveData_109:

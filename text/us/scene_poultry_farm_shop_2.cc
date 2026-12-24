@@ -90,7 +90,7 @@ char const gText_PoultryShop_PurchaseDeclined[] =
     "So you're not going\r\n"
     "to buy...?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_PoultryShop_PricePromptSuffix[] =
     "G";
 #endif

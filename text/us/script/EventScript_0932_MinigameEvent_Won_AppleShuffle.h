@@ -8,7 +8,7 @@ const char gText_MinigameEvent_Won_AppleShuffle_WonIntroducesChallengeOnFirstPla
 const char gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesLeftApple[] =
     "The one on the left is:{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameLeftOrCenter[] =
     "The Super Ultra Great\r\n"
     "Delicious Wonderful\r\n"
@@ -44,7 +44,7 @@ const char gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesCenterApple[] =
 const char gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesRightApple[] =
     "The one on the right is:{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameRight[] =
     "The Super Ultra Great\r\n"
     "Delicious Wonderful\r\n"

@@ -48,7 +48,11 @@ char const gText_Carpenter_BuildVacationHouse[] =
 
 char const gText_Carpenter_VacationHouseCost[] =
     "Cost of building a Cottage\r\n"
+#ifdef BUGFIX
+    "Gold     10,000,000G\r\n"
+#else
     "Gold    100,000,000G\r\n"
+#endif
     "Lumber  999 pieces";
 
 char const gText_Carpenter_RemodelWindow[] =

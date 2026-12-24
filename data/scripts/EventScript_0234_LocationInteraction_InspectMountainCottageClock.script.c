@@ -68,17 +68,17 @@ void EventScript_0234_LocationInteraction_InspectMountainCottageClock(void)
         {
             if (VarGet(VAR_MINUTE) < 10)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_MorningTimeZeroPaddedMinutes);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedZeroPaddedMinutes);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_MorningTimeMinutes);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedMinutes);
 #endif
             }
@@ -92,17 +92,17 @@ void EventScript_0234_LocationInteraction_InspectMountainCottageClock(void)
         {
             if (VarGet(VAR_MINUTE) < 10)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedZeroPaddedMinutes);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeZeroPaddedMinutes);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedMinutes);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowInstantTalkMessage(gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeMinutes);
 #endif
             }

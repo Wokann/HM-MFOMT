@@ -1,4 +1,4 @@
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilkUsingNickname[] =
     "Oh, {PlayerNickname}.\r\n"
     "You should drink Milk\r\n"

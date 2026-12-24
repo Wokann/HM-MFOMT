@@ -83,9 +83,9 @@ void EventScript_0131_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             }
                             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                             SetTalkNameplateCharacter(ENTITY_RICK);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysDoNotGoUpstairs);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                             ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
 #endif
                         }
@@ -95,9 +95,9 @@ void EventScript_0131_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_LILLIA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysDoNotGoUpstairs);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
 #endif
                             }
@@ -105,9 +105,9 @@ void EventScript_0131_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_PopuriSaysDoNotGoUpstairs);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
 #endif
                             }

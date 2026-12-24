@@ -147,7 +147,7 @@ extern char const gText_Carpenter_DontBuild[];
 extern char const gText_Carpenter_Upgrade[];
 extern char const gText_Carpenter_DontUpgrade[];
 extern char const gText_Carpenter_StartUpgradeTomorrow[];
-#if defined(REGION_US) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_US) && !defined(I18N)
 extern char const gText_Carpenter_AreYouSureNow_2[];
 #endif
 extern char const gText_Carpenter_NeedAnythingMore[];

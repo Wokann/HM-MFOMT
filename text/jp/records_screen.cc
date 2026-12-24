@@ -108,7 +108,7 @@ char const gText_Records_FloorUnit[] =
 char const gText_Records_MolesWhacked[] =
     "もぐら叩いた匹数■■■■";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Records_MoleCountSuffix[] =
     "匹";
 #endif

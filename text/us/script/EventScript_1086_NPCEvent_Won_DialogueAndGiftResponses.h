@@ -102,7 +102,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGift
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponsePart3[] =
     "Never mind! Thanks!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse[] =
     "Oh! You're my favorite\r\n"
     "customer! You're giving it\r\n"
@@ -126,7 +126,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftR
     "things. I can sell it...\r\n"
     "Never mind! Thanks!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse[] =
     "Oh! You're my favorite\r\n"
     "customer! You're giving it\r\n"
@@ -288,7 +288,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGree
     "Good morning.\r\n"
     "We don't talk lately.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation[] =
     "{PlayerNickname}, what's\r\n"
     "the matter?{Press}";
@@ -485,7 +485,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSharedMineral
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAtOrBelowGreenHeartRepeatConversation[] =
     "I'm going home now.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartFirstConversation[] =
     "I'm so tired.\r\n"
     "I'm going home.{Press}";
@@ -548,7 +548,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTown
     "Nothing?\r\n"
     "Go home then.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAboveGreenBelowYellowHeartFirstConversation[] =
     "{PlayerNickname}, what's\r\n"
     "the matter?{Press}";

@@ -601,9 +601,9 @@ void EventScript_1083_NPCEvent_Basil_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                         ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyFirstConversation);
                                         SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation);
 #endif
                                     }

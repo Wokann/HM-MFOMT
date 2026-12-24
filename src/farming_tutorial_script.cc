@@ -1,6 +1,15 @@
 #include "farming_tutorial_script.hh"
-#include FOMT_TEXT_INCLUDE(farming_tutorial_script.cc)
 #include "mfomt_scripts.h"
+
+extern char const gText_Fallback_Error[] =
+    "Error";
+
+extern char const gText_Fallback_None[] =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif
 
 u16 const gFarmingTutorialScriptIds[] ALIGN(2) = {
     EventScript_1136_TutorialEvent_CropFarmingInstructions,

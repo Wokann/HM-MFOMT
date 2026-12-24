@@ -16,16 +16,16 @@ void EventScript_0992_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDia
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ShowSlowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaSaysCliffSettlingDownMeansHeCannotMarryAja);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         ShowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaSaysCliffSettlingDownMeansHeCannotMarryAja);
 #endif
         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ShowSlowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaRegardsCliffAndAnnAsHerChildren);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         ShowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaRegardsCliffAndAnnAsHerChildren);
 #endif
         CloseTalkWindow();
@@ -38,9 +38,9 @@ void EventScript_0992_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDia
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ShowSlowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaStillHopesAjaReturnsHome);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         ShowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaStillHopesAjaReturnsHome);
 #endif
         CloseTalkWindow();

@@ -92,13 +92,13 @@ void EventScript_0804_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe(void)
     {
         ShowTalkHeartIndicator(ENTITY_KAI);
     }
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
     ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCustomerCount);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCustomerCountAndDefendsCooking);
 #endif
     SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
     ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingTastesFine);
 #endif
     CloseTalkWindow();

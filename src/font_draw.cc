@@ -29,7 +29,7 @@ i32 DrawCharacterGlyphTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
         u32 row = static_cast<u32>(y) >> 3;
         u32 width = static_cast<u16>(size);
         u16 height = size >> 16;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         if (column + glyph_width <= width && row < height)
 #else
         if (column < width && row < height)
@@ -99,7 +99,7 @@ i32 DrawCharacterGlyphTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
         u32 row = static_cast<u32>(y) >> 3;
         u32 width = static_cast<u16>(size);
         u16 height = size >> 16;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         if (column + glyph_width <= width && row < height)
 #else
         if (column < width && row < height)

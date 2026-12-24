@@ -125,7 +125,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_StarryNightDeclineRespons
     "if you're already busy,\r\n"
     "I understand...I guess...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "Welcome, {PlayerName}.{Press}\p"
     "We close at 5, so I'll\r\n"
@@ -211,7 +211,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship2
 #endif
     "like being tied down...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "It's hard to take care of\r\n"
     "things when my dad isn't \r\n"
@@ -267,7 +267,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnHigh
     "You don't have to worry\r\n"
     "about things by yourself.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship0To99Greeting[] =
     "Welcome!{Press}";
 #else
@@ -279,7 +279,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship0To99RepeatC
     "If you want to order \r\n"
     "something, talk to my dad.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship100To129Greeting[] =
     "Welcome!{Press}";
 #endif
@@ -352,7 +352,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoom
     "from you and get up \r\n"
     "earlier myself!...{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2[] =
     "Welcome.\r\n"
     "We close at 5, remember.{Press}";
@@ -371,7 +371,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularRe
     "Yes, Cliff is still\r\n"
     "staying here at the Inn.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "I can barely cope without\r\n"
     "my dad here!\r\n"

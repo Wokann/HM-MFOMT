@@ -270,9 +270,9 @@ void EventScript_0496_ShopEvent_Blacksmith_OrderCounter(void)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedAccessoryScheduledForDeliveryBecauseRucksackFull);
                                 break;
                             case BLACKSMITH_PRODUCT_CATEGORY_MAKER:
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedMakerReady);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_GrayWillDeliverCompletedMaker);
 #endif
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
@@ -321,9 +321,9 @@ void EventScript_0496_ShopEvent_Blacksmith_OrderCounter(void)
         else
         {
             OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter_2);
 #endif
         }
@@ -331,9 +331,9 @@ void EventScript_0496_ShopEvent_Blacksmith_OrderCounter(void)
     else
     {
         OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter_2);
 #endif
     }

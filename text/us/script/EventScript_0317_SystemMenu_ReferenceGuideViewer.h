@@ -61,7 +61,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFriendly[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa[] =
     "GR_Kai";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_2[] =
     "GR_Carter";
 
@@ -90,7 +90,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearDougToAnnAndPlayer[
 const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page06Of28[] =
     "　６／２８";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_2[] =
     "GR_Carter";
 #endif
@@ -113,7 +113,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMannaAndDuke[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE[] =
     "GR_Ellen";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE_2[] =
     "GR_Elli";
 #endif
@@ -130,7 +130,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPopuri[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearAnn[] =
     "GR_Ann";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_3[] =
     "GR_Karen";
 
@@ -159,7 +159,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page10Of28[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa[] =
     " BD_Karen";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa_2[] =
     "BD_Kai";
 #endif
@@ -170,7 +170,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayElli[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayMary[] =
     "BD_Mary";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa_2[] =
     "BD_Kai";
 #endif
@@ -709,7 +709,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_PhoneWonsShop[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Books_Page19Of20[] =
     "１９／２０";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_PhoneVansShop[] =
     "Van";
 #endif

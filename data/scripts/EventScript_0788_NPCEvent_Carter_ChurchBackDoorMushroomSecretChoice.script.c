@@ -155,7 +155,7 @@ void EventScript_0788_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CARTER);
     ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterExplainsGatheringMushrooms);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
     CloseTalkWindow();
 #endif
     ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
@@ -182,15 +182,15 @@ void EventScript_0788_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
             SetTalkNameplateCharacter(ENTITY_CARTER);
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterThanksPlayerForKeepingSecret);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretCarterReturnsToMushrooms);
 #endif
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretBackDoorReminder);
 #endif
             CloseTalkWindow();
@@ -213,15 +213,15 @@ void EventScript_0788_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
             SetTalkNameplateCharacter(ENTITY_CARTER);
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAcceptsPlayersRefusalToKeepSecret);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretCarterReturnsToMushrooms);
 #endif
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretBackDoorReminder);
 #endif
             CloseTalkWindow();

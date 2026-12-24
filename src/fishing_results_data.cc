@@ -101,9 +101,9 @@ char const * const gFishingRecordNames[FISHING_RECORD_COUNT] = {
     gText_FishingRecord_Fluke,
     gText_FishingRecord_Filefish,
     gText_FishingRecord_GoldenCarp,
-#if defined(REGION_JP) || defined(BUGFIX)
+#if defined(LANGUAGE_JP) || defined(BUGFIX)
     gText_FishingRecord_SilverCrucian,
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     // BUG: The original overseas name identifies ginbuna as silver carp.
     gText_FishingRecord_SilverCarp,
 #endif

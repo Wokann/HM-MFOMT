@@ -541,7 +541,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             char * start = &work_order_description[0];
             u8 terminator = 0;
             *start = terminator;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             work_order_description += gText_BlacksmithUpgrade_WorkOrderPrefix;
             FormatMenuDecimal(price, number, 0);
             (work_order_description += number) += gText_BlacksmithUpgrade_WorkOrderGoldSuffix;
@@ -549,7 +549,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             FormatMenuDecimal(days, number, 0);
             char const * const days_suffix = gText_BlacksmithUpgrade_WorkOrderDaysSuffix;
             (work_order_description += number) += days_suffix;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             FormatMenuDecimal(price, number, 0);
             ((work_order_description += gText_BlacksmithUpgrade_WorkOrderPrefix) += number)
                 += gText_BlacksmithUpgrade_WorkOrderGoldSuffix;

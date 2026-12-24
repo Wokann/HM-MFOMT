@@ -1294,18 +1294,18 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries_2);
 #endif
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_ANGRY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard_2);
 #endif
                                                 }
@@ -1560,9 +1560,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_EngagedToAnnRepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_EngagedToAnnFirstConversation);
 #endif
                                                                     }
@@ -1574,9 +1574,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_ANGRY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedOtherFallbackFirstConversation_ReflectsOnLifeInTown);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_SharedRivalSpouseOrPlayerMarriedOtherFallbackFirstConversation_ReflectsOnLifeInTown);
 #endif
                                                 }
@@ -1608,9 +1608,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                             ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                             ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceNorthTownInnOrChurchFirstConversation_ReflectsOnLifeInTown);
 #endif
                                                         }
@@ -1751,9 +1751,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_COLLAPSED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthRepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                             ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchSharedAfterChildbirthOrYellowPlusRepeatConversation);
 #endif
                                         }
@@ -1783,9 +1783,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_COLLAPSED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchYellowOrHigherHeartRepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchSharedAfterChildbirthOrYellowPlusRepeatConversation);
 #endif
                                             }
@@ -1837,9 +1837,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceNorthTownInnOrChurchFirstConversation_ReflectsOnLifeInTown);
 #endif
                                                 }
@@ -2092,9 +2092,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarPurpleHeartFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedBlackOrYellowHeartFirstConversation);
 #endif
                                                             }
@@ -2273,9 +2273,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceInn1FFirstConversation);
 #endif
                                                     }
@@ -2481,9 +2481,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrRedHeartFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                         ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrangeOrRedHeartFirstConversation);
 #endif
                                                     }
@@ -2500,9 +2500,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                             ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonOrangeHeartFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                             ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrangeOrRedHeartFirstConversation);
 #endif
                                                         }
@@ -2519,9 +2519,9 @@ void EventScript_1065_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrRedHeartFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrangeOrRedHeartFirstConversation);
 #endif
                                                             }

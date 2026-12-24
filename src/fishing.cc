@@ -7,7 +7,12 @@
 
 #include <stddef.h>
 
-#include FOMT_TEXT_INCLUDE(fishing.cc)
+char const gText_Fishing_NoCatch[] =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif
 
 u32 const gFishingCatchArticleIds[FISHING_RECORD_BOOTS + 1] = {
     ITEM_ARTICLE_PIRATE_TREASURE,

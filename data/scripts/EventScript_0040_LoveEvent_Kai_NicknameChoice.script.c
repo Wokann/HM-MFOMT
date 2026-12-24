@@ -32,9 +32,9 @@ void EventScript_0040_LoveEvent_Kai_NicknameChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_KAI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_KAI);
             ShowTalkHeartIndicator(ENTITY_KAI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_LoveEvent_Kai_Nickname_KaiConfirmsPlayerNameNickname);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_LoveEvent_Kai_Nickname_KaiConfirmsSelectedNickname);
 #endif
             CloseTalkWindow();
@@ -53,7 +53,7 @@ void EventScript_0040_LoveEvent_Kai_NicknameChoice(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_KAI);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
             ShowTalkHeartIndicator(ENTITY_KAI);
 #endif
             ShowTalkMessage(gText_LoveEvent_Kai_Nickname_KaiConfirmsSelectedNickname);

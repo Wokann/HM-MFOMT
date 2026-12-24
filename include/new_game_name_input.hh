@@ -10,14 +10,16 @@ enum NameInputKeyboardPage {
     NAME_INPUT_PAGE_3,
 };
 
-// Name storage and keyboard input use the cartridge encoding.
+// The input capacity depends on the keyboard encoding.
+#if defined(LANGUAGE_JP)
+#define NAME_INPUT_CHARACTER_BYTES 2
+#else
+#define NAME_INPUT_CHARACTER_BYTES 1
+#endif
+
 enum {
     NAME_INPUT_BYTES = 12,
-#if defined(REGION_JP)
-    NAME_INPUT_CHARACTERS = NAME_INPUT_BYTES / 2,
-#elif defined(REGION_US)
-    NAME_INPUT_CHARACTERS = NAME_INPUT_BYTES,
-#endif
+    NAME_INPUT_CHARACTERS = NAME_INPUT_BYTES / NAME_INPUT_CHARACTER_BYTES,
     NAME_INPUT_LAST_CHARACTER = NAME_INPUT_CHARACTERS - 1,
     NAME_INPUT_NEXT_PAGE_COLUMN = 2,
     NAME_INPUT_PREVIOUS_PAGE_COLUMN = 7,
@@ -33,10 +35,15 @@ enum {
 #define NEW_GAME_NAME_INPUT_BUTTON_BUFFER (NEW_GAME_NAME_INPUT_KEYBOARD_BUFFER_COUNT - 1)
 // Foreground tile row shared by the two-row button strip and its OAM cursor.
 #define NEW_GAME_NAME_INPUT_BUTTON_ROW 17
+#define NEW_GAME_NAME_INPUT_FRAME_TILE 600
 #if defined(LANGUAGE_JP)
 #define NEW_GAME_NAME_INPUT_PROMPT_WIDTH 6
+#define NEW_GAME_NAME_INPUT_PROMPT_TILE_X 4
+#define NEW_GAME_NAME_INPUT_LABEL_X 80
 #elif defined(LANGUAGE_US)
 #define NEW_GAME_NAME_INPUT_PROMPT_WIDTH 9
+#define NEW_GAME_NAME_INPUT_PROMPT_TILE_X 1
+#define NEW_GAME_NAME_INPUT_LABEL_X 88
 #endif
 
 #include "ui_text_rows.hh"
@@ -134,7 +141,7 @@ extern char const gText_NewGameNameEntry_Placeholder[] ALIGN(4);
 extern char const gText_NewGameNameEntry_NameLabel[];
 extern char const gText_NewGameNameEntry_Page1Buttons[];
 extern char const gText_NewGameNameEntry_Page2Buttons[];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_NewGameNameEntry_Page3Buttons[];
 #endif
 extern char const gText_NewGameNameEntry_Confirm[];

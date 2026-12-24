@@ -992,4 +992,14 @@ GameSceneState::~GameSceneState()
     delete memorial_text;
 }
 
+char const gText_LoadErrorFallbackNone[] =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif
+
+char const gCppRuntimeError_LoadError[] =
+    "Error";
+
 #include FOMT_TEXT_INCLUDE(game_scene_state_2.cc)

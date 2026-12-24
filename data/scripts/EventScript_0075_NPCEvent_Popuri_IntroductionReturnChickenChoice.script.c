@@ -143,9 +143,9 @@ void EventScript_0075_NPCEvent_Popuri_IntroductionReturnChickenChoice(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
             SetTalkNameplateCharacter(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_Shared_PopuriTakesChickenHomeAfterEitherChoice);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriTakesChickenHomeAfterPlayerLikesChickens);
 #endif
             CloseTalkWindow();
@@ -211,10 +211,10 @@ void EventScript_0075_NPCEvent_Popuri_IntroductionReturnChickenChoice(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
             SetTalkNameplateCharacter(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || !defined(BUGFIX)
+#if defined(I18N) || defined(LANGUAGE_JP) || !defined(BUGFIX)
             ShowTalkMessage(gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriProtestsThatChickensAreCute);
 #endif
-#if defined(REGION_US) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_US) && !defined(I18N)
             ShowTalkMessage(gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriRepeatsProtestThatChickensAreCute);
 #endif
             CloseTalkWindow();
@@ -229,9 +229,9 @@ void EventScript_0075_NPCEvent_Popuri_IntroductionReturnChickenChoice(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
             SetTalkNameplateCharacter(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_Shared_PopuriTakesChickenHomeAfterEitherChoice);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriTakesChickenHomeAfterPlayerDislikesChickens);
 #endif
             CloseTalkWindow();

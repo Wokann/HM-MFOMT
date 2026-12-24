@@ -154,16 +154,16 @@ void EventScript_1110_TV_F314MGrandPrix(void)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race11_ResultsPart02);
                     break;
                 case DAY_15:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race02_PreviewPart01);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race12_PreviewPart01);
 #endif
                     break;
                 case DAY_16:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race02_PreviewPart02);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race12_PreviewPart02);
 #endif
                     break;
@@ -174,9 +174,9 @@ void EventScript_1110_TV_F314MGrandPrix(void)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race12_ResultsPart02);
                     break;
                 case DAY_19:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race03_PreviewPart01);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race13_PreviewPart01);
 #endif
                     break;
@@ -202,9 +202,9 @@ void EventScript_1110_TV_F314MGrandPrix(void)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race14_ResultsPart02);
                     break;
                 case DAY_27:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race05_PreviewPart01);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race15_PreviewPart01);
 #endif
                     break;
@@ -271,9 +271,9 @@ void EventScript_1110_TV_F314MGrandPrix(void)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race19_ResultsPart02);
                     break;
                 case DAY_17:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race10_PreviewPart01);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race20_PreviewPart01);
 #endif
                     break;
@@ -299,9 +299,9 @@ void EventScript_1110_TV_F314MGrandPrix(void)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race21_ResultsPart02);
                     break;
                 case DAY_25:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race02_PreviewPart01);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race22_PreviewPart01);
 #endif
                     break;
@@ -315,9 +315,9 @@ void EventScript_1110_TV_F314MGrandPrix(void)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race22_ResultsPart02);
                     break;
                 case DAY_29:
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race23_PreviewPart01);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race03_PreviewPart01);
 #endif
                     break;
@@ -384,9 +384,9 @@ void EventScript_1110_TV_F314MGrandPrix(void)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race27_ResultsPart02);
                     break;
                 case DAY_19:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race18_PreviewPart01);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race28_PreviewPart01);
 #endif
                     break;
@@ -415,9 +415,9 @@ void EventScript_1110_TV_F314MGrandPrix(void)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race30_PreviewPart01);
                     break;
                 case DAY_28:
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race20_PreviewPart02);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = ShowTelevisionMessage(gText_TV_F314MGrandPrix_Race30_PreviewPart02);
 #endif
                     break;

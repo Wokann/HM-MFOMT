@@ -9,9 +9,9 @@
 extern NewGameMenuLabelRow const gNewGameMenuLabels[NEW_GAME_ROW_COUNT] = {
     { gText_NewGameMenu_Diary          , gText_NewGameMenu_Save          , gText_NewGameMenu_Load },
     { gText_NewGameMenu_Blank          , gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2 },
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_JP) && !defined(I18N)
     { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2 },
-#elif defined(UNIFY_REGIONS) || defined(REGION_US)
+#elif defined(I18N) || defined(LANGUAGE_US)
     { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ControlOption1, gText_NewGameMenu_ControlOption2 },
 #endif
     { gText_NewGameMenu_ClockDisplay   , gText_NewGameMenu_Yes           , gText_NewGameMenu_No },

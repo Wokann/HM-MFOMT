@@ -423,7 +423,7 @@ const char gText_ShopEvent_Won_ItemName_BuckwheatNoodles[] =
 const char gText_ShopEvent_Won_ItemName_NoodlesWTempura[] =
     "Noodles & Tempura";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_ShopEvent_Won_ItemName_FriedNoodles2[] =
     "Fried Noodles";
 #endif

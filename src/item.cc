@@ -748,9 +748,9 @@ FoodInfo const gFoodInfo[] = {
     /* 0x86 */ { gText_Item_Food_FriedNoodles_Name          , false , 60  , -2 , ICON_FOOD_FRIED_NOODLES                       , gText_Item_Food_FriedNoodles_Description },
     /* 0x87 */ { gText_Item_Food_BuckwheatNoodles_Name      , false , 40  , -3 , ICON_FOOD_BUCKWHEAT_NOODLES                   , gText_Item_Food_BuckwheatNoodles_Description },
     /* 0x88 */ { gText_Item_Food_NoodlesWTempura_Name       , false , 60  , -3 , ICON_FOOD_NOODLES_W_TEMPURA                   , gText_Item_Food_NoodlesWTempura_Description },
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
     /* 0x89 */ { gText_Item_Food_FriedBuckwheatNoodles_Name , false , 60  , -2 , ICON_FOOD_FRIED_BUCKWHEAT_NOODLES             , gText_Item_Food_FriedBuckwheatNoodles_Description },
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     /* 0x89 */ { gText_Item_Food_FriedNoodles_Name          , false , 60  , -2 , ICON_FOOD_FRIED_BUCKWHEAT_NOODLES             , gText_Item_Food_FriedNoodles_Description },
 #endif
     /* 0x8A */ { gText_Item_Food_BuckwheatChips_Name        , false , 15  , -2 , ICON_FOOD_BUCKWHEAT_CHIPS                     , gText_Item_Food_BuckwheatChips_Description },

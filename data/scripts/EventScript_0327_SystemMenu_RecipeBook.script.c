@@ -44,9 +44,9 @@ void EventScript_0327_SystemMenu_RecipeBook(void)
             if (VarGet(VAR_YEAR) <= 5)
             {
                 OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 var_0 = Show4TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_Exit);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 var_0 = Show4TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1_2, gText_SystemMenu_RecipeBook_MenuPage2_2, gText_SystemMenu_RecipeBook_Exit);
 #endif
                 switch (var_0)
@@ -80,9 +80,9 @@ void EventScript_0327_SystemMenu_RecipeBook(void)
                 if (VarGet(VAR_YEAR) <= 10)
                 {
                     OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     var_0 = Show5TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_Exit);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     var_0 = Show5TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1_2, gText_SystemMenu_RecipeBook_MenuPage2_2, gText_SystemMenu_RecipeBook_MenuPage3_2, gText_SystemMenu_RecipeBook_Exit);
 #endif
                     switch (var_0)

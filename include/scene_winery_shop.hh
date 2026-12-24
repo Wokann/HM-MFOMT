@@ -61,7 +61,7 @@ extern char const gText_WineryShop_InsufficientGold[];
 extern char const gText_WineryShop_ReturnCustomer[];
 extern char const gText_WineryShop_NoPurchase[];
 extern char const gText_WineryShop_Delivery[];
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
 extern char const gText_WineryShop_Delivery_2[];
 #endif
 extern char const gText_WineryShop_PurchaseComplete[];

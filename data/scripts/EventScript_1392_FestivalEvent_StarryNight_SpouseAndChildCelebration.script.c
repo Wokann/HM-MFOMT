@@ -109,9 +109,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_CLIFF);
             SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
             ShowTalkHeartIndicator(ENTITY_CLIFF);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffDinnerBeforeChildCanWalk);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffAndGrayDinnerBeforeChildCanWalk);
 #endif
         }
@@ -120,9 +120,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_GRAY);
             SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
             ShowTalkHeartIndicator(ENTITY_GRAY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GrayDinnerBeforeChildCanWalk);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffAndGrayDinnerBeforeChildCanWalk);
 #endif
         }
@@ -152,9 +152,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_GOURMET);
             SetTalkPortrait(TALK_PORTRAIT_GOURMET_HAPPY);
             ShowTalkHeartIndicator(ENTITY_GOURMET);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerBeforeChildCanWalk);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerBeforeAndAfterChildCanWalk);
 #endif
         }
@@ -183,9 +183,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_CLIFF);
             SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
             ShowTalkHeartIndicator(ENTITY_CLIFF);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffDinnerWithWalkingChild);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffGrayDoctorDinnerWithWalkingChild);
 #endif
         }
@@ -194,9 +194,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_GRAY);
             SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
             ShowTalkHeartIndicator(ENTITY_GRAY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GrayDinnerWithWalkingChild);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffGrayDoctorDinnerWithWalkingChild);
 #endif
         }
@@ -205,9 +205,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_DOCTOR);
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
             ShowTalkHeartIndicator(ENTITY_DOCTOR);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_DoctorDinnerWithWalkingChild);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffGrayDoctorDinnerWithWalkingChild);
 #endif
         }
@@ -230,9 +230,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_GOURMET);
             SetTalkPortrait(TALK_PORTRAIT_GOURMET_HAPPY);
             ShowTalkHeartIndicator(ENTITY_GOURMET);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerWithWalkingChild);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerBeforeAndAfterChildCanWalk);
 #endif
         }
@@ -264,9 +264,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_CLIFF);
             SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
             ShowTalkHeartIndicator(ENTITY_CLIFF);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffSummitInvitation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffAndGourmetSummitInvitation);
 #endif
         }
@@ -303,9 +303,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             SetTalkNameplateCharacter(ENTITY_GOURMET);
             SetTalkPortrait(TALK_PORTRAIT_GOURMET_HAPPY);
             ShowTalkHeartIndicator(ENTITY_GOURMET);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetSummitInvitation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffAndGourmetSummitInvitation);
 #endif
         }
@@ -319,9 +319,9 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
             {
                 if (VarGet(VAR_WON_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonRingGift);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedWonGourmetAndStandardSpouseRingGift);
 #endif
                 }
@@ -329,17 +329,17 @@ void EventScript_1392_FestivalEvent_StarryNight_SpouseAndChildCelebration(void)
                 {
                     if (VarGet(VAR_GOURMET_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                     {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetRingGift);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedWonGourmetAndStandardSpouseRingGift);
 #endif
                     }
                     else
                     {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_StandardSpouseRingGift);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         ShowTalkMessage(gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedWonGourmetAndStandardSpouseRingGift);
 #endif
                     }

@@ -2247,9 +2247,9 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 SetUiWindowPromptChoices(core->ui_state.Get(),
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion,
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes,
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_JP) && !defined(I18N)
                     gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes,
-#elif defined(UNIFY_REGIONS) || defined(REGION_US)
+#elif defined(I18N) || defined(LANGUAGE_US)
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain,
 #endif
                     nullptr, nullptr, nullptr);

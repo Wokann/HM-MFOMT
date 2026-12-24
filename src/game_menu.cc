@@ -745,12 +745,12 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
         || id == ITEM_TOOL_AXE_IRON || id == ITEM_TOOL_HAMMER_IRON
         || id == ITEM_TOOL_FISHING_ROD_IRON) {
         char const * description = core->save->farmer.GetUpgradedTool(tool).GetDesc();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         output += gText_ToolStatus_DescriptionQuoteOpen;
 #endif
         while (*description != '\r')
             output.AppendByte(*description++);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         output += gText_ToolStatus_DescriptionQuoteClose;
 #endif
         while (*description)
@@ -759,21 +759,21 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
     } else if (id == ITEM_TOOL_WATERING_CAN_IRON) {
         char const * description = core->save->farmer.GetUpgradedTool(tool).GetDesc();
         char number[8];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         output += gText_ToolStatus_DescriptionQuoteOpen;
 #endif
         while (*description != '\r')
             output.AppendByte(*description++);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         output += gText_ToolStatus_DescriptionQuoteClose;
 #endif
         while (*description)
             output.AppendByte(*description++);
         FormatMenuDecimal(GetWateringCanWater(core->save->farmer), number, 3);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ((output += gText_ToolStatus_RemainingSquaresPrefix) += number)
             += gText_ToolStatus_RemainingSquaresSuffix;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         (output += number) += gText_ToolStatus_RemainingSquaresSuffix;
 #endif
         result = output;
@@ -783,10 +783,10 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
         FormatMenuDecimal(GetWateringCanWater(core->save->farmer), number, 3);
         char const * const & description = tool.GetDesc();
         FixedStr<99> & text = (output += description);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ((text += gText_ToolStatus_RemainingSquaresPrefix) += number)
             += gText_ToolStatus_RemainingSquaresSuffix;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         (text += number) += gText_ToolStatus_RemainingSquaresSuffix;
 #endif
         result = output;
@@ -861,13 +861,13 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
         u32 const size = core->save->shipping_basket.GetSize();
         FormatMenuDecimal(size, count, 0);
         FixedStr<99> & basket_text = (output += gText_ItemStatus_BasketDescription);
-#if defined(UNIFY_REGIONS) || defined(REGION_US)
+#if defined(I18N) || defined(LANGUAGE_US)
         basket_text += gText_ItemStatus_BasketHoldingPrefix;
 #endif
         // Keep the count destination separate from the optional prefix.
         FixedStr<99> & quantity = basket_text;
         quantity += count;
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
         quantity += (size == 1 ? gText_ItemStatus_BasketHoldingSingularSuffix
                                : gText_ItemStatus_BasketHoldingSuffix);
 #else

@@ -1280,9 +1280,9 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     }
                     else
                     {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         var_0 = Show2TalkChoices(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasRomanticInterest, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasNoRomanticInterest);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         var_0 = Show2TalkChoices(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Yes, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_No);
 #endif
                         switch (var_0)
@@ -1366,9 +1366,9 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             SetPlayerHeldFood(ITEM_FOOD_RELAX_TEA_LEAVES);
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                             ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_KaiAlreadyMarriedAlternativeRewardFarewell);
 #endif
                                         }
@@ -1481,9 +1481,9 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     SetPlayerHeldFood(ITEM_FOOD_WHITE_GRASS);
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WhiteGrassRewardFarewell);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime);
 #endif
                 }
@@ -1815,9 +1815,9 @@ void EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 break;
             case 4:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIDidntReally);
 #endif
                 break;

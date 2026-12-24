@@ -57,9 +57,9 @@ void EventScript_1111_TV_HarvestGoddessRockPaperScissors(void)
             {
                 case HARVEST_GODDESS_GAME_ROUND_WIN:
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown);
 #endif
                     break;

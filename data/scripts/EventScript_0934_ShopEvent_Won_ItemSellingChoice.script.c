@@ -640,9 +640,9 @@ void EventScript_0934_ShopEvent_Won_ItemSellingChoice(void)
                         var_1 = 600;
                         break;
                     case ITEM_FOOD_FRIED_BUCKWHEAT_NOODLES:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_FriedNoodles2);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Won_ItemName_FriedNoodles);
 #endif
                         var_1 = 380;

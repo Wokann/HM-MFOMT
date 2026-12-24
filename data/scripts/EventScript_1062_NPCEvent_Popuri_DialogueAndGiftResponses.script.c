@@ -865,9 +865,9 @@ void EventScript_1062_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2);
 #endif
                                                 }
@@ -899,9 +899,9 @@ void EventScript_1062_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                             ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                             ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2);
 #endif
                                                         }

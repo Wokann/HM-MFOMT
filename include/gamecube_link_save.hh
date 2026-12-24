@@ -81,9 +81,9 @@ extern LinkCommunicationGameCode const gLinkCommunicationGameCodeBFG;
 extern LinkCommunicationGameCode const gLinkCommunicationGameCodeG4G;
 }
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
 extern u16 const gLinkCommunicationCharacterCodeTable[];
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
 extern u8 const gLinkCommunicationCharacterCodeTable[];
 #endif
 

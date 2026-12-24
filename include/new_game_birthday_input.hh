@@ -22,11 +22,16 @@ enum {
     BIRTHDAY_FIRST_SEASON = 10,
 #if defined(LANGUAGE_JP)
     BIRTHDAY_SEASON_STEP = 1,
+    BIRTHDAY_DAY_STEP = 1,
     BIRTHDAY_SEASON_CODES = 1,
 #elif defined(LANGUAGE_US)
     BIRTHDAY_SEASON_STEP = 4,
+    BIRTHDAY_DAY_STEP = 2,
     BIRTHDAY_SEASON_CODES = 6,
 #endif
+    BIRTHDAY_FIRST_DAY_COLUMN = BIRTHDAY_DAY_STEP - 1,
+    BIRTHDAY_LAST_DAY_COLUMN = DAYS_PER_WEEK * BIRTHDAY_DAY_STEP - 1,
+    BIRTHDAY_FINAL_ROW_COLUMN = ((DAYS_PER_SEASON - 1) % DAYS_PER_WEEK + 1) * BIRTHDAY_DAY_STEP - 1,
     BIRTHDAY_SUMMER_GLYPH = BIRTHDAY_FIRST_SEASON + SEASON_SUMMER * BIRTHDAY_SEASON_CODES,
     BIRTHDAY_FALL_GLYPH = BIRTHDAY_FIRST_SEASON + SEASON_FALL * BIRTHDAY_SEASON_CODES,
     BIRTHDAY_WINTER_GLYPH = BIRTHDAY_FIRST_SEASON + SEASON_WINTER * BIRTHDAY_SEASON_CODES,
@@ -36,15 +41,15 @@ enum {
     BIRTHDAY_WINTER_COLUMN = SEASON_WINTER * BIRTHDAY_SEASON_STEP,
 };
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 // The last glyph is reserved for the empty tens place of a single-digit day.
 #define BIRTHDAY_BLANK_GLYPH static_cast<i32>(ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - 1)
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 // The English table reuses the first space in the six-slot "Fall  " field.
 enum { BIRTHDAY_BLANK_GLYPH = BIRTHDAY_FALL_GLYPH + 4 };
 #endif
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 // The day suffix reuses the last character of the birthday caption.
 enum {
     BIRTHDAY_CAPTION_START = BIRTHDAY_FIRST_SEASON + NUM_SEASONS,
@@ -52,7 +57,7 @@ enum {
     BIRTHDAY_MONTH_LABEL = BIRTHDAY_CAPTION_START + 3,
     BIRTHDAY_PLACEHOLDER = BIRTHDAY_MONTH_LABEL + 2,
 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 // Digits, four six-slot seasons and the underscore precede the caption.
 enum {
     BIRTHDAY_PLACEHOLDER = BIRTHDAY_FIRST_SEASON + NUM_SEASONS * BIRTHDAY_SEASON_CODES,
@@ -121,9 +126,9 @@ struct NewGameBirthdayInputCore : HardwareContext {
     i8 saved_season_column;
     NewGameMenuSpriteAttributes cursor_attributes;
     u8 cursor_visible;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     NewGameBirthdayInputGlyph glyphs[70];
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     NewGameBirthdayInputGlyph glyphs[128];
 #endif
     i16 glyph_count;

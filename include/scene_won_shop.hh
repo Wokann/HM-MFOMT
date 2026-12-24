@@ -72,7 +72,7 @@ extern char const gText_WonShop_ItemCapacityFull[];
 extern char const gText_WonShop_BlankLinePair[];
 extern char const gText_WonShop_Delivery[];
 extern char const gText_WonShop_DeliveryMultiple[];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_WonShop_Delivery_2[];
 extern char const gText_WonShop_DeliveryMultiple_2[];
 #endif

@@ -48,7 +48,7 @@ const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_KaiLeavesG
     "It's exciting. I can't\r\n"
     "wait until the morning.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_DoctorRustling[] =
     "...Rustle, rustle...{Press}";
 #endif
@@ -91,7 +91,7 @@ const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonLeavesG
     "I'll put these cookies\r\n"
     "in her rucksack.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetFindsPlayerSleeping[] =
     "{PlayerNickname} is\r\n"
     "sleeping...{Press}";

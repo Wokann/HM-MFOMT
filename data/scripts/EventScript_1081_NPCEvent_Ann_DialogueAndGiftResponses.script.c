@@ -784,9 +784,9 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation_2);
 #endif
                                     }
@@ -853,9 +853,9 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship0To99Greeting);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                 ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_SharedInnFriendship0To129Greeting);
 #endif
                                             }
@@ -872,9 +872,9 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship100To129Greeting);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_SharedInnFriendship0To129Greeting);
 #endif
                                                 }
@@ -1005,18 +1005,18 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2);
 #endif
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation_2);
 #endif
                                     }
@@ -1047,9 +1047,9 @@ void EventScript_1081_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation_2);
 #endif
                                     }

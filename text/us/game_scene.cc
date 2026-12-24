@@ -24,7 +24,7 @@ char const gText_AnimalMemorial_PassedAway[] =
 #endif
 
 char const gText_AnimalMemorial_NamesIntro[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "We pray for:";
 #else
     "We pray for";
@@ -41,7 +41,7 @@ char const gText_AnimalMemorial_PassedNaturalLife[] =
     "their animal(s) to old age.";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 char const gText_AnimalMemorial_Header_2[] =
     "Today,";
 

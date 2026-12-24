@@ -174,7 +174,7 @@ DF=ﾟ
 
 # Single-width 8x12 glyphs; Western executables override 15 shared byte slots.
 # 单宽 8x12 字模；欧美版程序会截获并改画公共字节域中的 15 个槽位。
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 B1=♀
 B2=♂
 B3=♪
@@ -190,7 +190,7 @@ C0=⁜
 C1=Ä
 C2=Ö
 C3=Ü
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
 B1=ｱ
 B2=ｲ
 B3=ｳ

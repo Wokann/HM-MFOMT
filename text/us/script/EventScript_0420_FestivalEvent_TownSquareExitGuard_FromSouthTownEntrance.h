@@ -15,7 +15,7 @@ const char gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerR
     "That was fun!\r\n"
     "Now, back to work...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearRiceCakeFestivalNotStartedExitWarning[] =
     "Where are you going? The\r\n"
     "festival hasn't started.{Press}";
@@ -32,7 +32,7 @@ const char gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_Shared_
 const char gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_HorseRaceStillInProgressExitWarning[] =
     "There are more races.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_ChickenFestivalStillInProgressExitWarning[] =
     "Where are you going? The\r\n"
     "festival hasn't started.{Press}";

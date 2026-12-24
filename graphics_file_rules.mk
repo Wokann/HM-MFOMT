@@ -13,12 +13,13 @@ INTRO_STARTUP_TILEMAPS_SOURCE_DIR := graphics/others/intro_startup
 # One suffix selection for the dependency scan and the final INCBIN.
 # Only authored files participate, never leftover generated tiles.
 GFX_PROFILE := $(LANGUAGE_DIR)
-GFX_SOURCES := $(wildcard graphics/*/*/*.$(GFX_PROFILE).bmp graphics/*/*/*.$(GFX_PROFILE).pal graphics/*/*/*.$(GFX_PROFILE).map)
+GFX_TAGS := $(LANGUAGE_DIR) $(GFX_PROFILE) us jp
+GFX_SOURCES := $(wildcard $(foreach tag,$(sort $(GFX_TAGS) region_$(REGION_DIR) region_us),graphics/*/*/*.$(tag).bmp graphics/*/*/*.$(tag).pal graphics/*/*/*.$(tag).map))
 GFX_KEYS := $(sort $(foreach f,$(GFX_SOURCES),$(basename $(basename $(f)))$(suffix $(f))))
 
-# Indexed sheets and their OAM layout share one display profile.
 INTRO_INDEXED_ARCHIVE_SOURCE_DIR := graphics/archives/intro_title_screen
-gfx_tag = $(if $(filter $1,$(GFX_KEYS)),$(GFX_PROFILE))
+gfx_tags = $(if $(filter $(basename $1).region_%,$(GFX_SOURCES)),region_$(REGION_DIR) region_us,$(GFX_TAGS))
+gfx_tag = $(firstword $(foreach t,$(call gfx_tags,$1),$(if $(filter $(basename $1).$(t)$(suffix $1),$(GFX_SOURCES)),$(t))))
 gfx_path = $(basename $1)$(addprefix .,$(call gfx_tag,$1)).$2
 
 # Rebuild the affected inputs when an override appears or disappears.

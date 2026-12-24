@@ -6,7 +6,17 @@
 #include "constants/upgrades.h"
 #include "constants/weather.h"
 #include "prelude.h"
-#include FOMT_TEXT_INCLUDE(game_state.cc)
+
+extern char const gCppRuntimeError_CalendarTrailer[] ALIGN(4) =
+    "Error";
+
+extern char const gText_CalendarTrailerFallbackNone[] ALIGN(4) =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif
+
 #include "game_state.hh"
 #include "game_scene_state.hh"
 #include "calendar_types.hh"

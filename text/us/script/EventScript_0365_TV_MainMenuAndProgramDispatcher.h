@@ -52,7 +52,7 @@ const char gText_TV_MainMenuAndProgramDispatcher_LateNightRareSignalInterference
     "----------------------------\r\n"
     "---------------for----------{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_MainMenuAndProgramDispatcher_LateNightCommonSignalInterferenceA[] =
     "----------------------------\r\n"
     "----------------------------\r\n"
@@ -103,7 +103,7 @@ const char gText_TV_MainMenuAndProgramDispatcher_Winter[] =
 const char gText_TV_MainMenuAndProgramDispatcher_FishingHourEpisodeTitle[] =
     "The Fishing Hour Ep. {Var2}{Var1}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceWatchTV[] =
     "Watch TV";
 

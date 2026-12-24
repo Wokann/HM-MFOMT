@@ -2,7 +2,15 @@
 #include "generated/maps/farmhouse/relocation.hh"
 #include "constants/entities.h"
 
-#include FOMT_TEXT_INCLUDE(animal_data.cc)
+extern char const gCppRuntimeError_AnimalMemorial[] =
+    "Error";
+
+extern char const gText_AnimalMemorialFallbackNone[] =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif
 
 FarmHouseDrawTilePosition const gFarmHouseUpgradeDrawPositions[] ALIGN(1) = {
     { 15, 4 },

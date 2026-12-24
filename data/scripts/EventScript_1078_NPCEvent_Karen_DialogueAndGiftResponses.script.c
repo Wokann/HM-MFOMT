@@ -664,9 +664,9 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnySupermarketRepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                             ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnySupermarketOrNorthSideTownRepeatConversation);
 #endif
                                         }
@@ -757,9 +757,9 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowFriendshipFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                 ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowOrMediumFriendshipFirstConversation);
 #endif
                                             }
@@ -776,9 +776,9 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherMediumFriendshipFirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowOrMediumFriendshipFirstConversation);
 #endif
                                                 }
@@ -828,9 +828,9 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship100To129FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship100To129FirstOrNonRivalSpouseNorthSideTownMorningConversation);
 #endif
                                                 }
@@ -940,9 +940,9 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnyNorthSideTownRepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                             ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnySupermarketOrNorthSideTownRepeatConversation);
 #endif
                                         }
@@ -980,9 +980,9 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 if (VarGet(VAR_HOUR) >= 8 && VarGet(VAR_HOUR) < 13)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownMorningConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                     ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship100To129FirstOrNonRivalSpouseNorthSideTownMorningConversation);
 #endif
                                 }
@@ -993,9 +993,9 @@ void EventScript_1078_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                         if (!(VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY))
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                             ShowTalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation_2);
 #endif
                                             break;

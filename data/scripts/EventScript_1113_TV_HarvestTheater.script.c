@@ -78,13 +78,13 @@ void EventScript_1113_TV_HarvestTheater(void)
                 case DAY_20:
                     var_0 = ShowTelevisionMessage(gText_TV_HarvestTheater_Episode20);
                     break;
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                 case DAY_21:
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 script_implicit_default:
 #endif
                     var_0 = ShowTelevisionMessage(gText_TV_HarvestTheater_Episode21);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                     break;
 #endif
                 case DAY_22:

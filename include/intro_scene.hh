@@ -3,10 +3,10 @@
 
 #include "intro_scene_resource_size.hh"
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define INTRO_SCENE_RESOURCE_MINIMUM 0x6B00
 #define INTRO_SCENE_REPEAT_8(step) step step step step step step step step
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 #define INTRO_SCENE_RESOURCE_MINIMUM 0x6A00
 #endif
 

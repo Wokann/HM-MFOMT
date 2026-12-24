@@ -131,7 +131,27 @@ void CopyGameCubeLinkPayloadBytes(GameCubeLinkSaveData const *, u8 * output, u8 
         output[i] = input[i];
 }
 
-#include FOMT_BASE_TEXT_INCLUDE(gamecube_link_save.cc)
+#if defined(ROM_REGION_JP)
+u16 const gLinkCommunicationCharacterCodeTable[] ALIGN(2) = {
+        "　あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほま"
+        "みむめもやゆよらりるれろわをんぁぃぅぇぉっゃゅょがぎぐげござじず"
+        "ぜぞだぢづでどばびぶべぼぱぴぷぺぽアイウエオカキクケコサシスセソ"
+        "タチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンァ"
+        "ィゥェォッャュョガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペ"
+        "ポーＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄ"
+        "ｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９"
+        "！％＆’（）～「」＜＞．？·＋－×＊／○☆★♪♂♀♡",
+    0,
+};
+#else
+u8 const gLinkCommunicationCharacterCodeTable[] = {
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "abcdefghijklmnopqrstuvwxyz"
+        "0123456789!%&\xBF()~\xA2\xA3<>.?\xA5+-x*/o\xB6\xB7\xB3\xB2\xB1\xC0"
+        "\xBB\xBC\xBD\xBE\xC1\xC2\xC3 \xB4",
+    0,
+};
+#endif
 
 void EncodeGameCubeLinkName(GameCubeLinkSaveData const *, u8 * output, char const * input)
 {
@@ -175,18 +195,18 @@ extern "C" {
 // These are ASCII protocol identifiers, not display text.  They deliberately
 // use byte-wise constants instead of the regional charmap pipeline.
 LinkCommunicationGameCode const gLinkCommunicationGameCodeBFG = {
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     (u32)'B' | ((u32)'F' << 8) | ((u32)'G' << 16) | ((u32)'J' << 24),
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
     (u32)'B' | ((u32)'F' << 8) | ((u32)'G' << 16) | ((u32)'E' << 24),
 #endif
     0x00000000,
 };
 
 LinkCommunicationGameCode const gLinkCommunicationGameCodeG4G = {
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     (u32)'G' | ((u32)'4' << 8) | ((u32)'G' << 16) | ((u32)'J' << 24),
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
     (u32)'G' | ((u32)'4' << 8) | ((u32)'G' << 16) | ((u32)'E' << 24),
 #endif
     0x00000000,

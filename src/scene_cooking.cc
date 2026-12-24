@@ -307,19 +307,19 @@ extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
             } else {
                 // Names from the retail item tables fit in this row buffer.
                 // JP replaces each two-byte glyph; overseas uses one byte.
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                 char concealed[24];
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 char concealed[28];
 #endif
                 i32 written = 0;
                 while (*name) {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                     concealed[written] = static_cast<char>(0x81);
                     concealed[written + 1] = 0x48;
                     name += 2;
                     written += 2;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     concealed[written] = 0x3f;
                     ++name;
                     ++written;
@@ -610,9 +610,9 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
                 last_selection = selection;
                 if ((core->owned_utensils >> selection) & 1) {
                     if (selection != COOKING_SEASONING_SLOT) {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         char const * description = gText_Cooking_Recipe_SelectionNames[selection + 1];
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         char const * description = gText_Cooking_Recipe_StorageHeader.selection_names[selection + 1];
 #endif
                         DisableUiWindowSounds(core->ui, UI_SOUND_TEXT);
@@ -753,7 +753,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
     i32 result = 0;
     i8 state = COOKING_INGREDIENT_FADE_IN;
     FixedStr<127> description;
-#if defined(REGION_US) && !defined(BUGFIX)
+#if defined(LANGUAGE_US) && !defined(BUGFIX)
     FixedStr<7> gift;
 #endif
     EnableHardwareForcedBlank(core);
@@ -891,7 +891,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                     u32 empty = item.IsEmpty();
                     if (!empty) {
                         if (item.IsWrapped()) {
-#if defined(REGION_US) && !defined(BUGFIX)
+#if defined(LANGUAGE_US) && !defined(BUGFIX)
                             u32 gift_length = strlen(gText_Cooking_WrappedGiftPrefix);
                             if (gift_length > 7)
                                 gift_length = 7;
@@ -914,7 +914,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                                 description[name_length] = empty;
                             }
                             description += gText_Cooking_WrappedGiftDescription;
-#if defined(REGION_US) && !defined(BUGFIX)
+#if defined(LANGUAGE_US) && !defined(BUGFIX)
                             gift += description;
 #endif
                             text = description;
@@ -1741,7 +1741,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
             case COOKING_DIALOGUE_STORED_RECIPE:
-#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 SetUiWindowChoices(&core->ui, gText_Cooking_Recipe_Rewrite,
                     gText_Cooking_Recipe_LeaveAsIs_2,
                     gText_Cooking_Recipe_ViewNew, nullptr, nullptr, nullptr, nullptr);
@@ -1766,7 +1766,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
     }
 }
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 // OBJ columns are stored in sprite order, with the bottom tiles following each top row.
 static void DrawCookingLabel(u32 first_tile, u32 columns, char const * text)
 {
@@ -1862,12 +1862,12 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
         void * destination = OBJ_VRAM_TILES[core->hand_cursor_tiles.GetTileIndex()];
         CopyHardwareDma3(source, destination, group.tiles.GetByteCount());
     }
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     DrawCookingLabel(core->label_tiles.GetTileIndex(), 22, gText_Cooking_Recipe_ListTitle);
 #else
     FillHardwareDma3(0, OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()], 1792);
     UiSpriteGlyphBuffer glyph;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     for (i32 i = 0; i < 11; ++i) {
         u8 const first = gText_Cooking_Recipe_ListTitle[i * 2];
         u8 * const pair = reinterpret_cast<u8 *>(&staged);
@@ -1885,7 +1885,7 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
                 glyph.TileBytes());
         }
     }
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     for (i32 index = 0; index < 22; ++index) {
         u8 character =
                 gText_Cooking_Recipe_ListTitle[index];
@@ -2070,7 +2070,7 @@ extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, Cooki
             OBJ_VRAM_TILES[core->hand_cursor_tiles.GetTileIndex()],
             group.tiles.GetByteCount());
     }
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     for (u32 row = 0; row < COOKING_SEASONING_COUNT; ++row)
         DrawCookingLabel(core->label_tiles.GetTileIndex() + row * CookingSeasoningNameRow::TileCount,
             CookingSeasoningNameRow::TileWidth,
@@ -2233,7 +2233,7 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
     core->left_panel = new GameMenuTilemapPanel(
         GetHardwareDmaQueue(&core->state),
         GetHardwareCommandList(&core->state),
-#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         8, gText_Cooking_Recipe_UseIngredients, false);
 #elif defined(LANGUAGE_US)
         8, gText_Cooking_Recipe_Ingredients, false);
@@ -2278,7 +2278,7 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
             OBJ_VRAM_TILES[core->hand_cursor_tiles.GetTileIndex()],
             group.tiles.GetByteCount());
     }
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     u32 first_tile = core->label_tiles.GetTileIndex();
     DrawCookingLabel(first_tile, 6, gText_Cooking_Recipe_StorageItems);
     DrawCookingLabel(first_tile + 12, 12, gText_Cooking_Recipe_StorageFridge);
@@ -2286,7 +2286,7 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
     FillHardwareDma3(0,
         OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()], 1792);
     UiSpriteGlyphBuffer glyph;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     u8 character[2];
     for (i32 i = 0; i < 11; ++i) {
         character[0] =
@@ -2304,7 +2304,7 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
                 glyph.TileBytes());
         }
     }
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     // The 17 heading cells include the first four bytes of the blank selection row.
     for (i32 i = 0; i < 17; ++i) {
         u32 character = reinterpret_cast<u8 const *>(&gText_Cooking_Recipe_StorageHeader)[i];
@@ -2352,10 +2352,10 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     RenderCookingCursor(core);
     u8 first = core->page_glyphs[0];
     i32 heading_offset = 0;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     if (first != 0)
         heading_offset = 12;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     if (first == 0)
         heading_offset = 24;
 #endif
@@ -2373,20 +2373,20 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     title.affine_coefficient = 0;
     title.priority = 1;
     title.y = 0;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     u32 columns = first ? 12 : 6;
     for (u32 i = 0; i < columns; i += MENU_TEXT_TILE_WIDTH) {
         title.x = (first ? 136 : 184) + i * 8;
         title.tile_index = core->label_tiles.GetTileIndex() + heading_offset + i * 2;
         GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
     }
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     for (i32 i = 0; i < 3; ++i) {
         title.x = i * 16 + 184;
         title.tile_index = core->label_tiles.GetTileIndex() + i * 4 + heading_offset;
         GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
     }
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     if (heading_offset != 0) {
         for (i32 i = 0; i < 4; ++i) {
             title.x = i * 8 + 184;

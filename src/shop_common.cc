@@ -104,7 +104,7 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
 #endif
     DmaTransferDescriptor transfer;
     for (i32 i = 0; i < 10; ++i) {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         digits.Clear();
 #endif
         digits.DrawCharacterExt(0, 0, gShopDigitGlyphs[i], 0, 1);

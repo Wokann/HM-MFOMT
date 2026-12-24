@@ -243,7 +243,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseRickBefore
     "You can control my\r\n"
     "brother.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2[] =
     "Hi, {PlayerName}.\r\n"
     "How are you doing?{Press}";
@@ -263,7 +263,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "I think your husband is\r\n"
     "waiting for you.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2[] =
     "How is farm life treating\r\n"
     "you, {PlayerName}?{Press}";

@@ -809,9 +809,9 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
             {
             case HORSE_RACE_PHASE_CONFIRM_CANCEL:
                 ShowUiTwoChoicePrompt(core->ui_state.Get(), gText_HorseRace_BuyTicketDeclined,
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_JP) && !defined(I18N)
                     gText_HorseRace_Yes, gText_HorseRace_No, &core->text_variables);
-#elif defined(UNIFY_REGIONS) || defined(REGION_US)
+#elif defined(I18N) || defined(LANGUAGE_US)
                     gText_HorseRace_DeclineBet, gText_HorseRace_AcceptBet, &core->text_variables);
 #endif
                 core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE;
@@ -831,9 +831,9 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 if (!core->player_competes_this_round)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
                 else
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval_2, &core->text_variables);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
 #endif
                 break;
@@ -955,7 +955,7 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRaceTicketCharacterCodes)); ++index)
     {
         u32 character = gHorseRaceTicketCharacterCodes[index];
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         glyph.Clear();
 #endif
         glyph.DrawCharacterExt(0, 0, character, 0, 1);
@@ -1075,9 +1075,9 @@ extern "C" void BuildHorseRaceTicketGlyphs(HorseRaceCore * core, i32 payout)
         AppendHorseRaceGlyph(core, 0, 48 + core->finishing_order[0] * 16,
             HORSE_RACE_TICKET_ICON_INDEX, 2);
     }
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     AppendHorseRaceNumber(core, 16, 32, 2, core->round + 1, 1, 0);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     AppendHorseRaceNumber(core, 32, 32, 2, core->round + 1, 1, 0);
 #endif
     HorseRaceRunner * runner = core->runners;

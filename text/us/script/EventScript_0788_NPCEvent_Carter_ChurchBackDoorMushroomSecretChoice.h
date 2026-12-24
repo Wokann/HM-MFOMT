@@ -64,7 +64,7 @@ const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterThanks
     "around this time every day.\r\n"
     "Come and go as you please. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms[] =
     "Now back to the\r\n"
     "mushrooms...{Press}";
@@ -92,7 +92,7 @@ const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAccept
     "around this time every day.{Press}\p"
     "Come and go as you please. {Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretCarterReturnsToMushrooms[] =
     "Now back to the \r\n"
     "mushrooms...{Press}";

@@ -186,7 +186,7 @@ static inline void WriteCalendarTens(MapClockStatusHudData * state, u32 index, i
 
 static inline void WriteCalendarWeekday(MapClockStatusHudData * state, u32 weekday)
 {
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     if (weekday > DAY_OF_WEEK_SATURDAY)
         weekday = DAY_OF_WEEK_SUNDAY;
     u32 const first = CLOCK_WEEKDAYS + weekday * CLOCK_WEEKDAY_WIDTH;

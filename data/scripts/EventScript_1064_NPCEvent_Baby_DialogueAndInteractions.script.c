@@ -816,9 +816,9 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                     if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CHILD))
                     {
                         SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableGiftWithChildNearbyResponse);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
 #endif
                     }
@@ -844,25 +844,25 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                                 break;
                             case NPC_INTERACTION_HATED_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_CHILD_CRYING);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftResponse);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse);
 #endif
                                 break;
                             case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                                 SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableAnimalResponse);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
 #endif
                                 break;
                             case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                                 SetTalkPortrait(TALK_PORTRAIT_CHILD_CRYING);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnfavorableAnimalResponse);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse);
 #endif
                                 break;
@@ -1039,9 +1039,9 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_CHILD_INDIGNANT);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                             ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipRepeatConversation);
 #endif
                         }
@@ -1053,9 +1053,9 @@ void EventScript_1064_NPCEvent_Baby_DialogueAndInteractions(void)
                             if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipFirstConversation);
 #endif
                             }

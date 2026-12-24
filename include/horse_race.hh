@@ -70,7 +70,7 @@ extern u8 const gHorseRaceContestantBoostProbabilities[][HORSE_RACE_BOOST_PROBAB
 #include "horse_race_medal_exchange.hh"
 
 extern char const gText_HorseRace_BuyTicketDeclined[];
-#if defined(UNIFY_REGIONS) || defined(REGION_US)
+#if defined(I18N) || defined(LANGUAGE_US)
 extern char const gText_HorseRace_DeclineBet[];
 extern char const gText_HorseRace_AcceptBet[];
 #endif
@@ -80,7 +80,7 @@ extern char const gText_HorseRace_ComeAgain[];
 extern char const gText_HorseRace_TakeYourTime[];
 extern char const gText_HorseRace_TicketPurchaseConfirmation[];
 extern char const gText_HorseRace_TicketPurchaseApproval[];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_HorseRace_TicketPurchaseApproval_2[];
 #endif
 extern char const gText_HorseRace_ChangeMind[];

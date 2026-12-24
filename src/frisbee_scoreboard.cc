@@ -160,7 +160,7 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                 // Keep the renderer's address separate from the DMA source across the glyph loop.
                 u32 glyph_offset = offsetof(ScoreboardDisplayBuffers, rank_glyph.tiles);
                 for (; glyph <= FRISBEE_GLYPH_RANK_MARK; glyph++) {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
                     work.rank_glyph.Clear();
 #endif
                     u32 character = gFrisbeeScoreboardCharacterCodes[glyph];

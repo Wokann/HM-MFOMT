@@ -73,14 +73,14 @@ static inline FixedStr<22> FarmStatusTitle(GameStateSaveImage const & image)
     return title += gText_FarmStatus_OverviewTitle;
 }
 
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 static char const * const sBirdUnit = gText_FarmStatus_CounterBirds;
 static char const * const sHeadUnit = gText_FarmStatus_CounterHeads;
 static char const * const sAnimalUnit = gText_FarmStatus_CounterAnimals;
 static char const * const sSheetUnit = gText_FarmStatus_CounterSheets;
 static char const * const sPieceUnit = gText_FarmStatus_CounterPieces;
 static char const * const sLumberUnit = gText_FarmStatus_CounterLongObjects;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
 static char const * const sBirdUnit = gText_FarmStatus_CountFieldPadding;
 static char const * const sHeadUnit = gText_FarmStatus_CountFieldPadding;
 static char const * const sAnimalUnit = gText_FarmStatus_CountFieldPadding;
@@ -437,11 +437,11 @@ FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImag
         SEASON_TILE + SEASON_LABEL_WIDTH * 6);
 
     DrawAnimalStatusLabel(queue, age_label, gText_FarmStatus_AgeUnit, YEAR_TILE);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     char const * day_unit = gText_FarmStatus_CounterDays;
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     char const * day_unit = gText_FarmStatus_DayUnit;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     char const * day_unit = gText_FarmStatus_CountFieldPadding;
 #endif
     DrawAnimalStatusLabel(queue, count_label, day_unit, DAY_TILE);
@@ -906,14 +906,14 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), winter.TileData(),
         BG_VRAM_TILES[winter_tile], winter.TileBytes());
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     i32 month_tile = MONTH_TILE;
     if (*gText_FarmStatus_MonthSuffix) {
         month.DrawLabel(gText_FarmStatus_MonthSuffix);
         InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
             BG_VRAM_TILES[month_tile], month.TileBytes());
     }
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     i32 month_tile = MONTH_TILE;
     month.DrawLabel(gText_FarmStatus_MonthSuffix);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
@@ -965,11 +965,11 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     Fill2DGfxTilemapRect(&view->rows[row][13],
         static_cast<u16>(season_tile + date.GetSeason() * SEASON_LABEL_WIDTH * 2),
         SEASON_LABEL_WIDTH, 2, 0, 32);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     if (*gText_FarmStatus_MonthSuffix)
         Fill2DGfxTilemapRect(&view->rows[row][15],
             static_cast<u16>(month_tile), month.TileWidth, 2, 0, 32);
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     Fill2DGfxTilemapRect(&view->rows[row][15], static_cast<u16>(month_tile), 4, 2, 0, 32);
 #endif
     Fill2DGfxTilemapRect(&view->rows[row + 3][5], static_cast<u16>(plus_tile), 2, 2, 0, 32);
@@ -1102,7 +1102,7 @@ static inline void DrawToolExperienceBar(ScrollState * view, i32 row,
             static_cast<u16>(first_tile + 8), 1, 1, static_cast<u16>(palette), 32);
     if (tile < 15) {
         u16 * dest = &view->rows[row][5 + tile];
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
         // Reduce early to keep the partial tile in the pixel register at base 0x80.
         if (copper)
             pixels %= 8;
@@ -1262,10 +1262,10 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
         } else if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD) {
             // agbcp assigns the long division result at a different depth in JP.
             u32 pixels;
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
             THUMB_REGISTER_SCOPE(2, pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD) * 120
                 / GOLD_TO_MYSTRILE_EXPERIENCE);
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
             THUMB_REGISTER_SCOPE(5, pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD) * 120
                 / GOLD_TO_MYSTRILE_EXPERIENCE);
 #endif
@@ -1283,9 +1283,9 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             }
         } else if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER) {
             u32 pixels;
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
             pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER) / 150;
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
             // Keep the bar length live across the tile fills in agbcp.
             THUMB_REGISTER_SCOPE(2, pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER) / 150);
 #endif
@@ -1302,9 +1302,9 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             }
         } else if (experience >= ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER) {
             u32 pixels;
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
             pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER) / 100;
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
             // Keep the bar length live across the tile fills in agbcp.
             THUMB_REGISTER_SCOPE(2, pixels = (experience - ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER) / 100);
 #endif
@@ -1321,9 +1321,9 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             }
         } else {
             u32 pixels;
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
             pixels = experience / 50;
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
             // Keep the bar length live across the tile fills in agbcp.
             THUMB_REGISTER_SCOPE(2, pixels = experience / 50);
 #endif

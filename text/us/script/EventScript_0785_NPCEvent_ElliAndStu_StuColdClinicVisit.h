@@ -69,7 +69,7 @@ const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorAsksPlayerToEscort
     "Will you take Stu back to \r\n"
     "his house now, please? {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ChoiceEscortStuHome[] =
     "Will you take Stu back to \r\n"
     "his house now, please? {Press}";

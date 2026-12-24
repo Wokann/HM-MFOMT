@@ -30,7 +30,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenObj
     "Well, you can still\r\n"
     "watch if you want to.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterRefusal[] =
     "Let's start! {Press}";
 
@@ -48,7 +48,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenTha
     "I knew we could count on\r\n"
     "you, {PlayerName}!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterAcceptance[] =
     "Let's start! {Press}";
 

@@ -26,7 +26,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2[] =
     "2";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_1[] =
     "1";
 #endif
@@ -65,7 +65,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_Powerfu
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_Plus[] =
     "Plus";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_PhoenixWithTrailingCharacter[] =
 #ifdef BUGFIX
     "Phoenix";
@@ -113,7 +113,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_100Perc
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_About12Percent[] =
     "About 12%";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_About90PercentJapaneseResidue[] =
 #ifdef BUGFIX
     "About 90%";
@@ -166,7 +166,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring1
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Winter10th[] =
     "Winter 10th";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall1st_2[] =
 #ifdef BUGFIX
     "Fall 1st";
@@ -185,7 +185,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Prompt[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_CrucianCarp[] =
     "Crucian Carp";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_RainbowTrout[] =
     "Rainbow Trout";
 #else
@@ -279,7 +279,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18t
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th[] =
     "Summer 24th";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th_2[] =
     "Summer 7th";
 
@@ -319,7 +319,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question011_Prompt[] =
     "pedometer gain when you\r\n"
     "press the B Button?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question011_Answer_1[] =
     "1";
 #endif
@@ -403,7 +403,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall14t
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Summer10th[] =
     "Summer 10th";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Winter28th_2[] =
 #ifdef BUGFIX
     "Winter 28th";
@@ -472,7 +472,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer2
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th[] =
     "Summer 18th";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Fall21st[] =
 #ifdef BUGFIX
     "Fall 21st";
@@ -525,7 +525,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1042Squ
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102Squares[] =
     "1102 squares";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102SquaresWithoutSeparator[] =
 #ifdef BUGFIX
     "1102 squares";
@@ -655,7 +655,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Prompt[] =
     "Mechabot Ultror: Zero\r\n"
     "How many episodes total?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_20Episodes[] =
     "20 episodes";
 
@@ -748,7 +748,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Prompt[] =
     "Lake in Spring. Level 5.\r\n"
     "What can you catch?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout[] =
     "Rainbow Trout";
 #endif
@@ -759,7 +759,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinn
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass[] =
     "Black Bass";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarp[] =
 #ifdef BUGFIX
     "Crucian Carp";
@@ -794,7 +794,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question038_Answer_5G[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question038_Answer_0G[] =
     "0G";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question038_Answer_4GJapaneseResidue[] =
     "４Ｇ";
 #endif
@@ -830,7 +830,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episo
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes[] =
     "40 episodes";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes[] =
     "30 episodes";
 #endif
@@ -838,7 +838,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episo
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes[] =
     "32 episodes";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes_2[] =
     "38 episodes";
 #endif
@@ -1001,7 +1001,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question052_Answer_30[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question052_Answer_5[] =
     " 5";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question052_Answer_10[] =
     "10";
 
@@ -1118,7 +1118,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question061_Prompt[] =
     "How many feed boxes does\r\n"
     "a remodeled barn have?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question061_Answer_18[] =
     "18";
 
@@ -1230,7 +1230,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall7th
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall8th[] =
     "Fall 8th";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall9th[] =
 #ifdef BUGFIX
     "Fall 9th";
@@ -1253,7 +1253,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episo
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes[] =
     "35 episodes";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_38Episodes[] =
     "38 episodes";
 #endif
@@ -1294,7 +1294,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question073_Prompt[] =
     "What is the chance of a\r\n"
     "Typhoon during Winter?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question073_Answer_0[] =
     "  0%";
 #endif
@@ -1364,7 +1364,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Prompt[] =
     "Bandit Girl\r\n"
     "How many episodes total?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_25[] =
     "25";
 
@@ -1381,7 +1381,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_28[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_29[] =
     "29";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_30[] =
     "30";
 #endif
@@ -1390,7 +1390,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question081_Prompt[] =
     "How many bookshelves are\r\n"
     "there in the library?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question081_Answer_15[] =
     "15";
 
@@ -1552,7 +1552,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Prompt[] =
     "{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Answer_22[] =
     "22";
 
@@ -1714,7 +1714,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question100_Answer_TheToug
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question100_Answer_BackToSchool[] =
     "Back To School";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question100_Answer_Foiled[] =
     "Foiled";
 #endif
@@ -1819,7 +1819,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question111_Prompt[] =
     "In Jeff's house, there is\r\n"
     "a picture of?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question111_Answer_Mountain[] =
     "Mountain";
 #endif
@@ -1834,7 +1834,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question112_Prompt[] =
     "How much energy can Doug's\r\n"
     "Box Lunch recover?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question112_Answer_100[] =
     "100";
 #endif
@@ -1863,7 +1863,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question114_Prompt[] =
     "What is the selling price\r\n"
     "of Elli Leaves?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question114_Answer_YouCantSellIt[] =
     "You can't sell it";
 #endif
@@ -1897,7 +1897,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question116_Answer_Coelaca
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question116_Answer_PirateFortune[] =
     "Pirate Fortune";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question116_Answer_AnglerFish[] =
     "Angler Fish";
 #endif
@@ -1923,7 +1923,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer2
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer4th[] =
     "Summer 4th";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer3rd[] =
 #ifdef BUGFIX
     "Summer 3rd";
@@ -2085,7 +2085,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Prompt[] =
     "How many plants are there\r\n"
     "in the clinic?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_4[] =
     "4";
 
@@ -2099,7 +2099,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_8[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_None[] =
     "None";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_2[] =
     "2";
 #endif
@@ -2169,7 +2169,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Prompt[] =
     "how many more cards does\r\n"
     "he need at the end of Ep6?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Answer_25[] =
     "25";
 #endif
@@ -2197,7 +2197,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question141_Prompt[] =
     "How many beds are there in\r\n"
     "Yodel Ranch?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question141_Answer_4[] =
     "4";
 
@@ -2434,7 +2434,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_40cm[] 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_45cm[] =
     "45cm";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_50cm[] =
     "50cm";
 #endif
@@ -2442,7 +2442,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_50cm[] 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_55cm[] =
     "55cm";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_60cm[] =
     "60cm";
 #endif
@@ -2516,7 +2516,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Prompt[] =
     "How much is a Brush\r\n"
     "at Saibara's?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Answer_800G[] =
     "800G";
 #endif
@@ -2524,7 +2524,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Answer_800G[] 
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Answer_2800G[] =
     "2800G";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Answer_500G[] =
     "500G";
 #endif
@@ -2633,7 +2633,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question182_Answer_60[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question182_Answer_65[] =
     "65";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question182_Answer_70[] =
     "70";
 #endif
@@ -2666,7 +2666,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question186_Prompt[] =
     "What is the biggest\r\n"
     "Rock Trout in centimeters?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question186_Answer_70cm[] =
     "70cm";
 #endif
@@ -2828,7 +2828,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question200_Prompt[] =
     "how long does it take for\r\n"
     "Erin to get ready?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question200_Answer_2[] =
     "2";
 
@@ -2879,7 +2879,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question207_Prompt[] =
     "When is Hoggy's\r\n"
     "birthday?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question208_Prompt[] =
     "When is Chef's\r\n"
     "birthday?{Press}";
@@ -2945,7 +2945,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question213_Prompt[] =
     "do you need to get a\r\n"
     "Facial Pack?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question213_Answer_42[] =
     "42";
 
@@ -2985,7 +2985,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question217_Prompt[] =
     "do you need to get a\r\n"
     "Brooch?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question217_Answer_4[] =
     "4";
 
@@ -3029,7 +3029,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question223_Prompt[] =
     "How much is a Chicken\r\n"
     "Feed at Lillia's?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question223_Answer_5G[] =
     "5G";
 #endif
@@ -3135,7 +3135,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question245_Prompt[] =
     "a vase, how much fatigue\r\n"
     "can it heal the next day?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question245_Answer_2[] =
     "2";
 
@@ -3187,7 +3187,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question250_Prompt[] =
     "How much energy can a\r\n"
     "HMSGB Apple recover?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question250_Answer_0JapaneseResidue[] =
     "０";
 #endif
@@ -3197,7 +3197,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Prompt[] =
     "Mechabot Ultror: Zero, who\r\n"
     "gave them the Mechabot?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_MysteriousGlowingPerson[] =
     "Alien";
 
@@ -3244,7 +3244,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Prompt[] =
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_Secret[] =
     "Secret";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_StarLily[] =
     "Star Lilly";
 
@@ -3269,7 +3269,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question253_Prompt[] =
     "is the name of Erin's\r\n"
     "best friend?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question253_Answer_Shinobu[] =
     "Jean";
 
@@ -3315,7 +3315,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_Summoni
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_WhiteMagic[] =
     "White";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question254_Answer_FlowerMagic[] =
     "Flower";
 #endif
@@ -3334,7 +3334,7 @@ const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Prompt[] =
     "House during Summer?{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Cho[] =
     "Typhoon";
 

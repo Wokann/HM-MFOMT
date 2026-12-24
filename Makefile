@@ -74,11 +74,11 @@ include make_tools.mk
 
 INCFLAGS     := $(foreach dir, $(INCLUDE_DIRS), -I "$(dir)")
 
-CPPFLAGS := $(INCFLAGS) -iquote $(BUILD_DIR) -I . -iquote . -iquote include -Wno-trigraphs -fno-exceptions -D$(REGION_DEFINE)=1 -DLANGUAGE_$(LANGUAGE_CODE)=1
+CPPFLAGS := $(INCFLAGS) -iquote $(BUILD_DIR) -I . -iquote . -iquote include -Wno-trigraphs -fno-exceptions -D$(REGION_DEFINE)=1 -DLANGUAGE_$(LANGUAGE_CODE)=1 -DFOMT_LANGUAGE_DIR=$(LANGUAGE_DIR) $(CONFIG_FLAGS)
 CFLAGS   := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
 CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
 ASFLAGS  := $(INCFLAGS) -I . -I include -mcpu=arm7tdmi --defsym $(REGION_DEFINE)=1
-SCANINC_DEFINES := -D$(REGION_DEFINE) $(addprefix -U,$(filter-out $(REGION_DEFINE),REGION_JP REGION_US))
+SCANINC_DEFINES := -D$(REGION_DEFINE) $(addprefix -U,$(filter-out $(REGION_DEFINE),ROM_REGION_JP ROM_REGION_US))
 
 ROM := $(BUILD_NAME).gba
 ELF := $(ROM:.gba=.elf)
@@ -120,23 +120,27 @@ $(shell mkdir -p $(SUBDIRS))
 all: $(ROM) $(SYM)
 
 REGION_TARGETS := jp us
+LANGUAGE_TARGETS := $(foreach r,$(REGION_TARGETS),$(addprefix $(r)_,$(LANGUAGES)))
 REGION_COMPARE_TARGETS := $(addprefix compare_,$(REGION_TARGETS))
 REGION_CLEAN_TARGETS := $(addprefix clean_,$(REGION_TARGETS))
 
 # Region submakes share generated graphics and host tools. Keep them ordered;
 # each recursive build still uses the requested parallel job count.
-ifneq ($(filter $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) $(REGION_CLEAN_TARGETS) clean_all,$(MAKECMDGOALS)),)
+ifneq ($(filter $(REGION_TARGETS) $(LANGUAGE_TARGETS) $(REGION_COMPARE_TARGETS) $(REGION_CLEAN_TARGETS) clean_all,$(MAKECMDGOALS)),)
 .NOTPARALLEL:
 endif
 
 $(REGION_TARGETS):
-	@$(MAKE) REGION=$@ all
+	@$(MAKE) ROM_REGION=$@ all
+
+$(LANGUAGE_TARGETS):
+	@$(MAKE) ROM_REGION=$(word 1,$(subst _, ,$@)) DISPLAY_LANGUAGE=$(word 2,$(subst _, ,$@)) all
 
 $(REGION_COMPARE_TARGETS): compare_%:
-	@$(MAKE) REGION=$* compare
+	@$(MAKE) ROM_REGION=$* compare
 
 $(REGION_CLEAN_TARGETS): clean_%:
-	@$(MAKE) REGION=$* clean
+	@$(MAKE) ROM_REGION=$* clean
 
 clean_all: $(REGION_CLEAN_TARGETS)
 	@find graphics data/maps -type f \( -name '*.1bpp' -o -name '*.4bpp' -o -name '*.8bpp' \
@@ -145,36 +149,44 @@ clean_all: $(REGION_CLEAN_TARGETS)
 
 # Check the selected build against its original ROM checksum.
 
+ifeq ($(CONFIG_FLAGS),)
 compare: all
 	@cmp baserom_$(REGION_DIR).gba $(ROM)
 	tr -d '\r' < $(BUILD_NAME).sha1 | sha1sum -c -
 
-.PHONY: all tools compare clean_all $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) \
+else
+compare:
+	@echo "compare requires the original build without BUGFIX or I18N" >&2
+	@exit 1
+endif
+
+.PHONY: all tools compare clean_all $(REGION_TARGETS) $(LANGUAGE_TARGETS) $(REGION_COMPARE_TARGETS) \
         $(REGION_CLEAN_TARGETS)
 
 # Select one encoding table for C/C++, guides, and FoMTScript scripts.
 TEXT_CHARMAP ?= $(or $(wildcard text/$(LANGUAGE_DIR)/charmap.txt),charmap.txt)
 SOURCE_CHARMAP := $(TEXT_CHARMAP)
-SOURCE_LANGUAGE := $(LANGUAGE_CODE)
+TEXT_LANGUAGE := $(if $(filter $(LANGUAGE_DIR),$(REGION_TARGETS)),$(LANGUAGE_CODE),$(GAME_REGION))
+SOURCE_LANGUAGE := $(TEXT_LANGUAGE)
 
 # Only the cartridge encoding is valid for persisted data and the link protocol.
-BASE_TEXT_OBJS := $(addprefix $(BUILD_DIR)/src/,sram_image.o gamecube_link_save.o new_game_name_input_lifetimes.o)
+BASE_TEXT_OBJS := $(addprefix $(BUILD_DIR)/src/,sram_image.o gamecube_link_save.o)
 $(BASE_TEXT_OBJS): private SOURCE_LANGUAGE := $(GAME_REGION)
 $(BASE_TEXT_OBJS): private SOURCE_CHARMAP := charmap.txt
 $(BASE_TEXT_OBJS): charmap.txt
 
 TEXT_DIR := text
-REGION_TEXT_DIR := $(TEXT_DIR)/$(LANGUAGE_DIR)
+LANGUAGE_TEXT_DIR := $(TEXT_DIR)/$(LANGUAGE_DIR)
 
 # Exclude fragments compiled inside src owners from the standalone text objects.
-REGION_TEXT_SOURCES := $(wildcard $(REGION_TEXT_DIR)/*.cc)
-REGION_TEXT_FRAGMENTS := $(addprefix $(REGION_TEXT_DIR)/, \
-    $(sort $(shell grep -RhoE '^#include FOMT_(BASE_)?TEXT_INCLUDE\([[:alnum:]_]+\.cc\)' \
+LANGUAGE_TEXT_SOURCES := $(wildcard $(LANGUAGE_TEXT_DIR)/*.cc)
+LANGUAGE_TEXT_FRAGMENTS := $(addprefix $(LANGUAGE_TEXT_DIR)/, \
+    $(sort $(shell grep -RhoE '^#include FOMT_TEXT_INCLUDE\([[:alnum:]_]+\.cc\)' \
     $(SRC_DIR) include | sed -e 's/^.*INCLUDE.//' -e 's/.$$//')))
-STAFF_CREDITS_SOURCE := $(REGION_TEXT_DIR)/staff_credits.cc
-REGION_TEXT_OBJS := $(patsubst $(REGION_TEXT_DIR)/%.cc,$(BUILD_DIR)/$(TEXT_DIR)/%.o,\
-    $(filter-out $(REGION_TEXT_FRAGMENTS) $(STAFF_CREDITS_SOURCE),$(REGION_TEXT_SOURCES)))
-REGION_TEXT_DEPS := $(REGION_TEXT_OBJS:.o=.d)
+STAFF_CREDITS_SOURCE := $(LANGUAGE_TEXT_DIR)/staff_credits.cc
+LANGUAGE_TEXT_OBJS := $(patsubst $(LANGUAGE_TEXT_DIR)/%.cc,$(BUILD_DIR)/$(TEXT_DIR)/%.o,\
+    $(filter-out $(LANGUAGE_TEXT_FRAGMENTS) $(STAFF_CREDITS_SOURCE),$(LANGUAGE_TEXT_SOURCES)))
+LANGUAGE_TEXT_DEPS := $(LANGUAGE_TEXT_OBJS:.o=.d)
 
 SCRIPT_SOURCE_DIR := data/scripts
 SCRIPT_TEXT_DIR := text/$(LANGUAGE_DIR)/script
@@ -192,8 +204,8 @@ SCRIPT_BUNDLE_OUTPUTS := $(SCRIPTS_ASM) $(SCRIPT_TABLE_ASM) $(SCRIPTS_BIN) $(SCR
 SCRIPTS_OBJ := $(SCRIPT_OUTPUT_DIR)/scripts.o
 SCRIPT_TABLE_OBJ := $(SCRIPT_OUTPUT_DIR)/script_table.o
 
-ALL_OBJS += $(REGION_TEXT_OBJS) $(SCRIPTS_OBJ) $(SCRIPT_TABLE_OBJ)
-ALL_DEPS += $(REGION_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
+ALL_OBJS += $(LANGUAGE_TEXT_OBJS) $(SCRIPTS_OBJ) $(SCRIPT_TABLE_OBJ)
+ALL_DEPS += $(LANGUAGE_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
 
 .SECONDARY: $(SCRIPT_BUNDLE_OUTPUTS)
 
@@ -202,14 +214,17 @@ ALL_DEPS += $(REGION_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
 $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 
 # Use the same optional configuration for native code and fomtscript.
-CONFIG_DEFINES = $(shell $(CPP) -DLANGUAGE_$(LANGUAGE_CODE) -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" { print "-D " $$2 }')
+CONFIG_DEFINES = $(shell $(CPP) $(CONFIG_FLAGS) -D$(REGION_DEFINE) -DLANGUAGE_$(LANGUAGE_CODE) \
+    -dM include/config.h | \
+    awk '$$2 == "BUGFIX" || $$2 == "I18N" { print "-D " $$2 }')
 
 $(SCRIPT_BUNDLE_STAMP): $(BUILD_RULES) include/config.h $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
 	@mkdir -p $(SCRIPT_OUTPUT_DIR)
 	@$(FOMTSCRIPT) bundle $(SCRIPT_SOURCE_DIR) -o $(SCRIPT_OUTPUT_DIR) --layout packed \
 		--library $(SCRIPT_LIBRARY) --script-table $(SCRIPT_TABLE) --constants $(SCRIPT_CONSTANTS) \
 		--charmap $(TEXT_CHARMAP) -I include -I $(SCRIPT_TEXT_DIR) \
-		--dep-target $(SCRIPT_BUNDLE_STAMP) -D GAME_MFOMT -D REGION_$(LANGUAGE_CODE) $(CONFIG_DEFINES)
+		--dep-target $(SCRIPT_BUNDLE_STAMP) -D GAME_MFOMT \
+		-D $(REGION_DEFINE) -D LANGUAGE_$(LANGUAGE_CODE) $(CONFIG_DEFINES)
 	@touch $@
 
 $(SCRIPT_BUNDLE_OUTPUTS): $(SCRIPT_BUNDLE_STAMP)
@@ -241,10 +256,10 @@ define FOMT_SCAN_C
 endef
 
 # Regional sources link at region-neutral paths.
-$(REGION_TEXT_DEPS): $(BUILD_DIR)/$(TEXT_DIR)/%.d: $(REGION_TEXT_DIR)/%.cc $(BUILD_RULES)
+$(LANGUAGE_TEXT_DEPS): $(BUILD_DIR)/$(TEXT_DIR)/%.d: $(LANGUAGE_TEXT_DIR)/%.cc $(BUILD_RULES)
 	$(FOMT_SCAN_C)
 
-$(REGION_TEXT_OBJS): $(BUILD_DIR)/$(TEXT_DIR)/%.o: $(REGION_TEXT_DIR)/%.cc $(BUILD_DIR)/$(TEXT_DIR)/%.d $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1PLUS)
+$(LANGUAGE_TEXT_OBJS): $(BUILD_DIR)/$(TEXT_DIR)/%.o: $(LANGUAGE_TEXT_DIR)/%.cc $(BUILD_DIR)/$(TEXT_DIR)/%.d $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1PLUS)
 	$(call FOMT_COMPILE,cc,$(CC1PLUS),$(CXXFLAGS))
 
 # ROM from ELF
@@ -385,7 +400,7 @@ clean:
 # discovery. NODEP=1 is available for
 # direct host-tool or resource-only commands, as in pret's Makefile.
 NODEP ?= 0
-RULES_NO_SCAN := tools clean clean_all $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) \
+RULES_NO_SCAN := tools clean clean_all $(REGION_TARGETS) $(LANGUAGE_TARGETS) $(REGION_COMPARE_TARGETS) \
                  $(REGION_CLEAN_TARGETS)
 ifneq ($(NODEP),1)
 ifneq (,$(filter-out $(RULES_NO_SCAN),$(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)))

@@ -141,7 +141,7 @@ extern char const gText_LivestockShop_StatusUnhappy[];
 extern char const gText_LivestockShop_StatusHealthy[];
 extern char const gText_LivestockShop_StatusSpacer[];
 extern char const gText_LivestockShop_Age[];
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
 extern char const gText_LivestockShop_AgeSingular[];
 #endif
 extern char const gText_LivestockShop_Spring[];
@@ -152,7 +152,7 @@ extern char const gText_LivestockShop_DailySellingPrice[];
 extern char const gText_LivestockShop_Currency[];
 extern char const gText_LivestockShop_SecondaryDailySellingPrice[];
 
-#if defined(REGION_US) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_US) && !defined(I18N)
 extern char const gText_LivestockShop_SecondaryStatusSick[];
 extern char const gText_LivestockShop_SecondaryAge[];
 #endif
@@ -177,11 +177,11 @@ extern char const gText_LivestockShop_AnimalPurchaseComplete[];
 extern char const gText_LivestockShop_PurchaseMorePrompt[];
 extern char const gText_LivestockShop_AnimalSalePrefix[];
 extern char const gText_LivestockShop_AnimalDelivery[];
-#if defined(REGION_US) && !defined(BUGFIX)
+#if defined(LANGUAGE_US) && !defined(BUGFIX)
 extern char const gText_LivestockShop_AnimalDelivery_2[];
 #endif
 
-#if defined(UNIFY_REGIONS) || defined(REGION_US)
+#if defined(I18N) || defined(LANGUAGE_US)
 extern char const gText_LivestockShop_PricePromptPrefix[];
 #endif
 extern char const gText_LivestockShop_PricePromptSuffix[];

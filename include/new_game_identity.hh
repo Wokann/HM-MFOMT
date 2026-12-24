@@ -112,7 +112,7 @@ u8 GetNewGameIdentityCoreConfirmed(NewGameIdentityCore const * core);
 EXTERN_C_END
 
 extern char const gText_NewGameIdentity_BirthMonthSuffix[];
-#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_NewGameIdentity_BirthDaySuffix[];
 #endif
 extern char const gText_NewGameIdentity_PlayerName[];

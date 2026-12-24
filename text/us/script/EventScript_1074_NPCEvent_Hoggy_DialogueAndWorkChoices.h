@@ -151,7 +151,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_RequestHelpChoice[] =
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_PlayMinigameChoice[] =
     "Play";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NoRequestChoice[] =
     "Nothing";
 #else
@@ -178,7 +178,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingTaskChoice[] =
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareTaskChoice[] =
     "Animals";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_ExitTaskSelectionChoice[] =
     "Nothing";
 #endif
@@ -223,7 +223,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptHarvestingFor1Week[
     "Okay. I'll harvest your\r\n"
     "crops for 1 week.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareDurationPrompt[] =
     "For how long?{Press}";
 #endif

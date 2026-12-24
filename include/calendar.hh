@@ -1,20 +1,20 @@
 #ifndef CALENDAR_HH
 #define CALENDAR_HH
 
+#include "config.h"
 #include "prelude.h"
 #include "constants/calendar.h"
 
 struct GameCalendar;
 
-enum {
-#if defined(REGION_JP)
-    CALENDAR_SEASON_NAME_WIDTH = 3,
-    CALENDAR_WEEKDAY_NAME_WIDTH = 3,
-#elif defined(REGION_US)
-    CALENDAR_SEASON_NAME_WIDTH = 7,
-    CALENDAR_WEEKDAY_NAME_WIDTH = 5,
+#if defined(LANGUAGE_JP) && !defined(I18N)
+#define CALENDAR_SEASON_NAME_WIDTH 3
+#define CALENDAR_WEEKDAY_NAME_WIDTH 3
+#else
+#define CALENDAR_SEASON_NAME_WIDTH 7
+#define CALENDAR_WEEKDAY_NAME_WIDTH 5
 #endif
-};
+
 extern char const gText_Calendar_SeasonNames[4][CALENDAR_SEASON_NAME_WIDTH];
 extern char const gText_Calendar_WeekdayNames[7][CALENDAR_WEEKDAY_NAME_WIDTH];
 extern char const gText_Calendar_None[];

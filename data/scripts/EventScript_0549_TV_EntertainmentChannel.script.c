@@ -109,17 +109,17 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                 SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_TV_FAIRY_AND_ME_HIS_STORY_EPISODE_INDEX));
                                                 if (VarGet(VAR_TV_FAIRY_AND_ME_HIS_STORY_EPISODE_INDEX) == 37)
                                                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 }
                                                 else
                                                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeEpisodeTitle, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeEpisodeTitle, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 }
@@ -173,17 +173,17 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                 SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX));
                                                 if (VarGet(VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX) == 37)
                                                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 }
                                                 else
                                                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeEpisodeTitle, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                     var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_FairyAndMeEpisodeTitle, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 }
@@ -357,9 +357,9 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                                         SetTextVariableToString(TEXT_VARIABLE_1, gText_TV_EntertainmentChannel_Other);
                                                         break;
                                                 }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_MineralTownFriendsProfileSelector, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                 var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_MineralTownFriendsProfileSelector, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 switch (var_0)
@@ -410,9 +410,9 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                             do
                                             {
                                                 SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_TV_CARD_COLLECTOR_CHISATO_EPISODE_INDEX) + 1);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_CardCollectorChisatoEpisodeSelector, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                 var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_CardCollectorChisatoEpisodeSelector, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 switch (var_0)
@@ -463,9 +463,9 @@ void EventScript_0549_TV_EntertainmentChannel(void)
                                             do
                                             {
                                                 SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) + 1);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_MechabotUltrorEpisodeSelector, gText_TV_EntertainmentChannel_Plus1, gText_TV_EntertainmentChannel_Minus1, gText_TV_EntertainmentChannel_WatchTV, gText_TV_EntertainmentChannel_TurnOffTV);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                                 var_0 = ShowTalkPromptWith4Choices(gText_TV_EntertainmentChannel_MechabotUltrorEpisodeSelector, gText_TV_EntertainmentChannel_JapaneseIncrementEpisode, gText_TV_EntertainmentChannel_JapaneseDecrementEpisode, gText_TV_EntertainmentChannel_JapaneseWatchTelevision, gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision);
 #endif
                                                 switch (var_0)

@@ -254,7 +254,7 @@ const u8 gAnimalFestivalIcon01Tiles[] = INCBIN_U8("graphics/others/festival_chic
 
 const u16 gAnimalFestivalIcon01Palette[] = INCBIN_U16("graphics/others/festival_chicken/icon_01.gbapal");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u8 gFarmStatusRickPortraitTiles[] = INCBIN_U8("graphics/others/farm_status_portraits/rick.4bpp");
 
 const u16 gFarmStatusRickPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/rick.gbapal");
@@ -264,7 +264,7 @@ const u8 gFarmStatusChildPortraitTiles[] = INCBIN_U8("graphics/others/farm_statu
 
 const u16 gFarmStatusChildPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/child.gbapal");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u8 gFarmStatusCliffPortraitTiles[] = INCBIN_U8("graphics/others/farm_status_portraits/cliff.4bpp");
 
 const u16 gFarmStatusCliffPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/cliff.gbapal");
@@ -290,7 +290,7 @@ const u8 gMilkedCowIconTiles[] = INCBIN_U8("graphics/others/festival_chicken/ico
 
 const u16 gMilkedCowIconPalette[] = INCBIN_U16("graphics/others/festival_chicken/icon_08.gbapal");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u8 gFarmStatusDoctorPortraitTiles[] = INCBIN_U8("graphics/others/farm_status_portraits/doctor.4bpp");
 
 const u16 gFarmStatusDoctorPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/doctor.gbapal");
@@ -332,7 +332,7 @@ const u8 gFarmStatusCowCountIconTiles[] = INCBIN_U8("graphics/others/farm_status
 
 const u16 gFarmStatusCowCountIconPalette[] = INCBIN_U16("graphics/others/farm_status_creature_icons/icon_00.gbapal");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u8 gFarmStatusFarmerPortraitTiles[] = INCBIN_U8("graphics/others/farm_status_portraits/farmer.4bpp");
 
 const u16 gFarmStatusFarmerPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/farmer.gbapal");
@@ -342,7 +342,7 @@ const u8 gFarmStatusHarvestGoddessPortraitTiles[] = INCBIN_U8("graphics/others/f
 
 const u16 gFarmStatusHarvestGoddessPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/harvest_goddess.gbapal");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u8 gFarmStatusGourmetPortraitTiles[] = INCBIN_U8("graphics/others/farm_status_portraits/gourmet.4bpp");
 
 const u16 gFarmStatusGourmetPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/gourmet.gbapal");
@@ -399,7 +399,7 @@ const u8 gFarmStatusHarvestSpritesWateringJobTiles[] = INCBIN_U8("graphics/other
 const u8 gFarmStatusHarvestSpritesWateringSkillTile[INCBIN_SIZE("graphics/others/farm_status_harvest_sprites/watering_skill.4bpp") + 3 * 32] =
     INCBIN_U8("graphics/others/farm_status_harvest_sprites/watering_skill.4bpp");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u8 gFarmStatusPearlRingIconTiles[] = INCBIN_U8("graphics/others/farm_status_rings/pearl.4bpp");
 
 const u16 gFarmStatusPearlRingIconPalette[] = INCBIN_U16("graphics/others/farm_status_rings/pearl.gbapal");
@@ -453,7 +453,7 @@ const u8 gFarmStatusSheepCountIconTiles[] = INCBIN_U8("graphics/others/farm_stat
 
 const u16 gFarmStatusSheepCountIconPalette[] = INCBIN_U16("graphics/others/farm_status_creature_icons/icon_14.gbapal");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u8 gFarmStatusKaiPortraitTiles[] = INCBIN_U8("graphics/others/farm_status_portraits/kai.4bpp");
 
 const u16 gFarmStatusKaiPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/kai.gbapal");
@@ -475,7 +475,7 @@ const u8 gLambIconTiles[] = INCBIN_U8("graphics/others/farm_status_creature_icon
 
 const u16 gLambIconPalette[] = INCBIN_U16("graphics/others/farm_status_creature_icons/icon_18.gbapal");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 const u8 gFarmStatusGrayPortraitTiles[] = INCBIN_U8("graphics/others/farm_status_portraits/gray.4bpp");
 
 const u16 gFarmStatusGrayPortraitPalette[] = INCBIN_U16("graphics/others/farm_status_portraits/gray.gbapal");

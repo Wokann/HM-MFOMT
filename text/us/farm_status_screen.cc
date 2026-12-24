@@ -3,7 +3,7 @@
 char const gText_FarmStatus_OverviewTitle[] =
     " Property ";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_FarmStatus_CounterBirds[] =
     "  ";
 
@@ -89,7 +89,7 @@ char const gText_FarmStatus_PlusSign[] =
 char const gText_FarmStatus_MinusSign[] =
     "- ";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_FarmStatus_MonthSuffix[] =
     "";
 #endif

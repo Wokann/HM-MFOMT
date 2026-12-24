@@ -48,7 +48,7 @@ char const gText_FarmStatus_Winter[] =
 char const gText_FarmStatus_AgeUnit[] =
     "才";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_FarmStatus_CounterDays[] =
     "日";
 #endif

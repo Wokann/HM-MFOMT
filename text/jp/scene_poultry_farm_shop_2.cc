@@ -15,7 +15,7 @@ char const gText_PoultryShop_StatusHealthy[] =
 char const gText_PoultryShop_StatusSpacer[] =
     "　";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_PoultryShop_AgeSingular[] =
     "才\r\n"
     "　　　　　　　　　";
@@ -78,7 +78,7 @@ char const gText_PoultryShop_NotInterested[] =
 char const gText_PoultryShop_PurchaseDeclined[] =
     "え～買わないのぉ？{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_PoultryShop_PricePromptPrefix[] =
     "";
 #endif

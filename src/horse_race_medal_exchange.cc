@@ -375,7 +375,7 @@ void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes)); ++index)
     {
         u32 character = gHorseRacePrizeExchangeCharacterCodes[index];
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         glyph.Clear();
 #endif
         glyph.DrawCharacterExt(0, 0, character, 0, 1);
@@ -554,17 +554,17 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
     attributes.object_mode = ST_OAM_OBJ_NORMAL;
     attributes.mosaic = 1;
     attributes.color_mode = ST_OAM_4BPP;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     attributes.shape = ST_OAM_SQUARE;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     attributes.shape = ST_OAM_V_RECTANGLE;
 #endif
     attributes.affine_index_low = 0;
     attributes.horizontal_flip = 0;
     attributes.vertical_flip = 0;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     attributes.size = ST_OAM_SIZE_1;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     attributes.size = ST_OAM_SIZE_0;
 #endif
     attributes.palette_bank = static_cast<u16>(core->glyph_palette.GetIndex());

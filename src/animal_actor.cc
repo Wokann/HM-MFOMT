@@ -2467,7 +2467,15 @@ EC Box MakeAnimalActorBounds(i32 x, i32 y)
     return Box(-7, -9, 7, 5, x, y);
 }
 
-#include FOMT_TEXT_INCLUDE(animal_actor.cc)
+extern char const gCppRuntimeError_AnimalData[] =
+    "Error";
+
+extern char const gText_AnimalDataFallbackNone[] =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif
 
 ActorBehaviorTiming const gDogBehaviorTimings[2][2][DOG_BEHAVIOR_COUNT] ALIGN(1)
     = {

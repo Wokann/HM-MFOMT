@@ -961,7 +961,7 @@ extern "C" void SetUiNameplateText(UiStatePayload * payload, char const * text)
         HideUiNameplate(payload);
         return;
     }
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     for (u32 i = 0; i < UI_NAMEPLATE_SPRITE_COUNT; ++i)
         payload->nameplate_tiles[i].Clear();
 

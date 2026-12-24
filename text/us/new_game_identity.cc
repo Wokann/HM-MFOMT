@@ -1,7 +1,7 @@
 extern char const gText_NewGameIdentity_BirthMonthSuffix[] ALIGN(4) =
     " ";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_NewGameIdentity_BirthDaySuffix[] ALIGN(4) =
     "";
 #endif

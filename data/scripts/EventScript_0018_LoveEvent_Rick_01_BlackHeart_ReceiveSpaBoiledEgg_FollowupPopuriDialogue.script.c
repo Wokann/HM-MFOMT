@@ -11,9 +11,9 @@ void EventScript_0018_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg_FollowupP
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-#if defined(REGION_JP) && !defined(BUGFIX)
+#if defined(LANGUAGE_JP) && !defined(BUGFIX)
         SetTalkNameplateCharacter(ENTITY_RICK);
-#elif defined(BUGFIX) || defined(REGION_US)
+#elif defined(BUGFIX) || defined(LANGUAGE_US)
         SetTalkNameplateCharacter(ENTITY_POPURI);
 #endif
         ShowTalkMessage(gText_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg_FollowupPopuriDialogue_PraisesSpaBoiledEgg);

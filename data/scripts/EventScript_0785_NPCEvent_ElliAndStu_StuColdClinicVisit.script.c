@@ -200,9 +200,9 @@ void EventScript_0785_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     }
     else
     {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ShowTalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ChoiceEscortStuHome);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         ShowTalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorAsksPlayerToEscortStuHome);
 #endif
     }

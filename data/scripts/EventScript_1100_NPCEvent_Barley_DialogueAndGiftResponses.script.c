@@ -407,17 +407,17 @@ void EventScript_1100_NPCEvent_Barley_DialogueAndGiftResponses(void)
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryGiftResponse);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryOrCosmeticGiftResponse);
 #endif
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_CosmeticGiftResponse);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryOrCosmeticGiftResponse);
 #endif
                         break;

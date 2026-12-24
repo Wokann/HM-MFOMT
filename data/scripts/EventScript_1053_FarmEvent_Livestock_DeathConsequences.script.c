@@ -57,17 +57,17 @@ void EventScript_1053_FarmEvent_Livestock_DeathConsequences(void)
                 }
                 if (VarGet(VAR_RICK_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayerByName);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     ShowTalkMessage(gText_FarmEvent_Livestock_DeathConsequences_Shared_RickChastisesPlayerByNameOrNickname);
 #endif
                 }
                 else
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FarmEvent_Livestock_DeathConsequences_RickSpouseChastisesPlayerByNickname);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     ShowTalkMessage(gText_FarmEvent_Livestock_DeathConsequences_Shared_RickChastisesPlayerByNameOrNickname);
 #endif
                 }

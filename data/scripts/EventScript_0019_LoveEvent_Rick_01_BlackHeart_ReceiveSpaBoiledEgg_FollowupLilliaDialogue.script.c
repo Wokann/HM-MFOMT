@@ -11,9 +11,9 @@ void EventScript_0019_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg_FollowupL
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-#if defined(REGION_JP) && !defined(BUGFIX)
+#if defined(LANGUAGE_JP) && !defined(BUGFIX)
         SetTalkNameplateCharacter(ENTITY_RICK);
-#elif defined(BUGFIX) || defined(REGION_US)
+#elif defined(BUGFIX) || defined(LANGUAGE_US)
         SetTalkNameplateCharacter(ENTITY_LILLIA);
 #endif
         ShowTalkMessage(gText_LoveEvent_Rick_01_BlackHeart_ReceiveSpaBoiledEgg_FollowupLilliaDialogue_LilliaExplainsEggsAreHealthy);

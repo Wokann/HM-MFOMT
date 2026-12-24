@@ -346,7 +346,7 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
 
         RecordsScreenTextRow label;
         label.y = y * 8;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         FixedStr<NAME_COLUMN_WIDTH> const name(save_image->fishing_records.GetName(fish));
         for (u32 column = strlen(name); column < NAME_COLUMN_WIDTH; ++column)
             label.text += gText_Records_Separator;
@@ -452,7 +452,7 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     frisbee_label.DrawLabel(gText_Records_Frisbee);
     QUEUE_RECORD_LABEL(this->menu, transfer, frisbee_label, FRISBEE_TILE);
 
-#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     count_suffix.DrawLabel(gText_Records_MiniGameSuffix);
 #elif defined(LANGUAGE_US)
     count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
@@ -665,13 +665,13 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     mine_depth_heading.DrawLabel(gText_Records_MineDepth);
     QUEUE_RECORD_LABEL(this->menu, transfer, mine_depth_heading, MINE_DEPTH_TILE);
 
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     below_ground_label.DrawLabel(gText_Records_BelowGround);
     QUEUE_RECORD_LABEL(this->menu, transfer, below_ground_label, BELOW_GROUND_TILE);
 
     floor_unit.DrawLabel(gText_Records_FloorUnit);
     QUEUE_RECORD_LABEL(this->menu, transfer, floor_unit, FLOOR_UNIT_TILE);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     mine_depth_padding.DrawLabel(gText_Records_BelowGround);
     QUEUE_RECORD_LABEL(this->menu, transfer, mine_depth_padding, MINE_DEPTH_PADDING_TILE);
 
@@ -682,7 +682,7 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         Fill2DGfxTilemapRect(&state->rows[row][2],
             MINE_DEPTH_TILE, mine_depth_heading.TileWidth, 2, 0, 32);
         row += 2;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         u32 width = strlen(gText_Records_FloorUnit);
         if (width > floor_unit.TileWidth)
             width = floor_unit.TileWidth;
@@ -701,13 +701,13 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
             Fill2DGfxTilemapRect(&state->rows[row + y][last_digit + 1],
                 FLOOR_UNIT_TILE + y * floor_unit.TileWidth, width, 1, 0, 32);
         }
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
         Fill2DGfxTilemapRect(&state->rows[row][16],
             BELOW_GROUND_TILE, below_ground_label.TileWidth, 2, 0, 32);
         DrawMenuDecimal(GetDeepestMineFloor(save_image->farmer),
             &state->rows[row][25], NUMBER_TILE, 0, 32);
         Fill2DGfxTilemapRect(&state->rows[row][26], FLOOR_UNIT_TILE, floor_unit.TileWidth, 2, 0, 32);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         DrawMenuDecimal(GetDeepestMineFloor(save_image->farmer),
             &state->rows[row][4], NUMBER_TILE, 0, 32);
         Fill2DGfxTilemapRect(&state->rows[row][5],
@@ -719,13 +719,13 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     moles_heading.DrawLabel(gText_Records_MolesWhacked);
     QUEUE_RECORD_LABEL(this->menu, transfer, moles_heading, MOLES_TILE);
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     mole_count_suffix.DrawLabel(gText_Records_MoleCountSuffix);
     QUEUE_RECORD_LABEL(this->menu, transfer, mole_count_suffix, MOLE_COUNT_SUFFIX_TILE);
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     mole_count_suffix.DrawLabel(gText_Records_FishUnit);
     QUEUE_RECORD_LABEL(this->menu, transfer, mole_count_suffix, MOLE_COUNT_SUFFIX_TILE);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     mole_count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
     QUEUE_RECORD_LABEL(this->menu, transfer, mole_count_suffix, MOLE_COUNT_SUFFIX_TILE);
 #endif

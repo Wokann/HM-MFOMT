@@ -607,7 +607,7 @@ const u8 gFarmWinterFieldBaseTiles[] = INCBIN_U8("graphics/maps/farm/winter_fiel
 
 const u16 gFarmWinterPalette[] = INCBIN_U16("graphics/maps/farm_winter/weather_palette.gbapal");
 
-#if defined(REGION_US)
+#if defined(ROM_REGION_US)
 #include "graphics/maps/opening.inc"
 #endif
 

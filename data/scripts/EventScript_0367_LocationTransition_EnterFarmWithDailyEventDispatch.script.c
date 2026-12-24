@@ -63,9 +63,9 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_CLIFF);
                 ShowTalkHeartIndicator(ENTITY_CLIFF);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_CliffRickOrGrayAsksWhereYouAreGoing);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing);
 #endif
                 CloseTalkWindow();
@@ -79,9 +79,9 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_DOCTOR);
                     ShowTalkHeartIndicator(ENTITY_DOCTOR);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_DoctorAsksWhereYouAreGoing);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing);
 #endif
                     CloseTalkWindow();
@@ -95,9 +95,9 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_RICK);
                         ShowTalkHeartIndicator(ENTITY_RICK);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_CliffRickOrGrayAsksWhereYouAreGoing);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing);
 #endif
                         CloseTalkWindow();
@@ -111,9 +111,9 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                             SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_GRAY);
                             ShowTalkHeartIndicator(ENTITY_GRAY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_CliffRickOrGrayAsksWhereYouAreGoing);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                             ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing);
 #endif
                             CloseTalkWindow();
@@ -137,9 +137,9 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                     OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
                                     SetTalkNameplateCharacter(ENTITY_WON);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_WonAsksWhereYouAreGoing);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                     ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing);
 #endif
                                     CloseTalkWindow();
@@ -152,9 +152,9 @@ void EventScript_0367_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                         OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_GOURMET_NORMAL);
                                         SetTalkNameplateCharacter(ENTITY_GOURMET);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_GourmetAsksWhereYouAreGoing);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing);
 #endif
                                         CloseTalkWindow();

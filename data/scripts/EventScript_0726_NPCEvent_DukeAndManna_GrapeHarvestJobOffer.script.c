@@ -50,9 +50,9 @@ void EventScript_0726_NPCEvent_DukeAndManna_GrapeHarvestJobOffer(void)
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowSlowTalkMessage(gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_MannaWorkEncouragement);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowSlowTalkMessage(gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_SharedMannaOrDukeWorkEncouragement);
 #endif
                 CloseTalkWindow();
@@ -81,18 +81,18 @@ void EventScript_0726_NPCEvent_DukeAndManna_GrapeHarvestJobOffer(void)
                 SetTalkNameplateCharacter(ENTITY_DUKE);
                 if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_DukeWorkEncouragement);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     ShowSlowTalkMessage(gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_SharedMannaOrDukeWorkEncouragement);
 #endif
                     CloseTalkWindow();
                 }
                 else
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_DoAGoodJobYouTwo);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     ShowSlowTalkMessage(gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_DoAGoodJobYouTwo);
 #endif
                     CloseTalkWindow();

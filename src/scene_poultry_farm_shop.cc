@@ -189,7 +189,7 @@ void PoultryFarmShopSceneCore::UpdateDescription(u32 selection)
         if (value < 10)
             description += gText_PoultryShop_StatusSpacer;
         FormatMenuDecimal(value, number, 0);
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
         char const * const age_unit = (value == 1
             ? gText_PoultryShop_AgeSingular : gText_PoultryShop_Age);
 #else
@@ -477,13 +477,13 @@ i32 PoultryFarmShopSceneCore::Run()
                     char number[12];
                     FormatMenuDecimal(chickens[selected_row].price, number, 0);
                     FixedStr<127> & prompt = description;
-#if defined(UNIFY_REGIONS) || defined(REGION_US)
+#if defined(I18N) || defined(LANGUAGE_US)
                     prompt += gText_PoultryShop_PricePromptPrefix;
 #endif
                     prompt += number;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     prompt += gText_PoultryShop_PricePromptSuffix;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     prompt += gText_PoultryShop_Currency;
 #endif
                     SetUiWindowPromptChoices(&dialog, description, gText_PoultryShop_Yes, gText_PoultryShop_No, 0, 0, 0);

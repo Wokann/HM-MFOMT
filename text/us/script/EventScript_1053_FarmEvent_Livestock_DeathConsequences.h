@@ -1,4 +1,4 @@
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayerByName[] =
     "I thought you could\r\n"
     "do a better job than this!\r\n"

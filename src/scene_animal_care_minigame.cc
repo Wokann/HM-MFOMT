@@ -19,7 +19,7 @@
 #include "hardware_dma_queue.hh"
 #include "hardware_dma.hh"
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
 #endif
 
@@ -1207,7 +1207,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
 
 extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core)
 {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     char digits[3 * MENU_DIGIT_WIDTH + 1];
     char score_message[sizeof(gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix) - 1
         + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix)];
@@ -1237,10 +1237,10 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
     AlignedChar const * const control = prefix;
     memcpy(score_message, control, ANIMAL_CARE_TARGET_PREFIX_BYTES);
     memcpy(score_message, control, ANIMAL_CARE_TARGET_PREFIX_BYTES);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     strcat(score_message, digits);
     strcat(score_message, suffix);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     strcat(score_message, suffix);
     strcat(score_message, digits);
 #endif
@@ -2003,7 +2003,7 @@ i32 const gAnimalCareTutorialFeedingOrder[ANIMAL_CARE_SLOT_COUNT] = {
     4, 0, 2, 1, 3,
 };
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
 #endif
 

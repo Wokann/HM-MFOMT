@@ -57,7 +57,15 @@ inline void PlayerSpriteSlots::Push(PlayerSpriteSlot const & slot)
         }
     }
 
-#include FOMT_TEXT_INCLUDE(player_actor.cc)
+extern char const gCppRuntimeError_AnimalDataSecond[] =
+    "Error";
+
+char const gText_NotAvailable[] =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif
 
 // This contiguous block immediately precedes the existing Entity-UI data.
 // Native callers establish the widths and offsets below; unresolved fields keep

@@ -18,9 +18,9 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
             case CHOICE_OPTION_1:
                 do
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     SetTalkNameplateText(gText_DebugEvent_BachelorFriendshipEditor_EditBachelorLove);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     SetTalkNameplateText(gText_DebugEvent_BachelorFriendshipEditor_StandardBachelorListPrompt);
 #endif
                     var_0 = Show6TalkChoices(gText_DebugEvent_BachelorFriendshipEditor_Kai, gText_DebugEvent_BachelorFriendshipEditor_Cliff, gText_DebugEvent_BachelorFriendshipEditor_Doctor, gText_DebugEvent_BachelorFriendshipEditor_Rick, gText_DebugEvent_BachelorFriendshipEditor_Gray, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);
@@ -233,9 +233,9 @@ void EventScript_1101_DebugEvent_BachelorFriendshipEditor(void)
             case CHOICE_OPTION_2:
                 do
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     SetTalkNameplateText(gText_DebugEvent_BachelorFriendshipEditor_EditBachelorLove);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                     SetTalkNameplateText(gText_DebugEvent_BachelorFriendshipEditor_SpecialBachelorListPrompt);
 #endif
                     var_0 = Show4TalkChoices(gText_DebugEvent_BachelorFriendshipEditor_Kappa, gText_DebugEvent_BachelorFriendshipEditor_Won, gText_DebugEvent_BachelorFriendshipEditor_Gourmet, gText_DebugEvent_BachelorFriendshipEditor_ReturnToCharacterList);

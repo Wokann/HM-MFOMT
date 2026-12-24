@@ -12,7 +12,7 @@ namespace fomtscript
 namespace
 {
 constexpr const char *target_flags[] = {
-    "GAME_FOMT", "GAME_MFOMT", "REGION_JP", "REGION_US", "REGION_EU", "REGION_DE"
+    "GAME_FOMT", "GAME_MFOMT", "ROM_REGION_JP", "ROM_REGION_US", "ROM_REGION_EU", "ROM_REGION_DE"
 };
 
 std::vector<std::size_t> text_offsets(const Bytes &riff)
@@ -60,7 +60,7 @@ std::optional<std::string> selected_target(const Options &options)
         auto &part = flag.front() == 'G' ? game : region;
         if (!part.empty())
             throw std::runtime_error("conflicting game or region definitions");
-        part = flag.substr(flag.find('_') + 1);
+        part = flag.substr(flag.rfind('_') + 1);
     }
     if (game.empty() || region.empty())
         return std::nullopt;
@@ -75,7 +75,10 @@ void define_target(Options &options, const std::string &target)
     if (split == std::string::npos)
         throw std::runtime_error("expected GAME_REGION, for example FOMT_US");
     options.define("GAME_" + target.substr(0, split));
-    options.define("REGION_" + target.substr(split + 1));
+    options.define("ROM_REGION_" + target.substr(split + 1));
+    if (std::none_of(options.defines.begin(), options.defines.end(),
+                     [](const auto &entry) { return entry.first.find("LANGUAGE_") == 0; }))
+        options.define("LANGUAGE_" + target.substr(split + 1));
     if (selected_target(options) != target)
         throw std::runtime_error("unsupported script target: " + target);
 }
@@ -92,8 +95,10 @@ Options source_options(const std::vector<std::string> &defines, std::string_view
             if (preamble.macros.count(flag))
                 options.define(flag);
     }
-    if (!selected_target(options))
-        throw std::runtime_error("select one game and region, for example -D GAME_FOMT -D REGION_US");
+    const auto target = selected_target(options);
+    if (!target)
+        throw std::runtime_error("select one game and region, for example -D GAME_FOMT -D ROM_REGION_US");
+    define_target(options, *target);
     return options;
 }
 

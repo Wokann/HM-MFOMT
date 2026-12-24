@@ -343,7 +343,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     for (i32 digit = 0; digit <= 9; ++digit) {
         u32 glyph = gAnimalStatusScreenDigitGlyphs[digit];
         UiTextTileDimensions size(FESTIVAL_SELECTION_DIGIT_WIDTH, 2);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         memset(tiles, 0, sizeof(tiles));
 #endif
         DrawFestivalDigit(reinterpret_cast<u32 const &>(size), tiles, glyph, 0, 1);
@@ -355,7 +355,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     KeepFestivalTemporaries<53, true>();
     i32 tile_offset = 0;
     condition_tiles[0] = tile_offset + 32;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     // The original labels rely on trailing spaces to overwrite the whole row.
     core->unhappy_label.Clear();
     core->spring_label.Clear();
@@ -570,14 +570,14 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         bool busy = (blend_slot.object->previous_slot != nullptr);
         {
             FestivalTransitionSlot handoff;
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
             HardwareBlendObject * finished;
 #endif
             if (leaving && !busy) {
                 static_cast<ReturnToGameScene *>(core->continuation.get())
                     ->request.festival_animal_index = core->result.animal_index;
                 ReleaseFestivalSelection(&out, core, &handoff);
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
                 finished = blend_slot.object;
 #endif
                 // The empty list and completed fade share the same return slot.
@@ -593,14 +593,14 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 static_cast<ReturnToGameScene *>(core->continuation.get())
                     ->request.festival_animal_index = -1;
                 ReleaseFestivalSelection(&out, core, &handoff);
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
                 finished = blend_slot.object;
 #endif
             finish_selection:
                 // Keep one cleanup path and the original spill order across both exits.
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
                 delete finished;
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
 #endif
@@ -827,10 +827,10 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             if (response != UI_WINDOW_READY)
                 break;
             char const * const chicken_accepted = gText_AnimalContest_ChickenEntryAccepted;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             char const * const cow_accepted = gText_AnimalContest_CowEntryAccepted;
             char const * const sheep_accepted = gText_AnimalContest_SheepEntryAccepted;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             char const * const cow_accepted = gText_AnimalContest_ChickenEntryAccepted;
             char const * const sheep_accepted = gText_AnimalContest_ChickenEntryAccepted;
 #endif
@@ -878,7 +878,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             if (response != UI_WINDOW_READY)
                 break;
             char const * const chicken_question = gText_AnimalContest_ChickenEntryDeclinedQuestion;
-#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             char const * const livestock_question = gText_AnimalContest_LivestockEntryDeclinedQuestion;
 #elif defined(LANGUAGE_US)
             char const * const livestock_question = gText_AnimalContest_ChickenEntryDeclinedQuestion;
@@ -1039,7 +1039,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         }
 
         {
-#if defined(REGION_US)
+#if defined(LANGUAGE_US)
             // The wider labels change the spill order of the two row iterators.
             KeepFestivalTemporaries<355, false>();
 #endif

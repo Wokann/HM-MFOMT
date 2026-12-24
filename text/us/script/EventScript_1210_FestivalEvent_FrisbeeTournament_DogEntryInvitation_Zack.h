@@ -1,4 +1,4 @@
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyFestivalAnnouncement[] =
     "Tomorrow is Beach Day, \r\n"
     "you know. {Press}\p"
@@ -21,7 +21,7 @@ const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyIn
     "to the Beach tomorrow at\r\n"
     "10 AM anyway. Bye now.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDogEntryInvitation[] =
     "Tomorrow is Beach Day, \r\n"
     "you know. {Press}\p"

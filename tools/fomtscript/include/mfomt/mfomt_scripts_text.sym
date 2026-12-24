@@ -290,9 +290,9 @@ script_symbols
         gText_LoveEvent_Rick_Nickname_ChoiceCustomNickname,
         gText_LoveEvent_Rick_Nickname_PlayerNameNicknameValue,
         gText_LoveEvent_Rick_Nickname_RickConfirmsSelectedNickname,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_LoveEvent_Rick_Nickname_HiddenJapaneseHoneyNicknameValue,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_LoveEvent_Rick_Nickname_RickConfirmsChickyNickname,
         #endif
         gText_LoveEvent_Rick_Nickname_RickRequestsAnotherNickname,
@@ -418,7 +418,7 @@ script_symbols
         gText_LoveEvent_Kai_Nickname_ChoiceHoney,
         gText_LoveEvent_Kai_Nickname_ChoiceCustomNickname,
         gText_LoveEvent_Kai_Nickname_PlayerNameNicknameValue,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_LoveEvent_Kai_Nickname_KaiConfirmsPlayerNameNickname,
         #endif
         gText_LoveEvent_Kai_Nickname_KaiConfirmsSelectedNickname,
@@ -573,9 +573,9 @@ script_symbols
         gText_LoveEvent_Cliff_Nickname_ChoiceCustomNickname,
         gText_LoveEvent_Cliff_Nickname_PlayerNameNicknameValue,
         gText_LoveEvent_Cliff_Nickname_CliffConfirmsSelectedNickname,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_LoveEvent_Cliff_Nickname_HiddenJapaneseHoneyNicknameValue,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_LoveEvent_Cliff_Nickname_CliffConfirmsFruityNickname,
             gText_LoveEvent_Cliff_Nickname_CliffConfirmsHoneyNickname,
         #endif
@@ -728,7 +728,7 @@ script_symbols
         gText_LoveEvent_Gray_Nickname_ChoiceCustomNickname,
         gText_LoveEvent_Gray_Nickname_PlayerNameNicknameValue,
         gText_LoveEvent_Gray_Nickname_GrayConfirmsSelectedNickname,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_LoveEvent_Gray_Nickname_HiddenJapaneseHoneyNicknameValue,
         #endif
         gText_LoveEvent_Gray_Nickname_GrayRequestsAnotherNickname,
@@ -927,17 +927,17 @@ script_symbols
         gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_IDont,
         gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_IThoughtSoILoveChickens,
         gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_IveGotToBringHerBack,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriTakesChickenHomeAfterPlayerLikesChickens,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_Shared_PopuriTakesChickenHomeAfterEitherChoice,
         #endif
         gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriProtestsThatChickensAreCute,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriRepeatsProtestThatChickensAreCute,
         #endif
         gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_WellThenWhatAreYouDoing,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Popuri_IntroductionReturnChickenChoice_PopuriTakesChickenHomeAfterPlayerDislikesChickens,
         #endif
     },
@@ -1225,7 +1225,7 @@ script_symbols
     {
         gText_LocationInteraction_InspectPlantsAndSnowman_Plants,
         gText_LocationInteraction_InspectPlantsAndSnowman_Snowman,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_LocationInteraction_InspectPlantsAndSnowman_JapaneseSnowmanLabelBeforeSpringTransition,
             gText_LocationInteraction_InspectPlantsAndSnowman_JapanesePlantsLabelAfterSpringTransition,
         #endif
@@ -1363,9 +1363,9 @@ script_symbols
         gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickAsksWhereYouAreGoing,
         gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysUpstairsIsNotCleaned,
         gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysUpstairsIsNotTidied,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysDoNotGoUpstairs,
             gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysDoNotGoUpstairs,
             gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_PopuriSaysDoNotGoUpstairs,
@@ -2049,7 +2049,7 @@ script_symbols
         gText_LocationInteraction_InspectMountainCottageClock_CurrentDate,
         gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedZeroPaddedMinutes,
         gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedMinutes,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_LocationInteraction_InspectMountainCottageClock_MorningTimeZeroPaddedMinutes,
             gText_LocationInteraction_InspectMountainCottageClock_MorningTimeMinutes,
             gText_LocationInteraction_InspectMountainCottageClock_AfternoonTimeSpacedZeroPaddedMinutes,
@@ -2570,9 +2570,9 @@ script_symbols
         gText_SystemMenu_ReferenceGuideViewer_Letters_Page04Of28,
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFormal,
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFriendly,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKai,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa,
         #endif
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKaiAndPopuri,
@@ -2582,7 +2582,7 @@ script_symbols
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearDougInn,
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearDougToAnnAndPlayer,
         gText_SystemMenu_ReferenceGuideViewer_Letters_Page06Of28,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearCarter,
         #endif
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearBasilAndAnna,
@@ -2590,16 +2590,16 @@ script_symbols
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearThomasAndHarris,
         gText_SystemMenu_ReferenceGuideViewer_Letters_Page07Of28,
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMannaAndDuke,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearEllen,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE,
         #endif
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearHarvestSprites,
         gText_SystemMenu_ReferenceGuideViewer_Letters_Page08Of28,
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearPopuri,
         gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearAnn,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearKaren,
             gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearElli,
         #endif
@@ -2609,14 +2609,14 @@ script_symbols
         gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayPopuri,
         gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayAnn,
         gText_SystemMenu_ReferenceGuideViewer_Letters_Page10Of28,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayKaren,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa,
         #endif
         gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayElli,
         gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayMary,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayKai,
         #endif
         gText_SystemMenu_ReferenceGuideViewer_Letters_Page11Of28,
@@ -2797,7 +2797,7 @@ script_symbols
         gText_SystemMenu_ReferenceGuideViewer_Menu_PhoneYodelFarm,
         gText_SystemMenu_ReferenceGuideViewer_Menu_PhoneWonsShop,
         gText_SystemMenu_ReferenceGuideViewer_Books_Page19Of20,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_SystemMenu_ReferenceGuideViewer_Menu_PhoneVansShop,
         #endif
         gText_SystemMenu_ReferenceGuideViewer_Menu_RecordPlayer,
@@ -2915,7 +2915,7 @@ script_symbols
         gText_SystemMenu_RecipeBook_KitchenAcquisitionOption,
         gText_SystemMenu_RecipeBook_MenuPage1,
         gText_SystemMenu_RecipeBook_Exit,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_SystemMenu_RecipeBook_MenuPage1_2,
             gText_SystemMenu_RecipeBook_MenuPage2_2,
             gText_SystemMenu_RecipeBook_MenuPage3_2,
@@ -3055,7 +3055,7 @@ script_symbols
         gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_GourmetAnniversaryExitQuestion,
         gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_KappaSpouseFamilyExitQuestion,
         gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Shared_KaiCliffDoctorRickAndGrayFamilyEventExitQuestion,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_GourmetFamilyEventExitQuestion,
         #endif
         gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantLeaveBabyAlone,
@@ -3083,9 +3083,9 @@ script_symbols
         gText_NPCEvent_Spouse_BedtimeDialogue_ImSleepy,
         gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedSoPlease,
         gText_NPCEvent_Spouse_BedtimeDialogue_WillYouLetMeGoTo,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Spouse_BedtimeDialogue_Shared_WonBelow30000_Cliff30000To39999_FirstConversation_Gray40000To49999_RepeatConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Spouse_BedtimeDialogue_WonBelow30000_FirstConversation,
         #endif
         gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedDontWake,
@@ -3098,7 +3098,7 @@ script_symbols
         gText_NPCEvent_Spouse_BedtimeDialogue_SilentPause,
         gText_NPCEvent_Spouse_BedtimeDialogue_IHaveToGoToBed,
         gText_NPCEvent_Spouse_BedtimeDialogue_PhewImTiredLetsGoTo,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Spouse_BedtimeDialogue_Cliff30000To39999_FirstConversation,
         #endif
         gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightImGoingToBed,
@@ -3113,37 +3113,37 @@ script_symbols
         gText_NPCEvent_Spouse_BedtimeDialogue_NickNameArentYouGoingToBed,
         gText_NPCEvent_Spouse_BedtimeDialogue_ISaidGoodNightDidYou,
         gText_NPCEvent_Spouse_BedtimeDialogue_NickNameAreYouGoingToBed,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Kai40000To49999_Won50000To59999_FirstConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Spouse_BedtimeDialogue_Kai40000To49999_FirstConversation,
         #endif
         gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightNickNamePhewImTired,
         gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightImTried,
         gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedGoodNight,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Spouse_BedtimeDialogue_Won40000To49999_FirstConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Spouse_BedtimeDialogue_Won40000To59999_FirstConversation,
         #endif
         gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightYouMustBeTired,
         gText_NPCEvent_Spouse_BedtimeDialogue_IHopeTheWeatherWillBe,
         gText_NPCEvent_Spouse_BedtimeDialogue_NickNameYouNeedToGetSome,
         gText_NPCEvent_Spouse_BedtimeDialogue_IFeelGoodAfterWorkingHard,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Spouse_BedtimeDialogue_Gray40000To49999_RepeatConversation,
         #endif
         gText_NPCEvent_Spouse_BedtimeDialogue_DontStayUpLate,
         gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedNowYou,
         gText_NPCEvent_Spouse_BedtimeDialogue_WeCanTalkTomorrowImToo,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickKaiGrayDoctor50000To59999_FirstConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickAndDoctor50000To59999_GrayAtLeast60000_FirstConversation,
             gText_NPCEvent_Spouse_BedtimeDialogue_Kai50000To59999_FirstConversation,
         #endif
         gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightILoveYouSweet,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Spouse_BedtimeDialogue_Gray50000To59999_FirstConversation,
         #endif
         gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightGoodWorkToday,
@@ -3155,10 +3155,10 @@ script_symbols
         gText_NPCEvent_Spouse_BedtimeDialogue_NickNameYoureSuchAHardWorker,
         gText_NPCEvent_Spouse_BedtimeDialogue_IllWorkHardTomorrowToFind,
         gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightSweetDreamsNickNameI,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Spouse_BedtimeDialogue_Shared_KaiAndCliffAtLeast60000_FirstConversation,
             gText_NPCEvent_Spouse_BedtimeDialogue_GrayAtLeast60000_FirstConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Spouse_BedtimeDialogue_KaiAtLeast60000_FirstConversation,
             gText_NPCEvent_Spouse_BedtimeDialogue_CliffAtLeast60000_FirstConversation,
         #endif
@@ -3282,7 +3282,7 @@ script_symbols
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_OrderedItemReadyButRucksackFullGrayWillDeliverLater,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_RucksackFullGrayWillDeliverOrderLater,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_OrderReadyButRucksackFull,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_FinishedOrderHeldUntilRucksackHasSpace,
         #endif
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_TheItemIsNotReadyYet,
@@ -3298,7 +3298,7 @@ script_symbols
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Back,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Flour,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_Oil,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_InsufficientFundsForPurchase,
         #endif
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_PoultryFarm,
@@ -3319,19 +3319,19 @@ script_symbols
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_AfternoonResumeWork,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_AfternoonMirrorGreeting,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_DuskStopWorking,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NightMirrorGreeting,
             gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_NightStopWorking,
         #endif
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_IGetFatiguedWorkingInBad,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_WhenIUseMyToolsIn,
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_ICantGoAnywhereInA,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_ItsVeryWindyIsMyHouse,
             gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_SnowstormPreventsLeavingFarmhouse,
         #endif
         gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_VeryWindyIsMyHouseGoing,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_LocationInteraction_InspectFarmhouseMirrorOrUseShoppingMaster_StayInBedDuringBlizzard,
         #endif
     },
@@ -3438,9 +3438,9 @@ script_symbols
         gText_TV_MainMenuAndProgramDispatcher_StormCommonSignalInterferenceB,
         gText_TV_MainMenuAndProgramDispatcher_LateNightGoldenLumberSignalInterference,
         gText_TV_MainMenuAndProgramDispatcher_LateNightRareSignalInterference,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MainMenuAndProgramDispatcher_Shared_LateNightCommonSignalInterferenceAAndB,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_TV_MainMenuAndProgramDispatcher_LateNightCommonSignalInterferenceA,
             gText_TV_MainMenuAndProgramDispatcher_LateNightCommonSignalInterferenceB,
         #endif
@@ -3454,7 +3454,7 @@ script_symbols
         gText_TV_MainMenuAndProgramDispatcher_Autumn,
         gText_TV_MainMenuAndProgramDispatcher_Winter,
         gText_TV_MainMenuAndProgramDispatcher_FishingHourEpisodeTitle,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceWatchTV,
             gText_TV_MainMenuAndProgramDispatcher_EpisodeBrowserChoiceTurnOffTV,
         #endif
@@ -3527,12 +3527,12 @@ script_symbols
         gText_LocationTransition_EnterFarmWithDailyEventDispatch_TyphoonBlocksOutdoorTravel,
         gText_LocationTransition_EnterFarmWithDailyEventDispatch_SnowstormBlocksOutdoorTravel,
         gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameWhereAreYouGoing,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_LocationTransition_EnterFarmWithDailyEventDispatch_CliffRickOrGrayAsksWhereYouAreGoing,
             gText_LocationTransition_EnterFarmWithDailyEventDispatch_DoctorAsksWhereYouAreGoing,
         #endif
         gText_LocationTransition_EnterFarmWithDailyEventDispatch_KappaAsksWhereYouAreGoing,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_LocationTransition_EnterFarmWithDailyEventDispatch_WonAsksWhereYouAreGoing,
             gText_LocationTransition_EnterFarmWithDailyEventDispatch_GourmetAsksWhereYouAreGoing,
         #endif
@@ -3853,10 +3853,10 @@ script_symbols
     {
         gText_FestivalEvent_NewYearCelebration_StartChoice_RiceCakeFestivalStartPrompt,
         gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotParticipateInRiceCakeFestival,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartRiceCakeFestival,
             gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeRiceCakeFestival,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice,
             gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalWaitChoice,
         #endif
@@ -3864,7 +3864,7 @@ script_symbols
         gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasWaitsToStartRiceCakeFestival,
         gText_FestivalEvent_NewYearCelebration_StartChoice_NewYearsEveNoodleFestivalStartPrompt,
         gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotEatAtNoodleFestival,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartNoodleFestivalMeal,
             gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeNoodleFestivalMeal,
         #endif
@@ -3892,14 +3892,14 @@ script_symbols
         gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalDepartureMealPlanning,
         gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalJudgingNotStartedExitWarning,
         gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_Shared_RiceCakeNoodlesAndChickenFestivalNotStartedExitWarning,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearRiceCakeFestivalNotStartedExitWarning,
             gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning,
         #endif
         gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_HorseRaceStillInProgressExitWarning,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_ChickenFestivalStillInProgressExitWarning,
         #endif
         gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CowFestivalStillInProgressExitWarning,
@@ -3913,14 +3913,14 @@ script_symbols
         gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_CookingFestivalDepartureMealPlanning,
         gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_CookingFestivalJudgingNotStartedExitWarning,
         gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_PlayerReturnsToWorkAfterFestival,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_Shared_RiceCakeNoodlesAndChickenFestivalNotStartedExitWarning,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_NewYearRiceCakeFestivalNotStartedExitWarning,
             gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning,
         #endif
         gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_HorseRaceStillInProgressExitWarning,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_ChickenFestivalStillInProgressExitWarning,
         #endif
         gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_CowFestivalStillInProgressExitWarning,
@@ -3934,14 +3934,14 @@ script_symbols
         gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CookingFestivalDepartureMealPlanning,
         gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CookingFestivalJudgingNotStartedExitWarning,
         gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_Shared_RiceCakeNoodlesAndChickenFestivalNotStartedExitWarning,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearRiceCakeFestivalNotStartedExitWarning,
             gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning,
         #endif
         gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_HorseRaceStillInProgressExitWarning,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_ChickenFestivalStillInProgressExitWarning,
         #endif
         gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CowFestivalStillInProgressExitWarning,
@@ -3956,7 +3956,7 @@ script_symbols
     // Script ID: 0422
     EventScript_0422_LocationInteraction_InspectAjaWineryWineRack
     {
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_LocationInteraction_InspectAjaWineryWineRack,
         #endif
     },
@@ -4323,9 +4323,9 @@ script_symbols
         gText_ShopEvent_Won_LotteryAndShopChoice_ChoiceUseRaffleTicket,
         gText_ShopEvent_Won_LotteryAndShopChoice_ChoiceKeepRaffleTicket,
         gText_ShopEvent_Won_LotteryAndShopChoice_OkayGoodLuckIfYouGet,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_ShopEvent_Won_LotteryAndShopChoice_SharedKeepsRaffleTicketOrDeclinesAppleChallenge,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_ShopEvent_Won_LotteryAndShopChoice_KeepsRaffleTicketForLater,
         #endif
         gText_ShopEvent_Won_LotteryAndShopChoice_WelcomeMayIHelpYou,
@@ -4337,7 +4337,7 @@ script_symbols
         gText_ShopEvent_Won_LotteryAndShopChoice_ChoicePlayAppleShuffle,
         gText_ShopEvent_Won_LotteryAndShopChoice_ChoiceDeclineAppleShuffle,
         gText_ShopEvent_Won_LotteryAndShopChoice_WonStartsAppleChallenge,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_ShopEvent_Won_LotteryAndShopChoice_DeclinesAppleChallengeForNow,
         #endif
         gText_ShopEvent_Won_LotteryAndShopChoice_ItCosts100GButYouDont,
@@ -4598,7 +4598,7 @@ script_symbols
         gText_ShopEvent_Blacksmith_OrderCounter_CompletedToolHeldUntilRucksackHasSpace,
         gText_ShopEvent_Blacksmith_OrderCounter_CompletedAccessoryHeldUntilHandsHaveSpace,
         gText_ShopEvent_Blacksmith_OrderCounter_WhatWouldYouLikeTodayI,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_ShopEvent_Blacksmith_OrderCounter_Counter_2,
         #endif
     },
@@ -4933,13 +4933,13 @@ script_symbols
         gText_TV_EntertainmentChannel_Minus1,
         gText_TV_EntertainmentChannel_WatchTV,
         gText_TV_EntertainmentChannel_TurnOffTV,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_EntertainmentChannel_JapaneseFairyAndMeFinalEpisodeTitle,
             gText_TV_EntertainmentChannel_JapaneseIncrementEpisode,
             gText_TV_EntertainmentChannel_JapaneseDecrementEpisode,
             gText_TV_EntertainmentChannel_JapaneseWatchTelevision,
             gText_TV_EntertainmentChannel_JapaneseTurnOffTelevision,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle,
         #endif
         gText_TV_EntertainmentChannel_FairyAndMeEpisodeTitle,
@@ -5228,7 +5228,7 @@ script_symbols
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsMatchmakingWishOffer,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhISeeYouAreAlready,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasRomanticInterest,
             gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasNoRomanticInterest,
         #endif
@@ -5248,7 +5248,7 @@ script_symbols
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OkayThenIWillRaiseGrays,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhKai,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_KaiIsMarriedToPopuriAlready,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_KaiAlreadyMarriedAlternativeRewardFarewell,
         #endif
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OkayThenIWillRaiseKais,
@@ -5261,18 +5261,18 @@ script_symbols
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WowYouLikeTheKappaI,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ReallyYouDontLikeAnyOf,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTenOfferingWhiteGrassReward,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WhiteGrassRewardFarewell,
         #endif
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LovedLastOffering,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyLiked,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIDidntReally,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering,
         #endif
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HatedLastOffering,
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HarvestGoddessWillNotAppearHere,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering,
         #endif
         gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HarvestGoddessWasNeutralAboutLastOffering,
@@ -6813,9 +6813,9 @@ script_symbols
         gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_OfCourse,
         gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_ChoiceDeclineHarvestWork,
         gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_YouCantWorkWithSomethingIn,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_SharedMannaOrDukeWorkEncouragement,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_MannaWorkEncouragement,
             gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_DukeWorkEncouragement,
         #endif
@@ -7318,7 +7318,7 @@ script_symbols
         gText_NPCEvent_Jeff_WonOffersToBuyPainting_WonAsksWhyJeffRefuses,
         gText_NPCEvent_Jeff_WonOffersToBuyPainting_SashaUrgesJeffToConsiderMoney,
         gText_NPCEvent_Jeff_WonOffersToBuyPainting_JeffExplainsPaintingsComeFromHeartAndCannotBeSold,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Jeff_WonOffersToBuyPainting_SilentReactionToJeffsConviction,
         #endif
         gText_NPCEvent_Jeff_WonOffersToBuyPainting_SashaCallsJeffByName,
@@ -7464,15 +7464,15 @@ script_symbols
         gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_ChoiceRefuseJudging,
         gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_ChoiceAcceptJudging,
         gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenObjectsToRefusalAndInvitesPlayerToWatch,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedKarenStartsContestAfterEitherChoice,
             gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedDukeAcceptsContestAfterEitherChoice,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterRefusal,
             gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAcceptsContestAfterRefusal,
         #endif
         gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenThanksPlayerForAcceptingToJudge,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterAcceptance,
             gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAcceptsContestAfterAcceptance,
         #endif
@@ -7649,7 +7649,7 @@ script_symbols
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliRemindsStuToThankPlayer,
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuThanksElli,
         gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorAsksPlayerToEscortStuHome,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ChoiceEscortStuHome,
         #endif
     },
@@ -7692,15 +7692,15 @@ script_symbols
         gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_ChoiceKeepSecret,
         gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_ChoiceRefuseSecret,
         gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterThanksPlayerForKeepingSecret,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretCarterReturnsToMushrooms,
             gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_KeepsSecretBackDoorReminder,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms,
             gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder,
         #endif
         gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAcceptsPlayersRefusalToKeepSecret,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretCarterReturnsToMushrooms,
             gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_RevealsSecretBackDoorReminder,
         #endif
@@ -7869,9 +7869,9 @@ script_symbols
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSpouseGreetsPlayerByNickname,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiGreetsPlayerByName,
         gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiNotesCafeIsUsuallyEmpty,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCustomerCountAndDefendsCooking,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCustomerCount,
             gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingTastesFine,
         #endif
@@ -8036,12 +8036,12 @@ script_symbols
         gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName,
         gText_NPCEvent_Won_AppleChallenge_WonIntroducesHMSGBApple,
         gText_NPCEvent_Won_AppleChallenge_WonExpandsHMSGBName,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Won_AppleChallenge_WonStrugglesToRememberHMSGBName,
         #endif
         gText_NPCEvent_Won_AppleChallenge_WonIntroducesAEPFEApple,
         gText_NPCEvent_Won_AppleChallenge_WonExpandsAEPFEName,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Won_AppleChallenge_WonPraisesAEPFEName,
         #endif
         gText_NPCEvent_Won_AppleChallenge_WonUrgesPlayerToTasteApple,
@@ -8635,7 +8635,7 @@ script_symbols
         gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_MyBirthday,
         gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_YourBirthday,
         gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_BabySBirthday,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_ChoiceChildBirthday,
         #endif
         gText_FamilyEvent_Won_SpouseBirthdayDinnerDialogueChoice_NoWhyWouldItBeYour,
@@ -9232,18 +9232,18 @@ script_symbols
         script_local_type(var_9, Bool),
         gText_MinigameEvent_Won_AppleShuffle_WonIntroducesChallengeOnFirstPlay,
         gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesLeftApple,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_Won_AppleShuffle_SharedSuperAppleNameAnyPosition,
             gText_MinigameEvent_Won_AppleShuffle_SharedHyperAppleNameAnyPosition,
             gText_MinigameEvent_Won_AppleShuffle_SharedAngelAppleNameAnyPosition,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameLeftOrCenter,
             gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameLeftOrCenter,
             gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameLeftOrCenter,
         #endif
         gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesCenterApple,
         gText_MinigameEvent_Won_AppleShuffle_WonIdentifiesRightApple,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameRight,
             gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameRight,
             gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameRight,
@@ -9443,7 +9443,7 @@ script_symbols
         gText_ShopEvent_Won_ItemName_FriedNoodles,
         gText_ShopEvent_Won_ItemName_BuckwheatNoodles,
         gText_ShopEvent_Won_ItemName_NoodlesWTempura,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_ShopEvent_Won_ItemName_FriedNoodles2,
         #endif
         gText_ShopEvent_Won_ItemName_BuckwheatChips,
@@ -9863,13 +9863,13 @@ script_symbols
         gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriCelebratesLilliasPermission,
         gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_LilliaExplainsSheWillNotStopTheirDecision,
         gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_LilliaRequiresKaiToMakePopuriHappy,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriOrRickReactsToLilliasMarriageCondition,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriReactsToLilliasMarriageCondition,
         #endif
         gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_KaiIsSurprisedByLilliasMarriageCondition,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_RickReactsToLilliasMarriageCondition,
         #endif
         gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_LilliaTellsKaiToConsiderHerCondition,
@@ -10179,9 +10179,9 @@ script_symbols
         gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraAsksWhatHappenedToGray,
         gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayDismissesHisInjury,
         gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_MaryNoticesGraysBleedingHand,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraLocalizationErrorClaimsGraysInjuryIsHisOwnFault,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_SaibaraScoldsGrayForNotPayingAttention,
         #endif
         gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_GrayInsistsHeIsFine,
@@ -10402,7 +10402,7 @@ script_symbols
         gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_DoctorThanksElliAndEllen,
         gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_ElliRemindsDoctorToReturnToClinic,
         gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_DoctorAgreesAndTellsEllenToTakeCare,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctor_2,
         #endif
     },
@@ -10684,9 +10684,9 @@ script_symbols
     // Script ID: 1053
     EventScript_1053_FarmEvent_Livestock_DeathConsequences
     {
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FarmEvent_Livestock_DeathConsequences_Shared_RickChastisesPlayerByNameOrNickname,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayerByName,
             gText_FarmEvent_Livestock_DeathConsequences_RickSpouseChastisesPlayerByNickname,
         #endif
@@ -10762,7 +10762,7 @@ script_symbols
         gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse,
         #endif
         gText_NPCEvent_Rick_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse,
@@ -10882,24 +10882,24 @@ script_symbols
         gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownEveningConversation,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeFirstConversation,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHousePregnancyFirstConversation,
         #endif
         gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHousePregnancyRepeatConversation,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseAfterChildbirthFirstConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseAfterChildbirthRepeatConversation,
         #endif
         gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseBelowGreenHeartFirstConversation,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_PoultryFarmHouseLowLoveDialogueRepeatConversation,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseGreenHeartFirstConversation,
         gText_NPCEvent_Rick_DialogueAndGiftResponses_NothingCanYouGoHomeNow,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRealizesKarenIsImportantToHimAtPoultryFarmHouse,
             gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToKeepFeelingsForKarenSecretAtPoultryFarmHouse,
             gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuietAtPoultryFarmHouse,
             gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderstandsHimAtPoultryFarmHouse,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseYellowHeartFirstConversation,
             gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseOrangeHeartFirstConversation,
             gText_NPCEvent_Rick_DialogueAndGiftResponses_PlayerSpousePoultryFarmHouseRedHeartRepeatConversation,
@@ -10987,13 +10987,13 @@ script_symbols
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseRickAfterChildbirthRepeatConversationSaysTooYoungToBeAunt,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseRickBeforeChildbirthFirstConversation,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseRickBeforeChildbirthRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2,
         #endif
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship000To099RepeatConversation,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199FirstConversation,
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199RepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2,
         #endif
         gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusRepeatConversation,
@@ -11081,16 +11081,16 @@ script_symbols
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantUnfavorableAnimalResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantAccessoryOrCosmeticResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantPerfumeResponse,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableGiftWithChildNearbyResponse,
         #endif
         gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavoriteGiftResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildLikedGiftResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildNeutralGiftResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildDislikedGiftResponse,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftResponse,
             gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableAnimalResponse,
             gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnfavorableAnimalResponse,
@@ -11108,7 +11108,7 @@ script_symbols
         gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildAccessoryOrCosmeticResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildPerfumeResponse,
         gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipFirstConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipRepeatConversation,
             gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipFirstConversation,
         #endif
@@ -11228,7 +11228,7 @@ script_symbols
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseTownOrInnRedHeartRepeatConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries_2,
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard_2,
         #endif
@@ -11257,29 +11257,29 @@ script_symbols
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedOtherAfterRivalEvent01RepeatConversation_SaysRelationshipWithAnnIsGood,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableRivalProgress_AnnTreatsCliffKindly,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableRivalProgress_AnnsSmileFeelsFamiliar,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_AnnRemindsCliffOfHisSister,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_CliffSaysAnnTreatsHimKindly,
         #endif
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_CliffSaysAnnResemblesHisSister,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedOtherAfterRivalEvent03FirstConversation_HintsAtStayingAtInnPermanently,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_AfterRivalEvent03RepeatConversation_AdmitsLikingMineralTown,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceNorthTownInnOrChurchFirstConversation_ReflectsOnLifeInTown,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedOtherFallbackFirstConversation_ReflectsOnLifeInTown,
         #endif
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthFirstConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchSharedAfterChildbirthOrYellowPlusRepeatConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthRepeatConversation,
         #endif
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchBelowYellowHeartFirstConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchBelowYellowHeartRepeatConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchYellowOrHigherHeartFirstConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseChurchYellowOrHigherHeartRepeatConversation,
         #endif
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseChurchFirstConversation,
@@ -11308,7 +11308,7 @@ script_symbols
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_SharedRivalSpouseOrPlayerMarriedOtherWineryCellarRepeatConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarBlackHeartFirstConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarBlackHeartRepeatConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarPurpleHeartFirstConversation,
         #endif
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedWineryCellarPurpleHeartRepeatConversation,
@@ -11328,7 +11328,7 @@ script_symbols
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerSpouseInn1FBeforeChildbirthRepeatConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_SharedRivalSpouseOrPlayerMarriedOtherInn1FFirstConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_SharedRivalSpouseOrPlayerMarriedOtherInn1FRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerFianceInn1FFirstConversation,
         #endif
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnmarriedInn1FBelowYellowHeartFirstConversation,
@@ -11354,13 +11354,13 @@ script_symbols
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonAfterChildbirthRepeatConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonGreenOrHigherHeartFirstConversation,
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_SouthTownAfternoonGreenOrHigherHeartRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrangeOrRedHeartFirstConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowOrRedHeartFirstConversation,
         #endif
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonYellowHeartRepeatConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonOrangeHeartFirstConversation,
         #endif
         gText_NPCEvent_Cliff_DialogueAndGiftResponses_UnreachableSouthTownAfternoonOrangeHeartRepeatConversation,
@@ -11410,7 +11410,7 @@ script_symbols
         gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipRepeatConversation_RecommendsProcessedOre,
         gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversation_AsksAboutSurpriseGifts,
         gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipRepeatConversation_WithdrawsGiftQuestion,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipShipmentGreeting,
         #endif
         gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_PlansPickupRoute,
@@ -11461,7 +11461,7 @@ script_symbols
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_InvitesPlayerToStarryNightFestival,
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChoiceAcceptStarryNightInvitation,
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChoiceDeclineStarryNightInvitation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Doctor_DialogueAndGiftResponses_EnglishChoiceAcceptStarryNightInvitation,
             gText_NPCEvent_Doctor_DialogueAndGiftResponses_EnglishChoiceDeclineStarryNightInvitation,
         #endif
@@ -11558,7 +11558,7 @@ script_symbols
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyRepeatConversation,
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryAfterChildbirthFirstConversation,
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryAfterChildbirthRepeatConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryBelowGreenHeartFirstConversation,
         #endif
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryBelowGreenHeartRepeatConversation,
@@ -11592,7 +11592,7 @@ script_symbols
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchPregnancyRepeatConversation,
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthFirstConversation,
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchAfterChildbirthRepeatConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchGreenHeartRepeatConversation,
         #endif
         gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerFianceChurchFirstConversation,
@@ -11643,9 +11643,9 @@ script_symbols
         gText_NPCEvent_Staid_DialogueAndWorkChoices_InteractionPrompt,
         gText_NPCEvent_Staid_DialogueAndWorkChoices_RequestHelpChoice,
         gText_NPCEvent_Staid_DialogueAndWorkChoices_PlayMinigameChoice,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Staid_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Staid_DialogueAndWorkChoices_NoRequestChoice,
         #endif
         gText_NPCEvent_Staid_DialogueAndWorkChoices_AcceptTaskStartsTomorrow,
@@ -11654,7 +11654,7 @@ script_symbols
         gText_NPCEvent_Staid_DialogueAndWorkChoices_WateringTaskChoice,
         gText_NPCEvent_Staid_DialogueAndWorkChoices_HarvestingTaskChoice,
         gText_NPCEvent_Staid_DialogueAndWorkChoices_AnimalCareTaskChoice,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Staid_DialogueAndWorkChoices_ExitTaskSelectionChoice,
         #endif
         gText_NPCEvent_Staid_DialogueAndWorkChoices_WateringDurationPrompt,
@@ -11668,7 +11668,7 @@ script_symbols
         gText_NPCEvent_Staid_DialogueAndWorkChoices_AcceptHarvestingFor1Day,
         gText_NPCEvent_Staid_DialogueAndWorkChoices_AcceptHarvestingFor3Days,
         gText_NPCEvent_Staid_DialogueAndWorkChoices_AcceptHarvestingFor1Week,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Staid_DialogueAndWorkChoices_AnimalCareDurationPrompt,
         #endif
         gText_NPCEvent_Staid_DialogueAndWorkChoices_AcceptAnimalCareFor1Day,
@@ -11738,7 +11738,7 @@ script_symbols
         gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To100FirstConversationWelcomesPlayer,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksPlayerNotToBullyHim,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationOffersPlayerAFavor,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause_2,
         #endif
         gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationTiredFromWork,
@@ -11747,9 +11747,9 @@ script_symbols
         gText_NPCEvent_Timid_DialogueAndWorkChoices_InteractionPrompt,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_RequestHelpChoice,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_PlayMinigameChoice,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestChoice,
         #endif
         gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptTaskStartsTomorrow,
@@ -11758,7 +11758,7 @@ script_symbols
         gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringTaskChoice,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingTaskChoice,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareTaskChoice,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Timid_DialogueAndWorkChoices_ExitTaskSelectionChoice,
         #endif
         gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringDurationPrompt,
@@ -11772,7 +11772,7 @@ script_symbols
         gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor1Day,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor3Days,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor1Week,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareDurationPrompt,
         #endif
         gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptAnimalCareFor1Day,
@@ -11792,7 +11792,7 @@ script_symbols
         gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareMinigameLossConcern,
         gText_NPCEvent_Timid_DialogueAndWorkChoices_DeclineMinigame,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Timid_DialogueAndWorkChoices_NoRequestResponse,
         #endif
         gText_NPCEvent_Timid_DialogueAndWorkChoices_DailyWorkAlreadyCompleted,
@@ -11852,9 +11852,9 @@ script_symbols
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_InteractionPrompt,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_RequestHelpChoice,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_PlayMinigameChoice,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Nappy_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Nappy_DialogueAndWorkChoices_NoRequestChoice,
         #endif
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptTaskStartsTomorrow,
@@ -11863,7 +11863,7 @@ script_symbols
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringTaskChoice,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingTaskChoice,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareTaskChoice,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Nappy_DialogueAndWorkChoices_ExitTaskSelectionChoice,
         #endif
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringDurationPrompt,
@@ -11877,7 +11877,7 @@ script_symbols
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Day,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor3Days,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareDurationPrompt,
         #endif
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptAnimalCareFor1Day,
@@ -11903,7 +11903,7 @@ script_symbols
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience51To100Improving,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingExperience101To150Enjoying,
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingExperience151PlusExpert,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringOrAnimalCareExperience51To100Improving,
         #endif
         gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringExperience101To150Enjoying,
@@ -11935,7 +11935,7 @@ script_symbols
         gText_NPCEvent_Bold_DialogueAndWorkChoices_YoungAnimalResponse,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AdultAnimalResponsePart1,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AdultAnimalResponsePart2,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryOrCosmeticGiftResponse_2,
         #endif
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AccessoryOrCosmeticGiftResponse,
@@ -11961,9 +11961,9 @@ script_symbols
         gText_NPCEvent_Bold_DialogueAndWorkChoices_InteractionPrompt,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_RequestHelpChoice,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_PlayMinigameChoice,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Bold_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Bold_DialogueAndWorkChoices_NoRequestChoice,
         #endif
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptTaskStartsTomorrow,
@@ -11972,7 +11972,7 @@ script_symbols
         gText_NPCEvent_Bold_DialogueAndWorkChoices_WateringTaskChoice,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_HarvestingTaskChoice,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AnimalCareTaskChoice,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Bold_DialogueAndWorkChoices_ExitTaskSelectionChoice,
         #endif
         gText_NPCEvent_Bold_DialogueAndWorkChoices_WateringDurationPrompt,
@@ -11986,7 +11986,7 @@ script_symbols
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptHarvestingFor1Day,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptHarvestingFor3Days,
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptHarvestingFor1Week,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Bold_DialogueAndWorkChoices_AnimalCareDurationPrompt,
         #endif
         gText_NPCEvent_Bold_DialogueAndWorkChoices_AcceptAnimalCareFor1Day,
@@ -12064,9 +12064,9 @@ script_symbols
         gText_NPCEvent_Chef_DialogueAndWorkChoices_InteractionPrompt,
         gText_NPCEvent_Chef_DialogueAndWorkChoices_RequestHelpChoice,
         gText_NPCEvent_Chef_DialogueAndWorkChoices_PlayMinigameChoice,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Chef_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Chef_DialogueAndWorkChoices_NoRequestChoice,
         #endif
         gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptTaskStartsTomorrow,
@@ -12075,7 +12075,7 @@ script_symbols
         gText_NPCEvent_Chef_DialogueAndWorkChoices_WateringTaskChoice,
         gText_NPCEvent_Chef_DialogueAndWorkChoices_HarvestingTaskChoice,
         gText_NPCEvent_Chef_DialogueAndWorkChoices_AnimalCareTaskChoice,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Chef_DialogueAndWorkChoices_ExitTaskSelectionChoice,
         #endif
         gText_NPCEvent_Chef_DialogueAndWorkChoices_WateringDurationPrompt,
@@ -12089,7 +12089,7 @@ script_symbols
         gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor1Day,
         gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor3Days,
         gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor1Week,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Chef_DialogueAndWorkChoices_AnimalCareDurationPrompt,
         #endif
         gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptAnimalCareFor1Day,
@@ -12166,9 +12166,9 @@ script_symbols
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_InteractionPrompt,
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_RequestHelpChoice,
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_PlayMinigameChoice,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Aqua_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Aqua_DialogueAndWorkChoices_NoRequestChoice,
         #endif
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptTaskStartsTomorrow,
@@ -12177,7 +12177,7 @@ script_symbols
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_WateringTaskChoice,
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_HarvestingTaskChoice,
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_AnimalCareTaskChoice,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Aqua_DialogueAndWorkChoices_ExitTaskSelectionChoice,
         #endif
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_WateringDurationPrompt,
@@ -12191,7 +12191,7 @@ script_symbols
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptHarvestingFor1Day,
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptHarvestingFor3Days,
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptHarvestingFor1Week,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Aqua_DialogueAndWorkChoices_AnimalCareDurationPrompt,
         #endif
         gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptAnimalCareFor1Day,
@@ -12268,9 +12268,9 @@ script_symbols
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_InteractionPrompt,
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_RequestHelpChoice,
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_PlayMinigameChoice,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NoRequestOrExitTaskSelectionChoice,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NoRequestChoice,
         #endif
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptTaskStartsTomorrow,
@@ -12279,7 +12279,7 @@ script_symbols
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringTaskChoice,
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingTaskChoice,
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareTaskChoice,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Hoggy_DialogueAndWorkChoices_ExitTaskSelectionChoice,
         #endif
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringDurationPrompt,
@@ -12293,7 +12293,7 @@ script_symbols
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptHarvestingFor1Day,
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptHarvestingFor3Days,
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptHarvestingFor1Week,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareDurationPrompt,
         #endif
         gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptAnimalCareFor1Day,
@@ -12335,10 +12335,10 @@ script_symbols
         script_local_type(var_0, NpcHeldItemInteractionCategory),
         gText_NPCEvent_Gourmet_DialogueAndGiftResponses_Introduction,
         gText_NPCEvent_Gourmet_DialogueAndGiftResponses_BirthdayGiftResponse,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Gourmet_DialogueAndGiftResponses_FavoriteGiftResponse,
             gText_NPCEvent_Gourmet_DialogueAndGiftResponses_LikedGiftResponse,
-        #elif defined(REGION_US)
+        #elif defined(LANGUAGE_US)
             gText_NPCEvent_Gourmet_DialogueAndGiftResponses_FavoriteOrLikedGiftResponse,
         #endif
         gText_NPCEvent_Gourmet_DialogueAndGiftResponses_NeutralGiftResponse,
@@ -12501,9 +12501,9 @@ script_symbols
         gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAccepted,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclined,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnySupermarketOrNorthSideTownRepeatConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnySupermarketRepeatConversation,
         #endif
         gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerSingleSunnyRepeatConversation,
@@ -12515,13 +12515,13 @@ script_symbols
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedRickHighFriendshipFirstConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedRickHighFriendshipRepeatConversationPart1,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedRickHighFriendshipRepeatConversationPart2,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowOrMediumFriendshipFirstConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowFriendshipFirstConversation,
         #endif
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowFriendshipRepeatConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherMediumFriendshipFirstConversation,
         #endif
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherMediumFriendshipRepeatConversation,
@@ -12529,9 +12529,9 @@ script_symbols
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherHighFriendshipRepeatConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship000To099FirstConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship000To099RepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship100To129FirstOrNonRivalSpouseNorthSideTownMorningConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship100To129FirstConversation,
         #endif
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship100To129RepeatConversation,
@@ -12545,9 +12545,9 @@ script_symbols
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship220To249RepeatConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship250OrMoreFirstConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSingleFriendship250OrMoreRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation_2,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnyNorthSideTownRepeatConversation,
             gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownMorningConversation,
             gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation,
@@ -12560,7 +12560,7 @@ script_symbols
         gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseMothersHillRepeatConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseInnFirstConversation,
         gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseInnRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseNorthSideTownRainyAfternoonOrForestConversation,
         #endif
         gText_NPCEvent_Karen_DialogueAndGiftResponses_NonRivalSpouseGotzHouseFirstConversation,
@@ -12717,9 +12717,9 @@ script_symbols
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship150To199RepeatConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship200OrMoreRepeatConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation,
-        #elif defined(REGION_US)
+        #elif defined(LANGUAGE_US)
             gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation_2,
         #endif
         gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation,
@@ -12729,13 +12729,13 @@ script_symbols
         gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnMediumFriendshipRepeatConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnHighFriendshipFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_PlayerMarriedOtherInnHighFriendshipRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Ann_DialogueAndGiftResponses_SharedInnFriendship0To129Greeting,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship0To99Greeting,
         #endif
         gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship0To99RepeatConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship100To129Greeting,
         #endif
         gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFriendship100To129RepeatConversation,
@@ -12753,13 +12753,13 @@ script_symbols
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnBackRoomRepeatConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoomFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoomRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2,
             gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation_2,
         #endif
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularFirstConversation,
         gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation,
             gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation_2,
         #endif
@@ -12842,7 +12842,7 @@ script_symbols
         gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation,
         gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyHighFriendshipConversation,
         gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyFirstConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversation,
         #endif
         gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyHighFriendshipConversation,
@@ -13019,13 +13019,13 @@ script_symbols
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponsePart1,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponsePart2,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponsePart3,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryOrCosmeticGiftResponse,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse,
         #endif
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Won_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse,
         #endif
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponsePart1,
@@ -13058,9 +13058,9 @@ script_symbols
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartFirstConversation,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartRepeatConversation,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningFirstConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSharedFarmhouseGreenHeartMorningRepeatOrSouthSideTownAboveGreenBelowYellowHeartFirstConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation,
         #endif
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation,
@@ -13103,9 +13103,9 @@ script_symbols
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAfterChildbirthRepeatConversation,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSharedMineralBeachOrSouthSideTownAtOrBelowGreenHeartFirstConversation,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAtOrBelowGreenHeartRepeatConversation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartSharedFirstOrRepeatConversation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartFirstConversation,
             gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseMineralBeachAboveGreenBelowYellowHeartRepeatConversation,
         #endif
@@ -13120,7 +13120,7 @@ script_symbols
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAfterChildbirthFirstConversation,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAfterChildbirthRepeatConversation,
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAtOrBelowGreenHeartRepeatConversation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAboveGreenBelowYellowHeartFirstConversation,
         #endif
         gText_NPCEvent_Won_DialogueAndGiftResponses_PlayerSpouseSouthSideTownAboveGreenBelowYellowHeartRepeatConversation,
@@ -13683,9 +13683,9 @@ script_symbols
         gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Kai_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse,
             gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse,
         #endif
@@ -13693,10 +13693,10 @@ script_symbols
         gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse,
             gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse,
-        #elif defined(REGION_US)
+        #elif defined(LANGUAGE_US)
             gText_NPCEvent_Kai_DialogueAndGiftResponses_AnyMarriageStateFavorableAnimalResponse,
         #endif
         gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse,
@@ -13768,9 +13768,9 @@ script_symbols
         gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionFirstConversationDiscussesPopurisJealousy,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionRepeatConversationComplainsAboutDrunkenRick,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedProposalPeriodOrInn2FRedHeartFirstConversationGreeting,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Kai_DialogueAndGiftResponses_ProposalPeriodFirstConversationGreeting,
         #endif
         gText_NPCEvent_Kai_DialogueAndGiftResponses_SharedProposalPeriodRepeatConversationDiscussesWedding,
@@ -13786,7 +13786,7 @@ script_symbols
         gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FYellowHeartRepeatConversationPraisesPlayersStrength,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FOrangeHeartFirstConversationAsksAboutFarm,
         gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FOrangeHeartRepeatConversationInspiredByPlayersWork,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FRedHeartFirstConversationGreeting,
         #endif
         gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FRedHeartRepeatConversationChecksOnPlayer,
@@ -13875,7 +13875,7 @@ script_symbols
         gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_LikedOrNeutralGiftResponse,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse,
         #endif
         gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse,
@@ -13892,7 +13892,7 @@ script_symbols
         gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Gray_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse,
         #endif
         gText_NPCEvent_Gray_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse,
@@ -14007,7 +14007,7 @@ script_symbols
         gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithAfterMaryMarriageAndPlayerSingleRepeatConversationPlansJewelryForMary,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithAfterPlayerMarriesAnotherCandidateFirstConversationGreeting,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithAfterPlayerMarriesAnotherCandidateRepeatConversationAsksAboutWork,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithSingleBlackHeartFirstConversationGreeting,
         #endif
         gText_NPCEvent_Gray_DialogueAndGiftResponses_BlacksmithSingleBlackHeartRepeatConversationAdmiresPlayersWork,
@@ -14026,7 +14026,7 @@ script_symbols
         gText_NPCEvent_Gray_DialogueAndGiftResponses_LibrarySpouseFirstConversationWelcomesPlayerToRead,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_LibrarySpouseRepeatConversationOffersBookRecommendations,
         gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryMarriedToMaryFirstConversationDiscussesBasilsStories,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_NPCEvent_Gray_DialogueAndGiftResponses_MarriedToMaryLibraryRepeatBlacksmithCommitment,
         #endif
         gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryBeforeMaryMarriageFirstConversationEnjoysBooks,
@@ -14124,7 +14124,7 @@ script_symbols
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestWorkFirstConversationSearchesForLumberTrees,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestWorkRepeatConversationWarnsAgainstOverwork,
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownMayorVisitHoursGoingToMayorHouse,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork_2,
         #endif
         gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshipFirstConversationExplainsSaturdayVisits,
@@ -14194,9 +14194,9 @@ script_symbols
         gText_NPCEvent_Barley_DialogueAndGiftResponses_HatedGiftResponse,
         gText_NPCEvent_Barley_DialogueAndGiftResponses_FavorableAnimalResponse,
         gText_NPCEvent_Barley_DialogueAndGiftResponses_UnfavorableAnimalResponse,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryOrCosmeticGiftResponse,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryGiftResponse,
             gText_NPCEvent_Barley_DialogueAndGiftResponses_CosmeticGiftResponse,
         #endif
@@ -14241,7 +14241,7 @@ script_symbols
         gText_DebugEvent_BachelorFriendshipEditor_RunDebugEvent1,
         gText_DebugEvent_BachelorFriendshipEditor_RunDebugEvent2,
         gText_DebugEvent_BachelorFriendshipEditor_Exit,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_DebugEvent_BachelorFriendshipEditor_StandardBachelorListPrompt,
         #endif
         gText_DebugEvent_BachelorFriendshipEditor_Kai,
@@ -14258,7 +14258,7 @@ script_symbols
         gText_DebugEvent_BachelorFriendshipEditor_DoctorLoveValueDisplay,
         gText_DebugEvent_BachelorFriendshipEditor_RickLoveValueDisplay,
         gText_DebugEvent_BachelorFriendshipEditor_GrayLoveValueDisplay,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_DebugEvent_BachelorFriendshipEditor_SpecialBachelorListPrompt,
         #endif
         gText_DebugEvent_BachelorFriendshipEditor_Kappa,
@@ -14640,13 +14640,13 @@ script_symbols
         gText_TV_F314MGrandPrix_Race11_PreviewPart02,
         gText_TV_F314MGrandPrix_Race11_ResultsPart01,
         gText_TV_F314MGrandPrix_Race11_ResultsPart02,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_F314MGrandPrix_Race12_PreviewPart01,
             gText_TV_F314MGrandPrix_Race12_PreviewPart02,
         #endif
         gText_TV_F314MGrandPrix_Race12_ResultsPart01,
         gText_TV_F314MGrandPrix_Race12_ResultsPart02,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_F314MGrandPrix_Race13_PreviewPart01,
         #endif
         gText_TV_F314MGrandPrix_Race13_PreviewPart02,
@@ -14655,7 +14655,7 @@ script_symbols
         gText_TV_F314MGrandPrix_Race14_PreviewPart01,
         gText_TV_F314MGrandPrix_Race14_ResultsPart01,
         gText_TV_F314MGrandPrix_Race14_ResultsPart02,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_F314MGrandPrix_Race15_PreviewPart01,
         #endif
         gText_TV_F314MGrandPrix_Race15_ResultsPart01,
@@ -14673,7 +14673,7 @@ script_symbols
         gText_TV_F314MGrandPrix_Race19_PreviewPart01,
         gText_TV_F314MGrandPrix_Race19_ResultsPart01,
         gText_TV_F314MGrandPrix_Race19_ResultsPart02,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_F314MGrandPrix_Race20_PreviewPart01,
         #endif
         gText_TV_F314MGrandPrix_Race20_PreviewPart02,
@@ -14682,13 +14682,13 @@ script_symbols
         gText_TV_F314MGrandPrix_Race21_PreviewPart01,
         gText_TV_F314MGrandPrix_Race21_ResultsPart01,
         gText_TV_F314MGrandPrix_Race21_ResultsPart02,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_F314MGrandPrix_Race22_PreviewPart01,
         #endif
         gText_TV_F314MGrandPrix_Race22_PreviewPart02,
         gText_TV_F314MGrandPrix_Race22_ResultsPart01,
         gText_TV_F314MGrandPrix_Race22_ResultsPart02,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_TV_F314MGrandPrix_Race23_PreviewPart01,
         #endif
         gText_TV_F314MGrandPrix_Race23_PreviewPart02,
@@ -14706,7 +14706,7 @@ script_symbols
         gText_TV_F314MGrandPrix_Race27_PreviewPart02,
         gText_TV_F314MGrandPrix_Race27_ResultsPart01,
         gText_TV_F314MGrandPrix_Race27_ResultsPart02,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_F314MGrandPrix_Race28_PreviewPart01,
         #endif
         gText_TV_F314MGrandPrix_Race28_PreviewPart02,
@@ -14715,7 +14715,7 @@ script_symbols
         gText_TV_F314MGrandPrix_Race29_ResultsPart01,
         gText_TV_F314MGrandPrix_Race29_ResultsPart02,
         gText_TV_F314MGrandPrix_Race30_PreviewPart01,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_F314MGrandPrix_Race30_PreviewPart02,
         #endif
         gText_TV_F314MGrandPrix_Race30_ResultsPart01,
@@ -14728,7 +14728,7 @@ script_symbols
         script_local_type(var_2, HarvestGoddessGameRoundResult),
         gText_TV_HarvestGoddessRockPaperScissors_UnavailableIntroduction,
         gText_TV_HarvestGoddessRockPaperScissors_Instructions,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown,
         #endif
         gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown,
@@ -14768,7 +14768,7 @@ script_symbols
         gText_TV_HarvestGoddessNumberGuessing_InitialOrSharedComparisonPrompt,
         gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher,
         gText_TV_HarvestGoddessNumberGuessing_ChoiceLower,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_TV_HarvestGoddessNumberGuessing_SubsequentComparisonPrompt,
         #endif
         gText_TV_HarvestGoddessNumberGuessing_NextNumberDisplay,
@@ -14783,7 +14783,7 @@ script_symbols
         gText_TV_HarvestGoddessNumberGuessing_WinningStreakAnnouncement,
         gText_TV_HarvestGoddessNumberGuessing_RewardGranted,
         gText_TV_HarvestGoddessNumberGuessing_RewardPostponedInventoryFull,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_TV_HarvestGoddessNumberGuessing_SessionEndedAfterReward,
         #endif
     },
@@ -15267,7 +15267,7 @@ script_symbols
         gText_TV_MineralTownFriends_Shared_BirthdayDay3,
         gText_TV_MineralTownFriends_Popuri_ProfileHeader,
         gText_TV_MineralTownFriends_Popuri_FamilySibling,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MineralTownFriends_FamilyMotherLillia_2,
             gText_TV_MineralTownFriends_FamilyFatherRod_2,
         #endif
@@ -15305,24 +15305,24 @@ script_symbols
         gText_TV_MineralTownFriends_Staid_NextEpisodePreview,
         gText_TV_MineralTownFriends_Nappy_ProfileHeader,
         gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_TV_MineralTownFriends_Nappy_HarvestSpriteFamilyOverview,
         #endif
         gText_TV_MineralTownFriends_Nappy_NextEpisodePreview,
         gText_TV_MineralTownFriends_Bold_ProfileHeader,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_2,
         #endif
         gText_TV_MineralTownFriends_Bold_HarvestSpriteFamilyOverview,
         gText_TV_MineralTownFriends_Bold_NextEpisodePreview,
         gText_TV_MineralTownFriends_Chef_ProfileHeader,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid_2,
         #endif
         gText_TV_MineralTownFriends_Chef_HarvestSpriteFamilyOverview,
         gText_TV_MineralTownFriends_Chef_NextEpisodePreview,
         gText_TV_MineralTownFriends_Aqua_ProfileHeader,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_3,
         #endif
         gText_TV_MineralTownFriends_Aqua_HarvestSpriteFamilyOverview,
@@ -15369,7 +15369,7 @@ script_symbols
         gText_TV_MineralTownFriends_Karen_NextEpisodePreview,
         gText_TV_MineralTownFriends_Sasha_ProfileHeader,
         gText_TV_MineralTownFriends_Sasha_FamilyHusband,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MineralTownFriends_FamilyDaughterKaren_2,
         #endif
         gText_TV_MineralTownFriends_Sasha_FamilyAndBiography,
@@ -15398,7 +15398,7 @@ script_symbols
         gText_TV_MineralTownFriends_Mary_NextEpisodePreview,
         gText_TV_MineralTownFriends_Anna_ProfileHeader,
         gText_TV_MineralTownFriends_Anna_BiographyPart01,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MineralTownFriends_FamilyDaughterMary_2,
         #endif
         gText_TV_MineralTownFriends_Anna_BiographyPart02,
@@ -15423,7 +15423,7 @@ script_symbols
         gText_TV_MineralTownFriends_Duke_NextEpisodePreview,
         gText_TV_MineralTownFriends_Manna_ProfileHeader,
         gText_TV_MineralTownFriends_Manna_BiographyPart01,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_MineralTownFriends_FamilyDaughterAja_2,
         #endif
         gText_TV_MineralTownFriends_Manna_BiographyPart03,
@@ -15432,7 +15432,7 @@ script_symbols
         gText_TV_MineralTownFriends_Carter_BiographyPart01,
         gText_TV_MineralTownFriends_Carter_NextEpisodePreview,
         gText_TV_MineralTownFriends_Shared_BirthdayDay22,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_TV_MineralTownFriends_Kai_ProfileHeaderMarried,
         #endif
         gText_TV_MineralTownFriends_Kai_ProfileHeaderDefault,
@@ -15459,7 +15459,7 @@ script_symbols
         gText_TV_MineralTownFriends_Barley_FamilyDaughter,
         gText_TV_MineralTownFriends_Barley_BiographyPart01,
         gText_TV_MineralTownFriends_Barley_NextEpisodePreview,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_TV_MineralTownFriends_SeriesLoop_Opening,
         #endif
         gText_TV_MineralTownFriends_SeriesLoop_NextCycleTeaser,
@@ -15707,13 +15707,13 @@ script_symbols
         gText_TV_WeatherChannelForecast_NoSignalTyphoon,
         gText_TV_WeatherChannelForecast_SummerToFallClear,
         gText_TV_WeatherChannelForecast_SummerToFallRain,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_WeatherChannelForecast_SpringToSummerRain_2,
             gText_TV_WeatherChannelForecast_SpringToSummerTyphoon_2,
         #endif
         gText_TV_WeatherChannelForecast_FallToWinterClear,
         gText_TV_WeatherChannelForecast_NoSignalRain,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_WeatherChannelForecast_NoSignalTyphoon_2,
         #endif
         gText_TV_WeatherChannelForecast_WinterSnow,
@@ -15733,17 +15733,17 @@ script_symbols
         gText_TV_EntertainmentChannelWeatherForecast_NoSignalTyphoon,
         gText_TV_EntertainmentChannelWeatherForecast_SummerToFallClear,
         gText_TV_EntertainmentChannelWeatherForecast_SummerToFallRain,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_TV_EntertainmentChannelWeatherForecast_SummerTyphoon,
         #endif
         gText_TV_EntertainmentChannelWeatherForecast_FallToWinterClear,
         gText_TV_EntertainmentChannelWeatherForecast_NoSignalRain,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_EntertainmentChannelWeatherForecast_NoSignalTyphoon_2,
         #endif
         gText_TV_EntertainmentChannelWeatherForecast_WinterSnow,
         gText_TV_EntertainmentChannelWeatherForecast_WinterSnowstorm,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_TV_EntertainmentChannelWeatherForecast_SpringRain_2,
             gText_TV_EntertainmentChannelWeatherForecast_WinterSnow_2,
             gText_TV_EntertainmentChannelWeatherForecast_WinterSnowstorm_2,
@@ -15787,7 +15787,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_4,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_3,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_2,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_1,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question001_Answer_7,
@@ -15801,7 +15801,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_Pretty,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_Powerful,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_Plus,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question002_Answer_PhoenixWithTrailingCharacter,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Prompt,
@@ -15815,7 +15815,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_About3Percent,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_100Percent,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_About12Percent,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question003_Answer_About90PercentJapaneseResidue,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question004_Prompt,
@@ -15832,15 +15832,15 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Summer12th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Spring15th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Winter10th,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall1stTypoMissingT,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question005_Answer_Fall25th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_CrucianCarp,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_EmptyText,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_RainbowTrout,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question006_Answer_Sardine,
@@ -15868,7 +15868,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Spring18th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall18th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer24th,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Summer7th,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question009_Answer_Fall21stDoubleSpaced,
         #endif
@@ -15880,7 +15880,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_13Episodes,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question010_Answer_49Episodes,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question011_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question011_Answer_1,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question011_Answer_0,
@@ -15908,7 +15908,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall9th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Fall14th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Summer10th,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question015_Answer_Winter28thTypoAs28tj,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question016_Prompt,
@@ -15928,7 +15928,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer25th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Summer18th,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question019_Answer_Fall21stTypoAs21th,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question020_Prompt,
@@ -15944,10 +15944,10 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_975Squares,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1242Squares,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1042Squares,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102Squares,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102SquaresWithoutSeparator,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question021_Answer_1102Squares,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question022_Prompt,
@@ -15987,7 +15987,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Fall12th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question029_Answer_Spring3rd,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_20Episodes,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question030_Answer_13Episodes,
         #endif
@@ -16017,12 +16017,12 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question035_Answer_Spring20th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question035_Answer_Spring16th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Prompt,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_RainbowTrout,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_FatMinnow,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_BlackBass,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question036_Answer_CrucianCarpTypoAsCrucialCarp,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question037_Prompt,
@@ -16033,7 +16033,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question038_Answer_4G,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question038_Answer_5G,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question038_Answer_0G,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question038_Answer_4GJapaneseResidue,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question039_Prompt,
@@ -16044,11 +16044,11 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_36Episodes,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38EpisodesWithTrailingSpace,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_40Episodes,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_30Episodes,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_32Episodes,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question040_Answer_38Episodes,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question041_Prompt,
@@ -16099,7 +16099,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question052_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question052_Answer_30,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question052_Answer_5,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question052_Answer_10,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question052_Answer_15,
         #endif
@@ -16136,7 +16136,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question060_Answer_33,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question060_Answer_36,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question061_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question061_Answer_18,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question061_Answer_20,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question061_Answer_10,
@@ -16172,14 +16172,14 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall6th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall7th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall8th,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question069_Answer_Fall9th,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_47Episodes,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_50Episodes,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_35Episodes,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_38Episodes,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question070_Answer_41Episodes,
@@ -16193,7 +16193,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question071_Answer_MythicStone,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question072_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question073_Prompt,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question073_Answer_0,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question074_Prompt,
@@ -16215,18 +16215,18 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question079_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question079_Answer_Spring9th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_25,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_26,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_27,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_28,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_29,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question080_Answer_30,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question081_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question081_Answer_15,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question081_Answer_21,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question081_Answer_24,
@@ -16275,9 +16275,9 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question090_Answer_Science,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question090_Answer_Chemistry,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Prompt,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Answer_18,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Answer_22,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Answer_23,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question091_Answer_Count18,
@@ -16326,7 +16326,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question100_Answer_FoiledWithExclamation,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question100_Answer_TheToughGetGoing,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question100_Answer_BackToSchool,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question100_Answer_Foiled,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question101_Prompt,
@@ -16358,13 +16358,13 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question110_Answer_Dec23rd,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question110_Answer_Dec24th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question111_Prompt,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question111_Answer_Mountain,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question111_Answer_Karen,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question111_Answer_Apple,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question112_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question112_Answer_100,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question112_Answer_75,
@@ -16374,7 +16374,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question112_Answer_95,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question113_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question114_Prompt,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question114_Answer_YouCantSellIt,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question114_Answer_1G,
@@ -16386,7 +16386,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question116_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question116_Answer_Coelacanth,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question116_Answer_PirateFortune,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question116_Answer_AnglerFish,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question117_Prompt,
@@ -16395,7 +16395,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer1st,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer2nd,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer4th,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question119_Answer_Summer3rd,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question120_Prompt,
@@ -16444,13 +16444,13 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question130_Answer_South,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question130_Answer_West,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_4,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_6,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_8,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_None,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question131_Answer_2,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question132_Prompt,
@@ -16471,7 +16471,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question139_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question139_Answer_Spring10th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Answer_25,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Answer_61,
@@ -16480,7 +16480,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Answer_70,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question140_Answer_12Cards,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question141_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question141_Answer_4,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question141_Answer_5,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question141_Answer_0,
@@ -16550,11 +16550,11 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_40cm,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_45cm,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_50cm,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_55cm,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_60cm,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question166_Answer_35cm,
@@ -16577,11 +16577,11 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question171_Answer_Seasonings,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question172_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Prompt,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Answer_800G,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Answer_2800G,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question173_Answer_500G,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question174_Prompt,
@@ -16615,7 +16615,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question182_Answer_55,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question182_Answer_60,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question182_Answer_65,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question182_Answer_70,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question182_Answer_75,
@@ -16626,7 +16626,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question185_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question185_Answer_Spring24th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question186_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question186_Answer_70cm,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question186_Answer_30cm,
@@ -16675,7 +16675,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question199_Answer_800,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question199_Answer_850,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question200_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question200_Answer_2,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question200_Answer_3,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question200_Answer_4,
@@ -16691,7 +16691,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question205_Answer_Summer16th,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question206_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question207_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question208_Prompt,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Questions208And209_Prompt,
@@ -16711,7 +16711,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question211_Answer_200,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question212_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question213_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question213_Answer_42,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question213_Answer_35,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question213_Answer_30,
@@ -16723,7 +16723,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question215_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question216_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question217_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question217_Answer_4,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question217_Answer_10,
         #endif
@@ -16736,7 +16736,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question222_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question222_Answer_2500G,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question223_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question223_Answer_5G,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question224_Prompt,
@@ -16765,7 +16765,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question244_Prompt,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question244_Answer_700G,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question245_Prompt,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question245_Answer_2,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question245_Answer_3,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question245_Answer_7,
@@ -16777,7 +16777,7 @@ script_symbols
         gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus12,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus2,
         gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus4,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus6,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question247_Answer_Minus8,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question248_Prompt,
@@ -16791,7 +16791,7 @@ script_symbols
             gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_Princess,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question251_Answer_ParentsTypoMissingA,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Prompt,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusSix,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MinusEight,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question248_Prompt,
@@ -16807,7 +16807,7 @@ script_symbols
             gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Prompt,
         #endif
         gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_Secret,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_StarLilly,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_Sally,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question252_Answer_MissAnnie,
@@ -16832,7 +16832,7 @@ script_symbols
             gText_MinigameEvent_OneHundredQuestionQuiz_Message_WrongGameOver,
             gText_MinigameEvent_OneHundredQuestionQuiz_Message_CongratulationsYour,
             gText_MinigameEvent_OneHundredQuestionQuiz_Message_FarmingScoresGoneUp,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_StarLily,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_Sakura,
             gText_MinigameEvent_OneHundredQuestionQuiz_Question255_Answer_TeacherAyame,
@@ -17133,7 +17133,7 @@ script_symbols
         gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_KaiFindsPlayerSleeping,
         gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_KaiRucksackFull,
         gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_KaiLeavesGift,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_DoctorRustling,
         #endif
         gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_DoctorRucksackFull,
@@ -17144,7 +17144,7 @@ script_symbols
         gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonFindsPlayerSleeping,
         gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonRucksackFull,
         gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_WonLeavesGift,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetFindsPlayerSleeping,
         #endif
         gText_FestivalEvent_WinterThanksgiving_SpouseNighttimeGift_GourmetRucksackFull,
@@ -17540,13 +17540,13 @@ script_symbols
     // Script ID: 1210
     EventScript_1210_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack
     {
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_SharedPuppyAnnouncementOrAdultDogEntryInvitation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyFestivalAnnouncement,
         #endif
         gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyIneligibleExplanation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDogEntryInvitation,
         #endif
         gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceEnterDog,
@@ -17665,14 +17665,14 @@ script_symbols
     // Script ID: 1226
     EventScript_1226_FestivalEvent_ChickenFestival_EntryInvitation
     {
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailable,
             gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailableMarriedToRick,
             gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable,
             gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailableMarriedToRick,
             gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt,
             gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPromptMarriedToRick,
-        #elif defined(REGION_US)
+        #elif defined(LANGUAGE_US)
             gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailable,
             gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailableMarriedToRick,
             gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable,
@@ -17682,7 +17682,7 @@ script_symbols
         gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceDeclineEntry,
         gText_FestivalEvent_ChickenFestival_EntryInvitation_WillYouSelectWhichChickenYou,
         gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthy,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthyMarriedToRick,
         #endif
         gText_FestivalEvent_ChickenFestival_EntryInvitation_ItsFunToRootForOther,
@@ -17850,7 +17850,7 @@ script_symbols
     // Script ID: 1248
     EventScript_1248_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor
     {
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilkUsingNickname,
         #endif
         gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilk,
@@ -18436,7 +18436,7 @@ script_symbols
         gText_FestivalEvent_MoonViewing_WithSelectedPartner_ChoiceGoToBed,
         gText_FestivalEvent_MoonViewing_WithSelectedPartner_SelectedPartnerAcceptsInvitation,
         gText_FestivalEvent_MoonViewing_WithSelectedPartner_CliffAcceptsInvitation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_MoonViewing_WithSelectedPartner_KaiAcceptsInvitation,
             gText_FestivalEvent_MoonViewing_WithSelectedPartner_GrayAcceptsInvitation,
             gText_FestivalEvent_MoonViewing_WithSelectedPartner_DoctorAcceptsInvitation,
@@ -18612,7 +18612,7 @@ script_symbols
     {
         gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_IsItJustMeOrAre,
         gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_YoureGoingToEnterASheep,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_LookingForwardToPlayersSheepEntry,
         #endif
     },
@@ -18811,9 +18811,9 @@ script_symbols
     EventScript_1373_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration
     {
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickIntroductionWithWalkingChild,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForRickKaiAndCliff,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles,
         #endif
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInvitesFamilyToEat,
@@ -18822,16 +18822,16 @@ script_symbols
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KaiInvitesFamilyToEat,
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KaiIntroductionWithoutWalkingChild,
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffIntroductionWithWalkingChild,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffAndGrayInviteFamilyToEat,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffInvitesFamilyToEat,
         #endif
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffIntroductionWithoutWalkingChild,
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayIntroductionWithWalkingChild,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildCallsMamaForGrayDoctorWonAndGourmet,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayInvitesFamilyToEat,
         #endif
         gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayIntroductionWithoutWalkingChild,
@@ -19021,52 +19021,52 @@ script_symbols
     {
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_RickDinnerBeforeChildCanWalk,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KaiDinnerBeforeChildCanWalk,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffAndGrayDinnerBeforeChildCanWalk,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffDinnerBeforeChildCanWalk,
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GrayDinnerBeforeChildCanWalk,
         #endif
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_DoctorDinnerBeforeChildCanWalk,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KappaAnnouncesStarryNight,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonDinnerBeforeChildCanWalk,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerBeforeAndAfterChildCanWalk,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerBeforeChildCanWalk,
         #endif
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_RickDinnerWithWalkingChild,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KaiDinnerWithWalkingChild,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffGrayDoctorDinnerWithWalkingChild,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffDinnerWithWalkingChild,
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GrayDinnerWithWalkingChild,
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_DoctorDinnerWithWalkingChild,
         #endif
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonDinnerWithWalkingChild,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetDinnerWithWalkingChild,
         #endif
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_Mama,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_RickSummitInvitation,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KaiSummitInvitation,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedCliffAndGourmetSummitInvitation,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_CliffSummitInvitation,
         #endif
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GraySummitInvitation,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_DoctorSummitInvitation,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KappaSuggestsMountainSummit,
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonSummitInvitation,
-        #if defined(REGION_JP)
+        #if defined(LANGUAGE_JP)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetSummitInvitation,
         #endif
         gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_KappaRingGift,
-        #if defined(REGION_US)
+        #if defined(LANGUAGE_US)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_SharedWonGourmetAndStandardSpouseRingGift,
-        #elif defined(REGION_JP)
+        #elif defined(LANGUAGE_JP)
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_WonRingGift,
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_GourmetRingGift,
             gText_FestivalEvent_StarryNight_SpouseAndChildCelebration_StandardSpouseRingGift,

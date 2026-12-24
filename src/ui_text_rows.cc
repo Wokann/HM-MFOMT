@@ -33,7 +33,7 @@ bool UiTextTileCopyCommand::Run()
     return false;
 }
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 static u32 DrawSpriteGlyph(u32 first_tile, u32 columns, u32 column, u32 code)
 {
     UiTextTileBuffer<2> glyph;
@@ -86,7 +86,7 @@ bool UiTextRowOutput::Emit(u32 code)
 {
     u32 column = cursor_column;
     UiTextRow * row = rows[GetUiTextPhysicalRow(this, cursor_row)].Get();
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     FontGlyphTiles glyph;
     u32 advanced = DrawCharacterGlyph(&glyph, code);
     if (!advanced)

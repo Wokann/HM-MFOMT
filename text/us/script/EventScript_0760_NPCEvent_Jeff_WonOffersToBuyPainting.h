@@ -96,7 +96,7 @@ const char gText_NPCEvent_Jeff_WonOffersToBuyPainting_JeffExplainsPaintingsComeF
     "would be like selling a \r\n"
     "piece of my heart.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Jeff_WonOffersToBuyPainting_SilentReactionToJeffsConviction[] =
     "...{Press}";
 #endif

@@ -161,7 +161,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_RequestHelpChoice[] =
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_PlayMinigameChoice[] =
     "Play";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NoRequestChoice[] =
     "Nothing";
 #else
@@ -188,7 +188,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingTaskChoice[] =
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareTaskChoice[] =
     "Animals";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_ExitTaskSelectionChoice[] =
     "Nothing";
 #endif
@@ -233,7 +233,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week[
     "Okay. I'll harvest your\r\n"
     "crops for 1 week.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareDurationPrompt[] =
     "For how long?{Press}";
 #endif
@@ -326,7 +326,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingExperience151Pl
     "Leave the harvesting to\r\n"
     "me! I'm an expert now.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringOrAnimalCareExperience51To100Improving[] =
     "I think I'm getting the\r\n"
     "hang of it.{Press}";

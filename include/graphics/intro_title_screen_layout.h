@@ -42,9 +42,9 @@ enum {
 
 // The publisher line belongs to the cartridge, independently of the menu language.
 enum {
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     TITLE_COPYRIGHT_SPRITES = 6,
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
     TITLE_COPYRIGHT_SPRITES = 8,
 #endif
 };

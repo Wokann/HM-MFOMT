@@ -4,7 +4,20 @@
 
 ## 启用方法
 
-在 [include/config.h](include/config.h) 中取消 `//#define BUGFIX` 的注释，执行 `make jp` 或 `make us`。恢复默认构建时重新注释该行，并关闭其他可选开关。[Makefile](Makefile) 会将配置传给 fomtscript，脚本、文本和原生代码使用同一设置。仅默认构建应与各自原版 ROM 逐字节一致。
+保持 [include/config.h](include/config.h) 的默认设置，在仓库根目录运行以下命令。
+
+| 命令 | 输出文件 | 用途 |
+| --- | --- | --- |
+| `make -j4` | `mfomt_jp.gba` | 默认日版 |
+| `make -j4 us` | `mfomt_us.gba` | 美版原版 |
+| `make -j4 us BUGFIX=1` | `mfomt_us_bugfix.gba` | 美版仅启用修复 |
+| `make -j4 us I18N=1` | `mfomt_us_i18n.gba` | 美版同时启用地区统一和修复 |
+| `make -j4 us_jp` | `mfomt_us_jp.gba` | 美版基底，日语显示 |
+| `make -j4 jp_us` | `mfomt_jp_us.gba` | 日版基底，英语显示 |
+
+女孩版提供 `jp` 和 `us`。组合目标按 `<基底>_<语言>` 书写，自动开启 `I18N` 和 `BUGFIX`。
+`make us I18N=1` 和 `make I18N=1 us` 等效。[Makefile](Makefile) 将相同的开关传给 fomtscript。
+仅原版使用 `make compare_jp` 或 `make compare_us` 校验。
 
 ## 脚本读取与矿场
 
@@ -35,6 +48,7 @@ US 的[角色表与生日查询](src/npc_collection.cc)不配套。查询会对�
 
 | 地区 | 位置 | 原版问题与修复 |
 | --- | --- | --- |
+| US | [木匠商店](src/scene_carpenter_shop.cc)和[别墅报价](text/us/scene_carpenter_shop_1.cc) | 镇上别墅的原版报价和扣款均为 1 亿 G。启用 `BUGFIX` 后沿用女孩版 JP 的 1,000 万 G，报价、余额检查和扣款同步调整。两版仍需 999 木材。 |
 | US | [食物表](src/item.cc)和[物品说明](text/us/item_2.cc) | 0x89 的炒荞麦面误用普通炒面的名称和说明。为它使用独立条目，按实际料理更正混合饮料、烤苹果和串团子的说明，并修正菠萝拼写。 |
 | US | [钓鱼纪录](src/fishing_results_data.cc) | 银鲫误用另一种鱼的名称。按对应鱼种独立显示银鲫。 |
 | US | [背包](src/game_menu.cc)、[养鸡场](src/scene_poultry_farm_shop.cc)和[牛羊牧场](src/scene_yodel_ranch_shop.cc) | 篮中只有一件物品、动物只有一岁时仍用复数。按数量选择单复数，补齐年龄数字与单位之间的空格。 |

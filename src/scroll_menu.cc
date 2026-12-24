@@ -44,7 +44,7 @@ ScrollMenu::ScrollMenu(u8 select_exit)
 
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < 10; ++index) {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         glyph.Clear();
 #endif
         glyph.DrawCharacter(0, 0, gScrollMenuDigitGlyphs[index]);
@@ -225,12 +225,12 @@ ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, GameStateSaveImage const * sa
 {
     title.Clear();
     u32 length = strlen(text);
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     u32 const margin = length < title.TileWidth ? (title.TileWidth - length) / 2 : 0;
     title.DrawString(margin * 8, 0, text);
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     title.DrawString((22 - length) * 4, 0, text);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     if ((length & 1) == 0)
         title.DrawString((22 - length) * 4, 0, text);
     else

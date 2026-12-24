@@ -10,7 +10,7 @@ const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_HeyNickNameW
     "Hey, {PlayerNickname}.\r\n"
     "Where are you going?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_CliffRickOrGrayAsksWhereYouAreGoing[] =
     "Hey, {PlayerNickname}.\r\n"
     "Where are you going?{Press}";
@@ -24,7 +24,7 @@ const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_KappaAsksWhe
     "...Where do you go?\r\n"
     "{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_WonAsksWhereYouAreGoing[] =
     "Hey, {PlayerNickname}.\r\n"
     "Where are you going?{Press}";

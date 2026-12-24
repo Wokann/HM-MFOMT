@@ -8,7 +8,7 @@ const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_BirthdayGiftResponse[
     "Thank you very much.\r\n"
     "{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Gourmet_DialogueAndGiftResponses_FavoriteGiftResponse[] =
     "Looks delicious.\r\n"
     "Thank you very much.\r\n"

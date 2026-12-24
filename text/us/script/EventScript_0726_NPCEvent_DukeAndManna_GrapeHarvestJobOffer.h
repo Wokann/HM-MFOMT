@@ -13,7 +13,7 @@ const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_YouCantWorkWithSomet
     "something in your hand, \r\n"
     "you know!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_DukeAndManna_GrapeHarvestJobOffer_MannaWorkEncouragement[] =
     "Do a good job, now!{Press}";
 

@@ -14,4 +14,9 @@ SceneTransitionOwner CalendarScene::Run()
 }
 
 // Preserve the original calendar-theme trailer after this scene's allocation.
-#include FOMT_TEXT_INCLUDE(scene_calendar.cc)
+char const gText_Calendar_FallbackNone[] =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif

@@ -39,7 +39,7 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_CautionLeavingRing[] =
     "土俵から出てしまうことがある\r\n"
     "ので気をつけて。{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[] =
     "もう１度聞く";
 #endif

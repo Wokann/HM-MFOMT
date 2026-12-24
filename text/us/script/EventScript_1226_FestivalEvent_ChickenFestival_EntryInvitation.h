@@ -16,7 +16,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailab
     "but it seems you don't have\r\n"
     "an eligible Chicken. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable[] =
     "The Chicken Festival is \r\n"
     "tomorrow in Rose Square.{Press}\p"
@@ -82,7 +82,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExis
     "but it looks like none of \r\n"
     "your Chickens is eligible. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthyMarriedToRick[] =
     "The Chicken Festival is \r\n"
     "tomorrow in Rose Square.{Press}\p"

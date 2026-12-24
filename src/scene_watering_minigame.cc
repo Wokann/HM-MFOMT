@@ -20,7 +20,7 @@
 #include "hardware_context.hh"
 #include "thumb_register_scope.h"
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
 #endif
 
@@ -1205,7 +1205,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
 
 extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core)
 {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     char digits[3 * MENU_DIGIT_WIDTH + 1];
     char buffer[sizeof(gText_HarvestSpriteMiniGame_Watering_ScorePrefix) - 1
         + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix)];
@@ -1237,10 +1237,10 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         AlignedChar const * const control = prefix;
         memcpy(text, control, WATERING_TARGET_PREFIX_BYTES);
         memcpy(text, control, WATERING_TARGET_PREFIX_BYTES);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         strcat(buffer, digits);
         strcat(buffer, suffix);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         strcat(buffer, suffix);
         strcat(buffer, digits);
 #endif
@@ -2167,7 +2167,7 @@ HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder = 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
 #endif
 

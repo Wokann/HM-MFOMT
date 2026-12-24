@@ -35,7 +35,7 @@ const char gText_FestivalEvent_MoonViewing_WithSelectedPartner_SelectedPartnerAc
 const char gText_FestivalEvent_MoonViewing_WithSelectedPartner_CliffAcceptsInvitation[] =
     "Alright, let's enjoy it.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_MoonViewing_WithSelectedPartner_KaiAcceptsInvitation[] =
     "Okay, let's enjoy it.{Press}";
 

@@ -5,7 +5,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_RickInt
     "{ChildName}, {PlayerNickname}.\r\n"
     "What do you think?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles[] =
     "Mama.{Press}";
 #else
@@ -44,7 +44,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffIn
     "Festival. I made sweets\r\n"
     "for you two.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_CliffInvitesFamilyToEat[] =
     "Dig in.{Press}";
 #else
@@ -64,7 +64,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayInt
     "you two. I hope you like\r\n"
     "it.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_GrayInvitesFamilyToEat[] =
     "Dig in.{Press}";
 #else

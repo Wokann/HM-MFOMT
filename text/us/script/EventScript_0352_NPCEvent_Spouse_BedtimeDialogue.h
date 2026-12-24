@@ -18,7 +18,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_WillYouLetMeGoTo[] =
     "Will you let me go to\r\n"
     "bed now?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_WonBelow30000_FirstConversation[] =
     "I'm going to bed now.{Press}";
 #else
@@ -62,7 +62,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_PhewImTiredLetsGoTo[] =
     "Phew, I'm tired.\r\n"
     "Let's go to bed.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Cliff30000To39999_FirstConversation[] =
     "I'm going to bed now.{Press}";
 #endif
@@ -113,7 +113,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameAreYouGoingToBed[] =
     "going to bed? You need\r\n"
     "your beauty sleep.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Kai40000To49999_FirstConversation[] =
     "Good night, {PlayerNickname}.\r\n"
     "Sweet dreams.{Press}";
@@ -135,7 +135,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedGoodNight[] =
     "I'm going to bed.\r\n"
     "Good night.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Won40000To59999_FirstConversation[] =
     "Good night, {PlayerNickname}.\r\n"
     "{Press}";
@@ -161,7 +161,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_IFeelGoodAfterWorkingHard[] =
     "I feel good after\r\n"
     "working hard.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Gray40000To49999_RepeatConversation[] =
     "I'm going to bed now.{Press}";
 #endif
@@ -178,7 +178,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_WeCanTalkTomorrowImToo[] =
     "We can talk tomorrow.\r\n"
     "I'm too sleepy now.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickAndDoctor50000To59999_GrayAtLeast60000_FirstConversation[] =
     "Good night, {PlayerNickname}.\r\n"
     "I love you.{Press}";
@@ -197,7 +197,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightILoveYouSweet[] =
     "I love you.\r\n"
     "Sweet dreams, {PlayerNickname}.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Gray50000To59999_FirstConversation[] =
     "Good night, {PlayerNickname}.\r\n"
     "I love you.{Press}";
@@ -243,7 +243,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightSweetDreamsNickNameI[]
     "{PlayerNickname}\r\n"
     "I love you. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_KaiAtLeast60000_FirstConversation[] =
     "Good night, {PlayerNickname}.\r\n"
     "Sleep tight.{Press}";

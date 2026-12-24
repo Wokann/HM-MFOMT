@@ -386,10 +386,10 @@ void WonShopSceneCore::Run()
                     }
                     if (quantity != 0) {
                         save->farm.farm_house.tool_chest.AddAmountOf(entry.item_id, quantity);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         char const * const full_delivery = gText_WonShop_Delivery_2;
                         char const * const partial_delivery = gText_WonShop_DeliveryMultiple_2;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         char const * const full_delivery = gText_WonShop_Delivery;
                         char const * const partial_delivery = gText_WonShop_DeliveryMultiple;
 #endif

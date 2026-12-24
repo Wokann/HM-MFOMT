@@ -100,17 +100,17 @@ void EventScript_1128_TV_WeatherChannelForecast(void)
                         break;
                     case WEATHER_RAIN:
                         SetTelevisionProgram(TELEVISION_PROGRAM_WEATHER_RAIN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_SpringToSummerRain);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_SpringToSummerRain_2);
 #endif
                         break;
                     case WEATHER_TYPHOON:
                         SetTelevisionProgram(TELEVISION_PROGRAM_WEATHER_TYPHOON);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_SpringToSummerTyphoon);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_SpringToSummerTyphoon_2);
 #endif
                         break;
@@ -140,9 +140,9 @@ void EventScript_1128_TV_WeatherChannelForecast(void)
                         break;
                     case WEATHER_TYPHOON:
                         SetTelevisionProgram(TELEVISION_PROGRAM_NO_SIGNAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_NoSignalTyphoon);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_NoSignalTyphoon_2);
 #endif
                         break;
@@ -170,9 +170,9 @@ void EventScript_1128_TV_WeatherChannelForecast(void)
                         break;
                     case WEATHER_TYPHOON:
                         SetTelevisionProgram(TELEVISION_PROGRAM_NO_SIGNAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_NoSignalTyphoon);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_NoSignalTyphoon_2);
 #endif
                         break;
@@ -202,9 +202,9 @@ void EventScript_1128_TV_WeatherChannelForecast(void)
                         break;
                     case WEATHER_TYPHOON:
                         SetTelevisionProgram(TELEVISION_PROGRAM_NO_SIGNAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_NoSignalTyphoon);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_NoSignalTyphoon_2);
 #endif
                         break;
@@ -232,9 +232,9 @@ void EventScript_1128_TV_WeatherChannelForecast(void)
                         break;
                     case WEATHER_TYPHOON:
                         SetTelevisionProgram(TELEVISION_PROGRAM_NO_SIGNAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_NoSignalTyphoon);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         var_0 = ShowTelevisionMessage(gText_TV_WeatherChannelForecast_NoSignalTyphoon_2);
 #endif
                         break;

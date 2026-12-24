@@ -32,7 +32,7 @@ char const gText_HorseRace_TicketPurchaseApproval[] =
     "Here you go.\r\n"
     "Best of luck to you!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_HorseRace_TicketPurchaseApproval_2[] =
     "\p"
     "Here you go.\r\n"

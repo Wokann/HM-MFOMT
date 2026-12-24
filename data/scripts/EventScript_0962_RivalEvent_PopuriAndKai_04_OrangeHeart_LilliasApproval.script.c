@@ -122,9 +122,9 @@ void EventScript_0962_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval(voi
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
     SetTalkNameplateCharacter(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     ShowTalkMessage(gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriReactsToLilliasMarriageCondition);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     ShowTalkMessage(gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriOrRickReactsToLilliasMarriageCondition);
 #endif
     CloseTalkWindow();
@@ -136,9 +136,9 @@ void EventScript_0962_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval(voi
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_RICK_BLUSHING);
     SetTalkNameplateCharacter(ENTITY_RICK);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     ShowTalkMessage(gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_RickReactsToLilliasMarriageCondition);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     ShowTalkMessage(gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriOrRickReactsToLilliasMarriageCondition);
 #endif
     CloseTalkWindow();

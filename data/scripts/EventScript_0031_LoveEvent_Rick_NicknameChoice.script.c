@@ -41,17 +41,17 @@ void EventScript_0031_LoveEvent_Rick_NicknameChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
             SetTalkNameplateCharacter(ENTITY_RICK);
             ShowTalkHeartIndicator(ENTITY_RICK);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_LoveEvent_Rick_Nickname_RickConfirmsChickyNickname);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_LoveEvent_Rick_Nickname_RickConfirmsSelectedNickname);
 #endif
             CloseTalkWindow();
             break;
         case CHOICE_OPTION_3:
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
             SetPlayerNicknameForSpouse(gText_LoveEvent_Rick_Nickname_ChoiceHoney);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             SetPlayerNicknameForSpouse(gText_LoveEvent_Rick_Nickname_HiddenJapaneseHoneyNicknameValue);
 #endif
             OpenTalkWindow();

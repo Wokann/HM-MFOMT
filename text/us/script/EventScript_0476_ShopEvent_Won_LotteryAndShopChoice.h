@@ -16,7 +16,7 @@ const char gText_ShopEvent_Won_LotteryAndShopChoice_OkayGoodLuckIfYouGet[] =
     "Wish you luck.{Press}\p"
     "Okay, here we go.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_ShopEvent_Won_LotteryAndShopChoice_KeepsRaffleTicketForLater[] =
     "Fine...\r\n"
     "Come back any time.{Press}";
@@ -66,7 +66,7 @@ const char gText_ShopEvent_Won_LotteryAndShopChoice_WonStartsAppleChallenge[] =
     "Okay...\r\n"
     "Are you ready?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_ShopEvent_Won_LotteryAndShopChoice_DeclinesAppleChallengeForNow[] =
     "Fine...\r\n"
     "Come back any time.{Press}";

@@ -44,7 +44,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftR
     "Oh, is it for me?\r\n"
     "Thanks.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
     "Hey, thanks.\r\n"
     "I appreciate it.{Press}";
@@ -77,7 +77,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftR
     "do with it?\r\n"
     "You're a strange one.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse[] =
     "Aren't you too old to do\r\n"
     "things like that?{Press}";
@@ -434,7 +434,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTra
     "me all the time when he\r\n"
     "goes out at night.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_ProposalPeriodFirstConversationGreeting[] =
     "Yo, {PlayerName}.\r\n"
     "What's up?{Press}";
@@ -506,7 +506,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FOrangeHeartRepeatCon
     "I feel I have to work hard\r\n"
     "too.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FRedHeartFirstConversationGreeting[] =
     "Yo, {PlayerName}.\r\n"
     "What's up?{Press}";
@@ -689,7 +689,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeKaiUnavailableFo
     "{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeProposalPeriodFirstConversationGreeting[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Yo, what's up?{Press}";
 #else
     "Hi, {PlayerName}.\r\n"

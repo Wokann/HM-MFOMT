@@ -53,9 +53,9 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
         if (var_5 == APPLE_SHUFFLE_POSITION_LEFT)
         {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameLeftOrCenter);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedSuperAppleNameAnyPosition);
 #endif
         }
@@ -63,17 +63,17 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         {
             if (var_6 == APPLE_SHUFFLE_POSITION_LEFT)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameLeftOrCenter);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedHyperAppleNameAnyPosition);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameLeftOrCenter);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedAngelAppleNameAnyPosition);
 #endif
             }
@@ -90,9 +90,9 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
         if (var_5 == APPLE_SHUFFLE_POSITION_CENTER)
         {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameLeftOrCenter);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedSuperAppleNameAnyPosition);
 #endif
         }
@@ -100,17 +100,17 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         {
             if (var_6 == APPLE_SHUFFLE_POSITION_CENTER)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameLeftOrCenter);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedHyperAppleNameAnyPosition);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameLeftOrCenter);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedAngelAppleNameAnyPosition);
 #endif
             }
@@ -127,9 +127,9 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
         if (var_5 == APPLE_SHUFFLE_POSITION_RIGHT)
         {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SuperAppleNameRight);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
             ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedSuperAppleNameAnyPosition);
 #endif
         }
@@ -137,17 +137,17 @@ void EventScript_0932_MinigameEvent_Won_AppleShuffle(void)
         {
             if (var_6 == APPLE_SHUFFLE_POSITION_RIGHT)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_HyperAppleNameRight);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedHyperAppleNameAnyPosition);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_AngelAppleNameRight);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                 ShowTalkMessage(gText_MinigameEvent_Won_AppleShuffle_SharedAngelAppleNameAnyPosition);
 #endif
             }

@@ -803,7 +803,7 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     // agbcp sizes its GCSE table before deleting these counter updates.
     // The larger JP title buffer shifts the resource handles by 0x100.
     // The extra 320 updates keep their spill slots in the original order.
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     INTRO_SCENE_REPEAT_8(INTRO_SCENE_REPEAT_8(++remaining; ++remaining; ++remaining; ++remaining; ++remaining;))
 #endif
     ++remaining, ++remaining, ++remaining, ++remaining;

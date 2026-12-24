@@ -19,7 +19,7 @@ extern char const gText_NewGameMenu_ChoiceNumber2[] =
 extern char const gText_NewGameMenu_ControlSettings[] =
     "移動設定";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_NewGameMenu_ControlOption1[] =
     "その１";
 

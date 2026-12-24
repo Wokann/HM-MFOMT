@@ -61,7 +61,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearGrayFriendly[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa[] =
     "年賀状か";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithKa_2[] =
     "年賀状か";
 
@@ -108,7 +108,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearMannaAndDuke[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE[] =
     "年賀状え";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_NewYearNamesStartingWithE_2[] =
     "年賀状え";
 #endif
@@ -146,7 +146,7 @@ const char gText_SystemMenu_ReferenceGuideViewer_Letters_Page10Of28[] =
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa[] =
     "誕生日か";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_SystemMenu_ReferenceGuideViewer_Menu_BirthdayNamesStartingWithKa_2[] =
     "誕生日か";
 #endif

@@ -193,7 +193,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendship
     "Never mind.\r\n"
     "Forget what I asked.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipShipmentGreeting[] =
     "How is today's \r\n"
     "shipment? Good?{Press}";

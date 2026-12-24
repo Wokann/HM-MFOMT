@@ -252,9 +252,9 @@ static inline void ResetRemodelRange(ShopScreenList<u32, 3> * list, u32 * first,
 
 void CarpenterShopSceneCore::Run()
 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     char const * const cancel_prompt = gText_Carpenter_AreYouSureNow;
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     char const * const cancel_prompt = gText_Carpenter_AreYouSureNow_2;
 #endif
     EnableHardwareForcedBlank(this);
@@ -809,9 +809,9 @@ CarpenterCatalogEntry const gCarpenterCatalog[CARPENTER_PRODUCT_COUNT] = {
     { gText_Carpenter_AddBathtub                 , 30000    , 580, Gotz::CONSTRUCTION_UPGRADE_FARMHOUSE      , gText_Carpenter_BathtubCost },
     { gText_Carpenter_ExpandChickenCoop          , 5000     , 420, Gotz::CONSTRUCTION_UPGRADE_COOP           , gText_Carpenter_ChickenCoopCost },
     { gText_Carpenter_ExpandBarn                 , 6800     , 500, Gotz::CONSTRUCTION_UPGRADE_BARN           , gText_Carpenter_BarnCost },
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(ROM_REGION_JP)
     { gText_Carpenter_BuildVacationHouse         , 10000000 , 999, Gotz::CONSTRUCTION_BUILD_TOWN_COTTAGE     , gText_Carpenter_VacationHouseCost },
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
     { gText_Carpenter_BuildVacationHouse         , 100000000, 999, Gotz::CONSTRUCTION_BUILD_TOWN_COTTAGE     , gText_Carpenter_VacationHouseCost },
 #endif
     { gText_Carpenter_RemodelWindow              , 0        , 0  , Gotz::CONSTRUCTION_NONE                   , gText_Carpenter_Rebuild },

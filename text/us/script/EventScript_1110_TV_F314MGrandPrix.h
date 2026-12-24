@@ -1460,7 +1460,7 @@ const char gText_TV_F314MGrandPrix_Race11_ResultsPart02[] =
     "\r\n"
     "And there you have it.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race12_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -1598,7 +1598,7 @@ const char gText_TV_F314MGrandPrix_Race12_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race13_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -1845,7 +1845,7 @@ const char gText_TV_F314MGrandPrix_Race14_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race15_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -2389,7 +2389,7 @@ const char gText_TV_F314MGrandPrix_Race19_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race20_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -2630,7 +2630,7 @@ const char gText_TV_F314MGrandPrix_Race21_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race22_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -3317,7 +3317,7 @@ const char gText_TV_F314MGrandPrix_Race27_ResultsPart02[] =
     "　　　　　　　　　　　　　　\r\n"
     "And there you have it.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race28_PreviewPart01[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"
@@ -3581,7 +3581,7 @@ const char gText_TV_F314MGrandPrix_Race30_PreviewPart01[] =
     "final match will be the day\r\n"
     "after tomorrow.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race30_PreviewPart02[] =
     "Racers in the F-3.14 MGP\r\n"
     "are as follows:\r\n"

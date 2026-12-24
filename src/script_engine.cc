@@ -7532,4 +7532,12 @@ EC Animal * GetScriptAnimal(ScriptEngine * engine, i32 kind, i32 index)
     return animal;
 }
 
-#include FOMT_TEXT_INCLUDE(script_engine.cc)
+char const gText_ScriptEngineUi_Error[] ALIGN(4) =
+    "Error";
+
+char const gText_ScriptEngineUi_FallbackNone[] ALIGN(4) =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif

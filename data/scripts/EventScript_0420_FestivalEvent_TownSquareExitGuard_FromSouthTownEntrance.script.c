@@ -114,9 +114,9 @@ void EventScript_0420_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                         OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearRiceCakeFestivalNotStartedExitWarning);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                         ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_Shared_RiceCakeNoodlesAndChickenFestivalNotStartedExitWarning);
 #endif
                         CloseTalkWindow();
@@ -129,9 +129,9 @@ void EventScript_0420_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                             ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_Shared_RiceCakeNoodlesAndChickenFestivalNotStartedExitWarning);
 #endif
                             CloseTalkWindow();
@@ -194,9 +194,9 @@ void EventScript_0420_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                         {
                                             ShowTalkHeartIndicator(ENTITY_RICK);
                                         }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_ChickenFestivalStillInProgressExitWarning);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_Shared_RiceCakeNoodlesAndChickenFestivalNotStartedExitWarning);
 #endif
                                         CloseTalkWindow();

@@ -15,7 +15,7 @@ char const gText_LivestockShop_StatusHealthy[] =
 char const gText_LivestockShop_StatusSpacer[] =
     "　";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_LivestockShop_AgeSingular[] =
     "才\r\n　　　　　　　　　";
 #endif
@@ -79,7 +79,7 @@ char const gText_LivestockShop_ComeAgain[] =
 char const gText_LivestockShop_PurchaseConfirmation[] =
     "おや、いいのかの？{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_LivestockShop_PricePromptPrefix[] =
     "";
 #endif

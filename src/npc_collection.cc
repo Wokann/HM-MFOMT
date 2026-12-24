@@ -11,7 +11,7 @@
 // Names and birthday records precede the implementation dependencies in ROM.
 #include FOMT_TEXT_INCLUDE(npc_collection.cc)
 
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(ROM_REGION_JP)
 CharacterNameEntry const gCharacterNameEntries[] = {
     { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ENTITY_PLAYER (empty NPC entry)
     { gText_CharacterName_Lillia        ,  { BIRTHDAY_LILLIA           }, { 0                                  } }, // ENTITY_LILLIA
@@ -57,7 +57,7 @@ CharacterNameEntry const gCharacterNameEntries[] = {
     { gText_CharacterName_Hoggy         ,  { BIRTHDAY_HOGGY            }, { 0                                  } }, // ENTITY_HOGGY
     { gText_CharacterName_Timid         ,  { BIRTHDAY_TIMID            }, { 0                                  } }, // ENTITY_TIMID
 };
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
 CharacterNameEntry const gCharacterNameEntries[] = {
     { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ENTITY_PLAYER (empty NPC entry)
     { gText_CharacterName_Lillia        ,  { BIRTHDAY_LILLIA           }, { 0                                  } }, // ENTITY_LILLIA

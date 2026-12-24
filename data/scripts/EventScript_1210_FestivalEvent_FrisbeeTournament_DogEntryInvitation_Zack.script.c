@@ -23,9 +23,9 @@ void EventScript_1210_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
         SetTalkNameplateCharacter(ENTITY_ZACK);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyFestivalAnnouncement);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_SharedPuppyAnnouncementOrAdultDogEntryInvitation);
 #endif
         SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
@@ -47,9 +47,9 @@ void EventScript_1210_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
         SetTalkNameplateCharacter(ENTITY_ZACK);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDogEntryInvitation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
         ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_SharedPuppyAnnouncementOrAdultDogEntryInvitation);
 #endif
         CloseTalkWindow();

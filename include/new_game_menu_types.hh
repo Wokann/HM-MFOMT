@@ -175,7 +175,7 @@ extern char const gCppRuntimeError_NewGameSave[];
 extern char const gText_NewGameMenu_Yes_2[];
 extern char const gText_NewGameMenu_No_2[];
 
-#if defined(REGION_US)
+#if defined(LANGUAGE_US)
 extern char const gText_NewGameMenu_ControlOption1[];
 extern char const gText_NewGameMenu_ControlOption2[];
 #endif

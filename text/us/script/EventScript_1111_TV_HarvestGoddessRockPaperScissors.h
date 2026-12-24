@@ -9,7 +9,7 @@ const char gText_TV_HarvestGoddessRockPaperScissors_Instructions[] =
     "Rock-Paper-Scissors show!\r\n"
     "Let's play, {PlayerName}.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown[] =
     "One...Two...Three!{Press}\r\n";
 #endif

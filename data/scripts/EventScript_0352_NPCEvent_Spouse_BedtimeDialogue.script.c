@@ -123,9 +123,9 @@ void EventScript_0352_NPCEvent_Spouse_BedtimeDialogue(void)
                             break;
                         case 29:
                             SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_WonBelow30000_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_WonBelow30000_Cliff30000To39999_FirstConversation_Gray40000To49999_RepeatConversation);
 #endif
                             break;
@@ -188,9 +188,9 @@ void EventScript_0352_NPCEvent_Spouse_BedtimeDialogue(void)
                                 break;
                             case 23:
                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Cliff30000To39999_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                 ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_WonBelow30000_Cliff30000To39999_FirstConversation_Gray40000To49999_RepeatConversation);
 #endif
                                 break;
@@ -261,9 +261,9 @@ void EventScript_0352_NPCEvent_Spouse_BedtimeDialogue(void)
                                     break;
                                 case 26:
                                     SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Kai40000To49999_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Kai40000To49999_Won50000To59999_FirstConversation);
 #endif
                                     break;
@@ -281,9 +281,9 @@ void EventScript_0352_NPCEvent_Spouse_BedtimeDialogue(void)
                                     break;
                                 case 29:
                                     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Won40000To59999_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Won40000To49999_FirstConversation);
 #endif
                                     break;
@@ -311,9 +311,9 @@ void EventScript_0352_NPCEvent_Spouse_BedtimeDialogue(void)
                                     break;
                                 case 7:
                                     SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Gray40000To49999_RepeatConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_WonBelow30000_Cliff30000To39999_FirstConversation_Gray40000To49999_RepeatConversation);
 #endif
                                     break;
@@ -342,17 +342,17 @@ void EventScript_0352_NPCEvent_Spouse_BedtimeDialogue(void)
                                 {
                                     case 2:
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickAndDoctor50000To59999_GrayAtLeast60000_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickKaiGrayDoctor50000To59999_FirstConversation);
 #endif
                                         break;
                                     case 26:
                                         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Kai50000To59999_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickKaiGrayDoctor50000To59999_FirstConversation);
 #endif
                                         break;
@@ -362,25 +362,25 @@ void EventScript_0352_NPCEvent_Spouse_BedtimeDialogue(void)
                                         break;
                                     case 7:
                                         SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Gray50000To59999_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickKaiGrayDoctor50000To59999_FirstConversation);
 #endif
                                         break;
                                     case 20:
                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickAndDoctor50000To59999_GrayAtLeast60000_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickKaiGrayDoctor50000To59999_FirstConversation);
 #endif
                                         break;
                                     case 29:
                                         SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Won40000To59999_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Kai40000To49999_Won50000To59999_FirstConversation);
 #endif
                                         break;
@@ -439,25 +439,25 @@ void EventScript_0352_NPCEvent_Spouse_BedtimeDialogue(void)
                                             break;
                                         case 26:
                                             SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_KaiAtLeast60000_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_KaiAndCliffAtLeast60000_FirstConversation);
 #endif
                                             break;
                                         case 23:
                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_CliffAtLeast60000_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_KaiAndCliffAtLeast60000_FirstConversation);
 #endif
                                             break;
                                         case 7:
                                             SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_RickAndDoctor50000To59999_GrayAtLeast60000_FirstConversation);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
                                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_GrayAtLeast60000_FirstConversation);
 #endif
                                             break;

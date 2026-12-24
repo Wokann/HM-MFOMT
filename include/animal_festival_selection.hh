@@ -41,7 +41,7 @@ extern char const gText_AnimalContest_LivestockEntryDeclinedResponse[];
 
 extern char const gText_AnimalContest_ChickenEntryAccepted[];
 extern char const gText_AnimalContest_ChickenEntryDeclinedQuestion[];
-#if defined(UNIFY_REGIONS) || defined(LANGUAGE_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_AnimalContest_CowEntryAccepted[];
 extern char const gText_AnimalContest_SheepEntryAccepted[];
 extern char const gText_AnimalContest_LivestockEntryDeclinedQuestion[];

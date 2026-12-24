@@ -48,9 +48,9 @@ void EventScript_0765_NPCEvent_Manna_AjasDepartureAdviceFromFriends(void)
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     ShowSlowTalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_MannaExplainsAjaLeftAfterArgumentWithDuke);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     ShowTalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_MannaExplainsAjaLeftAfterArgumentWithDuke);
 #endif
     CloseTalkWindow();

@@ -20,7 +20,7 @@
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
 #endif
 
@@ -652,7 +652,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
 
 extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * core)
 {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     char digits[3 * MENU_DIGIT_WIDTH + 1];
     char score_message[sizeof(gText_HarvestSpriteMiniGame_Harvest_ScorePrefix) - 1
         + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix)];
@@ -682,10 +682,10 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     AlignedChar const * const control = prefix;
     memcpy(score_message, control, HARVESTING_TARGET_PREFIX_BYTES);
     memcpy(score_message, control, HARVESTING_TARGET_PREFIX_BYTES);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     strcat(score_message, digits);
     strcat(score_message, suffix);
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     strcat(score_message, suffix);
     strcat(score_message, digits);
 #endif
@@ -1280,7 +1280,7 @@ HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
 #endif
 

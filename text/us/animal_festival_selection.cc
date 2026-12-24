@@ -90,7 +90,7 @@ char const gText_AnimalContest_ChickenEntryAccepted[] =
     "It's a deal, then. I'll\r\n"
     "take that one.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_AnimalContest_CowEntryAccepted[] =
     "It's a deal, then. I'll\r\n"
     "take that one.{Press}";
@@ -115,7 +115,7 @@ char const gText_AnimalContest_SheepSelectionPrompt[] =
 char const gText_AnimalContest_ChickenEntryDeclinedQuestion[] =
     "So you don't want to enter?";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_AnimalContest_LivestockEntryDeclinedQuestion[] =
     "So you don't want to enter?";
 #endif

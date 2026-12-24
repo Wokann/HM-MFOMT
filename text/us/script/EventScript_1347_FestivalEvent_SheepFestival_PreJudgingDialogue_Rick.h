@@ -6,7 +6,7 @@ const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_YoureGoingT
     "You're going to enter\r\n"
     "a sheep? Good luck!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick_LookingForwardToPlayersSheepEntry[] =
     "You're going to enter\r\n"
     "a sheep? Good luck!{Press}";

@@ -46,7 +46,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_UnfavorableAnimalRespo
     "What if they attack you?\r\n"
     "{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryGiftResponse[] =
     "Oh, that's pretty.\r\n"
     "I'll give it to May when\r\n"

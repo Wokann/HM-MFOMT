@@ -47,7 +47,7 @@ const char gText_TV_WeatherChannelForecast_SummerToFallRain[] =
     "Morning will bring rain, and\r\n"
     "it will be a cold day.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_WeatherChannelForecast_SpringToSummerRain_2[] =
     "Heavy thunder and lightning!\r\n"
     "Tonight will be cloudy, \r\n"
@@ -70,7 +70,7 @@ const char gText_TV_WeatherChannelForecast_FallToWinterClear[] =
 const char gText_TV_WeatherChannelForecast_NoSignalRain[] =
     "Rain!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_WeatherChannelForecast_NoSignalTyphoon_2[] =
     "Typhoon! {Press}";
 #endif

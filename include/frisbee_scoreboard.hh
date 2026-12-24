@@ -1,6 +1,7 @@
 #ifndef FRISBEE_SCOREBOARD_HH
 #define FRISBEE_SCOREBOARD_HH
 
+#include "config.h"
 #include "animal_festival_ranking.hh"
 #include "scene.hh"
 #include "smart_ptr.hh"
@@ -23,14 +24,6 @@ enum FrisbeeScoreboardPhase {
 enum {
     FRISBEE_SCOREBOARD_SCROLL_STEP = 4,
     FRISBEE_SCOREBOARD_MAX_SCROLL = 32,
-};
-
-enum {
-#if defined(REGION_JP)
-    FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH = 13,
-#elif defined(REGION_US)
-    FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH = 14,
-#endif
 };
 
 enum {
@@ -59,6 +52,12 @@ enum {
     FRISBEE_RANK_ONES_COLUMN = 4,
     FRISBEE_RANK_MARK_COLUMN = 1
 };
+#endif
+
+#if defined(LANGUAGE_JP) && !defined(I18N)
+#define FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH 13
+#else
+#define FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH 14
 #endif
 
 extern char const gText_FrisbeeScoreboard_ContestantNames[FRISBEE_SCOREBOARD_CONTESTANT_COUNT][FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH];

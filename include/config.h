@@ -7,13 +7,11 @@
 // Uncomment to enable optional fixes for retail game bugs.
 //#define BUGFIX
 
-// Uncomment to enable optional regional unification.
-//#define UNIFY_REGIONS
+// Share game logic across languages and enable the original bug fixes.
+//#define I18N
 
-#ifdef UNIFY_REGIONS
-#ifndef BUGFIX
+#if defined(I18N) && !defined(BUGFIX)
 #define BUGFIX
-#endif
 #endif
 
 #endif // GUARD_CONFIG_H

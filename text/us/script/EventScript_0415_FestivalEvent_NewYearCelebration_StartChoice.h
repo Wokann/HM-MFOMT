@@ -7,7 +7,7 @@ const char gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotP
     "participate while your hands\r\n"
     "are full!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice[] =
     "Start";
 
@@ -40,7 +40,7 @@ const char gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotE
     "your hands are full, \r\n"
     "can you?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartNoodleFestivalMeal[] =
     "Start.";
 

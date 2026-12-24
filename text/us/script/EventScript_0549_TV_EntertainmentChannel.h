@@ -30,7 +30,7 @@ const char gText_TV_EntertainmentChannel_FairyAndMeFinalEpisodeTitle[] =
     "妖精さんといっしょ　その後";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_EntertainmentChannel_JapaneseIncrementEpisode[] =
     "＋１";
 

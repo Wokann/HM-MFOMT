@@ -41,7 +41,7 @@ char const gText_Cooking_CompleteUtensilSelection[] =
     "Tool selection done.\r\n"
     "Next ingredients.";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 char const gText_Cooking_WrappedGiftPrefix[] =
     "A wrapped";
 #endif
@@ -114,7 +114,7 @@ char const gText_Cooking_Recipe_Utensils[] =
 char const gText_Cooking_Recipe_Ingredients[] =
     "Items";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Cooking_Recipe_Rewrite[] =
     "Rewrite recipe.";
 
@@ -131,14 +131,14 @@ char const gText_Cooking_Recipe_UseIngredients[] =
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Cooking_Recipe_StorageItems[] =
     "Item";
 
 char const gText_Cooking_Recipe_StorageFridge[] =
     "Fridge";
 
-char const gText_Cooking_Recipe_SelectionNames[13][12] = {
+char const gText_Cooking_Recipe_SelectionNames[13][COOKING_SELECTION_NAME_WIDTH] = {
     "　　　　　",
     "Knife     ",
     "Frying Pan",

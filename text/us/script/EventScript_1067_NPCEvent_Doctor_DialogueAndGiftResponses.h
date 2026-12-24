@@ -215,20 +215,20 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_InvitesPlayerToStarryN
     "together.{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChoiceAcceptStarryNightInvitation[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "OK!";
 #else
     "ＯＫする";
 #endif
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChoiceDeclineStarryNightInvitation[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "No thanks.";
 #else
     "断わる";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_EnglishChoiceAcceptStarryNightInvitation[] =
     "OK!";
 
@@ -683,7 +683,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryAft
     "It's amazing how much they\r\n"
     "understand.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseLibraryBelowGreenHeartFirstConversation[] =
     "What is it?{Press}";
 #endif
@@ -838,7 +838,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchAfte
     "worry about her too much.{Press}\r\n"
     "{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_PlayerSpouseChurchGreenHeartRepeatConversation[] =
     "If it's not important,\r\n"
     "don't talk to me.{Press}\p"

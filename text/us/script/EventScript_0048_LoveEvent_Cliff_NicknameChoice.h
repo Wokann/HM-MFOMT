@@ -24,7 +24,7 @@ const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsSelectedNickname[] =
     "Okay, then.\r\n"
     "I love you, {PlayerNickname}{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LoveEvent_Cliff_Nickname_CliffConfirmsFruityNickname[] =
     "Okay, then.\r\n"
     "I love you, {PlayerNickname}{Press}";

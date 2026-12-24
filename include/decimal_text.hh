@@ -17,14 +17,13 @@ void FormatSignedDecimal(i32 value, char * output, u32 width);
 
 EXTERN_C_END
 
-// Shared buffers must also fit full-width Japanese digits.
+// Shared buffers must also fit full-width digits.
 enum { MENU_MAX_DIGIT_WIDTH = 2 };
 
-// Japanese menu digits occupy two bytes and two tiles per character.
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define MENU_DIGIT_WIDTH 2
 #define FormatMenuDecimal FormatFullWidthDecimal
-#elif defined(REGION_US)
+#else
 #define MENU_DIGIT_WIDTH 1
 #define FormatMenuDecimal FormatSignedDecimal
 #endif

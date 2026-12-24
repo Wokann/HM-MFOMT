@@ -31,9 +31,9 @@ struct GameSceneTextVariables : ScriptTextVariableStore
         LINK_PARTNER_PLAYER_NAME,
         LINK_PARTNER_CHILD_NAME,
     };
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { MAX_VALUE_BYTES = 20 };
-#elif defined(REGION_US)
+#elif defined(LANGUAGE_US)
     enum { MAX_VALUE_BYTES = 28 };
 #endif
     GameSceneTextVariables(GameStateSaveImage * image);

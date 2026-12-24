@@ -3,7 +3,7 @@
 char const gText_HorseRace_BuyTicketDeclined[] =
     "買わないのかい？";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_HorseRace_DeclineBet[] =
     "はい";
 
