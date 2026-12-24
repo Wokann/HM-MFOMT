@@ -216,11 +216,11 @@ SoundMainRam_load:
 1:
     movs   r0, SOUND_CHANNEL_SF_START
     tst    r0, r6
-    beq    .L081DCFA0
+    beq    .LSoundMainRam_update_envelope
 
     movs   r0, SOUND_CHANNEL_SF_STOP
     tst    r0, r6
-    bne    .L081DCFB0
+    bne    .LSoundMainRam_stop_channel
 
     movs   r6, SOUND_CHANNEL_SF_ENV_ATTACK
     strb   r6, [r4, O_SoundChannel_flags]
@@ -235,86 +235,86 @@ SoundMainRam_load:
     ldrb   r2, [r3, O_WaveData_flags]
     movs   r0, WAVE_DATA_FLAG_LOOP
     tst    r0, r2
-    beq    .L081DCFF8
+    beq    .LSoundMainRam_attack
 
     movs   r0, SOUND_CHANNEL_SF_LOOP
     orrs   r6, r0
     strb   r6, [r4, O_SoundChannel_flags]
-    b      .L081DCFF8
+    b      .LSoundMainRam_attack
 
-.L081DCFA0:
+.LSoundMainRam_update_envelope:
     ldrb   r5, [r4, O_SoundChannel_envelope_volume]
     movs   r0, SOUND_CHANNEL_SF_IEC
     tst    r0, r6
-    beq    .L081DCFB6
+    beq    .LSoundMainRam_check_release
 
     ldrb   r0, [r4, O_SoundChannel_pseudo_echo_length]
     subs   r0, 1
     strb   r0, [r4, O_SoundChannel_pseudo_echo_length]
-    bhi    .L081DD006
+    bhi    .LSoundMainRam_store_envelope
 
-.L081DCFB0:
+.LSoundMainRam_stop_channel:
     movs   r0, 0
     strb   r0, [r4, O_SoundChannel_flags]
     b      .LSoundMainRam_chan_continue
 
-.L081DCFB6:
+.LSoundMainRam_check_release:
     movs   r0, SOUND_CHANNEL_SF_STOP
     tst    r0, r6
-    beq    .L081DCFD6
+    beq    .LSoundMainRam_check_decay
 
     ldrb   r0, [r4, O_SoundChannel_release]
     muls   r5, r0
     lsrs   r5, 8
     ldrb   r0, [r4, O_SoundChannel_pseudo_echo_volume]
     cmp    r5, r0
-    bhi    .L081DD006
+    bhi    .LSoundMainRam_store_envelope
 
-.L081DCFC8:
+.LSoundMainRam_start_pseudo_echo:
     ldrb   r5, [r4, O_SoundChannel_pseudo_echo_volume]
     cmp    r5, 0
-    beq    .L081DCFB0
+    beq    .LSoundMainRam_stop_channel
 
     movs   r0, SOUND_CHANNEL_SF_IEC
     orrs   r6, r0
     strb   r6, [r4, O_SoundChannel_flags]
-    b      .L081DD006
+    b      .LSoundMainRam_store_envelope
 
-.L081DCFD6:
+.LSoundMainRam_check_decay:
     movs   r2, SOUND_CHANNEL_SF_ENV
     ands   r2, r6
     cmp    r2, SOUND_CHANNEL_SF_ENV_DECAY
-    bne    .L081DCFF4
+    bne    .LSoundMainRam_check_attack
 
     ldrb   r0, [r4, O_SoundChannel_decay]
     muls   r5, r0
     lsrs   r5, 8
     ldrb   r0, [r4, O_SoundChannel_sustain]
     cmp    r5, r0
-    bhi    .L081DD006
+    bhi    .LSoundMainRam_store_envelope
 
     adds   r5, r0, 0
-    beq    .L081DCFC8
+    beq    .LSoundMainRam_start_pseudo_echo
 
     subs   r6, 1
     strb   r6, [r4, O_SoundChannel_flags]
-    b      .L081DD006
+    b      .LSoundMainRam_store_envelope
 
-.L081DCFF4:
+.LSoundMainRam_check_attack:
     cmp    r2, SOUND_CHANNEL_SF_ENV_ATTACK
-    bne    .L081DD006
+    bne    .LSoundMainRam_store_envelope
 
-.L081DCFF8:
+.LSoundMainRam_attack:
     ldrb   r0, [r4, O_SoundChannel_attack]
     adds   r5, r0
     cmp    r5, 0xFF
-    bcc    .L081DD006
+    bcc    .LSoundMainRam_store_envelope
 
     movs   r5, 0xFF
     subs   r6, 1
     strb   r6, [r4, O_SoundChannel_flags]
 
-.L081DD006:
+.LSoundMainRam_store_envelope:
     strb   r5, [r4, O_SoundChannel_envelope_volume]
     ldr    r0, [sp, 0x18]
     ldrb   r0, [r0, O_SoundChannel_release]
@@ -332,7 +332,7 @@ SoundMainRam_load:
     movs   r0, SOUND_CHANNEL_SF_LOOP
     ands   r0, r6
     str    r0, [sp, 0x10]
-    beq    .L081DD03A
+    beq    .LSoundMainRam_prepare_mix
 
     adds   r0, r3, 0
     adds   r0, O_WaveData_data
@@ -343,15 +343,15 @@ SoundMainRam_load:
     subs   r0, r1
     str    r0, [sp, 0x10]
 
-.L081DD03A:
+.LSoundMainRam_prepare_mix:
     ldr    r5, [sp, 0x8]
     ldr    r2, [r4, O_SoundChannel_count]
     ldr    r3, [r4, O_SoundChannel_current_ptr]
-    adr    r0, .L081DD044
+    adr    r0, .LSoundMainRam_mix_channel
     bx     r0
 
     .arm
-.L081DD044:
+.LSoundMainRam_mix_channel:
     str    r8, [sp]
 
     ldrb   r10, [r4, O_SoundChannel_envelope_volume_right]
@@ -361,15 +361,15 @@ SoundMainRam_load:
 
     ldrb   r0, [r4, O_SoundChannel_type]
     tst    r0, 0x8
-    beq    .L081DD19C
+    beq    .LSoundMainRam_resample
 
-.L081DD07C:
+.LSoundMainRam_fixed_rate:
     cmp    r2, 4
-    ble    .L081DD0EC
+    ble    .LSoundMainRam_load_tail_word
 
     subs   r2, r2, r8
     movgt  lr, 0
-    bgt    .L081DD0A8
+    bgt    .LSoundMainRam_load_fixed_word
 
     mov    lr, r8
     add    r2, r8
@@ -378,11 +378,11 @@ SoundMainRam_load:
     ands   r2, 0x3
     moveq  r2, 4
 
-.L081DD0A8:
+.LSoundMainRam_load_fixed_word:
     ldr    r6, [r5]
     ldr    r7, [r5, PCM_DMA_BUF_SIZE]
 
-.L081DD0B0:
+.LSoundMainRam_mix_fixed_sample:
     ldsb   r0, [r3], 1
     mul    r1, r10, r0
     bic    r1, 0xFF0000
@@ -391,21 +391,21 @@ SoundMainRam_load:
     bic    r1, 0xFF0000
     add    r7, r1, r7, ror 8
     adds   r5, r5, 0x40000000
-    bcc    .L081DD0B0
+    bcc    .LSoundMainRam_mix_fixed_sample
 
     str    r7, [r5, PCM_DMA_BUF_SIZE]
     str    r6, [r5], 4
     subs   r8, 4
-    bgt    .L081DD0A8
+    bgt    .LSoundMainRam_load_fixed_word
 
     adds   r8, r8, lr
-    beq    .L081DD22C
+    beq    .LSoundMainRam_save_sample_position
 
-.L081DD0EC:
+.LSoundMainRam_load_tail_word:
     ldr    r6, [r5]
     ldr    r7, [r5, PCM_DMA_BUF_SIZE]
 
-.L081DD0F4:
+.LSoundMainRam_mix_tail_sample:
     ldsb  r0, [r3], 1
     mul    r1, r10, r0
     bic    r1, 0xFF0000
@@ -414,45 +414,45 @@ SoundMainRam_load:
     bic    r1, 0xFF0000
     add    r7, r1, r7, ror 8
     subs   r2, 1
-    beq    .L081DD164
+    beq    .LSoundMainRam_fixed_sample_end
 
-.L081DD118:
+.LSoundMainRam_advance_tail:
     adds   r5, r5, 0x40000000
-    bcc    .L081DD0F4
+    bcc    .LSoundMainRam_mix_tail_sample
 
     str    r7, [r5, PCM_DMA_BUF_SIZE]
     str    r6, [r5], 4
     subs   r8, 4
-    bgt    .L081DD07C
-    b      .L081DD22C
+    bgt    .LSoundMainRam_fixed_rate
+    b      .LSoundMainRam_save_sample_position
 
-.L081DD134:
+.LSoundMainRam_check_resampled_loop:
     ldr    r0, [sp, 0x18]
     cmp    r0, 0
-    beq    .L081DD158
+    beq    .LSoundMainRam_stop_resampled
 
     ldr    r3, [sp, 0x14]
     rsb    r9, r2, 0
 
-.L081DD148:
+.LSoundMainRam_wrap_resampled_position:
     adds   r2, r0, r2
-    bgt    .L081DD1FC
+    bgt    .LSoundMainRam_fetch_sample_pair
 
     sub    r9, r0
-    b      .L081DD148
+    b      .LSoundMainRam_wrap_resampled_position
 
-.L081DD158:
+.LSoundMainRam_stop_resampled:
     pop    {r4, r12}
     mov    r2, 0
-    b      .L081DD174
+    b      .LSoundMainRam_stop_and_flush
 
-.L081DD164:
+.LSoundMainRam_fixed_sample_end:
     ldr    r2, [sp, 0x10]
     cmp    r2, 0
     ldrne  r3, [sp, 0x0C]
-    bne    .L081DD118
+    bne    .LSoundMainRam_advance_tail
 
-.L081DD174:
+.LSoundMainRam_stop_and_flush:
     strb   r2, [r4, O_SoundChannel_flags]
     mov    r0, r5, lsr 30
     bic    r5, r5, 0xC0000000
@@ -462,9 +462,9 @@ SoundMainRam_load:
     mov    r7, r7, ror r0
     str    r7, [r5, PCM_DMA_BUF_SIZE]
     str    r6, [r5], 4
-    b      .L081DD234
+    b      .LSoundMainRam_return_thumb
 
-.L081DD19C:
+.LSoundMainRam_resample:
     push   {r4, r12}
     ldr    lr, [r4, O_SoundChannel_fw]
     ldr    r1, [r4, O_SoundChannel_frequency]
@@ -473,11 +473,11 @@ SoundMainRam_load:
     ldsb   r1, [r3, 1]!
     sub    r1, r0
 
-.L081DD1B4:
+.LSoundMainRam_load_resampled_word:
     ldr    r6, [r5]
     ldr    r7, [r5, PCM_DMA_BUF_SIZE]
 
-.L081DD1BC:
+.LSoundMainRam_interpolate_sample:
     mul    r9, lr, r1
     add    r9, r0, r9, asr 23
     mul    r12, r10, r9
@@ -488,38 +488,38 @@ SoundMainRam_load:
     add    r7, r12, r7, ror 8
     add    lr, r4
     movs   r9, lr, lsr 23
-    beq    .L081DD208
+    beq    .LSoundMainRam_advance_resampled
 
     bic    lr, lr, 0x3F800000
     subs   r2, r9
-    ble    .L081DD134
+    ble    .LSoundMainRam_check_resampled_loop
 
     subs   r9, 1
     addeq  r0, r1
 
-.L081DD1FC:
+.LSoundMainRam_fetch_sample_pair:
     ldsbne r0, [r3, r9]!
     ldsb   r1, [r3, 1]!
     sub    r1, r0
 
-.L081DD208:
+.LSoundMainRam_advance_resampled:
     adds   r5, 0x40000000
-    bcc    .L081DD1BC
+    bcc    .LSoundMainRam_interpolate_sample
 
     str    r7, [r5, PCM_DMA_BUF_SIZE]
     str    r6, [r5], 4
     subs   r8, 4
-    bgt    .L081DD1B4
+    bgt    .LSoundMainRam_load_resampled_word
 
     sub    r3, 1
     pop    {r4, r12}
     str    lr, [r4, O_SoundChannel_fw]
 
-.L081DD22C:
+.LSoundMainRam_save_sample_position:
     str    r2, [r4, O_SoundChannel_count]
     str    r3, [r4, O_SoundChannel_current_ptr]
 
-.L081DD234:
+.LSoundMainRam_return_thumb:
     ldr    r8, [sp]
     add    r0, pc, 1
     bx     r0
@@ -1077,22 +1077,22 @@ MPlayMain:
     ldr    r2, lt2_ID_NUMBER
     ldr    r3, [r0, O_MusicPlayer_ident]
     cmp    r2, r3
-    beq    .L081DD82E
+    beq    .LMPlayMain_lock_player
 
     bx     lr
 
-.L081DD82E:
+.LMPlayMain_lock_player:
     adds   r3, 1
     str    r3, [r0, O_MusicPlayer_ident]
     push   {r0, lr}
     ldr    r3, [r0, O_MusicPlayer_next_func]
     cmp    r3, 0
-    beq    .L081DD840
+    beq    .LMPlayMain_check_pause
 
     ldr    r0, [r0, O_MusicPlayer_next]
     bl     call_r3
 
-.L081DD840:
+.LMPlayMain_check_pause:
     pop    {r0}
     push   {r4-r7}
     mov    r4, r8
@@ -1103,11 +1103,11 @@ MPlayMain:
     adds   r7, r0, 0
     ldr    r0, [r7, O_MusicPlayer_status]
     cmp    r0, 0
-    bge    .L081DD858
+    bge    .LMPlayMain_load_sound_info
 
-    b      .L081DDA6C
+    b      .LMPlayMain_unlock_player
 
-.L081DD858:
+.LMPlayMain_load_sound_info:
     ldr    r0, lt2_SOUND_INFO_PTR
     ldr    r0, [r0]
     mov    r8, r0
@@ -1116,70 +1116,70 @@ MPlayMain:
 
     ldr    r0, [r7, O_MusicPlayer_status]
     cmp    r0, 0
-    bge    .L081DD86C
+    bge    .LMPlayMain_update_tempo
 
-    b      .L081DDA6C
+    b      .LMPlayMain_unlock_player
 
-.L081DD86C:
+.LMPlayMain_update_tempo:
     ldrh   r0, [r7, O_MusicPlayer_tempo_c]
     ldrh   r1, [r7, O_MusicPlayer_tempo_i]
     adds   r0, r1
-    b      .L081DD9BC
+    b      .LMPlayMain_check_tempo
 
-.L081DD874:
+.LMPlayMain_start_tick:
     ldrb   r6, [r7, O_MusicPlayer_track_count]
     ldr    r5, [r7, O_MusicPlayer_tracks]
     movs   r3, 1
     movs   r4, 0
 
-.L081DD87C:
+.LMPlayMain_check_track:
     ldrb   r0, [r5, O_MusicPlayerTrack_flags]
     movs   r1, MPT_FLG_EXIST
     tst    r1, r0
-    bne    .L081DD886
+    bne    .LMPlayMain_update_track
 
-    b      .L081DD998
+    b      .LMPlayMain_next_track
 
-.L081DD886:
+.LMPlayMain_update_track:
     mov    r10, r3
     orrs   r4, r3
     mov    r11, r4
     ldr    r4, [r5, O_MusicPlayerTrack_chan]
     cmp    r4, 0
-    beq    .L081DD8BA
-.L081DD892:
+    beq    .LMPlayMain_check_track_start
+.LMPlayMain_check_channel:
     ldrb   r1, [r4, O_SoundChannel_flags]
     movs   r0, SOUND_CHANNEL_SF_ON
     tst    r0, r1
-    beq    .L081DD8AE
+    beq    .LMPlayMain_unlink_channel
 
     ldrb   r0, [r4, O_SoundChannel_gate_time]
     cmp    r0, 0
-    beq    .L081DD8B4
+    beq    .LMPlayMain_next_channel
 
     subs   r0, 1
     strb   r0, [r4, O_SoundChannel_gate_time]
-    bne    .L081DD8B4
+    bne    .LMPlayMain_next_channel
 
     movs   r0, SOUND_CHANNEL_SF_STOP
     orrs   r1, r0
     strb   r1, [r4, O_SoundChannel_flags]
-    b      .L081DD8B4
+    b      .LMPlayMain_next_channel
 
-.L081DD8AE:
+.LMPlayMain_unlink_channel:
     adds   r0, r4, 0
     bl     ClearChain
 
-.L081DD8B4:
+.LMPlayMain_next_channel:
     ldr    r4, [r4, O_SoundChannel_next_ptr]
     cmp    r4, 0
-    bne    .L081DD892
+    bne    .LMPlayMain_check_channel
 
-.L081DD8BA:
+.LMPlayMain_check_track_start:
     ldrb   r3, [r5, O_MusicPlayerTrack_flags]
     movs   r0, MPT_FLG_START
     tst    r0, r3
-    beq    .L081DD938
+    beq    .LMPlayMain_update_wait
 
     adds   r0, r5, 0
     bl     Clear64byte
@@ -1195,28 +1195,28 @@ MPlayMain:
     movs   r0, 1
     adds   r1, r5, 6
     strb   r0, [r1, O_MusicPlayerTrack_ToneData_type - 6]
-    b      .L081DD938
+    b      .LMPlayMain_update_wait
 
-.L081DD8E0:
+.LMPlayMain_read_command:
     ldr    r2, [r5, O_MusicPlayerTrack_cmd_ptr]
     ldrb   r1, [r2]
     cmp    r1, 0x80
-    bhs    .L081DD8EC
+    bhs    .LMPlayMain_advance_command
 
     ldrb   r1, [r5, O_MusicPlayerTrack_running_status]
-    b      .L081DD8F6
+    b      .LMPlayMain_dispatch_command
 
-.L081DD8EC:
+.LMPlayMain_advance_command:
     adds   r2, 1
     str    r2, [r5, O_MusicPlayerTrack_cmd_ptr]
     cmp    r1, 0xBD
-    bcc    .L081DD8F6
+    bcc    .LMPlayMain_dispatch_command
 
     strb   r1, [r5, O_MusicPlayerTrack_running_status]
 
-.L081DD8F6:
+.LMPlayMain_dispatch_command:
     cmp    r1, 0xCF
-    bcc    .L081DD90C
+    bcc    .LMPlayMain_control_command
 
     mov    r0, r8
     ldr    r3, [r0, O_SoundInfo_plynote_func]
@@ -1226,11 +1226,11 @@ MPlayMain:
     adds   r2, r5, 0
     bl     call_r3
 
-    b      .L081DD938
+    b      .LMPlayMain_update_wait
 
-.L081DD90C:
+.LMPlayMain_control_command:
     cmp    r1, 0xB0
-    bls    .L081DD92E
+    bls    .LMPlayMain_wait_command
     adds   r0, r1, 0
     subs   r0, 0xB1
     strb   r0, [r7, O_MusicPlayer_cmd]
@@ -1244,130 +1244,130 @@ MPlayMain:
 
     ldrb   r0, [r5, O_MusicPlayerTrack_flags]
     cmp    r0, 0
-    beq    .L081DD994
+    beq    .LMPlayMain_restore_track_mask
 
-    b      .L081DD938
+    b      .LMPlayMain_update_wait
 
-.L081DD92E:
+.LMPlayMain_wait_command:
     ldr    r0, lt_gClockTable
     subs   r1, 0x80
     adds   r1, r0
     ldrb   r0, [r1]
     strb   r0, [r5, O_MusicPlayerTrack_wait]
 
-.L081DD938:
+.LMPlayMain_update_wait:
     ldrb   r0, [r5, O_MusicPlayerTrack_wait]
     cmp    r0, 0
-    beq    .L081DD8E0
+    beq    .LMPlayMain_read_command
 
     subs   r0, 1
     strb   r0, [r5, O_MusicPlayerTrack_wait]
     ldrb   r1, [r5, O_MusicPlayerTrack_lfo_speed]
     cmp    r1, 0
-    beq    .L081DD994
+    beq    .LMPlayMain_restore_track_mask
 
     ldrb   r0, [r5, O_MusicPlayerTrack_mod]
     cmp    r0, 0
-    beq    .L081DD994
+    beq    .LMPlayMain_restore_track_mask
 
     ldrb   r0, [r5, O_MusicPlayerTrack_lfo_delay_c]
     cmp    r0, 0
-    beq    .L081DD95A
+    beq    .LMPlayMain_advance_lfo
 
     subs   r0, 1
     strb   r0, [r5, O_MusicPlayerTrack_lfo_delay_c]
-    b      .L081DD994
+    b      .LMPlayMain_restore_track_mask
 
-.L081DD95A:
+.LMPlayMain_advance_lfo:
     ldrb   r0, [r5, O_MusicPlayerTrack_lfo_speed_c]
     adds   r0, r1
     strb   r0, [r5, O_MusicPlayerTrack_lfo_speed_c]
     adds   r1, r0, 0
     subs   r0, 0x40
     lsls   r0, 24
-    bpl    .L081DD96E
+    bpl    .LMPlayMain_descending_lfo
 
     lsls   r2, r1, 24
     asrs   r2, 24
-    b      .L081DD972
+    b      .LMPlayMain_apply_modulation
 
-.L081DD96E:
+.LMPlayMain_descending_lfo:
     movs   r0, 0x80
     subs   r2, r0, r1
 
-.L081DD972:
+.LMPlayMain_apply_modulation:
     ldrb   r0, [r5, O_MusicPlayerTrack_mod]
     muls   r0, r2
     asrs   r2, r0, 6
     ldrb   r0, [r5, O_MusicPlayerTrack_mod_m]
     eors   r0, r2
     lsls   r0, 24
-    beq    .L081DD994
+    beq    .LMPlayMain_restore_track_mask
 
     strb   r2, [r5, O_MusicPlayerTrack_mod_m]
     ldrb   r0, [r5]
     ldrb   r1, [r5, O_MusicPlayerTrack_mod_t]
     cmp    r1, 0
-    bne    .L081DD98E
+    bne    .LMPlayMain_mark_volume_change
 
     movs   r1, MPT_FLG_PITCHG
-    b      .L081DD990
+    b      .LMPlayMain_store_track_flags
 
-.L081DD98E:
+.LMPlayMain_mark_volume_change:
     movs   r1, MPT_FLG_VOLCHG
 
-.L081DD990:
+.LMPlayMain_store_track_flags:
     orrs   r0, r1
     strb   r0, [r5, O_MusicPlayerTrack_flags]
 
-.L081DD994:
+.LMPlayMain_restore_track_mask:
     mov    r3, r10
     mov    r4, r11
 
-.L081DD998:
+.LMPlayMain_next_track:
     subs   r6, 1
-    ble    .L081DD9A4
+    ble    .LMPlayMain_finish_tick
     movs   r0, MusicPlayerTrack_size
     adds   r5, r0
     lsls   r3, 1
-    b      .L081DD87C
+    b      .LMPlayMain_check_track
 
-.L081DD9A4:
+.LMPlayMain_finish_tick:
     ldr    r0, [r7, O_MusicPlayer_clock]
     adds   r0, 1
     str    r0, [r7, O_MusicPlayer_clock]
     cmp    r4, 0
-    bne    .L081DD9B6
+    bne    .LMPlayMain_store_active_tracks
     movs   r0, 0x80
     lsls   r0, 24
     str    r0, [r7, O_MusicPlayer_status]
-    b      .L081DDA6C
+    b      .LMPlayMain_unlock_player
 
-.L081DD9B6:
+.LMPlayMain_store_active_tracks:
     str    r4, [r7, O_MusicPlayer_status]
     ldrh   r0, [r7, O_MusicPlayer_tempo_c]
     subs   r0, 150
 
-.L081DD9BC:
+.LMPlayMain_check_tempo:
     strh   r0, [r7, O_MusicPlayer_tempo_c]
     cmp    r0, 150
-    bcc    .L081DD9C4
+    bcc    .LMPlayMain_begin_track_updates
 
-    b      .L081DD874
+    b      .LMPlayMain_start_tick
 
-.L081DD9C4:
+.LMPlayMain_begin_track_updates:
     ldrb   r2, [r7, O_MusicPlayer_track_count]
     ldr    r5, [r7, O_MusicPlayer_tracks]
 
-.L081DD9C8:
+.LMPlayMain_check_track_changes:
     ldrb   r0, [r5, O_MusicPlayerTrack_flags]
     movs   r1, 0x80
     tst    r1, r0
-    beq    .L081DDA62
+    beq    .LMPlayMain_next_updated_track
 
     movs   r1, MPT_FLG_VOLCHG | MPT_FLG_PITCHG
     tst    r1, r0
-    beq    .L081DDA62
+    beq    .LMPlayMain_next_updated_track
 
     mov    r9, r2
     adds   r0, r7, 0
@@ -1376,55 +1376,55 @@ MPlayMain:
 
     ldr    r4, [r5, O_MusicPlayerTrack_chan]
     cmp    r4, 0
-    beq    .L081DDA58
+    beq    .LMPlayMain_clear_track_changes
 
-.L081DD9E6:
+.LMPlayMain_check_channel_changes:
     ldrb   r1, [r4, O_SoundChannel_flags]
     movs   r0, SOUND_CHANNEL_SF_ON
     tst    r0, r1
-    bne    .L081DD9F6
+    bne    .LMPlayMain_update_channel_volume
 
     adds   r0, r4, 0
     bl     ClearChain
 
-    b      .L081DDA52
+    b      .LMPlayMain_next_updated_channel
 
-.L081DD9F6:
+.LMPlayMain_update_channel_volume:
     ldrb   r0, [r4, O_SoundChannel_type]
     movs   r6, TONEDATA_TYPE_CGB
     ands   r6, r0
     ldrb   r3, [r5, O_MusicPlayerTrack_flags]
     movs   r0, MPT_FLG_VOLCHG
     tst    r0, r3
-    beq    .L081DDA14
+    beq    .LMPlayMain_check_pitch_change
 
     bl     ChnVolSetAsm
 
     cmp    r6, 0
-    beq    .L081DDA14
+    beq    .LMPlayMain_check_pitch_change
 
     ldrb   r0, [r4, O_CgbChannel_modify]
     movs   r1, 1
     orrs   r0, r1
     strb   r0, [r4, O_CgbChannel_modify]
 
-.L081DDA14:
+.LMPlayMain_check_pitch_change:
     ldrb   r3, [r5, O_MusicPlayerTrack_flags]
     movs   r0, MPT_FLG_PITCHG
     tst    r0, r3
-    beq    .L081DDA52
+    beq    .LMPlayMain_next_updated_channel
 
     ldrb   r1, [r4, O_SoundChannel_key]
     movs   r0, O_MusicPlayerTrack_key_m
     ldsb   r0, [r5, r0]
     adds   r2, r1, r0
-    bpl    .L081DDA28
+    bpl    .LMPlayMain_set_frequency
 
     movs   r2, 0
 
-.L081DDA28:
+.LMPlayMain_set_frequency:
     cmp    r6, 0
-    beq    .L081DDA46
+    beq    .LMPlayMain_set_pcm_frequency
 
     mov    r0, r8
     ldr    r3, [r0, O_SoundInfo_midi_to_cgb_func]
@@ -1438,36 +1438,36 @@ MPlayMain:
     movs   r1, CGB_CHANNEL_MO_PIT
     orrs   r0, r1
     strb   r0, [r4, O_CgbChannel_modify]
-    b      .L081DDA52
+    b      .LMPlayMain_next_updated_channel
 
-.L081DDA46:
+.LMPlayMain_set_pcm_frequency:
     adds   r1, r2, 0
     ldrb   r2, [r5, O_MusicPlayerTrack_pit_m]
     ldr    r0, [r4, O_SoundChannel_wav]
     bl     MidiKeyToFreq
     str    r0, [r4, O_SoundChannel_frequency]
 
-.L081DDA52:
+.LMPlayMain_next_updated_channel:
     ldr    r4, [r4, O_SoundChannel_next_ptr]
     cmp    r4, 0
-    bne    .L081DD9E6
+    bne    .LMPlayMain_check_channel_changes
 
-.L081DDA58:
+.LMPlayMain_clear_track_changes:
     ldrb   r0, [r5, O_MusicPlayerTrack_flags]
     movs   r1, 0xF0
     ands   r0, r1
     strb   r0, [r5, O_MusicPlayerTrack_flags]
     mov    r2, r9
 
-.L081DDA62:
+.LMPlayMain_next_updated_track:
     subs   r2, 1
-    ble    .L081DDA6C
+    ble    .LMPlayMain_unlock_player
 
     movs   r0, MusicPlayerTrack_size
     adds   r5, r0
-    bgt    .L081DD9C8
+    bgt    .LMPlayMain_check_track_changes
 
-.L081DDA6C:
+.LMPlayMain_unlock_player:
     ldr    r0, lt2_ID_NUMBER
     str    r0, [r7, O_MusicPlayer_ident]
     pop    {r0-r7}
@@ -1594,29 +1594,29 @@ ply_note:
 	ldr    r3, [r5, O_MusicPlayerTrack_cmd_ptr]
 	ldrb   r0, [r3]
 	cmp    r0, 0x80
-	bhs    .L081DDB46
+	bhs    .Lply_note_select_tone
 
 	strb   r0, [r5, O_MusicPlayerTrack_key]
 	adds   r3, 1
 	ldrb   r0, [r3]
 	cmp    r0, 0x80
-	bhs    .L081DDB44
+	bhs    .Lply_note_store_command_pointer
 
 	strb   r0, [r5, O_MusicPlayerTrack_velocity]
 	adds   r3, 1
 	ldrb   r0, [r3]
 	cmp    r0, 0x80
-	bhs    .L081DDB44
+	bhs    .Lply_note_store_command_pointer
 
 	ldrb   r1, [r5, O_MusicPlayerTrack_gate_time]
 	adds   r1, r0
 	strb   r1, [r5, O_MusicPlayerTrack_gate_time]
 	adds   r3, 1
 
-.L081DDB44:
+.Lply_note_store_command_pointer:
 	str    r3, [r5, O_MusicPlayerTrack_cmd_ptr]
 
-.L081DDB46:
+.Lply_note_select_tone:
 	movs   r0, 0
 	str    r0, [sp, 0x14]
 	adds   r4, r5, 0
@@ -1624,22 +1624,22 @@ ply_note:
 	ldrb   r2, [r4]
 	movs   r0, TONEDATA_TYPE_RHY | TONEDATA_TYPE_SPL
 	tst    r0, r2
-	beq    .L081DDB98
+	beq    .Lply_note_use_track_tone
 
 	ldrb   r3, [r5, O_MusicPlayerTrack_key]
 	movs   r0, TONEDATA_TYPE_SPL
 	tst    r0, r2
-	beq    .L081DDB66
+	beq    .Lply_note_use_key_index
 
 	ldr    r1, [r5, O_MusicPlayerTrack_ToneData_keySplitTable]
 	adds   r1, r3
 	ldrb   r0, [r1]
-	b      .L081DDB68
+	b      .Lply_note_load_split_tone
 
-.L081DDB66:
+.Lply_note_use_key_index:
 	adds   r0, r3, 0
 
-.L081DDB68:
+.Lply_note_load_split_tone:
 	lsls   r1, r0, 1
 	adds   r1, r0
 	lsls   r1, 2
@@ -1650,88 +1650,88 @@ ply_note:
 	ldrb   r1, [r6]
 	movs   r0, TONEDATA_TYPE_SPL | TONEDATA_TYPE_RHY
 	tst    r0, r1
-	beq    .L081DDB80
+	beq    .Lply_note_check_rhythm_pan
 
-	b      .L081DDCEA
+	b      .Lply_note_return
 
-.L081DDB80:
+.Lply_note_check_rhythm_pan:
 	movs   r0, TONEDATA_TYPE_RHY
 	tst    r0, r2
-	beq    .L081DDB9C
+	beq    .Lply_note_compute_priority
 
 	ldrb   r1, [r6, O_ToneData_pan_sweep]
 	movs   r0, 0x80
 	tst    r0, r1
-	beq    .L081DDB94
+	beq    .Lply_note_load_rhythm_key
 
 	subs   r1, TONEDATA_P_S_PAN
 	lsls   r1, 1
 	str    r1, [sp, 0x14]
 
-.L081DDB94:
-	ldrb   r3, [r6, O_SoundChannel_type]
-	b      .L081DDB9C
+.Lply_note_load_rhythm_key:
+	ldrb   r3, [r6, O_ToneData_key]
+	b      .Lply_note_compute_priority
 
-.L081DDB98:
+.Lply_note_use_track_tone:
 	mov    r9, r4
 	ldrb   r3, [r5, O_MusicPlayerTrack_key]
 
-.L081DDB9C:
+.Lply_note_compute_priority:
 	str    r3, [sp, 0x8]
 	ldr    r6, [sp]
 	ldrb   r1, [r6, O_MusicPlayer_priority]
 	ldrb   r0, [r5, O_MusicPlayerTrack_priority]
 	adds   r0, r1
 	cmp    r0, 0xFF
-	bls    .L081DDBAC
+	bls    .Lply_note_select_channel_type
 
 	movs   r0, 0xFF
 
-.L081DDBAC:
+.Lply_note_select_channel_type:
 	str    r0, [sp, 0x10]
 	mov    r6, r9
 	ldrb   r0, [r6, O_ToneData_type]
 	movs   r6, TONEDATA_TYPE_CGB
 	ands   r6, r0
 	str    r6, [sp, 0xC]
-	beq    .L081DDBEC
+	beq    .Lply_note_find_pcm_channel
 
 	ldr    r0, [sp, 0x4]
 	ldr    r4, [r0, O_SoundInfo_cgb_chans]
 	cmp    r4, 0
-	bne    .L081DDBC4
+	bne    .Lply_note_check_cgb_channel
 
-	b      .L081DDCEA
+	b      .Lply_note_return
 
-.L081DDBC4:
+.Lply_note_check_cgb_channel:
 	subs   r6, 1
 	lsls   r0, r6, 6
 	adds   r4, r0
 	ldrb   r1, [r4, O_CgbChannel_flags]
 	movs   r0, SOUND_CHANNEL_SF_ON
 	tst    r0, r1
-	beq    .L081DDC40
+	beq    .Lply_note_link_channel
 
 	movs   r0, SOUND_CHANNEL_SF_STOP
 	tst    r0, r1
-	bne    .L081DDC40
+	bne    .Lply_note_link_channel
 
 	ldrb   r1, [r4, O_CgbChannel_priority]
 	ldr    r0, [sp, 0x10]
 	cmp    r1, r0
-	bcc    .L081DDC40
-	beq    .L081DDBE4
+	bcc    .Lply_note_link_channel
+	beq    .Lply_note_compare_cgb_tracks
 
-	b      .L081DDCEA
+	b      .Lply_note_return
 
-.L081DDBE4:
+.Lply_note_compare_cgb_tracks:
 	ldr    r0, [r4, O_CgbChannel_track]
 	cmp    r0, r5
-	bcs    .L081DDC40
+	bcs    .Lply_note_link_channel
 
-	b      .L081DDCEA
+	b      .Lply_note_return
 
-.L081DDBEC:
+.Lply_note_find_pcm_channel:
 	ldr    r6, [sp, 0x10]
 	adds   r7, r5, 0
 	movs   r2, 0
@@ -1740,61 +1740,61 @@ ply_note:
 	ldrb   r3, [r4, O_SoundInfo_max_chans]
 	adds   r4, O_SoundInfo_chans
 
-.L081DDBFA:
+.Lply_note_check_pcm_channel:
 	ldrb   r1, [r4, O_SoundChannel_flags]
 	movs   r0, SOUND_CHANNEL_SF_ON
 	tst    r0, r1
-	beq    .L081DDC40
+	beq    .Lply_note_link_channel
 	movs   r0, SOUND_CHANNEL_SF_STOP
 	tst    r0, r1
-	beq    .L081DDC14
+	beq    .Lply_note_check_active_channel
 	cmp    r2, 0
-	bne    .L081DDC18
+	bne    .Lply_note_compare_priority
 
 	adds   r2, 1
 	ldrb   r6, [r4, O_SoundChannel_priority]
 	ldr    r7, [r4, O_SoundChannel_track]
-	b      .L081DDC32
+	b      .Lply_note_remember_channel
 
-.L081DDC14:
+.Lply_note_check_active_channel:
 	cmp    r2, 0
-	bne    .L081DDC34
+	bne    .Lply_note_next_channel
 
-.L081DDC18:
+.Lply_note_compare_priority:
 	ldrb   r0, [r4, O_SoundChannel_priority]
 	cmp    r0, r6
-	bcs    .L081DDC24
+	bcs    .Lply_note_compare_tracks
 
 	adds   r6, r0, 0
 	ldr    r7, [r4, O_SoundChannel_track]
-	b      .L081DDC32
+	b      .Lply_note_remember_channel
 
-.L081DDC24:
-	bhi    .L081DDC34
+.Lply_note_compare_tracks:
+	bhi    .Lply_note_next_channel
 
 	ldr    r0, [r4, O_SoundChannel_track]
 	cmp    r0, r7
-	bls    .L081DDC30
+	bls    .Lply_note_break_priority_tie
 
 	adds   r7, r0, 0
-	b      .L081DDC32
+	b      .Lply_note_remember_channel
 
-.L081DDC30:
-	bcc    .L081DDC34
+.Lply_note_break_priority_tie:
+	bcc    .Lply_note_next_channel
 
-.L081DDC32:
+.Lply_note_remember_channel:
 	mov    r8, r4
 
-.L081DDC34:
+.Lply_note_next_channel:
 	adds   r4, SoundChannel_size
 	subs   r3, 1
-	bgt    .L081DDBFA
+	bgt    .Lply_note_check_pcm_channel
 
 	mov    r4, r8
 	cmp    r4, 0
-	beq    .L081DDCEA
+	beq    .Lply_note_return
 
-.L081DDC40:
+.Lply_note_link_channel:
 	adds   r0, r4, 0
 	bl     ClearChain
 
@@ -1803,21 +1803,21 @@ ply_note:
 	ldr    r3, [r5, O_MusicPlayerTrack_chan]
 	str    r3, [r4, O_SoundChannel_next_ptr]
 	cmp    r3, 0
-	beq    .L081DDC54
+	beq    .Lply_note_set_track_channel
 
 	str    r4, [r3, O_SoundChannel_prev_ptr]
 
-.L081DDC54:
+.Lply_note_set_track_channel:
 	str    r4, [r5, O_MusicPlayerTrack_chan]
 	str    r5, [r4, O_SoundChannel_track]
 	ldrb   r0, [r5, O_MusicPlayerTrack_lfo_delay]
 	strb   r0, [r5, O_MusicPlayerTrack_lfo_delay_c]
 	cmp    r0, r1
-	beq    .L081DDC66
+	beq    .Lply_note_calculate_volume_pitch
 	adds   r1, r5, 0
 	bl     clear_mod_m
 
-.L081DDC66:
+.Lply_note_calculate_volume_pitch:
 	ldr    r0, [sp]
 	adds   r1, r5, 0
 	bl     TrkVolPitSet
@@ -1844,29 +1844,29 @@ ply_note:
 	movs   r0, O_MusicPlayerTrack_key_m
 	ldsb   r0, [r5, r0]
 	adds   r3, r1, r0
-	bpl    .L081DDCA0
+	bpl    .Lply_note_select_frequency
 
 	movs   r3, 0
 
-.L081DDCA0:
+.Lply_note_select_frequency:
 	ldr    r6, [sp, 0xC]
 	cmp    r6, 0
-	beq    .L081DDCCE
+	beq    .Lply_note_set_pcm_frequency
 	mov    r6, r9
 	ldrb   r0, [r6, O_ToneData_length]
 	strb   r0, [r4, O_CgbChannel_length]
 	ldrb   r1, [r6, O_ToneData_pan_sweep]
 	movs   r0, 0x80
 	tst    r0, r1
-	bne    .L081DDCBA
+	bne    .Lply_note_default_sweep
 	movs   r0, 0x70
 	tst    r0, r1
-	bne    .L081DDCBC
+	bne    .Lply_note_set_cgb_frequency
 
-.L081DDCBA:
+.Lply_note_default_sweep:
 	movs   r1, 0x8
 
-.L081DDCBC:
+.Lply_note_set_cgb_frequency:
 	strb   r1, [r4, O_CgbChannel_sweep]
 	ldrb   r2, [r5, O_MusicPlayerTrack_pit_m]
 	adds   r1, r3, 0
@@ -1874,15 +1874,15 @@ ply_note:
 	ldr    r3, [sp, 0x4]
 	ldr    r3, [r3, O_SoundInfo_midi_to_cgb_func]
 	bl     call_r3
-	b      .L081DDCDC
+	b      .Lply_note_start_channel
 
-.L081DDCCE:
+.Lply_note_set_pcm_frequency:
 	ldrb   r2, [r5, O_MusicPlayerTrack_pit_m]
 	adds   r1, r3, 0
 	adds   r0, r7, 0
 	bl     MidiKeyToFreq
 
-.L081DDCDC:
+.Lply_note_start_channel:
 	str    r0, [r4, O_SoundChannel_frequency]
 	movs   r0, SOUND_CHANNEL_SF_START
 	strb   r0, [r4, O_SoundChannel_flags]
@@ -1891,7 +1891,7 @@ ply_note:
 	ands   r0, r1
 	strb   r0, [r5, O_MusicPlayerTrack_flags]
 
-.L081DDCEA:
+.Lply_note_return:
 	add    sp, 0x18
 	pop    {r0-r7}
 	mov    r8, r0
