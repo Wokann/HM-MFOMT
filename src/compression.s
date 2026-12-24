@@ -16,7 +16,7 @@ Unpack:
     mov r6, sl
     mov r7, fp
     push {r4, r5, r6, r7}
-    ldr r2, .L080D11C8 @ =0xFFFFFBE0
+    ldr r2, .LUnpackReserveWorkspace @ =0xFFFFFBE0
     add sp, r2
     mov r7, sp
     ldm r0!, {r4}
@@ -34,74 +34,74 @@ Unpack:
     lsls r4, r4, #0x1b
     lsrs r4, r4, #0x1e
     subs r4, #1
-    beq .L080D1068
+    beq .LUnpackUseHuffman4
     subs r4, #1
-    beq .L080D106E
-    ldr r5, .L080D11CC @ =ReadUnpackRawByte
-    b .L080D1076
-.L080D1068:
+    beq .LUnpackUseHuffman8
+    ldr r5, .LUnpackRawReader @ =ReadUnpackRawByte
+    b .LUnpackSelectPacketDecoder
+.LUnpackUseHuffman4:
     movs r4, #4
-    ldr r5, .L080D11D0 @ =ReadUnpackHuffman4Byte
-    b .L080D1072
-.L080D106E:
+    ldr r5, .LUnpackHuffman4Reader @ =ReadUnpackHuffman4Byte
+    b .LUnpackBuildTree
+.LUnpackUseHuffman8:
     movs r4, #8
-    ldr r5, .L080D11D4 @ =ReadUnpackHuffman8Byte
-.L080D1072:
+    ldr r5, .LUnpackHuffman8Reader @ =ReadUnpackHuffman8Byte
+.LUnpackBuildTree:
     bl BuildUnpackHuffmanTree
-.L080D1076:
+.LUnpackSelectPacketDecoder:
     mov sb, r5
     push {r1}
     lsls r6, r6, #0x1d
     lsrs r6, r6, #0x1d
     subs r6, #1
-    beq .L080D1094
+    beq .LUnpackDecodeLz1
     subs r6, #1
-    beq .L080D109A
+    beq .LUnpackDecodeLz2
     subs r6, #1
-    beq .L080D10A0
+    beq .LUnpackDecodeLz3
     subs r6, #1
-    beq .L080D10A6
+    beq .LUnpackDecodeRaw
     bl DecodeUnpackLz0
-    b .L080D10AA
-.L080D1094:
+    b .LUnpackSelectDelta
+.LUnpackDecodeLz1:
     bl DecodeUnpackLz1
-    b .L080D10AA
-.L080D109A:
+    b .LUnpackSelectDelta
+.LUnpackDecodeLz2:
     bl DecodeUnpackLz2
-    b .L080D10AA
-.L080D10A0:
+    b .LUnpackSelectDelta
+.LUnpackDecodeLz3:
     bl DecodeUnpackLz3
-    b .L080D10AA
-.L080D10A6:
+    b .LUnpackSelectDelta
+.LUnpackDecodeRaw:
     bl DecodeUnpackRawBytes
-.L080D10AA:
+.LUnpackSelectDelta:
     pop {r0}
     ldr r4, [r7]
     lsls r4, r4, #0x18
     lsrs r4, r4, #0x1d
     subs r4, #1
-    beq .L080D10C4
+    beq .LUnpackUndoNibbleDelta
     subs r4, #1
-    beq .L080D10CA
+    beq .LUnpackUndoByteDelta
     subs r4, #1
-    beq .L080D10D0
+    beq .LUnpackUndoHalfwordDelta
     subs r4, #1
-    beq .L080D10D6
-    b .L080D10DA
-.L080D10C4:
+    beq .LUnpackUndoByteLaneDelta
+    b .LUnpackReturn
+.LUnpackUndoNibbleDelta:
     bl UndoUnpackNibbleDelta
-    b .L080D10DA
-.L080D10CA:
+    b .LUnpackReturn
+.LUnpackUndoByteDelta:
     bl UndoUnpackByteDelta
-    b .L080D10DA
-.L080D10D0:
+    b .LUnpackReturn
+.LUnpackUndoHalfwordDelta:
     bl UndoUnpackHalfwordDelta
-    b .L080D10DA
-.L080D10D6:
+    b .LUnpackReturn
+.LUnpackUndoByteLaneDelta:
     bl UndoUnpackByteLaneDelta
-.L080D10DA:
+.LUnpackReturn:
     pop {r0}
-    ldr r2, .L080D11D8 @ =0x00000420
+    ldr r2, .LUnpackReleaseWorkspace @ =0x00000420
     add sp, r2
     pop {r4, r5, r6, r7}
     mov r8, r4
@@ -122,30 +122,30 @@ BuildUnpackHuffmanTree:
     adds r4, r5, #0
     adds r1, r7, #0
     adds r1, #0x20
-.L080D1100:
+.LHuffmanClearNodes:
     stm r1!, {r4, r5}
     subs r6, #2
-    bgt .L080D1100
+    bgt .LHuffmanClearNodes
     movs r4, #0x20
     mov fp, r4
     movs r5, #0
     mov ip, r5
     mov r6, sl
     lsls r6, r6, #1
-.L080D1112:
+.LHuffmanReadLevel:
     lsls r5, r5, #1
     mov r4, sl
     bl ReadUnpackBits
     tst r4, r4
-    beq .L080D1160
+    beq .LHuffmanNextLevel
     push {r6}
-.L080D1120:
+.LHuffmanInsertCode:
     mov sb, r4
     movs r1, #0x20
     mov r6, ip
     tst r6, r6
-    beq .L080D1146
-.L080D112A:
+    beq .LHuffmanStoreLeaf
+.LHuffmanFollowBranch:
     adds r4, r5, #0
     lsrs r4, r6
     lsls r4, r4, #0x1f
@@ -153,15 +153,15 @@ BuildUnpackHuffmanTree:
     adds r4, r4, r1
     ldrsh r1, [r7, r4]
     tst r1, r1
-    bpl .L080D1142
+    bpl .LHuffmanNextBit
     mov r1, fp
     adds r1, #4
     mov fp, r1
     strh r1, [r7, r4]
-.L080D1142:
+.LHuffmanNextBit:
     subs r6, #1
-    bne .L080D112A
-.L080D1146:
+    bne .LHuffmanFollowBranch
+.LHuffmanStoreLeaf:
     lsls r6, r5, #0x1f
     lsrs r6, r6, #0x1e
     adds r6, r6, r1
@@ -172,13 +172,13 @@ BuildUnpackHuffmanTree:
     adds r5, #1
     mov r4, sb
     subs r4, #1
-    bne .L080D1120
+    bne .LHuffmanInsertCode
     pop {r6}
-.L080D1160:
+.LHuffmanNextLevel:
     movs r1, #1
     add ip, r1
     subs r6, #1
-    bne .L080D1112
+    bne .LHuffmanReadLevel
     pop {r1, r5, r6, pc}
 
     non_word_aligned_thumb_func_start ReadUnpackRawByte
@@ -204,17 +204,17 @@ ReadUnpackHuffman8Byte:
     non_word_aligned_thumb_func_start ReadUnpackHuffmanSymbol
 ReadUnpackHuffmanSymbol:
     movs r4, #0x20
-.L080D1188:
+.LHuffmanReadBit:
     subs r3, #1
     bmi RefillUnpackHuffmanBits
-.L080D118C:
+.LHuffmanSelectChild:
     lsrs r5, r2, #0x1f
     lsls r2, r2, #1
     lsls r5, r5, #1
     adds r5, r5, r4
     ldrsh r4, [r7, r5]
     tst r4, r4
-    bpl .L080D1188
+    bpl .LHuffmanReadBit
     mvns r4, r4
     bx lr
 
@@ -222,7 +222,7 @@ ReadUnpackHuffmanSymbol:
 RefillUnpackHuffmanBits:
     ldm r0!, {r2}
     adds r3, #0x20
-    b .L080D118C
+    b .LHuffmanSelectChild
     non_word_aligned_thumb_func_start ReadUnpackBits
 ReadUnpackBits:
     push {r5, r6, lr}
@@ -247,8 +247,8 @@ RefillUnpackBitField:
     orrs r4, r6
     pop {r5, r6, pc}
     .align 2, 0
-.L080D11C8: .word 0xFFFFFBE0
-.L080D11CC: .word ReadUnpackRawByte
-.L080D11D0: .word ReadUnpackHuffman4Byte
-.L080D11D4: .word ReadUnpackHuffman8Byte
-.L080D11D8: .word 0x00000420
+.LUnpackReserveWorkspace: .word 0xFFFFFBE0
+.LUnpackRawReader: .word ReadUnpackRawByte
+.LUnpackHuffman4Reader: .word ReadUnpackHuffman4Byte
+.LUnpackHuffman8Reader: .word ReadUnpackHuffman8Byte
+.LUnpackReleaseWorkspace: .word 0x00000420
