@@ -8,6 +8,12 @@ struct UiTextInput;
 struct UiTextOutput;
 struct ScriptTextVariableStore;
 
+enum UiTextControl
+{
+    UI_TEXT_WAIT_FOR_INPUT = 0x05,
+    UI_TEXT_NEXT_PAGE = 0x0C,
+};
+
 enum UiTextStreamPhase
 {
     UI_TEXT_STREAM_IDLE,

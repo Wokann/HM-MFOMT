@@ -92,12 +92,12 @@ u32 UpdateUiTextStream(UiTextStream * stream, UiTextOutput * output, UiTextInput
             if (remaining != 0)
                 --remaining;
             break;
-        case 0x0C: // \p: next page
+        case UI_TEXT_NEXT_PAGE: // \p: next page
             output->NextPage();
             if (remaining != 0)
                 --remaining;
             break;
-        case 0x05: // {Press}
+        case UI_TEXT_WAIT_FOR_INPUT: // {Press}
             if (input->WaitForInput()) {
                 stream->phase = UI_TEXT_STREAM_WAITING;
                 goto finished;

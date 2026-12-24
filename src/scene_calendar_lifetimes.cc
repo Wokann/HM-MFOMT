@@ -7,7 +7,7 @@
 UiTextSubstitution CalendarTextVariables::Lookup(u32 code)
 {
     switch (static_cast<i32>(code)) {
-    case 0xF0:
+    case CALENDAR_TEXT_SEASON:
         switch (season) {
         case SEASON_SPRING:
             return UiTextSubstitution(true, FixedStr<31>(gText_Calendar_Spring));
@@ -19,7 +19,7 @@ UiTextSubstitution CalendarTextVariables::Lookup(u32 code)
             return UiTextSubstitution(true, FixedStr<31>(gText_Calendar_Winter));
         }
         break;
-    case 0xF1:
+    case CALENDAR_TEXT_DAY:
         // The date uses at most two full-width glyphs and a terminator.
         char number[8];
         if (day < 10) {
@@ -31,7 +31,7 @@ UiTextSubstitution CalendarTextVariables::Lookup(u32 code)
         }
         return UiTextSubstitution(true, FixedStr<31>(number));
 
-    case 0xF2:
+    case CALENDAR_TEXT_PARTNER_NAME:
         return UiTextSubstitution(true, FixedStr<31>(partner_name));
     }
     return UiTextSubstitution(false, FixedStr<31>());

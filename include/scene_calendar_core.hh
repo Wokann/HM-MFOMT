@@ -14,9 +14,15 @@ struct GameStateSaveImage;
 #include "obj_palette_collection.hh"
 #include "ui_state.hh"
 #include "font_decimal.hh"
-// Embedded at +0x21C in the calendar core. F0 supplies the season, F1 the
-// one-based day, and F2 the partner name used by the marriage notice.
+
 #pragma interface "scene_calendar.hh"
+
+enum CalendarTextVariable {
+    CALENDAR_TEXT_SEASON = 0xF0,
+    CALENDAR_TEXT_DAY = 0xF1,
+    CALENDAR_TEXT_PARTNER_NAME = 0xF2,
+};
+
 struct CalendarTextVariables : ScriptTextVariableStore {
     inline CalendarTextVariables();
     virtual ~CalendarTextVariables() {}
