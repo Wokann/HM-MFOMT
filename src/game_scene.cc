@@ -1996,15 +1996,15 @@ i32 GameScene::GetPreservedPlayerMapId()
 static inline Food ChooseRandomMeal(GameSceneState const & current)
 {
     // Rice ball and bread are always candidates in addition to learned food.
-    u32 choices = current.save->cooking_recipes.CountLearnedFoodRecipes() + 2;
+    u32 choices = current.save->cooking_recipes.CountLearnedFoodRecipes() + RANDOM_MEAL_FIRST_RECIPE;
     u32 selection = rand() % choices;
     switch (selection) {
-    case 0:
+    case RANDOM_MEAL_RICE_BALL:
         return Food(ITEM_FOOD_RICE_BALL);
-    case 1:
+    case RANDOM_MEAL_BREAD:
         return Food(ITEM_FOOD_BREAD);
     default:
-        selection -= 2;
+        selection -= RANDOM_MEAL_FIRST_RECIPE;
         return current.save->cooking_recipes.GetLearnedFoodRecipe(selection).ToFood();
     }
 }

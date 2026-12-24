@@ -124,6 +124,12 @@ struct HardwareSpriteBufferState;
 
 #pragma interface "game_scene.hh"
 
+enum RandomMealSlot {
+    RANDOM_MEAL_RICE_BALL,
+    RANDOM_MEAL_BREAD,
+    RANDOM_MEAL_FIRST_RECIPE,
+};
+
 struct GameScene : AScene {
     GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & request);
 #if defined(REGION_US)
