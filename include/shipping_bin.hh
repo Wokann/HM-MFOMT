@@ -6,21 +6,13 @@
 
 struct ShippingBin
 {
-    // clang-format off
+    enum { MAX_SHIPPING_VALUE = 1000000000 };
 
-    enum { MAX_VALUE_TRACKED = 1000000000 };
-
-    // clang-format on
-
-    struct StatEnt
+    struct ProductStats
     {
-        // clang-format off
+        enum { MAX_SHIPPED_QUANTITY = 1000000000 };
 
-        enum { MAX_AMOUNT_TRACKED = 1000000000 };
-
-        // clang-format on
-
-        StatEnt();
+        ProductStats();
 
         bool IsDisplayEnabled() const;
         u32 GetAmountShipped() const;
@@ -44,7 +36,7 @@ struct ShippingBin
     void ForceEnableDisplay(int product_id);
 
     /* +00 */ u32 value_shipped;
-    /* +04 */ StatEnt product_stats[NUM_PRODUCTS];
+    /* +04 */ ProductStats product_stats[NUM_PRODUCTS];
 };
 
 #endif // SHIPPING_BIN_HH

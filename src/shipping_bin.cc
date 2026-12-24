@@ -150,7 +150,7 @@ void ShippingBin::Ship(Product const & slot)
         product_stats[slot.GetId()].ShipOne();
 
         u32 const old_value_shipped = value_shipped;
-        value_shipped = old_value_shipped + Min<u32>(MAX_VALUE_TRACKED - old_value_shipped, price);
+        value_shipped = old_value_shipped + Min<u32>(MAX_SHIPPING_VALUE - old_value_shipped, price);
     }
 }
 
@@ -165,18 +165,18 @@ void ShippingBin::ForceEnableDisplay(int product_id)
         product_stats[product_id].ForceEnableDisplay();
 }
 
-ShippingBin::StatEnt::StatEnt()
+ShippingBin::ProductStats::ProductStats()
 {
     amount_shipped = 0;
     display_enabled = false;
 }
 
-bool ShippingBin::StatEnt::IsDisplayEnabled() const
+bool ShippingBin::ProductStats::IsDisplayEnabled() const
 {
     return display_enabled;
 }
 
-u32 ShippingBin::StatEnt::GetAmountShipped() const
+u32 ShippingBin::ProductStats::GetAmountShipped() const
 {
     if (display_enabled)
         return amount_shipped;
@@ -184,16 +184,16 @@ u32 ShippingBin::StatEnt::GetAmountShipped() const
     return 0;
 }
 
-void ShippingBin::StatEnt::ShipOne()
+void ShippingBin::ProductStats::ShipOne()
 {
     if (!display_enabled)
         display_enabled = true;
 
-    if (amount_shipped < MAX_AMOUNT_TRACKED)
+    if (amount_shipped < MAX_SHIPPED_QUANTITY)
         amount_shipped++;
 }
 
-void ShippingBin::StatEnt::ForceEnableDisplay()
+void ShippingBin::ProductStats::ForceEnableDisplay()
 {
     if (!display_enabled)
         display_enabled = true;
