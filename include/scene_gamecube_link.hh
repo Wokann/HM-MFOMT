@@ -11,6 +11,13 @@ struct GameStateSaveImage;
 #include "hardware_context.hh"
 #include "hardware_input.hh"
 
+enum LinkProtocolInput {
+    LINK_INPUT_NONE,
+    LINK_INPUT_CANCEL,
+    LINK_INPUT_YES,
+    LINK_INPUT_NO,
+};
+
 // Both protocols use the same virtual interface before their state methods.
 // Its data-free base owns the vptr at +0; each protocol's state starts at +4.
 struct LinkProtocol {
@@ -291,6 +298,28 @@ struct JoyBusLinkProtocol : LinkBlockProtocol {
 
 // HardwareContext is the primary base; the JoyBus interface starts at +8.
 // Its second vtable and adjusting entries come from real multiple inheritance.
+enum GameCubeLinkUiPhase {
+    LINK_PHASE_SHOW_RESTRICTION,
+    LINK_PHASE_WAIT_FOR_RESTRICTION,
+    LINK_PHASE_ASK_TO_EXCHANGE,
+    LINK_PHASE_WAIT_FOR_CHOICE,
+    LINK_PHASE_START_TRANSFER,
+    LINK_PHASE_WAIT_FOR_TRANSFER,
+    LINK_PHASE_WAIT_FOR_ERROR,
+    LINK_PHASE_WAIT_FOR_MESSAGE,
+    LINK_PHASE_FADE_OUT,
+};
+
+enum GameCubeLinkChoice {
+    LINK_CHOICE_YES = 1,
+    LINK_CHOICE_NO = 2,
+};
+
+enum GameCubeLinkDialoguePhase {
+    LINK_DIALOGUE_WAIT_FOR_MESSAGE,
+    LINK_DIALOGUE_WAIT_FOR_CHOICE,
+};
+
 struct GameCubeLinkUiCore : HardwareContext, JoyBusLinkProtocol {
     GameCubeLinkUiCore(GameStateSaveImage * image);
     virtual ~GameCubeLinkUiCore();

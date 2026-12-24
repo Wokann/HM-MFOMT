@@ -14,7 +14,7 @@ GameCubeLinkUiCore::GameCubeLinkUiCore(GameStateSaveImage * image)
     : result(GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED),
       data(new GameCubeLinkSaveData(image)), save(image),
       ui(0, 29, 0, 0, ObjTileCollection(), ObjPaletteCollection()),
-      music(1), link_ui_initial_byte(0), phase(0), phase_changed(true)
+      music(1), link_ui_initial_byte(0), phase(LINK_PHASE_SHOW_RESTRICTION), phase_changed(true)
 {
 }
 
@@ -37,7 +37,7 @@ void GameCubeLinkUiCore::Run()
     CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], 32);
     FillHardwareDma3(0x03FF03FF, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     OpenUiWindow(&ui);
-    ui.ShowPortrait(0x38);
+    ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
     SetUiWindowNameplate(&ui, save->npcs.GetCharacterName(ENTITY_HARVEST_GODDESS));
     ExchangeInterruptHandler(IRQ_INDEX_SERIAL, HandleJoyBusInterrupt);
     AcknowledgeAndEnableInterrupts(INTR_FLAG_SERIAL);
@@ -63,65 +63,65 @@ void GameCubeLinkUiCore::Run()
         if (phase_changed) {
             phase_changed = false;
             switch (phase) {
-            case 0: break;
-            case 1: break;
-            case 2: break;
-            case 3: break;
-            case 4: break;
-            case 5: break;
-            case 6:
+            case LINK_PHASE_SHOW_RESTRICTION: break;
+            case LINK_PHASE_WAIT_FOR_RESTRICTION: break;
+            case LINK_PHASE_ASK_TO_EXCHANGE: break;
+            case LINK_PHASE_WAIT_FOR_CHOICE: break;
+            case LINK_PHASE_START_TRANSFER: break;
+            case LINK_PHASE_WAIT_FOR_TRANSFER: break;
+            case LINK_PHASE_WAIT_FOR_ERROR:
                 switch (GetResult()) {
                 case TRANSFER_SUCCESS: break;
                 case TRANSFER_CANCELED_OR_FAILED:
                     SetUiWindowText(&ui, gText_LinkCommunication_QuitCommunication);
-                    ui.ShowPortrait(0x38);
+                    ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
                     break;
                 case TRANSFER_CANCELED_BY_PARTNER:
                     SetUiWindowText(&ui, gText_LinkCommunication_OtherPlayerCanceled);
-                    ui.ShowPortrait(0x3A);
+                    ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
                     break;
                 case TRANSFER_RECORD_REJECTED:
                     SetUiWindowText(&ui, gText_LinkCommunication_IncompatibleGameData);
-                    ui.ShowPortrait(0x3A);
+                    ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
                     break;
                 }
                 break;
-            case 7: break;
-            case 8: break;
+            case LINK_PHASE_WAIT_FOR_MESSAGE: break;
+            case LINK_PHASE_FADE_OUT: break;
             }
         }
         switch (phase) {
-        case 0:
+        case LINK_PHASE_SHOW_RESTRICTION:
             SetUiWindowText(&ui, gText_LinkCommunication_ExchangeRestriction);
-            ui.ShowPortrait(0x38);
-            SetPhase(1);
+            ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
+            SetPhase(LINK_PHASE_WAIT_FOR_RESTRICTION);
             break;
-        case 1:
+        case LINK_PHASE_WAIT_FOR_RESTRICTION:
             if (ui_state == UI_WINDOW_READY)
-                SetPhase(2);
+                SetPhase(LINK_PHASE_ASK_TO_EXCHANGE);
             break;
-        case 2:
+        case LINK_PHASE_ASK_TO_EXCHANGE:
             SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ActionQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No, nullptr, nullptr, nullptr);
-            ui.ShowPortrait(0x39);
-            SetPhase(3);
+            ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
+            SetPhase(LINK_PHASE_WAIT_FOR_CHOICE);
             break;
-        case 3:
+        case LINK_PHASE_WAIT_FOR_CHOICE:
             if (ui_state == UI_WINDOW_READY) {
                 switch (ui.GetChoiceResult()) {
-                case 1:
-                    SetPhase(4);
+                case LINK_CHOICE_YES:
+                    SetPhase(LINK_PHASE_START_TRANSFER);
                     break;
-                case 2:
+                case LINK_CHOICE_NO:
                     SetUiWindowText(&ui, gText_LinkCommunication_Declined);
-                    ui.ShowPortrait(0x3A);
-                    SetPhase(7);
+                    ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
+                    SetPhase(LINK_PHASE_WAIT_FOR_MESSAGE);
                     result = GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED;
                     break;
                 }
             }
             break;
-        case 4: {
+        case LINK_PHASE_START_TRANSFER: {
             PrepareGameCubeLinkOutgoingData(data.Get());
             u32 local_code = GetGameCubeLinkLocalGameCode(data.Get());
             u32 remote_code = GetGameCubeLinkRemoteGameCode(data.Get());
@@ -131,16 +131,16 @@ void GameCubeLinkUiCore::Run()
             void * incoming = GetGameCubeLinkIncomingPacket(data.Get());
             u32 incoming_size = GetGameCubeLinkIncomingSize(data.Get());
             Initialize(local_code, remote_code, ids, outgoing, outgoing_size, incoming, incoming_size);
-            SetPhase(5);
+            SetPhase(LINK_PHASE_WAIT_FOR_TRANSFER);
             break;
         }
-        case 5:
+        case LINK_PHASE_WAIT_FOR_TRANSFER:
             phase_changed = true;
             if (IsFinished()) {
                 if (GetResult() == TRANSFER_SUCCESS) {
                     SetUiWindowText(&ui, gText_LinkCommunication_Complete);
-                    ui.ShowPortrait(0x39);
-                    SetPhase(7);
+                    ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
+                    SetPhase(LINK_PHASE_WAIT_FOR_MESSAGE);
                     result = GAMECUBE_LINK_RESULT_SUCCESS;
                     save->link_record.SetPartnerSaveId(GetGameCubeLinkReceivedSaveId(data.Get()));
                     copy_n_ptrs(GetGameCubeLinkReceivedMilestones(data.Get()),
@@ -155,31 +155,31 @@ void GameCubeLinkUiCore::Run()
                     DecodeGameCubeLinkReceivedChildName(data.Get(), child_name);
                     save->link_record.partner_child_name = child_name;
                 } else {
-                    SetPhase(6);
+                    SetPhase(LINK_PHASE_WAIT_FOR_ERROR);
                 }
             }
             break;
-        case 6:
+        case LINK_PHASE_WAIT_FOR_ERROR:
             if (ui.GetState() == UI_WINDOW_READY) {
                 switch (GetResult()) {
                 case TRANSFER_RECORD_REJECTED:
                     SetUiWindowText(&ui, gText_LinkCommunication_QuitCommunication);
-                    ui.ShowPortrait(0x38);
-                    SetPhase(7);
+                    ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
+                    SetPhase(LINK_PHASE_WAIT_FOR_MESSAGE);
                     result = GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA;
                     break;
                 case TRANSFER_CANCELED_BY_PARTNER:
                     SetUiWindowText(&ui, gText_LinkCommunication_QuitCommunication);
-                    ui.ShowPortrait(0x38);
+                    ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
                     // fall through
                 default:
-                    SetPhase(7);
+                    SetPhase(LINK_PHASE_WAIT_FOR_MESSAGE);
                     result = GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED;
                     break;
                 }
             }
             break;
-        case 7:
+        case LINK_PHASE_WAIT_FOR_MESSAGE:
             if (ui_state == UI_WINDOW_READY) {
                 ResetJoyBusLinkRegisters();
                 finished = true;
@@ -189,10 +189,10 @@ void GameCubeLinkUiCore::Run()
                     fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
                 }
                 GetHardwareCommandList(&this->state)->Append(blend.object);
-                SetPhase(8);
+                SetPhase(LINK_PHASE_FADE_OUT);
             }
             break;
-        case 8:
+        case LINK_PHASE_FADE_OUT:
             break;
         }
         DispatchStateAction();
@@ -263,8 +263,8 @@ extern "C" u32 PollDecision__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 {
     u8 pressed = ::GetHardwarePressedKeys(&core->state) & B_BUTTON;
     if (pressed != 0)
-        return 1;
-    return 0;
+        return LINK_INPUT_CANCEL;
+    return LINK_INPUT_NONE;
 }
 
 extern "C" void EnterDecision__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
@@ -279,21 +279,21 @@ extern "C" void ActConfirmation__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 
 extern "C" u32 PollConfirmation__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 {
-    u32 result = 0;
+    u32 result = LINK_INPUT_NONE;
     switch (core->dialogue_phase) {
-    case 0:
+    case LINK_DIALOGUE_WAIT_FOR_MESSAGE:
         if (core->ui.GetState() == UI_WINDOW_READY) {
-            core->dialogue_phase = 1;
+            core->dialogue_phase = LINK_DIALOGUE_WAIT_FOR_CHOICE;
             SetUiWindowPromptChoices(&core->ui, gText_LinkCommunication_ProceedQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No,
                 nullptr, nullptr, nullptr);
         }
         break;
-    case 1:
+    case LINK_DIALOGUE_WAIT_FOR_CHOICE:
         if (core->ui.GetState() == UI_WINDOW_READY) {
             switch (core->ui.GetChoiceResult()) {
-            case 1: result = 2; break;
-            case 2: result = 3; break;
+            case LINK_CHOICE_YES: result = LINK_INPUT_YES; break;
+            case LINK_CHOICE_NO: result = LINK_INPUT_NO; break;
             }
         }
         break;
@@ -320,8 +320,8 @@ extern "C" u32 PollConnect__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
 {
     u8 pressed = ::GetHardwarePressedKeys(&core->state) & B_BUTTON;
     if (pressed != 0)
-        return 1;
-    return 0;
+        return LINK_INPUT_CANCEL;
+    return LINK_INPUT_NONE;
 }
 
 extern "C" void EnterConnect__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
@@ -402,7 +402,7 @@ void LinkWordProtocol::StartConnect()
 
 void LinkWordProtocol::UpdateConnect(u32 input)
 {
-    if (input == 1)
+    if (input == LINK_INPUT_CANCEL)
         CancelTransfer();
     if (IsTransferComplete()) {
         if (HasTransferError()) {
@@ -466,11 +466,11 @@ void LinkWordProtocol::StartConfirmation()
 void LinkWordProtocol::UpdateConfirmation(u32 input)
 {
     switch (input) {
-    case 2:
+    case LINK_INPUT_YES:
         accepted = true;
         next_state = &gLinkWordProtocolDecision;
         break;
-    case 3:
+    case LINK_INPUT_NO:
         accepted = false;
         next_state = &gLinkWordProtocolDecision;
         break;
@@ -487,7 +487,7 @@ void LinkWordProtocol::StartDecision()
 
 void LinkWordProtocol::UpdateDecision(u32 input)
 {
-    if (input == 1)
+    if (input == LINK_INPUT_CANCEL)
         CancelTransfer();
     if (IsTransferComplete()) {
         if (HasTransferError()) {
@@ -541,10 +541,10 @@ void LinkWordProtocol::StartRetry()
 void LinkWordProtocol::UpdateRetry(u32 input)
 {
     switch (input) {
-    case 2:
+    case LINK_INPUT_YES:
         next_state = &gLinkWordProtocolConnect;
         break;
-    case 3:
+    case LINK_INPUT_NO:
         result = TRANSFER_CANCELED_OR_FAILED;
         next_state = &gLinkWordProtocolFinished;
         break;
@@ -609,7 +609,7 @@ void LinkBlockProtocol::StartConnect()
 
 void LinkBlockProtocol::UpdateConnect(u32 input)
 {
-    if (input == 1)
+    if (input == LINK_INPUT_CANCEL)
         CancelTransfer();
     if (IsTransferComplete()) {
         if (HasTransferError()) {
@@ -673,11 +673,11 @@ void LinkBlockProtocol::StartConfirmation()
 void LinkBlockProtocol::UpdateConfirmation(u32 input)
 {
     switch (input) {
-    case 2:
+    case LINK_INPUT_YES:
         accepted = true;
         next_state = &gLinkBlockProtocolDecision;
         break;
-    case 3:
+    case LINK_INPUT_NO:
         accepted = false;
         next_state = &gLinkBlockProtocolDecision;
         break;
@@ -694,7 +694,7 @@ void LinkBlockProtocol::StartDecision()
 
 void LinkBlockProtocol::UpdateDecision(u32 input)
 {
-    if (input == 1)
+    if (input == LINK_INPUT_CANCEL)
         CancelTransfer();
     if (IsTransferComplete()) {
         if (HasTransferError()) {
@@ -748,10 +748,10 @@ void LinkBlockProtocol::StartRetry()
 void LinkBlockProtocol::UpdateRetry(u32 input)
 {
     switch (input) {
-    case 2:
+    case LINK_INPUT_YES:
         next_state = &gLinkBlockProtocolConnect;
         break;
-    case 3:
+    case LINK_INPUT_NO:
         result = TRANSFER_CANCELED_OR_FAILED;
         next_state = &gLinkBlockProtocolFinished;
         break;
@@ -764,7 +764,7 @@ void LinkBlockProtocol::ActRetry()
 
 u32 LinkBlockProtocol::PollRetry()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkBlockProtocol::EnterRetry()
@@ -777,7 +777,7 @@ void LinkBlockProtocol::ActFinished()
 
 u32 LinkBlockProtocol::PollFinished()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkBlockProtocol::EnterFinished()
@@ -790,7 +790,7 @@ void LinkBlockProtocol::ActPayload()
 
 u32 LinkBlockProtocol::PollPayload()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkBlockProtocol::EnterPayload()
@@ -803,7 +803,7 @@ void LinkBlockProtocol::ActDecision()
 
 u32 LinkBlockProtocol::PollDecision()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkBlockProtocol::EnterDecision()
@@ -816,7 +816,7 @@ void LinkBlockProtocol::ActConfirmation()
 
 u32 LinkBlockProtocol::PollConfirmation()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkBlockProtocol::EnterConfirmation()
@@ -829,7 +829,7 @@ void LinkBlockProtocol::ActRecordCheck()
 
 u32 LinkBlockProtocol::PollRecordCheck()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkBlockProtocol::EnterRecordCheck()
@@ -842,7 +842,7 @@ void LinkBlockProtocol::ActMetadata()
 
 u32 LinkBlockProtocol::PollMetadata()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkBlockProtocol::EnterMetadata()
@@ -855,7 +855,7 @@ void LinkBlockProtocol::ActConnect()
 
 u32 LinkBlockProtocol::PollConnect()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkBlockProtocol::EnterConnect()
@@ -873,7 +873,7 @@ void LinkWordProtocol::ActRetry()
 
 u32 LinkWordProtocol::PollRetry()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkWordProtocol::EnterRetry()
@@ -886,7 +886,7 @@ void LinkWordProtocol::ActFinished()
 
 u32 LinkWordProtocol::PollFinished()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkWordProtocol::EnterFinished()
@@ -899,7 +899,7 @@ void LinkWordProtocol::ActPayload()
 
 u32 LinkWordProtocol::PollPayload()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkWordProtocol::EnterPayload()
@@ -912,7 +912,7 @@ void LinkWordProtocol::ActDecision()
 
 u32 LinkWordProtocol::PollDecision()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkWordProtocol::EnterDecision()
@@ -925,7 +925,7 @@ void LinkWordProtocol::ActConfirmation()
 
 u32 LinkWordProtocol::PollConfirmation()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkWordProtocol::EnterConfirmation()
@@ -938,7 +938,7 @@ void LinkWordProtocol::ActRecordCheck()
 
 u32 LinkWordProtocol::PollRecordCheck()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkWordProtocol::EnterRecordCheck()
@@ -951,7 +951,7 @@ void LinkWordProtocol::ActMetadata()
 
 u32 LinkWordProtocol::PollMetadata()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkWordProtocol::EnterMetadata()
@@ -964,7 +964,7 @@ void LinkWordProtocol::ActConnect()
 
 u32 LinkWordProtocol::PollConnect()
 {
-    return 0;
+    return LINK_INPUT_NONE;
 }
 
 void LinkWordProtocol::EnterConnect()
