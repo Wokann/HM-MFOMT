@@ -46,7 +46,7 @@ void WineryShopSceneCore::Run()
     u32 i = 0;
     if (i < catalog.Size()) {
         u32 const * count;
-        ShopScreenList<ShopScreenRow, 40> * list;
+        ShopScreenList<ShopScreenRow, SHOP_LIST_CAPACITY> * list;
         do {
             count = &catalog.count;
             list = &rows;

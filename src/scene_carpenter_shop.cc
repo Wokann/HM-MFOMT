@@ -19,7 +19,7 @@
 #include "scene_carpenter_shop.hh"
 
 CarpenterShopSceneCore::CarpenterShopSceneCore(GameStateSaveImage * image)
-    : ShopScreenCore(image), quantity_description(), phase(0),
+    : ShopScreenCore(image), quantity_description(), phase(CARPENTER_SELECT_PRODUCT),
       has_purchased(false), remodel_catalog(),
       label_tiles(),
       remodel_description(gText_Carpenter_InitialPageBreak),
@@ -38,11 +38,11 @@ i32 CarpenterShopSceneCore::DrawCatalog()
     u32 * catalog_begin = catalog.Begin();
     u32 * catalog_end = catalog.End();
     catalog.count = static_cast<u32 volatile &>(catalog.count) - (catalog_end - catalog_begin);
-    ShopScreenList<u32, 40> * stock = &catalog;
+    ShopScreenList<u32, SHOP_LIST_CAPACITY> * stock = &catalog;
     // The narrowed count has a zero high half. Keep the insertion base
     // separate from the capacity check until agbcp folds the offset.
     stock += static_cast<u16>(stock->count) >> 16;
-    if (catalog.count < 40) {
+    if (catalog.count < SHOP_LIST_CAPACITY) {
         u32 * destination = &stock->entries[catalog.count];
         if (destination)
             *destination = CARPENTER_BUY_LUMBER;
@@ -75,12 +75,12 @@ i32 CarpenterShopSceneCore::DrawCatalog()
     IndexedResourceGroupResult group;
     i32 tile_row = 4;
 
-    ShopScreenList<ShopScreenRow, 40> * list = &rows;
+    ShopScreenList<ShopScreenRow, SHOP_LIST_CAPACITY> * list = &rows;
     ShopScreenRow * const first = rows.Begin();
     ShopScreenRow * last = rows.End();
     ShopScreenRow * const stop = last;
 
-    ShopScreenList<ShopScreenRow, 40> * output = list;
+    ShopScreenList<ShopScreenRow, SHOP_LIST_CAPACITY> * output = list;
     ShopScreenRow * current = first;
     // The same folded offset separates the row count from the traversal cursor.
     u32 const offset = static_cast<u16>(rows.count) >> 16;
@@ -120,16 +120,16 @@ i32 CarpenterShopSceneCore::DrawCatalog()
                 row.y = tile_row * 8;
                 row.tiles = group.tiles.GetData();
                 row.palette = group.palettes.GetData();
-                if (rows.count < 40) {
+                if (rows.count < SHOP_LIST_CAPACITY) {
                     ShopScreenRow * dst = &output->entries[rows.count];
                     if (dst)
                         *dst = row;
                     ++rows.count;
                 }
             } else {
-                u16 tile = index * 36;
-                Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile + 0xD0),
-                    18, 2, 0, 32);
+                u16 tile = index * CarpenterShopLabelTiles::TileCount;
+                Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile + SHOP_LABEL_FIRST_TILE),
+                    CarpenterShopLabelTiles::TileWidth, 2, 0, 32);
             }
             tile_row += 2;
             ++i;
@@ -159,12 +159,13 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
     // Keep the first tile in the same register as the list count address after clearing the rows.
     u32 tile;
     do {
-        tile = label * (18 * 2) + 208;
+        tile = label * CarpenterShopLabelTiles::TileCount + SHOP_LABEL_FIRST_TILE;
     } while (0);
-    for (i32 i = 0; i < 3; ++i) {
-        Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile), 18, 2, 0, 32);
+    for (i32 i = 0; i < CARPENTER_REMODEL_CHOICE_COUNT; ++i) {
+        Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile),
+            CarpenterShopLabelTiles::TileWidth, 2, 0, 32);
         tile_row += 2;
-        tile += 36;
+        tile += CarpenterShopLabelTiles::TileCount;
     }
     return tile_row;
 }
@@ -235,7 +236,7 @@ struct CarpenterShopSelection {
 static inline void RepositionCarpenterCatalog(CarpenterShopSceneCore * shop, i32 row_count)
 {
     shop->scroll_y = 0;
-    shop->cursor.y = 40;
+    shop->cursor.y = SHOP_FIRST_ROW_Y;
     ResetScrollPosition(shop->scroll.Get(), shop->scroll_y);
     SetScrollBottomLimit(shop->scroll.Get(), (row_count + 8) * 8);
 }
@@ -265,7 +266,7 @@ void CarpenterShopSceneCore::Run()
         label_tiles[index].Clear();
         label_tiles[index].DrawStringExt(0, 0, entry.menu_text, 0, 1);
 
-        u32 tile = 0xD0 + index * CarpenterShopLabelTiles::TileCount;
+        u32 tile = SHOP_LABEL_FIRST_TILE + index * CarpenterShopLabelTiles::TileCount;
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
         u32 const * data = label_tiles[index].TileData();
         // Keep the queue live separately while building the transfer.
@@ -800,7 +801,7 @@ SceneTransitionOwner CarpenterShopScene::Run()
 
 #include FOMT_TEXT_INCLUDE(scene_carpenter_shop_1.cc)
 
-CarpenterCatalogEntry const gCarpenterCatalog[] = {
+CarpenterCatalogEntry const gCarpenterCatalog[CARPENTER_PRODUCT_COUNT] = {
     { gText_Carpenter_Lumber                     , 50       , 0  , Gotz::CONSTRUCTION_NONE                   , nullptr },
     { gText_Carpenter_GoldenLumber               , 100000   , 0  , Gotz::CONSTRUCTION_NONE                   , nullptr },
     { gText_Carpenter_HouseExtension             , 3000     , 200, Gotz::CONSTRUCTION_UPGRADE_FARMHOUSE      , gText_Carpenter_HouseExtensionFirstCost },

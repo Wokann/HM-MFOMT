@@ -15,6 +15,7 @@
 #include "ui_text_rows.hh"
 
 enum {
+    SHOP_LIST_CAPACITY = 40,
     SHOP_FIRST_ROW_Y = 40,
     SHOP_SECOND_ROW_Y = 56,
     SHOP_THIRD_ROW_Y = 72,
@@ -26,6 +27,7 @@ enum {
     SHOP_VIEWPORT_HEIGHT = 160,
     SHOP_PRICE_COLUMN = 25,
     SHOP_PRICE_FIRST_TILE = 0xA0,
+    SHOP_LABEL_FIRST_TILE = 0xD0,
     SHOP_QUANTITY_SELECTOR_COLUMN = 5,
 };
 
@@ -122,7 +124,7 @@ struct ShopScreenCursorY {
 };
 struct ShopScreenCursor {
     explicit ShopScreenCursor(IndexedResourceProvider * provider)
-        : x(12), y(40), handle(provider, 0, 0x100), visible(1), scroll_frames(0) {}
+        : x(12), y(SHOP_FIRST_ROW_Y), handle(provider, 0, ANIMATION_STEP_NORMAL), visible(1), scroll_frames(0) {}
     i16 x;
     ShopScreenCursorY y;
     IndexedResourceHandle handle;
@@ -148,8 +150,8 @@ struct ShopScreenCore : HardwareContext {
     HardwareMusicPlayerSlot music;
     SmartPtr<ScrollState> scroll;
     // Fixed native capacities, not counts of the current shop's ROM catalog.
-    ShopScreenList<ShopScreenRow, 40> rows;
-    ShopScreenList<u32, 40> catalog;
+    ShopScreenList<ShopScreenRow, SHOP_LIST_CAPACITY> rows;
+    ShopScreenList<u32, SHOP_LIST_CAPACITY> catalog;
     UiStateOwner dialog;
     i32 previous_dialog_state;
     i32 dialog_state;

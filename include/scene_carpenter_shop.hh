@@ -31,7 +31,10 @@ enum CarpenterShopProduct {
     CARPENTER_RED_MAILBOX = 17,
     CARPENTER_BLUE_MAILBOX = 18,
     CARPENTER_STRANGE_MAILBOX = 19,
+    CARPENTER_PRODUCT_COUNT,
 };
+
+enum { CARPENTER_REMODEL_CHOICE_COUNT = 3 };
 
 enum CarpenterShopPhase {
     CARPENTER_SELECT_PRODUCT,
@@ -77,8 +80,8 @@ struct CarpenterShopSceneCore : ShopScreenCore {
     FixedStr<99> quantity_description;
     i32 phase;
     bool has_purchased;
-    ShopScreenList<u32, 3> remodel_catalog;
-    CarpenterShopLabelTiles label_tiles[20];
+    ShopScreenList<u32, CARPENTER_REMODEL_CHOICE_COUNT> remodel_catalog;
+    CarpenterShopLabelTiles label_tiles[CARPENTER_PRODUCT_COUNT];
     FixedStr<127> remodel_description;
     bool lumber_bin_was_full;
 };
@@ -150,6 +153,6 @@ extern char const gText_Carpenter_AreYouSureNow_2[];
 extern char const gText_Carpenter_NeedAnythingMore[];
 extern char const gText_Carpenter_InitialPageBreak[];
 
-extern CarpenterCatalogEntry const gCarpenterCatalog[];
+extern CarpenterCatalogEntry const gCarpenterCatalog[CARPENTER_PRODUCT_COUNT];
 
 #endif // SCENE_CARPENTER_SHOP_HH

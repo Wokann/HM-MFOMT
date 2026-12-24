@@ -58,7 +58,7 @@ i32 WonShopSceneCore::DrawCatalog()
     ShopScreenSprite icon(&archive);
     IndexedResourceGroupResult group;
 
-    ShopScreenList<ShopScreenRow, 40> * list = &rows;
+    ShopScreenList<ShopScreenRow, SHOP_LIST_CAPACITY> * list = &rows;
     ShopScreenRow * const first = rows.Begin();
     ShopScreenRow * const end = rows.End();
     ShopScreenRow * finish = end;

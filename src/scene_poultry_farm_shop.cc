@@ -48,7 +48,7 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
         do {
             u32 item_index = catalog[index];
             PoultryShopCatalogEntry item = gPoultryShopCatalog[item_index];
-            u32 tile_id = item_index * 24 + 208;
+            u32 tile_id = item_index * PoultryShopNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
             if (item.mode <= 1) {
                 ShopScreenRow row;
                 row.x = 16;
@@ -88,7 +88,6 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
     i32 tile_row = FIRST_SALE_TILE_ROW;
 
     u32 const FIRST_CHICKEN_LABEL = 4;
-    u32 const LABEL_TILE_BASE = 208;
     u32 const AFFECTION_HEART_TILE = 0x1F0;
     u32 const AFFECTION_HEART_PALETTE_BANK = 1;
     u32 const ICON_X = 16;
@@ -125,7 +124,7 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
 
         name_tiles[index].Clear();
         name_tiles[index].DrawStringExt(0, 0, chicken->GetName(), 0, 1);
-        u32 const label_tile = (index + FIRST_CHICKEN_LABEL) * PoultryShopNameTiles::TileCount + LABEL_TILE_BASE;
+        u32 const label_tile = (index + FIRST_CHICKEN_LABEL) * PoultryShopNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
         // Take the queue address before resolving the name tiles.
         HardwareDmaQueue * available = GetHardwareDmaQueue(&state);
         u32 const * tiles = name_tiles[index].TileData();
@@ -287,7 +286,7 @@ i32 PoultryFarmShopSceneCore::Run()
         name_tiles[i].Clear();
         if (i > POULTRY_PRODUCT_MEDICINE)
             name_tiles[i].DrawStringExt(0, 0, entry.primary_text, 0, 1);
-        u32 const tile = 208 + i * PoultryShopNameTiles::TileCount;
+        u32 const tile = SHOP_LABEL_FIRST_TILE + i * PoultryShopNameTiles::TileCount;
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&state), name_tiles[i].TileData(),
             BG_VRAM_TILES[tile], name_tiles[i].TileBytes());
     }
@@ -446,7 +445,7 @@ i32 PoultryFarmShopSceneCore::Run()
                         ClearScrollBuffer(scroll.Get());
                         row_count = DrawChickenSaleList();
                         scroll_y = 0;
-                        cursor.y = 40;
+                        cursor.y = SHOP_FIRST_ROW_Y;
                         ResetScrollPosition(scroll.Get(), scroll_y);
                         SetScrollBottomLimit(scroll.Get(), (row_count + 8) * 8);
                         selected_row = 0;
@@ -493,7 +492,7 @@ i32 PoultryFarmShopSceneCore::Run()
                     ClearScrollBuffer(scroll.Get());
                     row_count = DrawCatalog();
                     scroll_y = 0;
-                    cursor.y = 40;
+                    cursor.y = SHOP_FIRST_ROW_Y;
                     ResetScrollPosition(scroll.Get(), scroll_y);
                     SetScrollBottomLimit(scroll.Get(), (row_count + 8) * 8);
                     phase = POULTRY_BROWSE;
@@ -612,7 +611,7 @@ i32 PoultryFarmShopSceneCore::Run()
                     ClearScrollBuffer(scroll.Get());
                     row_count = DrawCatalog();
                     scroll_y = 0;
-                    cursor.y = 40;
+                    cursor.y = SHOP_FIRST_ROW_Y;
                     ResetScrollPosition(scroll.Get(), scroll_y);
                     SetScrollBottomLimit(scroll.Get(), (row_count + 8) * 8);
                     selected_row = 0;

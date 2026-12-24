@@ -56,7 +56,7 @@ void ClinicShopSceneCore::Run()
     IndexedResourceGroupResult group;
 
     u32 const * item_count;
-    ShopScreenList<ShopScreenRow, 40> * display_rows;
+    ShopScreenList<ShopScreenRow, SHOP_LIST_CAPACITY> * display_rows;
     u32 i = 0;
     if (i < catalog.Size()) {
         do {

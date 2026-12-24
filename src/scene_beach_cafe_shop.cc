@@ -47,7 +47,7 @@ void BeachCafeShopSceneCore::UpdateDescription(u32 selection)
 
 namespace {
 
-typedef ShopScreenList<u32, 40> ShopCatalog;
+typedef ShopScreenList<u32, SHOP_LIST_CAPACITY> ShopCatalog;
 
 }
 

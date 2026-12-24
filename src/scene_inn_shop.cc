@@ -140,7 +140,7 @@ void InnShopSceneCore::Run()
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&state);
         HardwareBlendObject * active = *active_slot;
-        ShopScreenList<u32, 40> * menu = &catalog;
+        ShopScreenList<u32, SHOP_LIST_CAPACITY> * menu = &catalog;
         if (!active->IsLinked()) {
             if (closing) {
                 delete active;

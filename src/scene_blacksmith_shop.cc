@@ -104,7 +104,6 @@ void BlacksmithShopSceneCore::DrawCatalog()
     u32 const icon_column = 26;
     u32 const price_tile = SHOP_PRICE_FIRST_TILE;
     u32 const icon_tile = 0x20;
-    u32 const label_base = 0xD0;
     u32 offset = offsetof(BlacksmithShopSceneCore, label_tiles);
 
     ClearScrollBuffer(scroll.Get());
@@ -114,7 +113,7 @@ void BlacksmithShopSceneCore::DrawCatalog()
     for (u32 index = 0; index < catalog.Size(); row += label_height, ++index) {
         u32 & selected = catalog[index];
         BlacksmithCatalogEntry entry = gBlacksmithCatalog[selected];
-        u32 first_tile = label_base + selected * (label_width * label_height);
+        u32 first_tile = SHOP_LABEL_FIRST_TILE + selected * BlacksmithShopLabelTiles::TileCount;
         if (entry.entry_kind == BLACKSMITH_ENTRY_TOOL) {
             DrawMenuDecimal(entry.price, &scroll->rows[row][price_column],
                 price_tile, 0, map_stride);
@@ -177,7 +176,7 @@ void BlacksmithShopSceneCore::DrawCatalog()
         }
     }
     scroll_y = 0;
-    cursor.y = 40;
+    cursor.y = SHOP_FIRST_ROW_Y;
     ResetScrollPosition(scroll.Get(), static_cast<i16>(scroll_y));
     SetScrollBottomLimit(scroll.Get(), static_cast<i16>((row + 8) * 8));
 }

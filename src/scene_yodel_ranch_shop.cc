@@ -47,7 +47,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
         do {
             u32 item_index = catalog[index];
             LivestockShopCatalogEntry item = gLivestockShopCatalog[item_index];
-            u32 tile_id = item_index * YodelRanchNameTiles::TileCount + 208;
+            u32 tile_id = item_index * YodelRanchNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
             if (item.mode == 0 || item.mode == 2) {
                 ShopScreenRow row;
                 row.x = 16;
@@ -96,7 +96,6 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
     u32 const LABEL_WIDTH = YodelRanchNameTiles::TileWidth;
     u32 const LABEL_HEIGHT = 2;
     u32 const HEART_PALETTE = 1;
-    u32 const TILE_BASE = 0xD0;
     u32 const HEART_TILE = 0x328;
     u32 const HEART_COLUMN = 19;
     u32 const NAME_COLUMN = 6;
@@ -151,7 +150,7 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
         else
             name_tiles[index].DrawStringExt(0, 0, sheep->GetName(), 0, 1);
 
-        u32 first_tile = TILE_BASE + (index + FIRST_LABEL) * YodelRanchNameTiles::TileCount;
+        u32 first_tile = SHOP_LABEL_FIRST_TILE + (index + FIRST_LABEL) * YodelRanchNameTiles::TileCount;
         // Resolve the name buffer before keeping the queue across growth.
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
         u32 const * data = name_tiles[index].TileData();
@@ -405,7 +404,7 @@ i32 YodelRanchShopSceneCore::Run()
         name_tiles[i].Clear();
         if (item.mode != 0 && item.mode != 2)
             name_tiles[i].DrawStringExt(0, 0, item.primary_text, 0, 1);
-        u32 tile = i * YodelRanchNameTiles::TileCount + 0xD0;
+        u32 tile = i * YodelRanchNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
         u32 const * tiles = name_tiles[i].TileData();
         // Bind the queue after taking the address of the source tiles.
@@ -611,7 +610,7 @@ i32 YodelRanchShopSceneCore::Run()
                                 ClearScrollBuffer(scroll.Get());
                                 row = DrawAnimalSaleList(30);
                                 scroll_y = 0;
-                                cursor.y = 40;
+                                cursor.y = SHOP_FIRST_ROW_Y;
                                 ResetScrollPosition(scroll.Get(), scroll_y);
                                 SetScrollBottomLimit(scroll.Get(), (row + 8) * 8);
                                 selected_row = 0;
@@ -654,7 +653,7 @@ i32 YodelRanchShopSceneCore::Run()
                                 ClearScrollBuffer(scroll.Get());
                                 row = DrawAnimalSaleList(31);
                                 scroll_y = 0;
-                                cursor.y = 40;
+                                cursor.y = SHOP_FIRST_ROW_Y;
                                 ResetScrollPosition(scroll.Get(), scroll_y);
                                 SetScrollBottomLimit(scroll.Get(), (row + 8) * 8);
                                 selected_row = 0;
@@ -698,7 +697,7 @@ i32 YodelRanchShopSceneCore::Run()
                     ClearScrollBuffer(scroll.Get());
                     row = DrawCatalog();
                     scroll_y = 0;
-                    cursor.y = 40;
+                    cursor.y = SHOP_FIRST_ROW_Y;
                     ResetScrollPosition(scroll.Get(), scroll_y);
                     SetScrollBottomLimit(scroll.Get(), (row + 8) * 8);
                     phase = LIVESTOCK_BROWSE;
@@ -813,7 +812,7 @@ i32 YodelRanchShopSceneCore::Run()
                 ClearScrollBuffer(scroll.Get());
                 row = DrawCatalog();
                 scroll_y = 0;
-                cursor.y = 40;
+                cursor.y = SHOP_FIRST_ROW_Y;
                 ResetScrollPosition(scroll.Get(), scroll_y);
                 SetScrollBottomLimit(scroll.Get(), (row + 8) * 8);
                 // Take the phase address before clearing the selection.
@@ -890,7 +889,7 @@ i32 YodelRanchShopSceneCore::Run()
                     ClearScrollBuffer(scroll.Get());
                     row = DrawCatalog();
                     scroll_y = 0;
-                    cursor.y = 40;
+                    cursor.y = SHOP_FIRST_ROW_Y;
                     ResetScrollPosition(scroll.Get(), scroll_y);
                     SetScrollBottomLimit(scroll.Get(), (row + 8) * 8);
                     selected_row = 0;

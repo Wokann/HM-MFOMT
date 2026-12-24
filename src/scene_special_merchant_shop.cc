@@ -101,7 +101,7 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
     }
 
     scroll_y = 0;
-    cursor.y.value = 40;
+    cursor.y.value = SHOP_FIRST_ROW_Y;
     ResetScrollPosition(scroll.Get(), scroll_y);
     SetScrollBottomLimit(scroll.Get(), (tile_row + 8) * 8);
 }
@@ -241,7 +241,7 @@ void SpecialMerchantShopSceneCore::Run()
                 UpdateShopInputState(this, catalog.Size());
                 break;
             case SPECIAL_MERCHANT_BUY_ONE: {
-                ShopScreenList<u32, 40> & choices = catalog;
+                ShopScreenList<u32, SHOP_LIST_CAPACITY> & choices = catalog;
                 entry = gSpecialMerchantShopCatalog[choices[selected_row]];
                 SubtractMoneyFromAccount(&save->money_account, entry.price);
                 DrawShopMoney(this);
