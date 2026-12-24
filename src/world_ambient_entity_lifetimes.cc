@@ -10,7 +10,7 @@ inline WorldAmbientSquirrel::WorldAmbientSquirrel(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -23,7 +23,7 @@ inline WorldAmbientBee::WorldAmbientBee(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -36,7 +36,7 @@ inline WorldAmbientDragonfly::WorldAmbientDragonfly(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -49,7 +49,7 @@ inline WorldAmbientLadybug::WorldAmbientLadybug(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -62,7 +62,7 @@ inline WorldAmbientWhiteButterfly::WorldAmbientWhiteButterfly(GameObject * world
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = CHOOSE_ACTION;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
     height_q16 = 0;
@@ -77,7 +77,7 @@ inline WorldAmbientPerchingInsect::WorldAmbientPerchingInsect(GameObject * world
     // The native restore path reads only the current saved nibble.
     perch_index = SelectWorldAmbientSpawnPosition(this, &motion, state.perch_index);
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = BEGIN_PERCH;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
     vertical_offset = -8;
@@ -91,7 +91,7 @@ inline WorldAmbientMonkey::WorldAmbientMonkey(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -104,7 +104,7 @@ inline WorldAmbientFox::WorldAmbientFox(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -117,7 +117,7 @@ inline WorldAmbientRabbit::WorldAmbientRabbit(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -130,7 +130,7 @@ inline WorldAmbientSnake::WorldAmbientSnake(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -143,7 +143,7 @@ inline WorldAmbientBlueInsect::WorldAmbientBlueInsect(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = TRY_CALL;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }
@@ -156,7 +156,7 @@ inline WorldAmbientBrownInsect::WorldAmbientBrownInsect(GameObject * world,
     motion.x = state.x;
     motion.y = state.y;
     motion.direction_ticks = 0;
-    motion.state = 0;
+    motion.state = IDLE;
     motion.x_q16 = motion.x * 0x10000;
     motion.y_q16 = motion.y * 0x10000;
 }

@@ -39,6 +39,8 @@ struct WorldAmbientSpriteController : EntityVisualController {
 // The base owns the indexed animation and an optional ground shadow.
 // The three pure virtual slots are supplied by the concrete ambient kinds.
 struct WorldAmbientSprite {
+    enum MovementState { IDLE, MOVING };
+
     WorldAmbientSprite(GameObject * world, u32 animation, u32 draw_shadow);
     /* vt+08 */ virtual ~WorldAmbientSprite();
     /* vt+0C */ virtual void Update() = 0;
@@ -89,7 +91,7 @@ struct WorldAmbientSquirrel : WorldAmbientSprite {
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
-            if (motion.state == 0) {
+            if (motion.state == IDLE) {
                 u32 index = ANIMATION_SQUIRREL_IDLE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
@@ -216,14 +218,16 @@ struct WorldAmbientLadybug : WorldAmbientSprite {
 
 struct WorldAmbientWhiteButterfly : WorldAmbientSprite {
     enum { KIND = 5 };
+    enum Phase { CHOOSE_ACTION, FLY, LAND };
+
     WorldAmbientWhiteButterfly(GameObject * world, WorldAmbientSavedState const & state);
     inline WorldAmbientWhiteButterfly(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         switch (motion.state) {
-        case 0:
-            motion.state = ((rand() >> 8) & 1) + 1;
-            if (motion.state == 1) {
+        case CHOOSE_ACTION:
+            motion.state = ((rand() >> 8) & 1) + FLY;
+            if (motion.state == FLY) {
                 motion.direction_ticks = RandomBelow(4) * 256 + 256;
                 phase = ((rand() >> 8) & 1) * 2048;
             } else {
@@ -231,7 +235,7 @@ struct WorldAmbientWhiteButterfly : WorldAmbientSprite {
             }
             phase_step = RandomBelow(2) * 4 + 12;
             break;
-        case 1:
+        case FLY:
             {
                 u32 index;
                 u32 direction = phase & 0xFF0;
@@ -259,13 +263,13 @@ struct WorldAmbientWhiteButterfly : WorldAmbientSprite {
                     height_q16 += 0x2000;
             }
             break;
-        case 2:
+        case LAND:
             if (height_q16 > 0)
                 height_q16 -= 0x2000;
             break;
         }
         if (--motion.direction_ticks < 0)
-            motion.state = 0;
+            motion.state = CHOOSE_ACTION;
         sprite.UpdateAnimation();
     }
     virtual void Draw(GameObject * world, WorldSpriteDrawBuffer * buffer,
@@ -290,19 +294,21 @@ struct WorldAmbientWhiteButterfly : WorldAmbientSprite {
 
 struct WorldAmbientPerchingInsect : WorldAmbientSprite {
     enum { KIND = 6 };
+    enum Phase { BEGIN_PERCH, PERCHED, CHOOSE_NEXT_PERCH, FLY_TO_PERCH };
+
     WorldAmbientPerchingInsect(GameObject * world, WorldAmbientSavedState const & state);
     inline WorldAmbientPerchingInsect(GameObject * world);
     virtual void Update()
     {
         switch (motion.state) {
-        case 0:
+        case BEGIN_PERCH:
             motion.direction_ticks = (RandomBelow(2) + 30) * 60;
             sound_ticks = 0;
-            motion.state = 1;
+            motion.state = PERCHED;
             break;
-        case 1:
+        case PERCHED:
             if (--motion.direction_ticks < 0) {
-                motion.state = 2;
+                motion.state = CHOOSE_NEXT_PERCH;
             } else if (motion.direction_ticks > 360) {
                 if (--sound_ticks <= 0) {
                     sound_ticks = 360;
@@ -311,7 +317,7 @@ struct WorldAmbientPerchingInsect : WorldAmbientSprite {
                 }
             }
             break;
-        case 2: {
+        case CHOOSE_NEXT_PERCH: {
             if (next_perch_index == -1)
                 next_perch_index = (perch_index + 1) & 3;
             SelectWorldAmbientSpawnPosition(this, &target, next_perch_index);
@@ -341,10 +347,10 @@ struct WorldAmbientPerchingInsect : WorldAmbientSprite {
                 motion.direction_ticks = y_steps;
             }
             ApplyWorldAmbientSpriteAnimation(this, ANIMATION_PERCHING_INSECT_FLIGHT);
-            motion.state = 3;
+            motion.state = FLY_TO_PERCH;
             vertical_offset = 8;
         }
-        case 3:
+        case FLY_TO_PERCH:
             motion.x_q16 += velocity_x_q16;
             motion.y_q16 += velocity_y_q16;
             if (--motion.direction_ticks <= 0) {
@@ -352,7 +358,7 @@ struct WorldAmbientPerchingInsect : WorldAmbientSprite {
                 next_perch_index = -1;
                 motion.x_q16 = target.x_q16;
                 motion.y_q16 = target.y_q16;
-                motion.state = 0;
+                motion.state = BEGIN_PERCH;
                 vertical_offset = -8;
                 ApplyWorldAmbientSpriteAnimation(this, ANIMATION_PERCHING_INSECT_REST_UP);
             }
@@ -396,7 +402,7 @@ struct WorldAmbientMonkey : WorldAmbientSprite {
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
-            if (motion.state == 0) {
+            if (motion.state == IDLE) {
                 u32 index = ANIMATION_MONKEY_IDLE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
@@ -435,7 +441,7 @@ struct WorldAmbientFox : WorldAmbientSprite {
     virtual void Update()
     {
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
-            if (motion.state == 0) {
+            if (motion.state == IDLE) {
                 u32 index = ANIMATION_FOX_IDLE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
@@ -492,20 +498,20 @@ struct WorldAmbientRabbit : WorldAmbientSprite {
                     u32 old_direction = motion.direction;
                     motion.direction = SelectRetreatFacing(motion.x, motion.y,
                         player_x, player_y, bounds, old_direction);
-                    if (old_direction != motion.direction || motion.state == 0) {
+                    if (old_direction != motion.direction || motion.state == IDLE) {
                         u32 index = ANIMATION_RABBIT_MOVE + motion.direction;
                         if (animation != index) {
                             sprite.SetAnimation(index);
                             animation = index;
                         }
                     }
-                    motion.state = 1;
+                    motion.state = MOVING;
                     motion.direction_ticks = 60;
                 }
             }
         }
         if (UpdateWorldAmbientMotion(this, &motion, 0x8000)) {
-            if (motion.state == 0) {
+            if (motion.state == IDLE) {
                 u32 index = ANIMATION_RABBIT_IDLE + motion.direction;
                 if (animation != index) {
                     sprite.SetAnimation(index);
@@ -570,20 +576,22 @@ struct WorldAmbientSnake : WorldAmbientSprite {
 
 struct WorldAmbientBlueInsect : WorldAmbientSprite {
     enum { KIND = 11 };
+    enum Phase { TRY_CALL, WAIT_FOR_CALL };
+
     WorldAmbientBlueInsect(GameObject * world, WorldAmbientSavedState const & state);
     inline WorldAmbientBlueInsect(GameObject * world, i32 x, i32 y);
     virtual void Update()
     {
         switch (motion.state) {
-        case 0:
+        case TRY_CALL:
             if ((rand() >> 4) & 3)
                 PlayWorldAmbientSpriteSound(this, AUDIO_SFX_BLUE_INSECT);
             motion.direction_ticks = (RandomBelow(2) + 6) * 60;
-            motion.state = 1;
+            motion.state = WAIT_FOR_CALL;
             break;
-        case 1:
+        case WAIT_FOR_CALL:
             if (--motion.direction_ticks < 0)
-                motion.state = 0;
+                motion.state = TRY_CALL;
             break;
         }
         sprite.UpdateAnimation();
