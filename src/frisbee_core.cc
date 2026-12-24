@@ -119,11 +119,15 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       contest_marker_sprite(&actor_archive, ANIMATION_FESTIVAL_CONTESTANT_1_WIN_UP),
       emotion_bubble_sprite(&emotion_bubble_archive, 2),
       reward_sprite(&common_archive, 170),
-      tiles_468(4), palette_470(), interface_sprite_tiles(7), interface_sprite_palette(),
-      tiles_488(3), palette_490(), tiles_498(6), palette_4A0(),
-      tiles_4A8(2), palette_4B0(), tiles_4B8(2), palette_4C0(),
-      tiles_4C8(3), tiles_4D0(3), palette_4D8(),
-      tiles_4E0(3), palette_4E8(false), tiles_4F0(3), palette_4F8(false),
+      dog_tiles(4), dog_palette(),
+      interface_sprite_tiles(7), interface_sprite_palette(),
+      direction_arrow_tiles(3), direction_arrow_palette(),
+      banner_tiles(6), banner_palette(),
+      shadow_tiles(2), shadow_palette(),
+      disc_tiles(2), disc_palette(),
+      dog_dust_tiles(3), disc_landing_tiles(3), dust_palette(),
+      emotion_bubble_tiles(3), emotion_bubble_palette(false),
+      reward_tiles(3), reward_palette(false),
       contest(is_contest)
 {
     dog_gauge_limit = save->dog.frisbee_gauge_limit;
@@ -1357,7 +1361,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                         reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->palettes;
                     HardwareDmaQueue * palette_queue = GetHardwareDmaQueue(&core->state);
                     void const * source = palettes.GetData();
-                    i32 slot_index = core->palette_4F8.GetIndex();
+                    i32 slot_index = core->reward_palette.GetIndex();
                     u16 byte_count = palettes.data ? palette_range->byte_count : 0;
                     {
                         HardwareDmaQueue * active_queue;
@@ -1372,7 +1376,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
 
                     HardwareDmaQueue * tile_queue = GetHardwareDmaQueue(&core->state);
                     source = tiles.GetData();
-                    slot_index = core->tiles_4F0.GetTileIndex();
+                    slot_index = core->reward_tiles.GetTileIndex();
                     byte_count = tiles.data ? tile_range->byte_count : 0;
                     {
                         HardwareDmaQueue * active_queue = tile_queue;
@@ -1588,7 +1592,7 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
 
     group = core->dog_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
-        OBJ_PLTT_BANKS[core->palette_470.GetIndex()], group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[core->dog_palette.GetIndex()], group.palettes.GetByteCount());
 
     group = core->interface_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
@@ -1611,13 +1615,13 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
 
     group = core->direction_arrow_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
-        OBJ_PLTT_BANKS[core->palette_490.GetIndex()], group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[core->direction_arrow_palette.GetIndex()], group.palettes.GetByteCount());
     {
         i32 tile_offset = 0;
         for (i32 animation = 0; animation < 3; ++animation) {
             group = core->direction_arrow_archive.GetGroupData(animation);
             CopyHardwareDma3(group.tiles.data,
-                OBJ_VRAM_TILES[core->tiles_488.GetTileIndex() + tile_offset],
+                OBJ_VRAM_TILES[core->direction_arrow_tiles.GetTileIndex() + tile_offset],
                 group.tiles.GetByteCount());
             u32 const tile_count = group.tiles.GetByteCount() / TILE_SIZE_4BPP;
             // Keep the arrow tile offset in a low register across the group load.
@@ -1632,26 +1636,26 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
     {
         IndexedResourcePaletteRange const & palettes = group.palettes;
         CopyHardwareDma3(palettes.data,
-            OBJ_PLTT_BANKS[core->palette_4B0.GetIndex()], palettes.GetByteCount());
+            OBJ_PLTT_BANKS[core->shadow_palette.GetIndex()], palettes.GetByteCount());
 
         IndexedResourceTileRange const & tiles = group.tiles;
         CopyHardwareDma3(tiles.data,
-            OBJ_VRAM_TILES[core->tiles_4A8.GetTileIndex()], tiles.GetByteCount());
+            OBJ_VRAM_TILES[core->shadow_tiles.GetTileIndex()], tiles.GetByteCount());
     }
 
     ResolveIndexedResourceHandle(&core->shadow_sprite.resource, ANIMATION_SHADOW_DEFAULT);
     group = core->shadow_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.tiles.data,
-        OBJ_VRAM_TILES[core->tiles_4A8.GetTileIndex() + 2], group.tiles.GetByteCount());
+        OBJ_VRAM_TILES[core->shadow_tiles.GetTileIndex() + 2], group.tiles.GetByteCount());
 
     group = core->disc_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
-        OBJ_PLTT_BANKS[core->palette_4C0.GetIndex()], group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[core->disc_palette.GetIndex()], group.palettes.GetByteCount());
     core->disc_sprite.visible = 0;
 
     group = core->dog_dust_sprite.resource.GetGroupData();
     CopyHardwareDma3(group.palettes.data,
-        OBJ_PLTT_BANKS[core->palette_4D8.GetIndex()], group.palettes.GetByteCount());
+        OBJ_PLTT_BANKS[core->dust_palette.GetIndex()], group.palettes.GetByteCount());
 
     if (core->contest == 1) {
         i32 const contestant_count = ARRAY_COUNT(gFrisbeeContestMarkerAnimations);
@@ -1679,15 +1683,15 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
             marker.kind = index % contestant_count;
         }
     } else {
-        core->palette_4E8.Reset();
+        core->emotion_bubble_palette.Reset();
         group = core->emotion_bubble_sprite.resource.GetGroupData();
         CopyHardwareDma3(group.palettes.data,
-            OBJ_PLTT_BANKS[core->palette_4E8.GetIndex()], group.palettes.GetByteCount());
+            OBJ_PLTT_BANKS[core->emotion_bubble_palette.GetIndex()], group.palettes.GetByteCount());
         CopyHardwareDma3(group.tiles.data,
-            OBJ_VRAM_TILES[core->tiles_4E0.GetTileIndex()], group.tiles.GetByteCount());
+            OBJ_VRAM_TILES[core->emotion_bubble_tiles.GetTileIndex()], group.tiles.GetByteCount());
         core->emotion_bubble_sprite.visible = 0;
 
-        core->palette_4F8.Reset();
+        core->reward_palette.Reset();
         core->reward_sprite.visible = 0;
     }
 }
@@ -1723,15 +1727,15 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
     {
         group = core->pause_banner_archive.GetGroupData(0);
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), OBJ_VRAM_TILES[core->tiles_498.GetTileIndex()],
+            group.tiles.GetData(), OBJ_VRAM_TILES[core->banner_tiles.GetTileIndex()],
             group.tiles.GetByteCount());
         QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-            group.palettes.GetData(), OBJ_PLTT_BANKS[core->palette_4A0.GetIndex()],
+            group.palettes.GetData(), OBJ_PLTT_BANKS[core->banner_palette.GetIndex()],
             group.palettes.GetByteCount());
         parameters.x = 64;
         parameters.y = 64;
-        parameters.palette_offset = core->palette_4A0.GetIndex();
-        parameters.tile_offset = core->tiles_498.GetTileIndex();
+        parameters.palette_offset = core->banner_palette.GetIndex();
+        parameters.tile_offset = core->banner_tiles.GetTileIndex();
         parameters.priority = 2;
         parameters.mosaic = 1;
         DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -1747,10 +1751,10 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 if (core->loaded_round_banner != FRISBEE_ROUND_BANNER_START)
                 {
                     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                        group.tiles.GetData(), OBJ_VRAM_TILES[core->tiles_498.GetTileIndex()],
+                        group.tiles.GetData(), OBJ_VRAM_TILES[core->banner_tiles.GetTileIndex()],
                         group.tiles.GetByteCount());
                     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                        group.palettes.GetData(), OBJ_PLTT_BANKS[core->palette_4A0.GetIndex()],
+                        group.palettes.GetData(), OBJ_PLTT_BANKS[core->banner_palette.GetIndex()],
                         group.palettes.GetByteCount());
                     core->loaded_round_banner = FRISBEE_ROUND_BANNER_START;
                 }
@@ -1760,10 +1764,10 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 if (core->loaded_round_banner != FRISBEE_ROUND_BANNER_MISS)
                 {
                     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                        group.tiles.GetData(), OBJ_VRAM_TILES[core->tiles_498.GetTileIndex()],
+                        group.tiles.GetData(), OBJ_VRAM_TILES[core->banner_tiles.GetTileIndex()],
                         group.tiles.GetByteCount());
                     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                        group.palettes.GetData(), OBJ_PLTT_BANKS[core->palette_4A0.GetIndex()],
+                        group.palettes.GetData(), OBJ_PLTT_BANKS[core->banner_palette.GetIndex()],
                         group.palettes.GetByteCount());
                     core->loaded_round_banner = FRISBEE_ROUND_BANNER_MISS;
                 }
@@ -1773,10 +1777,10 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 if (core->loaded_round_banner != FRISBEE_ROUND_BANNER_GOOD)
                 {
                     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                        group.tiles.GetData(), OBJ_VRAM_TILES[core->tiles_498.GetTileIndex()],
+                        group.tiles.GetData(), OBJ_VRAM_TILES[core->banner_tiles.GetTileIndex()],
                         group.tiles.GetByteCount());
                     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                        group.palettes.GetData(), OBJ_PLTT_BANKS[core->palette_4A0.GetIndex()],
+                        group.palettes.GetData(), OBJ_PLTT_BANKS[core->banner_palette.GetIndex()],
                         group.palettes.GetByteCount());
                     core->loaded_round_banner = FRISBEE_ROUND_BANNER_GOOD;
                 }
@@ -1784,8 +1788,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         }
         parameters.x = 64;
         parameters.y = 64;
-        parameters.palette_offset = core->palette_4A0.GetIndex();
-        parameters.tile_offset = core->tiles_498.GetTileIndex();
+        parameters.palette_offset = core->banner_palette.GetIndex();
+        parameters.tile_offset = core->banner_tiles.GetTileIndex();
         parameters.priority = 2;
         parameters.mosaic = 1;
         DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -1799,8 +1803,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         parameters.x = 24;
         parameters.y = core->power_gauge_cursor_y;
         parameters.priority = 2;
-        parameters.palette_offset = core->palette_490.GetIndex();
-        u32 first_tile = core->tiles_488.GetTileIndex();
+        parameters.palette_offset = core->direction_arrow_palette.GetIndex();
+        u32 first_tile = core->direction_arrow_tiles.GetTileIndex();
         u32 group_id = core->direction_arrow_sprite.resource.CurrentGroupIndex();
         parameters.tile_offset = first_tile + group_id * 2;
         parameters.mosaic = 1;
@@ -1833,8 +1837,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 parameters.x = marker->position - core->course_scroll_x;
                 parameters.y = 144;
                 parameters.priority = 2;
-                parameters.tile_offset = core->tiles_4A8.GetTileIndex() + 2;
-                parameters.palette_offset = core->palette_4B0.GetIndex();
+                parameters.tile_offset = core->shadow_tiles.GetTileIndex() + 2;
+                parameters.palette_offset = core->shadow_palette.GetIndex();
                 parameters.mosaic = 1;
                 DrawFrisbeeSpriteGroup(core, group, parameters);
             }
@@ -1921,13 +1925,13 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         parameters.x = (core->dog_x >> 16) - core->course_scroll_x;
         parameters.y = core->dog_y >> 16;
         parameters.priority = 2;
-        parameters.tile_offset = core->tiles_4C8.GetTileIndex();
-        parameters.palette_offset = core->palette_4D8.GetIndex();
+        parameters.tile_offset = core->dog_dust_tiles.GetTileIndex();
+        parameters.palette_offset = core->dust_palette.GetIndex();
         parameters.mosaic = 1;
         if (core->dog_dust_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4C8.GetTileIndex(),
+                group.tiles.GetData(), core->dog_dust_tiles.GetTileIndex(),
                 group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -1938,13 +1942,13 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
     parameters.x = (core->dog_x >> 16) - core->course_scroll_x;
     parameters.y = core->dog_y >> 16;
     parameters.priority = 2;
-    parameters.tile_offset = core->tiles_468.GetTileIndex();
-    parameters.palette_offset = core->palette_470.GetIndex();
+    parameters.tile_offset = core->dog_tiles.GetTileIndex();
+    parameters.palette_offset = core->dog_palette.GetIndex();
     parameters.mosaic = 1;
     if (core->dog_sprite.animation_update.flags.group_changed)
     {
         QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), core->tiles_468.GetTileIndex(),
+            group.tiles.GetData(), core->dog_tiles.GetTileIndex(),
             group.tiles.GetByteCount(), OBJ_VRAM_TILES);
     }
     DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -1955,13 +1959,13 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         parameters.x = (core->dog_x >> 16) - core->course_scroll_x - 8;
         parameters.y = (core->dog_y >> 16) - 24;
         parameters.priority = 2;
-        parameters.tile_offset = core->tiles_4E0.GetTileIndex();
-        parameters.palette_offset = core->palette_4E8.GetIndex();
+        parameters.tile_offset = core->emotion_bubble_tiles.GetTileIndex();
+        parameters.palette_offset = core->emotion_bubble_palette.GetIndex();
         parameters.mosaic = 1;
         if (core->emotion_bubble_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4E0.GetTileIndex(),
+                group.tiles.GetData(), core->emotion_bubble_tiles.GetTileIndex(),
                 group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -1974,13 +1978,13 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         parameters.x = (core->dog_x >> 16) - core->course_scroll_x;
         parameters.y = (core->dog_y >> 16) - (core->reward_icon_rise + 8);
         parameters.priority = 2;
-        parameters.tile_offset = core->tiles_4F0.GetTileIndex();
-        parameters.palette_offset = core->palette_4F8.GetIndex();
+        parameters.tile_offset = core->reward_tiles.GetTileIndex();
+        parameters.palette_offset = core->reward_palette.GetIndex();
         parameters.mosaic = 1;
         if (core->reward_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4F0.GetTileIndex(),
+                group.tiles.GetData(), core->reward_tiles.GetTileIndex(),
                 group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -1993,13 +1997,13 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         parameters.x = (core->disc_x >> 16) - core->course_scroll_x;
         parameters.y = core->disc_y >> 16;
         parameters.priority = 2;
-        parameters.tile_offset = core->tiles_4D0.GetTileIndex();
-        parameters.palette_offset = core->palette_4D8.GetIndex();
+        parameters.tile_offset = core->disc_landing_tiles.GetTileIndex();
+        parameters.palette_offset = core->dust_palette.GetIndex();
         parameters.mosaic = 1;
         if (core->disc_landing_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4D0.GetTileIndex(),
+                group.tiles.GetData(), core->disc_landing_tiles.GetTileIndex(),
                 group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -2012,13 +2016,13 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         parameters.x = (core->disc_x >> 16) - core->course_scroll_x;
         parameters.y = core->disc_y >> 16;
         parameters.priority = 2;
-        parameters.tile_offset = core->tiles_4B8.GetTileIndex();
-        parameters.palette_offset = core->palette_4C0.GetIndex();
+        parameters.tile_offset = core->disc_tiles.GetTileIndex();
+        parameters.palette_offset = core->disc_palette.GetIndex();
         parameters.mosaic = 1;
         if (core->disc_sprite.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4B8.GetTileIndex(),
+                group.tiles.GetData(), core->disc_tiles.GetTileIndex(),
                 group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
@@ -2032,8 +2036,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         parameters.x = 64 - core->course_scroll_x;
         parameters.y = 80;
         parameters.priority = 2;
-        parameters.tile_offset = core->tiles_4A8.GetTileIndex() + 2;
-        parameters.palette_offset = core->palette_4B0.GetIndex();
+        parameters.tile_offset = core->shadow_tiles.GetTileIndex() + 2;
+        parameters.palette_offset = core->shadow_palette.GetIndex();
         parameters.mosaic = 1;
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
@@ -2045,8 +2049,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
     parameters.x = (core->dog_x >> 16) - core->course_scroll_x;
     parameters.y = 80;
     parameters.priority = 2;
-    parameters.tile_offset = core->tiles_4A8.GetTileIndex();
-    parameters.palette_offset = core->palette_4B0.GetIndex();
+    parameters.tile_offset = core->shadow_tiles.GetTileIndex();
+    parameters.palette_offset = core->shadow_palette.GetIndex();
     parameters.mosaic = 1;
     DrawFrisbeeSpriteGroup(core, group, parameters);
     if (core->disc_sprite.visible == 1)
@@ -2057,8 +2061,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         parameters.x = (core->disc_x >> 16) - core->course_scroll_x;
         parameters.y = 80;
         parameters.priority = 2;
-        parameters.tile_offset = core->tiles_4A8.GetTileIndex();
-        parameters.palette_offset = core->palette_4B0.GetIndex();
+        parameters.tile_offset = core->shadow_tiles.GetTileIndex();
+        parameters.palette_offset = core->shadow_palette.GetIndex();
         parameters.mosaic = 1;
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
