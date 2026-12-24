@@ -85,7 +85,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
     return tile_row;
 }
 
-u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
+u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 sale_list)
 {
     u32 row_index = 4;
 
@@ -93,7 +93,6 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
     ClearAnimalSaleRows(*this, game);
 
     // Keep the layout values local so agbcp spills the loop counters before the DMA size.
-    u32 const COW_ICON = 30;
     u32 const ROW_PIXELS = 8;
     u32 const LABEL_WIDTH = YodelRanchNameTiles::TileWidth;
     u32 const LABEL_HEIGHT = 2;
@@ -116,14 +115,14 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
 
         Cow * cow = nullptr;
         Sheep * sheep = nullptr;
-        if (animal_icon == COW_ICON)
+        if (sale_list == LIVESTOCK_SALE_LIST_COW)
             cow = save->farm.barn.GetCow(animal->animal_index);
         else
             sheep = save->farm.barn.GetSheep(animal->animal_index);
 
         row.x = ICON_X;
         row.y = row_index * ROW_PIXELS;
-        if (animal_icon == COW_ICON) {
+        if (sale_list == LIVESTOCK_SALE_LIST_COW) {
             row.tiles = gAdultCowIconTiles;
             row.palette = gAdultCowIconPalette;
         } else {
@@ -132,7 +131,7 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
         }
         rows.PushBack(row);
 
-        if (animal_icon == COW_ICON) {
+        if (sale_list == LIVESTOCK_SALE_LIST_COW) {
             if (cow->IsFestivalWinner()) {
                 row.x = TROPHY_X;
                 row.tiles = gAnimalFestivalIcon01Tiles;
@@ -147,7 +146,7 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
         }
 
         name_tiles[index].Clear();
-        if (animal_icon == COW_ICON)
+        if (sale_list == LIVESTOCK_SALE_LIST_COW)
             name_tiles[index].DrawStringExt(0, 0, cow->GetName(), 0, 1);
         else
             name_tiles[index].DrawStringExt(0, 0, sheep->GetName(), 0, 1);
@@ -171,7 +170,7 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
         queue->PushBack(MakeShopTransfer(upload, gAnimalAffectionHeartIconPalette,
             BG_PLTT_BANKS[HEART_PALETTE], PLTT_SIZE_4BPP));
 
-        if (animal_icon == COW_ICON) {
+        if (sale_list == LIVESTOCK_SALE_LIST_COW) {
             for (u32 heart = 0; heart < GetAffectionHearts(cow->GetAffection()); ++heart) {
                 Fill2DGfxTilemapRect(&scroll->rows[row_index + HEART_ROW_OFFSET][HEART_COLUMN + heart],
                     static_cast<u16>(heart_tile), 1, 1, HEART_PALETTE, MAP_WIDTH);
@@ -610,7 +609,7 @@ i32 YodelRanchShopSceneCore::Run()
                                     }
                                 }
                                 ClearScrollBuffer(scroll.Get());
-                                row = DrawAnimalSaleList(30);
+                                row = DrawAnimalSaleList(LIVESTOCK_SALE_LIST_COW);
                                 scroll_y = 0;
                                 cursor.y = SHOP_FIRST_ROW_Y;
                                 ResetScrollPosition(scroll.Get(), scroll_y);
@@ -653,7 +652,7 @@ i32 YodelRanchShopSceneCore::Run()
                                     }
                                 }
                                 ClearScrollBuffer(scroll.Get());
-                                row = DrawAnimalSaleList(31);
+                                row = DrawAnimalSaleList(LIVESTOCK_SALE_LIST_SHEEP);
                                 scroll_y = 0;
                                 cursor.y = SHOP_FIRST_ROW_Y;
                                 ResetScrollPosition(scroll.Get(), scroll_y);

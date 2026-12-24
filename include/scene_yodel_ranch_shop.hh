@@ -38,6 +38,11 @@ enum LivestockShopSpecies {
     LIVESTOCK_SHOP_NO_SELECTION = 999,
 };
 
+enum LivestockSaleList {
+    LIVESTOCK_SALE_LIST_COW = 30,
+    LIVESTOCK_SALE_LIST_SHEEP = 31,
+};
+
 enum LivestockProduct {
     LIVESTOCK_PRODUCT_FODDER,
     LIVESTOCK_PRODUCT_BUY_COW,
@@ -92,7 +97,7 @@ struct YodelRanchShopSceneCore : ShopScreenCore {
     YodelRanchShopSceneCore(GameStateSaveImage * image, u32 resume_mode);
     virtual ~YodelRanchShopSceneCore();
     u32 DrawCatalog();
-    u32 DrawAnimalSaleList(u32 animal_icon);
+    u32 DrawAnimalSaleList(u32 sale_list);
     u32 GetAffectionHearts(u32 affection) const;
     u32 GetNamingSpecies() const;
     void UpdateDescription(u32 selection);
