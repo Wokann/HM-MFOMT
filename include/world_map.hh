@@ -61,6 +61,13 @@ struct MapViewportTilemapCommand : HardwareLinkBase {
 
 #pragma interface "world_map.hh"
 
+enum ShipmentBoxAnimation {
+    SHIPMENT_BOX_REST_FRAME = 0,
+    SHIPMENT_BOX_DEPOSIT_FRAME = 1,
+    SHIPMENT_BOX_DEPOSIT_TICKS = 10,
+    SHIPMENT_BOX_ANIMATION_TICKS = 20,
+};
+
 // The base map owns three tile grids, time-of-day palettes and tile attributes.
 // The move routine writes per-frame Q16.16 steps and a frame countdown.
 struct GameSceneWorldMap {

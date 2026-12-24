@@ -53,45 +53,44 @@ void GameSceneWorldMap::Update()
         --map->movement_frames;
         map->view_changed = true;
     }
-    // These are layout indices, not the logical MAP_* identifiers.
     switch (map->map_data_id) {
-    case 14:
+    case MAP_DATA_MOTHERS_HILL_MIDDLE:
         map->mothers_hill_water_animation.Tick(gMothersHillWaterSurfaceTileAnimation);
         map->mothers_hill_waterfall_animation.Tick(gMothersHillWaterfallTileAnimation);
         map->mothers_hill_hot_spring_animation.Tick(gMothersHillHotSpringTileAnimation);
         break;
-    case 15:
+    case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER:
         map->mothers_hill_water_animation.Tick(gMothersHillWaterSurfaceWinterTileAnimation);
         map->mothers_hill_waterfall_animation.Tick(gMothersHillWaterfallWinterTileAnimation);
         map->mothers_hill_hot_spring_animation.Tick(gMothersHillHotSpringWinterTileAnimation);
         break;
-    case 60:
+    case MAP_DATA_LAKE_MINE_ENTRANCE:
         map->lake_mine_water_animation.Tick(gLakeMineEntranceWaterTileAnimation);
         break;
-    case 31:
+    case MAP_DATA_CHURCH:
         map->church_side_wall_animation.Tick(gChurchSideWallTileAnimation);
         break;
-    case 8:
+    case MAP_DATA_MINERAL_BEACH:
         map->mineral_beach_surf_animation.Tick(gMineralBeachSurfTileAnimation);
         break;
-    case 9:
+    case MAP_DATA_MINERAL_BEACH_WINTER:
         map->mineral_beach_surf_animation.Tick(gMineralBeachSurfWinterTileAnimation);
         break;
-    case 6:
+    case MAP_DATA_SOUTH_SIDE_TOWN:
         map->south_town_river_animation.Tick(gSouthTownRiverTileAnimation);
         map->south_town_platform_animation.Tick(gSouthTownRiversidePlatformTileAnimation);
         break;
-    case 7:
+    case MAP_DATA_SOUTH_SIDE_TOWN_WINTER:
         map->south_town_river_animation.Tick(gSouthTownRiverWinterTileAnimation);
         map->south_town_platform_animation.Tick(gSouthTownRiversidePlatformWinterTileAnimation);
         break;
-    case 0:
+    case MAP_DATA_FARM:
     case MAP_DATA_TUTORIAL_CROP_FIELD:
     case MAP_DATA_TUTORIAL_PASTURE:
         map->farm_river_animation.Tick(gFarmRiverTileAnimation);
         map->farm_west_riverbank_animation.Tick(gFarmWestRiverbankTileAnimation);
         break;
-    case 1:
+    case MAP_DATA_FARM_WINTER:
         map->farm_river_animation.Tick(gFarmRiverWinterTileAnimation);
         map->farm_west_riverbank_animation.Tick(gFarmWestRiverbankWinterTileAnimation);
         break;
@@ -138,72 +137,72 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
         time_palette_changed = false;
     }
     switch (map_data_id) {
-    case 14:
+    case MAP_DATA_MOTHERS_HILL_MIDDLE:
         QueueMapAnimationFrame(mothers_hill_water_animation, this, gMothersHillWaterSurfaceTileAnimation, queue);
         QueueMapAnimationFrame(mothers_hill_waterfall_animation, this, gMothersHillWaterfallTileAnimation, queue);
         QueueMapAnimationFrame(mothers_hill_hot_spring_animation, this, gMothersHillHotSpringTileAnimation, queue);
         break;
-    case 15:
+    case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER:
         QueueMapAnimationFrame(mothers_hill_water_animation, this, gMothersHillWaterSurfaceWinterTileAnimation, queue);
         QueueMapAnimationFrame(mothers_hill_waterfall_animation, this, gMothersHillWaterfallWinterTileAnimation, queue);
         QueueMapAnimationFrame(mothers_hill_hot_spring_animation, this, gMothersHillHotSpringWinterTileAnimation, queue);
         break;
-    case 60:
+    case MAP_DATA_LAKE_MINE_ENTRANCE:
         QueueMapAnimationFrame(lake_mine_water_animation, this, gLakeMineEntranceWaterTileAnimation, queue);
         break;
-    case 31:
+    case MAP_DATA_CHURCH:
         QueueMapAnimationFrame(church_side_wall_animation, this, gChurchSideWallTileAnimation, queue);
         break;
-    case 8:
+    case MAP_DATA_MINERAL_BEACH:
         QueueMapAnimationFrame(mineral_beach_surf_animation, this, gMineralBeachSurfTileAnimation, queue);
         break;
-    case 9:
+    case MAP_DATA_MINERAL_BEACH_WINTER:
         QueueMapAnimationFrame(mineral_beach_surf_animation, this, gMineralBeachSurfWinterTileAnimation, queue);
         break;
-    case 6:
+    case MAP_DATA_SOUTH_SIDE_TOWN:
         QueueMapAnimationFrame(south_town_river_animation, this, gSouthTownRiverTileAnimation, queue);
         QueueMapAnimationFrame(south_town_platform_animation, this, gSouthTownRiversidePlatformTileAnimation, queue);
         break;
-    case 7:
+    case MAP_DATA_SOUTH_SIDE_TOWN_WINTER:
         QueueMapAnimationFrame(south_town_river_animation, this, gSouthTownRiverWinterTileAnimation, queue);
         QueueMapAnimationFrame(south_town_platform_animation, this, gSouthTownRiversidePlatformWinterTileAnimation, queue);
         break;
-    case 0:
+    case MAP_DATA_FARM:
     case MAP_DATA_TUTORIAL_CROP_FIELD:
     case MAP_DATA_TUTORIAL_PASTURE:
         if (shipment_box_animation_frames) {
             --shipment_box_animation_frames;
             if (shipment_box_animation_frames == 0)
-                QueueMapTilePatch(this, gFarmShipmentBoxDepositTilePatch, 0, queue);
-            else if (shipment_box_animation_frames == 10)
-                QueueMapTilePatch(this, gFarmShipmentBoxDepositTilePatch, 1, queue);
+                QueueMapTilePatch(this, gFarmShipmentBoxDepositTilePatch, SHIPMENT_BOX_REST_FRAME, queue);
+            else if (shipment_box_animation_frames == SHIPMENT_BOX_DEPOSIT_TICKS)
+                QueueMapTilePatch(this, gFarmShipmentBoxDepositTilePatch, SHIPMENT_BOX_DEPOSIT_FRAME, queue);
         }
         QueueMapAnimationFrame(farm_river_animation, this, gFarmRiverTileAnimation, queue);
         QueueMapAnimationFrame(farm_west_riverbank_animation, this, gFarmWestRiverbankTileAnimation, queue);
         break;
-    case 1:
+    case MAP_DATA_FARM_WINTER:
         if (shipment_box_animation_frames) {
             --shipment_box_animation_frames;
             if (shipment_box_animation_frames == 0)
-                QueueMapTilePatch(this, gFarmShipmentBoxDepositWinterTilePatch, 0, queue);
-            else if (shipment_box_animation_frames == 10)
-                QueueMapTilePatch(this, gFarmShipmentBoxDepositWinterTilePatch, 1, queue);
+                QueueMapTilePatch(this, gFarmShipmentBoxDepositWinterTilePatch, SHIPMENT_BOX_REST_FRAME, queue);
+            else if (shipment_box_animation_frames == SHIPMENT_BOX_DEPOSIT_TICKS)
+                QueueMapTilePatch(this, gFarmShipmentBoxDepositWinterTilePatch, SHIPMENT_BOX_DEPOSIT_FRAME, queue);
         }
         QueueMapAnimationFrame(farm_river_animation, this, gFarmRiverWinterTileAnimation, queue);
         QueueMapAnimationFrame(farm_west_riverbank_animation, this, gFarmWestRiverbankWinterTileAnimation, queue);
         break;
-    case 36:
-    case 37:
-    case 38:
-    case 39:
+    case MAP_DATA_CHICKEN_COOP:
+    case MAP_DATA_CHICKEN_COOP_UPGRADE_1:
+    case MAP_DATA_BARN:
+    case MAP_DATA_BARN_UPGRADE_1:
     case MAP_DATA_TUTORIAL_CHICKEN_COOP:
     case MAP_DATA_TUTORIAL_BARN:
         if (shipment_box_animation_frames) {
             --shipment_box_animation_frames;
             if (shipment_box_animation_frames == 0)
-                QueueMapTilePatch(this, gIndoorShipmentBoxDepositTilePatch, 0, queue);
-            else if (shipment_box_animation_frames == 10)
-                QueueMapTilePatch(this, gIndoorShipmentBoxDepositTilePatch, 1, queue);
+                QueueMapTilePatch(this, gIndoorShipmentBoxDepositTilePatch, SHIPMENT_BOX_REST_FRAME, queue);
+            else if (shipment_box_animation_frames == SHIPMENT_BOX_DEPOSIT_TICKS)
+                QueueMapTilePatch(this, gIndoorShipmentBoxDepositTilePatch, SHIPMENT_BOX_DEPOSIT_FRAME, queue);
         }
         break;
     }
@@ -515,7 +514,7 @@ EC void ClearWorldMapTileRectangle(GameSceneWorldMap * map, u32 layer,
 
 EC void StartWorldMapShipmentBoxAnimation(GameSceneWorldMap * map)
 {
-    map->shipment_box_animation_frames = 0x14;
+    map->shipment_box_animation_frames = SHIPMENT_BOX_ANIMATION_TICKS;
 }
 
 struct PACKED FeedTroughTilePosition
