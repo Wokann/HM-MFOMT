@@ -5,9 +5,9 @@
 
 struct GameStateSaveImage;
 
-extern char const gText_Moneybags[];
-extern char const gText_EmptyUiLabel[];
-extern char const gText_UnnamedSetting[];
+extern char const gText_Scene_GoldenLumberPlayerName[];
+extern char const gText_Scene_NoHorseName[];
+extern char const gText_Scene_NoChildName[];
 
 
 #pragma interface "scene_text_variables.hh"

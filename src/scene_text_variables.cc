@@ -17,12 +17,12 @@ UiTextSubstitution GameSceneTextVariables::Lookup(u32 code)
     case PLAYER_NAME:
         if (save->farm.HasGoldenLumber() &&
             save->event_state.golden_lumber_was_on_farm_at_day_start)
-            return MakeSceneTextSubstitution(gText_Moneybags);
+            return MakeSceneTextSubstitution(gText_Scene_GoldenLumberPlayerName);
         return MakeSceneTextSubstitution(save->farmer.GetName());
     case HORSE_NAME: {
         Horse const * horse = save->farm.GetHorse();
         return UiTextSubstitution(true,
-            FixedStr<31>(horse != nullptr ? horse->GetName() : gText_EmptyUiLabel));
+            FixedStr<31>(horse != nullptr ? horse->GetName() : gText_Scene_NoHorseName));
     }
     case DOG_NAME:
         return MakeSceneTextSubstitution(save->dog.GetName());
@@ -31,7 +31,7 @@ UiTextSubstitution GameSceneTextVariables::Lookup(u32 code)
     case CHILD_NAME:
         if (save->npcs.GetChild() != nullptr)
             return MakeSceneTextSubstitution(save->npcs.GetChild()->GetName());
-        return MakeSceneTextSubstitution(gText_UnnamedSetting);
+        return MakeSceneTextSubstitution(gText_Scene_NoChildName);
     case FARM_NAME:
         return MakeSceneTextSubstitution(save->farm.GetName());
     case VARIABLE_1:
