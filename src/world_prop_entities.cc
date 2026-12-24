@@ -15,8 +15,12 @@
 extern "C" char const gCppRuntimeError_EntityUiThird[] =
     "Error";
 
-extern "C" EntityEventSparklePosition const gEntityEventSparklePositions[] ALIGN(2) = {
-    { 232, 104 }, { 168, 168 }, { 288, 128 }, { 304, 160 }, { 152, 96 },
+extern "C" EntityEventSparklePosition const gEntityEventSparklePositions[EntityStarSparkles::CAPACITY] ALIGN(2) = {
+    { 232, 104 }, // UPPER_CENTER
+    { 168, 168 }, // LOWER_LEFT
+    { 288, 128 }, // MIDDLE_RIGHT
+    { 304, 160 }, // LOWER_RIGHT
+    { 152,  96 }, // UPPER_LEFT
 };
 
 // Three byte-sized Y coordinates; alignment before the following word
@@ -210,34 +214,34 @@ void DogBallEntity::UpdateFlight()
         {
             case FACING_UP: {
                 i32 step_q16 = bounds.GetUp() * 0x10000;
-                if (step_q16 > -TRAVEL_Q16)
+                if (step_q16 > -GROUND_STEP_Q16)
                     next_y += step_q16;
                 else
-                    next_y -= TRAVEL_Q16;
+                    next_y -= GROUND_STEP_Q16;
                 break;
             }
             case FACING_DOWN: {
                 i32 step_q16 = bounds.GetDown() * 0x10000;
-                if (step_q16 < TRAVEL_Q16)
+                if (step_q16 < GROUND_STEP_Q16)
                     next_y += step_q16;
                 else
-                    next_y += TRAVEL_Q16;
+                    next_y += GROUND_STEP_Q16;
                 break;
             }
             case FACING_RIGHT: {
                 i32 step_q16 = bounds.GetRight() * 0x10000;
-                if (step_q16 < TRAVEL_Q16)
+                if (step_q16 < GROUND_STEP_Q16)
                     next_x += step_q16;
                 else
-                    next_x += TRAVEL_Q16;
+                    next_x += GROUND_STEP_Q16;
                 break;
             }
             case FACING_LEFT: {
                 i32 step_q16 = bounds.GetLeft() * 0x10000;
-                if (step_q16 > -TRAVEL_Q16)
+                if (step_q16 > -GROUND_STEP_Q16)
                     next_x += step_q16;
                 else
-                    next_x -= TRAVEL_Q16;
+                    next_x -= GROUND_STEP_Q16;
                 break;
             }
         }
@@ -692,15 +696,15 @@ inline EntityStarSparkles::EntityStarSparkles(GameObject * world) : count(0)
 {
     for (u32 index = 0; index < EntityStarSparkles::CAPACITY; ++index) {
         switch (index) {
-        case 0:
+        case UPPER_CENTER:
             Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 2, world, 4, 28, false));
             break;
-        case 1:
-        case 2:
+        case LOWER_LEFT:
+        case MIDDLE_RIGHT:
             Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 1, world, 4, 28, false));
             break;
-        case 3:
-        case 4:
+        case LOWER_RIGHT:
+        case UPPER_LEFT:
             Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 0, world, 4, 28, false));
             break;
         }

@@ -74,7 +74,15 @@ struct EventScrollingSprites {
 };
 
 struct EntityStarSparkles {
-    enum { CAPACITY = 5 };
+    enum Position {
+        UPPER_CENTER,
+        LOWER_LEFT,
+        MIDDLE_RIGHT,
+        LOWER_RIGHT,
+        UPPER_LEFT,
+        CAPACITY,
+    };
+
     u32 count;
     u32 storage[CAPACITY * sizeof(GameSceneIndexedSprite) / sizeof(u32)];
     bool complete[CAPACITY];
@@ -163,7 +171,7 @@ struct DogBallEntity : AEntity {
         THROW_HEIGHT_Q16 = 21 << 16,
         THROW_VELOCITY_Q16 = 3 << 16,
         GRAVITY_Q16 = 18339,
-        TRAVEL_Q16 = 116508,
+        GROUND_STEP_Q16 = 116508,
         PROBE_DISTANCE_PIXELS = 32,
         TERRAIN_TILE_SHIFT = 16 + 3,
     };
@@ -246,7 +254,7 @@ struct EntityEventSparklePosition {
     u16 y ALIGN(2);
 } PACKED;
 
-extern "C" EntityEventSparklePosition const gEntityEventSparklePositions[];
+extern "C" EntityEventSparklePosition const gEntityEventSparklePositions[EntityStarSparkles::CAPACITY];
 extern "C" u8 const gEntityEventScrollingHeights[];
 extern "C" u32 const gEntityEventScrollingSpeeds[];
 // Each record selects one normal/sunrise animation pair and a byte width.
