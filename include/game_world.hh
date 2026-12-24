@@ -201,7 +201,7 @@ struct GameSceneWorld : GameObject {
     virtual u32 FindNearestOverlappingEntitySlot(Location const & location, Box const & bounds);
     virtual void RecoverWorldEntitiesForNewDay();
     virtual void QueueDogBallRemoval(u8 missing_terrain);
-    virtual void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind);
+    virtual void QueueScript(GameSceneScriptRequest const & request, i32 priority);
     virtual GameStateClock const * GetClock();
     virtual u32 GetDefaultAudioSequence();
     virtual GameSceneSongPlayerPool & GetSongPlayerPool();

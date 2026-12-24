@@ -71,7 +71,7 @@ extern GameSceneScriptController * gCurrentGameSceneScriptController;
 
 GameSceneControllerActorRecord * GetSceneActorRecords(void);
 GameSceneEventIconRecord * GetSceneEventIconRecords(void);
-GameSceneScriptQueue<2> * GetSceneScriptQueue0(void);
+GameSceneScriptQueue<2> * GetHighPrioritySceneScriptQueue(void);
 GameScenePreservedPlayerLocation * GetScenePreservedPlayerLocation(void);
 u32 * GetCookingFestivalPlayerFoodIdAddress(void);
 u32 GetSceneControllerConstant25(void);

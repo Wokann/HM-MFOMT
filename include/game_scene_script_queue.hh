@@ -4,6 +4,11 @@
 #include "prelude.h"
 #include "utility/container_algorithms.hh"
 
+enum GameSceneScriptPriority {
+    SCRIPT_PRIORITY_HIGH,
+    SCRIPT_PRIORITY_NORMAL,
+    SCRIPT_PRIORITY_LOW,
+};
 
 // Each pending request is passed unchanged to LoadById(id, context).
 struct GameSceneScriptRequest {
@@ -48,12 +53,9 @@ struct GameSceneScriptQueue {
 struct GameSceneScriptQueues {
     ~GameSceneScriptQueues();
 
-    GameSceneScriptQueue<2> queue_0;
-    GameSceneScriptQueue<40> queue_1;
-    GameSceneScriptQueue<1> queue_2;
+    GameSceneScriptQueue<2> high_priority;
+    GameSceneScriptQueue<40> normal_priority;
+    GameSceneScriptQueue<1> low_priority;
 };
-
-
-
 
 #endif // GAME_SCENE_SCRIPT_QUEUE_HH

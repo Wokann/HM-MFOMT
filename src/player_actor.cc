@@ -638,7 +638,7 @@ void PlayerActor::Update(EntityUpdateContext const & context)
             }
             if (tile && (tile->bits & FieldRenderTileAttributes::STEP_SCRIPT_MASK)) {
                 {
-                    world->QueueScript(frame.request.Assign(tile->fields.step_script_id, 0), 0);
+                    world->QueueScript(frame.request.Assign(tile->fields.step_script_id, 0), SCRIPT_PRIORITY_HIGH);
                 }
                 break;
             }
@@ -2278,37 +2278,43 @@ void UpdatePlayerPedometer(PlayerActor const & player)
         case ACHIEVEMENT_MILESTONE_10000: {
             GameSceneScriptRequest request;
             GetGameWorld(player)->QueueScript(
-                request.Assign(EventScript_0831_AchievementEvent_Pedometer_10000Steps, 0), 1);
+                request.Assign(EventScript_0831_AchievementEvent_Pedometer_10000Steps, 0),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_100000: {
             GameSceneScriptRequest request;
             GetGameWorld(player)->QueueScript(
-                request.Assign(EventScript_0832_AchievementEvent_Pedometer_100000Steps, 0), 1);
+                request.Assign(EventScript_0832_AchievementEvent_Pedometer_100000Steps, 0),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_1000000: {
             GameSceneScriptRequest request;
             GetGameWorld(player)->QueueScript(
-                request.Assign(EventScript_0833_AchievementEvent_Pedometer_1000000Steps, 0), 1);
+                request.Assign(EventScript_0833_AchievementEvent_Pedometer_1000000Steps, 0),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_10000000: {
             GameSceneScriptRequest request;
             GetGameWorld(player)->QueueScript(
-                request.Assign(EventScript_0834_AchievementEvent_Pedometer_10000000StepsRingReward, 0), 1);
+                request.Assign(EventScript_0834_AchievementEvent_Pedometer_10000000StepsRingReward, 0),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_100000000: {
             GameSceneScriptRequest request;
             GetGameWorld(player)->QueueScript(
-                request.Assign(EventScript_0835_AchievementEvent_Pedometer_100000000Steps, 0), 1);
+                request.Assign(EventScript_0835_AchievementEvent_Pedometer_100000000Steps, 0),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_1000000000: {
             GameSceneScriptRequest request;
             GetGameWorld(player)->QueueScript(
-                request.Assign(EventScript_0836_AchievementEvent_Pedometer_1000000000Steps, 0), 1);
+                request.Assign(EventScript_0836_AchievementEvent_Pedometer_1000000000Steps, 0),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         }
@@ -2365,7 +2371,8 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_HARVEST_GODDESS_JEWEL) {
         GameSceneScriptRequest request;
         GetGameWorld(player)->QueueScript(
-            request.Assign(EventScript_0825_AchievementEvent_Collection_HarvestGoddessJewelsExchange, 0), 0);
+            request.Assign(EventScript_0825_AchievementEvent_Collection_HarvestGoddessJewelsExchange, 0),
+            SCRIPT_PRIORITY_HIGH);
     }
     if (player.save_image->mine_floor.CountKappaJewels() == 9
         && player.save_image->event_state.kappa_jewel_exchange_event_state == EVENT_LIFECYCLE_NOT_STARTED
@@ -2373,7 +2380,8 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_KAPPA_JEWEL) {
         GameSceneScriptRequest request;
         GetGameWorld(player)->QueueScript(
-            request.Assign(EventScript_0827_AchievementEvent_Collection_KappaJewelsExchange, 0), 0);
+            request.Assign(EventScript_0827_AchievementEvent_Collection_KappaJewelsExchange, 0),
+            SCRIPT_PRIORITY_HIGH);
     }
     if (player.save_image->event_state.achievement_collected_every_spring_mine_item_state
         == ACHIEVEMENT_EVENT_NOT_REACHED) {
@@ -2391,7 +2399,8 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
             && player.save_image->mine_floor.HasFoundTeleportStone()) {
             GameSceneScriptRequest request;
             GetGameWorld(player)->QueueScript(
-                request.Assign(EventScript_0854_AchievementEvent_SpringMine_CollectedEveryItem, 0), 0);
+                request.Assign(EventScript_0854_AchievementEvent_SpringMine_CollectedEveryItem, 0),
+                SCRIPT_PRIORITY_HIGH);
         }
     }
     if (player.save_image->event_state.achievement_collected_every_lake_mine_item_state
@@ -2409,7 +2418,8 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
             && player.save_image->mine_floor.CountKappaJewels()) {
             GameSceneScriptRequest request;
             GetGameWorld(player)->QueueScript(
-                request.Assign(EventScript_0855_AchievementEvent_LakeMine_CollectedEveryItem, 0), 0);
+                request.Assign(EventScript_0855_AchievementEvent_LakeMine_CollectedEveryItem, 0),
+                SCRIPT_PRIORITY_HIGH);
         }
     }
 }
@@ -3500,7 +3510,7 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
         if (tile && tile->fields.interaction_script_id) {
             GameSceneScriptRequest request;
             GetGameWorld(*player)->QueueScript(
-                request.Assign(tile->fields.interaction_script_id, 0), 0);
+                request.Assign(tile->fields.interaction_script_id, 0), SCRIPT_PRIORITY_HIGH);
             return;
         }
     }
@@ -3623,7 +3633,8 @@ void PlayerActor::UpdateToolSelectionInput(HardwareInputState * input)
             u8 const * const pressed_bytes = pressed.bytes;
             if (pressed_bytes[0] & A_BUTTON) {
                 GetGameWorld(*this)->QueueScript(
-                    request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+                    request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0),
+                    SCRIPT_PRIORITY_HIGH);
                 action_state = PLAYER_ACTION_IDLE;
             } else if (pressed_bytes[1] & (R_BUTTON >> 8)) {
                 action_state = PLAYER_ACTION_IDLE;
@@ -3669,11 +3680,13 @@ extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputSta
             if (pressed.buttons.b) {
                 if (held.buttons.a && held.buttons.l) {
                     GetGameWorld(*player)->QueueScript(
-                        chord_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+                        chord_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0),
+                        SCRIPT_PRIORITY_HIGH);
                     player->action_state = PLAYER_ACTION_IDLE;
                 } else if (held.buttons.a) {
                     GetGameWorld(*player)->QueueScript(
-                        rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+                        rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0),
+                        SCRIPT_PRIORITY_HIGH);
                     player->action_state = PLAYER_ACTION_IDLE;
                 } else if (held.buttons.l) {
                     if (!IsHeldItemEmpty(&player->farmer->held_item)) {
@@ -3826,7 +3839,8 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
         } else if (pressed.buttons.a) {
             GameSceneScriptRequest rucksack_request;
             GetGameWorld(*player)->QueueScript(
-                rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+                rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0),
+                SCRIPT_PRIORITY_HIGH);
             player->action_state = PLAYER_ACTION_IDLE;
         } else {
             // Keep the L test in a separate register from the shared button mask.
@@ -3927,7 +3941,8 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         u8 const * pressed = frame.pressed.bytes;
         if (pressed[0] & B_BUTTON) {
             GetGameWorld(*player)->QueueScript(
-                frame.rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0), 0);
+                frame.rucksack_request.Assign(EventScript_1042_SystemMenu_OpenRucksackMenu, 0),
+                SCRIPT_PRIORITY_HIGH);
             player->action_state = PLAYER_ACTION_IDLE;
             return;
         }
@@ -4212,7 +4227,7 @@ tile_ready:
             script_id = tile->fields.interaction_script_id;
     }
     if (script_id) {
-        GetGameWorld(*player)->QueueScript(frame.interaction.Assign(script_id, 0), 0);
+        GetGameWorld(*player)->QueueScript(frame.interaction.Assign(script_id, 0), SCRIPT_PRIORITY_HIGH);
         player->action_state = PLAYER_ACTION_IDLE;
         return;
     }
@@ -4736,7 +4751,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     GameSceneScriptRequest request;
                     GetGameWorld(*this)->QueueScript(
                         request.Assign(EventScript_0703_SystemEvent_PlayerCollapseClinicRecovery, 0),
-                        2);
+                        SCRIPT_PRIORITY_LOW);
                 }
                 this->condition_action = 0;
                 this->PrepareForScriptedAnimation();
@@ -4753,7 +4768,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 GetGameWorld(*this)->QueueScript(
                     request.Assign(
                         EventScript_0094_LocationTransition_ExitHotSpringBathingRoute, 0),
-                    0);
+                    SCRIPT_PRIORITY_HIGH);
             }
             break;
         }
@@ -4959,7 +4974,8 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             {
                 GameSceneScriptRequest request;
                 GetGameWorld(*this)->QueueScript(
-                    request.Assign(EventScript_1059_SystemEvent_UseTeleportStone, 0), 0);
+                    request.Assign(EventScript_1059_SystemEvent_UseTeleportStone, 0),
+                    SCRIPT_PRIORITY_HIGH);
             }
             return;
         }
@@ -4979,7 +4995,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 if (script) {
                     {
                         GameSceneScriptRequest request;
-                        GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
+                        GetGameWorld(*this)->QueueScript(request.Assign(script, 0), SCRIPT_PRIORITY_HIGH);
                     }
                 }
                 return;
@@ -5017,7 +5033,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     GetGameWorld(*this)->QueueScript(
                         request.Assign(
                             EventScript_0857_LoveEvent_Kappa_Proposal, 0),
-                        0);
+                        SCRIPT_PRIORITY_HIGH);
                 }
             }
             return;
@@ -5054,7 +5070,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                         GetGameWorld(*this)->QueueScript(
                             request.Assign(
                                 EventScript_1058_SystemEvent_CursedToolPurificationMessage, 0),
-                            0);
+                            SCRIPT_PRIORITY_HIGH);
                     }
                 }
                 break;
@@ -5068,7 +5084,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                         GetGameWorld(*this)->QueueScript(
                             request.Assign(
                                 EventScript_1058_SystemEvent_CursedToolPurificationMessage, 0),
-                            0);
+                            SCRIPT_PRIORITY_HIGH);
                     }
                 }
                 break;
@@ -5315,7 +5331,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                             world->QueueScript(
                                 request.Assign(
                                     EventScript_0826_NPCEvent_Kappa_DailyOfferingAppearance, 0),
-                                0);
+                                SCRIPT_PRIORITY_HIGH);
                         }
                         this->action_state = idle;
                         this->HideHeldGraphic();
@@ -5378,7 +5394,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             }
             {
                 GameSceneScriptRequest request;
-                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
+                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), SCRIPT_PRIORITY_HIGH);
             }
             this->farmer->held_tool.SubtractAmount(1);
             this->action_state = PLAYER_ACTION_IDLE;
@@ -5403,7 +5419,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             }
             {
                 GameSceneScriptRequest request;
-                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
+                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), SCRIPT_PRIORITY_HIGH);
             }
             this->farmer->held_tool.SubtractAmount(1);
             this->action_state = PLAYER_ACTION_IDLE;
@@ -5418,7 +5434,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             }
             {
                 GameSceneScriptRequest request;
-                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), 0);
+                GetGameWorld(*this)->QueueScript(request.Assign(script, 0), SCRIPT_PRIORITY_HIGH);
             }
             this->farmer->held_tool.SubtractAmount(1);
             this->action_state = PLAYER_ACTION_IDLE;
@@ -5591,7 +5607,8 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         {
             GameSceneScriptRequest request;
             GetGameWorld(*this)->QueueScript(
-                request.Assign(EventScript_1044_AchievementEvent_Fishing_MilestoneReward, 0), 0);
+                request.Assign(EventScript_1044_AchievementEvent_Fishing_MilestoneReward, 0),
+                SCRIPT_PRIORITY_HIGH);
         }
         this->action_state = PLAYER_ACTION_IDLE;
         held_graphic.SetPosition(0, 0, PLAYER_HELD_HEIGHT_Q16);
@@ -5832,7 +5849,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 GetGameWorld(*this)->QueueScript(
                     request.Assign(
                         EventScript_0703_SystemEvent_PlayerCollapseClinicRecovery, event_context),
-                    2);
+                    SCRIPT_PRIORITY_LOW);
             }
         }
         break;

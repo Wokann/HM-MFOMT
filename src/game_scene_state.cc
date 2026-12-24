@@ -146,7 +146,8 @@ static inline bool QueueEmpty(GameSceneScriptQueue<Capacity> const & queue)
 
 static inline bool RequestsEmpty(GameSceneScriptQueues const & queues)
 {
-    return QueueEmpty(queues.queue_0) && QueueEmpty(queues.queue_1) && QueueEmpty(queues.queue_2);
+    return QueueEmpty(queues.high_priority) && QueueEmpty(queues.normal_priority)
+        && QueueEmpty(queues.low_priority);
 }
 
 template<u32 selection>
@@ -722,12 +723,12 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 GameSceneScriptQueues & queues = gCurrentGameSceneScriptController->queues;
                 if (!RequestsEmpty(queues)) {
                     GameSceneScriptRequest request;
-                    if (!QueueEmpty(queues.queue_0))
-                        request = TakeFirstRequest(queues.queue_0);
-                    else if (!QueueEmpty(queues.queue_1))
-                        request = TakeFirstRequest(queues.queue_1);
-                    else if (!QueueEmpty(queues.queue_2))
-                        request = TakeFirstRequest(queues.queue_2);
+                    if (!QueueEmpty(queues.high_priority))
+                        request = TakeFirstRequest(queues.high_priority);
+                    else if (!QueueEmpty(queues.normal_priority))
+                        request = TakeFirstRequest(queues.normal_priority);
+                    else if (!QueueEmpty(queues.low_priority))
+                        request = TakeFirstRequest(queues.low_priority);
                     else
                         request.Assign(0, 0);
                     gCurrentGameSceneScriptController->script_engine.LoadById(
@@ -970,12 +971,12 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 PlayerActor * player = static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER));
                 if (!player || !player->IsClockPausedByAction()) {
                     GameSceneScriptRequest request;
-                    if (!QueueEmpty(queues.queue_0))
-                        request = TakeFirstRequest(queues.queue_0);
-                    else if (!QueueEmpty(queues.queue_1))
-                        request = TakeFirstRequest(queues.queue_1);
-                    else if (!QueueEmpty(queues.queue_2))
-                        request = TakeFirstRequest(queues.queue_2);
+                    if (!QueueEmpty(queues.high_priority))
+                        request = TakeFirstRequest(queues.high_priority);
+                    else if (!QueueEmpty(queues.normal_priority))
+                        request = TakeFirstRequest(queues.normal_priority);
+                    else if (!QueueEmpty(queues.low_priority))
+                        request = TakeFirstRequest(queues.low_priority);
                     else
                         request.Assign(0, 0);
                     StartSceneEventScript(state, request.script_id, request.context_value);

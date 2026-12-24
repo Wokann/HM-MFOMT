@@ -217,7 +217,7 @@ struct GameScene : AScene {
     void TextVariableSetString(u32 slot, char const * text);
     void TextVariableSetNumberFieldWidth(u32 slot, i32 value, u32 width);
     void JumpToScript(i32 script_id, i32 context_value);
-    void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind);
+    void QueueScript(GameSceneScriptRequest const & request, i32 priority);
     void WaitFrames(i32 frames);
     // The native command borrows the script VM's packed hour/minute value.
     void SetGameTime(GameTime const & time);

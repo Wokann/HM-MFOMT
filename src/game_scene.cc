@@ -589,15 +589,15 @@ void GameScene::JumpToScript(i32 script_id, i32 context_value)
     SuspendSceneWorldForScript(current);
 }
 
-void GameScene::QueueScript(GameSceneScriptRequest const & request, i32 queue_kind)
+void GameScene::QueueScript(GameSceneScriptRequest const & request, i32 priority)
 {
     GameSceneScriptController * controller =
         gCurrentGameSceneScriptController;
-    GameSceneScriptQueue<2> & first = controller->queues.queue_0;
-    switch (queue_kind) {
-    case 0: first.Push(request); break;
-    case 1: controller->queues.queue_1.Push(request); break;
-    case 2: controller->queues.queue_2.Push(request); break;
+    GameSceneScriptQueues & queues = controller->queues;
+    switch (priority) {
+    case SCRIPT_PRIORITY_HIGH: queues.high_priority.Push(request); break;
+    case SCRIPT_PRIORITY_NORMAL: queues.normal_priority.Push(request); break;
+    case SCRIPT_PRIORITY_LOW: queues.low_priority.Push(request); break;
     }
 }
 

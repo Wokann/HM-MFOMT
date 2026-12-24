@@ -173,7 +173,7 @@ struct GameObject : GameObjectBase
     virtual void RecoverWorldEntitiesForNewDay() = 0;
     // Remove the dog ball on the next world update. Missing terrain skips the water effects.
     virtual void QueueDogBallRemoval(u8 missing_terrain) = 0;
-    virtual void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind) = 0;
+    virtual void QueueScript(GameSceneScriptRequest const & request, i32 priority) = 0;
     virtual GameStateClock const * GetClock() = 0;
 
     virtual u32 GetDefaultAudioSequence() = 0;

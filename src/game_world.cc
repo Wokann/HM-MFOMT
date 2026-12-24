@@ -282,7 +282,8 @@ GameSceneWorld::~GameSceneWorld()
             } else {
                 GameSceneScriptRequest request;
                 GameSceneWorld::QueueScript(
-                    request.Assign(EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
+                    request.Assign(EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0),
+                    SCRIPT_PRIORITY_HIGH);
             }
         }
     }
@@ -325,7 +326,8 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             } else {
                 GameSceneScriptRequest request;
                 QueueScript(
-                    request.Assign(EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0), 0);
+                    request.Assign(EventScript_0580_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices, 0),
+                    SCRIPT_PRIORITY_HIGH);
             }
         }
     }
@@ -344,7 +346,8 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
                 if (!player->ChangeStaminaAndFatigue(0, 10)) {
                     GameSceneScriptRequest request;
                     QueueScript(
-                        request.Assign(EventScript_1049_SystemEvent_ReturnHomeAndAdvanceToNextDay, 0), 2);
+                        request.Assign(EventScript_1049_SystemEvent_ReturnHomeAndAdvanceToNextDay, 0),
+                        SCRIPT_PRIORITY_LOW);
                 }
             } else {
                 UpdateWorldTimeOfDayPalettes(*this, hour, minute, 0);
@@ -2268,7 +2271,8 @@ bool GameSceneWorld::UseHammerAcrossMap(u32 map_id, u32 level)
     if (hit) {
         GameSceneScriptRequest request;
         QueueScript(
-            request.Assign(EventScript_1057_SystemEvent_PlayerAnimationAndScreenFlash_Entry02, 0), 0);
+            request.Assign(EventScript_1057_SystemEvent_PlayerAnimationAndScreenFlash_Entry02, 0),
+            SCRIPT_PRIORITY_HIGH);
     }
     return hit;
 }
@@ -2385,7 +2389,8 @@ bool GameSceneWorld::UseAxeAcrossMap(u32 map_id, u32 level)
     if (hit) {
         GameSceneScriptRequest request;
         QueueScript(
-            request.Assign(EventScript_1043_SystemEvent_PlayerAnimationAndScreenFlash_Entry01, 0), 0);
+            request.Assign(EventScript_1043_SystemEvent_PlayerAnimationAndScreenFlash_Entry01, 0),
+            SCRIPT_PRIORITY_HIGH);
     }
     return hit;
 }
@@ -2613,10 +2618,10 @@ void GameSceneWorld::ResumeUpdates()
     }
 }
 
-void GameSceneWorld::QueueScript(GameSceneScriptRequest const & request, i32 queue_kind)
+void GameSceneWorld::QueueScript(GameSceneScriptRequest const & request, i32 priority)
 {
     GameSceneWorld & world = *this;
-    world.scene->QueueScript(request, queue_kind);
+    world.scene->QueueScript(request, priority);
 }
 
 u32 GameSceneWorld::GetDefaultAudioSequence()
@@ -2736,7 +2741,8 @@ void GameSceneWorld::ProcessDailyShippingPickup()
     world.save->CollectShippingRevenue();
     GameSceneScriptRequest request;
     world.QueueScript(
-        request.Assign(EventScript_1055_FarmEvent_Zack_DailyShippingPickup, value), 1);
+        request.Assign(EventScript_1055_FarmEvent_Zack_DailyShippingPickup, value),
+        SCRIPT_PRIORITY_NORMAL);
 }
 
 void GameSceneWorld::PrepareToolChestMenuTransition()
@@ -3573,7 +3579,7 @@ u32 GameSceneWorld::ShowItemLanding(Location const & location, RucksackItem cons
     }
     if (script) {
         GameSceneScriptRequest request;
-        QueueScript(request.Assign(script, 0), 0);
+        QueueScript(request.Assign(script, 0), SCRIPT_PRIORITY_HIGH);
     }
     if (litter)
         save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
@@ -3784,37 +3790,43 @@ void GameSceneWorld::ShipProduct(Product const & product)
         case ACHIEVEMENT_MILESTONE_10000: {
             GameSceneScriptRequest request;
             QueueScript(
-                request.Assign(EventScript_0837_AchievementEvent_Shipping_10000Items, product_id), 1);
+                request.Assign(EventScript_0837_AchievementEvent_Shipping_10000Items, product_id),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_100000: {
             GameSceneScriptRequest request;
             QueueScript(
-                request.Assign(EventScript_0838_AchievementEvent_Shipping_100000Items, product_id), 1);
+                request.Assign(EventScript_0838_AchievementEvent_Shipping_100000Items, product_id),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_1000000: {
             GameSceneScriptRequest request;
             QueueScript(
-                request.Assign(EventScript_0839_AchievementEvent_Shipping_1000000Items, product_id), 1);
+                request.Assign(EventScript_0839_AchievementEvent_Shipping_1000000Items, product_id),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_10000000: {
             GameSceneScriptRequest request;
             QueueScript(
-                request.Assign(EventScript_0840_AchievementEvent_Shipping_10000000Items, product_id), 1);
+                request.Assign(EventScript_0840_AchievementEvent_Shipping_10000000Items, product_id),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_100000000: {
             GameSceneScriptRequest request;
             QueueScript(
-                request.Assign(EventScript_0841_AchievementEvent_Shipping_100000000Items, product_id), 1);
+                request.Assign(EventScript_0841_AchievementEvent_Shipping_100000000Items, product_id),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         case ACHIEVEMENT_MILESTONE_1000000000: {
             GameSceneScriptRequest request;
             QueueScript(
-                request.Assign(EventScript_0842_AchievementEvent_Shipping_1000000000Items, product_id), 1);
+                request.Assign(EventScript_0842_AchievementEvent_Shipping_1000000000Items, product_id),
+                SCRIPT_PRIORITY_NORMAL);
             break;
         }
         }
@@ -3823,7 +3835,8 @@ void GameSceneWorld::ShipProduct(Product const & product)
         && shipping.HasShippedOneOfEachProduct()) {
         GameSceneScriptRequest request;
         QueueScript(
-            request.Assign(EventScript_0843_AchievementEvent_Shipping_EveryItemKind, 0), 1);
+            request.Assign(EventScript_0843_AchievementEvent_Shipping_EveryItemKind, 0),
+            SCRIPT_PRIORITY_NORMAL);
     }
 }
 

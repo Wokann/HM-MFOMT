@@ -40,11 +40,11 @@ GameSceneEventIconRecord * GetSceneEventIconRecords(void)
     return controller->event_icon_records;
 }
 
-GameSceneScriptQueue<2> * GetSceneScriptQueue0(void)
+GameSceneScriptQueue<2> * GetHighPrioritySceneScriptQueue(void)
 {
     GameSceneScriptController * controller =
         gCurrentGameSceneScriptController;
-    return &controller->queues.queue_0;
+    return &controller->queues.high_priority;
 }
 
 GameScenePreservedPlayerLocation * GetScenePreservedPlayerLocation(void)
