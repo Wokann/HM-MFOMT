@@ -150,7 +150,7 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
     }
     {
         u16 & status = GetHardwareDisplayState(&shop->state)->registers.status;
-        status = (23 << 8) | status;
+        status = (SHOP_HEADER_LAST_SCANLINE << 8) | status;
     }
     AcknowledgeAndEnableInterrupts(INTR_FLAG_VCOUNT);
     shop->interrupt_mask = SetInterruptNestingMask(IRQ_INDEX_VBLANK, INTR_FLAG_VCOUNT);
@@ -993,14 +993,14 @@ extern "C" void UpdateUiVCount(ShopScreenCore * core)
 {
     // The original handler reads only the low byte of VCOUNT.
     switch (REG(u8, &REG_VCOUNT)) {
-    case 23:
+    case SHOP_HEADER_LAST_SCANLINE:
         while ((REG_DISPSTAT & DISPSTAT_HBLANK) == 0) {}
         REG_BG2CNT = BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30) | BGCNT_WRAP;
-        SetUiVCountCompare(159);
+        SetUiVCountCompare(SHOP_VIEWPORT_LAST_SCANLINE);
         break;
-    case 159:
+    case SHOP_VIEWPORT_LAST_SCANLINE:
         REG_BG2CNT = BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30) | BGCNT_WRAP;
-        SetUiVCountCompare(23);
+        SetUiVCountCompare(SHOP_HEADER_LAST_SCANLINE);
         break;
     }
 }
