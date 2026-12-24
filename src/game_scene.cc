@@ -875,7 +875,8 @@ void GameScene::OpenRucksackMenu()
 void GameScene::OpenTownMap(u8 allow_teleport)
 {
     GameSceneState * current = state;
-    current->pending_transition = new TownMapTransition(allow_teleport ? 2 : 0, current->GetSave());
+    current->pending_transition = new TownMapTransition(
+        allow_teleport ? TOWN_MAP_TELEPORT : TOWN_MAP_FROM_FIELD, current->GetSave());
     current->script_state = SCENE_PHASE_TRANSITION;
 }
 

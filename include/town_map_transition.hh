@@ -8,6 +8,11 @@ struct GameStateSaveImage;
 
 #pragma interface "town_map_transition.hh"
 
+enum TownMapMode {
+    TOWN_MAP_FROM_FIELD,
+    TOWN_MAP_FROM_MENU,
+    TOWN_MAP_TELEPORT,
+};
 
 struct TownMapReturnTransition : TownMapSelectionTransition {
     TownMapReturnTransition(GameStateSaveImage * image, i32 input_mode);

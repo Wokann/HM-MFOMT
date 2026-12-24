@@ -7,7 +7,7 @@
 SceneOwner TownMapTransition::CreateScene()
 {
     bool allow_teleport = false;
-    if (mode == 2)
+    if (mode == TOWN_MAP_TELEPORT)
         allow_teleport = true;
     SceneTransition * next = result.release();
     return SceneOwner(new TownMapUiScene(save, SceneTransitionOwner(next), allow_teleport));
@@ -17,13 +17,13 @@ SceneOwner TownMapReturnTransition::CreateScene()
 {
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_TOWN_MAP);
     switch (mode) {
-    case 0:
+    case TOWN_MAP_FROM_FIELD:
         request = GameSceneResumeRequest(GameSceneResumeRequest::RESUME_FIELD);
         break;
-    case 1:
+    case TOWN_MAP_FROM_MENU:
         request = GameSceneResumeRequest(GameSceneResumeRequest::RESUME_TOWN_MAP_MENU);
         break;
-    case 2:
+    case TOWN_MAP_TELEPORT:
         request.town_map_selection.has_selection = has_selection;
         if (has_selection) {
             request.town_map_selection.map = location.map;

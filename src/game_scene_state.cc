@@ -565,7 +565,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             break;
         case SCENE_PHASE_OPEN_TOWN_MAP: {
             if (!IsScreenFading(state->screen_blend.Get())) {
-                state->pending_transition = new TownMapTransition(0, state->save);
+                state->pending_transition = new TownMapTransition(TOWN_MAP_FROM_FIELD, state->save);
                 return state->pending_transition;
             }
             break;
@@ -664,7 +664,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     case PAUSE_MENU_TOWN_MAP: {
                         void * map = ::operator new(sizeof(TownMapTransition));
                         GameStateSaveImage * game = state->save;
-                        state->pending_transition = new (InPlace, map) TownMapTransition(1, game);
+                        state->pending_transition = new (InPlace, map) TownMapTransition(TOWN_MAP_FROM_MENU, game);
                         break;
                     }
                     case PAUSE_MENU_FARM_MAP: {
