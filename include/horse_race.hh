@@ -284,6 +284,15 @@ private:
 // FA is the one-based round number, FB the player's horse name, and FC-FF the four
 // selected contestant names. Index 0x80 selects the player's horse name.
 struct HorseRaceTextVariables : ScriptTextVariableStore {
+    enum Code {
+        ROUND_NUMBER = 0xFA,
+        PLAYER_HORSE_NAME = 0xFB,
+        CONTESTANT_NAME_1 = 0xFC,
+        CONTESTANT_NAME_2 = 0xFD,
+        CONTESTANT_NAME_3 = 0xFE,
+        CONTESTANT_NAME_4 = 0xFF,
+    };
+
     virtual ~HorseRaceTextVariables() {}
     virtual UiTextSubstitution Lookup(u32 code);
     u32 contestant_name_ids[HORSE_RACE_RUNNER_COUNT];

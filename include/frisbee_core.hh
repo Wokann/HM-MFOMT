@@ -194,6 +194,8 @@ struct GameStateSaveImage;
 // owns the 16-bit item ID; the returned substitution is limited to 31 bytes.
 #pragma interface "frisbee.hh"
 struct FrisbeeTextVariables : ScriptTextVariableStore {
+    enum { ARTICLE_NAME = 0xFF };
+
     inline FrisbeeTextVariables();
     virtual ~FrisbeeTextVariables() {}
     virtual UiTextSubstitution Lookup(u32 code);

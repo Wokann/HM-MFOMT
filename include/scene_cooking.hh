@@ -27,8 +27,14 @@ struct CookingScene : AScene {
 };
 
 // Supplies the cooking result's item name and recovery descriptions to the
-// dialogue renderer. The item code is food index + 1 or article index + 0xAC.
+// dialogue renderer. The item code is food index + 1 or article index + COOKING_ARTICLE_BASE.
 struct CookingTextVariables : ScriptTextVariableStore {
+    enum Code {
+        STAMINA_DESCRIPTION = 0xF0,
+        FATIGUE_DESCRIPTION = 0xF1,
+        ITEM_NAME = 0xFF,
+    };
+
     inline CookingTextVariables();
     virtual ~CookingTextVariables() {}
     virtual inline UiTextSubstitution Lookup(u32 code);
@@ -345,14 +351,14 @@ extern char const gText_Cooking_ResultComparison[];
 inline UiTextSubstitution CookingTextVariables::Lookup(u32 code)
 {
     switch (static_cast<i32>(code)) {
-    case 0xF0:
+    case STAMINA_DESCRIPTION:
         return UiTextSubstitution(true, FixedStr<31>(gText_StaminaRecoveryStatus[stamina_description]));
-    case 0xF1:
+    case FATIGUE_DESCRIPTION:
         return UiTextSubstitution(true, FixedStr<31>(gText_FatigueRecoveryStatus[fatigue_description]));
-    case 0xFF:
-        if (item_code <= 0xAB)
+    case ITEM_NAME:
+        if (item_code <= ITEM_FOOD_NONE)
             return UiTextSubstitution(true, FixedStr<31>(Food(item_code - 1).GetName()));
-        return UiTextSubstitution(true, FixedStr<31>(Article(item_code - 0xAC).GetName()));
+        return UiTextSubstitution(true, FixedStr<31>(Article(item_code - COOKING_ARTICLE_BASE).GetName()));
     }
     return UiTextSubstitution(false, FixedStr<31>());
 }

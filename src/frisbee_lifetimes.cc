@@ -4,7 +4,7 @@
 
 UiTextSubstitution FrisbeeTextVariables::Lookup(u32 code)
 {
-    if (code == 0xFF)
+    if (code == ARTICLE_NAME)
     {
         Article article(article_id);
         return UiTextSubstitution(true, FixedStr<31>(article.GetName()));

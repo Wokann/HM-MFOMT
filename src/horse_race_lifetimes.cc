@@ -7,27 +7,27 @@ UiTextSubstitution HorseRaceTextVariables::Lookup(u32 code)
 {
     u32 name_id;
     switch (code) {
-    case 0xFA:
+    case ROUND_NUMBER:
         char text[8];
         FormatMenuDecimal(round_number, text, 0);
         return UiTextSubstitution(true, FixedStr<31>(text));
 
-    case 0xFC:
+    case CONTESTANT_NAME_1:
         name_id = contestant_name_ids[0];
         goto contestant_name;
-    case 0xFD:
+    case CONTESTANT_NAME_2:
         name_id = contestant_name_ids[1];
         goto contestant_name;
-    case 0xFE:
+    case CONTESTANT_NAME_3:
         name_id = contestant_name_ids[2];
         goto contestant_name;
-    case 0xFF:
+    case CONTESTANT_NAME_4:
         name_id = contestant_name_ids[3];
     contestant_name:
-        if (name_id != 0x80)
+        if (name_id != HORSE_RACE_PLAYER_NAME_ID)
             return UiTextSubstitution(true, FixedStr<31>(gText_AnimalFestival_LivestockContestantNames[name_id]));
-        // A slot containing the player's horse uses the same name as token 0xFB.
-    case 0xFB:
+        // Fall through when the slot belongs to the player's horse.
+    case PLAYER_HORSE_NAME:
         break;
 
     default:

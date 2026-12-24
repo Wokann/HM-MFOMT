@@ -122,6 +122,8 @@ private:
 };
 
 struct HorseRacePrizeTextVariables : ScriptTextVariableStore {
+    enum { PRIZE_NAME = 0xFF };
+
     virtual ~HorseRacePrizeTextVariables() {}
     virtual inline UiTextSubstitution Lookup(u32 code);
     u32 prize_index;
@@ -172,7 +174,7 @@ struct HorseRaceMedalExchangeCore : HardwareContext {
 
 inline UiTextSubstitution HorseRacePrizeTextVariables::Lookup(u32 code)
 {
-    if (code == 0xFF)
+    if (code == PRIZE_NAME)
         return UiTextSubstitution(true, FixedStr<31>(gHorseRacePrizeCatalog[prize_index].name));
     return UiTextSubstitution(false, FixedStr<31>());
 }
