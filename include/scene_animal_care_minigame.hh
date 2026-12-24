@@ -93,6 +93,18 @@ enum AnimalCareSpriteMotion {
     ANIMAL_CARE_SPRITE_MOTION_COUNT,
 };
 
+enum AnimalCareBubble {
+    ANIMAL_CARE_BUBBLE_NONE,
+    ANIMAL_CARE_BUBBLE_ANGRY,
+    ANIMAL_CARE_BUBBLE_HAPPY,
+    ANIMAL_CARE_BUBBLE_COUNT,
+};
+
+enum {
+    ANIMAL_CARE_BUBBLE_FRAMES = 60,
+    ANIMAL_CARE_TUTORIAL_FEED_PAUSE = 30,
+};
+
 enum AnimalCareChickenPhase {
     ANIMAL_CARE_CHICKEN_IDLE = 0,
     ANIMAL_CARE_CHICKEN_WAITING = 1,
@@ -186,7 +198,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u32 result_phase;
     i32 sprite_motion;        /* +0x844 */
     AnimalCareChickenPhase chicken_phases[ANIMAL_CARE_SLOT_COUNT];
-    i32 timers[ANIMAL_CARE_SLOT_COUNT]; // state timer per slot (1..2 means running)
+    i32 bubble_states[ANIMAL_CARE_SLOT_COUNT];
     AnimalCareFeedState feed_states[ANIMAL_CARE_SLOT_COUNT];
     u32 feed_slot_index; // feeding slot index (5 = none)
     AnimalCareMinigameTileHandles tiles;
@@ -196,7 +208,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u16 chicken_phase_frames[ANIMAL_CARE_SLOT_COUNT];
     u8 feed_action_frames;               /* +0x8FA */
     u16 chicken_reentry_frames[ANIMAL_CARE_SLOT_COUNT];
-    u8 counters[ANIMAL_CARE_SLOT_COUNT]; // counts up to 0x3C
+    u8 bubble_frames[ANIMAL_CARE_SLOT_COUNT];
     u8 seconds_remaining;
     // The round subtracts the five initial arrivals before displaying the count.
     u8 feeds_counted;
@@ -206,7 +218,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     u8 feed_action_ready;               /* +0x914 */
     bool needs_wait_interval[ANIMAL_CARE_SLOT_COUNT];
     u8 chicken_graphics_dirty[ANIMAL_CARE_SLOT_COUNT];
-    u8 phase_flags[ANIMAL_CARE_SLOT_COUNT]; // set when a counter wraps
+    u8 bubble_graphics_dirty[ANIMAL_CARE_SLOT_COUNT];
     u8 feed_count_pending[ANIMAL_CARE_SLOT_COUNT];
     u8 animation_dirty;
     u8 show_score_summary;
@@ -251,7 +263,7 @@ extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core);
 extern "C" u16 GetAnimalCareSpriteResourceIndex(HarvestSpriteAnimalCareCore * self);
 extern u16 const gAnimalCareFeedResourceIndices[ANIMAL_CARE_FEED_STATE_COUNT];
 extern u16 const gAnimalCareChickenResourceIndices[ANIMAL_CARE_VISIBLE_PHASE_COUNT];
-extern u16 const gAnimalCareTimerResourceIndices[3];
+extern u16 const gAnimalCareBubbleResourceIndices[ANIMAL_CARE_BUBBLE_COUNT];
 extern u16 const gAnimalCareInstructionPortraits[SPRITE_GAME_VARIANT_COUNT];
 
 extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * core);
