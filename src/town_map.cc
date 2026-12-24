@@ -180,14 +180,18 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
     i32 hotspot = core->current_hotspot;
     if (delta_x != 0 || delta_y != 0) {
         hotspot = TOWN_MAP_HOTSPOT_COUNT;
-        if (core->save->HasMountainCottage() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[0]))
-            hotspot = 0;
-        else if (core->save->HasTownCottage() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[2]))
-            hotspot = 2;
-        else if (core->save->HasSeasideCottage() && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[1]))
-            hotspot = 1;
+        if (core->save->HasMountainCottage()
+            && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[TOWN_MAP_HOTSPOT_MOUNTAIN_COTTAGE]))
+            hotspot = TOWN_MAP_HOTSPOT_MOUNTAIN_COTTAGE;
+        else if (core->save->HasTownCottage()
+            && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[TOWN_MAP_HOTSPOT_TOWN_COTTAGE]))
+            hotspot = TOWN_MAP_HOTSPOT_TOWN_COTTAGE;
+        else if (core->save->HasSeasideCottage()
+            && TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[TOWN_MAP_HOTSPOT_SEASIDE_COTTAGE]))
+            hotspot = TOWN_MAP_HOTSPOT_SEASIDE_COTTAGE;
         else {
-            i32 first = core->save->display_options.show_clock ? 3 : 9;
+            i32 first = core->save->display_options.show_clock
+                ? TOWN_MAP_HOTSPOT_CLOCK_SEASON : TOWN_MAP_HOTSPOT_BASIL_HOUSE;
             for (i32 index = first; index < TOWN_MAP_HOTSPOT_COUNT; ++index) {
                 if (TownMapHotspotContains(core, pixel_x, pixel_y, &gTownMapHotspots[index])) {
                     hotspot = index;
@@ -202,24 +206,26 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
     case TOWN_MAP_HOTSPOT_COUNT:
         text = gText_TownMap_Empty;
         break;
-    case 29:
+    case TOWN_MAP_HOTSPOT_FARM:
         text = core->show_alternate_text
             ? static_cast<char const *>(core->farm_label)
             : static_cast<char const *>(core->farm_description);
         break;
-    case 10:
+    case TOWN_MAP_HOTSPOT_LIBRARY:
         if (core->show_alternate_text && core->save->npcs.gray.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4)
             text = gText_TownMap_LibraryOpeningHours;
         else
-            text = core->show_alternate_text ? gTownMapHotspots[10].alternate_text : gTownMapHotspots[10].primary_text;
+            text = core->show_alternate_text
+                ? gTownMapHotspots[TOWN_MAP_HOTSPOT_LIBRARY].alternate_text
+                : gTownMapHotspots[TOWN_MAP_HOTSPOT_LIBRARY].primary_text;
         break;
-    case 21:
+    case TOWN_MAP_HOTSPOT_SEASIDE_LODGE:
         if (!core->show_alternate_text && core->save->npcs.kai.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART)
             text = gText_TownMap_KaiSeasideLodgeDescription_2;
         else
             text = core->show_alternate_text ? gTownMapHotspots[hotspot].alternate_text : gTownMapHotspots[hotspot].primary_text;
         break;
-    case 33:
+    case TOWN_MAP_HOTSPOT_MINERAL_BEACH:
         if (!core->show_alternate_text && core->save->npcs.kai.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART)
             text = gText_TownMap_MineralBeachDescription_2;
         else
@@ -340,7 +346,7 @@ void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resou
         stacked_x = count * TOWN_MAP_MARKER_SPACING + x;
     }
 
-    IndexedResourceHandle const resource(&core->marker_archive, resource_id, TOWN_MAP_MARKER_SCROLL_DELTA);
+    IndexedResourceHandle const resource(&core->marker_archive, resource_id, ANIMATION_STEP_NORMAL);
     new (InPlace, marker) MapMarker(stacked_x, y, resource);
     core->markers.PushBack<false>(*reinterpret_cast<MapMarker *>(marker_storage));
 }
