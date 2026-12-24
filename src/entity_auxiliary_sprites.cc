@@ -30,7 +30,7 @@ static inline void AssignAuxiliaryPalette(GameScenePaletteIndices & indices, u32
 EntityAuxiliarySprites::EntityAuxiliarySprites(GameObjectBase * source)
     : world(source), indices(), resources_pending(1)
 {
-    AssignAuxiliaryPalette(indices, 1, source->ClaimSpritePaletteResource(15));
+    AssignAuxiliaryPalette(indices, 1, source->ClaimSpritePaletteResource(WORLD_PALETTE_ACTOR_AUXILIARY));
     IndexedResourceArchive * archive = source->GetActorAnimationArchive();
     for (u32 index = 0; index < ARRAY_COUNT(entries); ++index) {
         entries[index].group = ResolveIndexedResourceGroup(archive, index + ANIMATION_SHADOW_SMALL_ANIMAL);

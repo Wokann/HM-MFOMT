@@ -286,7 +286,7 @@ WildDogActor::~WildDogActor()
 
 EntityVisualController * WildDogActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 2, 27,
+    return new EntitySpriteController(this, 2, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_DOG,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }

@@ -14,7 +14,7 @@ struct FishingCatchResult;
 
 struct PlayerSpriteSlot {
     PlayerSpriteSlot(IndexedResourceProvider * resource, GameObject * world)
-        : active(false), sprite(resource, 0, world, 0, 18, false), position(0, 0)
+        : active(false), sprite(resource, 0, world, 0, WORLD_PALETTE_FOOTPRINT, false), position(0, 0)
     {
     }
 

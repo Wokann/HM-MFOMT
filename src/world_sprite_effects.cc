@@ -41,7 +41,7 @@ WorldSpriteEffects::WorldSpriteEffects(GameObjectBase *world, i32 map_data)
     u32 const group_count = ARRAY_COUNT(state->frames[0].groups);
     i32 const last_group = group_count - 1;
     u32 const palette_capacity = ARRAY_COUNT(state->palettes.resource_indices);
-    i32 const scene_palette_kind = 3;
+    i32 const scene_palette_kind = WORLD_PALETTE_WORLD_EFFECT;
 
     WorldSpriteEffectsState * effects =
         static_cast<WorldSpriteEffectsState *>(::operator new(sizeof(*effects)));

@@ -904,7 +904,7 @@ extern "C" u32 GetDogEffectOffsetKind(u32 growth_stage)
 EntityVisualController * DogActor::CreateVisualController()
 {
     u32 growth = dog->GetGrowthStage();
-    EntitySpriteController * controller = new EntitySpriteController(this, 2, 6,
+    EntitySpriteController * controller = new EntitySpriteController(this, 2, WORLD_PALETTE_DOG,
         GetDogAuxRenderProfile(growth), GetDogEffectOffsetKind(growth), ACTOR_SPRITE_PRIORITY_UNIFORM, false);
     EntityVisualController * visual = controller;
     if (last_behavior == DOG_BEHAVIOR_SLEEP)
@@ -1276,7 +1276,7 @@ extern "C" u32 GetHorseAuxRenderProfile(u32 growth_stage);
 extern "C" u32 GetHorseEffectOffsetKind(u32 growth_stage);
 
 HorseSpriteController::HorseSpriteController(AActorEntity * owner, u32 growth_stage)
-    : EntitySpriteController(owner, 5, 13, GetHorseAuxRenderProfile(growth_stage),
+    : EntitySpriteController(owner, 5, WORLD_PALETTE_HORSE, GetHorseAuxRenderProfile(growth_stage),
           GetHorseEffectOffsetKind(growth_stage), ACTOR_SPRITE_PRIORITY_UNIFORM, false)
 {
 }
@@ -1589,7 +1589,7 @@ extern "C" u32 GetChickenEffectOffsetKind(u32 growth_stage)
 EntityVisualController * ChickenActor::CreateVisualController()
 {
     u32 growth = livestock->GetGrowthStage();
-    EntitySpriteController * controller = new EntitySpriteController(this, 2, 9,
+    EntitySpriteController * controller = new EntitySpriteController(this, 2, WORLD_PALETTE_CHICKEN,
         GetChickenAuxRenderProfile(growth), GetChickenEffectOffsetKind(growth), ACTOR_SPRITE_PRIORITY_UNIFORM, false);
     u32 sleeping_behavior = livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK
         ? CHICKEN_BEHAVIOR_IDLE : CHICKEN_BEHAVIOR_REST;
@@ -2017,7 +2017,7 @@ extern "C" u32 GetCowEffectOffsetKind(u32 growth_stage)
 EntityVisualController * CowActor::CreateVisualController()
 {
     u32 growth = livestock->GetGrowthStage();
-    EntitySpriteController * controller = new EntitySpriteController(this, 4, 12,
+    EntitySpriteController * controller = new EntitySpriteController(this, 4, WORLD_PALETTE_COW,
         GetCowAuxRenderProfile(growth), GetCowEffectOffsetKind(growth), ACTOR_SPRITE_PRIORITY_UNIFORM, false);
     EntityVisualController * visual = controller;
     if (last_behavior == BARN_ANIMAL_BEHAVIOR_SLEEP)
@@ -2439,7 +2439,7 @@ extern "C" u32 GetSheepEffectOffsetKind(u32 growth_stage)
 EntityVisualController * SheepActor::CreateVisualController()
 {
     u32 growth = livestock->GetGrowthStage();
-    EntitySpriteController * controller = new EntitySpriteController(this, 4, 11,
+    EntitySpriteController * controller = new EntitySpriteController(this, 4, WORLD_PALETTE_SHEEP,
         GetSheepAuxRenderProfile(growth), GetSheepEffectOffsetKind(growth), ACTOR_SPRITE_PRIORITY_UNIFORM, false);
     EntityVisualController * visual = controller;
     if (last_behavior == BARN_ANIMAL_BEHAVIOR_SLEEP)

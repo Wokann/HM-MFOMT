@@ -235,21 +235,21 @@ void FarmingTutorialWorld::RebuildEntity(u32 entity_id)
 u32 FarmingTutorialWorld::ClaimSpritePaletteResource(i32 kind)
 {
     switch (static_cast<u32>(kind)) {
-    case 0: return 0;
-    case 1:
-    case 2:
-    case 4: return 1;
-    case 3:
-    case 5: return 2;
-    case 14: return 3;
-    case 15:
-    case 16:
-    case 17:
-    case 18: return 4;
-    case 6:
-    case 7:
-    case 8:
-    case 26: return 5;
+    case WORLD_PALETTE_PLAYER: return 0;
+    case WORLD_PALETTE_HELD_ITEM:
+    case WORLD_PALETTE_TOOL_ICON:
+    case WORLD_PALETTE_SHARED_ICON_4: return 1;
+    case WORLD_PALETTE_WORLD_EFFECT:
+    case WORLD_PALETTE_PLAYER_EFFECT: return 2;
+    case WORLD_PALETTE_EMOTION_BUBBLE: return 3;
+    case WORLD_PALETTE_ACTOR_AUXILIARY:
+    case WORLD_PALETTE_SNOW:
+    case WORLD_PALETTE_RAIN:
+    case WORLD_PALETTE_FOOTPRINT: return 4;
+    case WORLD_PALETTE_DOG:
+    case WORLD_PALETTE_DOG_BALL:
+    case WORLD_PALETTE_SHIPPING_BASKET:
+    case WORLD_PALETTE_MOLE: return 5;
     }
     for (u32 index = 6; index < data.palette_cache.ResourceCount(); ++index) {
         u8 & claimed = data.palette_cache.resources[index].claimed;

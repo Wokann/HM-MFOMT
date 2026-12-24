@@ -314,7 +314,7 @@ u32 SouthTownRoamingNpc1::SelectNextBehavior()
 
 EntityVisualController * SouthTownRoamingNpc1::CreateVisualController()
 {
-    return new EntitySpriteController(this, 2, 9,
+    return new EntitySpriteController(this, 2, WORLD_PALETTE_CHICKEN,
         ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_CHICKEN,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -376,7 +376,7 @@ u32 SouthTownRoamingNpc2::SelectNextBehavior()
 
 EntityVisualController * SouthTownRoamingNpc2::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 12,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_COW,
         ENTITY_AUX_RENDER_LIVESTOCK, ENTITY_EFFECT_OFFSET_COW,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -438,7 +438,7 @@ u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
 
 EntityVisualController * YodelRanchHouseRoamingNpc::CreateVisualController()
 {
-    return new EntitySpriteController(this, 2, 27,
+    return new EntitySpriteController(this, 2, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_DOG,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -499,7 +499,7 @@ u32 InnSecondFloorRoamingNpc::SelectNextBehavior()
 
 EntityVisualController * InnSecondFloorRoamingNpc::CreateVisualController()
 {
-    return new EntitySpriteController(this, 2, 27,
+    return new EntitySpriteController(this, 2, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_DOG,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }

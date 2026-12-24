@@ -94,8 +94,13 @@ extern "C" u32 const gHarvestSpriteCharacterIds[HARVEST_SPRITE_COUNT] = {
 };
 
 extern "C" u32 const gHarvestSpritePaletteKinds[HARVEST_SPRITE_COUNT] = {
-    0x00000013, 0x00000014, 0x00000015, 0x00000016,
-    0x00000017, 0x00000018, 0x00000019,
+    WORLD_PALETTE_STAID,
+    WORLD_PALETTE_NAPPY,
+    WORLD_PALETTE_BOLD,
+    WORLD_PALETTE_CHEF,
+    WORLD_PALETTE_AQUA,
+    WORLD_PALETTE_HOGGY,
+    WORLD_PALETTE_TIMID,
 };
 
 extern "C" u16 const gHarvestSpriteDialogueScripts[HARVEST_SPRITE_COUNT] = {

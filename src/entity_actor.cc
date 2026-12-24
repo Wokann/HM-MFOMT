@@ -281,7 +281,8 @@ EntitySpriteController::EntitySpriteController(AActorEntity * owner,
     : EntityVisualController(owner),
       sprite(owner->game_object->GetActorAnimationArchive(), owner->GetAnimationIndex(),
           owner->GetGameObject(), size_shift, palette_kind, refresh_palettes),
-      effect(owner->game_object->GetEmotionBubbleArchive(), 0, owner->GetGameObject(), 2, 14, false),
+      effect(owner->game_object->GetEmotionBubbleArchive(), 0,
+          owner->GetGameObject(), 2, WORLD_PALETTE_EMOTION_BUBBLE, false),
       aux_render_profile(profile), aux_sprite_y_offset(0), effect_mode(ENTITY_SPRITE_EFFECT_NONE),
       effect_offset_kind(effect_offset_kind), priority_mode(priority_mode)
 {
@@ -293,7 +294,8 @@ EntitySpriteController::EntitySpriteController(AActorEntity * owner,
     : EntityVisualController(owner),
       sprite(owner->game_object->GetActorAnimationArchive(), owner->GetAnimationIndex(),
           owner->GetGameObject(), size_shift, palette_kinds, palette_count, refresh_palettes),
-      effect(owner->game_object->GetEmotionBubbleArchive(), 0, owner->GetGameObject(), 2, 14, false),
+      effect(owner->game_object->GetEmotionBubbleArchive(), 0,
+          owner->GetGameObject(), 2, WORLD_PALETTE_EMOTION_BUBBLE, false),
       aux_render_profile(profile), aux_sprite_y_offset(0), effect_mode(ENTITY_SPRITE_EFFECT_NONE),
       effect_offset_kind(effect_offset_kind), priority_mode(priority_mode)
 {
@@ -410,7 +412,7 @@ Box ScriptVisualEffectActor::GetBox() const
 }
 
 DefaultEntitySpriteController::DefaultEntitySpriteController(AActorEntity * entity)
-    : EntitySpriteController(entity, 6, 0x20, ENTITY_AUX_RENDER_DEFAULT,
+    : EntitySpriteController(entity, 6, WORLD_PALETTE_DEFAULT_ACTOR, ENTITY_AUX_RENDER_DEFAULT,
           ENTITY_EFFECT_OFFSET_DEFAULT, ACTOR_SPRITE_PRIORITY_UNIFORM, false)
 {
 }

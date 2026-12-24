@@ -253,7 +253,7 @@ GameSceneWorld::GameSceneWorld(GameStateSaveImage * save, GameScene * scene,
             // Two scopes keep the group destination and icon owner in their original slots.
             THUMB_REGISTER_SCOPE(2,
                 GameSceneGroupSprite * icon = new GameSceneGroupSprite(icon_archive,
-                    icons->icon_id, this, 2, 0x1B);
+                    icons->icon_id, this, 2, WORLD_PALETTE_DYNAMIC);
                 icon->upload_pending = state;
                 ReplaceChangeMapIcon(slot, icon);
             );
@@ -304,7 +304,7 @@ inline void WorldItemLandingGraphic::Reset(IndexedResourceProvider * resource, u
     this->position = position;
     sprite = nullptr;
     timed = 0;
-    sprite = new GameSceneIndexedSprite(resource, index, world, 2, 3, false);
+    sprite = new GameSceneIndexedSprite(resource, index, world, 2, WORLD_PALETTE_WORLD_EFFECT, false);
 }
 
 void GameSceneWorld::Update(GameObjectUpdateContext const & input)
@@ -799,7 +799,7 @@ void GameSceneWorld::ChangeMap(Location const & location, bool update_audio)
                 SmartPtr<GameSceneGroupSprite> * slot = &event_icon_sprites[icon_index];
                 // Keep the destination live across construction of the new icon.
                 THUMB_REGISTER_SCOPE(2, ReplaceChangeMapIcon(slot, new GameSceneGroupSprite(
-                    GetObjectIconArchive(), entry->icon_id, this, 2, 0x1B)));
+                    GetObjectIconArchive(), entry->icon_id, this, 2, WORLD_PALETTE_DYNAMIC)));
             }
         }
 
@@ -1482,119 +1482,119 @@ u32 GameSceneWorld::FindNearestOverlappingEntitySlot(Location const & location, 
 u32 GameSceneWorld::ClaimSpritePaletteResource(i32 kind)
 {
     switch (kind) {
-    case 0: return 0;
-    case 1:
-    case 2:
-    case 4: return 1;
-    case 3:
-    case 5: return 2;
-    case 14: return 3;
-    case 15:
-    case 16:
-    case 17:
-    case 18: return 4;
-    case 6:
-    case 7:
-    case 8:
-    case 26: return 5;
+    case WORLD_PALETTE_PLAYER: return 0;
+    case WORLD_PALETTE_HELD_ITEM:
+    case WORLD_PALETTE_TOOL_ICON:
+    case WORLD_PALETTE_SHARED_ICON_4: return 1;
+    case WORLD_PALETTE_WORLD_EFFECT:
+    case WORLD_PALETTE_PLAYER_EFFECT: return 2;
+    case WORLD_PALETTE_EMOTION_BUBBLE: return 3;
+    case WORLD_PALETTE_ACTOR_AUXILIARY:
+    case WORLD_PALETTE_SNOW:
+    case WORLD_PALETTE_RAIN:
+    case WORLD_PALETTE_FOOTPRINT: return 4;
+    case WORLD_PALETTE_DOG:
+    case WORLD_PALETTE_DOG_BALL:
+    case WORLD_PALETTE_SHIPPING_BASKET:
+    case WORLD_PALETTE_MOLE: return 5;
     }
 
     u32 first = 6;
     switch (this->GetCurrentMapId()) {
     case MAP_FARM:
         switch (kind) {
-        case 9:
-        case 10:
-        case 11: return 6;
-        case 12: return 10;
-        case 13: return 11;
-        case 19:
-        case 21:
-        case 22: return 7;
-        case 20:
-        case 23:
-        case 25: return 8;
-        case 24: return 9;
+        case WORLD_PALETTE_CHICKEN:
+        case WORLD_PALETTE_EGG:
+        case WORLD_PALETTE_SHEEP: return 6;
+        case WORLD_PALETTE_COW: return 10;
+        case WORLD_PALETTE_HORSE: return 11;
+        case WORLD_PALETTE_STAID:
+        case WORLD_PALETTE_BOLD:
+        case WORLD_PALETTE_CHEF: return 7;
+        case WORLD_PALETTE_NAPPY:
+        case WORLD_PALETTE_AQUA:
+        case WORLD_PALETTE_TIMID: return 8;
+        case WORLD_PALETTE_HOGGY: return 9;
         default: first = 12;
         }
         break;
     case MAP_HARVEST_SPRITES_HUT:
         switch (kind) {
-        case 19:
-        case 21:
-        case 22: return 6;
-        case 20:
-        case 23:
-        case 25: return 7;
-        case 24: return 8;
+        case WORLD_PALETTE_STAID:
+        case WORLD_PALETTE_BOLD:
+        case WORLD_PALETTE_CHEF: return 6;
+        case WORLD_PALETTE_NAPPY:
+        case WORLD_PALETTE_AQUA:
+        case WORLD_PALETTE_TIMID: return 7;
+        case WORLD_PALETTE_HOGGY: return 8;
         default: first = 9;
         }
         break;
     case MAP_BARN:
         switch (kind) {
-        case 9:
-        case 10:
-        case 11: return 6;
-        case 12: return 10;
-        case 19:
-        case 21:
-        case 22: return 7;
-        case 20:
-        case 23:
-        case 25: return 8;
-        case 24: return 9;
+        case WORLD_PALETTE_CHICKEN:
+        case WORLD_PALETTE_EGG:
+        case WORLD_PALETTE_SHEEP: return 6;
+        case WORLD_PALETTE_COW: return 10;
+        case WORLD_PALETTE_STAID:
+        case WORLD_PALETTE_BOLD:
+        case WORLD_PALETTE_CHEF: return 7;
+        case WORLD_PALETTE_NAPPY:
+        case WORLD_PALETTE_AQUA:
+        case WORLD_PALETTE_TIMID: return 8;
+        case WORLD_PALETTE_HOGGY: return 9;
         default: first = 11;
         }
         break;
     case MAP_CHICKEN_COOP:
         switch (kind) {
-        case 9:
-        case 10:
-        case 11: return 6;
-        case 19:
-        case 21:
-        case 22: return 7;
-        case 20:
-        case 23:
-        case 25: return 8;
-        case 24: return 9;
+        case WORLD_PALETTE_CHICKEN:
+        case WORLD_PALETTE_EGG:
+        case WORLD_PALETTE_SHEEP: return 6;
+        case WORLD_PALETTE_STAID:
+        case WORLD_PALETTE_BOLD:
+        case WORLD_PALETTE_CHEF: return 7;
+        case WORLD_PALETTE_NAPPY:
+        case WORLD_PALETTE_AQUA:
+        case WORLD_PALETTE_TIMID: return 8;
+        case WORLD_PALETTE_HOGGY: return 9;
         default: first = 10;
         }
         break;
     case MAP_HORSE_STABLE:
         switch (kind) {
-        case 9:
-        case 10:
-        case 11: return 6;
-        case 13: return 7;
+        case WORLD_PALETTE_CHICKEN:
+        case WORLD_PALETTE_EGG:
+        case WORLD_PALETTE_SHEEP: return 6;
+        case WORLD_PALETTE_HORSE: return 7;
         default: first = 8;
         }
         break;
     case MAP_FARMHOUSE:
         switch (kind) {
-        case 9:
-        case 10:
-        case 11: return 6;
+        case WORLD_PALETTE_CHICKEN:
+        case WORLD_PALETTE_EGG:
+        case WORLD_PALETTE_SHEEP: return 6;
         default: first = 7;
         }
         break;
     case MAP_SOUTH_SIDE_TOWN:
         switch (kind) {
-        case 9:
-        case 10:
-        case 11: return 6;
-        case 12: return 7;
-        case 31: return 8;
+        case WORLD_PALETTE_CHICKEN:
+        case WORLD_PALETTE_EGG:
+        case WORLD_PALETTE_SHEEP: return 6;
+        case WORLD_PALETTE_COW: return 7;
+        case WORLD_PALETTE_WINTER_AND_FIREPLACE: return 8;
         default: first = 9;
         }
         break;
     case MAP_MOTHERS_HILL_SUMMIT: {
-        if (kind == 29)
+        if (kind == WORLD_PALETTE_EVENT_SCROLL)
             return 6;
         first = 7;
         u32 wish_state = this->save->event_state.shooting_star_wish_event_state;
         if (wish_state == 1) {
-            if (kind == 28)
+            if (kind == WORLD_PALETTE_STAR_SPARKLE)
                 return 7;
             first = 8;
         }
@@ -1603,19 +1603,19 @@ u32 GameSceneWorld::ClaimSpritePaletteResource(i32 kind)
     case MAP_CHURCH:
         if (this->save->event_state.IsActiveRomanceEvent(VAR_KAPPA_WEDDING_AND_NICKNAME_EVENT_STATE)) {
             switch (kind) {
-            case 19:
-            case 21:
-            case 22: return 6;
-            case 20:
-            case 23:
-            case 25: return 7;
-            case 24: return 8;
+            case WORLD_PALETTE_STAID:
+            case WORLD_PALETTE_BOLD:
+            case WORLD_PALETTE_CHEF: return 6;
+            case WORLD_PALETTE_NAPPY:
+            case WORLD_PALETTE_AQUA:
+            case WORLD_PALETTE_TIMID: return 7;
+            case WORLD_PALETTE_HOGGY: return 8;
             default: first = 9;
             }
         }
         break;
     case MAP_MOTHERS_HILL_MIDDLE:
-        if (kind == 30)
+        if (kind == WORLD_PALETTE_HILL_SEASONAL)
             return 6;
         first = 7;
         break;
@@ -1624,20 +1624,20 @@ u32 GameSceneWorld::ClaimSpritePaletteResource(i32 kind)
         u32 cafe_state = events.popuri_brings_customers_to_kais_beach_cafe_event_state;
         if (cafe_state == 1) {
             switch (kind) {
-            case 19:
-            case 21:
-            case 22: return 6;
-            case 20:
-            case 23:
-            case 25: return 7;
-            case 24: return 8;
+            case WORLD_PALETTE_STAID:
+            case WORLD_PALETTE_BOLD:
+            case WORLD_PALETTE_CHEF: return 6;
+            case WORLD_PALETTE_NAPPY:
+            case WORLD_PALETTE_AQUA:
+            case WORLD_PALETTE_TIMID: return 7;
+            case WORLD_PALETTE_HOGGY: return 8;
             default: first = 9;
             }
         }
         break;
     }
     case MAP_ROSE_SQUARE:
-        if (kind == 32)
+        if (kind == WORLD_PALETTE_DEFAULT_ACTOR)
             return 6;
         first = 7;
         break;
@@ -2027,7 +2027,7 @@ void GameSceneWorld::SpawnPendingFarmMoles()
             entry.status.state = MOLE_ACTIVE;
             entry.status.phase = MOLE_EMERGING;
             entry.sprite = new GameSceneIndexedSprite(GetActorAnimationArchive(),
-                ANIMATION_FARM_MOLE_EMERGE, this, 3, 26, false);
+                ANIMATION_FARM_MOLE_EMERGE, this, 3, WORLD_PALETTE_MOLE, false);
             created = true;
         }
     }
@@ -2067,7 +2067,8 @@ void GameSceneWorld::CreateEventIcon(i32 slot, i32 x, i32 y, i32 priority, u16 i
     record.location.y = y;
     record.priority = priority;
     record.icon_id = icon_id;
-    event_icon_sprites[slot] = new GameSceneGroupSprite(GetObjectIconArchive(), icon_id, this, 2, 0x1B);
+    event_icon_sprites[slot] = new GameSceneGroupSprite(GetObjectIconArchive(), icon_id,
+        this, 2, WORLD_PALETTE_DYNAMIC);
 }
 
 void GameSceneWorld::RemoveEventIcon(i32 slot)
@@ -2718,7 +2719,7 @@ void GameSceneWorld::SetTelevisionProgram(i32 index)
     } else {
         world.television_sprite = new GameSceneIndexedSprite(
             world.GetTelevisionProgramArchive(),
-            index, &world, 3, 0x1B, true);
+            index, &world, 3, WORLD_PALETTE_DYNAMIC, true);
     }
 }
 
@@ -3629,7 +3630,7 @@ void RefreshWorldFireplaceSprite(GameSceneWorld & world)
         return;
     }
     world.fireplace_sprite = new GameSceneIndexedSprite(world.GetFireplaceSpriteArchive(), animation,
-        &world, 2, 0x1B, false);
+        &world, 2, WORLD_PALETTE_DYNAMIC, false);
 }
 
 void RefreshWorldBeachHouseSprite(GameSceneWorld & world)
@@ -3638,19 +3639,19 @@ void RefreshWorldBeachHouseSprite(GameSceneWorld & world)
         u32 hour = world.save->clock.calendar.time.clock_hour;
         if (hour <= 3) {
             world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 3,
-                &world, 5, 0x1B, false);
+                &world, 5, WORLD_PALETTE_DYNAMIC, false);
         } else if (hour <= 8) {
             world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 0,
-                &world, 5, 0x1B, false);
+                &world, 5, WORLD_PALETTE_DYNAMIC, false);
         } else if (hour <= 15) {
             world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 1,
-                &world, 5, 0x1B, false);
+                &world, 5, WORLD_PALETTE_DYNAMIC, false);
         } else if (hour <= 18) {
             world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 2,
-                &world, 5, 0x1B, false);
+                &world, 5, WORLD_PALETTE_DYNAMIC, false);
         } else {
             world.beach_house_sprite = new GameSceneIndexedSprite(&world.data.beach_house_sprite_archive, 3,
-                &world, 5, 0x1B, false);
+                &world, 5, WORLD_PALETTE_DYNAMIC, false);
         }
     } else {
         world.beach_house_sprite = nullptr;
@@ -3677,7 +3678,7 @@ void RefreshWorldVase(GameSceneWorld & world)
                 sprite->upload_pending = 1;
             } else {
                 world.vase_sprite = new GameSceneGroupSprite(world.GetObjectIconArchive(), icon_id,
-                    &world, 2, 0x1B);
+                    &world, 2, WORLD_PALETTE_DYNAMIC);
             }
         }
     } else {
@@ -3704,7 +3705,7 @@ void GameSceneWorld::LightFireplaceAtLocation(i32 map)
     if (GetCurrentMapId() == map) {
         fireplace_animation_pending = 1;
         fireplace_sprite = new GameSceneIndexedSprite(GetFireplaceSpriteArchive(), 2, this,
-            2, 0x1B, false);
+            2, WORLD_PALETTE_DYNAMIC, false);
     }
 }
 
@@ -3722,14 +3723,14 @@ EC void RefreshWorldHillSeasonalSprites(GameSceneWorld & world)
         u32 season = GetCalendarEffectiveSeason(world.save->clock.calendar);
         if (season != SEASON_WINTER) {
             world.hill_seasonal_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 0,
-                &world, 3, 0x1E, false);
+                &world, 3, WORLD_PALETTE_HILL_SEASONAL, false);
             world.hill_seasonal_sprites[1] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 0,
-                &world, 3, 0x1E, false);
+                &world, 3, WORLD_PALETTE_HILL_SEASONAL, false);
         } else {
             world.hill_seasonal_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 1,
-                &world, 3, 0x1E, false);
+                &world, 3, WORLD_PALETTE_HILL_SEASONAL, false);
             world.hill_seasonal_sprites[1] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 1,
-                &world, 3, 0x1E, false);
+                &world, 3, WORLD_PALETTE_HILL_SEASONAL, false);
         }
     }
 }
@@ -3742,29 +3743,29 @@ EC void RefreshWorldWinterAndFireplaceSprites(GameSceneWorld & world)
     case MAP_SOUTH_SIDE_TOWN:
         if (world.save->town_cottage_fireplace_lit) {
             world.winter_and_fireplace_sprites[1] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
-                &world, 2, 0x1F, false);
+                &world, 2, WORLD_PALETTE_WINTER_AND_FIREPLACE, false);
         }
         if (GetCalendarEffectiveSeason(world.save->clock.calendar) == SEASON_WINTER) {
             world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
-                &world, 2, 0x1F, false);
+                &world, 2, WORLD_PALETTE_WINTER_AND_FIREPLACE, false);
         }
         break;
     case MAP_FOREST:
         if (GetCalendarEffectiveSeason(world.save->clock.calendar) == SEASON_WINTER) {
             world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
-                &world, 2, 0x1F, false);
+                &world, 2, WORLD_PALETTE_WINTER_AND_FIREPLACE, false);
         }
         break;
     case MAP_MOTHERS_HILL_MIDDLE:
         if (world.save->mountain_cottage_fireplace_lit) {
             world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
-                &world, 2, 0x1F, false);
+                &world, 2, WORLD_PALETTE_WINTER_AND_FIREPLACE, false);
         }
         break;
     case MAP_FARM:
         if (world.save->farm.farm_house.IsFireplaceLighted()) {
             world.winter_and_fireplace_sprites[0] = new GameSceneIndexedSprite(world.data.GetMapSpriteArchive(), 2,
-                &world, 2, 0x1F, false);
+                &world, 2, WORLD_PALETTE_WINTER_AND_FIREPLACE, false);
         }
         break;
     }

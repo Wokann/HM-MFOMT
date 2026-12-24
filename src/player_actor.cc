@@ -263,11 +263,11 @@ extern "C" u32 const gLakeMineCollectionProducts[] ALIGN(1) = {
 };
 
 extern "C" i32 const gPlayerSpritePaletteKinds[] ALIGN(1) = {
-    0x00000000, 0x00000002, 0x00000005,
+    WORLD_PALETTE_PLAYER, WORLD_PALETTE_TOOL_ICON, WORLD_PALETTE_PLAYER_EFFECT,
 };
 
 extern "C" i32 const gFarmingTutorialPlayerSpritePaletteKinds[] ALIGN(1) = {
-    0x00000000, 0x00000002, 0x00000005,
+    WORLD_PALETTE_PLAYER, WORLD_PALETTE_TOOL_ICON, WORLD_PALETTE_PLAYER_EFFECT,
 };
 
 // Rank of each tile in the tool action spiral, centered at [7][7].
@@ -2417,7 +2417,8 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
 PlayerSpriteController::PlayerSpriteController(PlayerActor * player)
     : EntitySpriteController(player, 6, gPlayerSpritePaletteKinds, 3,
           ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT, ACTOR_SPRITE_PRIORITY_FARM_INNER, true),
-      held_actor_sprite(player->game_object->GetObjectIconArchive(), 0, player->GetGameObject(), 2, 1, false),
+      held_actor_sprite(player->game_object->GetObjectIconArchive(), 0,
+          player->GetGameObject(), 2, WORLD_PALETTE_HELD_ITEM, false),
       footprints(), palette_refresh_requested(0)
 {
     for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
@@ -2543,7 +2544,7 @@ void PlayerSpriteController::Draw(EntityDrawContext const & context)
     EntitySpriteController::Draw(context);
     if (frame_changed || palette_refresh_requested) {
         if (GetFarmerFatigue(*player->farmer) > 79) {
-            u32 palette = world->ClaimSpritePaletteResource(0);
+            u32 palette = world->ClaimSpritePaletteResource(WORLD_PALETTE_PLAYER);
             switch (GetFarmerOutfitColor(*player->farmer)) {
             case OUTFIT_COLOR_BLUE:
                 world->SetSpritePaletteColors(gPortraitArchivePaletteTrailer, palette, 1);
@@ -2565,7 +2566,7 @@ void PlayerSpriteController::Draw(EntityDrawContext const & context)
                 break;
             }
         } else if (player->use_outfit_palette || palette_refresh_requested) {
-            u32 palette = world->ClaimSpritePaletteResource(0);
+            u32 palette = world->ClaimSpritePaletteResource(WORLD_PALETTE_PLAYER);
             switch (GetFarmerOutfitColor(*player->farmer)) {
             case OUTFIT_COLOR_BLUE:
                 world->SetSpritePaletteColors(gPlayerOutfitBluePalette, palette, 1);
@@ -2590,7 +2591,7 @@ void PlayerSpriteController::Draw(EntityDrawContext const & context)
         }
         if (player->tool_icon_override != PLAYER_TOOL_ICON_NO_OVERRIDE) {
             IndexedResourceGroupResult const & group = ResolveIndexedResourceGroup(world->GetObjectIconArchive(), player->tool_icon_override);
-            u32 palette = world->ClaimSpritePaletteResource(2);
+            u32 palette = world->ClaimSpritePaletteResource(WORLD_PALETTE_TOOL_ICON);
             world->SetSpritePaletteColors(group.palettes.data->colors, palette, 1);
         }
         palette_refresh_requested = 0;
@@ -2827,7 +2828,7 @@ FarmingTutorialPlayerSpriteController::FarmingTutorialPlayerSpriteController(AAc
           3, ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
           ACTOR_SPRITE_PRIORITY_UNIFORM, true),
       resource_sprite(entity->game_object->GetObjectIconArchive(), 0, entity->GetGameObject(),
-          2, 1, false),
+          2, WORLD_PALETTE_HELD_ITEM, false),
       resource_index(NO_RESOURCE)
 {
 }
@@ -2885,7 +2886,7 @@ void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & conte
     if (frame_changed && !graphic.IsVisible() && resource_index != NO_RESOURCE) {
         IndexedResourceArchive * archive = world->GetObjectIconArchive();
         IndexedResourceGroupResult const & group = ResolveIndexedResourceGroup(archive, resource_index);
-        u32 palette = world->ClaimSpritePaletteResource(2);
+        u32 palette = world->ClaimSpritePaletteResource(WORLD_PALETTE_TOOL_ICON);
         world->SetSpritePaletteColors(group.palettes.data->colors, palette, 1);
     }
 }

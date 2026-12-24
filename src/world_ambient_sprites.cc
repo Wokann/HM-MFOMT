@@ -13,7 +13,7 @@
 WorldAmbientSprite::WorldAmbientSprite(GameObject * world, u32 animation,
     u32 draw_shadow)
     : world(world), animation(animation),
-      sprite(world->GetActorAnimationArchive(), animation, world, 3, 27, false),
+      sprite(world->GetActorAnimationArchive(), animation, world, 3, WORLD_PALETTE_DYNAMIC, false),
       shadow(draw_shadow == 1
           ? new GameSceneGroupSprite(world->GetActorAnimationArchive(), ANIMATION_SHADOW_SMALL_ANIMAL, world, 2, 15)
           : nullptr)

@@ -57,7 +57,7 @@ EntityVisualController * CoopEggEntity::CreateVisualController()
 CoopEggVisualController::CoopEggVisualController(CoopEggEntity * entity)
     : EntityVisualController(entity),
       sprite(entity->GetGameObject()->GetObjectIconArchive(), ICON_FOOD_REGULAR_QUALITY_EGG,
-          entity->GetGameObject(), 2, 10)
+          entity->GetGameObject(), 2, WORLD_PALETTE_EGG)
 {
 }
 
@@ -113,7 +113,8 @@ Box ShippingBasketEntity::GetBox() const
 
 ShippingBasketVisualController::ShippingBasketVisualController(ShippingBasketEntity * entity)
     : EntityVisualController(entity),
-      sprite(entity->GetGameObject()->GetObjectIconArchive(), ICON_BASKET, entity->GetGameObject(), 2, 8),
+      sprite(entity->GetGameObject()->GetObjectIconArchive(), ICON_BASKET,
+          entity->GetGameObject(), 2, WORLD_PALETTE_SHIPPING_BASKET),
       bounce_countdown(0)
 {
 }
@@ -367,7 +368,7 @@ void DogBallEntity::StopBeingCarried()
 DogBallVisualController::DogBallVisualController(DogBallEntity * entity)
     : EntityVisualController(entity),
       sprite(entity->GetGameObject()->GetObjectIconArchive(), entity->animation,
-          entity->GetGameObject(), 2, 7, false)
+          entity->GetGameObject(), 2, WORLD_PALETTE_DOG_BALL, false)
 {
 }
 
@@ -418,7 +419,7 @@ void DogBallVisualController::Draw(EntityDrawContext const & context)
 }
 
 inline NewYearSunriseEffectState::NewYearSunriseEffectState(GameObject * world)
-    : sprite(world->GetNewYearSunriseArchive(), 0, world, 6, 27),
+    : sprite(world->GetNewYearSunriseArchive(), 0, world, 6, WORLD_PALETTE_DYNAMIC),
       y_q16(288 << 16), active(0), x_tile_offset(0)
 {
 }
@@ -697,15 +698,18 @@ inline EntityStarSparkles::EntityStarSparkles(GameObject * world) : count(0)
     for (u32 index = 0; index < EntityStarSparkles::CAPACITY; ++index) {
         switch (index) {
         case UPPER_CENTER:
-            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 2, world, 4, 28, false));
+            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 2,
+                world, 4, WORLD_PALETTE_STAR_SPARKLE, false));
             break;
         case LOWER_LEFT:
         case MIDDLE_RIGHT:
-            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 1, world, 4, 28, false));
+            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 1,
+                world, 4, WORLD_PALETTE_STAR_SPARKLE, false));
             break;
         case LOWER_RIGHT:
         case UPPER_LEFT:
-            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 0, world, 4, 28, false));
+            Push(GameSceneIndexedSprite(world->GetEventStarSparkleArchive(), 0,
+                world, 4, WORLD_PALETTE_STAR_SPARKLE, false));
             break;
         }
         complete[index] = false;

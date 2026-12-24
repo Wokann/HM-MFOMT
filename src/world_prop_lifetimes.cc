@@ -14,7 +14,7 @@ inline EventScrollingSprite::EventScrollingSprite(IndexedResourceProvider * arch
     : sprite(archive,
           new_year_sunrise ? gEntityEventScrollingSpriteTypes[kind].sunrise_animation
                            : gEntityEventScrollingSpriteTypes[kind].normal_animation,
-          world, 6, 29, false),
+          world, 6, WORLD_PALETTE_EVENT_SCROLL, false),
       x_q16(x << 16), y(y), speed_q16(speed), width(GetScrollingSpriteWidth(kind)),
       draw_on_next_call(true)
 {
@@ -24,7 +24,7 @@ inline EventScrollingSprite::EventScrollingSprite(GameObject * world, bool new_y
     : sprite(world->GetEventScrollingSpriteArchive(),
           new_year_sunrise ? gEntityEventScrollingSpriteTypes[0].sunrise_animation
                            : gEntityEventScrollingSpriteTypes[0].normal_animation,
-          world, 6, 29, false),
+          world, 6, WORLD_PALETTE_EVENT_SCROLL, false),
       x_q16(100 << 16), y(300), speed_q16(0x2666), width(GetScrollingSpriteWidth(0)),
       draw_on_next_call(true)
 {

@@ -30,10 +30,10 @@ GameSceneWeatherEffect::GameSceneWeatherEffect(GameObject * source,
     switch (mode) {
     default:
     case SNOW:
-        palette_kind = 16;
+        palette_kind = WORLD_PALETTE_SNOW;
         break;
     case RAIN:
-        palette_kind = 17;
+        palette_kind = WORLD_PALETTE_RAIN;
         break;
     }
     u32 palette = source->ClaimSpritePaletteResource(palette_kind);
