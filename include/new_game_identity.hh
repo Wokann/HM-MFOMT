@@ -3,6 +3,13 @@
 
 #include "config.h"
 
+enum IdentityInputStep {
+    IDENTITY_INPUT_WAIT_OPENING,
+    IDENTITY_INPUT_CONFIRM,
+    IDENTITY_INPUT_START_CLOSING,
+    IDENTITY_INPUT_WAIT_CLOSING,
+};
+
 // Values and captions occupy two tile rows per field.
 #define NEW_GAME_IDENTITY_TILE_HEIGHT 2
 #define NEW_GAME_IDENTITY_VALUE_WIDTH 12

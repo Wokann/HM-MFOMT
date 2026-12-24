@@ -63,7 +63,7 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
     BeginHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(owner.object);
 
-    i16 phase = 0;
+    i16 phase = IDENTITY_INPUT_WAIT_OPENING;
     bool finished = false;
     do
     {
@@ -72,21 +72,21 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
         GetHardwareRepeatedKeys(&core->state);
         switch (phase)
         {
-        case 0:
+        case IDENTITY_INPUT_WAIT_OPENING:
             if (!owner.IsQueued())
-                phase = 1;
+                phase = IDENTITY_INPUT_CONFIRM;
             break;
-        case 1:
+        case IDENTITY_INPUT_CONFIRM:
             UpdateNewGameIdentityDialog(core);
             if (core->confirmation_closed != 0)
-                phase = 2;
+                phase = IDENTITY_INPUT_START_CLOSING;
             break;
-        case 2:
+        case IDENTITY_INPUT_START_CLOSING:
             EndHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&core->state)->Append(owner.object);
-            phase = 3;
+            phase = IDENTITY_INPUT_WAIT_CLOSING;
             break;
-        case 3:
+        case IDENTITY_INPUT_WAIT_CLOSING:
             if (!owner.IsQueued())
                 finished = true;
             break;

@@ -4,6 +4,12 @@
 #include "config.h"
 #include "new_game_data.hh"
 
+enum NameInputKeyboardPage {
+    NAME_INPUT_PAGE_1,
+    NAME_INPUT_PAGE_2,
+    NAME_INPUT_PAGE_3,
+};
+
 // Name storage and keyboard input use the cartridge encoding.
 enum {
     NAME_INPUT_BYTES = 12,

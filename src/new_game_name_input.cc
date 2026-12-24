@@ -161,7 +161,7 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     core->keyboard_buffers[0].DrawString(name_label_x, 0, gText_NewGameNameEntry_NameLabel);
     QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
         core->keyboard_buffers[0].TileData(), BG_CHAR_BLOCKS[0], core->keyboard_buffers[0].TileBytes());
-    core->keyboard_page = 0;
+    core->keyboard_page = NAME_INPUT_PAGE_1;
     core->keyboard_redraw_pending = true;
     RenderNameInputKeyboard(core);
     u32 stride = sizeof(core->keyboard_buffers[0].tiles);
@@ -230,7 +230,7 @@ void ResetNameInputCore(NewGameNameInputCore * core)
     core->keyboard_redraw_pending = 0;
     core->sprites[0].row = 0;
     core->sprites[0].column = 0;
-    core->keyboard_page = 0;
+    core->keyboard_page = NAME_INPUT_PAGE_1;
     core->sprites[1].column = 0;
     core->confirmation_active = 0;
 }
@@ -272,14 +272,14 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
     char const * const page3_buttons = gText_NewGameNameEntry_Page2Buttons;
 #endif
     switch (static_cast<i32>(core->keyboard_page)) {
-    case 0:
+    case NAME_INPUT_PAGE_1:
         core->keyboard_buffers[NEW_GAME_NAME_INPUT_BUTTON_BUFFER].DrawString(24, 0,
             gText_NewGameNameEntry_Page1Buttons);
         break;
-    case 1:
+    case NAME_INPUT_PAGE_2:
         core->keyboard_buffers[NEW_GAME_NAME_INPUT_BUTTON_BUFFER].DrawString(24, 0, page2_buttons);
         break;
-    case 2:
+    case NAME_INPUT_PAGE_3:
         core->keyboard_buffers[NEW_GAME_NAME_INPUT_BUTTON_BUFFER].DrawString(24, 0, page3_buttons);
         break;
     }
@@ -376,7 +376,7 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
         }
         if (static_cast<i8>(core->sprites[0].row) == last_character_row) {
 #if defined(REGION_JP)
-            int last_column = core->keyboard_page == 2 ? 12 : 9;
+            int last_column = core->keyboard_page == NAME_INPUT_PAGE_3 ? 12 : 9;
 #endif
             if (static_cast<i8>(core->sprites[0].column) > last_column)
                 core->sprites[0].row--;
@@ -390,7 +390,7 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
                 core->sprites[0].row = 0;
             if (static_cast<i8>(core->sprites[0].row) == last_character_row) {
 #if defined(REGION_JP)
-                int last_column = core->keyboard_page == 2 ? 12 : 9;
+                int last_column = core->keyboard_page == NAME_INPUT_PAGE_3 ? 12 : 9;
 #endif
                 if (static_cast<i8>(core->sprites[0].column) > last_column)
                     core->sprites[0].row++;
@@ -416,7 +416,7 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
                 core->sprites[0].column++;
                 if (static_cast<i8>(core->sprites[0].row) == last_character_row) {
 #if defined(REGION_JP)
-                    int last_column = core->keyboard_page == 2 ? 12 : 9;
+                    int last_column = core->keyboard_page == NAME_INPUT_PAGE_3 ? 12 : 9;
 #endif
 #if defined(REGION_US)
                     i8 column = core->sprites[0].column;
@@ -445,7 +445,7 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
                 core->sprites[0].column--;
                 if (static_cast<i8>(core->sprites[0].row) == last_character_row) {
 #if defined(REGION_JP)
-                    int last_column = core->keyboard_page == 2 ? 12 : 9;
+                    int last_column = core->keyboard_page == NAME_INPUT_PAGE_3 ? 12 : 9;
 #endif
                     if (static_cast<i8>(core->sprites[0].column) < 0)
                         core->sprites[0].column = last_column;
@@ -579,13 +579,13 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
         } else {
             if (static_cast<i8>(core->sprites[0].column) <= 4) {
                 if (core->keyboard_page == NEW_GAME_NAME_ENTRY_PAGE_COUNT - 1)
-                    core->keyboard_page = 0;
+                    core->keyboard_page = NAME_INPUT_PAGE_1;
                 else
                     core->keyboard_page++;
                 core->keyboard_redraw_pending = 1;
                 core->music_player_2.Start(AUDIO_SFX_PAGE_ADVANCE);
             } else if (static_cast<u8>(core->sprites[0].column - 5) <= 4) {
-                if (core->keyboard_page == 0)
+                if (core->keyboard_page == NAME_INPUT_PAGE_1)
                     core->keyboard_page = NEW_GAME_NAME_ENTRY_PAGE_COUNT - 1;
                 else
                     core->keyboard_page--;
@@ -633,7 +633,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
 #if defined(REGION_JP)
     } else if (buttons & SELECT_BUTTON) {
         if (core->keyboard_page == NEW_GAME_NAME_ENTRY_PAGE_COUNT - 1)
-            core->keyboard_page = 0;
+            core->keyboard_page = NAME_INPUT_PAGE_1;
         else
             core->keyboard_page++;
         core->keyboard_redraw_pending = 1;

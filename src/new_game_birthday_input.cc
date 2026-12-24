@@ -38,10 +38,10 @@ NewGameBirthdayInputCore::NewGameBirthdayInputCore(GameDate initial_date)
 {
     SetBirthdayDate(birthday, initial_date.season, initial_date.day);
     step = BIRTHDAY_INPUT_WAIT_OPENING;
-    dialogue_state = 2;
+    dialogue_state = BIRTHDAY_DIALOGUE_CLOSED;
     switch (birthday.season)
     {
-    case SEASON_SPRING: season_column = 0; break;
+    case SEASON_SPRING: season_column = BIRTHDAY_SPRING_COLUMN; break;
     case SEASON_SUMMER: season_column = BIRTHDAY_SUMMER_COLUMN; break;
     case SEASON_FALL: season_column = BIRTHDAY_FALL_COLUMN; break;
     case SEASON_WINTER: season_column = BIRTHDAY_WINTER_COLUMN; break;
@@ -49,7 +49,7 @@ NewGameBirthdayInputCore::NewGameBirthdayInputCore(GameDate initial_date)
     day = birthday.day + 1;
     cursor_column = season_column;
     cursor_row = 0;
-    saved_season_column = 0;
+    saved_season_column = BIRTHDAY_SPRING_COLUMN;
     cursor_visible = 0;
 }
 
@@ -91,21 +91,21 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
             UpdateBirthdayInputCursor(core);
             if (ConfirmBirthdayInputSelection(core))
             {
-                core->dialogue_state = 0;
+                core->dialogue_state = BIRTHDAY_DIALOGUE_OPEN;
                 ++core->step;
             }
             else
                 CancelBirthdayInputSelection(core);
             break;
         case BIRTHDAY_INPUT_CONFIRM_DATE:
-            if (core->dialogue_state == 2)
+            if (core->dialogue_state == BIRTHDAY_DIALOGUE_CLOSED)
             {
-                if (core->dialogue_choice == 0)
+                if (core->dialogue_choice == BIRTHDAY_ACCEPT_DATE)
                 {
                     Season season;
                     switch (core->season_column)
                     {
-                    case 0: season = SEASON_SPRING; break;
+                    case BIRTHDAY_SPRING_COLUMN: season = SEASON_SPRING; break;
                     case BIRTHDAY_SUMMER_COLUMN: season = SEASON_SUMMER; break;
                     case BIRTHDAY_FALL_COLUMN: season = SEASON_FALL; break;
                     default: season = SEASON_WINTER; break;
@@ -149,27 +149,27 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
     HardwareMusicPlayerSlot * music = &core->music_player_1;
     switch (ui->Update(&state->input, sprites, display, links, manager, music)) {
     case UI_WINDOW_HIDDEN:
-        if (core->dialogue_state == 0) {
+        if (core->dialogue_state == BIRTHDAY_DIALOGUE_OPEN) {
             OpenUiWindow(core->ui_state.Get());
-            core->dialogue_state = 3;
+            core->dialogue_state = BIRTHDAY_DIALOGUE_OPENING;
         } else {
-            core->dialogue_state = 2;
+            core->dialogue_state = BIRTHDAY_DIALOGUE_CLOSED;
         }
         break;
     case UI_WINDOW_READY:
-        if (core->dialogue_state == 5) {
+        if (core->dialogue_state == BIRTHDAY_DIALOGUE_CLOSE) {
             CloseUiWindow(core->ui_state.Get());
-            core->dialogue_state = 1;
-        } else if (core->dialogue_state == 4) {
+            core->dialogue_state = BIRTHDAY_DIALOGUE_CLOSING;
+        } else if (core->dialogue_state == BIRTHDAY_DIALOGUE_CHOOSING) {
             u32 selection = core->ui_state->GetChoiceResult();
-            core->dialogue_state = 5;
-            if (selection == CHOICE_OPTION_1) core->dialogue_choice = 0;
-            else if (selection == CHOICE_OPTION_2) core->dialogue_choice = 1;
-        } else if (core->dialogue_state == 3) {
-            core->dialogue_state = 5;
+            core->dialogue_state = BIRTHDAY_DIALOGUE_CLOSE;
+            if (selection == CHOICE_OPTION_1) core->dialogue_choice = BIRTHDAY_ACCEPT_DATE;
+            else if (selection == CHOICE_OPTION_2) core->dialogue_choice = BIRTHDAY_RESELECT_DATE;
+        } else if (core->dialogue_state == BIRTHDAY_DIALOGUE_OPENING) {
+            core->dialogue_state = BIRTHDAY_DIALOGUE_CLOSE;
             SetUiWindowPromptChoices(core->ui_state.Get(), gText_NewGameBirthdayInput_Confirmation,
                 gText_NewGameBirthdayInput_Yes, gText_NewGameBirthdayInput_No, nullptr, nullptr, nullptr);
-            core->dialogue_state = 4;
+            core->dialogue_state = BIRTHDAY_DIALOGUE_CHOOSING;
         }
         break;
     case UI_WINDOW_OPENING:
@@ -309,7 +309,7 @@ void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
 #elif defined(REGION_US)
         switch (core->season_column)
         {
-        case 0:
+        case BIRTHDAY_SPRING_COLUMN:
             for (int index = 0; index < BIRTHDAY_SEASON_CODES; ++index)
                 core->glyphs[index].glyph_index = index + BIRTHDAY_FIRST_SEASON;
             break;
@@ -478,7 +478,7 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
 #elif defined(REGION_US)
     int title[8];
     switch (core->season_column) {
-    case 0: {
+    case BIRTHDAY_SPRING_COLUMN: {
         for (int i = 0; i < BIRTHDAY_SEASON_CODES; ++i)
             title[i] = i + BIRTHDAY_FIRST_SEASON;
     } break;
