@@ -21,7 +21,7 @@ RucksackMenuCore::RucksackMenuCore(GameStateSaveImage * image)
     held_tool = &save->farmer.held_tool;
     held_item = &save->farmer.held_item;
     rucksack = &save->farmer.rucksack;
-    phase = 0;
+    phase = RUCKSACK_MENU_SELECT_ITEM;
 }
 
 RucksackMenuCore::~RucksackMenuCore() {}
@@ -45,7 +45,7 @@ bool RucksackMenuCore::ExchangeHeldSlot(i32 selection)
                 ToolStack previous = *held_tool;
                 if (IsCursedTool(previous.GetTool())) {
                     SetUiWindowTextAtSpeedWithVariables(&ui, gItemDiscardCursedTextRef, 0, nullptr);
-                    phase = 2;
+                    phase = RUCKSACK_MENU_WAIT_MESSAGE;
                     success = false;
                 } else if (!IsMenuItemIconEmpty(&slot_icon)) {
                     ToolStack selected = rucksack->GetToolAt(GetItemIndex(selection, 0));
@@ -142,7 +142,7 @@ bool RucksackMenuCore::MoveSlot(i32 source, i32 destination)
             ToolStack held = *held_tool;
             if (IsCursedTool(held.GetTool())) {
                 SetUiWindowTextAtSpeedWithVariables(&ui, gItemDiscardCursedTextRef, 0, nullptr);
-                phase = 2;
+                phase = RUCKSACK_MENU_WAIT_MESSAGE;
                 success = false;
             } else if (!IsMenuItemIconEmpty(&icon)) {
                 ToolStack target = rucksack->GetToolAt(GetItemIndex(destination, 0));
@@ -260,7 +260,7 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
         if (!IsMenuItemIconEmpty(icon)) {
             SetUiWindowTextAtSpeedWithVariables(&ui,
                 gItemDiscardCannotDiscardTextRef, 0, nullptr);
-            phase = 2;
+            phase = RUCKSACK_MENU_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
         }
     } else if (selection == MENU_GRID_RIGHT_HEADER) {
@@ -270,24 +270,24 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
         case HELD_ITEM_KIND_FOOD:
             ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                 gText_HomeStorage_ConfirmationYes, gText_HomeStorage_ConfirmationNo, nullptr);
-            phase = 1;
+            phase = RUCKSACK_MENU_CONFIRM_DISCARD;
             break;
         case HELD_ITEM_KIND_ARTICLE:
             if (!held_item->GetArticle().CanBeDiscarded()) {
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);
-                phase = 2;
+                phase = RUCKSACK_MENU_WAIT_MESSAGE;
                 music.Start(AUDIO_SFX_ERROR);
             } else {
                 ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                     gText_HomeStorage_ConfirmationYes, gText_HomeStorage_ConfirmationNo, nullptr);
-                phase = 1;
+                phase = RUCKSACK_MENU_CONFIRM_DISCARD;
             }
             break;
         default:
             SetUiWindowTextAtSpeedWithVariables(&ui,
                 gItemDiscardCannotDiscardTextRef, 0, nullptr);
-            phase = 2;
+            phase = RUCKSACK_MENU_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
             break;
         }
@@ -300,17 +300,17 @@ void RucksackMenuCore::BeginDiscard(i32 selection)
             if (!item.GetArticle().CanBeDiscarded()) {
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);
-                phase = 2;
+                phase = RUCKSACK_MENU_WAIT_MESSAGE;
                 music.Start(AUDIO_SFX_ERROR);
             } else {
                 ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                     gText_HomeStorage_ConfirmationYes, gText_HomeStorage_ConfirmationNo, nullptr);
-                phase = 1;
+                phase = RUCKSACK_MENU_CONFIRM_DISCARD;
             }
         } else {
             ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                 gText_HomeStorage_ConfirmationYes, gText_HomeStorage_ConfirmationNo, nullptr);
-            phase = 1;
+            phase = RUCKSACK_MENU_CONFIRM_DISCARD;
         }
     }
 }
@@ -501,7 +501,7 @@ void RucksackMenuCore::Run()
         i32 previous = cursor->selection;
         switch (static_cast<i32>(phase))
         {
-        case 0:
+        case RUCKSACK_MENU_SELECT_ITEM:
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
                 cursor->MoveUp();
@@ -584,20 +584,20 @@ void RucksackMenuCore::Run()
             if (previous != cursor->selection)
                 UpdateDescription(cursor->selection);
             break;
-        case 1:
+        case RUCKSACK_MENU_CONFIRM_DISCARD:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 if (ui.GetChoiceResult() == CHOICE_OPTION_1)
                     DiscardItem(cursor->selection);
                 UpdateDescription(cursor->selection);
-                phase = 0;
+                phase = RUCKSACK_MENU_SELECT_ITEM;
             }
             break;
-        case 2:
+        case RUCKSACK_MENU_WAIT_MESSAGE:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 UpdateDescription(previous);
-                phase = 0;
+                phase = RUCKSACK_MENU_SELECT_ITEM;
             }
             break;
         }

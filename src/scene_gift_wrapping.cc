@@ -13,7 +13,7 @@
 GiftWrappingSceneCore::GiftWrappingSceneCore(GameStateSaveImage * image)
     : GameSceneMenuSelectionCore(image), item_description(),
       held_tool(&save->farmer.held_tool), held_item(&save->farmer.held_item),
-      rucksack(&save->farmer.rucksack), phase(0)
+      rucksack(&save->farmer.rucksack), phase(GIFT_WRAPPING_SELECT_ITEM)
 {
 }
 
@@ -159,7 +159,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         {
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
-            phase = 2;
+            phase = GIFT_WRAPPING_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
         }
     }
@@ -172,7 +172,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         {
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
-            phase = 2;
+            phase = GIFT_WRAPPING_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
         }
     }
@@ -190,14 +190,14 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             {
                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
-                phase = 2;
+                phase = GIFT_WRAPPING_WAIT_MESSAGE;
                 music.Start(AUDIO_SFX_ERROR);
             }
             else
             {
                 SetUiWindowPromptChoices(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
                 ui.ShowPortrait(0x43);
-                phase = 1;
+                phase = GIFT_WRAPPING_CONFIRM_WRAP;
             }
             break;
         case HELD_ITEM_KIND_ARTICLE:
@@ -205,33 +205,33 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
             {
                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
-                phase = 2;
+                phase = GIFT_WRAPPING_WAIT_MESSAGE;
                 music.Start(AUDIO_SFX_ERROR);
             }
             else if (!held_item->GetArticle().CanBeDiscarded())
             {
                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
                 ui.ShowPortrait(0x43);
-                phase = 2;
+                phase = GIFT_WRAPPING_WAIT_MESSAGE;
                 music.Start(AUDIO_SFX_ERROR);
             }
             else
             {
                 SetUiWindowPromptChoices(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
                 ui.ShowPortrait(0x43);
-                phase = 1;
+                phase = GIFT_WRAPPING_CONFIRM_WRAP;
             }
             break;
         case HELD_ITEM_KIND_DOG:
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_DogWarning, 0, nullptr);
             ui.ShowPortrait(0x45);
-            phase = 2;
+            phase = GIFT_WRAPPING_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
             break;
         default:
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
-            phase = 2;
+            phase = GIFT_WRAPPING_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
             break;
         }
@@ -245,27 +245,27 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         {
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
-            phase = 2;
+            phase = GIFT_WRAPPING_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
         }
         else if (item.GetKind() == RucksackItem::KIND_FOOD)
         {
             SetUiWindowPromptChoices(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
             ui.ShowPortrait(0x43);
-            phase = 1;
+            phase = GIFT_WRAPPING_CONFIRM_WRAP;
         }
         else if (!item.GetArticle().CanBeDiscarded())
         {
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
             ui.ShowPortrait(0x43);
-            phase = 2;
+            phase = GIFT_WRAPPING_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
         }
         else
         {
             SetUiWindowPromptChoices(&ui, gText_GiftWrap_Confirm, gText_GiftWrap_Yes, gText_GiftWrap_No, nullptr, nullptr, nullptr);
             ui.ShowPortrait(0x43);
-            phase = 1;
+            phase = GIFT_WRAPPING_CONFIRM_WRAP;
         }
     }
 }
@@ -323,7 +323,7 @@ void GiftWrappingSceneCore::Run()
         i32 previous = cursor->selection;
         switch (phase)
         {
-        case 0:
+        case GIFT_WRAPPING_SELECT_ITEM:
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
                 cursor->MoveUp();
@@ -362,13 +362,13 @@ void GiftWrappingSceneCore::Run()
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_Recommendation, 0, nullptr);
                     ui.ShowPortrait(0x43);
                     leave = true;
-                    phase = 2;
+                    phase = GIFT_WRAPPING_WAIT_MESSAGE;
                 }
             }
             if (previous != cursor->selection)
                 UpdateDescription(cursor->selection);
             break;
-        case 1:
+        case GIFT_WRAPPING_CONFIRM_WRAP:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 switch (ui.GetChoiceResult())
@@ -378,17 +378,17 @@ void GiftWrappingSceneCore::Run()
                     ui.ShowPortrait(0x43);
                     WrapItem(cursor->selection);
                     leave = true;
-                    phase = 2;
+                    phase = GIFT_WRAPPING_WAIT_MESSAGE;
                     break;
                 case CHOICE_OPTION_2:
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_SelectItem, 0, nullptr);
                     ui.ShowPortrait(0x43);
-                    phase = 2;
+                    phase = GIFT_WRAPPING_WAIT_MESSAGE;
                     break;
                 }
             }
             break;
-        case 2:
+        case GIFT_WRAPPING_WAIT_MESSAGE:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 HideUiWindowPortrait(&ui);
@@ -400,11 +400,11 @@ void GiftWrappingSceneCore::Run()
                         blend.object->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         GetHardwareCommandList(&this->state)->Append(blend.object);
                     }
-                    phase = 0;
+                    phase = GIFT_WRAPPING_SELECT_ITEM;
                 }
                 else
                     UpdateDescription(cursor->selection);
-                phase = 0;
+                phase = GIFT_WRAPPING_SELECT_ITEM;
             }
             break;
         }

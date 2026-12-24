@@ -10,6 +10,12 @@ struct Rucksack;
 #include "utility/fixed_str.hh"
 #pragma interface "scene_gift_wrapping.hh"
 
+enum GiftWrappingPhase {
+    GIFT_WRAPPING_SELECT_ITEM,
+    GIFT_WRAPPING_CONFIRM_WRAP,
+    GIFT_WRAPPING_WAIT_MESSAGE,
+};
+
 struct GiftWrappingSceneCore;
 
 struct GiftWrappingScene : AScene {

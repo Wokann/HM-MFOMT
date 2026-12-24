@@ -14,6 +14,11 @@ struct Rucksack;
 #include "utility/fixed_str.hh"
 #pragma interface "scene_tool_chest.hh"
 
+enum ToolChestPhase {
+    TOOL_CHEST_SELECT_TOOL,
+    TOOL_CHEST_WAIT_MESSAGE,
+};
+
 struct ToolChestSceneCore;
 
 struct ToolChestScene : AScene {

@@ -7,6 +7,12 @@
 #include "utility/fixed_str.hh"
 #pragma interface "scene_rucksack.hh"
 
+enum RucksackMenuPhase {
+    RUCKSACK_MENU_SELECT_ITEM,
+    RUCKSACK_MENU_CONFIRM_DISCARD,
+    RUCKSACK_MENU_WAIT_MESSAGE,
+};
+
 struct Rucksack;
 struct HeldItem;
 struct ToolStack;

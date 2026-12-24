@@ -13,7 +13,7 @@ RefrigeratorSceneCore::RefrigeratorSceneCore(GameStateSaveImage * image)
     , held_item(&save->farmer.held_item)
     , rucksack(&save->farmer.rucksack)
     , fridge(save->farm.farm_house.GetFridge())
-    , phase(0)
+    , phase(STORAGE_MENU_SELECT_ITEM)
 {
 }
 
@@ -212,7 +212,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                         } else {
                             if (held.GetId() != stack.GetFood().GetId()) {
                                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                                phase = 1;
+                                phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                             }
                             result = false;
                         }
@@ -227,7 +227,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             }
                         } else {
                             SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                            phase = 1;
+                            phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                             result = false;
                         }
                     }
@@ -278,7 +278,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                         &gCommonIndexedResourceArchive, food.GetIconId(), 1);
                 } else {
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                    phase = 1;
+                    phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                     success = false;
                 }
             } else {
@@ -298,7 +298,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                         fridge->GetFoodStackAt(destination)->GetAmount());
                 } else {
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                    phase = 1;
+                    phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                     success = false;
                 }
             }
@@ -356,7 +356,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                     success = false;
                 } else if (item.IsWrapped()) {
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                    phase = 1;
+                    phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                     success = false;
                 } else {
                     Food food = item.GetFood();
@@ -377,7 +377,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                 } else if (food.GetId() != stored_food.GetId() && stack.GetAmount() == 1) {
                     if (item.IsWrapped()) {
                         SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                        phase = 1;
+                        phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                         success = false;
                     } else {
                         *fridge->GetFoodStackAt(destination) = FoodStack(food, 1);
@@ -391,7 +391,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                     success = false;
                 } else if (item.IsWrapped()) {
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                    phase = 1;
+                    phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                     success = false;
                 } else {
                     fridge->GetFoodStackAt(destination)->AddAmount(1);
@@ -429,7 +429,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                         if (item.IsWrapped()) {
                             SetUiWindowTextAtSpeedWithVariables(&ui,
                                 gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                            phase = 1;
+                            phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                             success = false;
                         } else {
                             rucksack->GetItemAt(GetItemIndex(destination_selection, 0)) = RucksackItem();
@@ -455,7 +455,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                         if (item.IsWrapped()) {
                             SetUiWindowTextAtSpeedWithVariables(&ui,
                                 gText_Fridge_WrappedGiftWarning, 0, nullptr);
-                            phase = 1;
+                            phase = STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING;
                             success = false;
                         } else {
                             *fridge->GetFoodStackAt(source) = FoodStack(food, 1);
@@ -666,24 +666,24 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
         case HELD_ITEM_KIND_FOOD:
             ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                 gText_Fridge_Yes, gText_Fridge_No, nullptr);
-            phase = 3;
+            phase = STORAGE_MENU_CONFIRM_DISCARD;
             break;
         case HELD_ITEM_KIND_ARTICLE:
             if (!held_item->GetArticle().CanBeDiscarded()) {
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);
-                phase = 4;
+                phase = STORAGE_MENU_WAIT_MESSAGE;
                 music.Start(AUDIO_SFX_ERROR);
             } else {
                 ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                     gText_Fridge_Yes, gText_Fridge_No, nullptr);
-                phase = 3;
+                phase = STORAGE_MENU_CONFIRM_DISCARD;
             }
             break;
         default:
             SetUiWindowTextAtSpeedWithVariables(&ui,
                 gItemDiscardCannotDiscardTextRef, 0, nullptr);
-            phase = 4;
+            phase = STORAGE_MENU_WAIT_MESSAGE;
             music.Start(AUDIO_SFX_ERROR);
             break;
         }
@@ -696,17 +696,17 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
             if (!item.GetArticle().CanBeDiscarded()) {
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);
-                phase = 4;
+                phase = STORAGE_MENU_WAIT_MESSAGE;
                 music.Start(AUDIO_SFX_ERROR);
             } else {
                 ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                     gText_Fridge_Yes, gText_Fridge_No, nullptr);
-                phase = 3;
+                phase = STORAGE_MENU_CONFIRM_DISCARD;
             }
         } else {
             ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                 gText_Fridge_Yes, gText_Fridge_No, nullptr);
-            phase = 3;
+            phase = STORAGE_MENU_CONFIRM_DISCARD;
         }
     } else {
         GameMenuItemIcon const & icon = *right_panel->GetCellIcon(GetItemIndex(selection, 0));
@@ -714,7 +714,7 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
             return;
         ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
             gText_Fridge_Yes, gText_Fridge_No, nullptr);
-        phase = 3;
+        phase = STORAGE_MENU_CONFIRM_DISCARD;
     }
 }
 
@@ -781,7 +781,7 @@ void RefrigeratorSceneCore::Run()
         i32 previous = cursor->selection;
         switch (phase)
         {
-        case 0:
+        case STORAGE_MENU_SELECT_ITEM:
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
                 if (cursor->selection > MENU_GRID_RIGHT_HEADER)
@@ -845,7 +845,7 @@ void RefrigeratorSceneCore::Run()
                                         music.Start(AUDIO_SFX_MENU_CONFIRM);
                                         sprite->Hide();
                                     }
-                                    else if (phase != 1)
+                                    else if (phase != STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING)
                                         music.Start(AUDIO_SFX_ERROR);
                                     goto update_selection;
                                 }
@@ -857,7 +857,7 @@ void RefrigeratorSceneCore::Run()
                                 music.Start(AUDIO_SFX_MENU_CONFIRM);
                                 sprite->Hide();
                             }
-                            else if (phase != 1)
+                            else if (phase != STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING)
                                 music.Start(AUDIO_SFX_ERROR);
                         }
                         else if (MoveItem(static_cast<i32>(sprite->GetHighlightedSlot()), cursor->selection))
@@ -866,7 +866,7 @@ void RefrigeratorSceneCore::Run()
                             music.Start(AUDIO_SFX_MENU_CONFIRM);
                             sprite->Hide();
                         }
-                        else if (phase != 1)
+                        else if (phase != STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING)
                             music.Start(AUDIO_SFX_ERROR);
                     }
                 }
@@ -888,14 +888,14 @@ void RefrigeratorSceneCore::Run()
             if (previous != cursor->selection)
                 UpdateDescription(cursor->selection);
             break;
-        case 1:
+        case STORAGE_MENU_WAIT_WRAPPED_ITEM_WARNING:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 SetUiWindowChoices(&ui, gText_Fridge_Yes, gText_Fridge_No, nullptr, nullptr, nullptr, nullptr, nullptr);
-                phase = 2;
+                phase = STORAGE_MENU_CONFIRM_WRAPPED_ITEM_MOVE;
             }
             break;
-        case 2:
+        case STORAGE_MENU_CONFIRM_WRAPPED_ITEM_MOVE:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 switch (ui.GetChoiceResult())
@@ -908,23 +908,23 @@ void RefrigeratorSceneCore::Run()
                     break;
                 }
                 UpdateDescription(cursor->selection);
-                phase = 0;
+                phase = STORAGE_MENU_SELECT_ITEM;
             }
             break;
-        case 3:
+        case STORAGE_MENU_CONFIRM_DISCARD:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 if (ui.GetChoiceResult() == CHOICE_OPTION_1)
                     DiscardItem(cursor->selection);
                 UpdateDescription(cursor->selection);
-                phase = 0;
+                phase = STORAGE_MENU_SELECT_ITEM;
             }
             break;
-        case 4:
+        case STORAGE_MENU_WAIT_MESSAGE:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 UpdateDescription(cursor->selection);
-                phase = 0;
+                phase = STORAGE_MENU_SELECT_ITEM;
             }
             break;
         }

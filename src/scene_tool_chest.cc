@@ -12,7 +12,7 @@ ToolChestSceneCore::ToolChestSceneCore(GameStateSaveImage * image)
     held_tool = &save->farmer.held_tool;
     rucksack = &save->farmer.rucksack;
     tool_chest = &save->farm.farm_house.tool_chest;
-    phase = 0;
+    phase = TOOL_CHEST_SELECT_TOOL;
 }
 
 ToolChestSceneCore::~ToolChestSceneCore()
@@ -111,7 +111,7 @@ bool ToolChestSceneCore::ExchangeHeldTool(i32 selection, u32 page)
                 if (IsCursedTool(held.GetTool())) {
                     SetUiWindowTextAtSpeedWithVariables(&ui,
                         gItemDiscardCursedTextRef, 0, nullptr);
-                    phase = 1;
+                    phase = TOOL_CHEST_WAIT_MESSAGE;
                     success = false;
                 } else if (!IsMenuItemIconEmpty(&icon)) {
                     ToolStack target = rucksack->GetToolAt(GetItemIndex(selection, 0));
@@ -161,7 +161,7 @@ bool ToolChestSceneCore::ExchangeHeldTool(i32 selection, u32 page)
             } else if (IsCursedTool(held_tool->GetTool())) {
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCursedTextRef, 0, nullptr);
-                phase = 1;
+                phase = TOOL_CHEST_WAIT_MESSAGE;
                 success = false;
             } else if (!target.IsEmpty()) {
                 if (target.GetTool().GetId() == held_tool->GetTool().GetId()) {
@@ -230,7 +230,7 @@ bool ToolChestSceneCore::MoveTool(i32 source, i32 destination)
             } else if (IsCursedTool(held.GetTool())) {
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCursedTextRef, 0, nullptr);
-                phase = 1;
+                phase = TOOL_CHEST_WAIT_MESSAGE;
                 success = false;
             } else if (!IsMenuItemIconEmpty(&icon)) {
                 if (held.GetTool().GetId() == target.GetTool().GetId()) {
@@ -484,7 +484,7 @@ void ToolChestSceneCore::ShowCannotDiscard(i32 selection)
     if (!empty) {
         SetUiWindowTextAtSpeedWithVariables(&ui,
             gItemDiscardCannotDiscardTextRef, 0, nullptr);
-        phase = 1;
+        phase = TOOL_CHEST_WAIT_MESSAGE;
         music.Start(AUDIO_SFX_ERROR);
     }
 }
@@ -529,7 +529,7 @@ void ToolChestSceneCore::Run()
         i32 previous = cursor->selection;
         switch (phase)
         {
-        case 0:
+        case TOOL_CHEST_SELECT_TOOL:
             if (static_cast<u8>(GetHardwareRepeatedKeys(&this->state) & DPAD_UP))
             {
                 if (cursor->selection > MENU_GRID_RIGHT_HEADER)
@@ -636,11 +636,11 @@ void ToolChestSceneCore::Run()
             if (previous != cursor->selection)
                 UpdateDescription(cursor->selection);
             break;
-        case 1:
+        case TOOL_CHEST_WAIT_MESSAGE:
             if (ui_update_state == UI_WINDOW_READY)
             {
                 UpdateDescription(previous);
-                phase = 0;
+                phase = TOOL_CHEST_SELECT_TOOL;
             }
             break;
         }
