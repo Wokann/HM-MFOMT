@@ -869,7 +869,7 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
         quantity += count;
 #if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
         quantity += (size == 1 ? gText_ItemStatus_BasketHoldingSingularSuffix
-                              : gText_ItemStatus_BasketHoldingSuffix);
+                               : gText_ItemStatus_BasketHoldingSuffix);
 #else
         quantity += gText_ItemStatus_BasketHoldingSuffix;
 #endif
