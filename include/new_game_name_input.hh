@@ -44,7 +44,6 @@ enum {
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
 #include "ui_state.hh"
-#include "unknown_types.hh"
 #include "utility/fixed_str.hh"
 
 typedef UiTextTileBuffer<NEW_GAME_NAME_INPUT_TILE_WIDTH, NEW_GAME_NAME_INPUT_TILE_HEIGHT> NewGameNameInputKeyboardBuffer;

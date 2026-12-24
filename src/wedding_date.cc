@@ -2,7 +2,7 @@
 #include "prelude.h"
 #include "byte_search.h"
 #include "wedding_date.hh"
-#include "unknown_types.hh"
+#include "calendar_types.hh"
 
 // Days are one-based constants; the sorted lookup key counts from Spring 1 = 0.
 u8 const gWeddingUnavailableDates[] = {

@@ -5,7 +5,6 @@
 #include "constants/animals.h"
 
 #include "livestock.hh"
-#include "unknown_types.hh"
 
 struct ChickenMovementState {
     u16 frames_remaining;

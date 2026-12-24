@@ -3,7 +3,7 @@
 
 #include "prelude.h"
 #include "scene.hh"
-#include "unknown_types.hh"
+#include "calendar_types.hh"
 #include "utility/fixed_str.hh"
 
 #pragma interface "new_game_name_entry.hh"

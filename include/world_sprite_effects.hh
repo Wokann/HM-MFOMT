@@ -3,7 +3,6 @@
 
 // World construction owns this transient sprite pool of frame records and live instances.
 #include "constants/field.h"
-#include "unknown_types.hh"
 #include "resource_archive.hh"
 #include "obj_tile_collection.hh"
 #include "world_runtime.hh"

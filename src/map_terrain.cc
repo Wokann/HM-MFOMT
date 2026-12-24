@@ -1,5 +1,5 @@
 #include "map_terrain.hh"
-#include "unknown_types.hh"
+#include "actor_bounds.hh"
 #include "mfomt_scripts.h"
 #include "generated/maps/doors.h"
 

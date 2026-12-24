@@ -6,7 +6,7 @@
 
 #include "actor.hh" // TODO: move Location
 #include "smart_ptr.hh"
-#include "unknown_types.hh"
+#include "actor_bounds.hh"
 #include "scene_sprite.hh"
 
 // The scene supplies the input object; the world adds a zero-or-one minute tick.

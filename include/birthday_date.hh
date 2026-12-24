@@ -2,7 +2,7 @@
 #define BIRTHDAY_DATE_HH
 
 #include "constants/calendar.h"
-#include "unknown_types.hh"
+#include "calendar_types.hh"
 
 // Resolve dates from the zero-based saved day or the one-based display day.
 static inline u32 NormalizeBirthdayDay(u32 day)

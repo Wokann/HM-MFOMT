@@ -5,7 +5,6 @@
 #include "constants/animals.h"
 
 #include "pet.hh"
-#include "unknown_types.hh"
 
 // Movement commands preserve the unread upper byte when changing their
 // countdown and behavior. Call/bell approach uses a separate eight-byte state.

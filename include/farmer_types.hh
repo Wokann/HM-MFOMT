@@ -4,7 +4,7 @@
 #include "prelude.h"
 
 #include "utility/fixed_str.hh"
-#include "unknown_types.hh" // GameDate
+#include "calendar_types.hh" // GameDate
 #include "actor.hh"
 #include "item.hh"
 #include "held_item.hh"

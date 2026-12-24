@@ -5,7 +5,6 @@
 #include "prelude.h"
 
 #include "furniture.hh"
-#include "unknown_types.hh"
 
 enum FarmHouseWindowStyle
 {

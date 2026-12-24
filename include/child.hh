@@ -3,7 +3,7 @@
 
 #include "npc.hh"
 #include "utility/fixed_str.hh"
-#include "unknown_types.hh"
+#include "calendar_types.hh"
 
 // The child is an actual Npc subclass at save-image +0x1CE8.
 struct Child : public Npc

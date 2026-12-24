@@ -5,7 +5,6 @@
 #include "prelude.h"
 
 #include "npc.hh"
-#include "unknown_types.hh"
 
 enum HarvestSpriteIndex {
     HARVEST_SPRITE_STAID = 0,

@@ -1,7 +1,7 @@
 #ifndef ACTOR_MOVEMENT_HH
 #define ACTOR_MOVEMENT_HH
 
-#include "unknown_types.hh"
+#include "actor_bounds.hh"
 #include "map_terrain.hh"
 #include "random.hh"
 

@@ -4,7 +4,6 @@
 #include "prelude.h"
 
 #include "livestock.hh"
-#include "unknown_types.hh"
 
 // Ordinary movement uses only the first word of the saved state payload.
 struct BarnAnimalMovementState

@@ -1,4 +1,5 @@
 #include "field_item_data.hh"
+#include "actor_bounds.hh"
 #include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/food.h"

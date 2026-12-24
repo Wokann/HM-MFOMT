@@ -24,7 +24,7 @@ enum IdentityInputStep {
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
 #include "ui_state.hh"
-#include "unknown_types.hh"
+#include "calendar_types.hh"
 #include "utility/fixed_str.hh"
 
 typedef UiTextTileBuffer<NEW_GAME_IDENTITY_VALUE_WIDTH, NEW_GAME_IDENTITY_TILE_HEIGHT> NewGameIdentityValueBuffer;
