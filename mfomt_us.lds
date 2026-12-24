@@ -304,8 +304,8 @@ SECTIONS
         src/town_map_transition_lifetimes.o(.text);
         src/scene_menu_transitions.o(.text);
         src/town_map_selection.o(.text);
-        src/scene_clock_transition.o(.text);
-        src/scene_clock_transition_lifetimes.o(.text);
+        src/scene_diary_transition.o(.text);
+        src/scene_diary_transition_lifetimes.o(.text);
         src/game_scene_return.o(.text);
         src/game_scene_return_lifetimes.o(.text);
         src/game_scene_actions.o(.text);
@@ -410,7 +410,7 @@ SECTIONS
         src/town_map_transition_lifetimes.o(.rodata);
         src/scene_menu_transitions.o(.rodata);
         src/town_map_selection.o(.rodata);
-        src/scene_clock_transition_lifetimes.o(.rodata);
+        src/scene_diary_transition_lifetimes.o(.rodata);
         src/game_scene_tables.o(.rodata);
         src/game_scene_return_lifetimes.o(.rodata);
         src/gamecube_link_scene_lifetimes.o(.rodata);

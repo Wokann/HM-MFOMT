@@ -168,7 +168,7 @@ struct ScriptCall {
         /* 0x09C */ OpenToolChest,
         /* 0x09D */ OpenRefrigerator,
         /* 0x09E */ OpenShelf,
-        /* 0x09F */ OpenClock,
+        /* 0x09F */ OpenDiary,
         /* 0x0A0 */ OpenCookingMenu,
         /* 0x0A1 */ OpenRecipeList,
         /* 0x0A2 */ RunGameCubeLink,
@@ -2694,7 +2694,7 @@ void OpenShelf(void);
  * 打开自宅时钟界面并等待其关闭。各个自宅扩建阶段的时钟实体共用本函数。
  * 参数：无。
  */
-void OpenClock(void);
+void OpenDiary(void);
 
 /*
  * Opens the farmhouse kitchen's cooking interface and waits until it closes.

@@ -48,7 +48,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0357_LocationInteraction_OpenFarmhouseClock"
+            "interact": "EventScript_0357_LocationInteraction_OpenFarmhouseDiary"
         },
         "8": {
             "blocksMovement": true,

@@ -36,7 +36,7 @@
 #include "game_scene_actions.hh"
 #include "game_scene_controller.hh"
 #include "scene_reference_page.hh"
-#include "scene_clock_transition.hh"
+#include "scene_diary_transition.hh"
 #include "town_map.hh"
 #include "farming_tutorial_transition.hh"
 
@@ -791,12 +791,12 @@ void GameScene::OpenShelf()
     current->script_state = SCENE_PHASE_TRANSITION;
 }
 
-void GameScene::OpenClock()
+void GameScene::OpenDiary()
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CLOCK);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
-    current->pending_transition = new ClockTransition(current->save, continuation);
+    current->pending_transition = new DiaryTransition(current->save, continuation);
     current->script_state = SCENE_PHASE_TRANSITION;
 }
 

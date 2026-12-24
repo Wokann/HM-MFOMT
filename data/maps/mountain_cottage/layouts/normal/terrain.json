@@ -42,7 +42,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0235_LocationInteraction_OpenMountainCottageClock"
+            "interact": "EventScript_0235_LocationInteraction_OpenMountainCottageDiary"
         },
         "7": {
             "blocksMovement": true,

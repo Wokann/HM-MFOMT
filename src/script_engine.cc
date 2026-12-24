@@ -1223,10 +1223,10 @@ int ScriptEngine::OnCall(int id)
             scene->OpenShelf();
         return SCRIPT_YIELD;
     }
-    case ScriptCall::OpenClock: {
+    case ScriptCall::OpenDiary: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->OpenClock();
+            scene->OpenDiary();
         return SCRIPT_YIELD;
     }
     case ScriptCall::PrepareToolChestMenuTransition: {

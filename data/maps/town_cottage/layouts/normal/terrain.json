@@ -54,7 +54,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0546_LocationInteraction_OpenTownCottageClock"
+            "interact": "EventScript_0546_LocationInteraction_OpenTownCottageDiary"
         },
         "9": {
             "blocksMovement": true,

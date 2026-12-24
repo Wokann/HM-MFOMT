@@ -8,7 +8,7 @@
 #include "game_scene_state.hh"
 #include "main_menu_data.hh"
 #include "hardware_input.hh"
-#include "scene_clock_transition.hh"
+#include "scene_diary_transition.hh"
 #include FOMT_TEXT_INCLUDE(game_scene_state_1.cc)
 #include "obj_palette_collection.hh"
 #include "game_world_interface.hh"
@@ -658,7 +658,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     switch (state->pause_menu_selector->GetSelection()) {
                     case PAUSE_MENU_DIARY: {
                         PREPARE_GAME_RETURN(next, state->save, Request::RESUME_DIARY_MENU);
-                        state->pending_transition = new ClockTransition(state->save, next);
+                        state->pending_transition = new DiaryTransition(state->save, next);
                         break;
                     }
                     case PAUSE_MENU_TOWN_MAP: {

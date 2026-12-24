@@ -48,7 +48,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0437_LocationInteraction_OpenBeachCottageClock"
+            "interact": "EventScript_0437_LocationInteraction_OpenBeachCottageDiary"
         },
         "8": {
             "blocksMovement": true,

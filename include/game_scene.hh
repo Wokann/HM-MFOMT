@@ -175,7 +175,7 @@ struct GameScene : AScene {
     void OpenToolChest();
     void OpenRefrigerator();
     void OpenShelf();
-    void OpenClock();
+    void OpenDiary();
     void OpenCookingMenu();
     void OpenRecipeList();
     void RunGameCubeLink();

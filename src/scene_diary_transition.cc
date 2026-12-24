@@ -1,7 +1,7 @@
-#include "scene_clock_transition.hh"
+#include "scene_diary_transition.hh"
 #include "new_game_menu.hh"
 
-SceneOwner ClockTransition::CreateScene()
+SceneOwner DiaryTransition::CreateScene()
 {
     return SceneOwner(new NewGameMenuScene(save, SceneTransitionOwner(continuation.release())));
 }

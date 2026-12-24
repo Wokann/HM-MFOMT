@@ -2060,7 +2060,7 @@ script_symbols
     },
 
     // Script ID: 0235
-    EventScript_0235_LocationInteraction_OpenMountainCottageClock
+    EventScript_0235_LocationInteraction_OpenMountainCottageDiary
     {
     },
 
@@ -3200,7 +3200,7 @@ script_symbols
     },
 
     // Script ID: 0357
-    EventScript_0357_LocationInteraction_OpenFarmhouseClock
+    EventScript_0357_LocationInteraction_OpenFarmhouseDiary
     {
     },
 
@@ -4072,7 +4072,7 @@ script_symbols
     },
 
     // Script ID: 0437
-    EventScript_0437_LocationInteraction_OpenBeachCottageClock
+    EventScript_0437_LocationInteraction_OpenBeachCottageDiary
     {
     },
 
@@ -4907,7 +4907,7 @@ script_symbols
     },
 
     // Script ID: 0546
-    EventScript_0546_LocationInteraction_OpenTownCottageClock
+    EventScript_0546_LocationInteraction_OpenTownCottageDiary
     {
     },
 

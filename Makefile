@@ -320,7 +320,7 @@ $(addprefix $(BUILD_DIR)/src/, \
     new_game_menu_factory.o new_game_name_entry_factory.o \
     new_game_name_entry_lifetimes.o name_entry_lifetimes.o \
     town_map_transition_lifetimes.o town_map_transition.o \
-    scene_clock_transition_lifetimes.o scene_clock_transition.o game_scene_return.o \
+    scene_diary_transition_lifetimes.o scene_diary_transition.o game_scene_return.o \
     game_scene_return_lifetimes.o gamecube_link_scene.o \
     new_game_identity_lifetimes.o new_game_name_input_lifetimes.o \
     main_menu_widget_lifetimes.o main_menu_widget.o ui_state.o \
