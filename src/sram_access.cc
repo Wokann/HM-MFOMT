@@ -49,7 +49,7 @@ bool SramAccess::Write(u32 offset, void const *source, u32 size)
     bool success = true;
     if (WriteSramFastAndVerify(static_cast<u8 const *>(source),
             reinterpret_cast<u8 *>(SRAM_BASE | offset), size) != 0) {
-        AddStatusFlag(0x100);
+        AddStatusFlag(SRAM_STATUS_WRITE_VERIFY_FAILED);
         success = false;
     }
     return success;
@@ -76,33 +76,33 @@ void SramAccess::AddStatusFlag(u16 flag)
 {
     switch (flag)
     {
-    case 1:
-        gSramAccessStatus |= 1;
+    case SRAM_STATUS_UNKNOWN_BIT_0:
+        gSramAccessStatus |= SRAM_STATUS_UNKNOWN_BIT_0;
         break;
-    case 2:
-        gSramAccessStatus |= 2;
+    case SRAM_STATUS_UNKNOWN_BIT_1:
+        gSramAccessStatus |= SRAM_STATUS_UNKNOWN_BIT_1;
         break;
-    case 0x100:
-    case 0x200:
+    case SRAM_STATUS_WRITE_VERIFY_FAILED:
+    case SRAM_STATUS_UNKNOWN_BIT_9:
         gSramAccessStatus |= flag;
         break;
-    case 4:
-        gSramAccessStatus |= 4;
+    case SRAM_STATUS_UNKNOWN_BIT_2:
+        gSramAccessStatus |= SRAM_STATUS_UNKNOWN_BIT_2;
         break;
-    case 0x20:
-        gSramAccessStatus |= 0x20;
+    case SRAM_STATUS_UNKNOWN_BIT_5:
+        gSramAccessStatus |= SRAM_STATUS_UNKNOWN_BIT_5;
         break;
-    case 8:
-        gSramAccessStatus |= 8;
+    case SRAM_STATUS_UNKNOWN_BIT_3:
+        gSramAccessStatus |= SRAM_STATUS_UNKNOWN_BIT_3;
         break;
-    case 0x10:
-        gSramAccessStatus |= 0x10;
+    case SRAM_STATUS_UNKNOWN_BIT_4:
+        gSramAccessStatus |= SRAM_STATUS_UNKNOWN_BIT_4;
         break;
-    case 0x40:
-        gSramAccessStatus |= 0x40;
+    case SRAM_STATUS_UNKNOWN_BIT_6:
+        gSramAccessStatus |= SRAM_STATUS_UNKNOWN_BIT_6;
         break;
-    case 0x80:
-        gSramAccessStatus |= 0x80;
+    case SRAM_STATUS_UNKNOWN_BIT_7:
+        gSramAccessStatus |= SRAM_STATUS_UNKNOWN_BIT_7;
         break;
     }
 }

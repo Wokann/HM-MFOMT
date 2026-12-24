@@ -6,6 +6,20 @@
 
 EXTERN_C
 
+// Only write verification sets a flag in the current SRAM implementation.
+enum SramAccessStatusFlag {
+    SRAM_STATUS_UNKNOWN_BIT_0 = 1 << 0,
+    SRAM_STATUS_UNKNOWN_BIT_1 = 1 << 1,
+    SRAM_STATUS_UNKNOWN_BIT_2 = 1 << 2,
+    SRAM_STATUS_UNKNOWN_BIT_3 = 1 << 3,
+    SRAM_STATUS_UNKNOWN_BIT_4 = 1 << 4,
+    SRAM_STATUS_UNKNOWN_BIT_5 = 1 << 5,
+    SRAM_STATUS_UNKNOWN_BIT_6 = 1 << 6,
+    SRAM_STATUS_UNKNOWN_BIT_7 = 1 << 7,
+    SRAM_STATUS_WRITE_VERIFY_FAILED = 1 << 8,
+    SRAM_STATUS_UNKNOWN_BIT_9 = 1 << 9,
+};
+
 // The error/status word and one-time initialization flag belong to the SRAM
 // service, not to the unknown per-caller context storage below.
 extern u16 gSramAccessStatus;
