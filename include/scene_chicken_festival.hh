@@ -77,32 +77,32 @@ struct ChickenFestivalSlot {
     };
     void Move();
 
-    u32 state;                    /* +0x00 */
-    u32 cached_state;             /* +0x04 */
-    u32 direction;                /* +0x08 */
-    u32 cached_direction;         /* +0x0C */
-    u32 action_choice;            /* +0x10 */
-    u32 reaction;                 /* +0x14 */
-    i32 ring_boundary_result;      /* +0x18 */
-    u8 attack_frame;              /* +0x1C */
-    u8 attack_check_timer;        /* +0x1D */
+    u32 state;
+    u32 cached_state;
+    u32 direction;
+    u32 cached_direction;
+    u32 action_choice;
+    u32 reaction;
+    i32 ring_boundary_result;
+    u8 attack_frame;
+    u8 attack_check_timer;
     ChickenFestivalPosition position; /* +0x1E, Q8.8 screen coordinates */
-    u8 affection;                 /* +0x22 */
+    u8 affection;
     u8 movement_step;             /* +0x23, Q8.8 increment */
-    u8 reaction_timer;            /* +0x24 */
-    u8 action_choice_timer;       /* +0x25 */
-    u8 round_sprite_timer;        /* +0x26 */
-    u8 ai_turn_ticks;             /* +0x27 */
-    u8 ai_action_ticks;           /* +0x28 */
-    u8 sprite_priority;           /* +0x29 */
+    u8 reaction_timer;
+    u8 action_choice_timer;
+    u8 cheer_timer;
+    u8 ai_turn_ticks;
+    u8 ai_action_ticks;
+    u8 sprite_priority;
     u16 sprite_y_q8;              /* +0x2A, attack sprite Y */
-    u8 round_sprite_timer_active; /* +0x2C */
-    u8 attack_active;             /* +0x2D */
-    u8 reaction_active;           /* +0x2E */
-    u8 won_last_attack;           /* +0x2F */
-    u8 allow_action_choice;       /* +0x30 */
-    u8 graphics_dirty;            /* +0x31 */
-    ChickenFestivalSlotPresentation presentation; /* +0x32 */
+    u8 cheer_timer_active;
+    u8 attack_active;
+    u8 reaction_active;
+    u8 won_last_attack;
+    u8 allow_action_choice;
+    u8 graphics_dirty;
+    ChickenFestivalSlotPresentation presentation;
 };
 
 extern "C" void UpdateChickenFestivalAttackOffset(ChickenFestivalSlot *);
@@ -129,18 +129,29 @@ enum ChickenFestivalLayout
     CHICKEN_NAME_PARTS = 3,
     CHICKEN_NAME_PAIRS_PER_PART = 2,
 
+    // Spectators, both contestants and Rick share the arena palette and position tables.
+    CHICKEN_PARTICIPANT_COUNT = 2,
+    CHICKEN_SPECTATOR_COUNT = 5,
+    CHICKEN_FIRST_CONTESTANT = CHICKEN_SPECTATOR_COUNT,
+    CHICKEN_REFEREE = CHICKEN_FIRST_CONTESTANT + CHICKEN_PARTICIPANT_COUNT,
+    CHICKEN_DECORATION_COUNT = CHICKEN_REFEREE + 1,
+    CHICKEN_SHADOW_COUNT = CHICKEN_DECORATION_COUNT + CHICKEN_PARTICIPANT_COUNT,
     CHICKEN_DECORATION_TILES = 15,
-    CHICKEN_SECOND_ROW_TILE_OFFSET = 5 * CHICKEN_DECORATION_TILES,
-    CHICKEN_BANNER_TILE_OFFSET = 7 * CHICKEN_DECORATION_TILES,
+    CHICKEN_CONTESTANT_TILE_OFFSET = CHICKEN_FIRST_CONTESTANT * CHICKEN_DECORATION_TILES,
+    CHICKEN_REFEREE_TILE_OFFSET = CHICKEN_REFEREE * CHICKEN_DECORATION_TILES,
 };
 
-enum { CHICKEN_WINNER_RESUME_DELAY_FRAMES = 180 };
+enum {
+    CHICKEN_CHEER_FRAMES = 60,
+    CHICKEN_WINNER_RESUME_DELAY_FRAMES = 180,
+};
 
 enum ChickenFestivalRound
 {
     CHICKEN_ROUND_FIRST,
     CHICKEN_ROUND_SEMIFINAL,
     CHICKEN_ROUND_FINAL,
+    CHICKEN_ROUND_COUNT,
 };
 
 enum ChickenFestivalContestantPose
@@ -149,6 +160,7 @@ enum ChickenFestivalContestantPose
     CHICKEN_CONTESTANT_WATCH,
     CHICKEN_CONTESTANT_CHEER,
     CHICKEN_CONTESTANT_WIN,
+    CHICKEN_CONTESTANT_POSE_COUNT,
 };
 
 enum ChickenFestivalInstruction
@@ -173,11 +185,17 @@ enum ChickenFestivalTargetDirection
     CHICKEN_TARGET_AHEAD_LEFT,
 };
 
+enum ChickenFestivalRefereePose
+{
+    CHICKEN_REFEREE_IDLE,
+    CHICKEN_REFEREE_SIGNAL,
+};
+
 enum ChickenFestivalSpriteKind
 {
-    CHICKEN_SPRITE_ARENA,
-    CHICKEN_SPRITE_ROUND,
-    CHICKEN_SPRITE_MATCH,
+    CHICKEN_SPRITE_SPECTATOR,
+    CHICKEN_SPRITE_CONTESTANT,
+    CHICKEN_SPRITE_REFEREE,
 };
 
 enum ChickenFestivalResultStep
@@ -198,8 +216,6 @@ struct ChickenFestivalMinigameScene : AScene {
     ChickenFestivalMinigameCore * core;
 };
 
-// Native allocation and constructor/destructor accesses verify this layout.
-// Unrecovered fields remain RAM storage, not fabricated semantic objects.
 struct ChickenFestivalMinigameCore : HardwareContext {
     enum RoundPhase {
         ROUND_PREVIEW,
@@ -226,9 +242,9 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     void UpdateRoundResult();
 
     FixedStr<99> winner_message;
-    ChickenFestivalSlot slots[2];
+    ChickenFestivalSlot slots[CHICKEN_PARTICIPANT_COUNT];
     // Each participant's twelve name bytes are drawn in three four-byte parts.
-    UiTextTileBuffer<4> name_tiles[2 * CHICKEN_NAME_PARTS];
+    UiTextTileBuffer<4> name_tiles[CHICKEN_PARTICIPANT_COUNT * CHICKEN_NAME_PARTS];
     HardwareMusicPlayerSlot festival_audio;
     HardwareMusicPlayerSlot dialogue_audio;
     HardwareMusicPlayerSlot chicken_audio;
@@ -237,8 +253,8 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     GameSceneTalkWindowOwner ui_state;
     ObjPaletteCollectionEntry effect_palette;
     ObjPaletteCollectionEntry pause_palette;
-    ChickenFestivalPaletteSlot participant_palettes[2];
-    ChickenFestivalPaletteSlot arena_palettes[8];
+    ChickenFestivalPaletteSlot participant_palettes[CHICKEN_PARTICIPANT_COUNT];
+    ChickenFestivalPaletteSlot arena_palettes[CHICKEN_DECORATION_COUNT];
     SmartPtr<IndexedResourceArchive> actor_archive;
     SmartPtr<IndexedResourceArchive> pause_banner_archive;
     SmartPtr<IndexedResourceArchive> effect_archive;
@@ -249,24 +265,24 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     SmartPtr<IndexedResourceArchive> backdrop_archive;
     SmartPtr<IndexedResourceArchive> versus_badge_archive;
     HardwareBlendOwner blend;
-    SmartPtr<IndexedResourceHandle> participant_handles[2];
-    SmartPtr<IndexedResourceSpriteParameters> participant_parameters[2];
-    SmartPtr<IndexedResourceHandle> arena_handles[5];
-    SmartPtr<IndexedResourceSpriteParameters> arena_parameters[5];
-    IndexedResourceGroupResult arena_groups[5];
-    SmartPtr<IndexedResourceHandle> round_sprite_handles[2];
-    SmartPtr<IndexedResourceSpriteParameters> round_sprite_parameters[2];
-    IndexedResourceGroupResult round_sprite_groups[2];
+    SmartPtr<IndexedResourceHandle> participant_handles[CHICKEN_PARTICIPANT_COUNT];
+    SmartPtr<IndexedResourceSpriteParameters> participant_parameters[CHICKEN_PARTICIPANT_COUNT];
+    SmartPtr<IndexedResourceHandle> spectator_handles[CHICKEN_SPECTATOR_COUNT];
+    SmartPtr<IndexedResourceSpriteParameters> spectator_parameters[CHICKEN_SPECTATOR_COUNT];
+    IndexedResourceGroupResult spectator_groups[CHICKEN_SPECTATOR_COUNT];
+    SmartPtr<IndexedResourceHandle> contestant_handles[CHICKEN_PARTICIPANT_COUNT];
+    SmartPtr<IndexedResourceSpriteParameters> contestant_parameters[CHICKEN_PARTICIPANT_COUNT];
+    IndexedResourceGroupResult contestant_groups[CHICKEN_PARTICIPANT_COUNT];
     // Each handle and parameter block is owned separately. Resource groups borrow archive data.
-    SmartPtr<IndexedResourceHandle> match_sprite_handle;
-    SmartPtr<IndexedResourceSpriteParameters> match_sprite_parameters;
-    IndexedResourceGroupResult match_sprite_group;
+    SmartPtr<IndexedResourceHandle> referee_handle;
+    SmartPtr<IndexedResourceSpriteParameters> referee_parameters;
+    IndexedResourceGroupResult referee_group;
     SmartPtr<IndexedResourceHandle> pause_banner_handle;
     SmartPtr<IndexedResourceSpriteParameters> pause_banner_parameters;
     IndexedResourceGroupResult pause_banner_group;
-    SmartPtr<IndexedResourceHandle> effect_handles[2];
-    SmartPtr<IndexedResourceSpriteParameters> effect_parameters[2];
-    IndexedResourceGroupResult effect_groups[2];
+    SmartPtr<IndexedResourceHandle> effect_handles[CHICKEN_PARTICIPANT_COUNT];
+    SmartPtr<IndexedResourceSpriteParameters> effect_parameters[CHICKEN_PARTICIPANT_COUNT];
+    IndexedResourceGroupResult effect_groups[CHICKEN_PARTICIPANT_COUNT];
     SmartPtr<IndexedResourceHandle> round_label_handle;
     SmartPtr<IndexedResourceSpriteParameters> round_label_parameters;
     IndexedResourceGroupResult round_label_group;
@@ -277,11 +293,11 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     SmartPtr<IndexedResourceSpriteParameters> left_portrait_parameters;
     IndexedResourceGroupResult left_portrait_group;
     SmartPtr<IndexedResourceHandle> chicken_icon_handle;
-    SmartPtr<IndexedResourceSpriteParameters> chicken_icon_parameters[2];
-    IndexedResourceGroupResult chicken_icon_groups[2];
+    SmartPtr<IndexedResourceSpriteParameters> chicken_icon_parameters[CHICKEN_PARTICIPANT_COUNT];
+    IndexedResourceGroupResult chicken_icon_groups[CHICKEN_PARTICIPANT_COUNT];
     SmartPtr<IndexedResourceHandle> backdrop_handle;
-    SmartPtr<IndexedResourceSpriteParameters> backdrop_parameters[2];
-    IndexedResourceGroupResult backdrop_groups[2];
+    SmartPtr<IndexedResourceSpriteParameters> backdrop_parameters[CHICKEN_PARTICIPANT_COUNT];
+    IndexedResourceGroupResult backdrop_groups[CHICKEN_PARTICIPANT_COUNT];
     SmartPtr<IndexedResourceHandle> versus_badge_handle;
     SmartPtr<IndexedResourceSpriteParameters> versus_badge_parameters;
     IndexedResourceGroupResult versus_badge_group;
@@ -289,38 +305,39 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     IndexedResourceGroupResult participant_shadow_group;
     SmartPtr<IndexedResourceHandle> default_shadow_handle;
     IndexedResourceGroupResult default_shadow_group;
-    SmartPtr<IndexedResourceSpriteParameters> shadow_parameters[10];
+    SmartPtr<IndexedResourceSpriteParameters> shadow_parameters[CHICKEN_SHADOW_COUNT];
     i32 phase;
     i32 round_index;
     ChickenFestivalEntrant player_entrant;
     bool won;
     u8 paused;
     bool finished;
-    u8 show_instructions;         /* +0xB33 */
-    u8 introduction_finished;     /* +0xB34 */
+    u8 show_instructions;
+    u8 introduction_finished;
     char name_part[2 * CHICKEN_NAME_PAIRS_PER_PART + 1];
-    u8 opponent_response_ticks;        /* +0xB3A */
-    u8 demonstration_frame;       /* +0xB3B */
-    u8 instruction_page;          /* +0xB3C */
-    u8 opponent_indices[3];   /* +0xB3D */
+    u8 opponent_response_ticks;
+    u8 demonstration_frame;
+    u8 instruction_page;
+    u8 opponent_indices[CHICKEN_ROUND_COUNT];
     // The arena renderer resolves a new animation when a requested frame changes.
-    u32 round_sprite_frames[2];        /* +0xB40 */
-    u32 cached_round_sprite_frames[2]; /* +0xB48 */
-    u32 match_sprite_frame;            /* +0xB50 */
-    u32 cached_match_sprite_frame;     /* +0xB54 */
+    u32 contestant_frames[CHICKEN_PARTICIPANT_COUNT];
+    u32 cached_contestant_frames[CHICKEN_PARTICIPANT_COUNT];
+    u32 referee_frame;
+    u32 cached_referee_frame;
     u8 starting_round;
     u8 action_choice_interval;
-    u8 opponent_response_interval;     /* +0xB5A */
-    u8 ai_turn_interval;       /* +0xB5B */
-    u8 cone_radii[2];            /* +0xB5C */
-    u8 default_movement_step;    /* +0xB5E */
+    u8 opponent_response_interval;
+    u8 ai_turn_interval;
+    u8 attack_check_limit;
+    u8 attack_radius_pixels;
+    u8 default_movement_step;
     u16 miss_step;
     u16 successful_attack_step;
     u16 knockback_step;
     u16 initial_hit_step;
     u16 clash_knockback_step;
-    ChickenFestivalResponseThresholds response_thresholds[4]; /* +0xB6A */
-    u16 cone_half_angle;        /* +0xB72 */
+    ChickenFestivalResponseThresholds response_thresholds[4];
+    u16 cone_half_angle;
     u8 hit_duration;
     u8 miss_duration;
     u8 clash_win_duration;
@@ -378,11 +395,11 @@ struct ChickenFestivalDecorationPosition {
     u32 y;
 };
 
-extern ChickenFestivalDecorationPosition const gChickenFestivalArenaDecorationPositions[8];
-extern u16 const gChickenFestivalArenaAnimations[5];
-extern u16 const gChickenFestivalRoundAnimations[4][4];
-extern u16 const gChickenFestivalMatchAnimations[3];
-extern ChickenFestivalDecorationPosition const gChickenFestivalResultDecorationPositions[8];
+extern ChickenFestivalDecorationPosition const gChickenFestivalArenaDecorationPositions[CHICKEN_DECORATION_COUNT];
+extern u16 const gChickenFestivalSpectatorAnimations[CHICKEN_SPECTATOR_COUNT];
+extern u16 const gChickenFestivalContestantAnimations[CHICKEN_ROUND_COUNT + 1][CHICKEN_CONTESTANT_POSE_COUNT];
+extern u16 const gChickenFestivalRefereeAnimations[3];
+extern ChickenFestivalDecorationPosition const gChickenFestivalResultDecorationPositions[CHICKEN_DECORATION_COUNT];
 
 EXTERN_C
 void ShowChickenFestivalInstruction(ChickenFestivalMinigameCore * core, u32 instruction);
