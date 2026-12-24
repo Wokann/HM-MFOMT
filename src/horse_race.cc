@@ -8,7 +8,7 @@
 #include "constants/portraits.h"
 #include "constants/songs.h"
 
-extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
+extern HorseRaceStatRange const gHorseRaceStatRanges[HORSE_RACE_RANGE_COUNT] = {
     { 0  , 250, 0, 250 },
     { 0  , 90 , 0, 250 },
     { 150, 250, 0, 250 },
@@ -97,7 +97,7 @@ char const * const gHorseRaceTicketControls[] = {
     nullptr,
 };
 
-extern "C" void PrepareHorseRaceEntries(HorseRaceSaveData * state, bool compete, u32 difficulty)
+extern "C" void PrepareHorseRaceEntries(HorseRaceSaveData * state, bool compete, u32 year)
 {
     state->round_index = 0;
     state->player_horse_entered = compete;
@@ -115,13 +115,13 @@ extern "C" void PrepareHorseRaceEntries(HorseRaceSaveData * state, bool compete,
                     duplicate = true;
         } while (duplicate);
     }
-    GenerateHorseRaceRoundEntries(state, difficulty);
+    GenerateHorseRaceRoundEntries(state, year);
 }
 
-extern "C" void AdvanceHorseRaceRound(HorseRaceSaveData * state, u32 difficulty)
+extern "C" void AdvanceHorseRaceRound(HorseRaceSaveData * state, u32 year)
 {
     ++state->round_index;
-    GenerateHorseRaceRoundEntries(state, difficulty);
+    GenerateHorseRaceRoundEntries(state, year);
 }
 
 extern "C" bool AreHorseRacesComplete(HorseRaceSaveData * state)
@@ -129,7 +129,7 @@ extern "C" bool AreHorseRacesComplete(HorseRaceSaveData * state)
     return state->round_index == HORSE_RACE_ROUND_COUNT;
 }
 
-extern "C" void GenerateHorseRaceRoundEntries(HorseRaceSaveData * state, u32 difficulty)
+extern "C" void GenerateHorseRaceRoundEntries(HorseRaceSaveData * state, u32 year)
 {
     bool player_round = state->round_index == HORSE_RACE_PLAYER_ROUND_INDEX
         ? state->player_horse_entered : false;
@@ -141,21 +141,29 @@ extern "C" void GenerateHorseRaceRoundEntries(HorseRaceSaveData * state, u32 dif
             range = index;
         else
         {
-            switch (difficulty)
+            switch (year)
             {
             case 1:
-            case 3: range = index; break;
-            case 2: range = 4; break;
-            case 4: range = 5; break;
-            default: range = 6; break;
+            case 3:
+                range = index;
+                break;
+            case 2:
+                range = HORSE_RACE_RANGE_YEAR_2;
+                break;
+            case 4:
+                range = HORSE_RACE_RANGE_YEAR_4;
+                break;
+            default:
+                range = HORSE_RACE_RANGE_OTHER_YEARS;
+                break;
             }
         }
-        i32 minimum = gAnimalFestivalRandomRangePairs[range].first_minimum;
-        i32 maximum = gAnimalFestivalRandomRangePairs[range].first_maximum;
-        entry->adequacy = rand() % (maximum - minimum) + minimum;
-        minimum = gAnimalFestivalRandomRangePairs[range].second_minimum;
-        maximum = gAnimalFestivalRandomRangePairs[range].second_maximum;
-        entry->affection = rand() % (maximum - minimum) + minimum;
+        i32 minimum = gHorseRaceStatRanges[range].adequacy_minimum;
+        i32 limit = gHorseRaceStatRanges[range].adequacy_limit;
+        entry->adequacy = rand() % (limit - minimum) + minimum;
+        minimum = gHorseRaceStatRanges[range].affection_minimum;
+        limit = gHorseRaceStatRanges[range].affection_limit;
+        entry->affection = rand() % (limit - minimum) + minimum;
         entry->contestant_name_id = state->contestant_name_ids[state->round_index * HORSE_RACE_RUNNER_COUNT + index];
         i32 remaining = 250 - entry->adequacy;
         i32 odds = remaining * remaining / 1000;
@@ -1531,10 +1539,10 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             if (core->runners[index].boost_phase >= HORSE_RACE_BOOST_ACCELERATING)
                 switch (index)
                 {
-                case 0: UpdateIndexedResourceHandle(&core->boost_overlay_1.resource); break;
-                case 1: UpdateIndexedResourceHandle(&core->boost_overlay_2.resource); break;
-                case 2: UpdateIndexedResourceHandle(&core->boost_overlay_3.resource); break;
-                case 3: UpdateIndexedResourceHandle(&core->boost_overlay_4.resource); break;
+                case HORSE_RACE_RUNNER_1: UpdateIndexedResourceHandle(&core->boost_overlay_1.resource); break;
+                case HORSE_RACE_RUNNER_2: UpdateIndexedResourceHandle(&core->boost_overlay_2.resource); break;
+                case HORSE_RACE_RUNNER_3: UpdateIndexedResourceHandle(&core->boost_overlay_3.resource); break;
+                case HORSE_RACE_RUNNER_4: UpdateIndexedResourceHandle(&core->boost_overlay_4.resource); break;
                 }
     }
     for (index = 3; index >= 0; --index)
@@ -1544,10 +1552,10 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             HorseRaceSpriteState * overlay = nullptr;
             switch (index)
             {
-            case 0: sprite = &core->runner_effect_1; overlay = &core->boost_overlay_1; break;
-            case 1: sprite = &core->runner_effect_2; overlay = &core->boost_overlay_2; break;
-            case 2: sprite = &core->runner_effect_3; overlay = &core->boost_overlay_3; break;
-            case 3: sprite = &core->runner_effect_4; overlay = &core->boost_overlay_4; break;
+            case HORSE_RACE_RUNNER_1: sprite = &core->runner_effect_1; overlay = &core->boost_overlay_1; break;
+            case HORSE_RACE_RUNNER_2: sprite = &core->runner_effect_2; overlay = &core->boost_overlay_2; break;
+            case HORSE_RACE_RUNNER_3: sprite = &core->runner_effect_3; overlay = &core->boost_overlay_3; break;
+            case HORSE_RACE_RUNNER_4: sprite = &core->runner_effect_4; overlay = &core->boost_overlay_4; break;
             default: break;
             }
             group = sprite->resource.GetGroupData();
@@ -1578,15 +1586,15 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         }
         switch (index)
         {
-        case 0: sprite = &core->runner_sprite_1; break;
-        case 1: sprite = &core->runner_sprite_2; break;
-        case 2:
+        case HORSE_RACE_RUNNER_1: sprite = &core->runner_sprite_1; break;
+        case HORSE_RACE_RUNNER_2: sprite = &core->runner_sprite_2; break;
+        case HORSE_RACE_RUNNER_3:
             if (!core->player_competes_this_round)
                 sprite = &core->runner_sprite_3;
             else
                 sprite = &core->player_runner_sprite;
             break;
-        case 3: sprite = &core->runner_sprite_4; break;
+        case HORSE_RACE_RUNNER_4: sprite = &core->runner_sprite_4; break;
         default: break;
         }
         group = sprite->resource.GetGroupData();
@@ -1772,17 +1780,17 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
         case HORSE_RACE_BOOST_START:
             switch (entry)
             {
-            case 0:
+            case HORSE_RACE_RUNNER_1:
                 core->runner_sprite_1.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 core->runner_effect_1.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 ResolveIndexedResourceHandle(&core->boost_overlay_1.resource, 0);
                 break;
-            case 1:
+            case HORSE_RACE_RUNNER_2:
                 core->runner_sprite_2.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 core->runner_effect_2.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 ResolveIndexedResourceHandle(&core->boost_overlay_2.resource, 0);
                 break;
-            case 2:
+            case HORSE_RACE_RUNNER_3:
                 if (!core->player_competes_this_round)
                     core->runner_sprite_3.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 else
@@ -1790,7 +1798,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                 core->runner_effect_3.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 ResolveIndexedResourceHandle(&core->boost_overlay_3.resource, 0);
                 break;
-            case 3:
+            case HORSE_RACE_RUNNER_4:
                 core->runner_sprite_4.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 core->runner_effect_4.resource.SetPlaybackStep(HORSE_RACE_BOOST_ANIMATION_STEP);
                 ResolveIndexedResourceHandle(&core->boost_overlay_4.resource, 0);
@@ -1831,22 +1839,22 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                 current->timer = 12;
                 switch (entry)
                 {
-                case 0:
+                case HORSE_RACE_RUNNER_1:
                     core->runner_sprite_1.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     core->runner_effect_1.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     break;
-                case 1:
+                case HORSE_RACE_RUNNER_2:
                     core->runner_sprite_2.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     core->runner_effect_2.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     break;
-                case 2:
+                case HORSE_RACE_RUNNER_3:
                     if (!core->player_competes_this_round)
                         core->runner_sprite_3.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     else
                         core->player_runner_sprite.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     core->runner_effect_3.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     break;
-                case 3:
+                case HORSE_RACE_RUNNER_4:
                     core->runner_sprite_4.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     core->runner_effect_4.resource.SetPlaybackStep(ANIMATION_STEP_NORMAL);
                     break;
@@ -1895,15 +1903,15 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                     i32 animation;
                     switch (index)
                     {
-                    case 0:
+                    case HORSE_RACE_RUNNER_1:
                         sprite = &core->runner_sprite_1;
                         animation = ANIMATION_HORSE_RACE_RUNNER_1_WIN;
                         break;
-                    case 1:
+                    case HORSE_RACE_RUNNER_2:
                         sprite = &core->runner_sprite_2;
                         animation = ANIMATION_HORSE_RACE_RUNNER_2_WIN;
                         break;
-                    case 2:
+                    case HORSE_RACE_RUNNER_3:
                         if (!core->player_competes_this_round)
                         {
                             sprite = &core->runner_sprite_3;
@@ -1915,7 +1923,7 @@ extern "C" i32 UpdateHorseRaceRunners(HorseRaceCore * core)
                             animation = ANIMATION_HORSE_RACE_PLAYER_WIN;
                         }
                         break;
-                    case 3:
+                    case HORSE_RACE_RUNNER_4:
                         sprite = &core->runner_sprite_4;
                         animation = ANIMATION_HORSE_RACE_RUNNER_4_WIN;
                         break;

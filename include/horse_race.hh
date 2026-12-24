@@ -12,16 +12,25 @@
 #include "ui_state.hh"
 struct Animal;
 struct Horse;
-// The race generator, name renderer and race updater share these native tables.
-struct AnimalFestivalRandomRangePair
-{
-    u32 first_minimum;
-    u32 first_maximum;
-    u32 second_minimum;
-    u32 second_maximum;
+
+// The first four ranges are indexed by runner. Player races can override them by year.
+enum HorseRaceStatRangeIndex {
+    HORSE_RACE_RANGE_YEAR_2 = HORSE_RACE_RUNNER_COUNT,
+    HORSE_RACE_RANGE_YEAR_4,
+    HORSE_RACE_RANGE_OTHER_YEARS,
+    HORSE_RACE_RANGE_COUNT,
 };
 
-extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[];
+// Each limit is exclusive.
+struct HorseRaceStatRange
+{
+    u32 adequacy_minimum;
+    u32 adequacy_limit;
+    u32 affection_minimum;
+    u32 affection_limit;
+};
+
+extern HorseRaceStatRange const gHorseRaceStatRanges[HORSE_RACE_RANGE_COUNT];
 
 enum
 {
