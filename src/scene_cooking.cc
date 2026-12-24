@@ -615,12 +615,12 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
 #elif defined(REGION_US)
                         char const * description = gText_Cooking_Recipe_StorageHeader.selection_names[selection + 1];
 #endif
-                        ClearUiStateLowFlags(core->ui, UI_SOUND_TEXT);
+                        DisableUiWindowSounds(core->ui, UI_SOUND_TEXT);
                         SetUiWindowTextAtSpeedWithVariables(&core->ui,
                             description, 0, nullptr);
                     } else {
                         char const * prompt = gText_Cooking_SeasoningSet;
-                        ClearUiStateLowFlags(core->ui, UI_SOUND_TEXT);
+                        DisableUiWindowSounds(core->ui, UI_SOUND_TEXT);
                         SetUiWindowTextAtSpeedWithVariables(&core->ui,
                             prompt, 0, nullptr);
                     }
@@ -709,7 +709,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
         }
         case COOKING_UTENSIL_SHOW_CONFIRMATION: {
             char const * prompt = gText_Cooking_CompleteUtensilSelection;
-            ClearUiStateLowFlags(core->ui, UI_SOUND_TEXT);
+            DisableUiWindowSounds(core->ui, UI_SOUND_TEXT);
             SetUiWindowTextAtSpeedWithVariables(&core->ui,
                 prompt, 0, nullptr);
             state = COOKING_UTENSIL_WAIT_FOR_CONFIRMATION;
@@ -930,7 +930,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                     if (text == nullptr)
                         goto clear_description;
 
-                    ClearUiStateLowFlags(core->ui, UI_SOUND_TEXT);
+                    DisableUiWindowSounds(core->ui, UI_SOUND_TEXT);
                     SetUiWindowTextAtSpeedWithVariables(&core->ui, text, 0, nullptr);
                 } else {
 clear_description:
@@ -1700,28 +1700,28 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
             case COOKING_DIALOGUE_FAILURE: {
                 char const * text = gText_Cooking_ResultFailure;
                 UiStateOwner & ui = core->ui;
-                SetUiStateLowFlags(ui, UI_SOUND_TEXT);
+                EnableUiWindowSounds(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
             case COOKING_DIALOGUE_NEW_RECIPE: {
                 char const * text = gText_Cooking_ResultSuccessNewRecipe;
                 UiStateOwner & ui = core->ui;
-                SetUiStateLowFlags(ui, UI_SOUND_TEXT);
+                EnableUiWindowSounds(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
             case COOKING_DIALOGUE_SUCCESS: {
                 char const * text = gText_Cooking_ResultSuccess;
                 UiStateOwner & ui = core->ui;
-                SetUiStateLowFlags(ui, UI_SOUND_TEXT);
+                EnableUiWindowSounds(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
             case COOKING_DIALOGUE_SUCCESS_BEFORE_COMPARISON: {
                 char const * text = gText_Cooking_ResultSuccess;
                 UiStateOwner & ui = core->ui;
-                SetUiStateLowFlags(ui, UI_SOUND_TEXT);
+                EnableUiWindowSounds(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 core->dialogue_phase = COOKING_DIALOGUE_SHOW;
                 core->dialogue_id = COOKING_DIALOGUE_COMPARISON;
@@ -1730,7 +1730,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
             case COOKING_DIALOGUE_COMPARISON: {
                 char const * text = gText_Cooking_ResultComparison;
                 UiStateOwner & ui = core->ui;
-                SetUiStateLowFlags(ui, UI_SOUND_TEXT);
+                EnableUiWindowSounds(ui, UI_SOUND_TEXT);
                 SetUiWindowTextWithVariables(&core->ui, text, &core->text_variables);
                 break;
             }
@@ -1755,7 +1755,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
             case COOKING_DIALOGUE_INGREDIENTS_REQUIRED: {
                 char const * text = gText_Cooking_Recipe_IngredientsRequired;
                 UiStateOwner & ui = core->ui;
-                ClearUiStateLowFlags(ui, UI_SOUND_TEXT);
+                DisableUiWindowSounds(ui, UI_SOUND_TEXT);
                 SetUiWindowTextAtSpeedWithVariables(&core->ui,
                     text, 0, nullptr);
                 break;

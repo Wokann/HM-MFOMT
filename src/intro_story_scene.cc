@@ -18,7 +18,7 @@ IntroStorySceneCore::IntroStorySceneCore(GameStateSaveImage * saved)
       ui_state(new UiStateOwner(0, 31, 15, talk_window_mode, ObjTileCollection(), ObjPaletteCollection())),
       music_player_1(1), music_player_0(0), music_player_2(2)
 {
-    ClearUiStateLowFlags(*ui_state.Get(), UI_SOUND_OPEN | UI_SOUND_BIT_1 | UI_SOUND_WAIT);
+    DisableUiWindowSounds(*ui_state.Get(), UI_SOUND_OPEN | UI_SOUND_UNUSED | UI_SOUND_WAIT);
     scene_step = STORY_SCENE_FAMILY_TRIP;
     transition_phase = STORY_TRANSITION_IDLE;
     dialogue_state = STORY_DIALOGUE_FINISHED;

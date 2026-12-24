@@ -76,7 +76,7 @@ struct UiWindowSoundFlags
 {
     unsigned enabled : 6;
     unsigned : 2;
-    UiWindowSoundFlags() : enabled(0x3F) {}
+    UiWindowSoundFlags() : enabled(UI_SOUND_DEFAULT_MASK) {}
 };
 
 struct UiStatePayload
@@ -1170,7 +1170,7 @@ void UiStateOwner::HideHeartIndicator() const
     value->HideHeartIndicator();
 }
 
-EC u32 ClearUiStateLowFlags(UiStateOwner const & object, u32 const flag_mask)
+EC u32 DisableUiWindowSounds(UiStateOwner const & object, u32 const flag_mask)
 {
     UiStatePayload * const data = object.value;
     u32 const old_flags = data->sound_flags.enabled;
@@ -1178,7 +1178,7 @@ EC u32 ClearUiStateLowFlags(UiStateOwner const & object, u32 const flag_mask)
     return old_flags;
 }
 
-EC u32 SetUiStateLowFlags(UiStateOwner const & object, u32 const flag_mask)
+EC u32 EnableUiWindowSounds(UiStateOwner const & object, u32 const flag_mask)
 {
     UiStatePayload * const data = object.value;
     u32 const old_flags = data->sound_flags.enabled;

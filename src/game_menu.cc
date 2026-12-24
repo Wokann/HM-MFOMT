@@ -475,10 +475,10 @@ void InitializeItemSelectionMenuDisplay(GameSceneMenuCorePrefix * self)
 
     UiStateOwner & ui = self->ui;
 
-    ClearUiStateLowFlags(ui, UI_SOUND_OPEN);
-    ClearUiStateLowFlags(ui, UI_SOUND_BIT_1);
-    ClearUiStateLowFlags(ui, UI_SOUND_TEXT);
-    ClearUiStateLowFlags(ui, UI_SOUND_WAIT);
+    DisableUiWindowSounds(ui, UI_SOUND_OPEN);
+    DisableUiWindowSounds(ui, UI_SOUND_UNUSED);
+    DisableUiWindowSounds(ui, UI_SOUND_TEXT);
+    DisableUiWindowSounds(ui, UI_SOUND_WAIT);
 }
 
 void GameSceneMenuSelectionCore::Update()

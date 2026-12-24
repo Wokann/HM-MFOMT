@@ -93,16 +93,18 @@ struct UiStateOwner;
 enum UiWindowSound
 {
     UI_SOUND_OPEN = 1 << 0,
-    UI_SOUND_BIT_1 = 1 << 1, // Toggled by menus without a corresponding sound check.
+    UI_SOUND_UNUSED = 1 << 1, // Toggled by menus without a corresponding sound check.
     UI_SOUND_TEXT = 1 << 2,
     UI_SOUND_WAIT = 1 << 3,
     UI_SOUND_MOVE_CHOICE = 1 << 4,
     UI_SOUND_CONFIRM_CHOICE = 1 << 5,
+    UI_SOUND_DEFAULT_MASK = UI_SOUND_OPEN | UI_SOUND_UNUSED | UI_SOUND_TEXT | UI_SOUND_WAIT
+        | UI_SOUND_MOVE_CHOICE | UI_SOUND_CONFIRM_CHOICE,
 };
 
 EXTERN_C
-u32 ClearUiStateLowFlags(UiStateOwner const &, u32 flag_mask);
-u32 SetUiStateLowFlags(UiStateOwner const &, u32 flag_mask);
+u32 DisableUiWindowSounds(UiStateOwner const &, u32 flag_mask);
+u32 EnableUiWindowSounds(UiStateOwner const &, u32 flag_mask);
 EXTERN_C_END
 
 struct UiStatePayload;

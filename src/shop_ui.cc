@@ -5,12 +5,12 @@ void SetShopMessageText(ShopScreenCore * core, char const * text)
 {
     UiStateOwner & ui = core->dialog;
 
-    SetUiStateLowFlags(ui, UI_SOUND_TEXT);
-    SetUiStateLowFlags(ui, UI_SOUND_WAIT);
-    SetUiStateLowFlags(ui, UI_SOUND_OPEN);
-    SetUiStateLowFlags(ui, UI_SOUND_BIT_1);
-    SetUiStateLowFlags(ui, UI_SOUND_MOVE_CHOICE);
-    SetUiStateLowFlags(ui, UI_SOUND_CONFIRM_CHOICE);
+    EnableUiWindowSounds(ui, UI_SOUND_TEXT);
+    EnableUiWindowSounds(ui, UI_SOUND_WAIT);
+    EnableUiWindowSounds(ui, UI_SOUND_OPEN);
+    EnableUiWindowSounds(ui, UI_SOUND_UNUSED);
+    EnableUiWindowSounds(ui, UI_SOUND_MOVE_CHOICE);
+    EnableUiWindowSounds(ui, UI_SOUND_CONFIRM_CHOICE);
 
     SetUiWindowText(&ui, text);
 }
@@ -18,12 +18,12 @@ void SetShopMessageText(ShopScreenCore * core, char const * text)
 void SetShopDescriptionText(ShopScreenCore * core, char const * text)
 {
     UiStateOwner & ui = core->dialog;
-    ClearUiStateLowFlags(ui, UI_SOUND_TEXT);
-    ClearUiStateLowFlags(ui, UI_SOUND_WAIT);
-    ClearUiStateLowFlags(ui, UI_SOUND_OPEN);
-    ClearUiStateLowFlags(ui, UI_SOUND_BIT_1);
-    ClearUiStateLowFlags(ui, UI_SOUND_MOVE_CHOICE);
-    ClearUiStateLowFlags(ui, UI_SOUND_CONFIRM_CHOICE);
+    DisableUiWindowSounds(ui, UI_SOUND_TEXT);
+    DisableUiWindowSounds(ui, UI_SOUND_WAIT);
+    DisableUiWindowSounds(ui, UI_SOUND_OPEN);
+    DisableUiWindowSounds(ui, UI_SOUND_UNUSED);
+    DisableUiWindowSounds(ui, UI_SOUND_MOVE_CHOICE);
+    DisableUiWindowSounds(ui, UI_SOUND_CONFIRM_CHOICE);
     SetUiWindowTextAtSpeedWithVariables(&ui,
         text, 0, nullptr);
 }
