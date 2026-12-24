@@ -23,7 +23,7 @@ i32 DrawCharacterGlyphTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
 {
     FontGlyphTiles glyph;
     u32 glyph_width = DrawCharacterGlyph(&glyph, character);
-    if (glyph_width - 1 <= 1)
+    if (glyph_width >= FONT_GLYPH_SINGLE_WIDTH && glyph_width <= FONT_GLYPH_DOUBLE_WIDTH)
     {
         u32 const &column = static_cast<u32>(x) >> 3;
         u32 row = static_cast<u32>(y) >> 3;
@@ -46,7 +46,7 @@ i32 DrawCharacterGlyphTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
                 if (lower)
                     CopyFontTile(tiles + (width * (row + 1) + column) * TILE_SIZE_4BPP,
                         glyph + 2 * FONT_TILE_ROWS);
-                if (right && glyph_width > 1)
+                if (right && glyph_width > FONT_GLYPH_SINGLE_WIDTH)
                 {
                     CopyFontTile(first + TILE_SIZE_4BPP, glyph + FONT_TILE_ROWS);
                     if (lower)
@@ -59,7 +59,7 @@ i32 DrawCharacterGlyphTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
         }
         return glyph_width;
     }
-    return 0;
+    return FONT_GLYPH_NO_ADVANCE;
 }
 
 static inline u32 ExpandFontColor(u32 color)
@@ -93,7 +93,7 @@ i32 DrawCharacterGlyphTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
 {
     FontGlyphTiles glyph;
     u32 glyph_width = DrawCharacterGlyph(&glyph, character);
-    if (glyph_width - 1 <= 1)
+    if (glyph_width >= FONT_GLYPH_SINGLE_WIDTH && glyph_width <= FONT_GLYPH_DOUBLE_WIDTH)
     {
         u32 column = static_cast<u32>(x) >> 3;
         u32 row = static_cast<u32>(y) >> 3;
@@ -115,7 +115,7 @@ i32 DrawCharacterGlyphTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
                     RecolorFontTile(reinterpret_cast<uptr>(buffer),
                         (column + width * (row + 1)) * TILE_SIZE_4BPP, glyph + 2 * FONT_TILE_ROWS,
                         background, foreground);
-                if (right && glyph_width > 1)
+                if (right && glyph_width > FONT_GLYPH_SINGLE_WIDTH)
                 {
                     uptr const buffer_address = reinterpret_cast<uptr>(buffer);
                     uptr top_left = width * row + column;
@@ -136,7 +136,7 @@ i32 DrawCharacterGlyphTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
         }
         return glyph_width;
     }
-    return 0;
+    return FONT_GLYPH_NO_ADVANCE;
 }
 
 // Fill every tile in a packed two-dimensional 4bpp buffer with one palette
@@ -220,15 +220,15 @@ void DrawStringTo2DGfxBuffer(u32 size, void *buffer, i32 x, i32 y,
         glyph_width = DrawCharacterGlyphTo2DGfxBuffer(size, buffer, x, y,
             character);
         switch (glyph_width) {
-        case 1:
+        case FONT_GLYPH_SINGLE_WIDTH:
             character = 0;
-            x += 8;
+            x += FONT_TILE_WIDTH;
             break;
-        case 0:
+        case FONT_GLYPH_NO_ADVANCE:
             break;
-        case 2:
+        case FONT_GLYPH_DOUBLE_WIDTH:
             character = 0;
-            x += 16;
+            x += 2 * FONT_TILE_WIDTH;
             break;
         default:
             return;
@@ -257,15 +257,15 @@ void DrawStringTo2DGfxBufferExt(u32 size, void *buffer, i32 x, i32 y,
         glyph_width = DrawCharacterGlyphTo2DGfxBufferExt(size, buffer, x, y,
             character, background, foreground);
         switch (glyph_width) {
-        case 1:
+        case FONT_GLYPH_SINGLE_WIDTH:
             character = 0;
-            x += 8;
+            x += FONT_TILE_WIDTH;
             break;
-        case 0:
+        case FONT_GLYPH_NO_ADVANCE:
             break;
-        case 2:
+        case FONT_GLYPH_DOUBLE_WIDTH:
             character = 0;
-            x += 16;
+            x += 2 * FONT_TILE_WIDTH;
             break;
         default:
             return;

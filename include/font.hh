@@ -9,12 +9,20 @@ extern "C" {
 
 enum {
     FONT_TILE_ROWS = 8,
+    FONT_TILE_WIDTH = 8,
     FONT_GLYPH_ROWS = 12,
     FONT_GLYPH_TOP_MARGIN = 2,
     FONT_SINGLE_BYTE_INDEX_COUNT = 256,
     // Lead bytes 81-9F and E0-EA, with trail slots 40-FC including 7F.
     FONT_SHIFT_JIS_INDEX_COUNT = 42 * 189,
     FONT_SPECIAL_GLYPH_COUNT = 14,
+};
+
+// Horizontal advance in tiles. Zero also covers an incomplete character.
+enum FontGlyphWidth {
+    FONT_GLYPH_NO_ADVANCE = 0,
+    FONT_GLYPH_SINGLE_WIDTH = 1,
+    FONT_GLYPH_DOUBLE_WIDTH = 2,
 };
 
 // The single-byte overrides occupy kana codes in the Japanese character set.
