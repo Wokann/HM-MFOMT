@@ -29,14 +29,10 @@ enum { MENU_MAX_DIGIT_WIDTH = 2 };
 #define FormatMenuDecimal FormatSignedDecimal
 #endif
 
-// These native objects physically precede the layout-position table.  The
-// full-width decimal formatter FormatFullWidthDecimal reads two encoded bytes from
-// each three-byte digit row, or from the space/hyphen strings.  Its checked
-// ASCII index uses (DigitRows - '0' * 3) + character * 3; the terminator is
-// not copied.  Existing names still describe the verified physical layout.
-extern char const gUnk_PreUiTextLayoutDigitRows[10][3];
-extern char const gUnk_PreUiTextLayoutFullWidthSpace[];
-extern char const gUnk_PreUiTextLayoutFullWidthHyphen[];
+// FormatFullWidthDecimal copies the two encoded bytes without the terminator.
+extern char const gText_Decimal_FullWidthDigits[10][3];
+extern char const gText_Decimal_FullWidthSpace[];
+extern char const gText_Decimal_FullWidthHyphen[];
 
 
 #endif // DECIMAL_TEXT_HH

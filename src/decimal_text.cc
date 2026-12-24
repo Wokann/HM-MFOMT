@@ -46,11 +46,11 @@ void FormatFullWidthDecimal(i32 value, char * output, u32 width)
     while ((character = *cursor) != '\0') {
         char const * glyph;
         if ((u8)(character - '0') <= 9)
-            glyph = gUnk_PreUiTextLayoutDigitRows[character - '0'];
+            glyph = gText_Decimal_FullWidthDigits[character - '0'];
         else if (character == ' ')
-            glyph = gUnk_PreUiTextLayoutFullWidthSpace;
+            glyph = gText_Decimal_FullWidthSpace;
         else if (character == '-')
-            glyph = gUnk_PreUiTextLayoutFullWidthHyphen;
+            glyph = gText_Decimal_FullWidthHyphen;
         else
             break;
         output[0] = glyph[0];
