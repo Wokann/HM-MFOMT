@@ -18,18 +18,14 @@ StaffCreditsCore::StaffCreditsCore()
       music_player_0(0), music_player_1(1)
 {
     text_buffer.Clear();
-#if defined(LANGUAGE_JP)
-    picture_scroll_y = static_cast<u16>(-112);
-#elif defined(LANGUAGE_US)
-    picture_scroll_y = 256;
-#endif
+    picture_scroll_y = static_cast<u16>(CREDITS_PICTURE_START_Y);
     text_scroll_y = 0;
     previous_text_row_y = 0;
     text_row_index = 0;
     phase_counter = 0;
     picture_scroll_q16 = 0;
     has_more_credit_rows = true;
-    phase = 0;
+    phase = CREDITS_RESET_SCROLL;
     lines = gStaffCreditsLines;
 }
 
@@ -58,62 +54,54 @@ SceneTransitionOwner StaffCreditsCore::Run()
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&this->state);
         switch (phase) {
-        case 0:
+        case CREDITS_RESET_SCROLL:
             text_scroll_y = 0;
             previous_text_row_y = 0;
             phase_counter = text_scroll_y * 0x10000;
-            phase = 1;
+            phase = CREDITS_WAIT_FADE_IN;
             break;
-        case 1:
+        case CREDITS_WAIT_FADE_IN:
             if (!blend.IsQueued())
-                phase = 2;
+                phase = CREDITS_SCROLL_TEXT;
             break;
-        case 2:
+        case CREDITS_SCROLL_TEXT:
             previous_text_row_y = text_scroll_y & 0xFFF0;
-            phase_counter += 0x8000;
+            phase_counter += CREDITS_SCROLL_STEP_Q16;
             text_scroll_y = phase_counter >> 16;
             if (previous_text_row_y != (text_scroll_y & 0xFFF0))
                 DrawStaffCreditsText(this);
-#if defined(LANGUAGE_JP)
-            if (text_row_index > 148) {
-#elif defined(LANGUAGE_US)
-            if (text_row_index > 138) {
-#endif
+            if (text_row_index > CREDITS_TEXT_ONLY_LAST_ROW) {
                 picture_scroll_q16 = static_cast<u32>(picture_scroll_y) << 16;
-                phase = 3;
+                phase = CREDITS_SCROLL_PICTURE;
             }
             break;
-        case 3:
+        case CREDITS_SCROLL_PICTURE:
             previous_text_row_y = text_scroll_y & 0xFFF0;
-            phase_counter += 0x8000;
+            phase_counter += CREDITS_SCROLL_STEP_Q16;
             text_scroll_y = phase_counter >> 16;
             if (previous_text_row_y != (text_scroll_y & 0xFFF0))
                 DrawStaffCreditsText(this);
-            picture_scroll_q16 += 0x8000;
+            picture_scroll_q16 += CREDITS_SCROLL_STEP_Q16;
             picture_scroll_y = picture_scroll_q16 >> 16;
-#if defined(LANGUAGE_JP)
-            if (picture_scroll_y == 0) {
-#elif defined(LANGUAGE_US)
-            if (picture_scroll_y == 512) {
-#endif
-                phase_counter = 300;
-                phase = 4;
+            if (picture_scroll_y == CREDITS_PICTURE_END_Y) {
+                phase_counter = CREDITS_PICTURE_HOLD_COUNT;
+                phase = CREDITS_HOLD_PICTURE;
             }
             break;
-        case 4:
+        case CREDITS_HOLD_PICTURE:
             if (--phase_counter < 0)
-                phase = 5;
+                phase = CREDITS_START_FADE_OUT;
             break;
-        case 5:
+        case CREDITS_START_FADE_OUT:
             {
                 HardwareBlendObject & fade = *blend.object;
                 i16 step = BLEND_STEP_NORMAL;
                 fade.blend.End(step, BLEND_MODE_LIGHTEN, 0);
             }
             GetHardwareCommandList(&this->state)->Append(blend.object);
-            phase = 6;
+            phase = CREDITS_WAIT_FADE_OUT;
             break;
-        case 6:
+        case CREDITS_WAIT_FADE_OUT:
             if (!blend.IsQueued())
                 finished = 1;
             break;
