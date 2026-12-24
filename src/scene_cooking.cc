@@ -764,7 +764,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
     HardwareDisplayRegisterValue display_value;
     GetHardwareDisplayState(&core->state)->SetBlendControl(display_value = BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&core->state)));
-    core->ingredient_page = 0;
+    core->ingredient_page = COOKING_RUCKSACK_PAGE;
     RefreshCookingIngredientPage(core);
     i32 column = 0;
     i32 row = 1;
@@ -791,12 +791,12 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                 bool shoulder = HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&core->state), L_BUTTON)
                     || HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&core->state), R_BUTTON);
                 if (shoulder) {
-                    column = column > 3 ? 0 : 4;
+                    column = column >= MENU_GRID_COLUMNS ? 0 : MENU_GRID_COLUMNS;
                     row = 1;
                     core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_RIGHT)) {
                     i32 next;
-                    if (column < 7) {
+                    if (column < COOKING_CURSOR_COLUMNS - 1) {
                         next = column;
                         ++next;
                     } else
@@ -810,45 +810,45 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                         next = column;
                         --next;
                     } else
-                        next = 7;
+                        next = COOKING_CURSOR_COLUMNS - 1;
                     column = next;
                     cached_column = column;
                     core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_DOWN)) {
                     ++row;
-                    if (row > 2) {
+                    if (row >= COOKING_CURSOR_ROWS) {
                         row = 0;
-                        if (column > 3) {
+                        if (column >= MENU_GRID_COLUMNS) {
                             // A non-wrapping step stores the page before the common assignment.
                             i32 next_page;
                             if (core->ingredient_page < COOKING_FRIDGE_PAGES) {
                                 next_page = core->ingredient_page + 1;
                                 core->ingredient_page = next_page;
                             } else {
-                                next_page = 0;
+                                next_page = COOKING_RUCKSACK_PAGE;
                             }
                             core->ingredient_page = next_page;
                             RefreshCookingIngredientPage(core);
-                            if (core->ingredient_page == 0) {
+                            if (core->ingredient_page == COOKING_RUCKSACK_PAGE) {
                                 cached_column = column;
-                                column = 4;
+                                column = MENU_GRID_COLUMNS;
                             }
                         }
-                    } else if (core->ingredient_page == 0 && row == 1) {
+                    } else if (core->ingredient_page == COOKING_RUCKSACK_PAGE && row == 1) {
                         i32 capacity = core->rucksack_capacity;
                         column = cached_column;
-                        if (capacity <= 3 && capacity <= cached_column - 4)
-                            column = capacity + 3;
+                        if (capacity < MENU_GRID_COLUMNS && capacity <= cached_column - MENU_GRID_COLUMNS)
+                            column = capacity + MENU_GRID_COLUMNS - 1;
                     }
                     core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u8>(GetHardwareRepeatedKeys(&core->state) & DPAD_UP)) {
                     --row;
                     if (row < 0) {
-                        row = 2;
-                        if (column > 3) {
+                        row = COOKING_CURSOR_ROWS - 1;
+                        if (column >= MENU_GRID_COLUMNS) {
                             // A non-wrapping step stores the page before the common assignment.
                             i32 next_page;
-                            if (core->ingredient_page != 0) {
+                            if (core->ingredient_page != COOKING_RUCKSACK_PAGE) {
                                 next_page = core->ingredient_page - 1;
                                 core->ingredient_page = next_page;
                             } else {
@@ -856,26 +856,26 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                             }
                             core->ingredient_page = next_page;
                             RefreshCookingIngredientPage(core);
-                            if (core->ingredient_page == 0) {
+                            if (core->ingredient_page == COOKING_RUCKSACK_PAGE) {
                                 i32 capacity = core->rucksack_capacity;
                                 column = cached_column;
-                                if (capacity <= 3 && capacity <= cached_column - 4)
-                                    column = capacity + 3;
+                                if (capacity < MENU_GRID_COLUMNS && capacity <= cached_column - MENU_GRID_COLUMNS)
+                                    column = capacity + MENU_GRID_COLUMNS - 1;
                             } else {
                                 column = cached_column;
                             }
                         }
-                    } else if (column > 3 && core->ingredient_page == 0 && row == 0) {
+                    } else if (column >= MENU_GRID_COLUMNS && core->ingredient_page == COOKING_RUCKSACK_PAGE && row == 0) {
                         cached_column = column;
-                        column = 4;
+                        column = MENU_GRID_COLUMNS;
                     }
                     core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 }
-                if ((core->selectable_rows[row] >> (7 - column)) & 1)
+                if ((core->selectable_columns_by_row[row] >> (COOKING_CURSOR_COLUMNS - 1 - column)) & 1)
                     selectable = true;
             } while (!selectable);
 
-            i32 grid = row != 0 ? (row - 1) * 4 + (column & 3) + 1 : 0;
+            i32 grid = row != 0 ? (row - 1) * MENU_GRID_COLUMNS + (column & (MENU_GRID_COLUMNS - 1)) + 1 : 0;
             core->cursor_x = 120 * ((column & 4) >> 2) + gMenuGridPositions[grid].x;
             core->cursor_y = gMenuGridPositions[grid].y;
             i32 selection = core->ingredient_page * COOKING_STORAGE_PAGE_SIZE + row * 3 + column;
@@ -884,7 +884,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
                 char const * text;
                 if (row != 0) {
                     RucksackItem item;
-                    if (column > 3)
+                    if (column >= MENU_GRID_COLUMNS)
                         ReadCookingIngredient(core, item, core->ingredient_page, grid - 1);
                     else
                         item = core->ingredients[grid - 1];
@@ -940,8 +940,8 @@ clear_description:
 
             if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & A_BUTTON) {
                 if (row != 0) {
-                    i32 slot = (row - 1) * 4 + (column & 3);
-                    if (column > 3) {
+                    i32 slot = (row - 1) * MENU_GRID_COLUMNS + (column & (MENU_GRID_COLUMNS - 1));
+                    if (column >= MENU_GRID_COLUMNS) {
                         RucksackItem item;
                         ReadCookingIngredient(core, item, core->ingredient_page, slot);
                         if (((core->ingredient_slot_masks[core->ingredient_page] >> slot) & 1) == 0) {
@@ -1064,7 +1064,7 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
 {
     i32 count = COOKING_STORAGE_PAGE_SIZE;
     RucksackItem item;
-    if (core->ingredient_page == 0)
+    if (core->ingredient_page == COOKING_RUCKSACK_PAGE)
         count = core->rucksack_capacity;
     for (i32 index = 0; index < count; ++index) {
         u8 quantity = ReadCookingIngredient(core, item, core->ingredient_page, index);
@@ -1090,10 +1090,10 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
         } while (++index < COOKING_STORAGE_PAGE_SIZE);
     }
 
-    u32 capacity = core->ingredient_page == 0
+    u32 capacity = core->ingredient_page == COOKING_RUCKSACK_PAGE
         ? static_cast<u16>(core->rucksack_capacity) : COOKING_STORAGE_PAGE_SIZE;
     i32 slots = capacity;
-    u16 header_tile = core->ingredient_page == 0
+    u16 header_tile = core->ingredient_page == COOKING_RUCKSACK_PAGE
         ? COOKING_INGREDIENT_SLOT_TILE : COOKING_INGREDIENT_BACKGROUND_TILE;
     // Menu selection zero is the header; cell selections are numbered 1..8.
     for (i32 selection = 0; selection < slots;) {
@@ -1133,17 +1133,17 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
     core->page_glyphs[0] = core->ingredient_page;
     core->page_glyphs[1] = COOKING_PAGE_SEPARATOR_GLYPH;
     core->page_glyphs[2] = COOKING_FRIDGE_PAGES;
-    core->selectable_rows[0] = 0;
-    core->selectable_rows[1] = 0xFF;
-    core->selectable_rows[2] = 0xFF;
-    if (core->ingredient_page == 0) {
-        core->selectable_rows[0] = 8;
+    core->selectable_columns_by_row[0] = 0;
+    core->selectable_columns_by_row[1] = COOKING_CURSOR_BOTH_PANELS;
+    core->selectable_columns_by_row[2] = COOKING_CURSOR_BOTH_PANELS;
+    if (core->ingredient_page == COOKING_RUCKSACK_PAGE) {
+        core->selectable_columns_by_row[0] = COOKING_CURSOR_HELD_ITEM;
         switch (core->rucksack_capacity) {
-        case 2:
-            core->selectable_rows[1] = 0xFC;
-            // Fall through to disable the second row as well.
-        case 4:
-            core->selectable_rows[2] = 0xF0;
+        case Rucksack::SMALL_CAPACITY:
+            core->selectable_columns_by_row[1] = COOKING_CURSOR_SMALL_BAG;
+            // Both smaller bags leave the lower right row empty.
+        case Rucksack::MEDIUM_CAPACITY:
+            core->selectable_columns_by_row[2] = COOKING_CURSOR_LEFT_ONLY;
         }
     }
 }
@@ -1151,7 +1151,7 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
 extern "C" u8 ReadCookingIngredient(CookingSceneCore * core, RucksackItem & output, i32 page, i32 slot)
 {
     u8 quantity = 0;
-    if (page == 0) {
+    if (page == COOKING_RUCKSACK_PAGE) {
         if (slot < static_cast<i32>(core->rucksack_capacity)) {
             output = core->image->farmer.rucksack.GetItemAt(slot);
             quantity = 1;
@@ -1191,7 +1191,7 @@ extern "C" i16 SelectMatchingCookingIngredients(CookingSceneCore * core, Rucksac
             else
                 id = item.GetArticle().GetId();
             if (id == item_id) {
-                core->ingredient_slot_masks[0] |= 1 << slot;
+                core->ingredient_slot_masks[COOKING_RUCKSACK_PAGE] |= 1 << slot;
                 first = first == -1 ? slot : first;
             }
         }
@@ -1229,7 +1229,7 @@ extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore * core, Ruck
             else
                 id = item.GetArticle().GetId();
             if (id == item_id)
-                core->ingredient_slot_masks[0] &= ~(1 << slot);
+                core->ingredient_slot_masks[COOKING_RUCKSACK_PAGE] &= ~(1 << slot);
         }
     }
     if (kind == RucksackItem::KIND_FOOD) {

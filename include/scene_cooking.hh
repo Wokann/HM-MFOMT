@@ -13,6 +13,7 @@
 #include "obj_tile_pool.hh"
 #include "ui_state.hh"
 #include "ui_text_rows.hh"
+
 struct CookingSceneCore;
 
 #pragma interface "scene_cooking.hh"
@@ -73,10 +74,21 @@ enum {
     COOKING_SEASONING_SPRITES_PER_ROW = CookingSeasoningNameRow::TileCount / CookingSeasoningSprite::TileCount,
     COOKING_INGREDIENT_SLOT_TILE = 0x101C,
     COOKING_INGREDIENT_BACKGROUND_TILE = 3,
-    COOKING_STORAGE_PAGE_SIZE = 8,
+    COOKING_RUCKSACK_PAGE = 0,
+    COOKING_STORAGE_PAGE_SIZE = MENU_GRID_CELLS_PER_PANEL,
     COOKING_FRIDGE_PAGES = Fridge::CAPACITY / COOKING_STORAGE_PAGE_SIZE,
     COOKING_STORAGE_PAGES = 1 + COOKING_FRIDGE_PAGES,
     COOKING_STORAGE_SLOTS = COOKING_STORAGE_PAGES * COOKING_STORAGE_PAGE_SIZE,
+};
+
+// The cursor scans both panels from bit 7 (left) to bit 0 (right).
+enum {
+    COOKING_CURSOR_COLUMNS = MENU_GRID_COLUMNS * 2,
+    COOKING_CURSOR_ROWS = 3,
+    COOKING_CURSOR_HELD_ITEM = 0x08,
+    COOKING_CURSOR_LEFT_ONLY = 0xF0,
+    COOKING_CURSOR_SMALL_BAG = 0xFC,
+    COOKING_CURSOR_BOTH_PANELS = 0xFF,
 };
 
 enum CookingScenePhase {
@@ -257,7 +269,7 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     // the internal types; this is not ROM padding or freely reusable space.
     u8 ingredient_unknown_after_page[15];
     u32 rucksack_capacity;
-    u8 selectable_rows[3];
+    u8 selectable_columns_by_row[COOKING_CURSOR_ROWS];
     // One bit per slot: rucksack page 0 and refrigerator pages 1..8.
     u8 ingredient_slot_masks[COOKING_STORAGE_PAGES];
     RucksackItem ingredients[COOKING_INGREDIENT_SLOTS];
