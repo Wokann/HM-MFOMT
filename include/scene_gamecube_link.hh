@@ -267,6 +267,14 @@ struct GameCubeLinkUiScene : AScene {
 };
 
 struct JoyBusLinkProtocol : LinkBlockProtocol {
+    enum ResponseMode {
+        USE_PARTNER_RESPONSES,
+        REJECT_RECORD,
+        CONFIRM_PARTNER_CHANGE,
+        REJECT_TRANSFER,
+        ACCEPT_TRANSFER,
+    };
+
     JoyBusLinkProtocol();
     virtual inline ~JoyBusLinkProtocol();
     virtual inline void ConfigureGameCodes(u32 local_code, u32 remote_code);
@@ -287,10 +295,10 @@ struct JoyBusLinkProtocol : LinkBlockProtocol {
     virtual inline bool DidPartnerAcceptTransfer();
     virtual u32 GetHeldKeys() = 0;
     virtual u32 GetPressedKeys() = 0;
-    inline void SetMode(u32 mode);
+    inline void SetResponseMode(u32 mode);
 
     JoyBusContext context;
-    bool mode_enabled;
+    bool override_partner_responses;
     bool record_accepted_override;
     bool confirm_partner_change_override;
     bool transfer_rejected_override;
@@ -411,30 +419,30 @@ inline JoyBusLinkProtocol::~JoyBusLinkProtocol()
     ResetJoyBusLinkRegisters();
 }
 
-inline void JoyBusLinkProtocol::SetMode(u32 mode)
+inline void JoyBusLinkProtocol::SetResponseMode(u32 mode)
 {
     switch (mode) {
-    case 0:
-        mode_enabled = false;
+    case USE_PARTNER_RESPONSES:
+        override_partner_responses = false;
         break;
-    case 1:
-        mode_enabled = true;
+    case REJECT_RECORD:
+        override_partner_responses = true;
         record_accepted_override = false;
         break;
-    case 2:
-        mode_enabled = true;
+    case CONFIRM_PARTNER_CHANGE:
+        override_partner_responses = true;
         record_accepted_override = true;
         confirm_partner_change_override = true;
         transfer_rejected_override = false;
         break;
-    case 3:
-        mode_enabled = true;
+    case REJECT_TRANSFER:
+        override_partner_responses = true;
         record_accepted_override = true;
         confirm_partner_change_override = false;
         transfer_rejected_override = true;
         break;
-    case 4:
-        mode_enabled = true;
+    case ACCEPT_TRANSFER:
+        override_partner_responses = true;
         record_accepted_override = true;
         confirm_partner_change_override = false;
         transfer_rejected_override = false;
@@ -466,7 +474,7 @@ inline void JoyBusLinkProtocol::CancelTransfer() { CancelJoyBusTransfer(); }
 
 inline bool JoyBusLinkProtocol::IsTransferComplete()
 {
-    if (mode_enabled && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
+    if (override_partner_responses && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
         || HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), L_BUTTON)))
         return true;
     return IsJoyBusIdle() != 0;
@@ -474,7 +482,7 @@ inline bool JoyBusLinkProtocol::IsTransferComplete()
 
 inline bool JoyBusLinkProtocol::WasTransferCanceled()
 {
-    if (mode_enabled && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
+    if (override_partner_responses && (HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), R_BUTTON)
         || HardwareKeySnapshot::ShoulderBits(GetPressedKeys(), L_BUTTON)))
         return false;
     if (GetJoyBusTransferResult() == JOY_BUS_RESULT_CANCELLED)
@@ -484,7 +492,7 @@ inline bool JoyBusLinkProtocol::WasTransferCanceled()
 
 inline bool JoyBusLinkProtocol::HasTransferError()
 {
-    if (mode_enabled) {
+    if (override_partner_responses) {
         if (HardwareKeySnapshot::ShoulderBits(GetHeldKeys(), R_BUTTON))
             return false;
         if (HardwareKeySnapshot::ShoulderBits(GetHeldKeys(), L_BUTTON))
@@ -509,7 +517,7 @@ inline bool JoyBusLinkProtocol::AcceptLocalRecordCheck()
 
 inline bool JoyBusLinkProtocol::DidPartnerAcceptRecord()
 {
-    if (mode_enabled)
+    if (override_partner_responses)
         return record_accepted_override;
     if (GetReceivedWord() == 0)
         return true;
@@ -518,7 +526,7 @@ inline bool JoyBusLinkProtocol::DidPartnerAcceptRecord()
 
 inline bool JoyBusLinkProtocol::NeedsPartnerChangeConfirmation()
 {
-    if (mode_enabled)
+    if (override_partner_responses)
         return confirm_partner_change_override;
     if (save_ids->last_partner_save_id != 0 && save_ids->last_partner_save_id != received_record[0])
         return true;
@@ -527,7 +535,7 @@ inline bool JoyBusLinkProtocol::NeedsPartnerChangeConfirmation()
 
 inline bool JoyBusLinkProtocol::DidPartnerAcceptTransfer()
 {
-    if (mode_enabled) {
+    if (override_partner_responses) {
         if (transfer_rejected_override)
             return false;
         return true;
