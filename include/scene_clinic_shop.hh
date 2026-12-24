@@ -3,24 +3,25 @@
 
 #include "scene.hh"
 #include "smart_ptr.hh"
-
-struct GameStateSaveImage;
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
+
+struct GameStateSaveImage;
 
 enum ClinicCatalogSlot {
     CLINIC_BODIGIZER,
     CLINIC_BODIGIZER_XL,
     CLINIC_TURBOJOLT,
     CLINIC_TURBOJOLT_XL,
+    CLINIC_CATALOG_COUNT,
 };
 
 enum ClinicShopPhase {
     CLINIC_BROWSE_MEDICINE,
     CLINIC_OFFER_MORE_MEDICINE,
-    CLINIC_DISMISS_NOTICE,
+    CLINIC_RETURN_TO_CATALOG,
     CLINIC_CHOOSE_MEDICINE_QUANTITY,
-    CLINIC_CONFIRM_EXIT,
+    CLINIC_CLOSE_SHOP,
 };
 
 enum {
@@ -60,7 +61,7 @@ struct ClinicCatalogEntry
     u32 price;
 };
 
-extern ClinicCatalogEntry const gClinicCatalog[];
+extern ClinicCatalogEntry const gClinicCatalog[CLINIC_CATALOG_COUNT];
 
 extern char const gText_Clinic_InventoryFull[];
 extern char const gText_Clinic_BlankLinePair[];

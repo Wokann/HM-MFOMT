@@ -18,7 +18,7 @@ ClinicShopSceneCore::ClinicShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image)
 {
     description[0] = '\0';
-    phase = 0;
+    phase = CLINIC_BROWSE_MEDICINE;
     has_purchased = false;
 }
 
@@ -171,7 +171,7 @@ void ClinicShopSceneCore::Run()
                     else
                         SetShopMessageText(this, gText_Clinic_NoPurchaseRestAdvice);
                     dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                    phase = CLINIC_CONFIRM_EXIT;
+                    phase = CLINIC_CLOSE_SHOP;
                 }
                 previous_selected_row = selected_row;
                 UpdateShopInputState(this, catalog.Size());
@@ -181,11 +181,11 @@ void ClinicShopSceneCore::Run()
                 if (dialog_state == UI_WINDOW_READY) {
                     SetShopMessageText(this, gText_Clinic_PurchaseMorePrompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                    phase = CLINIC_DISMISS_NOTICE;
+                    phase = CLINIC_RETURN_TO_CATALOG;
                 }
                 break;
 
-            case CLINIC_DISMISS_NOTICE:
+            case CLINIC_RETURN_TO_CATALOG:
                 if (dialog_state == UI_WINDOW_READY) {
                     HideUiWindowPortrait(&dialog);
                     phase = CLINIC_BROWSE_MEDICINE;
@@ -238,7 +238,7 @@ receipt:
                 }
                 break;
 
-            case CLINIC_CONFIRM_EXIT:
+            case CLINIC_CLOSE_SHOP:
                 if (dialog_state == UI_WINDOW_READY) {
                     if (!fade->IsLinked()) {
                         phase = CLINIC_BROWSE_MEDICINE;
@@ -270,7 +270,7 @@ SceneTransitionOwner ClinicShopScene::Run()
     return continuation;
 }
 
-ClinicCatalogEntry const gClinicCatalog[] = {
+ClinicCatalogEntry const gClinicCatalog[CLINIC_CATALOG_COUNT] = {
     { ITEM_FOOD_BODIGIZER   , 500 },
     { ITEM_FOOD_BODIGIZER_XL, 1000 },
     { ITEM_FOOD_TURBOJOLT   , 1000 },
