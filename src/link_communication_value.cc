@@ -1,21 +1,21 @@
 #include "link_communication_value.hh"
 
-void LinkCommunicationValue::Set(u8 first, u16 word)
+void LinkCommunicationValue::Set(u8 prefix_low, u16 payload)
 {
-    prefix.word = first;
-    value[0] = word;
-    value[1] = word >> 8;
+    prefix.word = prefix_low;
+    value[0] = payload;
+    value[1] = payload >> 8;
 }
 
-void LinkCommunicationValue::Set(u8 first, u8 second, u8 const * bytes)
+void LinkCommunicationValue::Set(u8 prefix_low, u8 prefix_high, u8 const * bytes)
 {
-    prefix.bytes[0] = first;
-    prefix.bytes[1] = second;
+    prefix.bytes[0] = prefix_low;
+    prefix.bytes[1] = prefix_high;
     value[0] = bytes[0];
     value[1] = bytes[1];
 }
 
-u8 LinkCommunicationValue::GetByte0() const
+u8 LinkCommunicationValue::GetPrefixLowByte() const
 {
     return prefix.bytes[0];
 }
@@ -25,7 +25,7 @@ u16 LinkCommunicationValue::GetValue() const
     return value[0] | (value[1] << 8);
 }
 
-u8 LinkCommunicationValue::GetByte1() const
+u8 LinkCommunicationValue::GetPrefixHighByte() const
 {
     return prefix.bytes[1];
 }

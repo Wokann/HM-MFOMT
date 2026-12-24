@@ -14,11 +14,11 @@ struct PACKED LinkCommunicationValue
     } prefix;
     u8 value[2];
 
-    void Set(u8 first, u16 word);
-    void Set(u8 first, u8 second, u8 const * bytes);
-    u8 GetByte0() const;
+    void Set(u8 prefix_low, u16 payload);
+    void Set(u8 prefix_low, u8 prefix_high, u8 const * bytes);
+    u8 GetPrefixLowByte() const;
     u16 GetValue() const;
-    u8 GetByte1() const;
+    u8 GetPrefixHighByte() const;
     void CopyValue(u8 * destination) const;
     u16 GetPrefix() const;
     bool HasValue(u8 const * bytes) const;
