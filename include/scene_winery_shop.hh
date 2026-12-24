@@ -4,10 +4,16 @@
 #include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
-
-struct GameStateSaveImage;
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
+
+struct GameStateSaveImage;
+
+enum WineryShopSlot {
+    WINERY_SHOP_SLOT_WINE,
+    WINERY_SHOP_SLOT_GRAPE_JUICE,
+    WINERY_SHOP_SLOT_COUNT,
+};
 
 enum WineryShopPhase {
     WINERY_SHOP_PHASE_BROWSE_CATALOG,
@@ -41,15 +47,13 @@ struct WineryShopSceneCore : ShopScreenCore {
     FixedStr<99> description;
 };
 
-// Member order releases the continuation before this owned core.
-
 struct WineryShopCatalogEntry
 {
     u32 food_id;
     u32 price;
 };
 
-extern WineryShopCatalogEntry const gWineryShopCatalog[];
+extern WineryShopCatalogEntry const gWineryShopCatalog[WINERY_SHOP_SLOT_COUNT];
 
 extern char const gText_WineryShop_InventoryFull[];
 extern char const gText_WineryShop_BlankLinePair[];

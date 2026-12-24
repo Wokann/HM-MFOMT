@@ -32,7 +32,7 @@ void WonShopSceneCore::UpdateDescription(u32 selection)
 {
     i32 index = catalog[selection];
     char const * text;
-    bool is_article = index <= 2;
+    bool is_article = index <= WON_SHOP_SLOT_JEWEL_OF_TRUTH;
     if (!is_article) {
         Tool tool(gWonShopCatalog[index].item_id);
         text = tool.GetDesc();
@@ -107,7 +107,7 @@ i32 WonShopSceneCore::DrawCatalog()
             row.y = tile_row * 8;
             i32 kind = *item_index;
             entry = gWonShopCatalog[kind];
-            bool const is_article = (kind <= 2);
+            bool const is_article = (kind <= WON_SHOP_SLOT_JEWEL_OF_TRUTH);
             u16 icon_id;
             if (!is_article) {
                 preview = tool_storage;
@@ -151,7 +151,7 @@ void WonShopSceneCore::Run()
     if (save->farmer.HasDogBall())
         sell_ball = false;
     if (sell_ball)
-        catalog.PushBack(0);
+        catalog.PushBack(WON_SHOP_SLOT_BALL);
 
     bool sell_frisbee = true;
     if (save->clock.calendar.GetYear(200) == 1) {
@@ -169,20 +169,20 @@ void WonShopSceneCore::Run()
         && save->farm.farm_house.GetShelf()->GetFirstSlotWith(ITEM_ARTICLE_FRISBEE) != -1)
         sell_frisbee = false;
     if (sell_frisbee)
-        catalog.PushBack(1);
+        catalog.PushBack(WON_SHOP_SLOT_FRISBEE);
 
     bool sell_jewel = save->farm.farm_house.GetShelf() != nullptr;
     if (save->event_state.jewel_of_truth_purchased_from_won)
         sell_jewel = false;
     if (sell_jewel)
-        catalog.PushBack(2);
-    catalog.PushBack(3);
-    catalog.PushBack(4);
-    catalog.PushBack(5);
-    catalog.PushBack(6);
-    catalog.PushBack(7);
-    catalog.PushBack(8);
-    catalog.PushBack(9);
+        catalog.PushBack(WON_SHOP_SLOT_JEWEL_OF_TRUTH);
+    catalog.PushBack(WON_SHOP_SLOT_CABBAGE_SEEDS);
+    catalog.PushBack(WON_SHOP_SLOT_PINEAPPLE_SEEDS);
+    catalog.PushBack(WON_SHOP_SLOT_GREEN_PEPPER_SEEDS);
+    catalog.PushBack(WON_SHOP_SLOT_MOON_DROP_SEEDS);
+    catalog.PushBack(WON_SHOP_SLOT_PINK_CAT_SEEDS);
+    catalog.PushBack(WON_SHOP_SLOT_MAGIC_SEEDS);
+    catalog.PushBack(WON_SHOP_SLOT_TOY_FLOWER_SEEDS);
 
     i32 rows_end = DrawCatalog();
     SetScrollPosition(scroll.Get(), scroll_y);
@@ -222,7 +222,7 @@ void WonShopSceneCore::Run()
                     u32 hand_amount = 0;
                     char owned[SHOP_QUANTITY_BUFFER_SIZE];
                     Rucksack * const bag = &save->farmer.rucksack;
-                    bool const article_selected = (index <= 2);
+                    bool const article_selected = (index <= WON_SHOP_SLOT_JEWEL_OF_TRUTH);
                     if (!article_selected) {
                         u32 bag_available = bag->GetAvailableSpaceForTool(entry.item_id);
                         available = save->farm.farm_house.tool_chest.GetAvailableSpaceFor(entry.item_id);
@@ -265,7 +265,7 @@ void WonShopSceneCore::Run()
                     if (can_afford) {
                         if (available != 0) {
                             i32 current_index = catalog[selected_row];
-                            bool const is_article = (current_index <= 2);
+                            bool const is_article = (current_index <= WON_SHOP_SLOT_JEWEL_OF_TRUTH);
                             if (!is_article) {
                                 quantity_selector.Configure(price, available, SHOP_QUANTITY_SELECTOR_COLUMN);
                                 phase = WON_SHOP_PHASE_CHOOSE_QUANTITY;
@@ -306,11 +306,11 @@ void WonShopSceneCore::Run()
                                 }
                                 dialog.ShowPortrait(TALK_PORTRAIT_WON_HAPPY);
                                 phase = WON_SHOP_PHASE_AFTER_PURCHASE;
-                                if (catalog[selected_row] == 2) {
+                                if (catalog[selected_row] == WON_SHOP_SLOT_JEWEL_OF_TRUTH) {
                                     ++save->event_state.jewels_of_truth_found_count;
                                     save->event_state.jewel_of_truth_purchased_from_won = 1;
                                 }
-                                if (catalog[selected_row] <= 2) {
+                                if (catalog[selected_row] <= WON_SHOP_SLOT_JEWEL_OF_TRUTH) {
                                     catalog.Erase(&catalog[selected_row]);
                                     rows_end = DrawCatalog();
                                     SetScrollBottomLimit(scroll.Get(), (rows_end + 8) * 8);
@@ -443,10 +443,10 @@ SceneTransitionOwner WonShopScene::Run()
 
 bool WonShopSceneCore::IsArticle(i32 index) const
 {
-    return index <= 2;
+    return index <= WON_SHOP_SLOT_JEWEL_OF_TRUTH;
 }
 
-WonShopCatalogEntry const gWonShopCatalog[] = {
+WonShopCatalogEntry const gWonShopCatalog[WON_SHOP_SLOT_COUNT] = {
     { ITEM_ARTICLE_BALL           , 100   },
     { ITEM_ARTICLE_FRISBEE        , 5000  },
     { ITEM_ARTICLE_JEWEL_OF_TRUTH , 50000 },

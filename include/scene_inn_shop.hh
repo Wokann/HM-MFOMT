@@ -17,6 +17,7 @@ enum InnMenuSlot {
     INN_GRAPE_JUICE,
     INN_PINEAPPLE_JUICE,
     INN_MILK,
+    INN_MENU_COUNT,
 };
 
 enum InnShopPhase {
@@ -56,7 +57,7 @@ struct InnShopSceneCore : ShopScreenCore {
     SmartPtr<ShopMealOrder> order;
 };
 
-extern ShopMealMenuEntry const gInnShopMenu[];
+extern ShopMealMenuEntry const gInnShopMenu[INN_MENU_COUNT];
 
 extern char const gText_InnShop_WaterDescription[];
 extern char const gText_InnShop_BoxLunchDescription[];

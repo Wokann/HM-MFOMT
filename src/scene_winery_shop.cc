@@ -27,8 +27,8 @@ void WineryShopSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
-    catalog.PushBack(0);
-    catalog.PushBack(1);
+    catalog.PushBack(WINERY_SHOP_SLOT_WINE);
+    catalog.PushBack(WINERY_SHOP_SLOT_GRAPE_JUICE);
 
     ShopScreenRow row;
     row.x = 16;
@@ -274,7 +274,7 @@ SceneTransitionOwner WineryShopScene::Run()
     return continuation;
 }
 
-WineryShopCatalogEntry const gWineryShopCatalog[] = {
+WineryShopCatalogEntry const gWineryShopCatalog[WINERY_SHOP_SLOT_COUNT] = {
     { ITEM_FOOD_WINE       , 300 },
     { ITEM_FOOD_GRAPE_JUICE, 200 },
 };

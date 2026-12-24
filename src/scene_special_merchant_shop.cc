@@ -68,7 +68,7 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
             entry = gSpecialMerchantShopCatalog[selection];
             catalog_count = &catalog.count;
 
-            if (entry.item_id != SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL) {
+            if (entry.item_id != SPECIAL_MERCHANT_SLOT_RECORD_PLAYER) {
                 Article article(entry.item_id);
                 u16 const icon_id = article.GetIconId();
                 ResolveIndexedResourceHandle(&article_sprite.handle, icon_id);
@@ -109,7 +109,7 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
 #include "shop_ui.hh"
 void SpecialMerchantShopSceneCore::UpdateDescription(u32 selection)
 {
-    if (selection != SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL)
+    if (selection != SPECIAL_MERCHANT_SLOT_RECORD_PLAYER)
     {
         Article article(gSpecialMerchantShopCatalog[selection].item_id);
         SetShopDescriptionText(this, article.GetDesc());
@@ -127,16 +127,16 @@ void SpecialMerchantShopSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
-    for (u32 album = 0; album < SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL; ++album) {
+    for (u32 album = SPECIAL_MERCHANT_SLOT_ALBUM_1; album <= SPECIAL_MERCHANT_SLOT_ALBUM_10; ++album) {
         if (save->npcs.van.IsAlbumAvailable(album))
             catalog.PushBack(album);
     }
     if (save->farm.farm_house.GetRecordPlayer() == nullptr)
-        catalog.PushBack(SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL);
-    catalog.PushBack(SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 1);
-    catalog.PushBack(SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 2);
-    catalog.PushBack(SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 3);
-    catalog.PushBack(SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 4);
+        catalog.PushBack(SPECIAL_MERCHANT_SLOT_RECORD_PLAYER);
+    catalog.PushBack(SPECIAL_MERCHANT_SLOT_COPPER);
+    catalog.PushBack(SPECIAL_MERCHANT_SLOT_SILVER);
+    catalog.PushBack(SPECIAL_MERCHANT_SLOT_GOLD);
+    catalog.PushBack(SPECIAL_MERCHANT_SLOT_MYSTRILE);
     DrawCatalog();
     UpdateDescription(catalog[selected_row]);
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
@@ -166,13 +166,13 @@ void SpecialMerchantShopSceneCore::Run()
                         phase = SPECIAL_MERCHANT_WAIT_FOR_DIALOG;
                     } else {
                         switch (selection) {
-                        case SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL:
+                        case SPECIAL_MERCHANT_SLOT_RECORD_PLAYER:
                             phase = SPECIAL_MERCHANT_BUY_ONE;
                             break;
-                        case SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 1:
-                        case SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 2:
-                        case SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 3:
-                        case SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL + 4: {
+                        case SPECIAL_MERCHANT_SLOT_COPPER:
+                        case SPECIAL_MERCHANT_SLOT_SILVER:
+                        case SPECIAL_MERCHANT_SLOT_GOLD:
+                        case SPECIAL_MERCHANT_SLOT_MYSTRILE: {
                             u32 held_space = 0;
                             u32 shelf_space = 0;
                             u32 bag_space = save->farmer.rucksack.GetEmptyItemSlotCount();
@@ -245,7 +245,7 @@ void SpecialMerchantShopSceneCore::Run()
                 entry = gSpecialMerchantShopCatalog[choices[selected_row]];
                 SubtractMoneyFromAccount(&save->money_account, entry.price);
                 DrawShopMoney(this);
-                if (entry.item_id == SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL) {
+                if (entry.item_id == SPECIAL_MERCHANT_SLOT_RECORD_PLAYER) {
                     save->farm.farm_house.AddRecordPlayer();
                     SetShopMessageText(this, gText_SpecialMerchantShop_RecordPlayerDelivery);
                     choices.Erase(&choices[selected_row]);
@@ -335,7 +335,7 @@ SceneTransitionOwner SpecialMerchantShopScene::Run()
     return continuation;
 }
 
-SpecialMerchantShopCatalogEntry const gSpecialMerchantShopCatalog[] = {
+SpecialMerchantShopCatalogEntry const gSpecialMerchantShopCatalog[SPECIAL_MERCHANT_SLOT_COUNT] = {
     { ITEM_ARTICLE_ALBUM_1                   , 500  },
     { ITEM_ARTICLE_ALBUM_2                   , 600  },
     { ITEM_ARTICLE_ALBUM_3                   , 700  },
@@ -346,7 +346,7 @@ SpecialMerchantShopCatalogEntry const gSpecialMerchantShopCatalog[] = {
     { ITEM_ARTICLE_ALBUM_8                   , 1200 },
     { ITEM_ARTICLE_ALBUM_9                   , 1300 },
     { ITEM_ARTICLE_ALBUM_10                  , 1400 },
-    { SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL, 2000 },
+    { SPECIAL_MERCHANT_SLOT_RECORD_PLAYER, 2000 },
     { ITEM_ARTICLE_COPPER                    , 150  },
     { ITEM_ARTICLE_SILVER                    , 200  },
     { ITEM_ARTICLE_GOLD                      , 250  },

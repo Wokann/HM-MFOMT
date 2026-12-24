@@ -3,10 +3,29 @@
 
 #include "scene.hh"
 #include "smart_ptr.hh"
-
-struct GameStateSaveImage;
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
+
+struct GameStateSaveImage;
+
+enum SpecialMerchantShopSlot {
+    SPECIAL_MERCHANT_SLOT_ALBUM_1,
+    SPECIAL_MERCHANT_SLOT_ALBUM_2,
+    SPECIAL_MERCHANT_SLOT_ALBUM_3,
+    SPECIAL_MERCHANT_SLOT_ALBUM_4,
+    SPECIAL_MERCHANT_SLOT_ALBUM_5,
+    SPECIAL_MERCHANT_SLOT_ALBUM_6,
+    SPECIAL_MERCHANT_SLOT_ALBUM_7,
+    SPECIAL_MERCHANT_SLOT_ALBUM_8,
+    SPECIAL_MERCHANT_SLOT_ALBUM_9,
+    SPECIAL_MERCHANT_SLOT_ALBUM_10,
+    SPECIAL_MERCHANT_SLOT_RECORD_PLAYER,
+    SPECIAL_MERCHANT_SLOT_COPPER,
+    SPECIAL_MERCHANT_SLOT_SILVER,
+    SPECIAL_MERCHANT_SLOT_GOLD,
+    SPECIAL_MERCHANT_SLOT_MYSTRILE,
+    SPECIAL_MERCHANT_SLOT_COUNT,
+};
 
 enum SpecialMerchantShopPhase {
     SPECIAL_MERCHANT_BROWSE,
@@ -43,22 +62,14 @@ struct SpecialMerchantShopSceneCore : ShopScreenCore {
     FixedStr<99> description;
 };
 
-// Member order releases the continuation before this owned core.
-
 struct SpecialMerchantShopCatalogEntry
 {
+    // The record player stores its catalog slot in place of an article ID.
     u32 item_id;
     u32 price;
 };
 
-// The original entry at index 10 is handled as a Record Player rather than
-// as an ArticleUi item.  Its first word is a catalog sentinel, not a tool ID.
-enum
-{
-    SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL = 10,
-};
-
-extern SpecialMerchantShopCatalogEntry const gSpecialMerchantShopCatalog[];
+extern SpecialMerchantShopCatalogEntry const gSpecialMerchantShopCatalog[SPECIAL_MERCHANT_SLOT_COUNT];
 
 extern char const gText_SpecialMerchantShop_RecordPlayerDescription[];
 extern char const gText_SpecialMerchantShop_InsufficientGold[];

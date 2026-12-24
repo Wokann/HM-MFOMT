@@ -21,6 +21,7 @@ enum SupermarketSeedSlot {
     SUPERMARKET_SEED_SWEET_POTATO,
     SUPERMARKET_SEED_SPINACH,
     SUPERMARKET_SEED_GRASS,
+    SUPERMARKET_SEED_COUNT,
 };
 
 enum SupermarketSeedPhase {
@@ -28,7 +29,7 @@ enum SupermarketSeedPhase {
     SUPERMARKET_OFFER_MORE_SEEDS,
     SUPERMARKET_DISMISS_SEED_NOTICE,
     SUPERMARKET_CHOOSE_SEED_QUANTITY,
-    SUPERMARKET_CONFIRM_SEED_SHOP_EXIT,
+    SUPERMARKET_CLOSE_SEED_SHOP,
 };
 
 enum {
@@ -59,7 +60,7 @@ struct SupermarketScene : AScene {
 };
 
 struct SupermarketPurchaseScene : AScene {
-    SupermarketPurchaseScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 item);
+    SupermarketPurchaseScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 slot);
     virtual ~SupermarketPurchaseScene();
     virtual SceneTransitionOwner Run();
 
@@ -80,12 +81,12 @@ struct SupermarketSceneCore : ShopScreenCore {
 };
 
 struct SupermarketPurchaseSceneCore : ShopScreenCore {
-    SupermarketPurchaseSceneCore(GameStateSaveImage * image, i32 item);
+    SupermarketPurchaseSceneCore(GameStateSaveImage * image, i32 slot);
     virtual ~SupermarketPurchaseSceneCore();
     void UpdateDescription(u32 selection);
     void Run();
 
-    i32 item_id;
+    i32 food_slot;
     FixedStr<99> description;
     i32 phase;
 };
@@ -98,7 +99,7 @@ struct SupermarketCatalogEntry
     u32 price;
 };
 
-extern SupermarketCatalogEntry const gSupermarketCropSeedCatalog[];
+extern SupermarketCatalogEntry const gSupermarketCropSeedCatalog[SUPERMARKET_SEED_COUNT];
 extern SupermarketCatalogEntry const gSupermarketFoodCatalog[];
 
 extern char const gText_Supermarket_EquipmentCapacityFull[];

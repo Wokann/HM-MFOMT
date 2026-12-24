@@ -22,7 +22,7 @@ SupermarketSceneCore::SupermarketSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image)
 {
     description[0] = '\0';
-    phase = 0;
+    phase = SUPERMARKET_BROWSE_SEEDS;
     has_purchased = false;
 }
 
@@ -219,7 +219,7 @@ void SupermarketSceneCore::Run()
                     ShowSeedShopMessage(this, gText_Supermarket_ThankYou, TALK_PORTRAIT_JEFF_NORMAL);
                 else
                     ShowSeedShopMessage(this, gText_Supermarket_PurchaseConfirmation, TALK_PORTRAIT_JEFF_AFRAID);
-                phase = SUPERMARKET_CONFIRM_SEED_SHOP_EXIT;
+                phase = SUPERMARKET_CLOSE_SEED_SHOP;
             }
 
             previous_selected_row = selected_row;
@@ -306,7 +306,7 @@ void SupermarketSceneCore::Run()
             }
             break;
 
-        case SUPERMARKET_CONFIRM_SEED_SHOP_EXIT:
+        case SUPERMARKET_CLOSE_SEED_SHOP:
             if (dialog_state == UI_WINDOW_READY && !fade->IsLinked()) {
                 closing = true;
                 i16 step = BLEND_STEP_NORMAL;
@@ -336,8 +336,8 @@ SceneTransitionOwner SupermarketScene::Run()
 }
 
 SupermarketPurchaseSceneCore::SupermarketPurchaseSceneCore(
-    GameStateSaveImage * image, i32 item)
-    : ShopScreenCore(image), item_id(item), phase(0)
+    GameStateSaveImage * image, i32 slot)
+    : ShopScreenCore(image), food_slot(slot), phase(SUPERMARKET_CHOOSE_FOOD_QUANTITY)
 {
 }
 
@@ -364,7 +364,7 @@ void SupermarketPurchaseSceneCore::Run()
     IndexedResourceGroupResult group;
     row.y = tile_row * 8;
 
-    SupermarketCatalogEntry offer = gSupermarketFoodCatalog[item_id];
+    SupermarketCatalogEntry offer = gSupermarketFoodCatalog[food_slot];
     {
         u32 const & code = offer.item_id;
         Food food(code);
@@ -394,7 +394,7 @@ void SupermarketPurchaseSceneCore::Run()
     GetHardwareCommandList(&state)->Append(command.object);
     bool closing = false;
 
-    offer = gSupermarketFoodCatalog[item_id];
+    offer = gSupermarketFoodCatalog[food_slot];
     u32 price = offer.price;
     u32 empty_hand = 0;
     u32 fridge_space = 0;
@@ -519,8 +519,8 @@ deliver_food:
 
 SupermarketPurchaseScene::SupermarketPurchaseScene(
     SceneTransitionOwner next, GameStateSaveImage * image,
-    i32 item)
-    : core(new SupermarketPurchaseSceneCore(image, item)),
+    i32 slot)
+    : core(new SupermarketPurchaseSceneCore(image, slot)),
       continuation(next)
 {
 }
@@ -535,7 +535,7 @@ SceneTransitionOwner SupermarketPurchaseScene::Run()
     return continuation;
 }
 
-SupermarketCatalogEntry const gSupermarketCropSeedCatalog[] = {
+SupermarketCatalogEntry const gSupermarketCropSeedCatalog[SUPERMARKET_SEED_COUNT] = {
     { ITEM_TOOL_SEEDS_TURNIP      , 120 },
     { ITEM_TOOL_SEEDS_POTATO      , 150 },
     { ITEM_TOOL_SEEDS_CUCUMBER    , 200 },

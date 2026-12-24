@@ -13,7 +13,7 @@
 #include "item.hh"
 
 InnShopSceneCore::InnShopSceneCore(GameStateSaveImage * image)
-    : ShopScreenCore(image), phase(0), has_ordered(false), order()
+    : ShopScreenCore(image), phase(INN_BROWSE_MENU), has_ordered(false), order()
 {
 }
 
@@ -256,7 +256,7 @@ SmartPtr<ShopMealOrder> InnShopScene::TakeOrder()
 
 #include FOMT_TEXT_INCLUDE(scene_inn_shop_1.cc)
 
-ShopMealMenuEntry const gInnShopMenu[] = {
+ShopMealMenuEntry const gInnShopMenu[INN_MENU_COUNT] = {
     { ICON_MEAL_WATER           ,   0, gText_InnShop_WaterDescription   , 1,   1,   0, 1 },
     { ICON_MEAL_BOX_LUNCH       , 500, gText_InnShop_BoxLunchDescription, 1, 100, -20, 0 },
     { ITEM_FOOD_SALAD           , 300, gText_InnShop_Empty              , 0,  20, -30, 0 },

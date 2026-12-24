@@ -4,9 +4,22 @@
 #include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
-
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
+
+enum WonShopSlot {
+    WON_SHOP_SLOT_BALL,
+    WON_SHOP_SLOT_FRISBEE,
+    WON_SHOP_SLOT_JEWEL_OF_TRUTH,
+    WON_SHOP_SLOT_CABBAGE_SEEDS,
+    WON_SHOP_SLOT_PINEAPPLE_SEEDS,
+    WON_SHOP_SLOT_GREEN_PEPPER_SEEDS,
+    WON_SHOP_SLOT_MOON_DROP_SEEDS,
+    WON_SHOP_SLOT_PINK_CAT_SEEDS,
+    WON_SHOP_SLOT_MAGIC_SEEDS,
+    WON_SHOP_SLOT_TOY_FLOWER_SEEDS,
+    WON_SHOP_SLOT_COUNT,
+};
 
 enum WonShopPhase {
     WON_SHOP_PHASE_BROWSE = 0,
@@ -52,7 +65,7 @@ struct WonShopCatalogEntry
     u32 price;
 };
 
-extern WonShopCatalogEntry const gWonShopCatalog[];
+extern WonShopCatalogEntry const gWonShopCatalog[WON_SHOP_SLOT_COUNT];
 
 extern char const gText_WonShop_ToolCapacityFull[];
 extern char const gText_WonShop_ItemCapacityFull[];
