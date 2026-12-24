@@ -1,3 +1,4 @@
+#include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/maps.h"
 #include "constants/name_entry.h"
@@ -25,7 +26,9 @@
 #include <algorithm>
 
 YodelRanchShopSceneCore::YodelRanchShopSceneCore(GameStateSaveImage * image, u32 resume_mode)
-    : ShopScreenCore(image), phase(resume_mode == 0 ? 0 : resume_mode != 1 ? 6 : 5),
+    : ShopScreenCore(image),
+      phase(resume_mode == LIVESTOCK_ENTER_SHOP ? LIVESTOCK_BROWSE
+          : resume_mode != LIVESTOCK_RETURN_FROM_COW_NAMING ? LIVESTOCK_NAMED_SHEEP : LIVESTOCK_NAMED_COW),
       has_purchased(false), animal_menu(), description(gText_LivestockShop_PageBreak)
 {
 }
@@ -48,7 +51,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
             u32 item_index = catalog[index];
             LivestockShopCatalogEntry item = gLivestockShopCatalog[item_index];
             u32 tile_id = item_index * YodelRanchNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
-            if (item.mode == 0 || item.mode == 2) {
+            if (item.entry_kind == LIVESTOCK_ENTRY_ARTICLE || item.entry_kind == LIVESTOCK_ENTRY_TOOL) {
                 ShopScreenRow row;
                 row.x = 16;
                 IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
@@ -56,7 +59,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
                 IndexedResourceGroupResult group;
                 row.y = tile_row * 8;
                 u16 icon_id;
-                if (item.mode == 0) {
+                if (item.entry_kind == LIVESTOCK_ENTRY_ARTICLE) {
                     Article article(item.code);
                     icon_id = article.GetIconId();
                 } else {
@@ -71,7 +74,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
             }
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id),
                 YodelRanchNameTiles::TileWidth, 2, 0, 32);
-            if (catalog[index] <= 6) {
+            if (catalog[index] <= LIVESTOCK_PRODUCT_BELL) {
                 DrawMenuDecimal(item.price, &scroll->rows[tile_row][SHOP_PRICE_COLUMN],
                     SHOP_PRICE_FIRST_TILE, 0, 32);
                 Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
@@ -91,7 +94,6 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
 
     // Keep the layout values local so agbcp spills the loop counters before the DMA size.
     u32 const COW_ICON = 30;
-    u32 const FIRST_LABEL = 9;
     u32 const ROW_PIXELS = 8;
     u32 const LABEL_WIDTH = YodelRanchNameTiles::TileWidth;
     u32 const LABEL_HEIGHT = 2;
@@ -150,7 +152,7 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
         else
             name_tiles[index].DrawStringExt(0, 0, sheep->GetName(), 0, 1);
 
-        u32 first_tile = SHOP_LABEL_FIRST_TILE + (index + FIRST_LABEL) * YodelRanchNameTiles::TileCount;
+        u32 first_tile = SHOP_LABEL_FIRST_TILE + (index + LIVESTOCK_PRODUCT_COW_SALE_ROW) * YodelRanchNameTiles::TileCount;
         // Resolve the name buffer before keeping the queue across growth.
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
         u32 const * data = name_tiles[index].TileData();
@@ -191,33 +193,33 @@ u32 YodelRanchShopSceneCore::GetAffectionHearts(u32 affection) const
     return std::min(10u, affection / 25);
 }
 
-u32 YodelRanchShopSceneCore::GetAnimalChoice() const
+u32 YodelRanchShopSceneCore::GetNamingSpecies() const
 {
-    if (naming_animal_kind <= 1)
-        return naming_animal_kind;
-    return 999;
+    if (naming_species <= LIVESTOCK_SHOP_SHEEP)
+        return naming_species;
+    return LIVESTOCK_SHOP_NO_SELECTION;
 }
 
 void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
 {
     LivestockShopCatalogEntry entry = gLivestockShopCatalog[selection];
     char number[20];
-    switch (entry.mode) {
-    case 0:
+    switch (entry.entry_kind) {
+    case LIVESTOCK_ENTRY_ARTICLE:
         SetShopDescriptionText(this, Article(entry.code).GetDesc());
         break;
-    case 2:
+    case LIVESTOCK_ENTRY_TOOL:
         SetShopDescriptionText(this, Tool(entry.code).GetDesc());
         break;
-    case 1:
-    case 3:
+    case LIVESTOCK_ENTRY_BUY_ANIMAL:
+    case LIVESTOCK_ENTRY_SELL_ANIMAL:
         SetShopDescriptionText(this, entry.secondary_text);
         break;
-    case 4: {
+    case LIVESTOCK_ENTRY_SALE_ROW: {
         u32 index = animals[selected_row].animal_index;
         if (!animal_descriptions[index].ready) {
             animal_descriptions[index].text = gText_LivestockShop_Empty;
-            if (animal_menu[selected_row] == 9) {
+            if (animal_menu[selected_row] == LIVESTOCK_PRODUCT_COW_SALE_ROW) {
                 Cow * animal = save->farm.barn.GetCow(animals[selected_row].animal_index);
                 if (animal->IsSick())
                     animal_descriptions[index].text += gText_LivestockShop_StatusSick;
@@ -304,10 +306,10 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-u32 YodelRanchShopSceneCore::GetAnimalSalePrice(u32 index, u32 animal_kind) const
+u32 YodelRanchShopSceneCore::GetAnimalSalePrice(u32 index, u32 species) const
 {
     u32 price = 3000;
-    if (animal_kind == 0)
+    if (species == LIVESTOCK_SHOP_COW)
     {
         switch (save->farm.barn.GetCow(index)->GetProductRank())
         {
@@ -318,7 +320,7 @@ u32 YodelRanchShopSceneCore::GetAnimalSalePrice(u32 index, u32 animal_kind) cons
         case Livestock::PRODUCT_RANK_P: price = 7000; break;
         }
     }
-    else if (animal_kind == 1)
+    else if (species == LIVESTOCK_SHOP_SHEEP)
     {
         switch (save->farm.barn.GetSheep(index)->GetProductRank())
         {
@@ -379,12 +381,12 @@ i32 YodelRanchShopSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
-    catalog.PushBack(0);
-    catalog.PushBack(1);
-    catalog.PushBack(2);
-    catalog.PushBack(3);
-    catalog.PushBack(4);
-    catalog.PushBack(5);
+    catalog.PushBack(LIVESTOCK_PRODUCT_FODDER);
+    catalog.PushBack(LIVESTOCK_PRODUCT_BUY_COW);
+    catalog.PushBack(LIVESTOCK_PRODUCT_BUY_SHEEP);
+    catalog.PushBack(LIVESTOCK_PRODUCT_COW_POTION);
+    catalog.PushBack(LIVESTOCK_PRODUCT_SHEEP_POTION);
+    catalog.PushBack(LIVESTOCK_PRODUCT_MEDICINE);
 
     bool owns_bell = save->farmer.rucksack.GetFirstSlotWithTool(ITEM_TOOL_BELL) != RUCKSACK_SLOT_NOT_FOUND;
     if (!save->farmer.held_tool.IsEmpty()) {
@@ -395,14 +397,14 @@ i32 YodelRanchShopSceneCore::Run()
     if (save->farm.farm_house.tool_chest.GetFirstSlotWith(ITEM_TOOL_BELL) != u32(-1))
         owns_bell = true;
     if (!owns_bell)
-        catalog.PushBack(6);
-    catalog.PushBack(7);
-    catalog.PushBack(8);
+        catalog.PushBack(LIVESTOCK_PRODUCT_BELL);
+    catalog.PushBack(LIVESTOCK_PRODUCT_SELL_COW);
+    catalog.PushBack(LIVESTOCK_PRODUCT_SELL_SHEEP);
 
-    for (u32 i = 0; i < 9; ++i) {
+    for (u32 i = 0; i < LIVESTOCK_PRODUCT_COW_SALE_ROW; ++i) {
         LivestockShopCatalogEntry item = gLivestockShopCatalog[i];
         name_tiles[i].Clear();
-        if (item.mode != 0 && item.mode != 2)
+        if (item.entry_kind != LIVESTOCK_ENTRY_ARTICLE && item.entry_kind != LIVESTOCK_ENTRY_TOOL)
             name_tiles[i].DrawStringExt(0, 0, item.primary_text, 0, 1);
         u32 tile = i * YodelRanchNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
@@ -416,7 +418,7 @@ i32 YodelRanchShopSceneCore::Run()
 
     // Share one cleared flag across all sixteen cached descriptions.
     bool ready = false;
-    for (i32 i = 15; i >= 0; --i)
+    for (i32 i = Barn::MAX_CAPACITY - 1; i >= 0; --i)
         animal_descriptions[i].ready = ready;
     i32 row = DrawCatalog();
     SetScrollPosition(scroll.Get(), scroll_y);
@@ -453,8 +455,8 @@ i32 YodelRanchShopSceneCore::Run()
                     u32 available;
                     GameStateSaveImage * game;
 
-                    switch (item.mode) {
-                    case 0: {
+                    switch (item.entry_kind) {
+                    case LIVESTOCK_ENTRY_ARTICLE: {
                         game = save;
                         u32 price_check = game->money_account.GetBalance();
                         price_check = (price_check < selection.entry.price);
@@ -482,7 +484,7 @@ i32 YodelRanchShopSceneCore::Run()
                         }
                         break;
                     }
-                    case 2: {
+                    case LIVESTOCK_ENTRY_TOOL: {
                         u32 balance = save->money_account.GetBalance();
                         u32 insufficient = (balance < selection.entry.price);
                         if (insufficient) {
@@ -491,9 +493,9 @@ i32 YodelRanchShopSceneCore::Run()
                             phase = LIVESTOCK_MESSAGE;
                         } else {
                             switch (product) {
-                            case 3:
-                            case 4:
-                            case 5: {
+                            case LIVESTOCK_PRODUCT_COW_POTION:
+                            case LIVESTOCK_PRODUCT_SHEEP_POTION:
+                            case LIVESTOCK_PRODUCT_MEDICINE: {
                                 u32 hand_space = 0;
                                 u32 bag_space = save->farmer.rucksack.GetAvailableSpaceForTool(ITEM_TOOL_ANIMAL_MEDICINE);
                                 if (save->farmer.held_tool.IsEmpty()) {
@@ -533,14 +535,14 @@ i32 YodelRanchShopSceneCore::Run()
                                 }
                                 break;
                             }
-                            case 6:
+                            case LIVESTOCK_PRODUCT_BELL:
                                 phase = LIVESTOCK_BUY_BELL;
                                 break;
                             }
                         }
                         break;
                     }
-                    case 1: {
+                    case LIVESTOCK_PRODUCT_BUY_COW: {
                         // Keep the save pointer live across the balance and barn checks.
                         do {
                             game = save;
@@ -567,15 +569,15 @@ i32 YodelRanchShopSceneCore::Run()
                         }
                         break;
                     }
-                    case 3: {
-                        i32 animal_kind = selection.entry.code;
+                    case LIVESTOCK_PRODUCT_COW_POTION: {
+                        i32 sale_product = selection.entry.code;
                         i32 empty = -1;
                         u32 i;
                         i32 contest;
                         u32 slot;
-                        for (i32 j = 15; j >= 0; --j)
+                        for (i32 j = Barn::MAX_CAPACITY - 1; j >= 0; --j)
                             animals[j].animal_index = empty;
-                        if (animal_kind == 7) {
+                        if (sale_product == LIVESTOCK_PRODUCT_SELL_COW) {
                             Cow * cow;
                             contest = save->farm.barn.GetContestAnimalIndex();
                             for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
@@ -600,9 +602,9 @@ i32 YodelRanchShopSceneCore::Run()
                                         if (!cow || cow->IsPregnant())
                                             continue;
                                         if (cow->GetGrowthStage() == ANIMAL_COW_GROWTH_STAGE_ADULT) {
-                                            animal_menu.PushBack(9);
+                                            animal_menu.PushBack(LIVESTOCK_PRODUCT_COW_SALE_ROW);
                                             animals[slot].animal_index = i;
-                                            animals[slot].price = GetAnimalSalePrice(i, 0);
+                                            animals[slot].price = GetAnimalSalePrice(i, LIVESTOCK_SHOP_COW);
                                             ++slot;
                                         }
                                     }
@@ -643,9 +645,9 @@ i32 YodelRanchShopSceneCore::Run()
                                         if (!sheep || sheep->IsPregnant())
                                             continue;
                                         if (sheep->GetGrowthStage() == ANIMAL_SHEEP_GROWTH_STAGE_ADULT) {
-                                            animal_menu.PushBack(10);
+                                            animal_menu.PushBack(LIVESTOCK_PRODUCT_SHEEP_SALE_ROW);
                                             animals[slot].animal_index = i;
-                                            animals[slot].price = GetAnimalSalePrice(i, 1);
+                                            animals[slot].price = GetAnimalSalePrice(i, LIVESTOCK_SHOP_SHEEP);
                                             ++slot;
                                         }
                                     }
@@ -716,14 +718,14 @@ i32 YodelRanchShopSceneCore::Run()
                     phase = LIVESTOCK_PURCHASED;
 
                     u32 product = catalog[selected_row];
-                    if (product == 0) {
+                    if (product == LIVESTOCK_PRODUCT_FODDER) {
                         save->farm.barn.AddStoredBushels(amount);
                         SetShopMessageText(this, gText_LivestockShop_FeedPurchaseComplete);
                     } else {
                         switch (product) {
-                        case 3:
-                        case 4:
-                        case 5: {
+                        case LIVESTOCK_PRODUCT_COW_POTION:
+                        case LIVESTOCK_PRODUCT_SHEEP_POTION:
+                        case LIVESTOCK_PRODUCT_MEDICINE: {
                             bool received = false;
                             if (save->farmer.held_tool.IsEmpty()) {
                                 if (amount > 99)
@@ -807,8 +809,8 @@ i32 YodelRanchShopSceneCore::Run()
                     --catalog.count;
                 if (catalog.Size())
                     --catalog.count;
-                catalog.PushBack(7);
-                catalog.PushBack(8);
+                catalog.PushBack(LIVESTOCK_PRODUCT_SELL_COW);
+                catalog.PushBack(LIVESTOCK_PRODUCT_SELL_SHEEP);
                 ClearScrollBuffer(scroll.Get());
                 row = DrawCatalog();
                 scroll_y = 0;
@@ -829,7 +831,7 @@ i32 YodelRanchShopSceneCore::Run()
                     SubtractMoneyFromAccount(&save->money_account, item.price);
                     DrawShopMoney(this);
                     i32 slot;
-                    if (item.code == 1) {
+                    if (item.code == LIVESTOCK_PRODUCT_BUY_COW) {
                         ActorLocation location(Location(MAP_BARN, 110, 110), 0);
                         Cow cow(gText_LivestockShop_Empty, location, 14, 14);
                         slot = save->farm.barn.InsertCow(cow);
@@ -837,7 +839,7 @@ i32 YodelRanchShopSceneCore::Run()
                             phase = LIVESTOCK_PURCHASED;
                             break;
                         }
-                        naming_animal_kind = 0;
+                        naming_species = LIVESTOCK_SHOP_COW;
                         HardwareBlendObject * fade = selection.fade.object;
                         // Load the blend object before the fade step.
                         u32 step = BLEND_STEP_NORMAL;
@@ -845,14 +847,14 @@ i32 YodelRanchShopSceneCore::Run()
                         GetHardwareCommandList(&state)->Append(selection.fade.object);
                         phase = LIVESTOCK_START_NAMING;
                         naming_animal_index = slot;
-                    } else if (item.code == 2) {
+                    } else if (item.code == LIVESTOCK_PRODUCT_BUY_SHEEP) {
                         Sheep sheep(gText_LivestockShop_Empty, ActorLocation(Location(MAP_BARN, 130, 130), 0), 14, 14);
                         slot = save->farm.barn.InsertSheep(sheep);
                         if (slot == -1) {
                             phase = LIVESTOCK_PURCHASED;
                             break;
                         }
-                        naming_animal_kind = 1;
+                        naming_species = LIVESTOCK_SHOP_SHEEP;
                         HardwareBlendObject * fade = selection.fade.object;
                         // Load the blend object before the fade step.
                         u32 step = BLEND_STEP_NORMAL;
@@ -964,10 +966,10 @@ SceneTransitionOwner YodelRanchShopScene::Run()
 {
     i32 result = core->Run();
     if (result != -1) {
-        u32 selection = core->GetAnimalChoice();
-        i32 kind = selection != 0 ? NAME_ENTRY_SHEEP : NAME_ENTRY_COW;
+        u32 species = core->GetNamingSpecies();
+        i32 kind = species != LIVESTOCK_SHOP_COW ? NAME_ENTRY_SHEEP : NAME_ENTRY_COW;
         SceneTransitionOwner next(new YodelRanchShopTransition(continuation, save,
-            selection != 0 ? 2 : 1));
+            species != LIVESTOCK_SHOP_COW ? LIVESTOCK_RETURN_FROM_SHEEP_NAMING : LIVESTOCK_RETURN_FROM_COW_NAMING));
         return SceneTransitionOwner(new SavedNameEntryTransition(next, save, kind, result));
     }
     return continuation;
@@ -980,18 +982,18 @@ SceneTransitionOwner YodelRanchShopScene::Run()
  */
 #include FOMT_TEXT_INCLUDE(scene_yodel_ranch_shop_1.cc)
 
-LivestockShopCatalogEntry const gLivestockShopCatalog[] = {
-    { 0x60, gText_LivestockShop_Empty    , 20  , gText_LivestockShop_Empty    , 0 },
-    { 0x01, gText_LivestockShop_BuyCow   , 5000, gText_LivestockShop_BuyCow   , 1 },
-    { 0x02, gText_LivestockShop_BuySheep , 4000, gText_LivestockShop_BuySheep , 1 },
-    { 0x30, gText_LivestockShop_Empty    , 3000, gText_LivestockShop_Empty    , 2 },
-    { 0x31, gText_LivestockShop_Empty    , 3000, gText_LivestockShop_Empty    , 2 },
-    { 0x4A, gText_LivestockShop_Empty    , 1000, gText_LivestockShop_Empty    , 2 },
-    { 0x49, gText_LivestockShop_Empty    , 500 , gText_LivestockShop_Empty    , 2 },
-    { 0x07, gText_LivestockShop_SellCow  , 0   , gText_LivestockShop_SellCow  , 3 },
-    { 0x08, gText_LivestockShop_SellSheep, 0   , gText_LivestockShop_SellSheep, 3 },
-    { 0x09, gText_LivestockShop_Empty    , 0   , gText_LivestockShop_Empty    , 4 },
-    { 0x0A, gText_LivestockShop_Empty    , 0   , gText_LivestockShop_Empty    , 4 },
+LivestockShopCatalogEntry const gLivestockShopCatalog[LIVESTOCK_PRODUCT_COUNT] = {
+    { ITEM_ARTICLE_ANIMAL_FODDER      , gText_LivestockShop_Empty    , 20  , gText_LivestockShop_Empty    , LIVESTOCK_ENTRY_ARTICLE },
+    { LIVESTOCK_PRODUCT_BUY_COW       , gText_LivestockShop_BuyCow   , 5000, gText_LivestockShop_BuyCow   , LIVESTOCK_ENTRY_BUY_ANIMAL },
+    { LIVESTOCK_PRODUCT_BUY_SHEEP     , gText_LivestockShop_BuySheep , 4000, gText_LivestockShop_BuySheep , LIVESTOCK_ENTRY_BUY_ANIMAL },
+    { ITEM_TOOL_MIRACLE_POTION_COW    , gText_LivestockShop_Empty    , 3000, gText_LivestockShop_Empty    , LIVESTOCK_ENTRY_TOOL },
+    { ITEM_TOOL_MIRACLE_POTION_SHEEP  , gText_LivestockShop_Empty    , 3000, gText_LivestockShop_Empty    , LIVESTOCK_ENTRY_TOOL },
+    { ITEM_TOOL_ANIMAL_MEDICINE       , gText_LivestockShop_Empty    , 1000, gText_LivestockShop_Empty    , LIVESTOCK_ENTRY_TOOL },
+    { ITEM_TOOL_BELL                  , gText_LivestockShop_Empty    , 500 , gText_LivestockShop_Empty    , LIVESTOCK_ENTRY_TOOL },
+    { LIVESTOCK_PRODUCT_SELL_COW      , gText_LivestockShop_SellCow  , 0   , gText_LivestockShop_SellCow  , LIVESTOCK_ENTRY_SELL_ANIMAL },
+    { LIVESTOCK_PRODUCT_SELL_SHEEP    , gText_LivestockShop_SellSheep, 0   , gText_LivestockShop_SellSheep, LIVESTOCK_ENTRY_SELL_ANIMAL },
+    { LIVESTOCK_PRODUCT_COW_SALE_ROW  , gText_LivestockShop_Empty    , 0   , gText_LivestockShop_Empty    , LIVESTOCK_ENTRY_SALE_ROW },
+    { LIVESTOCK_PRODUCT_SHEEP_SALE_ROW, gText_LivestockShop_Empty    , 0   , gText_LivestockShop_Empty    , LIVESTOCK_ENTRY_SALE_ROW },
 };
 
 #include FOMT_TEXT_INCLUDE(scene_yodel_ranch_shop_2.cc)

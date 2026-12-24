@@ -2,6 +2,7 @@
 #define SCENE_POULTRY_FARM_SHOP_HH
 
 #include "config.h"
+#include "coop.hh"
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "shop_common.hh"
@@ -18,6 +19,11 @@ struct PoultryShopChickenSaleEntry {
 
 // The name labels use the shared 12 x 2 4bpp text buffer.
 typedef UiTextTileBuffer<12> PoultryShopNameTiles;
+
+enum PoultryShopResumeMode {
+    POULTRY_ENTER_SHOP,
+    POULTRY_RETURN_FROM_NAMING,
+};
 
 enum PoultryShopPhase {
     POULTRY_BROWSE,
@@ -68,9 +74,9 @@ struct PoultryFarmShopSceneCore : ShopScreenCore {
     i32 phase;
     u8 has_purchased;
     // Native capacity is eight chickens; -1 marks an unused sale entry.
-    PoultryShopChickenSaleEntry chickens[8];
-    ShopScreenList<u32, 8> chicken_menu;
-    PoultryShopNameTiles name_tiles[9];
+    PoultryShopChickenSaleEntry chickens[Coop::MAX_CAPACITY];
+    ShopScreenList<u32, Coop::MAX_CAPACITY> chicken_menu;
+    PoultryShopNameTiles name_tiles[Coop::MAX_CAPACITY + 1];
     // Original append paths enforce these byte limits, including one NUL.
     FixedStr<127> description;
     FixedStr<99> purchase_description;
@@ -87,13 +93,13 @@ struct PoultryShopCatalogEntry
     char const * primary_text;
     u32 price;
     char const * secondary_text;
-    u32 mode;
+    u32 product;
 };
 
 extern char const gText_PoultryShop_Empty[];
 extern char const gText_PoultryShop_BuyChicken[];
 extern char const gText_PoultryShop_SellChicken[];
-extern PoultryShopCatalogEntry const gPoultryShopCatalog[];
+extern PoultryShopCatalogEntry const gPoultryShopCatalog[POULTRY_PRODUCT_COUNT];
 
 extern char const gText_PoultryShop_PageBreak[];
 extern char const gText_PoultryShop_StatusSick[];

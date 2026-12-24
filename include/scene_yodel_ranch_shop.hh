@@ -2,9 +2,9 @@
 #define SCENE_YODEL_RANCH_SHOP_HH
 
 #include "config.h"
+#include "barn.hh"
 #include "scene.hh"
 #include "smart_ptr.hh"
-
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
 #include "ui_text_commands.hh"
@@ -25,6 +25,41 @@ struct YodelRanchAnimalDescription {
 };
 
 struct YodelRanchShopSceneCore;
+
+enum LivestockShopResumeMode {
+    LIVESTOCK_ENTER_SHOP,
+    LIVESTOCK_RETURN_FROM_COW_NAMING,
+    LIVESTOCK_RETURN_FROM_SHEEP_NAMING,
+};
+
+enum LivestockShopSpecies {
+    LIVESTOCK_SHOP_COW,
+    LIVESTOCK_SHOP_SHEEP,
+    LIVESTOCK_SHOP_NO_SELECTION = 999,
+};
+
+enum LivestockProduct {
+    LIVESTOCK_PRODUCT_FODDER,
+    LIVESTOCK_PRODUCT_BUY_COW,
+    LIVESTOCK_PRODUCT_BUY_SHEEP,
+    LIVESTOCK_PRODUCT_COW_POTION,
+    LIVESTOCK_PRODUCT_SHEEP_POTION,
+    LIVESTOCK_PRODUCT_MEDICINE,
+    LIVESTOCK_PRODUCT_BELL,
+    LIVESTOCK_PRODUCT_SELL_COW,
+    LIVESTOCK_PRODUCT_SELL_SHEEP,
+    LIVESTOCK_PRODUCT_COW_SALE_ROW,
+    LIVESTOCK_PRODUCT_SHEEP_SALE_ROW,
+    LIVESTOCK_PRODUCT_COUNT,
+};
+
+enum LivestockShopEntryKind {
+    LIVESTOCK_ENTRY_ARTICLE,
+    LIVESTOCK_ENTRY_BUY_ANIMAL,
+    LIVESTOCK_ENTRY_TOOL,
+    LIVESTOCK_ENTRY_SELL_ANIMAL,
+    LIVESTOCK_ENTRY_SALE_ROW,
+};
 
 enum LivestockShopPhase {
     LIVESTOCK_BROWSE,
@@ -59,34 +94,33 @@ struct YodelRanchShopSceneCore : ShopScreenCore {
     u32 DrawCatalog();
     u32 DrawAnimalSaleList(u32 animal_icon);
     u32 GetAffectionHearts(u32 affection) const;
-    u32 GetAnimalChoice() const;
+    u32 GetNamingSpecies() const;
     void UpdateDescription(u32 selection);
-    u32 GetAnimalSalePrice(u32 index, u32 animal_kind) const;
+    u32 GetAnimalSalePrice(u32 index, u32 species) const;
     u32 CountPregnantAnimals() const;
     i32 Run();
 
     i32 phase;
     bool has_purchased;
     // Sixteen native barn slots; -1 marks an unused sale entry.
-    YodelRanchAnimalSaleEntry animals[16];
-    ShopScreenList<u32, 16> animal_menu;
-    YodelRanchNameTiles name_tiles[17];
+    YodelRanchAnimalSaleEntry animals[Barn::MAX_CAPACITY];
+    ShopScreenList<u32, Barn::MAX_CAPACITY> animal_menu;
+    YodelRanchNameTiles name_tiles[Barn::MAX_CAPACITY + 1];
     FixedStr<127> description;
     FixedStr<99> purchase_description;
-    YodelRanchAnimalDescription animal_descriptions[16];
-    u32 naming_animal_kind;
+    YodelRanchAnimalDescription animal_descriptions[Barn::MAX_CAPACITY];
+    u32 naming_species;
     i32 naming_animal_index;
 };
 
-// Mode selects Article, animal purchase, Tool, animal sale, or a sale-list
-// description. The code belongs to that mode, not one global item-ID domain.
+// The entry kind selects an article ID, tool ID or livestock product slot.
 struct LivestockShopCatalogEntry
 {
     u32 code;
     char const * primary_text;
     u32 price;
     char const * secondary_text;
-    i32 mode;
+    i32 entry_kind;
 };
 
 extern char const gText_LivestockShop_Empty[];
@@ -94,7 +128,7 @@ extern char const gText_LivestockShop_BuyCow[];
 extern char const gText_LivestockShop_BuySheep[];
 extern char const gText_LivestockShop_SellCow[];
 extern char const gText_LivestockShop_SellSheep[];
-extern LivestockShopCatalogEntry const gLivestockShopCatalog[];
+extern LivestockShopCatalogEntry const gLivestockShopCatalog[LIVESTOCK_PRODUCT_COUNT];
 
 extern char const gText_LivestockShop_PageBreak[];
 extern char const gText_LivestockShop_StatusSick[];

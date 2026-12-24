@@ -26,7 +26,9 @@
 #include <algorithm>
 
 PoultryFarmShopSceneCore::PoultryFarmShopSceneCore(GameStateSaveImage * image, u32 resume_mode)
-    : ShopScreenCore(image), phase(resume_mode == 0 ? POULTRY_BROWSE : POULTRY_NAMED_CHICKEN), has_purchased(0),
+    : ShopScreenCore(image),
+      phase(resume_mode == POULTRY_ENTER_SHOP ? POULTRY_BROWSE : POULTRY_NAMED_CHICKEN),
+      has_purchased(0),
       description(gText_PoultryShop_PageBreak)
 {
 }
@@ -49,7 +51,7 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
             u32 item_index = catalog[index];
             PoultryShopCatalogEntry item = gPoultryShopCatalog[item_index];
             u32 tile_id = item_index * PoultryShopNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
-            if (item.mode <= 1) {
+            if (item.product <= POULTRY_PRODUCT_MEDICINE) {
                 ShopScreenRow row;
                 row.x = 16;
                 IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
@@ -57,7 +59,7 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
                 IndexedResourceGroupResult group;
                 row.y = tile_row * 8;
                 u16 icon_id;
-                if (item.mode == 0) {
+                if (item.product == POULTRY_PRODUCT_FEED) {
                     Article article(item.code);
                     icon_id = article.GetIconId();
                 } else {
@@ -71,7 +73,7 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
                 rows.PushBack(row);
             }
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id), 12, 2, 0, 32);
-            if (catalog[index] <= 2) {
+            if (catalog[index] <= POULTRY_PRODUCT_BUY) {
                 DrawMenuDecimal(item.price, &scroll->rows[tile_row][SHOP_PRICE_COLUMN],
                     SHOP_PRICE_FIRST_TILE, 0, 32);
                 Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
@@ -87,7 +89,6 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
     i32 const FIRST_SALE_TILE_ROW = 4;
     i32 tile_row = FIRST_SALE_TILE_ROW;
 
-    u32 const FIRST_CHICKEN_LABEL = 4;
     u32 const AFFECTION_HEART_TILE = 0x1F0;
     u32 const AFFECTION_HEART_PALETTE_BANK = 1;
     u32 const ICON_X = 16;
@@ -124,7 +125,7 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
 
         name_tiles[index].Clear();
         name_tiles[index].DrawStringExt(0, 0, chicken->GetName(), 0, 1);
-        u32 const label_tile = (index + FIRST_CHICKEN_LABEL) * PoultryShopNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
+        u32 const label_tile = (index + POULTRY_PRODUCT_SALE_ROW) * PoultryShopNameTiles::TileCount + SHOP_LABEL_FIRST_TILE;
         // Take the queue address before resolving the name tiles.
         HardwareDmaQueue * available = GetHardwareDmaQueue(&state);
         u32 const * tiles = name_tiles[index].TileData();
@@ -165,18 +166,18 @@ void PoultryFarmShopSceneCore::UpdateDescription(u32 selection)
     PoultryShopCatalogEntry entry = gPoultryShopCatalog[selection];
     char number[20];
     description = gText_PoultryShop_Empty;
-    switch (entry.mode) {
-    case 0:
+    switch (entry.product) {
+    case POULTRY_PRODUCT_FEED:
         SetShopDescriptionText(this, Article(entry.code).GetDesc());
         break;
-    case 1:
+    case POULTRY_PRODUCT_MEDICINE:
         SetShopDescriptionText(this, Tool(entry.code).GetDesc());
         break;
-    case 2:
-    case 3:
+    case POULTRY_PRODUCT_BUY:
+    case POULTRY_PRODUCT_SELL:
         SetShopDescriptionText(this, entry.secondary_text);
         break;
-    case 4: {
+    case POULTRY_PRODUCT_SALE_ROW: {
         Chicken * chicken = save->farm.coop.GetChicken(chickens[selected_row].chicken_index);
         if (chicken->IsSick())
             description += gText_PoultryShop_StatusSick;
@@ -678,7 +679,7 @@ SceneTransitionOwner PoultryFarmShopScene::Run()
 {
     i32 result = core->Run();
     if (result != -1) {
-        SceneTransitionOwner next(new PoultryFarmShopTransition(continuation, save, 1));
+        SceneTransitionOwner next(new PoultryFarmShopTransition(continuation, save, POULTRY_RETURN_FROM_NAMING));
         return SceneTransitionOwner(new SavedNameEntryTransition(next, save, NAME_ENTRY_CHICKEN, result));
     }
     return continuation;
@@ -686,12 +687,12 @@ SceneTransitionOwner PoultryFarmShopScene::Run()
 
 #include FOMT_TEXT_INCLUDE(scene_poultry_farm_shop_1.cc)
 
-PoultryShopCatalogEntry const gPoultryShopCatalog[] = {
-    { ITEM_ARTICLE_CHICKEN_FEED, gText_PoultryShop_Empty      , 10  , gText_PoultryShop_Empty      , 0 },
-    { ITEM_TOOL_ANIMAL_MEDICINE, gText_PoultryShop_Empty      , 1000, gText_PoultryShop_Empty      , 1 },
-    { 2                        , gText_PoultryShop_BuyChicken , 1500, gText_PoultryShop_BuyChicken , 2 },
-    { 3                        , gText_PoultryShop_SellChicken, 0   , gText_PoultryShop_SellChicken, 3 },
-    { 4                        , gText_PoultryShop_Empty      , 0   , gText_PoultryShop_Empty      , 4 },
+PoultryShopCatalogEntry const gPoultryShopCatalog[POULTRY_PRODUCT_COUNT] = {
+    { ITEM_ARTICLE_CHICKEN_FEED       , gText_PoultryShop_Empty      , 10  , gText_PoultryShop_Empty      , POULTRY_PRODUCT_FEED },
+    { ITEM_TOOL_ANIMAL_MEDICINE       , gText_PoultryShop_Empty      , 1000, gText_PoultryShop_Empty      , POULTRY_PRODUCT_MEDICINE },
+    { POULTRY_PRODUCT_BUY             , gText_PoultryShop_BuyChicken , 1500, gText_PoultryShop_BuyChicken , POULTRY_PRODUCT_BUY },
+    { POULTRY_PRODUCT_SELL            , gText_PoultryShop_SellChicken, 0   , gText_PoultryShop_SellChicken, POULTRY_PRODUCT_SELL },
+    { POULTRY_PRODUCT_SALE_ROW        , gText_PoultryShop_Empty      , 0   , gText_PoultryShop_Empty      , POULTRY_PRODUCT_SALE_ROW },
 };
 
 #include FOMT_TEXT_INCLUDE(scene_poultry_farm_shop_2.cc)

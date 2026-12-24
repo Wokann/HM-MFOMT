@@ -677,7 +677,7 @@ void GameScene::OpenYodelRanchShop()
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_YODEL_RANCH_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
-    current->pending_transition = new YodelRanchShopTransition(continuation, current->save, 0);
+    current->pending_transition = new YodelRanchShopTransition(continuation, current->save, LIVESTOCK_ENTER_SHOP);
     current->script_state = SCENE_PHASE_TRANSITION;
 }
 
@@ -704,7 +704,7 @@ void GameScene::OpenPoultryFarmShop()
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_POULTRY_FARM_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
-    current->pending_transition = new PoultryFarmShopTransition(continuation, current->save, 0);
+    current->pending_transition = new PoultryFarmShopTransition(continuation, current->save, POULTRY_ENTER_SHOP);
     current->script_state = SCENE_PHASE_TRANSITION;
 }
 
