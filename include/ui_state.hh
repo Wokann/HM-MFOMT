@@ -2,6 +2,7 @@
 #define UI_STATE_HH
 
 #include "prelude.h"
+#include "constants/dialogue.h"
 #include "new.hh"
 #include "ui_text_commands.hh"
 #include "scene_text_variable_lifetimes.hh"
@@ -32,7 +33,8 @@ enum UiChoiceLayout
 
 enum
 {
-    UI_CHOICE_SLOT_COUNT = 6,
+    UI_CHOICE_PENDING = 0,
+    UI_CHOICE_SLOT_COUNT = CHOICE_OPTION_6,
     UI_CHOICE_PROMPT_MAX_BYTES = 28,
     UI_CHOICE_SINGLE_COLUMN_MAX_BYTES = 26,
     UI_CHOICE_DOUBLE_COLUMN_MAX_BYTES = 12,

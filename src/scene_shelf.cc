@@ -908,10 +908,10 @@ void ShelfSceneCore::Run()
             {
                 switch (ui.GetChoiceResult())
                 {
-                case 1:
+                case CHOICE_OPTION_1:
                     ConfirmWrappedItemMove(static_cast<i32>(sprite->GetHighlightedSlot()), cursor->selection);
                     break;
-                case 2:
+                case CHOICE_OPTION_2:
                     sprite->Hide();
                     break;
                 }
@@ -922,7 +922,7 @@ void ShelfSceneCore::Run()
         case 3:
             if (ui_update_state == UI_WINDOW_READY)
             {
-                if (ui.GetChoiceResult() == 1)
+                if (ui.GetChoiceResult() == CHOICE_OPTION_1)
                     DiscardItem(cursor->selection);
                 UpdateDescription(cursor->selection);
                 phase = 0;

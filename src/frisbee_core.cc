@@ -575,25 +575,25 @@ void UpdateFrisbeeDialogue(FrisbeeCore * core)
             core->dialogue_phase = FRISBEE_DIALOGUE_QUEUE_MESSAGE;
             switch (core->round_phase) {
             case FRISBEE_ROUND_ASK_FOR_EXPLANATION:
-                if (choice == 1) {
+                if (choice == CHOICE_OPTION_1) {
                     core->dialogue_choice = first_option;
                     core->round_phase = FRISBEE_ROUND_DESCRIBE_TIMING;
-                } else if (choice == 2) {
+                } else if (choice == CHOICE_OPTION_2) {
                     core->dialogue_choice = 1;
                     core->dialogue_phase = FRISBEE_DIALOGUE_MESSAGE_COMPLETE;
                 }
                 break;
             case FRISBEE_ROUND_REPEAT_EXPLANATION:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                     core->dialogue_choice = first_option;
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                     core->dialogue_choice = 1;
                 core->dialogue_phase = FRISBEE_DIALOGUE_MESSAGE_COMPLETE;
                 break;
             case FRISBEE_ROUND_ASK_TO_PLAY_AGAIN:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                     core->dialogue_choice = first_option;
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                     core->dialogue_choice = 1;
                 core->dialogue_phase = FRISBEE_DIALOGUE_MESSAGE_COMPLETE;
                 break;

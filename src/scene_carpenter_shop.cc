@@ -695,7 +695,7 @@ void CarpenterShopSceneCore::Run()
         case CARPENTER_CONFIRM_CONSTRUCTION:
             if (dialog_state == UI_WINDOW_READY) {
                 switch (dialog.GetChoiceResult()) {
-                case 1: {
+                case CHOICE_OPTION_1: {
                     CarpenterCatalogEntry * entry = &selection.entry;
                     *entry = gCarpenterCatalog[catalog[selected_row]];
                     save->npcs.gotz.OrderConstruction(entry->construction);
@@ -717,7 +717,7 @@ void CarpenterShopSceneCore::Run()
                     break;
                 }
 
-                case 2:
+                case CHOICE_OPTION_2:
                     SetShopMessageText(this, cancel_prompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                     phase = CARPENTER_OFFER_MORE;
@@ -738,7 +738,7 @@ void CarpenterShopSceneCore::Run()
         case CARPENTER_CONFIRM_REMODEL:
             if (dialog_state == UI_WINDOW_READY) {
                 switch (dialog.GetChoiceResult()) {
-                case 1: {
+                case CHOICE_OPTION_1: {
                     CarpenterCatalogEntry * entry = &selection.entry;
                     *entry = gCarpenterCatalog[remodel_catalog[selected_row]];
                     save->npcs.gotz.OrderConstruction(entry->construction);
@@ -754,7 +754,7 @@ void CarpenterShopSceneCore::Run()
                     break;
                 }
 
-                case 2:
+                case CHOICE_OPTION_2:
                     SetShopMessageText(this, cancel_prompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                     phase = CARPENTER_REBUILD_MAIN_CATALOG;

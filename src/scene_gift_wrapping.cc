@@ -373,14 +373,14 @@ void GiftWrappingSceneCore::Run()
             {
                 switch (ui.GetChoiceResult())
                 {
-                case 1:
+                case CHOICE_OPTION_1:
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_Complete, 0, nullptr);
                     ui.ShowPortrait(0x43);
                     WrapItem(cursor->selection);
                     leave = true;
                     phase = 2;
                     break;
-                case 2:
+                case CHOICE_OPTION_2:
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_SelectItem, 0, nullptr);
                     ui.ShowPortrait(0x43);
                     phase = 2;

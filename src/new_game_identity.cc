@@ -345,19 +345,19 @@ void UpdateNewGameIdentityDialog(NewGameIdentityCore * core)
         case UI_WINDOW_CHOICES:
             switch (core->ui_state->GetChoiceResult())
             {
-            case 1:
+            case CHOICE_OPTION_1:
                 core->choice_made = 1;
                 core->confirmed = 1;
                 break;
-            case 2:
+            case CHOICE_OPTION_2:
                 core->choice_made = 1;
                 core->confirmed = 0;
                 break;
-            case 0:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
+            case UI_CHOICE_PENDING:
+            case CHOICE_OPTION_3:
+            case CHOICE_OPTION_4:
+            case CHOICE_OPTION_5:
+            case CHOICE_OPTION_6:
                 break;
             }
             break;

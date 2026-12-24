@@ -544,13 +544,13 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 break;
             case UI_WINDOW_CHOICES:
                 switch (core->ui_state->GetChoiceResult()) {
-                case 1:
+                case CHOICE_OPTION_1:
                     if (page == HARVESTING_LESSON_OFFER_EXPLANATION)
                         page = HARVESTING_LESSON_INTRODUCTION;
                     else if (page == HARVESTING_LESSON_WAIT_FOR_CHOICE)
                         page = HARVESTING_LESSON_START_MESSAGE;
                     break;
-                case 2:
+                case CHOICE_OPTION_2:
                     if (page == HARVESTING_LESSON_OFFER_EXPLANATION)
                         page = HARVESTING_LESSON_START_MESSAGE;
                     else if (page == HARVESTING_LESSON_WAIT_FOR_CHOICE) {

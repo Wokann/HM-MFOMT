@@ -1667,11 +1667,11 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
             case COOKING_DIALOGUE_CONFIRM_INGREDIENTS:
             case COOKING_DIALOGUE_PREPARED_RECIPE:
             case COOKING_DIALOGUE_STORED_RECIPE:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                     core->dialogue_choice = 0;
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                     core->dialogue_choice = 1;
-                else if (choice == 3)
+                else if (choice == CHOICE_OPTION_3)
                     core->dialogue_choice = 2;
                 core->dialogue_phase = COOKING_DIALOGUE_WAIT_FOR_CLOSE;
                 break;

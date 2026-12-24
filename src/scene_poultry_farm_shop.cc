@@ -625,7 +625,7 @@ i32 PoultryFarmShopSceneCore::Run()
                 if (dialog_state == UI_WINDOW_READY) {
                     u32 choice = dialog.GetChoiceResult();
                     switch (choice) {
-                    case 1: {
+                    case CHOICE_OPTION_1: {
                         // Snapshot both sale fields before the money and coop updates.
                         PoultryShopChickenSaleEntry entry;
                         PoultryShopChickenSaleEntry * sale = &entry;
@@ -639,7 +639,7 @@ i32 PoultryFarmShopSceneCore::Run()
                         has_purchased = choice;
                         break;
                     }
-                    case 2:
+                    case CHOICE_OPTION_2:
                         HideUiWindowPortrait(&dialog);
                         phase = POULTRY_SELL;
                         previous_selected_row = -1;

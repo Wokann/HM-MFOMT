@@ -904,7 +904,7 @@ i32 YodelRanchShopSceneCore::Run()
             case LIVESTOCK_CONFIRM_SALE:
                 if (dialog_state == UI_WINDOW_READY) {
                     switch (dialog.GetChoiceResult()) {
-                    case 1: {
+                    case CHOICE_OPTION_1: {
                         // Take a copy before crediting the account and removing the animal.
                         YodelRanchAnimalSaleEntry sale;
                         sale = animals[selected_row];
@@ -928,7 +928,7 @@ i32 YodelRanchShopSceneCore::Run()
                         has_purchased = true;
                         break;
                     }
-                    case 2:
+                    case CHOICE_OPTION_2:
                         HideUiWindowPortrait(&dialog);
                         phase = LIVESTOCK_SELL;
                         previous_selected_row = -1;

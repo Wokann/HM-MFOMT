@@ -711,13 +711,13 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
             case UI_WINDOW_CHOICES: {
                 i32 choice = core->ui_state->GetChoiceResult();
                 switch (choice) {
-                case 1:
+                case CHOICE_OPTION_1:
                     if (page == WATERING_LESSON_ASK_FOR_INSTRUCTIONS)
                         page = WATERING_LESSON_INTRO_TRANSITION;
                     else if (page == WATERING_LESSON_ASK_TO_REPEAT)
                         page = WATERING_LESSON_START_TRANSITION;
                     break;
-                case 2:
+                case CHOICE_OPTION_2:
                     if (page == WATERING_LESSON_ASK_FOR_INSTRUCTIONS) {
                         page = WATERING_LESSON_START_TRANSITION;
                     } else if (page == WATERING_LESSON_ASK_TO_REPEAT) {

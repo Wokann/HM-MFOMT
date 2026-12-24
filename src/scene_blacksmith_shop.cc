@@ -422,7 +422,7 @@ u32 BlacksmithShopSceneCore::Run()
             case BLACKSMITH_READ_CRAFT_CHOICE:
                 if (dialog_state == UI_WINDOW_READY) {
                     switch (dialog.GetChoiceResult()) {
-                    case 1:
+                    case CHOICE_OPTION_1:
                         SetShopMessageText(this, gText_Blacksmith_StartWork);
                         dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                         switch (catalog[selected_row]) {
@@ -451,7 +451,7 @@ u32 BlacksmithShopSceneCore::Run()
                         phase = BLACKSMITH_FINISH_ORDER;
                         has_purchased = true;
                         break;
-                    case 2:
+                    case CHOICE_OPTION_2:
                         SetShopMessageText(this, gText_Blacksmith_CannotChangeMind);
                         dialog.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                         phase = BLACKSMITH_PROMPT_MORE_KEEP_PORTRAIT;

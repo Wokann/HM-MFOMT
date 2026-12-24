@@ -716,10 +716,10 @@ void UpdateNameInputConfirmation(NewGameNameInputCore * core)
                 {
                     u32 selection = core->ui_state->GetChoiceResult();
                     switch (selection) {
-                    case 1:
+                    case CHOICE_OPTION_1:
                         core->accept_name_pending = selection;
                         break;
-                    case 2:
+                    case CHOICE_OPTION_2:
                         core->resume_editing_pending = 1;
                         break;
                     }

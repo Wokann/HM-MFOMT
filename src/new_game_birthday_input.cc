@@ -163,8 +163,8 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
         } else if (core->dialogue_state == 4) {
             u32 selection = core->ui_state->GetChoiceResult();
             core->dialogue_state = 5;
-            if (selection == 1) core->dialogue_choice = 0;
-            else if (selection == 2) core->dialogue_choice = 1;
+            if (selection == CHOICE_OPTION_1) core->dialogue_choice = 0;
+            else if (selection == CHOICE_OPTION_2) core->dialogue_choice = 1;
         } else if (core->dialogue_state == 3) {
             core->dialogue_state = 5;
             SetUiWindowPromptChoices(core->ui_state.Get(), gText_NewGameBirthdayInput_Confirmation,

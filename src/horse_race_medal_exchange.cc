@@ -244,25 +244,25 @@ void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core)
             switch (core->phase)
             {
             case HORSE_RACE_EXCHANGE_CONFIRM_EXIT:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                 {
                     core->dialogue_choice = 0;
                     core->phase = HORSE_RACE_EXCHANGE_EXIT_ACCEPTED;
                 }
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                 {
                     core->dialogue_choice = 1;
                     core->phase = HORSE_RACE_EXCHANGE_EXIT_DECLINED;
                 }
                 break;
             case HORSE_RACE_EXCHANGE_CONFIRM_PRIZE:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                 {
                     core->dialogue_choice = 0;
                     core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_DISMISSAL;
                     core->phase = HORSE_RACE_EXCHANGE_REDEEM_PRIZE;
                 }
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                 {
                     core->dialogue_choice = 1;
                     core->phase = HORSE_RACE_EXCHANGE_DECLINE_PRIZE;

@@ -588,7 +588,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
         case BLACKSMITH_UPGRADE_WAIT_FOR_ANSWER:
             if (ui_update_state == UI_WINDOW_READY) {
                 switch (ui.GetChoiceResult()) {
-                case 1:
+                case CHOICE_OPTION_1:
                     if (confirm_downgrade) {
                         confirm_downgrade = false;
                         phase = BLACKSMITH_UPGRADE_DISPLAY_WORK_ORDER;
@@ -608,7 +608,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                         phase = BLACKSMITH_UPGRADE_LEAVE_WITH_ORDER;
                     }
                     break;
-                case 2:
+                case CHOICE_OPTION_2:
                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_CannotChangeMind);
                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                     ore_sprite->Hide();

@@ -761,39 +761,39 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
             switch (core->phase)
             {
             case HORSE_RACE_PHASE_CONFIRM_CANCEL:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                 {
                     core->dialogue_choice = 0;
                     core->phase = HORSE_RACE_PHASE_CANCEL_ACCEPTED;
                 }
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                 {
                     core->dialogue_choice = 1;
                     core->phase = HORSE_RACE_PHASE_CANCEL_DECLINED;
                 }
                 break;
             case HORSE_RACE_PHASE_CONFIRM_PURCHASE:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                 {
                     core->dialogue_choice = 0;
                     core->phase = HORSE_RACE_PHASE_PURCHASE_ACCEPTED;
                 }
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                 {
                     core->dialogue_choice = 1;
                     core->phase = HORSE_RACE_PHASE_PURCHASE_DECLINED;
                 }
                 break;
             case HORSE_RACE_PHASE_OFFER_EXPLANATION:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                     core->phase = HORSE_RACE_PHASE_EXPLAIN_BASICS;
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                     core->phase = HORSE_RACE_PHASE_READY_TO_RACE;
                 break;
             case HORSE_RACE_PHASE_CONFIRM_EXPLANATION:
-                if (choice == 1)
+                if (choice == CHOICE_OPTION_1)
                     core->phase = HORSE_RACE_PHASE_READY_TO_RACE;
-                else if (choice == 2)
+                else if (choice == CHOICE_OPTION_2)
                     core->phase = HORSE_RACE_PHASE_EXPLAIN_BASICS;
                 break;
             }

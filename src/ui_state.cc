@@ -2,7 +2,6 @@
 #include "config.h"
 #include "obj_palette_collection.hh"
 #include "gbaio.h"
-#include "constants/dialogue.h"
 #include "constants/songs.h"
 #include "hardware_display_state.hh"
 #include "hardware_input.hh"
@@ -284,7 +283,7 @@ UiStatePayload::UiStatePayload(u32 background, u32 screen, u32 palette_bank,
           gUiSharedTileByteCount / TILE_SIZE_4BPP, mode == 1),
       window(screen_block, first_tile, background_palette,
           palette.GetIndex()),
-      choice_index(0), hand_cursor(&gUiHandCursorArchive),
+      choice_index(UI_CHOICE_PENDING), hand_cursor(&gUiHandCursorArchive),
       choice_cursor(&gDialogueChoiceCursorArchive),
       choice_handle(&choice_cursor, 0, 256), choice_state(shared.Get(7)),
       portrait_flags(), portrait(), portrait_palette(resources.Get()), nameplate_flags(),
@@ -1122,7 +1121,7 @@ u8 UiStateOwner::EnableResume() const
 u32 UiStateOwner::GetChoiceResult() const
 {
     if (value->state == UI_WINDOW_CHOICES)
-        return 0;
+        return UI_CHOICE_PENDING;
     return value->choice_index;
 }
 

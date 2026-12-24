@@ -830,13 +830,13 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 break;
             case UI_WINDOW_CHOICES:
                 switch (ui_state->GetChoiceResult()) {
-                case 1:
+                case CHOICE_OPTION_1:
                     if (lesson == ANIMAL_CARE_LESSON_OFFER_EXPLANATION)
                         lesson = ANIMAL_CARE_LESSON_OPEN_INTRODUCTION;
                     else if (lesson == ANIMAL_CARE_LESSON_ASK_TO_REPEAT)
                         lesson = ANIMAL_CARE_LESSON_OPEN_START_MESSAGE;
                     break;
-                case 2:
+                case CHOICE_OPTION_2:
                     if (lesson == ANIMAL_CARE_LESSON_OFFER_EXPLANATION)
                         lesson = ANIMAL_CARE_LESSON_OPEN_START_MESSAGE;
                     else if (lesson == ANIMAL_CARE_LESSON_ASK_TO_REPEAT) {
