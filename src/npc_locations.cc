@@ -10,43 +10,43 @@ static inline void InitializeNpcLocation(ActorLocation * destination, Location c
     destination->facing = facing;
 }
 
-ActorLocation * InitializeSouthTownNpcLocation1(ActorLocation * location, u32 slot)
+ActorLocation * InitializeSouthTownChickenLocation(ActorLocation * location, u32 slot)
 {
     switch (slot)
     {
-    case 0:
+    case SOUTH_TOWN_ANIMAL_SLOT_1:
     default:
         InitializeNpcLocation(location, Location(MAP_SOUTH_SIDE_TOWN, 392, 344), FACING_DOWN);
         break;
-    case 1:
+    case SOUTH_TOWN_ANIMAL_SLOT_2:
         InitializeNpcLocation(location, Location(MAP_SOUTH_SIDE_TOWN, 376, 296), FACING_DOWN);
         break;
-    case 2:
+    case SOUTH_TOWN_ANIMAL_SLOT_3:
         InitializeNpcLocation(location, Location(MAP_SOUTH_SIDE_TOWN, 392, 248), FACING_DOWN);
         break;
     }
     return location;
 }
 
-ActorLocation * InitializeSouthTownNpcLocation2(ActorLocation * location, u32 slot)
+ActorLocation * InitializeSouthTownCowLocation(ActorLocation * location, u32 slot)
 {
     switch (slot)
     {
-    case 0:
+    case SOUTH_TOWN_ANIMAL_SLOT_1:
     default:
         InitializeNpcLocation(location, Location(MAP_SOUTH_SIDE_TOWN, 960, 408), FACING_DOWN);
         break;
-    case 1:
+    case SOUTH_TOWN_ANIMAL_SLOT_2:
         InitializeNpcLocation(location, Location(MAP_SOUTH_SIDE_TOWN, 1096, 416), FACING_DOWN);
         break;
-    case 2:
+    case SOUTH_TOWN_ANIMAL_SLOT_3:
         InitializeNpcLocation(location, Location(MAP_SOUTH_SIDE_TOWN, 1176, 344), FACING_DOWN);
         break;
     }
     return location;
 }
 
-ActorLocation * InitializeYodelRanchHouseNpcLocation(ActorLocation * location)
+ActorLocation * InitializeHannahLocation(ActorLocation * location)
 {
     InitializeNpcLocation(location, Location(MAP_YODEL_RANCH_HOUSE_1F, 184, 72), FACING_DOWN);
     return location;

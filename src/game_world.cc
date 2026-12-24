@@ -1403,24 +1403,24 @@ void GameSceneWorld::RebuildEntity(u32 entity_id)
             entity = new ScriptVisualEffectActor(this, records + index);
         }
             break;
-        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_1:
-        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_2:
-        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_3:
+        case ENTITY_SOUTH_TOWN_CHICKEN_SLOT_1:
+        case ENTITY_SOUTH_TOWN_CHICKEN_SLOT_2:
+        case ENTITY_SOUTH_TOWN_CHICKEN_SLOT_3:
         {
-            u32 const index = entity_id - ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_1;
-            entity = CreateSouthTownRoamingNpc1(this, save->npcs.GetSouthTownNpcLocation1(index), index);
+            u32 const index = entity_id - ENTITY_SOUTH_TOWN_CHICKEN_SLOT_1;
+            entity = CreateSouthTownChicken(this, save->npcs.GetSouthTownChickenLocation(index), index);
         }
             break;
-        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_1:
-        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_2:
-        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_3:
+        case ENTITY_SOUTH_TOWN_COW_SLOT_1:
+        case ENTITY_SOUTH_TOWN_COW_SLOT_2:
+        case ENTITY_SOUTH_TOWN_COW_SLOT_3:
         {
-            u32 const index = entity_id - ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_1;
-            entity = CreateSouthTownRoamingNpc2(this, save->npcs.GetSouthTownNpcLocation2(index), index);
+            u32 const index = entity_id - ENTITY_SOUTH_TOWN_COW_SLOT_1;
+            entity = CreateSouthTownCow(this, save->npcs.GetSouthTownCowLocation(index), index);
         }
             break;
-        case ENTITY_YODEL_RANCH_HOUSE_VISITOR:
-            entity = CreateYodelRanchHouseRoamingNpc(this, save->npcs.GetYodelRanchHouseNpcLocation());
+        case ENTITY_HANNAH:
+            entity = CreateHannahActor(this, save->npcs.GetHannahLocation());
             break;
         case ENTITY_INN_SECOND_FLOOR_VISITOR:
             entity = CreateInnSecondFloorRoamingNpc(this, save->npcs.GetInnSecondFloorNpcLocation());

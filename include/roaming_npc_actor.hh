@@ -32,9 +32,9 @@ struct RoamingNpcActor : AActorEntity
 };
 
 
-struct SouthTownRoamingNpc1 : RoamingNpcActor
+struct SouthTownChicken : RoamingNpcActor
 {
-    SouthTownRoamingNpc1(GameObject * game_object, ActorLocation * saved_location, u32 index);
+    SouthTownChicken(GameObject * game_object, ActorLocation * saved_location, u32 index);
     virtual EntityVisualController * CreateVisualController();
     virtual void ResetLocation();
     virtual u32 SelectNextBehavior();
@@ -46,9 +46,9 @@ struct SouthTownRoamingNpc1 : RoamingNpcActor
 };
 
 
-struct SouthTownRoamingNpc2 : RoamingNpcActor
+struct SouthTownCow : RoamingNpcActor
 {
-    SouthTownRoamingNpc2(GameObject * game_object, ActorLocation * saved_location, u32 index);
+    SouthTownCow(GameObject * game_object, ActorLocation * saved_location, u32 index);
     virtual EntityVisualController * CreateVisualController();
     virtual void ResetLocation();
     virtual u32 SelectNextBehavior();
@@ -60,9 +60,15 @@ struct SouthTownRoamingNpc2 : RoamingNpcActor
 };
 
 
-struct YodelRanchHouseRoamingNpc : RoamingNpcActor
+struct HannahActor : RoamingNpcActor
 {
-    YodelRanchHouseRoamingNpc(GameObject * game_object, ActorLocation * saved_location);
+    enum Behavior {
+        IDLE, WALK, RUN, STATIONARY_3, STATIONARY_4, STATIONARY_5,
+        STATIONARY_6, STATIONARY_7, SLEEP, STATIONARY_9, STATIONARY_10,
+        MOVE_11, JUMP, BEHAVIOR_COUNT,
+    };
+
+    HannahActor(GameObject * game_object, ActorLocation * saved_location);
     virtual EntityVisualController * CreateVisualController();
     virtual void ResetLocation();
     virtual u32 SelectNextBehavior();
@@ -73,6 +79,8 @@ struct YodelRanchHouseRoamingNpc : RoamingNpcActor
 
 struct InnSecondFloorRoamingNpc : RoamingNpcActor
 {
+    enum Behavior { IDLE, WALK, STATIONARY_2, BEHAVIOR_COUNT };
+
     InnSecondFloorRoamingNpc(GameObject * game_object, ActorLocation * saved_location);
     virtual EntityVisualController * CreateVisualController();
     virtual void ResetLocation();
@@ -86,23 +94,23 @@ struct InnSecondFloorRoamingNpc : RoamingNpcActor
 EXTERN_C
 
 // Create an owned actor that borrows its saved location.
-RoamingNpcActor * CreateSouthTownRoamingNpc1(GameObject * game_object,
+RoamingNpcActor * CreateSouthTownChicken(GameObject * game_object,
     ActorLocation * saved_location, u32 index);
-RoamingNpcActor * CreateSouthTownRoamingNpc2(GameObject * game_object,
+RoamingNpcActor * CreateSouthTownCow(GameObject * game_object,
     ActorLocation * saved_location, u32 index);
-RoamingNpcActor * CreateYodelRanchHouseRoamingNpc(GameObject * game_object,
+RoamingNpcActor * CreateHannahActor(GameObject * game_object,
     ActorLocation * saved_location);
 RoamingNpcActor * CreateInnSecondFloorRoamingNpc(GameObject * game_object,
     ActorLocation * saved_location);
 
 EXTERN_C_END
 
-extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc1BehaviorTimings[];
-extern "C" u16 const gSouthTownRoamingNpc1BehaviorAnimations[];
-extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc2BehaviorTimings[];
-extern "C" u16 const gSouthTownRoamingNpc2BehaviorAnimations[];
-extern "C" ActorBehaviorTiming const gYodelRanchHouseRoamingNpcBehaviorTimings[];
-extern "C" u16 const gYodelRanchHouseRoamingNpcBehaviorAnimations[];
+extern "C" ActorBehaviorTiming const gSouthTownChickenBehaviorTimings[];
+extern "C" u16 const gSouthTownChickenBehaviorAnimations[];
+extern "C" ActorBehaviorTiming const gSouthTownCowBehaviorTimings[];
+extern "C" u16 const gSouthTownCowBehaviorAnimations[];
+extern "C" ActorBehaviorTiming const gHannahBehaviorTimings[];
+extern "C" u16 const gHannahBehaviorAnimations[];
 extern "C" ActorBehaviorTiming const gInnSecondFloorRoamingNpcBehaviorTimings[];
 extern "C" u16 const gInnSecondFloorRoamingNpcBehaviorAnimations[];
 

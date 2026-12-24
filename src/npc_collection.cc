@@ -426,29 +426,29 @@ u32 NpcCollection::GetBlacksmithPurchases() const
     return blacksmith_purchases;
 }
 
-ActorLocation const * NpcCollection::GetSouthTownNpcLocation1(u32 slot) const
+ActorLocation const * NpcCollection::GetSouthTownChickenLocation(u32 slot) const
 {
     switch (slot) {
-    case 0:
-    default: return &locations.south_town_1_0;
-    case 1: return &locations.south_town_1_1;
-    case 2: return &locations.south_town_1_2;
+    case SOUTH_TOWN_ANIMAL_SLOT_1:
+    default: return &locations.south_town_chicken_1;
+    case SOUTH_TOWN_ANIMAL_SLOT_2: return &locations.south_town_chicken_2;
+    case SOUTH_TOWN_ANIMAL_SLOT_3: return &locations.south_town_chicken_3;
     }
 }
 
-ActorLocation const * NpcCollection::GetSouthTownNpcLocation2(u32 slot) const
+ActorLocation const * NpcCollection::GetSouthTownCowLocation(u32 slot) const
 {
     switch (slot) {
-    case 0:
-    default: return &locations.south_town_2_0;
-    case 1: return &locations.south_town_2_1;
-    case 2: return &locations.south_town_2_2;
+    case SOUTH_TOWN_ANIMAL_SLOT_1:
+    default: return &locations.south_town_cow_1;
+    case SOUTH_TOWN_ANIMAL_SLOT_2: return &locations.south_town_cow_2;
+    case SOUTH_TOWN_ANIMAL_SLOT_3: return &locations.south_town_cow_3;
     }
 }
 
-ActorLocation const * NpcCollection::GetYodelRanchHouseNpcLocation() const
+ActorLocation const * NpcCollection::GetHannahLocation() const
 {
-    return &locations.yodel_ranch_house;
+    return &locations.hannah;
 }
 
 ActorLocation const * NpcCollection::GetInnSecondFloorNpcLocation() const
@@ -579,29 +579,29 @@ void NpcCollection::AddBlacksmithPurchases(u32 count)
     blacksmith_purchases = std::min(blacksmith_purchases + count, 55u);
 }
 
-ActorLocation * NpcCollection::GetSouthTownNpcLocation1(u32 slot)
+ActorLocation * NpcCollection::GetSouthTownChickenLocation(u32 slot)
 {
     switch (slot) {
-    case 0:
-    default: return &locations.south_town_1_0;
-    case 1: return &locations.south_town_1_1;
-    case 2: return &locations.south_town_1_2;
+    case SOUTH_TOWN_ANIMAL_SLOT_1:
+    default: return &locations.south_town_chicken_1;
+    case SOUTH_TOWN_ANIMAL_SLOT_2: return &locations.south_town_chicken_2;
+    case SOUTH_TOWN_ANIMAL_SLOT_3: return &locations.south_town_chicken_3;
     }
 }
 
-ActorLocation * NpcCollection::GetSouthTownNpcLocation2(u32 slot)
+ActorLocation * NpcCollection::GetSouthTownCowLocation(u32 slot)
 {
     switch (slot) {
-    case 0:
-    default: return &locations.south_town_2_0;
-    case 1: return &locations.south_town_2_1;
-    case 2: return &locations.south_town_2_2;
+    case SOUTH_TOWN_ANIMAL_SLOT_1:
+    default: return &locations.south_town_cow_1;
+    case SOUTH_TOWN_ANIMAL_SLOT_2: return &locations.south_town_cow_2;
+    case SOUTH_TOWN_ANIMAL_SLOT_3: return &locations.south_town_cow_3;
     }
 }
 
-ActorLocation * NpcCollection::GetYodelRanchHouseNpcLocation()
+ActorLocation * NpcCollection::GetHannahLocation()
 {
-    return &locations.yodel_ranch_house;
+    return &locations.hannah;
 }
 
 ActorLocation * NpcCollection::GetInnSecondFloorNpcLocation()
@@ -778,20 +778,20 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
         }
     }
     ActorLocation location;
-    InitializeSouthTownNpcLocation1(&location, 0);
-    locations.south_town_1_0 = location;
-    InitializeSouthTownNpcLocation1(&location, 1);
-    locations.south_town_1_1 = location;
-    InitializeSouthTownNpcLocation1(&location, 2);
-    locations.south_town_1_2 = location;
-    InitializeSouthTownNpcLocation2(&location, 0);
-    locations.south_town_2_0 = location;
-    InitializeSouthTownNpcLocation2(&location, 1);
-    locations.south_town_2_1 = location;
-    InitializeSouthTownNpcLocation2(&location, 2);
-    locations.south_town_2_2 = location;
-    InitializeYodelRanchHouseNpcLocation(&location);
-    locations.yodel_ranch_house = location;
+    InitializeSouthTownChickenLocation(&location, SOUTH_TOWN_ANIMAL_SLOT_1);
+    locations.south_town_chicken_1 = location;
+    InitializeSouthTownChickenLocation(&location, SOUTH_TOWN_ANIMAL_SLOT_2);
+    locations.south_town_chicken_2 = location;
+    InitializeSouthTownChickenLocation(&location, SOUTH_TOWN_ANIMAL_SLOT_3);
+    locations.south_town_chicken_3 = location;
+    InitializeSouthTownCowLocation(&location, SOUTH_TOWN_ANIMAL_SLOT_1);
+    locations.south_town_cow_1 = location;
+    InitializeSouthTownCowLocation(&location, SOUTH_TOWN_ANIMAL_SLOT_2);
+    locations.south_town_cow_2 = location;
+    InitializeSouthTownCowLocation(&location, SOUTH_TOWN_ANIMAL_SLOT_3);
+    locations.south_town_cow_3 = location;
+    InitializeHannahLocation(&location);
+    locations.hannah = location;
     InitializeInnSecondFloorNpcLocation(&location);
     locations.inn_second_floor = location;
 }

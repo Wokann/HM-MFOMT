@@ -3,12 +3,16 @@
 
 #include "actor.hh"
 
-// Preset locations used by the NPC roster and actor location refreshes.
-// The two south-town groups are distinguished by their verified coordinates;
-// their character identities have not been established.
-ActorLocation * InitializeSouthTownNpcLocation1(ActorLocation * location, u32 slot);
-ActorLocation * InitializeSouthTownNpcLocation2(ActorLocation * location, u32 slot);
-ActorLocation * InitializeYodelRanchHouseNpcLocation(ActorLocation * location);
+// Each animal group uses a separate set of three saved positions.
+enum SouthTownAnimalSlot {
+    SOUTH_TOWN_ANIMAL_SLOT_1,
+    SOUTH_TOWN_ANIMAL_SLOT_2,
+    SOUTH_TOWN_ANIMAL_SLOT_3,
+};
+
+ActorLocation * InitializeSouthTownChickenLocation(ActorLocation * location, u32 slot);
+ActorLocation * InitializeSouthTownCowLocation(ActorLocation * location, u32 slot);
+ActorLocation * InitializeHannahLocation(ActorLocation * location);
 ActorLocation * InitializeInnSecondFloorNpcLocation(ActorLocation * location);
 
 

@@ -12,43 +12,42 @@
 #include "van.hh"
 
 // Eight saved preset positions, distinct from each character's own location.
-// Their character associations are not yet established.
 struct NpcCollectionLocations
 {
     NpcCollectionLocations();
     NpcCollectionLocations(NpcCollectionLocations const & other);
 
-    /* +00 */ ActorLocation south_town_1_0;
-    /* +08 */ ActorLocation south_town_1_1;
-    /* +10 */ ActorLocation south_town_1_2;
-    /* +18 */ ActorLocation south_town_2_0;
-    /* +20 */ ActorLocation south_town_2_1;
-    /* +28 */ ActorLocation south_town_2_2;
-    /* +30 */ ActorLocation yodel_ranch_house;
+    /* +00 */ ActorLocation south_town_chicken_1;
+    /* +08 */ ActorLocation south_town_chicken_2;
+    /* +10 */ ActorLocation south_town_chicken_3;
+    /* +18 */ ActorLocation south_town_cow_1;
+    /* +20 */ ActorLocation south_town_cow_2;
+    /* +28 */ ActorLocation south_town_cow_3;
+    /* +30 */ ActorLocation hannah;
     /* +38 */ ActorLocation inn_second_floor;
 };
 
 inline NpcCollectionLocations::NpcCollectionLocations()
 {
-    InitializeSouthTownNpcLocation1(&south_town_1_0, 0);
-    InitializeSouthTownNpcLocation1(&south_town_1_1, 1);
-    InitializeSouthTownNpcLocation1(&south_town_1_2, 2);
-    InitializeSouthTownNpcLocation2(&south_town_2_0, 0);
-    InitializeSouthTownNpcLocation2(&south_town_2_1, 1);
-    InitializeSouthTownNpcLocation2(&south_town_2_2, 2);
-    InitializeYodelRanchHouseNpcLocation(&yodel_ranch_house);
+    InitializeSouthTownChickenLocation(&south_town_chicken_1, SOUTH_TOWN_ANIMAL_SLOT_1);
+    InitializeSouthTownChickenLocation(&south_town_chicken_2, SOUTH_TOWN_ANIMAL_SLOT_2);
+    InitializeSouthTownChickenLocation(&south_town_chicken_3, SOUTH_TOWN_ANIMAL_SLOT_3);
+    InitializeSouthTownCowLocation(&south_town_cow_1, SOUTH_TOWN_ANIMAL_SLOT_1);
+    InitializeSouthTownCowLocation(&south_town_cow_2, SOUTH_TOWN_ANIMAL_SLOT_2);
+    InitializeSouthTownCowLocation(&south_town_cow_3, SOUTH_TOWN_ANIMAL_SLOT_3);
+    InitializeHannahLocation(&hannah);
     InitializeInnSecondFloorNpcLocation(&inn_second_floor);
 }
 
 // Preserve the eight distinct saved location records, in physical order.
 inline NpcCollectionLocations::NpcCollectionLocations(NpcCollectionLocations const & other)
-    : south_town_1_0(other.south_town_1_0),
-      south_town_1_1(other.south_town_1_1),
-      south_town_1_2(other.south_town_1_2),
-      south_town_2_0(other.south_town_2_0),
-      south_town_2_1(other.south_town_2_1),
-      south_town_2_2(other.south_town_2_2),
-      yodel_ranch_house(other.yodel_ranch_house),
+    : south_town_chicken_1(other.south_town_chicken_1),
+      south_town_chicken_2(other.south_town_chicken_2),
+      south_town_chicken_3(other.south_town_chicken_3),
+      south_town_cow_1(other.south_town_cow_1),
+      south_town_cow_2(other.south_town_cow_2),
+      south_town_cow_3(other.south_town_cow_3),
+      hannah(other.hannah),
       inn_second_floor(other.inn_second_floor)
 {
 }
@@ -127,12 +126,12 @@ struct NpcCollection
     void AddBlacksmithPurchases(u32 count);
 
     // South-town slots 1 and 2 select their entries; all other values use 0.
-    ActorLocation const * GetSouthTownNpcLocation1(u32 slot) const;
-    ActorLocation * GetSouthTownNpcLocation1(u32 slot);
-    ActorLocation const * GetSouthTownNpcLocation2(u32 slot) const;
-    ActorLocation * GetSouthTownNpcLocation2(u32 slot);
-    ActorLocation const * GetYodelRanchHouseNpcLocation() const;
-    ActorLocation * GetYodelRanchHouseNpcLocation();
+    ActorLocation const * GetSouthTownChickenLocation(u32 slot) const;
+    ActorLocation * GetSouthTownChickenLocation(u32 slot);
+    ActorLocation const * GetSouthTownCowLocation(u32 slot) const;
+    ActorLocation * GetSouthTownCowLocation(u32 slot);
+    ActorLocation const * GetHannahLocation() const;
+    ActorLocation * GetHannahLocation();
     ActorLocation const * GetInnSecondFloorNpcLocation() const;
     ActorLocation * GetInnSecondFloorNpcLocation();
 

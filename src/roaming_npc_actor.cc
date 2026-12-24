@@ -3,6 +3,9 @@
 #include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/weather.h"
+#include "barn_animal.hh"
+#include "chicken.hh"
+#include "mfomt_scripts.h"
 #include "random.hh"
 #include "roaming_npc_actor.hh"
 
@@ -16,7 +19,7 @@ extern "C" char const gCppRuntimeError_EntityUiSecond[] =
 
 // These weighted behavior-timing records share the animal-table layout.
 // The fourth byte remains unnamed until a caller establishes its meaning.
-extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc1BehaviorTimings[] ALIGN(4) = {
+extern "C" ActorBehaviorTiming const gSouthTownChickenBehaviorTimings[] ALIGN(4) = {
     { 0x0A, 0x01, 0x02, 0x00 },
     { 0x32, 0x01, 0x02, 0x00 },
     { 0x1E, 0x01, 0x02, 0x00 },
@@ -29,9 +32,7 @@ extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc1BehaviorTimings[] ALIG
     { 0x00, 0x00, 0x00, 0x00 },
 };
 
-// The following physical ROM range is byte-identical in both revisions.
-// Keep address-derived names until a native caller establishes a semantic one.
-extern "C" u16 const gSouthTownRoamingNpc1BehaviorAnimations[] = {
+extern "C" u16 const gSouthTownChickenBehaviorAnimations[] = {
     ANIMATION_CHICKEN_IDLE,
     ANIMATION_CHICKEN_WALK,
     ANIMATION_CHICKEN_WAITING,
@@ -40,7 +41,7 @@ extern "C" u16 const gSouthTownRoamingNpc1BehaviorAnimations[] = {
     0,
 };
 
-extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc2BehaviorTimings[] = {
+extern "C" ActorBehaviorTiming const gSouthTownCowBehaviorTimings[] = {
     { 0x0A, 0x01, 0x02, 0x00 },
     { 0x2D, 0x01, 0x02, 0x00 },
     { 0x1E, 0x01, 0x02, 0x00 },
@@ -57,7 +58,7 @@ extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc2BehaviorTimings[] = {
     { 0x00, 0x00, 0x00, 0x00 },
 };
 
-extern "C" u16 const gSouthTownRoamingNpc2BehaviorAnimations[] = {
+extern "C" u16 const gSouthTownCowBehaviorAnimations[] = {
     ANIMATION_COW_IDLE,
     ANIMATION_COW_WALK,
     ANIMATION_COW_STATIONARY_2,
@@ -68,7 +69,7 @@ extern "C" u16 const gSouthTownRoamingNpc2BehaviorAnimations[] = {
     0,
 };
 
-extern "C" ActorBehaviorTiming const gYodelRanchHouseRoamingNpcBehaviorTimings[] = {
+extern "C" ActorBehaviorTiming const gHannahBehaviorTimings[] = {
     { 0x0A, 0x01, 0x02, 0x00 },
     { 0x1E, 0x01, 0x02, 0x00 },
     { 0x0A, 0x01, 0x02, 0x00 },
@@ -97,7 +98,7 @@ extern "C" ActorBehaviorTiming const gYodelRanchHouseRoamingNpcBehaviorTimings[]
     { 0x00, 0x00, 0x00, 0x00 },
 };
 
-extern "C" u16 const gYodelRanchHouseRoamingNpcBehaviorAnimations[] = {
+extern "C" u16 const gHannahBehaviorAnimations[] = {
     ANIMATION_YODEL_RANCH_DOG_IDLE,
     ANIMATION_YODEL_RANCH_DOG_WALK,
     ANIMATION_YODEL_RANCH_DOG_RUN,
@@ -148,16 +149,16 @@ void RoamingNpcActor::SetRoamingSpeed(i32 speed)
 
     switch (direction)
     {
-    case 0:
+    case FACING_DOWN:
         y_speed = speed;
         break;
-    case 1:
+    case FACING_UP:
         y_speed = -speed;
         break;
-    case 2:
+    case FACING_LEFT:
         x_speed = -speed;
         break;
-    case 3:
+    case FACING_RIGHT:
         x_speed = speed;
         break;
     }
@@ -292,15 +293,15 @@ static inline ActorBehaviorTiming const & SelectRoamingBehavior(
     return timing;
 }
 
-u32 SouthTownRoamingNpc1::SelectNextBehavior()
+u32 SouthTownChicken::SelectNextBehavior()
 {
     u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;
-    ActorBehaviorTiming const * table = gSouthTownRoamingNpc1BehaviorTimings + night * 5;
+    ActorBehaviorTiming const * table = gSouthTownChickenBehaviorTimings + night * CHICKEN_BEHAVIOR_COUNT;
     u32 behavior;
-    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 5, behavior);
+    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, CHICKEN_BEHAVIOR_COUNT, behavior);
     u32 duration = timing.SelectDuration(60);
     u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
     if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK) {
@@ -312,14 +313,14 @@ u32 SouthTownRoamingNpc1::SelectNextBehavior()
     return duration;
 }
 
-EntityVisualController * SouthTownRoamingNpc1::CreateVisualController()
+EntityVisualController * SouthTownChicken::CreateVisualController()
 {
     return new EntitySpriteController(this, 2, WORLD_PALETTE_CHICKEN,
         ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_CHICKEN,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
 
-void SouthTownRoamingNpc1::ResetLocation()
+void SouthTownChicken::ResetLocation()
 {
     GameStateClock const & clock = *GetGameWorld(*this)->GetClock();
     u32 hour = clock.calendar.time.clock_hour;
@@ -327,7 +328,7 @@ void SouthTownRoamingNpc1::ResetLocation()
         GameWeekday weekday = clock.calendar.GetWeekday();
         if (weekday.value != DAY_OF_WEEK_SUNDAY && clock.weather_today == WEATHER_SUNNY) {
             ActorLocation location;
-            InitializeSouthTownNpcLocation1(&location, index);
+            InitializeSouthTownChickenLocation(&location, index);
             SetLocation(location);
             u32 animation = GetBehaviorAnimation(0);
             if (anim_id != animation)
@@ -338,31 +339,31 @@ void SouthTownRoamingNpc1::ResetLocation()
     PutOutOfTown();
 }
 
-u32 SouthTownRoamingNpc1::GetBehaviorAnimation(u32 behavior) const
+u32 SouthTownChicken::GetBehaviorAnimation(u32 behavior) const
 {
-    return gSouthTownRoamingNpc1BehaviorAnimations[behavior];
+    return gSouthTownChickenBehaviorAnimations[behavior];
 }
 
-i32 SouthTownRoamingNpc1::GetBehaviorSpeed(u32 behavior) const
+i32 SouthTownChicken::GetBehaviorSpeed(u32 behavior) const
 {
     switch (behavior)
     {
-    case 1:
+    case CHICKEN_BEHAVIOR_WALK:
         return 0x8000;
     default:
         return 0;
     }
 }
 
-u32 SouthTownRoamingNpc2::SelectNextBehavior()
+u32 SouthTownCow::SelectNextBehavior()
 {
     u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;
-    ActorBehaviorTiming const * table = gSouthTownRoamingNpc2BehaviorTimings + night * 7;
+    ActorBehaviorTiming const * table = gSouthTownCowBehaviorTimings + night * BARN_ANIMAL_BEHAVIOR_COUNT;
     u32 behavior;
-    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 7, behavior);
+    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, BARN_ANIMAL_BEHAVIOR_COUNT, behavior);
     u32 duration = timing.SelectDuration(60);
     u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
     if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK) {
@@ -374,14 +375,14 @@ u32 SouthTownRoamingNpc2::SelectNextBehavior()
     return duration;
 }
 
-EntityVisualController * SouthTownRoamingNpc2::CreateVisualController()
+EntityVisualController * SouthTownCow::CreateVisualController()
 {
     return new EntitySpriteController(this, 4, WORLD_PALETTE_COW,
         ENTITY_AUX_RENDER_LIVESTOCK, ENTITY_EFFECT_OFFSET_COW,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
 
-void SouthTownRoamingNpc2::ResetLocation()
+void SouthTownCow::ResetLocation()
 {
     GameStateClock const & clock = *GetGameWorld(*this)->GetClock();
     u32 hour = clock.calendar.time.clock_hour;
@@ -389,7 +390,7 @@ void SouthTownRoamingNpc2::ResetLocation()
         GameWeekday weekday = clock.calendar.GetWeekday();
         if (weekday.value != DAY_OF_WEEK_MONDAY && clock.weather_today == WEATHER_SUNNY) {
             ActorLocation location;
-            InitializeSouthTownNpcLocation2(&location, index);
+            InitializeSouthTownCowLocation(&location, index);
             SetLocation(location);
             u32 animation = GetBehaviorAnimation(0);
             if (anim_id != animation)
@@ -400,31 +401,31 @@ void SouthTownRoamingNpc2::ResetLocation()
     PutOutOfTown();
 }
 
-u32 SouthTownRoamingNpc2::GetBehaviorAnimation(u32 behavior) const
+u32 SouthTownCow::GetBehaviorAnimation(u32 behavior) const
 {
-    return gSouthTownRoamingNpc2BehaviorAnimations[behavior];
+    return gSouthTownCowBehaviorAnimations[behavior];
 }
 
-i32 SouthTownRoamingNpc2::GetBehaviorSpeed(u32 behavior) const
+i32 SouthTownCow::GetBehaviorSpeed(u32 behavior) const
 {
     switch (behavior)
     {
-    case 1:
+    case BARN_ANIMAL_BEHAVIOR_WALK:
         return 0x8000;
     default:
         return 0;
     }
 }
 
-u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
+u32 HannahActor::SelectNextBehavior()
 {
     u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
     u32 night = 0;
     if (hour - 6 > 14)
         night = 1;
-    ActorBehaviorTiming const * table = gYodelRanchHouseRoamingNpcBehaviorTimings + night * 13;
+    ActorBehaviorTiming const * table = gHannahBehaviorTimings + night * BEHAVIOR_COUNT;
     u32 behavior;
-    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 13, behavior);
+    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, BEHAVIOR_COUNT, behavior);
     u32 duration = timing.SelectDuration(60);
     u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
     if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK) {
@@ -436,47 +437,47 @@ u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
     return duration;
 }
 
-EntityVisualController * YodelRanchHouseRoamingNpc::CreateVisualController()
+EntityVisualController * HannahActor::CreateVisualController()
 {
     return new EntitySpriteController(this, 2, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_SMALL_ANIMAL, ENTITY_EFFECT_OFFSET_DOG,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
 
-void YodelRanchHouseRoamingNpc::ResetLocation()
+void HannahActor::ResetLocation()
 {
     ActorLocation location;
-    InitializeYodelRanchHouseNpcLocation(&location);
+    InitializeHannahLocation(&location);
     SetLocation(location);
     u32 animation = GetBehaviorAnimation(0);
     if (anim_id != animation)
         SetAnim(animation);
 }
 
-u32 YodelRanchHouseRoamingNpc::GetBehaviorAnimation(u32 behavior) const
+u32 HannahActor::GetBehaviorAnimation(u32 behavior) const
 {
-    return gYodelRanchHouseRoamingNpcBehaviorAnimations[behavior];
+    return gHannahBehaviorAnimations[behavior];
 }
 
-i32 YodelRanchHouseRoamingNpc::GetBehaviorSpeed(u32 behavior) const
+i32 HannahActor::GetBehaviorSpeed(u32 behavior) const
 {
     switch (behavior) {
-    case 0:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 12:
+    case IDLE:
+    case STATIONARY_3:
+    case STATIONARY_4:
+    case STATIONARY_5:
+    case STATIONARY_6:
+    case STATIONARY_7:
+    case SLEEP:
+    case STATIONARY_9:
+    case STATIONARY_10:
+    case JUMP:
     default:
         return 0;
-    case 1:
+    case WALK:
         return 0x8000;
-    case 2:
-    case 11:
+    case RUN:
+    case MOVE_11:
         return 0x10000;
     }
 }
@@ -485,7 +486,7 @@ u32 InnSecondFloorRoamingNpc::SelectNextBehavior()
 {
     ActorBehaviorTiming const * table = gInnSecondFloorRoamingNpcBehaviorTimings;
     u32 behavior;
-    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 3, behavior);
+    ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, BEHAVIOR_COUNT, behavior);
     u32 duration = timing.SelectDuration(60);
     u32 relative = RandomBelow(RELATIVE_FACING_COUNT);
     if (relative != RELATIVE_FORWARD && relative != RELATIVE_BACK) {
@@ -523,7 +524,7 @@ i32 InnSecondFloorRoamingNpc::GetBehaviorSpeed(u32 behavior) const
 {
     switch (behavior)
     {
-    case 1:
+    case WALK:
         return 0x8000;
     default:
         return 0;
@@ -531,7 +532,7 @@ i32 InnSecondFloorRoamingNpc::GetBehaviorSpeed(u32 behavior) const
 }
 
 #pragma interface "roaming_npc_actor.cc"
-inline SouthTownRoamingNpc1::SouthTownRoamingNpc1(GameObject * game_object,
+inline SouthTownChicken::SouthTownChicken(GameObject * game_object,
     ActorLocation * saved_location, u32 index)
     : RoamingNpcActor(game_object, saved_location, ANIMATION_CHICKEN_IDLE, 0),
       index(index)
@@ -539,42 +540,45 @@ inline SouthTownRoamingNpc1::SouthTownRoamingNpc1(GameObject * game_object,
     SetAvoidanceBox(Box(0, 0, 56, 16, 352, 216));
 }
 
-inline SouthTownRoamingNpc2::SouthTownRoamingNpc2(GameObject * game_object,
+inline SouthTownCow::SouthTownCow(GameObject * game_object,
     ActorLocation * saved_location, u32 index)
-    : RoamingNpcActor(game_object, saved_location, ANIMATION_COW_IDLE, 11),
+    : RoamingNpcActor(game_object, saved_location, ANIMATION_COW_IDLE,
+          EventScript_0011_FarmEvent_Cow_DoingWellMessage),
       index(index)
 {
     SetAvoidanceBox(Box(0, 0, 328, 8, 920, 288));
 }
 
-inline YodelRanchHouseRoamingNpc::YodelRanchHouseRoamingNpc(GameObject * game_object,
+inline HannahActor::HannahActor(GameObject * game_object,
     ActorLocation * saved_location)
-    : RoamingNpcActor(game_object, saved_location, ANIMATION_YODEL_RANCH_DOG_IDLE, 12)
+    : RoamingNpcActor(game_object, saved_location, ANIMATION_YODEL_RANCH_DOG_IDLE,
+          EventScript_0012_FarmEvent_Dog_IntroduceToHannah)
 {
 }
 
 inline InnSecondFloorRoamingNpc::InnSecondFloorRoamingNpc(GameObject * game_object,
     ActorLocation * saved_location)
-    : RoamingNpcActor(game_object, saved_location, ANIMATION_INN_SECOND_FLOOR_VISITOR_IDLE, 10)
+    : RoamingNpcActor(game_object, saved_location, ANIMATION_INN_SECOND_FLOOR_VISITOR_IDLE,
+          EventScript_0010_FarmEvent_Livestock_StatusNoWorriesMessage)
 {
 }
 
-RoamingNpcActor * CreateSouthTownRoamingNpc1(GameObject * game_object,
+RoamingNpcActor * CreateSouthTownChicken(GameObject * game_object,
     ActorLocation * saved_location, u32 index)
 {
-    return new SouthTownRoamingNpc1(game_object, saved_location, index);
+    return new SouthTownChicken(game_object, saved_location, index);
 }
 
-RoamingNpcActor * CreateSouthTownRoamingNpc2(GameObject * game_object,
+RoamingNpcActor * CreateSouthTownCow(GameObject * game_object,
     ActorLocation * saved_location, u32 index)
 {
-    return new SouthTownRoamingNpc2(game_object, saved_location, index);
+    return new SouthTownCow(game_object, saved_location, index);
 }
 
-RoamingNpcActor * CreateYodelRanchHouseRoamingNpc(GameObject * game_object,
+RoamingNpcActor * CreateHannahActor(GameObject * game_object,
     ActorLocation * saved_location)
 {
-    return new YodelRanchHouseRoamingNpc(game_object, saved_location);
+    return new HannahActor(game_object, saved_location);
 }
 
 RoamingNpcActor * CreateInnSecondFloorRoamingNpc(GameObject * game_object,
