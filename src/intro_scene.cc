@@ -195,7 +195,7 @@ void StartIntroSceneCore(IntroSceneCore * core)
         case INTRO_PHASE_SPLASH_FADE_IN:
             if (!owner.IsQueued())
             {
-                core->startup_hold_frames = 120;
+                core->startup_hold_frames = INTRO_SPLASH_HOLD_FRAMES;
                 core->startup_phase = INTRO_PHASE_SPLASH_HOLD;
             }
             break;
@@ -291,7 +291,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             {
                 ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
                     ANIMATION_PLAYER_IDLE_EMPTY_HANDED_LEFT);
-                core->startup_hold_frames = 90;
+                core->startup_hold_frames = INTRO_LOOK_AROUND_FRAMES;
                 core->startup_phase = INTRO_PHASE_LOOK_AROUND;
             }
             break;
@@ -299,11 +299,11 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             --core->startup_hold_frames;
             switch (core->startup_hold_frames)
             {
-            case 60:
+            case INTRO_FACE_DOWN_FRAMES_LEFT:
                 ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
                     ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 break;
-            case 30:
+            case INTRO_FACE_RIGHT_FRAMES_LEFT:
                 ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
                     ANIMATION_PLAYER_IDLE_EMPTY_HANDED_RIGHT);
                 break;
@@ -329,7 +329,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             core->resources[INTRO_RESOURCE_DOG].x -= 0x14000;
             if (core->resources[INTRO_RESOURCE_DOG].x <= 0x800000)
             {
-                core->startup_hold_frames = 60;
+                core->startup_hold_frames = INTRO_CELEBRATION_FRAMES;
                 ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_PLAYER].handle,
                     ANIMATION_PLAYER_CHICKEN_FESTIVAL_WIN);
                 dog_bark = INTRO_BARK_START;
@@ -401,7 +401,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                     TITLE_CONTINUE_SELECTED);
                 core->resources[INTRO_RESOURCE_CURSOR].x = TITLE_CONTINUE_X * 65536;
             }
-            core->startup_hold_frames = 0x924;
+            core->startup_hold_frames = INTRO_MENU_INITIAL_TIMEOUT;
             core->startup_phase = INTRO_PHASE_SELECT_OPTION;
             break;
         }
@@ -432,7 +432,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                             TITLE_CONTINUE_SELECTED);
                         core->resources[INTRO_RESOURCE_CURSOR].x = TITLE_CONTINUE_X * 65536;
                     }
-                    core->startup_hold_frames = 0x708;
+                    core->startup_hold_frames = INTRO_MENU_MOVE_TIMEOUT;
                     core->music_players[1].Start(AUDIO_SFX_MENU_CURSOR);
                 }
             }
@@ -453,7 +453,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                     ResolveIndexedResourceHandle(&core->resources[INTRO_RESOURCE_CONTINUE].handle,
                         TITLE_CONTINUE_PRESSED);
                 }
-                core->startup_hold_frames = 60;
+                core->startup_hold_frames = INTRO_MENU_CONFIRM_FRAMES;
                 core->music_players[1].Start(AUDIO_SFX_MENU_CONFIRM);
                 core->startup_phase = INTRO_PHASE_CONFIRM_OPTION;
             }
