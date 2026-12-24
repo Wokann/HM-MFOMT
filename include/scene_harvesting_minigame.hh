@@ -65,9 +65,24 @@ enum HarvestScoreDrawStep {
 };
 
 enum {
-    HARVESTING_SUMMARY_PALETTE = 4,
+    HARVESTING_TURNIP_PALETTE = 4,
     HARVESTING_BANNER_PALETTE = 7,
-    HARVESTING_SUMMARY_SEQUENCE = 468,
+};
+
+enum HarvestingScoreRow {
+    HARVESTING_SCORE_HARVESTED,
+    HARVESTING_SCORE_MISTAKES,
+    HARVESTING_SCORE_TOTAL,
+    HARVESTING_SCORE_ROW_COUNT,
+};
+
+enum {
+    HARVESTING_ROUND_SECONDS = 60,
+    HARVESTING_IDLE_FRAMES = 30,
+    HARVESTING_RAPID_INTERVAL_FRAMES = 12,
+    HARVESTING_RAPID_STREAK = 5,
+    HARVESTING_SLOW_STREAK = 3,
+    HARVESTING_PRESSES_PER_CROP = 20,
 };
 
 enum HarvestingAnimation {
@@ -76,6 +91,7 @@ enum HarvestingAnimation {
     HARVEST_ANIMATION_FATIGUE = 2,
     HARVEST_ANIMATION_ACTION_FIRST = 3,
     HARVEST_ANIMATION_ACTION_STAGES = 4,
+    HARVEST_ANIMATION_COUNT = HARVEST_ANIMATION_ACTION_FIRST + 2 * HARVEST_ANIMATION_ACTION_STAGES,
 };
 
 struct HarvestSpriteHarvestingSetup {
@@ -90,7 +106,7 @@ struct HarvestingMinigameTileHandles {
     ~HarvestingMinigameTileHandles();
     ObjTileCollectionEntry timer;
     ObjTileCollectionEntry round_banner;
-    ObjTileCollectionEntry score_summary_decoration;
+    ObjTileCollectionEntry summary_turnip;
     ObjTileCollectionEntry result_score;
     ObjTileCollectionEntry golden_swirl;
     ObjTileCollectionEntry emotion_bubble;
@@ -128,7 +144,7 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
     UiTextTileBuffer<4> timer_tiles;
-    UiTextTileBuffer<4> result_tiles[3];
+    UiTextTileBuffer<4> result_tiles[HARVESTING_SCORE_ROW_COUNT];
     GameSceneTalkWindowOwner ui_state;
     SmartPtr<IndexedResourceArchive> start_banner_archive;
     SmartPtr<IndexedResourceArchive> pause_banner_archive;
@@ -140,14 +156,14 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     SmartPtr<IndexedResourceArchive> miss_banner_archive;
     HardwareBlendOwner blend;
     HardwareSpriteOamEntry timer_sprite;
-    HardwareSpriteOamEntry result_sprites[3];
+    HardwareSpriteOamEntry result_sprites[HARVESTING_SCORE_ROW_COUNT];
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
     SmartPtr<IndexedResourceHandle> round_banner_handle;
     SmartPtr<IndexedResourceSpriteParameters> round_banner_parameters;
     IndexedResourceGroupResult round_banner_group;
-    SmartPtr<IndexedResourceHandle> score_summary_decoration_handle;
-    SmartPtr<IndexedResourceSpriteParameters> score_summary_decoration_parameters;
-    IndexedResourceGroupResult score_summary_decoration_group;
+    SmartPtr<IndexedResourceHandle> summary_turnip_handle;
+    SmartPtr<IndexedResourceSpriteParameters> summary_turnip_parameters;
+    IndexedResourceGroupResult summary_turnip_group;
     SmartPtr<IndexedResourceHandle> golden_swirl_handle;
     SmartPtr<IndexedResourceSpriteParameters> golden_swirl_parameters;
     IndexedResourceGroupResult golden_swirl_group;
@@ -215,8 +231,8 @@ extern char const gText_HarvestSpriteMiniGame_Harvest_Start[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScorePrefix[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreSummary[];
-extern u16 const gHarvestingSpriteAnimations[11];
-extern u16 const gHarvestingInstructionPortraits[7];
+extern u16 const gHarvestingSpriteAnimations[HARVEST_ANIMATION_COUNT];
+extern u16 const gHarvestingInstructionPortraits[SPRITE_GAME_VARIANT_COUNT];
 
 extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * core);
 extern u8 const gHarvestingMinigameBg2TilemapLz[];

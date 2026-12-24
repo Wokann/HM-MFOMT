@@ -12,6 +12,7 @@
 #include "hardware_display_state.hh"
 #include "gbaio.h"
 #include "constants/animations.h"
+#include "constants/object_icons.h"
 #include "constants/portraits.h"
 #include "constants/songs.h"
 #include "compression.hh"
@@ -38,7 +39,7 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
       miss_banner_archive(new IndexedResourceArchive(&gMinigameMissBannerArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state))),
       round_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      score_summary_decoration_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      summary_turnip_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       golden_swirl_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       harvesting_sprite_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       actor_shadow_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
@@ -128,7 +129,7 @@ EC void ResetHarvestingMinigameTiles(HarvestSpriteHarvestingCore * core)
 {
     core->tiles.timer.Reset(3);
     core->tiles.round_banner.Reset(6);
-    core->tiles.score_summary_decoration.Reset(2);
+    core->tiles.summary_turnip.Reset(2);
     core->tiles.result_score.Reset(5);
     core->tiles.golden_swirl.Reset(5);
     core->tiles.emotion_bubble.Reset(2);
@@ -274,9 +275,9 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
     }
     if (core->show_score_summary) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-            core->score_summary_decoration_group.sprites.Data(),
-            core->score_summary_decoration_group.sprites.Count(),
-            core->score_summary_decoration_parameters.Get());
+            core->summary_turnip_group.sprites.Data(),
+            core->summary_turnip_group.sprites.Count(),
+            core->summary_turnip_parameters.Get());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         core->golden_swirl_group.sprites.Data(),
@@ -289,7 +290,7 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
             UPLOAD_MINIGAME_GROUP(&core->state, core->emotion_bubble_group,
                 core->tiles.emotion_bubble, HARVESTING_EMOTION_PALETTE);
         }
-        if (core->animation_stage == 3) {
+        if (core->animation_stage == HARVEST_ANIMATION_ACTION_STAGES - 1) {
             DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 core->emotion_bubble_group.sprites.Data(),
                 core->emotion_bubble_group.sprites.Count(), core->emotion_bubble_parameters.Get());
@@ -407,7 +408,7 @@ void HarvestSpriteHarvestingCore::ResetState()
     press_count = 0;
     slow_press_count = 0;
     rapid_press_count = 0;
-    seconds_remaining = 60;
+    seconds_remaining = HARVESTING_ROUND_SECONDS;
     harvested_count = 0;
     mistake_count = 0;
     result_sprite_x = 0x85;
@@ -840,7 +841,7 @@ extern "C" void * memcpy(void *, void const *, u32);
 }
 
 struct HarvestingResultScores {
-    i32 values[3];
+    i32 values[HARVESTING_SCORE_ROW_COUNT];
 
     void Set(u32 row, i32 value)
     {
@@ -855,12 +856,12 @@ static inline void DrawHarvestingResultNumber(HarvestSpriteHarvestingCore * core
 {
     FormatMenuDecimal(value, text, 0);
     core->result_tiles[row].Clear();
-    if (row != 1) {
+    if (row != HARVESTING_SCORE_MISTAKES) {
         i32 x = UiTextTileBuffer<4>::TileWidth * 8 - strlen(text) * 8;
         core->result_tiles[row].DrawStringExt(x, 0, text, 0, 5);
     } else {
         i32 x = UiTextTileBuffer<4>::TileWidth * 8 - strlen(text) * 8;
-        core->result_tiles[1].DrawStringExt(x, 0, text, 0, 7);
+        core->result_tiles[HARVESTING_SCORE_MISTAKES].DrawStringExt(x, 0, text, 0, 7);
     }
     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
     void const * pixels = core->result_tiles[row].TileData();
@@ -884,9 +885,9 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     HarvestingResultScores snapshot;
     {
         HarvestingResultScores values;
-        values.Set(0, core->harvested_count);
-        values.Set(1, core->mistake_count);
-        values.Set(2, core->score);
+        values.Set(HARVESTING_SCORE_HARVESTED, core->harvested_count);
+        values.Set(HARVESTING_SCORE_MISTAKES, core->mistake_count);
+        values.Set(HARVESTING_SCORE_TOTAL, core->score);
         HarvestResults::memcpy(snapshot.values, values.values, sizeof(values));
     }
     HarvestResults::memcpy(&target, &snapshot, sizeof(snapshot));
@@ -912,27 +913,27 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     {
         IndexedResourceHandle * handle =
             new IndexedResourceHandle(core->common_sprite_archive.Get(), 0, ANIMATION_STEP_NORMAL);
-        core->score_summary_decoration_handle = handle;
-        ResolveIndexedResourceHandle(handle, HARVESTING_SUMMARY_SEQUENCE);
+        core->summary_turnip_handle = handle;
+        ResolveIndexedResourceHandle(handle, ICON_FOOD_TURNIP);
         IndexedResourceSpriteParameters * decoration = new IndexedResourceSpriteParameters();
-        core->score_summary_decoration_parameters = decoration;
+        core->summary_turnip_parameters = decoration;
         decoration->x = 96;
         decoration->y = 117;
-        decoration->tile_offset = core->tiles.score_summary_decoration.GetTileIndex();
-        core->score_summary_decoration_parameters->palette_offset = HARVESTING_SUMMARY_PALETTE;
-        core->score_summary_decoration_parameters->mosaic = true;
-        core->score_summary_decoration_group = core->score_summary_decoration_handle->GetGroupData();
+        decoration->tile_offset = core->tiles.summary_turnip.GetTileIndex();
+        core->summary_turnip_parameters->palette_offset = HARVESTING_TURNIP_PALETTE;
+        core->summary_turnip_parameters->mosaic = true;
+        core->summary_turnip_group = core->summary_turnip_handle->GetGroupData();
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileRange const & tiles = core->score_summary_decoration_group.tiles;
+        IndexedResourceTileRange const & tiles = core->summary_turnip_group.tiles;
         IndexedResourceTileUnit const * pixels = tiles.data;
-        u32 index = core->tiles.score_summary_decoration.GetTileIndex();
+        u32 index = core->tiles.summary_turnip.GetTileIndex();
         UploadMinigameTiles(queue, pixels, index, tiles.GetByteCount());
     }
     UploadMinigamePalette(GetHardwareDmaQueue(&core->state),
-        core->score_summary_decoration_group.palettes,
-                                 OBJ_PLTT_BANKS[HARVESTING_SUMMARY_PALETTE]);
+        core->summary_turnip_group.palettes,
+                                 OBJ_PLTT_BANKS[HARVESTING_TURNIP_PALETTE]);
 
     core->emotion_bubble_parameters->x = 88;
     core->emotion_bubble_parameters->y = 125;
@@ -951,19 +952,19 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     }
 
     char text[8];
-    for (row = 0; row <= 2; ++row) {
+    for (row = 0; row < HARVESTING_SCORE_ROW_COUNT; ++row) {
         FillHardwareDma3(0, &core->result_sprites[row], sizeof(core->result_sprites[row]));
         ObjTileCollectionEntry const * slot = &core->tiles.result_score;
         DrawHarvestingResultNumber<HARVESTING_SCORE_INITIALIZE>(core, row, 0, text, slot);
         // Build the OAM destination before resolving the tile, including the fixed total on the right.
         u8 * output;
-        if (row != 2) {
+        if (row != HARVESTING_SCORE_TOTAL) {
             output = reinterpret_cast<u8 *>(core) + row * sizeof(core->result_sprites[row]);
             output += offsetof(HarvestSpriteHarvestingCore, result_sprites);
             *reinterpret_cast<HardwareSpriteOamEntry *>(output) = InitializeMosaicSpriteOam(
                 104, 109 + row * 16, slot->GetTileIndex() + row * 8, 2, 0, 2, 1);
         } else {
-            output = reinterpret_cast<u8 *>(&core->result_sprites[2]);
+            output = reinterpret_cast<u8 *>(&core->result_sprites[HARVESTING_SCORE_TOTAL]);
             *reinterpret_cast<HardwareSpriteOamEntry *>(output) =
                 InitializeMosaicSpriteOam(184, 141, slot->GetTileIndex() + row * 8, 2, 0, 2, 1);
         }
@@ -1003,9 +1004,9 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
 
     i32 opening_frames = 0, result_frames = 0;
     HarvestingResultScores shown;
-    for (row = 0; row <= 2; ++row)
+    for (row = 0; row < HARVESTING_SCORE_ROW_COUNT; ++row)
         shown.values[row] = 0;
-    i32 current_row = 0;
+    i32 current_row = HARVESTING_SCORE_HARVESTED;
     while (core->phase == SPRITE_GAME_RESULTS) {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
@@ -1057,14 +1058,15 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
                     if (shown.values[current_row] == target.values[current_row])
                         ++current_row;
                     if (keys & SPRITE_GAME_RESULT_KEYS) {
-                        for (row = 0; row <= 2; ++row) {
+                        for (row = 0; row < HARVESTING_SCORE_ROW_COUNT; ++row) {
                             shown.values[row] = target.values[row];
                             DrawHarvestingResultNumber<HARVESTING_SCORE_UPDATE>(core, row,
                                 shown.values[row], text);
                         }
                     }
-                    if (shown.values[0] == target.values[0] && shown.values[1] == target.values[1]
-                        && shown.values[2] == target.values[2])
+                    if (shown.values[HARVESTING_SCORE_HARVESTED] == target.values[HARVESTING_SCORE_HARVESTED]
+                        && shown.values[HARVESTING_SCORE_MISTAKES] == target.values[HARVESTING_SCORE_MISTAKES]
+                        && shown.values[HARVESTING_SCORE_TOTAL] == target.values[HARVESTING_SCORE_TOTAL])
                         core->result_stage = SPRITE_GAME_SHOW_BANNER;
                 }
                 break;
@@ -1094,12 +1096,12 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
 
 void HarvestSpriteHarvestingCore::UpdateHarvestCompletion()
 {
-    if (press_count == 19) {
-        if (animation_stage == 3)
+    if (press_count == HARVESTING_PRESSES_PER_CROP - 1) {
+        if (animation_stage == HARVEST_ANIMATION_ACTION_STAGES - 1)
             harvest_succeeded = 0;
         else
             harvest_succeeded = 1;
-    } else if (press_count == 20) {
+    } else if (press_count == HARVESTING_PRESSES_PER_CROP) {
         slow_press_count = 0;
         rapid_press_count = 0;
         press_count = 0;
@@ -1184,7 +1186,7 @@ void HarvestSpriteHarvestingCore::UpdateHarvestInput()
     if ((keys & A_BUTTON) == 0) {
         if (action_active != 0) {
             ++idle_input_frames;
-            if (idle_input_frames == 30) {
+            if (idle_input_frames == HARVESTING_IDLE_FRAMES) {
                 action_active = 0;
                 animation_dirty = 1;
                 idle_input_frames = 0;
@@ -1197,13 +1199,13 @@ void HarvestSpriteHarvestingCore::UpdateHarvestInput()
         idle_input_frames = 0;
         ++press_count;
         if (press_count > 1) {
-            if (press_count <= 20) {
-                if (press_interval_frames <= 12) {
+            if (press_count <= HARVESTING_PRESSES_PER_CROP) {
+                if (press_interval_frames <= HARVESTING_RAPID_INTERVAL_FRAMES) {
                     ++rapid_press_count;
                     slow_press_count = 0;
-                    if (rapid_press_count > 4) {
+                    if (rapid_press_count >= HARVESTING_RAPID_STREAK) {
                         rapid_press_count = 0;
-                        if (animation_stage <= 2) {
+                        if (animation_stage < HARVEST_ANIMATION_ACTION_STAGES - 1) {
                             ++animation_stage;
                             animation_dirty = 1;
                         }
@@ -1211,7 +1213,7 @@ void HarvestSpriteHarvestingCore::UpdateHarvestInput()
                 } else {
                     ++slow_press_count;
                     rapid_press_count = 0;
-                    if (slow_press_count > 2) {
+                    if (slow_press_count >= HARVESTING_SLOW_STREAK) {
                         slow_press_count = 0;
                         if (animation_stage > 0) {
                             --animation_stage;
@@ -1284,7 +1286,7 @@ HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder 
 
 // The first three entries select the success and alternate result animations.
 // The remaining entries are two rows of four action stages.
-u16 const gHarvestingSpriteAnimations[11] ALIGN(1) = {
+u16 const gHarvestingSpriteAnimations[HARVEST_ANIMATION_COUNT] ALIGN(1) = {
     ANIMATION_STAID_HARVEST_SUCCESS_LEFT,
     ANIMATION_STAID_HARVEST_ALTERNATE_LEFT,
     ANIMATION_STAID_HARVEST_FATIGUE_LEFT,
@@ -1298,7 +1300,7 @@ u16 const gHarvestingSpriteAnimations[11] ALIGN(1) = {
     ANIMATION_STAID_HARVEST_PULL_3_LEFT,
 };
 
-u16 const gHarvestingInstructionPortraits[7] ALIGN(2) = {
+u16 const gHarvestingInstructionPortraits[SPRITE_GAME_VARIANT_COUNT] ALIGN(2) = {
     TALK_PORTRAIT_STAID_NORMAL,
     TALK_PORTRAIT_TIMID_NORMAL,
     TALK_PORTRAIT_NAPPY_NORMAL,

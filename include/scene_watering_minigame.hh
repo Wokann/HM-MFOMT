@@ -294,7 +294,7 @@ extern char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[];
 extern u16 const gWateringSpriteAnimations[HarvestSpriteWateringCore::MOTION_COUNT];
-extern u16 const gWateringInstructionPortraits[7];
+extern u16 const gWateringInstructionPortraits[SPRITE_GAME_VARIANT_COUNT];
 
 extern u8 const gWateringMinigameBg2TilemapLz[];
 extern u8 const gWateringMinigameBg1TilemapLz[];

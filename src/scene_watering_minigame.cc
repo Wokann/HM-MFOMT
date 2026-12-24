@@ -2184,7 +2184,7 @@ u16 const gWateringSpriteAnimations[HarvestSpriteWateringCore::MOTION_COUNT] = {
     ANIMATION_STAID_IDLE_UP,
 };
 
-u16 const gWateringInstructionPortraits[7] = {
+u16 const gWateringInstructionPortraits[SPRITE_GAME_VARIANT_COUNT] = {
     TALK_PORTRAIT_STAID_NORMAL,
     TALK_PORTRAIT_TIMID_NORMAL,
     TALK_PORTRAIT_NAPPY_NORMAL,

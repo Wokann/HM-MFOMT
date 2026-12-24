@@ -138,7 +138,7 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     SmartPtr<IndexedResourceArchive> miss_banner_archive;
     HardwareBlendOwner blend;
     HardwareSpriteOamEntry timer_sprite;
-    HardwareSpriteOamEntry result_sprites[3];
+    HardwareSpriteOamEntry result_sprites[ANIMAL_CARE_NUM_SCORE_ROWS];
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
     SmartPtr<IndexedResourceHandle> feed_icon_handle;
     SmartPtr<IndexedResourceSpriteParameters> feed_icon_parameters;
@@ -252,7 +252,7 @@ extern "C" u16 GetAnimalCareSpriteResourceIndex(HarvestSpriteAnimalCareCore * se
 extern u16 const gAnimalCareFeedResourceIndices[ANIMAL_CARE_FEED_STATE_COUNT];
 extern u16 const gAnimalCareChickenResourceIndices[ANIMAL_CARE_VISIBLE_PHASE_COUNT];
 extern u16 const gAnimalCareTimerResourceIndices[3];
-extern u16 const gAnimalCareInstructionPortraits[7];
+extern u16 const gAnimalCareInstructionPortraits[SPRITE_GAME_VARIANT_COUNT];
 
 extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * core);
 extern u8 const gUiResourcePageMap0[];

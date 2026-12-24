@@ -2031,7 +2031,7 @@ u16 const gAnimalCareChickenResourceIndices[ANIMAL_CARE_VISIBLE_PHASE_COUNT] = {
 u16 const gAnimalCareTimerResourceIndices[3] = {
     0, 0, 5,
 };
-u16 const gAnimalCareInstructionPortraits[7] = {
+u16 const gAnimalCareInstructionPortraits[SPRITE_GAME_VARIANT_COUNT] = {
     TALK_PORTRAIT_STAID_NORMAL,
     TALK_PORTRAIT_TIMID_NORMAL,
     TALK_PORTRAIT_NAPPY_NORMAL,
