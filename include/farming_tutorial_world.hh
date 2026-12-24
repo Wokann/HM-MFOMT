@@ -43,8 +43,8 @@ struct FarmingTutorialWorldBase : GameObjectBase {
     virtual IndexedResourceArchive * GetEventStarSparkleArchive() = 0;
     virtual IndexedResourceArchive * GetEventScrollingSpriteArchive() = 0;
     virtual void StartShipmentBoxDepositAnimation() = 0;
-    virtual void PrepareClockMenuTransition() = 0;
-    virtual void RestoreAfterClockMenu() = 0;
+    virtual void PrepareToolChestMenuTransition() = 0;
+    virtual void RestoreAfterToolChestMenu() = 0;
     virtual void PrepareCookingMenuTransition() = 0;
     virtual void RestoreAfterCookingMenu() = 0;
     virtual void PrepareRecipeMenuTransition() = 0;
@@ -112,8 +112,8 @@ struct FarmingTutorialWorld : FarmingTutorialWorldBase {
     virtual IndexedResourceArchive * GetEventStarSparkleArchive();
     virtual IndexedResourceArchive * GetEventScrollingSpriteArchive();
     virtual void StartShipmentBoxDepositAnimation();
-    virtual void PrepareClockMenuTransition();
-    virtual void RestoreAfterClockMenu();
+    virtual void PrepareToolChestMenuTransition();
+    virtual void RestoreAfterToolChestMenu();
     virtual void PrepareCookingMenuTransition();
     virtual void RestoreAfterCookingMenu();
     virtual void PrepareRecipeMenuTransition();

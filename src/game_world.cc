@@ -2738,16 +2738,16 @@ void GameSceneWorld::ProcessDailyShippingPickup()
         request.Assign(EventScript_1055_FarmEvent_Zack_DailyShippingPickup, value), 1);
 }
 
-void GameSceneWorld::PrepareClockMenuTransition()
+void GameSceneWorld::PrepareToolChestMenuTransition()
 {
     GameSceneWorld & world = *this;
-    PrepareWorldMapClockMenu(world.data.map.value);
+    PrepareWorldMapToolChestMenu(world.data.map.value);
 }
 
-void GameSceneWorld::RestoreAfterClockMenu()
+void GameSceneWorld::RestoreAfterToolChestMenu()
 {
     GameSceneWorld & world = *this;
-    RestoreWorldMapAfterClockMenu(world.data.map.value);
+    RestoreWorldMapAfterToolChestMenu(world.data.map.value);
 }
 
 void GameSceneWorld::PrepareCookingMenuTransition()

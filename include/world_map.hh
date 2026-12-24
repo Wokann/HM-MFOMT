@@ -113,8 +113,8 @@ void ApplyMapTilePatch(GameSceneWorldMap * map,
 void StartWorldMapShipmentBoxAnimation(GameSceneWorldMap * map);
 void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index);
 void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 index);
-void PrepareWorldMapClockMenu(GameSceneWorldMap * map);
-void RestoreWorldMapAfterClockMenu(GameSceneWorldMap * map);
+void PrepareWorldMapToolChestMenu(GameSceneWorldMap * map);
+void RestoreWorldMapAfterToolChestMenu(GameSceneWorldMap * map);
 void PrepareWorldMapCookingMenu(GameSceneWorldMap * map);
 void RestoreWorldMapAfterCookingMenu(GameSceneWorldMap * map);
 void PrepareWorldMapRecipeMenu(GameSceneWorldMap * map);

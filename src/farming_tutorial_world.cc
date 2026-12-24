@@ -394,14 +394,14 @@ void FarmingTutorialWorld::PrepareCookingMenuTransition()
     PrepareWorldMapCookingMenu(data.map.value);
 }
 
-void FarmingTutorialWorld::RestoreAfterClockMenu()
+void FarmingTutorialWorld::RestoreAfterToolChestMenu()
 {
-    RestoreWorldMapAfterClockMenu(data.map.value);
+    RestoreWorldMapAfterToolChestMenu(data.map.value);
 }
 
-void FarmingTutorialWorld::PrepareClockMenuTransition()
+void FarmingTutorialWorld::PrepareToolChestMenuTransition()
 {
-    PrepareWorldMapClockMenu(data.map.value);
+    PrepareWorldMapToolChestMenu(data.map.value);
 }
 
 void FarmingTutorialWorld::StartShipmentBoxDepositAnimation()

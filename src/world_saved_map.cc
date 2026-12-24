@@ -338,7 +338,7 @@ void GameSceneSavedMap::LoadTilemaps()
         }
         break;
     case MAP_DATA_FARMHOUSE: {
-        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_CLOCK_MENU);
+        ApplyMapTilePatch(this, gFarmHouseToolChestRestorePatch, PLACEMENT_FARMHOUSE_TOOL_CHEST_MENU);
         RecordPlayer const * record = static_cast<FarmHouse const &>(save->farm.farm_house).GetRecordPlayer();
         if (record) {
             if (record->HasAlbum())
@@ -357,7 +357,7 @@ void GameSceneSavedMap::LoadTilemaps()
         break;
     }
     case MAP_DATA_FARMHOUSE_UPGRADE_1: {
-        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_CLOCK_MENU);
+        ApplyMapTilePatch(this, gFarmHouseToolChestRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_TOOL_CHEST_MENU);
         if (save->farm.farm_house.HasKitchen())
             ApplyMapTilePatch(this, gFarmHouseKitchenPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_KITCHEN);
         if (static_cast<FarmHouse const &>(save->farm.farm_house).GetFridge())
@@ -384,7 +384,7 @@ void GameSceneSavedMap::LoadTilemaps()
         break;
     }
     case MAP_DATA_FARMHOUSE_UPGRADE_2: {
-        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_CLOCK_MENU);
+        ApplyMapTilePatch(this, gFarmHouseToolChestRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_TOOL_CHEST_MENU);
         if (save->farm.farm_house.HasKitchen())
             ApplyMapTilePatch(this, gFarmHouseKitchenPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_KITCHEN);
         if (static_cast<FarmHouse const &>(save->farm.farm_house).GetFridge())

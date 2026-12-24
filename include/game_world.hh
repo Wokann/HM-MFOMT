@@ -153,8 +153,8 @@ struct GameSceneWorld : GameObject {
     virtual IndexedResourceArchive * GetEventStarSparkleArchive();
     virtual IndexedResourceArchive * GetEventScrollingSpriteArchive();
     virtual void StartShipmentBoxDepositAnimation();
-    virtual void PrepareClockMenuTransition();
-    virtual void RestoreAfterClockMenu();
+    virtual void PrepareToolChestMenuTransition();
+    virtual void RestoreAfterToolChestMenu();
     virtual void PrepareCookingMenuTransition();
     virtual void RestoreAfterCookingMenu();
     virtual void PrepareRecipeMenuTransition();

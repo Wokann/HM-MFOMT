@@ -915,14 +915,14 @@ void GameScene::OpenNameEntry(i32 kind, i32 target_index)
     current->script_state = SCENE_PHASE_TRANSITION;
 }
 
-void GameScene::PrepareClockMenuTransition()
+void GameScene::PrepareToolChestMenuTransition()
 {
-    state->game_object->PrepareClockMenuTransition();
+    state->game_object->PrepareToolChestMenuTransition();
 }
 
-void GameScene::RestoreAfterClockMenu()
+void GameScene::RestoreAfterToolChestMenu()
 {
-    state->game_object->RestoreAfterClockMenu();
+    state->game_object->RestoreAfterToolChestMenu();
 }
 
 void GameScene::PrepareCookingMenuTransition()

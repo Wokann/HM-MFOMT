@@ -1229,16 +1229,16 @@ int ScriptEngine::OnCall(int id)
             scene->OpenClock();
         return SCRIPT_YIELD;
     }
-    case ScriptCall::PrepareClockMenuTransition: {
+    case ScriptCall::PrepareToolChestMenuTransition: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->PrepareClockMenuTransition();
+            scene->PrepareToolChestMenuTransition();
         return SCRIPT_CONTINUE;
     }
-    case ScriptCall::RestoreAfterClockMenu: {
+    case ScriptCall::RestoreAfterToolChestMenu: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->RestoreAfterClockMenu();
+            scene->RestoreAfterToolChestMenu();
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::PrepareCookingMenuTransition: {

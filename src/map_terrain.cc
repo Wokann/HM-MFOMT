@@ -402,9 +402,9 @@ extern "C" bool IsMapTerrainFootprintOnWater(MapTerrainView const & map, i32 x, 
 
 #include "generated/maps/farmhouse/layouts/normal/terrain.inc"
 
-#include "generated/maps/farmhouse/scenes/furniture/clock_restore.terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/tool_chest_restore.terrain.inc"
 
-#include "generated/maps/farmhouse/scenes/furniture/clock_menu.terrain.inc"
+#include "generated/maps/farmhouse/scenes/furniture/tool_chest_menu.terrain.inc"
 
 #include "generated/maps/farmhouse/scenes/furniture/vase.terrain.inc"
 

@@ -1,18 +1,18 @@
 {
     "patches": [
         {
-            "symbol": "gFarmHouseClockMenuPatch",
+            "symbol": "gFarmHouseToolChestMenuPatch",
             "sizeTiles": [4, 6],
-            "layers": [null, "gFarmhouseClockMenuTilemapLayer1", "gFarmhouseClockMenuTilemapLayer2"],
-            "terrainAttributes": "gFarmhouseClockMenuTerrainAttributes",
-            "terrainGrid": "gFarmhouseClockMenuTerrainGrid"
+            "layers": [null, "gFarmhouseToolChestMenuTilemapLayer1", "gFarmhouseToolChestMenuTilemapLayer2"],
+            "terrainAttributes": "gFarmhouseToolChestMenuTerrainAttributes",
+            "terrainGrid": "gFarmhouseToolChestMenuTerrainGrid"
         },
         {
-            "symbol": "gFarmHouseClockRestorePatch",
+            "symbol": "gFarmHouseToolChestRestorePatch",
             "sizeTiles": [4, 6],
-            "layers": [null, "gFarmhouseClockRestoreTilemapLayer1", "gFarmhouseClockRestoreTilemapLayer2"],
-            "terrainAttributes": "gFarmhouseClockRestoreTerrainAttributes",
-            "terrainGrid": "gFarmhouseClockRestoreTerrainGrid"
+            "layers": [null, "gFarmhouseToolChestRestoreTilemapLayer1", "gFarmhouseToolChestRestoreTilemapLayer2"],
+            "terrainAttributes": "gFarmhouseToolChestRestoreTerrainAttributes",
+            "terrainGrid": "gFarmhouseToolChestRestoreTerrainGrid"
         },
         {
             "symbol": "gFarmHouseCookingMenuPatch",
@@ -115,10 +115,10 @@
     ],
     "placements": [
         {
-            "id": "FARMHOUSE_CLOCK_MENU",
+            "id": "FARMHOUSE_TOOL_CHEST_MENU",
             "layout": "MAP_DATA_FARMHOUSE",
             "originTiles": [25, 15],
-            "patches": ["gFarmHouseClockRestorePatch", "gFarmHouseClockMenuPatch"]
+            "patches": ["gFarmHouseToolChestRestorePatch", "gFarmHouseToolChestMenuPatch"]
         },
         {
             "id": "FARMHOUSE_RECORD_PLAYER",
@@ -145,10 +145,10 @@
             "patches": ["gFarmHouseClockPatch"]
         },
         {
-            "id": "FARMHOUSE_UPGRADE_1_CLOCK_MENU",
+            "id": "FARMHOUSE_UPGRADE_1_TOOL_CHEST_MENU",
             "layout": "MAP_DATA_FARMHOUSE_UPGRADE_1",
             "originTiles": [40, 15],
-            "patches": ["gFarmHouseClockRestorePatch", "gFarmHouseClockMenuPatch"]
+            "patches": ["gFarmHouseToolChestRestorePatch", "gFarmHouseToolChestMenuPatch"]
         },
         {
             "id": "FARMHOUSE_UPGRADE_1_KITCHEN",
@@ -199,10 +199,10 @@
             "patches": ["gFarmHouseClockPatch"]
         },
         {
-            "id": "FARMHOUSE_UPGRADE_2_CLOCK_MENU",
+            "id": "FARMHOUSE_UPGRADE_2_TOOL_CHEST_MENU",
             "layout": "MAP_DATA_FARMHOUSE_UPGRADE_2",
             "originTiles": [54, 15],
-            "patches": ["gFarmHouseClockRestorePatch", "gFarmHouseClockMenuPatch"]
+            "patches": ["gFarmHouseToolChestRestorePatch", "gFarmHouseToolChestMenuPatch"]
         },
         {
             "id": "FARMHOUSE_UPGRADE_2_KITCHEN",

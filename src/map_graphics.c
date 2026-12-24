@@ -1115,13 +1115,13 @@ const struct gFarmhouseStockingFramesRecord gFarmhouseStockingFrames = {
 
 const u16 gFarmhouseFireplaceTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/furniture/fireplace_layer_1.map");
 
-const u16 gFarmhouseClockRestoreTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/clock_restore_layer_1.map");
+const u16 gFarmhouseToolChestRestoreTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/tool_chest_restore_layer_1.map");
 
-const u16 gFarmhouseClockRestoreTilemapLayer2[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/clock_restore_layer_2.map");
+const u16 gFarmhouseToolChestRestoreTilemapLayer2[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/tool_chest_restore_layer_2.map");
 
-const u16 gFarmhouseClockMenuTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/clock_menu_layer_1.map");
+const u16 gFarmhouseToolChestMenuTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/tool_chest_menu_layer_1.map");
 
-const u16 gFarmhouseClockMenuTilemapLayer2[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/clock_menu_layer_2.map");
+const u16 gFarmhouseToolChestMenuTilemapLayer2[] = INCBIN_U16("data/maps/farmhouse/scenes/normal/tool_chest_menu_layer_2.map");
 
 const u16 gFarmhouseVaseTilemapLayer1[] = INCBIN_U16("data/maps/farmhouse/scenes/furniture/vase_layer_1.map");
 

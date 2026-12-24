@@ -226,8 +226,8 @@ struct GameScene : AScene {
     void OpenHorseRaceMedalExchange();
     void RunFrisbeeGame(bool contest);
     void ShowFrisbeeScoreboard();
-    void PrepareClockMenuTransition();
-    void RestoreAfterClockMenu();
+    void PrepareToolChestMenuTransition();
+    void RestoreAfterToolChestMenu();
     void PrepareCookingMenuTransition();
     void RestoreAfterCookingMenu();
     void PrepareRecipeMenuTransition();

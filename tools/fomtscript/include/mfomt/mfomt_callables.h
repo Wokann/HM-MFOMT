@@ -182,8 +182,8 @@ struct ScriptCall {
         /* 0x0AA */ SelectFestivalAnimal,
         /* 0x0AB */ RunStaffCredits,
         /* 0x0AC */ OpenFarmingTutorial,
-        /* 0x0AD */ PrepareClockMenuTransition,
-        /* 0x0AE */ RestoreAfterClockMenu,
+        /* 0x0AD */ PrepareToolChestMenuTransition,
+        /* 0x0AE */ RestoreAfterToolChestMenu,
         /* 0x0AF */ PrepareCookingMenuTransition,
         /* 0x0B0 */ RestoreAfterCookingMenu,
         /* 0x0B1 */ PrepareRecipeMenuTransition,
@@ -2885,7 +2885,7 @@ void OpenFarmingTutorial(FarmingTutorialKind tutorial_kind);
  * 参数：无。四个 ROM 均调用当前场景控制器虚函数表偏移 0x84 的回调；原生
  * 虚函数表将其与料理、菜谱钩子分开保存。
  */
-void PrepareClockMenuTransition(void);
+void PrepareToolChestMenuTransition(void);
 
 /*
  * Runs the clock-menu restoration hook after the field view is restored.
@@ -2899,7 +2899,7 @@ void PrepareClockMenuTransition(void);
  * 与偏移 0x84 的时钟准备流程配对。本函数本身不解析输入、不绘制时钟，也不
  * 重新打开菜单。
  */
-void RestoreAfterClockMenu(void);
+void RestoreAfterToolChestMenu(void);
 
 /*
  * Runs the cooking-menu preparation hook before fade-out and again after the

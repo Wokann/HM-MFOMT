@@ -1,6 +1,6 @@
 {
-    "attributesSymbol": "gFarmhouseClockMenuTerrainAttributes",
-    "gridSymbol": "gFarmhouseClockMenuTerrainGrid",
+    "attributesSymbol": "gFarmhouseToolChestMenuTerrainAttributes",
+    "gridSymbol": "gFarmhouseToolChestMenuTerrainGrid",
     "attributes": {
         "0": {
             "blocksMovement": false,

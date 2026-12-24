@@ -603,33 +603,33 @@ EC void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 trough)
     map->view_changed = true;
 }
 
-EC void PrepareWorldMapClockMenu(GameSceneWorldMap * map)
+EC void PrepareWorldMapToolChestMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, PLACEMENT_FARMHOUSE_CLOCK_MENU);
+        ApplyMapTilePatch(map, gFarmHouseToolChestMenuPatch, PLACEMENT_FARMHOUSE_TOOL_CHEST_MENU);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_CLOCK_MENU);
+        ApplyMapTilePatch(map, gFarmHouseToolChestMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_1_TOOL_CHEST_MENU);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_CLOCK_MENU);
+        ApplyMapTilePatch(map, gFarmHouseToolChestMenuPatch, PLACEMENT_FARMHOUSE_UPGRADE_2_TOOL_CHEST_MENU);
         break;
     }
     map->view_changed = true;
 }
 
-EC void RestoreWorldMapAfterClockMenu(GameSceneWorldMap * map)
+EC void RestoreWorldMapAfterToolChestMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_CLOCK_MENU);
+        ApplyMapTilePatch(map, gFarmHouseToolChestRestorePatch, PLACEMENT_FARMHOUSE_TOOL_CHEST_MENU);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_CLOCK_MENU);
+        ApplyMapTilePatch(map, gFarmHouseToolChestRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_1_TOOL_CHEST_MENU);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_CLOCK_MENU);
+        ApplyMapTilePatch(map, gFarmHouseToolChestRestorePatch, PLACEMENT_FARMHOUSE_UPGRADE_2_TOOL_CHEST_MENU);
         break;
     }
     map->view_changed = true;
