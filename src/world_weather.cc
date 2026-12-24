@@ -18,7 +18,7 @@ static inline void AppendWeatherRecord(WorldWeatherRecords<T, Capacity> & record
 
 GameSceneWeatherEffect::GameSceneWeatherEffect(GameObject * source,
     IndexedResourceProvider * archive, Kind mode, u32 count)
-    : world(source), palette_indices(), kind(mode), resources_need_upload(1), draw_second_half(0)
+    : world(source), palette_indices(), kind(mode), resources_need_upload(1), draw_range(FIRST_HALF)
 {
     IndexedResourceResult entries = archive->Resolve(0);
     u32 resource_count = entries.Count();
@@ -92,10 +92,10 @@ void GameSceneWeatherEffect::UpdateParticles()
     switch (kind) {
     default:
     case SNOW:
-        group_size = 2;
+        group_size = SNOW_GROUP_SIZE;
         break;
     case RAIN:
-        group_size = 3;
+        group_size = RAIN_GROUP_SIZE;
         break;
     }
     i32 camera_x = world->GetCameraX();
@@ -109,7 +109,7 @@ void GameSceneWeatherEffect::UpdateParticles()
         ++group_particles;
         if (group_particles >= group_size) {
             ++group;
-            if (group > 1)
+            if (group >= MOTION_COUNT)
                 group = 0;
             group_particles = 0;
         }
@@ -125,23 +125,23 @@ void GameSceneWeatherEffect::Draw(WorldSpriteDrawBuffer * buffer)
     u32 half = count / 2;
     u32 first;
     u32 end;
-    switch (draw_second_half) {
+    switch (draw_range) {
     default:
-    case 0:
+    case FIRST_HALF:
         first = 0;
         end = half;
-        draw_second_half = 1;
+        draw_range = SECOND_HALF;
         break;
-    case 1:
+    case SECOND_HALF:
         first = half;
         end = count;
-        draw_second_half = 0;
+        draw_range = FIRST_HALF;
         break;
     }
     i32 camera_x = world->GetCameraX();
     i32 camera_y = world->GetCameraY();
     for (u32 index = first; index < end; ++index) {
-        WorldWeatherRecords<WorldWeatherResource, 5> const & groups = resources;
+        WorldWeatherRecords<WorldWeatherResource, RESOURCE_CAPACITY> const & groups = resources;
         WorldWeatherParticle const & particle = particles[index];
         u32 group = particle.animation.CurrentGroupIndex();
         // Wrap camera-relative pixels to the native [-8, 247] range.
@@ -174,7 +174,8 @@ void WorldWeatherParticle::ResetPosition(i32 camera_x, i32 camera_y)
 }
 
 // Q16.16 particle steps: two alternating directions for snow and rain.
-extern "C" WorldWeatherMotion const gWorldWeatherParticleMotion[2][2] = {
+extern "C" WorldWeatherMotion const gWorldWeatherParticleMotion
+    [GameSceneWeatherEffect::KIND_COUNT][GameSceneWeatherEffect::MOTION_COUNT] = {
     { { -0x3333, 0x10000 }, { 0x3333, 0x10000 } },
     { { -0x3333, 0x40000 }, { 0xCCCC, 0x40000 } },
 };

@@ -52,6 +52,20 @@ struct GameSceneWeatherEffect {
     enum Kind {
         SNOW = 0,
         RAIN = 1,
+        KIND_COUNT,
+    };
+
+    enum DrawRange {
+        FIRST_HALF,
+        SECOND_HALF,
+    };
+
+    enum {
+        RESOURCE_CAPACITY = 5,
+        PARTICLE_CAPACITY = 32,
+        MOTION_COUNT = 2,
+        SNOW_GROUP_SIZE = 2,
+        RAIN_GROUP_SIZE = 3,
     };
 
     GameSceneWeatherEffect(GameObject * world, IndexedResourceProvider * archive,
@@ -62,16 +76,17 @@ struct GameSceneWeatherEffect {
     void Draw(WorldSpriteDrawBuffer * buffer);
 
     GameObject * world;
-    WorldWeatherRecords<WorldWeatherResource, 5> resources;
+    WorldWeatherRecords<WorldWeatherResource, RESOURCE_CAPACITY> resources;
     GameScenePaletteIndices palette_indices;
     u8 kind;
     u8 resources_need_upload;
-    u8 draw_second_half;
-    WorldWeatherRecords<WorldWeatherParticle, 32> particles;
+    u8 draw_range;
+    WorldWeatherRecords<WorldWeatherParticle, PARTICLE_CAPACITY> particles;
 };
 
 
 
-extern "C" WorldWeatherMotion const gWorldWeatherParticleMotion[2][2];
+extern "C" WorldWeatherMotion const gWorldWeatherParticleMotion
+    [GameSceneWeatherEffect::KIND_COUNT][GameSceneWeatherEffect::MOTION_COUNT];
 
 #endif
