@@ -81,14 +81,14 @@ inline int FarmingTutorialScene::OnCall(int id)
         }
         if (talk_window->GetState() != UI_WINDOW_READY) {
             OpenUiWindow(talk_window.Get());
-            script_state = 2;
+            script_state = TUTORIAL_WAIT_WINDOW_OPEN;
         }
         return SCRIPT_YIELD;
     }
     case ScriptCall::CloseTalkWindow: {
         if (UiStateOwner * window = talk_window.Get()) {
             CloseUiWindow(window);
-            script_state = 3;
+            script_state = TUTORIAL_WAIT_WINDOW_CLOSE;
         }
         return SCRIPT_YIELD;
     }
@@ -98,7 +98,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         char const * text = TutorialString(*this, index);
         if (UiStateOwner * window = talk_window.Get()) {
             SetUiWindowTextAtSpeed(window, text, 0x40);
-            script_state = 4;
+            script_state = TUTORIAL_WAIT_MESSAGE;
         }
         return SCRIPT_YIELD;
     }
@@ -108,7 +108,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         char const * text = TutorialString(*this, index);
         if (UiStateOwner * window = talk_window.Get()) {
             SetUiWindowTextAtSpeed(window, text, 0);
-            script_state = 4;
+            script_state = TUTORIAL_WAIT_MESSAGE;
         }
         return SCRIPT_YIELD;
     }
@@ -118,7 +118,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         char const * text = TutorialString(*this, index);
         if (UiStateOwner * window = talk_window.Get()) {
             SetUiWindowTextAtSpeed(window, text, 0x100);
-            script_state = 4;
+            script_state = TUTORIAL_WAIT_MESSAGE;
         }
         return SCRIPT_YIELD;
     }
@@ -133,7 +133,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             TutorialString(*this, prompt),
             TutorialString(*this, first),
             TutorialString(*this, second)))
-            script_state = 7;
+            script_state = TUTORIAL_WAIT_CHOICE;
         return SCRIPT_YIELD;
     }
     case ScriptCall::ShowTalkPromptWith3Choices: {
@@ -150,7 +150,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             TutorialString(*this, first),
             TutorialString(*this, second),
             TutorialString(*this, third)))
-            script_state = 7;
+            script_state = TUTORIAL_WAIT_CHOICE;
         return SCRIPT_YIELD;
     }
     case ScriptCall::ShowTalkPromptWith4Choices: {
@@ -170,7 +170,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             TutorialString(*this, second),
             TutorialString(*this, third),
             TutorialString(*this, fourth)))
-            script_state = 7;
+            script_state = TUTORIAL_WAIT_CHOICE;
         return SCRIPT_YIELD;
     }
     case ScriptCall::Show2TalkChoices: {
@@ -181,7 +181,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         if (OfferTutorialChoices(this,
             TutorialString(*this, first),
             TutorialString(*this, second)))
-            script_state = 7;
+            script_state = TUTORIAL_WAIT_CHOICE;
         return SCRIPT_YIELD;
     }
     case ScriptCall::Show3TalkChoices: {
@@ -195,7 +195,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             TutorialString(*this, first),
             TutorialString(*this, second),
             TutorialString(*this, third)))
-            script_state = 7;
+            script_state = TUTORIAL_WAIT_CHOICE;
         return SCRIPT_YIELD;
     }
     case ScriptCall::Show4TalkChoices: {
@@ -212,7 +212,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             TutorialString(*this, second),
             TutorialString(*this, third),
             TutorialString(*this, fourth)))
-            script_state = 7;
+            script_state = TUTORIAL_WAIT_CHOICE;
         return SCRIPT_YIELD;
     }
     case ScriptCall::Show5TalkChoices: {
@@ -232,7 +232,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             TutorialString(*this, third),
             TutorialString(*this, fourth),
             TutorialString(*this, fifth)))
-            script_state = 7;
+            script_state = TUTORIAL_WAIT_CHOICE;
         return SCRIPT_YIELD;
     }
     case ScriptCall::Show6TalkChoices: {
@@ -255,13 +255,13 @@ inline int FarmingTutorialScene::OnCall(int id)
             TutorialString(*this, fourth),
             TutorialString(*this, fifth),
             TutorialString(*this, sixth)))
-            script_state = 7;
+            script_state = TUTORIAL_WAIT_CHOICE;
         return SCRIPT_YIELD;
     }
     case ScriptCall::WaitFrames: {
         wait_frames = stack.Top();
         stack.Pop();
-        script_state = 8;
+        script_state = TUTORIAL_WAIT_FRAMES;
         return SCRIPT_YIELD;
     }
     case ScriptCall::FadeOutScreen: {
@@ -311,7 +311,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             goto finish_fade_out;
         }
         screen_blend->End(step, mode, mosaic);
-        script_state = 5;
+        script_state = TUTORIAL_WAIT_FADE_OUT;
         world_hidden = 0;
         fade_to_black = mode == BLEND_MODE_DARKEN;
     finish_fade_out:
@@ -364,7 +364,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             goto finish_fade_in;
         }
         screen_blend->Begin(step, mode, mosaic);
-        script_state = 6;
+        script_state = TUTORIAL_WAIT_FADE_IN;
         world_hidden = 0;
         fade_to_black = mode == BLEND_MODE_DARKEN;
         {
@@ -407,7 +407,7 @@ inline int FarmingTutorialScene::OnCall(int id)
     }
     case ScriptCall::WaitForCameraMovement: {
         if (!game_object->IsCameraMovementComplete())
-            script_state = 10;
+            script_state = TUTORIAL_WAIT_CAMERA_MOVEMENT;
         return SCRIPT_YIELD;
     }
     case ScriptCall::PlayBGM: {
@@ -567,7 +567,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         AActorEntity * actor = static_cast<AActorEntity *>(game_object->GetEntity(entity_id));
         waiting_entity = actor;
         if (actor)
-            script_state = 9;
+            script_state = TUTORIAL_WAIT_ENTITY_MOVEMENT;
         return SCRIPT_YIELD;
     }
     case ScriptCall::SetEntityAnimation: {
@@ -690,7 +690,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(
             game_object->GetEntity(ENTITY_TUTORIAL_PLAYER));
         player->ShowHoldingTool(tool);
-        script_state = 11;
+        script_state = TUTORIAL_WAIT_PLAYER_ACTION;
         return SCRIPT_YIELD;
     }
     case ScriptCall::SetPlayerHeldFood: {
@@ -699,7 +699,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(
             game_object->GetEntity(ENTITY_TUTORIAL_PLAYER));
         player->BeginHoldingGraphic(Food(food).GetIconId(), false);
-        script_state = 11;
+        script_state = TUTORIAL_WAIT_PLAYER_ACTION;
         return SCRIPT_YIELD;
     }
     case ScriptCall::BeginHoldingActorGraphic: {
@@ -708,7 +708,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(
             game_object->GetEntity(ENTITY_TUTORIAL_PLAYER));
         player->BeginHoldingGraphic(graphic, true);
-        script_state = 11;
+        script_state = TUTORIAL_WAIT_PLAYER_ACTION;
         return SCRIPT_YIELD;
     }
     case ScriptCall::SetPlayerHeldArticle: {
@@ -717,21 +717,21 @@ inline int FarmingTutorialScene::OnCall(int id)
         FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(
             game_object->GetEntity(ENTITY_TUTORIAL_PLAYER));
         player->BeginHoldingGraphic(Article(article).GetIconId(), false);
-        script_state = 11;
+        script_state = TUTORIAL_WAIT_PLAYER_ACTION;
         return SCRIPT_YIELD;
     }
     case ScriptCall::UsePlayerHeldItem: {
         FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(
             game_object->GetEntity(ENTITY_TUTORIAL_PLAYER));
         player->UseHeldItem();
-        script_state = 11;
+        script_state = TUTORIAL_WAIT_PLAYER_ACTION;
         return SCRIPT_YIELD;
     }
     case ScriptCall::ThrowPlayerHeldItem: {
         FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(
             game_object->GetEntity(ENTITY_TUTORIAL_PLAYER));
         player->ThrowHeldItem();
-        script_state = 11;
+        script_state = TUTORIAL_WAIT_PLAYER_ACTION;
         return SCRIPT_YIELD;
     }
     }

@@ -46,20 +46,20 @@ SceneTransitionOwner FarmingTutorialScene::Run()
         song_players.Add<false>(music_player_4);
 
         AScriptEngine::Load(gEventScriptTable[gFarmingTutorialScriptIds[kind]]);
-        script_state = 0;
+        script_state = TUTORIAL_RUN_SCRIPT;
         game_object = CreateFarmingTutorialWorld();
     }
     screen_blend = new HardwareBlendController(GetHardwareDisplayState(&state));
 
     for (;;) {
         UpdateHardwareInput(&state);
-        if (script_state != 1)
+        if (script_state != TUTORIAL_SKIP_FADE_OUT)
         {
             u32 const keys = GetHardwareCoreState(&state)->input.repeated;
             if ((keys & START_BUTTON) && !IsTutorialFading(screen_blend.Get())
                 && (!talk_window.Get() || (talk_window->GetState() != UI_WINDOW_OPENING && talk_window->GetState() != UI_WINDOW_CLOSING))) {
                 screen_blend->End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
-                script_state = 1;
+                script_state = TUTORIAL_SKIP_FADE_OUT;
             }
         }
 
@@ -81,41 +81,41 @@ SceneTransitionOwner FarmingTutorialScene::Run()
 
         u32 suspend_world = false;
         switch (script_state) {
-        case 0:
+        case TUTORIAL_RUN_SCRIPT:
             suspend_world = true;
             if (static_cast<AScriptEngine *>(this)->RunUntilYield() == 0)
                 return continuation;
             break;
-        case 1:
+        case TUTORIAL_SKIP_FADE_OUT:
             suspend_world = true;
             if (!IsTutorialFading(screen_blend.Get()))
                 return continuation;
             break;
-        case 2:
+        case TUTORIAL_WAIT_WINDOW_OPEN:
             suspend_world = true;
             if (talk_window->GetState() == UI_WINDOW_READY)
-                script_state = 0;
+                script_state = TUTORIAL_RUN_SCRIPT;
             break;
-        case 3:
+        case TUTORIAL_WAIT_WINDOW_CLOSE:
             suspend_world = true;
             if (talk_window->GetState() == UI_WINDOW_HIDDEN) {
                 talk_window = nullptr;
-                script_state = 0;
+                script_state = TUTORIAL_RUN_SCRIPT;
             }
             break;
-        case 4:
+        case TUTORIAL_WAIT_MESSAGE:
             suspend_world = true;
             if (talk_window->GetState() == UI_WINDOW_READY)
-                script_state = 0;
+                script_state = TUTORIAL_RUN_SCRIPT;
             break;
-        case 7:
+        case TUTORIAL_WAIT_CHOICE:
             suspend_world = true;
             if (talk_window->GetState() != UI_WINDOW_CHOICES) {
                 Push(talk_window->GetChoiceResult());
-                script_state = 0;
+                script_state = TUTORIAL_RUN_SCRIPT;
             }
             break;
-        case 5: {
+        case TUTORIAL_WAIT_FADE_OUT: {
             u32 fading = IsTutorialFading(screen_blend.Get());
             if (!fading) {
                 world_hidden = 1;
@@ -127,30 +127,30 @@ SceneTransitionOwner FarmingTutorialScene::Run()
             }
             break;
         }
-        case 6: {
+        case TUTORIAL_WAIT_FADE_IN: {
             u32 fading = IsTutorialFading(screen_blend.Get());
             if (!fading)
                 script_state = fading;
             break;
         }
-        case 8:
+        case TUTORIAL_WAIT_FRAMES:
             if (--wait_frames == 0)
-                script_state = 0;
+                script_state = TUTORIAL_RUN_SCRIPT;
             break;
-        case 9:
+        case TUTORIAL_WAIT_ENTITY_MOVEMENT:
             if (IsActorAxisMotionComplete(*waiting_entity)) {
                 waiting_entity = nullptr;
-                script_state = 0;
+                script_state = TUTORIAL_RUN_SCRIPT;
             }
             break;
-        case 10:
+        case TUTORIAL_WAIT_CAMERA_MOVEMENT:
             if (game_object->IsCameraMovementComplete())
-                script_state = 0;
+                script_state = TUTORIAL_RUN_SCRIPT;
             break;
-        case 11:
+        case TUTORIAL_WAIT_PLAYER_ACTION:
             if (!static_cast<FarmingTutorialPlayer *>(game_object->GetEntity(
                 ENTITY_TUTORIAL_PLAYER))->IsActionActive())
-                script_state = 0;
+                script_state = TUTORIAL_RUN_SCRIPT;
             break;
         }
 

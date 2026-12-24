@@ -12,6 +12,21 @@
 
 #pragma interface "farming_tutorial.hh"
 
+enum FarmingTutorialScriptState {
+    TUTORIAL_RUN_SCRIPT = 0,
+    TUTORIAL_SKIP_FADE_OUT = 1,
+    TUTORIAL_WAIT_WINDOW_OPEN = 2,
+    TUTORIAL_WAIT_WINDOW_CLOSE = 3,
+    TUTORIAL_WAIT_MESSAGE = 4,
+    TUTORIAL_WAIT_FADE_OUT = 5,
+    TUTORIAL_WAIT_FADE_IN = 6,
+    TUTORIAL_WAIT_CHOICE = 7,
+    TUTORIAL_WAIT_FRAMES = 8,
+    TUTORIAL_WAIT_ENTITY_MOVEMENT = 9,
+    TUTORIAL_WAIT_CAMERA_MOVEMENT = 10,
+    TUTORIAL_WAIT_PLAYER_ACTION = 11,
+};
+
 struct FarmingTutorialScene : FarmingTutorialSceneBase, HardwareContext, AScriptEngine {
     FarmingTutorialScene(SceneTransitionOwner next, i32 value);
     virtual SceneTransitionOwner Run();
@@ -22,7 +37,6 @@ struct FarmingTutorialScene : FarmingTutorialSceneBase, HardwareContext, AScript
     SceneTransitionOwner continuation;
     // Run indexes gFarmingTutorialScriptIds before the event script table.
     i32 kind;
-    // Run initializes this state before it is consumed.
     u32 script_state;
     SmartPtr<FarmingTutorialWorldBase> game_object;
     GameSceneTalkWindowOwner talk_window;
