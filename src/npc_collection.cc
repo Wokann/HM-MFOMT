@@ -13,7 +13,7 @@
 
 #if defined(BUGFIX) || defined(REGION_JP)
 CharacterNameEntry const gCharacterNameEntries[] = {
-    { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ID 0
+    { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ENTITY_PLAYER (empty NPC entry)
     { gText_CharacterName_Lillia        ,  { BIRTHDAY_LILLIA           }, { 0                                  } }, // ENTITY_LILLIA
     { gText_CharacterName_Rick          ,  { BIRTHDAY_RICK             }, { BIRTHDAY_RICK_ALTERNATE            } }, // ENTITY_RICK
     { gText_CharacterName_Popuri        ,  { BIRTHDAY_POPURI           }, { 0                                  } }, // ENTITY_POPURI
@@ -59,7 +59,7 @@ CharacterNameEntry const gCharacterNameEntries[] = {
 };
 #elif defined(REGION_US)
 CharacterNameEntry const gCharacterNameEntries[] = {
-    { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ID 0
+    { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ENTITY_PLAYER (empty NPC entry)
     { gText_CharacterName_Lillia        ,  { BIRTHDAY_LILLIA           }, { 0                                  } }, // ENTITY_LILLIA
     { gText_CharacterName_Rick          ,  { BIRTHDAY_RICK             }, { 0                                  } }, // ENTITY_RICK
     { gText_CharacterName_Popuri        ,  { BIRTHDAY_POPURI           }, { BIRTHDAY_POPURI_ALTERNATE          } }, // ENTITY_POPURI
@@ -167,39 +167,19 @@ NpcCollection::NpcCollection()
     // The remaining state bits, child walking bit and object padding are not cleared.
 }
 
-#if defined(REGION_JP)
-
 char const * NpcCollection::GetCharacterName(u32 character_id) const
 {
-    bool valid = character_id <= 0x2A;
+    bool valid = character_id <= ENTITY_TIMID;
     if (!valid)
         return gText_CharacterName_Empty;
     switch (character_id) {
     case ENTITY_CHILD:
         return child.GetName();
-    case 0:
+    case ENTITY_PLAYER:
     default:
         return gCharacterNameEntries[character_id].text;
     }
 }
-
-#elif defined(REGION_US)
-
-char const * NpcCollection::GetCharacterName(u32 character_id) const
-{
-    bool valid = character_id <= 0x2A;
-    if (!valid)
-        return gText_CharacterName_Empty;
-    switch (character_id) {
-    case ENTITY_CHILD:
-        return child.GetName();
-    case 0:
-    default:
-        return gCharacterNameEntries[character_id].text;
-    }
-}
-
-#endif
 
 GameDate NpcCollection::GetCharacterBirthday(u32 character_id,
     GameDate const & player_birthday) const
@@ -229,7 +209,7 @@ GameDate NpcCollection::GetCharacterBirthday(u32 character_id,
     }
     case ENTITY_CHILD:
         return child.GetBirthday();
-    case 0:
+    case ENTITY_PLAYER:
     default: {
         CharacterNameEntry const & entry = gCharacterNameEntries[character_id];
         return BirthdayDateFromDisplayedDay(entry.birthday_code.fields.season, entry.birthday_code.fields.day);
